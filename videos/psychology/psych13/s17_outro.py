@@ -140,8 +140,8 @@ class Outro(VoiceoverScene):
              r"R. Lafer-Sousa, K. L. Hermann \& B. R. Conway (2015); \ P. Wallisch (2017)",
              r"A. D. Milner et al.\ (1991); \ J. N. Tinsley et al.\ (2016)"])
         with self.voiceover(
-            "The books and papers behind this part are listed here and in the README. Wandell's Foundations of "
-            "Vision is the place to start for the mathematics."
+            "If you read one thing after this, make it Wandell's Foundations of Vision. It's the place to start "
+            "for the mathematics. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

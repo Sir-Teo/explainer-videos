@@ -132,8 +132,8 @@ ZH = {
         "这些内容会在哪里再次出现。<bookmark mark='a'/>逐人拟合的行为模型就在下一部分，第48部分。以被试和体素为层次的大脑数据是第49部分。跨研究的证据分量是第50部分。一次针对一个人的计算精神病学是第59部分。",
     "Seven problems, with full solutions in this part's README.":
         "七道习题，完整的解答在这一部分的README里。<bookmark mark='a'/>一道计算最小F′。一道收缩一个斜率。一道把一个预测分成个体内和个体间。一道预测惰性的偏差。一道求题目给精度设定的上限。一道求一种情绪的方差。最后一道带星号，请你设计一项关于个体内睡眠与焦虑的日记研究。如果你想试试，就在这里暂停。",
-    'The books and papers behind this part are listed here and in the README.':
-        "这一部分背后的书和论文列在这里，也列在README里。尼尔·博尔格和让-菲利普·洛朗索的书讲授日记数据；格尔曼和希尔通过实例讲授多层模型；斯奈德斯和博斯克的书是标准参考。",
+    'If you read one thing after this, make it':
+        '看完之后如果只读一样，就读博尔格和洛朗索讲日记研究的书。它用真实数据教授本部分的方法。其余的都在卡片上，也在说明里。',
     'Four parts of the graduate toolkit done.':
         "研究生工具箱完成了四个部分。<bookmark mark='a'/>这一部分让数据的层次与主张的层次相匹配。<bookmark mark='b'/>接下来是模型本身。什么时候，一个心灵的计算模型不只是曲线拟合？第48部分：为行为建模。",
 }

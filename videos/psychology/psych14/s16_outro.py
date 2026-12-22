@@ -142,8 +142,8 @@ class Outro(VoiceoverScene):
              r"D. L. K. Yamins et al.\ (2014); \ R. Geirhos et al.\ (2019); \ W. K. Vong et al.\ (2024)",
              r"R. Held et al.\ (2011); \ D. Amir \& C. Firestone (2025); \ J. J. Gibson (1979)"])
         with self.voiceover(
-            "The books and papers behind this part are listed here and in the README. Palmer's Vision Science is the "
-            "place to start, and Knill and Richards's collection is where the Bayesian view was set out."
+            "If you read one thing after this, make it Palmer's Vision Science. It covers all of this, and it's a "
+            "pleasure to look at. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

@@ -119,9 +119,8 @@ class Outro(VoiceoverScene):
              r"T. H. Costello et al.\ (2024); \ M. V. Heinz et al.\ (2025); \ L. P. Argyle et al.\ (2023)",
              r"A. Orben \& A. K. Przybylski (2019); \ H. Allcott et al.\ (2020); \ J. M. Twenge et al.\ (2018)"])
         with self.voiceover(
-            "The books and papers behind this part are listed here and in the README. Melanie Mitchell's book is a "
-            "clear introduction to what AI can and can't do; Lake and colleagues' paper sets out what human-like "
-            "learning needs; and Rahwan and colleagues' paper proposes the science of machine behaviour."
+            "If you read one thing after this, make it Melanie Mitchell's guide to artificial intelligence. It's "
+            "a clear account of what these machines can and can't do. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

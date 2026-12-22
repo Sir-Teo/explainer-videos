@@ -119,9 +119,8 @@ class Outro(VoiceoverScene):
              r"B. Settles \& B. Meeder (2016); \ A. Castles, \ K. Rastle \& K. Nation (2018)",
              r"D. S. Yeager et al.\ (2019); \ A. N. Kluger \& A. DeNisi (1996)"])
         with self.voiceover(
-            "The books and papers behind this part are listed here and in the README. Make It Stick is the best short "
-            "book for learners; Dunlosky and colleagues' review is the evidence in one place; and the Bjorks' chapter "
-            "explains desirable difficulties."
+            "If you read one thing after this, make it Make It Stick. It's the best short book for learners. The "
+            "rest are on the card, and in the notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

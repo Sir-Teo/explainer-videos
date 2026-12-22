@@ -143,9 +143,9 @@ class Outro(VoiceoverScene):
              r"R. Likert (1932); \ J. A. Krosnick (1991); \ L. J. Cronbach (1946)",
              r"F. F. Reichheld (2003); \ T. L. Keiningham et al.\ (2007)"])
         with self.voiceover(
-            "The books and papers behind this part are listed here and in the README. Kenneth Train's book is the "
-            "standard on discrete choice, free online; Tourangeau, Rips and Rasinski's is the psychology of answering "
-            "surveys; and Schuman and Presser's experiments are still the best demonstration of question effects."
+            "If you read one thing after this, make it Tourangeau, Rips and Rasinski's The Psychology of Survey "
+            "Response. You'll never answer a questionnaire the same way. The rest are on the card, and in the "
+            "notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

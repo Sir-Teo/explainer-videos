@@ -149,9 +149,8 @@ class Outro(VoiceoverScene):
              r"N. S. Jacobson \& P. Truax (1991); \ K. I. Howard et al.\ (1986)",
              r"S. O. Lilienfeld (2007); \ R. A. Mayou et al.\ (2000); \ A. Petrosino et al.\ (2013)"])
         with self.voiceover(
-            "The books and papers behind this part are listed here and in the README. Wampold and Imel's The Great "
-            "Psychotherapy Debate makes the case for common factors; Valenstein's Great and Desperate Cures tells the "
-            "history of lobotomy; and Smith, Glass and Miller's book is the full meta-analysis that answered Eysenck."
+            "If you read one thing after this, make it Wampold and Imel's The Great Psychotherapy Debate. It "
+            "makes one side's case, with all the numbers. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

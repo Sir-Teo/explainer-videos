@@ -147,8 +147,8 @@ ZH = {
         "这些内容会在哪里再出现。<bookmark mark='a'/>规模一大就缩水的干预，是第55部分的主题。记忆在第56部分走上法庭。学习的机器与学习的心智在第60部分相遇。而第62部分的学位论文可以恰当地检验一项学习干预。",
     "Seven problems, with full solutions in this part's README. <bookmark mark='a'/> One reads ":
         "七道习题，完整的解答在这一部分的README里。<bookmark mark='a'/>一道解读山脊线。一道编写复习安排。一道应用阅读简单观。一道计算一个小效应所需的样本量。一道在答错后更新知识追踪。一道设计学习风格的检验。最后带星号的一道，请你重新设计一门你熟悉的课程。如果想试一试，就在这里暂停。",
-    'The books and papers behind this part are listed here and in the README. Make It Stick is ':
-        '这一部分所依据的书籍和论文列在这里，也列在README中。《认知天性》（Make It Stick）是写给学习者的最好的短书；邓洛斯基及其同事的综述把证据集中在一处；比约克夫妇的章节解释了合意困难。',
+    'If you read one thing after this, make it':
+        '看完之后如果只读一样，就读《认知天性》。它是写给学习者的最好的一本小书。其余的都在卡片上，也在说明里。',
     "Four parts of Act Twelve are done. <bookmark mark='a'/> This one turned memory research in":
         "第十二幕的四部分已经完成。<bookmark mark='a'/>这一部分把记忆研究变成了工程，并发现学习者在往反方向用力。<bookmark mark='b'/>下一部分从课堂扩大到整个国家。为什么助推离开实验室就会缩水？第55部分：大规模行为改变。",
 }

@@ -120,9 +120,8 @@ class Outro(VoiceoverScene):
              r"P. Lally et al.\ (2010); \ A. Mathur et al.\ (2019)",
              r"B. Reeves \& C. Nass (1996)"])
         with self.voiceover(
-            "The books and papers behind this part are listed here and in the README. Card, Moran and Newell's book "
-            "founded the engineering models; Norman's is the classic on everyday design; and Ware's is the best on "
-            "perception for visualization."
+            "If you read one thing after this, make it Norman's The Design of Everyday Things. You'll never push "
+            "a door the same way. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

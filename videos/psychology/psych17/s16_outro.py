@@ -137,8 +137,9 @@ class Outro(VoiceoverScene):
              r"M. W. Howe et al.\ (2013); \ W. Dabney et al.\ (2020); \ A. D. Redish (2004)",
              r"L. Li et al.\ (2010); \ D. Weintraub et al.\ (2010); \ J. X. Wang et al.\ (2018)"])
         with self.voiceover(
-            "The books and papers behind this part are listed here and in the README. Sutton and Barto's "
-            "Reinforcement Learning, especially its chapters on psychology and neuroscience, is the place to start."
+            "If you read one thing after this, make it Sutton and Barto's Reinforcement Learning. Its chapters on "
+            "psychology and neuroscience are this part, by the people who built the theory. The rest are on the "
+            "card, and in the notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

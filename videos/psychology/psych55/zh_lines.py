@@ -147,8 +147,8 @@ ZH = {
         "这些内容会在哪里再出现。<bookmark mark='a'/>行为与法律是第56部分。健康行为与阶梯式照护是第57部分。科学本身的激励是第61部分。而第62部分的学位论文可以是一项预注册的试验。",
     "Seven problems, with full solutions in this part's README. <bookmark mark='a'/> One solves":
         "七道习题，完整的解答在这一部分的README里。<bookmark mark='a'/>一道解默认选项的代数。一道收缩超大型研究中的一个组。一道确定一项试验的规模。一道估计一个被过滤的平均值。一道为节能定价。一道区分助推与操纵。最后带星号的一道，请你为一项公共服务的提醒设计一项试验。如果想试一试，就在这里暂停。",
-    'The books and papers behind this part are listed here and in the README. Nudge is the book':
-        '这一部分所依据的书籍和论文列在这里，也列在README中。《助推》是开启这一切的书；德拉维尼亚和利诺斯做了清算；查特和勒文斯坦则是关于助推遗漏了什么的论证。',
+    'If you read one thing after this, make it':
+        '看完之后如果只读一样，就读《助推》。然后再读查特和勒文施泰因，看看助推遗漏了什么。其余的都在卡片上，也在说明里。',
     "Five parts of Act Twelve are done. <bookmark mark='a'/> This one asked how far a choice's ":
         "第十二幕的五部分已经完成。<bookmark mark='a'/>这一部分追问选择的呈现方式能在多大程度上推动数百万人，发现诚实的答案更小，也更有意思。<bookmark mark='b'/>下一部分走上法庭。一个自信的证人怎么会错，信心什么时候值得信任？第56部分：心理学与法律。",
 }

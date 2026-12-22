@@ -144,9 +144,8 @@ class Outro(VoiceoverScene):
              r"R. FitzHugh (1961); \ J. Nagumo, S. Arimoto \& S. Yoshizawa (1962)",
              r"A. Gidon et al.\ (2020)"])
         with self.voiceover(
-            "The books and papers behind this part are listed here and in the README. Hodgkin and Huxley's "
-            "paper of 1952 is long, and it's one of the few scientific papers that can be read as a detective "
-            "story."
+            "If you read one thing after this, make it Hodgkin and Huxley's paper of 1952. It's long, and it "
+            "reads like a detective story. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

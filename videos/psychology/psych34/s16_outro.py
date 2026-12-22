@@ -152,9 +152,8 @@ class Outro(VoiceoverScene):
              r"F. Galton (1907); \ J. Lorenz et al.\ (2011); \ M. J. Salganik, \ P. S. Dodds \& D. J. Watts (2006)",
              r"C. R. Shalizi \& A. C. Thomas (2011); \ R. M. Bond et al.\ (2012); \ L. Muchnik et al.\ (2013)"])
         with self.voiceover(
-            "The books and papers behind this part are listed here and in the README. Milgram's book is the study in "
-            "his own words; Gina Perry's Behind the Shock Machine is what the archives show; and Cialdini's "
-            "Influence is the field guide."
+            "If you read one thing after this, make it Gina Perry's Behind the Shock Machine. It's what the "
+            "archives show, after the famous version. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

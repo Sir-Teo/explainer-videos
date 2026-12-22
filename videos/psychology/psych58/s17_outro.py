@@ -133,10 +133,8 @@ class Outro(VoiceoverScene):
              r"J. S. Bowers \& C. J. Davis (2012); \ F. Lieder \& T. L. Griffiths (2020)",
              r"T. P. Lillicrap et al.\ (2020); \ A. Newell (1973)"])
         with self.voiceover(
-            "The books and papers behind this part are listed here and in the README. Hyvarinen, Hurri and Hoyer's "
-            "book is the best introduction to natural image statistics; Dayan and Abbott's is the standard text on "
-            "theoretical neuroscience; and Parr, Pezzulo and Friston's sets out active inference from its authors' "
-            "side."
+            "If you read one thing after this, make it Hyvarinen, Hurri and Hoyer's book on natural image "
+            "statistics. It's the best introduction there is. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

@@ -139,9 +139,8 @@ class Outro(VoiceoverScene):
              r"J. S. Johnson \& E. L. Newport (1989); \ J. K. Hartshorne et al.\ (2018); \ E. Fedorenko et al.\ (2011)",
              r"J. Winawer et al.\ (2007); \ M. C. Frank et al.\ (2008); \ M. Lehtonen et al.\ (2018)"])
         with self.voiceover(
-            "The books and papers behind this part are listed here and in the README. Steven Pinker's The Language "
-            "Instinct makes the case for an innate grammar, and Morten Christiansen and Nick Chater's The Language "
-            "Game makes the case against it. Read both."
+            "If you read one thing after this, make it Steven Pinker's The Language Instinct. Then read The "
+            "Language Game, which argues the opposite. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

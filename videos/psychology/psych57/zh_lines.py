@@ -161,8 +161,8 @@ ZH = {
         "这些内容会在哪里再出现。<bookmark mark='a'/>预测的大脑与身体的信号，是第58部分。计算精神病学是第59部分。聊天机器人与心智是第60部分。而第62部分的学位论文可以检验一项健康干预。",
     "Seven problems, with full solutions in this part's README. <bookmark mark='a'/> One finds ":
         "七道习题，完整的解答在这一部分的README里。<bookmark mark='a'/>一道求安慰剂效应。一道计算感受到的疼痛。一道统计预防的糖尿病病例。一道确定一项服务的规模。一道按依从性稀释一种药物的效应。一道问什么能说服一位怀疑开放标签安慰剂的人。最后带星号的一道，请你规划对一款心理健康应用的评估。如果想试一试，就在这里暂停。",
-    "The books and papers behind this part are listed here and in the README. Sapolsky's book i":
-        '这一部分所依据的书籍和论文列在这里，也列在README中。萨波尔斯基的书是了解压力与身体的最佳入门；贝内代蒂的书是关于安慰剂的参考书；克拉克的论文描述了一项统计自身结果的全国性服务。',
+    'If you read one thing after this, make it':
+        '看完之后如果只读一样，就读萨波尔斯基讲压力的书。它是了解压力与身体的最佳入门，而且很幽默。其余的都在卡片上，也在说明里。',
     "Psychology at work is complete. <bookmark mark='a'/> Seven parts took the science into coc":
         "工作中的心理学已经完成。<bookmark mark='a'/>七个部分把这门科学带进了驾驶舱、界面、办公室、教室、政府、法庭和诊所。<bookmark mark='b'/>第十三幕走向前沿，那里的问题都还悬而未决。它从“大脑是一台预测机器”这个想法开始。第58部分：高效、预测的大脑。",
 }

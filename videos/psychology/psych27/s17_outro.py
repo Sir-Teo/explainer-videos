@@ -134,9 +134,8 @@ class Outro(VoiceoverScene):
              r"A. M. Owen et al.\ (2006); \ M. M. Monti et al.\ (2010); \ A. G. Casali et al.\ (2013)",
              r"L. Melloni et al.\ (2021); \ Cogitate Consortium (2025)"])
         with self.voiceover(
-            "The books and papers behind this part are listed here and in the README. Weiskrantz's Blindsight is "
-            "still the best account of D.B., Dehaene's Consciousness and the Brain makes the case for the workspace, "
-            "and Anil Seth and Tim Bayne's review is the fairest short map of all the theories."
+            "If you read one thing after this, make it Anil Seth and Tim Bayne's review. It's the fairest short "
+            "map of all the theories. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

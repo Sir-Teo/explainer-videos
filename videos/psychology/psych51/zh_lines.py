@@ -167,8 +167,8 @@ ZH = {
         "这些内容会在哪里再次出现。<bookmark mark='a'/>菲茨定律和希克定律在第52部分变成界面的工程模型。工作中的选拔和培训是第53部分。第56部分把目击者列队辨认当作一项检测任务。而人监督会学习的机器，会在第60部分再次出现。",
     "Seven problems, with full solutions in this part's README. <bookmark mark='a'/> One applie":
         "七道习题，完整的解答在这一部分的README里。<bookmark mark='a'/>一道应用菲茨定律。一道求值守者的d撇和判断标准。一道问有多大比例的警报是真的。一道把四层奶酪叠起来。一道给任务负荷指数打分。一道求按时完成的接管比例。最后带星号的一道，请你为一台输液泵写安全论证中的人因部分。如果想试一试，就在这里暂停。",
-    'The books and papers behind this part are listed here and in the README. Wickens and colle':
-        '这一部分所依据的书籍和论文列在这里，也列在README中。威肯斯及同事的教科书是这一领域的参考书；里森的《人的差错》给了它词汇；德克尔的实地指南是关于“为什么这个动作在当时说得通”的最好的简短论证。',
+    'If you read one thing after this, make it':
+        '看完之后如果只读一样，就读德克尔的实地指南。为什么要问“这个动作在当时为何说得通”，它给出了最好的简短论证。其余的都在卡片上，也在说明里。',
     "Act Twelve has begun. <bookmark mark='a'/> This part put a person into a system and asked ":
         "第十二幕已经开始。<bookmark mark='a'/>这一部分把一个人放进一个系统，并追问系统应该在哪里弯曲。<bookmark mark='b'/>下一部分追问，心理学是否足够定量，可以用来做工程。二十世纪八十年代末，一家电话公司正要购买每通电话能节省几秒钟的工作站。一个在纸上搭建的操作员模型说，它们会更慢。第52部分：为心智而设计。",
 }

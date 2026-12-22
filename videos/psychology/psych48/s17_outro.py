@@ -156,9 +156,8 @@ class Outro(VoiceoverScene):
              r"D. E. Rumelhart, \ J. L. McClelland \& the PDP Group (1986)",
              r"M. Binz \& E. Schulz (2023); \ M. K. Eckstein et al.\ (2022)"])
         with self.voiceover(
-            "The books and papers behind this part are listed here and in the README. Farrell and Lewandowsky's book "
-            "teaches the craft; Lee and Wagenmakers teach the Bayesian version; and Wilson and Collins's ten rules fit "
-            "on a page and should be read before any fit."
+            "If you read one thing after this, make it Wilson and Collins's ten rules. They're short, and they "
+            "should be read before any fit. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

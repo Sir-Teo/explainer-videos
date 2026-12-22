@@ -168,9 +168,8 @@ class Outro(VoiceoverScene):
              r"M. A. Killingsworth, \ D. Kahneman \& B. Mellers (2023)",
              r"N. J. L. Brown, \ A. D. Sokal \& H. L. Friedman (2013)"])
         with self.voiceover(
-            "The books and papers behind this part are listed here and in the README. James's essay of 1884 is "
-            "short and still lively; Barrett's How Emotions Are Made is the case for construction, from its author; "
-            "and LeDoux's The Emotional Brain is the case for circuits, from his."
+            "If you read one thing after this, make it James's essay of 1884. It's short, and it's still lively. "
+            "The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

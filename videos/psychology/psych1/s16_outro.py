@@ -146,9 +146,8 @@ class Outro(VoiceoverScene):
              r"D. L. Woods et al., \emph{Front.\ Hum.\ Neurosci.}\ 9 (2015); \ A. Roelofs, \emph{Acta Psychologica} "
              r"191 (2018); \ R. W. Proctor \& D. W. Schneider (2018)"])
         with self.voiceover(
-            "The books and papers this part follows are listed here and in the README: Boring's and Danziger's "
-            "histories, Luce on response times, Marr and Dennett, and the original papers, from Kant's preface "
-            "to the 2018 reanalysis of Donders' notebook."
+            "If you read one thing after this, make it Kant's preface. It's a few pages long, and it's the dare "
+            "this whole series answers. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

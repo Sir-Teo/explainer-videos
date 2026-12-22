@@ -198,8 +198,8 @@ ZH = {
         "这些内容会在哪里回来。<bookmark mark='a'/>概念与类别，以及再次出现的企鹅，在下一部分。毕生的记忆是第31部分。恐惧、创伤及其治疗在第40部分。拟合与比较模型是第48部分。间隔、测验与课堂是第54部分。证人、列队辨认与法庭是第56部分。机器中的记忆是第60部分。",
     "Seven problems, with full solutions in this part's README. <bookmark mark='a'/> One fits the power law":
         "七道习题，完整解答在本部分的README中。<bookmark mark='a'/>一道拟合幂律并推导它的风险率。一道证明平均的结果。一道求解双存储模型。一道给分岔模型加入反馈。一道推导类别调整模型的最优权重。一道用开放数据合并言语遮蔽的重复研究。最后一道带星号，请你设计一项列队研究，能分辨反馈改变的是记忆本身，还是只改变了说法。想试试的话，就在这里暂停。",
-    "The books and papers behind this part are listed here and in the README. Daniel Schacter's":
-        '本部分背后的书籍和论文列在这里和README中。丹尼尔·沙克特的《记忆的七宗罪》是关于记忆如何出错的最好的简短导览；彼得·布朗、亨利·罗迪格和马克·麦克丹尼尔的《认知天性》把第五章和第六章变成了建议。',
+    'If you read one thing after this, make it':
+        '看完之后如果只读一样，就读丹尼尔·沙克特的《记忆的七宗罪》。它是了解记忆如何出错的最佳短途导览。其余的都在卡片上，也在说明里。',
     'Today the penguin taught a network to forget about robins.':
         "今天，企鹅让一个网络忘掉了知更鸟。<bookmark mark='a'/>下一次，它会提出一个更深的问题。<bookmark mark='b'/>企鹅是鸟吗？番茄是水果吗？对有些鸟你回答得比对另一些更快，而这种差异是理解概念是什么的关键：一个定义，一个平均，还是你遇到过的每个例子的记忆。这是第22部分：概念与类别。",
 }

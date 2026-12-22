@@ -149,8 +149,8 @@ class Outro(VoiceoverScene):
              r"D. Bernoulli (1738); \ J. Plateau (1872); \ L. L. Thurstone (1927)",
              r"Hl. de Vries (1943); \ A. Rose (1948)"])
         with self.voiceover(
-            "The books and papers behind this part are listed here and in the README. For doing "
-            "psychophysics yourself, Kingdom and Prins is the place to start."
+            "If you read one thing after this, make it Kingdom and Prins. It's the place to start for doing "
+            "psychophysics yourself. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

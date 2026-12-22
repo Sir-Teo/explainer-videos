@@ -149,9 +149,8 @@ class Outro(VoiceoverScene):
              r"R. M. Dawes (1979); \ W. M. Grove et al.\ (2000); \ S. Kapur et al.\ (2012)",
              r"M. Nichter (1981); \ B. N. Kaiser et al.\ (2015)"])
         with self.voiceover(
-            "The books and papers behind this part are listed here and in the README. Cahalan's The Great Pretender "
-            "is the investigation of Rosenhan; Meehl's book is short and still disturbing; and Shorter's A History "
-            "of Psychiatry tells the longer story from the asylums on."
+            "If you read one thing after this, make it Cahalan's The Great Pretender. It's a journalist's "
+            "investigation of the most famous study in this part. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

@@ -139,9 +139,8 @@ class Outro(VoiceoverScene):
              r"A. Almaatouq et al.\ (2024); \ J. C. Peterson et al.\ (2021); \ D. Borsboom et al.\ (2021)",
              r"J. C. Eichstaedt et al.\ (2015); \ N. J. L. Brown \& J. C. Coyne (2018)"])
         with self.voiceover(
-            "The books and papers behind this part are listed here and in the README. Salganik's book is the best "
-            "introduction to research with digital data; Yarkoni and Westfall's paper sets out prediction's case; "
-            "and Smaldino and McElreath's model shows how incentives shape methods."
+            "If you read one thing after this, make it Salganik's Bit by Bit. It's the best introduction to "
+            "research with digital data. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

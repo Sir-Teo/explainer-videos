@@ -136,10 +136,8 @@ class Outro(VoiceoverScene):
              r"T. W. Watts, \ G. J. Duncan \& H. Quan (2018); \ J. T. McGuire \& J. W. Kable (2013)",
              r"A. Shenhav, \ M. M. Botvinick \& J. D. Cohen (2013); \ R. Kurzban et al.\ (2013)"])
         with self.voiceover(
-            "The books and papers behind this part are listed here and in the README. Cannon's The Wisdom of the "
-            "Body is still a pleasure to read; Berridge and Morten Kringelbach's review is the best short account of "
-            "wanting and liking; and Mischel's own book on the marshmallow test is worth reading alongside the 2018 "
-            "replication."
+            "If you read one thing after this, make it Cannon's The Wisdom of the Body. It's still a pleasure to "
+            "read. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

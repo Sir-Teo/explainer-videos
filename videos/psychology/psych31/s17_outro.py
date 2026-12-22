@@ -164,10 +164,8 @@ class Outro(VoiceoverScene):
              r"L. L. Carstensen (2006); \ Y. Stern (2012)",
              r"G. Livingston et al.\ (2024); \ J. R. Flynn (1987)"])
         with self.voiceover(
-            "The books and papers behind this part are listed here and in the README. Romania's Abandoned Children, "
-            "by Nelson, Fox and Zeanah, tells the story of the Bucharest project; Schaie's book reports the Seattle "
-            "study; and Paul Baltes's 1987 paper sets out the propositions of lifespan psychology, including that "
-            "development is gain and loss at every age."
+            "If you read one thing after this, make it Romania's Abandoned Children, by Nelson, Fox and Zeanah. "
+            "It's a hard story, told with care. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

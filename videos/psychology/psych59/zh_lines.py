@@ -151,8 +151,8 @@ ZH = {
         "这些内容会在哪里再出现。<bookmark mark='a'/>人工的和人类的心智模型，是第60部分。由大团队和注册模型构成的下一个心理学，是第61部分。而第62部分的学位论文可以研究个体的测量。",
     "Seven problems, with full solutions in this part's README. <bookmark mark='a'/> One buys r":
         "七道习题，完整的解答在这一部分的README里。<bookmark mark='a'/>一道用试次换取信度。一道衰减一个相关。一道修复一个有泄漏的流程。一道解读一次稳定性检查。一道为一条选择规则的试验确定样本量。一道给一项小研究的相关加上区间。最后带星号的一道，请你设计一项对计算治疗靶点的检验。如果想试一试，就在这里暂停。",
-    "The books and papers behind this part are listed here and in the README. Peggy Series's pr":
-        '这一部分所依据的书籍和论文列在这里，也列在README中。佩姬·塞里斯的入门书是了解这些模型的最佳读物；雷迪什和戈登编的文集概览了这个领域；而休斯、马亚和弗兰克的综述阐述了两条路线。',
+    'If you read one thing after this, make it':
+        '看完之后如果只读一样，就读休斯、马亚和弗兰克的综述。它很短，讲清了你今天看到的两条路线。其余的都在卡片上，也在说明里。',
     "Two parts of the frontier are done. <bookmark mark='a'/> This one asked whether models of ":
         "前沿的两部分已经完成。<bookmark mark='a'/>这一部分追问心智模型能否走进门诊，发现这条路要经过测量。<bookmark mark='b'/>下一部分问的是另一种模型：会说话的机器。大型语言模型能告诉心理学什么，心理学又能告诉我们关于它们的什么？第60部分：心智与机器。",
 }

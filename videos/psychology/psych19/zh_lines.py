@@ -387,9 +387,8 @@ ZH = {
         "七道习题，完整解答在本部分的 README 中。<bookmark mark='a'/>一道做史密斯的算术。一道推导两个 K 公式。一道证明汤森的模仿。"
         "一道手算 SIMPLE 的可区分度。一道计算冯·米塞斯分布的精度。一道用普赛克看模型比较什么时候可以信任。最后一道带星号，"
         "请你设计一项能说服怀疑者的训练研究。想做的话，请在这里暂停。",
-    "The books and papers behind this part are listed here and in the README.":
-        "这一部分所依据的书和论文列在这里和 README 中。艾伦·巴德利的《工作记忆、思维与行动》是模型作者本人的经典论述；"
-        "马、侯赛因和贝斯的综述是精度与资源最清晰的入门。",
+    'If you read one thing after this, make it':
+        '看完之后如果只读一样，就读马、侯赛因和贝斯的综述。它很短，是理解精度与资源最清晰的入门。其余的都在卡片上，也在说明里。',
     "Working memory holds a few things for a few seconds.":
         "工作记忆把几样东西保持几秒钟。<bookmark mark='a'/>你所知道的其他一切都在别处。<bookmark mark='b'/>1885年，赫尔曼·艾宾浩斯"
         "独自一人编造了两千三百个无意义音节，花了数年时间学了又学，来测量记忆是怎样被存储和丢失的。这是第20部分：记忆，存储与提取。",

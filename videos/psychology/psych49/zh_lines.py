@@ -146,8 +146,8 @@ ZH = {
         "这些内容会在哪里再次出现。<bookmark mark='a'/>跨研究的证据分量就在下一部分，第50部分。预测的大脑是第58部分。计算精神病学及其对生物标志物的寻找是第59部分。大脑与机器的比较是第60部分。",
     "Seven problems, with full solutions in this part's README.":
         "七道习题，完整的解答在这一部分的README里。<bookmark mark='a'/>一道数流程。一道计算群体t值。一道求邦费罗尼阈值。一道计算每分钟比特数。一道衰减一个相关。一道解释一次泄漏。最后一道带星号，请你规划一项值得被相信的大脑与行为研究。如果你想试试，就在这里暂停。",
-    'The books and papers behind this part are listed here and in the README.':
-        "这一部分背后的书和论文列在这里，也列在README里。波尔德拉克、芒福德和尼科尔斯讲授功能磁共振的分析流程；史蒂文·勒克的书是ERP的标准著作；而那篇七十个团队的论文，是支持注册分析的最好的单篇论证。",
+    'If you read one thing after this, make it':
+        '看完之后如果只读一样，就读那篇七十个团队的论文。要论证为什么应该预先注册分析，没有比它更好的了。其余的都在卡片上，也在说明里。',
     'Six parts of the graduate toolkit done.':
         "研究生工具箱完成了六个部分。<bookmark mark='a'/>这一部分跟随大脑的数据，从扫描仪一直走到主张。<bookmark mark='b'/>接下来是整个文献。一个监管机构掌握着七十四项抗抑郁药试验的注册结果，而期刊讲的是另一个故事。一个文献说了什么，它说的话能被信任吗？第50部分：证据的分量。",
 }

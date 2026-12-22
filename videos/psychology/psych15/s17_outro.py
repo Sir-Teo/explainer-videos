@@ -138,8 +138,8 @@ class Outro(VoiceoverScene):
              r"J. D. Levine et al.\ (1978); \ L. Buck \& R. Axel (1991); \ C. Bushdid et al.\ (2014)",
              r"R. C. Gerkin \& J. B. Castro (2015); \ M. Meister (2015); \ S. G. Kujawa \& M. C. Liberman (2009)"])
         with self.voiceover(
-            "The books and papers behind this part are listed here and in the README. Brian Moore's Introduction to the "
-            "Psychology of Hearing is the place to start."
+            "If you read one thing after this, make it Brian Moore's Introduction to the Psychology of Hearing. "
+            "It starts where this part did, with a sound in the air. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

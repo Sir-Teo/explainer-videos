@@ -158,10 +158,8 @@ class Outro(VoiceoverScene):
              r"R. A. Klein et al.\ (2018); \ D. J. Simons, \ Y. Shoda \& D. S. Lindsay (2017); \ M. Muthukrishna et "
              r"al.\ (2020)"])
         with self.voiceover(
-            "The books and papers behind this part are listed here and in the README. Henrich's The WEIRDest People "
-            "in the World is the long version of the historical argument; Boyd and Richerson's book is the "
-            "mathematics of cultural evolution; and Nisbett's The Geography of Thought is the case for analytic and "
-            "holistic thinking, to be read alongside this part's cautions."
+            "If you read one thing after this, make it Henrich's The WEIRDest People in the World. It's the long "
+            "version of the historical argument. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

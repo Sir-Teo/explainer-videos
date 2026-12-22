@@ -163,9 +163,8 @@ class Outro(VoiceoverScene):
              r"R. J. Mislevy (1991); \ D. J. Weiss (1982); \ H. Wainer (2000)",
              r"A. T. Corbett \& J. R. Anderson (1995); \ C. Piech et al.\ (2015)"])
         with self.voiceover(
-            "The books and papers behind this part are listed here and in the README. Susan Embretson and Steven "
-            "Reise's book is the friendliest introduction for psychologists; Frederic Lord's is the classic; and van "
-            "der Linden's handbook covers every model in this part and many more."
+            "If you read one thing after this, make it Embretson and Reise's book on item response theory. It's "
+            "the friendliest introduction for psychologists. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

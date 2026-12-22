@@ -166,9 +166,8 @@ class Outro(VoiceoverScene):
              r"M. Kosinski et al.\ (2013); \ W. Youyou et al.\ (2015); \ S. C. Matz et al.\ (2017)",
              r"S. O. Lilienfeld, \ J. M. Wood \& H. N. Garb (2000)"])
         with self.voiceover(
-            "The books and papers behind this part are listed here and in the README. David Funder's textbook, The "
-            "Personality Puzzle, is the clearest guide to the field and to the person-situation debate; Mischel's "
-            "1968 book is the challenge itself; and Allport and Odbert's monograph is where the words came from."
+            "If you read one thing after this, make it David Funder's The Personality Puzzle. It's the clearest "
+            "guide to the field, and to its long argument. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

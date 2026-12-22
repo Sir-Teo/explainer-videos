@@ -162,9 +162,8 @@ class Outro(VoiceoverScene):
              r"R. E. Heyman \& A. M. Smith Slep (2001); \ C. Hazan \& P. Shaver (1987)",
              r"D. M. Buss (1989); \ K. V. Walter et al.\ (2020); \ J. Holt-Lunstad et al.\ (2010, \ 2015)"])
         with self.voiceover(
-            "The books and papers behind this part are listed here and in the README. Camerer's Behavioral Game "
-            "Theory is the field's handbook; Axelrod's book is the tournament and what he made of it; and Finkel "
-            "and colleagues' review of online dating weighs the matching algorithms against the evidence."
+            "If you read one thing after this, make it Axelrod's The Evolution of Cooperation. It's the "
+            "tournament, and what he made of it. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

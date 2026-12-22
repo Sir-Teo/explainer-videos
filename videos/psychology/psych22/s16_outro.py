@@ -141,8 +141,8 @@ class Outro(VoiceoverScene):
              r"G. L. Murphy \& D. L. Medin (1985); \ F. C. Keil (1989); \ S. A. Gelman \& E. M. Markman (1986)",
              r"T. K. Landauer \& S. T. Dumais (1997); \ A. Caliskan et al.\ (2017); \ R. Marjieh et al.\ (2024)"])
         with self.voiceover(
-            "The books and papers behind this part are listed here and in the README. Gregory Murphy's The Big Book "
-            "of Concepts is the field's best guide, honest about what each theory can and can't do."
+            "If you read one thing after this, make it Gregory Murphy's The Big Book of Concepts. It's honest "
+            "about what each theory can and can't do. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

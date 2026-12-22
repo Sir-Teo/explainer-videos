@@ -123,9 +123,8 @@ class Outro(VoiceoverScene):
              r"M. J. Lambert et al.\ (2018); \ D. Chibanda et al.\ (2016)",
              r"A. J. Crum \& E. J. Langer (2007); \ R. H. Rosenman et al.\ (1975)"])
         with self.voiceover(
-            "The books and papers behind this part are listed here and in the README. Sapolsky's book is the best "
-            "introduction to stress and the body; Benedetti's is the reference on placebo; and Clark's paper describes "
-            "a national service that counts its outcomes."
+            "If you read one thing after this, make it Sapolsky's book on stress. It's the best introduction to "
+            "stress and the body, and it's funny. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

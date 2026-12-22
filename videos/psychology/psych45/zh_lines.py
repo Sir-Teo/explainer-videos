@@ -128,8 +128,8 @@ ZH = {
         "这些内容会在哪里再次出现。<bookmark mark='a'/>问题与回答之间发生了什么，就在下一部分，第46部分。随时间变化的能力和学习是第47部分。拟合行为模型是第48部分。把整个文献当作证据来阅读是第50部分。",
     "Seven problems, with full solutions in this part's README.":
         "七道习题，完整的解答在这一部分的README里。<bookmark mark='a'/>一道计算拉施概率。一道求一道题的信息量。一道求一份测验的标准误。一道手工验证充分性。一道链接两份试卷。一道运行一步知识追踪。最后一道带星号，请你设计一份在两种语言中效果相同的自适应问卷。如果你想试试，就在这里暂停。",
-    'The books and papers behind this part are listed here and in the README.':
-        "这一部分背后的书和论文列在这里，也列在README里。苏珊·恩布雷森和史蒂文·赖斯的书是给心理学家最友好的入门；弗雷德里克·洛德的书是经典；范德林登主编的手册涵盖了这一部分的每个模型，还有更多。",
+    'If you read one thing after this, make it':
+        '看完之后如果只读一样，就读恩布雷森和赖斯讲项目反应理论的书。对心理学家来说，它是最友好的入门。其余的都在卡片上，也在说明里。',
     'Two parts of the graduate toolkit done.':
         "研究生工具箱完成了两个部分。<bookmark mark='a'/>这一部分把回答了不同问题的人放到了同一把尺子上。<bookmark mark='b'/>接下来是回答本身。如何把“我更喜欢这个”变成一个数字，在问题和回答之间又发生了什么？第46部分：标度、调查与选择。",
 }

@@ -150,9 +150,8 @@ class Outro(VoiceoverScene):
              r"S. T. Higgins et al.\ (1991); \ A. Hviid et al.\ (2019); \ E. Pellicano \& D. Burr (2012)",
              r"MTA Cooperative Group (1999); \ T. J. Layton et al.\ (2018)"])
         with self.voiceover(
-            "The books and papers behind this part are listed here and in the README. Uta Frith's Autism: Explaining "
-            "the Enigma is a clear account of the science; Richard Gregory's Eye and Brain is the classic on "
-            "perception as hypothesis; and Barlow, Durand and Hofmann's textbook covers the conditions."
+            "If you read one thing after this, make it Uta Frith's Autism: Explaining the Enigma. It's a clear "
+            "account of the science. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

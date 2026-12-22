@@ -139,9 +139,8 @@ class Outro(VoiceoverScene):
              r"P. W. Cheng (1997); \ T. L. Griffiths \& J. B. Tenenbaum (2006); \ H. A. Simon (1955)",
              r"G. Ganis \& R. Kievit (2015); \ T. Webb et al.\ (2023); \ S. LeGris et al.\ (2024)"])
         with self.voiceover(
-            "The books and papers behind this part are listed here and in the README. Newell and Simon's Human "
-            "Problem Solving is where the field's methods began, and Phil Johnson-Laird's How We Reason is the best "
-            "single book on deduction by people rather than by logicians."
+            "If you read one thing after this, make it Phil Johnson-Laird's How We Reason. It's about deduction "
+            "by people, not by logicians. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

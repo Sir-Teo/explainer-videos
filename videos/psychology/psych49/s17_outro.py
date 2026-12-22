@@ -158,9 +158,8 @@ class Outro(VoiceoverScene):
              r"A. P. Georgopoulos et al.\ (1982); \ J. R. Wolpaw et al.\ (2002)",
              r"S. Marek et al.\ (2022); \ M. L. Elliott et al.\ (2020); \ E. Jonas \& K. P. Kording (2017)"])
         with self.voiceover(
-            "The books and papers behind this part are listed here and in the README. Poldrack, Mumford and Nichols "
-            "teach the fMRI pipeline; Steven Luck's book is the standard for ERPs; and the seventy-team paper is the "
-            "best single argument for registering an analysis."
+            "If you read one thing after this, make it the seventy-team paper. It's the best single argument for "
+            "registering an analysis. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

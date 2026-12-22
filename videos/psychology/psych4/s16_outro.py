@@ -147,8 +147,8 @@ class Outro(VoiceoverScene):
              r"R. A. Klein et al.\ (2014, 2018); \ C. F. Camerer et al.\ (2018); \ A. Dreber et al.\ (2015); \ "
              r"A. M. Scheel, M. Schijen \& D. Lakens (2021)"])
         with self.voiceover(
-            "The books and papers behind this part are listed here and in the README. If you read one, read "
-            "Simmons, Nelson and Simonsohn. It's short, it's funny, and it changed how a science works."
+            "If you read one thing after this, make it Simmons, Nelson and Simonsohn. It's short, it's funny, and "
+            "it changed how a science works. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

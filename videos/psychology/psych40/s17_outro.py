@@ -151,9 +151,8 @@ class Outro(VoiceoverScene):
              r"A. Caspi et al.\ (2003); \ R. C. Culverhouse et al.\ (2018); \ R. Border et al.\ (2019)",
              r"J. F. J. Cade (1949); \ J. C. Franklin et al.\ (2017)"])
         with self.voiceover(
-            "The books and papers behind this part are listed here and in the README. Barlow, Durand and Hofmann's "
-            "textbook covers the disorders; Beck's book is the founding statement of cognitive therapy; and Brown "
-            "and Harris's Social Origins of Depression is still the model of how to study life events."
+            "If you read one thing after this, make it Brown and Harris's Social Origins of Depression. It's "
+            "still the model of how to study what happens in a life. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

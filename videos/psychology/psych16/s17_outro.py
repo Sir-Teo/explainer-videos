@@ -138,8 +138,8 @@ class Outro(VoiceoverScene):
              r"J. Garcia \& R. A. Koelling (1966); \ K. \& M. Breland (1961); \ A. Bandura et al.\ (1961)",
              r"T. Maes et al.\ (2016); \ C. J. Mitchell et al.\ (2009); \ S. J. Gershman et al.\ (2010)"])
         with self.voiceover(
-            "The books and papers behind this part are listed here and in the README. Mark Bouton's Learning and "
-            "Behavior is the place to start."
+            "If you read one thing after this, make it Mark Bouton's Learning and Behavior. It's kind to "
+            "beginners. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

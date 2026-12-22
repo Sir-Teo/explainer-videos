@@ -166,10 +166,8 @@ class Outro(VoiceoverScene):
              r"J. R. Flynn (1987); \ S. J. Ritchie \& E. M. Tucker-Drob (2018)",
              r"J. M. Wicherts et al.\ (2004); \ J. E. Lewis et al.\ (2011)"])
         with self.voiceover(
-            "The books and papers behind this part are listed here and in the README. Ian Deary's short "
-            "introduction is the clearest overview of the evidence; John Carroll's survey is the reference for the "
-            "structure of abilities; and James Flynn's What Is Intelligence? asks what the rise in scores across "
-            "generations means."
+            "If you read one thing after this, make it Ian Deary's very short introduction. It's the clearest "
+            "overview of the evidence. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

@@ -157,8 +157,8 @@ ZH = {
         "这些内容会在哪里再次出现。<bookmark mark='a'/>学习与培训是第54部分。大规模的激励、默认选项和助推是第55部分。法庭上的测验与判断是第56部分。算法中的公平会在第60部分再次出现。",
     "Seven problems, with full solutions in this part's README. <bookmark mark='a'/> One correc":
         "七道习题，完整的解答在这一部分的README里。<bookmark mark='a'/>一道对一个效度做两次校正。一道计算效用。一道应用五分之四规则。一道求组合的效度。一道对面试评分者使用斯皮尔曼-布朗公式。一道问什么时候需要校正。最后带星号的一道，请你为一个你熟悉的岗位设计一套选拔系统。如果想试一试，就在这里暂停。",
-    'The books and papers behind this part are listed here and in the README. Cronbach and Gles':
-        '这一部分所依据的书籍和论文列在这里，也列在README中。克龙巴赫和格莱泽的书把选拔变成了决策理论；施密特和亨特，以及萨基特及同事，是应当放在一起读的两篇总结；莱维特和李斯特展示了一个著名的故事在它自己的数据中是什么样子。',
+    'If you read one thing after this, make it':
+        '看完之后如果只读一样，就读萨基特及同事的总结，并和施密特与亨特更早的那篇对照着读。你会看到一个领域怎样纠正自己。其余的都在卡片上，也在说明里。',
     "Three parts of Act Twelve are done. <bookmark mark='a'/> This one predicted who would do a":
         "第十二幕的三部分已经完成。<bookmark mark='a'/>这一部分预测谁会把一份工作做好，发现诚实的数字比故事要小。<bookmark mark='b'/>下一部分走进学校。为什么感觉最好的学习习惯效果最差？第54部分：学习的科学。",
     "Here's one structured question, worked.":

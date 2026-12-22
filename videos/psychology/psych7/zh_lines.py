@@ -510,9 +510,8 @@ ZH = {
         "一道让你算出自己的盲点落在哪里。一道把一位病人和8位对照比较，再和30位比较。"
         "一道用Psyche的大脑模块搭一个结构，并跑一项损伤研究。最后带星号的一道，是前沿的那个问题。"
         "想试一试的话，可以在这里暂停。",
-    "The books and papers behind this part are listed here and in the README. If you read one":
-        "这一部分所依据的书和论文列在这里，也列在README里。如果只读一本，就读麦克米伦写盖奇的那本。"
-        "它讲的是一个个案怎样变成一个传说。",
+    'If you read one thing after this, make it':
+        '看完之后如果只读一样，就读麦克米伦写盖奇的那本书。它讲的是一个个案怎样变成一个传说。其余的都在卡片上，也在说明里。',
     "So now the machine has a map. <bookmark mark='a'/> Parts with different jobs":
         "现在，这台机器有了一张地图。<bookmark mark='a'/>分工不同的部件，部件之间的电缆，"
         "还有一套判断一项任务需要哪个部件的逻辑。但是这一切都来自坏掉的大脑，来自没有人选择的事故。"

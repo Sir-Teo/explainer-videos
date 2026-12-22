@@ -377,8 +377,8 @@ ZH = {
         "七道习题，完整的解答在这一部分的README里。<bookmark mark='a'/>一道问两个观察者是看得不同还是决定得不同。"
         "一道推导理想的判断标准。一道证明ROC下的面积是什么。一道求阳性结果在什么时候变成抛硬币。一道展示高阈限模型成立时d撇会怎样。"
         "一道用普赛克的检测模块检验方差是否不等。最后一道带星号，是前沿的问题。想试试的话，就在这里暂停。",
-    "The books and papers behind this part are listed here":
-        "这一部分背后的书和论文都列在这里，也列在README里。想自己做，麦克米伦和克里尔曼的用户指南是起点。",
+    'If you read one thing after this, make it':
+        '看完之后如果只读一样，就读麦克米伦和克里尔曼的用户指南。想自己动手做，它就是起点。其余的都在卡片上，也在说明里。',
     "So a report can be taken apart into seeing and saying":
         "所以，一份报告可以拆成看见和说出，而看见有一个数。<bookmark mark='a'/>这就引出了下一个问题：看见是由什么构成的？"
         "<bookmark mark='b'/>1942年，三位研究者坐在一间暗室里，问一个人最少能看见多少个光量子。答案是寥寥几个，"

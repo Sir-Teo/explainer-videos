@@ -477,9 +477,8 @@ ZH = {
         "弄清楚少睡的一夜为什么不是一小时还一小时。一道比较每晚6小时的两个星期和每晚7小时的两个星期。"
         "一道往受体上填药，有阻断剂的和没有阻断剂的。一道算咖啡和酒精的账。一道用Psyche的body模块，"
         "找出那座钟跟得上什么样的昼夜。最后一道带星号，是前沿的问题。想试一试的话，在这里暂停。",
-    "The books and papers behind this part are listed here and in the README.":
-        "这一部分依据的书和论文列在这里，也列在README里。克莱特曼自己的书今天仍然值得翻开，"
-        "而阿瑟林斯基的论文只有两页。",
+    'If you read one thing after this, make it':
+        '看完之后如果只读一样，就读阿瑟林斯基的论文。它只有两页，却开创了一个领域。其余的都在卡片上，也在说明里。',
     "That finishes the second act. Six parts on the wet machine":
         "第二幕到此结束。6个部分讲的都是那台湿的机器：神经元，突触和回路，大脑，读大脑的仪器，"
         "让大脑各不相同的基因，以及现在讲的、大脑所住的身体。<bookmark mark='a'/>从这里起，这个系列回到心理学开始的地方："

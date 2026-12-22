@@ -161,10 +161,8 @@ class Outro(VoiceoverScene):
              r"A. N. Meltzoff \& M. K. Moore (1977); \ J. Oostenbroek et al.\ (2016)",
              r"H. F. Harlow (1958); \ M. D. S. Ainsworth et al.\ (1978); \ R. M. P. Fearon et al.\ (2010)"])
         with self.voiceover(
-            "The books and papers behind this part are listed here and in the README. Piaget's The Construction of "
-            "Reality in the Child is where the A-not-B error begins; The Scientist in the Crib, by Alison Gopnik, "
-            "Andrew Meltzoff and Patricia Kuhl, is the case for infants as learners; and Spelke and Kinzler's short "
-            "review sets out core knowledge."
+            "If you read one thing after this, make it The Scientist in the Crib, by Gopnik, Meltzoff and Kuhl. "
+            "You'll never look at a baby the same way. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

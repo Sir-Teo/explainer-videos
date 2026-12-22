@@ -103,9 +103,8 @@ class Outro(VoiceoverScene):
              r"D. H. Hoffman et al., \ the independent review for the American Psychological Association (2015)",
              r"A. M. Scheel et al.\ (2021); \ C. K. Soderberg et al.\ (2021)"])
         with self.voiceover(
-            "The books and papers behind this part are listed here and in the README. Chambers's book is the best "
-            "account of what went wrong and of registered reports; the Belmont Report is short and still the "
-            "foundation of research ethics; and Kant's preface is where this series began."
+            "If you read one thing after this, make it the Belmont Report. It's short, and it's still the "
+            "foundation of research with people. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

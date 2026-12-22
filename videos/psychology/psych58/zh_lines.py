@@ -147,8 +147,8 @@ ZH = {
         "这些内容会在哪里再出现。<bookmark mark='a'/>精神病学中的先验与精确度是第59部分。从情境中的例子学习的机器是第60部分。而第62部分的学位论文可以检验一个原理。",
     "Seven problems, with full solutions in this part's README. <bookmark mark='a'/> One applie":
         "七道习题，完整的解答在这一部分的README里。<bookmark mark='a'/>一道应用劳克林的规则。一道设计一个白化滤波器。一道计算一个归一化的反应。一道手算变分推断。一道统计样本的多数。一道问什么能构成反对自由能原理的证据。最后带星号的一道，请你把预测编码和适应区分开来。如果想试一试，就在这里暂停。",
-    'The books and papers behind this part are listed here and in the README. Hyvarinen, Hurri ':
-        '这一部分所依据的书籍和论文列在这里，也列在README中。许韦里宁、胡里和霍耶的书是了解自然图像统计的最佳入门；达扬和阿博特的书是理论神经科学的标准教材；帕尔、佩祖洛和弗里斯顿的书从作者的角度阐述了主动推断。',
+    'If you read one thing after this, make it':
+        '看完之后如果只读一样，就读许韦里宁、胡里和霍耶讲自然图像统计的书。它是这方面最好的入门。其余的都在卡片上，也在说明里。',
     "The first part of the frontier is done. <bookmark mark='a'/> It asked whether one principl":
         "前沿的第一部分已经完成。<bookmark mark='a'/>它追问一个原理能否解释心智，发现有几个原理能解释知觉的很大一部分。<bookmark mark='b'/>下一部分把这些模型带进门诊：学习率、先验和精确度，作为疾病可能所在的地方。第59部分：计算精神病学。",
 }

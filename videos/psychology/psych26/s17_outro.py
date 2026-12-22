@@ -142,10 +142,8 @@ class Outro(VoiceoverScene):
              r"R. Hertwig et al.\ (2004); \ N. Stewart, \ N. Chater \& G. D. A. Brown (2006)",
              r"J. C. Peterson et al.\ (2021); \ K. Ruggeri et al.\ (2020); \ F. Lieder \& T. L. Griffiths (2020)"])
         with self.voiceover(
-            "The books and papers behind this part are listed here and in the README. Kahneman's Thinking, Fast "
-            "and Slow is the classic account from one side, to be read with its own published errata, and "
-            "Gigerenzer's Simple Heuristics That Make Us Smart from the other. Peter Wakker's book is the "
-            "mathematics of prospect theory in full."
+            "If you read one thing after this, make it Kahneman's Thinking, Fast and Slow. Then read Gigerenzer, "
+            "who disagrees. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

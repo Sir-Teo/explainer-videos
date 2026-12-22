@@ -165,8 +165,8 @@ ZH = {
         "这些内容会在哪里再次出现。<bookmark mark='a'/>治疗是否有效、哪种有效，是下一部分，第42部分。精度，正式地讲，是第58部分高效的、预测性的大脑。而在一个人身上测量这些旋钮，是第59部分的计算精神病学。",
     "Seven problems, with full solutions in this part's README.":
         "七道习题，完整的解答在这一部分的README里。<bookmark mark='a'/>一道计算凹面具。一道求一个先验的最佳强度。一道为雷迪什模型中药物的价值求界。一道找出一次偏好反转。一道计算异常显著性。一道算出注意缺陷多动障碍的诊断率中有多少来自相对年龄。最后一道带星号，请你设计一项研究，能把特质和状态区分开。如果你想试试，就在这里暂停。",
-    'The books and papers behind this part are listed here and in the README.':
-        "这一部分背后的书和论文列在这里，也列在README里。乌塔·弗里斯的《孤独症：解开谜团》是对这门科学的清晰叙述；理查德·格雷戈里的《眼与脑》是把知觉看作假设的经典之作；而巴洛、杜兰德和霍夫曼的教科书涵盖了这些状况。",
+    'If you read one thing after this, make it':
+        '看完之后如果只读一样，就读乌塔·弗里斯的《孤独症：解开谜团》。它对相关科学讲得很清楚。其余的都在卡片上，也在说明里。',
     'Act Ten closes with a question about the treatments themselves.':
         "第十幕以一个关于治疗本身的问题收尾。<bookmark mark='a'/>这一部分把本系列的模型当作一种语言，用来描述精神病性障碍、成瘾和发育。<bookmark mark='b'/>下一部分要问，任何人怎么能知道谈话是否有帮助：艾森克的挑战，为回答它而发明的方法，以及什么对谁有效。第42部分：治疗有效吗？",
 }

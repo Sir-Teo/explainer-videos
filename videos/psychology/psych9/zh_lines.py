@@ -507,8 +507,8 @@ ZH = {
         "一道数一数一百万次检验里的误报，并问一个分数对一个人说明了什么。"
         "一道用Psyche的基因模块去打破双胞胎设计，并重现家庭内部的那个差距。最后带星号的一道，是前沿的那个问题。"
         "想试一试的话，可以在这里暂停。",
-    "The books and papers behind this part are listed here and in the README. Turkheimer's":
-        "这一部分所依据的书和论文列在这里，也列在README里。特克海默的三条定律只有五页，是最值得先读的五页。",
+    'If you read one thing after this, make it':
+        '看完之后如果只读一样，就读特克海默的三条定律。它只有五页，是最值得先读的五页。其余的都在卡片上，也在说明里。',
     "So that's where the differences between people come from":
         "所以，就目前所能说的，人与人之间的差异是这样来的：一部分来自基因，来自共同家庭的比你以为的少，"
         "还有不少两者都不是。<bookmark mark='a'/>但是一个人和他自己也不一样。同一个心灵，下午四点和凌晨四点不一样，"

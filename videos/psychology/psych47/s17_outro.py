@@ -146,9 +146,8 @@ class Outro(VoiceoverScene):
              r"P. Kuppens et al.\ (2010); \ E. Dejonckheere et al.\ (2019)",
              r"M. Scheffer et al.\ (2009); \ I. A. van de Leemput et al.\ (2014)"])
         with self.voiceover(
-            "The books and papers behind this part are listed here and in the README. Niall Bolger and "
-            "Jean-Philippe Laurenceau's book teaches diary data; Gelman and Hill teach multilevel models by example; "
-            "and Snijders and Bosker is the standard reference."
+            "If you read one thing after this, make it Bolger and Laurenceau's book on diary studies. It teaches "
+            "the methods of this part with real data. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

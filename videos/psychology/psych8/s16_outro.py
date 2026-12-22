@@ -154,8 +154,8 @@ class Outro(VoiceoverScene):
              r"A. M. Owen et al.\ (2010); \ G. Ganis et al.\ (2011); \ A. T. Barker et al.\ (1985)",
              r"M. L. Elliott et al.\ (2020); \ S. Marek et al.\ (2022); \ J. Tang et al.\ (2023)"])
         with self.voiceover(
-            "The books and papers behind this part are listed here and in the README. The salmon poster is "
-            "one page long, and it's the most useful page in the field."
+            "If you read one thing after this, make it the salmon poster. It's one page long, and it's the most "
+            "useful page in the field. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

@@ -139,8 +139,8 @@ class Outro(VoiceoverScene):
              r"J. M. Wolfe, T. S. Horowitz \& N. M. Kenner (2005); \ M. S. Fleck \& S. R. Mitroff (2007)",
              r"B. Maniscalco \& H. Lau (2012); \ L. Mickes, H. D. Flowe \& J. T. Wixted (2012)"])
         with self.voiceover(
-            "The books and papers behind this part are listed here and in the README. Macmillan and Creelman's user's "
-            "guide is the place to start for doing it yourself."
+            "If you read one thing after this, make it Macmillan and Creelman's user's guide. It's the place to "
+            "start for doing it yourself. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

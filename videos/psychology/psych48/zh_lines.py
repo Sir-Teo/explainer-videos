@@ -122,8 +122,8 @@ ZH = {
         "这些内容会在哪里再次出现。<bookmark mark='a'/>大脑数据的模型就在下一部分，第49部分。跨研究的证据分量是第50部分。以恢复为先的计算精神病学是第59部分。作为心灵的语言模型是第60部分。",
     "Seven problems, with full solutions in this part's README.":
         "七道习题，完整的解答在这一部分的README里。<bookmark mark='a'/>一道计算softmax选择。一道更新一个值。一道计算对数似然。一道用BIC比较两个模型。一道对跳跃式学习者求平均。一道收缩一个学习率。最后一道带星号，请你为一个新任务的新模型规划全部检查。如果你想试试，就在这里暂停。",
-    'The books and papers behind this part are listed here and in the README.':
-        "这一部分背后的书和论文列在这里，也列在README里。法雷尔和莱万多夫斯基的书讲授这门技艺；李和瓦根马克斯讲授贝叶斯的版本；而威尔逊和柯林斯的十条规则写在一页纸上，在任何拟合之前都应该读一读。",
+    'If you read one thing after this, make it':
+        '看完之后如果只读一样，就读威尔逊和柯林斯的十条规则。它很短，做任何拟合之前都该先读一遍。其余的都在卡片上，也在说明里。',
     'Five parts of the graduate toolkit done.':
         "研究生工具箱完成了五个部分。<bookmark mark='a'/>这一部分打开了整个系列一直在用的拟合工具。<bookmark mark='b'/>接下来是大脑。七十个团队拿到同一个脑成像数据集，却得出了不同的答案。一张脑图要成为证据，必须满足什么条件？第49部分：为大脑数据建模。",
     'How many learners does it take to make a law?':

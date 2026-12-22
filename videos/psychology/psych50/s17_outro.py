@@ -155,9 +155,8 @@ class Outro(VoiceoverScene):
              r"K. Oberauer \& S. Lewandowsky (2019); \ T. Yarkoni (2022)",
              r"P. E. Smaldino \& R. McElreath (2016)"])
         with self.voiceover(
-            "The books and papers behind this part are listed here and in the README. Borenstein and colleagues teach "
-            "meta-analysis; Turner's paper is the clearest picture of a filter; and Meehl's essay of 1978 is still the "
-            "sharpest argument about what a significant result can show."
+            "If you read one thing after this, make it Meehl's essay of 1978. It's still the sharpest argument "
+            "about what a significant result can show. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

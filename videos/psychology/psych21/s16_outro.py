@@ -144,9 +144,8 @@ class Outro(VoiceoverScene):
              r"J. M. Talarico \& D. C. Rubin (2003); \ J. T. Wixted \& G. L. Wells (2017); \ B. Settles \& B. "
              r"Meeder (2016)"])
         with self.voiceover(
-            "The books and papers behind this part are listed here and in the README. Daniel Schacter's The Seven "
-            "Sins of Memory is the best short tour of how memory fails, and Make It Stick, by Peter Brown, Henry "
-            "Roediger and Mark McDaniel, turns chapters five and six into advice."
+            "If you read one thing after this, make it Daniel Schacter's The Seven Sins of Memory. It's the best "
+            "short tour of how memory fails. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

@@ -146,9 +146,8 @@ class Outro(VoiceoverScene):
              r"M. Cred\'e, M. C. Tynan \& P. D. Harms (2017); \ C. Hedge, G. Powell \& P. Sumner (2018); \ "
              r"J. K. Flake \& E. I. Fried (2020)"])
         with self.voiceover(
-            "The books and papers behind this part are listed here and in the README. Stevens's paper is four "
-            "pages long, and Spearman's of 1904 reads as if it had been written last year. Both are worth an "
-            "evening."
+            "If you read one thing after this, make it Stevens's paper on scales. It's four pages long, and it's "
+            "still argued about. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

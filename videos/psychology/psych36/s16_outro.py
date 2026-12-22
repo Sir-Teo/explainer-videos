@@ -156,9 +156,8 @@ class Outro(VoiceoverScene):
              r"T. F. Pettigrew \& L. R. Tropp (2006); \ E. L. Paluck et al.\ (2019, \ 2021); \ E. L. Paluck (2009)",
              r"D. Broockman \& J. Kalla (2016); \ E. H. Chang et al.\ (2019); \ B. K. Payne et al.\ (2017)"])
         with self.voiceover(
-            "The books and papers behind this part are listed here and in the README. Allport's book is where the "
-            "modern study of prejudice began; Perry's The Lost Boys is Robbers Cave from the archives; and "
-            "Blindspot is the case for implicit bias, by two of the IAT's creators, to read alongside its critics."
+            "If you read one thing after this, make it Allport's The Nature of Prejudice. It's where the modern "
+            "study of prejudice began. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

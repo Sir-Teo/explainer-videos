@@ -155,9 +155,8 @@ class Outro(VoiceoverScene):
              r"R. Saxe \& N. Kanwisher (2003); \ C. L. Baker, \ R. Saxe \& J. B. Tenenbaum (2009)",
              r"R. E. Nisbett \& T. D. Wilson (1977); \ P. Johansson et al.\ (2005); \ M. Kosinski (2024)"])
         with self.voiceover(
-            "The books and papers behind this part are listed here and in the README. Fiske and Taylor's Social "
-            "Cognition is the field's textbook; Festinger's book is where dissonance began; and Timothy Wilson's "
-            "Strangers to Ourselves is chapter eleven at book length."
+            "If you read one thing after this, make it Timothy Wilson's Strangers to Ourselves. It's chapter "
+            "eleven at book length. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

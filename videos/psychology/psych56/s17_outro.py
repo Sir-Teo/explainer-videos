@@ -121,9 +121,8 @@ class Outro(VoiceoverScene):
              r"S. Danziger et al.\ (2011); \ A. Gl\"ockner (2016)",
              r"A. Chouldechova (2017); \ J. Kleinberg et al.\ (2016)"])
         with self.voiceover(
-            "The books and papers behind this part are listed here and in the README. Garrett's book tells the "
-            "exoneration cases; Wixted and Wells's review is the modern account of confidence; and the 2020 "
-            "recommendations are the procedure."
+            "If you read one thing after this, make it Garrett's Convicting the Innocent. It tells the "
+            "exoneration cases one by one. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

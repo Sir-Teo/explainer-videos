@@ -149,8 +149,8 @@ ZH = {
         "这些内容会在哪里再次出现。<bookmark mark='a'/>选拔、培训和工作设计是第53部分。课堂中的学习与练习是第54部分。大规模的默认选项和助推是第55部分。心智与机器会在第60部分再次出现。",
     "Seven problems, with full solutions in this part's README. <bookmark mark='a'/> One adds k":
         "七道习题，完整的解答在这一部分的README里。<bookmark mark='a'/>一道把击键层次的操作符相加。一道把菲茨定律用于一个按钮。一道计算吞吐量。一道推演问题发现曲线。一道检验边际价值定理。一道计算对比度。最后带星号的一道，请你用三种方法规划对一个重新设计的页面的测试。如果想试一试，就在这里暂停。",
-    'The books and papers behind this part are listed here and in the README. Card, Moran and N':
-        '这一部分所依据的书籍和论文列在这里，也列在README中。卡德、莫兰和纽厄尔的书奠定了工程模型；诺曼的书是关于日常设计的经典；韦尔的书是关于可视化中知觉问题的最佳著作。',
+    'If you read one thing after this, make it':
+        '看完之后如果只读一样，就读诺曼的《日常事物的设计》。读过之后，你推门的感觉会不一样。其余的都在卡片上，也在说明里。',
     "Two parts of Act Twelve are done. <bookmark mark='a'/> This one designed the interface aro":
         "第十二幕的两部分已经完成。<bookmark mark='a'/>这一部分围绕人来设计界面。<bookmark mark='b'/>下一部分转向人本身：雇用谁、如何培训他们，以及什么让工作顺利。一项测试能预测谁会把一份工作做好吗？第53部分：工作中的人。",
 }

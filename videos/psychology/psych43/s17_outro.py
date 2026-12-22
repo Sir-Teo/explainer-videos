@@ -157,10 +157,8 @@ class Outro(VoiceoverScene):
              r"C. Allen \& D. M. A. Mehler (2019); \ A. M. Scheel et al.\ (2021)",
              r"J. J. Van Bavel et al.\ (2016); \ R. A. Klein et al.\ (2018)"])
         with self.voiceover(
-            "The books and papers behind this part are listed here and in the README. Chris Chambers's The Seven "
-            "Deadly Sins of Psychology tells why the reforms were needed; Daniel Lakens's online book teaches the "
-            "statistics of this part; and the published protocols of the multi-lab replications are models of how to "
-            "plan a study."
+            "If you read one thing after this, make it Chris Chambers's The Seven Deadly Sins of Psychology. It "
+            "tells why the reforms were needed. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

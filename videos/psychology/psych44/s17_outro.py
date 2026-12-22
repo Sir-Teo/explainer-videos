@@ -146,9 +146,9 @@ class Outro(VoiceoverScene):
              r"E. L. Hamaker, \ R. M. Kuiper \& R. P. P. P. Grasman (2015)",
              r"D. Borsboom \& A. O. J. Cramer (2013); \ J. Kruis \& G. Maris (2016)"])
         with self.voiceover(
-            "The books and papers behind this part are listed here and in the README. Rex Kline's textbook is the "
-            "standard course; Kenneth Bollen's is the mathematics; and Julia Rohrer's short paper on correlation and "
-            "causation is the best first read on what a diagram can and can't claim."
+            "If you read one thing after this, make it Julia Rohrer's short paper on correlation and causation. "
+            "It's the best first read on what a diagram can and can't claim. The rest are on the card, and in the "
+            "notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

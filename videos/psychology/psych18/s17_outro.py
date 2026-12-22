@@ -137,9 +137,8 @@ class Outro(VoiceoverScene):
              r"J. H. Reynolds \& D. J. Heeger (2009); \ C. Bundesen (1990); \ N. H. Mackworth (1948)",
              r"J. M. Wolfe et al.\ (2005); \ D. L. Strayer \& W. A. Johnston (2001); \ E. Ophir et al.\ (2009)"])
         with self.voiceover(
-            "The books and papers behind this part are listed here and in the README. Harold Pashler's The "
-            "Psychology of Attention is the classic text; Simons and Chabris's The Invisible Gorilla is the "
-            "readable one."
+            "If you read one thing after this, make it Chabris and Simons's The Invisible Gorilla. It's written "
+            "for everyone. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

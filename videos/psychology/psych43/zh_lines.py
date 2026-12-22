@@ -125,8 +125,8 @@ ZH = {
         "这些内容会在哪里再次出现。<bookmark mark='a'/>第十一幕接下来开始，从第44部分的潜变量开始。随时间变化的人是第47部分。阅读整个文献是第50部分。而本系列以第62部分的一篇学位论文结束，它的做法和这一部分一样。",
     "Seven problems, with full solutions in this part's README.":
         "七道习题，完整的解答在这一部分的README里。<bookmark mark='a'/>一道求d三十三。一道求一项原研究的功效。一道为一项单独研究确定样本量。一道计算重复贝叶斯因子。一道汇总两个实验室。一道计算一个多重宇宙及其假阳性。最后一道带星号，请你为网站上的斯特鲁普研究写一份预注册。如果你想试试，就在这里暂停。",
-    'The books and papers behind this part are listed here and in the README.':
-        "这一部分背后的书和论文列在这里，也列在README里。克里斯·钱伯斯的《心理学的七宗罪》讲述了为什么需要这些改革；丹尼尔·拉肯斯的在线书讲授了这一部分的统计学；而多实验室重复研究公开发表的方案，是如何规划一项研究的范本。",
+    'If you read one thing after this, make it':
+        '看完之后如果只读一样，就读克里斯·钱伯斯的《心理学的七宗罪》。它讲的是为什么需要那些改革。其余的都在卡片上，也在说明里。',
     'The degree is complete.':
         "学位完成了。<bookmark mark='a'/>四十三个部分，从康德的赌注，到一项值得被相信的研究。<bookmark mark='b'/>第十一幕开启研究生工具箱，从本系列每一份问卷背后的问题开始：它测量的是什么，你又怎么知道？第44部分：潜变量。",
     'Power is a curve, so draw it.':

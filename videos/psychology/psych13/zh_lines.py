@@ -422,8 +422,8 @@ ZH = {
         "七道习题，完整解答在本部分的README里。<bookmark mark='a'/>一道证明曲线的形状给出k。一道重做赫克特的算术，并问一个视杆细胞多常捕获两个。"
         "一道求镶嵌的极限和一个混叠频率。一道推导高斯差的峰值。一道用投影矩阵构造同色异谱。一道用普赛克的视觉模块，"
         "为一块现代显示屏的原色计算匹配函数。最后一道带星号，是前沿的问题。想试试的话，可以在这里暂停。",
-    "The books and papers behind this part are listed here and in the README.":
-        "这一部分背后的书和论文列在这里，也列在README里。要学其中的数学，从万德尔的《视觉基础》开始。",
+    'If you read one thing after this, make it':
+        '看完之后如果只读一样，就读万德尔的《视觉基础》。要学其中的数学，它就是起点。其余的都在卡片上，也在说明里。',
     "So the eye counts quanta, and sends the brain differences, filtered and compressed.":
         "所以，眼睛数光量子，并把经过滤波和压缩的差别送给大脑。<bookmark mark='a'/>但视网膜上的图像是平的，而且模棱两可："
         "无数个世界都可能产生它。<bookmark mark='b'/>下一次，两个方块送进你眼睛的光完全相同，看起来却截然不同。这不是看的失败。"

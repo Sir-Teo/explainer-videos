@@ -436,8 +436,8 @@ ZH = {
         "七道习题，完整解答在本部分的README里。<bookmark mark='a'/>一道手算这条规则。一道把它推导为梯度下降。一道证明它的渐近值就是关联。"
         "一道算出过度预期。一道从改善推导出匹配律。一道用普赛克修正模型关于复燃的错误。最后一道带星号，"
         "请你设计一个能把两种注意理论分开的实验。想试试的话，可以在这里暂停。",
-    "The books and papers behind this part are listed here and in the README.":
-        "这一部分背后的书和论文列在这里，也列在README里。从马克·布顿的《学习与行为》开始。",
+    'If you read one thing after this, make it':
+        '看完之后如果只读一样，就读马克·布顿的《学习与行为》。它对初学者很友好。其余的都在卡片上，也在说明里。',
     "That opens Act Four, on learning and memory.":
         "第四幕就此开场，讲学习与记忆。<bookmark mark='a'/>雷斯科拉和瓦格纳的规则是为试验写的，好像在信号开始和奖励之间什么都没发生。"
         "<bookmark mark='b'/>下一次，我们让时间回来，同一个观点，从预测的误差中学习，就变成了时间差分学习。"

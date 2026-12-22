@@ -152,8 +152,8 @@ class Outro(VoiceoverScene):
              r"E. A. Maguire et al.\ (2000); \ K. Woollett \& E. A. Maguire (2011); \ J. A. Nielsen et al.\ (2013)",
              r"J. R. Crawford \& D. C. Howell (1998); \ Y.-H. Mah et al.\ (2014)"])
         with self.voiceover(
-            "The books and papers behind this part are listed here and in the README. If you read one, make "
-            "it Macmillan on Gage. It's a lesson in how a case turns into a legend."
+            "If you read one thing after this, make it Macmillan on Gage. It's a lesson in how a case turns into "
+            "a legend. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

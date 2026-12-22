@@ -146,9 +146,9 @@ class Outro(VoiceoverScene):
              r"A. M. Oberbauer (2011)",
              r"J. de Quidt, J. Haushofer \& C. Roth (2018); \ J. M. Mitchell et al.\ (2021)"])
         with self.voiceover(
-            "The books and papers behind this part are listed here and in the README. Pfungst's own account of "
-            "the horse is in the public domain, and it's still one of the best descriptions there is of how to "
-            "investigate something."
+            "If you read one thing after this, make it Pfungst's own account of the horse. It's free, and it's "
+            "still one of the best descriptions there is of how to investigate something. The rest are on the "
+            "card, and in the notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

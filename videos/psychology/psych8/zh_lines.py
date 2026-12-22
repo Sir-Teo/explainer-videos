@@ -490,8 +490,8 @@ ZH = {
         "一道用回声搭出对一组事件的反应。一道为整个大脑做三文鱼的那道算术。"
         "一道用Psyche的成像模块，看循环挑选怎样依赖样本的大小。最后带星号的一道，是前沿的那个问题。"
         "想试一试的话，可以在这里暂停。",
-    "The books and papers behind this part are listed here and in the README. The salmon poster":
-        "这一部分所依据的书和论文列在这里，也列在README里。三文鱼的那张海报只有一页，却是这个领域里最有用的一页。",
+    'If you read one thing after this, make it':
+        '看完之后如果只读一样，就读三文鱼的那张海报。它只有一页，却是这个领域里最有用的一页。其余的都在卡片上，也在说明里。',
     "So now we have the machine's parts, a map of where they are":
         "现在，我们有了这台机器的部件，一张标出它们位置的地图，还有观看它们工作的仪器。<bookmark mark='a'/>"
         "到现在为止我们描述过的每一个大脑，都是泛指的大脑。但是这些大脑的主人彼此并不一样，"

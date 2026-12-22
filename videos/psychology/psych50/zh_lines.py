@@ -151,8 +151,8 @@ ZH = {
         "这些内容会在哪里再次出现。<bookmark mark='a'/>第十二幕“工作中的心理学”的每一部分都用这个标准来评判自己的做法。激励和科学的科学是第61部分。而这个系列以一篇必须达到这个标准的学位论文结束，那是第62部分。",
     "Seven problems, with full solutions in this part's README. <bookmark mark='a'/> One pools ":
         "七道习题，完整的解答在这一部分的README里。<bookmark mark='a'/>一道合并三项研究。一道求I平方。一道画出预测区间。一道应用GRIM。一道重新计算一个p值。一道决定当PET和朴素估计不一致时该报告什么。最后带星号的一道，请你为一个你怀疑被过滤了的文献规划一项元分析。如果想试一试，就在这里暂停。",
-    'The books and papers behind this part are listed here and in the README. Borenstein and co':
-        '这一部分所依据的书籍和论文列在这里，也列在README中。博伦斯坦及同事教的是元分析；特纳的论文是对过滤最清晰的描绘；米尔1978年的论文至今仍是关于一个显著结果能说明什么的最尖锐的论证。',
+    'If you read one thing after this, make it':
+        '看完之后如果只读一样，就读米尔1978年的文章。一个显著的结果究竟能说明什么，它至今仍是最犀利的论证。其余的都在卡片上，也在说明里。',
     "The graduate toolkit is complete. <bookmark mark='a'/> Seven parts built the methods a res":
         "研究生工具箱完成了。<bookmark mark='a'/>七个部分搭建了研究者在学位之后使用的方法，而这一部分把它们用在了文献本身。<bookmark mark='b'/>第十二幕把心理学带到工作中：驾驶舱和控制室、产品和办公室、教室、法庭和诊所。它从设计遇到第三幕到第六幕所讲的人的局限的地方开始。第51部分：人因学。",
 }

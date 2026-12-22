@@ -152,8 +152,8 @@ class Outro(VoiceoverScene):
              r"T. Graham Brown (1911); \ K. Matsuoka (1985); \ H. R. Wilson \& J. D. Cowan (1972)",
              r"X. Liu et al.\ (2012); \ E. H. Turner et al.\ (2008)"])
         with self.voiceover(
-            "The books and papers behind this part are listed here and in the README. Hebb's book is still "
-            "worth reading, seventy-five years on, for how much he got right from an armchair."
+            "If you read one thing after this, make it Hebb's book. It's worth it for how much he got right from "
+            "an armchair. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

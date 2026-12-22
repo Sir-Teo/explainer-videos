@@ -153,8 +153,8 @@ class Outro(VoiceoverScene):
              r"A. Kong et al.\ (2018); \ L. J. Howe et al.\ (2022); \ A. R. Martin et al.\ (2019)",
              r"E. Karavani et al.\ (2019); \ D. M. Buss (1989); \ A. A. S. Weir et al.\ (2002)"])
         with self.voiceover(
-            "The books and papers behind this part are listed here and in the README. Turkheimer's three "
-            "laws take five pages, and they're the best five pages to start with."
+            "If you read one thing after this, make it Turkheimer's three laws. They take five pages, and they're "
+            "the best five pages to start with. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

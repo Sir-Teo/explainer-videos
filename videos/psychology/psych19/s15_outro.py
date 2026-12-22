@@ -142,9 +142,8 @@ class Outro(VoiceoverScene):
              r"M. J. Kane et al.\ (2005); \ S. M. Jaeggi et al.\ (2008); \ T. S. Redick et al.\ (2013)",
              r"M. Melby-Lerv\aa{}g et al.\ (2016); \ D. J. Simons et al.\ (2016); \ C. R. Sims et al.\ (2012)"])
         with self.voiceover(
-            "The books and papers behind this part are listed here and in the README. Alan Baddeley's Working "
-            "Memory, Thought, and Action is the classic account by the model's author; Ma, Husain and Bays's review "
-            "is the clearest introduction to precision and resources."
+            "If you read one thing after this, make it Ma, Husain and Bays's review. It's short, and it's the "
+            "clearest way into precision and resources. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

@@ -153,8 +153,8 @@ ZH = {
         "这些内容会在哪里再出现。<bookmark mark='a'/>作为研究助手和模拟参与者的语言模型，以及写成代码的理论，是第61部分。第62部分的学位论文有一份注册过的分析。",
     "Seven problems, with full solutions in this part's README. <bookmark mark='a'/> One reads ":
         "七道习题，完整解答在这一部分的README里。<bookmark mark='a'/>一道解读一项污染测试。一道求样本量。一道区分两个模型。一道计算借助辅助工具时的准确率。一道追问哪些结论在硅基样本下站得住。一道追问一个微弱的关联是否可能要紧。最后一道带星号，请你设计一项心理健康聊天机器人的试验。如果你想试试，就在这里暂停。",
-    "The books and papers behind this part are listed here and in the README. Melanie Mitchell'":
-        '这一部分背后的书和论文列在这里，也列在README里。梅拉妮·米切尔的书清楚地介绍了AI能做什么、不能做什么；莱克及其同事的论文阐明了像人一样学习需要什么；拉万及其同事的论文提出了机器行为的科学。',
+    'If you read one thing after this, make it':
+        '看完之后如果只读一样，就读梅拉妮·米切尔的人工智能指南。这些机器能做什么、不能做什么，它讲得很清楚。其余的都在卡片上，也在说明里。',
     "Three parts of the frontier are done. <bookmark mark='a'/> This one turned psychology's me":
         "前沿的三个部分已经完成。<bookmark mark='a'/>这一部分把心理学的方法用在机器上，也用在与机器一起生活的人身上。<bookmark mark='b'/>下一部分把它们用在心理学自身。如果这个领域在今天被设计出来，有大团队、巨大的样本和写成代码的理论，它会是什么样子？第61部分：下一代心理学。",
 }

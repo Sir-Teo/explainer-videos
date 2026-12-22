@@ -138,9 +138,8 @@ class Outro(VoiceoverScene):
              r"G. D. Logan \& W. B. Cowan (1984); \ F. Verbruggen et al.\ (2019); \ P. G. Bissett et al.\ (2021)",
              r"D. Vickers (1979); \ R. Kiani \& M. N. Shadlen (2009); \ I. Krajbich et al.\ (2010)"])
         with self.voiceover(
-            "The books and papers behind this part are listed here and in the README. Duncan Luce's Response Times "
-            "is still the deepest single book on the subject, and Forstmann, Ratcliff and Wagenmakers's review is the "
-            "best short way into sequential sampling models today."
+            "If you read one thing after this, make it Forstmann, Ratcliff and Wagenmakers's review. It's the "
+            "best short way into the models you saw today. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

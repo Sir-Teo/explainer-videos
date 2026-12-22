@@ -135,9 +135,8 @@ class Outro(VoiceoverScene):
              r"A. M. Chekroud et al.\ (2016, \ 2024); \ R. J. DeRubeis et al.\ (2014)",
              r"E. J. Cole et al.\ (2022); \ G. M. Goodwin et al.\ (2022); \ T. R. Insel (2017)"])
         with self.voiceover(
-            "The books and papers behind this part are listed here and in the README. Peggy Series's primer is the "
-            "best introduction to the models; Redish and Gordon's volume surveys the field; and Huys, Maia and Frank's "
-            "review sets out the two routes."
+            "If you read one thing after this, make it Huys, Maia and Frank's review. It's short, and it sets out "
+            "the two routes you saw today. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

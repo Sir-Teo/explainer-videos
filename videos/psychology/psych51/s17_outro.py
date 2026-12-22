@@ -139,9 +139,8 @@ class Outro(VoiceoverScene):
              r"A. B. Haynes et al.\ (2009); \ D. R. Urbach et al.\ (2014)",
              r"D. Dawson \& K. Reid (1997)"])
         with self.voiceover(
-            "The books and papers behind this part are listed here and in the README. Wickens and colleagues' textbook "
-            "is the field's reference; Reason's Human Error gives it its vocabulary; and Dekker's field guide is the "
-            "best short argument for asking why an action made sense at the time."
+            "If you read one thing after this, make it Dekker's field guide. It's the best short argument for "
+            "asking why an action made sense at the time. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

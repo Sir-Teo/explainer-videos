@@ -137,9 +137,8 @@ class Outro(VoiceoverScene):
              r"E. A. Locke \& G. P. Latham (2002); \ E. P. Lazear (2000); \ U. Gneezy \& A. Rustichini (2000)",
              r"T. A. Judge et al.\ (2001); \ A. Edmondson (1999); \ N. Bloom et al.\ (2015)"])
         with self.voiceover(
-            "The books and papers behind this part are listed here and in the README. Cronbach and Gleser's book turned "
-            "selection into decision theory; Schmidt and Hunter, and Sackett and colleagues, are the two summaries to "
-            "read side by side; and Levitt and List show how a famous story looks in its own data."
+            "If you read one thing after this, make it Sackett and colleagues' summary, beside the older one by "
+            "Schmidt and Hunter. It's a field correcting itself. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

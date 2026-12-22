@@ -145,8 +145,8 @@ ZH = {
         "这些内容会在哪里再出现。<bookmark mark='a'/>健康领域的评估与照护是第57部分。精神病学中的预测与风险是第59部分。机器中的公平是第60部分。而塑造科学本身的激励是第61部分。",
     "Seven problems, with full solutions in this part's README. <bookmark mark='a'/> One weighs":
         "七道习题，完整的解答在这一部分的README里。<bookmark mark='a'/>一道用贝叶斯法则权衡一次辨认。一道求公平的列队辨认多常抓住一个无辜的嫌疑人。一道解释为什么更好的比值可能意味着更差的曲线。一道计算谎言识别的准确率。一道给一个IQ分数加上区间。一道解释不可能性结果。最后带星号的一道，请你为一支警队编写一份列队辨认规程。如果想试一试，就在这里暂停。",
-    "The books and papers behind this part are listed here and in the README. Garrett's book te":
-        '这一部分所依据的书籍和论文列在这里，也列在README中。加勒特的书讲述了这些平反案件；威克斯泰德和韦尔斯的综述是关于信心的现代论述；而2020年的建议就是程序本身。',
+    'If you read one thing after this, make it':
+        '看完之后如果只读一样，就读加勒特的《给无辜者定罪》。它逐一讲述了那些平反的案件。其余的都在卡片上，也在说明里。',
     "Six parts of Act Twelve are done. <bookmark mark='a'/> This one weighed memories, confessi":
         "第十二幕的六部分已经完成。<bookmark mark='a'/>这一部分用产生记忆、供述和专家意见的程序来衡量它们。<bookmark mark='b'/>这一幕的最后一部分走向健康与照护。心理学如何才能惠及每一个需要帮助的人？第57部分：健康与照护。",
 }

@@ -155,8 +155,8 @@ class Outro(VoiceoverScene):
              r"al.\ (1982)",
              r"L. Xie et al.\ (2013); \ A. Miao et al.\ (2024)"])
         with self.voiceover(
-            "The books and papers behind this part are listed here and in the README. Kleitman's own "
-            "book is still worth opening, and Aserinsky's paper is two pages long."
+            "If you read one thing after this, make it Aserinsky's paper. It's two pages long, and it opened a "
+            "whole field. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

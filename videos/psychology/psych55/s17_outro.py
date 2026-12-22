@@ -119,9 +119,8 @@ class Outro(VoiceoverScene):
              r"J. Kalla \& D. Broockman (2018); \ R. A. Lewis \& J. M. Rao (2015); \ J. D. Hall \& J. M. Madsen (2022)",
              r"G. Pennycook et al.\ (2021); \ S. S. Iyengar \& M. R. Lepper (2000)"])
         with self.voiceover(
-            "The books and papers behind this part are listed here and in the README. Nudge is the book that started "
-            "it; DellaVigna and Linos are the accounting; and Chater and Loewenstein are the argument about what nudges "
-            "leave out."
+            "If you read one thing after this, make it Nudge. Then read Chater and Loewenstein, on what nudges "
+            "leave out. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

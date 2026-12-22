@@ -140,9 +140,8 @@ class Outro(VoiceoverScene):
              r"L. R. Squire (2004); \ P. Graf, \ L. R. Squire \& G. Mandler (1984); \ A. P. Yonelinas (1994)",
              r"T. J. Teyler \& P. DiScenna (1986); \ J. R. Manning et al.\ (2011); \ L. Ji-An et al.\ (2024)"])
         with self.voiceover(
-            "The books and papers behind this part are listed here and in the README. Michael Kahana's Foundations "
-            "of Human Memory is the best single book on the models of this part; Baddeley, Eysenck and Anderson's "
-            "Memory is the broadest introduction."
+            "If you read one thing after this, make it Michael Kahana's Foundations of Human Memory. It's the "
+            "best single book on the models of this part. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

@@ -147,8 +147,8 @@ ZH = {
         "这些内容会在哪里再出现。<bookmark mark='a'/>一切都会，在第62部分：一份从头到尾执行完的注册报告，普赛克的整套测验和完整的账本，以及全部六十二个部分的开放问题。",
     "Seven problems, with full solutions in this part's README. <bookmark mark='a'/> One finds ":
         "七道习题，完整解答在这一部分的README里。<bookmark mark='a'/>一道求上限。一道计算许多实验室的离散程度。一道解读一个巨大的有偏样本。一道数清一个设计空间。两道推演斯马尔迪诺和麦克尔里思的算术。最后一道带星号，请你写一份委托研究的简报。如果你想试试，就在这里暂停。",
-    "The books and papers behind this part are listed here and in the README. Salganik's book i":
-        '这一部分背后的书和论文列在这里，也列在README里。萨尔加尼克的书是关于用数字数据做研究的最好入门；亚尔科尼和韦斯特福尔的论文阐明了预测的理由；斯马尔迪诺和麦克尔里思的模型展示了激励如何塑造方法。',
+    'If you read one thing after this, make it':
+        '看完之后如果只读一样，就读萨尔加尼克的《一点一滴》。它是用数字数据做研究的最佳入门。其余的都在卡片上，也在说明里。',
     "Four parts of the frontier are done. <bookmark mark='a'/> This one designed the next psych":
         "前沿的四个部分已经完成。<bookmark mark='a'/>这一部分设计了下一代心理学。<bookmark mark='b'/>最后一部分去做它：一个问题，走完一份注册报告，在数据出现之前接受评审，执行，并且无论结果如何都如实报告。然后结清账目，回答康德的反对意见。第62部分：学位论文。",
 }
