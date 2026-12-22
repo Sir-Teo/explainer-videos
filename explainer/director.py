@@ -581,6 +581,8 @@ class Directed:
                 blocks += [*map(tuple, text), *map(tuple, marks)]
             else:
                 blocks.append(b)
+        said, held = spotlight.loose(said, blocks)      # the steps of a drawing stay with its arrows
+        blocks += held
         b = union([box(m) for _, m, _ in small])
         homes = [m for _, m, _ in small]
         if any(spotlight.points_at(m, box, is_text) for m in homes):    # its dot belongs on the chart, now: the
@@ -735,11 +737,15 @@ class Directed:
             return None
         f = self._frame()
         x0, x1, y0, y1 = f.get_left()[0], f.get_right()[0], f.get_bottom()[1], f.get_top()[1]
-        w, h = (x1 - x0) * pointing.DEEP / 2, (y1 - y0) * pointing.DEEP / 2
-        k = 1 - pointing.DEEP
         boxes = [b for b in (box(m) for m in self.mobjects if m is not f) if b]
-        if any((x0 <= b[0] < x0 + w) or (x1 - w < b[1] <= x1) or (y0 <= b[2] < y0 + h) or (y1 - h < b[3] <= y1) for b in boxes):
-            k = 1 + pointing.DEEP       # something stands at the very edge: out and back
+        for deep in (pointing.DEEP, pointing.DEEP / 2):         # in and back, unless that would cut something off
+            w, h = (x1 - x0) * deep / 2, (y1 - y0) * deep / 2
+            if not any((x0 <= b[0] < x0 + w) or (x1 - w < b[1] <= x1) or (y0 <= b[2] < y0 + h)
+                       or (y1 - h < b[3] <= y1) for b in boxes):
+                k = 1 - deep
+                break
+        else:       # something stands at the very edge: out and back
+            k = 1 + pointing.DEEP
             if not self._is_home() or any(b[0] < x0 or b[1] > x1 or b[2] < y0 or b[3] > y1 for b in boxes):
                 return None
         return f.animate(run_time=min(room, pointing.BREATH), rate_func=rate_functions.there_and_back).scale(k)

@@ -91,7 +91,8 @@ class Simultaneity(VoiceoverScene):
         for k, (nm, col) in names.items():
             pt = a.c2p(g[k]["q"], g[k]["p"])
             marks.add(VGroup(Dot(pt, radius=0.13, color=col), label(rf"{nm} \ ({g[k]['n']})", font_size=20,
-                                                                     color=col).next_to(pt, RIGHT, buff=0.15)))
+                                                                     color=col).next_to(pt, RIGHT, buff=0.24)))
+            marks[-1][1].add_background_rectangle(opacity=0.75, buff=0.04)
         e1 = Line(a.c2p(g["ordinary"]["q"], g["ordinary"]["p"]), a.c2p(g["storm"]["q"], g["storm"]["p"]),
                   color=STORM, stroke_width=4)
         e2 = Line(a.c2p(g["ordinary"]["q"], g["ordinary"]["p"]), a.c2p(g["feast"]["q"], g["feast"]["p"]),

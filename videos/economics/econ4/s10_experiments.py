@@ -97,7 +97,7 @@ class Experiments(VoiceoverScene):
         plan = VGroup(Line(a.c2p(0, G), a.c2p(be, be), color=E.ACCENT, stroke_width=5),
                       Line(a.c2p(be, be), a.c2p(2.5, 2.5), color=E.ACCENT, stroke_width=5))
         gdot = Dot(a.c2p(0, G), radius=0.08, color=E.ACCENT)
-        gl = label(r"the guarantee", font_size=20, color=E.ACCENT).move_to(gdot.get_center() + UP * 0.62 + RIGHT * 0.8)
+        gl = label(r"the guarantee", font_size=20, color=E.ACCENT).next_to(gdot, DOWN + RIGHT, buff=0.12)
         bdot = Dot(a.c2p(be, be), radius=0.08, color=E.ACCENT)
         bl = label(r"break-even", font_size=20, color=E.ACCENT).next_to(bdot, DOWN + RIGHT, buff=0.08)
         slope = label(rf"each dollar earned \\ keeps {100 * (1 - t):.0f} cents", font_size=19, color=E.ACCENT)

@@ -71,7 +71,8 @@ def read(m, box, is_text):
         bar = rect and min(w, h) < 0.12
         if not (holds or bar or max(w, h) < 0.3):
             return None
-    return out if b else None
+    spoken = [t for t in out if set(_plain(t[0])) - set("`'\"“”")]       # a quotation card's ornamental mark is not said
+    return (spoken or out) if b else None
 
 
 def points_at(m, box, is_text) -> bool:
@@ -110,6 +111,21 @@ def says_something(items) -> bool:
 def size(items) -> float:
     """The size of the smallest line of any length among them."""
     return min([t[2] for t in items if len(t[0]) >= 12] or [t[2] for t in items])
+
+
+def loose(said, marks, touch=0.15, chain=0.45):
+    """``said`` (``[(mobject, its box), ...]``) split into the words that can make way and the boxes of those that
+    belong to a drawing: words that touch one of ``marks``, and their neighbours along the drawing."""
+    def near(a, b, d):
+        return a[0] - d < b[1] and b[0] - d < a[1] and a[2] - d < b[3] and b[2] - d < a[3]
+
+    held = [x for x in said if any(near(x[1], m, touch) for m in marks)]
+    free = [x for x in said if x not in held]
+    grown = bool(held)
+    while grown:
+        more = [x for x in free if any(near(x[1], h[1], chain) for h in held)]
+        held, free, grown = held + more, [x for x in free if x not in more], bool(more)
+    return free, [b for _, b in held]
 
 
 def rooms(obstacles, least_w=4.6, least_h=0.9, top=3.85, foot=-3.85):

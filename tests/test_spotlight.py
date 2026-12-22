@@ -78,3 +78,12 @@ def test_a_row_of_a_table_is_not_a_sentence():
     assert not sp.says_something(row)
     assert sp.size(row) == 20.0 and sp.size(row[2:]) == 20.0
     assert sp.says_something([("the bank fails if enough people run", None, 20.0, (0.0, 4.0, 0.0, 0.3))])
+
+
+def test_steps_of_a_drawing_stay_with_their_arrows():
+    steps = [("one", (0, 1, 0, 1)), ("two", (2, 3, 0, 1))]
+    label, line = ("name", (-1.3, -0.3, 0, 1)), ("a line said", (0, 5, -3, -2.5))
+    from explainer import spotlight
+    free, held = spotlight.loose([*steps, label, line], [(1.08, 1.92, 0.4, 0.6)])
+    assert [m for m, _ in free] == ["a line said"] and len(held) == 3
+    assert spotlight.loose([*steps, line], [])[1] == []

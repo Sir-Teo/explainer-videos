@@ -416,10 +416,8 @@ class StatsScene(Directed, VoiceoverScene, MovingCameraScene):
                                  stroke_color=CHECK, stroke_width=2, fill_color=CARD_BG, fill_opacity=0.97)
         body.move_to(panel)
         card = VGroup(panel, body)
-        if card.width > 13.4:
-            card.width = 13.4
-        if card.height > 7.4:
-            card.height = 7.4
+        panel.wide_shot = True          # the whole card is read, so the camera does not go in on an answer
+        card.scale(min(12.4 / card.width, 6.4 / card.height, 1.5))
         self._fit(card)
         ring, t = countdown_ring(int(seconds), color=CHECK)
         ring.scale(s).next_to(head, RIGHT, buff=0.35 * s)

@@ -31,7 +31,7 @@ ZONE = {"standard": IC, "subsistence": GIFF, "deprived": GREY_B}
 WHO = {k: island.CAST[k].color for k in ("bo", "ana", "chidi", "dara")}
 
 
-def card(scene, n: int, title: str, question: str, say: str, lit=("households",), scale=("person",),
+def card(scene, n: int, title: str, question: str, say: str, lit=(), scale=("person",),
          horizon=("a year",), hold: float = 0.0):
     """The chapter card of this part, narrated, then cleared."""
     chapter(scene, PART, ASK, n, title, question, say, lit=lit, scale=scale, horizon=horizon, hold=hold)
