@@ -3,6 +3,7 @@ from __future__ import annotations
 import numpy as np
 
 from videos.psychology.psych18.common import *  # noqa: F403
+from explainer.chapter_art import title_art
 
 
 def court():
@@ -154,7 +155,7 @@ class Hook(VoiceoverScene):
 
     def part(self):
         head = VGroup(label(r"Part 18", font_size=34, color=GREY_B), label(r"Attention", font_size=64))
-        head.arrange(DOWN, buff=0.25)
+        title_art("psych18", head, 0.25)
         with self.voiceover(
             "This is Part 18 of Psychology, Built, and the first part of Act Five, on thinking: attention."
         ):

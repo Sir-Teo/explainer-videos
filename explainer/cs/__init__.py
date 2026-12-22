@@ -365,7 +365,15 @@ def chapter_card(number, title: str, question: str = "", lit=(), part: int | Non
     caption.arrange(DOWN, buff=0.08, aligned_edge=LEFT).next_to(tw, DOWN, buff=0.22).align_to(tw, LEFT)
     side = VGroup(tw, caption).to_corner(UL, buff=0.45)
     side.tower, side.caption = tw, caption
-    return VGroup(g, strip, side)
+    out = VGroup(g, strip, side)
+    if part:
+        from ..chapter_art import crown
+
+        art = crown(g, f"cs{part}", title, number, low=-1.5)
+        if art is not None:
+            out.add(art)
+            out.art = art
+    return out
 
 
 # ---------------------------------------------------------------------------

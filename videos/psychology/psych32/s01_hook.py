@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer.chapter_art import title_art
 from explainer.industry import draw as D
 from videos.psychology.psych32.common import *  # noqa: F403
 
@@ -116,7 +117,7 @@ class Hook(VoiceoverScene):
 
     def part(self):
         head = VGroup(label(r"Part 32", font_size=34, color=GREY_B), label(r"Intelligence", font_size=56))
-        head.arrange(DOWN, buff=0.25)
+        title_art("psych32", head, 0.25)
         with self.voiceover(
             "This is Part 32 of Psychology, Built: intelligence, and the first part of Act Eight, on how "
             "people differ."

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from videos.psychology.psych21.common import *  # noqa: F403
+from explainer.chapter_art import title_art
 
 
 def car(color, facing=1) -> VGroup:
@@ -182,7 +183,7 @@ class Hook(VoiceoverScene):
     def part(self):
         head = VGroup(label(r"Part 21", font_size=34, color=GREY_B), label(r"Memory II: \ Forgetting and Inventing",
                                                                            font_size=60))
-        head.arrange(DOWN, buff=0.25)
+        title_art("psych21", head, 0.25)
         with self.voiceover(
             "This is Part 21 of Psychology, Built, the fourth part of Act Five, on thinking: memory, "
             "forgetting and inventing."

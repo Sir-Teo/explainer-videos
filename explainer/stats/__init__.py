@@ -368,7 +368,15 @@ def chapter_card(number, title: str, question: str = "", lit=(), part: int | Non
         g.add(wrapped_label(question, 11.5, font_size=30, color=GREY_A))
     g.arrange(DOWN, buff=0.3).shift(UP * 0.6)
     strip = timeline(lit=lit).to_edge(DOWN, buff=0.9)
-    return VGroup(g, strip)
+    out = VGroup(g, strip)
+    if part:
+        from ..chapter_art import crown
+
+        art = crown(g, f"stats{part}", title, number, low=-1.5)
+        if art is not None:
+            out.add(art)
+            out.art = art
+    return out
 
 
 # ---------------------------------------------------------------------------

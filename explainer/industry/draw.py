@@ -4539,3 +4539,21 @@ def hearse(w: float = 3.0, color: str = "#2E3645") -> VGroup:
     g = VGroup(body, roof, window, drape, glass, wheels)
     g.window = window
     return g
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# What a picture is, noted on it, so that a storyboard can give it a motion of its own (explainer/alive.py)
+# ---------------------------------------------------------------------------------------------------------------
+def _name_the_pictures() -> None:
+    import inspect
+
+    from ..alive import known
+
+    not_pictures = {"esc", "tx", "light", "spin", "puff", "run_belt", "nod", "counter", "number", "memo_redraw", "gauge",
+                    "coin_flow", "sparks", "crowd", "coin_stack", "sky_color", "sun_height"}
+    for name, fn in list(globals().items()):
+        if inspect.isfunction(fn) and fn.__module__ == __name__ and not name.startswith("_") and name not in not_pictures:
+            globals()[name] = known(fn)
+
+
+_name_the_pictures()

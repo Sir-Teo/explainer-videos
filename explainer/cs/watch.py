@@ -170,6 +170,8 @@ def lively(anim, top=True):
         with open(os.environ["EXPLAINER_LIVELY_LOG"], "a") as f:
             f.write(type(m).__name__ + "\n")
     kw = {"run_time": anim.run_time, "rate_func": anim.rate_func}
+    if hasattr(m, "entrance"):              # it says itself how it comes on (a card's medal)
+        return m.entrance(m, **kw)
     if isinstance(m, Arrow):
         return GrowArrow(m, **kw)
     if isinstance(m, (Line, Arc, ParametricFunction)):
@@ -354,7 +356,7 @@ class WatchScene(Directed, VoiceoverScene, MovingCameraScene):
             said = f"Chapter {NUMBER_WORDS[number] if number < len(NUMBER_WORDS) else number}. {plain}."
         self.mark("card")
         with self.voiceover(said):
-            self.play(FadeIn(card[0], shift=UP * 0.2), FadeIn(card[1]), FadeIn(card[2]))
+            self.play(FadeIn(card[0], shift=UP * 0.2), *[FadeIn(c) for c in card[1:]])
         self.play(FadeOut(card, shift=LEFT * 0.6), run_time=0.6)
 
     # ------------------------------------------------------------------ predictions
@@ -546,22 +548,22 @@ class WatchScene(Directed, VoiceoverScene, MovingCameraScene):
     def title(self, part: int, subtitle: str = "", hold: float = 1.6):
         """The part's title, the series, and its act on the series map, drawn small; about seven seconds."""
         from explainer.ai import zh
+        from explainer.chapter_art import title_art
         from explainer.cs import PARTS, SERIES_EN, SERIES_ZH
 
         series = SERIES_ZH if zh() else SERIES_EN
         top = _label(series, font_size=26, color=GREY_B)
         name = _label(PARTS[part], font_size=64, color=WHITE)
         num = _label((rf"第{part}部分" if zh() else rf"Part {part}"), font_size=30, color=C.CS_HEAD)
-        g = VGroup(top, num, name).arrange(DOWN, buff=0.22)
+        g = title_art(f"cs{part}", VGroup(top, num, name), 0.22, 1.7)
         if subtitle:
             g.add(_label(subtitle, font_size=28, color=GREY_A).next_to(name, DOWN, buff=0.3))
         smap = series_strip(part)
-        g.move_to(UP * 0.9)
         smap.next_to(g, DOWN, buff=0.45)
         whole = VGroup(g, smap).scale(self.frame_scale()).move_to(self.frame_center())
         self.mark("title")
         self.play(LaggedStart(FadeIn(top, shift=DOWN * 0.15), FadeIn(num, shift=DOWN * 0.15),
-                              Write(name), lag_ratio=0.35), run_time=2.0)
+                              Write(name), lag_ratio=0.35), *[FadeIn(m) for m in g if hasattr(m, "entrance")], run_time=2.0)
         self.play(LaggedStart(*[GrowFromCenter(d) for d in smap[0].family_members_with_points()], lag_ratio=0.01),
                   GrowFromCenter(smap[1]), FadeIn(smap[2]), run_time=1.6)
         self.wait(hold)

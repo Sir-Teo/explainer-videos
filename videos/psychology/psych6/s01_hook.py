@@ -3,6 +3,7 @@ from __future__ import annotations
 import numpy as np
 
 from videos.psychology.psych6.common import *  # noqa: F403
+from explainer.chapter_art import title_art
 
 
 def beating(h, origin, width=4.4, span=9.0, amp=0.5, rate=1.3):
@@ -215,7 +216,7 @@ class Hook(VoiceoverScene):
 
     def part(self):
         head = VGroup(label(r"Part 6", font_size=34, color=GREY_B), label(r"Synapses and Circuits", font_size=64))
-        head.arrange(DOWN, buff=0.25)
+        title_art("psych6", head, 0.25)
         with self.voiceover(
             "Part six: synapses and circuits."
         ):

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from videos.psychology.psych50.common import *  # noqa: F403
+from explainer.chapter_art import title_art
 
 
 def pile(flags, pos, cols=10, cell=0.24, gap=0.05):
@@ -109,7 +110,7 @@ class Hook(VoiceoverScene):
 
     def part(self):
         head = VGroup(label(r"Part 50", font_size=34, color=GREY_B), label(r"The Weight of Evidence", font_size=56))
-        head.arrange(DOWN, buff=0.25)
+        title_art("psych50", head, 0.25)
         with self.voiceover(
             "This is Part 50 of Psychology, Built: the weight of evidence."
         ):

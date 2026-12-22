@@ -275,11 +275,19 @@ def chapter_card(number, title: str, question: str = "", lit=(), part: int | Non
     g.arrange(DOWN, buff=0.3).shift(UP * 1.25)
     strip = timeline(lit=lit).to_edge(DOWN, buff=0.85)
     out = VGroup(g, strip)
+    if part:
+        from ..chapter_art import crown
+
+        art = crown(g, f"psych{part}", title, number, low=-1.0 if scale is not None else -1.4)
+        if art is not None:
+            out.art = art
     if scale is not None:
         lv = levels_strip(scale, marr)
         lv.move_to([0, (g.get_bottom()[1] + strip.get_top()[1]) / 2 - 0.05, 0])
         out.add(lv)
         out.levels = lv
+    if hasattr(out, "art"):
+        out.add(out.art)
     out.title, out.strip = g, strip
     return out
 

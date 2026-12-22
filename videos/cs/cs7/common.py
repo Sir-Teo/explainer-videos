@@ -33,7 +33,7 @@ def chapter(scene, number, title, question="", lit=(), extra=()):
              "twelve", "thirteen", "fourteen", "fifteen", "sixteen"][number]
     plain = title.replace("\\", " ").replace("\ ", " ").replace("$", "")
     with scene.voiceover(f"Chapter {words}. {plain}."):
-        scene.play(FadeIn(card[0], shift=UP * 0.2), FadeIn(card[1]), FadeIn(card[2]))
+        scene.play(FadeIn(card[0], shift=UP * 0.2), *[FadeIn(c) for c in card[1:]])
     scene.play(FadeOut(card, shift=LEFT * 0.6), run_time=0.6)
 
 

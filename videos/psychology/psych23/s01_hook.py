@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from videos.psychology.psych23.common import *  # noqa: F403
+from explainer.chapter_art import title_art
 
 
 class Hook(VoiceoverScene):
@@ -148,7 +149,7 @@ class Hook(VoiceoverScene):
 
     def part(self):
         head = VGroup(label(r"Part 23", font_size=34, color=GREY_B), label(r"Language", font_size=60))
-        head.arrange(DOWN, buff=0.25)
+        title_art("psych23", head, 0.25)
         with self.voiceover(
             "This is Part 23 of Psychology, Built, the sixth part of Act Five, on thinking: language."
         ):

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from videos.psychology.psych19.common import *  # noqa: F403
+from explainer.chapter_art import title_art
 
 LISTS = ("58193", "7294163", "518274936")
 
@@ -129,7 +130,7 @@ class Hook(VoiceoverScene):
 
     def part(self):
         head = VGroup(label(r"Part 19", font_size=34, color=GREY_B), label(r"Working Memory", font_size=64))
-        head.arrange(DOWN, buff=0.25)
+        title_art("psych19", head, 0.25)
         with self.voiceover(
             "This is Part 19 of Psychology, Built, the second part of Act Five, on thinking: working memory."
         ):

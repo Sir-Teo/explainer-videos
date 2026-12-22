@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from videos.psychology.psych28.common import *  # noqa: F403
+from explainer.chapter_art import title_art
 
 
 def rat(color=GREY_B, scale: float = 1.0) -> VGroup:
@@ -177,7 +178,7 @@ class Hook(VoiceoverScene):
 
     def part(self):
         head = VGroup(label(r"Part 28", font_size=34, color=GREY_B), label(r"Motivation", font_size=56))
-        head.arrange(DOWN, buff=0.25)
+        title_art("psych28", head, 0.25)
         with self.voiceover(
             "This is Part 28 of Psychology, Built, the first part of Act Six, on feeling and wanting: "
             "motivation."

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from videos.psychology.psych41.common import *  # noqa: F403
+from explainer.chapter_art import title_art
 
 
 def depth_profile(sign: float, color, width: float = 3.2, depth: float = 0.9) -> VMobject:
@@ -129,7 +130,7 @@ class Hook(VoiceoverScene):
     def part(self):
         head = VGroup(label(r"Part 41", font_size=34, color=GREY_B),
                       label(r"Psychosis, \ Addiction and Development", font_size=50))
-        head.arrange(DOWN, buff=0.25)
+        title_art("psych41", head, 0.25)
         with self.voiceover(
             "This is Part 41 of Psychology, Built: psychosis, addiction and development."
         ):

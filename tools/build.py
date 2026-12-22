@@ -310,6 +310,8 @@ def main():
     ap.add_argument("--cut", action="store_true",
                     help="build the film's short stand-alone cut (videos/release/cuts.txt) from the same scenes, as "
                          "<video>_cut.mp4; after a build of the film, only its last frame is left to render")
+    ap.add_argument("--no-accents", action="store_true",
+                    help="leave out the light music between the score's set pieces (explainer/accents.py)")
     ap.add_argument("--no-score", action="store_true",
                     help="leave out the series' computed score (explainer/<series>/score.py), if it has one")
     args = ap.parse_args()
@@ -421,6 +423,12 @@ def main():
         scored = score.cues(timeline, ROOT / ".cache")
         print(f"score: {len(scored)} cue(s) from {score.__name__}")
         sound_cues += scored
+        if not args.no_accents:     # the opening's music, a note as each picture lands, the recap's tune
+            from explainer import accents
+
+            light = accents.cues(timeline, ROOT / ".cache", video_dir(args.video).parent.name, args.video, scored)
+            print(f"accents: {len(light)} cue(s)")
+            sound_cues += light
 
     durations = (duration for _, duration in pictures) if split_tracks else (None for _ in parts)
     concat_list = concat_file(work / "concat.txt", zip(parts, durations, strict=True))

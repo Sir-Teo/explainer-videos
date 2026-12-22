@@ -3,6 +3,7 @@ from __future__ import annotations
 import numpy as np
 
 from videos.psychology.psych17.common import *  # noqa: F403
+from explainer.chapter_art import title_art
 
 
 def raster_panel(d, name, title, center, color):
@@ -122,7 +123,7 @@ class Hook(VoiceoverScene):
 
     def part(self):
         head = VGroup(label(r"Part 17", font_size=34, color=GREY_B), label(r"Reward and Prediction", font_size=64))
-        head.arrange(DOWN, buff=0.25)
+        title_art("psych17", head, 0.25)
         with self.voiceover(
             "This is Part 17 of Psychology, Built: reward and prediction."
         ):

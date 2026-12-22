@@ -3,6 +3,7 @@ from __future__ import annotations
 import numpy as np
 
 from videos.psychology.psych9.common import *  # noqa: F403
+from explainer.chapter_art import title_art
 
 
 class Hook(VoiceoverScene):
@@ -144,7 +145,7 @@ class Hook(VoiceoverScene):
 
     def part(self):
         head = VGroup(label(r"Part 9", font_size=34, color=GREY_B), label(r"Genes and Evolution", font_size=64))
-        head.arrange(DOWN, buff=0.25)
+        title_art("psych9", head, 0.25)
         with self.voiceover(
             "Part nine: genes and evolution."
         ):

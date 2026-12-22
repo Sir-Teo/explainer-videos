@@ -19,6 +19,8 @@ def lively(anim, top=True):
         return anim
     m = anim.mobject
     kw = {"run_time": anim.run_time, "rate_func": anim.rate_func}
+    if hasattr(m, "entrance"):              # it says itself how it comes on
+        return m.entrance(m, **kw)
     if isinstance(m, Arrow):
         return GrowArrow(m, **kw)
     if isinstance(m, (Line, Arc, ParametricFunction)) and not isinstance(m, (Dot, Circle)):
@@ -50,3 +52,15 @@ def regroup(scene, plain, played):
         first = min(at)
         rest.insert(first - sum(i < first for i in at), m)
         scene.mobjects = rest
+    enliven(scene, plain)
+
+
+def enliven(scene, played):
+    """Pictures that came on just now and move of themselves (the medal on a card) begin to."""
+    from .alive import Life
+
+    for a in played:
+        m = a.mobject if type(a) is FadeIn else None
+        for x in () if m is None else (m, *m.submobjects):
+            if hasattr(x, "entrance"):
+                Life(scene, x).start()

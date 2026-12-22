@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from videos.psychology.psych34.common import *  # noqa: F403
+from explainer.chapter_art import title_art
 
 PRODS = [r"``Please continue.''", r"``The experiment requires that you continue.''",
          r"``It is absolutely essential that you continue.''", r"``You have no other choice, \ you must go on.''"]
@@ -179,7 +180,7 @@ class Hook(VoiceoverScene):
 
     def part(self):
         head = VGroup(label(r"Part 34", font_size=34, color=GREY_B), label(r"Social Influence", font_size=56))
-        head.arrange(DOWN, buff=0.25)
+        title_art("psych34", head, 0.25)
         with self.voiceover(
             "This is Part 34 of Psychology, Built: social influence, the first part of Act Nine, on other "
             "people."

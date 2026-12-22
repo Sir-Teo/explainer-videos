@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from videos.psychology.psych33.common import *  # noqa: F403
+from explainer.chapter_art import title_art
 
 WORDS = [("talkative", E_), ("anxious", N_), ("kind", A_), ("careful", C_), ("curious", O_), ("moody", N_),
          ("bold", E_), ("tidy", C_), ("warm", A_), ("imaginative", O_), ("shy", E_), ("stubborn", A_),
@@ -99,7 +100,7 @@ class Hook(VoiceoverScene):
 
     def part(self):
         head = VGroup(label(r"Part 33", font_size=34, color=GREY_B), label(r"Personality", font_size=56))
-        head.arrange(DOWN, buff=0.25)
+        title_art("psych33", head, 0.25)
         with self.voiceover(
             "This is Part 33 of Psychology, Built: personality, the second part of Act Eight, on how people "
             "differ."

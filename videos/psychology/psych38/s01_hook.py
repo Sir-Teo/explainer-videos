@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from videos.psychology.psych38.common import *  # noqa: F403
+from explainer.chapter_art import title_art
 
 # Arnett (2008): six APA journals, 2003-2007; samples by origin, against the share of the world's population
 SAMPLES = (68, 28, 4)
@@ -120,7 +121,7 @@ class Hook(VoiceoverScene):
 
     def part(self):
         head = VGroup(label(r"Part 38", font_size=34, color=GREY_B), label(r"Culture and Morals", font_size=56))
-        head.arrange(DOWN, buff=0.25)
+        title_art("psych38", head, 0.25)
         with self.voiceover(
             "This is Part 38 of Psychology, Built: culture and morals, the last part of Act Nine."
         ):

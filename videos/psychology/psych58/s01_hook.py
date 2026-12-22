@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from videos.psychology.psych58.common import *  # noqa: F403
+from explainer.chapter_art import title_art
 
 
 def tiles(D, cols: int = 8, size: int = 8, height: float = 4.0, center=ORIGIN) -> Group:
@@ -84,7 +85,7 @@ class Hook(VoiceoverScene):
     def part(self):
         head = VGroup(label(r"Part 58", font_size=34, color=GREY_B),
                       label(r"The Efficient, \ Predictive Brain", font_size=56))
-        head.arrange(DOWN, buff=0.25)
+        title_art("psych58", head, 0.25)
         with self.voiceover(
             "This is Part 58 of Psychology, Built: the efficient, predictive brain."
         ):

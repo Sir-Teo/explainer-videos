@@ -3,6 +3,7 @@ from __future__ import annotations
 import numpy as np
 
 from videos.psychology.psych16.common import *  # noqa: F403
+from explainer.chapter_art import title_art
 
 
 def box(text, color, w=2.6, h=1.0, font_size=26):
@@ -151,7 +152,7 @@ class Hook(VoiceoverScene):
 
     def part(self):
         head = VGroup(label(r"Part 16", font_size=34, color=GREY_B), label(r"Conditioning", font_size=64))
-        head.arrange(DOWN, buff=0.25)
+        title_art("psych16", head, 0.25)
         with self.voiceover(
             "This is Part 16 of Psychology, Built: conditioning."
         ):

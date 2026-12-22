@@ -103,6 +103,8 @@ def lively(anim, top=True):
         return anim
     m = anim.mobject
     kw = {"run_time": anim.run_time, "rate_func": anim.rate_func}
+    if hasattr(m, "entrance"):              # it says itself how it comes on (a card's medal)
+        return m.entrance(m, **kw)
     if isinstance(m, Arrow):
         return GrowArrow(m, **kw)
     if isinstance(m, (Line, Arc, ParametricFunction)) and not isinstance(m, (Dot, Circle)):
@@ -265,7 +267,7 @@ class StatsScene(Directed, VoiceoverScene, MovingCameraScene):
         from explainer.stats import chapter_card
 
         card = chapter_card(number, title, question, lit=lit, part=part)
-        text, strip = card
+        text, strip = card[:2]
         if said is None:
             plain = " ".join(title.replace("\\\\", " ").replace("\\ ", " ").replace("$", "").split())
             said = f"Chapter {NUMBER_WORDS[number] if number < len(NUMBER_WORDS) else number}. {plain}."
@@ -277,7 +279,8 @@ class StatsScene(Directed, VoiceoverScene, MovingCameraScene):
             if len(text) > 2:
                 entr.append(FadeIn(text[2], shift=UP * 0.15))
             self.play(LaggedStart(*entr, lag_ratio=0.3), Create(strip[0], run_time=1.2),
-                      LaggedStart(*[FadeIn(m) for m in rest], lag_ratio=0.02, run_time=1.4), run_time=1.6)
+                      LaggedStart(*[FadeIn(m) for m in rest], lag_ratio=0.02, run_time=1.4),
+                      *[FadeIn(m) for m in card[2:]], run_time=1.6)
             if lit_dots:
                 self.play(*[Flash(d, color=S.ACCENT, line_length=0.14, flash_radius=0.16, run_time=0.6)
                             for d in lit_dots])
@@ -287,6 +290,7 @@ class StatsScene(Directed, VoiceoverScene, MovingCameraScene):
     def title(self, part: int, subtitle: str = "", hold: float = 1.6):
         """The part's name and its place in the degree, about seven seconds, in silence: the series' theme plays."""
         from explainer.ai import zh
+        from explainer.chapter_art import title_art
         from explainer.stats import PARTS, SERIES_EN, SERIES_ZH
 
         if self._on_screen():
@@ -296,16 +300,15 @@ class StatsScene(Directed, VoiceoverScene, MovingCameraScene):
         name = _label(PARTS[part], font_size=64, color=WHITE)
         if name.width > 12.8:
             name.width = 12.8
-        g = VGroup(top, num, name).arrange(DOWN, buff=0.22)
+        g = title_art(f"stats{part}", VGroup(top, num, name), 0.22, 1.7)
         if subtitle:
             g.add(_label(subtitle, font_size=28, color=GREY_A).next_to(name, DOWN, buff=0.3))
         strip = degree_strip(part)
-        g.move_to(UP * 0.9)
         strip.next_to(g, DOWN, buff=0.55)
         whole = self._fit(VGroup(g, strip))
         self.mark("title")
         self.play(LaggedStart(FadeIn(top, shift=DOWN * 0.15), FadeIn(num, shift=DOWN * 0.15), Write(name),
-                              lag_ratio=0.35), run_time=2.0)
+                              lag_ratio=0.35), *[FadeIn(m) for m in g if hasattr(m, "entrance")], run_time=2.0)
         dots = [d for grp in strip.groups for d in grp]
         self.play(LaggedStart(*[GrowFromCenter(d) for d in dots], lag_ratio=0.015), Create(strip.rule),
                   FadeIn(strip.stage_label, shift=UP * 0.1), run_time=1.8)

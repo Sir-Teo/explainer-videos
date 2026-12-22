@@ -269,6 +269,12 @@ def chapter_card(number, title: str, question: str = "", lit=(), part: int | Non
     g.arrange(DOWN, buff=0.3).shift(UP * 1.2)
     strip = timeline(lit=lit).to_edge(DOWN, buff=0.85)
     out = VGroup(g, strip)
+    if part:
+        from ..chapter_art import crown
+
+        art = crown(g, f"econ{part}", title, number, low=-1.0 if scale is not None else -1.4)
+        if art is not None:
+            out.art = art
     if scale is not None:
         lv = scale_strip(scale, horizon)
         lv.move_to([0, (g.get_bottom()[1] + strip.get_top()[1]) / 2 - 0.05, 0])
@@ -279,6 +285,8 @@ def chapter_card(number, title: str, question: str = "", lit=(), part: int | Non
         corner.arrange(RIGHT, buff=0.14).to_corner(UR, buff=0.4)
         out.add(corner)
         out.ask = corner
+    if hasattr(out, "art"):
+        out.add(out.art)
     out.title, out.strip = g, strip
     return out
 

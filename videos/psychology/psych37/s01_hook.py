@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from videos.psychology.psych37.common import *  # noqa: F403
+from explainer.chapter_art import title_art
 
 
 def coins(n: int, color, r: float = 0.13) -> VGroup:
@@ -109,7 +110,7 @@ class Hook(VoiceoverScene):
 
     def part(self):
         head = VGroup(label(r"Part 37", font_size=34, color=GREY_B), label(r"Bonds and Bargains", font_size=56))
-        head.arrange(DOWN, buff=0.25)
+        title_art("psych37", head, 0.25)
         with self.voiceover(
             "This is Part 37 of Psychology, Built: bonds and bargains, the fourth part of Act Nine."
         ):

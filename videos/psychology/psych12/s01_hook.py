@@ -3,6 +3,7 @@ from __future__ import annotations
 import numpy as np
 
 from videos.psychology.psych12.common import *  # noqa: F403
+from explainer.chapter_art import title_art
 
 
 class Hook(VoiceoverScene):
@@ -128,7 +129,7 @@ class Hook(VoiceoverScene):
 
     def part(self):
         head = VGroup(label(r"Part 12", font_size=34, color=GREY_B), label(r"Signal and Noise", font_size=64))
-        head.arrange(DOWN, buff=0.25)
+        title_art("psych12", head, 0.25)
         with self.voiceover(
             "Part twelve: signal and noise."
         ):

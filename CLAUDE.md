@@ -44,6 +44,14 @@ Manim videos with local neural narration. See README.md for layout and build com
   `B.numbers` is a card of three or four numbers, and a panel with no colour takes the next of `B.HUES`.
   `python tools/preview_boards.py <film>` draws every panel as a still in seconds. Computer Science's
   own pictures (code, cells, trees, graphs, gates, tapes) are `explainer/cs/pics.py`, imported as `pix`.
+- Storyboard and recap pictures move like what they are (`explainer/alive.py`: `MOVES` maps a drawing's name to a small motion;
+  people drawn large get eyes; charts and formulas hold still), chapter and title cards carry a picture
+  (`explainer/chapter_art.py`: words of the title -> picture, else the film's own thumbnail picture;
+  `python -m explainer.chapter_art stats9` lists a film's), and `explainer/accents.py` adds quiet music under the opening story, a
+  note as each storyboard picture lands and a tune through the recap, never music under teaching (`--no-accents` leaves it
+  out). The films in `alive.GRAVE` (mental illness, care) have none of the three; add a film there when its subject asks for it.
+  `EXPLAINER_STILL=1` turns the motion and the card pictures off. A new drawing in `draw.py` or `thumbs.py` moves once it has a
+  row in `MOVES`. A card may be longer than its parts of old: unpack it as `card[:2]`.
 - How the unreleased series are presented on YouTube is `videos/release/`: each film's title and its thumbnail's words and
   picture (`<series>.txt`), and the order they go up in (`PLAN.md`). `python tools/release_kit.py <film|series>` draws the
   thumbnail (pictures in `explainer/thumbs.py`) and writes the text to paste; `tests/test_release.py` checks the rows.

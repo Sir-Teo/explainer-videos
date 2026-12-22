@@ -116,10 +116,14 @@ def layout(series: str, n: int, cut: str = "") -> tuple[VGroup, VGroup, VGroup]:
     return ask, then, first
 
 
+def module_of(cls) -> str:
+    """The scene's module, from ``videos.`` on: manim names a scene file by its whole path ("/.home.me.videos.cs.cs1.s09_outro")."""
+    return next(m[0].lstrip(".") for c in cls.__mro__ if (m := re.search(r"(?:^|\.)videos\..*", c.__module__)))
+
+
 def end_screen(scene, seconds: float = SECONDS, cut=None) -> None:
     """Hold the end screen's frame; call it last in the film.  ``cut``: a ``videos.release.Cut`` this ends."""
-    module = f"videos.{cut.film}.cut" if cut else next(
-        c.__module__ for c in type(scene).__mro__ if c.__module__.startswith("videos."))
+    module = f"videos.{cut.film}.cut" if cut else module_of(type(scene))
     series, n = film_of(module)
     if scene.mobjects:
         scene.clear_scene()

@@ -3,6 +3,7 @@ from __future__ import annotations
 import numpy as np
 
 from videos.psychology.psych14.common import *  # noqa: F403
+from explainer.chapter_art import title_art
 
 
 def board_picture(d, key: str = "lum", height: float = 5.0):
@@ -112,7 +113,7 @@ class Hook(VoiceoverScene):
 
     def part(self):
         head = VGroup(label(r"Part 14", font_size=34, color=GREY_B), label(r"Seeing as Inference", font_size=64))
-        head.arrange(DOWN, buff=0.25)
+        title_art("psych14", head, 0.25)
         with self.voiceover(
             "This is Part 14 of Psychology, Built: seeing as inference."
         ):

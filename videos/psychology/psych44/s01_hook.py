@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from videos.psychology.psych44.common import *  # noqa: F403
 from videos.psychology.psych44.diagrams import three
+from explainer.chapter_art import title_art
 
 
 class Hook(VoiceoverScene):
@@ -101,7 +102,7 @@ class Hook(VoiceoverScene):
 
     def part(self):
         head = VGroup(label(r"Part 44", font_size=34, color=GREY_B), label(r"Latent Variables", font_size=56))
-        head.arrange(DOWN, buff=0.25)
+        title_art("psych44", head, 0.25)
         with self.voiceover(
             "This is Part 44 of Psychology, Built: latent variables, and the start of the graduate toolkit."
         ):

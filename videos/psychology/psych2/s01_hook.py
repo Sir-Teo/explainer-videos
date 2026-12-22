@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from videos.psychology.psych2.common import *  # noqa: F403
+from explainer.chapter_art import title_art
 
 # the thirteen signatures of the report of 12 September 1904, by what the report says of each (Pfungst, Suppl. II)
 SIGNERS = [
@@ -142,7 +143,7 @@ class Hook(VoiceoverScene):
 
     def part(self):
         head = VGroup(label(r"Part 2", font_size=34, color=GREY_B), label(r"The Experiment", font_size=64))
-        head.arrange(DOWN, buff=0.25)
+        title_art("psych2", head, 0.25)
         with self.voiceover(
             "Part two: the experiment."
         ):

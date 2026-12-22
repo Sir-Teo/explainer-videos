@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer.chapter_art import title_art
 from explainer import storyboard as B
 from explainer.industry import draw as D
 
@@ -193,7 +194,7 @@ class Hook(VoiceoverScene):
 
     def part(self):
         head = VGroup(label(r"Part 1", font_size=34, color=GREY_B), label(r"Kant's Wager", font_size=64))
-        head.arrange(DOWN, buff=0.25)
+        title_art("psych1", head, 0.25)
         with self.voiceover(
             "Part one: Kant's wager."
         ):

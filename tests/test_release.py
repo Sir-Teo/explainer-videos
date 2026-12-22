@@ -62,3 +62,10 @@ def test_chapters_are_as_youtube_takes_them():
     said = kit.chapter_list("0:02 Hook\n0:09 Too short\n1:40 1. One\n61:05 2. Two\n61:10 Too close\n")
     assert said == "Chapters\n0:00 Hook\n1:40 1. One\n1:01:05 2. Two"
     assert kit.chapter_list("0:00 Hook\n5:00 1. One\n") == ""
+
+
+def test_the_end_screen_knows_its_film_however_manim_named_the_scene():
+    from explainer.endscreen import film_of, module_of
+
+    for name in ("videos.stats.stats10.s14_outro", "/.home.me.explainer-videos.videos.stats.stats10.s14_outro"):
+        assert film_of(module_of(type("Outro", (), {"__module__": name}))) == ("stats", 10)

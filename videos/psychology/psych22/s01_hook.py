@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from videos.psychology.psych22.common import *  # noqa: F403
+from explainer.chapter_art import title_art
 
 STATEMENTS = ("A robin is a bird.", "A penguin is a bird.", "A bat is a bird.", "An apple is a fruit.",
               "A tomato is a fruit.", "An olive is a fruit.", "A chair is furniture.", "A telephone is furniture.")
@@ -111,7 +112,7 @@ class Hook(VoiceoverScene):
 
     def part(self):
         head = VGroup(label(r"Part 22", font_size=34, color=GREY_B), label(r"Concepts and Categories", font_size=60))
-        head.arrange(DOWN, buff=0.25)
+        title_art("psych22", head, 0.25)
         with self.voiceover(
             "This is Part 22 of Psychology, Built, the fifth part of Act Five, on thinking: concepts and "
             "categories."

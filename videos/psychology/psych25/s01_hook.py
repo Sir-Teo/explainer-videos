@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from videos.psychology.psych25.common import *  # noqa: F403
+from explainer.chapter_art import title_art
 
 
 def dot_field(center=(0, 0, 0), radius: float = 2.0, n: int = 90, coherence: float = 0.2, direction: float = 0.0,
@@ -170,7 +171,7 @@ class Hook(VoiceoverScene):
 
     def part(self):
         head = VGroup(label(r"Part 25", font_size=34, color=GREY_B), label(r"Deciding in Time", font_size=56))
-        head.arrange(DOWN, buff=0.25)
+        title_art("psych25", head, 0.25)
         with self.voiceover(
             "This is Part 25 of Psychology, Built, the eighth part of Act Five, on thinking: deciding in "
             "time."

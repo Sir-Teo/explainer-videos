@@ -22,9 +22,10 @@ from typing import Callable
 
 import numpy as np
 from manim.constants import LineJointType
-from manim import (DOWN, LEFT, ORIGIN, PI, RIGHT, UP, WHITE, Arc, Arrow, Create, Dot, FadeIn, FadeOut, Line,
+from manim import (DOWN, LEFT, ORIGIN, PI, RIGHT, UP, WHITE, AnimationGroup, Arc, Arrow, Create, Dot, FadeIn, FadeOut, LaggedStart, Line,
                    Rectangle, ManimColor, RoundedRectangle, VGroup, VMobject, interpolate_color, Polygon, Circle)
 
+from explainer.alive import Life, enter
 from explainer.analysis import label
 
 WORDS = 44                      # the phrase under a picture
@@ -84,16 +85,19 @@ def storyboard(scene, vo, marks, panels: list[Panel], tag=None, strip: bool = Tr
     shown = sum(1 for p in panels if not p.keep)
     pitch = min(1.9, 12.4 / max(shown - 1, 1))
     slot = [np.array([(k - (shown - 2) / 2) * pitch, STRIP_Y, 0]) for k in range(shown)]
-    now, words, filed = None, None, 0
+    now, words, filed, life = None, None, 0, None
     hue = {id(p): p.color or HUES[k % len(HUES)] for k, p in enumerate(panels)}
     with scene.wide():
         if tag is not None:
             if tag.width > 12.8:
                 tag.scale(12.8 / tag.width).to_edge(DOWN, buff=0.12)
             scene.play(FadeIn(tag), run_time=0.4)
-        for p, mk in zip(panels, marks):
+        for n, (p, mk) in enumerate(zip(panels, marks)):
             if mk:
                 vo.wait_until(mk)
+            if life is not None:
+                life.stop(back=p.keep)
+            scene.mark(f"panel:{n}/{len(panels)}")
             text = phrase_of(p.words, hue[id(p)]).move_to(DOWN * 2.72)
             out = [FadeOut(words, shift=DOWN * 0.15)] if words is not None else []
             if p.keep:
@@ -106,11 +110,18 @@ def storyboard(scene, vo, marks, panels: list[Panel], tag=None, strip: bool = Tr
                     filed += 1
                 elif now is not None:
                     out.append(FadeOut(now))
-                scene.play(*out, FadeIn(pic, shift=UP * 0.2), FadeIn(text, shift=UP * 0.15), run_time=1.0)
-                now = pic
+                new = AnimationGroup(enter(scene, pic, 0.8), FadeIn(text, shift=UP * 0.15), run_time=0.8)
+                if out:         # the last picture makes room before the next one lands
+                    scene.play(LaggedStart(AnimationGroup(*out, run_time=0.6), new, lag_ratio=0.5))
+                else:
+                    scene.play(new)
+                scene.add(pic, text)        # whole again: it came on part by part
+                now, life = pic, Life(scene, pic)
             words = text
             for a in (p.act(scene, now) if p.act else ()):
                 scene.play(a)
+            life.start()
+        # (the last picture lives on until the beat ends: clear_scene drops what drives it)
 
 
 # ------------------------------------------------------------------------------------------------- small compositions
@@ -343,6 +354,7 @@ def pic(name, h=3.4):
     from . import thumbs
 
     m = thumbs.PICTURES[name]()
+    m.what = name
     return m.scale(h / max(m.height, 1e-6))
 
 
@@ -360,8 +372,11 @@ def numbers(scene, vo, items, marks, closing: str = "", at=None):
     with scene.wide():
         for k, c in enumerate(cards):
             vo.wait_until(marks[k])
-            scene.play(FadeIn(c[0], shift=DOWN * 0.2), FadeIn(c[2]), run_time=0.7)
+            scene.mark(f"tile:{k}/{len(cards)}")
+            scene.play(enter(scene, c[0], 0.7), FadeIn(c[2]), run_time=0.7)
             scene.play(FadeIn(c[1], scale=1.6), run_time=0.5)
+            scene.add(c)
+            Life(scene, c[0]).start()
         if closing:
             vo.wait_until(at)
             scene.play(FadeIn(phrase_of(closing, HUES[0]).move_to(DOWN * 2.9), shift=UP * 0.15), run_time=0.8)
@@ -385,11 +400,21 @@ def mosaic(scene, items, cols: int = 4, run_time: float = 46.0, top: float = 2.6
         tiles.add(VGroup(m, t))
     each = 0.8 if marks else run_time / len(items)
     with scene.wide():
+        life = None
         for k, tile in enumerate(tiles):
-            dim = [tiles[k - 1][0].animate.fade(0.45)] if k else []
             if marks:
                 vo.wait_until(marks[k])
-            scene.play(FadeIn(tile, scale=1.25), *dim, run_time=min(0.8, each))
+            if life is not None:
+                life.stop(back=False)
+            dim = [tiles[k - 1][0].animate.fade(0.45)] if k else []     # as it stands now, not as it was before the wait
+            scene.mark(f"tile:{k}/{len(tiles)}")
+            scene.play(enter(scene, tile[0], min(0.8, each)), FadeIn(tile[1], shift=UP * 0.1), *dim, run_time=min(0.8, each))
+            scene.add(tile)
+            life = Life(scene, tile[0]).start()
             if each > 0.85 and not marks:
                 scene.wait(each - 0.8)
+        life.stop(back=False)
+        scene.mark("recap")
         scene.play(*[t[0].animate.fade(-0.8) for t in tiles[:-1]], run_time=0.6)
+        for t in tiles:         # and the whole wall comes to life
+            Life(scene, t[0]).start()

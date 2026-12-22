@@ -3,6 +3,7 @@ from __future__ import annotations
 import numpy as np
 
 from videos.psychology.psych15.common import *  # noqa: F403
+from explainer.chapter_art import title_art
 
 
 def stems(ax, harmonics, f0=200, color=SOUND, height=1.0):
@@ -115,7 +116,7 @@ class Hook(VoiceoverScene):
 
     def part(self):
         head = VGroup(label(r"Part 15", font_size=34, color=GREY_B), label(r"The Other Senses", font_size=64))
-        head.arrange(DOWN, buff=0.25)
+        title_art("psych15", head, 0.25)
         with self.voiceover(
             "This is Part 15 of Psychology, Built: the other senses."
         ):

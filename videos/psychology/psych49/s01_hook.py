@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from videos.psychology.psych49.common import *  # noqa: F403
+from explainer.chapter_art import title_art
 
 
 def yes_grid(yes, cell: float = 0.085, gap: float = 0.012) -> VGroup:
@@ -105,7 +106,7 @@ class Hook(VoiceoverScene):
 
     def part(self):
         head = VGroup(label(r"Part 49", font_size=34, color=GREY_B), label(r"Modelling the Brain's Data", font_size=56))
-        head.arrange(DOWN, buff=0.25)
+        title_art("psych49", head, 0.25)
         with self.voiceover(
             "This is Part 49 of Psychology, Built: modelling the brain's data."
         ):

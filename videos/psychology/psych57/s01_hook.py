@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from videos.psychology.psych57.common import *  # noqa: F403
+from explainer.chapter_art import title_art
 
 
 class Hook(VoiceoverScene):
@@ -79,7 +80,7 @@ class Hook(VoiceoverScene):
 
     def part(self):
         head = VGroup(label(r"Part 57", font_size=34, color=GREY_B), label(r"Health and Care", font_size=56))
-        head.arrange(DOWN, buff=0.25)
+        title_art("psych57", head, 0.25)
         with self.voiceover(
             "This is Part 57 of Psychology, Built: health and care, the last part of Act Twelve."
         ):

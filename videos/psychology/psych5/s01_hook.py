@@ -3,6 +3,7 @@ from __future__ import annotations
 import numpy as np
 
 from videos.psychology.psych5.common import *  # noqa: F403
+from explainer.chapter_art import title_art
 
 
 class Hook(VoiceoverScene):
@@ -157,7 +158,7 @@ class Hook(VoiceoverScene):
 
     def part(self):
         head = VGroup(label(r"Part 5", font_size=34, color=GREY_B), label(r"The Neuron", font_size=64))
-        head.arrange(DOWN, buff=0.25)
+        title_art("psych5", head, 0.25)
         with self.voiceover(
             "Part five: the neuron. This opens the second act, in which we build the machine."
         ):

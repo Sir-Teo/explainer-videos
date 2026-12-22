@@ -3,6 +3,7 @@ from __future__ import annotations
 import numpy as np
 
 from videos.psychology.psych13.common import *  # noqa: F403
+from explainer.chapter_art import title_art
 
 
 class Hook(VoiceoverScene):
@@ -126,7 +127,7 @@ class Hook(VoiceoverScene):
 
     def part(self):
         head = VGroup(label(r"Part 13", font_size=34, color=GREY_B), label(r"The Eye and the Code", font_size=64))
-        head.arrange(DOWN, buff=0.25)
+        title_art("psych13", head, 0.25)
         with self.voiceover(
             "This is Part 13 of Psychology, Built: the eye and the code."
         ):
