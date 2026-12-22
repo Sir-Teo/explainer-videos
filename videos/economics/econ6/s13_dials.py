@@ -35,7 +35,7 @@ def dial_rows(dial, lo, hi, ticks, unit, x0=-0.2, x1=6.3, top=2.6, step=0.5, fmt
         val = label(fmt.format(e.value), font_size=16, color=c).next_to(dot, UP, buff=0.05)
         g.add(dot, val)
         if k in highlight:
-            g.add(SurroundingRectangle(VGroup(t, dot), color=GIFF, buff=0.06, stroke_width=1.5, corner_radius=0.06))
+            g.add(SurroundingRectangle(t, color=GIFF, buff=0.06, stroke_width=1.5, corner_radius=0.06))
         rows.add(g)
     return VGroup(axis, tk, un, zero), rows
 
