@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer import narration_credit
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs30.common import (BG, CTRL, DATA, HEAD, LAM, NO, PART, YES)
@@ -120,23 +124,19 @@ class Outro(WatchScene):
         self.clear_scene()
 
     def next_time(self):
-        nxt = label(r"Next: \ Part 31, \ The Kernel", font_size=42).to_edge(UP, buff=0.6)
-        items = VGroup(*[label(t, font_size=26, color=c) for t, c in (
-            (r"time-sharing: \ one machine, \ many users", DATA),
-            (r"user and kernel mode, \ traps and the system call", YES),
-            (r"processes, \ fork and exec, \ and the scheduler", LAM),
-            (r"queueing theory: \ why 90\% load feels ten times slower", HEAD))]).arrange(DOWN, buff=0.35)
-        items.move_to(UP * 0.0)
-        q = label(r"Act VI: \ one machine, \ many programs", font_size=26, color=GREY_A).to_edge(DOWN, buff=0.8)
         with self.voiceover(
             "That completes Act Five, on limits and secrets. Next, Act Six: one machine, many programs. Part 31 builds "
-            "the kernel: how time-sharing gave every user the illusion of a whole computer, the protection that "
-            "required, processes and system calls, the scheduler, and the queueing theory that explains why a busy "
+            "the kernel: <bookmark mark='a'/> how time-sharing gave every user the illusion of a whole computer, <bookmark mark='b'/> the protection that "
+            "required, <bookmark mark='c'/> processes and system calls, the scheduler, <bookmark mark='d'/> and the queueing theory that explains why a busy "
             "server feels so much slower than a quiet one. Part 31, The Kernel."
-        ):
-            self.play(FadeIn(nxt), LaggedStart(*[FadeIn(i) for i in items], lag_ratio=0.3))
-            self.play(FadeIn(q))
-        self.wait(0.5)
+        ) as vo:
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.laptop(3.2), pix.over(*[pix.box(rf"program {k}", c, 40, w=3.0) for k, c in ((1, DATA), (2, YES), (3, LAM))], buff=0.2), buff=0.9), r"next: Part 31, The Kernel", HEAD),
+                B.Panel(B.row(D.person(1.9, DATA), D.person(1.9, YES), D.person(1.9, LAM), B.arrow(), D.server_rack(2.6), buff=0.6), r"one machine, and everyone thinks it is theirs", DATA),
+                B.Panel(pix.over(pix.box(r"user programs", DATA, 52, w=7), pix.box(r"kernel", YES, 52, w=7), buff=0.3), r"which means keeping programs apart", YES),
+                B.Panel(B.row(pix.box(r"fork", LAM, 60), B.arrow(), pix.box(r"exec", LAM, 60), B.arrow(), B.pic("clock", 2.0), buff=0.5), r"processes, system calls, the scheduler", LAM),
+                B.Panel(B.plot((lambda x: min(0.98, 0.06 / (1.03 - x)), HEAD), w=7, h=3.2), r"why a busy server feels so much slower (schematic)", HEAD),
+            ])
         self.clear_scene()
 
     def references(self):

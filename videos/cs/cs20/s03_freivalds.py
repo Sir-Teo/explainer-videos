@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs20.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, big, grid_table, load, mono)
 
@@ -81,21 +85,6 @@ class Freivalds(WatchScene):
         self.clear_scene()
 
     def proof(self):
-        head = label(r"Why a wrong $C$ is caught at least half the time", font_size=34).to_edge(UP, buff=0.35)
-        lines = VGroup(
-            MathTex(r"D = AB - C \ne 0", font_size=36, color=NO),
-            label(r"so some entry $d_{ij} \ne 0$; \ the test passes only if $Dr = 0$, \ in particular "
-                  r"$(Dr)_i = 0$", font_size=22, color=WHITE),
-            MathTex(r"(Dr)_i \;=\; d_{ij}\, r_j \;+\; \underbrace{\textstyle\sum_{k \ne j} d_{ik}\, r_k}_{=\,s}",
-                    font_size=36, color=LAM),
-            label(r"flip every coin except $r_j$ first: \ $s$ is now fixed", font_size=22, color=GREY_A),
-            label(r"$(Dr)_i = 0$ needs $r_j = -s / d_{ij}$: \ at most one of $r_j = 0$, \ $r_j = 1$ works",
-                  font_size=22, color=WHITE),
-            MathTex(r"\Pr[\text{a wrong } C \text{ passes}] \le \tfrac12, \qquad k \text{ rounds: } \le 2^{-k}",
-                    font_size=36, color=YES),
-        ).arrange(DOWN, buff=0.3).next_to(head, DOWN, buff=0.4)
-        foot = label(r"the principle of deferred decisions: \ reveal the coins in whatever order makes the proof easy",
-                     font_size=20, color=HEAD).to_edge(DOWN, buff=0.35)
         with self.voiceover(
             (
             "Suppose C is wrong. <bookmark mark='a'/> Then the difference D, A B minus C, is not the zero matrix. "
@@ -110,13 +99,16 @@ class Freivalds(WatchScene):
             'principle of deferred decisions, and we will use it again.'
         )
         ) as vo:
-            self.play(FadeIn(head), FadeIn(lines[0]))
-            for mk, ln in zip("abcdef", lines):
-                vo.wait_until(mk)
-                self.play(Indicate(ln, color=NO) if mk == "a" else FadeIn(ln, shift=UP * 0.1))
-            vo.wait_until("g")
-            self.play(FadeIn(foot))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcdefg", [
+                B.Panel(B.row(pix.math(r"A(Br) \stackrel{?}{=} Cr", DATA, 150), pix.math("C", NO, 200), pix.cross(1.1), buff=0.8), r"suppose $C$ is wrong", HEAD),
+                B.Panel(B.row(pix.math(r"D = AB - C", NO, 130), pix.grid(["0000", "0010", "0000", "0000"], on=NO, side=0.7), buff=1.1), r"then the difference is not zero", NO),
+                B.Panel(B.row(pix.grid(["0010"], on=NO, side=1.0), pix.math(r"\cdot\, r \;=\; 0\,?", WHITE, 140), buff=0.5), r"passing needs this row to give zero", WHITE),
+                B.Panel(pix.math((("d_{ij}", NO), ("r_j", HEAD), ("\\;+\\;", GREY_A), ("s", LAM)), 220), r"one entry, and the sum of the others", LAM),
+                B.Panel(B.row(*[D.coin(0.6, GREY_B) for _ in range(3)], B.arrow(), D.coin(1.0, HEAD), buff=0.5), r"flip every other coin first: $s$ is fixed", GREY_A),
+                B.Panel(B.row(pix.box("$r_j = 0$", DATA, 64), pix.box("$r_j = 1$", DATA, 64), B.arrow(), label(r"at most one works", font_size=60, color=NO), buff=0.6), r"the last coin must hit one exact value", WHITE),
+                B.Panel(B.row(pix.math(r"\tfrac12", NO, 150), B.arrow(), pix.math(r"\tfrac14", HEAD, 150), B.arrow(), pix.math(r"2^{-k}", YES, 150), buff=0.6), r"a lie survives half the time; $k$ rounds, almost never", YES),
+                B.Panel(B.row(D.coin(0.9), B.pic("hourglass", 2.2), D.coin(0.9, GREY_C), buff=0.9), r"deferred decisions: reveal coins when it suits", HEAD),
+            ])
         self.clear_scene()
 
     def measured(self):

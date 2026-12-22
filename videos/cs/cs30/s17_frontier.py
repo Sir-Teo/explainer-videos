@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs30.common import (BG, CTRL, DATA, HEAD, LAM, NO, PART, YES, grid_table)
 
@@ -60,19 +64,8 @@ class Frontier(WatchScene):
         self.clear_scene()
 
     def lattice_doubt(self):
-        head = label(r"How hard are lattices, \ really?", font_size=34).to_edge(UP, buff=0.3)
-        lines = VGroup(
-            label(r"security levels come from \textbf{estimates}: \ the best lattice-reduction attacks \ (BKZ, \ sieving) "
-                  r"\ extrapolated to large dimension", font_size=22, color=WHITE),
-            label(r"the estimates have moved: \ better sieves shaved bits in the 2010s and 2020s", font_size=22,
-                  color=HEAD),
-            label(r"April 2024: \ a preprint claimed a quantum polynomial-time algorithm for LWE", font_size=22,
-                  color=NO),
-            label(r"within ten days, \ a bug was found, \ and the claim withdrawn: \ the field held its breath", font_size=22,
-                  color=YES),
-            label(r"no proof says lattice problems resist quantum computers; \ only that nobody has found the way",
-                  font_size=22, color=GREY_A),
-        ).arrange(DOWN, buff=0.3).next_to(head, DOWN, buff=0.6)
+        def lattice():
+            return VGroup(*[Dot([0.85 * i + 0.3 * j, 0.75 * j, 0], radius=0.1, color=HEAD if (i, j) == (0, 0) else LAM) for i in range(-3, 4) for j in range(-2, 3)])
         with self.voiceover(
             "Even lattices carry uncertainty. <bookmark mark='a'/> Their security levels are estimates: the best known "
             "reduction attacks, extrapolated to hundreds of dimensions. <bookmark mark='b'/> Those estimates have moved, "
@@ -82,10 +75,13 @@ class Frontier(WatchScene):
             "a bug, and the claim was withdrawn. <bookmark mark='e'/> Nothing proves that lattice problems resist "
             "quantum computers. As with factoring before Shor, we know only that nobody has found a way."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, ln in zip("abcde", lines):
-                vo.wait_until(mk)
-                self.play(FadeIn(ln, shift=RIGHT * 0.1))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(lattice(), label("?", font_size=170, color=HEAD), buff=0.8), r"how hard are lattices, really?", HEAD),
+                B.Panel(B.row(B.plot((lambda x: 0.05 + 0.9 * x ** 2.4, DATA), w=6.5, h=3), buff=0), r"security levels are extrapolations (schematic)", WHITE),
+                B.Panel(B.row(pix.math(r"2^{\lambda}", GREY_B, 150), B.arrow(), pix.math(r"2^{\lambda - \varepsilon}", HEAD, 150), buff=0.8), r"and better sieves keep shaving bits", HEAD),
+                B.Panel(B.row(D.newspaper(2.4), B.pic("explosion", 2.4), buff=1.0), r"April 2024: LWE broken by quantum computers?", NO),
+                B.Panel(B.row(B.crossed(D.newspaper(2.4)), B.named(B.say_("10", YES, 150), r"days later", GREY_A, 50), buff=1.3), r"a bug was found, and the claim withdrawn", YES),
+                B.Panel(B.row(B.pic("shield_check", 2.2), label("?", font_size=170, color=GREY_A), buff=0.8), r"no proof: only that nobody has found the way", GREY_A),
+            ])
         self.clear_scene()
 

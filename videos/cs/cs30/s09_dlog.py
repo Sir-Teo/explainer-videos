@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 import math
 
 from explainer.cs import *  # noqa: F403
@@ -78,19 +82,7 @@ class DiscreteLogs(WatchScene):
 
     def pohlig(self):
         d = load("dlog")
-        head = label(r"Pohlig--Hellman: \ the shape of $p - 1$ matters", font_size=34).to_edge(UP, buff=0.3)
         fac = r" \cdot ".join(sorted(d["smooth_factors"], key=int))
-        lines = VGroup(
-            label(r"a discrete log mod $p$ splits into one log per prime factor of $p - 1$ \ (and the CRT puts them "
-                  r"together)", font_size=22, color=WHITE),
-            label(rf"a {d['smooth_bits']}-bit prime with $p - 1 = {fac}$", font_size=22, color=NO),
-            label(rf"largest factor 109: \ the whole log in {d['ph_seconds'] * 1000:.1f} ms \ "
-                  rf"({'correct' if d['ph_ok'] else 'wrong'})", font_size=22, color=NO),
-            label(rf"a \textbf{{safe prime}} \ $p = 2q + 1$, \ $q$ prime \ ({d['safe_bits']} bits): \ no shortcut, \ "
-                  r"the full $\sqrt{q}$", font_size=22, color=YES),
-            label(r"so Diffie--Hellman groups use safe primes, \ or a prime-order subgroup \ (the DDH condition again)",
-                  font_size=22, color=HEAD),
-        ).arrange(DOWN, buff=0.28).next_to(head, DOWN, buff=0.6)
         with self.voiceover(
             "The square root is of the group's order, and the order's structure matters. <bookmark mark='a'/> Stephen "
             "Pohlig and Martin Hellman showed in 1978 that a discrete logarithm splits into one smaller logarithm for "
@@ -101,34 +93,21 @@ class DiscreteLogs(WatchScene):
             "prime factor, and nothing beats the full square root. <bookmark mark='e'/> So Diffie-Hellman groups are "
             "built from safe primes, or work in a subgroup of large prime order."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, ln in zip("abcde", lines):
-                vo.wait_until(mk)
-                self.play(FadeIn(ln, shift=RIGHT * 0.1))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(pix.math(r"\sqrt{q}", HEAD, 200), label(r"of what?", font_size=80, color=GREY_A), buff=0.9), r"the group's structure matters", HEAD),
+                B.Panel(B.row(pix.box(r"one big log", NO, 56), B.arrow(), *[pix.box("log", YES, 44) for _ in range(4)], buff=0.3), r"one small log for each factor of $p - 1$", WHITE),
+                B.Panel(pix.over(pix.math(r"p - 1 =", WHITE, 90), pix.math(r" \cdot ".join([*fac.split(r" \cdot ")[:4], r"\cdots", *fac.split(r" \cdot ")[-2:]]), NO, 110), buff=0.5), r"84 bits, but built from small primes", NO),
+                B.Panel(B.row(B.pic("explosion", 2.4), label(r"under 1 ms", font_size=110, color=NO), buff=0.9), r"every piece is tiny, so the log falls out", NO),
+                B.Panel(pix.math((("p", HEAD), ("\\;=\\; 2\\,", GREY_A), ("q", YES), ("\\;+\\; 1", GREY_A)), 200), r"a safe prime leaves one huge factor", YES),
+                B.Panel(B.row(B.pic("shield_check", 2.6), pix.math(r"g^{q} = 1", HEAD, 150), buff=1.0), r"so real groups have a large prime order", HEAD),
+            ])
         self.clear_scene()
 
     def index(self):
         d = load("dlog")
-        head = label(r"Index calculus, \ and Logjam", font_size=34).to_edge(UP, buff=0.3)
-        tries = f"{d['ic_tries']:,}".replace(",", "{,}")
-        lines = VGroup(
-            label(r"in $Z_p^*$, \ numbers \textbf{factor}: \ if $g^k = 2^a 3^b 5^c \cdots$, \ then $k \equiv a \log 2 "
-                  r"+ b \log 3 + \cdots \pmod{p-1}$", font_size=22, color=WHITE),
-            label(rf"collect enough smooth powers, \ solve the linear system: \ logs of all small primes \ "
-                  rf"(ours: \ {d['ic_base']} primes, \ {d['ic_relations']} relations from {tries} tries)",
-                  font_size=22, color=DATA),
-            label(rf"then one smooth $h g^s$ gives $\log h$: \ ours, \ for a 30-bit $p$, \ in {d['ic_seconds']:.2f} s, "
-                  rf"\ {'correct' if d['ic_ok'] else 'wrong'}", font_size=22, color=YES),
-            label(r"sub-exponential, \ like the sieves: \ finite-field Diffie--Hellman needs 2048-bit primes", font_size=22,
-                  color=HEAD),
-            label(r"the expensive part depends only on $p$: \ precompute once, \ then break every exchange that uses it",
-                  font_size=22, color=NO),
-            label(r"Logjam \ (2015): \ 512-bit `export' groups broken in minutes; \ a few shared 1024-bit primes in "
-                  r"reach of a nation", font_size=22, color=NO),
-            label(r"elliptic curves have no `small primes' to factor into: \ only rho works \ (next chapter)",
-                  font_size=22, color=YES),
-        ).arrange(DOWN, buff=0.22).next_to(head, DOWN, buff=0.5)
+        def ec():
+            f = [ParametricFunction(lambda t, s=s: np.array([t, s * np.sqrt(max(t ** 3 - 2 * t + 2, 0)), 0]), t_range=[-1.7692, 1.9, 0.01], stroke_width=8, color=LAM) for s in (1, -1)]
+            return VGroup(*f, *[Dot([x, s * np.sqrt(x ** 3 - 2 * x + 2), 0], radius=0.13, color=HEAD) for x, s in ((-1.2, 1), (0.4, 1), (1.5, -1))]).scale_to_fit_height(3.4)
         with self.voiceover(
             "For the numbers modulo p there is something better than square roots, because numbers can be factored. "
             "<bookmark mark='a'/> If some power of g happens to factor into small primes, its exponent is a linear "
@@ -144,9 +123,14 @@ class DiscreteLogs(WatchScene):
             "Elliptic curve points cannot be factored into small pieces. There, only the generic square-root attacks "
             "are known."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, ln in zip("abcdefg", lines):
-                vo.wait_until(mk)
-                self.play(FadeIn(ln, shift=RIGHT * 0.1))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcdefg", [
+                B.Panel(B.row(pix.math("60", DATA, 150), label("=", font_size=120), pix.math(r"2^2 \cdot 3 \cdot 5", YES, 150), buff=0.6), r"numbers can be factored: use it", HEAD),
+                B.Panel(B.row(pix.math(r"g^k = 2^a\, 3^b\, 5^c", DATA, 96), B.arrow(), pix.math(r"k = a\,\ell_2 + b\,\ell_3 + c\,\ell_5", YES, 96), buff=0.5), r"a smooth power is an equation in logs", WHITE),
+                B.Panel(B.row(pix.cells(("$\\ell_2$", "$\\ell_3$", "$\\ell_5$", "$\\ell_7$", "$\\cdots$"), color=YES, side=1.5, size=64), pix.tick(1.2), buff=0.8), r"solve them: the log of every small prime", DATA),
+                B.Panel(B.row(pix.math(r"h\,g^{s}", HEAD, 130), B.arrow(), pix.box(r"smooth", YES, 60), B.arrow(), pix.math(r"\log h", YES, 120), buff=0.5), r"ours: a 30-bit prime in a tenth of a second", YES),
+                B.Panel(B.row(B.bars([(256, "256", r"curve", YES), (2048, "2048", r"integers", NO)], 2.2, 1.6)), r"bits needed: why integer groups are so big", HEAD),
+                B.Panel(B.row(B.named(B.pic("hourglass", 2.0), r"once, for $p$", NO, 48), B.arrow(), *[B.pic("lock", 1.5) for _ in range(4)], buff=0.45), r"the slow part is paid once per prime", NO),
+                B.Panel(B.row(*[B.named(B.pic(n, 1.9), t, NO, 46) for n, t in (("lock", r"512 bits: minutes"), ("eye", r"1024 bits: a nation"))], buff=1.8), r"Logjam, 2015: shared primes", NO),
+                B.Panel(B.row(ec(), B.crossed(pix.math(r"2^a\, 3^b\, 5^c", GREY_B, 100)), buff=1.0), r"points on a curve do not factor", LAM),
+            ])
         self.clear_scene()

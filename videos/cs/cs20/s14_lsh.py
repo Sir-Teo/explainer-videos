@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 import random
 
 from explainer.cs import *  # noqa: F403
@@ -18,22 +22,18 @@ class Lsh(WatchScene):
         self.chapter(13, r"Near-duplicates: \ MinHash and LSH", r"Which of 600 million pairs are alike?", lit=(1997, 1998), extra=((1997, r"Broder's MinHash"), (1998, r"Indyk--Motwani LSH")), part=PART, said='Chapter thirteen. Near-duplicates: MinHash and locality-sensitive hashing.')
 
     def jaccard(self):
-        head = label(r"How alike are two paragraphs?", font_size=34).to_edge(UP, buff=0.35)
         a = r"the king's attorney is informed by a friend to the throne"
         b = r"the king's attorney is informed by a friend of the throne"
-        ta = label(rf"\textit{{{a}}}", font_size=22, color=DATA)
-        tb = label(rf"\textit{{{b}}}", font_size=22, color=LAM)
-        VGroup(ta, tb).arrange(DOWN, buff=0.25).next_to(head, DOWN, buff=0.45)
-        sh = VGroup(
-            label(r"shingles: \ every run of 5 consecutive words", font_size=21, color=WHITE),
-            label(r"\textit{the king's attorney is informed}, \ \textit{king's attorney is informed by}, \ \dots",
-                  font_size=19, color=GREY_A),
-            MathTex(r"J(A, B) = \frac{|A \cap B|}{|A \cup B|}", font_size=40, color=YES),
-            label(r"here: \ 4 shared of 10, \ $J = 0.4$; \ one changed word breaks 5 shingles", font_size=21,
-                  color=HEAD),
-            label(r"comparing every pair of the novels' 34{,}525 long paragraphs: \ 596 million pairs", font_size=21,
-                  color=NO),
-        ).arrange(DOWN, buff=0.3).next_to(tb, DOWN, buff=0.45)
+        def shingles():
+            w = pix.cells(("the", "king's", "attorney", "is", "informed", "by", "a"), color=GREY_B, side=1.5, size=50)
+            lines = VGroup(*[Line([w[k].get_left()[0] + 0.1, -0.95 - 0.32 * k, 0], [w[k + 4].get_right()[0] - 0.1, -0.95 - 0.32 * k, 0], stroke_width=12, color=c) for k, c in enumerate((DATA, LAM, YES))])
+            return VGroup(w, lines)
+        
+        
+        def venn():
+            a, b = Circle(radius=1.6, stroke_width=6, color=DATA, fill_opacity=0.15).shift(LEFT * 1.0), Circle(radius=1.6, stroke_width=6, color=LAM, fill_opacity=0.15).shift(RIGHT * 1.0)
+            m = Intersection(a, b, color=YES, fill_opacity=0.6, stroke_width=0)
+            return VGroup(a, b, m, MathTex(r"J = \frac{|A \cap B|}{|A \cup B|}", font_size=80, color=YES).move_to(RIGHT * 5.2))
         with self.voiceover(
             (
             'Search engines, plagiarism detectors and the people who clean training data for language models all '
@@ -46,16 +46,13 @@ class Lsh(WatchScene):
             ' forty words or more. Comparing every pair means almost six hundred million comparisons of sets.'
         )
         ) as vo:
-            self.play(FadeIn(head), FadeIn(ta), FadeIn(tb))
-            vo.wait_until("a")
-            self.play(FadeIn(sh[0]), FadeIn(sh[1]))
-            vo.wait_until("b")
-            self.play(FadeIn(sh[2]))
-            vo.wait_until("c")
-            self.play(FadeIn(sh[3]))
-            vo.wait_until("d")
-            self.play(FadeIn(sh[4]))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(B.pic("two_docs", 3.0), buff=0), r"how alike are two paragraphs?", HEAD),
+                B.Panel(shingles(), r"shingles: every run of five words", WHITE),
+                B.Panel(venn(), r"alike: what they share, out of all they have", YES),
+                B.Panel(B.row(pix.over(B.row(label(r"a friend", font_size=60, color=DATA), label(r"to", font_size=76, color=NO), label(r"the throne", font_size=60, color=DATA), buff=0.25), B.row(label(r"a friend", font_size=60, color=LAM), label(r"of", font_size=76, color=NO), label(r"the throne", font_size=60, color=LAM), buff=0.25), buff=0.5), label(r"$J = \frac{4}{10}$", font_size=120, color=HEAD), buff=1.0), r"one changed word breaks every shingle it is in", HEAD),
+                B.Panel(B.row(B.named(B.say_("34,525", GREY_A, 110), r"paragraphs", GREY_A, 48), B.arrow(), B.named(B.say_(r"596 million", NO, 110), r"pairs", GREY_A, 48), buff=0.8), r"too many to compare one by one", NO),
+            ])
         self.clear_scene()
 
     def minhash(self):

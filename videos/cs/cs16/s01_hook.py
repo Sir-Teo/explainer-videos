@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 import numpy as np
 
 from explainer.cs import *  # noqa: F403
@@ -90,16 +94,9 @@ class Hook(WatchScene):
         self.clear_scene()
 
     def preview(self):
-        head = label(r"By the end of this part", font_size=40).to_edge(UP, buff=0.4)
-        facts = VGroup(
-            label(r"how to count steps, \ and which steps to count", font_size=27, color=DATA),
-            label(r"recursion trees, \ and the master theorem that sums them", font_size=27, color=LAM),
-            label(r"why no comparison sort can beat $n \log_2 n$: \ a bound from information", font_size=27,
-                  color=YES),
-            label(r"quicksort's average, \ $2n \ln n$, \ derived, \ and how rarely it strays", font_size=27,
-                  color=CTRL),
-            label(r"the Job sorted: \ ledger row 7", font_size=27, color=COST),
-        ).arrange(DOWN, buff=0.38).move_to(DOWN * 0.1)
+        def bars(v, colors=None, w=0.55, h=0.38, gap=0.12):
+            # a row of numbers as columns, standing on one line
+            return VGroup(*[Rectangle(width=w, height=h * x, stroke_width=0, fill_color=(colors or {}).get(k, DATA), fill_opacity=0.9) for k, x in enumerate(v)]).arrange(RIGHT, buff=gap, aligned_edge=DOWN)
         with self.voiceover(
             "Here is where we are going. <bookmark mark='a'/> How to count the steps of an algorithm, and which "
             "steps to count. <bookmark mark='b'/> Recursion trees, and the master theorem that adds them up. "
@@ -108,10 +105,13 @@ class Hook(WatchScene):
             "from one clever observation, and a measurement of how rarely it strays from it. <bookmark mark='e'/> "
             "And the Job, sorted instead of searched: ledger row seven."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, f in zip("abcde", facts):
-                vo.wait_until(mk)
-                self.play(FadeIn(f, shift=UP * 0.1))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(bars((4, 7, 1, 8, 3, 6, 2, 5)), B.arrow(), bars(range(1, 9), {k: YES for k in range(8)}), buff=0.8), r"what does it cost to sort?", HEAD),
+                B.Panel(B.row(pix.cells((7, 3, 5), color=DATA, lit=(0, 1), side=1.4, size=64), B.arrow(), label(r"$+1$", font_size=130, color=DATA), buff=0.8), r"count the steps, once you choose which", DATA),
+                B.Panel(pix.tree(("$n$", (r"$\frac n2$", r"$\frac n4$", r"$\frac n4$"), (r"$\frac n2$", r"$\frac n4$", r"$\frac n4$")), dx=1.8, dy=1.35, color=LAM, r=0.5, size=48), r"trees of work, and the theorem that adds them up", LAM),
+                B.Panel(B.row(B.crossed(pix.math(r"n", GREY_B, 150)), pix.math(r"n \log_2 n", YES, 170), buff=1.2), r"why no comparison sort can beat this", YES),
+                B.Panel(pix.math(r"2n \ln n", CTRL, 230), r"quicksort's average, and how rarely it strays", CTRL),
+                B.Panel(B.row(D.bookshelf(3.0), B.arrow(), pix.over(*[label(t, font_size=56, color=COST) for t in (r"a", r"abandon", r"abbey")], buff=0.25, align=LEFT), buff=0.9), r"the Job, sorted: ledger row 7", COST),
+            ])
         self.clear_scene()
 

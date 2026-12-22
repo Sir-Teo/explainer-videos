@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 import math
 
 from explainer.cs import *  # noqa: F403
@@ -137,22 +141,15 @@ class Bins(WatchScene):
         self.clear_scene()
 
     def why(self):
-        head = label(r"Why two choices square the tail", font_size=34).to_edge(UP, buff=0.35)
-        lines = VGroup(
-            label(r"$\beta_i$: \ the number of bins holding at least $i$ balls", font_size=22, color=WHITE),
-            label(r"a ball lands at height $i + 1$ only if \textbf{both} its bins already hold $\ge i$:", font_size=22,
-                  color=WHITE),
-            MathTex(r"\Pr \approx \left(\frac{\beta_i}{n}\right)^{2} \quad\Longrightarrow\quad "
-                    r"\frac{\beta_{i+1}}{n} \lesssim \left(\frac{\beta_i}{n}\right)^{2}", font_size=36, color=YES),
-            label(r"start from $\beta_4 / n \le \tfrac14$: \ $\tfrac{1}{4},\ \tfrac{1}{16},\ \tfrac{1}{256},\ "
-                  r"\tfrac{1}{65536}, \dots$ \ below $1/n$ after $\log_2 \log_2 n$ steps", font_size=22, color=LAM),
-            label(r"with one choice the tail falls like $1/k!$: \ only a little faster than exponentially",
-                  font_size=22, color=DATA),
-            label(r"$d$ choices: \ $\ln\ln n / \ln d$ \ (most of the gain is in the second choice)", font_size=22,
-                  color=HEAD),
-        ).arrange(DOWN, buff=0.3).next_to(head, DOWN, buff=0.5)
-        foot = label(r"in practice: \ load balancers pick the less busy of two servers; \ cuckoo hashing "
-                     r"(Part 17) gives each key two homes", font_size=20, color=GREY_A).to_edge(DOWN, buff=0.4)
+        def bins(counts, mark=None):
+            # bins with balls in them; those holding at least ``mark`` are lit
+            g = VGroup()
+            for n in counts:
+                lit = mark is not None and n >= mark
+                c = HEAD if lit else DATA
+                cup = VMobject(stroke_color=c, stroke_width=6).set_points_as_corners([np.array(p) for p in ([-0.5, 1.5, 0], [-0.5, -1.2, 0], [0.5, -1.2, 0], [0.5, 1.5, 0])])
+                g.add(VGroup(cup, *[Circle(radius=0.38, stroke_width=0, fill_color=c, fill_opacity=0.9).move_to([0, -0.78 + 0.79 * k, 0]) for k in range(n)]))
+            return g.arrange(RIGHT, buff=0.3, aligned_edge=DOWN)
         with self.voiceover(
             (
             "Why? <bookmark mark='a'/> Let beta i be the number of bins holding at least i balls. <bookmark "
@@ -166,11 +163,14 @@ class Bins(WatchScene):
             'two homes.'
         )
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, ln in zip("abcdef", lines):
-                vo.wait_until(mk)
-                self.play(FadeIn(ln, shift=UP * 0.1))
-            vo.wait_until("g")
-            self.play(FadeIn(foot))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcdefg", [
+                B.Panel(B.row(bins((1, 3, 1, 2, 1)), label("?", font_size=170, color=HEAD), buff=1.0), r"why do two choices help so much?", HEAD),
+                B.Panel(bins((1, 3, 1, 2, 3, 2, 1), 2), r"$\beta_i$: the bins holding at least $i$ balls", WHITE),
+                B.Panel(B.row(bins((3, 1, 3), 3), B.arrow(), label(r"both must be high", font_size=64, color=HEAD), buff=0.7), r"to land high, both its bins must be high", WHITE),
+                B.Panel(pix.math(r"\frac{\beta_{i+1}}{n} \lesssim \left(\frac{\beta_i}{n}\right)^{2}", YES, 150), r"so each level is the square of the last", YES),
+                B.Panel(B.row(*[x for t in (r"\frac14", r"\frac1{16}", r"\frac1{256}", r"\frac1{65536}") for x in (pix.math(t, LAM, 110), B.arrow())][:-1], buff=0.45), r"squaring collapses fast", LAM),
+                B.Panel(B.row(B.named(pix.math(r"\frac{1}{k!}", DATA, 130), r"one choice", GREY_A, 48), B.named(pix.math(r"4^{-2^{k}}", YES, 130), r"two choices", GREY_A, 48), buff=2.0), r"with one choice there is no squaring", DATA),
+                B.Panel(B.row(B.bars([(4.5, "", r"1", NO), (1.6, "", r"2", YES), (1.2, "", r"3", GREY_B), (1.0, "", r"4", GREY_B)], 1.4, 0.8)), r"most of the gain is the second choice (schematic)", HEAD),
+                B.Panel(B.row(D.person(1.9), VGroup(B.arrow(1.6, GREY_C).rotate(0.4), B.arrow(1.6, YES).rotate(-0.4)).arrange(DOWN, buff=0.7), pix.over(D.server_rack(1.5, lit=1.0), D.server_rack(1.5, lit=0.2), buff=0.3), buff=0.6), r"load balancers do just this", GREY_A),
+            ])
         self.clear_scene()

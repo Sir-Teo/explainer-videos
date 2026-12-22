@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer import narration_credit
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs16.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, load, mono,
@@ -132,20 +136,16 @@ class Outro(WatchScene):
         self.clear_scene()
 
     def next_time(self):
-        nxt = label(r"Next: \ Part 17, \ Data Structures", font_size=42).to_edge(UP, buff=0.6)
-        items = VGroup(*[label(t, font_size=26, color=c) for t, c in (
-            (r"hashing, \ and the birthday bound", DATA), (r"balanced trees: \ AVL, \ red--black, \ splay", LAM),
-            (r"union--find and the inverse Ackermann function", YES), (r"the Job with a hash table: \ ledger row 8",
-                                                                        COST))]).arrange(DOWN, buff=0.35)
-        items.move_to(UP * 0.0)
-        q = label(r"the Job is a dictionary problem: \ insert, \ look up, \ count", font_size=26,
-                  color=GREY_A).to_edge(DOWN, buff=0.8)
         with self.voiceover(
-            "Next time: dictionaries. Insert a word, look it up, add one. Hashing gives expected constant probes under its hash and load assumptions; reading and hashing a string still costs its letters. Balanced search trees bound the number of comparisons logarithmically. With union by rank and path compression, union-find has an inverse-Ackermann amortized bound over operation sequences. Part 17, Data Structures, develops those guarantees and their conditions."
-        ):
-            self.play(FadeIn(nxt), LaggedStart(*[FadeIn(i) for i in items], lag_ratio=0.3))
-            self.play(FadeIn(q))
-        self.wait(0.5)
+            "Next time: dictionaries. Insert a word, look it up, add one. <bookmark mark='a'/> Hashing gives expected constant probes under its hash and load assumptions; reading and hashing a string still costs its letters. <bookmark mark='b'/> Balanced search trees bound the number of comparisons logarithmically. <bookmark mark='c'/> With union by rank and path compression, union-find has an inverse-Ackermann amortized bound over operation sequences. <bookmark mark='d'/> Part 17, Data Structures, develops those guarantees and their conditions."
+        ) as vo:
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.book(1.9, HEAD), pix.over(*[label(t, font_size=60, color=HEAD) for t in (r"insert", r"look up", r"add one")], buff=0.3, align=LEFT), buff=1.0), r"next time: dictionaries", HEAD),
+                B.Panel(B.pic("hash", 3.0), r"hashing: straight to the slot, as a rule", DATA),
+                B.Panel(pix.tree(("m", ("f", "b", "h"), ("t", "p", "w")), dx=1.3, dy=1.25, color=LAM, r=0.42, size=50), r"balanced trees: a few questions, always", LAM),
+                B.Panel(pix.graph({"r": (0, 1.2), "a": (-2, -0.6), "b": (-0.7, -0.6), "c": (0.7, -0.6), "d": (2, -0.6)}, ["ar", "br", "cr", "dr"], directed=True, names={k: "" for k in "rabcd"}, lit=("r",), hue=YES, r=0.38), r"union-find: almost constant, for ever", YES),
+                B.Panel(B.row(D.bookshelf(3.0), B.arrow(), B.pic("hash", 2.4), buff=0.9), r"Part 17, Data Structures", COST),
+            ])
         self.clear_scene()
 
     def references(self):

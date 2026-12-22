@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs20.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, grid_table, load, mono)
 
@@ -15,21 +19,6 @@ class Primes(WatchScene):
         self.chapter(5, r"Probable primes and primality tests", r"Is a 300-digit number prime?", lit=(1976, 2002), extra=((1976, r"Miller's test"), (2002, r"PRIMES is in P")), part=PART, said='Chapter five. Probable primes and primality tests.')
 
     def fermat(self):
-        head = label(r"Fermat's little theorem as a test", font_size=34).to_edge(UP, buff=0.35)
-        why = label(r"Part 30 needs primes of 300 digits: \ trial division would need $10^{150}$ divisions",
-                    font_size=22, color=GREY_A).next_to(head, DOWN, buff=0.35)
-        thm = MathTex(r"n \text{ prime},\ \gcd(a, n) = 1 \quad\Longrightarrow\quad a^{\,n-1} \equiv 1 \pmod n",
-                      font_size=36, color=YES).next_to(why, DOWN, buff=0.5)
-        ex = VGroup(
-            MathTex(r"2^{90} \equiv 64 \pmod{91}", font_size=34, color=NO),
-            label(r"so 91 is composite \ ($91 = 7 \times 13$), \ and we never factored it", font_size=22,
-                  color=WHITE),
-            MathTex(r"3^{90} \equiv 1 \pmod{91}", font_size=34, color=HEAD),
-            label(r"base 3 is a \textbf{liar} for 91: \ it passes, \ though 91 is composite", font_size=22,
-                  color=GREY_A),
-            label(r"$a^{n-1} \bmod n$ costs about $\log_2 n$ squarings \ (repeated squaring, \ Part 16)",
-                  font_size=20, color=LAM),
-        ).arrange(DOWN, buff=0.25).next_to(thm, DOWN, buff=0.45)
         with self.voiceover(
             (
             'Part 30 will need prime numbers three hundred digits long, and lots of them. Testing one by trial '
@@ -42,18 +31,14 @@ class Primes(WatchScene):
             'cheap: repeated squaring computes the power with about one squaring per bit of n.'
         )
         ) as vo:
-            self.play(FadeIn(head), FadeIn(why))
-            vo.wait_until("a")
-            self.play(FadeIn(thm))
-            vo.wait_until("b")
-            self.play(FadeIn(ex[0]))
-            vo.wait_until("c")
-            self.play(FadeIn(ex[1]))
-            vo.wait_until("d")
-            self.play(FadeIn(ex[2]), FadeIn(ex[3]))
-            vo.wait_until("e")
-            self.play(FadeIn(ex[4]))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(pix.mono("29384...70237", CTRL, 66), B.arrow(), pix.math(r"10^{150}", NO, 150), buff=0.6), r"300 digits: trial division is hopeless", HEAD),
+                B.Panel(pix.math(r"a^{\,n-1} \equiv 1 \pmod{n}", YES, 150), r"Fermat: true whenever $n$ is prime", YES),
+                B.Panel(B.row(pix.math(r"2^{90} \equiv 64 \pmod{91}", NO, 120), pix.cross(1.1), buff=0.7), r"not 1, so 91 is not prime", NO),
+                B.Panel(B.row(pix.math("91", DATA, 200), label(r"composite", font_size=76, color=NO), buff=0.9), r"and no factor was ever found", WHITE),
+                B.Panel(B.row(pix.math(r"3^{90} \equiv 1 \pmod{91}", HEAD, 120), B.pic("mask", 1.8), buff=0.7), r"but 3 lies", HEAD),
+                B.Panel(B.row(*[x for t in ("a", "a^2", "a^4", "a^8") for x in (pix.math(t, LAM, 110), B.arrow())][:-1], label(r"$\cdots$", font_size=90), buff=0.45), r"cheap: one squaring for each bit of $n$", LAM),
+            ])
         self.clear_scene()
 
     def carmichael(self):

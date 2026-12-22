@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 import math
 
 import numpy as np
@@ -98,23 +102,14 @@ class Karger(WatchScene):
         self.clear_scene()
 
     def proof(self):
-        head = label(r"Why it succeeds often enough", font_size=34).to_edge(UP, buff=0.35)
-        lines = VGroup(
-            label('connected graph, \\ minimum cut $k>0$: \\ every vertex has degree $\\ge k$',
-                  font_size=22, color=WHITE),
-            MathTex(r"m \ge \frac{nk}{2} \quad\Longrightarrow\quad \Pr[\text{the first edge is in } C] = "
-                    r"\frac{k}{m} \le \frac{2}{n}", font_size=34, color=LAM),
-            label(r"contraction never shrinks the minimum cut, \ so the same holds with $i$ vertices left", font_size=22,
-                  color=WHITE),
-            MathTex(r"\Pr[C \text{ survives}] \ge \Big(1 - \frac{2}{n}\Big)\Big(1 - \frac{2}{n-1}\Big)\cdots"
-                    r"\Big(1 - \frac{2}{3}\Big) = \frac{n-2}{n}\cdot\frac{n-3}{n-1}\cdot\frac{n-4}{n-2}\cdots"
-                    r"\frac{1}{3}", font_size=30, color=YES),
-            MathTex(r"= \frac{2}{n(n-1)} = \binom{n}{2}^{-1}", font_size=38, color=HEAD),
-            label('connected graph: \\ at most $\\binom{n}{2}$ minimum cuts; \\ each specific cut has success probability at least $\\binom{n}{2}^{-1}$', font_size=21, color=CTRL),
-        ).arrange(DOWN, buff=0.3).next_to(head, DOWN, buff=0.4)
-        for ln in lines:
-            if ln.width > 13.2:
-                ln.width = 13.2
+        def kg(hot=False):
+            at = {"a": (0, 1), "b": (0, -1), "c": (1.7, 0.7), "e": (1.7, -0.7), "d": (4.3, 0.7), "g": (4.3, -0.7), "h": (6, 0)}
+            return pix.graph(at, ["ab", "ac", "be", "ae", "bc", "ce", "cd", "eg", "dg", "dh", "gh"], names={k: "" for k in at}, hot=["cd", "eg"] if hot else (), hue=NO, colors={k: YES for k in "dgh"}, r=0.32)
+        
+        
+        def star():
+            at = {"o": (0, 0), **{k: (1.9 * np.cos(t), 1.7 * np.sin(t)) for k, t in enumerate((0.3, 1.5, 2.7, 3.9, 5.2))}}
+            return VGroup(pix.graph(at, [("o", k) for k in range(5)], names={"o": "v", **{k: "" for k in range(5)}}, lit=("o",), r=0.32), label(r"$\ge k$", font_size=110, color=HEAD).move_to([4.2, 0, 0]))
         with self.voiceover(
             (
             (
@@ -132,11 +127,15 @@ class Karger(WatchScene):
         )
         )
         ) as vo:
-            self.play(FadeIn(head), FadeIn(lines[0]))
-            for mk, ln in zip("abcdef", lines):
-                vo.wait_until(mk)
-                self.play(Indicate(ln, color=WHITE) if mk == "a" else FadeIn(ln, shift=UP * 0.1))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(kg(True), r"one minimum cut, of size $k$: will it survive?", HEAD),
+                B.Panel(star(), r"every vertex has at least $k$ edges", WHITE),
+                B.Panel(B.row(pix.math(r"m \ge \frac{nk}{2}", LAM, 120), B.arrow(), pix.math(r"\frac{k}{m} \le \frac{2}{n}", YES, 140), buff=0.7), r"so a random edge rarely hits the cut", LAM),
+                B.Panel(B.row(*[x for n in ("n", "n-1", "n-2") for x in (pix.box(f"${n}$", DATA, 66, w=2.2), B.arrow())], pix.box("2", YES, 66, w=1.4), buff=0.3), r"and the same at every step", WHITE),
+                B.Panel(pix.math(r"\frac{n-2}{n}\cdot\frac{n-3}{n-1}\cdot\frac{n-4}{n-2}\cdots\frac{1}{3}", YES, 130), r"survive every step: nearly all of it cancels", YES),
+                B.Panel(pix.math(r"\frac{2}{n(n-1)}", HEAD, 220), r"what is left", HEAD),
+                B.Panel(B.row(pix.ring(6, 1.5, names={k: "" for k in range(6)}, edge=CTRL), pix.math(r"\le \tbinom{n}{2}", CTRL, 170), buff=1.2), r"so no graph has more minimum cuts than this", CTRL),
+            ])
         self.clear_scene()
 
     def measured(self):

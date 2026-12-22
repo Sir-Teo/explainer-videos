@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from explainer.cs.algo import geometry as G
 from videos.cs.cs22.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, load, mono, words)
@@ -128,29 +132,48 @@ class Lifting(WatchScene):
 
     def determinant(self):
         d = load("lifting")
-        head = label(r"In-circle is orientation, \ one dimension up", font_size=32).to_edge(UP, buff=0.35)
-        lines = VGroup(
-            MathTex(r"\mathrm{incircle}(a, b, c, d) = \det\begin{pmatrix} a_x & a_y & a_x^2 + a_y^2 & 1 \\ "
-                    r"b_x & b_y & b_x^2 + b_y^2 & 1 \\ c_x & c_y & c_x^2 + c_y^2 & 1 \\ d_x & d_y & d_x^2 + d_y^2 & 1"
-                    r"\end{pmatrix}", font_size=30, color=LAM),
-            label(r"the 3D orientation test of the four \textbf{lifted} points: \ is $d$'s lift below the plane of the "
-                  r"other three?", font_size=22, color=WHITE),
-            label(rf"$a = (0, 0)$, \ $b = (4, 0)$, \ $c = (0, 4)$, \ $d = (1, 1)$: \ the $4 \times 4$ determinant is "
-                  rf"{d['det4']:.0f}, \ the $3 \times 3$ of chapter 6 is {d['incircle']:.0f}", font_size=22, color=YES),
-            label(r"a Lawson flip replaces a reflex edge of the lifted surface by a convex one: \ the surface only goes "
-                  r"down, \ so flipping must stop", font_size=22, color=HEAD),
-            label(r"and the Voronoi diagram is the upper envelope of the planes tangent to the paraboloid above each "
-                  r"site", font_size=22, color=DATA),
-            label(rf"checked: \ the lower hull of our {len(d['P'])} lifted points, \ by scipy's 3D hull, \ is exactly "
-                  r"\texttt{scipy.spatial.Delaunay}", font_size=21, color=GREY_A),
-        ).arrange(DOWN, buff=0.32).next_to(head, DOWN, buff=0.45)
+        def lift():
+            f = lambda x: 0.42 * x * x
+            c = FunctionGraph(f, x_range=[-2.9, 2.9], stroke_width=7, color=LAM)
+            g = VGroup(c, Line(LEFT * 3.2, RIGHT * 3.2, stroke_width=4, color=GREY_C).shift(DOWN * 0.5))
+            for x, k in ((-2.2, YES), (-0.7, HEAD), (1.1, HEAD), (2.5, YES)):
+                g.add(DashedLine([x, -0.5, 0], [x, f(x), 0], color=k, stroke_width=4), Dot([x, -0.5, 0], radius=0.11, color=k), Dot([x, f(x), 0], radius=0.14, color=k))
+            return g.add(Line([-2.2, f(-2.2), 0], [2.5, f(2.5), 0], stroke_width=5, color=YES))
+        
+        
+        def circ():
+            at = [np.array([1.6 * np.cos(t), 1.6 * np.sin(t), 0]) for t in (0.2, 2.3, 4.3)]
+            dots = [(q, n, YES) for q, n in zip(at, "abc")] + [(np.array([0.2, 0.15, 0]), "d", HEAD)]
+            return VGroup(Circle(radius=1.6, stroke_width=6, color=YES, fill_opacity=0.1), *[VGroup(Dot(q, radius=0.13, color=c), MathTex(n, font_size=64, color=c).next_to(q, RIGHT if n in "ad" else LEFT, buff=0.2)) for q, n, c in dots])
+        
+        
+        def quad(k):
+            p = [np.array(q, float) for q in ((-1.6, 0, 0), (0, -1.1, 0), (1.6, 0, 0), (0, 1.1, 0))]
+            a, b = ((p[0], p[2]), (p[1], p[3]))[k]
+            return VGroup(Polygon(*p, stroke_width=6, color=DATA), Line(a, b, stroke_width=8, color=(NO, YES)[k]), *[Dot(q, radius=0.11) for q in p])
+        
+        
+        def envelope():
+            xs = np.linspace(-3, 3, 241)
+            t = [-2.3, -0.8, 0.9, 2.4]
+            L = np.array([0.7 * a * xs - 0.35 * a * a for a in t])
+            g = VGroup()
+            for v in L:
+                s = np.flatnonzero(v > -1.0)
+                g.add(Line([xs[s[0]], v[s[0]], 0], [xs[s[-1]], v[s[-1]], 0], stroke_width=3, color=GREY_C))
+            top = L.max(0)
+            g.add(VMobject(stroke_color=HEAD, stroke_width=9).set_points_as_corners([np.array([x, y, 0]) for x, y in zip(xs, top)]), *[Dot([a, 0.35 * a * a, 0], radius=0.13, color=DATA) for a in t])
+            return g
         with self.voiceover(
             "The lifting map explains the in-circle test. <bookmark mark='a'/> Put four lifted coordinates in the determinant. <bookmark mark='b'/> For counter-clockwise a, b, c, a positive sign means d lifts below their plane and lies inside their circle. Reversing that orientation reverses the sign. <bookmark mark='c'/> In this integer example both determinants are ninety-six; subtracting d's row and expanding the last column proves the identity exactly. <bookmark mark='d'/> A strict illegal-edge flip lowers the lifted surface. With finitely many triangulations and consistent handling of cocircular ties, such flips terminate. <bookmark mark='e'/> The upper envelope of tangent planes gives the same nearest-site regions: squared distance is the common x squared plus y squared minus the tangent-plane height. <bookmark mark='f'/> Our finite Qhull lower hull and Delaunay triangle sets agree on this sample. That numerical check illustrates the theorem; it does not replace an exact construction or a degeneracy policy."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(lines[0]))
-            for mk, ln in zip("abcdef", lines):
-                vo.wait_until(mk)
-                if ln is not lines[0]:
-                    self.play(FadeIn(ln, shift=UP * 0.1))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(lift(), r"in-circle is orientation, one dimension up", HEAD),
+                B.Panel(pix.math(r"\det\begin{pmatrix} a_x & a_y & a_x^2 + a_y^2 & 1 \\ b_x & b_y & b_x^2 + b_y^2 & 1 \\ c_x & c_y & c_x^2 + c_y^2 & 1 \\ d_x & d_y & d_x^2 + d_y^2 & 1\end{pmatrix}", LAM, 84), r"four lifted points, one sign", LAM),
+                B.Panel(circ(), r"positive: $d$ lies inside the circle", WHITE),
+                B.Panel(B.row(B.named(B.say_(f"{d['det4']:.0f}", YES, 160), r"$4 \times 4$", GREY_A, 54), label("=", font_size=130), B.named(B.say_(f"{d['incircle']:.0f}", YES, 160), r"$3 \times 3$", GREY_A, 54), buff=0.9), r"the two determinants agree exactly", YES),
+                B.Panel(B.row(quad(0), B.arrow(), quad(1), buff=0.9), r"each flip lowers the surface, so flipping ends", HEAD),
+                B.Panel(envelope(), r"Voronoi: the upper envelope of tangent planes", DATA),
+                B.Panel(B.row(pix.box(r"lower hull", LAM, 62), label("=", font_size=120), pix.box(r"Delaunay", DATA, 62), pix.tick(1.1), buff=0.6), r"checked on our own points", GREY_A),
+            ])
         self.clear_scene()

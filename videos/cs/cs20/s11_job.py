@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs20.common import (CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, big, code, grid_table, load,
                                    mono, words)
@@ -18,26 +22,6 @@ class JobSketch(WatchScene):
         self.chapter(10, r"The Job in kilobytes", 'Can we find top words without retaining the whole vocabulary?', lit=(2002,), extra=((2002, r"conservative update"),), part=PART, said='Chapter ten. The Job in kilobytes.')
 
     def design(self):
-        head = label(r"The Job v3: \ a sketch and a heap", font_size=34).to_edge(UP, buff=0.35)
-        parts = VGroup(
-            VGroup(label(r"\textbf{Count-Min}, \ 4 rows $\times$ 1021 counters", font_size=24, color=DATA),
-                   label(r"every word's count, \ estimated; \ no word stored", font_size=20, color=GREY_A)),
-            VGroup(label(r"\textbf{32 candidates} \ in a min-heap by estimate", font_size=24, color=LAM),
-                   label(r"a word enters when its estimate beats the smallest candidate's", font_size=20,
-                         color=GREY_A)),
-            VGroup(label(r"\textbf{128 slots}, \ linear probing", font_size=24, color=CTRL),
-                   label(r"finds a word among the candidates; \ eviction by backward shifting (Knuth's Algorithm R)",
-                         font_size=20, color=GREY_A)),
-            VGroup(label(r"\textbf{conservative update} \ (Estan and Varghese, 2002)", font_size=24, color=YES),
-                   label(r"raise only the counters at the minimum: \ still never an undercount, \ far less excess",
-                         font_size=20, color=GREY_A)),
-            VGroup(label(r"\textbf{double hashing} \ (Kirsch and Mitzenmacher, 2006)", font_size=24, color=HEAD),
-                   label(r"row $r$ uses $(h + r g) \bmod 1021$, \ $g = 1 + \lfloor h / 1021 \rfloor \bmod 1020$: \ "
-                         r"one division for four rows", font_size=20, color=GREY_A)),
-        )
-        for p in parts:
-            p.arrange(DOWN, aligned_edge=LEFT, buff=0.08)
-        parts.arrange(DOWN, aligned_edge=LEFT, buff=0.3).next_to(head, DOWN, buff=0.4)
         with self.voiceover(
             (
             "Now the Job itself, rebuilt so that it never stores the vocabulary. <bookmark mark='a'/> A Count-Min "
@@ -50,11 +34,14 @@ class JobSketch(WatchScene):
             "mark='e'/> And double hashing gives all four row positions from one division per word."
         )
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, p in zip("abcde", parts):
-                vo.wait_until(mk)
-                self.play(FadeIn(p, shift=UP * 0.1))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.bookshelf(3.4), B.arrow(), pix.box(r"top 20 words", HEAD, 58), buff=0.8), r"the Job, without storing the vocabulary", HEAD),
+                B.Panel(B.row(pix.grid([[int((3 * r + 7 * c + r * c) % 5 == 0) for c in range(16)] for r in range(4)], on=DATA, side=0.44), label(r"$4 \times 1021$", font_size=70, color=DATA), buff=0.6), r"Count-Min: every word's count, estimated", DATA),
+                B.Panel(B.row(pix.tree(("61", ("74", "90", "88"), ("70", "99", "81")), dx=1.15, dy=1.15, lit=(0,), color=LAM, r=0.42, size=36), label(r"32 words", font_size=76, color=LAM), buff=0.9), r"a heap of candidates: the weakest on top", LAM),
+                B.Panel(pix.cells(("the", "", "sir", "", "", "of", "king", ""), color=CTRL, side=1.3, size=44, lit=(6,), hue=HEAD), r"128 slots, to find a candidate", CTRL),
+                B.Panel(B.row(pix.cells(("7", "4", "9", "4"), color=GREY_B, lit=(1, 3), hue=YES, side=1.2), B.arrow(), pix.cells(("7", "5", "9", "5"), color=GREY_B, lit=(1, 3), hue=YES, side=1.2), buff=0.5), r"raise only the smallest counters", YES),
+                B.Panel(B.row(pix.math("h", HEAD, 130), B.arrow(), pix.math(r"h,\; h + g,\; h + 2g,\; h + 3g", YES, 96), buff=0.5), r"one division gives all four rows", HEAD),
+            ])
         self.clear_scene()
 
     def program(self):

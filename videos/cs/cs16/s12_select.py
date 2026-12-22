@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs16.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, grid_table, load, mono,
                                    words)
@@ -57,24 +61,13 @@ class Select(WatchScene):
         self.clear_scene()
 
     def five(self):
-        head = label(r"Why groups of five?", font_size=34).to_edge(UP, buff=0.3)
-        rows = VGroup(
-            VGroup(label(r"groups of 3", font_size=22, color=NO),
-                   MathTex(r"T(n)\le T(n/3+O(1))+T(2n/3+O(1))+O(n)\;\Rightarrow\;O(n\log n)", font_size=28,
-                           color=NO),
-                   label(r"$\tfrac13+\tfrac23=1$: this elementary bound does not close with linear induction", font_size=19,
-                         color=GREY_B)).arrange(DOWN, buff=0.1),
-            VGroup(label(r"groups of 5", font_size=22, color=YES),
-                   MathTex(r"T(n)\le T(n/5+O(1))+T(7n/10+O(1))+O(n)\;\Rightarrow\;O(n)", font_size=28, color=YES),
-                   label(r"$\tfrac15 + \tfrac{7}{10} = \tfrac{9}{10}$: \ the levels shrink", font_size=19,
-                         color=GREY_B)).arrange(DOWN, buff=0.1),
-            VGroup(label(r"groups of 7", font_size=22, color=DATA),
-                   MathTex(r"T(n)\le T(n/7+O(1))+T(5n/7+O(1))+O(n)\;\Rightarrow\;O(n)", font_size=28, color=DATA),
-                   label(r"$\tfrac17 + \tfrac57 = \tfrac67$: \ also linear, \ larger constant per group", font_size=19,
-                         color=GREY_B)).arrange(DOWN, buff=0.1),
-        ).arrange(DOWN, buff=0.4).next_to(head, DOWN, buff=0.5)
-        note = label(r"for these linear-toll recurrences: \ fractions summing below one give a linear upper bound",
-                     font_size=21, color=HEAD).to_edge(DOWN, buff=0.45)
+        def split(p, q, w=6.6):
+            # two shares of one bar
+            a, b = p[0] / p[1], q[0] / q[1]
+            base = Rectangle(width=w, height=1.0, stroke_width=4, stroke_color=GREY_B)
+            x = Rectangle(width=w * a, height=1.0, stroke_width=0, fill_color=DATA, fill_opacity=0.9).align_to(base, LEFT)
+            y = Rectangle(width=w * b, height=1.0, stroke_width=0, fill_color=LAM, fill_opacity=0.9).next_to(x, RIGHT, buff=0)
+            return VGroup(x, y, base, *[MathTex(rf"\frac{{{n}}}{{{d}}}", font_size=76, color=c).next_to(m, DOWN, buff=0.25) for (n, d), m, c in ((p, x, DATA), (q, y, LAM))])
         with self.voiceover(
             (
             "The group size changes what this proof can establish. <bookmark mark='a'/> With groups of three, the "
@@ -86,13 +79,13 @@ class Select(WatchScene):
             "of all divide-and-conquer algorithms."
         )
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, r in zip("abc", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r))
-            vo.wait_until("d")
-            self.play(FadeIn(note))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(*[pix.over(*[pix.cells([""], colors=[HEAD if j == 2 else DATA], side=0.55) for j in range(5)], buff=0.06) for _ in range(6)], buff=0.35), r"why groups of five?", HEAD),
+                B.Panel(B.row(split((1, 3), (2, 3)), pix.math(r"= 1", NO, 130), buff=0.7), r"threes: the pieces add up to everything", NO),
+                B.Panel(B.row(split((1, 5), (7, 10)), pix.math(r"< 1", YES, 130), buff=0.7), r"fives: the work shrinks, so it stays linear", YES),
+                B.Panel(B.row(split((1, 7), (5, 7)), pix.math(r"< 1", DATA, 130), buff=0.7), r"sevens work too, with bigger groups to sort", DATA),
+                B.Panel(B.row(*[Rectangle(width=6 * 0.75 ** k * 0.6, height=0.6, stroke_width=0, fill_color=HEAD, fill_opacity=0.9) for k in range(5)], buff=0.15), r"shrinking pieces: a linear total", HEAD),
+            ])
         self.clear_scene()
 
     def mom(self):

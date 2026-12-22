@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 import itertools
 
 from explainer.cs import *  # noqa: F403
@@ -145,19 +149,6 @@ class Lower(WatchScene):
         self.clear_scene()
 
     def adversary(self):
-        head = label(r"Lower bounds by adversary: \ minimum and maximum", font_size=32).to_edge(UP, buff=0.3)
-        pts = VGroup(
-            label(r"finding the maximum alone: \ every other element must lose once: \ $n - 1$ comparisons, \ "
-                  r"exactly", font_size=21, color=GREY_A),
-            label(r"both at once, \ naively: \ $2n - 3$", font_size=21, color=GREY_A),
-            label(r"better: \ compare in pairs ($n/2$), \ then the winners for the max and the losers for the min",
-                  font_size=21, color=YES),
-            MathTex(r"\lfloor n/2\rfloor+2(\lceil n/2\rceil-1)=\lceil3n/2\rceil-2\quad(n\ge1)",
-                    font_size=34, color=YES),
-            label(r"the adversary: \ answer each comparison to destroy as little ``uncertainty'' as possible; \ "
-                  r"only untouched pairs need yield two new facts; \ at most $\lfloor n/2\rfloor$ such pairs", font_size=20, color=GREY_A),
-            label(r"so $\lceil 3n/2 \rceil - 2$ is optimal \ (Pohl, \ 1972): \ problem 3", font_size=21, color=HEAD),
-        ).arrange(DOWN, buff=0.2).next_to(head, DOWN, buff=0.5)
         with self.voiceover(
             (
             "An adversary can also prove a lower bound. <bookmark mark='a'/> To find the maximum among distinct "
@@ -172,11 +163,15 @@ class Lower(WatchScene):
             "mark='f'/> Counting those facts yields the same bound. Problem three completes the proof."
         )
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, p in zip("abcdef", pts):
-                vo.wait_until(mk)
-                self.play(FadeIn(p))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.row(B.pic("mask", 2.2), label("?", font_size=170, color=HEAD), buff=0.8), r"imagine an opponent who answers unhelpfully", HEAD),
+                B.Panel(B.row(pix.tree(("8", ("8", "8", "3"), ("7", "5", "7")), dx=1.4, dy=1.2, lit=(0, 1, 2), r=0.42), pix.math(r"n - 1", YES, 150), buff=1.0), r"the maximum: all the others must lose once", GREY_A),
+                B.Panel(B.row(B.named(B.arrow(3.0, DATA), r"max: $n - 1$", DATA, 54), B.named(B.arrow(3.0, LAM), r"min: $n - 2$", LAM, 54), buff=1.0), r"both, one after the other: nearly $2n$", GREY_A),
+                B.Panel(B.row(*[pix.over(pix.box(a, YES, 50, w=1.2), pix.box(b, NO, 50, w=1.2), buff=0.2) for a, b in (("8", "3"), ("7", "5"), ("9", "2"), ("6", "4"))], B.arrow(), pix.over(label(r"max", font_size=60, color=YES), label(r"min", font_size=60, color=NO), buff=0.7), buff=0.5), r"pair them first: winners above, losers below", YES),
+                B.Panel(pix.math(r"\left\lceil \tfrac{3n}{2} \right\rceil - 2", YES, 200), r"a quarter of the questions saved", YES),
+                B.Panel(B.row(pix.box(r"two untouched", YES, 54), B.arrow(), label(r"2 facts", font_size=76, color=YES), pix.box(r"any other", NO, 54), B.arrow(), label(r"1 fact", font_size=76, color=NO), buff=0.35), r"the opponent never gives away more", GREY_A),
+                B.Panel(B.row(pix.math(r"\left\lceil \tfrac{3n}{2} \right\rceil - 2", HEAD, 150), label(r"and no fewer", font_size=80, color=HEAD), buff=0.9), r"counting the facts gives the same number", HEAD),
+            ])
         self.clear_scene()
 
     def small(self):

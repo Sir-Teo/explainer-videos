@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs22.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, load, mono, words)
 
@@ -17,29 +21,21 @@ class Frontier(WatchScene):
 
     def exact(self):
         d = load("frontier")
-        head = label(r"Exact geometric computation", font_size=34).to_edge(UP, buff=0.35)
-        lines = VGroup(
-            label('exact predicates + correct invariants, constructions and tie rules: \\ robust combinatorics', font_size=22, color=WHITE),
-            label(rf"the price, \ on nearly collinear points: \ {d['float_ns']:.0f} ns in floating point, \ "
-                  rf"{d['exact_ns'] / 1000:.0f} $\mu$s in rationals, \ {d['exact_ns'] / d['float_ns']:.0f}$\times$",
-                  font_size=22, color=NO),
-            label(r"adaptive filters \ (chapter 1) \ pay it only where needed: \ CGAL, \ LEDA, \ Shewchuk's "
-                  r"\texttt{Triangle}", font_size=22, color=YES),
-            label(r"degenerate inputs: \ simulate a symbolic perturbation \ (Edelsbrunner and M\"ucke, 1990)",
-                  font_size=22, color=LAM),
-            label(r"still hard: \ \textbf{constructions}. \ An intersection point needs more bits than its inputs, \\ "
-                  r"and chained constructions explode; \ snap rounding \ (Hobby, 1999) \ trades exactness for size",
-                  font_size=22, color=HEAD),
-        ).arrange(DOWN, buff=0.34).next_to(head, DOWN, buff=0.5)
+        def tie(moved):
+            e = 0.45 if moved else 0
+            p = [np.array(q, float) for q in ((-1.4, -0.7, 0), (0, e, 0), (1.4, 0.7, 0))]
+            return VGroup(DashedLine(p[0], p[2], color=GREY_C, stroke_width=4), *[Dot(q, radius=0.17, color=HEAD if k == 1 else LAM) for k, q in enumerate(p)])
         with self.voiceover(
             "Robustness requires more than one exact determinant. <bookmark mark='a'/> Exact predicates support correct combinatorial decisions when the algorithm's invariants, constructions and degeneracy conventions are also correct. Our underflow witness showed why a filter must certify its arithmetic conditions. <bookmark mark='b'/> The displayed rational-to-float timing ratio comes from this Python implementation on these near-collinear inputs. It is not a universal price of exactness. Raw repetitions and matching outputs are retained. <bookmark mark='c'/> Adaptive filters use a cheap certified case and fall back when necessary. Our fallback uses Python rationals; Shewchuk's expansion arithmetic is a different implementation. <bookmark mark='d'/> Symbolic perturbation consistently selects a combinatorial convention for degenerate inputs. It does not repair already-rounded constructed coordinates. <bookmark mark='e'/> Intersections can increase coordinate complexity, especially through repeated constructions. Exact constructions, interval methods and snap-rounding techniques make different precision and topology tradeoffs. We do not infer a general three-dimensional impossibility or open problem from this example."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(lines[0]))
-            for mk, ln in zip("abcde", lines):
-                vo.wait_until(mk)
-                if ln is not lines[0]:
-                    self.play(FadeIn(ln, shift=UP * 0.1))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(pix.mono("0.1 + 0.2", DATA, 76), label(r"$\neq$", font_size=130, color=NO), pix.mono("0.3", DATA, 76), buff=0.6), r"exact geometric computation", HEAD),
+                B.Panel(B.row(*[B.named(pix.tick(1.1), t, YES, 46) for t in (r"exact tests", r"right invariants", r"rules for ties")], buff=1.2), r"robustness needs all three", WHITE),
+                B.Panel(B.row(B.named(B.say_(f"{d['float_ns']:.0f} ns", YES, 110), r"floating point", GREY_A, 50), B.named(B.say_(f"{d['exact_ns'] / 1000:.0f} $\\mu$s", NO, 110), r"exact, in our Python", GREY_A, 50), buff=1.6), r"exactness is slow, here at least", NO),
+                B.Panel(B.row(pix.box(r"fast test", YES, 58), B.arrow(), pix.box(r"certain?", HEAD, 58), B.arrow(), pix.box(r"exact test", NO, 58), buff=0.45), r"so pay only when the fast answer is in doubt", YES),
+                B.Panel(B.row(tie(False), B.arrow(), tie(True), buff=1.0), r"ties: pretend the points moved a little", LAM),
+                B.Panel(B.row(pix.bits("101", size=54), B.arrow(), pix.bits("1011011", size=54), B.arrow(), pix.bits("101101110010110", size=54), buff=0.4), r"but each construction needs more bits", HEAD),
+            ])
         self.clear_scene()
 
     def threesum(self):
@@ -101,47 +97,42 @@ class Frontier(WatchScene):
         self.clear_scene()
 
     def neighbours(self):
-        head = label(r"Nearest neighbours: \ what is possible", font_size=34).to_edge(UP, buff=0.35)
-        lines = VGroup(
-            label('exact high-dimensional search: \\ lower bounds depend on metric, dimension and cell-probe parameters', font_size=22, color=NO),
-            label('Euclidean $c>1$ near-neighbour hashing: \\ data-independent exponent approaches $1/c^2$', font_size=22,
-                  color=LAM),
-            label('Andoni--Razenshteyn (2015): $\\rho=1/(2c^2-1)$; \\\\ query $O(dn^{\\rho+o(1)})$, space $O(n^{1+\\rho+o(1)}+dn)$', font_size=22, color=YES),
-            label('Indyk--Xu (2023): \\ hard instances for HNSW, NSG and fast-preprocessing DiskANN', font_size=22, color=HEAD),
-            label('the same paper: \\ low intrinsic dimension guarantees for slow-preprocessing DiskANN',
-                  font_size=22, color=GREY_A),
-        ).arrange(DOWN, buff=0.34).next_to(head, DOWN, buff=0.5)
+        def near(n=40):
+            p = np.random.default_rng(6).uniform([-3.4, -1.7], [3.4, 1.7], (n, 2))
+            q = np.array([0.4, 0.1])
+            k = int(np.argmin(np.linalg.norm(p - q, axis=1)))
+            return VGroup(*[Dot([*v, 0], radius=0.09, color=DATA) for v in p], Circle(radius=float(np.linalg.norm(p[k] - q)), stroke_width=5, color=YES).move_to([*q, 0]), Dot([*q, 0], radius=0.16, color=HEAD), Dot([*p[k], 0], radius=0.14, color=YES))
+        
+        
+        def net(stuck):
+            at = {"a": (0, 0), "b": (1.2, 0.8), "c": (1.2, -0.8), "d": (2.4, 0.1), "e": (4.0, 0.1)}
+            return pix.graph(at, ["ab", "ac", "bd", "cd", "bc"] + ([] if stuck else ["de"]), names={k: "" for k in at}, colors={"e": YES, "a": HEAD}, r=0.28, hot=[] if stuck else ["ab", "bd", "de"])
         with self.voiceover(
             "Approximate near-neighbour theory needs a precise problem. <bookmark mark='a'/> Exact-search lower bounds depend on dimension, metric, storage and the cell-probe model; they do not prohibit every small fast index on structured data. <bookmark mark='b'/> For the randomized Euclidean near-neighbour task at a chosen radius, with constant success probability and approximation c greater than one, data-independent hashing has an exponent approaching one over c squared under its standard asymptotic assumptions. <bookmark mark='c'/> Andoni and Razenshteyn's 2015 data-dependent scheme attains rho equal to one over two c squared minus one, with dimension and space factors shown here. Its optimality comparison concerns a hashing model, not every possible index. <bookmark mark='d'/> Indyk and Xu's 2023 paper already gives hard instances for HNSW, NSG and fast-preprocessing DiskANN. <bookmark mark='e'/> The paper also proves low-intrinsic-dimension guarantees for slow-preprocessing DiskANN, a distinct construction. An algorithm name alone does not transfer a theorem between those variants."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(lines[0]))
-            for mk, ln in zip("abcde", lines):
-                vo.wait_until(mk)
-                if ln is not lines[0]:
-                    self.play(FadeIn(ln, shift=UP * 0.1))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(near(), r"nearest neighbours: what is possible?", HEAD),
+                B.Panel(B.row(pix.math(r"d \to \infty", NO, 150), B.pic("clock", 2.2), buff=1.0), r"exact search: hard when dimensions are high", NO),
+                B.Panel(pix.math(r"\rho \to \frac{1}{c^2}", LAM, 200), r"hashing: allow a factor $c$, pay $n^{\rho}$", LAM),
+                B.Panel(pix.math(r"\rho = \frac{1}{2c^2 - 1}", YES, 200), r"2015: better, by hashing to suit the data", YES),
+                B.Panel(B.row(net(True), pix.box(r"HNSW, NSG", HEAD, 56), pix.cross(1.0), buff=0.8), r"2023: inputs that defeat popular graphs", HEAD),
+                B.Panel(B.row(net(False), pix.box(r"DiskANN, built slowly", GREY_A, 52), pix.tick(1.0), buff=0.7), r"and one variant with a guarantee", GREY_A),
+            ])
         self.clear_scene()
 
     def open_(self):
-        head = label('Selected research results and model questions', font_size=36).to_edge(UP, buff=0.4)
-        qs = VGroup(
-            label('3SUM: \\ what follows from a stated real-RAM conjecture?', font_size=24,
-                  color=NO),
-            label('Chan--Zheng (2022): \\ $O(n^{4/3})$ planar incidence counting; \\\\ older bounds included a $2^{O(\\log^*n)}$ factor', font_size=24, color=LAM),
-            label('reproduce a published graph hard instance; \\ specify rules before proving a routing bound', font_size=24,
-                  color=HEAD),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.5).next_to(head, DOWN, buff=0.8)
-        star = label(r"$\bigstar$ \ the part's research problem takes the third", font_size=22, color=GREY_A
-                     ).to_edge(DOWN, buff=0.8)
+        def pl():
+            p = [(-1.4, -0.7), (0, 0), (1.4, 0.7), (-1.4, 0.7), (1.4, -0.7), (0, 1.3)]
+            ls = [((-1.9, -0.95), (1.9, 0.95)), ((-1.9, 0.95), (1.9, -0.95)), ((0, -1.4), (0, 1.7)), ((-1.4, -1.4), (-1.4, 1.5))]
+            return VGroup(*[Line([*a, 0], [*b, 0], stroke_width=5, color=DATA) for a, b in ls], *[Dot([*q, 0], radius=0.15, color=HEAD) for q in p])
         with self.voiceover(
             "Here are three research exercises with a dated starting point. <bookmark mark='a'/> For three-sum, write down the computational model before claiming a conditional barrier. <bookmark mark='b'/> For planar point-line incidences, Chan and Zheng in 2022 obtained an n to the four thirds counting algorithm, removing an extra iterated-logarithm factor from earlier bounds. Model-specific lower bounds do not prove unrestricted optimality. <bookmark mark='c'/> For graph search, published hard instances already exist. Reproduce one, specify the construction and query rules, then test what a proposed change actually guarantees. <bookmark mark='d'/> The starred exercise follows that last route. It is a reproducible research extension, not a claim that nobody has constructed a bad input."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(qs[0]))
-            for mk, q in zip("abc", qs):
-                vo.wait_until(mk)
-                if q is not qs[0]:
-                    self.play(FadeIn(q, shift=UP * 0.1))
-            vo.wait_until("d")
-            self.play(FadeIn(star))
-        self.wait(0.5)
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(B.pic("light_bulb", 2.8), label("?", font_size=180, color=HEAD), buff=0.7), r"three research exercises", HEAD),
+                B.Panel(B.row(pix.math(r"a + b + c = 0", NO, 130), pix.box(r"in which model?", GREY_A, 56), buff=0.8), r"3SUM: state the rules first", NO),
+                B.Panel(B.row(pl(), pix.math(r"O(n^{4/3})", LAM, 140), buff=1.0), r"points on lines: a clean bound, 2022", LAM),
+                B.Panel(B.row(B.pic("maze", 3.0), D.magnifier(0.9), buff=0.9), r"rebuild a published hard graph", HEAD),
+                B.Panel(B.row(B.pic("maze", 3.0), B.pic("clipboard", 2.4), buff=1.0), r"the research problem: what does a fix guarantee?", LAM),
+            ])
         self.clear_scene()

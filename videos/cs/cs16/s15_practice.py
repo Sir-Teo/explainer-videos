@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs16.common import (CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, grid_table, load, mono,
                                    words)
@@ -60,24 +64,9 @@ class Practice(WatchScene):
         self.clear_scene()
 
     def bug(self):
-        head = label(r"A bug found by proof \ (de Gouw et al., \ 2015)", font_size=34).to_edge(UP, buff=0.3)
-        inv = VGroup(
-            label(r"Timsort keeps a stack of runs, \ and an invariant on their lengths:", font_size=22, color=GREY_A),
-            MathTex(r"r_{i-2} > r_{i-1} + r_i \quad\text{and}\quad r_{i-1} > r_i \quad\text{for every } i",
-                    font_size=32, color=YES),
-            label(r"which keeps the stack short: \ its lengths grow like Fibonacci numbers", font_size=21,
-                  color=GREY_A),
-        ).arrange(DOWN, buff=0.2).next_to(head, DOWN, buff=0.5)
-        pts = VGroup(
-            label(r"the code checked it only for the top three runs; \ a merge could break it further down", font_size=21,
-                  color=NO),
-            label(r"found while proving Java's \texttt{TimSort} correct with the KeY verifier", font_size=21,
-                  color=GREY_A),
-            label(r"a crafted array overflowed the fixed-size run stack: \ an exception, \ in a library sort used by "
-                  r"billions of devices", font_size=21, color=NO),
-            label(r"historical failure; \ later repairs and merge-policy changes; \ Part 54 returns to proof", font_size=21,
-                  color=HEAD),
-        ).arrange(DOWN, buff=0.16).next_to(inv, DOWN, buff=0.45)
+        def runs(v, bad=()):
+            # the stack of runs, the newest on top
+            return VGroup(*[Rectangle(width=0.62 * x, height=0.46, stroke_width=0, fill_color=NO if k in bad else YES, fill_opacity=0.9) for k, x in reversed(list(enumerate(v)))]).arrange(DOWN, buff=0.1)
         with self.voiceover(
             (
             "The historical Timsort bug shows why an invariant must hold everywhere it is needed. <bookmark "
@@ -90,14 +79,12 @@ class Practice(WatchScene):
             "of machine-checked proofs."
         )
         ) as vo:
-            self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(FadeIn(inv))
-            vo.wait_until("b")
-            self.play(FadeIn(pts[:2]))
-            vo.wait_until("c")
-            self.play(FadeIn(pts[2:]))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.pic("code_page", 2.6), D.magnifier(0.9), buff=0.9), r"a bug in Timsort, found by proof", HEAD),
+                B.Panel(B.row(runs((8, 5, 2.6, 1.4)), pix.math(r"r_{i-2} > r_{i-1} + r_i", YES, 100), buff=1.0), r"the rule: runs shrink fast up the stack", GREY_A),
+                B.Panel(B.row(runs((8, 4.2, 4.8, 2.6, 1.4), bad=(1, 2)), B.arrow(), B.pic("explosion", 2.4), buff=0.8), r"broken lower down: one input overflowed the stack", NO),
+                B.Panel(B.row(D.wrench(2.0), B.pic("shield_check", 2.4), buff=1.0), r"repaired since; Part 54 returns to proof", HEAD),
+            ])
         self.clear_scene()
 
     def external(self):

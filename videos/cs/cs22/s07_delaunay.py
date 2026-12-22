@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from explainer.cs.algo import geometry as G
 from videos.cs.cs22.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, fit, grid_table, load, mono, words)
@@ -144,24 +148,57 @@ class Delaunay(WatchScene):
         self.clear_scene()
 
     def uses(self):
-        head = label(r"What the empty circles buy", font_size=34).to_edge(UP, buff=0.35)
-        lines = VGroup(
-            label('mesh refinement adds sites; \\ angle guarantees require input-angle assumptions \\ (Ruppert, 1995)', font_size=22, color=YES),
-            label(r"terrain models from scattered heights \ (TINs); \ interpolation by natural neighbours", font_size=22,
-                  color=DATA),
-            label(r"every point's nearest neighbour, \ and every edge of the minimum spanning tree, \ is a Delaunay edge",
-                  font_size=22, color=LAM),
-            label(r"$O(n \log n)$ to build: \ by Fortune's sweep, \ by divide and conquer \ (Guibas and Stolfi, 1985), "
-                  r"\ or by inserting points at random \ (chapter 8)", font_size=22, color=WHITE),
-        ).arrange(DOWN, buff=0.34).next_to(head, DOWN, buff=0.55)
+        def tri(n=16, circle=False, mst=False, w=6.4, h=3.4, seed=5):
+            from scipy.spatial import Delaunay as Dl
+            rng = np.random.default_rng(seed)
+            p = np.vstack([[[-w / 2, -h / 2], [w / 2, -h / 2], [w / 2, h / 2], [-w / 2, h / 2]], np.c_[rng.uniform(-w / 2, w / 2, n), rng.uniform(-h / 2, h / 2, n)]])
+            T = Dl(p)
+            es = {tuple(sorted((int(s[i]), int(s[j])))) for s in T.simplices for i, j in ((0, 1), (1, 2), (0, 2))}
+            keep = set()
+            if mst:
+                root = list(range(len(p)))
+                def find(x):
+                    while root[x] != x:
+                        x = root[x]
+                    return x
+                for a, b in sorted(es, key=lambda e: np.linalg.norm(p[e[0]] - p[e[1]])):
+                    if find(a) != find(b):
+                        root[find(a)] = find(b)
+                        keep.add((a, b))
+            g = VGroup(*[Line([*p[a], 0], [*p[b], 0], stroke_width=9 if (a, b) in keep else 3.5, color=LAM if (a, b) in keep else GREY_C if mst else DATA) for a, b in sorted(es)], *[Dot([*q, 0], radius=0.09) for q in p])
+            if circle:
+                # the empty circle of the largest triangle whose circle stays in the frame
+                best = None
+                for s in T.simplices:
+                    (ax, ay), (bx, by), (cx, cy) = p[s]
+                    d = 2 * (ax * (by - cy) + bx * (cy - ay) + cx * (ay - by))
+                    o = np.array([((ax * ax + ay * ay) * (by - cy) + (bx * bx + by * by) * (cy - ay) + (cx * cx + cy * cy) * (ay - by)) / d,
+                                  ((ax * ax + ay * ay) * (cx - bx) + (bx * bx + by * by) * (ax - cx) + (cx * cx + cy * cy) * (bx - ax)) / d])
+                    r = np.linalg.norm(o - p[s][0])
+                    if abs(o[0]) + r < w / 2 + 0.3 and abs(o[1]) + r < h / 2 + 0.1 and (best is None or r > best[1]):
+                        best = o, r
+                g.add(Circle(radius=best[1], stroke_width=7, color=HEAD, fill_opacity=0.12).move_to([*best[0], 0]))
+            return g
+        
+        
+        def terrain():
+            from scipy.spatial import Delaunay as Dl
+            rng = np.random.default_rng(3)
+            p = np.array([(x + rng.uniform(-0.25, 0.25), y + rng.uniform(-0.25, 0.25)) for x in range(-3, 4) for y in range(-2, 3)])
+            z = 1.7 * np.exp(-((p[:, 0] - 0.8) ** 2 + p[:, 1] ** 2) / 2.2) + 0.9 * np.exp(-((p[:, 0] + 1.9) ** 2 + (p[:, 1] - 0.6) ** 2) / 1.0)
+            q = np.c_[1.25 * p[:, 0] + 0.45 * p[:, 1], 0.5 * p[:, 1] + 1.25 * z - 0.5, 0 * z]
+            order = sorted(Dl(p).simplices, key=lambda s: -p[s][:, 1].mean())
+            return VGroup(*[Polygon(*q[s], stroke_width=2.5, color=DATA, fill_color=interpolate_color(ManimColor("#14324f"), ManimColor(YES), float(min(1, z[s].mean() / 1.4))), fill_opacity=1) for s in order])
         with self.voiceover(
             "The empty-circle property has useful consequences. <bookmark mark='a'/> Delaunay refinement adds sites to improve simulation meshes. Ruppert's quality and termination guarantees require assumptions about the input geometry; a small required input angle cannot simply be erased. <bookmark mark='b'/> Terrain triangulations and natural-neighbour interpolation use related constructions. <bookmark mark='c'/> In general position, nearest-neighbour edges and the Euclidean minimum spanning tree lie in the Delaunay graph. We check spanning-tree weights next. <bookmark mark='e'/> Sweeps, divide and conquer, and randomized insertion with suitable point location achieve n log n bounds in their arithmetic models. Our walking locator is a simpler implementation and does not acquire that guarantee merely by shuffling."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, ln in zip("abce", lines):
-                vo.wait_until(mk)
-                self.play(FadeIn(ln, shift=UP * 0.1))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abce", [
+                B.Panel(tri(circle=True), r"what the empty circles buy", HEAD),
+                B.Panel(tri(n=40), r"meshes without slivers, for simulation", YES),
+                B.Panel(terrain(), r"terrain from scattered heights", DATA),
+                B.Panel(tri(mst=True), r"nearest neighbours and the shortest tree, inside", LAM),
+                B.Panel(B.row(pix.math(r"n \log n", YES, 170), B.pic("shuffle", 2.2), buff=1.1), r"a sweep, a split, or random insertion", WHITE),
+            ])
         self.clear_scene()
 
     def emst(self):

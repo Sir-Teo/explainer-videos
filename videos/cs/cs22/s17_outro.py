@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer import narration_credit
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs22.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, load, mono)
@@ -108,23 +112,22 @@ class Outro(WatchScene):
         self.clear_scene()
 
     def next_time(self):
-        nxt = label(r"Next: \ Part 23, \ Optimization", font_size=42).to_edge(UP, buff=0.6)
-        items = VGroup(*[label(t, font_size=26, color=c) for t, c in (
-            (r"the simplex method, \ walking the edges of a polytope", DATA),
-            (r"duality: \ a certificate from the other side", YES),
-            (r"LP relaxations and random hyperplanes for hard problems", LAM),
-            (r"online algorithms that are competitive without seeing the future", HEAD))]).arrange(DOWN, buff=0.35)
-        items.move_to(UP * 0.0)
-        q = label(r"choose the best point of a polytope", font_size=26, color=GREY_A).to_edge(DOWN, buff=0.8)
+        def walk():
+            v = [np.array(q, float) for q in ((-2.4, -1.2, 0), (0.2, -1.7, 0), (2.2, -0.9, 0), (2.6, 0.6, 0), (1.0, 1.7, 0), (-1.4, 1.2, 0))]
+            return VGroup(Polygon(*v, stroke_width=4, color=DATA, fill_opacity=0.12), *[Arrow(v[k], v[k + 1], buff=0.05, stroke_width=11, color=HEAD) for k in range(4)], Dot(v[0], radius=0.16, color=GREY_B), Dot(v[4], radius=0.2, color=YES))
         with self.voiceover(
-            "Next time, optimization. Many problems are a choice of the best point of a polytope. The simplex method "
-            "walks the polytope's edges; duality certifies the answer from the other side. When integrality makes "
-            "a problem hard, relaxations and random hyperplanes still get provably close, and online, without seeing "
+            "Next time, optimization. Many problems are a choice of the best point of a polytope. <bookmark mark='a'/> The simplex method "
+            "walks the polytope's edges; <bookmark mark='b'/> duality certifies the answer from the other side. <bookmark mark='c'/> When integrality makes "
+            "a problem hard, relaxations and random hyperplanes still get provably close, <bookmark mark='d'/> and online, without seeing "
             "the future, you can still be competitive. Part 23, Optimization."
-        ):
-            self.play(FadeIn(nxt), LaggedStart(*[FadeIn(i) for i in items], lag_ratio=0.3))
-            self.play(FadeIn(q))
-        self.wait(0.5)
+        ) as vo:
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(B.pic("polytope", 3.2), buff=0), r"next: Part 23, Optimization", HEAD),
+                B.Panel(walk(), r"simplex: walk the edges to the best corner", DATA),
+                B.Panel(B.row(B.arrow(1.8, DATA), pix.box(r"optimum", YES, 64), B.arrow(1.8, LAM).rotate(PI), buff=0.4), r"duality: a certificate from the other side", YES),
+                B.Panel(B.row(VGroup(Circle(radius=1.6, stroke_width=6, color=LAM), Line([-1.9, -0.9, 0], [1.9, 0.9, 0], stroke_width=7, color=HEAD), *[Dot([1.6 * np.cos(t), 1.6 * np.sin(t), 0], radius=0.14, color=DATA if np.sin(t - 0.44) > 0 else NO) for t in (0.9, 1.9, 2.9, 4.0, 5.0, 6.0)]), buff=0), r"relax a hard problem, cut with a random plane", LAM),
+                B.Panel(B.row(B.pic("eye_crossed", 2.4), B.arrow(), B.pic("clock", 2.2), buff=0.9), r"online: compete without seeing the future", HEAD),
+            ])
         self.clear_scene()
 
     def references(self):

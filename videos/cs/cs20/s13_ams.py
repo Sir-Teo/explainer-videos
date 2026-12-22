@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 import numpy as np
 
 from explainer.cs import *  # noqa: F403
@@ -17,17 +21,6 @@ class Ams(WatchScene):
 
     def moments(self):
         d = load("ams")
-        head = label(r"Frequency moments", font_size=36).to_edge(UP, buff=0.35)
-        f = MathTex(r"F_p = \sum_x f_x^{\,p}", font_size=44, color=YES).next_to(head, DOWN, buff=0.5)
-        rows = VGroup(
-            label(r"$F_0$: \ the number of distinct items \ (the last chapter)", font_size=24, color=DATA),
-            label(r"$F_1$: \ the length of the stream \ (one counter)", font_size=24, color=GREY_A),
-            label(r"$F_2$: \ the sum of squared counts: \ how concentrated the stream is", font_size=24, color=LAM),
-            label(r"a database's join of a table with itself has $F_2$ rows; \ a network sees $F_2$ jump in an "
-                  r"attack", font_size=20, color=GREY_A),
-            label(rf"the novels: \ $F_2 = {d['f2']:,}$".replace(",", "{,}") +
-                  rf"; \ the word \textit{{the}} alone is {d['the'] * 100:.0f}\% of it", font_size=22, color=HEAD),
-        ).arrange(DOWN, buff=0.3).next_to(f, DOWN, buff=0.5)
         with self.voiceover(
             (
             "Counting distinct items and counting the stream's length are two cases of one family. <bookmark "
@@ -41,13 +34,15 @@ class Ams(WatchScene):
             'word?'
         )
         ) as vo:
-            self.play(FadeIn(head), FadeIn(f))
-            vo.wait_until("a")
-            self.play(Indicate(f, color=YES))
-            for mk, r in zip("bcdef", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.row(B.pic("stream", 2.6), label("?", font_size=170, color=HEAD), buff=0.9), r"two questions, one family", HEAD),
+                B.Panel(pix.math(r"F_p = \sum_x f_x^{\,p}", YES, 170), r"each count, to the power $p$", YES),
+                B.Panel(B.row(pix.math(r"F_0", DATA, 150), pix.cells(("a", "b", "c", "d"), color=DATA, side=1.2), buff=0.9), r"how many different things?", DATA),
+                B.Panel(B.row(pix.math(r"F_1", GREY_A, 150), pix.cells(("a", "b", "a", "c", "a", "d", "b"), color=GREY_B, side=1.0), buff=0.9), r"how long is the stream?", GREY_A),
+                B.Panel(B.row(pix.math(r"F_2", LAM, 150), B.row(*[Square(side_length=0.55 * n, stroke_width=4, color=LAM, fill_opacity=0.35) for n in (5, 3, 2, 1)], buff=0.25, edge=DOWN), buff=0.9), r"how concentrated is it?", LAM),
+                B.Panel(B.row(B.many(lambda k: B.arrow(0.9, NO), 15, 3, 0.15), D.server_rack(2.6), buff=0.5), r"it leaps when a flood of packets arrives", GREY_A),
+                B.Panel(B.row(B.donut(d['the'], HEAD, r=1.5, says=f"{d['the'] * 100:.0f}\\%"), B.named(B.say_(r"``the''", HEAD, 120), r"of the novels' $F_2$", GREY_A, 50), buff=1.2), r"one word is almost a third of it", HEAD),
+            ])
         self.clear_scene()
 
     def sketch(self):

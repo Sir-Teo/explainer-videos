@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 import numpy as np
 
 from explainer.cs import *  # noqa: F403
@@ -120,22 +124,6 @@ class Models(WatchScene):
         self.clear_scene()
 
     def others(self):
-        head = label(r"Other ways to count", font_size=34).to_edge(UP, buff=0.3)
-        rows = VGroup(
-            VGroup(label(r"Turing machine \ (Part 2)", font_size=22, color=LAM),
-                   label(r"polynomial simulation overhead for standard logarithmic-word RAMs; \ bounded operands required", font_size=20, color=GREY_A)).arrange(DOWN, aligned_edge=LEFT, buff=0.08),
-            VGroup(label(r"comparison model", font_size=22, color=YES),
-                   label(r"count only comparisons between keys: \ the model of chapter 6's lower bound", font_size=20,
-                         color=GREY_A)).arrange(DOWN, aligned_edge=LEFT, buff=0.08),
-            VGroup(label(r"cell-probe model \ (Yao, \ 1981)", font_size=22, color=DATA),
-                   label(r"count only memory accesses, \ computation free: \ the strongest lower bounds for data "
-                         r"structures", font_size=20, color=GREY_A)).arrange(DOWN, aligned_edge=LEFT, buff=0.08),
-            VGroup(label(r"external memory \ (Aggarwal and Vitter, \ 1988)", font_size=22, color=CTRL),
-                   label(r"count block transfers: \ Part 9's caches, \ and chapter 14's disks", font_size=20,
-                         color=GREY_A)).arrange(DOWN, aligned_edge=LEFT, buff=0.08),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).next_to(head, DOWN, buff=0.55)
-        note = label(r"choose the model that matches the cost you care about", font_size=23,
-                     color=HEAD).to_edge(DOWN, buff=0.5)
         with self.voiceover(
             (
             "Different questions charge for different resources. <bookmark mark='a'/> A standard logarithmic-word "
@@ -148,11 +136,12 @@ class Models(WatchScene):
             "<bookmark mark='e'/> Declare the resource before quoting the bound."
         )
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, r in zip("abcd", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=RIGHT * 0.1))
-            vo.wait_until("e")
-            self.play(FadeIn(note))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(*[B.pic(n, 1.9) for n in ("tape", "weights", "pagetable", "disc")], buff=0.9), r"other ways to count", HEAD),
+                B.Panel(B.row(pix.tape("1011", 2, side=0.95), label(r"$\approx$", font_size=120, color=LAM), D.laptop(2.6), buff=0.8), r"a Turing machine: slower, but only polynomially", LAM),
+                B.Panel(B.row(pix.box("7", DATA, 80, w=1.5, h=1.5), label(r"$<$", font_size=130, color=YES), pix.box("9", DATA, 80, w=1.5, h=1.5), label(r"$?$", font_size=130, color=HEAD), buff=0.6), r"comparisons: pay for each question", DATA),
+                B.Panel(B.row(pix.cells([""] * 7, color=GREY_B, lit=(4,), side=0.95), D.magnifier(0.8), buff=0.7), r"cell probes: pay only to look at memory", YES),
+                B.Panel(B.row(B.pic("disc", 2.4), B.arrow(), pix.cells([""] * 4, colors=[CTRL] * 4, side=0.8), B.arrow(), D.laptop(2.2), buff=0.6), r"external memory: pay for each block moved", CTRL),
+                B.Panel(B.row(D.price_tag("?", 2.0, HEAD), label(r"before the bound", font_size=76, color=HEAD), buff=0.8), r"say what you are charging for", HEAD),
+            ])
         self.clear_scene()

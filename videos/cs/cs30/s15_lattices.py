@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs30.common import (BG, CTRL, DATA, HEAD, LAM, NO, PART, YES, fit_right, load, mono)
 
@@ -175,25 +179,7 @@ class Lattices(WatchScene):
     def mlkem(self):
         L = load("lattices")
         b = load("beyond")
-        head = label(r"ML-KEM, \ and hash-based signatures", font_size=34).to_edge(UP, buff=0.3)
         nbits = f"{L['kpke_trials'] * 256:,}".replace(",", "{,}")
-        lines = VGroup(
-            label(r"plain LWE keys are huge: \ ML-KEM uses \textbf{module} LWE over the ring $\mathbb{Z}_{3329}[x] / "
-                  r"(x^{256} + 1)$", font_size=21, color=WHITE),
-            label(rf"multiply polynomials by the NTT \ (Part 19's FFT, \ mod 3329): \ {L['ntt_ms']:.2f} ms against "
-                  rf"{L['school_ms']:.1f} ms schoolbook \ (ours)", font_size=21, color=DATA),
-            label(rf"our ML-KEM-512 arithmetic: \ {L['kpke_trials']} encryptions, \ {nbits} bits, \ "
-                  rf"{L['kpke_wrong']} decryption errors", font_size=21, color=YES),
-            label(r"keys of 800 bytes, \ ciphertexts of 768: \ larger than X25519's 32, \ small enough for every "
-                  r"handshake", font_size=21, color=HEAD),
-            label(r"\textbf{ML-DSA}: \ lattice signatures; \ \textbf{SLH-DSA}: \ signatures from hash functions alone",
-                  font_size=21, color=WHITE),
-            label(rf"their ancestor, \ Lamport \ (1979): \ reveal one of two secrets per hash bit: \ public key "
-                  rf"{b['lamport_pk_bytes'] // 1024} KB, \ signature {b['lamport_sig_bytes'] // 1024} KB, \ "
-                  r"\textbf{one} use", font_size=21, color=GREY_A),
-            label(r"a Merkle tree \ (Part 29) \ of one-time keys gives many signatures \ (SPHINCS$^+$ $\to$ SLH-DSA)",
-                  font_size=21, color=LAM),
-        ).arrange(DOWN, buff=0.22).next_to(head, DOWN, buff=0.55)
         with self.voiceover(
             "Plain LWE needs enormous keys, so the standard uses structure. <bookmark mark='a'/> ML-KEM, formerly called "
             "Kyber, works with polynomials modulo x to the two hundred and fifty-six plus one, with coefficients "
@@ -210,9 +196,14 @@ class Lattices(WatchScene):
             "over many one-time keys turns it into a scheme for many signatures, whose security rests only on the "
             "hash function."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, ln in zip("abcdefg", lines):
-                vo.wait_until(mk)
-                self.play(FadeIn(ln, shift=RIGHT * 0.1))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcdefg", [
+                B.Panel(B.row(pix.grid(["1011010010"] * 1 + ["0110101101", "1101001011", "0010110110", "1001101001", "0101010110"], on=NO, side=0.42), B.arrow(), pix.cells([""] * 3, colors=[YES] * 3, side=0.7), buff=0.8), r"plain keys are huge: use structure", HEAD),
+                B.Panel(pix.math(r"\mathbb{Z}_{3329}[x] \,/\, (x^{256} + 1)", DATA, 130), r"polynomials instead of numbers", WHITE),
+                B.Panel(B.row(B.bars([(12, r"12", r"schoolbook", GREY_B), (1, r"1", r"NTT", YES)], 2.6, 1.8)), r"multiplied by an FFT, twelve times faster", DATA),
+                B.Panel(B.row(B.named(B.say_(nbits, YES, 120), r"bits sent", GREY_A, 50), B.named(B.say_("0", YES, 120), r"wrong", GREY_A, 50), buff=1.6), r"our own ML-KEM-512", YES),
+                B.Panel(B.bars([(32, "32", r"X25519", GREY_B), (800, "800", r"key", HEAD), (768, "768", r"ciphertext", LAM)], 1.8, 1.4), r"bytes: bigger, but it fits in a handshake", HEAD),
+                B.Panel(B.row(B.named(pix.box(r"ML-DSA", DATA, 60), r"lattices", GREY_A, 48), B.named(pix.box(r"SLH-DSA", YES, 60), r"hashes alone", GREY_A, 48), buff=1.5), r"two ways to sign", WHITE),
+                B.Panel(B.row(*[VGroup(pix.box("$s_0$", YES if b == "0" else GREY_D, 44, w=1.2), pix.box("$s_1$", YES if b == "1" else GREY_D, 44, w=1.2), pix.bits(b, size=54)).arrange(DOWN, buff=0.18) for b in "10110"], buff=0.5), r"Lamport, 1979: one secret revealed for each bit", GREY_A),
+                B.Panel(pix.tree((r"root", ("", "k1", "k2"), ("", "k3", "k4")), dx=1.7, dy=1.25, lit=(0,), size=34, r=0.5), r"a Merkle tree: many one-time keys, one public key", LAM),
+            ])
         self.clear_scene()

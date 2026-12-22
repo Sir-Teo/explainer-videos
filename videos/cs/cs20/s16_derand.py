@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 import numpy as np
 from scipy.spatial.transform import Rotation, Slerp
 
@@ -75,20 +79,6 @@ class Derand(WatchScene):
         self.clear_scene()
 
     def pairwise(self):
-        head = label(r"Fewer coins: \ pairwise independence", font_size=34).to_edge(UP, buff=0.35)
-        lines = VGroup(
-            label(r"the MAX-CUT argument only looks at one edge at a time: \ two vertices' coins", font_size=21,
-                  color=WHITE),
-            label(r"so the coins need only be \textbf{pairwise} independent", font_size=21, color=WHITE),
-            MathTex(r"s \in \{0,1\}^{k} \text{ at random}, \qquad b_i = \langle \mathrm{bin}(i), s \rangle \bmod 2,"
-                    r"\quad i = 1, \dots, 2^k - 1", font_size=32, color=LAM),
-            label(r"any two $b_i, b_j$ are independent fair bits: \ $2^k - 1$ coins from $k$", font_size=21,
-                  color=YES),
-            label(r"so try all $2^k \approx n$ seeds, \ deterministically, \ and keep the best cut", font_size=21,
-                  color=HEAD),
-            label(r"the general tools: \ $k$-wise independence, \ small-bias spaces, \ expander walks \ (Part 56)",
-                  font_size=20, color=GREY_A),
-        ).arrange(DOWN, buff=0.3).next_to(head, DOWN, buff=0.45)
         with self.voiceover(
             (
             "There is a second way. <bookmark mark='a'/> The MAX-CUT argument looks at one edge at a time, which "
@@ -102,11 +92,15 @@ class Derand(WatchScene):
             ' the general tools for stretching a few random bits a long way.'
         )
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, ln in zip("abcdef", lines):
-                vo.wait_until(mk)
-                self.play(FadeIn(ln, shift=UP * 0.1))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.row(*[D.coin(0.5) for _ in range(6)], B.arrow(), *[D.coin(0.5) for _ in range(2)], buff=0.3), r"another way: use fewer coins", HEAD),
+                B.Panel(pix.graph({"a": (0, 0), "b": (3.4, 0)}, ["ab"], colors={"a": DATA, "b": NO}, names={"a": "0", "b": "1"}, r=0.85, size=80), r"the argument sees one edge: two coins", WHITE),
+                B.Panel(B.row(D.coin(0.9), pix.tick(0.9), D.coin(0.9), buff=0.7), r"so coins need only be independent in pairs", WHITE),
+                B.Panel(B.row(pix.over(B.row(label(r"$s$", font_size=64, color=HEAD), pix.bits("101", size=80), buff=0.6), B.row(label(r"$i = 6$", font_size=64, color=DATA), pix.bits("110", size=80), buff=0.6), buff=0.45), B.arrow(), pix.math(r"1 \oplus 0 \oplus 0 = 1", YES, 90), buff=0.7), r"vertex $i$: the parity where both have a one", LAM),
+                B.Panel(B.row(pix.math(r"k", DATA, 170), B.arrow(), pix.math(r"2^k - 1", YES, 170), buff=0.9), r"a few real coins make many", YES),
+                B.Panel(B.row(B.many(lambda k: pix.box("", HEAD if k == 11 else GREY_D, 10, w=0.6, h=0.45), 24, 8, 0.12), B.arrow(), pix.math(r"\ge \tfrac{m}{2}", HEAD, 130), buff=0.8), r"so few seeds that you can try them all", HEAD),
+                B.Panel(B.row(pix.bits("10", size=90), B.arrow(), pix.bits("1101000110", size=70), buff=0.7), r"stretching randomness: Part 56", GREY_A),
+            ])
         self.clear_scene()
 
     def randu(self):

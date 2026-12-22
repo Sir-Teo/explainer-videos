@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from explainer.cs.algo import geometry as G
 from videos.cs.cs22.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, fit, load, mono, words)
@@ -130,28 +134,26 @@ class Planning(WatchScene):
         self.clear_scene()
 
     def beyond(self):
-        head = label(r"When the robot can turn", font_size=34).to_edge(UP, buff=0.35)
-        lines = VGroup(
-            label(r"rotation adds a dimension: \ configuration space is $(x, y, \theta)$; \ an arm with $k$ joints has "
-                  r"$k$", font_size=22, color=WHITE),
-            label(r"Reif (1979): \ the ``piano mover's problem'' with many parts is PSPACE-hard", font_size=22,
-                  color=NO),
-            label('Canny (1988), \\ semi-algebraic descriptions: \\\\ singly exponential in dimension, \\ with input-size and degree factors', font_size=22,
-                  color=LAM),
-            label(r"in practice, \ sample: \ probabilistic roadmaps \ (Kavraki et al., 1996) \ and random trees, \ "
-                  r"in planners like OMPL and MoveIt", font_size=22, color=YES),
-            label(r"the same geometry: \ collision tests \ (GJK), \ meshes for simulation, \ bounding-volume "
-                  r"hierarchies for ray tracing \ (Part 51)", font_size=22, color=HEAD),
-        ).arrange(DOWN, buff=0.34).next_to(head, DOWN, buff=0.55)
+        def roadmap():
+            rng = np.random.default_rng(8)
+            obs = [(-1.2, 0.2, 1.3, 1.9), (1.7, -0.4, 1.2, 1.9)]
+            clear = lambda q: all(abs(q[0] - x) > w / 2 + 0.12 or abs(q[1] - y) > h / 2 + 0.12 for x, y, w, h in obs)
+            p = [q for q in rng.uniform([-3.6, -1.7], [3.6, 1.7], (70, 2)) if clear(q)]
+            ok = lambda a, b: all(clear(a + (b - a) * t) for t in np.linspace(0, 1, 15))
+            es = [(i, j) for i in range(len(p)) for j in range(i) if np.linalg.norm(p[i] - p[j]) < 1.15 and ok(p[i], p[j])]
+            return VGroup(*[Rectangle(width=w, height=h, stroke_width=0, fill_color=NO, fill_opacity=0.6).move_to([x, y, 0]) for x, y, w, h in obs],
+                          *[Line([*p[i], 0], [*p[j], 0], stroke_width=3, color=YES) for i, j in es], *[Dot([*q, 0], radius=0.07) for q in p])
         with self.voiceover(
             "This panel considers broader motion-planning models. <bookmark mark='a'/> A planar rigid body that can translate and rotate has configuration coordinates x, y and theta. A robot arm adds joint coordinates. <bookmark mark='b'/> Reif's 1979 hardness result concerns general motion planning with multiple moving parts in the input; it does not make this fixed translating-triangle example PSPACE-hard. <bookmark mark='c'/> For semi-algebraic input descriptions, Canny's 1988 roadmap method has singly exponential dependence on configuration dimension, with further dependence on description size and polynomial degrees. This is a theoretical algorithm overview, beyond the simple planner we executed. <bookmark mark='d'/> Sampling planners choose a configuration metric, a sampling rule and a collision oracle. Their completeness or optimality guarantees require the corresponding clearance and connection assumptions. <bookmark mark='e'/> Collision predicates, simulation meshes and bounding-volume hierarchies connect these ideas to other applications; the later graphics part develops the ray-tracing example."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(lines[0]))
-            for mk, ln in zip("abcde", lines):
-                vo.wait_until(mk)
-                if ln is not lines[0]:
-                    self.play(FadeIn(ln, shift=UP * 0.1))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.robot_arm(2.8), label("?", font_size=170, color=HEAD), buff=0.9), r"when the robot can turn", HEAD),
+                B.Panel(B.row(pix.math(r"(x,\, y,\, \theta)", DATA, 170), D.robot_arm(2.4), buff=1.1), r"turning adds a dimension; each joint, another", WHITE),
+                B.Panel(B.row(B.many(lambda k: Square(side_length=0.75, stroke_width=4, color=NO, fill_opacity=0.3), 8, 4, 0.12), pix.box(r"PSPACE-hard", NO, 66), buff=1.0), r"Reif, 1979: many moving parts", NO),
+                B.Panel(B.row(pix.math(r"2^{O(k)}", LAM, 170), label(r"in the dimension $k$", font_size=60, color=GREY_A), buff=0.9), r"Canny, 1988: possible, at this price", LAM),
+                B.Panel(roadmap(), r"in practice: scatter samples, join them up", YES),
+                B.Panel(B.row(B.named(B.pic("crash", 1.6), r"collisions", HEAD, 46), B.named(B.pic("tiles", 1.8), r"meshes", HEAD, 46), B.named(B.pic("render_sphere", 1.9), r"ray tracing", HEAD, 46), buff=1.2), r"the same geometry elsewhere", HEAD),
+            ])
         self.clear_scene()
 
 

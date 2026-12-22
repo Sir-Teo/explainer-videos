@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs16.common import (CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, code, grid_table, load,
                                    mono, value_bars, words)
@@ -62,27 +66,20 @@ class Insertion(WatchScene):
     def binary(self):
         d = load("lower")
         r = next(x for x in d["rows"] if x["n"] == 12)
-        head = label(r"Fewer comparisons, \ same work", font_size=34).to_edge(UP, buff=0.3)
-        pts = VGroup(
-            label(r"\textbf{binary insertion}: \ find each element's place in the sorted prefix by binary search",
-                  font_size=22, color=GREY_A),
-            MathTex(r"\sum_{k=1}^{n} \lceil \lg k \rceil \;\approx\; n \lg n \text{ comparisons}", font_size=32,
-                    color=YES),
-            label(r"but making room still shifts the larger elements: \ $n(n-1)/4$ moves on average", font_size=22,
-                  color=NO),
-            label(r"comparisons are not the only cost: \ which steps to count depends on the machine", font_size=22,
-                  color=HEAD),
-            label(rf"for 12 items: \ binary insertion needs {r['binary']} comparisons in the worst case, \ "
-                  rf"the bound of chapter 6 is {r['bound']}", font_size=20, color=GREY_B),
-        ).arrange(DOWN, buff=0.24).next_to(head, DOWN, buff=0.6)
+        def bars(v, colors=None, w=0.55, h=0.38, gap=0.12):
+            # a row of numbers as columns, standing on one line
+            return VGroup(*[Rectangle(width=w, height=h * x, stroke_width=0, fill_color=(colors or {}).get(k, DATA), fill_opacity=0.9) for k, x in enumerate(v)]).arrange(RIGHT, buff=gap, aligned_edge=DOWN)
         with self.voiceover(
             "One improvement is obvious. <bookmark mark='a'/> The prefix is sorted, so find each new element's place by binary search instead of scanning. <bookmark mark='b'/> The comparisons drop to about n log n. <bookmark mark='c'/> But the elements still have to be shifted to make room, and the shifts are still the inversions: quadratic on average. <bookmark mark='d'/> Whether that matters depends on what a step costs. When comparing is expensive, as with long strings, binary insertion can save cost; expensive movement is not removed. Counting steps always begins with deciding which steps to count. <bookmark mark='e'/> For twelve items it needs thirty-three comparisons in the worst case; chapter six will show that no method can use fewer than twenty-nine."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, p in zip("abcde", pts):
-                vo.wait_until(mk)
-                self.play(FadeIn(p))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(bars((2, 4, 5, 7, 8)), B.arrow().rotate(PI), bars((3,), {0: HEAD}), buff=0.7), r"where does the next one go?", HEAD),
+                B.Panel(B.row(bars((1, 2, 3, 5, 6, 7, 8), {3: HEAD}), label(r"$\frac12,\ \frac14,\ \frac18$", font_size=100, color=HEAD), buff=1.0), r"the prefix is sorted: halve it, don't scan it", GREY_A),
+                B.Panel(pix.math(r"n \log_2 n", YES, 220), r"far fewer comparisons", YES),
+                B.Panel(B.row(bars((2, 3), {1: HEAD}), bars((4, 5, 7, 8), {k: NO for k in range(4)}), B.arrow(1.6, NO), buff=0.35), r"but everything larger still has to move", NO),
+                B.Panel(B.row(B.named(B.pic("weights", 2.0), r"comparing", YES, 50), B.named(D.truck(2.4), r"moving", NO, 50), buff=2.0), r"which one costs you more?", HEAD),
+                B.Panel(B.row(B.named(B.say_(str(r['binary']), DATA, 160), r"binary insertion", GREY_A, 50), B.named(B.say_(str(r['bound']), YES, 160), r"the lower bound", GREY_A, 50), buff=1.6), r"comparisons for twelve items, at worst", GREY_A),
+            ])
         self.clear_scene()
 
     def inversions(self):

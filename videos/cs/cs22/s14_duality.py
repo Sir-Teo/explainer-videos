@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs22.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, fit, load, mono, words)
 
@@ -69,28 +73,32 @@ class Duality(WatchScene):
         self.clear_scene()
 
     def arrangements(self):
-        head = label(r"Arrangements of lines", font_size=34).to_edge(UP, buff=0.35)
-        lines = VGroup(
-            label('no parallels or triple intersections: \\ $\\binom n2+n+1$ arrangement faces', font_size=22,
-                  color=WHITE),
-            label(r"the \textbf{zone theorem}: \ a new line meets only $O(n)$ edges of the faces it crosses, \ so the "
-                  r"arrangement is built in $O(n^2)$", font_size=22, color=LAM),
-            label(r"``are any three points collinear?'' \ becomes \ ``do any three dual lines meet?'': \ a vertex of "
-                  r"the arrangement, \ $O(n^2)$", font_size=22, color=YES),
-            label('3SUM reductions give conditional barriers; \\ no unrestricted quadratic lower bound is claimed', font_size=22,
-                  color=NO),
-            label(r"the same duality turns the hull of points into the intersection of half-planes, \ and the "
-                  r"lifting map's Voronoi into an upper envelope \ (chapter 7)", font_size=22, color=HEAD),
-        ).arrange(DOWN, buff=0.34).next_to(head, DOWN, buff=0.55)
+        def lines_(n, new=False):
+            ab = [(0.5, 0.5), (-0.65, 0.2), (0.12, -0.3), (-1.6, 1.3), (1.3, -0.4)][:n]
+            g = VGroup()
+            for k, (a, b) in enumerate(ab):
+                pts = [(x, a * x + b) for x in np.linspace(-3, 3, 121) if abs(a * x + b) < 1.75]
+                g.add(Line([*pts[0], 0], [*pts[-1], 0], stroke_width=9 if new and k == n - 1 else 5, color=HEAD if new and k == n - 1 else DATA))
+            return g
+        
+        
+        def three():
+            return VGroup(DashedLine([-1.7, -1, 0], [1.7, 1, 0], color=GREY_B, stroke_width=4), *[Dot([1.7 * t, t, 0], radius=0.16, color=YES) for t in (-0.75, 0.05, 0.7)])
+        
+        
+        def meet():
+            return VGroup(*[Line([-1.5 * np.cos(t), -1.5 * np.sin(t), 0], [1.5 * np.cos(t), 1.5 * np.sin(t), 0], stroke_width=6, color=YES) for t in (0.3, 1.2, 2.4)], Dot(radius=0.16, color=HEAD))
         with self.voiceover(
             "An arrangement partitions the plane with lines. <bookmark mark='a'/> With no parallels and no triple intersections, n lines give n choose two plus n plus one faces. Degeneracies reduce that count. <bookmark mark='b'/> The zone theorem bounds the total boundary complexity of faces crossed by another line by order n, supporting quadratic construction. <bookmark mark='c'/> Collinearity becomes concurrency under our duality. An arrangement algorithm that explicitly handles degeneracies can therefore detect three collinear distinct input points. <bookmark mark='d'/> Three-sum reductions explain conditional barriers to a truly subquadratic algorithm in stated models. They are not an unconditional quadratic lower bound, and logarithmic improvements are possible. <bookmark mark='e'/> Duality also links convex hulls, half-plane intersections and envelopes. Each transformation needs its incidence and sign conventions checked."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(lines[0]))
-            for mk, ln in zip("abcde", lines):
-                vo.wait_until(mk)
-                if ln is not lines[0]:
-                    self.play(FadeIn(ln, shift=UP * 0.1))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(lines_(4), r"lines that cut up the plane", HEAD),
+                B.Panel(B.row(lines_(4), pix.math(r"\tbinom{4}{2} + 4 + 1 = 11", YES, 96), buff=0.8), r"count the pieces", WHITE),
+                B.Panel(lines_(5, new=True), r"a new line meets few edges: $O(n)$", LAM),
+                B.Panel(B.row(three(), B.arrow(), meet(), buff=0.8), r"three points in line: three lines that meet", YES),
+                B.Panel(B.row(pix.box(r"3SUM", NO, 66), B.arrow(), pix.math(r"n^{2}\,?", HEAD, 160), buff=0.8), r"beating $n^2$ would surprise us; no proof", NO),
+                B.Panel(B.row(pix.box(r"hull", DATA, 60), pix.box(r"half-planes", LAM, 60), pix.box(r"envelope", YES, 60), buff=0.7), r"one duality, three views", HEAD),
+            ])
         self.clear_scene()
 
     def ham(self):

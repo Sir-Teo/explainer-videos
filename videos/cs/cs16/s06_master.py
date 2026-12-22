@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 import numpy as np
 
 from explainer.cs import *  # noqa: F403
@@ -109,19 +113,9 @@ class Master(WatchScene):
         self.clear_scene()
 
     def proof(self):
-        head = label(r"Why the three cases", font_size=34).to_edge(UP, buff=0.3)
-        steps = VGroup(
-            MathTex(r"n=b^h:\quad T(n)=a^hT(1)+\sum_{j=0}^{h-1}a^j f\!\left(\frac n{b^j}\right)", font_size=36),
-            label(r"level $j$ has $a^j$ subproblems of size $n/b^j$", font_size=21, color=GREY_B),
-            label(r"if $f(n) = n^c$, \ level $j$ costs $n^c \left(a / b^c\right)^j$: \ a geometric series with "
-                  r"ratio $r = a / b^c$", font_size=22, color=GREY_A),
-            VGroup(label(r"$r > 1$: \ the last term wins, \ the leaves", font_size=22, color=NO),
-                   label(r"$r = 1$: \ $\log_b n$ equal terms", font_size=22, color=YES),
-                   label(r"$r < 1$: \ the first term wins, \ the root", font_size=22, color=CTRL)).arrange(
-                DOWN, aligned_edge=LEFT, buff=0.12),
-            label(r"$r > 1 \iff c < \log_b a$: \ the theorem's comparison, \ in disguise", font_size=22,
-                  color=HEAD),
-        ).arrange(DOWN, buff=0.25).next_to(head, DOWN, buff=0.45)
+        def levels(r, color, n=5):
+            v = [r ** k for k in range(n)]
+            return VGroup(*[Rectangle(width=3.2 * x / max(v), height=0.38, stroke_width=0, fill_color=color, fill_opacity=0.9) for x in v]).arrange(DOWN, buff=0.14)
         with self.voiceover(
             (
             "The geometry comes from a geometric series. <bookmark mark='a'/> Let n equal b to the h and retain "
@@ -134,16 +128,13 @@ class Master(WatchScene):
             "regularity conditions."
         )
         ) as vo:
-            self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(Write(steps[0]), FadeIn(steps[1]))
-            vo.wait_until("b")
-            self.play(FadeIn(steps[2]))
-            vo.wait_until("c")
-            self.play(FadeIn(steps[3]))
-            vo.wait_until("d")
-            self.play(FadeIn(steps[4]))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(pix.tree(("", ("", "", ""), ("", "", "")), dx=1.4, dy=1.3, color=LAM, r=0.35), r"why there are three cases", HEAD),
+                B.Panel(B.row(pix.math(r"a^j", LAM, 130), label(r"$\times$", font_size=100), pix.math(r"f\!\left(\frac{n}{b^j}\right)", DATA, 130), buff=0.5), r"level $j$: this many pieces, each this size", GREY_B),
+                B.Panel(pix.math((("r", HEAD), ("\\;=\\;", GREY_A), ("\\frac{a}{b^{c}}", HEAD)), 220), r"each level is $r$ times the one above", GREY_A),
+                B.Panel(B.row(*[B.named(levels(q, c), t, c, 48) for q, c, t in ((1.6, NO, r"$r > 1$: leaves"), (1.0, YES, r"$r = 1$: all equal"), (0.62, CTRL, r"$r < 1$: root"))], buff=1.1), r"so one end wins, or neither", HEAD),
+                B.Panel(pix.math(r"r > 1 \iff c < \log_b a", HEAD, 150), r"which is what the theorem says", HEAD),
+            ])
         self.clear_scene()
 
     def examples(self):

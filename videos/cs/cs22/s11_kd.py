@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from explainer.cs.algo import geometry as G
 from videos.cs.cs22.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, grid_table, load, mono, words)
@@ -114,17 +118,17 @@ class KdTree(WatchScene):
         self.clear_scene()
 
     def others(self):
-        head = label(r"Spending space to save time", font_size=34).to_edge(UP, buff=0.35)
-        lines = VGroup(
-            label(r"\textbf{range trees}: \ a balanced tree on $x$, \ each node holding its points sorted by $y$",
-                  font_size=22, color=DATA),
-            label(r"$O(n \log n)$ space, \ $O(\log^2 n + k)$ per query", font_size=22, color=WHITE),
-            label(r"\textbf{fractional cascading} \ (Chazelle and Guibas, 1986): \ link each list to its children's, "
-                  r"\ so one binary search serves a whole path: \ $O(\log n + k)$", font_size=22, color=LAM),
-            label(r"\textbf{interval trees} and \textbf{segment trees}: \ which intervals contain a point?", font_size=22,
-                  color=YES),
-            label('R-trees \\ (Guttman, 1984): \\ nearby rectangles in tree pages; \\ PostGIS and SQLite spatial indexes', font_size=22, color=HEAD),
-        ).arrange(DOWN, buff=0.34).next_to(head, DOWN, buff=0.55)
+        def stab():
+            g = VGroup()
+            for k, (a, b) in enumerate(((-4, -1), (-2.6, 1.2), (-0.4, 3.4), (1.6, 4.2), (-3.4, 2.4))):
+                g.add(Line([a, 1.3 - 0.65 * k, 0], [b, 1.3 - 0.65 * k, 0], stroke_width=16, color=YES if a <= 0.6 <= b else GREY_C))
+            return g.add(Line([0.6, 1.8, 0], [0.6, -1.8, 0], stroke_width=6, color=HEAD))
+        
+        
+        def rects():
+            small = [((-3.0, 0.7), 1.2, 0.8), ((-1.9, -0.1), 0.8, 0.9), ((-2.9, -0.8), 1.0, 0.6), ((1.2, 0.9), 0.9, 0.7), ((2.5, 0.3), 1.2, 0.9), ((1.5, -0.9), 1.3, 0.6)]
+            return VGroup(*[Rectangle(width=w, height=h, stroke_width=4, color=DATA, fill_opacity=0.3).move_to([*c, 0]) for c, w, h in small],
+                          *[Rectangle(width=w, height=h, stroke_width=6, color=HEAD).move_to([*c, 0]) for c, w, h in (((-2.55, 0.0), 2.4, 2.6), ((1.95, 0.05), 2.6, 2.7))])
         with self.voiceover(
             "If we can afford more space, queries get faster. <bookmark mark='a'/> A range tree is a balanced tree "
             "on x in which every node also keeps its points sorted by y. <bookmark mark='b'/> It uses n log n space "
@@ -135,11 +139,14 @@ class KdTree(WatchScene):
             "<bookmark mark='e'/> Databases use R-trees, which pack nearby rectangles into the pages of a B-tree; "
             "they sit under PostGIS, SQLite's spatial index and most map servers."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, ln in zip("abcde", lines):
-                vo.wait_until(mk)
-                self.play(FadeIn(ln, shift=UP * 0.1))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.server_rack(2.6), B.arrow(), B.pic("clock", 2.2), buff=0.9), r"spend space to save time", HEAD),
+                B.Panel(B.row(pix.tree(("", ("", "", ""), ("", "", "")), dx=1.1, dy=1.1, lit=(1,), r=0.36), B.arrow(), pix.cells(("1", "4", "6", "9"), color=HEAD, side=1.0), buff=0.7), r"range tree: by $x$, and each node lists its $y$'s", DATA),
+                B.Panel(B.row(B.named(pix.math(r"n \log n", NO, 130), r"space", GREY_A, 52), B.named(pix.math(r"\log^2 n + k", YES, 130), r"a query", GREY_A, 52), buff=1.4), r"what that buys", WHITE),
+                B.Panel(pix.over(pix.cells((1, 3, 4, 6, 8, 9), color=LAM, side=0.9, lit=(3,)), B.arrow(0.9).rotate(-PI / 2), pix.cells((3, 6, 9), color=LAM, side=0.9, lit=(1,)), buff=0.2), r"fractional cascading: search once, then follow", LAM),
+                B.Panel(stab(), r"interval trees: who contains this point?", YES),
+                B.Panel(rects(), r"R-trees: under most map servers", HEAD),
+            ])
         self.clear_scene()
 
 

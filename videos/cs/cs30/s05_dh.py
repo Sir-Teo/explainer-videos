@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs30.common import (BG, CTRL, DATA, HEAD, LAM, NO, PART, YES, load)
 
@@ -72,21 +76,8 @@ class DiffieHellman(WatchScene):
 
     def maths(self):
         d = load("toydh")
-        head = label(r"The mathematics", font_size=34).to_edge(UP, buff=0.3)
-        eqs = VGroup(
-            MathTex(r"A = g^a \bmod p, \qquad B = g^b \bmod p", font_size=40, color=WHITE),
-            MathTex(r"B^a = (g^b)^a = g^{ab} = (g^a)^b = A^b", font_size=40, color=YES),
-        ).arrange(DOWN, buff=0.4).next_to(head, DOWN, buff=0.6)
-        lines = VGroup(
-            label(r"mixing $=$ exponentiation, \ unmixing $=$ the discrete logarithm", font_size=22, color=WHITE),
-            label(r"\textbf{CDH}: \ from $g, g^a, g^b$, \ compute $g^{ab}$: \ believed hard \ (no harder than the "
-                  r"discrete log)", font_size=22, color=HEAD),
-            label(r"\textbf{DDH}: \ even \textit{telling} $g^{ab}$ from a random $g^c$ is hard: \ use a prime-order "
-                  r"subgroup", font_size=22, color=DATA),
-            label(r"then hash $g^{ab}$ into a key: \ HKDF \ (chapter 12)", font_size=22, color=GREY_A),
-            label(rf"2048-bit group: \ {d['big_ms']:.0f} ms in Python; \ on an elliptic curve, \ smaller and faster",
-                  font_size=22, color=YES),
-        ).arrange(DOWN, buff=0.22).next_to(eqs, DOWN, buff=0.6)
+        def paint(c):
+            return D.paint_can(2.0, c)
         with self.voiceover(
             "Now the mathematics. <bookmark mark='a'/> The public colour is a generator g of a group modulo a prime. "
             "The secrets are exponents. Mixing is exponentiation: Alice sends g to the a, Bob sends g to the b. "
@@ -98,18 +89,14 @@ class DiffieHellman(WatchScene):
             "in a subgroup of prime order. <bookmark mark='e'/> The shared value is then hashed into a key. And the "
             "same exchange on an elliptic curve, chapter nine, is smaller and faster."
         ) as vo:
-            self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(FadeIn(eqs[0]))
-            vo.wait_until("b")
-            self.play(FadeIn(eqs[1]), FadeIn(lines[0]))
-            vo.wait_until("c")
-            self.play(FadeIn(lines[1]))
-            vo.wait_until("d")
-            self.play(FadeIn(lines[2]))
-            vo.wait_until("e")
-            self.play(FadeIn(lines[3]), FadeIn(lines[4]))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(paint(YES), label("+", font_size=100), paint(NO), label("=", font_size=100), paint("#8a6a3a"), buff=0.5), r"from mixing paint to mathematics", HEAD),
+                B.Panel(B.row(B.named(D.person(1.9, DATA), r"Alice", DATA, 48), pix.over(B.row(pix.math("g^a", DATA, 100), B.arrow(1.6, DATA), buff=0.3), B.row(B.arrow(1.6, LAM).rotate(PI), pix.math("g^b", LAM, 100), buff=0.3), buff=0.4), B.named(D.person(1.9, LAM), r"Bob", LAM, 48), buff=0.8), r"mixing is raising to a power, mod $p$", WHITE),
+                B.Panel(pix.math((("(g^b)^a", DATA), ("\\;=\\;", GREY_A), ("g^{ab}", YES), ("\\;=\\;", GREY_A), ("(g^a)^b", LAM)), 140), r"both reach the same number", YES),
+                B.Panel(B.row(pix.math(r"g,\; g^a,\; g^b", DATA, 110), VGroup(a := B.arrow(1.8), pix.cross(0.7).move_to(a)), pix.math(r"g^{ab}", HEAD, 130), buff=0.7), r"CDH: nobody can combine what was sent", HEAD),
+                B.Panel(B.row(pix.math(r"g^{ab}", YES, 150), label(r"$\stackrel{?}{\approx}$", font_size=140, color=HEAD), pix.math(r"g^{c}", GREY_B, 150), buff=0.8), r"DDH: it even looks random", DATA),
+                B.Panel(B.row(pix.math(r"g^{ab}", YES, 120), B.arrow(), B.pic("hash", 2.1), B.arrow(), B.pic("key", 1.9), buff=0.5), r"hash it, and use it as a key", GREY_A),
+            ])
         self.clear_scene()
 
     def mitm(self):

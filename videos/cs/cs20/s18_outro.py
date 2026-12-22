@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer import narration_credit
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs20.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, load, mono)
@@ -110,26 +114,22 @@ class Outro(WatchScene):
         self.clear_scene()
 
     def next_time(self):
-        nxt = label(r"Next: \ Part 21, \ Strings", font_size=42).to_edge(UP, buff=0.6)
-        items = VGroup(*[label(t, font_size=26, color=c) for t, c in (
-            (r"searching text with automata built from patterns \ (KMP)", DATA),
-            (r"indexes of every suffix", LAM),
-            (r"a reversible transform that sorts a book into runs \ (Burrows--Wheeler)", YES),
-            (r"searching the novels while they stay compressed", COST))]).arrange(DOWN, buff=0.35)
-        items.move_to(UP * 0.0)
-        q = label(r"every \texttt{git diff} is a shortest path on a grid", font_size=26, color=GREY_A
-                  ).to_edge(DOWN, buff=0.8)
         with self.voiceover(
             (
-            'Next time, the oldest data of all, text. Searching it efficiently leads to automata built from '
-            'patterns, to indexes of every suffix, and to a reversible transform that sorts a book into compressible'
-            ' runs, so that we can search the novels while they stay compressed. And every git diff turns out to be '
+            'Next time, the oldest data of all, text. Searching it efficiently leads <bookmark mark="a"/> to automata built from '
+            'patterns, <bookmark mark="b"/> to indexes of every suffix, <bookmark mark="c"/> and to a reversible transform that sorts a book into compressible'
+            ' runs, <bookmark mark="d"/> so that we can search the novels while they stay compressed. <bookmark mark="e"/> And every git diff turns out to be '
             'a shortest path on a grid. Part 21, Strings.'
         )
-        ):
-            self.play(FadeIn(nxt), LaggedStart(*[FadeIn(i) for i in items], lag_ratio=0.3))
-            self.play(FadeIn(q))
-        self.wait(0.5)
+        ) as vo:
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.book(1.8, HEAD), D.magnifier(0.9), buff=0.9), r"next: Part 21, Strings", HEAD),
+                B.Panel(pix.graph({k: (1.8 * k, 0) for k in range(5)}, [(k, k + 1) for k in range(4)], directed=True, lit=(4,), names={0: "", 1: "k", 2: "i", 3: "n", 4: "g"}, r=0.5, size=56), r"automata built from a pattern", DATA),
+                B.Panel(pix.over(*[pix.mono(t, LAM, 54) for t in ("a$", "ana$", "anana$", "banana$")], buff=0.25, align=LEFT), r"an index of every suffix", LAM),
+                B.Panel(B.row(pix.mono("banana", GREY_B, 76), B.arrow(), pix.mono("nnbaaa", YES, 76), buff=0.7), r"sorted into runs, and reversible", YES),
+                B.Panel(B.row(D.bookshelf(3.0), B.arrow(), D.book(0.9, COST), D.magnifier(0.7), buff=0.6), r"search the novels while they stay compressed", COST),
+                B.Panel(pix.code("- a shortest path", "+ on a grid", size=54, hot=(1,), hue="#5BC98C", color="#F25F5C"), r"and every git diff is one", GREY_A),
+            ])
         self.clear_scene()
 
     def references(self):

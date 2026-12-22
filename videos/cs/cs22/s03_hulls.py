@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs22.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, dots, fit, grid_table, load, mono, words)
 
@@ -175,26 +179,39 @@ class Hulls(WatchScene):
         self.clear_scene()
 
     def chan(self):
-        head = label(r"Output-sensitive: \ $O(n \log h)$", font_size=34).to_edge(UP, buff=0.35)
-        lines = VGroup(
-            label(r"but $n \log n$ is the price when $h \approx n$; \ when the hull is small, \ can we pay less?",
-                  font_size=22, color=WHITE),
-            label('Chan (1996): \\ groups of $m$; \\ each sorted hull costs $O(m\\log m)$', font_size=22, color=DATA),
-            label(r"then wrap the whole set like Jarvis, \ finding the next vertex in each group's hull by \textbf{binary "
-                  r"search} for its tangent", font_size=22, color=LAM),
-            label(r"$h$ rounds of $\frac{n}{m} \log m$: \ with $m = h$, \ $O(n \log h)$ in all", font_size=22,
-                  color=YES),
-            label(r"$h$ is unknown: \ guess $m = 2^{2^t}$ for $t = 1, 2, \dots$ \ and give up after $m$ rounds; \ the "
-                  r"failed guesses cost a geometric series", font_size=22, color=HEAD),
-            label('Kirkpatrick--Seidel (1986): \\ planar $O(n\\log h)$; \\\\ Chan (1996) gives output-sensitive algorithms in both 2D and 3D', font_size=20,
-                  color=GREY_A),
-        ).arrange(DOWN, buff=0.32).next_to(head, DOWN, buff=0.45)
+        def cloud(n=26, seed=4, hull=True, w=5.4, h=3.0, groups=0):
+            # points, and the polygon around them (or around each group of them)
+            from scipy.spatial import ConvexHull
+            rng = np.random.default_rng(seed)
+            p = np.c_[rng.uniform(-w / 2, w / 2, n), rng.uniform(-h / 2, h / 2, n)]
+            g = VGroup()
+            parts = [np.arange(n)] if not groups else np.array_split(np.argsort(p[:, 0]), groups)
+            for k, idx in enumerate(parts):
+                c = [YES, LAM, HEAD, CTRL][k % 4]
+                if hull:
+                    q = p[idx][ConvexHull(p[idx]).vertices]
+                    g.add(Polygon(*[np.array([*v, 0]) for v in q], stroke_width=6, color=c))
+                g.add(*[Dot([*v, 0], radius=0.09, color=DATA) for v in p[idx]])
+            return g
+        
+        
+        def wrap():
+            # from the leftmost point, the tangent to each group: the group's point seen lowest from there
+            g = cloud(32, 7, groups=4, w=8)
+            dots = [m for m in g if isinstance(m, Dot)]
+            p = dots[0].get_center()
+            tips = [min((d.get_center() for d in dots[k:k + 8] if np.linalg.norm(d.get_center() - p) > 0.01), key=lambda q: np.arctan2(q[1] - p[1], q[0] - p[0])) for k in range(0, 32, 8)]
+            return VGroup(g, *[Line(p, q, stroke_width=5, color=HEAD) for q in tips], Dot(p, radius=0.16, color=HEAD))
         with self.voiceover(
             "There is a loophole. <bookmark mark='a'/> The lower bound needs every point on the hull. When the hull has only h vertices, can we pay n log h? <bookmark mark='b'/> Timothy Chan's algorithm splits the points into groups of m and finds each group's hull with a sorting method; our instrument uses the monotone chain. <bookmark mark='c'/> Then it wraps the whole set like Jarvis: to find the next vertex, it asks each small hull for its tangent from the current point, which a binary search answers in log m steps. <bookmark mark='d'/> If m equals h, that is h rounds of n over m times log m, and n log h in all. <bookmark mark='e'/> We don't know h, so Chan guesses: m equal to four, then sixteen, then two hundred and fifty-six, squaring each time, and abandons a guess after m rounds. The failed guesses form a geometric series and cost nothing extra in order. <bookmark mark='f'/> Kirkpatrick and Seidel reached n log h first, in 1986, under the title The ultimate planar convex hull algorithm. Chan's 1996 paper also gives an output-sensitive algorithm in three dimensions; the general n log n construction is not the only bound."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, ln in zip("abcdef", lines):
-                vo.wait_until(mk)
-                self.play(FadeIn(ln, shift=UP * 0.1))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(cloud(), r"there is a loophole", HEAD),
+                B.Panel(B.row(cloud(60, 2, w=4.4), pix.math(r"n \log h\,?", HEAD, 130), buff=0.9), r"a small hull: must we still pay $n \log n$?", WHITE),
+                B.Panel(cloud(32, 7, groups=4, w=8), r"Chan: small groups, a small hull for each", DATA),
+                B.Panel(wrap(), r"wrap them all: one tangent from each", LAM),
+                B.Panel(pix.math((("h", HEAD), ("\\cdot", GREY_A), ("\\tfrac{n}{h}", DATA), ("\\cdot", GREY_A), ("\\log h", YES), ("\\;=\\;", GREY_A), ("n \\log h", YES)), 130), r"groups as big as the hull", YES),
+                B.Panel(B.row(*[x for t, r in (("4", 0.5), ("16", 0.85), ("256", 1.4)) for x in (VGroup(Circle(radius=r, stroke_width=5, color=HEAD, fill_opacity=0.12), label(t, font_size=60, color=HEAD)), B.arrow())][:-1], buff=0.5), r"$h$ is unknown: guess, and square the guess", HEAD),
+                B.Panel(B.row(B.named(pix.box("1986", DATA, 70), r"Kirkpatrick, Seidel", GREY_A, 46), B.named(pix.box("1996", YES, 70), r"Chan, and in 3D", GREY_A, 46), buff=1.4), r"the ultimate planar convex hull algorithm?", GREY_A),
+            ])
         self.clear_scene()

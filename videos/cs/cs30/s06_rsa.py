@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs30.common import (BG, CTRL, DATA, HEAD, LAM, NO, PART, YES, grid_table, load, mono)
 
@@ -67,22 +71,6 @@ class Rsa(WatchScene):
         self.clear_scene()
 
     def why(self):
-        head = label(r"Why decryption works", font_size=34).to_edge(UP, buff=0.3)
-        eqs = VGroup(
-            MathTex(r"ed = 1 + k\,\varphi(n)", font_size=40, color=WHITE),
-            MathTex(r"c^d = m^{ed} = m \cdot \bigl(m^{\varphi(n)}\bigr)^k \equiv m \cdot 1^k = m \pmod n",
-                    font_size=40, color=YES),
-        ).arrange(DOWN, buff=0.45).next_to(head, DOWN, buff=0.7)
-        lines = VGroup(
-            label(r"the middle step is Euler's theorem \ (chapter 3), \ for $m$ coprime to $n$", font_size=22,
-                  color=WHITE),
-            label(r"for the rare $m$ sharing a factor with $n$: \ check mod $p$ and mod $q$ separately, \ and combine "
-                  r"by the \textbf{Chinese remainder theorem}", font_size=22, color=HEAD),
-            label(r"security: \ from $n$ and $e$ alone, \ find $m$ from $m^e$: \ the \textbf{RSA problem}", font_size=22,
-                  color=NO),
-            label(r"factoring $n$ solves it; \ whether anything easier does is \textbf{open}", font_size=22,
-                  color=DATA),
-        ).arrange(DOWN, buff=0.25).next_to(eqs, DOWN, buff=0.7)
         with self.voiceover(
             "Why does this work? <bookmark mark='a'/> Because d is the inverse of e modulo phi of n, e times d is one "
             "more than a multiple of phi. <bookmark mark='b'/> So raising the ciphertext to d gives m to the e d, "
@@ -93,18 +81,14 @@ class Rsa(WatchScene):
             "nobody can take e-th roots modulo n. <bookmark mark='e'/> Factoring n would break it. Whether there is "
             "an easier way to break it than factoring is still unknown."
         ) as vo:
-            self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(FadeIn(eqs[0]))
-            vo.wait_until("b")
-            self.play(FadeIn(eqs[1]), FadeIn(lines[0]))
-            vo.wait_until("c")
-            self.play(FadeIn(lines[1]))
-            vo.wait_until("d")
-            self.play(FadeIn(lines[2]))
-            vo.wait_until("e")
-            self.play(FadeIn(lines[3]))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(pix.math("m", YES, 150), B.arrow(), pix.math("m^e", NO, 150), B.arrow(), pix.math("m", YES, 150), buff=0.6), r"why does it come back?", HEAD),
+                B.Panel(pix.math((("e\\,d", HEAD), ("\\;=\\;1 + k\\,", WHITE), ("\\varphi(n)", LAM)), 170), r"$d$ undoes $e$, up to a multiple of $\varphi(n)$", WHITE),
+                B.Panel(pix.math((("m^{ed}", NO), ("=", GREY_A), ("m", YES), ("\\cdot(", GREY_A), ("m^{\\varphi(n)}", LAM), (")^k", GREY_A), ("=", GREY_A), ("m", YES)), 120), r"Euler: this factor is 1, and $m$ is left", YES),
+                B.Panel(B.row(pix.box(r"mod $p$", DATA, 64), label("+", font_size=100), pix.box(r"mod $q$", LAM, 64), B.arrow(), pix.box(r"mod $n$", HEAD, 64), buff=0.5), r"the rare exceptions: two checks, then combine", HEAD),
+                B.Panel(B.row(pix.math(r"m^e", NO, 150), VGroup(a := B.arrow(1.8), pix.cross(0.7).move_to(a)), pix.math("m", YES, 150), buff=0.8), r"without $d$, nobody can take the root", NO),
+                B.Panel(B.row(pix.box(r"factor $n$", DATA, 60), B.arrow(), pix.box(r"break RSA", NO, 60), B.arrow().rotate(PI), label("?", font_size=160, color=HEAD), buff=0.5), r"is there an easier way? unknown", DATA),
+            ])
         self.clear_scene()
 
     def real(self):

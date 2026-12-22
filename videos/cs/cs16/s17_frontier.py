@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 import numpy as np
 
 from explainer.cs import *  # noqa: F403
@@ -147,18 +151,6 @@ class Frontier(WatchScene):
         self.clear_scene()
 
     def open(self):
-        head = label(r"Open questions", font_size=36).to_edge(UP, buff=0.35)
-        qs = VGroup(
-            label(r"integer sorting across word widths: fix instructions and randomness first", font_size=22, color=GREY_A),
-            label(r"exact comparison optima beyond the small cases verified here", font_size=22,
-                  color=GREY_A),
-            label(r"which precise fine-grained conjectures admit reductions to each other?", font_size=22,
-                  color=GREY_A),
-            label(r"a theory of ``beyond the worst case'' that predicts real running times", font_size=22,
-                  color=GREY_A),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).next_to(head, DOWN, buff=0.6)
-        star = label(r"$\bigstar$ \ the part's research problem takes the first one", font_size=22,
-                     color=HEAD).to_edge(DOWN, buff=0.6)
         with self.voiceover(
             (
             "Here are research directions, each needing a precise statement. <bookmark mark='a'/> Can "
@@ -171,11 +163,12 @@ class Frontier(WatchScene):
             "extension or a reproducible finite experiment."
         )
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, q in zip("abcd", qs):
-                vo.wait_until(mk)
-                self.play(FadeIn(q, shift=RIGHT * 0.1))
-            vo.wait_until("e")
-            self.play(FadeIn(star))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(B.pic("light_bulb", 2.8), label("?", font_size=180, color=HEAD), buff=0.7), r"open questions", HEAD),
+                B.Panel(B.row(pix.bits("10110", size=80), B.arrow(), label(r"$O(n)\,?$", font_size=130, color=DATA), buff=0.8), r"how fast can integers be sorted?", GREY_A),
+                B.Panel(B.row(*[B.named(B.say_(b, c, 120), a, GREY_A, 48) for a, b, c in ((r"$n = 5$", "7", YES), (r"$n = 12$", "30", YES), (r"$n$ large", "?", HEAD))], buff=1.5), r"the exact fewest comparisons", GREY_A),
+                B.Panel(B.row(pix.box("A", DATA, 80, w=1.5, h=1.5), B.arrow(), pix.box("B", LAM, 80, w=1.5, h=1.5), label("?", font_size=150, color=HEAD), buff=0.6), r"which hardness conjectures imply each other?", GREY_A),
+                B.Panel(B.row(B.pic("hist", 2.4), B.arrow(), B.pic("clock", 2.2), buff=0.9), r"a theory that predicts real running times", GREY_A),
+                B.Panel(B.row(pix.bits("10110", size=80), B.pic("clipboard", 2.4), buff=1.1), r"the research problem: sorting integers, rules first", LAM),
+            ])
         self.clear_scene()

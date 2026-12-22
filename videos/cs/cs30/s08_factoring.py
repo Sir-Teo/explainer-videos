@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 import math
 
 from explainer.cs import *  # noqa: F403
@@ -140,25 +144,18 @@ class Factoring(WatchScene):
 
     def sieve(self):
         f = load("factoring")
-        head = label(r"The quadratic sieve", font_size=34).to_edge(UP, buff=0.3)
         ex = f["qs_example"]
         st = f["qs_stats"]
         fac = r" \cdot ".join(f"{p}^{{{e}}}" if e > 1 else str(p) for p, e in sorted(ex["factors"].items(),
                                                                                     key=lambda kv: int(kv[0])))
-        lines = VGroup(
-            label(r"goal: \ $x^2 \equiv y^2 \pmod n$ with $x \ne \pm y$: \ then $n \mid (x - y)(x + y)$, \ and "
-                  r"$\gcd(x - y, n)$ is a factor", font_size=22, color=WHITE),
-            label(r"near $\sqrt{n}$, \ $x^2 - n$ is small: \ keep the $x$ whose $x^2 - n$ is \textbf{smooth} \ "
-                  r"(only small prime factors)", font_size=22, color=DATA),
-            label(rf"one of ours: \ $x = {ex['x']:,}$, \ $x^2 - n = {ex['value']:,} = {fac}$".replace(",", "{,}"),
-                  font_size=22, color=HEAD),
-            label(r"sieve, \ like Eratosthenes \ (Part 16): \ mark multiples of each small prime, \ not trial-divide",
-                  font_size=22, color=GREY_A),
-            label(r"each smooth value is a vector of exponents mod 2; \ a set summing to zero \ (linear algebra over "
-                  r"GF(2)) \ multiplies to a square", font_size=22, color=LAM),
-            label(rf"for our 20-digit $n$: \ {st['base']} small primes, \ {st['relations']} relations, \ a "
-                  rf"dependency of {st['dependency']}: \ factor \texttt{{{f['qs_factor']}}}", font_size=22, color=YES),
-        ).arrange(DOWN, buff=0.24).next_to(head, DOWN, buff=0.55)
+        def sieve_axis():
+            ax = Line(LEFT * 5, RIGHT * 5, stroke_width=6, color=GREY_B)
+            r = Line(LEFT * 3.4 + DOWN * 0.3, LEFT * 3.4 + UP * 0.3, stroke_width=8, color=HEAD)
+            g = VGroup(ax, r, label(r"$\sqrt n$", font_size=80, color=HEAD).next_to(r, DOWN, buff=0.25))
+            for k in range(9):
+                x = -3.0 + 0.75 * k
+                g.add(Line([x, 0, 0], [x, 0.35 + 0.23 * k, 0], stroke_width=16, color=YES if k in (1, 4) else GREY_D))
+            return g
         with self.voiceover(
             "The sieve rests on an old idea of Fermat's, sharpened by Carl Pomerance in 1981. <bookmark mark='a'/> If "
             "you can find x and y whose squares agree modulo n, but which are not equal or opposite, then n divides "
@@ -172,11 +169,15 @@ class Factoring(WatchScene):
             "sides. <bookmark mark='f'/> For our twenty-digit number: a hundred and sixteen small primes, a hundred and "
             "twenty-seven relations, a combination of forty-six of them, and the factor."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, ln in zip("abcdef", lines):
-                vo.wait_until(mk)
-                self.play(FadeIn(ln, shift=RIGHT * 0.1))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.row(pix.math(r"x^2 - y^2", DATA, 130), label("=", font_size=110), pix.math(r"(x - y)(x + y)", HEAD, 130), buff=0.4), r"Fermat's idea, sharpened in 1981", HEAD),
+                B.Panel(B.row(pix.math(r"x^2 \equiv y^2", DATA, 120), B.arrow(), pix.math(r"\gcd(x - y,\, n)", YES, 120), buff=0.6), r"two equal squares split $n$", WHITE),
+                B.Panel(sieve_axis(), r"just above $\sqrt n$, $x^2 - n$ is small", DATA),
+                B.Panel(pix.over(pix.math(f"x^2 - n = {ex['value']:,}".replace(",", "{,}"), WHITE, 90), pix.math("= " + fac, HEAD, 90), buff=0.6), r"smooth: nothing but small primes", HEAD),
+                B.Panel(pix.over(*[pix.cells([p if k % p == 0 else "" for k in range(1, 15)], colors=[c if k % p == 0 else GREY_D for k in range(1, 15)], side=0.72, size=34) for p, c in ((2, DATA), (3, YES), (5, HEAD))], buff=0.18), r"mark the multiples of each prime", GREY_A),
+                B.Panel(B.row(pix.over(pix.bits("10110"), pix.bits("01101"), pix.bits("11011"), buff=0.25), B.arrow(), pix.bits("00000", size=80), buff=0.8), r"rows that cancel mod 2 multiply to a square", LAM),
+                B.Panel(B.row(*[B.named(B.say_(str(v), c, 130), t, GREY_A, 48) for v, t, c in ((st['base'], r"small primes", DATA), (st['relations'], r"relations", LAM), (st['dependency'], r"combined", YES))], buff=1.3), r"and our twenty-digit $n$ falls apart", YES),
+            ])
         self.clear_scene()
 
     def records(self):

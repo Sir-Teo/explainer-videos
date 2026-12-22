@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs30.common import (BG, CTRL, DATA, HEAD, LAM, NO, PART, YES, grid_table, load, mono)
 
@@ -120,23 +124,11 @@ class Beyond(WatchScene):
         self.clear_scene()
 
     def computing(self):
-        head = label(r"Computing on secrets", font_size=34).to_edge(UP, buff=0.3)
-        lines = VGroup(
-            label(r"\textbf{multiparty computation}: \ several parties compute $f(x_1, \ldots, x_n)$, \ learning only "
-                  r"the result", font_size=22, color=WHITE),
-            label(r"Yao's garbled circuits \ (1986); \ Goldreich, \ Micali and Wigderson \ (1987): \ \textit{any} "
-                  r"function", font_size=22, color=HEAD),
-            label(r"2008: \ Danish farmers' sugar-beet auction run by MPC; \ today: \ private set intersection, \ "
-                  r"password breach checks", font_size=22, color=GREY_A),
-            label(r"\textbf{fully homomorphic encryption}: \ compute on ciphertexts, \ decrypt the answer", font_size=22,
-                  color=YES),
-            label(r"lattice schemes add noise with every operation; \ Gentry \ (2009) \ found \textbf{bootstrapping}: "
-                  r"\ decrypt homomorphically to clean it", font_size=22, color=YES),
-            label(r"once a trillion times slower, \ now practical for some lookups \ (phone caller-ID services, \ "
-                  r"2024)", font_size=22, color=DATA),
-            label(r"and \textbf{differential privacy} \ (\textit{AI, Built} 31): \ release statistics, \ not people",
-                  font_size=22, color=LAM),
-        ).arrange(DOWN, buff=0.24).next_to(head, DOWN, buff=0.55)
+        def noise(big):
+            rng = np.random.default_rng(3)
+            ys = rng.normal(0, 0.45 if big else 0.08, 60)
+            pts = [np.array([-2 + 4 * k / 59, y + 0.6 * np.sin(k / 9), 0]) for k, y in enumerate(ys)]
+            return VMobject(stroke_color=NO if big else YES, stroke_width=6).set_points_as_corners(pts)
         with self.voiceover(
             "Two more ideas complete the picture. <bookmark mark='a'/> In multiparty computation, several parties each "
             "hold a private input, and together compute a function of all of them, learning only the result. "
@@ -151,9 +143,14 @@ class Beyond(WatchScene):
             "than plain computation, it now runs in production for some private lookups. <bookmark mark='g'/> And "
             "differential privacy, from AI, Built part 31, protects what is learned from data that is released."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, ln in zip("abcdefg", lines):
-                vo.wait_until(mk)
-                self.play(FadeIn(ln, shift=RIGHT * 0.1))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcdefg", [
+                B.Panel(B.row(B.pic("lock", 2.4), D.gear(1.2, color=HEAD), buff=0.9), r"computing on secrets", HEAD),
+                B.Panel(B.row(*[B.named(D.person(1.7, c), t, c, 60) for t, c in (("$x_1$", DATA), ("$x_2$", LAM), ("$x_3$", YES))], B.arrow(), pix.math("f(x_1, x_2, x_3)", HEAD, 80), buff=0.6), r"together, learning only the result", WHITE),
+                B.Panel(B.row(B.pic("gate", 2.2), label("+", font_size=100), B.pic("lock", 2.0), label(r"any $f$", font_size=100, color=HEAD), buff=0.7), r"garbled circuits: 1986, 1987", HEAD),
+                B.Panel(B.row(D.sack(2.0), D.gavel(2.4), D.person(1.9, YES), D.person(1.9, YES), buff=0.8), r"2008: a sugar-beet auction nobody could see into", GREY_A),
+                B.Panel(B.row(B.pic("lock", 1.8), B.arrow(), D.gear(1.0, color=YES), B.arrow(), B.pic("lock", 1.8), B.arrow(), B.pic("key", 1.5), buff=0.35), r"homomorphic: compute without opening it", YES),
+                B.Panel(B.row(noise(True), B.arrow(1.4), noise(False), buff=0.7), r"noise grows; Gentry's bootstrap cleans it", YES),
+                B.Panel(B.row(pix.math(r"10^{12}\times", NO, 150), B.arrow(1.4), D.phone(2.6), buff=0.9), r"once that much slower; now in a phone", DATA),
+                B.Panel(B.row(B.people(12, GREY_B, 0.8, 6, None), B.arrow(), B.pic("hist", 2.2), buff=0.8), r"differential privacy: the statistics, not the people", LAM),
+            ])
         self.clear_scene()

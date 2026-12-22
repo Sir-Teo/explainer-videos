@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs20.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, grid_table, load, mono, words)
 
@@ -144,17 +148,11 @@ class Frontier(WatchScene):
         self.clear_scene()
 
     def open_(self):
-        head = label(r"Open questions", font_size=36).to_edge(UP, buff=0.35)
-        qs = VGroup(
-            label(r"is $\mathsf{P} = \mathsf{BPP}$? \ can it be proved without proving circuit lower bounds?",
-                  font_size=23, color=GREY_A),
-            label(r"a deterministic polynomial-time test for polynomial identities", font_size=23, color=GREY_A),
-            label(r"an explicit colouring of $K_n$ as good as a random one: \ no one-colour clique of size "
-                  r"$2 \log_2 n$", font_size=23, color=GREY_A),
-            label(r"perfect matching in NC, \ deterministically, \ for every graph", font_size=23, color=GREY_A),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.45).next_to(head, DOWN, buff=0.6)
-        star = label(r"$\bigstar$ \ the part's research problem takes the second", font_size=22,
-                     color=HEAD).to_edge(DOWN, buff=0.5)
+        def k6():
+            a = [PI / 2 - 2 * PI * k / 6 for k in range(6)]
+            red = {(0, 1), (1, 2), (0, 2), (3, 4), (4, 5), (3, 5)} - {(0, 2), (3, 5)} | {(0, 3), (2, 5)}
+            p = [np.array([1.6 * np.cos(t), 1.6 * np.sin(t), 0]) for t in a]
+            return VGroup(*[Line(p[i], p[j], stroke_width=6, color=NO if (i, j) in red else DATA) for i in range(6) for j in range(i + 1, 6)], *[Dot(q, radius=0.18) for q in p])
         with self.voiceover(
             (
             "Here is where things stand. <bookmark mark='a'/> Does P equal BPP, and can that be proved without first"
@@ -166,11 +164,12 @@ class Frontier(WatchScene):
             'second.'
         )
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, q in zip("abcd", qs):
-                vo.wait_until(mk)
-                self.play(FadeIn(q))
-            vo.wait_until("e")
-            self.play(FadeIn(star))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(B.pic("light_bulb", 2.8), label("?", font_size=180, color=HEAD), buff=0.7), r"open questions", HEAD),
+                B.Panel(B.row(B.pic("dice", 2.2), pix.math(r"\mathsf{P} \stackrel{?}{=} \mathsf{BPP}", HEAD, 140), buff=0.9), r"do coins add any power at all?", GREY_A),
+                B.Panel(B.row(pix.math(r"p(x, y) \equiv 0\,?", DATA, 140), B.crossed(B.pic("dice", 2.0)), buff=0.9), r"test an identity without coins", GREY_A),
+                B.Panel(B.row(k6(), label(r"written down", font_size=66, color=HEAD), buff=1.0), r"a colouring as good as a random one", GREY_A),
+                B.Panel(pix.graph({(i, j): (3.2 * j, 0.95 * i) for i in range(4) for j in range(2)}, [((0, 0), (0, 1)), ((0, 0), (1, 1)), ((1, 0), (1, 1)), ((2, 0), (1, 1)), ((2, 0), (3, 1)), ((3, 0), (3, 1)), ((3, 0), (2, 1)), ((1, 0), (0, 1))], names={(i, j): "" for i in range(4) for j in range(2)}, hot=[((0, 0), (0, 1)), ((1, 0), (1, 1)), ((2, 0), (3, 1)), ((3, 0), (2, 1))], hue=YES, r=0.27), r"perfect matchings, fast in parallel, no luck", GREY_A),
+                B.Panel(B.row(pix.math(r"p(x, y) \equiv 0\,?", LAM, 180), buff=0), r"this part's research problem", LAM),
+            ])
         self.clear_scene()

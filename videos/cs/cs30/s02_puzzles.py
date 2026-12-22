@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 import math
 
 from explainer.cs import *  # noqa: F403
@@ -111,19 +115,6 @@ class Puzzles(WatchScene):
         self.clear_scene()
 
     def secret_history(self):
-        head = label(r"Discovered twice", font_size=34).to_edge(UP, buff=0.35)
-        rows = [(r"1970", r"James Ellis, \ GCHQ: \ ``non-secret encryption'' is possible", GREY_A),
-                (r"1973", r"Clifford Cocks, \ GCHQ: \ a scheme with primes: \ RSA, \ four years early", NO),
-                (r"1974", r"Malcolm Williamson, \ GCHQ: \ the Diffie--Hellman exchange", HEAD),
-                (r"1976", r"Diffie and Hellman, \ Stanford: \ \textit{New Directions in Cryptography}", DATA),
-                (r"1977", r"Rivest, \ Shamir and Adleman, \ MIT: \ RSA", YES),
-                (r"1997", r"GCHQ declassifies its work", LAM)]
-        tl = VGroup()
-        for i, (y, t, c) in enumerate(rows):
-            tl.add(VGroup(label(y, font_size=24, color=c), label(t, font_size=22, color=WHITE)).arrange(RIGHT, buff=0.5))
-        tl.arrange(DOWN, aligned_edge=LEFT, buff=0.35).next_to(head, DOWN, buff=0.6)
-        note = label(r"public-key cryptography: \ a key you can publish, \ for a secret only you can open",
-                     font_size=23, color=YES).to_edge(DOWN, buff=0.6)
         with self.voiceover(
             "The structure was found twice. <bookmark mark='a'/> At GCHQ, the British signals agency, James Ellis "
             "argued in 1970 that encryption without a shared secret was possible. Clifford Cocks, a young "
@@ -133,12 +124,10 @@ class Puzzles(WatchScene):
             "<bookmark mark='c'/> The idea in both: a key you can publish to the world, which locks a secret that "
             "only you can open. The next two chapters build the mathematics it needs."
         ) as vo:
-            self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r) for r in tl[:3]], lag_ratio=0.5), run_time=3.0)
-            vo.wait_until("b")
-            self.play(LaggedStart(*[FadeIn(r) for r in tl[3:]], lag_ratio=0.5), run_time=2.0)
-            vo.wait_until("c")
-            self.play(FadeIn(note))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.pic("light_bulb", 2.4), B.pic("light_bulb", 2.4), buff=1.6), r"discovered twice", HEAD),
+                B.Panel(B.row(B.named(D.folder(2.0, NO, "SECRET"), r"GCHQ", NO, 50), *[B.named(D.person(1.8, c), t, c, 42) for t, c in ((r"Ellis, 1970", GREY_A), (r"Cocks, 1973", NO), (r"Williamson, 1974", HEAD))], buff=0.8), r"first in secret: RSA, four years early", NO),
+                B.Panel(B.row(B.named(D.newspaper(2.2), r"in public", YES, 50), B.named(pix.box(r"Diffie, Hellman", DATA, 54), r"1976", GREY_A, 48), B.named(pix.box(r"RSA", YES, 70), r"1977", GREY_A, 48), buff=0.8), r"then in the open; GCHQ spoke in 1997", DATA),
+                B.Panel(B.row(B.named(B.pic("lock", 2.4), r"publish this", YES, 50), B.named(B.pic("key", 2.2), r"keep this", HEAD, 50), buff=1.8), r"a key anyone may have, to lock what only you open", YES),
+            ])
         self.clear_scene()

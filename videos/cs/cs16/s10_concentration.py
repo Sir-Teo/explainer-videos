@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 import math
 
 from explainer.cs import *  # noqa: F403
@@ -17,17 +21,6 @@ class Concentration(WatchScene):
         self.chapter(9, r"How lucky can quicksort get?", r"Is the average what you will see?", lit=(1952,), extra=((1952, r"Chernoff's bound"),), part=PART, said="Chapter nine. How lucky can quicksort get?")
 
     def recurrence(self):
-        head = label(r"The same answer, \ from the recurrence", font_size=34).to_edge(UP, buff=0.3)
-        steps = VGroup(
-            MathTex(r"C_n = n - 1 + \frac{2}{n} \sum_{k=0}^{n-1} C_k", font_size=34),
-            label(r"the pivot's rank is uniform: \ each side is $C_k$ for a uniform $k$", font_size=20, color=GREY_B),
-            MathTex(r"n C_n - (n-1) C_{n-1} = 2(n-1) + 2 C_{n-1}", font_size=32),
-            MathTex(r"\frac{C_n}{n+1} = \frac{C_{n-1}}{n} + \frac{2(n-1)}{n(n+1)}", font_size=32),
-            MathTex(r"\frac{C_n}{n+1} = \sum_{k=1}^{n} \frac{2(k-1)}{k(k+1)} \;\Rightarrow\; C_n = 2(n+1)H_n - 4n",
-                    font_size=32, color=YES),
-            label(r"multiply by $n$, \ subtract the same line for $n - 1$, \ divide, \ telescope", font_size=20,
-                  color=GREY_B),
-        ).arrange(DOWN, buff=0.22).next_to(head, DOWN, buff=0.4)
         with self.voiceover(
             "Before measuring the spread, here is the classical way to get the mean, which uses no clever "
             "observation, only algebra. <bookmark mark='a'/> The pivot's rank is uniformly random, so the two "
@@ -38,16 +31,13 @@ class Concentration(WatchScene):
             "Summing it gives the same exact answer as before, two times n plus one times H n, minus four n. Two "
             "proofs, one number."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(steps[0]), FadeIn(steps[1]))
-            vo.wait_until("a")
-            self.play(Indicate(steps[0], color=DATA))
-            vo.wait_until("b")
-            self.play(Write(steps[2]))
-            vo.wait_until("c")
-            self.play(Write(steps[3]))
-            vo.wait_until("d")
-            self.play(Write(steps[4]), FadeIn(steps[5]))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(pix.box(r"insight", GREY_B, 60), label(r"or", font_size=60, color=GREY_B), pix.box(r"algebra", HEAD, 76), buff=0.8), r"the same answer, by algebra alone", HEAD),
+                B.Panel(pix.over(B.row(pix.cells([""] * 3, colors=[DATA] * 3, side=0.8), pix.cells([""], colors=[HEAD], side=0.8), pix.cells([""] * 5, colors=[LAM] * 5, side=0.8), buff=0.15), pix.math(r"C_n = n - 1 + \tfrac{2}{n} \textstyle\sum_{k<n} C_k", WHITE, 90), buff=0.7), r"the pivot lands anywhere, equally often", GREY_B),
+                B.Panel(pix.math(r"n\,C_n - (n-1)\,C_{n-1} = 2(n-1) + 2\,C_{n-1}", DATA, 90), r"subtract the same line for $n - 1$: the sum goes", DATA),
+                B.Panel(pix.math(r"\frac{C_n}{n+1} \;=\; \frac{C_{n-1}}{n} + \frac{2(n-1)}{n(n+1)}", LAM, 110), r"divide, and it telescopes", LAM),
+                B.Panel(pix.math(r"C_n = 2(n+1)H_n - 4n", YES, 160), r"two proofs, one number", YES),
+            ])
         self.clear_scene()
 
     def histogram(self):
@@ -108,19 +98,7 @@ class Concentration(WatchScene):
 
     def tails(self):
         d = load("concentration")
-        head = label(r"The tails", font_size=34).to_edge(UP, buff=0.3)
         t = d["tails"]
-        rows = VGroup(*[label(rf"more than {k} standard deviation{'s' if k > 1 else ''} above the mean: \ {100 * t[str(k)]:.2f}\% of runs",
-                              font_size=22, color=GREY_A) for k in (1, 2, 3, 4)]).arrange(DOWN, buff=0.18).next_to(
-            head, DOWN, buff=0.5)
-        pts = VGroup(
-            label(r"a tail bound \ (McDiarmid and Hayward, \ 1996): \ the chance of exceeding the mean by a "
-                  r"factor $1 + \varepsilon$ is $n^{-\Omega(\varepsilon \ln \ln n)}$", font_size=21, color=YES),
-            label(r"asymptotic probability bound under uniform pivots; \ rare finite outcomes remain possible", font_size=22,
-                  color=HEAD),
-            label(r"probabilistic guarantees need a stated model: \ Part 20 studies the tools",
-                  font_size=21, color=GREY_B),
-        ).arrange(DOWN, buff=0.18).next_to(rows, DOWN, buff=0.5)
         with self.voiceover(
             (
             "Read the measured tail frequencies directly from the table. <bookmark mark='a'/> These are fractions "
@@ -132,12 +110,10 @@ class Concentration(WatchScene):
             "run. Part 20 develops the probability tools behind such claims."
         )
         ) as vo:
-            self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r) for r in rows], lag_ratio=0.4), run_time=2.5)
-            vo.wait_until("b")
-            self.play(FadeIn(pts[0]))
-            vo.wait_until("c")
-            self.play(FadeIn(pts[1:]))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.pic("hist", 3.0), buff=0), r"how often is quicksort unlucky?", HEAD),
+                B.Panel(B.bars([(100 * t[str(k)], f"{100 * t[str(k)]:.2f}\\%", rf"$+{k}\sigma$", c) for k, c in ((1, DATA), (2, LAM), (3, HEAD), (4, NO))], 1.5, 1.1), r"share of ten thousand runs above the mean", GREY_A),
+                B.Panel(B.plot((lambda x: 0.9 * 2.718281828 ** (-9 * x), YES), (lambda x: 0.9 / (1 + 9 * x), GREY_C), w=7, h=3.0), r"in theory, faster than any power of $n$ (schematic)", YES),
+                B.Panel(B.row(B.pic("dice", 2.4), pix.math(r"P > 0", HEAD, 150), buff=1.0), r"unlikely is not impossible", HEAD),
+            ])
         self.clear_scene()

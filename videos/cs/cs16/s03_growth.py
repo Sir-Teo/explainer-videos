@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 import math
 
 import numpy as np
@@ -31,21 +35,15 @@ class Growth(WatchScene):
         self.chapter(2, r"Orders of growth", r"What survives when constants are ignored?", lit=(1894,), extra=((1894, r"Bachmann's $O$"),), part=PART, said="Chapter two. Orders of growth.")
 
     def notation(self):
-        head = label(r"Asymptotic notation, \ precisely", font_size=34).to_edge(UP, buff=0.3)
-        defs = VGroup(
-            MathTex(r"f = O(g) \iff \exists\, c > 0,\ n_0:\ \ f(n) \le c\, g(n) \text{ for all } n \ge n_0",
-                    font_size=32),
-            MathTex(r"f = \Omega(g) \iff g = O(f)", font_size=32),
-            MathTex(r"f = \Theta(g) \iff f = O(g) \text{ and } f = \Omega(g)", font_size=32),
-            MathTex(r"f = o(g) \iff f(n)/g(n) \to 0", font_size=32),
-        ).arrange(DOWN, buff=0.35, aligned_edge=LEFT).next_to(head, DOWN, buff=0.5)
-        ex = VGroup(
-            MathTex(r"3n^2 + 100n + 7 = \Theta(n^2)", font_size=30, color=YES),
-            label(r"constants and lower-order terms are suppressed for the chosen algorithm and cost model",
-                  font_size=21, color=GREY_A),
-            label(r"Bachmann \ (1894) \ and Landau; \ Knuth \ (1976) \ fixed $\Omega$ and $\Theta$ as computer "
-                  r"scientists use them", font_size=19, color=GREY_B),
-        ).arrange(DOWN, buff=0.15).to_edge(DOWN, buff=0.45)
+        def big_o():
+            import math
+            f = lambda x: 0.5 + 0.34 * x + 0.28 * math.sin(3 * x)
+            ax = VGroup(Line(ORIGIN, RIGHT * 7, stroke_width=4, color=GREY_B), Line(ORIGIN, UP * 3.9, stroke_width=4, color=GREY_B))
+            g = lambda x: 0.56 * x
+            c = VGroup(FunctionGraph(f, x_range=[0, 6.9], stroke_width=8, color=DATA), FunctionGraph(g, x_range=[0, 6.9], stroke_width=8, color=YES))
+            n0 = max(k / 100 for k in range(690) if f(k / 100) > g(k / 100))
+            return VGroup(ax, c, DashedLine([n0, 0, 0], [n0, 3.3, 0], color=HEAD, stroke_width=5), MathTex("n_0", font_size=64, color=HEAD).move_to([n0, -0.35, 0]),
+                          MathTex(r"c\,g", font_size=64, color=YES).move_to([7.4, g(6.9), 0]), MathTex("f", font_size=64, color=DATA).move_to([7.4, f(6.9) - 0.15, 0]))
         with self.voiceover(
             (
             "Asymptotic notation compares eventually nonnegative cost functions. <bookmark mark='a'/> Big O means "
@@ -56,14 +54,12 @@ class Growth(WatchScene):
             "model. Changing the algorithm, representation or model can change the growth itself."
         )
         ) as vo:
-            self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(Write(defs[0]))
-            vo.wait_until("b")
-            self.play(FadeIn(defs[1:]))
-            vo.wait_until("c")
-            self.play(FadeIn(ex))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.plot((lambda x: 0.05 + 0.9 * x ** 2, DATA), (lambda x: 0.05 + 0.55 * x, LAM), w=7, h=3.2), r"compare costs as $n$ grows", HEAD),
+                B.Panel(big_o(), r"$f = O(g)$: under $c\,g$ from some $n_0$ on", DATA),
+                B.Panel(B.row(*[B.named(pix.math(t, c, 150), w, GREY_A, 50) for t, c, w in ((r"O", DATA, r"at most"), (r"\Omega", LAM, r"at least"), (r"\Theta", YES, r"both"), (r"o", CTRL, r"far below"))], buff=1.5), r"four comparisons of growth", LAM),
+                B.Panel(pix.math((("3", GREY_D), ("n^2", YES), ("+ 100n + 7", GREY_D), ("\\;=\\;", WHITE), ("\\Theta(n^2)", YES)), 130), r"constants and small terms drop away", YES),
+            ])
         self.clear_scene()
 
     def ladder(self):

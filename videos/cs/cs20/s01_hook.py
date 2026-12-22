@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs20.common import (COST, CTRL, DATA, HEAD, LAM, NO, PART, YES, big, grid_table, load, mono, words)
 
@@ -51,16 +55,9 @@ class Hook(WatchScene):
 
     def coins(self):
         k = load("karger")
-        p = load("primes")
-        head = label(r"A coin flip can stand in for cleverness", font_size=36).to_edge(UP, buff=0.4)
-        rows = VGroup(*[VGroup(label(a, font_size=26, color=c), label(b, font_size=21, color=GREY_A)).arrange(
-            DOWN, buff=0.12) for a, b, c in (
-            ('check a matrix product \\ with $O(n^2)$ arithmetic', r"20 independent rounds: \ false acceptance $\le2^{-20}$", DATA),
-            (r"find a minimum cut \ by contracting random edges", rf"observed success: \ {k['success'] * 100:.0f}\% here; \ "
-                                                                  r"independent repetition amplifies", LAM),
-            ('screen a 300-digit probable-prime candidate', rf"one fixed-base round: \ {p['round_1024'] * 1000:.0f} ms; \ fixed-composite acceptance $\le1/4$", YES),
-            (r"estimate millions of counts \ in kilobytes", r"the Job, \ ledger row 9", COST))]).arrange(DOWN, buff=0.4)
-        rows.next_to(head, DOWN, buff=0.5)
+        def cut():
+            at = {"a": (0, 0.9), "b": (0, -0.9), "c": (1.5, 0), "d": (4.3, 0), "e": (5.8, 0.9), "f": (5.8, -0.9)}
+            return pix.graph(at, ["ab", "ac", "bc", "cd", "de", "df", "ef"], names={k: "" for k in at}, hot=["cd"], hue=NO, colors={"d": YES, "e": YES, "f": YES}, r=0.34)
         with self.voiceover(
             (
             "That is the theme of this part: a coin flip can stand in for cleverness. <bookmark mark='a'/> With "
@@ -72,10 +69,12 @@ class Hook(WatchScene):
             'the fixed hash implementations also need empirical checks.'
         )
         ) as vo:
-            self.play(FadeIn(head), FadeIn(rows[0]))
-            for mk, r in zip("abcd", rows):
-                vo.wait_until(mk)
-                self.play(Indicate(r, color=DATA) if mk == "a" else FadeIn(r, shift=UP * 0.1))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.coin(1.5), label("=", font_size=130), B.pic("light_bulb", 2.8), buff=0.9), r"a coin flip can stand in for cleverness", HEAD),
+                B.Panel(B.row(pix.math(r"A \cdot B \stackrel{?}{=} C", DATA, 170), pix.math(r"n^2", YES, 150), buff=1.2), r"check a product without redoing it", DATA),
+                B.Panel(cut(), r"find a network's weakest point", LAM),
+                B.Panel(B.row(pix.mono("29384...70237", CTRL, 70), B.arrow(), pix.box(r"prime?", YES, 64), buff=0.6), r"primes with three hundred digits", YES),
+                B.Panel(B.row(B.pic("stream", 2.6), B.arrow(), pix.cells([""] * 4, color=HEAD, side=0.9), buff=0.8), r"a whole stream, in a few counters", HEAD),
+            ])
         self.clear_scene()
 

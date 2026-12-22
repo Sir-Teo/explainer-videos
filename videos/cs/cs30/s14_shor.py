@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs30.common import (BG, CTRL, DATA, HEAD, LAM, NO, PART, YES, load, mono)
 
@@ -75,22 +79,6 @@ class Shor(WatchScene):
         self.clear_scene()
 
     def harvest(self):
-        head = label(r"Harvest now, \ decrypt later", font_size=34).to_edge(UP, buff=0.3)
-        lines = VGroup(
-            label(r"today's largest quantum computers: \ about a thousand noisy physical qubits", font_size=22,
-                  color=WHITE),
-            label(r"breaking RSA-2048 needs error-corrected qubits: \ under a million noisy ones, \ for about a week "
-                  r"\ (Gidney, 2025)", font_size=22, color=HEAD),
-            label(r"nobody knows when: \ estimates range from a decade to never", font_size=22, color=GREY_A),
-            label(r"but traffic recorded \textbf{today} can be decrypted \textbf{then}: \ secrets with a long life are "
-                  r"already at risk", font_size=22, color=NO),
-            label(r"NIST, \ August 2024: \ ML-KEM \ (FIPS 203), \ ML-DSA \ (204), \ SLH-DSA \ (205); \ HQC added in "
-                  r"2025", font_size=22, color=YES),
-            label(r"browsers and big websites already combine X25519 \textbf{with} ML-KEM: \ \textbf{hybrid}, \ secure "
-                  r"if either holds", font_size=22, color=DATA),
-            label(r"symmetric cryptography survives: \ Grover only halves key bits \ (Part 29)", font_size=22,
-                  color=GREY_A),
-        ).arrange(DOWN, buff=0.24).next_to(head, DOWN, buff=0.55)
         with self.voiceover(
             "How close is the threat? <bookmark mark='a'/> The largest quantum computers today have about a thousand "
             "physical qubits, too noisy for Shor's algorithm at any useful size. <bookmark mark='b'/> Breaking a "
@@ -105,9 +93,14 @@ class Shor(WatchScene):
             "much better shape: Grover's algorithm only halves the effective key length. The next chapter builds the "
             "mathematics under ML-KEM."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, ln in zip("abcdefg", lines):
-                vo.wait_until(mk)
-                self.play(FadeIn(ln, shift=RIGHT * 0.1))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcdefg", [
+                B.Panel(B.row(B.pic("qubit", 2.8), label("?", font_size=170, color=HEAD), buff=0.9), r"how close is the threat?", HEAD),
+                B.Panel(B.row(B.pic("qubit", 2.4), B.named(B.say_("1,000", GREY_A, 130), r"noisy qubits today", GREY_A, 50), buff=1.0), r"too few, and too noisy", WHITE),
+                B.Panel(B.row(B.named(B.say_("1,000,000", HEAD, 120), r"noisy qubits", GREY_A, 50), B.named(B.say_("1", HEAD, 120), r"week", GREY_A, 50), buff=1.3), r"RSA-2048, on a 2025 estimate: under this", HEAD),
+                B.Panel(B.row(B.pic("clock", 2.4), label("?", font_size=200, color=GREY_A), buff=0.9), r"when? nobody knows", GREY_A),
+                B.Panel(B.row(B.named(B.pic("lock", 2.0), r"recorded today", NO, 48), B.arrow(1.8), B.named(B.pic("eye", 1.9), r"read then", NO, 48), buff=0.9), r"harvest now, decrypt later", NO),
+                B.Panel(B.row(*[pix.box(t, YES, 56) for t in (r"ML-KEM", r"ML-DSA", r"SLH-DSA")], B.pic("seal", 1.9), buff=0.5), r"the first standards: August 2024", YES),
+                B.Panel(B.row(B.named(B.pic("lock", 2.0), r"X25519", DATA, 50), label("+", font_size=120), B.named(B.pic("lock", 2.0), r"ML-KEM", YES, 50), buff=0.8), r"hybrid: safe while either lock holds", DATA),
+                B.Panel(B.row(pix.math(r"256 \to 128", GREY_A, 160), label(r"bits", font_size=80, color=GREY_A), pix.tick(1.2), buff=0.6), r"symmetric keys only halve: they survive", GREY_A),
+            ])
         self.clear_scene()
