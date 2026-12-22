@@ -82,7 +82,7 @@ class Clock(VoiceoverScene):
         ) as vo:
             B.storyboard(self, vo, "abcd", [
                 B.Panel(B.row(B.pic("clock", 2.4), label("?", font_size=180, color=E.ACCENT), buff=0.9), r"what does the clock show?", E.ACCENT),
-                B.Panel(B.plot((lambda x: 0.3 if x < 0.5 else 0.7, DATA), names=((r"9 pm", 0.5, -0.1, GREY_A), (r"the price falls", 0.78, 0.86, TOLL))), r"nothing else changes at nine, so the jump is the price (schematic)", DATA),
+                B.Panel(B.plot((lambda x: 0.3 if x < 0.5 else 0.7, DATA), names=((r"9 pm", 0.5, -0.1, GREY_A), (r"cars", 0.2, 0.43, DATA), (r"cheaper, so more cars", 0.72, 0.86, DATA))), r"nothing else changes at nine, so the jump is the price (schematic)", DATA),
                 B.Panel(B.row(D.car(2.4, color=BUS), B.pic("clock", 1.9), B.named(label(r"9:05", font_size=130, color=BUS), r"still comes", BUS, 48), buff=0.9), r"but it measures retiming", BUS),
                 B.Panel(B.row(B.crossed(D.car(2.8, color=CTRL)), label("?", font_size=180, color=FAIL), buff=1.0), r"not the trips given up", FAIL),
                 B.Panel(B.plot((lambda x: 0.15 + 0.75 * 2.72 ** (-30 * (x - 0.5) ** 2), GREY_B), (lambda x: 0.15 + 0.48 * 2.72 ** (-11 * (x - 0.5) ** 2), TRUE)), r"Vickrey's point: a timed price spreads the peak (schematic)", TRUE),
