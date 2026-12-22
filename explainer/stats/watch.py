@@ -314,7 +314,7 @@ class StatsScene(Directed, VoiceoverScene, MovingCameraScene):
         self.play(FadeOut(whole, shift=UP * 0.3), run_time=0.8)
 
     # ------------------------------------------------------------------ predictions
-    def predict(self, question: str, options, narration: str | None = None, seconds: float = 3.0, font_size=26):
+    def predict(self, question: str, options, narration: str | None = None, seconds: float = 3.0, font_size=28):
         """Ask, count down, and return the card (still on screen); answer it with :meth:`reveal`.  The narration
         asks the question aloud; the countdown runs in silence, over the score's clicks."""
         card = self._fit(predict_card(question, options, font_size=font_size))
@@ -367,6 +367,7 @@ class StatsScene(Directed, VoiceoverScene, MovingCameraScene):
             self.clear_scene()
         card = self.predict(question, options, narration=say, seconds=seconds)
         card.save_state()
+        card.parked = True      # put away, for :meth:`answer`
         self.play(card.animate.scale(0.3).move_to(self.frame_center() + np.array([6.2, 3.2, 0]) * self.frame_scale())
                   .set_opacity(0), run_time=0.7)
         self.remove(card)
@@ -384,6 +385,7 @@ class StatsScene(Directed, VoiceoverScene, MovingCameraScene):
         if self._on_screen():
             self.clear_scene()
         self.add(card)
+        card.parked = None
         self.play(Restore(card), run_time=0.7)
         self.reveal(card, answer, narration=narration)
 
@@ -401,7 +403,7 @@ class StatsScene(Directed, VoiceoverScene, MovingCameraScene):
             n = Text(f"{k + 1}", font="DejaVu Sans", font_size=24, weight=BOLD, color=CHECK)
             qt = _wrapped(q, 10.6, font_size=font_size, color=WHITE)
             row = VGroup(n, qt).arrange(RIGHT, buff=0.3, aligned_edge=UP)
-            at = _wrapped(a, 10.6, font_size=font_size - 4, color=GOOD).next_to(qt, DOWN, buff=0.16,
+            at = _wrapped(a, 10.6, font_size=font_size, color=GOOD).next_to(qt, DOWN, buff=0.16,
                                                                                   aligned_edge=LEFT)
             qs.add(row)
             ans.add(at)

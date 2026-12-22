@@ -466,7 +466,7 @@ class WatchScene(Directed, VoiceoverScene, MovingCameraScene):
             n = Text(f"{k + 1}", font="DejaVu Sans", font_size=24, weight=BOLD, color=C.CS_CLOCK)
             qt = _label(q, font_size=font_size, color=WHITE)
             row = VGroup(n, qt).arrange(RIGHT, buff=0.3, aligned_edge=UP)
-            at = _label(a, font_size=font_size - 4, color=C.CS_TRUE).next_to(qt, DOWN, buff=0.16, aligned_edge=LEFT)
+            at = _label(a, font_size=font_size, color=C.CS_TRUE).next_to(qt, DOWN, buff=0.16, aligned_edge=LEFT)
             qs.add(row)
             ans.add(at)
         block = VGroup(*[VGroup(q, a) for q, a in zip(qs, ans)]).arrange(DOWN, buff=0.5, aligned_edge=LEFT)
@@ -474,7 +474,8 @@ class WatchScene(Directed, VoiceoverScene, MovingCameraScene):
         panel = RoundedRectangle(width=max(9.5, body.width + 1.0), height=body.height + 0.8, corner_radius=0.22,
                                  stroke_color=C.CS_CLOCK, stroke_width=2, fill_color=CARD_BG, fill_opacity=0.97)
         body.move_to(panel)
-        card = VGroup(panel, body).scale(s).move_to(self.frame_center())
+        card = VGroup(panel, body)
+        card.scale(min(1.0, 13.4 / card.width, 7.4 / card.height) * s).move_to(self.frame_center())
         ring, t = countdown_ring(int(seconds), color=C.CS_CLOCK)
         ring.scale(s).next_to(head, RIGHT, buff=0.35 * s)
         shown = VGroup(panel, head, *qs)
