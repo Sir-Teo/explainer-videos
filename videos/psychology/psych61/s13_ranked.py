@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.industry import draw as D
+
 from videos.psychology.psych61.common import *  # noqa: F403
 
 PROPOSALS = [
@@ -19,12 +22,6 @@ class Ranked(VoiceoverScene):
         self.table()
 
     def table(self):
-        head = heading(r"The proposals, \ and the evidence they work")
-        rows = VGroup()
-        for i, (p, e, c) in enumerate(PROPOSALS):
-            rows.add(VGroup(label(rf"{i + 1}", font_size=22, color=c), wrapped_label(p, 4.4, 20, WHITE),
-                            wrapped_label(e, 7.2, 19, c)).arrange(RIGHT, buff=0.35, aligned_edge=UP))
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.26).move_to([0, -0.3, 0])
         with self.voiceover(
             "Which reforms work? Here are the proposals, ranked by the evidence that they do. <bookmark mark='a'/> "
             "Larger samples and power analysis: strong evidence, since replication rates rise with power, as Part 4 "
@@ -36,8 +33,14 @@ class Ranked(VoiceoverScene):
             "design and formal theory: promising, with few tests of whether they speed discovery. "
             "<bookmark mark='g'/> And lowering the significance threshold: argued, but not tested."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcdefg", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcdefg", [
+                B.Panel(B.pair(B.pic("steps"), D.trophy()), r"which reforms work?"),
+                B.Panel(B.pair(B.people(8, h=1.0, cols=4), D.battery()), r"larger samples: strong"),
+                B.Panel(B.pair(B.pic("lock"), B.pic("clipboard")), r"registered reports: strong"),
+                B.Panel(B.pair(B.pic("code_page"), B.pic("key")), r"open data and code: good"),
+                B.Panel(B.pair(B.pic("hand"), B.pic("world")), r"big teams: good, but slow"),
+                B.Panel(B.pair(B.pic("clipboard"), B.pic("quill")), r"preregistration alone: mixed"),
+                B.Panel(B.pair(B.pic("bulb"), B.pic("puzzle")), r"formal theory: promising"),
+                B.Panel(B.pair(B.pic("ruler"), B.pic("speech")), r"a stricter threshold: argued, not tested"),
+            ])
         self.clear_scene()

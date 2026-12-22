@@ -16,6 +16,8 @@ animation the frame *as filmed* is measured, camera zoom included:
 * ``moving``: share of the time in which something on screen, or the camera, moves;  ``freeze``: the longest single
   stretch in which nothing does, in seconds;
 * ``words only``: share of the time in which the frame holds text and nothing else;
+* ``late``: pictures that come up more than 0.4 s after the word they belong to, because the animations before them ran
+  over (the worst are listed under the scene; shorten a ``run_time`` or move the bookmark);
 * ``to ch. 1``: seconds before the second scene of the film starts (the cold open and whatever follows it).
 
 The numbers compare films and versions; they do not say that a film is good.  Watch it.
@@ -120,7 +122,7 @@ def run_scene(module: str, cls: str, out: str) -> None:
     s = Audit()
     s.render()
     Path(out).write_text(json.dumps({"scene": cls, "seconds": s.renderer.time, "rows": rows,
-                                     "shots": len(getattr(s, "shots", []))}))
+                                     "shots": len(getattr(s, "shots", [])), "late": getattr(s, "_late", [])}))
 
 
 def summary(scenes: list[dict]) -> dict:
@@ -142,7 +144,7 @@ def summary(scenes: list[dict]) -> dict:
             freeze = max(freeze, run)
     return {"seconds": sum(s["seconds"] for s in scenes), "legible": sum(t for z, t in sized if z >= FLOOR - 0.05) / st,
             "size": median, "moving": sum(r[0] for r in rows if r[1]) / total, "freeze": freeze,
-            "words": sum(r[0] for r in rows if r[3]) / total}
+            "words": sum(r[0] for r in rows if r[3]) / total, "late": sum(len(s.get("late", ())) for s in scenes)}
 
 
 def audit(video: str, jobs: int, only=None, director: bool = True) -> tuple[list[dict], list[str]]:
@@ -171,12 +173,12 @@ def audit(video: str, jobs: int, only=None, director: bool = True) -> tuple[list
     return [g for g, _ in got if g], [e for _, e in got if e]
 
 
-HEAD = f"{'':28}{'min':>6}{'legible':>9}{'size':>6}{'moving':>8}{'freeze':>8}{'words only':>12}"
+HEAD = f"{'':28}{'min':>6}{'legible':>9}{'size':>6}{'moving':>8}{'freeze':>8}{'words only':>12}{'late':>6}"
 
 
 def line(name: str, s: dict) -> str:
     return (f"{name:28}{s['seconds'] / 60:6.1f}{100 * s['legible']:8.0f}%{s['size']:6.0f}{100 * s['moving']:7.0f}%"
-            f"{s['freeze']:7.0f}s{100 * s['words']:11.0f}%")
+            f"{s['freeze']:7.0f}s{100 * s['words']:11.0f}%{s['late']:6}")
 
 
 def main() -> int:
@@ -202,6 +204,8 @@ def main() -> int:
             if not a.compare:
                 for s in scenes:
                     print(line("  " + s["scene"], summary([s])))
+                    for x in sorted(s.get("late", ()), key=lambda x: -x["late"])[:3]:
+                        print(f"      {x['late']:.1f}s late at '{x['mark']}': {x['line']} ...")
             if a.small and on:
                 held: dict = {}
                 for sc in scenes:

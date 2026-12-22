@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.industry import draw as D
+
 import numpy as np
 
 from videos.stats.stats1.common import *  # noqa: F403
@@ -149,16 +152,6 @@ class Simpson(StatsScene):
         self.clear_scene()
 
     def which(self):
-        left = VGroup(label(r"severity affects treatment", font_size=26, color=S.ACCENT),
-                      MathTex(r"\text{severity} \to \text{treatment}, \quad \text{severity} \to \text{recovery}",
-                              font_size=30),
-                      label(r"compare within severity", font_size=26, color=S.KEPT)).arrange(DOWN, buff=0.3)
-        right = VGroup(label(r"treatment affects the third variable", font_size=26, color=S.ACCENT),
-                       MathTex(r"\text{treatment} \to \text{blood pressure} \to \text{recovery}", font_size=30),
-                       label(r"compare the totals", font_size=26, color=S.KEPT)).arrange(DOWN, buff=0.3)
-        g = VGroup(left, right).arrange(DOWN, buff=1.0).move_to(DOWN * 0.2)
-        head = label(r"Which comparison is right? \ The numbers alone cannot say.", font_size=32).to_edge(UP, buff=0.5)
-        fwd = note(r"causal graphs: \ Part 36; \ the Berkeley admissions: \ Part 14").to_corner(DR, buff=0.3)
         with self.voiceover(
             "So is the right answer the one within groups? <bookmark mark='a'/> Here, yes, because of how the data "
             "arose. Severity came first: it influenced who got treated, and it influenced who recovered. To "
@@ -170,13 +163,12 @@ class Simpson(StatsScene):
             "picture differs. Data never tell you on their own which way to slice them. That question has a "
             "precise answer, a graph of what causes what, and Part 36 is about it."
         ) as vo:
-            self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(FadeIn(left, shift=UP * 0.2))
-            vo.wait_until("b")
-            self.play(FadeIn(right, shift=UP * 0.2))
-            vo.wait_until("c")
-            self.play(FadeIn(fwd))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.pic("reversal"), r"within groups, or the total?"),
+                B.Panel(B.named(B.pair(B.pic("thermometer"), D.pill_bottle()), r"severity comes first"), r"a cause of both: compare within groups"),
+                B.Panel(B.named(B.pair(D.pill_bottle(), B.pic("heart")), r"the treatment changes it"), r"a step on the way: compare the totals"),
+                B.Panel(B.pic("causal_graph"), r"same numbers, different causes"),
+            ])
         self.clear_scene()
 
     def ecological(self):

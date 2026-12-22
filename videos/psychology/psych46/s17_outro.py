@@ -30,21 +30,6 @@ class Outro(VoiceoverScene):
         end_screen(self)
 
     def your_numbers(self):
-        v, dc, a, n = load("veg"), load("decoy"), load("acq"), load("nps")
-        se200 = float(n["se_nps"][list(n["ns"]).index(200)])
-        head = heading(r"Your four numbers, \ checked")
-        rows = VGroup()
-        for k, q, ans, col in (
-                (r"1", r"share preferring corn to turnips", rf"{100 * v['P'][8, 0]:.0f}\%", PERSON),
-                (r"2", r"the first option's share, \ with a decoy beneath it",
-                 rf"{100 * dc['decoy_A_5'][0]:.0f}\% to {100 * dc['decoy_A_40'][0]:.0f}\%, \ by deliberation", AUTH),
-                (r"3", r"unrelated scales, \ one-way keys, \ acquiescence", rf"$r = {a['pos_4']:.2f}$", MODEL),
-                (r"4", r"the NPS's margin of error from 200 customers", rf"$\pm${1.96 * se200:.0f} points", GOOD)):
-            rows.add(VGroup(label(k, font_size=30, color=col), wrapped_label(q, 6.4, 22, WHITE),
-                            label(ans, font_size=24, color=col)).arrange(RIGHT, buff=0.4))
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([0, 0.4, 0])
-        foot = wrapped_label(r"choices have structure, \ menus bend them, \ and answers carry the instrument's "
-                             r"fingerprints", 12.0, 22, YOU).to_edge(DOWN, buff=0.8)
         with self.voiceover(
             "First, your four numbers. <bookmark mark='a'/> Ninety-three percent preferred corn to turnips. With a "
             "decoy beneath it, Psyche's first option kept half the choices after brief deliberation, and about three "
@@ -53,11 +38,13 @@ class Outro(VoiceoverScene):
             "eleven points. <bookmark mark='b'/> Choices have structure, menus bend them, and answers carry the "
             "fingerprints of the instrument."
         ) as vo:
-            self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in rows], lag_ratio=0.8), run_time=9.0)
-            vo.wait_until("b")
-            self.play(FadeIn(foot))
+            B.numbers(self, vo, [
+                (D.corn_plant(), r"93\%", r"prefer corn to turnips"),
+                (D.scales(), r"3 in 4", r"for the first option, after long thought"),
+                (B.pic("clipboard"), r"0.25", r"between unrelated scales"),
+                (B.pic("gauge_face"), r"11 pts", r"of error, with 200 customers"),
+            ], ["Ninety-three percent", "With a decoy", "Unrelated scales keyed", "And a net"],
+                      r"menus bend choices, and forms leave fingerprints", "b")
         self.clear_scene()
 
     def recap(self):

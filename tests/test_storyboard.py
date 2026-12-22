@@ -68,3 +68,35 @@ def test_every_recap_picture_comes_in_on_words_the_narrator_says():
                 for x in ast.walk(w.items[0].context_expr) if isinstance(x, ast.Constant))
             at = [find_words(c, re.sub(r"<bookmark[^>]*/>", " ", said).split()) for c in cues]
             assert len(cues) == len(got["items"].elts) and at == sorted(at), f
+
+
+def test_every_picture_gets_the_arguments_it_needs():
+    """A call to `D.` (explainer/industry/draw.py) or `B.` that would fail only when the scene is filmed."""
+    import inspect
+
+    from explainer import storyboard, thumbs
+    from explainer.industry import draw
+
+    bad = []
+    for f in sorted(ROOT.glob("videos/*/*/s*.py")):
+        text = f.read_text()
+        homes = {k: m for k, m, line in (("D", draw, "from explainer.industry import draw as D"),
+                                         ("B", storyboard, "from explainer import storyboard as B"))
+                 if line in text and text.count(f" as {k}\n") == 1}
+        if not homes:
+            continue
+        for c in (x for x in ast.walk(ast.parse(text)) if isinstance(x, ast.Call) and isinstance(x.func, ast.Attribute)):
+            home = homes.get(getattr(c.func.value, "id", None))
+            if home is None or any(isinstance(a, ast.Starred) for a in c.args) or any(k.arg is None for k in c.keywords):
+                continue
+            fn = getattr(home, c.func.attr, None)
+            if fn is None:
+                bad.append(f"{f.relative_to(ROOT)}:{c.lineno}: no picture {c.func.attr}")
+            elif fn is storyboard.pic and isinstance(c.args[0], ast.Constant) and c.args[0].value not in thumbs.PICTURES:
+                bad.append(f"{f.relative_to(ROOT)}:{c.lineno}: no picture {c.args[0].value}")
+            elif inspect.isfunction(fn):
+                try:
+                    inspect.signature(fn).bind(*c.args, **{k.arg: 0 for k in c.keywords})
+                except TypeError as e:
+                    bad.append(f"{f.relative_to(ROOT)}:{c.lineno}: {c.func.attr}() {e}")
+    assert not bad, "\n".join(bad)

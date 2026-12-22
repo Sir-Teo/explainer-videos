@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.industry import draw as D
+
 from videos.psychology.psych25.common import *  # noqa: F403
 
 
@@ -163,20 +166,6 @@ class Selective(VoiceoverScene):
         self.clear_scene()
 
     def exceptions(self):
-        head = heading(r"Mostly, \ not purely")
-        items = [
-            (r"Rae, \ Heathcote, \ Donkin, \ Averell \& Brown, \ 2014", r"speed instructions lower the bound, \ and "
-             r"also the drift: \ hurrying people take in less", BOUND),
-            (r"Dutilh and 17 teams, \ 2019", r"14 datasets with hidden manipulations; \ modellers, \ blind, \ mostly "
-             r"named the right parameter, \ and their choices of method mattered", MODEL),
-            (r"the lesson", r"the parameters are claims about the mind, \ and claims can be tested; \ these pass "
-             r"often, \ not always", WHITE),
-        ]
-        rows = VGroup()
-        for who, what, c in items:
-            rows.add(VGroup(label(who, font_size=24, color=c), wrapped_label(what, 11.8, 25, WHITE)).arrange(
-                DOWN, aligned_edge=LEFT, buff=0.15))
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.55).move_to([0, 0.0, 0])
         tag = published_tag(r"Rae et al. (2014); \ Dutilh et al. (2019)")
         with self.voiceover(
             "So the parameters mostly mean what they claim, but not purely. <bookmark mark='a'/> In 2014 Benjamin "
@@ -187,8 +176,10 @@ class Selective(VoiceoverScene):
             "and simple methods did about as well as elaborate ones. <bookmark mark='c'/> The parameters are "
             "claims about the mind, and claims can be tested. These pass often, not always."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abc", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.pair(B.pic("lever"), D.magnifier()), r"do the dials mean what they say?"),
+                B.Panel(B.pair(B.pic("clock"), B.pic("growth_line")), r"2014: told to hurry, people also take in less"),
+                B.Panel(B.pair(B.pic("mask"), B.pic("clipboard")), r"2019: 17 teams, 14 hidden changes, mostly found"),
+                B.Panel(B.pair(B.pic("shield_check"), B.pic("ruler")), r"the claims pass often, not always"),
+            ], tag=tag)
         self.clear_scene()

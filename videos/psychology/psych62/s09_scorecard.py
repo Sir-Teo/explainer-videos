@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.industry import draw as D
+
 from videos.psychology.psych62.common import *  # noqa: F403
 
 
@@ -12,26 +15,6 @@ class Scorecard(VoiceoverScene):
 
     def table(self):
         d = load("scorecard")
-        head = heading(r"The Battery, \ task by task")
-        cols = {"yes": GOOD, "no": AUTH, "n/a": GREY_B}
-        rows = VGroup()
-        xs = [0.0, 0.55, 3.45, 7.95, 12.6]  # left edges of the five columns
-        for num, name, sig, psy, ok in zip(d["num"], d["name"], d["signature"], d["psyche"], d["pass"]):
-            if ok == "n/a":
-                continue
-            sig, psy = sig.replace("%", r"\%"), psy.replace("%", r"\%")
-            cells = [label(num, font_size=20, color=cols[ok]), wrapped_label(name, 2.6, 18, WHITE),
-                     wrapped_label(sig, 4.2, 16, GREY_A), wrapped_label(psy, 4.4, 16, cols[ok]),
-                     label(ok, font_size=20, color=cols[ok])]
-            for x, c in zip(xs, cells):
-                c.move_to([x, 0, 0], aligned_edge=UL)
-            rows.add(VGroup(*cells))
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.2).move_to([0, 0.35, 0])
-        if rows.height > 5.0:
-            rows.scale_to_fit_height(5.0)
-        rest = [n for n, ok in zip(d["name"], d["pass"]) if ok == "n/a"]
-        foot = wrapped_label(r"modelled only inside their own parts: \ " + r", \ ".join(rest), 12.4, 18, GREY_B)
-        foot.to_edge(DOWN, buff=0.35)
         npass = sum(1 for ok in d["pass"] if ok == "yes")
         nrun = sum(1 for ok in d["pass"] if ok != "n/a")
         with self.voiceover(
@@ -45,11 +28,12 @@ class Scorecard(VoiceoverScene):
             f"ever modelled inside their own parts. So: {npass} of {nrun} with one set of parameters, and a unified "
             f"Psyche is still the open problem Part 58 named."
         ) as vo:
-            self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.1) for r in rows], lag_ratio=0.4), run_time=5.0)
-            vo.wait_until("c")
-            self.play(FadeIn(foot))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.pair(D.person(), B.pic("clipboard")), r"one Psyche, one set of settings"),
+                B.Panel(B.pair(B.pic("clock"), B.pic("shield_check")), r"five tasks match"),
+                B.Panel(B.pair(D.magnifier(), B.pic("reject")), r"two do not: search, and free recall"),
+                B.Panel(B.pic("puzzle"), r"one unified Psyche is still an open problem"),
+            ])
         self.wait(1.0)
         self.clear_scene()
 

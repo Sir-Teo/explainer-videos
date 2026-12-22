@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.industry import draw as D
+
 import numpy as np
 
 from videos.stats.stats4.common import *  # noqa: F403
@@ -114,16 +117,6 @@ class PSD(StatsScene):
         self.clear_scene()
 
     def loewner(self):
-        rows = VGroup(
-            MathTex(r"A \succeq B", r"\iff", r"A - B \text{ is PSD}", font_size=36),
-            label(r"a partial order: \ some pairs are not comparable", font_size=24, color=GREY_A),
-            MathTex(r"\mathrm{Cov}(\hat\theta_1) \succeq \mathrm{Cov}(\hat\theta_2)", r"\iff",
-                    r"\mathrm{Var}(\mathbf u^\top \hat\theta_1) \ge \mathrm{Var}(\mathbf u^\top \hat\theta_2)\ \ \forall\, \mathbf u",
-                    font_size=30),
-            label(r"``better in every direction'': \ Gauss--Markov (Part 12), \ Cram\'er--Rao (Part 45)", font_size=24,
-                  color=S.ACCENT),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).move_to([0, 0.2, 0])
-        intro = label('Comparing covariance matrices', font_size=36)
         with self.voiceover(
             "PSD matrices also give a way to compare matrices. <bookmark mark='a'/> Say A is at least B, in the "
             "Loewner order, when A minus B is positive semidefinite. <bookmark mark='b'/> It's only a partial order: "
@@ -132,12 +125,13 @@ class PSD(StatsScene):
             "the parameters at once. <bookmark mark='d'/> That's the sense in which least squares is best in Part "
             "12's Gauss–Markov theorem, and in which the Cramér–Rao bound of Part 45 is a floor."
         ) as vo:
-            self.play(FadeIn(intro))
-            for k, m in enumerate("abcd"):
-                vo.wait_until(m)
-                if k == 0:
-                    self.play(FadeOut(intro), run_time=0.25)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.scales(), B.pic("matrix")), r"when is one matrix bigger?"),
+                B.Panel(B.say_(r"$A \succeq B \iff A - B \succeq 0$", size=100), r"when the difference is never negative"),
+                B.Panel(B.VGroup(B.Circle(1.0, color="#5AC8FA", stroke_width=10).stretch(2.0, 0), B.Circle(1.0, color="#FF7A7A", stroke_width=10).stretch(2.0, 1)), r"these two: neither is bigger"),
+                B.Panel(B.VGroup(B.Circle(1.0, color="#5AC8FA", stroke_width=10).stretch(2.4, 0).stretch(1.7, 1), B.Circle(1.0, color="#FFD166", stroke_width=10).stretch(1.6, 0)), r"inside in every direction: more precise"),
+                B.Panel(B.pair(D.trophy(), h=3.4, w=7), r"the sense in which least squares is best"),
+            ])
         self.clear_scene()
 
     def linear(self):

@@ -44,7 +44,14 @@ class Hook(WatchScene):
             label(rf"compiled, \ no optimization: \ {rows[0]['array']:,}", font_size=24, color=NO),
             label(rf"compiled, \ optimized: \ {rows[-1]['array']:,}; \ {100 * (rows[-1]['array'] / p['hand'] - 1):+.1f}\% relative to hand-written", font_size=24, color=YES if rows[-1]['array'] < p['hand'] else NO),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.12).to_edge(DOWN, buff=0.3)
-        with self.voiceover(f"In Part 6 we wrote the Job's inner loop in Pebble assembly. <bookmark mark='a'/> Each array entry occupies twelve bytes, so the hand-written loop advances a pointer by twelve. <bookmark mark='b'/> The high-level source instead indexes table entries. <bookmark mark='c'/> Our compiler recovers a pointer recurrence from that index. Compare the highlighted address updates. <bookmark mark='d'/> On this first-chapter input, the hand-written program executes {p['hand']:,} instructions. The unoptimized array program executes {rows[0]['array']:,}, and the final measured configuration executes {rows[-1]['array']:,}. Relative to the hand-written version, that is a change of {100 * (rows[-1]['array'] / p['hand'] - 1):+.1f} percent on this workload. These are executed instruction counts; pipeline cycles and elapsed time come later.") as vo:
+        with self.voiceover(f"Can a compiler write a faster loop than a person? In Part 6 we wrote the Job's inner loop by hand. "
+            f"<bookmark mark='a'/> Each array entry takes twelve bytes, so our loop steps a pointer by twelve. "
+            f"<bookmark mark='b'/> The same loop in a high-level language says something else: table, entry number "
+            f"i. <bookmark mark='c'/> Our compiler has to discover the pointer for itself. Compare the highlighted "
+            f"address updates. <bookmark mark='d'/> On the first chapter, the hand-written program executes "
+            f"{p['hand']:,} instructions. The compiler's first attempt executes {rows[0]['array']:,}. Its best "
+            f"executes {rows[-1]['array']:,}: {100 * (rows[-1]['array'] / p['hand'] - 1):+.1f} percent against "
+            f"ours. These are counts of instructions; cycles and seconds come later.") as vo:
             self.play(FadeIn(head), run_time=0.5)
             self.play(FadeIn(hand), FadeIn(hl), run_time=0.6)
             vo.wait_until('a')

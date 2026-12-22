@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats5.common import *  # noqa: F403
@@ -69,16 +71,6 @@ class Lines(StatsScene):
         self.clear_scene()
 
     def why_differ(self):
-        rows = VGroup(
-            MathTex(r"\text{the } Y\text{-on-}X \text{ line minimizes squared vertical distances}", font_size=30, color=LINE_YX),
-            MathTex(r"\text{the } X\text{-on-}Y \text{ line minimizes squared horizontal distances}", font_size=30, color=LINE_XY),
-            MathTex(r"\text{the major axis minimizes squared perpendicular distances}", font_size=30, color=LINE_MAJ),
-            MathTex(r"\text{they coincide only when } |r| = 1", font_size=32, color=S.ACCENT),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.38).move_to([0, 0.8, 0])
-        use = VGroup(label(r"predicting $Y$ from $X$: \ use $Y$ on $X$", font_size=26),
-                     label(r"measuring a relationship with error in both variables: \ errors-in-variables (Part 23)", font_size=26,
-                           color=GREY_A)).arrange(DOWN, aligned_edge=LEFT, buff=0.2).to_edge(DOWN, buff=0.7)
-        intro = label('Three squared-distance objectives', font_size=36)
         with self.voiceover(
             "Why three? Because they answer three questions. <bookmark mark='a'/> The regression of y on x minimizes "
             "the squared vertical distances from the points: the best way to predict y from x. <bookmark mark='b'/> The "
@@ -89,14 +81,14 @@ class Lines(StatsScene):
             "variables are measured with error and you want the underlying relationship, neither regression is right; "
             "that's the errors-in-variables problem of Part 23."
         ) as vo:
-            self.play(FadeIn(intro))
-            for k, m in enumerate("abcd"):
-                vo.wait_until(m)
-                if k == 0:
-                    self.play(FadeOut(intro), run_time=0.25)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
-            vo.wait_until("e")
-            self.play(FadeIn(use))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pic("two_paths"), r"three lines, three questions"),
+                B.Panel(B.fitted("v"), r"predict $y$ from $x$: up and down"),
+                B.Panel(B.fitted("h"), r"predict $x$ from $y$: side to side"),
+                B.Panel(B.fitted("p"), r"treat both alike: straight across"),
+                B.Panel(B.pic("straight"), r"they agree only in a perfect line"),
+                B.Panel(B.pair(B.pic("target"), B.pic("scatter")), r"to predict, use the line for what you predict"),
+            ])
         self.clear_scene()
 
     def attenuation(self):

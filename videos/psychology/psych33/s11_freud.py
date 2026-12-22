@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.industry import draw as D
+
 from videos.psychology.psych33.common import *  # noqa: F403
 
 
@@ -46,22 +49,6 @@ class Freud(VoiceoverScene):
         self.clear_scene()
 
     def legacy(self):
-        head = heading(r"What survived")
-        left = VGroup(label(r"supported", font_size=26, color=GOOD),
-                      wrapped_label(r"much of mental life is not conscious: \ thoughts, \ feelings and motives", 5.4,
-                                    21, WHITE),
-                      wrapped_label(r"mental processes run in parallel and can conflict", 5.4, 21, WHITE),
-                      wrapped_label(r"patterns of relating to others begin early and persist", 5.4, 21, WHITE))
-        left.arrange(DOWN, aligned_edge=LEFT, buff=0.25)
-        right = VGroup(label(r"disputed", font_size=26, color=LOST),
-                       wrapped_label(r"that the laboratory unconscious, \ automatic habits and implicit memory \ "
-                                     r"(Parts 20 and 27), \ resembles Freud's at all", 5.4, 21, WHITE),
-                       wrapped_label(r"that these ideas came from Freud rather than from Helmholtz, \ Wundt and later "
-                                     r"research", 5.4, 21, WHITE),
-                       wrapped_label(r"that his case reports recorded what patients said rather than what his theory "
-                                     r"expected", 5.4, 21, WHITE))
-        right.arrange(DOWN, aligned_edge=LEFT, buff=0.25)
-        VGroup(left, right).arrange(RIGHT, buff=0.9, aligned_edge=UP).move_to([0, 0.0, 0])
         tag = published_tag(r"Westen (1998); \ Kihlstrom")
         with self.voiceover(
             "What survived? <bookmark mark='a'/> In 1998 Drew Westen argued that a set of broad propositions now "
@@ -73,11 +60,11 @@ class Freud(VoiceoverScene):
             "shown Freud's case reports bent toward what his theory expected. The broad themes survive. The "
             "specific theory has little support."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r) for r in left], lag_ratio=0.5), run_time=4.0)
-            vo.wait_until("b")
-            self.play(LaggedStart(*[FadeIn(r) for r in right], lag_ratio=0.5), run_time=4.0)
+            B.storyboard(self, vo, "ab", [
+                B.Panel(B.pair(B.pic("two_chairs"), B.pic("cloud_head")), r"what survived?"),
+                B.Panel(B.pair(B.pic("cloud_head"), B.pic("shield_check")), r"Westen: much of the mind is not conscious"),
+                B.Panel(B.crossed(B.pair(D.book(), B.pic("cloud_head"))), r"Kihlstrom: but that is not Freud's unconscious"),
+            ], tag=tag)
         self.clear_scene()
 
     def inkblots(self):

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.industry import draw as D
+
 import numpy as np
 
 from videos.stats.stats19.common import *  # noqa: F403
@@ -213,25 +216,6 @@ class Leakage(StatsScene):
         self.clear_scene()
 
     def catalogue(self):
-        items = [
-            (r"preprocessing", r"scaling, \ imputing, \ PCA fitted on all the data", OBS),
-            (r"selection", r"variables or features chosen with every outcome", RES),
-            (r"tuning on the test set", r"the dial turned until the test error looks good", CVC),
-            (r"duplicates and groups", r"related records crossing a split intended for new independent cases", BLUE),
-            (r"time", r"tomorrow's data used to predict today", TEST),
-            (r"target leakage", r"a feature recorded because of the outcome", RED),
-        ]
-        rows = VGroup(*[VGroup(label(a, font_size=24, color=c), label(b, font_size=22, color=GREY_A)) for a, b, c in items])
-        for r in rows:
-            r[1].next_to(r[0], RIGHT, buff=0.4)
-        lefts = VGroup(*[r[0] for r in rows])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.42)
-        w = max(r[0].width for r in rows)
-        for r in rows:
-            r[1].next_to(r[0], RIGHT, buff=0.4).align_to(lefts[0].get_left() + RIGHT * (w + 0.4), LEFT)
-        rows.move_to([0, -0.3, 0])
-        head = label(r"Six ways the answers leak", font_size=36).to_edge(UP, buff=0.6)
-        cite = note(r"Kaufman, \ Rosset, \ Perlich \& Stitelman (2012): \ leakage in data mining", color=GREY_B).to_edge(DOWN, buff=0.35)
         with self.voiceover(
             "Selection is one leak among many. <bookmark mark='a'/> Preprocessing: standardizing, filling in missing "
             "values or computing principal components on all the data, before splitting. The size of the effect "
@@ -245,10 +229,15 @@ class Leakage(StatsScene):
             "And target leakage: a feature recorded because of the outcome, like a treatment that's only given once "
             "the disease is diagnosed. A model that uses it predicts perfectly in the data and uselessly in practice."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(cite))
-            for k, m_ in enumerate("abcdef"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.pair(B.pic("key"), B.pic("clipboard")), r"selection is one leak among many"),
+                B.Panel(B.pair(D.gear(), B.pic("two_docs")), r"preparing before splitting"),
+                B.Panel(B.pic("lineup"), r"choosing features on all the data"),
+                B.Panel(B.pair(B.pic("target"), B.pic("repeat")), r"tuning on the test set"),
+                B.Panel(B.pic("two_docs"), r"the same patient on both sides"),
+                B.Panel(B.pair(B.pic("clock"), B.pic("repeat")), r"tomorrow's news, used today"),
+                B.Panel(B.pair(D.pill_bottle(), B.pic("bell_ring")), r"a clue that comes after the answer"),
+            ])
         self.wait(1.0)
         self.clear_scene()
 

@@ -49,13 +49,14 @@ class Hook(StatsScene):
         tag = simulated_tag(r"simulated: 40 of the World's families")
         intro = label('The matrix behind a fitted line', font_size=36)
         with self.voiceover(
-            "Here's a matrix you'll meet in almost every part of this series. <bookmark mark='a'/> Forty of the "
-            "World's families: the parents' average height across, the child's height up. <bookmark mark='b'/> "
-            "Fit a straight line by least squares, which Part 12 will derive; each child gets a fitted value on the "
-            "line. <bookmark mark='c'/> With two linearly independent design columns, stack the forty heights into a vector y. The fitted values are X times the "
-            "fitted coefficients, and the coefficients turn out to be X transpose X inverse, X transpose, y. "
-            "<bookmark mark='d'/> So the fitted values are one matrix times the data. Statisticians call it the hat "
-            "matrix, H, because it puts the hat on y."
+            "One matrix turns a cloud of data into a straight line, and you'll meet it in almost every part of "
+            "this series. <bookmark mark='a'/> Here are forty of the World's families: the parents' average "
+            "height across, the child's height up. <bookmark mark='b'/> Fit a straight line by least squares, "
+            "which Part 12 will derive; each child gets a fitted value on the line. <bookmark mark='c'/> With two "
+            "linearly independent design columns, stack the forty heights into a vector y. The fitted values are "
+            "X times the fitted coefficients, and the coefficients turn out to be X transpose X inverse, X "
+            "transpose, y. <bookmark mark='d'/> So the fitted values are one matrix times the data. Statisticians "
+            "call it the hat matrix, H, because it puts the hat on y."
         ) as vo:
             self.play(FadeIn(intro))
             self.play(FadeIn(tag))

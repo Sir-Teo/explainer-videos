@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.psychology.psych7.common import *  # noqa: F403
@@ -108,21 +110,6 @@ class Catalogue(VoiceoverScene):
         self.clear_scene()
 
     def reading(self):
-        head = heading(r"Reading the catalogue with chapter four's rules")
-        rows = VGroup(
-            VGroup(label(r"what each case offers", font_size=36, color=SPARED),
-                   wrapped_label(r"a candidate for a separate part: \ attending to a side, \ recognizing things, "
-                                 r"\ recognizing faces, \ knowing that you see", 12.4, 31, WHITE)).arrange(
-                DOWN, aligned_edge=LEFT, buff=0.08),
-            VGroup(label(r"what each one needs before you believe it", font_size=36, color=THRESH),
-                   wrapped_label(r"the reverse patient: \ objects lost and faces spared; \ and tests of equal "
-                                 r"difficulty on both sides", 12.4, 31, WHITE)).arrange(DOWN, aligned_edge=LEFT,
-                                                                                       buff=0.08),
-            VGroup(label(r"what the blind spot already taught", font_size=36, color=P.ACCENT),
-                   wrapped_label(r"a missing part of experience does not announce itself. \ Patients with neglect "
-                                 r"do not feel that half the world is gone.", 12.4, 31, WHITE)).arrange(
-                DOWN, aligned_edge=LEFT, buff=0.08),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.5).move_to([0, -0.3, 0])
         with self.voiceover(
             "Read that catalogue with the rules from chapter four. <bookmark mark='a'/> Each case offers a "
             "candidate for a separate part of the mind. Attending to one side of space. Recognizing what a "
@@ -135,8 +122,10 @@ class Catalogue(VoiceoverScene):
             "doesn't announce itself. The patient with neglect doesn't feel that half the world has gone "
             "dark. Nothing is where it was, and nothing marks the place."
         ) as vo:
-            self.play(FadeIn(head))
-            for k, mark_ in enumerate("abc"):
-                vo.wait_until(mark_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.pair(B.pic("clipboard"), B.pic("brain")), r"read the cases with the rules"),
+                B.Panel(B.pic("puzzle"), r"four parts of the mind, perhaps"),
+                B.Panel(B.pair(B.pic("hollow_mask"), B.pic("key")), r"needed: the reverse patient, and equal tasks"),
+                B.Panel(B.pic("eye_crossed"), r"a missing piece does not feel missing"),
+            ])
         self.clear_scene()

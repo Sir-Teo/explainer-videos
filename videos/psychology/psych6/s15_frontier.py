@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.industry import draw as D
+
 import numpy as np
 
 from videos.psychology.psych6.common import *  # noqa: F403
@@ -128,25 +131,6 @@ class Frontier(VoiceoverScene):
         self.clear_scene()
 
     def open_questions(self):
-        head = heading(r"What nobody knows yet")
-        qs = [
-            (r"Is the memory in the synapses, or in the cells?", r"Tagging finds the cells. \ Whether the strengthened "
-             r"synapses between them are the memory, or only the way in, is argued.", EXC),
-            (r"Is spike timing the rule in a living brain?", r"In a dish, yes. \ In an animal, firing rates, the "
-             r"position of a synapse on its dendrite and the modulators all change the answer.", RULE),
-            (r"How does a synapse deep in a network know it should change?", r"Hebb's rule sees only its two cells. "
-             r"\ Artificial networks solve this with a signal no synapse could have: \ Part 58.", MODEL),
-        ]
-        rows = VGroup()
-        for i, (q, a, col) in enumerate(qs, 1):
-            rows.add(VGroup(label(rf"{i}. \ {q}", font_size=34, color=col), wrapped_label(a, 12.6, 28, WHITE)).arrange(
-                DOWN, aligned_edge=LEFT, buff=0.12))
-        star = VGroup(label(r"$\star$ \ a problem to take away", font_size=30, color=P.ACCENT),
-                      wrapped_label(r"Design the experiment that would tell ``the memory is the pattern of "
-                                    r"strengthened synapses'' from ``the memory is which cells were chosen''. \ "
-                                    r"What must be blocked, what switched on, and what would each answer look "
-                                    r"like?", 12.6, 28, WHITE)).arrange(DOWN, aligned_edge=LEFT, buff=0.12)
-        col = VGroup(*rows, star).arrange(DOWN, aligned_edge=LEFT, buff=0.36).move_to([0, -0.3, 0])
         with self.voiceover(
             "That experiment answers one question and opens three. <bookmark mark='a'/> First. Is the memory "
             "in the synapses, or in the cells? The method finds the cells. Whether the strengthened synapses "
@@ -162,10 +146,11 @@ class Frontier(VoiceoverScene):
             "would tell those first two possibilities apart. What would you block, what would you switch "
             "on, and what would each answer look like?"
         ) as vo:
-            self.play(FadeIn(head))
-            for k, mark_ in enumerate("abc"):
-                vo.wait_until(mark_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.15))
-            vo.wait_until("d")
-            self.play(FadeIn(star, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("synapse"), D.magnifier()), r"one answer, three questions"),
+                B.Panel(B.pair(B.pic("synapse"), B.pic("neuron")), r"is the memory in the synapse, or the cell?"),
+                B.Panel(B.pair(B.pic("clock"), B.pic("spike")), r"is timing the rule in a living brain?"),
+                B.Panel(B.pair(B.pic("links"), B.pic("bell_ring")), r"how does a far synapse learn of a mistake?"),
+                B.Panel(B.pair(D.flask(), B.pic("two_paths")), r"design the test that tells them apart"),
+            ])
         self.clear_scene()

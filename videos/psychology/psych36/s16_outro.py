@@ -38,18 +38,6 @@ class Outro(VoiceoverScene):
         end_screen(self)
 
     def your_numbers(self):
-        head = heading(r"Your four numbers, \ checked")
-        rows = VGroup()
-        for n, q, ans, c in (
-                (r"1", r"extra callbacks for white-sounding names", r"50\%", CROWD),
-                (r"2", r"correlation between two IAT sessions", r"about .5", MODEL),
-                (r"3", r"fall in hiring discrimination against Black applicants, \ 1989 to 2015", r"none", AUTH),
-                (r"4", r"effect of the stereotype on the Dutch girls' maths scores", r"none found", PERSON)):
-            rows.add(VGroup(label(n, font_size=30, color=c), wrapped_label(q, 6.8, 23, WHITE),
-                            label(ans, font_size=28, color=c)).arrange(RIGHT, buff=0.4))
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([0, 0.4, 0])
-        foot = wrapped_label(r"the reaction-time measure is noisy and the famous threat effect shrank; \ the "
-                             r"behaviour, \ measured directly, \ has not moved", 12.0, 22, YOU).to_edge(DOWN, buff=0.8)
         with self.voiceover(
             "First, your four numbers. <bookmark mark='a'/> Extra callbacks for white-sounding names: fifty "
             "percent. The correlation between two IAT sessions: about point five. The fall in hiring "
@@ -57,24 +45,26 @@ class Outro(VoiceoverScene):
             "the Dutch girls' maths scores: none found. <bookmark mark='b'/> The reaction-time measure is noisy, "
             "and the famous threat effect shrank. The behaviour, measured directly, hasn't moved."
         ) as vo:
-            self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in rows], lag_ratio=0.8), run_time=8.0)
-            vo.wait_until("b")
-            self.play(FadeIn(foot))
+            B.numbers(self, vo, [
+                (B.pic("envelope"), r"50\%", r"more callbacks for white-sounding names"),
+                (B.pair(B.pic("clock"), B.pic("hand")), r".5", r"between two IAT sessions"),
+                (D.briefcase(), r"none", r"the fall in hiring bias, 1989 to 2015"),
+                (B.pic("exam"), r"none", r"found on the Dutch girls' maths"),
+            ], ["Extra callbacks", "The correlation between", "The fall in", "And the effect"],
+                      r"a noisy measure, a shrunken effect, an unmoved behaviour", "b")
         self.clear_scene()
 
     def recap(self):
         items = [
             (D.price_tag(), r"a label is enough", IN),
-            (B.pair(B.pic("heart"), D.crowd()), r"warmth for us", CROWD),
+            (B.pair(B.pic("heart"), B.people(8, h=1.0, cols=4)), r"warmth for us", CROWD),
             (B.pic("hockey"), r"Robbers Cave, second try", P.ACCENT),
             (B.pic("two_crowds"), r"a bad name from memory", PERSON),
             (B.pair(B.pic("clipboard"), B.pic("lock")), r"privacy, at a cost", MODEL),
             (B.pair(B.pic("clock"), D.scales()), r"clear for a crowd, not a person", MODEL),
             (B.pic("two_docs"), r"50\% more callbacks", AUTH),
-            (B.pic("seal"), r"a null, registered test", AUTH),
-            (D.crowd(), r"contact helps, on average", GOOD),
+            (B.pic("reject"), r"a null, registered test", AUTH),
+            (B.people(8, h=1.0, cols=4), r"contact helps, on average", GOOD),
             (B.pair(B.pic("speech"), D.house()), r"a conversation that lasted", GOOD),
             (B.pic("steps"), r"small biases compound", YOU),
         ]

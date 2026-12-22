@@ -43,7 +43,7 @@ class Outro(VoiceoverScene):
             (B.pic("towers"), r"size times seen distance", WORLD),
             (label(r"$\tfrac{1}{\sigma_1^2}+\tfrac{1}{\sigma_2^2}$", font_size=60), r"precisions add", POST),
             (B.pic("bell_shift"), r"cues count by reliability", POST),
-            (D.sun_height(), r"light comes from above", PRIOR),
+            (B.pair(D.sun(1.0), Circle(0.8, stroke_width=0, fill_opacity=1).set_color([WHITE, PRIOR, BLACK]).set_sheen_direction(DOWN)), r"light comes from above", PRIOR),
             (B.pair(D.person(), B.pic("eye")), r"faces are seen as wholes", WHITE),
             (D.neural_net(), r"deep networks see by texture", MODEL),
         ]

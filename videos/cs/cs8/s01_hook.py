@@ -25,15 +25,14 @@ class Hook(WatchScene):
         miss = label(r"a cache miss: \ 60 cycles", font_size=22, color=INF).next_to(ch.bars[4], UP, buff=0.04)
         total = label(rf"{d['cycles']} cycles", font_size=26, color=NO).next_to(ch, RIGHT, buff=0.2).shift(DOWN * 1.8)
         with self.voiceover(
-            "Start with a short program on this part's functional core, constrained to a one-entry issue queue. "
-            "That forces instructions to start in program order. Rows are instructions; time runs to the right. "
-            "<bookmark mark='a'/> The fifth instruction loads from a cold cache line. We assign a sixty-cycle miss "
-            "latency. <bookmark mark='b'/> The next add needs that value and must wait. <bookmark "
-            "mark='c'/> Several later instructions do not depend on the missing value. They still have their own "
-            "dependencies and resource requirements, but this in-order configuration cannot pass the waiting add. "
-            "Their useful work is delayed behind it. <bookmark mark='d'/> This recorded run takes eighty-one cycles "
-            "for sixteen instructions, including setup and halt. It illustrates head-of-line blocking under the "
-            "model's chosen resources and timing."
+            "One slow instruction can hold up a queue of others that don't need it. Here is a short program on a "
+            "processor that must start its instructions in order. Each row is an instruction; time runs to the "
+            "right. <bookmark mark='a'/> The fifth one loads a value that isn't in the cache, and in this model "
+            "that takes sixty cycles. <bookmark mark='b'/> The next add needs that value, so it waits. <bookmark "
+            "mark='c'/> Several of the instructions behind it don't need the value at all. They have inputs of "
+            "their own to wait for, but nothing here may pass the waiting add, so their useful work waits too. "
+            "<bookmark mark='d'/> Eighty-one cycles, for sixteen instructions, setup and halt included. Could the "
+            "ready ones have gone round?"
         ) as vo:
             self.play(FadeIn(head), FadeIn(ch.heads), LaggedStart(*[FadeIn(r) for r in ch.rows], lag_ratio=0.05))
             self.play(FadeIn(leg), LaggedStart(*[FadeIn(VGroup(ch.bars[i], ch.commits[i])) for i in range(4)],

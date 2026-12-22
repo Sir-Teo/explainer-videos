@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats5.common import *  # noqa: F403
@@ -33,16 +35,7 @@ class RegressionToMean(StatsScene):
 
     def world(self):
         d = load("regression")
-        rows = VGroup(
-            label(r"the World's tallest tenth of mid-parents:", font_size=28),
-            MathTex(rf"\text{{mid-parent: }} +{d['mid_dev']:.1f}\ \text{{cm above average}}", font_size=32, color=MARG),
-            MathTex(rf"\text{{their sons: }} +{d['ch_dev']:.1f}\ \text{{cm}}", font_size=32, color=COND),
-            MathTex(rf"\text{{ratio}}\ {d['ratio']:.2f} \ \approx\ \text{{the slope}}\ {d['slope']:.2f}", font_size=30, color=GREY_A),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).move_to([0, 0.6, 0])
-        q = label(r"is the population becoming more average? \ no: \ its spread does not shrink", font_size=26, color=S.ACCENT)
-        q.to_edge(DOWN, buff=0.7)
         tag = simulated_tag()
-        intro = label("The World's tallest mid-parents", font_size=36)
         with self.voiceover(
             "Regression to the mean appears in the World too. <bookmark mark='a'/> Take the tallest tenth of "
             f"mid-parents: on average {d['mid_dev']:.1f} centimetres above the mean. <bookmark mark='b'/> Their sons are "
@@ -52,15 +45,13 @@ class RegressionToMean(StatsScene):
             "puzzled by exactly this. The resolution is that regression is not a force; it's a property of a "
             "conditional mean when the correlation is imperfect."
         ) as vo:
-            self.play(FadeIn(intro))
-            self.play(FadeIn(tag))
-            for k, m in enumerate("abc"):
-                vo.wait_until(m)
-                if k == 0:
-                    self.play(FadeOut(intro), run_time=0.25)
-                self.play(FadeIn((VGroup(rows[0], rows[1]), rows[2], rows[3])[k], shift=RIGHT * 0.2))
-            vo.wait_until("d")
-            self.play(FadeIn(q))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("heights"), B.pic("world")), r"in the World too"),
+                B.Panel(B.pic("heights"), r"the tallest tenth of parents"),
+                B.Panel(B.pair(B.pic("heights"), B.pic("shrink")), r"their sons: tall, but less so"),
+                B.Panel(B.pic("straight"), r"the ratio is the slope"),
+                B.Panel(B.pair(B.pic("bell"), B.pic("bell")), r"yet each generation is as spread as the last"),
+            ], tag=tag)
         self.clear_scene()
 
     def both_ways(self):

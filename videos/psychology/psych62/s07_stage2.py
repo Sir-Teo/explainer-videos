@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.industry import draw as D
+
 from videos.psychology.psych62.common import *  # noqa: F403
 
 
@@ -71,18 +74,6 @@ class StageTwo(VoiceoverScene):
         self.clear_scene()
 
     def verdict(self):
-        d = load("stage2")
-        head = heading(r"The verdict, \ by the rule fixed in advance")
-        rows = VGroup(
-            VGroup(label(r"H1", font_size=40, color=AUTH),
-                   wrapped_label(r"the slope's reliability is below 0.70", 6.0, 24, WHITE),
-                   label(d["H1"], font_size=34, color=GREY_B)).arrange(RIGHT, buff=0.5),
-            VGroup(label(r"H2", font_size=40, color=MODEL),
-                   wrapped_label(r"the mean time is more reliable than the slope", 6.0, 24, WHITE),
-                   label(d["H2"], font_size=34, color=GOOD)).arrange(RIGHT, buff=0.5),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.6).move_to([0, 0.6, 0])
-        foot = wrapped_label(r"the paradox's strong prediction was not supported, \ and not refuted; \ the estimate "
-                             r"leans against it; \ the corollary held", 12.0, 23, YOU).to_edge(DOWN, buff=0.9)
         with self.voiceover(
             "So here's the verdict, by the rule fixed in advance. <bookmark mark='a'/> H1, that the slope's "
             "reliability is below zero point seven: inconclusive. <bookmark mark='b'/> H2, that the mean time is "
@@ -90,13 +81,12 @@ class StageTwo(VoiceoverScene):
             "supported, and not refuted, and the estimate leans against it. The corollary held. That's the result, "
             "and the narration follows it."
         ) as vo:
-            self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(FadeIn(rows[0], shift=RIGHT * 0.15))
-            vo.wait_until("b")
-            self.play(FadeIn(rows[1], shift=RIGHT * 0.15))
-            vo.wait_until("c")
-            self.play(FadeIn(foot))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.pair(D.gavel(), B.pic("clipboard")), r"by the rule fixed in advance"),
+                B.Panel(B.say_(r"?", size=320), r"below 0.7? inconclusive"),
+                B.Panel(B.pair(B.pic("shield_check"), B.pic("clock")), r"the mean beats the slope: supported"),
+                B.Panel(B.pair(D.scales(), h=3.4, w=7), r"not supported, and not refuted"),
+            ])
         self.wait(1.5)
         self.clear_scene()
 

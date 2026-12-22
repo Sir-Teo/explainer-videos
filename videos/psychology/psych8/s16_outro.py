@@ -49,7 +49,7 @@ class Outro(VoiceoverScene):
             (B.pair(D.sparks(), B.pic("fish")), r"uncorrected, empty brains light up", THRESH),
             (B.pair(D.magnifier(), B.pic("scatter")), r"chosen by the answer", BAD),
             (label(r"$P(A \mid B)$", font_size=60), r"reading a map backwards", THRESH),
-            (D.crowd(), r"it takes thousands of people", GREY_A),
+            (B.people(8, h=1.0, cols=4), r"it takes thousands of people", GREY_A),
         ]
         CUES = ["The salmon showed", "One neuron has", "The scalp hears", "Averaging pulls a",
                 "Functional MRI measures", "A map is", "Without correction, most", "Choose voxels by",

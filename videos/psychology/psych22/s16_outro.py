@@ -37,10 +37,10 @@ class Outro(VoiceoverScene):
         items = [
             (B.pic("penguin"), r"membership is graded", CAT_A),
             (B.pic("ellipse_cloud"), r"the average member", PROTO),
-            (D.crowd(), r"or remember every member", EXEMPLAR),
+            (B.people(8, h=1.0, cols=4), r"or remember every member", EXEMPLAR),
             (B.pair(B.pic("eye"), B.pic("growth_line")), r"attention that learns", MODEL),
             (B.pic("hues"), r"a map of colours", SPACE),
-            (B.pic("growth_line"), r"closeness fades fast with distance", MODEL),
+            (B.pic("decay"), r"closeness fades fast with distance", MODEL),
             (D.scales(), r"similarity is not distance", PROTO),
             (B.pic("graph"), r"a network, not a tree", CAT_B),
             (B.pic("bulb"), r"concepts are theories", CAT_A),

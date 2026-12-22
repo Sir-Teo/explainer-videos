@@ -27,26 +27,12 @@ class Outro(VoiceoverScene):
         end_screen(self)
 
     def your_numbers(self):
-        s = load("stage2")
         b = load("board")
         sc = load("scorecard")
         c = b["counts"]
         held = c["replicated"] + c["replicated, smaller"] + c["story and record"]
         npass = sum(1 for ok in sc["pass"] if ok == "yes")
         nrun = sum(1 for ok in sc["pass"] if ok != "n/a")
-        head = heading(r"Your last four numbers, \ checked")
-        rows = VGroup()
-        for n_, q, ans, col in (
-                (r"1", r"a person's rotation slope: \ reliable?", rf"{s['slope_rel']:.2f} ({s['slope_ci'][0]:.2f} "
-                                                                rf"to {s['slope_ci'][1]:.2f}): \ inconclusive", PERSON),
-                (r"2", r"the share of Ledger rows that held", rf"{held} of {b['total']}, \ "
-                                                              rf"{100 * held / b['total']:.0f}\%", MODEL),
-                (r"3", r"Battery tasks matched by one Psyche", rf"{npass} of {nrun}", AUTH),
-                (r"4", r"Kant's objections that survive", r"none as stated; \ the third was right, \ and answered",
-                 KANT)):
-            rows.add(VGroup(label(n_, font_size=30, color=col), wrapped_label(q, 5.6, 22, WHITE),
-                            wrapped_label(ans, 5.4, 22, col)).arrange(RIGHT, buff=0.4))
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([0, 0.4, 0])
         with self.voiceover(
             f"First, your last four numbers. <bookmark mark='a'/> A person's rotation slope had a reliability of "
             f"zero point seven four, with an interval from zero point five one to zero point eight seven: "
@@ -54,9 +40,12 @@ class Outro(VoiceoverScene):
             f"{round(100 * held / b['total'])} percent. One Psyche matched {npass} of the {nrun} Battery tasks it can "
             f"sit. And none of Kant's objections survives as he stated it. The third was right, and answered."
         ) as vo:
-            self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r_, shift=RIGHT * 0.15) for r_ in rows], lag_ratio=0.8), run_time=12.0)
+            B.numbers(self, vo, [
+                (B.pic("orient"), r"0.74", r"the rotation slope: inconclusive"),
+                (B.pic("clipboard"), rf"{held} of {b['total']}", r"findings on the Ledger held"),
+                (B.pic("puzzle"), rf"{npass} of {nrun}", r"tasks matched by one Psyche"),
+                (B.pic("quill"), r"none", r"of Kant's objections, as he put them"),
+            ], ["A person's rotation", "of the Ledger's", "One Psyche matched", "And none of"])
         self.clear_scene()
 
     def recap(self):

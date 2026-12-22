@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.industry import draw as D
+
 from videos.psychology.psych1.common import *  # noqa: F403
 
 ROAD, SCREEN, CLINIC, TRACK = "#F2C14E", "#7EC8F5", "#7BD88F", "#FF7F6E"
@@ -109,20 +112,6 @@ class Practice(VoiceoverScene):
         self.clear_scene()
 
     def in_practice(self):
-        head = label(r"In practice", font_size=52, color=P.ACCENT)
-        rows = VGroup()
-        for a, b in (
-            (r"Who uses it", r"UX and human-factors engineers, road and vehicle designers, clinical "
-                             r"neuropsychologists, sports officials"),
-            (r"What to ask of any timing claim", r"What does the number include? \ Which device measured it? \ "
-                                                 r"Is it one person's average, or a group's?"),
-            (r"What carries over", r"a difference between two conditions is safer than an absolute time; \ a "
-                                   r"distribution says more than a mean"),
-        ):
-            rows.add(VGroup(label(a, font_size=32, color=P.ACCENT), wrapped_label(b, 12.4, 34, WHITE))
-                     .arrange(DOWN, aligned_edge=LEFT, buff=0.14))
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.55)
-        g = VGroup(head, rows).arrange(DOWN, buff=0.6, aligned_edge=LEFT).move_to(ORIGIN)
         with self.voiceover(
             "So here is this part's practice card. <bookmark mark='a'/> Who uses this: interface and "
             "human-factors engineers, road and vehicle designers, clinical neuropsychologists. "
@@ -131,8 +120,10 @@ class Practice(VoiceoverScene):
             "over from today: a difference between two conditions is safer than an absolute time, and a "
             "distribution tells you more than a mean."
         ) as vo:
-            self.play(FadeIn(head))
-            for mark, r in zip("abc", rows):
-                vo.wait_until(mark)
-                self.play(FadeIn(r, shift=LEFT * 0.2))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.pic("clipboard"), r"using this part"),
+                B.Panel(B.pair(D.race_car(), D.hospital()), r"interfaces, roads, clinics"),
+                B.Panel(B.pair(B.pic("clock"), D.magnifier()), r"a timing claim: what does it include, and whose is it?"),
+                B.Panel(B.pair(B.pic("bars_two"), B.pic("bell")), r"compare two conditions; look past the mean"),
+            ])
         self.clear_scene()

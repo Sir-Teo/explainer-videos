@@ -32,21 +32,6 @@ class Outro(VoiceoverScene):
         end_screen(self)
 
     def your_numbers(self):
-        h, a, m = load("hs"), load("attenuation"), load("mediation")
-        head = heading(r"Your four numbers, \ checked")
-        rows = VGroup()
-        for n, q, ans, col in (
-                (r"1", r"does the three-factor model pass the exact-fit test?",
-                 rf"no: \ $\chi^2 = {h['t3_T']:.1f}$ on {h['t3_df']:.0f} df", PERSON),
-                (r"2", r"the sum scores' correlation, \ when the traits correlate 0.5", rf"{a['sum_r']:.2f}", MODEL),
-                (r"3", r"can mediation be found when there is none?",
-                 rf"yes: \ {m['indirect']:.2f}, \ [{m['lo']:.2f}, {m['hi']:.2f}]", SYMP),
-                (r"4", r"diagrams that fit exactly as well as the true one", r"here two; \ often many", GOOD)):
-            rows.add(VGroup(label(n, font_size=30, color=col), wrapped_label(q, 6.4, 22, WHITE),
-                            label(ans, font_size=24, color=col)).arrange(RIGHT, buff=0.4))
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([0, 0.4, 0])
-        foot = wrapped_label(r"a model can be rejected and useful, \ corrected and still wrong, \ significant and false, "
-                             r"\ and never the only one", 12.0, 22, YOU).to_edge(DOWN, buff=0.8)
         with self.voiceover(
             "First, your four numbers. <bookmark mark='a'/> The three-factor model fails the exact-fit test, with a "
             "chi-square of eighty-five on twenty-four degrees of freedom. The sum scores correlate about zero point "
@@ -55,11 +40,13 @@ class Outro(VoiceoverScene):
             "here; in published models, often many more. <bookmark mark='b'/> A model can be rejected and useful, "
             "corrected and still wrong, significant and false, and never the only one."
         ) as vo:
-            self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in rows], lag_ratio=0.8), run_time=9.0)
-            vo.wait_until("b")
-            self.play(FadeIn(foot))
+            B.numbers(self, vo, [
+                (B.pic("latent"), r"85", r"on 24 degrees: the exact fit fails"),
+                (B.pic("scatter"), r".3", r"for sums, when traits share .5"),
+                (B.pic("links"), r"0.17", r"mediation, where there is none"),
+                (B.pic("two_paths"), r"2", r"other diagrams fit just as well"),
+            ], ["The three-factor model", "The sum scores", "Mediation can be", "And two other"],
+                      r"rejected yet useful, corrected yet wrong, never the only one", "b")
         self.clear_scene()
 
     def recap(self):

@@ -38,7 +38,7 @@ class Outro(StatsScene):
             (B.pair(D.house(), D.house()), r"towns, not people", MISSC),
             (B.pair(D.pill_bottle(), B.pic("eye_crossed")), r"not all took it", TAUC),
             (B.pic("dominoes"), r"one changes another", SEQC),
-            (B.pair(B.pic("heart"), B.pic("seal")), r"the wrong measure", MISSC),
+            (B.pair(B.pic("heart"), B.pic("reject")), r"the wrong measure", MISSC),
         ]
         CUES = ["The Salk trial", "A causal effect", "Estimands must be", "When a doctor", "Fisher's sharp null",
                 "Neyman's conservative variance", "Blocking and pairing", "Regression adjustment helps",

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.industry import draw as D
+
 from videos.psychology.psych30.common import *  # noqa: F403
 
 QUIZ = [
@@ -57,15 +60,6 @@ class Predict(VoiceoverScene):
         self.clear_scene()
 
     def answers(self):
-        head = heading(r"What the studies reported")
-        rows = VGroup()
-        for i, (_, ans, who, col) in enumerate(QUIZ):
-            rows.add(VGroup(label(rf"{i + 1}.", font_size=24, color=col),
-                            label(rf"longer at: \ {ans}", font_size=23, color=col),
-                            label(who, font_size=19, color=GREY_B)).arrange(RIGHT, buff=0.35))
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.32).move_to([0, 0.3, 0])
-        foot = wrapped_label(r"each is a published result; \ the rest of this part asks which replicated, \ and "
-                             r"what a longer look shows", 12.0, 22, LOST).to_edge(DOWN, buff=0.7)
         with self.voiceover(
             "Here's what the studies reported. <bookmark mark='a'/> Five-month-olds looked longer when the screen "
             "seemed to pass through the box. Five-month-olds looked longer at one doll after one plus one. "
@@ -75,9 +69,9 @@ class Predict(VoiceoverScene):
             "noticed eight changing to sixteen, but not to twelve. <bookmark mark='b'/> Each is a published result. "
             "The rest of this part asks which of them replicated, and what a longer look actually shows."
         ) as vo:
-            self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in rows], lag_ratio=0.8), run_time=18.0)
-            vo.wait_until("b")
-            self.play(FadeIn(foot))
+            B.storyboard(self, vo, "ab", [
+                B.Panel(B.pair(B.pic("cradle"), B.pic("eye")), r"what the studies reported"),
+                B.Panel(B.pair(B.pic("cradle"), B.pic("blocks_tower")), r"babies look longer at the impossible"),
+                B.Panel(B.pair(B.pic("repeat"), D.magnifier()), r"which held, and what does a long look show?"),
+            ])
         self.clear_scene()

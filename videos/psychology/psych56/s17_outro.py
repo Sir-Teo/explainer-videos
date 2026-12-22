@@ -29,19 +29,6 @@ class Outro(VoiceoverScene):
         end_screen(self)
 
     def your_numbers(self):
-        d, iq = load("onyou"), load("iq")
-        head = heading(r"Your four numbers, \ checked")
-        rows = VGroup()
-        for n_, q, ans, col in (
-                (r"1", r"culprit absent: \ someone picked", rf"{100 * d['absent_any']:.0f}\% in Psyche", PERSON),
-                (r"2", r"lie judgements correct", r"54\%", MODEL),
-                (r"3", r"students who signed a false confession", r"about two thirds", AUTH),
-                (r"4", r"IQ 71, \ reliability 0.97", rf"{iq['lo']:.0f} to {iq['hi']:.0f}", GOOD)):
-            rows.add(VGroup(label(n_, font_size=30, color=col), wrapped_label(q, 5.6, 22, WHITE),
-                            label(ans, font_size=24, color=col)).arrange(RIGHT, buff=0.4))
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([0, 0.4, 0])
-        foot = wrapped_label(r"evidence is as good as the procedure that produced it", 12.0, 22,
-                             YOU).to_edge(DOWN, buff=0.8)
         with self.voiceover(
             "First, your four numbers. <bookmark mark='a'/> When the culprit was absent, sixty-four percent of "
             "Psyche's witnesses still picked someone. Lie judgements are right fifty-four percent of the time. About "
@@ -49,11 +36,13 @@ class Outro(VoiceoverScene):
             "reliability zero point nine seven, has an interval from sixty-six to seventy-six. <bookmark mark='b'/> "
             "Evidence is as good as the procedure that produced it."
         ) as vo:
-            self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r_, shift=RIGHT * 0.15) for r_ in rows], lag_ratio=0.8), run_time=9.0)
-            vo.wait_until("b")
-            self.play(FadeIn(foot))
+            B.numbers(self, vo, [
+                (B.pic("lineup"), r"64\%", r"picked someone; the culprit was absent"),
+                (B.pair(B.pic("speech"), B.pic("eye")), r"54\%", r"of lie judgements are right"),
+                (B.pic("quill"), r"2 in 3", r"falsely accused students confessed"),
+                (B.pic("exam"), r"66--76", r"the interval around an IQ of 71"),
+            ], ["When the culprit", "Lie judgements are", "About two thirds", "And an IQ"],
+                      r"evidence is as good as the procedure behind it", "b")
         self.clear_scene()
 
     def recap(self):
@@ -64,7 +53,7 @@ class Outro(VoiceoverScene):
             (B.pair(B.pic("clock"), B.pic("speech")), r"the first confidence counts", MODEL),
             (B.pair(B.pic("eye_crossed"), B.pic("clipboard")), r"run it blind", MODEL),
             (B.pic("two_chairs"), r"false evidence, false confession", AUTH),
-            (D.coin(), r"54\%: nearly a coin toss", AUTH),
+            (D.coin(0.9), r"54\%: nearly a coin toss", AUTH),
             (B.pair(D.magnifier(), B.pic("two_docs")), r"context bends experts", PERSON),
             (B.pic("cloud_head"), r"a memory suggested", PERSON),
             (B.pair(D.gavel(), D.burger()), r"hungry, or just the order?", PERSON),

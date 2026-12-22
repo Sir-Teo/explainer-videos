@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.industry import draw as D
+
 from videos.stats.stats36.common import *  # noqa: F403
 
 
@@ -123,17 +126,6 @@ class Smoking(StatsScene):
         self.clear_scene()
 
     def hill(self):
-        items = [r"strength", r"consistency", r"specificity", r"temporality", r"biological gradient", r"plausibility",
-                 r"coherence", r"experiment", r"analogy"]
-        cells = VGroup(*[label(rf"{i + 1}. \ {t}", font_size=26, color=TAUC if t in ("strength", "temporality", "biological gradient", "experiment") else GREY_A)
-                         for i, t in enumerate(items)])
-        grid = VGroup(VGroup(*cells[:5]).arrange(DOWN, aligned_edge=LEFT, buff=0.35),
-                      VGroup(*cells[5:]).arrange(DOWN, aligned_edge=LEFT, buff=0.35)).arrange(RIGHT, buff=1.6, aligned_edge=UP).move_to([0, 0.5, 0])
-        head = label(r"Austin Bradford Hill (1965): \ nine viewpoints, \ not criteria", font_size=28).to_edge(UP, buff=0.8)
-        foot = label(r"`none of my nine viewpoints can bring indisputable evidence for or against the cause-and-effect hypothesis'",
-                     font_size=20, color=GREY_B).to_edge(DOWN, buff=0.9)
-        if foot.width > 12.6:
-            foot.width = 12.6
         with self.voiceover(
             "<bookmark mark='a'/> In 1965 Bradford Hill listed the considerations that had persuaded him. <bookmark "
             "mark='b'/> Strength of association; consistency across studies; specificity; temporality, the cause preceding "
@@ -143,12 +135,11 @@ class Smoking(StatsScene):
             "Cornfield's argument; the gradient and the effect of stopping are the closest an observational study comes to "
             "an experiment."
         ) as vo:
-            vo.wait_until("a")
-            self.play(FadeIn(head))
-            vo.wait_until("b")
-            self.play(LaggedStart(*[FadeIn(c) for c in cells], lag_ratio=0.4), run_time=6.0)
-            vo.wait_until("c")
-            self.play(FadeIn(foot))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.pair(B.pic("clipboard"), B.pic("quill")), r"1965: Hill's list"),
+                B.Panel(B.pair(B.pic("clipboard"), B.pic("growth_line"), B.pic("clock")), r"strength, timing, dose, and more"),
+                B.Panel(B.pair(D.scales(), D.gavel()), r"viewpoints, not proof"),
+            ])
         self.clear_scene()
 
     def lesson(self):

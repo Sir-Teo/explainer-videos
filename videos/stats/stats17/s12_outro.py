@@ -29,7 +29,7 @@ class Outro(StatsScene):
             (B.pic("two_trends"), r"nonsense correlations", RES),
             (B.pic("wave"), r"a steady law", SERIES),
             (B.pic("hourglass"), r"fewer than they look", OBS),
-            (D.chain(), r"today from yesterday", MODEL),
+            (B.pic("links"), r"today from yesterday", MODEL),
             (B.pic("ring"), r"inside, or outside?", MODEL),
             (B.pic("cycle_wave"), r"cycles from noise", OBS),
             (B.pic("hist"), r"a series' fingerprint", SERIES),
@@ -39,7 +39,7 @@ class Outro(StatsScene):
             (B.pic("puzzle"), r"trend plus season", S.ALT),
             (B.pic("growth_line"), r"smooth, and roll on", FC),
             (B.pic("random_walk"), r"difference first", RES),
-            (D.crowd(), r"average the forecasts", HIT),
+            (B.people(8, h=1.0, cols=4), r"average the forecasts", HIT),
         ]
         CUES = ["Yule showed that", "Stationarity makes a", "Positive autocorrelation usually",
                 "Autoregressions and moving", "and the roots", "Complex roots make", "The ACF and",

@@ -18,7 +18,7 @@ class Outro(StatsScene):
     def recap(self):
         items = [
             (D.magnifier(), r"ask one thing", SALT),
-            (B.pair(B.pic("clipboard"), D.crowd()), r"who was sampled", DES),
+            (B.pair(B.pic("clipboard"), B.people(8, h=1.0, cols=4)), r"who was sampled", DES),
             (B.pic("two_docs"), r"weighted, or raw", DES),
             (B.pic("shrink"), r"worth fewer people", DES),
             (D.bin_lorry(), r"every cut, logged", OBS),

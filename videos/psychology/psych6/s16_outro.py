@@ -46,7 +46,7 @@ class Outro(VoiceoverScene):
             (B.pic("synapse"), r"inputs add within milliseconds", VOLT),
             (label(r"$\Delta w = \eta x y$", font_size=60), r"Hebb's rule runs away", BAD),
             (B.pic("ellipse_cloud"), r"Oja finds the longest direction", MODEL),
-            (D.molecule(), r"Hebb's rule in a molecule", EXC),
+            (D.molecule("C2H6", bond=0.9), r"Hebb's rule in a molecule", EXC),
             (B.pic("two_squares"), r"edges are exaggerated", INH),
             (B.pic("brain_grid"), r"hold a choice, or keep time", THRESH),
             (B.pic("wave"), r"excitation and inhibition swing", GREY_A),

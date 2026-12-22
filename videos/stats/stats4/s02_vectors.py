@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.industry import draw as D
+
 import numpy as np
 
 from videos.stats.stats4.common import *  # noqa: F403
@@ -156,29 +159,6 @@ class Vectors(StatsScene):
         self.clear_scene()
 
     def data_matrix(self):
-        rows_v = VGroup(
-            MathTex(r"X", r"=", r"\begin{pmatrix} 171 & 68 & 41.2 \\ 164 & 55 & 29.8 \\ \vdots & \vdots & \vdots \\ 181 & 80 & 55.1 "
-                    r"\end{pmatrix}", font_size=34),
-            label(r"$n$ rows (people) \ $\times$ \ $p$ columns (variables)", font_size=24, color=GREY_A),
-        ).arrange(DOWN, buff=0.25).move_to([-3.6, 0.6, 0])
-        heads = VGroup(*[label(t, font_size=20, color=GREY_B) for t in (r"height", r"weight", r"income (k)")])
-        for h_, xx in zip(heads, (-3.9, -3.0, -1.9)):
-            h_.move_to([xx, 2.25, 0])
-        views = VGroup(
-            VGroup(label(r"rows: \ $n$ points in $\mathbb R^p$", font_size=28, color=DATA),
-                   label(r"a cloud of people: \ scatter plots, ellipses, \ Part 5", font_size=22, color=GREY_B)),
-            VGroup(label(r"columns: \ $p$ vectors in $\mathbb R^n$", font_size=28, color=FIT),
-                   label(r"variables as arrows: \ angles are correlations, \ projections are regressions", font_size=22,
-                         color=GREY_B)),
-        )
-        for v in views:
-            v.arrange(DOWN, aligned_edge=LEFT, buff=0.12)
-        views.arrange(DOWN, aligned_edge=LEFT, buff=0.5).move_to([3.4, 0.9, 0])
-        cov = MathTex(r"S", r"=", r"\frac{1}{n-1}\, X_c^\top X_c", font_size=40).move_to([3.0, -1.8, 0])
-        cov[0].set_color(EIG)
-        cw = label(r"$X_c$: \ each column centred \ ($I - \tfrac1n J$)", font_size=22, color=GREY_B).next_to(cov, DOWN, buff=0.2)
-        tag = note(r"illustrative").to_corner(DL, buff=0.3)
-        intro = label('Two views of a data matrix', font_size=36)
         with self.voiceover(
             "With several variables, the data become a matrix. <bookmark mark='a'/> One row per person, one column "
             "per variable: height, weight, income. <bookmark mark='b'/> There are two ways to look at it, and "
@@ -190,17 +170,13 @@ class Vectors(StatsScene):
             "covariance matrix is X c transpose X c over n minus one. Every entry is an inner product of two "
             "columns."
         ) as vo:
-            self.play(FadeIn(intro))
-            self.play(FadeIn(tag))
-            vo.wait_until("a")
-            self.play(FadeOut(intro), run_time=0.25)
-            self.play(FadeIn(rows_v), FadeIn(heads))
-            vo.wait_until("b")
-            self.play(FadeIn(views[0], shift=LEFT * 0.2))
-            vo.wait_until("c")
-            self.play(FadeIn(views[1], shift=LEFT * 0.2))
-            vo.wait_until("d")
-            self.play(Write(cov), FadeIn(cw))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.people(8, h=1.0, cols=4), B.pic("matrix")), r"several variables make a matrix"),
+                B.Panel(B.pair(D.person(), B.pic("matrix")), r"a row for each person, a column for each fact"),
+                B.Panel(B.pic("map_dots"), r"by rows: a cloud of people"),
+                B.Panel(B.pic("orient"), r"by columns: arrows, and the angles between them"),
+                B.Panel(B.say_(r"$S = \dfrac{X_c^\top X_c}{n - 1}$", size=110), r"both views in one formula"),
+            ])
         self.clear_scene()
 
     def upgrade(self):

@@ -38,7 +38,7 @@ class Outro(StatsScene):
             (B.pic("bell"), r"Student's $t$ again", FIT),
             (B.pic("contour"), r"grids and walks", POST),
             (B.pic("exam"), r"right, on average", HIT),
-            (B.pic("seal"), r"Lindley's warning", RES),
+            (B.pic("reject"), r"Lindley's warning", RES),
         ]
         CUES = ["Bayes's billiard table", "The posterior is", "and updating step", "Conjugate priors make",
                 "and the prior", "The posterior's mean", "and its intervals", "Predictions average over",

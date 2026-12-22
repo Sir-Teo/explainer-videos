@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.industry import draw as D
+
 import numpy as np
 
 from videos.psychology.psych7.common import *  # noqa: F403
@@ -163,20 +166,6 @@ class Memory(VoiceoverScene):
         self.clear_scene()
 
     def caution(self):
-        head = heading(r"What one patient can and cannot carry")
-        rows = VGroup(
-            VGroup(label(r"what the case shows", font_size=36, color=SPARED),
-                   wrapped_label(r"laying down new memories of events needs tissue that holding digits, "
-                                 r"remembering childhood and learning a skill do not", 12.4, 31, WHITE)).arrange(
-                DOWN, aligned_edge=LEFT, buff=0.08),
-            VGroup(label(r"what it does not show", font_size=36, color=LESION),
-                   wrapped_label(r"that memories are kept in the hippocampus: \ his old ones survived its "
-                                 r"removal", 12.4, 31, WHITE)).arrange(DOWN, aligned_edge=LEFT, buff=0.08),
-            VGroup(label(r"and the lesion was larger than its name", font_size=36, color=DATA),
-                   wrapped_label(r"the surgeon took the amygdala and the cortex around the hippocampus too. \ "
-                                 r"Which piece mattered was settled later, in animals and other patients.", 12.4,
-                                 31, WHITE)).arrange(DOWN, aligned_edge=LEFT, buff=0.08),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.5).move_to([0, -0.3, 0])
         with self.voiceover(
             "Apply the rules from chapter four. <bookmark mark='a'/> What the case shows: laying down new "
             "memories of events needs tissue that the other three kinds of remembering don't. That's a "
@@ -188,8 +177,10 @@ class Memory(VoiceoverScene):
             "with careful lesions in animals and with other patients. One patient opens a question. It takes "
             "many to close it."
         ) as vo:
-            self.play(FadeIn(head))
-            for k, mark_ in enumerate("abc"):
-                vo.wait_until(mark_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.pair(B.pic("brain"), B.pic("clipboard")), r"what the case shows, and does not"),
+                B.Panel(B.crossed(B.pair(D.book(), B.pic("brain"))), r"new memories of events need this tissue"),
+                B.Panel(B.pair(D.bookshelf(), B.pic("shield_check")), r"old ones survived: it is not the warehouse"),
+                B.Panel(B.pair(D.magnifier(), B.pic("two_docs")), r"more was removed than the name says"),
+            ])
         self.clear_scene()

@@ -43,7 +43,7 @@ class Outro(StatsScene):
             (B.pic("growth_line"), r"take logs", S.LIK),
             (label(r"$r = \cos\theta$", font_size=60), r"correlation is an angle", MEDIAN),
             (B.pic("two_docs"), r"same numbers, new picture", S.MUSEUM),
-            (B.pic("two_trends"), r"a total can reverse", S.TREAT),
+            (B.pic("reversal"), r"a total can reverse", S.TREAT),
             (B.pic("ruler"), r"honest axes", GREY_A),
             (B.pic("bell"), r"every statistic varies", S.EST),
         ]

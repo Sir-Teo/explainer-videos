@@ -37,18 +37,6 @@ class Outro(VoiceoverScene):
         end_screen(self)
 
     def your_numbers(self):
-        head = heading(r"Your four numbers, \ checked")
-        rows = VGroup()
-        for n, q, ans, c in (
-                (r"1", r"trials in the network meta-analysis", r"522", PERSON),
-                (r"2", r"drug against placebo, \ 52-point scale", r"about 1.8", MODEL),
-                (r"3", r"the gene-by-stress finding in 38{,}000 people", r"no", SYMP),
-                (r"4", r"predicting suicidal behaviour from risk factors", r"slightly above chance", GOOD)):
-            rows.add(VGroup(label(n, font_size=30, color=c), wrapped_label(q, 6.8, 23, WHITE),
-                            label(ans, font_size=28, color=c)).arrange(RIGHT, buff=0.4))
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([0, 0.4, 0])
-        foot = wrapped_label(r"the learning models hold; \ the simple chemical and genetic stories did not", 12.0, 22,
-                             YOU).to_edge(DOWN, buff=0.8)
         with self.voiceover(
             "First, your four numbers. <bookmark mark='a'/> Trials in the network meta-analysis: five hundred and "
             "twenty-two. Drug against placebo on the fifty-two-point scale: about one point eight. The gene-by-stress "
@@ -56,11 +44,13 @@ class Outro(VoiceoverScene):
             "factors: only slightly better than chance. <bookmark mark='b'/> The learning models hold. The simple "
             "chemical and genetic stories didn't."
         ) as vo:
-            self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in rows], lag_ratio=0.8), run_time=8.0)
-            vo.wait_until("b")
-            self.play(FadeIn(foot))
+            B.numbers(self, vo, [
+                (B.pic("clipboard"), r"522", r"trials in the network meta-analysis"),
+                (D.pill_bottle(), r"1.8", r"points of 52, drug over placebo"),
+                (B.pic("helix"), r"failed", r"gene by stress, in 38,000 people"),
+                (B.pic("crystal"), r"barely", r"above chance, predicting suicidal acts"),
+            ], ["Trials in the", "Drug against placebo", "The gene-by-stress", "And predicting suicidal"],
+                      r"learning models hold; the simple stories did not", "b")
         self.clear_scene()
 
     def recap(self):
@@ -72,9 +62,9 @@ class Outro(VoiceoverScene):
             (B.pic("two_crowds"), r"true of groups, not of you", MODEL),
             (B.pair(D.storm(), D.person()), r"thoughts, control, reward", PERSON),
             (B.pic("bumps"), r"mood tracks surprise", MODEL),
-            (B.pair(D.molecule(), B.pic("seal")), r"the deficit story failed", AUTH),
+            (B.pair(D.molecule("C2H6", bond=0.9), B.pic("reject")), r"the deficit story failed", AUTH),
             (B.pair(D.pill_bottle(), D.pill_bottle()), r"a modest edge over placebo", GOOD),
-            (B.pair(B.pic("helix"), B.pic("seal")), r"the famous gene did not hold", SYMP),
+            (B.pair(B.pic("helix"), B.pic("reject")), r"the famous gene did not hold", SYMP),
             (D.umbrella(), r"care must not wait", YOU),
         ]
         CUES = ["Control protects, and", "Avoidance keeps fear", "Exposure works, and", "Anxiety disorders differ",

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.industry import draw as D
+
 from videos.psychology.psych3.common import *  # noqa: F403
 
 
@@ -20,26 +23,6 @@ class Frontier(VoiceoverScene):
         self.clear_scene()
 
     def quantity(self):
-        head = heading(r"The committee's question, still open")
-        left = VGroup(
-            label(r"Stevens, 1946", font_size=38, color=SCALE["interval"]),
-            wrapped_label(r"Measurement is assigning numbers by a rule. \ Then say which kind of scale you have.",
-                          5.7, 31, WHITE),
-            wrapped_label(r"what the field adopted", 5.7, 26, GREY_A),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.22)
-        right = VGroup(
-            label(r"Michell, 1997", font_size=38, color=ERRC),
-            wrapped_label(r"That an attribute has quantitative structure is a hypothesis. \ A definition cannot "
-                          r"make it true, and the hypothesis is almost never tested.", 5.7, 31, WHITE),
-            wrapped_label(r"the objection, still unanswered", 5.7, 26, GREY_A),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.22)
-        pair = VGroup(left, right).arrange(RIGHT, buff=0.9, aligned_edge=UP).move_to([0, 1.05, 0])
-        hard = VGroup(
-            label(r"Why it is rarely tested", font_size=34, color=P.ACCENT),
-            wrapped_label(r"The test of chapter 2 needs the order of the cells exactly. \ Real data give it with "
-                          r"error, and a noisy table breaks the conditions even when a scale exists.", 12.0, 29,
-                          WHITE),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.18).to_edge(DOWN, buff=0.7)
         with self.voiceover(
             "The committee of 1940 never got its answer, and the honest state of things is that it still hasn't. "
             "<bookmark mark='a'/> Stevens's move was to define the problem away: any rule for assigning numbers "
@@ -53,13 +36,12 @@ class Frontier(VoiceoverScene):
             "when a scale really is there, and pass when it isn't. How to run the test properly on data with "
             "error is unsolved, and it's this part's research problem."
         ) as vo:
-            self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(FadeIn(left, shift=UP * 0.15))
-            vo.wait_until("b")
-            self.play(FadeIn(right, shift=UP * 0.15))
-            vo.wait_until("c")
-            self.play(FadeIn(hard, shift=UP * 0.15))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.pair(B.pic("ruler"), B.pic("reject")), r"the committee never got its answer"),
+                B.Panel(B.pair(B.pic("steps"), B.pic("ruler")), r"Stevens: any rule for giving numbers will do"),
+                B.Panel(B.crossed(B.pic("steps")), r"Michell: is there a quantity there at all?"),
+                B.Panel(B.pair(B.pic("matrix"), D.storm()), r"real tables have noise, and the test is all or nothing"),
+            ])
         self.clear_scene()
 
     def habits(self):

@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats3.common import *  # noqa: F403
@@ -135,13 +137,6 @@ class ExpFam(StatsScene):
         self.clear_scene()
 
     def ahead(self):
-        items = VGroup(
-            label(r"sufficiency: \ $\sum_i T(x_i)$ says everything about $\eta$ \ (Parts 9, 45)", font_size=28),
-            label(r"maximum likelihood: \ solve $A'(\hat\eta) = \bar T$ \ (Part 22)", font_size=28),
-            label(r"canonical-link GLMs: \ $\eta$ linear in covariates \ (Part 24)", font_size=28),
-            label(r"conjugate priors: \ posterior stays in the prior family \ (Part 15)", font_size=28),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.42)
-        head = label(r"Why the form matters", font_size=36, color=S.ACCENT).to_edge(UP, buff=0.6)
         with self.voiceover(
             "Why care? Because the form makes almost everything easy. <bookmark mark='a'/> The sum of T over a "
             "sample carries all the information about the parameter: that's sufficiency, Parts 9 and 45. "
@@ -150,8 +145,11 @@ class ExpFam(StatsScene):
             "canonical-link generalized linear models of Part 24, logistic and log-link Poisson regression among them. Other GLMs use other links. "
             "<bookmark mark='d'/> And with a conjugate prior, Bayesian updating stays inside that prior family, in Part 15."
         ) as vo:
-            self.play(FadeIn(head))
-            for k, m in enumerate("abcd"):
-                vo.wait_until(m)
-                self.play(FadeIn(items[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pic("puzzle"), r"one form makes much of it easy"),
+                B.Panel(B.pair(B.pic("bucket"), B.say_(r"$\sum T(x_i)$")), r"one sum keeps all the information"),
+                B.Panel(B.say_(r"$A'(\eta) = \bar T$", size=130), r"the best fit matches an average"),
+                B.Panel(B.pair(B.pic("logistic"), B.say_(r"$\eta = x^\top\beta$")), r"let it depend on $x$: regression"),
+                B.Panel(B.pic("bell_shift"), r"the prior keeps its shape"),
+            ])
         self.clear_scene()

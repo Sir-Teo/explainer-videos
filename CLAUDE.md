@@ -40,11 +40,19 @@ Manim videos with local neural narration. See README.md for layout and build com
 - A beat of words is retold as a storyboard (`explainer/storyboard.py`, imported as `B`): inside the unchanged
   `self.voiceover(...)`, `B.storyboard(self, vo, "abc", [B.Panel(picture, r"a few words", COLOUR), ...], tag=tag)`, one
   picture for each thing said, and an outro's recap as `B.mosaic`; a picture that is not to scale says `(schematic)`.
+  The marks may be phrases of the narration instead of bookmarks; `B.pair` puts pictures side by side at one size,
+  `B.numbers` is a card of three or four numbers, and a panel with no colour takes the next of `B.HUES`.
   `python tools/preview_boards.py <film>` draws every panel as a still in seconds. Computer Science's
   own pictures (code, cells, trees, graphs, gates, tapes) are `explainer/cs/pics.py`, imported as `pix`.
 - How the unreleased series are presented on YouTube is `videos/release/`: each film's title and its thumbnail's words and
   picture (`<series>.txt`), and the order they go up in (`PLAN.md`). `python tools/release_kit.py <film|series>` draws the
   thumbnail (pictures in `explainer/thumbs.py`) and writes the text to paste; `tests/test_release.py` checks the rows.
+  `alternates.txt` has the other titles and thumbnails to A/B test, `cuts.txt` the short stand-alone cuts
+  (`python tools/build.py <film> --cut`, 5–10 minutes: the hook and the chapters that answer it). The last line of every
+  film's last scene is `end_screen(self)` (`explainer/endscreen.py`), the frame YouTube's end screen lies over.
+- An opening starts on something that happened, or on a question a stranger would ask, never on what the part contains;
+  by 0:30 the viewer knows the question and why it matters. The description YouTube shows is taken from it.
+  `tools/watch_audit.py` also counts `late` pictures (more than 0.4 s behind their word). On screen write `$<$`, not `<`.
 - *AI, Built* (`videos/ai/`): thirty-one parts (`ai1` … `ai31`); the series plan is `videos/ai/README.md`, the
   chapter-by-chapter syllabus and the lecture standard every part meets are `videos/ai/SYLLABUS.md`; shared
   instruments in `explainer/ai/`.

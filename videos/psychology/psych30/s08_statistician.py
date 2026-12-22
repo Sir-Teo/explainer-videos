@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.industry import draw as D
+
 from videos.psychology.psych30.common import *  # noqa: F403
 
 
@@ -65,28 +68,6 @@ class Statistician(VoiceoverScene):
         self.clear_scene()
 
     def debate(self):
-        head = heading(r"Three views, \ at their best")
-        cols = VGroup()
-        for name, col, pts in (
-                (r"core knowledge", OBJ, [r"a few innate systems: \ objects, \ number, \ agents, \ places",
-                                          r"shown early, \ across cultures, \ and in other animals",
-                                          r"best evidence: \ newborn chicks and young infants share expectations "
-                                          r"about objects"]),
-                (r"constructivism", LOOK, [r"Piaget, \ and its modern forms: \ knowledge built from action and "
-                                           r"experience", r"looking studies read too much into a long look",
-                                           r"best evidence: \ lean explanations for many looking results; \ "
-                                           r"knowledge that grows gradually"]),
-                (r"rational constructivism", NUM, [r"Xu, \ Gopnik and others: \ innate learning mechanisms, \ "
-                                                   r"Bayesian in spirit, \ and some starting concepts",
-                                                   r"infants as scientists: \ sampling, \ testing, \ revising",
-                                                   r"best evidence: \ infants use probabilities, \ and learn "
-                                                   r"from data in the laboratory"])):
-            box = VGroup(label(name, font_size=24, color=col),
-                         *[wrapped_label(p, 3.7, 18, WHITE) for p in pts]).arrange(DOWN, buff=0.25)
-            cols.add(box)
-        cols.arrange(RIGHT, buff=0.5, aligned_edge=UP).move_to([0, 0.2, 0])
-        foot = wrapped_label(r"each view predicts something the others do not: \ which is the test", 12.0, 22,
-                             GREY_A).to_edge(DOWN, buff=0.7)
         tag = published_tag(r"Spelke \& Kinzler (2007); \ Xu \& Kushnir (2012)")
         with self.voiceover(
             "So there are three views. <bookmark mark='a'/> Core knowledge: a few innate systems, for objects, "
@@ -97,10 +78,11 @@ class Statistician(VoiceoverScene):
             "Bayesian in spirit, and a few starting concepts, and they behave like small scientists. "
             "<bookmark mark='d'/> Each view predicts something the others don't, and that's where the tests are."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, c in zip("abc", cols):
-                vo.wait_until(m)
-                self.play(FadeIn(c, shift=UP * 0.15))
-            vo.wait_until("d")
-            self.play(FadeIn(foot))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("two_chairs"), B.pic("cradle")), r"three views"),
+                B.Panel(B.pair(B.pic("key"), B.pic("cradle")), r"born with a few systems"),
+                B.Panel(B.pair(B.pic("hand"), B.pic("blocks_tower")), r"built by acting on the world"),
+                B.Panel(B.pair(D.flask(), B.pic("cradle")), r"small scientists from the start"),
+                B.Panel(B.pair(B.pic("two_paths"), D.magnifier()), r"each predicts something the others do not"),
+            ], tag=tag)
         self.clear_scene()

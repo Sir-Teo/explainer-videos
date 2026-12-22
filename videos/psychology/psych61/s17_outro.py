@@ -72,7 +72,7 @@ class Outro(VoiceoverScene):
             (B.pic("crystal"), r"a ceiling on prediction", WHITE),
             (B.pic("causal_graph"), r"causes, scored out of sample", MODEL),
             (B.pic("world"), r"labs differ less than feared", GOOD),
-            (D.crowd(), r"size cures noise only", AUTH),
+            (B.people(8, h=1.0, cols=4), r"size cures noise only", AUTH),
             (B.pair(B.pic("pin"), B.pic("world")), r"still WEIRD, and English", AUTH),
             (B.pic("matrix"), r"experiments as spaces", MODEL),
             (D.robot_arm(), r"machines search, people judge", PERSON),

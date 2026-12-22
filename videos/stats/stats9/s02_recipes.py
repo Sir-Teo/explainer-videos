@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.industry import draw as D
+
 import numpy as np
 
 from videos.stats.stats9.common import *  # noqa: F403
@@ -177,26 +180,6 @@ class Recipes(StatsScene):
         self.clear_scene()
 
     def sources(self):
-        items = [
-            (r"plug-in: \ the sample's version of the population quantity", r"Part 8", S.LIK),
-            (r"the method of moments: \ match averages", r"ch.~2", MOM),
-            (r"maximum likelihood: \ make the data most probable", r"chs.~3--5", LIK),
-            (r"best unbiased: \ condition on what matters", r"chs.~6--8", UMVUE),
-            (r"least squares: \ minimize the squared misfit", r"Part 12", GREY_A),
-            (r"Bayes: \ average over a prior", r"Part 15", S.POST),
-            (r"minimax and decision theory: \ guard the worst case", r"Part 45", GREY_A),
-        ]
-        rows = VGroup()
-        for t, where, c in items:
-            rows.add(VGroup(label(t, font_size=26, color=c), label(where, font_size=24, color=GREY_B)))
-        for r in rows:
-            r[1].move_to([5.6, 0, 0])
-            r[0].move_to([-0.9, 0, 0]).align_to([-6.3, 0, 0], LEFT)
-        rows.arrange(DOWN, buff=0.36).move_to([0, -0.4, 0])
-        for r in rows:
-            r[0].align_to([-6.3, 0, 0], LEFT)
-            r[1].align_to([6.3, 0, 0], RIGHT)
-        head = label(r"where recipes come from", font_size=36).to_edge(UP, buff=0.5)
         with self.voiceover(
             "The tank recipes were guesses. Where do good recipes come from in general? There are a handful of "
             "principles, and this course will meet all of them. <bookmark mark='a'/> Plug-in, from Part 8: compute the "
@@ -208,8 +191,14 @@ class Recipes(StatsScene):
             "against the worst case. This part builds the middle three, which together form the classical theory of "
             "point estimation."
         ) as vo:
-            self.play(FadeIn(head))
-            for k, m_ in enumerate("abcdefg"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcdefg", [
+                B.Panel(B.pair(D.book(), B.pic("clipboard")), r"where do good recipes come from?"),
+                B.Panel(B.pic("shuffle"), r"use the sample's own version"),
+                B.Panel(B.pair(D.scales(), h=3.4, w=7), r"match the averages"),
+                B.Panel(B.pic("likelihood"), r"make the data most probable"),
+                B.Panel(B.pair(D.trophy(), B.pic("target")), r"right on average, and least spread"),
+                B.Panel(B.pic("scatter"), r"least squares"),
+                B.Panel(B.pic("bell_shift"), r"average over a prior"),
+                B.Panel(B.pair(D.umbrella(), h=3.4, w=7), r"guard against the worst"),
+            ])
         self.clear_scene()

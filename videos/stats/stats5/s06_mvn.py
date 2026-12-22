@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats5.common import *  # noqa: F403
@@ -70,22 +72,6 @@ class MVN(StatsScene):
         self.clear_scene()
 
     def properties(self):
-        rows = VGroup(
-            MathTex(r"B\mathbf X + \mathbf c \sim N(B\boldsymbol\mu + \mathbf c,\ B\Sigma B^\top)", r"\quad \text{affine images stay normal}",
-                    font_size=30),
-            MathTex(r"X_1 \sim N(\mu_1, \Sigma_{11})", r"\quad \text{marginals: } B = (1\ \ 0)", font_size=30),
-            MathTex(r"\mathbf u^\top \mathbf X \sim N(\mathbf u^\top\boldsymbol\mu,\ \mathbf u^\top\Sigma\mathbf u)", r"\quad \text{every linear "
-                    r"combination is normal}", font_size=30),
-            MathTex(r"\text{ellipsoids: } (\mathbf x - \boldsymbol\mu)^\top\Sigma^{-1}(\mathbf x - \boldsymbol\mu) = c^2", r"\quad \text{Part 4's spectral "
-                    r"theorem}", font_size=30),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([0, 0.6, 0])
-        for r in rows:
-            r[1].set_color(GREY_B)
-            if r.width > 12.8:
-                r.width = 12.8
-        crm = label(r"Cram\'er--Wold: \ a vector is multivariate normal \ iff \ every linear combination is normal", font_size=26,
-                    color=S.ACCENT).to_edge(DOWN, buff=0.7)
-        intro = label('Properties of a joint Gaussian', font_size=36)
         with self.voiceover(
             "From the definition, everything follows. <bookmark mark='a'/> An affine image of a multivariate normal "
             "is again multivariate normal, with covariance B Sigma B transpose. <bookmark mark='b'/> So the marginals "
@@ -95,14 +81,14 @@ class MVN(StatsScene):
             "multivariate normal exactly when every linear combination of its coordinates is normal, a consequence "
             "of the Cramér–Wold device that Part 6 will use."
         ) as vo:
-            self.play(FadeIn(intro))
-            for k, m in enumerate("abcd"):
-                vo.wait_until(m)
-                if k == 0:
-                    self.play(FadeOut(intro), run_time=0.25)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
-            vo.wait_until("e")
-            self.play(FadeIn(crm))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pic("ellipse_cloud"), r"from the definition, everything"),
+                B.Panel(B.say_(r"$B\mathbf X \sim N(B\mu,\ B\Sigma B^\top)$", size=100), r"stretch it: still normal"),
+                B.Panel(B.pair(B.pic("ellipse_cloud"), B.pic("bell")), r"look at one coordinate: normal"),
+                B.Panel(B.pair(B.say_(r"$a^\top\mathbf X$"), B.pic("bell")), r"any mixture of them: normal"),
+                B.Panel(B.pic("contour"), r"its contours are ellipses"),
+                B.Panel(B.pic("key"), r"and the mixtures alone settle it"),
+            ])
         self.clear_scene()
 
     def counterexample(self):

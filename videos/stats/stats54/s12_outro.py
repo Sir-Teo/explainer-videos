@@ -35,7 +35,7 @@ class Outro(StatsScene):
             (B.pic("two_crowds"), r"leave a wide gap", CLASSC),
             (B.pair(B.pic("dice"), B.pic("lock")), r"a bet on every rule", BOUNDC),
             (B.pic("shield_check"), r"one point changes little", TESTC),
-            (B.pair(D.crowd(), D.scales()), r"follow the best expert", CLASSC),
+            (B.pair(B.people(8, h=1.0, cols=4), D.scales()), r"follow the best expert", CLASSC),
             (B.pic("plateau"), r"a smoother mistake", TESTC),
             (B.pic("double_descent"), r"down, up, down again", GOODC),
         ]

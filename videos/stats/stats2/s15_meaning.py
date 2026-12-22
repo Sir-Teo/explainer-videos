@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.industry import draw as D
+
 import numpy as np
 
 from videos.stats.stats2.common import *  # noqa: F403
@@ -178,21 +181,6 @@ class Meaning(StatsScene):
         self.clear_scene()
 
     def synthesis(self):
-        left = VGroup(label(r"frequentist", font_size=32, color=FREQ),
-                      label(r"$P$ describes repeatable experiments", font_size=24),
-                      label(r"methods graded by how often they err", font_size=24),
-                      label(r"the Coverage Board: \ Parts 8, 11, \dots", font_size=22, color=GREY_B))
-        right = VGroup(label(r"Bayesian", font_size=32, color=BELIEF),
-                       label(r"$P$ describes what is known", font_size=24),
-                       label(r"beliefs updated by Bayes' theorem", font_size=24),
-                       label(r"Part 15, \ and Parts 26--27", font_size=22, color=GREY_B))
-        for g in (left, right):
-            g.arrange(DOWN, aligned_edge=LEFT, buff=0.25)
-        VGroup(left, right).arrange(RIGHT, buff=1.6, aligned_edge=UP).move_to([0, 0.6, 0])
-        bridge = label(r"this series uses both, \ and checks each against the World", font_size=30,
-                       color=S.ACCENT).to_edge(DOWN, buff=1.0)
-        later = label(r"the argument between them: \ Part 26", font_size=22, color=GREY_B).next_to(bridge, DOWN, buff=0.2)
-        intro = label('Shared rules, different interpretations', font_size=36)
         with self.voiceover(
             "In practice, statistics divides along this line. <bookmark mark='a'/> Frequentist statistics treats "
             "probability as a property of repeatable experiments, and grades methods by how often they're wrong: "
@@ -202,12 +190,10 @@ class Meaning(StatsScene):
             "World we can check either kind of claim against the truth. The argument between them is old and "
             "sometimes bitter, and Part 26 tells it properly."
         ) as vo:
-            self.play(FadeIn(intro))
-            vo.wait_until("a")
-            self.play(FadeOut(intro), run_time=0.25)
-            self.play(FadeIn(left, shift=RIGHT * 0.2))
-            vo.wait_until("b")
-            self.play(FadeIn(right, shift=LEFT * 0.2))
-            vo.wait_until("c")
-            self.play(FadeIn(bridge, shift=UP * 0.2), FadeIn(later))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.pair(B.pic("two_paths"), B.pic("dice")), r"statistics divides here"),
+                B.Panel(B.pair(B.pic("repeat"), B.pic("shield_check")), r"how often is the method wrong?"),
+                B.Panel(B.pic("bell_shift"), r"what do we know now?"),
+                B.Panel(B.pair(B.pic("world"), D.scales()), r"both work, and here both can be checked"),
+            ])
         self.clear_scene()

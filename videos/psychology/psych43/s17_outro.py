@@ -69,7 +69,7 @@ class Outro(VoiceoverScene):
             (B.pic("code_page"), r"the plan is code", PERSON),
             (B.pair(B.pic("clipboard"), B.pic("shield_check")), r"consent, checks, debriefing", PERSON),
             (B.pic("world"), r"22 and 23 laboratories", GOOD),
-            (B.pic("seal"), r"one held, one did not", GOOD),
+            (B.pair(B.pic("shield_check"), B.pic("reject")), r"one held, one did not", GOOD),
             (D.scales(), r"criteria can disagree", AUTH),
             (B.pic("compass"), r"exploration makes hypotheses", AUTH),
             (B.pair(D.book(), B.pic("key")), r"registered and open", YOU),

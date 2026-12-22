@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.industry import draw as D
+
 from videos.psychology.psych43.common import *  # noqa: F403
 
 
@@ -100,22 +103,6 @@ class Verdict(VoiceoverScene):
         self.clear_scene()
 
     def meanings(self):
-        head = heading(r"What each result would have meant")
-        data = (
-            (r"significant, \ and the original inside the interval", r"replicated, \ about as large as reported", GOOD),
-            (r"significant, \ the original above the interval", r"replicated, \ smaller: \ verbal overshadowing",
-             SYMP),
-            (r"not significant, \ and the interval excludes $d_{33}$", r"failed: \ effects the original could have "
-                                                                     r"seen are ruled out: \ ego depletion", AUTH),
-            (r"not significant, \ and the interval includes $d_{33}$", r"inconclusive: \ the study could not tell", GREY_B),
-        )
-        rows = VGroup()
-        for cond, meaning, c in data:
-            rows.add(VGroup(wrapped_label(cond, 5.4, 19, WHITE), label(r"$\Rightarrow$", font_size=22, color=GREY_B),
-                            wrapped_label(meaning, 5.6, 19, c)).arrange(RIGHT, buff=0.35))
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([0, 0.2, 0])
-        foot = wrapped_label(r"the table was written in the plan, \ before the data: \ the verdict was a lookup, \ "
-                             r"not a judgment made after seeing the result", 12.0, 21, YOU).move_to([0, -2.6, 0])
         with self.voiceover(
             "One more thing the plan fixed in advance: what each possible result would mean. "
             "<bookmark mark='a'/> Significant, with the original estimate inside the interval: replicated, about as "
@@ -126,10 +113,12 @@ class Verdict(VoiceoverScene):
             "<bookmark mark='e'/> Because the table was written before the data, the verdict was a lookup, not a "
             "judgment made after seeing the result."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
-            vo.wait_until("e")
-            self.play(FadeIn(foot))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("lock"), B.pic("clipboard")), r"what each result would mean, fixed first"),
+                B.Panel(B.pic("shield_check"), r"clear, and as large as reported: replicated"),
+                B.Panel(B.pair(B.pic("shield_check"), B.pic("shrink")), r"clear, but below the original: smaller"),
+                B.Panel(B.pic("reject"), r"too small to have been seen before: failed"),
+                B.Panel(B.say_(r"?", size=320), r"too wide to say: inconclusive"),
+                B.Panel(B.pair(B.pic("clipboard"), D.gavel()), r"a lookup, not a judgement"),
+            ])
         self.clear_scene()

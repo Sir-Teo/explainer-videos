@@ -44,11 +44,11 @@ class Outro(VoiceoverScene):
             (B.pic("bell"), r"many small genes, one bell", GENE),
             (label(r"$2(r_I - r_F)$", font_size=60), r"the twin formula", GENE),
             (D.scales(), r"its assumptions fail both ways", BAD),
-            (B.pair(B.pic("seal"), B.pic("helix")), r"heritable is not fixed", THRESH),
+            (B.pair(B.pic("reject"), B.pic("helix")), r"heritable is not fixed", THRESH),
             (B.pic("rings"), r"three laws", DATA),
             (B.pair(D.magnifier(), B.pic("helix")), r"candidate genes failed", BAD),
             (B.pic("lineup"), r"a million tests, a tiny threshold", GENE),
-            (D.crowd(), r"a score predicts groups", GREY_A),
+            (B.people(8, h=1.0, cols=4), r"a score predicts groups", GREY_A),
         ]
         CUES = ["A list of", "A family passes", "Many small genes", "The twin formula", "Its assumptions fail",
                 "Heritability isn't fixedness", "Three laws: everything", "Candidate genes were", "A million tests",

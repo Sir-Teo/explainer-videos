@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.industry import draw as D
+
 from videos.psychology.psych29.common import *  # noqa: F403
 
 
@@ -19,21 +22,6 @@ class Body(VoiceoverScene):
         self.clear_scene()
 
     def cannon(self):
-        head = heading(r"Cannon's objections, \ 1927")
-        items = [
-            (r"1", r"cut the nerves from the viscera, \ and animals still show emotion: \ Sherrington's dogs, "
-                   r"\ Cannon's own cats", BODY),
-            (r"2", r"the same bodily changes come with very different emotions, \ and with fever and cold", BODY),
-            (r"3", r"the viscera are poorly supplied with sensory nerves: \ we feel little of them", BODY),
-            (r"4", r"visceral changes are slow, \ seconds; \ feelings can arise faster", BODY),
-            (r"5", r"produce the changes artificially, \ with an injection of adrenaline, \ and people feel ``as if'' "
-                   r"afraid, \ not afraid \ (Mara\~n\'on, \ 1924)", FEAR),
-        ]
-        rows = VGroup()
-        for n, t, c in items:
-            rows.add(VGroup(label(n, font_size=30, color=c), wrapped_label(t, 11.0, 25, WHITE)).arrange(
-                RIGHT, buff=0.4, aligned_edge=UP))
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.32).move_to([0, -0.2, 0])
         tag = historical_tag(r"Cannon (1927); \ Mara\~n\'on (1924)")
         with self.voiceover(
             "The physiologist Walter Cannon, who named homeostasis in Part 28, attacked James's theory in 1927 "
@@ -46,10 +34,14 @@ class Body(VoiceoverScene):
             "injection of adrenaline, and people report feeling as if they were afraid, not afraid. The Spanish "
             "physician Gregorio Marañón had found that in 1924."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("heart"), B.pic("brain")), r"1927: five objections to James"),
+                B.Panel(B.pair(B.pic("snip"), B.pic("neuron")), r"cut the nerves, and emotion still shows"),
+                B.Panel(B.pair(B.pic("two_paths"), B.pic("heart")), r"one bodily state, many emotions"),
+                B.Panel(B.pair(B.pic("neuron"), D.magnifier()), r"the organs barely report"),
+                B.Panel(B.pair(B.pic("hourglass"), B.pic("impulse")), r"and they are slow"),
+                B.Panel(B.pair(D.flask(), B.pic("heart")), r"an injection gives only ``as if afraid''"),
+            ], tag=tag)
         self.clear_scene()
 
     def bard(self):

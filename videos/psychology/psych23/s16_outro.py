@@ -41,7 +41,7 @@ class Outro(VoiceoverScene):
             (B.pic("brain_grid"), r"words feed back to letters", MODEL),
             (B.pic("maze"), r"garden paths cost time", RULE),
             (B.pair(B.pic("explosion"), D.book()), r"surprise slows reading", STAT),
-            (D.chain(), r"infants find words", SOUND),
+            (B.pic("links"), r"infants find words", SOUND),
             (D.neural_net(), r"a U-shaped past tense", RULE),
             (B.pair(B.pic("hourglass"), B.pic("speech")), r"harder with age", WORD),
             (B.pic("brain"), r"a network of its own", LOST),

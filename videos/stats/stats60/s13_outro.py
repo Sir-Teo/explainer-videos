@@ -35,7 +35,7 @@ class Outro(LectureMixin, StatsScene):
             (B.pic("weights"), r"reweight the past", TGTC),
             (B.pic("two_humps"), r"new shares, same classes", TGTC),
             (D.umbrella(), r"plan for the worst", FIXC),
-            (D.chain(), r"what stays the same?", FIXC),
+            (B.pic("links"), r"what stays the same?", FIXC),
             (B.pic("hops"), r"borrow, then correct", SRCC),
             (B.pic("bell_ring"), r"has it changed?", SRCC),
             (B.pic("compass"), r"open problems", S.ACCENT),

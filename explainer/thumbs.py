@@ -1397,6 +1397,44 @@ def elephant():
     return g.add(c(2.15, 0.95, 0.11, BG), p([(-2.4, 0.3), (-2.85, -0.7)], L, 10))
 
 
+def reject():
+    """Failed, withdrawn, wrong (``seal`` is the badge with a tick)."""
+    return VGroup(c(0, 0, 2.2, R), ln((-0.95, -0.95), (0.95, 0.95), W, 46), ln((-0.95, 0.95), (0.95, -0.95), W, 46))
+
+
+def straight():
+    return VGroup(ax(), ln((-2.7, -1.6), (2.6, 1.9), Y, 14), *[c(x, -1.6 + (x + 2.7) * 3.5 / 5.3, 0.2, B) for x in (-2.0, -1.1, -0.2, 0.7, 1.6)])
+
+
+def reversal():
+    """Up within each group, down over all of them."""
+    g = VGroup(ax())
+    for x, y, col in ((-1.7, 0.9, B), (0.0, -0.1, G), (1.7, -1.1, V)):
+        g.add(ln((x - 0.75, y - 0.45), (x + 0.75, y + 0.45), col, 12), *[c(x + d, y + 0.6 * d + e, 0.13, col) for d, e in ((-0.5, 0.2), (0.0, -0.22), (0.5, 0.2))])
+    return g.add(DashedLine([-2.6, 1.7, 0], [2.7, -1.8, 0], color=R, stroke_width=12, dash_length=0.25))
+
+
+def diff_in_diff():
+    return VGroup(ax(), ln((-2.7, -1.5), (2.6, -0.5), B, 13), ln((-2.7, -0.5), (0, 0.0), Y, 13), ln((0, 0.0), (2.6, 1.9), Y, 13),
+                  DashedLine([0, 0.0, 0], [2.6, 0.5, 0], color=L, stroke_width=10, dash_length=0.2), ar((2.3, 0.6), (2.3, 1.6), G, 10), ln((0, -2), (0, 2), L, 5))
+
+
+def decay():
+    return VGroup(ax(), f(lambda x: -1.7 + 3.4 * np.exp(-0.95 * (x + 2.7)), -2.7, 2.7, R, 14))
+
+
+def blow_up():
+    return VGroup(ax(), f(lambda x: -2.1 + 0.62 / (1 - (x + 2.7) / 5.6), -2.7, 2.05, R, 14),
+                  DashedLine([2.5, -2, 0], [2.5, 2, 0], color=L, stroke_width=6, dash_length=0.2))
+
+
+def links():
+    g = VGroup()
+    for k, x in enumerate((-2.4, -1.2, 0.0, 1.2, 2.4)):
+        g.add(RoundedRectangle(corner_radius=0.42, width=1.65, height=0.95 if k % 2 == 0 else 0.42, stroke_color=Y if k == 0 else L, stroke_width=20).move_to([x, 0, 0]))
+    return g.rotate(0.25)
+
+
 def _pictures() -> dict:
     """The drawings: the functions above that can be called with nothing (the strokes they are made of cannot)."""
     out = {}

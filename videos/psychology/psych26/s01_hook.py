@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.industry import draw as D
+
 from videos.psychology.psych26.common import *  # noqa: F403
 
 
@@ -109,24 +112,6 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def story(self):
-        head = heading(r"From a coin game to a Nobel prize")
-        items = [
-            (r"1738", r"Daniel Bernoulli: \ a coin game worth infinitely much, \ for which nobody pays more than a "
-                      r"few coins; \ value is not money", NORM),
-            (r"1953", r"Maurice Allais: \ a pair of choices that no expected-utility maximizer can make, \ and that "
-                      r"most people make", LOSS),
-            (r"1979", r"Daniel Kahneman and Amos Tversky: \ prospect theory, \ a kinked value curve and bent "
-                      r"probabilities, \ in an economics journal", MODEL),
-            (r"2002", r"the economics Nobel to Kahneman, \ Tversky having died in 1996; \ and the critics' question: "
-                      r"\ are the biases errors at all?", HEUR),
-        ]
-        rows = VGroup()
-        for yr, txt, c in items:
-            rows.add(VGroup(label(yr, font_size=30, color=c), wrapped_label(txt, 10.6, 26, WHITE)).arrange(
-                RIGHT, buff=0.4, aligned_edge=UP))
-        for r in rows:
-            r[1].shift(RIGHT * (1.4 - r[0].width))
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([0, -0.2, 0])
         tag = historical_tag(r"Bernoulli (1738); \ Allais (1953); \ Kahneman \& Tversky (1979)")
         with self.voiceover(
             "The question behind that reversal is old. <bookmark mark='a'/> In 1738 Daniel Bernoulli described a "
@@ -140,10 +125,13 @@ class Hook(VoiceoverScene):
             "died in 1996. And through it all, critics led by Gerd Gigerenzer asked whether the so-called biases are "
             "errors at all."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pic("two_paths"), r"an old question"),
+                B.Panel(B.pic("coins_up"), r"1738: a coin game with an infinite prize"),
+                B.Panel(B.pair(B.pic("two_chairs"), B.pic("dice")), r"1953: Allais catches the economists out"),
+                B.Panel(B.pic("prospect"), r"1979: prospect theory"),
+                B.Panel(B.pair(D.trophy(), B.pic("speech")), r"2002: a Nobel prize, and a quarrel"),
+            ], tag=tag)
         self.clear_scene()
 
     def question(self):

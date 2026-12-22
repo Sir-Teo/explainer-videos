@@ -40,7 +40,7 @@ class Outro(StatsScene):
             (label(r"$A \otimes B$", font_size=60), r"big from small", SPACE),
             (B.pic("contour"), r"the Gaussian's peak", EIG),
             (B.pic("pipeline"), r"split a sum of squares", EXACT),
-            (B.pair(B.pic("seal"), B.pic("matrix")), r"never invert it", RES),
+            (B.pair(B.pic("reject"), B.pic("matrix")), r"never invert it", RES),
         ]
         CUES = ["The hat matrix's", "Data are vectors", "Projections are A", "The trace cycles",
                 "The spectral theorem", "Covariance matrices are", "Every matrix has", "The pseudoinverse picks",

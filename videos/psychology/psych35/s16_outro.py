@@ -38,18 +38,6 @@ class Outro(VoiceoverScene):
         end_screen(self)
 
     def your_numbers(self):
-        head = heading(r"Your four numbers, \ checked")
-        rows = VGroup()
-        for n, q, ans, c in (
-                (r"1", r"places that refused the couple in person", r"1 of 251", GOOD),
-                (r"2", r"letter replies that said they would refuse", r"92\%", AUTH),
-                (r"3", r"where the bottom quarter placed themselves", r"about the 62nd percentile", PERSON),
-                (r"4", r"US students above the median driver, \ by their own rating", r"93\%", CROWD)):
-            rows.add(VGroup(label(n, font_size=30, color=c), wrapped_label(q, 6.6, 23, WHITE),
-                            label(ans, font_size=28, color=c)).arrange(RIGHT, buff=0.4))
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([0, 0.4, 0])
-        foot = wrapped_label(r"what people say about others, \ and about themselves, \ is a guess built from a theory",
-                             12.0, 22, YOU).to_edge(DOWN, buff=0.8)
         with self.voiceover(
             "First, your four numbers. <bookmark mark='a'/> Places that refused the Chinese couple in person: one, of "
             "two hundred and fifty-one. Letter replies that said they would refuse: ninety-two percent. Where the "
@@ -57,11 +45,13 @@ class Outro(VoiceoverScene):
             "themselves above the median driver: ninety-three percent. <bookmark mark='b'/> What people say about "
             "others, and about themselves, is a guess built from a theory."
         ) as vo:
-            self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in rows], lag_ratio=0.8), run_time=8.0)
-            vo.wait_until("b")
-            self.play(FadeIn(foot))
+            B.numbers(self, vo, [
+                (B.pic("door"), r"1 of 251", r"refused the couple in person"),
+                (B.pic("envelope"), r"92\%", r"said by letter they would refuse"),
+                (B.pic("steps"), r"62nd", r"percentile, said the bottom quarter"),
+                (D.car(), r"93\%", r"put themselves above the median driver"),
+            ], ["Places that refused", "Letter replies", "Where the bottom", "And American students"],
+                      r"what we say of people is a guess, built from a theory", "b")
         self.clear_scene()
 
     def recap(self):
@@ -73,7 +63,7 @@ class Outro(VoiceoverScene):
             (B.pic("clipboard"), r"attitudes match their acts", GOOD),
             (B.pic("two_trends"), r"above average, all of us", PERSON),
             (B.pair(D.person(), B.pic("clock")), r"a face in a tenth of a second", CROWD),
-            (B.pair(B.pic("seal"), B.pic("dominoes")), r"priming and posing failed", AUTH),
+            (B.pair(B.pic("reject"), B.pic("dominoes")), r"priming and posing failed", AUTH),
             (B.pair(D.magnifier(), D.trophy()), r"the winner's curse", MODEL),
             (B.pic("robot_head"), r"Bayes with a planner inside", MODEL),
             (B.pair(B.pic("eye"), D.person()), r"watching ourselves", YOU),

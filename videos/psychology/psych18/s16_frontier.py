@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+
 from videos.psychology.psych18.common import *  # noqa: F403
 
 
@@ -19,18 +21,6 @@ class Frontier(VoiceoverScene):
         self.clear_scene()
 
     def solid(self):
-        head = heading(r"What is solid, \ and what is argued")
-        left = VGroup(label(r"what is solid", font_size=24, color=GOOD), *[wrapped_label(t, 5.6, 21, WHITE) for t in (
-            r"selection by location, \ feature and object",
-            r"cueing, \ search slopes, \ the blink, \ Stroop",
-            r"inattentional and change blindness",
-            r"attention changes neural gain, \ as normalization predicts")]).arrange(DOWN, aligned_edge=LEFT, buff=0.22)
-        right = VGroup(label(r"what is argued", font_size=24, color=BAD), *[wrapped_label(t, 5.6, 21, WHITE) for t in (
-            r"whether attention is one mechanism or a family sharing a name",
-            r"capacity limit, \ or a choice about what to process",
-            r"what conflict-driven control really is",
-            r"how far training or habits change it")]).arrange(DOWN, aligned_edge=LEFT, buff=0.22)
-        VGroup(left, right).arrange(RIGHT, buff=1.0, aligned_edge=UP).move_to([0, 0.4, 0])
         with self.voiceover(
             "Where does the field stand? <bookmark mark='a'/> Solid: attention selects by location, by feature and "
             "by object. The cueing effects, search slopes, the blink and Stroop are among the most reliable results "
@@ -41,11 +31,11 @@ class Frontier(VoiceoverScene):
             "can change any of it. Some researchers have argued that the word attention has outlived its "
             "usefulness, and that we should name the separate mechanisms instead."
         ) as vo:
-            self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(x, shift=RIGHT * 0.15) for x in left], lag_ratio=0.4), run_time=3.0)
-            vo.wait_until("b")
-            self.play(LaggedStart(*[FadeIn(x, shift=RIGHT * 0.15) for x in right], lag_ratio=0.4), run_time=3.0)
+            B.storyboard(self, vo, "ab", [
+                B.Panel(B.pair(B.pic("eye"), B.pic("brain")), r"where does the field stand?"),
+                B.Panel(B.pair(B.pic("shield_check"), B.pic("eye")), r"solid: selection by place, feature and object"),
+                B.Panel(B.pair(B.pic("two_paths"), B.pic("speech")), r"argued: one mechanism, or many under one word?"),
+            ])
         self.clear_scene()
 
     def rhythm(self):

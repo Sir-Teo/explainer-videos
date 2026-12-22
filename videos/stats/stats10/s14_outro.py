@@ -36,10 +36,10 @@ class Outro(StatsScene):
             (B.pic("bucket"), r"spend $\alpha$ wisely", ALTC),
             (D.scales(), r"compare two likelihoods", S.LIK),
             (B.pic("two_crowds"), r"comparing two means", SIM),
-            (B.pair(D.flask(), B.pic("seal")), r"Mendel, too good", DATA),
+            (B.pair(D.flask(), B.pic("reject")), r"Mendel, too good", DATA),
             (D.battery(), r"power", OBS),
             (B.pair(B.pic("clock"), B.pic("eye")), r"peeking breaks it", REJ),
-            (B.pair(B.pic("seal"), D.gavel()), r"what $p$ is not", REJ),
+            (B.pair(B.pic("reject"), D.gavel()), r"what $p$ is not", REJ),
             (B.pic("lineup"), r"many tests, more luck", REJ),
         ]
         CUES = ["Arbuthnot's eighty-two years", "a null hypothesis", "When the experimenter", "Under an exact",

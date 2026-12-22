@@ -28,7 +28,7 @@ class Outro(StatsScene):
         items = [
             (B.pair(D.magnifier(), B.pic("scatter")), r"how sure is $r$?", BOOT),
             (B.pic("shuffle"), r"shuffle the labels", NULLC),
-            (D.coin(), r"flip the signs", RANK),
+            (D.coin(0.9), r"flip the signs", RANK),
             (B.pic("steps"), r"rank the differences", RANK),
             (B.pic("curves_race"), r"who beats whom?", RANK),
             (B.pic("lineup"), r"more groups, more ranks", RANK),

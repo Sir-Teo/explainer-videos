@@ -30,19 +30,6 @@ class Outro(VoiceoverScene):
         end_screen(self)
 
     def your_numbers(self):
-        m = load("mega")
-        head = heading(r"Your four numbers, \ checked")
-        rows = VGroup()
-        for n_, q, ans, col in (
-                (r"1", r"automatic enrolment, \ from 37\%", r"86\%", PERSON),
-                (r"2", r"the megastudy winner at +7 points", rf"truly about {100 * m['winner_true']:+.1f}", MODEL),
-                (r"3", r"nudge-unit trials, \ on average", r"about 1.4 points", AUTH),
-                (r"4", r"campaign contact in general elections", r"about zero", GOOD)):
-            rows.add(VGroup(label(n_, font_size=30, color=col), wrapped_label(q, 5.6, 22, WHITE),
-                            label(ans, font_size=24, color=col)).arrange(RIGHT, buff=0.4))
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([0, 0.4, 0])
-        foot = wrapped_label(r"structure moves millions; \ messages move a few, \ a little, \ and less than the "
-                             r"journals said", 12.0, 22, YOU).to_edge(DOWN, buff=0.8)
         with self.voiceover(
             "First, your four numbers. <bookmark mark='a'/> Automatic enrolment took participation from thirty-seven "
             "percent to eighty-six. The megastudy's winner at plus seven was truly about one and a half. Nudge-unit "
@@ -50,11 +37,13 @@ class Outro(VoiceoverScene):
             "nobody, on average. <bookmark mark='b'/> Structure moves millions. Messages move a few, a little, and "
             "less than the journals said."
         ) as vo:
-            self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r_, shift=RIGHT * 0.15) for r_ in rows], lag_ratio=0.8), run_time=9.0)
-            vo.wait_until("b")
-            self.play(FadeIn(foot))
+            B.numbers(self, vo, [
+                (B.pair(B.pic("clipboard"), D.coin()), r"37 to 86\%", r"joined, once it was automatic"),
+                (D.trophy(), r"1.5", r"the truth behind the winner's $+7$"),
+                (B.pic("hand"), r"1.5", r"points, the average nudge-unit trial"),
+                (B.pic("megaphone"), r"0", r"persuaded, on average, by a campaign"),
+            ], ["Automatic enrolment took", "The megastudy's winner", "Nudge-unit trials", "And campaign contact"],
+                      r"structure moves millions; messages move a few", "b")
         self.clear_scene()
 
     def recap(self):
@@ -69,7 +58,7 @@ class Outro(VoiceoverScene):
             (B.pic("envelope"), r"messages can backfire", AUTH),
             (B.pic("megaphone"), r"ads, barely measurable", AUTH),
             (B.pair(B.pic("shield_check"), D.phone()), r"small protection", PERSON),
-            (B.pic("seal"), r"a famous nudge, made up", AUTH),
+            (B.pic("reject"), r"a famous nudge, made up", AUTH),
             (B.pic("compass"), r"steer openly", YOU),
         ]
         CUES = ["A default is", "It works through", "The toolbox adds", "A megastudy's winner", "Journals say eight",

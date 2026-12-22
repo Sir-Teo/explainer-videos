@@ -35,16 +35,16 @@ class Outro(VoiceoverScene):
 
     def recap(self):
         items = [
-            (D.chain(), r"chunks, not bits", EXEC),
+            (B.pic("links"), r"chunks, not bits", EXEC),
             (B.pair(D.tv(), B.pic("hourglass")), r"an image gone in a second", MODEL),
-            (D.crowd(), r"crowding, not decay", LOST),
+            (B.people(8, h=1.0, cols=4), r"crowding, not decay", LOST),
             (B.pair(B.pic("repeat"), B.pic("speech")), r"two seconds of speech", LOOP),
             (B.pair(B.pic("lineup"), B.pic("clock")), r"scanning is linear", MEM),
             (B.pic("slots"), r"about four", MEM),
             (B.pic("bell_shift"), r"more items, less precision", MODEL),
             (B.pic("ring"), r"a bump that drifts", MEM),
             (B.pair(B.pic("dumbbell"), B.pic("brain")), r"training does not raise reasoning", LOST),
-            (D.coin_stack(), r"a budget, not a defect", EXEC),
+            (D.coin_stack(9, r=0.9), r"a budget, not a defect", EXEC),
         ]
         CUES = ["Span counts chunks", "A large visual", "Forgetting in seconds", "Working memory is",
                 "Scanning it takes", "Without rehearsal, people", "Precision falls continuously", "A ring of",

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.industry import draw as D
+
 import numpy as np
 
 from videos.stats.stats10.common import *  # noqa: F403
@@ -175,31 +178,17 @@ class Power(StatsScene):
         self.clear_scene()
 
     def sm_table(self):
-        sm = load("power")["sm"]
-        hdr = VGroup(*[label(t, font_size=24, color=GREY_B) for t in (r"true effect, \ $n$ per group", r"power", r"exaggeration", r"wrong sign")])
-        xs = [-4.0, -0.6, 2.2, 4.8]
-        for j, h in enumerate(hdr):
-            h.move_to([xs[j], 1.6, 0])
-        cells = VGroup()
-        for i, (k, lab) in enumerate((("0.1_50", r"0.1,\ 50"), ("0.3_50", r"0.3,\ 50"), ("0.5_64", r"0.5,\ 64"))):
-            r = sm[k]
-            y = 0.9 - 0.6 * i
-            cells.add(VGroup(MathTex(lab, font_size=30).move_to([xs[0], y, 0]), MathTex(rf"{100 * r['power']:.0f}\%", font_size=30).move_to([xs[1], y, 0]),
-                             MathTex(rf"{r['exaggeration']:.2f}\times", font_size=30, color=OBS).move_to([xs[2], y, 0]),
-                             MathTex(rf"{100 * r['type_s']:.1f}\%", font_size=30, color=REJ).move_to([xs[3], y, 0])))
-        foot = label(r"at 80\% power the significant estimates are only 12\% too big; \ at 8\%, \ almost fivefold", font_size=26,
-                     color=OBS).to_edge(DOWN, buff=1.2)
         with self.voiceover(
             "How bad it is depends on the power. <bookmark mark='a'/> At eight percent power, significant estimates are "
             "nearly five times too large. At thirty-two percent, about one and three quarter times. "
             "<bookmark mark='b'/> At eighty-one percent, only twelve percent too large, and the wrong sign essentially "
             "never. A well-powered study isn't just more likely to find an effect; selection exaggeration is much smaller in this model. Power alone does not remove confounding, measurement bias or model error."
         ) as vo:
-            self.play(FadeIn(hdr))
-            vo.wait_until("a")
-            self.play(FadeIn(cells[0]), FadeIn(cells[1]))
-            vo.wait_until("b")
-            self.play(FadeIn(cells[2]), FadeIn(foot))
+            B.storyboard(self, vo, "ab", [
+                B.Panel(B.pair(D.battery(), h=3.4, w=7), r"how bad it is depends on power"),
+                B.Panel(B.bars([(5, r"nearly $5\times$", r"power 8\%", "#FF7A7A"), (1.75, r"$1\tfrac34\times$", r"power 32\%", "#FFD166")]), r"significant, and far too large"),
+                B.Panel(B.bars([(5, r"nearly $5\times$", r"power 8\%", "#FF7A7A"), (1.75, r"$1\tfrac34\times$", r"power 32\%", "#FFD166"), (1.12, r"$1.12\times$", r"power 81\%", "#4CD98A")]), r"a well-powered study exaggerates little"),
+            ])
         self.clear_scene()
 
     def lesson(self):

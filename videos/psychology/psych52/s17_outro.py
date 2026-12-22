@@ -29,21 +29,6 @@ class Outro(VoiceoverScene):
         end_screen(self)
 
     def your_numbers(self):
-        k, ds, c, h = load("klm"), load("discovery"), load("charts"), load("habit")
-        head = heading(r"Your four numbers, \ checked")
-        rows = VGroup()
-        for n_, q, ans, col in (
-                (r"1", r"the menu route against the shortcut", rf"{k['times'][2] / k['times'][0]:.0f} times as long",
-                 PERSON),
-                (r"2", r"problems found by five users", rf"{100 * ds['homog'][4]:.0f}\% if all alike; \ "
-                                                         rf"{100 * ds['hetero'][4]:.0f}\% if not", AUTH),
-                (r"3", r"angle error against length error", rf"about {c['mae'][2] / c['mae'][1]:.1f} times", MODEL),
-                (r"4", r"days to a new habit", rf"median about {h['median']:.0f}; \ 18 to 254", GOOD)):
-            rows.add(VGroup(label(n_, font_size=30, color=col), wrapped_label(q, 5.6, 22, WHITE),
-                            label(ans, font_size=24, color=col)).arrange(RIGHT, buff=0.4))
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([0, 0.4, 0])
-        foot = wrapped_label(r"where the psychology is quantitative, \ design can be predicted before it is built",
-                             12.0, 22, YOU).to_edge(DOWN, buff=0.8)
         with self.voiceover(
             "First, your four numbers. <bookmark mark='a'/> The menu route to delete a word takes about three times as "
             "long as the shortcut. Five users find about eighty-four percent of the problems if every problem is "
@@ -52,11 +37,13 @@ class Outro(VoiceoverScene):
             "hundred and fifty-four. <bookmark mark='b'/> Where the psychology is quantitative, design can be "
             "predicted before it's built."
         ) as vo:
-            self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r_, shift=RIGHT * 0.15) for r_ in rows], lag_ratio=0.8), run_time=9.0)
-            vo.wait_until("b")
-            self.play(FadeIn(foot))
+            B.numbers(self, vo, [
+                (B.pic("cursor"), r"3 times", r"the shortcut's time, by menu"),
+                (D.magnifier(), r"84\%", r"found by 5 users; 60\% if they differ"),
+                (B.pic("ruler"), r"almost 2\texttimes", r"the error in angles over lengths"),
+                (B.pic("calendar"), r"66 days", r"to a new habit (18 to 254)"),
+            ], ["The menu route", "Five users find", "Angles are misjudged", "And a new"],
+                      r"where psychology is quantitative, design can be predicted", "b")
         self.clear_scene()
 
     def recap(self):
@@ -69,7 +56,7 @@ class Outro(VoiceoverScene):
             (B.pic("item_curves"), r"practice first", MODEL),
             (B.pair(B.pic("fish"), B.pic("maze")), r"when to leave the page", PERSON),
             (B.pair(B.pic("door"), B.pic("hand")), r"a door that says push", PERSON),
-            (B.pair(D.magnifier(), D.crowd()), r"five users find less", AUTH),
+            (B.pair(D.magnifier(), B.people(8, h=1.0, cols=4)), r"five users find less", AUTH),
             (B.pic("ruler"), r"position beats area", GOOD),
             (B.pic("hues"), r"contrast you can see", GOOD),
             (B.pair(B.pic("mask"), D.cart()), r"patterns made to trick", YOU),

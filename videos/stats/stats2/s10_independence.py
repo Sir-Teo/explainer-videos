@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.industry import draw as D
+
 import numpy as np
 
 from videos.stats.stats2.common import *  # noqa: F403
@@ -230,14 +233,6 @@ class Independence(StatsScene):
         self.clear_scene()
 
     def lesson(self):
-        lines = VGroup(
-            label(r"independence is a strong, specific claim: \ $P(A \cap B) = P(A)P(B)$", font_size=30),
-            label(r"pairwise is not mutual \ (Bernstein)", font_size=30),
-            label(r"dependence can vanish given a common cause, \ and appear given a common effect", font_size=30),
-            label(r"the World's tests, \ a family's two cot deaths: \ check it, don't assume it", font_size=30,
-                  color=S.ACCENT),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.4)
-        intro = label("Independence is a claim to check", font_size=36)
         with self.voiceover(
             "So independence is a strong and specific claim, not a default. <bookmark mark='a'/> It's a product "
             "rule. <bookmark mark='b'/> For many events, it must hold for every subcollection, not just in pairs. "
@@ -246,10 +241,11 @@ class Independence(StatsScene):
             "<bookmark mark='d'/> Two screening tests, two deaths in one family: whenever a calculation multiplies "
             "probabilities, ask whether independence has been checked, or only assumed."
         ) as vo:
-            self.play(FadeIn(intro))
-            for k, m in enumerate("abcd"):
-                vo.wait_until(m)
-                if k == 0:
-                    self.play(FadeOut(intro), run_time=0.25)
-                self.play(FadeIn(lines[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.coin(), D.coin()), r"a strong claim, not a default"),
+                B.Panel(B.say_(r"$P(A \cap B) = P(A)\,P(B)$", size=100), r"a product rule"),
+                B.Panel(B.pic("venn"), r"for every group of events, not just pairs"),
+                B.Panel(B.pic("causal_graph"), r"it can vanish, or appear, once you know more"),
+                B.Panel(B.pair(D.magnifier(), B.pic("clipboard")), r"checked, or only assumed?"),
+            ])
         self.clear_scene()

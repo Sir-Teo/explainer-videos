@@ -30,20 +30,6 @@ class Outro(VoiceoverScene):
         end_screen(self)
 
     def your_numbers(self):
-        d = load("care")
-        head = heading(r"Your four numbers, \ checked")
-        rows = VGroup()
-        for n_, q, ans, col in (
-                (r"1", r"open-label placebo against nothing", r"59\% against 35\% (contested)", PERSON),
-                (r"2", r"new diabetes cases with lifestyle", r"58\% fewer", MODEL),
-                (r"3", r"long-term medicines taken as prescribed", r"about half", AUTH),
-                (r"4", r"recovered in six months, \ therapy only", rf"{100 * d['recovered_26'][0]:.0f}\% in Psyche",
-                 GOOD)):
-            rows.add(VGroup(label(n_, font_size=30, color=col), wrapped_label(q, 5.6, 22, WHITE),
-                            label(ans, font_size=24, color=col)).arrange(RIGHT, buff=0.4))
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([0, 0.4, 0])
-        foot = wrapped_label(r"modest effects in the body; \ large effects from systems that deliver what works",
-                             12.0, 22, YOU).to_edge(DOWN, buff=0.8)
         with self.voiceover(
             "First, your four numbers. <bookmark mark='a'/> Open-label placebo patients reported relief more often "
             "than untreated ones, fifty-nine percent against thirty-five, though it's contested. Lifestyle cut new "
@@ -52,11 +38,13 @@ class Outro(VoiceoverScene):
             "<bookmark mark='b'/> Modest effects in the body, and large effects from systems that deliver what "
             "works."
         ) as vo:
-            self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r_, shift=RIGHT * 0.15) for r_ in rows], lag_ratio=0.8), run_time=9.0)
-            vo.wait_until("b")
-            self.play(FadeIn(foot))
+            B.numbers(self, vo, [
+                (D.pill_bottle(), r"59 vs 35\%", r"relief, open-label placebo or none"),
+                (D.sneaker(), r"58\%", r"fewer new cases of diabetes"),
+                (B.pair(D.pill_bottle(), B.pic("calendar")), r"half", r"of long-term medicine is taken"),
+                (B.pic("hourglass"), r"3 in 10", r"recover while they wait"),
+            ], ["Open-label placebo", "Lifestyle cut new", "About half of", "And in Psyche's"],
+                      r"modest in the body, large in systems that deliver", "b")
         self.clear_scene()
 
     def recap(self):

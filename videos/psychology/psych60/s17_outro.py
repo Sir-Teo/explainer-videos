@@ -28,23 +28,6 @@ class Outro(VoiceoverScene):
         end_screen(self)
 
     def your_numbers(self):
-        c = load("contam")
-        s = load("silicon")
-        sp = load("spec")
-        head = heading(r"Your four numbers, \ checked")
-        rows = VGroup()
-        for n_, q, ans, col in (
-                (r"1", r"the memorizer on reworded items", rf"{100 * c['memorizer'][1]:.0f}\%, \ chance", PERSON),
-                (r"2", r"100 phrasings to one model", r"an interval for one model only", MODEL),
-                (r"3", r"silicon spread against people's", rf"SD {s['silicon_sd']:.1f} against {s['human_sd']:.1f}",
-                 AUTH),
-                (r"4", r"variance explained by screen time", rf"about {100 * sp['median_r2']:.0f}\% in Psyche; \ at "
-                                                             rf"most 0.4\% in real data", GOOD)):
-            rows.add(VGroup(label(n_, font_size=30, color=col), wrapped_label(q, 5.6, 22, WHITE),
-                            wrapped_label(ans, 5.4, 22, col)).arrange(RIGHT, buff=0.4))
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([0, 0.4, 0])
-        foot = wrapped_label(r"each answer is one of psychology's old lessons, \ applied to a new kind of subject",
-                             12.0, 22, YOU).to_edge(DOWN, buff=0.8)
         with self.voiceover(
             "First, your four numbers. <bookmark mark='a'/> The memorizer scored twenty-five percent on reworded "
             "items, which is chance. A hundred phrasings to one model give an interval for that one model only. "
@@ -53,11 +36,13 @@ class Outro(VoiceoverScene):
             "percent in real data. <bookmark mark='b'/> Each answer is one of psychology's old lessons, applied to a "
             "new kind of subject."
         ) as vo:
-            self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r_, shift=RIGHT * 0.15) for r_ in rows], lag_ratio=0.8), run_time=12.0)
-            vo.wait_until("b")
-            self.play(FadeIn(foot))
+            B.numbers(self, vo, [
+                (B.pair(B.pic("robot_head"), B.pic("exam")), r"25\%", r"on reworded items: chance"),
+                (B.pair(B.pic("speech"), B.pic("repeat")), r"1", r"model, however many phrasings"),
+                (B.pic("robot_head"), r"0.7", r"spread, against 1.7 for people"),
+                (D.phone(), r"0.4\%", r"of well-being, at most, in real data"),
+            ], ["The memorizer scored", "A hundred phrasings", "Silicon respondents had", "And screen time"],
+                      r"old lessons, for a new kind of subject", "b")
         self.clear_scene()
 
     def recap(self):
@@ -71,7 +56,7 @@ class Outro(VoiceoverScene):
             (D.scales(), r"trusted here, shunned there", PERSON),
             (B.pic("speech"), r"a talk that moved beliefs", GOOD),
             (B.pair(B.pic("robot_head"), B.pic("heart")), r"count the harms", CARE),
-            (B.pair(D.chip(), D.crowd()), r"silicon samples shrink us", AUTH),
+            (B.pair(D.chip(), B.people(8, h=1.0, cols=4)), r"silicon samples shrink us", AUTH),
             (D.phone(), r"tiny links, few experiments", SYMP),
             (B.pair(D.magnifier(), B.pic("robot_head")), r"treat it as a subject", YOU),
         ]

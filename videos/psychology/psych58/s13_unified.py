@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.industry import draw as D
+
 from videos.psychology.psych58.common import *  # noqa: F403
 
 PRINCIPLES = [
@@ -39,21 +42,6 @@ class Unified(VoiceoverScene):
            tag=historical_tag(r"Newell (1973)"))
 
     def scorecard(self):
-        head = heading(r"Each principle, \ and what it risked")
-        hdr = VGroup(label(r"principle", font_size=17, color=GREY_A), label(r"a prediction that could fail",
-                                                                             font_size=17, color=GREY_A),
-                     label(r"so far", font_size=17, color=GREY_A))
-        xs = [-4.6, -0.3, 4.4]
-        for h, x in zip(hdr, xs):
-            h.move_to([x, 2.2, 0])
-        rows = []
-        for i, (p, pred, res, col) in enumerate(PRINCIPLES):
-            y = 1.3 - 0.85 * i
-            rows.append(VGroup(wrapped_label(p, 3.4, 19, WHITE).move_to([xs[0], y, 0]),
-                               wrapped_label(pred, 4.6, 18, GREY_A).move_to([xs[1], y, 0]),
-                               wrapped_label(res, 3.4, 18, col).move_to([xs[2], y, 0])))
-        foot = wrapped_label(r"the more a principle explains without measurement, \ the less it has risked", 12.0, 21,
-                             YOU).to_edge(DOWN, buff=0.5)
         with self.voiceover(
             "Here's each principle in this part, and what it risked. <bookmark mark='a'/> Efficient coding predicted "
             "after-effects, repulsive biases and Laughlin's curve before they were measured, and held. "
@@ -64,10 +52,13 @@ class Unified(VoiceoverScene):
             "own. Its models predict. <bookmark mark='f'/> The more a principle explains without measurement, the "
             "less it has risked."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(hdr))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
-            vo.wait_until("f")
-            self.play(FadeIn(foot))
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.pair(B.pic("target"), B.pic("clipboard")), r"what did each principle risk?"),
+                B.Panel(B.pair(B.pic("transport"), B.pic("shield_check")), r"efficient coding: predicted first, and held"),
+                B.Panel(B.pair(D.scales(), B.pic("shield_check")), r"normalization: held"),
+                B.Panel(B.pair(B.pic("bell_ring"), B.pic("two_paths")), r"predictive coding: mixed"),
+                B.Panel(B.pair(B.pic("bell_shift"), B.pic("shield_check")), r"the Bayesian brain: good where priors are measured"),
+                B.Panel(B.crossed(B.pic("dice")), r"free energy: risks nothing on its own"),
+                B.Panel(B.pic("lever"), r"explain more, measure less: less at risk"),
+            ])
         self.clear_scene()

@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats1.common import *  # noqa: F403
@@ -144,20 +146,6 @@ class SameStats(StatsScene):
 
     def algorithm(self):
         m = load("morph")
-        box, dots, rows, head, tag = self.keep
-        steps = VGroup(
-            label(r"repeat a few hundred thousand times:", font_size=26, color=GREY_A),
-            label(r"1.\ \ move one random point a little", font_size=26),
-            label(r"2.\ \ keep the move only if the five statistics", font_size=26),
-            label(r"\qquad are unchanged to two decimals, \ and", font_size=26),
-            label(r"3.\ \ the point is now closer to the target shape \\ \qquad (or, early on, at random: annealing)",
-                  font_size=26),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.16)
-        if steps.width > 5.9:
-            steps.width = 5.9
-        steps.move_to([3.85, -2.05, 0])
-        moral = label(r"a summary is a projection: \ many datasets, \ one shadow", font_size=30, color=S.ACCENT)
-        moral.move_to([-2.9, 3.35, 0])
         with self.voiceover(
             "How is it done? <bookmark mark='a'/> With a simple search. Move one point a tiny random step. Keep the "
             "move only if all five statistics are unchanged to two decimals, and the point has moved closer to the "
@@ -168,9 +156,10 @@ class SameStats(StatsScene):
             "a whole dataset to a few numbers, like a shadow cast by a three-dimensional object. Infinitely many "
             "different datasets cast the same shadow. So look at the data, not only at its shadow."
         ) as vo:
-            self.play(rows.animate.shift(UP * 0.9), head.animate.shift(UP * 0.9))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(s_, shift=UP * 0.1) for s_ in steps], lag_ratio=0.3), run_time=3.0)
-            vo.wait_until("c")
-            self.play(FadeIn(moral, shift=DOWN * 0.2))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.pair(B.pic("scatter"), B.pic("target")), r"how is it done?"),
+                B.Panel(B.pair(B.pic("scatter"), B.pic("random_walk")), r"nudge a point; keep it if nothing changes"),
+                B.Panel(B.pair(B.pic("repeat"), B.pic("ring")), r"a few hundred thousand times"),
+                B.Panel(B.pair(B.pic("light_bulb"), B.pic("matrix")), r"many data sets cast the same shadow"),
+            ])
         self.clear_scene()

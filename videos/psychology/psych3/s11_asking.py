@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.industry import draw as D
+
 from videos.psychology.psych3.common import *  # noqa: F403
 
 
@@ -140,23 +143,6 @@ class Asking(VoiceoverScene):
         self.clear_scene()
 
     def limits(self):
-        head = heading(r"So what is a self-report worth?")
-        rows = VGroup()
-        for q, a, color in (
-                (r"what I see, feel or intend, now", r"reportable; \ a measurement like any other, with its error",
-                 TRUE),
-                (r"how I usually behave", r"a summary of memory and self-image; \ useful, and coloured by both",
-                 SCALE["interval"]),
-                (r"why I did what I did", r"a theory, held by the person it is about", ERRC)):
-            ql = label(q, font_size=38, color=color)
-            al = label(a, font_size=28, color=GREY_A)
-            rows.add(VGroup(ql, al).arrange(DOWN, aligned_edge=LEFT, buff=0.1))
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.45).move_to([0, 0.75, 0])
-        end = VGroup(
-            label(r"Treat an answer as a measurement, with a reliability and a validity argument of its own.",
-                  font_size=28, color=P.ACCENT),
-            label(r"Where you can, measure the behaviour as well: \ a second method.", font_size=28, color=WHITE),
-        ).arrange(DOWN, buff=0.2).to_edge(DOWN, buff=0.7)
         with self.voiceover(
             "It would be easy to take the wrong lesson from this, which is that asking people is worthless. "
             "It isn't, and the finding has limits that matter. <bookmark mark='a'/> People can tell you a good "
@@ -171,12 +157,12 @@ class Asking(VoiceoverScene):
             "<bookmark mark='e'/> And where you can, measure the behaviour too. That gives you a second method, "
             "and you know from chapter seven why you want one."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abc", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
-            vo.wait_until("d")
-            self.play(FadeIn(end[0], shift=UP * 0.15))
-            vo.wait_until("e")
-            self.play(FadeIn(end[1]))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("speech"), B.pic("ruler")), r"asking people is not worthless"),
+                B.Panel(B.pair(B.pic("eye"), B.pic("speech")), r"what they feel right now: a measurement"),
+                B.Panel(B.pair(B.pic("clipboard"), B.pic("calendar")), r"how they usually behave: a summary, but it predicts"),
+                B.Panel(B.crossed(B.pair(B.pic("brain"), D.magnifier())), r"why they did it: only a theory"),
+                B.Panel(B.pair(B.pic("ruler"), B.pic("ruler")), r"an answer is a measurement, not a window"),
+                B.Panel(B.pair(B.pic("speech"), B.pic("hand")), r"where you can, measure the behaviour too"),
+            ])
         self.clear_scene()

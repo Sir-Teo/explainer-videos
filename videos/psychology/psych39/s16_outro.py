@@ -34,18 +34,6 @@ class Outro(VoiceoverScene):
         end_screen(self)
 
     def your_numbers(self):
-        head = heading(r"Your four numbers, \ checked")
-        rows = VGroup()
-        for n, q, ans, c in (
-                (r"1", r"US adults who had ever met the criteria for a disorder", r"46\%", PERSON),
-                (r"2", r"kappa for major depression in the DSM-5 field trials", r"about 0.3", SYMP),
-                (r"3", r"symptom profiles among 3{,}703 people with depression", r"1{,}030", MODEL),
-                (r"4", r"studies where clinicians clearly beat the formula", r"6 to 16\%", GOOD)):
-            rows.add(VGroup(label(n, font_size=30, color=c), wrapped_label(q, 6.8, 23, WHITE),
-                            label(ans, font_size=28, color=c)).arrange(RIGHT, buff=0.4))
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([0, 0.4, 0])
-        foot = wrapped_label(r"disorders are common, \ diagnosis is imperfect, \ and categories hide a great deal of "
-                             r"variety", 12.0, 22, YOU).to_edge(DOWN, buff=0.8)
         with self.voiceover(
             "First, your four numbers. <bookmark mark='a'/> The share of American adults who had ever met the "
             "criteria for a disorder: forty-six percent. The kappa for major depression in the field trials: about "
@@ -54,11 +42,13 @@ class Outro(VoiceoverScene):
             "<bookmark mark='b'/> Disorders are common, diagnosis is imperfect, and categories hide a great deal of "
             "variety."
         ) as vo:
-            self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in rows], lag_ratio=0.8), run_time=8.0)
-            vo.wait_until("b")
-            self.play(FadeIn(foot))
+            B.numbers(self, vo, [
+                (B.people(8, h=1.0, cols=4), r"46\%", r"ever met the criteria"),
+                (B.pic("two_docs"), r"0.3", r"agreement on major depression"),
+                (B.pic("matrix_puzzle"), r"1,030", r"profiles in 3,700 depressed people"),
+                (D.calculator(), r"6--16\%", r"of studies: clinicians clearly won"),
+            ], ["The share of", "The kappa for", "The symptom profiles", "And the studies"],
+                      r"common disorders, imperfect labels, hidden variety", "b")
         self.clear_scene()
 
     def recap(self):
@@ -71,7 +61,7 @@ class Outro(VoiceoverScene):
             (B.pic("rejection"), r"dimensions, cut at a line", GOOD),
             (B.pic("venn"), r"disorders come together", PERSON),
             (B.pic("dominoes"), r"a network can tip", MODEL),
-            (B.pair(D.crowd(), D.person()), r"nearly half, mostly untreated", WHITE),
+            (B.pair(B.people(8, h=1.0, cols=4), D.person()), r"nearly half, mostly untreated", WHITE),
             (D.calculator(), r"formulas beat judgment", GOOD),
             (B.pair(B.pic("speech"), B.pic("world")), r"suffering has many idioms", YOU),
         ]

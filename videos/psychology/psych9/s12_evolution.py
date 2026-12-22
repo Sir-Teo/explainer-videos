@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.industry import draw as D
+
 import numpy as np
 
 from videos.psychology.psych9.common import *  # noqa: F403
@@ -103,21 +106,6 @@ class Evolution(VoiceoverScene):
         self.clear_scene()
 
     def stories(self):
-        head = heading(r"The failure mode: \ a story for everything")
-        both = VGroup(
-            wrapped_label(r"people are generous: \ generosity was adaptive", 5.6, 31, MODEL),
-            wrapped_label(r"people are selfish: \ selfishness was adaptive", 5.6, 31, BAD),
-        ).arrange(RIGHT, buff=0.9).move_to([0, 2.0, 0])
-        verdict = wrapped_label(r"An account that explains a result and its opposite has explained neither.", 12.4, 31,
-                                P.ACCENT).next_to(both, DOWN, buff=0.35)
-        needs = [r"a prediction made before the data", r"across cultures: \ a universal cannot be a local habit",
-                 r"across species: \ selection leaves relatives with related traits",
-                 r"the rival, \ usually learning or culture, \ tested alongside"]
-        rows = VGroup(*[VGroup(label(str(i + 1), font_size=36, color=THRESH), wrapped_label(t, 10.6, 30, WHITE)).arrange(
-            RIGHT, buff=0.4) for i, t in enumerate(needs)]).arrange(DOWN, aligned_edge=LEFT, buff=0.24)
-        rows.move_to([0, -1.55, 0])
-        rl = label(r"what a testable version needs", font_size=30, color=THRESH).next_to(rows, UP, buff=0.25).align_to(rows, LEFT)
-        tag = note(r"the warning: Gould and Lewontin, 1979").to_corner(DL, buff=0.3)
         with self.voiceover(
             "Now the failure mode. In 1979 Stephen Jay Gould and Richard Lewontin warned against what "
             "they called just-so stories. Take any trait, invent an advantage it might once have had, and "
@@ -131,13 +119,12 @@ class Evolution(VoiceoverScene):
             "survive and many don't. We'll meet both kinds: reasoning about cheats in Part 24, and "
             "attraction in Part 37."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag), FadeIn(both[0]))
-            vo.wait_until("a")
-            self.play(FadeIn(both[1]), FadeIn(verdict))
-            vo.wait_until("b")
-            self.play(FadeIn(rl), LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in rows], lag_ratio=0.8), run_time=11.0)
-            vo.wait_until("c")
-            self.wait(0.5)
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.pair(D.book(), h=3.4, w=7), r"the just-so story"),
+                B.Panel(B.pic("two_paths"), r"explains a thing, and its opposite"),
+                B.Panel(B.pair(B.pic("crystal"), B.pic("world")), r"predict first; compare cultures and species"),
+                B.Panel(B.pair(B.pic("shield_check"), D.bin_lorry()), r"some claims survive, many do not"),
+            ])
         self.clear_scene()
 
     def crow(self):

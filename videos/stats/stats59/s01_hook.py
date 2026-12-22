@@ -27,16 +27,17 @@ class Hook(LectureMixin, StatsScene):
         ), 12.4, 0.35, [0, -1.8, 0])
         with self.voiceover(
             (
-            "<bookmark mark='a'/> Sur and Candes developed a modern proportional-limit theory for logistic maximum "
-            'likelihood. In their Gaussian example with p over n equal to one-fifth and signal variance five, '
-            'estimates have an inflation factor about one point five, a larger noise scale than the textbook '
-            'prediction, and a rescaled likelihood-ratio law. A realized coefficient need not individually '
-            "overestimate its truth. <bookmark mark='b'/> Classical theory says that under regularity, "
-            "fixed-dimensional MLEs are asymptotically centered and normal, and Wilks's statistic has a chi-squared "
-            "limit. It does not claim every finite-sample MLE is unbiased. <bookmark mark='c'/> Those asymptotic "
-            "conclusions hold in a different limiting regime, with dimension fixed. <bookmark mark='d'/> When a "
-            'substantial fraction of observations is used to fit parameters, the proportional regime can better '
-            'describe the errors.'
+            "<bookmark mark='a'/> Fit a standard logistic regression with one variable for every five "
+            "observations, and the effects it reports can come out half as large again as the truth. Pragya Sur "
+            "and Emmanuel Candès worked out why in 2019. In their Gaussian example, with signal variance five, "
+            "the estimates are inflated by a factor of about one point five on average, though a single "
+            "coefficient need not be; the noise is larger than the textbook predicts, and the likelihood-ratio "
+            "test's law has to be rescaled. <bookmark mark='b'/> Classical theory says that under regularity, "
+            "fixed-dimensional MLEs are asymptotically centered and normal, and Wilks's statistic has a "
+            "chi-squared limit. <bookmark mark='c'/> Those conclusions hold in a different limit, with the number "
+            "of variables fixed while the data grow. <bookmark mark='d'/> When a substantial fraction of the "
+            "observations goes into fitting parameters, letting both grow together can describe the errors "
+            "better."
         )
         ) as vo:
             self.play(FadeIn(tl))

@@ -35,18 +35,6 @@ class Outro(VoiceoverScene):
         end_screen(self)
 
     def your_numbers(self):
-        head = heading(r"Your four numbers, \ checked")
-        rows = VGroup()
-        for n, q, ans, c in (
-                (r"1", r"heritability of schizophrenia in twin studies", r"about 80\%", PERSON),
-                (r"2", r"Vietnam veterans addicted again within a year of home", r"about 5\%", MODEL),
-                (r"3", r"children in the Danish vaccine study", r"657{,}461", SYMP),
-                (r"4", r"medication's advantage left at three years in the MTA trial", r"none", GOOD)):
-            rows.add(VGroup(label(n, font_size=30, color=c), wrapped_label(q, 6.8, 23, WHITE),
-                            label(ans, font_size=28, color=c)).arrange(RIGHT, buff=0.4))
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([0, 0.4, 0])
-        foot = wrapped_label(r"strong genes and strong settings; \ myths ended by plain tests; \ effects that fade", 12.0,
-                             22, YOU).to_edge(DOWN, buff=0.8)
         with self.voiceover(
             "First, your four numbers. <bookmark mark='a'/> The heritability of schizophrenia in twin studies: about "
             "eighty percent. Vietnam veterans addicted again within a year of coming home: about five percent. "
@@ -54,11 +42,13 @@ class Outro(VoiceoverScene):
             "And medication's advantage left at three years in the largest ADHD trial: none. "
             "<bookmark mark='b'/> Strong genes, and strong settings. Myths ended by plain tests. And effects that fade."
         ) as vo:
-            self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in rows], lag_ratio=0.8), run_time=8.0)
-            vo.wait_until("b")
-            self.play(FadeIn(foot))
+            B.numbers(self, vo, [
+                (B.pic("helix"), r"80\%", r"heritability, in twin studies"),
+                (D.plane(), r"5\%", r"addicted again within a year"),
+                (B.people(8, h=1.0, cols=4), r"657,461", r"Danish children, vaccine study"),
+                (B.pic("hourglass"), r"none", r"medication's edge left at 3 years"),
+            ], ["The heritability of", "Vietnam veterans addicted", "Children in the", "And medication's advantage"],
+                      r"strong genes, strong settings, fading effects", "b")
         self.clear_scene()
 
     def recap(self):
@@ -72,7 +62,7 @@ class Outro(VoiceoverScene):
             (B.pair(B.pic("repeat"), B.pic("lock")), r"wanting without liking", AUTH),
             (B.pic("spike"), r"a surge that cannot be learned away", MODEL),
             (D.ticket(), r"vouchers for clean samples", GOOD),
-            (B.pic("seal"), r"a fraud, retracted", SYMP),
+            (B.pic("reject"), r"a fraud, retracted", SYMP),
             (B.pair(D.schoolhouse(), B.pic("hourglass")), r"the youngest in the class", YOU),
         ]
         CUES = ["The hollow mask", "Schizophrenia has positive", "Antipsychotics block dopamine",

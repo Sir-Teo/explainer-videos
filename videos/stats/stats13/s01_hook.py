@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.industry import draw as D
+
 import numpy as np
 
 from videos.stats.stats13.common import *  # noqa: F403
@@ -107,27 +110,6 @@ class Hook(StatsScene):
         self.clear_scene()
 
     def questionnaire(self):
-        q1 = VGroup(
-            label(r"``No aphorism is more frequently repeated in connection with field trials, \ than that we must ask Nature",
-                  font_size=26),
-            label(r"few questions, \ or, \ ideally, \ one question, \ at a time. \ The writer is convinced that this view is",
-                  font_size=26),
-            label(r"wholly mistaken. \ Nature, \ he suggests, \ will best respond to a logical and carefully thought out",
-                  font_size=26),
-            label(r"questionnaire.''", font_size=26),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.18)
-        if q1.width > 12.6:
-            q1.width = 12.6
-        q1.move_to([0, 1.6, 0])
-        s1 = label(r"R. A. Fisher, \ ``The arrangement of field experiments'' \ (1926)", font_size=22, color=GREY_B).next_to(q1, DOWN, buff=0.25)
-        q2 = VGroup(label(r"``To consult the statistician after an experiment is finished is often merely to ask him", font_size=26, color=OBS),
-                    label(r"to conduct a post mortem examination. \ He can perhaps say what the experiment died of.''", font_size=26,
-                          color=OBS)).arrange(DOWN, aligned_edge=LEFT, buff=0.18)
-        if q2.width > 12.6:
-            q2.width = 12.6
-        q2.move_to([0, -1.4, 0])
-        s2 = label(r"R. A. Fisher, \ address to the Indian Statistical Congress \ (1938)", font_size=22, color=GREY_B).next_to(q2, DOWN, buff=0.25)
-        intro = label('Design the data to answer the scientific question', font_size=36)
         with self.voiceover(
             "Fisher's answer was not a cleverer analysis of the old records. It was to design the data. <bookmark mark='a'/> "
             "In 1926 he wrote: No aphorism is more frequently repeated in connection with field trials, than that we must ask "
@@ -137,10 +119,9 @@ class Hook(StatsScene):
             "finished is often merely to ask him to conduct a post mortem examination. He can perhaps say what the experiment "
             "died of. This part is about the questionnaire: how to design an experiment so that its answer is unambiguous."
         ) as vo:
-            self.play(FadeIn(intro))
-            vo.wait_until("a")
-            self.play(FadeOut(intro), run_time=0.25)
-            self.play(FadeIn(q1, lag_ratio=0.1), FadeIn(s1), run_time=3.0)
-            vo.wait_until("b")
-            self.play(FadeIn(q2), FadeIn(s2))
+            B.storyboard(self, vo, "ab", [
+                B.Panel(B.pic("field_plots"), r"design the data"),
+                B.Panel(B.pair(B.pic("speech"), B.pic("clipboard")), r"``a carefully thought out questionnaire''"),
+                B.Panel(B.pair(D.hearse(), B.pic("clipboard")), r"too late: a ``post mortem''"),
+            ])
         self.clear_scene()

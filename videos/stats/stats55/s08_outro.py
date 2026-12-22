@@ -32,7 +32,7 @@ class Outro(StatsScene):
             (D.storm(), r"records grow like a log", PROBC),
             (B.pic("betting"), r"fair, and still lost", PROBC),
             (D.trophy(), r"best, not at the floor", ESTC5),
-            (B.pic("seal"), r"unbeaten in one dimension", ESTC5),
+            (B.pic("shield_check"), r"unbeaten in one dimension", ESTC5),
             (B.pic("water_pump"), r"Snow, by the numbers", TESTC5),
             (D.race_car(), r"who needs less data?", TESTC5),
             (B.pic("conformal"), r"the whole curve at once", EMPC),

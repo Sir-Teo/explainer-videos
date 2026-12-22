@@ -1,0 +1,14 @@
+# film | title of the cut | words on the thumbnail | the film's scenes, in order (the end frame is added)
+# A cut is one story of a film, told whole in under ten minutes: the hook, then the chapter or two that answer it.
+econ26 | Why a Healthy Bank Can Fail by Friday | GONE BY / FRIDAY | Hook DD Run Cures
+psych2 | How One Student Beat the Clever Horse | THIRTEEN / EXPERTS / MISSED IT | Hook Pfungst
+stats9 | Six Serial Numbers, One Tank Factory | SIX TANKS / HOW MANY / MORE? | Hook Recipes
+cs33 | 20 Ways to Run Two Threads, 18 of Them Wrong | 18 OF 20 / WRONG | Hook Race Mutex
+econ13 | Why Good Used Cars Never Reach the Market | WHERE ARE / THE GOOD / ONES? | Hook Lemons Fixes
+psych8 | Why Scanning a Dead Salmon Found Brain Activity | 100,000 / TESTS | Hook Tests
+stats41 | Where Would You Put the Armour? | ARMOUR / WHERE? | Hook Mechanisms
+econ45 | Why Your Plans and Your Choices Disagree | $100 NOW / OR $110? | Hook Present Commitment
+cs30 | How to Agree on a Secret While Everyone Listens | A SECRET / IN PUBLIC | Hook Groups DiffieHellman
+psych24 | Four Cards, One Rule: Which Do You Turn? | E K 4 7 / WHICH? | Hook Content
+stats18 | How a Huge Poll Can Be Worth Six People | WORTH / SIX | Hook WhatWentWrong Meng
+econ68 | What New York's Toll Changed, and What It Didn't | $9 / LATER | Hook Design Estimates

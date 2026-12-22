@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.industry import draw as D
+
 from videos.psychology.psych48.common import *  # noqa: F403
 
 
@@ -19,20 +22,6 @@ class Levels(VoiceoverScene):
         self.clear_scene()
 
     def rational(self):
-        head = heading(r"Rational analysis")
-        steps = VGroup()
-        for k, (txt, c) in enumerate((
-                (r"state the goal the mind is trying to achieve", WHITE),
-                (r"describe the environment it works in, \ with its statistics", SYMP),
-                (r"make minimal assumptions about its limits", MODEL),
-                (r"derive the optimal behaviour, \ and compare it with people", GOOD),
-                (r"if they differ, \ revise the goal, \ the environment or the limits, \ not the optimality", PERSON))):
-            steps.add(VGroup(label(rf"{k + 1}", font_size=26, color=c), wrapped_label(txt, 10.6, 22, WHITE))
-                      .arrange(RIGHT, buff=0.4))
-        steps.arrange(DOWN, aligned_edge=LEFT, buff=0.38).move_to([0, 0.2, 0])
-        foot = wrapped_label(r"Anderson and Schooler, \ 1991: \ memory's forgetting curve matches how often information "
-                             r"is needed again; \ Marr's computational level, \ made a method (Part 1)", 12.0, 20,
-                             YOU).move_to([0, -2.6, 0])
         tag = published_tag(r"Anderson (1990)")
         with self.voiceover(
             "Fitting asks how; another tradition asks why. <bookmark mark='a'/> John Anderson's rational analysis "
@@ -43,12 +32,15 @@ class Levels(VoiceoverScene):
             "<bookmark mark='f'/> With Lael Schooler, in 1991, Anderson showed that memory's forgetting curve matches "
             "how often information is needed again in the world. It's Marr's computational level, made a method."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcde", steps):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
-            vo.wait_until("f")
-            self.play(FadeIn(foot))
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.pair(D.gear(), B.pic("target")), r"fitting asks how; this asks why"),
+                B.Panel(B.pic("target"), r"the goal"),
+                B.Panel(B.pic("world"), r"the world it works in"),
+                B.Panel(B.pic("slots"), r"as few limits as possible"),
+                B.Panel(B.pair(D.trophy(), D.person()), r"the best behaviour, against people's"),
+                B.Panel(B.pic("repeat"), r"a mismatch: revise the setting, not the optimum"),
+                B.Panel(B.pair(D.bookshelf(), B.pic("hourglass")), r"memory fades as fast as the world stops asking"),
+            ], tag=tag)
         self.clear_scene()
 
     def resource(self):

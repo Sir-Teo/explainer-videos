@@ -28,12 +28,11 @@ class Hook(WatchScene):
                     color=COST).to_edge(DOWN, buff=0.4)
         with self.voiceover(
             (
-            "This ledger prices the same word-counting task on thirty novels. <bookmark mark='a'/> Act Two "
-            "improved the machine: pipeline, out-of-order execution, caches and four cores. Act Three added a "
-            "compiler, a type system and a runtime. These rows combine measured small runs with the stated corpus "
-            "projections. <bookmark mark='b'/> The best projected time so far is about twelve seconds on four "
-            "cores. The search algorithm is still the same. Act Four asks how much changing that algorithm can "
-            "buy."
+            "Count every word in thirty novels. <bookmark mark='a'/> For nine parts we've made the machine faster "
+            "at it: a pipeline, out-of-order execution, caches and four cores; then a compiler, a type system and "
+            "a runtime. These rows combine small measured runs with projections to all thirty novels. <bookmark "
+            "mark='b'/> The best so far is about twelve seconds, on four cores. And all that time, the way we "
+            "search for a word hasn't changed. What if we changed that instead?"
         )
         ) as vo:
             self.play(FadeIn(head), FadeIn(tab.axis),

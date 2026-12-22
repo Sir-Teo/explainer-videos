@@ -38,13 +38,13 @@ class Hook(WatchScene):
                   color=HEAD),
         ).arrange(DOWN, buff=0.22).to_edge(DOWN, buff=0.5)
         with self.voiceover(
-            "Here are two loops that add up n numbers. <bookmark mark='a'/> The first walks an array in order. "
-            "<bookmark mark='b'/> The second follows a linked list with nodes shuffled through an allocated "
-            "pool. <bookmark mark='c'/> Both compute the same sum in linear time. That asymptotic classification "
-            "leaves constants and the memory-access pattern unspecified. <bookmark mark='d'/> Contiguous "
-            'accesses can benefit from cache lines and prefetching, while following pointers creates '
-            'dependencies between addresses. Those mechanisms motivate the experiment; elapsed time alone does '
-            'not measure cache misses or identify their individual contributions.'
+            f"Here are two loops that add up the same numbers. On this machine, at sixteen million of them, one "
+            f"takes about {round(load('hook')['rows'][-1]['ratio'])} times as long. <bookmark mark='a'/> The first "
+            f"walks an array in order. <bookmark mark='b'/> The second follows a linked list whose nodes are "
+            f"scattered through memory. <bookmark mark='c'/> Both do the same additions, and both are linear time. "
+            f"Big O can't tell them apart. <bookmark mark='d'/> But memory in a row can be fetched ahead of time, "
+            f"while a pointer has to arrive before you know where to go next. That's the likely reason; the "
+            f"stopwatch alone doesn't prove it."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

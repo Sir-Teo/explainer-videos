@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.industry import draw as D
+
 from explainer.stats import museum
 from videos.stats.stats35.common import *  # noqa: F403
 
@@ -45,19 +48,6 @@ class Hook(StatsScene):
         self.clear_scene()
 
     def designs(self):
-        left = VGroup(label(r"\textbf{the observed-control design}", font_size=26, color=MISSC),
-                      label(r"the National Foundation's plan", font_size=22, color=GREY_A),
-                      label(r"vaccinate second-graders whose parents consent", font_size=22),
-                      label(r"controls: \ first- and third-graders", font_size=22),
-                      label(r"no placebo; \ doctors know who was vaccinated", font_size=22, color=GREY_A)).arrange(DOWN, aligned_edge=LEFT, buff=0.28)
-        right = VGroup(label(r"\textbf{the randomized design}", font_size=26, color=BANDC),
-                       label(r"insisted on by Francis and state health officers", font_size=22, color=GREY_A),
-                       label(r"among children whose parents consent:", font_size=22),
-                       label(r"a coin decides: \ vaccine or salt-water placebo", font_size=22),
-                       label(r"double blind: \ neither family nor doctor knows", font_size=22, color=GREY_A)).arrange(DOWN, aligned_edge=LEFT, buff=0.28)
-        cols = VGroup(left, right).arrange(RIGHT, buff=1.0, aligned_edge=UP).move_to([0, 0.3, 0])
-        if cols.width > 13.0:
-            cols.width = 13.0
         with self.voiceover(
             "<bookmark mark='a'/> The National Foundation for Infantile Paralysis, which had funded the vaccine, proposed "
             "an observed-control design: vaccinate the second-graders whose parents consented, and compare them with the "
@@ -68,10 +58,10 @@ class Hook(StatsScene):
             "doctors knew which was which. The compromise was to run both: the observed-control design in some states, "
             "the randomized one in others."
         ) as vo:
-            vo.wait_until("a")
-            self.play(FadeIn(left))
-            vo.wait_until("b")
-            self.play(FadeIn(right))
+            B.storyboard(self, vo, "ab", [
+                B.Panel(B.pair(D.schoolhouse(), B.people(8, h=1.0, cols=4)), r"offer it to one class, compare the next: no placebo"),
+                B.Panel(B.pair(B.pic("shuffle"), B.pic("shield_check")), r"draw lots: vaccine or salt water, and nobody knows"),
+            ])
         self.clear_scene()
 
     def table(self):

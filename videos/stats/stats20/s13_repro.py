@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+
 from videos.stats.stats20.common import *  # noqa: F403
 
 
@@ -170,25 +172,13 @@ class Reproducibility(StatsScene):
         self.clear_scene()
 
     def checklist(self):
-        items = [r"question $\to$ estimand, \ in writing", r"design and weights understood", r"cleaning in code, \ logged",
-                 r"exploration before modelling", r"a plan fixed before results", r"checks that could change the answer",
-                 r"uncertainty from the design", r"sensitivity: \ every fork shown", r"measurement error faced",
-                 r"causal claims only with a design for them", r"the pipeline checked where the truth is known",
-                 r"one honest page", r"reproducible, \ private, \ fair"]
-        rows = VGroup(*[label(rf"$\checkmark$ \ {t}", font_size=22, color=HIT if i % 2 == 0 else WHITE) for i, t in enumerate(items)])
-        cols = VGroup(VGroup(*rows[:7]).arrange(DOWN, aligned_edge=LEFT, buff=0.34),
-                      VGroup(*rows[7:]).arrange(DOWN, aligned_edge=LEFT, buff=0.34)).arrange(RIGHT, buff=0.8, aligned_edge=UP)
-        head = label(r"An analysis, \ in thirteen checks", font_size=34).to_edge(UP, buff=0.5)
-        cols.next_to(head, DOWN, buff=0.5)
-        if cols.width > 13:
-            cols.width = 13
         with self.voiceover(
             "<bookmark mark='a'/> Here is the whole capstone as a checklist of thirteen items, one per chapter: from the "
             "estimand to the design, cleaning, exploration, the plan and its checks, uncertainty, sensitivity, measurement, "
             "causation, the World, the page, and reproducibility. Every analysis you do from now on can be held against it."
         ) as vo:
-            self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in rows], lag_ratio=0.4), run_time=12.0)
+            B.storyboard(self, vo, "a", [
+                B.Panel(B.pic("clipboard"), r"thirteen checks for every analysis"),
+            ])
         self.wait(2.0)
         self.clear_scene()

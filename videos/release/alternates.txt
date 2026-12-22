@@ -1,0 +1,19 @@
+# film | another title | other words | another picture     (two rows a film at most: YouTube tests up to three)
+# YouTube Studio's "Test & compare" shows each version to a share of viewers for up to two weeks and keeps the one that
+# holds the most watch time.  Each row here differs from the film's own row in what it promises, not in its wording.
+econ26 | The Day Customers Took Out $42 Billion | $42 BILLION / IN A DAY | bank_building
+econ26 | Why Your Bank Doesn't Have Your Money | WHERE'S / YOUR / MONEY? | hourglass
+psych2 | The Horse Who Read People, Not Numbers | HE CAN'T / COUNT | eye
+psych2 | How to Catch a Clue Nobody Knows They Give | THE HORSE / KNEW | horse
+stats9 | The Serial Numbers That Out-Guessed the Spies | SPIES 1,550 / TRUTH 342 | army_tank
+stats9 | How to Count What You Can't See | COUNT THE / UNSEEN | magnifier
+cs33 | Four Threads Counted to 40 Million. They Got 10. | 40 MILLION? / 10 | threads
+cs33 | The Bug That Testing Almost Never Finds | PASSED / EVERY TEST | threads
+econ13 | The "Trivial" Paper That Won a Nobel Prize | REJECTED / 3 TIMES | car
+econ13 | How Bad Goods Drive Out Good Ones | BAD CARS / WIN | reject
+psych8 | Can a Brain Scan Read Your Mind? | THIS IS NOT / A PHOTO | brain
+psych8 | The Fish That Embarrassed Brain Imaging | A FISH / THAT THINKS? | fish
+stats41 | The Data You Never Get to See | THE MISSING / PLANES | bomber
+stats41 | Armour the Planes Where They Weren't Hit | NO HOLES / HERE | bomber
+econ45 | You Are Paying Not to Go to the Gym | $17 / A VISIT | dumbbell
+econ45 | The Person You Plan to Be Never Shows Up | TOMORROW, / I PROMISE | calendar

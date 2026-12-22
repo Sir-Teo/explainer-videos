@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats4.common import *  # noqa: F403
@@ -160,16 +162,6 @@ class Projection(StatsScene):
         self.clear_scene()
 
     def eigen(self):
-        d = load("projection")
-        rows = VGroup(
-            MathTex(r"P\mathbf v = \mathbf v \quad \text{for } \mathbf v \text{ in the plane}", font_size=32, color=SPACE),
-            MathTex(r"P\mathbf n = \mathbf 0 \quad \text{for } \mathbf n \perp \text{the plane}", font_size=32, color=RES),
-            MathTex(rf"\text{{eigenvalues: }} {', '.join(f'{v:.0f}' for v in np.round(d['eig']))},\qquad "
-                    rf"\operatorname{{rank}} P = \operatorname{{tr}} P = {d['trace']:.0f}", font_size=32, color=EIG),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).move_to([0, 0.6, 0])
-        take = label(r"a projection preserves its subspace and removes the perpendicular component", font_size=28,
-                     color=S.ACCENT).to_edge(DOWN, buff=0.8)
-        intro = label('Preserve a subspace, remove its complement', font_size=36)
         with self.voiceover(
             "The eigenvalues of a projection now make geometric sense. <bookmark mark='a'/> Every vector already in "
             "the plane is left alone: eigenvalue one. <bookmark mark='b'/> Every vector at right angles to the plane "
@@ -177,13 +169,12 @@ class Projection(StatsScene):
             "zero, and its rank, the dimension of the plane, equals its trace. Ones on the subspace, zeros off it: "
             "that's all a projection is."
         ) as vo:
-            self.play(FadeIn(intro))
-            for k, m in enumerate("abc"):
-                vo.wait_until(m)
-                if k == 0:
-                    self.play(FadeOut(intro), run_time=0.25)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
-            self.play(FadeIn(take))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.pair(B.pic("light_bulb"), B.pic("orient")), r"what a projection's eigenvalues mean"),
+                B.Panel(B.VGroup(B.Polygon([-3, -0.8, 0], [1.6, -0.8, 0], [3, 0.8, 0], [-1.6, 0.8, 0], color="#5AC8FA", fill_opacity=0.35), B.Arrow([-0.6, -0.2, 0], [1.6, 0.35, 0], buff=0, color="#4CD98A", stroke_width=12)), r"in the plane: left alone, eigenvalue 1"),
+                B.Panel(B.VGroup(B.Polygon([-3, -0.8, 0], [1.6, -0.8, 0], [3, 0.8, 0], [-1.6, 0.8, 0], color="#5AC8FA", fill_opacity=0.35), B.Arrow([0, 0, 0], [0, 2.4, 0], buff=0, color="#FF7A7A", stroke_width=12), B.Dot([0, 0, 0], radius=0.14, color="#FFD166")), r"at right angles: sent to 0"),
+                B.Panel(B.say_(r"$1,\ 1,\ 0 \quad\to\quad \mathrm{rank} = \mathrm{trace} = 2$", size=90), r"ones on the plane, zeros off it"),
+            ])
         self.clear_scene()
 
     def anova(self):

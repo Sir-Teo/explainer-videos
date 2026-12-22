@@ -52,3 +52,13 @@ def test_every_film_ends_on_the_end_screen(series):
         made = next(f for c in tree.body if isinstance(c, ast.ClassDef) and c.name == scene
                     for f in c.body if getattr(f, "name", "") == "construct")
         assert ast.unparse(made.body[-1]) == "end_screen(self)", f"{series} {n}"
+
+
+def test_the_alternatives_and_the_cuts_can_be_presented():
+    assert kit.extra_problems() == []
+
+
+def test_chapters_are_as_youtube_takes_them():
+    said = kit.chapter_list("0:02 Hook\n0:09 Too short\n1:40 1. One\n61:05 2. Two\n61:10 Too close\n")
+    assert said == "Chapters\n0:00 Hook\n1:40 1. One\n1:01:05 2. Two"
+    assert kit.chapter_list("0:00 Hook\n5:00 1. One\n") == ""

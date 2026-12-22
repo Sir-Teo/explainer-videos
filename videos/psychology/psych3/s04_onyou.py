@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.industry import draw as D
+
 from videos.psychology.psych3.common import *  # noqa: F403
 
 
@@ -95,21 +98,6 @@ class OnYou(VoiceoverScene):
         self.clear_scene()
 
     def why(self):
-        head = heading(r"Why it fits everyone, and what that costs")
-        rows = VGroup()
-        for title, text, color in (
-                (r"true of nearly everybody", r"``You have a tendency to be critical of yourself.''", GROUP_A),
-                (r"says a thing and its opposite", r"``At times you are extroverted \dots\ at other times introverted.''",
-                 GROUP_B),
-                (r"mostly flattering", r"``A great deal of unused capacity.''", TRUE)):
-            rows.add(VGroup(label(title, font_size=38, color=color), label(text, font_size=32, color=GREY_A))
-                     .arrange(DOWN, aligned_edge=LEFT, buff=0.12))
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([0, 0.85, 0])
-        lesson = VGroup(
-            label(r"``It fits me'' is not evidence that a test measures anything.", font_size=32, color=P.ACCENT),
-            label(r"A measurement has to tell people apart: \ if everyone gets the same answer, nothing was "
-                  r"measured.", font_size=28, color=WHITE),
-        ).arrange(DOWN, buff=0.2).to_edge(DOWN, buff=0.55)
         with self.voiceover(
             "Why does it work? <bookmark mark='a'/> Look at how the statements are built. Some are true of nearly "
             "everybody. <bookmark mark='b'/> Some say a thing and its opposite, so one half is bound to fit. "
@@ -122,12 +110,12 @@ class OnYou(VoiceoverScene):
             "seventy kilos for everyone who steps on it is always plausible, and it weighs nothing. That idea, "
             "differences between people, is where the theory of test scores begins."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abc", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
-            vo.wait_until("d")
-            self.play(FadeIn(lesson[0], shift=UP * 0.15))
-            vo.wait_until("e")
-            self.play(FadeIn(lesson[1]))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(D.newspaper(), D.person()), r"why did it fit you?"),
+                B.Panel(B.pair(B.people(8, h=1.0, cols=4), h=3.4, w=7), r"true of nearly everybody"),
+                B.Panel(B.pic("two_paths"), r"says a thing, and its opposite"),
+                B.Panel(B.pair(D.trophy(), D.person()), r"flattering, so easy to accept"),
+                B.Panel(B.crossed(B.pic("ruler")), r"feeling that it fits is not evidence"),
+                B.Panel(B.named(B.people(4, h=1.8), r"70 kg \quad 70 kg \quad 70 kg \quad 70 kg", size=48), r"a measurement has to tell people apart"),
+            ])
         self.clear_scene()

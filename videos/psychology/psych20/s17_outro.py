@@ -37,7 +37,7 @@ class Outro(VoiceoverScene):
         items = [
             (B.pair(B.pic("hourglass"), D.book()), r"savings outlive recall", WORD),
             (B.pic("u_curve"), r"the first and the last", WORD),
-            (D.chain(), r"one word brings its neighbour", CTX),
+            (B.pic("links"), r"one word brings its neighbour", CTX),
             (B.pair(B.pic("key"), B.pic("lock")), r"study must match the test", CUE),
             (D.sailboat(), r"the divers did not replicate", LOST),
             (B.pic("bucket"), r"a buffer gives both ends", SAM),

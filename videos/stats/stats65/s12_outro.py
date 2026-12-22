@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.industry import draw as D
+
 from explainer.endscreen import end_screen
 from videos.stats.stats65.common import *  # noqa: F403
 
@@ -27,18 +30,6 @@ class Outro(LectureMixin, StatsScene):
         st = {(x["mu"], x["gamma"], x["method"]): x for x in load("study")["rows"]}
         nh = load("nhanes")
         held = sum(1 for x in st.values() if x["coverage"] >= x["bound"] - 3 * x["mcse"])
-        items = [
-            (r"the question: \ coverage of weighted conformal with estimated weights", THESISC),
-            (r"the theorem: \ loss $\le \mathrm{TV}(P_{\hat w}, Q)$, \ with weights fixed in advance", THESISC),
-            (rf"the study: \ estimates compatible with bound in {held} of {len(st)} cells", HONC),
-            (rf"NHANES: \ 73\% unweighted, \ {100 * nh['coverage']['estimated']:.0f}\% with estimated weights", ESTC),
-            (r"open: \ cross-fitted weights, \ and a bound that sees the scores", S.ACCENT),
-        ]
-        rows = VGroup(*[label(t, font_size=27, color=c) for t, c in items]).arrange(DOWN, aligned_edge=LEFT, buff=0.42)
-        if rows.width > 12.8:
-            rows.width = 12.8
-        head = label(r"The dissertation, \ in five lines", font_size=38).to_edge(UP, buff=0.5)
-        rows.next_to(head, DOWN, buff=0.6)
         with self.voiceover(
             f"<bookmark mark='a'/> The dissertation in five lines. A question that matters to every deployed model whose "
             f"population drifts. A teaching theorem, conditional on independently trained weights and score model: coverage falls by at most a total variation "
@@ -47,13 +38,11 @@ class Outro(LectureMixin, StatsScene):
             f"{100 * nh['coverage']['estimated']:.0f} percent. <bookmark mark='c'/> And what is still open: weights "
             f"estimated on the same data, and a sharper bound that looks at the scores as well as the covariates."
         ) as vo:
-            self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(FadeIn(rows[0]), FadeIn(rows[1]))
-            vo.wait_until("b")
-            self.play(FadeIn(rows[2]), FadeIn(rows[3]))
-            vo.wait_until("c")
-            self.play(FadeIn(rows[4]))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.pair(B.pic("stream"), B.pic("shield_check")), r"a bound for models whose world drifts"),
+                B.Panel(B.pair(B.pic("exam"), D.hospital()), r"tested on the World, used on NHANES"),
+                B.Panel(B.say_(r"?", size=320), r"what is still open"),
+            ])
         self.wait(1.0)
         self.clear_scene()
 

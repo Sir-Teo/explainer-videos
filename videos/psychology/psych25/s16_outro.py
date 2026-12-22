@@ -36,7 +36,7 @@ class Outro(VoiceoverScene):
     def recap(self):
         items = [
             (B.pic("dots_motion"), r"speed or accuracy?", SPEED),
-            (B.pic("growth_line"), r"a constant cost per bit", BOUND),
+            (B.pic("straight"), r"a constant cost per bit", BOUND),
             (B.pic("two_trends"), r"slower, and more accurate", CAREFUL),
             (B.pic("skew"), r"skewed: use the quantiles", EVIDENCE),
             (B.pic("betting"), r"add evidence up to a line", BOUND),

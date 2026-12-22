@@ -36,18 +36,6 @@ class Outro(VoiceoverScene):
         end_screen(self)
 
     def your_numbers(self):
-        head = heading(r"Your four numbers, \ checked")
-        rows = VGroup()
-        for n, q, ans, c in (
-                (r"1", r"share who would push the man, \ average of 42 countries", r"51\%", PERSON),
-                (r"2", r"countries where Switch $>$ Loop $>$ Footbridge", r"all 42", WEST),
-                (r"3", r"babies who chose the helper in ManyBabies 4", r"49\%", GOOD),
-                (r"4", r"how often effects differed between WEIRD and less WEIRD samples", r"rarely", WORLD)):
-            rows.add(VGroup(label(n, font_size=30, color=c), wrapped_label(q, 6.8, 23, WHITE),
-                            label(ans, font_size=28, color=c)).arrange(RIGHT, buff=0.4))
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([0, 0.4, 0])
-        foot = wrapped_label(r"the structure travels more often than the level, \ and the questionnaires less often "
-                             r"than either", 12.0, 22, YOU).to_edge(DOWN, buff=0.8)
         with self.voiceover(
             "First, your four numbers. <bookmark mark='a'/> The share who would push the man, averaged over forty-"
             "two countries: fifty-one percent. The countries where Switch beat Loop and Loop beat Footbridge: all "
@@ -56,19 +44,21 @@ class Outro(VoiceoverScene):
             "structure of a judgment travels more often than its level, and the questionnaires less often than "
             "either."
         ) as vo:
-            self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in rows], lag_ratio=0.8), run_time=8.0)
-            vo.wait_until("b")
-            self.play(FadeIn(foot))
+            B.numbers(self, vo, [
+                (B.pic("trolley"), r"51\%", r"would push the man"),
+                (B.pic("world"), r"42 of 42", r"Switch beat Loop beat Footbridge"),
+                (B.pic("cradle"), r"49\%", r"babies chose the helper: chance"),
+                (B.people(8, h=1.0, cols=4), r"rarely", r"did WEIRD and other samples differ"),
+            ], ["The share who", "The countries where", "The babies who", "And how often"],
+                      r"the structure travels better than the level", "b")
         self.clear_scene()
 
     def recap(self):
         items = [
             (B.pic("world"), r"samples mostly WEIRD", PERSON),
             (B.pic("steps"), r"even an illusion varies", WEST),
-            (B.pair(D.person(), D.crowd()), r"two kinds of self", WORLD),
-            (B.pair(D.wheat(), D.chain()), r"rice, mobility, kinship", GOOD),
+            (B.pair(D.person(), B.people(8, h=1.0, cols=4)), r"two kinds of self", WORLD),
+            (B.pair(D.wheat(), B.pic("links")), r"rice, mobility, kinship", GOOD),
             (B.pic("heights"), r"compared with whom?", MODEL),
             (B.pic("two_crowds"), r"alike within, different between", MODEL),
             (B.pair(D.trophy(), B.pic("repeat")), r"prestige spreads the useless", WORLD),

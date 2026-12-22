@@ -28,7 +28,14 @@ class Hook(LectureMixin, StatsScene):
             label(r"a test set is a sample from one distribution; \ deployment is another", font_size=26, color=NAIVEC),
         ), 12.4, 0.35, [0, -1.8, 0])
         with self.voiceover(
-            "<bookmark mark='a'/> Recht, Roelofs, Schmidt and Shankar rebuilt ImageNet's test set in 2019. On their MatchedFrequency collection the evaluated classifiers lost eleven to fourteen percentage points of top-one accuracy. Other collection variants gave different gaps. <bookmark mark='b'/> Improvements on the old benchmark generally transferred to the new one. Preserved rankings alone do not rule out adaptive overfitting. <bookmark mark='c'/> The result shows that apparently similar collection procedures can produce consequential distribution differences. <bookmark mark='d'/> A test set samples one collection process; deployment may use another."
+            "<bookmark mark='a'/> Take a set of well-known image classifiers and test them on new photographs, "
+            "gathered much as the old ones were. They lose eleven to fourteen percentage points of accuracy. "
+            "Benjamin Recht, Rebecca Roelofs, Ludwig Schmidt and Vaishaal Shankar did it in 2019, by rebuilding "
+            "ImageNet's test set. That's their MatchedFrequency collection; other ways of choosing the pictures "
+            "gave different gaps. <bookmark mark='b'/> Improvements on the old benchmark generally transferred to "
+            "the new one. Preserved rankings alone do not rule out adaptive overfitting. <bookmark mark='c'/> But "
+            "procedures that look the same can produce data that differ enough to matter. <bookmark mark='d'/> A "
+            "test set samples one way of collecting; the world you deploy in may use another."
         ) as vo:
             self.play(FadeIn(tl))
             vo.wait_until("a")

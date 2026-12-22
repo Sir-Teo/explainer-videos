@@ -57,14 +57,15 @@ class Hook(WatchScene):
         cols = VGroup(note("time sample / example", font_size=18).move_to([-0.5, table.get_top()[1] + 0.35, 0]),
                       note("scaled reference time", font_size=18).move_to([3.0, table.get_top()[1] + 0.35, 0]))
         with self.voiceover(
-            "Start with the measured pointer-chase times on this host. To make them tangible, scale them using a "
-            " two-point-eight-gigahertz reference clock. "
-            "<bookmark mark='a'/> <bookmark mark='b'/> Small working sets usually find nearby cache storage. <bookmark "
-            "mark='c'/> Larger sets expose further changes in effective access time. <bookmark mark='d'/> The "
-            "largest random walks can include cache misses, address translation and other system effects. Their "
-            "timing alone cannot separate those causes. <bookmark mark='e'/> The storage-device rows are rough "
-            "access-latency examples, not measurements from this host. Read the labels and units before comparing "
-            "the scaled times."
+            f"How far away is a piece of data? Suppose one cycle of a processor lasted one second. <bookmark "
+            f"mark='a'/> <bookmark mark='b'/> Then a value picked at random from a small table is about "
+            f"{round(pts[16 << 10] * ghz)} seconds away, and from a larger one, {round(pts[256 << 10] * ghz)}. "
+            f"<bookmark mark='c'/> From two megabytes, about {round(pts[2 << 20] * ghz / 60)} minutes. <bookmark "
+            f"mark='d'/> From half a gigabyte, {round(pts[512 << 20] * ghz / 60)} minutes, for a single number. "
+            f"Those are times measured on this machine, scaled to a two-point-eight-gigahertz clock; caches, "
+            f"address translation and the rest of the system all have a share in them, and the timing alone can't "
+            f"say how much. <bookmark mark='e'/> And a spinning disk, as a rough example rather than a "
+            f"measurement, is months away."
         ) as vo:
             self.play(FadeIn(head), FadeIn(cols))
             for mk, idx in zip("abcde", ([0], [1, 2], [3], [4, 5], [6, 7])):

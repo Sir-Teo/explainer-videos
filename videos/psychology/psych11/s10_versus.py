@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.industry import draw as D
+
 import numpy as np
 
 from videos.psychology.psych11.common import *  # noqa: F403
@@ -23,28 +26,6 @@ class Versus(VoiceoverScene):
         self.clear_scene()
 
     def two(self):
-        d = load("fechner")
-        head = heading(r"Same Weber, \ two assumptions")
-        left = VGroup(
-            label(r"Fechner", font_size=36, color=FECHC),
-            wrapped_label(r"every just noticeable step is the same amount of sensation", 5.4, 29, WHITE),
-            MathTex(r"\Delta S = \text{const}", font_size=40, color=FECHC),
-            MathTex(r"\frac{dS}{dI} \propto \frac{1}{I}", font_size=40),
-            MathTex(r"S \propto \ln I", font_size=48, color=THRESH),
-        ).arrange(DOWN, buff=0.35)
-        right = VGroup(
-            label(r"Ekman, \ for Stevens", font_size=36, color=STEVC),
-            wrapped_label(r"every step is a fixed share of the sensation already there", 5.4, 29, WHITE),
-            MathTex(r"\Delta S = c\,S", font_size=40, color=STEVC),
-            MathTex(r"\frac{dS}{S} = \frac{c}{k}\,\frac{dI}{I}", font_size=40),
-            MathTex(r"S \propto I^{\,c/k}", font_size=48, color=THRESH),
-        ).arrange(DOWN, buff=0.35)
-        for g in (left, right):
-            if g[1].width > 5.8:
-                g[1].width = 5.8
-        left.move_to([-3.4, 0.0, 0])
-        right.move_to([3.4, 0.0, 0])
-        both = MathTex(r"\text{both start from Weber:}\ \ \Delta I = k\,I", font_size=34, color=WEBERC).to_edge(DOWN, buff=0.5)
         with self.voiceover(
             "Here's the quarrel, and it fits on one screen. Both sides accept Weber's law. "
             "<bookmark mark='a'/> Fechner assumed every just noticeable step is the same amount of "
@@ -55,13 +36,12 @@ class Versus(VoiceoverScene):
             "<bookmark mark='c'/> The same Weber's law, and two laws of sensation. What decides between "
             "them is not the steps, but an assumption about what a step is worth."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(both))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(x, shift=DOWN * 0.1) for x in left], lag_ratio=0.5), run_time=4.0)
-            vo.wait_until("b")
-            self.play(LaggedStart(*[FadeIn(x, shift=DOWN * 0.1) for x in right], lag_ratio=0.5), run_time=4.0)
-            vo.wait_until("c")
-            self.play(Indicate(left[-1], color=WHITE), Indicate(right[-1], color=WHITE))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.pair(D.scales(), h=3.4, w=7), r"both sides accept Weber's law"),
+                B.Panel(B.pair(B.pic("steps"), B.say_(r"$S = k\log I$")), r"Fechner: every step feels the same"),
+                B.Panel(B.pair(B.pic("growth_line"), B.say_(r"$S = I^{\,n}$")), r"Stevens: every step is a fixed share"),
+                B.Panel(B.pair(B.pic("two_paths"), B.pic("ruler")), r"what is a step worth?"),
+            ])
         self.clear_scene()
 
     def curves(self):

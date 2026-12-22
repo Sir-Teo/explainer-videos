@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats5.common import *  # noqa: F403
@@ -138,16 +140,7 @@ class Measures(StatsScene):
 
     def monotone(self):
         e = load("extras")["mono"]
-        rows = VGroup(
-            label(r"800 of the World's fathers and sons; \ then replace the son's height by $e^{(\text{height} - 170)/6}$", font_size=24,
-                  color=GREY_A),
-            MathTex(rf"\text{{Pearson: }} {e['p_raw']:.3f} \to {e['p_exp']:.3f}", font_size=32, color=S.EST),
-            MathTex(rf"\text{{Spearman: }} {e['s_raw']:.3f} \to {e['s_exp']:.3f}", font_size=32, color=S.LIK),
-            MathTex(rf"\text{{Kendall: }} {e['k_raw']:.3f} \to {e['k_exp']:.3f}", font_size=32, color=S.ACCENT),
-            label(r"an increasing transformation keeps the order, \ so the ranks, \ so the copula", font_size=26, color=S.ACCENT),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).move_to([0, 0.3, 0])
         tag = simulated_tag()
-        intro = label('Increasing transformations keep the order', font_size=36)
         with self.voiceover(
             "Here's that invariance, measured. <bookmark mark='a'/> Take eight hundred of the World's fathers and "
             "sons, and then distort the son's height through an exponential: same order, different scale. "
@@ -156,15 +149,11 @@ class Measures(StatsScene):
             "<bookmark mark='d'/> An increasing transformation preserves order, so it preserves ranks and the copula, "
             "and rank correlations measure only that."
         ) as vo:
-            self.play(FadeIn(intro))
-            self.play(FadeIn(tag))
-            vo.wait_until("a")
-            self.play(FadeOut(intro), run_time=0.25)
-            self.play(FadeIn(rows[0]))
-            vo.wait_until("b")
-            self.play(FadeIn(rows[1]))
-            vo.wait_until("c")
-            self.play(FadeIn(rows[2:4]))
-            vo.wait_until("d")
-            self.play(FadeIn(rows[4]))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("ruler"), B.pic("heights")), r"that invariance, measured"),
+                B.Panel(B.pair(B.pic("growth_line"), B.pic("heights")), r"stretch the scale, keep the order"),
+                B.Panel(B.bars([(e["p_raw"], rf"{e['p_raw']:.2f}", r"before", "#5AC8FA"), (e["p_exp"], rf"{e['p_exp']:.2f}", r"after", "#FF7A7A")]), r"Pearson's correlation drops"),
+                B.Panel(B.pair(B.pic("steps"), B.pic("lock")), r"ranks do not move at all"),
+                B.Panel(B.pic("steps"), r"order is all they measure"),
+            ], tag=tag)
         self.clear_scene()

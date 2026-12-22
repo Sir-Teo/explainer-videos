@@ -29,20 +29,6 @@ class Outro(VoiceoverScene):
         end_screen(self)
 
     def your_numbers(self):
-        d = load("policies")
-        head = heading(r"Your four numbers, \ checked")
-        rows = VGroup()
-        for n_, q, ans, col in (
-                (r"1", r"human tutoring in later reviews", r"about 0.8 SD; \ school trials about 0.4", PERSON),
-                (r"2", r"recall on day 60: \ crammed, \ spaced", rf"{100 * d['recall'][0]:.0f}\%, \ "
-                                                               rf"{100 * d['recall'][2]:.0f}\%", MODEL),
-                (r"3", r"feedback studies where performance got worse", r"over a third", AUTH),
-                (r"4", r"a national mindset lesson", r"about 0.1 grade points, \ for some", GOOD)):
-            rows.add(VGroup(label(n_, font_size=30, color=col), wrapped_label(q, 5.6, 22, WHITE),
-                            label(ans, font_size=24, color=col)).arrange(RIGHT, buff=0.4))
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([0, 0.4, 0])
-        foot = wrapped_label(r"what feels like learning and what produces it point in opposite directions", 12.0, 22,
-                             YOU).to_edge(DOWN, buff=0.8)
         with self.voiceover(
             "First, your four numbers. <bookmark mark='a'/> Later reviews put human tutoring at about zero point eight "
             "standard deviations, and school trials at about zero point four. Psyche's crammed reviews left seventeen "
@@ -50,11 +36,13 @@ class Outro(VoiceoverScene):
             "worse. And the national mindset lesson raised grades by about a tenth of a point, for some students. "
             "<bookmark mark='b'/> What feels like learning and what produces it point in opposite directions."
         ) as vo:
-            self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r_, shift=RIGHT * 0.15) for r_ in rows], lag_ratio=0.8), run_time=9.0)
-            vo.wait_until("b")
-            self.play(FadeIn(foot))
+            B.numbers(self, vo, [
+                (B.pic("two_chairs"), r"0.8", r"for tutoring, 0.4 in school trials"),
+                (B.pair(B.pic("calendar"), D.book()), r"17 vs 71\%", r"kept: crammed or spaced"),
+                (B.pic("speech"), r"over 1/3", r"feedback studies: worse performance"),
+                (D.schoolhouse(), r"0.1", r"grade point, for some students"),
+            ], ["Later reviews put", "Psyche's crammed reviews", "Over a third", "And the national"],
+                      r"what feels like learning often is not", "b")
         self.clear_scene()
 
     def recap(self):
@@ -66,7 +54,7 @@ class Outro(VoiceoverScene):
             (B.pair(B.pic("mask"), B.pic("growth_line")), r"practice can flatter", MODEL),
             (D.trophy(), r"testing and spacing win", MODEL),
             (B.pair(B.pic("dumbbell"), B.pic("snip")), r"cut the needless load", PERSON),
-            (B.pair(B.pic("seal"), B.pic("eye")), r"styles fail the test", AUTH),
+            (B.pair(B.pic("reject"), B.pic("eye")), r"styles fail the test", AUTH),
             (B.pair(B.pic("robot_head"), D.book()), r"the tutor models you", PERSON),
             (B.pair(B.pic("pin"), B.pic("calendar")), r"where, not how many", GOOD),
             (D.book(), r"decode, then understand", GOOD),

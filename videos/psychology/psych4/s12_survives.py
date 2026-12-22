@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.industry import draw as D
+
 from videos.psychology.psych4.common import *  # noqa: F403
 
 # six findings from the Ledger so far, one line each; the verdicts are read from the Ledger, not written here
@@ -82,34 +85,7 @@ class Survives(VoiceoverScene):
         self.clear_scene()
 
     def pattern(self):
-        o, c, dr = archive.OSC_2015.data, archive.CAMERER_2018.data, archive.DREBER_2015.data
-        head = heading(r"What the survivors have in common")
-        good = VGroup(
-            label(r"tends to hold", font_size=38, color=STATUS_COLOR["replicated"]),
-            label(r"a large effect, visible in most people", font_size=31, color=WHITE),
-            label(r"a tiny p-value in the original", font_size=31, color=WHITE),
-            label(r"many people, many trials each", font_size=31, color=WHITE),
-            label(r"found again by independent laboratories", font_size=31, color=WHITE),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.26)
-        poor = VGroup(
-            label(r"tends to fall", font_size=38, color=STATUS_COLOR["failed"]),
-            label(r"a slight cue, a large change in behaviour", font_size=31, color=WHITE),
-            label(r"$p$ just under .05", font_size=31, color=WHITE),
-            label(r"a small sample, one measurement each", font_size=31, color=WHITE),
-            label(r"surprising, and reported once", font_size=31, color=WHITE),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.2)
-        cols = VGroup(good, poor).arrange(RIGHT, buff=0.9, aligned_edge=UP).move_to([0, 0.8, 0])
-        if cols.width > 13.2:
-            cols.width = 13.2
-        facts = VGroup(
-            wrapped_label(rf"In the hundred replications, the best predictor of success was "
-                          rf"{o['predictor'].split(',')[0]}.", 12.4, 26, GREY_A),
-            wrapped_label(rf"In {c['studies']} later replications, what researchers expected beforehand was "
-                          r"strongly related to what happened; \ and in betting markets on "
-                          rf"{dr['studies']} of the hundred, the prices predicted the outcomes well.", 12.4, 26,
-                          GREY_A),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.2).to_edge(DOWN, buff=0.7)
-        src = published_tag(rf"{archive.OSC_2015.cite}; \ {archive.CAMERER_2018.cite}; \ {archive.DREBER_2015.cite}")
+        tag = published_tag(rf"{archive.OSC_2015.cite}; \ {archive.CAMERER_2018.cite}; \ {archive.DREBER_2015.cite}")
         with self.voiceover(
             "There's a pattern, and you probably used it. <bookmark mark='a'/> The findings that hold tend to "
             "be big enough to see in most of the people tested. Their original evidence was strong, with a "
@@ -124,13 +100,11 @@ class Survives(VoiceoverScene):
             "People could smell which results were too good. What was missing was any step in the process "
             "where that judgement was asked for, before the paper was printed and the textbook was written."
         ) as vo:
-            self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(m, shift=RIGHT * 0.1) for m in good], lag_ratio=0.6), run_time=9.0)
-            vo.wait_until("b")
-            self.play(LaggedStart(*[FadeIn(m, shift=RIGHT * 0.1) for m in poor], lag_ratio=0.6), run_time=9.0)
-            vo.wait_until("c")
-            self.play(FadeIn(facts[0]), FadeIn(src))
-            vo.wait_until("d")
-            self.play(FadeIn(facts[1]))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.magnifier(), B.pic("lineup")), r"the pattern you probably used"),
+                B.Panel(B.pair(B.pic("heights"), B.pic("shield_check")), r"holds: big effects, many people, found by others"),
+                B.Panel(B.pair(D.newspaper(), B.pic("dominoes")), r"falls: a tiny cue, a huge change, a small sample"),
+                B.Panel(B.pair(B.pic("shield_check"), B.pic("ruler")), r"the best clue: how strong the first evidence was"),
+                B.Panel(B.pair(B.pic("betting"), D.person()), r"people could tell, but nobody asked"),
+            ], tag=tag)
         self.clear_scene()

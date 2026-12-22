@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.industry import draw as D
+
 import numpy as np
 
 from videos.psychology.psych8.common import *  # noqa: F403
@@ -104,27 +107,7 @@ class Causal(VoiceoverScene):
         self.clear_scene()
 
     def settled(self):
-        head = heading(r"What scanning has settled, \ and what it has not")
-        yes = VGroup(
-            label(r"settled", font_size=36, color=MODEL),
-            wrapped_label(r"the maps: \ vision, touch, movement and hearing laid out on the cortex, \ in the "
-                          r"living human brain", 6.2, 31, WHITE),
-            wrapped_label(r"that the same regions respond to the same kind of task, \ person after person: \ a "
-                          r"patch that prefers faces, 1997", 6.2, 31, WHITE),
-            wrapped_label(r"where a surgeon must not cut: \ language and movement, \ mapped in one patient", 6.2, 31, WHITE),
-            wrapped_label(r"networks of regions that rise and fall together, \ even at rest", 6.2, 31, WHITE),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.3)
-        no = VGroup(
-            label(r"not settled, or not so", font_size=36, color=BAD),
-            wrapped_label(r"what one person is thinking, \ without their help and hours of their own data", 6.2, 31, WHITE),
-            wrapped_label(r"a diagnosis of a mental disorder from one person's scan", 6.2, 31, WHITE),
-            wrapped_label(r"``the centre'' for love, \ religion, \ or a brand of cola", 6.2, 31, WHITE),
-            wrapped_label(r"how the activity computes anything: \ a map says where, \ not how", 6.2, 31, WHITE),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.3)
-        cols = VGroup(yes, no).arrange(RIGHT, buff=0.6, aligned_edge=UP).move_to([0, -0.35, 0])
-        if cols.width > 13.4:
-            cols.width = 13.4
-        src = published_tag(archive.KANWISHER_1997.cite)
+        tag = published_tag(archive.KANWISHER_1997.cite)
         with self.voiceover(
             "So here's a short, plain list. What has thirty years of scanning settled? "
             "<bookmark mark='a'/> The maps. The layouts of vision, touch, movement and hearing, which Part "
@@ -142,13 +125,11 @@ class Causal(VoiceoverScene):
             "as much about arithmetic as knowing which building a company is in tells you about its "
             "business."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(src), FadeIn(yes[0]), FadeIn(no[0]))
-            vo.wait_until("a")
-            self.play(FadeIn(yes[1]))
-            vo.wait_until("b")
-            self.play(LaggedStart(*[FadeIn(r_) for r_ in yes[2:]], lag_ratio=0.9), run_time=9.0)
-            vo.wait_until("c")
-            self.play(LaggedStart(*[FadeIn(r_) for r_ in no[1:4]], lag_ratio=0.9), run_time=8.0)
-            vo.wait_until("d")
-            self.play(FadeIn(no[4], shift=UP * 0.1))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.scanner(), h=3.4, w=7), r"what has thirty years settled?"),
+                B.Panel(B.pair(B.pic("map_dots"), B.pic("brain")), r"the maps, in living people"),
+                B.Panel(B.pair(B.pic("brain"), B.pic("brain")), r"the same places, person after person"),
+                B.Panel(B.crossed(B.pair(B.pic("cloud_head"), B.pic("heart"))), r"not one person's thoughts, nor a diagnosis"),
+                B.Panel(B.pair(D.office_tower(), D.magnifier()), r"where, not how"),
+            ], tag=tag)
         self.clear_scene()

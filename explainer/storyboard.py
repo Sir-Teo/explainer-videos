@@ -31,13 +31,14 @@ WORDS = 44                      # the phrase under a picture
 ROOM = (12.2, 4.1)              # the picture's room, and its centre
 CENTRE = UP * 0.2
 STRIP_Y, STRIP_H = 3.35, 0.7
+HUES = ("#FFD166", "#5AC8FA", "#FF7A7A", "#4CD98A", "#B79CFF", "#FF9F43", "#48D6C8", "#FF7AC6")
 
 
 @dataclass
 class Panel:
     picture: VMobject | None
     words: str
-    color: str = WHITE
+    color: str | None = None        # none: the next of HUES
     act: Callable | None = None
     keep: bool = False
 
@@ -57,8 +58,20 @@ def phrase_of(words: str, color=WHITE, size: float = WORDS, width: float = 12.8)
     return two
 
 
+def resize(m, k: float):
+    """Scale a picture, its lines too when it shrinks: manim keeps a line as thick as it was, and a small tick or cross
+    fills up into a blob."""
+    m.scale(k)
+    if k < 1:
+        for s in m.family_members_with_points():
+            w = s.get_stroke_width()
+            if w > 2.5:
+                s.set_stroke(width=max(2.5, w * k), family=False)
+    return m
+
+
 def fit(m, room=ROOM, at=CENTRE, grow=1.35):
-    m.scale(min(room[0] / max(m.width, 1e-6), room[1] / max(m.height, 1e-6), grow))
+    resize(m, min(room[0] / max(m.width, 1e-6), room[1] / max(m.height, 1e-6), grow))
     return m.move_to(at)
 
 
@@ -72,6 +85,7 @@ def storyboard(scene, vo, marks, panels: list[Panel], tag=None, strip: bool = Tr
     pitch = min(1.9, 12.4 / max(shown - 1, 1))
     slot = [np.array([(k - (shown - 2) / 2) * pitch, STRIP_Y, 0]) for k in range(shown)]
     now, words, filed = None, None, 0
+    hue = {id(p): p.color or HUES[k % len(HUES)] for k, p in enumerate(panels)}
     with scene.wide():
         if tag is not None:
             if tag.width > 12.8:
@@ -80,7 +94,7 @@ def storyboard(scene, vo, marks, panels: list[Panel], tag=None, strip: bool = Tr
         for p, mk in zip(panels, marks):
             if mk:
                 vo.wait_until(mk)
-            text = phrase_of(p.words, p.color).move_to(DOWN * 2.72)
+            text = phrase_of(p.words, hue[id(p)]).move_to(DOWN * 2.72)
             out = [FadeOut(words, shift=DOWN * 0.15)] if words is not None else []
             if p.keep:
                 scene.play(*out, FadeIn(text, shift=UP * 0.15), run_time=0.7)
@@ -106,7 +120,7 @@ def row(*parts, buff=0.7, edge=ORIGIN):
 
 def pair(*parts, h=2.0, w=2.8, buff=0.45):
     """Pictures side by side at one size, whatever size each was drawn at."""
-    return VGroup(*[m.scale(min(h / max(m.height, 1e-6), w / max(m.width, 1e-6))) for m in parts]).arrange(RIGHT, buff=buff)
+    return VGroup(*[resize(m, min(h / max(m.height, 1e-6), w / max(m.width, 1e-6))) for m in parts]).arrange(RIGHT, buff=buff)
 
 
 def people(n=5, color="#C9D3E0", h=1.4, cols=None, lit=(), other="#3A4454", buff=0.22):
@@ -291,6 +305,23 @@ def curve(f, x0, x1, color=WHITE, width=8, n=200):
     return m.set_points_as_corners([np.array([x, f(x), 0]) for x in np.linspace(x0, x1, n)])
 
 
+def fitted(misses: str = "v"):
+    """A cloud with a line through it and its misses drawn: up and down ("v"), side to side ("h") or straight across ("p").
+    The line is the one that makes those misses' squares smallest."""
+    x = np.array([-2.6, -1.9, -1.5, -0.8, -0.3, 0.3, 0.7, 1.4, 2.0, 2.7])
+    y = np.array([-0.4, -1.5, -0.2, -1.0, 0.6, -0.5, 0.9, 0.0, 1.5, 0.6])
+    x, y = x - x.mean(), y - y.mean()
+    sxx, syy, sxy = x @ x, y @ y, x @ y
+    m = {"v": sxy / sxx, "h": syy / sxy, "p": (syy - sxx + np.hypot(syy - sxx, 2 * sxy)) / (2 * sxy)}[misses]
+    foot = {"v": (x, m * x), "h": (y / m, y), "p": ((x + m * y) / (1 + m * m), m * (x + m * y) / (1 + m * m))}[misses]
+    end = min(3.1, 2.1 / abs(m))
+    return VGroup(Line([-3.4, -2.1, 0], [3.4, -2.1, 0], color="#4A5568", stroke_width=6),
+                  Line([-3.4, -2.1, 0], [-3.4, 2.1, 0], color="#4A5568", stroke_width=6),
+                  *[Line([a, b, 0], [c, d, 0], color="#FF7A7A", stroke_width=7) for a, b, c, d in zip(x, y, *foot)],
+                  Line([-end, -end * m, 0], [end, end * m, 0], color="#FFD166", stroke_width=10),
+                  *[Dot([a, b, 0], radius=0.13, color="#5AC8FA") for a, b in zip(x, y)])
+
+
 def frame_(w, h, color="#4A5568"):
     """A bare pair of axes for a schematic curve, its corner at the origin."""
     return VGroup(Line([0, 0, 0], [w, 0, 0], stroke_width=5, color=color), Line([0, 0, 0], [0, h, 0], stroke_width=5, color=color))
@@ -313,6 +344,27 @@ def pic(name, h=3.4):
 
     m = thumbs.PICTURES[name]()
     return m.scale(h / max(m.height, 1e-6))
+
+
+def numbers(scene, vo, items, marks, closing: str = "", at=None):
+    """A few numbers side by side, each arriving on its own words: items are (picture, the number, a few words). ``closing``
+    is what they add up to, said at the bookmark ``at``."""
+    w = 13.4 / len(items)
+    cards = VGroup()
+    for k, (m, big, words) in enumerate(items):
+        x, col = (k - (len(items) - 1) / 2) * w, HUES[k % len(HUES)]
+        n = label(big, font_size=88, color=col)
+        n.scale(min(1, (w - 0.4) / n.width)).move_to([x, 0.05, 0])
+        t = phrase_of(words, WHITE, 34, w - 0.35)
+        cards.add(VGroup(fit(m, (w - 0.9, 1.9), np.array([x, 1.95, 0])), n, t.move_to([x, -0.75 - t.height / 2, 0])))
+    with scene.wide():
+        for k, c in enumerate(cards):
+            vo.wait_until(marks[k])
+            scene.play(FadeIn(c[0], shift=DOWN * 0.2), FadeIn(c[2]), run_time=0.7)
+            scene.play(FadeIn(c[1], scale=1.6), run_time=0.5)
+        if closing:
+            vo.wait_until(at)
+            scene.play(FadeIn(phrase_of(closing, HUES[0]).move_to(DOWN * 2.9), shift=UP * 0.15), run_time=0.8)
 
 
 def mosaic(scene, items, cols: int = 4, run_time: float = 46.0, top: float = 2.65, size: int = 28,

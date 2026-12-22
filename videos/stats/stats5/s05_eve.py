@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats5.common import *  # noqa: F403
@@ -108,20 +110,7 @@ class Eve(StatsScene):
         self.clear_scene()
 
     def world(self):
-        e = load("eve")
-        la = e["logage"]
-        rows = VGroup(
-            label(r"the World's log incomes, \ grouped by age band:", font_size=26),
-            MathTex(rf"{la['total']:.3f}", r"=", rf"{la['within']:.3f}", r"+", rf"{la['between']:.3f}", font_size=36),
-            label(rf"age explains {100 * la['between'] / la['total']:.0f}\% of the variance; \ region, \ "
-                  rf"{100 * e['logregion']['share']:.3f}\% \ (the World gave regions no income effect)", font_size=24, color=GREY_A),
-        ).arrange(DOWN, buff=0.35).move_to([0, 0.8, 0])
-        rows[1][2].set_color(S.RESID)
-        rows[1][4].set_color(COND)
-        use = label(r"within $+$ between: \ the analysis of variance (Part 13), \ random effects (Part 25)", font_size=26,
-                    color=S.ACCENT).to_edge(DOWN, buff=0.8)
         tag = simulated_tag()
-        intro = label("Splitting the World's log-income variance", font_size=36)
         with self.voiceover(
             "In the World it works the same way. <bookmark mark='a'/> Group the log incomes by age band: within plus "
             "between. <bookmark mark='b'/> Age explains about ten percent of the variance, the career curve. "
@@ -129,31 +118,16 @@ class Eve(StatsScene):
             "effect. <bookmark mark='c'/> Within plus between is the skeleton of the analysis of variance in Part 13, "
             "and of the random-effects models of Part 25, where the between part is itself a parameter to estimate."
         ) as vo:
-            self.play(FadeIn(intro))
-            self.play(FadeIn(tag))
-            vo.wait_until("a")
-            self.play(FadeOut(intro), run_time=0.25)
-            self.play(FadeIn(rows[0]), FadeIn(rows[1]))
-            vo.wait_until("b")
-            self.play(FadeIn(rows[2]))
-            vo.wait_until("c")
-            self.play(FadeIn(use))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.pair(B.pic("world"), B.pic("blocks_tower")), r"the same in the World"),
+                B.Panel(B.pair(B.pic("steps"), B.pic("hist")), r"group incomes by age"),
+                B.Panel(B.bars([(10, r"10\%", r"age", "#FFD166"), (0, r"0\%", r"region", "#FF7A7A")]), r"age: about a tenth; region: nothing"),
+                B.Panel(B.pic("puzzle"), r"the skeleton of Parts 13 and 25"),
+            ], tag=tag)
         self.clear_scene()
 
     def eta(self):
         d = load("predictor")
-        rows = VGroup(
-            MathTex(r"\eta^2", r"=", r"\frac{\mathrm{Var}\,E[Y \mid X]}{\mathrm{Var}\,Y}", r"\quad\text{(Pearson's correlation ratio, 1903)}",
-                    font_size=32),
-            MathTex(rf"\text{{World, log income on age: }}\ r^2 = {d['r2_line']:.3f},\quad \eta^2 = {d['r2_cond']:.3f}", font_size=30),
-            label(r"$r^2$ measures the best \emph{line}; \ $\eta^2$ the best \emph{function}: \ $r^2 \le \eta^2$, \ equal iff "
-                  r"$E[Y \mid X]$ is linear", font_size=24, color=GREY_A),
-        ).arrange(DOWN, buff=0.4).move_to([0, 0.6, 0])
-        rows[0][0].set_color(COND)
-        rows[0][3].set_color(GREY_B)
-        rows[1].set_color(COND)
-        take = label(r"a small $r^2$ does not mean a weak relationship", font_size=28, color=S.ACCENT).to_edge(DOWN, buff=0.8)
-        intro = label('The correlation ratio', font_size=36)
         with self.voiceover(
             "Eve's law also exposes a common mistake. <bookmark mark='a'/> The share of variance explained by the "
             "conditional mean has a name, Karl Pearson's correlation ratio, eta squared. <bookmark mark='b'/> For the "
@@ -163,16 +137,13 @@ class Eve(StatsScene):
             "well the best function does. They agree only when the conditional mean is linear, as it is for the "
             "bivariate normal. <bookmark mark='d'/> A small r squared does not mean a weak relationship."
         ) as vo:
-            self.play(FadeIn(intro))
-            vo.wait_until("a")
-            self.play(FadeOut(intro), run_time=0.25)
-            self.play(Write(rows[0]))
-            vo.wait_until("b")
-            self.play(FadeIn(rows[1]))
-            vo.wait_until("c")
-            self.play(FadeIn(rows[2]))
-            vo.wait_until("d")
-            self.play(FadeIn(take))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pic("blocks_tower"), r"a common mistake"),
+                B.Panel(B.pair(B.pic("blocks_tower"), B.say_(r"$\eta^2$")), r"the share the average explains"),
+                B.Panel(B.bars([(d["r2_line"], rf"{d['r2_line']:.3f}", r"a line", "#5AC8FA"), (d["r2_cond"], rf"{d['r2_cond']:.2f}", r"any curve", "#FFD166")]), r"age explains far more than a line can"),
+                B.Panel(B.pic("u_curve"), r"the best line, or the best curve?"),
+                B.Panel(B.crossed(B.pair(B.pic("shrink"), B.pic("scatter"))), r"a small $r^2$ is not a weak link"),
+            ])
         self.clear_scene()
 
     def on_average(self):

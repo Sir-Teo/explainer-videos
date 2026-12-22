@@ -42,12 +42,13 @@ def _font() -> str:
     return next(f for f in FONTS if f in have)
 
 
-def thumbnail(series: str, n: int, words: bool = True, glow_radius: float = 3.75) -> VGroup:
-    """The film's thumbnail, filling the frame: its picture on the right, its few words on the left."""
+def thumbnail(series: str, n: int, words: bool = True, glow_radius: float = 3.75, row=None) -> VGroup:
+    """The film's thumbnail, filling the frame: its picture on the right, its few words on the left.
+    ``row``: other words and picture than the film's own (an alternative to test, or a cut)."""
     from explainer import thumbs
     from explainer.industry import draw
 
-    row, color, font = rows(series)[n], COLOR[series], _font()
+    row, color, font = row or rows(series)[n], COLOR[series], _font()
     pic = thumbs.PICTURES[row.picture]() if row.picture in thumbs.PICTURES else getattr(draw, row.picture)()
     pic.scale(min(5.5 / pic.width, 5.9 / pic.height)).move_to([4.0, 0.15, 0])
     glow = Circle(radius=glow_radius, stroke_width=0, fill_color=BACK[series], fill_opacity=1).move_to([4.0, 0.15, 0])
@@ -86,11 +87,12 @@ def _screen(series: str, n: int, at, words: bool) -> VGroup:
     return screen.scale(w / (128 / 9), about_point=[0, 0, 0]).shift([x, y, 0])
 
 
-def layout(series: str, n: int) -> tuple[VGroup, VGroup, VGroup]:
-    """(the question, the next film, the first film), as they stand on the frame."""
+def layout(series: str, n: int, cut: str = "") -> tuple[VGroup, VGroup, VGroup]:
+    """(the question, the next film, the first film), as they stand on the frame.  For a ``cut`` (its title), the large
+    screen is the whole film it was taken from."""
     english = lang.LANG == "en"
     font, last = _font(), max(rows(series))
-    after = n + 1 if n < last else None
+    after = n if cut else n + 1 if n < last else None
 
     def say(words, size, color, width):
         m = Text(words, font=font, font_size=size, color=color)
@@ -99,7 +101,7 @@ def layout(series: str, n: int) -> tuple[VGroup, VGroup, VGroup]:
     ask = VGroup()
     if english:
         ask = VGroup(say("Before you go: could you explain it to a friend?", 30, "#B8BEC9", 13.0),
-                     say(rows(series)[n].title, 46, "#FFFFFF", 13.2)).arrange(DOWN, buff=0.24)
+                     say(cut or rows(series)[n].title, 46, "#FFFFFF", 13.2)).arrange(DOWN, buff=0.24)
         ask.move_to([0, 2.62, 0])
     at_first = FIRST if after else (NEXT[0], NEXT[1])
     first = _screen(series, 1, at_first, english)
@@ -110,16 +112,18 @@ def layout(series: str, n: int) -> tuple[VGroup, VGroup, VGroup]:
     if after:
         then = _screen(series, after, NEXT, english)
         if english:
-            then.add(say(f"Next: Part {after}", 30, COLOR[series], NEXT[1]).next_to(then, DOWN, buff=0.16))
+            then.add(say("The whole film" if cut else f"Next: Part {after}", 30, COLOR[series], NEXT[1]).next_to(then, DOWN, buff=0.16))
     return ask, then, first
 
 
-def end_screen(scene, seconds: float = SECONDS) -> None:
-    """Hold the end screen's frame; call it last in the film."""
-    series, n = film_of(next(c.__module__ for c in type(scene).__mro__ if c.__module__.startswith("videos.")))
+def end_screen(scene, seconds: float = SECONDS, cut=None) -> None:
+    """Hold the end screen's frame; call it last in the film.  ``cut``: a ``videos.release.Cut`` this ends."""
+    module = f"videos.{cut.film}.cut" if cut else next(
+        c.__module__ for c in type(scene).__mro__ if c.__module__.startswith("videos."))
+    series, n = film_of(module)
     if scene.mobjects:
         scene.clear_scene()
-    ask, then, first = layout(series, n)
+    ask, then, first = layout(series, n, cut.title if cut else "")
     with getattr(scene, "wide", nullcontext)():
         scene.play(*[FadeIn(m, shift=UP * 0.15) for m in (ask, then, first) if len(m)], run_time=0.8)
         line = Line([-6.6, 1.72, 0], [6.6, 1.72, 0], stroke_width=3, color=COLOR[series])

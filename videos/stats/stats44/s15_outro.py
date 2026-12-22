@@ -27,7 +27,7 @@ class Outro(StatsScene):
 
     def recap(self):
         items = [
-            (B.pair(D.book(), D.chain()), r"letters in Onegin", VOWC),
+            (B.pair(D.book(), B.pic("links")), r"letters in Onegin", VOWC),
             (B.pic("target"), r"the best guess so far", CHAINC),
             (B.pic("betting"), r"a fair game", MARTC),
             (B.pair(B.pic("hourglass"), D.coin()), r"when may you stop?", MARTC),

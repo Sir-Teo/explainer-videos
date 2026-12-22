@@ -73,7 +73,7 @@ class Outro(VoiceoverScene):
             (B.pair(D.magnifier(), B.pic("code_page")), r"can the test tell them apart?", SYMP),
             (B.pic("gate"), r"what does it rule out?", AUTH),
             (B.pair(B.pic("dice"), B.pic("hist")), r"does it make the effect?", AUTH),
-            (D.crowd(), r"people lend each other strength", GOOD),
+            (B.people(8, h=1.0, cols=4), r"people lend each other strength", GOOD),
             (B.pic("compass"), r"why, and how", GOOD),
             (B.pic("crystal"), r"predicting is not explaining", YOU),
         ]

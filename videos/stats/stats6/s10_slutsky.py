@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats6.common import *  # noqa: F403
@@ -129,19 +131,6 @@ class Slutsky(StatsScene):
         self.clear_scene()
 
     def trap(self):
-        rows = VGroup(
-            MathTex(r"X_n = Z \xrightarrow{d} N(0, 1), \qquad Y_n = -Z \xrightarrow{d} N(0, 1)", font_size=30),
-            MathTex(r"\text{but } X_n + Y_n = 0, \ \text{not } N(0, 2)", font_size=30, color=BOUND),
-            label(r"marginal limits alone do not determine a sum: \ they forget how the variables are joined", font_size=24, color=S.ACCENT),
-            label(r"Slutsky needs one of them to converge to a \emph{constant}, \ which has only one way to be joined", font_size=24,
-                  color=GREY_A),
-            label(r"in general you need the \emph{joint} limit of $(X_n, Y_n)$: \ Part 5's lesson, \ again", font_size=24, color=GREY_A),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).move_to([0, 0.3, 0])
-        for r in rows:
-            if r.width > 12.6:
-                r.width = 12.6
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.35).move_to([0, 0.3, 0])
-        intro = label('Marginal limits do not specify a joint law', font_size=36)
         with self.voiceover(
             "Why does Slutsky insist on a constant? <bookmark mark='a'/> Let X n be a standard normal Z, and Y n be "
             "minus Z. Both converge in distribution to a standard normal. <bookmark mark='b'/> Adding the two marginal normal laws as if they were independent would give variance two, but the marginal limits do not justify that independence. But their sum is "
@@ -150,10 +139,12 @@ class Slutsky(StatsScene):
             "theorem works. <bookmark mark='e'/> In general you need the joint limit, which is Part 5's lesson in a "
             "new setting."
         ) as vo:
-            self.play(FadeIn(intro))
-            for k, m in enumerate("abcde"):
-                vo.wait_until(m)
-                if k == 0:
-                    self.play(FadeOut(intro), run_time=0.25)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("lock"), B.pic("two_paths")), r"why insist on a constant?"),
+                B.Panel(B.say_(r"$X_n = Z, \qquad Y_n = -Z$", size=110), r"each one looks like a standard normal"),
+                B.Panel(B.say_(r"$X_n + Y_n = 0$", size=130), r"but the sum is always zero"),
+                B.Panel(B.pair(B.pic("bell"), B.pic("bell")), r"alone, neither shows how they are joined"),
+                B.Panel(B.pic("lock"), r"a constant joins only one way"),
+                B.Panel(B.pair(B.pic("venn"), B.pic("key")), r"in general, you need the pair"),
+            ])
         self.clear_scene()

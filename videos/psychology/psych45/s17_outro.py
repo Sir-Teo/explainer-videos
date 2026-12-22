@@ -66,7 +66,7 @@ class Outro(VoiceoverScene):
 
     def recap(self):
         items = [
-            (B.pair(B.pic("clipboard"), D.crowd()), r"hard for whom?", WHITE),
+            (B.pair(B.pic("clipboard"), B.people(8, h=1.0, cols=4)), r"hard for whom?", WHITE),
             (label(r"$\theta - b$", font_size=60), r"ability minus difficulty", MODEL),
             (D.calculator(), r"the sum is enough", MODEL),
             (B.pic("item_curves"), r"guessing and discrimination", PERSON),
@@ -75,7 +75,7 @@ class Outro(VoiceoverScene):
             (B.pic("steps"), r"half the items, same precision", GOOD),
             (B.pic("item_curves"), r"rating scales", GOOD),
             (B.pic("two_crowds"), r"equal ability, compared", AUTH),
-            (D.chain(), r"this year linked to last", AUTH),
+            (B.pic("links"), r"this year linked to last", AUTH),
             (B.pic("world"), r"populations, not persons", YOU),
             (B.pic("growth_line"), r"ability as it changes", YOU),
         ]

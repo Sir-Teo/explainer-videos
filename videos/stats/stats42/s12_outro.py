@@ -37,7 +37,7 @@ class Outro(StatsScene):
             (B.pic("puzzle"), r"fill, then weigh", CASE2),
             (D.umbrella(), r"how much hidden bias?", CASE2),
             (B.pic("shrink"), r"towns borrow strength", S.ACCENT),
-            (D.chain(), r"do the chains agree?", S.ACCENT),
+            (B.pic("links"), r"do the chains agree?", S.ACCENT),
             (B.pic("lever"), r"which points pull?", S.ACCENT),
             (B.pic("lineup"), r"three more checks", S.ACCENT),
         ]

@@ -70,7 +70,7 @@ class Outro(VoiceoverScene):
             (D.calculator(), r"numbers that cannot be", AUTH),
             (B.pair(D.folder(), B.pic("key")), r"open data finds the fakes", AUTH),
             (B.pic("two_paths"), r"many analysts, one dataset", GOOD),
-            (B.pair(D.crowd(), D.scales()), r"size cures noise, not theory", YOU),
+            (B.pair(B.people(8, h=1.0, cols=4), D.scales()), r"size cures noise, not theory", YOU),
         ]
         CUES = ["The published pile", "Fixed effects assume", "and the prediction", "Moderators hide, because",
                 "A filtered funnel", "Every correction method", "and filtered meta-analyses",

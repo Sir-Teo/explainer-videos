@@ -25,12 +25,11 @@ class Hook(WatchScene):
         cap = label(rf"{human_time(d['v1_seconds'])} \ projected on one core: \ {big(d['v1_cmp'])} comparisons of words",
                     font_size=23, color=COST).to_edge(DOWN, buff=0.4)
         with self.voiceover(
-            "Where we left the ledger. <bookmark mark='a'/> Part sixteen projected about five seconds for"
-            " sorting then counting on one core, using full-corpus event counts, a passage-fitted "
-            "instruction model, and sampled core throughput. That was not a full-corpus machine "
-            "execution. <bookmark mark='b'/> The native event counter recorded just under one hundred "
-            "million word comparisons. But the Job never needed words in order. It needed to find each "
-            "word's count."
+            "How do you find one word among fifty-eight thousand, without looking through the others? <bookmark "
+            "mark='a'/> Part 16 sorted the words first and then counted them, and brought the Job to about five "
+            "seconds on one core. That's a projection, from full-corpus counts and a fitted model of the machine. "
+            "<bookmark mark='b'/> It still cost just under a hundred million comparisons of words. But the Job "
+            "never needed the words in order. It only needed to find each word's count."
         ) as vo:
             self.play(FadeIn(head), FadeIn(tab.axis), FadeIn(tab.rows))
             vo.wait_until("a")

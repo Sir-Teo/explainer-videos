@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.industry import draw as D
+
 from videos.psychology.psych26.common import *  # noqa: F403
 
 
@@ -142,27 +145,6 @@ class Standard(VoiceoverScene):
         self.clear_scene()
 
     def axioms(self):
-        head = heading(r"Four axioms, \ one theorem")
-        ax_rows = VGroup()
-        for name, txt, col in [
-            (r"completeness", r"of any two options, \ you prefer one or are indifferent", NORM),
-            (r"transitivity", r"if A over B and B over C, \ then A over C", NORM),
-            (r"continuity", r"if A over B over C, \ some mixture of A and C is as good as B", NORM),
-            (r"independence", r"if A over B, \ then A-or-C over B-or-C, \ mixed with the same C in the same "
-                              r"proportion", LOSS),
-        ]:
-            ax_rows.add(VGroup(label(name, font_size=26, color=col),
-                               wrapped_label(txt, 8.6, 25, WHITE)).arrange(RIGHT, buff=0.4, aligned_edge=UP))
-        for r in ax_rows:
-            r[1].shift(RIGHT * (2.8 - r[0].width))
-        ax_rows.arrange(DOWN, aligned_edge=LEFT, buff=0.36).move_to([0, 0.75, 0])
-        thm = VGroup(
-            label(r"then there is a utility $u$, \ and you choose as if maximizing", font_size=26, color=GREY_A),
-            MathTex(r"\mathrm{EU} = \sum_i p_i\, u(x_i)", font_size=44, color=NORM),
-        ).arrange(DOWN, buff=0.2).move_to([0, -1.75, 0])
-        note = wrapped_label(r"von Neumann and Morgenstern, \ 1944 and 1947; \ Savage, \ 1954, \ for personal "
-                             r"probabilities; \ the normative case is \emph{Philosophy, Built}, \ Part 33",
-                             12.0, 22, GREY_B).to_edge(DOWN, buff=0.75)
         tag = historical_tag(r"von Neumann \& Morgenstern (1944, \ 1947); \ Savage (1954)")
         with self.voiceover(
             "In 1944 John von Neumann and Oskar Morgenstern turned Bernoulli's idea into a theorem. "
@@ -176,14 +158,11 @@ class Standard(VoiceoverScene):
             "beliefs. <bookmark mark='d'/> Whether a rational chooser must obey these axioms is a question for "
             "philosophy, taken up in Part 33 of Philosophy, Built. Our question is whether people do."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in ax_rows[:3]], lag_ratio=0.8),
-                      run_time=6)
-            vo.wait_until("b")
-            self.play(FadeIn(ax_rows[3], shift=RIGHT * 0.15))
-            vo.wait_until("c")
-            self.play(FadeIn(thm))
-            vo.wait_until("d")
-            self.play(FadeIn(note))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.book(), B.pic("quill")), r"1944: Bernoulli's idea becomes a theorem"),
+                B.Panel(B.say_(r"$A \succ B \succ C$", size=130), r"you can rank everything, and the ranks agree"),
+                B.Panel(B.say_(r"$A \succ B \Rightarrow \tfrac12 A + \tfrac12 C \succ \tfrac12 B + \tfrac12 C$", size=80), r"independence: a shared part should not matter"),
+                B.Panel(B.pair(D.trophy(), D.scales()), r"then you choose as if maximizing one number"),
+                B.Panel(B.pair(D.person(), D.gavel()), r"do people obey?"),
+            ], tag=tag)
         self.clear_scene()

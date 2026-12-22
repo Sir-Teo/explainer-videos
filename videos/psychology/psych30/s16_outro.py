@@ -62,7 +62,7 @@ class Outro(VoiceoverScene):
             (B.pair(B.pic("bucket"), B.pic("bucket")), r"where the toy was found", A_COL),
             (B.pic("steps"), r"a mind built in stages", OBJ),
             (B.pair(B.pic("eye"), B.pic("clock")), r"looking time", LOOK),
-            (D.crowd(), r"65 laboratories, one effect", NUM),
+            (B.people(8, h=1.0, cols=4), r"65 laboratories, one effect", NUM),
             (B.pair(B.pic("blocks_tower"), B.pic("eye")), r"objects and arithmetic", OBJ),
             (B.pic("crowd_dots"), r"number by ratio", NUM),
             (B.pair(B.pic("dice"), D.cart()), r"infants as statisticians", MODEL),

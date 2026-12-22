@@ -60,7 +60,7 @@ class Accuracy(VoiceoverScene):
                           fill_opacity=0.85).move_to((p0 + p1) / 2)
             nm = label(tex_safe(r["method"]).replace("1,000", "1{,}000"), font_size=15,
                        color=_col(r["method"])).next_to(ax.ax.c2p(-8, y), LEFT, buff=0.15)
-            sec = label(rf"{1000 * r['seconds']:.0f} ms" if r["seconds"] >= 0.0015 else r"< 1 ms", font_size=13,
+            sec = label(rf"{1000 * r['seconds']:.0f} ms" if r["seconds"] >= 0.0015 else r"$<$ 1 ms", font_size=13,
                         color=GREY_A).next_to(b, LEFT, buff=0.08)
             bars.add(VGroup(b, nm, sec))
         head = label(r"the growth model, \ eight ways", font_size=26, color=E.ACCENT).to_edge(UP, buff=0.4)

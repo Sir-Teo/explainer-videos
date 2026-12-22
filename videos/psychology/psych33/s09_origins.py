@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.industry import draw as D
+
 from videos.psychology.psych33.common import *  # noqa: F403
 
 
@@ -119,21 +122,6 @@ class Origins(VoiceoverScene):
         self.clear_scene()
 
     def biology(self):
-        head = heading(r"Biological theories")
-        left = VGroup(label(r"Hans Eysenck", font_size=28, color=E_),
-                      wrapped_label(r"three dimensions: \ extraversion, \ neuroticism, \ and psychoticism \ (a poor "
-                                    r"name for a tough-minded, \ impulsive streak)", 5.6, 21, WHITE),
-                      wrapped_label(r"extraverts, \ he proposed, \ have a lower resting arousal and seek stimulation "
-                                    r"to make it up", 5.6, 21, E_)).arrange(DOWN, buff=0.25, aligned_edge=LEFT)
-        right = VGroup(label(r"Jeffrey Gray", font_size=28, color=N_),
-                       wrapped_label(r"two systems: \ a behavioural inhibition system, \ sensitive to punishment, \ "
-                                     r"and a behavioural activation system, \ sensitive to reward", 5.6, 21, WHITE),
-                       wrapped_label(r"anxiety as a sensitive inhibition system; \ impulsivity as a sensitive "
-                                     r"activation system: \ roughly neuroticism and extraversion, \ rotated", 5.6, 21,
-                                     N_)).arrange(DOWN, buff=0.25, aligned_edge=LEFT)
-        VGroup(left, right).arrange(RIGHT, buff=0.8, aligned_edge=UP).move_to([0, 0.6, 0])
-        foot = wrapped_label(r"Part 17's reward learning and Part 29's fear circuits are where these theories meet the "
-                             r"brain; \ the links found so far are real but small", 12.0, 22, YOU).to_edge(DOWN, buff=0.8)
         tag = historical_tag(r"Eysenck; \ Gray (1970)")
         with self.voiceover(
             "Two biological theories set the agenda. <bookmark mark='a'/> Hans Eysenck proposed three dimensions: "
@@ -145,13 +133,12 @@ class Origins(VoiceoverScene):
             "extraversion, rotated. <bookmark mark='c'/> Part 17's reward learning and Part 29's fear circuits are "
             "where these theories meet the brain. The links found so far are real, but small."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r) for r in left], lag_ratio=0.5), run_time=2.5)
-            vo.wait_until("b")
-            self.play(LaggedStart(*[FadeIn(r) for r in right], lag_ratio=0.5), run_time=2.5)
-            vo.wait_until("c")
-            self.play(FadeIn(foot))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.pair(B.pic("brain"), D.scales()), r"two biological theories"),
+                B.Panel(B.pair(D.battery(), B.pic("megaphone")), r"Eysenck: extraverts seek stimulation"),
+                B.Panel(B.pair(B.pic("lock"), D.trophy()), r"Gray: one system to stop, one to go"),
+                B.Panel(B.pair(B.pic("brain"), B.pic("shrink")), r"the links are real, but small"),
+            ], tag=tag)
         self.clear_scene()
 
     def two_tests(self):

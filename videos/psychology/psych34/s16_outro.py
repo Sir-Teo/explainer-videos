@@ -36,18 +36,6 @@ class Outro(VoiceoverScene):
         end_screen(self)
 
     def your_numbers(self):
-        head = heading(r"Your four numbers, \ checked")
-        rows = VGroup()
-        for n, q, ans, c in (
-                (r"1", r"Milgram's men who went to 450 volts", r"65\%, \ 26 of 40", AUTH),
-                (r"2", r"critical answers with the wrong majority, \ 2023", r"33\%", CROWD),
-                (r"3", r"filmed public fights where someone stepped in", r"about 9 in 10", GOOD),
-                (r"4", r"how far off the middle guess of the ox was", r"under 1\%", MODEL)):
-            rows.add(VGroup(label(n, font_size=30, color=c), wrapped_label(q, 7.0, 23, WHITE),
-                            label(ans, font_size=28, color=c)).arrange(RIGHT, buff=0.4))
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([0, 0.4, 0])
-        foot = wrapped_label(r"the same species that obeys and conforms also steps in, \ and guesses well together",
-                             12.0, 22, YOU).to_edge(DOWN, buff=0.8)
         with self.voiceover(
             "First, your four numbers. <bookmark mark='a'/> Milgram's men who went to four hundred and fifty volts: "
             "sixty-five percent, twenty-six of forty. Critical answers that went with the wrong majority in 2023: "
@@ -55,11 +43,13 @@ class Outro(VoiceoverScene):
             "middle guess of the ox: less than one percent off. <bookmark mark='b'/> The same species that obeys and "
             "conforms also steps in, and guesses well together."
         ) as vo:
-            self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in rows], lag_ratio=0.8), run_time=8.0)
-            vo.wait_until("b")
-            self.play(FadeIn(foot))
+            B.numbers(self, vo, [
+                (B.pic("shock"), r"65\%", r"went to 450 volts"),
+                (B.pic("crowd_dots"), r"33\%", r"sided with the wrong majority"),
+                (B.pair(B.pic("hand"), D.person()), r"9 in 10", r"filmed fights: someone stepped in"),
+                (B.pic("ox"), r"$<$ 1\%", r"off, the middle guess of the ox"),
+            ], ["Milgram's men", "Critical answers", "Filmed public fights", "And the middle guess"],
+                      r"the same species obeys, helps, and guesses well", "b")
         self.clear_scene()
 
     def recap(self):
@@ -69,11 +59,11 @@ class Outro(VoiceoverScene):
             (B.pic("two_chairs"), r"set by the situation", AUTH),
             (D.folder(), r"the archives show doubt", P.ACCENT),
             (B.pair(D.castle(), B.pic("speech")), r"the prison was coached", P.ACCENT),
-            (B.pair(D.crowd(), D.person()), r"a crowd still helps", GOOD),
+            (B.pair(B.people(8, h=1.0, cols=4), D.person()), r"a crowd still helps", GOOD),
             (D.stage(), r"audiences inhibit", CROWD),
             (B.pic("megaphone"), r"arguments, or cues", PERSON),
             (B.pic("dominoes"), r"one person flips a crowd", MODEL),
-            (B.pair(D.scales(), D.crowd()), r"wise when independent", GOOD),
+            (B.pair(D.scales(), B.people(8, h=1.0, cols=4)), r"wise when independent", GOOD),
         ]
         CUES = ["Groups make norms", "A unanimous majority", "Obedience is a", "The archives show",
                 "The prison study", "Each bystander helps", "Audiences inhibit, and", "Persuasion runs through",

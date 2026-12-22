@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.industry import draw as D
+
 import numpy as np
 
 from videos.stats.stats4.common import *  # noqa: F403
@@ -31,30 +34,18 @@ class Numerics(StatsScene):
         self.chapter(12, r"Conditioning and numerics", r"Why you should never invert $X^\top X$", lit=(1947,), part=PART, said="Chapter twelve. Conditioning and numerics.")
 
     def float_(self):
-        d = load("numerics")
-        rows = VGroup(
-            MathTex(r"0.1 + 0.2", r"=", r"0.30000000000000004", font_size=38),
-            MathTex(rf"\epsilon_{{\text{{machine}}}} = 2^{{-52}} \approx {d['machine_eps']:.2e}", font_size=34, color=EIG),
-            label(r"spacing near $1$: $\epsilon$; \ nearest-rounding unit roundoff $u=\epsilon/2$", font_size=26, color=GREY_A),
-        ).arrange(DOWN, buff=0.4).move_to([0, 0.8, 0])
-        rows[0][2].set_color(RES)
-        hc = note(r"floating point: \ IEEE 754 (1985); \ J. von Neumann \& H. Goldstine (1947), \ J. H. Wilkinson (1963)")
-        hc.to_edge(DOWN, buff=0.5)
-        intro = label('Exact algebra meets finite precision', font_size=36)
         with self.voiceover(
             "Everything so far has been exact algebra. Computers don't do exact algebra. <bookmark mark='a'/> In "
             "double precision, nought point one plus nought point two is not quite nought point three. "
             "<bookmark mark='b'/> Numbers carry about sixteen significant digits. The spacing at one is two to the minus fifty-two; rounding a basic operation in the normal finite range has relative error at most half that spacing. <bookmark mark='c'/> Usually that's harmless. The "
             "question is when it gets amplified."
         ) as vo:
-            self.play(FadeIn(intro))
-            vo.wait_until("a")
-            self.play(FadeOut(intro), run_time=0.25)
-            self.play(Write(rows[0]))
-            vo.wait_until("b")
-            self.play(FadeIn(rows[1]), FadeIn(hc))
-            vo.wait_until("c")
-            self.play(FadeIn(rows[2]))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.pair(D.calculator(), h=3.4, w=7), r"computers do not do exact algebra"),
+                B.Panel(B.say_(r"$0.1 + 0.2 = 0.30000000000000004$", size=80), r"not quite"),
+                B.Panel(B.pair(B.pic("ruler"), D.calculator()), r"about sixteen digits"),
+                B.Panel(B.pair(B.pic("speaker"), D.storm()), r"harmless, until it is amplified"),
+            ])
         self.clear_scene()
 
     def condition(self):
@@ -133,19 +124,7 @@ class Numerics(StatsScene):
         self.clear_scene()
 
     def centring(self):
-        e = load("extras")["centre"]
-        rows = VGroup(
-            label(r"a quadratic in height: \ columns $1,\ h,\ h^2$ \ with $h \approx 170$", font_size=28),
-            MathTex(rf"\operatorname{{corr}}(h, h^2) = {e['corr_raw']:.4f}", r"\qquad", rf"\kappa(X) = {e['raw']:.1e}",
-                    font_size=32, color=RES),
-            label(r"centre first: \ columns $1,\ h - \bar h,\ (h - \bar h)^2$", font_size=28),
-            MathTex(rf"\operatorname{{corr}} = {e['corr_cen']:.3f}", r"\qquad", rf"\kappa(X) = {e['cen']:.0f}", font_size=32,
-                    color=FIT),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).move_to([0, 0.5, 0])
-        take = label(r"the same model, \ the same fitted values, \ thirty thousand times better conditioned", font_size=26,
-                     color=S.ACCENT).to_edge(DOWN, buff=0.7)
         tag = simulated_tag(r"simulated: 200 of the World's adults")
-        intro = label('Changing coordinates can help', font_size=36)
         with self.voiceover(
             "Some poor conditioning comes from how variables are coded, and centering can help. Intrinsic near-collinearity can remain after centering and scaling. "
             "<bookmark mark='a'/> Fit a quadratic in height, with columns one, h and h squared. Heights are all "
@@ -155,14 +134,13 @@ class Numerics(StatsScene):
             "It's exactly the same model, with the same fitted values; only the coordinates changed. Centring and "
             "scaling before fitting cost nothing and buy several digits."
         ) as vo:
-            self.play(FadeIn(intro))
-            self.play(FadeIn(tag))
-            for k, m in enumerate("abcd"):
-                vo.wait_until(m)
-                if k == 0:
-                    self.play(FadeOut(intro), run_time=0.25)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
-            self.play(FadeIn(take))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pic("two_trends"), r"some trouble is only coding"),
+                B.Panel(B.say_(r"$1, \quad h, \quad h^2$", size=120), r"near 170, $h$ and $h^2$ move together"),
+                B.Panel(B.pair(D.storm(), D.calculator()), r"condition number: millions"),
+                B.Panel(B.say_(r"$1, \quad h - \bar h, \quad (h - \bar h)^2$", size=90), r"centre the heights"),
+                B.Panel(B.pair(D.calculator(), B.pic("shield_check")), r"about 200, and the same model"),
+            ], tag=tag)
         self.clear_scene()
 
     def cancellation(self):
@@ -206,17 +184,6 @@ class Numerics(StatsScene):
         self.clear_scene()
 
     def practice(self):
-        steps = VGroup(
-            label(r"1. \ centre and scale nonconstant predictor columns; \ retain the intercept", font_size=28),
-            label(r"2. \ factor $X = QR$ \ (Householder reflections, \ Golub 1965)", font_size=28),
-            label(r"3. \ solve the triangular system $R\hat{\boldsymbol\beta} = Q^\top\mathbf y$ \ by back-substitution", font_size=28),
-            label(r"4. \ for standard errors, \ use $(X^\top X)^{-1} = R^{-1}R^{-\top}$, \ never the product itself", font_size=28),
-            label(r"5. \ if $R$ has tiny diagonal entries, \ the design is nearly rank-deficient: \ pivot, \ or use the SVD", font_size=28),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).move_to([0, 0.2, 0])
-        for s_ in steps:
-            if s_.width > 12.8:
-                s_.width = 12.8
-        head = label(r"How regression software actually solves least squares", font_size=34, color=S.ACCENT).to_edge(UP, buff=0.5)
         with self.voiceover(
             "So here, in five steps, is how good regression software solves least squares, and how this part's "
             "toolkit fits together. <bookmark mark='a'/> Centre and scale the nonconstant predictors, while retaining the intercept, to improve conditioning. "
@@ -227,8 +194,12 @@ class Numerics(StatsScene):
             "nearly rank-deficient: pivot the columns, or fall back on the SVD and the pseudoinverse. Every formula "
             "in Part 12 will be written with inverses; every computation should be done like this."
         ) as vo:
-            self.play(FadeIn(head))
-            for k, m in enumerate("abcde"):
-                vo.wait_until(m)
-                self.play(FadeIn(steps[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(D.gear(), B.pic("matrix")), r"how good software fits a line"),
+                B.Panel(B.pair(B.pic("target"), B.pic("scatter")), r"1: centre and scale"),
+                B.Panel(B.pair(B.pic("orient"), B.say_(r"$X = QR$")), r"2: factor with mirrors"),
+                B.Panel(B.pic("steps"), r"3: solve from the bottom up"),
+                B.Panel(B.crossed(B.say_(r"$(X^\top X)^{-1}$", size=110)), r"4: never form the product"),
+                B.Panel(B.pair(B.pic("bell_ring"), B.pic("matrix")), r"5: a tiny diagonal is a warning"),
+            ])
         self.clear_scene()

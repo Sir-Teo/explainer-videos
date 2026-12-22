@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.industry import draw as D
+
 import numpy as np
 
 from videos.stats.stats5.common import *  # noqa: F403
@@ -179,22 +182,6 @@ class Exchange(StatsScene):
         self.clear_scene()
 
     def finite(self):
-        e = load("extras")["finite"]
-        rows = VGroup(
-            label(r"an urn of 2 red and 2 blue, \ drawn \emph{without} replacement:", font_size=26),
-            MathTex(rf"P(\text{{R, R}}) = {e['p_rr']}\ \ne\ P(\text{{R}})^2 = {e['p_r2']}", r",\qquad \operatorname{corr} = "
-                    rf"{e['corr']:.2f}", font_size=30),
-            label(r"exchangeable, \ but \emph{negatively} correlated: \ no mixture of i.i.d.\ Bernoulli sequences can do that", font_size=24,
-                  color=S.RESID),
-            VGroup(label(r"de Finetti needs an \emph{infinite} sequence;", font_size=24, color=GREY_A),
-                   label(r"for $n$ draws from an exchangeable sequence of length $N$, \ the total variation error is at most about $n^2/N$ \ "
-                         r"(Diaconis \& Freedman 1980)", font_size=24, color=GREY_A)).arrange(DOWN, aligned_edge=LEFT, buff=0.12),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).move_to([0, 0.4, 0])
-        for r in rows:
-            if r.width > 12.8:
-                r.width = 12.8
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.3).move_to([0, 0.4, 0])  # re-align after clamping
-        intro = label('Finite exchangeability needs care', font_size=36)
         with self.voiceover(
             "There's a fine print to de Finetti's theorem. <bookmark mark='a'/> Draw without replacement from an urn "
             "of two red and two blue balls. The sequence is exchangeable, since every order of the colours is "
@@ -204,10 +191,11 @@ class Exchange(StatsScene):
             "or at least to be much longer than the part we see: Persi Diaconis and David Freedman showed in 1980 "
             "that the total variation error is at most about n squared over N for n draws from an exchangeable sequence of length N."
         ) as vo:
-            self.play(FadeIn(intro))
-            for k, m in enumerate("abcd"):
-                vo.wait_until(m)
-                if k == 0:
-                    self.play(FadeOut(intro), run_time=0.25)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pic("urn_balls"), r"the fine print"),
+                B.Panel(B.VGroup(*[B.Circle(0.55, color=c, fill_opacity=1) for c in ("#FF6B6B", "#FF6B6B", "#5AC8FA", "#5AC8FA")]).arrange(B.RIGHT, buff=0.3), r"two red, two blue: every order as likely"),
+                B.Panel(B.VGroup(B.Circle(0.55, color="#FF6B6B", fill_opacity=1), B.arrow(), B.Circle(0.55, color="#5AC8FA", fill_opacity=1)).arrange(B.RIGHT, buff=0.3), r"a red now makes red less likely next"),
+                B.Panel(B.crossed(B.pair(D.coin(), D.coin())), r"no mixture of coins can do that"),
+                B.Panel(B.say_(r"$\mathrm{error} \lesssim n^2 / N$", size=120), r"it needs a much longer sequence"),
+            ])
         self.clear_scene()

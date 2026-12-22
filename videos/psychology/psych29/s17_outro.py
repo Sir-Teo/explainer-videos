@@ -72,8 +72,8 @@ class Outro(VoiceoverScene):
             (B.pair(B.pic("quill"), B.pic("mask")), r"a pen in the teeth", UNPL),
             (D.scales(), r"an event, appraised", COG),
             (B.pair(B.pic("two_paths"), B.pic("brain")), r"two roads to fear", FEAR),
-            (B.pair(B.pic("hourglass"), D.coin_stack()), r"feelings fade sooner than we think", PLEAS),
-            (B.pic("seal"), r"a ratio, withdrawn", LOST),
+            (B.pair(B.pic("hourglass"), D.coin_stack(9, r=0.9)), r"feelings fade sooner than we think", PLEAS),
+            (B.pic("reject"), r"a ratio, withdrawn", LOST),
         ]
         CUES = ["James said the", "The two-factor theory", "Six faces are", "A map of", "Constructed emotion builds",
                 "A pen in", "Appraisal treats an", "There are two", "Reappraise early; we", "And a ratio"]

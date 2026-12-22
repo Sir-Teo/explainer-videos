@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.industry import draw as D
+
 import numpy as np
 
 from videos.psychology.psych6.common import *  # noqa: F403
@@ -78,35 +81,6 @@ class Practice(VoiceoverScene):
         self.clear_scene()
 
     def four(self):
-        head = heading(r"Four families of drug, \ each at one place on the synapse")
-        data = [
-            (r"SSRIs", "#5BD18B", r"block the pump that clears serotonin", r"depression, anxiety",
-             r"the pump is blocked within hours; \ the benefit takes weeks"),
-            (r"benzodiazepines", INH, r"help GABA's receptor: \ more brake", r"anxiety, seizures, sleep",
-             r"tolerance, \ and dependence"),
-            (r"stimulants", RULE, r"block or reverse the pumps for dopamine and noradrenaline",
-             r"attention deficit, narcolepsy", r"the pump that cocaine blocks; \ dose and speed differ"),
-            (r"antipsychotics", THRESH, r"block a receptor for dopamine", r"psychosis",
-             r"the same receptor serves movement: \ tremor and stiffness"),
-        ]
-        cols = [(-6.7, 2.6), (-3.75, 4.0), (0.55, 2.8), (3.6, 3.3)]
-        heads = VGroup(*[label(t, font_size=26, color=GREY_B).move_to([x, 2.45, 0], aligned_edge=LEFT)
-                         for t, (x, _) in zip((r"family", r"at the synapse", r"given for", r"the catch"), cols)])
-        rows = VGroup()
-        y = 1.75
-        for name, col, what, use, catch in data:
-            cells = VGroup(label(name, font_size=31, color=col), wrapped_label(what, cols[1][1], 28, WHITE),
-                           wrapped_label(use, cols[2][1], 28, GREY_A), wrapped_label(catch, cols[3][1], 28, DATA))
-            for c, (x, _) in zip(cells, cols):
-                c.move_to([x, y, 0], aligned_edge=UL)
-            rows.add(cells)
-            y -= max(c.height for c in cells) + 0.4
-        table = VGroup(heads, rows)
-        if table.height > 5.2:
-            table.scale_to_fit_height(5.2)
-        table.move_to([0, 0.0, 0])
-        end = wrapped_label(r"What a drug does at a synapse is the first link in a long chain. \ Knowing it is "
-                            r"not knowing why a person feels better.", 13.0, 28, P.ACCENT).to_edge(DOWN, buff=0.3)
         with self.voiceover(
             "Now the drugs that are actually prescribed. Four families, and each acts at one of the six "
             "places from chapter two. <bookmark mark='a'/> The SSRIs block the pump that clears serotonin "
@@ -125,12 +99,14 @@ class Practice(VoiceoverScene):
             "the first link isn't knowing why a person feels better. That question waits for the parts on "
             "disorder and treatment."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(heads))
-            for k, mark_ in enumerate("abcd"):
-                vo.wait_until(mark_)
-                self.play(LaggedStart(*[FadeIn(c, shift=RIGHT * 0.1) for c in rows[k]], lag_ratio=0.5), run_time=5.0)
-            vo.wait_until("e")
-            self.play(FadeIn(end, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pic("synapse"), r"four families of drugs"),
+                B.Panel(B.pair(D.pill_bottle(), B.pic("hourglass")), r"SSRIs: blocked in hours, better in weeks"),
+                B.Panel(B.pair(D.moon(), B.pic("synapse")), r"benzodiazepines: more brake, then tolerance"),
+                B.Panel(B.pair(B.pic("impulse"), D.pill_bottle()), r"stimulants: the pump cocaine blocks, a slower dose"),
+                B.Panel(B.crossed(B.pair(B.pic("puzzle"), B.pic("hand"))), r"antipsychotics: the same receptor moves your hands"),
+                B.Panel(B.pair(B.pic("links"), h=3.4, w=7), r"the first link is not the whole chain"),
+            ])
         self.clear_scene()
 
     def trial(self):

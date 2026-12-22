@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.industry import draw as D
+
 import numpy as np
 
 from videos.stats.stats7.common import *  # noqa: F403
@@ -25,19 +28,6 @@ class Studies(StatsScene):
         self.chapter(6, r"Simulation studies done right", r"Experiments on methods, \ with error bars", part=PART, said="Chapter six. Simulation studies, done right.")
 
     def ademp(self):
-        items = [("A", r"Aims", r"what question about which methods?"),
-                 ("D", r"Data-generating mechanisms", r"the worlds you simulate: \ sample sizes, \ effect sizes, \ tails"),
-                 ("E", r"Estimands", r"the true quantity each method targets"),
-                 ("M", r"Methods", r"the procedures compared, \ on the same data sets"),
-                 ("P", r"Performance measures", r"bias, \ empirical SE, \ coverage, \ power, \ each with its Monte Carlo SE")]
-        rows = VGroup()
-        for k, (L, nm, desc) in enumerate(items):
-            rows.add(VGroup(MathTex(L, font_size=48, color=S.ACCENT), label(nm, font_size=28), label(desc, font_size=22, color=GREY_A))
-                     .arrange(RIGHT, buff=0.35))
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.35).move_to([0, -0.2, 0])
-        hc = note(r"T. Morris, I. White \& M. Crowther, \ ``Using simulation studies to evaluate statistical methods'', \ "
-                  r"\emph{Statistics in Medicine} 38 (2019)").to_edge(DOWN, buff=0.3)
-        head = label(r"a simulation study is an experiment, \ and needs a protocol", font_size=30).to_edge(UP, buff=0.5)
         with self.voiceover(
             "A simulation study is an experiment whose subjects are statistical methods, and like any experiment it "
             "needs a protocol, written down before you look at results. Tim Morris, Ian White and Michael Crowther "
@@ -48,10 +38,14 @@ class Studies(StatsScene):
             "<bookmark mark='e'/> Performance measures: bias, standard error, coverage, power; and every one of "
             "them reported with its own Monte Carlo error, because a simulation is itself a random sample."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(hc))
-            for k, m in enumerate("abcde"):
-                vo.wait_until(m)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("clipboard"), D.flask()), r"an experiment on methods"),
+                B.Panel(B.pic("target"), r"A: the aim"),
+                B.Panel(B.pair(B.pic("world"), B.pic("dice")), r"D: the worlds you make"),
+                B.Panel(B.pair(D.magnifier(), h=3.4, w=7), r"E: the true value you are after"),
+                B.Panel(B.pair(D.wrench(), h=3.4, w=7), r"M: the methods, on the same data"),
+                B.Panel(B.pair(B.pic("ruler"), B.pic("dice")), r"P: the scores, with their own error"),
+            ])
         self.clear_scene()
 
     def wald(self):

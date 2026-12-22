@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.industry import draw as D
+
 from videos.psychology.psych27.common import *  # noqa: F403
 
 
@@ -75,22 +78,6 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def story(self):
-        head = heading(r"Seeing without knowing it")
-        items = [
-            (r"1973", r"D.\,B., \ after surgery that removed part of his right visual cortex, \ is blind in the left "
-                      r"half of his visual field: \ he says he sees nothing there", LOST),
-            (r"1974", r"Lawrence Weiskrantz and colleagues ask him to guess: \ where is the light, \ is the line "
-                      r"vertical or horizontal? \ he guesses far above chance, \ and is astonished", UNSEEN),
-            (r"1986", r"Weiskrantz's book on D.\,B.: \ \emph{blindsight}, \ information the brain uses "
-                      r"without the experience of seeing", SEEN),
-        ]
-        rows = VGroup()
-        for yr, txt, c in items:
-            rows.add(VGroup(label(yr, font_size=30, color=c), wrapped_label(txt, 10.6, 26, WHITE)).arrange(
-                RIGHT, buff=0.4, aligned_edge=UP))
-        for r in rows:
-            r[1].shift(RIGHT * (1.4 - r[0].width))
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.45).move_to([0, 0.0, 0])
         tag = historical_tag(r"Weiskrantz, \ Warrington, \ Sanders \& Marshall (1974); \ Weiskrantz (1986)")
         with self.voiceover(
             "The question became an experiment because of one man. <bookmark mark='a'/> D.B. had surgery in 1973 "
@@ -102,10 +89,12 @@ class Hook(VoiceoverScene):
             "blindsight, and in 1986 wrote a book about D.B.: information the brain uses, without the experience "
             "of seeing."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abc", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.pair(D.person(), B.pic("eye_crossed")), r"one man made it an experiment"),
+                B.Panel(B.pair(B.pic("brain"), B.pic("eye_crossed")), r"1973: blind on the left after surgery"),
+                B.Panel(B.pair(B.pic("hand"), B.pic("target")), r"``just guess'': far above chance"),
+                B.Panel(B.pair(B.pic("eye_crossed"), B.pic("brain")), r"blindsight: used, but not seen"),
+            ], tag=tag)
         self.clear_scene()
 
     def question(self):

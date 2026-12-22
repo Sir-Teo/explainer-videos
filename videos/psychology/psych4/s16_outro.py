@@ -47,7 +47,7 @@ class Outro(VoiceoverScene):
             (B.pair(D.magnifier(), B.pic("bell")), r"small studies overstate", SIZE["0.2"]),
             (B.pic("maze"), r"four choices make ``something''", SIG),
             (B.pair(D.newspaper(), D.bin_lorry()), r"print only the successes", ORIG),
-            (B.pair(B.pic("clock"), B.pic("seal")), r"stop when it works", BAD),
+            (B.pair(B.pic("clock"), B.pic("reject")), r"stop when it works", BAD),
             (B.pic("steps"), r"a weak test of a theory", "#B48EF0"),
             (B.pic("repeat"), r"run again: half the size", REP),
             (B.pair(B.pic("clipboard"), B.pic("lock")), r"decide first, then publish", TRUTH),

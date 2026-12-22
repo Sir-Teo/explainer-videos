@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.industry import draw as D
+
 import numpy as np
 
 from videos.psychology.psych7.common import *  # noqa: F403
@@ -203,23 +206,6 @@ class Logic(VoiceoverScene):
         self.clear_scene()
 
     def licence(self):
-        head = heading(r"What each pattern lets you say")
-        rows = VGroup(
-            VGroup(label(r"a single dissociation", font_size=36, color=A_COL),
-                   wrapped_label(r"one task may only be harder. \ Nothing yet about separate parts.", 12.4, 31,
-                                 WHITE)).arrange(DOWN, aligned_edge=LEFT, buff=0.08),
-            VGroup(label(r"a double dissociation", font_size=36, color=B_COL),
-                   wrapped_label(r"at least two resources, \ if the tests are reliable, the difference is large, "
-                                 r"and the reverse case has been found more than once", 12.4, 31, WHITE)).arrange(
-                DOWN, aligned_edge=LEFT, buff=0.08),
-            VGroup(label(r"a lesion and a loss", font_size=36, color=LESION),
-                   wrapped_label(r"the damaged tissue was \emph{needed} for the task. \ It does not follow that the "
-                                 r"task is done there, or only there.", 12.4, 31, WHITE)).arrange(
-                DOWN, aligned_edge=LEFT, buff=0.08),
-            VGroup(label(r"and always", font_size=36, color=P.ACCENT),
-                   wrapped_label(r"the answer depends on the task you chose. \ Lashley's maze and Broca's patient "
-                                 r"were both real.", 12.4, 31, WHITE)).arrange(DOWN, aligned_edge=LEFT, buff=0.08),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.45).move_to([0, -0.35, 0])
         with self.voiceover(
             "So here are the rules, and we'll use them for the rest of this part. <bookmark mark='a'/> A "
             "single dissociation. One task may simply be harder. It tells you nothing yet about separate "
@@ -231,8 +217,11 @@ class Logic(VoiceoverScene):
             "cable. <bookmark mark='d'/> And always, the answer depends on the task you chose. Lashley's "
             "maze and Broca's patient were both real. One task could be done six ways, and one couldn't."
         ) as vo:
-            self.play(FadeIn(head))
-            for k, mark_ in enumerate("abcd"):
-                vo.wait_until(mark_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.gavel(), h=3.4, w=7), r"the rules"),
+                B.Panel(B.pic("two_paths"), r"one loss: maybe the task was just harder"),
+                B.Panel(B.pair(B.pic("puzzle"), B.pic("puzzle")), r"two opposite losses: at least two resources"),
+                B.Panel(B.pair(B.pic("speaker"), B.pic("cable_cut")), r"needed is not the same as stored there"),
+                B.Panel(B.pair(B.pic("maze"), B.pic("speech")), r"it depends on the task you chose"),
+            ])
         self.clear_scene()

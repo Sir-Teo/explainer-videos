@@ -55,15 +55,20 @@ def _stills(job):
         if len(marks) not in (len(panels), len(panels) - 1):
             raise ValueError(f"{len(panels)} panels for bookmarks {marks!r}")
         now = None
-        for p in panels:
+        for k, p in enumerate(panels):
             now = now if p.keep else B.fit(p.picture)
-            got.append((now.copy(), B.phrase_of(p.words, p.color).move_to(mn.DOWN * 2.72), tag))
+            got.append((now.copy(), B.phrase_of(p.words, p.color or B.HUES[k % len(B.HUES)]).move_to(mn.DOWN * 2.72), tag))
             if p.act:
                 p.act(scene, now)
 
     def tiles(scene, items, cols=4, run_time=0, top=2.65, size=28, **_):
         scene.__class__ = type("Still", (Still,), {})
         real(scene, items, cols, 0.1, top, size)
+        got.append((mn.VGroup(*scene.shown), mn.VGroup(), None))
+
+    def cards(scene, vo, items, marks, closing="", at=None):
+        scene.__class__ = type("Still", (Still,), {})
+        count(scene, vo, items, marks, closing, at)
         got.append((mn.VGroup(*scene.shown), mn.VGroup(), None))
 
     class Still:
@@ -82,7 +87,8 @@ def _stills(job):
         def __getattr__(self, name):
             return lambda *a, **k: None
 
-    real, B.storyboard, B.mosaic = B.mosaic, take, tiles
+    real, count = B.mosaic, B.numbers
+    B.storyboard, B.mosaic, B.numbers = take, tiles, cards
     out = []
     try:
         C = getattr(importlib.import_module(module), cls)
@@ -91,7 +97,7 @@ def _stills(job):
     except Exception:
         return [(f"{cls}.{method}", None, traceback.format_exc(limit=-3))]
     finally:
-        B.mosaic = real
+        B.mosaic, B.numbers = real, count
     for k, (pic, words, tag) in enumerate(got):
         cam = mn.Camera()
         cam.capture_mobjects([m for m in (pic, words, tag) if m is not None and len(m.family_members_with_points())])
@@ -128,7 +134,7 @@ def main() -> int:
         for c in ast.parse((d / f"{m}.py").read_text()).body:
             if isinstance(c, ast.ClassDef) and c.name == cls:
                 jobs += [(f"{pkg}.{m}", cls, f.name, a.w) for f in c.body if isinstance(f, ast.FunctionDef)
-                         and any(isinstance(x, ast.Attribute) and x.attr in ("storyboard", "mosaic") for x in ast.walk(f))]
+                         and any(isinstance(x, ast.Attribute) and x.attr in ("storyboard", "mosaic", "numbers") for x in ast.walk(f))]
     with ProcessPoolExecutor(a.j) as ex:
         by_beat = list(ex.map(stills, jobs))
     with ProcessPoolExecutor(1) as ex:          # what LaTeX collided on, again, alone

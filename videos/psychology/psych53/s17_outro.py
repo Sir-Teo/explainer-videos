@@ -71,7 +71,7 @@ class Outro(VoiceoverScene):
             (B.pic("plateau"), r"a correction can overshoot", MODEL),
             (B.pair(D.trophy(), B.pic("clipboard")), r"structured interviews lead", MODEL),
             (B.pic("speech"), r"first impressions dilute", PERSON),
-            (D.coin_stack(), r"from $r$ to outcomes", PERSON),
+            (D.coin_stack(9, r=0.9), r"from $r$ to outcomes", PERSON),
             (B.pic("two_humps"), r"a cut magnifies a gap", AUTH),
             (B.pic("robot_head"), r"it learns what you score", AUTH),
             (B.pair(B.pic("target"), D.invoice()), r"a fine becomes a price", GOOD),

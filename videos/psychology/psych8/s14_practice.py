@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.industry import draw as D
+
 import numpy as np
 
 from videos.psychology.psych8.common import *  # noqa: F403
@@ -23,21 +26,6 @@ class Practice(VoiceoverScene):
         self.clear_scene()
 
     def works(self):
-        head = heading(r"Where these instruments are everyday tools")
-        items = [
-            (r"epilepsy", r"the EEG shows a seizure as it happens, \ and often where it starts", EEGC),
-            (r"sleep", r"the stages of sleep are defined by the EEG's rhythms (Part 10)", EEGC),
-            (r"before brain surgery", r"a functional scan finds one patient's language and movement areas; \ "
-                                      r"the surgeon checks them by stimulation", BLOOD),
-            (r"anatomy", r"a structural scan shows a stroke, a tumour, \ the loss of tissue in dementia", VOLT),
-        ]
-        rows = VGroup()
-        for name, what, col in items:
-            rows.add(VGroup(label(name, font_size=34, color=col), wrapped_label(what, 12.2, 29, WHITE)).arrange(
-                DOWN, aligned_edge=LEFT, buff=0.06))
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.34).move_to([0, 0.2, 0])
-        end = wrapped_label(r"What they share: \ one person, \ a large effect, \ a question about that person's "
-                            r"brain, \ and an independent check.", 12.6, 30, P.ACCENT).to_edge(DOWN, buff=0.5)
         with self.voiceover(
             "Outside the laboratory, where have these instruments earned a place? <bookmark mark='a'/> In "
             "epilepsy. A seizure is the largest electrical event a brain produces, and the EEG shows it as "
@@ -50,12 +38,14 @@ class Practice(VoiceoverScene):
             "brain, not their character. And an independent way to check the answer. Now look at what's "
             "sold beyond that."
         ) as vo:
-            self.play(FadeIn(head))
-            for k, mark_ in enumerate("abcd"):
-                vo.wait_until(mark_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.15))
-            vo.wait_until("e")
-            self.play(FadeIn(end, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(D.hospital(), h=3.4, w=7), r"where they have earned a place"),
+                B.Panel(B.pair(B.pic("spike"), B.pic("brain")), r"epilepsy: the biggest signal there is"),
+                B.Panel(B.pair(D.moon(), B.pic("wave")), r"sleep: staged by its rhythms"),
+                B.Panel(B.pair(D.scanner(), B.pic("hand")), r"before surgery: find what to spare"),
+                B.Panel(B.pair(D.scanner(), D.magnifier()), r"strokes and tumours"),
+                B.Panel(B.pair(D.person(), B.pic("shield_check")), r"one person, a large effect, a second check"),
+            ])
         self.clear_scene()
 
     def detector(self):

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.industry import draw as D
+
 import numpy as np
 
 from videos.psychology.psych8.common import *  # noqa: F403
@@ -125,21 +128,6 @@ class Units(VoiceoverScene):
         self.clear_scene()
 
     def limits(self):
-        head = heading(r"What one cell can and cannot tell you")
-        rows = VGroup(
-            VGroup(label(r"what it gives", font_size=36, color=MODEL),
-                   wrapped_label(r"the real signal, impulse by impulse, to the millisecond, \ from a cell you can "
-                                 r"point to", 12.4, 31, WHITE)).arrange(DOWN, aligned_edge=LEFT, buff=0.08),
-            VGroup(label(r"what it costs", font_size=36, color=BAD),
-                   wrapped_label(r"a hole in the skull: \ so, animals, \ and people only when surgery is already "
-                                 r"needed", 12.4, 31, WHITE)).arrange(DOWN, aligned_edge=LEFT, buff=0.08),
-            VGroup(label(r"what it misses", font_size=36, color=THRESH),
-                   wrapped_label(r"one cell of 86 billion, \ or today a few thousand at once: \ a keyhole",
-                                 12.4, 31, WHITE)).arrange(DOWN, aligned_edge=LEFT, buff=0.08),
-            VGroup(label(r"so the rest of this part", font_size=36, color=P.ACCENT),
-                   wrapped_label(r"is about instruments that stay outside the head, \ and what they give up to "
-                                 r"do so", 12.4, 31, WHITE)).arrange(DOWN, aligned_edge=LEFT, buff=0.08),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.45).move_to([0, -0.35, 0])
         with self.voiceover(
             "Keep this as the standard everything else is measured against. <bookmark mark='a'/> A wire "
             "next to a cell gives you the real signal. Each impulse, to the millisecond, from a cell whose "
@@ -151,8 +139,11 @@ class Units(VoiceoverScene):
             "politeness. The question to ask of every one is the same: what does it measure, how far is "
             "that from an impulse, and what was given up on the way?"
         ) as vo:
-            self.play(FadeIn(head))
-            for k, mark_ in enumerate("abcd"):
-                vo.wait_until(mark_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pic("target"), r"the standard for everything else"),
+                B.Panel(B.pair(B.pic("spike"), B.pic("clock")), r"the real signal, to the millisecond"),
+                B.Panel(B.pair(D.drop(), B.pic("brain")), r"the cost: a hole in the skull"),
+                B.Panel(B.pair(B.pic("key"), B.pic("crowd_dots")), r"a keyhole on 86 billion cells"),
+                B.Panel(B.say_(r"?", size=320), r"what does it measure, and what was given up?"),
+            ])
         self.clear_scene()

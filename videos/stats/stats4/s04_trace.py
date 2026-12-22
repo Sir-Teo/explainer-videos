@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.industry import draw as D
+
 import numpy as np
 
 from videos.stats.stats4.common import *  # noqa: F403
@@ -102,16 +105,6 @@ class Trace(StatsScene):
         self.clear_scene()
 
     def rank(self):
-        rows = VGroup(
-            MathTex(r"P = Q\,\Lambda\,Q^\top,\quad \Lambda = \operatorname{diag}(1, \dots, 1, 0, \dots, 0)", font_size=32),
-            MathTex(r"\operatorname{tr} P = \operatorname{tr}(\Lambda Q^\top Q) = \operatorname{tr}\Lambda = \operatorname{rank} P",
-                    font_size=32, color=EIG),
-            MathTex(r"\operatorname{tr} H = \operatorname{tr}\big((X^\top X)^{-1} X^\top X\big) = \operatorname{tr} I_p = p",
-                    font_size=32, color=FIT),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.45).move_to([0, 0.4, 0])
-        take = label(r"cycling the trace turns an $n \times n$ question into a $p \times p$ one", font_size=28,
-                     color=S.ACCENT).to_edge(DOWN, buff=0.8)
-        intro = label('Trace and rank of a projection', font_size=36)
         with self.voiceover(
             "One more use. <bookmark mark='a'/> A projection can be diagonalized, with its eigenvalues, ones and "
             "zeros, on the diagonal. <bookmark mark='b'/> Cycle the orthogonal factors around, and the trace of the "
@@ -120,30 +113,15 @@ class Trace(StatsScene):
             "trace of an n by n matrix becomes the trace of the p by p identity: p. Cycling the trace turns big "
             "questions into small ones."
         ) as vo:
-            self.play(FadeIn(intro))
-            for k, m in enumerate("abc"):
-                vo.wait_until(m)
-                if k == 0:
-                    self.play(FadeOut(intro), run_time=0.25)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
-            self.play(FadeIn(take))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.pair(B.pic("light_bulb"), B.pic("orient")), r"one more use of the trace"),
+                B.Panel(B.say_(r"$P = Q\,\mathrm{diag}(1, \dots, 1, 0, \dots, 0)\,Q^\top$", size=80), r"a projection is ones and zeros"),
+                B.Panel(B.say_(r"$\mathrm{tr}(P) = 1 + \cdots + 1 + 0 = \mathrm{rank}$", size=80), r"its trace counts the ones"),
+                B.Panel(B.say_(r"$\mathrm{tr}\big(X(X^\top X)^{-1}X^\top\big) = \mathrm{tr}(I_p) = p$", size=80), r"cycle $X$ round: a big question, a small one"),
+            ])
         self.clear_scene()
 
     def genvar(self):
-        e = load("extras")["genvar"]
-        rows = VGroup(
-            MathTex(r"\operatorname{tr}\Sigma = \sum_k \lambda_k", r"\quad", r"\text{total variance}", font_size=34),
-            MathTex(r"\det\Sigma = \prod_k \lambda_k", r"\quad", r"\text{generalized variance (Wilks 1932)}", font_size=34),
-            MathTex(r"\|A\|_F^2 = \sum_{ij} A_{ij}^2 = \operatorname{tr}(A^\top A)", font_size=34),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).move_to([0, 1.2, 0])
-        for r in rows[:2]:
-            r[2].set_color(GREY_B)
-        nums = VGroup(MathTex(rf"\text{{families: }}\ \operatorname{{tr}} S = {e['tr']:.1f} = {e['sum']:.1f}", font_size=30, color=SIM),
-                      MathTex(rf"\det S = {e['det']:.0f} = {e['prod']:.0f}", font_size=30, color=SIM)).arrange(DOWN, buff=0.2)
-        nums.move_to([0, -1.2, 0])
-        geo = label(r"$\det\Sigma$: \ the squared volume of the ellipse, \ up to a constant", font_size=24, color=S.ACCENT)
-        geo.to_edge(DOWN, buff=0.5)
-        intro = label('Total and generalized variance', font_size=36)
         with self.voiceover(
             "Two numbers summarize a whole covariance matrix, and both come from its eigenvalues. "
             "<bookmark mark='a'/> The trace is the sum of the eigenvalues, so the trace of a covariance matrix is "
@@ -153,14 +131,13 @@ class Trace(StatsScene):
             "squares, which chapter six will use to measure the error of an approximation. <bookmark mark='d'/> For the "
             "four hundred families, both identities check exactly."
         ) as vo:
-            self.play(FadeIn(intro))
-            for k, m in enumerate("abc"):
-                vo.wait_until(m)
-                if k == 0:
-                    self.play(FadeOut(intro), run_time=0.25)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
-            vo.wait_until("d")
-            self.play(FadeIn(nums), FadeIn(geo))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pic("ellipse_cloud"), r"two numbers for a whole matrix"),
+                B.Panel(B.pair(B.pic("ellipse_cloud"), B.say_(r"$\mathrm{tr}\,\Sigma = \sum \lambda_i$")), r"the total spread"),
+                B.Panel(B.pair(B.pic("ellipse_cloud"), B.say_(r"$\det\Sigma = \prod \lambda_i$")), r"the size of the ellipse"),
+                B.Panel(B.say_(r"$\Vert A \Vert_F^2 = \mathrm{tr}(A^\top A)$", size=100), r"and a sum of squares for matrices"),
+                B.Panel(B.pair(B.people(8, h=1.0, cols=4), B.pic("shield_check")), r"checked on 400 families"),
+            ])
         self.clear_scene()
 
     def mse(self):

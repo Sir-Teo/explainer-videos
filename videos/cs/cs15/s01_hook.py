@@ -35,14 +35,14 @@ class Hook(WatchScene):
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.22).to_edge(DOWN, buff=0.6).to_edge(LEFT, buff=0.6)
         with self.voiceover(
             (
-            "Part fourteen expressed the Job with functions, lists and pairs. Now we need a machine that runs it. "
-            "<bookmark mark='a'/> Each double colon in bump creates a list cell; each pair creates another heap "
-            "object. <bookmark mark='b'/> The source never explicitly frees them. <bookmark mark='c'/> On our "
-            "chapter passage, the displayed allocation count is much larger than the text itself. Rebuilding an "
-            "association list creates many temporary objects. <bookmark mark='d'/> A collection finds only the "
-            "reachable portion. The displayed live peak is the largest collection sample, not an "
-            "every-instruction maximum. This part builds the runtime that allocates these objects, follows their "
-            "references and reclaims space safely."
+            f"This short program asks for about {round(h['words_per_byte'])} words of memory for every letter it "
+            f"reads, and never gives one back. It's Part 14's version of the Job, written with functions, lists "
+            f"and pairs. <bookmark mark='a'/> Each double colon in bump creates a list cell; each pair creates "
+            f"another object. <bookmark mark='b'/> The source never frees them. <bookmark mark='c'/> Rebuilding "
+            f"the list, over and over, leaves a trail of cells that nobody will look at again. <bookmark "
+            f"mark='d'/> Whenever the collector looks, only a small part of them can still be reached. So who "
+            f"cleans up, and how can they be sure that nothing is still in use? This part builds the runtime that "
+            f"allocates these objects, follows their references, and takes the space back safely."
         )
         ) as vo:
             self.play(FadeIn(head), FadeIn(src))

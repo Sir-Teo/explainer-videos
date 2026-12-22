@@ -33,19 +33,6 @@ class Outro(VoiceoverScene):
         end_screen(self)
 
     def your_numbers(self):
-        f, s, e, i = load("fpr"), load("simpson"), load("ergodic"), load("inertia")
-        head = heading(r"Your four numbers, \ checked")
-        rows = VGroup()
-        for k, q, ans, col in (
-                (r"1", r"false positives, \ by participants only", rf"{100 * f['F1']:.0f}\%", AUTH),
-                (r"2", r"one person's y when their x rises", rf"rises: \ slope {s['within']:+.2f}", PERSON),
-                (r"3", r"people whose own correlation is near the group's", rf"{100 * e['share_near']:.0f}\%", MODEL),
-                (r"4", r"inertia 0.4, \ estimated from 20 days", rf"{i['mean_est'][1]:.2f}", GOOD)):
-            rows.add(VGroup(label(k, font_size=30, color=col), wrapped_label(q, 6.4, 22, WHITE),
-                            label(ans, font_size=24, color=col)).arrange(RIGHT, buff=0.4))
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([0, 0.4, 0])
-        foot = wrapped_label(r"the level of the data must match the level of the claim: \ items, \ persons, \ or "
-                             r"moments", 12.0, 22, YOU).to_edge(DOWN, buff=0.8)
         with self.voiceover(
             "First, your four numbers. <bookmark mark='a'/> Analysed by participants only, about half the studies of "
             "nothing came out significant. In the cloud, one person's y rises when their x does, though across "
@@ -53,11 +40,13 @@ class Outro(VoiceoverScene):
             "twenty days turn a true inertia of zero point four into about zero point three. <bookmark mark='b'/> The "
             "level of the data must match the level of the claim: items, persons, or moments."
         ) as vo:
-            self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in rows], lag_ratio=0.8), run_time=9.0)
-            vo.wait_until("b")
-            self.play(FadeIn(foot))
+            B.numbers(self, vo, [
+                (B.pic("dice"), r"half", r"of studies of nothing were significant"),
+                (B.pic("cloud"), r"up", r"within a person; down across people"),
+                (D.person(1.8), r"$<$ 1 in 10", r"showed the group's correlation"),
+                (B.pic("calendar"), r"0.3", r"from 20 days, when the truth is 0.4"),
+            ], ["Analysed by participants", "In the cloud", "Fewer than one", "And twenty days"],
+                      r"match the level of the data to the level of the claim", "b")
         self.clear_scene()
 
     def recap(self):
@@ -69,8 +58,8 @@ class Outro(VoiceoverScene):
             (B.pic("matrix"), r"people crossed with items", SYMP),
             (D.battery(), r"power comes from items too", SYMP),
             (B.pair(B.pic("snip"), D.person()), r"person means and departures", GOOD),
-            (B.pic("two_trends"), r"it can reverse within a person", AUTH),
-            (B.pair(D.crowd(), B.pic("eye_crossed")), r"groups may describe no one", AUTH),
+            (B.pic("reversal"), r"it can reverse within a person", AUTH),
+            (B.pair(B.people(8, h=1.0, cols=4), B.pic("eye_crossed")), r"groups may describe no one", AUTH),
             (B.pic("calendar"), r"a diary is a time series", PERSON),
             (B.pic("dominoes"), r"change has to come within", MODEL),
             (B.pic("plateau"), r"tipping points slow down first", YOU),

@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats4.common import *  # noqa: F403
@@ -105,28 +107,6 @@ class Pinv(StatsScene):
 
     def dummy(self):
         e = load("extras")["dummy"]
-        X = VGroup(MathTex(r"X = \begin{pmatrix} 1 & 1 & 0 & 0 \\ 1 & 0 & 1 & 0 \\ 1 & 0 & 0 & 1 \\ \vdots & \vdots & \vdots & "
-                           r"\vdots \end{pmatrix}", font_size=32),
-                   label(r"intercept, \ and an indicator for each of 3 regions", font_size=22, color=GREY_B)).arrange(DOWN, buff=0.2)
-        X.move_to([-4.2, 1.2, 0])
-        trap = VGroup(MathTex(r"\text{col}_1 = \text{col}_2 + \text{col}_3 + \text{col}_4", font_size=28, color=RES),
-                      MathTex(rf"\operatorname{{rank}} X = {e['rank']} < 4", font_size=28, color=RES)).arrange(DOWN, buff=0.15)
-        trap.next_to(X, DOWN, buff=0.4)
-        b1, b2 = e["bmin"], e["alt"]
-        sols = VGroup(
-            MathTex(r"X^+\mathbf y = (" + ", ".join(f"{v:.2f}" for v in b1) + ")", font_size=28, color=FIT),
-            MathTex(r"\text{also: }(" + ", ".join(f"{v:.2f}" for v in b2) + ")", font_size=28, color=GREY_A),
-            label(r"both fit exactly as well: \ they differ by a multiple of $(1, -1, -1, -1)$", font_size=22, color=GREY_B),
-            MathTex(rf"\beta_{{\text{{region 2}}}} - \beta_{{\text{{region 1}}}} = {e['diff_min']:.2f}\ \text{{in both}}", font_size=30,
-                    color=EXACT),
-            label(r"estimable: \ the differences between regions, \ which equal the differences of their means", font_size=22,
-                  color=GREY_B),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.25).move_to([2.8, 0.2, 0])
-        for s_ in sols:
-            if s_.width > 7.0:
-                s_.width = 7.0
-        tag = note(r"illustrative: 12 observations in 3 regions").to_corner(DL, buff=0.3)
-        intro = label('Redundant indicator columns', font_size=36)
         with self.voiceover(
             "Here's where rank deficiency happens in practice, and it catches beginners every year. "
             "<bookmark mark='a'/> Put an intercept in a regression, and an indicator column for every one of three "
@@ -139,19 +119,14 @@ class Pinv(StatsScene):
             "of the two regions' means. Such combinations are called estimable, and Part 13's designed experiments "
             "are built around them."
         ) as vo:
-            self.play(FadeIn(intro))
-            self.play(FadeIn(tag))
-            vo.wait_until("a")
-            self.play(FadeOut(intro), run_time=0.25)
-            self.play(FadeIn(X))
-            vo.wait_until("b")
-            self.play(FadeIn(trap))
-            vo.wait_until("c")
-            self.play(FadeIn(sols[0]))
-            vo.wait_until("d")
-            self.play(FadeIn(sols[1:3]))
-            vo.wait_until("e")
-            self.play(FadeIn(sols[3:]))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("matrix"), B.pic("reject")), r"a trap that catches beginners"),
+                B.Panel(B.say_(r"$\begin{array}{cccc} 1 & 1 & 0 & 0\\ 1 & 0 & 1 & 0\\ 1 & 0 & 0 & 1 \end{array}$", size=90), r"an intercept, and a column for each region"),
+                B.Panel(B.say_(r"$\mathbf 1 = d_1 + d_2 + d_3$", size=110), r"one column too many: no single answer"),
+                B.Panel(B.pair(B.pic("target"), B.pic("shrink")), r"the pseudoinverse takes the shortest"),
+                B.Panel(B.say_(r"$\hat\beta + c\,(1, -1, -1, -1)$", size=100), r"slide along: the fit stays the same"),
+                B.Panel(B.pair(B.pic("ruler"), B.pic("shield_check")), r"differences between regions never move"),
+            ])
         self.clear_scene()
 
     def ridge(self):

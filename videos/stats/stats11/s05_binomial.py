@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.industry import draw as D
+
 import numpy as np
 
 from videos.stats.stats11.common import *  # noqa: F403
@@ -131,21 +134,6 @@ class Binomial(StatsScene):
         self.clear_scene()
 
     def widths(self):
-        d = load("binom")
-        order = ["wald", "wilson", "agresti_coull", "clopper_pearson", "jeffreys", "lr"]
-        hdr = VGroup(*[label(t, font_size=24, color=GREY_B) for t in (r"interval", r"grid mean coverage", r"width at $p = 0.05$", r"width at $p = 0.5$")])
-        xs = [-4.4, -1.2, 1.6, 4.4]
-        for j, h in enumerate(hdr):
-            h.move_to([xs[j], 2.4, 0])
-        cells = VGroup()
-        for i, k in enumerate(order):
-            y = 1.7 - 0.55 * i
-            cells.add(VGroup(label(METHOD_TEX[k], font_size=26, color=METHOD_COL[k]).move_to([xs[0], y, 0]),
-                             MathTex(rf"{100 * d['mean'][k]:.1f}\%", font_size=28).move_to([xs[1], y, 0]),
-                             MathTex(rf"{d['width05'][k]:.3f}", font_size=28).move_to([xs[2], y, 0]),
-                             MathTex(rf"{d['width5'][k]:.3f}", font_size=28).move_to([xs[3], y, 0])))
-        foot = label(r"Wald is narrowest near the edge \ because it is wrong there; \ coverage must be compared before width", font_size=24,
-                     color=OBS).to_edge(DOWN, buff=0.7)
         with self.voiceover(
             "What do the better intervals cost? <bookmark mark='a'/> Width. At p equals a half, they're all about the same, "
             "around point two seven. <bookmark mark='b'/> At p equals point zero five, the Wald interval is the narrowest, "
@@ -153,11 +141,12 @@ class Binomial(StatsScene):
             "<bookmark mark='c'/> But the Wald interval is narrow there precisely because it's wrong there. A short "
             "interval that misses isn't a bargain. Coverage has to be checked before width means anything."
         ) as vo:
-            self.play(FadeIn(hdr))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(c) for c in cells], lag_ratio=0.3))
-            vo.wait_until("c")
-            self.play(FadeIn(foot))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.pair(B.pic("ruler"), D.coin()), r"what do better intervals cost?"),
+                B.Panel(B.bars([(0.27, r"0.27", r"all of them", "#5AC8FA")], width=2.4), r"at $p = 0.5$, much the same width"),
+                B.Panel(B.bars([(0.10, r"0.10", r"Wald", "#FF7A7A"), (0.14, r"0.14", r"the widest", "#4CD98A")]), r"at $p = 0.05$, Wald is narrowest"),
+                B.Panel(B.pair(B.pic("reject"), B.pic("intervals")), r"narrow because it is wrong"),
+            ])
         self.clear_scene()
 
     def advice(self):

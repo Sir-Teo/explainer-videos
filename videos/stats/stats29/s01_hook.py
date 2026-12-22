@@ -27,12 +27,12 @@ class Hook(StatsScene):
             label(r"how long does an eruption last?", font_size=24, color=PATH),
         ), 12.0, 0.35, [0, -1.6, 0])
         with self.voiceover(
-            "<bookmark mark='a'/> Old Faithful, in Yellowstone, erupts every hour or so. The R faithful data contain "
-            "two hundred and seventy-two eruption durations and waits to the next eruption. We use the documented "
-            "data without attributing an unverified collection date. <bookmark mark='b'/> How long does an eruption "
-            "last? Not a mean and a standard deviation: the answer is a whole distribution, and the question this "
-            "part asks is how to estimate a curve. <bookmark mark='c'/> In 1981 Bernard Silverman asked a sharper "
-            "version: how many humps does the distribution have?"
+            "<bookmark mark='a'/> Old Faithful, in Yellowstone, erupts every hour or so. The average eruption "
+            "lasts three and a half minutes, and hardly any eruption does: most last about two minutes, or about "
+            "four and a half. Here are two hundred and seventy-two of them, from R's faithful data. <bookmark "
+            "mark='b'/> So how long does an eruption last? Not a mean and a standard deviation: the answer is a "
+            "whole distribution, and the question this part asks is how to estimate a curve. <bookmark mark='c'/> "
+            "In 1981 Bernard Silverman asked a sharper version: how many humps does the distribution have?"
         ) as vo:
             self.play(FadeIn(tl))
             vo.wait_until("a")

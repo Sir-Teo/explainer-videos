@@ -27,10 +27,10 @@ class Outro(StatsScene):
     def recap(self):
         items = [
             (D.newspaper(), r"2.4 million, and wrong", RED),
-            (B.pair(D.crowd(), B.pic("eye_crossed")), r"who never answered", RESP),
+            (B.pair(B.people(8, h=1.0, cols=4), B.pic("eye_crossed")), r"who never answered", RESP),
             (label(r"$\rho\sqrt{\tfrac{N-n}{n}}\,\sigma$", font_size=60), r"three things multiply", OBS),
             (B.pic("shrink"), r"34,588 worth 6", RES),
-            (B.pair(B.pic("dice"), D.crowd()), r"chance we control", HIT),
+            (B.pair(B.pic("dice"), B.people(8, h=1.0, cols=4)), r"chance we control", HIT),
             (B.pic("urn_balls"), r"a thousand is enough", BLUE),
             (B.pic("slots"), r"a share of each", OBS),
             (B.pair(D.house(), D.house()), r"neighbours repeat", RESP),

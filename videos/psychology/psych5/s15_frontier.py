@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.industry import draw as D
+
 from videos.psychology.psych5.common import *  # noqa: F403
 
 
@@ -75,21 +78,6 @@ class Frontier(VoiceoverScene):
         self.clear_scene()
 
     def open_questions(self):
-        head = heading(r"Open questions")
-        qs = VGroup(
-            wrapped_label(r"1. \ How many numbers does it take to describe one neuron? \ Four equations for an "
-                          r"axon; \ for a cortical cell with its dendrites, models run to thousands of "
-                          r"compartments, and may still fall short.", 12.2, 28, WHITE),
-            wrapped_label(r"2. \ Rate or timing? \ When does the exact moment of a spike carry information that "
-                          r"a count does not?", 12.2, 28, WHITE),
-            wrapped_label(r"3. \ What are the other cells for? \ Glia are as numerous as neurons, and they "
-                          r"signal, slowly, with calcium.", 12.2, 28, WHITE),
-            wrapped_label(r"4. \ Does the mind need this level at all? \ Which facts about thinking would be "
-                          r"different if the membrane were different?", 12.2, 28, WHITE),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).move_to([0, 0.35, 0])
-        star = wrapped_label(r"$\star$ \ Research problem: \ find the smallest change to the integrate-and-fire "
-                             r"neuron that lets one cell compute ``one but not both'', and say what measurement "
-                             r"on a real cell would show it.", 12.2, 27, P.ACCENT).to_edge(DOWN, buff=0.5)
         with self.voiceover(
             "Four open questions. <bookmark mark='a'/> One. How many numbers does it take to describe a "
             "neuron? For the squid's axon, four equations. For a cortical cell with its whole dendritic "
@@ -106,10 +94,12 @@ class Frontier(VoiceoverScene):
             "integrate-and-fire neuron that lets a single cell compute one but not both. Then say what you'd "
             "measure on a real cell to find out whether it does."
         ) as vo:
-            self.play(FadeIn(head))
-            for mark, q in zip("abcd", qs):
-                vo.wait_until(mark)
-                self.play(FadeIn(q, shift=UP * 0.12))
-            vo.wait_until("e")
-            self.play(FadeIn(star, shift=UP * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pic("neuron"), r"four open questions"),
+                B.Panel(B.say_(r"$4 \ \mathrm{equations} \to 1000\mathrm{s} \ \mathrm{of\ parts}$"), r"how much detail does a neuron need?"),
+                B.Panel(B.pair(B.pic("spike"), B.pic("clock")), r"the rate, or the exact moment?"),
+                B.Panel(B.pair(B.pic("neuron"), B.pic("cell_virus")), r"the other cells: what do glia compute?"),
+                B.Panel(B.pair(B.pic("brain"), D.gear()), r"does the mind need this level at all?"),
+                B.Panel(B.pic("gate"), r"make one cell say ``one, but not both''"),
+            ])
         self.clear_scene()

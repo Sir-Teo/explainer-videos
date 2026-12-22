@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.industry import draw as D
+
 from videos.psychology.psych1.common import *  # noqa: F403
 
 
@@ -172,21 +175,6 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def three_questions(self):
-        rows = VGroup()
-        for n, q, a, c in (
-            (r"1", r"What happens?", r"the phenomenon, measured, and measured first on you", P.HUMAN),
-            (r"2", r"What would produce it?", r"a mechanism, written as mathematics and built as running code",
-             P.PSYCHE),
-            (r"3", r"How do we know?", r"what was claimed, how big it was, and what happened when it was run again",
-             P.ACCENT),
-        ):
-            num = label(n, font_size=66, color=c)
-            body = VGroup(label(q, font_size=48, color=c), label(a, font_size=30, color=GREY_A))
-            body.arrange(DOWN, aligned_edge=LEFT, buff=0.14)
-            rows.add(VGroup(num, body).arrange(RIGHT, buff=0.5))
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.8)
-        head = heading(r"Three questions, for every topic")
-        rows.next_to(head, DOWN, buff=0.75)
         with self.voiceover(
             "The series puts three questions to every topic. <bookmark mark='a'/> One: what happens? The "
             "phenomenon, measured, and measured first on you. <bookmark mark='b'/> Two: what would produce it? A "
@@ -195,10 +183,12 @@ class Hook(VoiceoverScene):
             "the easiest person to fool. So every finding in this series goes into a ledger, with what happened "
             "when somebody ran it again."
         ) as vo:
-            self.play(FadeIn(head))
-            for mark, r in zip("abc", rows):
-                vo.wait_until(mark)
-                self.play(FadeIn(r, shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.say_(r"?", size=320), r"three questions for every topic"),
+                B.Panel(B.pair(B.pic("stapler"), B.pic("eye")), r"what happens? measured on you first"),
+                B.Panel(B.pair(D.gear(), B.pic("code_page")), r"what would produce it? a program that runs"),
+                B.Panel(B.pair(B.pic("clipboard"), B.pic("repeat")), r"how do we know? run it again, and write it down"),
+            ])
         self.clear_scene()
 
     def part(self):

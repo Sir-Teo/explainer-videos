@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.industry import draw as D
+
 from videos.psychology.psych27.common import *  # noqa: F403
 
 
@@ -60,16 +63,6 @@ class Problems(VoiceoverScene):
         self.clear_scene()
 
     def bet(self):
-        head = heading(r"A bet made in 1998")
-        left = VGroup(label(r"Christof Koch", font_size=28, color=GNW),
-                      wrapped_label(r"within 25 years, \ the neural correlates of consciousness will be clearly "
-                                    r"described", 4.8, 22, WHITE)).arrange(DOWN, buff=0.25)
-        right = VGroup(label(r"David Chalmers", font_size=28, color=IIT),
-                       wrapped_label(r"they will not", 4.8, 22, WHITE)).arrange(DOWN, buff=0.25)
-        VGroup(left, right).arrange(RIGHT, buff=1.5, aligned_edge=UP).move_to([0, 1.0, 0])
-        stake = label(r"the stake: \ a case of fine wine", font_size=24, color=GREY_A).move_to([0, -0.4, 0])
-        result = wrapped_label(r"June 2023: \ Koch conceded, \ and paid; \ the adversarial test of chapter nine had "
-                               r"just reported, \ with no winner", 11.0, 25, LOST).move_to([0, -1.6, 0])
         tag = historical_tag(r"the Koch--Chalmers wager (1998, \ settled 2023)")
         with self.voiceover(
             "The state of the field can be summed up by a bet. <bookmark mark='a'/> In 1998 the neuroscientist "
@@ -79,11 +72,10 @@ class Problems(VoiceoverScene):
             "conceded and paid up. The adversarial test of chapter nine had just reported its first results, and "
             "neither leading theory had won."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            vo.wait_until("a")
-            self.play(FadeIn(left), FadeIn(right))
-            vo.wait_until("b")
-            self.play(FadeIn(stake))
-            vo.wait_until("c")
-            self.play(FadeIn(result))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.pair(B.pic("two_chairs"), B.pic("coins_up")), r"the state of the field, as a bet"),
+                B.Panel(B.pair(B.pic("calendar"), B.pic("brain")), r"1998: ``clear within 25 years''"),
+                B.Panel(B.pair(D.bottle(), h=3.4, w=7), r"the stake: a case of fine wine"),
+                B.Panel(B.pair(B.pic("hourglass"), D.trophy()), r"2023: the philosopher wins"),
+            ], tag=tag)
         self.clear_scene()

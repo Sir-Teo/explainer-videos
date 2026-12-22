@@ -8,6 +8,9 @@
 * **words**: at most four, not a repeat of the title; ``/`` breaks the line.
 * **picture**: a drawing in ``explainer/thumbs.py`` or ``explainer/industry/draw.py``.  No two films of a series share
   both words and picture.
+
+``alternates.txt`` holds other titles and thumbnails for the first films, for YouTube's own A/B test, and ``cuts.txt`` the
+short stand-alone cuts (``tools/build.py <film> --cut``).
 """
 
 from __future__ import annotations
@@ -34,3 +37,26 @@ def rows(series: str) -> dict[int, Row]:
             n, title, words, picture = (x.strip() for x in line.split("|"))
             out[int(n)] = Row(int(n), title, words, picture)
     return out
+
+
+def _table(name: str) -> list[list[str]]:
+    lines = (HERE / name).read_text().splitlines()
+    return [[x.strip() for x in line.split("|")] for line in lines if line.strip() and not line.startswith("#")]
+
+
+def alternates(film: str) -> list[Row]:
+    """The other titles and thumbnails to test for ``film`` ('econ26'), at most two."""
+    n = int(film.lstrip("abcdefghijklmnopqrstuvwxyz"))
+    return [Row(n, title, words, picture) for f, title, words, picture in _table("alternates.txt") if f == film]
+
+
+@dataclass(frozen=True)
+class Cut:
+    film: str
+    title: str
+    words: str
+    scenes: tuple[str, ...]
+
+
+def cuts() -> dict[str, Cut]:
+    return {f: Cut(f, title, words, tuple(scenes.split())) for f, title, words, scenes in _table("cuts.txt")}

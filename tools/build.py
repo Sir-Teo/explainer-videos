@@ -189,7 +189,7 @@ def repair_segment_cache(scene: Path) -> None:
 
 def render_scene(video: str, module: str, cls: str, quality: str, fps: int, media: Path,
                  crf: int | None = None) -> tuple[str, float, str]:
-    src = video_dir(video) / f"{module}.py"
+    src = ROOT / "explainer" / "cut_end.py" if module == "cut_end" else video_dir(video) / f"{module}.py"
     if crf is not None and src.parent.parent.name == "music":
         repair_segment_cache(scene_output(media, module, cls, quality, fps))
     # Each scene gets its own LaTeX and Text caches: parallel manim processes sharing one
@@ -283,6 +283,16 @@ def concat_file(path: Path, entries) -> Path:
     return path
 
 
+def cut_scenes(video: str, scenes) -> list[tuple[str, str, str]]:
+    """The scenes of a film's short cut, chapters without their numbers, and its end frame."""
+    from videos.release import cuts
+
+    if video not in cuts():
+        sys.exit(f"{video} has no row in videos/release/cuts.txt")
+    by_name = {cls: (module, cls, re.sub(r"^\d+\.\s*", "", chapter)) for module, cls, chapter in scenes}
+    return [*(by_name[cls] for cls in cuts()[video].scenes), ("cut_end", "CutEnd", "")]
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("video")
@@ -297,6 +307,9 @@ def main():
     stages.add_argument("--stitch-only", action="store_true")
     stages.add_argument("--scenes-only", action="store_true", help="render the scenes and defer mastering")
     ap.add_argument("--lang", default="en", help="narration language (en, or zh from narration_zh.json)")
+    ap.add_argument("--cut", action="store_true",
+                    help="build the film's short stand-alone cut (videos/release/cuts.txt) from the same scenes, as "
+                         "<video>_cut.mp4; after a build of the film, only its last frame is left to render")
     ap.add_argument("--no-score", action="store_true",
                     help="leave out the series' computed score (explainer/<series>/score.py), if it has one")
     args = ap.parse_args()
@@ -307,12 +320,16 @@ def main():
 
     manifest = importlib.import_module(f"{video_package(args.video)}.manifest")
     scenes = manifest.SCENES
+    if args.cut:
+        scenes = cut_scenes(args.video, scenes)
     media = ROOT / "media" / (args.video if args.lang == "en" else f"{args.video}_{args.lang}")
     if args.crf is not None:
         media = media / f"crf{args.crf}"
 
     if not args.stitch_only:
         todo = [s for s in scenes if not args.only or s[1] in args.only]
+        if args.cut:  # the film's own scenes are used as they are if they have been rendered
+            todo = [s for s in todo if s[0] == "cut_end" or not scene_output(media, *s[:2], args.quality, args.fps).exists()]
         # longest first (by any earlier render of the scene), so the last job running alone is a short one
         def est(s):
             done = [p for d in (args.video, f"{args.video}_*")
@@ -323,7 +340,8 @@ def main():
                     durations.append(ffprobe_duration(old))
                 except (subprocess.CalledProcessError, ValueError):
                     continue
-            fallback = (video_dir(args.video) / f"{s[0]}.py").stat().st_size / 100
+            source = video_dir(args.video) / f"{s[0]}.py"
+            fallback = source.stat().st_size / 100 if source.exists() else 0      # a cut's end frame has no file there
             return max(durations, default=fallback)
         todo.sort(key=est, reverse=True)
         print(f"Rendering {len(todo)} scene(s) at {QUALITY[args.quality]}{args.fps} with {args.jobs} job(s)...")
@@ -350,7 +368,7 @@ def main():
     work.mkdir(parents=True, exist_ok=True)
     suffix = "" if args.quality == "h" else f"_{QUALITY[args.quality]}"
     suffix += "" if args.lang == "en" else f"_{args.lang}"
-    name = f"{args.video}{suffix}"
+    name = f"{args.video}{'_cut' if args.cut else ''}{suffix}"
 
     split_tracks = args.crf is not None and video_dir(args.video).parent.name == "music"
     pictures = []
@@ -418,8 +436,13 @@ def main():
     srt = out_dir / f"{name}.srt"
     srt.write_text(to_srt(sorted(cues, key=lambda c: c[0])))
 
+    cut_title = ""
+    if args.cut:
+        from videos.release import cuts
+
+        cut_title = cuts()[args.video].title
     ffmeta = work / "chapters.ffmeta"
-    lines = [";FFMETADATA1", f"title={narration_lang.video_title(args.video, manifest.TITLE, args.lang)}"]
+    lines = [";FFMETADATA1", f"title={cut_title or narration_lang.video_title(args.video, manifest.TITLE, args.lang)}"]
     bounds = [c[0] for c in chapters] + [offset]
     for (start, title), end in zip(chapters, bounds[1:]):
         lines += ["[CHAPTER]", "TIMEBASE=1/1000", f"START={int(start * 1000)}", f"END={int(end * 1000)}", f"title={title}"]

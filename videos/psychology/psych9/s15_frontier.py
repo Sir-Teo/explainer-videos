@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.industry import draw as D
+
 import math
 
 import numpy as np
@@ -172,23 +175,6 @@ class Frontier(VoiceoverScene):
         self.clear_scene()
 
     def open(self):
-        head = heading(r"What is not settled")
-        items = [
-            (r"What is in the missing heritability?", r"Rarer variants, read by sequencing whole genomes; \ or twin "
-                                                       r"estimates that were too high to begin with.", GENE),
-            (r"How does genetic nurture work?", r"Which parts of a home do parents' genes shape, \ and could those parts "
-                                                 r"be given to any child?", HOME),
-            (r"From a position to a behaviour?", r"A variant, a gene, a cell type, a circuit, a habit: \ for almost no "
-                                                 r"behavioural trait has that path been traced.", MODEL),
-            (r"What should a score be used for?", r"Research on groups, \ or decisions about one child or one embryo? \ "
-                                                  r"The arithmetic says which it can bear.", THRESH),
-        ]
-        rows = VGroup(*[VGroup(label(q, font_size=34, color=c), wrapped_label(a, 12.2, 29, WHITE)).arrange(
-            DOWN, aligned_edge=LEFT, buff=0.08) for q, a, c in items]).arrange(DOWN, aligned_edge=LEFT, buff=0.34)
-        rows.move_to([0, 0.35, 0])
-        star = wrapped_label(r"$\star$ \ Problem 7: \ design the study that would tell a direct effect of a child's genes "
-                             r"from an effect of the home their parents' genes made.", 12.4, 29,
-                             P.ACCENT).to_edge(DOWN, buff=0.45)
         with self.voiceover(
             "So here's what isn't settled. <bookmark mark='a'/> What's in the missing heritability? Rarer "
             "variants, which need whole genomes to be read. Or twin estimates that were too high to begin "
@@ -202,12 +188,12 @@ class Frontier(VoiceoverScene):
             "The starred problem asks you to design the study that separates a child's own genes from "
             "the home that their parents' genes made."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(rows[0][0]))
-            vo.wait_until("a")
-            self.play(FadeIn(rows[0][1]))
-            for mark_, r in zip("bcd", rows[1:]):
-                vo.wait_until(mark_)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
-            vo.wait_until("e")
-            self.play(FadeIn(star, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("helix"), D.magnifier()), r"what is not settled"),
+                B.Panel(B.pic("puzzle"), r"where is the missing heritability?"),
+                B.Panel(B.pair(D.house(), B.pic("cradle")), r"how do parents' genes shape a home?"),
+                B.Panel(B.pair(B.pic("links"), h=3.4, w=7), r"from a gene to a habit: which path?"),
+                B.Panel(B.pair(D.scales(), B.pic("cradle")), r"what may a score decide?"),
+                B.Panel(B.pair(B.pic("helix"), D.house()), r"separate a child's genes from the home"),
+            ])
         self.clear_scene()

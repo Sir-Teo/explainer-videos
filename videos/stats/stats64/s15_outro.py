@@ -40,7 +40,7 @@ class Outro(LectureMixin, StatsScene):
             (B.pic("exam"), r"check the simulator", JUDGEC),
             (B.pic("stream"), r"noise into pictures", JUDGEC),
             (B.pair(D.cart(), B.pic("shuffle")), r"shuffle whole markets", NAIVEC),
-            (D.crowd(), r"not the buyers", S.ACCENT),
+            (B.people(8, h=1.0, cols=4), r"not the buyers", S.ACCENT),
         ]
         CUES = ["A half-point lead", "Clustered questions need", "Models on the", "Arenas are Bradley-Terry",
                 "Item response theory", "A reused holdout", "A few human", "The fixed-size Gaussian",

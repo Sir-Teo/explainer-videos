@@ -32,7 +32,15 @@ class Hook(LectureMixin, StatsScene):
             label(r"the answer needed every tool of this part's predecessors, \ and some new ones", font_size=26, color=IDC),
         ), 12.4, 0.35, [0, -1.8, 0])
         with self.voiceover(
-            "<bookmark mark='a'/> In 2011 the HIV-CAUSAL Collaboration compared treatment-initiation strategies indexed by CD4 thresholds. The eligible cohort had twenty thousand nine hundred and seventy-one therapy-naive adults with baseline CD4 at least five hundred and no prior AIDS. Eight thousand three hundred and ninety-two subsequently entered the two-hundred-to-four-hundred-and-ninety-nine range and contributed to the reported analysis. <bookmark mark='b'/> This is a dynamic-regime question: when to start, as clinical measurements evolve. <bookmark mark='c'/> Treatment timing was observational and could be confounded by prognosis. <bookmark mark='d'/> The analysis combined a specified time origin, artificial censoring and weighting under causal assumptions."
+            "<bookmark mark='a'/> When should a person with HIV start treatment: early, or only once their CD4 "
+            "cells have fallen to some level? In 2011 no trial had compared the rules, so the HIV-CAUSAL "
+            "Collaboration turned to records. They followed twenty thousand nine hundred and seventy-one "
+            "untreated adults with CD4 counts of at least five hundred and no prior AIDS; eight thousand three "
+            "hundred and ninety-two later fell to between two hundred and four hundred and ninety-nine, and "
+            "contributed to the reported analysis. <bookmark mark='b'/> The question is about a rule, a dynamic "
+            "regime: when to start, as the measurements change. <bookmark mark='c'/> Nobody assigned the timing, "
+            "so it could be confounded by prognosis. <bookmark mark='d'/> The analysis combined a specified time "
+            "origin, artificial censoring and weighting under causal assumptions."
         ) as vo:
             self.play(FadeIn(tl))
             vo.wait_until("a")

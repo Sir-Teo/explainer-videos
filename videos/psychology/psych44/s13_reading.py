@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.industry import draw as D
+
 from videos.psychology.psych44.common import *  # noqa: F403
 
 
@@ -48,20 +51,6 @@ class Reading(VoiceoverScene):
         self.clear_scene()
 
     def checklist(self):
-        head = heading(r"Eight questions")
-        qs = [
-            r"Is the diagram drawn, \ with every fixed and free parameter, \ and are the degrees of freedom given?",
-            r"Which equivalent models fit as well, \ and why were they set aside?",
-            r"Were the data collected over time, \ or in an experiment, \ for the arrows that need it?",
-            r"Is the $\chi^2$ reported, \ and fit judged for this model, \ not by fixed cut-offs?",
-            r"Was the model changed after looking at the fit, \ and is that said?",
-            r"Was invariance tested before groups were compared?",
-            r"Are the measures reliable, \ and is measurement modelled?",
-            r"Are the data and code open, \ so another analyst can fit a different diagram?",
-        ]
-        rows = VGroup(*[VGroup(label(rf"{k + 1}", font_size=24, color=YOU), wrapped_label(q, 11.4, 20, WHITE))
-                        .arrange(RIGHT, buff=0.35) for k, q in enumerate(qs)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.24).move_to([0, -0.3, 0])
         with self.voiceover(
             "Eight questions for any paper with a path diagram. <bookmark mark='a'/> Is the diagram drawn, with every "
             "fixed and free parameter, and the degrees of freedom? Which equivalent models fit as well, and why were "
@@ -71,7 +60,15 @@ class Reading(VoiceoverScene):
             "Are the measures reliable, and is measurement modelled? And are the data and code open, so another "
             "analyst can fit a different diagram?"
         ) as vo:
-            self.play(FadeIn(head), FadeIn(rows[0]))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in rows[1:]], lag_ratio=0.9), run_time=24.0)
+            B.storyboard(self, vo, ["Is the diagram", "Which equivalent models", "Were the data", "Is the chi-square", "Was the model", "Was invariance tested", "Are the measures", "And are the"], [
+                B.Panel(B.pair(B.pic("clipboard"), B.pic("latent")), r"eight questions for a path diagram"),
+                B.Panel(B.pair(B.pic("latent"), D.magnifier()), r"is all of it drawn?"),
+                B.Panel(B.pic("two_paths"), r"which rivals fit as well?"),
+                B.Panel(B.pair(B.pic("calendar"), D.flask()), r"over time, or in an experiment?"),
+                B.Panel(B.pair(B.pic("ruler"), B.pic("latent")), r"does this model fit?"),
+                B.Panel(B.pair(B.pic("snip"), B.pic("latent")), r"was it changed after looking?"),
+                B.Panel(B.pair(D.scales(), B.people(8, h=1.0, cols=4)), r"same meaning in each group?"),
+                B.Panel(B.pair(B.pic("ruler"), B.pic("shield_check")), r"are the measures reliable?"),
+                B.Panel(B.pair(B.pic("lock"), B.pic("code_page")), r"can someone else refit it?"),
+            ])
         self.clear_scene()

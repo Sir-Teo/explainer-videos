@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.industry import draw as D
+
 from videos.psychology.psych28.common import *  # noqa: F403
 
 
@@ -20,22 +23,6 @@ class Homeostasis(VoiceoverScene):
         self.clear_scene()
 
     def history(self):
-        head = heading(r"Keeping the inside constant")
-        items = [
-            (r"1865", r"Claude Bernard: \ the body keeps an internal environment constant, \ whatever the world "
-                      r"outside does", BODY),
-            (r"1932", r"Walter Cannon, \ \emph{The Wisdom of the Body}: \ homeostasis, \ temperature, \ salt, "
-                      r"\ sugar and water held near set values by feedback", BODY),
-            (r"1943", r"Clark Hull: \ a need produces a drive, \ an aversive state; \ whatever reduces the drive is "
-                      r"reinforced, \ and that is learning", WANT),
-        ]
-        rows = VGroup()
-        for yr, txt, c in items:
-            rows.add(VGroup(label(yr, font_size=30, color=c), wrapped_label(txt, 10.6, 26, WHITE)).arrange(
-                RIGHT, buff=0.4, aligned_edge=UP))
-        for r in rows:
-            r[1].shift(RIGHT * (1.4 - r[0].width))
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.45).move_to([0, 0.1, 0])
         tag = historical_tag(r"Bernard (1865); \ Cannon (1932); \ Hull (1943)")
         with self.voiceover(
             "The oldest answer to why animals act is that they are keeping something constant. "
@@ -46,10 +33,12 @@ class Homeostasis(VoiceoverScene):
             "a drive, an unpleasant state of arousal. Anything that reduces the drive is reinforced, and that, for "
             "Hull, was what learning is."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abc", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.pic("thermometer"), r"the oldest answer: keep something constant"),
+                B.Panel(B.pair(D.flask(), D.person()), r"1860s: Bernard's steady inside"),
+                B.Panel(B.pair(B.pic("thermometer"), B.pic("repeat")), r"1932: Cannon calls it homeostasis"),
+                B.Panel(B.pair(B.pic("lever"), B.pic("steps")), r"1943: Hull says a need drives us"),
+            ], tag=tag)
         self.clear_scene()
 
     def derive(self):

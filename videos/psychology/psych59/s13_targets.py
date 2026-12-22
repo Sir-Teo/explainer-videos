@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.industry import draw as D
+
 from videos.psychology.psych59.common import *  # noqa: F403
 
 CRITERIA = [r"reliable", r"out of sample", r"changes with treatment", r"change comes first", r"in new sites"]
@@ -34,20 +37,6 @@ class Targets(VoiceoverScene):
            "other clinics, countries and devices.")
 
     def scorecard(self):
-        head = heading(r"Four candidates, \ scored")
-        cw, rw = 1.95, 3.6
-        top = VGroup(*[wrapped_label(c, cw - 0.1, 16, GREY_A) for c in CRITERIA])
-        for j, t in enumerate(top):
-            t.move_to([-6.6 + rw + cw * (j + 0.5), 2.0, 0])
-        rows = []
-        for i, (name, marks) in enumerate(CANDS):
-            y = 1.0 - 1.0 * i
-            nm = wrapped_label(name, rw - 0.2, 19, WHITE).move_to([-6.6 + rw / 2, y, 0])
-            cells = VGroup(*[label(MARK[m][0], font_size=19, color=MARK[m][1]).move_to(
-                [-6.6 + rw + cw * (j + 0.5), y, 0]) for j, m in enumerate(marks)])
-            rows.append(VGroup(nm, cells))
-        foot = wrapped_label(r"no parameter passes all five yet: \ the honest state of a young field", 12.0, 21,
-                             YOU).to_edge(DOWN, buff=0.6)
         with self.voiceover(
             "Here are four candidates from this part, scored against the five tests, as the published record stands. "
             "<bookmark mark='a'/> Model-based control: its link to compulsivity has replicated out of sample and "
@@ -58,10 +47,12 @@ class Targets(VoiceoverScene):
             "replication tests. <bookmark mark='e'/> No parameter passes all five yet. That's the honest state of a "
             "young field."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(top))
-            for m, r_ in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r_[0]), LaggedStart(*[FadeIn(c, scale=1.2) for c in r_[1]], lag_ratio=0.2))
-            vo.wait_until("e")
-            self.play(FadeIn(foot))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("target"), B.pic("clipboard")), r"four candidates, five tests"),
+                B.Panel(B.pair(D.gear(), B.pic("repeat")), r"model-based control: replicated, the rest mixed"),
+                B.Panel(B.pair(B.pic("wave"), D.scales()), r"learning under volatility: mixed"),
+                B.Panel(B.pair(B.pic("random_walk"), B.pic("heart")), r"the mood integrator: promising, untested"),
+                B.Panel(B.pair(B.pic("brain"), B.pic("reject")), r"connectivity biotypes: failed"),
+                B.Panel(B.pair(B.pic("hourglass"), D.flask()), r"none passes all five yet"),
+            ])
         self.clear_scene()

@@ -71,7 +71,7 @@ class Outro(VoiceoverScene):
             (B.pic("calendar"), r"more trials, more days", GOOD),
             (B.pic("ellipse_cloud"), r"clusters always differ", AUTH),
             (B.pair(B.pic("snip"), B.pic("scatter")), r"fit does not travel", AUTH),
-            (D.crowd(), r"four times the sample", PERSON),
+            (B.people(8, h=1.0, cols=4), r"four times the sample", PERSON),
             (B.pair(B.pic("two_chairs"), D.pill_bottle()), r"sham, blinding, size", PERSON),
             (D.phone(), r"strong, until large", SYMP),
             (B.pic("target"), r"five tests, none passed", YOU),

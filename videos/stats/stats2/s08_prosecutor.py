@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.industry import draw as D
+
 import numpy as np
 
 from videos.stats.stats2.common import *  # noqa: F403
@@ -210,27 +213,6 @@ class Prosecutor(StatsScene):
         self.clear_scene()
 
     def aftermath(self):
-        items = VGroup(
-            label(r"October 2001: \ the Royal Statistical Society says the figure has ``no statistical basis''",
-                  font_size=26),
-            VGroup(label(r"January 2003: \ the convictions are quashed on a second appeal,", font_size=26),
-                   label(r"chiefly because medical evidence pointing to a natural death had not been disclosed",
-                         font_size=26)).arrange(DOWN, aligned_edge=LEFT, buff=0.12),
-            label(r"other convictions resting on similar testimony are reviewed; \ several are overturned",
-                  font_size=26),
-            label(r"Sally Clark died in 2007, \ aged 42", font_size=26, color=GREY_A),
-        )
-        for it in items:
-            if it.width > 12.6:
-                it.width = 12.6
-        items.arrange(DOWN, aligned_edge=LEFT, buff=0.35).move_to([0, 0.9, 0])
-        rule = MathTex(r"P(E \mid H)", r"\ne", r"P(H \mid E)", font_size=50).to_edge(DOWN, buff=1.2)
-        rule[1].set_color(GUILTY)
-        mirror = label(r"the \emph{defence attorney's fallacy}: \ a common match is not automatically irrelevant; "
-                       r"compare hypotheses and prior odds", font_size=22, color=GREY_B)
-        mirror.to_edge(DOWN, buff=0.4)
-        if mirror.width > 13:
-            mirror.width = 13
         with self.voiceover(
             "<bookmark mark='a'/> In October 2001 the Royal Statistical Society took the unusual step of issuing a "
             "public statement: the figure of one in seventy-three million, it said, had no statistical basis, and "
@@ -245,11 +227,12 @@ class Prosecutor(StatsScene):
             "people could share it. A match frequency alone is not a posterior probability. The likelihoods "
             "under competing hypotheses and the prior odds must both enter the comparison."
         ) as vo:
-            for k, m in enumerate("abcd"):
-                vo.wait_until(m)
-                self.play(FadeIn(items[k], shift=RIGHT * 0.2))
-            vo.wait_until("e")
-            self.play(Write(rule))
-            vo.wait_until("f")
-            self.play(FadeIn(mirror))
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.pair(D.capitol(), B.pic("reject")), r"2001: ``no statistical basis''"),
+                B.Panel(B.pair(D.gavel(), B.pic("clipboard")), r"2003: convictions quashed"),
+                B.Panel(B.pic("two_docs"), r"other cases reopened"),
+                B.Panel(B.pic("hourglass"), r"three years in prison; she died at 42"),
+                B.Panel(B.say_(r"$P(E \mid H) \ne P(H \mid E)$", size=110), r"do not swap the two"),
+                B.Panel(B.pair(D.scales(), B.people(8, h=1.0, cols=4)), r"nor dismiss a match: weigh both sides"),
+            ])
         self.clear_scene()

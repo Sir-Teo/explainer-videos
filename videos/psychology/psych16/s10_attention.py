@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.industry import draw as D
+
 import numpy as np
 
 from videos.psychology.psych16.common import *  # noqa: F403
@@ -21,21 +24,6 @@ class Attention(VoiceoverScene):
         self.clear_scene()
 
     def rules(self):
-        head = heading(r"Let $\alpha$ learn")
-        left = VGroup(
-            label(r"Mackintosh, \ 1975", font_size=30, color=CUE_A),
-            wrapped_label(r"attend to the cues that predict best", 5.4, 26, WHITE),
-            MathTex(r"\Delta\alpha_X \propto -\big(|\lambda - V_X| - |\lambda - V_{\text{others}}|\big)", font_size=32),
-            wrapped_label(r"a cue that beats the others gains attention; \ a worse one loses it", 5.4, 23, GREY_A),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.3)
-        right = VGroup(
-            label(r"Pearce and Hall, \ 1980", font_size=30, color=CS),
-            wrapped_label(r"attend to the cues whose consequences are uncertain", 5.4, 26, WHITE),
-            MathTex(r"\alpha_X \leftarrow \gamma\,|\lambda - \textstyle\sum V| + (1-\gamma)\,\alpha_X", font_size=32),
-            wrapped_label(r"a cue followed by surprises stays interesting; \ a well-understood one is ignored",
-                          5.4, 23, GREY_A),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.3)
-        g = VGroup(left, right).arrange(RIGHT, buff=0.9, aligned_edge=UP).move_to([0, 0.2, 0])
         tag = historical_tag(archive.MACKINTOSH_PEARCE_HALL.cite)
         with self.voiceover(
             "Latent inhibition says that animals learn not only what cues predict but which cues to pay attention to. "
@@ -48,11 +36,11 @@ class Attention(VoiceoverScene):
             "attention; once you know what a cue means, you can stop watching it. That explains latent inhibition: "
             "a tone followed, reliably, by nothing becomes boring, and is learned about slowly afterwards."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag), FadeIn(left[0]), FadeIn(right[0]))
-            vo.wait_until("a")
-            self.play(FadeIn(left[1:]))
-            vo.wait_until("b")
-            self.play(FadeIn(right[1:]))
+            B.storyboard(self, vo, "ab", [
+                B.Panel(B.pair(B.pic("bell_ring"), B.pic("eye")), r"which cues are worth watching?"),
+                B.Panel(B.pair(D.trophy(), B.pic("eye")), r"Mackintosh: watch what predicts best"),
+                B.Panel(B.say_(r"?", size=320), r"Pearce and Hall: watch what is still uncertain"),
+            ], tag=tag)
         self.clear_scene()
 
     def history(self):

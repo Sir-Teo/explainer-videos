@@ -34,18 +34,6 @@ class Outro(VoiceoverScene):
         end_screen(self)
 
     def your_numbers(self):
-        head = heading(r"Your four numbers, \ checked")
-        rows = VGroup()
-        for n, q, ans, c in (
-                (r"1", r"Smith and Glass's average effect size", r"0.68", PERSON),
-                (r"2", r"published antidepressant trials that looked positive", r"94\%", MODEL),
-                (r"3", r"the alliance-outcome correlation", r"about 0.28", SYMP),
-                (r"4", r"sessions by which half of clients have improved", r"about 8", GOOD)):
-            rows.add(VGroup(label(n, font_size=30, color=c), wrapped_label(q, 6.8, 23, WHITE),
-                            label(ans, font_size=28, color=c)).arrange(RIGHT, buff=0.4))
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([0, 0.4, 0])
-        foot = wrapped_label(r"therapy works; \ the published effect is too big; \ the control sets the size", 12.0,
-                             22, YOU).to_edge(DOWN, buff=0.8)
         with self.voiceover(
             "First, your four numbers. <bookmark mark='a'/> Smith and Glass's average effect size: zero point six "
             "eight. Published antidepressant trials that looked positive: ninety-four percent, against about half at "
@@ -53,11 +41,13 @@ class Outro(VoiceoverScene):
             "half of clients have improved: about eight. <bookmark mark='b'/> Therapy works. The published effect is "
             "too big. And the control sets the size."
         ) as vo:
-            self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in rows], lag_ratio=0.8), run_time=8.0)
-            vo.wait_until("b")
-            self.play(FadeIn(foot))
+            B.numbers(self, vo, [
+                (B.pic("two_chairs"), r"0.68", r"Smith and Glass's average effect"),
+                (D.newspaper(), r"94\%", r"published trials looked positive"),
+                (B.pair(B.pic("hand"), B.pic("heart")), r"0.28", r"alliance with outcome"),
+                (B.pic("steps"), r"8", r"sessions until half have improved"),
+            ], ["Smith and Glass's", "Published antidepressant trials", "The alliance-outcome", "And the sessions"],
+                      r"therapy works; the printed effect is too big", "b")
         self.clear_scene()
 
     def recap(self):
@@ -67,7 +57,7 @@ class Outro(VoiceoverScene):
             (B.pair(B.pic("two_chairs"), B.pic("hourglass")), r"the control sets the effect", SYMP),
             (B.pic("forest"), r"a weighted average", PERSON),
             (B.pair(D.trophy(), B.pic("two_chairs")), r"everyone wins, almost", SYMP),
-            (D.crowd(), r"the alliance", MODEL),
+            (B.people(8, h=1.0, cols=4), r"the alliance", MODEL),
             (B.pair(D.pill_bottle(), B.pic("speech")), r"equal now, longer after", GOOD),
             (B.pair(D.newspaper(), B.pic("shrink")), r"smaller, and still real", AUTH),
             (B.pair(D.person(), B.pic("growth_line")), r"did this person get better?", PERSON),

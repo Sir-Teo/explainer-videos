@@ -25,16 +25,17 @@ class Hook(StatsScene):
             label(r"1966--68: \ Yuri Linnik: \ impossibility under restrictions on classical rejection regions", font_size=26, color=S.ACCENT),
         ), 12.4, 0.5, [0, -0.6, 0])
         with self.voiceover(
-            "<bookmark mark='a'/> The oldest open sore in testing. Two normal samples, with variances that are "
-            "unequal and unknown: are their means equal? <bookmark mark='b'/> Walter Behrens proposed a test in 1929,"
-            " and in 1935 Fisher derived it again from his fiducial argument. <bookmark mark='c'/> Neyman and Maurice"
-            " Bartlett objected: the test's chance of a false rejection is not exactly alpha for every ratio of the "
-            "two variances, so it does not have exact frequentist size alpha. Fisher replied that it did not need to "
-            "be. <bookmark mark='d'/> Bernard Welch's approximation, with estimated degrees of freedom, became the "
-            "practical answer. <bookmark mark='e'/> In the 1960s Yuri Linnik established impossibility results for "
-            "classical Behrens–Fisher rejection regions under additional shape and regularity restrictions. These do "
-            "not rule out every exact randomized test. This part is the theory behind that quarrel: what an optimal "
-            "test is, and what an interval can promise."
+            "<bookmark mark='a'/> Are two averages different? When the two groups vary by different, unknown "
+            "amounts, that simple question is the oldest open sore in testing. <bookmark mark='b'/> Walter "
+            "Behrens proposed a test for two normal samples in 1929, and in 1935 Fisher derived it again from his "
+            "fiducial argument. <bookmark mark='c'/> Neyman and Maurice Bartlett objected: the test's chance of a "
+            "false rejection is not exactly alpha for every ratio of the two variances, so it does not have exact "
+            "frequentist size alpha. Fisher replied that it did not need to be. <bookmark mark='d'/> Bernard "
+            "Welch's approximation, with estimated degrees of freedom, became the practical answer. <bookmark "
+            "mark='e'/> In the 1960s Yuri Linnik established impossibility results for classical Behrens–Fisher "
+            "rejection regions under additional shape and regularity restrictions. These do not rule out every "
+            "exact randomized test. This part is the theory behind that quarrel: what an optimal test is, and "
+            "what an interval can promise."
         ) as vo:
             self.play(FadeIn(tl))
             for k, m_ in enumerate("abcde"):

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.industry import draw as D
+
 import numpy as np
 
 from videos.psychology.psych4.common import *  # noqa: F403
@@ -78,25 +81,7 @@ class Hundred(VoiceoverScene):
         self.clear_scene()
 
     def argument(self):
-        head = heading(r"What does 36\% mean? \ The exchange of 2016")
-        a = VGroup(
-            label(r"the critique", font_size=34, color=ORIG),
-            wrapped_label(r"Some replications differed from the originals. \ Chance alone makes some replications "
-                          r"fail. \ ``The data are consistent with the opposite conclusion.''", 6.1, 30, WHITE),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.2)
-        b = VGroup(
-            label(r"the reply", font_size=34, color=REP),
-            wrapped_label(r"The critique's own estimates rest on choices that can be disputed. \ Optimistic and "
-                          r"pessimistic readings are both possible, and neither is yet warranted.", 6.1, 30, WHITE),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.2)
-        pair = VGroup(a, b).arrange(RIGHT, buff=0.8, aligned_edge=UP).move_to([0, 0.95, 0])
-        agreed = VGroup(
-            label(r"What neither side disputes", font_size=34, color=P.ACCENT),
-            wrapped_label(r"A single replication does not settle a single finding. \ And the effects in print "
-                          r"are too big: \ about half survives, in this project and in the ones that followed.",
-                          12.2, 29, WHITE),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.18).to_edge(DOWN, buff=0.75)
-        src = published_tag(rf"{archive.OSC_2015.cite}; \ and the exchange in the same journal a year later")
+        tag = published_tag(rf"{archive.OSC_2015.cite}; \ and the exchange in the same journal a year later")
         with self.voiceover(
             "It didn't go unanswered, and the answer deserves a hearing. <bookmark mark='a'/> The next year "
             "a critique appeared in the same journal. Some of the replications, it said, had differed from the "
@@ -112,13 +97,12 @@ class Hundred(VoiceoverScene):
             "share of psychology is true, and ask a question the lab can answer. What kind of literature "
             "produces numbers like these?"
         ) as vo:
-            self.play(FadeIn(head), FadeIn(src))
-            vo.wait_until("a")
-            self.play(FadeIn(a, shift=UP * 0.15))
-            vo.wait_until("b")
-            self.play(FadeIn(b, shift=UP * 0.15))
-            vo.wait_until("c")
-            self.play(FadeIn(agreed, shift=UP * 0.15))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.pic("two_chairs"), r"the other side deserves a hearing"),
+                B.Panel(B.pic("two_docs"), r"the critics: the reruns were not the same studies"),
+                B.Panel(B.pair(D.scales(), h=3.4, w=7), r"the authors: both readings are possible"),
+                B.Panel(B.pic("shrink"), r"both agree: the printed effects are too big"),
+            ], tag=tag)
         self.clear_scene()
 
     def model(self):

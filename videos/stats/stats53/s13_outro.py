@@ -27,7 +27,7 @@ class Outro(StatsScene):
 
     def recap(self):
         items = [
-            (B.pair(B.pic("compass"), B.pic("seal")), r"wrong for ever", BADC),
+            (B.pair(B.pic("compass"), B.pic("reject")), r"wrong for ever", BADC),
             (B.pic("growth_line"), r"right, almost surely", POSTC),
             (B.pic("key"), r"two conditions", POSTC),
             (B.pic("target"), r"closing on the truth", POSTC),

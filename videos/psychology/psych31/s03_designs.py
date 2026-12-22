@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+
 from videos.psychology.psych31.common import *  # noqa: F403
 
 
@@ -169,21 +171,6 @@ class Designs(VoiceoverScene):
         self.clear_scene()
 
     def debate(self):
-        head = heading(r"The real argument")
-        left = VGroup(label(r"K. Warner Schaie", font_size=28, color=AGE),
-                      wrapped_label(r"most abilities peak in early midlife, \ hold until the late fifties or "
-                                    r"sixties, \ then decline, \ faster by the late seventies", 5.6, 22, WHITE),
-                      wrapped_label(r"the cross-sectional decline from the twenties is mostly cohort differences",
-                                    5.6, 22, COHORT)).arrange(DOWN, buff=0.3, aligned_edge=LEFT)
-        right = VGroup(label(r"Timothy Salthouse", font_size=28, color=PERIOD),
-                       wrapped_label(r"2009: \ about 2{,}000 healthy adults aged 18 to 60: \ reasoning and speed "
-                                     r"begin to decline in the late twenties; \ vocabulary rises until 60", 5.6, 22,
-                                     WHITE),
-                       wrapped_label(r"longitudinal studies hide early decline under retest gains", 5.6, 22, LOST))
-        right.arrange(DOWN, buff=0.3, aligned_edge=LEFT)
-        VGroup(left, right).arrange(RIGHT, buff=0.9, aligned_edge=UP).move_to([0, 0.5, 0])
-        foot = wrapped_label(r"each side's answer rests on an assumption about practice, \ drop-out or cohorts: \ "
-                             r"the argument is about the assumptions", 12.0, 24, YOU).to_edge(DOWN, buff=0.6)
         tag = published_tag(r"Schaie (2005); \ Salthouse (2009)")
         with self.voiceover(
             "With real people, the truth isn't known, and this is a live argument. <bookmark mark='a'/> Warner "
@@ -196,11 +183,10 @@ class Designs(VoiceoverScene):
             "<bookmark mark='c'/> Each answer rests on an assumption about practice, drop-out or cohorts. The "
             "argument is really about the assumptions, and the simulation shows how each one bends the curve."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            vo.wait_until("a")
-            self.play(FadeIn(left, shift=RIGHT * 0.15))
-            vo.wait_until("b")
-            self.play(FadeIn(right, shift=LEFT * 0.15))
-            vo.wait_until("c")
-            self.play(FadeIn(foot))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.pair(B.pic("two_chairs"), B.pic("hourglass")), r"a live argument"),
+                B.Panel(B.pic("plateau"), r"Schaie: steady to the fifties or sixties"),
+                B.Panel(B.pic("decay"), r"Salthouse: speed slips from the late twenties"),
+                B.Panel(B.pair(B.pic("lever"), B.pic("clipboard")), r"the fight is about the assumptions"),
+            ], tag=tag)
         self.clear_scene()

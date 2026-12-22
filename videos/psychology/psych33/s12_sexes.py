@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.industry import draw as D
+
 from videos.psychology.psych33.common import *  # noqa: F403
 
 TR = ("A", "C", "E", "N", "O")
@@ -138,21 +141,6 @@ class Sexes(VoiceoverScene):
         self.clear_scene()
 
     def dispute(self):
-        d = load("sexes")
-        head = heading(r"Univariate or multivariate?")
-        left = VGroup(label(r"$D = 2.71$", font_size=40, color=LOST),
-                      wrapped_label(r"Marco Del Giudice, \ Tom Booth and Paul Irwing, \ 2012: \ the 16PF in 10{,}261 "
-                                    r"Americans, \ factors measured as latent variables: \ overlap only about 10\%", 5.4, 21,
-                                    WHITE)).arrange(DOWN, buff=0.3)
-        right = VGroup(label(r"uninterpretable", font_size=34, color=GOOD),
-                       wrapped_label(r"Janet Hyde's reply: \ $D$ picks the single combination of traits that best "
-                                     r"separates the groups, \ assumes multivariate normality, \ and grows with every "
-                                     r"variable added; \ no person lives on that combination", 5.4, 21, WHITE))
-        right.arrange(DOWN, buff=0.3)
-        VGroup(left, right).arrange(RIGHT, buff=0.9, aligned_edge=UP).move_to([0, 0.6, 0])
-        foot = wrapped_label(r"both are right about different questions: \ how different is a typical trait, \ and how "
-                             r"well can a profile classify a person's sex? \ Say which question a number answers", 12.0,
-                             22, YOU).to_edge(DOWN, buff=0.8)
         tag = published_tag(r"Del Giudice et al.\ (2012); \ Hyde")
         with self.voiceover(
             "That arithmetic is the centre of a dispute. <bookmark mark='a'/> In 2012 Marco Del Giudice, Tom Booth "
@@ -164,11 +152,10 @@ class Sexes(VoiceoverScene):
             "how well can a whole profile tell a person's sex? A number about group differences should say which "
             "question it answers."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            vo.wait_until("a")
-            self.play(FadeIn(left, shift=RIGHT * 0.1))
-            vo.wait_until("b")
-            self.play(FadeIn(right, shift=LEFT * 0.1))
-            vo.wait_until("c")
-            self.play(FadeIn(foot))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.pic("bell_shift"), r"the centre of a dispute"),
+                B.Panel(B.pair(B.pic("bell_shift"), B.pic("ruler")), r"2012: a whole profile, $D = 2.71$"),
+                B.Panel(B.crossed(B.pair(D.person(), D.magnifier())), r"Hyde: nobody lives on that combination"),
+                B.Panel(B.pair(B.pic("two_paths"), B.pic("speech")), r"two questions, two right answers"),
+            ], tag=tag)
         self.clear_scene()

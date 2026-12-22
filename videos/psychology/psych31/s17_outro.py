@@ -65,7 +65,7 @@ class Outro(VoiceoverScene):
             (B.pic("heights"), r"three designs, three blind spots", COHORT),
             (B.pic("two_trends"), r"each child's own line", CHILD),
             (B.pair(B.pic("door"), B.pic("clock")), r"windows, some sharper", AGE),
-            (B.pair(D.crowd(), B.pic("dice")), r"risk, with friends", PERIOD),
+            (B.pair(B.people(8, h=1.0, cols=4), B.pic("dice")), r"risk, with friends", PERIOD),
             (B.pair(D.house(), D.person()), r"the shared home fades", CARE),
             (D.schoolhouse(), r"gains fade, then return", CARE),
             (D.scales(), r"no difference after all", COHORT),

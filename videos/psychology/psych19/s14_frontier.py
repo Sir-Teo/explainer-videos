@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+
 from videos.psychology.psych19.common import *  # noqa: F403
 
 
@@ -19,23 +21,6 @@ class Frontier(VoiceoverScene):
         self.clear_scene()
 
     def board(self):
-        head = heading(r"Settled, \ and open")
-        left = VGroup(label(r"settled", font_size=30, color=GOOD), *[
-            wrapped_label(t, 5.6, 24, GREY_A) for t in (
-                r"a brief, \ large visual store, \ then a small workspace",
-                r"forgetting in seconds is mostly interference",
-                r"about three to four items without rehearsal",
-                r"precision falls continuously with load",
-                r"practice does not transfer far",
-            )]).arrange(DOWN, aligned_edge=LEFT, buff=0.28)
-        right = VGroup(label(r"open", font_size=30, color=LOST), *[
-            wrapped_label(t, 5.6, 24, GREY_A) for t in (
-                r"slots, \ resources, \ or variable precision with a few slots",
-                r"firing, \ silent synapses, \ or both",
-                r"is the executive one thing?",
-                r"why the limit is so small: \ a cost, \ or an optimum?",
-            )]).arrange(DOWN, aligned_edge=LEFT, buff=0.28)
-        VGroup(left, right).arrange(RIGHT, buff=1.0, aligned_edge=UP).move_to([0, -0.1, 0])
         with self.voiceover(
             "Where the field stands. <bookmark mark='a'/> Settled: a brief, large visual store feeds a small "
             "workspace. Most short-term forgetting is interference, not decay. Without rehearsal people hold about "
@@ -44,11 +29,11 @@ class Frontier(VoiceoverScene):
             "with a few slots. Whether items are held in firing, in silent synapses, or both. Whether the executive "
             "is one thing. And the deepest question: why is the workspace so small?"
         ) as vo:
-            self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in left], lag_ratio=0.6), run_time=6.0)
-            vo.wait_until("b")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in right], lag_ratio=0.6), run_time=5.0)
+            B.storyboard(self, vo, "ab", [
+                B.Panel(B.pic("slots"), r"where the field stands"),
+                B.Panel(B.pair(B.pic("slots"), B.pic("shield_check")), r"settled: three or four items, blurred by each other"),
+                B.Panel(B.pair(B.pic("slots"), B.pic("cloud_head")), r"open: slots or blur, and why so small?"),
+            ])
         self.clear_scene()
 
     def budget(self):

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.industry import draw as D
+
 import numpy as np
 
 from videos.psychology.psych7.common import *  # noqa: F403
@@ -55,26 +58,7 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def afterwards(self):
-        head = heading(r"What happened to him afterwards? \ Two versions")
-        story = VGroup(
-            label(r"the story", font_size=36, color=LESION),
-            wrapped_label(r"A sober, careful foreman becomes a foul-mouthed drifter who can never hold a job "
-                          r"again.", 6.0, 30, WHITE),
-            wrapped_label(r"So the frontal lobes hold a person's character.", 6.0, 30, WHITE),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.25)
-        record = VGroup(
-            label(r"the record", font_size=36, color=SPARED),
-            wrapped_label(r"1848: \ his doctor's short report of the injury and the recovery", 6.0, 30, WHITE),
-            wrapped_label(r"1868: \ a second report, twenty years on, with a few sentences on his character: \ "
-                          r"to his friends he was ``no longer Gage''", 6.0, 30, WHITE),
-            wrapped_label(r"and in between: \ years driving a stagecoach in Chile", 6.0, 30, P.ACCENT),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.25)
-        cols = VGroup(story, record).arrange(RIGHT, buff=0.7, aligned_edge=UP).move_to([0, 0.2, 0])
-        if cols.width > 13.4:
-            cols.width = 13.4
-        end = wrapped_label(r"He survived, and something changed. \ How much, and for how long, the record does "
-                            r"not say.", 12.6, 30, GREY_A).to_edge(DOWN, buff=0.7)
-        src = historical_tag(archive.HARLOW_1868.cite)
+        tag = historical_tag(archive.HARLOW_1868.cite)
         with self.voiceover(
             "What happened to him afterwards is one of the most often told stories in psychology, and you may "
             "have heard it. <bookmark mark='a'/> The careful, sober foreman turned into a foul-mouthed "
@@ -90,17 +74,14 @@ class Hook(VoiceoverScene):
             "changed. How much, for how long, and whether he got better, the record doesn't say. Most of what "
             "the textbooks add isn't in it. We'll put this on the Ledger, and you can guess the verdict."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(src))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in story], lag_ratio=0.7), run_time=5.0)
-            vo.wait_until("b")
-            self.play(FadeIn(record[0]), FadeIn(record[1], shift=RIGHT * 0.15))
-            vo.wait_until("c")
-            self.play(FadeIn(record[2], shift=RIGHT * 0.15))
-            vo.wait_until("d")
-            self.play(FadeIn(record[3], shift=RIGHT * 0.15))
-            vo.wait_until("e")
-            self.play(FadeIn(end, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(D.newspaper(), D.person()), r"the story you may have heard"),
+                B.Panel(B.pair(D.storm(), D.person()), r"from careful foreman to drifter?"),
+                B.Panel(B.pic("clipboard"), r"1848: a short report on the wound"),
+                B.Panel(B.pair(D.book(), h=3.4, w=7), r"twenty years on: ``no longer Gage''"),
+                B.Panel(B.pic("horse"), r"but he drove a stagecoach for years"),
+                B.Panel(B.say_(r"?", size=320), r"something changed; how much, the record does not say"),
+            ], tag=tag)
         self.clear_scene()
 
     def question(self):

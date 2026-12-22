@@ -28,8 +28,8 @@ class Outro(LectureMixin, StatsScene):
     def recap(self):
         items = [
             (B.pic("heights"), r"too big by half", CLASSC),
-            (B.pair(B.pic("ruler"), B.pic("seal")), r"the test, mis-scaled", CLASSC),
-            (B.pic("growth_line"), r"variance explodes", SIMC),
+            (B.pair(B.pic("ruler"), B.pic("reject")), r"the test, mis-scaled", CLASSC),
+            (B.pic("blow_up"), r"variance explodes", SIMC),
             (B.pic("spectrum"), r"the shape of noise", RMTC),
             (B.pair(B.pic("wave"), B.pic("wave")), r"add two random matrices", RMTC),
             (B.pic("bucket"), r"the best penalty", PROPC),

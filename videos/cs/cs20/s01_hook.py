@@ -34,13 +34,13 @@ class Hook(WatchScene):
                     ).to_edge(DOWN, buff=0.5)
         with self.voiceover(
             (
-            "Here are the most common words in the thirty novels, counted twice. <bookmark mark='a'/> On the left, "
-            "Part 17's exact hash-table program. On the right, this part's sketch with thirty-two retained word "
-            'candidates. For this corpus and fixed hash seed, all twenty words and counts agree. <bookmark '
-            "mark='b'/> The modeled data structures shrink from almost two megabytes to about eighteen and a half "
-            "decimal kilobytes. These are program data, not total process memory. <bookmark mark='c'/> The sketch "
-            'does not keep the whole vocabulary. Hash collisions can change its answer. By the end we will measure '
-            'how often the complete answer survives a sweep of twenty hash seeds.'
+            "Here are the most common words in thirty novels, counted by two programs. <bookmark mark='a'/> The "
+            "one on the left, from Part 17, remembers every word it has seen. The one on the right has forgotten "
+            "nearly all of them: it keeps a small sketch, and thirty-two candidate words. For these novels and "
+            "this hash seed, all twenty words and all twenty counts agree. <bookmark mark='b'/> The data they "
+            "keep shrinks from almost two megabytes to about eighteen and a half kilobytes. <bookmark mark='c'/> "
+            "It can go wrong: when words collide in the sketch, the answer can change. By the end we'll measure "
+            "how often the complete answer survives a sweep of twenty hash seeds."
         )
         ) as vo:
             self.play(FadeIn(head), FadeIn(VGroup(*tab.cells[0])), FadeIn(tab.rule))

@@ -38,7 +38,7 @@ class Outro(StatsScene):
             (B.pic("matrix"), r"zeros mean apart", TEAL),
             (B.pair(B.pic("steps"), B.pic("clipboard")), r"ordered answers", PATH),
             (B.pair(B.pic("repeat"), D.person()), r"the same people again", HIT),
-            (B.pair(D.crowd(), D.person()), r"the crowd, or you", TEAL),
+            (B.pair(B.people(8, h=1.0, cols=4), D.person()), r"the crowd, or you", TEAL),
             (B.pic("target"), r"score the honest", MODEL),
         ]
         CUES = ["Bliss's probits fitted", "A generalized linear", "The exponential dispersion", "IRLS is Fisher",

@@ -27,7 +27,7 @@ class Outro(StatsScene):
     def recap(self):
         items = [
             (D.rocket(), r"the chart left out the zeros", EVENT),
-            (B.pair(B.pic("scatter"), B.pic("seal")), r"a line fails at 0 and 1", RES),
+            (B.pair(B.pic("scatter"), B.pic("reject")), r"a line fails at 0 and 1", RES),
             (B.pic("logistic"), r"a curve for yes or no", OBS),
             (D.scales(), r"odds ratios", S.ALT),
             (B.pic("tangent"), r"solve it in steps", FIT),

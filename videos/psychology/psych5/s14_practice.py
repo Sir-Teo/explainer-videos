@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.industry import draw as D
+
 import numpy as np
 
 from videos.psychology.psych5.common import *  # noqa: F403
@@ -62,27 +65,6 @@ class Practice(VoiceoverScene):
         self.clear_scene()
 
     def limits(self):
-        hh = load("spike")
-        head = heading(r"What the model tells an engineer, and what it does not")
-        left = VGroup(
-            label(r"it tells you", font_size=34, color=MODEL),
-            wrapped_label(rf"how strong a pulse must be: \ a threshold, here {hh['threshold']:.0f} $\mu$A/cm$^2$ "
-                          r"for half a millisecond", 5.8, 27, WHITE),
-            wrapped_label(rf"how fast you may pulse: \ nothing gets through for {hh['absolute']:.0f} ms after a "
-                          r"signal", 5.8, 27, WHITE),
-            wrapped_label(r"which fibres respond first: \ the thick ones", 5.8, 27, WHITE),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.25)
-        right = VGroup(
-            label(r"it does not tell you", font_size=34, color=BAD),
-            wrapped_label(r"what the pattern of signals means to the brain that receives it", 5.8, 27, WHITE),
-            wrapped_label(r"how a person learns to hear through sixteen electrodes", 5.8, 27, WHITE),
-            wrapped_label(r"why stimulating one small nucleus eases a tremor", 5.8, 27, WHITE),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.25)
-        cols = VGroup(left, right).arrange(RIGHT, buff=0.8, aligned_edge=UP).move_to([0, 0.35, 0])
-        end = wrapped_label(r"The neuron is the right level for the first list. \ The second needs circuits, "
-                            r"learning and a person, which is the rest of the series.", 12.2, 28, P.ACCENT)
-        end.to_edge(DOWN, buff=0.6)
-        tag = note(r"numbers: Psyche's squid membrane at $6.3^\circ$C, for illustration").to_corner(DR, buff=0.2)
         with self.voiceover(
             "It's worth being precise about what the model gives the engineer. <bookmark mark='a'/> It says "
             "how strong a pulse must be, and how the threshold trades against the pulse's length. It says "
@@ -97,11 +79,10 @@ class Practice(VoiceoverScene):
             "Knowing which level a question lives at is half of this subject, and it's why every chapter "
             "card in this series carries that row of levels."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(m, shift=RIGHT * 0.1) for m in left], lag_ratio=0.6), run_time=8.0)
-            vo.wait_until("b")
-            self.play(LaggedStart(*[FadeIn(m, shift=RIGHT * 0.1) for m in right], lag_ratio=0.6), run_time=8.0)
-            vo.wait_until("c")
-            self.play(FadeIn(end, shift=UP * 0.15))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.pair(B.pic("neuron"), D.wrench()), r"what the model gives the engineer"),
+                B.Panel(B.pair(D.battery(), B.pic("clock")), r"how strong a pulse, how long, how fast"),
+                B.Panel(B.pair(D.headphones(), B.pic("speech")), r"not why a crude pattern becomes speech"),
+                B.Panel(B.pair(B.pic("steps"), B.pic("brain")), r"ask which level a question lives at"),
+            ])
         self.clear_scene()

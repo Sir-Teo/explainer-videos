@@ -41,7 +41,7 @@ class Outro(VoiceoverScene):
             (D.newspaper(), r"Little Albert, retold larger", GREY_A),
             (B.pic("two_crowds"), r"contingency, not pairing", US),
             (B.pic("explosion"), r"surprise drives learning", CUE_A),
-            (B.pic("growth_line"), r"descend the prediction error", CR),
+            (B.pic("decay"), r"descend the prediction error", CR),
             (B.pair(B.pic("door"), B.pic("repeat")), r"extinction can relapse", INHIB),
             (B.pair(B.pic("eye"), B.pic("clock")), r"attention, time and choice", CONTEXT),
             (B.pair(D.burger(), D.bed()), r"taste and sickness", US),

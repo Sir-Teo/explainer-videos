@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.industry import draw as D
+
 import numpy as np
 
 from videos.psychology.psych9.common import *  # noqa: F403
@@ -23,23 +26,6 @@ class Practice(VoiceoverScene):
         self.clear_scene()
 
     def counselling(self):
-        head = heading(r"Two kinds of genetic test")
-        left = VGroup(
-            label(r"one gene, or one chromosome", font_size=36, color=GENE),
-            wrapped_label(r"Huntington's disease, \ cystic fibrosis, \ Down syndrome", 5.6, 30, WHITE),
-            wrapped_label(r"the test is close to a diagnosis", 5.6, 30, GENE),
-            wrapped_label(r"genetic counselling: \ helping a family understand a probability, \ and decide", 5.6, 30, GREY_A),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.25).move_to([-3.5, 0.3, 0])
-        right = VGroup(
-            label(r"thousands of positions", font_size=36, color=THRESH),
-            wrapped_label(r"schooling, \ test scores, \ personality, \ most psychiatric diagnoses", 5.6, 30, WHITE),
-            wrapped_label(r"the test is a polygenic score", 5.6, 30, THRESH),
-            wrapped_label(r"and you know what a score can say", 5.6, 30, GREY_A),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.25).move_to([3.5, 0.3, 0])
-        right.align_to(left, UP)
-        end = wrapped_label(r"The counsellor's skills are psychological: \ how people understand risk (Part 26), \ and how "
-                            r"to give hard news.", 12.4, 31, P.ACCENT).to_edge(DOWN, buff=0.7)
-        tag = note(r"schematic").to_corner(DR, buff=0.2)
         with self.voiceover(
             "Where is this used? Start with the established part. <bookmark mark='a'/> Genetic counselling "
             "deals mostly with conditions that come from one gene, or one chromosome: Huntington's "
@@ -50,13 +36,12 @@ class Practice(VoiceoverScene):
             "that. They're influenced by thousands of positions, each one tiny. For those, the test is a "
             "polygenic score, and you now know what a score can say."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag), FadeIn(left[0]))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(m, shift=RIGHT * 0.15) for m in left[1:]], lag_ratio=0.7), run_time=6.0)
-            vo.wait_until("b")
-            self.play(FadeIn(end))
-            vo.wait_until("c")
-            self.play(LaggedStart(*[FadeIn(m, shift=RIGHT * 0.15) for m in right], lag_ratio=0.5), run_time=4.0)
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.pic("two_chairs"), r"where this is used"),
+                B.Panel(B.pair(B.pic("helix"), D.hospital()), r"one gene: a test close to a diagnosis"),
+                B.Panel(B.pair(B.pic("speech"), B.pic("dice")), r"the skill: helping people understand risk"),
+                B.Panel(B.pair(B.pic("crowd_dots"), B.pic("ruler")), r"these traits: thousands of tiny pushes"),
+            ])
         self.clear_scene()
 
     def consumer(self):
@@ -167,19 +152,6 @@ class Practice(VoiceoverScene):
         self.clear_scene()
 
     def questions(self):
-        head = heading(r"Six questions for any claim about genes and behaviour")
-        qs = [
-            (r"One gene with a large effect, \ or a score of thousands?", GENE),
-            (r"How much of the differences does it predict, \ in people it was not built on?", THRESH),
-            (r"In whom was it built, \ and does it work in people like these?", DATA),
-            (r"Does the effect hold between brothers and sisters, \ or only between families?", HOME),
-            (r"Was the threshold set for the number of tests, \ and was it found twice?", MODEL),
-            (r"Does it say anything about what a change in circumstances would do?", P.ACCENT),
-        ]
-        rows = VGroup(*[label(rf"{i + 1}. \ {q}", font_size=33, color=c) for i, (q, c) in enumerate(qs)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([0, -0.35, 0])
-        if rows.width > 13.0:
-            rows.width = 13.0
         with self.voiceover(
             "So here's what to carry out of this part: six questions for any claim about genes and "
             "behaviour. <bookmark mark='a'/> Is it one gene with a large effect, or a score built from "
@@ -191,8 +163,13 @@ class Practice(VoiceoverScene):
             "to a person: does it say anything about what a change in circumstances would do? "
             "Heritability, remember, never does."
         ) as vo:
-            self.play(FadeIn(head))
-            for mark_, r in zip("abcdef", rows):
-                vo.wait_until(mark_)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.pair(B.pic("clipboard"), B.pic("helix")), r"six questions for any claim"),
+                B.Panel(B.pair(B.pic("helix"), B.pic("crowd_dots")), r"one gene, or thousands?"),
+                B.Panel(B.pic("bars_two"), r"how much does it predict, in new people?"),
+                B.Panel(B.pair(B.pic("world"), B.people(8, h=1.0, cols=4)), r"in whom was it built?"),
+                B.Panel(B.pair(D.house(), D.person()), r"does it hold between siblings?"),
+                B.Panel(B.pair(B.pic("repeat"), B.pic("shield_check")), r"was it found twice?"),
+                B.Panel(B.pic("lever"), r"would changing the world still help?"),
+            ])
         self.clear_scene()

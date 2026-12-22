@@ -34,7 +34,7 @@ class Outro(StatsScene):
             (B.pic("helix"), r"genes as a lottery", IVC),
             (B.pic("steps"), r"just over the line", CUTC),
             (B.pair(D.magnifier(), B.pic("steps")), r"did they cheat the line?", CUTC),
-            (B.pic("two_trends"), r"differences, differenced", Y0C),
+            (B.pic("diff_in_diff"), r"differences, differenced", Y0C),
             (B.pic("intervals"), r"honest errors", Y0C),
             (B.pic("stream"), r"not all at once", MISSC),
             (B.pair(B.pic("mask"), B.pic("two_trends")), r"a twin, built", BANDC),
