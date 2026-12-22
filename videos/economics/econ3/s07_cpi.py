@@ -199,7 +199,7 @@ class CPI(VoiceoverScene):
                     r"between goods, \ measured", font_size=23, color=FISHER).next_to(names, DOWN, buff=0.35)
         gap.align_to(names, LEFT)
         audits = label(r"later audits: \ Lebow and Rudd (2003) 0.87; \ Moulton (2018) 0.85", font_size=22,
-                       color=GREY_A).to_edge(DOWN, buff=0.3).shift(RIGHT * 2.0)
+                       color=GREY_A).to_corner(DR, buff=0.3)
         tag = data_tag(rf"BLS (CPIAUCSL, SUUR0000SA0) and BEA (PCEPI), {data.fred_cite('CPIAUCSL')}", corner=DL,
                        font_size=15)
         with self.voiceover(

@@ -56,7 +56,7 @@ class Cores(WatchScene):
             p = ax.c2p(yr, rob)
             dt = Dot(p, radius=0.08, color=VENDOR[v])
             t = label(rf"{name} \ {rob}", font_size=17, color=VENDOR[v])
-            side = {"Pentium Pro": UP, "MIPS R10000": DOWN, "Pentium 4": UP, "Sandy Bridge": LEFT, "Haswell": LEFT,
+            side = {"Pentium Pro": UP, "Pentium 4": UP, "Sandy Bridge": LEFT, "Haswell": UP,
                     "Skylake": UP, "Sunny Cove": LEFT, "Apple M1 (Firestorm)": LEFT, "Golden Cove": LEFT}.get(name, RIGHT)
             t.next_to(dt, side, buff=0.1)
             dots.add(VGroup(dt, t))

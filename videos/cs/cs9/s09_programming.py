@@ -92,6 +92,12 @@ class Programming(WatchScene):
             c = VMobject(color=col, stroke_width=4).set_points_as_corners([ax.c2p(x, y) for x, y in pts])
             curves.add(c)
             labs.add(label(nm, font_size=22, color=col).next_to(ax.c2p(*pts[-1]), RIGHT, buff=0.15))
+        ends = sorted(labs, key=lambda t: t.get_y())
+        for a, b in zip(ends, ends[1:]):        # two curves that end together keep their names apart
+            if abs(a.get_x() - b.get_x()) < 1.0 and b.get_y() - a.get_y() < 0.34:
+                d = 0.34 - (b.get_y() - a.get_y())
+                a.shift(DOWN * d / 2)
+                b.shift(UP * d / 2)
         blas = g["blas"]
         side = VGroup(
             label(rf"NumPy BLAS \ (separate library/settings): \ {blas['2048']:.0f} GFLOP/s",

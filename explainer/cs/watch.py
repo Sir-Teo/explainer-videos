@@ -375,6 +375,8 @@ class WatchScene(Directed, VoiceoverScene, MovingCameraScene):
         card = predict_card(question, options, font_size=font_size)
         if card.width > 13.4:
             card.scale(13.4 / card.width)
+        if room is None and not any(m is not self.camera.frame and m.family_members_with_points() for m in self.mobjects):
+            where = "center"        # nothing to stand beside
         card = self._fit(card, where)
         card.room = room
         if room is not None:

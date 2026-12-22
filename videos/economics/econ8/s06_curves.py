@@ -105,11 +105,11 @@ class Curves(VoiceoverScene):
                    ylabel=r"\$ a boat", font_size=17)
         srs = VGroup(*[path(ax, qs, c["srs"][k], color=ATC, width=2.2, yr=(0, 2500)) for k in ("1", "2", "4", "8",
                                                                                                 "16")])
-        labs = VGroup(*[label(rf"{k} slipways", font_size=15, color=ATC) for k in ("1", "2", "4", "8", "16")])
+        labs = VGroup(*[label(rf"{k} slipway{'s' * (k != '1')}", font_size=18, color=ATC) for k in ("1", "2", "4", "8", "16")])
         for k, lb in zip(("1", "2", "4", "8", "16"), labs):
             v = np.array(c["srs"][k])
-            j = int(np.argmin(v))
-            lb.next_to(ax.ax.c2p(qs[j], v[j]), DOWN, buff=0.08)
+            j = int(np.flatnonzero(v <= 2500)[-1])      # where the curve leaves the chart
+            lb.next_to(ax.ax.c2p(qs[j], v[j]), RIGHT if j == len(v) - 1 else UP, buff=0.08)
         lr = path(ax, qs, c["lr_ac"], color=COST, width=4, yr=(0, 2500))
         side = VGroup(
             label(r"one short-run curve for each \\ number of slipways", font_size=24, color=ATC),

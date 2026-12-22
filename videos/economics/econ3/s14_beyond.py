@@ -70,7 +70,7 @@ class Beyond(VoiceoverScene):
         a = ax.ax
         dots = VGroup(*[Dot(a.c2p(xx, yy), radius=0.05, color=GREY_A, fill_opacity=0.7) for xx, yy in zip(x, y)])
         picks = VGroup()
-        for code, nm, col, side in (("CUB", r"Cuba", E.GAIN, UP), ("TON", r"Tonga", E.GAIN, UP),
+        for code, nm, col, side in (("CUB", r"Cuba", E.GAIN, UP), ("TON", r"Tonga", E.GAIN, LEFT),
                                     ("QAT", r"Qatar", E.MISS, DOWN), ("BRN", r"Brunei", E.MISS, DOWN),
                                     ("GUY", r"Guyana", E.MISS, DOWN)):
             i = b["codes"].index(code)

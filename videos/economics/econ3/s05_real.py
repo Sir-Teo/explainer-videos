@@ -39,7 +39,7 @@ class Real(VoiceoverScene):
         dep = label(rf"1929--33: \ nominal $-{100 * d['fall_29_33_nominal']:.0f}\%$, \ "
                     rf"real $-{100 * d['fall_29_33_real']:.0f}\%$", font_size=22, color=GREY_A)
         dep.move_to(a.c2p(1962, np.log10(95)))
-        dep_arrow = Arrow(dep.get_top() + LEFT * 1.0, a.c2p(1933.5, np.log10(d["nominal"][4])), buff=0.1,
+        dep_arrow = Arrow(dep.get_left(), a.c2p(1933.5, np.log10(d["nominal"][4])), buff=0.1,
                           color=GREY_B, stroke_width=2, max_tip_length_to_length_ratio=0.12)
         tag = data_tag(rf"BEA: GDP in current dollars (GDPA) and in chained 2017 dollars (GDPCA), "
                        rf"{data.fred_cite('GDPA')}", corner=DL, font_size=15)

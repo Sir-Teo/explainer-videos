@@ -96,8 +96,8 @@ class Rob(WatchScene):
         committed = 0
         fills = VGroup(*[VectorizedPoint(ring.slots[i].get_center()) for i in range(n)])
         tags = VGroup(*[VectorizedPoint(ring.slots[i].get_center()) for i in range(n)])
-        hp = ring.pointer(0, r"head", YES)
-        tp = ring.pointer(0, r"tail", DATA)
+        hp = ring.pointer(0, r"head and tail", YES)
+        tp = ring.pointer(0, r"tail", DATA).set_opacity(0)
         live: dict[int, dict] = {}
 
         def state_color(u, c):

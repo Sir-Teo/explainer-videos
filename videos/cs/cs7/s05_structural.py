@@ -44,8 +44,8 @@ class Structural(WatchScene):
         frac = hz["one memory port, the Job"]["memory_fraction"]
         flow = PipelineFlow(load("charts")["ideal"], readouts=False).move_to(UP * 1.3)
         mem = node_box(r"one memory", INF, font_size=28).move_to(DOWN * 1.2)
-        a1 = Line(flow.stage["IF"][0].get_bottom(), mem.get_left() + UP * 0.1, color=DATA, stroke_width=4)
-        a2 = Line(flow.stage["MEM"][0].get_bottom(), mem.get_right() + UP * 0.1, color=INF, stroke_width=4)
+        a1 = Line(flow.stage["IF"].get_bottom() + DOWN * 0.08, mem.get_left() + UP * 0.1, color=DATA, stroke_width=4)
+        a2 = Line(flow.stage["MEM"].get_bottom() + DOWN * 0.08, mem.get_right() + UP * 0.1, color=INF, stroke_width=4)
         with self.voiceover(
             "First, the structural kind. <bookmark mark='a'/> Suppose there's one memory. Fetch reads it every cycle. "
             "<bookmark mark='b'/> And whenever a load or store reaches MEM, it wants the same memory, in the same "

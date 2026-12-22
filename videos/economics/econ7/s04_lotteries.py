@@ -80,7 +80,8 @@ class Lotteries(VoiceoverScene):
         neutral = VGroup(*[tri_path(tr, pts, color=GREY_B, width=2) for pts in _eu_lines(0.25, 7)])
         averse = VGroup(*[tri_path(tr, pts, color=EUL, width=2.5) for pts in _eu_lines(9.0, 7)])
         pt = Dot(tr.p(0.3, 0.2), radius=0.09, color=WHITE)
-        ptl = label(r"30\% \$0, \ 20\% \$5M, \\ 50\% \$1M", font_size=17).next_to(pt, RIGHT, buff=0.12)
+        ptl = label(r"30\% \$0, \ 20\% \$5M, \\ 50\% \$1M", font_size=19).next_to(pt, RIGHT, buff=0.14)
+        ptl = VGroup(BackgroundRectangle(ptl, color=config.background_color, fill_opacity=1, buff=0.05), ptl).set_z_index(3)
         better = Arrow(tr.p(0.47, 0.34), tr.p(0.32, 0.54), color=GREY_A, buff=0, stroke_width=3,
                        max_tip_length_to_length_ratio=0.25)
         bl = label(r"better", font_size=18, color=GREY_A).next_to(better.get_end(), UP, buff=0.05)

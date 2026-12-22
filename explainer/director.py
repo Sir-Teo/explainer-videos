@@ -177,8 +177,10 @@ def best_shot(target, text, marks, pins=(), wordy=False, max_zoom=1.6, margin=0.
     # how much there is to look at: an empty axis is nothing, a chart or a drawing is
     there = min(1.0, float(size.sum()) / 6.0)
     total = max(float(size.sum()), 1e-6)
+    holding = cards[:0]
     if len(cards):      # the panel the target sits in may run off the frame; another one may not
         around = _touch(cards, target, 0.0)
+        holding = cards[around]
         cards = cards[~around | ((cards[:, 0] >= tx0 - 0.01) & (cards[:, 1] <= tx1 + 0.01)
                                  & (cards[:, 2] >= ty0 - 0.01) & (cards[:, 3] <= ty1 + 0.01))]
     everything = np.concatenate([text, marks]) if len(marks) else text
@@ -210,6 +212,12 @@ def best_shot(target, text, marks, pins=(), wordy=False, max_zoom=1.6, margin=0.
                     off = ((cards[:, 1] <= r[0]) | (cards[:, 0] >= r[1]) | (cards[:, 3] <= r[2])
                            | (cards[:, 2] >= r[3]))
                     if not np.all(whole | off):
+                        continue
+                if len(holding):        # a panel just cut at one side looks like a mistake, a close-up in it does not
+                    w_, h_ = holding[:, 1] - holding[:, 0], holding[:, 3] - holding[:, 2]
+                    a = (np.minimum(holding[:, 1], r[1]) - np.maximum(holding[:, 0], r[0])) / w_
+                    b = (np.minimum(holding[:, 3], r[3]) - np.maximum(holding[:, 2], r[2])) / h_
+                    if np.any((np.minimum(a, b) < 0.999) & (np.minimum(a, b) > 0.8)):
                         continue
                 if any(len(everything) and np.any(_touch(everything, (cx + p[0] * k, cx + p[1] * k, cy + p[2] * k,
                                                                       cy + p[3] * k), 0.06 * k)) for p in pins):
@@ -669,7 +677,7 @@ class Directed:
         if self._big and duration > self.FILE + 0.6 and not a and not k and self._vo is not None:
             read = duration if self._big_until is None else self._big_until - self.renderer.time
             first = max(0.1, min(duration - self.FILE, read))
-            super().wait(first)
+            self._hold(first)
             self._file()
             if duration - first - self.FILE > 1.0 / self.renderer.camera.frame_rate:
                 super().wait(duration - first - self.FILE)
@@ -677,6 +685,22 @@ class Directed:
         if a or k:
             return super().wait(duration, *a, **k)
         return self._pass(duration)
+
+    def _hold(self, duration):
+        """A long look at words said large: the camera breathes, so the picture is never a photograph."""
+        end = self.renderer.time + duration
+        while end - self.renderer.time > pointing.QUIET + 3.0 and self.POINT and not os.environ.get("EXPLAINER_STILL"):
+            super().wait(0.7 * pointing.QUIET)
+            anim = self._murmur(end - self.renderer.time - 0.3, trace=False)
+            if anim is None:
+                break
+            super().play(anim)
+            self._drop_frame()
+            if getattr(anim, "home", False):
+                self._note(None)
+            self._moved_last = self.renderer.time
+        if end - self.renderer.time > 1.0 / self.renderer.camera.frame_rate:
+            super().wait(end - self.renderer.time)
 
     def _pass(self, duration):
         """A wait, spent pointing at what is being said (``explainer/pointing.py``)."""
@@ -695,6 +719,8 @@ class Directed:
                 self._pointing = False
                 self._moved_last = self.renderer.time
                 self._drop_frame()
+                if getattr(anim, "home", False):
+                    self._note(None)
         left = end - self.renderer.time
         if left > 1.0 / self.renderer.camera.frame_rate or left == duration:
             super().wait(left)
@@ -727,9 +753,9 @@ class Directed:
             since = t + pointing.TAKES
         return sorted(out + quiet, key=lambda x: x[0])
 
-    def _murmur(self, room):
+    def _murmur(self, room, trace=True):
         """A light along the curve last drawn, or a breath of the camera, in at most ``room`` seconds; or None."""
-        line = pointing.curve(self, self._lit)
+        line = pointing.curve(self, self._lit) if trace else None
         if line is not None:
             self._lit[id(line)] = line
             return pointing.glint(line)
@@ -744,10 +770,23 @@ class Directed:
                        or (y1 - h < b[3] <= y1) for b in boxes):
                 k = 1 - deep
                 break
-        else:       # something stands at the very edge: out and back
-            k = 1 + pointing.DEEP
-            if not self._is_home() or any(b[0] < x0 or b[1] > x1 or b[2] < y0 or b[3] > y1 for b in boxes):
-                return None
+        else:       # something stands at the very edge: out and back, unless that would let something else peep in
+            for deep in (pointing.DEEP, pointing.DEEP / 2):
+                w, h = (x1 - x0) * deep / 2, (y1 - y0) * deep / 2
+                if self._is_home():
+                    peeps = any(b[0] < x0 or b[1] > x1 or b[2] < y0 or b[3] > y1 for b in boxes)
+                else:
+                    peeps = any(b[0] < x1 + w and b[1] > x0 - w and b[2] < y1 + h and b[3] > y0 - h
+                                and (b[1] <= x0 or b[0] >= x1 or b[3] <= y0 or b[2] >= y1) for b in boxes)
+                if not peeps:
+                    k = 1 + deep
+                    break
+            else:
+                if self._is_home() or room < 5.0:
+                    return None
+                back = AnimationGroup(*map(prepare_animation, self._move(None, 2.4)))     # stand back, and stay there
+                back.home = True
+                return back
         return f.animate(run_time=min(room, pointing.BREATH), rate_func=rate_functions.there_and_back).scale(k)
 
     def _pace(self, anims, gap):

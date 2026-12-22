@@ -258,6 +258,17 @@ def _walk(film, module, cls, got):
                 self._walk_held(t, dt)
             return r
 
+        def _file(self, *a, **k):       # the director puts large words away, or breathes, below this class
+            if getattr(self, "_big", None):
+                state["still"] = 0.0
+            return super()._file(*a, **k)
+
+        def _murmur(self, *a, **k):
+            anim = super()._murmur(*a, **k)
+            if anim is not None:
+                state["still"] = 0.0
+            return anim
+
         def clear_scene(self, *a, **k):
             r = super().clear_scene(*a, **k)
             state["beat"] += 1

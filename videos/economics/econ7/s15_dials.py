@@ -69,7 +69,10 @@ class Dials(VoiceoverScene):
         head = status_head(dial, r"relative risk aversion \ (new)")
         frame, rows = dial_rows(dial, np.log10(0.15), np.log10(15), [0.2, 0.5, 1, 2, 5, 10],
                                 r"relative risk aversion $\gamma$ \ (log scale)", log=True)
-        meaning = wrapped_label(tex_safe(dial.meaning), 12.6, 17, GREY_A).to_edge(DOWN, buff=0.12)
+        est = [e.value for e in dial.estimates]
+        meaning = VGroup(label(r"the theory: \ one number", font_size=48, color=WHITE),
+                         label(rf"the studies: \ {min(est):.1f} to {max(est):.0f}", font_size=48, color=E.ACCENT)).arrange(
+            DOWN, buff=0.5)
         with self.voiceover(
             "Two dials open in this part. The first is relative risk aversion. <bookmark mark='a'/> In the "
             "laboratory, with a few dollars at stake, Holt and Laury's subjects come out at about nought point three; "
@@ -90,7 +93,7 @@ class Dials(VoiceoverScene):
             vo.wait_until("c")
             self.play(LaggedStart(*[FadeIn(r_) for r_ in rows[7:]], lag_ratio=0.4), run_time=2)
             vo.wait_until("d")
-            self.play(FadeIn(meaning), Indicate(head[1], color=WHITE))
+            self.play(VGroup(frame, rows).animate.set_opacity(0.12), FadeIn(meaning), Indicate(head[1], color=WHITE))
         self.clear_scene()
 
     def eis(self):

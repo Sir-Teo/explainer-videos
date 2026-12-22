@@ -85,9 +85,9 @@ class Supply(VoiceoverScene):
         side = VGroup(
             label(rf"break-even: \ the bottom of average total cost, \\ \${u.breakeven:,.0f} at "
                   rf"{u.efficient_scale:.1f} boats".replace(",", "{,}"), font_size=23, color=ATC),
-            label(rf"shut-down: \ the bottom of average variable cost, \ \${u.shutdown:.0f}", font_size=23,
+            label(rf"shut-down: \ the bottom of average \\ variable cost, \ \${u.shutdown:.0f}", font_size=23,
                   color=AVC),
-            label(r"between them the yard loses money, \\ but less than its fixed cost: \ it keeps building", font_size=22),
+            label(r"between them the yard loses money, \\ but less than its fixed cost: \ it keeps on", font_size=22),
             label(r"the short-run supply curve: \\ marginal cost above the shut-down price", font_size=24,
                   color=PRICE),
             label(r"in the long run the fixed cost can be avoided: \\ below break-even the yard closes", font_size=22,

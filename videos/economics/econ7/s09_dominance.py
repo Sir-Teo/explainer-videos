@@ -24,17 +24,17 @@ class Dominance(VoiceoverScene):
         self.first_order()
         self.second_order()
 
-    def nets(self, keys, center=LEFT * 3.6 + UP * 1.45):
+    def nets(self, keys, center=LEFT * 3.6 + UP * 1.6):
         d = load("dominance")
         ax = plane([-1, 13], [0, 0.6], center=center, x_length=5.6, y_length=2.2, xticks=[0, 2, 4, 6, 8, 10, 12],
-                   yticks=[0, 0.25, 0.5], xlabel=r"fish a day", ylabel=r"chance", font_size=15)
+                   yticks=[0, 0.25, 0.5], xlabel=r"", ylabel=r"chance", font_size=15)
         offs = {1: [0.0], 2: [-0.17, 0.17]}[len(keys)]
         g = VGroup(*[bars(ax, d[k]["x"], d[k]["p"], NET_COLOR[k], dx=o, width=0.32) for k, o in zip(keys, offs)])
         return d, ax, g
 
     def cdf_axes(self, ylab, top=1.0, center=LEFT * 3.6 + DOWN * 1.9, yticks=(0, 0.5, 1.0)):
         return plane([-1, 13], [0, top], center=center, x_length=5.6, y_length=2.6, xticks=[0, 2, 4, 6, 8, 10, 12],
-                     yticks=list(yticks), xlabel=r"fish", ylabel=ylab, font_size=15)
+                     yticks=list(yticks), xlabel=r"fish a day", ylabel=ylab, font_size=15)
 
     def first_order(self):
         d, ax, g = self.nets(["old", "better"])

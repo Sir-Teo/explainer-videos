@@ -29,12 +29,12 @@ class Dram(WatchScene):
                         fill_opacity=0.15).next_to(rows, DOWN, buff=0.3)
         bl = label(r"row buffer \ (8 KiB)", font_size=20, color=HEAD).next_to(buf, DOWN, buff=0.1)
         steps = VGroup(
-            label("\\textit{activate}: \\ sense and restore a row; \\ assigned $t_{RCD}=14$ ns", font_size=22,
+            label("\\textit{activate}: \\ sense and restore a row; \\ \\\\ assigned $t_{RCD}=14$ ns", font_size=22,
                   color=DATA),
-            label("\\textit{read}: \\ select columns; \\ assigned $t_{CAS}=14$ ns", font_size=22, color=YES),
-            label("\\textit{precharge}: \\ prepare bitlines; \\ assigned $t_{RP}=14$ ns", font_size=22,
+            label("\\textit{read}: \\ select columns; \\ \\\\ assigned $t_{CAS}=14$ ns", font_size=22, color=YES),
+            label("\\textit{precharge}: \\ prepare bitlines; \\ \\\\ assigned $t_{RP}=14$ ns", font_size=22,
                   color=NO),
-            label("refresh interval depends on device, temperature and mode", font_size=22, color=GREY_A),
+            label("refresh interval depends on \\\\ device, temperature and mode", font_size=22, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.22).to_edge(RIGHT, buff=0.35).shift(UP * 0.3)
         with self.voiceover(
             "A DRAM bank contains arrays of cells and sense amplifiers that hold an open row. This diagram uses an "

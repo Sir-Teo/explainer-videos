@@ -126,6 +126,10 @@ class Memory(WatchScene):
         tot = label(rf"speculative: \ {d['speculative']['cycles']} cycles; \ conservative: \ "
                     rf"{d['conservative']['cycles']}", font_size=22, color=HEAD).next_to(notes, DOWN, buff=0.3).align_to(
             notes, LEFT)
+        left, right = max(b.get_right()[0] for b in ch.bars[6:9] if len(b)) + 0.35, ch.bars[9].get_left()[0] - 0.3
+        said = VGroup(notes, tot)       # in the hole the squashed instructions leave
+        said.scale(min(1.0, (right - left) / said.width)).move_to([left, ch.rows[8].get_center()[1] - 0.25, 0],
+                                                                  aligned_edge=LEFT)
         with self.voiceover(
             "This recorded example makes the ordering mistake visible. <bookmark mark='a'/> A younger load executes "
             "before the older store's address is ready and reads zero from memory. <bookmark mark='b'/> The delayed "

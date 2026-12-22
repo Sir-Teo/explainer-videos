@@ -581,7 +581,8 @@ class FamilyTree(VGroup):
             bulge = mid - (start + end) / 2
             if np.linalg.norm(bulge) > 0.05:  # a curved arrow: put the label outside its bulge
                 nrm = bulge / np.linalg.norm(bulge)
-            tl = label(lab, font_size=font_size - 6, color=GREY_A)
+            tl = label(lab, font_size=font_size - 5, color=GREY_A)
+            tl.set_z_index(1).set_stroke(config.background_color, 5, background=True)
             tl.move_to(mid + nrm * (0.12 + 0.5 * abs(nrm[0]) * tl.width / 2 + 0.5 * abs(nrm[1]) * tl.height))
             self.edges[key] = VGroup(arr, tl)
         for e in self.edges.values():
