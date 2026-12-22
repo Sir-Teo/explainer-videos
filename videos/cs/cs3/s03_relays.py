@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 import numpy as np
 
 from explainer.cs import *  # noqa: F403
@@ -45,26 +49,18 @@ class Relays(WatchScene):
 
     # ------------------------------------------------------------------
     def dictionary(self):
-        head = label(r"Shannon's dictionary", font_size=38).to_edge(UP, buff=0.35)
-        rows = VGroup()
-        items = [
-            (r"switches in series", r"x \cdot y", r"\textsc{and}"),
-            (r"switches in parallel", r"x + y", r"\textsc{or}"),
-            (r"a contact that opens when energized", r"\bar x", r"\textsc{not}"),
-            (r"two contacts on the same relay", r"x, \ x", r"the same variable"),
-            (r"a network between two points", r"f(x, y, \dots)", r"an expression"),
-        ]
-        for a, b, c in items:
-            rows.add(VGroup(label(a, font_size=28, color=GREY_A), MathTex(r"\longleftrightarrow", font_size=32,
-                                                                           color=GREY_C),
-                            MathTex(b, font_size=34, color=DATA), label(c, font_size=26, color=CTRL)))
-        for i, r in enumerate(rows):
-            r[0].move_to([-1.6, 1.8 - 0.75 * i, 0], aligned_edge=RIGHT)
-            r[1].move_to([-0.8, 1.8 - 0.75 * i, 0])
-            r[2].move_to([0.0, 1.8 - 0.75 * i, 0], aligned_edge=LEFT)
-            r[3].move_to([3.0, 1.8 - 0.75 * i, 0], aligned_edge=LEFT)
-        so = label(r"so: \ any circuit can be written as an expression, \ and any expression built as a circuit",
-                   font_size=28, color=HEAD).to_edge(DOWN, buff=0.5)
+        def contact(x=0, y=0, w=1.6, color=DATA, name=None):
+            # an open switch in a wire
+            g = VGroup(Line([x - w / 2, y, 0], [x - 0.35, y, 0], stroke_width=6, color=GREY_A), Line([x + 0.35, y, 0], [x + w / 2, y, 0], stroke_width=6, color=GREY_A),
+                       Line([x - 0.35, y, 0], [x + 0.28, y + 0.4, 0], stroke_width=8, color=color), Dot([x - 0.35, y, 0], radius=0.09, color=color), Dot([x + 0.35, y, 0], radius=0.09, color=color))
+            if name:
+                g.add(MathTex(name, font_size=60, color=color).move_to([x, y - 0.45, 0]))
+            return g
+        
+        
+        def parallel():
+            side = lambda x: Line([x, 0.75, 0], [x, -0.75, 0], stroke_width=6, color=GREY_A)
+            return VGroup(contact(0, 0.75, 2.2, name="x"), contact(0, -0.75, 2.2, name="y"), side(-1.1), side(1.1), Line([-2, 0, 0], [-1.1, 0, 0], stroke_width=6, color=GREY_A), Line([1.1, 0, 0], [2, 0, 0], stroke_width=6, color=GREY_A))
         with self.voiceover(
             "Shannon's thesis is a dictionary between two languages. <bookmark mark='a'/> Switches in series are "
             "multiplication: and. Switches in parallel are addition: or. A contact that opens when its relay is "
@@ -73,12 +69,11 @@ class Relays(WatchScene):
             "exactly when current can flow. The dictionary works both ways: to analyse a circuit, write its expression; "
             "to design one, write the expression you want, simplify it with the laws, and translate back."
         ) as vo:
-            self.play(FadeIn(head), LaggedStart(*[FadeIn(r, shift=RIGHT * 0.1) for r in rows], lag_ratio=0.3), run_time=3.0)
-            vo.wait_until("a")
-            self.play(Circumscribe(rows[0], color=HEAD))
-            vo.wait_until("b")
-            self.play(FadeIn(so))
-        self.wait(0.3)
+            B.storyboard(self, vo, "ab", [
+                B.Panel(B.row(contact(0, 0, 3.0), pix.math(r"\longleftrightarrow", GREY_A, 110), pix.math(r"x", DATA, 170), buff=0.7), r"a dictionary between two languages", HEAD),
+                B.Panel(B.row(B.named(VGroup(contact(-0.8, 0, name="x"), contact(0.8, 0, name="y")), r"$x \cdot y$: and", DATA, 60), B.named(parallel(), r"$x + y$: or", DATA, 60), buff=1.6), r"in series, in parallel", CTRL),
+                B.Panel(B.row(pix.box(r"circuit", CTRL, 70), B.arrow(), pix.math(r"x\,(y + \bar z)", DATA, 110), B.arrow(), pix.box(r"circuit", YES, 70), buff=0.4), r"read it, simplify it, and build it again", HEAD),
+            ])
         self.clear_scene()
 
     # ------------------------------------------------------------------

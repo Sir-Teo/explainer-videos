@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 import numpy as np
 
 from explainer.cs import *  # noqa: F403
@@ -75,28 +79,18 @@ class Lz(WatchScene):
         self.clear_scene()
 
     def deflate(self):
-        head = label(r"Inside DEFLATE", font_size=34).to_edge(UP, buff=0.35)
-        lines = VGroup(
-            label(r"literals and match lengths share one alphabet of 286 symbols; \ distances have 30", font_size=22,
-                  color=WHITE),
-            label(r"large lengths and distances are buckets plus extra bits: \ distance 1{,}000 is bucket 19 plus 8 bits",
-                  font_size=22, color=GREY_A),
-            label('dynamic blocks carry codebooks; \\ fixed-code and stored blocks are alternatives', font_size=22, color=LAM),
-            label(r"\textbf{lazy matching}: \ before taking a match, \ check whether the next position starts a "
-                  r"longer one", font_size=22, color=YES),
-            label(r"levels 1--9 trade chain length and laziness for speed; \ decompression is always fast: \ "
-                  r"copy bytes", font_size=22, color=HEAD),
-            label(r"Katz (1993), \ for PKZIP; \ RFC 1951 (1996); \ inside zip, \ gzip, \ PNG and HTTP", font_size=20,
-                  color=GREY_A),
-        ).arrange(DOWN, buff=0.32).next_to(head, DOWN, buff=0.5)
         with self.voiceover(
             "DEFLATE, the format inside zip and gzip, puts Lempel–Ziv and Huffman together. <bookmark mark='a'/> Literal bytes and match lengths share one alphabet of two hundred and eighty-six symbols, and distances have their own thirty. <bookmark mark='b'/> Big values are coded as a bucket plus a few extra raw bits, so that the Huffman alphabets stay small. <bookmark mark='c'/> Dynamic blocks carry a pair of compressed Huffman codebooks; fixed-code blocks and stored blocks are alternatives. <bookmark mark='d'/> The compressor's cleverest trick is lazy matching: before committing to a match, it checks whether starting one character later would give a longer one. Our instrument prices tokens only; it does not implement the full framing or block choices. <bookmark mark='e'/> The levels from one to nine trade how hard the compressor searches against speed, while decompression is always quick, little more than copying bytes. <bookmark mark='f'/> Phil Katz designed it in 1993 for PKZIP; it was standardized in 1996 and has been everywhere since."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(lines[0]))
-            for mk, ln in zip("abcdef", lines):
-                vo.wait_until(mk)
-                self.play(Indicate(ln, color=WHITE) if mk == "a" else FadeIn(ln, shift=UP * 0.1))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.row(D.parcel(2.2), pix.box(r"zip", HEAD, 90), buff=0.9), r"inside DEFLATE", HEAD),
+                B.Panel(B.row(B.named(B.say_("286", DATA, 150), r"letters and lengths", GREY_A, 50), B.named(B.say_("30", LAM, 150), r"distances", GREY_A, 50), buff=1.6), r"two alphabets", WHITE),
+                B.Panel(B.row(pix.math(r"1000", WHITE, 130), B.arrow(), pix.box(r"bucket 19", HEAD, 60), pix.math("+", GREY_A, 90), pix.box(r"8 bits", GREY_B, 60), buff=0.5), r"big values: a bucket, and the rest raw", GREY_A),
+                B.Panel(B.row(pix.tree(("", ("", "e", "t"), ("", "a", "z")), dx=1.0, dy=1.05, color=LAM, r=0.38, size=48), D.parcel(2.0), buff=1.1), r"each block can bring its own codebook", LAM),
+                B.Panel(pix.over(pix.cells(tuple("abcde"), colors=[YES] * 3 + [GREY_C] * 2, side=0.95), pix.cells(tuple("abcde"), colors=[GREY_C] + [HEAD] * 4, side=0.95), buff=0.35), r"wait one letter: is there a longer match?", YES),
+                B.Panel(B.row(B.named(B.pic("hourglass", 2.0), r"squeeze: as hard as you like", GREY_A, 48), B.named(B.pic("clock", 2.0), r"unpack: always quick", YES, 48), buff=1.4), r"levels one to nine", HEAD),
+                B.Panel(B.row(*[pix.box(t, c, 60) for t, c in ((r"zip", DATA), (r"gzip", YES), (r"PNG", LAM), (r"the web", HEAD))], buff=0.6), r"Phil Katz, 1993, and everywhere since", GREY_A),
+            ])
         self.clear_scene()
 
     def lz78(self):

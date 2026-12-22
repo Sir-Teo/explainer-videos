@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 import numpy as np
 
 from explainer.cs import *  # noqa: F403
@@ -70,22 +74,8 @@ class Matroid(WatchScene):
 
     def theorem(self):
         d = load("matroid")
-        head = label(r"The greedy theorem \ (Rado, \ 1957; \ Edmonds, \ 1971)", font_size=34).to_edge(UP, buff=0.3)
-        steps = VGroup(
-            label('nonnegative weights: heaviest first; accept if independence remains', font_size=22,
-                  color=GREY_A),
-            label('hereditary system: greedy is optimal for every nonnegative weighting $\\Longleftrightarrow$ matroid', font_size=22, color=YES),
-            label(r"proof: \ greedy picks $g_1, g_2, \ldots$; \ a best set has $o_1, o_2, \ldots$, \ both heaviest "
-                  r"first", font_size=21, color=GREY_A),
-            label(r"if $o_i$ were heavier than $g_i$: \ exchange $\{g_1..g_{i-1}\}$ with $\{o_1..o_i\}$ \ gives an "
-                  r"$x$ at least as heavy as $o_i$", font_size=21, color=GREY_A),
-            label(r"that $x$ could have joined before $g_i$, \ so greedy would have taken it: \ contradiction",
-                  font_size=21, color=HEAD),
-            label(rf"descending: maximum forest; ascending: minimum Kruskal forest; "
-                  rf"{d['forest_ok']} of {d['trials']} random checks optimal", font_size=21, color=LAM),
-        ).arrange(DOWN, buff=0.24).next_to(head, DOWN, buff=0.5)
-        signed = VGroup(MathTex(r"w(e)=-2:\quad w(\{e\})=-2 < w(\varnothing)=0",font_size=27,color=NO),
-                        label("signed weights: omit negative elements",font_size=20,color=GREY_A)).arrange(DOWN,buff=.12).to_edge(DOWN,buff=.35)
+        def row_down(*bars):
+            return VGroup(*[Rectangle(width=0.95, height=h, stroke_width=0, fill_color=c, fill_opacity=0.9) for h, c in bars]).arrange(RIGHT, buff=0.2, aligned_edge=DOWN)
         with self.voiceover(
             "The greedy theorem needs its weight convention. <bookmark mark='a'/> For nonnegative weights, consider "
             'elements from heaviest to lightest and keep each if independence is preserved. For arbitrary signed '
@@ -98,12 +88,15 @@ class Matroid(WatchScene):
             "Kruskal's minimum spanning tree uses ascending order. Our four hundred nonnegative test graphs are "
             'checked by exhaustive enumeration.'
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, s in zip("abcdef", steps):
-                vo.wait_until(mk)
-                self.play(FadeIn(s))
-                if mk == "a": self.play(FadeIn(signed))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.row(pix.box(r"greedy works", YES, 64), pix.math(r"\iff", WHITE, 110), pix.box(r"matroid", HEAD, 64), buff=0.6), r"when is the greedy choice safe?", HEAD),
+                B.Panel(row_down((3.0, YES), (2.4, YES), (1.9, GREY_D), (1.3, YES), (0.7, GREY_D)), r"heaviest first; keep it if you still can", GREY_A),
+                B.Panel(B.row(pix.math(r"\text{for every weighting}", GREY_A, 80), pix.math(r"\iff", WHITE, 110), pix.box(r"matroid", HEAD, 76), buff=0.5), r"Rado, 1957; Edmonds, 1971", YES),
+                B.Panel(pix.over(pix.cells(("$g_1$", "$g_2$", "$g_3$", "$g_4$"), color=YES, side=1.25, size=60), pix.cells(("$o_1$", "$o_2$", "$o_3$", "$o_4$"), color=LAM, side=1.25, size=60), buff=0.35), r"greedy's choice, and the best, in order", GREY_A),
+                B.Panel(pix.over(pix.cells(("$g_1$", "$g_2$", "$g_3$", ""), color=YES, colors=[YES, YES, NO, GREY_D], side=1.25, size=60), pix.cells(("$o_1$", "$o_2$", "$o_3$", ""), colors=[LAM, LAM, HEAD, GREY_D], side=1.25, size=60), buff=0.35), r"suppose $o_3$ is heavier than $g_3$", GREY_A),
+                B.Panel(B.row(pix.math(r"x", HEAD, 170), B.arrow(), pix.cells(("$g_1$", "$g_2$", ""), color=YES, side=1.25, size=60), buff=0.7), r"something that heavy still fitted: greedy had it", HEAD),
+                B.Panel(B.row(pix.graph({"a": (-1.6, 1), "b": (0.2, 1.3), "c": (1.6, 0.2), "d": (0.2, -1.2), "e": (-1.6, -0.9)}, ["ab", "bc", "cd", "de", "ea", "bd", "ad"], hot=("ab", "bc", "bd", "de"), hue=LAM), B.named(B.say_(f"{d['forest_ok']}/{d['trials']}", LAM, 120), r"random graphs", GREY_A, 52), buff=1.2), r"forests: greedy was best every time", LAM),
+            ])
         self.clear_scene()
 
     def matching(self):

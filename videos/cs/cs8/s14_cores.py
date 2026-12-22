@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 import numpy as np
 
 from explainer.cs import *  # noqa: F403
@@ -91,14 +95,6 @@ class Cores(WatchScene):
 
     # ------------------------------------------------------------------
     def widths(self):
-        head = label(r"Why so big?", font_size=38).to_edge(UP, buff=0.35)
-        items = VGroup(
-            label("illustration: \\ 300 cycles $\\times$ 4 starts/cycle = 1200 potential starts", font_size=24, color=INF),
-            label("usable overlap depends on prediction, dependencies and memory behavior", font_size=24, color=NO),
-            label("define fetch, decode, dispatch, issue and retirement widths separately", font_size=24, color=DATA),
-            label("larger tracking/selection costs area and energy; \\ organization matters", font_size=24,
-                  color=COST),
-        ).arrange(DOWN, buff=0.38, aligned_edge=LEFT).move_to(DOWN * 0.1)
         with self.voiceover(
             "Larger windows can expose independent work while a long-latency operation waits. <bookmark mark='a'/> "
             "As an illustration, a memory access lasting three hundred core cycles represents twelve hundred "
@@ -112,13 +108,12 @@ class Cores(WatchScene):
             "clustering, gating and other implementation choices change those costs. This discussion does not "
             "measure which structure is hottest or establish one universal best window size."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, it in zip("abcd", items):
-                if mk != "a":
-                    vo.wait_until(mk)
-                self.play(FadeIn(it, shift=RIGHT * 0.1))
-                if mk == "a":
-                    vo.wait_until(mk)
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(*[D.chip(s) for s in (0.8, 1.4, 2.4)], buff=1.0), r"why are cores so big?", HEAD),
+                B.Panel(B.row(pix.math(r"300 \times 4 = 1200", INF, 150), buff=0), r"one trip to memory: 1200 lost chances to start", INF),
+                B.Panel(B.row(*[B.pic(n, 1.9) for n in ("dice", "dominoes", "hourglass")], buff=1.2), r"if they can be found, and predicted", NO),
+                B.Panel(B.row(*[x for t, w in ((r"fetch", 1.9), (r"decode", 1.6), (r"issue", 2.2), (r"retire", 1.8)) for x in (pix.box(t, DATA, 48, h=w), B.arrow(0.7))][:-1], buff=0.2), r"``width'' means something else at each stage", DATA),
+                B.Panel(B.row(pix.grid([[1] * 14] * 5, on=COST, side=0.36), B.pic("thermometer", 2.4), buff=1.0), r"a longer list costs area and energy", COST),
+            ])
         self.clear_scene()
 

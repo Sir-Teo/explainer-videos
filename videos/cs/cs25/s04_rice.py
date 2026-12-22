@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs25.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, mono)
 
@@ -42,25 +46,16 @@ class Rice(WatchScene):
         self.clear_scene()
 
     def consequences(self):
-        head = label(r"What Rice forbids, \ and how practice escapes", font_size=32).to_edge(UP, buff=0.35)
-        lines = VGroup(
-            label('no exact total detector of a specified nontrivial extensional malicious behaviour',
-                  font_size=22, color=NO),
-            label('no general all-dead-code detector; optimality claims require a specified objective and model', font_size=22,
-                  color=NO),
-            label('no total analyzer exactly decides an undecidable property without misses or false alarms', font_size=22, color=NO),
-            label(r"the escape: \ \textbf{approximate}. \ Types reject some correct programs \ (Part 14); \ "
-                  r"analyzers warn too often", font_size=22, color=YES),
-            label('restrict the particular question; totality alone does not decide every semantic property', font_size=22, color=YES),
-            label(r"Rice is about \textbf{behaviour}: \ syntactic questions, \ ``has a loop'', \ ``has 10 states'', \ "
-                  r"stay decidable", font_size=21, color=GREY_A),
-        ).arrange(DOWN, buff=0.3).next_to(head, DOWN, buff=0.5)
         with self.voiceover(
             "These limits guide software design under unbounded semantics. <bookmark mark='a'/> Exact detection of a specified nontrivial extensional malicious behaviour is undecidable. The behaviour and observation model must be stated. <bookmark mark='b'/> Detecting all dead code is impossible in general; optimization impossibility claims likewise require a particular objective and model. <bookmark mark='c'/> No terminating analyzer decides every instance of such an undecidable property both without missed cases and without false alarms. <bookmark mark='d'/> Practical tools use conservative approximations or incomplete searches. <bookmark mark='e'/> Restrictions can make particular questions decidable. Totality alone does not make all semantic questions decidable: even equality of total primitive recursive programs is problematic. <bookmark mark='f'/> Syntactic questions about a finite program description remain decidable by inspection."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, ln in zip("abcdef", lines):
-                vo.wait_until(mk)
-                self.play(FadeIn(ln, shift=UP * 0.1))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.row(B.pic("code_page", 2.4), D.magnifier(0.9), pix.math("?", HEAD, 170), buff=0.8), r"what can no tool decide?", HEAD),
+                B.Panel(B.row(B.pic("trojan", 2.4), D.magnifier(0.9), pix.cross(1.1), buff=0.8), r"a perfect detector of malicious behaviour", NO),
+                B.Panel(B.row(pix.code("if halts(p):", "    never_run()", color=GREY_A, size=52), pix.cross(1.1), buff=0.8), r"a finder of all dead code", NO),
+                B.Panel(B.row(pix.box(r"no misses", GREY_B, 60), label(r"and", font_size=56, color=GREY_B), pix.box(r"no false alarms", GREY_B, 60), pix.cross(1.1), buff=0.5), r"never both at once, for every program", NO),
+                B.Panel(B.row(pix.box(r"safe", YES, 60), pix.box(r"maybe", HEAD, 60), pix.box(r"unsafe", NO, 60), buff=0.4), r"the escape: a tool that may say ``maybe''", YES),
+                B.Panel(B.row(pix.ring(8, 1.2, chords=[(0, 3), (0, 5), (1, 4), (1, 6), (2, 5), (2, 7), (3, 6), (4, 7)], color=GREY_B), B.arrow(), pix.box(r"a simpler language", YES, 56), pix.tick(1.0), buff=0.6), r"or ask about fewer programs", YES),
+                B.Panel(B.row(pix.code("while x:", "    x -= 1", color=GREY_A, size=52), pix.box(r"has a loop", YES, 60), pix.tick(1.0), buff=0.6), r"how a program \emph{looks} is always decidable", GREY_A),
+            ])
         self.clear_scene()

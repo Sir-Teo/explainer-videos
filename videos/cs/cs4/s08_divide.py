@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 import numpy as np
 
 from explainer.cs import *  # noqa: F403
@@ -22,29 +26,6 @@ class Divide(WatchScene):
     # ------------------------------------------------------------------
     def restoring(self):
         d = load("divide")["restoring"]
-        head = label(rf"Long division: \ ${d['x']} \div {d['d']}$, \ one bit at a time", font_size=36).to_edge(UP, buff=0.35)
-        hdr = VGroup(*[label(t, font_size=22, color=GREY_B) for t in (r"bring down", r"remainder", r"minus 13",
-                                                                      r"quotient bit")])
-        rows = VGroup(hdr)
-        for st in d["steps"]:
-            q = st["q"]
-            rows.add(VGroup(MathTex(rf"\text{{bit }} {st['bit']}", font_size=26, color=GREY_B),
-                            MathTex(str(st["r"]), font_size=28, color=DATA),
-                            MathTex(str(st["try"]), font_size=28, color=YES if q else NO),
-                            MathTex(str(q), font_size=30, color=YES if q else GREY_B)))
-        for i, r in enumerate(rows):
-            for j, m in enumerate(r):
-                m.move_to([-6.0 + 1.55 * j, 2.4 - 0.48 * i, 0])
-        res = MathTex(rf"{d['x']} = {d['d']} \times {d['q']} + {d['r']} \qquad \text{{quotient }} "
-                      rf"{format(d['q'], '08b')}_2", font_size=32, color=YES).move_to(RIGHT * 0.2 + UP * 1.6, aligned_edge=LEFT)
-        rules = VGroup(
-            label(r"shift in the next bit; \ try subtracting the divisor", font_size=24, color=GREY_A),
-            label(r"if it fits: \ quotient bit 1, \ keep the difference", font_size=24, color=YES),
-            label(r"if not: \ bit 0, \ restore the old remainder", font_size=24, color=NO),
-            label(r"$n$ steps, \ each an $n$-bit subtraction: \ slow", font_size=26, color=HEAD),
-            note(r"non-restoring division skips the restore: \\ a negative remainder is fixed by adding next time",
-                 font_size=22),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.22).move_to(RIGHT * 0.2 + DOWN * 0.6, aligned_edge=LEFT)
         with self.voiceover(
             "Division is the hard one, because each digit depends on the remainder left by the one before. "
             "<bookmark mark='a'/> The schoolbook method, in binary: bring down the next bit of two hundred, and try "
@@ -56,15 +37,12 @@ class Divide(WatchScene):
             "non-restoring division. To go faster, you have to produce more than one bit per step, and that needs a "
             "cleverer idea."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(hdr))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r) for r in rows[1:4]], lag_ratio=0.5), FadeIn(rules[0:3]), run_time=2.5)
-            vo.wait_until("b")
-            self.play(LaggedStart(*[FadeIn(r) for r in rows[4:]], lag_ratio=0.3), run_time=2.0)
-            self.play(FadeIn(res))
-            vo.wait_until("c")
-            self.play(FadeIn(rules[3]), FadeIn(rules[4]))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(pix.math(rf"{d['x']} \div {d['d']}", HEAD, 190), buff=0), r"division, one bit at a time", HEAD),
+                B.Panel(B.row(pix.math(r"r - 13", DATA, 130), B.arrow(), pix.over(label(r"it fits: write 1", font_size=64, color=YES), label(r"it does not: write 0, put it back", font_size=64, color=NO), buff=0.6, align=LEFT), buff=0.6), r"bring down a bit, and try to subtract", GREY_A),
+                B.Panel(pix.over(VGroup(*[pix.box(str(s['q']), YES if s['q'] else GREY_C, 64, w=1.0, h=1.0) for s in d['steps']]).arrange(RIGHT, buff=0.12), pix.math(rf"{d['x']} = {d['d']} \times {d['q']} + {d['r']}", YES, 100), buff=0.6), r"eight steps, eight bits", YES),
+                B.Panel(B.row(B.named(B.say_("64", NO, 170), r"subtractions in a row", GREY_A, 52), B.pic("hourglass", 2.4), buff=1.1), r"each must wait for the one before", NO),
+            ])
         self.clear_scene()
 
     # ------------------------------------------------------------------

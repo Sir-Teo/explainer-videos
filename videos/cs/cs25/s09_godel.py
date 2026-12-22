@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs25.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, grid_table, load, mono)
 
@@ -135,25 +139,16 @@ class Godel(WatchScene):
         self.clear_scene()
 
     def second(self):
-        head = label(r"The second theorem, \ and the end of Hilbert's program", font_size=32).to_edge(UP, buff=0.35)
-        lines = VGroup(
-            label('standard provability predicate and derivability conditions let $T$ internalize the suitable G\\"odel argument',
-                  font_size=22, color=WHITE),
-            label(r"so if $T$ proved its own consistency, \ it would prove ``$R$ never halts'', \ which it cannot",
-                  font_size=22, color=DATA),
-            label('\\textbf{second incompleteness}: consistent, effective, sufficiently strong $T$ cannot prove standard Con($T$)', font_size=22, color=NO),
-            label('Hilbert: blocked when proposed finitistic consistency reasoning is formalizable inside $T$', font_size=22, color=HEAD),
-            label(r"ZFC's consistency is a $\Pi_1$ statement: \ ``this proof-searching program never halts''",
-                  font_size=22, color=LAM),
-            label(r"that is why a busy beaver's value can be unprovable \ (Part 1; \ chapter 12)", font_size=21,
-                  color=GREY_A),
-        ).arrange(DOWN, buff=0.3).next_to(head, DOWN, buff=0.5)
         with self.voiceover(
             "The second theorem needs a formal internal proof argument. <bookmark mark='a'/> Use an effective arithmetic theory with its standard provability predicate and the Hilbert-Bernays-Loeb derivability conditions. The suitable Gödel argument can then be formalized inside T. <bookmark mark='b'/> Internalized consistency implies the relevant Gödel sentence; proving consistency would therefore contradict the first theorem. <bookmark mark='c'/> A consistent sufficiently strong such T cannot prove its own standard consistency assertion. This does not follow just by repeating our informal soundness argument. <bookmark mark='d'/> It obstructs Hilbert's desired consistency proof when the proposed finitistic reasoning is formalizable within T; it does not prohibit every external consistency proof. <bookmark mark='e'/> For ZFC, standard consistency says that no encoded proof of contradiction exists. <bookmark mark='f'/> The corresponding proof-search machine connects the theorem to busy beavers, subject to the same effective arithmetic assumptions."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, ln in zip("abcdef", lines):
-                vo.wait_until(mk)
-                self.play(FadeIn(ln, shift=UP * 0.1))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.row(pix.math(r"T \vdash \text{Con}(T)\,?", HEAD, 140), buff=0), r"can a theory vouch for itself?", HEAD),
+                B.Panel(B.row(pix.box("T", WHITE, 110, w=2.2, h=2.2), VGroup(b := pix.box("", DATA, 40, w=2.6, h=2.6), pix.box("T", DATA, 60, w=1.1, h=1.1).move_to(b)), buff=1.3), r"let $T$ reason about its own proofs", WHITE),
+                B.Panel(B.row(pix.math(r"\text{Con}(T)", DATA, 110), pix.math(r"\Rightarrow", WHITE, 110), pix.math(r"G", HEAD, 150), pix.cross(1.0), buff=0.7), r"it would then prove $G$, which it cannot", DATA),
+                B.Panel(B.row(pix.math(r"T \nvdash \text{Con}(T)", NO, 180), buff=0), r"so no strong, consistent $T$ proves itself so", NO),
+                B.Panel(B.row(B.crossed(pix.box(r"from inside", GREY_B, 60)), pix.box(r"from outside", YES, 60), pix.math("?", HEAD, 130), buff=0.7), r"Hilbert's programme, blocked from within", HEAD),
+                B.Panel(B.row(pix.math(r"0 = 1", NO, 130), D.magnifier(0.9), B.pic("repeat", 2.0), buff=0.9), r"ZFC is consistent: this search never ends", LAM),
+                B.Panel(B.row(pix.math(r"BB(n)", HEAD, 150), pix.math("= {?}", GREY_A, 130), buff=0.5), r"so some busy beavers are beyond proof", GREY_A),
+            ])
         self.clear_scene()

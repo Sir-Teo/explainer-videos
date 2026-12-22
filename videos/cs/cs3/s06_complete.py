@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 import numpy as np
 
 from explainer.cs import *  # noqa: F403
@@ -134,31 +138,16 @@ class Complete(WatchScene):
 
     # ------------------------------------------------------------------
     def dnf(self):
-        head = label(r"Any truth table, \ from AND, OR and NOT", font_size=38).to_edge(UP, buff=0.35)
-        rows = [((0, 0, 0), 0), ((0, 0, 1), 1), ((0, 1, 0), 0), ((0, 1, 1), 1), ((1, 0, 0), 0), ((1, 0, 1), 0),
-                ((1, 1, 0), 1), ((1, 1, 1), 0)]
-        tab = VGroup()
-        for i, ((a, b, c), f) in enumerate(rows):
-            r = VGroup(*[MathTex(str(v), font_size=30, color=GREY_A) for v in (a, b, c)],
-                       MathTex(str(f), font_size=30, color=YES if f else GREY_D))
-            for j, m in enumerate(r):
-                m.move_to([-5.4 + 0.7 * j, 1.6 - 0.5 * i, 0])
-            tab.add(r)
-        hdr = VGroup(*[MathTex(t, font_size=30, color=DATA) for t in ("a", "b", "c")],
-                     MathTex("f", font_size=30, color=HEAD))
-        for j, m in enumerate(hdr):
-            m.move_to([-5.4 + 0.7 * j, 2.2, 0])
-        terms = {1: r"\bar a \bar b c", 3: r"\bar a b c", 6: r"a b \bar c"}
-        tms = VGroup()
-        for i, t in terms.items():
-            tms.add(MathTex(t, font_size=32, color=CTRL).next_to(tab[i], RIGHT, buff=0.6))
-        f = MathTex(r"f = \bar a \bar b c + \bar a b c + a b \bar c", font_size=40, color=YES).move_to(RIGHT * 3.0 + UP * 1.0)
-        steps = VGroup(label(r"each row where $f = 1$: \ an AND of the inputs, \ each plain or negated", font_size=24,
-                             color=GREY_A),
-                       label(r"OR them together: \ the \textit{disjunctive normal form}", font_size=24, color=GREY_A),
-                       label(r"so AND, OR, NOT build anything; \\ and NAND builds all three: \ NAND is \textit{complete}",
-                             font_size=28, color=HEAD)).arrange(DOWN, aligned_edge=LEFT, buff=0.3).next_to(
-            f, DOWN, buff=0.5)
+        def truth(lit=(), show=None):
+            # the table of the example: f = 1 on rows 001, 011 and 110
+            ones = (1, 3, 6)
+            g = VGroup()
+            for i in range(8):
+                on = i in ones
+                for j, ch in enumerate(f"{i:03b}" + str(int(on))):
+                    c = (YES if on else GREY_D) if j == 3 else (HEAD if i in lit else GREY_B)
+                    g.add(MathTex(ch, font_size=50, color=c).move_to([0.75 * j + (0.35 if j == 3 else 0), -0.42 * i, 0]))
+            return g.add(Line([1.85, 0.25, 0], [1.85, -3.2, 0], stroke_width=3, color=GREY_C))
         with self.voiceover(
             "Now the general argument. <bookmark mark='a'/> Take any truth table, here one with three inputs. "
             "<bookmark mark='b'/> For each row where the output is one, write an and of the inputs, each either plain "
@@ -167,14 +156,13 @@ class Complete(WatchScene):
             "it shows that and, or and not can build every function. <bookmark mark='d'/> Since NAND builds all three, "
             "NAND alone can build every function. It is complete. So is NOR, by the mirror argument."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(hdr), FadeIn(tab))
-            vo.wait_until("b")
-            self.play(LaggedStart(*[FadeIn(t, shift=RIGHT * 0.1) for t in tms], lag_ratio=0.3), FadeIn(steps[0]))
-            vo.wait_until("c")
-            self.play(Write(f), FadeIn(steps[1]))
-            vo.wait_until("d")
-            self.play(FadeIn(steps[2]))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(pix.math("?", HEAD, 200), B.arrow(), *[pix.box(t, CTRL, 56) for t in (r"and", r"or", r"not")], buff=0.5), r"can these build everything?", HEAD),
+                B.Panel(truth(), r"take any truth table", GREY_A),
+                B.Panel(B.row(truth((1, 3, 6)), pix.lines((r"\bar a\,\bar b\,c", CTRL), (r"\bar a\,b\,c", CTRL), (r"a\,b\,\bar c", CTRL), size=90, buff=0.4), buff=1.2), r"one ``and'' for each row that says 1", GREY_A),
+                B.Panel(pix.math(r"f = \bar a\bar b c + \bar a b c + a b \bar c", YES, 130), r"``or'' them together", YES),
+                B.Panel(B.row(B.pic("gate", 2.4), B.arrow(), *[pix.box(t, CTRL, 52) for t in (r"and", r"or", r"not")], buff=0.5), r"and NAND alone makes all three", HEAD),
+            ])
         self.clear_scene()
 
     # ------------------------------------------------------------------

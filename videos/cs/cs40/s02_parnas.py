@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs40.common import (DATA, HEAD, KERN, LAM, NO, PART, YES, code_block, grid_table, load, module_box)
 
@@ -17,18 +21,6 @@ class Parnas(WatchScene):
                                                      (1986, r"Brooks: \ No Silver Bullet")), part=PART, said="Chapter one. Complexity, and Parnas' rule.")
 
     def complexity(self):
-        head = label(r"No silver bullet", font_size=36).to_edge(UP, buff=0.3)
-        lines = VGroup(
-            wrapped_label(r"\textbf{essential} complexity: \ in the problem itself \ (the tax code, \ the protocol, \ "
-                          r"the physics); \ no tool removes it", 12.4, font_size=25, color=HEAD),
-            wrapped_label(r"\textbf{accidental} complexity: \ in how we build it \ (memory management by hand, \ slow "
-                          r"builds, \ tangled code); \ tools and languages have removed much of it", 12.4,
-                          font_size=25, color=DATA),
-            wrapped_label(r"Brooks \ (1986): \ once the accidental part is small, \ no single technique can give an "
-                          r"order-of-magnitude gain in a decade", 12.4, font_size=25, color=NO),
-            wrapped_label(r"what remains is managing the essential complexity: \ dividing a system so each part can be "
-                          r"understood, \ built and changed on its own", 12.4, font_size=25, color=YES),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.42).next_to(head, DOWN, buff=0.6)
         with self.voiceover(
             "Eighteen years after Garmisch, Brooks wrote an essay called No Silver Bullet. He split the difficulty "
             "of software in two. <bookmark mark='a'/> Essential complexity lives in the problem itself: the tax "
@@ -40,11 +32,13 @@ class Parnas(WatchScene):
             "essential complexity, and the main tool for it is division: splitting a system into parts that can "
             "each be understood, built and changed on their own. But split along which lines?"
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, l in zip("abcd", lines):
-                vo.wait_until(mk)
-                self.play(FadeIn(l))
-        self.wait(0.4)
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(pix.box(r"software is hard", NO, 60), B.arrow(), pix.box(r"why?", HEAD, 76), buff=0.7), r"Brooks, 1986: No Silver Bullet", HEAD),
+                B.Panel(B.row(*[B.named(m, t, HEAD, 48) for m, t in ((D.folder(2.0), r"tax law"), (B.pic("hubs", 1.9), r"a protocol"), (pix.orbit(1.9), r"physics"))], buff=1.3), r"essential: hard because the problem is", HEAD),
+                B.Panel(B.row(*[B.named(m, t, DATA, 48) for m, t in ((pix.code("malloc", "free", size=40), r"memory by hand"), (B.pic("hourglass", 1.8), r"slow builds"), (pix.ring(8, 0.9, chords=[(0, 3), (0, 5), (1, 4), (1, 6), (2, 5), (2, 7), (3, 6), (4, 7)], color=GREY_B), r"tangled code"))], buff=1.0), r"accidental: hard because of how we build", DATA),
+                B.Panel(B.row(pix.math(r"\times 10", NO, 200), pix.cross(1.4), buff=0.8), r"so no single trick is a tenfold gain", NO),
+                B.Panel(B.row(pix.box(r"", GREY_B, 40, w=3.2, h=3.2), B.arrow(), pix.grid([[1, 1], [1, 1]], on=YES, side=1.5), buff=0.8), r"what is left: divide it. But along which lines?", YES),
+            ])
         self.clear_scene()
 
     def _d1(self):
@@ -174,20 +168,11 @@ class Parnas(WatchScene):
         self.clear_scene()
 
     def rule(self):
-        head = label(r"Information hiding", font_size=36).to_edge(UP, buff=0.3)
-        quote = wrapped_label(r"``We propose instead that one begins with a list of difficult design decisions or "
-                              r"design decisions which are likely to change. \ Each module is then designed to hide "
-                              r"such a decision from the others.'' \ --- \ Parnas, 1972", 12.0, font_size=25,
-                              color=HEAD).next_to(head, DOWN, buff=0.6)
-        lines = VGroup(
-            wrapped_label(r"an \textbf{interface} is what a module promises; \ its \textbf{secret} is everything else",
-                          12.4, font_size=24, color=WHITE),
-            wrapped_label(r"\textbf{deep modules} \ (Ousterhout, 2018): \ a small interface over a lot of "
-                          r"functionality, \ like Unix's five-call file API over Part 34's whole file system", 12.4,
-                          font_size=24, color=YES),
-            wrapped_label(r"the rest of this part is variations on this theme: \ contracts state the interface, \ "
-                          r"coupling measures how much leaks, \ tests pin it down", 12.4, font_size=24, color=LAM),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).next_to(quote, DOWN, buff=0.55)
+        def deep(w, top, body, color):
+            # a module: the height of the top band is its interface, the rest is what it does for you
+            a = Rectangle(width=w, height=top, stroke_width=0, fill_color=HEAD, fill_opacity=0.95)
+            b = Rectangle(width=w, height=body, stroke_width=4, stroke_color=color, fill_color=color, fill_opacity=0.3).next_to(a, DOWN, buff=0)
+            return VGroup(a, b)
         with self.voiceover(
             "Parnas stated the principle in one sentence. <bookmark mark='a'/> Begin with a list of difficult design "
             "decisions, or decisions likely to change, and design each module to hide one of them from the others. "
@@ -197,13 +182,13 @@ class Parnas(WatchScene):
             "file system of Part 34. <bookmark mark='d'/> Most of this part is variations on Parnas: contracts state "
             "the interface precisely, coupling measures how much leaks through it, and tests pin it down."
         ) as vo:
-            self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(FadeIn(quote))
-            for mk, l in zip("bcd", lines):
-                vo.wait_until(mk)
-                self.play(FadeIn(l))
-        self.wait(0.4)
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.person(2.6, DATA), B.named(label(r"Parnas", font_size=90, color=HEAD), r"1972", GREY_A, 60), buff=1.0), r"the principle, in one sentence", HEAD),
+                B.Panel(B.row(*[VGroup(b := pix.box("", KERN, 40, w=2.3, h=2.3), B.pic("lock", 1.2).move_to(b)) for _ in range(3)], buff=0.6), r"each module hides one decision likely to change", HEAD),
+                B.Panel(B.row(B.named(pix.box(r"read()", YES, 64), r"the promise", YES, 52), B.named(VGroup(b := pix.box("", NO, 40, w=2.6, h=1.8), B.pic("lock", 1.2).move_to(b)), r"the secret", NO, 52), buff=1.4), r"an interface, and everything else", WHITE),
+                B.Panel(B.row(deep(4.6, 0.5, 2.6, YES), pix.math(r"\text{not}", GREY_B, 64), deep(4.0, 1.4, 0.5, GREY_B), buff=1.0), r"deep modules: a small door, a big room", YES),
+                B.Panel(B.row(*[B.named(m, t, LAM, 48) for m, t in ((D.gavel(1.5), r"contracts"), (B.pic("graph", 1.7), r"coupling"), (B.pic("clipboard", 1.8), r"tests"))], buff=1.4), r"the rest of the part is variations on this", LAM),
+            ])
         self.clear_scene()
 
 

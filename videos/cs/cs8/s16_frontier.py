@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 import numpy as np
 
 from explainer.cs import *  # noqa: F403
@@ -85,17 +89,6 @@ class Frontier(WatchScene):
 
     # ------------------------------------------------------------------
     def verdict_vp(self):
-        d = load("frontier")
-        head = label(r"What it would take", font_size=38).to_edge(UP, buff=0.4)
-        items = VGroup(
-            label("benefit depends on accuracy, coverage, timing and recovery cost", font_size=26, color=HEAD),
-            label("high-confidence prediction and recovery are design choices, \\ not a universal threshold", font_size=24,
-                  color=GREY_A),
-            label("this 8-slot trace study: \\ oracle value guesses improve IPC by 19\\%", font_size=24,
-                  color=NO),
-            label(r"open: \ which programs have values worth guessing, \ and can a core find them cheaply?",
-                  font_size=26, color=YES),
-        ).arrange(DOWN, buff=0.38).move_to(DOWN * 0.1)
         with self.voiceover(
             "Accuracy alone does not determine whether value prediction pays. <bookmark mark='a'/> Benefit depends "
             "on which loads are covered, when predictions arrive, how much dependent work they unlock, and the cost "
@@ -108,14 +101,13 @@ class Frontier(WatchScene):
             "barriers and idealized memory information. <bookmark mark='d'/> A useful research question is which "
             "workload, coverage and recovery policy produces net benefit under a realistic functional model."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, it in zip("abcd", items):
-                if mk != "a":
-                    vo.wait_until(mk)
-                self.play(FadeIn(it, shift=UP * 0.1))
-                if mk == "a":
-                    vo.wait_until(mk)
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(pix.box(r"load", INF, 60), B.arrow(), label(r"$42\,?$", font_size=130, color=HEAD), buff=0.8), r"guess the value itself: does it pay?", HEAD),
+                B.Panel(B.row(*[B.named(B.pic(n, 1.8), t, HEAD, 46) for n, t in (("gauge_face", r"how often"), ("clock", r"how early"), ("repeat", r"cost of a miss"))], buff=1.1), r"accuracy alone does not decide it", HEAD),
+                B.Panel(B.row(B.pic("clipboard", 2.4), pix.box(r"guess only when sure", GREY_A, 58), buff=0.9), r"Perais and Seznec, 2014: one design of many", GREY_A),
+                B.Panel(B.bars([(1.0, r"1", r"no guess", GREY_B), (1.19, r"1.19", r"perfect guesses", YES)], 2.2, 2.0), r"our study: at best, 19\% faster", NO),
+                B.Panel(B.row(D.magnifier(1.0), label("?", font_size=170, color=YES), buff=0.9), r"which programs have values worth guessing?", YES),
+            ])
         self.clear_scene()
 
     # ------------------------------------------------------------------
@@ -158,15 +150,6 @@ class Frontier(WatchScene):
 
     # ------------------------------------------------------------------
     def now(self):
-        head = label(r"Open questions", font_size=40).to_edge(UP, buff=0.4)
-        items = VGroup(
-            label("ProSpeCT (2023): \\ formal constant-time-policy result and RISC-V prototype", font_size=23, color=YES),
-            label("Dolma (2021): \\ transient non-observability; \\ threat-model-specific cost",
-                  font_size=23, color=COST),
-            label(r"other channels: \ not only the cache, \ but ports, \ predictors, \ power", font_size=23,
-                  color=NO),
-            label("the 2400-IPC oracle supplies future information; \\ hardware feasibility is separate", font_size=23, color=HEAD),
-        ).arrange(DOWN, buff=0.38, aligned_edge=LEFT).move_to(DOWN * 0.1)
         with self.voiceover(
             "Secure speculation is an active research area with formal results under explicit models. <bookmark "
             "mark='a'/> ProSpeCT, published in 2023, gives a formal processor model and a constant-time-policy "
@@ -180,12 +163,11 @@ class Frontier(WatchScene):
             "target guaranteed by a universal parallelism theorem. Good research turns an explicit model into a "
             "precise claim, then tests where that claim stops applying."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, it in zip("abcd", items):
-                if mk != "a":
-                    vo.wait_until(mk)
-                self.play(FadeIn(it, shift=RIGHT * 0.1))
-                if mk == "a":
-                    vo.wait_until(mk)
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.chip(2.2), B.pic("lock", 2.2), label("?", font_size=170, color=HEAD), buff=0.8), r"can speculation be made safe?", HEAD),
+                B.Panel(B.row(B.pic("seal", 2.2), D.chip(2.0, YES), buff=1.1), r"ProSpeCT, 2023: a proof, and a prototype", YES),
+                B.Panel(B.row(pix.box(r"attacker", NO, 60), VGroup(a := B.arrow(1.8), pix.cross(0.7).move_to(a)), pix.box(r"secret", COST, 60), D.price_tag(r"?", 1.5, HEAD), buff=0.6), r"Dolma, 2021: hide it, at a measured price", COST),
+                B.Panel(B.row(*[B.named(B.pic(n, 1.7), t, NO, 46) for n, t in (("pagetable", r"cache"), ("dice", r"predictors"), ("thermometer", r"power"))], buff=1.3), r"compare like with like: many channels leak", NO),
+                B.Panel(B.row(B.named(B.say_("2400", GREY_B, 150), r"with an oracle", GREY_A, 48), label(r"$\neq$", font_size=140, color=NO), D.chip(2.0), buff=1.0), r"and the oracle was never a chip to build", HEAD),
+            ])
         self.clear_scene()

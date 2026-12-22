@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs39.common import (DATA, HEAD, KERN, LAM, NO, PART, YES, grid_table, load, mono)
 
@@ -18,27 +22,6 @@ class Crdt(WatchScene):
         self.chapter(3, r"CRDTs", r"Can replicas accept every write and still agree?", lit=(2011, 2011), extra=((2011, r"Shapiro, Pregui\c{c}a, \\ Baquero and Zawirski"),), part=PART, said="Chapter three. Conflict-free replicated data types.")
 
     def lattice(self):
-        head = label(r"Merge must be a join", font_size=36).to_edge(UP, buff=0.3)
-        props = VGroup(
-            MathTex(r"a \sqcup b = b \sqcup a", font_size=36, color=DATA),
-            MathTex(r"(a \sqcup b) \sqcup c = a \sqcup (b \sqcup c)", font_size=36, color=LAM),
-            MathTex(r"a \sqcup a = a", font_size=36, color=KERN),
-        ).arrange(DOWN, buff=0.3).move_to([-3.6, 0.6, 0])
-        names = VGroup(label(r"commutative", font_size=20, color=DATA), label(r"associative", font_size=20, color=LAM),
-                       label(r"idempotent", font_size=20, color=KERN))
-        for n, p in zip(names, props):
-            n.next_to(p, LEFT, buff=0.3)
-        side = VGroup(
-            wrapped_label(r"each replica's state lives in a \textbf{join-semilattice}; \ local updates only move "
-                          r"\textit{up}; \ merging two states takes their least upper bound", 5.8, font_size=20,
-                          color=WHITE),
-            wrapped_label(r"\textbf{Theorem.} \ If every update eventually reaches every replica, \ in any order, \ "
-                          r"any number of times, \ all replicas reach the same state: \ the join of all updates.", 5.8,
-                          font_size=20, color=YES),
-            wrapped_label(r"\textit{Proof.} \ A replica's state is the join of the updates it has received, \ "
-                          r"because the three laws let us reorder, \ regroup and deduplicate them. \ Replicas that "
-                          r"have received the same set are therefore equal.", 5.8, font_size=19, color=GREY_A),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).move_to([3.4, -0.2, 0])
         with self.voiceover(
             "Multi-leader and leaderless systems must merge conflicting copies. In 2011 Marc Shapiro and his "
             "colleagues found a way to make every merge safe: design the data type so that merging is a join. "
@@ -50,17 +33,13 @@ class Crdt(WatchScene):
             "in the same state. <bookmark mark='d'/> The proof is that a replica's state is just the join of the "
             "updates it has seen, and the three laws let us reorder, regroup and deduplicate them freely."
         ) as vo:
-            self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[AnimationGroup(Write(p), FadeIn(n)) for p, n in zip(props, names)],
-                                  lag_ratio=0.4))
-            vo.wait_until("b")
-            self.play(FadeIn(side[0]))
-            vo.wait_until("c")
-            self.play(FadeIn(side[1]))
-            vo.wait_until("d")
-            self.play(FadeIn(side[2]))
-        self.wait(0.4)
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(pix.cells(("a", "b"), color=DATA, side=1.2, size=64), pix.math(r"\sqcup", HEAD, 150), pix.cells(("b", "c"), color=LAM, side=1.2, size=64), B.arrow(), pix.cells(("a", "b", "c"), color=YES, side=1.2, size=64), buff=0.4), r"make every merge safe", HEAD),
+                B.Panel(B.row(*[B.named(B.pic(n, 1.9), t, c, 48) for n, t, c in (("shuffle", r"any order", DATA), ("blocks_tower", r"any grouping", LAM), ("repeat", r"any repeats", KERN))], buff=1.3), r"three laws, and messages cannot hurt", GREY_A),
+                B.Panel(pix.graph({"o": (0, -1.7), "a": (-1.8, -0.3), "b": (0, -0.3), "c": (1.8, -0.3), "x": (-1.0, 1.0), "y": (1.0, 1.0)}, ["oa", "ob", "oc", "ax", "bx", "by", "cy"], directed=True, names={"o": r"\o", "a": "a", "b": "b", "c": "c", "x": "ab", "y": "bc"}, lit=("x",), hue=YES, r=0.45, size=44), r"updates only climb; merge goes to the join", KERN),
+                B.Panel(B.row(D.server_rack(2.8), pix.math("=", YES, 150), D.server_rack(2.8), pix.math("=", YES, 150), D.server_rack(2.8), buff=0.6), r"the same updates, so the same state", YES),
+                B.Panel(pix.math(r"a \sqcup b \sqcup a \sqcup c \;=\; a \sqcup b \sqcup c", GREY_A, 120), r"reorder, regroup, drop the repeats", GREY_A),
+            ])
         self.clear_scene()
 
     def gcounter(self):
@@ -147,19 +126,6 @@ class Crdt(WatchScene):
         self.clear_scene()
 
     def sets(self):
-        head = label(r"Sets, \ sequences, \ and shared documents", font_size=36).to_edge(UP, buff=0.3)
-        lines = VGroup(
-            wrapped_label(r"\textbf{OR-set}: \ every add carries a unique tag; \ a remove deletes only the tags it has "
-                          r"seen, \ so a concurrent add wins \ (``add-wins'')", 12.4, font_size=22, color=YES),
-            wrapped_label(r"\textbf{sequence CRDTs} \ (RGA, \ Logoot, \ Fugue): \ each character gets an identifier "
-                          r"between its neighbours', \ so concurrent insertions interleave the same way on every "
-                          r"replica: \ collaborative editors", 12.4, font_size=22, color=LAM),
-            wrapped_label(r"the alternative, \ \textbf{operational transformation} \ (Google Docs), \ rewrites "
-                          r"concurrent edits against each other through a server", 12.4, font_size=22, color=HEAD),
-            wrapped_label(r"the catch: \ CRDTs converge, \ but to \textit{a} state, \ not necessarily the one users "
-                          r"meant; \ and invariants that span replicas \ (``the balance stays positive'') \ still need "
-                          r"coordination", 12.4, font_size=22, color=NO),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.38).next_to(head, DOWN, buff=0.55)
         with self.voiceover(
             "The same idea scales to richer types. <bookmark mark='a'/> An observed-remove set tags every addition "
             "uniquely, and a removal deletes only the tags it has seen, so an addition concurrent with a removal "
@@ -171,11 +137,13 @@ class Crdt(WatchScene):
             "agree on what users intended, and an invariant spanning replicas, like a balance that must not go "
             "negative, still needs coordination."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, l in zip("abcd", lines):
-                vo.wait_until(mk)
-                self.play(FadeIn(l))
-        self.wait(0.4)
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(B.pic("two_docs", 2.6), B.people(2, DATA, h=2.0), buff=1.0), r"sets, sequences, shared documents", HEAD),
+                B.Panel(B.row(B.named(pix.box(r"milk $\#7$", GREY_B, 60), r"removed", NO, 50), B.named(pix.box(r"milk $\#9$", YES, 60), r"added meanwhile", YES, 50), buff=1.2), r"a set that tags each add: the new one stays", YES),
+                B.Panel(B.row(pix.cells(tuple("cat"), color=LAM, names=("$1$", "$2$", "$3$"), side=1.2, size=64), B.arrow(), pix.cells(tuple("chat"), colors=[LAM, HEAD, LAM, LAM], names=("$1$", "$1.5$", "$2$", "$3$"), side=1.2, size=64), buff=0.7), r"text: every letter has its place between two others", LAM),
+                B.Panel(B.row(D.laptop(2.2), B.arrow(), D.server_rack(2.8), B.arrow().rotate(PI), D.laptop(2.2), buff=0.5), r"Google Docs: one server rewrites the edits", HEAD),
+                B.Panel(B.row(D.coin_stack(4, 0.6), pix.math(r"\ge 0\,?", NO, 150), buff=1.0), r"they agree, but not on what you meant", NO),
+            ])
         self.clear_scene()
 
     def editing(self):

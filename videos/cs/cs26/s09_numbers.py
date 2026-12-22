@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs26.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, grid_table, load, words)
 
@@ -52,22 +56,19 @@ class Numbers(WatchScene):
         self.clear_scene()
 
     def strong(self):
-        head = label(r"Weakly against strongly NP-hard", font_size=34).to_edge(UP, buff=0.35)
-        lines = VGroup(
-            label('weak numerical hardness: subset sum/partition admit pseudo-polynomial algorithms', font_size=22, color=DATA),
-            label('strong hardness persists with polynomially bounded numbers: 3-partition, suitable bin-packing models', font_size=22, color=NO),
-            label('graph reductions need no large numbers; subset-sum digits may encode exponentially large values', font_size=22, color=WHITE),
-            label('some objectives admit rounding schemes; weak hardness alone does not guarantee an FPTAS', font_size=22, color=YES),
-            label('positive-profit 0--1 knapsack: $(1-\\varepsilon)$ approximation in poly(input length, $1/\\varepsilon$)', font_size=22, color=YES),
-            label('no FPTAS if strongly hard with bounded integer objectives, unless P = NP; asymptotic schemes differ', font_size=22, color=NO),
-            label(r"so ``NP-hard'' is the start of the analysis, \ not the end", font_size=22, color=HEAD),
-        ).arrange(DOWN, buff=0.28).next_to(head, DOWN, buff=0.5)
+        def bin3(v):
+            g = VGroup(*[Rectangle(width=1.9, height=0.3 * x, stroke_width=2, stroke_color=BLACK, fill_color=c, fill_opacity=0.9).add(label(str(x), font_size=40)) for x, c in zip(v, (DATA, LAM, NO))]).arrange(UP, buff=0)
+            return VGroup(g, VMobject(stroke_width=5, color=GREY_A).set_points_as_corners([g.get_corner(UL), g.get_corner(DL), g.get_corner(DR), g.get_corner(UR)]))
         with self.voiceover(
             "Numeric encodings refine hardness. <bookmark mark='a'/> Weakly NP-hard numerical problems such as subset sum admit pseudo-polynomial algorithms, but their binary-encoded general cases remain NP-hard. <bookmark mark='b'/> Strong NP-hardness persists even when numeric parameters are polynomially bounded, as in three-partition and suitable bin-packing decision formulations. <bookmark mark='c'/> <bookmark mark='d'/> Some optimization problems admit useful rounding schemes. <bookmark mark='e'/> Positive-profit zero-one knapsack has an FPTAS: for each positive epsilon it obtains at least one minus epsilon of optimum in time polynomial in the input length and one over epsilon. <bookmark mark='f'/> Weak hardness alone does not guarantee an FPTAS. For strongly NP-hard optimization with an integer objective polynomially bounded on the hard restricted instances, an FPTAS would imply P equals NP. Asymptotic schemes such as bin packing's have a different guarantee. <bookmark mark='g'/> State the objective and approximation definition before drawing conclusions from hardness."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, ln in zip("abcdefg", lines):
-                vo.wait_until(mk)
-                self.play(FadeIn(ln, shift=UP * 0.1))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcdefg", [
+                B.Panel(B.row(pix.cells(("3", "5", "8"), color=DATA, side=1.2, size=60), pix.math(r"\text{or}", GREY_B, 60), pix.mono("9304857720184", CTRL, 54), buff=0.6), r"is it hard, or are the numbers just big?", HEAD),
+                B.Panel(B.row(pix.math(r"\text{subset sum}", DATA, 80), B.arrow(), pix.math(r"n \cdot S", DATA, 170), buff=0.8), r"weakly hard: easy when the numbers are small", DATA),
+                B.Panel(B.row(*[bin3(v) for v in ((3, 4, 3), (2, 5, 3), (4, 2, 4))], buff=0.9), r"strongly hard: hard even with small numbers", NO),
+                B.Panel(B.row(pix.mono("8351", GREY_B, 90), B.arrow(), pix.mono("8400", YES, 90), buff=0.8), r"round the numbers off", YES),
+                B.Panel(B.row(D.sack(2.0), pix.math(r"\ge (1-\varepsilon)\,\text{OPT}", YES, 130), buff=0.9), r"the knapsack: as close as you like, quickly", YES),
+                B.Panel(B.row(pix.math(r"1-\varepsilon", GREY_B, 130), B.arrow(1.6), pix.math(r"\mathsf{P} = \mathsf{NP}", NO, 130), buff=0.7), r"strongly hard: such a scheme would do this", NO),
+                B.Panel(B.row(B.pic("maze", 2.6), D.magnifier(0.9), buff=1.0), r"``NP-hard'' is where the work starts", HEAD),
+            ])
         self.clear_scene()

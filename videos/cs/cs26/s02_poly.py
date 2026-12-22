@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs26.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, grid_table, load, sci)
 
@@ -70,23 +74,16 @@ class Polynomial(WatchScene):
         self.clear_scene()
 
     def robust(self):
-        head = label(r"P: \ decidable in time $O(n^k)$ for some $k$", font_size=32).to_edge(UP, buff=0.35)
-        lines = VGroup(
-            label(r"Edmonds \ (1965): \ a ``good'' algorithm is one that runs in polynomial time \ (his "
-                  r"blossom algorithm for matching)", font_size=22, color=WHITE),
-            label('Cobham (1965): polynomial equivalence of standard, appropriately costed machine models', font_size=22, color=WHITE),
-            label('multitape to one tape: polynomial overhead; \\ RAM words and arithmetic require bit-cost bounds', font_size=22, color=DATA),
-            label(r"polynomials compose: \ a polynomial algorithm calling a polynomial subroutine is polynomial",
-                  font_size=22, color=DATA),
-            label('extended Church--Turing thesis: efficient probabilistic classical simulation of physical computation', font_size=22, color=LAM),
-            label('asymptotic polynomial time need not be practical: exponents, constants and input sizes matter', font_size=22, color=GREY_A),
-        ).arrange(DOWN, buff=0.3).next_to(head, DOWN, buff=0.5)
         with self.voiceover(
             "Polynomial time is a useful mathematical boundary. <bookmark mark='a'/> Edmonds's 1965 matching work helped establish this viewpoint. <bookmark mark='b'/> Cobham studied its independence from standard machine details. <bookmark mark='c'/> Deterministic multitape Turing machines and appropriately costed RAM models simulate one another with polynomial overhead. Unbounded integer arithmetic at unit cost would require a different analysis. <bookmark mark='d'/> Polynomially many calls to polynomial-time subroutines still take polynomial time, including the cost of writing their inputs. <bookmark mark='e'/> The extended Church-Turing thesis is a broader physical claim, commonly phrased using efficient probabilistic classical simulation. Quantum computation challenges that claim; it is not a theorem equating every model with P. <bookmark mark='f'/> Asymptotic membership also does not promise practical speed: large exponents and constants matter."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, ln in zip("abcdef", lines):
-                vo.wait_until(mk)
-                self.play(FadeIn(ln, shift=UP * 0.1))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.plot((lambda x: 0.03 + 0.55 * x ** 2, YES), (lambda x: min(1.0, 0.03 * 2 ** (7.2 * x)), NO), w=7, h=3.2), r"a line between feasible and not", HEAD),
+                B.Panel(B.row(pix.math(r"n^k", YES, 170), B.named(label(r"Edmonds", font_size=76, color=HEAD), r"1965", GREY_A, 52), buff=1.2), r"a ``good'' algorithm: polynomial time", WHITE),
+                B.Panel(B.row(pix.tape("101", 1, side=0.9), label(r"$\approx$", font_size=110, color=DATA), D.laptop(2.4), buff=0.7), r"Cobham: the machine hardly matters", WHITE),
+                B.Panel(B.row(pix.over(pix.cells(tuple("10110"), color=GREY_A, side=0.8), pix.cells(tuple("01001"), color=GREY_A, side=0.8), buff=0.2), B.arrow(), pix.math(r"T \to T^2", DATA, 130), buff=0.7), r"many tapes on one: a square at most", DATA),
+                B.Panel(B.row(pix.math(r"n^a", DATA, 130), label(r"inside", font_size=60, color=GREY_A), pix.math(r"n^b", LAM, 130), B.arrow(), pix.math(r"n^{ab}", YES, 150), buff=0.6), r"polynomials call polynomials, and stay so", DATA),
+                B.Panel(B.row(pix.orbit(2.2), B.arrow(), D.laptop(2.2), B.pic("qubit", 2.2), pix.math(r"?", HEAD, 150), buff=0.6), r"can a computer copy all of physics cheaply?", LAM),
+                B.Panel(B.row(pix.math(r"n^{100}", NO, 170), B.pic("hourglass", 2.4), buff=1.2), r"polynomial need not mean practical", GREY_A),
+            ])
         self.clear_scene()

@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs25.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, grid_table, load, mono, words)
 
@@ -49,56 +53,29 @@ class Hilbert(WatchScene):
         self.clear_scene()
 
     def dprm(self):
-        head = label(r"The answer: \ no such process", font_size=34).to_edge(UP, buff=0.35)
-        lines = VGroup(
-            label('$n\\in S\\subseteq\\mathbb N\\iff\\exists\\vec x\\in\\mathbb N^k:\\ p(n,\\vec x)=0$; integer coefficients', font_size=22, color=WHITE),
-            label(r"Davis, \ Putnam and Robinson \ (1961): \ every recognizable set is Diophantine \textbf{if} "
-                  r"exponentiation is", font_size=22, color=DATA),
-            label(r"Matiyasevich \ (1970): \ it is: \ $y = 2^x$ is Diophantine, \ built from the Fibonacci numbers",
-                  font_size=22, color=HEAD),
-            label(r"\textbf{DPRM theorem}: \ recognizable $=$ Diophantine", font_size=24, color=YES),
-            label(r"so some polynomial $p_K(n, \vec x)$ has a solution exactly when machine $n$ halts on itself",
-                  font_size=22, color=WHITE),
-            label(r"deciding solvability would decide halting: \ Hilbert's tenth problem has no solution",
-                  font_size=22, color=NO),
-        ).arrange(DOWN, buff=0.3).next_to(head, DOWN, buff=0.5)
         with self.voiceover(
             "The answer took seventy years and four people. <bookmark mark='a'/> Call a set of numbers Diophantine if, over natural-number parameters and auxiliary variables, an integer-coefficient polynomial vanishes exactly for its members. Integer-variable solvability is equivalent by standard encodings, such as sums of four squares for nonnegativity. <bookmark mark='b'/> In 1961 Martin Davis, Hilary Putnam and Julia Robinson proved that every recognizable set is Diophantine, provided that exponentiation is. <bookmark mark='c'/> In 1970 Yuri Matiyasevich, aged twenty-two, closed the gap: the relation y equals two to the x is Diophantine, with a construction built on the Fibonacci numbers. <bookmark mark='d'/> So the recognizable sets and the Diophantine sets are the same. <bookmark mark='e'/> In particular there is a polynomial that has a solution exactly when machine number n halts on itself. <bookmark mark='f'/> A process for Hilbert's problem would decide halting. There is none."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, ln in zip("abcdef", lines):
-                vo.wait_until(mk)
-                self.play(FadeIn(ln, shift=UP * 0.1))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.row(pix.math(r"p(x, y, z) = 0\,?", HEAD, 130), B.pic("hourglass", 2.3), buff=1.0), r"seventy years, four people", HEAD),
+                B.Panel(pix.math(r"n \in S \iff \exists\, \vec{x}:\ p(n, \vec{x}) = 0", WHITE, 120), r"Diophantine: members make a polynomial vanish", WHITE),
+                B.Panel(B.row(*[D.person(1.9, DATA) for _ in range(3)], pix.math(r"y = 2^x\,?", HEAD, 130), buff=0.5), r"1961: Davis, Putnam, Robinson: true, if powers are", DATA),
+                B.Panel(B.row(pix.cells(("1", "1", "2", "3", "5", "8", "13"), color=HEAD, side=0.95, size=48), B.arrow(), pix.math(r"2^x", YES, 150), buff=0.6), r"1970: Matiyasevich, with Fibonacci numbers", HEAD),
+                B.Panel(B.row(pix.box(r"recognizable", YES, 60), pix.math("=", WHITE, 130), pix.box(r"Diophantine", YES, 60), buff=0.6), r"the two kinds of set are one", YES),
+                B.Panel(B.row(pix.math(r"p_K(n, \vec{x}) = 0", DATA, 110), pix.math(r"\iff", WHITE, 100), label(r"$n$ halts on itself", font_size=70, color=HEAD), buff=0.5), r"a polynomial that knows about halting", WHITE),
+                B.Panel(B.row(pix.math(r"p(\vec{x}) = 0\,?", GREY_B, 130), pix.cross(1.3), buff=0.9), r"so Hilbert's process cannot exist", NO),
+            ])
         self.clear_scene()
 
     def primes(self):
-        head = label(r"A polynomial whose positive values are the primes", font_size=30).to_edge(UP, buff=0.3)
-        poly = MathTex(
-            r"(k+2)\Big(1 - (wz+h+j-q)^2 - ((gk+2g+k+1)(h+j)+h-z)^2 - (2n+p+q+z-e)^2",
-            r"\\ - (16(k+1)^3(k+2)(n+1)^2+1-f^2)^2 - (e^3(e+2)(a+1)^2+1-o^2)^2 - ((a^2-1)y^2+1-x^2)^2",
-            r"\\ - (16r^2y^4(a^2-1)+1-u^2)^2 - (((a+u^2(u^2-a))^2-1)(n+4dy)^2+1-(x+cu)^2)^2",
-            r"\\ - (n+l+v-y)^2 - ((a^2-1)l^2+1-m^2)^2 - (ai+k+1-l-i)^2",
-            r"\\ - (p+l(a-n-1)+b(2an+2a-n^2-2n-2)-m)^2 - (q+y(a-p-1)+s(2ap+2a-p^2-2p-2)-x)^2",
-            r"\\ - (z+pl(a-p)+t(2ap-p^2-1)-pm)^2\Big)", font_size=21, color=HEAD)
-        if poly.width > 13.2:
-            poly.width = 13.2
-        poly.next_to(head, DOWN, buff=0.4)
-        notes = VGroup(
-            label(r"Jones, \ Sato, \ Wada and Wiens \ (1976): \ 26 variables $a, \ldots, z$, \ degree 25", font_size=22,
-                  color=WHITE),
-            label(r"each positive value, \ over all non-negative integers, \ is a prime, \ and every prime occurs",
-                  font_size=22, color=YES),
-            label('positive iff all 14 equations hold; for each prime $k+2$ there EXISTS an auxiliary tuple', font_size=21, color=DATA),
-            label(r"useless for finding primes: \ the point is that ``$k + 2$ is prime'' \textbf{is} a Diophantine "
-                  r"statement", font_size=21, color=GREY_A),
-        ).arrange(DOWN, buff=0.2).next_to(poly, DOWN, buff=0.4)
         with self.voiceover(
             "Recognizable sets are Diophantine, including the primes. <bookmark mark='a'/> Jones, Sato, Wada and Wiens wrote a twenty-six-variable polynomial of degree twenty-five. <bookmark mark='b'/> Over nonnegative integer inputs, its positive values are exactly the primes. <bookmark mark='c'/> It is k plus two times one minus a sum of fourteen squares. Positivity forces every square to vanish. For each prime k plus two, THERE EXISTS an auxiliary tuple satisfying those equations. An arbitrary auxiliary tuple need not satisfy them. <bookmark mark='d'/> This is a representation theorem, not an efficient prime generator or a measured assertion about random inputs. The existential auxiliary variables carry the computation."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(poly, lag_ratio=0.05), run_time=2.5)
-            for mk, n_ in zip("abcd", notes):
-                vo.wait_until(mk)
-                self.play(FadeIn(n_))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(pix.cells(("2", "3", "5", "7", "11", "13", "17"), color=YES, side=1.3, size=64), r"a polynomial whose positive values are the primes", HEAD),
+                B.Panel(B.row(B.named(B.say_("26", HEAD, 170), r"variables", GREY_A, 54), B.named(B.say_("25", HEAD, 170), r"degree", GREY_A, 54), buff=1.8), r"Jones, Sato, Wada and Wiens, 1976", WHITE),
+                B.Panel(B.row(B.named(pix.math(r"> 0", YES, 150), r"always a prime", YES, 54), B.named(pix.math(r"\le 0", GREY_B, 150), r"says nothing", GREY_B, 54), buff=1.6), r"and every prime appears", YES),
+                B.Panel(pix.math(r"(k+2)\left(1 - \sum_{i=1}^{14} E_i^2\right)", DATA, 140), r"positive only if all fourteen squares vanish", DATA),
+                B.Panel(B.row(B.pic("hourglass", 2.2), pix.math(r"\neq", NO, 130), B.pic("key", 2.2), buff=0.8), r"a way to \emph{say} prime, not to find one", GREY_A),
+            ])
         self.clear_scene()

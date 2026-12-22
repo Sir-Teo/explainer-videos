@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs40.common import (DATA, HEAD, KERN, LAM, NO, PART, YES, grid_table)
 
@@ -56,21 +60,6 @@ class Profession(WatchScene):
         self.clear_scene()
 
     def obligations(self):
-        head = label(r"Obligations beyond the code", font_size=36).to_edge(UP, buff=0.3)
-        lines = VGroup(
-            wrapped_label(r"\textbf{privacy by design}: \ collect only what the purpose needs \ (minimization), \ use "
-                          r"it only for that purpose, \ delete it when done \ (the EU's GDPR, 2018)", 12.4,
-                          font_size=23, color=HEAD),
-            wrapped_label(r"\textbf{accessibility}: \ software that works with screen readers, \ keyboards and "
-                          r"captions \ (WCAG); \ a legal duty in many countries, \ and part of quality", 12.4,
-                          font_size=23, color=YES),
-            wrapped_label(r"\textbf{safety}: \ the Therac-25 radiation machine \ (1985--87) \ overdosed patients "
-                          r"after a race condition replaced hardware interlocks \ (Leveson and Turner, 1993)", 12.4,
-                          font_size=23, color=NO),
-            wrapped_label(r"\textbf{the ACM Code of Ethics}: \ contribute to society, \ avoid harm, \ be honest, \ "
-                          r"respect privacy, \ and give comprehensive reviews of systems and their risks", 12.4,
-                          font_size=23, color=LAM),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).next_to(head, DOWN, buff=0.55)
         with self.voiceover(
             "A profession has obligations beyond the code. <bookmark mark='a'/> Privacy by design: collect only the "
             "data a purpose needs, use it only for that purpose, and delete it when done, principles that the "
@@ -85,11 +74,13 @@ class Profession(WatchScene):
             "accessibility a requirement like correctness, and the safest systems are those whose designers "
             "assumed that their own code, like every other code, contains bugs."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, l in zip("abcd", lines):
-                vo.wait_until(mk)
-                self.play(FadeIn(l))
-        self.wait(0.4)
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(B.pic("code_page", 2.4), B.arrow(), B.people(6, DATA, h=1.3, cols=3), buff=0.8), r"obligations beyond the code", HEAD),
+                B.Panel(B.row(pix.cells((r"name", "", "", ""), colors=[HEAD, GREY_D, GREY_D, GREY_D], side=1.5, size=44), B.pic("lock", 2.0), buff=0.8), r"privacy: take only what you need, then delete it", HEAD),
+                B.Panel(B.row(*[B.named(B.pic(n, 1.8), t, YES, 48) for n, t in (("eye_crossed", r"unseen"), ("speech", r"captioned"))], pix.box(r"Tab", YES, 64, w=2.0, h=1.6), buff=1.2), r"accessibility: it works for everyone", YES),
+                B.Panel(B.row(B.pic("shock", 2.4), B.named(label(r"Therac-25", font_size=90, color=NO), r"1985--87", GREY_A, 56), buff=1.0), r"safety: a race condition, and massive overdoses", NO),
+                B.Panel(B.row(D.book(2.1, LAM), pix.over(*[label(t, font_size=56, color=LAM) for t in (r"avoid harm", r"be honest", r"respect privacy")], buff=0.25, align=LEFT), buff=0.9), r"the ACM's Code of Ethics", LAM),
+            ])
         self.clear_scene()
 
     def failures(self):

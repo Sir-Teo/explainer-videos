@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 import numpy as np
 
 from explainer.cs import *  # noqa: F403
@@ -123,15 +127,10 @@ class Ilp(WatchScene):
 
     # ------------------------------------------------------------------
     def verdict(self):
-        head = label(r"The ILP wall", font_size=40).to_edge(UP, buff=0.4)
-        items = VGroup(
-            label("large oracle overlap relies on supplied future knowledge", font_size=26, color=YES),
-            label("prediction, dependencies, resources and ordering interact", font_size=26, color=NO),
-            label("selection and broadcast: \\\\ costs depend on organization and implementation",
-                  font_size=26, color=COST),
-            label("width, caches, energy and multiple cores: \\ workload-dependent trade-offs", font_size=26,
-                  color=HEAD),
-        ).arrange(DOWN, buff=0.4).move_to(DOWN * 0.1)
+        def lanes(rows, w=0.62, h=0.42):
+            # instructions as bars in time: each row is (start, length, colour)
+            n = max(a + b for a, b, _ in rows)
+            return VGroup(*[Rectangle(width=w * b, height=h, stroke_width=0, fill_color=c, fill_opacity=0.9).move_to([w * (a + b / 2 - n / 2), -0.58 * k, 0]) for k, (a, b, c) in enumerate(rows)])
         with self.voiceover(
             "This illustrates an instruction-level parallelism trade-off. <bookmark mark='a'/> An offline oracle "
             "exposes large overlap by supplying knowledge and resources that a real core lacks. Its "
@@ -144,12 +143,11 @@ class Ilp(WatchScene):
             "caches, multiple cores and other techniques. Fetch, decode, issue and retirement widths are different "
             "metrics, and there is no universal four-to-eight-wide stopping point."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, it in zip("abcd", items):
-                if mk != "a":
-                    vo.wait_until(mk)
-                self.play(FadeIn(it, shift=UP * 0.1))
-                if mk == "a":
-                    vo.wait_until(mk)
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(lanes([(k % 2, 2, DATA) for k in range(6)]), buff=0), r"how much can really happen at once?", HEAD),
+                B.Panel(B.row(B.pic("eye", 2.4), B.arrow(), B.named(B.say_("2400", YES, 170), r"per cycle", GREY_A, 50), buff=0.9), r"an oracle who knows the future", YES),
+                B.Panel(B.row(*[B.named(B.pic(n, 1.7), t, NO, 44) for n, t in (("dice", r"prediction"), ("dominoes", r"dependence"), ("hourglass", r"memory"), ("gate", r"resources"))], buff=0.9), r"what a real core lacks", NO),
+                B.Panel(B.row(*[B.named(pix.grid([[1] * n] * n, on=COST, side=0.34), rf"width {n}", GREY_A, 48) for n in (2, 4, 8)], buff=1.3), r"every wider step costs wires and energy", COST),
+                B.Panel(B.row(*[B.named(D.chip(1.6, c), t, c, 46) for t, c in ((r"wider", DATA), (r"more cache", YES), (r"more cores", COST))], buff=1.5), r"so designers spread the budget", HEAD),
+            ])
         self.clear_scene()

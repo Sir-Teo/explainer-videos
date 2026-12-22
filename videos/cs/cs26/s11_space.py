@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs26.common import (BG, CTRL, DATA, HEAD, LAM, NO, PART, YES, fit_right, grid_table, load, mono,
                                    words)
@@ -120,17 +124,15 @@ class Space(WatchScene):
         self.clear_scene()
 
     def logspace(self):
-        head = label(r"And below P: \ logarithmic space", font_size=32).to_edge(UP, buff=0.35)
-        lines = VGroup(
-            label(r"L: \ a read-only input and $O(\log n)$ bits of work space: \ a few counters and pointers",
-                  font_size=22, color=WHITE),
-            label(r"NL: \ the same, \ guessing: \ \textbf{directed reachability} is NL-complete", font_size=22,
-                  color=DATA),
-            label(r"Immerman \ (1988) \ and Szelepcs\'enyi \ (1987): \ NL = coNL, \ by \textbf{counting} the reachable "
-                  r"vertices", font_size=22, color=YES),
-            label(r"Reingold \ (2005): \ \textbf{undirected} reachability is in L", font_size=22, color=HEAD),
-            label(r"L = P? \ \ NL = P? \ \ L = NL? \ \ All open", font_size=24, color=NO),
-        ).arrange(DOWN, buff=0.35).next_to(head, DOWN, buff=0.55)
+        def nest(*items, dx=1.5, dy=0.75):
+            # classes inside classes, the smallest first
+            g = VGroup()
+            for k, (w, c) in enumerate(items):
+                e = Ellipse(width=2.0 + dx * 1.5 * k, height=1.15 + dy * k, stroke_width=5, color=c, fill_color=c, fill_opacity=0.08)
+                e.align_to(ORIGIN, DOWN)
+                t = label(w, font_size=48, color=c).move_to([0, e.get_top()[1] - (0.57 if k == 0 else 0.38), 0])
+                g.add(e, t)
+            return g
         with self.voiceover(
             "Space also matters at the bottom. <bookmark mark='a'/> Logarithmic space allows a read-only input and "
             "a handful of counters and pointers. <bookmark mark='b'/> Its nondeterministic version, NL, has a "
@@ -142,9 +144,12 @@ class Space(WatchScene):
             "guessing at all. <bookmark mark='e'/> Whether logarithmic space equals polynomial time is as open as "
             "P versus NP."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, ln in zip("abcde", lines):
-                vo.wait_until(mk)
-                self.play(FadeIn(ln, shift=UP * 0.1))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(nest((r"L", HEAD), (r"NL", DATA), (r"P", YES)), r"below P: hardly any memory", HEAD),
+                B.Panel(B.row(D.bookshelf(2.8), B.pic("eye", 1.6), pix.cells(("17", "42"), color=HEAD, side=1.1, size=52), buff=0.8), r"read all you like, remember a few counters", WHITE),
+                B.Panel(pix.graph({"s": (-3, 0), "a": (-1, 1), "b": (-1, -1), "c": (1, 1), "d": (1, -1), "t": (3, 0)}, ["sa", "sb", "ac", "bd", "da", "ct"], directed=True, lit=("s", "t"), hot=("sa", "ac", "ct"), hue=YES), r"NL: is there a path? guess it, step by step", DATA),
+                B.Panel(B.row(pix.graph({"s": (-2, 0), "a": (0, 1), "b": (0, -1), "t": (2, 0)}, ["sa", "sb", "ab"], directed=True, lit=("s", "a", "b")), pix.over(pix.math(r"3 \text{ reachable}", YES, 90), pix.math(r"\mathsf{NL} = \mathsf{coNL}", YES, 100), buff=0.5), buff=1.0), r"count what you can reach: ``no'' is as easy", YES),
+                B.Panel(B.row(pix.graph({"s": (-2, 0), "a": (0, 1), "b": (0, -1), "t": (2, 0)}, ["sa", "ab", "bt"], lit=("s", "t")), pix.math(r"\in \mathsf{L}", HEAD, 150), buff=1.0), r"two-way roads: no guessing needed", HEAD),
+                B.Panel(pix.math(r"\mathsf{L} \overset{?}{=} \mathsf{P}", NO, 220), r"as open as P against NP", NO),
+            ])
         self.clear_scene()

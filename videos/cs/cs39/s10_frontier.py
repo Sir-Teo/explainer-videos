@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs39.common import (DATA, HEAD, KERN, LAM, NO, PART, YES, grid_table, load)
 
@@ -103,24 +107,6 @@ class Frontier(WatchScene):
         self.clear_scene()
 
     def open(self):
-        head = label(r"Open", font_size=36).to_edge(UP, buff=0.3)
-        items = VGroup(
-            wrapped_label(r"1. \ \textbf{Coordination-avoiding programming}: \ languages \ (Bloom, \ Hydro) \ that "
-                          r"find the monotonic parts of a program, \ and place coordination only where CALM says it "
-                          r"is needed.", 12.4, font_size=25, color=WHITE),
-            wrapped_label(r"2. \ \textbf{Sequence CRDTs}: \ collaborative text without interleaving anomalies, \ in "
-                          r"bounded metadata; \ local-first software \ (Kleppmann et al., 2019).", 12.4, font_size=25,
-                          color=YES),
-            wrapped_label(r"3. \ \textbf{Metastability}: \ predicting which systems have a stable bad state, \ and "
-                          r"how large a trigger tips them into it, \ before it happens in production.", 12.4,
-                          font_size=25, color=NO),
-            wrapped_label(r"4. \ \textbf{Tail-tolerant design}: \ hedging, \ retries and admission control "
-                          r"interact; \ their combined effect on the tail has little theory.", 12.4, font_size=25,
-                          color=HEAD),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).next_to(head, DOWN, buff=0.45)
-        star = wrapped_label(r"$\bigstar$ \ this part's research problem: \ a retry policy for our simulator that "
-                             r"provably recovers from any finite spike, \ yet keeps the tail benefit of hedging", 12.4,
-                             font_size=24, color=LAM).to_edge(DOWN, buff=0.35)
         with self.voiceover(
             "Where the field stands. <bookmark mark='a'/> Programming languages such as Bloom and Hydro try to find "
             "the monotonic parts of a program automatically, and to insert coordination only where the CALM "
@@ -133,13 +119,14 @@ class Frontier(WatchScene):
             "there: design a retry policy for our simulator that provably recovers from any finite spike, while "
             "keeping the tail benefit that hedging gave us."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, it in zip("abcd", items):
-                vo.wait_until(mk)
-                self.play(FadeIn(it))
-            vo.wait_until("e")
-            self.play(FadeIn(star))
-        self.wait(0.6)
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(B.pic("light_bulb", 2.8), label("?", font_size=180, color=HEAD), buff=0.7), r"where the field stands", HEAD),
+                B.Panel(pix.cells(("", "", "", "", "", ""), colors=[YES, YES, NO, YES, YES, YES], side=1.3), r"find the few steps that must coordinate", WHITE),
+                B.Panel(B.row(D.laptop(2.4), B.pic("two_docs", 2.2), D.laptop(2.4), buff=0.8), r"documents that live on your own devices", YES),
+                B.Panel(B.row(D.magnifier(1.0), B.pic("outage", 2.4), pix.math("?", HEAD, 150), buff=0.9), r"see the metastable outage before it happens", NO),
+                B.Panel(B.row(*[pix.box(t, HEAD, 50) for t in (r"hedge", r"retry", r"refuse")], pix.math("?", HEAD, 150), buff=0.5), r"three cures for the tail, and no theory of all three", HEAD),
+                B.Panel(B.row(B.pic("spike", 2.4), B.arrow(), pix.tick(1.2), buff=0.9), r"the research problem: retries that always recover", LAM),
+            ])
         self.clear_scene()
 
     def histories(self):

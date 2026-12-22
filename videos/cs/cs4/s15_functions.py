@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 import math
 
 import numpy as np
@@ -20,17 +24,6 @@ class Functions(WatchScene):
 
     # ------------------------------------------------------------------
     def reduce(self):
-        head = label(r"Step one: \ make the argument small", font_size=38).to_edge(UP, buff=0.35)
-        e1 = MathTex(r"e^x = 2^k \cdot e^r, \qquad x = k \ln 2 + r, \quad |r| \le \tfrac{\ln 2}{2}", font_size=38,
-                     color=CODE).move_to(UP * 1.6)
-        e1n = label(r"$2^k$: \ adjust exponent for normal, in-range results", font_size=24, color=GREY_A).next_to(e1, DOWN,
-                                                                                                   buff=0.2)
-        e2 = MathTex(r"\sin x = \pm \sin r \text{ or } \pm \cos r, \qquad x = k \tfrac{\pi}{2} + r, \quad |r| \le "
-                     r"\tfrac{\pi}{4}", font_size=38, color=CODE).move_to(DOWN * 0.3)
-        e2n = label(r"for $x = 10^{22}$, \ $k\pi/2$ must be subtracted with about 130 correct bits of $\pi$ \ "
-                    r"(Payne and Hanek, 1983)", font_size=24, color=NO).next_to(e2, DOWN, buff=0.2)
-        e3 = MathTex(r"\log x = e \ln 2 + \log 1.f", font_size=38, color=CODE).move_to(DOWN * 2.2)
-        e3n = label(r"the float's own fields do the reduction", font_size=24, color=GREY_A).next_to(e3, DOWN, buff=0.2)
         with self.voiceover(
             "A chip can only add, multiply and divide, so every other function must be built from those. The first "
             "step is always to make the argument small. <bookmark mark='a'/> For the exponential, write x as k times "
@@ -41,14 +34,12 @@ class Functions(WatchScene):
             "remainder is pure noise; Mary Payne and Robert Hanek showed how to do it in 1983. "
             "<bookmark mark='c'/> For the logarithm, the float's own exponent field already did most of the work."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(e1))
-            vo.wait_until("a")
-            self.play(Indicate(e1, scale_factor=1.02), FadeIn(e1n))
-            vo.wait_until("b")
-            self.play(Write(e2), FadeIn(e2n))
-            vo.wait_until("c")
-            self.play(Write(e3), FadeIn(e3n))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(*[pix.box(t, c, 90, w=1.7, h=1.7) for t, c in ((r"$+$", DATA), (r"$\times$", FUNC), (r"$\div$", YES))], B.arrow(), pix.math(r"e^x,\ \sin x,\ \log x", HEAD, 100), buff=0.4), r"a chip can do only these", HEAD),
+                B.Panel(pix.math((("e^x", CODE), ("\\;=\\;", WHITE), ("2^k", HEAD), ("\\cdot", WHITE), ("e^r", YES), (",\\quad |r| \\le 0.35", GREY_A)), 130), r"the exponent takes the big part", GREY_A),
+                B.Panel(B.row(VGroup(FunctionGraph(np.sin, x_range=[-4.7, 4.7], stroke_width=5, color=GREY_C), FunctionGraph(np.sin, x_range=[-0.785, 0.785], stroke_width=12, color=YES)), pix.math(r"130 \text{ bits of } \pi", NO, 76), buff=0.8), r"sine: only this piece, but $\pi$ must be precise", NO),
+                B.Panel(pix.math((("\\log x", CODE), ("\\;=\\;", WHITE), ("e", HEAD), ("\\ln 2 \\;+\\;", WHITE), ("\\log 1.f", YES)), 140), r"the float has already split itself", GREY_A),
+            ])
         self.clear_scene()
 
     # ------------------------------------------------------------------

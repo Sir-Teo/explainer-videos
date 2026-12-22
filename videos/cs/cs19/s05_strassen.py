@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 import numpy as np
 
 from explainer.cs import *  # noqa: F403
@@ -26,37 +30,9 @@ class Strassen(WatchScene):
         self.chapter(4, r"Seven products instead of eight", r"Is matrix multiplication really $n^3$?", lit=(1969,), extra=((1969, r"Strassen"), (1990, r"Coppersmith and Winograd")), part=PART, said="Chapter four. Seven products instead of eight.")
 
     def seven(self):
-        head = label(r"Strassen \ (1969): \ \textit{Gaussian elimination is not optimal}", font_size=32).to_edge(
-            UP, buff=0.3)
-        blocks = MathTex(r"\begin{pmatrix} C_{11} & C_{12} \\ C_{21} & C_{22} \end{pmatrix} = "
-                         r"\begin{pmatrix} A_{11} & A_{12} \\ A_{21} & A_{22} \end{pmatrix}"
-                         r"\begin{pmatrix} B_{11} & B_{12} \\ B_{21} & B_{22} \end{pmatrix}", font_size=30)
-        blocks.to_edge(LEFT, buff=0.5).shift(UP * 1.6)
-        naive = MathTex(r"C_{11} = A_{11}B_{11} + A_{12}B_{21}, \ \ldots: \ 8 \text{ block products}", font_size=26,
-                        color=NO).next_to(blocks, DOWN, buff=0.3).align_to(blocks, LEFT)
-        cols = [DATA, YES, HEAD, LAM, CTRL, NO, FUNC]
-        ms = [r"M_1 = (A_{11} + A_{22})(B_{11} + B_{22})", r"M_2 = (A_{21} + A_{22})\,B_{11}",
-              r"M_3 = A_{11}\,(B_{12} - B_{22})", r"M_4 = A_{22}\,(B_{21} - B_{11})",
-              r"M_5 = (A_{11} + A_{12})\,B_{22}", r"M_6 = (A_{21} - A_{11})(B_{11} + B_{12})",
-              r"M_7 = (A_{12} - A_{22})(B_{21} + B_{22})"]
-        M = VGroup(*[MathTex(m, font_size=26, color=c) for m, c in zip(ms, cols)]).arrange(
-            DOWN, aligned_edge=LEFT, buff=0.14).to_edge(RIGHT, buff=0.5).shift(UP * 0.6)
-        def cline(lhs, terms):
-            parts = [lhs + r" ="]
-            for k, (sign, m) in enumerate(terms):
-                parts += ([sign] if k else []) + [rf"M_{m}"]
-            t = MathTex(*parts, font_size=28)
-            j = 1
-            for k, (sign, m) in enumerate(terms):
-                j += 1 if k else 0
-                t[j].set_color(cols[m - 1])
-                j += 1
-            return t
-        C = VGroup(cline(r"C_{11}", [("", 1), ("+", 4), ("-", 5), ("+", 7)]), cline(r"C_{12}", [("", 3), ("+", 5)]),
-                   cline(r"C_{21}", [("", 2), ("+", 4)]), cline(r"C_{22}", [("", 1), ("-", 2), ("+", 3), ("+", 6)])
-                   ).arrange(DOWN, aligned_edge=LEFT, buff=0.14).next_to(naive, DOWN, buff=0.5).align_to(blocks, LEFT)
-        rec = MathTex(r"T(n) = 7\,T(n/2) + O(n^2) = O(n^{\lg 7}) = O(n^{2.807})", font_size=32,
-                      color=YES).to_edge(DOWN, buff=0.4)
+        def block2(color, name):
+            g = VGroup(*[Square(1.1, stroke_width=4, stroke_color=color, fill_color=color, fill_opacity=0.12 + 0.1 * ((i + j) % 2)).move_to([1.1 * j, -1.1 * i, 0]) for i in range(2) for j in range(2)])
+            return VGroup(g, MathTex(name, font_size=90, color=color).move_to(g))
         with self.voiceover(
             "Nine years later Volker Strassen did the same to matrices, in a paper titled Gaussian elimination is "
             "not optimal. <bookmark mark='a'/> Split each matrix into four blocks. The product needs eight block "
@@ -67,16 +43,13 @@ class Strassen(WatchScene):
             "half-size products and some additions give n to the log of seven, about n to the two point eight "
             "one, against n cubed."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(blocks))
-            vo.wait_until("a")
-            self.play(FadeIn(naive))
-            vo.wait_until("b")
-            self.play(LaggedStart(*[FadeIn(m, shift=LEFT * 0.1) for m in M], lag_ratio=0.25), run_time=3)
-            vo.wait_until("c")
-            self.play(FadeIn(C))
-            vo.wait_until("d")
-            self.play(FadeIn(rec))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(B.named(label(r"Strassen", font_size=90, color=HEAD), r"1969", GREY_A, 56), pix.math(r"n^3\,?", NO, 150), buff=1.2), r"``Gaussian elimination is not optimal''", HEAD),
+                B.Panel(B.row(block2(DATA, "A"), pix.math(r"\times", WHITE, 90), block2(LAM, "B"), pix.math("=", WHITE, 90), pix.math(r"8", NO, 200), buff=0.5), r"four blocks each: eight products", NO),
+                B.Panel(B.row(*[pix.box(rf"$M_{k + 1}$", c, 56, w=1.35, h=1.35) for k, c in enumerate([DATA, YES, HEAD, LAM, CTRL, NO, FUNC])], buff=0.2), r"seven will do, and some additions", HEAD),
+                B.Panel(B.row(pix.math(r"AB", DATA, 150), pix.math(r"\neq", NO, 130), pix.math(r"BA", LAM, 150), buff=0.7), r"no product is ever swapped, so blocks work too", GREY_A),
+                B.Panel(B.row(pix.math(r"n^3", GREY_B, 150), B.arrow(), pix.math(r"n^{\log_2 7} \approx n^{2.81}", YES, 140), buff=0.7), r"and again inside each block", YES),
+            ])
         self.clear_scene()
 
     def counts(self):

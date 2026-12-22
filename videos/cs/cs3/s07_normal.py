@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 import numpy as np
 
 from explainer.cs import *  # noqa: F403
@@ -193,14 +197,6 @@ class Normal(WatchScene):
 
     # ------------------------------------------------------------------
     def hard(self):
-        head = label(r"How hard is it to find the smallest formula?", font_size=36).to_edge(UP, buff=0.4)
-        lines = VGroup(*[label(t, font_size=28, color=c) for t, c in (
-            (r"given a truth table: \ the minimal two-level form is NP-hard \ (Masek, 1979)", GREY_A),
-            (r"given a DNF: \ ``is there an equivalent DNF with $\le k$ terms?'' \\ is $\Sigma_2^p$-complete \ "
-             r"(Umans, 2001): \ harder than NP, \ as far as anyone knows", LIMIT),
-            (r"so real tools use heuristics: \ Espresso (Berkeley, 1980s), \ ABC, \ Yosys", YES),
-        )]).arrange(DOWN, aligned_edge=LEFT, buff=0.5).move_to(DOWN * 0.1)
-        later = note(r"NP and the polynomial hierarchy: \ Part 26", font_size=22).to_edge(DOWN, buff=0.4)
         with self.voiceover(
             "So how hard is it to find the smallest formula for a function? <bookmark mark='a'/> Even for two-level "
             "forms, starting from the truth table, it is NP-hard, a word Part 26 makes precise: no efficient method is "
@@ -209,11 +205,10 @@ class Normal(WatchScene):
             "<bookmark mark='c'/> So the logic synthesis tools that design real chips use clever heuristics, and do "
             "not promise the smallest circuit. They are extremely good at it anyway."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(lines[0]))
-            vo.wait_until("a")
-            for mk, l in zip("bc", lines[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(l, shift=RIGHT * 0.1))
-            self.play(FadeIn(later))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(pix.math(r"\bar a\bar b c + \bar a b c + a b \bar c", GREY_A, 80), B.arrow(), pix.math("?", HEAD, 170), buff=0.7), r"what is the smallest formula?", HEAD),
+                B.Panel(B.row(pix.cells(tuple("01010010"), color=DATA, side=0.8, size=52), B.arrow(), pix.box(r"NP-hard", NO, 80), buff=0.6), r"from the truth table", GREY_A),
+                B.Panel(B.row(pix.box(r"NP", DATA, 70), pix.math(r"<\,?", GREY_A, 100), pix.math(r"\Sigma_2^p", LIMIT, 170), buff=0.7), r"from a formula: harder still, we think", LIMIT),
+                B.Panel(B.row(D.chip(2.3), pix.math(r"\approx", YES, 150), label(r"smallest", font_size=80, color=YES), buff=0.7), r"so real tools guess, and guess well", YES),
+            ])
         self.clear_scene()

@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs26.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, fit_right, grid_table, load, mono, words)
 
@@ -81,31 +85,20 @@ class CookLevin(WatchScene):
         self.clear_scene()
 
     def formula(self):
-        head = label(r"The formula: \ a variable $x_{t,j,s}$ for ``cell $(t, j)$ holds $s$''", font_size=30).to_edge(
-            UP, buff=0.35)
-        parts = VGroup(
-            MathTex(r"\varphi \;=\; \varphi_{\text{cell}} \wedge \varphi_{\text{start}} \wedge "
-                    r"\varphi_{\text{move}} \wedge \varphi_{\text{accept}}", font_size=40, color=HEAD),
-            label(r"$\varphi_{\text{cell}}$: \ every cell holds exactly one symbol", font_size=22, color=WHITE),
-            label(r"$\varphi_{\text{start}}$: \ row 0 is the input, \ head on the left, \ in the start state",
-                  font_size=22, color=DATA),
-            label(r"$\varphi_{\text{move}}$: \ every window is one of the legal ones", font_size=22, color=LAM),
-            label('$\\varphi_{\\text{accept}}$: final-row accepting head; acceptance is absorbing', font_size=22,
-                  color=YES),
-            label('$\\varphi$ satisfiable $\\iff$ an accepting branch fits the stated transition budget', font_size=24, color=HEAD),
-            label(r"size: \ $T \times T$ cells, \ a constant number of symbols and windows each: \ polynomial in $T$",
-                  font_size=22, color=GREY_A),
-            label(r"the formula is built \textbf{without} knowing the answer: \ a reduction from every NP problem",
-                  font_size=22, color=NO),
-        ).arrange(DOWN, buff=0.25).next_to(head, DOWN, buff=0.4)
         with self.voiceover(
             "Translate those conditions into Boolean variables. <bookmark mark='a'/> A variable says that a particular row and column contains one specified symbol or state-symbol pair. <bookmark mark='b'/> Exactly-one clauses give every cell a single value. <bookmark mark='c'/> Unit clauses fix the initial input and head. <bookmark mark='d'/> Auxiliary choices enforce one legal window at every position between adjacent rows. <bookmark mark='e'/> The final row must contain the accepting state. Because that state is absorbing, earlier acceptance extends to the final row. <bookmark mark='f'/> The formula is satisfiable exactly when an accepting branch fits this row budget. <bookmark mark='g'/> For a fixed machine, quadratic many cells and window positions, each with a constant-size local encoding, give polynomial formula size. <bookmark mark='h'/> The construction uses the machine, input and time bound without knowing an accepting branch. Applying it to any polynomial-time NP verifier proves SAT NP-complete."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, p in zip("abcdefgh", parts):
-                vo.wait_until(mk)
-                self.play(FadeIn(p, shift=UP * 0.1))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcdefgh", [
+                B.Panel(B.row(pix.grid([[0, 1, 0, 0, 0], [0, 0, 1, 0, 0], [0, 1, 0, 0, 0], [0, 0, 1, 0, 0]], on=HEAD, side=0.6), B.arrow(), pix.math(r"\varphi", HEAD, 200), buff=0.9), r"turn the whole run into one formula", HEAD),
+                B.Panel(B.row(pix.grid([[0, 0, 0, 0], [0, 0, 1, 0], [0, 0, 0, 0]], on=DATA, side=0.75), pix.math(r"x_{t,j,s}", DATA, 150), buff=1.1), r"a variable: does cell $(t,j)$ hold $s$?", DATA),
+                B.Panel(B.row(pix.box(r"0", GREY_C, 60, w=1.3, h=1.3), pix.box(r"1", YES, 60, w=1.3, h=1.3), pix.box(r"$q_3$", GREY_C, 60, w=1.3, h=1.3), pix.math(r"\varphi_{\text{cell}}", WHITE, 120), buff=0.45), r"every cell holds exactly one symbol", WHITE),
+                B.Panel(B.row(pix.grid([[1, 1, 1, 1, 1, 1], [0] * 6, [0] * 6], on=DATA, side=0.65), pix.math(r"\varphi_{\text{start}}", DATA, 120), buff=1.0), r"the first row is the input", DATA),
+                B.Panel(B.row(pix.grid([[0, 1, 1, 1, 0], [0, 1, 1, 1, 0], [0] * 5], on=LAM, side=0.7), pix.math(r"\varphi_{\text{move}}", LAM, 120), buff=1.0), r"every small window is a legal move", LAM),
+                B.Panel(B.row(pix.grid([[0] * 6, [0] * 6, [0, 0, 0, 1, 0, 0]], on=YES, side=0.65), pix.math(r"\varphi_{\text{accept}}", YES, 120), buff=1.0), r"the last row accepts", YES),
+                B.Panel(B.row(pix.math(r"\varphi", HEAD, 180), label(r"satisfiable", font_size=70, color=HEAD), pix.math(r"\iff", WHITE, 100), label(r"it can say yes", font_size=70, color=YES), buff=0.5), r"the same question, in logic", HEAD),
+                B.Panel(B.row(pix.grid([[0] * 6] * 6, side=0.5), pix.math(r"T \times T", GREY_A, 150), buff=1.1), r"a fixed cost per cell: polynomial size", GREY_A),
+                B.Panel(B.row(pix.box(r"any problem in NP", DATA, 58), B.arrow(), pix.box(r"SAT", NO, 90), buff=0.7), r"built without knowing the answer", NO),
+            ])
         self.clear_scene()
 
     def sizes(self):

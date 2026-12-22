@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs21.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, grid_table, load, mono, words)
 
@@ -74,25 +78,23 @@ class BoyerMoore(WatchScene):
         self.clear_scene()
 
     def rules(self):
-        head = label(r"Two rules, \ take the larger shift", font_size=34).to_edge(UP, buff=0.35)
-        lines = VGroup(
-            label(r"\textbf{bad character}: \ align the mismatched text character with its last occurrence in the "
-                  r"pattern", font_size=22, color=HEAD),
-            label(r"\textbf{good suffix}: \ the matched suffix must appear again in the pattern: \ shift to its next "
-                  r"copy, \ or to a border", font_size=22, color=LAM),
-            label('Galil refinement: \\ linear worst case; \\ our implementation omits it and may take $O(nm)$', font_size=22, color=WHITE),
-            label(r"Horspool (1980): \ keep only the bad-character rule, \ applied to the window's last character",
-                  font_size=22, color=GREY_A),
-            label('Haertel (2010): \\ skipping helps GNU grep; \\ actual engines also depend on patterns and options', font_size=22, color=YES),
-        ).arrange(DOWN, buff=0.32).next_to(head, DOWN, buff=0.5)
+        def slide(text, pat, at, hot=(), bad=(), size=50, side=0.85):
+            # the pattern under the text, shifted; matched letters green, the mismatch red
+            a = pix.cells(tuple(text), color=GREY_B, side=side, size=size, buff=0.05, colors=[NO if k in bad else YES if k in hot else GREY_B for k in range(len(text))])
+            b = pix.cells(tuple(pat), color=DATA, side=side, size=size, buff=0.05, colors=[NO if k + at in bad else YES if k + at in hot else DATA for k in range(len(pat))])
+            b.next_to(a[at], DOWN, buff=0.2).align_to(a[at], LEFT)
+            return VGroup(a, b)
         with self.voiceover(
             "The full algorithm takes the larger of two safe shifts. <bookmark mark='a'/> The bad-character rule uses the mismatched text character. <bookmark mark='b'/> The good-suffix rule uses the suffix already matched, or a compatible border. <bookmark mark='c'/> Galil's refinement can guarantee a linear worst case. Our measured implementation omits that refinement, so it can still take n times m comparisons; favorable skipping on English is an observation, not a universal n-over-m theorem. <bookmark mark='d'/> Horspool uses only the window's last character for its shift. <bookmark mark='e'/> Mike Haertel explained how skipping helps GNU grep. Real search tools choose among several engines according to the pattern, options and platform."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(lines[0]))
-            for mk, ln in zip("abcde", lines):
-                vo.wait_until(mk)
-                self.play(Indicate(ln, color=WHITE) if mk == "a" else FadeIn(ln, shift=UP * 0.1))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(B.arrow(1.4, GREY_B), pix.math(r"\text{or}", GREY_B, 70), B.arrow(3.6, YES), buff=0.6), r"two safe shifts: take the longer", HEAD),
+                B.Panel(B.row(slide("wetland", "land", 1, bad=(4,)), B.arrow(1.0), slide("wetland", "land", 3, hot=(4,)), buff=0.4), r"bad letter: jump to its last place in the pattern", HEAD),
+                B.Panel(B.row(slide("xycabxxx", "abdab", 0, hot=(3, 4), bad=(2,)), B.arrow(1.0), slide("xycabxxx", "abdab", 3, hot=(3, 4)), buff=0.4), r"good suffix: jump to its next copy", LAM),
+                B.Panel(B.row(B.named(pix.math(r"n + m", YES, 130), r"with Galil's refinement", GREY_A, 50), B.named(pix.math(r"n \cdot m", NO, 130), r"ours, at worst", GREY_A, 50), buff=1.5), r"two guarantees", WHITE),
+                B.Panel(B.row(pix.cells(("", "", "", "x"), colors=[GREY_C, GREY_C, GREY_C, HEAD], side=1.2, size=64), B.arrow(3.0, HEAD), buff=0.6), r"Horspool: look only at the last letter", GREY_A),
+                B.Panel(B.row(pix.code("$ grep king novels.txt", color=YES, size=60), B.pic("clock", 1.9), buff=0.7), r"skipping is why grep is fast", YES),
+            ])
         self.clear_scene()
 
     def good_suffix(self):

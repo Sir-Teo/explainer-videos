@@ -8,8 +8,8 @@ whole frame.  Used with ``explainer/storyboard.py`` (``B``) and the drawing libr
 from __future__ import annotations
 
 import numpy as np
-from manim import (BOLD, DOWN, LEFT, ORIGIN, RIGHT, UP, WHITE, Arrow, Circle, Line, MathTex, RoundedRectangle, Square,
-                   Text, VGroup, VMobject)
+from manim import (BOLD, DOWN, GREY_B, LEFT, ORIGIN, RIGHT, UP, WHITE, Arrow, Circle, Dot, Ellipse, Line, MathTex,
+                   RoundedRectangle, Square, Text, VGroup, VMobject)
 
 from explainer.analysis import label
 
@@ -210,3 +210,12 @@ def switch(on=False, h=1.6, color=GOOD):
     c = color if on else DIM
     b = RoundedRectangle(corner_radius=h / 2 - 0.01, width=2 * h, height=h, stroke_width=0, fill_color=c, fill_opacity=1)
     return VGroup(b, Circle(radius=0.4 * h, stroke_width=0, fill_color=INK, fill_opacity=1).move_to(b.get_center() + (RIGHT if on else LEFT) * h / 2))
+
+
+def orbit(h=2.4, color="#F6C453"):
+    """A planet on its ellipse, the sun at a focus."""
+    path = Ellipse(width=3.4, height=2.4, stroke_width=5, color=GREY_B)
+    sun = Dot([1.2, 0, 0], radius=0.32, color=color)
+    planet = Dot(path.point_from_proportion(0.3), radius=0.2, color="#58A6FF")
+    g = VGroup(path, sun, planet)
+    return g.scale_to_fit_height(h)

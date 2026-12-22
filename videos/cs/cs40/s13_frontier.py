@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs40.common import (DATA, HEAD, KERN, LAM, NO, PART, YES, load)
 
@@ -18,17 +22,6 @@ class Frontier(WatchScene):
                                                      (2023, r"Jimenez et al.: \ SWE-bench")), part=PART, said="Chapter twelve. Frontier: evidence, and machines that write code.")
 
     def evidence(self):
-        head = label(r"An evidence base, \ slowly", font_size=36).to_edge(UP, buff=0.3)
-        lines = VGroup(
-            wrapped_label(r"controlled experiments are expensive and small: \ students for a few hours stand in for "
-                          r"professionals over years", 12.4, font_size=23, color=NO),
-            wrapped_label(r"\textbf{mining software repositories}: \ millions of commits, \ reviews and bug reports \ "
-                          r"--- \ correlation at scale, \ causation rarely", 12.4, font_size=23, color=HEAD),
-            wrapped_label(r"some findings replicate well, \ and some can be checked in minutes on any codebase, \ "
-                          r"as the next one can", 12.4, font_size=23, color=YES),
-            wrapped_label(r"natural experiments, \ preregistration and replication are arriving late, \ as in "
-                          r"medicine and psychology before", 12.4, font_size=23, color=LAM),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).next_to(head, DOWN, buff=0.55)
         with self.voiceover(
             "Software engineering is still building its evidence base. <bookmark mark='a'/> Controlled experiments "
             "are expensive and small: a few dozen students for a few hours stand in for professionals working over "
@@ -37,31 +30,18 @@ class Frontier(WatchScene):
             "can be checked in minutes on any codebase. <bookmark mark='d'/> Natural experiments, preregistered studies and replications are arriving, "
             "late, as they did in medicine and psychology."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, l in zip("abcd", lines):
-                vo.wait_until(mk)
-                self.play(FadeIn(l))
-        self.wait(0.4)
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(B.pic("blocks_tower", 2.6), pix.math("?", HEAD, 170), buff=0.9), r"what do we actually know?", HEAD),
+                B.Panel(B.row(B.people(6, NO, h=1.2, cols=3), pix.math(r"\neq", GREY_A, 130), B.people(18, GREY_B, h=0.8, cols=6), buff=0.9), r"students for hours stand in for teams for years", NO),
+                B.Panel(B.row(B.pic("commits", 2.4), B.arrow(), B.pic("scatter", 2.4), buff=0.8), r"millions of commits: patterns, seldom causes", HEAD),
+                B.Panel(B.row(B.pic("code_page", 2.2), D.magnifier(0.9), pix.tick(1.0), buff=0.8), r"some findings you can check yourself", YES),
+                B.Panel(B.row(B.pic("clipboard", 2.2), B.pic("repeat", 2.0), buff=1.1), r"preregistered, and repeated: late, but coming", LAM),
+            ])
         self.clear_scene()
 
     def agents(self):
         m = load("mutation")["mutation"]
         surv = len(m["survivors"])
-        head = label(r"Judging a program that writes programs", font_size=36).to_edge(UP, buff=0.3)
-        formula = MathTex(r"\text{pass@}k = 1 - \binom{n-c}{k} \Big/ \binom{n}{k}", font_size=34,
-                          color=HEAD).next_to(head, DOWN, buff=0.5)
-        lines = VGroup(
-            wrapped_label(r"HumanEval \ (2021): \ 164 small functions with tests; \ sample $n$ programs, \ count the "
-                          r"$c$ that pass, \ estimate the chance that one of $k$ tries would", 12.4, font_size=21,
-                          color=WHITE),
-            wrapped_label(r"SWE-bench \ (2023): \ real GitHub issues from Python projects; \ an agent's patch counts "
-                          r"as a fix if the project's own new tests pass", 12.4, font_size=21, color=YES),
-            wrapped_label(r"but tests are an incomplete oracle: \ audits found accepted patches that were wrong, \ "
-                          r"and benchmark problems that leaked into training data", 12.4, font_size=21, color=NO),
-            wrapped_label(rf"our own assembler's tests accept {surv} of {m['mutants']} one-site changes to "
-                          r"its code \ (Chapter 6): \ any of them, \ submitted as a patch, \ would be scored correct",
-                          12.4, font_size=21, color=KERN),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).next_to(formula, DOWN, buff=0.45)
         with self.voiceover(
             "Programs that write programs need the same scrutiny as people do. <bookmark mark='a'/> OpenAI's "
             "HumanEval of 2021 posed a hundred and sixty-four small functions, each with tests. Sample n programs "
@@ -74,35 +54,16 @@ class Frontier(WatchScene):
             "on many slightly broken versions of it, as the mutation chapter showed. Any of those, submitted as a "
             "patch, would be scored as correct."
         ) as vo:
-            self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(FadeIn(formula), FadeIn(lines[0]))
-            vo.wait_until("b")
-            self.play(FadeIn(lines[1]))
-            vo.wait_until("c")
-            self.play(FadeIn(lines[2]))
-            vo.wait_until("d")
-            self.play(FadeIn(lines[3]))
-        self.wait(0.4)
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(B.pic("robot_head", 2.4), B.arrow(), B.pic("code_page", 2.4), pix.math("?", HEAD, 160), buff=0.7), r"judge a program that writes programs", HEAD),
+                B.Panel(pix.math(r"1 - \binom{n-c}{k} \Big/ \binom{n}{k}", WHITE, 150), r"HumanEval: does one of $k$ tries pass?", WHITE),
+                B.Panel(B.row(pix.box(r"a real bug report", GREY_A, 52), B.arrow(), B.pic("robot_head", 1.8), B.arrow(), pix.box(r"their tests", YES, 52), buff=0.4), r"SWE-bench: fix real issues", YES),
+                B.Panel(B.row(pix.box(r"tests pass", YES, 60), pix.math(r"\neq", NO, 140), pix.box(r"correct", HEAD, 60), buff=0.7), r"some accepted patches were wrong", NO),
+                B.Panel(B.row(B.named(B.say_(str(surv), NO, 170), rf"of {m['mutants']} broken versions", GREY_A, 52), pix.tick(1.2), buff=1.0), r"our own tests let these through", KERN),
+            ])
         self.clear_scene()
 
     def open(self):
-        head = label(r"Open", font_size=36).to_edge(UP, buff=0.3)
-        items = VGroup(
-            wrapped_label(r"1. \ \textbf{Oracles}: \ when tests are incomplete, \ how can a patch's correctness be "
-                          r"judged automatically? \ Differential testing, \ specifications, \ and mutation-aware "
-                          r"scoring are partial answers.", 12.4, font_size=25, color=WHITE),
-            wrapped_label(r"2. \ \textbf{Measuring productivity}: \ what does a tool, \ a process or an AI "
-                          r"assistant change, \ in controlled field studies, \ beyond self-report?", 12.4,
-                          font_size=25, color=YES),
-            wrapped_label(r"3. \ \textbf{Maintainability}: \ a measure of how hard code will be to change that "
-                          r"predicts real future cost better than size does.", 12.4, font_size=25, color=HEAD),
-            wrapped_label(r"4. \ \textbf{Flakiness}: \ predicting flaky tests from their code alone, \ and repairing "
-                          r"them automatically.", 12.4, font_size=25, color=KERN),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).next_to(head, DOWN, buff=0.45)
-        star = wrapped_label(r"$\bigstar$ \ this part's research problem: \ a test-adequacy score that predicts "
-                             r"whether a patch the tests accept is truly correct, \ validated on our assembler's "
-                             r"mutants", 12.4, font_size=24, color=LAM).to_edge(DOWN, buff=0.35)
         with self.voiceover(
             "Where the field is. <bookmark mark='a'/> The oracle problem: when tests are incomplete, how can a "
             "machine judge whether a patch is right? Comparing against other implementations, writing "
@@ -115,13 +76,14 @@ class Frontier(WatchScene):
             "suite that predicts whether a patch it accepts is really correct, checked on patches whose correctness "
             "we know: our assembler's mutants."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, it in zip("abcd", items):
-                vo.wait_until(mk)
-                self.play(FadeIn(it))
-            vo.wait_until("e")
-            self.play(FadeIn(star))
-        self.wait(0.6)
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(B.pic("light_bulb", 2.8), pix.math("?", HEAD, 180), buff=0.7), r"where the field is", HEAD),
+                B.Panel(B.row(B.pic("code_page", 2.2), B.arrow(), pix.box(r"right?", HEAD, 76), buff=0.8), r"who says a patch is right, when tests are partial?", WHITE),
+                B.Panel(B.row(D.person(2.4, YES), B.pic("robot_head", 1.8), B.pic("gauge_face", 2.2), buff=0.9), r"what does a tool really change?", YES),
+                B.Panel(B.row(pix.ring(8, 1.2, chords=[(0, 3), (0, 5), (1, 4), (1, 6), (2, 5), (2, 7), (3, 6), (4, 7)], color=GREY_B), B.arrow(), D.coin_stack(6, 0.6), pix.math("?", HEAD, 150), buff=0.8), r"what will this code cost to change?", HEAD),
+                B.Panel(B.row(pix.tick(1.1), pix.cross(1.0), pix.tick(1.1), pix.tick(1.1), pix.cross(1.0), buff=0.6), r"flaky tests: predict them, repair them", KERN),
+                B.Panel(B.row(B.pic("clipboard", 2.4), B.arrow(), pix.box(r"trust: 0.9", LAM, 66), buff=0.8), r"the research problem: score the tests", LAM),
+            ])
         self.clear_scene()
 
     def natural(self):

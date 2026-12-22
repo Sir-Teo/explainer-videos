@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs21.common import (COST, CTRL, DATA, HEAD, LAM, NO, PART, YES, big, grid_table, load, mono, words)
 
@@ -37,25 +41,15 @@ class Hook(WatchScene):
         self.clear_scene()
 
     def more(self):
-        lz = load("lz")
-        df = load("diff")
-        head = label(r"Text is the oldest data", font_size=36).to_edge(UP, buff=0.4)
-        rows = VGroup(*[VGroup(label(a, font_size=26, color=c), label(b, font_size=21, color=GREY_A)).arrange(
-            DOWN, buff=0.12) for a, b, c in (
-            (r"search it", r"automata from patterns; \ indexes of every suffix", DATA),
-            (r"compress it", rf"the novels: \ 25 MB to {lz['corpus_zlib'] / 1e6:.1f} MB with zlib; \ less with a "
-                             r"sorting transform", LAM),
-            (r"compare it", rf"\texttt{{git diff}} is a shortest path on a grid: \ {df['revisions']} versions of this "
-                            r"course's syllabus", YES),
-            (r"synchronize it", r"rsync and backups: \ send only what changed, \ found with rolling hashes", CTRL),
-        )]).arrange(DOWN, buff=0.4).next_to(head, DOWN, buff=0.55)
         with self.voiceover(
             "Text is the oldest kind of data, and this part is about four things we do to it. <bookmark mark='a'/> We search it, with automata built from patterns and with indexes of every suffix. <bookmark mark='b'/> We compress it. zlib squeezes the novels to about a third, and sorting followed by coding can compress it further. <bookmark mark='c'/> We compare it: an exact shortest diff is a shortest path on a grid, and we will run one on the history of this course's own syllabus. <bookmark mark='d'/> And we synchronize it, sending only what changed, found with the rolling hashes of Part 20."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, r in zip("abcd", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(B.pic("quill", 2.4), D.book(2.1), B.arrow(), pix.bits("0110100001101001", size=52), buff=0.6), r"text is the oldest data", HEAD),
+                B.Panel(B.row(pix.cells(tuple("the king"), color=GREY_B, lit=(4, 5, 6, 7), side=0.95, size=52), D.magnifier(0.85), buff=0.6), r"search it", DATA),
+                B.Panel(B.row(D.bookshelf(3.0), B.arrow(), D.bookshelf(1.2), buff=0.9), r"squeeze it to a third", YES),
+                B.Panel(B.row(B.pic("two_docs", 2.8), pix.math(r"\neq", LAM, 150), buff=0.9), r"compare it", LAM),
+                B.Panel(B.row(D.laptop(2.4), B.arrow(), pix.cells((r"", r"new", r""), colors=[GREY_D, HEAD, GREY_D], side=1.2, size=44), B.arrow(), D.laptop(2.4), buff=0.4), r"and send only what changed", HEAD),
+            ])
         self.clear_scene()
 

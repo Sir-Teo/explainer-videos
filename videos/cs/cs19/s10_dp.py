@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs19.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, grid_table, load,
                                    mono, words)
@@ -16,17 +20,6 @@ class Dp(WatchScene):
         self.chapter(9, r"Dynamic programming", r"What if the subproblems overlap?", lit=(1957,), extra=((1957, r"Bellman's book"),), part=PART, said="Chapter nine. Dynamic programming.")
 
     def name(self):
-        head = label(r"A name chosen to hide the mathematics", font_size=34).to_edge(UP, buff=0.3)
-        pts = VGroup(
-            label(r"Richard Bellman, \ RAND Corporation, \ 1950s: \ the theory of multistage decisions",
-                  font_size=22, color=GREY_A),
-            label(r"his funding ran through the Air Force; \ the Secretary of Defense, \ Charles Wilson, \\ by "
-                  r"Bellman's account hated the word \textit{research}", font_size=21, color=GREY_A),
-            label(r"\textit{programming}: \ planning, \ as in a military programme; \ \textit{dynamic}: \ "
-                  r"impossible to use as an insult", font_size=22, color=HEAD),
-            label(r"the idea: \ an optimal plan is built from optimal plans for smaller stages", font_size=23,
-                  color=YES),
-        ).arrange(DOWN, buff=0.4).next_to(head, DOWN, buff=0.7)
         with self.voiceover(
             "The name is a piece of camouflage. <bookmark mark='a'/> In the 1950s Richard Bellman worked at the "
             "RAND Corporation on decisions taken in many stages. <bookmark mark='b'/> RAND was funded through the "
@@ -37,11 +30,13 @@ class Dp(WatchScene):
             "the name: an optimal plan is made of optimal plans for smaller problems, so solve the smaller "
             "problems first and remember the answers."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, p in zip("abcd", pts):
-                vo.wait_until(mk)
-                self.play(FadeIn(p))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(B.pic("mask", 2.4), pix.box(r"dynamic programming", HEAD, 64), buff=0.9), r"a name chosen as camouflage", HEAD),
+                B.Panel(B.row(D.person(2.4, DATA), pix.graph({"a": (-2, 0), "b": (0, 0.9), "c": (0, -0.9), "d": (2, 0)}, ["ab", "ac", "bd", "cd"], directed=True), buff=1.0), r"Bellman, 1950s: decisions in many stages", GREY_A),
+                B.Panel(B.row(B.crossed(pix.box(r"research", GREY_B, 80)), D.person(2.4, NO), buff=1.0), r"the Secretary of Defense hated this word", NO),
+                B.Panel(B.row(B.named(pix.box(r"programming", HEAD, 60), r"planning", GREY_A, 52), B.named(pix.box(r"dynamic", HEAD, 60), r"nobody can object", GREY_A, 52), buff=1.0), r"so he picked two safe ones", HEAD),
+                B.Panel(B.row(*[VGroup(*[pix.box("", YES, 30, w=0.85, h=0.85) for _ in range(k)]).arrange(RIGHT, buff=0.06) for k in (1, 2, 3)], buff=0.8), r"best plans, made of smaller best plans", YES),
+            ])
         self.clear_scene()
 
     def fib(self):

@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 import math
 
 from explainer.cs import *  # noqa: F403
@@ -152,19 +156,6 @@ class People(WatchScene):
         self.clear_scene()
 
     def truck(self):
-        head = label(r"The truck factor", font_size=36).to_edge(UP, buff=0.3)
-        lines = VGroup(
-            wrapped_label(r"\textbf{truck factor}: \ the smallest number of people whose loss would stall a "
-                          r"project, \ because nobody else knows their code", 12.4, font_size=23, color=WHITE),
-            wrapped_label(r"Avelino, Passos, Hora and Valente \ (2016): \ in 133 popular GitHub projects, \ 65\% had "
-                          r"a truck factor of 1 or 2", 12.4, font_size=23, color=NO),
-            wrapped_label(r"the remedies are the ones this part keeps meeting: \ review \ (knowledge spreads), \ "
-                          r"documented interfaces, \ tests that explain intent, \ and rotating who changes what",
-                          12.4, font_size=23, color=YES),
-            wrapped_label(r"the xz backdoor \ (2024): \ a lone, \ tired maintainer of a widely used compression "
-                          r"library was befriended for years by an attacker who became co-maintainer \ (Part 61)",
-                          12.4, font_size=23, color=HEAD),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).next_to(head, DOWN, buff=0.6)
         with self.voiceover(
             "Conway's law has a darker corollary: knowledge lives in people. <bookmark mark='a'/> A project's "
             "truck factor is the smallest number of people whose loss would stall it, because nobody else "
@@ -176,11 +167,13 @@ class People(WatchScene):
             "found in xz, a compression library present on most Linux systems; its author, overworked and alone, "
             "had been befriended over years by an attacker who became co-maintainer. Part 61 returns to it."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, l in zip("abcd", lines):
-                vo.wait_until(mk)
-                self.play(FadeIn(l))
-        self.wait(0.4)
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(B.people(5, DATA, h=1.8), D.truck(3.0), buff=1.0), r"the truck factor", HEAD),
+                B.Panel(B.row(B.people(5, GREY_C, h=1.8, lit=(2,)), B.arrow(), pix.box(r"stalled", NO, 64), buff=0.8), r"how few must leave before a project stalls?", WHITE),
+                B.Panel(B.row(B.donut(0.65, NO, r=1.5, says=r"65\%"), pix.math(r"1 \text{ or } 2", NO, 130), buff=1.1), r"of 133 popular projects", NO),
+                B.Panel(B.row(*[B.named(m, t, YES, 48) for m, t in ((B.pic("speech", 1.7), r"review"), (D.book(1.7, YES), r"documents"), (B.pic("repeat", 1.7), r"rotation"))], buff=1.4), r"the cure: spread what people know", YES),
+                B.Panel(B.row(D.person(2.4, GREY_B), B.pic("trojan", 2.4), buff=1.0), r"xz, 2024: one tired maintainer, one patient attacker", HEAD),
+            ])
         self.clear_scene()
 
 

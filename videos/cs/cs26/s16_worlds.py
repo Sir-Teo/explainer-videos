@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs26.common import (BG, CTRL, DATA, HEAD, LAM, NO, PART, YES, fit_right)
 
@@ -83,22 +87,15 @@ class Worlds(WatchScene):
         self.clear_scene()
 
     def unprovable(self):
-        head = label(r"Could it be unprovable?", font_size=34).to_edge(UP, buff=0.35)
-        lines = VGroup(
-            label('effective arithmetic theories may leave true statements unproved; this does not settle P vs NP', font_size=22, color=WHITE),
-            label('P $\\ne$ NP: every clocked polynomial SAT decider has a finite counterexample; quantifier form is not independence',
-                  font_size=22, color=DATA),
-            label('relative independence uses particular oracles and specified theories; ordinary P vs NP/ZFC remains separate', font_size=22, color=HEAD),
-            label('no unrelativized independence result is established here', font_size=22, color=YES),
-            label(r"Aaronson \ (2016) \ stresses an irony: \ the best lower bounds so far \ came from new "
-                  r"\textbf{algorithms}", font_size=21, color=GREY_A),
-        ).arrange(DOWN, buff=0.35).next_to(head, DOWN, buff=0.55)
         with self.voiceover(
             "Could the unrelativized question be independent of our axioms? <bookmark mark='a'/> Part 25 explained that effective arithmetic theories can leave statements undecided. <bookmark mark='b'/> P differs from NP can be expressed by saying that every clocked polynomial-time SAT decider has a finite counterexample. Encoding machines and polynomial clocks gives a universal-existential arithmetic form; quantifier count alone is no evidence of independence. <bookmark mark='c'/> Relative independence examples concern particular constructed oracles and specified formal theories. They do not prove that ordinary P versus NP is independent of ZFC. <bookmark mark='d'/> No such independence conclusion is established here. <bookmark mark='e'/> The connections between algorithms and lower bounds instead provide concrete mathematical methods for continued work."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, ln in zip("abcde", lines):
-                vo.wait_until(mk)
-                self.play(FadeIn(ln, shift=UP * 0.1))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(pix.math(r"\mathsf{P} \overset{?}{=} \mathsf{NP}", HEAD, 150), B.pic("lock", 2.2), buff=1.1), r"could nobody ever prove it?", HEAD),
+                B.Panel(B.row(D.book(2.0, DATA), pix.math(r"\nvdash", NO, 150), pix.math(r"G", HEAD, 170), buff=0.8), r"some statements escape their axioms: Part 25", WHITE),
+                B.Panel(B.row(pix.math(r"\forall\, M\ \exists\, x", DATA, 140), pix.math(r"M(x) \text{ wrong}", NO, 100), buff=0.7), r"``every fast solver fails somewhere''", DATA),
+                B.Panel(B.row(pix.box(r"special oracles", GREY_B, 58), pix.math(r"\neq", NO, 130), pix.box(r"our question", HEAD, 58), buff=0.7), r"what is known concerns other worlds", HEAD),
+                B.Panel(B.row(B.pic("clipboard", 2.4), pix.math(r"?", YES, 180), buff=1.0), r"nobody has shown it here", YES),
+                B.Panel(B.row(pix.box(r"algorithm", DATA, 64), B.arrow(), pix.box(r"lower bound", YES, 64), buff=0.8), r"the irony: the best bounds come from algorithms", GREY_A),
+            ])
         self.clear_scene()

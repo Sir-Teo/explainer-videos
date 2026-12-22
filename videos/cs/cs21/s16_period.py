@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from explainer.cs.algo import strings as St
 from videos.cs.cs21.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, grid_table, load, mono, words)
@@ -91,35 +95,16 @@ class Period(WatchScene):
 
     def lyndon(self):
         d = load("period")
-        head = label(r"Lyndon words", font_size=36).to_edge(UP, buff=0.35)
         ex = d["lyndon"]
-        rows = VGroup(*[label(rf"\texttt{{{w}}} $=$ " + r" $\cdot$ ".join(rf"\texttt{{{f}}}" for f in fs), font_size=26,
-                              color=c) for (w, fs), c in zip(ex.items(), (DATA, LAM, YES))]).arrange(DOWN, buff=0.3)
-        lines = VGroup(
-            label('a Lyndon word is smaller than every nontrivial rotation: \\ \\texttt{an}, \\ \\texttt{iss}, \\ \\texttt{abracad}', font_size=22, color=WHITE),
-            label(r"Chen, Fox and Lyndon (1958): \ every string factors \textbf{uniquely} into non-increasing Lyndon words",
-                  font_size=22, color=HEAD),
-        ).arrange(DOWN, buff=0.25).next_to(head, DOWN, buff=0.45)
-        rows.next_to(lines, DOWN, buff=0.45)
-        uses = VGroup(
-            label('Duval (1983): \\ linear time; \\ constant workspace excludes the emitted factors', font_size=21,
-                  color=GREY_A),
-            label(r"the bijective BWT needs no end marker; \ Lyndon arrays underlie recent linear-time suffix sorting and "
-                  r"the proof of the runs theorem \ (Bannai et al., 2017)", font_size=20, color=GREY_A),
-        ).arrange(DOWN, buff=0.2).to_edge(DOWN, buff=0.5)
         with self.voiceover(
             "One more piece of structure. <bookmark mark='a'/> A Lyndon word is strictly smaller, in dictionary order, than every nontrivial rotation. <bookmark mark='b'/> Kuo-Tsai Chen, Ralph Fox and Roger Lyndon proved that every string splits in exactly one way into Lyndon words that never increase. <bookmark mark='c'/> Banana is b, an, an, a. Mississippi is m, iss, iss, ipp, i. <bookmark mark='d'/> Jean-Pierre Duval found the factorization in linear time with constant working memory, excluding the returned factors. <bookmark mark='e'/> It sounds like a curiosity, but it gives a Burrows–Wheeler transform without an end marker, and Lyndon words were the key to the 2017 proof that a string of length n has fewer than n maximal repetitions."
         ) as vo:
-            self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(FadeIn(lines[0]))
-            vo.wait_until("b")
-            self.play(FadeIn(lines[1]))
-            vo.wait_until("c")
-            self.play(LaggedStart(*[FadeIn(r) for r in rows], lag_ratio=0.4))
-            vo.wait_until("d")
-            self.play(FadeIn(uses[0]))
-            vo.wait_until("e")
-            self.play(FadeIn(uses[1]))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(pix.box(r"Lyndon words", HEAD, 90), r"one more piece of structure", HEAD),
+                B.Panel(B.row(pix.mono("iss", YES, 120), pix.math("<", HEAD, 130), pix.over(pix.mono("ssi", GREY_B, 90), pix.mono("sis", GREY_B, 90), buff=0.3), buff=0.8), r"smaller than each of its rotations", WHITE),
+                B.Panel(B.row(pix.cells([""] * 8, color=GREY_B, side=0.7), B.arrow(), pix.cells([""] * 3, color=HEAD, side=0.7), pix.math(r"\ge", GREY_A, 80), pix.cells([""] * 3, color=LAM, side=0.7), pix.math(r"\ge", GREY_A, 80), pix.cells([""] * 2, color=YES, side=0.7), buff=0.25), r"every string splits into them, in one way", HEAD),
+                B.Panel(pix.over(*[VGroup(*[pix.box(f, c, 60, h=1.0) for f in fs]).arrange(RIGHT, buff=0.15) for (w, fs), c in list(zip(ex.items(), (DATA, LAM, YES)))[:2]], buff=0.45), r"banana, and Mississippi", LAM),
+                B.Panel(B.row(B.pic("clock", 2.2), pix.math(r"O(n)", YES, 150), buff=1.0), r"found in one pass, with constant memory", GREY_A),
+                B.Panel(B.row(pix.mono("abaabaab", GREY_A, 96), pix.math(r"\#\text{runs} < n", HEAD, 120), buff=1.0), r"and the key to a theorem on repetitions, 2017", GREY_A),
+            ])
         self.clear_scene()

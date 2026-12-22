@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 import numpy as np
 
 from explainer.cs import *  # noqa: F403
@@ -41,28 +45,11 @@ class Prefix(WatchScene):
 
     # ------------------------------------------------------------------
     def gpk(self):
-        head = label(r"Each position generates, \ propagates \ or kills", font_size=36).to_edge(UP, buff=0.35)
         a, b = "10110110", "01100011"
-        tags = []
-        for x, y in zip(a, b):
-            tags.append("G" if x == y == "1" else ("K" if x == y == "0" else "P"))
-        col = {"G": YES, "P": HEAD, "K": NO}
-        xs = [-3.5 + 0.8 * i for i in range(8)]
-        ra = VGroup(*[MathTex(ch, font_size=40, color=DATA).move_to([xs[i], 1.6, 0]) for i, ch in enumerate(a)])
-        rb = VGroup(*[MathTex(ch, font_size=40, color=DATA).move_to([xs[i], 0.9, 0]) for i, ch in enumerate(b)])
-        rt = VGroup(*[MathTex(t, font_size=40, color=col[t]).move_to([xs[i], -0.1, 0]) for i, t in enumerate(tags)])
-        names = VGroup(MathTex("a", font_size=34, color=GREY_B).move_to([xs[0] - 1.0, 1.6, 0]),
-                       MathTex("b", font_size=34, color=GREY_B).move_to([xs[0] - 1.0, 0.9, 0]))
-        defs = VGroup(
-            MathTex(r"g_i = a_i\, b_i", r"\quad \text{generate: a carry leaves, whatever comes in}", font_size=30),
-            MathTex(r"p_i = a_i \oplus b_i", r"\quad \text{propagate: the carry passes through}", font_size=30),
-            MathTex(r"\text{neither}", r"\quad \text{kill: no carry leaves}", font_size=30),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.22).move_to(DOWN * 1.6)
-        for m, c in zip(defs, (YES, HEAD, NO)):
-            m[0].set_color(c)
-            m[1].set_color(GREY_A)
-        rec = MathTex(r"c_{i+1} = g_i + p_i\, c_i, \qquad s_i = p_i \oplus c_i", font_size=38, color=CODE).to_edge(
-            DOWN, buff=0.4)
+        def column(a, b, out, color, w=1.5):
+            # one column of an addition: two bits, and what it does with a carry coming from the right
+            g = VGroup(*[VGroup(Square(1.0, stroke_width=4, stroke_color=GREY_B), MathTex(t, font_size=64, color=DATA)).move_to([0, y, 0]) for t, y in ((a, 0.55), (b, -0.55))])
+            return g.add(MathTex(out, font_size=110, color=color).move_to([0, -1.85, 0]))
         with self.voiceover(
             "To break the chain, look at what one column does with a carry, before knowing what the carry is. "
             "<bookmark mark='a'/> If both of its bits are one, it sends a carry out no matter what comes in: it "
@@ -73,14 +60,12 @@ class Prefix(WatchScene):
             "carry in, and the sum bit is p exclusive-or the carry in. The whole problem of fast addition is now "
             "computing every carry from these letters quickly."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(ra), FadeIn(rb), FadeIn(names))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(defs[i]) for i in range(3)], lag_ratio=0.4), run_time=2.0)
-            vo.wait_until("b")
-            self.play(LaggedStart(*[FadeIn(t, shift=DOWN * 0.1) for t in rt], lag_ratio=0.08))
-            vo.wait_until("c")
-            self.play(FadeIn(rec))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(*[column(a, b, "?", HEAD) for a, b in (("1", "1"), ("0", "1"), ("0", "0"))], buff=1.3), r"what will this column do with a carry?", HEAD),
+                B.Panel(B.row(*[B.named(column(a, b, t, c), w, c, 48) for a, b, t, c, w in (("1", "1", "G", YES, r"generates"), ("0", "1", "P", HEAD, r"propagates"), ("0", "0", "K", NO, r"kills"))], buff=1.0), r"send one, pass it on, or stop it", GREY_A),
+                B.Panel(pix.over(pix.mono("10110110", DATA, 84), pix.mono("01100011", DATA, 84), VGroup(*[pix.mono(ch, {"G": YES, "P": HEAD, "K": NO}[ch], 84) for ch in "PPGPKPGP"]).arrange(RIGHT, buff=0.075), buff=0.25), r"every column knows its letter at once", YES),
+                B.Panel(pix.math(r"c_{i+1} = g_i + p_i\, c_i", CODE, 170), r"what is left: every carry, quickly", CODE),
+            ])
         self.clear_scene()
 
 

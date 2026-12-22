@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 import numpy as np
 
 from explainer.cs import *  # noqa: F403
@@ -19,32 +23,24 @@ class Error(WatchScene):
 
     # ------------------------------------------------------------------
     def model(self):
-        head = label(r"The standard model of floating point", font_size=36).to_edge(UP, buff=0.35)
-        m = MathTex(r"\mathrm{fl}(x \circ y) = (x \circ y)(1 + \delta), \qquad |\delta| \le u", font_size=44,
-                    color=CODE).move_to(UP * 1.6)
-        us = MathTex(r"u = 2^{-24} \approx 6 \times 10^{-8} \ (\text{float32}), \qquad u = 2^{-53} \approx 1.1 \times "
-                     r"10^{-16} \ (\text{float64})", font_size=30, color=GREY_A).next_to(m, DOWN, buff=0.4)
-        bad = VGroup(
-            label(r"no overflow or underflow: \ each operation is nearly exact", font_size=28, color=YES),
-            label(r"the danger is in what the errors do next:", font_size=28, color=GREY_A),
-            label(r"subtracting nearly equal numbers \ amplifies them", font_size=28, color=NO),
-            label(r"adding many numbers \ accumulates them", font_size=28, color=NO),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.25).move_to(DOWN * 1.4)
         with self.voiceover(
             "Away from overflow and underflow, the rounding rule gives a simple relative-error model. <bookmark mark='a'/> The computed result is "
             "the exact result times one plus delta, where delta is at most u in size: about six parts in a hundred "
             "million for single precision, about one in ten million billion for double. <bookmark mark='b'/> So every "
-            "single operation is very accurate, relative to its own answer. Trouble only comes from what later "
-            "operations do with those errors, and it comes in two main forms. Subtracting two nearly equal numbers "
-            "turns small relative errors into huge ones. And adding up very many numbers lets errors pile up. "
-            "James Wilkinson built the whole of numerical analysis on this model in the 1960s."
+            "single operation is very accurate, relative to its own answer. <bookmark mark='c'/> Trouble only comes from what later "
+            "operations do with those errors, and it comes in two main forms. <bookmark mark='d'/> Subtracting two nearly equal numbers "
+            "turns small relative errors into huge ones. <bookmark mark='e'/> And adding up very many numbers lets errors pile up. "
+            "<bookmark mark='f'/> James Wilkinson built the whole of numerical analysis on this model in the 1960s."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(m))
-            vo.wait_until("a")
-            self.play(Indicate(m, scale_factor=1.02), FadeIn(us))
-            vo.wait_until("b")
-            self.play(LaggedStart(*[FadeIn(b) for b in bad], lag_ratio=0.4), run_time=2.5)
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(VGroup(NumberLine(x_range=[0, 3, 1], length=9, stroke_width=5, tick_size=0.25, color=GREY_B), Dot([0.35, 0, 0], radius=0.17, color=DATA), Dot([1.5, 0, 0], radius=0.17, color=YES), CurvedArrow([0.35, 0.3, 0], [1.5, 0.3, 0], angle=-1.8, stroke_width=8, color=HEAD)), r"every answer is rounded to the nearest float", HEAD),
+                B.Panel(pix.math(r"\text{exact} \times (1 + \delta), \quad |\delta| \le u", CODE, 120), r"off by a tiny fraction of itself", GREY_A),
+                B.Panel(B.row(pix.math(r"x \circ y", CODE, 140), pix.tick(1.2), buff=0.9), r"one operation is almost exact", YES),
+                B.Panel(B.row(*[x for k in range(4) for x in (pix.box(r"$\circ$", CODE, 60, w=1.2, h=1.2), B.arrow(0.8))], pix.math("?", NO, 150), buff=0.15), r"trouble is what comes next", GREY_A),
+                B.Panel(pix.over(pix.mono("1.23456789", GREY_A, 80), pix.mono("- 1.23456712", GREY_A, 80), Line(LEFT * 3, RIGHT * 3, stroke_width=4, color=GREY_B), pix.mono("0.00000077", NO, 80), buff=0.18, align=RIGHT), r"subtract near-equals: only the shaky digits are left", NO),
+                B.Panel(B.row(pix.math(r"\delta + \delta + \delta + \cdots", NO, 130), B.arrow(), D.sack(2.0), buff=0.7), r"add a million numbers: the errors pile up", NO),
+                B.Panel(B.row(D.person(2.4, DATA), D.book(2.0, HEAD), B.named(label(r"Wilkinson", font_size=84, color=HEAD), r"1960s", GREY_A, 54), buff=0.8), r"numerical analysis, built on one line", HEAD),
+            ])
         self.clear_scene()
 
     # ------------------------------------------------------------------

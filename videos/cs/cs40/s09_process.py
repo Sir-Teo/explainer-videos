@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 import math
 
 from explainer.cs import *  # noqa: F403
@@ -22,19 +26,6 @@ class Process(WatchScene):
                                                      (2018, r"Forsgren, Humble and Kim: \ Accelerate")), part=PART, said="Chapter eight. Review and process.")
 
     def review(self):
-        head = label(r"Code review", font_size=36).to_edge(UP, buff=0.3)
-        lines = VGroup(
-            wrapped_label(r"Fagan's inspections at IBM \ (1976): \ formal meetings that read code line by line, \ "
-                          r"and found many defects before testing", 12.4, font_size=23, color=WHITE),
-            wrapped_label(r"modern review \ (Bacchelli and Bird, \ Microsoft, 2013): \ developers \textit{expect} to "
-                          r"find defects, \ but most comments are about understanding, \ alternatives and style; \ "
-                          r"the main gains are shared knowledge and awareness", 12.4, font_size=23, color=HEAD),
-            wrapped_label(r"size matters: \ reviewers find defects well in a few hundred lines \ at a few hundred "
-                          r"lines an hour, \ and poorly beyond \ (the Cisco study, \ 2006)", 12.4, font_size=23,
-                          color=YES),
-            wrapped_label(r"machines take the mechanical part: \ formatters, \ linters, \ type checkers and static "
-                          r"analysis in continuous integration \ (Part 54)", 12.4, font_size=23, color=LAM),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.38).next_to(head, DOWN, buff=0.55)
         with self.voiceover(
             "Before a change is merged, someone else reads it. <bookmark mark='a'/> Michael Fagan's inspections at "
             "IBM in the nineteen seventies were formal meetings that walked through code line by line, and they "
@@ -46,11 +37,13 @@ class Process(WatchScene):
             "poorly beyond that. <bookmark mark='d'/> The mechanical part belongs to machines: formatters, linters, "
             "type checkers and the static analyses of Part 54, run on every change."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, l in zip("abcd", lines):
-                vo.wait_until(mk)
-                self.play(FadeIn(l))
-        self.wait(0.4)
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.person(2.4, DATA), pix.code("- x = 1", "+ x = 2", size=52, color=YES), D.person(2.4, YES), buff=0.8), r"someone else reads it first", HEAD),
+                B.Panel(B.row(B.people(5, DATA, h=1.6), B.pic("code_page", 2.4), buff=0.9), r"IBM, 1970s: a meeting, line by line", WHITE),
+                B.Panel(B.row(B.pic("speech", 2.2), B.people(4, HEAD, h=1.6), buff=1.0), r"today the main gain is shared knowledge", HEAD),
+                B.Panel(B.row(B.named(VGroup(pix.box(r"300 lines", YES, 60)), r"careful", YES, 52), B.named(pix.box(r"3000 lines", NO, 60, h=2.6), r"``looks good''", NO, 52), buff=1.4), r"small changes get read", YES),
+                B.Panel(B.row(B.pic("robot_head", 2.2), pix.over(*[label(t, font_size=56, color=LAM) for t in (r"format", r"lint", r"types")], buff=0.25, align=LEFT), pix.tick(1.1), buff=0.9), r"leave the mechanical part to machines", LAM),
+            ])
         self.clear_scene()
 
     def methods(self):

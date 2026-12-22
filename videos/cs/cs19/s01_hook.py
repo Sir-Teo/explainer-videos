@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs19.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, grid_table, load,
                                    mono, words)
@@ -96,15 +100,6 @@ class Hook(WatchScene):
         self.clear_scene()
 
     def ideas(self):
-        head = label(r"A handful of ideas", font_size=38).to_edge(UP, buff=0.4)
-        rows = VGroup(*[VGroup(label(a, font_size=30, color=c), label(b, font_size=22, color=GREY_A)).arrange(
-            DOWN, buff=0.12) for a, b, c in (
-            (r"\textbf{greedy}", r"take the best-looking step, \ and prove you never regret it", YES),
-            (r"\textbf{divide and conquer}", r"split, \ solve the parts, \ combine: \ Karatsuba, \ Strassen, \ the "
-                                             r"FFT", DATA),
-            (r"\textbf{dynamic programming}", r"solve every subproblem once, \ in the right order", LAM),
-            (r"\textbf{search}", r"try, \ and undo what fails, \ cleverly", CTRL))]).arrange(DOWN, buff=0.45)
-        rows.next_to(head, DOWN, buff=0.6)
         with self.voiceover(
             "Several ideas organize this part. <bookmark mark='a'/> Greedy chooses the best-looking next step; an "
             "exchange proof tells us when that choice is safe. <bookmark mark='b'/> Divide and conquer splits a "
@@ -113,10 +108,12 @@ class Hook(WatchScene):
             "dependency order. <bookmark mark='d'/> Search explores choices and restores state when it backtracks. We"
             ' will compare their mathematics, actual work and measured implementations.'
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, r in zip("abcd", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(*[pix.box(t, c, 52) for t, c in ((r"greedy", DATA), (r"divide", LAM), (r"remember", YES), (r"search", CTRL))], buff=0.4), r"a handful of ideas", HEAD),
+                B.Panel(B.row(pix.cells(("9", "7", "4", "2"), color=DATA, lit=(0,), side=1.2, size=60), B.arrow(), pix.math("9", HEAD, 170), buff=0.8), r"greedy: take what looks best. When is that safe?", DATA),
+                B.Panel(pix.tree(("", ("", "", ""), ("", "", "")), dx=1.4, dy=1.3, color=LAM, r=0.36), r"divide and conquer: split, solve, combine", LAM),
+                B.Panel(B.row(pix.grid([[1, 1, 1, 1, 1], [1, 1, 1, 0, 0], [0, 0, 0, 0, 0]], on=YES, side=0.7), B.pic("clipboard", 2.0), buff=1.0), r"dynamic programming: write the answers down", YES),
+                B.Panel(B.row(B.pic("maze", 2.8), B.pic("repeat", 1.9), buff=1.0), r"search: try, and step back", CTRL),
+            ])
         self.clear_scene()
 

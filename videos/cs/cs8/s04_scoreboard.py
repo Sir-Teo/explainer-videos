@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 import numpy as np
 
 from explainer.cs import *  # noqa: F403
@@ -173,14 +177,6 @@ class Scoreboard(WatchScene):
 
     # ------------------------------------------------------------------
     def limits(self):
-        head = label(r"What the scoreboard cannot do", font_size=36).to_edge(UP, buff=0.4)
-        items = VGroup(
-            label(r"a false dependence is a wait: \ WAW stops issue, \ WAR stops the write", font_size=26, color=NO),
-            label(r"values pass through the registers: \ a cycle to write, \ a cycle to read", font_size=26,
-                  color=CTRL),
-            label(r"one instruction stuck at issue \ blocks every one behind it", font_size=26, color=INF),
-        ).arrange(DOWN, buff=0.4, aligned_edge=LEFT).move_to(UP * 0.3)
-        nxt = label("tags and broadcast help; \\ traditional dispatch remains in order", font_size=30, color=HEAD).to_edge(DOWN, buff=0.6)
         with self.voiceover(
             "This scoreboard handles several hazards by waiting. <bookmark mark='a'/> A pending writer blocks "
             "another writer of the same register, and an earlier reader can delay a later writeback. <bookmark "
@@ -191,14 +187,11 @@ class Scoreboard(WatchScene):
             "in order, and still stalls when the needed station is full. It does not remove every limit listed "
             "here."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, it in zip("abc", items):
-                if mk != "a":
-                    vo.wait_until(mk)
-                self.play(FadeIn(it, shift=RIGHT * 0.1))
-                if mk == "a":
-                    vo.wait_until(mk)
-            vo.wait_until("d")
-            self.play(FadeIn(nxt))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(pix.over(*[pix.box(t, INF, 44, w=3) for t in (r"in order", r"checked", r"or waiting")], buff=0.2), B.pic("hourglass", 2.2), buff=1.0), r"a scoreboard handles hazards by waiting", HEAD),
+                B.Panel(B.row(pix.over(pix.mono("r1 = a * b", GREY_B, 52), pix.mono("r1 = c + d", NO, 52), buff=0.4), B.pic("hourglass", 2.0), buff=0.9), r"the same register twice: the second must wait", NO),
+                B.Panel(B.row(D.gear(0.9, color=CTRL), B.arrow(), pix.box(r"register", CTRL, 56), B.arrow(), D.gear(0.9, color=CTRL), buff=0.5), r"values travel through the registers", CTRL),
+                B.Panel(B.row(*[pix.box(str(k), NO if k == 1 else GREY_C, 60, w=1.4, h=1.4) for k in (4, 3, 2, 1)], pix.cross(1.0), buff=0.3), r"one stuck instruction holds up the queue", INF),
+                B.Panel(B.row(pix.box(r"tag", HEAD, 64), B.arrow(), *[pix.box(r"waiting", DATA, 46) for _ in range(3)], buff=0.4), r"next: name the value, not the register", HEAD),
+            ])
         self.clear_scene()

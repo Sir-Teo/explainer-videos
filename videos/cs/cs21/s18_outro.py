@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer import narration_credit
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs21.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, load, mono)
@@ -108,24 +112,28 @@ class Outro(WatchScene):
         self.clear_scene()
 
     def next_time(self):
-        nxt = label(r"Next: \ Part 22, \ Geometry", font_size=42).to_edge(UP, buff=0.6)
-        items = VGroup(*[label(t, font_size=26, color=c) for t, c in (
-            (r"an orientation test that floating point gets wrong", NO),
-            (r"convex hulls, \ and why sorting is unavoidable", DATA),
-            (r"Voronoi diagrams grown by a parabolic beach line", LAM),
-            (r"Delaunay triangulations as the shadow of a hull", YES))]).arrange(DOWN, buff=0.35)
-        items.move_to(UP * 0.0)
-        q = label(r"get the predicates right, \ and the structure follows", font_size=26, color=GREY_A
-                  ).to_edge(DOWN, buff=0.8)
+        def shadow():
+            # points lifted to a parabola: the edges of the hull below, dropped back to the line
+            f = lambda x: 0.32 * x * x
+            xs = (-2.8, -1.5, -0.2, 1.1, 2.7)
+            g = VGroup(FunctionGraph(f, x_range=[-3.1, 3.1], stroke_width=4, color=GREY_C), VMobject(stroke_width=8, color=YES).set_points_as_corners([[x, f(x), 0] for x in xs]),
+                       Line([-3.3, -1.0, 0], [3.3, -1.0, 0], stroke_width=8, color=DATA))
+            for x in xs:
+                g.add(DashedLine([x, f(x), 0], [x, -1.0, 0], stroke_width=4, color=HEAD), Dot([x, f(x), 0], radius=0.14, color=YES), Dot([x, -1.0, 0], radius=0.14, color=DATA))
+            return g
         with self.voiceover(
-            "Next time, geometry. It looks easy until a computer gets it wrong: a floating-point orientation test "
+            "Next time, geometry. It looks easy until a computer gets it wrong: <bookmark mark='a'/> a floating-point orientation test "
             "can say a point lies on both sides of a line. Get the predicates right and beautiful structure "
-            "follows: convex hulls, Voronoi diagrams grown by a parabolic beach line, and Delaunay triangulations "
-            "that are the shadow of a convex hull on a paraboloid. Part 22, Geometry."
-        ):
-            self.play(FadeIn(nxt), LaggedStart(*[FadeIn(i) for i in items], lag_ratio=0.3))
-            self.play(FadeIn(q))
-        self.wait(0.5)
+            "follows: <bookmark mark='b'/> convex hulls, Voronoi diagrams grown by a parabolic beach line, <bookmark mark='c'/> and Delaunay triangulations "
+            "that are the shadow of a convex hull on a paraboloid. <bookmark mark='d'/> Part 22, Geometry."
+        ) as vo:
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(B.pic("polytope", 2.8), buff=0), r"next time, geometry", HEAD),
+                B.Panel(B.row(VGroup(Line(LEFT * 3 + DOWN * 0.8, RIGHT * 3 + UP * 0.8, stroke_width=6, color=GREY_A), Dot(radius=0.18, color=HEAD)), pix.math(r"\text{left? right?}", NO, 80), buff=0.8), r"the point that lies on both sides of a line", NO),
+                B.Panel(VGroup(Line([-3.6, -1.614, 0], [3.6, -1.614, 0], stroke_width=5, color=GREY_A), *[FunctionGraph(lambda x, a=a: -0.9 + 0.35 * (x - a) ** 2, x_range=[a - 2.2, a + 2.2], stroke_width=6, color=LAM) for a in (-1.6, 1.4)], *[Dot([a, -0.186, 0], radius=0.13, color=DATA) for a in (-1.6, 1.4)]), r"hulls, and a beach line that grows diagrams", DATA),
+                B.Panel(shadow(), r"triangles, cast as the shadow of a hull", YES),
+                B.Panel(B.row(pix.tick(1.4), B.arrow(), B.pic("polytope", 2.4), buff=0.9), r"get the test right, and the structure follows", GREY_A),
+            ])
         self.clear_scene()
 
     def references(self):

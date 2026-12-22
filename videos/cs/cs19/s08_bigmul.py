@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs19.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, grid_table, load,
                                    mono, words)
@@ -24,21 +28,6 @@ class BigMul(WatchScene):
     def numbers(self):
         d = load("fft")
         p, q, r = d["poly"]
-        head = label(r"An integer is a polynomial at $x = 10$", font_size=34).to_edge(UP, buff=0.3)
-        eqs = VGroup(
-            MathTex(r"321 = 1 + 2x + 3x^2 \big|_{x=10}, \qquad 54 = 4 + 5x \big|_{x=10}", font_size=32),
-            MathTex(rf"(1 + 2x + 3x^2)(4 + 5x) = {r[0]} + {r[1]}x + {r[2]}x^2 + {r[3]}x^3", font_size=32,
-                    color=YES),
-            MathTex(rf"\text{{carry: }} {r[0]} + {r[1]} \cdot 10 + {r[2]} \cdot 100 + {r[3]} \cdot 1000 = 17334 = "
-                    r"321 \times 54", font_size=32, color=HEAD),
-        ).arrange(DOWN, buff=0.4).next_to(head, DOWN, buff=0.6)
-        steps = VGroup(
-            label(r"1. \ write each number's digits as coefficients \ (in practice, \ blocks of 4 digits)",
-                  font_size=21, color=GREY_A),
-            label(r"2. \ FFT both, \ multiply pointwise, \ inverse FFT: \ the convolution of the digits",
-                  font_size=21, color=GREY_A),
-            label(r"3. \ round to integers, \ and carry", font_size=21, color=GREY_A),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.22).to_edge(DOWN, buff=0.6)
         with self.voiceover(
             "An integer is a polynomial evaluated at the digit base. <bookmark mark='a'/> Three hundred and twenty-"
             "one has coefficients one, two and three in increasing powers of ten. <bookmark mark='b'/> Multiplying by"
@@ -49,13 +38,13 @@ class BigMul(WatchScene):
             'belong to its end-to-end time. Each timed integer result is independently compared with exact '
             'multiplication.'
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, e in zip("abc", eqs):
-                vo.wait_until(mk)
-                self.play(FadeIn(e))
-            vo.wait_until("d")
-            self.play(FadeIn(steps))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(pix.math("321", DATA, 150), pix.math("=", WHITE, 110), pix.math(r"P(10)", HEAD, 150), buff=0.6), r"a number is a polynomial at $x = 10$", HEAD),
+                B.Panel(B.row(pix.math("321", DATA, 130), B.arrow(), pix.cells(("1", "2", "3"), color=DATA, names=("$1$", "$x$", "$x^2$"), side=1.3, size=70), buff=0.8), r"its digits are the coefficients", GREY_A),
+                B.Panel(pix.cells([str(v) for v in r], color=YES, names=("$1$", "$x$", "$x^2$", "$x^3$"), side=1.6, size=76), r"times $4 + 5x$: multiply the polynomials", YES),
+                B.Panel(B.row(pix.cells([str(v) for v in r], color=GREY_B, side=1.0, size=52), B.arrow(), pix.math(r"17{,}334", HEAD, 140), buff=0.7), r"then carry", HEAD),
+                B.Panel(B.row(*[x for t, c in ((r"digits", DATA), (r"FFT", LAM), (r"multiply", YES), (r"back", LAM), (r"carry", HEAD)) for x in (pix.box(t, c, 46), B.arrow(0.6))][:-1], buff=0.15), r"in practice: four digits at a time, and checked", GREY_A),
+            ])
         self.clear_scene()
 
     def precision(self):

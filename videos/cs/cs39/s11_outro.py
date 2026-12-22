@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer import narration_credit
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs39.common import (BG, DATA, HEAD, KERN, LAM, NO, PART, YES)
@@ -130,22 +134,19 @@ class Outro(WatchScene):
         self.clear_scene()
 
     def next_time(self):
-        nxt = label(r"Next: \ Part 40, \ Software Engineering", font_size=40).to_edge(UP, buff=0.6)
-        items = VGroup(*[label(t, font_size=26, color=c) for t, c in (
-            (r"Parnas' information hiding, \ and one change rippling through", HEAD),
-            (r"abstraction, \ contracts, \ behavioural subtyping", YES),
-            (r"this repository's own dependency graph, \ measured", LAM),
-            (r"testing, \ flakiness, \ Brooks' and Conway's laws", NO))]).arrange(DOWN, buff=0.35)
-        q = label(r"Act VIII: \ Building Software", font_size=26, color=GREY_A).to_edge(DOWN, buff=0.8)
         with self.voiceover(
             "That ends Act Seven, Many Machines. Next time, Part 40 opens Act Eight, Building Software, with "
-            "software engineering: Parnas' information hiding, contracts and subtyping, testing and flaky tests, "
-            "Brooks' and Conway's laws, and the dependency graph of the very repository that built this series, "
+            "software engineering: <bookmark mark='a'/> Parnas' information hiding, contracts and subtyping, <bookmark mark='b'/> testing and flaky tests, "
+            "<bookmark mark='c'/> Brooks' and Conway's laws, <bookmark mark='d'/> and the dependency graph of the very repository that built this series, "
             "measured."
-        ):
-            self.play(FadeIn(nxt), LaggedStart(*[FadeIn(i) for i in items], lag_ratio=0.3))
-            self.play(FadeIn(q))
-        self.wait(0.5)
+        ) as vo:
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(B.pic("blocks_tower", 2.6), D.wrench(2.0), buff=1.0), r"next: Act VIII, Building Software", HEAD),
+                B.Panel(B.row(*[VGroup(b := pix.box("", KERN, 40, w=2.2, h=2.2), B.pic("lock", 1.1).move_to(b)) for _ in range(3)], buff=0.6), r"modules that keep secrets", YES),
+                B.Panel(B.row(pix.tick(1.1), pix.tick(1.1), pix.cross(1.0), pix.tick(1.1), pix.math("?", HEAD, 150), buff=0.6), r"tests, and tests that change their minds", NO),
+                B.Panel(B.row(B.people(3, DATA, h=1.6), B.arrow(), B.people(9, DATA, h=0.9, cols=3), B.arrow(), B.pic("hourglass", 2.0), buff=0.5), r"Brooks: more people, later still", NO),
+                B.Panel(B.row(B.pic("graph", 2.8), buff=0), r"and this course's own code, measured", LAM),
+            ])
         self.clear_scene()
 
     def references(self):

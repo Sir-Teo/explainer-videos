@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs25.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, grid_table, mono)
 
@@ -17,34 +21,29 @@ class Frontier(WatchScene):
                             r"solve equations in?", lit=(1978, 2025), extra=((1978, r"Denef--Lipshitz"), (2024, r"Koymans--Pagano")), part=PART, said="Chapter fifteen, the frontier. Hilbert's tenth problem over other rings.")
 
     def rings(self):
-        head = label(r"Settled in 2024--25: \ every ring of integers", font_size=32).to_edge(UP, buff=0.35)
-        ex = VGroup(
-            MathTex(r"\mathbb{Z}[i] = \{a + bi\}", font_size=32, color=DATA),
-            MathTex(r"\mathbb{Z}[\sqrt 2] = \{a + b\sqrt 2\}", font_size=32, color=DATA),
-            MathTex(r"\mathbb{Z}[\sqrt[3]{2}],\ \mathbb{Z}[\zeta_7],\ \ldots", font_size=32, color=DATA),
-        ).arrange(RIGHT, buff=0.7).next_to(head, DOWN, buff=0.45)
-        lines = VGroup(
-            label(r"the question: \ do polynomial equations with coefficients in $\mathcal{O}_K$ have solutions in "
-                  r"$\mathcal{O}_K$?", font_size=21, color=WHITE),
-            label(r"the strategy \ (Denef and Lipshitz, \ 1978): \ show $\mathbb{Z}$ is \textbf{Diophantine} inside "
-                  r"$\mathcal{O}_K$, \ then use Matiyasevich", font_size=21, color=GREY_A),
-            label('earlier all-field result conditional on Shafarevich-group finiteness (Mazur--Rubin, 2010)', font_size=21, color=GREY_A),
-            label(r"Koymans and Pagano \ (December 2024): \ \textbf{unconditionally}, \ for every number field", font_size=22,
-                  color=HEAD),
-            label(r"their tool: \ elliptic curves that gain no rank in a quadratic extension, \ found with additive "
-                  r"combinatorics \ (Green--Tao)", font_size=21, color=LAM),
-            label(r"independently: \ Alp\"oge, \ Bhargava, \ Ho and Shnidman \ (2025), \ by a different route",
-                  font_size=21, color=DATA),
-            label('infinite commutative unital rings finitely generated as $\\mathbb Z$-algebras; effective presentations', font_size=22, color=NO),
-        ).arrange(DOWN, buff=0.24).next_to(ex, DOWN, buff=0.4)
+        def lattice(n=2):
+            return VGroup(Line(LEFT * 2.3, RIGHT * 2.3, stroke_width=3, color=GREY_C), Line(DOWN * 1.7, UP * 1.7, stroke_width=3, color=GREY_C),
+                          *[Dot([0.9 * a, 0.7 * b, 0], radius=0.13, color=DATA) for a in range(-n, n + 1) for b in range(-n, n + 1)])
+        
+        
+        def elliptic():
+            # y^2 = x^3 - x + 1
+            f = lambda x: np.sqrt(max(x ** 3 - x + 1, 0))
+            a = -1.3247
+            return VGroup(*[VMobject(stroke_width=7, color=LAM).set_points_smoothly([[x, s * f(x) * 0.8, 0] for x in np.concatenate([a + 0.6 * np.linspace(0, 1, 12) ** 2, np.linspace(a + 0.7, 1.7, 14)])]) for s in (1, -1)])
         with self.voiceover(
             "Hilbert's tenth extends to effectively presented rings of integers. <bookmark mark='a'/> For a number field K, ask for solutions in its ring of integers, with coefficients in that ring. <bookmark mark='b'/> A Diophantine definition of the ordinary integers transfers undecidability. <bookmark mark='c'/> Earlier all-field conditional results used conjectural finiteness of Shafarevich groups, not merely an unspecified elliptic-curve claim. <bookmark mark='d'/> Koymans and Pagano's December 2024 work gives an unconditional result for every number field. <bookmark mark='e'/> Their tools include elliptic rank stability and additive combinatorics. <bookmark mark='f'/> Independently, Alpoge, Bhargava, Ho and Shnidman's 2025 work uses positive-rank abelian varieties stable in quadratic extensions. The two routes should not be conflated. <bookmark mark='g'/> Combined with earlier reductions, Hilbert's tenth is undecidable over every infinite commutative unital ring finitely generated as a Z algebra, with an effective presentation."
         ) as vo:
-            self.play(FadeIn(head), LaggedStart(*[FadeIn(e) for e in ex], lag_ratio=0.3))
-            for mk, ln in zip("abcdefg", lines):
-                vo.wait_until(mk)
-                self.play(FadeIn(ln, shift=UP * 0.1))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcdefg", [
+                B.Panel(B.row(pix.math(r"\mathbb{Z}", YES, 170), B.arrow(), pix.math(r"\mathcal{O}_K", HEAD, 170), pix.math("?", HEAD, 150), buff=0.8), r"Hilbert's tenth, in other number systems", HEAD),
+                B.Panel(B.row(lattice(), pix.math(r"a + bi", DATA, 130), buff=1.2), r"for example, the Gaussian integers", WHITE),
+                B.Panel(B.row(pix.math(r"\mathbb{Z} \subset \mathcal{O}_K", GREY_A, 130), pix.box(r"Diophantine?", HEAD, 56), buff=0.9), r"pick out the plain integers by a polynomial", GREY_A),
+                B.Panel(B.row(pix.box(r"conjecture", GREY_B, 60), B.arrow(), pix.box(r"undecidable", NO, 60), buff=0.7), r"until 2024 it leaned on a conjecture", GREY_A),
+                B.Panel(B.row(pix.math(r"\forall K", HEAD, 170), pix.box(r"undecidable", NO, 70), buff=0.9), r"Koymans and Pagano: every number field", HEAD),
+                B.Panel(B.row(elliptic(), pix.cells(("5", "11", "17", "23", "29"), color=LAM, side=0.95, size=46), buff=1.1), r"with elliptic curves, and patterns in the primes", LAM),
+                B.Panel(B.row(B.named(B.arrow(3.0, HEAD), r"one route", HEAD, 50), B.named(B.arrow(3.0, DATA), r"another, 2025", DATA, 50), buff=1.0), r"found twice, independently", DATA),
+                B.Panel(B.row(pix.box(r"finitely generated rings", NO, 60), pix.cross(1.2), buff=0.8), r"so no process for any infinite one of these", NO),
+            ])
         self.clear_scene()
 
     def rationals(self):
@@ -108,27 +107,18 @@ class Frontier(WatchScene):
         self.clear_scene()
 
     def open_(self):
-        head = label(r"Open problems", font_size=34).to_edge(UP, buff=0.35)
-        items = VGroup(
-            label(r"1. \ Is Hilbert's tenth problem decidable over $\mathbb{Q}$?", font_size=22, color=WHITE),
-            label(r"2. \ Is Post's correspondence problem decidable for 3 dominoes? \ For 4?", font_size=22,
-                  color=WHITE),
-            label(r"3. \ Is there a \textit{natural} recognizable problem strictly between decidable and halting?",
-                  font_size=22, color=WHITE),
-            label('4. What is the least $n$ whose step busy beaver $S(n)$ ZFC cannot determine?', font_size=22, color=WHITE),
-            label(r"5. \ Is the Collatz conjecture provable in Peano arithmetic, \ if it is true?", font_size=22,
-                  color=WHITE),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).next_to(head, DOWN, buff=0.5)
-        star = label(r"$\bigstar$ \ the part's research problem takes the second, \ for three dominoes",
-                     font_size=22, color=GREY_A).to_edge(DOWN, buff=0.5)
+        def domino(a, b):
+            return VGroup(pix.box(rf"\texttt{{{a}}}", DATA, 56, w=1.5, h=1.15), pix.box(rf"\texttt{{{b}}}", LAM, 56, w=1.5, h=1.15)).arrange(DOWN, buff=0.05)
         with self.voiceover(
             "Five open problems from this part. <bookmark mark='a'/> Hilbert's tenth over the rationals. <bookmark mark='b'/> Post's problem for three or four dominoes. <bookmark mark='c'/> Convincing natural intermediate computably enumerable degrees, with naturalness understood informally. <bookmark mark='d'/> The exact point where set theory loses track of the busy beaver. <bookmark mark='e'/> And whether the Collatz conjecture, if true, can be proved from the ordinary axioms of arithmetic. <bookmark mark='f'/> This part's research problem takes the second, for three dominoes."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, it in zip("abcde", items):
-                vo.wait_until(mk)
-                self.play(FadeIn(it, shift=RIGHT * 0.1))
-            vo.wait_until("f")
-            self.play(FadeIn(star))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.row(B.pic("light_bulb", 2.8), label("?", font_size=180, color=HEAD), buff=0.7), r"five open problems", HEAD),
+                B.Panel(B.row(pix.math(r"p(\vec{x}) = 0,\ \ \vec{x} \in \mathbb{Q}", DATA, 130), pix.math("?", HEAD, 150), buff=0.5), r"Hilbert's tenth, for fractions", WHITE),
+                B.Panel(B.row(*[domino(a, b) for a, b in (("ab", "a"), ("b", "ab"), ("a", "ba"))], pix.math("?", HEAD, 150), buff=0.4), r"Post's problem with three dominoes", WHITE),
+                B.Panel(B.row(pix.box(r"decidable", YES, 56), pix.math("?", HEAD, 170), pix.box(r"halting", NO, 56), buff=0.8), r"something natural in between", WHITE),
+                B.Panel(B.row(pix.math(r"S(n)", HEAD, 160), D.book(2.0, GREY_B), pix.math("?", HEAD, 150), buff=0.8), r"where does set theory lose the busy beaver?", WHITE),
+                B.Panel(B.row(*[x for v in ("7", "22", "11", "34", r"\cdots", "1") for x in (pix.math(v, DATA if v != "1" else YES, 90), B.arrow(0.6))][:-1], buff=0.15), r"if Collatz is true, can we prove it?", WHITE),
+                B.Panel(B.row(*[domino(a, b) for a, b in (("ab", "a"), ("b", "ab"), ("a", "ba"))], B.pic("clipboard", 2.2), buff=0.5), r"the research problem: three dominoes", GREY_A),
+            ])
         self.clear_scene()

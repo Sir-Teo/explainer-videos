@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 import numpy as np
 
 from explainer.cs import *  # noqa: F403
@@ -25,18 +29,6 @@ class FftTwo(WatchScene):
         self.chapter(6, r"The FFT, \ II: \ butterflies", r"What does the recursion look like unrolled?", lit=(1965,), extra=((1965, r"Cooley and Tukey"), (1984, r"Gauss's notes found")), part=PART, said="Chapter six. The fast Fourier transform, part two: butterflies.")
 
     def history(self):
-        head = label(r"Twice discovered", font_size=34).to_edge(UP, buff=0.3)
-        pts = VGroup(
-            label(r"c. 1805: \ Carl Friedrich Gauss interpolates the orbits of the asteroids Pallas and Juno, \\ "
-                  r"and splits the sums exactly this way; \ published after his death, \ in Latin", font_size=21,
-                  color=GREY_A),
-            label(r"1963: \ John Tukey, \ at President Kennedy's science advisory committee, \\ describes the idea "
-                  r"to Richard Garwin of IBM", font_size=21, color=GREY_A),
-            label(r"the motive: \ detecting Soviet nuclear tests from seismometer readings, \ fast", font_size=21,
-                  color=HEAD),
-            label(r"1965: \ James Cooley programs it; \ Cooley and Tukey publish", font_size=22, color=YES),
-            label(r"1984: \ Heideman, \ Johnson and Burrus trace it back to Gauss", font_size=21, color=LAM),
-        ).arrange(DOWN, buff=0.4).next_to(head, DOWN, buff=0.6)
         with self.voiceover(
             "The FFT has a history of rediscovery. <bookmark mark='a'/> Gauss used an equivalent decomposition around"
             " 1805 in trigonometric interpolation; his notes appeared posthumously. <bookmark mark='b'/> In the early"
@@ -46,11 +38,14 @@ class FftTwo(WatchScene):
             "accessible. <bookmark mark='e'/> Heideman, Johnson and Burrus later documented Gauss's earlier work. The"
             ' mathematics is the same recursive factorization, even when the application and implementation differ.'
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, p in zip("abcde", pts):
-                vo.wait_until(mk)
-                self.play(FadeIn(p))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(B.pic("wave", 2.4), B.arrow(), B.pic("spectrum", 2.4), buff=0.8), r"an idea found more than once", HEAD),
+                B.Panel(B.row(pix.orbit(2.6), B.named(label(r"Gauss", font_size=90, color=HEAD), r"about 1805", GREY_A, 56), buff=1.0), r"for the orbits of asteroids; then forgotten", GREY_A),
+                B.Panel(B.row(D.person(2.4, DATA), B.pic("speech", 2.0), D.person(2.4, YES), buff=0.7), r"Tukey describes it to a colleague", GREY_A),
+                B.Panel(B.row(B.pic("impulse", 2.4), D.magnifier(0.9), buff=0.9), r"Garwin sees a use: reading seismographs", HEAD),
+                B.Panel(B.row(B.named(label(r"Cooley and Tukey", font_size=84, color=YES), r"1965", GREY_A, 60), B.pic("code_page", 2.2), buff=0.9), r"programmed, published, everywhere", YES),
+                B.Panel(B.row(D.book(2.0, LAM), B.arrow().rotate(PI), D.magnifier(0.9), buff=0.8), r"and later traced back to Gauss", LAM),
+            ])
         self.clear_scene()
 
     def butterflies(self):

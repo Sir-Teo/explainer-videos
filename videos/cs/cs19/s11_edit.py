@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs19.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, grid_table, load,
                                    mono, words)
@@ -17,20 +21,11 @@ class Edit(WatchScene):
                                    (1974, r"Wagner and Fischer")), part=PART, said="Chapter ten. Edit distance.")
 
     def recurrence(self):
-        head = label(r"Insert, \ delete, \ substitute", font_size=34).to_edge(UP, buff=0.3)
-        pts = VGroup(
-            label(r"the fewest single-character edits turning one string into another \ (Levenshtein, \ 1965)",
-                  font_size=22, color=GREY_A),
-            label(r"subproblem: \ $D(i, j)$, \ the distance between the first $i$ letters of $a$ and the first $j$ "
-                  r"of $b$", font_size=22, color=HEAD),
-            MathTex(r"D(i, j) = \min \begin{cases} D(i-1, j) + 1 & \text{delete } a_i \\ D(i, j-1) + 1 & "
-                    r"\text{insert } b_j \\ D(i-1, j-1) + [a_i \ne b_j] & \text{substitute, or match} \end{cases}",
-                    font_size=34, color=YES),
-            label(r"the last letters must be dealt with somehow: \ these are the only three ways", font_size=21,
-                  color=GREY_A),
-            label('$nm$ interior updates; $(n+1)(m+1)$ allocated cells', font_size=23, color=LAM),
-        ).arrange(DOWN, buff=0.35).next_to(head, DOWN, buff=0.6)
-        boundary=MathTex(r"D(i,0)=i,\qquad D(0,j)=j",font_size=27,color=DATA).to_edge(DOWN,buff=.35)
+        def step3():
+            sq = lambda x, y, t, c: VGroup(Square(1.5, stroke_width=4, stroke_color=c, fill_color=c, fill_opacity=0.15), MathTex(t, font_size=60, color=c)).move_to([x, y, 0])
+            g = VGroup(sq(0, 2.2, "", HEAD), sq(2.6, 2.2, "", NO), sq(0, 0, "", YES), sq(2.6, 0, "?", WHITE))
+            g.add(Arrow([0.75, 1.5, 0], [1.9, 0.7, 0], buff=0.05, stroke_width=8, color=HEAD), Arrow([2.6, 1.45, 0], [2.6, 0.75, 0], buff=0.0, stroke_width=8, color=NO), Arrow([0.75, 0, 0], [1.85, 0, 0], buff=0.0, stroke_width=8, color=YES))
+            return g
         with self.voiceover(
             "Use unit-cost insertion, deletion and substitution. <bookmark mark='a'/> Levenshtein distance is the "
             "fewest such edits turning one string into the other. <bookmark mark='b'/> State D of i comma j compares "
@@ -40,12 +35,14 @@ class Edit(WatchScene):
             "predecessor costs; a match costs zero. <bookmark mark='e'/> There are n times m interior updates and n "
             'plus one times m plus one allocated table cells. These counts distinguish work from boundary storage.'
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, p in zip("abcde", pts):
-                vo.wait_until(mk)
-                self.play(FadeIn(p))
-                if mk == "b": self.play(FadeIn(boundary))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(*[pix.box(t, c, 58) for t, c in ((r"insert", YES), (r"delete", NO), (r"substitute", HEAD))], buff=0.6), r"three ways to change a word", HEAD),
+                B.Panel(B.row(pix.mono("kitten", DATA, 80), B.arrow(), pix.mono("sitting", LAM, 80), pix.math("3", HEAD, 170), buff=0.6), r"the fewest edits between two strings", GREY_A),
+                B.Panel(B.row(pix.grid([[1] * 6] + [[1] + [0] * 5] * 3, on=DATA, side=0.65), pix.math(r"D(i, j)", HEAD, 130), buff=1.0), r"compare the first $i$ letters with the first $j$", HEAD),
+                B.Panel(step3(), r"the last step: only three ways in", YES),
+                B.Panel(B.row(pix.math(r"\min", YES, 130), pix.over(pix.math(r"\text{left} + 1", YES, 70), pix.math(r"\text{up} + 1", NO, 70), pix.math(r"\text{diagonal} + 0 \text{ or } 1", HEAD, 70), buff=0.35, align=LEFT), buff=0.7), r"take the cheapest", YES),
+                B.Panel(B.row(pix.grid([[1] * 6] * 4, on=LAM, side=0.65), pix.math(r"n \times m", LAM, 130), buff=1.0), r"and fill in the table", LAM),
+            ])
         self.clear_scene()
 
     def table(self):

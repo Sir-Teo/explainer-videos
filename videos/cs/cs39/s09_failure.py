@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 import math
 
 from explainer.cs import *  # noqa: F403
@@ -24,20 +28,12 @@ class Failure(WatchScene):
                                                      (2022, r"Huang et al.: \ metastable failures")), part=PART, said="Chapter eight. Failure at scale.")
 
     def kinds(self):
-        head = label(r"Failures are not independent", font_size=36).to_edge(UP, buff=0.3)
-        lines = VGroup(
-            wrapped_label(r"with 100{,}000 disks of a 1\% annual failure rate, \ about 3 fail every day: \ failure is "
-                          r"the normal state, \ and recovery must be automatic", 12.4, font_size=22, color=WHITE),
-            wrapped_label(r"\textbf{correlated failures}: \ a power distribution unit, \ a top-of-rack switch, \ a "
-                          r"bad configuration pushed everywhere at once, \ a leap second: \ replicas must sit in "
-                          r"different failure domains, \ and changes must roll out slowly", 12.4, font_size=22,
-                          color=NO),
-            wrapped_label(r"\textbf{gray failure}: \ a machine that is slow, \ or fails only some requests, \ passes "
-                          r"its health checks while users suffer: \ the observer and the user disagree", 12.4,
-                          font_size=22, color=KERN),
-            wrapped_label(r"\textbf{metastable failure}: \ a trigger passes, \ but the system stays down, \ held there "
-                          r"by its own reaction to the trigger", 12.4, font_size=22, color=HEAD),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.38).next_to(head, DOWN, buff=0.55)
+        def valley():
+            # two valleys: a push takes the system from the good one into the bad one
+            f = lambda x: 0.09 * (x * x - 4) ** 2 * 0.55 - 0.32 * x
+            a, b = min(np.linspace(-3, 0, 200), key=f), min(np.linspace(0, 3, 200), key=f)
+            return VGroup(FunctionGraph(f, x_range=[-3.0, 3.1], stroke_width=8, color=GREY_B), Circle(radius=0.24, stroke_width=4, color=YES).move_to([a, f(a) + 0.28, 0]), Dot([b, f(b) + 0.28, 0], radius=0.24, color=NO),
+                          CurvedArrow([a + 0.2, f(a) + 0.7, 0], [b - 0.3, f(b) + 0.85, 0], angle=-1.6, color=HEAD, stroke_width=7))
         with self.voiceover(
             "At scale, failure stops being an event and becomes a rate. <bookmark mark='a'/> A hundred thousand "
             "disks failing at one percent a year means about three every day. Recovery has to be automatic, and so "
@@ -48,11 +44,13 @@ class Failure(WatchScene):
             "pass their health checks. <bookmark mark='d'/> And metastable failures, named in 2022, are the "
             "strangest: the trigger passes, but the system stays down, held there by its own reaction."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, l in zip("abcd", lines):
-                vo.wait_until(mk)
-                self.play(FadeIn(l))
-        self.wait(0.4)
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(*[D.server_rack(2.6) for _ in range(5)], B.pic("explosion", 1.8), buff=0.3), r"failure becomes a rate", HEAD),
+                B.Panel(B.row(pix.math(r"\frac{100{,}000 \times 1\%}{365} \approx 3", WHITE, 120), B.pic("disc", 2.2), buff=0.8), r"three dead disks a day", WHITE),
+                B.Panel(pix.graph({"p": (0, 1.3), "a": (-2.4, -0.8), "b": (-0.8, -0.8), "c": (0.8, -0.8), "d": (2.4, -0.8)}, ["pa", "pb", "pc", "pd"], names={"p": r"power", "a": "", "b": "", "c": "", "d": ""}, lit=("p", "a", "b", "c", "d"), hue=NO, r=0.55, size=40), r"one power unit takes many machines with it", NO),
+                B.Panel(B.row(B.named(pix.tick(1.2), r"health check", YES, 52), B.named(B.pic("hourglass", 2.0), r"its users", NO, 52), buff=1.7), r"gray failure: well, says the machine", KERN),
+                B.Panel(B.row(valley(), buff=0), r"metastable: the push is over, and it stays down", HEAD),
+            ])
         self.clear_scene()
 
     def metastable(self):
@@ -102,19 +100,6 @@ class Failure(WatchScene):
         self.clear_scene()
 
     def practice(self):
-        head = label(r"Breaking things on purpose", font_size=36).to_edge(UP, buff=0.3)
-        lines = VGroup(
-            wrapped_label(r"\textbf{chaos engineering}: \ Netflix's Chaos Monkey \ (2011) \ kills production machines "
-                          r"at random during working hours, \ so recovery is exercised daily", 12.4, font_size=22,
-                          color=YES),
-            wrapped_label(r"\textbf{game days} and disaster-recovery tests: \ fail a whole datacenter, \ on purpose", 12.4,
-                          font_size=22, color=HEAD),
-            wrapped_label(r"\textbf{blameless post-mortems}: \ published accounts of real outages \ (cloud providers, \ "
-                          r"2010s--2020s) \ show the same causes again and again: \ configuration changes, \ "
-                          r"retries, \ expired certificates, \ dependency loops", 12.4, font_size=22, color=KERN),
-            wrapped_label(r"and the lesson of Part 38: \ the code that runs only during failures is the code that "
-                          r"has been tested least", 12.4, font_size=22, color=NO),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.38).next_to(head, DOWN, buff=0.55)
         with self.voiceover(
             "Because failure is constant, the large operators practise it. <bookmark mark='a'/> Netflix's Chaos "
             "Monkey, from 2011, kills machines in production, at random, during working hours, so that recovery is "
@@ -125,11 +110,13 @@ class Failure(WatchScene):
             "thing that failed. <bookmark mark='d'/> It is the lesson of our Raft campaign at datacenter scale: the "
             "code that runs only during failures is the least tested code in the system."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, l in zip("abcd", lines):
-                vo.wait_until(mk)
-                self.play(FadeIn(l))
-        self.wait(0.4)
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.server_rack(2.8), B.pic("explosion", 2.2), buff=0.9), r"so they practise", HEAD),
+                B.Panel(B.row(B.pic("dice", 2.0), B.arrow(), D.server_rack(2.8), pix.cross(1.0), buff=0.7), r"Chaos Monkey: switch one off, in working hours", YES),
+                B.Panel(B.row(*[D.server_rack(2.6) for _ in range(6)], pix.cross(1.4), buff=0.25), r"game day: lose the whole datacenter, on purpose", HEAD),
+                B.Panel(B.row(*[pix.box(t, KERN, 46) for t in (r"a config change", r"a retry storm", r"an expired certificate")], buff=0.35), r"the post-mortems name the same few causes", KERN),
+                B.Panel(B.row(pix.code("on_failure():", "    ...", color=NO, size=64), pix.math("?", HEAD, 160), buff=0.8), r"the code that runs least is tested least", NO),
+            ])
         self.clear_scene()
 
     def nines(self):

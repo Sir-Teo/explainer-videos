@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs26.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, fit_right)
 
@@ -55,23 +59,20 @@ class Ladner(WatchScene):
         self.clear_scene()
 
     def candidates(self):
-        head = label(r"The suspects", font_size=34).to_edge(UP, buff=0.35)
-        lines = VGroup(
-            label('factoring / discrete-log decision variants: NP $\\cap$ coNP; related crypto assumptions are distinct', font_size=22, color=HEAD),
-            label(r"\textbf{graph isomorphism}: \ quasi-polynomial \ (Babai, 2015); \ not NP-complete unless the "
-                  r"hierarchy collapses", font_size=22, color=DATA),
-            label(r"\textbf{minimum circuit size}: \ is this truth table computed by a circuit of size $s$? \ "
-                  r"(chapter 16)", font_size=22, color=LAM),
-            label('none is proved intermediate; each might be in P; NP-completeness has problem-specific consequences',
-                  font_size=22, color=NO),
-            label('Bulatov / Zhuk (2017): for each fixed finite constraint language on a finite domain, CSP is P or NP-complete', font_size=21, color=YES),
-        ).arrange(DOWN, buff=0.35).next_to(head, DOWN, buff=0.55)
+        def star5(r=1.4):
+            # the five-cycle drawn as a star: the same graph
+            pts = [r * np.array([np.sin(TAU * k / 5), np.cos(TAU * k / 5), 0]) for k in range(5)]
+            return VGroup(*[Line(pts[k], pts[(k + 2) % 5], stroke_width=5, color=GREY_B) for k in range(5)],
+                          *[Circle(radius=0.3, color=LAM, stroke_width=4, fill_color=BLACK, fill_opacity=1).move_to(p) for p in pts])
         with self.voiceover(
             "Several natural problems motivate the question. <bookmark mark='a'/> Suitable decision versions of factoring and discrete logarithm lie in NP intersect coNP. RSA inversion and Diffie-Hellman assumptions are related to those searches, but should not be described as proved equivalent to them. <bookmark mark='b'/> Graph isomorphism has a quasipolynomial algorithm and cannot be NP-complete under standard reductions unless the polynomial hierarchy collapses. <bookmark mark='c'/> The minimum circuit size problem is another candidate: given a full truth table, is there a small circuit computing it? <bookmark mark='d'/> None of these is proved intermediate; each might still be in P. Their possible NP-completeness has different known consequences. <bookmark mark='e'/> In contrast, Bulatov and Zhuk proved a dichotomy for each FIXED finite constraint language over a finite domain: its decision CSP is in P or NP-complete. The fixed-template condition matters."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, ln in zip("abcde", lines):
-                vo.wait_until(mk)
-                self.play(FadeIn(ln, shift=UP * 0.1))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(pix.box(r"P", YES, 80), pix.math(r"?", HEAD, 200), pix.box(r"NP-complete", NO, 70), buff=0.9), r"the suspects in between", HEAD),
+                B.Panel(B.row(pix.math(r"8633 = 89 \times 97", HEAD, 130), B.pic("lock", 2.0), buff=0.9), r"factoring", HEAD),
+                B.Panel(B.row(pix.ring(5, 1.4, color=DATA), pix.math(r"\cong\,?", WHITE, 130), star5(), buff=0.8), r"the same graph, drawn differently?", DATA),
+                B.Panel(B.row(pix.bits("0110100110010110", size=60), B.arrow(), pix.box(r"smallest circuit?", LAM, 60), buff=0.6), r"minimum circuit size", LAM),
+                B.Panel(B.row(*[B.named(pix.math(t, NO, 110), r"no proof", GREY_A, 48) for t in (r"\in \mathsf{P}\,?", r"\text{complete}?")], buff=1.6), r"none of them has been placed", NO),
+                B.Panel(B.row(pix.box(r"P", YES, 90), pix.math(r"\text{or}", WHITE, 80), pix.box(r"NP-complete", NO, 80), buff=0.7), r"constraint problems: never in between (2017)", YES),
+            ])
         self.clear_scene()

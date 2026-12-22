@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 import numpy as np
 
 from explainer.cs import *  # noqa: F403
@@ -31,17 +35,6 @@ class History(WatchScene):
 
     # ------------------------------------------------------------------
     def machines(self):
-        head = label(r"Relays, \ then tubes", font_size=38).to_edge(UP, buff=0.35)
-        rows = VGroup()
-        for i, (y, name, what) in enumerate(MACHINES):
-            r = VGroup(label(str(y), font_size=30, color=HIST), label(name, font_size=28, color=CTRL),
-                       label(what, font_size=24, color=GREY_A))
-            r[0].move_to([-6.0, 2.1 - 0.85 * i, 0], aligned_edge=LEFT)
-            r[1].move_to([-4.6, 2.1 - 0.85 * i, 0], aligned_edge=LEFT)
-            r[2].move_to([-0.8, 2.1 - 0.85 * i, 0], aligned_edge=LEFT)
-            rows.add(r)
-        foot = note(r"shared switching logic; \ binary machines and decimal ENIAC",
-                    font_size=24, color=HEAD).to_edge(DOWN, buff=0.4)
         with self.voiceover(
             "Shannon's thesis arrived just as people started building computers from switches. "
             "<bookmark mark='a'/> In 1937 George Stibitz at Bell Labs wired a relay adder on his kitchen table. In "
@@ -52,12 +45,11 @@ class History(WatchScene):
             "and fifty kilowatts. <bookmark mark='b'/> Different countries, different purposes, mostly in secret, and "
             "all used switching logic. Many were binary, but ENIAC represented numbers in decimal."
         ) as vo:
-            self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in rows], lag_ratio=0.5), run_time=8.0)
-            vo.wait_until("b")
-            self.play(FadeIn(foot))
-        self.wait(0.3)
+            B.storyboard(self, vo, "ab", [
+                B.Panel(B.row(pix.switch(True, h=2.0), B.arrow(), D.server_rack(2.8), D.server_rack(2.8), buff=0.6), r"computers, built from switches", HEAD),
+                B.Panel(B.row(*[B.named(label(str(y), font_size=62, color=HIST), t, CTRL, 44) for y, t in ((1937, r"Stibitz"), (1941, r"Z3"), (1942, r"Atanasoff"), (1944, r"Colossus"), (1945, r"ENIAC"))], buff=0.55), r"a kitchen table, then rooms full", HEAD),
+                B.Panel(B.row(B.named(pix.bits("1011", size=100), r"most of them", GREY_A, 52), B.named(pix.mono("11", COST, 100), r"ENIAC", GREY_A, 52), buff=2.0), r"binary, and one that counted in tens", HEAD),
+            ])
         self.clear_scene()
 
     # ------------------------------------------------------------------

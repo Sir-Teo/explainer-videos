@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from explainer.cs.algo import strings as SA
 from videos.cs.cs21.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, grid_table, load, mono, words)
@@ -142,47 +146,36 @@ class Align(WatchScene):
         self.clear_scene()
 
     def affine(self):
-        head = label(r"Affine gaps: \ three tables instead of one", font_size=34).to_edge(UP, buff=0.35)
-        lines = VGroup(
-            label(r"a gap of length $\ell$ costs $o + e\,\ell$: \ opening is expensive, \ extending is cheap", font_size=22,
-                  color=WHITE),
-            label(r"one table can't tell whether the cell to the left was already inside a gap", font_size=22,
-                  color=NO),
-            MathTex(r"M(i,j) = s(a_i, b_j) + \max\{M, X, Y\}(i-1, j-1)", font_size=32, color=LAM),
-            MathTex(r"X(i,j) = \max\{\, M(i-1, j) - o - e,\ \ X(i-1, j) - e \,\}", font_size=32, color=DATA),
-            MathTex(r"Y(i,j) = \max\{\, M(i, j-1) - o - e,\ \ Y(i, j-1) - e \,\}", font_size=32, color=YES),
-            label(r"Gotoh (1982): \ still $O(nm)$; \ Hirschberg's trick (Part 19) brings the memory to $O(n + m)$",
-                  font_size=22, color=HEAD),
-        ).arrange(DOWN, buff=0.3).next_to(head, DOWN, buff=0.5)
+        def three(lit=None):
+            # the three tables of affine alignment
+            g = VGroup(*[B.named(pix.grid([[1 if k == lit else 0] * 5] * 4, on=c, side=0.42), t, c, 60) for k, (t, c) in enumerate((("$M$", LAM), ("$X$", DATA), ("$Y$", YES)))])
+            return g.arrange(RIGHT, buff=1.0)
         with self.voiceover(
             "This screen illustrates affine scoring; our measured alignments use constant gap penalties. <bookmark mark='a'/> Biology, and diff, prefer one long gap to many short ones, so a gap of length l costs an opening charge plus a small charge per character. <bookmark mark='b'/> A single table can't price that, because a cell doesn't know whether its neighbour was already inside a gap. <bookmark mark='c'/> Osamu Gotoh's solution keeps three tables: M for alignments ending in a pair of characters, <bookmark mark='d'/> X for those ending in a gap in one string, <bookmark mark='e'/> and Y for a gap in the other. Moving within X or Y costs only the extension; entering them from M pays opening plus the first extension, matching the displayed o plus e times length convention. <bookmark mark='f'/> The time is still the product of the lengths, and Hirschberg's divide-and-conquer trick from Part 19 brings the memory down to linear."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(lines[0]))
-            for mk, ln in zip("abcdef", lines):
-                vo.wait_until(mk)
-                self.play(Indicate(ln, color=WHITE) if mk == "a" else FadeIn(ln, shift=UP * 0.1))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(three(), r"three tables instead of one", HEAD),
+                B.Panel(pix.over(pix.mono("GATTACA", GREY_A, 90), pix.mono("GA---CA", YES, 90), pix.math(r"o + 3e", HEAD, 90), buff=0.35), r"a gap: pay to open it, little to extend it", WHITE),
+                B.Panel(B.row(pix.cells(("?", ""), colors=[NO, HEAD], side=1.5, size=80), pix.math(r"\text{in a gap already?}", NO, 70), buff=0.9), r"one table cannot tell", NO),
+                B.Panel(B.row(three(0), pix.over(pix.mono("A", LAM, 100), pix.mono("A", LAM, 100), buff=0.45), buff=1.0), r"$M$: ends with a pair of letters", LAM),
+                B.Panel(B.row(three(1), pix.over(pix.mono("A", DATA, 100), pix.mono("-", DATA, 100), buff=0.45), buff=1.0), r"$X$: ends in a gap in one string", DATA),
+                B.Panel(B.row(three(2), pix.over(pix.mono("-", YES, 100), pix.mono("A", YES, 100), buff=0.45), buff=1.0), r"$Y$: ends in a gap in the other", YES),
+                B.Panel(B.row(B.named(pix.math(r"n \cdot m", GREY_A, 130), r"time", GREY_A, 52), B.named(pix.math(r"n + m", HEAD, 130), r"memory", HEAD, 52), buff=1.6), r"Gotoh, with Hirschberg's trick", HEAD),
+            ])
         self.clear_scene()
 
     def scale(self):
-        head = label(r"Alignment at genome scale", font_size=34).to_edge(UP, buff=0.35)
-        lines = VGroup(
-            label('a full quadratic table: \\ about $10^{19}$ cells for two human genomes', font_size=22, color=NO),
-            label('BLAST-style seed-and-extend: \\ filter candidate regions; \\ heuristic filtering can miss an optimum', font_size=22, color=DATA),
-            label(r"read aligners: \ seeds from the FM-index of chapter 9, \ then banded dynamic programming",
-                  font_size=22, color=LAM),
-            label(r"exact edit distance in $O(n^{2 - \varepsilon})$ would refute SETH \ (Backurs and Indyk, 2015; \ "
-                  r"Part 27)", font_size=22, color=HEAD),
-            label('heuristic seeds can miss matches; \\ unit-cost banded DP is exact with a valid distance bound', font_size=22, color=YES),
-        ).arrange(DOWN, buff=0.35).next_to(head, DOWN, buff=0.6)
         with self.voiceover(
             "Full pairwise tables are quadratic. <bookmark mark='a'/> Two genomes of billions of bases require on the order of ten to the nineteen cells. <bookmark mark='b'/> BLAST-style seed-and-extend filters candidate regions, which can miss an optimum. <bookmark mark='c'/> FM-indexes help find candidate seeds in read aligners. <bookmark mark='d'/> The conditional lower bound concerns exact unit-cost edit distance in the worst case; it does not rule out fast structured instances. <bookmark mark='e'/> With a valid edit-distance bound k, unit-cost dynamic programming restricted to the corresponding band is exact, in order N times the quantity k plus one work. These are scaling strategies; our measured examples use complete tables. The next chapter uses Myers' distinct insertion-and-deletion distance."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(lines[0]))
-            for mk, ln in zip("abcde", lines):
-                vo.wait_until(mk)
-                self.play(Indicate(ln, color=WHITE) if mk == "a" else FadeIn(ln, shift=UP * 0.1))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(B.pic("helix", 2.6), pix.math(r"\leftrightarrow", GREY_A, 130), B.pic("helix", 2.6), buff=0.9), r"line up two whole genomes", HEAD),
+                B.Panel(pix.math(r"10^{19} \text{ cells}", NO, 170), r"the full table is out of reach", NO),
+                B.Panel(B.row(pix.cells([""] * 9, color=GREY_B, lit=(3, 4, 5), side=0.8), B.arrow(), pix.cells([""] * 9, colors=[GREY_C] + [YES] * 7 + [GREY_C], side=0.55), buff=0.5), r"find a short seed, then grow it", DATA),
+                B.Panel(B.row(D.book(1.9, LAM), D.magnifier(0.9), B.arrow(), pix.mono("GATTACA", LAM, 76), buff=0.6), r"an index finds the seeds", LAM),
+                B.Panel(B.row(pix.math(r"n^{2-\varepsilon}", GREY_B, 150), pix.cross(1.0), buff=0.8), r"exact, for every input: probably never faster", HEAD),
+                B.Panel(B.row(pix.grid([[1 if abs(i - j) <= 1 else 0 for j in range(8)] for i in range(8)], on=YES, side=0.4), pix.math(r"n\,(k+1)", YES, 130), buff=1.1), r"within distance $k$: only a band, and exact", YES),
+            ])
         self.clear_scene()
 
 

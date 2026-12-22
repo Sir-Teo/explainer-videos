@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer import narration_credit
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs26.common import (BG, COST, CTRL, DATA, HEAD, LAM, NO, PART, YES, load, mono)
@@ -112,20 +116,16 @@ class Outro(WatchScene):
         self.clear_scene()
 
     def next_time(self):
-        nxt = label(r"Next: \ Part 27, \ Proofs and Randomness", font_size=42).to_edge(UP, buff=0.6)
-        items = VGroup(*[label(t, font_size=26, color=c) for t, c in (
-            (r"zero-knowledge: \ convincing you without telling you", DATA),
-            (r"interactive proofs: \ IP = PSPACE", YES),
-            ('the PCP theorem: constant queries, with completeness and soundness', LAM),
-            (r"why some problems are hard even to approximate", HEAD))]).arrange(DOWN, buff=0.35)
-        items.move_to(UP * 0.0)
-        q = label(r"Act V: \ limits and secrets", font_size=26, color=GREY_A).to_edge(DOWN, buff=0.8)
         with self.voiceover(
-            'Next, proofs that use randomness. Zero-knowledge protocols can convince a verifier while revealing no additional knowledge under their precise definition and assumptions. Interaction gives the class IP, equal to PSPACE. The PCP theorem uses logarithmically many random bits and a constant number of proof queries: true statements have an accepting proof, while false statements are rejected with bounded probability for every purported proof. Part 27 develops those definitions and their consequences for approximation.'
-        ):
-            self.play(FadeIn(nxt), LaggedStart(*[FadeIn(i) for i in items], lag_ratio=0.3))
-            self.play(FadeIn(q))
-        self.wait(0.5)
+            'Next, proofs that use randomness. <bookmark mark="a"/> Zero-knowledge protocols can convince a verifier while revealing no additional knowledge under their precise definition and assumptions. <bookmark mark="b"/> Interaction gives the class IP, equal to PSPACE. <bookmark mark="c"/> The PCP theorem uses logarithmically many random bits and a constant number of proof queries: true statements have an accepting proof, while false statements are rejected with bounded probability for every purported proof. <bookmark mark="d"/> Part 27 develops those definitions and their consequences for approximation.'
+        ) as vo:
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(B.pic("dice", 2.4), D.book(1.9, HEAD), buff=1.1), r"next: proofs that use randomness", HEAD),
+                B.Panel(B.row(B.pic("mask", 1.7), B.arrow(), D.person(2.4, DATA), pix.tick(1.0), buff=0.7), r"zero knowledge: convinced, and told nothing", DATA),
+                B.Panel(pix.math(r"\mathsf{IP} = \mathsf{PSPACE}", YES, 180), r"what a conversation can prove", YES),
+                B.Panel(B.row(pix.cells([""] * 9, color=GREY_B, lit=(1, 4, 7), side=0.85), D.magnifier(0.8), buff=0.7), r"PCP: check a proof by reading a few letters", LAM),
+                B.Panel(B.row(pix.math(r"\ge (1-\varepsilon)\,\text{OPT}", NO, 120), pix.cross(1.1), buff=0.8), r"and why even ``close'' can be hard", HEAD),
+            ])
         self.clear_scene()
 
     def references(self):

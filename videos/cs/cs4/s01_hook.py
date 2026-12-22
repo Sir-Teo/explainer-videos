@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 import numpy as np
 
 from explainer.cs import *  # noqa: F403
@@ -55,21 +59,16 @@ class Hook(WatchScene):
     # ------------------------------------------------------------------
     def tenth(self):
         d = load("clock")
-        prompt = VGroup(Text(">>> 0.1 + 0.2", font="DejaVu Sans Mono", font_size=40, color=CODE),
-                        Text(d["point_three"], font="DejaVu Sans Mono", font_size=40, color=NO)).arrange(
-            DOWN, aligned_edge=LEFT, buff=0.3).move_to(UP * 0.8)
-        q = label(r"Python and JavaScript: binary64 arithmetic", font_size=28, color=GREY_A).next_to(prompt, DOWN,
-                                                                                                    buff=0.8)
         with self.voiceover(
             "In Python or JavaScript, ask for zero point one plus zero point two. <bookmark mark='a'/> The answer "
             "is not zero point three. It is zero point three, then fifteen zeros, then a four. Python says so, "
-            "JavaScript says so: these expressions use binary64 floating point. Other formats can round differently. None of them is broken."
+            "JavaScript says so: these expressions use binary64 floating point. Other formats can round differently. <bookmark mark='b'/> None of them is broken."
         ) as vo:
-            self.play(FadeIn(prompt[0]))
-            vo.wait_until("a")
-            self.play(FadeIn(prompt[1]))
-            self.play(FadeIn(q))
-        self.wait(0.4)
+            B.storyboard(self, vo, "ab", [
+                B.Panel(pix.code(">>> 0.1 + 0.2", color=CODE, size=84), r"ask your computer", HEAD),
+                B.Panel(pix.code(">>> 0.1 + 0.2", d["point_three"], color=NO, size=76), r"not quite three tenths", NO),
+                B.Panel(B.row(D.laptop(3.0), pix.tick(1.4), buff=0.9), r"and nothing is broken", YES),
+            ])
         self.clear_scene()
 
     # ------------------------------------------------------------------

@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs26.common import (BG, CTRL, DATA, HEAD, LAM, NO, PART, YES, bar_chart, fit_right, grid_table,
                                    load)
@@ -109,28 +113,29 @@ class Frontier(WatchScene):
         self.clear_scene()
 
     def open_(self):
-        head = label(r"Open problems", font_size=34).to_edge(UP, buff=0.35)
-        items = VGroup(
-            label(r"1. \ P vs NP; \ NP vs coNP; \ P vs PSPACE; \ L vs P", font_size=22, color=WHITE),
-            label(r"2. \ Is MCSP NP-complete?", font_size=22, color=WHITE),
-            label(r"3. \ Is factoring, \ or graph isomorphism, \ in P?", font_size=22, color=WHITE),
-            label('4. Certify the numerical 3-SAT threshold; distinguish reported 2026 theorems from finite fits', font_size=22,
-                  color=WHITE),
-            label(r"5. \ Can time $t$ be simulated in space $t^{1/2 - \varepsilon}$, \ or even $t^{\varepsilon}$?",
-                  font_size=22, color=WHITE),
-            label('6. For P/NP families: improve a linear coefficient, or prove a superlinear bound such as $n\\log n$',
-                  font_size=22, color=WHITE),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).next_to(head, DOWN, buff=0.5)
-        star = label(r"$\bigstar$ \ the part's research problem takes a small case of the fourth", font_size=22,
-                     color=GREY_A).to_edge(DOWN, buff=0.5)
+        def nest(*items, dx=1.5, dy=0.75):
+            # classes inside classes, the smallest first
+            g = VGroup()
+            for k, (w, c) in enumerate(items):
+                e = Ellipse(width=2.0 + dx * 1.5 * k, height=1.15 + dy * k, stroke_width=5, color=c, fill_color=c, fill_opacity=0.08)
+                e.align_to(ORIGIN, DOWN)
+                t = label(w, font_size=48, color=c).move_to([0, e.get_top()[1] - (0.57 if k == 0 else 0.38), 0])
+                g.add(e, t)
+            return g
+        
+        def circuit():
+            return pix.tree(("$\\vee$", ("$\\wedge$", "$x$", "$y$"), ("$\\wedge$", "$y$", "$z$")), dx=1.0, dy=1.05, color=LAM, r=0.4, size=46)
         with self.voiceover(
             "Six directions remain. <bookmark mark='a'/> P versus NP, NP versus coNP, P versus PSPACE and L versus P. <bookmark mark='b'/> The deterministic many-one hardness of ordinary minimum circuit size. <bookmark mark='c'/> Classical polynomial-time algorithms for factoring search and graph isomorphism. <bookmark mark='d'/> Rigorous numerical characterization of the random three-SAT threshold, beyond the existence and computability reported in 2026 preprints, and distinguished from a finite fifty-percent crossing. <bookmark mark='e'/> Further time-space simulation improvements, with the model and quantifiers specified. <bookmark mark='f'/> General circuit lower bounds for suitable families in P or NP: improving a linear coefficient, such as five n, is different from proving a superlinear bound such as n log n. <bookmark mark='g'/> The starred exercise studies finite random-SAT samples with uncertainty. It does not ask you to claim an asymptotic theorem from a small fit."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, it in zip("abcdef", items):
-                vo.wait_until(mk)
-                self.play(FadeIn(it, shift=RIGHT * 0.1))
-            vo.wait_until("g")
-            self.play(FadeIn(star))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcdefg", [
+                B.Panel(B.row(B.pic("light_bulb", 2.8), label("?", font_size=180, color=HEAD), buff=0.7), r"six directions", HEAD),
+                B.Panel(nest((r"L", HEAD), (r"P", YES), (r"NP", DATA), (r"PSPACE", LAM), dy=0.72), r"which of these are really different?", WHITE),
+                B.Panel(B.row(pix.bits("01101001", size=64), B.arrow(), circuit(), pix.math(r"?", HEAD, 130), buff=0.5), r"is finding the smallest circuit NP-complete?", WHITE),
+                B.Panel(B.row(pix.math(r"8633 = {?}\times{?}", HEAD, 110), pix.box(r"P?", YES, 90), buff=0.9), r"factoring, and graph isomorphism", WHITE),
+                B.Panel(B.plot((lambda x: 1 / (1 + 2.718281828 ** (24 * (x - 0.55))), NO), w=7, h=3.0), r"random 3-SAT: where exactly is the cliff?", WHITE),
+                B.Panel(B.row(B.pic("clock", 2.0), B.arrow(), B.named(pix.cells([""] * 3, color=LAM, side=0.8), r"$t^{1/2-\varepsilon}\,?$", LAM, 70), buff=0.9), r"trade time for even less memory?", WHITE),
+                B.Panel(B.row(pix.math(r"5n", GREY_B, 150), B.arrow(), pix.math(r"n \log n", YES, 150), pix.math("?", HEAD, 150), buff=0.7), r"a circuit bound beyond a multiple of $n$", WHITE),
+                B.Panel(B.row(B.pic("hist", 2.4), B.pic("clipboard", 2.4), buff=1.1), r"the research problem: samples, with error bars", GREY_A),
+            ])
         self.clear_scene()

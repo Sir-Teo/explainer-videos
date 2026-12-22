@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 import numpy as np
 
 from explainer.cs import *  # noqa: F403
@@ -155,17 +159,6 @@ class Memory(WatchScene):
     def job(self):
         d = load("memory")
         r = d["rows"]
-        head = label(r"And on the Job?", font_size=38).to_edge(UP, buff=0.4)
-        lines = VGroup(
-            label(rf"conservative: \ {r['conservative']['cycles']:,} cycles", font_size=26, color=GREY_A),
-            label(rf"speculative: \ {r['speculative']['cycles']:,} cycles", font_size=26, color=GREY_A),
-            label(rf"wait table: \ {r['wait-table']['cycles']:,} cycles", font_size=26, color=GREY_A),
-        ).arrange(DOWN, buff=0.25).move_to(UP * 0.6)
-        why = VGroup(
-            label(rf"{d['loads']:,} loads, \ but only {d['stores']:,} stores", font_size=26, color=INF),
-            label("stores update counts, table metadata and letters; \\ no policy benefit here", font_size=26,
-                  color=HEAD),
-        ).arrange(DOWN, buff=0.2).next_to(lines, DOWN, buff=0.6)
         with self.voiceover(
             "The Job's first chapter behaves differently. <bookmark mark='a'/> All three tested disambiguation "
             "policies give the same four hundred thirty-seven thousand five hundred eighty model cycles. <bookmark "
@@ -175,10 +168,9 @@ class Memory(WatchScene):
             "independent or that memory disambiguation never matters. Different workloads expose different "
             "bottlenecks."
         ) as vo:
-            self.play(FadeIn(head))
-            self.play(LaggedStart(*[FadeIn(l) for l in lines], lag_ratio=0.3))
-            vo.wait_until("a")
-            vo.wait_until("b")
-            self.play(FadeIn(why))
-        self.wait(0.3)
+            B.storyboard(self, vo, "ab", [
+                B.Panel(B.row(D.bookshelf(2.8), D.chip(1.9), buff=1.0), r"and on the Job?", HEAD),
+                B.Panel(B.bars([(r[k]['cycles'], f"{r[k]['cycles']:,}".replace(",", "{,}"), n, c) for k, n, c in (('conservative', r"wait", GREY_B), ('speculative', r"guess", DATA), ('wait-table', r"learn", YES))], 2.0, 1.5), r"cycles: three policies, one result", GREY_A),
+                B.Panel(B.bars([(d['loads'], f"{d['loads']:,}".replace(",", "{,}"), r"loads", INF), (d['stores'], f"{d['stores']:,}".replace(",", "{,}"), r"stores", HEAD)], 2.2, 2.0), r"few stores, and no gain in these runs", HEAD),
+            ])
         self.clear_scene()

@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 import numpy as np
 
 from explainer.cs import *  # noqa: F403
@@ -58,19 +62,6 @@ class Vliw(WatchScene):
 
     # ------------------------------------------------------------------
     def idea(self):
-        head = label(r"Scheduling in hardware is expensive", font_size=36).to_edge(UP, buff=0.4)
-        costs = VGroup(
-            label(r"rename $W$ instructions a cycle: \ compare each with all the others \ $\sim W^2$", font_size=24,
-                  color=CTRL),
-            label(r"wake up: \ every result's tag compared with every waiting operand", font_size=24, color=FUNC),
-            label(r"select: \ pick the oldest ready, \ every cycle, \ in a fraction of a nanosecond", font_size=24,
-                  color=INF),
-        ).arrange(DOWN, buff=0.3, aligned_edge=LEFT).move_to(UP * 0.5)
-        alt = VGroup(
-            label(r"Very Long Instruction Word: \ the compiler packs independent operations into a bundle,", font_size=26,
-                  color=HEAD),
-            label("explicit issue groups; \\ hardware still enforces its ISA rules", font_size=26, color=HEAD),
-        ).arrange(DOWN, buff=0.15).to_edge(DOWN, buff=0.7)
         with self.voiceover(
             "Dynamic scheduling spends hardware on dependency checking, wakeup and selection. <bookmark mark='a'/> "
             "A straightforward W-wide rename stage compares destinations and sources within the incoming group, "
@@ -83,16 +74,13 @@ class Vliw(WatchScene):
             "scheduling changes where decisions are made; it does not eliminate every hardware scheduling or "
             "correctness mechanism."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, c in zip("abc", costs):
-                if mk != "a":
-                    vo.wait_until(mk)
-                self.play(FadeIn(c, shift=RIGHT * 0.1))
-                if mk == "a":
-                    vo.wait_until(mk)
-            vo.wait_until("d")
-            self.play(FadeIn(alt))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.chip(2.2), D.price_tag("$$$", 1.8, NO), buff=1.0), r"scheduling in hardware is expensive", HEAD),
+                B.Panel(B.row(pix.ring(6, 1.6, chords=[(0, 2), (0, 3), (0, 4), (1, 3), (1, 4), (1, 5), (2, 4), (2, 5), (3, 5)], color=CTRL), pix.math(r"W^2", CTRL, 190), buff=1.2), r"compare every pair, every cycle", CTRL),
+                B.Panel(B.row(*[pix.box(t, c, 46) for t, c in ((r"ready", YES), (r"waiting", GREY_C), (r"ready", YES))], B.arrow(), pix.box(r"oldest first", INF, 54), buff=0.4), r"wake the ready ones, and choose", FUNC),
+                B.Panel(B.row(pix.box(r"compiler", HEAD, 58), B.arrow(), pix.cells((r"$+$", r"$\times$", r"load", r"branch"), colors=[DATA, FUNC, YES, CTRL], side=1.6, size=48), buff=0.6), r"VLIW: the compiler packs them side by side", HEAD),
+                B.Panel(B.row(pix.box(r"when?", HEAD, 60), B.arrow(), pix.over(pix.box(r"compiler", YES, 50, w=3), pix.box(r"hardware", DATA, 50, w=3), buff=0.3), buff=0.7), r"the decisions move; they do not vanish", GREY_A),
+            ])
         self.clear_scene()
 
     # ------------------------------------------------------------------
@@ -143,20 +131,10 @@ class Vliw(WatchScene):
 
     # ------------------------------------------------------------------
     def why(self):
-        h = load("hook")["miss"]
-        head = label("Where static scheduling trades off", font_size=36).to_edge(UP, buff=0.35)
-        items = VGroup(
-            label("variable latency: \\ interlocks, stalls and other mechanisms depend on the ISA",
-                  font_size=23, color=NO),
-            label("data-dependent control: \\ branches, predicates or guarded speculation", font_size=23,
-                  color=NO),
-            label("compatibility can preserve meaning; \\ retuning may improve performance",
-                  font_size=23, color=NO),
-            label("Itanium (2001, EPIC): \\ predication, advanced loads and wider trade-offs",
-                  font_size=23, color=HIST),
-            label("used in some DSPs and accelerators; \\ workload and implementation matter",
-                  font_size=23, color=YES),
-        ).arrange(DOWN, buff=0.3, aligned_edge=LEFT).move_to(DOWN * 0.1)
+        def lanes(rows, w=0.62, h=0.42):
+            # instructions as bars in time: each row is (start, length, colour)
+            n = max(a + b for a, b, _ in rows)
+            return VGroup(*[Rectangle(width=w * b, height=h, stroke_width=0, fill_color=c, fill_opacity=0.9).move_to([w * (a + b / 2 - n / 2), -0.58 * k, 0]) for k, (a, b, c) in enumerate(rows)])
         with self.voiceover(
             "Static and dynamic scheduling make different trade-offs. <bookmark mark='a'/> Cache misses and "
             "variable execution times can invalidate a compiler's preferred timing. Depending on the ISA, "
@@ -170,12 +148,12 @@ class Vliw(WatchScene):
             "implementation choices can make static scheduling attractive, even when real systems still contain "
             "caches or variable-latency events."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, it in zip("abcde", items):
-                if mk != "a":
-                    vo.wait_until(mk)
-                self.play(FadeIn(it, shift=RIGHT * 0.1))
-                if mk == "a":
-                    vo.wait_until(mk)
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.blueprint(2.4), label(r"or", font_size=60, color=GREY_B), D.person(2.2, HEAD), buff=1.0), r"plan ahead, or decide on the day?", HEAD),
+                B.Panel(lanes([(0, 2, DATA), (0, 7, NO), (7, 2, GREY_B), (7, 2, GREY_B)]), r"one cache miss spoils the plan", NO),
+                B.Panel(B.row(B.pic("two_paths", 2.6), B.pic("dice", 2.0), buff=1.0), r"some branches are only known at run time", NO),
+                B.Panel(B.row(D.chip(1.4), pix.tick(0.9), D.chip(2.2, COST), pix.math("?", HEAD, 150), buff=0.7), r"tuned for one chip, slow on the next", NO),
+                B.Panel(B.row(pix.box(r"Itanium", HIST, 80), label(r"2001", font_size=100, color=GREY_A), buff=0.9), r"the big attempt, with many troubles", HIST),
+                B.Panel(B.row(B.named(B.pic("wave", 1.8), r"signals", YES, 48), B.named(D.gpu_board(3.0), r"accelerators", YES, 48), buff=1.6), r"still useful where the work is predictable", YES),
+            ])
         self.clear_scene()

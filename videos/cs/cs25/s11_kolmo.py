@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs25.common import (fit_right, CTRL, DATA, HEAD, LAM, NO, PART, YES, bar_chart, grid_table, load, mono, words)
 
@@ -51,27 +55,18 @@ class Kolmogorov(WatchScene):
         self.clear_scene()
 
     def invariance(self):
-        head = label('Invariance needs OPTIMAL description machines', font_size=32).to_edge(UP, buff=0.35)
-        lines = VGroup(
-            MathTex(r"C_U(x) \;\le\; C_V(x) + c_V \quad \text{for every } x", font_size=40, color=HEAD),
-            label('\\textbf{hypothesis}: optimal $U$ simulates $V$ with a fixed ADDITIVE program-length cost',
-                  font_size=22, color=WHITE),
-            label(r"the shortest $V$-program for $x$, \ prefixed by $i_V$, \ is a $U$-program for $x$: \ "
-                  r"$c_V = |i_V|$", font_size=22, color=WHITE),
-            label('two OPTIMAL plain machines: $|C_U(x)-C_V(x)|\\le c$',
-                  font_size=22, color=YES),
-            label('invariance: machine independence up to an additive constant, which can matter for short strings', font_size=22, color=DATA),
-            label('interpreter/compiler description PLUS its effective encoding and runtime convention',
-                  font_size=20, color=GREY_A),
-        ).arrange(DOWN, buff=0.3).next_to(head, DOWN, buff=0.5)
         with self.voiceover(
             "The invariance theorem requires an OPTIMAL description system. <bookmark mark='a'/> An optimal U simulates every description machine V with a fixed additive program-length cost. <bookmark mark='b'/> The interpreter or compiler description is fixed for V. <bookmark mark='c'/> Combining it with a V description of x produces a U description only that constant longer, under the stipulated effective encoding. <bookmark mark='d'/> If both machines are optimal, the two inequalities bound their difference by a constant. <bookmark mark='e'/> The constant can matter for short strings; machine independence means only this additive equivalence. <bookmark mark='f'/> Arbitrary computational universality alone does not guarantee an additive length overhead, and an interpreter's raw source size omits its own runtime and encoding costs."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, ln in zip("abcdef", lines):
-                vo.wait_until(mk)
-                self.play(FadeIn(ln, shift=UP * 0.1))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.row(*[B.named(B.pic("code_page", 2.0), t, c, 52) for t, c in ((r"in one language", DATA), (r"in another", LAM))], pix.math("?", HEAD, 160), buff=1.1), r"does the language change the length?", HEAD),
+                B.Panel(pix.math(r"C_U(x) \le C_V(x) + c_V", HEAD, 160), r"an optimal machine loses at most a constant", HEAD),
+                B.Panel(B.row(pix.box(r"interpreter for $V$", LAM, 56, h=1.4), pix.math(r"= c_V", LAM, 110), buff=0.6), r"that constant is one fixed program", WHITE),
+                B.Panel(B.row(pix.box(r"interpreter for $V$", LAM, 48, h=1.3), pix.box(r"$V$'s program", DATA, 48, h=1.3), B.arrow(), pix.math("x", YES, 150), buff=0.2), r"put it in front of any $V$ program", WHITE),
+                B.Panel(pix.math(r"|\,C_U(x) - C_V(x)\,| \le c", YES, 160), r"two optimal machines agree, within a constant", YES),
+                B.Panel(B.row(pix.box("$x$", DATA, 60, w=1.2, h=1.4), pix.box(r"the constant", LAM, 64, w=6.0, h=1.4), buff=0.1), r"which can still swamp a short string", DATA),
+                B.Panel(B.row(pix.box(r"universal", GREY_B, 60), pix.math(r"\neq", NO, 140), pix.box(r"optimal", YES, 60), buff=0.7), r"not every universal machine will do", GREY_A),
+            ])
         self.clear_scene()
 
     def counting(self):

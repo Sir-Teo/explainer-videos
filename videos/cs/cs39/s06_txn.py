@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs39.common import (DATA, HEAD, KERN, LAM, NO, PART, YES, box, grid_table, load, seq_diagram)
 
@@ -147,18 +151,6 @@ class Txn(WatchScene):
         self.clear_scene()
 
     def coordination(self):
-        head = label(r"Coordination services, \ and fencing", font_size=36).to_edge(UP, buff=0.3)
-        lines = VGroup(
-            wrapped_label(r"\textbf{Chubby} \ (Google, 2006) \ and \textbf{ZooKeeper} \ (Yahoo!, 2010): \ a small "
-                          r"replicated store of locks, \ leader elections and configuration, \ so that everything "
-                          r"else need not run consensus itself", 12.4, font_size=22, color=WHITE),
-            wrapped_label(r"a lock is really a \textbf{lease}: \ it expires if the holder stops renewing it", 12.4,
-                          font_size=22, color=HEAD),
-            wrapped_label(r"a holder paused past its lease \ (garbage collection, \ a swapped-out page) \ wakes up "
-                          r"and writes, \ unaware: \ two writers", 12.4, font_size=22, color=NO),
-            wrapped_label(r"\textbf{fencing tokens}: \ every grant carries a number that only grows; \ the storage "
-                          r"rejects writes with a number older than one it has seen", 12.4, font_size=22, color=YES),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).next_to(head, DOWN, buff=0.6)
         with self.voiceover(
             "Most systems do not run consensus themselves. <bookmark mark='a'/> They ask a small coordination "
             "service, Google's Chubby or Apache ZooKeeper, built on Paxos-like protocols, to hold their locks, elect "
@@ -169,11 +161,13 @@ class Txn(WatchScene):
             "<bookmark mark='d'/> The fix is a fencing token: every grant carries a number that only increases, and "
             "the storage refuses any write carrying a smaller number than one it has already seen."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, l in zip("abcd", lines):
-                vo.wait_until(mk)
-                self.play(FadeIn(l))
-        self.wait(0.4)
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(B.pic("lock", 2.4), pix.math("?", HEAD, 170), buff=0.9), r"who keeps the locks?", HEAD),
+                B.Panel(B.row(*[D.server_rack(2.4) for _ in range(2)], B.arrow(), B.named(B.pic("lock", 1.8), r"Chubby, ZooKeeper", HEAD, 50), B.arrow().rotate(PI), *[D.server_rack(2.4) for _ in range(2)], buff=0.35), r"a small service that does the agreeing", WHITE),
+                B.Panel(B.row(B.pic("lock", 2.2), B.pic("hourglass", 2.4), buff=1.0), r"a lock is a lease: it runs out", HEAD),
+                B.Panel(B.row(B.named(pix.box(r"asleep\ldots", GREY_B, 60), r"wakes, and writes", NO, 50), B.pic("two_docs", 2.0), B.named(pix.box(r"new holder", YES, 60), r"also writes", YES, 50), buff=0.8), r"a paused holder does not know", NO),
+                B.Panel(B.row(pix.box(r"\#33", NO, 80), pix.cross(0.9), pix.box(r"storage", GREY_A, 64, h=2.0), pix.tick(1.0), pix.box(r"\#34", YES, 80), buff=0.4), r"number every grant; refuse the old ones", YES),
+            ])
         self.clear_scene()
 
     def hlc(self):

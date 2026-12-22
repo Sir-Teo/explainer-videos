@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 import numpy as np
 
 import math
@@ -111,15 +115,6 @@ class Estimation(WatchScene):
         self.clear_scene()
 
     def practice(self):
-        head = label(r"Estimating honestly", font_size=36).to_edge(UP, buff=0.3)
-        lines = VGroup(
-            wrapped_label(r"give a range or a percentile, \ not a date: \ ``80\% by the 15th''", 12.4, font_size=24,
-                          color=YES),
-            wrapped_label(r"\textbf{reference-class forecasting} \ (Flyvbjerg): \ start from how long similar projects "
-                          r"actually took, \ then adjust", 12.4, font_size=24, color=HEAD),
-            wrapped_label(r"cut scope, \ not quality; \ and re-estimate from measured throughput \ (Little's law "
-                          r"again)", 12.4, font_size=24, color=WHITE),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).next_to(head, DOWN, buff=0.6)
         with self.voiceover(
             "What helps? <bookmark mark='a'/> Give a range, or a percentile, instead of a date: eighty percent "
             "likely by the fifteenth. <bookmark mark='b'/> Bent Flyvbjerg's reference-class forecasting starts from "
@@ -127,11 +122,12 @@ class Estimation(WatchScene):
             "<bookmark mark='c'/> When the date is fixed, cut scope rather than "
             "quality, and re-estimate from the throughput you have actually measured."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, l in zip("abcd", lines):
-                vo.wait_until(mk)
-                self.play(FadeIn(l))
-        self.wait(0.4)
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.pic("clock", 2.4), pix.math("?", HEAD, 180), buff=0.9), r"what helps?", HEAD),
+                B.Panel(B.row(pix.math(r"80\%", YES, 180), label(r"by the 15th", font_size=80, color=YES), buff=0.9), r"a chance and a date, never a date alone", YES),
+                B.Panel(B.row(B.pic("hist", 2.8), B.arrow().rotate(PI), label(r"ours?", font_size=84, color=HEAD), buff=0.7), r"start from how long the others took", HEAD),
+                B.Panel(B.row(B.pic("scissors", 2.0), pix.over(pix.box(r"scope", YES, 60, w=3.4), pix.box(r"quality", GREY_B, 60, w=3.4), buff=0.3), buff=0.9), r"cut the scope, not the quality", WHITE),
+            ])
         self.clear_scene()
 
     def cone(self):

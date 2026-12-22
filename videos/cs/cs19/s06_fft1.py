@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 import numpy as np
 
 from explainer.cs import *  # noqa: F403
@@ -66,22 +70,12 @@ class FftOne(WatchScene):
         self.clear_scene()
 
     def which_points(self):
-        head = label(r"Plus and minus, \ for free", font_size=34).to_edge(UP, buff=0.3)
-        eqs = VGroup(
-            MathTex(r"A(x) = A_{\text{even}}(x^2) + x\,A_{\text{odd}}(x^2)", font_size=40, color=YES),
-            MathTex(r"A_{\text{even}}(y) = a_0 + a_2 y + a_4 y^2 + \cdots,\qquad A_{\text{odd}}(y) = a_1 + a_3 y + "
-                    r"a_5 y^2 + \cdots", font_size=30),
-            MathTex(r"A(+x) = A_{\text{even}}(x^2) + x\,A_{\text{odd}}(x^2)", font_size=34, color=DATA),
-            MathTex(r"A(-x) = A_{\text{even}}(x^2) - x\,A_{\text{odd}}(x^2)", font_size=34, color=LAM),
-        ).arrange(DOWN, buff=0.35).next_to(head, DOWN, buff=0.55)
-        pts = VGroup(
-            label(r"choose points in $\pm$ pairs: \ two values from one evaluation of each half", font_size=22,
-                  color=GREY_A),
-            label(r"the halves have half the degree, \ and need only the squares $x^2$: \ half as many points",
-                  font_size=22, color=HEAD),
-            label(r"to recurse, \ the squares must come in $\pm$ pairs too: \ which real numbers do that?",
-                  font_size=22, color=NO),
-        ).arrange(DOWN, buff=0.22).to_edge(DOWN, buff=0.45)
+        def points():
+            ax = VGroup(Line(LEFT * 3.6, RIGHT * 3.6, stroke_width=4, color=GREY_B), Line(DOWN * 0.3, UP * 3.0, stroke_width=4, color=GREY_B))
+            f = lambda x: 0.28 * x * x + 0.22 * x + 0.3
+            c = FunctionGraph(f, x_range=[-3.2, 2.6], stroke_width=7, color=DATA)
+            return VGroup(ax, c, *[DashedLine([x, 0, 0], [x, f(x), 0], color=HEAD, stroke_width=4) for x in (-2.2, 2.2)], *[Dot([x, f(x), 0], radius=0.15, color=HEAD) for x in (-2.2, 2.2)],
+                          MathTex("-x", font_size=64, color=HEAD).move_to([-2.2, -0.45, 0]), MathTex("x", font_size=64, color=HEAD).move_to([2.2, -0.4, 0]))
         with self.voiceover(
             "Split the coefficients by parity. <bookmark mark='a'/> The even and odd parts are polynomials in x "
             "squared. <bookmark mark='b'/> Evaluate at opposite points, x and minus x. <bookmark mark='c'/> Both use "
@@ -91,20 +85,15 @@ class FftOne(WatchScene):
             'cannot maintain this closure: real squares are nonnegative. Complex roots of unity supply the recursive '
             'pairing we need.'
         ) as vo:
-            self.play(FadeIn(head),FadeIn(eqs[0]))
-            vo.wait_until("a")
-            self.play(Indicate(eqs[0],color=DATA))
-            vo.wait_until("b")
-            self.play(FadeIn(eqs[1]))
-            vo.wait_until("c")
-            self.play(FadeIn(eqs[2]), FadeIn(eqs[3]))
-            vo.wait_until("d")
-            self.play(FadeIn(pts[0]))
-            vo.wait_until("e")
-            self.play(FadeIn(pts[1]))
-            vo.wait_until("f")
-            self.play(FadeIn(pts[2]))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(pix.cells(("$a_0$", "$a_1$", "$a_2$", "$a_3$", "$a_4$", "$a_5$"), colors=[DATA, LAM] * 3, side=1.4, size=60), r"split the coefficients: even and odd", HEAD),
+                B.Panel(pix.math((("A(x) = ", WHITE), (r"A_{\text{even}}(x^2)", DATA), ("+\\, x\\,", WHITE), (r"A_{\text{odd}}(x^2)", LAM)), 110), r"two smaller polynomials, in $x^2$", GREY_A),
+                B.Panel(points(), r"ask at $x$ and at $-x$", HEAD),
+                B.Panel(B.row(pix.math(r"E + xO", DATA, 130), pix.math(r"E - xO", LAM, 130), buff=1.6), r"the same two values, one sign apart", YES),
+                B.Panel(B.row(pix.math(r"\pm x", HEAD, 150), B.arrow(), pix.math(r"x^2", YES, 170), buff=0.9), r"two answers for the price of one", YES),
+                B.Panel(B.row(pix.math(r"\pm x", HEAD, 130), B.arrow(), pix.math(r"\pm x^2\,?", HEAD, 130), B.arrow(), pix.math(r"\pm x^4\,?", HEAD, 130), buff=0.5), r"to go on, the squares must pair up too", HEAD),
+                B.Panel(B.row(B.named(pix.math(r"x^2 \ge 0", NO, 120), r"real numbers cannot", NO, 52), B.named(pix.ring(8, 1.3, color=YES), r"these can", YES, 52), buff=1.6), r"so use the complex roots of 1", YES),
+            ])
         self.clear_scene()
 
     def squaring(self):

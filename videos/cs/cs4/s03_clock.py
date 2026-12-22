@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 import numpy as np
 
 from explainer.cs import *  # noqa: F403
@@ -111,31 +115,6 @@ class Clock(WatchScene):
 
     # ------------------------------------------------------------------
     def negate(self):
-        d = load("clock")
-        head = label(r"Negation: \ invert every bit, \ then add 1", font_size=38).to_edge(UP, buff=0.35)
-        proof = VGroup(MathTex(r"x + \bar{x} = 11\cdots1 = -1", font_size=40, color=GREY_A),
-                       MathTex(r"\Rightarrow \quad -x = \bar{x} + 1", font_size=44, color=YES)).arrange(
-            DOWN, buff=0.3).move_to(UP * 1.9)
-        rows = VGroup()
-        for e in d["neg_examples"]:
-            x = e["x"]
-            r = VGroup(MathTex(str(x), font_size=30, color=DATA if x >= 0 else NO),
-                       MathTex(e["bits"], font_size=30, color=GREY_A),
-                       MathTex(r"\xrightarrow{\text{invert}}", font_size=28, color=GREY_C),
-                       MathTex(e["inv"], font_size=30, color=GREY_A),
-                       MathTex(r"\xrightarrow{+1}", font_size=28, color=GREY_C),
-                       MathTex(e["neg"], font_size=30, color=YES),
-                       MathTex("= " + str(-x if x != -128 else -128), font_size=30, color=YES if x != -128 else NO))
-            rows.add(r)
-        for r in rows:
-            for j, m in enumerate(r):
-                m.move_to([-5.2 + [0, 1.5, 3.1, 4.6, 6.2, 7.7, 9.3][j], 0, 0])
-        for i, r in enumerate(rows):
-            r.shift(DOWN * (0.15 + 0.6 * i))
-        odd = label(r"$-(-128) = -128$ in 8 bits: \ the range has one more negative than positive", font_size=26,
-                    color=NO).to_edge(DOWN, buff=0.4)
-        ext = MathTex(r"\text{sign extension: } \ 1101 \to 1111\,1101 \quad (-3 \text{ in 4 and 8 bits})",
-                      font_size=30, color=CTRL).next_to(odd, UP, buff=0.3)
         with self.voiceover(
             "How do you negate a number? <bookmark mark='a'/> Add any x to its bitwise inverse, and every bit is a "
             "one: the pattern for minus one. So minus x equals the inverse of x, plus one. <bookmark mark='b'/> Six is "
@@ -146,17 +125,13 @@ class Clock(WatchScene):
             "the most negative number has no positive partner. Negate minus one hundred and twenty-eight in eight "
             "bits, and you get minus one hundred and twenty-eight back."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(proof[0]))
-            vo.wait_until("a")
-            self.play(Indicate(proof[0], scale_factor=1.03))
-            self.play(FadeIn(proof[1]))
-            vo.wait_until("b")
-            self.play(LaggedStart(*[FadeIn(r) for r in rows[:3]], lag_ratio=0.4), run_time=2.0)
-            vo.wait_until("c")
-            self.play(FadeIn(ext))
-            vo.wait_until("d")
-            self.play(FadeIn(rows[3]), FadeIn(odd))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(pix.math("6", DATA, 170), B.arrow(), pix.math("-6", YES, 170), buff=1.0), r"how do you negate a number?", HEAD),
+                B.Panel(pix.over(pix.bits("00000110", size=90), pix.bits("11111001", size=90), Line(LEFT * 2.6, RIGHT * 2.6, stroke_width=5, color=GREY_A), pix.bits("11111111", size=90), buff=0.18), r"a number plus its inverse is all ones: $-1$", GREY_A),
+                B.Panel(pix.over(*[B.row(label(t, font_size=64, color=c), pix.bits(b, size=84), buff=0.9) for t, b, c in ((r"$6$", "00000110", DATA), (r"invert", "11111001", GREY_B), (r"add $1$", "11111010", YES))], buff=0.3, align=RIGHT), r"six becomes minus six", YES),
+                B.Panel(B.row(pix.mono("1101", CTRL, 90), B.arrow(), pix.over(VGroup(pix.mono("1111", HEAD, 90), pix.mono("1101", CTRL, 90)).arrange(RIGHT, buff=0.1)), buff=0.7), r"wider: copy the sign bit", CTRL),
+                B.Panel(B.row(pix.math(r"-(-128) = -128", NO, 160), buff=0), r"one number has no partner", NO),
+            ])
         self.clear_scene()
 
     # ------------------------------------------------------------------

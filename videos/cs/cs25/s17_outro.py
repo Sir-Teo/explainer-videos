@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer import narration_credit
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs25.common import (BG, COST, CTRL, DATA, HEAD, LAM, NO, PART, YES, load, mono, wang_grid)
@@ -108,20 +112,16 @@ class Outro(WatchScene):
         self.clear_scene()
 
     def next_time(self):
-        nxt = label(r"Next: \ Part 26, \ P versus NP", font_size=42).to_edge(UP, buff=0.6)
-        items = VGroup(*[label(t, font_size=26, color=c) for t, c in (
-            (r"G\"odel's letter of 1956: \ is finding a proof as easy as checking one?", DATA),
-            (r"the time hierarchy, \ Savitch, \ and Cook--Levin's tableau", YES),
-            (r"Karp's twenty-one problems, \ and why they are one", LAM),
-            (r"why fifty years of attacks have failed", HEAD))]).arrange(DOWN, buff=0.35)
-        items.move_to(UP * 0.0)
-        q = label(r"Act V: \ limits and secrets", font_size=26, color=GREY_A).to_edge(DOWN, buff=0.8)
         with self.voiceover(
-            'Next time: this part asked what can be computed at all. Part 26 asks what can be computed quickly. In 1956 Gödel wrote to John von Neumann about the cost of finding proofs compared with checking them. Cook and Levin later proved SAT complete for NP, and Karp linked twenty-one further problems by reductions. The P versus NP question remains open after more than fifty years. Part 26, P versus NP.'
-        ):
-            self.play(FadeIn(nxt), LaggedStart(*[FadeIn(i) for i in items], lag_ratio=0.3))
-            self.play(FadeIn(q))
-        self.wait(0.5)
+            'Next time: this part asked what can be computed at all. <bookmark mark="a"/> Part 26 asks what can be computed quickly. <bookmark mark="b"/> In 1956 Gödel wrote to John von Neumann about the cost of finding proofs compared with checking them. <bookmark mark="c"/> Cook and Levin later proved SAT complete for NP, and Karp linked twenty-one further problems by reductions. <bookmark mark="d"/> The P versus NP question remains open after more than fifty years. Part 26, P versus NP.'
+        ) as vo:
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(pix.tick(1.1), pix.math(r"\text{or}", GREY_B, 70), pix.cross(1.0), buff=0.7), r"what can be computed at all?", GREY_A),
+                B.Panel(B.row(B.pic("clock", 2.6), pix.math(r"\mathsf{P} \overset{?}{=} \mathsf{NP}", HEAD, 140), buff=1.0), r"next: what can be computed quickly?", HEAD),
+                B.Panel(B.row(B.pic("envelope", 2.2), B.named(pix.math(r"\text{find}\ \ ?\ \ \text{check}", DATA, 90), r"G\"odel to von Neumann, 1956", GREY_A, 50), buff=1.0), r"is finding a proof harder than checking one?", DATA),
+                B.Panel(B.row(pix.box(r"SAT", YES, 80), pix.over(*[pix.cells([""] * 7, color=LAM, side=0.6) for _ in range(3)], buff=0.05), buff=1.0), r"one complete problem, then twenty-one more", LAM),
+                B.Panel(B.row(B.pic("hourglass", 2.6), B.named(B.say_("50", HEAD, 170), r"years, and still open", GREY_A, 52), buff=1.0), r"Part 26, P versus NP", HEAD),
+            ])
         self.clear_scene()
 
     def references(self):

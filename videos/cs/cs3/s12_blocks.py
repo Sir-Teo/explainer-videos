@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 import numpy as np
 
 from explainer.cs import *  # noqa: F403
@@ -145,23 +149,6 @@ class Blocks(WatchScene):
     # ------------------------------------------------------------------
     def table(self):
         d = load("blocks")
-        head = label(r"Built, \ verified on every input, \ and counted", font_size=36).to_edge(UP, buff=0.35)
-        hdr = VGroup(*[label(t, font_size=22, color=GREY_B) for t in (r"block", r"gates", r"depth", r"as NANDs",
-                                                                         r"NAND depth", r"inputs checked")])
-        xs = [-6.4, -1.6, -0.2, 1.3, 2.9, 4.6]
-        for h_, x in zip(hdr, xs):
-            h_.move_to([x, 2.3, 0], aligned_edge=LEFT)
-        rows = VGroup()
-        for i, r in enumerate(d["rows"]):
-            vals = [label(r["name"], font_size=24, color=CTRL), MathTex(str(r["gates"]), font_size=28),
-                    MathTex(str(r["depth"]), font_size=28, color=COST), MathTex(str(r["nands"]), font_size=28),
-                    MathTex(str(r["nand_depth"]), font_size=28, color=COST),
-                    MathTex(f"{r['vectors']:,}".replace(",", "{,}"), font_size=26, color=YES)]
-            for v, x in zip(vals, xs):
-                v.move_to([x, 1.7 - 0.52 * i, 0], aligned_edge=LEFT)
-            rows.add(VGroup(*vals))
-        tag = note(r"every block is a netlist in \texttt{explainer/cs/pebble/hdl.py}; \ ``as NANDs'' is the same "
-                   r"circuit with every gate replaced by NANDs", font_size=21).to_edge(DOWN, buff=0.35)
         with self.voiceover(
             "Here is everything this chapter built, plus the decoder and multiplexer from chapter seven, with their "
             "costs. <bookmark mark='a'/> Each one is a netlist in this series' hardware library, simulated on every "
@@ -170,10 +157,9 @@ class Blocks(WatchScene):
             "five promised was possible: roughly twice the gates, and twice the depth. Pebble will be built from these "
             "blocks, and nothing else."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(hdr))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(VGroup(*r[:3], r[5])) for r in rows], lag_ratio=0.15), run_time=2.4)
-            vo.wait_until("b")
-            self.play(LaggedStart(*[FadeIn(VGroup(r[3], r[4])) for r in rows], lag_ratio=0.15), FadeIn(tag), run_time=2.0)
-        self.wait(0.3)
+            B.storyboard(self, vo, "ab", [
+                B.Panel(B.row(*[pix.box(rf"{r['name']}", CTRL, 44) for r in d['rows'][:3]], buff=0.4), r"what this chapter built", HEAD),
+                B.Panel(B.row(B.pic("clipboard", 2.4), B.named(B.say_(f"{max(r['vectors'] for r in d['rows']):,}".replace(",", "{,}"), YES, 150), r"inputs, all checked", GREY_A, 54), buff=1.0), r"tested on every input there is", YES),
+                B.Panel(B.bars([(sum(r['gates'] for r in d['rows']), str(sum(r['gates'] for r in d['rows'])), r"any gates", CTRL), (sum(r['nands'] for r in d['rows']), str(sum(r['nands'] for r in d['rows'])), r"NANDs only", COST)], 2.2, 2.0), r"every block together, both ways", COST),
+            ])
         self.clear_scene()

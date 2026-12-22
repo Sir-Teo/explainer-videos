@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 import numpy as np
 
 from explainer.cs import *  # noqa: F403
@@ -78,24 +82,6 @@ class Race(WatchScene):
     def table(self):
         d = load("adders")
         r64 = {r["kind"]: r for r in d["rows"] if r["n"] == 64}
-        head = label(r"64-bit adders, \ side by side", font_size=36).to_edge(UP, buff=0.35)
-        rows = VGroup(VGroup(*[label(t, font_size=24, color=GREY_B) for t in (r"design", r"gates",
-                                                                              r"deepest path", r"observed delay")]))
-        for kind in NAMES:
-            r = r64[kind]
-            rows.add(VGroup(label(NAMES[kind], font_size=26, color=KIND_COLOR[kind]),
-                            MathTex(str(r["gates"]), font_size=30, color=GREY_A),
-                            MathTex(str(r["depth"]), font_size=30, color=NO if r["depth"] > r["settle"] + 5 else GREY_A),
-                            MathTex(str(r["settle"]), font_size=30, color=YES)))
-        for i, r in enumerate(rows):
-            for j, m in enumerate(r):
-                m.move_to([-4.2 + [0, 2.9, 5.3, 7.8][j], 1.9 - 0.55 * i, 0])
-        foot = VGroup(
-            label(r"a 64-bit Kogge--Stone adder settles in 15 gate delays, \ against the ripple adder's 129", font_size=26,
-                  color=HEAD),
-            note(r"real processors add 64 bits in well under a cycle, \ with prefix trees tuned to their wires "
-                 r"(Han--Carlson, \ Ling adders, \ sparse trees)", font_size=22),
-        ).arrange(DOWN, buff=0.25).to_edge(DOWN, buff=0.5)
         with self.voiceover(
             "At sixty-four bits, the numbers side by side. <bookmark mark='a'/> The ripple adder: three hundred and "
             "twenty gates, a hundred and twenty-nine delays. Kogge-Stone: about a thousand gates, fifteen delays, "
@@ -104,10 +90,9 @@ class Race(WatchScene):
             "time: their adders are prefix trees, tuned to the length of their wires, and they add sixty-four bits in "
             "a fraction of a clock cycle. Pebble's arithmetic unit will use Kogge-Stone."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(rows[0]))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.1) for r in rows[1:]], lag_ratio=0.25), run_time=2.4)
-            vo.wait_until("b")
-            self.play(FadeIn(foot))
-        self.wait(0.3)
+            B.storyboard(self, vo, "ab", [
+                B.Panel(B.row(B.pic("curves_race", 2.8), buff=0), r"64-bit adders, side by side", HEAD),
+                B.Panel(B.row(*[B.named(B.bars([(r64[a][k], str(r64[a][k]), n, c) for a, n, c in (('ripple', r"ripple", NO), ('kogge-stone', r"Kogge--Stone", YES))], 1.5, 1.3), t, GREY_A, 50) for k, t in (('gates', r"gates"), ('settle', r"delay"))], buff=1.8), r"more gates, far less waiting", HEAD),
+                B.Panel(B.row(B.named(pix.grid([[1] * 6] * 4, on=COST, side=0.42), r"area", COST, 54), B.arrow(), B.named(B.pic("clock", 2.0), r"time", YES, 54), buff=1.0), r"spend space to buy time", HEAD),
+            ])
         self.clear_scene()

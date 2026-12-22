@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 import numpy as np
 
 from explainer import narration_credit
@@ -111,18 +115,19 @@ class Outro(WatchScene):
         self.clear_scene()
 
     def next_time(self):
-        nxt = label(r"Next: \ Part 4, \ Arithmetic", font_size=44).to_edge(UP, buff=0.6)
-        add = MathTex(r"\begin{array}{r} 1011 \\ +\ 0110 \\ \hline 10001 \end{array}", font_size=60, color=DATA)
-        add.move_to(DOWN * 0.3)
-        q = label(r"how do gates add, \ and how fast can they?", font_size=30, color=HEAD).next_to(add, DOWN, buff=0.5)
         with self.voiceover(
-            "Next time: arithmetic. With gates in hand, we teach them to count. A half adder, a full adder, and a "
-            "ripple of them that adds numbers of any length, slowly; then the tricks that make addition take log n "
-            "time instead of n, two's complement for negative numbers, multiplication, and the arithmetic unit at the "
+            "Next time: arithmetic. With gates in hand, we teach them to count. <bookmark mark='a'/> A half adder, a full adder, and a "
+            "ripple of them that adds numbers of any length, slowly; <bookmark mark='b'/> then the tricks that make addition take log n "
+            "time instead of n, <bookmark mark='c'/> two's complement for negative numbers, multiplication, <bookmark mark='d'/> and the arithmetic unit at the "
             "heart of Pebble."
-        ):
-            self.play(FadeIn(nxt), Write(add), FadeIn(q))
-        self.wait(0.5)
+        ) as vo:
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(B.pic("gate", 2.2), B.arrow(), pix.over(pix.mono("1011", DATA, 80), pix.mono("+0110", DATA, 80), buff=0.2, align=RIGHT), buff=0.8), r"next time: gates that count", HEAD),
+                B.Panel(B.row(*[x for k in range(4) for x in (pix.box(r"$+$", CTRL, 70, w=1.3, h=1.3), B.arrow(0.7).rotate(PI))][:-1], buff=0.15), r"a ripple of adders: any length, but slow", CTRL),
+                B.Panel(B.row(pix.math(r"n", NO, 170), B.arrow(), pix.math(r"\log n", YES, 170), buff=0.9), r"then the tricks that make it fast", YES),
+                B.Panel(B.row(pix.mono("-5", DATA, 100), pix.math("=", GREY_A, 100), pix.bits("1011", size=100), buff=0.6), r"negative numbers, and multiplication", DATA),
+                B.Panel(B.row(D.chip(2.6), buff=0), r"the arithmetic at the heart of Pebble", COST),
+            ])
         self.clear_scene()
 
     def references(self):

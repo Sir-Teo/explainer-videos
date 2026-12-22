@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 import numpy as np
 
 from explainer.cs import *  # noqa: F403
@@ -85,31 +89,6 @@ class Frontier(WatchScene):
 
     # ------------------------------------------------------------------
     def wall(self):
-        d = load("census")
-        head = label(r"The census hits a wall", font_size=36).to_edge(UP, buff=0.3)
-        hdr = VGroup(label(r"inputs", font_size=22, color=GREY_B), label(r"functions", font_size=22, color=GREY_B),
-                     label(r"hardest needs", font_size=22, color=GREY_B), label(r"settled", font_size=22, color=GREY_B))
-        cols = [-4.6, -2.4, 0.2, 2.8]
-        for x, h in zip(cols, hdr):
-            h.move_to([x, 2.0, 0])
-        who = [r"here, \ exhaustive search", r"Knuth \ (2005), \ by computer", r"by computer, \ 2019 \ (Knuth left a "
-               r"few cases)", r"unknown"]
-        rows = VGroup()
-        for k, ((n, mx, cnt), w) in enumerate(zip(d["known"], who)):
-            y = 1.35 - 0.62 * k
-            c = LIMIT if mx == "?" else WHITE
-            rows.add(VGroup(MathTex(str(n), font_size=32, color=c).move_to([cols[0], y, 0]),
-                            MathTex(cnt, font_size=30, color=c).move_to([cols[1], y, 0]),
-                            MathTex(mx if mx != "?" else r"?", font_size=32, color=HEAD if mx != "?" else LIMIT
-                                    ).move_to([cols[2], y, 0]),
-                            label(w, font_size=20, color=GREY_A).move_to([cols[3], y, 0], aligned_edge=LEFT)))
-        notes = VGroup(
-            label(r"$2^{2^n}$ functions: \ the count is squared with every input added", font_size=22, color=GREY_A),
-            label(r"SAT solvers \ (Part 26) \ find circuits of 10 to 12 gates, \\ but struggle to prove that no 12-gate "
-                  r"circuit exists for a 6-input function", font_size=22, color=GREY_A),
-            label(r"exact answers end at five inputs; \ Shannon's bound says the hardest need about $2^n/n$", font_size=22,
-                  color=LIMIT),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.22).to_edge(DOWN, buff=0.35)
         with self.voiceover(
             "This cannot go much further. <bookmark mark='a'/> Four inputs give sixty-five thousand functions, and "
             "Donald Knuth computed all of their exact costs in 2005: the hardest need seven gates. Five inputs give "
@@ -120,15 +99,12 @@ class Frontier(WatchScene):
             "but proving that no twelve-gate circuit exists for a single six-input function is already at their limit. "
             "Exact knowledge of circuit size ends at five inputs."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(hdr), FadeIn(rows[0]))
-            vo.wait_until("a")
-            self.play(FadeIn(rows[1]))
-            self.play(FadeIn(rows[2]))
-            vo.wait_until("b")
-            self.play(FadeIn(rows[3]))
-            vo.wait_until("c")
-            self.play(LaggedStart(*[FadeIn(n) for n in notes], lag_ratio=0.4), run_time=2.0)
-        self.wait(0.3)
+            B.storyboard(self, vo, "abc", [
+                B.Panel(pix.math(r"2^{2^n}", HEAD, 230), r"how many functions are there?", HEAD),
+                B.Panel(B.row(B.named(B.say_("7", HEAD, 180), r"gates, four inputs", GREY_A, 52), B.named(B.say_("12", HEAD, 180), r"gates, five inputs", GREY_A, 52), buff=1.6), r"what the hardest function needs", GREY_A),
+                B.Panel(B.row(B.named(B.say_("?", LIMIT, 220), r"six inputs", GREY_A, 52), pix.math(r"1.8 \times 10^{19}", LIMIT, 120), buff=1.3), r"too many functions to try", LIMIT),
+                B.Panel(B.row(B.named(pix.tick(1.4), r"find 12 gates", YES, 52), B.named(pix.math("?", LIMIT, 180), r"prove 12 are too few", LIMIT, 52), buff=1.6), r"finding is easier than ruling out", GREY_A),
+            ])
         self.clear_scene()
 
     # ------------------------------------------------------------------
@@ -190,23 +166,8 @@ class Frontier(WatchScene):
 
     # ------------------------------------------------------------------
     def mcsp(self):
-        head = label(r"The Minimum Circuit Size Problem", font_size=36).to_edge(UP, buff=0.3)
-        defn = VGroup(
-            label(r"given: \ a truth table of $N = 2^n$ bits, \ and a number $s$", font_size=24, color=WIRE),
-            label(r"question: \ does some circuit with at most $s$ gates compute it?", font_size=24, color=GATE),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.2).move_to(UP * 1.7)
-        facts = VGroup(
-            label(r"in NP: \ a circuit is a short certificate, \ checked on all $N$ rows \ (Part 26)", font_size=22,
-                  color=YES),
-            label(r"is it NP-complete? \ \ open \ (asked by Levin in the 1970s; \ Kabanets and Cai, \ 2000)",
-                  font_size=22, color=LIMIT),
-            label(r"Hirahara \ (2022): \ for partial truth tables, \ with some rows left free, \ it is NP-hard",
-                  font_size=22, color=HEAD),
-            label(r"Liu and Pass \ (2020): \ one-way functions exist \ iff \ a time-bounded version of Kolmogorov "
-                  r"complexity \\ is mildly hard on average: \ cryptography rests on questions like this \ (Parts 29, "
-                  r"30)", font_size=22, color=GREY_A),
-            label(r"meta-complexity: \ how hard is it to tell how hard something is?", font_size=24, color=HEAD),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.28).move_to(DOWN * 0.7)
+        def circuit():
+            return pix.tree((r"", (r"", "$a$", "$b$"), (r"", "$b$", "$c$")), dx=1.1, dy=1.1, color=GATE, r=0.4, size=50)
         with self.voiceover(
             "So ask a computer the question directly. <bookmark mark='a'/> Given the truth table of a function and a "
             "number s, is there a circuit of at most s gates? This is the minimum circuit size problem. "
@@ -220,11 +181,12 @@ class Frontier(WatchScene):
             "field, meta-complexity, asks how hard it is to tell how hard something is, and it is one of the most "
             "active in theory today."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(defn[0]), FadeIn(defn[1]))
-            vo.wait_until("a")
-            self.play(Circumscribe(defn, color=HEAD))
-            for mk, f in zip("bcde", (facts[0:2], facts[2], facts[3], facts[4])):
-                vo.wait_until(mk)
-                self.play(FadeIn(f, shift=UP * 0.1))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(B.pic("eye", 2.2), pix.math("?", HEAD, 180), buff=0.9), r"put the question to a computer", HEAD),
+                B.Panel(B.row(pix.cells(tuple("01010010"), color=WIRE, side=0.75, size=48), B.arrow(), circuit(), pix.math(r"\le s\,?", GATE, 110), buff=0.45), r"is there a circuit this small?", GATE),
+                B.Panel(B.row(circuit(), pix.tick(1.2), pix.math(r"\mathsf{NP}\text{-complete?}", LIMIT, 90), buff=0.8), r"easy to check; how hard to find is open", YES),
+                B.Panel(B.row(pix.cells(("0", "1", "?", "1", "?", "0"), colors=[WIRE, WIRE, HEAD, WIRE, HEAD, WIRE], side=1.0, size=56), B.arrow(), pix.box(r"NP-hard", NO, 70), buff=0.6), r"2022: hard, with some rows left blank", HEAD),
+                B.Panel(B.row(B.pic("lock", 2.4), pix.math(r"\iff", GREY_A, 120), B.pic("hourglass", 2.4), buff=0.8), r"cryptography rests on a question like this", GREY_A),
+                B.Panel(B.row(pix.box(r"how hard is it", HEAD, 56), pix.box(r"to tell how hard it is?", HEAD, 56), buff=0.3), r"a young field: meta-complexity", HEAD),
+            ])
         self.clear_scene()

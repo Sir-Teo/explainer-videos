@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 import numpy as np
 
 from explainer.cs import *  # noqa: F403
@@ -19,15 +23,10 @@ class Speculate(WatchScene):
 
     # ------------------------------------------------------------------
     def idea(self):
-        head = label(r"Guess, \ run ahead, \ and keep the receipts", font_size=36).to_edge(UP, buff=0.4)
-        steps = VGroup(
-            label(r"1. \ the predictor guesses each branch; \ fetch follows the guess", font_size=26, color=DATA),
-            label("2. \\ younger work may execute speculatively, \\ subject to constraints", font_size=26,
-                  color=FUNC),
-            label(r"3. \ nothing commits past an unresolved branch", font_size=26, color=YES),
-            label(r"4. \ right guess: \ nothing to do. \quad wrong guess: \ drop everything younger, \\ restore the "
-                  r"alias table, \ fetch from the right target", font_size=26, color=NO),
-        ).arrange(DOWN, buff=0.38, aligned_edge=LEFT).move_to(DOWN * 0.1)
+        def lanes(rows, w=0.62, h=0.42):
+            # instructions as bars in time: each row is (start, length, colour)
+            n = max(a + b for a, b, _ in rows)
+            return VGroup(*[Rectangle(width=w * b, height=h, stroke_width=0, fill_color=c, fill_opacity=0.9).move_to([w * (a + b / 2 - n / 2), -0.58 * k, 0]) for k, (a, b, c) in enumerate(rows)])
         with self.voiceover(
             "Prediction lets fetch proceed before a branch resolves. <bookmark mark='a'/> Fetch follows a predicted "
             "direction and target, within its bandwidth limits. <bookmark mark='b'/> Younger operations may be "
@@ -39,14 +38,13 @@ class Speculate(WatchScene):
             "processors use different mixtures of checkpoints and rollback; checkpoint availability and front-end "
             "refill affect recovery time. A single-cycle universal repair rule would be misleading."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, s in zip("abcd", steps):
-                if mk != "a":
-                    vo.wait_until(mk)
-                self.play(FadeIn(s, shift=RIGHT * 0.1))
-                if mk == "a":
-                    vo.wait_until(mk)
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(B.pic("two_paths", 2.8), label("?", font_size=170, color=HEAD), buff=0.8), r"guess, run ahead, keep the receipts", HEAD),
+                B.Panel(B.row(B.pic("dice", 2.0), B.arrow(), pix.box(r"taken", DATA, 66), B.arrow(), pix.over(*[pix.box("", DATA, 20, w=2.2, h=0.45) for _ in range(4)], buff=0.12), buff=0.5), r"follow the predicted path", DATA),
+                B.Panel(lanes([(0, 7, HEAD), (1, 2, FUNC), (2, 3, FUNC), (3, 2, FUNC)]), r"younger work runs while the branch decides", FUNC),
+                B.Panel(B.row(pix.cells((r"done", r"branch", r"done", r"done"), colors=[YES, HEAD, GREY_C, GREY_C], side=1.7, size=44), B.pic("lock", 2.0), buff=0.8), r"but nothing commits past it", YES),
+                B.Panel(B.row(pix.cells((r"done", r"branch", r"", r""), colors=[YES, NO, GREY_D, GREY_D], side=1.7, size=44), B.pic("repeat", 1.9), buff=0.8), r"wrong: throw it away, and go back", NO),
+            ])
         self.clear_scene()
 
     # ------------------------------------------------------------------

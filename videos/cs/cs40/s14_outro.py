@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer import narration_credit
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs40.common import (BG, DATA, HEAD, KERN, LAM, NO, PART, YES)
@@ -125,20 +129,18 @@ class Outro(WatchScene):
         self.clear_scene()
 
     def next_time(self):
-        nxt = label(r"Next: \ Part 41, \ Version Control, \ Builds and Dependencies", font_size=38).to_edge(
-            UP, buff=0.6)
-        items = VGroup(*[label(t, font_size=26, color=c) for t, c in (
-            (r"Git as a content-addressed Merkle graph", HEAD),
-            (r"three-way merge, \ and why merges conflict", NO),
-            (r"build systems as incremental computation", YES),
-            (r"dependency resolution is NP-complete", LAM))]).arrange(DOWN, buff=0.35)
         with self.voiceover(
-            "Next time, Part 41: version control, builds and dependencies. Git turns out to be a Merkle graph of "
-            "content-addressed objects; merging is a three-way comparison with a common ancestor; a build system "
-            "is an incremental computation over a graph; and choosing versions of dependencies is NP-complete."
-        ):
-            self.play(FadeIn(nxt), LaggedStart(*[FadeIn(i) for i in items], lag_ratio=0.3))
-        self.wait(0.5)
+            "Next time, Part 41: version control, builds and dependencies. <bookmark mark='a'/> Git turns out to be a Merkle graph of "
+            "content-addressed objects; <bookmark mark='b'/> merging is a three-way comparison with a common ancestor; <bookmark mark='c'/> a build system "
+            "is an incremental computation over a graph; <bookmark mark='d'/> and choosing versions of dependencies is NP-complete."
+        ) as vo:
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(B.pic("commits", 2.4), D.wrench(1.9), D.parcel(1.9), buff=1.0), r"next: versions, builds and dependencies", HEAD),
+                B.Panel(pix.tree(("9c1", ("4e0", "b72", "a05"), ("d38", "17f", "c6e")), dx=1.5, dy=1.3, color=HEAD, r=0.5, size=40), r"Git: a graph of hashes", HEAD),
+                B.Panel(pix.graph({"o": (-2.4, 0), "a": (0, 1.2), "b": (0, -1.2), "m": (2.4, 0)}, ["oa", "ob", "am", "bm"], directed=True, names={"o": r"old", "a": "A", "b": "B", "m": "?"}, lit=("o",), hue=NO, r=0.55), r"merging: three versions, not two", NO),
+                B.Panel(B.row(pix.cells((r"", r"", r"", r""), colors=[YES, GREY_D, GREY_D, YES], side=1.2), B.pic("repeat", 1.8), buff=0.8), r"builds: redo only what changed", YES),
+                B.Panel(B.row(D.parcel(1.5), D.parcel(1.5), D.parcel(1.5), B.arrow(), pix.box(r"NP-complete", LAM, 64), buff=0.4), r"choosing versions that agree", LAM),
+            ])
         self.clear_scene()
 
     def references(self):

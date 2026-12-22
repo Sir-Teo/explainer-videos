@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 import numpy as np
 
 from explainer.cs import *  # noqa: F403
@@ -23,17 +27,14 @@ class Tomasulo(WatchScene):
 
     # ------------------------------------------------------------------
     def idea(self):
-        head = label(r"IBM System/360 Model 91, \ 1967", font_size=38).to_edge(UP, buff=0.4)
-        facts = VGroup(
-            label(r"its floating-point unit had only \ \textit{four} registers to name values with", font_size=26,
-                  color=GREY_A),
-            label(r"Robert Tomasulo's idea: \ name a value by the unit that will produce it", font_size=26,
-                  color=HEAD),
-            label(r"a waiting instruction holds either a value \ or the \textit{tag} of the station making it",
-                  font_size=26, color=YES),
-            label(r"when a result is ready, \ its tag and value are broadcast to everyone at once", font_size=26,
-                  color=DATA),
-        ).arrange(DOWN, buff=0.4).move_to(DOWN * 0.1)
+        def bus():
+            src = pix.box(r"mul 1 $= 6.28$", DATA, 50).move_to([0, 1.5, 0])
+            line = Line(LEFT * 5, RIGHT * 5, stroke_width=10, color=DATA).move_to([0, 0.35, 0])
+            g = VGroup(src, Arrow(src.get_bottom(), [0, 0.35, 0], buff=0.05, stroke_width=8, color=DATA), line)
+            for x, t, c, w in ((-3.8, "station 1", YES, 8), (-1.2, "station 2", GREY_C, 3), (1.4, "station 3", YES, 8), (4.0, "registers", YES, 8)):
+                b = pix.box(t, c, 38).move_to([x, -1.25, 0])
+                g.add(b, Arrow([x, 0.35, 0], b.get_top(), buff=0.05, stroke_width=w, color=c))
+            return g
         with self.voiceover(
             "In 1967 IBM shipped the System/360 Model 91, a machine built for scientific computing. <bookmark "
             "mark='a'/> Its floating-point unit had a problem far worse than Pebble's: only four floating-point "
@@ -46,14 +47,13 @@ class Tomasulo(WatchScene):
             "the result and its tag on a common data bus. Every station and the register file listen, and whoever is "
             "waiting for that tag takes the value. This is register renaming, done in 1967 with a handful of tags."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, f in zip("abcd", facts):
-                if mk != "a":
-                    vo.wait_until(mk)
-                self.play(FadeIn(f, shift=UP * 0.1))
-                if mk == "a":
-                    vo.wait_until(mk)
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.server_rack(2.8), D.server_rack(2.8), D.server_rack(2.8), label(r"1967", font_size=130, color=HEAD), buff=0.35), r"IBM System/360 Model 91", HEAD),
+                B.Panel(pix.cells(("F0", "F2", "F4", "F6"), color=NO, side=1.8, size=64), r"only four names for every value in flight", GREY_A),
+                B.Panel(B.row(B.crossed(pix.box("F2", GREY_B, 66)), B.arrow(), pix.box(r"adder, station 3", HEAD, 60), buff=0.7), r"Tomasulo: name it by who will make it", HEAD),
+                B.Panel(B.row(pix.box(r"$+$", FUNC, 70, w=1.4, h=1.4), pix.box("3.14", YES, 62, w=2.6, h=1.4), pix.box(r"from: mul 1", HEAD, 56, h=1.4), buff=0.2), r"a waiting instruction: a value, or a tag", YES),
+                B.Panel(bus(), r"one broadcast: everyone waiting takes it", DATA),
+            ])
         self.clear_scene()
 
     # ------------------------------------------------------------------

@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 import numpy as np
 
 from explainer.cs import *  # noqa: F403
@@ -21,26 +25,18 @@ class Transistors(WatchScene):
 
     # ------------------------------------------------------------------
     def speed(self):
-        head = label(r"Faster switches", font_size=38).to_edge(UP, buff=0.35)
-        rows = [
-            (r"relay", r"1930s", r"$\sim 10^{-2}$ s", r"a moving metal contact; \ clicks, \ wears out"),
-            (r"vacuum tube", r"1940s", r"$\sim 10^{-6}$ s", r"electrons through a vacuum; \ hot, \ burns out \\ "
-                                                             r"(ENIAC: 17{,}468 tubes)"),
-            (r"transistor", r"1947 $\to$", r"$\sim 10^{-11}$ s", r"electrons through silicon; \ nothing moves"),
-        ]
-        tab = VGroup()
-        for i, (a, b, c, d) in enumerate(rows):
-            r = VGroup(label(a, font_size=30, color=[CTRL, HEAD, YES][i]), label(b, font_size=26, color=GREY_B),
-                       label(c, font_size=30, color=COST), label(d, font_size=23, color=GREY_A))
-            r[0].move_to([-5.4, 1.2 - 1.1 * i, 0], aligned_edge=LEFT)
-            r[1].move_to([-2.6, 1.2 - 1.1 * i, 0], aligned_edge=LEFT)
-            r[2].move_to([-0.9, 1.2 - 1.1 * i, 0], aligned_edge=LEFT)
-            r[3].move_to([0.9, 1.2 - 1.1 * i, 0], aligned_edge=LEFT)
-            tab.add(r)
-        hdr = VGroup(note(r"switch", font_size=22).move_to([-5.4, 2.0, 0], aligned_edge=LEFT),
-                     note(r"switching time", font_size=22).move_to([-0.9, 2.0, 0], aligned_edge=LEFT))
-        hc = note(r"1947: \ Bardeen, Brattain and Shockley, Bell Labs; \ 1959: \ the MOSFET (Atalla and Kahng); \ "
-                  r"1958--59: \ the integrated circuit (Kilby, Noyce)", font_size=21).to_edge(DOWN, buff=0.45)
+        def relay():
+            coil = VGroup(*[Ellipse(width=0.34, height=1.0, stroke_width=6, color=CTRL).shift(RIGHT * 0.26 * k) for k in range(7)]).move_to([0, -0.7, 0])
+            arm = VGroup(Line([-1.6, 0.35, 0], [0.9, 0.75, 0], stroke_width=12, color=GREY_A), Dot([-1.6, 0.35, 0], radius=0.14, color=GREY_B), Dot([1.1, 1.15, 0], radius=0.14, color=HEAD), Line([1.1, 1.15, 0], [2.0, 1.15, 0], stroke_width=8, color=HEAD))
+            return VGroup(coil, arm)
+        
+        
+        def tube():
+            glass = RoundedRectangle(width=1.7, height=2.6, corner_radius=0.8, stroke_width=5, stroke_color=BLUE_B, fill_color=BLUE_E, fill_opacity=0.25)
+            base = Rectangle(width=1.4, height=0.5, stroke_width=0, fill_color=GREY_D, fill_opacity=1).next_to(glass, DOWN, buff=-0.12)
+            pins = VGroup(*[Line([x, 0, 0], [x, -0.35, 0], stroke_width=6, color=GREY_B) for x in (-0.45, -0.15, 0.15, 0.45)]).next_to(base, DOWN, buff=0)
+            hot = VGroup(Rectangle(width=0.7, height=1.2, stroke_width=4, stroke_color=GREY_B), Line(DOWN * 0.7, UP * 0.5, stroke_width=9, color=HEAD)).move_to(glass)
+            return VGroup(glass, hot, base, pins)
         with self.voiceover(
             "Shannon's algebra does not care what the switches are made of, which is lucky, because relays are slow. "
             "<bookmark mark='a'/> A relay moves a piece of metal, and takes about a hundredth of a second. "
@@ -51,14 +47,12 @@ class Transistors(WatchScene):
             "MOSFET, from 1959, and from 1958 they were built many at a time on one slice of silicon: the integrated "
             "circuit."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(hdr), FadeIn(tab[0]))
-            vo.wait_until("a")
-            self.play(Circumscribe(tab[0], color=HEAD))
-            for mk, r in zip("bc", tab[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
-            self.play(FadeIn(hc))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(*[pix.switch(k % 2 == 0, h=1.9) for k in range(3)], pix.math("?", HEAD, 170), buff=0.8), r"what is a switch made of?", HEAD),
+                B.Panel(B.row(relay(), pix.math(r"10^{-2}\,\text{s}", CTRL, 150), buff=1.2), r"a relay moves a piece of metal", CTRL),
+                B.Panel(B.row(tube(), pix.math(r"10^{-6}\,\text{s}", HEAD, 150), buff=1.2), r"a vacuum tube moves electrons, and burns out", HEAD),
+                B.Panel(B.row(D.chip(2.4), pix.math(r"10^{-11}\,\text{s}", YES, 150), buff=1.1), r"a transistor: nothing moves at all", YES),
+            ])
         self.clear_scene()
 
     # ------------------------------------------------------------------

@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer import narration_credit
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs19.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, load, mono)
@@ -120,23 +124,19 @@ class Outro(WatchScene):
         self.clear_scene()
 
     def next_time(self):
-        nxt = label(r"Next: \ Part 20, \ Randomness as a Resource", font_size=42).to_edge(UP, buff=0.6)
-        items = VGroup(*[label(t, font_size=26, color=c) for t, c in (
-            (r"checking a matrix product in $n^2$ \ (Freivalds)", DATA),
-            (r"a minimum cut by contracting random edges \ (Karger)", LAM),
-            (r"primes in milliseconds \ (Miller--Rabin)", YES),
-            (r"the top words of thirty novels in kilobytes: \ ledger row 9", COST))]).arrange(DOWN, buff=0.35)
-        items.move_to(UP * 0.0)
-        q = label(r"a coin flip can stand in for cleverness", font_size=26, color=GREY_A).to_edge(DOWN, buff=0.8)
         with self.voiceover(
-            "Next time, a fifth paradigm. A coin flip can stand in for cleverness: checking a matrix product in n "
-            "squared time, finding a minimum cut by contracting random edges, testing primes in milliseconds, and "
+            "Next time, a fifth paradigm. A coin flip can stand in for cleverness: <bookmark mark='a'/> checking a matrix product in n "
+            "squared time, <bookmark mark='b'/> finding a minimum cut by contracting random edges, <bookmark mark='c'/> testing primes in milliseconds, <bookmark mark='d'/> and "
             "counting the top words of the thirty novels in a few kilobytes, the ledger's ninth row. Part 20, "
             "Randomness as a Resource."
-        ):
-            self.play(FadeIn(nxt), LaggedStart(*[FadeIn(i) for i in items], lag_ratio=0.3))
-            self.play(FadeIn(q))
-        self.wait(0.5)
+        ) as vo:
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.coin(1.3), pix.math("=", WHITE, 130), B.pic("light_bulb", 2.6), buff=0.8), r"a coin flip can stand in for cleverness", HEAD),
+                B.Panel(B.row(pix.math(r"A \cdot B \overset{?}{=} C", DATA, 130), pix.math(r"n^2", YES, 130), buff=1.0), r"check a product without redoing it", DATA),
+                B.Panel(pix.graph({"a": (-2.6, 1), "b": (-2.6, -1), "c": (-1.2, 0), "d": (1.2, 0), "e": (2.6, 1), "f": (2.6, -1)}, ["ab", "ac", "bc", "cd", "de", "df", "ef"], hot=("cd",), hue=NO), r"find the weakest point of a network", LAM),
+                B.Panel(B.row(pix.mono("29384...70237", CTRL, 64), B.arrow(), pix.box(r"prime?", YES, 66), buff=0.7), r"test primes in milliseconds", YES),
+                B.Panel(B.row(D.bookshelf(3.0), B.arrow(), pix.cells([""] * 4, color=COST, side=0.9), buff=0.8), r"thirty novels, in a few kilobytes", COST),
+            ])
         self.clear_scene()
 
     def references(self):
