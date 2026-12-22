@@ -4,6 +4,7 @@ import numpy as np
 
 from explainer import narration_credit
 from explainer.cs import *  # noqa: F403
+from explainer.endscreen import end_screen
 from videos.cs.cs9.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, HIST, INF, NO, PART, YES, Shelves,
                                   address_bits, box, fmt, load, mono, plot_range)
 
@@ -28,6 +29,7 @@ class Outro(WatchScene):
         self.problems()
         self.next_time()
         self.references()
+        end_screen(self)
 
     def recap(self):
         bits = address_bits(0x0A4C, 6, 4, 6, cell=0.3)

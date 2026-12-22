@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer.endscreen import end_screen
 from videos.psychology.psych4.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -33,6 +34,7 @@ class Outro(VoiceoverScene):
         self.problems()
         self.references()
         self.next_part()
+        end_screen(self)
 
     def recap(self):
         b, o, f, s = archive.BEM_2011.data, archive.OSC_2015.data, load("forking"), load("stopping")

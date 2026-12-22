@@ -4,6 +4,7 @@ import numpy as np
 
 from explainer import narration_credit
 from explainer.cs import *  # noqa: F403
+from explainer.endscreen import end_screen
 from videos.cs.cs1.common import pebble_pile
 from videos.cs.cs1.compute import load as load1
 from videos.cs.cs55.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, load
@@ -27,6 +28,7 @@ class Outro(WatchScene):
         self.ledger()
         self.problems()
         self.goodbye()
+        end_screen(self)
 
     def pebbles(self):
         self.ask(r"Part 1's rule: take the smaller pile from the bigger, \\ until they match. It computes...",

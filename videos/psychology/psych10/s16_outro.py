@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer.endscreen import end_screen
 from videos.psychology.psych10.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -32,6 +33,7 @@ class Outro(VoiceoverScene):
         self.problems()
         self.references()
         self.next_part()
+        end_screen(self)
 
     def recap(self):
         c, s, st, d, tol = (load(k) for k in ("clock", "sleep", "stress", "dose", "tolerance"))

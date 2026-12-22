@@ -4,6 +4,7 @@ import numpy as np
 
 from explainer import narration_credit
 from explainer.cs import *  # noqa: F403
+from explainer.endscreen import end_screen
 from videos.cs.cs7.common import (chapter, BG, CLOCK, CODE, COST, CTRL, DATA, FUNC, HEAD, HIST, INF, NO, PART, STAGE_COLOR,
                                   STAGES, YES, PipeChart, box, fmt, load, mono)
 
@@ -29,6 +30,7 @@ class Outro(WatchScene):
         self.problems()
         self.next_time()
         self.references()
+        end_screen(self)
 
     def recap(self):
         il = load("ironlaw")

@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer.endscreen import end_screen
 from explainer.industry import draw as D
 from explainer import storyboard as B
 
@@ -35,6 +36,7 @@ class Outro(VoiceoverScene):
         self.problems()
         self.references()
         self.next_part()
+        end_screen(self)
 
     def answer(self):
         q = label(ASK, font_size=54, color=E.ACCENT).move_to(UP * 1.8)

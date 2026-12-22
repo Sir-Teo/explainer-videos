@@ -4,6 +4,7 @@ import numpy as np
 
 from explainer import narration_credit
 from explainer.cs import *  # noqa: F403
+from explainer.endscreen import end_screen
 from videos.cs.cs5.common import BG, CLOCK, CODE, COST, CTRL, DATA, FUNC, HEAD, INF, NO, PART, YES, load, nand_latch, wave
 
 
@@ -27,6 +28,7 @@ class Outro(WatchScene):
         self.problems()
         self.next_time()
         self.references()
+        end_screen(self)
 
     def recap(self):
         lat = nand_latch(scale=0.8)

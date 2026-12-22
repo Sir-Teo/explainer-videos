@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from explainer import narration_credit
 from explainer.cs import *  # noqa: F403
+from explainer.endscreen import end_screen
 from videos.cs.cs12.common import (BG, CODE, CTRL, DATA, FUNC, HEAD, NO, PART, YES, chips, code, load, region, tree)
 from videos.cs.cs12.s03_regex import mod3_diagram
 
@@ -31,6 +32,7 @@ class Outro(WatchScene):
         self.problems()
         self.next_time()
         self.references()
+        end_screen(self)
 
     def recap(self):
         lx = load("lexer")

@@ -4,6 +4,7 @@ import numpy as np
 
 from explainer import narration_credit
 from explainer.cs import *  # noqa: F403
+from explainer.endscreen import end_screen
 from videos.cs.cs4.common import BG, CODE, COST, CTRL, DATA, FUNC, HEAD, INF, KIND_COLOR, NO, PART, YES, load
 
 
@@ -26,6 +27,7 @@ class Outro(WatchScene):
         self.problems()
         self.next_time()
         self.references()
+        end_screen(self)
 
     def recap(self):
         # the clock

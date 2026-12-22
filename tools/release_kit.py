@@ -23,21 +23,16 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 os.environ.setdefault("MANIM_DISABLE_CACHING", "1")
 
+from explainer.endscreen import GROUND, NAME, thumbnail  # noqa: E402
 from videos.coursekit import PREFIX, course  # noqa: E402
 from videos.release import SERIES, rows  # noqa: E402
 
-NAME = {"economics": "Economics, Built", "psychology": "Psychology, Built", "stats": "Statistics, Built",
-        "cs": "Computer Science, Built"}
-SHORT = {"economics": "ECONOMICS", "psychology": "PSYCHOLOGY", "stats": "STATISTICS", "cs": "COMPUTER SCIENCE"}
-COLOR = {"economics": "#FFD166", "psychology": "#FF8FB1", "stats": "#5AC8FA", "cs": "#4CD98A"}
-BACK = {"economics": "#2A2413", "psychology": "#2C1822", "stats": "#12273A", "cs": "#11291E"}
 TAGS = {"economics": ["economics", "economics explained", "microeconomics", "macroeconomics"],
         "psychology": ["psychology", "psychology explained", "cognitive science", "neuroscience"],
         "stats": ["statistics", "statistics explained", "probability", "data science"],
         "cs": ["computer science", "computer science explained", "programming", "algorithms"]}
 PICTURES = "https://github.com/Sir-Teo/explainer-videos"
 OUT = ROOT / "renders" / "release"
-FONTS = ("Inter", "Helvetica Neue", "Arial", "Liberation Sans", "DejaVu Sans")
 
 
 def film(series: str, n: int) -> str:
@@ -121,43 +116,15 @@ def problems(series: str) -> list[str]:
 
 
 # ------------------------------------------------------------------------------------------------------ the picture
-def _font() -> str:
-    import manimpango
-
-    have = set(manimpango.list_fonts())
-    return next(f for f in FONTS if f in have)
-
-
 def draw_thumbnail(series: str, n: int):
     """The thumbnail as a PIL image, 1280 by 720."""
-    from manim import BOLD, DOWN, LEFT, Circle, Rectangle, Text, VGroup, config, tempconfig
+    from manim import config, tempconfig
     from manim.camera.camera import Camera
 
-    from explainer import thumbs
-    from explainer.industry import draw
-
-    row, color, font = rows(series)[n], COLOR[series], _font()
-    pic = thumbs.PICTURES[row.picture]() if row.picture in thumbs.PICTURES else getattr(draw, row.picture)()
-    pic.scale(min(5.5 / pic.width, 5.9 / pic.height)).move_to([4.0, 0.15, 0])
-    said = [w.strip() for w in row.words.split("/")]
-    lines = VGroup(*[Text(w, font=font, weight=BOLD, font_size=100, color=color if k == len(said) - 1 and len(said) > 1 else "#FFFFFF")
-                     for k, w in enumerate(said)])
-    cap = Text("H", font=font, weight=BOLD, font_size=100).height
-    size = min(7.0 / lines.width, 5.4 / (cap * (1 + 1.42 * (len(said) - 1))), 2.9 / cap / 1.6)
-    for k, m in enumerate(lines):       # on their baselines, so a comma or a Q does not push a line about
-        m.scale(size)
-        low = Text("H" + said[k], font=font, weight=BOLD, font_size=100).scale(size)
-        m.shift([-6.75 - m.get_left()[0], -k * 1.42 * cap * size - (low[0].get_bottom()[1] - low.get_center()[1]) - m.get_center()[1], 0])
-    top, foot = lines[0].get_top()[1], -(len(said) - 1) * 1.42 * cap * size
-    lines.shift([0, 0.1 - (top + foot) / 2, 0])
-    glow = Circle(radius=3.75, stroke_width=0, fill_color=BACK[series], fill_opacity=1).move_to([4.0, 0.15, 0])
-    tag = Text(f"{SHORT[series]}  {n}", font=font, weight=BOLD, font_size=25, color=color)
-    tag.move_to([-6.7, 3.6, 0], aligned_edge=LEFT)
-    bar = Rectangle(width=14.3, height=0.16, stroke_width=0, fill_color=color, fill_opacity=1).move_to([0, -4 + 0.08, 0])
-    with tempconfig({"pixel_width": 1280, "pixel_height": 720, "background_color": "#0B0E14"}):
-        cam = Camera(background_color="#0B0E14", pixel_width=1280, pixel_height=720, frame_width=config.frame_width,
+    with tempconfig({"pixel_width": 1280, "pixel_height": 720, "background_color": GROUND}):
+        cam = Camera(background_color=GROUND, pixel_width=1280, pixel_height=720, frame_width=config.frame_width,
                      frame_height=config.frame_height)
-        cam.capture_mobjects([glow, pic, lines, tag, bar])
+        cam.capture_mobjects([thumbnail(series, n)])
         img = cam.get_image().convert("RGB")
     return img
 

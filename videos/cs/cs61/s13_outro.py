@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer.endscreen import end_screen
 from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
@@ -24,6 +25,7 @@ class Outro(WatchScene):
         self.problems()
         self.shelf()
         self.goodbye()
+        end_screen(self)
 
     def act11(self):
         head = label(r"Act XI, \ the research frontier", font_size=36).to_edge(UP, buff=0.3)

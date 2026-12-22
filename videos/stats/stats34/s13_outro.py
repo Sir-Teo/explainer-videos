@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer.endscreen import end_screen
 from videos.stats.stats34.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -21,6 +22,7 @@ class Outro(StatsScene):
         self.problems()
         self.references()
         self.transcript()
+        end_screen(self)
 
     def asthma(self):
         tl = timeline(lit=(2015,)).to_edge(UP, buff=0.35)

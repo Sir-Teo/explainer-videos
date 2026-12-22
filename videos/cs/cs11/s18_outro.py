@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from explainer import narration_credit
 from explainer.cs import *  # noqa: F403
+from explainer.endscreen import end_screen
 from videos.cs.cs11.common import (BG, CODE, COST, CTRL, DATA, FILE_COLORS, FUNC, HEAD, NO, PART, YES, box, code, load,
                                    memory_strip, region)
 
@@ -26,6 +27,7 @@ class Outro(WatchScene):
         self.problems()
         self.next_time()
         self.references()
+        end_screen(self)
 
     def recap(self):
         mem = memory_strip([(r"code", 0.2, DATA), (r"data", 0.15, CTRL), (r"heap $\uparrow$", 0.25, YES), (r"", 0.15, BG),

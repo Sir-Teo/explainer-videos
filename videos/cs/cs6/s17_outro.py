@@ -5,6 +5,7 @@ import numpy as np
 from explainer import narration_credit
 from explainer.cs import *  # noqa: F403
 from explainer.cs.pebble import isa as I
+from explainer.endscreen import end_screen
 from videos.cs.cs6.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, INF, NO, PART, YES, Datapath, box, fmt,
                                   load, sci, word_bits)
 
@@ -29,6 +30,7 @@ class Outro(WatchScene):
         self.problems()
         self.next_time()
         self.references()
+        end_screen(self)
 
     def recap(self):
         isa = load("isa")

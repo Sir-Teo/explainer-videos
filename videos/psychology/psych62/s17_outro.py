@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer.endscreen import end_screen
 from videos.psychology.psych62.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -21,6 +22,7 @@ class Outro(VoiceoverScene):
         self.problems()
         self.references()
         self.end()
+        end_screen(self)
 
     def your_numbers(self):
         s = load("stage2")

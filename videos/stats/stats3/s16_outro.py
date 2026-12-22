@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer.endscreen import end_screen
 from videos.stats.stats3.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -24,6 +25,7 @@ class Outro(StatsScene):
         self.problems()
         self.references()
         self.transcript()
+        end_screen(self)
 
     def recap(self):
         items = [

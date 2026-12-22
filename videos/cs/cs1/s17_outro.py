@@ -4,6 +4,7 @@ import numpy as np
 
 from explainer import narration_credit
 from explainer.cs import *  # noqa: F403
+from explainer.endscreen import end_screen
 from videos.cs.cs1.common import CODE, COST, CTRL, DATA, FUNC, HEAD, LIMIT, PART, YES, fmt, load, spacetime_mob
 from videos.cs.cs1.s02_algorithms import ramp
 from videos.cs.cs1.s14_beavers import density_rgb
@@ -28,6 +29,7 @@ class Outro(WatchScene):
         self.problems()
         self.next_time()
         self.references()
+        end_screen(self)
 
     def recap(self):
         e = load("euclid")

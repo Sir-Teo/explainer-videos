@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer.endscreen import end_screen
 from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
@@ -29,6 +30,7 @@ class Outro(WatchScene):
         self.problems()
         self.next_time()
         self.references()
+        end_screen(self)
 
     def recap(self):
         head = label(rf"Part {PART}: \ Semantics", font_size=34).to_edge(UP, buff=0.3)

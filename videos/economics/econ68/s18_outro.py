@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer.endscreen import end_screen
 from explainer.industry import draw as D
 from explainer import storyboard as B
 
@@ -28,6 +29,7 @@ class Outro(VoiceoverScene):
         self.problems()
         self.references()
         self.last_market()
+        end_screen(self)
 
     def answer(self):
         with self.voiceover(
@@ -142,4 +144,4 @@ class Outro(VoiceoverScene):
             self.play(LaggedStart(*[FadeIn(s_, shift=RIGHT * 0.1) for s_ in stats], lag_ratio=0.3), run_time=2.5)
             vo.wait_until("d")
             self.play(FadeIn(end, shift=UP * 0.1))
-        self.wait(9.5)
+        self.wait(1.0)

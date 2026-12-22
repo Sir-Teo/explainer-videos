@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer.endscreen import end_screen
 from videos.stats.stats65.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -20,6 +21,7 @@ class Outro(LectureMixin, StatsScene):
         self.references()
         self.three()
         self.farewell()
+        end_screen(self)
 
     def thesis(self):
         st = {(x["mu"], x["gamma"], x["method"]): x for x in load("study")["rows"]}
