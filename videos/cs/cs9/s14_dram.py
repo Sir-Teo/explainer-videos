@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 import numpy as np
 
 from explainer.cs import *  # noqa: F403
@@ -92,13 +96,6 @@ class Dram(WatchScene):
         self.clear_scene()
 
     def beyond(self):
-        head = label(r"Wider, \ closer, \ and translated", font_size=36).to_edge(UP, buff=0.4)
-        items = VGroup(
-            label(r"DDR5: \ two 32-bit channels per module, \ 16 or 32 banks per chip", font_size=24, color=GREY_A),
-            label("HBM: \\ stacked DRAM and wide interfaces; \\ generation and accelerator choices vary", font_size=24, color=YES),
-            label("virtual-memory systems: \\ address translation and TLBs \\ (Part 32)",
-                  font_size=24, color=CTRL),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).move_to(DOWN * 0.1)
         with self.voiceover(
             "Memory interfaces and packaging change while the basic charge-storage idea remains. <bookmark "
             "mark='a'/> A common non-ECC DDR5 DIMM has two thirty-two-bit subchannels; widths, bank organizations "
@@ -110,12 +107,10 @@ class Dram(WatchScene):
             "measured staircase motivates a translation investigation, but does not alone prove its causes. Part 32 "
             "develops those mechanisms."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, it in zip("abc", items):
-                if mk != 'a':
-                    vo.wait_until(mk)
-                self.play(FadeIn(it, shift=RIGHT * 0.1))
-                if mk == 'a':
-                    vo.wait_until(mk)
-        self.wait(0.3)
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.chip(1.7), B.arrow(1.0), pix.cells([""] * 8, color=DATA, side=0.7), buff=0.6), r"wider, closer, and translated", HEAD),
+                B.Panel(B.row(pix.over(pix.box(r"32 bits", DATA, 56, w=4), pix.box(r"32 bits", FUNC, 56, w=4), buff=0.25), B.arrow(), D.chip(1.9), buff=0.7), r"DDR5: two channels on one module", GREY_A),
+                B.Panel(B.row(VGroup(*[RoundedRectangle(width=2.2, height=0.34, corner_radius=0.08, stroke_width=3, stroke_color=YES, fill_color=YES, fill_opacity=0.35) for _ in range(6)]).arrange(DOWN, buff=0.08), VGroup(*[Line(LEFT * 0.9, RIGHT * 0.9, stroke_width=4, color=HEAD) for _ in range(10)]).arrange(DOWN, buff=0.17), D.chip(2.3), buff=0.25), r"HBM: a stack of memory, beside the processor", YES),
+                B.Panel(B.row(pix.mono("0x7ffd2a40", GREY_A, 64), B.arrow(), pix.mono("0x01f3ea40", CTRL, 64), buff=0.6), r"and every address is translated: Part 32", CTRL),
+            ])
         self.clear_scene()

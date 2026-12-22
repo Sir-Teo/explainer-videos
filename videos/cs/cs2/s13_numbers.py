@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 import numpy as np
 
 from explainer.cs import *  # noqa: F403
@@ -130,16 +134,6 @@ class Numbers(WatchScene):
 
     # ------------------------------------------------------------------
     def inverse(self):
-        head = label(r"Division by remainders", font_size=38).to_edge(UP, buff=0.35)
-        q = label(r"solve \ $3x \equiv 1 \pmod{10}$", font_size=32, color=DATA).next_to(head, DOWN, buff=0.4)
-        rows = VGroup(*[MathTex(rf"3 \cdot {x} = {3 * x} \equiv {3 * x % 10}", font_size=32,
-                                color=YES if 3 * x % 10 == 1 else GREY_A) for x in range(10)])
-        rows.arrange_in_grid(rows=2, cols=5, buff=(0.5, 0.3)).next_to(q, DOWN, buff=0.45)
-        ok = label(r"$x = 7$: \ $3$ has an inverse modulo $10$", font_size=28, color=YES).next_to(rows, DOWN, buff=0.4)
-        no = label(r"but $2x \equiv 1 \pmod{10}$ has no solution: \ $2x$ is always even", font_size=28,
-                   color=NO).next_to(ok, DOWN, buff=0.3)
-        rule = label(r"$a$ has an inverse mod $m$ \ exactly when $\gcd(a, m) = 1$: \ Bezout gives $as + mt = 1$",
-                     font_size=28, color=HEAD).next_to(no, DOWN, buff=0.45)
         with self.voiceover(
             "Can you divide? <bookmark mark='a'/> Solving three x congruent to one, modulo ten, means finding a number "
             "that undoes multiplication by three. Try them all: x equals seven works, because twenty-one ends in one. "
@@ -149,15 +143,12 @@ class Numbers(WatchScene):
             "extended Euclidean algorithm finds it in a few steps even for numbers hundreds of digits long, which is "
             "exactly what RSA, in Part 30, needs."
         ) as vo:
-            self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(FadeIn(q), LaggedStart(*[FadeIn(r) for r in rows], lag_ratio=0.1))
-            self.play(FadeIn(ok))
-            vo.wait_until("b")
-            self.play(FadeIn(no))
-            vo.wait_until("c")
-            self.play(FadeIn(rule))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(pix.math(r"\div 3", DATA, 170), pix.math("?", HEAD, 190), buff=0.7), r"can you divide, by remainders?", HEAD),
+                B.Panel(pix.over(pix.cells(tuple(str(3 * x % 10) for x in range(10)), color=GREY_B, lit=(7,), hue=YES, side=1.15, size=70, names=[str(x) for x in range(10)]), pix.math(r"3 \cdot 7 = 21", YES, 100), buff=0.5), r"the last digit of $3x$: seven works", YES),
+                B.Panel(pix.over(pix.cells(tuple(str(2 * x % 10) for x in range(10)), color=GREY_B, side=1.15, size=70, names=[str(x) for x in range(10)]), pix.cross(1.2), buff=0.5), r"the last digit of $2x$: never a one", NO),
+                B.Panel(B.row(pix.math(r"\gcd(a, m) = 1", HEAD, 120), pix.math(r"\Longleftrightarrow", WHITE, 90), pix.math(r"as + mt = 1", YES, 120), buff=0.6), r"no common factor: then $s$ undoes $a$", HEAD),
+            ])
         self.clear_scene()
 
     # ------------------------------------------------------------------

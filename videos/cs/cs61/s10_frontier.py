@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 import math
 
 from explainer.cs import *  # noqa: F403
@@ -123,20 +127,6 @@ class Frontier(WatchScene):
         self.clear_scene()
 
     def choose(self):
-        head = label(r"Choosing a problem", font_size=36).to_edge(UP, buff=0.3)
-        items = VGroup(
-            wrapped_label(r"1. \ \textbf{Important and attackable}: \ Hamming asked what the important problems in "
-                          r"your field are, \ and why you are not working on them.", 12.4, font_size=23, color=WHITE),
-            wrapped_label(r"2. \ \textbf{A special case first}: \ every $\bigstar$ problem in this series has a "
-                          r"smaller version someone could finish.", 12.4, font_size=23, color=YES),
-            wrapped_label(r"3. \ \textbf{A new tool, \ an old problem}: \ topology for agreement, \ spectra for flows, "
-                          r"\ SAT for proofs.", 12.4, font_size=23, color=HEAD),
-            wrapped_label(r"4. \ \textbf{Measure the headroom}: \ a limit study \ (Part 7) \ tells you whether a "
-                          r"problem is worth solving.", 12.4, font_size=23, color=KERN),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).next_to(head, DOWN, buff=0.5)
-        star = wrapped_label(r"$\bigstar$ \ this part's research problem: \ pick one star from the series, \ find "
-                             r"its smallest open special case, \ and settle it", 12.4, font_size=23,
-                             color=LAM).to_edge(DOWN, buff=0.4)
         with self.voiceover(
             "How do you choose? <bookmark mark='a'/> Richard Hamming asked his colleagues what the important problems "
             "in their field were, and then why they were not working on them. <bookmark mark='b'/> Every problem "
@@ -146,13 +136,14 @@ class Frontier(WatchScene):
             "worth having. <bookmark mark='e'/> So this last research problem is yours to define: pick one star "
             "from the series, find its smallest open special case, and settle it."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, it in zip("abcd", items):
-                vo.wait_until(mk)
-                self.play(FadeIn(it))
-            vo.wait_until("e")
-            self.play(FadeIn(star))
-        self.wait(0.6)
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(*[pix.math("?", c, 170) for c in (DATA, YES, HEAD, LAM, NO)], buff=0.7), r"how do you choose a problem?", HEAD),
+                B.Panel(B.row(B.named(label(r"Hamming", font_size=84, color=DATA), r"``why are you not working on them?''", GREY_A, 52), buff=0), r"what are the important ones?", WHITE),
+                B.Panel(B.row(pix.math(r"\bigstar", GREY_B, 260), B.arrow(), pix.math(r"\bigstar", YES, 130), buff=0.9), r"start with a smaller version you can finish", YES),
+                B.Panel(pix.over(*[B.row(pix.box(a, HEAD, 54), B.arrow(), pix.box(b, GREY_B, 54), buff=0.5) for a, b in ((r"topology", r"agreement"), (r"spectra", r"flows"), (r"SAT", r"proofs"))], buff=0.3), r"a new tool, for an old problem", HEAD),
+                B.Panel(B.bars([(1.0, r"today", "", GREY_B), (1.08, r"at best", "", KERN)], 2.0, 1.2), r"or is there nothing left to win? (schematic)", KERN),
+                B.Panel(B.row(pix.math(r"\bigstar", LAM, 220), B.pic("clipboard", 2.6), buff=1.0), r"the last problem is yours to define", LAM),
+            ])
         self.clear_scene()
 
 

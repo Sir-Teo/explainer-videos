@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 import numpy as np
 
 from explainer import narration_credit
@@ -110,25 +114,19 @@ class Outro(WatchScene):
         self.clear_scene()
 
     def next_time(self):
-        nxt = label(r"Next: \ Part 3, \ Logic from Switches", font_size=44).to_edge(UP, buff=0.6)
-        sw = VGroup()
-        for k, (a, b) in enumerate(((0, 0), (0, 1), (1, 0), (1, 1))):
-            row = VGroup(MathTex(str(a), font_size=40, color=DATA), MathTex(str(b), font_size=40, color=DATA),
-                         MathTex(str(1 - (a & b)), font_size=40, color=YES if not (a & b) else NO)).arrange(RIGHT, buff=0.9)
-            sw.add(row)
-        hdr = VGroup(MathTex("A", font_size=36, color=GREY_B), MathTex("B", font_size=36, color=GREY_B),
-                     MathTex(r"\mathrm{NAND}", font_size=36, color=CTRL)).arrange(RIGHT, buff=0.7)
-        tab = VGroup(hdr, *sw).arrange(DOWN, buff=0.3).move_to(DOWN * 0.4)
-        q = label(r"one kind of switch, \ wired this way, \ builds every truth table", font_size=30,
-                  color=HEAD).next_to(tab, DOWN, buff=0.5)
         with self.voiceover(
-            "Next time: logic from switches. Chapter one's truth tables were written on paper. Part 3 builds them out "
-            "of physical switches, relays first, the way Claude Shannon showed in 1937, then transistors. And it proves "
+            "Next time: logic from switches. Chapter one's truth tables were written on paper. <bookmark mark='a'/> Part 3 builds them out "
+            "of physical switches, relays first, the way Claude Shannon showed in 1937, <bookmark mark='b'/> then transistors. <bookmark mark='c'/> And it proves "
             "a surprising fact: one kind of gate, NAND, wired together enough times, computes every truth table there "
-            "is. That gate is the only part Pebble needs."
-        ):
-            self.play(FadeIn(nxt), FadeIn(tab, lag_ratio=0.1), FadeIn(q))
-        self.wait(0.5)
+            "is. <bookmark mark='d'/> That gate is the only part Pebble needs."
+        ) as vo:
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(pix.grid([[0, 0, 1], [0, 1, 1], [1, 0, 1], [1, 1, 0]], on=DATA, side=0.7), B.arrow(), pix.math("?", HEAD, 180), buff=0.8), r"truth tables, on paper", HEAD),
+                B.Panel(B.row(pix.switch(1, 1.1), pix.switch(0, 1.1), B.named(label(r"Shannon", font_size=84, color=HEAD), r"1937", GREY_A, 56), buff=0.8), r"and in switches", CTRL),
+                B.Panel(B.row(pix.switch(1, 1.0), B.arrow(), D.chip(2.4), buff=0.9), r"relays, then transistors", DATA),
+                B.Panel(B.row(B.pic("gate", 2.4), B.arrow(), *[pix.grid(g, on=c, side=0.55) for g, c in (([[0, 0], [0, 1]], DATA), ([[0, 1], [1, 1]], YES), ([[0, 1], [1, 0]], CTRL))], buff=0.6), r"one gate, NAND, makes every table there is", YES),
+                B.Panel(B.row(*[B.pic("gate", 1.2) for _ in range(3)], B.arrow(), D.chip(2.4), buff=0.5), r"the only part Pebble needs", HEAD),
+            ])
         self.clear_scene()
 
     def references(self):

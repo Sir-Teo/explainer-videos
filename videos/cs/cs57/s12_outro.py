@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer import narration_credit
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs57.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES
@@ -116,19 +120,18 @@ class Outro(WatchScene):
         self.clear_scene()
 
     def next_time(self):
-        nxt = label(r"Next: \ Part 58, \ Semantics", font_size=40).to_edge(UP, buff=0.6)
-        items = VGroup(*[label(t, font_size=26, color=c) for t, c in (
-            (r"meaning as steps: \ operational semantics", HEAD),
-            (r"meaning as mathematics: \ domains and fixed points", YES),
-            (r"logical relations and theorems for free", DATA),
-            (r"effects, \ dependent types and processes", LAM))]).arrange(DOWN, buff=0.35)
         with self.voiceover(
-            "Next time, Part 58: semantics. What does a program mean? Three answers: the steps a machine takes, the "
-            "mathematical object a program denotes, and the laws it obeys, with a theorem that writes code's "
+            "Next time, Part 58: semantics. What does a program mean? Three answers: <bookmark mark='a'/> the steps a machine takes, <bookmark mark='b'/> the "
+            "mathematical object a program denotes, <bookmark mark='c'/> and the laws it obeys, <bookmark mark='d'/> with a theorem that writes code's "
             "properties for free."
-        ):
-            self.play(FadeIn(nxt), LaggedStart(*[FadeIn(i) for i in items], lag_ratio=0.3))
-        self.wait(0.5)
+        ) as vo:
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(B.pic("code_page", 2.6), pix.math(r"= \,?", HEAD, 180), buff=0.8), r"next: what does a program mean?", HEAD),
+                B.Panel(B.row(*[x for t in ("2+3*4", "2+12", "14") for x in (pix.mono(t, HEAD, 80), B.arrow())][:-1], buff=0.5), r"the steps it takes", HEAD),
+                B.Panel(B.row(pix.mono("prog", DATA, 96), B.arrow(), pix.math(r"f : D \to D", YES, 140), buff=0.8), r"the mathematical object it names", YES),
+                B.Panel(B.row(pix.mono("p ; skip", DATA, 90), pix.math(r"\equiv", WHITE, 130), pix.mono("p", DATA, 90), buff=0.8), r"the laws it obeys", DATA),
+                B.Panel(B.row(pix.math(r"\forall a.\ [a] \to [a]", LAM, 120), B.arrow(), B.pic("seal", 2.2), buff=0.8), r"and theorems, free from the type", LAM),
+            ])
         self.clear_scene()
 
     def references(self):

@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs2.common import ADV, CODE, CTRL, DATA, HEAD, NO, PART, YES, truth_table
 
@@ -98,21 +102,6 @@ class Logic(WatchScene):
 
     # ------------------------------------------------------------------
     def quantifiers(self):
-        head = label(r"Predicates and quantifiers", font_size=38).to_edge(UP, buff=0.4)
-        defs = VGroup(*[label(t, font_size=30) for t in (
-            r"$\forall x\ P(x)$: \ for every $x$, \ $P(x)$",
-            r"$\exists x\ P(x)$: \ there is an $x$ with $P(x)$",
-        )]).arrange(DOWN, aligned_edge=LEFT, buff=0.25).next_to(head, DOWN, buff=0.45)
-        a = MathTex(r"\forall x\ \exists y\quad y > x", font_size=46, color=YES)
-        b = MathTex(r"\exists y\ \forall x\quad y > x", font_size=46, color=NO)
-        a_t = label(r"every integer has a bigger one: \ true", font_size=26, color=YES)
-        b_t = label(r"one integer bigger than all: \ false", font_size=26, color=NO)
-        ga = VGroup(a, a_t).arrange(DOWN, buff=0.2)
-        gb = VGroup(b, b_t).arrange(DOWN, buff=0.2)
-        VGroup(ga, gb).arrange(RIGHT, buff=1.4).move_to(DOWN * 0.4)
-        neg = VGroup(MathTex(r"\neg\,\forall x\ P(x) \;\equiv\; \exists x\ \neg P(x)", font_size=38, color=CODE),
-                     MathTex(r"\neg\,\exists x\ P(x) \;\equiv\; \forall x\ \neg P(x)", font_size=38, color=CODE)
-                     ).arrange(RIGHT, buff=1.0).to_edge(DOWN, buff=0.6)
         with self.voiceover(
             "A predicate is a statement with a blank in it: x is prime; y is bigger than x. Quantifiers fill the "
             "blanks. <bookmark mark='a'/> For all x, and there exists an x. <bookmark mark='b'/> Their order matters "
@@ -122,16 +111,13 @@ class Logic(WatchScene):
             "inward and flip each quantifier as it passes. Not everything is P means something is not P. Nothing is P "
             "means everything is not P."
         ) as vo:
-            self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(FadeIn(defs, lag_ratio=0.3))
-            vo.wait_until("b")
-            self.play(FadeIn(ga))
-            vo.wait_until("c")
-            self.play(FadeIn(gb))
-            vo.wait_until("d")
-            self.play(FadeIn(neg))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(pix.cells(("$x$",), color=DATA, lit=(0,), side=1.6, size=80), label(r"is prime", font_size=100, color=WHITE), buff=0.6), r"a statement with a blank in it", HEAD),
+                B.Panel(B.row(B.named(pix.math(r"\forall x", DATA, 190), r"for every", GREY_A, 60), B.named(pix.math(r"\exists x", CTRL, 190), r"there is a", GREY_A, 60), buff=2.0), r"two ways to fill the blank", WHITE),
+                B.Panel(B.row(pix.math(r"\forall x\ \exists y\quad y > x", YES, 150), pix.tick(1.2), buff=0.9), r"every number has a bigger one", YES),
+                B.Panel(B.row(pix.math(r"\exists y\ \forall x\quad y > x", NO, 150), pix.cross(1.2), buff=0.9), r"one number bigger than all: swapped, and false", NO),
+                B.Panel(pix.over(pix.math(r"\neg\,\forall x\ P(x) \;\equiv\; \exists x\ \neg P(x)", CODE, 110), pix.math(r"\neg\,\exists x\ P(x) \;\equiv\; \forall x\ \neg P(x)", CODE, 110), buff=0.7), r"push the ``not'' in, and flip", CODE),
+            ])
         self.clear_scene()
 
     # ------------------------------------------------------------------

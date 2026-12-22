@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs58.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, load
 
@@ -142,31 +146,6 @@ class Domains(WatchScene):
         self.clear_scene()
 
     def continuity(self):
-        head = label(r"Continuity", font_size=36).to_edge(UP, buff=0.3)
-        fs = 34
-        mono_ = VGroup(label(r"monotone", font_size=24, color=GREY_A),
-                       MathTex(r"d \sqsubseteq e", r"\implies", r"F(d) \sqsubseteq F(e)", font_size=fs))
-        cont = VGroup(label(r"continuous", font_size=24, color=YES),
-                      MathTex(r"F\Big(\bigsqcup_n d_n\Big)", r"=", r"\bigsqcup_n F(d_n)", font_size=fs, color=YES))
-        for g in (mono_, cont):
-            g.arrange(RIGHT, buff=0.5)
-        defs = VGroup(mono_, cont).arrange(DOWN, aligned_edge=LEFT, buff=0.4).next_to(head, DOWN, buff=0.45)
-        intu = wrapped_label(r"any finite part of the output depends on only a finite part of the input", 12.4,
-                             font_size=22, color=WHITE).next_to(defs, DOWN, buff=0.35)
-        hdef = MathTex(r"H(g) = \begin{cases} 1 & g \text{ total} \\ \bot & \text{otherwise} \end{cases}",
-                       font_size=32, color=NO)
-        hnote = label(r"monotone, \ but not continuous", font_size=20, color=NO)
-        hg = VGroup(hdef, hnote).arrange(DOWN, buff=0.2).move_to([-4.0, -1.75, 0])
-        chain = VGroup(*[MathTex(rf"H(g_{k}) = \bot", font_size=28, color=GREY_A) for k in range(3)],
-                       MathTex(r"\cdots", font_size=28, color=GREY_A)).arrange(RIGHT, buff=0.45)
-        l1 = MathTex(r"\bigsqcup_k H(g_k)", r"=", r"\bot", font_size=32, color=GREY_A)
-        l2 = MathTex(r"H\Big(\bigsqcup_k g_k\Big)", r"=", r"H(\mathit{fact}_{\mathbb{N}})", r"=", r"1",
-                     font_size=32, color=NO)
-        right = VGroup(chain, l1, l2).arrange(DOWN, buff=0.3).move_to([2.6, -1.6, 0])
-        cap = label(r"$g_k$: \ factorial on $0, \ldots, k-1$; \ each partial, \ their limit total", font_size=19,
-                    color=GREY_B).next_to(right, UP, buff=0.3)
-        foot = note(r"$H$ would decide totality: \ a cousin of the halting problem \ (Part 25)", font_size=18
-                    ).to_edge(DOWN, buff=0.3)
         with self.voiceover(
             "Kleene's theorem needs two properties of F. <bookmark mark='a'/> It must be monotone: more information "
             "in gives at least as much out. <bookmark mark='b'/> And it must be continuous, in Scott's sense: F of "
@@ -177,22 +156,14 @@ class Domains(WatchScene):
             "<bookmark mark='e'/> No program computes H: it would decide whether a function halts everywhere, a "
             "cousin of Part 25's halting problem."
         ) as vo:
-            self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(FadeIn(mono_))
-            vo.wait_until("b")
-            self.play(FadeIn(cont[0]), Write(cont[1]))
-            self.play(FadeIn(intu))
-            vo.wait_until("c")
-            self.play(FadeIn(hg))
-            vo.wait_until("d")
-            self.play(FadeIn(cap), LaggedStart(*[FadeIn(c) for c in chain], lag_ratio=0.3), run_time=1.5)
-            self.play(FadeIn(l1))
-            self.play(FadeIn(l2))
-            self.play(Circumscribe(VGroup(l1[2], l2[4]), color=NO))
-            vo.wait_until("e")
-            self.play(FadeIn(foot))
-        self.wait(0.4)
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(pix.math("d", DATA, 160), B.arrow(), pix.box("$F$", HEAD, 110, w=2.0, h=2.0), B.arrow(), pix.math("F(d)", YES, 140), buff=0.6), r"two things the theorem asks of $F$", HEAD),
+                B.Panel(B.row(pix.math(r"d \sqsubseteq e", DATA, 130), pix.math(r"\Longrightarrow", WHITE, 90), pix.math(r"F(d) \sqsubseteq F(e)", YES, 130), buff=0.6), r"monotone: more in, at least as much out", GREY_A),
+                B.Panel(B.row(pix.cells([""] * 8, color=DATA, lit=(0, 1, 2), side=0.8), B.arrow(), pix.cells([""] * 8, color=YES, lit=(0, 1), side=0.8), buff=0.7), r"continuous: a finite part needs only a finite part", YES),
+                B.Panel(pix.math(r"H(g) = \begin{cases} 1 & g \text{ total} \\ \bot & \text{otherwise} \end{cases}", NO, 120), r"monotone, but not continuous", NO),
+                B.Panel(B.row(pix.math(r"\bot,\ \bot,\ \bot,\ \ldots", GREY_A, 130), B.arrow(), pix.math("1", NO, 200), buff=0.8), r"$\bot$ at every step, and 1 at the limit", NO),
+                B.Panel(B.row(B.pic("code_page", 2.4), pix.box(r"halts everywhere?", NO, 64), pix.cross(1.1), buff=0.7), r"no program computes it", HEAD),
+            ])
         self.clear_scene()
 
     def kleene(self):

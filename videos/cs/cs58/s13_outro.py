@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer import narration_credit
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs58.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES
@@ -117,19 +121,18 @@ class Outro(WatchScene):
         self.clear_scene()
 
     def next_time(self):
-        nxt = label(r"Next: \ Part 59, \ Distributed Computing Theory", font_size=40).to_edge(UP, buff=0.6)
-        items = VGroup(*[label(t, font_size=26, color=c) for t, c in (
-            (r"colouring a ring in $O(\log^* n)$ rounds", HEAD),
-            (r"why three generals cannot survive one traitor", YES),
-            (r"randomized consensus", DATA),
-            (r"topology: \ why k-set agreement is impossible", LAM))]).arrange(DOWN, buff=0.35)
         with self.voiceover(
-            "Next time, Part 59: the theory of distributed computing. What can n processes compute when each sees "
-            "only its neighbours, or some crash, or some lie? Some answers are lower bounds as sharp as log star of "
-            "n, and one of them came from algebraic topology."
-        ):
-            self.play(FadeIn(nxt), LaggedStart(*[FadeIn(i) for i in items], lag_ratio=0.3))
-        self.wait(0.5)
+            "Next time, Part 59: the theory of distributed computing. <bookmark mark='a'/> What can n processes compute when each sees "
+            "only its neighbours, <bookmark mark='b'/> or some crash, or some lie? <bookmark mark='c'/> Some answers are lower bounds as sharp as log star of "
+            "n, <bookmark mark='d'/> and one of them came from algebraic topology."
+        ) as vo:
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(*[D.server_rack(2.6) for _ in range(4)], buff=0.7), r"next: many machines, in theory", HEAD),
+                B.Panel(pix.ring(6, 1.5, color=HEAD), r"each sees only its neighbours", HEAD),
+                B.Panel(B.row(D.person(2.0, YES), D.person(2.0, YES), D.person(2.0, NO), B.pic("mask", 1.4), buff=0.6), r"some crash, and some lie", YES),
+                B.Panel(pix.math(r"\log^* n", DATA, 230), r"a bound as sharp as this", DATA),
+                B.Panel(B.row(B.pic("sphere", 2.6), pix.cross(1.2), buff=0.9), r"and one impossibility, from topology", LAM),
+            ])
         self.clear_scene()
 
     def references(self):

@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer import narration_credit
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs50.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES
@@ -121,20 +125,26 @@ class Outro(WatchScene):
         self.clear_scene()
 
     def next_time(self):
-        nxt = label(r"Next: \ Part 51, \ Light and Pixels", font_size=40).to_edge(UP, buff=0.6)
-        items = VGroup(*[label(t, font_size=26, color=c) for t, c in (
-            (r"perspective as linear algebra plus one division", HEAD),
-            (r"rasterization, \ and why $1/w$", YES),
-            (r"sampling, \ aliasing and mipmaps", DATA),
-            (r"a path tracer whose noise falls as $1/\sqrt{N}$", LAM))]).arrange(DOWN, buff=0.35)
+        def alias():
+            # one sample a second of a wave of 0.9 turns a second: the samples lie on one of 0.1, running backwards
+            ax = lambda x, y: np.array([x - 4, 1.2 * y, 0])
+            fast = VMobject(stroke_width=4, color=GREY_B).set_points_smoothly([ax(x, np.sin(TAU * 0.9 * x)) for x in np.linspace(0, 8, 240)])
+            slow = VMobject(stroke_width=8, color=NO).set_points_smoothly([ax(x, -np.sin(TAU * 0.1 * x)) for x in np.linspace(0, 8, 60)])
+            return VGroup(fast, slow, *[Dot(ax(x, np.sin(TAU * 0.9 * x)), radius=0.14, color=DATA) for x in range(9)])
         with self.voiceover(
-            "Next time, Part 51, which opens Act Ten, Horizons and Trust: light and pixels. A picture is millions "
-            "of samples of light. Projecting triangles onto a screen is linear algebra plus one division; getting "
-            "the samples right is Nyquist again; and the physics of light is one integral equation, which our own "
+            "Next time, Part 51, which opens Act Ten, Horizons and Trust: light and pixels. <bookmark mark='a'/> A picture is millions "
+            "of samples of light. <bookmark mark='b'/> Projecting triangles onto a screen is linear algebra plus one division; <bookmark mark='c'/> getting "
+            "the samples right is Nyquist again; <bookmark mark='d'/> and the physics of light is one integral equation, <bookmark mark='e'/> which our own "
             "path tracer solves one bounced ray at a time."
-        ):
-            self.play(FadeIn(nxt), LaggedStart(*[FadeIn(i) for i in items], lag_ratio=0.3))
-        self.wait(0.5)
+        ) as vo:
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(B.pic("light_bulb", 2.6), B.arrow(), pix.grid([[1, 1, 0, 1], [1, 0, 0, 1], [0, 1, 1, 0]], on=HEAD, side=0.7), buff=0.8), r"next: light and pixels", HEAD),
+                B.Panel(pix.grid([[(i * j + i) % 3 > 0 for j in range(14)] for i in range(6)], on=HEAD, side=0.45), r"a picture: millions of samples of light", HEAD),
+                B.Panel(B.row(pix.math(r"(x, y, z)", DATA, 130), B.arrow(), pix.math(r"\left(\tfrac{x}{z}, \tfrac{y}{z}\right)", YES, 130), buff=0.8), r"onto the screen: one division", YES),
+                B.Panel(alias(), r"sample too rarely, and it lies", DATA),
+                B.Panel(pix.math(((r"L", HEAD), (r" \;=\; L_e + \int f\, ", WHITE), (r"L", HEAD), (r"\cos\theta \, d\omega", WHITE)), size=130), r"all of light, in one equation", HEAD),
+                B.Panel(B.row(pix.math(r"\text{noise} \sim \tfrac{1}{\sqrt N}", LAM, 130), buff=0), r"solved one bounced ray at a time", LAM),
+            ])
         self.clear_scene()
 
     def references(self):

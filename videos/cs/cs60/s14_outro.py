@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer import narration_credit
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs60.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES
@@ -118,20 +122,20 @@ class Outro(WatchScene):
         self.clear_scene()
 
     def next_time(self):
-        nxt = label(r"Next: \ Part 61, \ Doing Research", font_size=40).to_edge(UP, buff=0.6)
-        items = VGroup(*[label(t, font_size=26, color=c) for t, c in (
-            (r"an environment variable that changes a program's speed", HEAD),
-            (r"confidence intervals, \ and why geometric means", YES),
-            (r"reading, \ reviewing, \ finding a problem", DATA),
-            (r"the open problems, \ on one map", LAM))]).arrange(DOWN, buff=0.35)
         with self.voiceover(
             "Next time, Part 61, the last part of the series: doing research. Every result the series quoted was "
-            "made by someone. How do you measure without fooling yourself, when the size of an unused environment "
-            "variable can change a program's speed? How do you read a paper, find a problem and know when it is "
-            "solved? And where, on one map, are the open problems we met?"
-        ):
-            self.play(FadeIn(nxt), LaggedStart(*[FadeIn(i) for i in items], lag_ratio=0.3))
-        self.wait(0.5)
+            "made by someone. <bookmark mark='a'/> How do you measure without fooling yourself, <bookmark mark='b'/> when the size of an unused environment "
+            "variable can change a program's speed? <bookmark mark='c'/> How do you read a paper, <bookmark mark='d'/> find a problem and know when it is "
+            "solved? <bookmark mark='e'/> And where, on one map, are the open problems we met?"
+        ) as vo:
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(B.pic("clipboard", 2.6), D.magnifier(1.1), buff=0.9), r"last: how a result gets made", HEAD),
+                B.Panel(B.bars([(5, "", "", YES), (5.6, "", "", YES), (4.7, "", "", YES), (6.1, "", "", YES), (5.2, "", "", YES)], 1.6, 0.8), r"five runs, five answers: measure honestly (schematic)", YES),
+                B.Panel(B.row(pix.mono("X=aaaaaaa", HEAD, 80), B.arrow(), B.pic("clock", 2.4), pix.math(r"\neq", NO, 130), buff=0.7), r"an unused variable, and a different speed", HEAD),
+                B.Panel(B.row(D.book(2.2, DATA), D.magnifier(1.1), buff=0.7), r"how do you read a paper?", DATA),
+                B.Panel(B.row(pix.math("?", HEAD, 200), B.arrow(), pix.tick(1.4), buff=0.9), r"find a problem, and know when it is solved", DATA),
+                B.Panel(B.row(B.pic("graph", 2.6), pix.math(r"\bigstar", LAM, 180), buff=0.9), r"and the open ones, on one map", LAM),
+            ])
         self.clear_scene()
 
     def references(self):

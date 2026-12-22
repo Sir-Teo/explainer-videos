@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 import numpy as np
 
 from explainer.cs import *  # noqa: F403
@@ -168,18 +172,8 @@ class Direct(WatchScene):
     def real(self):
         d = load("threec")
         rows = {(r["kb"], r["ways"]): r for r in d["rows"]}
-        head = label(r"It happens to the Job", font_size=36).to_edge(UP, buff=0.4)
         a = rows[(8, 1)]
         b = rows[(8, 2)]
-        lines = VGroup(
-            label(r"the word table starts at \texttt{0x10000}, \ the letters at \texttt{0x80000}", font_size=26,
-                  color=GREY_A),
-            label("aligned bases can select the same sets; \\ offsets and access order matter",
-                  font_size=26, color=NO),
-            label(rf"8 KiB, \ direct-mapped: \ {a['misses']:,} misses", font_size=28, color=NO),
-            label(rf"8 KiB, \ two lines per set: \ {b['misses']:,} \ (only the first touch of each line)",
-                  font_size=28, color=YES),
-        ).arrange(DOWN, buff=0.4).move_to(DOWN * 0.1)
         with self.voiceover(
             "The chapter-1 trace also shows mapping conflicts. <bookmark mark='a'/> Its table starts at hexadecimal "
             "ten thousand and its letter pool at hexadecimal eighty thousand. <bookmark mark='b'/> Those aligned "
@@ -190,12 +184,11 @@ class Direct(WatchScene):
             "ninety-two in this experiment. Increasing ways reduces the number of sets, so the complete mapping "
             "changes too. This is a trace result rather than a universal monotonic rule."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, l in zip("abcd", lines):
-                if mk != 'a':
-                    vo.wait_until(mk)
-                self.play(FadeIn(l, shift=UP * 0.1))
-                if mk == 'a':
-                    vo.wait_until(mk)
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.bookshelf(2.8), pix.math("?", HEAD, 170), buff=1.0), r"does it happen to the Job?", HEAD),
+                B.Panel(B.row(B.named(pix.mono("0x10000", DATA, 76), r"the word table", GREY_A, 50), B.named(pix.mono("0x80000", CTRL, 76), r"the letters", GREY_A, 50), buff=1.4), r"two places in memory", GREY_A),
+                B.Panel(pix.over(B.row(pix.box(r"table", DATA, 50), pix.box(r"letters", CTRL, 50), buff=1.0), B.row(B.arrow(1.0, DATA).rotate(-1.0), B.arrow(1.0, CTRL).rotate(-2.14), buff=0.5), pix.cells([""] * 7, lit=(3,), hue=NO, color=GREY_B, side=0.7), buff=0.25), r"which may land on the same shelf", NO),
+                B.Panel(B.row(B.named(B.say_(f"{a['misses']:,}".replace(",", "{,}"), NO, 170), r"misses", GREY_A, 52), buff=0), r"8 KiB, one line to a shelf", NO),
+                B.Panel(B.row(B.say_(f"{a['misses']:,}".replace(",", "{,}"), GREY_B, 100), B.arrow(), B.named(B.say_(f"{b['misses']:,}".replace(",", "{,}"), YES, 170), r"misses", GREY_A, 52), buff=0.9), r"the same 8 KiB, two lines to a shelf", YES),
+            ])
         self.clear_scene()

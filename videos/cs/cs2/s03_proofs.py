@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 import numpy as np
 
 from explainer.cs import *  # noqa: F403
@@ -61,28 +65,18 @@ class Proofs(WatchScene):
 
     # ------------------------------------------------------------------
     def contrapositive(self):
-        head = label(r"By contrapositive", font_size=38).to_edge(UP, buff=0.4)
-        claim = label(r"if $n^2$ is even, \ then $n$ is even", font_size=34, color=DATA).next_to(head, DOWN, buff=0.5)
-        hard = note(r"directly: \ from ``$n^2 = 2k$'' \ nothing obvious follows about $n$", font_size=24).next_to(
-            claim, DOWN, buff=0.25)
-        flip = label(r"equivalently: \ if $n$ is odd, \ then $n^2$ is odd", font_size=34, color=YES).next_to(
-            hard, DOWN, buff=0.6)
-        alg = MathTex(r"n = 2k + 1 \ \Rightarrow\ n^2 = 4k^2 + 4k + 1 = 2(2k^2 + 2k) + 1", font_size=40).next_to(
-            flip, DOWN, buff=0.5)
         with self.voiceover(
             "Sometimes the direct road is blocked. <bookmark mark='a'/> Claim: if n squared is even, then n is even. "
             "Starting from n squared equals two k gives you nothing to hold. <bookmark mark='b'/> So prove the "
             "contrapositive, which chapter one showed says exactly the same thing: if n is odd, then n squared is odd. "
             "<bookmark mark='c'/> Now it is one line. Two k plus one, squared, is two times something, plus one. Odd."
         ) as vo:
-            self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(FadeIn(claim), FadeIn(hard))
-            vo.wait_until("b")
-            self.play(FadeIn(flip, shift=DOWN * 0.15))
-            vo.wait_until("c")
-            self.play(Write(alg))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.pic("maze", 2.4), B.arrow(), B.pic("door", 2.4), buff=0.8), r"when the direct road is blocked", HEAD),
+                B.Panel(B.row(pix.math(r"n^2 = 2k", DATA, 140), B.arrow(), pix.math(r"n = \,?", NO, 140), buff=0.8), r"$n^2$ is even: nothing to hold", DATA),
+                B.Panel(B.row(pix.math(r"P \Rightarrow Q", DATA, 130), pix.math(r"\equiv", WHITE, 120), pix.math(r"\neg Q \Rightarrow \neg P", YES, 130), buff=0.7), r"so prove: odd $n$ gives odd $n^2$", YES),
+                B.Panel(pix.math(((r"(2k+1)^2 = ", WHITE), (r"2(2k^2 + 2k)", DATA), (r" + 1", YES)), size=130), r"one line: twice something, plus one", YES),
+            ])
         self.clear_scene()
 
     # ------------------------------------------------------------------

@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 import numpy as np
 
 from explainer.cs import *  # noqa: F403
@@ -76,17 +80,6 @@ class Hook(WatchScene):
     def wall(self):
         j = load("job")
         sc = load("scans")
-        head = label(r"The Job, \ thirty novels: \ how much memory does it read?", font_size=34).to_edge(UP, buff=0.35)
-        facts = VGroup(
-            label(rf"abstract table: \ {sc['table_entries']:,} entries, \ {sc['table_kb']:.0f} KiB", font_size=26,
-                  color=DATA),
-            label(rf"table-length prefix stream: \ {sc['line_reads'] / 1e9:.1f} billion line visits",
-                  font_size=26, color=GREY_A),
-            label(r"32 KiB fully associative LRU, \ table-only: \ " + rf"{100 * sc['rows'][3]['lru']:.0f}\% misses", font_size=26,
-                  color=NO),
-            label(rf"separate fitted memory model: \ {100 * j['change']:.2f}\% added cycles \ (assumed clock)", font_size=26,
-                  color=YES),
-        ).arrange(DOWN, buff=0.45).move_to(DOWN * 0.1)
         with self.voiceover(
             "The corpus model gives an apparent puzzle. <bookmark mark='a'/> Its abstract word table grows to nearly "
             "fifty-eight thousand entries, about six hundred seventy-eight kibibytes. <bookmark mark='b'/> Prefix "
@@ -98,27 +91,22 @@ class Hook(WatchScene):
             "execution through a realistic hardware memory system. We will build each model and see what it can "
             "establish."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, f in zip("abcd", facts):
-                if mk != 'a':
-                    vo.wait_until(mk)
-                self.play(FadeIn(f, shift=UP * 0.1))
-                if mk == 'a':
-                    vo.wait_until(mk)
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.bookshelf(3.0), B.arrow(), pix.cells([""] * 5, color=DATA, side=0.8), buff=0.9), r"thirty novels: how much memory do they read?", HEAD),
+                B.Panel(B.row(pix.grid([[1] * 9] * 4, on=DATA, side=0.45), B.named(B.say_(f"{sc['table_kb']:.0f}", DATA, 150), r"KiB of word table", GREY_A, 50), buff=1.1), r"nearly fifty-eight thousand words", DATA),
+                B.Panel(B.row(B.pic("eye", 2.2), B.named(B.say_(f"{sc['line_reads'] / 1e9:.1f}", HEAD, 170), r"billion looks", GREY_A, 52), buff=1.1), r"at the table alone", GREY_A),
+                B.Panel(B.row(pix.grid([[0] * 9, [0] * 9, [0] * 9, [1] * 4 + [0] * 5], on=YES, off="#7A2F3A", side=0.42), B.named(B.say_(f"{100 * sc['rows'][3]['lru']:.0f}\\%", NO, 170), r"misses", GREY_A, 52), buff=1.1), r"a 32 KiB cache holds a corner of it", NO),
+                B.Panel(B.row(B.pic("clock", 2.2), B.named(B.say_(f"$+{100 * j['change']:.2f}\\%$", YES, 150), r"cycles, in a fitted model", GREY_A, 50), buff=1.0), r"and yet it barely slows: a puzzle", YES),
+            ])
         self.clear_scene()
 
     # ------------------------------------------------------------------
     def preview(self):
-        head = label(r"By the end of this part", font_size=40).to_edge(UP, buff=0.4)
-        facts = VGroup(
-            label(r"caches built from scratch: \ tags, \ sets, \ ways, \ replacement", font_size=27, color=DATA),
-            label(r"the three kinds of miss, \ measured on the Job", font_size=27, color=CTRL),
-            label(r"this machine's memory, \ measured: \ the latency staircase and the bandwidth", font_size=27,
-                  color=YES),
-            label("classical multiplication: \\ movement bounds under explicit rules", font_size=27, color=HEAD),
-            label("the Job: \\ conditional memory-cost projection, \\ ledger row 3", font_size=27, color=COST),
-        ).arrange(DOWN, buff=0.38).move_to(DOWN * 0.1)
+        def stairs():
+            # latency against working-set size, as steps
+            pts = [(0, 0.3), (1.6, 0.3), (1.8, 0.8), (3.4, 0.8), (3.6, 1.6), (5.2, 1.6), (5.4, 3.0), (7, 3.0)]
+            return VGroup(Line(ORIGIN, RIGHT * 7.2, stroke_width=4, color=GREY_B), Line(ORIGIN, UP * 3.4, stroke_width=4, color=GREY_B),
+                          VMobject(stroke_width=9, color=YES).set_points_as_corners([[x, y, 0] for x, y in pts]))
         with self.voiceover(
             "Here is the route through the part. <bookmark mark='a'/> Build address fields, sets, ways and "
             "replacement decisions. <bookmark mark='b'/> Compare miss classifications under explicit reference "
@@ -129,13 +117,13 @@ class Hook(WatchScene):
             "Finally, combine corpus counts, sampled events and simplified core experiments into a conditional "
             "ledger projection."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, f in zip("abcde", facts):
-                if mk != 'a':
-                    vo.wait_until(mk)
-                self.play(FadeIn(f, shift=UP * 0.1))
-                if mk == 'a':
-                    vo.wait_until(mk)
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.chip(2.0), B.arrow(), pix.cells([""] * 3, color=YES, side=0.7), B.arrow(), pix.cells([""] * 7, color=GREY_B, side=0.7), buff=0.5), r"the route", HEAD),
+                B.Panel(pix.cells((r"tag", r"set", r"offset"), colors=[HEAD, YES, DATA], side=2.4, size=60), r"build a cache from an address", DATA),
+                B.Panel(B.row(*[pix.box(t, c, 56) for t, c in ((r"first touch", DATA), (r"too small", CTRL), (r"collision", NO))], buff=0.5), r"three kinds of miss", CTRL),
+                B.Panel(stairs(), r"this machine's latency, step by step (schematic)", YES),
+                B.Panel(B.row(*[Circle(radius=0.55, stroke_width=0, fill_color=c, fill_opacity=0.95) for c in (NO, NO, DATA, DATA, DATA)], pix.math(r"n^3/\sqrt{M}", HEAD, 120), buff=0.4), r"pebbles: the least data you must move", HEAD),
+                B.Panel(B.row(D.bookshelf(2.8), B.arrow(), D.price_tag(r"?", 1.8, COST), buff=0.9), r"the Job's memory bill: ledger row 3", COST),
+            ])
         self.clear_scene()
 

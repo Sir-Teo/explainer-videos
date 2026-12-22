@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer import narration_credit
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs46.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES
@@ -122,19 +126,19 @@ class Outro(WatchScene):
         self.clear_scene()
 
     def next_time(self):
-        nxt = label(r"Next: \ Part 47, \ Search Engines", font_size=40).to_edge(UP, buff=0.6)
-        items = VGroup(*[label(t, font_size=26, color=c) for t, c in (
-            (r"an inverted index: \ search as merging sorted lists", HEAD),
-            (r"compression that keeps the lists in memory", DATA),
-            (r"BM25 from a probabilistic model of relevance", YES),
-            (r"PageRank, \ and dense vectors beside it", LAM))]).arrange(DOWN, buff=0.35)
         with self.voiceover(
-            "Next time, Part 47: search engines. How do you find the ten most relevant pages among billions in a "
-            "fifth of a second? An inverted index turns search into merging sorted lists, compression keeps them in "
-            "memory, a probabilistic model of relevance gives BM25, and a random surfer gives PageRank."
-        ):
-            self.play(FadeIn(nxt), LaggedStart(*[FadeIn(i) for i in items], lag_ratio=0.3))
-        self.wait(0.5)
+            "Next time, Part 47: search engines. <bookmark mark='a'/> How do you find the ten most relevant pages among billions in a "
+            "fifth of a second? <bookmark mark='b'/> An inverted index turns search into merging sorted lists, <bookmark mark='c'/> compression keeps them in "
+            "memory, <bookmark mark='d'/> a probabilistic model of relevance gives BM25, <bookmark mark='e'/> and a random surfer gives PageRank."
+        ) as vo:
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.magnifier(1.4), pix.math("?", HEAD, 180), buff=0.8), r"next: search engines", HEAD),
+                B.Panel(B.row(B.pic("browser", 1.7), B.pic("browser", 1.7), B.pic("browser", 1.7), B.arrow(), B.named(B.say_("10", HEAD, 170), r"in a fifth of a second", GREY_A, 52), buff=0.4), r"ten pages, out of billions", HEAD),
+                B.Panel(pix.over(B.row(label(r"white", font_size=64, color=HEAD), pix.cells(("2", "5", "9"), color=HEAD, lit=(1,), side=0.95), buff=0.5), B.row(label(r"whale", font_size=64, color=DATA), pix.cells(("3", "5", "8"), color=DATA, lit=(1,), side=0.95), buff=0.5), buff=0.35), r"two sorted lists, merged", HEAD),
+                B.Panel(B.row(pix.cells(("1000", "1003", "1007"), color=GREY_B, side=1.5, size=48), B.arrow(), pix.cells(("1000", "3", "4"), color=DATA, side=1.5, size=48), buff=0.6), r"store the gaps: they are small", DATA),
+                B.Panel(B.row(B.pic("dice", 2.0), B.arrow(), label(r"BM25", font_size=120, color=YES), buff=0.8), r"how likely is it relevant?", YES),
+                B.Panel(B.row(B.pic("graph", 2.6), D.person(1.8, LAM), buff=0.8), r"PageRank: someone clicking at random", LAM),
+            ])
         self.clear_scene()
 
     def references(self):

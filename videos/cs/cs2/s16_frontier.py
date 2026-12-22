@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 import numpy as np
 
 from explainer.cs import *  # noqa: F403
@@ -85,21 +89,11 @@ class Frontier(WatchScene):
 
     # ------------------------------------------------------------------
     def bounds(self):
-        head = label(r"Two bounds, \ seventy-five years apart", font_size=36).to_edge(UP, buff=0.3)
-        up = VGroup(
-            label(r"upper \ (Erd\H{o}s and Szekeres, \ 1935): \ induction", font_size=22, color=YES),
-            MathTex(r"R(k, \ell) \le R(k - 1, \ell) + R(k, \ell - 1) \ \Rightarrow\ R(k) \le \binom{2k - 2}{k - 1} < 4^k",
-                    font_size=32, color=YES),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.15).move_to(UP * 1.6)
-        low = VGroup(
-            label(r"lower \ (Erd\H{o}s, \ 1947): \ colour every edge by a coin toss \ (Part 2's linearity of "
-                  r"expectation)", font_size=22, color=DATA),
-            MathTex(r"\mathbb{E}[\#\text{ one-colour } K_k] = \binom{n}{k}\, 2^{\,1 - \binom{k}{2}} < 1"
-                    r"\ \text{ when } n = 2^{k/2}", font_size=32, color=DATA),
-            label(r"an average below one means some colouring has none: \ $R(k) > 2^{k/2}$", font_size=22,
-                  color=DATA),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.15).move_to(DOWN * 0.5)
-        gap = MathTex(r"\sqrt{2}^{\,k} \ < \ R(k) \ < \ 4^k", font_size=48, color=HEAD).to_edge(DOWN, buff=0.5)
+        def k6():
+            # six people, every pair joined in one of two colours
+            p = [1.35 * np.array([np.cos(a), np.sin(a), 0]) for a in np.arange(6) * PI / 3]
+            g = VGroup(*[Line(p[i], p[j], stroke_width=5, color=DATA if (i * j + i + j) % 3 else NO) for i in range(6) for j in range(i + 1, 6)])
+            return g.add(*[Dot(q, radius=0.15, color=WHITE) for q in p])
         with self.voiceover(
             "For large k, two bounds from Paul Erdős have stood for most of a century. <bookmark mark='a'/> The upper "
             "one, with George Szekeres in 1935, is an induction of the kind Part 2 taught: R of k and l is at most R of "
@@ -110,46 +104,16 @@ class Frontier(WatchScene):
             "no such group at all. <bookmark mark='c'/> So R of k lies between root two to the k and four to the k: "
             "an exponential gap, and for seventy-five years nobody could move either end by an exponential factor."
         ) as vo:
-            self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(FadeIn(up[0]), Write(up[1]))
-            vo.wait_until("b")
-            self.play(FadeIn(low[0]), Write(low[1]))
-            self.play(FadeIn(low[2]))
-            vo.wait_until("c")
-            self.play(Write(gap))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.named(label(r"Erd\H{o}s", font_size=110, color=HEAD), r"two bounds on $R(k)$", GREY_A, 56), buff=0), r"and they stood for most of a century", HEAD),
+                B.Panel(pix.over(pix.math(r"R(k, \ell) \le R(k-1, \ell) + R(k, \ell-1)", YES, 100), pix.math(r"R(k) < 4^k", YES, 140), buff=0.6), r"above, 1935: by induction", YES),
+                B.Panel(B.row(D.coin(0.9), B.arrow(), k6(), B.arrow(), pix.math(r"R(k) > 2^{k/2}", DATA, 110), buff=0.5), r"below, 1947: colour each line by a coin toss", DATA),
+                B.Panel(pix.math(((r"\sqrt{2}^{\,k}", DATA), (r"\;<\; R(k) \;<\; ", WHITE), (r"4^k", YES)), size=170), r"a vast gap, and nobody could move either end", HEAD),
+            ])
         self.clear_scene()
 
     # ------------------------------------------------------------------
     def breakthrough(self):
-        head = label(r"2023: \ the upper bound moves", font_size=36).to_edge(UP, buff=0.3)
-        rows = VGroup(
-            VGroup(label(r"1935", font_size=24, color=HIST), MathTex(r"R(k) < 4^k", font_size=36)),
-            VGroup(label(r"2009", font_size=24, color=HIST), MathTex(r"R(k) < 4^{k}\, k^{-c \log k / \log\log k}",
-                                                                    font_size=36)),
-            VGroup(label(r"2023", font_size=24, color=HIST), MathTex(r"R(k) < (4 - 2^{-7})^{k}", font_size=36,
-                                                                    color=HEAD)),
-            VGroup(label(r"2024", font_size=24, color=HIST), MathTex(r"R(k) < 3.8^{\,k + o(k)}", font_size=36,
-                                                                    color=HEAD)),
-        )
-        for k, r in enumerate(rows):
-            r[1].scale(0.85)
-            r[0].move_to([-5.6, 1.8 - 0.75 * k, 0])
-            r[1].move_to([-4.9, 1.8 - 0.75 * k, 0], aligned_edge=LEFT)
-        who = VGroup(
-            label(r"Thomason \ (1988), \ Conlon \ (2009): \ savings smaller than any exponential", font_size=20,
-                  color=GREY_B),
-            label(r"Campos, Griffiths, Morris and Sahasrabudhe: \\ the first exponential improvement, \ by a `book' "
-                  r"algorithm", font_size=20, color=YES),
-            label(r"Gupta, Ndiaye, Norin and Wei: \ the same argument, \ optimised", font_size=20, color=YES),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.3).shift(UP * 0.6)
-        small = VGroup(
-            label(r"exact values: \ $R(3) = 6$, \ $R(4) = 18$; \ \ $43 \le R(5) \le 46$ \ (the 46: Angeltveit and McKay, "
-                  r"2024, \ by computer)", font_size=20, color=GREY_A),
-            label(r"Erd\H{o}s: \ if aliens demanded $R(5)$, \ we should set every computer to work; \ for $R(6)$, \ we "
-                  r"should fight", font_size=20, color=HIST),
-        ).arrange(DOWN, buff=0.2).to_edge(DOWN, buff=0.35)
         with self.voiceover(
             "Then, in 2023, the upper end moved. <bookmark mark='a'/> For decades the only progress shaved off factors "
             "smaller than any exponential: Andrew Thomason in 1988, David Conlon in 2009. <bookmark mark='b'/> In March 2023 Marcelo "
@@ -162,17 +126,13 @@ class Frontier(WatchScene):
             "search. Erdős liked to say that if aliens demanded R of five on pain of destroying the Earth, we should "
             "set every computer to work on it; if they asked for R of six, we should try to destroy the aliens."
         ) as vo:
-            self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(FadeIn(rows[0]), FadeIn(rows[1]), FadeIn(who[0]))
-            vo.wait_until("b")
-            self.play(FadeIn(rows[2]), FadeIn(who[1]))
-            vo.wait_until("c")
-            self.play(FadeIn(rows[3]), FadeIn(who[2]))
-            vo.wait_until("d")
-            self.play(FadeIn(small[0]))
-            self.play(FadeIn(small[1]))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(B.named(pix.math(r"4^k", GREY_A, 180), r"since 1935", GREY_A, 56), B.arrow(), pix.math("?", HEAD, 190), buff=0.9), r"2023: the upper end moves", HEAD),
+                B.Panel(B.row(pix.math(r"4^k", GREY_B, 170), B.arrow(), pix.math(r"\frac{4^k}{\text{a little}}", GREY_A, 120), buff=0.9), r"for decades, only shavings", HIST),
+                B.Panel(B.row(pix.math(r"(4 - \varepsilon)^k", HEAD, 180), D.book(1.8, YES), buff=1.0), r"the first real gain, by growing a ``book''", YES),
+                B.Panel(B.row(pix.math(r"3.8^{\,k}", YES, 200), buff=0), r"and a year later, sharper still", YES),
+                B.Panel(B.row(pix.math(r"43 \le R(5) \le 46", HEAD, 130), pix.math(r"R(6) = \,?", NO, 130), buff=1.1), r"five people: not even that is known", HIST),
+            ])
         self.clear_scene()
 
     # ------------------------------------------------------------------

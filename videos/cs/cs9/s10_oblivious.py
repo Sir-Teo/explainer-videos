@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 import numpy as np
 
 from explainer.cs import *  # noqa: F403
@@ -18,15 +22,6 @@ class Oblivious(WatchScene):
         self.chapter(9, r"Cache-oblivious algorithms", r"Can code be fast for every cache at once?", lit=(1999,), extra=((1999, r"Frigo, \ Leiserson, \ Prokop, \ Ramachandran"),), part=PART, said="Chapter nine. Cache-oblivious algorithms.")
 
     def model(self):
-        head = label(r"The ideal-cache model \ (1999)", font_size=36).to_edge(UP, buff=0.4)
-        items = VGroup(
-            label(r"one cache of $M$ words, \ lines of $B$ words, \ fully associative, \ optimal replacement",
-                  font_size=25, color=GREY_A),
-            label(r"cost of an algorithm: \ the number of lines moved, \ $Q(n; M, B)$", font_size=25, color=DATA),
-            label(r"\textit{cache-oblivious}: \ the algorithm never mentions $M$ or $B$", font_size=26, color=HEAD),
-            label("model guarantees need algorithm, tall-cache and multilevel assumptions",
-                  font_size=25, color=YES),
-        ).arrange(DOWN, buff=0.38).move_to(DOWN * 0.1)
         with self.voiceover(
             "Cache-oblivious algorithms avoid explicit cache parameters in their code. <bookmark mark='a'/> The "
             "ideal-cache model specifies a fully associative fast memory of M words, B-word transfers and optimal "
@@ -38,14 +33,13 @@ class Oblivious(WatchScene):
             "resource comparisons. None of this promises the exact fewest misses at every real cache level, where "
             "mapping, prefetching and instruction overhead matter."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, it in zip("abcd", items):
-                if mk != 'a':
-                    vo.wait_until(mk)
-                self.play(FadeIn(it, shift=UP * 0.1))
-                if mk == 'a':
-                    vo.wait_until(mk)
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(B.pic("eye_crossed", 2.6), pix.math(r"M,\ B", HEAD, 170), buff=1.1), r"code that never asks how big the cache is", HEAD),
+                B.Panel(pix.over(pix.grid([[1] * 4 + [0] * 0] * 3, on=YES, side=0.7), pix.math(r"M \text{ words, in lines of } B", GREY_A, 70), buff=0.4), r"an ideal cache: any line anywhere, best eviction", GREY_A),
+                B.Panel(B.row(pix.cells([""] * 4, color=DATA, side=0.8), B.arrow(), pix.math(r"Q(n; M, B)", DATA, 140), buff=0.8), r"the price: lines moved", DATA),
+                B.Panel(B.row(*[pix.grid([[1] * n] * n, on=HEAD, side=2.4 / 8 if n == 8 else 0.3) for n in (8, 4, 2, 1)], buff=0.8), r"halve, and halve: some level fits", HEAD),
+                B.Panel(B.row(B.named(pix.tick(1.2), r"in the model", YES, 52), B.named(pix.math("?", NO, 150), r"on every real cache", NO, 52), buff=1.8), r"a promise, with conditions", YES),
+            ])
         self.clear_scene()
 
     def transpose(self):

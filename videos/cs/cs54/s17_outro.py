@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer import narration_credit
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs54.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES
@@ -115,19 +119,21 @@ class Outro(WatchScene):
         self.clear_scene()
 
     def next_time(self):
-        nxt = label(r"Next: \ Part 55, \ Trusting Trust", font_size=40).to_edge(UP, buff=0.6)
-        items = VGroup(*[label(t, font_size=26, color=c) for t, c in (
-            (r"every layer leaks", HEAD),
-            (r"return-oriented programming on Pebble", NO),
-            (r"Lowe's attack, \ found by model checking", YES),
-            (r"a compiler that hides a backdoor, \ and how to catch it", LAM))]).arrange(DOWN, buff=0.35)
+        def tower():
+            return pix.over(*[pix.box(t, c, 62, w=4.6, h=0.74) for t, c in ((r"services", DATA), (r"system", YES), (r"compiler", LAM), (r"processor", HEAD), (r"gates", NO))], buff=0.08)
         with self.voiceover(
-            "Next time, Part 55, the finale of the degree: trusting trust. Security is a property of the whole "
-            "tower, and every layer leaks. We build Ken Thompson's backdoored compiler against our own, catch it, and "
+            "Next time, Part 55, the finale of the degree: trusting trust. <bookmark mark='a'/> Security is a property of the whole "
+            "tower, <bookmark mark='b'/> and every layer leaks. <bookmark mark='c'/> We build Ken Thompson's backdoored compiler against our own, <bookmark mark='d'/> catch it, <bookmark mark='e'/> and "
             "walk the tower one last time, from a NAND gate to a cluster."
-        ):
-            self.play(FadeIn(nxt), LaggedStart(*[FadeIn(i) for i in items], lag_ratio=0.3))
-        self.wait(0.5)
+        ) as vo:
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(B.pic("seal", 2.4), pix.math("?", HEAD, 190), buff=0.8), r"next: whom do you trust?", HEAD),
+                B.Panel(tower(), r"security belongs to the whole tower", HEAD),
+                B.Panel(B.row(tower(), pix.over(*[B.row(B.arrow(), D.magnifier(0.35), buff=0.2) for _ in range(3)], buff=0.35), buff=0.5), r"and every layer leaks", NO),
+                B.Panel(B.row(B.pic("code_page", 2.2), B.arrow(), pix.box(r"compiler", LAM, 66), B.pic("mask", 1.4), B.arrow(), pix.mono("0110", NO, 80), buff=0.45), r"clean source, and a hidden backdoor", LAM),
+                B.Panel(B.row(pix.box(r"theirs", LAM, 64), pix.math(r"\neq", NO, 130), pix.box(r"ours", YES, 64), D.magnifier(1.0), buff=0.7), r"caught, by a second compiler", YES),
+                B.Panel(B.row(B.pic("gate", 2.2), B.arrow(), D.chip(1.9), B.arrow(), *[D.server_rack(2.2) for _ in range(3)], buff=0.35), r"from one gate to a cluster", HEAD),
+            ])
         self.clear_scene()
 
     def references(self):

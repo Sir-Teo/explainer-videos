@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer import narration_credit
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs47.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES
@@ -121,19 +125,20 @@ class Outro(WatchScene):
         self.clear_scene()
 
     def next_time(self):
-        nxt = label(r"Next: \ Part 48, \ System Design I: \ Building Blocks", font_size=40).to_edge(UP, buff=0.6)
-        items = VGroup(*[label(t, font_size=26, color=c) for t, c in (
-            (r"back-of-the-envelope numbers every designer should know", HEAD),
-            (r"load balancers, \ caches and their hit rates", DATA),
-            (r"sharding, \ replication and consistent hashing again", YES),
-            (r"rate limiters, \ queues and the shape of a design", LAM))]).arrange(DOWN, buff=0.35)
         with self.voiceover(
-            "Next time, Part 48: system design, and its building blocks. The numbers every designer should carry, "
-            "load balancers and caches and the arithmetic of their hit rates, sharding and replication, rate "
-            "limiters and queues, and how to put them together into the shape of a design."
-        ):
-            self.play(FadeIn(nxt), LaggedStart(*[FadeIn(i) for i in items], lag_ratio=0.3))
-        self.wait(0.5)
+            "Next time, Part 48: system design, and its building blocks. <bookmark mark='a'/> The numbers every designer should carry, "
+            "<bookmark mark='b'/> load balancers and caches <bookmark mark='c'/> and the arithmetic of their hit rates, <bookmark mark='d'/> sharding and replication, <bookmark mark='e'/> rate "
+            "limiters and queues, <bookmark mark='f'/> and how to put them together into the shape of a design."
+        ) as vo:
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.pic("napkin", 3.0), r"next: system design", HEAD),
+                B.Panel(B.row(B.named(label(r"100 ns", font_size=90, color=YES), r"memory", GREY_A, 54), B.named(label(r"100 $\mu$s", font_size=90, color=HEAD), r"flash", GREY_A, 54), B.named(label(r"100 ms", font_size=90, color=NO), r"across an ocean", GREY_A, 54), buff=1.2), r"numbers to carry in your head (rounded)", HEAD),
+                B.Panel(B.row(B.people(4, DATA, h=0.7, cols=2), B.arrow(), pix.box(r"balancer", HEAD, 60), B.arrow(), *[D.server_rack(2.2) for _ in range(3)], buff=0.45), r"share out the load", DATA),
+                B.Panel(B.row(pix.math(r"h \cdot t_{\text{hit}} + (1 - h) \cdot t_{\text{miss}}", DATA, 120), buff=0), r"what a cache is worth", DATA),
+                B.Panel(B.row(*[B.named(pix.cells(("", "", ""), color=c, lit=(0, 1, 2), hue=c, side=0.7), t, c, 50) for t, c in ((r"A--H", DATA), (r"I--Q", YES), (r"R--Z", HEAD))], buff=0.8), r"split the data, and copy it", YES),
+                B.Panel(B.row(B.row(*[B.pic("envelope", 0.9) for _ in range(5)], buff=0.12), B.pic("hourglass", 2.2), buff=0.8), r"queues, and limits", LAM),
+                B.Panel(B.row(D.phone(2.2), B.arrow(), pix.box(r"front", HEAD, 56), B.arrow(), pix.box(r"cache", DATA, 56), B.arrow(), pix.box(r"store", YES, 56), buff=0.35), r"and together: the shape of a design", HEAD),
+            ])
         self.clear_scene()
 
     def references(self):

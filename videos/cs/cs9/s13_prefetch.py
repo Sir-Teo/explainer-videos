@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 import numpy as np
 
 from explainer.cs import *  # noqa: F403
@@ -18,16 +22,6 @@ class Prefetch(WatchScene):
         self.chapter(12, r"Prefetching", r"Can the cache fetch a line before it is asked?", lit=(1995,), extra=((1995, r"stride prefetchers"),), part=PART, said="Chapter twelve. Prefetching.")
 
     def idea(self):
-        head = label(r"Guess the next address, \ fetch it early", font_size=36).to_edge(UP, buff=0.4)
-        items = VGroup(
-            label("\\textit{next-line}: \\ model considers $\\ell+1$ on every demand access", font_size=25, color=DATA),
-            label(r"\textit{stride}: \ watch a stream of accesses; \ if it steps by a constant $d$, \ fetch $d$ and "
-                  r"$2d$ ahead", font_size=25, color=YES),
-            label(r"\textit{software}: \ the program says what it will need \ (\texttt{\_\_builtin\_prefetch})",
-                  font_size=25, color=CTRL),
-            label(r"the cost of a wrong guess: \ a useful line thrown out, \ bandwidth wasted", font_size=25,
-                  color=NO),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).move_to(DOWN * 0.1)
         with self.voiceover(
             "Prefetching tries to request useful data before a demand needs it. It can help when there is enough "
             "prediction lead time and transfer capacity. <bookmark mark='a'/> A next-line rule considers the "
@@ -39,14 +33,13 @@ class Prefetch(WatchScene):
             "study, for example, organizes temporal-prefetch correlations as streams to use metadata storage more "
             "effectively. Our stride experiment does not reproduce that design or its evaluation."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, it in zip("abcd", items):
-                if mk != 'a':
-                    vo.wait_until(mk)
-                self.play(FadeIn(it, shift=RIGHT * 0.1))
-                if mk == 'a':
-                    vo.wait_until(mk)
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(pix.cells(("", "", "", "", ""), color=GREY_B, lit=(1,), side=1.0), pix.math("?", HEAD, 150), buff=0.6), r"guess the next address, fetch it early", HEAD),
+                B.Panel(pix.cells(("", r"$\ell$", r"$\ell{+}1$", "", "", ""), colors=[GREY_C, HEAD, DATA, GREY_C, GREY_C, GREY_C], side=1.6, size=56), r"next-line: always take the neighbour too", DATA),
+                B.Panel(pix.cells(["", r"$\bullet$", "", r"$\bullet$", "", r"$\bullet$", "", r"$+d$", "", r"$+2d$"], colors=[GREY_C, HEAD, GREY_C, HEAD, GREY_C, HEAD, GREY_C, YES, GREY_C, YES], side=1.0, size=44), r"stride: spot the step, and keep stepping", YES),
+                B.Panel(pix.code("__builtin_prefetch(p)", color=CTRL, size=64), r"or the program says so itself", CTRL),
+                B.Panel(B.row(pix.box(r"useful line", GREY_B, 54), pix.cross(1.0), B.arrow().rotate(PI), pix.box(r"wrong guess", NO, 54), buff=0.5), r"a wrong guess throws something out", NO),
+            ])
         self.clear_scene()
 
     def measured(self):

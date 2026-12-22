@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs52.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, load
 
@@ -53,18 +57,6 @@ class Hook(WatchScene):
 
     def trust(self):
         p = {r["eps"]: r for r in load("pivot")["rows"]}[1e-20]
-        head = label(r"Two equations, \ two unknowns, \ one wrong answer", font_size=36).to_edge(UP, buff=0.3)
-        sys_ = MathTex(r"10^{-20}\,x_1 + x_2 = 1", r"\\", r"x_1 + x_2 = 2", font_size=44).next_to(head, DOWN,
-                                                                                                buff=0.6)
-        exact = label(r"exact: \ $x_1 \approx 1$, \ $x_2 \approx 1$", font_size=26, color=YES).next_to(sys_, DOWN,
-                                                                                                 buff=0.5)
-        naive = label(rf"elimination as taught: \ $x_1 = {p['no_pivot'][0]:g}$, \ $x_2 = {p['no_pivot'][1]:g}$",
-                      font_size=26, color=NO).next_to(exact, DOWN, buff=0.35)
-        piv = label(rf"swap the rows first: \ $x_1 = {p['pivot'][0]:g}$, \ $x_2 = {p['pivot'][1]:g}$", font_size=26,
-                    color=YES).next_to(naive, DOWN, buff=0.35)
-        foot = wrapped_label(r"the problem is not hard: \ it is well conditioned. \ The algorithm was unstable. \ "
-                             r"Telling those two apart is this part's first lesson", 12.0, font_size=21,
-                             color=WHITE).to_edge(DOWN, buff=0.5)
         with self.voiceover(
             "Here is the question in miniature. <bookmark mark='a'/> Two equations in two unknowns. The answer is "
             "almost exactly one and one. <bookmark mark='b'/> Gaussian elimination, done the way it is taught in "
@@ -74,16 +66,13 @@ class Hook(WatchScene):
             "answer only a little. The algorithm was the problem. Separating the difficulty of a problem from the "
             "quality of an algorithm is the first idea of numerical analysis, and the rest of the part is built on it."
         ) as vo:
-            self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(Write(sys_), FadeIn(exact))
-            vo.wait_until("b")
-            self.play(FadeIn(naive, shift=UP * 0.1))
-            vo.wait_until("c")
-            self.play(FadeIn(piv, shift=UP * 0.1))
-            vo.wait_until("d")
-            self.play(FadeIn(foot))
-        self.wait(0.4)
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(pix.math(r"\begin{aligned} 10^{-20}\,x_1 + x_2 &= 1 \\ x_1 + x_2 &= 2 \end{aligned}", WHITE, 120), r"two equations, two unknowns", HEAD),
+                B.Panel(B.row(pix.math(r"x_1 \approx 1", YES, 150), pix.math(r"x_2 \approx 1", YES, 150), pix.tick(1.2), buff=1.0), r"the answer", YES),
+                B.Panel(B.row(pix.math(rf"x_1 = {p['no_pivot'][0]:g}", NO, 170), pix.cross(1.3), buff=1.0), r"what the school method says", NO),
+                B.Panel(B.row(B.pic("shuffle", 2.0), B.arrow(), pix.math(rf"x_1 = {p['pivot'][0]:g}", YES, 150), pix.tick(1.1), buff=0.7), r"swap the two rows first, and it is right", YES),
+                B.Panel(B.row(B.named(pix.box(r"the problem", YES, 66), r"easy", YES, 56), pix.math(r"\neq", WHITE, 130), B.named(pix.box(r"the algorithm", NO, 66), r"unstable", NO, 56), buff=0.8), r"two different things: tell them apart", WHITE),
+            ])
         self.clear_scene()
 
 

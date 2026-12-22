@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 import numpy as np
 
 from explainer.cs import *  # noqa: F403
@@ -174,17 +178,6 @@ class Assoc(WatchScene):
 
     # ------------------------------------------------------------------
     def writes(self):
-        head = label(r"And writes?", font_size=38).to_edge(UP, buff=0.4)
-        items = VGroup(
-            label(r"\textit{write-through}: \ every store goes on to the next level too; \ simple, \ and traffic-heavy",
-                  font_size=25, color=INF),
-            label(r"\textit{write-back}: \ mark the line dirty; \ write it out only when it is evicted", font_size=25,
-                  color=DATA),
-            label(r"\textit{write-allocate}: \ a store that misses brings the line in \ (or not: \ "
-                  r"\textit{no-write-allocate})", font_size=25, color=CTRL),
-            label("common policies vary; \\ hierarchy timing omits full write/coherence traffic",
-                  font_size=25, color=HEAD),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).move_to(DOWN * 0.1)
         with self.voiceover(
             "Stores add propagation and allocation choices. <bookmark mark='a'/> Write-through sends a store toward "
             "the next level, often through a buffer. It does not by itself make every copy or DRAM instantly "
@@ -196,12 +189,11 @@ class Assoc(WatchScene):
             "events. The hierarchy's demand-latency model does not price complete write-back, coherence or bandwidth "
             "traffic."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, it in zip("abcd", items):
-                if mk != 'a':
-                    vo.wait_until(mk)
-                self.play(FadeIn(it, shift=RIGHT * 0.1))
-                if mk == 'a':
-                    vo.wait_until(mk)
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.chip(1.9), B.arrow(), pix.box("8", YES, 90, w=1.7, h=1.7), pix.math("?", HEAD, 150), buff=0.7), r"and when the processor writes?", HEAD),
+                B.Panel(B.row(pix.box("8", YES, 80, w=1.5, h=1.5), B.arrow(1.6, INF), pix.box("8", INF, 80, w=1.5, h=1.5), B.arrow(1.6, INF), pix.box("8", INF, 80, w=1.5, h=1.5), buff=0.35), r"write-through: pass every store on", INF),
+                B.Panel(B.row(B.named(pix.box("8", NO, 80, w=1.5, h=1.5), r"dirty", NO, 50), B.arrow(1.6, GREY_D), B.named(pix.box("5", GREY_B, 80, w=1.5, h=1.5), r"old", GREY_B, 50), buff=0.8), r"write-back: only when it has to leave", DATA),
+                B.Panel(B.row(pix.cells(("", "", "", ""), lit=(1,), hue=CTRL, color=GREY_B, side=1.0), B.arrow(1.6, CTRL).rotate(PI), pix.box(r"missed line", CTRL, 54), buff=0.6), r"write-allocate: fetch the line, then write", CTRL),
+                B.Panel(B.row(D.magnifier(0.9), pix.over(label(r"counted: dirty lines", font_size=60, color=YES), label(r"not priced: all the traffic", font_size=60, color=NO), buff=0.45, align=LEFT), buff=0.9), r"what our simulator sees", HEAD),
+            ])
         self.clear_scene()

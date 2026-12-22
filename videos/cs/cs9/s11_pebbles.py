@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 import numpy as np
 
 from explainer.cs import *  # noqa: F403
@@ -19,16 +23,18 @@ class Pebbles(WatchScene):
         self.chapter(10, r"The red-blue pebble game", "How much data must this computation move?", lit=(1981,), extra=((1981, r"Hong and Kung"),), part=PART, said="Chapter ten. The red-blue pebble game.")
 
     def game(self):
-        head = label(r"Hong and Kung, \ 1981", font_size=38).to_edge(UP, buff=0.35)
-        rules = VGroup(
-            label(r"a computation is a graph: \ inputs, \ operations, \ outputs", font_size=24, color=GREY_A),
-            label(r"a red pebble on a node: \ the value is in fast memory \ (at most $M$ red pebbles)", font_size=24,
-                  color=NO),
-            label(r"a blue pebble: \ the value is in slow memory \ (as many as you like)", font_size=24, color=DATA),
-            label(r"moves: \ load (blue $\to$ red), \ store (red $\to$ blue), \ compute (red on every input $\to$ red "
-                  r"on the output)", font_size=24, color=GREY_A),
-            label(r"the cost: \ the number of loads and stores", font_size=26, color=HEAD),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).move_to(DOWN * 0.1)
+        def dag(red="", blue=""):
+            # (a + b) x c as a graph; red and blue pebbles sit on its nodes
+            at = {"a": (-2.2, -1.4), "b": (0, -1.4), "s": (-1.1, 0), "c": (2.2, -1.4), "p": (0.5, 1.4)}
+            name = {"a": "a", "b": "b", "c": "c", "s": "+", "p": r"\times"}
+            g = VGroup(*[Line([*at[u], 0], [*at[v], 0], stroke_width=5, color=GREY_B) for u, v in ("as", "bs", "sp", "cp")])
+            for k, (x, y) in at.items():
+                g.add(Circle(radius=0.45, stroke_width=4, color=GREY_B, fill_color=BLACK, fill_opacity=1).move_to([x, y, 0]), MathTex(name[k], font_size=54).move_to([x, y, 0]))
+                if k in red:
+                    g.add(Dot([x - 0.45, y + 0.35, 0], radius=0.24, color=NO))
+                if k in blue:
+                    g.add(Dot([x + 0.45, y + 0.35, 0], radius=0.24, color=DATA))
+            return g
         with self.voiceover(
             "The pebble game asks about a specified computation graph. Hong and Kung introduced this framework in "
             "1981. <bookmark mark='a'/> Nodes hold inputs or computed values; arrows identify required operands. "
@@ -40,14 +46,14 @@ class Pebbles(WatchScene):
             "graph, initial/output conditions and recomputation rules are part of the problem, so changing them can "
             "change its optimum."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, r in zip("abcde", rules):
-                if mk != 'a':
-                    vo.wait_until(mk)
-                self.play(FadeIn(r, shift=RIGHT * 0.1))
-                if mk == 'a':
-                    vo.wait_until(mk)
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(dag(), r"Hong and Kung, 1981: a game with pebbles", HEAD),
+                B.Panel(B.row(pix.math(r"(a+b)\times c", GREY_A, 120), B.arrow(), dag(), buff=0.8), r"a computation is a graph", GREY_A),
+                B.Panel(dag(red="ab"), r"red: in fast memory, at most $M$ of them", NO),
+                B.Panel(dag(red="a", blue="abc"), r"blue: in slow memory, as many as you like", DATA),
+                B.Panel(dag(red="abs", blue="abc"), r"compute only when every input is red", GREY_A),
+                B.Panel(B.row(B.named(VGroup(Dot(radius=0.45, color=DATA), B.arrow(), Dot(radius=0.45, color=NO)).arrange(RIGHT, buff=0.3), r"load $+1$", GREY_A, 54), B.named(VGroup(Dot(radius=0.45, color=NO), B.arrow(), Dot(radius=0.45, color=DATA)).arrange(RIGHT, buff=0.3), r"store $+1$", GREY_A, 54), buff=1.5), r"the score: how much you move", HEAD),
+            ])
         self.clear_scene()
 
     def play_game(self):

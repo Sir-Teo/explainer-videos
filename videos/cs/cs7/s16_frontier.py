@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 import numpy as np
 
 from explainer.cs import *  # noqa: F403
@@ -219,14 +223,6 @@ class Frontier(WatchScene):
 
     # ------------------------------------------------------------------
     def now(self):
-        head = label(r"Open questions", font_size=38).to_edge(UP, buff=0.35)
-        rows = VGroup(
-            label(r"\textbf{hard-to-predict branches.} \ A few static branches cause most of the remaining misses; "
-                  r"\\ many depend on data, \ like the threshold loop.", font_size=21, color=GREY_A),
-            label('\\textbf{offline learning.} BranchNet (2020): convolutional models for selected hard branches; \\\\ evaluate on unseen inputs; combine with a runtime predictor.', font_size=21, color=DATA),
-            label('\\textbf{front-end capacity.} Large code footprints pressure fetch and predictor storage; \\\\ capacity and accuracy both matter, depending on workload.', font_size=21, color=CTRL),
-            label('\\textbf{evaluation protocol.} Fix features, all state bits, training and heldout chapters; \\\\ never encode future test labels in initial state or design.', font_size=21, color=HEAD),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.38).move_to(DOWN * 0.2)
         with self.voiceover(
             "Research starts by defining the information and evaluation protocol. <bookmark mark='a'/> Profile which "
             "static branches cause errors on the chosen workload. Independent unseen random data would defeat a "
@@ -239,9 +235,11 @@ class Frontier(WatchScene):
             "all state bits, training data and heldout chapters. Keep test labels out of design and initial state. "
             "That makes improved accuracy evidence of generalization, rather than memorization of a known trace."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, r in zip("abcd", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(B.pic("two_paths", 2.4), D.magnifier(1.0), pix.math("?", HEAD, 180), buff=0.8), r"which branches are still hard?", HEAD),
+                B.Panel(B.bars([(9, "", "", NO), (6, "", "", NO), (1, "", "", GREY_B), (0.8, "", "", GREY_B), (0.6, "", "", GREY_B), (0.5, "", "", GREY_B), (0.4, "", "", GREY_B)], 2.4, 0.8), r"find the few that miss the most (schematic)", GREY_A),
+                B.Panel(B.row(B.pic("neuron", 2.2), pix.math("+", GREY_A, 130), D.chip(2.2), buff=0.7), r"BranchNet, 2020: a network trained in advance", DATA),
+                B.Panel(B.row(B.pic("code_page", 2.2), B.pic("code_page", 2.2), B.pic("code_page", 2.2), B.arrow(), D.chip(1.5), buff=0.4), r"huge programs crowd the predictor's memory", CTRL),
+                B.Panel(B.row(B.named(D.book(1.6, DATA), r"to train on", DATA, 52), pix.math(r"\neq", NO, 130), B.named(D.book(1.6, YES), r"to test on", YES, 52), buff=0.9), r"and test on chapters it has never seen", HEAD),
+            ])
         self.clear_scene()

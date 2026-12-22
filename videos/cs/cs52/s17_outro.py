@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer import narration_credit
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs52.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES
@@ -120,20 +124,18 @@ class Outro(WatchScene):
         self.clear_scene()
 
     def next_time(self):
-        nxt = label(r"Next: \ Part 53, \ Quantum Computation", font_size=40).to_edge(UP, buff=0.6)
-        items = VGroup(*[label(t, font_size=26, color=c) for t, c in (
-            (r"a qubit as a unit vector in $\mathbb{C}^2$", HEAD),
-            (r"gates as unitary matrices", YES),
-            (r"interference: \ Deutsch--Jozsa and Grover", DATA),
-            (r"Shor's algorithm and the end of RSA", LAM))]).arrange(DOWN, buff=0.35)
         with self.voiceover(
             "Next time, Part 53: quantum computation. A qubit is a unit vector in a two-dimensional complex space, "
-            "a gate is a unitary matrix, and a computation is a product of them, linear algebra again. Interference "
-            "makes wrong answers cancel, and one algorithm built on it, Shor's, would end the public-key "
+            "<bookmark mark='a'/> a gate is a unitary matrix, and a computation is a product of them, linear algebra again. <bookmark mark='b'/> Interference "
+            "makes wrong answers cancel, <bookmark mark='c'/> and one algorithm built on it, Shor's, would end the public-key "
             "cryptography of Part 30."
-        ):
-            self.play(FadeIn(nxt), LaggedStart(*[FadeIn(i) for i in items], lag_ratio=0.3))
-        self.wait(0.5)
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.pic("qubit", 3.0), r"next: a qubit, a unit vector", HEAD),
+                B.Panel(B.row(pix.math(r"\tfrac{1}{\sqrt 2}\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}", YES, 110), B.pic("qubit", 2.4), buff=1.0), r"a gate turns it: linear algebra again", YES),
+                B.Panel(B.row(B.pic("wave", 2.0), pix.math("+", WHITE, 120), B.pic("wave", 2.0).flip(RIGHT), pix.math("=", WHITE, 120), pix.math("0", DATA, 180), buff=0.5), r"wrong answers cancel", DATA),
+                B.Panel(B.row(pix.math(r"N = p \cdot q", LAM, 130), B.arrow(), B.pic("lock", 2.2), pix.cross(1.1), buff=0.7), r"Shor's algorithm, and the end of RSA", LAM),
+            ])
         self.clear_scene()
 
     def references(self):

@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 import math
 
 import numpy as np
@@ -201,29 +205,6 @@ class Chance(WatchScene):
 
     # ------------------------------------------------------------------
     def bounds(self):
-        d = load("chance")
-        c = d["coins"]
-        head = label(r"How unlikely? \ Three bounds", font_size=38).to_edge(UP, buff=0.35)
-        q = label(r"100 fair coins: \ what is the chance of $75$ or more heads?", font_size=28,
-                  color=GREY_A).next_to(head, DOWN, buff=0.35)
-        rows = VGroup()
-        for name, f_, v, col in ((r"Markov", r"P(X \ge a) \le \mathbb{E}X / a", c["markov"], NO),
-                                 (r"Chebyshev", r"P(|X - \mu| \ge t) \le \sigma^2 / t^2", c["chebyshev"], HEAD),
-                                 (r"exact", r"\textstyle\sum_{k \ge 75} \binom{100}{k} / 2^{100}", c["exact"], YES)):
-            rows.add(VGroup(label(name, font_size=28, color=col), MathTex(f_, font_size=30, color=GREY_A),
-                            MathTex(f"{v:.3g}".replace("e-07", r"\times 10^{-7}"), font_size=34, color=col)))
-        for i, r in enumerate(rows):
-            r[0].move_to([-5.0, 0.8 - 0.8 * i, 0], aligned_edge=LEFT)
-            r[1].move_to([-0.8, 0.8 - 0.8 * i, 0])
-            r[2].move_to([3.6, 0.8 - 0.8 * i, 0], aligned_edge=LEFT)
-        need = note(r"Markov needs only the mean; \ Chebyshev also the variance; \ Part 16 adds Chernoff, \ which is "
-                    r"exponentially sharper", font_size=22).next_to(rows, DOWN, buff=0.35)
-        bd = d["birthday"]
-        b23 = [b for b in bd if b["k"] == 23][0]
-        union = VGroup(MathTex(r"P(A_1 \cup \cdots \cup A_m) \le \sum P(A_i)", font_size=32, color=CTRL),
-                       label(rf"23 people, \ a shared birthday: \ union bound \ ${b23['union']:.3f}$, \ exact "
-                             rf"${b23['exact']:.3f}$", font_size=26, color=GREY_A)).arrange(DOWN, buff=0.2).to_edge(
-            DOWN, buff=0.4)
         with self.voiceover(
             "Often we cannot compute a probability exactly, but we can bound it, and the bound is what a guarantee is "
             "made of. <bookmark mark='a'/> Toss a hundred fair coins. What is the chance of seventy-five heads or more? "
@@ -237,14 +218,12 @@ class Chance(WatchScene):
             "chance that two share a birthday is at most two hundred and fifty-three pairs over three hundred and "
             "sixty-five, sixty-nine percent; the truth is fifty-one. Part 17 uses this to size hash tables."
         ) as vo:
-            self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(FadeIn(q))
-            for mk, r in zip("bcd", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=RIGHT * 0.1))
-            self.play(FadeIn(need))
-            vo.wait_until("e")
-            self.play(FadeIn(union))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(B.pic("dice", 2.4), B.arrow(), B.pic("seal", 2.4), buff=0.9), r"when you cannot compute it, bound it", HEAD),
+                B.Panel(B.row(D.coin(1.1), B.named(B.say_("100", HEAD, 150), r"tosses", GREY_A, 56), B.arrow(), B.named(B.say_(r"$\ge 75$", CTRL, 130), r"heads?", GREY_A, 56), buff=0.8), r"how unlikely is that?", GREY_A),
+                B.Panel(B.row(B.named(pix.math(r"\tfrac{50}{75}", NO, 170), r"Markov", GREY_A, 56), pix.math(r"= 0.67", NO, 140), buff=0.8), r"from the average alone: true, and useless", NO),
+                B.Panel(B.row(B.named(pix.math(r"\tfrac{25}{625}", HEAD, 170), r"Chebyshev", GREY_A, 56), pix.math(r"= 0.04", HEAD, 140), buff=0.8), r"add the spread: much better", HEAD),
+                B.Panel(B.row(B.named(label(r"exact", font_size=90, color=YES), r"3 in ten million", GREY_A, 56), pix.math(r"3 \times 10^{-7}", YES, 140), buff=1.0), r"the truth is far smaller still", YES),
+                B.Panel(B.row(B.people(23, CTRL, h=0.62, cols=8), B.named(B.say_(r"51\%", YES, 120), r"exact", GREY_A, 54), B.named(B.say_(r"$\le 69\%$", CTRL, 110), r"add them up", GREY_A, 54), buff=0.8), r"23 people: do two share a birthday?", CTRL),
+            ])
         self.clear_scene()

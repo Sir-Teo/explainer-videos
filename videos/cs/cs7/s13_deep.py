@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 import numpy as np
 
 from explainer.cs import *  # noqa: F403
@@ -130,20 +134,6 @@ class Deep(WatchScene):
 
     # ------------------------------------------------------------------
     def power(self):
-        eq = VGroup(*[MathTex(t, font_size=96) for t in (r"P", r"\approx", r"\alpha", r"C", r"V^2", r"f")]).arrange(
-            RIGHT, buff=0.45, aligned_edge=DOWN).move_to(UP * 1.2)
-        eq[0].set_color(NO)
-        eq[4].set_color(HEAD)
-        eq[5].set_color(CLOCK)
-        names = VGroup(*[label(t, font_size=24, color=c).next_to(eq[i], DOWN, buff=0.45) for t, c, i in (
-            (r"power", NO, 0), (r"switching", GREY_A, 2), (r"capacitance", GREY_A, 3), (r"voltage", HEAD, 4),
-            (r"clock", CLOCK, 5))])
-        for j, n in enumerate(names):
-            n.shift(DOWN * 0.45 * (j % 2))
-        wall = label(r"voltage stopped falling \ (about 2005): \ every extra hertz now cost real watts", font_size=28,
-                     color=NO).to_edge(DOWN, buff=1.2)
-        then = label(r"so the transistors went into more cores \ (Part 10)", font_size=28, color=YES).next_to(
-            wall, DOWN, buff=0.3)
         with self.voiceover(
             "The other wall was power. <bookmark mark='a'/> A chip's switching power is roughly activity, times "
             "capacitance, times voltage squared, times the clock. <bookmark mark='b'/> For decades each new process "
@@ -152,11 +142,10 @@ class Deep(WatchScene):
             "work it throws away. <bookmark mark='c'/> The transistors kept coming. They went into more cores, which "
             "is Part 10."
         ) as vo:
-            self.play(Write(eq), run_time=1.5)
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(n, shift=UP * 0.1) for n in names], lag_ratio=0.25), run_time=1.6)
-            vo.wait_until("b")
-            self.play(Indicate(eq[4], color=HEAD, scale_factor=1.3), FadeIn(wall))
-            vo.wait_until("c")
-            self.play(FadeIn(then, shift=UP * 0.1), Indicate(eq[5], color=CLOCK))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.chip(2.4), B.pic("thermometer", 2.6), buff=1.0), r"the other wall: power", NO),
+                B.Panel(pix.math(((r"P", NO), (r"\;\approx\; \alpha\, C\,", WHITE), (r"V^2", HEAD), (r"\, f", CLOCK)), size=200), r"voltage squared, times the clock", HEAD),
+                B.Panel(B.row(B.named(pix.math(r"V \rightarrow", HEAD, 150), r"stuck since 2005", GREY_A, 54), B.named(pix.math(r"f \uparrow", CLOCK, 150), r"faster clock", GREY_A, 54), B.arrow(), B.named(pix.math(r"P \uparrow", NO, 150), r"real watts", NO, 54), buff=0.8), r"voltage stopped falling, so speed had to be paid for", NO),
+                B.Panel(B.row(D.chip(2.0), B.arrow(), *[D.chip(1.5, c) for c in (YES, HEAD, CLOCK, NO)], buff=0.5), r"so the transistors became more cores", YES),
+            ])
         self.clear_scene()

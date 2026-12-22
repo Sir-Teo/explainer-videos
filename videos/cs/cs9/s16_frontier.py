@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 import numpy as np
 
 from explainer.cs import *  # noqa: F403
@@ -98,16 +102,6 @@ class Frontier(WatchScene):
         self.clear_scene()
 
     def now(self):
-        head = label(r"Open questions", font_size=40).to_edge(UP, buff=0.4)
-        items = VGroup(
-            label(r"how close can any online policy come to Belady \ on a given kind of program?", font_size=24,
-                  color=YES),
-            label(r"pebble games beyond matrix multiply: \ tight bounds for graphs, \ sparse problems, \ neural "
-                  r"networks", font_size=24, color=HEAD),
-            label(r"CXL-attached memory: \ topology, protocol, placement and scheduling costs",
-                  font_size=24, color=CTRL),
-            label(r"processing in memory: \ moving the arithmetic to the data instead", font_size=24, color=DATA),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.38).move_to(DOWN * 0.1)
         with self.voiceover(
             "Define the model before asking how close an online policy can get to MIN. <bookmark mark='a'/> Paging "
             "has established competitive bounds under explicit cache-size and adversary assumptions. Predicting "
@@ -120,12 +114,11 @@ class Frontier(WatchScene):
             "move, but adds its own precision, capacity, programming and transfer constraints. The research exercise "
             "asks for a reproducible, model-matched policy comparison."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, it in zip("abcd", items):
-                if mk != 'a':
-                    vo.wait_until(mk)
-                self.play(FadeIn(it, shift=RIGHT * 0.1))
-                if mk == 'a':
-                    vo.wait_until(mk)
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(B.pic("light_bulb", 2.8), label("?", font_size=180, color=HEAD), buff=0.7), r"open questions", HEAD),
+                B.Panel(B.row(B.named(B.pic("eye", 1.9), r"sees the future", YES, 50), pix.math(r"\text{vs}", GREY_B, 70), B.named(B.pic("dice", 1.9), r"must guess", NO, 50), buff=1.0), r"how close can a real policy get to the best?", YES),
+                B.Panel(B.row(pix.ring(7, 1.5, chords=[(0, 3), (1, 4), (2, 6)], color=HEAD), VGroup(Dot(radius=0.4, color=NO), Dot(radius=0.4, color=NO), Dot(radius=0.4, color=DATA)).arrange(RIGHT, buff=0.3), buff=1.1), r"pebble games on other graphs", HEAD),
+                B.Panel(B.row(D.server_rack(2.8), B.arrow(), pix.box(r"shared memory", CTRL, 56), B.arrow().rotate(PI), D.server_rack(2.8), buff=0.5), r"memory shared between machines", CTRL),
+                B.Panel(B.row(pix.cells(("", "$+$", "", "$+$", ""), colors=[GREY_B, DATA, GREY_B, DATA, GREY_B], side=1.2, size=64), buff=0), r"or move the arithmetic into the memory", DATA),
+            ])
         self.clear_scene()

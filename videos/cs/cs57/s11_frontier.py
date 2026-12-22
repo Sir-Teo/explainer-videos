@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs57.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, grid_table, load
 
@@ -109,20 +113,6 @@ class Frontier(WatchScene):
         self.clear_scene()
 
     def open(self):
-        head = label(r"Open", font_size=36).to_edge(UP, buff=0.3)
-        items = VGroup(
-            wrapped_label(r"1. \ \textbf{Generalization of deep networks}: \ a bound that is not vacuous at the sizes "
-                          r"used in practice.", 12.4, font_size=24, color=WHITE),
-            wrapped_label(r"2. \ \textbf{In-context learning}: \ a theory of what prompts can teach.", 12.4,
-                          font_size=24, color=YES),
-            wrapped_label(r"3. \ \textbf{Learning with noise}: \ learning parity with noise in polynomial time? \ "
-                          r"(much of cryptography assumes not)", 12.4, font_size=24, color=HEAD),
-            wrapped_label(r"4. \ \textbf{Optimal bandits in structure}: \ matching upper and lower bounds for "
-                          r"structured and adversarial settings.", 12.4, font_size=24, color=KERN),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).next_to(head, DOWN, buff=0.45)
-        star = wrapped_label(r"$\bigstar$ \ this part's research problem: \ the sample compression conjecture \ "
-                             r"--- \ does every concept class of VC dimension $d$ have a compression scheme of size "
-                             r"$O(d)$?", 12.4, font_size=23, color=LAM).to_edge(DOWN, buff=0.35)
         with self.voiceover(
             "Open problems. <bookmark mark='a'/> A bound on the generalization of deep networks that is not vacuous "
             "at the sizes people actually use. <bookmark mark='b'/> A theory of what prompts can teach. "
@@ -131,13 +121,14 @@ class Frontier(WatchScene):
             "for bandits with structure. <bookmark mark='e'/> This part's research problem is Warmuth's: does every "
             "class of VC dimension d have a compression scheme of size proportional to d?"
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, it in zip("abcd", items):
-                vo.wait_until(mk)
-                self.play(FadeIn(it))
-            vo.wait_until("e")
-            self.play(FadeIn(star))
-        self.wait(0.6)
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(B.pic("light_bulb", 2.8), label("?", font_size=180, color=HEAD), buff=0.7), r"open problems", HEAD),
+                B.Panel(B.row(B.pic("neuron", 2.4), pix.math(r"\text{error} \le\, ?", WHITE, 120), buff=0.9), r"a bound that says something about real networks", WHITE),
+                B.Panel(B.row(B.pic("speech", 2.0), B.arrow(), B.pic("robot_head", 2.2), pix.math("?", HEAD, 180), buff=0.6), r"what can a prompt teach?", YES),
+                B.Panel(B.row(pix.math(r"x_1 \oplus x_3 \oplus x_4", HEAD, 120), pix.math("+", GREY_B, 110), B.pic("stream", 1.9), pix.math("?", HEAD, 180), buff=0.5), r"learn a parity when some labels lie", HEAD),
+                B.Panel(B.row(*[pix.box(str(k), KERN, 70, w=1.3, h=1.9) for k in (1, 2, 3)], B.pic("dice", 1.9), pix.math("?", HEAD, 170), buff=0.5), r"slot machines with structure: the best possible?", KERN),
+                B.Panel(B.row(pix.cells([""] * 10, color=LAM, side=0.7), B.arrow(), pix.cells([""] * 3, color=LAM, lit=(0, 1, 2), hue=LAM, side=0.7), pix.math(r"O(d)\,?", LAM, 120), buff=0.6), r"the research problem: can a few examples stand for all?", LAM),
+            ])
         self.clear_scene()
 
 

@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs55.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, grid_table, load, mono
 
@@ -155,24 +159,6 @@ class Safety(WatchScene):
         self.clear_scene()
 
     def proof(self):
-        head = label(r"What is proved, \ and what is not", font_size=36).to_edge(UP, buff=0.3)
-        tiles = VGroup(
-            VGroup(label(r"the guarantee", font_size=22, color=YES),
-                   wrapped_label(r"a program the checker accepts has no use-after-free, \ no double free, \ no data "
-                                 r"race, \ no dangling pointer \ --- \ by construction", 5.4, font_size=18,
-                                 color=GREY_A)).arrange(DOWN, buff=0.2),
-            VGroup(label(r"\texttt{unsafe}", font_size=22, color=NO),
-                   wrapped_label(r"an escape hatch for raw pointers, \ needed to \textit{build} the safe "
-                                 r"abstractions; \ the danger is penned into blocks you can audit", 5.4,
-                                 font_size=18, color=GREY_A)).arrange(DOWN, buff=0.2),
-        ).arrange(RIGHT, buff=0.8).next_to(head, DOWN, buff=0.5)
-        rb = wrapped_label(r"\textbf{RustBelt} \ (Jung et al., 2018): \ a machine-checked proof that the type system "
-                           r"is sound \textit{even with} the \texttt{unsafe} inside the standard library's "
-                           r"abstractions \ --- \ the trusted base made small and then verified \ (Part 54)", 12.6,
-                           font_size=20, color=HEAD).next_to(tiles, DOWN, buff=0.6)
-        foot = wrapped_label(r"not a cure-all: \ logic errors, \ leaks and the \texttt{unsafe} core remain; \ and "
-                             r"billions of lines of C and C++ will not rewrite themselves \ (the frontier)", 12.6,
-                             font_size=20, color=WHITE).to_edge(DOWN, buff=0.4)
         with self.voiceover(
             "What exactly has been proved? <bookmark mark='a'/> A program the borrow checker accepts has, by "
             "construction, no use-after-free, no double free, no data race and no dangling pointer. The absence is "
@@ -186,16 +172,13 @@ class Safety(WatchScene):
             "the world's existing C and C plus plus will not rewrite itself, which is a problem we leave for the "
             "frontier."
         ) as vo:
-            self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(FadeIn(tiles[0]))
-            vo.wait_until("b")
-            self.play(FadeIn(tiles[1]))
-            vo.wait_until("c")
-            self.play(FadeIn(rb))
-            vo.wait_until("d")
-            self.play(FadeIn(foot))
-        self.wait(0.4)
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(B.pic("seal", 2.4), pix.math("?", HEAD, 190), buff=0.8), r"what exactly has been proved?", HEAD),
+                B.Panel(B.row(pix.over(*[pix.box(t, GREY_B, 50) for t in (r"use after free", r"double free", r"data race", r"dangling pointer")], buff=0.18), pix.cross(1.4), buff=0.9), r"none of these, by construction", YES),
+                B.Panel(VGroup(b := pix.box("", YES, 40, w=8.0, h=3.2), pix.mono("unsafe", NO, 60).move_to(b).shift(RIGHT * 2.0 + DOWN * 0.6), Rectangle(width=3.8, height=1.3, stroke_width=6, color=NO).move_to(b).shift(RIGHT * 2.0 + DOWN * 0.6), label(r"checked", font_size=60, color=YES).move_to(b).shift(LEFT * 2.2 + UP * 0.6)), r"the danger, penned into small blocks", NO),
+                B.Panel(B.row(B.pic("shield_check", 2.6), B.named(label(r"RustBelt", font_size=90, color=HEAD), r"2018", GREY_A, 56), buff=1.0), r"and those blocks proved too", HEAD),
+                B.Panel(B.row(B.named(pix.box(r"logic errors", GREY_B, 56), r"remain", NO, 50), B.named(B.row(*[B.pic("code_page", 1.5) for _ in range(3)], buff=0.2), r"old C and C++", NO, 50), buff=1.3), r"not a cure for everything", WHITE),
+            ])
         self.clear_scene()
 
 

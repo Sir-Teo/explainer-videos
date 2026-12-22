@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer import narration_credit
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs31.common import (BG, CTRL, DATA, HEAD, KERN, LAM, NO, PART, YES)
@@ -124,24 +128,21 @@ class Outro(WatchScene):
         self.clear_scene()
 
     def next_time(self):
-        nxt = label(r"Next: \ Part 32, \ Virtual Memory", font_size=42).to_edge(UP, buff=0.6)
-        items = VGroup(*[label(t, font_size=26, color=c) for t, c in (
-            (r"every process believes it owns a huge, \ private memory", DATA),
-            (r"page tables, \ the TLB, \ and page faults", YES),
-            (r"which page to evict: \ Belady's optimum and his anomaly", LAM),
-            (r"virtual machines and containers", HEAD))]).arrange(DOWN, buff=0.35)
-        items.move_to(UP * 0.0)
-        q = label(r"PebbleOS gains an MMU: \ two processes at the same address", font_size=26,
-                  color=GREY_A).to_edge(DOWN, buff=0.8)
         with self.voiceover(
-            "Next time, Part 32: Virtual Memory. Every process believes it owns a huge, private, contiguous memory, "
-            "and none of them does. Page tables, the translation cache that makes them fast, and page faults; which "
-            "page to throw out when memory is full, and the surprise that more memory can mean more faults; and the "
-            "virtual machines and containers built on top. PebbleOS gains an MMU. Part 32, Virtual Memory."
-        ):
-            self.play(FadeIn(nxt), LaggedStart(*[FadeIn(i) for i in items], lag_ratio=0.3))
-            self.play(FadeIn(q))
-        self.wait(0.5)
+            "Next time, Part 32: Virtual Memory. <bookmark mark='a'/> Every process believes it owns a huge, private, contiguous memory, "
+            "and none of them does. <bookmark mark='b'/> Page tables, the translation cache that makes them fast, and page faults; <bookmark mark='c'/> which "
+            "page to throw out when memory is full, <bookmark mark='d'/> and the surprise that more memory can mean more faults; <bookmark mark='e'/> and the "
+            "virtual machines and containers built on top. <bookmark mark='f'/> PebbleOS gains an MMU. Part 32, Virtual Memory."
+        ) as vo:
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.row(D.chip(2.2), pix.cells([""] * 6, color=DATA, side=0.9), buff=0.9), r"next: memory that is not there", DATA),
+                B.Panel(B.row(*[B.named(pix.cells([""] * 5, color=c, lit=range(5), hue=c, side=0.8), t, c, 50) for t, c in ((r"``all mine''", DATA), (r"``all mine''", YES))], buff=1.0), r"every process believes it owns it all", DATA),
+                B.Panel(B.row(pix.cells(("0", "1", "2"), color=DATA, side=1.25, size=72), B.arrow(), pix.box(r"page table", YES, 60), B.arrow(), pix.cells(("7", "2", "5"), color=YES, side=1.25, size=72), buff=0.5), r"a table says where each page really is", YES),
+                B.Panel(B.row(pix.cells(("4", "8", "1", "6"), color=LAM, lit=(2,), hue=NO, side=1.1), B.arrow(), D.wheelie_bin(2.0), buff=0.7), r"memory is full: which page goes?", LAM),
+                B.Panel(B.row(B.named(pix.cells([""] * 3, color=GREY_B, side=0.8), r"9 faults", YES, 56), B.arrow(), B.named(pix.cells([""] * 4, color=GREY_B, side=0.8), r"10 faults", NO, 56), buff=0.8), r"more memory, and more faults", NO),
+                B.Panel(VGroup(b := pix.box("", HEAD, 40, w=7.0, h=3.2), B.row(D.laptop(2.2), D.laptop(2.2), buff=0.8).move_to(b)), r"whole machines, inside a machine", HEAD),
+                B.Panel(B.row(pix.box("0x1000", DATA, 60), pix.box("0x1000", YES, 60), pix.tick(1.1), buff=0.8), r"PebbleOS: one address, two processes", GREY_A),
+            ])
         self.clear_scene()
 
     def references(self):

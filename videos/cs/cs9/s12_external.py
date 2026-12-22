@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 import numpy as np
 
 from explainer.cs import *  # noqa: F403
@@ -17,21 +21,6 @@ class External(WatchScene):
         self.chapter(11, r"External memory and B-trees", r"What if the data is on a disk?", lit=(1972, 1988), extra=((1972, r"Bayer and McCreight: \ B-trees"), (1988, r"Aggarwal and Vitter")), part=PART, said="Chapter eleven. External memory and B-trees.")
 
     def model(self):
-        head = label(r"The external-memory model \ (Aggarwal and Vitter, \ 1988)", font_size=34).to_edge(UP, buff=0.35)
-        items = VGroup(
-            label(r"a memory of $M$ items; \ a disk read or written in blocks of $B$; \ cost = block transfers",
-                  font_size=24, color=GREY_A),
-            label(r"scanning: \ $\Theta(1+N/B)$; \ balanced search: \ $O(1+\log_B N)$", font_size=25, color=DATA),
-            label(r"$N\ge1$, $M\ge2B$; \ comparison-based, indivisible items", font_size=19, color=GREY_B),
-        ).arrange(DOWN, buff=0.3).move_to(UP * 1.4)
-        sort = MathTex(r"\text{comparison sort: }\ \Theta\!\left(\left(1+\frac{N}{B}\right)\max\!\left\{1,\log_{M/B}\frac{N}{B}\right\}\right)", font_size=34,
-                       color=HEAD).move_to(DOWN * 0.2)
-        ex = VGroup(
-            label(r"$N = 10^{10}$ records, \ $B = 10^5$ per block, \ $M = 10^9$ in memory", font_size=24,
-                  color=GREY_B),
-            label(r"$M$ counts items; \ 10 initial runs, \ one merge round: \ two read/write passes",
-                  font_size=24, color=YES),
-        ).arrange(DOWN, buff=0.2).to_edge(DOWN, buff=0.5)
         with self.voiceover(
             "The external-memory model counts block transfers between a limited fast memory and a larger slow store. "
             "It can describe more than a physical spinning disk. <bookmark mark='a'/> Memory holds M items and a "
@@ -42,14 +31,12 @@ class External(WatchScene):
             "items, not one gigabyte. Ten initial runs fit into one merge round: two passes, each reading and "
             "writing the data, rather than two individual transfers per block."
         ) as vo:
-            self.play(FadeIn(head))
-            self.play(FadeIn(items))
-            vo.wait_until("a")
-            vo.wait_until("b")
-            self.play(Write(sort))
-            vo.wait_until("c")
-            self.play(FadeIn(ex))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.laptop(2.4), B.arrow(), B.pic("disc", 2.4), buff=0.9), r"when the data live on disk", HEAD),
+                B.Panel(B.row(pix.cells([""] * 10, color=GREY_B, lit=(4, 5, 6), side=0.7), pix.math(r"\frac{N}{B}", DATA, 150), buff=1.0), r"scan: pay for each block of $B$", DATA),
+                B.Panel(B.row(pix.math(r"\frac{N}{B}", DATA, 150), label(r"$\times$", font_size=100), pix.math(r"\log_{M/B} \frac{N}{B}", HEAD, 150), buff=0.5), r"sort: that many blocks, each time round", HEAD),
+                B.Panel(B.row(pix.over(*[pix.cells([""] * 5, color=YES, side=0.3, buff=0) for _ in range(10)], buff=0.05), B.arrow(), pix.cells([""] * 14, color=YES, side=0.36, buff=0), buff=0.8), r"$10^{10}$ records: ten sorted runs, one merge", YES),
+            ])
         self.clear_scene()
 
     def merge(self):

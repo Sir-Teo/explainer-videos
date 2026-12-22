@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer import narration_credit
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs43.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES
@@ -124,19 +128,18 @@ class Outro(WatchScene):
         self.clear_scene()
 
     def next_time(self):
-        nxt = label(r"Next: \ Part 44, \ People and Products", font_size=40).to_edge(UP, buff=0.6)
-        items = VGroup(*[label(t, font_size=26, color=c) for t, c in (
-            (r"Fitts's law from Shannon's channel capacity", HEAD),
-            (r"Hick's law as the entropy of a choice", DATA),
-            (r"perception, \ colour and the formulas behind them", YES),
-            (r"A/B tests, \ and the statistics of looking every morning", NO))]).arrange(DOWN, buff=0.35)
         with self.voiceover(
             "Next time, Part 44: people and products. Software is used by people, and both can be measured. "
-            "Fitts's law falls out of Shannon's channel capacity, Hick's law is the entropy of a choice, and where "
-            "intuition runs out, industry runs controlled experiments, with statistics that are easy to get wrong."
-        ):
-            self.play(FadeIn(nxt), LaggedStart(*[FadeIn(i) for i in items], lag_ratio=0.3))
-        self.wait(0.5)
+            "<bookmark mark='a'/> Fitts's law falls out of Shannon's channel capacity, <bookmark mark='b'/> Hick's law is the entropy of a choice, <bookmark mark='c'/> and where "
+            "intuition runs out, industry runs controlled experiments, <bookmark mark='d'/> with statistics that are easy to get wrong."
+        ) as vo:
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.person(2.4, HEAD), D.phone(2.6), buff=1.0), r"next: people, and products", HEAD),
+                B.Panel(B.row(pix.mono(">", HEAD, 140), B.arrow(), pix.box(r"OK", HEAD, 90), pix.math(r"\log_2\!\left(\tfrac{D}{W} + 1\right)", HEAD, 110), buff=0.7), r"how long to hit a button", HEAD),
+                B.Panel(B.row(pix.over(*[pix.box("", DATA, 30, w=2.6, h=0.5) for _ in range(4)], buff=0.14), B.arrow(), pix.math(r"H = \log_2 n", DATA, 120), buff=0.8), r"how long to choose", DATA),
+                B.Panel(B.row(pix.box("A", YES, 120), pix.math(r"\text{or}", WHITE, 90), pix.box("B", HEAD, 120), pix.math("?", WHITE, 160), buff=0.8), r"when intuition runs out: try both", YES),
+                B.Panel(B.row(B.pic("eye", 2.0), B.pic("clock", 2.4), pix.cross(1.1), buff=0.8), r"but do not look every morning", NO),
+            ])
         self.clear_scene()
 
     def references(self):

@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 import numpy as np
 
 from explainer.cs import *  # noqa: F403
@@ -69,30 +73,14 @@ class Cardinality(WatchScene):
 
     # ------------------------------------------------------------------
     def cantor(self):
-        head = label(r"Cantor's theorem: \ every set is smaller than its set of subsets", font_size=36).to_edge(UP,
-                                                                                                        buff=0.35)
-        elems = ["a", "b", "c", "d"]
-        imgs = [r"\{a, c\}", r"\{a\}", r"\{\,\}", r"\{a, b, c, d\}"]
-        inside = [True, False, False, True]
-        rows = VGroup()
-        for e, s, ins in zip(elems, imgs, inside):
-            rows.add(VGroup(MathTex(e, font_size=40, color=DATA), MathTex(r"\mapsto", font_size=36, color=GREY_B),
-                            MathTex(s, font_size=40, color=FUNC),
-                            label(r"contains it" if ins else r"does not", font_size=24, color=YES if ins else NO)))
-        for r in rows:
-            r[0].move_to(LEFT * 5.2)
-            r[1].move_to(LEFT * 4.4)
-            r[2].move_to(LEFT * 3.0)
-            r[3].move_to(LEFT * 0.8, aligned_edge=LEFT)
-        for i, r in enumerate(rows):
-            r.shift(UP * (1.2 - 0.75 * i))
-        D = MathTex(r"D = \{x : x \notin f(x)\} = \{b, c\}", font_size=40, color=ADV).move_to(RIGHT * 3.6 + UP * 0.6)
-        miss = label(r"$D \ne f(x)$ for every $x$: \\ they disagree about $x$ itself", font_size=28, color=NO).next_to(
-            D, DOWN, buff=0.4)
-        chain = MathTex(r"|\mathbb{N}| < |\mathcal{P}(\mathbb{N})| < |\mathcal{P}(\mathcal{P}(\mathbb{N}))| < \cdots",
-                        font_size=40, color=INF).to_edge(DOWN, buff=1.0)
-        cl = note(r"no largest infinity; \ the same diagonal proves the halting problem undecidable \ (Part 1, Part 25)",
-                  font_size=22).next_to(chain, DOWN, buff=0.2)
+        def table(mark=False):
+            # each element and its subset; the ones that miss themselves are lit
+            g = VGroup()
+            for i, (e, s, own) in enumerate((("a", r"\{a, c\}", 1), ("b", r"\{a\}", 0), ("c", r"\{\,\}", 0), ("d", r"\{a, b, c, d\}", 1))):
+                c = ADV if mark and not own else GREY_C if mark else DATA
+                y = -0.95 * i
+                g.add(MathTex(e, font_size=76, color=c).move_to([0, y, 0]), Arrow([0.4, y, 0], [1.5, y, 0], buff=0, stroke_width=6, color=GREY_B), MathTex(s, font_size=76, color=c if mark else FUNC).move_to([1.9, y, 0], aligned_edge=LEFT))
+            return g
         with self.voiceover(
             "Part 1's diagonal argument proves something more general. <bookmark mark='a'/> Take any set, and any way of "
             "assigning to each element a subset. Here, a goes to a and c; b to a alone; c to the empty set; d to "
@@ -103,15 +91,11 @@ class Cardinality(WatchScene):
             "The same move, the diagonal, is what proved the halting problem undecidable, and Part 25 uses it once more "
             "to prove that some problems need more time than others."
         ) as vo:
-            self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(VGroup(*r[:3])) for r in rows], lag_ratio=0.25))
-            self.play(LaggedStart(*[FadeIn(r[3]) for r in rows], lag_ratio=0.25))
-            vo.wait_until("b")
-            self.play(Write(D))
-            vo.wait_until("c")
-            self.play(FadeIn(miss))
-            vo.wait_until("d")
-            self.play(FadeIn(chain), FadeIn(cl))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(pix.cells(("a", "b", "c", "d"), color=DATA, side=1.2, size=64), pix.math("<", INF, 150), pix.math(r"\mathcal{P}", INF, 190), buff=0.8), r"a set, against all of its subsets", HEAD),
+                B.Panel(table(), r"give every element a subset", FUNC),
+                B.Panel(B.row(table(True), B.arrow(), pix.math(r"D = \{b, c\}", ADV, 110), buff=0.6), r"collect those not in their own", ADV),
+                B.Panel(B.row(pix.math(r"x \in D", ADV, 120), pix.math(r"\Longleftrightarrow", WHITE, 90), pix.math(r"x \notin D", ADV, 120), pix.cross(1.1), buff=0.6), r"if $D$ were the subset of some $x$", NO),
+                B.Panel(pix.math(r"|\mathbb{N}| < |\mathcal{P}(\mathbb{N})| < |\mathcal{P}(\mathcal{P}(\mathbb{N}))| < \cdots", INF, 110), r"a tower of infinities, with no top", INF),
+            ])
         self.clear_scene()

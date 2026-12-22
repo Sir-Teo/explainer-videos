@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 import numpy as np
 
 from explainer.cs import *  # noqa: F403
@@ -76,15 +80,6 @@ class Job(WatchScene):
         j = load("job")
         lat = j["clocks"]["pebble"]["latencies"]
         dram_s = sc["line_reads"] * lat[3] / (884.9557522123894e6)
-        head = label(r"And with no cache at all?", font_size=36).to_edge(UP, buff=0.4)
-        lines = VGroup(
-            label(rf"{sc['line_reads'] / 1e9:.1f} billion table-line visits \ $\times$ \ {lat[3]}-cycle large-set proxy",
-                  font_size=26, color=NO),
-            label(rf"$\approx$ {dram_s / 60:.0f} serial-delay minutes; \ compare with a separate fitted projection", font_size=25,
-                  color=HEAD),
-            label("serial waiting budget, \\ not a measured no-cache corpus runtime", font_size=24,
-                  color=YES),
-        ).arrange(DOWN, buff=0.4).move_to(DOWN * 0.1)
         with self.voiceover(
             "Here is a deliberately serialized waiting-budget calculation. <bookmark mark='a'/> Assign the selected "
             "large-working-set delay to every abstract table-line visit, convert it at the Pebble clock, and "
@@ -93,14 +88,12 @@ class Job(WatchScene):
             "size, reuse, bandwidth, parallelism and instruction work all matter. <bookmark mark='c'/> Compare it "
             "with the fitted ledger only as an illustration of how assumptions change the apparent cost."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, l in zip("abc", lines):
-                if mk != 'a':
-                    vo.wait_until(mk)
-                self.play(FadeIn(l, shift=UP * 0.1))
-                if mk == 'a':
-                    vo.wait_until(mk)
-        self.wait(0.3)
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.chip(2.0), pix.math(r"\cdots", GREY_C, 150), pix.cells([""] * 8, color=GREY_B, side=0.6), buff=0.7), r"and with no cache at all?", HEAD),
+                B.Panel(pix.math(rf"{sc['line_reads'] / 1e9:.1f}\text{{ billion}} \times {lat[3]}\text{{ cycles}}", NO, 110), r"wait for every single look", NO),
+                B.Panel(B.row(B.pic("clock", 2.6), B.named(B.say_(f"{dram_s / 60:.0f}", HEAD, 190), r"minutes of waiting", GREY_A, 52), buff=1.1), r"if nothing ever overlaps", HEAD),
+                B.Panel(B.row(D.calculator(2.4), label(r"$\neq$", font_size=130, color=NO), B.pic("clock", 2.2), buff=0.9), r"a sum on paper, not a measurement", YES),
+            ])
         self.clear_scene()
 
     # ------------------------------------------------------------------

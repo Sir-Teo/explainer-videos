@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer import narration_credit
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs61.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES
@@ -95,29 +99,26 @@ class Outro(WatchScene):
         self.clear_scene()
 
     def shelf(self):
-        head = label(r"The final reading list", font_size=36).to_edge(UP, buff=0.3)
-        rows = VGroup()
-        for t, books, c in SHELF:
-            rows.add(VGroup(label(t, font_size=21, color=c), wrapped_label(books, 9.6, font_size=18,
-                                                                         color=GREY_A)).arrange(RIGHT, buff=0.5))
-        for r in rows:
-            r[1].next_to(r[0], RIGHT, buff=0.5)
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.28).next_to(head, DOWN, buff=0.5)
-        for r in rows:
-            r[1].shift(RIGHT * (2.3 - r[0].width))
-        foot = note(r"every part's own sources are in its notes", font_size=16).to_edge(DOWN, buff=0.3)
+        def names_(*who, c):
+            return pix.over(*[label(w, font_size=64, color=c) for w in who], buff=0.3, align=LEFT)
         with self.voiceover(
             "If you want to keep going, here is a shelf. <bookmark mark='a'/> For the machine, Harris and Harris, "
-            "Patterson and Hennessy, and Bryant and O'Hallaron. For languages, Abelson and Sussman, Appel, and "
-            "Pierce. For algorithms, the book by Cormen, Leiserson, Rivest and Stein, and Kleinberg and Tardos. For "
-            "theory, Sipser, Arora and Barak, and Motwani and Raghavan. For systems, the Arpaci-Dusseaus, Kurose and "
-            "Ross, and Kleppmann. For software, Brooks and Ousterhout. And for research itself, Hamming's lecture "
+            "Patterson and Hennessy, and Bryant and O'Hallaron. <bookmark mark='b'/> For languages, Abelson and Sussman, Appel, and "
+            "Pierce. <bookmark mark='c'/> For algorithms, the book by Cormen, Leiserson, Rivest and Stein, and Kleinberg and Tardos. <bookmark mark='d'/> For "
+            "theory, Sipser, Arora and Barak, and Motwani and Raghavan. <bookmark mark='e'/> For systems, the Arpaci-Dusseaus, Kurose and "
+            "Ross, and Kleppmann. <bookmark mark='f'/> For software, Brooks and Ousterhout. <bookmark mark='g'/> And for research itself, Hamming's lecture "
             "and Pólya's How to Solve It."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(foot))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.1) for r in rows], lag_ratio=0.4), run_time=6)
-        self.wait(1.0)
+            B.storyboard(self, vo, "abcdefg", [
+                B.Panel(D.bookshelf(4.0), r"to keep going, a shelf", HEAD),
+                B.Panel(B.row(D.chip(2.0), names_(r"Harris, Harris", r"Patterson, Hennessy", r"Bryant, O'Hallaron", c=HEAD), buff=1.0), r"the machine", HEAD),
+                B.Panel(B.row(pix.math(r"\lambda", LAM, 220), names_(r"Abelson, Sussman", r"Appel", r"Pierce", c=LAM), buff=1.0), r"languages", LAM),
+                B.Panel(B.row(B.pic("graph", 2.2), names_(r"Cormen, Leiserson,", r"Rivest, Stein", r"Kleinberg, Tardos", c=DATA), buff=1.0), r"algorithms", DATA),
+                B.Panel(B.row(B.pic("maze", 2.2), names_(r"Sipser", r"Arora, Barak", r"Motwani, Raghavan", c=NO), buff=1.0), r"theory", NO),
+                B.Panel(B.row(D.server_rack(2.8), names_(r"the Arpaci-Dusseaus", r"Kurose, Ross", r"Kleppmann", c=KERN), buff=1.0), r"systems", KERN),
+                B.Panel(B.row(B.pic("code_page", 2.2), names_(r"Brooks", r"Ousterhout", c=YES), buff=1.0), r"software", YES),
+                B.Panel(B.row(B.pic("light_bulb", 2.6), names_(r"Hamming's lecture", r"P\'olya, \textit{How to Solve It}", c=HEAD), buff=1.0), r"and research itself", HEAD),
+            ])
         self.clear_scene()
 
     def goodbye(self):

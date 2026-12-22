@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer import narration_credit
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs49.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES
@@ -119,20 +123,19 @@ class Outro(WatchScene):
         self.clear_scene()
 
     def next_time(self):
-        nxt = label(r"Next: \ Part 50, \ Keeping It Running", font_size=40).to_edge(UP, buff=0.6)
-        items = VGroup(*[label(t, font_size=26, color=c) for t, c in (
-            (r"availability in series and in parallel", HEAD),
-            (r"error budgets: \ reliability as a resource", YES),
-            (r"alerts as hypothesis tests", DATA),
-            (r"incidents, \ post-mortems and capacity", LAM))]).arrange(DOWN, buff=0.35)
         with self.voiceover(
-            "Next time, Part 50: keeping it running. A system is only as good as its worst hour, and reliability "
-            "engineering turns that into mathematics: availability composed in series and in parallel, error budgets "
-            "that make reliability a resource to spend, alerts as hypothesis tests, and incidents and the "
+            "Next time, Part 50: keeping it running. A system is only as good as its worst hour, <bookmark mark='a'/> and reliability "
+            "engineering turns that into mathematics: availability composed in series and in parallel, <bookmark mark='b'/> error budgets "
+            "that make reliability a resource to spend, <bookmark mark='c'/> alerts as hypothesis tests, <bookmark mark='d'/> and incidents and the "
             "post-mortems that learn from them."
-        ):
-            self.play(FadeIn(nxt), LaggedStart(*[FadeIn(i) for i in items], lag_ratio=0.3))
-        self.wait(0.5)
+        ) as vo:
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.server_rack(2.8), B.pic("clock", 2.4), pix.cross(1.1), buff=0.8), r"next: a system and its worst hour", NO),
+                B.Panel(B.row(B.named(B.row(pix.box("$a$", HEAD, 60), pix.box("$b$", HEAD, 60), buff=0.4), r"in a row: $ab$", GREY_A, 54), B.named(pix.over(pix.box("$a$", YES, 60), pix.box("$b$", YES, 60), buff=0.2), r"side by side: $1 - (1-a)(1-b)$", GREY_A, 54), buff=1.4), r"how often is it up?", HEAD),
+                B.Panel(B.row(B.donut(0.7, YES), B.named(label(r"spend it", font_size=90, color=YES), r"on risk, on purpose", GREY_A, 56), buff=1.0), r"a budget of errors (schematic)", YES),
+                B.Panel(B.row(B.pic("bell", 2.4), pix.math("?", HEAD, 180), pix.box(r"real, or noise", DATA, 66), buff=0.7), r"an alert is a test", DATA),
+                B.Panel(B.row(B.pic("explosion", 2.4), B.arrow(), B.pic("clipboard", 2.6), buff=0.9), r"it breaks, and we write down why", LAM),
+            ])
         self.clear_scene()
 
     def references(self):

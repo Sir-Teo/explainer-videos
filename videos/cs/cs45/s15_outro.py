@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer import narration_credit
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs45.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES
@@ -121,20 +125,20 @@ class Outro(WatchScene):
         self.clear_scene()
 
     def next_time(self):
-        nxt = label(r"Next: \ Part 46, \ Logs, \ Streams and Warehouses", font_size=40).to_edge(UP, buff=0.6)
-        items = VGroup(*[label(t, font_size=26, color=c) for t, c in (
-            (r"the log as the unifying abstraction", HEAD),
-            (r"stream processing: \ windows, \ watermarks and late events", DATA),
-            (r"column stores and why they compress", YES),
-            (r"the Job as a live top twenty over a stream of novels", LAM))]).arrange(DOWN, buff=0.35)
         with self.voiceover(
-            "Next time, Part 46: logs, streams and warehouses. Every company's data ends up in an append-only log "
-            "and a column-oriented warehouse, with stream processors in between computing answers continuously, and "
-            "the hard part is time: events that arrive late, out of order and more than once. The Job becomes a live "
+            "Next time, Part 46: logs, streams and warehouses. <bookmark mark='a'/> Every company's data ends up in an append-only log "
+            "and a column-oriented warehouse, <bookmark mark='b'/> with stream processors in between computing answers continuously, <bookmark mark='c'/> and "
+            "the hard part is time: <bookmark mark='d'/> events that arrive late, out of order and more than once. <bookmark mark='e'/> The Job becomes a live "
             "top twenty over a stream of novels."
-        ):
-            self.play(FadeIn(nxt), LaggedStart(*[FadeIn(i) for i in items], lag_ratio=0.3))
-        self.wait(0.5)
+        ) as vo:
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(pix.cells([""] * 7, color=HEAD, side=0.95), B.arrow(), buff=0.4), r"next: logs, streams and warehouses", HEAD),
+                B.Panel(B.row(pix.cells(("0", "1", "2", "3"), color=HEAD, lit=(3,), side=1.0), B.arrow(), pix.grid([[1, 0, 0], [1, 0, 0], [1, 0, 0]], on=YES, side=0.9), buff=0.8), r"a log you only add to, and a store of columns", HEAD),
+                B.Panel(B.row(B.pic("stream", 2.2), D.gear(1.0), B.arrow(), B.say_("42", DATA, 150), buff=0.7), r"answers, computed as it flows", DATA),
+                B.Panel(B.row(B.pic("clock", 2.6), pix.math("?", HEAD, 190), buff=0.8), r"the hard part is time", HEAD),
+                B.Panel(pix.cells(("1", "3", "2", "3", "5", "4"), color=GREY_B, lit=(1, 2, 3, 5), hue=NO, side=1.2, size=64), r"late, out of order, and twice", NO),
+                B.Panel(B.row(D.bookshelf(2.6), B.arrow(), B.bars([(9, "", "", LAM), (7, "", "", LAM), (5, "", "", LAM), (4, "", "", LAM)], 0.8, 0.3), buff=0.8), r"the Job: a live top twenty (schematic)", LAM),
+            ])
         self.clear_scene()
 
     def references(self):

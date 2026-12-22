@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer import narration_credit
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs42.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES
@@ -123,20 +127,21 @@ class Outro(WatchScene):
         self.clear_scene()
 
     def next_time(self):
-        nxt = label(r"Next: \ Part 43, \ APIs and Services", font_size=40).to_edge(UP, buff=0.6)
-        items = VGroup(*[label(t, font_size=26, color=c) for t, c in (
-            (r"every call becomes a message that can be lost or duplicated", HEAD),
-            (r"wire formats: \ JSON's numbers, \ Protocol Buffers' varints", DATA),
-            (r"idempotency, \ retries and exactly-once as at-least-once plus dedup", YES),
-            (r"sagas, \ backpressure and rate limits", LAM))]).arrange(DOWN, buff=0.35)
         with self.voiceover(
-            "Next time, Part 43: APIs and services. When a program is split across machines, every call becomes a "
-            "message that can be lost, duplicated or delayed. We derive the wire formats that carry them, make "
-            "operations safe to retry, build exactly-once out of at-least-once and deduplication, and keep services "
+            "Next time, Part 43: APIs and services. <bookmark mark='a'/> When a program is split across machines, every call becomes a "
+            "message <bookmark mark='b'/> that can be lost, duplicated or delayed. <bookmark mark='c'/> We derive the wire formats that carry them, <bookmark mark='d'/> make "
+            "operations safe to retry, <bookmark mark='e'/> build exactly-once out of at-least-once and deduplication, <bookmark mark='f'/> and keep services "
             "from overwhelming each other."
-        ):
-            self.play(FadeIn(nxt), LaggedStart(*[FadeIn(i) for i in items], lag_ratio=0.3))
-        self.wait(0.5)
+        ) as vo:
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.row(pix.box(r"service", DATA, 64), B.arrow(), pix.box(r"service", YES, 64), buff=0.8), r"next: APIs and services", HEAD),
+                B.Panel(B.row(D.server_rack(2.6), B.arrow(), B.pic("envelope", 1.8), B.arrow(), D.server_rack(2.6), buff=0.5), r"every call becomes a message", HEAD),
+                B.Panel(B.row(B.named(pix.over(B.crossed(B.pic("envelope", 1.4))), r"lost", NO, 56), B.named(B.row(B.pic("envelope", 1.4), B.pic("envelope", 1.4), buff=0.15), r"doubled", HEAD, 56), B.named(B.row(B.pic("envelope", 1.4), B.pic("hourglass", 1.4), buff=0.2), r"late", GREY_A, 56), buff=1.0), r"and messages go wrong", NO),
+                B.Panel(B.row(pix.mono("150", DATA, 110), B.arrow(), pix.mono("96 01", DATA, 110), buff=0.8), r"what goes on the wire", DATA),
+                B.Panel(B.row(B.pic("repeat", 1.9), pix.math(r"f(f(x)) = f(x)", YES, 120), buff=0.9), r"safe to try again", YES),
+                B.Panel(B.row(pix.box(r"at least once", GREY_B, 56), pix.math("+", WHITE, 110), pix.box(r"drop repeats", YES, 56), pix.math("=", WHITE, 110), pix.box(r"exactly once", HEAD, 56), buff=0.35), r"built from two simpler things", YES),
+                B.Panel(B.row(B.row(*[B.pic("envelope", 0.9) for _ in range(5)], buff=0.12), B.pic("hourglass", 2.2), D.server_rack(2.6), buff=0.7), r"and stop them drowning each other", LAM),
+            ])
         self.clear_scene()
 
     def references(self):
