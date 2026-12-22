@@ -221,8 +221,6 @@ class WatchScene(Directed, VoiceoverScene, MovingCameraScene):
         mob._pin = (mob.get_center() - f.get_center()) / s0, s0
 
         def follow(m):
-            if getattr(m, "parked", None) and self._directed_move:
-                return      # a card put away stays in the wide picture: the director's close-ups leave it out
             off, s_prev = m._pin
             s_now = f.width / FRAME_W
             if abs(s_now - s_prev) > 1e-9:
@@ -313,7 +311,7 @@ class WatchScene(Directed, VoiceoverScene, MovingCameraScene):
 
     def ask(self, question: str, options, answer: int, say: str | None = None, reveal: str | None = None,
             room=None, where: str = "right"):
-        """The retrofit's prediction in one call: ask (``say`` aloud), count down, park the card in a corner, and
+        """The retrofit's prediction in one call: ask (``say`` aloud), count down, put the card away, and
         answer it (``reveal`` aloud) when the section clears, after the section's own run has shown the result."""
         card = self.predict(question, options, narration=say, room=room, where=where)
         self.park(card)
@@ -389,36 +387,38 @@ class WatchScene(Directed, VoiceoverScene, MovingCameraScene):
         card.ring = ring
         return self.pin(card)
 
-    def park(self, card, corner=UR, scale=0.465, run_time=0.8):
-        """After the countdown: shrink the card into a corner and give the instrument its room back, so the run
-        that answers it plays full size.  :meth:`reveal` answers it there."""
+    def park(self, card, run_time=0.8):
+        """After the countdown: put the card away towards the corner and give the instrument its room back, so the run
+        that answers it has the whole screen (a card small enough to wait in a corner can't be read, and hides what is
+        under it).  :meth:`reveal` brings it back."""
         self.unpin(card)
-        anims = [card.animate.scale(scale).to_corner(corner, buff=0.25)]
         room = getattr(card, "room", None)
+        card.room = None
+        card.save_state()
+        card.parked = card.width / self.frame_scale()       # what it comes back to
+        f = self.camera.frame
+        anims = [card.animate.scale(0.3).move_to(f.get_corner(UR)).set_opacity(0)]
         if room is not None and hasattr(room, "_room"):
             anims.append(self.give_back_anim(room))
-        card.room = None
-        f = self.camera.frame
-        if abs(f.width - FRAME_W) > 1e-3 or np.linalg.norm(f.get_center()) > 1e-3:
-            self.unpin(card)  # placed in the frame as it is
-        card.parked = card.width / self.frame_scale()       # what it comes back to
         self.play(*anims, run_time=run_time)
-        return self.pin(card)
+        self.remove(card)
+        return card
 
     def unpark_anims(self, card):
-        """A parked card comes back to the middle, at full size over the dimmed picture, to be answered: the answer
-        is what the viewer has been waiting for, and in its corner it is too small to read."""
+        """A card put away comes back in the middle, at full size over the dimmed picture, to be answered: the answer
+        is what the viewer has been waiting for."""
         f = self.camera.frame
         s = self.frame_scale()
-        big = min(card.parked * s / card.width, 0.92 * f.width / card.width, 0.86 * f.height / card.height)
+        width = min(card.parked * s, 0.92 * f.width)
+        card.restore()
         card.parked = None
+        card.scale(min(width / card.width, 0.86 * f.height / card.height)).move_to(f.get_center() + UP * 0.1 * s)
         veil = Rectangle(width=f.width * 1.6, height=f.height * 1.6, stroke_width=0, fill_color=BLACK,
                          fill_opacity=0.72).move_to(f)
         veil.set_fill(opacity=0)
         card.veil = veil
-        self.add(veil, card)
-        return [veil.animate.set_fill(BLACK, opacity=0.72),
-                card.animate.scale(big).move_to(f.get_center() + UP * 0.1 * s)]
+        self.add(veil)
+        return [veil.animate.set_fill(BLACK, opacity=0.72), FadeIn(card, scale=0.8)]
 
     def reveal(self, card, answer: int, narration: str | None = None, keep: bool = False):
         """Light the right option, dim the others, then (unless ``keep``) send the card away."""

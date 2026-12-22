@@ -111,28 +111,29 @@ def test_fades_get_the_entrance_their_content_suggests(manim, monkeypatch):
 
 
 def test_a_quiz_is_answered_at_full_size(manim):
-    """The question waits small in a corner, out of the director's way, and is answered large in the middle."""
+    """The question is put away while the picture answers it, then answered large in the middle of the frame, also when
+    the camera has gone in meanwhile."""
     from explainer.cs import watch
 
     seen = {}
 
     class S(watch.WatchScene):
         def construct(self):
-            card = self.predict("How many modules must change?", ["one", "three"], seconds=0.4)
-            seen["full"] = card.width
-            self.park(card)
-            seen["parked"], seen["corner"] = card.width, card.get_center().copy()
-            self._move((2.0, 0.0, 7.0), 0.5)        # the director goes in: the card stays in the wide picture
-            self.camera.frame.set(width=7.0)
-            card.update()
-            seen["left"] = card.get_center().copy()
-            self.camera.frame.set(width=watch.FRAME_W)
-            self.reveal(card, 1, keep=True)
-            seen["answered"], seen["middle"] = card.width, card.get_center().copy()
+            for zoom in (1.0, 0.5):
+                card = self.predict("How many modules must change?", ["one", "three"], seconds=0.4)
+                full = card.width
+                self.park(card)
+                away = card not in self.mobjects
+                self.camera.frame.set(width=watch.FRAME_W * zoom).move_to([2.0 * (1 - zoom), 0, 0])
+                self.reveal(card, 1, keep=True)
+                lit = card.options[1].box.get_stroke_opacity()
+                seen[zoom] = away, card.width / (full * zoom), card.get_x() - self.camera.frame.get_x(), lit
+                self.camera.frame.set(width=watch.FRAME_W).move_to([0, 0, 0])
+                self.clear_scene()
 
     with manim.tempconfig({"dry_run": True, "quality": "low_quality", "disable_caching": True, "verbosity": "ERROR"}):
         S().render()
-    assert seen["parked"] < 0.5 * seen["full"]
-    assert np.allclose(seen["left"], seen["corner"])
-    assert seen["answered"] == pytest.approx(seen["full"], rel=0.02)
-    assert abs(seen["middle"][0]) < 0.1
+    for away, size, x, lit in seen.values():
+        assert away and lit == pytest.approx(1.0)
+        assert size == pytest.approx(1.0, rel=0.03)
+        assert abs(x) < 0.05

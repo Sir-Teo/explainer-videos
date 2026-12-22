@@ -252,7 +252,6 @@ class Directed:
         self._wide = 0              # nested ``with self.wide()``
         self._moved_at = -1e9       # when the camera last moved
         self._by_hand = False       # the scene is moving the camera itself
-        self._directed_move = False     # the last camera move was the director's
         self._big_until = None      # when what was said over a dimmed picture has been read
         self._over_next = 0.0       # no sooner than this again
         self._big = None            # (words said large, what they stand for, what made way for them)
@@ -312,7 +311,6 @@ class Directed:
 
     def _move(self, shot, run_time, tags=True):
         """The animations that take the camera to ``shot`` (None for the wide shot), its tags with it."""
-        self._directed_move = True
         cx, cy, w = shot or (0.0, 0.0, FRAME_W)
         kw = dict(run_time=run_time, rate_func=rate_functions.ease_in_out_sine)
         out = []
@@ -444,7 +442,6 @@ class Directed:
         except Exception:       # let manim report what is wrong with it
             return super().play(*anims, **kw)
         if frame is not None and any(getattr(a, "mobject", None) is frame for a in anims):
-            self._directed_move = False
             super().play(*anims, **kw)      # the scene's own camera work: stand back until it brings it home
             self._by_hand = not self._is_home()
             return None

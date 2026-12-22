@@ -75,9 +75,9 @@ class Modern(WatchScene):
         head = label(r"Kleinrock's operating point", font_size=36).to_edge(UP, buff=0.3)
         kl = m["kleinrock"]
         bdp = m["bdp"]
-        g1 = axes([0, 3, 1], [0, 120, 50], x_length=5.4, y_length=2.4, y_label=r"delivery rate, \ Mb/s",
-                  xticks=(1, 2, 3), yticks=(50, 100), fx=lambda v: rf"{v:g} BDP").move_to([-3.3, 1.0, 0])
-        g2 = axes([0, 3, 1], [0, 350, 100], x_length=5.4, y_length=2.4, y_label=r"round trip, \ ms",
+        g1 = axes([0, 3, 1], [0, 120, 50], x_length=5.4, y_length=2.2, y_label=r"delivery rate, \ Mb/s",
+                  xticks=(1, 2, 3), yticks=(50, 100), fx=lambda v: rf"{v:g} BDP").move_to([-3.3, 1.15, 0])
+        g2 = axes([0, 3, 1], [0, 350, 100], x_length=5.4, y_length=2.2, y_label=r"round trip, \ ms",
                   x_label=r"data in flight", xticks=(1, 2, 3), yticks=(100, 200, 300),
                   fx=lambda v: rf"{v:g} BDP").move_to([-3.3, -2.1, 0])
         r1 = trace(g1.ax, [(k["inflight"] / bdp, k["rate"]) for k in kl], YES, width=3)
