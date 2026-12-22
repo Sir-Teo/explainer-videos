@@ -435,5 +435,6 @@ def historical_tag(source: str, corner=DL) -> Tex:
 
 
 from explainer.stats.viz import *  # noqa: E402,F401,F403
+from explainer.ai.viz import axes as plain_axes, readable_axes as axes  # noqa: E402,F401  (chart numbers and names as large as they fit)
 from explainer.stats.board import Row, coverage_board, load_all, save_rows, verdict  # noqa: E402,F401
 from explainer.stats.watch import StatsScene, degree_strip, lively, predict_card  # noqa: E402,F401

@@ -25,6 +25,7 @@ import numpy as np
 from explainer.ai import *  # noqa: F401,F403
 from explainer.ai import _zh, label, note, wrapped_label, zh  # noqa: F401
 from explainer.cs.viz import *  # noqa: F401,F403,E402
+from explainer.ai.viz import axes as plain_axes, readable_axes as axes  # noqa: E402,F401  (chart numbers and names as large as they fit)
 from explainer.cs.flow import EventStrip, Meter, PipelineFlow, Race  # noqa: F401,E402
 from explainer.cs.watch import WatchScene, countdown_ring, predict_card, tag  # noqa: F401,E402
 

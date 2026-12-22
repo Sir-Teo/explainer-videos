@@ -322,7 +322,7 @@ class SamplingMachine(VGroup):
                  stat_color=None, max_count=None, ticks=None, stat_ticks=None, fmt=lambda v: f"{v:g}"):
         super().__init__()
         from explainer.analysis import label
-        from explainer.ai.viz import axes
+        from explainer.ai.viz import readable_axes as axes
 
         g = np.random.Generator(np.random.PCG64(seed))
         self.values = np.asarray(values, float)
@@ -1592,7 +1592,7 @@ class DoseResponse(VGroup):
     def __init__(self, x, n, k, x_range, x_length=8.0, y_length=4.4, center=ORIGIN, xlabel=r"dose", xticks=None,
                  color=None, font_size=20):
         super().__init__()
-        from explainer.ai.viz import axes as _axes
+        from explainer.ai.viz import readable_axes as _axes
         from scipy import stats as _st
 
         self.A = _axes(list(x_range), [0, 1], x_length=x_length, y_length=y_length, xlabel=xlabel,
@@ -1675,7 +1675,7 @@ class TauExplorer(VGroup):
     def __init__(self, tau, cond_mean, post_tau, labels, y=None, tau_max=30.0, width=8.6, top_h=3.6, bottom_h=1.4,
                  center=ORIGIN, y_range=(-5, 30), colors=None, font_size=20):
         super().__init__()
-        from explainer.ai.viz import axes
+        from explainer.ai.viz import readable_axes as axes
         from explainer.analysis import label
 
         tau = np.asarray(tau, float)
@@ -1811,7 +1811,7 @@ class CriterionBench(VGroup):
     def __init__(self, misfit, k, labels, penalty_per_k: float = 2.0, width: float = 8.0, height: float = 4.0,
                  center=ORIGIN, y_max: float | None = None, colors=None, font_size=20):
         super().__init__()
-        from explainer.ai.viz import axes
+        from explainer.ai.viz import readable_axes as axes
         from explainer.analysis import label
 
         self.misfit = np.asarray(misfit, float) - np.min(misfit)
