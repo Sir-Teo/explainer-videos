@@ -117,7 +117,7 @@ class Outro(WatchScene):
 
     def next_time(self):
         with self.voiceover(
-            'Next, proofs that use randomness. <bookmark mark="a"/> Zero-knowledge protocols can convince a verifier while revealing no additional knowledge under their precise definition and assumptions. <bookmark mark="b"/> Interaction gives the class IP, equal to PSPACE. <bookmark mark="c"/> The PCP theorem uses logarithmically many random bits and a constant number of proof queries: true statements have an accepting proof, while false statements are rejected with bounded probability for every purported proof. <bookmark mark="d"/> Part 27 develops those definitions and their consequences for approximation.'
+            'Next, proofs that use randomness. <bookmark mark=\'a\'/> Zero-knowledge protocols can convince a verifier while revealing no additional knowledge under their precise definition and assumptions. <bookmark mark=\'b\'/> Interaction gives the class IP, equal to PSPACE. <bookmark mark=\'c\'/> The PCP theorem uses logarithmically many random bits and a constant number of proof queries: true statements have an accepting proof, while false statements are rejected with bounded probability for every purported proof. <bookmark mark=\'d\'/> Part 27 develops those definitions and their consequences for approximation.'
         ) as vo:
             B.storyboard(self, vo, "abcd", [
                 B.Panel(B.row(B.pic("dice", 2.4), D.book(1.9, HEAD), buff=1.1), r"next: proofs that use randomness", HEAD),

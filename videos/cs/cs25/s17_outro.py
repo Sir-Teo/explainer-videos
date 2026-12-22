@@ -113,7 +113,7 @@ class Outro(WatchScene):
 
     def next_time(self):
         with self.voiceover(
-            'Next time: this part asked what can be computed at all. <bookmark mark="a"/> Part 26 asks what can be computed quickly. <bookmark mark="b"/> In 1956 Gödel wrote to John von Neumann about the cost of finding proofs compared with checking them. <bookmark mark="c"/> Cook and Levin later proved SAT complete for NP, and Karp linked twenty-one further problems by reductions. <bookmark mark="d"/> The P versus NP question remains open after more than fifty years. Part 26, P versus NP.'
+            'Next time: this part asked what can be computed at all. <bookmark mark=\'a\'/> Part 26 asks what can be computed quickly. <bookmark mark=\'b\'/> In 1956 Gödel wrote to John von Neumann about the cost of finding proofs compared with checking them. <bookmark mark=\'c\'/> Cook and Levin later proved SAT complete for NP, and Karp linked twenty-one further problems by reductions. <bookmark mark=\'d\'/> The P versus NP question remains open after more than fifty years. Part 26, P versus NP.'
         ) as vo:
             B.storyboard(self, vo, "abcd", [
                 B.Panel(B.row(pix.tick(1.1), pix.math(r"\text{or}", GREY_B, 70), pix.cross(1.0), buff=0.7), r"what can be computed at all?", GREY_A),

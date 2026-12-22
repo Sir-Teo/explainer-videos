@@ -116,9 +116,9 @@ class Outro(WatchScene):
     def next_time(self):
         with self.voiceover(
             (
-            'Next time, the oldest data of all, text. Searching it efficiently leads <bookmark mark="a"/> to automata built from '
-            'patterns, <bookmark mark="b"/> to indexes of every suffix, <bookmark mark="c"/> and to a reversible transform that sorts a book into compressible'
-            ' runs, <bookmark mark="d"/> so that we can search the novels while they stay compressed. <bookmark mark="e"/> And every git diff turns out to be '
+            'Next time, the oldest data of all, text. Searching it efficiently leads <bookmark mark=\'a\'/> to automata built from '
+            'patterns, <bookmark mark=\'b\'/> to indexes of every suffix, <bookmark mark=\'c\'/> and to a reversible transform that sorts a book into compressible'
+            ' runs, <bookmark mark=\'d\'/> so that we can search the novels while they stay compressed. <bookmark mark=\'e\'/> And every git diff turns out to be '
             'a shortest path on a grid. Part 21, Strings.'
         )
         ) as vo:
