@@ -77,7 +77,7 @@ class CausalOrNot(StatsScene):
         if intro.width > 12.5:
             intro.width = 12.5
         with self.voiceover(
-            "To see what the survey can and can't say about cause, draw the causal story, as Part 35 will do "
+            "To see what the survey can and can't say about cause, draw the causal story, as Part 36 will do "
             "formally. <bookmark mark='a'/> The arrow we care about runs from usual sodium to blood pressure. "
             "<bookmark mark='b'/> Age and sex affect both; energy intake drives sodium; body size affects both. These"
             " are the confounders the model adjusted for. <bookmark mark='c'/> We never see usual sodium, only one "

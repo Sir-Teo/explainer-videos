@@ -24,7 +24,7 @@ def tag_card(name: str, price: str, kcal: str, per: str, color) -> VGroup:
 class PlayIt(VoiceoverScene):
     def construct(self):
         card(self, 1, r"Play it: \ a week of food on \$21", r"If a staple gets dearer, do you buy less of it?",
-             "Chapter one. Play it: a week of food on twenty-one dollars.", lit=("households",),
+             "Chapter one. Play it: a week of food on twenty-one dollars.",
              horizon=("a day",))
         self.setup_week()
         self.ask()

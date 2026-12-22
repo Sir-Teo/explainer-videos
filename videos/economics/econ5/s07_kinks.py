@@ -8,7 +8,7 @@ ELAST_COLOR = {"0": GREY_B, "0.25": IC, "1": E.ACCENT}
 class Kinks(VoiceoverScene):
     def construct(self):
         card(self, 6, r"Corners and kinks", r"What happens when the best bundle is not a tangency?",
-             "Chapter six. Corners and kinks.", lit=("households", "government"))
+             "Chapter six. Corners and kinks.", lit={2010: r"Saez looks at the kinks"})
         self.corner()
         self.bulk()
         self.credit()

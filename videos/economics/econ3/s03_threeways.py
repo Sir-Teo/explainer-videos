@@ -12,7 +12,7 @@ SHORT = {"fishing": r"fishing", "coconut grove": r"grove", "boatyard": r"boatyar
 class ThreeWays(VoiceoverScene):
     def construct(self):
         card(self, 2, r"GDP three ways", r"If every sale is also somebody's purchase, what do you add up?",
-             "Chapter two. GDP, three ways.", lit=("households", "firms", "government", "world"),
+             "Chapter two. GDP, three ways.", lit={1934: r"Kuznets's report"},
              scale=("nation",), horizon=("a year",))
         self.books()
         self.output()

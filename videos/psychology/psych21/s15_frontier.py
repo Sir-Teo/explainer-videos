@@ -70,7 +70,7 @@ class Frontier(VoiceoverScene):
         with self.voiceover(
             "The second question goes back to chapter two: when a memory is forgotten, is it gone, or just lost? "
             "<bookmark mark='a'/> In 2015 Tomás Ryan, Dheeraj Roy, Michele Pignatelli, Autumn Arons and Susumu "
-            "Tonegawa tagged the cells active as mice learnt a fear, the engram cells of Part 5. Then they gave the "
+            "Tonegawa tagged the cells active as mice learnt a fear, the engram cells of Part 6. Then they gave the "
             "mice a drug that blocks consolidation, and the mice behaved as if they had forgotten. But switching the "
             "tagged cells on with light brought the fear right back. <bookmark mark='b'/> The memory was still "
             "stored. What had been lost was the route to it. <bookmark mark='c'/> It's the old question of decay "

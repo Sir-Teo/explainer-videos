@@ -38,7 +38,7 @@ class Dials(VoiceoverScene):
             "where output is one person's own and easy to count. <bookmark mark='c'/> It is settled within a range, "
             "and the range comes with conditions. These are jobs chosen because output could be measured. Where "
             "work is shared, or much of it can't be measured, chapters two, seven and twelve showed that the "
-            "response can be smaller, or perverse. The dial returns in part thirty-eight, on personnel economics, "
+            "response can be smaller, or perverse. The dial returns in part sixty-two, on personnel economics, "
             "with the field experiments that came after."
         ) as vo:
             self.play(FadeIn(head), FadeIn(frame), FadeIn(tag))

@@ -8,7 +8,7 @@ SAVE_COLOR = {"10": "#9AA5B8", "20": IC, "30": E.ACCENT}
 class Practice(VoiceoverScene):
     def construct(self):
         card(self, 12, r"In practice: \ reading wants from choices", r"Who measures what people want, and how?",
-             "Chapter twelve. In practice: reading wants from choices.", lit=("households", "firms"),
+             "Chapter twelve. In practice: reading wants from choices.", lit={2009: r"the Netflix prize"},
              scale=("person", "firm", "market"))
         self.jobs()
         self.ferry()

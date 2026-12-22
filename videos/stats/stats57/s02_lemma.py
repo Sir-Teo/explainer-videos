@@ -45,7 +45,7 @@ class Lemma(StatsScene):
             "<bookmark mark='a'/> Exchangeability: the joint law of the n plus one data points is unchanged by any "
             "permutation. <bookmark mark='b'/> Independent and identically distributed data are exchangeable, but so is sampling "
             "without replacement from a finite population, which is not independent. <bookmark mark='c'/> De Finetti's theorem, "
-            "from Part forty-three, says infinite exchangeable sequences are exactly mixtures of i.i.d. ones. <bookmark "
+            "from Part five, says infinite exchangeable sequences are exactly mixtures of i.i.d. ones. <bookmark "
             "mark='d'/> And that is all distribution-free prediction assumes: the test point is exchangeable with the "
             "calibration points. Nothing about the distribution itself."
         ) as vo:

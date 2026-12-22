@@ -13,7 +13,7 @@ COMP_NAME = {"upper-level substitution": r"substitution between goods",
 class CPI(VoiceoverScene):
     def construct(self):
         card(self, 6, r"The consumer price index", r"How biased is the most important price index, and does it "
-             r"matter?", "Chapter six. The consumer price index.", lit=("households", "government"),
+             r"matter?", "Chapter six. The consumer price index.", lit={1996: r"the Boskin report"},
              scale=("household", "nation"), horizon=("a month", "a decade"))
         self.making()
         self.boskin()

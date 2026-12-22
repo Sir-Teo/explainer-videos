@@ -9,7 +9,7 @@ class Frontier(VoiceoverScene):
     def construct(self):
         card(self, 13, r"Frontier: \ random utility and machines that choose", r"What if the same person chooses "
              r"differently twice, or the chooser is a machine?", "Chapter thirteen. Frontier: random utility and "
-             "machines that choose.", lit=("households", "firms"), scale=("person", "market"))
+             "machines that choose.", lit={2011: r"Echenique, Lee and Shum"}, scale=("person", "market"))
         self.random_utility()
         self.big_data()
         self.machines()

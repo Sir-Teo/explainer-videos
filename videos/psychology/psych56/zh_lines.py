@@ -142,7 +142,7 @@ ZH = {
     "Part fifty-six in twelve lines. <bookmark mark='a'/> Most early DNA exonerations involved ":
         "第五十六部分，十二句话。<bookmark mark='a'/>早期的DNA平反案件大多涉及错误的证人。列队辨认是信号检测，所以要用ROC来评判。顺序列队移动的是标准。初次的高信心具有诊断性，后来的信心则不然。以双盲方式进行列队辨认，使用公平的陪衬者，并记录信心。虚假证据会产生虚假供述。谎言识别的正确率是百分之五十四。情境会在模糊证据上扭曲专家的判断。暗示能制造出详细的虚假记忆。饥饿的法官可能只是案件的顺序。校准和错误率相等不能同时成立。法庭上的分数带有误差和日期。",
     "Where this comes back. <bookmark mark='a'/> Assessment and care in health are Part 57. Pre":
-        "这些内容会在哪里再出现。<bookmark mark='a'/>健康领域的评估与照护是第57部分。精神病学中的预测与风险是第59部分。机器中的公平是第60部分。而塑造科学本身的激励是第61部分。",
+        "这些内容会在哪里再出现。<bookmark mark='a'/>健康领域的评估与照护是第57部分。精神病学中的预测与风险是第59部分。怎样研究那些评判我们的机器，是第60部分。而塑造科学本身的激励是第61部分。",
     "Seven problems, with full solutions in this part's README. <bookmark mark='a'/> One weighs":
         "七道习题，完整的解答在这一部分的README里。<bookmark mark='a'/>一道用贝叶斯法则权衡一次辨认。一道求公平的列队辨认多常抓住一个无辜的嫌疑人。一道解释为什么更好的比值可能意味着更差的曲线。一道计算谎言识别的准确率。一道给一个IQ分数加上区间。一道解释不可能性结果。最后带星号的一道，请你为一支警队编写一份列队辨认规程。如果想试一试，就在这里暂停。",
     'If you read one thing after this, make it':

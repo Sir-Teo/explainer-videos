@@ -9,7 +9,7 @@ INCOME = E.ACCENT
 class Beyond(VoiceoverScene):
     def construct(self):
         card(self, 12, r"Beyond GDP", r"Can one number measure how well people live?",
-             "Chapter twelve. Beyond GDP.", lit=("households",), scale=("person", "nation", "world"),
+             "Chapter twelve. Beyond GDP.", lit={1972: r"Nordhaus and Tobin", 1990: r"the development index"}, scale=("person", "nation", "world"),
              horizon=("a lifetime",))
         self.mew()
         self.hdi()

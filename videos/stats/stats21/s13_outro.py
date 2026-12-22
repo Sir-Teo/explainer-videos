@@ -67,7 +67,7 @@ class Outro(StatsScene):
             (r"EM, \ and the likelihood in depth", [22]), (r"IRLS for every GLM", [24]),
             (r"mixed models: \ optimizing over variance components", [25]), (r"Bayesian computation: \ optimization's cousin", [27]),
             (r"the lasso's theory", [32]), (r"empirical risk minimization", [54]),
-            (r"optimal transport: \ an LP between distributions", [61]), (r"training neural networks", [64]),
+            (r"optimal transport: \ an LP between distributions", [61]), (r"why stochastic gradient generalizes", [54]),
         ], font_size=22)
         intro = label("Where optimization returns in the course", font_size=36)
         with self.voiceover(
@@ -75,7 +75,7 @@ class Outro(StatsScene):
             "Part 24 uses iteratively reweighted least squares for every generalized linear model. Part 25 optimizes over "
             "variance components. Part 27's Bayesian computation is optimization's cousin. Part 32 proves when the lasso finds "
             "the truth. Part 54 studies empirical risk minimization. Part 61's optimal transport is a linear program between "
-            "distributions. And Part 64 trains neural networks with stochastic gradient."
+            "distributions. And Part 54 asks why models trained by stochastic gradient do well on new data."
         ) as vo:
             self.play(FadeIn(intro))
             vo.wait_until("a")

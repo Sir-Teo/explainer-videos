@@ -10,7 +10,7 @@ TOP = "#F26D6D"
 class Distribution(VoiceoverScene):
     def construct(self):
         card(self, 9, r"Who gets the income?", r"What does the average hide?",
-             "Chapter nine. Who gets the income?", lit=("households",), scale=("household", "nation", "world"),
+             "Chapter nine. Who gets the income?", lit={1905: r"Lorenz's curve", 1912: r"Gini's index"}, scale=("household", "nation", "world"),
              horizon=("a year", "decades"))
         self.island()
         self.lorenz()

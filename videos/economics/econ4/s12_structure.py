@@ -12,7 +12,7 @@ STRUCT = "#C9A0FF"
 class Structure(VoiceoverScene):
     def construct(self):
         card(self, 10, r"Structure and design", r"What does an estimate tell you about a policy nobody has tried?",
-             "Chapter ten. Structure and design.", lit=("government",), scale=("person", "nation"),
+             "Chapter ten. Structure and design.", lit={2010: r"structure against design"}, scale=("person", "nation"),
              horizon=("a decade",))
         self.late()
         self.debate()

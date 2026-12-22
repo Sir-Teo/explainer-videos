@@ -88,7 +88,7 @@ class Outro(WatchScene):
             (r"a SIMD tokenizer and a Swiss table: \ ledger row 10", [24]),
             (r"threads and the scheduler inside an operating system", [31]),
             (r"agreement between machines that can fail", [38, 59]),
-            (r"MapReduce, \ shuffles, \ clusters", [39, 45]),
+            (r"MapReduce, \ shuffles, \ clusters", [39, 46]),
             (r"accelerators: \ the end of general-purpose speedups", [60]),
         ], font_size=25)
         with self.voiceover(
@@ -96,7 +96,7 @@ class Outro(WatchScene):
             "Job's real fix, a better algorithm, is Parts 16 and 17, and a vectorized tokenizer gives ledger row ten "
             "in Part 24. Threads and their scheduling inside an operating system are Part 31. Consensus between "
             "machines that can crash, Herlihy's question at the scale of a data centre, is Parts 38 and 59. The "
-            "partitioned merge grows into MapReduce and the shuffle in Parts 39 and 45. And specialized hardware, "
+            "partitioned merge grows into MapReduce and the shuffle in Parts 39 and 46. And specialized hardware, "
             "the answer to dark silicon, is Part 60."
         ):
             self.play(FadeIn(card.head), LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in card.rows],

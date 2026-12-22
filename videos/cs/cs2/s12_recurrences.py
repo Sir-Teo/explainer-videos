@@ -77,7 +77,7 @@ class Recurrences(WatchScene):
             "one, tiled any way. If it is a domino, a strip of length n minus two. So the count is the sum of the two "
             "before it. <bookmark mark='c'/> One, one, two, three, five, eight: the Fibonacci numbers, which were Part "
             "1's worst cases for Euclid's algorithm. A recurrence like this is also a program, and a slow one if you "
-            "run it naively; Part 22 fixes that with dynamic programming."
+            "run it naively; Part 19 fixes that with dynamic programming."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -144,7 +144,7 @@ class Recurrences(WatchScene):
         sl = note(r"$C_0, \dots, C_{12}$, \ computed both ways, \ and by listing every bracket string up to $n = 8$",
                   font_size=22).next_to(seq, DOWN, buff=0.15)
         grow = note(r"they grow like $4^n / n^{3/2}$: \ the number of ways to parse an ambiguous sentence, \ "
-                    r"or to bracket a product (Part 22)", font_size=22).to_edge(DOWN, buff=0.35)
+                    r"or to bracket a product (Part 19)", font_size=22).to_edge(DOWN, buff=0.35)
         with self.voiceover(
             "The bracket picture gives a recurrence directly. <bookmark mark='a'/> Every non-empty string is an open "
             "bracket, a string A, a close bracket, and a string B. If A has k pairs, B has the remaining n minus k, "
@@ -152,7 +152,7 @@ class Recurrences(WatchScene):
             "has a closed form too, one over n plus one, times two n choose n, which a clever bijection with "
             "paths proves. <bookmark mark='c'/> One, one, two, five, fourteen, forty-two, a hundred and thirty-two, "
             "growing roughly like four to the n. They count the ways to parse an ambiguous sentence, or to bracket a "
-            "long product of matrices, which Part 22 optimizes."
+            "long product of matrices, which Part 19's dynamic programming can put in the best order."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

@@ -9,7 +9,7 @@ from videos.economics.econ5.common import *  # noqa: F403
 class Budget(VoiceoverScene):
     def construct(self):
         card(self, 5, r"The budget and the best bundle", r"Of everything someone can afford, which do they choose?",
-             "Chapter five. The budget and the best bundle.", lit=("households", "firms"))
+             "Chapter five. The budget and the best bundle.")
         self.budget()
         self.tangency()
         self.lagrange()

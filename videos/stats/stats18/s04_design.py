@@ -126,7 +126,7 @@ class DesignBased(StatsScene):
         rows[2][2].set_color(HIT)
         rows[3][2].set_color(OBS)
         whys = [why(r"the World as it is"), why(r"the laws the World was drawn from"),
-                why(r"descriptive: \ design-based inference fits"), why(r"a model's parameter: \ Parts 22--24")]
+                why(r"descriptive: \ design-based inference fits"), why(r"a model's parameter: \ Part 22 on; \ causes: \ Parts 35--37")]
         with self.voiceover(
             "<bookmark mark='a'/> There's a subtlety about what is being estimated. A survey targets a finite "
             "population: these seven hundred and forty-one thousand adults, about whom a complete, accurately "
@@ -136,7 +136,7 @@ class DesignBased(StatsScene):
             "these people will vote Blue is a question about the finite population, and design-based inference "
             "answers it with no model. <bookmark mark='d'/> How income is associated with voting in the underlying "
             "process needs a model. A causal effect needs additional identification assumptions, which is what Parts "
-            "22 to 24 take up. Being clear about which question you're asking decides which uncertainty you should "
+            "35 to 37 take up. Being clear about which question you're asking decides which uncertainty you should "
             "report."
         ) as vo:
             step = ladder(self, rows, whys, keep=4, top=2.6, x=-0.4, buff=0.7, edge=6.9)

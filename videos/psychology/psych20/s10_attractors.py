@@ -39,7 +39,7 @@ class Attractors(VoiceoverScene):
             "Hopfield wrote down a network that stores memories and recalls them from fragments. "
             "<bookmark mark='a'/> It has N units, each either on or off, plus or minus one, and every unit is "
             "connected to every other, with the same weight in both directions. <bookmark mark='b'/> To store a set "
-            "of patterns, use Hebb's rule from Part 5: strengthen the connection between two units whenever they "
+            "of patterns, use Hebb's rule from Part 6: strengthen the connection between two units whenever they "
             "agree in a pattern, and weaken it when they disagree. <bookmark mark='c'/> To recall, update the units "
             "one at a time: each takes the sign of the weighted input from the others. <bookmark mark='d'/> Hopfield "
             "showed that this rule can only lower a quantity he called the energy, or leave it unchanged. So the "

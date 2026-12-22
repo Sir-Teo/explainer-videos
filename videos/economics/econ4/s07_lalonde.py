@@ -9,7 +9,7 @@ from videos.economics.econ4.common import *  # noqa: F403
 class LaLonde(VoiceoverScene):
     def construct(self):
         card(self, 6, r"The con, and LaLonde's test", r"Did the methods of the day get the right answer?",
-             "Chapter six. The con, and LaLonde's test.", lit=("households", "government"), scale=("person",),
+             "Chapter six. The con, and LaLonde's test.", lit={1986: r"LaLonde's test"}, scale=("person",),
              horizon=("a year",))
         self.leamer()
         self.experiment()

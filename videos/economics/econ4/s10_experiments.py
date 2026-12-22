@@ -19,7 +19,7 @@ def step_area(ax, edges, h, color, opacity=0.35):
 class Experiments(VoiceoverScene):
     def construct(self):
         card(self, 8, r"Experiments", r"What if you run the lottery on purpose?",
-             "Chapter eight. Experiments.", lit=("households", "government"), scale=("person", "household"),
+             "Chapter eight. Experiments.", lit={1968: r"the income experiments", 1998: r"villages by lottery"}, scale=("person", "household"),
              horizon=("a year", "a decade"))
         self.island()
         self.nit()

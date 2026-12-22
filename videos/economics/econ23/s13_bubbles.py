@@ -96,7 +96,7 @@ class Bubbles(VoiceoverScene):
             "plateau. <bookmark mark='b'/> The market crashed within days. In Shiller's January figures the S and P "
             "composite was worth two-thirds less in 1932 than in 1929, three-fifths less after inflation, and it did "
             "not regain its 1929 real level until the 1950s. <bookmark mark='c'/> Wrong. Fisher's work on interest "
-            "and money is still taught in Parts seven and twenty-eight. His forecast is taught here."
+            "and money is still taught in Parts seven and twenty-five. His forecast is taught here."
         ) as vo:
             self.play(FadeIn(cc.card), FadeIn(cc[1]), FadeIn(tag))
             vo.wait_until("b")

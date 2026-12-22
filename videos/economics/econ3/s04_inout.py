@@ -6,7 +6,7 @@ from videos.economics.econ3.common import *  # noqa: F403
 class InOut(VoiceoverScene):
     def construct(self):
         card(self, 3, r"What is in, and what is left out", r"Which work does GDP count, and which does it miss?",
-             "Chapter three. What is in, and what is left out.", lit=("households", "firms"),
+             "Chapter three. What is in, and what is left out.", lit={1934: r"Kuznets: what to leave out"},
              scale=("household", "nation", "world"), horizon=("a year",))
         self.boundary()
         self.island()

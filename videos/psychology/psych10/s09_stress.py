@@ -192,14 +192,14 @@ class Stress(VoiceoverScene):
         src = published_tag(archive.PHOENIX_1959.cite + r"; \ " + archive.TEIGEN_1994.cite)
         tag = note(r"the curve: a drawing of the textbook figure").to_corner(DR, buff=0.3)
         with self.voiceover(
-            "Two more things about hormones, briefly, because both will come back. <bookmark mark='a'/> "
+            "Two more things about hormones, briefly. <bookmark mark='a'/> "
             "First: hormones do two different jobs, at two times of life. In 1959 a team in Kansas gave "
             "testosterone to pregnant guinea pigs. Their daughters, as adults, behaved differently in "
             "mating, and permanently. Given to adult females, the same hormone didn't do that. "
             "<bookmark mark='b'/> So early in life, during a window, a hormone can organize the nervous "
             "system for good. Later it can only activate what's there, and the effect wears off with the "
-            "hormone. In people the evidence for organizing effects is indirect, and Parts 30 and 31 "
-            "will handle it with care. <bookmark mark='c'/> Second: a warning about a famous curve. "
+            "hormone. In people the evidence for organizing effects is indirect, and it needs to be "
+            "handled with care. <bookmark mark='c'/> Second: a warning about a famous curve. "
             "Every textbook has it. Performance is best at moderate arousal, and falls away on both "
             "sides. It's called the Yerkes-Dodson law. <bookmark mark='d'/> The experiment was done in "
             "1908, on mice, in small groups, learning to pick the right one of two boxes under electric "

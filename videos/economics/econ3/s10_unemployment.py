@@ -33,7 +33,7 @@ RATE_DEF = {
 class Unemployment(VoiceoverScene):
     def construct(self):
         card(self, 8, r"Unemployment is a survey", r"Who counts as unemployed, and who decides?",
-             "Chapter eight. Unemployment is a survey.", lit=("households",), scale=("person", "nation"),
+             "Chapter eight. Unemployment is a survey.", lit={1948: r"the monthly record begins"}, scale=("person", "nation"),
              horizon=("a month",))
         self.questions()
         self.island()

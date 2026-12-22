@@ -9,7 +9,7 @@ SHORT = (r"fishing", r"grove", r"boatyard", r"ferry")
 class Leontief(VoiceoverScene):
     def construct(self):
         card(self, 10, r"Input and output", r"If the world wants more fish, how much more of everything must the "
-             r"Island make?", "Chapter ten. Input and output.", lit=("firms", "world"), scale=("firm", "nation"),
+             r"Island make?", "Chapter ten. Input and output.", lit={1936: r"Leontief's table"}, scale=("firm", "nation"),
              horizon=("a year",))
         self.table()
         self.ripple()

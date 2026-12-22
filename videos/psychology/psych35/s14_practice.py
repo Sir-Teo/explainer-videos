@@ -92,7 +92,7 @@ class Practice(VoiceoverScene):
             (r"recommenders, \ assistants and robots that learn from demonstration all infer goals from actions", CROWD),
             (r"they inherit the observer's problems: \ a click forced by the layout read as a preference is the "
              r"correspondence bias, \ in software", AUTH),
-            (r"and a system that assumes people are rational will misread them exactly where Parts 25 and 26 "
+            (r"and a system that assumes people are rational will misread them exactly where Parts 24 and 26 "
              r"showed they are not", YOU),
         ], 12.0, 22, 0.42).move_to([0, -0.3, 0])
         tag = historical_tag(r"Ng \& Russell (2000)")
@@ -103,7 +103,7 @@ class Practice(VoiceoverScene):
             "demonstration all infer goals from actions. <bookmark mark='c'/> And they inherit the observer's "
             "problems. A click forced by the layout, read as a preference, is the correspondence bias in software. "
             "<bookmark mark='d'/> A system that assumes people are rational will misread them exactly where Parts "
-            "25 and 26 showed they aren't."
+            "24 and 26 showed they aren't."
         ) as vo:
             self.play(FadeIn(head), FadeIn(tag))
             for m, r in zip("abcd", rows):

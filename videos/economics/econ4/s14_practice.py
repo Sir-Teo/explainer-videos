@@ -7,7 +7,7 @@ class Practice(VoiceoverScene):
     def construct(self):
         card(self, 12, r"In practice: \ who evaluates for a living", r"Who turns data into evidence, and how do "
              r"they plan a test before they run it?", "Chapter twelve. In practice: who evaluates for a living.",
-             lit=("government", "firms"), scale=("person", "firm", "nation"), horizon=("a year",))
+             lit={2013: r"trials are registered"}, scale=("person", "firm", "nation"), horizon=("a year",))
         self.jobs()
         self.plan()
         self.power()

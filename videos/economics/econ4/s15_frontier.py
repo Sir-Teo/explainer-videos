@@ -10,7 +10,7 @@ class Frontier(VoiceoverScene):
     def construct(self):
         card(self, 13, r"Frontier: \ when treatments spill over", r"What does a trial miss when the treated and the "
              r"untreated share a market?", "Chapter thirteen. Frontier: when treatments spill over.",
-             lit=("households", "firms"), scale=("person", "city", "nation"), horizon=("a year",))
+             lit={2008: r"Hudgens and Halloran"}, scale=("person", "city", "nation"), horizon=("a year",))
         self.villages()
         self.evidence()
         self.open()

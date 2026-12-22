@@ -126,15 +126,15 @@ class Prototypes(VoiceoverScene):
             (r"store one summary per category: \ the mean of its members", PROTO),
             (r"distance weighted by attention $w_k$ to each dimension", WHITE),
             (r"similarity decays with distance, \ at a rate $c$", SPACE),
-            (r"choose in proportion to similarity: \ Luce's rule, \ from Part 11", MODEL),
+            (r"choose in proportion to similarity: \ Luce's rule \ (more in Part 46)", MODEL),
             (r"a strong prediction: \ only categories that a straight boundary can separate should be easy", LOST),
         ], 6.0, 22, 0.32).move_to([3.6, 0.0, 0])
         with self.voiceover(
             "As an equation, the prototype model has four lines. <bookmark mark='a'/> Each category is stored as one "
             "summary, the mean of its members. <bookmark mark='b'/> The distance from a new item to each prototype is "
             "summed over dimensions, each weighted by how much attention it gets. <bookmark mark='c'/> Similarity "
-            "decays with distance at a rate c. <bookmark mark='d'/> And the choice follows Luce's rule from Part "
-            "eleven: pick each category in proportion to its similarity. <bookmark mark='e'/> The model makes a "
+            "decays with distance at a rate c. <bookmark mark='d'/> And the choice follows Luce's rule, "
+            "which Part 46 comes back to: pick each category in proportion to its similarity. <bookmark mark='e'/> The model makes a "
             "strong prediction. Since everything is measured from two points, a category is easy only if a straight "
             "boundary can separate it from its rival. Keep that in mind."
         ) as vo:

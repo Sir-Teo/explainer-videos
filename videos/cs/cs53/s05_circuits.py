@@ -316,7 +316,7 @@ class Circuits(WatchScene):
                           r"$2 \times 2 \times \cdots \times 2$ array, \ a gate is one small matrix product along "
                           r"its axes", 12.4, font_size=19, color=WHITE),
             wrapped_label(r"every gate streams through all $2^n$ numbers and does little arithmetic on each: \ "
-                          r"memory-bound, \ on the wrong side of Part 9's roofline", 12.4, font_size=19, color=KERN),
+                          r"memory-bound, \ held up by Part 9's memory hierarchy", 12.4, font_size=19, color=KERN),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.2).to_edge(DOWN, buff=0.4)
         with self.voiceover(
             "Every result in this part comes from a simulator of about a hundred lines. <bookmark mark='a'/> It "
@@ -325,8 +325,8 @@ class Circuits(WatchScene):
             "back. <bookmark mark='b'/> A gate on one qubit mixes amplitudes in pairs whose indices differ only in "
             "that qubit's bit. <bookmark mark='c'/> On the first qubit the partners are four apart: one stage of "
             "Part 19's FFT butterfly, back in chapter seven. <bookmark mark='d'/> Every gate streams through all the "
-            "amplitudes, sixteen bytes each, doing little arithmetic on each: memory-bound, on the wrong side of "
-            "Part 9's roofline."
+            "amplitudes, sixteen bytes each, doing little arithmetic on each: memory-bound, waiting on "
+            "Part 9's memory hierarchy."
         ) as vo:
             self.play(FadeIn(head), FadeIn(cap), FadeIn(code))
             vo.wait_until("a")

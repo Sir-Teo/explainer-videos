@@ -138,7 +138,7 @@ class Index(VoiceoverScene):
             "treated for epilepsy, while they did free recall. Just before a word was recalled, the pattern of brain "
             "activity resembled the pattern from when that word was studied, and also the patterns of its "
             "neighbours in the list. <bookmark mark='d'/> That is context reinstatement, the model's central claim, "
-            "seen in the brain. <bookmark mark='e'/> And Part 5's engram experiment showed that reactivating the "
+            "seen in the brain. <bookmark mark='e'/> And Part 6's engram experiment showed that reactivating the "
             "cells active during learning, by light, brings back a memory in mice. <bookmark mark='f'/> What those "
             "cells hold, the thing remembered or its context, nobody yet knows."
         ) as vo:

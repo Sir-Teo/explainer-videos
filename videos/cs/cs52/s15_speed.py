@@ -76,7 +76,7 @@ class Speed(WatchScene):
             "a matrix by a vector, and uses each matrix entry once: a quarter per byte. <bookmark "
             "mark='c'/> Level three, from 1990, multiplies matrices: two n cubed operations on three n "
             "squared numbers, an intensity of n over twelve, growing with n. <bookmark mark='d'/> That is"
-            " Part 9's roofline in one line: only level three does enough arithmetic per byte to keep a "
+            " the memory hierarchy of Part 9 in one line: only level three does enough arithmetic per byte to keep a "
             "processor busy."
         ) as vo:
             self.play(FadeIn(head))

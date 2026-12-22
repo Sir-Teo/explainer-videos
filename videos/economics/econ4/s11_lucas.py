@@ -11,7 +11,7 @@ PUSH = "#F2B84B"
 class Lucas(VoiceoverScene):
     def construct(self):
         card(self, 9, r"The Lucas critique", r"Will a pattern in the past hold once policy leans on it?",
-             "Chapter nine. The Lucas critique.", lit=("government", "banks"), scale=("nation",),
+             "Chapter nine. The Lucas critique.", lit={1976: r"the Lucas critique"}, scale=("nation",),
              horizon=("a decade",))
         self.menu()
         self.island()

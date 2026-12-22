@@ -50,7 +50,7 @@ ZH = {
     'Here are the numbers from a careful version by Donald Homa and Robert Vosburgh in 1976,':
         "这里是唐纳德·霍马和罗伯特·沃斯堡1976年一项细致研究的数字，来自 catlearn 程序库附带的开放数据。<bookmark mark='a'/>从未见过的原型被分类得最好。<bookmark mark='b'/>新图案的成绩随变形程度，也就是与原型的距离，而下降。<bookmark mark='c'/>一个类别的成员越多，新图案就被分类得越好。<bookmark mark='d'/>原型理论能解释这一点：九个带噪声图案的平均，比三个的平均更能估计原图。但一个对手理论也能解释，只是方式不同：你记住的每一个例子，都是新图案可以去相似的又一个对象。要区分二者，需要专门为此构造的类别。",
     'As an equation, the prototype model has four lines.':
-        "写成方程，原型模型有四行。<bookmark mark='a'/>每个类别存为一个概括，即其成员的均值。<bookmark mark='b'/>新事物到每个原型的距离按维度求和，每个维度按它得到的注意加权。<bookmark mark='c'/>相似性随距离以速率 c 衰减。<bookmark mark='d'/>选择遵循第十一部分的卢斯法则：按与各类别的相似性成比例地选择该类别。<bookmark mark='e'/>这个模型做出了一个很强的预测。既然一切都从两个点量起，一个类别只有在一条直的边界能把它与对手分开时，才是容易的。请记住这一点。",
+        "写成方程，原型模型有四行。<bookmark mark='a'/>每个类别存为一个概括，即其成员的均值。<bookmark mark='b'/>新事物到每个原型的距离按维度求和，每个维度按它得到的注意加权。<bookmark mark='c'/>相似性随距离以速率 c 衰减。<bookmark mark='d'/>选择遵循卢斯法则，第46部分会再讲到它：按与各类别的相似性成比例地选择该类别。<bookmark mark='e'/>这个模型做出了一个很强的预测。既然一切都从两个点量起，一个类别只有在一条直的边界能把它与对手分开时，才是容易的。请记住这一点。",
     # ---------------------------------------------------------------- Exemplars
     'Chapter three. Every member remembered.':
         '第三章。记住每一个成员。',

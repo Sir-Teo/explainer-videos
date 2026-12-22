@@ -50,7 +50,7 @@ class Hook(WatchScene):
         with self.voiceover(
             "Type an address into a browser and press enter. In a few hundred milliseconds, a page appears. "
             "<bookmark mark='a'/> Between the key press and the pixels, almost everything this series has built "
-            "takes a turn. The name is resolved by the domain name system of Part 36. A TCP connection is opened, "
+            "takes a turn. The name is resolved by the domain name system of Part 37. A TCP connection is opened, "
             "and a TLS handshake agrees keys with the public-key cryptography of Part 30. <bookmark mark='b'/> The "
             "request goes out, and the first bytes of HTML come back over the transport protocols of Part 37. "
             "<bookmark mark='c'/> Then the browser's own work begins. It parses the HTML while it is still "

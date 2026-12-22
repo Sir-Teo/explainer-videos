@@ -17,7 +17,7 @@ SHOW = {"CHN": r"China", "USA": r"US", "IND": r"India", "RUS": r"Russia", "JPN":
 class Countries(VoiceoverScene):
     def construct(self):
         card(self, 7, r"Across countries", r"Is China's economy bigger than America's?",
-             "Chapter seven. Across countries.", lit=("world",), scale=("nation", "world"), horizon=("a year",))
+             "Chapter seven. Across countries.", lit={1964: r"Balassa and Samuelson"}, scale=("nation", "world"), horizon=("a year",))
         self.haircut()
         self.penn()
         self.redrawn()

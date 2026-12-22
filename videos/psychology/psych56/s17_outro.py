@@ -82,12 +82,12 @@ class Outro(VoiceoverScene):
         card = payoff_card([
             (r"assessment and care in health", [57]),
             (r"computational psychiatry and risk", [59]),
-            (r"fairness in machines", [60]),
+            (r"studying the machines that judge us", [60]),
             (r"incentives in science", [61]),
         ], font_size=27)
         with self.voiceover(
             "Where this comes back. <bookmark mark='a'/> Assessment and care in health are Part 57. Prediction and "
-            "risk in psychiatry are Part 59. Fairness in machines is Part 60. And the incentives that shape science "
+            "risk in psychiatry are Part 59. How to study the machines that judge us is Part 60. And the incentives that shape science "
             "itself are Part 61."
         ) as vo:
             self.play(FadeIn(card.head))
