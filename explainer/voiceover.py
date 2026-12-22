@@ -128,7 +128,8 @@ class VoiceoverTracker:
         dt = self.mark_time(mark) - self.elapsed()
         if dt > 1 / 60:
             self.scene.wait(dt)
-        elif dt < -LATE and hasattr(self.scene, "_late"):
+        elif dt < (-LATE if self.mark_time(mark) > 0.5 else -3 * LATE) and hasattr(self.scene, "_late"):
+            # (a mark on the very first word is always behind the picture that comes up with the line)
             self.scene._late.append({"mark": mark, "late": round(-dt, 2), "line": " ".join(self.said[:8])})
 
 

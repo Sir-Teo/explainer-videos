@@ -47,8 +47,7 @@ class Hook(WatchScene):
             vo.wait_until("d")
             self.play(FadeIn(total))
         self.wait(0.3)
-        self.inorder = VGroup(ch, miss, total)
-        self.play(FadeOut(head), FadeOut(leg), self.inorder.animate.scale(0.62).to_corner(UL, buff=0.3).shift(DOWN * 0.5))
+        self.play(FadeOut(VGroup(head, leg, ch, miss, total)))
 
     # ------------------------------------------------------------------
     def overtake(self):
@@ -56,12 +55,14 @@ class Hook(WatchScene):
         head = label("Out of order: \\ ready work competes for finite resources", font_size=32).to_edge(
             UP, buff=0.25)
         ch = OooChart(d["timeline"], cw=0.098, ch=0.3, label_width=2.4, label_size=14, c0=0, heads_every=10)
-        ch.scale(0.62).to_corner(DR, buff=0.3).shift(UP * 0.2)
-        total = label(rf"{d['cycles']} cycles", font_size=24, color=YES).next_to(ch, UP, buff=0.12).align_to(ch, RIGHT)
-        keys = VGroup(
-            label(r"the independent work runs \textit{during} the miss", font_size=24, color=FUNC),
-            label("architectural results retire in program order", font_size=24, color=YES),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.2).to_corner(DL, buff=0.4)
+        ch.move_to(UP * 0.15)
+        total = VGroup(label(rf"in order: \ {load('hook')['miss']['in order']['cycles']} cycles", font_size=36, color=NO),
+                       label(rf"out of order: \ {d['cycles']} cycles", font_size=36, color=YES)
+                       ).arrange(RIGHT, buff=1.4).to_edge(DOWN, buff=0.35)
+        keys = VGroup(label(r"the independent work runs \textit{during} the miss", font_size=34, color=FUNC),
+                      label("results retire in program order", font_size=34, color=YES))
+        for m in keys:
+            m.to_edge(DOWN, buff=0.4)
         with self.voiceover(
             "Now use the normal issue queue and ready-instruction selection on the same functional core. <bookmark "
             "mark='a'/> An instruction can start when its operands, execution resources and ordering rules allow. "
@@ -78,9 +79,9 @@ class Hook(WatchScene):
             self.play(LaggedStart(*[FadeIn(b) for b in ch.bars], lag_ratio=0.08), run_time=2.0)
             self.play(FadeIn(keys[0]))
             vo.wait_until("b")
-            self.play(LaggedStart(*[FadeIn(c) for c in ch.commits], lag_ratio=0.08), FadeIn(keys[1]))
+            self.play(LaggedStart(*[FadeIn(c) for c in ch.commits], lag_ratio=0.08), FadeOut(keys[0]), FadeIn(keys[1]))
             vo.wait_until("c")
-            self.play(FadeIn(total))
+            self.play(FadeOut(keys[1]), FadeIn(total))
         self.wait(0.3)
         self.clear_scene()
 

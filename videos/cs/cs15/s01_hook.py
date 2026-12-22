@@ -19,20 +19,20 @@ class Hook(WatchScene):
     def question(self):
         h = load("hook")
         head = label(r"The Job, \ run by a machine we build", font_size=34).to_edge(UP, buff=0.3)
-        src = code(["let rec bump w table =", "  match table with", "    [] -> [(w, 1)]",
-                    "  | p :: rest -> if fst p = w then (w, snd p + 1) :: rest", "                else p :: bump w rest"],
-                   size=19, color=CODE).to_edge(LEFT, buff=0.6).shift(UP * 1.2)
+        src = pix.code("let rec bump w table =", "  match table with", "    [] -> [(w, 1)]", "  | p :: rest ->",
+                       "    if fst p = w", "    then (w, snd p + 1) :: rest", "    else p :: bump w rest", color=CODE, size=32)
+        src.next_to(head, DOWN, buff=0.45).to_edge(LEFT, buff=0.6)
         notes = VGroup(
-            label(r"every \texttt{::} builds a new cell; \ every \texttt{(w, 1)} a new pair", font_size=22,
-                  color=GREY_A),
-            label(r"nothing in the program ever frees one", font_size=22, color=NO),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.18).next_to(src, DOWN, buff=0.5).align_to(src, LEFT)
-        stats = VGroup(
-            label(rf"Part 7's chapter: \ {words(h['bytes'])} bytes of text", font_size=24, color=WHITE),
-            label(rf"{words(h['allocated_words'])} words allocated: \ {h['words_per_byte']:.0f} per byte",
-                  font_size=24, color=COST),
-            label(rf"largest collection sample: {words(h['peak_live'])} live words", font_size=24, color=YES),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.22).to_edge(DOWN, buff=0.6).to_edge(LEFT, buff=0.6)
+            label(r"every \texttt{::} \\ a new cell", font_size=40, color=HEAD),
+            label(r"nothing \\ ever frees one", font_size=40, color=NO),
+        ).arrange(DOWN, aligned_edge=LEFT, buff=0.7).next_to(src, RIGHT, buff=0.9)
+        stats = VGroup(*[
+            VGroup(label(n, font_size=84, color=c), label(w, font_size=34, color=GREY_A)).arrange(DOWN, buff=0.35)
+            for n, w, c in ((words(h["bytes"]), r"bytes of text", WHITE),
+                            (words(h["allocated_words"]), r"words of memory asked for", COST),
+                            (words(h["peak_live"]), r"the most found in use", YES))
+        ]).arrange(RIGHT, buff=0.8, aligned_edge=UP)
+        stats.scale(min(1, 13 / stats.width)).move_to([0, -0.2, 0])
         with self.voiceover(
             (
             f"This short program asks for about {round(h['words_per_byte'])} words of memory for every letter it "
@@ -51,7 +51,8 @@ class Hook(WatchScene):
             vo.wait_until("b")
             self.play(FadeIn(notes[1]))
             vo.wait_until("c")
-            self.play(FadeIn(stats[:2]))
+            self.play(FadeOut(VGroup(src, notes)), run_time=0.5)
+            self.play(LaggedStart(*[FadeIn(x, shift=UP * 0.2) for x in stats[:2]], lag_ratio=0.6), run_time=1.6)
             vo.wait_until("d")
             self.play(FadeIn(stats[2]))
         self.wait(0.3)

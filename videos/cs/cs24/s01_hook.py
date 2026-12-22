@@ -14,18 +14,19 @@ class Hook(WatchScene):
 
     def race(self):
         head = label(r"Two loops, \ both $O(n)$", font_size=36).to_edge(UP, buff=0.4)
-        c1 = VGroup(*[mono(t, 22, DATA) for t in ("for (i = 0; i < n; i++)", "    s += a[i];")]).arrange(
+        c1 = VGroup(*[mono(t, 28, DATA) for t in ("for (i = 0; i < n; i++)", "    s += a[i];")]).arrange(
             DOWN, aligned_edge=LEFT, buff=0.08)
-        c2 = VGroup(*[mono(t, 22, NO) for t in ("for (p = head; p; p = p->next)", "    s += p->val;")]).arrange(
+        c2 = VGroup(*[mono(t, 28, NO) for t in ("for (p = head; p; p = p->next)", "    s += p->val;")]).arrange(
             DOWN, aligned_edge=LEFT, buff=0.08)
-        VGroup(c1, c2).arrange(RIGHT, buff=1.6).next_to(head, DOWN, buff=0.6)
-        t1 = label(r"an array, \ in order", font_size=20, color=DATA).next_to(c1, UP, buff=0.15)
-        t2 = label(r"a linked list, \ nodes scattered in memory", font_size=20, color=NO).next_to(c2, UP, buff=0.15)
+        pair = VGroup(c1, c2).arrange(RIGHT, buff=1.0, aligned_edge=UP)
+        pair.scale(min(1, 13.2 / pair.width)).next_to(head, DOWN, buff=1.0)
+        t1 = label(r"an array, \ in order", font_size=30, color=DATA).next_to(c1, UP, buff=0.22)
+        t2 = label(r"a linked list, \ scattered in memory", font_size=30, color=NO).next_to(c2, UP, buff=0.22)
         m = 32
         cw = 0.36
         mem = VGroup(*[Rectangle(width=cw, height=0.5, stroke_color=GREY_D, stroke_width=1) for _ in range(m)])
         mem.arrange(RIGHT, buff=0).move_to(DOWN * 0.9)
-        ml = label(r"memory", font_size=18, color=GREY_A).next_to(mem, LEFT, buff=0.2)
+        ml = label(r"memory", font_size=28, color=GREY_A).next_to(mem, UP, buff=0.2).align_to(mem, LEFT)
         sweep = VGroup(*[mem[i].copy().set_fill(DATA, 0.6) for i in range(16)])
         rng = random.Random(7)
         order = list(range(m))
@@ -33,10 +34,10 @@ class Hook(WatchScene):
         hops = VGroup(*[CurvedArrow(mem[a].get_bottom(), mem[b].get_bottom(), angle=-TAU / 6, color=NO,
                                     stroke_width=2, tip_length=0.12) for a, b in zip(order[:10], order[1:11])])
         notes = VGroup(
-            label(r"the same number of additions, \ the same big-O, \ the same answer", font_size=22, color=WHITE),
-            label('contiguous reads versus dependent pointer loads; cache misses are not measured', font_size=22,
-                  color=HEAD),
+            label(r"the same additions, \ the same big $O$, \ the same answer", font_size=32, color=WHITE),
+            label(r"in a row: \ fetched ahead. \ \ By pointer: \ wait for each address", font_size=30, color=HEAD),
         ).arrange(DOWN, buff=0.22).to_edge(DOWN, buff=0.5)
+        gap = label(rf"${load('hook')['rows'][-1]['ratio']:.0f}\times$ as long", font_size=84, color=HEAD).move_to(DOWN * 1.4)
         with self.voiceover(
             f"Here are two loops that add up the same numbers. On this machine, at sixteen million of them, one "
             f"takes about {round(load('hook')['rows'][-1]['ratio'])} times as long. <bookmark mark='a'/> The first "
@@ -46,12 +47,14 @@ class Hook(WatchScene):
             f"while a pointer has to arrive before you know where to go next. That's the likely reason; the "
             f"stopwatch alone doesn't prove it."
         ) as vo:
-            self.play(FadeIn(head))
+            self.play(FadeIn(head), FadeIn(c1, shift=UP * 0.2), FadeIn(c2, shift=UP * 0.2), run_time=0.8)
+            vo.wait_until("takes about")
+            self.play(FadeIn(gap, scale=1.3), run_time=0.7)
             vo.wait_until("a")
-            self.play(FadeIn(c1), FadeIn(t1), FadeIn(mem), FadeIn(ml))
+            self.play(FadeOut(gap), c2.animate.set_opacity(0.25), FadeIn(t1), FadeIn(mem), FadeIn(ml))
             self.play(LaggedStart(*[FadeIn(s) for s in sweep], lag_ratio=0.08), run_time=1.0)
             vo.wait_until("b")
-            self.play(FadeIn(c2), FadeIn(t2), FadeOut(sweep))
+            self.play(c2.animate.set_opacity(1), FadeIn(t2), FadeOut(sweep))
             self.play(LaggedStart(*[Create(h) for h in hops], lag_ratio=0.3), run_time=2.5)
             vo.wait_until("c")
             self.play(FadeIn(notes[0]))
@@ -69,20 +72,17 @@ class Hook(WatchScene):
         xs = [math.log10(r["n"]) for r in rows]
         arr = curve(ax.ax, xs, [math.log10(r["array_ns"]) for r in rows], DATA)
         lst = curve(ax.ax, xs, [math.log10(r["list_ns"]) for r in rows], NO)
-        al = label(r"array", font_size=20, color=DATA).next_to(arr[0].get_end(), RIGHT, buff=0.12)
-        ll = label(r"linked list", font_size=20, color=NO).next_to(lst[0].get_end(), RIGHT, buff=0.12)
+        al = label(r"array", font_size=30, color=DATA).next_to(arr[0].get_end(), RIGHT, buff=0.12)
+        ll = label(r"list", font_size=30, color=NO).next_to(lst[0].get_end(), RIGHT, buff=0.12)
         r16 = next(r for r in rows if r["logn"] == 16)
         r24 = rows[-1]
-        side = VGroup(
-            label(rf"$n = {words(rows[0]['n'])}$: \ {rows[0]['ratio']:.0f}$\times$ apart \\ (small working set; residency not measured)",
-                  font_size=21, color=WHITE),
-            label(rf"$n = {words(r16['n'])}$: \ {r16['ratio']:.0f}$\times$", font_size=21, color=HEAD),
-            label(rf"$n = {words(r24['n'])}$: \ {r24['ratio']:.0f}$\times$ \\ ({r24['list_ns']:.0f} ns a node, \ "
-                  rf"{r24['array_ns']:.1f} ns an element)", font_size=21, color=NO),
-            label(r"same asymptotic class; different access patterns \\ timing alone does not identify the cause \\ memory hierarchy: Part 9",
-                  font_size=21, color=YES),
-            label(rf"{h['cpu']} \\ gcc \texttt{{-O2}}", font_size=16, color=GREY_B),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.4)
+        side = VGroup(*[
+            VGroup(label(rf"$n = {words(r['n'])}$", font_size=30, color=GREY_A),
+                   label(rf"${r['ratio']:.0f}\times$ apart", font_size=46, color=c)).arrange(DOWN, aligned_edge=LEFT, buff=0.1)
+            for r, c in ((rows[0], WHITE), (r16, HEAD), (r24, NO))],
+            label(r"same big $O$, \ different walks \\ through memory (Part 9)", font_size=30, color=YES),
+            label(rf"{h['cpu']}, \ gcc \texttt{{-O2}}", font_size=16, color=GREY_B),
+        ).arrange(DOWN, aligned_edge=LEFT, buff=0.36).to_edge(RIGHT, buff=0.4).shift(DOWN * 0.2)
         if side.width > 5.2:
             side.width = 5.2
             side.to_edge(RIGHT, buff=0.4)
