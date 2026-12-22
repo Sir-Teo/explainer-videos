@@ -120,7 +120,9 @@ class Coherence(WatchScene):
                 part.set_color(FUNC)
         for k, (_, _, text, _) in enumerate(edges):     # the words stand clear of the arrows they sit on
             if text != "-":
-                sd.edge[k][-1].set_stroke(config.background_color, 7, background=True).set_z_index(2)
+                word = sd.edge[k][-1]
+                back = BackgroundRectangle(word, color=config.background_color, fill_opacity=1, buff=0.04)
+                sd.edge[k].remove(word).add(VGroup(back, word).set_z_index(2))
         names = VGroup(*[label(rf"\textbf{{{s}}}{STATE_NAME[s][1:]}", font_size=22, color=GREY_B if s == "I" else STATE_COLOR[s]).next_to(
             sd.node[s], {"I": LEFT, "M": RIGHT, "E": UP, "S": DOWN}[s], buff=0.12) for s in pos])
         mean = VGroup(

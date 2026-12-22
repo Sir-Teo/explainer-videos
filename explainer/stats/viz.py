@@ -531,6 +531,11 @@ FAMILY_EDGES = {  # key: (from, to, label, arc angle)
 }
 
 
+# where along its arrow a label sits (half way, unless another label is there), and a nudge
+FAMILY_LABEL_AT = {"sum_geo": (0.72, (0.0, 0.0)), "geo_exp": (0.42, (0.25, 0.0)), "gamma_chi": (0.72, (0.0, 0.0)),
+                   "order": (0.6, (0.0, 0.0)), "squares": (0.5, (0.0, -0.17)), "t1": (0.68, (0.1, 0.0)), "sum_bern": (0.5, (0.0, 0.17))}
+
+
 def _paint(arr, color=None, opacity=1.0):
     """Colour an arrow's line (stroke only, so curved arrows stay unfilled) and its tip."""
     arr.set_fill(opacity=0)
@@ -576,13 +581,15 @@ class FamilyTree(VGroup):
             else:
                 arr = Arrow(start, end, buff=0.02, color=GREY_B, stroke_width=2.2, tip_length=0.16,
                             max_tip_length_to_length_ratio=0.2)
+            share, nudge = FAMILY_LABEL_AT.get(key, (0.5, (0.0, 0.0)))
             mid = arr.point_from_proportion(0.5)
             nrm = np.array([-d[1], d[0], 0])
             bulge = mid - (start + end) / 2
             if np.linalg.norm(bulge) > 0.05:  # a curved arrow: put the label outside its bulge
                 nrm = bulge / np.linalg.norm(bulge)
+            mid = arr.point_from_proportion(share) + np.array([*nudge, 0.0]) * scale
             tl = label(lab, font_size=font_size - 5, color=GREY_A)
-            tl.set_z_index(1).set_stroke(config.background_color, 5, background=True)
+            tl = VGroup(BackgroundRectangle(tl, color=config.background_color, fill_opacity=1, buff=0.03), tl).set_z_index(1)
             tl.move_to(mid + nrm * (0.12 + 0.5 * abs(nrm[0]) * tl.width / 2 + 0.5 * abs(nrm[1]) * tl.height))
             self.edges[key] = VGroup(arr, tl)
         for e in self.edges.values():
