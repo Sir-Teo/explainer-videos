@@ -69,7 +69,7 @@ class Good(VoiceoverScene):
         ], width=12.6, cols=2, font_size=22).move_to(DOWN * 0.2)
         head = label(r"the standard-of-living debate", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         foot = label(r"for the first generations, \ a hard bargain; \ for their great-grandchildren, \ the escape",
-                     font_size=22, color=GREY_A).to_edge(DOWN, buff=0.4)
+                     font_size=22, color=GREY_A).to_edge(DOWN, buff=0.7)
         tag = published_tag(r"Voth, \emph{Time and Work in England 1750--1830} (2000); \ de Vries, JEH 54(2) (1994)",
                             corner=DR, font_size=12)
         with self.voiceover(

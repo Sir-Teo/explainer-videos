@@ -64,24 +64,24 @@ class Search(VoiceoverScene):
                                                 ("conjunction", r"a conjunction: \ red and vertical", ATT)]):
             A = axes([0, 34], [400, 1800], x_length=4.6, y_length=3.0, xticks=[4, 8, 16, 32],
                      yticks=[500, 1100, 1700], xlabel=r"items in the display", ylabel=r"RT, \ ms" if k == 0 else "",
-                     center=[-3.5 + 6.2 * k, 0.72, 0], font_size=17)
+                     center=[-3.5 + 6.2 * k, 0.82, 0], font_size=17)
             ax = A.ax
             cp = VGroup(curve(ax, ss, d[f"{kind}_present"], col, 4), scatter(ax, ss, d[f"{kind}_present"], col, 0.07, 1))
             ca = VGroup(DashedVMobject(curve(ax, ss, d[f"{kind}_absent"], col, 3), num_dashes=24),
                         scatter(ax, ss, d[f"{kind}_absent"], col, 0.07, 1))
             sl = d[f"{kind}_slopes"]
-            t = label(title, font_size=21, color=col).next_to(ax, UP, buff=0.35)
+            t = label(title, font_size=21, color=col).move_to(ax.c2p(17, 1800)).shift(UP * 0.55)
             note = label(rf"slopes: \ {sl[0]:.0f} \ and \ {sl[1]:.0f} ms an item", font_size=19, color=col)
             note.next_to(A, DOWN, buff=0.12)
             panels.add(VGroup(A, t, cp, ca, note))
         key = legend([(WHITE, r"solid: \ target present"), (GREY_B, r"dashed: \ target absent")], font_size=18)
-        key.arrange(RIGHT, buff=0.6).move_to([0, -1.74, 0])
+        key.arrange(RIGHT, buff=0.6).move_to([0, -1.88, 0])
         rows = rows_of([
             (r"feature search is flat: \ the target pops out at any set size", TARGET),
             (r"conjunction search climbs with every item, \ and absent trials climb about twice as fast", ATT),
             (rf"Treisman and Gelade, \ 1980: \ about {tg['conjunction_present_ms_per_item']} ms an item present, \ "
              rf"{tg['conjunction_absent_ms_per_item']} absent", DATA),
-        ], 12.4, 23, 0.14).to_edge(DOWN, buff=0.72)
+        ], 12.4, 23, 0.12).to_edge(DOWN, buff=0.66)
         ptag = psyche_tag(r"\texttt{attention.search\_slopes}: \ 400 trials a point")
         tag = published_tag(archive.TREISMAN_GELADE_1980.cite)
         with self.voiceover(

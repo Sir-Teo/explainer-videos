@@ -84,7 +84,7 @@ class Tested(VoiceoverScene):
         lags = ["0", "5", "10", "20", "40"]
         se = [e["se_by_lag"][k] for k in lags]
         bot = plane([-0.5, 4.5], [0, 0.08], center=DOWN * 1.85 + LEFT * 1.6, x_length=8.8, y_length=2.5,
-                    xticks=[], yticks=[0, 0.04, 0.08], ylabel=r"standard error \\ of the slope",
+                    xticks=[], yticks=[0, 0.04, 0.08], ylabel=r"standard error of the slope",
                     yfmt=lambda v: f"{v:.2f}", font_size=14)
         bars = VGroup()
         for i, (k, v) in enumerate(zip(lags, se)):

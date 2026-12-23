@@ -59,7 +59,7 @@ class Explore(VoiceoverScene):
     def regret(self):
         d = load("explore")
         head = heading(r"Five policies on four slot machines")
-        A = axes([0, 5000], [0, 350], x_length=7.0, y_length=3.9, xticks=[0, 1000, 2000, 3000, 4000, 5000],
+        A = axes([0, 5000], [0, 350], x_length=7.0, y_length=3.6, xticks=[0, 1000, 2000, 3000, 4000, 5000],
                  yticks=[0, 100, 200, 300], xlabel=r"plays", ylabel=r"regret: \ reward lost to not knowing",
                  center=[-2.4, 0.45, 0])
         ax = A.ax

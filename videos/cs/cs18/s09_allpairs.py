@@ -85,6 +85,9 @@ class AllPairs(WatchScene):
         assert min(Wp.values()) >= 0
         g, nodes, es = draw_graph(pos, list(W), directed=True, weights=W, r=0.26)
         g.shift(DOWN * 0.2)
+        for i, (u, v) in enumerate(W):      # the diagonals cross: each weight nearer its own start
+            if (u, v) in (("a", "c"), ("b", "d")):
+                g.weights[i].shift(0.22 * (nodes[u].get_center() - nodes[v].get_center()))
         pl = VGroup(*[label(rf"$p = {pot[v]}$", font_size=20, color=LAM).next_to(nodes[v], DOWN if pos[v][1] < 0 else UP,
                                                                                buff=0.12) for v in pos])
         new_w = VGroup(*[mono(str(Wp[e]), 15, YES).move_to(g.weights[i]) for i, e in enumerate(W)])

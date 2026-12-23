@@ -57,6 +57,9 @@ TEXT = {"SingleStringMathTex", "MathTex", "Tex", "Text", "MarkupText", "Paragrap
 TAG_Y = 3.3           # a small thing whose centre is beyond this, top or bottom, is a tag: a source, "simulated"
 TAG_H = 0.45
 CARD = 1.0            # a rectangle of at least this area is a card or a panel: in the shot whole, or not in it
+SOLID = 7.0           # a filled drawing up to this size is kept whole, or out of the shot
+HALF = 1.3            # what running through such a drawing costs a shot: more than a closer lens or larger words are worth
+JOIN = 0.06           # filled pieces nearer than this are one drawing: a head on its shoulders, the parts of a bar
 SAFE = 0.2            # a line of text keeps this far from the edge of a shot (in wide-frame units), or stays out of it
 
 
@@ -111,6 +114,43 @@ def units(mobjects):
     return tuple(np.array([b for b in bs if b], float).reshape(-1, 4) for bs in (text, marks, cards))
 
 
+def solids(mobjects):
+    """The boxes of what is filled in and drawn as one thing: a person, a bar, a pile of boxes.  Pieces that touch are
+    one drawing.  A shot that runs through one of these looks like a mistake, where one that runs through an axis or a
+    curve does not.  Things too big to keep whole at any zoom, and specks, are left out."""
+    out = []
+
+    def walk(m):
+        if isinstance(m, ValueTracker) or is_text(m):
+            return
+        if isinstance(m, VMobject) and len(m.points) and m.get_fill_opacity() > 0.5:
+            pts = m.points
+            b = [pts[:, 0].min(), pts[:, 0].max(), pts[:, 1].min(), pts[:, 1].max()]
+            if b[1] - b[0] <= SOLID and b[3] - b[2] <= SOLID and max(b[1] - b[0], b[3] - b[2]) > 0.05:
+                out.append(b)
+        for s in m.submobjects:
+            walk(s)
+
+    for m in mobjects:
+        walk(m)
+    if not 0 < len(out) <= 400:         # a field of dots is a texture, not a set of things
+        return np.zeros((0, 4))
+    b = np.array(out, float)
+    while True:                         # join what touches
+        used, joined = np.zeros(len(b), bool), []
+        for i in range(len(b)):
+            if used[i]:
+                continue
+            near = _touch(b, b[i], JOIN) & ~used
+            used |= near
+            joined.append([b[near, 0].min(), b[near, 1].max(), b[near, 2].min(), b[near, 3].max()])
+        if len(joined) == len(b):
+            break
+        b = np.array(joined, float)
+    size = np.maximum(b[:, 1] - b[:, 0], b[:, 3] - b[:, 2])
+    return b[(size > 0.2) & (size <= SOLID)]
+
+
 def is_tag(b) -> bool:
     """A small thing along the foot of the wide frame or in one of its top corners (a heading is not one)."""
     y = (b[2] + b[3]) / 2
@@ -161,11 +201,11 @@ def _touch(boxes, b, pad):
 
 
 def best_shot(target, text, marks, pins=(), wordy=False, max_zoom=1.6, margin=0.35, zooms=ZOOMS,
-              cards=(), need=1.0):
+              cards=(), need=1.0, solid=()):
     """``(cx, cy, width)`` of the best clean shot of ``target`` (a box) given everything on screen, or None if the
     wide shot is better.  ``pins`` are the tags that travel with the camera (their boxes in the wide frame);
     ``wordy`` says the target is only words, so a picture is not left for it, unless they cannot be read from further
-    off than a zoom of ``need``.  Pure geometry: the same layout always
+    off than a zoom of ``need``; ``solid`` are the drawings a shot should not run through.  Pure geometry: the same layout always
     gives the same shot."""
     tx0, tx1, ty0, ty1 = target
     tcx, tcy = (tx0 + tx1) / 2, (ty0 + ty1) / 2
@@ -183,6 +223,8 @@ def best_shot(target, text, marks, pins=(), wordy=False, max_zoom=1.6, margin=0.
         holding = cards[around]
         cards = cards[~around | ((cards[:, 0] >= tx0 - 0.01) & (cards[:, 1] <= tx1 + 0.01)
                                  & (cards[:, 2] >= ty0 - 0.01) & (cards[:, 3] <= ty1 + 0.01))]
+    if len(solid):
+        solid = solid[~((solid[:, 0] <= tx0) & (solid[:, 1] >= tx1) & (solid[:, 2] <= ty0) & (solid[:, 3] >= ty1))]
     everything = np.concatenate([text, marks]) if len(marks) else text
     words = (text[:, 1] - text[:, 0]) * (text[:, 3] - text[:, 2]) if len(text) else np.zeros(0)
     best, value = None, 0.0
@@ -233,6 +275,12 @@ def best_shot(target, text, marks, pins=(), wordy=False, max_zoom=1.6, margin=0.
                      - 1.1 * off - 0.35 * left)
                 if need > 1.0 and z >= need - 1e-6:
                     v += 1.2
+                if len(solid):          # half a person, or a bar that seems to go on for ever
+                    e = 1e-3
+                    whole = ((solid[:, 0] >= r[0] - e) & (solid[:, 1] <= r[1] + e)
+                             & (solid[:, 2] >= r[2] - e) & (solid[:, 3] <= r[3] + e))
+                    if not np.all(whole | ~_touch(solid, r, -e)):
+                        v -= HALF
                 if v > value + 1e-9:
                     best, value = (float(cx), float(cy), float(w)), v
     return best
@@ -416,7 +464,8 @@ class Directed:
             if whole:
                 marks = np.concatenate([marks, np.array(whole, float)])
         closest = max(self.MAX_ZOOM, min(self.READ_ZOOM, need * 1.12))
-        return best_shot(union(boxes), text, marks, [p[2] for _, p in pins], wordy, closest, cards=cards, need=need)
+        return best_shot(union(boxes), text, marks, [p[2] for _, p in pins], wordy, closest, cards=cards, need=need,
+                         solid=solids(on))
 
     def _whole(self, coming=()):
         """The shot that holds everything on screen: the wide frame, or closer if there is little on it."""

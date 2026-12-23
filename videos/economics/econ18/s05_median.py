@@ -20,25 +20,26 @@ class Median(VoiceoverScene):
     def line(self):
         sp = load("peaks")
         nl = NumberLine(x_range=[0, 10, 1], length=11.0, include_numbers=True, font_size=22, color=GREY_B).move_to(
-            DOWN * 0.6)
-        head = label(r"five islanders' ideal size for the new granary, \ in hundreds of baskets", font_size=25,
+            UP * 0.35)
+        nl.wide_shot = True         # five people and one line: the median is read off all of them
+        head = label(r"five islanders' ideal size for the new granary, \ in hundreds of baskets", font_size=30,
                      color=E.ACCENT).to_edge(UP, buff=0.4)
         dots = VGroup()
         for k, x in zip(WHO, sp["peaks"]):
             c = color_of(k)
             dots.add(VGroup(Dot(nl.n2p(x), radius=0.12, color=c), islander(k, 0.55).next_to(nl.n2p(x), UP, buff=0.25)))
         rows = VGroup(
-            label(r"each prefers sizes nearer their own: \ a single peak", font_size=23),
-            label(r"3 against 5: \ the three whose peaks are 3 or below vote 3; \ 3 wins, \ 3 to 2", font_size=23,
+            label(r"each prefers sizes nearer their own: \ a single peak", font_size=29),
+            label(r"3 against 5: \ the three whose peaks are 3 or below vote 3; \ 3 wins, \ 3 to 2", font_size=29,
                   color=WELF),
             label(rf"the median, \ {sp['median']:.0f}, \ beats every other size: \ the Condorcet winner",
-                  font_size=24, color=E.ACCENT),
+                  font_size=30, color=E.ACCENT),
             label(rf"not the average, \ {sp['mean']:.1f}: \ the two who want a big granary can't pull it their way",
-                  font_size=22, color=GREY_A),
+                  font_size=28, color=GREY_A),
         ).arrange(DOWN, buff=0.2).next_to(nl, DOWN, buff=0.5)
         med = VGroup(DashedLine(nl.n2p(sp["median"]) + DOWN * 0.3, nl.n2p(sp["median"]) + UP * 1.6, color=E.ACCENT,
                                 stroke_width=3),
-                     label(r"median", font_size=19, color=E.ACCENT).next_to(nl.n2p(sp["median"]) + UP * 1.6, UP,
+                     label(r"median", font_size=28, color=E.ACCENT).next_to(nl.n2p(sp["median"]) + UP * 1.6, UP,
                                                                            buff=0.05))
         tag = published_tag(r"Black, JPE 56(1) (1948)", corner=DR, font_size=13)
         with self.voiceover(

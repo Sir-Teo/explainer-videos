@@ -36,8 +36,8 @@ class Four(VoiceoverScene):
         f2 = SurroundingRectangle(test, color=GREY_C, buff=0.3)
         c1 = label(r"100 ms", font_size=18, color=GREY_B).next_to(f1, DOWN, buff=0.1)
         c2 = label(r"900 ms later: \ same or different?", font_size=18, color=GREY_B).next_to(f2, DOWN, buff=0.1)
-        A = axes([0.5, 8.5], [0.5, 1.0], x_length=5.4, y_length=2.3, xticks=list(range(1, 9)), yticks=[0.5, 0.75, 1],
-                 xlabel=r"squares in the display", ylabel=r"accuracy", center=[-2.9, -1.75, 0], font_size=17,
+        A = axes([0.5, 8.5], [0.5, 1.0], x_length=5.4, y_length=2.1, xticks=list(range(1, 9)), yticks=[0.5, 0.75, 1],
+                 xlabel=r"squares in the display", ylabel=r"accuracy", center=[-2.9, -1.6, 0], font_size=17,
                  yfmt=lambda v: f"{100 * v:.0f}\\%")
         ax = A.ax
         c = VGroup(curve_in(ax, d["N"], d["accuracy"], MODEL, 4), scatter(ax, d["N"], d["accuracy"], MODEL, 0.06))

@@ -155,7 +155,7 @@ class Accounting(VoiceoverScene):
         for i, c in enumerate(order):
             r = a["countries"][c]
             y = 2.35 - i * 0.62
-            name = label(rf"{COUNTRY[c][0]}, \ {r['first']}--{r['last']}", font_size=17,
+            name = label(rf"{COUNTRY[c][0]}, \ {r['first']}--{r['last']}", font_size=25,
                          color=COUNTRY[c][1]).move_to([x_zero - 0.8, y, 0], aligned_edge=RIGHT)
             segs = VGroup()
             x = x_zero
@@ -171,16 +171,18 @@ class Accounting(VoiceoverScene):
             else:
                 segs.add(Rectangle(width=-t, height=0.4, stroke_width=1.5, stroke_color=TFP, fill_color=TFP,
                                    fill_opacity=0.25).move_to([x_zero + t / 2, y, 0]))
-            total = label(rf"{pc(r['per_hour'])} \ (residual {pc(r['tfp'])})".replace("-", "{-}"), font_size=15,
-                          color=GREY_A).move_to([x_zero + max(r['per_hour'], 0) * unit + 0.15, y, 0],
+            # to the right of the bar as drawn: with a negative residual the bar is longer than the total
+            total = label(rf"{pc(r['per_hour'])} \ (residual {pc(r['tfp'])})".replace("-", "{-}"), font_size=24,
+                          color=GREY_A).move_to([max(x, x + t) + 0.15, y, 0],
                                                 aligned_edge=LEFT)
             rows.add(VGroup(name, segs, total))
         zero = Line([x_zero, 2.7, 0], [x_zero, 2.35 - 7 * 0.62 - 0.3, 0], color=GREY_C, stroke_width=1.5)
+        zero.wide_shot = True       # the bars are read against each other: all of them, whole
         key = VGroup(*[VGroup(Square(0.22, stroke_width=0, fill_color=col, fill_opacity=0.9),
-                              label(t, font_size=16, color=col)).arrange(RIGHT, buff=0.1)
+                              label(t, font_size=24, color=col)).arrange(RIGHT, buff=0.1)
                        for t, col in ((r"capital per hour", CAPITAL), (r"schooling", HUMAN),
                                       (r"residual", TFP))]).arrange(RIGHT, buff=0.5).to_edge(DOWN, buff=0.3)
-        head = label(r"growth of output per hour, \ a year, \ taken apart", font_size=24,
+        head = label(r"growth of output per hour, \ a year, \ taken apart", font_size=30,
                      color=GREY_A).to_edge(UP, buff=0.25)
         k, c = a["countries"]["KOR"], a["countries"]["CHN"]
         rich = [a["countries"][x]["tfp_share_per_hour"] for x in ("USA", "GBR", "JPN")]

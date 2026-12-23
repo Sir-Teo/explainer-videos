@@ -165,7 +165,7 @@ class Selection(VoiceoverScene):
             bars.add(Rectangle(width=0.5, height=hi[1] - lo[1], stroke_width=0, fill_color=CONFLICT, fill_opacity=0.85)
                      .move_to([lo[0], (lo[1] + hi[1]) / 2, 0]))
         cap = DashedLine(ax.c2p(4, 0), ax.c2p(4, 70), color=CONTROL, stroke_width=2)
-        cl = label(r"capacity", font_size=17, color=CONTROL).next_to(ax.c2p(4, 70), UP, buff=0.05)
+        cl = label(r"capacity", font_size=17, color=CONTROL).next_to(ax.c2p(4, 62), RIGHT, buff=0.1)
         ptag = psyche_tag(r"\texttt{attention.flanker\_interference}: \ capacity 4, \ 60 ms when all is spare")
         tag = historical_tag(archive.LAVIE_1995.cite)
         with self.voiceover(

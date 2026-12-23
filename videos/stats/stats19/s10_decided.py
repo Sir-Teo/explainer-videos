@@ -95,7 +95,7 @@ class Decided(StatsScene):
         d = load("decided")
         no = d["papers"]
         p = np.asarray(d["lr_prob"])
-        A = axes([-0.6, 11.6], [0, 1], x_length=10.0, y_length=3.8, xlabel=r"disputed paper", ylabel=r"$P(\text{Madison})$, \ ridge logistic",
+        A = axes([-0.6, 11.6], [0, 1], x_length=10.0, y_length=3.5, xlabel=r"disputed paper", ylabel=r"$P(\text{Madison})$, \ ridge logistic",
                  yticks=[0, 0.5, 1], center=[0, 0.6, 0])
         ax = A.ax
         A.xlabel.shift(DOWN * 0.3)
@@ -107,7 +107,7 @@ class Decided(StatsScene):
             label(r"the discriminative model: \ 11 of 12 for Madison, \ with modest probabilities", font_size=22, color=MAD),
             MathTex(rf"\text{{No. 55}}: P(\text{{Madison}}) = {p[k55]:.2f}", font_size=26, color=HAM),
             label(r"two honest methods, \ one hard case", font_size=22, color=OBS),
-        ), 12.4, 0.2, [0, -2.6, 0])
+        ), 12.4, 0.2, [0, -2.75, 0])
         with self.voiceover(
             "<bookmark mark='a'/> A second opinion from the discriminative model: ridge logistic regression on the same word "
             "rates. Its probabilities are far more modest, between seventy-four and ninety-nine percent for Madison on eleven "

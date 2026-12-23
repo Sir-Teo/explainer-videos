@@ -118,7 +118,7 @@ class Britain(VoiceoverScene):
         tag = published_tag(r"North and Weingast, JEH 49(4) (1989); \ Clark, J.\ Interdiscip.\ Hist.\ 26(4) (1996)",
                             corner=DR, font_size=12)
         foot = label(r"most historians now combine them: \ prices made it pay, \ skills and ideas made it possible",
-                     font_size=22, color=E.ACCENT).to_edge(DOWN, buff=0.35)
+                     font_size=22, color=E.ACCENT).to_edge(DOWN, buff=0.7)
         with self.voiceover(
             "Douglass North and Barry Weingast's answer is institutions. <bookmark mark='a'/> After the Glorious "
             "Revolution of 1688, Parliament controlled taxes and the crown's borrowing. A government that could no "

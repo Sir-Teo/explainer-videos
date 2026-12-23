@@ -28,7 +28,7 @@ class Seven(VoiceoverScene):
         dl = label(r"perfect labelling", font_size=18, color=GREY_B).next_to(ax.c2p(3.0, 3.0), RIGHT, buff=0.1)
         c = curve_in(ax, d["input"], d["bits"], MODEL, 4)
         plateau = float(d["bits"][-1])
-        pl = label(rf"levels off near {plateau:.1f} bits: \ about {2 ** plateau:.0f} categories", font_size=20,
+        pl = label(rf"levels off near {plateau:.1f} bits: \\ about {2 ** plateau:.0f} categories", font_size=20,
                    color=MODEL).next_to(ax.c2p(3.95, plateau), DOWN, buff=0.3)
         rows = rows_of([
             (r"tones of different pitch, \ one at a time; \ name each with a number", WHITE),

@@ -104,8 +104,8 @@ class RescorlaWagner(VoiceoverScene):
     def curves(self):
         d = load("rw")
         head = heading(r"Acquisition and extinction, \ computed")
-        A = axes([0, 60], [0, 1.05], x_length=8.4, y_length=3.8, xticks=[0, 10, 20, 30, 40, 50, 60],
-                 yticks=[0, 0.5, 1], xlabel=r"trial", ylabel=r"$V$, \ the cue's strength", center=[-1.6, 0.4, 0])
+        A = axes([0, 60], [0, 1.05], x_length=7.9, y_length=3.8, xticks=[0, 10, 20, 30, 40, 50, 60],
+                 yticks=[0, 0.5, 1], xlabel=r"trial", ylabel=r"$V$, \ the cue's strength", center=[-1.85, 0.4, 0])
         ax = A.ax
         x = np.arange(61)
         c1 = curve(ax, x[:31], d["acq_ext"][:31], CR, stroke_width=4)

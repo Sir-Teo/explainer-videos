@@ -59,6 +59,25 @@ def test_never_cuts_a_line_of_text_or_a_card():
     assert taken > 60
 
 
+def test_a_shot_does_not_run_through_a_person():
+    from manim import Circle as C
+
+    person = VGroup(C(0.2, fill_opacity=1), Rectangle(width=0.7, height=0.4, fill_opacity=1)).arrange(DOWN, buff=0.04)
+    people = VGroup(*[person.copy().move_to(RIGHT * x + UP * 1.5) for x in (-6, -4, -2, 2, 4, 6)])
+    solid = d.solids([people])
+    assert len(solid) == 6      # a head and its shoulders are one drawing
+    for x in np.linspace(-3, 3, 13):
+        t = (x - 1.5, x + 1.5, -0.2, 0.1)
+        shot = d.best_shot(t, np.array([t]), d.units([people])[1], solid=solid)
+        assert shot is None or not any(cut(b, shot) for b in solid)
+
+
+def test_a_field_of_dots_is_not_a_set_of_drawings():
+    from manim import Dot
+
+    assert not len(d.solids([VGroup(*[Dot([x, y, 0]) for x in np.linspace(-6, 6, 25) for y in np.linspace(-3, 3, 20)])]))
+
+
 def test_a_picture_is_not_left_for_words():
     chart, words = (-6.0, 1.0, -3.0, 3.0), (3.5, 6.5, 2.0, 2.4)
     wide = d.best_shot(words, np.array([words]), np.array([chart]), wordy=True)
