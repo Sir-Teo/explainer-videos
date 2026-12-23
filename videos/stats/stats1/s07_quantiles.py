@@ -84,7 +84,9 @@ class Quantiles(StatsScene):
             h = DashedLine(ax.c2p(0, p), ax.c2p(v, p), color=col, stroke_width=2.5)
             vv = DashedLine(ax.c2p(v, p), ax.c2p(v, 0), color=col, stroke_width=2.5)
             t = label(rf"{name}: \ {v:.1f}", font_size=24, color=col).next_to(ax.c2p(v, p), RIGHT, buff=0.15)
-            t.add_background_rectangle(color=BACKGROUND, opacity=0.8, buff=0.05)
+            if p > 0.5:                   # under the flat steps, not on them
+                t.shift(DOWN * 0.32)
+            t.add_background_rectangle(color=BACKGROUND, opacity=0.8, buff=0.05).set_z_index(5)
             reads.add(VGroup(h, vv, t))
         eq = cmath(r"\hat Q(p)", r"=", r"\min\{x : \hat F(x) \ge p\},\quad 0 < p \le 1", font_size=36).to_edge(UP, buff=0.35)
         # the quantile function: the staircase reflected in the diagonal
