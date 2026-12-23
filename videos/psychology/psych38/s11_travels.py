@@ -78,7 +78,7 @@ class Travels(VoiceoverScene):
         ) as vo:
             B.storyboard(self, vo, "abcd", [
                 B.Panel(B.pair(D.plane(), B.say_(r"?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"so what holds everywhere?"),
-                B.Panel(B.pair(B.pic("ear"), B.pic("bell"), B.pic("owl"), h=2.2, w=3.0, buff=0.6), r"senses, learning, memory: they travel"),
+                B.Panel(B.pair(B.pic("ear"), B.pic("bell_ring"), B.pic("owl"), h=2.2, w=3.0, buff=0.6), r"senses, learning, memory: they travel"),
                 B.Panel(B.pair(B.pic("hand"), D.coin_stack(3), B.pic("speech"), h=2.2, w=3.0, buff=0.6), r"giving, trusting, conforming: they vary"),
                 B.Panel(B.pair(B.pic("two_docs"), B.pic("pin"), h=2.6, w=3.6, buff=0.7), r"so say where you expect it to hold"),
                 B.Panel(B.pair(B.people(5, "#48D6C8"), B.say_(r"?", "#FF9F43"), h=2.6, w=3.6, buff=0.7), r"or it's about the people who happened to come"),

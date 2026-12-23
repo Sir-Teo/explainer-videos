@@ -107,7 +107,7 @@ class Intermission(SoundScene):
                 (r"cost", r"what you give up; \ trade gains from comparative advantage", CRUSOE, "scales"),
                 (r"specialization", r"multiplies output, \ if there is a market to sell to", E.FIRMS, "factory"),
                 (r"messages", r"a price carries what nobody knows in full", TIN, "?"),
-                (r"incentives", r"they work through what people take them to mean", FINE, "bell"),
+                (r"incentives", r"they work through what people take them to mean", FINE, "clock"),
                 (r"the escape", r"flat for millennia; \ about fifteen times richer since 1820", WHITE, "hockey"),
             ], width=12.6, cols=3, font_size=22).move_to(DOWN * 0.3)
             head = label(r"The story so far", font_size=40).to_edge(UP, buff=0.5)

@@ -208,6 +208,18 @@ def _methods(tree: ast.Module, cls: str) -> dict:
     return out
 
 
+def _handed_on(methods: dict) -> dict:
+    """{helper: (place, name)}: the parameter a class's own helper hands to ``self.voiceover`` (``def _show(self, dial, say)``)."""
+    out = {}
+    for name, fn in methods.items():
+        params = [a.arg for a in fn.args.args][1:]
+        for node in ast.walk(fn):
+            if isinstance(node, ast.Call) and _call_name(node).endswith("voiceover") and node.args \
+                    and isinstance(node.args[0], ast.Name) and node.args[0].id in params:
+                out[name] = (params.index(node.args[0].id), node.args[0].id)
+    return out
+
+
 @functools.lru_cache(maxsize=None)
 def _parse(path: Path) -> ast.Module:
     return ast.parse(path.read_text())
@@ -218,6 +230,7 @@ def scene_paragraphs(path: Path, cls: str) -> list[Paragraph]:
     tree = _parse(path)
     consts = _constants(tree)
     methods = _methods(tree, cls)
+    handed = _handed_on(methods)
     out, seen, visited = [], set(), set()
 
     def walk(fn):
@@ -229,6 +242,10 @@ def scene_paragraphs(path: Path, cls: str) -> list[Paragraph]:
                     continue
                 seen.add(id(node))
                 p = _spoken(node, consts, path)
+                if p is None and _call_name(node) in handed and getattr(node.func, "value", None) is not None:
+                    at, param = handed[_call_name(node)]
+                    arg = node.args[at] if len(node.args) > at else next((k.value for k in node.keywords if k.arg == param), None)
+                    p = _paragraph(arg, consts) if arg is not None else None
                 if p:
                     out.append(p)
                     continue
@@ -249,6 +266,15 @@ def scene_paragraphs(path: Path, cls: str) -> list[Paragraph]:
         if name not in visited:
             walk(fn)
     return out
+
+
+def listening(path: Path, cls: str) -> list[Paragraph]:
+    """What a scene without words lets the viewer hear and see, from the captions of its sounds."""
+    tree = _parse(path)
+    heard = [_text(n.args[0], {}) for fn in _methods(tree, cls).values() for n in _ordered(fn)
+             if isinstance(n, ast.Call) and _call_name(n).split(".")[-1] == "caption" and n.args]
+    heard = [" ".join(_tex_plain(h.replace("{,}", ",")).split()) for h in heard if h]
+    return [Paragraph("A piece without words, to watch and to listen to: " + "; then ".join(heard) + ".")] if heard else []
 
 
 # ---------------------------------------------------------------------------
@@ -371,7 +397,7 @@ def _branches(expr: str) -> list:
 def chapter_text(path: Path, cls: str, title: str = "") -> list[Paragraph]:
     """A chapter's paragraphs for the page: computed values filled in where the film's last render recorded them,
     the spoken heading dropped, very short lines joined to the next."""
-    paras = scene_paragraphs(path, cls)
+    paras = scene_paragraphs(path, cls) or listening(path, cls)
     rendered = rendered_lines(path.parent).get(cls)
     if rendered:
         paras = [_fill(p, rendered) if p.gaps else p for p in paras]
