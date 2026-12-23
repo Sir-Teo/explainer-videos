@@ -54,10 +54,10 @@ class Compare(VoiceoverScene):
                             fill_color=interpolate_color(ManimColor("#14181F"), ManimColor(GOOD), v), fill_opacity=1)
                 sq.move_to([-5.2 + j * cell, 1.3 - i * cell, 0])
                 grid.add(VGroup(sq, label(f"{v:.2f}", font_size=15, color=WHITE if v < 0.6 else BLACK).move_to(sq)))
-        rl = VGroup(*[label(n, font_size=14, color=GREY_A).next_to(grid[4 * i], LEFT, buff=0.1) for i, n in enumerate(names)])
-        cl = VGroup(*[label(n, font_size=14, color=GREY_A).next_to(grid[j], UP, buff=0.1) for j, n in enumerate(names)])
-        axl = VGroup(label(r"true model (rows)", font_size=13, color=GREY_B).next_to(grid, DOWN, buff=0.2),
-                     label(r"chosen by BIC (columns)", font_size=13, color=GREY_B).next_to(cl, UP, buff=0.1))
+        rl = VGroup(*[label(n, font_size=17, color=GREY_A).next_to(grid[4 * i], LEFT, buff=0.1) for i, n in enumerate(names)])
+        cl = VGroup(*[label(n, font_size=17, color=GREY_A).next_to(grid[j], UP, buff=0.1) for j, n in enumerate(names)])
+        axl = VGroup(label(r"true model (rows)", font_size=20, color=GREY_B).next_to(grid, DOWN, buff=0.2),
+                     label(r"chosen by BIC (columns)", font_size=20, color=GREY_B).next_to(cl, UP, buff=0.1))
         rows = rows_of([
             (rf"Psyche simulates {d['reps']} learners from each model, \ fits all four, \ and picks by BIC", WHITE),
             (r"the diagonal is recovery; \ off the diagonal, \ confusion", MODEL),

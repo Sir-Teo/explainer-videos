@@ -32,8 +32,8 @@ class Sloppy(VoiceoverScene):
                                    fill_opacity=1).move_to([-5.9 + (j + 0.5) * cell_w, -1.9 + (i + 0.5) * cell_h, 0]))
         i0, j0 = np.unravel_index(ll.argmax(), ll.shape)
         best = Dot([-5.9 + (j0 + 0.5) * cell_w, -1.9 + (i0 + 0.5) * cell_h, 0], radius=0.08, color=WHITE)
-        xl = label(r"inverse temperature $\beta$ (0.5 to 15)", font_size=13, color=GREY_A).next_to(grid, DOWN, buff=0.12)
-        yl = label(r"learning rate $\alpha$ (0 to 1)", font_size=13, color=GREY_A).rotate(PI / 2).next_to(grid, LEFT,
+        xl = label(r"inverse temperature $\beta$ (0.5 to 15)", font_size=20, color=GREY_A).next_to(grid, DOWN, buff=0.12)
+        yl = label(r"learning rate $\alpha$ (0 to 1)", font_size=20, color=GREY_A).rotate(PI / 2).next_to(grid, LEFT,
                                                                                                          buff=0.12)
         rows = rows_of([
             (r"the log-likelihood of Psyche's 200 choices at every learning rate and inverse temperature; \ bright "

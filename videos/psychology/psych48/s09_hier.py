@@ -29,7 +29,7 @@ class Hier(VoiceoverScene):
             ml = float(np.clip(d["ml"][i], -2.5, 1.0))
             pts.add(VGroup(Dot(A.ax.c2p(ml, y), radius=0.05, color=AUTH),
                            Arrow(A.ax.c2p(ml, y), A.ax.c2p(float(d["eb"][i]), y), buff=0, color=MODEL, stroke_width=2,
-                                 max_tip_length_to_length_ratio=0.25),
+                                 tip_length=0.12, max_tip_length_to_length_ratio=0.4),
                            Dot(A.ax.c2p(float(d["true"][i]), y), radius=0.04, color=YOU)))
         mu = DashedLine(A.ax.c2p(d["mu"], 0), A.ax.c2p(d["mu"], 3.2), color=GREY_B, stroke_width=1.5)
         key = VGroup(label(r"each alone", font_size=18, color=AUTH), label(r"as a population", font_size=18, color=MODEL),
