@@ -81,8 +81,8 @@ class Space(VoiceoverScene):
         for k, (key, name, col) in enumerate([("valid", r"valid", GOOD), ("neutral", r"neutral", GREY_B),
                                               ("invalid", r"invalid", BAD)]):
             lo, hi = ax.c2p(k + 0.5, 240), ax.c2p(k + 0.5, d[key])
-            bars.add(Rectangle(width=0.9, height=hi[1] - lo[1], stroke_width=0, fill_color=col, fill_opacity=0.85)
-                     .move_to([lo[0], (lo[1] + hi[1]) / 2, 0]))
+            bars.add(Rectangle(width=0.9, height=0.1, stroke_width=0, fill_color=col, fill_opacity=0.95)
+                     .move_to(hi))                    # a level, not a bar: the axis starts at 240
             labs.add(VGroup(label(name, font_size=20, color=col).next_to(lo, DOWN, buff=0.15),
                             label(rf"{d[key]:.0f}", font_size=19, color=col).next_to(hi, UP, buff=0.08)))
         ben = BraceBetweenPoints(ax.c2p(1.05, d["valid"]), ax.c2p(1.05, d["neutral"]), direction=LEFT, color=GOOD)

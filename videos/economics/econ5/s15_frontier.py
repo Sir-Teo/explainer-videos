@@ -99,8 +99,8 @@ class Frontier(VoiceoverScene):
         for k, d in enumerate(DOMAINS):
             for j, (who, col) in enumerate((("humans", IC), ("gpt", E.ACCENT))):
                 v = g[who][d]
-                r = Rectangle(width=0.34, height=a.c2p(0, v)[1] - a.c2p(0, 0.9)[1], stroke_width=0, fill_color=col,
-                              fill_opacity=0.9).move_to(a.c2p(k + 0.32 + 0.36 * j, 0.9), aligned_edge=DOWN)
+                r = Rectangle(width=0.34, height=0.12, stroke_width=0, fill_color=col,      # a level, not a bar: the axis starts at 0.9
+                              fill_opacity=0.9).move_to(a.c2p(k + 0.32 + 0.36 * j, v))
                 bars.add(r)
             bars.add(label(d, font_size=18, color=GREY_B).next_to(a.c2p(k + 0.5, 0.9), DOWN, buff=0.12))
         key = VGroup(Square(0.2, stroke_width=0, fill_color=IC, fill_opacity=0.9),

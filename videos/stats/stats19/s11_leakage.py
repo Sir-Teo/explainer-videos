@@ -300,8 +300,8 @@ class Leakage(StatsScene):
         for i, (t, v, c) in enumerate(vals):
             x0 = i + 0.5
             bot, top_ = ax.c2p(x0, 0.09), ax.c2p(x0, v)
-            bars.add(Rectangle(width=1.1, height=top_[1] - bot[1], stroke_width=0, fill_color=c, fill_opacity=0.85)
-                     .move_to(bot, aligned_edge=DOWN))
+            bars.add(Rectangle(width=1.1, height=0.1, stroke_width=0, fill_color=c, fill_opacity=0.95)
+                     .move_to(top_))           # a level, not a bar: the axis starts at 0.09
             names.add(label(t, font_size=18, color=c).next_to(bot, DOWN, buff=0.2))
         nums = VGroup(*[label(f"{v:.4f}", font_size=20, color=c).next_to(b, UP, buff=0.1) for b, (_, v, c) in zip(bars, vals)])
         rows = fit_rows(VGroup(

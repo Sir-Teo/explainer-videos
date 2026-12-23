@@ -71,8 +71,8 @@ class Measuring(VoiceoverScene):
 
     def stakes(self):
         t = load("measuring")["table"]
-        ax = plane([0, 4], [3, 8], center=LEFT * 2.6 + DOWN * 0.4, x_length=6.8, y_length=4.8, xticks=[],
-                   yticks=[4, 5, 6, 7, 8], xlabel=r"", ylabel=r"average safe choices, \ of 10", font_size=17)
+        ax = plane([0, 4], [0, 8], center=LEFT * 2.6 + DOWN * 0.4, x_length=6.8, y_length=4.8, xticks=[],
+                   yticks=[0, 2, 4, 6, 8], xlabel=r"", ylabel=r"average safe choices, \ of 10", font_size=17)
         a = ax.ax
         scales = [1, 20, 50, 90]
         real, hyp, scale_l = VGroup(), VGroup(), VGroup()
@@ -81,11 +81,11 @@ class Measuring(VoiceoverScene):
                 v = t[key].get(str(s), t[key].get(s))
                 if v is None:
                     continue
-                h = a.c2p(0, v)[1] - a.c2p(0, 3)[1]
+                h = a.c2p(0, v)[1] - a.c2p(0, 0)[1]
                 b = Rectangle(width=0.3, height=h, stroke_width=0, fill_color=col, fill_opacity=0.85).move_to(
-                    a.c2p(i + 0.5, 3) + RIGHT * dx, aligned_edge=DOWN)
+                    a.c2p(i + 0.5, 0) + RIGHT * dx, aligned_edge=DOWN)
                 grp.add(VGroup(b, label(f"{v:.1f}", font_size=17, color=col).next_to(b, UP, buff=0.05)))
-            scale_l.add(label(rf"stakes $\times${s}", font_size=19, color=GREY_A).next_to(a.c2p(i + 0.5, 3), DOWN,
+            scale_l.add(label(rf"stakes $\times${s}", font_size=19, color=GREY_A).next_to(a.c2p(i + 0.5, 0), DOWN,
                                                                                        buff=0.15))
         neutral = DashedLine(a.c2p(0, 4), a.c2p(4, 4), color=GREY_C, stroke_width=1.5)
         nl = label(r"risk neutral", font_size=17, color=GREY_C).next_to(a.c2p(0, 4), UP, buff=0.05).shift(RIGHT * 0.55)

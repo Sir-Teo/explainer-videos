@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-from explainer.industry import draw as D
 from explainer import storyboard as B
 
 from videos.economics.econ24.common import *  # noqa: F403
@@ -62,12 +61,12 @@ class PlayIt(VoiceoverScene):
     def offers(self):
         p = load("playit")
         n = len(p["offers"])
-        ax = plane([0.5, n + 0.5], [40, 155], center=LEFT * 1.6 + DOWN * 0.4, x_length=8.6, y_length=5.0,
-                   xticks=list(range(1, n + 1)), yticks=[50, 80, 100, 120, 140], xlabel=r"month",
+        ax = plane([0.5, n + 0.5], [0, 155], center=LEFT * 1.6 + DOWN * 0.4, x_length=8.6, y_length=5.0,
+                   xticks=list(range(1, n + 1)), yticks=[0, 50, 100, 150], xlabel=r"month",
                    ylabel=r"the offer", xfmt=lambda v: f"{v:.0f}", yfmt=lambda v: f"{v:.0f}", font_size=16)
         bars = VGroup()
         for k, o in enumerate(p["offers"]):
-            lo, hi = ax.ax.c2p(k + 1, 40), ax.ax.c2p(k + 1, o)
+            lo, hi = ax.ax.c2p(k + 1, 0), ax.ax.c2p(k + 1, o)
             bars.add(Rectangle(width=0.5, height=hi[1] - lo[1], fill_color=JOB, fill_opacity=0.75,
                                stroke_width=0).move_to((lo + hi) / 2))
         vals = VGroup(*[label(f"{o}", font_size=16, color=WHITE).next_to(b, UP, buff=0.06)

@@ -61,7 +61,7 @@ class Control(VoiceoverScene):
             (r"interference is larger than facilitation, \ because time goes as one over the drift", MODEL),
             (r"and it grows over the slow end of the distribution", GREY_A),
         ], 6.2, 24, 0.38).move_to([-3.3, -0.65, 0])
-        A = axes([0, 3], [400, 800], x_length=4.4, y_length=2.1, xticks=[], yticks=[400, 600, 800],
+        A = axes([0, 3], [0, 800], x_length=4.4, y_length=2.1, xticks=[], yticks=[0, 400, 800],
                  ylabel=r"mean RT, \ ms", center=[3.6, 1.55, 0], font_size=16)
         ax = A.ax
         bars, labs = VGroup(), VGroup()
@@ -69,10 +69,10 @@ class Control(VoiceoverScene):
             for j, (task, alpha) in enumerate([("colour", 0.9), ("word", 0.35)]):
                 v = d[f"{task}_{cond}"]
                 x = k + 0.5 + (j - 0.5) * 0.36
-                lo, hi = ax.c2p(x, 400), ax.c2p(x, v)
+                lo, hi = ax.c2p(x, 0), ax.c2p(x, v)
                 bars.add(Rectangle(width=0.32, height=hi[1] - lo[1], stroke_width=0, fill_color=col,
                                    fill_opacity=alpha).move_to([lo[0], (lo[1] + hi[1]) / 2, 0]))
-            labs.add(label(cond, font_size=16, color=col).next_to(ax.c2p(k + 0.5, 400), DOWN, buff=0.12))
+            labs.add(label(cond, font_size=16, color=col).next_to(ax.c2p(k + 0.5, 0), DOWN, buff=0.12))
         key = label(r"solid: \ name the ink; \ faint: \ read the word", font_size=16, color=GREY_A)
         key.next_to(ax.c2p(0, 800), RIGHT, buff=0.15).shift(DOWN * 0.12)
         B = axes([450, 1150], [0, 600], x_length=4.4, y_length=1.7, xticks=[500, 800, 1100], yticks=[0, 300, 600],

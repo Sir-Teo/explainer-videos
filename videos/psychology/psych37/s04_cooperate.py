@@ -52,13 +52,13 @@ class Cooperate(VoiceoverScene):
         d = load("tournament")
         head = heading(r"A tournament of strategies")
         names = d["names"]
-        A = axes([-0.6, len(names) - 0.4], [1.5, 2.8], x_length=9.6, y_length=2.6, xticks=None,
-                 yticks=[1.5, 2, 2.5], yfmt=lambda v: f"{v:g}", ylabel=r"average points per move",
+        A = axes([-0.6, len(names) - 0.4], [0, 2.8], x_length=9.6, y_length=2.6, xticks=None,
+                 yticks=[0, 1, 2], yfmt=lambda v: f"{v:g}", ylabel=r"average points per move",
                  center=[-0.6, 1.0, 0], font_size=14)
         xs = np.arange(len(names))
         clean = bars(A.ax, xs - 0.18, d["clean_score"], CROWD, width=0.34)
         noisy = bars(A.ax, xs + 0.18, d["noisy_score"], AUTH, width=0.34)
-        lab = VGroup(*[wrapped_label(n, 1.25, 14, GREY_A).next_to(A.ax.c2p(k, 1.5), DOWN, buff=0.12)
+        lab = VGroup(*[wrapped_label(n, 1.25, 14, GREY_A).next_to(A.ax.c2p(k, 0), DOWN, buff=0.12)
                        for k, n in enumerate(names)])
         key = legend([(CROWD, r"exact moves"), (AUTH, r"5\% of moves flipped")], font_size=18).next_to(A, RIGHT,
                                                                                                     buff=0.2)

@@ -139,16 +139,16 @@ class Experience(VoiceoverScene):
     def data(self):
         d = load("c13k")
         head = heading(r"In the thirteen thousand: \ feedback")
-        A = axes([-0.5, 1.5], [0.3, 0.65], x_length=5.0, y_length=3.6, xticks=None, yticks=[0.3, 0.4, 0.5, 0.6],
+        A = axes([-0.5, 1.5], [0, 0.65], x_length=5.0, y_length=3.6, xticks=None, yticks=[0, 0.2, 0.4, 0.6],
                  yfmt=lambda v: f"{v:.1f}", ylabel=r"share choosing the risky option", center=[-3.4, -0.1, 0],
                  font_size=16)
         rg, rb = d["rare_good_rates"], d["rare_bad_rates"]
         g = VGroup(bars(A.ax, [-0.18], [rg[0]], MODEL, width=0.32), bars(A.ax, [0.18], [rg[1]], RISKY, width=0.32))
         b = VGroup(bars(A.ax, [0.82], [rb[0]], MODEL, width=0.32), bars(A.ax, [1.18], [rb[1]], RISKY, width=0.32))
         names = VGroup(label(rf"rare outcome best \ ({d['rare_good_n']})", font_size=18, color=GAIN).next_to(
-            A.ax.c2p(0, 0.3), DOWN, buff=0.15),
+            A.ax.c2p(0, 0), DOWN, buff=0.15),
                        label(rf"rare outcome worst \ ({d['rare_bad_n']})", font_size=18, color=LOSS).next_to(
-            A.ax.c2p(1, 0.3), DOWN, buff=0.15))
+            A.ax.c2p(1, 0), DOWN, buff=0.15))
         key = legend([(MODEL, r"first, \ described only"), (RISKY, r"later blocks, \ with feedback")],
                      font_size=18).next_to(A, DOWN, buff=0.35)
         rows = rows_of([

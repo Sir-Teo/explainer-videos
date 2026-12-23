@@ -45,15 +45,15 @@ class Decoding(VoiceoverScene):
     def leak(self):
         d = load("decoding")
         head = heading(r"Decoding noise at 94\%")
-        A = axes([0.3, 6.7], [0.4, 1.0], x_length=6.0, y_length=3.0, xticks=None, yticks=[0.5, 0.75, 1.0],
+        A = axes([0.3, 6.7], [0, 1.0], x_length=6.0, y_length=3.0, xticks=None, yticks=[0, 0.5, 1.0],
                  yfmt=lambda v: f"{100 * v:.0f}\\%", ylabel=r"cross-validated accuracy", center=[-3.0, 0.3, 0],
                  font_size=12)
         vals = [d["null_all"], d["null_nested"], d["null_leaky"], d["sig_all"], d["sig_nested"], d["sig_leaky"]]
         cols = [GREY_B, GOOD, AUTH, GREY_B, GOOD, AUTH]
         b = bars(A.ax, [1, 2, 3, 4.6, 5.6, 6.6], vals, cols, width=0.6)
         chance = DashedLine(A.ax.c2p(0.3, 0.5), A.ax.c2p(6.7, 0.5), color=GREY_B, stroke_width=1.5)
-        grp = VGroup(label(r"pure noise", font_size=15, color=WHITE).next_to(A.ax.c2p(2, 0.4), DOWN, buff=0.45),
-                     label(r"a weak signal", font_size=15, color=WHITE).next_to(A.ax.c2p(5.6, 0.4), DOWN, buff=0.45))
+        grp = VGroup(label(r"pure noise", font_size=15, color=WHITE).next_to(A.ax.c2p(2, 0), DOWN, buff=0.45),
+                     label(r"a weak signal", font_size=15, color=WHITE).next_to(A.ax.c2p(5.6, 0), DOWN, buff=0.45))
         key = VGroup(label(r"all voxels", font_size=18, color=GREY_B), label(r"selected inside each fold", font_size=18,
                                                                            color=GOOD),
                      label(r"selected on all the data first", font_size=18, color=AUTH)).arrange(RIGHT, buff=0.3)

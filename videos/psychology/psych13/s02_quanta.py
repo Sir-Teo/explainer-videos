@@ -179,16 +179,16 @@ class Quanta(VoiceoverScene):
              rf"{pct(b['dark_current_share'])} of the rod's standing current", WHITE),
             (rf"and about half of the quanta a rod absorbs produce one", GREY_A),
         ], 5.6, 27, 0.3)
-        A = axes([0, 1], [0.45, 0.65], x_length=4.6, y_length=2.8, yticks=[0.5, 0.55, 0.6],
+        A = axes([0, 1], [0.5, 0.65], x_length=4.6, y_length=2.8, yticks=[0.5, 0.55, 0.6],
                  xlabel="", ylabel=r"share correct", center=[0, 0, 0])
         ax = A.ax
         chance = DashedLine(ax.c2p(0, 0.5), ax.c2p(1, 0.5), color=GREY_B, stroke_width=2)
-        bar_all = Rectangle(width=0.9, height=ax.c2p(0, p)[1] - ax.c2p(0, 0.45)[1], stroke_width=0, fill_color=LIGHT,
-                            fill_opacity=0.85).move_to(ax.c2p(0.3, 0.45), aligned_edge=DOWN)
+        bar_all = Rectangle(width=0.9, height=ax.c2p(0, p)[1] - ax.c2p(0, 0.5)[1], stroke_width=0, fill_color=LIGHT,
+                            fill_opacity=0.85).move_to(ax.c2p(0.3, 0.5), aligned_edge=DOWN)
         err = Line(ax.c2p(0.3, p - 2 * se), ax.c2p(0.3, p + 2 * se), color=WHITE, stroke_width=3)
         bar_hi = Rectangle(width=0.9, height=ax.c2p(0, archive.TINSLEY_2016.data["high_confidence"])[1]
-                           - ax.c2p(0, 0.45)[1], stroke_width=0, fill_color=YOU, fill_opacity=0.6).move_to(
-            ax.c2p(0.75, 0.45), aligned_edge=DOWN)
+                           - ax.c2p(0, 0.5)[1], stroke_width=0, fill_color=YOU, fill_opacity=0.6).move_to(
+            ax.c2p(0.75, 0.5), aligned_edge=DOWN)
         l1 = label(r"all", font_size=22, color=GREY_A).next_to(bar_all, DOWN, buff=0.12)
         l2 = label(r"``sure''", font_size=22, color=GREY_A).next_to(bar_hi, DOWN, buff=0.12)
         ch = label(r"chance", font_size=20, color=GREY_B).next_to(ax.c2p(1, 0.5), RIGHT, buff=0.1)

@@ -94,7 +94,7 @@ class Macro2(VoiceoverScene):
                    ylabel=r"reservation wage", xfmt=lambda x: f"{x:.0f}", yfmt=lambda y: f"{y:.2f}", font_size=14)
         bars = VGroup()
         for x, r in zip(xs, r_by_time):
-            p0, p1 = ax.ax.c2p(x - 0.32, 0.7), ax.ax.c2p(x + 0.32, r)
+            p0, p1 = ax.ax.c2p(x - 0.32, r - 0.002), ax.ax.c2p(x + 0.32, r + 0.002)     # a level, not a bar: the axis starts at 0.70
             bars.add(Rectangle(width=p1[0] - p0[0], height=p1[1] - p0[1], fill_color=MACRO if x < D else ERR,
                                fill_opacity=0.8, stroke_width=0).move_to((p0 + p1) / 2))
         forever = DashedLine(ax.ax.c2p(-0.6, M["res_inf"]), ax.ax.c2p(D + 0.6, M["res_inf"]), color=GREY_B,
@@ -122,10 +122,10 @@ class Macro2(VoiceoverScene):
         ) as vo:
             self.play(FadeIn(ax), FadeIn(forever), FadeIn(fl))
             vo.wait_until("a")
-            self.play(LaggedStart(*[GrowFromEdge(b_, DOWN) for b_ in bars[:-1]], lag_ratio=0.2), FadeIn(side[0]),
+            self.play(LaggedStart(*[GrowFromEdge(b_, LEFT) for b_ in bars[:-1]], lag_ratio=0.2), FadeIn(side[0]),
                       run_time=2.5)
             vo.wait_until("b")
-            self.play(GrowFromEdge(bars[-1], DOWN), FadeIn(side[1]))
+            self.play(GrowFromEdge(bars[-1], LEFT), FadeIn(side[1]))
             vo.wait_until("c")
             self.play(FadeIn(axh), Create(hl), FadeIn(hd), FadeIn(side[2]), run_time=1.5)
         self.clear_scene()

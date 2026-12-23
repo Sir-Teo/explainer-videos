@@ -67,7 +67,8 @@ class Surprisal(VoiceoverScene):
         B = axes([0, len(words)], [300, 420], x_length=11.0, y_length=1.9, xticks=[], yticks=[300, 350, 400],
                  yfmt=lambda v: f"{v:.0f}", ylabel=r"reading time, \ ms", center=[0.3, -1.4, 0], font_size=15)
         sb = VGroup(*[bars(A.ax, [k + 0.5], [s], STAT, 0.6) for k, s in enumerate(surp)])
-        rb = VGroup(*[bars(B.ax, [k + 0.5], [r], WORD, 0.6) for k, r in enumerate(rt)])
+        rb = VGroup(*[Rectangle(width=0.5, height=0.09, stroke_width=0, fill_color=WORD, fill_opacity=0.95).move_to(
+            B.ax.c2p(k + 0.5, r)) for k, r in enumerate(rt)])      # levels, not bars: the axis starts at 300 ms
         wl = VGroup(*[label(rf"\emph{{{w}}}", font_size=24).move_to([B.ax.c2p(k + 0.5, 300)[0], 0.3, 0])
                       for k, w in enumerate(words)])
         note = label(rf"Natural Stories, \ story 1; \ mean of about {d['readers_median']:.0f} readers per word; \ "
@@ -88,7 +89,7 @@ class Surprisal(VoiceoverScene):
             self.play(FadeIn(A), LaggedStart(*[GrowFromEdge(b, DOWN) for b in sb], lag_ratio=0.1), run_time=2)
             self.play(Indicate(wl[jw], color=STAT))
             vo.wait_until("b")
-            self.play(FadeIn(B), LaggedStart(*[GrowFromEdge(b, DOWN) for b in rb], lag_ratio=0.1), run_time=2)
+            self.play(FadeIn(B), LaggedStart(*[GrowFromEdge(b, LEFT) for b in rb], lag_ratio=0.1), run_time=2)
             vo.wait_until("c")
         self.clear_scene()
 

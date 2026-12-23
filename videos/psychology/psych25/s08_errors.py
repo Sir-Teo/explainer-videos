@@ -70,12 +70,12 @@ class Errors(VoiceoverScene):
         d = load("variability")
         head = heading(r"Trials are not all alike")
         cases = [r"no variability", r"drift varies", r"start varies"]
-        A = axes([0, 3], [0.2, 0.38], x_length=6.0, y_length=3.4, xticks=[], yticks=[0.2, 0.25, 0.3, 0.35],
+        A = axes([0, 3], [0, 0.38], x_length=6.0, y_length=3.4, xticks=[], yticks=[0, 0.1, 0.2, 0.3],
                  yfmt=lambda v: f"{1000 * v:.0f}", ylabel=r"mean decision time, \ ms", center=[-3.2, 0.3, 0],
                  font_size=16)
         bc = VGroup(*[bars(A.ax, [k + 0.32], [v], MODEL, 0.3) for k, v in enumerate(d["mean_correct"])])
         be = VGroup(*[bars(A.ax, [k + 0.68], [v], LOST, 0.3) for k, v in enumerate(d["mean_error"])])
-        cl = VGroup(*[label(c, font_size=18, color=GREY_A).next_to(A.ax.c2p(k + 0.5, 0.2), DOWN, buff=0.12)
+        cl = VGroup(*[label(c, font_size=18, color=GREY_A).next_to(A.ax.c2p(k + 0.5, 0), DOWN, buff=0.12)
                       for k, c in enumerate(cases)])
         key = legend([(MODEL, r"correct"), (LOST, r"errors")], font_size=17).move_to(A.ax.c2p(0.5, 0.365))
         mc, me = d["mean_correct"], d["mean_error"]

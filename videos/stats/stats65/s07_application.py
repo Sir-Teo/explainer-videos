@@ -51,8 +51,8 @@ class Application(LectureMixin, StatsScene):
     def chart(self):
         d = load("nhanes")
         meth = ["none", "oracle", "estimated"]
-        A = axes([-0.6, 1.6], [0.5, 1.0], x_length=6.8, y_length=4.4, xlabel=r"", ylabel=r"coverage of the 90\% interval, \ 200 draws",
-                 xticks=None, yticks=[0.5, 0.6, 0.7, 0.8, 0.9, 1.0], yfmt=lambda v: f"{100 * v:.0f}\\%", center=[-2.6, 0.3, 0])
+        A = axes([-0.6, 1.6], [0, 1.0], x_length=6.8, y_length=4.4, xlabel=r"", ylabel=r"coverage of the 90\% interval, \ 200 draws",
+                 xticks=None, yticks=[0, 0.2, 0.4, 0.6, 0.8, 1.0], yfmt=lambda v: f"{100 * v:.0f}\\%", center=[-2.6, 0.3, 0])
         ax = A.ax
         nom = DashedLine(ax.c2p(-0.6, 0.9), ax.c2p(1.6, 0.9), color=GREY_B, stroke_width=2)
         groups = VGroup()
@@ -61,12 +61,12 @@ class Application(LectureMixin, StatsScene):
             for k, m in enumerate(meth):
                 v = d[key][m]
                 x = gi + (k - 1) * 0.26
-                b = Rectangle(width=0.22, height=ax.c2p(0, v)[1] - ax.c2p(0, 0.5)[1], stroke_width=0, fill_color=METHC[m], fill_opacity=0.85)
-                b.move_to(ax.c2p(x, 0.5), aligned_edge=DOWN)
+                b = Rectangle(width=0.22, height=ax.c2p(0, v)[1] - ax.c2p(0, 0)[1], stroke_width=0, fill_color=METHC[m], fill_opacity=0.85)
+                b.move_to(ax.c2p(x, 0), aligned_edge=DOWN)
                 g.add(VGroup(b, label(rf"{100 * v:.0f}", font_size=18, color=METHC[m]).next_to(b, UP, buff=0.06)))
             groups.add(g)
-        ticks = VGroup(label(r"under 65", font_size=22, color=GREY_A).next_to(ax.c2p(0, 0.5), DOWN, buff=0.2),
-                       label(r"65 and over", font_size=22, color=GREY_A).next_to(ax.c2p(1, 0.5), DOWN, buff=0.2))
+        ticks = VGroup(label(r"under 65", font_size=22, color=GREY_A).next_to(ax.c2p(0, 0), DOWN, buff=0.2),
+                       label(r"65 and over", font_size=22, color=GREY_A).next_to(ax.c2p(1, 0), DOWN, buff=0.2))
         c = d["coverage"]
         side = side_groups([
             [(rf"red: \ no weights, \ {100 * c['none']:.1f}\% overall", NAIVEC)],

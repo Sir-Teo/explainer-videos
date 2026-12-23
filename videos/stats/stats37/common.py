@@ -53,6 +53,15 @@ def bars_at(ax, xs, hs, width, color, opacity=0.8, highlight=None, hcolor=None):
         g.add(Rectangle(width=w, height=hh, stroke_width=0, fill_color=c, fill_opacity=opacity).move_to(ax.c2p(x, y0), aligned_edge=DOWN))
     return g
 
+
+def levels_at(ax, xs, hs, width, color, highlight=None, hcolor=None):
+    """Short marks at the values, for an axis that does not start at zero, where a bar's length would mislead."""
+    w = ax.c2p(width, hs[0])[0] - ax.c2p(0, hs[0])[0]
+    return VGroup(*[Rectangle(width=w, height=0.1, stroke_width=0, fill_opacity=0.95,
+                              fill_color=hcolor if highlight and i in highlight else color).move_to(ax.c2p(x, h))
+                    for i, (x, h) in enumerate(zip(xs, hs))])
+
+
 FIT = S.FIT
 RES = S.RESID
 HIT, MISS = S.KEPT, S.BROKEN

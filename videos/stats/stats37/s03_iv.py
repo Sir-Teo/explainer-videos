@@ -3,7 +3,6 @@ from __future__ import annotations
 from explainer.industry import draw as D
 from explainer import storyboard as B
 
-import numpy as np
 
 from videos.stats.stats37.common import *  # noqa: F403
 
@@ -82,8 +81,8 @@ class Instruments(StatsScene):
                  xticks=[1, 2, 3, 4], yticks=[6.92, 6.94, 6.96], yfmt=lambda v: f"{v:.2f}", center=[2.6, 0.3, 0])
         sch = [bq[str(j)]["school"] for j in (1, 2, 3, 4)]
         wag = [bq[str(j)]["wage"] for j in (1, 2, 3, 4)]
-        b1 = bars_at(A.ax, [1, 2, 3, 4], sch, 0.6, Y1C, opacity=0.8, highlight=[0], hcolor=IVC)
-        b2 = bars_at(B.ax, [1, 2, 3, 4], wag, 0.6, Y0C, opacity=0.8, highlight=[0], hcolor=IVC)
+        b1 = levels_at(A.ax, [1, 2, 3, 4], sch, 0.6, Y1C, highlight=[0], hcolor=IVC)
+        b2 = levels_at(B.ax, [1, 2, 3, 4], wag, 0.6, Y0C, highlight=[0], hcolor=IVC)
         foot = fit_rows(VGroup(
             label(r"born January--March: \ older at school entry, \ reach the leaving age with less schooling", font_size=22, color=IVC),
             label(r"axes zoomed: \ the differences are a tenth of a year and one percent of wages", font_size=20, color=GREY_B),

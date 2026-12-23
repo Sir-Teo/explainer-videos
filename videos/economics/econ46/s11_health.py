@@ -177,15 +177,15 @@ class Health(VoiceoverScene):
     def distance(self):
         Th = load("thornton")
         labs = [r"under 1 km", r"1--2 km", r"2--3 km", r"3--5 km"]
-        ax = plane([-0.5, 3.5], [0.5, 0.8], center=LEFT * 1.8 + DOWN * 0.35, x_length=7.0, y_length=4.2, xticks=[],
-                   yticks=[0.5, 0.6, 0.7, 0.8], ylabel=r"share who collected their result",
+        ax = plane([-0.5, 3.5], [0, 0.8], center=LEFT * 1.8 + DOWN * 0.35, x_length=7.0, y_length=4.2, xticks=[],
+                   yticks=[0, 0.2, 0.4, 0.6, 0.8], ylabel=r"share who collected their result",
                    yfmt=lambda v: f"{100 * v:.0f}\\%", font_size=14)
         bars = VGroup()
         for i, (nm, r) in enumerate(zip(labs, Th["dist_rates"])):
-            p0, p1 = ax.ax.c2p(i - 0.3, 0.5), ax.ax.c2p(i + 0.3, r)
+            p0, p1 = ax.ax.c2p(i - 0.3, 0), ax.ax.c2p(i + 0.3, r)
             rect = Rectangle(width=p1[0] - p0[0], height=p1[1] - p0[1], stroke_width=0, fill_color=TOWN,
                              fill_opacity=0.85).move_to((p0 + p1) / 2)
-            bars.add(VGroup(rect, label(nm, font_size=14, color=WHITE).next_to(ax.ax.c2p(i, 0.5), DOWN, buff=0.12),
+            bars.add(VGroup(rect, label(nm, font_size=14, color=WHITE).next_to(ax.ax.c2p(i, 0), DOWN, buff=0.12),
                             label(rf"{100 * r:.0f}\%", font_size=15, color=WHITE).next_to(rect, UP, buff=0.05)))
         side = VGroup(
             flush(r"the clinics were \\ placed at random too", font_size=18, color=WHITE),

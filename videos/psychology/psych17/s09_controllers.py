@@ -1,9 +1,7 @@
 from __future__ import annotations
 
-from explainer.industry import draw as D
 from explainer import storyboard as B
 
-import numpy as np
 
 from explainer.ai.viz import level
 from videos.psychology.psych17.common import *  # noqa: F403
@@ -119,19 +117,19 @@ class Controllers(VoiceoverScene):
         panels = VGroup()
         for k, (name, title, col) in enumerate((("model_free", r"model-free", MF), ("model_based", r"model-based", MB),
                                                 ("hybrid", r"a mixture, \ $w = 0.5$", YOU))):
-            A = axes([0, 4], [0.3, 1.0], x_length=3.4, y_length=2.6, xticks=[], yticks=[0.4, 0.6, 0.8, 1.0],
+            A = axes([0, 4], [0, 1.0], x_length=3.4, y_length=2.6, xticks=[], yticks=[0, 0.5, 1.0],
                      ylabel=r"P(stay)" if k == 0 else "", center=[-4.4 + 4.4 * k, 0.4, 0], font_size=16)
             first_A = A if k == 0 else first_A
             level(A, first_A)
-            bars = VGroup()  # bars start at the axis floor, 0.3
+            bars = VGroup()
             for x, v, j in zip([0.6, 1.4, 2.6, 3.4], d[name], range(4)):
-                h = A.ax.c2p(0, v)[1] - A.ax.c2p(0, 0.3)[1]
+                h = A.ax.c2p(0, v)[1] - A.ax.c2p(0, 0)[1]
                 bars.add(Rectangle(width=0.62, height=max(h, 0.01), stroke_width=0,
                                    fill_color=col if j % 2 == 0 else GREY_B, fill_opacity=0.85)
-                         .move_to(A.ax.c2p(x, 0.3), aligned_edge=DOWN))
+                         .move_to(A.ax.c2p(x, 0), aligned_edge=DOWN))
             t = label(title, font_size=23, color=col).next_to(A.ax, UP, buff=0.15)
-            xl = VGroup(label(r"rewarded", font_size=17, color=GREY_A).move_to(A.ax.c2p(1.0, 0.3) + DOWN * 0.25),
-                        label(r"not", font_size=17, color=GREY_A).move_to(A.ax.c2p(3.0, 0.3) + DOWN * 0.25))
+            xl = VGroup(label(r"rewarded", font_size=17, color=GREY_A).move_to(A.ax.c2p(1.0, 0) + DOWN * 0.25),
+                        label(r"not", font_size=17, color=GREY_A).move_to(A.ax.c2p(3.0, 0) + DOWN * 0.25))
             panels.add(VGroup(A, bars, t, xl))
         lg = legend([(WHITE, r"coloured: \ after a common transition"), (GREY_B, r"grey: \ after a rare one")],
                     font_size=19).arrange(RIGHT, buff=0.6).next_to(panels, DOWN, buff=0.35)

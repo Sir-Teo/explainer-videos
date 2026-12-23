@@ -22,10 +22,10 @@ class Meese(VoiceoverScene):
             for j, (mname, col) in enumerate(models):
                 x = g + 1 + (j - 1) * 0.25
                 v = M[key]["ratio"][mname]
-                p0, p1 = ax.ax.c2p(x - 0.1, 0.9), ax.ax.c2p(x + 0.1, v)
+                p0, p1 = ax.ax.c2p(x - 0.1, min(v, 1.0) - 0.0012), ax.ax.c2p(x + 0.1, max(v, 1.0) + 0.0012)   # from one: no better, no worse
                 bars.add(Rectangle(width=p1[0] - p0[0], height=p1[1] - p0[1], fill_color=col, fill_opacity=0.85,
                                    stroke_width=0).move_to((p0 + p1) / 2))
-                labs.add(label(rf"{v:.3f}", font_size=13, color=col).next_to(bars[-1], UP, buff=0.04))
+                labs.add(label(rf"{v:.3f}", font_size=13, color=col).next_to(bars[-1], UP if v >= 1 else DOWN, buff=0.04))
             nms.add(label(nm, font_size=16, color=GREY_A).next_to(ax.ax.c2p(g + 1, 0.9), DOWN, buff=0.12))
         key = VGroup(*[label(m, font_size=16, color=c) for m, c in models]).arrange(RIGHT, buff=0.4).next_to(
             ax, UP, buff=0.15)
@@ -65,7 +65,7 @@ class Meese(VoiceoverScene):
             for mk, j in (("a", 0), ("p", 1), ("r", 2)):
                 if mk != "a":
                     vo.wait_until(mk)
-                self.play(LaggedStart(*[GrowFromEdge(b, DOWN) for b in bars[j::3]], lag_ratio=0.2), run_time=1.2)
+                self.play(LaggedStart(*[GrowFromCenter(b) for b in bars[j::3]], lag_ratio=0.2), run_time=1.2)
             vo.wait_until("b")
             self.play(LaggedStart(*[FadeIn(lb) for lb in labs], lag_ratio=0.08), run_time=1.5)
             vo.wait_until("c")

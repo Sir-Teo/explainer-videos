@@ -44,14 +44,14 @@ class Goodfit(VoiceoverScene):
     def ppc(self):
         d = load("ppc")
         head = heading(r"Does the model make the effect?")
-        A = axes([0.3, 2.7], [0.5, 1.0], x_length=4.8, y_length=3.2, xticks=None, yticks=[0.5, 0.75, 1.0],
+        A = axes([0.3, 2.7], [0, 1.0], x_length=4.8, y_length=3.2, xticks=None, yticks=[0, 0.5, 1.0],
                  yfmt=lambda v: f"{v:g}", ylabel=r"P(stay)", center=[-3.5, 0.3, 0], font_size=13)
         xs = np.array([1, 2])
         b0 = bars(A.ax, xs - 0.22, d["obs"], [WHITE] * 2, width=0.2)
         b1 = bars(A.ax, xs, d["pred_q"], [AUTH] * 2, width=0.2)
         b2 = bars(A.ax, xs + 0.22, d["pred_persev"], [GOOD] * 2, width=0.2)
-        names = VGroup(label(r"after a win", font_size=14, color=GREY_A).next_to(A.ax.c2p(1, 0.5), DOWN, buff=0.1),
-                       label(r"after a loss", font_size=14, color=GREY_A).next_to(A.ax.c2p(2, 0.5), DOWN, buff=0.1))
+        names = VGroup(label(r"after a win", font_size=14, color=GREY_A).next_to(A.ax.c2p(1, 0), DOWN, buff=0.1),
+                       label(r"after a loss", font_size=14, color=GREY_A).next_to(A.ax.c2p(2, 0), DOWN, buff=0.1))
         key = VGroup(label(r"data", font_size=18, color=WHITE), label(r"Q-learner", font_size=18, color=AUTH),
                      label(r"with perseveration", font_size=18, color=GOOD)).arrange(RIGHT, buff=0.3).next_to(A, UP, buff=0.3)
         rows = rows_of([

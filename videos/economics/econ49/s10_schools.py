@@ -59,18 +59,18 @@ class Schools(VoiceoverScene):
         S = load("star")
         qs = np.array(S["qs"])
         gap = np.array(S["q_small"]) - np.array(S["q_regular"])
-        axL = plane([0, 3], [40, 60], center=LEFT * 4.0 + DOWN * 0.35, x_length=3.8, y_length=4.2, xticks=[],
-                    yticks=[40, 45, 50, 55, 60], ylabel=r"average percentile", yfmt=lambda v: f"{v:.0f}",
+        axL = plane([0, 3], [0, 60], center=LEFT * 4.0 + DOWN * 0.35, x_length=3.8, y_length=4.2, xticks=[],
+                    yticks=[0, 20, 40, 60], ylabel=r"average percentile", yfmt=lambda v: f"{v:.0f}",
                     font_size=13)
         bars = VGroup()
         for i, (t, col) in enumerate((("small", SMALL), ("regular", REGULAR), ("regular+aide", GREY_A))):
             v = S["means"][t]
-            p0, p1 = axL.ax.c2p(i + 0.2, 40), axL.ax.c2p(i + 0.8, v)
+            p0, p1 = axL.ax.c2p(i + 0.2, 0), axL.ax.c2p(i + 0.8, v)
             r = Rectangle(width=p1[0] - p0[0], height=p1[1] - p0[1], stroke_width=0, fill_color=col,
                           fill_opacity=0.85).move_to((p0 + p1) / 2)
             bars.add(VGroup(r, label(f"{v:.1f}", font_size=14, color=WHITE).next_to(r, UP, buff=0.05),
                             label(t.replace("regular+aide", r"with \\ an aide"), font_size=14,
-                                  color=col).next_to(axL.ax.c2p(i + 0.5, 40), DOWN, buff=0.15)))
+                                  color=col).next_to(axL.ax.c2p(i + 0.5, 0), DOWN, buff=0.15)))
         axR = plane([0, 1], [-2, 12], center=RIGHT * 0.9 + DOWN * 0.35, x_length=4.6, y_length=4.2,
                     xticks=[0, 0.25, 0.5, 0.75, 1.0], yticks=[0, 5, 10], xlabel=r"pupils ranked, \ lowest to highest",
                     ylabel=r"small minus regular, \ percentile points", xfmt=lambda v: f"{100 * v:.0f}\\%",
