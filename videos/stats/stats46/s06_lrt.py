@@ -133,7 +133,7 @@ class LRT(StatsScene):
             B.storyboard(self, vo, "abcde", [
                 B.Panel(B.pic("crash"), r"sometimes it fails outright"),
                 B.Panel(B.pair(B.pic("bell"), B.say_("?", "#FF7A7A"), B.pic("bell"), h=2.2, w=3.0, buff=0.6), r"one hump or two? the statistic grows forever"),
-                B.Panel(B.pair(B.pic("bump_dent"), B.pic("calendar"), h=2.6, w=3.6, buff=0.7), r"when did it change? the same disease"),
+                B.Panel(B.pair(B.pic("calendar"), B.say_("?", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"when did it change? the same disease"),
                 B.Panel(B.pair(B.say_(r"$k$", "#B79CFF"), B.pic("growth_line"), h=2.6, w=3.6, buff=0.7), r"too many constraints: it drifts"),
                 B.Panel(B.pair(B.pic("shuffle"), B.say_("?", "#FF9F43"), h=2.6, w=3.6, buff=0.7), r"simulate, but check that it's allowed"),
             ])

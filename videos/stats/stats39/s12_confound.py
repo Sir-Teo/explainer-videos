@@ -143,7 +143,7 @@ class Confounding(StatsScene):
             " identify a causal effect."
         ) as vo:
             B.storyboard(self, vo, "abcd", [
-                B.Panel(B.pair(B.pic("world"), B.crossed(B.pic("world")), h=2.6, w=3.6, buff=0.7), r"a popular fix: forbid them to compete"),
+                B.Panel(B.pair(B.people(1, "#5AC8FA"), B.crossed(B.pic("swap")), B.people(1, "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"a popular fix: forbid them to compete"),
                 B.Panel(B.pair(B.crossed(B.pic("shield_check")), B.say_(r"$\hat\beta$", "#FF7A7A"), h=2.6, w=3.6, buff=0.7), r"it hands every shared pattern to the exposure"),
                 B.Panel(B.pair(B.crossed(B.pic("repeat")), B.pic("megaphone"), h=2.6, w=3.6, buff=0.7), r"later work: don't"),
                 B.Panel(B.then(B.pair(B.pic("wave")), B.pair(B.pic("ruler"))), r"instead: use only the fine-scale variation"),

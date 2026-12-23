@@ -163,7 +163,7 @@ class Products(StatsScene):
             B.storyboard(self, vo, "abcd", [
                 B.Panel(B.pair(B.pic("dice"), B.say_(r"$\times$", "#5AC8FA"), B.pic("dice"), B.say_(r"$\times$", "#5AC8FA"), B.pic("dice"), h=1.9, w=2.4), r"independent draws: multiply their laws"),
                 B.Panel(B.say_(r"$\prod_i f_\theta(x_i)$", "#FF7A7A"), r"their density: the likelihood"),
-                B.Panel(B.say_(r"$\frac{dP_\theta}{d\mu}$", "#4CD98A"), r"in general, a density against a fixed measure"),
+                B.Panel(B.pair(B.say_(r"$dP_\theta\,/\,d\mu$", "#4CD98A"), B.pic("ruler"), h=2.6, w=3.6, buff=0.7), r"in general, a density against a fixed measure"),
                 B.Panel(B.pair(B.pic("blocks_tower"), B.pic("ruler"), B.pic("hourglass"), h=2.2, w=3.0, buff=0.6), r"one definition: counts, sizes, survival times"),
             ])
         self.clear_scene()

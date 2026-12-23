@@ -185,7 +185,7 @@ class Ramsey(VoiceoverScene):
             B.storyboard(self, vo, "abcdef", [
                 B.Panel(B.pair(B.people(1, "#5AC8FA"), D.sailboat(), B.say_("?", "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"what does the island choose?"),
                 B.Panel(B.pair(B.say_(r"$r = \rho + \theta g$", "#FF7A7A"), B.pic("hourglass"), B.pic("growth_line"), h=2.2, w=3.0, buff=0.6), r"interest pays for impatience and for growth"),
-                B.Panel(B.say_(rf"{100 * r['r_ss']:.0f}\%", "#4CD98A"), r"the interest rate it settles at"),
+                B.Panel(B.pair(B.pic("coins_up"), B.say_(rf"{100 * r['r_ss']:.0f}\%", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"the interest rate it settles at"),
                 B.Panel(B.pair(D.gear(), B.say_(rf"{r['k_ss']:.2f}", "#B79CFF"), B.say_(r"$<$", "#B79CFF"), B.say_(rf"{r['k_gold']:.2f}", "#B79CFF"), h=1.9, w=2.4), r"less capital than the golden rule's"),
                 B.Panel(B.pair(B.pic("piggy"), B.say_(rf"{100 * r['s_ramsey']:.0f}\%", "#FF9F43"), h=2.6, w=3.6, buff=0.7), r"saved, not a third"),
                 B.Panel(B.pair(B.pic("clock"), B.pic("barrier"), h=2.6, w=3.6, buff=0.7), r"impatience stops them short, never beyond"),
