@@ -32,12 +32,12 @@ def run(seed=0):
             ", ".join(f"{100 * r['algorithm']:.1f} vs {100 * r['judges']:.1f}" for r in K["rows"]))
     lab.row("filling in the detained's outcomes: naive against true failures per 100",
             f"{100 * K['naive']:.1f} against {100 * K['truth']:.1f}")
-    T = L.targeting(seed=64 + seed)
+    T = L.targeting(n=12000, trial=2500, seed=64 + seed)
     lab.row("a job programme, unemployment averted per 100 places: random, by risk, by estimated effect, best",
             ", ".join(f"{T['per100'][k]:.1f}" for k in ("at random", "highest risk", "largest effect (estimated)",
                                                          "largest effect (truth)")))
-    D = L.dml_study(reps=8, seed=64 + seed)
-    lab.row("double ML over 8 samples: no controls, linear controls, plug-in, double ML (truth 1)",
+    D = L.dml_study(n=600, reps=4, seed=64 + seed)
+    lab.row("double ML over 4 samples: no controls, linear controls, plug-in, double ML (truth 1)",
             ", ".join(f"{D[k]['mean']:.2f}" for k in ("no controls", "linear controls", "plug-in ML", "double ML")))
     X = L.text_measure(reps=200, seed=64 + seed)
     lab.row("the share of layoff news (truth 12%): classifier; hand labels and PPI with their interval widths",
@@ -46,8 +46,8 @@ def run(seed=0):
     E = L.euler_net(seed=64 + seed)
     assert E["max_err"] < 0.01                                   # Brock and Mirman's closed form, found
     lab.row("the Euler network's saving rate against alpha beta", f"largest gap {E['max_err']:.5f}")
-    A = L.pricing_agents(sessions=3, seed=seed)
-    lab.row("Q-learning price setters: profit gain in three sessions (0 Nash, 1 monopoly)",
+    A = L.pricing_agents(sessions=2, seed=seed)
+    lab.row("Q-learning price setters: profit gain in two sessions (0 Nash, 1 monopoly)",
             ", ".join(f"{r['gain']:.2f}" for r in A["rows"]))
     F = L.fairness()
     lab.row("a calibrated score, two groups: false positive and false negative rates",

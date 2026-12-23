@@ -396,8 +396,7 @@ def pricing_agents(sessions: int = 8, beta: float = 2e-5, seed: int = 0) -> dict
         r = io.q_learning(beta=beta, max_iter=800_000, stable=50_000, seed=seed + s)
         rows.append({"prices": [float(x) for x in r["prices"]], "gain": float(r["gain"]),
                      "iterations": int(r["iterations"])})
-    r0 = io.q_learning(beta=beta, max_iter=800_000, stable=50_000, seed=seed)
-    return {"rows": rows, "nash": float(np.ravel(r0["nash"])[0]), "monopoly": float(np.ravel(r0["monopoly"])[0]),
+    return {"rows": rows, "nash": float(np.ravel(r["nash"])[0]), "monopoly": float(np.ravel(r["monopoly"])[0]),
             "mean_gain": float(np.mean([x["gain"] for x in rows]))}
 
 
