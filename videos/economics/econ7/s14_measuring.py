@@ -88,7 +88,7 @@ class Measuring(VoiceoverScene):
             scale_l.add(label(rf"stakes $\times${s}", font_size=19, color=GREY_A).next_to(a.c2p(i + 0.5, 0), DOWN,
                                                                                        buff=0.15))
         neutral = DashedLine(a.c2p(0, 4), a.c2p(4, 4), color=GREY_C, stroke_width=1.5)
-        nl = label(r"risk neutral", font_size=17, color=GREY_C).next_to(a.c2p(0, 4), UP, buff=0.05).shift(RIGHT * 0.55)
+        nl = label(r"risk \\ neutral", font_size=17, color=GREY_B).next_to(a.c2p(4, 4), RIGHT, buff=0.1)
         leg = VGroup(label(r"real money", font_size=20, color=SAFE), label(r"hypothetical", font_size=20,
                                                                            color=GREY_B)).arrange(RIGHT, buff=0.4).next_to(
             ax, UP, buff=0.1)

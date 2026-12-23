@@ -48,9 +48,13 @@ class SimpleFS(WatchScene):
             "would be invisible."
         ) as vo:
             self.play(FadeIn(head), FadeIn(bar), FadeIn(counts), FadeIn(foot))
-            for mk, r in zip("abcde", rows):
+            spots = [bar[0], VGroup(bar[1], bar[2]), bar[3], bar[4], bar[5]]     # the part of the bar each line names
+            here = Triangle(fill_color=WHITE, fill_opacity=1, stroke_width=0).scale(0.16).rotate(PI)
+            here.next_to(spots[0], UP, buff=0.08)
+            for k, (mk, r) in enumerate(zip("abcde", rows)):
                 vo.wait_until(mk)
-                self.play(FadeIn(r))
+                move = here.animate.next_to(spots[k], UP, buff=0.08) if k else FadeIn(here, shift=DOWN * 0.2)
+                self.play(FadeIn(r), move, Indicate(spots[k], color=parts[(0, 1, 3, 4, 5)[k]][2], scale_factor=1.12))
         self.wait(0.3)
         self.clear_scene()
 

@@ -1,10 +1,4 @@
 {
- "attention also runs out in time": "注意在时间上也有限度",
- "which machine would you play?": "你会选哪一台？",
- "what does a group not say?": "一个小组没有说出什么？",
- "each member holds one piece, 1985": "每人手里只有一块，1985",
- "they talk about what all of them know": "他们谈的是人人已知的事",
- "people listen to the near": "人们只听相近的意见",
  "strings": {
   "1.\\ Kant's Wager": "1.\\ 康德的赌局",
   "Kant's Wager": "康德的赌局",
@@ -34182,7 +34176,13 @@
   "sum of the item variances": "各题方差之和",
   "variance of the total": "总分的方差",
   "a hit: \\\\ $+0.34$": "命中： \\\\ $+0.34$",
-  "a miss: \\\\ $-0.51$": "脱靶： \\\\ $-0.51$"
+  "a miss: \\\\ $-0.51$": "脱靶： \\\\ $-0.51$",
+  "attention also runs out in time": "注意在时间上也有限度",
+  "which machine would you play?": "你会选哪一台？",
+  "what does a group not say?": "一个小组没有说出什么？",
+  "each member holds one piece, 1985": "每人手里只有一块，1985",
+  "they talk about what all of them know": "他们谈的是人人已知的事",
+  "people listen to the near": "人们只听相近的意见"
  },
  "patterns": []
 }

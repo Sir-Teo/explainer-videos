@@ -68,10 +68,10 @@ class Selective(VoiceoverScene):
         d = load("selective")
         head = heading(r"17 people, \ fitted")
         par = d["params"]
-        A = axes([0.6, 2.4], [0.6, 2.4], x_length=3.8, y_length=3.8, xticks=[1.0, 1.5, 2.0], yticks=[1.0, 1.5, 2.0],
+        A = axes([0.6, 3.0], [0.6, 3.0], x_length=3.8, y_length=3.8, xticks=[1.0, 2.0, 3.0], yticks=[1.0, 2.0, 3.0],
                  xfmt=lambda v: f"{v:.1f}", yfmt=lambda v: f"{v:.1f}", xlabel=r"bound $a$, \ ``be accurate''",
                  ylabel=r"bound $a$, \ ``be fast''", center=[-4.4, -0.2, 0], font_size=15)
-        diag = DashedLine(A.ax.c2p(0.6, 0.6), A.ax.c2p(2.4, 2.4), color=GREY_D)
+        diag = DashedLine(A.ax.c2p(0.6, 0.6), A.ax.c2p(3.0, 3.0), color=GREY_D)
         pts = scatter(A.ax, par[:, 1, 1], par[:, 0, 1], BOUND, 0.08, 1)
         names = [r"bound", r"drift", r"bound, $t_0$", r"all three"]
         B = axes([0, 4], [0, 12], x_length=3.8, y_length=3.0, xticks=[], yticks=[0, 5, 10],

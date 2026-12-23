@@ -47,7 +47,7 @@ class Errors(VoiceoverScene):
             (r"the same people, \ the same words: \ a model with four numbers cannot do both", LOST),
         ], 5.4, 23, 0.36).move_to([3.7, 0.0, 0])
         tag = psyche_tag(r"open data: \ Wagenmakers et al. (2008); \ medians per person")
-        with self.voiceover(
+        with self.wide(), self.voiceover(
             "Chapter five ended with a puzzle. With the start halfway between the bounds, the model gives errors "
             "and correct answers exactly the same time. <bookmark mark='a'/> Here is the difference, error minus "
             "correct, for each of the seventeen people, in each kind of block. <bookmark mark='b'/> Told to be fast, "

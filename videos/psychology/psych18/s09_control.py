@@ -75,7 +75,7 @@ class Control(VoiceoverScene):
             labs.add(label(cond, font_size=16, color=col).next_to(ax.c2p(k + 0.5, 0), DOWN, buff=0.12))
         key = label(r"solid: \ name the ink; \ faint: \ read the word", font_size=16, color=GREY_A)
         key.next_to(ax.c2p(0, 800), RIGHT, buff=0.15).shift(DOWN * 0.12)
-        B = axes([450, 1150], [0, 600], x_length=4.4, y_length=1.7, xticks=[500, 800, 1100], yticks=[0, 300, 600],
+        B = axes([400, 900], [0, 620], x_length=4.4, y_length=1.7, xticks=[400, 600, 800], yticks=[0, 300, 600],
                  xlabel=r"RT quantile, \ ms", ylabel=r"incongruent $-$ congruent", center=[3.6, -1.75, 0], font_size=16)
         dc = VGroup(curve(B.ax, d["dx"], d["dy"], CONFLICT, 4), scatter(B.ax, d["dx"], d["dy"], CONFLICT, 0.06, 1))
         ptag = psyche_tag(r"\texttt{attention.stroop}: \ $v_{\text{ink}} = 2.5$, \ $v_{\text{word}} = 3$, \ $c = 0.6$")

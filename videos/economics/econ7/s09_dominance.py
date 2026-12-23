@@ -26,7 +26,7 @@ class Dominance(VoiceoverScene):
 
     def nets(self, keys, center=LEFT * 3.6 + UP * 1.6):
         d = load("dominance")
-        ax = plane([-1, 13], [0, 0.6], center=center, x_length=5.6, y_length=2.2, xticks=[0, 2, 4, 6, 8, 10, 12],
+        ax = plane([-1, 13], [0, 0.76], center=center, x_length=5.6, y_length=2.2, xticks=[0, 2, 4, 6, 8, 10, 12],
                    yticks=[0, 0.25, 0.5], xlabel=r"", ylabel=r"chance", font_size=15)
         offs = {1: [0.0], 2: [-0.17, 0.17]}[len(keys)]
         g = VGroup(*[bars(ax, d[k]["x"], d[k]["p"], NET_COLOR[k], dx=o, width=0.32) for k, o in zip(keys, offs)])
@@ -44,7 +44,7 @@ class Dominance(VoiceoverScene):
         F1 = path(cx, grid, np.array(d["better"]["F"]), color=NET_COLOR["better"], width=3, smooth=False)
         legend = VGroup(*[label(rf"{NET_NAME[k]}: \ " + r", ".join(f"{x}" for x in d[k]["x"]) + r" fish",
                                 font_size=20, color=NET_COLOR[k]) for k in ("old", "better")]).arrange(
-            DOWN, aligned_edge=LEFT, buff=0.1).move_to(ax.ax.c2p(13.0, 0.62), aligned_edge=UR)
+            DOWN, aligned_edge=LEFT, buff=0.1).move_to(ax.ax.c2p(13.0, 0.79), aligned_edge=UR)
         side = VGroup(
             label(r"first-order dominance:", font_size=27, color=SAFE),
             flush(r"the better net's CDF is nowhere above the old one's: \\ for every catch $c$, \ it is at least "
@@ -90,7 +90,7 @@ class Dominance(VoiceoverScene):
         I1 = path(cx, grid, np.array(d["spread"]["IF"]), color=NET_COLOR["spread"], width=3)
         legend = VGroup(*[label(rf"{NET_NAME[k]}: \ " + r", ".join(f"{x}" for x in d[k]["x"]) + r" fish",
                                 font_size=20, color=NET_COLOR[k]) for k in ("old", "spread")]).arrange(
-            DOWN, aligned_edge=LEFT, buff=0.1).move_to(ax.ax.c2p(13.0, 0.62), aligned_edge=UR)
+            DOWN, aligned_edge=LEFT, buff=0.1).move_to(ax.ax.c2p(13.0, 0.79), aligned_edge=UR)
         ce = d["ce"]
         side = VGroup(
             flush(r"the wide net: \ the same mean, 6 fish, \\ spread further: \ 0 or 12 on the edges", font_size=23,
