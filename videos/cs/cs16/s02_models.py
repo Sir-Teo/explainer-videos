@@ -79,14 +79,16 @@ class Models(WatchScene):
                    color=CODE).to_edge(LEFT, buff=0.7).shift(UP * 1.6)
         rows = [r for r in d["rows"] if r["step"] >= 8]
         ax = Axes(x_range=[8, rows[-1]["step"] + 1, 2], y_range=[-7, 1, 2], x_length=6.0, y_length=3.6,
-                  axis_config={"color": GREY_D, "include_numbers": False}).to_edge(RIGHT, buff=0.6).shift(DOWN * 0.4)
+                  axis_config={"color": GREY_D, "include_numbers": False, "include_tip": False},
+                  x_axis_config={"include_ticks": False}).to_edge(RIGHT, buff=0.6).shift(DOWN * 0.4)
+        ax.x_axis.shift(ax.c2p(8, -7) - ax.x_axis.n2p(8))        # time runs up from a tenth of a microsecond
         pts = [ax.c2p(r["step"], np.log10(max(r["seconds"], 1e-7))) for r in rows]
         line = VMobject(color=NO, stroke_width=3).set_points_as_corners(pts)
         dots = VGroup(*[Dot(p, radius=0.05, color=NO) for p in pts])
         yt = VGroup(*[label(t, font_size=15, color=GREY_B).next_to(ax.c2p(8, v), LEFT, buff=0.1)
                       for v, t in ((-6, r"1 $\mu$s"), (-3, r"1 ms"), (0, r"1 s"))])
         xt = VGroup(*[mono(str(k), 14, GREY_B).next_to(ax.c2p(k, -7), DOWN, buff=0.08) for k in (8,12,16,20)])
-        xl = label(r"squaring number", font_size=17, color=GREY_B).next_to(ax, DOWN, buff=0.2)
+        xl = label(r"squaring number", font_size=17, color=GREY_B).next_to(xt, DOWN, buff=0.12)
         yl = label(r"time for that one multiplication, \ CPython, \ this machine", font_size=17,
                    color=GREY_B).next_to(ax, UP, buff=0.1)
         last = d["rows"][-1]

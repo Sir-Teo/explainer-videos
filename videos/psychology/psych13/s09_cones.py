@@ -140,7 +140,7 @@ class Cones(VoiceoverScene):
     def three(self):
         d = load("cones")
         head = heading(r"A light is a spectrum; \ a colour is three numbers")
-        A = wl_axes([-3.4, 0.4, 0], y_length=2.8, x_length=5.8, ylabel=r"light reaching the eye")
+        A = wl_axes([-3.4, 0.75, 0], y_length=2.7, x_length=5.8, ylabel=r"light reaching the eye")
         ax = A.ax
         wl = d["wl"]
         light = d["light"] / d["light"].max()
@@ -159,7 +159,7 @@ class Cones(VoiceoverScene):
             (r"the eye keeps three: \ a 3-by-$N$ matrix times a vector", WHITE),
             (r"a projection from a space of many dimensions onto three: \ most of the information in the light is "
              r"thrown away, \ and lights that differ can land on the same three numbers", CENTRE),
-        ], 12.2, 26, 0.26).to_edge(DOWN, buff=0.85)
+        ], 12.2, 25, 0.2).to_edge(DOWN, buff=0.7)
         tag = psyche_tag(r"computed: \ daylight times a leaf's reflectance, \ through the cones")
         with self.voiceover(
             "So here's what colour is, to an eye. <bookmark mark='a'/> The light from a leaf in daylight is a "

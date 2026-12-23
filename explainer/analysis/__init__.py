@@ -386,6 +386,29 @@ def wrapped_label(text: str, max_width: float, font_size=22, color=WHITE) -> Tex
     return t
 
 
+def centred_label(text: str, max_width: float, font_size=22, color=WHITE) -> Tex:
+    """:func:`wrapped_label` for a line or two that stand alone under a title: centred, and broken near the middle
+    rather than with a word or two left over."""
+    whole = wrapped_label(text, max_width, font_size, color)
+    source = _zh(text)
+    if r"\\" in source or label(text, font_size=font_size).width <= max_width:
+        return whole
+    words, width = _tex_words(source), lambda s: label(s, font_size=font_size).width
+    lines = _wrapped_lines(words, max_width, width)
+    for share in (0.55, 0.65, 0.75, 0.85):
+        even = _wrapped_lines(words, share * max_width, width)
+        if len(even) == len(lines):
+            lines = even
+            break
+    if len(lines) == 1:
+        return whole
+    t = Tex(r"\begin{tabular}{@{}c@{}}" + r"\\".join(lines) + r"\end{tabular}", color=color, font_size=font_size)
+    if t.width > max_width:
+        t.width = max_width
+    t.prose = source
+    return t
+
+
 def _wrap(text: str, max_width: float, font_size=22, color=WHITE) -> Tex:
     t = label(text, font_size=font_size, color=color)
     if r"\\" in text:  # explicit line breaks: the lines flush left, as a paragraph

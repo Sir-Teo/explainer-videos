@@ -25,11 +25,11 @@ class Informative(VoiceoverScene):
         e = 10.0
         y, z = e + m + u, e + m + v
         ks = np.arange(1, n + 1)
-        top = plane([0.5, n + 0.5], [-4, 24], center=LEFT * 2.6 + UP * 1.25, x_length=7.4, y_length=2.5, xticks=[],
+        top = plane([0.5, n + 0.5], [-4, 24], center=LEFT * 2.6 + UP * 1.5, x_length=7.4, y_length=2.3, xticks=[],
                     yticks=[0, 10, 20], xlabel="", ylabel=r"harvest", font_size=14, yfmt=lambda v: f"{v:.0f}")
-        bot = plane([0.5, n + 0.5], [-14, 14], center=LEFT * 2.6 + DOWN * 2.0, x_length=7.4, y_length=2.5,
+        bot = plane([0.5, n + 0.5], [-14, 14], center=LEFT * 2.6 + DOWN * 2.0, x_length=7.4, y_length=2.3,
                     xticks=[1, 4, 8, 12, 16], yticks=[-10, 0, 10], xlabel=r"season",
-                    ylabel=r"Friday's less \\ the average", font_size=14, xfmt=lambda v: f"{v:.0f}",
+                    ylabel=r"Friday's less the average", font_size=14, xfmt=lambda v: f"{v:.0f}",
                     yfmt=lambda v: f"{v:.0f}")
         ly = path(top, ks, y, color=FRIDAY, width=3, smooth=False)
         lz = path(top, ks, z, color=NEIGHBOUR, width=3, smooth=False)

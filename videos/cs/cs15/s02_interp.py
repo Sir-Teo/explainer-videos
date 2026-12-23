@@ -32,7 +32,7 @@ class Interpreters(WatchScene):
                          color=GREY_B, stroke_width=2.5, tip_length=0.18)
         l1 = label(r"a function and its argument", font_size=19, color=GREY_A).next_to(a1, UP, buff=0.1)
         l2 = label(r"its body, \ in a new environment", font_size=19, color=GREY_A).next_to(a2, DOWN, buff=0.1)
-        e_in = label(r"(expression, \ environment)", font_size=18, color=DATA).next_to(ev, DOWN, buff=0.15)
+        e_in = label(r"(expression, \\ environment)", font_size=18, color=DATA).next_to(ev, DOWN, buff=0.15).shift(LEFT * 0.6)
         src = code([
             "def ev(e, env):",
             "    if e is a variable:",

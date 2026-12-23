@@ -32,7 +32,7 @@ import numpy as np
 from explainer.ai import *  # noqa: F401,F403
 from explainer.ai import zh  # noqa: F401
 from explainer.director import DirectedScene as VoiceoverScene  # noqa: F401  (every scene is filmed by the director)
-from explainer.analysis import label, note, wrapped_label  # noqa: F401
+from explainer.analysis import label, note, centred_label, wrapped_label  # noqa: F401
 from explainer.economics.style import DESIGN_COLOR, DIAL_STATUS, E  # noqa: F401
 
 SERIES_EN = "Economics, Built"
@@ -265,14 +265,15 @@ def chapter_card(number, title: str, question: str = "", lit=(), part: int | Non
     t = label(title, font_size=54)
     g = VGroup(head, t)
     if question:
-        g.add(wrapped_label(question, 11.5, font_size=30, color=GREY_A))
+        g.add(centred_label(question, 11.5, font_size=30, color=GREY_A))
     g.arrange(DOWN, buff=0.3).shift(UP * 1.2)
     strip = timeline(lit=lit).to_edge(DOWN, buff=0.85)
     out = VGroup(g, strip)
     if part:
         from ..chapter_art import crown
 
-        art = crown(g, f"econ{part}", title, number, low=-1.0 if scale is not None else -1.4)
+        art = crown(g, f"econ{part}", title, number, low=-1.0 if scale is not None else -1.4,
+                    top=3.15 if ask else 3.7)      # clear of the part's question in the corner
         if art is not None:
             out.art = art
     if scale is not None:

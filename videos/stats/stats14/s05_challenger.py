@@ -176,7 +176,7 @@ class ChallengerFit(StatsScene):
             label(r"profile sets transform under one-to-one changes of scale", font_size=24, color=S.LIK),
             label(r"the Wald interval depends on the scale it was built on", font_size=24, color=S.ALT),
             label(r"which keeps its promise at $n = 23$? \ The Coverage Board, \ chapter six", font_size=24, color=OBS),
-        ), 12.4, 0.3, [0, -1.7, 0])
+        ), 12.4, 0.3, [0, -2.1, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Side by side: the Wald interval, point four eight to one, and the profile interval, point "
             "eight oh to one, from the same fit to the same twenty-three flights. <bookmark mark='b'/> The profile interval has "

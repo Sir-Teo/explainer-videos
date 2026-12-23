@@ -30,7 +30,7 @@ import numpy as np
 from explainer.ai import *  # noqa: F401,F403
 from explainer.ai import zh  # noqa: F401
 from explainer.director import DirectedScene as VoiceoverScene  # noqa: F401  (every scene is filmed by the director)
-from explainer.analysis import label, note, wrapped_label  # noqa: F401
+from explainer.analysis import label, note, centred_label, wrapped_label  # noqa: F401
 from explainer.psychology.style import P, STATUS_COLOR  # noqa: F401
 
 SERIES_EN = "Psychology, Built"
@@ -271,7 +271,7 @@ def chapter_card(number, title: str, question: str = "", lit=(), part: int | Non
     t = label(title, font_size=54)
     g = VGroup(head, t)
     if question:
-        g.add(wrapped_label(question, 11.5, font_size=30, color=GREY_A))
+        g.add(centred_label(question, 11.5, font_size=30, color=GREY_A))
     g.arrange(DOWN, buff=0.3).shift(UP * 1.25)
     strip = timeline(lit=lit).to_edge(DOWN, buff=0.85)
     out = VGroup(g, strip)

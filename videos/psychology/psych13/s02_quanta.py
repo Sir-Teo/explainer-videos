@@ -199,9 +199,9 @@ class Quanta(VoiceoverScene):
             (rf"single-photon trials: \ {pct(p, 1)} correct; \ $P = {pv}$", LIGHT),
             (r"just above chance, \ at the edge of significance; \ about 60\% when the observer felt sure. \ Not yet "
              r"repeated", GREY_A),
-        ], 5.6, 25, 0.28)
+        ], 5.6, 25, 0.22)
         g = VGroup(VGroup(left, rrows).arrange(DOWN, buff=0.5, aligned_edge=LEFT), right).arrange(RIGHT, buff=0.7)
-        g.move_to([0, -0.3, 0])
+        g.move_to([0, -0.1, 0])
         keep_in_frame(g)
         tags = VGroup(published_tag(r"Baylor, Lamb \& Yau (1979); \ Tinsley et al.\ (2016)"))
         with self.voiceover(

@@ -144,6 +144,18 @@ def test_first_reveal_is_wide_then_it_goes_in():
     assert s._is_home()
 
 
+def test_the_wide_shot_is_wide_even_after_a_close_beat():
+    def body(self):
+        reveal(self, words(LEFT * 4 + UP * 2), words(RIGHT * 4 + DOWN * 2))
+        self.close = not self._is_home()
+        with self.wide():
+            self.play(FadeIn(Circle()))
+            self.back = self._is_home()
+
+    s = film(body)
+    assert s.close and s.back
+
+
 @pytest.mark.parametrize("why", ["wide_shot", "tracker", "held", "switched off", "environment"])
 def test_it_stands_back(why, monkeypatch):
     if why == "environment":

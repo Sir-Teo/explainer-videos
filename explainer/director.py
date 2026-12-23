@@ -337,6 +337,14 @@ class Directed:
             out.append(m.animate(**kw).set(width=width * k).move_to(np.array([cx, cy, 0.0]) + k * at))
         return out + [self._frame().animate(**kw).set(width=w).move_to(np.array([cx, cy, 0.0]))]
 
+    def _widening(self, anims, kw) -> list:
+        """The camera's way home when ``with self.wide()`` finds it still in on the beat before (a checkpoint, say)."""
+        if (not self._wide or self._by_hand or not self.DIRECT or self._is_home()
+                or os.environ.get("EXPLAINER_DIRECTOR", "1") == "0"):
+            return []
+        t = kw.get("run_time") or max(getattr(a, "run_time", self.MOVE) for a in anims)
+        return [prepare_animation(a) for a in self._move(None, t)]
+
     def _drop_frame(self):
         f = self._frame()
         if f is not None and f in self.mobjects:
@@ -491,8 +499,12 @@ class Directed:
         plain, anims = anims, tuple(self._entrance(a) for a in anims)
         lively = anims
         if not self._directing():
-            super().play(*anims, **kw)
+            back = self._widening(anims, kw)
+            super().play(*anims, *back, **kw)
             regroup(self, plain, lively)
+            if back:
+                self._drop_frame()
+                self._note(None)
             return None
 
         for k in [k for k in kw if not k.startswith("subcaption")]:     # as manim applies them, but before the

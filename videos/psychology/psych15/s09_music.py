@@ -34,7 +34,8 @@ class Music(VoiceoverScene):
             y = float(np.interp(r, d["ratio"], d["diss"]))
             col = BAD if name == "tritone" else TIMING
             dot = Dot(ax.c2p(r, y), color=col, radius=0.06)
-            lab = label(name, font_size=18, color=col).next_to(dot, UP if name in ("tritone", "octave") else DOWN, buff=0.12)
+            lab = label(name, font_size=18, color=col).next_to(
+                dot, UP if name == "tritone" else LEFT if name == "octave" else DOWN, buff=0.12)
             marks.add(VGroup(dot, lab))
         rows = rows_of([
             (r"two tones within one auditory filter beat against each other: \ heard as roughness", WHITE),
