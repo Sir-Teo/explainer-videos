@@ -84,6 +84,9 @@
   "Why time-ordered IDs?": "为什么用按时间排序的 ID？",
   "Inserts land at the B-tree's right edge": "插入落在 B 树的右边缘",
   "Why sign upload URLs?": "为什么签名上传 URL？",
-  "Bytes bypass app servers, with a scoped capability": "字节绕过应用服务器，凭一个限定范围的能力"
+  "Bytes bypass app servers, with a scoped capability": "字节绕过应用服务器，凭一个限定范围的能力",
+  "$\\sigma$ tokens at most": "最多 $\\sigma$ 个令牌",
+  "and $\\rho s$ more": "再加 $\\rho s$ 个",
+  "one for each request": "每个请求花掉一个"
  }
 }

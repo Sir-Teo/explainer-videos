@@ -199,6 +199,9 @@
   "Why does a JIT need deoptimization?": "JIT 为什么需要去优化？",
   "Its assumptions can stop holding": "它的假设可能不再成立",
   "Copying collection costs grow with...?": "复制式回收的代价随……增长？",
-  "The live data, not the heap": "存活数据，而不是堆"
+  "The live data, not the heap": "存活数据，而不是堆",
+  "$L$: \\ copied": "$L$：复制",
+  "$S - L$: \\ room for new words": "$S - L$：新字的空间",
+  "a semispace of size $S$": "大小为 $S$ 的半空间"
  }
 }

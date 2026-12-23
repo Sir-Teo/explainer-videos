@@ -3,6 +3,7 @@ from __future__ import annotations
 import random
 
 from explainer.cs import *  # noqa: F403
+from explainer import storyboard as B
 from videos.cs.cs36.common import (DATA, HEAD, KERN, LAM, NO, PART, YES, grid_table, load)
 
 
@@ -155,12 +156,14 @@ class Bgp(WatchScene):
             "validate, no stub is fooled at all. <bookmark mark='e'/> Origin validation stops mistakes like Pakistan "
             "Telecom's, but not a deliberate forgery of the path, which newer proposals aim at."
         ) as vo:
-            self.play(FadeIn(head), Create(ax), FadeIn(xt), FadeIn(yt), FadeIn(xl), FadeIn(yl))
-            vo.wait_until("a")
-            self.play(FadeIn(lines[0]))
-            vo.wait_until("b")
-            self.play(FadeIn(lines[1]))
-            vo.wait_until("c")
+            self.play(FadeIn(head))
+            B.beside(self, vo, (-6.4, 0.2, -2.6, 2.4), ["The defence", "a"], [
+                ("key lock", r"cryptography, \ from Part 30"),
+                ("invoice seal", r"the holder signs the block")], "b")
+            self.play(FadeIn(lines[0]), run_time=0.5)
+            B.beside(self, vo, (-6.4, 0.2, -2.6, 2.4), ["b"], [
+                ("!megaphone > server_rack", r"no signature, \ no route")], "c")
+            self.play(FadeIn(VGroup(ax, xt, yt, xl, yl)), FadeIn(lines[1]), run_time=0.5)
             self.play(Create(cv), FadeIn(dots), FadeIn(lines[2]), run_time=1.5)
             vo.wait_until("d")
             self.play(FadeIn(lines[3]))

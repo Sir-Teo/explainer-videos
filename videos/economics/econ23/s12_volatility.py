@@ -84,10 +84,10 @@ class Volatility(VoiceoverScene):
             "John Campbell and Shiller showed the pattern is the same one as excess volatility: prices move because "
             "expected returns move, not because expected dividends do."
         ) as vo:
-            self.play(FadeIn(top), FadeIn(tag), *[FadeIn(g[0]) for g in groups])
+            self.play(FadeIn(top), FadeIn(tag), FadeIn(groups[0][0]))
             for mk, g in zip("abc", groups):
                 vo.wait_until(mk)
-                self.play(FadeIn(g[1]), Create(g[2]), FadeIn(g[3]))
+                self.play(FadeIn(g[0]), FadeIn(g[1]), Create(g[2]), FadeIn(g[3]))
             vo.wait_until("d")
             self.play(FadeIn(note_))
         self.clear_scene()

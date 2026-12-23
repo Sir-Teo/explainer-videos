@@ -257,10 +257,11 @@ class Properties(StatsScene):
             "tests the resulting intervals on the Coverage Board, and Part 22 shows how to do better with the "
             "likelihood's own shape."
         ) as vo:
-            self.play(FadeIn(leg), FadeIn(tag), *[FadeIn(p[0]) for p in panels], *[Create(p[3]) for p in panels])
+            self.play(FadeIn(leg), FadeIn(tag), FadeIn(panels[0][0]), Create(panels[0][3]))
             vo.wait_until("a")
             self.play(FadeIn(panels[0][1], lag_ratio=0.02), Create(panels[0][2]))
             vo.wait_until("b")
+            self.play(FadeIn(panels[1][0]), Create(panels[1][3]), run_time=0.5)
             self.play(FadeIn(panels[1][1], lag_ratio=0.02), Create(panels[1][2]))
             vo.wait_until("c")
             self.play(FadeIn(foot))

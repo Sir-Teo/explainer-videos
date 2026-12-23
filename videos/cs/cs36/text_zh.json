@@ -54,6 +54,9 @@
   "Business policy, not distance": "商业策略，而不是距离",
   "What does RPKI sign?": "RPKI 签的是什么？",
   "Which system may originate a prefix": "哪个系统可以宣告一个前缀",
-  "San Francisco to Frankfurt": "从旧金山到法兰克福"
+  "San Francisco to Frankfurt": "从旧金山到法兰克福",
+  "cryptography, \\\\ from Part 30": "密码学，\\\\ 来自第 30 部分",
+  "the holder signs the block": "持有者为地址块签名",
+  "no signature, \\\\ no route": "没有签名，\\\\ 就没有路由"
  }
 }

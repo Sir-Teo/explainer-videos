@@ -65,6 +65,8 @@
   "What is drift?": "什么是漂移？",
   "The real cloud differs from the code": "真实的云和代码不一样了",
   "Why spread replicas across zones?": "为什么把副本分散到各个可用区？",
-  "Failures come together within a domain": "故障在一个故障域内一起发生"
+  "Failures come together within a domain": "故障在一个故障域内一起发生",
+  "servers now": "当前服务器数",
+  "what it acts on: \\ 3 steps old": "它依据的数：3 步之前"
  }
 }

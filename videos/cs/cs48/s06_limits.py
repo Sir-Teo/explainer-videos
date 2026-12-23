@@ -4,6 +4,7 @@ import inspect
 
 from explainer.cs import *  # noqa: F403
 from explainer.cs.design import blocks as B
+from explainer import storyboard as SB
 from videos.cs.cs48.common import (BG, DATA, HEAD, KERN, LAM, NO, PART, YES, axes, code_block, load, module_box)
 
 # the limiter experiment's parameters (blocks.limiter_experiment's defaults; its bucket holds 20 tokens)
@@ -140,10 +141,14 @@ class Limits(WatchScene):
             "case it can be sized for. A leaky bucket instead queues the excess and drains it steadily: it smooths, "
             "where the token bucket refuses."
         ) as vo:
-            self.play(FadeIn(head), Create(g))
+            self.play(FadeIn(head))
             vo.wait_until("a")
             self.play(LaggedStart(*[FadeIn(s_) for s_ in steps[:4]], lag_ratio=0.4), run_time=2.5)
-            vo.wait_until("b")
+            SB.beside(self, vo, (0.6, 6.6, -2.4, 2.6), ["At its start", "during it", "and every admitted"], [
+                ("urn_balls", r"$\sigma$ tokens at most"),
+                ("rain > urn_balls", r"and $\rho s$ more"),
+                ("urn_balls > envelope", r"one for each request")], "b")
+            self.play(FadeIn(g), run_time=0.5)
             self.play(FadeIn(steps[4]), Create(env), FadeIn(env_l))
             self.play(Create(stair), FadeIn(stair_l), run_time=2)
             vo.wait_until("c")
