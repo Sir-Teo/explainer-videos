@@ -76,9 +76,25 @@ def fit(m, room=ROOM, at=CENTRE, grow=1.35):
     return m.move_to(at)
 
 
+LEAD = 1.8      # seconds of narration before the first bookmark that an empty stage may last
+
+
+def _bare(scene, tag=None) -> bool:
+    """Whether the middle of the stage has nothing on it."""
+    for m in scene.mobjects:
+        if m is tag or not len(m.get_all_points()) or m.get_bottom()[1] > 2.4 or m.get_top()[1] < -2.3:
+            continue
+        if any(x.get_fill_opacity() > 0.02 or x.get_stroke_opacity() > 0.02 for x in m.get_family()
+               if hasattr(x, "get_fill_opacity") and len(x.points)):
+            return False
+    return True
+
+
 def storyboard(scene, vo, marks, panels: list[Panel], tag=None, strip: bool = True):
     """Film ``panels`` one after another; ``marks`` are bookmarks ("abc"), or a list of them or of the words each panel
-    comes in on (["In 1890", "but nobody"]), which leaves the narration, and its translation, as they are."""
+    comes in on (["In 1890", "but nobody"]), which leaves the narration, and its translation, as they are.
+    When the narration takes a while to reach the first mark and the stage is empty, the first picture is up from the
+    start and its words come in on the mark."""
     if len(marks) not in (len(panels), len(panels) - 1):
         raise ValueError(f"{len(panels)} panels, bookmarks {marks!r}: one for each panel, or for each but the first")
     marks = [*([None] * (len(panels) - len(marks))), *marks]
@@ -93,7 +109,8 @@ def storyboard(scene, vo, marks, panels: list[Panel], tag=None, strip: bool = Tr
                 tag.scale(12.8 / tag.width).to_edge(DOWN, buff=0.12)
             scene.play(FadeIn(tag), run_time=0.4)
         for n, (p, mk) in enumerate(zip(panels, marks)):
-            if mk:
+            early = n == 0 and not p.keep and mk and vo.mark_time(mk) - vo.elapsed() > LEAD and _bare(scene, tag)
+            if mk and not early:
                 vo.wait_until(mk)
             if life is not None:
                 life.stop(back=p.keep)
@@ -110,13 +127,19 @@ def storyboard(scene, vo, marks, panels: list[Panel], tag=None, strip: bool = Tr
                     filed += 1
                 elif now is not None:
                     out.append(FadeOut(now))
-                new = AnimationGroup(enter(scene, pic, 0.8), FadeIn(text, shift=UP * 0.15), run_time=0.8)
+                words_in = () if early else (FadeIn(text, shift=UP * 0.15),)
+                new = AnimationGroup(enter(scene, pic, 0.8), *words_in, run_time=0.8)
                 if out:         # the last picture makes room before the next one lands
                     scene.play(LaggedStart(AnimationGroup(*out, run_time=0.6), new, lag_ratio=0.5))
                 else:
                     scene.play(new)
-                scene.add(pic, text)        # whole again: it came on part by part
+                scene.add(pic, *([] if early else [text]))        # whole again: it came on part by part
                 now, life = pic, Life(scene, pic)
+                if early:       # a long way in: the picture is up from the start, its words come in on theirs
+                    life.start()
+                    vo.wait_until(mk)
+                    life.stop()
+                    scene.play(FadeIn(text, shift=UP * 0.15), run_time=0.5)
             words = text
             for a in (p.act(scene, now) if p.act else ()):
                 scene.play(a)
