@@ -31,6 +31,7 @@ class Problem(StatsScene):
 
     def study(self):
         d = load("genes")
+        tag = genes_tag()
         with self.voiceover(
             "<bookmark mark='a'/> The World has a gene-expression study. <bookmark mark='b'/> Twenty-five patients and "
             "twenty-five healthy controls, with the expression of five thousand genes measured in each. Genes come in "
@@ -44,7 +45,7 @@ class Problem(StatsScene):
                 B.Panel(B.row(B.named(B.pair(B.say_(r"25", "#FF7A7A")), r"patients", size=40), B.named(B.pair(B.say_(r"25", "#FF7A7A")), r"controls", size=40), B.named(B.pair(B.say_(r"5000", "#FF7A7A")), r"genes", size=40), buff=0.9), r"everyone's genes, measured"),
                 B.Panel(B.pair(B.pic("two_crowds"), D.scales(), B.say_(r"$\times 5000$", "#4CD98A"), h=2.2, w=3.0, buff=0.6), r"one test per gene"),
                 B.Panel(B.bars([(250, r"250", r"really differ", "#B79CFF"), (4750, r"4750", r"don't", "#FF9F43")], width=1.5, buff=1.6, size=48), r"because it's the World, we know"),
-            ])
+            ], tag=tag)
         self.clear_scene()
 
     def sea(self):
@@ -75,6 +76,7 @@ class Problem(StatsScene):
         self.clear_scene()
 
     def uncorrected(self):
+        tag = genes_tag()
         with self.voiceover(
             "<bookmark mark='a'/> The naive analysis declares every gene with p below five percent a discovery. "
             "<bookmark mark='b'/> That gives four hundred and thirty discoveries. <bookmark mark='c'/> Two hundred "
@@ -87,7 +89,7 @@ class Problem(StatsScene):
                 B.Panel(B.named(B.pair(B.say_(r"430", "#FF7A7A"), h=2.9, w=5.0), r"discoveries", size=40), r"a triumph?"),
                 B.Panel(B.bars([(216, r"216", r"real", "#4CD98A"), (214, r"214", r"false", "#B79CFF")], width=1.5, buff=1.6, size=48), r"half and half"),
                 B.Panel(B.pair(B.crossed(D.trophy()), h=3.2, w=6.0), r"half this list is noise"),
-            ])
+            ], tag=tag)
         self.clear_scene()
 
     def histogram(self):

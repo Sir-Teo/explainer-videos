@@ -37,6 +37,7 @@ class Subgroups(StatsScene):
 
     def isis(self):
         a, p = museum.ISIS2["aspirin"], museum.ISIS2["placebo"]
+        tag = historical_tag(r"ISIS-2 Collaborative Group, \ \emph{Lancet} (1988)")
         with self.voiceover(
             "<bookmark mark='a'/> The second International Study of Infarct Survival, ISIS-2, randomized seventeen thousand "
             "one hundred and eighty-seven patients with a suspected heart attack to aspirin or placebo, among other "
@@ -50,10 +51,11 @@ class Subgroups(StatsScene):
                 B.Panel(B.bars([(9.4, r"9.4\%", r"aspirin", "#FF7A7A"), (11.8, r"11.8\%", r"placebo", "#4CD98A")], width=1.5, buff=1.6, size=48), r"died within five weeks"),
                 B.Panel(B.pair(D.pill_bottle(2.2), D.coin(0.9), B.pic("shield_check"), h=2.2, w=3.0, buff=0.6), r"pennies, and one death in five avoided"),
                 B.Panel(B.pair(D.newspaper(2.4), B.pic("snip"), B.say_("?", "#B79CFF"), h=2.2, w=3.0, buff=0.6), r"but the reviewers wanted subgroups"),
-            ])
+            ], tag=tag)
         self.clear_scene()
 
     def zodiac(self):
+        tag = historical_tag(r"ISIS-2 Collaborative Group, \ \emph{Lancet} (1988)")
         with self.voiceover(
             "<bookmark mark='a'/> The investigators, led by Richard Peto and Rory Collins, obliged, and added a subgroup "
             "analysis of their own, to make a point: by the patients' astrological sign. <bookmark mark='b'/> For patients "
@@ -67,7 +69,7 @@ class Subgroups(StatsScene):
                 B.Panel(B.named(B.pair(B.say_(r"$+9\%$", "#FF7A7A"), h=2.9, w=5.0), r"Gemini and Libra", size=40), r"aspirin looked harmful (not significant)"),
                 B.Panel(B.row(B.named(B.pair(B.say_(r"$-28\%$", "#4CD98A")), r"everyone else", size=40), B.pic("shield_check"), buff=0.9), r"and for the rest, a triumph"),
                 B.Panel(B.pair(D.moon(0.9), B.say_("?", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"would you deny Geminis aspirin?"),
-            ])
+            ], tag=tag)
         self.clear_scene()
 
     def simulate(self):

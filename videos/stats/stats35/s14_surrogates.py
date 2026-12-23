@@ -101,6 +101,7 @@ class Surrogates(StatsScene):
         self.clear_scene()
 
     def world(self):
+        tag = trial_tag()
         with self.voiceover(
             "<bookmark mark='a'/> Two invented drugs for the World's patients, each lowering twelve-week pressure by about "
             "eight points. <bookmark mark='b'/> A patient's five-year risk of stroke rises with their twelve-week pressure. "
@@ -112,7 +113,7 @@ class Surrogates(StatsScene):
                 B.Panel(B.then(B.pair(D.stethoscope(2.0)), B.pair(B.pic("brain"))), r"higher pressure, more strokes"),
                 B.Panel(B.then(B.named(B.pair(D.pill_bottle(2.2)), r"A", size=40), B.pair(D.stethoscope(2.0)), B.pair(B.pic("brain"))), r"A works through pressure alone"),
                 B.Panel(B.then(B.named(B.pair(D.pill_bottle(2.2)), r"B", size=40), B.pair(B.pic("explosion")), B.pair(B.pic("brain"))), r"B does harm by another road"),
-            ])
+            ], tag=tag)
         self.clear_scene()
 
     def table(self):

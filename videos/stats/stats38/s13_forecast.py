@@ -126,6 +126,7 @@ class Forecast(StatsScene):
 
     def leakage(self):
         d = load("forecast")
+        tag = co2_tag()
         with self.voiceover(
             "<bookmark mark='a'/> Leakage in miniature. Take the Holt-Winters forecast at the last origin and make fifty "
             "small random adjustments to it. <bookmark mark='b'/> Keep whichever scores best on the test period itself. "
@@ -139,7 +140,7 @@ class Forecast(StatsScene):
                 B.Panel(B.pair(D.trophy(2.0), B.pic("eye"), h=2.6, w=3.6, buff=0.7), r"keep the best, on the test itself"),
                 B.Panel(B.row(B.named(B.pair(B.say_(rf"{d['leak_best']:.2f}", "#4CD98A")), r"it seems", size=40), B.named(B.pair(B.say_(rf"{d['leak_honest']:.2f}", "#4CD98A")), r"honest", size=40), buff=0.9), r"the error"),
                 B.Panel(B.pair(B.crossed(B.pic("crystal")), h=3.2, w=6.0), r"chosen by looking: no proof at all"),
-            ])
+            ], tag=tag)
         self.clear_scene()
 
     def lesson(self):

@@ -25,6 +25,7 @@ class Laws(VoiceoverScene):
 
     def laws(self):
         pm = archive.POLDERMAN_2015.data
+        tag = published_tag(archive.TURKHEIMER_2000.cite + r"; \ " + archive.POLDERMAN_2015.cite)
         with self.voiceover(
             "By the year 2000, twin and adoption studies had piled up so consistently that the "
             "psychologist Eric Turkheimer summed them up as three laws. <bookmark mark='a'/> First: all "
@@ -44,7 +45,7 @@ class Laws(VoiceoverScene):
                 B.Panel(B.pair(D.house(1.6), B.say_(r"$<$", "#4CD98A"), B.pic("helix"), h=2.2, w=3.0, buff=0.6), r"two: the family you're raised in counts less"),
                 B.Panel(B.pair(B.pic("dice"), B.say_("?", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"three: much comes from neither"),
                 B.Panel(B.row(B.named(B.pair(B.say_(rf"{pm['traits']:,}", "#FF9F43")), r"traits", size=40), B.named(B.pair(B.say_(r"14", "#FF9F43")), r"million pairs", size=40), B.named(B.pair(B.say_(rf"{100 * pm['h2']:.0f}\%", "#FF9F43")), r"heritable", size=40), buff=0.9), r"2015: fifty years, pooled"),
-            ])
+            ], tag=tag)
         self.clear_scene()
 
     def puzzle(self):

@@ -61,6 +61,7 @@ class Causal(VoiceoverScene):
 
     def ladder(self):
         head = heading(r"Four ways to intervene")
+        tag = historical_tag(archive.BARKER_1985.cite)
         with self.voiceover(
             "There are four ways to do it. <bookmark mark='a'/> Damage, the subject of Part 7. It tests "
             "whether a region is needed, but nature picks the place. <bookmark mark='b'/> In 1985 Anthony "
@@ -83,7 +84,7 @@ class Causal(VoiceoverScene):
                 B.Panel(B.pair(D.hospital(2.4), B.pic("shock"), B.pic("speech"), h=2.2, w=3.0, buff=0.6), r"in surgery: a spot switched while they talk"),
                 B.Panel(B.then(B.pair(B.pic("light_bulb")), B.pair(B.pic("neuron"), B.pic("clock"))), r"in animals: one cell type, to the millisecond"),
                 B.Panel(B.row(B.named(B.pair(B.crossed(D.gear())), r"necessary", size=40), B.named(B.pair(D.gear()), r"sufficient", size=40), B.named(B.pair(B.crossed(D.scanner(2.2))), r"neither", size=40), buff=0.9), r"what each one can show"),
-            ])
+            ], tag=tag)
         self.clear_scene()
 
     def settled(self):

@@ -58,6 +58,7 @@ class Choosing(StatsScene):
         self.clear_scene()
 
     def quad(self):
+        tag = diabetes_tag()
         with self.voiceover(
             "<bookmark mark='a'/> A harder test: the quadratic model of the LARS paper, built from the standardized "
             "diabetes variables. <bookmark mark='b'/> Ten main effects, forty-five pairwise interactions and nine "
@@ -71,7 +72,7 @@ class Choosing(StatsScene):
                 B.Panel(B.row(B.named(B.pair(B.say_(r"64", "#FF7A7A")), r"terms", size=40), B.named(B.pair(B.say_(r"442", "#FF7A7A")), r"patients", size=40), buff=0.9), r"pairs and squares, too"),
                 B.Panel(B.row(B.named(B.pair(B.say_(r"585", "#4CD98A")), r"years", size=40), B.pic("hourglass"), buff=0.9), r"to try them all"),
                 B.Panel(B.row(B.named(B.pair(B.say_(r"$<1$", "#B79CFF")), r"second", size=40), D.rocket(2.6), buff=0.9), r"for the lasso's whole path"),
-            ])
+            ], tag=tag)
         self.clear_scene()
 
     def cvplot(self):

@@ -59,6 +59,7 @@ class Adjust(StatsScene):
 
     def trial(self):
         d = load("adjust")
+        tag = trial_tag()
         with self.voiceover(
             "<bookmark mark='a'/> On the World's trial, with two thousand patients and equal arms, adjust for baseline "
             "pressure and age. <bookmark mark='b'/> Over six hundred randomizations, the unadjusted estimate has a standard "
@@ -72,7 +73,7 @@ class Adjust(StatsScene):
                 B.Panel(B.row(B.pic("bell"), B.named(B.pair(B.say_(rf"{d['sd_unadj']:.2f}", "#FF7A7A")), r"unadjusted", size=40), buff=0.9), r"the spread over 600 redraws"),
                 B.Panel(B.row(B.pic("bell"), B.named(B.pair(B.say_(rf"{d['sd_ancova']:.2f}", "#4CD98A")), r"adjusted", size=40), buff=0.9), r"and after adjusting"),
                 B.Panel(B.row(B.pic("decay"), B.named(B.pair(B.say_(r"$-\frac{2}{5}$", "#B79CFF")), r"variance", size=40), buff=0.9), r"nearly what blocking bought"),
-            ])
+            ], tag=tag)
         self.clear_scene()
 
     def freedman(self):

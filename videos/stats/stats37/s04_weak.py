@@ -31,6 +31,7 @@ class Weak(StatsScene):
     def one(self):
         d = load("iv")
         s = d["sample1"]
+        tag = survey_tag()
         with self.voiceover(
             "<bookmark mark='a'/> The full survey has two hundred thousand people. A realistic study might have five "
             "thousand. <bookmark mark='b'/> In one such sample, the first-stage F statistic, which measures how strongly the "
@@ -43,7 +44,7 @@ class Weak(StatsScene):
                 B.Panel(B.pair(B.pic("lever"), B.say_(rf"F = {s['F']:.1f}", "#FF7A7A"), h=2.6, w=3.6, buff=0.7), r"how hard the instrument pushes"),
                 B.Panel(B.row(B.named(B.pair(B.say_(rf"{s['beta']:.3f}", "#4CD98A")), r"two-stage", size=40), B.named(B.pair(B.say_(rf"{s['ci'][1]:.2f}", "#4CD98A")), r"upper end", size=40), buff=0.9), r"from almost zero to this"),
                 B.Panel(B.row(B.named(B.pair(B.say_(rf"{s['ols']:.2f}", "#B79CFF")), r"least squares", size=40), B.say_("?", "#B79CFF"), buff=0.9), r"can we trust that interval?"),
-            ])
+            ], tag=tag)
         self.clear_scene()
 
     def spread(self):

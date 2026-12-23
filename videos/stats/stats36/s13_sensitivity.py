@@ -181,6 +181,7 @@ class Sensitivity(StatsScene):
 
     def ch_numbers(self):
         d = load("sens")
+        tag = obs_tag()
         with self.voiceover(
             "<bookmark mark='a'/> In the frailty study, the adjusted estimate has a t statistic of about minus twenty. "
             "<bookmark mark='b'/> Its robustness value is " + say(d["rv"]) + ": a confounder explaining thirty percent of the residual variation in both treatment and outcome would "
@@ -195,7 +196,7 @@ class Sensitivity(StatsScene):
                 B.Panel(B.named(B.pair(B.say_(rf"{100 * d['rv']:.0f}\%", "#FF7A7A"), h=2.9, w=5.0), r"needed to erase it", size=40), r"how strong must a hidden cause be?"),
                 B.Panel(B.named(B.pair(B.say_(r"$9\%$", "#4CD98A"), h=2.9, w=5.0), r"what frailty explains", size=40), r"the one we know about"),
                 B.Panel(B.pair(B.pic("shield_check"), D.scales(), h=2.6, w=3.6, buff=0.7), r"too weak to erase it, enough to bend it"),
-            ])
+            ], tag=tag)
         self.clear_scene()
 
     def board(self):

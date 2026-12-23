@@ -44,6 +44,7 @@ class Cluster(StatsScene):
 
     def schools(self):
         d = load("cluster")
+        tag = schools_tag()
         with self.voiceover(
             "<bookmark mark='a'/> The World has four hundred schools, from Parts 23 and 25, with about sixty pupils "
             "each. <bookmark mark='b'/> A tutoring programme is randomized to half of them. <bookmark mark='c'/> In "
@@ -56,7 +57,7 @@ class Cluster(StatsScene):
                 B.Panel(B.pair(B.people(10, "#4CD98A", 1.1, cols=5, lit=range(5)), D.book(1.8), h=2.6, w=3.6, buff=0.7), r"tutoring for half of them"),
                 B.Panel(B.row(B.named(B.pair(B.say_(r"$+20$", "#4CD98A")), r"points", size=40), B.pic("shield_check"), buff=0.9), r"what the World knows is true"),
                 B.Panel(B.pair(D.schoolhouse(), B.pic("links"), B.people(5, "#B79CFF"), h=2.2, w=3.0, buff=0.6), r"classmates resemble each other"),
-            ])
+            ], tag=tag)
         self.clear_scene()
 
     def deff(self):

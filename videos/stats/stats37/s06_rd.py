@@ -221,6 +221,7 @@ class RD(StatsScene):
 
     def study(self):
         d = load("rd")["study"]
+        tag = schol_tag()
         with self.voiceover(
             "<bookmark mark='a'/> A single study of two thousand school-leavers. <bookmark mark='b'/> The conventional "
             "interval runs from " + say(d["conv"]["ci"][0], 1) + " to " + say(d["conv"]["ci"][1], 1) + ". <bookmark "
@@ -233,7 +234,7 @@ class RD(StatsScene):
                 B.Panel(B.row(B.named(B.pair(B.say_(rf"{d['conv']['ci'][0]:.1f}", "#FF7A7A")), r"from", size=40), B.named(B.pair(B.say_(rf"{d['conv']['ci'][1]:.1f}", "#FF7A7A")), r"to", size=40), buff=0.9), r"the usual interval"),
                 B.Panel(B.row(B.named(B.pair(B.say_(rf"{d['robust']['ci'][0]:.1f}", "#4CD98A")), r"from", size=40), B.named(B.pair(B.say_(rf"{d['robust']['ci'][1]:.1f}", "#4CD98A")), r"to", size=40), buff=0.9), r"the corrected interval"),
                 B.Panel(B.pic("bell_shift"), r"wider, and moved"),
-            ])
+            ], tag=tag)
         self.clear_scene()
 
     def board(self):

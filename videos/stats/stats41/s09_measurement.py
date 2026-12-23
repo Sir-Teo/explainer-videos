@@ -128,6 +128,7 @@ class Measurement(StatsScene):
 
     def nhanes(self):
         d = load("meas")
+        tag = nhanes_tag()
         with self.voiceover(
             "<bookmark mark='a'/> Part twenty's real example. NHANES asks about everything eaten in the past twenty-four "
             "hours, twice, on different days. <bookmark mark='b'/> The two days' sodium intakes correlate only "
@@ -143,7 +144,7 @@ class Measurement(StatsScene):
                 B.Panel(B.pair(B.say_(rf"r = {d['rel']:.2f}", "#FF7A7A"), B.pic("shuffle"), h=2.6, w=3.6, buff=0.7), r"one day hardly predicts another"),
                 B.Panel(B.pair(B.pic("salt"), D.stethoscope(2.0), B.say_(rf"{d['naive']['b']:.2f}", "#4CD98A"), h=2.2, w=3.0, buff=0.6), r"one day's salt: no link to see"),
                 B.Panel(B.pair(B.pic("growth_line"), B.say_(r"$\times 2$", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"two days averaged: double the slope"),
-            ])
+            ], tag=tag)
         self.clear_scene()
 
     def rc(self):

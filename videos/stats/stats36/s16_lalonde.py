@@ -125,6 +125,7 @@ class LaLonde(StatsScene):
         self.clear_scene()
 
     def placebo(self):
+        tag = nsw_tag()
         with self.voiceover(
             "<bookmark mark='a'/> Guido Imbens and Yiqing Xu, revisiting the data in 2024, stressed a check that "
             "needs no experiment: a placebo test. Treat earnings in 1975, before the programme, as if they were the "
@@ -141,7 +142,7 @@ class LaLonde(StatsScene):
                 B.Panel(B.named(B.pair(B.say_(r"0", "#FF7A7A"), h=2.9, w=5.0), r"what a sound method should find", size=40), r"it can't have worked yet"),
                 B.Panel(B.row(B.named(B.pair(B.say_(r"200", "#4CD98A")), r"about, in the experiment", size=40), B.named(B.pair(B.say_(r"-140", "#4CD98A")), r"dollars, matched", size=40), buff=0.9), r"both close to nothing"),
                 B.Panel(B.pair(D.magnifier(), B.say_(r"?", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"reassuring, but not proof"),
-            ])
+            ], tag=tag)
         self.clear_scene()
 
     def lessons(self):

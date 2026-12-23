@@ -97,6 +97,7 @@ class Bounds(StatsScene):
 
     def lee_problem(self):
         d = load("bounds")
+        tag = seeded_tag()
         with self.voiceover(
             "<bookmark mark='a'/> A harder problem: the effect of training on wages. <bookmark mark='b'/> Wages exist only "
             "for people who are employed: " + str(round(100 * d["emp1"])) + " percent of the trained, "
@@ -110,7 +111,7 @@ class Bounds(StatsScene):
                 B.Panel(B.pair(B.donut(d['emp1'], "#4CD98A", says=rf"{100 * d['emp1']:.0f}\%"), B.donut(d['emp0'], "#FF9F43", says=rf"{100 * d['emp0']:.0f}\%"), h=2.6, w=3.6, buff=0.7), r"employed: trained, and not"),
                 B.Panel(B.pair(B.pic("door"), B.people(5, "#4CD98A"), D.coin(0.9), h=2.2, w=3.0, buff=0.6), r"it draws in workers who earn little"),
                 B.Panel(B.row(B.named(B.pair(B.say_(rf"+{d['naive']:.2f}", "#B79CFF")), r"it seems", size=40), B.named(B.pair(B.say_(r"$+1.00$", "#B79CFF")), r"the truth", size=40), buff=0.9), r"not like with like"),
-            ])
+            ], tag=tag)
         self.clear_scene()
 
     def lee_math(self):

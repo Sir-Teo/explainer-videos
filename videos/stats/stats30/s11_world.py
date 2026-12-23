@@ -36,6 +36,7 @@ class World(StatsScene):
 
     def setup_world(self):
         d = load("board")
+        tag = world_tag()
         with self.voiceover(
             "<bookmark mark='a'/> The Board tests both kinds of interval on the World. The target: the mean height of"
             " its adult women, a hundred and sixty-three centimetres. <bookmark mark='b'/> Draw thirty women, apply "
@@ -52,7 +53,7 @@ class World(StatsScene):
                 B.Panel(B.pair(B.pic("ruler"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"clean measurements"),
                 B.Panel(B.pair(B.pic("ruler"), B.pic("explosion"), h=2.6, w=3.6, buff=0.7), r"one in ten badly wrong"),
                 B.Panel(B.row(B.named(B.pair(B.say_(r"64", "#FF9F43")), r"inches", size=40), B.say_(r"$\neq$", "#FF9F43"), B.named(B.pair(B.say_(r"64", "#FF9F43")), r"cm", size=40), buff=0.9), r"one in ten in the wrong unit"),
-            ])
+            ], tag=tag)
         self.clear_scene()
 
     def widths(self):

@@ -85,7 +85,7 @@ def _bare(scene, tag=None) -> bool:
         if m is tag or not len(m.get_all_points()) or m.get_bottom()[1] > 2.4 or m.get_top()[1] < -2.3:
             continue
         if any(x.get_fill_opacity() > 0.02 or x.get_stroke_opacity() > 0.02 for x in m.get_family()
-               if hasattr(x, "get_fill_opacity") and len(x.points)):
+               if isinstance(x, VMobject) and len(x.points)):
             return False
     return True
 

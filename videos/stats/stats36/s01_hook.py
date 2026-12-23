@@ -50,6 +50,7 @@ class Hook(StatsScene):
 
     def experiment(self):
         d = load("lalonde")
+        tag = nsw_tag()
         with self.voiceover(
             "<bookmark mark='a'/> The data have been reanalysed ever since. In the subsample that Rajeev Dehejia and "
             "Sadek Wahba used in 1999, one hundred and eighty-five men took part in the programme and two hundred and"
@@ -63,7 +64,7 @@ class Hook(StatsScene):
                 B.Panel(B.pair(D.coin_stack(5, 0.5), B.say_(r"1978", "#FF7A7A"), h=2.6, w=3.6, buff=0.7), r"what they earned afterwards"),
                 B.Panel(B.pair(B.say_(r"+\$1{,}800", "#4CD98A"), B.pic("bell"), h=2.6, w=3.6, buff=0.7), r"the coin's answer, with a wide interval"),
                 B.Panel(B.pair(B.pic("ruler"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"a yardstick, not the exact truth"),
-            ])
+            ], tag=tag)
         self.clear_scene()
 
     def swap(self):

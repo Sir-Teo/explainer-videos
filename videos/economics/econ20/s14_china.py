@@ -61,6 +61,7 @@ class China(VoiceoverScene):
         c = load("china")
         per = c["periods"]
         p1, p3 = per["1980-1995"], per["2008-2019"]
+        tag = data_tag(r"Penn World Table 11.0", corner=DR, font_size=11)
         with self.voiceover(
             "Take China's growth apart, period by period. <bookmark mark='a'/> From 1980 to 1995, output per hour "
             f"grew {100 * p1['per_hour']:.1f} percent a year, and more than half of it was the residual, "
@@ -75,7 +76,7 @@ class China(VoiceoverScene):
                 B.Panel(B.bars([(100 * p1['per_hour'], rf"{100 * p1['per_hour']:.1f}\%", "output per hour", "#5AC8FA"), (100 * p1['tfp'], rf"{100 * p1['tfp']:.1f}\%", "the residual", "#4CD98A")], width=1.5, buff=1.9, size=48), r"1980 to 1995: better ways of working"),
                 B.Panel(B.pair(D.tower_crane(2.8), D.gear(), B.pic("growth_line"), h=2.2, w=3.0, buff=0.6), r"1995 to 2008: faster, with more machines"),
                 B.Panel(B.row(D.tower_crane(2.8), B.named(B.pair(B.say_(rf"{100 * p3['tfp']:.1f}\%", "#4CD98A")), r"the residual", size=40), buff=0.9), r"since 2008: mostly machines"),
-            ])
+            ], tag=tag)
         self.clear_scene()
 
     def ssz(self):

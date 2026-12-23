@@ -145,6 +145,7 @@ class Shift(StatsScene):
 
     def result(self):
         d = load("shift")
+        tag = income_tag()
         with self.voiceover(
             "<bookmark mark='a'/> The unweighted threshold was about " + say(d["q"], 1) + " thousand dollars, and covered "
             + say(100 * d["unweighted"], 1) + " percent. <bookmark mark='b'/> The weighted threshold rises to about "
@@ -156,7 +157,7 @@ class Shift(StatsScene):
                 B.Panel(B.row(B.named(B.pair(B.say_(rf"\${d['q']:.1f}k", "#5AC8FA")), r"threshold", size=40), B.named(B.pair(B.say_(rf"{100 * d['unweighted']:.1f}\%", "#5AC8FA")), r"covered", size=40), buff=0.9), r"without weights"),
                 B.Panel(B.row(B.named(B.pair(B.say_(rf"\${d['qw']:.1f}k", "#FF7A7A")), r"threshold", size=40), B.named(B.pair(B.say_(rf"{100 * d['weighted']:.1f}\%", "#FF7A7A")), r"covered", size=40), buff=0.9), r"with weights"),
                 B.Panel(B.pair(B.people(10, "#4CD98A", cols=5, lit=range(3)), B.pic("weights"), h=2.6, w=3.6, buff=0.7), r"the ones who look like tomorrow count more"),
-            ])
+            ], tag=tag)
         self.clear_scene()
 
     def board(self):

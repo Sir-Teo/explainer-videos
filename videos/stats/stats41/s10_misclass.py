@@ -35,6 +35,7 @@ class Misclassification(StatsScene):
         self.chapter(9, r"Misclassification", r"When the category itself is wrong", lit=(1904,), part=PART, said="Chapter nine. Misclassification.")
 
     def setup_study(self):
+        tag = seeded_tag()
         with self.voiceover(
             "<bookmark mark='a'/> Misclassification is measurement error for categories. A seeded case-control study: a "
             "thousand cases and a thousand controls, each asked whether they were exposed. <bookmark mark='b'/> Memory is "
@@ -47,7 +48,7 @@ class Misclassification(StatsScene):
                 B.Panel(B.row(B.named(B.pair(B.donut(0.8, "#4CD98A", says=r"80\%")), r"exposed say yes", size=40), B.named(B.pair(B.donut(0.9, "#5AC8FA", says=r"90\%")), r"others say no", size=40), buff=0.9), r"memory slips"),
                 B.Panel(B.row(B.named(B.pair(B.say_(r"2.5", "#4CD98A")), r"the truth", size=40), B.named(B.pair(B.say_(r"2.29", "#4CD98A")), r"this sample", size=40), buff=0.9), r"the odds ratio"),
                 B.Panel(B.pair(B.pic("cloud_head"), B.say_(r"$=$", "#B79CFF"), B.pic("cloud_head"), h=2.2, w=3.0, buff=0.6), r"at first, all forget alike"),
-            ])
+            ], tag=tag)
         self.clear_scene()
 
     def matrix(self):
@@ -144,6 +145,7 @@ class Misclassification(StatsScene):
 
     def differential(self):
         d = load("misclass")
+        tag = seeded_tag()
         with self.voiceover(
             "<bookmark mark='a'/> Real case-control studies have a worse problem, recall bias: people who have a disease "
             "search their memories harder for possible causes. <bookmark mark='b'/> Suppose cases recall an exposure ninety "
@@ -156,7 +158,7 @@ class Misclassification(StatsScene):
                 B.Panel(B.row(B.named(B.pair(B.donut(0.9, "#FF7A7A", says=r"90\%")), r"ill recall", size=40), B.named(B.pair(B.donut(0.7, "#5AC8FA", says=r"70\%")), r"well recall", size=40), buff=0.9), r"not the same"),
                 B.Panel(B.row(B.named(B.pair(B.say_(rf"{d['dif_or']:.2f}", "#4CD98A")), r"it seems", size=40), B.named(B.pair(B.say_(r"2.5", "#4CD98A")), r"the truth", size=40), buff=0.9), r"an effect, exaggerated"),
                 B.Panel(B.pair(B.pic("two_docs"), B.pic("ruler"), h=2.6, w=3.6, buff=0.7), r"fixable, with a rate for each group"),
-            ])
+            ], tag=tag)
         self.clear_scene()
 
     def lessons(self):

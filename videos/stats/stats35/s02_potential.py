@@ -75,6 +75,7 @@ class Potential(StatsScene):
         self.clear_scene()
 
     def trial(self):
+        tag = trial_tag()
         with self.voiceover(
             "<bookmark mark='a'/> This part's patients come from the World. Two thousand adults with untreated high blood "
             "pressure enrol in a trial of a new drug. <bookmark mark='b'/> The outcome is their systolic pressure after twelve "
@@ -87,7 +88,7 @@ class Potential(StatsScene):
                 B.Panel(B.pair(B.pic("gauge_face"), B.pic("calendar"), h=2.6, w=3.6, buff=0.7), r"pressure, after twelve weeks"),
                 B.Panel(B.then(B.pair(D.person()), B.row(B.named(B.pair(B.say_(r"Y(0)", "#4CD98A")), r"without the drug", size=40), B.named(B.pair(B.say_(r"Y(1)", "#4CD98A")), r"with it", size=40))), r"two pressures for each patient"),
                 B.Panel(B.pair(B.pic("eye"), B.pic("world"), h=2.6, w=3.6, buff=0.7), r"here we can see both; no real trial can"),
-            ])
+            ], tag=tag)
         self.clear_scene()
 
     def table(self):

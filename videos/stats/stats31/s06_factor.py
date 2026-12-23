@@ -123,6 +123,7 @@ class Factor(StatsScene):
         self.clear_scene()
 
     def tests(self):
+        tag = harman_tag()
         with self.voiceover(
             "<bookmark mark='a'/> The classic data: Karl Holzinger and Frances Swineford gave twenty-four tests to a "
             "hundred and forty-five schoolchildren in a Chicago suburb, as documented in Harman's table. <bookmark "
@@ -137,7 +138,7 @@ class Factor(StatsScene):
                 B.Panel(B.pair(B.pic("matrix_puzzle"), D.book(), B.pic("clock"), B.pic("brain"), h=1.9, w=2.4), r"shapes, words, speed, memory"),
                 B.Panel(B.row(B.named(B.pair(B.say_(r"275", "#4CD98A")), r"of 276 correlations, positive", size=40), B.named(B.pair(B.say_(r"0.3", "#4CD98A")), r"on average", size=40), buff=0.9), r"all but one go together"),
                 B.Panel(B.donut(0.33, "#B79CFF"), r"a third of it is one factor"),
-            ])
+            ], tag=tag)
         self.clear_scene()
 
     def how_many(self):

@@ -101,3 +101,13 @@ def test_every_picture_gets_the_arguments_it_needs():
                 except TypeError as e:
                     bad.append(f"{f.relative_to(ROOT)}:{c.lineno}: {c.func.attr}() {e}")
     assert not bad, "\n".join(bad)
+
+
+def test_a_number_left_on_the_stage_does_not_stop_the_first_picture():
+    """A quiz card leaves its clock (a ValueTracker, which is nothing to look at) among the scene's objects."""
+    from types import SimpleNamespace
+
+    from manim import Square, ValueTracker
+
+    assert B._bare(SimpleNamespace(mobjects=[ValueTracker(3)]))
+    assert not B._bare(SimpleNamespace(mobjects=[ValueTracker(3), Square(fill_opacity=1)]))

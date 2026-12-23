@@ -92,6 +92,7 @@ class ConformalSelection(StatsScene):
 
     def example(self):
         d = load("conformal")
+        tag = museum_tag(r"Wolberg, \ Street \& Mangasarian (1995)")
         with self.voiceover(
             f"<bookmark mark='a'/> On real data: the Wisconsin breast cancer biopsies, {100 * d['malignant_share']:.0f} percent of them malignant. <bookmark mark='b'/> Over fifty random splits, two hundred and fifty biopsies train a ridge-penalized logistic score, a hundred and fifty calibrate it, and the rest are the test units. <bookmark mark='c'/> Conformal selection at q equal to a tenth calls on average {say(d['nsel'], 0)} of the {d['n_test']} test tumours malignant. <bookmark mark='d'/> The average false discovery proportion over these splits is {100 * d['fdr']:.1f} percent. These are repeated random splits of one fixed dataset, not independent replications of a population experiment. <bookmark mark='e'/> And {100 * d['power']:.1f} percent of the malignant tumours are selected."
         ) as vo:
@@ -101,7 +102,7 @@ class ConformalSelection(StatsScene):
                 B.Panel(B.row(B.named(B.pair(B.say_(rf"{d['nsel']:.0f}", "#4CD98A")), r"called malignant", size=40), B.named(B.pair(B.say_(rf"{d['n_test']}", "#4CD98A")), r"tested", size=40), buff=0.9), r"on average"),
                 B.Panel(B.donut(d['fdr'], "#FFD166", says=rf"{100 * d['fdr']:.1f}\%"), r"of those calls are wrong"),
                 B.Panel(B.donut(d['power'], "#4CD98A", says=rf"{100 * d['power']:.1f}\%"), r"of the cancers are found"),
-            ])
+            ], tag=tag)
         self.clear_scene()
 
     def shift(self):

@@ -91,6 +91,7 @@ class Censoring(StatsScene):
 
     def cohort(self):
         d = load("life")
+        tag = cohort_tag()
         with self.voiceover(
             "<bookmark mark='a'/> The World runs a cohort study: " + f"{d['n']:,}" + " adults aged forty to seventy-nine, "
             "followed for fifteen years. <bookmark mark='b'/> " + f"{d['deaths']:,}" + " deaths are seen, and the other "
@@ -103,7 +104,7 @@ class Censoring(StatsScene):
                 B.Panel(B.row(B.named(B.pair(B.say_(rf"{d['deaths']:,}", "#FF7A7A")), r"deaths seen", size=40), B.named(B.pair(B.say_(rf"{d['censored']:,}", "#FF7A7A")), r"censored", size=40), buff=0.9), r"what we know at the end"),
                 B.Panel(B.pair(B.pic("door"), D.phone(2.2), h=2.6, w=3.6, buff=0.7), r"most reached the end; some moved away"),
                 B.Panel(B.pair(B.pic("eye"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"but the World knows every lifetime"),
-            ])
+            ], tag=tag)
         self.clear_scene()
 
     def naive(self):

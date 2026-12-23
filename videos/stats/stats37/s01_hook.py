@@ -120,6 +120,7 @@ class Hook(StatsScene):
         self.clear_scene()
 
     def grand(self):
+        tag = snow_tag()
         with self.voiceover(
             "<bookmark mark='a'/> Snow saw what kind of evidence this was. \"No fewer than three hundred thousand "
             "people of both sexes, of every age and occupation, and of every rank and station, were divided into two "
@@ -135,7 +136,7 @@ class Hook(StatsScene):
                 B.Panel(B.pair(B.crossed(D.coin(1.0)), B.pic("pipeline"), h=2.6, w=3.6, buff=0.7), r"no coin: the pipes had done it"),
                 B.Panel(B.pair(B.pic("map_dots"), D.magnifier(), h=2.6, w=3.6, buff=0.7), r"a natural experiment is found, not made"),
                 B.Panel(B.pair(D.drop(1.8), B.pic("hourglass"), h=2.6, w=3.6, buff=0.7), r"few believed him; the sewers came for the smell"),
-            ])
+            ], tag=tag)
         self.clear_scene()
 
     def question(self):

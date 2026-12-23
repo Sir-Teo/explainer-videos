@@ -36,6 +36,7 @@ class Likelihood(StatsScene):
 
     def air(self):
         d = load("em")
+        tag = air_tag()
         with self.voiceover(
             "<bookmark mark='a'/> A real data set with holes: daily air quality in New York from May to September 1973, "
             "one of R's oldest examples. <bookmark mark='b'/> Ozone is missing on " + str(d["n_miss_oz"]) + " of the "
@@ -49,7 +50,7 @@ class Likelihood(StatsScene):
                 B.Panel(B.row(B.named(B.pair(B.say_(rf"{d['n_miss_oz']}", "#FF7A7A")), r"no ozone", size=40), B.named(B.pair(B.say_(rf"{d['n_miss_solar']}", "#FF7A7A")), r"no sunlight", size=40), B.named(B.pair(B.say_(rf"{d['n']}", "#FF7A7A")), r"days", size=40), buff=0.9), r"holes in the record"),
                 B.Panel(B.bars([(d['n'], str(d['n']), "all", "#5AC8FA"), (d['n_cc'], str(d['n_cc']), "complete", "#FF9F43")], width=1.5, buff=1.6, size=48), r"complete days: a quarter lost"),
                 B.Panel(B.then(B.pair(B.pic("thermometer"), D.umbrella(2.4)), B.pair(B.say_("?", "#B79CFF"))), r"heat and wind still tell us something"),
-            ])
+            ], tag=tag)
         self.clear_scene()
 
     def em_steps(self):

@@ -107,6 +107,7 @@ class MNAR(StatsScene):
 
     def mroz_story(self):
         d = load("heckman")
+        tag = mroz_tag()
         with self.voiceover(
             "<bookmark mark='a'/> Thomas Mroz's data of 1987, " + str(d["n"]) + " married women from the 1975 wave of the "
             "Panel Study of Income Dynamics. <bookmark mark='b'/> " + str(d["n_work"]) + " worked for pay. <bookmark "
@@ -121,7 +122,7 @@ class MNAR(StatsScene):
                 B.Panel(B.pair(B.donut(d['n_work'] / d['n'], "#4CD98A", says=str(d['n_work'])), D.briefcase(), h=2.6, w=3.6, buff=0.7), r"worked for pay"),
                 B.Panel(B.bars([(d['kids5_rate'][k], rf"{100 * d['kids5_rate'][k]:.0f}\%", n, c) for k, n, c in ((0, "none", "#5AC8FA"), (1, "one", "#FF9F43"), (2, "two", "#FF7A7A"))], width=1.5, buff=1.6, size=48), r"working, by children under six"),
                 B.Panel(B.pair(B.pic("cradle"), B.pic("lock"), B.say_("?", "#B79CFF"), h=2.2, w=3.0, buff=0.6), r"but do small children change the wage itself?"),
-            ])
+            ], tag=tag)
         self.clear_scene()
 
     def mroz_table(self):

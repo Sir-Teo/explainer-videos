@@ -166,6 +166,7 @@ class Interference(StatsScene):
 
     def naive(self):
         d = load("interfere")
+        tag = epi_tag()
         with self.voiceover(
             "<bookmark mark='a'/> An ordinary individually randomized trial would vaccinate a random half of everyone. "
             "<bookmark mark='b'/> It estimates a direct effect, about " + say(100 * d["rct50"], 0) + " points here, at fifty "
@@ -178,7 +179,7 @@ class Interference(StatsScene):
                 B.Panel(B.row(B.named(B.pair(B.say_(rf"{100 * d['rct50']:.0f}", "#FF7A7A")), r"points", size=40), B.pic("shield_check"), buff=0.9), r"the direct effect, at half coverage"),
                 B.Panel(B.pair(B.crossed(B.pic("links")), B.people(5, "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"silent about the spillover"),
                 B.Panel(B.pair(B.donut(0.9, "#B79CFF"), B.say_("?", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"and at another coverage, another answer"),
-            ])
+            ], tag=tag)
         self.clear_scene()
 
     def exposure(self):

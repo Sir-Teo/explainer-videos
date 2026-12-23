@@ -29,6 +29,7 @@ class Smoking(StatsScene):
 
     def doll(self):
         d = load("smoking")
+        tag = historical_tag(r"Doll \& Hill, \ \emph{BMJ} (1950)")
         with self.voiceover(
             "<bookmark mark='a'/> In 1950 Richard Doll and Austin Bradford Hill interviewed patients in London hospitals, "
             "comparing those with lung cancer with patients admitted for other diseases. <bookmark mark='b'/> Of six hundred "
@@ -42,7 +43,7 @@ class Smoking(StatsScene):
                 B.Panel(B.pair(B.donut(0.997, "#FF7A7A", says="647"), B.say_(r"$\mathrm{of}\ 649$", "#FF7A7A"), h=2.6, w=3.6, buff=0.7), r"with lung cancer: smokers"),
                 B.Panel(B.pair(B.donut(0.958, "#5AC8FA", says="622"), B.say_(r"$\mathrm{of}\ 649$", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"with other diseases: smokers"),
                 B.Panel(B.row(B.named(B.pair(B.say_(r"$14\times$", "#B79CFF")), r"the odds", size=40), B.pic("steps"), D.cigarette_pack(1.4), buff=0.9), r"and the risk climbed with the dose"),
-            ])
+            ], tag=tag)
         self.clear_scene()
 
     def cohort(self):

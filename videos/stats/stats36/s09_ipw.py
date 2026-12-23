@@ -117,6 +117,7 @@ class IPW(StatsScene):
     def numbers(self):
         d = load("obs")
         ip = d["ipw"]
+        tag = obs_tag()
         with self.voiceover(
             "<bookmark mark='a'/> The weighted estimate is minus " + say(-ip["est"], 1) + ", <bookmark mark='b'/> against the "
             "true minus " + say(-d["ate"], 1) + ": much better than the naive comparison, but in this sample its interval "
@@ -129,7 +130,7 @@ class IPW(StatsScene):
                 B.Panel(B.row(B.named(B.pair(B.say_(rf"${ip['est']:.1f}$", "#FF7A7A")), r"weighted", size=40), B.named(B.pair(B.say_(rf"${d['ate']:.1f}$", "#FF7A7A")), r"the truth", size=40), buff=0.9), r"much closer, though the interval misses"),
                 B.Panel(B.row(B.named(B.pair(B.say_(rf"{ip['max_weight']:.0f}", "#4CD98A")), r"the largest weight", size=40), B.named(B.pair(B.say_(r"1500", "#4CD98A")), r"patients in each arm", size=40), B.named(B.pair(B.say_(r"700", "#4CD98A")), r"what they count as", size=40), buff=0.9), r"very uneven weights"),
                 B.Panel(B.pair(B.people(20, "#B79CFF", cols=7, lit=range(1)), h=3.2, w=6.0), r"a few people carry much of the answer"),
-            ])
+            ], tag=tag)
         self.clear_scene()
 
     def weights(self):

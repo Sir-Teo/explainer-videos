@@ -172,6 +172,7 @@ class Weighting(StatsScene):
 
     def weights(self):
         d = load("weight")
+        tag = missing_tag()
         with self.voiceover(
             "<bookmark mark='a'/> Weights cost precision. Here the largest is " + say(d["max_w"], 1) + ", and the "
             + f"{d['n_obs']:,}" + " respondents have a weight-only Kish effective sample size of about " + f"{d['ess']:,.0f}" + " units. This is a diagnostic, not a universal equivalence in outcome precision. <bookmark mark='b'/> "
@@ -187,7 +188,7 @@ class Weighting(StatsScene):
                 B.Panel(B.pair(B.pic("weights"), D.person(2.2), B.pic("explosion"), h=2.2, w=3.0, buff=0.6), r"a few people, enormous weights"),
                 B.Panel(B.pair(B.pic("snip"), D.scales(), h=2.6, w=3.6, buff=0.7), r"trim them? that has a cost, too"),
                 B.Panel(B.row(B.named(B.pair(B.pic("weights")), r"who answers", size=40), B.named(B.pair(B.pic("quill")), r"what they'd say", size=40), buff=0.9), r"two sides of one assumption"),
-            ])
+            ], tag=tag)
         self.clear_scene()
 
     def board(self):

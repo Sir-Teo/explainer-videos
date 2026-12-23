@@ -159,6 +159,7 @@ class Coint(StatsScene):
     def tests(self):
         d = load("coint")
         jo, jc = d["johansen"], d["jo_crit"]
+        tag = macro_tag()
         with self.voiceover(
             "<bookmark mark='a'/> The Engle-Granger test on the residual gives minus " + say(-d["eg"]["t"], 2) + ", short of "
             "the critical value of minus three point three seven: it cannot reject that there is no cointegration. <bookmark "
@@ -175,7 +176,7 @@ class Coint(StatsScene):
                 B.Panel(B.row(B.named(B.pair(B.say_(r"1988", "#FF7A7A")), r"Søren Johansen", size=40), B.pic("two_trends"), buff=0.9), r"all the series at once"),
                 B.Panel(B.pair(B.pic("links"), B.pic("two_trends"), h=2.6, w=3.6, buff=0.7), r"does anything hold them together?"),
                 B.Panel(B.pair(B.say_(r"1", "#B79CFF"), B.say_(r"?", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"one tie, barely: evidence, not proof"),
-            ])
+            ], tag=tag)
         self.clear_scene()
 
     def board(self):

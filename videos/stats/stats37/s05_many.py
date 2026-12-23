@@ -34,6 +34,7 @@ class Many(StatsScene):
 
     def thirty(self):
         d = load("many")
+        tag = survey_tag()
         with self.voiceover(
             "<bookmark mark='a'/> To gain precision, Angrist and Krueger also interacted the quarter of birth with "
             "year and state of birth, up to a hundred and eighty instruments. <bookmark mark='b'/> In the World, "
@@ -48,7 +49,7 @@ class Many(StatsScene):
                 B.Panel(B.named(B.pair(B.say_(r"30", "#FF7A7A"), h=2.9, w=5.0), r"instruments, in the World", size=40), r"ours: quarter by region"),
                 B.Panel(B.named(B.pair(B.say_(rf"$F = {d['full30']['F']:.1f}$", "#4CD98A"), h=2.9, w=5.0), r"weak", size=40), r"most of them are useless"),
                 B.Panel(B.then(B.pair(B.pic("dice")), B.pair(B.pic("scatter"))), r"they fit noise, and pull towards the wrong answer"),
-            ])
+            ], tag=tag)
         self.clear_scene()
 
     def hist(self):
@@ -93,6 +94,7 @@ class Many(StatsScene):
 
     def fake(self):
         d = load("many")
+        tag = survey_tag()
         with self.voiceover(
             "<bookmark mark='a'/> In 1995, John Bound, David Jaeger and Regina Baker did something devastating. They replaced "
             "the real quarters of birth with randomly generated ones, and reran the estimation. <bookmark mark='b'/> The new "
@@ -108,7 +110,7 @@ class Many(StatsScene):
                 B.Panel(B.pair(B.pic("dice"), B.crossed(B.pic("target")), h=2.6, w=3.6, buff=0.7), r"pure noise can't identify anything"),
                 B.Panel(B.row(B.named(B.pair(B.say_(rf"${d['fake_full']['beta']:.2f}$", "#4CD98A")), r"the estimate", size=40), B.named(B.pair(B.say_(rf"${d['fake_full']['se']:.2f}$", "#4CD98A")), r"its error bar", size=40), B.named(B.pair(B.say_(rf"${d['fake_full']['F']:.2f}$", "#4CD98A")), r"first-stage F", size=40), buff=0.9), r"and yet it looks like an answer"),
                 B.Panel(B.pair(B.pic("mask"), B.pic("gauge_face"), h=2.6, w=3.6, buff=0.7), r"the error bar is fooled; the F is not"),
-            ])
+            ], tag=tag)
         self.clear_scene()
 
     def board(self):

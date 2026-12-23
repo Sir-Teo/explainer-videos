@@ -84,6 +84,7 @@ class CCA(StatsScene):
         self.clear_scene()
 
     def data(self):
+        tag = savings_tag()
         with self.voiceover(
             "<bookmark mark='a'/> The data are Arlie Sterling's savings data, made famous by Belsley, Kuh and Welsch: fifty "
             "countries, averaged over the 1960s. <bookmark mark='b'/> One block is demographic: the percentage of the "
@@ -97,7 +98,7 @@ class CCA(StatsScene):
                 B.Panel(B.pair(B.pic("cradle"), B.pic("clock"), h=2.6, w=3.6, buff=0.7), r"how young, how old"),
                 B.Panel(B.pair(D.coin_stack(5, 0.5), B.pic("growth_line"), h=2.6, w=3.6, buff=0.7), r"saving, income, growth"),
                 B.Panel(B.pair(D.person(2.2), D.coin_stack(5, 0.5), B.say_("?", "#B79CFF"), h=2.2, w=3.0, buff=0.6), r"do the young and old save less?"),
-            ])
+            ], tag=tag)
         self.clear_scene()
 
     def scatter_pair(self):

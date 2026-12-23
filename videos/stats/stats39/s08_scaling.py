@@ -178,6 +178,7 @@ class Scaling(StatsScene):
 
     def big(self):
         d = load("scale")
+        tag = seeded_tag()
         with self.voiceover(
             "<bookmark mark='a'/> Now a timing benchmark with a hundred thousand jittered land-node locations on the "
             "World's island. The field values are reused from the nearest selected grid nodes, so this is a speed "
@@ -193,7 +194,7 @@ class Scaling(StatsScene):
                 B.Panel(B.row(B.named(B.pair(B.say_(rf"{d['cubic_extrap_hours']:,.0f}", "#FF7A7A")), r"hours", size=40), B.named(B.pair(B.say_(r"80", "#FF7A7A")), r"gigabytes", size=40), buff=0.9), r"the exact way"),
                 B.Panel(B.row(B.named(B.pair(B.say_(r"10", "#4CD98A")), r"neighbours", size=40), B.named(B.pair(B.say_(rf"{d['big_time']:.1f}", "#4CD98A")), r"seconds", size=40), buff=0.9), r"the short cut"),
                 B.Panel(B.pair(B.pic("growth_line"), B.pic("map_dots"), h=2.6, w=3.6, buff=0.7), r"and so to millions of places"),
-            ])
+            ], tag=tag)
         self.clear_scene()
 
     def others(self):

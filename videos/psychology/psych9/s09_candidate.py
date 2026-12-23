@@ -154,6 +154,7 @@ class Candidate(VoiceoverScene):
 
     def collapse(self):
         c, ch, b = archive.CASPI_2003.data, archive.CHABRIS_2012.data, archive.BORDER_2019.data
+        tag = published_tag(archive.BORDER_2019.cite + r"; \ " + archive.CHABRIS_2012.cite)
         with self.voiceover(
             "And then the tests arrived. <bookmark mark='a'/> In 2009, a pooled analysis of "
             f"{c['risch_studies']} studies, more than {c['risch_people']:,} people, found no association "
@@ -175,5 +176,5 @@ class Candidate(VoiceoverScene):
                 B.Panel(B.row(B.named(B.pair(B.say_(rf"{ch['tests']}", "#4CD98A")), r"tests", size=40), B.named(B.pair(B.say_(rf"{ch['significant']}", "#4CD98A")), r"significant", size=40), B.crossed(B.pic("brain")), buff=0.9), r"2012: the genes for intelligence"),
                 B.Panel(B.row(B.named(B.pair(B.say_(rf"{b['genes']}", "#B79CFF")), r"genes", size=40), B.named(B.pair(B.say_(rf"{b['n_max']:,}", "#B79CFF")), r"people, at most", size=40), B.crossed(B.pic("shield_check")), buff=0.9), r"2019: none held up"),
                 B.Panel(B.then(B.named(B.pair(B.say_(r"100s", "#FF9F43")), r"of papers", size=40), B.pair(B.say_(r"0", "#FF9F43"))), r"each gene matters too little to see this way"),
-            ])
+            ], tag=tag)
         self.clear_scene()

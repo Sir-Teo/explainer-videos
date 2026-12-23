@@ -228,6 +228,7 @@ class FDR(StatsScene):
     def by_results(self):
         d = load("genes")
         r = d["res"]
+        tag = genes_tag()
         with self.voiceover(
             "<bookmark mark='a'/> On the genes, whose pathways are correlated, at q of ten percent: <bookmark mark='b'/> BH "
             "makes a hundred and eighty-four discoveries, nineteen of them false. <bookmark mark='c'/> BY makes a hundred and "
@@ -239,7 +240,7 @@ class FDR(StatsScene):
                 B.Panel(B.row(B.named(B.pair(B.say_(r"184", "#FF7A7A")), r"found", size=40), B.named(B.pair(B.say_(r"19", "#FF7A7A")), r"false", size=40), buff=0.9), r"Benjamini–Hochberg"),
                 B.Panel(B.row(B.named(B.pair(B.say_(r"112", "#4CD98A")), r"found", size=40), B.named(B.pair(B.say_(r"2", "#4CD98A")), r"false", size=40), buff=0.9), r"Benjamini–Yekutieli"),
                 B.Panel(B.pair(B.pic("links"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"safe whatever the dependence, at a price"),
-            ])
+            ], tag=tag)
         self.clear_scene()
 
     def plugin(self):

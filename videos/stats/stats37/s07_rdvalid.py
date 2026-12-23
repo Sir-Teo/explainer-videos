@@ -85,6 +85,7 @@ class RDValid(StatsScene):
     def balance(self):
         d = load("rdvalid")
         bc, br, o = d["bal_clean"], d["bal_rem"], d["out_rem"]
+        tag = schol_tag()
         with self.voiceover(
             "<bookmark mark='a'/> A second check: characteristics fixed before the exam should not jump at the line. In the "
             "World we can use aptitude itself. <bookmark mark='b'/> With honest marking, no jump. <bookmark mark='c'/> After "
@@ -98,7 +99,7 @@ class RDValid(StatsScene):
                 B.Panel(B.pair(Line([-2, 0, 0], [2, 0.6, 0], color="#5AC8FA", stroke_width=14), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"honest marks: no jump"),
                 B.Panel(B.pair(B.say_(rf"z = {br['tau'] / br['se']:.1f}", "#4CD98A"), B.say_("?", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"re-marked: a small dip, easily missed"),
                 B.Panel(B.row(B.named(B.pair(B.say_(r"3", "#B79CFF")), r"the truth", size=40), B.named(B.pair(B.say_(rf"{o['tau']:.2f}", "#B79CFF")), r"the estimate", size=40), buff=0.9), r"yet the answer is spoiled"),
-            ])
+            ], tag=tag)
         self.clear_scene()
 
     def fuzzy_plot(self):

@@ -77,6 +77,7 @@ class Staggered(StatsScene):
     def verdict(self):
         d = load("staggered")
         tw = d["twfe"]
+        tag = rollout_tag()
         with self.voiceover(
             "<bookmark mark='a'/> For decades the standard analysis was the regression of chapter seven: town effects, "
             "year effects, and a treatment indicator. <bookmark mark='b'/> On the World's rollout it says minus "
@@ -91,7 +92,7 @@ class Staggered(StatsScene):
                 B.Panel(B.named(B.pair(B.say_(rf"${tw['beta']:.2f}$", "#FF7A7A"), h=2.9, w=5.0), r"what it says", size=40), r"the programme did harm?"),
                 B.Panel(B.named(B.pair(B.say_(rf"$+{d['truth']:.2f}$", "#4CD98A"), h=2.9, w=5.0), r"the truth", size=40), r"it helped"),
                 B.Panel(B.pair(B.pic("two_trends"), B.crossed(D.newspaper(2.4)), h=2.6, w=3.6, buff=0.7), r"the wrong sign, with confidence"),
-            ])
+            ], tag=tag)
         self.clear_scene()
 
     def bacon(self):

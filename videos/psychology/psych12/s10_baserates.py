@@ -27,6 +27,7 @@ class BaseRates(VoiceoverScene):
 
     def problem(self):
         d = load("baserates")
+        tag = published_tag(archive.GIGERENZER_HOFFRAGE_1995.cite)
         with self.voiceover(
             "Detection theory describes the test. It doesn't, on its own, tell you what a yes means. Here's a "
             "problem that has been put to doctors and students for decades, with these numbers. "
@@ -44,7 +45,7 @@ class BaseRates(VoiceoverScene):
                 B.Panel(B.donut(0.096, "#FF9F43", says=r"9.6\%"), r"if she doesn't: still positive, sometimes"),
                 B.Panel(B.pair(B.pic("clipboard"), B.say_(r"$+$", "#FF9F43"), B.say_("?", "#FF9F43"), h=2.2, w=3.0, buff=0.6), r"hers is positive: how likely is it?"),
                 B.Panel(B.donut(0.08, "#4CD98A", says=r"8\%"), r"about eight in a hundred"),
-            ])
+            ], tag=tag)
         self.clear_scene()
 
     def tree(self):

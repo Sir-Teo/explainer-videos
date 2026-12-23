@@ -26,6 +26,7 @@ class Tour(VoiceoverScene):
 
     def numbers(self):
         t = load("tour")
+        tag = published_tag(archive.AZEVEDO_2009.cite + r"; " + archive.RAICHLE_2002.cite)
         with self.voiceover(
             "Before the tour, four numbers. <bookmark mark='a'/> A human brain has about "
             f"{t['neurons'] / 1e9:.0f} billion neurons. That's a count, made by dissolving brains and "
@@ -43,7 +44,7 @@ class Tour(VoiceoverScene):
                 B.Panel(B.bars([(16, r"16", r"cortex", "#4CD98A"), (80, r"80", r"cerebellum", "#B79CFF")], width=1.5, buff=1.6, size=48), r"where they are, in billions"),
                 B.Panel(B.named(B.pair(B.say_(r"$2\%$", "#B79CFF"), h=2.9, w=5.0), r"of your weight", size=40), r"small"),
                 B.Panel(B.row(B.named(B.pair(B.say_(r"$20\%$", "#FF9F43")), r"of your energy", size=40), B.say_(rf"{t['brain_watts']:.0f} watts", "#FF9F43"), B.pic("light_bulb"), buff=0.9), r"and hungry, day and night"),
-            ])
+            ], tag=tag)
         self.clear_scene()
 
     def outside(self):

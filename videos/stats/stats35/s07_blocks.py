@@ -30,6 +30,7 @@ class Blocks(StatsScene):
 
     def idea(self):
         d = load("blocks")
+        tag = trial_tag()
         with self.voiceover(
             "<bookmark mark='a'/> Part 13 blocked a field trial on the soil gradient. The same idea works for patients. "
             "<bookmark mark='b'/> A patient's baseline pressure strongly predicts their pressure twelve weeks later, with "
@@ -43,7 +44,7 @@ class Blocks(StatsScene):
                 B.Panel(B.pair(B.pic("scatter"), B.say_(rf"{d['corr_base_y0']:.2f}", "#FF7A7A"), h=2.6, w=3.6, buff=0.7), r"before predicts after"),
                 B.Panel(B.people(10, "#5AC8FA", 1.1, cols=5, lit=range(5)), r"ten blocks, each split half and half"),
                 B.Panel(B.pair(D.scales(), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"no bad luck in the baseline"),
-            ])
+            ], tag=tag)
         self.clear_scene()
 
     def estimator(self):

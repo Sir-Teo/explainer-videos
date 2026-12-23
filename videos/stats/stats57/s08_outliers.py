@@ -154,6 +154,7 @@ class Outliers(StatsScene):
 
     def example(self):
         d = load("outliers")
+        tag = museum_tag(r"Wolberg, \ Street \& Mangasarian (1995)")
         with self.voiceover(
             f"<bookmark mark='a'/> The Wisconsin biopsies again, now as outlier detection: benign tissue is the reference population, malignant the outliers. <bookmark mark='b'/> The score is the distance from the centre of a hundred and fifty benign biopsies, each feature in their standardized units, with a hundred and fifty-seven more as the reference set. <bookmark mark='c'/> The test set holds the other {d['n_test_in']} benign biopsies and forty malignant ones, and Benjamini–Hochberg runs at a tenth. <bookmark mark='d'/> Over fifty random splits of this one fixed dataset, the average false discovery proportion is {100 * d['fdr']:.1f} percent and the power {100 * d['power']:.0f} percent. <bookmark mark='e'/> No model of what malignant tissue looks like was used: only what benign tissue looks like."
         ) as vo:
@@ -163,5 +164,5 @@ class Outliers(StatsScene):
                 B.Panel(B.row(B.named(B.pair(B.say_(rf"{d['n_test_in']}", "#4CD98A")), r"benign", size=40), B.named(B.pair(B.say_(r"40", "#4CD98A")), r"malignant", size=40), buff=0.9), r"the test"),
                 B.Panel(B.row(B.named(B.pair(B.donut(d['fdr'], "#FFD166", says=rf"{100 * d['fdr']:.1f}\%")), r"false alarms", size=40), B.named(B.pair(B.donut(d['power'], "#4CD98A", says=rf"{100 * d['power']:.0f}\%")), r"found", size=40), buff=0.9), r"over fifty splits"),
                 B.Panel(B.pair(B.people(5, "#FF9F43"), B.crossed(Dot(radius=0.45, color="#FF7A7A")), h=2.6, w=3.6, buff=0.7), r"it only ever learned what normal looks like"),
-            ])
+            ], tag=tag)
         self.clear_scene()
