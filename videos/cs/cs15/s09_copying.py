@@ -161,7 +161,7 @@ class Copying(WatchScene):
             label('copying-only model: each collection copies $L$ live words', font_size=21, color=GREY_A),
             label(r"and buys $S - L$ words of allocation", font_size=21, color=GREY_A),
             MathTex(r"\text{work per word allocated} \;\approx\; \frac{L}{S - L}", font_size=32, color=HEAD),
-            label(rf"measured: \ the Job, \ $L \approx$ {words(round(live, -2))} words", font_size=20, color=YES),
+            label(rf"measured: \ the Job, \ $L \approx$ {words(int(round(live, -2)))} words", font_size=20, color=YES),
             label("dashed estimate: each run's sampled mean $L$", font_size=19, color=HEAD),
             label('excludes root scans and bookkeeping; finite runs have boundary effects', font_size=21, color=COST),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.2).to_edge(RIGHT, buff=0.35)
@@ -180,11 +180,24 @@ class Copying(WatchScene):
             "runtime cost theorem."
         )
         ) as vo:
-            self.play(FadeIn(head), Create(ax), FadeIn(xl), FadeIn(yl), FadeIn(ticks), FadeIn(yticks))
-            vo.wait_until("a")
-            self.play(FadeIn(side[:3]))
+            # one semispace, what is copied and what that buys, until the measurements are drawn
+            whole = Rectangle(width=11.0, height=1.3, stroke_color=GREY_B, stroke_width=3).move_to(UP * 0.9)
+            kept = Rectangle(width=3.4, height=1.3, stroke_width=0, fill_color=YES, fill_opacity=0.9).align_to(whole, LEFT + UP)
+            free = Rectangle(width=7.6, height=1.3, stroke_width=0, fill_color=GREY_D, fill_opacity=0.6).align_to(whole, RIGHT + UP)
+            names = VGroup(label(r"$L$: \ copied", font_size=36, color=BLACK).move_to(kept),
+                           label(r"$S - L$: \ room for new words", font_size=36).move_to(free),
+                           label(r"a semispace of size $S$", font_size=32, color=GREY_A).next_to(whole, UP, buff=0.25))
+            rate = MathTex(r"\text{work per word allocated} \;\approx\; \frac{L}{S - L}", font_size=48, color=HEAD).move_to(DOWN * 1.4)
+            self.play(FadeIn(head), Create(whole), FadeIn(names[2]))
+            vo.wait_until("A collection copies")
+            self.play(GrowFromEdge(kept, LEFT), FadeIn(names[0]))
+            vo.wait_until("words for new")
+            self.play(GrowFromEdge(free, LEFT), FadeIn(names[1]))
+            vo.wait_until("the copying work")
+            self.play(FadeIn(rate, shift=UP * 0.15))
             vo.wait_until("b")
-            self.play(Create(meas), FadeIn(dots), FadeIn(side[3]), run_time=2)
+            self.play(FadeOut(VGroup(whole, kept, free, names, rate)), run_time=0.35)
+            self.play(FadeIn(VGroup(ax, xl, yl, ticks, yticks)), FadeIn(side[:3]), Create(meas), FadeIn(dots), FadeIn(side[3]), run_time=2)
             vo.wait_until("c")
             self.play(Create(model), FadeIn(side[4]))
             vo.wait_until("d")
