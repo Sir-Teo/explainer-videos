@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from videos.economics.econ4.common import *  # noqa: F403
 
 LOTTO = "#7BD88F"
@@ -69,16 +70,17 @@ class Experiments(VoiceoverScene):
             "its margin of the truth. That is what randomization buys: balance on everything, including what no "
             "one can see."
         ) as vo:
-            self.play(FadeIn(tag), FadeIn(L[0]), FadeIn(L[1]), FadeIn(R[0]), FadeIn(R[1]))
-            vo.wait_until("a")
+            self.play(FadeIn(tag))
+            B.beside(self, vo, (-5.75, 5.75, -2.4, 2.6), [None], [("ticket > scales", r"why does a lottery work?")], until="a")
             self.play(FadeIn(truth))
-            vo.wait_until("b")
-            self.play(FadeIn(L[2]), FadeIn(L[3]), FadeIn(L[4]))
+            B.beside(self, vo, (-5.75, 5.75, -2.4, 2.6), [None, "it raises"], [
+                ("sailboat + person", r"a year's apprenticeship"), ("wallet > wallet*2", r"the truth we planted: pay goes up")], until="b")
+            self.play(FadeIn(L[0]), FadeIn(L[1]), FadeIn(L[2]), FadeIn(L[3]), FadeIn(L[4]))
             vo.wait_until("c")
             self.play(FadeIn(L[5]))
             self.play(Indicate(L[5][1], color=NONEXP))
             vo.wait_until("d")
-            self.play(FadeIn(R[2]), FadeIn(R[3]), FadeIn(R[4]))
+            self.play(FadeIn(R[0]), FadeIn(R[1]), FadeIn(R[2]), FadeIn(R[3]), FadeIn(R[4]))
             vo.wait_until("e")
             self.play(FadeIn(R[5]))
             self.play(Indicate(R[5][1], color=LOTTO), Indicate(truth, color=E.TRUTH))

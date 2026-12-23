@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from videos.economics.econ29.common import *  # noqa: F403
 
 SHOWN = ("1", "2", "5", "10", "30", "100")
@@ -110,11 +111,13 @@ class VFI(VoiceoverScene):
             f"it takes {K['iterations']} steps to agree to ten decimal places. That guarantee is why economists "
             "can solve problems with no pencil-and-paper answer at all."
         ) as vo:
-            self.play(FadeIn(ax), FadeIn(tag), run_time=0.6)
+            self.play(FadeIn(tag), run_time=0.6)
             vo.wait_until("a")
             self.play(Write(side[0]))
-            vo.wait_until("b")
-            self.play(LaggedStart(*[FadeIn(d) for d in dots], lag_ratio=0.01), FadeIn(side[1]), run_time=2.5)
+            B.beside(self, vo, (-6.3, 1.2, -2.6, 2.5), [None, "Take any two", "has shrunk by"], [
+                ("repeat", r"a guess in, a better guess out"), ("curves_race", r"two guesses, far apart"),
+                ("shrink", r"each round brings them closer")], until="b")
+            self.play(FadeIn(ax), LaggedStart(*[FadeIn(d) for d in dots], lag_ratio=0.01), FadeIn(side[1]), run_time=2.5)
             vo.wait_until("c")
             self.play(FadeIn(side[2]))
             vo.wait_until("d")

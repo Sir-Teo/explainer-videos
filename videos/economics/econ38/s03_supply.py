@@ -84,7 +84,7 @@ class Supply(VoiceoverScene):
                    xticks=[0, 10, 20, 30, 40], yticks=[0, 0.25, 0.5, 0.75, 1], xlabel=r"hourly wage, \ \$",
                    ylabel=r"share who work at all", xfmt=lambda v: f"{v:.0f}", yfmt=lambda v: rf"{100 * v:.0f}\%",
                    font_size=14)
-        ln = path(ax, w, p, EMP, 3.4)
+        ln = path(ax, w[w <= 40], p[w <= 40], EMP, 3.4)
         bars = VGroup()
         vals = ((r"Hicksian, \ hours", Ch["hicks_int"]), (r"Hicksian, \ whether", Ch["hicks_ext"]),
                 (r"Frisch, \ hours", Ch["frisch_int"]), (r"Frisch, \ whether", Ch["frisch_ext"]))

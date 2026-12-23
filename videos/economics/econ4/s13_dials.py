@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from videos.economics.econ4.common import *  # noqa: F403
 
 SHORT = {"Angrist and Krueger (1991)": r"Angrist, Krueger (1991)", "Staiger and Stock (1997)": r"Staiger, Stock (1997)",
@@ -141,11 +142,13 @@ class Dials(VoiceoverScene):
             "Douglas Staiger and James Stock's rule of thumb followed: report the first-stage F statistic, and worry "
             "when it is below about ten."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(ax), FadeIn(tag))
-            vo.wait_until("a")
-            self.play(FadeIn(rows[0]), FadeIn(truth))
-            vo.wait_until("b")
-            self.play(LaggedStart(*[GrowFromEdge(b, DOWN) for b in bars], lag_ratio=0.05), run_time=2.0)
+            self.play(FadeIn(head), FadeIn(tag))
+            room = (-6.3, 0.9, -2.6, 2.3)
+            B.beside(self, vo, room, [None, "They replaced"], [
+                ("lever > mortarboard", r"a weak lever barely moves schooling"), ("calendar > dice", r"real birthdays, swapped for random ones")], until="a")
+            self.play(FadeIn(rows[0]))
+            B.beside(self, vo, room, [None], [("coin*4 > ?", r"instruments made of pure noise")], until="b")
+            self.play(FadeIn(ax), FadeIn(truth), LaggedStart(*[GrowFromEdge(b, DOWN) for b in bars], lag_ratio=0.05), run_time=2.0)
             vo.wait_until("c")
             self.play(FadeIn(ols), FadeIn(rows[1]), FadeIn(rows[2]))
             vo.wait_until("d")

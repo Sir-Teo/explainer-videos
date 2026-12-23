@@ -169,9 +169,9 @@ class PlayIt(VoiceoverScene):
     def drift(self):
         d = load("indices")
         n = d["seasons"]
-        ax = axes([0, n], [0, 2.2], x_length=8.0, y_length=4.6, xticks=list(range(0, n + 1, 2)),
-                  yticks=[0, 0.5, 1.0, 1.5, 2.0], xlabel=r"season: \ calm, storm, calm, storm, \dots, calm",
-                  ylabel=r"chained index, \ first season $= 1$", font_size=20, center=LEFT * 1.6 + DOWN * 0.2)
+        ax = axes([0, n], [0, 3.0], x_length=8.0, y_length=4.3, xticks=list(range(0, n + 1, 2)),
+                  yticks=[0, 1, 2, 3], xlabel=r"season: \ calm, storm, calm, storm, \dots, calm",
+                  ylabel=r"chained index, \ first season $= 1$", font_size=20, center=LEFT * 1.6 + UP * 0.15)
         a = ax.ax
         lines = VGroup()
         names = VGroup()
@@ -186,7 +186,7 @@ class PlayIt(VoiceoverScene):
         head = label(r"Twelve seasons; \ prices end exactly where they began", font_size=28).to_edge(UP, buff=0.35)
         moral = label(r"chain often, \ and chain with a superlative index", font_size=26, color=FISHER)
         moral.next_to(ax, DOWN, buff=0.2).shift(RIGHT * 1.0)
-        moral.to_edge(DOWN, buff=0.75)
+        moral.to_edge(DOWN, buff=0.6)
         tag = island_tag(r"simulated: the storms come and go; Bo always spends half on each", corner=DR, font_size=16)
         with self.voiceover(
             "One more twist. Baskets go out of date, so statistical agencies chain their indexes: they compare "
@@ -200,11 +200,11 @@ class PlayIt(VoiceoverScene):
             "United States has measured real GDP with chained Fisher indexes since 1996: the chained 2017 dollars "
             "on the gold line a minute ago."
         ) as vo:
-            self.play(FadeIn(ax), FadeIn(head), FadeIn(tag))
-            vo.wait_until("a")
-            self.play(Create(DashedLine(a.c2p(0, 1), a.c2p(n, 1), color=GREY_B, stroke_width=1.5)))
-            vo.wait_until("b")
-            self.play(Create(lines[0], rate_func=linear), run_time=2.5)
+            B.beside(self, vo, (-5.75, 5.75, -2.8, 2.6), [None, "chain their", "a", "A good index"], [
+                ("cart > calendar", r"baskets go out of date"), ("links", r"each year compared with the last, and linked"),
+                ("cloud > sun", r"twelve seasons: storm, calm, storm, calm"), ("1 > 1", r"prices back where they began: \\ the index should be too")], until="b")
+            self.play(FadeIn(ax), FadeIn(head), FadeIn(tag), FadeIn(DashedLine(a.c2p(0, 1), a.c2p(n, 1), color=GREY_B, stroke_width=1.5)),
+                      Create(lines[0], rate_func=linear), run_time=2.5)
             self.play(FadeIn(names[0]))
             vo.wait_until("c")
             self.play(Create(lines[1], rate_func=linear), run_time=2.0)

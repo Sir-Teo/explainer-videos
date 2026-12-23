@@ -68,10 +68,11 @@ class Demand(VoiceoverScene):
             "<bookmark mark='d'/> For Bo it has a formula: thirty-six dollars divided by the price. He spends the "
             "same thirty-six dollars on fish whatever they cost."
         ) as vo:
-            self.play(FadeIn(ax), FadeIn(dax), FadeIn(heads), FadeIn(tag))
-            vo.wait_until("a")
+            self.play(FadeIn(tag))
+            B.beside(self, vo, (-5.75, 5.75, -2.8, 2.6), [None, "A demand function"], [
+                ("cart", r"one budget, one best basket"), ("price_tag > cart", r"change a price: how does it move?")], until="a")
             self.add(line, icv, dot, plab)
-            self.play(FadeIn(line), FadeIn(dot))
+            self.play(FadeIn(ax), FadeIn(heads[0]), FadeIn(line), FadeIn(dot))
             vo.wait_until("b")
             self.add(trail)
             self.play(p.animate.set_value(6.0), run_time=5.0, rate_func=smooth)
@@ -80,6 +81,7 @@ class Demand(VoiceoverScene):
             p.set_value(15.0)
             self.remove(trail)
             trail2 = TracedPath(lambda: a.c2p(*bundle(p.get_value())), stroke_color=E.ACCENT, stroke_width=3)
+            self.play(FadeIn(dax), FadeIn(heads[1]), run_time=0.6)
             self.add(trail2, dtrail, ddot)
             self.play(p.animate.set_value(2.8), run_time=6.0, rate_func=smooth)
             vo.wait_until("d")

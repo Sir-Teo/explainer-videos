@@ -55,11 +55,12 @@ class Utility(VoiceoverScene):
             "don't move, and the person chooses exactly the same things. The number is a label. Only its order "
             "means anything: bigger is better, and nothing else. Economists call such utility ordinal."
         ) as vo:
-            self.play(FadeIn(ax), FadeIn(tag), FadeIn(rows[0]))
-            vo.wait_until("a")
-            self.play(Indicate(rows[0], color=E.ACCENT, scale_factor=1.02))
-            vo.wait_until("b")
-            self.play(LaggedStart(*[Create(c_) for c_ in curves], lag_ratio=0.3), FadeIn(tags["u"]), FadeIn(forms[0]))
+            self.play(FadeIn(tag), FadeIn(rows[0]))
+            room = (-6.3, 0.8, -2.6, 2.4)
+            B.beside(self, vo, room, [None, "a", "gives better"], [
+                ("fish > thermometer", r"what does utility measure?"), ("1 < 2 < 3", r"a ranking, written as numbers"),
+                ("cart << cart*3", r"better bundles, bigger numbers")], until="b")
+            self.play(FadeIn(ax), LaggedStart(*[Create(c_) for c_ in curves], lag_ratio=0.3), FadeIn(tags["u"]), FadeIn(forms[0]))
             vo.wait_until("c")
             self.play(ReplacementTransform(tags["u"], tags["v"]), FadeIn(forms[1]))
             vo.wait_until("d")
