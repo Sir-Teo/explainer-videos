@@ -126,8 +126,17 @@ class Outro(WatchScene):
             "This is the end of Computer Science, Built. Thank you for watching all of it. The open problems are "
             "real, and some of them will be solved by people who started exactly where this series did, with a few "
             "pebbles and a rule. Take one, and start."
-        ):
-            self.play(FadeIn(title), FadeIn(sub), FadeIn(credit))
+        ) as vo:
+            VGroup(title, sub).shift(UP * 1.2)
+            stones = VGroup(*[Ellipse(width=0.95 + 0.12 * (k % 3), height=0.62 + 0.07 * (k % 2), stroke_width=0,
+                                      fill_color=c, fill_opacity=0.95)
+                              for k, c in enumerate((GREY_B, GREY_C, HEAD, GREY_B, GREY_C))]).arrange(RIGHT, buff=0.35)
+            stones.move_to(DOWN * 1.5)
+            self.play(FadeIn(title), FadeIn(credit))
+            vo.wait_until("a few")
+            self.play(LaggedStart(*[FadeIn(s, shift=DOWN * 0.7) for s in stones], lag_ratio=0.25), run_time=1.6)
+            vo.wait_until("Take one")
+            self.play(stones[2].animate.shift(UP * 0.75).scale(1.3), FadeIn(sub), run_time=1.0)
         self.wait(4.0)
 
 

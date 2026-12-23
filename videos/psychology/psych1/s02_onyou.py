@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
 from videos.psychology.psych1.common import *  # noqa: F403
 
 GO = "#3DDC84"
@@ -128,9 +129,11 @@ class OnYou(VoiceoverScene):
             "times lean. There's a hump, and then a long tail of slow responses. That tail is a clue about what "
             "deciding is, and all of Part 25 is spent on it."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(top), FadeIn(tag), FadeIn(src))
-            vo.wait_until("a")
-            self.play(Create(simple), FadeIn(s_lab))
+            self.play(FadeIn(head), FadeIn(tag), FadeIn(src))
+            B.beside(self, vo, (-5.75, 5.75, -2.6, 2.6), ["You can't see", "Here is what people"], [
+                ("laptop clock", r"your own times are on the course page"),
+                ("person*8 > clock", r"and these are other people's")], "a")
+            self.play(FadeIn(top), Create(simple), FadeIn(s_lab))
             self.play(Create(published), FadeIn(pub_lab))
             vo.wait_until("b")
             self.play(FadeIn(bot), FadeIn(bars, lag_ratio=0.05), FadeIn(c_lab), run_time=2.0)

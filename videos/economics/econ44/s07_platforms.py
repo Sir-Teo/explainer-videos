@@ -65,11 +65,13 @@ class Platforms(VoiceoverScene):
             "side one brings value alpha two to every member of side two, and the platform hands that value back "
             "as a lower price, because attracting side one is how it sells to side two."
         ) as vo:
-            B.storyboard(self, vo, "abc", [
+            B.storyboard(self, vo, ["a", "b", "c", "A member of", "because attracting"], [
                 B.Panel(B.row(B.people(4, FIRM1, 1.2, 2), B.arrow(1.4), D.phone(2.6), B.arrow(1.4).flip(), B.people(4, FIRM2, 1.2, 2), buff=0.6), r"Mark Armstrong's version", E.ACCENT),
                 B.Panel(B.row(B.named(B.people(6, FIRM2, 0.9, 3), r"more on that side", FIRM2, 44), B.arrow(), B.named(B.people(6, FIRM1, 0.9, 3), r"brings more to this", FIRM1, 44), D.price_tag("$", 1.6), buff=0.8), r"the other side draws you in; your price puts you off", FIRM1),
                 B.Panel(B.row(D.price_tag("$ ?", 2.0), D.phone(2.6), D.price_tag("$ ?", 2.0), buff=0.9), r"one platform sets both prices", MONO),
                 B.Panel(MathTex(r"\text{price} = \text{cost} + \text{markup} - \text{what you're worth to the others}", font_size=80), r"so the side that sells the other side pays less", GAIN),
+                B.Panel(B.row(B.people(1, FIRM1, 2.2, 1), B.arrow(), B.named(B.people(8, FIRM2, 0.9, 4), r"worth $\alpha_2$ to each", FIRM2, 44), buff=0.9), r"one more here is worth something to everyone there", FIRM2),
+                B.Panel(B.row(D.price_tag("$4", 1.8), B.arrow(), D.price_tag("$1", 1.8), B.people(4, FIRM1, 1.2, 2), buff=0.8), r"so this side is let in cheaply (an example)", FIRM1),
             ], tag=tag)
         self.clear_scene()
 
