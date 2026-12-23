@@ -156,13 +156,14 @@ class MVN(StatsScene):
             "once. <bookmark mark='c'/> For four thousand simulated three-dimensional normal vectors, the points lie "
             "near the diagonal. This diagnostic alone cannot establish joint normality: directions matter too. Fitting the mean and covariance also changes the finite-sample reference. Curvature can flag tail mismatch or outliers, which Part 30 hunts."
         ) as vo:
-            self.play(FadeIn(A), Create(diag), FadeIn(tag))
-            vo.wait_until("a")
+            self.play(FadeIn(tag))
+            room = (-6.3, -1.2, -2.7, 2.4)
+            B.beside(self, vo, room, [None], [("ellipse_cloud ?", r"is this cloud normal?")], until="a")
             self.play(FadeIn(rows[0]))
-            vo.wait_until("b")
+            B.beside(self, vo, room, [None], [("ellipse_cloud > target", r"whiten: measure each from the middle")], until="b")
             self.play(FadeIn(rows[1:]))
-            vo.wait_until("c")
-            self.play(LaggedStart(*[FadeIn(p) for p in pts], lag_ratio=0.01), run_time=2.0)
+            B.beside(self, vo, room, [None], [("heights", r"line the distances up")], until="c")
+            self.play(FadeIn(A), Create(diag), LaggedStart(*[FadeIn(p) for p in pts], lag_ratio=0.01), run_time=2.0)
         self.clear_scene()
 
 

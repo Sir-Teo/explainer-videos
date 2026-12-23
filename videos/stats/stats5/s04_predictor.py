@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
 from videos.stats.stats5.common import *  # noqa: F403
 
 
@@ -213,13 +214,14 @@ class Predictor(StatsScene):
             "prediction depends entirely on how you'll be scored. Part 21 computes conditional quantiles by "
             "linear programming."
         ) as vo:
-            self.play(FadeIn(A), FadeIn(tag))
-            vo.wait_until("a")
+            self.play(FadeIn(tag))
+            room = (-6.3, 1.0, -2.8, 2.3)
+            B.beside(self, vo, room, [None], [("target ?", r"what counts as a miss?")], until="a")
             self.play(FadeIn(rows[:2]))
-            vo.wait_until("b")
+            B.beside(self, vo, room, [None], [(B.people(5, S.ACCENT, 1.7, lit=(2,), other="#5A6B84"), r"the middle one of each group")], until="b")
             self.play(FadeIn(rows[2]), FadeIn(why_))
-            vo.wait_until("c")
-            self.play(Create(cm), Create(cd), FadeIn(leg), FadeIn(skew))
+            B.beside(self, vo, room, [None], [("lever", r"a miss on one side costs more")], until="c")
+            self.play(FadeIn(A), Create(cm), Create(cd), FadeIn(leg), FadeIn(skew))
             vo.wait_until("d")
             self.play(Indicate(rows[1][2], color=S.ACCENT))
         self.clear_scene()

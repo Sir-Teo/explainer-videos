@@ -92,13 +92,13 @@ class Checking(StatsScene):
             "the features we'd worry about, including that one large effect at A."
         ) as vo:
             self.add(schools_tag())
-            self.play(FadeIn(panels), FadeIn(foot[0]))
+            self.play(FadeIn(foot[0]))
+            B.beside(self, vo, (-5.75, 5.75, -2.1, 2.7), [None], [("schoolhouse > repeat > hist", r"the model invents eight schools, 20,000 times")],
+                     until="b")
             for k, m_ in enumerate("bcd"):
-                if k == 0:
-                    vo.wait_until("a")
                 vo.wait_until(m_)
                 bars, obs, pl = anims[k]
-                self.play(LaggedStart(*[GrowFromEdge(b, DOWN) for b in bars], lag_ratio=0.01), Create(obs), FadeIn(pl))
+                self.play(FadeIn(panels[k]), LaggedStart(*[GrowFromEdge(b, DOWN) for b in bars], lag_ratio=0.01), Create(obs), FadeIn(pl))
             self.play(FadeIn(foot[1]))
         self.clear_scene()
 

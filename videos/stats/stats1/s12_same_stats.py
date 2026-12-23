@@ -142,7 +142,7 @@ class SameStats(StatsScene):
         for d_ in dots:
             d_.clear_updaters()
         rows.clear_updaters()
-        self.keep = (box, dots, rows, head, tag)
+        self.clear_scene()
 
     def algorithm(self):
         m = load("morph")

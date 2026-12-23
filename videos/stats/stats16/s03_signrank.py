@@ -5,6 +5,7 @@ import itertools
 import numpy as np
 from scipy import stats
 
+from explainer import storyboard as B
 from videos.stats.stats16.common import *  # noqa: F403
 
 
@@ -257,11 +258,12 @@ class SignedRank(StatsScene):
             "symmetric. One table serves every problem. That's why rank tests spread before computers did: Wilcoxon's paper "
             "came with tables you could carry."
         ) as vo:
-            self.play(FadeIn(A))
             vo.wait_until("a")
             self.play(FadeIn(g[0]))
-            vo.wait_until("b")
-            self.play(FadeIn(g[1]), LaggedStart(*[GrowFromEdge(b_, DOWN) for b_ in bars], lag_ratio=0.01), run_time=2.0)
+            B.beside(self, vo, (-5.75, 1.9, -2.6, 2.8), [None, "Its distribution"], [
+                ("coin coin coin", r"a coin for every rank: plus or minus"),
+                (r"$\frac{1+x}{2}\cdot\frac{1+x^2}{2}\cdots\frac{1+x^{15}}{2}$", r"one factor for each rank")], until="b")
+            self.play(FadeIn(A), FadeIn(g[1]), LaggedStart(*[GrowFromEdge(b_, DOWN) for b_ in bars], lag_ratio=0.01), run_time=2.0)
             vo.wait_until("c")
             self.play(FadeIn(g[2]), Indicate(VGroup(*[bars[i] for i in hi]), color=OBS))
             vo.wait_until("d")

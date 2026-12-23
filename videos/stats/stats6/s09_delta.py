@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from videos.stats.stats6.common import *  # noqa: F403
 
 
@@ -174,12 +176,14 @@ class Delta(StatsScene):
             "fifty: the raw variance, in blue, is a hump; the transformed one, in orange, is flat across the middle "
             "and only bends up near zero and one, where the approximation is strained."
         ) as vo:
-            self.play(FadeIn(A))
-            for k, m in enumerate("abc"):
+            room = (-6.3, 0.7, -2.7, 2.4)
+            B.beside(self, vo, room, [None], [("pie:30", r"a share, from a sample")], until="a")
+            self.play(FadeIn(A), Create(share), FadeIn(rows[0]))
+            for k, m in enumerate("bc", 1):
                 vo.wait_until(m)
                 self.play(FadeIn(rows[k]))
             vo.wait_until("d")
-            self.play(Create(share), Create(asin), Create(one), FadeIn(rows[3:]))
+            self.play(Create(asin), Create(one), FadeIn(rows[3:]))
         self.clear_scene()
 
     def several(self):
