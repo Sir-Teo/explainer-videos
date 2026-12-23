@@ -181,10 +181,11 @@ class Forwarding(WatchScene):
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
+            room = (-6.3, 0.0, -2.7, 2.4)
             self.play(FadeIn(lines[0]))
-            vo.wait_until("b")
+            B.beside(self, vo, room, [None], [("matching", r"one cell from each input, one to each output")], until="b")
             self.play(FadeIn(lines[1]))
-            vo.wait_until("c")
+            B.beside(self, vo, room, [None], [("envelope*3 > stop_sign", r"one waits, and all behind it wait", NO)], until="c")
             self.play(FadeIn(tab), FadeIn(lim), FadeIn(lines[2]))
             vo.wait_until("d")
             self.play(FadeIn(lines[3]))

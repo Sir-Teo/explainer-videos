@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from videos.economics.econ29.common import *  # noqa: F403
 
 
@@ -118,7 +119,8 @@ class Growth(VoiceoverScene):
             "means anything."
         ) as vo:
             self.play(FadeIn(tag), FadeIn(head))
-            vo.wait_until("a")
+            B.beside(self, vo, (-5.75, 5.75, -2.8, 2.6), [None, "with a table"], [
+                ("random_walk > steps", r"luck, squeezed onto a few steps"), ("matrix", r"the odds of each move, in a table")], until="a")
             self.play(LaggedStart(*[FadeIn(m) for m in mats], lag_ratio=0.3), FadeIn(side[0]), run_time=2)
             for mk, r_ in zip("bcde", side[1:]):
                 vo.wait_until(mk)
@@ -126,8 +128,8 @@ class Growth(VoiceoverScene):
         self.clear_scene()
 
     def grid(self):
-        B = load("bm")
-        F, P = B["full"], B["part"]
+        bm = load("bm")
+        F, P = bm["full"], bm["part"]
         k = np.array(P["k"])
         kp = np.array(P["kprime"])
         lo, hi = float(k[0]), float(k[-1])
@@ -165,13 +167,14 @@ class Growth(VoiceoverScene):
             "capital, with bad luck it runs capital down towards less. <bookmark mark='e'/> The computer took "
             f"{P['iterations']} iterations and did not care that no formula exists. That is the power of the method."
         ) as vo:
-            self.play(FadeIn(tag), FadeIn(ax), Create(zero))
-            vo.wait_until("a")
+            room = (-6.3, 0.9, -2.6, 2.4)
+            self.play(FadeIn(tag))
+            B.beside(self, vo, room, [None], [("matrix > growth_line", r"a grid, a chain, and patience")], until="a")
             self.play(FadeIn(side[0]))
-            vo.wait_until("b")
+            B.beside(self, vo, room, [None], [("ruler", r"the test: off by less than one step")], until="b")
             self.play(FadeIn(side[1]))
-            vo.wait_until("c")
-            self.play(LaggedStart(*[Create(l_) for l_ in lines], lag_ratio=0.3), FadeIn(side[2]), run_time=2.5)
+            B.beside(self, vo, room, [None], [("factory > ?", r"capital that lasts: no formula")], until="c")
+            self.play(FadeIn(ax), Create(zero), LaggedStart(*[Create(l_) for l_ in lines], lag_ratio=0.3), FadeIn(side[2]), run_time=2.5)
             vo.wait_until("d")
             self.play(LaggedStart(*[GrowFromCenter(d) for d in cross], lag_ratio=0.2), FadeIn(side[3]))
             vo.wait_until("e")

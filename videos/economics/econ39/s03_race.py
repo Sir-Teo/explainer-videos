@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from videos.economics.econ39.common import *  # noqa: F403
 
 
@@ -165,9 +166,9 @@ class Race(VoiceoverScene):
             "rising returns to education explain three-quarters of the rise in wage inequality from 1980 to 2000 "
             "but well under half since: something else is now at work."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(names), FadeIn(tag), Write(deq), run_time=1.5)
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(bars[2 * k], shift=UP * 0.2) for k in range(3)], lag_ratio=0.3),
+            self.play(FadeIn(head), FadeIn(tag), Write(deq), run_time=1.5)
+            B.beside(self, vo, (-5.75, 5.75, -2.8, 1.7), [None], [("mortarboard > ? > wallet", r"how fast must demand have grown?")], until="a")
+            self.play(FadeIn(names), LaggedStart(*[FadeIn(bars[2 * k], shift=UP * 0.2) for k in range(3)], lag_ratio=0.3),
                       FadeIn(keys[0]), run_time=1.5)
             vo.wait_until("b")
             self.play(LaggedStart(*[FadeIn(bars[2 * k + 1], shift=UP * 0.2) for k in range(3)], lag_ratio=0.3),

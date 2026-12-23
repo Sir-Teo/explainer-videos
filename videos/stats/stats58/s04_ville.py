@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
 from videos.stats.stats58.common import *  # noqa: F403
 
 
@@ -148,11 +149,10 @@ class Ville(LectureMixin, StatsScene):
             f"population crossing probability at five percent; forty paths have sampling variation. <bookmark mark='d'/> When the mean really is point three, wealth grows "
             f"exponentially, and it crosses twenty eventually almost surely under this IID alternative; individual waiting times vary."
         ) as vo:
-            self.play(FadeIn(A), FadeIn(bp.threshold(0.05)), FadeIn(simulated_tag(r"simulated")))
-            vo.wait_until("a")
-            self.play(FadeIn(side[0]))
-            vo.wait_until("b")
-            self.play(Create(bp.paths(SPRTC, 1.4, 0.5)), FadeIn(side[1]), run_time=2.5)
+            self.play(FadeIn(simulated_tag(r"simulated")))
+            B.beside(self, vo, (-5.75, 5.75, -2.8, 2.6), ["a", "multiplying her"], [
+                ("person > dice", r"she bets on 0.3, against zero"), ("dice > wallet", r"each result multiplies her money")], until="b")
+            self.play(FadeIn(A), FadeIn(bp.threshold(0.05)), FadeIn(side[0]), Create(bp.paths(SPRTC, 1.4, 0.5)), FadeIn(side[1]), run_time=2.5)
             vo.wait_until("c")
             self.play(Create(bp.crossers(0.05, FIXEDC)), FadeIn(side[2]))
             vo.wait_until("d")

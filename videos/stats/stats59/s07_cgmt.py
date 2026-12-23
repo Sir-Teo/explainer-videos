@@ -151,7 +151,7 @@ class CGMT(LectureMixin, StatsScene):
             ("weights matrix", r"ridge adds its penalty"),
             ("matrix > 2", r"the whole problem falls to two numbers"),
             ("two_docs = two_docs", r"the optimum is chapter three's formula"),
-            ("3 > 1", r"three routes, \ one number"),
+            ("two_paths*3 > pin", r"three routes, \ one number"),
         ], narration=(
             "<bookmark mark='a'/> The same calculation for ridge adds the penalty to the auxiliary problem. "
             "<bookmark mark='b'/> The minimization over directions now trades the residual term against the "
