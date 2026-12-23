@@ -140,12 +140,14 @@ def look(scene, view) -> list[tuple]:
             continue            # dimmed, on purpose
         mid = np.c_[(g[:, 0] + g[:, 1]) / 2, (g[:, 2] + g[:, 3]) / 2]
         hid, half = np.zeros(len(g), bool), np.zeros(len(g), bool)
+        card = max([o for o, _, s, fill, _ in shapes if o < ot and fill > 0.6       # the pill or card it is set on
+                    and s[0] <= b[0] and s[1] >= b[1] and s[2] <= b[2] and s[3] >= b[3]], default=0)
         for o, m, s, fill, _ in shapes:
             if fill > 0.6 and s[0] < b[1] and s[1] > b[0] and s[2] < b[3] and s[3] > b[2]:
                 on_it = Path2(m.points[:, :2]).contains_points(mid)
                 if o > ot:
                     hid |= on_it
-                elif o > veil and not (s[0] <= b[0] and s[1] >= b[1] and s[2] <= b[2] and s[3] >= b[3]):
+                elif o > max(veil, card) and not (s[0] <= b[0] and s[1] >= b[1] and s[2] <= b[2] and s[3] >= b[3]):
                     half |= on_it       # a word that runs off the drawing it lies on
         if hid.sum() >= 2 and hid.mean() > 0.08:
             out.append(("under", said, int(hid.sum())))
@@ -491,8 +493,13 @@ def main() -> int:
         if len(done[f]) < len(todo[f]):
             continue
         scenes = [done[f][j[2]] for j in todo[f]]       # a film is reported as soon as it is done
+        record = OUT / f"{f}.json"
         if not args.scenes:
-            (OUT / f"{f}.json").write_text(json.dumps({"key": keys[f], "scenes": scenes}))
+            record.write_text(json.dumps({"key": keys[f], "scenes": scenes}))
+        elif record.exists():       # the scenes walked again take the place of what was found in them before
+            old = json.loads(record.read_text())
+            old["scenes"] = [done[f].get(s["scene"], s) for s in old["scenes"]]
+            record.write_text(json.dumps(old))
         sheet(f, scenes)
         n: dict = {}
         for s in scenes:
@@ -504,7 +511,8 @@ def main() -> int:
         if args.scenes:
             for s in scenes:
                 for x in s["faults"]:
-                    print("   ", s["scene"], *x)
+                    seen = next((fr[0] for fr in s["frames"] if x[0] in fr[3]), "")
+                    print("   ", s["scene"], *x, seen)
     return 1 if crashed else 0
 
 

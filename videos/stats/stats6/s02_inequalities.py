@@ -124,7 +124,7 @@ class Inequalities(StatsScene):
         hd = VGroup(*[Dot(ax.c2p(k, v), radius=0.06, color=S.EST) for k, v in zip(ks, d["cheb_height"])])
         yd = VGroup(*[Dot(ax.c2p(k, v), radius=0.06, color=WORLD) for k, v in zip(ks, d["cheb_income"])])
         leg = legend([(BOUND, r"Chebyshev: \ $1/k^2$"), (S.EST, r"the World's heights"), (WORLD, r"the World's incomes")],
-                     font_size=22).move_to([4.4, -1.6, 0])
+                     font_size=22).move_to([4.4, -2.1, 0])
         hc = history_card(1867, r"Bienaym\'e (1853), \ Chebyshev (1867)", r"the first general bound on how far a variable "
                           r"strays from its mean, \ with nothing assumed but a variance", color=S.MUSEUM, width=4.6,
                           font_size=20, pic="bell_shift").move_to([4.4, -0.15, 0])

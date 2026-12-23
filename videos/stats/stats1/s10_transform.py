@@ -89,7 +89,7 @@ class Transform(StatsScene):
     def live(self):
         b = load("boxcox")
         y = np.asarray(b["y"])
-        A = axes([-3.5, 5.5], [0, 0.75], x_length=8.6, y_length=4.2, xlabel=r"transformed income, standardized",
+        A = axes([-3.5, 5.5], [0, 1.1], x_length=8.6, y_length=4.7, xlabel=r"transformed income, standardized",
                  xticks=[-3, -1, 1, 3, 5], center=[-1.8, -0.6, 0])
         ax = A.ax
         lam = ValueTracker(1.0)
