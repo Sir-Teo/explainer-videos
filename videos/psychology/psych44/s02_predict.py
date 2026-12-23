@@ -29,16 +29,16 @@ class Predict(VoiceoverScene):
 
     def draw(self):
         stage = demo_stage(13.2, 6.0, center=[0, -0.3, 0])
-        stories = VGroup(*[wrapped_label(t, 3.8, 18, c) for t, c in (
+        stories = VGroup(*[wrapped_label(t, 3.8, 22, c) for t, c in (
             (r"stress (X) disturbs sleep (M), \ which lowers mood (Y)", GOOD),
             (r"low mood (Y) disturbs sleep (M), \ which raises stress (X)", SYMP),
             (r"poor sleep (M) raises both stress (X) and low mood (Y)", MODEL))]).arrange(RIGHT, buff=0.5)
         stories.move_to([0, 1.3, 0])
-        diags = VGroup(*[three(k, c).scale(0.5) for k, c in (("chain", GOOD), ("reverse", SYMP), ("fork", MODEL))])
+        diags = VGroup(*[three(k, c).scale(0.85) for k, c in (("chain", GOOD), ("reverse", SYMP), ("fork", MODEL))])
         for d_, s_ in zip(diags, stories):
             d_.next_to(s_, DOWN, buff=0.35)
-        coll = VGroup(three("collider", AUTH).scale(0.5),
-                      wrapped_label(r"but this one, \ stress and mood both disturbing sleep, \ fits worse", 4.6, 17,
+        coll = VGroup(three("collider", AUTH).scale(0.85),
+                      wrapped_label(r"but this one, \ stress and mood both disturbing sleep, \ fits worse", 5.6, 22,
                                     AUTH)).arrange(RIGHT, buff=0.4).move_to([0, -1.8, 0])
         with self.voiceover(
             "First, three stories. <bookmark mark='a'/> Stress disturbs sleep, which lowers mood. Or low mood "

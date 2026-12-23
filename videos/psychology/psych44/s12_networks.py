@@ -30,17 +30,18 @@ class Networks(VoiceoverScene):
         xs = VGroup(*[node(s_, SYMP, r=0.42) for s_ in (r"1", r"2", r"3", r"4")]).arrange(RIGHT, buff=0.45)
         xs.move_to([-3.4, -0.6, 0])
         fa = VGroup(*[arrow(F, x, color=MODEL) for x in xs])
-        left_l = label(r"a common cause", font_size=17, color=MODEL).next_to(xs, DOWN, buff=0.35)
+        left_l = label(r"a common cause", font_size=22, color=MODEL).next_to(xs, DOWN, buff=0.25)
         pos = [[2.0, 1.2, 0], [4.8, 1.2, 0], [2.0, -1.0, 0], [4.8, -1.0, 0]]
         ns = VGroup(*[node(s_, SYMP, r=0.42).move_to(p) for s_, p in zip((r"1", r"2", r"3", r"4"), pos)])
         edges = VGroup(*[Line(ns[i].get_center(), ns[j].get_center(), color=GOOD, stroke_width=3, buff=0.45)
                          for i in range(4) for j in range(i + 1, 4)])
-        right_l = label(r"symptoms that cause each other", font_size=17, color=GOOD).next_to(ns, DOWN, buff=0.35)
-        key = VGroup(*[label(rf"{k + 1}: \ {s_}", font_size=15, color=GREY_A) for k, s_ in enumerate(SYMPTOMS)])
-        key.arrange(RIGHT, buff=0.5).to_edge(DOWN, buff=0.9)
-        foot = wrapped_label(r"Borsboom and Cramer, \ 2013: \ poor sleep causes fatigue, \ fatigue causes poor focus, \ "
-                             r"poor focus causes worry; \ no hidden ``depression'' needed", 12.4, 19, GOOD)
-        foot.next_to(key, DOWN, buff=0.2)
+        right_l = label(r"symptoms that cause each other", font_size=22, color=GOOD).next_to(ns, DOWN, buff=0.2)
+        key = VGroup(*[label(rf"{k + 1}: \ {s_}", font_size=20, color=GREY_A) for k, s_ in enumerate(SYMPTOMS)])
+        key.arrange(RIGHT, buff=0.5).move_to([0, -2.35, 0])
+        foot = label(r"poor sleep $\to$ fatigue $\to$ poor focus $\to$ worry: \ no hidden ``depression'' needed",
+                     font_size=28, color=GOOD)
+        foot.next_to(key, DOWN, buff=0.25)
+        xs.wide_shot = True       # both pictures whole, side by side
         tag = published_tag(r"Borsboom \& Cramer (2013)")
         with self.voiceover(
             "Two pictures of a disorder. <bookmark mark='a'/> In the first, a hidden cause, the disorder, produces "

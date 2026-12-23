@@ -117,7 +117,7 @@ class Crowds(VoiceoverScene):
         cols = VGroup(*[scatter(A.ax, k + 0.25 * (rng.random(X.shape[1]) - 0.5), X[k], CROWD, radius=0.035)
                         for k in range(X.shape[0])])
         truth = DashedLine(A.ax.c2p(-0.5, 0), A.ax.c2p(5.5, 0), color=GOOD, stroke_width=2)
-        lab = label(r"the truth", font_size=16, color=GOOD).next_to(A.ax.c2p(5.5, 0), UP, buff=0.08).shift(LEFT * 0.4)
+        lab = label(r"the truth", font_size=16, color=GOOD).next_to(A.ax.c2p(5.5, 0), DOWN, buff=0.1).shift(LEFT * 0.4)
         div, col = np.asarray(d["diversity"]), np.asarray(d["collective"])
         inr = np.asarray(d["truth_in_range"])
         lost = int(np.argmax(~inr)) if (~inr).any() else len(inr)

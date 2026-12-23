@@ -28,15 +28,15 @@ class Equivalent(VoiceoverScene):
         cols = (MODEL, MODEL, MODEL, AUTH)
         panels = VGroup()
         for (k, txt), c in zip(kinds, cols):
-            dg = three(k, color=c).scale(0.6)
-            stat = label(rf"$\chi^2 = {d[k]:.1f}$ on 1 df", font_size=16, color=c)
-            panels.add(VGroup(dg, wrapped_label(txt, 4.6, 16, GREY_A), stat).arrange(DOWN, buff=0.18))
-        panels.arrange_in_grid(2, 2, buff=(1.2, 0.5)).move_to([0, 0.3, 0])
+            dg = three(k, color=c).scale(0.95)
+            stat = label(rf"$\chi^2 = {d[k]:.1f}$ on 1 df", font_size=22, color=c)
+            panels.add(VGroup(dg, wrapped_label(txt, 5.4, 22, GREY_A), stat).arrange(DOWN, buff=0.14))
+        panels.arrange_in_grid(2, 2, buff=(1.4, 0.45)).move_to([0, 0.55, 0])
         foot = rows_of([
             (r"the first three imply the same conditional independence, \ X and Y independent given M, \ so they fit "
              r"identically, \ always", MODEL),
             (r"the collider implies something else, \ X and Y independent, \ and these data reject it", AUTH),
-        ], 12.4, 20, 0.3).move_to([0, -2.7, 0])
+        ], 12.4, 20, 0.25).move_to([0, -2.65, 0])
         tag = psyche_tag(rf"\texttt{{sem.markov\_equivalent}}, \ {num(d['n'])} simulated people")
         with self.voiceover(
             "Psyche makes three variables, with X causing M and M causing Y. Now fit four diagrams. "

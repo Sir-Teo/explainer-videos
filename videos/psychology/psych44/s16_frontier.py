@@ -26,12 +26,12 @@ class Frontier(VoiceoverScene):
         X, M, Y = node("X", MODEL), node("M", MODEL), node("Y", MODEL)
         VGroup(X, M, Y).arrange(RIGHT, buff=1.0)
         undirected = VGroup(X, M, Y, Line(X.get_right(), M.get_left(), color=MODEL, stroke_width=3),
-                            Line(M.get_right(), Y.get_left(), color=MODEL, stroke_width=3)).scale(0.7)
-        coll = three("collider", AUTH).scale(0.7)
+                            Line(M.get_right(), Y.get_left(), color=MODEL, stroke_width=3)).scale(1.0)
+        coll = three("collider", AUTH)
         left = VGroup(undirected, wrapped_label(r"chain, \ reverse or fork: \ the edges are found, \ their direction "
-                                                r"is not", 5.0, 17, MODEL)).arrange(DOWN, buff=0.3)
+                                                r"is not", 5.4, 22, MODEL)).arrange(DOWN, buff=0.3)
         right = VGroup(coll, wrapped_label(r"a collider: \ both arrows found, \ because X and Y are independent "
-                                           r"until M is known", 5.0, 17, AUTH)).arrange(DOWN, buff=0.3)
+                                           r"until M is known", 5.4, 22, AUTH)).arrange(DOWN, buff=0.3)
         VGroup(left, right).arrange(RIGHT, buff=1.2).move_to([0, 1.0, 0])
         rows = rows_of([
             (r"algorithms such as PC (Spirtes, \ Glymour and Scheines) test conditional independences and return the "

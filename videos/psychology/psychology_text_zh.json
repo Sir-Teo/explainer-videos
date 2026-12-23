@@ -23504,7 +23504,7 @@
   "2: \\ poor sleep": "2：睡眠差",
   "3: \\ fatigue": "3：疲劳",
   "4: \\ poor focus": "4：注意力差",
-  "Borsboom and Cramer, \\ 2013: \\ poor sleep causes fatigue, \\ fatigue causes poor focus, \\ poor focus causes worry; \\ no hidden ``depression'' needed": "博斯博姆与克拉默，2013：睡眠差导致疲劳，疲劳导致注意力差，注意力差导致担忧；不需要隐藏的“抑郁”",
+  "poor sleep $\\to$ fatigue $\\to$ poor focus $\\to$ worry: \\ no hidden ``depression'' needed": "睡眠差 $\\to$ 疲劳 $\\to$ 注意力差 $\\to$ 担忧：不需要隐藏的“抑郁”",
   "published: Borsboom \\& Cramer (2013)": "已发表：博斯博姆与克拉默（2013）",
   "The same covariances": "同样的协方差",
   "correlations from one factor": "来自一个因子的相关",

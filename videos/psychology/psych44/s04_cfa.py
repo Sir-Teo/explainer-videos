@@ -43,7 +43,7 @@ class Cfa(VoiceoverScene):
 
     def model(self):
         head = heading(r"Nine tests, \ three factors")
-        dg = cfa_diagram().scale(1.05).next_to(head, DOWN, buff=0.3)
+        dg = cfa_diagram().scale(0.95).next_to(head, DOWN, buff=0.2)
         eq = MathTex(r"\Sigma = \Lambda\,\Phi\,\Lambda^{\top} + \Theta", font_size=40, color=MODEL)
         rows = rows_of([
             (r"Holzinger and Swineford, \ 1939: \ 301 children in two schools took nine tests: \ three visual, \ three "
@@ -51,8 +51,8 @@ class Cfa(VoiceoverScene):
             (r"the confirmatory model says each test measures one factor, \ and nothing else: \ the missing arrows are "
              r"the claim", MODEL),
         ], 12.4, 21, 0.3)
-        eq.next_to(dg, DOWN, buff=0.2)
-        rows.next_to(eq, DOWN, buff=0.25)
+        eq.next_to(dg, DOWN, buff=0.15)
+        rows.next_to(eq, DOWN, buff=0.3)
         tag = historical_tag(r"Holzinger \& Swineford (1939)")
         with self.voiceover(
             "Now the factor model. <bookmark mark='a'/> In 1939 Karl Holzinger and Frances Swineford gave nine tests "

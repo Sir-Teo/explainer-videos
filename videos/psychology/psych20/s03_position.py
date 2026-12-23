@@ -20,7 +20,7 @@ class Position(VoiceoverScene):
 
     def your_sheet(self):
         head = heading(r"Score your sheet")
-        chips = VGroup(*[word_chip(w, font_size=22, width=1.55) for w in WORDS]).arrange_in_grid(2, 8, buff=0.16)
+        chips = VGroup(*[word_chip(w, font_size=22, width=1.55) for w in WORDS]).arrange_in_grid(2, 8, buff=(0.16, 0.5))
         chips.move_to([0, 1.7, 0])
         nums = VGroup(*[label(str(i + 1), font_size=16, color=GREY_B).next_to(ch, UP, buff=0.06)
                         for i, ch in enumerate(chips)])
