@@ -139,7 +139,7 @@ distribution limit limits sample samples count counts tail tails light action po
 history find detect detects dimension interval intervals safe balance order equal end ends wrong error errors mistake mistakes lies lie question
 search treated treatment treat treats state states nation nations country countries risk market markets firm firms production trade growth
 demand supply practice predictor predictors predicted predicts judge judged judges judging develop developed development chance probability future table tables model models step steps change changes program programs
-game games cell decidable decidability workspace crowding line rent rents regression impossible weight weights rate rates efficient pitch match matching file files team teams review core source fail fails home play
+launch launched launches launching game games cell decidable decidability workspace crowding line rent rents regression impossible weight weights rate rates efficient pitch match matching file files team teams review core source fail fails home play
 """.split())
 # drawings that are graphs or carry a number themselves: between real axes a viewer would take them for the data
 PLOTTED = set("""betting blow_up conformal fan forest monopoly spaghetti sparse straight towers transport wedge

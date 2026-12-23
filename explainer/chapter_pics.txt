@@ -1,29 +1,29 @@
 # Pictures picked by hand for chapters whose title, question and drawings leave explainer/chapter_art.py nothing
 # that another chapter of the film does not already show.  film | the title's first words = picture | ...
-cs1 | Turing's machine = cassette | More tapes, same power = vhs | The universal machine = laptop | The halting problem = octagon
+cs1 | Turing's machine = cassette | More tapes, same power = vhs | The universal machine = laptop | The halting problem = stop_sign
 cs2 | Induction on = btree | Counting by = repeat | The grammar of truth = chalkboard | Induction = dominoes | Counting = pile | Pigeons = pigeon | Inclusion and exclusion = venn
 cs3 | Boole's algebra = book | The transistor = tap | CMOS gates = plug | One gate is enough = nine_dots | Normal forms and maps = tiles | How many gates? = hourglass | Our hardware layer = pcb
 cs4 | Adding, one bit = counter_wrap | Carries in parallel = dominoes | Multiplication = multiply_tree | Fixed point = pin | Floating point = sailboat | Computing sin = wave
 cs5 | Two wells and a saddle = contour | How fast can the clock go? = race_car | Metastability = penguin | Machines and languages = code_page | Counters and shift registers = conveyor | Static memory = lock | Dynamic memory = bucket | When memory leaks = drop | Clocks, and memory as logic = puzzle
-cs6 | Designing an instruction set = blueprint | The control unit = controller | Talking to the world = microphone | The Job, version 0 = briefcase | Pebble and the Turing machine = cassette
+cs6 | Designing an instruction set = blueprint | The control unit = lever | Talking to the world = microphone | The Job, version 0 = briefcase | Pebble and the Turing machine = cassette
 cs7 | The iron law = weights | Pipelining, like laundry = hanger | Structural hazards = barrier | Correlation, and a perceptron = neuron | Where the branch goes = two_paths | Amdahl's law = decay
 cs8 | False dependences = links | Simultaneous multithreading = threads | The Job out of order = shuffle
 cs9 | Prefetching = conveyor | Inside DRAM = matrix
 cs10 | False sharing = reject | Memory consistency = envelope | SIMD and vectors = army_tank | Work, span = span | Parallel prefix = dominoes | Amdahl and Gustafson = curves_race | Models and networks = hubs | The Job on four cores = four_cards
 cs11 | The call stack = stack_smash | Recursion, depth = repeat | The heap = pile | Five allocators = trophy | Knuth's rule = book | Linking, step = links | Dynamic linking = plug | Smashing the stack = trojan
 cs12 | Languages as sets = speech | Thompson's construction = tower_crane | The subset construction = venn | Kleene's theorem = star | What regular languages = door | Backtracking engines = maze | Context-free grammars = btree | Top-down parsing = steps
-cs13 | Names, scopes = member_card | Dominators = barrier | Static single = pin | Dataflow analysis = stream | Optimizations on SSA = wrench | Inlining and aliasing = lineup | The Job, compiled = parcel
+cs13 | Names, scopes = folder | Dominators = barrier | Static single = pin | Dataflow analysis = stream | Optimizations on SSA = wrench | Inlining and aliasing = lineup | The Job, compiled = parcel
 cs14 | Terms, variables = lambda | Reduction and = shrink | Programming with nothing = eye_crossed | Recursion without = ring | Church--Rosser = river | Propositions as = shield_check | Dependent and = links
-cs15 | Interpreters: eval = speech | Environments and = parcel | Continuations and = ball_pass | Why collect = bin_lorry | Generations = family | The Job, collected = bucket
+cs15 | Interpreters: eval = speech | Environments and = parcel | Continuations and = swap | Why collect = bin_lorry | Generations = family | The Job, collected = bucket
 cs16 | Orders of growth = curves_race | The master theorem = crown | Heapsort = pile | Generating functions = conveyor | Amortized analysis = piggy | The Job, sorted = deal
 cs17 | Cuckoo hashing = owl | Balanced trees = leaf | Treaps and = random_walk | Splay trees = lever | Priority queues = ambulance | Tries and = sparse
 cs18 | Strongly connected = cycle3 | Dijkstra's algorithm = map_dots | All pairs = hubs | Exact routes = car | Flows and cuts = snip | Matching = matching | PageRank = trophy | Planar graphs = paint_can | Research results = calendar
 cs19 | When greedy is = coins_up | Three products = multiply_tree | Seven products = matrix | The FFT, I: = wave | Edit distance = snip | Backtracking and = maze | One problem, four = four_cards
-cs20 | Las Vegas = slots | Is this polynomial = curves_race | Bloom filters = sieve | Counting distinct = clipboard | Near-duplicates = two_docs | The probabilistic = urn_balls | Removing the coins = coin
+cs20 | Las Vegas = dice | Is this polynomial = curves_race | Bloom filters = sieve | Counting distinct = clipboard | Near-duplicates = two_docs | The probabilistic = urn_balls | Removing the coins = coin
 cs21 | Matching, the obvious = matching | Many patterns = links | Searching compressed = search_page | Periods, palindromes = waves_match
 cs22 | The one primitive = orient | Convex hulls = polytope | Voronoi diagrams = map_dots | The lifting map = balloon | Linear programming = target | Point location = pin | High dimensions = sphere | Duality and = burger
 cs23 | Integer programming = blocks_tower | Approximation: covers = umbrella | Convex optimization = dip
-cs24 | Prefix sums = steps | Segment trees = forest | Two pointers = hand | Meet in the middle = ball_pass | The Job, engineered = wrench
+cs24 | Prefix sums = steps | Segment trees = forest | Two pointers = hand | Meet in the middle = bridge | The Job, engineered = wrench
 cs25 | Post's correspondence = dominoes | Tiling the plane = tiles | Kolmogorov complexity = shrink | Busy beavers = laptop | Where decidability = barrier | Undecidability in = whale
 cs26 | NP: problems = maze | Reductions and = swap | Cook--Levin = matrix_puzzle
 cs27 | Zero knowledge = mask | The PCP theorem = pin | Hardness of = dumbbell
@@ -36,7 +36,7 @@ cs33 | The race = race_car | Monitors and = tv | Linearizability = steps | Pebbl
 cs34 | Flash = bolt | Files and = folder | A simple file = laptop | Locality = pin | Journaling = book | The log-structured = conveyor | Copy-on-write = two_docs | RAID = rack_row | Disks in the = wheat
 cs35 | Relational algebra = spreadsheet | Joins, page = puzzle | Guessing sizes = dice | Indexes = btree | Two-phase = two_squares | Optimism and = sun
 cs36 | Layers = blocks_tower | Bits on a wire = plug | Frames = cassette | Bridges and = bridge | Link state = map_dots | BGP = world | Our internet = hubs | Wireless = cell_tower
-cs37 | Reliability from = envelope | Sliding windows = conveyor | TCP as optim = target | TCP = semi | The Mathis = calculator | Queues = lineup | Names = member_card | The novels = book
+cs37 | Reliability from = envelope | Sliding windows = conveyor | TCP as optim = target | TCP = semi | The Mathis = calculator | Queues = lineup | Names = search_page | The novels = book
 cs38 | Snapshots = photo
 cs39 | Quorums and = ballot
 cs40 | Abstraction and = seal | Design, in = blueprint | Testing the = trojan
@@ -45,18 +45,18 @@ cs43 | API styles = plug | Designing and = blueprint | Queues and = lineup | Bac
 cs44 | Accessibility = ear | Less noise = shrink
 cs45 | Containers = container | Orchestration and = robot_arm | Scheduling as = parcel | Autoscaling as = thermometer
 cs46 | The partitioned = conveyor | Moving a gigabyte = race_car | Streaming algorithms = river | The warehouse = warehouse | Tables on = spreadsheet | The Job as = tap
-cs47 | Words, stems = leaf | The inverted index = book | Merging postings = ball_pass | Compressing postings = shrink | From tf-idf = scales | Is the ranking = trophy | Top k = results | Spelling and = quill | Dense retrieval = map_dots
+cs47 | Words, stems = leaf | The inverted index = book | Merging postings = matching | Compressing postings = shrink | From tf-idf = scales | Is the ranking = trophy | Top k = results | Spelling and = quill | Dense retrieval = map_dots
 cs48 | Caching: staleness = cloud | Rate limiting = stop_sign | Blobs and = world | The Job as = invoice
 cs49 | A URL shortener = snip | A news feed: fan = megaphone | A news feed: rank = feed_phone | A chat = speech | Ride-hailing = taxi | A video = tv
 cs50 | Timeouts, retries = hourglass | Breakers, bulk = plug | Redundancy = two_squares | Metrics, and = gauge_face | Chaos eng = monkey
 cs51 | Transforms and = cycle3 | Rasterization and = tiles | Shading = moon | Textures and = photo | Ray tracing = eye | Radiometry and = sun | The rendering eq = render_sphere | Path tracing = random_walk | Our path = scatter
 cs52 | Gaussian elim = matrix | Least squares = straight | The SVD = ellipse_cloud | Conjugate gradients = steps | Sparse matrices = sparse | Roots and = tangent | Approximation = curves_race | Quadrature = bars_two
 cs53 | Circuits and = pcb | Interference as = waves_match | Bernstein = mask | The quantum Fourier = wave | Phase estimation = clock | What quantum = barrier
-cs54 | Separation logic = snip | Model checking = clipboard | Symbolic and = matrix_puzzle | Abstract interp = shrink | Proof assistants = robot_head | Verified systems = certificate | Specifying systems = blueprint | Testing as = flask | Fuzzing and = monkey
-cs55 | Threat models = target | Access control = member_card | Supply chains = links | Reflections on = trojan | Catching the = two_docs
+cs54 | Separation logic = snip | Model checking = clipboard | Symbolic and = matrix_puzzle | Abstract interp = shrink | Proof assistants = robot_head | Verified systems = safe | Specifying systems = blueprint | Testing as = flask | Fuzzing and = monkey
+cs55 | Threat models = target | Access control = house_key | Supply chains = links | Reflections on = trojan | Catching the = two_docs
 cs56 | The Laplacian = matrix | Rayleigh quot = vinyl | Cheeger's = snip | Laplacian solvers = plug
 cs57 | Probably approx = dice | VC dimension = crowd_dots | Margins and = separator | Boosting = rocket | What cannot = door | Learning is = shrink
-cs58 | Meaning as math = speech | Domains and = steps | Adequacy and = scales | Theorems for = gift | Hoare logic = seal | Effects and = explosion | Processes and = ball_pass
+cs58 | Meaning as math = speech | Domains and = steps | Adequacy and = scales | Theorems for = gift | Hoare logic = seal | Effects and = explosion | Processes and = deal
 cs59 | Synchronous agree = round_table | Failure detectors = ear
 cs60 | The end of = plateau | The roofline = house | GPUs revisited = gpu_board | Sparsity and = sparse | The Job in = briefcase
 cs61 | What research = lighthouse | Measuring rig = gauge_face | Benchmarks and = trophy | Writing = quill
@@ -166,7 +166,7 @@ econ59 | Shares = pie | Regression = scatter
 econ60 | Play it = plane | Revenue = ticket | Bundles = gift | Why ch = two_squares | Cost = pipeline | Business = deal
 econ61 | Reputation = star | When units = links
 econ62 | Personnel = trophy | Agency = org_chart | The Dials = gauge_face
-econ63 | Why shocks = shock | Network = links | The Dials = gauge_face
+econ63 | Why shocks = bolt | Network = links | The Dials = gauge_face
 econ64 | Play it = folder | Hetero = big_five | Frontier: found = laptop
 econ65 | The task = puzzle | General = bolt | Policy = capitol | Agents = pay_card
 econ66 | Play it = container | Chips = solar_panel
@@ -177,7 +177,7 @@ psych2 | Who knows = owl | On you = coin | Six ways = hollow_mask | The subject 
 psych3 | Longer = straight | Jingle = bell_ring | What is = cloud | The reliability = target
 psych4 | What a = dice | On you = two_paths | The file = folder | Meehl's = stop_sign | Fraud = mask | The repairs = wrench
 psych5 | Ions = salt | The membrane as = battery | The action = spikes | Down = dominoes | Integrate = bucket | What one = btree
-psych6 | Transmitters = vial | Hebb's = links | Lateral = bump_dent | Populations = crowd_dots | Knobs = controller
+psych6 | Transmitters = vial | Hebb's = links | Lateral = bump_dent | Populations = crowd_dots | Knobs = lever
 psych7 | Two aph = speech | Two hem = snip | A brain = swap | One place = map_dots
 psych8 | MRI in = magnet | The Ledger = bookshelf
 psych9 | What heritability = hollow_mask | Nature = leaf | On you = dice | What a pol = calculator
@@ -196,7 +196,7 @@ psych22 | The aver = person
 psych23 | Rules = scales | A crit = door | Language and = cloud_head
 psych24 | Why = teacup | Exp = trophy | Mental = eye | Reason = dominoes
 psych25 | The shape = skew | Rel = race_car
-psych26 | The four = four_cards | Thirt = slots
+psych26 | The four = four_cards | Thirt = dice
 psych27 | The con = two_squares | Masking = mask | Recur = repeat
 psych28 | Self = battery
 psych31 | On you = scatter | Growth = growth_line
@@ -219,7 +219,7 @@ psych49 | Pre = sieve
 psych50 | Mod = lever | Foren = gavel
 psych62 | The Hom = brain_grid
 # where the first drawing of a scene is about something else than the chapter
-cs1 | The engines = gear | Hilbert's = magnifier | Other machines = calculator | The Church = seal | Reductions = swap | Busy = race_car | What we = blueprint
+cs1 | The engines = gear | Hilbert's = magnifier | Other machines = calculator | The Church = seal | Reductions = swap | Busy = trophy | What we = blueprint
 cs2 | Invariants = anchor | Sets, rel = two_paths | Sizes = blow_up
 cs3 | Choosing = options | Gates that = brain
 cs4 | Beyond = rocket
@@ -251,20 +251,20 @@ cs29 | Pseudorandom gen = random_walk | AES = tiles | Integrity = seal
 cs30 | Key = two_crowds | Groups = clock | RSA = lock | Discrete = maze | Elliptic = curves_race | Lattices = nine_dots | Zero = mask
 cs31 | Traps = door | The context = swap | Queueing = bus
 cs32 | Multi = btree | Working = fan | Copy-on = two_docs
-cs33 | Mutual = door | Peterson = hourglass | Sema = barrier | Deadlock = lock | Lock-free = snip | Trans = ball_pass | Conc = bug
+cs33 | Mutual = door | Peterson = hourglass | Sema = barrier | Deadlock = lock | Lock-free = snip | Trans = deal | Conc = bug
 cs34 | Pers = anchor | fsync = shield_check
-cs35 | Ask = speech | Dep = links | How a = pipeline | The opt = compass | Rec = lifebuoy | Column = bars_cell | Our = briefcase
+cs35 | Ask = speech | Dep = links | How a = pipeline | The opt = compass | Rec = lifebuoy | Column = shelf | Our = briefcase
 cs36 | Sharing = round_table | IP = envelope | Forw = two_paths | Dist = ruler
 cs37 | The tr = parcel | Cong = car | AIMD = growth_line | Modern = gauge_face
 cs38 | Models = round_table | FLP = barrier | Paxos = two_paths | Raft = raft | Byz = castle | Nak = links
-cs39 | CRDT = ball_pass | Part = pie | Map = world
+cs39 | CRDT = commits | Part = pie | Map = world
 cs40 | Teams = two_crowds | The prof = briefcase
 cs41 | Git's = parcel | Merg = commits | Dep = links | Continuous int = repeat | Continuous del = truck
 cs42 | Web = race_car
 cs43 | Bytes = cable_cut | Schemas = growth_line | At most = envelope | The Job = briefcase
-cs44 | Perc = eye | Colour = hues | Text = book | Eval = two_crowds | Band = slots
+cs44 | Perc = eye | Colour = hues | Text = book | Eval = two_crowds | Band = dice
 cs46 | Changes = newspaper | Exactly = target | Data = seal
-cs48 | Load = scales | Caching: where = chip | Queues = lineup | Shard = pie | Unique = member_card | Maps = map_dots
+cs48 | Load = scales | Caching: where = chip | Queues = lineup | Shard = pie | Unique = ticket | Maps = map_dots
 cs50 | Logs = book | Coord = hollow_mask | Perf = ruler | Inc = ambulance | The Job = briefcase
 cs51 | Persp = eye_crossed | Acc = parcel | Curves = curves_race
 cs52 | Cond = needles | Eigen = trophy | Multi = nine_dots | Diff = random_walk | Speed = race_car
@@ -272,7 +272,7 @@ cs53 | Shor's = key | Quantum = umbrella
 cs54 | Floyd = seal | Weak = scales
 cs55 | Memory safety = umbrella | When = drop | Who = key | Isol = castle | The tower = blocks_tower
 cs56 | Expanders at = briefcase | Expanders = expander | Expl = tiles | From = bolt
-cs57 | Band = slots
+cs57 | Band = two_paths
 cs58 | Dep = links
 cs59 | Loc = hues | Lin = barrier | Pop = crowd_dots
 cs60 | A sys = heart | The TPU = chip | How = blueprint
@@ -309,7 +309,7 @@ stats29 | Add = blocks_tower | Inf = intervals | Shape = steps | Local = magnifi
 stats30 | Pit = scales | Break = explosion | Robust multi = shield_check | Heavy = whale | Cont = drop
 stats31 | Wish = matrix | Princ = compass | Fact = parcel | Canon = matching | Disc = two_humps
 stats32 | Upgr = lever | From = coin | The lasso = snip | Computing = steps | Bayes = dice | Compressed = photo | Inf = intervals
-stats33 | The prob = slots | The false d = pie | Knock = two_squares | The gard = two_paths | Pub = folder | Rem = wrench
+stats33 | The prob = dice | The false d = pie | Knock = two_squares | The gard = two_paths | Pub = folder | Rem = wrench
 stats34 | What cross = magnifier | Calib = gauge_face | Split = snip | Jack = swap | Under = penguin | Inter = speech
 stats35 | Potential = two_paths | Est = target | Ney = dice | Adj = scales | Non = capsule | Sub = pie | Seq = clock | Sur = mask | Ext = world
 stats36 | Unc = venn | The back = door | The front = house | Simp = reversal | g-comp = calculator | Prop = dice | Sens = lever
@@ -333,9 +333,9 @@ stats53 | Doob = compass | Schw = lock | Bern = bell | Semi = snip | Adapt = wre
 stats54 | VC = nine_dots | Rad = coin | Mar = separator | Stab = anchor | Classif = swap | Int = double_descent
 stats56 | PoSI = shield_check | Conf = target | Inf = crown
 stats57 | Full = snip | Beyond = links | Online = clock
-stats58 | The SPRT = random_walk | Group = clock | Testing = coins_up | Comp = parcel | Multiple = sieve | Band = slots | Off = swap
+stats58 | The SPRT = random_walk | Group = clock | Testing = coins_up | Comp = parcel | Multiple = sieve | Band = dice | Off = swap
 stats59 | Gord = scales | Corr = wrench
-stats60 | Cov = penguin | Label = member_card | Inv = anchor
+stats60 | Cov = penguin | Label = pin | Inv = anchor
 stats61 | Wass = pile | Emp = decay | Bary = target | Gen = photo
 stats62 | Inter = hubs | Dyn = hospital | Causal = compass | Trans = plane | Surr = mask | Sens = umbrella
 stats63 | Priv = intervals | The 2020 = two_crowds | DP-SGD = robot_head
@@ -392,9 +392,9 @@ econ48 | Exh = barrel | The soc = calculator | Leak = barrier | The Dials = gaug
 econ49 | Early = cradle | Drugs = pill_bottle | Econ = world | The Dials = gauge_face
 econ50 | The ques = target | Who gains = pie | The memo = quill | Who resp = hand
 econ51 | The endo = nine_dots | Proj = straight | Pert = tangent | Occ = barrier
-econ52 | The Aiy = piggy | Aggregate = shock | HANK = blocks_tower | Seq = dominoes | The Dials = gauge_face
+econ52 | The Aiy = piggy | Aggregate = bolt | HANK = blocks_tower | Seq = dominoes | The Dials = gauge_face
 econ53 | Play it = magnifier | Beliefs = cloud | Cheap = speech | Infor = radar | Black = sieve | Common = eye | Rep = star | Barg = pie
-econ54 | What = blueprint | When = outage | Id = member_card | Suff = parcel | The Dials = gauge_face
+econ54 | What = blueprint | When = outage | Id = magnifier | Suff = parcel | The Dials = gauge_face
 econ55 | What the data = barrier | Est = laptop | Macro = map_dots | Match = curves_race
 econ56 | Micro: an = coal_plant
 econ57 | Sea = sun | Now = radar | The yield = curves_race | Text = newspaper | Frontier = robot_head
@@ -424,7 +424,7 @@ psych13 | Opt = tiles
 psych14 | Comb = puzzle | Priors = bump_dent | The two = two_squares
 psych15 | The coch = cochlea | Filt = sieve | Where = pin | Touch = hand | Pain = bolt
 psych16 | The law = repeat | Block = barrier | The Res = calculator
-psych17 | A band = slots
+psych17 | A band = dice
 psych18 | Early = sieve | Contr = barrier | Cap = race_car
 psych19 | Four = four_cards | Slots = slots | Can = dumbbell
 psych20 | Sav = decay | What = hand | The cue = key | A con = random_walk | Mem = contour | One mem = two_squares | The hip = book | Know = hollow_mask
