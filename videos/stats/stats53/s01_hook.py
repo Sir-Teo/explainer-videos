@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.stats.stats53.common import *  # noqa: F403
 
 
@@ -76,13 +79,6 @@ class Hook(StatsScene):
         self.clear_scene()
 
     def lesson(self):
-        rows = fit_rows(VGroup(
-            label(r"Questions about posterior contraction and uncertainty", font_size=36, color=GREY_A),
-            label(r"when does a posterior concentrate at the truth? \ (Doob, \ Schwartz)", font_size=26, color=POSTC),
-            label(r"how fast? \ (Ghosal, \ Ghosh \& van der Vaart)", font_size=26, color=POSTC),
-            label(r"when does it look like a normal centred at an efficient estimator? \ (Bernstein--von Mises)", font_size=26, color=FREQC),
-            label(r"and when is a 95\% credible set a 95\% confidence set?", font_size=26, color=BALLC),
-        ), 12.4, 0.55, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The questions, then. <bookmark mark='b'/> When does a posterior concentrate at the truth, "
             "Doob's and Schwartz's question? <bookmark mark='c'/> How fast, the question of Ghosal, Ghosh and van der Vaart? "
@@ -90,9 +86,13 @@ class Hook(StatsScene):
             "the Bernstein–von Mises question? <bookmark mark='e'/> And the one practitioners care about most: when is a "
             "ninety-five percent credible set also a ninety-five percent confidence set?"
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.say_("?", "#5AC8FA"), D.book(1.8), h=2.6, w=3.6, buff=0.7), r"the questions"),
+                B.Panel(B.pair(B.pic("target"), B.pic("clock"), h=2.6, w=3.6, buff=0.7), r"does belief reach the truth?"),
+                B.Panel(B.pair(D.rocket(2.6), B.say_("?", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"how fast?"),
+                B.Panel(B.pair(B.pic("bell"), B.pic("shield_check"), B.say_("?", "#B79CFF"), h=2.2, w=3.0, buff=0.6), r"does it settle into a bell?"),
+                B.Panel(B.pair(B.say_(r"$95\%$", "#FF9F43"), B.say_(r"$=$", "#FF9F43"), B.say_(r"$95\%$", "#FF9F43"), B.say_("?", "#FF9F43"), h=1.9, w=2.4), r"do the two kinds of ninety-five agree?"),
+            ])
         self.clear_scene()
 
     def upgrades(self):

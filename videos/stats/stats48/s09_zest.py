@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.stats.stats48.common import *  # noqa: F403
 
 
@@ -124,17 +127,14 @@ class ZEstimators(StatsScene):
         self.clear_scene()
 
     def lesson(self):
-        rows = fit_rows(VGroup(
-            label(r"the general lesson: \ a plug-in's cost is its footprint, \ $\partial_\eta P\psi_{\theta_0, \eta}$", font_size=26),
-            label(r"footprint zero: \ zero first-order drift; \ remainder rates still required", font_size=26, color=GOODC),
-            label(r"footprint not zero: \ add the nuisance's influence function, \ or bootstrap the whole thing", font_size=26, color=BADC),
-            label(r"chapter 12: \ the KS test with estimated parameters is the same story", font_size=26, color=CLASSC),
-            label(r"Part 49: \ design the estimating function so that the footprint vanishes", font_size=26, color=S.ACCENT),
-        ), 12.4, 0.55, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The general lesson: the cost of plugging in an estimated nuisance is its footprint, the derivative of the population estimating equation in the nuisance. <bookmark mark='b'/> When the footprint is zero, the first-order drift is absent, provided the remainder and empirical-process conditions hold. This property is called Neyman orthogonality. <bookmark mark='c'/> When it is not zero, add the nuisance's influence function to the estimator's, or bootstrap the whole two-step procedure. <bookmark mark='d'/> Chapter twelve's Kolmogorov–Smirnov test with estimated parameters is the same story in a function space. <bookmark mark='e'/> And Part forty-nine turns the lesson into a design principle: choose the estimating function so that the footprint vanishes, even when the nuisance is infinite dimensional."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(D.sneaker(2.4), B.pic("ruler"), h=2.6, w=3.6, buff=0.7), r"plugging in a guess leaves a footprint"),
+                B.Panel(B.pair(B.say_(r"0", "#FF7A7A"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"no footprint, no harm"),
+                B.Panel(B.pair(B.pic("bell"), B.say_(r"$+$", "#4CD98A"), B.pic("bell"), h=2.2, w=3.0, buff=0.6), r"otherwise, add its error in"),
+                B.Panel(B.pair(VMobject(stroke_color="#FFD166", stroke_width=14).set_points_as_corners([[-1.6, -0.7, 0], [0, -0.7, 0], [0, 0.7, 0], [1.6, 0.7, 0]]), B.pic("wave"), h=2.6, w=3.6, buff=0.7), r"the same story for whole curves"),
+                B.Panel(B.pair(D.blueprint(), B.say_(r"0", "#FF9F43"), h=2.6, w=3.6, buff=0.7), r"next: design the footprint away"),
+            ])
         self.clear_scene()

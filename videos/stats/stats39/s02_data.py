@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats39.common import *  # noqa: F403
@@ -26,26 +29,17 @@ class SpatialData(StatsScene):
         self.chapter(1, r"Spatial data", r"Near things are more related", lit=(1970,), part=PART, said="Chapter one. Spatial data.")
 
     def tobler(self):
-        q = label(r"\emph{``Everything is related to everything else, \ but near things are more related than distant things.''}",
-                  font_size=28, color=GREY_A).move_to([0, 1.2, 0])
-        if q.width > 12.4:
-            q.width = 12.4
-        rows = fit_rows(VGroup(
-            label(r"Waldo Tobler (1970): \ the first law of geography", font_size=26, color=TAUC),
-            label(r"it breaks independence, \ and it makes prediction possible", font_size=26, color=FIELDC),
-        ), 12.4, 0.5, [0, -1.0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Waldo Tobler, a geographer, wrote in 1970: everything is related to everything else, but "
             "near things are more related than distant things. <bookmark mark='b'/> He called it the first law of geography. "
             "<bookmark mark='c'/> It is the reason spatial data break the independence that most of statistics assumes, and "
             "the reason prediction at unmeasured places is possible at all."
         ) as vo:
-            vo.wait_until("a")
-            self.play(FadeIn(q))
-            vo.wait_until("b")
-            self.play(FadeIn(rows[0]))
-            vo.wait_until("c")
-            self.play(FadeIn(rows[1]))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.pair(B.pic("links"), B.pic("map_dots"), h=2.6, w=3.6, buff=0.7), r"near things are more alike"),
+                B.Panel(B.pair(B.pic("world"), B.say_(r"1", "#FF7A7A"), h=2.6, w=3.6, buff=0.7), r"the first law of geography"),
+                B.Panel(B.pair(B.crossed(B.pic("dice")), B.pic("crystal"), h=2.6, w=3.6, buff=0.7), r"not independent, and so predictable"),
+            ])
         self.clear_scene()
 
     def kinds(self):

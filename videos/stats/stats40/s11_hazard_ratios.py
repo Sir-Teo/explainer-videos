@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats40.common import *  # noqa: F403
@@ -124,12 +127,6 @@ class HazardRatios(StatsScene):
         self.clear_scene()
 
     def why(self):
-        rows = fit_rows(VGroup(
-            label(r"the log-rank test remains valid under its null and regularity conditions", font_size=26, color=SURVC),
-            label(r"as a causal effect it is hard to read, \ even in a perfect trial", font_size=26, color=MISSC),
-            label(r"report absolute quantities: \ survival at $t$, \ or the restricted mean", font_size=26, color=TAUC),
-            label(r"and show the curves", font_size=26, color=GREY_A),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> None of this breaks the log-rank test: under the no-treatment-effect null, "
             "independent censoring and the usual risk-set conditions, the test is valid. <bookmark mark='b'/> But "
@@ -137,9 +134,12 @@ class HazardRatios(StatsScene):
             "<bookmark mark='c'/> Hernán's advice: report absolute quantities, the difference in survival at chosen "
             "times, or the difference in restricted mean survival, <bookmark mark='d'/> and show the curves."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.scales(), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"the test is still valid"),
+                B.Panel(B.pair(B.pic("gauge_face"), B.say_("?", "#FF7A7A"), h=2.6, w=3.6, buff=0.7), r"the ratio is hard to read as a cause"),
+                B.Panel(B.pair(B.pic("ruler"), B.pic("km_steps"), h=2.6, w=3.6, buff=0.7), r"so report survival itself"),
+                B.Panel(B.pair(B.pic("eye"), B.pic("km_steps"), h=2.6, w=3.6, buff=0.7), r"and show the curves"),
+            ])
         self.clear_scene()
 
     def rmst_def(self):

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats39.common import *  # noqa: F403
@@ -175,12 +178,6 @@ class Scaling(StatsScene):
 
     def big(self):
         d = load("scale")
-        rows = fit_rows(VGroup(
-            label(r"100,000 locations on the World's island", font_size=28, color=FIELDC),
-            label(rf"exact likelihood: \ about {d['cubic_extrap_hours']:,.0f} hours, \ and 80 GB of memory", font_size=28, color=MISSC),
-            label(rf"Vecchia, \ $m = 10$: \ {d['big_time']:.1f} seconds, \ on one core", font_size=28, color=BANDC),
-            label(r"nearest-neighbour GPs \ (Datta et al.\ 2016): \ Vecchia as a prior, \ for MCMC on millions", font_size=28, color=TAUC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Now a timing benchmark with a hundred thousand jittered land-node locations on the "
             "World's island. The field values are reused from the nearest selected grid nodes, so this is a speed "
@@ -191,10 +188,12 @@ class Scaling(StatsScene):
             "nearest-neighbour Gaussian process of 2016, so that Bayesian spatial models with millions of locations can be "
             "fitted by MCMC."
         ) as vo:
-            self.add(seeded_tag())
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("crowd_dots"), B.say_(r"100{,}000", "#5AC8FA"), B.pic("clock"), h=2.2, w=3.0, buff=0.6), r"a race against the clock"),
+                B.Panel(B.row(B.named(B.pair(B.say_(rf"{d['cubic_extrap_hours']:,.0f}", "#FF7A7A")), r"hours", size=40), B.named(B.pair(B.say_(r"80", "#FF7A7A")), r"gigabytes", size=40), buff=0.9), r"the exact way"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"10", "#4CD98A")), r"neighbours", size=40), B.named(B.pair(B.say_(rf"{d['big_time']:.1f}", "#4CD98A")), r"seconds", size=40), buff=0.9), r"the short cut"),
+                B.Panel(B.pair(B.pic("growth_line"), B.pic("map_dots"), h=2.6, w=3.6, buff=0.7), r"and so to millions of places"),
+            ])
         self.clear_scene()
 
     def others(self):

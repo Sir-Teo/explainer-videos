@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.stats.stats54.common import *  # noqa: F403
 
 
@@ -164,17 +167,14 @@ class VC(StatsScene):
                    [("a", [0]), ("b", [1]), ("c", [2])])
 
     def lesson(self):
-        rows = fit_rows(VGroup(
-            label(r"Selection bias, uniform guarantees and independent validation", font_size=36, color=WHITE),
-            label(r"an error estimated on the data used to choose is biased, \ often badly", font_size=26, color=BADC),
-            label(r"uniform bounds pay for the whole class, \ and are honest", font_size=26, color=BOUNDC),
-            label(r"independent holdout removes selection; \ Wald coverage is approximate", font_size=26, color=GOODC),
-            label(r"cross-validation sits between: \ Part 28's subject", font_size=26, color=CLASSC),
-        ), 12.4, 0.55, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> What the Board says. <bookmark mark='b'/> An error estimated on the same data used to choose the rule is biased, often badly. <bookmark mark='c'/> A uniform bound pays for the size of the whole class, and is honest. <bookmark mark='d'/> An independent holdout removes selection bias; its interval method still determines coverage and width. <bookmark mark='e'/> Cross-validation, Part twenty-eight's subject, sits in between."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.table_(2.4, 1.8), B.pic("speech"), h=2.6, w=3.6, buff=0.7), r"what the Board says"),
+                B.Panel(B.pair(B.pic("eye"), B.pic("two_docs"), B.crossed(B.pic("shield_check")), h=2.2, w=3.0, buff=0.6), r"judged on the data that chose it: biased"),
+                B.Panel(B.pair(B.pic("ruler"), B.pic("world"), h=2.6, w=3.6, buff=0.7), r"a bound for everything: honest, and wide"),
+                B.Panel(B.pair(B.pic("lock"), B.pic("two_docs"), B.pic("shield_check"), h=2.2, w=3.0, buff=0.6), r"a clean holdout: unbiased"),
+                B.Panel(B.pair(B.pic("snip"), D.scales(), h=2.6, w=3.6, buff=0.7), r"cross-validation: in between"),
+            ])
         self.clear_scene()

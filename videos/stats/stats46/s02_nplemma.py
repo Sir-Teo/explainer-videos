@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats46.common import *  # noqa: F403
@@ -184,12 +187,6 @@ class NPLemma(StatsScene):
         self.clear_scene()
 
     def randomization(self):
-        rows = fit_rows(VGroup(
-            label(r"randomized tests: \ a theoretical device, \ rarely a practical one", font_size=26),
-            label(r"they fill discrete gaps in attainable size; \ nonrandomized binomial power is also smooth", font_size=26, color=UMPC),
-            label(r"exact tail p-value: \ super-uniform; \ mid-p $P(X>x)+\tfrac12P(X=x)$: \ may exceed level", font_size=26, color=S.ACCENT),
-            label(r"or condition, \ or accept a conservative size: \ chapter 3's Fisher exact test", font_size=26, color=GREY_A),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Few statisticians would actually flip a coin to decide a test. Randomized tests are"
             " a device of the theory. <bookmark mark='b'/> They fill gaps in attainable size and allow exact level "
@@ -198,7 +195,10 @@ class NPLemma(StatsScene):
             "probability of the observed point but need not be super-uniform and can exceed nominal type-one error, "
             "<bookmark mark='d'/> or accepts a conservative size, as Fisher's exact test of chapter three does."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.crossed(D.coin(1.0)), h=3.2, w=6.0), r"nobody really tosses a coin to decide"),
+                B.Panel(B.pair(B.pic("puzzle"), D.coin(1.0), h=2.6, w=3.6, buff=0.7), r"it fills a gap in the theory"),
+                B.Panel(B.pair(D.calculator(1.8), B.say_(r"$p$", "#4CD98A"), B.say_("?", "#4CD98A"), h=2.2, w=3.0, buff=0.6), r"in practice, report a p-value"),
+                B.Panel(B.pair(D.scales(), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"or play safe, as Fisher did"),
+            ])
         self.clear_scene()

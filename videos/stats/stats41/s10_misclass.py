@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats41.common import *  # noqa: F403
@@ -32,12 +35,6 @@ class Misclassification(StatsScene):
         self.chapter(9, r"Misclassification", r"When the category itself is wrong", lit=(1904,), part=PART, said="Chapter nine. Misclassification.")
 
     def setup_study(self):
-        rows = fit_rows(VGroup(
-            label(r"a case-control study: \ 1,000 cases, \ 1,000 controls; \ was each exposed?", font_size=26),
-            label(r"exposure recalled from memory: \ sensitivity 0.8, \ specificity 0.9", font_size=26, color=MNC),
-            label(r"the true odds ratio: \ 2.5 \ (in this sample, \ 2.29)", font_size=26, color=TRUEC),
-            label(r"the same errors for cases and controls: \ nondifferential", font_size=26, color=GREY_A),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Misclassification is measurement error for categories. A seeded case-control study: a "
             "thousand cases and a thousand controls, each asked whether they were exposed. <bookmark mark='b'/> Memory is "
@@ -45,10 +42,12 @@ class Misclassification(StatsScene):
             "mark='c'/> The true odds ratio is two point five, and two point two nine in this particular sample. <bookmark "
             "mark='d'/> At first, everyone misremembers in the same way: nondifferential misclassification."
         ) as vo:
-            self.add(seeded_tag())
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(B.named(B.pair(B.say_(r"1000", "#5AC8FA")), r"ill", size=40), B.named(B.pair(B.say_(r"1000", "#5AC8FA")), r"well", size=40), B.pic("speech"), buff=0.9), r"were you exposed?"),
+                B.Panel(B.row(B.named(B.pair(B.donut(0.8, "#4CD98A", says=r"80\%")), r"exposed say yes", size=40), B.named(B.pair(B.donut(0.9, "#5AC8FA", says=r"90\%")), r"others say no", size=40), buff=0.9), r"memory slips"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"2.5", "#4CD98A")), r"the truth", size=40), B.named(B.pair(B.say_(r"2.29", "#4CD98A")), r"this sample", size=40), buff=0.9), r"the odds ratio"),
+                B.Panel(B.pair(B.pic("cloud_head"), B.say_(r"$=$", "#B79CFF"), B.pic("cloud_head"), h=2.2, w=3.0, buff=0.6), r"at first, all forget alike"),
+            ])
         self.clear_scene()
 
     def matrix(self):
@@ -145,12 +144,6 @@ class Misclassification(StatsScene):
 
     def differential(self):
         d = load("misclass")
-        rows = fit_rows(VGroup(
-            label(r"recall bias: \ cases search their memories harder than controls", font_size=26, color=MNC),
-            label(r"sensitivity 0.9 for cases, \ 0.7 for controls; \ specificity 0.9 for both", font_size=26),
-            label(rf"observed odds ratio: \ {d['dif_or']:.2f}, \ above the truth of {d['true_or']:.2f}", font_size=26, color=MNC),
-            label(r"differential error can push either way, \ and the matrix method must use each group's rates", font_size=26, color=TAUC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Real case-control studies have a worse problem, recall bias: people who have a disease "
             "search their memories harder for possible causes. <bookmark mark='b'/> Suppose cases recall an exposure ninety "
@@ -158,19 +151,15 @@ class Misclassification(StatsScene):
             + say(d["dif_or"], 2) + ", above the truth: differential error can exaggerate an effect, or invent one. "
             "<bookmark mark='d'/> Correction is still possible, but only with separate error rates for cases and controls."
         ) as vo:
-            self.add(seeded_tag())
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.person(2.2), D.magnifier(), B.pic("cloud_head"), h=2.2, w=3.0, buff=0.6), r"the ill search their memories harder"),
+                B.Panel(B.row(B.named(B.pair(B.donut(0.9, "#FF7A7A", says=r"90\%")), r"ill recall", size=40), B.named(B.pair(B.donut(0.7, "#5AC8FA", says=r"70\%")), r"well recall", size=40), buff=0.9), r"not the same"),
+                B.Panel(B.row(B.named(B.pair(B.say_(rf"{d['dif_or']:.2f}", "#4CD98A")), r"it seems", size=40), B.named(B.pair(B.say_(r"2.5", "#4CD98A")), r"the truth", size=40), buff=0.9), r"an effect, exaggerated"),
+                B.Panel(B.pair(B.pic("two_docs"), B.pic("ruler"), h=2.6, w=3.6, buff=0.7), r"fixable, with a rate for each group"),
+            ])
         self.clear_scene()
 
     def lessons(self):
-        rows = fit_rows(VGroup(
-            label(r"``nondifferential error only biases toward the null'': \ population-limit result under informative common binary error rates", font_size=26, color=GREY_A),
-            label(r"but not for one study, \ not for three or more categories, \ not with confounders also mismeasured", font_size=26, color=MNC),
-            label(r"and a small estimate is not evidence of a large truth", font_size=26, color=MNC),
-            label(r"probabilistic bias analysis: \ put priors on Se and Sp, \ and simulate \ (Lash et al.\ 2009)", font_size=26, color=TAUC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> A common reassurance says that nondifferential error only biases toward the null. "
             "For a binary exposure in the simple informative, nondifferential error model, it describes the "
@@ -181,18 +170,15 @@ class Misclassification(StatsScene):
             "effect is large. <bookmark mark='d'/> The modern approach, probabilistic bias analysis, puts "
             "distributions on the error rates and simulates the range of corrected answers."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("speech"), B.pic("decay"), B.say_("?", "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"``error only weakens the effect''"),
+                B.Panel(B.pair(B.crossed(B.pic("shield_check")), B.pic("dice"), h=2.6, w=3.6, buff=0.7), r"not in one study, nor in every design"),
+                B.Panel(B.pair(B.say_(r"1.1", "#4CD98A"), B.say_(r"$\neq$", "#4CD98A"), B.say_(r"3", "#4CD98A"), h=2.2, w=3.0, buff=0.6), r"a small effect isn't a large one hidden"),
+                B.Panel(B.pair(B.pic("dice"), B.pic("lever"), B.pic("bell"), h=2.2, w=3.0, buff=0.6), r"so simulate the errors, and show the range"),
+            ])
         self.clear_scene()
 
     def outcomes(self):
-        rows = fit_rows(VGroup(
-            label(r"misclassified outcomes: \ a disease defined by billing codes, \ a death certificate's cause", font_size=26, color=TAUC),
-            label(r"imperfect specificity biases risk ratios toward 1", font_size=26, color=MNC),
-            label(r"perfect specificity and common positive sensitivity preserve population risk ratios", font_size=26, color=MIC),
-            label(r"so prefer outcome definitions that are specific, \ even at the cost of missing cases", font_size=26, color=GREY_A),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Outcomes are misclassified too: a disease defined from billing codes, a cause of "
             "death from a certificate. <bookmark mark='b'/> If some non-cases are counted as cases, with common "
@@ -202,9 +188,12 @@ class Misclassification(StatsScene):
             "mark='d'/> So in studies of risk, specificity can be especially valuable for a risk-ratio estimand, "
             "while sensitivity, precision and the study’s purpose still matter."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.hospital(2.4), B.pic("clipboard"), B.say_("?", "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"illness, as the billing code has it"),
+                B.Panel(B.then(B.pair(B.crossed(B.pic("shield_check"))), B.pair(B.pic("decay"))), r"false alarms shrink the ratio"),
+                B.Panel(B.pair(D.scales(), B.people(5, "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"missed cases, if equal, cancel out"),
+                B.Panel(B.pair(B.pic("target"), D.magnifier(), h=2.6, w=3.6, buff=0.7), r"so avoid false alarms first"),
+            ])
         self.clear_scene()
 
 

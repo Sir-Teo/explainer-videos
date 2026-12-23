@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats49.common import *  # noqa: F403
@@ -103,19 +106,16 @@ class DMLTheory(StatsScene):
         self.clear_scene()
 
     def practice(self):
-        rows = fit_rows(VGroup(
-            label(r"Double machine learning in practice", font_size=36, color=GREY_A),
-            label(r"$K = 5$ folds is typical; \ average the scores over all folds (DML2) \ rather than the estimates (DML1)", font_size=26, color=OSC),
-            label(r"repeat the random split and take the median estimate: \ the split is a nuisance too", font_size=26, color=GRADC),
-            label(r"choose learners by cross-validated prediction error \ \emph{for each nuisance separately}", font_size=26, color=TANC),
-            label(r"clip or trim propensities, \ and report it: \ overlap is an assumption, \ not a tuning parameter", font_size=26, color=NUIC),
-        ), 12.4, 0.55, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> In practice, a few conventions have settled. <bookmark mark='b'/> Five folds is typical, and the scores are pooled across folds before solving, which behaves better in small samples than averaging fold-wise estimates. <bookmark mark='c'/> The random split adds noise of its own, so repeat it several times and report the median. <bookmark mark='d'/> Choose each learner by its own cross-validated prediction error: the propensity and the outcome regressions are separate prediction problems. <bookmark mark='e'/> And if propensities must be clipped, say so: clipping generally changes the estimator and may introduce bias for the same target; trimming observations usually changes the target population, and poor overlap is an assumption that failed, not a parameter to tune."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pic("clipboard"), r"what people actually do"),
+                B.Panel(B.pair(B.pic("snip"), B.say_(r"5", "#FF7A7A"), h=2.6, w=3.6, buff=0.7), r"five folds, scores pooled"),
+                B.Panel(B.pair(B.pic("repeat"), B.pic("bell"), h=2.6, w=3.6, buff=0.7), r"split again, and take the middle"),
+                B.Panel(B.pair(B.pic("robot_head"), B.pic("robot_head"), D.trophy(2.0), h=2.2, w=3.0, buff=0.6), r"choose each learner on its own task"),
+                B.Panel(B.pair(B.pic("snip"), B.pic("speech"), h=2.6, w=3.6, buff=0.7), r"clip the weights? then say so"),
+            ])
         self.clear_scene()
 
     def crossfit(self):

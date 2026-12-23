@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats39.common import *  # noqa: F403
@@ -76,12 +79,6 @@ class Hook(StatsScene):
         self.clear_scene()
 
     def matheron(self):
-        rows = fit_rows(VGroup(
-            label(r"Georges Matheron \ (Paris School of Mines, \ 1962--63): \ geostatistics, \ and the name ``kriging''", font_size=26, color=TAUC),
-            label(r"independently: \ Lev Gandin \ (1963), \ objective analysis of weather maps", font_size=26),
-            label(r"the same mathematics: \ Wiener--Kolmogorov prediction, \ and Gaussian processes in machine learning", font_size=26, color=FIELDC),
-            label(r"today: \ mining, \ air pollution, \ climate, \ epidemiology, \ ecology, \ and tuning neural networks", font_size=26, color=GREY_A),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Georges Matheron, at the Paris School of Mines, turned Krige's idea into a theory in 1962 "
             "and 1963, called it geostatistics, and named the method kriging, after Krige. <bookmark mark='b'/> In the "
@@ -90,18 +87,15 @@ class Hook(StatsScene):
             "processes of modern machine learning. <bookmark mark='d'/> It is now used for mining, air pollution, climate, "
             "epidemiology and ecology, and, chapter thirteen, for tuning neural networks."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.gold_bar(2.2), B.pic("map_dots"), D.book(1.8), h=2.2, w=3.0, buff=0.6), r"a miner's trick becomes a theory"),
+                B.Panel(B.pair(D.umbrella(2.4), B.pic("map_dots"), h=2.6, w=3.6, buff=0.7), r"and, separately, for weather maps"),
+                B.Panel(B.pair(B.pic("wave"), B.say_(r"$=$", "#4CD98A"), B.pic("wave"), B.pic("robot_head"), h=1.9, w=2.4), r"the same mathematics, in many places"),
+                B.Panel(B.pair(B.pic("world"), B.pic("cell_virus"), B.pic("elephant"), B.pic("robot_head"), h=1.9, w=2.4), r"mines, air, disease, wildlife, machines"),
+            ])
         self.clear_scene()
 
     def question(self):
-        rows = fit_rows(VGroup(
-            label(r"Part 38: \ dependence in time, \ one direction, \ the past", font_size=26, color=GREY_A),
-            label(r"here: \ dependence in every direction, \ and no natural order", font_size=26, color=FIELDC),
-            label(r"how do values covary with distance? \ \ how should we predict? \ \ what can we learn?", font_size=26, color=TAUC),
-            label(r"and: \ counts in areas, \ points in a window, \ and fields that change in time", font_size=26, color=AREAC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Part thirty-eight's dependence ran in one direction, from the past. <bookmark mark='b'/> "
             "In space it runs in every direction at once, and there is no natural order to filter along. <bookmark "
@@ -109,7 +103,10 @@ class Hook(StatsScene):
             "learned from one realization of a field? <bookmark mark='d'/> We'll also meet counts in areas, points in a "
             "window, and fields that change in time."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.then(B.pair(B.pic("clock")), B.pair(B.pic("hourglass"))), r"in time, one direction"),
+                B.Panel(B.pair(B.pic("compass"), B.pic("map_dots"), h=2.6, w=3.6, buff=0.7), r"in space, every direction at once"),
+                B.Panel(B.pair(B.pic("ruler"), B.pic("bell"), B.say_("?", "#4CD98A"), h=2.2, w=3.0, buff=0.6), r"how fast does likeness fade?"),
+                B.Panel(B.pair(B.pic("map_dots"), B.pic("crowd_dots"), B.pic("contour"), h=2.2, w=3.0, buff=0.6), r"and counts, points, fields that move"),
+            ])
         self.clear_scene()

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats41.common import *  # noqa: F403
@@ -125,12 +128,6 @@ class Measurement(StatsScene):
 
     def nhanes(self):
         d = load("meas")
-        rows = fit_rows(VGroup(
-            label(rf"NHANES 2017--18: \ {d['n']:,} adults not recorded as taking prescribed antihypertensives, \ two 24-hour sodium recalls", font_size=26),
-            label(rf"correlation of the two days' sodium: \ {d['rel']:.2f}: \ low repeatability; classical independent errors are a working assumption", font_size=26, color=MNC),
-            label(rf"systolic pressure on one day's sodium \ (age, \ sex adjusted): \ {d['naive']['b']:.2f} mm Hg per g \ (SE {d['naive']['se']:.2f})", font_size=26, color=MNC),
-            label(rf"on the two-day mean: \ {d['mean2']['b']:.2f} \ (SE {d['mean2']['se']:.2f}): \ larger, \ as dilution predicts", font_size=26, color=OBSV),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Part twenty's real example. NHANES asks about everything eaten in the past twenty-four "
             "hours, twice, on different days. <bookmark mark='b'/> The two days' sodium intakes correlate only "
@@ -141,10 +138,12 @@ class Measurement(StatsScene):
             "two days, the slope roughly doubles, consistent with less dilution, though these unweighted "
             "complete-case associations do not identify a causal sodium effect."
         ) as vo:
-            self.add(nhanes_tag())
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.burger(1.8), B.pic("clipboard"), B.named(B.pair(B.say_(r"2", "#5AC8FA")), r"days", size=40), buff=0.9), r"what did you eat yesterday?"),
+                B.Panel(B.pair(B.say_(rf"r = {d['rel']:.2f}", "#FF7A7A"), B.pic("shuffle"), h=2.6, w=3.6, buff=0.7), r"one day hardly predicts another"),
+                B.Panel(B.pair(B.pic("salt"), D.stethoscope(2.0), B.say_(rf"{d['naive']['b']:.2f}", "#4CD98A"), h=2.2, w=3.0, buff=0.6), r"one day's salt: no link to see"),
+                B.Panel(B.pair(B.pic("growth_line"), B.say_(r"$\times 2$", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"two days averaged: double the slope"),
+            ])
         self.clear_scene()
 
     def rc(self):
@@ -243,12 +242,6 @@ class Measurement(StatsScene):
         self.clear_scene()
 
     def seeded(self):
-        rows = fit_rows(VGroup(
-            label(r"Berkson error: \ $X = W + U$ \ (a dose set, \ a person's exposure varies): \ no bias in a linear slope", font_size=26, color=OBSV),
-            label(r"error correlated with the truth, \ or differential by outcome: \ any direction", font_size=26, color=MNC),
-            label(r"several error-prone covariates: \ bias can even flip signs", font_size=26, color=MNC),
-            label(r"Bayesian measurement-error models: \ the truth as a latent variable \ (Part 26)", font_size=26, color=TAUC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Not all error is classical. In Berkson error, the recorded value is fixed, a dose "
             "of radiation assigned to a district, and each person's true exposure scatters around it; a correctly "
@@ -259,18 +252,15 @@ class Measurement(StatsScene):
             "mark='d'/> A broader modelling approach treats true values as latent variables, but identification still"
             " needs validation information or defensible restrictions and priors: Part twenty-six's tools."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.then(B.pair(B.pic("target")), B.pair(B.pic("scatter"))), r"or the truth scatters round the record"),
+                B.Panel(B.pair(B.pic("shuffle"), B.pic("links"), B.say_("?", "#FF7A7A"), h=2.2, w=3.0, buff=0.6), r"errors tied to the truth: any direction"),
+                B.Panel(B.pair(B.pic("two_paths"), B.pic("outage"), h=2.6, w=3.6, buff=0.7), r"several at once: signs can flip"),
+                B.Panel(B.pair(B.pic("latent"), B.pic("lock"), h=2.6, w=3.6, buff=0.7), r"treat the truth as hidden, with care"),
+            ])
         self.clear_scene()
 
     def other(self):
-        rows = fit_rows(VGroup(
-            label(r"a confounder measured with error \ adjusts only partly: \ residual confounding", font_size=26, color=MNC),
-            label(r"Part 36's propensity scores inherit the error of their inputs", font_size=26),
-            label(r"so: \ measure key exposures twice, \ on a subsample at least", font_size=26, color=TAUC),
-            label(r"a validation study is to measurement error \ what follow-up is to missing data", font_size=26, color=GREY_A),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The consequence most often forgotten: adjusting for a confounder measured with "
             "error removes only part of its confounding. <bookmark mark='b'/> Propensity scores built from noisy "
@@ -279,9 +269,12 @@ class Measurement(StatsScene):
             "follow-up of non-respondents is to missing data: a direct source of information about the mechanism, "
             "alongside replicates and other defensible identifying information."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("ruler"), B.say_("?", "#5AC8FA"), B.pic("lever"), h=2.2, w=3.0, buff=0.6), r"a blurred confounder adjusts only partly"),
+                B.Panel(B.pair(B.pic("links"), B.pic("mask"), h=2.6, w=3.6, buff=0.7), r"propensity scores inherit it"),
+                B.Panel(B.pair(B.pic("ruler"), B.pic("ruler"), h=2.6, w=3.6, buff=0.7), r"so measure twice, at least for some"),
+                B.Panel(B.pair(D.magnifier(), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"the check tells you how wrong"),
+            ])
         self.clear_scene()
 
     def board(self):

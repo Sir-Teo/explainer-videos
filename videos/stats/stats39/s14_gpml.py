@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats39.common import *  # noqa: F403
@@ -51,12 +54,6 @@ class GPML(StatsScene):
         self.clear_scene()
 
     def emulators(self):
-        rows = fit_rows(VGroup(
-            label(r"Sacks, \ Welch, \ Mitchell \& Wynn (1989): \ computer experiments", font_size=26, color=TAUC),
-            label(r"a simulator takes hours per run: \ a climate model, \ a crash test, \ a reactor", font_size=26),
-            label(r"run it at a few designed inputs, \ krige the outputs: \ an emulator", font_size=26, color=FIELDC),
-            label(r"no noise: \ the GP interpolates, \ and its variance says where to run next", font_size=26, color=BANDC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Before machine learning, statisticians had already moved kriging off the map. "
             "Jerome Sacks, William Welch, Toby Mitchell and Henry Wynn wrote in 1989 on the design and analysis of "
@@ -66,9 +63,12 @@ class GPML(StatsScene):
             "simulator, a zero-noise GP with nonsingular covariance interpolates, and its variance shows where the "
             "emulator is unsure, and so where to run the simulator next."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.laptop(2.4), B.say_(r"1989", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"experiments run on a computer"),
+                B.Panel(B.pair(D.car(2.6), B.pic("explosion"), B.pic("hourglass"), h=2.2, w=3.0, buff=0.6), r"each crash takes hours to simulate"),
+                B.Panel(B.then(B.pair(B.pic("target"), B.pic("map_dots")), B.pair(B.pic("contour"))), r"run a few, and krige the rest"),
+                B.Panel(B.pair(B.say_("?", "#B79CFF"), D.magnifier(), h=2.6, w=3.6, buff=0.7), r"and it says where to look next"),
+            ])
         self.clear_scene()
 
     def ei(self):
@@ -178,12 +178,6 @@ class GPML(StatsScene):
         self.clear_scene()
 
     def wider(self):
-        rows = fit_rows(VGroup(
-            label(r"Neal (1996): suitably scaled i.i.d. network priors have a GP limit as width grows", font_size=26, color=FIELDC),
-            label(r"kernel ridge regression \ (Part 29) \ = the GP posterior mean", font_size=26, color=TAUC),
-            label(r"splines \ (Kimeldorf \& Wahba 1970) \ = a GP with a particular covariance", font_size=26, color=BANDC),
-            label(r"one object, \ found by miners, \ meteorologists, \ statisticians and computer scientists", font_size=26, color=GREY_A),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The connections run further. Radford Neal showed in 1996 that the prior over "
             "functions of a single-hidden-layer network, with appropriately scaled independent weights and suitable "
@@ -193,9 +187,12 @@ class GPML(StatsScene):
             "in 1970 that smoothing splines are too. <bookmark mark='d'/> One mathematical object, found "
             "independently by miners, meteorologists, statisticians and computer scientists."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.then(B.pair(B.pic("matrix"), B.pic("growth_line")), B.pair(B.pic("bell"))), r"widen a network: a Gaussian process"),
+                B.Panel(B.pair(B.pic("wave"), B.say_(r"$=$", "#FF7A7A"), B.pic("wave"), h=2.2, w=3.0, buff=0.6), r"ridge regression is one too"),
+                B.Panel(B.then(B.pair(VMobject(stroke_color="#FFD166", stroke_width=14).set_points_as_corners([[-1.6, -0.7, 0], [0, -0.7, 0], [0, 0.7, 0], [1.6, 0.7, 0]])), B.pair(B.pic("wave"), B.say_(r"1970", "#4CD98A"))), r"and so are smoothing splines"),
+                B.Panel(B.pair(D.gold_bar(2.2), D.umbrella(2.4), B.pic("robot_head"), h=2.2, w=3.0, buff=0.6), r"one idea, found by miners and machines"),
+            ])
         self.clear_scene()
 
     def occam(self):

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats54.common import *  # noqa: F403
@@ -187,17 +190,14 @@ class Interpolation(StatsScene):
         self.clear_scene()
 
     def lesson(self):
-        rows = fit_rows(VGroup(
-            label(r"Generalization depends on algorithms, geometry and capacity", font_size=36, color=WHITE),
-            label(r"for classical regimes: \ VC, \ Rademacher, \ margins, \ PAC-Bayes and stability are sharp and useful", font_size=26, color=GOODC),
-            label(r"overparameterized models: \ algorithm, geometry and effective capacity", font_size=26, color=CLASSC),
-            label(r"the open problem: \ a theory of deep learning's generalization as clean as Vapnik's", font_size=26, color=BADC),
-            label(r"and the practical rule, \ unchanged: \ estimate the risk on data you did not use", font_size=26, color=BOUNDC),
-        ), 12.4, 0.55, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Where learning theory stands. <bookmark mark='b'/> In classical regimes, VC dimension, Rademacher complexity, margins, PAC-Bayes and stability give sharp and useful guarantees. <bookmark mark='c'/> For heavily overparameterized models, what matters is the algorithm's implicit bias and the geometry of the data, alongside the effective capacity used by the algorithm. <bookmark mark='d'/> A theory of deep learning's generalization as clean as Vapnik's remains open. <bookmark mark='e'/> And the practical rule is unchanged by any of it: estimate the risk on data you did not use to choose, as the Board showed in chapter two."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(D.book(1.8), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"where the theory stands"),
+                B.Panel(B.pair(B.pic("ruler"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"small models: sharp guarantees"),
+                B.Panel(B.pair(B.pic("robot_head"), B.pic("map_dots"), h=2.6, w=3.6, buff=0.7), r"huge ones: how they learn, and on what"),
+                B.Panel(B.pair(D.book(1.8), B.say_("?", "#B79CFF"), B.pic("quill"), h=2.2, w=3.0, buff=0.6), r"a clean theory is still missing"),
+                B.Panel(B.pair(B.pic("lock"), B.pic("two_docs"), h=2.6, w=3.6, buff=0.7), r"but the rule stands: test on fresh data"),
+            ])
         self.clear_scene()

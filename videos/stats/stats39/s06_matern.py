@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from explainer.stats.kit import spatial as SPK
@@ -111,16 +114,6 @@ class Matern(StatsScene):
         self.clear_scene()
 
     def stein(self):
-        q = VGroup(
-            label(r"\emph{``Use the Mat\'ern model.''}", font_size=30, color=TAUC),
-            label(r"Michael Stein, \ \emph{Interpolation of Spatial Data} \ (1999)", font_size=22, color=GREY_A),
-        ).arrange(DOWN, buff=0.25).move_to([0, 1.8, 0])
-        rows = fit_rows(VGroup(
-            label(r"infill asymptotics: \ more and more data in a fixed region", font_size=26, color=FIELDC),
-            label(r"kriging is asymptotically efficient \ under a wrong covariance \ if its high-frequency behaviour is right", font_size=26),
-            label(r"so what matters is the smoothness \ and the behaviour near zero, \ not the range", font_size=26, color=BANDC),
-            label(r"and the Gaussian covariance gets the smoothness badly wrong", font_size=26, color=MISSC),
-        ), 12.4, 0.45, [0, -0.9, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Michael Stein's book of 1999 has a famous summary: use the Matérn model. <bookmark "
             "mark='b'/> His argument uses infill asymptotics, where data accumulate in a fixed region, which is the honest "
@@ -129,11 +122,13 @@ class Matern(StatsScene):
             "mark='d'/> So the smoothness matters, and the range much less. <bookmark mark='e'/> And the Gaussian "
             "covariance, which forces infinite smoothness, gets exactly the important thing wrong."
         ) as vo:
-            vo.wait_until("a")
-            self.play(FadeIn(q))
-            for k, m_ in enumerate("bcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(D.book(1.8), B.say_(r"1999", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"``Use the Matérn model''"),
+                B.Panel(B.then(B.pair(B.pic("map_dots")), B.pair(B.pic("crowd_dots"))), r"one island, ever more data"),
+                B.Panel(B.pair(B.pic("target"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"a wrong model can still predict well"),
+                B.Panel(B.pair(B.pic("wave"), B.say_(r"$>$", "#B79CFF"), B.pic("ruler"), h=2.2, w=3.0, buff=0.6), r"roughness matters; range much less"),
+                B.Panel(B.pair(B.crossed(B.pic("bell")), B.say_("?", "#FF9F43"), h=2.6, w=3.6, buff=0.7), r"the smooth default gets it wrong"),
+            ])
         self.clear_scene()
 
     def ridge(self):

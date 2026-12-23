@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats46.common import *  # noqa: F403
@@ -127,12 +130,6 @@ class Conditional(StatsScene):
         self.clear_scene()
 
     def resolution(self):
-        rows = fit_rows(VGroup(
-            label(r"in practice:", font_size=28, color=GREY_A),
-            label(r"examine ancillary conditioning where justified; \ observed information is not generally ancillary", font_size=26, color=UMPC),
-            label(r"otherwise report the procedure's guarantee as what it is: \ an average over repetitions", font_size=26),
-            label(r"and prefer procedures whose conditional behaviour is close to their stated level", font_size=26, color=S.ACCENT),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> What should a practitioner do? <bookmark mark='b'/> Condition on ancillary statistics when "
             "they exist, as Welch's and Cox's examples demand. <bookmark mark='c'/> Otherwise, describe a confidence level "
@@ -140,9 +137,10 @@ class Conditional(StatsScene):
             "<bookmark mark='d'/> And when choosing among procedures, prefer those whose conditional behaviour stays close to "
             "their stated level."
         ) as vo:
-            heading = label('Conditional inference in practice', font_size=36).move_to([0, 3.1, 0])
-            self.play(FadeIn(heading))
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.person(2.2), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"what should you do?"),
+                B.Panel(B.pair(B.pic("lock"), B.pic("ruler"), h=2.6, w=3.6, buff=0.7), r"condition on what tells you the precision"),
+                B.Panel(B.pair(B.pic("repeat"), B.pic("shield_check"), B.crossed(B.say_(r"1", "#4CD98A")), h=2.2, w=3.0, buff=0.6), r"a promise about the method, not this case"),
+                B.Panel(B.pair(D.scales(), B.pic("target"), h=2.6, w=3.6, buff=0.7), r"prefer methods that keep it case by case"),
+            ])
         self.clear_scene()

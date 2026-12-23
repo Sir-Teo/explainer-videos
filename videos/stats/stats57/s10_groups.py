@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats57.common import *  # noqa: F403
@@ -174,13 +177,6 @@ class Groups(StatsScene):
         self.clear_scene()
 
     def fairness(self):
-        rows = fit_rows(VGroup(
-            label(r"Why group-specific coverage matters for deployment", font_size=36, color=WHITE),
-            label(r"a marginal guarantee can be met by over-serving the majority and under-serving a minority", font_size=26, color=MISSC),
-            label(r"group-conditional coverage is a fairness requirement that can be audited", font_size=26, color=COVC),
-            label(r"its price: \ wider intervals in harder groups, \ and enough data in each", font_size=26, color=WEIGHTC),
-            label(r"and the groups must be named in advance: \ chapter 3's impossibility still holds", font_size=26, color=TESTPT),
-        ), 12.4, 0.5, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Why this matters. <bookmark mark='b'/> A marginal guarantee can be met by over-serving the "
             "majority and under-serving a minority. <bookmark mark='c'/> Group-conditional coverage is a fairness requirement "
@@ -188,7 +184,11 @@ class Groups(StatsScene):
             "calibration data in each. <bookmark mark='e'/> And the groups must be named in advance: chapter three's "
             "impossibility still forbids coverage for every group at once."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(D.scales(), B.people(5, "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"why it matters"),
+                B.Panel(B.pair(B.pic("two_crowds"), B.donut(0.9, "#4CD98A", says=r"90\%"), B.say_("?", "#FF7A7A"), h=2.2, w=3.0, buff=0.6), r"right on average can mean wrong for some"),
+                B.Panel(B.pair(B.pic("clipboard"), D.magnifier(), h=2.6, w=3.6, buff=0.7), r"group by group, you can audit it"),
+                B.Panel(B.pair(B.pic("ruler"), B.pic("crowd_dots"), h=2.6, w=3.6, buff=0.7), r"the price: wider bands, more data"),
+                B.Panel(B.pair(B.pic("lock"), B.pic("clipboard"), h=2.6, w=3.6, buff=0.7), r"and name the groups first"),
+            ])
         self.clear_scene()

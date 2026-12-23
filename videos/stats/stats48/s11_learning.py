@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats48.common import *  # noqa: F403
@@ -97,17 +100,14 @@ class Learning(StatsScene):
         self.clear_scene()
 
     def bounds(self):
-        rows = fit_rows(VGroup(
-            label(r"from this part to machine learning:", font_size=28, color=GREY_A),
-            label(r"Rademacher complexity bounds: \ data-dependent, \ often much tighter than VC", font_size=26, color=CLASSC),
-            label(r"margin bounds for SVMs and boosting: \ the scale-sensitive dimension, \ not the parameter count", font_size=26, color=EMPC),
-            label(r"localized complexities: \ fast rates $1/n$ \ (Bartlett, \ Bousquet \& Mendelson 2005)", font_size=26, color=GOODC),
-            label(r"but deep nets interpolate noise: \ uniform bounds are vacuous there, \ an open problem", font_size=26, color=BADC),
-        ), 12.4, 0.55, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> From here the road leads into machine learning theory. <bookmark mark='b'/> Rademacher complexities, computed on the data at hand, give bounds that are often much tighter than the VC bound. <bookmark mark='c'/> Margin bounds explain support vector machines and boosting through a scale-sensitive dimension, not the number of parameters. <bookmark mark='d'/> Localized complexities, due to Peter Bartlett, Olivier Bousquet and Shahar Mendelson, can give fast rates under additional margin or low-variance conditions, such as the constant-noise threshold model shown here. <bookmark mark='e'/> But modern deep networks can fit pure noise perfectly, so unrestricted worst-case VC bounds can be vacuous at the available sample size. Norm constraints, margins, data-dependent complexity and algorithmic stability can still yield useful guarantees. Understanding the full range of deep-network generalization remains an active research problem, and the companion series AI, Built takes up the practice."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.then(B.pair(B.pic("straight")), B.pair(B.pic("robot_head"))), r"the road to machine learning"),
+                B.Panel(B.pair(B.pic("dice"), B.pic("ruler"), h=2.6, w=3.6, buff=0.7), r"bounds from your own data"),
+                B.Panel(B.pair(B.pic("two_crowds"), B.pic("ruler"), h=2.6, w=3.6, buff=0.7), r"a wide margin, not few parameters"),
+                B.Panel(B.pair(D.magnifier(), D.rocket(2.6), h=2.6, w=3.6, buff=0.7), r"look only nearby: faster rates"),
+                B.Panel(B.pair(B.pic("robot_head"), B.pic("dice"), B.say_("?", "#FF9F43"), h=2.2, w=3.0, buff=0.6), r"yet deep networks fit pure noise"),
+            ])
         self.clear_scene()

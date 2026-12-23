@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats54.common import *  # noqa: F403
@@ -156,13 +159,6 @@ class Surrogates(StatsScene):
         self.clear_scene()
 
     def multiclass(self):
-        rows = fit_rows(VGroup(
-            label(r"Calibrated losses for multiclass prediction", font_size=36, color=WHITE),
-            label(r"multiclass hinge losses can be inconsistent \ (Tewari \& Bartlett 2007)", font_size=26, color=BADC),
-            label(r"the multinomial logistic loss, \ cross-entropy, \ is calibrated", font_size=26, color=GOODC),
-            label(r"and it estimates probabilities, \ not just labels: \ Part 34's calibration", font_size=26, color=TESTC),
-            label(r"which is one reason deep networks are trained with cross-entropy", font_size=26, color=CLASSC),
-        ), 12.4, 0.55, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> With more than two classes, care is needed. <bookmark mark='b'/> Some natural multiclass "
             "versions of the hinge loss are not calibrated, as Ambuj Tewari and Bartlett showed in 2007. <bookmark "
@@ -170,7 +166,11 @@ class Surrogates(StatsScene):
             "probabilities themselves, not just the labels, which connects it to Part thirty-four's calibration. <bookmark "
             "mark='e'/> That is one reason deep networks are trained with cross-entropy."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.say_(r"3", "#5AC8FA"), B.pic("two_paths"), B.say_("?", "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"more than two answers"),
+                B.Panel(B.pair(B.crossed(B.pic("straight")), B.pic("outage"), h=2.6, w=3.6, buff=0.7), r"some old favourites break"),
+                B.Panel(B.pair(B.pic("curves_race"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"cross-entropy doesn't"),
+                B.Panel(B.donut(0.7, "#B79CFF"), r"and it gives you a probability"),
+                B.Panel(B.pair(B.pic("robot_head"), B.pic("links"), h=2.6, w=3.6, buff=0.7), r"one reason networks use it"),
+            ])
         self.clear_scene()

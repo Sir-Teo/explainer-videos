@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats47.common import *  # noqa: F403
@@ -133,12 +136,6 @@ class TestEfficiency(StatsScene):
         self.clear_scene()
 
     def which(self):
-        rows = fit_rows(VGroup(
-            label(r"Pitman: \ hard problems, \ alternatives near the null: \ what matters for design", font_size=26, color=GOODC),
-            label(r"Bahadur: \ easy problems, \ how decisively a test rejects", font_size=26, color=S.ACCENT),
-            label(r"Hodges--Lehmann efficiency: \ fixed alternative, \ power $\to 1$, \ type II errors", font_size=26, color=GREY_A),
-            label(r"they can disagree: \ choose the one that matches the question", font_size=26, color=HODC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Which efficiency should one use? Pitman's describes hard problems, with alternatives near "
             "the null, which is what matters when designing a study to detect a small effect. <bookmark mark='b'/> "
@@ -146,9 +143,12 @@ class TestEfficiency(StatsScene):
             "Lehmann's, fixes the alternative and compares how fast the type two error goes to zero. <bookmark mark='d'/> "
             "They can disagree, and the right one is the one that matches the scientific question."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.magnifier(), D.blueprint(), h=2.6, w=3.6, buff=0.7), r"hard cases, small effects: for design"),
+                B.Panel(B.pair(B.pic("target"), B.pic("explosion"), h=2.6, w=3.6, buff=0.7), r"easy cases: how decisive is it?"),
+                B.Panel(B.pair(B.pic("decay"), B.say_("?", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"or how fast do misses die out?"),
+                B.Panel(B.pair(D.scales(), B.say_("?", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"choose the one that fits your question"),
+            ])
         self.clear_scene()
 
     def design(self):

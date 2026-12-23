@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.stats.stats49.common import *  # noqa: F403
 
 
@@ -107,16 +110,13 @@ class DoubleRobust(StatsScene):
         self.clear_scene()
 
     def structure(self):
-        rows = fit_rows(VGroup(
-            label(r"why products? \ the conditional population bias factors into two nuisance errors", font_size=26),
-            label(r"other doubly robust estimators, \ same reason: \ the mean under MAR, \ the ATT, \ mediation, \ IV", font_size=26, color=TANC),
-            label(r"but `double robustness' is a \emph{bias} property: \ the variance is efficient only when both are right", font_size=26, color=EFFC),
-            label(r"and with both slightly wrong, \ the bias is small but can be larger than the SE: \ Kang \& Schafer (2007)", font_size=26, color=NUIC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Why a product? Because the efficient influence function involves the propensity and the outcome regression multiplied together, and nothing else that depends on either. <bookmark mark='b'/> Several functionals have appropriate product-remainder structures and doubly robust estimators under their own identification assumptions: the mean of an outcome missing at random, the effect on the treated, mediation and instrumental-variable effects. <bookmark mark='c'/> But double robustness is about bias only. When both nuisances are consistently estimated at sufficient rates, the nonparametric efficient variance is attained. Consistency under one correct working model does not by itself justify the usual efficient-IF standard error. <bookmark mark='d'/> And when both are a little wrong, as Part thirty-six's Kang and Schafer example showed, a product of two small errors can still exceed the standard error. The cure is not more robustness but better nuisance estimates, fast enough, which is the next chapter."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.say_(r"$e_1$", "#5AC8FA"), B.say_(r"$\times$", "#5AC8FA"), B.say_(r"$e_2$", "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"two errors, multiplied"),
+                B.Panel(B.pair(B.pic("causal_graph"), D.folder(2.2), h=2.6, w=3.6, buff=0.7), r"and not only for this effect"),
+                B.Panel(B.pair(B.pic("lock"), D.scales(), h=2.6, w=3.6, buff=0.7), r"it's about bias; the error bar needs more"),
+                B.Panel(B.pair(B.say_(r"$0.3 \times 0.3$", "#B79CFF"), B.say_("?", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"two small errors can still be too big"),
+            ])
         self.clear_scene()

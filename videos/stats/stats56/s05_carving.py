@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats56.common import *  # noqa: F403
@@ -154,19 +157,14 @@ class Carving(StatsScene):
         self.clear_scene()
 
     def carving(self):
-        rows = fit_rows(VGroup(
-            VGroup(label(r"Data carving retains information after selection", font_size=36, color=WHITE),
-                   label(r"Fithian, \ Sun \& Taylor (2014)", font_size=22, color=GREY_A))
-                .arrange(DOWN, aligned_edge=LEFT, buff=0.12),
-            label(r"select on a fraction of the data, \ as in splitting", font_size=26, color=SPLITC),
-            label(r"but infer with all of it, \ conditioning on the selection", font_size=26, color=CONDC),
-            label(r"optimal carving tests weakly improve on splitting: \ the held-out part is used, \ and so is what is left in the first part", font_size=26, color=HYBC),
-            label(r"splitting is randomization too: \ the random split is the noise", font_size=26, color=GREY_A),
-        ), 12.4, 0.5, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> A close relative is data carving, from Fithian, Sun and Taylor. <bookmark mark='b'/> Select on a fraction of the data, as in sample splitting, <bookmark mark='c'/> but then infer with all of it, conditioning on the selection. <bookmark mark='d'/> Their optimal carving tests can weakly improve on splitting within the specified testing class because they also use information left in the selection sample. This does not order every pair of interval procedures. <bookmark mark='e'/> Splitting is itself a kind of randomization, with the random split as the noise, which leads to the next chapter."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("snip"), D.book(1.8), h=2.6, w=3.6, buff=0.7), r"carving"),
+                B.Panel(B.pair(B.pic("snip"), B.pic("two_docs"), h=2.6, w=3.6, buff=0.7), r"choose with one part"),
+                B.Panel(B.pair(B.pic("two_docs"), B.say_(r"$+$", "#4CD98A"), B.pic("lock"), h=2.2, w=3.0, buff=0.6), r"then use all of it, conditioned"),
+                B.Panel(B.pair(D.trophy(2.0), D.scales(), h=2.6, w=3.6, buff=0.7), r"never less sharp than splitting"),
+                B.Panel(B.pair(B.pic("snip"), B.say_(r"$=$", "#FF9F43"), B.pic("dice"), h=2.2, w=3.0, buff=0.6), r"and splitting is itself a kind of noise"),
+            ])
         self.clear_scene()

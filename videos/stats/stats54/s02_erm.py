@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats54.common import *  # noqa: F403
@@ -182,13 +185,6 @@ class ERM(StatsScene):
         self.clear_scene()
 
     def nfl(self):
-        rows = fit_rows(VGroup(
-            label(r"Uniform learnability requires restrictions on the hypothesis class", font_size=36, color=WHITE),
-            label(r"no free lunch: \ for every learner, \ some distribution defeats it (Wolpert 1996)", font_size=26, color=BADC),
-            label(r"a class of infinite VC dimension cannot be learned uniformly at any rate", font_size=26, color=BADC),
-            label(r"the class is the prior of learning theory: \ what you are willing to assume", font_size=26, color=CLASSC),
-            label(r"the fundamental theorem: \ learnable $\iff$ finite VC dimension", font_size=26, color=GOODC),
-        ), 12.4, 0.55, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> And without restricting the class, nothing can be learned. <bookmark mark='b'/> The no-"
             "free-lunch theorems, in David Wolpert's form, say that for every learning algorithm there is a distribution on "
@@ -197,7 +193,11 @@ class ERM(StatsScene):
             "what you are willing to assume. <bookmark mark='e'/> The fundamental theorem of statistical learning says a "
             "binary class is learnable, in the distribution-free sense, exactly when its VC dimension is finite."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.crossed(B.pic("lock")), B.crossed(B.pic("light_bulb")), h=2.6, w=3.6, buff=0.7), r"no limits, no learning"),
+                B.Panel(B.pair(D.trophy(2.0), B.crossed(D.trophy(2.0)), B.pic("world"), h=2.2, w=3.0, buff=0.6), r"every method fails somewhere"),
+                B.Panel(B.pair(B.say_(r"$\infty$", "#4CD98A"), B.pic("outage"), h=2.6, w=3.6, buff=0.7), r"too rich a class: never"),
+                B.Panel(B.pair(B.pic("lock"), D.person(2.2), h=2.6, w=3.6, buff=0.7), r"the class is what you assume"),
+                B.Panel(B.pair(B.say_(r"$\mathrm{VC} < \infty$", "#FF9F43"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"learnable, exactly then"),
+            ])
         self.clear_scene()

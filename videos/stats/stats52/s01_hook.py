@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats52.common import *  # noqa: F403
@@ -132,13 +135,6 @@ class Hook(StatsScene):
         self.clear_scene()
 
     def question(self):
-        rows = fit_rows(VGroup(
-            label(r"so, \ when parameters outnumber observations:", font_size=28, color=GREY_A),
-            label(r"how fast can a sparse regression be estimated? \ which variables can be found?", font_size=26, color=LASSOC),
-            label(r"how well can a covariance matrix, \ or a low-rank matrix, \ be recovered?", font_size=26, color=BULKC),
-            label(r"when is a spike in a spectrum visible at all?", font_size=26, color=SPIKEC),
-            label(r"and how do you put an interval on anything?", font_size=26, color=GOODC),
-        ), 12.4, 0.55, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The questions of this part, for problems in which parameters outnumber observations. "
             "<bookmark mark='b'/> How fast can a sparse regression be estimated, and which of its variables can be found? "
@@ -146,9 +142,13 @@ class Hook(StatsScene):
             "recovered? <bookmark mark='d'/> When is a real spike in a spectrum visible at all? <bookmark mark='e'/> And how "
             "do you put a confidence interval on anything, after all that selection?"
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("crowd_dots"), B.say_(r"$>$", "#5AC8FA"), B.table_(2.4, 1.8), h=2.2, w=3.0, buff=0.6), r"more unknowns than data"),
+                B.Panel(B.pair(B.pic("sparse"), D.magnifier(), h=2.6, w=3.6, buff=0.7), r"which few matter?"),
+                B.Panel(B.pair(B.pic("matrix"), B.say_("?", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"can you fill a table that's mostly holes?"),
+                B.Panel(B.pair(B.pic("spike"), B.pic("wave"), B.say_("?", "#B79CFF"), h=2.2, w=3.0, buff=0.6), r"is that peak real?"),
+                B.Panel(B.pair(B.pic("bell"), B.pic("funnel"), B.say_("?", "#FF9F43"), h=2.2, w=3.0, buff=0.6), r"and an error bar, after all that?"),
+            ])
         self.clear_scene()
 
     def upgrades(self):

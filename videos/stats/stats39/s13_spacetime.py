@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats39.common import *  # noqa: F403
@@ -182,12 +185,6 @@ class SpaceTime(StatsScene):
         self.clear_scene()
 
     def practice(self):
-        rows = fit_rows(VGroup(
-            label(r"dynamic models: \ a spatial field that evolves, \ $W_t = \phi\, W_{t-1} + \eta_t$ \ (a Kalman filter in space)", font_size=26, color=FIELDC),
-            label(r"SPDEs in space and time: \ advection and diffusion, \ sparse precisions again", font_size=26, color=BANDC),
-            label(r"climate reanalysis, \ air-quality forecasts, \ epidemic spread: \ all of this, \ at scale", font_size=26, color=TAUC),
-            label(r"Cressie \& Wikle, \ \emph{Statistics for Spatio-Temporal Data} \ (2011)", font_size=26, color=GREY_A),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> In practice, space-time models are often dynamic: a spatial field that evolves by an "
             "autoregression, which is Part thirty-eight's Kalman filter with a field for a state. <bookmark mark='b'/> Or a "
@@ -195,7 +192,10 @@ class SpaceTime(StatsScene):
             "<bookmark mark='c'/> Climate reanalyses, air-quality forecasts and maps of epidemic spread are built this "
             "way. <bookmark mark='d'/> Noel Cressie and Christopher Wikle's book of 2011 is the reference."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("map_dots"), B.pic("clock"), B.pic("repeat"), h=2.2, w=3.0, buff=0.6), r"a map that evolves"),
+                B.Panel(B.pair(B.pic("wave"), B.say_(r"$+$", "#FF7A7A"), B.pic("shuffle"), h=2.2, w=3.0, buff=0.6), r"drift, and spread"),
+                B.Panel(B.pair(B.pic("world"), D.umbrella(2.4), B.pic("cell_virus"), h=2.2, w=3.0, buff=0.6), r"climate, air, epidemics"),
+                B.Panel(B.pair(D.book(1.8), B.say_(r"2011", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"the reference"),
+            ])
         self.clear_scene()

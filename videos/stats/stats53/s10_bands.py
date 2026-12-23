@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats53.common import *  # noqa: F403
@@ -122,17 +125,14 @@ class Bands(StatsScene):
         self.clear_scene()
 
     def lesson(self):
-        rows = fit_rows(VGroup(
-            label(r"so, \ can you trust a nonparametric credible set?", font_size=28, color=GREY_A),
-            label(r"for smooth functionals: \ usually yes \ (chapter 5's BvM)", font_size=26, color=GOODC),
-            label(r"for the whole function: \ only with inflation, \ and a condition on the truth", font_size=26, color=BALLC),
-            label(r"the condition is untestable in general: \ a frequentist must assume it too \ (Low 1997)", font_size=26, color=BADC),
-            label(r"Bayes and frequentism agree: \ honest adaptive bands need an assumption", font_size=26, color=GREY_A),
-        ), 12.4, 0.55, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> So, can a nonparametric credible set be trusted? <bookmark mark='b'/> For smooth functionals, usually yes, by chapter five's Bernstein–von Mises theorems. <bookmark mark='c'/> For a full function, coverage depends on the norm, prior, class and possible inflation; a polished-tail assumption is one route, not the only general possibility. <bookmark mark='d'/> The condition cannot be checked from the data in general. But neither can a frequentist avoid one: Low's theorem concerns supremum-norm bands in specified classes. Adaptive L-two balls have different restrictions and can exist over some limited smoothness ranges. <bookmark mark='e'/> On this point the two schools agree completely. What differs is only where the assumption is written down: in the prior, or in the class of functions over which a frequentist demands coverage, and a careful analysis states it in either case."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("bell_shift"), B.pic("lock"), B.say_("?", "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"can you trust the band?"),
+                B.Panel(B.pair(B.pic("target"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"for one number: usually"),
+                B.Panel(B.pair(B.pic("wave"), B.pic("ruler"), B.say_("?", "#4CD98A"), h=2.2, w=3.0, buff=0.6), r"for a whole curve: it depends"),
+                B.Panel(B.pair(B.crossed(D.magnifier()), B.pic("lock"), h=2.6, w=3.6, buff=0.7), r"and you can't check it from the data"),
+                B.Panel(B.pair(B.pic("two_chairs"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"both schools agree; they write it elsewhere"),
+            ])
         self.clear_scene()

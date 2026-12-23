@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats53.common import *  # noqa: F403
@@ -169,17 +172,14 @@ class SparseBayes(StatsScene):
                    [("a", [0])])
 
     def lesson(self):
-        rows = fit_rows(VGroup(
-            label(r"the same pattern, \ again:", font_size=28, color=GREY_A),
-            label(r"estimation: \ near-minimax under suitable prior and model conditions", font_size=26, color=GOODC),
-            label(r"uncertainty: \ honest only for signals clearly zero or clearly large", font_size=26, color=BALLC),
-            label(r"the intermediate zone is where selection decisions are made", font_size=26, color=BADC),
-            label(r"the frequentist answer, \ the debiased lasso of Part 52, \ pays with wider intervals", font_size=26, color=FREQC),
-        ), 12.4, 0.55, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The same pattern as in the last chapter. <bookmark mark='b'/> For estimation, sparse priors are minimax, adaptive and nearly free. <bookmark mark='c'/> For uncertainty, their intervals are honest only for signals that are clearly zero or clearly large. <bookmark mark='d'/> Unfortunately, the intermediate zone is exactly where decisions about which variables matter are made. <bookmark mark='e'/> Part fifty-two's debiased lasso reduces shrinkage but can retain a bias remainder. Its coverage requires approximate-inverse and design assumptions; interval widths are not universally ordered."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pic("repeat"), r"the same pattern"),
+                B.Panel(B.pair(B.pic("target"), B.pic("sparse"), B.pic("shield_check"), h=2.2, w=3.0, buff=0.6), r"guessing: nearly free"),
+                B.Panel(B.pair(B.say_(r"0", "#4CD98A"), B.say_(r"or", "#4CD98A"), B.tower(), h=2.2, w=3.0, buff=0.6), r"error bars: honest at zero, or far away"),
+                B.Panel(B.pair(B.say_("?", "#B79CFF"), Line([-2, -0.6, 0], [2, 0.6, 0], color="#5AC8FA", stroke_width=14), h=2.6, w=3.6, buff=0.7), r"but not in between, where it matters"),
+                B.Panel(B.pair(B.pic("lever"), B.pic("ruler"), B.say_("?", "#FF9F43"), h=2.2, w=3.0, buff=0.6), r"a repair helps, with conditions"),
+            ])
         self.clear_scene()

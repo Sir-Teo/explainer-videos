@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats47.common import *  # noqa: F403
@@ -184,13 +187,6 @@ class Hajek(StatsScene):
         self.clear_scene()
 
     def meaning(self):
-        rows = fit_rows(VGroup(
-            label(r"Le Cam (1953): \ superefficiency is possible only on a set of Lebesgue measure zero", font_size=26),
-            label(r"Hájek: \ and even there, \ it costs worst-case risk nearby", font_size=26, color=HODC),
-            label(r"modern echoes: \ shrinkage and sparse estimators \ (the lasso, \ thresholding)", font_size=26, color=S.ACCENT),
-            label(r"can be superefficient at zero with suitable threshold tuning; \ risk rises near the threshold \ (Leeb \& Pötscher 2005)", font_size=26, color=GREY_A),
-            label(r"the Bayesian counterpart: \ Bernstein--von Mises, \ Part 53", font_size=26, color=GOODC),
-        ), 12.4, 0.55, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Le Cam proved in 1953 that superefficiency can only happen on a set of parameter "
             "values of Lebesgue measure zero. <bookmark mark='b'/> Hájek's theorems add that even there it is paid "
@@ -199,7 +195,11 @@ class Hajek(StatsScene):
             "aggressive threshold tuning can be superefficient at zero: excellent when the truth is sparse, and with "
             "bumps of risk near the edge of detectability, as Hannes Leeb and Benedikt Pötscher showed. <bookmark "
             "mark='e'/> The Bayesian counterpart, the Bernstein–von Mises theorem, is Part fifty-three."       ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(D.trophy(2.0), B.pic("spike"), h=2.6, w=3.6, buff=0.7), r"too good to be true, except at rare points"),
+                B.Panel(B.pair(B.pic("explosion"), B.pic("spike"), h=2.6, w=3.6, buff=0.7), r"and paid for right next door"),
+                B.Panel(B.pair(B.pic("sparse"), B.pic("lever"), h=2.6, w=3.6, buff=0.7), r"it matters: sparse methods do this"),
+                B.Panel(B.pair(B.pic("target"), B.say_(r"0", "#B79CFF"), B.pic("bumps"), h=2.2, w=3.0, buff=0.6), r"superb at zero, bumpy near it"),
+                B.Panel(B.pair(B.pic("bell"), D.book(1.8), h=2.6, w=3.6, buff=0.7), r"the Bayesian side: Part 53"),
+            ])
         self.clear_scene()

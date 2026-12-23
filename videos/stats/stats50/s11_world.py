@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats50.common import *  # noqa: F403
@@ -161,13 +164,6 @@ class HonestIntervals(StatsScene):
                    [("a", [0]), ("b", [1])])
 
     def lesson(self):
-        rows = fit_rows(VGroup(
-            label(r"what minimax theory says about practice:", font_size=28, color=GREY_A),
-            label(r"rates tell you how much data a question needs, \ before you collect it", font_size=26, color=UPC),
-            label(r"adaptation is nearly free for estimation, \ and not free for inference", font_size=26, color=HYPC),
-            label(r"asymptotic critical values for sup-type statistics can be very slow: \ simulate", font_size=26, color=LOWC),
-            label(r"and some problems may be solvable only slowly, \ by any algorithm", font_size=26, color=ADAPTC),
-        ), 12.4, 0.55, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> What the theory says about practice, now that its main tools are on the table. <bookmark mark='b'/> Rates tell you how much data a "
             "question needs before you collect it: a factor of two in accuracy costs four times the data parametrically, and "
@@ -176,7 +172,11 @@ class HonestIntervals(StatsScene):
             "sizes; simulate them. <bookmark mark='e'/> And some problems may be solvable only slowly, by any algorithm at "
             "all."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.then(B.pair(D.book(1.8)), B.pair(D.person(2.2))), r"what it means in practice"),
+                B.Panel(B.pair(B.pic("target"), B.say_(r"$4\times$", "#FF7A7A"), B.pic("crowd_dots"), h=2.2, w=3.0, buff=0.6), r"half the error, four times the data"),
+                B.Panel(B.pair(B.pic("lever"), B.pic("shield_check"), B.crossed(B.pic("ruler")), h=2.2, w=3.0, buff=0.6), r"adapting is free; error bars aren't"),
+                B.Panel(B.pair(B.pic("dice"), D.calculator(1.8), h=2.6, w=3.6, buff=0.7), r"simulate the critical values"),
+                B.Panel(B.pair(B.pic("hourglass"), B.pic("outage"), h=2.6, w=3.6, buff=0.7), r"some problems stay slow"),
+            ])
         self.clear_scene()

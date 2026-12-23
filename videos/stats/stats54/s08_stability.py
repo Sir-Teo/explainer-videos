@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats54.common import *  # noqa: F403
@@ -137,19 +140,16 @@ class Stability(StatsScene):
         self.clear_scene()
 
     def sgd(self):
-        rows = fit_rows(VGroup(
-            label(r"stability reaches where uniform convergence cannot:", font_size=28, color=GREY_A),
-            label(r"SGD: convex, smooth, Lipschitz; \ suitable steps; \ expected \ $\beta \lesssim T\eta/n$ \ (Hardt, \ Recht \& Singer 2016)", font_size=26, color=GOODC),
-            label(r"early stopping is regularization: \ fewer steps, \ more stable", font_size=26, color=CLASSC),
-            label(r"some neighbour and bagged rules: \ distributional stability assumptions", font_size=26, color=TESTC),
-            label(r"the leave-one-out error estimates the risk of stable algorithms (Part 28)", font_size=26, color=BOUNDC),
-        ), 12.4, 0.55, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Stability can exploit the training algorithm. <bookmark mark='b'/> For convex Lipschitz smooth losses, suitable step sizes and independent uniform index sampling, the expected stability of coupled SGD is controlled by the summed step sizes over n. This is an expectation over algorithmic randomness. <bookmark mark='c'/> Early stopping limits that upper bound; it does not prove that every later iterate generalizes worse. <bookmark mark='d'/> Some nearest-neighbour or bagged procedures admit other forms of stability under distributional assumptions. Ordinary one-nearest-neighbour is not uniformly stable in general. <bookmark mark='e'/> Appropriate stability assumptions also support leave-one-out risk estimation."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("repeat"), B.pic("lever"), h=2.6, w=3.6, buff=0.7), r"look at how it learns"),
+                B.Panel(B.pair(B.pic("steps"), B.say_(r"/ n", "#FF7A7A"), h=2.6, w=3.6, buff=0.7), r"small steps, little wobble"),
+                B.Panel(B.pair(B.pic("clock"), B.pic("door"), h=2.6, w=3.6, buff=0.7), r"stop early, bounded wobble"),
+                B.Panel(B.pair(B.pic("map_dots"), B.pic("two_docs"), h=2.6, w=3.6, buff=0.7), r"averaging helps; one neighbour doesn't"),
+                B.Panel(B.pair(B.crossed(D.person(2.2)), D.scales(), h=2.6, w=3.6, buff=0.7), r"leave one out, and little changes"),
+            ])
         self.clear_scene()
 
     def sgd_chart(self):

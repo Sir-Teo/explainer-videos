@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats51.common import *  # noqa: F403
@@ -24,19 +27,16 @@ class StatisticalDimension(StatsScene):
         self.answer()
 
     def universal(self):
-        rows = fit_rows(VGroup(
-            label(r"Universality beyond Gaussian measurement matrices", font_size=36, color=GREY_A),
-            label(r"Donoho \& Tanner (2009): \ the same curve for Bernoulli, \ Fourier and many other ensembles", font_size=26, color=SPHC),
-            label(r"Oymak \& Tropp (2018): \ universality, \ proved for i.i.d. designs with enough moments", font_size=26, color=GOODC),
-            label(r"structured matrices (partial Fourier, \ sparse) \ follow it closely in practice", font_size=26, color=MATC),
-            label(r"but adversarial or highly coherent designs can fail far from it", font_size=26, color=BADC),
-        ), 12.4, 0.55, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Is the phase transition a Gaussian accident? <bookmark mark='b'/> David Donoho and Jared Tanner tested it in 2009 on matrices of random signs, random Fourier rows and many other ensembles, and found closely related transitions in the tested regimes; structured matrices require separate arguments. <bookmark mark='c'/> Samet Oymak and Joel Tropp proved in 2018 that the location of universality holds under symmetry, normalization, moment and nondegeneracy assumptions in the theorem, in an asymptotic regime. <bookmark mark='d'/> Structured measurement matrices, like the partial Fourier matrices of MRI scanners, follow it closely in practice. <bookmark mark='e'/> But the guarantee is for random designs: a coherent or adversarial matrix can need far more measurements."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("bell"), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"is it only for bell curves?"),
+                B.Panel(B.pair(B.pic("dice"), B.pic("wave"), B.pic("tiles"), h=2.2, w=3.0, buff=0.6), r"random signs, random waves: the same edge"),
+                B.Panel(B.pair(D.book(1.8), B.pic("shield_check"), B.say_(r"2018", "#4CD98A"), h=2.2, w=3.0, buff=0.6), r"then proved, for a wide class"),
+                B.Panel(B.pair(B.pic("brain"), B.pic("wave"), h=2.6, w=3.6, buff=0.7), r"scanners follow it closely"),
+                B.Panel(B.pair(B.crossed(B.pic("dice")), B.pic("outage"), h=2.6, w=3.6, buff=0.7), r"but not a matrix built to fool you"),
+            ])
         self.clear_scene()
 
     def card(self):

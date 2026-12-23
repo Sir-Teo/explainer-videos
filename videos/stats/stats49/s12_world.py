@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.stats.stats49.common import *  # noqa: F403
 
 
@@ -27,19 +30,16 @@ class WorldTest(StatsScene):
         self.chapter(11, r"The World test", r"Plug-in, \ one-step and TMLE, \ on the World", part=PART, said="Chapter eleven. The World test: plug-in, one-step and targeted estimators, on the World.")
 
     def setup_world(self):
-        rows = fit_rows(VGroup(
-            label(r"Part 36's observational world: \ 2,000 patients, \ doctors choose who gets the drug", font_size=26),
-            label(r"more often for higher pressure, \ age and BMI: \ confounding \ (pool propensities 0.152 to 0.996)", font_size=26, color=NUIC),
-            label(r"the true ATE: \ known, \ from the World's science table", font_size=26, color=TANC),
-            label(r"outcomes by 15-nearest neighbours: \ flexible, \ slow, \ biased; \ propensity by logistic regression", font_size=26, color=GRADC),
-            label(r"300 iid pool samples; \ 90\% reference widths; \ Monte Carlo uncertainty", font_size=26, color=GREY_A),
-        ), 12.4, 0.55, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The final test uses Part thirty-six's observational world: two thousand patients, and doctors who decide who gets the blood-pressure drug. <bookmark mark='b'/> They prescribe more often for higher pressure, greater age and higher body mass, which also predict the outcome: confounding. Here the doctors are a little gentler than in Part thirty-six, so that the actual eligible-pool propensities range from about point one five to point nine nine six. Logistic estimates are numerically clipped at one ten-thousandth and one minus that; the nearest-neighbour estimates use point oh two and point nine eight. <bookmark mark='c'/> The World knows every patient's effect, so the target is the fixed eligible-pool average treatment effect. Each replicate now samples patients independently with replacement from that pool; it no longer silently changes the target to each sample's own average. <bookmark mark='d'/> The outcome regressions are estimated by fifteen nearest neighbours, a deliberately crude learner: flexible, slow and biased, like machine learning in a hurry. The propensity is fitted by logistic regression. <bookmark mark='e'/> Three hundred samples, ninety percent intervals, and influence-function reference widths. The plug-in deliberately reuses the one-step width to isolate centring bias, and the IPW width treats fitted propensities as fixed; neither is a generally valid fitted-model standard error."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(B.pic("world"), B.named(B.pair(B.say_(r"2{,}000", "#5AC8FA")), r"patients", size=40), D.pill_bottle(2.2), buff=0.9), r"the final test"),
+                B.Panel(B.pair(D.stethoscope(2.0), D.scales(), B.say_("?", "#FF7A7A"), h=2.2, w=3.0, buff=0.6), r"doctors choose who gets it"),
+                B.Panel(B.pair(B.pic("eye"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"but the World knows the true effect"),
+                B.Panel(B.pair(B.pic("robot_head"), B.pic("map_dots"), h=2.6, w=3.6, buff=0.7), r"a crude learner, on purpose"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"300", "#FF9F43")), r"samples", size=40), B.pic("bell"), buff=0.9), r"and again, and again"),
+            ])
         self.clear_scene()
 
     def table(self):

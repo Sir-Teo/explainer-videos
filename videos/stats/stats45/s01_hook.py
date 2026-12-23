@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats45.common import *  # noqa: F403
@@ -99,12 +102,6 @@ class Hook(StatsScene):
         self.clear_scene()
 
     def question(self):
-        rows = fit_rows(VGroup(
-            label(r"what does ``best'' mean for an estimator?", font_size=36, color=S.ACCENT),
-            label(r"Wald (1950): \ a game against nature, \ scored by risk", font_size=28),
-            label(r"sufficiency, \ completeness, \ equivariance: \ when a best estimator exists", font_size=28, color=ADMC),
-            label(r"Stein, \ and Brown (1971): \ why it fails in three dimensions, \ and what Brownian motion has to do with it", font_size=26, color=JSC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> So this part asks what best means for an estimator. <bookmark mark='b'/> Abraham Wald's "
             "decision theory gives the language: estimation as a game against nature, each strategy scored by its risk. "
@@ -112,9 +109,12 @@ class Hook(StatsScene):
             "natural class. <bookmark mark='d'/> And Stein's paradox, explained by Lawrence Brown in 1971 through the "
             "recurrence of Brownian motion from Part forty-four, shows where that search for the best runs out."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=UP * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.trophy(2.0), B.pic("ruler"), B.say_("?", "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"what does ``best'' mean?"),
+                B.Panel(B.pair(D.person(2.2), B.pic("world"), D.scales(), h=2.2, w=3.0, buff=0.6), r"a game against nature, scored by risk"),
+                B.Panel(B.pair(B.pic("lock"), D.magnifier(), h=2.6, w=3.6, buff=0.7), r"when does a best one exist?"),
+                B.Panel(B.pair(B.pic("random_walk"), B.say_("?", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"and where the search runs out"),
+            ])
         self.clear_scene()
 
     def upgrades(self):

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats47.common import *  # noqa: F403
@@ -146,13 +149,6 @@ class Saddlepoint(StatsScene):
         self.clear_scene()
 
     def uses(self):
-        rows = fit_rows(VGroup(
-            label(r"Applications of saddlepoint approximations", font_size=36, color=GREY_A),
-            label(r"tail p-values for rank and permutation tests, \ without enumeration", font_size=26, color=GOODC),
-            label(r"the bootstrap without resampling: \ saddlepoint bootstrap distributions \ (Davison \& Hinkley 1988)", font_size=26),
-            label(r"Barndorff-Nielsen's $p^*$: \ refined conditional likelihood approximation under additional regularity", font_size=26, color=S.ACCENT),
-            label(r"risk theory and finance: \ the tails of sums of claims and losses", font_size=26, color=GREY_A),
-        ), 12.4, 0.55, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Saddlepoints have many uses. <bookmark mark='b'/> With the appropriate lattice or "
             "conditional version they can approximate tail probabilities for rank and permutation tests without full "
@@ -163,7 +159,11 @@ class Saddlepoint(StatsScene):
             "mark='e'/> And in insurance and finance, they are a standard tool for the far tails of sums of claims "
             "and losses."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("bumps"), D.calculator(1.8), h=2.6, w=3.6, buff=0.7), r"what it's good for"),
+                B.Panel(B.pair(B.pic("shuffle"), B.crossed(B.pic("hourglass")), h=2.6, w=3.6, buff=0.7), r"permutation tests, without the wait"),
+                B.Panel(B.pair(B.crossed(B.pic("repeat")), B.pic("bell"), h=2.6, w=3.6, buff=0.7), r"a bootstrap without resampling"),
+                B.Panel(B.pair(B.pic("likelihood"), B.pic("target"), h=2.6, w=3.6, buff=0.7), r"sharper likelihoods"),
+                B.Panel(B.pair(D.umbrella(2.4), D.coin_stack(5, 0.5), B.pic("spike"), h=2.2, w=3.0, buff=0.6), r"and rare, enormous claims"),
+            ])
         self.clear_scene()

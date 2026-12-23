@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats53.common import *  # noqa: F403
@@ -128,17 +131,14 @@ class Schwartz(StatsScene):
         self.clear_scene()
 
     def tests(self):
-        rows = fit_rows(VGroup(
-            label(r"where the conditions come from in practice:", font_size=28, color=GREY_A),
-            label(r"KL support: \ a Dirichlet-process mixture of normals has it for most smooth densities", font_size=26, color=POSTC),
-            label(r"tests: \ exist when the model is not too large, \ measured by entropy (Part 48)", font_size=26, color=FREQC),
-            label(r"a direct DP lacks KL support at densities; \ weak consistency can still hold", font_size=26, color=BADC),
-            label(r"next: \ the same two ingredients, \ quantified, \ give rates", font_size=26, color=GOODC),
-        ), 12.4, 0.55, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Where the conditions come from in practice. <bookmark mark='b'/> Kullback–Leibler support holds for Dirichlet-process mixtures of normals at most smooth densities, as Subhashis Ghosal, Jayanta Ghosh and R. V. Ramamoorthi showed in 1999. <bookmark mark='c'/> Tests exist when the model is not too large, measured by the entropy of Part forty-eight. <bookmark mark='d'/> And A Dirichlet process draws discrete distributions, so a continuous truth is not in its KL support as a prior directly on sampling distributions. KL support is sufficient, not necessary for every mode of consistency: DP posterior CDFs can still be weakly consistent. The location counterexample needs its own model-specific argument. <bookmark mark='e'/> Next, the same two ingredients, quantified, give rates."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(D.gear(), B.pic("lever"), h=2.6, w=3.6, buff=0.7), r"in practice"),
+                B.Panel(B.pair(B.pic("bumps"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"mixtures of bells reach smooth shapes"),
+                B.Panel(B.pair(B.pic("ruler"), B.pic("tiles"), h=2.6, w=3.6, buff=0.7), r"and the model mustn't be too big"),
+                B.Panel(B.pair(B.pic("hist"), B.say_(r"$\neq$", "#B79CFF"), B.pic("wave"), h=2.2, w=3.0, buff=0.6), r"but a lumpy prior misses smooth truths"),
+                B.Panel(B.pair(D.rocket(2.6), B.pic("ruler"), h=2.6, w=3.6, buff=0.7), r"now put numbers on it: rates"),
+            ])
         self.clear_scene()

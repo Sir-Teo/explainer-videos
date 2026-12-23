@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats40.common import *  # noqa: F403
@@ -88,12 +91,6 @@ class Censoring(StatsScene):
 
     def cohort(self):
         d = load("life")
-        rows = fit_rows(VGroup(
-            label(rf"the World's cohort: \ {d['n']:,} adults aged 40--79, \ followed for 15 years", font_size=28, color=SURVC),
-            label(rf"{d['deaths']:,} deaths seen; \ {d['censored']:,} censored", font_size=28),
-            label(rf"{d['admin']:,} reached the end of the study alive; \ {d['lost']:,} were lost to follow-up", font_size=28, color=CENSC),
-            label(r"and the World knows every latent lifetime: \ the truth to check against", font_size=28, color=TRUEC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The World runs a cohort study: " + f"{d['n']:,}" + " adults aged forty to seventy-nine, "
             "followed for fifteen years. <bookmark mark='b'/> " + f"{d['deaths']:,}" + " deaths are seen, and the other "
@@ -101,10 +98,12 @@ class Censoring(StatsScene):
             "rest moved away or stopped answering. <bookmark mark='d'/> Unlike any real study, the World also knows every "
             "lifetime, including those it did not see, so we can check each method against the truth."
         ) as vo:
-            self.add(cohort_tag())
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(B.named(B.pair(B.say_(rf"{d['n']:,}", "#5AC8FA")), r"adults", size=40), B.named(B.pair(B.say_(r"15", "#5AC8FA")), r"years", size=40), buff=0.9), r"the World's cohort"),
+                B.Panel(B.row(B.named(B.pair(B.say_(rf"{d['deaths']:,}", "#FF7A7A")), r"deaths seen", size=40), B.named(B.pair(B.say_(rf"{d['censored']:,}", "#FF7A7A")), r"censored", size=40), buff=0.9), r"what we know at the end"),
+                B.Panel(B.pair(B.pic("door"), D.phone(2.2), h=2.6, w=3.6, buff=0.7), r"most reached the end; some moved away"),
+                B.Panel(B.pair(B.pic("eye"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"but the World knows every lifetime"),
+            ])
         self.clear_scene()
 
     def naive(self):

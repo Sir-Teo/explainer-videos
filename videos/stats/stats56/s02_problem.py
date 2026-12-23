@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats56.common import *  # noqa: F403
@@ -169,14 +172,6 @@ class Problem(StatsScene):
         self.clear_scene()
 
     def snooping(self):
-        rows = fit_rows(VGroup(
-            label(r"selection is everywhere, \ and usually invisible:", font_size=28, color=GREY_A),
-            label(r"stepwise regression, \ then the final model's $p$-values", font_size=26, color=NAIVEC),
-            label(r"the lasso's variables, \ refitted by least squares, \ reported with OLS intervals", font_size=26, color=NAIVEC),
-            label(r"clusters found in the data, \ then tested for differing means", font_size=26, color=NAIVEC),
-            label(r"the best of several subgroups, \ outcomes or specifications \ (Part 33's forking paths)", font_size=26, color=NAIVEC),
-            label(r"each needs a different correction; \ this part builds them", font_size=26, color=HYBC),
-        ), 12.4, 0.5, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Selection is everywhere in practice, and usually invisible in the paper. <bookmark "
             "mark='b'/> Stepwise regression, followed by the final model's P-values. <bookmark mark='c'/> The variables a "
@@ -185,9 +180,14 @@ class Problem(StatsScene):
             "mark='e'/> And the best of several subgroups, outcomes or model specifications: the garden of forking paths of "
             "Part thirty-three. <bookmark mark='f'/> Each needs a different correction, and this part builds them."
         ) as vo:
-            for k, m_ in enumerate("abcdef"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.pair(B.pic("eye_crossed"), B.pic("funnel"), h=2.6, w=3.6, buff=0.7), r"everywhere, and out of sight"),
+                B.Panel(B.pair(B.pic("steps"), D.newspaper(2.4), h=2.6, w=3.6, buff=0.7), r"step by step, then reported as if planned"),
+                B.Panel(B.pair(B.pic("funnel"), D.calculator(1.8), h=2.6, w=3.6, buff=0.7), r"picked by the lasso, refitted, believed"),
+                B.Panel(B.pair(B.pic("two_crowds"), B.pic("snip"), h=2.6, w=3.6, buff=0.7), r"clusters found, then ``tested''"),
+                B.Panel(B.pair(D.trophy(2.0), B.pic("two_paths"), h=2.6, w=3.6, buff=0.7), r"the best of many tries"),
+                B.Panel(B.pair(D.gear(), D.gear(), h=2.6, w=3.6, buff=0.7), r"each needs its own repair"),
+            ])
         self.clear_scene()
 
     def fcr(self):

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats41.common import *  # noqa: F403
@@ -32,12 +35,6 @@ class MultipleImputation(StatsScene):
         self.chapter(4, r"Multiple imputation", r"Fill the holes several times, \ and say how much they differ", lit=(1987,), part=PART, said="Chapter four. Multiple imputation.")
 
     def idea(self):
-        rows = fit_rows(VGroup(
-            label(r"Rubin (1977, \ 1987): \ for the Census Bureau's public files", font_size=26, color=TAUC),
-            label(r"the imputer knows the missing-data model; \ the analysts do not", font_size=26),
-            label(r"so make $m$ completed data sets, \ each filled with plausible draws", font_size=26, color=IMPC),
-            label(r"analyse each the usual way; \ combine by simple rules", font_size=26, color=MIC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Rubin invented multiple imputation for public data files, such as the Census Bureau's. "
             "<bookmark mark='b'/> The agency that collects the data understands why values are missing; thousands of "
@@ -45,9 +42,12 @@ class MultipleImputation(StatsScene):
             "several completed copies, each with the holes filled by random draws from a model, <bookmark mark='d'/> and "
             "each analyst runs the usual analysis on every copy and combines the results by simple rules."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.capitol(2.4), B.pic("clipboard"), h=2.6, w=3.6, buff=0.7), r"a trick for public data files"),
+                B.Panel(B.row(B.named(B.pair(D.person(2.2)), r"knows why", size=40), B.named(B.pair(B.people(5, "#FF7A7A")), r"don't", size=40), buff=0.9), r"the agency knows the gaps; users don't"),
+                B.Panel(B.then(B.pair(B.pic("dice"), h=1.7, w=2.2), B.pair(B.table_(2.4, 1.8), B.table_(2.4, 1.8), B.table_(2.4, 1.8), h=1.7, w=2.2)), r"so fill the holes several times"),
+                B.Panel(B.then(B.pair(D.calculator(1.8), D.calculator(1.8)), B.pair(B.say_(r"1", "#B79CFF"))), r"analyse each copy, then combine"),
+            ])
         self.clear_scene()
 
     def copies(self):
@@ -160,12 +160,6 @@ class MultipleImputation(StatsScene):
         self.clear_scene()
 
     def chained(self):
-        rows = fit_rows(VGroup(
-            label(r"many variables with holes: \ chained equations \ (van Buuren 2006; \ \texttt{mice})", font_size=26, color=TAUC),
-            label(r"impute each in turn from all the others, \ with its own model: \ linear, \ logistic, \ PMM", font_size=26),
-            label(r"cycle 10 to 20 times; \ start again for each of the $m$ copies", font_size=26, color=GREY_A),
-            label(r"check convergence and compatibility; conditional models need not define one joint law", font_size=26, color=MIC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> With holes in many variables, Stef van Buuren's chained equations are the standard."
             " <bookmark mark='b'/> Impute each variable in turn from all the others, each with a model suited to it, "
@@ -175,9 +169,12 @@ class MultipleImputation(StatsScene):
             " not fit together into any joint distribution, and incompatible conditionals can create inconsistent "
             "results or dependence on update order. Diagnostics and sensitivity to the imputation models matter."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.table_(2.4, 1.8), B.pic("links"), h=2.6, w=3.6, buff=0.7), r"holes everywhere? go round in turn"),
+                B.Panel(B.pair(Line([-2, -0.6, 0], [2, 0.6, 0], color="#5AC8FA", stroke_width=14), B.pic("logistic"), B.pic("hist"), h=2.2, w=3.0, buff=0.6), r"a model to suit each column"),
+                B.Panel(B.pair(B.pic("repeat"), B.pic("wave"), B.say_("?", "#4CD98A"), h=2.2, w=3.0, buff=0.6), r"has it settled? check"),
+                B.Panel(B.pair(B.pic("puzzle"), B.say_("?", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"the pieces needn't fit one whole"),
+            ])
         self.clear_scene()
 
     def air_results(self):
@@ -246,12 +243,6 @@ class MultipleImputation(StatsScene):
         self.clear_scene()
 
     def congenial(self):
-        rows = fit_rows(VGroup(
-            label(r"congeniality \ (Meng 1994): \ the imputation model must contain the analysis", font_size=26, color=TAUC),
-            label(r"impute without the outcome, \ and its relationships are diluted toward zero", font_size=26, color=MNC),
-            label(r"analyse an interaction the imputer left out: \ it is attenuated", font_size=26, color=MNC),
-            label(r"rule: \ impute with every variable in the analysis, \ the outcome included, \ and more", font_size=26, color=MIC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> One rule matters above all. Xiao-Li Meng called it congeniality: the imputation and"
             " analysis procedures must have compatible assumptions. Including the analysis variables is necessary "
@@ -261,9 +252,12 @@ class MultipleImputation(StatsScene):
             " it is attenuated in the same way. <bookmark mark='d'/> So impute with every variable the analysis will "
             "use, including the outcome, and any others that predict the missing values or the missingness."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("links"), B.pic("two_docs"), h=2.6, w=3.6, buff=0.7), r"the filling must know the analysis"),
+                B.Panel(B.then(B.pair(B.crossed(B.pic("target"))), B.pair(B.pic("decay"))), r"leave out the outcome: a weaker link"),
+                B.Panel(B.then(B.pair(B.crossed(B.pic("two_paths"))), B.pair(B.pic("decay"))), r"leave out an interaction: the same"),
+                B.Panel(B.pair(B.table_(2.4, 1.8), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"so use every variable you'll need"),
+            ])
         self.clear_scene()
 
     def board(self):
@@ -303,12 +297,6 @@ class MultipleImputation(StatsScene):
         self.clear_scene()
 
     def derived(self):
-        rows = fit_rows(VGroup(
-            label(r"derived variables: \ BMI from height and weight, \ a squared term, \ an interaction", font_size=26, color=TAUC),
-            label(r"impute, \ then transform: \ consistent, \ but may break the relationships", font_size=26, color=MNC),
-            label(r"choose passive, direct-term or substantive-model-compatible imputation to suit the analysis", font_size=26, color=MIC),
-            label(r"or impute separately by group, \ so interactions survive", font_size=26, color=GREY_A),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Derived variables need thought: a body mass index computed from height and weight, "
             "a squared term, an interaction. <bookmark mark='b'/> Imputing the ingredients and then computing the "
@@ -319,8 +307,11 @@ class MultipleImputation(StatsScene):
             "interactions with a group, impute separately within each group, so that each group keeps its own "
             "relationships."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.then(B.pair(B.pic("ruler"), B.pic("weights")), B.pair(D.calculator(1.8))), r"BMI: made from two others"),
+                B.Panel(B.then(B.pair(B.pic("quill")), B.pair(D.calculator(1.8), B.say_("?", "#FF7A7A"))), r"fill the parts, and the link can fade"),
+                B.Panel(B.pair(B.pic("two_docs"), D.scales(), h=2.6, w=3.6, buff=0.7), r"fill it directly, and the sums can break"),
+                B.Panel(B.pair(B.pic("two_crowds"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"for groups: fill each apart"),
+            ])
         self.clear_scene()
 

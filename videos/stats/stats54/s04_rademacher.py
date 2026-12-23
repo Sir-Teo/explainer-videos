@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats54.common import *  # noqa: F403
@@ -183,13 +186,6 @@ class Rademacher(StatsScene):
         self.clear_scene()
 
     def data_dependent(self):
-        rows = fit_rows(VGroup(
-            label(r"why Rademacher complexity is the modern tool:", font_size=28, color=GREY_A),
-            label(r"it adapts to the data's geometry, \ not just the class", font_size=26, color=GOODC),
-            label(r"it handles real-valued losses, \ through contraction", font_size=26, color=GOODC),
-            label(r"it composes: \ sums, \ convex hulls, \ Lipschitz maps, \ deep networks layer by layer", font_size=26, color=CLASSC),
-            label(r"and it underlies margin bounds (chapter 5) \ and localization (chapter 4)", font_size=26, color=BOUNDC),
-        ), 12.4, 0.55, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Why Rademacher complexity became the standard tool. <bookmark mark='b'/> It adapts to the "
             "geometry of the data at hand, not just the class. <bookmark mark='c'/> It handles real-valued losses through "
@@ -197,7 +193,11 @@ class Rademacher(StatsScene):
             "deep networks can be bounded layer by layer through their weight norms. <bookmark mark='e'/> And it is the "
             "engine of the margin bounds of chapter five and the localization of chapter four."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(D.coin(1.0), B.pic("ruler"), h=2.6, w=3.6, buff=0.7), r"why this one won"),
+                B.Panel(B.pair(B.pic("map_dots"), B.pic("ruler"), h=2.6, w=3.6, buff=0.7), r"it looks at your data"),
+                B.Panel(B.pair(B.pic("wave"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"it handles any smooth loss"),
+                B.Panel(B.pair(B.pic("links"), B.tower(), h=2.6, w=3.6, buff=0.7), r"it stacks, layer by layer"),
+                B.Panel(B.pair(D.gear(), h=3.2, w=6.0), r"and it drives the rest of the part"),
+            ])
         self.clear_scene()

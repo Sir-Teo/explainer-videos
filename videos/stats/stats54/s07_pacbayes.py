@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats54.common import *  # noqa: F403
@@ -162,17 +165,14 @@ class PACBayes(StatsScene):
         self.clear_scene()
 
     def deep(self):
-        rows = fit_rows(VGroup(
-            label(r"PAC-Bayes bounds connect priors, flatness and generalization", font_size=36, color=WHITE),
-            label(r"the prior may be anything chosen before the data, \ even learned on other data", font_size=26, color=CLASSC),
-            label(r"flatness can preserve low loss; \ KL also depends on the prior", font_size=26, color=TESTC),
-            label(r"Dziugaite \& Roy (2017): \ the first non-vacuous bounds for deep networks", font_size=26, color=GOODC),
-            label(r"Catoni (2007): \ PAC-Bayes as a general theory of Gibbs estimators", font_size=26, color=BOUNDC),
-        ), 12.4, 0.55, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> PAC-Bayes is flexible because the reference prior need only be independent of the evaluated sample. <bookmark mark='b'/> A prior learned from separate data is allowed. Data-dependent choices on the same sample require a different bound or an explicit cost. <bookmark mark='c'/> Flatness helps find a spread-out posterior with low empirical loss, but does not by itself imply small KL: the reference prior and parameter scaling matter. <bookmark mark='d'/> Dziugaite and Roy constructed non-vacuous neural-network bounds by controlling both terms. <bookmark mark='e'/> Catoni developed related Gibbs estimators and bounds under explicit loss assumptions."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("lock"), B.pic("two_docs"), h=2.6, w=3.6, buff=0.7), r"the starting guess must not peek"),
+                B.Panel(B.then(B.pair(B.pic("two_docs")), B.pair(B.pic("lever"))), r"learned elsewhere is fine"),
+                B.Panel(B.pair(B.pic("contour"), B.say_("?", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"flat valleys help, but aren't enough"),
+                B.Panel(B.pair(B.pic("robot_head"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"real bounds for real networks"),
+                B.Panel(B.pair(D.book(1.8), B.pic("bell"), h=2.6, w=3.6, buff=0.7), r"and relatives"),
+            ])
         self.clear_scene()

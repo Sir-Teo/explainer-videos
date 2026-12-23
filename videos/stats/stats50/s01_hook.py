@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats50.common import *  # noqa: F403
@@ -105,13 +108,6 @@ class Hook(StatsScene):
         self.clear_scene()
 
     def question(self):
-        rows = fit_rows(VGroup(
-            label(r"the minimax risk: \ $\inf_{\hat\theta} \sup_{\theta \in \Theta} E_\theta\, \ell(\hat\theta, \theta)$", font_size=30),
-            label(r"upper bound: \ exhibit one method and bound its worst case", font_size=26, color=UPC),
-            label(r"lower bound: \ show that \emph{every} method has a bad case: \ reduce estimation to testing", font_size=26, color=LOWC),
-            label(r"the tools: \ Le Cam's two points, \ Fano's many, \ Assouad's hypercube", font_size=26, color=HYPC),
-            label(r"and the surprises: \ exact constants, \ adaptation, \ and rates no fast algorithm can reach", font_size=26, color=GREY_A),
-        ), 12.4, 0.55, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The quantity of this part is the minimax risk: the best, over all estimators, of the worst "
             "risk over the parameter set. <bookmark mark='b'/> To bound it above, exhibit one method and control its worst "
@@ -122,9 +118,13 @@ class Hook(StatsScene):
             "surprises: exact constants, estimators that adapt to unknown smoothness, and rates that are possible in "
             "principle but seem out of reach for any efficient algorithm."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(D.trophy(2.0), B.pic("explosion"), h=2.6, w=3.6, buff=0.7), r"the best worst case"),
+                B.Panel(B.pair(B.say_(r"$\leq$", "#FF7A7A"), D.gear(), h=2.6, w=3.6, buff=0.7), r"show one method: it can be this good"),
+                B.Panel(B.pair(B.pic("two_docs"), B.say_(r"$\approx$", "#4CD98A"), B.say_("?", "#4CD98A"), h=2.2, w=3.0, buff=0.6), r"no method can tell twins apart"),
+                B.Panel(B.pair(B.say_(r"2", "#B79CFF"), B.pic("crowd_dots"), B.pic("tiles"), h=2.2, w=3.0, buff=0.6), r"two rivals, or many, or a cube of them"),
+                B.Panel(B.pair(B.pic("lever"), B.pic("hourglass"), B.say_("?", "#FF9F43"), h=2.2, w=3.0, buff=0.6), r"and some rates nobody can compute"),
+            ])
         self.clear_scene()
 
     def game(self):

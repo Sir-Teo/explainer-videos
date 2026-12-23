@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats39.common import *  # noqa: F403
@@ -110,13 +113,6 @@ class Honest(StatsScene):
         show_board(self, rows, text, [("a", [0]), ("b", [1]), ("c", [2]), ("d", [3]), ("e", [4])])
 
     def checklist(self):
-        rows = fit_rows(VGroup(
-            label(r"plot the data on a map, \ and the residuals' variogram", font_size=26, color=VARC),
-            label(r"model the trend first; \ then the dependence", font_size=26, color=TAUC),
-            label(r"Mat\'ern, \ with the smoothness checked; \ REML; \ do not trust $\hat\rho$ alone", font_size=26, color=FIELDC),
-            label(r"report kriging standard errors, \ and check coverage by CV that matches the task", font_size=26, color=BANDC),
-            label(r"a spatial random effect is not an adjustment for confounding", font_size=26, color=MISSC),
-        ), 12.4, 0.5, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> A checklist for spatial data. Map the data, and look at the variogram of the residuals. "
             "<bookmark mark='b'/> Model the trend first, then the dependence. <bookmark mark='c'/> Use the Matérn family, "
@@ -124,9 +120,13 @@ class Honest(StatsScene):
             "prediction standard errors, and check their coverage with a cross-validation that matches the task. "
             "<bookmark mark='e'/> And remember that a spatial random effect is not an adjustment for confounding."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("map_dots"), D.magnifier(), h=2.6, w=3.6, buff=0.7), r"map it first"),
+                B.Panel(B.then(B.pair(Line([-2, -0.6, 0], [2, 0.6, 0], color="#5AC8FA", stroke_width=14)), B.pair(B.pic("wave"))), r"trend first, then dependence"),
+                B.Panel(B.pair(D.gear(), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"the Matérn family, checked"),
+                B.Panel(B.pair(B.pic("ruler"), B.pic("target"), h=2.6, w=3.6, buff=0.7), r"do the error bars cover?"),
+                B.Panel(B.pair(B.crossed(B.pic("lever")), B.pic("map_dots"), h=2.6, w=3.6, buff=0.7), r"and it doesn't remove confounding"),
+            ])
         self.clear_scene()
 
     def meuse_check(self):

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats53.common import *  # noqa: F403
@@ -155,17 +158,14 @@ class Doob(StatsScene):
         self.clear_scene()
 
     def catch(self):
-        rows = fit_rows(VGroup(
-            label(r"so why is Doob not enough?", font_size=28, color=GREY_A),
-            label(r"a null set under the prior can be most of the space, \ in another sense", font_size=26, color=BADC),
-            label(r"Freedman (1963): \ for priors on distributions on the integers, \ inconsistency is generic", font_size=26, color=BADC),
-            label(r"and the statistician's truth is fixed, \ not drawn from their prior", font_size=26, color=BALLC),
-            label(r"we need conditions that say which truths: \ Schwartz", font_size=26, color=GOODC),
-        ), 12.4, 0.55, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> So why is Doob's theorem not the end of the story? <bookmark mark='b'/> Because a set of prior probability zero can be most of the parameter space in other senses. <bookmark mark='c'/> David Freedman showed in 1963 that for priors on distributions over the integers, genericity results can make consistency topologically small in specified spaces of priors and truths. They do not say every prior is inconsistent for most truths under every topology. <bookmark mark='d'/> And the frequentist's truth is fixed by nature, not drawn from anyone's prior. <bookmark mark='e'/> What is needed is a theorem that says which truths a given prior can learn. That is Lorraine Schwartz's."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.say_("?", "#5AC8FA"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"why isn't that enough?"),
+                B.Panel(B.pair(B.say_(r"$0\%$", "#FF7A7A"), B.say_(r"$\to$", "#FF7A7A"), B.pic("world"), h=2.2, w=3.0, buff=0.6), r"``almost never'' can be most of the world"),
+                B.Panel(B.pair(D.book(1.8), B.pic("outage"), B.say_(r"1963", "#4CD98A"), h=2.2, w=3.0, buff=0.6), r"Freedman: many beliefs can fail"),
+                B.Panel(B.pair(B.pic("world"), B.crossed(B.pic("dice")), h=2.6, w=3.6, buff=0.7), r"nature didn't draw from your prior"),
+                B.Panel(B.pair(B.pic("target"), D.person(2.2), h=2.6, w=3.6, buff=0.7), r"which truths can this belief learn?"),
+            ])
         self.clear_scene()

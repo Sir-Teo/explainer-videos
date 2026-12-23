@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats47.common import *  # noqa: F403
@@ -149,13 +152,6 @@ class NonRegular(StatsScene):
         self.clear_scene()
 
     def others(self):
-        rows = fit_rows(VGroup(
-            label(r"other non-regular cases, \ and the bootstrap's trouble with them:", font_size=26, color=GREY_A),
-            label(r"a parameter on the boundary \ (Part 46's Chernoff): \ the bootstrap fails at the boundary \ (Andrews 2000)", font_size=24, color=HODC),
-            label(r"a unit root \ (Part 44's Dickey--Fuller): \ impose the unit-root null and calibrate innovation resampling appropriately", font_size=24, color=HODC),
-            label(r"the number of mixture components; \ change points; \ cube-root asymptotics \ (Kim \& Pollard 1990)", font_size=24, color=HODC),
-            label(r"the general lesson: \ check that the statistic is smooth \emph{at this} $F$", font_size=26, color=S.ACCENT),
-        ), 12.4, 0.55, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The maximum is one of a family of non-regular problems. <bookmark mark='b'/> A "
             "parameter on the boundary, Part forty-six's Chernoff mixture: Donald Andrews showed in 2000 that a usual"
@@ -170,9 +166,13 @@ class NonRegular(StatsScene):
             "lesson: before trusting an asymptotic or bootstrap approximation, check that the statistic is smooth at "
             "the distribution in question."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("outage"), B.pic("bell"), h=2.6, w=3.6, buff=0.7), r"when the bell curve fails"),
+                B.Panel(B.pair(B.pic("door"), B.pic("outage"), h=2.6, w=3.6, buff=0.7), r"at the edge of what's allowed"),
+                B.Panel(B.pair(B.pic("random_walk"), B.say_("?", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"a walk with no home"),
+                B.Panel(B.pair(B.pic("two_paths"), VMobject(stroke_color="#FFD166", stroke_width=14).set_points_as_corners([[-1.6, -0.7, 0], [0, -0.7, 0], [0, 0.7, 0], [1.6, 0.7, 0]]), B.pic("bumps"), h=2.2, w=3.0, buff=0.6), r"mixtures, sudden changes, slow peaks"),
+                B.Panel(B.pair(D.magnifier(), B.pic("wave"), h=2.6, w=3.6, buff=0.7), r"first check: is it smooth here?"),
+            ])
         self.clear_scene()
 
     def board(self):

@@ -78,14 +78,6 @@ class Outro(StatsScene):
         self.clear_scene()
 
     def core(self):
-        rows = fit_rows(VGroup(
-            label(r"Stage IV: \ the PhD core, \ Parts 43--55", font_size=28, color=GREY_A),
-            label(r"measure, \ martingales and Markov chains, \ the theories of estimation and of testing, \ asymptotics", font_size=22),
-            label(r"empirical processes, \ semiparametric efficiency, \ minimax theory, \ high-dimensional probability", font_size=22),
-            label(r"high-dimensional statistics, \ Bayesian asymptotics, \ learning theory", font_size=22),
-            label(r"and an exam: \ twelve problems, \ every one proved", font_size=26, color=S.ACCENT),
-            label(r"Candidacy", font_size=48, color=S.ACCENT),
-        ), 12.4, 0.5, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> That completes the fourth stage, the PhD core. <bookmark mark='b'/> Measure-theoretic "
             "probability, martingales and Markov chains, the theories of estimation and of testing, and asymptotic "
@@ -95,10 +87,14 @@ class Outro(StatsScene):
             "most departments, this is the point at which a student becomes a candidate: the courses are over, and the "
             "research begins."
         ) as vo:
-            for k, m_ in enumerate("abcdef"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=UP * 0.15))
-        self.wait(1.5)
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.row(D.mortarboard(2.6), B.named(B.pair(B.say_(r"13", "#5AC8FA")), r"parts", size=40), buff=0.9), r"the PhD core is complete"),
+                B.Panel(B.pair(B.pic("dice"), B.pic("target"), D.scales(), h=2.2, w=3.0, buff=0.6), r"chance, estimates, tests"),
+                B.Panel(B.pair(B.pic("bumps"), B.pic("tiles"), B.pic("sphere"), h=2.2, w=3.0, buff=0.6), r"curves, limits, high dimensions"),
+                B.Panel(B.pair(B.pic("matrix"), B.pic("bell"), B.pic("robot_head"), h=2.2, w=3.0, buff=0.6), r"spectra, beliefs, learning"),
+                B.Panel(B.pair(B.pic("clipboard"), B.pic("shield_check"), B.say_(r"12", "#FF9F43"), h=2.2, w=3.0, buff=0.6), r"and an exam, every answer proved"),
+                B.Panel(B.then(B.pair(B.pic("door")), B.pair(D.magnifier())), r"the courses end; research begins"),
+            ])
         self.clear_scene()
 
     def upgrade(self):

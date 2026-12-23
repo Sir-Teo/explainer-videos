@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats41.common import *  # noqa: F403
@@ -167,12 +170,6 @@ class Mechanisms(StatsScene):
         self.clear_scene()
 
     def graphs(self):
-        rows = fit_rows(VGroup(
-            label(r"missingness graphs \ (Mohan \& Pearl 2021): \ draw $R$ as a node in the causal graph", font_size=26, color=TAUC),
-            label(r"simple sufficient graph examples; hidden common causes also matter", font_size=26),
-            label(r"some MNAR graphs still allow consistent estimates of some quantities", font_size=26, color=MIC),
-            label(r"and the graph says which assumption each method needs", font_size=26, color=GREY_A),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Karthika Mohan and Judea Pearl draw the mechanism as part of a causal graph, with "
             "the response indicator as a node. <bookmark mark='b'/> In a simple graph without hidden common causes, "
@@ -183,18 +180,15 @@ class Mechanisms(StatsScene):
             "mark='d'/> and they make explicit which assumption each method rests on: Part thirty-six's back-door "
             "reasoning applied to the mask."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("causal_graph"), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"draw ``missing'' as part of the picture"),
+                B.Panel(B.pair(B.pic("causal_graph"), B.pic("lock"), h=2.6, w=3.6, buff=0.7), r"the arrows say what kind it is"),
+                B.Panel(B.pair(B.pic("latent"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"some answers survive anyway"),
+                B.Panel(B.pair(D.magnifier(), B.pic("causal_graph"), h=2.6, w=3.6, buff=0.7), r"each method's assumption, in the open"),
+            ])
         self.clear_scene()
 
     def untestable(self):
-        rows = fit_rows(VGroup(
-            label(r"MCAR has testable implications; failure to reject does not prove it (Little 1988)", font_size=26, color=OBSV),
-            label(r"MAR versus MNAR is not: \ every MNAR model has a MAR twin that fits the data equally well", font_size=26, color=MNC),
-            label(r"so: \ argue MAR from how the data were collected, \ and test how much it matters", font_size=26, color=TAUC),
-            label(r"chapter 6: \ sensitivity analysis and tipping points", font_size=26, color=GREY_A),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Which mechanism holds? Completely at random can be tested: systematic differences "
             "on observed variables can contradict it, allowing for sampling variation and the test’s modelling "
@@ -204,18 +198,15 @@ class Mechanisms(StatsScene):
             "and colleagues proved in 2008. <bookmark mark='c'/> So MAR is argued from how the data were collected, "
             "and its importance is measured by sensitivity analysis, <bookmark mark='d'/> the subject of chapter six."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("dice"), D.magnifier(), B.pic("shield_check"), h=2.2, w=3.0, buff=0.6), r"``purely at random'' can be tested"),
+                B.Panel(B.pair(B.pic("two_docs"), B.say_(r"$=$", "#FF7A7A"), B.say_("?", "#FF7A7A"), h=2.2, w=3.0, buff=0.6), r"the rest can't: two models, one fit"),
+                B.Panel(B.pair(B.pic("hand"), B.pic("lever"), h=2.6, w=3.6, buff=0.7), r"so argue, and see how much it matters"),
+                B.Panel(B.pair(D.book(1.8), B.pic("lever"), h=2.6, w=3.6, buff=0.7), r"in chapter six"),
+            ])
         self.clear_scene()
 
     def patterns(self):
-        rows = fit_rows(VGroup(
-            label(r"patterns: \ monotone \ (a dropout never returns) \ or arbitrary \ (holes anywhere)", font_size=26, color=TAUC),
-            label(r"monotone patterns allow sequential methods: \ impute visit by visit", font_size=26, color=None),
-            label(r"unit nonresponse \ (nobody answered) \ vs item nonresponse \ (one question skipped)", font_size=26, color=GREY_A),
-            label(r"the first is usually weighted, \ the second imputed", font_size=26, color=MIC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Missingness also has a shape. In a monotone pattern, once a value is missing all later ones "
             "are too, like a patient who leaves a trial and never returns; otherwise the holes are arbitrary. <bookmark "
@@ -224,18 +215,15 @@ class Mechanisms(StatsScene):
             "part at all, from item nonresponse, where they skip one question. <bookmark mark='d'/> The first is usually "
             "handled by weighting, the second by imputation."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("door"), VMobject(stroke_color="#FFD166", stroke_width=14).set_points_as_corners([[-1.6, -0.7, 0], [0, -0.7, 0], [0, 0.7, 0], [1.6, 0.7, 0]]), h=2.6, w=3.6, buff=0.7), r"gone for good, or holes anywhere"),
+                B.Panel(B.pair(B.pic("steps"), B.pic("repeat"), h=2.6, w=3.6, buff=0.7), r"if gone for good: fill in order"),
+                B.Panel(B.row(B.named(B.pair(B.pic("door")), r"no answer at all", size=40), B.named(B.pair(B.crossed(B.pic("speech"))), r"one question skipped", size=40), buff=0.9), r"two kinds of silence"),
+                B.Panel(B.row(B.named(B.pair(B.pic("weights")), r"weight", size=40), B.named(B.pair(B.pic("quill")), r"fill in", size=40), buff=0.9), r"and two remedies"),
+            ])
         self.clear_scene()
 
     def dropout(self):
-        rows = fit_rows(VGroup(
-            label(r"in a trial, \ dropout that depends on the last visit's symptoms: \ MAR", font_size=26, color=MIC),
-            label(r"dropout that depends on how one feels \ after the last visit: \ MNAR", font_size=26, color=MNC),
-            label(r"the difference is often a matter of how often you measure", font_size=26, color=TAUC),
-            label(r"collect the reasons for dropout: \ they are data about the mechanism", font_size=26, color=GREY_A),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> In a trial the distinction becomes concrete. If patients leave because of symptoms recorded "
             "at their last visit, the dropout is missing at random given the recorded history. <bookmark mark='b'/> If they "
@@ -243,8 +231,11 @@ class Mechanisms(StatsScene):
             "mark='c'/> So the difference is often a matter of how often outcomes are measured. <bookmark mark='d'/> And the "
             "reasons patients give for leaving are themselves data about the mechanism, worth collecting carefully."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.then(B.pair(D.stethoscope(2.0), B.pic("clipboard")), B.pair(B.pic("door"))), r"left after a bad visit: we recorded it"),
+                B.Panel(B.then(B.pair(B.pic("calendar"), B.say_("?", "#FF7A7A")), B.pair(B.pic("door"))), r"left after a bad week: we didn't"),
+                B.Panel(B.pair(D.stethoscope(2.0), D.stethoscope(2.0), D.stethoscope(2.0), h=2.2, w=3.0, buff=0.6), r"so measure more often"),
+                B.Panel(B.pair(B.pic("speech"), B.pic("clipboard"), h=2.6, w=3.6, buff=0.7), r"and ask why people leave"),
+            ])
         self.clear_scene()
 

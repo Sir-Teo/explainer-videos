@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.stats.stats56.common import *  # noqa: F403
 
 
@@ -89,20 +92,16 @@ class ConformalSelection(StatsScene):
 
     def example(self):
         d = load("conformal")
-        rows = fit_rows(VGroup(
-            label(rf"the Wisconsin breast cancer data: \ {d['n']} biopsies, \ {100 * d['malignant_share']:.0f}\% malignant", font_size=28, color=GREY_A),
-            label(r"50 random splits: \ 250 to train a ridge-logistic score, \ 150 to calibrate, \ the rest to test", font_size=26, color=GREY_A),
-            label(rf"select the test tumours to call malignant, \ $q = 0.1$: \ on average {d['nsel']:.0f} of {d['n_test']}", font_size=26, color=SELC),
-            label(rf"mean split FDP {100 * d['fdr']:.1f}\% \ (MCSE {100 * d['fdp_mcse']:.1f} points)", font_size=28, color=HYBC),
-            label(rf"power: \ {100 * d['power']:.1f}\% of the malignant tumours selected", font_size=28, color=CONDC),
-        ), 12.4, 0.5, [0, 0, 0])
         with self.voiceover(
             f"<bookmark mark='a'/> On real data: the Wisconsin breast cancer biopsies, {100 * d['malignant_share']:.0f} percent of them malignant. <bookmark mark='b'/> Over fifty random splits, two hundred and fifty biopsies train a ridge-penalized logistic score, a hundred and fifty calibrate it, and the rest are the test units. <bookmark mark='c'/> Conformal selection at q equal to a tenth calls on average {say(d['nsel'], 0)} of the {d['n_test']} test tumours malignant. <bookmark mark='d'/> The average false discovery proportion over these splits is {100 * d['fdr']:.1f} percent. These are repeated random splits of one fixed dataset, not independent replications of a population experiment. <bookmark mark='e'/> And {100 * d['power']:.1f} percent of the malignant tumours are selected."
         ) as vo:
-            self.play(FadeIn(museum_tag(r"Wolberg, \ Street \& Mangasarian (1995)")))
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(B.named(B.pair(B.say_(rf"{d['n']}", "#5AC8FA")), r"biopsies", size=40), B.donut(d['malignant_share'], "#FF7A7A", says=rf"{100 * d['malignant_share']:.0f}\%"), buff=0.9), r"malignant"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"250", "#FF7A7A")), r"train", size=40), B.named(B.pair(B.say_(r"150", "#FF7A7A")), r"calibrate", size=40), B.pic("repeat"), buff=0.9), r"fifty random splits"),
+                B.Panel(B.row(B.named(B.pair(B.say_(rf"{d['nsel']:.0f}", "#4CD98A")), r"called malignant", size=40), B.named(B.pair(B.say_(rf"{d['n_test']}", "#4CD98A")), r"tested", size=40), buff=0.9), r"on average"),
+                B.Panel(B.donut(d['fdr'], "#FFD166", says=rf"{100 * d['fdr']:.1f}\%"), r"of those calls are wrong"),
+                B.Panel(B.donut(d['power'], "#4CD98A", says=rf"{100 * d['power']:.1f}\%"), r"of the cancers are found"),
+            ])
         self.clear_scene()
 
     def shift(self):

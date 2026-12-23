@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats41.common import *  # noqa: F403
@@ -34,12 +37,6 @@ class MNAR(StatsScene):
         self.chapter(6, r"Missing not at random", r"Model the reason, \ or measure how much it matters", lit=(1979,), part=PART, said="Chapter six. Missing not at random.")
 
     def problem(self):
-        rows = fit_rows(VGroup(
-            label(r"wages are seen only for those who work", font_size=26, color=MNC),
-            label(r"women in 1975 worked if their offered wage beat their reservation wage", font_size=26),
-            label(r"so the observed wages are selected on the wage itself", font_size=26, color=MNC),
-            label(r"two ways forward: \ model the selection, \ or bound its effect", font_size=26, color=TAUC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The classic case comes from economics. A wage is seen only for someone who works. "
             "<bookmark mark='b'/> In the 1970s many married women did not work for pay, and economists reasoned that a "
@@ -47,9 +44,12 @@ class MNAR(StatsScene):
             "observed wages are selected on the wage itself: missing not at random. <bookmark mark='d'/> There are two ways "
             "forward: model the selection explicitly, or measure how much it could matter."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.coin_stack(5, 0.5), D.briefcase(), h=2.6, w=3.6, buff=0.7), r"a wage is seen only if you work"),
+                B.Panel(B.pair(D.scales(), D.house(1.4), D.briefcase(), h=2.2, w=3.0, buff=0.6), r"and people work if the wage is worth it"),
+                B.Panel(B.pair(B.pic("funnel"), D.coin_stack(5, 0.5), h=2.6, w=3.6, buff=0.7), r"so the wages we see are chosen by the wage"),
+                B.Panel(B.pair(B.pic("two_paths"), B.pic("lever"), h=2.6, w=3.6, buff=0.7), r"model it, or measure how much it matters"),
+            ])
         self.clear_scene()
 
     def heckman(self):
@@ -107,12 +107,6 @@ class MNAR(StatsScene):
 
     def mroz_story(self):
         d = load("heckman")
-        rows = fit_rows(VGroup(
-            label(rf"Thomas Mroz (1987): \ {d['n']} married women in the 1975 Panel Study of Income Dynamics", font_size=26),
-            label(rf"{d['n_work']} worked for pay; \ mean wage \${d['mean_wage']:.2f} an hour", font_size=26, color=OBSV),
-            label(rf"with no child under 6: \ {100 * d['kids5_rate'][0]:.0f}\% worked; \ with one: \ {100 * d['kids5_rate'][1]:.0f}\%; \ with two: \ {100 * d['kids5_rate'][2]:.0f}\%", font_size=26, color=MNC),
-            label(r"excluding young children from the wage equation is an assumption, not a verified fact", font_size=26, color=TAUC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Thomas Mroz's data of 1987, " + str(d["n"]) + " married women from the 1975 wave of the "
             "Panel Study of Income Dynamics. <bookmark mark='b'/> " + str(d["n_work"]) + " worked for pay. <bookmark "
@@ -122,10 +116,12 @@ class MNAR(StatsScene):
             "experience or other channels can violate this assumption: an exclusion restriction, like Part "
             "thirty-seven's instruments."
         ) as vo:
-            self.add(mroz_tag())
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.book(1.8), B.named(B.pair(B.say_(rf"{d['n']}", "#5AC8FA")), r"women", size=40), B.say_(r"1975", "#5AC8FA"), buff=0.9), r"Mroz's data"),
+                B.Panel(B.pair(B.donut(d['n_work'] / d['n'], "#4CD98A", says=str(d['n_work'])), D.briefcase(), h=2.6, w=3.6, buff=0.7), r"worked for pay"),
+                B.Panel(B.bars([(d['kids5_rate'][k], rf"{100 * d['kids5_rate'][k]:.0f}\%", n, c) for k, n, c in ((0, "none", "#5AC8FA"), (1, "one", "#FF9F43"), (2, "two", "#FF7A7A"))], width=1.5, buff=1.6, size=48), r"working, by children under six"),
+                B.Panel(B.pair(B.pic("cradle"), B.pic("lock"), B.say_("?", "#B79CFF"), h=2.2, w=3.0, buff=0.6), r"but do small children change the wage itself?"),
+            ])
         self.clear_scene()
 
     def mroz_table(self):
@@ -241,12 +237,6 @@ class MNAR(StatsScene):
         self.clear_scene()
 
     def practice(self):
-        rows = fit_rows(VGroup(
-            label(r"regulators now ask for it: \ estimands and sensitivity analyses \ (ICH E9(R1), \ 2019)", font_size=26, color=TAUC),
-            label(r"trials: \ jump to reference, \ copy reference, \ tipping points for dropouts", font_size=26),
-            label(r"surveys: \ follow up a sample of non-respondents, \ and learn $\delta$", font_size=26, color=MIC),
-            label(r"the best fix for missing data is not to have it: \ design for follow-up", font_size=26, color=GREY_A),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Regulators now expect this: the international guideline on estimands of 2019 asks "
             "trials to state the target effect in the presence of intercurrent events, such as stopping treatment. "
@@ -257,9 +247,12 @@ class MNAR(StatsScene):
             "<bookmark mark='d'/> And the best fix for missing data is the oldest: design the study so that less of "
             "it goes missing."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.capitol(2.4), B.pic("clipboard"), B.say_(r"2019", "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"regulators ask: what if they stop?"),
+                B.Panel(B.then(B.pair(D.pill_bottle(2.2)), B.pair(D.person(2.2), B.say_("?", "#FF7A7A"))), r"say: dropouts do no better than the rest"),
+                B.Panel(B.pair(D.phone(2.2), B.pic("door"), h=2.6, w=3.6, buff=0.7), r"call back a few who left"),
+                B.Panel(B.pair(D.blueprint(), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"best of all: lose fewer"),
+            ])
         self.clear_scene()
 
     def bounds(self):

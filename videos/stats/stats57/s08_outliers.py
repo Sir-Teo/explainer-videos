@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.stats.stats57.common import *  # noqa: F403
 
 
@@ -151,18 +154,14 @@ class Outliers(StatsScene):
 
     def example(self):
         d = load("outliers")
-        rows = fit_rows(VGroup(
-            label(r"the Wisconsin biopsies: \ treat benign as inliers, \ malignant as outliers", font_size=28, color=GREY_A),
-            label(r"score: \ standardized distance from 150 benign biopsies; \ 157 more as the reference set", font_size=26, color=CALC),
-            label(rf"test: \ the other {d['n_test_in']} benign and 40 malignant; \ BH at $q = 0.1$", font_size=26, color=GREY_A),
-            label(rf"false discovery rate {100 * d['fdr']:.1f}\%, \ power {100 * d['power']:.0f}\%, \ over 50 splits", font_size=28, color=COVC),
-            label(r"no model of what malignant looks like was used", font_size=26, color=TESTPT),
-        ), 12.4, 0.5, [0, 0, 0])
         with self.voiceover(
             f"<bookmark mark='a'/> The Wisconsin biopsies again, now as outlier detection: benign tissue is the reference population, malignant the outliers. <bookmark mark='b'/> The score is the distance from the centre of a hundred and fifty benign biopsies, each feature in their standardized units, with a hundred and fifty-seven more as the reference set. <bookmark mark='c'/> The test set holds the other {d['n_test_in']} benign biopsies and forty malignant ones, and Benjamini–Hochberg runs at a tenth. <bookmark mark='d'/> Over fifty random splits of this one fixed dataset, the average false discovery proportion is {100 * d['fdr']:.1f} percent and the power {100 * d['power']:.0f} percent. <bookmark mark='e'/> No model of what malignant tissue looks like was used: only what benign tissue looks like."
         ) as vo:
-            self.play(FadeIn(museum_tag(r"Wolberg, \ Street \& Mangasarian (1995)")))
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(B.named(B.pair(B.people(5, "#5AC8FA")), r"benign", size=40), B.named(B.pair(Dot(radius=0.45, color="#FF7A7A")), r"malignant", size=40), buff=0.9), r"spot the odd ones"),
+                B.Panel(B.pair(B.pic("target"), B.pic("ruler"), B.say_(r"150", "#FF7A7A"), h=2.2, w=3.0, buff=0.6), r"how far from the usual?"),
+                B.Panel(B.row(B.named(B.pair(B.say_(rf"{d['n_test_in']}", "#4CD98A")), r"benign", size=40), B.named(B.pair(B.say_(r"40", "#4CD98A")), r"malignant", size=40), buff=0.9), r"the test"),
+                B.Panel(B.row(B.named(B.pair(B.donut(d['fdr'], "#FFD166", says=rf"{100 * d['fdr']:.1f}\%")), r"false alarms", size=40), B.named(B.pair(B.donut(d['power'], "#4CD98A", says=rf"{100 * d['power']:.0f}\%")), r"found", size=40), buff=0.9), r"over fifty splits"),
+                B.Panel(B.pair(B.people(5, "#FF9F43"), B.crossed(Dot(radius=0.45, color="#FF7A7A")), h=2.6, w=3.6, buff=0.7), r"it only ever learned what normal looks like"),
+            ])
         self.clear_scene()

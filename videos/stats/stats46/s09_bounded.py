@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats46.common import *  # noqa: F403
@@ -140,12 +143,6 @@ class Bounded(StatsScene):
         self.clear_scene()
 
     def lessons(self):
-        rows = fit_rows(VGroup(
-            label(r"the ordering is a free choice in Neyman's construction: \ it decides the intervals' shape", font_size=26),
-            label(r"likelihood-ratio ordering: \ unified, \ never empty, \ correct coverage", font_size=26, color=UMPC),
-            label(r"remaining oddities: \ with more background, \ a lucky zero gives a \emph{tighter} limit", font_size=26, color=REJC),
-            label(r"the alternatives physicists use: \ CLs, \ Bayesian limits with a flat prior on $\mu \ge 0$", font_size=26, color=GREY_A),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The lesson is that Neyman's construction leaves a choice, the ordering of the sample space "
             "within each acceptance region, and that choice decides what the intervals look like. <bookmark mark='b'/> "
@@ -155,9 +152,12 @@ class Bounded(StatsScene):
             "mark='d'/> Hence the alternatives in use at CERN, such as the CLs method and Bayesian limits with a flat prior "
             "on the non-negative signal."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("lever"), B.pic("ruler"), h=2.6, w=3.6, buff=0.7), r"a free choice shapes the interval"),
+                B.Panel(B.pair(B.pic("likelihood"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"order by likelihood: never empty"),
+                B.Panel(B.pair(B.say_(r"0", "#4CD98A"), B.say_("?", "#4CD98A"), B.crossed(D.trophy(2.0)), h=2.2, w=3.0, buff=0.6), r"but a noisier lab can claim more"),
+                B.Panel(B.pair(B.pic("two_paths"), D.flask(), h=2.6, w=3.6, buff=0.7), r"so CERN also uses others"),
+            ])
         self.clear_scene()
 
     def board(self):

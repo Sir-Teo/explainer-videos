@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats42.common import *  # noqa: F403
@@ -27,15 +30,6 @@ class TrialPlan(StatsScene):
         self.chapter(3, r"Case 1: \ the analysis plan", r"Decide the analysis before the data", part=PART, said="Chapter three. The analysis plan, written before any data exist.")
 
     def protocol(self):
-        head = label(r"The protocol", font_size=36, color=CASE1).to_edge(UP, buff=0.5)
-        rows = fit_rows(VGroup(
-            label(r"1. \ \ draw 42 of the 200 towns at random: \ the trial speaks for the island", font_size=25),
-            label(r"2. \ \ randomize 21 to the programme, \ 21 to control, \ by computer, \ after consent", font_size=25),
-            label(r"3. \ \ after a year, \ measure 50 adults drawn at random from each town's register", font_size=25),
-            label(r"4. \ \ primary analysis: \ town means on arm and the pilot's town mean, \ $t$ on 39 df", font_size=25, color=CASE1),
-            label(r"5. \ \ secondary: \ a mixed model on adults; \ the person-weighted effect", font_size=25, color=GREY_A),
-            label(r"6. \ \ registered before randomization; \ the ICC reported, \ whatever the result", font_size=25, color=GREY_A),
-        ), 12.4, 0.42, [0, -0.3, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The protocol has six lines. <bookmark mark='b'/> First, draw the forty-two towns at"
             " random from the two hundred, to support inference about the island's town-average effect, provided "
@@ -49,11 +43,15 @@ class TrialPlan(StatsScene):
             "of this before randomization, and report the intraclass correlation whatever the result, so the next "
             "planner has a better number than ours."
         ) as vo:
-            vo.wait_until("a")
-            self.play(FadeIn(head))
-            for k, m_ in enumerate("bcdefg"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcdefg", [
+                B.Panel(B.row(B.pic("clipboard"), B.named(B.pair(B.say_(r"6", "#5AC8FA")), r"lines", size=40), buff=0.9), r"the protocol"),
+                B.Panel(B.pair(B.pic("urn_balls"), D.house(1.4), B.say_(r"42", "#FF7A7A"), h=2.2, w=3.0, buff=0.6), r"one: towns drawn at random"),
+                B.Panel(B.row(D.coin(1.0), B.named(B.pair(B.say_(r"21", "#4CD98A")), r"programme", size=40), B.named(B.pair(B.say_(r"21", "#4CD98A")), r"control", size=40), buff=0.9), r"two: a computer tosses, after they agree"),
+                B.Panel(B.row(B.pic("clock"), B.named(B.pair(B.say_(r"50", "#B79CFF")), r"adults", size=40), B.pic("mask"), buff=0.9), r"three: a year on, measured blind"),
+                B.Panel(B.pair(D.calculator(1.8), B.say_(r"$t_{39}$", "#FF9F43"), h=2.6, w=3.6, buff=0.7), r"four: town means, and the pilot"),
+                B.Panel(B.pair(D.person(2.2), B.people(5, "#48D6C8"), h=2.6, w=3.6, buff=0.7), r"five: then the people themselves"),
+                B.Panel(B.pair(B.pic("lock"), B.pic("clipboard"), h=2.6, w=3.6, buff=0.7), r"six: register it all first"),
+            ])
         self.clear_scene()
 
     def ancova(self):
@@ -210,12 +208,6 @@ class TrialPlan(StatsScene):
                    [("a", [0]), ("b", [1, 2])])
 
     def reporting(self):
-        rows = fit_rows(VGroup(
-            label(r"report it by CONSORT's extension for cluster trials:", font_size=26, color=GREY_A),
-            label(r"towns and adults at each stage; \ the ICC; \ the analysis that accounts for clustering", font_size=24),
-            label(r"and say what was \emph{not} learned: \ one year, \ one island, \ pressure rather than strokes", font_size=24, color=S.ACCENT),
-            label(r"a real trial of this kind: \ the salt substitute trial, \ 600 villages \ (2021)", font_size=24, color=CASE2),
-        ), 12.4, 0.55, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The report follows the CONSORT statement's extension for cluster trials, <bookmark "
             "mark='b'/> which asks for the flow of towns and adults through every stage, the intraclass correlation, "
@@ -224,7 +216,10 @@ class TrialPlan(StatsScene):
             " about. <bookmark mark='d'/> Trials like this are real. A major example, published in 2021, randomized "
             "six hundred Chinese villages, and its subject is the second case."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("clipboard"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"a standard way to report"),
+                B.Panel(B.pair(B.pic("funnel"), D.house(1.4), B.people(5, "#FF7A7A"), h=2.2, w=3.0, buff=0.6), r"who came, who stayed"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"1", "#4CD98A")), r"year", size=40), B.named(B.pair(B.say_(r"1", "#4CD98A")), r"island", size=40), B.say_("?", "#4CD98A"), buff=0.9), r"and what it didn't learn"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"600", "#B79CFF")), r"villages", size=40), B.pic("world"), buff=0.9), r"a real one: China, 2021"),
+            ])
         self.clear_scene()

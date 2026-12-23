@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats40.common import *  # noqa: F403
@@ -26,12 +29,6 @@ class Competing(StatsScene):
         self.chapter(13, r"Competing risks", r"When another event gets there first", lit=(1999,), part=PART, said="Chapter thirteen. Competing risks.")
 
     def problem(self):
-        rows = fit_rows(VGroup(
-            label(r"MGUS: \ a harmless-looking protein in the blood, \ found in older adults", font_size=26),
-            label(r"some progress to myeloma or a related cancer; \ most die of something else first", font_size=26, color=TAUC),
-            label(r"a death is not a censoring: \ that patient can never progress", font_size=26, color=MISSC),
-            label(r"1 $-$ KM gives net risk; causal elimination of other causes needs assumptions", font_size=26, color=GREY_A),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Monoclonal gammopathy of undetermined significance, MGUS, is an abnormal protein in"
             " the blood, common in older adults. <bookmark mark='b'/> A few patients progress to multiple myeloma or "
@@ -41,9 +38,12 @@ class Competing(StatsScene):
             " from the observed cause-specific hazard. Interpreting it as a causal risk in a world where nobody dies "
             "of anything else requires extra assumptions about eliminating the competing cause."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.test_tubes(3, 1.9), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"an odd protein in the blood"),
+                B.Panel(B.people(10, "#FF7A7A", 1.1, cols=5, lit=range(1)), r"few get the cancer; most die of something else"),
+                B.Panel(B.pair(B.crossed(B.pic("hourglass")), h=3.2, w=6.0), r"a death isn't ``not yet'': it's never"),
+                B.Panel(B.pair(B.pic("km_steps"), B.say_("?", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"so the usual curve answers an odd question"),
+            ])
         self.clear_scene()
 
     def cif(self):

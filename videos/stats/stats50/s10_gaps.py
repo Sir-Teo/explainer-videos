@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats50.common import *  # noqa: F403
@@ -137,33 +140,27 @@ class Gaps(StatsScene):
         self.clear_scene()
 
     def practice(self):
-        rows = fit_rows(VGroup(
-            label(r"for the working statistician:", font_size=28, color=GREY_A),
-            label(r"a minimax rate is a promise about the best method, \ not about the one you can run", font_size=26, color=UPC),
-            label(r"when the efficient methods need more data, \ the computational rate is the honest planning number", font_size=26, color=ADAPTC),
-            label(r"convex relaxations can match conjectured scales in specified models", font_size=26, color=HYPC),
-            label(r"assess a claimed improvement by its assumptions, proof and complexity", font_size=26, color=LOWC),
-        ), 12.4, 0.55, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> What this means in practice. <bookmark mark='b'/> A minimax rate promises what the best method could do, not what the method you can actually run will do. <bookmark mark='c'/> When the efficient methods need more data, as in sparse principal components, the computational rate is the honest number for planning a study. <bookmark mark='d'/> Convex relaxations have useful guarantees in many models and may match conjectured computational scalings in particular regimes, which is one reason they are so widely used. <bookmark mark='e'/> And a fast method that claims to reach the statistical limit inside a conjectured gap deserves suspicion: its assumptions, guarantees and computational complexity should be examined carefully. Additional structure can remove an apparent gap."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(D.person(2.2), D.calculator(1.8), h=2.6, w=3.6, buff=0.7), r"for the rest of us"),
+                B.Panel(B.pair(D.trophy(2.0), B.say_(r"$\neq$", "#FF7A7A"), D.laptop(2.4), h=2.2, w=3.0, buff=0.6), r"possible isn't the same as runnable"),
+                B.Panel(B.pair(B.pic("hourglass"), B.pic("crowd_dots"), h=2.6, w=3.6, buff=0.7), r"plan with the honest number"),
+                B.Panel(B.pair(B.pic("shield_check"), D.gear(), h=2.6, w=3.6, buff=0.7), r"methods that relax come with promises"),
+                B.Panel(B.pair(D.rocket(2.6), D.magnifier(), B.say_("?", "#FF9F43"), h=2.2, w=3.0, buff=0.6), r"too fast, too good? look closely"),
+            ])
         self.clear_scene()
 
     def lowdegree(self):
-        rows = fit_rows(VGroup(
-            label(r"evidence for hardness, \ short of a proof:", font_size=28, color=GREY_A),
-            label(r"reductions from planted clique \ (Berthet \& Rigollet 2013; \ Brennan \& Bresler 2020)", font_size=26, color=LOWC),
-            label(r"low-degree polynomials: \ if no polynomial of degree $\log n$ can tell the two apart, \ assume nothing fast can", font_size=26, color=HYPC),
-            label(r"\ (Hopkins 2018); \ sum-of-squares and statistical-query lower bounds", font_size=26, color=HYPC),
-            label(r"the new question: \ the best rate \emph{for an efficient estimator}", font_size=26, color=ADAPTC),
-        ), 12.4, 0.55, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> General average-case lower bounds beyond restricted algorithm classes remain out of reach in many of these models, so the field studies conditional reductions and restricted-model evidence. <bookmark mark='b'/> Reductions from planted clique, by Berthet and Rigollet and later by Matthew Brennan and Guy Bresler, transfer its presumed hardness to many problems. <bookmark mark='c'/> The low-degree method, developed by Samuel Hopkins in 2018, asks whether any polynomial of degree about log n in the data can tell the hypotheses apart; when none can, it predicts that no efficient test can either. <bookmark mark='d'/> Sum-of-squares and statistical-query bounds tell the same story. <bookmark mark='e'/> And so minimax theory has a new question alongside the old one: not only how well can anyone estimate, but how well can anyone estimate quickly."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.crossed(B.pic("lock")), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"hard, but not proved hard"),
+                B.Panel(B.pair(B.pic("links"), B.pic("puzzle"), h=2.6, w=3.6, buff=0.7), r"reduce one hard problem to another"),
+                B.Panel(B.pair(B.say_(r"$x^{\log n}$", "#4CD98A"), B.crossed(D.magnifier()), h=2.6, w=3.6, buff=0.7), r"if no simple formula sees it, trust no fast one"),
+                B.Panel(B.pair(B.pic("two_docs"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"other evidence agrees"),
+                B.Panel(B.pair(B.pic("clock"), B.pic("target"), h=2.6, w=3.6, buff=0.7), r"not only how well: how fast?"),
+            ])
         self.clear_scene()

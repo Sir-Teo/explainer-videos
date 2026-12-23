@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats45.common import *  # noqa: F403
@@ -99,12 +102,6 @@ class CompleteClass(StatsScene):
         self.clear_scene()
 
     def wald(self):
-        rows = fit_rows(VGroup(
-            label(r"infinitely many $\theta$: \ admissible rules need not be Bayes for any proper prior", font_size=26),
-            label(r"Wald (1950), \ Le Cam (1955), \ Brown (1986): \ they are \emph{limits} of Bayes rules", font_size=26, color=BAYESC),
-            label(r"generalized Bayes representations require model, loss and regularity conditions", font_size=26, color=ADMC),
-            label(r"so the search for good rules is a search over priors", font_size=28, color=S.ACCENT),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> With infinitely many parameter values the converse fails as stated: there are "
             "admissible rules that are Bayes for no proper prior. <bookmark mark='b'/> Under the relevant "
@@ -116,9 +113,12 @@ class CompleteClass(StatsScene):
             "exponential family. <bookmark mark='d'/> So the search for good rules becomes a search over priors, "
             "whether or not one believes in them. That is a frequentist argument for Bayesian methods."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.trophy(2.0), B.say_(r"$\neq$", "#5AC8FA"), B.pic("bell"), h=2.2, w=3.0, buff=0.6), r"some good rules match no belief"),
+                B.Panel(B.pair(B.pic("curves_race"), B.pic("target"), h=2.6, w=3.6, buff=0.7), r"but they are limits of ones that do"),
+                B.Panel(B.pair(B.pic("two_docs"), B.say_("?", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"even beliefs that don't add up to one"),
+                B.Panel(B.then(B.pair(B.pic("shuffle")), B.pair(B.pic("lever"))), r"so a search for rules is a search over priors"),
+            ])
         self.clear_scene()
 
     def limits(self):

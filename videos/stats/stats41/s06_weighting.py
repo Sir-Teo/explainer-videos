@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats41.common import *  # noqa: F403
@@ -169,12 +172,6 @@ class Weighting(StatsScene):
 
     def weights(self):
         d = load("weight")
-        rows = fit_rows(VGroup(
-            label(rf"here: \ the largest weight is {d['max_w']:.1f}; \ {d['n_obs']:,} respondents count as {d['ess']:,.0f} by Kish's formula", font_size=26, color=IPWC),
-            label(r"with stronger selection, \ a few respondents carry huge weights: \ the variance explodes", font_size=26, color=MNC),
-            label(r"remedies: \ trim or stabilize weights; \ prefer AIPW; \ check overlap \ (Part 36)", font_size=26, color=TAUC),
-            label(r"MI and weighting assume the same thing \ (MAR); \ they model different parts", font_size=26, color=GREY_A),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Weights cost precision. Here the largest is " + say(d["max_w"], 1) + ", and the "
             + f"{d['n_obs']:,}" + " respondents have a weight-only Kish effective sample size of about " + f"{d['ess']:,.0f}" + " units. This is a diagnostic, not a universal equivalence in outcome precision. <bookmark mark='b'/> "
@@ -185,10 +182,12 @@ class Weighting(StatsScene):
             "mark='d'/> Imputation and weighting assume the same thing, missing at random; they differ in which part "
             "of the problem they model."
         ) as vo:
-            self.add(missing_tag())
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(B.named(B.pair(B.say_(rf"{d['n_obs']:,}", "#5AC8FA")), r"answered", size=40), B.named(B.pair(B.say_(rf"{d['ess']:,.0f}", "#5AC8FA")), r"count as", size=40), buff=0.9), r"the price of weights"),
+                B.Panel(B.pair(B.pic("weights"), D.person(2.2), B.pic("explosion"), h=2.2, w=3.0, buff=0.6), r"a few people, enormous weights"),
+                B.Panel(B.pair(B.pic("snip"), D.scales(), h=2.6, w=3.6, buff=0.7), r"trim them? that has a cost, too"),
+                B.Panel(B.row(B.named(B.pair(B.pic("weights")), r"who answers", size=40), B.named(B.pair(B.pic("quill")), r"what they'd say", size=40), buff=0.9), r"two sides of one assumption"),
+            ])
         self.clear_scene()
 
     def board(self):
@@ -203,12 +202,6 @@ class Weighting(StatsScene):
         show_board(self, rows, text, [("a", [0])])
 
     def calibration(self):
-        rows = fit_rows(VGroup(
-            label(r"calibration weighting: \ adjust weights so the sample matches known totals", font_size=26, color=IPWC),
-            label(r"raking \ (Part 18) \ is one; \ GREG is another", font_size=26, color=None),
-            label(r"suitable calibration equations can imply a response model under stated conditions", font_size=26, color=TAUC),
-            label(r"model-assisted robustness depends on the calibration and response assumptions \ (Deville \& S\"arndal 1992)", font_size=26, color=GREY_A),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Survey statisticians usually weight differently: they adjust the weights so that "
             "the sample reproduces known population totals, by age, sex or region. <bookmark mark='b'/> Raking, from "
@@ -219,18 +212,15 @@ class Weighting(StatsScene):
             "outcome model needs the relevant design, support and calibration assumptions; arbitrary calibration "
             "weights are not automatically doubly robust."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("weights"), B.people(5, "#5AC8FA"), B.say_(r"$=$", "#5AC8FA"), D.capitol(2.4), h=1.9, w=2.4), r"make the sample match known totals"),
+                B.Panel(B.pair(B.pic("funnel"), B.pic("repeat"), h=2.6, w=3.6, buff=0.7), r"raking is one way"),
+                B.Panel(B.pair(D.gear(), B.say_(r"$=$", "#4CD98A"), D.gear(), B.say_("?", "#4CD98A"), h=1.9, w=2.4), r"and it hides a model of who answers"),
+                B.Panel(B.pair(B.pic("lock"), B.pic("outage"), h=2.6, w=3.6, buff=0.7), r"right only if one of the models is"),
+            ])
         self.clear_scene()
 
     def balance(self):
-        rows = fit_rows(VGroup(
-            label(r"check the weights as Part 36 checked propensity scores: \ balance", font_size=26, color=TAUC),
-            label(r"after weighting, \ respondents should look like everyone on the observed variables", font_size=26, color=None),
-            label(r"here: \ the weighted respondents' mean age matches the full sample's", font_size=26, color=MIC),
-            label(r"balance on what we see is necessary, \ never sufficient", font_size=26, color=GREY_A),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Weights should be checked the way Part thirty-six checked propensity scores, by "
             "balance. <bookmark mark='b'/> After weighting, the respondents should resemble the whole sample on every"
@@ -240,8 +230,11 @@ class Weighting(StatsScene):
             "for every valid estimated-propensity procedure. It is never sufficient, because the assumption that "
             "matters is about what we do not see."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.scales(), D.magnifier(), h=2.6, w=3.6, buff=0.7), r"check the balance"),
+                B.Panel(B.pair(B.pic("two_crowds"), B.say_(r"$=$", "#FF7A7A"), B.people(5, "#FF7A7A"), h=2.2, w=3.0, buff=0.6), r"who answered should look like everyone"),
+                B.Panel(B.then(B.named(B.pair(B.pic("two_crowds")), r"years too old", size=40), B.named(B.pair(D.scales()), r"reweighted", size=40)), r"the average age, put right"),
+                B.Panel(B.pair(B.pic("latent"), B.say_("?", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"needed, but never enough"),
+            ])
         self.clear_scene()
 

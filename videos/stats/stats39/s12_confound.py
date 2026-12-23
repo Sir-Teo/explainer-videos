@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats39.common import *  # noqa: F403
@@ -152,11 +155,6 @@ class Confounding(StatsScene):
         self.clear_scene()
 
     def lessons(self):
-        rows = fit_rows(VGroup(
-            label(r"a spatial error model can improve efficiency without identifying a causal effect", font_size=28, color=BANDC),
-            label(r"adjustment needs the confounder, \ or a design: \ Parts 35--37", font_size=28, color=TAUC),
-            label(r"the Board, \ chapter 14: \ OLS intervals under spatial errors, \ and GLS's", font_size=28, color=GREY_A),
-        ), 12.4, 0.7, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The lesson. A correctly specified spatial error model can improve standard errors "
             "for dependence; estimated covariance uncertainty still matters, which matters a great deal, as chapter "
@@ -164,7 +162,9 @@ class Confounding(StatsScene):
             "measuring the confounder, or a design that makes it irrelevant, the tools of Parts thirty-five to "
             "thirty-seven. <bookmark mark='c'/> Spatial structure in the residuals is a warning, not a remedy."
         ) as vo:
-            for k, m_ in enumerate("abc"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.pair(B.pic("ruler"), B.pic("shield_check"), B.crossed(B.pic("lever")), h=2.2, w=3.0, buff=0.6), r"better error bars, not a cause"),
+                B.Panel(B.pair(D.magnifier(), B.pic("dice"), h=2.6, w=3.6, buff=0.7), r"for that: measure it, or design it away"),
+                B.Panel(B.pair(B.pic("map_dots"), B.pic("outage"), h=2.6, w=3.6, buff=0.7), r"leftover pattern is a warning"),
+            ])
         self.clear_scene()

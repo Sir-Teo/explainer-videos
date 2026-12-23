@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.stats.stats53.common import *  # noqa: F403
 
 
@@ -151,13 +154,6 @@ class Misspecification(StatsScene):
                    [("a", [0]), ("b", [1])])
 
     def safebayes(self):
-        rows = fit_rows(VGroup(
-            label(r"Choosing a learning rate for generalized posteriors", font_size=36, color=GREY_A),
-            label(r"for calibration: \ match the sandwich, \ as here", font_size=26, color=GOODC),
-            label(r"for prediction: \ Grünwald's SafeBayes picks $\eta$ to avoid overfitting a wrong model", font_size=26, color=PRIORC),
-            label(r"Grünwald \& van Ommen (2017): \ standard Bayes can be inconsistent under misspecification", font_size=26, color=BADC),
-            label(r"Gibbs posteriors: \ replace the log-likelihood by any loss \ (Part 54's PAC-Bayes)", font_size=26, color=BALLC),
-        ), 12.4, 0.55, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> How should eta be chosen? <bookmark mark='b'/> For calibrated uncertainty, match the "
             "sandwich, as here. <bookmark mark='c'/> For prediction, Peter Grünwald's SafeBayes chooses eta to stop a wrong "
@@ -166,7 +162,11 @@ class Misspecification(StatsScene):
             "complexity. <bookmark mark='e'/> And replacing the log-likelihood by any loss gives Gibbs posteriors, the "
             "objects of Part fifty-four's PAC-Bayes bounds."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("lever"), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"how fast should belief move?"),
+                B.Panel(B.pair(B.pic("ruler"), B.pic("bell"), h=2.6, w=3.6, buff=0.7), r"for honest bars: match the spread"),
+                B.Panel(B.pair(B.pic("crystal"), B.pic("lever"), h=2.6, w=3.6, buff=0.7), r"for prediction: slow down"),
+                B.Panel(B.pair(B.pic("growth_line"), B.pic("outage"), B.say_(r"2017", "#B79CFF"), h=2.2, w=3.0, buff=0.6), r"or a wrong model grows without end"),
+                B.Panel(B.pair(B.pic("two_docs"), D.book(1.8), h=2.6, w=3.6, buff=0.7), r"any loss will do: Part 54"),
+            ])
         self.clear_scene()

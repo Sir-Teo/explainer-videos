@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats40.common import *  # noqa: F403
@@ -27,12 +30,6 @@ class Immortal(StatsScene):
         self.chapter(11, r"Immortal time", r"Time in which the outcome could not happen", lit=(1977, 2001, 2008), part=PART, said="Chapter eleven. Immortal time.")
 
     def oscars(self):
-        rows = fit_rows(VGroup(
-            label(r"Redelmeier \& Singh (2001): \ Oscar winners live 3.9 years longer than other nominees", font_size=26, color=TAUC),
-            label(r"but to win, \ an actor must survive to the ceremony", font_size=26),
-            label(r"counting the years before winning as a winner's years: \ immortal time", font_size=26, color=MISSC),
-            label(r"Sylvestre, \ Huszti \& Hanley (2006): \ analysed properly, \ about a year, \ not significant", font_size=26, color=SURVC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> In 2001 Donald Redelmeier and Sheldon Singh reported that actors who won an Academy "
             "Award lived almost four years longer than nominees who did not. Fame, they suggested, was good for health. "
@@ -42,9 +39,12 @@ class Immortal(StatsScene):
             "and James Hanley re-analysed the data in 2006, treating winning as something that happens during follow-up, "
             "the advantage shrank to about a year and was no longer statistically significant."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.trophy(2.0), B.named(B.pair(B.say_(r"$+3.9$", "#5AC8FA")), r"years", size=40), buff=0.9), r"do Oscars lengthen life?"),
+                B.Panel(B.pair(B.pic("calendar"), B.pic("heart"), h=2.6, w=3.6, buff=0.7), r"you must be alive to win one"),
+                B.Panel(B.then(B.pair(B.pic("clock")), B.pair(D.trophy(2.0))), r"the years before the win can't kill you"),
+                B.Panel(B.pair(B.say_(r"$+1$", "#B79CFF"), B.say_("?", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"counted properly: about a year, maybe nothing"),
+            ])
         self.clear_scene()
 
     def mechanism(self):
@@ -194,12 +194,6 @@ class Immortal(StatsScene):
         show_board(self, rows, text, [("a", [0]), ("b", [1])])
 
     def target(self):
-        rows = fit_rows(VGroup(
-            label(r"Suissa (2008): \ immortal time in dozens of published drug studies", font_size=26, color=MISSC),
-            label(r"the cure: \ align time zero, \ eligibility and treatment assignment", font_size=26, color=TAUC),
-            label(r"emulate the target trial \ (Hern\'an \& Robins 2016, \ Part 36)", font_size=26, color=SURVC),
-            label(r"in a trial they align by design; \ in data, \ only by care", font_size=26, color=GREY_A),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Samy Suissa found immortal time in dozens of published studies of drugs, often "
             "producing impressive, and spurious, benefits. <bookmark mark='b'/> The cure is to line up three things: the "
@@ -207,7 +201,10 @@ class Immortal(StatsScene):
             "That is what emulating a target trial, Part thirty-six's discipline, enforces. <bookmark mark='d'/> In a "
             "randomized trial the three coincide by design; in observational data, only by care."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.pill_bottle(2.2), B.say_(r"$\times 12$", "#5AC8FA"), B.pic("mask"), h=2.2, w=3.0, buff=0.6), r"dozens of drug studies, same mistake"),
+                B.Panel(B.pair(B.pic("clock"), B.say_(r"$=$", "#FF7A7A"), B.pic("door"), B.say_(r"$=$", "#FF7A7A"), D.pill_bottle(2.2), h=1.9, w=2.4), r"line up three moments"),
+                B.Panel(B.pair(B.pic("target"), B.pic("clipboard"), h=2.6, w=3.6, buff=0.7), r"as a target trial does"),
+                B.Panel(B.pair(B.pic("dice"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"a real trial gets it for free"),
+            ])
         self.clear_scene()

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from explainer.stats.kit import spatial as SPK
@@ -161,12 +164,6 @@ class GMRF(StatsScene):
         self.clear_scene()
 
     def inla(self):
-        rows = fit_rows(VGroup(
-            label(r"INLA \ (Rue, \ Martino \& Chopin 2009): \ Laplace approximations, \ nested", font_size=26, color=TAUC),
-            label(r"latent Gaussian models: \ a GMRF inside any GLM \ (Parts 24, \ 27)", font_size=26, color=FIELDC),
-            label(r"posterior marginals in seconds to minutes, \ where MCMC takes hours", font_size=26, color=BANDC),
-            label(r"the price: \ approximate, \ and limited to models with a Gaussian latent layer", font_size=26, color=MISSC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Håvard Rue, Sara Martino and Nicolas Chopin built on the Markov structure an "
             "approximation method called INLA, the integrated nested Laplace approximation of 2009. <bookmark mark='b'/> It "
@@ -175,7 +172,10 @@ class GMRF(StatsScene):
             "where MCMC, Part twenty-seven, takes hours. <bookmark mark='d'/> The price is that it is an approximation, and "
             "only for models whose latent layer is Gaussian. For spatial epidemiology, it became the standard tool."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("links"), B.pic("matrix"), B.say_(r"2009", "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"an approximation, nested in another"),
+                B.Panel(B.pair(B.pic("latent"), D.calculator(1.8), h=2.6, w=3.6, buff=0.7), r"for counts, rates and yes-or-no"),
+                B.Panel(B.then(B.pair(B.pic("hourglass")), B.pair(B.pic("clock"))), r"minutes, where chains take hours"),
+                B.Panel(B.pair(B.pic("cell_virus"), B.pic("map_dots"), B.pic("shield_check"), h=2.2, w=3.0, buff=0.6), r"the standard tool for mapping disease"),
+            ])
         self.clear_scene()

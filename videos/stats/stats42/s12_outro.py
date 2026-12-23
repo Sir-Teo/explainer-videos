@@ -61,14 +61,6 @@ class Outro(StatsScene):
         self.clear_scene()
 
     def degree(self):
-        rows = fit_rows(VGroup(
-            label(r"Stage III: \ the master's, \ Parts 21--42", font_size=28, color=GREY_A),
-            label(r"optimization, \ likelihood, \ linear and generalized linear models, \ hierarchical and Bayesian models", font_size=22),
-            label(r"model choice, \ smoothing, \ robustness, \ multivariate analysis, \ sparsity, \ multiplicity, \ conformal prediction", font_size=22),
-            label(r"experiments, \ causal inference, \ natural experiments, \ time series, \ space, \ survival, \ missing data", font_size=22),
-            label(r"and an exam: \ two clients, \ twelve problems", font_size=26, color=S.ACCENT),
-            label(r"the Master's", font_size=48, color=S.ACCENT),
-        ), 12.4, 0.5, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> That completes the third stage, the master's. <bookmark mark='b'/> Optimization and"
             " likelihood, linear and generalized linear models, hierarchical and Bayesian models and their "
@@ -78,10 +70,14 @@ class Outro(StatsScene):
             "clients and twelve problems, every one solved. <bookmark mark='f'/> That completes this course's "
             "master's-level stage; it is not an accredited degree."
         ) as vo:
-            for k, m_ in enumerate("abcdef"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=UP * 0.15))
-        self.wait(1.5)
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.row(D.diploma(2.4), B.named(B.pair(B.say_(r"42", "#5AC8FA")), r"parts", size=40), buff=0.9), r"the third stage is complete"),
+                B.Panel(B.pair(B.pic("target"), Line([-2, -0.6, 0], [2, 0.6, 0], color="#5AC8FA", stroke_width=14), B.pic("bell"), h=2.2, w=3.0, buff=0.6), r"likelihood, models, Bayes"),
+                B.Panel(B.pair(B.pic("two_docs"), B.pic("shrink"), B.pic("multiply_tree"), h=2.2, w=3.0, buff=0.6), r"choosing, shrinking, predicting"),
+                B.Panel(B.pair(B.pic("dice"), B.pic("map_dots"), B.pic("km_steps"), h=2.2, w=3.0, buff=0.6), r"causes, space, time, survival"),
+                B.Panel(B.pair(B.pic("clipboard"), B.pic("shield_check"), B.say_(r"12", "#FF9F43"), h=2.2, w=3.0, buff=0.6), r"and an exam"),
+                B.Panel(D.book(1.8), r"not a degree on paper, but the stage is done"),
+            ])
         self.clear_scene()
 
     def upgrade(self):

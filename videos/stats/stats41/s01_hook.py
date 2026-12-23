@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats41.common import *  # noqa: F403
@@ -116,12 +119,6 @@ class Hook(StatsScene):
         self.clear_scene()
 
     def wald(self):
-        rows = fit_rows(VGroup(
-            label(r"Wald: \ hits land roughly evenly over the plane", font_size=26),
-            label(r"so the engines' missing holes are on the planes that did not return", font_size=26, color=MNC),
-            label(r"armour where the survivors were \emph{not} hit", font_size=26, color=TAUC),
-            label(r"and estimate each area's lethality from the deficit \ (Mangel \& Samaniego 1984)", font_size=26, color=GREY_A),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Wald's reasoning: bullets and flak land roughly in proportion to area. <bookmark "
             "mark='b'/> So if the returning planes have few engine hits, the missing engine hits must be on the planes "
@@ -130,9 +127,12 @@ class Hook(StatsScene):
             "Mangel and Francisco Samaniego in 1984, estimated how lethal a hit in each area was from the size of each "
             "deficit."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.plane(3.0), B.pic("map_dots"), h=2.6, w=3.6, buff=0.7), r"hits land anywhere"),
+                B.Panel(B.pair(B.pic("bomber"), B.say_("?", "#FF7A7A"), h=2.6, w=3.6, buff=0.7), r"so where are the engine hits?"),
+                B.Panel(B.pair(B.pic("shield_check"), B.pic("bomber"), h=2.6, w=3.6, buff=0.7), r"armour where the survivors weren't hit"),
+                B.Panel(B.pair(B.say_(r"$P$", "#B79CFF"), B.pic("target"), h=2.6, w=3.6, buff=0.7), r"and he worked out how deadly each hit was"),
+            ])
         self.clear_scene()
 
     def table(self):
@@ -164,12 +164,6 @@ class Hook(StatsScene):
         self.clear_scene()
 
     def lesson(self):
-        rows = fit_rows(VGroup(
-            label(r"survivorship bias: \ the data that reach us were filtered by the outcome", font_size=26, color=MNC),
-            label(r"funds that closed, \ patients who dropped out, \ people who did not answer", font_size=26),
-            label(r"the questions: \ why is it missing? \ \ does it matter? \ \ what can be done?", font_size=26, color=TAUC),
-            label(r"and its cousin: \ values we see, \ but wrongly \ (measurement error)", font_size=26, color=GREY_A),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Survivorship bias: the data that reach us have been filtered by the very outcome we care "
             "about. <bookmark mark='b'/> Investment funds that closed vanish from the averages; patients who felt worst "
@@ -177,19 +171,16 @@ class Hook(StatsScene):
             "three questions: why is it missing, does it matter, and what can be done about it. <bookmark mark='d'/> And it "
             "ends with a cousin of missing data: values we do see, but wrongly."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("funnel"), B.people(5, "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"the outcome filtered what we see"),
+                B.Panel(B.pair(B.crossed(D.coin_stack(5, 0.5)), B.pic("door"), B.crossed(B.pic("speech")), h=2.2, w=3.0, buff=0.6), r"dead funds, dropouts, silent people"),
+                B.Panel(B.pair(B.say_("?", "#4CD98A"), D.scales(), D.gear(), h=2.2, w=3.0, buff=0.6), r"why? does it matter? what can we do?"),
+                B.Panel(B.pair(B.pic("ruler"), B.pic("mask"), h=2.6, w=3.6, buff=0.7), r"and values we see, but wrongly"),
+            ])
         self.clear_scene()
 
 
     def legend(self):
-        rows = fit_rows(VGroup(
-            label(r"the famous picture of a plane covered in red dots: \ drawn decades later", font_size=26, color=GREY_A),
-            label(r"Wald's memoranda were equations: \ kill probabilities from hit counts", font_size=26, color=TAUC),
-            label(r"he treated the unseen planes as data with a known cause of absence", font_size=26, color=MNC),
-            label(r"an early analysis of outcome-dependent missingness", font_size=26, color=MIC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> A note on the legend. The famous picture of a returning bomber covered in red dots "
             "was drawn decades later, and the details of the story have grown in the retelling. <bookmark mark='b'/> "
@@ -198,7 +189,10 @@ class Hook(StatsScene):
             "treated the planes that never came back as data, missing for a reason he could model. <bookmark "
             "mark='d'/> It is an early analysis of data missing not at random."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("bomber"), B.pic("quill"), B.pic("hourglass"), h=2.2, w=3.0, buff=0.6), r"the famous picture came decades later"),
+                B.Panel(B.pair(D.calculator(1.8), D.folder(2.2), h=2.6, w=3.6, buff=0.7), r"what he wrote was mathematics"),
+                B.Panel(B.pair(B.crossed(D.plane(3.0)), B.say_(r"$=$", "#4CD98A"), B.pic("two_docs"), h=2.2, w=3.0, buff=0.6), r"the lost planes are data"),
+                B.Panel(B.pair(B.pic("latent"), D.magnifier(), h=2.6, w=3.6, buff=0.7), r"an early study of missing for a reason"),
+            ])
         self.clear_scene()

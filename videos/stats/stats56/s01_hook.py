@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats56.common import *  # noqa: F403
@@ -78,21 +81,18 @@ class Hook(StatsScene):
         self.clear_scene()
 
     def question(self):
-        rows = fit_rows(VGroup(
-            label(r"Honest inference after selecting a question", font_size=36, color=WHITE),
-            label(r"how do you give honest uncertainty about a question chosen by looking at the data?", font_size=28, color=SELC),
-            label(r"four families, \ each with a price:", font_size=26, color=GREY_A),
-            label(r"cover every question you might have asked \ (PoSI)", font_size=24, color=SIMC),
-            label(r"condition on having asked this one \ (selective inference)", font_size=24, color=CONDC),
-            label(r"pay a little noise or data for freedom \ (randomization, \ splitting, \ fission)", font_size=24, color=SPLITC),
-            label(r"control an error rate over the selected set \ (knockoffs, \ conformal selection)", font_size=24, color=HYBC),
-        ), 12.4, 0.36, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> This part's question: <bookmark mark='b'/> how do you give honest uncertainty about a question that was chosen by looking at the data? <bookmark mark='c'/> There are four families of answer, each with its own price. <bookmark mark='d'/> You can cover every question you might have asked, which is the idea of post-selection inference, PoSI. <bookmark mark='e'/> You can condition on having asked this particular question, which is selective inference. <bookmark mark='f'/> You can pay a little noise, or a little data, for the freedom to select as you like: randomization, splitting and fission. <bookmark mark='g'/> Or you can control an error rate over the whole selected set, as knockoffs and conformal selection do."
         ) as vo:
-            for k, m_ in enumerate("abcdefg"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcdefg", [
+                B.Panel(B.pair(B.people(5, "#5AC8FA"), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"this part's question"),
+                B.Panel(B.then(B.pair(B.pic("eye")), B.pair(B.pic("two_paths"), B.say_("?", "#FF7A7A"))), r"the data chose the question: now what?"),
+                B.Panel(B.pair(B.say_(r"4", "#4CD98A"), D.coin_stack(5, 0.5), h=2.6, w=3.6, buff=0.7), r"four answers, four prices"),
+                B.Panel(B.pair(B.pic("tiles"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"cover everything you might have asked"),
+                B.Panel(B.pair(B.pic("funnel"), B.pic("lock"), h=2.6, w=3.6, buff=0.7), r"or condition on what you did ask"),
+                B.Panel(B.pair(B.pic("dice"), B.pic("snip"), h=2.6, w=3.6, buff=0.7), r"or pay in noise, or in data"),
+                B.Panel(B.pair(B.pic("clipboard"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"or guard the whole list"),
+            ])
         self.clear_scene()
 
     def history(self):

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.stats.stats57.common import *  # noqa: F403
 
 
@@ -132,13 +135,6 @@ class FunctionClasses(StatsScene):
         self.clear_scene()
 
     def infinite(self):
-        rows = fit_rows(VGroup(
-            label(r"for infinite classes \ (an RKHS, \ all Lipschitz shifts):", font_size=28, color=GREY_A),
-            label(r"add a penalty to the quantile regression", font_size=26, color=WEIGHTC),
-            label(r"coverage under each shift $f$, \ up to an error they can estimate from the data", font_size=26, color=COVC),
-            label(r"a dial between marginal (constants) and the impossible (everything)", font_size=26, color=TESTPT),
-            label(r"published in \emph{JRSS B} (2025)", font_size=22, color=GREY_B),
-        ), 12.4, 0.5, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> For infinite classes, such as a reproducing-kernel Hilbert space or all Lipschitz shifts, "
             "<bookmark mark='b'/> they add a penalty to the quantile regression. <bookmark mark='c'/> Coverage under each shift "
@@ -146,7 +142,11 @@ class FunctionClasses(StatsScene):
             "marginal coverage, with only the constants, and the impossible, with every function. <bookmark mark='e'/> The paper "
             "appeared in the Journal of the Royal Statistical Society in 2025."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.say_(r"$\infty$", "#5AC8FA"), B.pic("wave"), h=2.6, w=3.6, buff=0.7), r"infinitely many shifts"),
+                B.Panel(B.pair(B.pic("lever"), B.pic("weights"), h=2.6, w=3.6, buff=0.7), r"add a penalty"),
+                B.Panel(B.pair(B.pic("bell"), B.pic("ruler"), h=2.6, w=3.6, buff=0.7), r"promised, up to an error you can measure"),
+                B.Panel(B.pic("lever"), r"a dial from ``on average'' to ``impossible''"),
+                B.Panel(B.pair(D.newspaper(2.4), B.say_(r"2025", "#FF9F43"), h=2.6, w=3.6, buff=0.7), r"a recent result"),
+            ])
         self.clear_scene()

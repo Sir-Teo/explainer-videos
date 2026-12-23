@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats41.common import *  # noqa: F403
@@ -30,12 +33,6 @@ class MRP(StatsScene):
         self.chapter(7, r"MRP", r"Multilevel regression and poststratification", lit=(1997, 2015), part=PART, said="Chapter seven. Multilevel regression and poststratification.")
 
     def xbox(self):
-        rows = fit_rows(VGroup(
-            label(r"2012: \ an opt-in poll on Microsoft's Xbox, \ in the 45 days before the US election", font_size=26, color=TAUC),
-            label(r"respondents: \ 93\% men, \ 65\% aged 18--29; \ the raw numbers favoured Romney", font_size=26, color=MNC),
-            label(r"Wang, \ Rothschild, \ Goel \& Gelman (2015): \ MRP turned it into an accurate forecast", font_size=26, color=MIC),
-            label(r"a successful modelling example under assumptions; not a general selection repair", font_size=26, color=GREY_A),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> In 2012, players of Microsoft's Xbox game console could answer a daily poll on the "
             "US presidential election. <bookmark mark='b'/> The respondents were ninety-three percent men and two "
@@ -45,9 +42,12 @@ class MRP(StatsScene):
             "highly selected sample whose predictions improved under that modelling strategy; this does not guarantee"
             " that arbitrary selection can be repaired."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.controller(2.4), B.pic("speech"), B.say_(r"2012", "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"a poll on a games console"),
+                B.Panel(B.row(B.named(B.pair(B.donut(0.93, "#5AC8FA", says=r"93\%")), r"men", size=40), B.named(B.pair(B.donut(0.667, "#FF9F43", says="2/3")), r"aged 18 to 29", size=40), buff=0.9), r"hardly the voters"),
+                B.Panel(B.then(B.pair(D.controller(2.4)), B.pair(D.calculator(1.8)), B.pair(B.pic("target"))), r"reweighted: as good as the big polls"),
+                B.Panel(B.pair(B.pic("funnel"), B.say_("?", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"it needn't always work"),
+            ])
         self.clear_scene()
 
     def idea(self):
@@ -204,12 +204,6 @@ class MRP(StatsScene):
         self.clear_scene()
 
     def limits(self):
-        rows = fit_rows(VGroup(
-            label(r"MRP corrects only for what defines the cells", font_size=26, color=MNC),
-            label(r"if joiners differ from non-joiners within a cell, \ no model can see it", font_size=26),
-            label(r"census counts must exist for the cells: \ the joint table, \ or a model for it", font_size=26, color=GREY_A),
-            label(r"and intervals must carry the model's uncertainty, \ including $\tau$", font_size=26, color=TAUC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The limits. MRP corrects only for what defines the cells. <bookmark mark='b'/> If "
             "those who join an online poll differ from those who do not even within a cell, for example by political "
@@ -218,9 +212,12 @@ class MRP(StatsScene):
             "must carry all the model's uncertainty, including the spreads of the group effects. Our teaching "
             "intervals fix those spreads at their grid-selected estimates and omit that source of uncertainty."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("tiles"), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"it fixes only what makes the cells"),
+                B.Panel(B.pair(D.person(2.2), B.say_(r"$\neq$", "#FF7A7A"), D.person(2.2), h=2.2, w=3.0, buff=0.6), r"and people differ inside a cell"),
+                B.Panel(B.pair(D.capitol(2.4), B.table_(2.4, 1.8), B.say_("?", "#4CD98A"), h=2.2, w=3.0, buff=0.6), r"it needs a full count of every cell"),
+                B.Panel(B.pair(B.pic("bell"), B.pic("ruler"), h=2.6, w=3.6, buff=0.7), r"and honest, wider intervals"),
+            ])
         self.clear_scene()
 
     def board(self):
@@ -236,12 +233,6 @@ class MRP(StatsScene):
         show_board(self, rows, text, [("a", [0]), ("b", [1])])
 
     def yougov(self):
-        rows = fit_rows(VGroup(
-            label(r"2017: \ YouGov's MRP model of the UK election, \ constituency by constituency", font_size=26, color=TAUC),
-            label(r"most polls expected a large Conservative majority; \ the model foresaw a hung parliament", font_size=26, color=MIC),
-            label(r"which is what happened", font_size=26, color=MIC),
-            label(r"and in other elections MRP has missed: \ a model, \ not a guarantee", font_size=26, color=GREY_A),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> MRP entered public life in Britain in 2017, when the polling firm YouGov published "
             "constituency-by-constituency estimates from a model of this kind. <bookmark mark='b'/> Most polls expected a "
@@ -249,18 +240,15 @@ class MRP(StatsScene):
             "happened. <bookmark mark='d'/> It has missed in other elections. MRP is a model, and its accuracy depends on "
             "the cells capturing who answers."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("map_dots"), D.capitol(2.4), B.say_(r"2017", "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"seat by seat, in Britain"),
+                B.Panel(B.pair(B.people(5, "#FF7A7A"), B.tower(), B.say_("?", "#FF7A7A"), h=2.2, w=3.0, buff=0.6), r"other polls: a big majority"),
+                B.Panel(B.pair(D.scales(), h=3.2, w=6.0), r"the model: nobody wins outright"),
+                B.Panel(B.pair(B.pic("shield_check"), B.say_(r"$\ldots$", "#B79CFF"), B.pic("outage"), h=2.2, w=3.0, buff=0.6), r"right then, wrong elsewhere"),
+            ])
         self.clear_scene()
 
     def cousins(self):
-        rows = fit_rows(VGroup(
-            label(r"MRP's cousins: \ small-area estimation \ (Fay \& Herriot 1979, \ Part 25)", font_size=26, color=TAUC),
-            label(r"area-level models: \ shrink each area's direct estimate toward a regression", font_size=26, color=None),
-            label(r"unit-level models: \ predict every person, \ then add up: \ MRP", font_size=26, color=MIC),
-            label(r"both trade bias for variance, \ and both need honest uncertainty", font_size=26, color=GREY_A),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> MRP belongs to a larger family, small-area estimation, which we met in Part twenty-five with "
             "Fay and Herriot's model. <bookmark mark='b'/> Area-level models shrink each area's direct survey estimate "
@@ -268,8 +256,11 @@ class MRP(StatsScene):
             "person in the population and add them up. <bookmark mark='d'/> Both trade a little bias for a lot of "
             "variance, and both need intervals that carry the model's uncertainty."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("tiles"), B.pic("tiles"), h=2.6, w=3.6, buff=0.7), r"a family: small-area estimation"),
+                B.Panel(B.pair(B.pic("shrink"), B.pic("map_dots"), h=2.6, w=3.6, buff=0.7), r"pull each area toward its neighbours"),
+                B.Panel(B.then(B.pair(D.person(2.2)), B.pair(B.people(5, "#4CD98A"))), r"or predict everyone, and add up"),
+                B.Panel(B.pair(D.scales(), B.pic("bell"), h=2.6, w=3.6, buff=0.7), r"a little bias for much less noise"),
+            ])
         self.clear_scene()
 

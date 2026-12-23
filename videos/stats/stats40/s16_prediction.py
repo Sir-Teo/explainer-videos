@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats40.common import *  # noqa: F403
@@ -144,12 +147,6 @@ class Prediction(StatsScene):
         self.clear_scene()
 
     def forest(self):
-        rows = fit_rows(VGroup(
-            label(r"random survival forests \ (Ishwaran et al.\ 2008): \ trees split by the log-rank statistic", font_size=26, color=AREAC),
-            label(r"each leaf: \ a Nelson--Aalen curve; \ the forest: \ their average", font_size=26),
-            label(r"also: \ boosting Cox's partial likelihood; \ neural nets for hazards \ (DeepSurv)", font_size=26, color=GREY_A),
-            label(r"potential gains with interactions and enough events; validate out of sample", font_size=26, color=TAUC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Hemant Ishwaran's random survival forests grow trees whose splits maximize a "
             "log-rank statistic. <bookmark mark='b'/> Each leaf holds a Nelson-Aalen curve, and the forest averages "
@@ -158,9 +155,12 @@ class Prediction(StatsScene):
             "to learn them; with a few strong predictors, as in PBC, a well-specified Cox model is hard to improve "
             "on."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("multiply_tree"), B.pic("km_steps"), h=2.6, w=3.6, buff=0.7), r"a forest for survival"),
+                B.Panel(B.then(B.pair(B.pic("multiply_tree")), B.pair(B.pic("km_steps"), B.pic("km_steps"))), r"each leaf holds a curve; average them"),
+                B.Panel(B.pair(B.pic("robot_head"), B.pic("growth_line"), h=2.6, w=3.6, buff=0.7), r"others boost it, or use networks"),
+                B.Panel(B.pair(B.people(5, "#B79CFF"), B.say_("?", "#B79CFF"), B.pic("shield_check"), h=2.2, w=3.0, buff=0.6), r"with little data, Cox is hard to beat"),
+            ])
         self.clear_scene()
 
     def conformal(self):

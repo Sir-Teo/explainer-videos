@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats46.common import *  # noqa: F403
@@ -174,12 +177,6 @@ class Impossibility(StatsScene):
         self.clear_scene()
 
     def elsewhere(self):
-        rows = fit_rows(VGroup(
-            label(r"the same impossibility, \ elsewhere:", font_size=28, color=GREY_A),
-            label(r"weak instruments: \ Wald intervals fail; \ Anderson--Rubin sets can be unbounded \ (Part 37; \ Dufour 1997)", font_size=24, color=CIC),
-            label(r"cost-effectiveness ratios, \ relative potencies, \ the location of a maximum", font_size=24, color=CIC),
-            label(r"the honest report: \ ``the data are consistent with any ratio beyond 7''", font_size=26, color=UMPC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The same impossibility appears elsewhere. <bookmark mark='b'/> With weak "
             "instruments, Wald intervals for the causal effect fail, and the honest Anderson–Rubin sets of Part "
@@ -190,9 +187,12 @@ class Impossibility(StatsScene):
             "and the location of a maximum. <bookmark mark='d'/> The honest report is sometimes an unbounded set: the"
             " data are consistent with any ratio beyond some value."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("repeat"), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"the same trouble elsewhere"),
+                B.Panel(B.pair(B.crossed(B.pic("lever")), Line([-2, -0.6, 0], [2, 0.6, 0], color="#5AC8FA", stroke_width=14), h=2.6, w=3.6, buff=0.7), r"weak instruments: endless intervals"),
+                B.Panel(B.pair(D.coin_stack(5, 0.5), D.pill_bottle(2.2), B.pic("spike"), h=2.2, w=3.0, buff=0.6), r"cost ratios, potencies, peaks"),
+                B.Panel(B.pair(B.say_(r"$(-\infty, \infty)$", "#B79CFF"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"sometimes ``anything'' is the honest answer"),
+            ])
         self.clear_scene()
 
     def board(self):

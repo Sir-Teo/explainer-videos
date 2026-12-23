@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats41.common import *  # noqa: F403
@@ -155,12 +158,6 @@ class Sins(StatsScene):
         self.clear_scene()
 
     def locf_story(self):
-        rows = fit_rows(VGroup(
-            label(r"last observation carried forward: \ a dropout's last value stands for every later visit", font_size=26, color=MNC),
-            label(r"assumes the disease stops changing the day the patient leaves", font_size=26),
-            label(r"long the default in drug trials; \ criticized by the National Research Council \ (2010)", font_size=26, color=GREY_A),
-            label(r"a seeded trial: \ symptoms worsen 2 points a month on placebo, \ 1 on the drug; \ the worse drop out", font_size=26, color=TAUC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> In clinical trials the classic shortcut was to carry a dropout's last observation forward "
             "to every later visit. <bookmark mark='b'/> It assumes the disease stops changing on the day the patient leaves. "
@@ -168,9 +165,12 @@ class Sins(StatsScene):
             "on missing data in trials argued against it. <bookmark mark='d'/> A seeded trial: symptom scores worsen by two "
             "points a month on placebo and one on the drug, and patients whose symptoms are worse are likelier to drop out."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.then(B.pair(B.pic("door")), B.pair(B.pic("straight"))), r"carry the last value forward"),
+                B.Panel(B.pair(B.pic("clock"), B.crossed(B.pic("cell_virus")), h=2.6, w=3.6, buff=0.7), r"as if illness stops when you leave"),
+                B.Panel(B.pair(D.capitol(2.4), B.say_(r"2010", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"the default, until a report said no"),
+                B.Panel(B.bars([(2, r"2", r"placebo", "#B79CFF"), (1, r"1", r"drug", "#FF9F43")], width=1.5, buff=1.6, size=48), r"how fast symptoms worsen, per month"),
+            ])
         self.clear_scene()
 
     def locf_plot(self):
@@ -245,12 +245,6 @@ class Sins(StatsScene):
         show_board(self, rows, text, [("a", [0]), ("b", [1])])
 
     def indicator(self):
-        rows = fit_rows(VGroup(
-            label(r"the missing-indicator method: \ fill with 0, \ add a dummy for missing", font_size=26, color=MNC),
-            label(r"can bias covariate coefficients even under MCAR \ (Greenland \& Finkle 1995)", font_size=26, color=MNC),
-            label(r"baseline trial adjustment can preserve treatment contrasts; use appropriate model and SEs", font_size=26, color=MIC),
-            label(r"a reminder: \ whether a method works depends on the design", font_size=26, color=GREY_A),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Another shortcut fills a missing covariate with zero and adds an indicator for "
             "having been missing. <bookmark mark='b'/> Sander Greenland and William Finkle showed in 1995 that it can"
@@ -259,9 +253,12 @@ class Sins(StatsScene):
             " for baseline covariates in a randomized trial, where randomization protects the treatment comparison. "
             "<bookmark mark='d'/> Whether a method is safe depends on the design, not only on the data."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.say_(r"0", "#5AC8FA"), B.say_(r"$+$", "#5AC8FA"), B.say_("?", "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"fill with zero, and flag it"),
+                B.Panel(B.pair(Line([-2, -0.6, 0], [2, 0.6, 0], color="#5AC8FA", stroke_width=14), B.pic("outage"), h=2.6, w=3.6, buff=0.7), r"the zeros bend the slopes"),
+                B.Panel(B.pair(B.pic("dice"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"fine for baselines in a trial"),
+                B.Panel(B.pair(D.blueprint(), D.scales(), h=2.6, w=3.6, buff=0.7), r"safety depends on the design"),
+            ])
         self.clear_scene()
 
 
@@ -293,12 +290,6 @@ class Sins(StatsScene):
         self.clear_scene()
 
     def outcome_vs_covariate(self):
-        rows = fit_rows(VGroup(
-            label(r"missing outcomes and missing covariates are different problems", font_size=26, color=TAUC),
-            label(r"correct conditional outcome likelihood: missing outcomes add no information without auxiliaries", font_size=26, color=MIC),
-            label(r"covariates missing: \ complete cases waste the outcome information of every incomplete row", font_size=26, color=MNC),
-            label(r"imputation helps most when covariates, \ not outcomes, \ have the holes", font_size=26, color=GREY_A),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Where the holes are matters as much as why. <bookmark mark='b'/> If only the "
             "outcome is missing, and at random given the covariates, under a correctly specified conditional outcome "
@@ -309,8 +300,11 @@ class Sins(StatsScene):
             "<bookmark mark='d'/> This is one reason imputation can be especially helpful when the holes are in the "
             "covariates."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.table_(2.4, 1.8), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"where are the holes?"),
+                B.Panel(B.pair(B.pic("target"), B.crossed(B.pic("quill")), h=2.6, w=3.6, buff=0.7), r"in the outcome: filling adds little"),
+                B.Panel(B.pair(B.table_(2.4, 1.8), B.crossed(D.coin(0.9)), h=2.6, w=3.6, buff=0.7), r"in the covariates: dropping rows wastes data"),
+                B.Panel(B.pair(B.pic("quill"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"that's where filling helps most"),
+            ])
         self.clear_scene()
 

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats64.common import *  # noqa: F403
@@ -17,20 +20,15 @@ class Hook(LectureMixin, StatsScene):
         self.title(PART)
 
     def story(self):
-        d = load("leaderboard")
-        rows = fit_rows(VGroup(
-            label(r"a constructed example: \ our model scores 85.2\%, \ the previous best 84.7\%", font_size=28, color=WHITE),
-            label(r"a benchmark of 1{,}000 questions; \ a new state of the art", font_size=26, color=GREY_A),
-            label(r"how much of that half point is the model, \ and how much the questions?", font_size=26, color=MODB),
-        ), 12.4, 0.45, [0, 0.4, 0])
         tag = simulated_tag(r"simulated: \ no real model is scored in this part")
         with self.voiceover(
             "<bookmark mark='a'/> A familiar announcement. A new model scores 85.2 percent on a benchmark, against 84.7 percent for the previous best: a new state of the art. <bookmark mark='b'/> The benchmark has a thousand questions. <bookmark mark='c'/> How much of the half point is the model, and how much is the particular thousand questions that happened to be written? This part answers that question, and its relatives, for a field that now runs on leaderboards. The opening table is explicitly constructed for illustration; the remaining examples are seeded simulations or exact calculations. None evaluates a real system."
         ) as vo:
-            self.play(FadeIn(tag))
-            for k, m_ in enumerate("abc"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.trophy(2.0), B.bars([(84.7, r"84.7", r"previous best", "#5AC8FA"), (85.2, r"85.2", r"new model", "#FF7A7A")], width=1.5, buff=1.6, size=48), buff=0.9), r"a new state of the art!"),
+                B.Panel(B.row(B.pic("clipboard"), B.named(B.pair(B.say_(r"1{,}000", "#FF7A7A")), r"questions", size=40), buff=0.9), r"the test"),
+                B.Panel(B.pair(B.say_(r"$+0.5$", "#4CD98A"), B.pic("robot_head"), B.pic("clipboard"), B.say_("?", "#4CD98A"), h=1.9, w=2.4), r"the model, or the questions?"),
+            ], tag=tag)
         self.clear_scene()
 
     def intervals(self):

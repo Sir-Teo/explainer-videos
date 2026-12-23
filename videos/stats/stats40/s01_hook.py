@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats40.common import *  # noqa: F403
@@ -96,12 +99,6 @@ class Hook(StatsScene):
     def problem(self):
         d = load("gehan")
         nv = d["naive"]
-        rows = fit_rows(VGroup(
-            label(r"how long does remission last on 6-MP?", font_size=28, color=TAUC),
-            label(rf"average the 21 times, \ as if all had relapsed: \ {nv['mean_all_as_events']:.1f} weeks \ (too short)", font_size=26, color=MISSC),
-            label(rf"average only the 9 relapses: \ {nv['mean_events_only']:.1f} weeks \ (shorter still)", font_size=26, color=MISSC),
-            label(r"wait until everyone relapses: \ unethical, \ and too late to help anyone", font_size=26, color=GREY_A),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> So how long does remission last on the drug? <bookmark mark='b'/> Averaging the "
             "twenty-one times as if all had relapsed gives " + say(nv["mean_all_as_events"], 1) + " weeks, which is too "
@@ -109,18 +106,15 @@ class Hook(StatsScene):
             + say(nv["mean_events_only"], 1) + ", shorter still, since it throws away the patients who did best. "
             "<bookmark mark='d'/> And waiting until everyone relapses is neither ethical nor useful."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.pill_bottle(2.2), B.pic("clock"), B.say_("?", "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"how long does remission last?"),
+                B.Panel(B.row(B.named(B.pair(B.say_(rf"{nv['mean_all_as_events']:.1f}", "#FF7A7A")), r"weeks", size=40), B.crossed(B.pic("shield_check")), buff=0.9), r"too short: twelve were still well"),
+                B.Panel(B.row(B.named(B.pair(B.say_(rf"{nv['mean_events_only']:.1f}", "#4CD98A")), r"weeks", size=40), B.crossed(D.trophy(2.0)), buff=0.9), r"shorter: it drops the best results"),
+                B.Panel(B.pair(B.crossed(B.pic("hourglass")), h=3.2, w=6.0), r"nor can we wait for everyone"),
+            ])
         self.clear_scene()
 
     def question(self):
-        rows = fit_rows(VGroup(
-            label(r"censoring: \ an observation that says \ ``at least this long''", font_size=26, color=CENSC),
-            label(r"it is information, \ not missing data to throw away", font_size=26, color=TAUC),
-            label(r"the tools: \ the risk set, \ the hazard, \ Kaplan--Meier, \ Cox", font_size=26, color=SURVC),
-            label(r"and the traps: \ hazard ratios, \ immortal time, \ competing risks", font_size=26, color=MISSC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The open rings are censored observations: each says, at least this long. <bookmark "
             "mark='b'/> That is real information, and the whole subject is about using it rather than throwing it away. "
@@ -128,7 +122,10 @@ class Hook(StatsScene):
             "<bookmark mark='d'/> And there are traps, famous ones, in what hazard ratios mean, in time that cannot kill "
             "you, and in risks that compete."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(Circle(radius=1.1, color="#5AC8FA", stroke_width=12), B.say_(r"$\geq$", "#5AC8FA"), B.pic("clock"), h=2.2, w=3.0, buff=0.6), r"``at least this long''"),
+                B.Panel(B.pair(D.gold_bar(2.2), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"real information: use it"),
+                B.Panel(B.pair(B.people(5, "#4CD98A"), B.pic("km_steps"), B.pic("gauge_face"), h=2.2, w=3.0, buff=0.6), r"risk sets, curves, hazards"),
+                B.Panel(B.pair(B.pic("outage"), B.say_("?", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"and some famous traps"),
+            ])
         self.clear_scene()

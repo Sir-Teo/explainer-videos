@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats41.common import *  # noqa: F403
@@ -33,12 +36,6 @@ class Likelihood(StatsScene):
 
     def air(self):
         d = load("em")
-        rows = fit_rows(VGroup(
-            label(rf"New York, \ May to September 1973: \ {d['n']} days of ozone, \ sunlight, \ wind and temperature", font_size=26),
-            label(rf"ozone missing on {d['n_miss_oz']} days, \ solar radiation on {d['n_miss_solar']}", font_size=26, color=GREY_A),
-            label(rf"complete cases: \ {d['n_cc']} days; \ a quarter of the data thrown away", font_size=26, color=CCC),
-            label(r"MAR is a working assumption; monitor-failure causes are not established here", font_size=26, color=MIC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> A real data set with holes: daily air quality in New York from May to September 1973, "
             "one of R's oldest examples. <bookmark mark='b'/> Ozone is missing on " + str(d["n_miss_oz"]) + " of the "
@@ -47,10 +44,12 @@ class Likelihood(StatsScene):
             "not established by this table. We have not verified the causes of each missing monitor reading; and "
             "temperature and wind, always recorded, carry information about it."
         ) as vo:
-            self.add(air_tag())
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.city(), B.say_(r"1973", "#5AC8FA"), B.pic("calendar"), h=2.2, w=3.0, buff=0.6), r"New York's air"),
+                B.Panel(B.row(B.named(B.pair(B.say_(rf"{d['n_miss_oz']}", "#FF7A7A")), r"no ozone", size=40), B.named(B.pair(B.say_(rf"{d['n_miss_solar']}", "#FF7A7A")), r"no sunlight", size=40), B.named(B.pair(B.say_(rf"{d['n']}", "#FF7A7A")), r"days", size=40), buff=0.9), r"holes in the record"),
+                B.Panel(B.bars([(d['n'], str(d['n']), "all", "#5AC8FA"), (d['n_cc'], str(d['n_cc']), "complete", "#FF9F43")], width=1.5, buff=1.6, size=48), r"complete days: a quarter lost"),
+                B.Panel(B.then(B.pair(B.pic("thermometer"), D.umbrella(2.4)), B.pair(B.say_("?", "#B79CFF"))), r"heat and wind still tell us something"),
+            ])
         self.clear_scene()
 
     def em_steps(self):
@@ -177,12 +176,6 @@ class Likelihood(StatsScene):
         self.clear_scene()
 
     def fiml(self):
-        rows = fit_rows(VGroup(
-            label(r"full-information ML: \ each row contributes the likelihood of what it has", font_size=26, color=MIC),
-            label(r"the standard in structural equation software; \ the same answer as EM", font_size=26),
-            label(r"standard errors: \ the observed information, \ not EM's complete-data one \ (Louis 1982)", font_size=26, color=TAUC),
-            label(r"its weakness: \ one model for everything; \ change the analysis, \ refit the model", font_size=26, color=GREY_A),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Maximizing the observed-data likelihood directly is called full-information maximum"
             " likelihood: each row contributes the likelihood of whatever it has. <bookmark mark='b'/> It is the "
@@ -193,9 +186,12 @@ class Likelihood(StatsScene):
             "one and the same; a different analysis may require changing the joint model, though multiple estimands "
             "can be extracted from one fitted joint model. Multiple imputation separates them."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.table_(2.4, 1.8), B.say_(r"$+$", "#5AC8FA"), B.table_(2.4, 1.8), h=2.2, w=3.0, buff=0.6), r"each row gives what it has"),
+                B.Panel(B.pair(B.pic("target"), B.pic("contour"), h=2.6, w=3.6, buff=0.7), r"the same hill that EM climbs"),
+                B.Panel(B.pair(B.pic("ruler"), B.say_(r"1982", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"its error bars need extra work"),
+                B.Panel(B.pair(B.pic("links"), D.gear(), h=2.6, w=3.6, buff=0.7), r"but model and analysis are one"),
+            ])
         self.clear_scene()
 
     def buck(self):

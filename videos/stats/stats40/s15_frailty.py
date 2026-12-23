@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 from scipy import stats as st
 
@@ -149,12 +152,6 @@ class Frailty(StatsScene):
         self.clear_scene()
 
     def recurrent(self):
-        rows = fit_rows(VGroup(
-            label(r"recurrent events: \ infections, \ hospital admissions, \ tumour recurrences", font_size=26, color=TAUC),
-            label(r"Andersen--Gill: \ one counting process per person, \ robust SEs", font_size=26),
-            label(r"Prentice--Williams--Peterson: \ strata by event number; \ Wei--Lin--Weissfeld: \ marginal", font_size=26, color=GREY_A),
-            label(r"or a frailty for each person: \ the dependence modelled, \ not just corrected", font_size=26, color=SURVC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Events that can happen again, infections, admissions, recurrences of a tumour, need the "
             "same care. <bookmark mark='b'/> The Andersen-Gill model treats each person's events as one counting process "
@@ -162,7 +159,10 @@ class Frailty(StatsScene):
             "number, or model each event's time marginally. <bookmark mark='d'/> A person-level frailty models the "
             "dependence instead of merely correcting for it."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("cell_virus"), B.pic("repeat"), D.hospital(2.4), h=2.2, w=3.0, buff=0.6), r"some things happen again"),
+                B.Panel(B.pair(D.person(2.2), B.pic("bell"), B.pic("links"), h=2.2, w=3.0, buff=0.6), r"one person, many events"),
+                B.Panel(B.pair(B.pic("steps"), B.say_(r"1, 2, 3", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"or first, second, third, apart"),
+                B.Panel(B.pair(D.person(2.2), B.pic("spaghetti"), h=2.6, w=3.6, buff=0.7), r"or: some people are simply frailer"),
+            ])
         self.clear_scene()

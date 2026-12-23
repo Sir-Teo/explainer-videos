@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats52.common import *  # noqa: F403
@@ -146,13 +149,6 @@ class TracyWidom(StatsScene):
                    [("a", [0]), ("b", [1])])
 
     def beyond(self):
-        rows = fit_rows(VGroup(
-            label(r"Applications of Tracy--Widom fluctuations", font_size=36, color=GREY_A),
-            label(r"the longest increasing subsequence of a random permutation (Baik, \ Deift \& Johansson 1999)", font_size=26, color=BULKC),
-            label(r"growing interfaces, \ queues in tandem, \ the KPZ universality class", font_size=26, color=BULKC),
-            label(r"in statistics: \ how many factors? \ signals in arrays, \ finance, \ genetics", font_size=26, color=SPIKEC),
-            label(r"the edge is universal too, \ for light-tailed entries", font_size=26, color=GOODC),
-        ), 12.4, 0.55, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The Tracy–Widom law turned out to be everywhere. <bookmark mark='b'/> Jinho Baik, Percy "
             "Deift and Kurt Johansson showed in 1999 that it is the law of the longest increasing subsequence of a random "
@@ -162,7 +158,11 @@ class TracyWidom(StatsScene):
             "count the axes of human genetic variation. <bookmark mark='e'/> And like the bulk, the edge is universal for "
             "light-tailed entries."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("bell_shift"), B.pic("world"), h=2.6, w=3.6, buff=0.7), r"one law, turning up everywhere"),
+                B.Panel(B.pair(B.pic("shuffle"), B.pic("growth_line"), h=2.6, w=3.6, buff=0.7), r"the longest rising run in a shuffled deck"),
+                B.Panel(B.pair(B.pic("bumps"), B.people(5, "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"rough edges, and long queues"),
+                B.Panel(B.pair(B.pic("helix"), D.coin_stack(5, 0.5), D.satellite_dish(2.0), h=2.2, w=3.0, buff=0.6), r"genes, markets, sensors"),
+                B.Panel(B.pair(B.pic("two_docs"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"whatever the entries, the same edge"),
+            ])
         self.clear_scene()
