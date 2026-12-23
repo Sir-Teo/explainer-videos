@@ -50,3 +50,19 @@ def test_cjk_estimate_is_verified_with_proportional_punctuation():
 
     for limit in (0.1, 3.5, 7.0, 12.3):
         assert _wrapped_lines(words, limit, measure) == linear(words, limit, measure)
+
+
+def test_prose_is_broken_with_two_or_three_probes_a_line():
+    words = _tex_words("The gain is mostly organisational: each team deploys its own service when it is ready, and scales it "
+                       "on its own, with $n^2$ calls between them and 40 minutes of MIGHTY waiting in Illinois. " * 4)
+    probes = []
+
+    def measure(s):
+        probes.append(s)
+        return sum({"i": 2.8, "l": 2.8, "t": 3.9, "m": 8.3, "w": 7.2, " ": 3.3}.get(c, 5.0) for c in s)
+
+    for limit in (60, 200, 420, 900):
+        probes.clear()
+        lines = _wrapped_lines(words, limit, measure)
+        assert len(probes) <= 3.2 * len(lines) + 2, (limit, len(probes), len(lines))
+        assert lines == linear(words, limit, measure)

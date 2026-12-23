@@ -19,6 +19,8 @@ from __future__ import annotations
 
 import math
 import os
+import re
+from bisect import bisect_right
 from fractions import Fraction
 
 import numpy as np
@@ -443,7 +445,7 @@ def _wrapped_lines(words, max_width, measure):
     fitting prefix avoids compiling a TeX document for every Chinese character.
     An oversized individual word remains intact, as in the original wrapper.
     """
-    lines, start = [], 0
+    lines, start, scale = [], 0, None
     # For plain CJK paragraphs, estimate with one ideograph's advance, then
     # measure both sides of the proposed break. This still chooses the exact
     # greedy break, including proportional punctuation, with fewer XeTeX runs.
@@ -469,15 +471,40 @@ def _wrapped_lines(words, max_width, measure):
             lines.append(text(lo))
             start = lo
             continue
+        # Every probe is a TeX run, so the break is guessed from how wide the letters are and then measured on both
+        # sides; a guess that keeps missing (much mathematics) gives way to halving.
+        ink = [0.0, _ink(words[start][1])]
+        for sep, word in words[start + 1:]:
+            ink.append(ink[-1] + _ink(sep + word))
+        if scale is None and hi > lo:
+            whole = measure(text(hi))
+            if whole <= max_width:
+                lo = hi
+            else:
+                hi, scale = hi - 1, whole / ink[-1]
+        tries = 0
         while lo < hi:
             mid = (lo + hi + 1) // 2
-            if measure(text(mid)) <= max_width:
+            if tries < 5:
+                guess = start + bisect_right(ink, max_width / scale) - 1
+                mid = min(max(guess, lo + 1), hi)
+            tries += 1
+            w = measure(text(mid))
+            scale = max(w, 1e-6) / ink[mid - start]
+            if w <= max_width:
                 lo = mid
             else:
                 hi = mid - 1
         lines.append(text(lo))
         start = lo
     return lines
+
+
+def _ink(s: str) -> float:
+    """Roughly how wide a piece of TeX is set, in letters."""
+    s = re.sub(r"\\[a-zA-Z]+\s*|[{}$^_]", "", s)
+    return 0.05 + sum(0.55 if c in "iljtfr.,;:'!|()[]I " else 1.55 if c in "mwMW" else 1.35 if c.isupper() else 1.0
+                      for c in s)
 
 
 def museum_card(name: str, who: str, breaks: str, where: str = "", width=4.6, font_size=22) -> VGroup:
