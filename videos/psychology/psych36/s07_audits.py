@@ -73,6 +73,9 @@ class Audits(VoiceoverScene):
                  center=[-3.3, -0.3, 0], font_size=15)
         one = DashedLine(A.ax.c2p(1988, 1.0), A.ax.c2p(2016, 1.0), color=GREY_B)
         flat = Line(A.ax.c2p(1989, 1.36), A.ax.c2p(2015, 1.36), color=AUTH, stroke_width=4)
+        gap = Polygon(*[A.ax.c2p(*q) for q in ((1989, 1.0), (2015, 1.0), (2015, 1.36), (1989, 1.36))], stroke_width=0,
+                      fill_color=AUTH, fill_opacity=0.3)
+        more = label(r"36\% more", font_size=26, color=AUTH).move_to(gap)
         fl = label(r"about 1.36, \ no trend", font_size=16, color=AUTH).next_to(flat, UP, buff=0.12)
         note = label(r"the average and its trend, \ drawn schematically", font_size=14, color=GREY_B).next_to(
             A, DOWN, buff=0.4)
@@ -100,7 +103,7 @@ class Audits(VoiceoverScene):
             vo.wait_until("a")
             self.play(FadeIn(rows[0]))
             vo.wait_until("b")
-            self.play(Create(flat), FadeIn(fl), FadeIn(rows[1]))
+            self.play(Create(flat), FadeIn(gap), FadeIn(more), FadeIn(fl), FadeIn(rows[1]))
             for m, r in zip("cd", rows[2:]):
                 vo.wait_until(m)
                 self.play(FadeIn(r, shift=RIGHT * 0.15))

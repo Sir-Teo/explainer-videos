@@ -160,3 +160,9 @@ def test_a_page_with_a_drawing_or_little_room_is_left_alone(page):
             vo.wait_until("a")
 
     assert guests(film(construct)) == []
+
+
+def test_a_name_with_a_special_letter_is_one_word():
+    from explainer.analysis import _tex_words
+    assert [w for _, w in _tex_words(r"Hexel and Midtb\o en, \ then H\aa stad \\ one")] == [
+        "Hexel", "and", r"Midtb{\o}en,", "then", r"H{\aa}stad", r"\\", "one"]

@@ -189,7 +189,9 @@ def named(film: str, said: str) -> list:
 
 
 def _straight(m) -> bool:
-    """A guide line: straight, along an axis, dashed or not."""
+    """A guide line: straight, along an axis, dashed or not; one drawn thick is what the chart is about."""
+    if type(m) is Line and m.get_stroke_width() >= 4:
+        return False
     p = np.concatenate([x.points for x in m.get_family() if len(x.points)] or [np.zeros((1, 3))])
     return min(np.ptp(p[:, 0]), np.ptp(p[:, 1])) < 0.06
 

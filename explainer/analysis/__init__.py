@@ -338,6 +338,8 @@ _NO_LINE_START = set("，。、；：？！）》」』”’")  # Chinese punct
 def _tex_words(text: str):
     r"""Split a Tex string into (separator, word) pairs at the spaces (plain or ``\ ``) that lie outside math and
     braces, so a line can be broken there without breaking the TeX."""
+    # the space after \o or \aa ends the command, not a word: M\o ller is one name
+    text = re.sub(r"(?<!\\)\\(o|O|aa|AA|ae|AE|oe|OE|ss|l|L|i) (?=[a-z])", r"{\\\1}", text)
     out, cur, sep, depth, math, i = [], "", "", 0, False, 0
     while i < len(text):
         two = text[i:i + 2]
