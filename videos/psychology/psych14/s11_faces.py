@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.psychology.psych14.common import *  # noqa: F403
@@ -45,13 +48,6 @@ class Faces(VoiceoverScene):
         self.clear_scene()
 
     def inversion(self):
-        head = heading(r"Upside down, \ faces suffer most")
-        rows = rows_of([
-            (r"1969: \ Yin: \ remember pictures of faces, \ houses, \ aeroplanes and other things", WHITE),
-            (r"turned upside down, \ all got harder to remember; \ faces much the hardest", LIKE),
-            (r"the composite face: \ the top of one face on the bottom of another makes a new face", PRIOR),
-            (r"faces seem to be seen as wholes, \ the spacing of eyes, \ nose and mouth together; \ inversion breaks that", POST),
-        ], 12.6, 28, 0.38).move_to([0, -0.1, 0])
         tag = published_tag(archive.YIN_1969.cite)
         with self.voiceover(
             "Faces are the objects people are most expert at. Two findings suggest they're also processed "
@@ -64,10 +60,13 @@ class Faces(VoiceoverScene):
             "suggest faces are seen as wholes: the arrangement and spacing of the eyes, nose and mouth together, "
             "rather than each feature on its own. And turning a face upside down seems to break that whole."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("face"), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"are faces processed differently?"),
+                B.Panel(B.pair(B.pic("face"), D.house(1.6), D.plane(2.6), h=2.2, w=3.0, buff=0.6), r"1969: remember these, upright or not"),
+                B.Panel(B.pair(B.pic("face"), B.pic("face").rotate(PI), h=2.6, w=3.6, buff=0.7), r"upside down, faces suffered most"),
+                B.Panel(B.then(B.pair(B.pic("face")), B.pair(B.pic("shuffle"))), r"1987: two halves fuse into a new face"),
+                B.Panel(B.then(B.pair(B.pic("puzzle")), B.pair(B.pic("face"))), r"faces are seen as wholes"),
+            ], tag=tag)
         self.clear_scene()
 
     def thatcher(self):
@@ -147,14 +146,6 @@ class Faces(VoiceoverScene):
         self.clear_scene()
 
     def expertise(self):
-        head = heading(r"Faces, \ or expertise?")
-        rows = rows_of([
-            (r"1999: \ Gauthier and colleagues: \ train people for hours on invented creatures, \ greebles", WHITE),
-            (r"as they became experts, \ the face area responded more to greebles", PRIOR),
-            (r"bird and car experts show some of the same, \ for birds and cars", PRIOR),
-            (r"the reply: \ the effects for experts are smaller, \ and patients can lose faces alone", LIKE),
-            (r"selectivity is settled; \ what it is selective for is argued: \ the Ledger's row", POST),
-        ], 12.6, 28, 0.38).move_to([0, -0.1, 0])
         tag = published_tag(archive.GAUTHIER_1999.cite)
         with self.voiceover(
             "Is the region for faces as such, or for whatever a person is expert at? <bookmark mark='a'/> In 1999, "
@@ -167,8 +158,12 @@ class Faces(VoiceoverScene):
             "<bookmark mark='e'/> That the region is selective for faces has been found in study after study. What "
             "it's selective for is still argued, and the Ledger's row will say so."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("face"), B.say_(r"or", "#5AC8FA"), D.trophy(2.0), B.say_("?", "#5AC8FA"), h=1.9, w=2.4), r"faces, or expertise?"),
+                B.Panel(B.pair(B.pic("face"), B.pic("repeat"), B.say_("?", "#FF7A7A"), h=2.2, w=3.0, buff=0.6), r"1999: hours of training on greebles"),
+                B.Panel(B.pair(B.pic("brain"), B.pic("growth_line"), h=2.6, w=3.6, buff=0.7), r"the face area's response rose"),
+                B.Panel(B.pair(B.pic("pigeon"), D.car(2.6), h=2.6, w=3.6, buff=0.7), r"a little, too, for bird and car experts"),
+                B.Panel(B.pair(B.crossed(B.pic("face")), B.pic("pigeon"), B.pic("shield_check"), h=2.2, w=3.0, buff=0.6), r"but some lose faces and keep the birds"),
+                B.Panel(B.pair(B.pic("face"), B.pic("brain"), B.say_("?", "#48D6C8"), h=2.2, w=3.0, buff=0.6), r"selective, yes; for what is still argued"),
+            ], tag=tag)
         self.clear_scene()

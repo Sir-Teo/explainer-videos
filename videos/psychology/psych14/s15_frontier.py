@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych14.common import *  # noqa: F403
 
 
@@ -22,22 +25,6 @@ class Frontier(VoiceoverScene):
         self.clear_scene()
 
     def solid(self):
-        head = heading(r"What is solid, \ and what is argued")
-        left = rows_of([
-            (r"what is solid", MODEL),
-            (r"images underdetermine scenes; \ perception adds assumptions", WHITE),
-            (r"many illusions follow from good assumptions misapplied", WHITE),
-            (r"cues are weighted by reliability, \ often near the optimum", WHITE),
-            (r"a ventral hierarchy, \ with face-selective regions", WHITE),
-        ], 5.6, 26, 0.3)
-        right = rows_of([
-            (r"what is argued", BAD),
-            (r"where the priors come from: \ genes, \ infancy, \ or a lifetime", WHITE),
-            (r"whether the brain represents probabilities, \ or only acts as if it did", WHITE),
-            (r"how much is inference, \ and how much is rich information in the light", WHITE),
-            (r"what deep networks do and do not explain", WHITE),
-        ], 5.6, 26, 0.3)
-        g = VGroup(left, right).arrange(RIGHT, buff=0.8, aligned_edge=UP).move_to([0, 0.4, 0])
         with self.voiceover(
             "Here's where things stand. <bookmark mark='a'/> Solid: images don't determine the scenes that made them, "
             "and perception adds assumptions to close the gap. Many illusions follow from good assumptions used in the "
@@ -46,22 +33,14 @@ class Frontier(VoiceoverScene):
             "come from; whether the brain represents probabilities, or merely acts as if it did; how much of seeing "
             "is inference at all; and what deep networks explain. Let's take them in turn."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(left[0]), FadeIn(right[0]))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r) for r in left[1:]], lag_ratio=0.8), run_time=6.0)
-            vo.wait_until("b")
-            self.play(LaggedStart(*[FadeIn(r) for r in right[1:]], lag_ratio=0.8), run_time=6.0)
+            B.storyboard(self, vo, "ab", [
+                B.Panel(B.pic("two_paths"), r"where things stand"),
+                B.Panel(B.row(B.named(B.pair(B.pic("shield_check")), r"solid", size=40), B.pic("eye"), D.scales(), B.pic("brain"), buff=0.9), r"assumptions, weighted cues, a hierarchy"),
+                B.Panel(B.row(B.named(B.pair(B.pic("two_chairs")), r"argued", size=40), B.pic("dice"), B.pic("robot_head"), buff=0.9), r"where priors come from; what networks explain"),
+            ])
         self.clear_scene()
 
     def statistics(self):
-        head = heading(r"Priors as the statistics of the world")
-        rows = rows_of([
-            (r"if priors are learned, \ they should match the world's statistics", WHITE),
-            (r"edges in photographs: \ nearby edges tend to continue smoothly, \ as the Gestalt law says", LIKE),
-            (r"2006: \ Stocker and Simoncelli fit observers' speed prior from their own judgments: \ heavy-tailed, \ peaked at zero", PRIOR),
-            (r"the light-from-above prior moved after an hour or two of training", PRIOR),
-            (r"the open part: \ is a prior learned in a lifetime, \ in infancy, \ or by evolution?", BAD),
-        ], 12.6, 28, 0.38).move_to([0, -0.1, 0])
         with self.voiceover(
             "If priors are summaries of the world, they should match its statistics. <bookmark mark='a'/> In some "
             "cases they've been checked. <bookmark mark='b'/> Measured in photographs of natural scenes, nearby edges "
@@ -73,21 +52,17 @@ class Frontier(VoiceoverScene):
             "<bookmark mark='e'/> What isn't known is the timescale: whether a given prior is learned in a lifetime, "
             "in infancy, or over evolution, and the answer may be different for each."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("world"), B.say_(r"$=$", "#5AC8FA"), B.pic("brain"), B.say_("?", "#5AC8FA"), h=1.9, w=2.4), r"do our priors match the world?"),
+                B.Panel(B.pair(B.pic("ruler"), B.pic("world"), h=2.6, w=3.6, buff=0.7), r"sometimes it's been checked"),
+                B.Panel(B.pair(D.phone(2.2), B.pic("wave"), h=2.6, w=3.6, buff=0.7), r"in photographs, edges continue smoothly"),
+                B.Panel(B.pair(B.pic("bell"), B.say_(r"0", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"each person's own prior: slow is likely"),
+                B.Panel(B.pair(D.sun(1.0), B.pic("hourglass"), h=2.6, w=3.6, buff=0.7), r"and it moves after an hour of training"),
+                B.Panel(B.pair(B.pic("cradle"), B.say_(r"or", "#48D6C8"), B.pic("helix"), B.say_("?", "#48D6C8"), h=1.9, w=2.4), r"learned in a lifetime, or over evolution?"),
+            ])
         self.clear_scene()
 
     def molyneux(self):
-        head = heading(r"Molyneux's question, \ answered")
-        rows = rows_of([
-            (r"1688: \ William Molyneux asks John Locke: \ a man born blind, \ who knows a cube and a sphere by touch,", WHITE),
-            (r"is made to see: \ can he tell which is which by sight alone?", WHITE),
-            (r"2011: \ Held and colleagues test children in India after cataract surgery, \ within 48 hours", LIKE),
-            (r"matching a felt shape to a seen one: \ near chance at first; \ much better within days", POST),
-            (r"some links between the senses are learned, \ and quickly; \ the Müller-Lyer illusion was there at once", PRIOR),
-        ], 12.6, 28, 0.38).move_to([0, -0.1, 0])
         with self.voiceover(
             "One question about where perception comes from is over three hundred years old. "
             "<bookmark mark='a'/> In 1688, the Irish scientist William Molyneux wrote to the philosopher John Locke. "
@@ -101,21 +76,18 @@ class Frontier(VoiceoverScene):
             "recall that the Müller-Lyer illusion was there from the start. Some assumptions seem to need experience; "
             "others don't."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(B.named(B.pair(B.say_(r"$300+$", "#5AC8FA")), r"years", size=40), B.say_("?", "#5AC8FA"), buff=0.9), r"an old question"),
+                B.Panel(B.pair(B.pic("hand"), VGroup(Square(1.5, stroke_width=0, fill_opacity=1, color="#5AC8FA"), Circle(radius=0.8, stroke_width=0, fill_opacity=1, color="#FF9F43")).arrange(RIGHT, buff=0.5), h=2.6, w=3.6, buff=0.7), r"1688: a blind man knows them by touch"),
+                B.Panel(B.pair(B.pic("eye"), B.say_("?", "#4CD98A"), VGroup(Square(1.5, stroke_width=0, fill_opacity=1, color="#5AC8FA"), Circle(radius=0.8, stroke_width=0, fill_opacity=1, color="#FF9F43")).arrange(RIGHT, buff=0.5), h=2.2, w=3.0, buff=0.6), r"now he sees: which is which?"),
+                B.Panel(B.pair(B.pic("cradle"), B.pic("eye"), B.pic("shield_check"), h=2.2, w=3.0, buff=0.6), r"2011: children, two days after surgery"),
+                B.Panel(B.then(B.pair(B.pic("hand")), B.pair(B.pic("eye"), B.pic("calendar"))), r"felt to seen: chance, then days later, better"),
+                B.Panel(B.pair(B.pic("brain"), B.pic("links"), h=2.6, w=3.6, buff=0.7), r"some links need learning, and learn fast"),
+            ])
         self.clear_scene()
 
     def infant(self):
         head = heading(r"How much can one childhood teach?")
-        rows = rows_of([
-            (r"head cameras on infants record what one child sees and hears, \ week after week", WHITE),
-            (r"2024: \ Vong and colleagues train a network on 61 hours from one child, \ aged 6 to 25 months", POST),
-            (r"about 1\% of the child's waking hours: \ the network learns many word-object pairings", POST),
-            (r"so some of vision's knowledge can be learned from one child's experience, \ with a generic learner", PRIOR),
-            (r"whether infants learn that way is a different question: \ Part 30", GREY_A),
-        ], 12.6, 28, 0.38).move_to([0, -0.1, 0])
         tag = published_tag(archive.VONG_2024.cite)
         with self.voiceover(
             "A new kind of evidence comes from cameras worn on infants' heads. <bookmark mark='a'/> Some families "
@@ -128,21 +100,17 @@ class Frontier(VoiceoverScene):
             "a learner with no built-in knowledge of objects. <bookmark mark='e'/> Whether infants actually learn that "
             "way, and what they bring with them, is the subject of Part 30, the infant mind."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("cradle"), B.pic("eye"), h=2.6, w=3.6, buff=0.7), r"how much can one childhood teach?"),
+                B.Panel(B.pair(B.pic("cradle"), D.tv(2.4), B.pic("calendar"), h=2.2, w=3.0, buff=0.6), r"a camera on one child's head"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"61", "#4CD98A")), r"hours of video", size=40), B.pic("robot_head"), buff=0.9), r"2024: a network watched it all"),
+                B.Panel(B.then(B.pair(B.donut(0.01, "#5AC8FA", says=r"1\%")), B.pair(B.pic("speech"))), r"one percent of waking hours, and words"),
+                B.Panel(B.pair(B.pic("robot_head"), B.pic("light_bulb"), h=2.6, w=3.6, buff=0.7), r"much can be learned with nothing built in"),
+                B.Panel(B.pair(B.pic("cradle"), B.say_("?", "#48D6C8"), h=2.6, w=3.6, buff=0.7), r"do infants learn that way? Part 30"),
+            ], tag=tag)
         self.clear_scene()
 
     def commits(self):
-        head = heading(r"What does \lq\lq Bayesian\rq\rq\ commit you to?")
-        rows = rows_of([
-            (r"at Marr's first level: \ the task is inference, \ and the optimum is a benchmark", POST),
-            (r"at the second: \ does the brain represent whole distributions? \ population codes might", PRIOR),
-            (r"the critics: \ with the prior and the loss free, \ almost any data can be fitted afterward", BAD),
-            (r"the defence: \ fix them in advance, \ from separate measurements, \ as Ernst and Banks did", LIKE),
-            (r"Part 58 takes the strongest version: \ the brain as a machine for prediction", GREY_A),
-        ], 12.6, 28, 0.38).move_to([0, -0.1, 0])
         with self.voiceover(
             "What does calling perception Bayesian commit you to? It depends on the level. "
             "<bookmark mark='a'/> At Marr's first level, it says what the problem is, inference under uncertainty, "
@@ -156,20 +124,17 @@ class Frontier(VoiceoverScene):
             "did, so that the model can fail. <bookmark mark='e'/> Part 58 takes the boldest version: the brain as a "
             "machine for prediction, from vision to everything else."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("dice"), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"what does ``Bayesian'' commit you to?"),
+                B.Panel(B.pair(B.pic("target"), B.pic("ruler"), h=2.6, w=3.6, buff=0.7), r"a benchmark: the best possible answer"),
+                B.Panel(B.pair(B.pic("neuron"), B.pic("bell"), B.say_("?", "#4CD98A"), h=2.2, w=3.0, buff=0.6), r"or more: that neurons carry whole distributions"),
+                B.Panel(B.pair(D.gear(), B.pic("lever"), B.pic("lever"), B.pic("lever"), h=1.9, w=2.4), r"the critics: it can fit almost anything"),
+                B.Panel(B.then(B.pair(B.pic("lock"), B.pic("crystal")), B.pair(D.flask())), r"so fix it in advance, and let it fail"),
+                B.Panel(B.then(B.pair(B.pic("brain")), B.pair(B.pic("crystal"))), r"the brain as a prediction machine: Part 58"),
+            ])
         self.clear_scene()
 
     def rivals(self):
-        head = heading(r"Is it inference at all?")
-        rows = rows_of([
-            (r"James Gibson, \ 1979: \ the image on one retina is poor, \ but the light around a moving animal is rich", WHITE),
-            (r"as you move, \ the flow of the optic array specifies the layout, \ with no need to guess", LIKE),
-            (r"and what you see is what you can do: \ affordances, \ a surface to walk on, \ a gap to pass through", PRIOR),
-            (r"today's synthesis: \ rich information, \ and inference wherever it runs out", POST),
-        ], 12.6, 28, 0.42).move_to([0, -0.1, 0])
         with self.voiceover(
             "A last challenge, to the whole chapter. <bookmark mark='a'/> James Gibson argued, in his book of 1979, "
             "that the inverse problem is an artefact of the laboratory. A single image on one still retina is poor. "
@@ -181,8 +146,11 @@ class Frontier(VoiceoverScene):
             "There's far more information in the light than a single picture suggests, and inference fills in "
             "wherever that information runs out, which, in a dim room, a blur, a glance or a picture, is often."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("eye"), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"is it inference at all?"),
+                B.Panel(B.pair(B.crossed(D.phone(2.2)), B.pic("bear"), B.pic("eye"), h=2.2, w=3.0, buff=0.6), r"Gibson: we move, and the light changes"),
+                B.Panel(B.then(B.pair(B.pic("wave")), B.pair(B.pic("world"))), r"the flow specifies the world: no guess"),
+                B.Panel(B.pair(B.pic("steps"), B.pic("door"), B.pic("hand"), h=2.2, w=3.0, buff=0.6), r"we see what we can do"),
+                B.Panel(B.pair(B.pic("eye"), B.say_(r"$+$", "#FF9F43"), B.pic("brain"), h=2.2, w=3.0, buff=0.6), r"most now hold both views"),
+            ])
         self.clear_scene()

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.psychology.psych14.common import *  # noqa: F403
@@ -62,14 +65,6 @@ class Priors(VoiceoverScene):
         self.clear_scene()
 
     def retrain(self):
-        head = heading(r"A prior can be retrained")
-        rows = rows_of([
-            (r"2004: \ Adams, \ Graf and Ernst: \ judge shaded shapes, \ bump or dent", WHITE),
-            (r"training: \ touch the shapes, \ through a force-feedback device, \ with the light really from the side", TOUCH),
-            (r"after an hour or two, \ the light the observers assumed had moved toward the trained direction", PRIOR),
-            (r"and the shift carried over to a different task, \ judging which of two patches was lighter", POST),
-            (r"a prior is a learned summary of the world, \ and it keeps learning", GREY_A),
-        ], 12.6, 28, 0.38).move_to([0, -0.1, 0])
         tag = published_tag(archive.ADAMS_2004.cite)
         with self.voiceover(
             "Is that prior built in, or learned? <bookmark mark='a'/> In 2004, Wendy Adams, Erich Graf and Marc Ernst "
@@ -82,10 +77,14 @@ class Priors(VoiceoverScene):
             "<bookmark mark='e'/> So a prior isn't a fixed setting. It's a learned summary of the world, and it keeps "
             "being updated. Where priors come from in the first place is the frontier's question."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(D.sun(1.0), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"built in, or learned?"),
+                B.Panel(B.pic("bump_dent"), r"a bump, or a dent?"),
+                B.Panel(B.then(B.pair(B.pic("hand")), B.pair(D.sun(1.0))), r"touch said: the light is from the side"),
+                B.Panel(B.then(B.pair(D.sun(1.0)), B.pair(B.pic("eye"))), r"and the light they assumed moved"),
+                B.Panel(B.pair(B.pic("repeat"), B.pic("two_docs"), h=2.6, w=3.6, buff=0.7), r"it carried over to another task"),
+                B.Panel(B.pair(B.pic("quill"), B.pic("world"), h=2.6, w=3.6, buff=0.7), r"a prior is a summary, kept up to date"),
+            ], tag=tag)
         self.clear_scene()
 
     def speed(self):
@@ -128,14 +127,6 @@ class Priors(VoiceoverScene):
         self.clear_scene()
 
     def fog(self):
-        head = heading(r"Driving in fog")
-        rows = rows_of([
-            (r"1998: \ Snowden, \ Stimpson and Ruddle: \ in a driving simulator, \ uniform fog made speeds look slower, \ and people drove faster", WHITE),
-            (r"a frightening prediction, \ if fog lowers contrast everywhere", BAD),
-            (r"2012: \ Pretto and colleagues: \ fog that thickens with distance, \ like real fog, \ made speeds look faster", LIKE),
-            (r"real fog removes far contrast more than near: \ the near field carries the speed signal", PRIOR),
-            (r"the Ledger's note: \ the slowing is robust for slow and moderate speeds; \ above that, \ mixed", GREY_A),
-        ], 12.6, 28, 0.38).move_to([0, -0.1, 0])
         tag = note(r"the Ledger has the row").to_corner(DR, buff=0.3)
         with self.voiceover(
             "A prior that slows faint motion has an obvious practical worry. <bookmark mark='a'/> In 1998, Robert "
@@ -149,10 +140,14 @@ class Priors(VoiceoverScene):
             "image anyway. <bookmark mark='e'/> The laboratory effect is robust. What it means on a road depends on "
             "the details, which is what the Ledger's note says."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("cloud"), D.car(2.6), h=2.6, w=3.6, buff=0.7), r"driving in fog"),
+                B.Panel(B.pair(D.car(2.6), B.say_(r"$\uparrow$", "#FF7A7A"), B.pic("cloud"), h=2.2, w=3.0, buff=0.6), r"1998: a faded scene looks slower, so they sped up"),
+                B.Panel(B.pair(B.pic("explosion"), B.pic("cloud"), h=2.6, w=3.6, buff=0.7), r"that would make fog more dangerous still"),
+                B.Panel(B.pair(B.pic("cloud"), B.pic("clock"), B.crossed(B.say_(r"$\uparrow$", "#B79CFF")), h=2.2, w=3.0, buff=0.6), r"2012: real fog hides the far, and speed looks faster"),
+                B.Panel(B.pair(B.pic("eye"), D.car(2.6), B.pic("cloud"), h=2.2, w=3.0, buff=0.6), r"the near road stays clear, sweeping past"),
+                B.Panel(B.row(B.named(B.pair(B.pic("shield_check")), r"in the lab", size=40), B.say_("?", "#48D6C8"), buff=0.9), r"on the road, it depends"),
+            ], tag=tag)
         self.clear_scene()
 
     def aperture(self):

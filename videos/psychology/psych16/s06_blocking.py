@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych16.common import *  # noqa: F403
 
 
@@ -61,15 +64,6 @@ class Blocking(VoiceoverScene):
         self.clear_scene()
 
     def surprise(self):
-        head = heading(r"Learning is driven by surprise")
-        rows = rows_of([
-            (r"Kamin's reading: \ an animal learns only when the outcome is unexpected", WHITE),
-            (r"make the shock stronger in phase 2, \ so it is surprising again, \ and the light is learned: "
-             r"\ unblocking", US),
-            (r"pairing is not enough; \ contingency is not enough; \ what matters is the error in a prediction", CR),
-            (r"blocking is in every theory of learning since, \ and in Part 17's dopamine neurons; \ but the Ledger "
-             r"finds it less reliable than the textbooks say", GREY_A),
-        ], 12.4, 29, 0.42).move_to([0, -0.1, 0])
         with self.voiceover(
             "Kamin's interpretation is the turning point of this part. <bookmark mark='a'/> An animal learns about a "
             "cue only when the outcome that follows it is surprising. <bookmark mark='b'/> He tested the idea "
@@ -81,8 +75,11 @@ class Blocking(VoiceoverScene):
             "dopamine neurons. It's also less reliable than the textbooks suggest, and the Ledger will say how much "
             "less."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("light_bulb"), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"the turning point of this part"),
+                B.Panel(B.then(B.pair(B.pic("explosion")), B.pair(B.pic("brain"))), r"we learn only when we're surprised"),
+                B.Panel(B.then(B.pair(B.pic("shock")), B.pair(B.pic("explosion")), B.pair(B.pic("brain"))), r"make the shock bigger: surprise, and learning"),
+                B.Panel(B.pair(B.say_(r"$\text{what happened}$", "#B79CFF"), B.say_(r"-", "#B79CFF"), B.say_(r"$\text{expected}$", "#B79CFF"), h=2.2, w=3.0, buff=0.6), r"the error in a prediction"),
+                B.Panel(B.pair(B.pic("neuron"), D.magnifier(), B.say_("?", "#FF9F43"), h=2.2, w=3.0, buff=0.6), r"in dopamine too; less reliable than told"),
+            ])
         self.clear_scene()

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.psychology.psych16.common import *  # noqa: F403
@@ -22,13 +25,6 @@ class Extinction(VoiceoverScene):
         self.clear_scene()
 
     def failures(self):
-        head = heading(r"Three facts the rule cannot produce")
-        rows = rows_of([
-            (r"a cue seen often, \ with nothing following, \ is later learned about slowly: \ latent inhibition", CS),
-            (r"an extinguished response returns with time: \ spontaneous recovery", YOU),
-            (r"and when the context changes: \ renewal", CONTEXT),
-            (r"in the rule, \ a cue with $V = 0$ is a cue with $V = 0$: \ it has no memory of its history", BAD),
-        ], 12.4, 30, 0.45).move_to([0, -0.1, 0])
         with self.voiceover(
             "The rule's successes are real, and so are its failures, and the failures taught the field as much. "
             "<bookmark mark='a'/> First: show a rat a tone many times with nothing following, then pair it with "
@@ -39,10 +35,13 @@ class Extinction(VoiceoverScene):
             "trained and a tone that was trained and then extinguished both sit at zero, and the rule can't tell "
             "them apart. Animals can."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.gear(), B.pic("outage"), h=2.6, w=3.6, buff=0.7), r"the rule's failures taught as much"),
+                B.Panel(B.then(B.pair(B.pic("rat"), B.pic("bell_ring"), B.crossed(B.pic("shock")), h=1.7, w=2.2), B.pair(B.pic("hourglass"), h=1.7, w=2.2)), r"a tone heard before is learned more slowly"),
+                B.Panel(B.then(B.pair(B.pic("clock")), B.pair(B.pic("repeat"))), r"an extinguished response comes back with time"),
+                B.Panel(B.then(B.pair(D.house(1.6)), B.pair(D.shop(2.2), B.pic("repeat"))), r"and in a new place"),
+                B.Panel(B.pair(B.say_(r"0", "#FF9F43"), B.say_(r"$=$", "#FF9F43"), B.say_(r"0", "#FF9F43"), B.say_("?", "#FF9F43"), h=1.9, w=2.4), r"never trained, or untrained: one number can't say"),
+            ])
         self.clear_scene()
 
     def latent(self):

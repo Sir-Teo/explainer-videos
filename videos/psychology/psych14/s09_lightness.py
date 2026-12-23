@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.psychology.psych14.common import *  # noqa: F403
@@ -62,7 +65,6 @@ class Lightness(VoiceoverScene):
         self.clear_scene()
 
     def retinex(self):
-        head = heading(r"Retinex: \ keep the sharp edges, \ drop the gentle ones")
         steps = VGroup(
             MathTex(r"\log L = \log R + \log E", font_size=40),
             MathTex(r"\nabla \log L \;\to\; \text{keep where } |\nabla \log L| > \tau, \ \text{else } 0", font_size=40,
@@ -70,11 +72,6 @@ class Lightness(VoiceoverScene):
             MathTex(r"\log \hat R = \text{integrate the kept edges, \ anchor the brightest at white}", font_size=40,
                     color=POST),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.5).move_to([0, 1.0, 0])
-        rows = rows_of([
-            (r"logs turn the product into a sum", WHITE),
-            (r"the checkerboard's edges are steep; \ the shadow's soft edge is gentle, \ and is thrown away", PRIOR),
-            (r"Land and McCann, \ 1971: \ a model of lightness built from an inventor's colour experiments", GREY_A),
-        ], 12.4, 28, 0.3).to_edge(DOWN, buff=0.7)
         with self.voiceover(
             "Edwin Land, the inventor of the Polaroid camera, and John McCann turned that pair of assumptions into an "
             "algorithm in 1971. They called it retinex, from retina and cortex. <bookmark mark='a'/> Take logs, and "
@@ -84,13 +81,12 @@ class Lightness(VoiceoverScene):
             "zero. <bookmark mark='c'/> Then add the kept edges back up, and anchor the result by calling the "
             "brightest surface white. What's left is an estimate of the surfaces alone."
         ) as vo:
-            self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(Write(steps[0]), FadeIn(rows[0]))
-            vo.wait_until("b")
-            self.play(Write(steps[1]), FadeIn(rows[1]))
-            vo.wait_until("c")
-            self.play(Write(steps[2]), FadeIn(rows[2]))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.pair(D.phone(2.0), B.pic("light_bulb"), B.say_(r"1971", "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"Land's algorithm: retinex"),
+                B.Panel(MathTex(r"\log L = \log R + \log E", font_size=130, color="#5AC8FA"), r"in logs, surface plus light"),
+                B.Panel(B.row(B.named(B.pair(B.pic("outage")), r"keep", size=40), B.named(B.pair(B.crossed(B.pic("decay"))), r"drop", size=40), buff=0.9), r"sharp edges are surfaces, gentle ones light"),
+                B.Panel(B.pair(B.pic("steps"), D.sun(1.0), h=2.6, w=3.6, buff=0.7), r"add the edges up; the brightest is white"),
+            ])
         self.clear_scene()
 
     def result(self):
@@ -128,14 +124,6 @@ class Lightness(VoiceoverScene):
         self.clear_scene()
 
     def limits(self):
-        head = heading(r"Where edges are not enough")
-        rows = rows_of([
-            (r"the same edges can be a shadow, \ a stain or a fold: \ lightness depends on what the edge is taken to be", WHITE),
-            (r"Gilchrist, \ 1977: \ change only the apparent depth of a surface, \ and its lightness changes", LIKE),
-            (r"Knill and Kersten, \ 1991: \ the same shading, \ seen as a curved surface or a flat one, \ changes lightness", LIKE),
-            (r"so lightness is inference about the scene, \ not filtering of the image", POST),
-            (r"retinex is a good first model, \ and the dress of Part 13 was the same problem in colour", PRIOR),
-        ], 12.6, 28, 0.38).move_to([0, -0.1, 0])
         with self.voiceover(
             "Retinex is a good first model. It isn't the whole story. <bookmark mark='a'/> The same edge in an image "
             "could be the border of a shadow, a stain on a surface, or a fold where a surface turns away from the "
@@ -148,8 +136,12 @@ class Lightness(VoiceoverScene):
             "a filter on the image. <bookmark mark='e'/> The dress, at the end of Part 13, was the same problem in "
             "colour: one image, two theories of the light, two sets of surfaces."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("outage"), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"a good first model, not the whole story"),
+                B.Panel(B.pair(B.pic("two_paths"), B.pic("eye"), h=2.6, w=3.6, buff=0.7), r"a shadow, a stain, or a fold?"),
+                B.Panel(B.then(B.pair(B.table_(2.4, 1.6)), B.pair(B.pic("light_bulb"))), r"1977: change its depth, and it changes shade"),
+                B.Panel(B.pair(D.cylinder(1.4), B.say_(r"$\neq$", "#B79CFF"), D.slide(2.4), h=2.2, w=3.0, buff=0.6), r"same shading, curved or flat"),
+                B.Panel(B.pair(D.house(1.6), D.sun(1.0), B.pic("brain"), h=2.2, w=3.0, buff=0.6), r"the whole scene at once"),
+                B.Panel(B.pair(D.tshirt(1.8), B.say_(r"$\neq$", "#48D6C8"), D.tshirt(1.8), h=2.2, w=3.0, buff=0.6), r"the dress was the same problem, in colour"),
+            ])
         self.clear_scene()

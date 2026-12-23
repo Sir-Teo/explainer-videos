@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.psychology.psych16.common import *  # noqa: F403
@@ -80,14 +83,6 @@ class Constraints(VoiceoverScene):
         self.clear_scene()
 
     def misbehavior(self):
-        head = heading(r"The misbehaviour of organisms")
-        rows = rows_of([
-            (r"the Brelands, \ Skinner's students, \ trained thousands of animals for shows and advertisements", WHITE),
-            (r"a raccoon paid to drop coins in a box began rubbing them together, \ as raccoons rub food", INHIB),
-            (r"pigs carrying tokens to a bank began rooting them along the ground", INHIB),
-            (r"the reinforced act drifted toward the animal's natural food behaviour: \ ``instinctive drift''", US),
-            (r"preparedness: \ some links are learned easily, \ like fear of snakes; \ others hardly at all", YOU),
-        ], 12.4, 28, 0.4).move_to([0, -0.1, 0])
         tag = historical_tag(archive.BRELAND_1961.cite)
         with self.voiceover(
             "The same lesson came from the most practical animal trainers of their day. <bookmark mark='a'/> Keller "
@@ -101,10 +96,14 @@ class Constraints(VoiceoverScene):
             "called the general idea preparedness. Evolution makes some links easy to learn, like fear of snakes or "
             "of heights, and others hard, which is why phobias of electrical sockets are rare."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(D.tv(2.4), B.pic("pigeon"), B.pic("dog"), h=2.2, w=3.0, buff=0.6), r"the most practical trainers of their day"),
+                B.Panel(B.pair(D.person(2.4), B.pic("lever"), h=2.6, w=3.6, buff=0.7), r"the Brelands, students of Skinner"),
+                B.Panel(B.then(B.pair(D.coin_stack(3, 0.3)), B.pair(B.crossed(D.shoebox(1.8)), B.pic("hand"))), r"a raccoon that wouldn't let go of its coins"),
+                B.Panel(B.pair(D.pig(2.4), D.coin(), h=2.6, w=3.6, buff=0.7), r"pigs that rooted their tokens in the dirt"),
+                B.Panel(B.pair(B.pic("repeat"), B.pic("bear"), h=2.6, w=3.6, buff=0.7), r"behaviour drifted back to the species' own"),
+                B.Panel(B.row(B.named(B.pair(B.pic("explosion")), r"easy to fear", size=40), B.named(B.pair(B.crossed(D.battery(1.6))), r"hard to fear", size=40), buff=0.9), r"snakes and heights, but not sockets"),
+            ], tag=tag)
         self.clear_scene()
 
     def watching(self):

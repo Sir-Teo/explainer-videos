@@ -1354,6 +1354,45 @@ def owl():
     return g.add(p([(-0.28, 0.5), (0.28, 0.5), (0, -0.15)], O, 0, O))
 
 
+def dog():
+    fur, dark = "#C98F5A", "#8A5A34"
+    return VGroup(CubicBezier([-2.0, 0.2, 0], [-2.9, 0.5, 0], [-2.9, 1.3, 0], [-2.5, 1.7, 0], stroke_color=fur, stroke_width=20),
+                  *[r(x, -1.6, 0.5, 1.7, fur, rad=0.2) for x in (-1.7, -1.05, 0.45, 1.05)],
+                  r(-0.35, -0.35, 3.6, 1.7, fur, rad=0.75), p([(0.7, 0.2), (0.8, 1.4), (1.9, 1.3), (1.45, 0.1), (1.2, -0.3)], fur, 0, fur),
+                  r(1.75, 1.35, 1.7, 1.45, fur, rad=0.6), r(2.6, 1.05, 1.3, 0.8, fur, rad=0.35),
+                  Ellipse(width=0.65, height=1.4, stroke_width=0, fill_color=dark, fill_opacity=1).rotate(-0.2).move_to([1.15, 1.25, 0]),
+                  c(3.15, 1.25, 0.22, BG), c(2.05, 1.6, 0.14, BG), r(1.25, 0.35, 0.95, 0.24, R, rad=0.1))
+
+
+def stop_sign():
+    a = np.arange(8) * PI / 4 + PI / 8
+    g = VGroup(r(0, -2.0, 0.28, 2.6, L), p([(2.0 * np.cos(t), 0.7 + 2.0 * np.sin(t)) for t in a], W, 0, W),
+               p([(1.8 * np.cos(t), 0.7 + 1.8 * np.sin(t)) for t in a], R, 0, "#D6303A"))
+    return g.add(Text("STOP", weight=BOLD, color=W, font_size=64).set(width=2.7).move_to([0, 0.7, 0]))
+
+
+def bump_dent():
+    """Two discs shaded the opposite way round: lit from above, one is a bump and the other a dent."""
+    g = VGroup()
+    for x, up in ((-1.7, True), (1.7, False)):
+        d = Circle(radius=1.45, stroke_width=0)
+        d.set_fill(["#EEF1F5", "#3B424E"] if up else ["#3B424E", "#EEF1F5"], opacity=1).set_sheen_direction(DOWN)
+        g.add(d.move_to([x, 0, 0]))
+    return g
+
+
+def face():
+    skin, hair = "#F0C29A", "#5A3A28"
+    g = VGroup(Ellipse(width=4.2, height=4.6, stroke_width=0, fill_color=hair, fill_opacity=1).move_to([0, 0.45, 0]),
+               Ellipse(width=3.5, height=4.4, stroke_width=0, fill_color=skin, fill_opacity=1).move_to([0, -0.2, 0]),
+               Arc(radius=0.85, start_angle=PI + 0.45, angle=PI - 0.9, stroke_color="#B5483F", stroke_width=13).move_to([0, -1.45, 0]),
+               p([(0.05, 0.3), (-0.25, -0.65), (0.15, -0.65)], "#C98F68", 8))
+    for sx in (-1, 1):
+        g.add(Ellipse(width=0.85, height=0.55, stroke_width=0, fill_color=W, fill_opacity=1).move_to([0.8 * sx, 0.35, 0]),
+              c(0.8 * sx, 0.35, 0.22, BG), ln((0.8 * sx - 0.45, 0.95), (0.8 * sx + 0.45, 0.95), hair, 11))
+    return g
+
+
 def marshmallow():
     return VGroup(Ellipse(width=5.4, height=1.3, stroke_width=0, fill_color=L, fill_opacity=1).move_to([0, -1.5, 0]),
                   r(0, -0.35, 2.4, 2.1, W, rad=0.5), Ellipse(width=2.4, height=0.8, stroke_width=0, fill_color="#D9DEE6", fill_opacity=1).move_to([0, 0.6, 0]))

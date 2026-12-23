@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.psychology.psych16.common import *  # noqa: F403
@@ -83,14 +86,6 @@ class Effect(VoiceoverScene):
         self.clear_scene()
 
     def watson(self):
-        head = heading(r"Behaviourism, \ 1913")
-        rows = rows_of([
-            (r"John B. Watson: \ psychology should study behaviour, \ not consciousness", WHITE),
-            (r"its goal: \ to predict and control behaviour, \ by the methods of Pavlov and Thorndike", CS),
-            (r"and a bold claim: \ fears, \ loves and habits are conditioned, \ and could be conditioned differently",
-             US),
-            (r"for forty years, \ much of American psychology followed him", GREY_A),
-        ], 12.4, 30, 0.42).move_to([0, -0.1, 0])
         with self.voiceover(
             "In 1913 John Watson published a manifesto. <bookmark mark='a'/> Psychology, he said, should give up "
             "studying consciousness by introspection, the method of Part 1, and study behaviour instead. "
@@ -100,37 +95,16 @@ class Effect(VoiceoverScene):
             "years much of American psychology followed him. To show the claim in action, he ran one experiment on "
             "one baby."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.book(1.8), B.say_(r"1913", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"Watson's manifesto"),
+                B.Panel(B.pair(B.crossed(B.pic("brain")), D.magnifier(), B.pic("hand"), h=2.2, w=3.0, buff=0.6), r"stop looking inward; study behaviour"),
+                B.Panel(B.pair(B.pic("crystal"), B.pic("lever"), h=2.6, w=3.6, buff=0.7), r"its goal: predict it, and control it"),
+                B.Panel(B.then(B.pair(B.pic("heart")), B.pair(B.pic("repeat"))), r"emotions are learned, so can be relearned"),
+                B.Panel(B.row(B.pic("steps"), B.named(B.pair(B.say_(r"40", "#FF9F43")), r"years", size=40), buff=0.9), r"much of American psychology followed"),
+            ])
         self.clear_scene()
 
     def albert(self):
-        p = archive.WATSON_RAYNER_1920.data
-        head = heading(r"Little Albert, \ as the notes record it")
-        steps = [
-            (r"about 9 months", r"a white rat, \ a rabbit, \ a dog, \ masks, \ cotton wool: \ no fear", WHITE),
-            (r"8 months 26 days", r"a hammer on a steel bar behind his head: \ startle, \ then crying", US),
-            (r"11 months 3 days", r"the rat, \ and as he touches it, \ the bar is struck: \ twice", INHIB),
-            (r"11 months 10 days", r"five more pairings; \ seven in all; \ now he cries at the rat alone", INHIB),
-            (r"11 months 15 days", r"a rabbit, \ a dog, \ a fur coat, \ a Santa Claus mask: \ fear; \ his blocks: "
-                                   r"\ none", CS),
-            (r"1 year 21 days", r"weaker, \ but still there; \ he leaves the hospital that day; \ no attempt to "
-                                r"remove the fear", GREY_A),
-        ]
-        rows = VGroup()
-        for when, what, col in steps:
-            w = label(when, font_size=24, color=col)
-            t = wrapped_label(what, 8.6, 25, WHITE if col is GREY_A else col)
-            rows.add(VGroup(w, t))
-        for r in rows:
-            r[0].move_to([-4.6, 0, 0], aligned_edge=LEFT)
-            r[1].move_to([-1.6, 0, 0], aligned_edge=LEFT)
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.32).move_to([0, -0.1, 0])
-        for r in rows:
-            r[1].align_to(rows[0][1], LEFT)
-        keep_in_frame(rows)
         tag = historical_tag(archive.WATSON_RAYNER_1920.cite)
         with self.voiceover(
             "The experiment is famous, and the version most people know isn't quite the one in the paper, so here are "
@@ -144,20 +118,18 @@ class Effect(VoiceoverScene):
             "<bookmark mark='f'/> A month later it was weaker but still there. That day Albert left the hospital, and "
             "the experimenters noted that they had lost the chance to remove the fear. Nobody did."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcdef", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.pair(D.book(1.8), B.pic("quill"), h=2.6, w=3.6, buff=0.7), r"the experiment, from their own notes"),
+                B.Panel(B.pair(B.pic("rat"), B.pic("dog"), B.pic("mask"), B.pic("shield_check"), h=1.9, w=2.6, buff=0.45), r"at nine months, he feared none of these"),
+                B.Panel(B.then(B.pair(B.pic("speaker")), B.pair(B.pic("cradle"))), r"a hammer on a steel bar made him cry"),
+                B.Panel(B.pair(B.pic("rat"), B.say_(r"$+$", "#FF9F43"), B.pic("speaker"), h=2.2, w=3.0, buff=0.6), r"at eleven months: the rat, and the noise"),
+                B.Panel(B.then(B.pair(B.pic("rat"), B.say_(r"$\times 7$", "#B79CFF")), B.pair(B.pic("cradle"))), r"after seven, he cried at the rat alone"),
+                B.Panel(B.then(B.pair(B.pic("rat")), B.pair(B.pic("dog"), B.pic("mask"))), r"five days on, the fear had spread"),
+                B.Panel(B.pair(D.hospital(2.6), B.crossed(B.pic("calendar")), h=2.6, w=3.6, buff=0.7), r"he left the hospital, and nobody undid it"),
+            ], tag=tag)
         self.wait(1.0)
         self.clear_scene()
-        head = heading(r"And as it was retold")
-        rows = rows_of([
-            (r"one infant; \ notes and a film; \ no measure that a second observer scored", WHITE),
-            (r"in textbooks the result grew: \ more objects, \ stronger fear, \ even a cure that never happened "
-             r"\ (Harris, \ 1979)", INHIB),
-            (r"who Albert was is still disputed: \ two candidates, \ one who died at six, \ one who lived to 87", GREY_A),
-            (r"a demonstration, \ and an ethical lesson; \ the Ledger's row is in chapter thirteen", YOU),
-        ], 12.4, 28, 0.4).move_to([0, -0.1, 0])
         tag = published_tag(archive.HARRIS_1979.cite)
         with self.voiceover(
             "So what does it show? <bookmark mark='a'/> One infant, with the results kept as notes and a film, and no "
@@ -169,8 +141,12 @@ class Effect(VoiceoverScene):
             "lesson in what research ethics now forbids. It isn't evidence for a theory of phobias. The Ledger has "
             "its row."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.magnifier(), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"so what does it show?"),
+                B.Panel(B.pair(B.say_(r"$n = 1$", "#FF7A7A"), D.film_roll(), h=2.6, w=3.6, buff=0.7), r"one infant, some notes and a film"),
+                B.Panel(B.then(B.pair(D.book(1.8)), B.pair(D.book(1.8), B.pic("megaphone"))), r"in textbooks, the story grew"),
+                B.Panel(B.pair(B.pic("cradle"), B.say_("?", "#B79CFF"), B.pic("cradle"), h=2.6, w=3.6, buff=0.7), r"even who he was is disputed"),
+                B.Panel(B.pair(B.pic("clipboard"), D.scales(), h=2.6, w=3.6, buff=0.7), r"a demonstration, and a lesson in ethics"),
+            ], tag=tag)
         self.clear_scene()

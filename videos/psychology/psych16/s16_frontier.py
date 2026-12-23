@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych16.common import *  # noqa: F403
 
 
@@ -20,22 +23,6 @@ class Frontier(VoiceoverScene):
         self.clear_scene()
 
     def solid(self):
-        head = heading(r"What is solid, \ and what is argued")
-        left = rows_of([
-            (r"what is solid", MODEL),
-            (r"acquisition, \ extinction, \ recovery and renewal", WHITE),
-            (r"learning tracks contingency and prediction error", WHITE),
-            (r"schedules, \ matching, \ and taste aversion", WHITE),
-            (r"extinction is new learning, \ bound to context", WHITE),
-        ], 5.6, 26, 0.3)
-        right = rows_of([
-            (r"what is argued", BAD),
-            (r"how reliable blocking is", WHITE),
-            (r"links or computed rates of reward", WHITE),
-            (r"whether human conditioning is reasoning", WHITE),
-            (r"whether a fear memory can be rewritten", WHITE),
-        ], 5.6, 26, 0.3)
-        g = VGroup(left, right).arrange(RIGHT, buff=0.8, aligned_edge=UP).move_to([0, 0.4, 0])
         with self.voiceover(
             "Here's where things stand. <bookmark mark='a'/> Solid: acquisition, extinction, spontaneous recovery and "
             "renewal; learning that follows contingency and prediction error; the signatures of schedules, the "
@@ -44,22 +31,14 @@ class Frontier(VoiceoverScene):
             "whether conditioning in people is really reasoning; and whether a fear memory can be rewritten. The last "
             "three are the frontier."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(left[0]), FadeIn(right[0]))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r) for r in left[1:]], lag_ratio=0.8), run_time=5.0)
-            vo.wait_until("b")
-            self.play(LaggedStart(*[FadeIn(r) for r in right[1:]], lag_ratio=0.8), run_time=5.0)
+            B.storyboard(self, vo, "ab", [
+                B.Panel(B.pic("two_paths"), r"where things stand"),
+                B.Panel(B.row(B.named(B.pair(B.pic("shield_check")), r"solid", size=40), B.pic("repeat"), B.pic("explosion"), D.burger(1.6), buff=0.9), r"recovery, prediction error, schedules, taste"),
+                B.Panel(B.row(B.named(B.pair(B.pic("two_chairs")), r"argued", size=40), B.pic("lock"), B.pic("links"), B.pic("brain"), buff=0.9), r"blocking, links or rates, reasoning, rewriting"),
+            ])
         self.clear_scene()
 
     def propositions(self):
-        head = heading(r"Links, \ or beliefs?")
-        rows = rows_of([
-            (r"2009: \ Mitchell, \ De Houwer and Lovibond: \ in people, \ associative learning is propositional", WHITE),
-            (r"tell people a tone will be followed by a shock, \ and they fear it before any pairing", INHIB),
-            (r"blocking in people depends on whether they believe the causes add up", CS),
-            (r"and people who cannot report the contingency show little conditioning", US),
-            (r"the reply: \ automatic links exist too; \ the debate is about which system does what", GREY_A),
-        ], 12.4, 28, 0.4).move_to([0, -0.1, 0])
         tag = published_tag(archive.MITCHELL_2009.cite)
         with self.voiceover(
             "The first question is what conditioning is, in people. <bookmark mark='a'/> In 2009 Chris Mitchell, Jan "
@@ -72,22 +51,17 @@ class Frontier(VoiceoverScene):
             "automatic learning plainly exists too, in animals and in fast human responses. The live question is "
             "which system does what."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(D.person(2.4), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"what is conditioning, in people?"),
+                B.Panel(B.pair(B.crossed(B.pic("links")), B.pic("light_bulb"), h=2.6, w=3.6, buff=0.7), r"2009: not links, but beliefs"),
+                B.Panel(B.then(B.pair(B.pic("speech")), B.pair(B.pic("explosion"))), r"told about the shock, they fear the tone at once"),
+                B.Panel(B.then(B.pair(B.pic("speech")), B.pair(B.pic("lock"))), r"change the instructions, and blocking changes"),
+                B.Panel(B.pair(B.crossed(B.pic("speech")), B.crossed(B.pic("brain")), h=2.6, w=3.6, buff=0.7), r"those who can't say it show little learning"),
+                B.Panel(B.pair(B.pic("rat"), B.pic("clock"), B.say_("?", "#48D6C8"), h=2.2, w=3.0, buff=0.6), r"the reply: automatic learning exists too"),
+            ], tag=tag)
         self.clear_scene()
 
     def causes(self):
-        head = heading(r"Extinction as inference about hidden causes")
-        rows = rows_of([
-            (r"2010: \ Gershman, \ Blei and Niv: \ the animal asks which hidden cause is producing what it sees", WHITE),
-            (r"a sudden change, \ shocks to none: \ probably a new cause, \ so a new memory; \ the old one survives",
-             INHIB),
-            (r"and when the old context returns, \ so can the old cause: \ renewal, \ recovery", CONTEXT),
-            (r"a prediction: \ extinguish gradually, \ thinning the shocks, \ and the old memory is revised instead", YOU),
-            (r"in rats, \ gradual extinction reduced the return of fear; \ tests in people are under way", CR),
-        ], 12.4, 28, 0.4).move_to([0, -0.1, 0])
         tag = published_tag(archive.GERSHMAN_2010.cite)
         with self.voiceover(
             "The second is a new account of why extinction doesn't erase. <bookmark mark='a'/> In 2010 Sam Gershman, "
@@ -101,21 +75,17 @@ class Frontier(VoiceoverScene):
             "of filing a new one. <bookmark mark='e'/> In rats, gradual extinction did reduce the return of fear. "
             "Whether it helps patients is being tested."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.crossed(B.pic("snip")), B.pic("brain"), h=2.6, w=3.6, buff=0.7), r"why doesn't extinction erase?"),
+                B.Panel(B.then(B.pair(B.pic("hollow_mask")), B.pair(B.pic("shock"), B.say_("?", "#FF7A7A"))), r"which hidden cause is behind this?"),
+                B.Panel(B.then(B.pair(B.pic("outage")), B.pair(B.pic("two_docs"))), r"it stops abruptly: a new world, a new memory"),
+                B.Panel(B.then(B.pair(D.house(1.6)), B.pair(B.pic("repeat"))), r"the old place brings the old one back"),
+                B.Panel(B.then(B.pair(B.pic("decay")), B.pair(B.pic("quill"))), r"stop slowly: the same world, and a revised memory"),
+                B.Panel(B.pair(B.pic("rat"), B.pic("shield_check"), D.person(2.4), B.say_("?", "#48D6C8"), h=1.9, w=2.4), r"it worked in rats; patients are being tested"),
+            ], tag=tag)
         self.clear_scene()
 
     def rewrite(self):
-        head = heading(r"Can a fear memory be rewritten?")
-        rows = rows_of([
-            (r"a retrieved memory may become briefly changeable before it is stored again: \ reconsolidation", WHITE),
-            (r"2010: \ remind people of a fear, \ then extinguish within hours, \ and the fear stayed gone a year "
-             r"later", CR),
-            (r"replications have been mixed: \ some labs find it, \ others not", INHIB),
-            (r"if it holds, \ extinction could erase rather than compete; \ memory's rewriting is Part 21", YOU),
-        ], 12.4, 28, 0.42).move_to([0, -0.1, 0])
         tag = published_tag(archive.SCHILLER_2010.cite)
         with self.voiceover(
             "The last question is the most hopeful. <bookmark mark='a'/> When a memory is retrieved, it may become "
@@ -127,8 +97,11 @@ class Frontier(VoiceoverScene):
             "rewrite a fear rather than compete with it. How memories are rewritten each time they're used is "
             "Part 21."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("heart"), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"the most hopeful question"),
+                B.Panel(B.then(B.pair(B.pic("lock")), B.pair(B.pic("quill"))), r"recalled, a memory may briefly open"),
+                B.Panel(B.pair(B.pic("speech"), B.pic("clock"), B.crossed(B.pic("explosion")), h=2.2, w=3.0, buff=0.6), r"2010: remind, extinguish, and no fear returned"),
+                B.Panel(B.pair(B.pic("two_paths"), D.flask(), B.say_("?", "#B79CFF"), h=2.2, w=3.0, buff=0.6), r"some laboratories find it, others don't"),
+                B.Panel(B.pair(B.pic("quill"), B.pic("brain"), h=2.6, w=3.6, buff=0.7), r"a fear rewritten, not outcompeted?"),
+            ], tag=tag)
         self.clear_scene()

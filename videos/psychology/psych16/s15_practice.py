@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych16.common import *  # noqa: F403
 
 
@@ -21,17 +24,6 @@ class Practice(VoiceoverScene):
         self.clear_scene()
 
     def exposure(self):
-        head = heading(r"Exposure therapy is extinction")
-        rows = rows_of([
-            (r"a phobia or a trauma memory: \ a cue that predicts danger, \ and avoidance that keeps the "
-             r"prediction from being tested", WHITE),
-            (r"exposure: \ meet the cue, \ repeatedly, \ without the feared outcome; \ the prediction error does "
-             r"the work", CR),
-            (r"among the best-supported treatments for anxiety disorders \ (Parts 40 and 42)", CS),
-            (r"but extinction is bound to context, \ so fear returns: \ renewal, \ recovery, \ relapse", INHIB),
-            (r"so therapists now vary the places, \ times and cues, \ and aim to violate expectations, \ not just "
-             r"to calm", YOU),
-        ], 12.4, 28, 0.38).move_to([0, -0.1, 0])
         with self.voiceover(
             "The most important use of conditioning is in treating fear. <bookmark mark='a'/> A phobia, or the fear "
             "after a trauma, behaves like a conditioned response: a cue predicts danger, and avoiding the cue keeps "
@@ -44,22 +36,17 @@ class Practice(VoiceoverScene):
             "at different times, with varied cues, and arrange sessions to violate the patient's predictions as "
             "strongly as possible, rather than simply to bring the fear down."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("heart"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"the most important use: treating fear"),
+                B.Panel(B.then(B.pair(B.pic("explosion")), B.pair(B.crossed(D.person(2.4)))), r"avoid it, and the fear is never tested"),
+                B.Panel(B.then(B.pair(D.person(2.4)), B.pair(B.pic("explosion"), B.pic("repeat"))), r"meet it again and again, and nothing happens"),
+                B.Panel(B.pair(B.pic("clipboard"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"among the best-supported treatments"),
+                B.Panel(B.pair(D.stethoscope(2.0), B.say_(r"$\neq$", "#FF9F43"), D.house(1.6), h=2.2, w=3.0, buff=0.6), r"calm in the clinic, afraid at home"),
+                B.Panel(B.pair(B.pic("world"), B.pic("calendar"), B.pic("shuffle"), h=2.2, w=3.0, buff=0.6), r"so practise in many places and times"),
+            ])
         self.clear_scene()
 
     def training(self):
-        head = heading(r"Training animals, \ and wards")
-        rows = rows_of([
-            (r"the clicker: \ a sound paired with food becomes a reward that can be delivered at the exact moment", CS),
-            (r"shaping by successive approximation, \ in zoos, \ guide-dog schools and laboratories", CR),
-            (r"reward-based training now preferred to punishment, \ which teaches fear of the trainer", US),
-            (r"token economies: \ psychiatric wards in the 1960s paid patients in tokens for self-care and work", WHITE),
-            (r"they changed behaviour on the ward, \ and often not after discharge; \ and raised hard questions of "
-             r"consent", INHIB),
-        ], 12.4, 28, 0.38).move_to([0, -0.1, 0])
         with self.voiceover(
             "Skinner's methods are everywhere animals are trained. <bookmark mark='a'/> A clicker is a conditioned "
             "reinforcer: a sound paired with food until the sound itself rewards, and unlike food it can be "
@@ -72,24 +59,17 @@ class Practice(VoiceoverScene):
             "discharge, where nobody paid tokens, and the practice raised hard questions about consent that helped "
             "shape today's rules for patients' rights."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("dog"), D.trophy(2.0), h=2.6, w=3.6, buff=0.7), r"wherever animals are trained"),
+                B.Panel(B.pair(B.pic("speaker"), B.say_(r"$=$", "#FF7A7A"), D.burger(1.8), h=2.2, w=3.0, buff=0.6), r"a click: a reward at the exact instant"),
+                B.Panel(B.pair(B.pic("steps"), B.pic("fish"), B.pic("dog"), h=2.2, w=3.0, buff=0.6), r"small steps, closer and closer"),
+                B.Panel(B.pair(B.crossed(B.pic("shock")), D.burger(1.8), h=2.6, w=3.6, buff=0.7), r"punishment teaches fear of the trainer"),
+                B.Panel(B.pair(D.hospital(2.6), D.coin_stack(3, 0.3), h=2.6, w=3.6, buff=0.7), r"the 1960s: wards that paid in tokens"),
+                B.Panel(B.pair(B.pic("decay"), D.scales(), h=2.6, w=3.6, buff=0.7), r"it faded outside, and raised hard questions"),
+            ])
         self.clear_scene()
 
     def cm(self):
-        p = archive.PRENDERGAST_2006.data
-        head = heading(r"Contingency management for addiction")
-        rows = rows_of([
-            (r"a clean urine test earns a voucher or a draw for a prize, \ immediately, \ every time", WHITE),
-            (rf"a meta-analysis of {p['comparisons']} comparisons: \ $d$ = {p['d']:.2f} on average; \ about "
-             rf"{p['d_cocaine']:.2f} for cocaine and {p['d_opiates']:.2f} for opiates", CR),
-            (rf"prize-based programmes: \ $d$ = {p['prize_end']:.2f} at the end of treatment, \ "
-             rf"{p['prize_3mo']:.2f} three months on, \ none detectable at six", US),
-            (r"among the strongest treatments for stimulant use, \ and among the least used: \ paying people is "
-             r"unpopular", YOU),
-        ], 12.4, 28, 0.4).move_to([0, -0.1, 0])
         tag = published_tag(archive.PRENDERGAST_2006.cite)
         with self.voiceover(
             "The plainest application of the law of effect is in treating addiction. <bookmark mark='a'/> In "
@@ -102,24 +82,16 @@ class Practice(VoiceoverScene):
             "methamphetamine, where no medicine works well, it's among the strongest treatments there are, and among "
             "the least used, because paying people not to take drugs strikes many as wrong."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.trophy(2.0), B.pic("heart"), h=2.6, w=3.6, buff=0.7), r"the plainest use of the law of effect"),
+                B.Panel(B.then(B.pair(D.vial(1.8), B.pic("shield_check")), B.pair(D.trophy(1.8))), r"a clean test, a reward, at once"),
+                B.Panel(B.row(B.pic("forest"), B.named(B.pair(B.say_(r"0.4", "#4CD98A")), r"standard deviations", size=40), buff=0.9), r"47 comparisons: a real average effect"),
+                B.Panel(B.bars([(0.46, r"0.46", r"at the end", "#B79CFF"), (0.33, r"0.33", r"three months", "#FF9F43"), (0, r"0", r"six months", "#48D6C8")], width=1.5, buff=1.6, size=48), r"it fades when the rewards stop"),
+                B.Panel(B.pair(D.scales(), B.say_("?", "#FF9F43"), h=2.6, w=3.6, buff=0.7), r"among the strongest, and least used"),
+            ], tag=tag)
         self.clear_scene()
 
     def loot(self):
-        p = archive.ZENDLE_CAIRNS_2018.data
-        head = heading(r"Variable ratios, \ for sale")
-        rows = rows_of([
-            (r"a loot box: \ pay, \ and receive a random prize; \ sometimes a rare one", WHITE),
-            (r"a variable-ratio schedule, \ chapter three's highest and most persistent rate", US),
-            (r"plus near-misses, \ celebratory sounds and lights: \ conditioned reinforcers", CS),
-            (rf"{num(p['gamers'])} gamers surveyed: \ spending on loot boxes tracked problem gambling, \ "
-             rf"$\eta^2$ = {p['eta2_loot']:.3f}; \ other in-game spending far less", INHIB),
-            (r"a survey cannot say which causes which; \ some countries regulate loot boxes as gambling; \ Part 52",
-             GREY_A),
-        ], 12.4, 28, 0.38).move_to([0, -0.1, 0])
         tag = published_tag(archive.ZENDLE_CAIRNS_2018.cite)
         with self.voiceover(
             "And conditioning is used on all of us. <bookmark mark='a'/> In many video games you can pay for a loot "
@@ -132,8 +104,12 @@ class Practice(VoiceoverScene):
             "the boxes cause gambling problems or attract people who already have them. Some countries now treat "
             "paid loot boxes as gambling. How products are designed around minds is Part 52."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(D.controller(2.4), D.person(2.4), h=2.6, w=3.6, buff=0.7), r"conditioning, used on all of us"),
+                B.Panel(B.then(B.pair(D.coin_stack(3, 0.3)), B.pair(D.parcel(1.8, "#B79CFF"), B.say_("?", "#FF7A7A"))), r"pay for a random prize"),
+                B.Panel(B.pair(B.pic("lever"), B.pic("dice"), h=2.6, w=3.6, buff=0.7), r"the schedule that hooks hardest"),
+                B.Panel(B.pair(B.pic("bell_ring"), B.pic("light_bulb"), D.chip_stack(), h=2.2, w=3.0, buff=0.6), r"sounds, lights and near-misses"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"$7{,}000+$", "#FF9F43")), r"gamers", size=40), B.pic("scatter"), buff=0.9), r"more loot boxes, more problem gambling"),
+                B.Panel(B.pair(B.pic("two_paths"), B.say_("?", "#48D6C8"), D.gavel(), h=2.2, w=3.0, buff=0.6), r"cause or attraction? some countries act"),
+            ], tag=tag)
         self.clear_scene()

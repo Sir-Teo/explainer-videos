@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.psychology.psych14.common import *  # noqa: F403
@@ -89,13 +92,6 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def question(self):
-        head = heading(r"Seeing is a bet")
-        rows = rows_of([
-            (r"the image on the retina does not fix the world: \ many scenes could have made it", LIKE),
-            (r"so the visual system must guess, \ using what it knows about how worlds usually are", PRIOR),
-            (r"Helmholtz, \ 1867: \ unconscious inference", WHITE),
-            (r"today's question: \ what is the bet, \ and how good is it?", YOU),
-        ], 11.8, 32, 0.45).move_to([0, -0.2, 0])
         with self.voiceover(
             "The image on the back of your eye doesn't fix the world in front of it. <bookmark mark='a'/> Many "
             "different scenes could have produced exactly the same image. <bookmark mark='b'/> So the visual system has "
@@ -105,10 +101,13 @@ class Hook(VoiceoverScene):
             "<bookmark mark='d'/> Today's question: what exactly is the bet, and how good is it? The surprising answer "
             "is that in some cases we can write down the best possible bet, and people come remarkably close to it."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(rows[0], shift=RIGHT * 0.15))
-            for m, r in zip("bcd", rows[1:]):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("eye"), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"seeing is a bet"),
+                B.Panel(B.then(B.pair(B.pic("crowd_dots")), B.pair(B.pic("eye"))), r"many scenes, one image"),
+                B.Panel(B.then(B.pair(B.pic("eye"), D.sun(1.0)), B.pair(B.pic("crystal"))), r"it guesses, from how worlds usually are"),
+                B.Panel(B.pair(D.book(1.8), B.say_(r"1867", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"Helmholtz: unconscious inference"),
+                B.Panel(B.pair(B.pic("dice"), B.pic("target"), B.say_("?", "#FF9F43"), h=2.2, w=3.0, buff=0.6), r"what's the bet, and how good is it?"),
+            ])
         self.clear_scene()
 
     def part(self):

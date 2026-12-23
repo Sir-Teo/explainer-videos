@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.psychology.psych14.common import *  # noqa: F403
@@ -24,19 +27,6 @@ class Cues(VoiceoverScene):
         self.clear_scene()
 
     def rule(self):
-        head = heading(r"Two cues, \ one estimate")
-        lines = VGroup(
-            MathTex(r"\hat s_V \sim N(s, \sigma_V^2), \qquad \hat s_H \sim N(s, \sigma_H^2)", font_size=42),
-            MathTex(r"\hat s = w_V\,\hat s_V + w_H\,\hat s_H, \qquad w_V = \frac{1/\sigma_V^2}{1/\sigma_V^2 + 1/\sigma_H^2}",
-                    font_size=42, color=POST),
-            MathTex(r"\sigma^2 = \frac{\sigma_V^2\,\sigma_H^2}{\sigma_V^2 + \sigma_H^2} \;\le\; \min(\sigma_V^2, \sigma_H^2)",
-                    font_size=42, color=POST),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.5).move_to([0, 1.0, 0])
-        rows = rows_of([
-            (r"the same two formulas: \ a cue is just a measurement, \ and the other cue acts as its prior", WHITE),
-            (r"two predictions from single-cue data alone: \ the weights, \ and the combined precision", WORLD),
-            (r"with a flat prior this is also the maximum-likelihood estimate, \ and the best unbiased one", GREY_A),
-        ], 12.4, 28, 0.3).to_edge(DOWN, buff=0.7)
         with self.voiceover(
             "Suppose you look at an object and hold it at the same time. Vision gives an estimate of its height, "
             "with some noise; touch gives another, with different noise. <bookmark mark='a'/> Write them as two "
@@ -50,17 +40,14 @@ class Cues(VoiceoverScene):
             "is the maximum-likelihood estimate, and among unbiased averages of the two cues the one with the least "
             "variance."
         ) as vo:
-            self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(Write(lines[0]))
-            vo.wait_until("b")
-            self.play(Write(lines[1]), FadeIn(rows[0]))
-            vo.wait_until("c")
-            self.play(Write(lines[2]))
-            vo.wait_until("d")
-            self.play(FadeIn(rows[1]))
-            vo.wait_until("e")
-            self.play(FadeIn(rows[2]))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("eye"), B.say_(r"$+$", "#5AC8FA"), B.pic("hand"), h=2.2, w=3.0, buff=0.6), r"look at it, and hold it"),
+                B.Panel(MathTex(r"x_V \sim N(s, \sigma_V^2) \qquad x_H \sim N(s, \sigma_H^2)", font_size=84, color="#5AC8FA"), r"two noisy measurements of one height"),
+                B.Panel(MathTex(r"\hat s = w_V\,x_V + w_H\,x_H, \quad w \propto \tfrac{1}{\sigma^2}", font_size=92, color="#4CD98A"), r"the more precise sense weighs more"),
+                B.Panel(MathTex(r"\frac{1}{\sigma^2} = \frac{1}{\sigma_V^2} + \frac{1}{\sigma_H^2}", font_size=110, color="#FF9F43"), r"together, better than either"),
+                B.Panel(B.pair(B.pic("crystal"), D.scales(), h=2.6, w=3.6, buff=0.7), r"measure each alone, and predict both"),
+                B.Panel(B.pair(B.pic("shield_check"), B.pic("target"), h=2.6, w=3.6, buff=0.7), r"the best average there is"),
+            ])
         self.clear_scene()
 
     def experiment(self):
@@ -223,13 +210,6 @@ class Cues(VoiceoverScene):
         self.clear_scene()
 
     def limits(self):
-        head = heading(r"How optimal is optimal?")
-        rows = rows_of([
-            (r"near-optimal combination has been found for many pairs of cues and senses", POST),
-            (r"children: \ until about eight to ten, \ one sense dominates where adults combine \ (Gori and colleagues, \ 2008)", WORLD),
-            (r"2018: \ Rahnev and Denison list many departures from optimality, \ in many tasks", BAD),
-            (r"a model can be fitted after the fact to almost anything: \ what makes it a test is the advance prediction", PRIOR),
-        ], 12.6, 28, 0.4).move_to([0, -0.1, 0])
         tag = published_tag(archive.RAHNEV_DENISON_2018.cite)
         with self.voiceover(
             "How far does the optimal observer go? <bookmark mark='a'/> Reliability-weighted combination has been found "
@@ -243,8 +223,11 @@ class Cues(VoiceoverScene):
             "any data after the fact. What made Ernst and Banks a real test is that the prediction was made in "
             "advance, from separate measurements, with nothing left to adjust."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("target"), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"how far does the optimal observer go?"),
+                B.Panel(B.pair(B.pic("eye"), B.pic("hand"), B.pic("ear"), B.pic("shield_check"), h=1.9, w=2.4), r"many pairs of senses do it"),
+                B.Panel(B.row(B.crossed(B.pic("cradle")), B.named(B.pair(B.pic("calendar")), r"8 to 10", size=40), buff=0.9), r"but not young children"),
+                B.Panel(B.pair(B.pic("outage"), B.pic("target"), h=2.6, w=3.6, buff=0.7), r"2018: the ways we fall short"),
+                B.Panel(B.then(B.pair(B.pic("crystal")), B.pair(D.flask())), r"so predict first, as Ernst and Banks did"),
+            ], tag=tag)
         self.clear_scene()

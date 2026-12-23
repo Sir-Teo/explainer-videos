@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.psychology.psych14.common import *  # noqa: F403
@@ -111,14 +114,6 @@ class Practice(VoiceoverScene):
         self.clear_scene()
 
     def machines(self):
-        head = heading(r"When machines see for us")
-        rows = rows_of([
-            (r"machine vision now reads scans, \ checks parts and drives cars", WHITE),
-            (r"its errors are not ours: \ texture where we use shape; \ stickers on a stop sign that we would ignore", BAD),
-            (r"2018: \ Eykholt and colleagues: \ a few stickers made a network read a stop sign as a speed limit", BAD),
-            (r"so a human and a machine together can beat either, \ if their errors differ and each knows when to defer", POST),
-            (r"the psychology of the human in the loop: \ Parts 51 and 60", GREY_A),
-        ], 12.6, 28, 0.38).move_to([0, -0.1, 0])
         with self.voiceover(
             "Last, machines that see for us. <bookmark mark='a'/> Machine vision now reads medical scans, inspects "
             "parts on production lines and helps drive cars. <bookmark mark='b'/> Chapter eleven showed that its "
@@ -130,8 +125,12 @@ class Practice(VoiceoverScene):
             "only if each knows when to defer to the other, which is a question about people as much as machines. "
             "<bookmark mark='e'/> That's human factors, Part 51, and minds and machines, Part 60."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("robot_head"), B.pic("eye"), h=2.6, w=3.6, buff=0.7), r"machines that see for us"),
+                B.Panel(B.pair(D.scanner(2.2), D.conveyor(2.4), D.car(2.4), h=2.2, w=3.0, buff=0.6), r"scans, factories, cars"),
+                B.Panel(B.pair(B.pic("hues"), B.say_(r"$\neq$", "#4CD98A"), B.pic("puzzle"), h=2.2, w=3.0, buff=0.6), r"they lean on texture; we lean on shape"),
+                B.Panel(B.then(B.pair(B.pic("stop_sign")), B.pair(B.pic("robot_head"), B.say_(r"50", "#B79CFF"))), r"a few stickers, and it read a speed limit"),
+                B.Panel(B.pair(D.person(2.4), B.say_(r"$+$", "#FF9F43"), B.pic("robot_head"), B.pic("shield_check"), h=1.9, w=2.4), r"different errors: together they can do better"),
+                B.Panel(B.pair(B.pic("hand"), B.pic("robot_head"), h=2.6, w=3.6, buff=0.7), r"working together: Parts 51 and 60"),
+            ])
         self.clear_scene()

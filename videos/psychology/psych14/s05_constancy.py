@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.psychology.psych14.common import *  # noqa: F403
@@ -143,14 +146,6 @@ class Constancy(VoiceoverScene):
         self.clear_scene()
 
     def culture(self):
-        head = heading(r"A carpentered world?")
-        rows = rows_of([
-            (r"1966: \ Segall, \ Campbell and Herskovits test people in more than a dozen societies", WHITE),
-            (r"San foragers in the Kalahari show the least illusion; \ samples from European-derived towns the most", LIKE),
-            (r"for fifty years, \ the textbook example of culture shaping perception", GREY_A),
-            (r"2025: \ Amir and Firestone reopen it: \ the methods varied, \ and newly sighted children and many animals see it", BAD),
-            (r"the illusion is real; \ whether its size depends on buildings is open", PRIOR),
-        ], 12.6, 29, 0.36).move_to([0, -0.1, 0])
         tag = published_tag(rf"{archive.SEGALL_1966.cite}; \ {archive.AMIR_FIRESTONE_2025.cite}", corner=DR)
         with self.voiceover(
             "In 1966, Marshall Segall, Donald Campbell and Melville Herskovits published the test of that prediction. "
@@ -166,8 +161,12 @@ class Constancy(VoiceoverScene):
             "on a carpentered environment is open, and nobody has repeated the study with modern methods. We'll put "
             "it in the Ledger."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("world"), B.say_(r"1966", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"does culture shape seeing?"),
+                B.Panel(B.pair(B.pic("ruler"), B.pic("world"), B.people(5, "#FF7A7A"), h=2.2, w=3.0, buff=0.6), r"the illusion shown in a dozen societies"),
+                B.Panel(B.bars([(1, r"1", r"San foragers", "#4CD98A"), (3, r"3", r"European towns", "#B79CFF")], width=1.5, buff=1.6, size=48), r"the illusion's size (schematic)"),
+                B.Panel(B.row(D.book(1.8), B.named(B.pair(B.say_(r"50", "#B79CFF")), r"years", size=40), buff=0.9), r"the textbook example"),
+                B.Panel(B.pair(B.crossed(B.pic("ruler")), B.pic("cradle"), B.pic("fish"), B.pic("pigeon"), h=1.9, w=2.4), r"2025: methods differed; birds and fish see it too"),
+                B.Panel(B.pair(B.pic("two_paths"), B.say_("?", "#48D6C8"), h=2.6, w=3.6, buff=0.7), r"real; whether culture sets its size is open"),
+            ], tag=tag)
         self.clear_scene()

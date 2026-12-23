@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.psychology.psych16.common import *  # noqa: F403
@@ -69,23 +72,6 @@ class Predictions(VoiceoverScene):
         self.clear_scene()
 
     def contingency(self):
-        head = heading(r"Why the rule computes $\Delta P$")
-        lines = VGroup(
-            label(r"the context, \ C, \ is a cue present on every trial", font_size=27, color=CONTEXT),
-            MathTex(r"\text{trials with the cue: } \; \mathbb{E}[\Delta V_X] \propto P(\text{US}\mid X) - V_C - V_X = 0",
-                    font_size=34),
-            MathTex(r"\text{trials without it: } \; \mathbb{E}[\Delta V_C] \propto P(\text{US}\mid \text{no }X) - V_C = 0",
-                    font_size=34),
-            MathTex(r"\Rightarrow \; V_C = P(\text{US}\mid \text{no } X), \qquad V_X = P(\text{US}\mid X) - "
-                    r"P(\text{US}\mid \text{no } X) = \Delta P", font_size=36, color=YOU),
-        ).arrange(DOWN, buff=0.4, aligned_edge=LEFT).move_to([0, 1.2, 0])
-        keep_in_frame(lines)
-        rows = rows_of([
-            (r"at equilibrium the expected change is zero; \ solve the two equations", WHITE),
-            (r"so Rescorla's random group learns nothing about the tone: \ the box itself predicts the shock", CONTEXT),
-            (r"with equal learning rates for outcomes and their absence, \ the asymptote is exactly the contingency \ "
-             r"(Chapman and Robbins, \ 1990)", CR),
-        ], 12.4, 26, 0.28).to_edge(DOWN, buff=0.75)
         with self.voiceover(
             "Now the puzzle of the two dogs. How can a rule built from pairings compute a contingency? "
             "<bookmark mark='a'/> The trick is the context: the box, the room, is a cue too, and it's present on every "
@@ -98,16 +84,13 @@ class Predictions(VoiceoverScene):
             "out in 1990 that, with equal learning rates for outcomes and their absence, the rule's asymptote is "
             "exactly the contingency, which ties the rat's learning to the gardener's judgment."
         ) as vo:
-            self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(FadeIn(lines[0]))
-            vo.wait_until("b")
-            self.play(Write(lines[1]), FadeIn(rows[0]))
-            vo.wait_until("c")
-            self.play(Write(lines[2]))
-            vo.wait_until("d")
-            self.play(Write(lines[3]), FadeIn(rows[1]))
-            self.play(FadeIn(rows[2]))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("dog"), D.gear(), B.say_("?", "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"how can pairings compute a contingency?"),
+                B.Panel(B.pair(D.house(1.8), B.pic("bell_ring"), h=2.6, w=3.6, buff=0.7), r"the room is a cue too, always present"),
+                B.Panel(MathTex(r"V_{\text{cue}} + V_{\text{room}} = P(\text{food}\mid\text{cue})", font_size=88, color="#4CD98A"), r"together they predict"),
+                B.Panel(MathTex(r"V_{\text{room}} = P(\text{food}\mid\text{no cue})", font_size=100, color="#5AC8FA"), r"alone, the room predicts"),
+                B.Panel(MathTex(r"V_{\text{cue}} = \Delta P", font_size=150, color="#FF9F43"), r"subtract, and the contingency is left"),
+            ])
         self.clear_scene()
 
     def rescorla(self):

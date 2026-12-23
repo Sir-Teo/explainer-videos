@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.psychology.psych16.common import *  # noqa: F403
@@ -95,17 +98,6 @@ class Pavlov(VoiceoverScene):
         self.clear_scene()
 
     def substitution(self):
-        head = heading(r"What was learned? \ Pavlov's answer, \ and its trouble")
-        rows = rows_of([
-            (r"Pavlov: \ stimulus substitution; \ the signal becomes a stand-in for the food, \ wired to the "
-             r"same reflex", CS),
-            (r"but the conditioned response is often not the reflex: \ a tone before shock makes rats freeze, \ "
-             r"not jump", INHIB),
-            (r"and cues for a drug can bring the opposite of its effect: \ conditioned tolerance, \ Part 10", US),
-            (r"the response prepares the animal for what is coming: \ the signal predicts, \ it does not "
-             r"substitute", CR),
-            (r"Rescorla, \ 1988: \ conditioning is how animals learn the relations among events", YOU),
-        ], 12.6, 28, 0.38).move_to([0, -0.2, 0])
         with self.voiceover(
             "So what is learned? <bookmark mark='a'/> Pavlov's own answer was stimulus substitution: the signal "
             "becomes a stand-in for the food, wired in the brain to the same reflex. If that were right, the "
@@ -118,8 +110,12 @@ class Pavlov(VoiceoverScene):
             "1988: conditioning isn't the low-level reflex business of the textbooks. It's how animals learn the "
             "relations among events in their world."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("dog"), B.pic("bell_ring"), B.say_("?", "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"what was learned?"),
+                B.Panel(B.pair(B.pic("bell_ring"), B.say_(r"$=$", "#FF7A7A"), D.burger(1.8), h=2.2, w=3.0, buff=0.6), r"Pavlov: the signal stands in for food"),
+                B.Panel(B.row(B.named(B.pair(B.pic("rat")), r"shock: jump", size=40), B.say_(r"$\neq$", "#4CD98A"), B.named(B.pair(B.pic("rat")), r"tone: freeze", size=40), buff=0.9), r"but the responses aren't the same"),
+                B.Panel(B.pair(D.vial(1.8), B.pic("diff_in_diff"), h=2.6, w=3.6, buff=0.7), r"a cue for a drug can do the opposite"),
+                B.Panel(B.then(B.pair(B.pic("bell_ring")), B.pair(B.pic("crystal"))), r"it doesn't replace the food; it predicts it"),
+                B.Panel(B.pair(B.pic("brain"), B.pic("links"), B.pic("world"), h=2.2, w=3.0, buff=0.6), r"how animals learn what goes with what"),
+            ])
         self.clear_scene()

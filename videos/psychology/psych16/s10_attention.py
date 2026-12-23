@@ -79,14 +79,6 @@ class Attention(VoiceoverScene):
         self.clear_scene()
 
     def verdict(self):
-        head = heading(r"Which is right? \ Both, \ it seems")
-        rows = rows_of([
-            (r"people learn new things faster about cues that were predictive before: \ Mackintosh's signature",
-             CUE_A),
-            (r"and attend more to cues whose outcomes were uncertain: \ Pearce and Hall's", CS),
-            (r"hybrid models combine the two; \ reviews of human learning find evidence for both processes", YOU),
-            (r"attention, \ learned from prediction errors, \ is where conditioning meets Part 18", GREY_A),
-        ], 12.4, 29, 0.42).move_to([0, -0.1, 0])
         with self.voiceover(
             "Which one describes real animals? <bookmark mark='a'/> In people, cues that were good predictors in one "
             "task are learned about faster in the next, which is Mackintosh's signature, and it shows in where people "
@@ -96,8 +88,11 @@ class Attention(VoiceoverScene):
             "human learning find evidence for each. <bookmark mark='d'/> Attention that is itself learned from "
             "prediction errors is where conditioning meets the study of attention, in Part 18."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("two_chairs"), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"which describes real animals?"),
+                B.Panel(B.pair(B.pic("eye"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"we look at what predicted well"),
+                B.Panel(B.pair(B.pic("eye"), B.say_("?", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"and at what is still uncertain"),
+                B.Panel(B.row(B.named(B.pair(D.gold_bar(1.8)), r"exploit", size=40), B.say_(r"$+$", "#B79CFF"), B.named(B.pair(B.pic("compass")), r"explore", size=40), buff=0.9), r"both, for different purposes"),
+                B.Panel(B.pair(B.pic("brain"), B.pic("eye"), h=2.6, w=3.6, buff=0.7), r"learned attention: Part 18"),
+            ])
         self.clear_scene()

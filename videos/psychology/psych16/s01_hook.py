@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.psychology.psych16.common import *  # noqa: F403
@@ -97,20 +100,6 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def puzzle(self):
-        head = heading(r"Two dogs, \ the same number of pairings")
-        left = rows_of([
-            (r"dog 1", CS),
-            (r"signal, \ then food: \ 40 times", WHITE),
-            (r"food never comes without the signal", WHITE),
-        ], 5.6, 28, 0.3)
-        right = rows_of([
-            (r"dog 2", US),
-            (r"signal, \ then food: \ 40 times", WHITE),
-            (r"and food just as often when there is no signal", WHITE),
-        ], 5.6, 28, 0.3)
-        g = VGroup(left, right).arrange(RIGHT, buff=1.0, aligned_edge=UP).move_to([0, 1.0, 0])
-        q = wrapped_label(r"Pavlov's answer: \ both learn equally; \ pairing is what counts. \ In 1968 that answer "
-                          r"turned out to be wrong.", 11.6, 30, YOU).next_to(g, DOWN, buff=0.8)
         with self.voiceover(
             "Here's a puzzle to carry through the part. <bookmark mark='a'/> Two dogs each get forty pairings of a "
             "signal with food. For the first, food never comes any other way. <bookmark mark='b'/> For the second, "
@@ -119,23 +108,15 @@ class Hook(VoiceoverScene):
             "an experiment of exactly this design, with rats and mild shocks instead of dogs and food, showed that the "
             "second animal learns nothing at all about the signal. Learning isn't about pairing. It's about prediction."
         ) as vo:
-            self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(FadeIn(left))
-            vo.wait_until("b")
-            self.play(FadeIn(right))
-            vo.wait_until("c")
-            self.play(FadeIn(q))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.pair(B.pic("dog"), B.pic("dog"), B.say_("?", "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"two dogs, one puzzle"),
+                B.Panel(B.then(B.pair(B.pic("dog"), B.pic("bell_ring")), B.pair(D.burger(1.8))), r"forty pairings, and food no other way"),
+                B.Panel(B.pair(B.pic("dog"), B.pic("bell_ring"), D.burger(1.5), D.burger(1.5), h=1.9, w=2.4), r"the same, plus food with no signal"),
+                B.Panel(B.pair(B.pic("dog"), B.say_(r"$\neq$", "#B79CFF"), B.crossed(B.pic("dog")), h=2.2, w=3.0, buff=0.6), r"the second learns nothing about the bell"),
+            ])
         self.clear_scene()
 
     def question(self):
-        head = heading(r"Today: \ what exactly is learned?")
-        rows = rows_of([
-            (r"when a signal comes to mean food, \ what has changed: \ a reflex, \ a link, \ a prediction?", CS),
-            (r"why does a perfectly paired cue sometimes teach nothing at all?", US),
-            (r"how do rewards shape what animals do, \ and how they divide their time?", CR),
-            (r"why do extinguished fears come back, \ and what does that mean for therapy?", INHIB),
-        ], 11.8, 31, 0.45).move_to([0, -0.2, 0])
         with self.voiceover(
             "Act Three was about the senses: how the mind measures the world. Act Four is about how it changes with "
             "experience, and it starts here. <bookmark mark='a'/> When a signal comes to mean food, what has "
@@ -144,10 +125,13 @@ class Hook(VoiceoverScene):
             "what animals do, and how they divide their time between options? <bookmark mark='d'/> And why do fears "
             "that therapy has extinguished come back?"
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.then(B.pair(B.pic("eye")), B.pair(B.pic("brain"))), r"from measuring the world to changing with it"),
+                B.Panel(B.then(B.pair(B.pic("bell_ring")), B.pair(D.burger(1.8), B.say_("?", "#FF7A7A"))), r"a reflex, a link, or a prediction?"),
+                B.Panel(B.row(B.named(B.pair(B.pic("bell_ring")), r"perfectly paired", size=40), B.crossed(B.pic("brain")), buff=0.9), r"why does it sometimes teach nothing?"),
+                B.Panel(B.pair(D.burger(1.8), B.pic("two_paths"), B.pic("clock"), h=2.2, w=3.0, buff=0.6), r"how rewards shape what animals do"),
+                B.Panel(B.pair(B.crossed(B.pic("explosion")), B.pic("repeat"), B.say_("?", "#FF9F43"), h=2.2, w=3.0, buff=0.6), r"why do beaten fears come back?"),
+            ])
         self.clear_scene()
 
     def part(self):
