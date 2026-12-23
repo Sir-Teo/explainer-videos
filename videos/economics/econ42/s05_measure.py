@@ -99,11 +99,11 @@ class Measure(VoiceoverScene):
             y = 1.5 - 1.05 * k
             w = abs(v) * 0.22
             r = Rectangle(width=w, height=0.55, stroke_width=0, fill_color=col, fill_opacity=0.85).move_to(
-                np.array([0.6 - w / 2, y, 0]))
-            bars.add(VGroup(label(nm, font_size=19, color=WHITE).next_to(np.array([0.6 - w - 0.1, y, 0]), LEFT,
+                np.array([3.6 - w / 2, y, 0]))
+            bars.add(VGroup(label(nm, font_size=24, color=WHITE).next_to(np.array([3.6 - w - 0.1, y, 0]), LEFT,
                                                                           buff=0.1),
-                            r, label(rf"$-${abs(v):g}\%" if k != 1 else r"over $-$21\%", font_size=20,
-                                     color=col).next_to(np.array([0.7, y, 0]), RIGHT, buff=0.1)))
+                            r, label(rf"$-${abs(v):g}\%" if k != 1 else r"over $-$21\%", font_size=26,
+                                     color=col).next_to(np.array([3.7, y, 0]), RIGHT, buff=0.1)))
         head = label(r"the gain side: \ how far consumption falls", font_size=28, color=E.ACCENT).to_edge(UP,
                                                                                                   buff=0.5)
         foot = label(rf"each 10 points of replacement: \ a fall {U['gruber_slope']}\% smaller \ (Gruber)",
