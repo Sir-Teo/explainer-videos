@@ -22,14 +22,16 @@ class Hook(WatchScene):
         x0, x1, y = -6.0, 6.0, 0.4
         axis = Line([x0, y, 0], [x1, y, 0], color=GREY_C)
 
-        def X(yr):
-            return x0 + (yr - 1988) / (2024 - 1988) * (x1 - x0)
+        years = [yr for yr, _, _ in events]
+
+        def X(yr):      # one step an event: the first four fall within eight years
+            return -5.0 + 2.0 * years.index(yr)
         marks = VGroup()
         for k, (yr, t, c) in enumerate(events):
             up = k % 2 == 0
             d = Dot([X(yr), y, 0], radius=0.08, color=c)
             stem = Line([X(yr), y, 0], [X(yr), y + (0.9 if up else -0.9), 0], color=c, stroke_width=1.5)
-            lb = VGroup(label(f"{yr}", font_size=18, color=c), wrapped_label(t, 2.6, font_size=17, color=GREY_A))
+            lb = VGroup(label(f"{yr}", font_size=28, color=c), wrapped_label(t, 3.3, font_size=22, color=GREY_A))
             lb.arrange(DOWN, buff=0.06).next_to(stem, UP if up else DOWN, buff=0.08)
             marks.add(VGroup(d, stem, lb))
         foot = wrapped_label(r"today: \ an index of hundreds of billions of pages, \ answered in a fraction of a "
