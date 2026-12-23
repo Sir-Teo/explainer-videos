@@ -24,7 +24,7 @@ class Vertical(VoiceoverScene):
                          width=11.0, font_size=21, pic="gavel"),
             history_card(2019, r"the Court of Appeals affirms", r"the theory accepted as economics; \ its "
                          r"prediction rejected on the evidence", color=GREY_A, width=11.0, font_size=21, pic="gavel"),
-        ).arrange(DOWN, buff=0.3).move_to(DOWN * 0.1)
+        ).arrange(DOWN, buff=0.22).scale(0.9).move_to(UP * 0.15)
         tag = published_tag(r"United States v. AT\&T, 310 F. Supp. 3d 161 (D.D.C. 2018); \ 916 F.3d 1029 (D.C. "
                             r"Cir. 2019)", corner=DL, font_size=12)
         with self.voiceover(
@@ -67,8 +67,8 @@ class Vertical(VoiceoverScene):
             label(rf"per subscriber in the market: \ rivals' costs +\${V['rival_cost']:.2f}, \ the saving "
                   rf"\${V['edm']:.2f}", font_size=20, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.26).to_edge(RIGHT, buff=0.35).shift(DOWN * 0.2)
-        if rows.width > 7.6:
-            rows.width = 7.6
+        if rows.width > 6.1:
+            rows.width = 6.1
             rows.to_edge(RIGHT, buff=0.35)
         tag = island_tag(r"the Island: \ agora.merger.vertical; \ Nash bargaining over the fee", corner=DL,
                          font_size=12)

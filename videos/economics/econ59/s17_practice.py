@@ -47,6 +47,7 @@ class Practice(VoiceoverScene):
                             (r"a white paper, \\ then a report", E.ACCENT)], box_w=2.2, box_h=1.4, buff=0.4,
                            font_size=18,
                            pics=["clipboard", "table", "swap", "calculator", "book"]).move_to(UP * 0.8)
+        head = label(r"a second request, \ step by step", font_size=26, color=E.ACCENT).to_edge(UP, buff=0.45)
         rule = label(r"the rule of the trade: \ the other side will rerun everything, \ so rerun it first",
                      font_size=22, color=DEF).next_to(steps, DOWN, buff=0.8)
         with self.voiceover(
@@ -58,6 +59,7 @@ class Practice(VoiceoverScene):
             "and, if the case goes to court, an expert report and a deposition. <bookmark mark='f'/> The rule of "
             "the trade is the one from chapter ten: the other side will rerun everything, so rerun it first."
         ) as vo:
+            self.play(FadeIn(head))
             for k, mk in enumerate("abcde"):
                 vo.wait_until(mk)
                 anims = [FadeIn(steps.boxes[k], shift=RIGHT * 0.1)]

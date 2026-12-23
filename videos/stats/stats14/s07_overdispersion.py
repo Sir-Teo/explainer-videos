@@ -76,7 +76,7 @@ class Overdispersion(StatsScene):
         y = np.asarray(d["y"], float)
         mu = np.asarray(d["fitted_rate"]) * np.asarray(d["adults"]) / 1000
         r2 = (y - mu) ** 2
-        A = axes([0, 7.5], [-4, 14], x_length=7.0, y_length=4.4, xlabel=r"fitted mean $\hat\mu$ \ (log scale)", ylabel=r"$(y - \hat\mu)^2$ \ (log scale)",
+        A = axes([0, 8.2], [-5, 15], x_length=7.0, y_length=4.4, xlabel=r"fitted mean $\hat\mu$ \ (log scale)", ylabel=r"$(y - \hat\mu)^2$ \ (log scale)",
                  xticks=[np.log(10), np.log(100), np.log(1000)], yticks=[0, np.log(100), np.log(10000), np.log(1e6)], center=[-2.4, 0.2, 0],
                  xfmt=lambda v: f"{np.exp(v):,.0f}", yfmt=lambda v: f"{np.exp(v):,.0f}")
         ax = A.ax

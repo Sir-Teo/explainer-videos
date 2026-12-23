@@ -21,11 +21,11 @@ class Frontier(VoiceoverScene):
         r = load("regret")
         avg = np.array(r["rps_row"])
         steps = np.arange(1, len(avg) + 1) * (20000 // len(avg))
-        ax = plane([1.5, 4.4], [0, 0.7], center=LEFT * 2.9 + DOWN * 0.3, x_length=6.0, y_length=4.6,
-                   xticks=[2, 3, 4], yticks=[0, 1 / 3, 0.5, 0.7], xlabel=r"rounds played",
+        ax = plane([1.5, 4.4], [0.2, 0.45], center=LEFT * 2.9 + DOWN * 0.3, x_length=6.0, y_length=4.6,
+                   xticks=[2, 3, 4], yticks=[0.2, 1 / 3, 0.4], xlabel=r"rounds played",
                    ylabel=r"average strategy", font_size=16,
                    xfmt=lambda v: {2: "100", 3: "1{,}000", 4: "10{,}000"}.get(int(round(v)), ""),
-                   yfmt=lambda v: {0: "0", 1 / 3: "1/3", 0.5: "1/2", 0.7: ""}.get(v, f"{v:.1f}"))
+                   yfmt=lambda v: {1 / 3: "1/3"}.get(v, f"{v:.1f}"))
         lines = VGroup(*[path(ax, np.log10(steps), avg[:, k], color=RPS[k], width=3, smooth=False, xr=(1.5, 4.4))
                          for k in range(3)])
         third = DashedLine(ax.ax.c2p(1.5, 1 / 3), ax.ax.c2p(4.4, 1 / 3), color=GREY_B, stroke_width=1.5)

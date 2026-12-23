@@ -29,7 +29,7 @@ class Simulation(VoiceoverScene):
             vals.add(label(f"{v:.1f}", font_size=17, color=col).next_to(bars[-1], UP, buff=0.06))
             labs.add(label(n, font_size=15, color=col).next_to(ax.ax.c2p(k, 0), DOWN, buff=0.15))
         g = DashedLine(ax.ax.c2p(-0.6, F["guppi"]), ax.ax.c2p(3.6, F["guppi"]), color=GOV, stroke_width=2)
-        gl = label(rf"GUPPI {F['guppi']:.0f}\%", font_size=16, color=GOV).next_to(ax.ax.c2p(3.6, F["guppi"]), UP,
+        gl = label(rf"GUPPI {F['guppi']:.0f}\%", font_size=16, color=GOV).next_to(ax.ax.c2p(0.05, F["guppi"]), UR,
                                                                                   buff=0.05).shift(LEFT * 0.6)
         side = VGroup(
             label(r"two identical firms; \ the same data for every curve:", font_size=20, color=GREY_A),

@@ -104,7 +104,7 @@ class Concentration(VoiceoverScene):
             x = min(r["post"], 3950)
             d = Dot(ax.ax.c2p(x, min(r["delta"], 1380)), radius=0.09, color=cols[r["name"]])
             dl = label(r["name"] + (r" (off the chart)" if r["post"] > 4000 else ""), font_size=15,
-                       color=cols[r["name"]]).next_to(d, UP, buff=0.06)
+                       color=cols[r["name"]]).next_to(d, RIGHT if r["name"] == "banks" else UP, buff=0.08)
             dots.add(VGroup(d, dl))
         tab = VGroup()
         head = VGroup(*[label(t, font_size=16, color=GREY_B) for t in (r"\ ", r"1982", r"2010", r"2023")])
