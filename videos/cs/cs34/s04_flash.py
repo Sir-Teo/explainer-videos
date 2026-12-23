@@ -146,12 +146,12 @@ class Flash(WatchScene):
     def amplification(self):
         d = load("flash")
         head = label(r"Write amplification against spare capacity, \ simulated", font_size=34).to_edge(UP, buff=0.3)
-        ax = Axes(x_range=[0, 1.0, 0.2], y_range=[1, 8, 1], x_length=7.0, y_length=4.0,
+        ax = Axes(x_range=[0, 1.0, 0.2], y_range=[1, 9, 1], x_length=7.0, y_length=4.4,
                   axis_config={"color": GREY_D, "include_numbers": False}).move_to([-1.2, -0.2, 0])
         xt = VGroup(*[label(rf"{int(x * 100)}\%", font_size=16, color=GREY_B).next_to(ax.c2p(x, 1), DOWN, buff=0.1)
                       for x in (0.2, 0.4, 0.6, 0.8, 1.0)])
         yt = VGroup(*[label(str(y), font_size=16, color=GREY_B).next_to(ax.c2p(0, y), LEFT, buff=0.1)
-                      for y in range(1, 9)])
+                      for y in range(1, 10)])
         xl = label(r"over-provisioning: \ spare flash, \ as a share of what the host can use", font_size=17,
                    color=GREY_A).next_to(xt, DOWN, buff=0.1)
         yl = label(r"flash writes per host write", font_size=17, color=GREY_A).next_to(ax, UP, buff=0.1).align_to(
