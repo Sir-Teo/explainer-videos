@@ -181,9 +181,9 @@ class Problem(StatsScene):
             "Part thirty-three. <bookmark mark='f'/> Each needs a different correction, and this part builds them."
         ) as vo:
             B.storyboard(self, vo, "abcdef", [
-                B.Panel(B.pair(B.pic("eye_crossed"), B.pic("funnel"), h=2.6, w=3.6, buff=0.7), r"everywhere, and out of sight"),
+                B.Panel(B.pair(B.pic("eye_crossed"), B.pic("sieve"), h=2.6, w=3.6, buff=0.7), r"everywhere, and out of sight"),
                 B.Panel(B.pair(B.pic("steps"), D.newspaper(2.4), h=2.6, w=3.6, buff=0.7), r"step by step, then reported as if planned"),
-                B.Panel(B.pair(B.pic("funnel"), D.calculator(1.8), h=2.6, w=3.6, buff=0.7), r"picked by the lasso, refitted, believed"),
+                B.Panel(B.pair(B.pic("sieve"), D.calculator(1.8), h=2.6, w=3.6, buff=0.7), r"picked by the lasso, refitted, believed"),
                 B.Panel(B.pair(B.pic("two_crowds"), B.pic("snip"), h=2.6, w=3.6, buff=0.7), r"clusters found, then ``tested''"),
                 B.Panel(B.pair(D.trophy(2.0), B.pic("two_paths"), h=2.6, w=3.6, buff=0.7), r"the best of many tries"),
                 B.Panel(B.pair(D.gear(), D.gear(), h=2.6, w=3.6, buff=0.7), r"each needs its own repair"),

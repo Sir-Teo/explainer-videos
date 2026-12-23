@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych46.common import *  # noqa: F403
 
 
@@ -17,18 +20,6 @@ class Scales(VoiceoverScene):
         self.clear_scene()
 
     def likert(self):
-        head = heading(r"Likert's shortcut")
-        cats = VGroup(*[word_chip(t, color=c, font_size=16, width=2.3) for t, c in (
-            (r"strongly disagree", AUTH), (r"disagree", PERSON), (r"neither", GREY_B), (r"agree", SYMP),
-            (r"strongly agree", GOOD))]).arrange(RIGHT, buff=0.2).move_to([0, 1.6, 0])
-        rows = rows_of([
-            (r"Likert, \ 1932: \ Thurstone's scaling took weeks of judges' work; \ instead, \ ask people to agree or "
-             r"disagree with many statements, \ and add up the answers", WHITE),
-            (r"the sum is nearly as good, \ and far cheaper: \ it became the survey's standard format", GOOD),
-            (r"each item is a graded response (Part 45): \ thresholds on a latent attitude, \ not equal steps", MODEL),
-            (r"response styles live in the categories: \ some people use the extremes, \ others the middle, \ "
-             r"whatever their attitude", AUTH),
-        ], 12.4, 21, 0.4).move_to([0, -1.1, 0])
         tag = historical_tag(r"Likert (1932)")
         with self.voiceover(
             "Thurstone's scaling was slow. <bookmark mark='a'/> In 1932 Rensis Likert proposed a shortcut. Instead "
@@ -38,10 +29,13 @@ class Scales(VoiceoverScene):
             "attitude, not equal steps. <bookmark mark='d'/> And response styles live in the categories. Some people "
             "use the extremes, others the middle, whatever their attitude."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag), FadeIn(cats))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("hourglass"), B.pic("ruler"), h=2.6, w=3.6, buff=0.7), r"the old way took weeks of judging"),
+                B.Panel(B.pair(B.pic("clipboard"), B.say_(r"$\Sigma$", "#FF7A7A"), h=2.6, w=3.6, buff=0.7), r"1932: agree or disagree, then add up"),
+                B.Panel(B.pair(D.price_tag("cheap"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"nearly as good, and far cheaper"),
+                B.Panel(B.pair(B.pic("steps"), B.say_(r"$\neq$", "#B79CFF"), B.pic("ruler"), h=2.2, w=3.0, buff=0.6), r"but the steps aren't equal"),
+                B.Panel(B.pair(D.person(2.0), B.pic("hist"), h=2.6, w=3.6, buff=0.7), r"and some people love the extremes"),
+            ], tag=tag)
         self.clear_scene()
 
     def points(self):

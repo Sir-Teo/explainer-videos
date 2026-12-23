@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych41.common import *  # noqa: F403
 
 ROWS = [
@@ -78,32 +81,19 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def tally(self):
-        rows = ledger.rows(part=PART)
-        head = heading(r"Part 41 in the Ledger")
         counts = {}
-        for f in rows:
+        for f in ledger.rows(part=PART):
             counts[f.status] = counts.get(f.status, 0) + 1
         assert counts == {"replicated": 3, "contested": 2, "retracted": 1, "failed": 1, "replicated, smaller": 1}, counts
-        table = VGroup()
-        for f in rows:
-            chip = word_chip(f.status, color=STATUS_COLOR[f.status], font_size=16, width=3.0)
-            table.add(VGroup(chip, wrapped_label(f.title, 3.8, 17, WHITE)).arrange(RIGHT, buff=0.3))
-        table.arrange(DOWN, aligned_edge=LEFT, buff=0.18).move_to([-3.1, -0.3, 0])
-        rows_ = rows_of([
-            (r"what holds: \ the hollow-mask difference, \ antipsychotics, \ contingency management, \ and "
-             r"stimulants in the short term", GOOD),
-            (r"what is argued: \ hallucinations as strong priors, \ and Rat Park", STATUS_COLOR["contested"]),
-            (r"what fell: \ the vaccine fraud, \ and facilitated communication, \ both settled by plain controlled "
-             r"tests", AUTH),
-        ], 5.4, 21, 0.36).move_to([3.7, -0.3, 0])
         with self.voiceover(
             "The tally. <bookmark mark='a'/> What holds: the hollow-mask difference, antipsychotics, contingency "
             "management, and stimulants in the short term. <bookmark mark='b'/> What's argued: hallucinations as "
             "strong priors, and Rat Park. <bookmark mark='c'/> What fell: the vaccine fraud, and facilitated "
             "communication, both settled by plain controlled tests."
         ) as vo:
-            self.play(FadeIn(head), LaggedStart(*[FadeIn(t, shift=RIGHT * 0.15) for t in table], lag_ratio=0.3))
-            for m, r in zip("abc", rows_):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "bc", [
+                B.Panel(B.pair(B.pic("hollow_mask"), D.tablet(1.1), B.pic("shield_check"), h=2.2, w=3.0, buff=0.6), r"the mask, the medicines, the vouchers: they hold"),
+                B.Panel(B.pair(B.pic("speaker"), B.say_(r"?", "#FF7A7A"), B.pic("rat"), h=2.2, w=3.0, buff=0.6), r"voices as beliefs, and Rat Park: argued"),
+                B.Panel(B.pair(B.crossed(B.pic("syringe")), B.crossed(B.pic("hand")), h=2.6, w=3.6, buff=0.7), r"the vaccine fraud fell to plain tests"),
+            ])
         self.clear_scene()

@@ -99,7 +99,7 @@ class Hook(VoiceoverScene):
                 B.Panel(B.pair(B.pic("eye"), B.pic("world"), B.pic("face"), h=2.2, w=3.0, buff=0.6), r"from illusions to the self"),
                 B.Panel(B.pair(B.pic("ruler"), B.pic("world"), h=2.6, w=3.6, buff=0.7), r"measuring without fooling yourself"),
                 B.Panel(B.pair(B.pic("cradle"), B.pic("links"), B.pic("two_docs"), h=2.2, w=3.0, buff=0.6), r"culture, a second inheritance"),
-                B.Panel(B.pair(D.locomotive(2.8), B.pic("world"), B.pic("cradle"), h=2.2, w=3.0, buff=0.6), r"and morality: one trolley, millions of people"),
+                B.Panel(B.pair(B.pic("tram"), B.pic("world"), B.pic("cradle"), h=2.2, w=3.0, buff=0.6), r"and morality: one trolley, millions of people"),
             ])
         self.clear_scene()
 

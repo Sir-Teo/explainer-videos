@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych35.common import *  # noqa: F403
 
 
@@ -18,25 +21,6 @@ class Dissonance(VoiceoverScene):
         self.clear_scene()
 
     def two_theories(self):
-        head = heading(r"Two explanations of one result")
-        left = VGroup(word_chip(r"dissonance", color=AUTH, font_size=24, width=4.6),
-                      wrapped_label(r"holding two clashing cognitions is unpleasant, \ like hunger; \ people reduce "
-                                    r"it, \ often by changing the belief that is easiest to change", 4.6, 19, WHITE))
-        left.arrange(DOWN, buff=0.25).move_to([-3.4, 1.0, 0])
-        right = VGroup(word_chip(r"self-perception", color=CROWD, font_size=24, width=4.6),
-                       wrapped_label(r"people often do not know their attitudes directly; \ they infer them from "
-                                     r"their own behaviour and its circumstances, \ as an outside observer would", 4.6,
-                                     19, WHITE))
-        right.arrange(DOWN, buff=0.25).move_to([3.4, 1.0, 0])
-        rows = rows_of([
-            (r"both predict the one-dollar result: \ an unexplained act, \ and an attitude that moves to match it", WHITE),
-            (r"dissonance says the change is driven by an unpleasant arousal; \ self-perception says no arousal is "
-             r"needed, \ only inference", MODEL),
-            (r"Bem, \ 1967: \ observers heard a tape of a man praising the peg task and were told he was paid "
-             r"\$1 or \$20; \ they inferred the attitudes the real participants had reported", CROWD),
-            (r"Fazio, \ Zanna and Cooper, \ 1977: \ dissonance for acts far from what a person accepts, \ "
-             r"self-perception for acts close to it", YOU),
-        ], 12.4, 21, 0.3).move_to([0, -2.0, 0])
         tag = historical_tag(r"Bem (1967); \ Fazio, \ Zanna \& Cooper (1977)")
         with self.voiceover(
             "There are two explanations of the one-dollar result. <bookmark mark='a'/> Dissonance theory says that "
@@ -52,14 +36,15 @@ class Dissonance(VoiceoverScene):
             "theory is right in its own range: dissonance for acts far from what a person accepts, self-perception "
             "for acts close to it."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            vo.wait_until("a")
-            self.play(FadeIn(left))
-            vo.wait_until("b")
-            self.play(FadeIn(right))
-            for m, r in zip("cdef", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.pair(B.say_(r"\$1", "#5AC8FA"), B.say_(r"?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"one result, two explanations"),
+                B.Panel(B.pair(B.pic("bolt"), B.pic("brain"), h=2.6, w=3.6, buff=0.7), r"two thoughts clash, and it hurts"),
+                B.Panel(B.pair(B.pic("eye"), D.person(2.2), h=2.6, w=3.6, buff=0.7), r"or you watch yourself, and work it out"),
+                B.Panel(B.pair(B.pic("waves_match"), B.say_(r"\$1", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"both predict the one-dollar result"),
+                B.Panel(B.pair(B.pic("heart"), B.say_(r"?", "#FF9F43"), h=2.6, w=3.6, buff=0.7), r"do you need the bad feeling at all?"),
+                B.Panel(B.pair(B.pic("cassette"), B.people(4, "#48D6C8"), h=2.6, w=3.6, buff=0.7), r"1967: strangers with a tape guess the same"),
+                B.Panel(B.pair(B.pic("two_paths"), D.scales(), h=2.6, w=3.6, buff=0.7), r"1977: each is right in its own range"),
+            ], tag=tag)
         self.clear_scene()
 
     def multilab(self):

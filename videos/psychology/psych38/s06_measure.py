@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych38.common import *  # noqa: F403
 
 
@@ -17,22 +20,6 @@ class Measure(VoiceoverScene):
         self.clear_scene()
 
     def translation(self):
-        head = heading(r"Four ways a comparison fails")
-        items = [
-            (r"translation", r"a word carries different shades; \ translate, \ translate back, \ and check that "
-                             r"the item means the same", WEST),
-            (r"invariance", r"the items must relate to the trait in the same way in each group, \ or a difference "
-                            r"in scores is not a difference in the trait (Part 44 tests this)", MODEL),
-            (r"reference groups", r"people rate themselves against the people around them, \ and those people "
-                                  r"differ", WORLD),
-            (r"convenience", r"students in one city are not their country, \ and online samples are not their "
-                             r"population", AUTH),
-        ]
-        rows = VGroup()
-        for what, how, c in items:
-            rows.add(VGroup(word_chip(what, color=c, font_size=19, width=3.2), wrapped_label(how, 8.6, 20, WHITE))
-                     .arrange(RIGHT, buff=0.4))
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.45).move_to([0, -0.2, 0])
         with self.voiceover(
             "Comparing cultures means asking the same question in different places, and that can fail in four "
             "ways. <bookmark mark='a'/> Translation: a word carries different shades. The standard check is to "
@@ -42,10 +29,13 @@ class Measure(VoiceoverScene):
             "rate themselves against the people around them, and those people differ. <bookmark mark='d'/> And "
             "convenience: students in one city aren't their country, and an online sample isn't its population."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("clipboard"), B.pic("world"), h=2.6, w=3.6, buff=0.7), r"the same question, in different places"),
+                B.Panel(B.pair(B.pic("speech"), B.pic("repeat"), B.pic("speech"), h=2.2, w=3.0, buff=0.6), r"one: a word changes on the way"),
+                B.Panel(B.pair(B.pic("ruler"), B.say_(r"$\neq$", "#4CD98A"), B.pic("ruler"), h=2.2, w=3.0, buff=0.6), r"two: the items measure something else"),
+                B.Panel(B.pair(D.person(2.2), B.people(8, "#B79CFF", cols=4), h=2.6, w=3.6, buff=0.7), r"three: “tall” compared with whom?"),
+                B.Panel(B.pair(D.mortarboard(2.6), B.say_(r"$\neq$", "#FF9F43"), B.pic("world"), h=2.2, w=3.0, buff=0.6), r"four: students aren't a country"),
+            ])
         self.clear_scene()
 
     def reference(self):

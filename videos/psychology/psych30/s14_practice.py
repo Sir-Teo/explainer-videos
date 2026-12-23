@@ -23,20 +23,6 @@ class Practice(VoiceoverScene):
         self.clear_scene()
 
     def screening(self):
-        head = heading(r"Developmental screening")
-        times = VGroup(*[word_chip(t, color=c, font_size=20, width=2.6) for t, c in (
-            (r"9 months", LOOK), (r"18 months", LOOK), (r"24 or 30 months", LOOK))]).arrange(RIGHT, buff=0.4)
-        times.move_to([0, 1.7, 0])
-        aut = label(r"autism-specific screening at 18 and 24 months", font_size=20, color=MIND).next_to(times, DOWN,
-                                                                                                   buff=0.3)
-        rows = rows_of([
-            (r"the American Academy of Pediatrics recommends watching development at every visit, \ and a "
-             r"standardized questionnaire at set ages", WHITE),
-            (r"a screen is a test with a threshold: \ Part 12's hits, \ misses and false alarms apply, \ and a "
-             r"positive screen leads to a full assessment, \ not a diagnosis", LOOK),
-            (r"the milestones behind them are population norms: \ the spread between healthy children is wide, \ "
-             r"so late on one milestone means little, \ late on many means more", NUM),
-        ], 12.2, 24, 0.36).move_to([0, -1.6, 0])
         tag = published_tag(r"American Academy of Pediatrics guidance")
         with self.voiceover(
             "The first place infancy research meets practice is the doctor's office. <bookmark mark='a'/> The "
@@ -48,13 +34,12 @@ class Practice(VoiceoverScene):
             "The spread between healthy children is wide, so being late on one milestone means little, and being "
             "late on many means more."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(t) for t in times], lag_ratio=0.3), FadeIn(aut), FadeIn(rows[0]))
-            vo.wait_until("b")
-            self.play(FadeIn(rows[1]))
-            vo.wait_until("c")
-            self.play(FadeIn(rows[2]))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.pair(D.stethoscope(), D.person(1.4), h=2.6, w=3.6, buff=0.7), r"infancy research meets the doctor's office"),
+                B.Panel(B.pair(B.pic("calendar"), B.pic("clipboard"), h=2.6, w=3.6, buff=0.7), r"a short questionnaire at set ages"),
+                B.Panel(B.pair(B.pic("barrier"), B.pic("clipboard"), B.say_(r"$\neq$", "#4CD98A"), B.pic("speech"), h=1.9, w=2.4), r"a flag leads to a check, not to a label"),
+                B.Panel(B.pair(B.pic("hist"), D.person(1.4), h=2.6, w=3.6, buff=0.7), r"late on one thing means little"),
+            ], tag=tag)
         self.clear_scene()
 
     def programmes(self):

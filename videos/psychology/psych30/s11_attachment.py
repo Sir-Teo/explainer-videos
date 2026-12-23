@@ -58,22 +58,6 @@ class Attachment(VoiceoverScene):
         self.clear_scene()
 
     def strange(self):
-        head = heading(r"The Strange Situation")
-        steps = [r"parent and infant in a playroom", r"a stranger enters", r"the parent leaves",
-                 r"the parent returns", r"the infant is left alone", r"the stranger returns", r"the parent returns"]
-        chips = VGroup(*[word_chip(rf"{i + 1}. \ {s}", color=CARE if "returns" in s and "parent" in s else WHITE,
-                                   font_size=17, width=4.6) for i, s in enumerate(steps)])
-        chips.arrange(DOWN, buff=0.12).move_to([-3.6, -0.2, 0])
-        rows = rows_of([
-            (r"John Bowlby: \ attachment is an evolved system that keeps an infant near a protector, \ and "
-             r"gives it a secure base to explore from", WHITE),
-            (r"Mary Ainsworth's Strange Situation, \ about 20 minutes: \ the key moments are the reunions", CARE),
-            (r"secure: \ upset, \ comforted, \ back to play; \ avoidant: \ ignores the parent's return; \ "
-             r"resistant: \ upset and hard to comfort; \ later, \ disorganized \ (Main \& Solomon)", MIND),
-            (r"Marinus van IJzendoorn and Pieter Kroonenberg, \ 1988: \ 32 samples, \ 8 countries, \ 1{,}990 "
-             r"infants: \ secure was the most common pattern everywhere, \ and variation within countries was "
-             r"larger than between them", NUM),
-        ], 5.6, 20, 0.3).move_to([3.4, -0.1, 0])
         tag = published_tag(r"Ainsworth et al.\ (1978); \ van IJzendoorn \& Kroonenberg (1988)")
         with self.voiceover(
             "John Bowlby turned bonds like these into a theory. <bookmark mark='a'/> Attachment, for Bowlby, is an "
@@ -87,10 +71,13 @@ class Attachment(VoiceoverScene):
             "infants. Secure was the most common pattern everywhere, and variation within countries was larger than "
             "variation between them."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag), LaggedStart(*[FadeIn(c) for c in chips], lag_ratio=0.2))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.people(2, "#FFD166"), B.pic("heart"), h=2.6, w=3.6, buff=0.7), r"a bond, turned into a theory"),
+                B.Panel(B.pair(D.house(2.2), B.pic("shield_check"), B.pic("compass"), h=2.2, w=3.0, buff=0.6), r"a safe base to explore from"),
+                B.Panel(B.pair(B.pic("door"), D.person(1.2), B.pic("clock"), h=2.2, w=3.0, buff=0.6), r"twenty minutes: leave, then return"),
+                B.Panel(B.row(B.named(B.pair(B.pic("heart")), r"comforted", size=40), B.named(B.pair(B.pic("eye_crossed")), r"ignores", size=40), B.named(B.pair(B.pic("cloud_head")), r"can't settle", size=40), buff=0.9), r"the reunion tells them apart"),
+                B.Panel(B.row(B.pair(B.pic("world"), h=2.3, w=3.2), B.named(B.pair(B.say_(r"32", "#FF9F43")), r"samples, 8 countries", size=40), buff=0.9), r"secure was the commonest everywhere"),
+            ], tag=tag)
         self.clear_scene()
 
     def predicts(self):

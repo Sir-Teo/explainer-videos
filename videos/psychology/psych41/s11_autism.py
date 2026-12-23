@@ -24,21 +24,6 @@ class Autism(VoiceoverScene):
         self.clear_scene()
 
     def history(self):
-        head = heading(r"Two first descriptions")
-        steps = VGroup()
-        for yr, txt, c in (
-                (r"1943", r"Kanner in Baltimore describes eleven children with a powerful wish for sameness and "
-                          r"little interest in other people", SYMP),
-                (r"1944", r"Asperger in Vienna describes boys with intense interests and social difficulty; \ "
-                          r"historians have since documented his part in the Nazi-era system that sent some disabled "
-                          r"children to their deaths", AUTH),
-                (r"1967", r"Bettelheim's \emph{The Empty Fortress} blames cold ``refrigerator mothers'': \ the "
-                          r"schizophrenogenic mother again", AUTH),
-                (r"since", r"twin studies show high heritability; \ autism is developmental, \ not caused by "
-                           r"parenting", GOOD)):
-            steps.add(VGroup(word_chip(yr, color=c, font_size=20, width=1.6), wrapped_label(txt, 10.0, 20, WHITE))
-                      .arrange(RIGHT, buff=0.35))
-        steps.arrange(DOWN, aligned_edge=LEFT, buff=0.38).move_to([0, -0.2, 0])
         tag = historical_tag(r"Kanner (1943); \ Asperger (1944)")
         with self.voiceover(
             "Autism has two first descriptions. <bookmark mark='a'/> In 1943 Leo Kanner in Baltimore described eleven "
@@ -49,10 +34,13 @@ class Autism(VoiceoverScene):
             "mothers: the schizophrenogenic mother again. <bookmark mark='d'/> Since then, twin studies have shown high "
             "heritability. Autism is developmental. It isn't caused by parenting."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, s in zip("abcd", steps):
-                vo.wait_until(m)
-                self.play(FadeIn(s, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.say_(r"1943", "#5AC8FA"), B.say_(r"1944", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"two first descriptions"),
+                B.Panel(B.pair(B.pic("blocks_tower"), D.person(1.4), h=2.6, w=3.6, buff=0.7), r"Kanner: a wish for sameness"),
+                B.Panel(B.pair(D.magnifier(), D.capitol(2.4), h=2.6, w=3.6, buff=0.7), r"Asperger: and a dark part in his time"),
+                B.Panel(B.pair(B.crossed(B.pic("two_docs")), B.pic("heart"), h=2.6, w=3.6, buff=0.7), r"1967: mothers were blamed, wrongly"),
+                B.Panel(B.pair(B.pic("helix"), B.people(2, "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"twins showed it: not caused by parenting"),
+            ], tag=tag)
         self.clear_scene()
 
     def vaccines(self):

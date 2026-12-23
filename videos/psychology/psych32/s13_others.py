@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych32.common import *  # noqa: F403
 
 
@@ -19,22 +22,6 @@ class Others(VoiceoverScene):
         self.clear_scene()
 
     def multiple(self):
-        head = heading(r"Multiple intelligences")
-        names = [r"linguistic", r"logical-mathematical", r"spatial", r"musical", r"bodily-kinesthetic",
-                 r"interpersonal", r"intrapersonal", r"naturalist \ (1999)"]
-        chips = VGroup(*[word_chip(n, color=VERB if i < 7 else GREY_B, font_size=19, width=3.4)
-                         for i, n in enumerate(names)])
-        chips.arrange_in_grid(rows=4, cols=2, buff=(0.25, 0.22)).move_to([-3.4, -0.2, 0])
-        rows = rows_of([
-            (r"Howard Gardner, \ 1983, \ \emph{Frames of Mind}: \ seven separate intelligences, \ an eighth added in "
-             r"1999; \ widely taught in schools", WHITE),
-            (r"Part 3's test: \ do measures of them form separate factors, \ with their own validity?", MODEL),
-            (r"Beth Visser, \ Michael Ashton and Philip Vernon, \ 2006: \ tests of the eight domains showed a "
-             r"positive manifold and a large general factor; \ the purely cognitive ones loaded on it most, \ the "
-             r"bodily and musical ones least", G),
-            (r"as a list of talents worth teaching, \ useful; \ as a claim of independent intelligences, \ not "
-             r"supported", LOST),
-        ], 5.8, 21, 0.36).move_to([3.4, -0.2, 0])
         tag = published_tag(r"Visser, \ Ashton \& Vernon (2006)")
         with self.voiceover(
             "Is there more to intelligence than g? <bookmark mark='a'/> In 1983, in Frames of Mind, Howard Gardner "
@@ -46,12 +33,13 @@ class Others(VoiceoverScene):
             "<bookmark mark='d'/> As a list of talents worth teaching, the theory is useful. As a claim of "
             "independent intelligences, it isn't supported."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(c, scale=0.9) for c in chips], lag_ratio=0.15), FadeIn(rows[0]))
-            for m, r in zip("bcd", rows[1:]):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("brain"), B.say_(r"$+$", "#5AC8FA"), B.say_(r"?", "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"is there more to it than g?"),
+                B.Panel(B.pair(B.pic("speech"), B.pic("basketball"), B.pic("cochlea"), B.pic("owl"), h=1.9, w=2.4), r"Gardner's eight intelligences"),
+                B.Panel(B.pair(B.pic("rings"), B.say_(r"?", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"do they come apart when measured?"),
+                B.Panel(B.pair(B.pic("links"), B.pic("latent"), h=2.6, w=3.6, buff=0.7), r"tested in 2006: they go together"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"$\checkmark$", "#FF9F43")), r"what to teach", size=40), B.named(B.pair(B.crossed(D.gear())), r"separate minds", size=40), buff=0.9), r"a good list of talents, not of minds"),
+            ], tag=tag)
         self.clear_scene()
 
     def emotional(self):

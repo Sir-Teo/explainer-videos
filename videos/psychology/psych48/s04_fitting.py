@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych48.common import *  # noqa: F403
 
 
@@ -53,23 +56,6 @@ class Fitting(VoiceoverScene):
         self.clear_scene()
 
     def traps(self):
-        head = heading(r"Traps in the search")
-        data = (
-            (r"local optima", r"the likelihood surface can have several peaks; \ start the search from several "
-                              r"places, \ and keep the best", AUTH),
-            (r"bounds", r"a learning rate must lie between 0 and 1; \ estimates that land on a bound are a warning",
-             PERSON),
-            (r"no likelihood", r"some models can only be simulated; \ then fit by comparing simulated and real "
-                               r"summaries (approximate Bayesian computation), \ or train a network to invert the "
-                               r"simulator", MODEL),
-            (r"too few trials", r"a few dozen choices may barely constrain two parameters: \ the next two chapters",
-             SYMP),
-        )
-        rows = VGroup()
-        for name, how, c in data:
-            rows.add(VGroup(word_chip(name, color=c, font_size=17, width=3.0), wrapped_label(how, 9.2, 19, WHITE))
-                     .arrange(RIGHT, buff=0.4))
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([0, -0.2, 0])
         with self.voiceover(
             "Four traps in the search. <bookmark mark='a'/> Local optima: the likelihood surface can have several "
             "peaks, so start from several places and keep the best. <bookmark mark='b'/> Bounds: a learning rate "
@@ -78,10 +64,13 @@ class Fitting(VoiceoverScene):
             "and real summaries, or train a network to invert the simulator. <bookmark mark='d'/> And too few trials: "
             "a few dozen choices may barely constrain two parameters. That's the next two chapters."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("maze"), D.magnifier(), h=2.6, w=3.6, buff=0.7), r"four traps in the search"),
+                B.Panel(B.pair(B.pic("two_humps"), B.pic("pin"), h=2.6, w=3.6, buff=0.7), r"a hill that isn't the highest"),
+                B.Panel(B.pair(B.pic("gauge_face"), B.pic("lock"), h=2.6, w=3.6, buff=0.7), r"an answer stuck at the edge"),
+                B.Panel(B.pair(B.crossed(B.say_(r"$\mathcal{L}$", "#B79CFF")), B.pic("repeat"), h=2.6, w=3.6, buff=0.7), r"no formula? then simulate"),
+                B.Panel(B.pair(D.person(2.2), B.say_(r"30", "#FF9F43"), B.say_(r"?", "#FF9F43"), h=2.2, w=3.0, buff=0.6), r"and too few trials to tell"),
+            ])
         self.clear_scene()
 
     def starts(self):

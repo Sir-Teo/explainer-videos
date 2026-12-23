@@ -149,12 +149,13 @@ ONWARD = (turn, turn_slowly, minute_hand, hour_hand)     # these go round and on
 # what: (motion, where it turns or is scaled: "c"entre, "b"ottom or "t"op)
 MOVES = {
     "heart": (beat, "c"), "gear": (turn, "c"), "repeat": (turn, "c"), "sun": (turn_slowly, "c"),
+    "rain": (drift, "c"), "bolt": (glow, "c"), "magnet": (sway, "t"), "leaf": (sway, "b"),
     "cloud": (drift, "c"), "storm": (drift, "c"), "moon": (drift, "c"), "world": (hover, "c"), "satellite": (drift, "c"),
     "plane": (hover, "c"), "rocket": (hover, "c"), "brain": (glow, "c"), "light_bulb": (glow, "c"), "bulb": (glow, "c"),
     "crystal": (glow, "c"), "sailboat": (rock, "b"), "ship": (rock, "b"), "tanker": (rock, "b"), "cruise_ship": (rock, "b"),
     "umbrella": (sway, "b"), "key": (sway, "t"), "price_tag": (sway, "t"), "mask": (sway, "c"), "wheat": (sway, "b"),
     "trophy": (glow, "b"), "helix": (sway, "c"), "envelope": (hover, "c"), "bell_ring": (swing, "t"),
-    "car": (idle, "b"), "van": (idle, "b"), "taxi": (idle, "b"), "race_car": (idle, "b"), "locomotive": (idle, "b"),
+    "car": (idle, "b"), "van": (idle, "b"), "taxi": (idle, "b"), "tram": (idle, "b"), "race_car": (idle, "b"), "locomotive": (idle, "b"),
     "truck": (idle, "b"), "tractor": (idle, "b"), "bin_lorry": (idle, "b"), "army_tank": (idle, "b"), "engine": (idle, "b"),
     "flame": (flicker, "b"), "coin": (flip, "c"), "gavel": (knock, "b"), "magnifier": (search, "c"), "phone": (buzz, "c"),
     "feed_phone": (buzz, "c"), "megaphone": (buzz, "c"), "dice": (tumble, "c"), "quill": (write, "b"),

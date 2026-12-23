@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+
 from videos.psychology.psych44.common import *  # noqa: F403
 from videos.psychology.psych44.diagrams import arrow, node
 
@@ -97,21 +99,6 @@ class Mediation(VoiceoverScene):
         self.clear_scene()
 
     def fixes(self):
-        head = heading(r"What would show a mechanism")
-        data = (
-            (r"manipulate M", r"a second experiment that moves the mechanism directly, \ and watches Y", GOOD),
-            (r"design in parallel", r"the treatment with and without the mechanism blocked", MODEL),
-            (r"sensitivity", r"how strong would a confound of M and Y have to be to erase the indirect effect?", SYMP),
-            (r"say less", r"``consistent with mediation'', \ never ``explained by'', \ from one randomized X", YOU),
-        )
-        rows = VGroup()
-        for name, how, c in data:
-            rows.add(VGroup(word_chip(name, color=c, font_size=18, width=3.0), wrapped_label(how, 8.8, 20, WHITE))
-                     .arrange(RIGHT, buff=0.4))
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.38).move_to([0, 0.4, 0])
-        foot = wrapped_label(r"Bullock, \ Green and Ha, \ 2010: \ ``Yes, \ but what's the mechanism? \ (Don't "
-                             r"expect an easy answer)''; \ glucose as the mediator of self-control is this chapter's "
-                             r"Ledger row", 12.4, 20, PERSON).move_to([0, -2.5, 0])
         tag = published_tag(r"Bullock, Green \& Ha (2010)")
         with self.voiceover(
             "So what would show a mechanism? <bookmark mark='a'/> Manipulate M: a second experiment that moves the "
@@ -122,10 +109,12 @@ class Mediation(VoiceoverScene):
             "Donald Green and Shang Ha made the case in 2010, under the title: yes, but what's the mechanism? Don't "
             "expect an easy answer. This chapter's Ledger row is a mediator that failed when it was manipulated."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
-            vo.wait_until("e")
-            self.play(FadeIn(foot))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.say_(r"$X \to M \to Y$", "#5AC8FA"), r"what would show a mechanism?"),
+                B.Panel(B.pair(B.pic("hand"), B.pic("lever"), h=2.6, w=3.6, buff=0.7), r"move the middle link yourself"),
+                B.Panel(B.pair(B.crossed(B.pic("links")), B.pic("links"), h=2.6, w=3.6, buff=0.7), r"run it with the link blocked, too"),
+                B.Panel(B.pair(B.pic("gauge_face"), B.pic("mask"), h=2.6, w=3.6, buff=0.7), r"how strong must a hidden cause be?"),
+                B.Panel(B.pair(B.pic("speech"), B.pic("shrink"), h=2.6, w=3.6, buff=0.7), r"or simply claim less"),
+                B.Panel(B.pair(B.say_(r"2010", "#48D6C8"), B.say_(r"?", "#48D6C8"), h=2.6, w=3.6, buff=0.7), r"“yes, but what's the mechanism?”"),
+            ], tag=tag)
         self.clear_scene()

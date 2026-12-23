@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+
 from videos.psychology.psych36.common import *  # noqa: F403
 
 ROWS = [
@@ -84,24 +86,10 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def tally(self):
-        rows = ledger.rows(part=PART)
-        head = heading(r"Part 36 in the Ledger")
         counts = {}
-        for f in rows:
+        for f in ledger.rows(part=PART):
             counts[f.status] = counts.get(f.status, 0) + 1
         assert counts == {"replicated": 5, "failed": 1, "contested": 1, "story and record": 1}, counts
-        table = VGroup()
-        for f in rows:
-            chip = word_chip(f.status, color=STATUS_COLOR[f.status], font_size=17, width=3.0)
-            table.add(VGroup(chip, wrapped_label(f.title, 3.8, 18, WHITE)).arrange(RIGHT, buff=0.3))
-        table.arrange(DOWN, aligned_edge=LEFT, buff=0.18).move_to([-3.1, -0.3, 0])
-        rows_ = rows_of([
-            (r"what holds: \ favouritism for a mere label, \ the average implicit association, \ discrimination in "
-             r"hiring audits, \ contact, \ and deep canvassing", GOOD),
-            (r"what failed: \ the IAT as a guide to one person, \ or as a lever on behaviour", AUTH),
-            (r"what is argued: \ stereotype threat", YOU),
-            (r"a story set against its record: \ Robbers Cave", P.ACCENT),
-        ], 5.4, 21, 0.36).move_to([3.7, -0.3, 0])
         with self.voiceover(
             "The tally. <bookmark mark='a'/> What holds: favouritism for a mere label, the average implicit "
             "association, discrimination in hiring audits, contact, and deep canvassing. <bookmark mark='b'/> What "
@@ -109,8 +97,10 @@ class Ledger(VoiceoverScene):
             "argued: stereotype threat. <bookmark mark='d'/> And one story set against its record, Robbers Cave. "
             "The strongest evidence in this part measures behaviour, at scale, with random assignment."
         ) as vo:
-            self.play(FadeIn(head), LaggedStart(*[FadeIn(t, shift=RIGHT * 0.15) for t in table], lag_ratio=0.3))
-            for m, r in zip("abcd", rows_):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "bcd", [
+                B.Panel(B.pair(B.pic("two_crowds"), B.pic("clipboard"), B.pic("shield_check"), h=2.2, w=3.0, buff=0.6), r"labels, hiring audits, contact: they hold"),
+                B.Panel(B.pair(B.crossed(B.pic("gauge_face")), B.crossed(B.pic("lever")), h=2.6, w=3.6, buff=0.7), r"one test can't judge or change one person"),
+                B.Panel(B.pair(B.pic("exam"), B.say_(r"?", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"stereotype threat: argued"),
+                B.Panel(B.pair(B.pic("dice"), B.pic("crowd_dots"), B.pic("hand"), h=2.2, w=3.0, buff=0.6), r"best: behaviour, at scale, by lottery"),
+            ])
         self.clear_scene()

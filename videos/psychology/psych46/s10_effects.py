@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych46.common import *  # noqa: F403
 
 
@@ -18,22 +21,6 @@ class Effects(VoiceoverScene):
         self.clear_scene()
 
     def wording(self):
-        head = heading(r"Wording and order")
-        data = (
-            (r"forbid or allow", r"``Should the US forbid public speeches against democracy?'' \ against ``allow'': "
-                                 r"more people would not allow than would forbid (Rugg, \ 1941)", PERSON),
-            (r"order", r"the same two questions in either order give different answers: \ the first sets the frame "
-                       r"for the second (Schuman and Presser)", MODEL),
-            (r"anchors", r"the categories offered suggest what is normal: \ a scale of TV hours from ``up to half an "
-                         r"hour'' moves answers down", SYMP),
-            (r"desirability", r"voting, \ exercise and charity are over-reported; \ drinking under-reported; \ more "
-                              r"so face to face than online", AUTH),
-        )
-        rows = VGroup()
-        for name, how, c in data:
-            rows.add(VGroup(word_chip(name, color=c, font_size=18, width=3.0), wrapped_label(how, 9.2, 20, WHITE))
-                     .arrange(RIGHT, buff=0.4))
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([0, -0.2, 0])
         tag = published_tag(r"Rugg (1941); \ Schuman \& Presser (1981)")
         with self.voiceover(
             "The same question, asked differently, gets different answers. <bookmark mark='a'/> In 1941 Donald Rugg "
@@ -45,10 +32,13 @@ class Effects(VoiceoverScene):
             "moves answers down. <bookmark mark='d'/> And social desirability: voting, exercise and charity are "
             "over-reported, drinking under-reported, more so face to face than online."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("speech"), B.say_(r"$\neq$", "#5AC8FA"), B.pic("speech"), h=2.2, w=3.0, buff=0.6), r"ask it differently, get another answer"),
+                B.Panel(B.row(B.named(B.pair(B.crossed(B.pic("speech"))), r"forbid?", size=40), B.named(B.pair(B.pic("speech")), r"allow?", size=40), buff=0.9), r"“not allow” isn't “forbid”"),
+                B.Panel(B.pair(B.say_(r"$1 \to 2$", "#4CD98A"), B.say_(r"$2 \to 1$", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"the first question sets up the second"),
+                B.Panel(B.pair(D.tv(2.8), B.pic("ruler"), h=2.6, w=3.6, buff=0.7), r"the choices hint at what's normal"),
+                B.Panel(B.pair(B.pic("mask"), D.person(2.2), h=2.6, w=3.6, buff=0.7), r"and we like to look good"),
+            ], tag=tag)
         self.clear_scene()
 
     def acquiescence(self):

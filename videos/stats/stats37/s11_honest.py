@@ -51,7 +51,7 @@ class Honest(StatsScene):
             B.storyboard(self, vo, "abcd", [
                 B.Panel(B.pair(Line([-2, 0, 0], [2, 0.6, 0], color="#5AC8FA", stroke_width=14), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"no trend beforehand, so all is well?"),
                 B.Panel(B.pair(B.crossed(D.magnifier()), h=3.2, w=6.0), r"the check is often too weak to see"),
-                B.Panel(B.pair(B.pic("funnel"), D.newspaper(2.4), h=2.6, w=3.6, buff=0.7), r"and only the lucky ones get printed"),
+                B.Panel(B.pair(B.pic("sieve"), D.newspaper(2.4), h=2.6, w=3.6, buff=0.7), r"and only the lucky ones get printed"),
                 B.Panel(B.pair(B.pic("ruler"), B.pic("lever"), h=2.6, w=3.6, buff=0.7), r"better: how far from parallel could it be?"),
             ])
         self.clear_scene()

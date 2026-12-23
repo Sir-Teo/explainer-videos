@@ -128,22 +128,6 @@ class Inference(VoiceoverScene):
         self.clear_scene()
 
     def puzzle(self):
-        head = heading(r"Too weak, \ and too strong?")
-        left = VGroup(word_chip(r"the hollow mask", color=GOOD, font_size=20, width=3.6),
-                      wrapped_label(r"priors about objects weaker: \ the hollow is seen as hollow", 4.6, 19, WHITE))
-        right = VGroup(word_chip(r"hallucinations", color=AUTH, font_size=20, width=3.6),
-                       wrapped_label(r"priors about sensations stronger: \ a tone is heard that was not played", 4.6,
-                                     19, WHITE))
-        for g in (left, right):
-            g.arrange(DOWN, aligned_edge=LEFT, buff=0.25)
-        VGroup(left, right).arrange(RIGHT, buff=1.0, aligned_edge=UP).move_to([0, 1.0, 0])
-        rows = rows_of([
-            (r"Sterzer and colleagues, \ 2018: \ the predictive-coding account of psychosis must explain both", WHITE),
-            (r"one answer: \ precision differs by level, \ weak at low levels and over-strong at high ones, \ or "
-             r"changes over the course of an illness", MODEL),
-            (r"the risk: \ a theory with a free dial at every level can fit anything; \ the frontier asks for "
-             r"predictions it could fail", YOU),
-        ], 12.4, 21, 0.4).move_to([0, -1.7, 0])
         tag = published_tag(r"Sterzer et al.\ (2018)")
         with self.voiceover(
             "Which leaves the puzzle from the start. <bookmark mark='a'/> The hollow mask suggests priors that are "
@@ -153,10 +137,10 @@ class Inference(VoiceoverScene):
             "at high ones, or changes over the course of an illness. <bookmark mark='c'/> The risk is a theory with "
             "a free dial at every level, which can fit anything. The frontier asks it for predictions it could fail."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag), FadeIn(left), FadeIn(right))
-            vo.wait_until("a")
-            self.play(FadeIn(rows[0]))
-            for m, r in zip("bc", rows[1:]):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.pair(D.scales(), B.say_(r"?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"too weak, and too strong?"),
+                B.Panel(B.pair(B.pic("hollow_mask"), B.say_(r"vs", "#FF7A7A"), B.pic("speaker"), h=2.2, w=3.0, buff=0.6), r"the mask says weak; the voices say strong"),
+                B.Panel(B.pair(B.pic("steps"), B.pic("gauge_face"), h=2.6, w=3.6, buff=0.7), r"perhaps it differs by level"),
+                B.Panel(B.pair(B.pic("slots"), B.say_(r"?", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"but enough dials can fit anything"),
+            ], tag=tag)
         self.clear_scene()

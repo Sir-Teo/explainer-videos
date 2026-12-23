@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych26.common import *  # noqa: F403
 
 
@@ -118,23 +121,10 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def tally(self):
-        rows = ledger.rows(part=PART)
-        head = heading(r"Part 26 in the Ledger")
         counts = {}
-        for f in rows:
+        for f in ledger.rows(part=PART):
             counts[f.status] = counts.get(f.status, 0) + 1
         assert counts == {"replicated": 4, "contested": 1, "story and record": 1}
-        table = VGroup()
-        for f in rows:
-            chip = word_chip(f.status, color=STATUS_COLOR[f.status], font_size=20, width=2.6)
-            table.add(VGroup(chip, wrapped_label(f.title, 4.0, 22, WHITE)).arrange(RIGHT, buff=0.3))
-        table.arrange(DOWN, aligned_edge=LEFT, buff=0.3).move_to([-3.3, 0.1, 0])
-        rows_ = rows_of([
-            (r"unlike much from its era, \ most of this replicates: \ framing, \ anchoring, \ Allais, \ Linda", GOOD),
-            (r"what is contested is size and meaning: \ how much losses loom, \ and what the errors say about "
-             r"rationality", LOSS),
-            (r"and one textbook fallacy turned out to be the analysts'", HEUR),
-        ], 5.6, 23, 0.36).move_to([3.6, 0.1, 0])
         with self.voiceover(
             "The tally. <bookmark mark='a'/> Unlike much of social psychology from the same decades, most of this "
             "replicates: framing, anchoring, the Allais pattern and Linda all come back, sample after sample. "
@@ -142,8 +132,9 @@ class Ledger(VoiceoverScene):
             "errors say about rationality. <bookmark mark='c'/> And one textbook fallacy turned out to be in the "
             "analysis, not the fans."
         ) as vo:
-            self.play(FadeIn(head), LaggedStart(*[FadeIn(t, shift=RIGHT * 0.15) for t in table], lag_ratio=0.3))
-            for m, r in zip("abc", rows_):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "bc", [
+                B.Panel(B.pair(B.pic("shield_check"), B.pic("repeat"), h=2.6, w=3.6, buff=0.7), r"most of this comes back, sample after sample"),
+                B.Panel(B.pair(B.pic("weights"), B.say_(r"?", "#FF7A7A"), h=2.6, w=3.6, buff=0.7), r"how much do losses really loom?"),
+                B.Panel(B.pair(B.pic("basketball"), B.crossed(D.person(2.0)), h=2.6, w=3.6, buff=0.7), r"one fallacy was the analysts', not the fans'"),
+            ])
         self.clear_scene()

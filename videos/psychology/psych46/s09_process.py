@@ -21,23 +21,6 @@ class Process(VoiceoverScene):
         self.clear_scene()
 
     def four(self):
-        head = heading(r"Four steps")
-        data = (
-            (r"comprehend", r"what is being asked? \ ``in the past week'', \ ``often'', \ ``household'': \ each word "
-                            r"read differently by different people", SYMP),
-            (r"retrieve", r"search memory for relevant episodes: \ Part 20's retrieval, \ with its errors of "
-                          r"forgetting and timing", MODEL),
-            (r"judge", r"combine what came to mind into an answer: \ estimate, \ count, \ or go by a general "
-                       r"impression", PERSON),
-            (r"report", r"map the judgment onto the offered categories, \ and perhaps edit it to look good", GOOD),
-        )
-        rows = VGroup()
-        for name, how, c in data:
-            rows.add(VGroup(word_chip(name, color=c, font_size=19, width=2.8), wrapped_label(how, 9.2, 21, WHITE))
-                     .arrange(RIGHT, buff=0.4))
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.45).move_to([0, 0.3, 0])
-        foot = wrapped_label(r"Tourangeau's model: \ every survey error can be placed at one of the four steps, \ "
-                             r"and each step has its own remedies", 12.0, 21, YOU).move_to([0, -2.5, 0])
         tag = published_tag(r"Tourangeau, Rips \& Rasinski (2000)")
         with self.voiceover(
             "A survey question looks like a measurement. It's really a small task. <bookmark mark='a'/> The "
@@ -48,12 +31,14 @@ class Process(VoiceoverScene):
             "the judgment onto the offered categories, and perhaps edit it to look good. <bookmark mark='e'/> Roger "
             "Tourangeau's model places every survey error at one of these steps, each with its own remedies."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
-            vo.wait_until("e")
-            self.play(FadeIn(foot))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("speech"), B.say_(r"?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"answering is a small task"),
+                B.Panel(B.pair(D.book(), D.magnifier(), h=2.6, w=3.6, buff=0.7), r"one: understand it"),
+                B.Panel(B.pair(B.pic("brain"), D.bookshelf(3.0), h=2.6, w=3.6, buff=0.7), r"two: search your memory"),
+                B.Panel(B.pair(D.scales(), B.pic("head_ruler"), h=2.6, w=3.6, buff=0.7), r"three: make an estimate"),
+                B.Panel(B.pair(B.pic("mask"), B.pic("clipboard"), h=2.6, w=3.6, buff=0.7), r"four: fit the boxes, and look good"),
+                B.Panel(B.pair(D.magnifier(), B.pic("steps"), h=2.6, w=3.6, buff=0.7), r"every error lives at one of these"),
+            ], tag=tag)
         self.clear_scene()
 
     def satisficing(self):

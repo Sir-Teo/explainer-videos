@@ -81,21 +81,6 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def revision(self):
-        head = heading(r"Fifty years later")
-        old = VGroup(word_chip(r"1967", color=GREY_A, font_size=20, width=2.0),
-                     wrapped_label(r"animals learn that they have no control, \ and become passive", 4.6, 20, WHITE))
-        new = VGroup(word_chip(r"2016", color=GOOD, font_size=20, width=2.0),
-                     wrapped_label(r"passivity is the default response to prolonged threat; \ what is learned is "
-                                   r"control, \ which switches the passivity off", 4.6, 20, GOOD))
-        for g in (old, new):
-            g.arrange(DOWN, aligned_edge=LEFT, buff=0.25)
-        VGroup(old, new).arrange(RIGHT, buff=0.9, aligned_edge=UP).move_to([0, 0.8, 0])
-        rows = rows_of([
-            (r"Maier and Seligman, \ 2016: \ the brain circuits of the effect, \ traced in rats, \ ran the other way "
-             r"from the theory", WHITE),
-            (r"the original authors reversed their own explanation; \ the finding, \ that control protects, \ "
-             r"stands", YOU),
-        ], 12.0, 21, 0.36).move_to([0, -2.2, 0])
         tag = published_tag(r"Maier \& Seligman (2016)")
         with self.voiceover(
             "Fifty years later its own authors turned it around. <bookmark mark='a'/> In 1967 the idea was that "
@@ -105,14 +90,13 @@ class Hook(VoiceoverScene):
             "off. <bookmark mark='c'/> The circuits ran the other way from the theory. <bookmark mark='d'/> The "
             "authors reversed their own explanation. The finding, that control protects, still stands."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            vo.wait_until("a")
-            self.play(FadeIn(old))
-            vo.wait_until("b")
-            self.play(FadeIn(new))
-            for m, r in zip("cd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("two_docs"), B.pic("repeat"), h=2.6, w=3.6, buff=0.7), r"its authors turned it around"),
+                B.Panel(B.pair(B.pic("dog"), B.pic("cloud_head"), h=2.6, w=3.6, buff=0.7), r"1967: animals learn they have no control"),
+                B.Panel(B.pair(B.pic("lever"), B.pic("brain"), h=2.6, w=3.6, buff=0.7), r"2016: no, what is learned is control"),
+                B.Panel(B.pair(B.pic("brain"), B.crossed(B.arrow()), h=2.6, w=3.6, buff=0.7), r"the circuits ran the other way"),
+                B.Panel(B.pair(B.pic("shield_check"), B.pic("lever"), h=2.6, w=3.6, buff=0.7), r"control protects: that still stands"),
+            ], tag=tag)
         self.clear_scene()
 
     def question(self):

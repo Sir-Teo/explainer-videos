@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych35.common import *  # noqa: F403
 
 
@@ -29,20 +32,6 @@ class Mentalizing(VoiceoverScene):
         self.clear_scene()
 
     def stories(self):
-        head = heading(r"Two kinds of false story")
-        a = VGroup(word_chip(r"a false belief", color=PERSON, font_size=24, width=5.6),
-                   wrapped_label(r"a woman leaves her keys in the drawer; \ while she is out, \ her flatmate moves "
-                                 r"them to the shelf; \ where will she look?", 5.6, 21, WHITE)).arrange(DOWN, buff=0.3)
-        b = VGroup(word_chip(r"a false photograph", color=CROWD, font_size=24, width=5.6),
-                   wrapped_label(r"a photograph shows the keys in the drawer; \ afterwards they are moved to the "
-                                 r"shelf; \ where are they in the photograph?", 5.6, 21, WHITE)).arrange(DOWN, buff=0.3)
-        VGroup(a, b).arrange(RIGHT, buff=0.8, aligned_edge=UP).move_to([0, 0.2, 0])
-        intro = rows_of([
-            (r"Part 30: \ children learn that other people can believe what is false", GREY_A),
-            (r"adults track others' beliefs all day; \ where in the brain, \ and against what comparison?", YOU),
-        ], 11.0, 22, 0.25).move_to([0, 2.2, 0])
-        foot = wrapped_label(r"both are representations that have fallen out of date; \ only one of them is a "
-                             r"mind", 11.0, 22, YOU).to_edge(DOWN, buff=0.9)
         tag = published_tag(r"Saxe \& Kanwisher (2003)")
         with self.voiceover(
             "Part 30 showed children working out that other people can believe something false. Adults do it "
@@ -53,15 +42,12 @@ class Mentalizing(VoiceoverScene):
             "Afterwards they're moved. Where are they in the photograph? <bookmark mark='c'/> Both are "
             "representations that have fallen out of date. Only one of them is a mind."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag), FadeIn(intro[0]))
-            self.wait(3.0)
-            self.play(FadeIn(intro[1]))
-            vo.wait_until("a")
-            self.play(FadeIn(a))
-            vo.wait_until("b")
-            self.play(FadeIn(b))
-            vo.wait_until("c")
-            self.play(FadeIn(foot))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.pair(B.pic("brain"), D.magnifier(), B.say_(r"?", "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"where does the brain do it?"),
+                B.Panel(B.pair(B.pic("key"), D.person(2.2), B.say_(r"?", "#FF7A7A"), h=2.2, w=3.0, buff=0.6), r"she thinks the keys are in the drawer"),
+                B.Panel(B.pair(B.pic("photo"), B.pic("key"), B.say_(r"?", "#4CD98A"), h=2.2, w=3.0, buff=0.6), r"the photograph shows them there too"),
+                B.Panel(B.pair(B.pic("cloud_head"), B.say_(r"$\neq$", "#B79CFF"), B.pic("photo"), h=2.2, w=3.0, buff=0.6), r"both out of date; only one is a mind"),
+            ], tag=tag)
         self.clear_scene()
 
     def region(self):

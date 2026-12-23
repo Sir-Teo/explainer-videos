@@ -21,23 +21,6 @@ class Correct(VoiceoverScene):
         self.clear_scene()
 
     def methods(self):
-        head = heading(r"Five ways to correct")
-        items = [
-            (r"trim-and-fill", r"Duval and Tweedie: \ trim the studies that make the funnel lopsided, \ add their "
-                               r"mirror images, \ re-pool", SYMP),
-            (r"PET-PEESE", r"Stanley and Doucouliagos: \ the effect at zero standard error, \ from the regression of "
-                           r"chapter four", MODEL),
-            (r"selection models", r"Vevea and Hedges: \ model the filter itself, \ the chance a non-significant study "
-                                  r"is published, \ and estimate it with the effect", PERSON),
-            (r"p-curve", r"Simonsohn, \ Nelson and Simmons: \ use only the significant results, \ and ask what true "
-                         r"effect makes their $p$-values look the way they do", GOOD),
-            (r"z-curve", r"Bartos and Schimmack: \ the same idea, \ allowing studies to differ in power", AUTH),
-        ]
-        rows = VGroup()
-        for name, what, col in items:
-            rows.add(VGroup(word_chip(name, col, 20, width=3.4), wrapped_label(what, 8.6, 19, WHITE))
-                     .arrange(RIGHT, buff=0.4))
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.3).move_to([0, -0.3, 0])
         with self.voiceover(
             "Five families of correction. <bookmark mark='a'/> Trim-and-fill trims the studies that make the funnel "
             "lopsided, adds their mirror images, and pools again. <bookmark mark='b'/> PET-PEESE takes the effect at "
@@ -47,10 +30,14 @@ class Correct(VoiceoverScene):
             "p-values look the way they do. <bookmark mark='e'/> And z-curve does the same while letting studies "
             "differ in power."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("funnel"), D.wrench(2.4), h=2.6, w=3.6, buff=0.7), r"five ways to repair a biased record"),
+                B.Panel(B.pair(B.pic("funnel"), B.pic("snip"), h=2.6, w=3.6, buff=0.7), r"fill in the missing side"),
+                B.Panel(B.pair(B.pic("straight"), B.say_(r"0", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"follow the line to a perfect study"),
+                B.Panel(B.pair(B.pic("sieve"), B.pic("barrier"), h=2.6, w=3.6, buff=0.7), r"model the filter itself"),
+                B.Panel(B.pair(B.pic("hist"), B.say_(r"$p < .05$", "#FF9F43"), h=2.6, w=3.6, buff=0.7), r"ask what the winners look like"),
+                B.Panel(B.pair(B.pic("hist"), B.pic("two_humps"), h=2.6, w=3.6, buff=0.7), r"and let studies differ in power"),
+            ])
         self.clear_scene()
 
     def grade(self):
@@ -117,6 +104,6 @@ class Correct(VoiceoverScene):
                 B.Panel(B.pair(B.pic("two_docs"), B.pic("repeat"), h=2.6, w=3.6, buff=0.7), r"2019: each one tried, each one failed somewhere"),
                 B.Panel(B.pair(B.pic("funnel"), B.say_(r"$\neq$", "#4CD98A"), B.pic("funnel"), h=2.2, w=3.0, buff=0.6), r"each assumes its own filter"),
                 B.Panel(B.pair(B.pic("two_paths"), B.pic("two_paths"), h=2.6, w=3.6, buff=0.7), r"report several; the gap is your uncertainty"),
-                B.Panel(B.pair(B.crossed(B.pic("funnel")), h=3.2, w=6.0), r"the cure: stop filtering"),
+                B.Panel(B.pair(B.crossed(B.pic("sieve")), h=3.2, w=6.0), r"the cure: stop filtering"),
             ], tag=tag)
         self.clear_scene()

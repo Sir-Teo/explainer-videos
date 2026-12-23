@@ -147,7 +147,7 @@ class Effort(VoiceoverScene):
             B.storyboard(self, vo, "abcd", [
                 B.Panel(B.pair(B.pic("dumbbell"), B.pic("brain"), B.say_("?", "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"why should effort cost anything?"),
                 B.Panel(B.pair(B.crossed(D.flame(2.0)), B.pic("brain"), h=2.6, w=3.6, buff=0.7), r"the brain burns about the same when idle"),
-                B.Panel(B.pair(B.pic("funnel"), B.pic("two_paths"), h=2.6, w=3.6, buff=0.7), r"one narrow channel: this means not that"),
+                B.Panel(B.pair(B.pic("sieve"), B.pic("two_paths"), h=2.6, w=3.6, buff=0.7), r"one narrow channel: this means not that"),
                 B.Panel(B.then(B.pair(B.pic("clock"), D.scales()), B.pair(B.pic("cloud_head"))), r"boredom: what else could I be doing?"),
                 B.Panel(B.pair(B.pic("steps"), D.trophy(2.0), h=2.6, w=3.6, buff=0.7), r"and yet people climb mountains"),
             ], tag=tag)

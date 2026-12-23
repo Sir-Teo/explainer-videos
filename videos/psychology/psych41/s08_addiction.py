@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych41.common import *  # noqa: F403
 
 
@@ -19,23 +22,6 @@ class Addiction(VoiceoverScene):
         self.clear_scene()
 
     def stages(self):
-        head = heading(r"Four mechanisms the series has built")
-        data = (
-            (r"reward", r"drugs of abuse raise dopamine in the striatum directly, \ bypassing the events that "
-                        r"normally earn it (Part 17)", PERSON),
-            (r"tolerance and withdrawal", r"the body's opponent process grows with use: \ more drug for the same "
-                                          r"effect, \ and misery without it (Part 10)", SYMP),
-            (r"wanting without liking", r"cues for the drug come to trigger craving, \ while the pleasure fades "
-                                        r"(Part 28)", AUTH),
-            (r"habit", r"use passes from goal-directed choice to a habit set off by cues (Part 17)", MODEL),
-        )
-        rows = VGroup()
-        for what, how, c in data:
-            rows.add(VGroup(word_chip(what, color=c, font_size=18, width=3.8), wrapped_label(how, 8.0, 20, WHITE))
-                     .arrange(RIGHT, buff=0.4))
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.4).move_to([0, 0.2, 0])
-        foot = wrapped_label(r"most people who use a drug never become addicted: \ addiction is continued use despite "
-                             r"harm, \ loss of control and craving, \ not use itself", 12.0, 20, YOU).move_to([0, -2.6, 0])
         with self.voiceover(
             "Addiction draws on four mechanisms the series has already built. <bookmark mark='a'/> Reward: drugs of "
             "abuse raise dopamine in the striatum directly, bypassing the events that normally earn it. "
@@ -46,12 +32,14 @@ class Addiction(VoiceoverScene):
             "people who use a drug never become addicted. Addiction is continued use despite harm, loss of control "
             "and craving. It isn't use itself."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
-            vo.wait_until("e")
-            self.play(FadeIn(foot))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.say_(r"4", "#5AC8FA"), B.pic("brain"), h=2.6, w=3.6, buff=0.7), r"four mechanisms you've already met"),
+                B.Panel(B.pair(D.coin_stack(3), B.pic("bolt"), h=2.6, w=3.6, buff=0.7), r"reward, without earning it"),
+                B.Panel(B.pair(D.scales(), B.pic("decay"), h=2.6, w=3.6, buff=0.7), r"the body pushes back: more for less"),
+                B.Panel(B.pair(B.pic("magnet"), B.crossed(B.pic("heart")), h=2.6, w=3.6, buff=0.7), r"wanting it, without liking it"),
+                B.Panel(B.pair(B.pic("repeat"), B.pic("lock"), h=2.6, w=3.6, buff=0.7), r"and then it is a habit"),
+                B.Panel(B.pair(B.people(10, "#48D6C8", cols=5, lit=range(2)), h=3.2, w=6.0), r"most people who try a drug don't get here"),
+            ])
         self.clear_scene()
 
     def wanting(self):

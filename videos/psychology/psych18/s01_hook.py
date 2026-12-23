@@ -144,9 +144,9 @@ class Hook(VoiceoverScene):
             "and anyone with a phone?"
         ) as vo:
             B.storyboard(self, vo, "abcd", [
-                B.Panel(B.pair(B.pic("eye"), B.pic("funnel"), B.pic("brain"), B.say_("?", "#5AC8FA"), h=1.9, w=2.4), r"what attention is, and does"),
+                B.Panel(B.pair(B.pic("eye"), B.pic("sieve"), B.pic("brain"), B.say_("?", "#5AC8FA"), h=1.9, w=2.4), r"what attention is, and does"),
                 B.Panel(B.then(B.pair(B.pic("wave"), B.pic("wave"), B.pic("wave"), h=1.7, w=2.2), B.pair(B.pic("brain"), h=1.7, w=2.2)), r"so much reaches the eye, so little reaches you"),
-                B.Panel(B.row(B.named(B.pair(B.pic("funnel")), r"early", size=40), B.say_(r"or", "#4CD98A"), B.named(B.pair(B.pic("funnel")), r"late", size=40), B.say_("?", "#4CD98A"), buff=0.9), r"where does the selecting happen?"),
+                B.Panel(B.row(B.named(B.pair(B.pic("sieve")), r"early", size=40), B.say_(r"or", "#4CD98A"), B.named(B.pair(B.pic("sieve")), r"late", size=40), B.say_("?", "#4CD98A"), buff=0.9), r"where does the selecting happen?"),
                 B.Panel(B.pair(B.pic("neuron"), B.pic("two_paths"), h=2.6, w=3.6, buff=0.7), r"what it does to a neuron, and a decision"),
                 B.Panel(B.pair(D.scanner(2.0), D.car(2.4), D.phone(2.0), h=2.2, w=3.0, buff=0.6), r"and to people paid to watch"),
             ])

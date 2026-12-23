@@ -20,21 +20,6 @@ class Practice(VoiceoverScene):
         self.clear_scene()
 
     def where(self):
-        head = heading(r"Where a literature is weighed")
-        items = [
-            (r"evidence reviews", r"medicine and policy pool trials by protocol: \ search everything, \ including "
-                                  r"registries and unpublished data, \ grade the certainty, \ and say why", SYMP),
-            (r"due diligence", r"a vendor's ``proven by science'' claim: \ which studies, \ how many were run, \ who "
-                               r"paid, \ and what the prediction interval says about your setting", AUTH),
-            (r"guidelines", r"a recommendation should change when the pooled estimate shrinks; \ many lag a decade "
-                            r"behind their evidence", MODEL),
-            (r"journalism", r"one new study is one study: \ report where it sits in the funnel", PERSON),
-        ]
-        rows = VGroup()
-        for name, what, col in items:
-            rows.add(VGroup(word_chip(name, col, 21, width=3.6), wrapped_label(what, 8.4, 20, WHITE))
-                     .arrange(RIGHT, buff=0.4))
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([0, -0.2, 0])
         with self.voiceover(
             "Where is a literature weighed for a decision? <bookmark mark='a'/> In evidence reviews, medicine and "
             "policy pool trials by protocol: search everything, including registries and unpublished data, grade the "
@@ -44,10 +29,13 @@ class Practice(VoiceoverScene):
             "shrinks, and often lag years behind their evidence. <bookmark mark='d'/> And in journalism, where one new "
             "study is one study, and the story is where it sits in the funnel."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.scales(), B.pic("two_docs"), h=2.6, w=3.6, buff=0.7), r"where is a pile of studies weighed?"),
+                B.Panel(B.pair(D.hospital(2.4), D.magnifier(), h=2.6, w=3.6, buff=0.7), r"medicine: find them all, even the unpublished"),
+                B.Panel(B.pair(D.briefcase(), B.say_(r"?", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"“proven by science”: which studies?"),
+                B.Panel(B.pair(B.pic("clipboard"), B.pic("hourglass"), h=2.6, w=3.6, buff=0.7), r"guidelines that lag for years"),
+                B.Panel(B.pair(D.newspaper(), B.pic("funnel"), h=2.6, w=3.6, buff=0.7), r"in the news, one study is one dot"),
+            ])
         self.clear_scene()
 
     def drawer(self):

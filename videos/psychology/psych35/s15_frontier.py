@@ -57,22 +57,6 @@ class Frontier(VoiceoverScene):
         self.clear_scene()
 
     def perturbed(self):
-        head = heading(r"Small changes, \ different answers")
-        a = VGroup(word_chip(r"the standard task", color=GOOD, font_size=22, width=5.4),
-                   wrapped_label(r"a bag full of popcorn is labelled ``chocolate''; \ she has never seen inside; \ "
-                                 r"what does she think it holds?", 5.4, 20, WHITE)).arrange(DOWN, buff=0.3)
-        b = VGroup(word_chip(r"a small alteration", color=AUTH, font_size=22, width=5.4),
-                   wrapped_label(r"the same, \ but the bag is made of clear plastic: \ now she can see the popcorn", 5.4,
-                                 20, WHITE)).arrange(DOWN, buff=0.3)
-        VGroup(a, b).arrange(RIGHT, buff=0.8, aligned_edge=UP).move_to([0, 1.3, 0])
-        rows = rows_of([
-            (r"Ullman, \ 2023: \ alterations like this, \ which keep the principles of theory of mind, \ flipped "
-             r"GPT-3.5's answers", WHITE),
-            (r"his point: \ a pass on standard tasks is weak evidence when the tasks are in the training data; \ the "
-             r"null hypothesis should be scepticism", YOU),
-            (r"the same rule as chapter nine: \ the comparison task decides what you have found; \ Part 60 returns "
-             r"with larger tests", MODEL),
-        ], 12.0, 21, 0.3).move_to([0, -1.3, 0])
         tag = published_tag(r"Ullman (2023)")
         with self.voiceover(
             "How would you check? <bookmark mark='a'/> Take a standard task. A bag full of popcorn is labelled "
@@ -84,14 +68,14 @@ class Frontier(VoiceoverScene):
             "chapter nine's rule again: the comparison task decides what you've found. Part 60 returns with larger "
             "tests."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            vo.wait_until("a")
-            self.play(FadeIn(a))
-            vo.wait_until("b")
-            self.play(FadeIn(b))
-            for m, r in zip("cde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("robot_head"), D.magnifier(), h=2.6, w=3.6, buff=0.7), r"how would you check a machine?"),
+                B.Panel(B.pair(D.sack(2.2), B.say_(r"?", "#FF7A7A"), h=2.6, w=3.6, buff=0.7), r"popcorn in a bag marked chocolate"),
+                B.Panel(B.pair(D.bottle(2.4), B.pic("eye"), h=2.6, w=3.6, buff=0.7), r"now make the bag see-through"),
+                B.Panel(B.pair(B.pic("robot_head"), B.pic("slots"), h=2.6, w=3.6, buff=0.7), r"2023: small changes flipped the answers"),
+                B.Panel(B.pair(B.pic("two_docs"), B.pic("robot_head"), h=2.6, w=3.6, buff=0.7), r"the standard tasks were in its reading"),
+                B.Panel(B.pair(B.pic("weights"), B.say_(r"?", "#48D6C8"), h=2.6, w=3.6, buff=0.7), r"the comparison decides what you've found"),
+            ], tag=tag)
         self.clear_scene()
 
     def open_questions(self):

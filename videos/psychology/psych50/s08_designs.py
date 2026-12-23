@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+
 from videos.psychology.psych50.common import *  # noqa: F403
 
 
@@ -54,22 +56,6 @@ class Designs(VoiceoverScene):
         self.clear_scene()
 
     def others(self):
-        head = heading(r"Three more designs")
-        items = [
-            (r"trial registries", r"every clinical trial registered before it starts, \ with its outcome named: \ the "
-                                  r"pile Turner could count", SYMP),
-            (r"multi-site protocols", r"one protocol, \ many labs, \ all results reported (Part 43): \ no lab can file "
-                                      r"its null away", MODEL),
-            (r"sequential designs", r"looks at the data planned in advance, \ with boundaries that keep the error rate "
-                                    r"(Part 4's peeking, \ made honest), \ or Bayesian stopping rules", PERSON),
-        ]
-        rows = VGroup()
-        for name, what, col in items:
-            rows.add(VGroup(word_chip(name, col, 21, width=4.2), wrapped_label(what, 7.8, 21, WHITE))
-                     .arrange(RIGHT, buff=0.4))
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.5).move_to([0, 0.2, 0])
-        foot = wrapped_label(r"each works by making the decision to report independent of the result", 12.0, 22,
-                             YOU).to_edge(DOWN, buff=0.7)
         with self.voiceover(
             "Three more designs do the same. <bookmark mark='a'/> Trial registries: every clinical trial registered "
             "before it starts, with its outcome named. That's the pile Turner could count. <bookmark mark='b'/> "
@@ -78,9 +64,10 @@ class Designs(VoiceoverScene):
             "boundaries that keep the error rate. That's Part 4's peeking, made honest. Each works by making the "
             "decision to report independent of the result."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abc", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
-            self.play(FadeIn(foot))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.pair(B.pic("lock"), B.pic("two_docs"), h=2.6, w=3.6, buff=0.7), r"designs that can't hide a result"),
+                B.Panel(B.pair(B.pic("clipboard"), B.pic("calendar"), h=2.6, w=3.6, buff=0.7), r"register it before the first patient"),
+                B.Panel(B.pair(B.pic("map_dots"), B.pic("clipboard"), h=2.6, w=3.6, buff=0.7), r"many labs, one plan, all reported"),
+                B.Panel(B.pair(B.pic("barrier"), B.pic("clock"), h=2.6, w=3.6, buff=0.7), r"peek only when you said you would"),
+            ])
         self.clear_scene()

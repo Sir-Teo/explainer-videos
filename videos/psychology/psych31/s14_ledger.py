@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych31.common import *  # noqa: F403
 
 
@@ -153,24 +156,10 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def tally(self):
-        rows = ledger.rows(part=PART)
-        head = heading(r"Part 31 in the Ledger")
         counts = {}
-        for f in rows:
+        for f in ledger.rows(part=PART):
             counts[f.status] = counts.get(f.status, 0) + 1
         assert counts == {"replicated": 4, "replicated, smaller": 1, "contested": 2, "failed": 2}, counts
-        table = VGroup()
-        for f in rows:
-            chip = word_chip(f.status, color=STATUS_COLOR[f.status], font_size=19, width=3.0)
-            table.add(VGroup(chip, wrapped_label(f.title, 3.6, 20, WHITE)).arrange(RIGHT, buff=0.3))
-        table.arrange(DOWN, aligned_edge=LEFT, buff=0.2).move_to([-3.2, -0.2, 0])
-        rows_ = rows_of([
-            (r"what holds: \ deprivation harms and families help; \ curves of sleep and emotion across life; \ "
-             r"a small IQ edge for the eldest", GOOD),
-            (r"what fails: \ stories about personality from birth order, \ and about women's moral reasoning", LOST),
-            (r"what is argued: \ how large the word gap is, \ and whether adults grow new neurons", PERIOD),
-            (r"the strongest rows rest on randomization or on very large samples compared within families", YOU),
-        ], 5.6, 22, 0.36).move_to([3.6, -0.2, 0])
         with self.voiceover(
             "The tally. <bookmark mark='a'/> What holds: deprivation harms and families help; the curves of sleep "
             "and emotion across life; and a small IQ edge for the eldest. <bookmark mark='b'/> What fails: stories "
@@ -179,8 +168,10 @@ class Ledger(VoiceoverScene):
             "strongest rows rest on randomization, or on very large samples compared within families: the designs "
             "this part has been about."
         ) as vo:
-            self.play(FadeIn(head), LaggedStart(*[FadeIn(t, shift=RIGHT * 0.15) for t in table], lag_ratio=0.3))
-            for m, r in zip("abcd", rows_):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "bcd", [
+                B.Panel(B.pair(B.pic("growth_line"), D.house(2.2), B.pic("shield_check"), h=2.2, w=3.0, buff=0.6), r"neglect harms, families help"),
+                B.Panel(B.pair(B.crossed(B.pic("steps")), B.crossed(D.scales()), h=2.6, w=3.6, buff=0.7), r"birth order and personality: no"),
+                B.Panel(B.pair(B.pic("speech"), B.say_(r"?", "#4CD98A"), B.pic("neuron"), h=2.2, w=3.0, buff=0.6), r"the word gap, and new neurons: argued"),
+                B.Panel(B.pair(B.pic("dice"), B.pic("crowd_dots"), h=2.6, w=3.6, buff=0.7), r"the best rows rest on lotteries and huge samples"),
+            ])
         self.clear_scene()

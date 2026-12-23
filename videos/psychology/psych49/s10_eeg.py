@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych49.common import *  # noqa: F403
 
 
@@ -17,22 +20,6 @@ class Eeg(VoiceoverScene):
         self.clear_scene()
 
     def depth(self):
-        head = heading(r"Three analyses, \ beyond the average")
-        items = [
-            (r"ERPs", r"average many trials time-locked to an event; \ noise falls with the square root of the count, "
-                      r"\ as Part 8 showed; \ measure a component's amplitude or latency in a window", SYMP),
-            (r"time-frequency", r"wavelets give power at each frequency over time: \ alpha (about 10 Hz) falls when "
-                                r"attention is engaged, \ theta and gamma track memory and binding", MODEL),
-            (r"source estimation", r"from scalp voltages back to sources is ill-posed (Part 8's silent sources); \ "
-                                   r"priors such as minimum norm or beamforming choose one answer among many", PERSON),
-            (r"MEG", r"the magnetic fields of the same currents: \ less blurred by the skull, \ blind to radial sources",
-             GOOD),
-        ]
-        rows = VGroup()
-        for name, what, col in items:
-            rows.add(VGroup(word_chip(name, col, 21, width=3.4), wrapped_label(what, 8.6, 20, WHITE))
-                     .arrange(RIGHT, buff=0.4))
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.38).move_to([0, -0.3, 0])
         tag = published_tag(r"Luck (2014)")
         with self.voiceover(
             "EEG and MEG trade space for time. <bookmark mark='a'/> ERPs average many trials locked to an event. The "
@@ -44,10 +31,13 @@ class Eeg(VoiceoverScene):
             "records the magnetic fields of the same currents, less blurred by the skull. Every one of these has its "
             "own forks, and the most common is the window."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("clock"), B.say_(r"vs", "#5AC8FA"), B.pic("map_dots"), h=2.2, w=3.0, buff=0.6), r"EEG trades where for when"),
+                B.Panel(B.pair(B.pic("wave"), B.pic("repeat"), B.pic("bell_shift"), h=2.2, w=3.0, buff=0.6), r"average many trials, and the noise falls"),
+                B.Panel(B.pair(B.pic("wave"), B.pic("eye"), h=2.6, w=3.6, buff=0.7), r"alpha rhythm drops when you attend"),
+                B.Panel(B.pair(B.pic("brain"), D.magnifier(), B.say_(r"?", "#B79CFF"), h=2.2, w=3.0, buff=0.6), r"where from? many answers fit"),
+                B.Panel(B.pair(B.pic("magnet"), B.pic("brain"), h=2.6, w=3.6, buff=0.7), r"MEG: the same currents, less blurred"),
+            ], tag=tag)
         self.clear_scene()
 
     def dip(self):

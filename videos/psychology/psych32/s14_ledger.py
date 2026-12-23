@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych32.common import *  # noqa: F403
 
 
@@ -152,26 +155,10 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def tally(self):
-        rows = ledger.rows(part=PART)
-        head = heading(r"Part 32 in the Ledger")
         counts = {}
-        for f in rows:
+        for f in ledger.rows(part=PART):
             counts[f.status] = counts.get(f.status, 0) + 1
         assert counts == {"replicated": 4, "replicated, smaller": 1, "contested": 1, "failed": 2}, counts
-        table = VGroup()
-        for f in rows:
-            chip = word_chip(f.status, color=STATUS_COLOR[f.status], font_size=19, width=3.0)
-            table.add(VGroup(chip, wrapped_label(f.title, 3.6, 20, WHITE)).arrange(RIGHT, buff=0.3))
-        table.arrange(DOWN, aligned_edge=LEFT, buff=0.25).move_to([-3.2, -0.2, 0])
-        rows_ = rows_of([
-            (r"what holds: \ the positive manifold, \ the rise of scores across generations, \ the effect of "
-             r"school, \ and heritability rising with age", GOOD),
-            (r"what shrinks: \ the validity of tests for jobs, \ once the corrections are corrected", G),
-            (r"what fails: \ a sonata that makes you cleverer, \ and intelligences that do not correlate; \ "
-             r"what is argued: \ whether poverty lowers heritability outside the United States", LOST),
-            (r"the strongest rows are correlations seen in every battery, \ and natural experiments with very large "
-             r"samples", YOU),
-        ], 5.6, 22, 0.36).move_to([3.6, -0.2, 0])
         with self.voiceover(
             "The tally. <bookmark mark='a'/> What holds: the positive manifold, the rise of scores across "
             "generations, the effect of school, and heritability rising with age. <bookmark mark='b'/> What shrinks: the validity of tests for "
@@ -181,8 +168,10 @@ class Ledger(VoiceoverScene):
             "rows are correlations seen in every battery ever given, and natural experiments with very large "
             "samples."
         ) as vo:
-            self.play(FadeIn(head), LaggedStart(*[FadeIn(t, shift=RIGHT * 0.15) for t in table], lag_ratio=0.3))
-            for m, r in zip("abcd", rows_):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "bcd", [
+                B.Panel(B.pair(B.pic("links"), B.pic("growth_line"), B.pic("shield_check"), h=2.2, w=3.0, buff=0.6), r"g, rising scores, and what school adds"),
+                B.Panel(B.pair(B.pic("shrink"), D.briefcase(), h=2.6, w=3.6, buff=0.7), r"tests for jobs: useful, but less than claimed"),
+                B.Panel(B.pair(B.crossed(B.pic("cochlea")), B.crossed(B.pic("rings")), h=2.6, w=3.6, buff=0.7), r"no sonata makes you cleverer"),
+                B.Panel(B.pair(B.say_(r"100", "#B79CFF"), B.pic("crowd_dots"), h=2.6, w=3.6, buff=0.7), r"the best evidence: every battery ever given"),
+            ])
         self.clear_scene()

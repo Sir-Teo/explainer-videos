@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych47.common import *  # noqa: F403
 
 
@@ -52,23 +55,6 @@ class Crossed(VoiceoverScene):
         self.clear_scene()
 
     def maximal(self):
-        head = heading(r"How much structure?")
-        data = (
-            (r"min F$'$", r"Clark's 1973 remedy: \ combine the by-participant and by-item tests; \ slightly "
-                          r"conservative, \ and still useful", SYMP),
-            (r"crossed model", r"random intercepts for participants and items, \ fitted together (Baayen, \ Davidson "
-                               r"and Bates, \ 2008)", MODEL),
-            (r"keep it maximal", r"Barr and colleagues, \ 2013: \ include every random slope the design allows, \ or "
-                                 r"error rates rise again", PERSON),
-            (r"or parsimonious", r"Matuschek and colleagues, \ 2017: \ maximal models lose power and often fail to "
-                                 r"converge; \ simplify by evidence, \ not by habit", GOOD),
-            (r"convergence", r"a model that will not converge is saying the data cannot estimate what was asked", AUTH),
-        )
-        rows = VGroup()
-        for name, how, c in data:
-            rows.add(VGroup(word_chip(name, color=c, font_size=17, width=3.0), wrapped_label(how, 9.2, 19, WHITE))
-                     .arrange(RIGHT, buff=0.4))
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.32).move_to([0, -0.3, 0])
         tag = published_tag(r"Baayen, Davidson \& Bates (2008); \ Barr et al. (2013); \ Matuschek et al. (2017)")
         with self.voiceover(
             "How much structure should the model have? <bookmark mark='a'/> Clark's own remedy combined the "
@@ -80,10 +66,14 @@ class Crossed(VoiceoverScene):
             "often fail to converge. Simplify by evidence, not habit. <bookmark mark='e'/> And a model that won't "
             "converge is saying the data can't estimate what was asked."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("steps"), B.say_(r"?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"how much structure is enough?"),
+                B.Panel(B.pair(B.pic("rings"), D.scales(), h=2.6, w=3.6, buff=0.7), r"first: join two tests in one"),
+                B.Panel(B.pair(B.people(6, "#4CD98A"), B.say_(r"$\times$", "#4CD98A"), B.pic("options"), h=2.2, w=3.0, buff=0.6), r"2008: people and items, together"),
+                B.Panel(B.pair(B.pic("growth_line"), B.pic("lock"), h=2.6, w=3.6, buff=0.7), r"2013: keep it as full as the design allows"),
+                B.Panel(B.pair(B.pic("snip"), B.pic("shrink"), h=2.6, w=3.6, buff=0.7), r"2017: but simplify when the data say so"),
+                B.Panel(B.pair(B.pic("maze"), B.pic("stop_sign"), h=2.6, w=3.6, buff=0.7), r"if it won't settle, you asked too much"),
+            ], tag=tag)
         self.clear_scene()
 
     def slopes(self):

@@ -95,21 +95,6 @@ class Connect(VoiceoverScene):
         self.clear_scene()
 
     def meaning(self):
-        head = heading(r"What a correlation between regions can mean")
-        items = [
-            (r"a direct anatomical connection", r"possible, \ but correlation does not require one", GOOD),
-            (r"a common input", r"both regions driven by a third, \ or by the task, \ or by breathing and heartbeat",
-             PERSON),
-            (r"shared artefact", r"motion, \ the global signal, \ or the scanner", AUTH),
-            (r"direction", r"correlation has none; \ lagged methods on slow fMRI signals are unreliable for it", MODEL),
-        ]
-        rows = VGroup()
-        for name, what, col in items:
-            rows.add(VGroup(word_chip(name, col, 21, width=4.6), wrapped_label(what, 7.4, 21, WHITE))
-                     .arrange(RIGHT, buff=0.4))
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([0, 0.1, 0])
-        foot = wrapped_label(r"a connectivity map is a map of shared fluctuation; \ causal claims need the "
-                             r"interventions of Part 8", 12.0, 21, YOU).to_edge(DOWN, buff=0.6)
         with self.voiceover(
             "So what can a correlation between two regions mean? <bookmark mark='a'/> A direct connection: possible, "
             "but not required. <bookmark mark='b'/> A common input: both regions driven by a third, by the task, or by "
@@ -118,9 +103,11 @@ class Connect(VoiceoverScene):
             "signals are unreliable for it. A connectivity map is a map of shared fluctuation. Causal claims need the "
             "interventions of Part 8."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
-            self.play(FadeIn(foot))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("brain"), B.pic("links"), B.say_(r"?", "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"two regions move together: why?"),
+                B.Panel(B.pic("links"), r"they may be wired to each other"),
+                B.Panel(B.pair(B.pic("causal_graph"), B.pic("heart"), h=2.6, w=3.6, buff=0.7), r"or both follow a third thing"),
+                B.Panel(B.pair(D.scanner(2.6), B.pic("shuffle"), h=2.6, w=3.6, buff=0.7), r"or the scanner, or a moving head"),
+                B.Panel(B.pair(B.say_(r"$\leftrightarrow$", "#FF9F43"), B.say_(r"?", "#FF9F43"), h=2.6, w=3.6, buff=0.7), r"and it never says which way"),
+            ])
         self.clear_scene()

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych37.common import *  # noqa: F403
 
 ROWS = [
@@ -75,24 +78,10 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def tally(self):
-        rows = ledger.rows(part=PART)
-        head = heading(r"Part 37 in the Ledger")
         counts = {}
-        for f in rows:
+        for f in ledger.rows(part=PART):
             counts[f.status] = counts.get(f.status, 0) + 1
         assert counts == {"replicated": 5, "failed": 1, "contested": 1}, counts
-        table = VGroup()
-        for f in rows:
-            chip = word_chip(f.status, color=STATUS_COLOR[f.status], font_size=17, width=3.0)
-            table.add(VGroup(chip, wrapped_label(f.title, 3.8, 18, WHITE)).arrange(RIGHT, buff=0.3))
-        table.arrange(DOWN, aligned_edge=LEFT, buff=0.18).move_to([-3.1, -0.3, 0])
-        rows_ = rows_of([
-            (r"what holds: \ fair offers and costly rejections, \ punishment sustaining cooperation, \ mere "
-             r"exposure, \ stated mate preferences, \ and the link between relationships and survival", GOOD),
-            (r"what failed: \ stated preferences as a guide to whom people desire", AUTH),
-            (r"what is argued: \ predicting divorce", YOU),
-            (r"the games replicate as behaviour; \ the predictions about particular people do not", MODEL),
-        ], 5.4, 21, 0.36).move_to([3.7, -0.3, 0])
         with self.voiceover(
             "The tally. <bookmark mark='a'/> What holds: fair offers and costly rejections, punishment sustaining "
             "cooperation, mere exposure, stated mate preferences, and the link between relationships and survival. "
@@ -101,8 +90,10 @@ class Ledger(VoiceoverScene):
             "behaviour, across thousands of players. Predictions about particular people, and particular pairs, do "
             "not."
         ) as vo:
-            self.play(FadeIn(head), LaggedStart(*[FadeIn(t, shift=RIGHT * 0.15) for t in table], lag_ratio=0.3))
-            for m, r in zip("abcd", rows_):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "bcd", [
+                B.Panel(B.pair(D.coin_stack(4), B.pic("hand"), B.pic("shield_check"), h=2.2, w=3.0, buff=0.6), r"fair offers, costly refusals: they hold"),
+                B.Panel(B.pair(B.crossed(B.pic("clipboard")), B.pic("heart"), h=2.6, w=3.6, buff=0.7), r"what you say you want: a poor guide"),
+                B.Panel(B.pair(B.crossed(B.pic("links")), B.say_(r"?", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"who will divorce: argued"),
+                B.Panel(B.pair(B.pic("crowd_dots"), B.say_(r"$\neq$", "#B79CFF"), B.people(2, "#FF7AC6"), h=2.2, w=3.0, buff=0.6), r"crowds are predictable; pairs are not"),
+            ])
         self.clear_scene()

@@ -215,7 +215,7 @@ class Weighting(StatsScene):
         ) as vo:
             B.storyboard(self, vo, "abcd", [
                 B.Panel(B.pair(B.pic("weights"), B.people(5, "#5AC8FA"), B.say_(r"$=$", "#5AC8FA"), D.capitol(2.4), h=1.9, w=2.4), r"make the sample match known totals"),
-                B.Panel(B.pair(B.pic("funnel"), B.pic("repeat"), h=2.6, w=3.6, buff=0.7), r"raking is one way"),
+                B.Panel(B.pair(B.pic("sieve"), B.pic("repeat"), h=2.6, w=3.6, buff=0.7), r"raking is one way"),
                 B.Panel(B.pair(D.gear(), B.say_(r"$=$", "#4CD98A"), D.gear(), B.say_("?", "#4CD98A"), h=1.9, w=2.4), r"and it hides a model of who answers"),
                 B.Panel(B.pair(B.pic("lock"), B.pic("outage"), h=2.6, w=3.6, buff=0.7), r"right only if one of the models is"),
             ])

@@ -21,23 +21,6 @@ class Practice(VoiceoverScene):
         self.clear_scene()
 
     def judging(self):
-        head = heading(r"Judging people at work")
-        items = [
-            (r"interviews", r"first impressions form in a tenth of a second and agree across judges \ (chapter "
-             r"six); \ structured interviews, \ the same questions scored the same way, \ predict job performance "
-             r"better than conversation \ (Part 53)", PERSON),
-            (r"performance reviews", r"a bad quarter reads as a bad employee: \ the correspondence bias \ (chapter "
-             r"two); \ ask what the territory, \ the team and the year made easy or hard", AUTH),
-            (r"self-assessment", r"almost everyone is above average \ (chapter five); \ calibrate against outcomes, "
-             r"\ not against confidence", CROWD),
-            (r"post-mortems", r"people explain their own decisions with plausible theories \ (chapter eleven); "
-             r"\ keep records written at the time of the decision", MODEL),
-        ]
-        rows = VGroup()
-        for what, how, c in items:
-            rows.add(VGroup(word_chip(what, color=c, font_size=19, width=3.6), wrapped_label(how, 8.4, 20, WHITE))
-                     .arrange(RIGHT, buff=0.4))
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.34).move_to([0, -0.2, 0])
         with self.voiceover(
             "Every finding in this part has a price at work. <bookmark mark='a'/> In interviews, impressions form in "
             "a tenth of a second and judges agree on them. Structured interviews, with the same questions scored the "
@@ -48,28 +31,16 @@ class Practice(VoiceoverScene):
             "not confidence. <bookmark mark='d'/> And in post-mortems, people explain their own decisions with "
             "plausible theories. Keep records written at the time the decision was made."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.briefcase(), D.price_tag(), h=2.6, w=3.6, buff=0.7), r"all of this has a price at work"),
+                B.Panel(B.pair(B.pic("speech"), B.pic("clipboard"), h=2.6, w=3.6, buff=0.7), r"interviews: ask everyone the same questions"),
+                B.Panel(B.pair(B.pic("cloud"), D.person(2.2), h=2.6, w=3.6, buff=0.7), r"a bad quarter isn't a bad employee"),
+                B.Panel(B.pair(B.pic("gauge_face"), B.pic("target"), h=2.6, w=3.6, buff=0.7), r"check yourself against results, not confidence"),
+                B.Panel(B.pair(B.pic("quill"), B.pic("calendar"), h=2.6, w=3.6, buff=0.7), r"write the reasons down on the day"),
+            ])
         self.clear_scene()
 
     def research(self):
-        head = heading(r"What users say, \ and what they do")
-        left = VGroup(word_chip(r"ask", color=CROWD, font_size=24, width=5.2),
-                      wrapped_label(r"``would you use this?'': \ LaPiere's letter; \ ``why did you choose that?'': "
-                                    r"\ the stockings", 5.2, 20, WHITE),
-                      wrapped_label(r"good for what people want, \ feel and understand", 5.2, 20, GOOD)
-                      ).arrange(DOWN, buff=0.3)
-        right = VGroup(word_chip(r"watch", color=PERSON, font_size=24, width=5.2),
-                       wrapped_label(r"what they click, \ where they hesitate, \ what they come back to: \ LaPiere's "
-                                     r"road trip", 5.2, 20, WHITE),
-                       wrapped_label(r"good for what people do, \ and in which situation", 5.2, 20, GOOD)
-                       ).arrange(DOWN, buff=0.3)
-        VGroup(left, right).arrange(RIGHT, buff=0.9, aligned_edge=UP).move_to([0, 0.6, 0])
-        foot = wrapped_label(r"user research's oldest rule, \ ``watch what they do, \ not what they say'', \ is "
-                             r"LaPiere's lesson with a match in kind: \ ask about the specific act, \ in the specific "
-                             r"situation", 12.0, 21, YOU).to_edge(DOWN, buff=0.7)
         with self.voiceover(
             "User research meets chapter four every day. <bookmark mark='a'/> Asking people whether they'd use "
             "something is LaPiere's letter. Asking why they chose something is the stockings. Asking is good for "
@@ -78,13 +49,12 @@ class Practice(VoiceoverScene):
             "situation. <bookmark mark='c'/> The field's oldest rule, watch what they do, not what they say, is "
             "LaPiere's lesson. And when you do ask, ask about the specific act, in the specific situation."
         ) as vo:
-            self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(FadeIn(left))
-            vo.wait_until("b")
-            self.play(FadeIn(right))
-            vo.wait_until("c")
-            self.play(FadeIn(foot))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.pair(B.pic("speech"), B.say_(r"vs", "#5AC8FA"), B.pic("hand"), h=2.2, w=3.0, buff=0.6), r"what users say, and what they do"),
+                B.Panel(B.pair(B.pic("speech"), B.pic("heart"), h=2.6, w=3.6, buff=0.7), r"asking tells you what people want"),
+                B.Panel(B.pair(B.pic("cursor"), B.pic("eye"), h=2.6, w=3.6, buff=0.7), r"watching tells you what they do"),
+                B.Panel(B.pair(B.pic("speech"), B.pic("target"), h=2.6, w=3.6, buff=0.7), r"so if you ask, ask about one exact act"),
+            ])
         self.clear_scene()
 
     def machines(self):

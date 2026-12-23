@@ -78,7 +78,7 @@ class Practice(VoiceoverScene):
             B.storyboard(self, vo, "abcd", [
                 B.Panel(B.pair(B.pic("clipboard"), B.pic("calendar"), B.say_("?", "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"how often did you see a doctor last year?"),
                 B.Panel(B.then(B.pair(B.pic("clock")), B.pair(B.pic("calendar"))), r"events feel more recent than they were"),
-                B.Panel(B.pair(D.skyline(3.0), B.pic("calendar"), h=2.6, w=3.6, buff=0.7), r"anchor the question to a landmark"),
+                B.Panel(B.pair(B.city(3.0), B.pic("calendar"), h=2.6, w=3.6, buff=0.7), r"anchor the question to a landmark"),
                 B.Panel(B.row(B.named(B.pair(B.crossed(B.pic("calendar"))), r"a date", size=40), B.named(B.pair(B.pic("key")), r"an event", size=40), buff=0.9), r"dates are poor cues; events are good ones"),
                 B.Panel(B.pair(B.pic("quill"), B.pic("calendar"), B.pic("repeat"), h=2.2, w=3.0, buff=0.6), r"diaries work the same way"),
             ], tag=tag)

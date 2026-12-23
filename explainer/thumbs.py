@@ -323,6 +323,13 @@ def trolley():
                   *[ln((x, 1.3), (x + 0.12 * (0.5 - x) / 2, -0.35), BG, 7) for x in (-0.9, 0.1, 1.1, 2.0)], ln((-1.65, 0.5), (2.55, 0.5), BG, 7), c(-0.9, -1.75, 0.38, W), c(1.8, -1.75, 0.38, W))
 
 
+def tram():
+    """The trolley of the trolley problem: a streetcar on its rails. (`trolley` is a supermarket's.)"""
+    return VGroup(ln((0.3, 1.6), (1.5, 2.6), L, 9), ln((-3.2, 2.62), (3.3, 2.62), L, 5), r(0, 1.45, 4.4, 0.35, "#B94A3D", rad=0.12), r(0, 0.1, 5.4, 2.6, R, rad=0.35), r(0, -0.55, 5.4, 0.28, Y),
+                  *[r(x, 0.55, 0.85, 0.95, "#CFEAFB", rad=0.08) for x in (-1.95, -0.98, 0.0, 0.98)], r(2.02, 0.2, 0.75, 1.65, "#CFEAFB", rad=0.08), c(-2.35, -0.85, 0.17, W),
+                  *[VGroup(c(x, -1.4, 0.45, D), c(x, -1.4, 0.18, L)) for x in (-1.6, 1.6)], ln((-3.3, -1.95), (3.3, -1.95), L, 11))
+
+
 def coins_up():
     g = VGroup()
     for k, n in enumerate((1, 2, 4, 7)):
@@ -725,6 +732,91 @@ def ellipse_cloud():
     q = rng.multivariate_normal([0, 0], [[1.4, 1.0], [1.0, 1.1]], 45)
     q = q[np.abs(q).max(axis=1) < 2.7]
     return VGroup(*[Ellipse(width=5.6 * s, height=2.7 * s, color=Y, stroke_width=11).rotate(0.7) for s in (1.05, 0.65)], *[c(*v, 0.12, B) for v in q])
+
+
+def photo():
+    """A printed photograph: a white border, a hill, a tree and the sun."""
+    return VGroup(r(0, 0, 4.6, 5.2, W, rad=0.12), r(0, 0.45, 3.9, 3.6, "#7EC8F5"), c(1.1, 1.45, 0.42, Y), Polygon(*[np.array([x, y, 0]) for x, y in ((-1.95, -1.35), (-1.95, -0.5), (-1.2, 0.0), (-0.6, 0.05), (0.3, -0.45), (1.2, -0.2), (1.95, 0.1), (1.95, -1.35))], stroke_width=0, fill_color="#4FA36B", fill_opacity=1),
+                  r(-0.9, 0.2, 0.18, 0.9, "#7A5230"), c(-0.9, 0.95, 0.5, "#2F7D4F"))
+
+
+def magnet():
+    """A horseshoe magnet, its poles down, pulling on two filings."""
+    return VGroup(Polygon(*[np.array([q * np.cos(a), 0.5 + q * np.sin(a), 0]) for q, way in ((1.975, 1), (1.025, -1)) for a in np.linspace(0, PI, 25)[::way]], stroke_width=0, fill_color=R, fill_opacity=1), r(-1.5, -0.3, 0.95, 1.7, R), r(1.5, -0.3, 0.95, 1.7, R), r(-1.5, -1.4, 0.95, 0.6, W), r(1.5, -1.4, 0.95, 0.6, W),
+                  *[ln((x, -2.0), (x, -2.55), Y, 10) for x in (-1.75, -1.25, 1.25, 1.75)])
+
+
+def rain():
+    """A cloud with rain under it."""
+    k = "#9AA3B2"
+    return VGroup(c(-1.3, 0.9, 0.95, k), c(0.1, 1.45, 1.25, k), c(1.4, 0.95, 0.95, k), r(0.05, 0.45, 3.6, 1.0, k, rad=0.45), *[ln((x, -0.6 - d), (x - 0.35, -1.6 - d), B, 13) for x, d in ((-1.4, 0), (-0.4, 0.5), (0.6, 0), (1.6, 0.5))])
+
+
+def leaf():
+    """A green leaf with its veins."""
+    k = "#1E5B38"
+    return VGroup(blob([(-2.4, -1.6), (-1.6, 0.6), (0.4, 1.9), (2.5, 2.0), (2.1, -0.1), (0.7, -1.5), (-1.2, -1.9)], "#4FA36B"), ln((-3.0, -2.3), (1.9, 1.5), k, 11),
+                  *[ln((x, y), (x + dx, y + dy), k, 7) for x, y, dx, dy in ((-1.1, -0.85, -0.1, 1.2), (0.1, 0.1, 0.0, 1.2), (-0.5, -0.4, 1.2, -0.3), (0.7, 0.55, 1.1, -0.2))])
+
+
+def syringe():
+    """A syringe, needle to the left."""
+    return VGroup(ln((-3.2, 0), (-1.7, 0), L, 7), r(-1.55, 0, 0.35, 0.6, L), r(0.0, 0, 2.9, 1.1, "#DDE6F0", rad=0.1), r(-0.55, 0, 1.7, 0.86, B, rad=0.05), r(0.42, 0, 0.22, 0.86, D),
+                  ln((0.5, 0), (2.5, 0), L, 14), r(1.55, 0, 0.18, 1.7, L), r(2.55, 0, 0.22, 1.1, L), *[ln((x, 0.5), (x, 0.22), D, 5) for x in (-1.0, -0.5, 0.0, 0.5, 1.0)])
+
+
+def sieve():
+    """A filter: many dots go in at the top of a funnel, few come out. (`funnel` is the funnel plot.)"""
+    dots = [(-1.7, 2.35), (-1.0, 2.7), (-0.3, 2.3), (0.4, 2.75), (1.1, 2.35), (1.8, 2.65), (-1.2, 1.75), (0.0, 1.7), (1.2, 1.75)]
+    return VGroup(blob([(-2.5, 1.2), (2.5, 1.2), (0.5, -0.8), (0.5, -1.9), (-0.5, -1.5), (-0.5, -0.8)], "#8FA3BF"), *[c(x, y, 0.24, (R, B, L)[k % 3]) for k, (x, y) in enumerate(dots)], c(0, -2.25, 0.24, G), c(0, -2.95, 0.24, G))
+
+
+def barrier():
+    """A striped barrier across a road, the post at its left. (`gate` is a logic gate.)"""
+    return VGroup(r(-2.5, -0.9, 0.7, 2.8, D, rad=0.08), r(0.3, 0.45, 6.0, 0.55, W, rad=0.1), *[r(-1.9 + 1.25 * k, 0.45, 0.62, 0.55, R) for k in range(5)], c(-2.5, 0.45, 0.42, Y), r(2.95, -0.95, 0.3, 2.3, D), ln((-3.4, -2.3), (3.5, -2.3), L, 10))
+
+
+def cassette():
+    """A tape of a voice. (`tape` is a Turing machine's.)"""
+    return VGroup(r(0, 0, 5.6, 3.6, D, rad=0.3), r(0, 0.35, 4.6, 1.9, W, rad=0.15), r(0, 0.25, 3.0, 0.95, BG, rad=0.45), *[VGroup(c(x, 0.25, 0.42, L), c(x, 0.25, 0.17, BG)) for x in (-0.95, 0.95)], ln((-1.9, 1.02), (1.9, 1.02), R, 9), r(0, -1.45, 3.0, 0.55, "#1B2130", rad=0.1))
+
+
+def options():
+    """Three cards, each with another shape: things to choose between. (`four_cards` is Wason's puzzle.)"""
+    star = p([(1.05 * (0.55 if k % 2 else 1.0) * np.sin(k * PI / 5) + 2.35, 1.05 * (0.55 if k % 2 else 1.0) * np.cos(k * PI / 5)) for k in range(11)], Y, 14)
+    return VGroup(*[r(x, 0, 2.0, 3.2, "#1B2536", rad=0.2).set_stroke(col, 9) for x, col in ((-2.35, B), (0, R), (2.35, Y))], c(-2.35, 0, 0.6, B), r(0, 0, 1.05, 1.05, R, rad=0.05), star.scale(0.62))
+
+
+def round_table():
+    """People round a table, seen from above."""
+    return VGroup(*[c(2.35 * np.cos(a), 1.9 * np.sin(a), 0.48, col) for a, col in zip(np.linspace(0.3, 0.3 + 2 * PI, 7)[:-1], (B, G, Y, R, "#B79CFF", O))], Ellipse(width=3.5, height=2.6, stroke_width=0, fill_color="#A9713F", fill_opacity=1), Ellipse(width=2.9, height=2.05, stroke_width=0, fill_color="#BE8551", fill_opacity=1),
+                  r(-0.55, 0.1, 0.55, 0.75, W, rad=0.03).rotate(0.3), r(0.5, -0.1, 0.55, 0.75, W, rad=0.03).rotate(-0.2))
+
+
+def bolt():
+    """A flash of lightning. (`shock` is a shock generator.)"""
+    pts = [(0.7, 2.7), (-1.5, -0.3), (-0.1, -0.3), (-0.8, -2.7), (1.6, 0.6), (0.2, 0.6)]
+    return VGroup(Polygon(*[np.array([x, y, 0]) for x, y in pts], stroke_width=0, fill_color=Y, fill_opacity=1))
+
+
+def muller():
+    """The Müller-Lyer illusion: two equal lines, one with its arrowheads out and one with them in."""
+    g = VGroup()
+    for y, d, col in ((1.1, 1, B), (-1.1, -1, Y)):
+        g.add(ln((-1.9, y), (1.9, y), W, 13))
+        for x, e in ((-1.9, 1), (1.9, -1)):
+            g.add(*[ln((x, y), (x + 0.75 * e * d, y + 0.6 * u), col, 13) for u in (-1, 1)])
+    return g
+
+
+def spikes():
+    """A nerve's trace on a screen: flat, then sudden spikes. (`spike` is a histogram with one tall bar.)"""
+    pts, x = [(-3.2, -0.7)], -3.2
+    for gap in (0.7, 1.0, 0.45, 1.3):
+        x += gap
+        pts += [(x, -0.7), (x + 0.14, 2.0), (x + 0.3, -1.4), (x + 0.5, -0.7)]
+        x += 0.5
+    return VGroup(p([*pts, (3.2, -0.7)], G, 13))
 
 
 def ox():

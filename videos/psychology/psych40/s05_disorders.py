@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych40.common import *  # noqa: F403
 
 
@@ -19,24 +22,6 @@ class Disorders(VoiceoverScene):
         self.clear_scene()
 
     def frame(self):
-        head = heading(r"What is feared, \ and what keeps it going")
-        data = (
-            (r"specific phobia", r"an object or situation", r"avoiding it", SYMP),
-            (r"panic disorder", r"the body's own sensations", r"misreading them as catastrophe", AUTH),
-            (r"social anxiety", r"others' judgment", r"safety behaviours, \ self-focus", PERSON),
-            (r"generalized anxiety", r"many possible futures", r"worry as a way to feel prepared", MODEL),
-            (r"OCD", r"intrusive thoughts", r"compulsions that bring relief, \ and become habits (Part 17)", GOOD),
-            (r"PTSD", r"reminders of a trauma", r"avoiding the memory, \ so it is never reprocessed (Part 21)", WHITE),
-        )
-        hdr = VGroup(label(r"what is feared", font_size=16, color=GREY_B).move_to([-1.3, 2.3, 0], aligned_edge=LEFT),
-                     label(r"what maintains it", font_size=16, color=GREY_B).move_to([2.4, 2.3, 0], aligned_edge=LEFT))
-        rows = VGroup()
-        for k, (name, feared, keeps, c) in enumerate(data):
-            y = 1.6 - 0.72 * k
-            cells = VGroup(word_chip(name, color=c, font_size=17, width=3.2).move_to([-6.4, y, 0], aligned_edge=LEFT),
-                           wrapped_label(feared, 3.4, 17, WHITE).move_to([-1.3, y, 0], aligned_edge=LEFT),
-                           wrapped_label(keeps, 4.4, 17, c).move_to([2.4, y, 0], aligned_edge=LEFT))
-            rows.add(cells)
         with self.voiceover(
             "The anxiety disorders share one frame: something feared, and something that keeps the fear going. "
             "<bookmark mark='a'/> In a specific phobia, an object or situation is feared, and avoiding it keeps the "
@@ -48,10 +33,15 @@ class Disorders(VoiceoverScene):
             "<bookmark mark='f'/> And in post-traumatic stress disorder, reminders of a trauma, with avoidance of "
             "the memory, so it's never reprocessed, the memory of Part 21."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(hdr))
-            for m, r in zip("abcdef", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.pair(B.pic("repeat"), B.pic("cloud_head"), h=2.6, w=3.6, buff=0.7), r"something feared, something that keeps it going"),
+                B.Panel(B.pair(B.pic("heights"), B.crossed(B.pic("door")), h=2.6, w=3.6, buff=0.7), r"a phobia: avoiding it keeps it alive"),
+                B.Panel(B.pair(B.pic("heart"), B.pic("spikes"), h=2.6, w=3.6, buff=0.7), r"panic: the body's own alarms"),
+                B.Panel(B.pair(B.people(6, "#B79CFF"), B.pic("eye"), h=2.6, w=3.6, buff=0.7), r"social anxiety: being judged"),
+                B.Panel(B.pair(B.pic("cloud"), B.pic("calendar"), h=2.6, w=3.6, buff=0.7), r"generalized: every possible tomorrow"),
+                B.Panel(B.pair(B.pic("repeat"), B.pic("lock"), h=2.6, w=3.6, buff=0.7), r"compulsions: relief that becomes a habit"),
+                B.Panel(B.pair(B.pic("photo"), B.pic("brain"), h=2.6, w=3.6, buff=0.7), r"trauma: a memory kept at arm's length"),
+            ])
         self.clear_scene()
 
     def panic(self):
@@ -96,23 +86,6 @@ class Disorders(VoiceoverScene):
         self.clear_scene()
 
     def habit(self):
-        head = heading(r"Compulsion as habit")
-        goal = VGroup(word_chip(r"goal-directed", color=GOOD, font_size=20, width=3.4),
-                      wrapped_label(r"act because of what the action brings; \ stop when the outcome stops being "
-                                    r"wanted", 4.4, 18, WHITE)).arrange(DOWN, aligned_edge=LEFT, buff=0.2)
-        habit = VGroup(word_chip(r"habit", color=AUTH, font_size=20, width=3.4),
-                       wrapped_label(r"act because the cue is there; \ carry on even when the outcome is worthless",
-                                     4.4, 18, WHITE)).arrange(DOWN, aligned_edge=LEFT, buff=0.2)
-        VGroup(goal, habit).arrange(RIGHT, buff=1.0, aligned_edge=UP).move_to([0, 1.3, 0])
-        rows = rows_of([
-            (r"Part 17: \ two systems control action, \ and practice shifts control from goals to habits", WHITE),
-            (r"Gillan and colleagues, \ 2011: \ people with OCD kept responding for outcomes that had been made "
-             r"worthless, \ more than controls did: \ a tilt toward habit", AUTH),
-            (r"Gillan and colleagues, \ 2016: \ in large online samples, \ weaker goal-directed planning went with a "
-             r"dimension of compulsivity found across diagnoses, \ not with OCD alone", MODEL),
-            (r"so a compulsion may be a habit that has slipped free of its goal, \ and exposure with response "
-             r"prevention retrains it", YOU),
-        ], 12.4, 21, 0.36).move_to([0, -1.55, 0])
         tag = published_tag(r"Gillan et al.\ (2011); \ Gillan et al.\ (2016)")
         with self.voiceover(
             "Compulsions add a twist. <bookmark mark='a'/> In Part 17, two systems controlled action: goal-directed "
@@ -124,8 +97,11 @@ class Disorders(VoiceoverScene):
             "compulsivity that cuts across diagnoses, not with OCD alone. <bookmark mark='d'/> So a compulsion may be "
             "a habit that has slipped free of its goal, and exposure with response prevention retrains it."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag), FadeIn(goal), FadeIn(habit))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("repeat"), B.say_(r"?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"compulsions add a twist"),
+                B.Panel(B.pair(B.pic("target"), B.say_(r"vs", "#FF7A7A"), B.pic("repeat"), h=2.2, w=3.0, buff=0.6), r"acting for a goal, or because of the cue"),
+                B.Panel(B.pair(B.crossed(D.coin_stack(3)), B.pic("lever"), h=2.6, w=3.6, buff=0.7), r"the reward is gone, and they still respond"),
+                B.Panel(B.pair(B.pic("crowd_dots"), B.pic("spectrum"), h=2.6, w=3.6, buff=0.7), r"it cuts across diagnoses"),
+                B.Panel(B.pair(B.pic("chain_break"), B.pic("target"), h=2.6, w=3.6, buff=0.7), r"a habit that slipped free of its goal"),
+            ], tag=tag)
         self.clear_scene()

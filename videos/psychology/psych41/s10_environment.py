@@ -75,20 +75,6 @@ class Environment(VoiceoverScene):
         self.clear_scene()
 
     def vouchers(self):
-        head = heading(r"Paying for clean samples")
-        steps = VGroup()
-        for t, c in ((r"a drug-free urine sample", GOOD), (r"a voucher or a prize draw", PERSON),
-                     (r"the value rises with each clean sample in a row", MODEL), (r"a positive sample resets it", AUTH)):
-            steps.add(word_chip(t, color=c, font_size=18, width=5.4))
-        steps.arrange(DOWN, buff=0.25).move_to([-3.6, 0.3, 0])
-        rows = rows_of([
-            (r"contingency management: \ Part 16's operant conditioning, \ applied", WHITE),
-            (r"Higgins and colleagues, \ 1991: \ vouchers for cocaine-free samples kept more patients in treatment and "
-             r"abstinent than counselling alone", GOOD),
-            (r"Prendergast and colleagues, \ 2006: \ across trials, \ a moderate effect on abstinence during "
-             r"treatment, \ one of the best in the field", MODEL),
-            (r"the effect fades after the incentives stop, \ and it is used far less than the evidence supports", YOU),
-        ], 6.0, 19, 0.36).move_to([3.4, -0.2, 0])
         tag = published_tag(r"Higgins et al.\ (1991); \ Prendergast et al.\ (2006)")
         with self.voiceover(
             "If addiction is learning, learning can be used against it. <bookmark mark='a'/> Contingency management "
@@ -100,8 +86,11 @@ class Environment(VoiceoverScene):
             "<bookmark mark='d'/> The effect fades after the incentives stop. And it's used far less than the "
             "evidence supports."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag), LaggedStart(*[FadeIn(s) for s in steps], lag_ratio=0.3))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("brain"), B.pic("repeat"), h=2.6, w=3.6, buff=0.7), r"if it was learned, use learning"),
+                B.Panel(B.pair(D.vial(2.4), D.ticket(2.4), B.pic("growth_line"), h=2.2, w=3.0, buff=0.6), r"a clean sample earns a growing reward"),
+                B.Panel(B.pair(B.say_(r"1991", "#4CD98A"), B.people(6, "#4CD98A", lit=range(4)), h=2.6, w=3.6, buff=0.7), r"more people stayed, and stayed clean"),
+                B.Panel(B.pair(B.pic("forest"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"pooled trials agree"),
+                B.Panel(B.pair(B.pic("decay"), D.price_tag(), h=2.6, w=3.6, buff=0.7), r"it fades when the vouchers stop"),
+            ], tag=tag)
         self.clear_scene()

@@ -47,7 +47,7 @@ class MNAR(StatsScene):
             B.storyboard(self, vo, "abcd", [
                 B.Panel(B.pair(D.coin_stack(5, 0.5), D.briefcase(), h=2.6, w=3.6, buff=0.7), r"a wage is seen only if you work"),
                 B.Panel(B.pair(D.scales(), D.house(1.4), D.briefcase(), h=2.2, w=3.0, buff=0.6), r"and people work if the wage is worth it"),
-                B.Panel(B.pair(B.pic("funnel"), D.coin_stack(5, 0.5), h=2.6, w=3.6, buff=0.7), r"so the wages we see are chosen by the wage"),
+                B.Panel(B.pair(B.pic("sieve"), D.coin_stack(5, 0.5), h=2.6, w=3.6, buff=0.7), r"so the wages we see are chosen by the wage"),
                 B.Panel(B.pair(B.pic("two_paths"), B.pic("lever"), h=2.6, w=3.6, buff=0.7), r"model it, or measure how much it matters"),
             ])
         self.clear_scene()

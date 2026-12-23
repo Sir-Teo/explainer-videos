@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych41.common import *  # noqa: F403
 
 
@@ -19,19 +22,6 @@ class Dopamine(VoiceoverScene):
         self.clear_scene()
 
     def discovery(self):
-        head = heading(r"A drug from surgery")
-        steps = VGroup()
-        for yr, txt, c in ((r"1950s", r"Laborit, \ a French surgeon, \ looks for a drug to calm patients before "
-                                     r"operations, \ and tries chlorpromazine", GREY_A),
-                           (r"1952", r"Delay and Deniker in Paris give it to agitated psychotic patients: \ "
-                                     r"hallucinations and delusions recede", GOOD),
-                           (r"1955", r"in a few years it is used around the world; \ asylum populations begin to "
-                                     r"fall", SYMP)):
-            steps.add(VGroup(word_chip(yr, color=c, font_size=20, width=1.8), wrapped_label(txt, 9.6, 21, WHITE))
-                      .arrange(RIGHT, buff=0.35))
-        steps.arrange(DOWN, aligned_edge=LEFT, buff=0.45).move_to([0, 0.4, 0])
-        foot = wrapped_label(r"like the antidepressants of Part 40, \ the first antipsychotic was found by chance, "
-                             r"\ and explained afterwards", 12.0, 21, YOU).move_to([0, -2.4, 0])
         tag = historical_tag(r"Delay \& Deniker (1952)")
         with self.voiceover(
             "The first treatment came from surgery. <bookmark mark='a'/> In the early nineteen-fifties a French "
@@ -42,12 +32,13 @@ class Dopamine(VoiceoverScene):
             "fall. <bookmark mark='d'/> Like the antidepressants of Part 40, the first antipsychotic was found by "
             "chance, and explained afterwards."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, s in zip("abc", steps):
-                vo.wait_until(m)
-                self.play(FadeIn(s, shift=RIGHT * 0.15))
-            vo.wait_until("d")
-            self.play(FadeIn(foot))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(D.hospital(2.4), r"the first treatment came from surgery"),
+                B.Panel(B.pair(D.stethoscope(), D.tablet(1.1), h=2.6, w=3.6, buff=0.7), r"a drug to calm patients before operations"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"1952", "#4CD98A")), r"Paris", size=40), B.pair(B.crossed(B.pic("speaker")), h=2.3, w=3.2), buff=0.9), r"the voices receded"),
+                B.Panel(B.pair(B.pic("world"), B.pic("door"), h=2.6, w=3.6, buff=0.7), r"within years, the asylums began to empty"),
+                B.Panel(B.pair(B.pic("dice"), B.pic("bulb"), h=2.6, w=3.6, buff=0.7), r"found by chance, explained afterwards"),
+            ], tag=tag)
         self.clear_scene()
 
     def binding(self):

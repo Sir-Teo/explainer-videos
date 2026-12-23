@@ -65,19 +65,6 @@ class Practice(VoiceoverScene):
         self.clear_scene()
 
     def justice(self):
-        head = heading(r"Adolescents in court")
-        steps = VGroup(*[word_chip(t, color=c, font_size=21, width=4.0) for t, c in (
-            (r"2005: \ \emph{Roper v. Simmons}", AGE), (r"2010: \ \emph{Graham v. Florida}", PERIOD),
-            (r"2012: \ \emph{Miller v. Alabama}", COHORT))]).arrange(RIGHT, buff=0.3).move_to([0, 1.8, 0])
-        rows = rows_of([
-            (r"the US Supreme Court barred the death penalty for crimes committed under 18, \ then life without "
-             r"parole for juveniles who had not killed, \ then mandatory life without parole for any juvenile", WHITE),
-            (r"the American Psychological Association and medical groups filed briefs on adolescent development: "
-             r"\ peers, \ reward seeking, \ and control still maturing", AGE),
-            (r"the Court's majority in \emph{Roper} drew on those arguments: \ adolescents are less culpable, \ "
-             r"and more capable of change", GOOD),
-            (r"the hazard: \ group averages used about individuals; \ chapter six's caution, \ in a courtroom", LOST),
-        ], 12.4, 23, 0.36).move_to([0, -0.9, 0])
         with self.voiceover(
             "The lifespan research of chapter six went to court. <bookmark mark='a'/> In three cases, in 2005, "
             "2010 and 2012, the United States Supreme Court barred the death penalty for crimes committed under "
@@ -88,10 +75,13 @@ class Practice(VoiceoverScene):
             "adolescents are less culpable than adults, and more capable of change. <bookmark mark='d'/> The hazard "
             "is the one from chapter six: group averages used to judge individuals."
         ) as vo:
-            self.play(FadeIn(head), LaggedStart(*[FadeIn(s_) for s_ in steps], lag_ratio=0.3))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.gavel(), B.pic("brain"), h=2.6, w=3.6, buff=0.7), r"brain research goes to court"),
+                B.Panel(B.pair(B.say_(r"2005", "#FF7A7A"), B.say_(r"2010", "#FF7A7A"), B.say_(r"2012", "#FF7A7A"), h=2.2, w=3.0, buff=0.6), r"three rulings on crimes before eighteen"),
+                B.Panel(B.pair(B.people(5, "#4CD98A"), B.pic("slots"), B.pic("gauge_face"), h=2.2, w=3.0, buff=0.6), r"peers, thrills, and brakes still forming"),
+                B.Panel(B.pair(D.scales(), B.pic("growth_line"), h=2.6, w=3.6, buff=0.7), r"less to blame, more able to change"),
+                B.Panel(B.pair(B.pic("hist"), B.say_(r"$\neq$", "#FF9F43"), D.person(2.0), h=2.2, w=3.0, buff=0.6), r"the danger: an average judging one person"),
+            ])
         self.clear_scene()
 
     def screening(self):

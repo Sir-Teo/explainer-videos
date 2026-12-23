@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych43.common import *  # noqa: F403
 
 
@@ -17,21 +20,6 @@ class Practice(VoiceoverScene):
         self.clear_scene()
 
     def same(self):
-        head = heading(r"The same workflow, \ everywhere")
-        data = (
-            (r"product experiments", r"an A/B test names its metric, \ its minimum effect worth shipping and its "
-                                     r"sample size before launch; \ peeking and metric-shopping are the forking paths",
-             SYMP),
-            (r"clinical trials", r"registration before the first patient, \ a statistical analysis plan, \ and "
-                                 r"outcomes that cannot be switched afterwards", GOOD),
-            (r"policy evaluation", r"pre-analysis plans for field experiments in economics and government", PERSON),
-            (r"your own work", r"write the plan as code, \ run it on simulated data, \ freeze it, \ then look", YOU),
-        )
-        rows = VGroup()
-        for what, how, c in data:
-            rows.add(VGroup(word_chip(what, color=c, font_size=18, width=3.6), wrapped_label(how, 8.2, 20, WHITE))
-                     .arrange(RIGHT, buff=0.4))
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([0, -0.3, 0])
         with self.voiceover(
             "This workflow isn't only for replications. <bookmark mark='a'/> A product experiment, an A/B test, names "
             "its metric, the smallest effect worth shipping, and its sample size before launch. Peeking at results and "
@@ -41,10 +29,13 @@ class Practice(VoiceoverScene):
             "<bookmark mark='d'/> And your own work: write the plan as code, run it on simulated data, freeze it, and "
             "only then look."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("clipboard"), B.pic("world"), h=2.6, w=3.6, buff=0.7), r"it isn't only for replications"),
+                B.Panel(B.pair(B.pic("ab"), B.crossed(D.magnifier()), h=2.6, w=3.6, buff=0.7), r"product tests: fix the metric, don't peek"),
+                B.Panel(B.pair(D.hospital(2.4), B.pic("lock"), h=2.6, w=3.6, buff=0.7), r"trials: outcomes can't be switched"),
+                B.Panel(B.pair(D.capitol(2.4), B.pic("clipboard"), h=2.6, w=3.6, buff=0.7), r"policy: a plan before the field"),
+                B.Panel(B.pair(B.pic("code_page"), B.pic("lock"), B.pic("eye"), h=2.2, w=3.0, buff=0.6), r"yours: write it, freeze it, then look"),
+            ])
         self.clear_scene()
 
     def abtest(self):

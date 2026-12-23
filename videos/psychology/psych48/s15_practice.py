@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych48.common import *  # noqa: F403
 
 
@@ -17,24 +20,6 @@ class Practice(VoiceoverScene):
         self.clear_scene()
 
     def where(self):
-        head = heading(r"Where they run")
-        data = (
-            (r"computational phenotyping", r"fitting task models to patients, \ to describe what differs: \ "
-                                           r"recovery and reliability first (Part 59)", MODEL),
-            (r"user modelling", r"learning-rate and exploration models of how people use a product; \ the same "
-                                r"trade-offs between parameters apply", SYMP),
-            (r"simulated users", r"testing a design against model users before real ones: \ cheap, \ and only as "
-                                 r"good as the model's recovery and predictions", PERSON),
-            (r"tutoring systems", r"Part 45's knowledge tracing is a fitted model of each learner, \ updated after "
-                                  r"every answer", GOOD),
-            (r"the checklist", r"simulate, \ recover, \ compare, \ check predictions, \ fit hierarchically, \ never "
-                               r"fit an average and call it a person", YOU),
-        )
-        rows = VGroup()
-        for name, how, c in data:
-            rows.add(VGroup(word_chip(name, color=c, font_size=16, width=3.8), wrapped_label(how, 8.6, 19, WHITE))
-                     .arrange(RIGHT, buff=0.4))
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.32).move_to([0, -0.3, 0])
         with self.voiceover(
             "Where fitted models of behaviour run. <bookmark mark='a'/> Computational phenotyping fits task models to "
             "patients, to describe what differs. Recovery and reliability come first, as Part 59 will show. "
@@ -45,10 +30,14 @@ class Practice(VoiceoverScene):
             "<bookmark mark='e'/> And one checklist for all of them: simulate, recover, compare, check predictions, "
             "fit hierarchically, and never fit an average and call it a person."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(D.gear(), D.person(2.2), h=2.6, w=3.6, buff=0.7), r"where fitted models of behaviour run"),
+                B.Panel(B.pair(D.stethoscope(), B.pic("gauge_face"), h=2.6, w=3.6, buff=0.7), r"the clinic: what exactly differs?"),
+                B.Panel(B.pair(B.pic("cursor"), B.pic("compass"), h=2.6, w=3.6, buff=0.7), r"products: do users explore or settle?"),
+                B.Panel(B.pair(B.pic("robot_head"), D.laptop(2.4), h=2.6, w=3.6, buff=0.7), r"simulated users try the design first"),
+                B.Panel(B.pair(D.schoolhouse(), B.pic("growth_line"), h=2.6, w=3.6, buff=0.7), r"tutors that follow each learner"),
+                B.Panel(B.pair(B.pic("clipboard"), B.crossed(D.person(2.2)), h=2.6, w=3.6, buff=0.7), r"and never call an average a person"),
+            ])
         self.clear_scene()
 
     def phenotype(self):

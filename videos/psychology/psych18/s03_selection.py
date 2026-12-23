@@ -124,8 +124,8 @@ class Selection(VoiceoverScene):
             "ask not where the filter is, but when it can afford to be late."
         ) as vo:
             B.storyboard(self, vo, "abc", [
-                B.Panel(B.pair(B.crossed(B.pic("funnel")), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"no early filter at all?"),
-                B.Panel(B.then(B.pair(B.pic("ear"), B.pic("brain")), B.pair(B.pic("funnel"))), r"1963: understand it all, then select"),
+                B.Panel(B.pair(B.crossed(B.pic("sieve")), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"no early filter at all?"),
+                B.Panel(B.then(B.pair(B.pic("ear"), B.pic("brain")), B.pair(B.pic("sieve"))), r"1963: understand it all, then select"),
                 B.Panel(B.then(B.pair(B.say_("doctor", "#5AC8FA")), B.pair(B.say_("nurse", "#4CD98A"), B.crossed(B.pic("speech")))), r"ignored words still primed their meanings"),
                 B.Panel(B.then(B.pair(B.pic("two_chairs")), B.pair(B.pic("clock"))), r"not where the filter is, but when it can wait"),
             ], tag=tag)

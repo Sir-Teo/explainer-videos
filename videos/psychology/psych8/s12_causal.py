@@ -80,8 +80,8 @@ class Causal(VoiceoverScene):
             B.storyboard(self, vo, "abcde", [
                 B.Panel(B.pair(B.say_(r"4", "#5AC8FA"), B.pic("lever"), h=2.6, w=3.6, buff=0.7), r"four ways to intervene"),
                 B.Panel(B.pair(B.crossed(B.pic("brain")), B.pic("dice"), h=2.6, w=3.6, buff=0.7), r"damage: nature picks the place"),
-                B.Panel(B.then(B.pair(B.pic("shock")), B.pair(B.pic("brain")), B.pair(B.pic("hand"))), r"1985: a pulse through the skull, and a twitch"),
-                B.Panel(B.pair(D.hospital(2.4), B.pic("shock"), B.pic("speech"), h=2.2, w=3.0, buff=0.6), r"in surgery: a spot switched while they talk"),
+                B.Panel(B.then(B.pair(B.pic("bolt")), B.pair(B.pic("brain")), B.pair(B.pic("hand"))), r"1985: a pulse through the skull, and a twitch"),
+                B.Panel(B.pair(D.hospital(2.4), B.pic("bolt"), B.pic("speech"), h=2.2, w=3.0, buff=0.6), r"in surgery: a spot switched while they talk"),
                 B.Panel(B.then(B.pair(B.pic("light_bulb")), B.pair(B.pic("neuron"), B.pic("clock"))), r"in animals: one cell type, to the millisecond"),
                 B.Panel(B.row(B.named(B.pair(B.crossed(D.gear())), r"necessary", size=40), B.named(B.pair(D.gear()), r"sufficient", size=40), B.named(B.pair(B.crossed(D.scanner(2.2))), r"neither", size=40), buff=0.9), r"what each one can show"),
             ], tag=tag)

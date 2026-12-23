@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych47.common import *  # noqa: F403
 
 
@@ -16,24 +19,6 @@ class Practice(VoiceoverScene):
         self.clear_scene()
 
     def where(self):
-        head = heading(r"The same question, \ everywhere")
-        data = (
-            (r"product metrics", r"users who use a feature more are more engaged; \ does using it make a user more "
-                                 r"engaged? \ only within-user data, \ or an experiment, \ can say", MODEL),
-            (r"experiments", r"randomize users, \ but analyse at the level randomized; \ sessions from one user are not "
-                             r"independent, \ and many tests treat them as if they were", AUTH),
-            (r"personalized health", r"wearables record one person for months: \ enough for that person's own "
-                                     r"model, \ if the question is about them", GOOD),
-            (r"learning and coaching", r"advice read off a cross-section (``people who sleep more score higher'') is "
-                                       r"advice about people, \ not about you", PERSON),
-            (r"items and prompts", r"any test of a few hand-picked stimuli, \ prompts or scenarios is a sample of "
-                                   r"them: \ include them as random, \ or narrow the claim", SYMP),
-        )
-        rows = VGroup()
-        for name, how, c in data:
-            rows.add(VGroup(word_chip(name, color=c, font_size=16, width=3.4), wrapped_label(how, 9.0, 19, WHITE))
-                     .arrange(RIGHT, buff=0.4))
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.32).move_to([0, -0.3, 0])
         with self.voiceover(
             "The question of this part runs through practice. <bookmark mark='a'/> Product metrics: users who use a "
             "feature more are more engaged. Does using it make a user more engaged? Only within-user data, or an "
@@ -45,8 +30,12 @@ class Practice(VoiceoverScene):
             "prompts: any test with a few hand-picked stimuli, prompts or scenarios is a sample of them. Include them "
             "as random, or narrow the claim."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(D.person(2.2), B.say_(r"$\neq$", "#5AC8FA"), B.pic("crowd_dots"), h=2.2, w=3.0, buff=0.6), r"one question runs through all of it"),
+                B.Panel(B.pair(B.pic("cursor"), B.pic("growth_line"), B.say_(r"?", "#FF7A7A"), h=2.2, w=3.0, buff=0.6), r"does the feature make you use it more?"),
+                B.Panel(B.pair(B.pic("dice"), D.person(2.0), h=2.6, w=3.6, buff=0.7), r"count the people, not their visits"),
+                B.Panel(B.pair(B.pic("clock"), B.pic("heart"), h=2.6, w=3.6, buff=0.7), r"a watch records one person for months"),
+                B.Panel(B.pair(B.pic("speech"), B.pic("hist"), h=2.6, w=3.6, buff=0.7), r"advice about people isn't advice about you"),
+                B.Panel(B.pair(B.pic("options"), B.pic("urn_balls"), h=2.6, w=3.6, buff=0.7), r"and your examples are a sample too"),
+            ])
         self.clear_scene()

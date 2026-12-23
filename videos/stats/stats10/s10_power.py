@@ -202,7 +202,7 @@ class Power(StatsScene):
         ) as vo:
             B.storyboard(self, vo, "abcd", [
                 B.Panel(B.pair(D.trophy(2.0), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"the winner's curse"),
-                B.Panel(B.pair(B.pic("funnel"), D.trophy(2.0), h=2.6, w=3.6, buff=0.7), r"keep only the significant: keep the lucky"),
+                B.Panel(B.pair(B.pic("sieve"), D.trophy(2.0), h=2.6, w=3.6, buff=0.7), r"keep only the significant: keep the lucky"),
                 B.Panel(B.bars([(1, r"1.0", r"first time", "#4CD98A"), (0.5, r"0.5", r"repeated", "#B79CFF")], width=1.5, buff=1.6, size=48), r"effects in psychology, 2015"),
                 B.Panel(B.pair(B.pic("dumbbell"), B.pic("lock"), B.pic("shrink"), h=2.2, w=3.0, buff=0.6), r"more power, a plan, some shrinking"),
             ])

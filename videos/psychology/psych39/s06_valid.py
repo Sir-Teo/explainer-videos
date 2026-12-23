@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych39.common import *  # noqa: F403
 
 SYMPTOMS = [r"depressed mood", r"loss of interest", r"weight or appetite", r"sleep", r"agitation or slowing",
@@ -22,21 +25,6 @@ class Valid(VoiceoverScene):
         self.clear_scene()
 
     def validators(self):
-        head = heading(r"How would we know a diagnosis is real?")
-        items = [
-            (r"description", r"a recognizable cluster of symptoms", SYMP),
-            (r"laboratory", r"biological or psychological tests that pick it out", MODEL),
-            (r"boundaries", r"it can be told apart from other disorders", PERSON),
-            (r"course", r"people with it follow a similar course over time", GOOD),
-            (r"families", r"it runs in families", WHITE),
-        ]
-        rows = VGroup()
-        for what, how, c in items:
-            rows.add(VGroup(word_chip(what, color=c, font_size=19, width=3.0), wrapped_label(how, 8.6, 21, WHITE))
-                     .arrange(RIGHT, buff=0.4))
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.36).move_to([0, 0.1, 0])
-        foot = wrapped_label(r"Robins and Guze, \ 1970: \ five kinds of evidence a diagnosis should gather; \ "
-                             r"Kraepelin's course is one of them", 12.0, 19, GREY_A).to_edge(DOWN, buff=0.75)
         tag = historical_tag(r"Robins \& Guze (1970)")
         with self.voiceover(
             "Agreement shows clinicians are measuring the same thing. It doesn't show the thing is real. "
@@ -46,10 +34,14 @@ class Valid(VoiceoverScene):
             "Kraepelin's test. <bookmark mark='e'/> And a tendency to run in families. Half a century on, most "
             "diagnoses meet some of these and few meet all."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag), FadeIn(foot))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.people(2, "#5AC8FA"), B.say_(r"$=$", "#5AC8FA"), B.say_(r"?", "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"agreeing isn't the same as being right"),
+                B.Panel(B.pair(B.pic("clipboard"), D.magnifier(), h=2.6, w=3.6, buff=0.7), r"one: a clear description"),
+                B.Panel(D.flask(2.4), r"two: a laboratory test"),
+                B.Panel(B.pic("venn"), r"three: a border with other disorders"),
+                B.Panel(B.pair(B.pic("calendar"), B.pic("growth_line"), h=2.6, w=3.6, buff=0.7), r"four: the same course over time"),
+                B.Panel(B.pair(D.house(2.2), B.people(3, "#FFD166"), h=2.6, w=3.6, buff=0.7), r"five: it runs in families"),
+            ], tag=tag)
         self.clear_scene()
 
     def combinations(self):

@@ -20,22 +20,6 @@ class Frontier(VoiceoverScene):
         self.clear_scene()
 
     def three(self):
-        head = heading(r"Three frontiers")
-        items = [
-            (r"are replication rates rising?", r"larger samples and preregistration have spread since 2015; \ whether "
-                                               r"newer findings replicate better is being measured, \ not yet known",
-             GOOD),
-            (r"automated checking", r"statcheck, \ GRIM and their successors run at submission; \ language models now "
-                                    r"read papers for errors, \ with their own error rates to measure", MODEL),
-            (r"incentives as evolution", r"Smaldino and McElreath, \ 2016: \ if labs that publish more are copied, \ "
-                                         r"methods that produce more false positives spread, \ without anyone "
-                                         r"cheating (Part 61)", AUTH),
-        ]
-        rows = VGroup()
-        for name, what, col in items:
-            rows.add(VGroup(word_chip(name, col, 20, width=4.4), wrapped_label(what, 7.8, 20, WHITE))
-                     .arrange(RIGHT, buff=0.4))
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.5).move_to([0, -0.3, 0])
         tag = published_tag(r"Smaldino \& McElreath (2016)")
         with self.voiceover(
             "Three frontiers. <bookmark mark='a'/> Are replication rates rising? Larger samples and preregistration "
@@ -46,10 +30,12 @@ class Frontier(VoiceoverScene):
             "that if labs that publish more are imitated, methods that produce more false positives spread, without "
             "anyone cheating. Part 61 returns to it."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abc", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.pair(B.pic("growth_line"), B.pic("compass"), h=2.6, w=3.6, buff=0.7), r"the record itself: three frontiers"),
+                B.Panel(B.pair(B.pic("repeat"), B.pic("growth_line"), B.say_(r"?", "#FF7A7A"), h=2.2, w=3.0, buff=0.6), r"do newer findings replicate better?"),
+                B.Panel(B.pair(B.pic("robot_head"), D.magnifier(), B.pic("two_docs"), h=2.2, w=3.0, buff=0.6), r"machines that check the sums"),
+                B.Panel(B.pair(B.pic("seal"), B.pic("decay"), h=2.6, w=3.6, buff=0.7), r"and what do we reward?"),
+            ], tag=tag)
         self.clear_scene()
 
     def open(self):

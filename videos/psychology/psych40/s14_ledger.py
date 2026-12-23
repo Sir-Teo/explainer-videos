@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+
 from videos.psychology.psych40.common import *  # noqa: F403
 
 ROWS = [
@@ -76,32 +78,19 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def tally(self):
-        rows = ledger.rows(part=PART)
-        head = heading(r"Part 40 in the Ledger")
         counts = {}
-        for f in rows:
+        for f in ledger.rows(part=PART):
             counts[f.status] = counts.get(f.status, 0) + 1
         assert counts == {"replicated": 3, "replicated, smaller": 1, "failed": 4}, counts
-        table = VGroup()
-        for f in rows:
-            chip = word_chip(f.status, color=STATUS_COLOR[f.status], font_size=16, width=3.0)
-            table.add(VGroup(chip, wrapped_label(f.title, 3.8, 17, WHITE)).arrange(RIGHT, buff=0.3))
-        table.arrange(DOWN, aligned_edge=LEFT, buff=0.18).move_to([-3.1, -0.3, 0])
-        rows_ = rows_of([
-            (r"what holds: \ exposure, \ the return of fear, \ helplessness, \ and a small advantage of "
-             r"antidepressants over placebo", GOOD),
-            (r"what failed: \ attention training, \ the serotonin-deficit story, \ a celebrated gene-by-stress "
-             r"interaction, \ and predicting suicide from risk factors", AUTH),
-            (r"the learning models hold up better than the chemical and genetic stories", MODEL),
-        ], 5.4, 21, 0.36).move_to([3.7, -0.3, 0])
         with self.voiceover(
             "The tally. <bookmark mark='a'/> What holds: exposure, the return of fear, helplessness, and a small "
             "advantage of antidepressants over placebo. <bookmark mark='b'/> What failed: attention training, the "
             "serotonin-deficit story, a celebrated gene-by-stress interaction, and predicting suicide from risk "
             "factors. <bookmark mark='c'/> The learning models hold up better than the chemical and genetic stories."
         ) as vo:
-            self.play(FadeIn(head), LaggedStart(*[FadeIn(t, shift=RIGHT * 0.15) for t in table], lag_ratio=0.3))
-            for m, r in zip("abc", rows_):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "bc", [
+                B.Panel(B.pair(B.pic("door"), B.pic("lever"), B.pic("shield_check"), h=2.2, w=3.0, buff=0.6), r"exposure, and control: they hold"),
+                B.Panel(B.pair(B.crossed(B.pic("helix")), B.crossed(B.pic("crystal")), h=2.6, w=3.6, buff=0.7), r"chemical stories, and predicting suicide: no"),
+                B.Panel(B.pair(B.pic("brain"), B.pic("growth_line"), h=2.6, w=3.6, buff=0.7), r"the learning models last best"),
+            ])
         self.clear_scene()

@@ -20,20 +20,6 @@ class Practice(VoiceoverScene):
         self.clear_scene()
 
     def where(self):
-        head = heading(r"Where it runs")
-        data = (
-            (r"admissions and licensing", r"adaptive admission and licensing exams; \ every new item pre-tested "
-                                          r"unscored inside a live test, \ then calibrated", MODEL),
-            (r"language tests", r"adaptive placement and proficiency tests, \ each level tied to a common scale", SYMP),
-            (r"clinical short forms", r"item banks for symptoms such as fatigue, \ pain and depression; \ a handful "
-                                      r"of adaptive questions instead of a long form", GOOD),
-            (r"learning platforms", r"knowledge tracing and Elo ratings deciding the next exercise", PERSON),
-        )
-        rows = VGroup()
-        for what, how, c in data:
-            rows.add(VGroup(word_chip(what, color=c, font_size=18, width=4.0), wrapped_label(how, 7.8, 20, WHITE))
-                     .arrange(RIGHT, buff=0.4))
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([0, -0.2, 0])
         with self.voiceover(
             "Where it runs. <bookmark mark='a'/> Admission and licensing exams, many of them adaptive. New items are "
             "tried out unscored inside live tests, then calibrated. <bookmark mark='b'/> Language tests that place "
@@ -42,10 +28,13 @@ class Practice(VoiceoverScene):
             "<bookmark mark='d'/> And learning platforms, where knowledge tracing and Elo ratings decide the next "
             "exercise."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.laptop(2.4), B.pic("world"), h=2.6, w=3.6, buff=0.7), r"where does it run?"),
+                B.Panel(B.pair(D.mortarboard(2.6), B.pic("exam"), h=2.6, w=3.6, buff=0.7), r"exams, with new questions hidden inside"),
+                B.Panel(B.pair(B.pic("speech"), B.pic("steps"), h=2.6, w=3.6, buff=0.7), r"language levels"),
+                B.Panel(B.pair(D.stethoscope(), B.pic("clipboard"), h=2.6, w=3.6, buff=0.7), r"the clinic: a few questions, not fifty"),
+                B.Panel(B.pair(B.pic("puzzle"), B.pic("growth_line"), h=2.6, w=3.6, buff=0.7), r"apps that choose your next exercise"),
+            ])
         self.clear_scene()
 
     def machines(self):
@@ -61,7 +50,7 @@ class Practice(VoiceoverScene):
             B.storyboard(self, vo, "abcd", [
                 B.Panel(B.pair(B.pic("robot_head"), B.pic("exam"), h=2.6, w=3.6, buff=0.7), r"a new kind of test-taker"),
                 B.Panel(B.pair(B.say_(r"$10^4$", "#FF7A7A"), B.pic("exam"), B.pic("robot_head"), h=2.2, w=3.0, buff=0.6), r"a benchmark is a test"),
-                B.Panel(B.then(B.pair(B.pic("funnel")), B.pair(B.pic("target"))), r"a few good items rank almost as well"),
+                B.Panel(B.then(B.pair(B.pic("sieve")), B.pair(B.pic("target"))), r"a few good items rank almost as well"),
                 B.Panel(B.pair(B.crossed(B.pic("exam")), D.magnifier(), h=2.6, w=3.6, buff=0.7), r"bad items are often mislabelled ones"),
                 B.Panel(B.pair(D.scales(), B.pic("clock"), B.say_("?", "#FF9F43"), h=2.2, w=3.0, buff=0.6), r"calibrated, fair, and stable?"),
             ])

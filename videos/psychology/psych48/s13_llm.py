@@ -42,22 +42,6 @@ class Llm(VoiceoverScene):
         self.clear_scene()
 
     def explain(self):
-        head = heading(r"Prediction against explanation")
-        data = (
-            (r"for prediction", r"if a model predicts what people do in new situations, \ it has learned something "
-                                r"real about behaviour", GOOD),
-            (r"against", r"a model as complex as the mind leaves the explaining still to do: \ we understand it no "
-                         r"better than the people it imitates", AUTH),
-            (r"a middle way", r"use the large model as a benchmark: \ how much of the predictable behaviour does a "
-                              r"small, \ interpretable model capture?", MODEL),
-            (r"returns", r"Part 60 asks what such systems are; \ Part 61 asks what they change about the science",
-             PERSON),
-        )
-        rows = VGroup()
-        for name, how, c in data:
-            rows.add(VGroup(word_chip(name, color=c, font_size=18, width=3.0), wrapped_label(how, 9.2, 20, WHITE))
-                     .arrange(RIGHT, buff=0.4))
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.45).move_to([0, -0.2, 0])
         with self.voiceover(
             "Which raises an old question in a new form. <bookmark mark='a'/> For prediction: if a model predicts what "
             "people do in new situations, it has learned something real about behaviour. <bookmark mark='b'/> "
@@ -66,10 +50,13 @@ class Llm(VoiceoverScene):
             "much of the predictable behaviour does a small, interpretable model capture? <bookmark mark='d'/> Part 60 "
             "asks what such systems are, and Part 61 what they change about the science."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("crystal"), B.say_(r"vs", "#5AC8FA"), B.pic("bulb"), h=2.2, w=3.0, buff=0.6), r"to predict, or to explain?"),
+                B.Panel(B.pair(B.pic("crystal"), B.pic("target"), h=2.6, w=3.6, buff=0.7), r"it predicts, so it learned something real"),
+                B.Panel(B.pair(B.pic("maze"), B.say_(r"$=$", "#4CD98A"), B.pic("maze"), h=2.2, w=3.0, buff=0.6), r"but a copy as tangled as the mind explains nothing"),
+                B.Panel(B.pair(B.pic("ruler"), D.gear(), h=2.6, w=3.6, buff=0.7), r"so use it as a yardstick"),
+                B.Panel(B.pair(B.pic("robot_head"), B.say_(r"?", "#FF9F43"), h=2.6, w=3.6, buff=0.7), r"what are such systems? Part 60"),
+            ])
         self.clear_scene()
 
     def checks(self):

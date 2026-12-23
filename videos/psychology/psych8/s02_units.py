@@ -141,7 +141,7 @@ class Units(VoiceoverScene):
         ) as vo:
             B.storyboard(self, vo, "abcd", [
                 B.Panel(B.pic("target"), r"the standard for everything else"),
-                B.Panel(B.pair(B.pic("spike"), B.pic("clock")), r"the real signal, to the millisecond"),
+                B.Panel(B.pair(B.pic("spikes"), B.pic("clock")), r"the real signal, to the millisecond"),
                 B.Panel(B.pair(D.drop(), B.pic("brain")), r"the cost: a hole in the skull"),
                 B.Panel(B.pair(B.pic("key"), B.pic("crowd_dots")), r"a keyhole on 86 billion cells"),
                 B.Panel(B.say_(r"?", size=320), r"what does it measure, and what was given up?"),

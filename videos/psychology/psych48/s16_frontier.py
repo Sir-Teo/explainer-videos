@@ -20,22 +20,6 @@ class Frontier(VoiceoverScene):
         self.clear_scene()
 
     def three(self):
-        head = heading(r"Three frontiers")
-        data = (
-            (r"amortized inference", r"train a network once, \ on millions of simulations, \ to map data to "
-                                     r"parameters; \ then fitting a new person is instant, \ even for models without a "
-                                     r"likelihood", MODEL),
-            (r"model discovery", r"search over programs, \ or let a network propose equations, \ for the model that "
-                                 r"best predicts held-out people; \ then check it is still interpretable", PERSON),
-            (r"a foundation model of behaviour", r"to count as a model of the mind it would need to predict new "
-                                                 r"tasks, \ reproduce the classic effects for the right reasons, \ and "
-                                                 r"be checked like any other", GOOD),
-        )
-        rows = VGroup()
-        for name, how, c in data:
-            rows.add(VGroup(word_chip(name, color=c, font_size=16, width=4.0), wrapped_label(how, 8.4, 19, WHITE))
-                     .arrange(RIGHT, buff=0.4))
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.5).move_to([0, -0.2, 0])
         with self.voiceover(
             "Three frontiers. <bookmark mark='a'/> Amortized inference trains a network once, on millions of "
             "simulations, to map data to parameters. Then fitting a new person is instant, even for models without a "
@@ -45,10 +29,12 @@ class Frontier(VoiceoverScene):
             "to predict new tasks, reproduce the classic effects for the right reasons, and be checked like any "
             "other model."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abc", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.pair(B.pic("robot_head"), B.pic("compass"), h=2.6, w=3.6, buff=0.7), r"modelling behaviour: three frontiers"),
+                B.Panel(B.pair(B.pic("robot_head"), B.pic("bolt"), h=2.6, w=3.6, buff=0.7), r"train once, then fit anyone instantly"),
+                B.Panel(B.pair(D.magnifier(), B.pic("code_page"), h=2.6, w=3.6, buff=0.7), r"let machines search for the equation"),
+                B.Panel(B.pair(B.pic("brain"), B.pic("robot_head"), B.say_(r"?", "#B79CFF"), h=2.2, w=3.0, buff=0.6), r"one model for every task?"),
+            ])
         self.clear_scene()
 
     def open_questions(self):

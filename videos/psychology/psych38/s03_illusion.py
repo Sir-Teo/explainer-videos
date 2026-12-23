@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych38.common import *  # noqa: F403
 
 
@@ -74,23 +77,6 @@ class Illusion(VoiceoverScene):
         self.clear_scene()
 
     def why(self):
-        head = heading(r"Why it varies is still argued")
-        cols = VGroup()
-        for title, body, c in (
-                (r"carpentered world", r"the illusion is learned from rectangular environments", WEST),
-                (r"newly sighted children", r"Gandhi and colleagues, \ 2015: \ children who gained sight through "
-                                            r"cataract surgery, \ tested within 48 hours, \ already saw the "
-                                            r"illusion", GOOD),
-                (r"method", r"Amir and Firestone, \ 2025: \ the old procedures and samples differ in ways that could "
-                            r"produce the differences; \ many animals see the illusion too", AUTH)):
-            cols.add(VGroup(word_chip(title, color=c, font_size=19, width=3.8), wrapped_label(body, 3.8, 18, WHITE))
-                     .arrange(DOWN, buff=0.3))
-        cols.arrange(RIGHT, buff=0.45, aligned_edge=UP).move_to([0, 0.6, 0])
-        foot = rows_of([
-            (r"Part 14 entered this in the Ledger as contested: \ the illusion is real; \ whether its size depends "
-             r"on the environment is not settled", YOU),
-            (r"the lesson stands: \ even a basic perceptual effect was measured mostly in one kind of society", WORLD),
-        ], 12.0, 20, 0.3).to_edge(DOWN, buff=0.8)
         tag = published_tag(r"Gandhi et al.\ (2015); \ Amir \& Firestone (2025)")
         with self.voiceover(
             "Why it varies is still argued. <bookmark mark='a'/> The carpentered-world account says the illusion is "
@@ -102,11 +88,12 @@ class Illusion(VoiceoverScene):
             "real. Whether its size depends on the environment is not settled. <bookmark mark='e'/> The lesson "
             "stands either way: even a basic perceptual effect had been measured mostly in one kind of society."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, c in zip("abc", cols):
-                vo.wait_until(m)
-                self.play(FadeIn(c, shift=UP * 0.15))
-            for m, r in zip("de", foot):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("muller"), B.say_(r"?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"why does it vary?"),
+                B.Panel(B.pair(D.house(2.2), B.pic("muller"), h=2.6, w=3.6, buff=0.7), r"learned, from living among corners?"),
+                B.Panel(B.pair(D.person(1.3), B.pic("eye"), B.pic("clock"), h=2.2, w=3.0, buff=0.6), r"two days after gaining sight, they saw it"),
+                B.Panel(B.pair(B.pic("fish"), B.pic("dog"), B.pic("muller"), h=2.2, w=3.0, buff=0.6), r"and so do many animals"),
+                B.Panel(B.pair(D.scales(), B.say_(r"?", "#FF9F43"), h=2.6, w=3.6, buff=0.7), r"the illusion is real; the cause is open"),
+                B.Panel(B.pair(B.pic("map_dots"), B.pic("pin"), h=2.6, w=3.6, buff=0.7), r"we had measured mostly one kind of place"),
+            ], tag=tag)
         self.clear_scene()

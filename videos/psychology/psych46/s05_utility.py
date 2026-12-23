@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych46.common import *  # noqa: F403
 
 
@@ -63,20 +66,6 @@ class Utility(VoiceoverScene):
         self.clear_scene()
 
     def mcfadden(self):
-        head = heading(r"McFadden's forecast")
-        steps = VGroup()
-        for yr, txt, c in (
-                (r"model", r"the conditional logit: \ utility as a weighted sum of an option's attributes, \ such as "
-                           r"time, \ cost and walking; \ weights fitted from observed choices", MODEL),
-                (r"forecast", r"before the San Francisco Bay Area's BART rail system opened, \ McFadden's model of "
-                              r"commuters predicted its share of commuting trips", PERSON),
-                (r"outcome", r"the forecast came close to the share actually observed; \ the engineering forecasts "
-                             r"were far too high", GOOD),
-                (r"since", r"transport planning, \ marketing, \ energy and health economics; \ the Nobel Prize in "
-                           r"economics in 2000", YOU)):
-            steps.add(VGroup(word_chip(yr, color=c, font_size=18, width=2.2), wrapped_label(txt, 9.6, 21, WHITE))
-                      .arrange(RIGHT, buff=0.4))
-        steps.arrange(DOWN, aligned_edge=LEFT, buff=0.45).move_to([0, -0.2, 0])
         tag = published_tag(r"McFadden (1974)")
         with self.voiceover(
             "Daniel McFadden made the model a tool. <bookmark mark='a'/> In the conditional logit, utility is a "
@@ -87,8 +76,11 @@ class Utility(VoiceoverScene):
             "method spread to transport planning, marketing, energy and health economics, and won him the Nobel "
             "Prize in 2000."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcd", steps):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.gear(), D.scales(), h=2.6, w=3.6, buff=0.7), r"the model becomes a tool"),
+                B.Panel(B.pair(B.pic("clock"), B.say_(r"$+$", "#FF7A7A"), D.coin_stack(4), B.say_(r"$+$", "#FF7A7A"), B.people(1, "#FF7A7A"), h=1.9, w=2.4), r"time, cost and walking, added up"),
+                B.Panel(B.pair(D.locomotive(3.0), B.pic("crystal"), h=2.6, w=3.6, buff=0.7), r"a forecast, before the railway opened"),
+                B.Panel(B.pair(B.pic("target"), B.say_(r"vs", "#B79CFF"), B.pic("growth_line"), h=2.2, w=3.0, buff=0.6), r"it came close; the engineers were far too high"),
+                B.Panel(B.pair(B.pic("seal"), B.say_(r"2000", "#FF9F43"), h=2.6, w=3.6, buff=0.7), r"and it won a Nobel Prize"),
+            ], tag=tag)
         self.clear_scene()

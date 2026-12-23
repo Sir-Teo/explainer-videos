@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych32.common import *  # noqa: F403
 
 REL_COL = [LOST, SPEED, G]
@@ -65,23 +68,6 @@ class Practice(VoiceoverScene):
         self.clear_scene()
 
     def diagnosis(self):
-        head = heading(r"A diagnosis is more than a score")
-        cols = VGroup()
-        for t, body, c in (
-            (r"A: \ intellect", r"deficits in reasoning, \ problem solving and learning, \ confirmed by clinical "
-             r"assessment and standardized tests", G),
-            (r"B: \ adaptive life", r"deficits in at least one of three domains, \ conceptual, \ social or "
-             r"practical, \ in everyday independence", VERB),
-            (r"C: \ onset", r"both beginning during the developmental period", COHORT)):
-            cols.add(VGroup(word_chip(t, color=c, font_size=23, width=3.6), wrapped_label(body, 3.8, 21, WHITE))
-                     .arrange(DOWN, buff=0.3))
-        cols.arrange(RIGHT, buff=0.5, aligned_edge=UP).move_to([0, 1.0, 0])
-        rows = rows_of([
-            (r"DSM-5, \ 2013: \ the full-scale IQ is no longer a criterion, \ and severity, \ from mild to profound, "
-             r"\ is graded by adaptive functioning", WHITE),
-            (r"Binet's purpose, \ restored: \ the score finds the children who need help; \ it does not decide "
-             r"who they are", YOU),
-        ], 12.4, 23, 0.36).move_to([0, -2.2, 0])
         with self.voiceover(
             "Clinics have learned the same lesson. <bookmark mark='a'/> In DSM-5, intellectual disability needs "
             "three things. Deficits in reasoning, problem solving and learning, confirmed by clinical assessment "
@@ -92,13 +78,14 @@ class Practice(VoiceoverScene):
             "by adaptive functioning. <bookmark mark='e'/> That's Binet's purpose, restored. The score finds the "
             "children who need help. It doesn't decide who they are."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, c in zip("abc", cols):
-                vo.wait_until(m)
-                self.play(FadeIn(c, shift=UP * 0.1))
-            for m, r in zip("de", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("clipboard"), D.person(2.0), h=2.6, w=3.6, buff=0.7), r"a diagnosis is more than a score"),
+                B.Panel(B.pair(B.pic("exam"), B.pic("puzzle"), h=2.6, w=3.6, buff=0.7), r"one: reasoning and learning"),
+                B.Panel(B.pair(D.house(2.2), D.coin_stack(4), B.pic("speech"), h=2.2, w=3.0, buff=0.6), r"two: managing everyday life"),
+                B.Panel(B.pair(B.pic("calendar"), B.pic("growth_line"), h=2.6, w=3.6, buff=0.7), r"three: it began in childhood"),
+                B.Panel(B.pair(B.crossed(D.person(2.0)), B.crossed(B.say_(r"$\mathrm{IQ}$", "#FF9F43")), h=2.6, w=3.6, buff=0.7), r"since 2013, no IQ number decides it"),
+                B.Panel(B.pair(D.magnifier(), B.pic("heart"), h=2.6, w=3.6, buff=0.7), r"it finds who needs help, not who they are"),
+            ])
         self.clear_scene()
 
     def utility(self):

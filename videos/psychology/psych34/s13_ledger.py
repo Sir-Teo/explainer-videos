@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+
 from videos.psychology.psych34.common import *  # noqa: F403
 
 ROWS = [
@@ -97,25 +99,11 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def tally(self):
-        rows = ledger.rows(part=PART)
-        head = heading(r"Part 34 in the Ledger")
         counts = {}
-        for f in rows:
+        for f in ledger.rows(part=PART):
             counts[f.status] = counts.get(f.status, 0) + 1
         assert counts == {"replicated": 2, "replicated, smaller": 1, "contested": 4, "story and record": 2,
                           "not directly tested": 1}, counts
-        table = VGroup()
-        for f in rows:
-            chip = word_chip(f.status, color=STATUS_COLOR[f.status], font_size=17, width=3.0)
-            table.add(VGroup(chip, wrapped_label(f.title, 3.8, 18, WHITE)).arrange(RIGHT, buff=0.3))
-        table.arrange(DOWN, aligned_edge=LEFT, buff=0.14).move_to([-3.1, -0.3, 0])
-        rows_ = rows_of([
-            (r"what holds: \ conformity to a unanimous group, \ less help from each bystander, \ and loafing in "
-             r"groups", GOOD),
-            (r"what was never tested in full: \ Milgram's obedience", STATUS_COLOR["not directly tested"]),
-            (r"two stories that outran their records: \ the prison study and the 38 witnesses", P.ACCENT),
-            (r"what is argued: \ audiences, \ groupthink, \ norm messages and influence on crowds", YOU),
-        ], 5.4, 21, 0.36).move_to([3.7, -0.3, 0])
         with self.voiceover(
             "The tally. <bookmark mark='a'/> What holds: conformity to a unanimous group, less help from each "
             "bystander, and loafing in groups. <bookmark mark='b'/> What was never tested in full: Milgram's "
@@ -123,8 +111,10 @@ class Ledger(VoiceoverScene):
             "thirty-eight witnesses. <bookmark mark='d'/> And what's argued: audiences, groupthink, norm messages, "
             "and influence on crowds. The most famous studies in this part are the weakest; the dull ones held."
         ) as vo:
-            self.play(FadeIn(head), LaggedStart(*[FadeIn(t, shift=RIGHT * 0.15) for t in table], lag_ratio=0.3))
-            for m, r in zip("abcd", rows_):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "bcd", [
+                B.Panel(B.pair(B.people(6, "#5AC8FA"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"one voice against a group: it holds"),
+                B.Panel(B.pair(B.pic("shock"), B.say_(r"?", "#FF7A7A"), h=2.6, w=3.6, buff=0.7), r"obedience: never fully repeated"),
+                B.Panel(B.pair(B.crossed(B.pic("bars_cell")), B.crossed(B.pic("eye")), h=2.6, w=3.6, buff=0.7), r"the prison, and the thirty-eight witnesses"),
+                B.Panel(B.pair(B.pic("speech"), B.pic("crowd_dots"), B.say_(r"?", "#B79CFF"), h=2.2, w=3.0, buff=0.6), r"the famous ones are the weakest"),
+            ])
         self.clear_scene()

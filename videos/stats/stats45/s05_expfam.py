@@ -209,7 +209,7 @@ class ExpFamilies(StatsScene):
             B.storyboard(self, vo, "bcde", [
                 B.Panel(B.pair(B.people(3, "#5AC8FA"), B.say_(r"1935", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"three people, the same theorem"),
                 B.Panel(B.then(B.pair(B.pic("crowd_dots")), B.pair(B.say_(r"T(x)", "#FF7A7A"))), r"when can data shrink without loss?"),
-                B.Panel(B.pair(B.pic("funnel"), B.say_(r"$e^{\theta T(x)}$", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"only in this family"),
+                B.Panel(B.pair(B.pic("sieve"), B.say_(r"$e^{\theta T(x)}$", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"only in this family"),
                 B.Panel(B.pair(B.pic("bars_cell"), B.crossed(B.pic("lock")), h=2.6, w=3.6, buff=0.7), r"the uniform escapes: its edge moves"),
                 B.Panel(B.pair(B.pic("skew"), B.say_(r"?", "#FF9F43"), h=2.6, w=3.6, buff=0.7), r"and the Cauchy can't shrink at all"),
             ])

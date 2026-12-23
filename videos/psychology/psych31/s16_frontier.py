@@ -44,22 +44,6 @@ class Frontier(VoiceoverScene):
         self.clear_scene()
 
     def causes(self):
-        head = heading(r"Causes from cohorts")
-        items = [
-            (r"within families", r"compare siblings: \ genes and home held partly fixed \ (birth order, \ the "
-             r"Flynn reversal)", COHORT),
-            (r"natural experiments", r"a rule that assigns as if at random: \ a school-entry cutoff, \ a "
-             r"lottery for foster care", PERIOD),
-            (r"target trials", r"write down the trial you would run, \ then emulate it with cohort data, \ "
-             r"its assumptions stated", AGE),
-        ]
-        rows = VGroup()
-        for name, txt, col in items:
-            rows.add(VGroup(word_chip(name, color=col, font_size=22, width=3.6),
-                            wrapped_label(txt, 8.2, 22, WHITE)).arrange(RIGHT, buff=0.4))
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.45).move_to([0, 0.2, 0])
-        foot = wrapped_label(r"each trades the lottery's guarantee for an assumption that can be argued; \ Part 47 "
-                             r"takes up people over time", 12.0, 22, YOU).to_edge(DOWN, buff=0.6)
         with self.voiceover(
             "The second frontier is getting causes out of cohorts, since lotteries are rare. "
             "<bookmark mark='a'/> Within-family designs compare siblings, holding genes and home partly fixed, as "
@@ -69,12 +53,13 @@ class Frontier(VoiceoverScene):
             "imitates it with cohort data, with its assumptions stated. <bookmark mark='d'/> Each trades the "
             "lottery's guarantee for an assumption that can be argued. Part 47 takes up people over time."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abc", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
-            vo.wait_until("d")
-            self.play(FadeIn(foot))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.crossed(B.pic("urn_balls")), B.say_(r"?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"causes, without a lottery"),
+                B.Panel(B.pair(B.people(2, "#5AC8FA"), D.house(2.2), h=2.6, w=3.6, buff=0.7), r"compare brothers and sisters"),
+                B.Panel(B.pair(B.pic("calendar"), B.pic("barrier"), h=2.6, w=3.6, buff=0.7), r"find a rule that splits people by luck"),
+                B.Panel(B.pair(B.pic("clipboard"), B.pic("waves_match"), h=2.6, w=3.6, buff=0.7), r"write the ideal trial, then imitate it"),
+                B.Panel(B.pair(D.scales(), B.pic("links"), h=2.6, w=3.6, buff=0.7), r"each swaps luck for an argument"),
+            ])
         self.clear_scene()
 
     def ageing(self):

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych47.common import *  # noqa: F403
 
 
@@ -17,25 +20,6 @@ class Cause(VoiceoverScene):
         self.clear_scene()
 
     def repair(self):
-        head = heading(r"The panel, \ repaired")
-        data = (
-            (r"the trap", r"Part 44: \ a cross-lagged panel model found loneliness ``driving'' low mood in people "
-                          r"whose traits never touched; \ the stable differences between people leaked into the lags",
-             AUTH),
-            (r"the repair", r"give each person a random intercept for each trait (Hamaker, \ Kuiper and Grasman, \ "
-                            r"2015); \ the lags then describe departures from each person's own level", GOOD),
-            (r"what it needs", r"at least three waves, \ better many; \ with few, \ the person's level is poorly "
-                               r"known and the lags are biased, \ as chapter 10's inertia was", MODEL),
-            (r"what it still cannot do", r"rule out a third variable that changes over time, \ or choose the lag: \ "
-                                         r"a day, \ a month and a year give different answers", PERSON),
-            (r"the strongest design", r"change one thing for a person, \ at random times, \ and watch: \ a "
-                                      r"single-case experiment, \ or a micro-randomized trial", YOU),
-        )
-        rows = VGroup()
-        for name, how, c in data:
-            rows.add(VGroup(word_chip(name, color=c, font_size=16, width=3.4), wrapped_label(how, 9.0, 19, WHITE))
-                     .arrange(RIGHT, buff=0.4))
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.32).move_to([0, -0.3, 0])
         tag = published_tag(r"Hamaker, Kuiper \& Grasman (2015)")
         with self.voiceover(
             "Back to cause, with what this part has added. <bookmark mark='a'/> Part 44 showed the trap. A "
@@ -48,10 +32,14 @@ class Cause(VoiceoverScene):
             "answers. <bookmark mark='e'/> The strongest design changes one thing for a person, at random times, and "
             "watches: a single-case experiment, or a micro-randomized trial."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("repeat"), B.say_(r"?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"back to cause and effect"),
+                B.Panel(B.pair(B.pic("two_paths"), B.pic("trojan"), h=2.6, w=3.6, buff=0.7), r"the trap: lasting differences leaked in"),
+                B.Panel(B.pair(D.person(2.2), B.pic("ruler"), h=2.6, w=3.6, buff=0.7), r"the repair: give each person their own level"),
+                B.Panel(B.pair(B.pic("wave"), B.say_(r"$\geq 3$", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"it needs many waves of data"),
+                B.Panel(B.pair(B.pic("clock"), B.say_(r"?", "#FF9F43"), h=2.6, w=3.6, buff=0.7), r"a day, a month, a year: they can disagree"),
+                B.Panel(B.pair(B.pic("dice"), B.pic("lever"), h=2.6, w=3.6, buff=0.7), r"best: change one thing, at random times"),
+            ], tag=tag)
         self.clear_scene()
 
     def waves(self):

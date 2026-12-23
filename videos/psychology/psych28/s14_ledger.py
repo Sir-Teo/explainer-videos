@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych28.common import *  # noqa: F403
 
 
@@ -119,24 +122,10 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def tally(self):
-        rows = ledger.rows(part=PART)
-        head = heading(r"Part 28 in the Ledger")
         counts = {}
-        for f in rows:
+        for f in ledger.rows(part=PART):
             counts[f.status] = counts.get(f.status, 0) + 1
         assert counts == {"replicated": 3, "failed": 1, "replicated, smaller": 1, "contested": 1}
-        table = VGroup()
-        for f in rows:
-            chip = word_chip(f.status, color=STATUS_COLOR[f.status], font_size=20, width=2.8)
-            table.add(VGroup(chip, wrapped_label(f.title, 3.8, 22, WHITE)).arrange(RIGHT, buff=0.3))
-        table.arrange(DOWN, aligned_edge=LEFT, buff=0.32).move_to([-3.3, 0.2, 0])
-        rows_ = rows_of([
-            (r"the mechanisms replicate: \ brain-stimulation reward, \ undermining rewards, \ goals", GOOD),
-            (r"the self-control stories shrink or fail: \ a resource that runs out, \ a test that predicts a "
-             r"life, \ a trait with a new name", LOST),
-            (r"the survivors are effects measured in experiments; \ the casualties were claims about people, \ "
-             r"from small samples", WANT),
-        ], 5.6, 23, 0.36).move_to([3.6, 0.2, 0])
         with self.voiceover(
             "The tally. <bookmark mark='a'/> The mechanisms replicate: brain-stimulation reward, rewards that "
             "undermine interest, and goals that work. <bookmark mark='b'/> The self-control stories shrank or "
@@ -144,8 +133,9 @@ class Ledger(VoiceoverScene):
             "be an old one with a new name. <bookmark mark='c'/> The survivors are effects measured inside "
             "experiments. The casualties were broad claims about people, built on small samples."
         ) as vo:
-            self.play(FadeIn(head), LaggedStart(*[FadeIn(t, shift=RIGHT * 0.15) for t in table], lag_ratio=0.3))
-            for m, r in zip("abc", rows_):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "bc", [
+                B.Panel(B.pair(B.pic("brain"), B.pic("target"), B.pic("shield_check"), h=2.2, w=3.0, buff=0.6), r"rewards and goals: they work"),
+                B.Panel(B.pair(B.crossed(D.battery()), B.pic("marshmallow"), h=2.6, w=3.6, buff=0.7), r"the self-control stories shrank or failed"),
+                B.Panel(B.pair(D.flask(), B.say_(r"vs", "#4CD98A"), B.pic("megaphone"), h=2.2, w=3.0, buff=0.6), r"measured effects lived; broad claims died"),
+            ])
         self.clear_scene()

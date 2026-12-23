@@ -102,7 +102,7 @@ class Hook(VoiceoverScene):
             B.storyboard(self, vo, "abcde", [
                 B.Panel(B.pair(B.pic("heart"), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"what is an emotion?"),
                 B.Panel(B.pair(B.pic("heart"), D.vial(2.0), B.pic("span"), h=2.2, w=3.0, buff=0.6), r"the body, the label, a rickety bridge"),
-                B.Panel(B.pair(B.pic("mask"), B.pic("four_cards"), h=2.6, w=3.6, buff=0.7), r"six universal faces, or a list of six?"),
+                B.Panel(B.pair(B.pic("mask"), B.pic("options"), h=2.6, w=3.6, buff=0.7), r"six universal faces, or a list of six?"),
                 B.Panel(B.pic("map_dots"), r"a map of feelings, from 1962 and from you"),
                 B.Panel(B.row(B.pic("quill"), B.named(B.pair(B.say_(r"17", "#FF9F43")), r"laboratories", size=40), B.named(B.pair(B.say_(r"286", "#FF9F43")), r"effect sizes", size=40), buff=0.9), r"a pen held in the teeth"),
                 B.Panel(B.pair(B.pic("brain"), B.pic("crystal"), D.coin_stack(5, 0.3), B.say_(r"2.9013", "#48D6C8"), h=1.9, w=2.4), r"fear, forecasts, money, a magic number"),

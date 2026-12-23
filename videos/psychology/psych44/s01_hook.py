@@ -54,19 +54,6 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def wright(self):
-        head = heading(r"Arrows, \ then factors")
-        steps = VGroup()
-        for yr, txt, c in (
-                (r"1921", r"Wright, \ a geneticist, \ draws arrows between variables and shows how their correlations "
-                          r"follow from the arrows: \ path analysis", GOOD),
-                (r"1904", r"Spearman had already explained correlations by an unseen common factor (Part 32)", SYMP),
-                (r"1969", r"Jöreskog joins the two: \ factors measured by indicators, \ and arrows between the "
-                          r"factors, \ estimated by maximum likelihood", MODEL),
-                (r"since", r"the structural equation model becomes psychology's way to state a theory about "
-                           r"unobservables; \ its standard abuse is to forget the diagrams that fit equally", YOU)):
-            steps.add(VGroup(word_chip(yr, color=c, font_size=20, width=1.6), wrapped_label(txt, 10.0, 20, WHITE))
-                      .arrange(RIGHT, buff=0.35))
-        steps.arrange(DOWN, aligned_edge=LEFT, buff=0.4).move_to([0, -0.3, 0])
         tag = historical_tag(r"Wright (1921); \ Jöreskog (1969)")
         with self.voiceover(
             "The idea has two roots. <bookmark mark='a'/> In 1921 the geneticist Sewall Wright drew arrows between "
@@ -77,10 +64,13 @@ class Hook(VoiceoverScene):
             "model became psychology's standard way to state a theory about things it can't observe. Its standard "
             "abuse is to forget the diagrams that fit equally well."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, s in zip("abcd", steps):
-                vo.wait_until(m)
-                self.play(FadeIn(s, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.say_(r"2", "#5AC8FA"), B.pic("causal_graph"), h=2.6, w=3.6, buff=0.7), r"one idea, two roots"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"1921", "#FF7A7A")), r"Sewall Wright", size=40), B.pair(B.pic("links"), h=2.3, w=3.2), buff=0.9), r"arrows between things you can measure"),
+                B.Panel(B.pair(B.pic("latent"), B.say_(r"Spearman", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"and a cause you can't see"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"1969", "#B79CFF")), r"Karl Jöreskog", size=40), B.pair(B.pic("causal_graph"), h=2.3, w=3.2), buff=0.9), r"then the two were joined"),
+                B.Panel(B.pair(B.pic("options"), B.say_(r"?", "#FF9F43"), h=2.6, w=3.6, buff=0.7), r"but other diagrams fit just as well"),
+            ], tag=tag)
         self.clear_scene()
 
     def question(self):

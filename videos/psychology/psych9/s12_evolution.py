@@ -40,7 +40,7 @@ class Evolution(VoiceoverScene):
         ) as vo:
             B.storyboard(self, vo, "abc", [
                 B.Panel(B.pair(B.pic("hourglass"), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"a second kind of ``why''"),
-                B.Panel(B.pair(B.pic("funnel"), B.pic("helix"), B.pic("cradle"), h=2.2, w=3.0, buff=0.6), r"what helped ancestors was kept"),
+                B.Panel(B.pair(B.pic("sieve"), B.pic("helix"), B.pic("cradle"), h=2.2, w=3.0, buff=0.6), r"what helped ancestors was kept"),
                 B.Panel(B.pair(B.pic("spike"), B.pic("marshmallow"), B.pic("chain_break"), h=2.2, w=3.0, buff=0.6), r"fear, a sweet tooth, the pain of being left out"),
                 B.Panel(B.pair(B.pic("light_bulb"), B.say_(r"or", "#B79CFF"), D.book(1.8), B.say_("?", "#B79CFF"), h=1.9, w=2.4), r"a hypothesis, or a story? Can it fail?"),
             ], tag=tag)

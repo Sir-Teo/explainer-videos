@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych30.common import *  # noqa: F403
 
 
@@ -19,21 +22,6 @@ class Piaget(VoiceoverScene):
         self.clear_scene()
 
     def theory(self):
-        head = heading(r"A child builds a mind by acting")
-        sch = word_chip(r"scheme: \ grasp", color=OBJ, font_size=24).move_to([-4.0, 1.2, 0])
-        assim = word_chip(r"assimilation: \ a new rattle, \ grasped the same way", color=LOOK, font_size=20)
-        accom = word_chip(r"accommodation: \ a ball too big to grasp: \ the scheme changes", color=CARE, font_size=20)
-        assim.move_to([-3.2, -0.2, 0])
-        accom.move_to([-3.2, -1.4, 0])
-        rows = rows_of([
-            (r"Jean Piaget, \ a biologist by training, \ watched his own three children closely through infancy",
-             WHITE),
-            (r"knowledge is built from action: \ schemes, \ such as grasping or sucking, \ are applied to new "
-             r"things \ (assimilation) \ and changed when they fail \ (accommodation)", OBJ),
-            (r"development is a series of reorganizations, \ each stage a new kind of thinking, \ not just more "
-             r"knowledge", LOOK),
-            (r"his evidence: \ what children did, \ and what they said, \ in tasks he invented", GREY_A),
-        ], 5.6, 21, 0.32).move_to([3.4, -0.1, 0])
         tag = historical_tag(r"Piaget (1936, \ 1937)")
         with self.voiceover(
             "Jean Piaget began as a biologist, and he studied children the way a naturalist studies a species, "
@@ -45,15 +33,13 @@ class Piaget(VoiceoverScene):
             "reorganizations: each stage a new kind of thinking, not just more knowledge. "
             "<bookmark mark='d'/> His evidence was what children did and said in tasks he invented."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag), FadeIn(sch))
-            vo.wait_until("a")
-            self.play(FadeIn(rows[0]))
-            vo.wait_until("b")
-            self.play(FadeIn(assim), FadeIn(accom), FadeIn(rows[1]))
-            vo.wait_until("c")
-            self.play(FadeIn(rows[2]))
-            vo.wait_until("d")
-            self.play(FadeIn(rows[3]))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("owl"), D.person(1.3), h=2.6, w=3.6, buff=0.7), r"he studied children as a naturalist would"),
+                B.Panel(B.pair(B.pic("eye"), B.people(3, "#FF7A7A"), B.pic("quill"), h=2.2, w=3.0, buff=0.6), r"he began with his own three"),
+                B.Panel(B.pair(B.pic("hand"), B.pic("balloon"), h=2.6, w=3.6, buff=0.7), r"knowledge is built by grasping things"),
+                B.Panel(B.pair(B.pic("steps"), B.pic("bulb"), h=2.6, w=3.6, buff=0.7), r"each stage is a new kind of thinking"),
+                B.Panel(B.pair(B.pic("teacup"), B.pic("speech"), h=2.6, w=3.6, buff=0.7), r"his evidence: what they did and said"),
+            ], tag=tag)
         self.clear_scene()
 
     def stages(self):

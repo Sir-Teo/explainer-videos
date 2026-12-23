@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych40.common import *  # noqa: F403
 
 
@@ -68,22 +71,6 @@ class Exposure(VoiceoverScene):
         self.clear_scene()
 
     def principles(self):
-        head = heading(r"Making exposure last")
-        items = [
-            (r"violate expectations", r"design each exposure to test a specific feared outcome, \ and let it not "
-                                      r"happen", GOOD),
-            (r"vary the contexts", r"practise in many places, \ so the new learning is not tied to the clinic", SYMP),
-            (r"drop safety behaviours", r"carrying a pill or a phone to call for help is a small avoidance", PERSON),
-            (r"retrieval cues", r"reminders of what was learned, \ carried back into the old contexts", MODEL),
-        ]
-        rows = VGroup()
-        for what, how, c in items:
-            rows.add(VGroup(word_chip(what, color=c, font_size=18, width=3.6), wrapped_label(how, 8.2, 20, WHITE))
-                     .arrange(RIGHT, buff=0.4))
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.45).move_to([0, 0.0, 0])
-        foot = wrapped_label(r"Craske and colleagues, \ 2014: \ an inhibitory-learning approach to exposure; \ "
-                             r"exposure-based treatments are among the best-supported in psychology",
-                             12.0, 19, GREY_A).to_edge(DOWN, buff=0.75)
         tag = published_tag(r"Craske et al.\ (2014)")
         with self.voiceover(
             "If extinction is new learning, it can be learned better. <bookmark mark='a'/> Michelle Craske and "
@@ -93,10 +80,13 @@ class Exposure(VoiceoverScene):
             "avoidance. <bookmark mark='d'/> And use retrieval cues that carry what was learned back into the old "
             "contexts. Exposure-based treatments are among the best-supported in all of psychology."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag), FadeIn(foot))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("brain"), B.pic("growth_line"), h=2.6, w=3.6, buff=0.7), r"if it is learning, it can be learned better"),
+                B.Panel(B.pair(B.pic("crystal"), B.crossed(B.pic("explosion")), h=2.6, w=3.6, buff=0.7), r"name the fear, and see it not happen"),
+                B.Panel(B.pair(B.pic("map_dots"), D.person(2.0), h=2.6, w=3.6, buff=0.7), r"practise in many places"),
+                B.Panel(B.pair(B.crossed(D.phone(2.4)), B.crossed(D.capsule(2.0)), h=2.6, w=3.6, buff=0.7), r"leave the safety props behind"),
+                B.Panel(B.pair(B.pic("key"), B.pic("brain"), h=2.6, w=3.6, buff=0.7), r"carry a reminder back with you"),
+            ], tag=tag)
         self.clear_scene()
 
     def contexts(self):

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych39.common import *  # noqa: F403
 
 
@@ -21,19 +24,6 @@ class Define(VoiceoverScene):
         self.clear_scene()
 
     def four(self):
-        head = heading(r"Four candidate criteria")
-        items = [
-            (r"statistical rarity", r"far from the average; \ but genius is rare too, \ and anxiety is common", SYMP),
-            (r"distress", r"the person suffers; \ but grief is distress without disorder, \ and mania can feel "
-                          r"wonderful", PERSON),
-            (r"dysfunction", r"something is not working as it should; \ but ``should'' needs a standard", MODEL),
-            (r"harm", r"to the person or to others; \ but harm depends on the society's judgment", AUTH),
-        ]
-        rows = VGroup()
-        for what, how, c in items:
-            rows.add(VGroup(word_chip(what, color=c, font_size=19, width=3.4), wrapped_label(how, 8.4, 20, WHITE))
-                     .arrange(RIGHT, buff=0.4))
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.45).move_to([0, -0.2, 0])
         with self.voiceover(
             "What makes something a disorder rather than a hard life? There are four candidate criteria, and each "
             "fails alone. <bookmark mark='a'/> Statistical rarity: far from the average. But genius is rare too, and "
@@ -42,10 +32,13 @@ class Define(VoiceoverScene):
             "should. But should needs a standard. <bookmark mark='d'/> Harm, to the person or to others. But what "
             "counts as harm depends on the society's judgment."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.say_(r"4", "#5AC8FA"), D.scales(), h=2.6, w=3.6, buff=0.7), r"four ways to draw the line, and each fails"),
+                B.Panel(B.pair(B.pic("bell"), B.pic("bulb"), h=2.6, w=3.6, buff=0.7), r"rare? but genius is rare too"),
+                B.Panel(B.pair(B.pic("rain"), B.pic("heart"), h=2.6, w=3.6, buff=0.7), r"painful? but so is grief"),
+                B.Panel(B.pair(D.gear(), B.pic("ruler"), B.say_(r"?", "#B79CFF"), h=2.2, w=3.0, buff=0.6), r"not working as it should? says who?"),
+                B.Panel(B.pair(B.people(5, "#48D6C8"), D.scales(), h=2.6, w=3.6, buff=0.7), r"harmful? that depends on the society"),
+            ])
         self.clear_scene()
 
     def wakefield(self):

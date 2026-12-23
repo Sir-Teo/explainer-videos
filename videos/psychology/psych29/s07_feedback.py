@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+
 from videos.psychology.psych29.common import *  # noqa: F403
 
 
@@ -188,20 +190,6 @@ class Feedback(VoiceoverScene):
         self.clear_scene()
 
     def smiles(self):
-        head = heading(r"The Many Smiles Collaboration, \ 2022")
-        tasks = VGroup()
-        for t, c in ((r"mimic a smiling face", PLEAS), (r"pull the corners of the mouth toward the ears", PLEAS),
-                     (r"hold a pen in the teeth", COG)):
-            tasks.add(word_chip(t, color=c, font_size=20, width=5.6))
-        tasks.arrange(DOWN, buff=0.35).move_to([-3.6, 0.3, 0])
-        rows = rows_of([
-            (r"Coles and colleagues: \ 3{,}878 people in 19 countries, \ preregistered, \ three ways of "
-             r"moving the face", WHITE),
-            (r"mimicking smiles and posing them on instruction raised reported happiness", PLEAS),
-            (r"the pen in the teeth gave inconclusive results", COG),
-            (r"the Ledger: \ replicated, \ smaller; \ it depends on how the face is moved, \ and the classic "
-             r"unobtrusive version is the weakest", WHITE),
-        ], 5.6, 21, 0.32).move_to([3.4, -0.1, 0])
         tag = published_tag(r"Coles et al.\ (2022)")
         with self.voiceover(
             "Then a large collaboration tested three versions at once. <bookmark mark='a'/> The Many "
@@ -212,8 +200,11 @@ class Feedback(VoiceoverScene):
             "<bookmark mark='d'/> So the Ledger records facial feedback as replicated, smaller. It depends on how "
             "the face is moved, and the famous unobtrusive version is the weakest of all."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag), LaggedStart(*[FadeIn(t) for t in tasks], lag_ratio=0.3))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("face"), B.pic("mask"), B.pic("quill"), h=2.2, w=3.0, buff=0.6), r"three ways to move a face"),
+                B.Panel(B.row(B.pair(B.pic("map_dots"), h=2.3, w=3.2), B.named(B.pair(B.say_(r"3{,}878", "#FF7A7A")), r"people, 19 countries", size=40), buff=0.9), r"tested everywhere at once"),
+                B.Panel(B.pair(B.pic("face"), B.pic("growth_line"), h=2.6, w=3.6, buff=0.7), r"copy a smile and you feel a little happier"),
+                B.Panel(B.pair(B.pic("quill"), B.say_(r"?", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"the famous pen: no clear answer"),
+                B.Panel(B.pair(B.pic("shield_check"), B.pic("shrink"), h=2.6, w=3.6, buff=0.7), r"real, smaller, and it depends how"),
+            ], tag=tag)
         self.clear_scene()

@@ -21,20 +21,6 @@ class Frontier(VoiceoverScene):
         self.clear_scene()
 
     def three(self):
-        head = heading(r"Three frontiers")
-        data = (
-            (r"response times", r"every answer comes with a time; \ van der Linden's hierarchical model treats speed "
-                                r"as a second trait, \ joining Part 25's models of deciding to testing", MODEL),
-            (r"generated items", r"language models can write thousands of items; \ their difficulty can be "
-                                 r"predicted from their features, \ but each still needs calibration on people", PERSON),
-            (r"learning systems", r"a test-taker that improves between items, \ or between versions, \ breaks the "
-                                  r"assumption that ability holds still", AUTH),
-        )
-        rows = VGroup()
-        for name, how, c in data:
-            rows.add(VGroup(word_chip(name, color=c, font_size=18, width=3.2), wrapped_label(how, 8.8, 20, WHITE))
-                     .arrange(RIGHT, buff=0.4))
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.5).move_to([0, -0.2, 0])
         tag = published_tag(r"van der Linden (2007)")
         with self.voiceover(
             "Three frontiers. <bookmark mark='a'/> Response times. Every answer comes with a time. Wim van der "
@@ -44,10 +30,12 @@ class Frontier(VoiceoverScene):
             "<bookmark mark='c'/> And learning systems. A test-taker that improves between items, or between "
             "versions, breaks the assumption that ability holds still."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abc", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.pair(B.say_(r"3", "#5AC8FA"), B.pic("compass"), h=2.6, w=3.6, buff=0.7), r"three frontiers"),
+                B.Panel(B.pair(B.pic("clock"), D.person(2.2), h=2.6, w=3.6, buff=0.7), r"how fast you answer is a trait too"),
+                B.Panel(B.pair(B.pic("robot_head"), B.pic("quill"), B.pic("exam"), h=2.2, w=3.0, buff=0.6), r"machines that write the questions"),
+                B.Panel(B.pair(B.pic("robot_head"), B.pic("growth_line"), B.say_(r"?", "#B79CFF"), h=2.2, w=3.0, buff=0.6), r"and test-takers that learn as they go"),
+            ], tag=tag)
         self.clear_scene()
 
     def open_questions(self):

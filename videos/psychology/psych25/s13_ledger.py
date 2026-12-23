@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+
 from videos.psychology.psych25.common import *  # noqa: F403
 
 
@@ -105,23 +107,10 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def tally(self):
-        rows = ledger.rows(part=PART)
-        head = heading(r"Part 25 in the Ledger")
         counts = {}
-        for f in rows:
+        for f in ledger.rows(part=PART):
             counts[f.status] = counts.get(f.status, 0) + 1
         assert counts == {"replicated": 3, "contested": 2}
-        table = VGroup()
-        for f in rows:
-            chip = word_chip(f.status, color=STATUS_COLOR[f.status], font_size=20, width=2.3)
-            table.add(VGroup(chip, wrapped_label(f.title, 4.2, 22, WHITE)).arrange(RIGHT, buff=0.3))
-        table.arrange(DOWN, aligned_edge=LEFT, buff=0.32).move_to([-3.4, 0.2, 0])
-        rows_ = rows_of([
-            (r"the laws of choice and movement time hold, \ seventy years on", MODEL),
-            (r"the model's parameters mostly mean what they claim, \ and the exceptions are measured", BOUND),
-            (r"what is contested lies where models meet neurons and assumptions meet data: \ steps or ramps, \ "
-             r"independent or not", LOST),
-        ], 5.6, 23, 0.36).move_to([3.6, 0.2, 0])
         with self.voiceover(
             "The tally. <bookmark mark='a'/> Three rows replicated: the old laws of choice and movement time hold, "
             "seventy years on. <bookmark mark='b'/> The diffusion model's parameters mostly mean what they claim, "
@@ -129,8 +118,9 @@ class Ledger(VoiceoverScene):
             "where models meet neurons, and where assumptions meet data: whether single neurons ramp or step, and "
             "whether going and stopping really race independently."
         ) as vo:
-            self.play(FadeIn(head), LaggedStart(*[FadeIn(t, shift=RIGHT * 0.15) for t in table], lag_ratio=0.3))
-            for m, r in zip("abc", rows_):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "bc", [
+                B.Panel(B.pair(B.pic("shield_check"), B.pic("clock"), h=2.6, w=3.6, buff=0.7), r"the old laws of speed still hold"),
+                B.Panel(B.pair(B.pic("gauge_face"), B.pic("ruler"), h=2.6, w=3.6, buff=0.7), r"the model's dials mostly mean what they say"),
+                B.Panel(B.pair(B.pic("latent"), B.say_(r"?", "#4CD98A"), B.pic("neuron"), h=2.2, w=3.0, buff=0.6), r"argued: where models meet neurons"),
+            ])
         self.clear_scene()

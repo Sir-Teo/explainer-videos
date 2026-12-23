@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych38.common import *  # noqa: F403
 
 
@@ -62,22 +65,6 @@ class Travels(VoiceoverScene):
         self.clear_scene()
 
     def generality(self):
-        head = heading(r"What holds, \ and how to say so")
-        left = VGroup(word_chip(r"travels well", color=GOOD, font_size=19, width=4.6),
-                      wrapped_label(r"psychophysics: \ thresholds and Weber's law (Part 11); \ basic conditioning "
-                                    r"(Part 16); \ much of memory (Parts 20 and 21); \ the switch-footbridge gap",
-                                    4.6, 18, WHITE)).arrange(DOWN, buff=0.3)
-        right = VGroup(word_chip(r"varies", color=WORLD, font_size=19, width=4.6),
-                       wrapped_label(r"how much people conform, \ give, \ punish and trust strangers; \ how they "
-                                     r"describe themselves; \ some perceptual habits; \ the level of moral "
-                                     r"approval", 4.6, 18, WHITE)).arrange(DOWN, buff=0.3)
-        VGroup(left, right).arrange(RIGHT, buff=0.6, aligned_edge=UP).move_to([-0.2, 1.0, 0])
-        rows = rows_of([
-            (r"Simons, \ Shoda and Lindsay, \ 2017: \ end every paper with a constraints-on-generality statement: \ "
-             r"the populations, \ materials and settings the authors expect the finding to hold for, \ and why",
-             MODEL),
-            (r"a finding without a stated population is a finding about the people who happened to be tested", YOU),
-        ], 12.0, 20, 0.32).to_edge(DOWN, buff=0.8)
         tag = published_tag(r"Simons, \ Shoda \& Lindsay (2017)")
         with self.voiceover(
             "So what holds? <bookmark mark='a'/> Some things travel well: thresholds and Weber's law from Part 11, "
@@ -89,12 +76,11 @@ class Travels(VoiceoverScene):
             "the authors expect the finding to hold for, and why. <bookmark mark='d'/> A finding without a stated "
             "population is a finding about the people who happened to be tested."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            vo.wait_until("a")
-            self.play(FadeIn(left, shift=UP * 0.15))
-            vo.wait_until("b")
-            self.play(FadeIn(right, shift=UP * 0.15))
-            for m, r in zip("cd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.plane(), B.say_(r"?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"so what holds everywhere?"),
+                B.Panel(B.pair(B.pic("ear"), B.pic("bell"), B.pic("owl"), h=2.2, w=3.0, buff=0.6), r"senses, learning, memory: they travel"),
+                B.Panel(B.pair(B.pic("hand"), D.coin_stack(3), B.pic("speech"), h=2.2, w=3.0, buff=0.6), r"giving, trusting, conforming: they vary"),
+                B.Panel(B.pair(B.pic("two_docs"), B.pic("pin"), h=2.6, w=3.6, buff=0.7), r"so say where you expect it to hold"),
+                B.Panel(B.pair(B.people(5, "#48D6C8"), B.say_(r"?", "#FF9F43"), h=2.6, w=3.6, buff=0.7), r"or it's about the people who happened to come"),
+            ], tag=tag)
         self.clear_scene()

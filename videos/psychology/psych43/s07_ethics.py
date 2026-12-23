@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych43.common import *  # noqa: F403
 
 
@@ -17,22 +20,6 @@ class Ethics(VoiceoverScene):
         self.clear_scene()
 
     def consent(self):
-        head = heading(r"Before anyone takes part")
-        data = (
-            (r"review", r"an ethics committee approves the protocol: \ risks, \ benefits, \ and who may take part", SYMP),
-            (r"consent", r"what will happen, \ how long it takes, \ that one may stop at any time, \ and what is done "
-                         r"with the data", PERSON),
-            (r"what is not said", r"the hypothesis is usually withheld, \ since knowing it changes behaviour (Part "
-                                  r"2's demand); \ withholding is not lying", MODEL),
-            (r"debriefing", r"afterwards, \ the purpose is explained, \ and any deception undone", GOOD),
-            (r"data", r"stored without names, \ shared only as consent allows; \ this course's site stores and sends "
-                      r"nothing", YOU),
-        )
-        rows = VGroup()
-        for what, how, c in data:
-            rows.add(VGroup(word_chip(what, color=c, font_size=18, width=3.4), wrapped_label(how, 8.4, 20, WHITE))
-                     .arrange(RIGHT, buff=0.4))
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.36).move_to([0, -0.3, 0])
         with self.voiceover(
             "Before anyone takes part. <bookmark mark='a'/> An ethics committee approves the protocol: its risks, its "
             "benefits, and who may take part. <bookmark mark='b'/> Consent: what will happen, how long it takes, that "
@@ -42,10 +29,14 @@ class Ethics(VoiceoverScene):
             "undone. <bookmark mark='e'/> And the data: stored without names, and shared only as consent allows. This "
             "course's site stores and sends nothing at all."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(D.person(2.2), B.say_(r"?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"before anyone takes part"),
+                B.Panel(B.pair(B.pic("round_table"), D.scales(), h=2.6, w=3.6, buff=0.7), r"a committee weighs the risks"),
+                B.Panel(B.pair(B.pic("quill"), B.pic("door"), h=2.6, w=3.6, buff=0.7), r"consent, and you may stop at any time"),
+                B.Panel(B.pair(B.pic("speech"), B.pic("lock"), h=2.6, w=3.6, buff=0.7), r"the guess is kept back, not lied about"),
+                B.Panel(B.pair(B.pic("bulb"), B.pic("speech"), h=2.6, w=3.6, buff=0.7), r"afterwards, everything is explained"),
+                B.Panel(B.pair(B.crossed(D.price_tag("name")), B.pic("lock"), h=2.6, w=3.6, buff=0.7), r"and the data carry no names"),
+            ])
         self.clear_scene()
 
     def screen(self):

@@ -210,7 +210,7 @@ class RaoBlackwell(StatsScene):
             "unbiased and both inadmissible."
         ) as vo:
             B.storyboard(self, vo, "bcd", [
-                B.Panel(B.pair(B.pic("funnel"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"condition: never worse"),
+                B.Panel(B.pair(B.pic("sieve"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"condition: never worse"),
                 B.Panel(B.pair(D.trophy(), B.say_(r"1", "#FF7A7A"), h=2.6, w=3.6, buff=0.7), r"complete too? then the best unbiased one"),
                 B.Panel(B.pic("bars_cell"), r"but unbiased is only a rule about who may enter"),
                 B.Panel(B.pair(B.crossed(D.trophy()), h=3.2, w=6.0), r"and what's left can still be beaten"),

@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+
 from videos.psychology.psych44.common import *  # noqa: F403
 
 
@@ -17,22 +19,6 @@ class Invariance(VoiceoverScene):
         self.clear_scene()
 
     def ladder(self):
-        head = heading(r"Three rungs")
-        data = (
-            (r"configural", r"the same diagram in each group: \ the same tests load on the same factors", SYMP),
-            (r"metric", r"the same loadings: \ a unit of the factor moves each test by the same amount; \ needed to "
-                        r"compare correlations and regressions", MODEL),
-            (r"scalar", r"the same intercepts too: \ people with the same factor score expect the same test score; \ "
-                        r"needed to compare means", GOOD),
-        )
-        rows = VGroup()
-        for name, how, c in data:
-            rows.add(VGroup(word_chip(name, color=c, font_size=19, width=2.8), wrapped_label(how, 9.0, 21, WHITE))
-                     .arrange(RIGHT, buff=0.4))
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.45).move_to([0, 0.5, 0])
-        foot = wrapped_label(r"Meredith, \ 1993: \ without scalar invariance, \ a difference in mean scores can be a "
-                             r"difference in the test, \ not in the people; \ owed since Parts 32 and 38", 12.0, 21,
-                             YOU).move_to([0, -2.3, 0])
         tag = published_tag(r"Meredith (1993)")
         with self.voiceover(
             "Before comparing two groups on a test, ask whether the test means the same thing in both. "
@@ -44,12 +30,13 @@ class Invariance(VoiceoverScene):
             "formalized the ladder in 1993. Without the third rung, a difference in mean scores can be a difference "
             "in the test, not in the people. Parts 32 and 38 owed this chapter."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abc", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
-            vo.wait_until("d")
-            self.play(FadeIn(foot))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("two_crowds"), B.pic("ruler"), B.say_(r"?", "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"does the test mean the same for both?"),
+                B.Panel(B.pair(B.pic("latent"), B.say_(r"$=$", "#FF7A7A"), B.pic("latent"), h=2.2, w=3.0, buff=0.6), r"rung one: the same picture"),
+                B.Panel(B.pair(B.pic("ruler"), B.say_(r"$=$", "#4CD98A"), B.pic("ruler"), h=2.2, w=3.0, buff=0.6), r"rung two: the same size of unit"),
+                B.Panel(B.pair(B.say_(r"0", "#B79CFF"), B.say_(r"$=$", "#B79CFF"), B.say_(r"0", "#B79CFF"), h=2.2, w=3.0, buff=0.6), r"rung three: the same starting point"),
+                B.Panel(B.pair(B.pic("bars_two"), B.say_(r"?", "#FF9F43"), h=2.6, w=3.6, buff=0.7), r"without it, the gap may be the test's"),
+            ], tag=tag)
         self.clear_scene()
 
     def schools(self):

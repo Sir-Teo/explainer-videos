@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+
 from videos.psychology.psych30.common import *  # noqa: F403
 
 
@@ -139,25 +141,10 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def tally(self):
-        rows = ledger.rows(part=PART)
-        head = heading(r"Part 30 in the Ledger")
         counts = {}
-        for f in rows:
+        for f in ledger.rows(part=PART):
             counts[f.status] = counts.get(f.status, 0) + 1
         assert counts == {"replicated": 3, "contested": 4, "replicated, smaller": 1}, counts
-        table = VGroup()
-        for f in rows:
-            chip = word_chip(f.status, color=STATUS_COLOR[f.status], font_size=19, width=3.0)
-            table.add(VGroup(chip, wrapped_label(f.title, 3.6, 21, WHITE)).arrange(RIGHT, buff=0.3))
-        table.arrange(DOWN, aligned_edge=LEFT, buff=0.24).move_to([-3.2, 0.0, 0])
-        rows_ = rows_of([
-            (r"what holds: \ behaviour that anyone can see, \ such as reaching to A, \ answering about Maxi, \ "
-             r"turning to infant-directed speech", GOOD),
-            (r"what is contested: \ rich readings of a few seconds of looking: \ objects, \ arithmetic, \ false "
-             r"belief, \ imitation at birth", LOST),
-            (r"the instrument is sound when used at scale and preregistered; \ the inference from a look to a "
-             r"concept is where findings fail", LOOK),
-        ], 5.6, 22, 0.36).move_to([3.6, 0.0, 0])
         with self.voiceover(
             "The tally. <bookmark mark='a'/> What holds is behaviour anyone can see: reaching to A, answering about "
             "Maxi, turning toward infant-directed speech. <bookmark mark='b'/> What's contested is the rich reading "
@@ -165,8 +152,9 @@ class Ledger(VoiceoverScene):
             "<bookmark mark='c'/> The instrument itself is sound when it's used at scale and preregistered. It's "
             "the inference from a look to a concept where findings fail."
         ) as vo:
-            self.play(FadeIn(head), LaggedStart(*[FadeIn(t, shift=RIGHT * 0.15) for t in table], lag_ratio=0.3))
-            for m, r in zip("abc", rows_):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "bc", [
+                B.Panel(B.pair(B.pic("hand"), B.pic("speech"), B.pic("shield_check"), h=2.2, w=3.0, buff=0.6), r"what anyone can see holds"),
+                B.Panel(B.pair(B.pic("eye"), B.say_(r"?", "#FF7A7A"), B.say_(r"123", "#FF7A7A"), h=2.2, w=3.0, buff=0.6), r"rich readings of a glance are argued"),
+                B.Panel(B.pair(B.pic("eye"), B.pic("ruler"), B.pic("shield_check"), h=2.2, w=3.0, buff=0.6), r"the ruler is sound; the leap is not"),
+            ])
         self.clear_scene()

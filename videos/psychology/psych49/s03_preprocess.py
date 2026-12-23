@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych49.common import *  # noqa: F403
 
 
@@ -18,22 +21,6 @@ class Preprocess(VoiceoverScene):
         self.clear_scene()
 
     def steps(self):
-        head = heading(r"Four steps before any statistics")
-        items = [
-            (r"slice timing", r"a volume is taken slice by slice over a second or two; \ shift each slice's series "
-                              r"to a common time", SYMP),
-            (r"motion correction", r"realign every volume to the first; \ the movement estimates are kept, \ because "
-                                   r"realignment cannot undo all of what motion did", AUTH),
-            (r"registration", r"map each brain onto a template, \ so that voxel $v$ means the same place in "
-                              r"everyone", MODEL),
-            (r"smoothing", r"blur with a Gaussian kernel a few millimetres wide: \ less noise, \ better overlap "
-                           r"between people, \ coarser maps", PERSON),
-        ]
-        rows = VGroup()
-        for name, what, col in items:
-            rows.add(VGroup(word_chip(name, col, 22, width=3.4), wrapped_label(what, 8.6, 20, WHITE))
-                     .arrange(RIGHT, buff=0.4))
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([0, -0.2, 0])
         tag = published_tag(r"Poldrack, \ Mumford \& Nichols (2011)")
         with self.voiceover(
             "Before any statistics, four steps. <bookmark mark='a'/> Slice timing. A volume is taken slice by slice, "
@@ -44,10 +31,13 @@ class Preprocess(VoiceoverScene):
             "blur a few millimetres wide, which cuts noise and helps people overlap, at the price of coarser maps. "
             "Every step has options, and each option is a fork."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.scanner(2.6), B.say_(r"4", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"four steps before any statistics"),
+                B.Panel(B.pair(D.scanner(2.6), B.pic("clock"), h=2.6, w=3.6, buff=0.7), r"line the slices up in time"),
+                B.Panel(B.pair(D.person(2.2), B.pic("shuffle"), h=2.6, w=3.6, buff=0.7), r"undo the head's movement"),
+                B.Panel(B.pair(B.pic("brain"), B.say_(r"$\to$", "#B79CFF"), B.pic("brain_grid"), h=2.2, w=3.0, buff=0.6), r"fit every brain to one map"),
+                B.Panel(B.pair(B.pic("brain"), B.pic("cloud"), h=2.6, w=3.6, buff=0.7), r"and blur a little, to cut the noise"),
+            ], tag=tag)
         self.clear_scene()
 
     def motion(self):

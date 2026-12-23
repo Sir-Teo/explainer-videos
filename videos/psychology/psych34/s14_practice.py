@@ -22,22 +22,6 @@ class Practice(VoiceoverScene):
         self.clear_scene()
 
     def rooms(self):
-        head = heading(r"Designing the room")
-        items = [
-            (r"committees, \ juries, \ forecasting panels", r"collect independent judgements before discussion: \ the "
-             r"diversity identity of chapter eleven, \ and the hidden profile of chapter seven", GOOD),
-            (r"speaking up about safety", r"one dissenter breaks a unanimous majority \ (chapter one), \ and peers "
-             r"who refuse are the strongest brake on obedience \ (chapter three): \ make dissent someone's job", CROWD),
-            (r"incident reviews and audits", r"ask what the situation made easy, \ not only who obeyed: \ the "
-             r"dose-response curve of chapter three", AUTH),
-            (r"who is heard", r"centralized groups amplify one voice, \ right or wrong \ (chapter ten); \ rotate who "
-             r"speaks first", MODEL),
-        ]
-        rows = VGroup()
-        for what, how, c in items:
-            rows.add(VGroup(word_chip(what, color=c, font_size=19, width=4.4), wrapped_label(how, 7.6, 20, WHITE))
-                     .arrange(RIGHT, buff=0.4))
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.34).move_to([0, -0.2, 0])
         with self.voiceover(
             "Influence can be designed for. Start with the room. <bookmark mark='a'/> Committees, juries and "
             "forecasting panels should collect independent judgements before anyone talks. That keeps the diversity "
@@ -48,10 +32,13 @@ class Practice(VoiceoverScene):
             "who is heard. A group that listens to one central voice amplifies it, right or wrong, so rotate who "
             "speaks first."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("door"), B.pic("round_table"), h=2.6, w=3.6, buff=0.7), r"influence can be designed: start with the room"),
+                B.Panel(B.pair(B.pic("quill"), B.pic("clipboard"), B.pic("speech"), h=2.2, w=3.0, buff=0.6), r"write it down first, then talk"),
+                B.Panel(B.pair(B.pic("hand"), B.people(4, "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"make disagreeing somebody's job"),
+                B.Panel(B.pair(D.magnifier(), B.pic("door"), h=2.6, w=3.6, buff=0.7), r"ask what the situation made easy"),
+                B.Panel(B.pair(B.pic("repeat"), B.pic("speech"), h=2.6, w=3.6, buff=0.7), r"and let someone else speak first"),
+            ])
         self.clear_scene()
 
     def ratings(self):

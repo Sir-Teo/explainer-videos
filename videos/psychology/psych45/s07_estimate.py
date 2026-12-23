@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych45.common import *  # noqa: F403
 
 
@@ -19,23 +22,6 @@ class Estimate(VoiceoverScene):
         self.clear_scene()
 
     def three_ways(self):
-        head = heading(r"Three ways to estimate items")
-        data = (
-            (r"joint", r"estimate every person's ability and every item together; \ the abilities multiply with the "
-                       r"people, \ and the item estimates stay biased however many people you add (the "
-                       r"Neyman-Scott problem)", AUTH),
-            (r"conditional", r"condition on each person's sum score, \ so ability vanishes (chapter 3); \ exact, \ but "
-                             r"only for the Rasch model", SYMP),
-            (r"marginal", r"treat ability as drawn from a population, \ say normal, \ and integrate it out: \ the "
-                          r"likelihood of each answer pattern, \ averaged over abilities", MODEL),
-        )
-        rows = VGroup()
-        for name, how, c in data:
-            rows.add(VGroup(word_chip(name, color=c, font_size=18, width=2.6), wrapped_label(how, 9.2, 20, WHITE))
-                     .arrange(RIGHT, buff=0.4))
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.45).move_to([0, 0.4, 0])
-        eq = MathTex(r"L(a, b) = \prod_p \int \prod_i P_i(\theta)^{x_{pi}}\,\big(1 - P_i(\theta)\big)^{1 - x_{pi}}\,"
-                     r"\phi(\theta)\,d\theta", font_size=34, color=MODEL).move_to([0, -2.4, 0])
         with self.voiceover(
             "Here's the puzzle. To estimate the items, you need the people's abilities, and to estimate abilities, "
             "you need the items. <bookmark mark='a'/> The joint approach estimates both at once. But the abilities "
@@ -45,12 +31,13 @@ class Estimate(VoiceoverScene):
             "from a population, say a normal one, and integrates it out. <bookmark mark='d'/> The likelihood of each "
             "answer pattern, averaged over abilities."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abc", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
-            vo.wait_until("d")
-            self.play(FadeIn(eq))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.person(2.2), B.pic("repeat"), B.pic("puzzle"), h=2.2, w=3.0, buff=0.6), r"you need each to find the other"),
+                B.Panel(B.pair(B.pic("rings"), B.crossed(B.pic("target")), h=2.6, w=3.6, buff=0.7), r"both at once: it stays biased"),
+                B.Panel(B.pair(B.say_(r"$\Sigma$", "#4CD98A"), B.pic("lock"), h=2.6, w=3.6, buff=0.7), r"fix each person's total: exact, but only for Rasch"),
+                B.Panel(B.pair(B.pic("bell"), B.people(8, "#B79CFF", cols=4), h=2.6, w=3.6, buff=0.7), r"or treat people as draws from a crowd"),
+                B.Panel(B.pair(B.pic("exam"), B.pic("bell"), h=2.6, w=3.6, buff=0.7), r"average over who might have answered"),
+            ])
         self.clear_scene()
 
     def em(self):

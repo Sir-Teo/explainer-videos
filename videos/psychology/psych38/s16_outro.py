@@ -45,7 +45,7 @@ class Outro(VoiceoverScene):
             "either."
         ) as vo:
             B.numbers(self, vo, [
-                (B.pic("trolley"), r"51\%", r"would push the man"),
+                (B.pic("tram"), r"51\%", r"would push the man"),
                 (B.pic("world"), r"42 of 42", r"Switch beat Loop beat Footbridge"),
                 (B.pic("cradle"), r"49\%", r"babies chose the helper: chance"),
                 (B.people(8, h=1.0, cols=4), r"rarely", r"did WEIRD and other samples differ"),

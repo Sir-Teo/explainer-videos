@@ -41,7 +41,7 @@ class ThreeC(WatchScene):
                 B.Panel(B.row(B.door(), B.named(B.pair(B.say_(r"1st", "#FF7A7A")), r"visit", size=40), buff=0.9), r"compulsory: never seen before"),
                 B.Panel(B.pic("bucket"), r"capacity: too much to hold"),
                 B.Panel(B.pair(D.car(2.4), D.car(2.4, "#FF7A7A"), h=2.6, w=3.6, buff=0.7), r"conflict: two want one place"),
-                B.Panel(B.pair(pix.math("-"), B.say_(r"!", "#FF9F43"), h=2.6, w=3.6, buff=0.7), r"the totals can even go negative"),
+                B.Panel(B.pair(B.say_(r"$< 0$", "#FF9F43"), h=2.6, w=5.0), r"the totals can even go negative"),
             ])
         self.clear_scene()
 

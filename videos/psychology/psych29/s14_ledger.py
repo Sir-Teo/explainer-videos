@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych29.common import *  # noqa: F403
 
 
@@ -120,25 +123,11 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def tally(self):
-        rows = ledger.rows(part=PART)
-        head = heading(r"Part 29 in the Ledger")
         counts = {}
-        for f in rows:
+        for f in ledger.rows(part=PART):
             counts[f.status] = counts.get(f.status, 0) + 1
         assert counts == {"contested": 2, "not directly tested": 1, "replicated, smaller": 1, "replicated": 1,
                           "retracted": 1}, counts
-        table = VGroup()
-        for f in rows:
-            chip = word_chip(f.status, color=STATUS_COLOR[f.status], font_size=20, width=3.0)
-            table.add(VGroup(chip, wrapped_label(f.title, 3.6, 22, WHITE)).arrange(RIGHT, buff=0.3))
-        table.arrange(DOWN, aligned_edge=LEFT, buff=0.32).move_to([-3.2, 0.2, 0])
-        rows_ = rows_of([
-            (r"what holds: \ the body's state shapes feeling, \ and expressions and arousal change it a little", GOOD),
-            (r"what fell: \ the strong versions: \ emotion as arousal plus a label, \ six fixed faces, \ a pen "
-             r"that makes cartoons funnier, \ a magic ratio", LOST),
-            (r"the survivor of the hardest fight, \ money and happiness, \ was saved by its rivals working "
-             r"together", COG),
-        ], 5.6, 23, 0.36).move_to([3.6, 0.2, 0])
         with self.voiceover(
             "The tally. <bookmark mark='a'/> What holds: the body's state shapes what we feel, and expressions and "
             "arousal change it, a little. <bookmark mark='b'/> What fell were the strong versions: emotion as "
@@ -146,8 +135,9 @@ class Ledger(VoiceoverScene):
             "a magic ratio. <bookmark mark='c'/> And the finding with the hardest fight, money and happiness, was "
             "settled by its rivals working together."
         ) as vo:
-            self.play(FadeIn(head), LaggedStart(*[FadeIn(t, shift=RIGHT * 0.15) for t in table], lag_ratio=0.3))
-            for m, r in zip("abc", rows_):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "bc", [
+                B.Panel(B.pair(B.pic("heart"), B.pic("brain"), B.pic("shield_check"), h=2.2, w=3.0, buff=0.6), r"the body does colour what we feel, a little"),
+                B.Panel(B.pair(B.crossed(B.pic("mask")), B.crossed(B.pic("dice")), h=2.6, w=3.6, buff=0.7), r"the strong versions fell"),
+                B.Panel(B.pair(D.coin_stack(5), B.pic("face"), B.pic("two_chairs"), h=2.2, w=3.0, buff=0.6), r"money and happiness: rivals settled it together"),
+            ])
         self.clear_scene()

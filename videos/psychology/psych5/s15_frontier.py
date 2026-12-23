@@ -97,7 +97,7 @@ class Frontier(VoiceoverScene):
             B.storyboard(self, vo, "abcde", [
                 B.Panel(B.pic("neuron"), r"four open questions"),
                 B.Panel(B.say_(r"$4 \ \mathrm{equations} \to 1000\mathrm{s} \ \mathrm{of\ parts}$"), r"how much detail does a neuron need?"),
-                B.Panel(B.pair(B.pic("spike"), B.pic("clock")), r"the rate, or the exact moment?"),
+                B.Panel(B.pair(B.pic("spikes"), B.pic("clock")), r"the rate, or the exact moment?"),
                 B.Panel(B.pair(B.pic("neuron"), B.pic("cell_virus")), r"the other cells: what do glia compute?"),
                 B.Panel(B.pair(B.pic("brain"), D.gear()), r"does the mind need this level at all?"),
                 B.Panel(B.pic("gate"), r"make one cell say ``one, but not both''"),

@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+
 from videos.psychology.psych42.common import *  # noqa: F403
 
 ROWS = [
@@ -72,32 +74,19 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def tally(self):
-        rows = ledger.rows(part=PART)
-        head = heading(r"Part 42 in the Ledger")
         counts = {}
-        for f in rows:
+        for f in ledger.rows(part=PART):
             counts[f.status] = counts.get(f.status, 0) + 1
         assert counts == {"replicated": 3, "replicated, smaller": 1, "contested": 1, "failed": 2}, counts
-        table = VGroup()
-        for f in rows:
-            chip = word_chip(f.status, color=STATUS_COLOR[f.status], font_size=16, width=3.0)
-            table.add(VGroup(chip, wrapped_label(f.title, 3.8, 17, WHITE)).arrange(RIGHT, buff=0.3))
-        table.arrange(DOWN, aligned_edge=LEFT, buff=0.18).move_to([-3.1, -0.3, 0])
-        rows_ = rows_of([
-            (r"what holds: \ therapy beats no therapy, \ the alliance tracks outcome, \ and DBT reduces self-harm",
-             GOOD),
-            (r"what shrank or is argued: \ the published size of the effect, \ and the dodo bird",
-             STATUS_COLOR["contested"]),
-            (r"what failed: \ debriefing and Scared Straight, \ both of which did harm", AUTH),
-        ], 5.4, 21, 0.36).move_to([3.7, -0.3, 0])
         with self.voiceover(
             "The tally. <bookmark mark='a'/> What holds: therapy beats no therapy, the alliance tracks outcome, and "
             "dialectical behaviour therapy reduces self-harm. <bookmark mark='b'/> What shrank, or is argued: the "
             "published size of the effect, and the dodo bird. <bookmark mark='c'/> What failed: debriefing and Scared "
             "Straight, both of which did harm."
         ) as vo:
-            self.play(FadeIn(head), LaggedStart(*[FadeIn(t, shift=RIGHT * 0.15) for t in table], lag_ratio=0.3))
-            for m, r in zip("abc", rows_):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "bc", [
+                B.Panel(B.pair(B.pic("two_chairs"), B.pic("growth_line"), B.pic("shield_check"), h=2.2, w=3.0, buff=0.6), r"therapy beats no therapy"),
+                B.Panel(B.pair(B.pic("shrink"), B.pic("dodo"), B.say_(r"?", "#FF7A7A"), h=2.2, w=3.0, buff=0.6), r"by how much, and does the brand matter?"),
+                B.Panel(B.pair(B.crossed(B.pic("speech")), B.crossed(B.pic("bars_cell")), h=2.6, w=3.6, buff=0.7), r"debriefing and Scared Straight did harm"),
+            ])
         self.clear_scene()

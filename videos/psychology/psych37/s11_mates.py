@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych37.common import *  # noqa: F403
 
 
@@ -52,21 +55,6 @@ class Mates(VoiceoverScene):
         self.clear_scene()
 
     def readings(self):
-        head = heading(r"Two readings")
-        left = VGroup(word_chip(r"evolutionary", color=GOOD, font_size=22, width=5.2),
-                      wrapped_label(r"the sexes faced different reproductive problems, \ and evolved different "
-                                    r"preferences; \ the differences should appear everywhere", 5.2, 20, WHITE)
-                      ).arrange(DOWN, buff=0.3)
-        right = VGroup(word_chip(r"social role", color=CROWD, font_size=22, width=5.2),
-                       wrapped_label(r"the differences follow the division of labour, \ and should shrink where "
-                                     r"men's and women's roles are more alike", 5.2, 20, WHITE)).arrange(DOWN, buff=0.3)
-        VGroup(left, right).arrange(RIGHT, buff=0.9, aligned_edge=UP).move_to([0, 0.7, 0])
-        foot = rows_of([
-            (r"in the 45-country data, \ neither gender equality nor pathogen prevalence robustly predicted the size "
-             r"of the differences, \ apart from the preferred age gap", PERSON),
-            (r"country-level correlations with 45 points cannot settle a question about evolution, \ or about roles",
-             YOU),
-        ], 11.6, 20, 0.3).to_edge(DOWN, buff=0.7)
         tag = published_tag(r"Walter et al.\ (2020)")
         with self.voiceover(
             "Why? There are two readings. <bookmark mark='a'/> The evolutionary reading: the sexes faced different "
@@ -77,13 +65,11 @@ class Mates(VoiceoverScene):
             "differences, apart from the preferred age gap. <bookmark mark='d'/> Correlations across forty-five "
             "countries can't settle a question about evolution, or about roles."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            vo.wait_until("a")
-            self.play(FadeIn(left))
-            vo.wait_until("b")
-            self.play(FadeIn(right))
-            vo.wait_until("c")
-            self.play(FadeIn(foot[0]))
-            vo.wait_until("d")
-            self.play(FadeIn(foot[1]))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("two_paths"), B.say_(r"?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"two readings of the same gap"),
+                B.Panel(B.pair(B.pic("helix"), B.pic("world"), h=2.6, w=3.6, buff=0.7), r"evolved: so it's the same everywhere"),
+                B.Panel(B.pair(D.briefcase(), D.scales(), h=2.6, w=3.6, buff=0.7), r"or from roles: equal places, smaller gaps"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"45", "#B79CFF")), r"countries", size=40), B.pair(B.pic("straight"), h=2.3, w=3.2), buff=0.9), r"across 45 countries: neither predicts it"),
+                B.Panel(B.pair(B.pic("map_dots"), B.crossed(D.gavel()), h=2.6, w=3.6, buff=0.7), r"45 dots can't settle it"),
+            ], tag=tag)
         self.clear_scene()

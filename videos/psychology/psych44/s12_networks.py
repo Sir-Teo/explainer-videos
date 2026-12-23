@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych44.common import *  # noqa: F403
 from videos.psychology.psych44.diagrams import arrow, node
 
@@ -95,21 +98,6 @@ class Networks(VoiceoverScene):
         self.clear_scene()
 
     def decide(self):
-        head = heading(r"What could decide")
-        data = (
-            (r"intervene", r"treat sleep alone: \ in a network, \ fatigue and focus should improve too; \ under a "
-                           r"common cause, \ they should not", GOOD),
-            (r"follow time", r"within-person data over weeks (Part 47): \ does sleep today predict fatigue tomorrow, \ "
-                             r"in the same person?", SYMP),
-            (r"check stability", r"a network estimated from a few hundred people can change from sample to sample; \ "
-                                 r"bootstrap its edges before reading them", AUTH),
-            (r"both", r"a common cause and direct links can coexist; \ the question is how much of each", YOU),
-        )
-        rows = VGroup()
-        for name, how, c in data:
-            rows.add(VGroup(word_chip(name, color=c, font_size=18, width=3.0), wrapped_label(how, 8.8, 20, WHITE))
-                     .arrange(RIGHT, buff=0.4))
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([0, -0.2, 0])
         with self.voiceover(
             "So what could decide? <bookmark mark='a'/> Intervention. Treat sleep alone. In a network, fatigue and "
             "focus should improve too; under a common cause, they shouldn't. <bookmark mark='b'/> Time. With data "
@@ -118,8 +106,11 @@ class Networks(VoiceoverScene):
             "sample to sample, so bootstrap its edges before reading them. <bookmark mark='d'/> And the answer may be "
             "both: a common cause and direct links together. The question is how much of each."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("graph"), B.say_(r"vs", "#5AC8FA"), B.pic("latent"), h=2.2, w=3.0, buff=0.6), r"a web, or a hidden cause?"),
+                B.Panel(B.pair(D.bed(2.4), B.pic("graph"), h=2.6, w=3.6, buff=0.7), r"help sleep: does the rest improve?"),
+                B.Panel(B.pair(B.pic("calendar"), B.arrow(), B.pic("calendar"), h=2.2, w=3.0, buff=0.6), r"does today predict tomorrow?"),
+                B.Panel(B.pair(B.pic("repeat"), B.pic("graph"), B.say_(r"?", "#B79CFF"), h=2.2, w=3.0, buff=0.6), r"draw it again: is it the same web?"),
+                B.Panel(B.pic("rings"), r"and the answer may be both"),
+            ])
         self.clear_scene()

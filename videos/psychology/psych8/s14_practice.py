@@ -40,7 +40,7 @@ class Practice(VoiceoverScene):
         ) as vo:
             B.storyboard(self, vo, "abcde", [
                 B.Panel(B.pair(D.hospital(), h=3.4, w=7), r"where they have earned a place"),
-                B.Panel(B.pair(B.pic("spike"), B.pic("brain")), r"epilepsy: the biggest signal there is"),
+                B.Panel(B.pair(B.pic("spikes"), B.pic("brain")), r"epilepsy: the biggest signal there is"),
                 B.Panel(B.pair(D.moon(), B.pic("wave")), r"sleep: staged by its rhythms"),
                 B.Panel(B.pair(D.scanner(), B.pic("hand")), r"before surgery: find what to spare"),
                 B.Panel(B.pair(D.scanner(), D.magnifier()), r"strokes and tumours"),

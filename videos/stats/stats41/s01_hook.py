@@ -172,7 +172,7 @@ class Hook(StatsScene):
             "ends with a cousin of missing data: values we do see, but wrongly."
         ) as vo:
             B.storyboard(self, vo, "abcd", [
-                B.Panel(B.pair(B.pic("funnel"), B.people(5, "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"the outcome filtered what we see"),
+                B.Panel(B.pair(B.pic("sieve"), B.people(5, "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"the outcome filtered what we see"),
                 B.Panel(B.pair(B.crossed(D.coin_stack(5, 0.5)), B.pic("door"), B.crossed(B.pic("speech")), h=2.2, w=3.0, buff=0.6), r"dead funds, dropouts, silent people"),
                 B.Panel(B.pair(B.say_("?", "#4CD98A"), D.scales(), D.gear(), h=2.2, w=3.0, buff=0.6), r"why? does it matter? what can we do?"),
                 B.Panel(B.pair(B.pic("ruler"), B.pic("mask"), h=2.6, w=3.6, buff=0.7), r"and values we see, but wrongly"),

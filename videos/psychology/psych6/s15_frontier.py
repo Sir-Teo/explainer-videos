@@ -149,7 +149,7 @@ class Frontier(VoiceoverScene):
             B.storyboard(self, vo, "abcd", [
                 B.Panel(B.pair(B.pic("synapse"), D.magnifier()), r"one answer, three questions"),
                 B.Panel(B.pair(B.pic("synapse"), B.pic("neuron")), r"is the memory in the synapse, or the cell?"),
-                B.Panel(B.pair(B.pic("clock"), B.pic("spike")), r"is timing the rule in a living brain?"),
+                B.Panel(B.pair(B.pic("clock"), B.pic("spikes")), r"is timing the rule in a living brain?"),
                 B.Panel(B.pair(B.pic("links"), B.pic("bell_ring")), r"how does a far synapse learn of a mistake?"),
                 B.Panel(B.pair(D.flask(), B.pic("two_paths")), r"design the test that tells them apart"),
             ])

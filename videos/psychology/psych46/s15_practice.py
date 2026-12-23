@@ -20,22 +20,6 @@ class Practice(VoiceoverScene):
         self.clear_scene()
 
     def where(self):
-        head = heading(r"Where they run")
-        data = (
-            (r"pricing", r"choice-based conjoint before a launch: \ which features, \ at what price; \ checked "
-                         r"against sales afterwards", MODEL),
-            (r"survey design", r"cognitive interviews before fielding: \ ask people to think aloud while answering, \ "
-                               r"to catch misread words", SYMP),
-            (r"polling", r"wording and order fixed and published; \ split samples to measure their effect; \ sampling "
-                         r"and weighting in \emph{Statistics, Built} Part 18", PERSON),
-            (r"transport and health", r"discrete-choice models of travel, \ and of which treatments patients "
-                                      r"would choose", GOOD),
-        )
-        rows = VGroup()
-        for what, how, c in data:
-            rows.add(VGroup(word_chip(what, color=c, font_size=18, width=3.6), wrapped_label(how, 8.2, 20, WHITE))
-                     .arrange(RIGHT, buff=0.4))
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([0, -0.2, 0])
         with self.voiceover(
             "Where these models run. <bookmark mark='a'/> Pricing: choice-based conjoint before a launch, to decide "
             "which features to offer at what price, checked against sales afterwards. <bookmark mark='b'/> Survey "
@@ -45,10 +29,13 @@ class Practice(VoiceoverScene):
             "And transport and health: discrete-choice models of how people travel, and of which treatments patients "
             "would choose."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.scales(), D.briefcase(), h=2.6, w=3.6, buff=0.7), r"where these models run in practice"),
+                B.Panel(B.pair(D.price_tag(), B.pic("options"), h=2.6, w=3.6, buff=0.7), r"which features, at what price"),
+                B.Panel(B.pair(B.pic("speech"), B.pic("cloud_head"), h=2.6, w=3.6, buff=0.7), r"people think aloud over a draft"),
+                B.Panel(B.pair(B.pic("exam"), B.pic("ab"), h=2.6, w=3.6, buff=0.7), r"polls: test the wording itself"),
+                B.Panel(B.pair(D.car(2.8), D.capsule(2.2), h=2.6, w=3.6, buff=0.7), r"how we travel, and which treatment we'd choose"),
+            ])
         self.clear_scene()
 
     def ratings(self):

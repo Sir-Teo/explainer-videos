@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych38.common import *  # noqa: F403
 
 ROWS = [
@@ -85,25 +88,10 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def tally(self):
-        rows = ledger.rows(part=PART)
-        head = heading(r"Part 38 in the Ledger")
         counts = {}
-        for f in rows:
+        for f in ledger.rows(part=PART):
             counts[f.status] = counts.get(f.status, 0) + 1
         assert counts == {"replicated": 3, "contested": 5, "failed": 1}, counts
-        table = VGroup()
-        for f in rows:
-            chip = word_chip(f.status, color=STATUS_COLOR[f.status], font_size=17, width=3.0)
-            table.add(VGroup(chip, wrapped_label(f.title, 3.8, 18, WHITE)).arrange(RIGHT, buff=0.3))
-        table.arrange(DOWN, aligned_edge=LEFT, buff=0.18).move_to([-3.1, -0.3, 0])
-        rows_ = rows_of([
-            (r"what holds: \ WEIRD sampling, \ the switch-footbridge order across countries, \ and overimitation",
-             GOOD),
-            (r"what failed: \ infants' preference for helpers at six to ten months", AUTH),
-            (r"what is argued: \ self-construal scales, \ the rice theory, \ the five foundations, \ population "
-             r"size, \ and moral dumbfounding", YOU),
-            (r"the structure of a judgment often travels; \ its level, \ and the questionnaires, \ often do not", MODEL),
-        ], 5.4, 21, 0.36).move_to([3.7, -0.3, 0])
         with self.voiceover(
             "The tally. <bookmark mark='a'/> What holds: WEIRD sampling, the order of the trolley cases across "
             "countries, and children's faithful copying. <bookmark mark='b'/> What failed: infants' preference for helpers at six to ten months. "
@@ -111,8 +99,10 @@ class Ledger(VoiceoverScene):
             "population size, and moral dumbfounding. <bookmark mark='d'/> The structure of a judgment often travels. Its level, and the "
             "questionnaires used to measure it, often don't."
         ) as vo:
-            self.play(FadeIn(head), LaggedStart(*[FadeIn(t, shift=RIGHT * 0.15) for t in table], lag_ratio=0.3))
-            for m, r in zip("abcd", rows_):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "bcd", [
+                B.Panel(B.pair(B.pic("tram"), B.pic("world"), B.pic("shield_check"), h=2.2, w=3.0, buff=0.6), r"the trolley's order holds in 42 countries"),
+                B.Panel(B.pair(B.crossed(B.pic("puzzle")), D.person(1.2), h=2.6, w=3.6, buff=0.7), r"babies choosing the helper did not"),
+                B.Panel(B.pair(B.pic("rings"), D.sack(2.0), B.say_(r"?", "#4CD98A"), h=2.2, w=3.0, buff=0.6), r"rice, foundations, scales: argued"),
+                B.Panel(B.pair(B.pic("steps"), B.pic("world"), h=2.6, w=3.6, buff=0.7), r"the order travels, the level doesn't"),
+            ])
         self.clear_scene()

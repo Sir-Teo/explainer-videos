@@ -21,20 +21,6 @@ class Body(VoiceoverScene):
         self.clear_scene()
 
     def lobotomy(self):
-        head = heading(r"A Nobel Prize")
-        steps = VGroup()
-        for yr, txt, c in (
-                (r"1935", r"Moniz in Lisbon cuts connections to the frontal lobes of psychiatric patients: \ "
-                          r"prefrontal leucotomy", SYMP),
-                (r"1949", r"Moniz receives the Nobel Prize in medicine for it", PERSON),
-                (r"1940s--50s", r"in the US, \ Walter Freeman's quick ``transorbital'' version, \ done in offices; \ "
-                                r"tens of thousands of operations", AUTH),
-                (r"1950s", r"chlorpromazine (Part 41) and growing evidence of harm end it", GOOD)):
-            steps.add(VGroup(word_chip(yr, color=c, font_size=18, width=2.0), wrapped_label(txt, 9.6, 20, WHITE))
-                      .arrange(RIGHT, buff=0.35))
-        steps.arrange(DOWN, aligned_edge=LEFT, buff=0.38).move_to([0, 0.2, 0])
-        foot = wrapped_label(r"judged by clinicians' impressions, \ with no controls: \ a treatment that blunted "
-                             r"people was counted as calming them", 12.0, 20, YOU).move_to([0, -2.6, 0])
         tag = historical_tag(r"Moniz (1936)")
         with self.voiceover(
             "The body treatments have a darker history. <bookmark mark='a'/> In 1935 the neurologist Egas Moniz in "
@@ -45,12 +31,14 @@ class Body(VoiceoverScene):
             "evidence of harm ended it. <bookmark mark='e'/> It was judged by clinicians' impressions, with no "
             "controls. A treatment that blunted people was counted as calming them."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, s in zip("abcd", steps):
-                vo.wait_until(m)
-                self.play(FadeIn(s, shift=RIGHT * 0.15))
-            vo.wait_until("e")
-            self.play(FadeIn(foot))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(D.hospital(2.4), B.pic("clock"), h=2.6, w=3.6, buff=0.7), r"a darker history"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"1935", "#FF7A7A")), r"Egas Moniz", size=40), B.pair(B.pic("brain"), h=2.3, w=3.2), buff=0.9), r"cutting connections in the frontal lobes"),
+                B.Panel(B.pair(B.pic("seal"), B.say_(r"1949", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"and a Nobel Prize for it"),
+                B.Panel(B.people(10, "#9AA3B2", cols=5), r"tens of thousands followed"),
+                B.Panel(B.pair(D.tablet(1.1), B.crossed(B.pic("seal")), h=2.6, w=3.6, buff=0.7), r"a drug, and the evidence, ended it"),
+                B.Panel(B.pair(B.pic("eye"), B.crossed(B.pic("ruler")), h=2.6, w=3.6, buff=0.7), r"judged by impressions, with no controls"),
+            ], tag=tag)
         self.clear_scene()
 
     def ect(self):

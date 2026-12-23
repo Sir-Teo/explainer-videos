@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych43.common import *  # noqa: F403
 
 
@@ -18,24 +21,7 @@ class Report(VoiceoverScene):
 
     def layout(self):
         c, v = load("confirm"), load("verdict")
-        head = heading(r"A registered report")
-        stage1 = VGroup(word_chip(r"stage 1", color=SYMP, font_size=20, width=2.4),
-                        wrapped_label(r"introduction, \ methods, \ planned analysis, \ power: \ reviewed and accepted "
-                                      r"before the data exist", 4.6, 18, WHITE)).arrange(DOWN, aligned_edge=LEFT, buff=0.2)
-        stage2 = VGroup(word_chip(r"stage 2", color=GOOD, font_size=20, width=2.4),
-                        wrapped_label(r"results as registered, \ deviations listed, \ exploratory section labelled, \ "
-                                      r"data and code linked", 4.6, 18, WHITE)).arrange(DOWN, aligned_edge=LEFT, buff=0.2)
-        VGroup(stage1, stage2).arrange(DOWN, aligned_edge=LEFT, buff=0.5).move_to([-3.6, 0.0, 0])
         vo_line = f"{-100 * c['vo_est']:.0f}"
-        ed_line = f"{c['ed_est']:.2f}"
-        abstract = rows_of([
-            (r"abstract, \ as this part would write it:", GREY_A),
-            (rf"in 22 laboratories, \ describing a face reduced correct line-up identifications by {vo_line} per 100, "
-             rf"\ a smaller effect than originally reported", GOOD),
-            (rf"in 23 laboratories, \ the depletion manipulation had no detectable effect on self-control, \ $g = "
-             rf"{ed_line}$, \ and effects as large as the original's were ruled out", AUTH),
-            (r"both analyses were registered in advance; \ data and code are open", MODEL),
-        ], 6.0, 19, 0.36).move_to([3.4, 0.0, 0])
         tag = published_tag(r"Chambers \& Tzavella (2022)")
         with self.voiceover(
             f"Last, the report. <bookmark mark='a'/> A registered report comes in two stages. In stage one, the "
@@ -48,30 +34,15 @@ class Report(VoiceoverScene):
             f"had no detectable effect on self-control, and effects as large as the original's were ruled out. Both "
             f"analyses were registered in advance, and the data and code are open."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            vo.wait_until("a")
-            self.play(FadeIn(stage1))
-            vo.wait_until("b")
-            self.play(FadeIn(stage2))
-            vo.wait_until("c")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in abstract], lag_ratio=0.7), run_time=6.0)
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.pic("two_docs"), r"last of all, the report"),
+                B.Panel(B.pair(B.pic("clipboard"), B.say_(r"$\checkmark$", "#FF7A7A"), B.crossed(B.pic("scatter")), h=2.2, w=3.0, buff=0.6), r"stage one: accepted before any data exist"),
+                B.Panel(B.pair(B.pic("results"), B.pic("two_docs"), B.pic("key"), h=2.2, w=3.0, buff=0.6), r"stage two: results as promised, and open"),
+                B.Panel(B.row(B.named(B.pair(B.pic("speech")), r"smaller", size=40), B.named(B.pair(D.battery()), r"no effect found", size=40), buff=0.9), r"and here is this part's abstract"),
+            ], tag=tag)
         self.clear_scene()
 
     def checklist(self):
-        head = heading(r"Before it is sent")
-        data = (
-            (r"deviations", r"every change from the plan, \ with its reason and its effect on the result", AUTH),
-            (r"everything", r"every registered outcome reported, \ including the dull ones", PERSON),
-            (r"labels", r"exploratory results marked as exploratory, \ in the text and in the abstract", MODEL),
-            (r"open", r"data, \ code and materials linked, \ with a frozen version that reproduces every number", GOOD),
-            (r"who did what", r"each author's contribution, \ and any conflict of interest", SYMP),
-            (r"limits", r"what the study cannot say: \ the population, \ the setting, \ the measures", YOU),
-        )
-        rows = VGroup()
-        for name, how, c in data:
-            rows.add(VGroup(word_chip(name, color=c, font_size=18, width=2.8), wrapped_label(how, 9.2, 20, WHITE))
-                     .arrange(RIGHT, buff=0.4))
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.32).move_to([0, -0.3, 0])
         with self.voiceover(
             "Before the report is sent, a last check. <bookmark mark='a'/> Deviations: every change from the plan, "
             "with its reason and its effect on the result. <bookmark mark='b'/> Everything: every registered outcome "
@@ -82,8 +53,13 @@ class Report(VoiceoverScene):
             "<bookmark mark='f'/> And limits: what the study can't say, about its population, its setting and its "
             "measures."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcdef", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.pair(B.pic("clipboard"), B.pic("clock"), h=2.6, w=3.6, buff=0.7), r"one last check before it is sent"),
+                B.Panel(B.pair(B.pic("quill"), B.pic("repeat"), h=2.6, w=3.6, buff=0.7), r"what changed, and why"),
+                B.Panel(B.pair(B.pic("results"), B.say_(r"$\checkmark$", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"every result, even the dull ones"),
+                B.Panel(B.pair(D.magnifier(), B.say_(r"?", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"exploring is labelled as exploring"),
+                B.Panel(B.pair(B.pic("key"), B.pic("code_page"), h=2.6, w=3.6, buff=0.7), r"data and code that remake every number"),
+                B.Panel(B.pair(B.people(3, "#FFD166"), B.pic("quill"), h=2.6, w=3.6, buff=0.7), r"who did what"),
+                B.Panel(B.pair(B.pic("map_dots"), B.say_(r"?", "#FF7AC6"), h=2.6, w=3.6, buff=0.7), r"and what the study can't say"),
+            ])
         self.clear_scene()

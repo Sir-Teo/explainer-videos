@@ -26,19 +26,6 @@ class Mischel(VoiceoverScene):
         self.clear_scene()
 
     def deceit(self):
-        head = heading(r"Studies in Deceit, \ 1928")
-        chips = VGroup(*[word_chip(w, color=LOST, font_size=22, width=2.0) for w in
-                         (r"copying", r"stealing", r"lying", r"faking", r"peeping")]).arrange(RIGHT, buff=0.2)
-        chips.move_to([0, 1.8, 0])
-        rows = rows_of([
-            (r"Hugh Hartshorne and Mark May, \ the Character Education Inquiry at Teachers College, \ Columbia: \ "
-             r"schoolchildren were given chances to cheat that they thought nobody could detect", WHITE),
-            (r"a child who cheated on one test tended to cheat when the same test was repeated", PERSON),
-            (r"but cheating on one kind of test predicted cheating on a different kind only weakly; \ the more "
-             r"different the situations, \ the weaker the link", SITUATION),
-            (r"their conclusion: \ honesty is specific to situations, \ not a general trait; \ later reanalyses "
-             r"found more generality than they claimed", YOU),
-        ], 12.4, 22, 0.36).move_to([0, -0.9, 0])
         tag = historical_tag(r"Hartshorne \& May (1928)")
         with self.voiceover(
             "The doubt is older than the five factors. <bookmark mark='a'/> In the 1920s Hugh Hartshorne and Mark "
@@ -50,10 +37,13 @@ class Mischel(VoiceoverScene):
             "They concluded, in 1928, that honesty is specific to situations rather than a general trait. Later "
             "reanalyses of their data found more generality than they claimed."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag), LaggedStart(*[FadeIn(c) for c in chips], lag_ratio=0.15))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.schoolhouse(), B.pic("eye_crossed"), h=2.6, w=3.6, buff=0.7), r"a chance to cheat, and nobody watching"),
+                B.Panel(B.pair(B.pic("exam"), D.coin_stack(4), B.pic("mask"), h=2.2, w=3.0, buff=0.6), r"copying, taking money, lying, peeping"),
+                B.Panel(B.pair(B.pic("exam"), B.say_(r"$=$", "#4CD98A"), B.pic("exam"), h=2.2, w=3.0, buff=0.6), r"the same test again: the same child cheats"),
+                B.Panel(B.pair(B.pic("exam"), B.say_(r"$\neq$", "#B79CFF"), D.coin_stack(4), h=2.2, w=3.0, buff=0.6), r"another kind of test: often not"),
+                B.Panel(B.pair(D.scales(), B.say_(r"?", "#FF9F43"), h=2.6, w=3.6, buff=0.7), r"is honesty a trait, or a situation?"),
+            ], tag=tag)
         self.clear_scene()
 
     def coefficient(self):

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych35.common import *  # noqa: F403
 from videos.psychology.psych35.s07_impressions import face
 
@@ -93,19 +96,6 @@ class Introspection(VoiceoverScene):
         self.clear_scene()
 
     def turned(self):
-        head = heading(r"The observer inside")
-        left = VGroup(word_chip(r"reading others", color=CROWD, font_size=24, width=5.2),
-                      wrapped_label(r"watch what they do and the situation; \ infer the attitude, \ the goal, \ the "
-                                    r"belief that best explains it", 5.2, 20, WHITE)).arrange(DOWN, buff=0.3)
-        right = VGroup(word_chip(r"reading ourselves", color=PERSON, font_size=24, width=5.2),
-                       wrapped_label(r"often the same inference, \ with more data: \ Bem's self-perception, \ the "
-                                     r"stockings, \ the swapped faces", 5.2, 20, WHITE)).arrange(DOWN, buff=0.3)
-        VGroup(left, right).arrange(RIGHT, buff=0.9, aligned_edge=UP).move_to([0, 0.7, 0])
-        foot = rows_of([
-            (r"not always: \ people do know their own feelings and plans in ways no observer can, \ and Part 3 "
-             r"showed when self-reports are good measurements", GOOD),
-            (r"but for the causes of our own behaviour, \ we are often in the observer's seat", YOU),
-        ], 11.6, 21, 0.3).to_edge(DOWN, buff=0.7)
         with self.voiceover(
             "Put it together with chapter three. <bookmark mark='a'/> To read others, we watch what they do and "
             "the situation, and infer the attitude, goal or belief that best explains it. <bookmark mark='b'/> To "
@@ -114,13 +104,11 @@ class Introspection(VoiceoverScene):
             "feelings and plans in ways no observer can, and Part 3 showed when self-reports are good measurements. "
             "<bookmark mark='d'/> But for the causes of our own behaviour, we're often in the observer's seat."
         ) as vo:
-            self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(FadeIn(left))
-            vo.wait_until("b")
-            self.play(FadeIn(right))
-            vo.wait_until("c")
-            self.play(FadeIn(foot[0]))
-            vo.wait_until("d")
-            self.play(FadeIn(foot[1]))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("eye"), B.pic("repeat"), h=2.6, w=3.6, buff=0.7), r"turn the observer around"),
+                B.Panel(B.pair(B.pic("eye"), D.person(2.2), B.pic("bulb"), h=2.2, w=3.0, buff=0.6), r"to read others: watch, and infer"),
+                B.Panel(B.pair(B.pic("repeat"), D.person(2.2), h=2.6, w=3.6, buff=0.7), r"to read yourself: often the same"),
+                B.Panel(B.pair(B.pic("heart"), B.pic("lock"), h=2.6, w=3.6, buff=0.7), r"not always: feelings are yours to know"),
+                B.Panel(B.pair(B.pic("two_chairs"), B.say_(r"?", "#FF9F43"), h=2.6, w=3.6, buff=0.7), r"but for causes, we sit with the audience"),
+            ])
         self.clear_scene()

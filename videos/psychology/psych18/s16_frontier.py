@@ -89,7 +89,7 @@ class Frontier(VoiceoverScene):
                 B.Panel(B.pair(B.pic("robot_head"), B.pic("eye"), h=2.6, w=3.6, buff=0.7), r"the word has a second home"),
                 B.Panel(B.pair(B.say_("word", "#5AC8FA"), B.say_(r"$=$", "#FF7A7A"), B.say_(r"$\sum w_i x_i$", "#FF7A7A"), h=2.2, w=3.0, buff=0.6), r"2017: each word, a weighted sum of the rest"),
                 B.Panel(B.pair(B.donut(0.62, "#FF9F43", says="100\\%"), D.scales(), h=2.6, w=3.6, buff=0.7), r"like ours, a fixed budget"),
-                B.Panel(B.pair(B.crossed(B.pic("funnel")), B.pic("robot_head"), h=2.6, w=3.6, buff=0.7), r"unlike ours, nothing is left out"),
+                B.Panel(B.pair(B.crossed(B.pic("sieve")), B.pic("robot_head"), h=2.6, w=3.6, buff=0.7), r"unlike ours, nothing is left out"),
                 B.Panel(B.pair(B.pic("eye"), B.say_(r"$\approx$", "#FF9F43"), B.say_("?", "#FF9F43"), h=2.2, w=3.0, buff=0.6), r"a shared word, a loose analogy"),
             ])
         self.clear_scene()

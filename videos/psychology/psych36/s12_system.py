@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych36.common import *  # noqa: F403
 
 
@@ -56,21 +59,6 @@ class System(VoiceoverScene):
         self.clear_scene()
 
     def limits(self):
-        head = heading(r"The limits of individual explanation")
-        left = VGroup(word_chip(r"in a person", color=PERSON, font_size=22, width=5.2),
-                      wrapped_label(r"an IAT score; \ a stereotype; \ a moment's favouritism for a group label", 5.2,
-                                    20, WHITE),
-                      wrapped_label(r"small, \ noisy, \ hard to change, \ weakly tied to behaviour", 5.2, 20, GREY_A)
-                      ).arrange(DOWN, buff=0.3)
-        right = VGroup(word_chip(r"in a system", color=OUTG, font_size=22, width=5.2),
-                       wrapped_label(r"callbacks over 25 years; \ a ladder of selections; \ norms that people think "
-                                     r"others hold", 5.2, 20, WHITE),
-                       wrapped_label(r"large, \ stable, \ measurable as behaviour, \ and changeable by design", 5.2,
-                                     20, GOOD)).arrange(DOWN, buff=0.3)
-        VGroup(left, right).arrange(RIGHT, buff=0.9, aligned_edge=UP).move_to([0, 0.5, 0])
-        foot = wrapped_label(r"the psychology of individuals explains how bias starts; \ measuring and changing it "
-                             r"often happens at the level of decisions, \ rules and norms", 12.0, 21, YOU).to_edge(
-            DOWN, buff=0.8)
         with self.voiceover(
             "Put the part together. <bookmark mark='a'/> In a person, bias shows up as an IAT score, a stereotype, "
             "a moment's favouritism for a label. These are small, noisy, hard to change, and weakly tied to "
@@ -79,11 +67,10 @@ class System(VoiceoverScene):
             "behaviour, and changeable by design. <bookmark mark='c'/> The psychology of individuals explains how "
             "bias starts. Measuring and changing it often happens at the level of decisions, rules and norms."
         ) as vo:
-            self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(FadeIn(left))
-            vo.wait_until("b")
-            self.play(FadeIn(right))
-            vo.wait_until("c")
-            self.play(FadeIn(foot))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.pair(D.person(2.2), B.say_(r"vs", "#5AC8FA"), B.pic("causal_graph"), h=2.2, w=3.0, buff=0.6), r"one person, or the whole system?"),
+                B.Panel(B.pair(B.pic("gauge_face"), B.pic("shrink"), h=2.6, w=3.6, buff=0.7), r"in a person: small, noisy, hard to change"),
+                B.Panel(B.pair(B.pic("sieve"), B.pic("calendar"), h=2.6, w=3.6, buff=0.7), r"in a system: large, steady, and we can redesign it"),
+                B.Panel(B.pair(D.gear(), B.pic("clipboard"), h=2.6, w=3.6, buff=0.7), r"change the decisions and the rules"),
+            ])
         self.clear_scene()

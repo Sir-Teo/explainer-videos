@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych33.common import *  # noqa: F403
 
 POLES = [("E", r"extraversion", r"talkative, \ bold, \ energetic", r"quiet, \ reserved"),
@@ -98,19 +101,6 @@ class Lexicon(VoiceoverScene):
         self.clear_scene()
 
     def six(self):
-        head = heading(r"Or six?")
-        chips = VGroup(*[word_chip(n, color=c, font_size=22, width=2.2) for n, c in (
-            (r"honesty-humility", GOOD), (r"emotionality", N_), (r"extraversion", E_), (r"agreeableness", A_),
-            (r"conscientiousness", C_), (r"openness", O_))]).arrange(RIGHT, buff=0.12).move_to([0, 1.7, 0])
-        chips[0].set_stroke(width=4)
-        rows = rows_of([
-            (r"Michael Ashton, \ Kibeom Lee and colleagues, \ 2004: \ trait adjectives in seven languages, \ Dutch, "
-             r"\ French, \ German, \ Hungarian, \ Italian, \ Korean and Polish", WHITE),
-            (r"a sixth factor appeared in each: \ honesty-humility, \ sincere and fair against greedy and boastful", GOOD),
-            (r"the HEXACO model: \ the five, \ rearranged, \ plus honesty-humility", MODEL),
-            (r"how many factors there are depends on the words a language has, \ and on how many you choose to keep: "
-             r"\ chapter two shows the choosing", YOU),
-        ], 12.4, 22, 0.36).move_to([0, -1.0, 0])
         tag = published_tag(r"Ashton et al.\ (2004)")
         with self.voiceover(
             "Five isn't the only answer. <bookmark mark='a'/> In 2004 Michael Ashton, Kibeom Lee and colleagues "
@@ -120,12 +110,11 @@ class Lexicon(VoiceoverScene):
             "rearranged, and adds it. <bookmark mark='d'/> How many factors there are depends on the words a "
             "language has, and on how many you choose to keep. Chapter two shows the choosing."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            vo.wait_until("a")
-            self.play(FadeIn(rows[0]))
-            vo.wait_until("b")
-            self.play(LaggedStart(*[FadeIn(c, shift=DOWN * 0.1) for c in chips], lag_ratio=0.15), FadeIn(rows[1]))
-            for m, r in zip("cd", rows[2:]):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.say_(r"5", "#5AC8FA"), B.say_(r"?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"is five the only answer?"),
+                B.Panel(B.row(B.pair(B.pic("speech"), h=2.3, w=3.2), B.pair(B.pic("world"), h=2.3, w=3.2), B.named(B.pair(B.say_(r"7", "#FF7A7A")), r"languages", size=40), buff=0.9), r"words from seven languages"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"6", "#4CD98A")), r"honesty and humility", size=40), B.pair(D.scales(), h=2.3, w=3.2), buff=0.9), r"a sixth factor, in every one"),
+                B.Panel(B.pair(B.pic("big_five"), B.say_(r"$+$", "#B79CFF"), B.pic("mask"), h=2.2, w=3.0, buff=0.6), r"the five, plus one"),
+                B.Panel(B.pair(B.pic("sieve"), B.pic("speech"), h=2.6, w=3.6, buff=0.7), r"it depends which words you keep"),
+            ], tag=tag)
         self.clear_scene()

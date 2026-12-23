@@ -89,20 +89,6 @@ class Objects(VoiceoverScene):
         self.clear_scene()
 
     def core(self):
-        head = heading(r"Core knowledge")
-        prin = VGroup(*[VGroup(word_chip(n, color=OBJ, font_size=22, width=2.8), wrapped_label(t, 3.2, 17, WHITE))
-                        .arrange(DOWN, buff=0.15) for n, t in (
-            (r"cohesion", r"objects move as connected, \ bounded wholes"),
-            (r"continuity", r"they move on connected paths, \ and do not pass through each other"),
-            (r"contact", r"they do not act on each other at a distance"))]).arrange(RIGHT, buff=0.4)
-        prin.move_to([0, 1.0, 0])
-        rows = rows_of([
-            (r"Elizabeth Spelke: \ infants start with a few systems of core knowledge, \ for objects, \ number, "
-             r"\ agents and places, \ each with a few principles, \ shared with other animals", WHITE),
-            (r"learning builds on them; \ it does not have to create them from sensation alone", GOOD),
-            (r"the alternative: \ the principles are learned fast, \ from very early experience; \ the next "
-             r"chapters weigh both", GREY_A),
-        ], 12.2, 24, 0.35).move_to([0, -1.9, 0])
         tag = published_tag(r"Spelke \& Kinzler (2007)")
         with self.voiceover(
             "Elizabeth Spelke turned results like these into a theory. <bookmark mark='a'/> For objects she "
@@ -114,10 +100,11 @@ class Objects(VoiceoverScene):
             "<bookmark mark='d'/> The alternative is that the principles are learned very fast, from early "
             "experience. The next chapters weigh both."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(p_) for p_ in prin], lag_ratio=0.4), run_time=3.0)
-            for m, r in zip("bcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.carton(2.0), B.say_(r"3", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"three rules an object keeps"),
+                B.Panel(B.row(B.named(B.pair(D.carton(1.8)), r"in one piece", size=40), B.named(B.pair(B.pic("pin")), r"no jumps", size=40), B.named(B.pair(B.pic("links")), r"by touch", size=40), buff=0.9), r"whole, continuous, and moved by contact"),
+                B.Panel(B.pair(B.pic("brain"), B.pic("blocks_tower"), B.say_(r"123", "#4CD98A"), B.pic("world"), h=1.9, w=2.4), r"born with a few such systems?"),
+                B.Panel(B.pair(B.pic("key"), B.pic("puzzle"), h=2.6, w=3.6, buff=0.7), r"learning would build on them"),
+                B.Panel(B.pair(B.pic("clock"), B.pic("hourglass"), B.say_(r"?", "#FF9F43"), h=2.2, w=3.0, buff=0.6), r"or learned, very fast?"),
+            ], tag=tag)
         self.clear_scene()

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych41.common import *  # noqa: F403
 
 
@@ -17,23 +20,6 @@ class Schizo(VoiceoverScene):
         self.clear_scene()
 
     def symptoms(self):
-        head = heading(r"Three kinds of symptom")
-        cols = VGroup()
-        for name, c, items in (
-                (r"positive", AUTH, [r"hallucinations, \ most often voices", r"delusions: \ fixed false beliefs",
-                                     r"disorganized speech and behaviour"]),
-                (r"negative", SYMP, [r"little motivation", r"flattened expression", r"withdrawal, \ less speech"]),
-                (r"cognitive", MODEL, [r"working memory", r"attention", r"processing speed"])):
-            chip = word_chip(name, color=c, font_size=24, width=3.4)
-            body = VGroup(*[wrapped_label(t, 3.6, 19, WHITE) for t in items]).arrange(DOWN, aligned_edge=LEFT,
-                                                                                        buff=0.22)
-            cols.add(VGroup(chip, body).arrange(DOWN, aligned_edge=LEFT, buff=0.35))
-        cols.arrange(RIGHT, buff=0.6, aligned_edge=UP).move_to([0, 0.6, 0])
-        rows = rows_of([
-            (r"``positive'' means added to experience, \ ``negative'' taken away; \ neither means good or bad", GREY_A),
-            (r"the name, \ from Bleuler in 1908, \ means a split between thought, \ feeling and action, \ not a split "
-             r"personality", YOU),
-        ], 12.4, 21, 0.3).move_to([0, -2.4, 0])
         with self.voiceover(
             "Schizophrenia has three kinds of symptom. <bookmark mark='a'/> Positive symptoms are added to "
             "experience: hallucinations, most often voices; delusions, fixed false beliefs; and disorganized speech "
@@ -43,12 +29,13 @@ class Schizo(VoiceoverScene):
             "negative don't mean good and bad. And the name, coined by Eugen Bleuler in 1908, means a split between "
             "thought, feeling and action. It doesn't mean a split personality."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, c in zip("abc", cols):
-                vo.wait_until(m)
-                self.play(FadeIn(c, shift=UP * 0.15))
-            vo.wait_until("d")
-            self.play(FadeIn(rows))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.say_(r"3", "#5AC8FA"), B.pic("brain"), h=2.6, w=3.6, buff=0.7), r"three kinds of symptom"),
+                B.Panel(B.pair(B.pic("speaker"), B.pic("cloud_head"), h=2.6, w=3.6, buff=0.7), r"added: voices, and fixed false beliefs"),
+                B.Panel(B.pair(B.pic("decay"), B.pic("speech"), h=2.6, w=3.6, buff=0.7), r"taken away: drive, words, company"),
+                B.Panel(B.pair(B.pic("clock"), B.pic("puzzle"), h=2.6, w=3.6, buff=0.7), r"thinking: memory, attention, speed"),
+                B.Panel(B.pair(B.crossed(B.pic("mask")), D.person(2.2), h=2.6, w=3.6, buff=0.7), r"and it does not mean a split personality"),
+            ])
         self.clear_scene()
 
     def course(self):

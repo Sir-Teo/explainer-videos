@@ -21,22 +21,6 @@ class Frontier(VoiceoverScene):
         self.clear_scene()
 
     def three(self):
-        head = heading(r"Three frontiers")
-        data = (
-            (r"conjoint for causes", r"political scientists randomize the attributes of candidates or immigrants "
-                                     r"in conjoint tasks, \ and read the average effect of each attribute as causal "
-                                     r"(Hainmueller, \ Hopkins and Yamamoto, \ 2014)", MODEL),
-            (r"learning preferences", r"recommender systems learn from clicks, \ and language models are tuned to "
-                                      r"human preferences with a Bradley-Terry model of which answer people prefer",
-             PERSON),
-            (r"simulated respondents", r"language models answering survey questions in the voice of a person: \ "
-                                       r"cheap, \ fast, \ and of unknown validity (Part 60)", AUTH),
-        )
-        rows = VGroup()
-        for name, how, c in data:
-            rows.add(VGroup(word_chip(name, color=c, font_size=17, width=3.6), wrapped_label(how, 8.6, 20, WHITE))
-                     .arrange(RIGHT, buff=0.4))
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.5).move_to([0, -0.2, 0])
         tag = published_tag(r"Hainmueller, Hopkins \& Yamamoto (2014)")
         with self.voiceover(
             "Three frontiers. <bookmark mark='a'/> Conjoint for causes. Political scientists randomize the "
@@ -47,10 +31,12 @@ class Frontier(VoiceoverScene):
             "answering survey questions in the voice of a person. Cheap, fast, and of unknown validity. Part 60 "
             "returns to them."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abc", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.pair(B.say_(r"3", "#5AC8FA"), D.scales(), h=2.6, w=3.6, buff=0.7), r"choice, at three frontiers"),
+                B.Panel(B.pair(B.pic("options"), B.pic("dice"), h=2.6, w=3.6, buff=0.7), r"mix up a candidate's traits, and see why"),
+                B.Panel(B.pair(B.pic("robot_head"), D.scales(), h=2.6, w=3.6, buff=0.7), r"chatbots learn from “which is better?”"),
+                B.Panel(B.pair(B.pic("robot_head"), B.pic("clipboard"), B.say_(r"?", "#B79CFF"), h=2.2, w=3.0, buff=0.6), r"and machines that answer for people"),
+            ], tag=tag)
         self.clear_scene()
 
     def open_questions(self):

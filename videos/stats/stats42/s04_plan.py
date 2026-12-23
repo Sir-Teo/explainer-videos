@@ -218,7 +218,7 @@ class TrialPlan(StatsScene):
         ) as vo:
             B.storyboard(self, vo, "abcd", [
                 B.Panel(B.pair(B.pic("clipboard"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"a standard way to report"),
-                B.Panel(B.pair(B.pic("funnel"), D.house(1.4), B.people(5, "#FF7A7A"), h=2.2, w=3.0, buff=0.6), r"who came, who stayed"),
+                B.Panel(B.pair(B.pic("sieve"), D.house(1.4), B.people(5, "#FF7A7A"), h=2.2, w=3.0, buff=0.6), r"who came, who stayed"),
                 B.Panel(B.row(B.named(B.pair(B.say_(r"1", "#4CD98A")), r"year", size=40), B.named(B.pair(B.say_(r"1", "#4CD98A")), r"island", size=40), B.say_("?", "#4CD98A"), buff=0.9), r"and what it didn't learn"),
                 B.Panel(B.row(B.named(B.pair(B.say_(r"600", "#B79CFF")), r"villages", size=40), B.pic("world"), buff=0.9), r"a real one: China, 2021"),
             ])

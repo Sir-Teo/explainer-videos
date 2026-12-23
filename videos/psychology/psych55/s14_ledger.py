@@ -85,7 +85,7 @@ class Ledger(VoiceoverScene):
             B.storyboard(self, vo, "bcd", [
                 B.Panel(B.pair(B.pic("envelope"), B.pic("crowd_dots"), B.pic("shield_check"), h=2.2, w=3.0, buff=0.6), r"defaults, and letters to everyone: they hold"),
                 B.Panel(B.pair(B.pic("speech"), B.pic("shrink"), h=2.6, w=3.6, buff=0.7), r"one clever line: small, or never there"),
-                B.Panel(B.pair(B.pic("funnel"), B.pic("mask"), h=2.6, w=3.6, buff=0.7), r"a filter, and once a fraud"),
+                B.Panel(B.pair(B.pic("sieve"), B.pic("mask"), h=2.6, w=3.6, buff=0.7), r"a filter, and once a fraud"),
                 B.Panel(B.pair(B.pic("crowd_dots"), Arrow(LEFT * 0.6, RIGHT * 0.6, color=YELLOW, stroke_width=12, buff=0), h=2.6, w=3.6, buff=0.7), r"millions of people, moved a little"),
             ])
         self.clear_scene()

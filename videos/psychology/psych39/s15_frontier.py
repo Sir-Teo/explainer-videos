@@ -21,22 +21,6 @@ class Frontier(VoiceoverScene):
         self.clear_scene()
 
     def equivalence(self):
-        head = heading(r"Same data, \ three stories")
-        boxes = VGroup(*[word_chip(t, color=c, font_size=18, width=3.4) for t, c in (
-            (r"a hidden common cause", PERSON), (r"symptoms causing each other", SYMP),
-            (r"a shared condition among them", MODEL))]).arrange(DOWN, buff=0.45).move_to([-3.6, 0.2, 0])
-        eq = VGroup(*[label(r"$=$", font_size=30, color=GREY_A).move_to(
-            (boxes[k].get_bottom() + boxes[k + 1].get_top()) / 2) for k in range(2)])
-        rows = rows_of([
-            (r"Kruis and Maris, \ 2016: \ the network model of chapter eight, \ a latent-variable model and a "
-             r"common-cause model can give exactly the same distribution of symptoms", WHITE),
-            (r"so fitting data cannot by itself decide whether a disorder is a cause or a system: \ that takes "
-             r"interventions and time", SYMP),
-            (r"idiographic networks: \ symptoms tracked several times a day in one person, \ to estimate that "
-             r"person's network (Part 47)", MODEL),
-            (r"a biological classification would need markers that replicate, \ predict course or treatment, \ and "
-             r"beat the interview: \ none does yet", YOU),
-        ], 6.0, 19, 0.36).move_to([3.4, -0.2, 0])
         tag = published_tag(r"Kruis \& Maris (2016)")
         with self.voiceover(
             "At the frontier, three questions. <bookmark mark='a'/> In 2016 Joost Kruis and Gunter Maris showed that "
@@ -47,10 +31,13 @@ class Frontier(VoiceoverScene):
             "network. Part 47 takes this up. <bookmark mark='d'/> Third, a biological classification would need "
             "markers that replicate, predict course or treatment, and beat the interview. None does yet."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag), FadeIn(boxes), FadeIn(eq))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.say_(r"3", "#5AC8FA"), B.say_(r"?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"three questions still open"),
+                B.Panel(B.pair(B.pic("graph"), B.say_(r"$=$", "#FF7A7A"), B.pic("latent"), h=2.2, w=3.0, buff=0.6), r"different models, the same symptoms"),
+                B.Panel(B.pair(B.pic("lever"), B.pic("clock"), h=2.6, w=3.6, buff=0.7), r"data alone can't choose: change something, and wait"),
+                B.Panel(B.pair(D.phone(2.4), B.pic("graph"), h=2.6, w=3.6, buff=0.7), r"one person's own network, day by day"),
+                B.Panel(B.pair(B.pic("helix"), D.flask(2.4), B.say_(r"?", "#FF9F43"), h=2.2, w=3.0, buff=0.6), r"a marker that beats the interview? none yet"),
+            ], tag=tag)
         self.clear_scene()
 
     def open_questions(self):

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych36.common import *  # noqa: F403
 
 
@@ -18,18 +21,6 @@ class Contact(VoiceoverScene):
         self.clear_scene()
 
     def allport(self):
-        head = heading(r"Allport's conditions")
-        conds = VGroup(*[word_chip(t, color=c, font_size=20, width=4.6) for t, c in (
-            (r"equal status in the situation", IN), (r"common goals", GOOD), (r"cooperation, \ not competition", MODEL),
-            (r"support from authorities, \ law or custom", PERSON))]).arrange(DOWN, buff=0.3).move_to([-3.6, 0.0, 0])
-        rows = rows_of([
-            (r"Gordon Allport, \ \emph{The Nature of Prejudice}, \ 1954: \ contact between groups reduces "
-             r"prejudice, \ under four conditions", WHITE),
-            (r"Robbers Cave's shared goals fit the second and third", MODEL),
-            (r"Pettigrew and Tropp, \ 2006: \ a meta-analysis of more than 500 studies: \ contact was associated "
-             r"with less prejudice, \ and the conditions helped without being necessary", CROWD),
-            (r"but most of those studies were correlations: \ people who are less prejudiced may seek out contact", AUTH),
-        ], 6.2, 20, 0.36).move_to([3.2, -0.2, 0])
         tag = historical_tag(r"Allport (1954); \ Pettigrew \& Tropp (2006)")
         with self.voiceover(
             "The oldest idea for reducing prejudice is contact. <bookmark mark='a'/> In 1954 Gordon Allport's book "
@@ -41,12 +32,13 @@ class Contact(VoiceoverScene):
             "necessary. <bookmark mark='d'/> But most of those studies were correlations, and people who are less "
             "prejudiced may be the ones who seek out contact."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            vo.wait_until("a")
-            self.play(FadeIn(rows[0]), LaggedStart(*[FadeIn(c_) for c_ in conds], lag_ratio=0.4), run_time=3.0)
-            for m, r in zip("bcd", rows[1:]):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("two_crowds"), B.arrow(), B.people(4, "#4CD98A"), h=2.2, w=3.0, buff=0.6), r"the oldest idea: let people meet"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"1954", "#FF7A7A")), r"four conditions", size=40), B.pair(D.scales(), h=2.3, w=3.2), buff=0.9), r"equal, together, not rivals, and backed"),
+                B.Panel(B.pair(B.people(6, "#FFD166"), D.truck(2.4), h=2.6, w=3.6, buff=0.7), r"the boys' shared jobs fit two of them"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"$500+$", "#B79CFF")), r"studies", size=40), B.pair(B.pic("shield_check"), h=2.3, w=3.2), buff=0.9), r"less prejudice; the conditions help, not needed"),
+                B.Panel(B.pair(B.pic("two_paths"), B.say_(r"?", "#FF9F43"), h=2.6, w=3.6, buff=0.7), r"or do open people seek others out?"),
+            ], tag=tag)
         self.clear_scene()
 
     def evidence(self):

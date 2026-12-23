@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych37.common import *  # noqa: F403
 
 
@@ -17,29 +20,6 @@ class Games(VoiceoverScene):
         self.clear_scene()
 
     def five(self):
-        head = heading(r"Five games")
-        data = (
-            (r"dictator", r"one person divides a sum; \ the other has no say", r"give nothing",
-             r"many give something", CROWD),
-            (r"ultimatum", r"the responder can reject, \ and then both get nothing", r"offer the minimum; \ accept "
-             r"it", r"offers near 40\%; \ low offers rejected", PERSON),
-            (r"trust", r"an investor sends money, \ which is multiplied; \ the trustee may send some back",
-             r"send nothing", r"many send, \ and many repay", GOOD),
-            (r"prisoner's dilemma", r"each cooperates or defects; \ defecting pays more whatever the other does",
-             r"defect", r"many cooperate, \ at least at first", MODEL),
-            (r"public goods", r"each puts some of an endowment into a pot that is multiplied and shared",
-             r"contribute nothing", r"about half at first, \ then decline", AUTH))
-        lefts, widths = (-6.5, -3.4, 1.3, 4.0), (2.7, 4.4, 2.4, 2.6)
-        rows = VGroup()
-        for k, (name, rule, pred, real, c) in enumerate(data):
-            y = 1.5 - 0.95 * k
-            cells = [word_chip(name, color=c, font_size=18, width=widths[0]), wrapped_label(rule, widths[1], 17, WHITE),
-                     wrapped_label(pred, widths[2], 17, GREY_A), wrapped_label(real, widths[3], 17, c)]
-            for cell, x0 in zip(cells, lefts):
-                cell.move_to([x0, y, 0], aligned_edge=LEFT)
-            rows.add(VGroup(*cells))
-        hdr = VGroup(*[label(t, font_size=16, color=GREY_B).move_to([x0, 2.25, 0], aligned_edge=LEFT)
-                       for t, x0 in zip((r"the rule", r"selfish prediction", r"what people do"), lefts[1:])])
         with self.voiceover(
             "Economists turned simple games into experiments, with real money. <bookmark mark='a'/> In the dictator "
             "game, one person divides a sum and the other has no say. A selfish player gives nothing. Many give "
@@ -51,10 +31,14 @@ class Games(VoiceoverScene):
             "some money into a pot that is multiplied and shared. People start by contributing about half, and then "
             "it declines. The theory of these games is in Philosophy, Built, Part 34."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(hdr))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(D.coin_stack(5), B.pic("payoff"), h=2.6, w=3.6, buff=0.7), r"games, played for real money"),
+                B.Panel(B.pair(D.person(2.2), B.arrow(), D.coin_stack(3), h=2.2, w=3.0, buff=0.6), r"the dictator: many still give something"),
+                B.Panel(B.pair(D.coin_stack(4), B.crossed(B.pic("hand")), h=2.6, w=3.6, buff=0.7), r"the ultimatum: refuse a mean offer"),
+                B.Panel(B.pair(D.coin_stack(2), B.arrow(), D.coin_stack(5), B.pic("repeat"), h=1.9, w=2.4), r"trust: send it, it grows, some comes back"),
+                B.Panel(B.pair(B.pic("bars_cell"), B.say_(r"?", "#FF9F43"), h=2.6, w=3.6, buff=0.7), r"the dilemma: cheating pays, yet many don't"),
+                B.Panel(B.pair(B.pic("bucket"), B.pic("decay"), h=2.6, w=3.6, buff=0.7), r"the shared pot: half at first, then less"),
+            ])
         self.clear_scene()
 
     def dilemma(self):

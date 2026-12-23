@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych38.common import *  # noqa: F403
 
 
@@ -17,22 +20,6 @@ class Practice(VoiceoverScene):
         self.clear_scene()
 
     def products(self):
-        head = heading(r"Taking a test or a product abroad")
-        items = [
-            (r"localization", r"a product tested on one country's users is tested on one country's users; \ "
-                              r"repeat the key tests where it will ship", WEST),
-            (r"global surveys", r"translate, \ back-translate, \ check invariance, \ and beware the reference "
-                                r"group: \ compare behaviour where you can", MODEL),
-            (r"tests and hiring", r"a test validated in one population needs evidence in the next; \ norms and "
-                                  r"predictive validity both move", WORLD),
-            (r"teams", r"directness, \ hierarchy and feedback norms differ; \ say the norms out loud instead of "
-                       r"assuming yours", GOOD),
-        ]
-        rows = VGroup()
-        for what, how, c in items:
-            rows.add(VGroup(word_chip(what, color=c, font_size=19, width=3.2), wrapped_label(how, 8.6, 20, WHITE))
-                     .arrange(RIGHT, buff=0.4))
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.45).move_to([0, -0.2, 0])
         with self.voiceover(
             "Industry meets this problem every time it crosses a border. <bookmark mark='a'/> Localization: a "
             "product tested on one country's users has been tested on one country's users. Repeat the key tests "
@@ -42,10 +29,13 @@ class Practice(VoiceoverScene):
             "validity can move. <bookmark mark='d'/> And teams: norms of directness, hierarchy and feedback differ. "
             "Say them out loud, instead of assuming yours."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.phone(2.4), D.plane(), h=2.6, w=3.6, buff=0.7), r"take your product across a border"),
+                B.Panel(B.pair(B.pic("clipboard"), B.pic("pin"), h=2.6, w=3.6, buff=0.7), r"test it where it will ship"),
+                B.Panel(B.pair(B.pic("speech"), B.pic("repeat"), B.say_(r"$\checkmark$", "#4CD98A"), h=2.2, w=3.0, buff=0.6), r"translate it, and translate it back"),
+                B.Panel(B.pair(B.pic("exam"), B.pic("bell_shift"), h=2.6, w=3.6, buff=0.7), r"a test needs new norms in a new place"),
+                B.Panel(B.pair(B.people(4, "#48D6C8"), B.pic("speech"), h=2.6, w=3.6, buff=0.7), r"and say your team's rules out loud"),
+            ])
         self.clear_scene()
 
     def alignment(self):

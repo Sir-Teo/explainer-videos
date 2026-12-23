@@ -22,22 +22,6 @@ class Harm(VoiceoverScene):
         self.clear_scene()
 
     def list_(self):
-        head = heading(r"Good intentions, \ bad outcomes")
-        data = (
-            (r"debriefing", r"one session after a trauma, \ retelling it in detail: \ no prevention of PTSD, \ and in a "
-                            r"three-year follow-up those debriefed did worse", AUTH),
-            (r"Scared Straight", r"young offenders taken to prisons to be confronted by inmates: \ randomized trials "
-                                 r"found more offending afterwards", AUTH),
-            (r"recovered-memory techniques", r"hypnosis and guided imagery to ``recover'' abuse: \ they can create "
-                                             r"false memories (Part 21)", SYMP),
-            (r"conversion therapy", r"attempts to change sexual orientation: \ no evidence that it works, \ and "
-                                    r"evidence of harm; \ professional bodies oppose it", PERSON),
-        )
-        rows = VGroup()
-        for what, how, c in data:
-            rows.add(VGroup(word_chip(what, color=c, font_size=17, width=4.0), wrapped_label(how, 8.0, 19, WHITE))
-                     .arrange(RIGHT, buff=0.4))
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.4).move_to([0, 0.0, 0])
         tag = published_tag(r"Mayou, \ Ehlers \& Hobbs (2000); \ Petrosino et al.\ (2013); \ Lilienfeld (2007)")
         with self.voiceover(
             "Therapy can also harm. <bookmark mark='a'/> Psychological debriefing: a single session soon after a "
@@ -50,10 +34,13 @@ class Harm(VoiceoverScene):
             "evidence that it works, there's evidence of harm, and professional bodies oppose it. Scott Lilienfeld "
             "collected such cases in 2007."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("hand"), B.say_(r"?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"good intentions can harm"),
+                B.Panel(B.pair(B.pic("speech"), B.pic("clock"), B.crossed(B.pic("shield_check")), h=2.2, w=3.0, buff=0.6), r"one session after a trauma: no help, or worse"),
+                B.Panel(B.pair(B.pic("bars_cell"), B.pic("growth_line"), h=2.6, w=3.6, buff=0.7), r"a prison visit to scare them: more crime"),
+                B.Panel(B.pair(B.crossed(B.pic("photo")), B.pic("brain"), h=2.6, w=3.6, buff=0.7), r"“recovering” memories can create them"),
+                B.Panel(B.pair(B.crossed(B.pic("lever")), B.pic("heart"), h=2.6, w=3.6, buff=0.7), r"conversion therapy: no benefit, real harm"),
+            ], tag=tag)
         self.clear_scene()
 
     def why(self):

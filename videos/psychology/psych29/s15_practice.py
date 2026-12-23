@@ -46,21 +46,6 @@ class Practice(VoiceoverScene):
         self.clear_scene()
 
     def policy(self):
-        head = heading(r"Measuring well-being for policy")
-        qs = VGroup(*[word_chip(t, color=c, font_size=20, width=5.4) for t, c in (
-            (r"satisfied with your life nowadays?", COG), (r"what you do is worthwhile?", COG),
-            (r"how happy did you feel yesterday?", PLEAS), (r"how anxious did you feel yesterday?", UNPL))])
-        qs.arrange(DOWN, buff=0.25).move_to([-3.5, 0.0, 0])
-        scale = label(r"each 0 to 10", font_size=20, color=GREY_B).next_to(qs, DOWN, buff=0.25)
-        rows = rows_of([
-            (r"the UK's Office for National Statistics has asked four questions in its large household survey "
-             r"since April 2011", WHITE),
-            (r"two evaluate a life; \ two report feelings: \ chapter eleven's two measures, \ kept apart", COG),
-            (r"they take about a minute and a half, \ and answers given on the phone run higher than face to "
-             r"face: \ the mode of asking is part of the measure \ (Part 3)", UNPL),
-            (r"what well-being data are used for: \ comparing places and groups, \ and valuing policies by "
-             r"their effect on lives", PLEAS),
-        ], 5.6, 21, 0.32).move_to([3.4, -0.1, 0])
         tag = published_tag(r"Office for National Statistics, \ personal well-being user guide")
         with self.voiceover(
             "Governments now measure feelings. <bookmark mark='a'/> Since April 2011 the United Kingdom's Office "
@@ -72,11 +57,13 @@ class Practice(VoiceoverScene):
             "the way a question is asked is part of the measure, as Part 3 warned. <bookmark mark='d'/> The data "
             "are used to compare places and groups, and to value policies by what they do to people's lives."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag), LaggedStart(*[FadeIn(q) for q in qs], lag_ratio=0.2),
-                      FadeIn(scale))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.capitol(2.6), B.pic("face"), h=2.6, w=3.6, buff=0.7), r"a government asks how you feel"),
+                B.Panel(B.pair(B.pic("clipboard"), B.say_(r"$0 \to 10$", "#FF7A7A"), h=2.6, w=3.6, buff=0.7), r"four questions, zero to ten"),
+                B.Panel(B.row(B.named(B.pair(B.people(1, "#4CD98A")), r"your life", size=40), B.named(B.pair(B.pic("clock")), r"yesterday", size=40), buff=0.9), r"two about your life, two about yesterday"),
+                B.Panel(B.pair(D.phone(2.6), B.say_(r"$\neq$", "#B79CFF"), D.house(2.2), h=2.2, w=3.0, buff=0.6), r"by phone, people say they're happier"),
+                B.Panel(B.pair(B.pic("world"), D.scales(), h=2.6, w=3.6, buff=0.7), r"to compare places, and to judge policies"),
+            ], tag=tag)
         self.clear_scene()
 
     def therapy(self):

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych43.common import *  # noqa: F403
 
 PLAN = r"""plan = Plan(
@@ -102,20 +105,6 @@ class Prereg(VoiceoverScene):
         self.clear_scene()
 
     def forks(self):
-        head = heading(r"Every fork, \ closed in advance")
-        data = (
-            (r"outcome", r"one: \ the primary measure, \ named; \ the others listed as secondary", SYMP),
-            (r"direction", r"the sign predicted, \ so the test is one-sided by plan, \ not by convenience", PERSON),
-            (r"exclusions", r"which people and which labs are dropped, \ by rules written before the data", AUTH),
-            (r"estimator", r"random effects across labs, \ with the software and its settings", MODEL),
-            (r"verdict", r"three criteria and a Bayes factor, \ with what each result would mean", GOOD),
-            (r"deviations", r"anything that had to change, \ reported as a change, \ with its reason", YOU),
-        )
-        rows = VGroup()
-        for name, how, c in data:
-            rows.add(VGroup(word_chip(name, color=c, font_size=18, width=2.6), wrapped_label(how, 9.4, 20, WHITE))
-                     .arrange(RIGHT, buff=0.4))
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.3).move_to([0, -0.3, 0])
         with self.voiceover(
             "Each line of the plan closes a fork in the garden of Part 4. <bookmark mark='a'/> The outcome: one primary "
             "measure, named, and the others listed as secondary. <bookmark mark='b'/> The direction, so the test is "
@@ -125,8 +114,13 @@ class Prereg(VoiceoverScene):
             "would mean. <bookmark mark='f'/> And deviations: anything that had to change is reported as a change, with "
             "its reason."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcdef", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.pair(B.pic("two_paths"), B.pic("lock"), h=2.6, w=3.6, buff=0.7), r"every line of the plan closes a fork"),
+                B.Panel(B.pair(B.pic("target"), B.say_(r"1", "#FF7A7A"), h=2.6, w=3.6, buff=0.7), r"the one outcome that counts"),
+                B.Panel(B.pair(B.arrow(), B.pic("bell"), h=2.6, w=3.6, buff=0.7), r"the direction, chosen now"),
+                B.Panel(B.pair(B.pic("barrier"), B.people(6, "#B79CFF", lit=range(5)), h=2.6, w=3.6, buff=0.7), r"who is left out, and why"),
+                B.Panel(B.pair(D.gear(), B.pic("clipboard"), h=2.6, w=3.6, buff=0.7), r"the exact method and settings"),
+                B.Panel(B.row(B.pair(D.scales(), h=2.3, w=3.2), B.named(B.pair(B.say_(r"3", "#48D6C8")), r"criteria", size=40), buff=0.9), r"what each result would mean"),
+                B.Panel(B.pair(B.pic("quill"), B.pic("calendar"), h=2.6, w=3.6, buff=0.7), r"and any change is reported as a change"),
+            ])
         self.clear_scene()

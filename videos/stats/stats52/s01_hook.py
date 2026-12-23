@@ -147,7 +147,7 @@ class Hook(StatsScene):
                 B.Panel(B.pair(B.pic("sparse"), D.magnifier(), h=2.6, w=3.6, buff=0.7), r"which few matter?"),
                 B.Panel(B.pair(B.pic("matrix"), B.say_("?", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"can you fill a table that's mostly holes?"),
                 B.Panel(B.pair(B.pic("spike"), B.pic("wave"), B.say_("?", "#B79CFF"), h=2.2, w=3.0, buff=0.6), r"is that peak real?"),
-                B.Panel(B.pair(B.pic("bell"), B.pic("funnel"), B.say_("?", "#FF9F43"), h=2.2, w=3.0, buff=0.6), r"and an error bar, after all that?"),
+                B.Panel(B.pair(B.pic("bell"), B.pic("sieve"), B.say_("?", "#FF9F43"), h=2.2, w=3.0, buff=0.6), r"and an error bar, after all that?"),
             ])
         self.clear_scene()
 

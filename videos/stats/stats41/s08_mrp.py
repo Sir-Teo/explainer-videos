@@ -46,7 +46,7 @@ class MRP(StatsScene):
                 B.Panel(B.pair(D.controller(2.4), B.pic("speech"), B.say_(r"2012", "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"a poll on a games console"),
                 B.Panel(B.row(B.named(B.pair(B.donut(0.93, "#5AC8FA", says=r"93\%")), r"men", size=40), B.named(B.pair(B.donut(0.667, "#FF9F43", says="2/3")), r"aged 18 to 29", size=40), buff=0.9), r"hardly the voters"),
                 B.Panel(B.then(B.pair(D.controller(2.4)), B.pair(D.calculator(1.8)), B.pair(B.pic("target"))), r"reweighted: as good as the big polls"),
-                B.Panel(B.pair(B.pic("funnel"), B.say_("?", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"it needn't always work"),
+                B.Panel(B.pair(B.pic("sieve"), B.say_("?", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"it needn't always work"),
             ])
         self.clear_scene()
 

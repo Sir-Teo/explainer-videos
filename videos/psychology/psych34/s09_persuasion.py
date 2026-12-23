@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych34.common import *  # noqa: F403
 
 PRINCIPLES = [r"reciprocity", r"commitment and consistency", r"social proof", r"authority", r"liking", r"scarcity"]
@@ -108,18 +111,6 @@ class Persuasion(VoiceoverScene):
         self.clear_scene()
 
     def principles(self):
-        head = heading(r"Six principles, \ from the field")
-        chips = VGroup(*[word_chip(p, color=c, font_size=22, width=4.2) for p, c in zip(
-            PRINCIPLES, (GOOD, PERSON, CROWD, AUTH, MODEL, YOU))]).arrange_in_grid(2, 3, buff=(0.4, 0.35))
-        chips.move_to([0, 1.5, 0])
-        rows = rows_of([
-            (r"Cialdini, \ \emph{Influence}, \ 1984: \ drawing on the work of salespeople, \ fund-raisers and "
-             r"recruiters, \ he sorted their tactics into six principles", WHITE),
-            (r"social proof is this part's subject seen from the seller's side: \ people do what they see others do",
-             CROWD),
-            (r"the principles are well supported as tendencies; \ how large each effect is in a given campaign is a "
-             r"question for field experiments, \ Part 55's subject", YOU),
-        ], 12.4, 22, 0.36).move_to([0, -1.3, 0])
         tag = historical_tag(r"Cialdini (1984)")
         with self.voiceover(
             "Meanwhile, persuasion was being studied in the field. <bookmark mark='a'/> In his 1984 book Influence, "
@@ -129,10 +120,12 @@ class Persuasion(VoiceoverScene):
             "do what they see others do. <bookmark mark='c'/> The principles are well supported as tendencies. How "
             "large each effect is in a given campaign is a question for field experiments, Part 55's subject."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag), LaggedStart(*[FadeIn(c_) for c_ in chips], lag_ratio=0.2))
-            for m, r in zip("abc", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.pair(D.shop(2.4), B.pic("megaphone"), h=2.6, w=3.6, buff=0.7), r"meanwhile, outside the laboratory"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"6", "#FF7A7A")), r"principles, 1984", size=40), B.pair(D.price_tag(), h=2.3, w=3.2), buff=0.9), r"what sellers already knew"),
+                B.Panel(B.pair(B.people(8, "#4CD98A", cols=4), B.arrow(), D.person(2.0), h=2.2, w=3.0, buff=0.6), r"people do what they see others do"),
+                B.Panel(B.pair(D.scales(), D.flask(), B.say_(r"?", "#B79CFF"), h=2.2, w=3.0, buff=0.6), r"true as tendencies; how big? go and test"),
+            ], tag=tag)
         self.clear_scene()
 
     def towels(self):

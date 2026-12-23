@@ -21,22 +21,6 @@ class Practice(VoiceoverScene):
         self.clear_scene()
 
     def where(self):
-        head = heading(r"Where they run")
-        items = [
-            (r"the clinic", r"mapping language and movement before brain surgery, \ one patient at a time, \ where the "
-                            r"pipeline is validated and fixed, \ and a false negative has a cost", SYMP),
-            (r"device engineering", r"brain-computer interfaces are tested like medical devices: \ accuracy, \ bit "
-                                    r"rate, \ stability over months, \ and the user's own goals", MODEL),
-            (r"consumer neurotechnology", r"headbands that claim to measure focus or calm: \ EEG from a few dry "
-                                          r"electrodes, \ dominated by muscle and eye movement", AUTH),
-            (r"data science", r"large shared datasets of thousands of people, \ with fixed pipelines and held-out "
-                              r"samples, \ now the standard for brain-behaviour claims", GOOD),
-        ]
-        rows = VGroup()
-        for name, what, col in items:
-            rows.add(VGroup(word_chip(name, col, 21, width=4.0), wrapped_label(what, 8.0, 20, WHITE))
-                     .arrange(RIGHT, buff=0.4))
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.4).move_to([0, -0.2, 0])
         with self.voiceover(
             "Where do these analyses run? <bookmark mark='a'/> In the clinic: mapping language and movement before "
             "brain surgery, one patient at a time, with a validated, fixed pipeline, where a false negative has a "
@@ -47,10 +31,13 @@ class Practice(VoiceoverScene):
             "shared datasets of thousands of people, with fixed pipelines and held-out samples, now the standard for "
             "brain-behaviour claims."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("brain"), D.briefcase(), h=2.6, w=3.6, buff=0.7), r"brain data, at work"),
+                B.Panel(B.pair(D.surgical_robot(2.4), B.pic("brain"), h=2.6, w=3.6, buff=0.7), r"before surgery: find speech, so it's spared"),
+                B.Panel(B.pair(B.pic("brain"), D.laptop(2.4), h=2.6, w=3.6, buff=0.7), r"a brain that moves a cursor"),
+                B.Panel(B.pair(D.headphones(2.4), B.say_(r"?", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"headbands that sell calm: mostly muscle"),
+                B.Panel(B.pair(B.pic("crowd_dots"), B.pic("lock"), h=2.6, w=3.6, buff=0.7), r"and shared data, checked on new people"),
+            ])
         self.clear_scene()
 
     def audit(self):

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych35.common import *  # noqa: F403
 
 
@@ -88,20 +91,6 @@ class Priming(VoiceoverScene):
         self.clear_scene()
 
     def solid(self):
-        head = heading(r"What kind of priming is solid?")
-        left = VGroup(word_chip(r"solid", color=GOOD, font_size=24, width=5.0),
-                      wrapped_label(r"semantic priming: \ ``doctor'' speeds the recognition of ``nurse'' by tens of "
-                                    r"milliseconds, \ measured by computer, \ in Part 22", 5.0, 20, WHITE),
-                      wrapped_label(r"repetition priming: \ a word seen once is read faster the next time", 5.0, 20,
-                                    WHITE)).arrange(DOWN, buff=0.3).move_to([-3.4, 0.3, 0])
-        right = VGroup(word_chip(r"failed or unproven", color=AUTH, font_size=24, width=5.0),
-                       wrapped_label(r"behavioural priming: \ words about old age slowing walking, \ money making "
-                                     r"people selfish, \ a professor making them smarter", 5.0, 20, WHITE),
-                       wrapped_label(r"the effects were large, \ the samples small, \ and the measures loose", 5.0, 20,
-                                     WHITE)).arrange(DOWN, buff=0.3).move_to([3.4, 0.3, 0])
-        foot = wrapped_label(r"the line is not ``priming exists'' against ``priming does not'': \ it is fast, \ "
-                             r"measured effects inside a task against large effects on distant behaviour", 12.0, 21,
-                             YOU).to_edge(DOWN, buff=0.7)
         with self.voiceover(
             "So what's left? <bookmark mark='a'/> Semantic priming is solid. The word doctor speeds the "
             "recognition of nurse by tens of milliseconds, measured by computer, as in Part 22. So is repetition "
@@ -111,11 +100,10 @@ class Priming(VoiceoverScene):
             "<bookmark mark='c'/> The line isn't between priming existing and not existing. It's between fast, "
             "measured effects inside a task, and large effects on distant behaviour."
         ) as vo:
-            self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(FadeIn(left))
-            vo.wait_until("b")
-            self.play(FadeIn(right))
-            vo.wait_until("c")
-            self.play(FadeIn(foot))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.pair(B.pic("sieve"), B.say_(r"?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"so what is left?"),
+                B.Panel(B.pair(D.stethoscope(), B.arrow(), D.hospital(2.4), h=2.2, w=3.0, buff=0.6), r"“doctor” speeds up “nurse”"),
+                B.Panel(B.pair(B.crossed(D.coin_stack(4)), B.crossed(D.person(2.0)), h=2.6, w=3.6, buff=0.7), r"old words, slow walking: never shown"),
+                B.Panel(B.row(B.named(B.pair(B.pic("clock")), r"solid", size=40), B.named(B.pair(B.pic("bomber")), r"not", size=40), buff=0.9), r"fast effects in a task, not grand ones far away"),
+            ])
         self.clear_scene()

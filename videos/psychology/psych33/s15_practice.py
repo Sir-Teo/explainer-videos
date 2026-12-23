@@ -89,23 +89,6 @@ class Practice(VoiceoverScene):
         self.clear_scene()
 
     def products(self):
-        head = heading(r"Products, \ judged")
-        items = [
-            (r"team ``fit'' and type workshops", r"types are unstable and lose information \ (chapter four)", LOST),
-            (r"matching partners by personality", r"traits predict relationships modestly; \ ask whether the "
-                                                  r"matching formula was ever tested against outcomes", N_),
-            (r"marketing segments by personality", r"traits can be inferred; \ whether targeting moves people is "
-                                                   r"contested \ (chapter twelve)", O_),
-            (r"clinical assessment", r"validated inventories and structured interviews, \ not inkblots \ (chapter "
-                                     r"ten)", GOOD),
-        ]
-        rows = VGroup()
-        for what, verdict, c in items:
-            rows.add(VGroup(word_chip(what, color=c, font_size=21, width=4.6), wrapped_label(verdict, 7.2, 21, WHITE))
-                     .arrange(RIGHT, buff=0.4))
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.35).move_to([0, 0.2, 0])
-        foot = wrapped_label(r"the questions to ask of any product: \ which trait, \ measured how reliably, \ "
-                             r"predicting what, \ validated against what?", 12.0, 22, YOU).to_edge(DOWN, buff=0.8)
         with self.voiceover(
             "Personality is also sold. <bookmark mark='a'/> Team fit and type workshops rest on types, which are "
             "unstable and lose information. <bookmark mark='b'/> Matching partners by personality: traits predict "
@@ -116,10 +99,12 @@ class Practice(VoiceoverScene):
             "of any product are the same: which trait, measured how reliably, predicting what, and validated against "
             "what?"
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
-            vo.wait_until("e")
-            self.play(FadeIn(foot))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(D.price_tag(), B.pic("mask"), h=2.6, w=3.6, buff=0.7), r"personality, for sale"),
+                B.Panel(B.pair(B.crossed(B.pic("tiles")), D.person(2.0), h=2.6, w=3.6, buff=0.7), r"team types: they change on a retest"),
+                B.Panel(B.pair(B.people(2, "#FF7AC6"), B.pic("heart"), B.say_(r"?", "#4CD98A"), h=2.2, w=3.0, buff=0.6), r"matching couples: was the formula ever tested?"),
+                B.Panel(B.pair(B.pic("megaphone"), B.pic("target"), B.say_(r"?", "#B79CFF"), h=2.2, w=3.0, buff=0.6), r"targeted ads: does it move anyone?"),
+                B.Panel(B.pair(B.crossed(B.pic("cloud")), B.pic("clipboard"), h=2.6, w=3.6, buff=0.7), r"in the clinic: tested questionnaires, not inkblots"),
+                B.Panel(B.pair(D.magnifier(), B.pic("ruler"), B.pic("target"), h=2.2, w=3.0, buff=0.6), r"which trait, how reliable, predicting what?"),
+            ])
         self.clear_scene()

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych44.common import *  # noqa: F403
 
 
@@ -53,25 +56,6 @@ class Fit(VoiceoverScene):
         self.clear_scene()
 
     def indices(self):
-        d = load("hs")
-        head = heading(r"Approximate fit")
-        data = (
-            (r"RMSEA", rf"{d['t3_rmsea']:.3f}", r"misfit per degree of freedom, \ per person: \ $\sqrt{\max(T - "
-                                                 r"df, 0)/(df\,n)}$", PERSON),
-            (r"CFI", rf"{d['t3_cfi']:.3f}", r"how much better than a model of no correlations at all", MODEL),
-            (r"TLI", rf"{d['t3_tli']:.3f}", r"the same comparison, \ penalized for complexity", SYMP),
-            (r"SRMR", rf"{d['t3_srmr']:.3f}", r"the average residual correlation", GOOD),
-        )
-        rows = VGroup()
-        for name, val, how, c in data:
-            rows.add(VGroup(word_chip(name, color=c, font_size=18, width=1.8), label(val, font_size=22, color=c),
-                            wrapped_label(how, 7.6, 18, WHITE)).arrange(RIGHT, buff=0.4))
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.35).move_to([0, 0.5, 0])
-        foot = rows_of([
-            (r"Hu and Bentler, \ 1999: \ cut-offs of CFI at least 0.95, \ RMSEA at most 0.06 and SRMR at most 0.08, \ "
-             r"from simulations of a few model types", PERSON),
-            (r"by them this model fails; \ and the cut-offs became rules in thousands of papers", AUTH),
-        ], 12.4, 20, 0.3).move_to([0, -2.4, 0])
         tag = published_tag(r"Hu \& Bentler (1999)")
         with self.voiceover(
             "So people use approximate fit. <bookmark mark='a'/> RMSEA measures misfit per degree of freedom and per "
@@ -81,12 +65,14 @@ class Fit(VoiceoverScene):
             "proposed cut-offs, from simulations of a few model types: CFI at least zero point nine five, RMSEA at "
             "most zero point oh six. By them this model fails. And the cut-offs became rules in thousands of papers."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
-            vo.wait_until("e")
-            self.play(FadeIn(foot))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("latent"), B.pic("ruler"), h=2.6, w=3.6, buff=0.7), r"close enough? four ways to say"),
+                B.Panel(B.pair(B.say_(r"$\mathrm{RMSEA}$", "#FF7A7A"), B.crossed(B.pic("target")), h=2.6, w=3.6, buff=0.7), r"misfit, per person"),
+                B.Panel(B.pair(B.say_(r"$\mathrm{CFI}$", "#4CD98A"), B.pic("scatter"), h=2.6, w=3.6, buff=0.7), r"better than “nothing is related”?"),
+                B.Panel(B.pair(B.say_(r"$\mathrm{TLI}$", "#B79CFF"), B.pic("snip"), h=2.6, w=3.6, buff=0.7), r"the same, with a price on complexity"),
+                B.Panel(B.pair(B.say_(r"$\mathrm{SRMR}$", "#FF9F43"), B.pic("matrix"), h=2.6, w=3.6, buff=0.7), r"the average leftover"),
+                B.Panel(B.pair(B.say_(r"0.95", "#48D6C8"), B.say_(r"0.06", "#48D6C8"), D.gavel(), h=2.2, w=3.0, buff=0.6), r"rules of thumb became law"),
+            ], tag=tag)
         self.clear_scene()
 
     def dynamic(self):

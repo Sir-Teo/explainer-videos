@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+
 from videos.psychology.psych44.common import *  # noqa: F403
 from videos.psychology.psych44.diagrams import node, three
 
@@ -61,21 +63,6 @@ class Frontier(VoiceoverScene):
         self.clear_scene()
 
     def bayes_dynamic(self):
-        head = heading(r"Small samples, \ and fit for this model")
-        data = (
-            (r"Bayesian SEM", r"priors that keep small cross-loadings near zero instead of exactly zero (Muthén and "
-                              r"Asparouhov, \ 2012); \ it helps small samples, \ and the priors must be reported "
-                              r"and varied", MODEL),
-            (r"dynamic fit", r"simulate from this model, \ with a misspecification of a stated size, \ and set the "
-                             r"cut-off from the simulation (McNeish and Wolf, \ 2023): \ chapter five's lesson made "
-                             r"routine", GOOD),
-            (r"open", r"which misspecifications matter for the question being asked, \ and how big is too big?", YOU),
-        )
-        rows = VGroup()
-        for name, how, c in data:
-            rows.add(VGroup(word_chip(name, color=c, font_size=18, width=3.0), wrapped_label(how, 8.8, 20, WHITE))
-                     .arrange(RIGHT, buff=0.4))
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.5).move_to([0, -0.2, 0])
         tag = published_tag(r"Muthén \& Asparouhov (2012); McNeish \& Wolf (2023)")
         with self.voiceover(
             "Two more frontiers. <bookmark mark='a'/> Bayesian structural equation models put priors on small "
@@ -86,8 +73,10 @@ class Frontier(VoiceoverScene):
             "five's lesson routine. <bookmark mark='c'/> And open: which misspecifications matter for the question "
             "being asked, and how big is too big?"
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abc", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.pair(B.say_(r"2", "#5AC8FA"), B.pic("compass"), h=2.6, w=3.6, buff=0.7), r"two more frontiers"),
+                B.Panel(B.pair(B.pic("bell"), B.say_(r"$\approx 0$", "#FF7A7A"), h=2.6, w=3.6, buff=0.7), r"nearly zero, instead of exactly zero"),
+                B.Panel(B.pair(B.pic("repeat"), B.pic("barrier"), h=2.6, w=3.6, buff=0.7), r"cut-offs simulated for your own model"),
+                B.Panel(B.pair(B.say_(r"?", "#B79CFF"), B.pic("ruler"), h=2.6, w=3.6, buff=0.7), r"and how wrong is too wrong?"),
+            ], tag=tag)
         self.clear_scene()

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych35.common import *  # noqa: F403
 
 ROWS = [
@@ -84,25 +87,10 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def tally(self):
-        rows = ledger.rows(part=PART)
-        head = heading(r"Part 35 in the Ledger")
         counts = {}
-        for f in rows:
+        for f in ledger.rows(part=PART):
             counts[f.status] = counts.get(f.status, 0) + 1
         assert counts == {"replicated": 4, "failed": 3, "contested": 1}, counts
-        table = VGroup()
-        for f in rows:
-            chip = word_chip(f.status, color=STATUS_COLOR[f.status], font_size=17, width=3.0)
-            table.add(VGroup(chip, wrapped_label(f.title, 3.8, 18, WHITE)).arrange(RIGHT, buff=0.3))
-        table.arrange(DOWN, aligned_edge=LEFT, buff=0.18).move_to([-3.1, -0.3, 0])
-        rows_ = rows_of([
-            (r"what holds: \ reading attitudes into forced acts, \ seeing ourselves in others, \ rating ourselves "
-             r"above average, \ and reading goals from movement", GOOD),
-            (r"what failed: \ the choice effect in dissonance, \ the elderly walk and power posing's hormones", AUTH),
-            (r"what is argued: \ why the unskilled misjudge themselves", YOU),
-            (r"the failures share a shape: \ small samples, \ large effects on distant behaviour, \ and loose "
-             r"measures", MODEL),
-        ], 5.4, 21, 0.36).move_to([3.7, -0.3, 0])
         with self.voiceover(
             "The tally. <bookmark mark='a'/> What holds: reading attitudes into forced acts, seeing ourselves in "
             "others, rating ourselves above average, and reading goals from movement. <bookmark mark='b'/> What "
@@ -111,8 +99,10 @@ class Ledger(VoiceoverScene):
             "failures share a shape. Small samples, large effects on distant behaviour, and loose measures. The "
             "findings that held were about judgments people make, measured as judgments."
         ) as vo:
-            self.play(FadeIn(head), LaggedStart(*[FadeIn(t, shift=RIGHT * 0.15) for t in table], lag_ratio=0.3))
-            for m, r in zip("abcd", rows_):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "bcd", [
+                B.Panel(B.pair(B.pic("mask"), B.pic("eye"), B.pic("shield_check"), h=2.2, w=3.0, buff=0.6), r"how we judge each other: it holds"),
+                B.Panel(B.pair(B.crossed(B.pic("hourglass")), B.crossed(D.person(2.2)), h=2.6, w=3.6, buff=0.7), r"slow walks and power poses did not"),
+                B.Panel(B.pair(B.pic("gauge_face"), B.say_(r"?", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"why the unskilled misjudge themselves"),
+                B.Panel(B.pair(B.people(4, "#B79CFF"), B.pic("bomber"), B.crossed(B.pic("ruler")), h=2.2, w=3.0, buff=0.6), r"few people, big effects, loose measures"),
+            ])
         self.clear_scene()

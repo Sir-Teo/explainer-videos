@@ -20,20 +20,6 @@ class Frontier(VoiceoverScene):
         self.clear_scene()
 
     def three(self):
-        head = heading(r"Three frontiers")
-        data = (
-            (r"idiographic at scale", r"a model for each person, \ fitted to their own months of data, \ and then "
-                                      r"compared across thousands of persons", MODEL),
-            (r"how much data", r"how many stimuli, \ occasions and people a claim needs, \ planned like power for "
-                               r"each level at once", PERSON),
-            (r"streams and models", r"phones and wearables give sleep, \ movement and speech continuously; \ joining "
-                                    r"them to models of a mind is new, \ and privacy comes first", GOOD),
-        )
-        rows = VGroup()
-        for name, how, c in data:
-            rows.add(VGroup(word_chip(name, color=c, font_size=17, width=3.6), wrapped_label(how, 8.6, 20, WHITE))
-                     .arrange(RIGHT, buff=0.4))
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.5).move_to([0, -0.2, 0])
         with self.voiceover(
             "Three frontiers. <bookmark mark='a'/> Idiographic science at scale: a model for each person, fitted to "
             "their own months of data, then compared across thousands of persons. <bookmark mark='b'/> How much data: "
@@ -41,10 +27,12 @@ class Frontier(VoiceoverScene):
             "<bookmark mark='c'/> And streams and models: phones and wearables record sleep, movement and speech "
             "continuously. Joining them to models of a mind is new, and privacy comes first."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abc", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.pair(D.person(2.2), B.pic("compass"), h=2.6, w=3.6, buff=0.7), r"one person at a time: three frontiers"),
+                B.Panel(B.pair(D.person(2.2), B.pic("growth_line"), h=2.6, w=3.6, buff=0.7), r"a model for each of us"),
+                B.Panel(B.pair(B.pic("crowd_dots"), B.pic("calendar"), B.say_(r"?", "#4CD98A"), h=2.2, w=3.0, buff=0.6), r"how many people, days, and questions?"),
+                B.Panel(B.pair(D.phone(2.4), B.pic("brain"), B.pic("lock"), h=2.2, w=3.0, buff=0.6), r"streams from a phone, and privacy first"),
+            ])
         self.clear_scene()
 
     def open_questions(self):

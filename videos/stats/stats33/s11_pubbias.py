@@ -38,7 +38,7 @@ class PubBias(StatsScene):
             B.storyboard(self, vo, "abcd", [
                 B.Panel(B.pair(D.folder(2.2), B.say_(r"1979", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"the file drawer"),
                 B.Panel(B.row(B.named(B.pair(B.pic("shield_check")), r"printed", size=40), B.named(B.pair(D.folder(2.0)), r"filed away", size=40), buff=0.9), r"what happens to results"),
-                B.Panel(B.pair(B.pic("funnel"), B.pic("ruler"), h=2.6, w=3.6, buff=0.7), r"then you measure the filter"),
+                B.Panel(B.pair(B.pic("sieve"), B.pic("ruler"), h=2.6, w=3.6, buff=0.7), r"then you measure the filter"),
                 B.Panel(B.pair(B.crossed(D.scales()), B.pic("two_docs"), h=2.6, w=3.6, buff=0.7), r"careful pooling, of a biased pile"),
             ])
         self.clear_scene()

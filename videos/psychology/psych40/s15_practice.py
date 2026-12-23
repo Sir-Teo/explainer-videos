@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych40.common import *  # noqa: F403
 
 
@@ -16,21 +19,6 @@ class Practice(VoiceoverScene):
         self.clear_scene()
 
     def mapping(self):
-        head = heading(r"Each therapy acts on a model")
-        data = (
-            (r"exposure", r"the avoidance loop of chapter two: \ stay, \ and learn the danger does not come", GOOD),
-            (r"behavioural activation", r"schedule rewarding activities, \ to restart the learning from reward that "
-                                        r"depression slows (chapter eight)", PERSON),
-            (r"cognitive therapy", r"test the beliefs of chapters four and six against evidence", SYMP),
-            (r"medication", r"a modest average effect; \ choose with the person, \ watch side effects, \ review at "
-                            r"weeks, \ not days", MODEL),
-            (r"screening", r"Part 39's base rates: \ a positive screen leads to an assessment, \ not a label", AUTH),
-        )
-        rows = VGroup()
-        for what, how, c in data:
-            rows.add(VGroup(word_chip(what, color=c, font_size=18, width=3.6), wrapped_label(how, 8.2, 20, WHITE))
-                     .arrange(RIGHT, buff=0.4))
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.4).move_to([0, -0.2, 0])
         with self.voiceover(
             "In practice, each treatment acts on one of these models. <bookmark mark='a'/> Exposure acts on the "
             "avoidance loop of chapter two: stay, and learn that the danger doesn't come. <bookmark mark='b'/> "
@@ -41,8 +29,12 @@ class Practice(VoiceoverScene):
             "follows Part 39's base rates: a positive screen leads to an assessment, not a label. Whether these "
             "treatments work, and how well, is Part 42."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("links"), D.gear(), h=2.6, w=3.6, buff=0.7), r"each treatment acts on a model"),
+                B.Panel(B.pair(B.pic("door"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"exposure: stay, and nothing comes"),
+                B.Panel(B.pair(B.pic("calendar"), D.sun(0.9), h=2.6, w=3.6, buff=0.7), r"activation: put good things in the diary"),
+                B.Panel(B.pair(B.pic("cloud_head"), D.magnifier(), h=2.6, w=3.6, buff=0.7), r"cognitive therapy: check the thought"),
+                B.Panel(B.pair(D.capsule(2.2), B.pic("calendar"), h=2.6, w=3.6, buff=0.7), r"medicine: modest, chosen together, reviewed"),
+                B.Panel(B.pair(B.pic("barrier"), B.pic("clipboard"), h=2.6, w=3.6, buff=0.7), r"a positive screen means a proper look"),
+            ])
         self.clear_scene()

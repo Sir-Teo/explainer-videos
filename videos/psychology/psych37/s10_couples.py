@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych37.common import *  # noqa: F403
 
 
@@ -107,23 +110,6 @@ class Couples(VoiceoverScene):
         self.clear_scene()
 
     def bonds(self):
-        head = heading(r"Attachment and commitment")
-        left = VGroup(word_chip(r"adult attachment", color=PERSON, font_size=22, width=5.2),
-                      wrapped_label(r"Hazan and Shaver, \ 1987: \ a newspaper ``love quiz'' asked adults which of "
-                                    r"three descriptions fitted their romantic relationships; \ about 56\% chose the "
-                                    r"secure one, \ the rest avoidant or anxious", 5.2, 18, WHITE),
-                      wrapped_label(r"the categories of Part 30's infants, \ applied to adult love", 5.2, 18, GREY_A)
-                      ).arrange(DOWN, buff=0.25)
-        right = VGroup(word_chip(r"the investment model", color=CROWD, font_size=22, width=5.2),
-                       wrapped_label(r"Rusbult: \ commitment rises with satisfaction and with what has been invested "
-                                     r"in the relationship, \ and falls with the quality of the alternatives", 5.2, 18,
-                                     WHITE),
-                       wrapped_label(r"people stay in unsatisfying relationships when the alternatives look worse",
-                                     5.2, 18, GREY_A)).arrange(DOWN, buff=0.25)
-        VGroup(left, right).arrange(RIGHT, buff=0.8, aligned_edge=UP).move_to([0, 0.3, 0])
-        foot = wrapped_label(r"both describe how people feel about relationships; \ neither, \ like the couple "
-                             r"studies, \ forecasts which particular relationship will last", 12.0, 20, YOU).to_edge(
-            DOWN, buff=1.15)
         tag = historical_tag(r"Hazan \& Shaver (1987); \ Rusbult (1980)")
         with self.voiceover(
             "Two frameworks describe the bonds themselves. <bookmark mark='a'/> In 1987 Cindy Hazan and Phillip "
@@ -135,11 +121,10 @@ class Couples(VoiceoverScene):
             "look worse. <bookmark mark='c'/> Both describe how people feel about relationships. Neither forecasts "
             "which particular relationship will last."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            vo.wait_until("a")
-            self.play(FadeIn(left))
-            vo.wait_until("b")
-            self.play(FadeIn(right))
-            vo.wait_until("c")
-            self.play(FadeIn(foot))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.pair(B.people(2, "#FF7AC6"), B.pic("links"), h=2.6, w=3.6, buff=0.7), r"what holds two people together?"),
+                B.Panel(B.row(B.named(B.pair(B.donut(0.56, "#FF7A7A")), r"felt secure", size=40), B.pair(D.newspaper(), h=2.3, w=3.2), buff=0.9), r"a love quiz in a newspaper, 1987"),
+                B.Panel(B.pair(B.pic("heart"), D.coin_stack(4), B.crossed(B.pic("door")), h=2.2, w=3.0, buff=0.6), r"happy, invested, and no better way out"),
+                B.Panel(B.pair(B.pic("crystal"), B.say_(r"?", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"neither can say who will last"),
+            ], tag=tag)
         self.clear_scene()

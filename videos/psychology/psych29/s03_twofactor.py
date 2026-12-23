@@ -23,24 +23,6 @@ class TwoFactor(VoiceoverScene):
         self.clear_scene()
 
     def suproxin(self):
-        head = heading(r"Suproxin, \ 1962")
-        conds = VGroup()
-        for t, d, c in ((r"informed", r"told the real side effects: \ racing heart, \ flushing, \ tremor", PLEAS),
-                        (r"ignorant", r"told nothing about side effects", FACE),
-                        (r"misinformed", r"told of side effects it does not have: \ numb feet, \ itching", FACE),
-                        (r"placebo", r"salt water, \ told nothing", GREY_B)):
-            conds.add(VGroup(word_chip(t, color=c, font_size=20, width=2.4), wrapped_label(d, 4.0, 19, WHITE)).arrange(
-                RIGHT, buff=0.25))
-        conds.arrange(DOWN, aligned_edge=LEFT, buff=0.3).move_to([-3.2, -0.2, 0])
-        rows = rows_of([
-            (r"Stanley Schachter and Jerome Singer: \ 185 men told they were testing a vitamin's effect on vision; "
-             r"\ most were injected with adrenaline", WHITE),
-            (r"then they waited with a stooge who acted euphoric \ (paper planes, \ a hula hoop) \ or angry \ (at an "
-             r"insulting questionnaire)", COG),
-            (r"prediction: \ people with arousal and no explanation for it would take on the stooge's mood", BODY),
-            (r"the result was weak and mixed: \ some differences in the predicted direction, \ much smaller than "
-             r"the textbook story", UNPL),
-        ], 5.6, 21, 0.3).move_to([3.4, -0.1, 0])
         tag = historical_tag(r"Schachter \& Singer (1962)")
         with self.voiceover(
             "In 1962 Stanley Schachter and Jerome Singer proposed a compromise between James and Cannon. Emotion has "
@@ -54,10 +36,13 @@ class TwoFactor(VoiceoverScene):
             "stooge's mood. <bookmark mark='d'/> The results were weak and mixed: some differences in the predicted "
             "direction, much smaller than the version told in textbooks."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag), LaggedStart(*[FadeIn(c) for c in conds], lag_ratio=0.3))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("heart"), B.say_(r"$+$", "#5AC8FA"), B.pic("speech"), h=2.2, w=3.0, buff=0.6), r"how strongly you feel, and what you feel"),
+                B.Panel(B.pair(B.pic("crowd_dots"), D.vial(2.4), B.say_(r"?", "#FF7A7A"), h=2.2, w=3.0, buff=0.6), r"185 men, a “vitamin”, and adrenaline"),
+                B.Panel(B.pair(D.person(2.2), D.plane(), B.say_(r"?", "#4CD98A"), h=2.2, w=3.0, buff=0.6), r"then a stranger who acts happy, or angry"),
+                B.Panel(B.pair(B.pic("heart"), B.arrow(), B.pic("mask"), h=2.2, w=3.0, buff=0.6), r"the prediction: they'd catch the mood"),
+                B.Panel(B.pair(B.pic("shrink"), D.book(), h=2.6, w=3.6, buff=0.7), r"weak and mixed; the textbooks tell it bigger"),
+            ], tag=tag)
         self.clear_scene()
 
     def inference(self):

@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+
 from videos.psychology.psych27.common import *  # noqa: F403
 
 
@@ -91,30 +93,19 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def tally(self):
-        rows = ledger.rows(part=PART)
-        head = heading(r"Part 27 in the Ledger")
         counts = {}
-        for f in rows:
+        for f in ledger.rows(part=PART):
             counts[f.status] = counts.get(f.status, 0) + 1
         assert counts == {"replicated": 3, "replicated, smaller": 1}
-        table = VGroup()
-        for f in rows:
-            chip = word_chip(f.status, color=STATUS_COLOR[f.status], font_size=20, width=2.8)
-            table.add(VGroup(chip, wrapped_label(f.title, 3.8, 22, WHITE)).arrange(RIGHT, buff=0.3))
-        table.arrange(DOWN, aligned_edge=LEFT, buff=0.32).move_to([-3.3, 0.2, 0])
-        rows_ = rows_of([
-            (r"the phenomena replicate: \ blindsight, \ the readiness potential, \ hidden awareness", GOOD),
-            (r"what they mean does not: \ degraded vision or none, \ a decision or a fluctuation", LOST),
-            (r"unconscious processing is real but smaller than claimed, \ and proving a stimulus unseen is hard", HOT),
-        ], 5.6, 23, 0.36).move_to([3.6, 0.2, 0])
         with self.voiceover(
             "The tally. <bookmark mark='a'/> The phenomena replicate: blindsight, the readiness potential's timing, "
             "and awareness hidden in unresponsive patients. <bookmark mark='b'/> What they mean is another matter: "
             "degraded vision or none, a decision or a fluctuation. <bookmark mark='c'/> And unconscious processing "
             "is real but smaller than first claimed, because proving that a stimulus was unseen is so hard."
         ) as vo:
-            self.play(FadeIn(head), LaggedStart(*[FadeIn(t, shift=RIGHT * 0.15) for t in table], lag_ratio=0.3))
-            for m, r in zip("abc", rows_):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "bc", [
+                B.Panel(B.pair(B.pic("eye_crossed"), B.pic("brain_rod"), B.pic("shield_check"), h=2.2, w=3.0, buff=0.6), r"the phenomena are real"),
+                B.Panel(B.pair(B.pic("crystal"), B.say_(r"?", "#FF7A7A"), h=2.6, w=3.6, buff=0.7), r"what they mean is another matter"),
+                B.Panel(B.pair(B.pic("hollow_mask"), B.pic("shrink"), h=2.6, w=3.6, buff=0.7), r"unconscious effects: real, but smaller"),
+            ])
         self.clear_scene()

@@ -21,22 +21,6 @@ class Practice(VoiceoverScene):
         self.clear_scene()
 
     def where(self):
-        head = heading(r"Where the models work")
-        data = (
-            (r"test validation", r"a new questionnaire's factor structure confirmed in a fresh sample, \ with its "
-                                 r"reliability from the loadings", MODEL),
-            (r"surveys across countries", r"invariance tested before an engagement or wellbeing score is ranked "
-                                          r"across countries, \ languages or groups", SYMP),
-            (r"people analytics", r"engagement, \ burnout and intention to leave as latent variables, \ with "
-                                  r"measurement error modelled, \ not ignored", PERSON),
-            (r"marketing", r"satisfaction, \ trust and loyalty models of customers; \ attitude models in "
-                           r"advertising", GOOD),
-        )
-        rows = VGroup()
-        for what, how, c in data:
-            rows.add(VGroup(word_chip(what, color=c, font_size=18, width=4.0), wrapped_label(how, 7.8, 20, WHITE))
-                     .arrange(RIGHT, buff=0.4))
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([0, -0.2, 0])
         with self.voiceover(
             "Where these models earn their keep. <bookmark mark='a'/> Test validation: a new questionnaire's factor "
             "structure confirmed in a fresh sample, with its reliability from the loadings. <bookmark mark='b'/> "
@@ -46,10 +30,13 @@ class Practice(VoiceoverScene):
             "<bookmark mark='d'/> And marketing: models of customer satisfaction, trust and loyalty, and of attitudes "
             "in advertising."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("latent"), D.briefcase(), h=2.6, w=3.6, buff=0.7), r"where these models earn their keep"),
+                B.Panel(B.pair(B.pic("exam"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"checking a new questionnaire"),
+                B.Panel(B.pair(B.pic("world"), B.pic("ruler"), h=2.6, w=3.6, buff=0.7), r"before ranking countries"),
+                B.Panel(B.pair(D.battery(), B.pic("cloud_head"), h=2.6, w=3.6, buff=0.7), r"burnout and leaving, at work"),
+                B.Panel(B.pair(B.pic("heart"), D.price_tag(), h=2.6, w=3.6, buff=0.7), r"trust, loyalty, and advertising"),
+            ])
         self.clear_scene()
 
     def question(self):

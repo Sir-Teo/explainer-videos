@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych33.common import *  # noqa: F403
 
 
@@ -19,21 +22,6 @@ class Types(VoiceoverScene):
         self.clear_scene()
 
     def history(self):
-        head = heading(r"Sixteen types")
-        letters = VGroup(*[VGroup(word_chip(a, color=c, font_size=30, width=0.9), label(r"or", font_size=18,
-                                                                                         color=GREY_B),
-                                  word_chip(b, color=c, font_size=30, width=0.9)).arrange(DOWN, buff=0.1)
-                           for a, b, c in (("E", "I", E_), ("S", "N", O_), ("T", "F", A_), ("J", "P", C_))])
-        letters.arrange(RIGHT, buff=0.5).move_to([-4.0, 0.3, 0])
-        rows = rows_of([
-            (r"Carl Jung, \ \emph{Psychological Types}, \ 1921: \ introverts and extraverts, \ and functions of "
-             r"thinking, \ feeling, \ sensing and intuition", WHITE),
-            (r"Katharine Cook Briggs and her daughter Isabel Briggs Myers built a questionnaire on it during the "
-             r"Second World War, \ to help women entering industrial work choose jobs", O_),
-            (r"its first manual was published in 1962; \ it sorts people on four two-way dimensions into sixteen "
-             r"types", C_),
-            (r"the question for a measurement: \ are people really of two kinds on each dimension?", YOU),
-        ], 7.0, 21, 0.36).move_to([2.6, -0.2, 0])
         tag = historical_tag(r"Jung (1921); \ Myers \& Briggs (1962)")
         with self.voiceover(
             "The best-known personality test isn't built on the five at all. <bookmark mark='a'/> In 1921, in "
@@ -44,10 +32,13 @@ class Types(VoiceoverScene):
             "people on four two-way dimensions into sixteen types. <bookmark mark='d'/> The question for a "
             "measurement is simple. Are people really of two kinds on each dimension?"
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag), LaggedStart(*[FadeIn(l_) for l_ in letters], lag_ratio=0.2))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("exam"), D.price_tag(), h=2.6, w=3.6, buff=0.7), r"the best-known test isn't built on the five"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"1921", "#FF7A7A")), r"Carl Jung", size=40), B.pair(B.pic("two_chairs"), h=2.3, w=3.2), buff=0.9), r"introverts, extraverts, four functions"),
+                B.Panel(B.pair(B.people(2, "#FF7AC6"), B.pic("quill"), D.factory(2.4), h=2.2, w=3.0, buff=0.6), r"a mother and daughter write a questionnaire"),
+                B.Panel(B.pair(B.pic("tiles"), B.say_(r"$2^4 = 16$", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"four either-ors make sixteen types"),
+                B.Panel(B.pair(B.pic("two_humps"), B.say_(r"?", "#FF9F43"), h=2.6, w=3.6, buff=0.7), r"but do people come in two kinds?"),
+            ], tag=tag)
         self.clear_scene()
 
     def bell(self):

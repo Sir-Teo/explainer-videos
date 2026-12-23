@@ -58,22 +58,6 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def choose(self):
-        head = heading(r"Two targets")
-        left = VGroup(word_chip(r"expected to hold", color=GOOD, font_size=20, width=4.2),
-                      wrapped_label(r"verbal overshadowing (Part 21): \ describing a face you have just seen makes you "
-                                    r"worse at picking it from a line-up", 5.0, 20, WHITE))
-        right = VGroup(word_chip(r"in doubt", color=AUTH, font_size=20, width=4.2),
-                       wrapped_label(r"ego depletion (Part 28): \ a demanding task leaves less self-control for the next "
-                                     r"one", 5.0, 20, WHITE))
-        for g in (left, right):
-            g.arrange(DOWN, aligned_edge=LEFT, buff=0.3)
-        VGroup(left, right).arrange(RIGHT, buff=1.0, aligned_edge=UP).move_to([0, 0.9, 0])
-        rows = rows_of([
-            (r"both have open, \ lab-by-lab data from registered multi-lab replications, \ so the film's numbers are "
-             r"real and fixed", MODEL),
-            (r"and you can take part in a third: \ the Stroop task, \ on the course site, \ whose effect no one "
-             r"doubts", YOU),
-        ], 12.4, 22, 0.36).move_to([0, -1.8, 0])
         with self.voiceover(
             "So two targets are chosen. <bookmark mark='a'/> One expected to hold: verbal overshadowing, from Part 21. "
             "Describing a face you've just seen makes you worse at picking it out of a line-up. "
@@ -82,14 +66,13 @@ class Hook(VoiceoverScene):
             "multi-lab replications, so the numbers in this film are real and fixed. <bookmark mark='d'/> And you can "
             "take part in a third, on the course site: the Stroop task, whose effect no one doubts."
         ) as vo:
-            self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(FadeIn(left))
-            vo.wait_until("b")
-            self.play(FadeIn(right))
-            for m, r in zip("cd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.say_(r"2", "#5AC8FA"), B.pic("target"), h=2.6, w=3.6, buff=0.7), r"two findings to test again"),
+                B.Panel(B.pair(B.pic("speech"), B.pic("lineup"), h=2.6, w=3.6, buff=0.7), r"say the face aloud, and pick it out worse"),
+                B.Panel(B.pair(D.battery(), B.pic("decay"), h=2.6, w=3.6, buff=0.7), r"a hard task leaves less for the next"),
+                B.Panel(B.pair(B.pic("map_dots"), B.pic("lock"), h=2.6, w=3.6, buff=0.7), r"real data, from real laboratories"),
+                B.Panel(B.pair(B.pic("hues"), D.laptop(2.4), h=2.6, w=3.6, buff=0.7), r"and one you can take part in"),
+            ])
         self.clear_scene()
 
     def question(self):

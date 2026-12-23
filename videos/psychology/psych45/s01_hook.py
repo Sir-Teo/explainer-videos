@@ -51,20 +51,6 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def rasch(self):
-        head = heading(r"One person, \ one item")
-        steps = VGroup()
-        for yr, txt, c in (
-                (r"1950s", r"in Copenhagen, \ the mathematician Georg Rasch is asked to compare children's reading "
-                           r"across tests that share no items", PERSON),
-                (r"1960", r"his book models the single encounter of one person with one item: \ the odds of success "
-                          r"depend only on ability minus difficulty", MODEL),
-                (r"then", r"the person and the item separate: \ abilities compared without the items, \ items "
-                          r"compared without the people", GOOD),
-                (r"since", r"adaptive tests, \ a statistical definition of an unfair item, \ national surveys, \ and "
-                           r"tracking what a learner knows", YOU)):
-            steps.add(VGroup(word_chip(yr, color=c, font_size=18, width=1.6), wrapped_label(txt, 10.0, 21, WHITE))
-                      .arrange(RIGHT, buff=0.4))
-        steps.arrange(DOWN, aligned_edge=LEFT, buff=0.45).move_to([0, -0.2, 0])
         tag = historical_tag(r"Rasch (1960)")
         with self.voiceover(
             "The answer came from Denmark. <bookmark mark='a'/> In the 1950s the mathematician Georg Rasch was asked to "
@@ -75,10 +61,13 @@ class Hook(VoiceoverScene):
             "adaptive tests, a statistical definition of an unfair item, national surveys of what students know, and "
             "ways to track what a learner knows."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcd", steps):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("exam"), B.say_(r"$\neq$", "#5AC8FA"), B.pic("exam"), h=2.2, w=3.0, buff=0.6), r"tests that share no questions"),
+                B.Panel(B.pair(D.schoolhouse(), B.say_(r"1950s", "#FF7A7A"), h=2.6, w=3.6, buff=0.7), r"Georg Rasch had to compare them"),
+                B.Panel(B.pair(D.person(2.2), B.say_(r"-", "#4CD98A"), B.pic("puzzle"), h=2.2, w=3.0, buff=0.6), r"one person meets one item"),
+                B.Panel(B.pair(D.scales(), B.pic("key"), h=2.6, w=3.6, buff=0.7), r"then person and item come apart"),
+                B.Panel(B.pair(D.laptop(2.4), B.pic("world"), h=2.6, w=3.6, buff=0.7), r"from it: tests that adapt to you"),
+            ], tag=tag)
         self.clear_scene()
 
     def question(self):

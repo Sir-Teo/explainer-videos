@@ -20,22 +20,6 @@ class Practice(VoiceoverScene):
         self.clear_scene()
 
     def markets(self):
-        head = heading(r"Designing for cooperation")
-        items = [
-            (r"reputation systems", r"marketplaces between strangers run on ratings: \ reputation, \ chapter three's "
-             r"third route, \ made visible", PERSON),
-            (r"repeat play", r"cooperation is easier when people expect to meet again: \ long relationships with "
-             r"suppliers, \ stable teams", CROWD),
-            (r"sanctions", r"punishment sustains contributions only if it is trusted to hit free riders, \ not "
-             r"whoever is unpopular \ (chapter four)", AUTH),
-            (r"fair splits", r"offers people see as unfair are refused even at a cost: \ in pay, \ pricing and "
-             r"negotiation, \ perceived fairness is part of the deal", GOOD),
-        ]
-        rows = VGroup()
-        for what, how, c in items:
-            rows.add(VGroup(word_chip(what, color=c, font_size=19, width=3.6), wrapped_label(how, 8.4, 20, WHITE))
-                     .arrange(RIGHT, buff=0.4))
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.36).move_to([0, -0.2, 0])
         with self.voiceover(
             "The games are tools for design. <bookmark mark='a'/> Marketplaces between strangers run on ratings. "
             "That's reputation, chapter three's third route, made visible. <bookmark mark='b'/> Cooperation is "
@@ -44,10 +28,13 @@ class Practice(VoiceoverScene):
             "not whoever is unpopular. <bookmark mark='d'/> And offers people see as unfair get refused, even at a "
             "cost. In pay, pricing and negotiation, perceived fairness is part of the deal."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("payoff"), D.gear(), h=2.6, w=3.6, buff=0.7), r"the games are tools for design"),
+                B.Panel(B.pair(B.pic("browser"), B.pic("growth_line"), h=2.6, w=3.6, buff=0.7), r"ratings make strangers trustworthy"),
+                B.Panel(B.pair(B.pic("repeat"), B.people(2, "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"people who'll meet again cooperate"),
+                B.Panel(B.pair(B.pic("target"), D.scales(), h=2.6, w=3.6, buff=0.7), r"punish only the freeloaders"),
+                B.Panel(B.pair(D.price_tag(), B.crossed(B.pic("hand")), h=2.6, w=3.6, buff=0.7), r"an unfair offer gets refused, at a cost"),
+            ])
         self.clear_scene()
 
     def dating(self):

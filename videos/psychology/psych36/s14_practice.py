@@ -21,21 +21,6 @@ class Practice(VoiceoverScene):
         self.clear_scene()
 
     def hiring(self):
-        head = heading(r"What to buy instead of a training")
-        items = [
-            (r"measure outcomes", r"audit your own process: \ callbacks, \ offers and promotions by group, \ "
-             r"the way chapter six measured the market", GOOD),
-            (r"structure decisions", r"the same questions and scoring for every candidate \ (Part 53); \ "
-             r"criteria fixed before names are seen", IN),
-            (r"remove the cue", r"where the name or photograph carries no information, \ hide it", PERSON),
-            (r"evaluate the fix", r"a training, \ a policy or a nudge is a treatment: \ randomize it, \ and "
-             r"measure behaviour, \ not just attitudes", MODEL),
-        ]
-        rows = VGroup()
-        for what, how, c in items:
-            rows.add(VGroup(word_chip(what, color=c, font_size=19, width=3.6), wrapped_label(how, 8.4, 20, WHITE))
-                     .arrange(RIGHT, buff=0.4))
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.36).move_to([0, -0.2, 0])
         with self.voiceover(
             "What should an organization actually do? <bookmark mark='a'/> Measure outcomes. Audit your own process, "
             "callbacks, offers and promotions by group, the way chapter six measured the market. "
@@ -44,10 +29,13 @@ class Practice(VoiceoverScene):
             "carries no information about the job, hide it. <bookmark mark='d'/> And treat every fix, a training, "
             "a policy or a nudge, as a treatment. Randomize it, and measure behaviour, not just attitudes."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.briefcase(), B.say_(r"?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"what should an employer actually do?"),
+                B.Panel(B.pair(B.pic("sieve"), B.pic("ruler"), h=2.6, w=3.6, buff=0.7), r"count who gets through, by group"),
+                B.Panel(B.pair(B.pic("clipboard"), B.say_(r"$=$", "#4CD98A"), B.pic("clipboard"), h=2.2, w=3.0, buff=0.6), r"the same questions for everyone"),
+                B.Panel(B.pair(B.crossed(B.pic("photo")), B.pic("two_docs"), h=2.6, w=3.6, buff=0.7), r"hide what says nothing about the job"),
+                B.Panel(B.pair(D.flask(), B.pic("dice"), h=2.6, w=3.6, buff=0.7), r"and test every fix like a medicine"),
+            ])
         self.clear_scene()
 
     def testing(self):

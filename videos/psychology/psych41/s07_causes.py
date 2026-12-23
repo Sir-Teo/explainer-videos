@@ -61,22 +61,6 @@ class Causes(VoiceoverScene):
         self.clear_scene()
 
     def environment(self):
-        head = heading(r"Environments that raise risk")
-        data = (
-            (r"heavy cannabis use", r"the heaviest users had about four times the odds of a psychotic disorder in a "
-                                    r"2016 meta-analysis; \ whether cannabis causes it is debated", AUTH),
-            (r"growing up in a city", r"higher rates in urban upbringing, \ in a dose-response pattern", SYMP),
-            (r"migration", r"higher rates in migrants and their children, \ especially where they are a small, \ "
-                           r"excluded minority", PERSON),
-            (r"adversity", r"childhood trauma and social defeat go with higher risk", MODEL),
-        )
-        rows = VGroup()
-        for what, how, c in data:
-            rows.add(VGroup(word_chip(what, color=c, font_size=18, width=3.6), wrapped_label(how, 8.2, 20, WHITE))
-                     .arrange(RIGHT, buff=0.4))
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.4).move_to([0, 0.1, 0])
-        foot = wrapped_label(r"all observational: \ confounding and reverse causation are live, \ and genes and "
-                             r"environments are tangled together", 12.0, 20, YOU).move_to([0, -2.7, 0])
         tag = published_tag(r"Marconi et al.\ (2016)")
         with self.voiceover(
             "Environments matter too. <bookmark mark='a'/> Heavy cannabis use: in a 2016 meta-analysis led by Arianna "
@@ -88,12 +72,14 @@ class Causes(VoiceoverScene):
             "observational. Confounding and reverse causation are live, and genes and environments are tangled "
             "together."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
-            vo.wait_until("e")
-            self.play(FadeIn(foot))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(D.person(2.2), B.city(3.6), h=2.6, w=3.6, buff=0.7), r"where and how you live matters too"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"$\times 4$", "#FF7A7A")), r"the heaviest users", size=40), B.pair(B.pic("leaf"), h=2.3, w=3.2), buff=0.9), r"heavy cannabis use: higher odds; cause debated"),
+                B.Panel(B.pair(B.city(3.6), B.pic("growth_line"), h=2.6, w=3.6, buff=0.7), r"growing up in a city"),
+                B.Panel(B.pair(D.plane(), B.people(1, "#B79CFF", lit=range(1)), h=2.6, w=3.6, buff=0.7), r"moving, and being a small minority"),
+                B.Panel(B.pair(B.pic("rain"), D.person(1.4), h=2.6, w=3.6, buff=0.7), r"hardship in childhood"),
+                B.Panel(B.pair(B.pic("causal_graph"), B.say_(r"?", "#48D6C8"), h=2.6, w=3.6, buff=0.7), r"but none of this was an experiment"),
+            ], tag=tag)
         self.clear_scene()
 
     def mothers(self):

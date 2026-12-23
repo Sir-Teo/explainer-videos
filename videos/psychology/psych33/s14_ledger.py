@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych33.common import *  # noqa: F403
 
 
@@ -133,33 +136,21 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def tally(self):
-        rows = ledger.rows(part=PART)
-        head = heading(r"Part 33 in the Ledger")
         counts = {}
-        for f in rows:
+        for f in ledger.rows(part=PART):
             counts[f.status] = counts.get(f.status, 0) + 1
         assert counts == {"replicated": 2, "replicated, smaller": 1, "contested": 2, "story and record": 1,
                           "failed": 1}, counts
-        table = VGroup()
-        for f in rows:
-            chip = word_chip(f.status, color=STATUS_COLOR[f.status], font_size=19, width=3.0)
-            table.add(VGroup(chip, wrapped_label(f.title, 3.6, 20, WHITE)).arrange(RIGHT, buff=0.3))
-        table.arrange(DOWN, aligned_edge=LEFT, buff=0.2).move_to([-3.2, -0.2, 0])
-        rows_ = rows_of([
-            (r"what holds: \ five factors in literate samples, \ traits that predict lives, \ and footprints that "
-             r"reveal traits", GOOD),
-            (r"what fails: \ types", LOST),
-            (r"what is argued: \ whether the five are universal, \ and whether targeting by personality works", YOU),
-            (r"and one story that outran its record: \ that personality does not exist", P.ACCENT),
-        ], 5.6, 22, 0.36).move_to([3.6, -0.2, 0])
         with self.voiceover(
             "The tally. <bookmark mark='a'/> What holds: five factors in literate samples, traits that predict lives, "
             "and footprints that reveal traits. <bookmark mark='b'/> What fails: types. <bookmark mark='c'/> What's "
             "argued: whether the five are universal, and whether targeting by personality works. "
             "<bookmark mark='d'/> And one story that outran its record: that personality doesn't exist."
         ) as vo:
-            self.play(FadeIn(head), LaggedStart(*[FadeIn(t, shift=RIGHT * 0.15) for t in table], lag_ratio=0.3))
-            for m, r in zip("abcd", rows_):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "bcd", [
+                B.Panel(B.pair(B.pic("big_five"), B.pic("pin"), B.pic("shield_check"), h=2.2, w=3.0, buff=0.6), r"five factors, and the traces they leave"),
+                B.Panel(B.pair(B.crossed(B.pic("tiles")), h=3.2, w=6.0), r"types"),
+                B.Panel(B.pair(B.pic("world"), B.pic("megaphone"), B.say_(r"?", "#4CD98A"), h=2.2, w=3.0, buff=0.6), r"everywhere? and can ads use it?"),
+                B.Panel(B.pair(B.crossed(D.person(2.2)), B.pic("speech"), h=2.6, w=3.6, buff=0.7), r"“there is no personality”: it outran its proof"),
+            ])
         self.clear_scene()

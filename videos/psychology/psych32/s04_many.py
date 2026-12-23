@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+
 from videos.psychology.psych32.common import *  # noqa: F403
 
 HS_SHORT = [r"visual perception", r"cubes", r"lozenges", r"paragraphs", r"sentences", r"word meaning",
@@ -21,19 +23,6 @@ class Many(VoiceoverScene):
         self.clear_scene()
 
     def thurstone(self):
-        head = heading(r"Thurstone's answer, \ 1938")
-        pmas = [r"verbal comprehension", r"word fluency", r"number", r"spatial visualization",
-                r"associative memory", r"perceptual speed", r"reasoning"]
-        chips = VGroup(*[word_chip(p_, color=VERB, font_size=20, width=3.6) for p_ in pmas])
-        chips.arrange_in_grid(rows=4, cols=2, buff=(0.3, 0.22)).move_to([-3.2, -0.3, 0])
-        rows = rows_of([
-            (r"Louis Thurstone gave 56 tests to students and rotated the factors to make each test load on as few as "
-             r"possible", WHITE),
-            (r"seven ``primary mental abilities'' appeared, \ and no general factor", VERB),
-            (r"but the seven primaries themselves correlated positively: \ factor them, \ and $g$ comes back one "
-             r"level up", G),
-            (r"the disagreement was partly about rotation: \ the same matrix, \ described two ways", MODEL),
-        ], 5.6, 22, 0.38).move_to([3.6, -0.2, 0])
         tag = historical_tag(r"Thurstone (1938)")
         with self.voiceover(
             "The best-known challenge to Spearman came from Chicago. <bookmark mark='a'/> In 1938 Louis Thurstone "
@@ -44,14 +33,13 @@ class Many(VoiceoverScene):
             "correlations, and g comes back one level up. <bookmark mark='d'/> Much of the disagreement was about "
             "rotation: the same matrix, described two ways."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            vo.wait_until("a")
-            self.play(FadeIn(rows[0]))
-            vo.wait_until("b")
-            self.play(LaggedStart(*[FadeIn(c, scale=0.9) for c in chips], lag_ratio=0.2), FadeIn(rows[1]))
-            for m, r in zip("cd", rows[2:]):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.say_(r"$g$", "#5AC8FA"), B.say_(r"?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"is it really one thing?"),
+                B.Panel(B.pair(B.pic("exam"), B.say_(r"56", "#FF7A7A"), B.pic("compass"), h=2.2, w=3.0, buff=0.6), r"fifty-six tests, and a turn of the axes"),
+                B.Panel(B.pair(B.pic("speech"), B.say_(r"123", "#4CD98A"), B.pic("blocks_tower"), B.pic("clock"), h=1.9, w=2.4), r"seven abilities, and no “g”"),
+                B.Panel(B.pair(B.pic("latent"), B.pic("links"), h=2.6, w=3.6, buff=0.7), r"but the seven go together too"),
+                B.Panel(B.pair(B.pic("two_paths"), B.pic("matrix"), h=2.6, w=3.6, buff=0.7), r"one table, described two ways"),
+            ], tag=tag)
         self.clear_scene()
 
     def three(self):

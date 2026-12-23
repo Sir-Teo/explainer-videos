@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych50.common import *  # noqa: F403
 
 
@@ -59,22 +62,6 @@ class Fraud(VoiceoverScene):
         self.clear_scene()
 
     def method(self):
-        head = heading(r"What gives fabrication away")
-        items = [
-            (r"distributions", r"too flat, \ too smooth, \ or with a hard edge where real data trail off", AUTH),
-            (r"digits", r"last digits that are not evenly spread, \ or rounded values where measurements are exact",
-             PERSON),
-            (r"too good", r"effects too consistent across studies, \ or variances too similar for the sample sizes",
-             MODEL),
-            (r"the file itself", r"spreadsheet history, \ fonts and sort orders that show rows added by hand", SYMP),
-        ]
-        rows = VGroup()
-        for name, what, col in items:
-            rows.add(VGroup(word_chip(name, col, 21, width=3.4), wrapped_label(what, 8.6, 21, WHITE))
-                     .arrange(RIGHT, buff=0.4))
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([0, 0.2, 0])
-        foot = wrapped_label(r"every one of these needs the data: \ open data is what makes fraud findable (Part 36's "
-                             r"canvassing study was caught the same way)", 12.0, 21, YOU).to_edge(DOWN, buff=0.6)
         with self.voiceover(
             "What gives fabrication away? <bookmark mark='a'/> Distributions: too flat, too smooth, or with a hard "
             "edge where real data trail off. <bookmark mark='b'/> Digits: last digits that aren't evenly spread, or "
@@ -84,9 +71,11 @@ class Fraud(VoiceoverScene):
             "needs the data. Open data is what makes fraud findable. Part 36's canvassing study was caught the same "
             "way."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
-            self.play(FadeIn(foot))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.magnifier(), B.pic("mask"), h=2.6, w=3.6, buff=0.7), r"what gives a fake away?"),
+                B.Panel(B.pair(B.pic("hist"), B.say_(r"$\neq$", "#FF7A7A"), B.pic("bell"), h=2.2, w=3.0, buff=0.6), r"too smooth, or cut off too sharply"),
+                B.Panel(B.pair(B.say_(r"3714", "#5AC8FA"), B.pic("dice"), h=2.6, w=3.6, buff=0.7), r"last digits that aren't random"),
+                B.Panel(B.pair(B.pic("target"), B.pic("target"), B.pic("target"), h=2.2, w=3.0, buff=0.6), r"results too good, again and again"),
+                B.Panel(B.pair(D.spreadsheet(2.6), D.magnifier(), h=2.6, w=3.6, buff=0.7), r"and the file's own history"),
+            ])
         self.clear_scene()

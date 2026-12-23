@@ -15,22 +15,6 @@ class Hook(VoiceoverScene):
         self.part()
 
     def crimes(self):
-        head = heading(r"Which is worse?")
-        pairs = (
-            (r"arson", r"burglary"), (r"forgery", r"smuggling"), (r"vagrancy", r"bootlegging"),
-        )
-        cards = VGroup()
-        for a, b in pairs:
-            cards.add(VGroup(word_chip(a, color=PERSON, font_size=20, width=2.8), label(r"or", font_size=18, color=GREY_B),
-                             word_chip(b, color=SYMP, font_size=20, width=2.8)).arrange(RIGHT, buff=0.3))
-        cards.arrange(DOWN, buff=0.35).move_to([-3.3, 0.4, 0])
-        rows = rows_of([
-            (r"1927: \ Louis Thurstone asks students, \ for every pair of offences, \ which is the more serious", WHITE),
-            (r"no one can say how serious arson is on a scale; \ everyone can say which of two is worse", PERSON),
-            (r"people disagree, \ and the same person may disagree with themselves: \ the inconsistency is the "
-             r"information", MODEL),
-            (r"from the proportions who choose each side, \ Thurstone derives a scale of seriousness", GOOD),
-        ], 6.0, 20, 0.4).move_to([3.4, -0.1, 0])
         tag = historical_tag(r"Thurstone (1927)")
         with self.voiceover(
             "In 1927 Louis Thurstone, in Chicago, gave students a list of offences. <bookmark mark='a'/> For every "
@@ -40,25 +24,16 @@ class Hook(VoiceoverScene):
             "<bookmark mark='d'/> From the proportions who choose each side, he derived a scale of seriousness: a "
             "number for something that has no units."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag), LaggedStart(*[FadeIn(c) for c in cards], lag_ratio=0.3), run_time=2.0)
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("clipboard"), B.say_(r"1927", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"a list of offences"),
+                B.Panel(B.pair(D.scales(), B.say_(r"?", "#FF7A7A"), h=2.6, w=3.6, buff=0.7), r"which of the two is worse?"),
+                B.Panel(B.pair(B.crossed(B.pic("ruler")), D.scales(), h=2.6, w=3.6, buff=0.7), r"nobody can say how bad; anyone can compare"),
+                B.Panel(B.pair(B.pic("repeat"), B.pic("dice"), h=2.6, w=3.6, buff=0.7), r"people waver, and that's the information"),
+                B.Panel(B.pair(B.donut(0.75, "#FF9F43"), B.arrow(), B.pic("ruler"), h=2.2, w=3.0, buff=0.6), r"from the shares, a scale"),
+            ], tag=tag)
         self.clear_scene()
 
     def idea(self):
-        head = heading(r"From a choice to a number")
-        steps = VGroup()
-        for yr, txt, c in (
-                (r"1927", r"Thurstone: \ each option evokes a fluctuating impression; \ choices follow the larger", PERSON),
-                (r"1959", r"Luce: \ one axiom about choice, \ and a ratio scale follows", MODEL),
-                (r"1974", r"McFadden: \ the same model predicts how people will travel, \ and later wins a Nobel "
-                          r"Prize in economics", GOOD),
-                (r"1982", r"a decoy no one picks changes what people pick: \ the axiom fails, \ and preferences bend "
-                          r"with the menu", AUTH)):
-            steps.add(VGroup(word_chip(yr, color=c, font_size=18, width=1.6), wrapped_label(txt, 10.0, 21, WHITE))
-                      .arrange(RIGHT, buff=0.4))
-        steps.arrange(DOWN, aligned_edge=LEFT, buff=0.45).move_to([0, -0.2, 0])
         with self.voiceover(
             "From those comparisons grew a whole science of choice. <bookmark mark='a'/> Thurstone: each option "
             "evokes a fluctuating impression, and the choice follows the larger. <bookmark mark='b'/> In 1959 Duncan "
@@ -67,10 +42,13 @@ class Hook(VoiceoverScene):
             "economics. <bookmark mark='d'/> And in 1982 a decoy that no one picks was shown to change what people "
             "do pick. The axiom fails, and preferences bend with the menu."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcd", steps):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.scales(), B.pic("graph"), h=2.6, w=3.6, buff=0.7), r"a whole science of choice"),
+                B.Panel(B.pair(B.pic("wave"), D.person(2.2), h=2.6, w=3.6, buff=0.7), r"each option stirs a wavering feeling"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"1959", "#4CD98A")), r"Duncan Luce", size=40), B.named(B.pair(B.say_(r"1", "#4CD98A")), r"axiom", size=40), buff=0.9), r"one simple rule instead"),
+                B.Panel(B.pair(D.car(2.8), B.say_(r"1974", "#B79CFF"), B.pic("seal"), h=2.2, w=3.0, buff=0.6), r"then it predicted how people travel"),
+                B.Panel(B.pair(B.pic("options"), B.say_(r"1982", "#FF9F43"), h=2.6, w=3.6, buff=0.7), r"and a decoy nobody picks broke it"),
+            ])
         self.clear_scene()
 
     def question(self):

@@ -159,7 +159,7 @@ class Bystanders(VoiceoverScene):
             B.storyboard(self, vo, "abcd", [
                 B.Panel(B.pair(D.tv(2.4), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"what does the wider record show?"),
                 B.Panel(B.row(B.pic("forest"), B.named(B.pair(B.say_(r"105", "#FF7A7A")), r"effects", size=40), buff=0.9), r"2011: the effect is real, and moderate"),
-                B.Panel(B.row(D.skyline(3.4), D.tv(2.0), B.named(B.pair(B.say_(r"219", "#4CD98A")), r"real disputes", size=40), buff=0.9), r"2020: then someone checked the cameras"),
+                B.Panel(B.row(B.city(3.4), D.tv(2.0), B.named(B.pair(B.say_(r"219", "#4CD98A")), r"real disputes", size=40), buff=0.9), r"2020: then someone checked the cameras"),
                 B.Panel(B.people(10, "#4CD98A", 1.1, cols=5, lit=range(9)), r"in nine of ten, somebody stepped in"),
                 B.Panel(B.then(B.pair(B.people(5, "#FF9F43"), B.people(5, "#FF9F43")), B.pair(B.pic("hand"))), r"a bigger crowd: less duty each, more help in all"),
             ], tag=tag)

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych45.common import *  # noqa: F403
 
 
@@ -18,21 +21,6 @@ class Cat(VoiceoverScene):
         self.clear_scene()
 
     def algorithm(self):
-        head = heading(r"Four steps, \ repeated")
-        data = (
-            (r"estimate", r"start at the population mean; \ after each answer, \ the posterior mean and SD (chapter 6)",
-             MODEL),
-            (r"choose", r"the unused item with the most information at the current estimate (chapter 5)", PERSON),
-            (r"ask", r"one answer, \ right or wrong", WHITE),
-            (r"stop", r"when the standard error is small enough, \ or the test is long enough", GOOD),
-        )
-        rows = VGroup()
-        for name, how, c in data:
-            rows.add(VGroup(word_chip(name, color=c, font_size=19, width=2.4), wrapped_label(how, 9.4, 22, WHITE))
-                     .arrange(RIGHT, buff=0.4))
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.45).move_to([0, 0.5, 0])
-        foot = wrapped_label(r"each person gets their own test, \ but every score is on one scale, \ because the "
-                             r"items were calibrated first: \ the payoff of chapter 3", 12.0, 22, YOU).move_to([0, -2.4, 0])
         with self.voiceover(
             "An adaptive test is four steps, repeated. <bookmark mark='a'/> Estimate: start at the population mean, "
             "and after each answer, update the posterior. <bookmark mark='b'/> Choose: the unused item with the most "
@@ -41,12 +29,14 @@ class Cat(VoiceoverScene):
             "own test, but every score is on one scale, because the items were calibrated first. It's the payoff of "
             "Rasch's idea."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
-            vo.wait_until("e")
-            self.play(FadeIn(foot))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("repeat"), B.say_(r"4", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"four steps, over and over"),
+                B.Panel(B.pair(D.person(2.2), B.pic("bell"), h=2.6, w=3.6, buff=0.7), r"guess how good you are"),
+                B.Panel(B.pair(B.pic("item_curves"), D.magnifier(), h=2.6, w=3.6, buff=0.7), r"find the question that tells most"),
+                B.Panel(B.pair(B.pic("speech"), B.pic("exam"), h=2.6, w=3.6, buff=0.7), r"ask it"),
+                B.Panel(B.pair(B.pic("shrink"), B.pic("stop_sign"), h=2.6, w=3.6, buff=0.7), r"stop when you're sure enough"),
+                B.Panel(B.pair(B.pic("exam"), B.pic("ruler"), B.pic("exam"), h=2.2, w=3.0, buff=0.6), r"different tests, one scale"),
+            ])
         self.clear_scene()
 
     def compare(self):
@@ -92,23 +82,6 @@ class Cat(VoiceoverScene):
         self.clear_scene()
 
     def exposure(self):
-        d = load("cat")
-        head = heading(r"The costs")
-        data = (
-            (r"exposure", rf"the first item is the most informative at the mean, \ so everyone gets it: \ here "
-                          rf"{100 * d['max_exposure']:.0f}\% of test-takers; \ shared online, \ it is no longer a "
-                          rf"test item", AUTH),
-            (r"control", r"choose at random among the few best items, \ or cap each item's rate (Sympson and "
-                         r"Hetter's method)", MODEL),
-            (r"content", r"a test must also cover its topics: \ the choice is constrained, \ not just most informative",
-             SYMP),
-            (r"calibration", r"a bank of hundreds of items, \ each pre-tested on enough people to know its curve", PERSON),
-        )
-        rows = VGroup()
-        for name, how, c in data:
-            rows.add(VGroup(word_chip(name, color=c, font_size=18, width=2.6), wrapped_label(how, 9.4, 21, WHITE))
-                     .arrange(RIGHT, buff=0.4))
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([0, -0.2, 0])
         with self.voiceover(
             "The costs. <bookmark mark='a'/> Exposure. The first item is the most informative at the mean, so "
             "everyone gets it. Here, every single test-taker. Shared online, it's no longer a test item. "
@@ -117,8 +90,11 @@ class Cat(VoiceoverScene):
             "<bookmark mark='d'/> And it needs a bank of hundreds of items, each pre-tested on enough people to know "
             "its curve."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.price_tag(), B.pic("exam"), h=2.6, w=3.6, buff=0.7), r"what does it cost?"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"$100\%$", "#FF7A7A")), r"get the same first question", size=40), B.pair(B.pic("megaphone"), h=2.3, w=3.2), buff=0.9), r"shared once, it's worthless"),
+                B.Panel(B.pair(B.pic("dice"), B.pic("item_curves"), h=2.6, w=3.6, buff=0.7), r"so draw from the best few"),
+                B.Panel(B.pair(B.pic("options"), B.pic("clipboard"), h=2.6, w=3.6, buff=0.7), r"cover every topic"),
+                B.Panel(B.pair(D.bookshelf(3.0), B.pic("crowd_dots"), h=2.6, w=3.6, buff=0.7), r"and have hundreds of tested questions ready"),
+            ])
         self.clear_scene()

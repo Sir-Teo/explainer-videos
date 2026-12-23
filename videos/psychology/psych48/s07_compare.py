@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych48.common import *  # noqa: F403
 
 
@@ -18,23 +21,6 @@ class Compare(VoiceoverScene):
         self.clear_scene()
 
     def criteria(self):
-        head = heading(r"Four ways to compare")
-        data = (
-            (r"likelihood ratio", r"for nested models: \ twice the gain in log-likelihood, \ against a chi-square", SYMP),
-            (r"AIC and BIC", r"penalize each parameter: \ AIC by 2 (prediction), \ BIC by $\log n$ (finding the "
-                             r"true model, \ if it is among them)", MODEL),
-            (r"cross-validation", r"fit on some trials or people, \ predict the rest: \ the most direct test of "
-                                  r"generalization", GOOD),
-            (r"Bayes factors", r"the evidence for each model averaged over its prior: \ honest about flexibility, \ "
-                               r"sensitive to the prior (\emph{Statistics, Built} Part 28)", PERSON),
-            (r"over a group", r"different people may use different models: \ estimate how common each model is, \ "
-                              r"not just which wins on the pooled data", AUTH),
-        )
-        rows = VGroup()
-        for name, how, c in data:
-            rows.add(VGroup(word_chip(name, color=c, font_size=17, width=3.0), wrapped_label(how, 9.2, 19, WHITE))
-                     .arrange(RIGHT, buff=0.4))
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.34).move_to([0, -0.3, 0])
         with self.voiceover(
             "How to choose among models. <bookmark mark='a'/> For nested models, a likelihood ratio test. "
             "<bookmark mark='b'/> AIC and BIC penalize each parameter, AIC for the sake of prediction, BIC for "
@@ -44,10 +30,14 @@ class Compare(VoiceoverScene):
             "sensitive to the prior. <bookmark mark='e'/> And over a group: different people may use different "
             "models, so estimate how common each model is, not just which wins on the pooled data."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("two_paths"), B.say_(r"?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"how do you choose a model?"),
+                B.Panel(B.pair(B.pic("blocks_tower"), B.say_(r"$\subset$", "#FF7A7A"), B.pic("towers"), h=2.2, w=3.0, buff=0.6), r"one inside the other: test the extra piece"),
+                B.Panel(B.pair(D.price_tag("AIC"), D.price_tag("BIC"), h=2.6, w=3.6, buff=0.7), r"charge a fee for every dial"),
+                B.Panel(B.pair(B.pic("two_docs"), B.pic("crystal"), h=2.6, w=3.6, buff=0.7), r"fit on some, predict the rest"),
+                B.Panel(B.pair(D.scales(), B.pic("bell"), h=2.6, w=3.6, buff=0.7), r"weigh the evidence, but mind the prior"),
+                B.Panel(B.pair(B.people(8, "#48D6C8", cols=4, lit=range(3)), h=3.2, w=6.0), r"and different people may need different models"),
+            ])
         self.clear_scene()
 
     def confusion(self):

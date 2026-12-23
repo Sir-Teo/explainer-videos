@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych39.common import *  # noqa: F403
 
 ROWS = [
@@ -67,31 +70,20 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def tally(self):
-        rows = ledger.rows(part=PART)
-        head = heading(r"Part 39 in the Ledger")
         counts = {}
-        for f in rows:
+        for f in ledger.rows(part=PART):
             counts[f.status] = counts.get(f.status, 0) + 1
         assert counts == {"replicated": 2, "contested": 2, "failed": 1}, counts
-        table = VGroup()
-        for f in rows:
-            chip = word_chip(f.status, color=STATUS_COLOR[f.status], font_size=17, width=3.0)
-            table.add(VGroup(chip, wrapped_label(f.title, 3.8, 18, WHITE)).arrange(RIGHT, buff=0.3))
-        table.arrange(DOWN, aligned_edge=LEFT, buff=0.22).move_to([-3.1, -0.3, 0])
-        rows_ = rows_of([
-            (r"what holds: \ formulas beat clinical judgment, \ and most disorders are dimensions", GOOD),
-            (r"what failed: \ laboratory tests for diagnosis, \ so far", AUTH),
-            (r"what is argued: \ Rosenhan's study, \ and what the p factor means", YOU),
-            (r"diagnosis became reliable by agreement; \ it has not yet become valid by explanation", MODEL),
-        ], 5.4, 21, 0.36).move_to([3.7, -0.3, 0])
         with self.voiceover(
             "The tally. <bookmark mark='a'/> What holds: formulas beat clinical judgment, and most disorders are "
             "dimensions. <bookmark mark='b'/> What failed: laboratory tests for diagnosis, so far. "
             "<bookmark mark='c'/> What's argued: Rosenhan's study, and what the p factor means. "
             "<bookmark mark='d'/> Diagnosis became reliable by agreement. It hasn't yet become valid by explanation."
         ) as vo:
-            self.play(FadeIn(head), LaggedStart(*[FadeIn(t, shift=RIGHT * 0.15) for t in table], lag_ratio=0.3))
-            for m, r in zip("abcd", rows_):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "bcd", [
+                B.Panel(B.pair(B.pic("matrix"), B.pic("bell"), B.pic("shield_check"), h=2.2, w=3.0, buff=0.6), r"formulas, and dimensions: they hold"),
+                B.Panel(B.pair(B.crossed(D.flask(2.4)), h=3.2, w=6.0), r"no blood test for a diagnosis, so far"),
+                B.Panel(B.pair(B.pic("latent"), B.pic("door"), B.say_(r"?", "#4CD98A"), h=2.2, w=3.0, buff=0.6), r"Rosenhan, and the p factor: argued"),
+                B.Panel(B.pair(B.people(2, "#5AC8FA"), B.say_(r"?", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"doctors agree; why it happens is still open"),
+            ])
         self.clear_scene()

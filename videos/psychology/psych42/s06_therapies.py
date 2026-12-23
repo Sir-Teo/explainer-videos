@@ -21,23 +21,6 @@ class Therapies(VoiceoverScene):
         self.clear_scene()
 
     def families(self):
-        head = heading(r"Four families")
-        data = (
-            (r"behavioural", r"change what is done: \ exposure, \ activation, \ reinforcement (Parts 16 and 40)", GOOD),
-            (r"cognitive", r"Beck's cognitive therapy: \ notice, \ test and revise the thoughts that keep distress "
-                           r"going", SYMP),
-            (r"third wave", r"acceptance and commitment therapy, \ mindfulness-based cognitive therapy: \ change one's "
-                            r"relation to thoughts, \ not their content", MODEL),
-            (r"psychodynamic", r"patterns from the past repeated in relationships, \ worked through in the "
-                               r"relationship with the therapist; \ fewer trials, \ some of them positive", PERSON),
-        )
-        rows = VGroup()
-        for what, how, c in data:
-            rows.add(VGroup(word_chip(what, color=c, font_size=18, width=3.4), wrapped_label(how, 8.4, 20, WHITE))
-                     .arrange(RIGHT, buff=0.4))
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([0, 0.1, 0])
-        foot = wrapped_label(r"most trials test cognitive behavioural therapy, \ so its evidence is the largest: \ "
-                             r"more evidence is not the same as more effect", 12.0, 20, YOU).move_to([0, -2.7, 0])
         with self.voiceover(
             "The therapies come in four families. <bookmark mark='a'/> Behavioural therapies change what's done: "
             "exposure, activation, reinforcement, from Parts 16 and 40. <bookmark mark='b'/> Cognitive therapy, "
@@ -49,12 +32,14 @@ class Therapies(VoiceoverScene):
             "cognitive behavioural therapy, so its evidence is the largest. More evidence isn't the same as more "
             "effect."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
-            vo.wait_until("e")
-            self.play(FadeIn(foot))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.say_(r"4", "#5AC8FA"), B.pic("two_chairs"), h=2.6, w=3.6, buff=0.7), r"four families of therapy"),
+                B.Panel(B.pair(B.pic("hand"), B.pic("steps"), h=2.6, w=3.6, buff=0.7), r"behavioural: change what you do"),
+                B.Panel(B.pair(B.pic("cloud_head"), D.magnifier(), h=2.6, w=3.6, buff=0.7), r"cognitive: test the thought"),
+                B.Panel(B.pair(B.pic("cloud_head"), D.person(2.2), h=2.6, w=3.6, buff=0.7), r"third wave: let the thought pass"),
+                B.Panel(B.pair(B.pic("photo"), B.pic("two_chairs"), h=2.6, w=3.6, buff=0.7), r"psychodynamic: old patterns, new room"),
+                B.Panel(B.pair(B.pic("two_docs"), B.say_(r"$\neq$", "#48D6C8"), B.pic("growth_line"), h=2.2, w=3.0, buff=0.6), r"more trials isn't more effect"),
+            ])
         self.clear_scene()
 
     def dbt(self):

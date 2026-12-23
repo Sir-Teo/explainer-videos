@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych37.common import *  # noqa: F403
 
 
@@ -18,22 +21,6 @@ class Dating(VoiceoverScene):
         self.clear_scene()
 
     def stated(self):
-        head = heading(r"The ideal partner, \ and the real one")
-        left = VGroup(word_chip(r"what people say", color=CROWD, font_size=22, width=5.0),
-                      wrapped_label(r"asked about an ideal partner, \ men rated physical attractiveness higher than "
-                                    r"women did, \ and women rated earning prospects higher than men did", 5.0, 19,
-                                    WHITE)).arrange(DOWN, buff=0.3)
-        right = VGroup(word_chip(r"what people do", color=PERSON, font_size=22, width=5.0),
-                       wrapped_label(r"after real speed dates, \ attractiveness and earning prospects predicted "
-                                     r"romantic interest about equally for men and women", 5.0, 19, WHITE)
-                       ).arrange(DOWN, buff=0.3)
-        VGroup(left, right).arrange(RIGHT, buff=0.9, aligned_edge=UP).move_to([0, 0.8, 0])
-        rows = rows_of([
-            (r"Eastwick and Finkel, \ 2008: \ the familiar sex differences in stated preferences did not show up in "
-             r"whom people actually desired", WHITE),
-            (r"Part 35's lesson about introspection, \ in romance: \ people's theories about what attracts them "
-             r"are not a reliable account of what does", YOU),
-        ], 12.0, 21, 0.3).move_to([0, -2.1, 0])
         tag = published_tag(r"Eastwick \& Finkel (2008)")
         with self.voiceover(
             "What do people say they want, and does it predict whom they want? <bookmark mark='a'/> Asked about an "
@@ -45,15 +32,13 @@ class Dating(VoiceoverScene):
             "35's lesson about introspection, in romance. People's theories about what attracts them aren't a "
             "reliable account of what does."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            vo.wait_until("a")
-            self.play(FadeIn(left))
-            vo.wait_until("b")
-            self.play(FadeIn(right))
-            vo.wait_until("c")
-            self.play(FadeIn(rows[0]))
-            vo.wait_until("d")
-            self.play(FadeIn(rows[1]))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("heart"), B.say_(r"?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"does what you say predict whom you like?"),
+                B.Panel(B.pair(B.pic("clipboard"), D.coin_stack(4), B.pic("face"), h=2.2, w=3.0, buff=0.6), r"asked, men say looks and women say prospects"),
+                B.Panel(B.pair(B.people(2, "#FF7AC6"), B.pic("clock"), h=2.6, w=3.6, buff=0.7), r"2008: then they went speed dating"),
+                B.Panel(B.pair(B.pic("face"), B.say_(r"$=$", "#B79CFF"), B.pic("face"), h=2.2, w=3.0, buff=0.6), r"both mattered equally, to both"),
+                B.Panel(B.pair(B.pic("brain"), B.say_(r"?", "#FF9F43"), h=2.6, w=3.6, buff=0.7), r"we have theories about our hearts"),
+            ], tag=tag)
         self.clear_scene()
 
     def variance(self):

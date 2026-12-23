@@ -20,21 +20,6 @@ class Frontier(VoiceoverScene):
         self.clear_scene()
 
     def three(self):
-        head = heading(r"Three frontiers")
-        items = [
-            (r"foundation models of brain activity", r"networks trained on thousands of hours of recordings from many "
-                                                     r"people, \ then adapted to new people and tasks: \ promising, \ "
-                                                     r"and still to be shown better than simple baselines", MODEL),
-            (r"naturalistic stimuli", r"films and stories in place of flashing checkerboards: \ richer data, \ "
-                                      r"analysed with encoding models, \ at the cost of control", PERSON),
-            (r"precision mapping", r"many hours of scanning per person: \ individual maps that differ from the group "
-                                   r"average in where networks lie, \ Part 47's lesson in the brain", GOOD),
-        ]
-        rows = VGroup()
-        for name, what, col in items:
-            rows.add(VGroup(word_chip(name, col, 20, width=4.6), wrapped_label(what, 7.6, 20, WHITE))
-                     .arrange(RIGHT, buff=0.4))
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.5).move_to([0, -0.3, 0])
         with self.voiceover(
             "Three frontiers. <bookmark mark='a'/> Foundation models of brain activity: networks trained on "
             "thousands of hours of recordings from many people, then adapted to new people and new tasks. They're "
@@ -44,10 +29,12 @@ class Frontier(VoiceoverScene):
             "giving individual maps that differ from the group average in where networks lie. It's Part 47's lesson, "
             "in the brain."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abc", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.pair(B.pic("brain"), B.pic("compass"), h=2.6, w=3.6, buff=0.7), r"the brain: three frontiers"),
+                B.Panel(B.pair(B.pic("robot_head"), B.pic("brain"), h=2.6, w=3.6, buff=0.7), r"one model, trained on thousands of hours"),
+                B.Panel(B.pair(D.film_roll(2.2), B.pic("brain"), h=2.6, w=3.6, buff=0.7), r"films, instead of flashing squares"),
+                B.Panel(B.pair(D.person(2.2), B.pic("brain"), B.pic("clock"), h=2.2, w=3.0, buff=0.6), r"and hours on one person's own map"),
+            ])
         self.clear_scene()
 
     def open(self):

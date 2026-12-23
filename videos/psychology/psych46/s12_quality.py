@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+
 from videos.psychology.psych46.common import *  # noqa: F403
 
 
@@ -59,22 +61,6 @@ class Quality(VoiceoverScene):
         self.clear_scene()
 
     def checks(self):
-        head = heading(r"Finding the careless")
-        data = (
-            (r"attention checks", r"``select disagree for this item'': \ catches some, \ annoys others, \ and can "
-                                  r"make attentive people answer differently afterwards", PERSON),
-            (r"response times", r"impossibly fast pages; \ the cheapest flag", MODEL),
-            (r"consistency", r"the same question asked twice, \ or a reversed item answered the same way as its twin",
-             SYMP),
-            (r"bots and fraud", r"duplicate answers, \ copied open text, \ impossible combinations; \ now harder, \ "
-                                r"as language models can write plausible answers", AUTH),
-            (r"rule", r"decide the exclusions before looking at the results (Part 43), \ and report how many", GOOD),
-        )
-        rows = VGroup()
-        for name, how, c in data:
-            rows.add(VGroup(word_chip(name, color=c, font_size=17, width=3.2), wrapped_label(how, 9.0, 19, WHITE))
-                     .arrange(RIGHT, buff=0.4))
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.32).move_to([0, -0.3, 0])
         with self.voiceover(
             "So how are careless respondents found? <bookmark mark='a'/> Attention checks, such as select disagree "
             "for this item. They catch some, annoy others, and can make attentive people answer differently "
@@ -85,10 +71,14 @@ class Quality(VoiceoverScene):
             "<bookmark mark='e'/> And one rule: decide the exclusions before looking at the results, as in Part 43, "
             "and report how many."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("cloud_head"), B.pic("clipboard"), h=2.6, w=3.6, buff=0.7), r"who wasn't really reading?"),
+                B.Panel(B.pair(B.pic("exam"), B.pic("eye"), h=2.6, w=3.6, buff=0.7), r"a trap question: catches some, annoys others"),
+                B.Panel(B.pair(B.pic("clock"), B.pic("bolt"), h=2.6, w=3.6, buff=0.7), r"too fast to have read it"),
+                B.Panel(B.pair(B.pic("speech"), B.pic("repeat"), h=2.6, w=3.6, buff=0.7), r"ask the same thing twice"),
+                B.Panel(B.pair(B.pic("robot_head"), B.pic("two_docs"), h=2.6, w=3.6, buff=0.7), r"and machines that answer like people"),
+                B.Panel(B.pair(B.pic("lock"), B.pic("clipboard"), h=2.6, w=3.6, buff=0.7), r"decide who is out before you look"),
+            ])
         self.clear_scene()
 
     def howmany(self):
