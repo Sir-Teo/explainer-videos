@@ -51,13 +51,13 @@ class Repairs(VoiceoverScene):
             "rises in recessions and falls in booms, which is also why, as chapter ten shows, returns are "
             "predictable over long horizons."
         ) as vo:
-            self.play(FadeIn(a1), FadeIn(a2), FadeIn(tag), FadeIn(side[0]), Create(s_line), run_time=2.5)
+            self.play(FadeIn(a1), FadeIn(tag), FadeIn(side[0]), Create(s_line), run_time=2.5)
             vo.wait_until("a")
             self.play(FadeIn(side[1]))
             vo.wait_until("b")
             self.play(Indicate(s_line, color=WHITE))
             vo.wait_until("c")
-            self.play(Create(p_line), FadeIn(stocks), FadeIn(side[2]), FadeIn(side[3]), FadeIn(side[4]), run_time=2.5)
+            self.play(FadeIn(a2), Create(p_line), FadeIn(stocks), FadeIn(side[2]), FadeIn(side[3]), FadeIn(side[4]), run_time=2.5)
             vo.wait_until("d")
             self.play(Indicate(side[3], color=WHITE))
         self.clear_scene()

@@ -90,13 +90,13 @@ class ExpFamilies(StatsScene):
             f"{say(m0, 2)} is {say(e0, 1)} again. The two derivatives are inverse maps: one carries the natural parameter to "
             f"the mean, the other carries the mean back."
         ) as vo:
-            self.play(FadeIn(A), FadeIn(B), FadeIn(exact_tag(r"exact: \ closed forms")))
+            self.play(FadeIn(A), FadeIn(exact_tag(r"exact: \ closed forms")))
             vo.wait_until("a")
             self.play(FadeIn(side[0]))
             vo.wait_until("b")
             self.play(Create(ca), Create(tan), FadeIn(dot_a), FadeIn(side[1]))
             vo.wait_until("c")
-            self.play(Create(cb), FadeIn(side[2]))
+            self.play(FadeIn(B), Create(cb), FadeIn(side[2]))
             vo.wait_until("d")
             self.play(Create(tb), FadeIn(dot_b), FadeIn(side[3]))
         self.clear_scene()

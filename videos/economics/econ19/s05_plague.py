@@ -49,12 +49,12 @@ class Plague(VoiceoverScene):
             f"{k['1650']['pop'] / 1000:.1f} million by 1650, wages fell back to where they had been before the plague. "
             "The mechanism ran backwards and then forwards again, over three centuries."
         ) as vo:
-            self.play(FadeIn(top), FadeIn(bot), FadeIn(src), FadeIn(band))
+            self.play(FadeIn(top), FadeIn(src), FadeIn(band))
             vo.wait_until("a")
             self.play(Create(cp), run_time=3, rate_func=linear)
             self.play(FadeIn(n1))
             vo.wait_until("b")
-            self.play(Create(cw), run_time=3, rate_func=linear)
+            self.play(FadeIn(bot), Create(cw), run_time=3, rate_func=linear)
             self.play(FadeIn(n2))
             vo.wait_until("c")
             self.play(FadeIn(n3))

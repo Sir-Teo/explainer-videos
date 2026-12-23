@@ -56,11 +56,11 @@ class Origin(VoiceoverScene):
             "it's large compared with the noise at that level, and either way that makes the noticeable "
             "difference a constant fraction."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag), FadeIn(A), FadeIn(B))
+            self.play(FadeIn(head), FadeIn(tag), FadeIn(A))
             vo.wait_until("a")
             self.play(FadeIn(ta), Create(a_b), FadeIn(rows[0]), run_time=2.0)
             vo.wait_until("b")
-            self.play(FadeIn(tb), Create(b_b), FadeIn(rows[1]), run_time=2.0)
+            self.play(FadeIn(B), FadeIn(tb), Create(b_b), FadeIn(rows[1]), run_time=2.0)
             vo.wait_until("c")
             self.play(FadeIn(rows[2]))
         self.clear_scene()

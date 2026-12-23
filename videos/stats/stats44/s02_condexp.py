@@ -151,13 +151,13 @@ class ConditionalExpectation(StatsScene):
             "so the answers differ. This is Borel's paradox: conditioning on an event of probability zero depends on "
             "the family of events it is embedded in, which is exactly what a sigma-algebra specifies."
         ) as vo:
-            self.play(FadeIn(A), FadeIn(B), FadeIn(exact_tag(r"simulated: 2 million uniform points")))
+            self.play(FadeIn(A), FadeIn(exact_tag(r"simulated: 2 million uniform points")))
             vo.wait_until("a")
             self.play(FadeIn(side[0]))
             vo.wait_until("b")
             self.play(FadeIn(bm), Create(cm), FadeIn(side[1]))
             vo.wait_until("c")
-            self.play(FadeIn(be), Create(flat), FadeIn(side[2]))
+            self.play(FadeIn(B), FadeIn(be), Create(flat), FadeIn(side[2]))
             vo.wait_until("d")
             self.play(FadeIn(side[3]))
         self.clear_scene()

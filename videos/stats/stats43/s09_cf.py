@@ -75,7 +75,7 @@ class CharacteristicFunctions(StatsScene):
         ), 12.4, 0.28, [0, -2.3, 0])
         with self.voiceover(
             f"<bookmark mark='a'/> A characteristic function determines its law, and the law can be read back off it. The sum of two uniforms on minus one to one has characteristic function sine t over t, squared: the square, because the variables are independent. <bookmark mark='b'/> In blue, the empirical version from four thousand simulated sums, which converges to it. <bookmark mark='c'/> When the characteristic function is integrable, the inversion formula gives the density directly: one over two pi times the integral of e to the minus i t x times phi. <bookmark mark='d'/> Computed numerically, its maximum error on the displayed grid is about eight ten-thousandths; truncation and quadrature error remain. For any law, a slightly more careful version recovers the probability of every interval whose endpoints carry no atoms, so by pi–lambda, the characteristic function determines the law."       ) as vo:
-            self.play(FadeIn(A), FadeIn(B))
+            self.play(FadeIn(A))
             vo.wait_until("a")
             self.play(Create(phi), FadeIn(side[0]))
             vo.wait_until("b")
@@ -83,7 +83,7 @@ class CharacteristicFunctions(StatsScene):
             vo.wait_until("c")
             self.play(FadeIn(side[2]))
             vo.wait_until("d")
-            self.play(Create(tri), FadeIn(inv), FadeIn(side[3]))
+            self.play(FadeIn(B), Create(tri), FadeIn(inv), FadeIn(side[3]))
         self.clear_scene()
 
     def mgf(self):

@@ -181,11 +181,11 @@ class Principle(StatsScene):
             "a median and twenty-five observations, the bootstrap is rough. For smooth statistics like means and correlations "
             "it does much better."
         ) as vo:
-            self.play(FadeIn(A), FadeIn(B), FadeIn(tag))
+            self.play(FadeIn(A), FadeIn(tag))
             vo.wait_until("a")
             self.play(FadeIn(ta), LaggedStart(*[GrowFromEdge(b_, DOWN) for b_ in hr], lag_ratio=0.02), Create(tr), run_time=1.6)
             vo.wait_until("b")
-            self.play(FadeIn(tb), LaggedStart(*[GrowFromEdge(b_, DOWN) for b_ in hb], lag_ratio=0.02), Create(es), run_time=1.6)
+            self.play(FadeIn(B), FadeIn(tb), LaggedStart(*[GrowFromEdge(b_, DOWN) for b_ in hb], lag_ratio=0.02), Create(es), run_time=1.6)
             vo.wait_until("c")
             self.play(FadeIn(rows[0]))
             vo.wait_until("d")

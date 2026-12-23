@@ -103,11 +103,11 @@ class Hierarchy(VoiceoverScene):
             "communication networks with less. Which matters for chapter sixteen, because a tool that answers "
             "questions is both."
         ) as vo:
-            self.play(FadeIn(ax1), FadeIn(ax2), FadeIn(tag))
+            self.play(FadeIn(ax1), FadeIn(tag))
             vo.wait_until("a")
             self.play(Create(p1), FadeIn(d1), FadeIn(side[0]), FadeIn(side[1]))
             vo.wait_until("c")
-            self.play(Create(p2), FadeIn(d2), FadeIn(side[2]), FadeIn(side[3]))
+            self.play(FadeIn(ax2), Create(p2), FadeIn(d2), FadeIn(side[2]), FadeIn(side[3]))
             vo.wait_until("d")
             self.play(FadeIn(side[4]))
         self.clear_scene()

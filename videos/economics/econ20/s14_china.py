@@ -48,13 +48,13 @@ class China(VoiceoverScene):
             "say that so much accumulation should drive the return on capital down. For fifteen years it did the "
             "opposite: the return rose, through the 1980s and into the 1990s. Only later did it fall."
         ) as vo:
-            self.play(FadeIn(a1), FadeIn(a2), FadeIn(a3), FadeIn(src))
+            self.play(FadeIn(a1), FadeIn(src))
             vo.wait_until("a")
             self.play(Create(l1), FadeIn(rows[0]), run_time=2)
             vo.wait_until("b")
-            self.play(Create(l2), FadeIn(rows[1]), run_time=2)
+            self.play(FadeIn(a2), Create(l2), FadeIn(rows[1]), run_time=2)
             vo.wait_until("c")
-            self.play(Create(l3), FadeIn(rows[2]), run_time=2)
+            self.play(FadeIn(a3), Create(l3), FadeIn(rows[2]), run_time=2)
         self.clear_scene()
 
     def accounting(self):

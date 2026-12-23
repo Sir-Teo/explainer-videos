@@ -67,11 +67,11 @@ class Sufficient(VoiceoverScene):
             f"<bookmark mark='c'/> They agree: the formula crosses zero exactly where welfare peaks, at {100 * S['bstar']:.0f} "
             "percent of the wage. Nothing else about the model was needed."
         ) as vo:
-            self.play(FadeIn(axw), FadeIn(axf), Create(z), FadeIn(tag))
+            self.play(FadeIn(axw), FadeIn(tag))
             vo.wait_until("a")
             self.play(Create(cw), FadeIn(side[0]), run_time=1.5)
             vo.wait_until("b")
-            self.play(Create(cf), FadeIn(side[1]), run_time=1.5)
+            self.play(FadeIn(axf), Create(z), Create(cf), FadeIn(side[1]), run_time=1.5)
             vo.wait_until("c")
             self.play(Create(v1), Create(v2), FadeIn(side[2]))
         self.clear_scene()

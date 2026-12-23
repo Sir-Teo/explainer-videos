@@ -83,7 +83,7 @@ class ClockInside(VoiceoverScene):
             f"<bookmark mark='e'/> Its period is {c['free_period']:.2f} hours. So the clock is real, it's "
             "built in, and it's wrong. It loses about ten minutes a day, and something has to set it."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(src), FadeIn(tag), FadeIn(A), FadeIn(grid), FadeIn(cap), FadeIn(B), Create(wave),
+            self.play(FadeIn(head), FadeIn(src), FadeIn(tag), FadeIn(A), FadeIn(grid), FadeIn(cap), Create(wave),
                       run_time=2.0)
             vo.wait_until("a")
             self.play(FadeIn(rows[0]))
@@ -94,7 +94,7 @@ class ClockInside(VoiceoverScene):
             vo.wait_until("d")
             self.play(FadeIn(ldots, lag_ratio=0.2), run_time=2.0)
             vo.wait_until("e")
-            self.play(FadeIn(ddots, lag_ratio=0.2), FadeIn(lg[0]), run_time=1.5)
+            self.play(FadeIn(B), FadeIn(ddots, lag_ratio=0.2), FadeIn(lg[0]), run_time=1.5)
         self.clear_scene()
 
     def where(self):

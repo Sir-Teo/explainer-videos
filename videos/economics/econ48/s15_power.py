@@ -168,11 +168,11 @@ class Power(VoiceoverScene):
             "Prices that vary through the day are what make batteries and flexible demand pay: buy power at night, "
             "sell or save it at the peak."
         ) as vo:
-            self.play(FadeIn(axL), FadeIn(axR), FadeIn(tag), run_time=1.0)
+            self.play(FadeIn(axL), FadeIn(tag), run_time=1.0)
             vo.wait_until("a")
             self.play(Create(dl), run_time=2.0)
             vo.wait_until("b")
-            self.play(Create(steps), FadeIn(foot), run_time=2.0)
+            self.play(FadeIn(axR), Create(steps), FadeIn(foot), run_time=2.0)
             self.add(dL, dR, read)
             self.play(hr.animate.set_value(22.99), run_time=7.0, rate_func=linear)
             vo.wait_until("c")

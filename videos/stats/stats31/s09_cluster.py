@@ -237,11 +237,11 @@ class Cluster(StatsScene):
             "a region of high density, not a natural kind."
         ) as vo:
             self.add(iris_tag())
-            self.play(FadeIn(A1), FadeIn(A2))
+            self.play(FadeIn(A1))
             vo.wait_until("a")
             self.play(Create(l1), FadeIn(p1), FadeIn(foot[0]))
             vo.wait_until("b")
-            self.play(Create(l2), FadeIn(p2), Create(best), FadeIn(foot[1]))
+            self.play(FadeIn(A2), Create(l2), FadeIn(p2), Create(best), FadeIn(foot[1]))
             vo.wait_until("c")
             self.play(FadeIn(foot[2]))
         self.clear_scene()

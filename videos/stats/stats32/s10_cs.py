@@ -90,11 +90,11 @@ class Compressed(StatsScene):
         ) as vo:
             self.add(seeded_tag())
             vo.wait_until("a")
-            self.play(FadeIn(cap), FadeIn(A1), FadeIn(A2), FadeIn(tr1), FadeIn(tr2))
+            self.play(FadeIn(cap), FadeIn(A1), FadeIn(tr1))
             vo.wait_until("b")
             self.play(Create(s1), FadeIn(r1))
             vo.wait_until("c")
-            self.play(Create(s2), FadeIn(r2))
+            self.play(FadeIn(A2), FadeIn(tr2), Create(s2), FadeIn(r2))
         self.clear_scene()
 
     def nsp(self):

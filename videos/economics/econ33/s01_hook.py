@@ -47,11 +47,11 @@ class Hook(VoiceoverScene):
             "<bookmark mark='d'/> One of the economists, Luis Garicano, answered that at every stage someone was "
             "relying on somebody else, and everyone thought they were doing the right thing."
         ) as vo:
-            self.play(FadeIn(head, shift=DOWN * 0.2), FadeIn(ax), FadeIn(ted_ax), FadeIn(tag))
+            self.play(FadeIn(head, shift=DOWN * 0.2), FadeIn(ax), FadeIn(tag))
             vo.wait_until("a")
             self.play(Create(cs), run_time=2.0)
             vo.wait_until("b")
-            self.play(Create(ted), run_time=2.0)
+            self.play(FadeIn(ted_ax), Create(ted), run_time=2.0)
             vo.wait_until("c")
             self.play(FadeOut(VGroup(ax, ted_ax, cs, ted, tag)), FadeIn(q, scale=1.05), FadeIn(note))
             vo.wait_until("d")

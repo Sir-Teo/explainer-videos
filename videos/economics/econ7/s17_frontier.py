@@ -58,11 +58,11 @@ class Frontier(VoiceoverScene):
             "doubt about the model behaves like extra risk aversion. That's one reason asset-pricing models with "
             "fear of misspecification can explain premia without absurd values of gamma."
         ) as vo:
-            self.play(FadeIn(ax), FadeIn(bx), FadeIn(tag), FadeIn(side[0]))
+            self.play(FadeIn(ax), FadeIn(tag), FadeIn(side[0]))
             vo.wait_until("a")
             self.play(FadeIn(t1), Create(base[0]), FadeIn(bl), Create(c1), FadeIn(side[1]), run_time=2)
             vo.wait_until("b")
-            self.play(FadeIn(t2), Create(base[1]), Create(c2), FadeIn(side[2]), run_time=2)
+            self.play(FadeIn(bx), FadeIn(t2), Create(base[1]), Create(c2), FadeIn(side[2]), run_time=2)
             vo.wait_until("c")
             self.play(FadeIn(side[3]))
         self.clear_scene()

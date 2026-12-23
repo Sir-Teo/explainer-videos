@@ -143,13 +143,13 @@ class RandomVariables(StatsScene):
             "as a push-forward of measure, and chapter seven will use it again to turn convergence of laws into convergence "
             "of random variables."
         ) as vo:
-            self.play(FadeIn(A), FadeIn(B))
+            self.play(FadeIn(A))
             vo.wait_until("a")
             self.play(FadeIn(flat))
             vo.wait_until("b")
             self.play(GrowArrow(arrow))
             vo.wait_until("c")
-            self.play(FadeIn(bars), Create(lim))
+            self.play(FadeIn(B), FadeIn(bars), Create(lim))
             vo.wait_until("d")
             self.play(FadeIn(side))
         self.clear_scene()

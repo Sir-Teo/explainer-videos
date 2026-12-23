@@ -210,7 +210,7 @@ class Exact(StatsScene):
             "same. Fisher's conclusion was that the t-test is justified as an approximation to the randomization test, "
             "in this dataset. Exact design-based validity needs the actual random assignment mechanism and a sharp null; a t approximation is not universally accurate for every data shape."
         ) as vo:
-            self.play(FadeIn(A), Create(zero), FadeIn(bars), FadeIn(sum_t), FadeIn(B))
+            self.play(FadeIn(A), Create(zero), FadeIn(bars), FadeIn(sum_t))
             vo.wait_until("a")
             self.play(FadeIn(rows[0]))
             vo.wait_until("b")
@@ -222,7 +222,7 @@ class Exact(StatsScene):
                           run_time=0.9)
                 self.wait(0.4)
             vo.wait_until("c")
-            self.play(FadeIn(hb, lag_ratio=0.01), run_time=2.0)
+            self.play(FadeIn(B), FadeIn(hb, lag_ratio=0.01), run_time=2.0)
             vo.wait_until("d")
             self.play(Transform(bars, bar_set(diffs)), Transform(sum_t, MathTex(rf"\textstyle\sum = 314", font_size=30, color=OBS).move_to(sum_t)),
                       Create(mark), hot.animate.set_fill(OBS, opacity=0.9))

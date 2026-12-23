@@ -66,13 +66,13 @@ class Outliers(StatsScene):
         with self.voiceover(
             f"<bookmark mark='a'/> What the p-values look like, pooled over twenty random splits of the Wisconsin biopsies. <bookmark mark='b'/> For the {len(pin):,} benign test biopsies, the inliers, the histogram is approximately flat in this fixed-data resplitting experiment: each tenth of the unit interval holds about a tenth of them. <bookmark mark='c'/> For the {len(pout):,} malignant ones, the outliers, {100 * small:.0f} percent sit at p-values of two hundredths or less, near the smallest value a reference set of a hundred and fifty-seven allows, one in a hundred and fifty-eight. <bookmark mark='d'/> A roughly uniform null reference and alternatives concentrated near the minimum: the picture every multiple-testing method of Part thirty-three wants."
         ) as vo:
-            self.play(FadeIn(A), FadeIn(B), FadeIn(museum_tag(r"Wolberg, \ Street \& Mangasarian (1995)")))
+            self.play(FadeIn(A), FadeIn(museum_tag(r"Wolberg, \ Street \& Mangasarian (1995)")))
             vo.wait_until("a")
             self.play(FadeIn(foot[1]))
             vo.wait_until("b")
             self.play(FadeIn(hin, lag_ratio=0.1), Create(flat), run_time=2.0)
             vo.wait_until("c")
-            self.play(FadeIn(hout, lag_ratio=0.1), FadeIn(foot[0]), run_time=2.0)
+            self.play(FadeIn(B), FadeIn(hout, lag_ratio=0.1), FadeIn(foot[0]), run_time=2.0)
             vo.wait_until("d")
             self.play(Indicate(hout[0], color=MISSC))
         self.clear_scene()

@@ -88,11 +88,11 @@ class Info(VoiceoverScene):
             "<bookmark mark='c'/> Five items can sort a crowd roughly, but can't place one person precisely. "
             "<bookmark mark='d'/> The cure is more items where they're needed. That's what an adaptive test does."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag), FadeIn(A), FadeIn(B))
+            self.play(FadeIn(head), FadeIn(tag), FadeIn(A))
             vo.wait_until("a")
             self.play(FadeIn(rows[0]), Create(ti))
             vo.wait_until("b")
-            self.play(FadeIn(rows[1]), Create(se))
+            self.play(FadeIn(B), FadeIn(rows[1]), Create(se))
             vo.wait_until("c")
             self.play(FadeIn(rows[2]))
             vo.wait_until("d")

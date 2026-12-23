@@ -90,7 +90,7 @@ class Adaptive(LectureMixin, StatsScene):
             f"adaptively weighted estimate of the next ladders: bias {100 * d['aw_bias']:.1f} points, more tightly "
             f"concentrated, though still skewed at this size."
         ) as vo:
-            self.play(FadeIn(A), FadeIn(B), Create(t1), Create(t2), FadeIn(simulated_tag(r"simulated")))
+            self.play(FadeIn(A), Create(t1), FadeIn(simulated_tag(r"simulated")))
             vo.wait_until("a")
             self.play(FadeIn(foot[0]))
             vo.wait_until("b")
@@ -98,7 +98,7 @@ class Adaptive(LectureMixin, StatsScene):
             vo.wait_until("c")
             self.play(FadeIn(h1, lag_ratio=0.05), run_time=2.0)
             vo.wait_until("d")
-            self.play(FadeIn(h2, lag_ratio=0.05), FadeIn(foot[1]), run_time=2.0)
+            self.play(FadeIn(B), Create(t2), FadeIn(h2, lag_ratio=0.05), FadeIn(foot[1]), run_time=2.0)
         self.clear_scene()
 
     def clt_fails(self):

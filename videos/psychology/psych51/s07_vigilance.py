@@ -75,13 +75,13 @@ class Vigilance(VoiceoverScene):
             "meta-analysis by Joel See and colleagues found that which one moves depends on the task, and the remedies "
             "differ: rest and aids for sensitivity, feedback and expectations for criterion."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag), FadeIn(A1), FadeIn(A2))
+            self.play(FadeIn(head), FadeIn(tag), FadeIn(A1))
             vo.wait_until("a")
             self.play(FadeIn(rows[0]))
             vo.wait_until("b")
             self.play(FadeIn(rows[1]), Create(cd))
             vo.wait_until("c")
-            self.play(FadeIn(rows[2]), Create(cc))
+            self.play(FadeIn(A2), FadeIn(rows[2]), Create(cc))
             vo.wait_until("d")
             self.play(FadeIn(rows[3]))
         self.clear_scene()

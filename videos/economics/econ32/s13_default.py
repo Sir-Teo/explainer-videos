@@ -72,13 +72,13 @@ class Default(VoiceoverScene):
             "<bookmark mark='d'/> Below the line it repays; above it, it defaults. So defaults happen in recessions, "
             "as in the data."
         ) as vo:
-            self.play(FadeIn(ax), FadeIn(ax2), FadeIn(tag), run_time=0.6)
+            self.play(FadeIn(ax), FadeIn(tag), run_time=0.6)
             vo.wait_until("a")
             self.play(Create(lines["mid"]), FadeIn(k1[1]), run_time=1.5)
             vo.wait_until("b")
             self.play(Create(lines["low"]), Create(lines["high"]), FadeIn(k1[0]), FadeIn(k1[2]), run_time=1.5)
             vo.wait_until("c")
-            self.play(Create(thr), run_time=1.5)
+            self.play(FadeIn(ax2), Create(thr), run_time=1.5)
             vo.wait_until("d")
             self.play(FadeIn(k2))
         self.clear_scene()

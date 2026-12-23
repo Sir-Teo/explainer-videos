@@ -50,10 +50,10 @@ class Cycles(VoiceoverScene):
         ) as vo:
             B.meanwhile(self, vo, "a", picture("capitol > ballot ?"), r"what does an election do to policy?", also=(FadeIn(tag),))
             B.meanwhile(self, vo, "b", picture("calendar > ballot"), r"voters remember the last year best", VOTER)
-            self.play(FadeIn(a1), FadeIn(a2), FadeIn(elect), FadeIn(el), FadeIn(side[0]), run_time=0.8)
+            self.play(FadeIn(a1), FadeIn(elect), FadeIn(el), FadeIn(side[0]), run_time=0.8)
             self.play(Create(u), FadeIn(side[1]), run_time=2.5)
             vo.wait_until("c")
-            self.play(Create(pi), FadeIn(side[2]), run_time=2.5)
+            self.play(FadeIn(a2), Create(pi), FadeIn(side[2]), run_time=2.5)
             vo.wait_until("d")
             self.play(Create(ud), Create(pd), FadeIn(side[3]))
         self.clear_scene()

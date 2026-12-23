@@ -66,14 +66,14 @@ class Relatives(VoiceoverScene):
             "fits most data about as well as diffusion does, and it extends to any number of answers. The "
             "variability between trials, not the noise within them, does the work."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag), FadeIn(A), FadeIn(B))
+            self.play(FadeIn(head), FadeIn(tag), FadeIn(A))
             vo.wait_until("a")
             self.play(FadeIn(rows[0]))
             vo.wait_until("b")
             self.play(FadeIn(band), FadeIn(lab[0]), LaggedStart(*[Create(l_) for l_ in lines], lag_ratio=0.2),
                       FadeIn(rows[1]), run_time=2.5)
             vo.wait_until("c")
-            self.play(Create(thr), FadeIn(lab[1]), FadeIn(h0), FadeIn(h1), Create(f0), Create(f1), FadeIn(rows[2]))
+            self.play(FadeIn(B), Create(thr), FadeIn(lab[1]), FadeIn(h0), FadeIn(h1), Create(f0), Create(f1), FadeIn(rows[2]))
             vo.wait_until("d")
             self.play(FadeIn(rows[3]))
         self.clear_scene()
@@ -167,13 +167,13 @@ class Relatives(VoiceoverScene):
             "fixed bounds, with exceptions in monkeys trained for a long time. Urgency is optimal under some "
             "conditions, and those are not the ones most experiments create."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag), FadeIn(A), FadeIn(B))
+            self.play(FadeIn(head), FadeIn(tag), FadeIn(A))
             vo.wait_until("a")
             self.play(Create(bf), Create(bc), FadeIn(key), FadeIn(rows[0]))
             vo.wait_until("b")
             self.play(FadeIn(rows[1]))
             vo.wait_until("c")
-            self.play(Create(hf), Create(hc), FadeIn(rows[2]))
+            self.play(FadeIn(B), Create(hf), Create(hc), FadeIn(rows[2]))
             vo.wait_until("d")
             self.play(FadeIn(rows[3]))
         self.clear_scene()

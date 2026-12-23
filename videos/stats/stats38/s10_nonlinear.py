@@ -165,9 +165,9 @@ class Nonlinear(StatsScene):
             self.add(macro_tag())
             self.play(FadeIn(A), Create(cg))
             vo.wait_until("b")
-            self.play(FadeIn(B), FadeIn(foot))
+            self.play(FadeIn(foot))
             vo.wait_until("c")
-            self.play(FadeIn(shades), Create(cp))
+            self.play(FadeIn(B), FadeIn(shades), Create(cp))
         self.clear_scene()
 
     def pmcmc(self):

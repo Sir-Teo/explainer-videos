@@ -87,11 +87,11 @@ class Spread(StatsScene):
             "everything up and a third or more of the discoveries were false."
         ) as vo:
             self.add(seeded_tag())
-            self.play(FadeIn(A1), FadeIn(A2), Create(q1), Create(q2))
+            self.play(FadeIn(A1), Create(q1))
             vo.wait_until("a")
             self.play(LaggedStart(*[GrowFromEdge(b, DOWN) for b in h1], lag_ratio=0.03), FadeIn(foot[0]))
             vo.wait_until("b")
-            self.play(LaggedStart(*[GrowFromEdge(b, DOWN) for b in h2], lag_ratio=0.03), FadeIn(foot[1]))
+            self.play(FadeIn(A2), Create(q2), LaggedStart(*[GrowFromEdge(b, DOWN) for b in h2], lag_ratio=0.03), FadeIn(foot[1]))
         self.clear_scene()
 
     def numbers(self):

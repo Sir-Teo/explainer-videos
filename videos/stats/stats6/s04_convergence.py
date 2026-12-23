@@ -95,11 +95,11 @@ class Convergence(StatsScene):
             "Convergence in distribution is a statement about the shape of a histogram, not about the values. That's "
             "exactly what we need to compute probabilities, and nothing more."
         ) as vo:
-            self.play(FadeIn(A), FadeIn(B), FadeIn(tag))
+            self.play(FadeIn(B), FadeIn(tag))
             vo.wait_until("a")
             self.play(FadeIn(h1), FadeIn(h2), FadeIn(rows[0]))
             vo.wait_until("b")
-            self.play(FadeIn(pts, lag_ratio=0.002), FadeIn(rows[1]))
+            self.play(FadeIn(A), FadeIn(pts, lag_ratio=0.002), FadeIn(rows[1]))
             vo.wait_until("c")
             self.play(FadeIn(rows[2]))
         self.clear_scene()

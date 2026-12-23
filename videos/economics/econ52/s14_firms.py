@@ -99,11 +99,11 @@ class Firms(VoiceoverScene):
             "Haltiwanger and his coauthors found in American firm data, where young firms are both the most likely "
             "to die and the fastest to grow."
         ) as vo:
-            self.play(FadeIn(ax1), FadeIn(ax2))
+            self.play(FadeIn(ax1))
             vo.wait_until("a")
             self.play(Create(c1), FadeIn(n1), run_time=1.6)
             vo.wait_until("b")
-            self.play(Create(c2), FadeIn(n2), run_time=1.6)
+            self.play(FadeIn(ax2), Create(c2), FadeIn(n2), run_time=1.6)
             vo.wait_until("c")
             self.play(FadeIn(h))
         self.clear_scene()

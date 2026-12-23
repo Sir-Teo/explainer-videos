@@ -80,11 +80,11 @@ class Discovery(VoiceoverScene):
             "of their first demonstrations used this pair of theories. The saving matters most when each test is "
             "costly, as it is with patients or infants."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag), FadeIn(A1), FadeIn(A2), FadeIn(target))
+            self.play(FadeIn(head), FadeIn(tag), FadeIn(A1))
             vo.wait_until("a")
             self.play(FadeIn(rows[0]), Create(pw), Create(ex), FadeIn(k1), FadeIn(k2), FadeIn(ticks), run_time=2)
             vo.wait_until("b")
-            self.play(FadeIn(rows[1]), Create(fx), run_time=2.5)
+            self.play(FadeIn(A2), FadeIn(target), FadeIn(rows[1]), Create(fx), run_time=2.5)
             vo.wait_until("c")
             self.play(FadeIn(rows[2]), Create(ad), run_time=2.5)
             vo.wait_until("d")

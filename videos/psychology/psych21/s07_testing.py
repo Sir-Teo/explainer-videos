@@ -158,11 +158,11 @@ class Testing(VoiceoverScene):
             "only items with a large margin survive, and those are the ones that were tested. One mechanism gives "
             "both halves of the crossover."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag), FadeIn(A), FadeIn(B), FadeIn(rows[0]))
+            self.play(FadeIn(head), FadeIn(tag), FadeIn(A), FadeIn(rows[0]))
             vo.wait_until("b")
             self.play(FadeIn(hA), FadeIn(rows[1]))
             vo.wait_until("c")
-            self.play(FadeIn(hB), FadeIn(rows[2]), Create(th), FadeIn(thl))
+            self.play(FadeIn(B), FadeIn(hB), FadeIn(rows[2]), Create(th), FadeIn(thl))
             vo.wait_until("d")
             self.play(FadeIn(rows[3]))
             vo.wait_until("e")

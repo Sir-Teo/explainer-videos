@@ -83,11 +83,11 @@ class Misallocation(VoiceoverScene):
             "more than four times as much to gain. "
             "<bookmark mark='c'/> Same people, same plants, same technology: very different output."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(a1), FadeIn(a2), FadeIn(tag))
+            self.play(FadeIn(head), FadeIn(a1), FadeIn(tag))
             vo.wait_until("a")
             self.play(LaggedStart(*[GrowFromEdge(r, DOWN) for r in h1], lag_ratio=0.02), FadeIn(t1), run_time=2)
             vo.wait_until("b")
-            self.play(LaggedStart(*[GrowFromEdge(r, DOWN) for r in h2], lag_ratio=0.02), FadeIn(t2), run_time=2)
+            self.play(FadeIn(a2), LaggedStart(*[GrowFromEdge(r, DOWN) for r in h2], lag_ratio=0.02), FadeIn(t2), run_time=2)
             vo.wait_until("c")
             self.play(Indicate(t2[1]))
         self.clear_scene()

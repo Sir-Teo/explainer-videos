@@ -88,13 +88,13 @@ class Bias(VoiceoverScene):
             "2017 rule, that the bias is proportional to the slope of the squared discrimination threshold, held "
             "across many published data sets."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag), FadeIn(tag2), FadeIn(A1), FadeIn(A2), Create(z))
+            self.play(FadeIn(head), FadeIn(tag), FadeIn(tag2), FadeIn(A1))
             vo.wait_until("a")
             self.play(FadeIn(rows[0]), Create(cp))
             vo.wait_until("b")
             self.play(FadeIn(rows[1]))
             vo.wait_until("c")
-            self.play(FadeIn(rows[2]), Create(cb), run_time=2.0)
+            self.play(FadeIn(A2), Create(z), FadeIn(rows[2]), Create(cb), run_time=2.0)
             for m, r in zip("de", rows[3:]):
                 vo.wait_until(m)
                 self.play(FadeIn(r, shift=RIGHT * 0.15))

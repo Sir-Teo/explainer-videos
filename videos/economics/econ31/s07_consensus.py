@@ -52,12 +52,12 @@ class Consensus(VoiceoverScene):
             "given habits and indexation to match: output first, after a year or more; prices later, and less "
             "surely."
         ) as vo:
-            self.play(FadeIn(axi), FadeIn(axc), FadeIn(zeros), FadeIn(head), FadeIn(tag), run_time=0.6)
+            self.play(FadeIn(axi), FadeIn(zeros[0]), FadeIn(head), FadeIn(tag), run_time=0.6)
             vo.wait_until("b")
             self.play(FadeIn(bi), Create(li), run_time=1.6)
             self.play(FadeIn(n1))
             vo.wait_until("c")
-            self.play(FadeIn(bc), Create(lc), run_time=1.6)
+            self.play(FadeIn(axc), FadeIn(zeros[1]), FadeIn(bc), Create(lc), run_time=1.6)
             self.play(FadeIn(n2))
             vo.wait_until("d")
             self.play(FadeIn(foot))

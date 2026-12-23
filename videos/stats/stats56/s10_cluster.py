@@ -105,13 +105,13 @@ class Clustering(StatsScene):
         with self.voiceover(
             f"<bookmark mark='a'/> Two real data sets in one dimension, each split by two-means. Old Faithful's eruptions split at {say(f['cut'], 2)} minutes into {f['n'][0]} short and {f['n'][1]} long ones. <bookmark mark='b'/> The naive test's P-value is astronomically small, and so is this working-model selective value, consistent with the visible separation. These historical data are not verified Gaussian observations with known variance. <bookmark mark='c'/> Newcomb's passage times, without the two outliers, are one population of repeated measurements, but two-means still splits them, at {say(n['cut'], 1)}. <bookmark mark='d'/> The naive test calls the split hugely significant. The selective test gives a P-value of {say(n['selective'], 2)}: the algorithm alone can create a striking naive comparison. In both historical examples sigma is the overall sample standard deviation, which is not a certified upper bound. These are approximate illustrations; removing Newcomb outliers also changes the analysis."
         ) as vo:
-            self.play(FadeIn(A), FadeIn(B), FadeIn(museum_tag(r"Old Faithful; \ Newcomb (1891)")))
+            self.play(FadeIn(A), FadeIn(museum_tag(r"Old Faithful; \ Newcomb (1891)")))
             vo.wait_until("a")
             self.play(LaggedStart(*[GrowFromEdge(b, DOWN) for b in hf], lag_ratio=0.03), FadeIn(rows[0]), run_time=2.5)
             vo.wait_until("b")
             self.play(FadeIn(rows[1]))
             vo.wait_until("c")
-            self.play(LaggedStart(*[GrowFromEdge(b, DOWN) for b in hn], lag_ratio=0.03), FadeIn(rows[2]), run_time=2.5)
+            self.play(FadeIn(B), LaggedStart(*[GrowFromEdge(b, DOWN) for b in hn], lag_ratio=0.03), FadeIn(rows[2]), run_time=2.5)
             vo.wait_until("d")
             self.play(FadeIn(rows[3]))
         self.clear_scene()

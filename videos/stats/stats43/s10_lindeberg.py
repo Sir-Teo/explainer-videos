@@ -144,11 +144,11 @@ class Lindeberg(StatsScene):
         with self.voiceover(
             f"<bookmark mark='a'/> Here is the condition doing its work. On the left, twenty independent uniforms of equal size: Lindeberg's quantity is zero once n passes twelve, and the standardized sum is normal to within {say(d['equal']['ks'], 3)} in Kolmogorov distance. <bookmark mark='b'/> On the right, twenty random signs whose variances grow like four to the k: the last one alone carries three quarters of the total. <bookmark mark='c'/> At epsilon one half, Lindeberg's quantity tends to three quarters as this array grows, and the sum is no more normal at twenty terms than at two. Read from the largest term down, the signs have sizes that halve each time: they are the binary digits of chapter two, and their finite sum is uniform on a fine lattice and its limiting law is continuous uniform, not normal. This particular dominant-sign construction fails the CLT; dominance alone is not a universal obstruction."
         ) as vo:
-            self.play(FadeIn(A), FadeIn(B), FadeIn(exact_tag(r"simulated: 200,000 sums each")))
+            self.play(FadeIn(A), FadeIn(exact_tag(r"simulated: 200,000 sums each")))
             vo.wait_until("a")
             self.play(FadeIn(ha), Create(na), FadeIn(side[0]))
             vo.wait_until("b")
-            self.play(FadeIn(hb), Create(nb), FadeIn(side[1]))
+            self.play(FadeIn(B), FadeIn(hb), Create(nb), FadeIn(side[1]))
             vo.wait_until("c")
             self.play(FadeIn(side[2]))
         self.clear_scene()

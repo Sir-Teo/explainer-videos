@@ -55,13 +55,13 @@ class Informative(VoiceoverScene):
             "the weather drops out. What is left is Friday's effort, against everyone else's, and Friday's own "
             "luck."
         ) as vo:
-            self.play(FadeIn(top), FadeIn(bot), FadeIn(side[0]), FadeIn(tag))
+            self.play(FadeIn(top), FadeIn(side[0]), FadeIn(tag))
             vo.wait_until("b")
             self.play(Create(lz), FadeIn(k2), FadeIn(side[1]), run_time=2)
             vo.wait_until("c")
             self.play(Create(ly), FadeIn(k1), FadeIn(side[2]), run_time=2)
             vo.wait_until("d")
-            self.play(Create(zero), Create(ld), FadeIn(side[3]), run_time=2)
+            self.play(FadeIn(bot), Create(zero), Create(ld), FadeIn(side[3]), run_time=2)
         self.clear_scene()
 
     def gain(self):

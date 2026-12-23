@@ -50,11 +50,11 @@ class GFC(VoiceoverScene):
             "large enough one to sink the world's financial system. What turned it into a crisis was where the "
             "losses sat."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(ax), FadeIn(ax2), FadeIn(tag))
+            self.play(FadeIn(head), FadeIn(ax), FadeIn(tag))
             vo.wait_until("a")
             self.play(Create(cs), FadeIn(k1), run_time=2.0)
             vo.wait_until("b")
-            self.play(Create(dq), FadeIn(k2), run_time=2.0)
+            self.play(FadeIn(ax2), Create(dq), FadeIn(k2), run_time=2.0)
         self.clear_scene()
 
     def chain(self):

@@ -45,11 +45,11 @@ class Smoothing(VoiceoverScene):
             "<bookmark mark='e'/> Paying as you go would cost the Island "
             f"{100 * (W['ratio'] - 1):.0f} percent more in lost output from taxes. Debt is a shock absorber."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag), FadeIn(ax), FadeIn(ax2), FadeIn(zero2), run_time=0.6)
+            self.play(FadeIn(head), FadeIn(tag), FadeIn(ax2), FadeIn(zero2), run_time=0.6)
             vo.wait_until("a")
             self.play(FadeIn(harm, scale=1.1))
             vo.wait_until("b")
-            self.play(Create(g), FadeIn(k1), harm.animate.set_opacity(0.4), run_time=1.5)
+            self.play(FadeIn(ax), Create(g), FadeIn(k1), harm.animate.set_opacity(0.4), run_time=1.5)
             vo.wait_until("c")
             self.play(Create(tau), FadeIn(k2))
             vo.wait_until("d")

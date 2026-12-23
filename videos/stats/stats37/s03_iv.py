@@ -101,11 +101,11 @@ class Instruments(StatsScene):
         ) as vo:
             self.add(survey_tag())
             vo.wait_until("a")
-            self.play(FadeIn(A), FadeIn(B), FadeIn(foot[0]))
+            self.play(FadeIn(A), FadeIn(foot[0]))
             vo.wait_until("b")
             self.play(FadeIn(b1))
             vo.wait_until("c")
-            self.play(FadeIn(b2))
+            self.play(FadeIn(B), FadeIn(b2))
             vo.wait_until("d")
             self.play(FadeIn(foot[1]))
         self.clear_scene()

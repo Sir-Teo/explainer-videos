@@ -85,13 +85,13 @@ class Counting(StatsScene):
         with self.voiceover(
             f"<bookmark mark='a'/> Two hundred simulated lifetimes with hazard one, censored at random times: {d['events']} events. <bookmark mark='b'/> In blue the count of events, in gold its compensator, the integral of the number still at risk. The two climb together. <bookmark mark='c'/> On the right, their difference, the martingale. It wanders around zero inside plus or minus two times the root of the compensator, an illustrative band rather than a guaranteed ninety-five percent interval. The compensator is the bracket, not a pathwise conditional variance. The martingale ends at {say(d['M'][-1], 1)} after more than a hundred events."
         ) as vo:
-            self.play(FadeIn(A), FadeIn(B), FadeIn(exact_tag(r"simulated: 200 lifetimes")))
+            self.play(FadeIn(A), FadeIn(exact_tag(r"simulated: 200 lifetimes")))
             vo.wait_until("a")
             self.play(FadeIn(side[0]))
             vo.wait_until("b")
             self.play(Create(N), Create(L), FadeIn(side[1]), run_time=2.0)
             vo.wait_until("c")
-            self.play(Create(M), Create(band), FadeIn(side[2]), run_time=2.0)
+            self.play(FadeIn(B), Create(M), Create(band), FadeIn(side[2]), run_time=2.0)
         self.clear_scene()
 
     def aalen(self):

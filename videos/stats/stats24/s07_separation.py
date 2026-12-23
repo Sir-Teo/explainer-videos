@@ -97,11 +97,11 @@ class Separation(StatsScene):
             "enormous, so the Wald test, Part 22's Hauck–Donner effect at its extreme, says the strongest possible effect is "
             "not significant."
         ) as vo:
-            self.play(FadeIn(A), FadeIn(B))
+            self.play(FadeIn(A))
             vo.wait_until("a")
             self.play(Create(pl), FadeIn(rows[0]), run_time=2.0)
             vo.wait_until("b")
-            self.play(Create(pl2), FadeIn(rows[1]))
+            self.play(FadeIn(B), Create(pl2), FadeIn(rows[1]))
             for k, m_ in enumerate("cd"):
                 vo.wait_until(m_)
                 self.play(FadeIn(rows[k + 2]))

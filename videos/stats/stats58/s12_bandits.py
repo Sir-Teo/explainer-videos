@@ -92,7 +92,7 @@ class Bandits(LectureMixin, StatsScene):
             f"{100 * d['alloc'][-1]:.0f} percent of visitors to the better design. That is the earning. The cost, as chapter "
             f"twelve shows, is in what the data can then tell us."
         ) as vo:
-            self.play(FadeIn(A), FadeIn(B), Create(half), FadeIn(simulated_tag(r"the World's A/B platform")))
+            self.play(FadeIn(A), FadeIn(simulated_tag(r"the World's A/B platform")))
             vo.wait_until("a")
             self.play(FadeIn(foot[0]))
             vo.wait_until("b")
@@ -100,7 +100,7 @@ class Bandits(LectureMixin, StatsScene):
             vo.wait_until("c")
             self.play(Create(ts), FadeIn(foot[1]), run_time=2.0)
             vo.wait_until("d")
-            self.play(Create(al), run_time=2.0)
+            self.play(FadeIn(B), Create(half), Create(al), run_time=2.0)
         self.clear_scene()
 
     def lai_robbins(self):

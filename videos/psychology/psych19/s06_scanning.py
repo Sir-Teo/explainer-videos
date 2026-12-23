@@ -149,11 +149,11 @@ class Scanning(VoiceoverScene):
             "Townsend proved this in 1972. A straight line, even a perfect one, cannot tell serial from parallel. "
             "Part 48 returns to models that mimic one another."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(A), FadeIn(B), FadeIn(ptag), Create(ser))
+            self.play(FadeIn(head), FadeIn(A), FadeIn(ptag), Create(ser))
             vo.wait_until("a")
             self.play(Create(par), FadeIn(rows[0]))
             vo.wait_until("b")
             self.play(FadeIn(eq))
             vo.wait_until("c")
-            self.play(Create(lim), FadeIn(key), FadeIn(hs), FadeIn(hl), FadeIn(rows[1]))
+            self.play(FadeIn(B), Create(lim), FadeIn(key), FadeIn(hs), FadeIn(hl), FadeIn(rows[1]))
         self.clear_scene()

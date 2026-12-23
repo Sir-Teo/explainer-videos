@@ -64,11 +64,11 @@ class BOP(VoiceoverScene):
             "what the borrowing paid for, what the debts cost, and what currency they are in. For the United "
             "States, as chapter eleven shows, the answers are unusual."
         ) as vo:
-            self.play(FadeIn(ax), FadeIn(ax2), FadeIn(z1), FadeIn(tag))
+            self.play(FadeIn(ax), FadeIn(z1), FadeIn(tag))
             vo.wait_until("a")
             self.play(Create(ca), FadeIn(k1), run_time=1.8)
             vo.wait_until("b")
-            self.play(Create(ni), FadeIn(k2), run_time=1.8)
+            self.play(FadeIn(ax2), Create(ni), FadeIn(k2), run_time=1.8)
             vo.wait_until("c")
             self.play(Indicate(ni, color=WHITE, scale_factor=1.0))
         self.clear_scene()

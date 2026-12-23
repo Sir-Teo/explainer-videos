@@ -113,13 +113,13 @@ class Institutions(VoiceoverScene):
             f"{np.exp(a['iv']):.1f} times the income for each point. Their published estimate was 0.94. If the "
             "instrument is valid, institutions explain most of the gap between rich and poor former colonies."
         ) as vo:
-            self.play(FadeIn(ax1), FadeIn(ax2), FadeIn(src))
+            self.play(FadeIn(ax1), FadeIn(src))
             vo.wait_until("a")
             self.play(LaggedStart(*[FadeIn(d) for d in d1], lag_ratio=0.02), run_time=2)
             self.play(Create(l1), FadeIn(t1))
             vo.wait_until("b")
             self.play(LaggedStart(*[FadeIn(d) for d in d2], lag_ratio=0.02), run_time=2)
-            self.play(Create(l2), FadeIn(t2[0]))
+            self.play(FadeIn(ax2), Create(l2), FadeIn(t2[0]))
             vo.wait_until("c")
             self.play(Create(l3), FadeIn(t2[1]))
         self.clear_scene()

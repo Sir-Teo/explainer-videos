@@ -157,11 +157,11 @@ class Convexity(StatsScene):
             "observations in two clusters. It has two peaks, one near each cluster, with a valley between. "
             "<bookmark mark='c'/> An algorithm that only looks locally can climb the wrong one."
         ) as vo:
-            self.play(FadeIn(A), FadeIn(B))
+            self.play(FadeIn(A))
             vo.wait_until("a")
             self.play(Create(la), FadeIn(mx), FadeIn(ta))
             vo.wait_until("b")
-            self.play(FadeIn(data), Create(lb), FadeIn(peaks), FadeIn(tb))
+            self.play(FadeIn(B), FadeIn(data), Create(lb), FadeIn(peaks), FadeIn(tb))
             vo.wait_until("c")
             self.play(FadeIn(foot))
         self.clear_scene()

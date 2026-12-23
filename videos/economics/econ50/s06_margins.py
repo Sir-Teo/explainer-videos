@@ -122,11 +122,11 @@ class Margins(VoiceoverScene):
             "the risk falls on those with the least slack; the 2021 law protected low-income families from most "
             "repayment, at a cost to the budget."
         ) as vo:
-            self.play(FadeIn(ax_old), FadeIn(ax_new), FadeIn(ml), FadeIn(sch))
+            self.play(FadeIn(ax_old), FadeIn(sch))
             vo.wait_until("a")
             self.play(GrowFromEdge(b_old[2], DOWN), FadeIn(l_old))
             vo.wait_until("b")
-            self.play(LaggedStart(*[GrowFromEdge(b, DOWN) for b in b_new], lag_ratio=0.15), FadeIn(l_new),
+            self.play(FadeIn(ax_new), FadeIn(ml), LaggedStart(*[GrowFromEdge(b, DOWN) for b in b_new], lag_ratio=0.15), FadeIn(l_new),
                       run_time=2.5)
             vo.wait_until("c")
             self.play(FadeIn(risk, shift=UP * 0.1))

@@ -85,11 +85,11 @@ class Frontier(VoiceoverScene):
             "money it pays with. Whether losses threaten its independence, and how small the balance sheet can "
             "get while reserves stay ample, are open questions."
         ) as vo:
-            self.play(FadeIn(ax), FadeIn(ax2), FadeIn(zero), FadeIn(tag), run_time=0.6)
+            self.play(FadeIn(ax), FadeIn(zero), FadeIn(tag), run_time=0.6)
             vo.wait_until("a")
             self.play(Create(rem), FadeIn(n1), run_time=2)
             vo.wait_until("b")
-            self.play(Create(assets), FadeIn(n2), run_time=2)
+            self.play(FadeIn(ax2), Create(assets), FadeIn(n2), run_time=2)
             vo.wait_until("c")
             self.play(FadeIn(foot))
         self.clear_scene()

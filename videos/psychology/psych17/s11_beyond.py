@@ -102,12 +102,12 @@ class Beyond(VoiceoverScene):
             "<bookmark mark='e'/> The idea had first improved game-playing agents. Here, for once, a trick from "
             "machine learning came back as a discovery about brains."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(A), FadeIn(B), FadeIn(tag), FadeIn(tag2))
+            self.play(FadeIn(head), FadeIn(A), FadeIn(tag), FadeIn(tag2))
             vo.wait_until("a")
             self.play(LaggedStart(*[GrowFromEdge(b, DOWN) for b in bars], lag_ratio=0.2), Create(mean), FadeIn(ml),
                       FadeIn(rows[0]), run_time=2.0)
             vo.wait_until("b")
-            self.play(LaggedStart(*[FadeIn(p, scale=1.5) for p in pts], lag_ratio=0.15), FadeIn(rows[1]),
+            self.play(FadeIn(B), LaggedStart(*[FadeIn(p, scale=1.5) for p in pts], lag_ratio=0.15), FadeIn(rows[1]),
                       run_time=2.0)
             for m, r in zip("cde", rows[2:]):
                 vo.wait_until(m)

@@ -91,11 +91,11 @@ class Wages(VoiceoverScene):
             "median, <bookmark mark='d'/> while the median moved closer to the tenth, as many states raised their "
             "minimum wages and low-wage labour markets tightened after 2020."
         ) as vo:
-            self.play(FadeIn(ax1), FadeIn(ax2), FadeIn(tag))
+            self.play(FadeIn(ax1), FadeIn(tag))
             vo.wait_until("a")
             self.play(Create(l1), FadeIn(n1), run_time=2.0)
             vo.wait_until("b")
-            self.play(Create(l90), FadeIn(k1), run_time=1.5)
+            self.play(FadeIn(ax2), Create(l90), FadeIn(k1), run_time=1.5)
             vo.wait_until("c")
             self.play(Create(l95), FadeIn(k2), run_time=1.5)
             vo.wait_until("d")

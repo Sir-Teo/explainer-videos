@@ -170,11 +170,11 @@ class PlayIt(VoiceoverScene):
             "than it would have been, for ever. A country can save its way to being richer. It cannot save its way "
             "to growing faster for ever."
         ) as vo:
-            self.play(FadeIn(top), FadeIn(bot), Create(stay))
+            self.play(FadeIn(top), Create(stay))
             vo.wait_until("a")
             self.play(FadeIn(side[0]))
             vo.wait_until("b")
-            self.play(Create(up), Create(gl), run_time=3, rate_func=linear)
+            self.play(FadeIn(bot), Create(up), Create(gl), run_time=3, rate_func=linear)
             self.play(FadeIn(side[1]))
             vo.wait_until("c")
             self.play(FadeIn(side[2]))

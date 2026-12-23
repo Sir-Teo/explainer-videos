@@ -117,7 +117,7 @@ class Model(VoiceoverScene):
             "sodium shut and potassium open. A fast process that pushes the voltage up, followed by two "
             "slow ones that bring it down. You can already see the shape of the signal in these curves."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag), FadeIn(A1), FadeIn(A2), Create(rest_line), FadeIn(rest_l))
+            self.play(FadeIn(head), FadeIn(tag), FadeIn(A1), Create(rest_line), FadeIn(rest_l))
             vo.wait_until("a")
             self.play(Create(inf["m"]), FadeIn(leg[0]), run_time=2.0)
             vo.wait_until("b")
@@ -125,7 +125,7 @@ class Model(VoiceoverScene):
             vo.wait_until("c")
             self.play(Create(inf["n"]), FadeIn(leg[2]), run_time=2.0)
             vo.wait_until("d")
-            self.play(LaggedStart(*[Create(tau[k]) for k in "mhn"], lag_ratio=0.5), run_time=4.0)
+            self.play(FadeIn(A2), LaggedStart(*[Create(tau[k]) for k in "mhn"], lag_ratio=0.5), run_time=4.0)
             vo.wait_until("e")
             self.play(FadeIn(end, shift=UP * 0.1))
         self.clear_scene()

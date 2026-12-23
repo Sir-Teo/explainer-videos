@@ -85,13 +85,13 @@ class Fisher(VoiceoverScene):
             f"bank loans were {F['ratio29']:.0f} percent of GDP in 1929 and {F['ratio32']:.0f} percent in 1932. "
             "Four years of painful repayment had left the economy as indebted as before."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(ax), FadeIn(ax2), FadeIn(tag))
+            self.play(FadeIn(head), FadeIn(ax), FadeIn(tag))
             vo.wait_until("a")
             self.play(Create(ln["loans"]), FadeIn(key[0]), run_time=1.5)
             vo.wait_until("b")
             self.play(Create(ln["gdp"]), Create(ln["cpi"]), FadeIn(key[1:]), run_time=1.5)
             vo.wait_until("c")
-            self.play(Create(ratio), FadeIn(k2), run_time=1.8)
+            self.play(FadeIn(ax2), Create(ratio), FadeIn(k2), run_time=1.8)
         self.clear_scene()
 
     def banks(self):

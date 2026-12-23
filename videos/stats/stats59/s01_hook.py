@@ -149,13 +149,13 @@ class Hook(LectureMixin, StatsScene):
             f"statistic by Sur and Candès's factor, {say(d['factor'], 3)}, and the histogram is closer to uniform, with finite-sample and Monte Carlo error: "
             f"{100 * d['size_rescaled']:.1f} percent below five percent."
         ) as vo:
-            self.play(FadeIn(A), FadeIn(B), Create(f1), Create(f2), FadeIn(simulated_tag(r"simulated")))
+            self.play(FadeIn(A), Create(f1), FadeIn(simulated_tag(r"simulated")))
             vo.wait_until("a")
             self.play(FadeIn(foot[0]))
             vo.wait_until("b")
             self.play(FadeIn(h1, lag_ratio=0.05), run_time=2.0)
             vo.wait_until("c")
-            self.play(FadeIn(h2, lag_ratio=0.05), FadeIn(foot[1]), run_time=2.0)
+            self.play(FadeIn(B), Create(f2), FadeIn(h2, lag_ratio=0.05), FadeIn(foot[1]), run_time=2.0)
         self.clear_scene()
 
     def board(self):

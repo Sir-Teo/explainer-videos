@@ -109,12 +109,12 @@ class Mirrlees(VoiceoverScene):
             "average, towards one at the top, whose extra dollars society values least. The product of falling B "
             "and rising C is the shape of the optimal schedule, chapter seven's subject."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(axb), FadeIn(axc), FadeIn(tag), run_time=1.0)
+            self.play(FadeIn(head), FadeIn(axb), FadeIn(tag), run_time=1.0)
             self.play(Create(lb), run_time=2.5)
             vo.wait_until("a")
             self.play(Indicate(lb, color=WHITE, scale_factor=1.02))
             vo.wait_until("b")
             self.play(Create(tail), FadeIn(nb))
             vo.wait_until("c")
-            self.play(Create(lc), run_time=2.0)
+            self.play(FadeIn(axc), Create(lc), run_time=2.0)
         self.clear_scene()

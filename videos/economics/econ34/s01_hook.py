@@ -77,13 +77,13 @@ class Hook(VoiceoverScene):
             f"down from {S['i_uk_aug92']:.0f} percent to {S['i_uk_feb93']:.0f}. <bookmark mark='e'/> The "
             "speculators, George Soros most famously, did not cause the contradiction. They found it."
         ) as vo:
-            self.play(FadeIn(ax), FadeIn(ax2), FadeIn(tag))
+            self.play(FadeIn(ax), FadeIn(tag))
             vo.wait_until("a")
             self.play(FadeIn(bandr), Create(central), FadeIn(k1[0]))
             vo.wait_until("b")
             self.play(Create(line), run_time=2.0)
             vo.wait_until("c")
-            self.play(Create(res), FadeIn(k2), run_time=1.6)
+            self.play(FadeIn(ax2), Create(res), FadeIn(k2), run_time=1.6)
             vo.wait_until("d")
             self.play(FadeIn(k1[1]), Indicate(line, color=WHITE, scale_factor=1.0))
             vo.wait_until("e")

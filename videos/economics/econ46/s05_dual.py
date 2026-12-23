@@ -75,11 +75,11 @@ class Dual(VoiceoverScene):
             "rises, and the gains of growth begin to reach workers. Many economists have asked whether China passed "
             "its own turning point in the 2000s, when factory wages there began to climb fast."
         ) as vo:
-            self.play(FadeIn(a1), FadeIn(a2), FadeIn(tag), Create(sur), FadeIn(sl), run_time=1.0)
+            self.play(FadeIn(a1), FadeIn(tag), Create(sur), FadeIn(sl), run_time=1.0)
             vo.wait_until("a")
             self.play(Create(e), run_time=3.0)
             vo.wait_until("b")
-            self.play(Create(w), run_time=3.0)
+            self.play(FadeIn(a2), Create(w), run_time=3.0)
             vo.wait_until("c")
             self.play(Create(tp), FadeIn(tl))
             vo.wait_until("d")

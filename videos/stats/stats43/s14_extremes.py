@@ -180,11 +180,11 @@ class Extremes(StatsScene):
         with self.voiceover(
             f"<bookmark mark='a'/> Real maxima. Stuart Coles's standard example: the highest sea level each year at Port Pirie, in South Australia, sixty-five years from 1923. <bookmark mark='b'/> Each point is already a maximum over a year of tides, so a stationary block-maximum model motivates a GEV approximation if the domain-of-attraction and dependence conditions hold. Annual maxima alone do not guarantee this; the fitted curve is an illustrative model, not a goodness-of-fit proof. The fitted shape xi is {say(d['xi'], 2)}, close to the Gumbel case. <bookmark mark='c'/> The fitted level with one percent annual exceedance probability, the hundred-year return level that engineers design sea walls for, is {say(d['rl100'], 2)} metres under an iid stationary fitted law, and {say(d['rl100_gumbel'], 2)} under a pure Gumbel. A return level is an uncertain model estimate, not a guarantee about the next hundred years. The record, in 1934, was {say(d['pp_max'], 2)}. Part six's Dutch dikes were designed this way, with the theorem behind them."
         ) as vo:
-            self.play(FadeIn(A), FadeIn(B), FadeIn(museum_tag(r"Port Pirie: \ Coles (2001)")))
+            self.play(FadeIn(A), FadeIn(museum_tag(r"Port Pirie: \ Coles (2001)")))
             vo.wait_until("a")
             self.play(FadeIn(dots), FadeIn(side[0]))
             vo.wait_until("b")
-            self.play(FadeIn(ecdf), Create(fit), FadeIn(side[1]))
+            self.play(FadeIn(B), FadeIn(ecdf), Create(fit), FadeIn(side[1]))
             vo.wait_until("c")
             self.play(Create(rl), FadeIn(side[2]))
         self.clear_scene()

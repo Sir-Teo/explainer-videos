@@ -53,13 +53,13 @@ class Tipping(VoiceoverScene):
             "<bookmark mark='d'/> Marten Scheffer and colleagues found the signature before transitions in lakes, "
             "climates and fisheries. In 2014 Ingrid van de Leemput and colleagues looked for it in mood."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag), FadeIn(A), FadeIn(B), Create(cx), FadeIn(tip))
+            self.play(FadeIn(head), FadeIn(tag), FadeIn(A), Create(cx), FadeIn(tip))
             vo.wait_until("a")
             self.play(FadeIn(rows[0]))
             vo.wait_until("b")
             self.play(FadeIn(rows[1]))
             vo.wait_until("c")
-            self.play(FadeIn(rows[2]), Create(ca))
+            self.play(FadeIn(B), FadeIn(rows[2]), Create(ca))
             vo.wait_until("d")
             self.play(FadeIn(rows[3]))
         self.clear_scene()

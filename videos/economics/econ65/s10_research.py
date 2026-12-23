@@ -72,13 +72,13 @@ class Research(VoiceoverScene):
             "falls back. This is William Baumol's cost disease, from 1967, in the laboratory: the tasks that are "
             "hard to improve end up determining the pace."
         ) as vo:
-            self.play(FadeIn(axl), FadeIn(axr), FadeIn(head), FadeIn(tag))
+            self.play(FadeIn(axl), FadeIn(head), FadeIn(tag))
             vo.wait_until("a")
             self.play(Write(eqn))
             vo.wait_until("b")
             self.play(Create(gl), run_time=2.2)
             vo.wait_until("c")
-            self.play(Create(sl), run_time=2.2)
+            self.play(FadeIn(axr), Create(sl), run_time=2.2)
             vo.wait_until("d")
             self.play(Indicate(sl, color=WORK, scale_factor=1.0))
         self.clear_scene()

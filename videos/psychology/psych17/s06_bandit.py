@@ -121,13 +121,13 @@ class Bandit(VoiceoverScene):
             "routine in computational psychiatry, where fitted parameters are compared between patients and "
             "controls. A difference in a parameter that can't be recovered is a difference in noise."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(A), FadeIn(B), Create(da), Create(db), FadeIn(tag))
+            self.play(FadeIn(head), FadeIn(A), Create(da), FadeIn(tag))
             vo.wait_until("a")
             self.play(FadeIn(rows[0]))
             vo.wait_until("b")
             self.play(LaggedStart(*[FadeIn(p) for p in pa], lag_ratio=0.05), FadeIn(rows[1]), run_time=2.0)
             vo.wait_until("c")
-            self.play(LaggedStart(*[FadeIn(p) for p in pb], lag_ratio=0.05), FadeIn(rows[2]), run_time=2.0)
+            self.play(FadeIn(B), Create(db), LaggedStart(*[FadeIn(p) for p in pb], lag_ratio=0.05), FadeIn(rows[2]), run_time=2.0)
             vo.wait_until("d")
             self.play(FadeIn(rows[3]))
         self.clear_scene()

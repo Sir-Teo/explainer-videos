@@ -128,12 +128,12 @@ class OnYou(VoiceoverScene):
             "times lean. There's a hump, and then a long tail of slow responses. That tail is a clue about what "
             "deciding is, and all of Part 25 is spent on it."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(top), FadeIn(bot), FadeIn(tag), FadeIn(src))
+            self.play(FadeIn(head), FadeIn(top), FadeIn(tag), FadeIn(src))
             vo.wait_until("a")
             self.play(Create(simple), FadeIn(s_lab))
             self.play(Create(published), FadeIn(pub_lab))
             vo.wait_until("b")
-            self.play(FadeIn(bars, lag_ratio=0.05), FadeIn(c_lab), run_time=2.0)
+            self.play(FadeIn(bot), FadeIn(bars, lag_ratio=0.05), FadeIn(c_lab), run_time=2.0)
             vo.wait_until("c")
             self.play(Create(normal), FadeIn(n_lab), GrowArrow(n_arrow))
             vo.wait_until("d")

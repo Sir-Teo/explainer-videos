@@ -83,11 +83,11 @@ class Accelerator(VoiceoverScene):
             "Modigliani and Miller benchmark of Part twenty-three. With the friction, a firm's balance sheet is "
             "part of the economy's machinery."
         ) as vo:
-            self.play(FadeIn(ax), FadeIn(ax2), FadeIn(tag))
+            self.play(FadeIn(ax), FadeIn(tag))
             vo.wait_until("a")
             self.play(Create(curve), FadeIn(k1), run_time=1.6)
             vo.wait_until("b")
-            self.play(Create(dem), Create(sup), FadeIn(k2[:2]), FadeIn(e0), run_time=1.6)
+            self.play(FadeIn(ax2), Create(dem), Create(sup), FadeIn(k2[:2]), FadeIn(e0), run_time=1.6)
             vo.wait_until("c")
             self.play(Create(sup2), FadeIn(k2[2]), FadeIn(e1), run_time=1.6)
             vo.wait_until("d")

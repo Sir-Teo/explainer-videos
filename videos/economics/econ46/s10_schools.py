@@ -99,11 +99,11 @@ class Schools(VoiceoverScene):
             "ran from about seven to eleven percent, and a recent reanalysis by David Roodman argues their "
             "uncertainty was understated. Chapter fourteen adds both to the dial."
         ) as vo:
-            self.play(FadeIn(a1), FadeIn(a2), FadeIn(tag), run_time=1.0)
+            self.play(FadeIn(a1), FadeIn(tag), run_time=1.0)
             vo.wait_until("a")
             self.play(LaggedStart(*[FadeIn(p) for p in p1], lag_ratio=0.004), Create(f1), FadeIn(l1), run_time=2.5)
             vo.wait_until("b")
-            self.play(LaggedStart(*[FadeIn(p) for p in p2], lag_ratio=0.004), Create(f2), FadeIn(l2), run_time=2.5)
+            self.play(FadeIn(a2), LaggedStart(*[FadeIn(p) for p in p2], lag_ratio=0.004), Create(f2), FadeIn(l2), run_time=2.5)
             vo.wait_until("c")
             self.play(Write(wald), FadeIn(wl))
         self.clear_scene()

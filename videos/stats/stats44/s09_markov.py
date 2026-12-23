@@ -129,11 +129,11 @@ class MarkovChains(StatsScene):
         with self.voiceover(
             f"<bookmark mark='a'/> A random-walk Metropolis chain for a standard normal, with small steps: {100 * d['accept']:.0f} percent are accepted, and the trace wanders slowly. <bookmark mark='b'/> Its autocorrelations decay over dozens of lags; a positive-lag truncation through lag sixty gives an approximate autocorrelation time of {d['tau']:.0f}. <bookmark mark='c'/> From two hundred thousand iterations, the standard error of the mean by the independent-draws formula is {say(d['se_iid'], 4)}; thirty finite batches give the approximate standard error {say(d['se_bm'], 4)}, and the autocorrelation correction {say(d['se_tau'], 4)}. <bookmark mark='d'/> Ignoring the dependence understates this estimated error about five-fold. These finite-batch and truncated autocorrelation estimates are approximate; consistency of batch means requires both batch length and the number of batches to grow."
         ) as vo:
-            self.play(FadeIn(A), FadeIn(B))
+            self.play(FadeIn(A))
             vo.wait_until("a")
             self.play(Create(tl), FadeIn(side[0]), run_time=2.0)
             vo.wait_until("b")
-            self.play(FadeIn(bars), FadeIn(side[1]))
+            self.play(FadeIn(B), FadeIn(bars), FadeIn(side[1]))
             vo.wait_until("c")
             self.play(FadeIn(side[2]))
             vo.wait_until("d")
