@@ -12,24 +12,19 @@ class Scheduler(VoiceoverScene):
         self.budget()
 
     def history(self):
-        chips_section(self, r"From boxes to models", [
-            (r"Leitner's boxes", r"1970s: \ flashcards move up a box when recalled, \ back to the first when not; \ "
-                                 r"higher boxes are reviewed less often", GREY_B),
-            (r"SM-2", r"Piotr Wo\'zniak's 1987 algorithm: \ each card's interval multiplied by an ease factor after "
-                      r"each review; \ still inside many flashcard apps", MODEL),
-            (r"half-life regression", r"Settles and Meeder, \ 2016: \ a model learned from millions of learners' "
-                                      r"reviews predicts each word's half-life (Part 21)", PERSON),
-            (r"optimal control", r"choose the review times that maximize what will be remembered when it is "
-                                 r"needed, \ under a memory model", GOOD),
-        ], "Spaced repetition began with boxes. <bookmark mark='a'/> In Sebastian Leitner's system of the "
+        board_section(self, [
+            ("carton > carton > carton", r"Leitner's boxes", GREY_B),
+            ("options repeat", r"SM-2", MODEL),
+            ("growth_line p10", r"half-life regression", PERSON),
+            ("calendar target", r"optimal control", GOOD),
+        ], narration="Spaced repetition began with boxes. <bookmark mark='a'/> In Sebastian Leitner's system of the "
            "nineteen seventies, a flashcard moves up a box when it's recalled and back to the first when it isn't, "
            "and higher boxes are reviewed less often. <bookmark mark='b'/> In 1987 Piotr Wozniak's SM-2 algorithm "
            "multiplied each card's interval by an ease factor after each review. It still runs inside many "
            "flashcard apps. <bookmark mark='c'/> In 2016 Burr Settles and Brendan Meeder fitted half-life "
            "regression to millions of learners' reviews, predicting each word's half-life, as Part 21 showed. "
            "<bookmark mark='d'/> And the frontier treats it as optimal control: choose the review times that "
-           "maximize what will be remembered when it's needed, under a memory model.",
-           chip_w=3.8, text_w=8.4, tag=published_tag(r"Settles \& Meeder (2016)"))
+           "maximize what will be remembered when it's needed, under a memory model.", tag=published_tag(r"Settles \& Meeder (2016)"))
 
     def race(self):
         d = load("policies")

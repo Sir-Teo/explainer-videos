@@ -54,19 +54,14 @@ class Resource(VoiceoverScene):
         self.clear_scene()
 
     def idea(self):
-        chips_section(self, r"Optimal use of limited computation", [
-            (r"the idea", r"Lieder and Griffiths, \ 2020: \ the best strategy given the cost of thinking, \ not the "
-                          r"best answer given unlimited time", MODEL),
-            (r"heuristics", r"anchoring and adjusting, \ or taking the best cue (Part 26), \ can be rational when "
-                            r"thinking is costly", PERSON),
-            (r"a test", r"people shift strategies when costs and stakes change, \ in the direction the analysis "
-                        r"predicts", GOOD),
-            (r"the risk", r"with costs chosen freely, \ any behaviour is resource-rational: \ the costs must be "
-                          r"measured too", AUTH),
-        ], "Resource rationality makes this general. <bookmark mark='a'/> Falk Lieder and Thomas Griffiths define it "
+        board_section(self, [
+            ("brain clock coin", r"the idea", MODEL),
+            ("anchor star", r"heuristics", PERSON),
+            ("coin > two_paths", r"a test", GOOD),
+            ("price_tag ?", r"the risk", AUTH),
+        ], narration="Resource rationality makes this general. <bookmark mark='a'/> Falk Lieder and Thomas Griffiths define it "
            "as the best strategy given the cost of thinking, not the best answer given unlimited time. "
            "<bookmark mark='b'/> Heuristics such as anchoring and adjusting, or taking the best cue from Part 26, can "
            "be rational when thinking is costly. <bookmark mark='c'/> A test: people shift strategies when costs and "
            "stakes change, in the direction the analysis predicts. <bookmark mark='d'/> And the risk is the same as "
-           "before: with costs chosen freely, any behaviour is resource-rational, so the costs must be measured too.",
-           tag=published_tag(r"Lieder \& Griffiths (2020)"))
+           "before: with costs chosen freely, any behaviour is resource-rational, so the costs must be measured too.", tag=published_tag(r"Lieder \& Griffiths (2020)"))

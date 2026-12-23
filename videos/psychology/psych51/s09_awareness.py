@@ -11,17 +11,15 @@ class Awareness(VoiceoverScene):
         self.measure()
 
     def levels(self):
-        chips_section(self, r"Three levels", [
-            (r"1. \ perceive", r"notice the elements: \ the airspeed, \ the other aircraft, \ the warning light", PERSON),
-            (r"2. \ comprehend", r"put them together: \ what does this pattern mean for my goals?", MODEL),
-            (r"3. \ project", r"say what happens next: \ where will that aircraft be in two minutes?", GOOD),
-        ], "What does an operator need to know, right now? Mica Endsley's answer in 1995 has three levels. "
+        board_section(self, [
+            ("eye gauge_face", r"1. \ perceive", PERSON),
+            ("gauge_face > brain", r"2. \ comprehend", MODEL),
+            ("plane > crystal", r"3. \ project", GOOD),
+        ], narration="What does an operator need to know, right now? Mica Endsley's answer in 1995 has three levels. "
            "<bookmark mark='a'/> Level one: perceive the elements, like the airspeed, the other aircraft, the warning "
            "light. <bookmark mark='b'/> Level two: comprehend them together. What does this pattern mean for my "
            "goals? <bookmark mark='c'/> And level three: project. Where will that aircraft be in two minutes? An "
-           "expert's advantage lives mostly at levels two and three, in Part 24's chunks and schemas.",
-           foot=r"Parts 18, \ 19 and 24 in one sentence: \ what is attended, \ held, \ and understood",
-           tag=published_tag(r"Endsley (1995)"))
+           "expert's advantage lives mostly at levels two and three, in Part 24's chunks and schemas.", tag=published_tag(r"Endsley (1995)"))
 
     def errors(self):
         head = heading(r"Where awareness fails")
@@ -60,20 +58,15 @@ class Awareness(VoiceoverScene):
         self.clear_scene()
 
     def measure(self):
-        chips_section(self, r"Measuring awareness", [
-            (r"SAGAT", r"freeze the simulator, \ blank the displays, \ ask questions at all three levels, \ and score "
-                       r"the answers against the simulator's truth", MODEL),
-            (r"SPAM", r"ask while the task runs, \ displays visible: \ the time to answer measures how ready the "
-                      r"knowledge was", PERSON),
-            (r"SART", r"self-ratings after the run: \ they track confidence, \ which Part 25 showed is a different "
-                      r"thing", AUTH),
-            (r"the critique", r"``lost awareness'' can become a label for blame after the fact (Dekker); \ the "
-                              r"measure is useful only if it was taken before anyone knew the outcome", YOU),
-        ], "How is awareness measured? <bookmark mark='a'/> The freeze probe, SAGAT: stop the simulator, blank the "
+        board_section(self, [
+            ("!tv exam", r"freeze, blank the screens, and ask", MODEL),
+            ("speech clock", r"ask during the task, and time the answer", PERSON),
+            ("person gauge_face ?", r"rate yourself: that's confidence", AUTH),
+            ("gavel person", r"don't use it for blame afterwards", YOU),
+        ], narration="How is awareness measured? <bookmark mark='a'/> The freeze probe, SAGAT: stop the simulator, blank the "
            "displays, ask questions at all three levels, and score the answers against the simulator's truth. "
            "<bookmark mark='b'/> Online probes, SPAM: ask while the task runs, with the displays visible, and use the "
            "time to answer as a measure of how ready the knowledge was. <bookmark mark='c'/> Self-ratings, SART, after "
            "the run. They track confidence, and Part 25 showed that confidence is a different thing. "
            "<bookmark mark='d'/> And a critique. Lost awareness can become a label for blame after the fact, as Sidney "
-           "Dekker warns. The measure is useful only when it was taken before anyone knew the outcome.",
-           chip_w=2.8, text_w=9.2)
+           "Dekker warns. The measure is useful only when it was taken before anyone knew the outcome.")

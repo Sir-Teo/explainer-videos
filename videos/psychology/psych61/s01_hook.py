@@ -57,16 +57,16 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def question(self):
-        rows_section(self, r"Today: \ what would psychology look like if it were designed today?", [
-            (r"prediction, \ explanation, \ and how to have both", SYMP),
-            (r"bigger teams, \ bigger and broader samples", MODEL),
-            (r"experiments as spaces, \ theories as code, \ machines that help find theories", PERSON),
-            (r"a model of the research community itself, \ and the proposals ranked by evidence", GOOD),
-        ], "So this part asks: what would psychology look like if it were designed today? <bookmark mark='a'/> "
+        board_section(self, [
+            ("crystal bulb", r"prediction, explanation, or both", SYMP),
+            ("p10 world", r"bigger teams, broader samples", MODEL),
+            ("map_dots robot_head", r"experiments as maps, theories as code", PERSON),
+            ("flask trophy ?", r"and a model of the scientists themselves", GOOD),
+        ], narration="So this part asks: what would psychology look like if it were designed today? <bookmark mark='a'/> "
            "Prediction, explanation, and how to have both. <bookmark mark='b'/> Bigger teams, and bigger and broader "
            "samples. <bookmark mark='c'/> Experiments designed as spaces instead of points, theories written as code, "
            "and machines that help find theories. <bookmark mark='d'/> A model of the research community itself, and "
-           "the proposals ranked by the evidence that they work.", font_size=27, buff=0.48)
+           "the proposals ranked by the evidence that they work.")
 
     def part(self):
         head = VGroup(label(r"Part 61", font_size=34, color=GREY_B), label(r"The Next Psychology", font_size=56))

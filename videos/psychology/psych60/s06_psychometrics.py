@@ -11,13 +11,12 @@ class Psychometrics(VoiceoverScene):
         self.size()
 
     def validity(self):
-        chips_section(self, r"A benchmark is a test", [
-            (r"construct", r"what does the score stand for: \ ``reasoning'', \ ``knowledge'', \ ``safety''? \ "
-                           r"Part 3's construct validity", MODEL),
-            (r"reliability", r"would the ranking survive another sample of items?", PERSON),
-            (r"saturation", r"once every model scores near the top, \ the test no longer separates them", AUTH),
-            (r"Goodhart", r"a score that becomes a target stops measuring what it did", SYMP),
-        ], "Is a benchmark a good test? It is a test, so ask Part 3's questions. <bookmark mark='a'/> The construct: "
+        board_section(self, [
+            ("trophy ? brain", r"construct", MODEL),
+            ("repeat trophy", r"reliability", PERSON),
+            ("bars_cell star", r"saturation", AUTH),
+            ("target mask", r"Goodhart", SYMP),
+        ], narration="Is a benchmark a good test? It is a test, so ask Part 3's questions. <bookmark mark='a'/> The construct: "
            "what does the score stand for? Reasoning, knowledge, safety? <bookmark mark='b'/> Reliability: would the "
            "ranking survive another sample of items? <bookmark mark='c'/> Saturation: once every model scores near "
            "the top, the test no longer separates them. <bookmark mark='d'/> And Goodhart's law: a score that becomes "
@@ -62,13 +61,12 @@ class Psychometrics(VoiceoverScene):
 
     def size(self):
         d = load("separate")
-        rows_section(self, r"How many items to tell two models apart?", [
-            (r"two models near 70\% accuracy, \ 3 points apart; \ 5\% significance, \ 80\% power", WHITE),
-            (rf"scored on separate items: \ about {num(round(d['independent'], -2))} items", AUTH),
-            (rf"paired on the same items, \ with correlated item scores: \ about {num(round(d['paired'], -2))}", GOOD),
-            (r"many leaderboards separate models by less than their items can resolve; \ report intervals, \ and "
-             r"pair the comparison (Part 4)", YOU),
-        ], "How many items does it take to tell two models apart? <bookmark mark='a'/> Take two models near seventy "
+        board_section(self, [
+            (r"robot_head 70\% vs robot_head 73\%", r"two models, three points apart", WHITE),
+            ("exam /= exam", r"different questions: you need thousands", AUTH),
+            ("exam = exam", r"the same questions: far fewer will do", GOOD),
+            ("intervals trophy ?", r"many rankings are closer than their error", YOU),
+        ], narration="How many items does it take to tell two models apart? <bookmark mark='a'/> Take two models near seventy "
            "percent accuracy, three points apart, with five percent significance and eighty percent power. "
            "<bookmark mark='b'/> Scored on separate items, it takes about thirty-seven hundred items. "
            "<bookmark mark='c'/> Paired on the same items, with correlated item scores, about eighteen hundred. "

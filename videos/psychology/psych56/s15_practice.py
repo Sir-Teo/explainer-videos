@@ -12,13 +12,12 @@ class Practice(VoiceoverScene):
         self.prior()
 
     def where(self):
-        chips_section(self, r"Where this is a job", [
-            (r"police procedure", r"line-up protocols, \ interview training, \ recording", MODEL),
-            (r"expert testimony", r"psychologists explaining memory, \ confession and risk research to courts", PERSON),
-            (r"forensic laboratories", r"blinding, \ proficiency testing, \ error-rate studies", GOOD),
-            (r"forensic assessment", r"competence, \ risk and capacity evaluations, \ with tests whose errors are "
-                                     r"stated", SYMP),
-        ], "Where is this a job? <bookmark mark='a'/> In police procedure: line-up protocols, interview training and "
+        board_section(self, [
+            ("lineup clipboard", r"police procedure", MODEL),
+            ("speech gavel", r"expert testimony", PERSON),
+            ("flask mask", r"forensic laboratories", GOOD),
+            ("exam intervals", r"forensic assessment", SYMP),
+        ], narration="Where is this a job? <bookmark mark='a'/> In police procedure: line-up protocols, interview training and "
            "recording. <bookmark mark='b'/> In expert testimony: psychologists explaining memory, confession and risk "
            "research to courts. <bookmark mark='c'/> In forensic laboratories: blinding, proficiency testing and "
            "error-rate studies. <bookmark mark='d'/> And in forensic assessment: competence, risk and capacity "
@@ -27,18 +26,13 @@ class Practice(VoiceoverScene):
     def weigh(self):
         d = load("roc")
         lr = d["s_point"][1] / d["s_point"][0]
-        rows_section(self, r"A worked case: \ the likelihood ratio of a pick", [
-            (r"Bayes's rule (Part 14): \ posterior odds of guilt = prior odds $\times$ the likelihood ratio of the "
-             r"evidence", WHITE),
-            (rf"an identification of the suspect under Psyche's moderate criterion: \ correct-ID rate "
-             rf"{d['s_point'][1]:.2f}, \ innocent-suspect rate {d['s_point'][0]:.2f}: \ a likelihood ratio of about "
-             rf"{lr:.0f}", MODEL),
-            (r"prior odds of 1 to 10 become about 1 to 2: \ important evidence, \ not proof", PERSON),
-            (r"with high initial confidence the ratio is far larger; \ with low confidence, \ a biased line-up or "
-             r"repeated viewing, \ much smaller", AUTH),
-            (r"an expert's job: \ give the court the procedure's error rates and the confidence first recorded, \ not "
-             r"a verdict", YOU),
-        ], "Here's a worked case: the weight of one identification. <bookmark mark='a'/> Bayes's rule, from Part 14: "
+        board_section(self, [
+            (r"weights $\times$ scales", r"the odds before, times the evidence", WHITE),
+            ("lineup > weights", r"what one identification is worth", MODEL),
+            ("1:10 > 1:2", r"important, and not yet proof", PERSON),
+            ("shield_check >> ?", r"the first confidence changes everything", AUTH),
+            ("clipboard !gavel", r"give the error rates, not a verdict", YOU),
+        ], narration="Here's a worked case: the weight of one identification. <bookmark mark='a'/> Bayes's rule, from Part 14: "
            "the posterior odds of guilt are the prior odds times the likelihood ratio of the evidence. "
            "<bookmark mark='b'/> Take an identification of the suspect under Psyche's moderate criterion. The "
            "correct-identification rate is about zero point five six, and the rate of picking an innocent suspect "

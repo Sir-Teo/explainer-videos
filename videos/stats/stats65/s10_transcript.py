@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer.boards import board_section
 from videos.stats.stats65.common import *  # noqa: F403
 
 
@@ -69,36 +70,34 @@ class TranscriptComplete(LectureMixin, StatsScene):
     def stages(self):
         f = load("fullboard")
         bs = f["by_stage"]
-        self.list_voiceover(
-            "<bookmark mark='a'/> The five stages, by what they taught. <bookmark mark='b'/> Stage one, the foundations: "
+        board_section(self, [
+            ("steps mortarboard", r"five stages"),
+            ("hist intervals", r"foundations: chance and intervals", S.EST),
+            ("tangent flask", r"methods: regression and experiments", S.KEPT),
+            ("gear*3", r"the master's: models in depth", S.ALT),
+            ("bulb compass", r"theory, then the frontier", S.ACCENT),
+        ], narration=("<bookmark mark='a'/> The five stages, by what they taught. <bookmark mark='b'/> Stage one, the foundations: "
             "probability, sampling, estimation and the first intervals. <bookmark mark='c'/> Stage two, the methods: "
             "regression, experiments, counts, Bayes, the bootstrap, time series, surveys, learning, and the bachelor's "
             "analysis. <bookmark mark='d'/> Stage three, the master's: likelihood and models in depth, borrowing strength, "
             "computation, smoothing, robustness, many variables and many questions, causes, space and time. <bookmark "
             "mark='e'/> Stage four, the theory a doctorate rests on; and stage five, the research frontier and this "
-            "dissertation.",
-            [(r"The curriculum: foundations, methods, theory and research", WHITE),
-             (r"I \ (1--10): \ foundations", S.EST),
-             (r"II \ (11--20): \ methods, \ and the BSc", S.KEPT),
-             (r"III \ (21--42): \ the MSc", S.ALT),
-             (r"IV--V \ (43--65): \ theory, \ the frontier, \ the PhD", S.ACCENT)],
-            buff=0.42, font_size=25, head_size=36)
+            "dissertation."))
 
     def instruments(self):
-        self.list_voiceover(
-            "<bookmark mark='a'/> The instruments built along the way, a few of the many. <bookmark mark='b'/> The World, "
+        board_section(self, [
+            ("wrench*4", r"what we built along the way"),
+            ("world photo", r"a simulated world, and a museum of data", S.EST),
+            ("clipboard calculator", r"a board of promises, an exact calculator", S.KEPT),
+            ("gear*4", r"one machine for each idea", S.ALT),
+            ("bookshelf shield_check", r"a library of fifty tested modules", S.ACCENT),
+        ], narration=("<bookmark mark='a'/> The instruments built along the way, a few of the many. <bookmark mark='b'/> The World, "
             "a simulated population that every part could sample from, and the Museum, the real datasets from Graunt's "
             "Bills to ProPublica's COMPAS data. <bookmark mark='c'/> The Coverage Board, and the exact probability engine of "
             "Part two. <bookmark mark='d'/> Machines for single ideas: the Galton board, the tank factory, the interval "
             "rain, the permutation machine, the likelihood landscape, the trade-off plot, the leaderboard. <bookmark "
             "mark='e'/> And statkit, a statistics library of more than fifty modules, from random number generators to "
-            "conformal prediction and privacy accounting, with numerical tests and audits of the examples used in this series. Tests can be incomplete and do not prove every function correct.",
-            [(r"Statistical instruments built throughout the series", WHITE),
-             (r"the World \ and the Museum", S.EST),
-             (r"the Coverage Board; \ the exact probability engine", S.KEPT),
-             (r"Galton board, \ tank factory, \ interval rain, \ trade-off plot, \ leaderboard", S.ALT),
-             (r"\texttt{statkit}: \ more than fifty tested modules", S.ACCENT)],
-            buff=0.42, font_size=25, head_size=36)
+            "conformal prediction and privacy accounting, with numerical tests and audits of the examples used in this series. Tests can be incomplete and do not prove every function correct."))
 
     def numbers(self):
         f = load("fullboard")

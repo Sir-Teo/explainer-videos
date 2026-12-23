@@ -77,22 +77,17 @@ class Free(VoiceoverScene):
         self.clear_scene()
 
     def claims(self):
-        chips_section(self, r"What the principle claims", [
-            (r"Friston, \ 2010", r"any system that persists must keep its sensory states unsurprising, \ so it "
-                                 r"must minimize free energy", MODEL),
-            (r"perception", r"change beliefs ($q$) to fit the input: \ predictive coding is one implementation", PERSON),
-            (r"action", r"change the input to fit the beliefs: \ active inference; \ desires as predictions of "
-                        r"preferred states", GOOD),
-            (r"the charge", r"with free choice of model and priors, \ any behaviour can be described as minimizing "
-                            r"free energy; \ a principle that cannot fail is not tested by success", AUTH),
-            (r"the reply", r"the principle is a framework, \ like Hamilton's; \ the specific models built with it "
-                           r"make testable predictions", YOU),
-        ], "Now the principle. <bookmark mark='a'/> Karl Friston argues that any system that persists must keep its "
+        board_section(self, [
+            ("house heart shield_check", r"to persist, stay unsurprised", MODEL),
+            ("eye > brain", r"change the belief to fit the world", PERSON),
+            ("hand > world", r"change the world to fit the belief", GOOD),
+            ("!reject ?", r"if it can't fail, has it been tested?", AUTH),
+            ("blueprint wrench", r"a framework; its models can fail", YOU),
+        ], narration="Now the principle. <bookmark mark='a'/> Karl Friston argues that any system that persists must keep its "
            "sensory states unsurprising, so it must minimize free energy. <bookmark mark='b'/> In perception, it "
            "changes its beliefs to fit the input, and predictive coding is one implementation. "
            "<bookmark mark='c'/> In action, it changes the input to fit its beliefs. That's active inference, with "
            "desires recast as predictions of preferred states. <bookmark mark='d'/> The charge: with free choice of "
            "model and priors, any behaviour can be described as minimizing free energy, and a principle that can't "
            "fail isn't tested by its successes. <bookmark mark='e'/> The reply: the principle is a framework, like "
-           "Hamilton's principle in physics, and the specific models built with it do make testable predictions.",
-           tag=published_tag(r"Friston (2010)"), chip_w=3.4, text_w=8.6)
+           "Hamilton's principle in physics, and the specific models built with it do make testable predictions.", tag=published_tag(r"Friston (2010)"))

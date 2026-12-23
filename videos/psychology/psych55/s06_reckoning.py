@@ -54,23 +54,18 @@ class Reckoning(VoiceoverScene):
         self.clear_scene()
 
     def meta(self):
-        rows_section(self, r"The meta-analysis, \ and its correction", [
-            (r"Mertens and colleagues, \ 2022: \ a meta-analysis of over 200 choice-architecture studies, \ an "
-             r"average effect of about $d$ = 0.43", WHITE),
-            (r"Maier and colleagues, \ 2022: \ corrected for publication bias, \ no evidence for an overall effect "
-             r"remained", AUTH),
-            (r"Szaszi and colleagues: \ the evidence is heterogeneous, \ and the question ``do nudges work?'' \ has "
-             r"no single answer", MODEL),
-            (r"the honest summary: \ some nudges, \ defaults above all, \ work reliably; \ the average published "
-             r"nudge was smaller than it looked", YOU),
-        ], "Then came the meta-analysis, and its correction. <bookmark mark='a'/> In 2022 Stephanie Mertens and "
+        board_section(self, [
+            ("200 0.43", r"200 studies: a sizeable effect", WHITE),
+            ("sieve > 0 ?", r"correct for what wasn't published: nothing left?", AUTH),
+            ("two_crowds ?", r"``do nudges work?'' has no single answer", MODEL),
+            ("exam shield_check", r"some do, defaults above all", YOU),
+        ], narration="Then came the meta-analysis, and its correction. <bookmark mark='a'/> In 2022 Stephanie Mertens and "
            "colleagues pooled over two hundred choice-architecture studies, and found an average effect of about zero "
            "point four three standard deviations. <bookmark mark='b'/> Maximilian Maier and colleagues corrected the "
            "same data for publication bias, and no evidence for an overall effect remained. <bookmark mark='c'/> "
            "Barnabas Szaszi and colleagues argued that the evidence is heterogeneous, and that the question do "
            "nudges work has no single answer. <bookmark mark='d'/> The honest summary: some nudges, defaults above "
-           "all, work reliably. The average published nudge was smaller than it looked.",
-           tag=published_tag(r"Maier et al.\ (2022)"))
+           "all, work reliably. The average published nudge was smaller than it looked.", tag=published_tag(r"Maier et al.\ (2022)"))
 
     def size(self):
         head = heading(r"What it takes to see 1.4 points")

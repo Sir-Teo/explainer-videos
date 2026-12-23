@@ -11,15 +11,12 @@ class Efficient(VoiceoverScene):
         self.whitening()
 
     def barlow(self):
-        rows_section(self, r"Redundancy", [
-            (r"Attneave, \ 1954: \ natural images are redundant; \ most of a picture can be guessed from its "
-             r"neighbouring points and edges", WHITE),
-            (r"Barlow, \ 1961: \ the senses send a few million fibres' worth of signal; \ a good code spends them on "
-             r"what cannot be predicted", MODEL),
-            (r"the efficient coding hypothesis: \ neurons are tuned to the statistics of the world, \ to carry as "
-             r"much information as their limits allow", GOOD),
-            (r"a normative theory: \ it says what a code should be, \ then checks whether neurons are like that", YOU),
-        ], "Why would a neuron care about statistics? <bookmark mark='a'/> In 1954 Fred Attneave pointed out that "
+        board_section(self, [
+            ("photo puzzle", r"you can guess most of a picture from the rest", WHITE),
+            ("eye cable_cut ?", r"few fibres, so send only surprises", MODEL),
+            ("world > brain", r"tuned to the world it lives in", GOOD),
+            ("blueprint = brain ?", r"say what it should be, then look", YOU),
+        ], narration="Why would a neuron care about statistics? <bookmark mark='a'/> In 1954 Fred Attneave pointed out that "
            "natural images are redundant: most of a picture can be guessed from neighbouring points and edges. "
            "<bookmark mark='b'/> In 1961 Horace Barlow argued that the senses have limited capacity, so a good code "
            "spends it on what can't be predicted. <bookmark mark='c'/> That's the efficient coding hypothesis: "

@@ -5,6 +5,7 @@ from __future__ import annotations
 import numpy as np
 
 from explainer.psychology import *  # noqa: F403
+from explainer.boards import board_section  # noqa: F401
 from explainer.psychology import archive, ledger  # noqa: F401
 
 from .compute import load  # noqa: F401
@@ -223,24 +224,4 @@ def rows_section(scene, title: str, items, narration: str, width: float = 12.4, 
         for m, r in zip("abcdefgh", rows):
             vo.wait_until(m)
             scene.play(FadeIn(r, shift=RIGHT * 0.15))
-    scene.clear_scene()
-
-
-def chips_section(scene, title: str, items, narration: str, chip_w: float = 3.8, text_w: float = 8.2,
-                  font_size: int = 21, buff: float = 0.42, foot=None, tag=None):
-    """A heading and (name, explanation, colour) rows revealed one per bookmark; an optional footer line."""
-    head = heading(title)
-    rows = VGroup()
-    for name, what, col in items:
-        rows.add(VGroup(word_chip(name, col, font_size, width=chip_w), wrapped_label(what, text_w, font_size - 1, WHITE))
-                 .arrange(RIGHT, buff=0.4))
-    rows.arrange(DOWN, aligned_edge=LEFT, buff=buff).move_to([0, 0.1 if foot else -0.2, 0])
-    f = wrapped_label(foot, 12.0, 21, YOU).to_edge(DOWN, buff=0.6) if foot else None
-    with scene.voiceover(narration) as vo:
-        scene.play(FadeIn(head), *([FadeIn(tag)] if tag is not None else []))
-        for m, r in zip("abcdefgh", rows):
-            vo.wait_until(m)
-            scene.play(FadeIn(r, shift=RIGHT * 0.15))
-        if f is not None:
-            scene.play(FadeIn(f))
     scene.clear_scene()

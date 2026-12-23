@@ -58,16 +58,12 @@ class Expectation(VoiceoverScene):
         self.clear_scene()
 
     def nocebo(self):
-        chips_section(self, r"Nocebo and sham", [
-            (r"nocebo", r"expecting harm produces symptoms: \ side effects reported on placebo in drug trials often "
-                        r"match the drug's warning label", AUTH),
-            (r"statins", r"in a 2020 n-of-1 trial, \ most of the muscle symptoms people felt on statins they also "
-                         r"felt on placebo", PERSON),
-            (r"sham surgery", r"knee arthroscopy for arthritis did no better than a sham operation (Moseley and "
-                              r"colleagues, \ 2002)", MODEL),
-            (r"the lesson", r"how a warning or a procedure is framed is part of the treatment, \ and part of the harm",
-             GOOD),
-        ], "Expectation cuts both ways. <bookmark mark='a'/> Nocebo: expecting harm produces symptoms, and the side "
+        board_section(self, [
+            ("pill_bottle cloud_head", r"nocebo", AUTH),
+            ("heart capsule = !capsule", r"statins", PERSON),
+            ("!snip bed", r"sham surgery", MODEL),
+            ("speech > heart", r"the lesson", GOOD),
+        ], narration="Expectation cuts both ways. <bookmark mark='a'/> Nocebo: expecting harm produces symptoms, and the side "
            "effects reported on placebo in drug trials often match the drug's warning label. <bookmark mark='b'/> In a "
            "2020 trial in which each patient alternated between statins, placebo and no tablets, most of the muscle "
            "symptoms people felt on statins they also felt on placebo. <bookmark mark='c'/> Sham surgery: in 2002 "

@@ -130,7 +130,7 @@ class Qr(WatchScene):
         last = rows_[-1]
         kn = label(rf"normal equations: \ {last['normal']:.2f}", font_size=18, color=NO).next_to(
             sn[-1], LEFT, buff=0.15).shift(UP * 0.1)
-        kq = label(rf"QR: \ ${sci(last['qr'])}$", font_size=18, color=YES).next_to(sq[-1], DOWN, buff=0.15).shift(
+        kq = label(rf"QR: \ ${sci(last['qr'])}$", font_size=18, color=YES).next_to(sq[-1], UP, buff=0.18).shift(
             LEFT * 0.4)
         with self.voiceover(
             "Gene Golub's answer, in 1965, was never to form A transposed A at all. <bookmark mark='a'/> Factor A "

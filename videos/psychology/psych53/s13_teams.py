@@ -13,33 +13,25 @@ class Teams(VoiceoverScene):
         self.home()
 
     def satisfaction(self):
-        rows_section(self, r"Satisfaction and performance", [
-            (r"the ``happy worker'' hypothesis is old, \ and was once declared dead: \ early reviews found tiny "
-             r"correlations", WHITE),
-            (r"Timothy Judge and colleagues, \ 2001: \ correcting for unreliability across 312 samples, \ the "
-             r"correlation is about 0.3", MODEL),
-            (r"which direction? \ doing well can make people satisfied as much as the reverse; \ a correlation cannot "
-             r"say (Part 2)", AUTH),
-            (r"engagement surveys measure the same territory, \ with Part 46's cautions about how questions are "
-             r"answered", PERSON),
-        ], "Is a happy worker a productive one? <bookmark mark='a'/> The hypothesis is old, and it was once declared "
+        board_section(self, [
+            ("heart ? coins_up", r"does happy mean productive?", WHITE),
+            ("312 scatter", r"312 samples: about 0.3", MODEL),
+            ("heart <> star", r"which comes first?", AUTH),
+            ("clipboard ?", r"surveys measure much the same", PERSON),
+        ], narration="Is a happy worker a productive one? <bookmark mark='a'/> The hypothesis is old, and it was once declared "
            "dead, because early reviews found tiny correlations. <bookmark mark='b'/> In 2001 Timothy Judge and "
            "colleagues corrected for unreliability across three hundred and twelve samples, and found a correlation "
            "of about zero point three. <bookmark mark='c'/> But which way does it run? Doing well can make people "
            "satisfied as much as the reverse, and a correlation can't say. <bookmark mark='d'/> Engagement surveys "
-           "measure the same territory, with Part 46's cautions about how questions get answered.",
-           tag=published_tag(r"Judge et al.\ (2001)"))
+           "measure the same territory, with Part 46's cautions about how questions get answered.", tag=published_tag(r"Judge et al.\ (2001)"))
 
     def safety(self):
-        rows_section(self, r"Psychological safety", [
-            (r"Amy Edmondson, \ 1999: \ in a manufacturing company's teams, \ a shared belief that the team is safe "
-             r"for interpersonal risk predicted learning behaviour and performance", WHITE),
-            (r"in hospital units she found the better teams reported more errors: \ not because they made more, \ "
-             r"but because they were willing to say so", GOOD),
-            (r"the link to Part 51: \ crew resource management is psychological safety, \ trained", MODEL),
-            (r"most of the evidence is correlational and from surveys; \ interventions that raise it are harder to "
-             r"test", PERSON),
-        ], "Teams have their own psychology. <bookmark mark='a'/> In 1999 Amy Edmondson found that in a "
+        board_section(self, [
+            ("p4 speech shield_check", r"safe to speak up, better at learning", WHITE),
+            ("hospital clipboard eye", r"better teams reported more errors", GOOD),
+            ("plane p3 speech", r"the same idea as in the cockpit", MODEL),
+            ("scatter !flask", r"mostly correlations, few trials", PERSON),
+        ], narration="Teams have their own psychology. <bookmark mark='a'/> In 1999 Amy Edmondson found that in a "
            "manufacturing company's teams, a shared belief that the team was safe for interpersonal risk predicted "
            "learning behaviour and performance. <bookmark mark='b'/> In hospital units, she had earlier found that "
            "the better teams reported more errors, not because they made more, but because they were willing to say "
@@ -103,15 +95,12 @@ class Teams(VoiceoverScene):
         self.clear_scene()
 
     def home(self):
-        rows_section(self, r"Working from home, \ randomized", [
-            (r"Nicholas Bloom and colleagues, \ 2015: \ a Chinese travel company's call-centre staff who volunteered "
-             r"were randomized to work from home for nine months", WHITE),
-            (r"performance rose by about 13\%, \ mostly more calls from fewer breaks and sick days; \ quitting fell by "
-             r"about half", GOOD),
-            (r"but promotion rates fell for the home workers, \ and many chose to return to the office afterwards", AUTH),
-            (r"later trials of hybrid work found little change in performance and lower quitting: \ the answer "
-             r"depends on the job and the arrangement", MODEL),
-        ], "And where people work can be randomized. <bookmark mark='a'/> In 2015 Nicholas Bloom and colleagues "
+        board_section(self, [
+            ("headset house dice", r"volunteers, sent home by lottery", WHITE),
+            ("bar:100/113", r"13\% more calls handled", GOOD),
+            ("!steps house", r"but fewer promotions", AUTH),
+            ("house swap office_tower", r"hybrid: same output, fewer quit", MODEL),
+        ], narration="And where people work can be randomized. <bookmark mark='a'/> In 2015 Nicholas Bloom and colleagues "
            "reported a trial at a Chinese travel company. Call-centre staff who volunteered were randomized to work "
            "from home for nine months. <bookmark mark='b'/> Performance rose by about thirteen percent, mostly more "
            "calls from fewer breaks and sick days, and quitting fell by about half. <bookmark mark='c'/> But "

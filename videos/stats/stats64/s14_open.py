@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer.boards import board_section
 from videos.stats.stats64.common import *  # noqa: F403
 
 
@@ -137,15 +138,14 @@ class OpenProblems(LectureMixin, StatsScene):
             colors=[(3, NAIVEC)])
 
     def problems(self):
-        self.list_voiceover(
-            "<bookmark mark='a'/> Five open problems. <bookmark mark='b'/> Construct validity for model evaluations. "
+        board_section(self, [
+            ("book ?", r"five open problems", S.ACCENT),
+            ("exam ? brain", r"does the test measure what we think?"),
+            ("exam lock", r"clean, comparable benchmarks"),
+            ("robot_head steps clock", r"judging an agent over days"),
+            ("robot_head repeat robot_head", r"models judging models"),
+            ("shield_check speech ?", r"a promise for each answer"),
+        ], narration=("<bookmark mark='a'/> Five open problems. <bookmark mark='b'/> Construct validity for model evaluations. "
             "<bookmark mark='c'/> Benchmarks that stay comparable and clean. <bookmark mark='d'/> Evaluating agents. "
             "<bookmark mark='e'/> Inference with models in every loop. <bookmark mark='f'/> And conditional guarantees for "
-            "generation.",
-            [(r"Open problems", S.ACCENT),
-             (r"1. \ construct validity of benchmarks", WHITE),
-             (r"2. \ comparable, \ contamination-resistant evaluation", WHITE),
-             (r"3. \ evaluating long-horizon agents", WHITE),
-             (r"4. \ inference with models in every loop", WHITE),
-             (r"5. \ conditional guarantees for generation", WHITE)],
-            buff=0.42, font_size=25, head_size=40)
+            "generation."))

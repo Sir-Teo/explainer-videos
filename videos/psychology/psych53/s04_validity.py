@@ -49,18 +49,15 @@ class Validity(VoiceoverScene):
         self.clear_scene()
 
     def criterion(self):
-        chips_section(self, r"The criterion problem", [
-            (r"what is performance?", r"output, \ quality, \ helping colleagues, \ not causing harm: \ task and "
-                                      r"contextual performance, \ and counterproductive behaviour", MODEL),
-            (r"who rates it?", r"usually one supervisor, \ once a year", PERSON),
-            (r"rater idiosyncrasy", r"in Scullen, \ Mount and Goff's analysis, \ more of the variance in ratings "
-                                   r"belonged to the rater than to the person rated", AUTH),
-            (r"reliability", r"two supervisors rating the same people agree at about 0.5: \ Part 3's attenuation, \ "
-                             r"built into every validity", SYMP),
-        ], "And then there's the criterion problem. <bookmark mark='a'/> What is performance? Output, quality, "
+        board_section(self, [
+            ("coins_up handbag hand ?", r"output, quality, helping: which one?", MODEL),
+            ("person clipboard calendar", r"one boss, once a year", PERSON),
+            ("person > ruler ?", r"ratings say more about the rater", AUTH),
+            ("p2 /= 0.5", r"two bosses agree at about 0.5", SYMP),
+        ], narration="And then there's the criterion problem. <bookmark mark='a'/> What is performance? Output, quality, "
            "helping colleagues, not causing harm. Researchers distinguish task performance, contextual performance, "
            "and counterproductive behaviour. <bookmark mark='b'/> Who rates it? Usually one supervisor, once a year. "
            "<bookmark mark='c'/> In Steven Scullen, Michael Mount and Maynard Goff's analysis of multi-rater "
            "feedback, more of the variance in ratings belonged to the rater than to the person being rated. "
            "<bookmark mark='d'/> And two supervisors rating the same people agree at about zero point five. That's "
-           "Part 3's attenuation, built into every validity.", chip_w=3.6, text_w=8.6)
+           "Part 3's attenuation, built into every validity.")

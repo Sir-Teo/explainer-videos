@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer.boards import board_section
 from videos.stats.stats59.common import *  # noqa: F403
 
 
@@ -153,17 +154,15 @@ class MEstimation(LectureMixin, StatsScene):
             colors=[(1, PROPC), (3, CLASSC)])
 
     def lessons(self):
-        self.list_voiceover(
-            (
-            "<bookmark mark='a'/> The lessons of chapter four. <bookmark mark='b'/> Fixed-p efficiency rankings can "
+        board_section(self, [
+            ("steps bulb", r"what changes in high dimensions"),
+            ("trophy swap", r"the best method can become the worst", CLASSC),
+            ("random_walk /= reject", r"residuals aren't errors", SIMC),
+            ("calculator key", r"a few equations give the exact error", PROPC),
+        ], narration=("<bookmark mark='a'/> The lessons of chapter four. <bookmark mark='b'/> Fixed-p efficiency rankings can "
             "reverse in high dimensions. <bookmark mark='c'/> Residuals are not errors: they carry the estimation "
             "noise of all p coefficients. <bookmark mark='d'/> And under the stated Gaussian design and loss "
-            'conditions, a scalar system characterizes the limiting error, which also says how to choose the loss.'
-        ),
-            [('Lessons for proportional-regime M-estimation', GREY_A),
-             (r"efficiency rankings can reverse", CLASSC),
-             (r"residuals carry the estimation noise of all $p$ coefficients", SIMC),
-             (r"a scalar system under model and loss conditions gives limiting error, \ and the best loss", PROPC)], head_size=36)
+            'conditions, a scalar system characterizes the limiting error, which also says how to choose the loss.'))
 
     def ols_check(self):
         heading = label('Checking the system on squared loss', font_size=30, color=PROPC).move_to([0, 3.35, 0])

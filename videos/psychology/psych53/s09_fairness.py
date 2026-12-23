@@ -49,16 +49,12 @@ class Fairness(VoiceoverScene):
         self.clear_scene()
 
     def law(self):
-        rows_section(self, r"Griggs and after", [
-            (r"1971: \ in \emph{Griggs v. Duke Power}, \ the US Supreme Court ruled against a diploma requirement and "
-             r"aptitude tests that excluded Black workers and were not shown to relate to the jobs", WHITE),
-            (r"disparate impact: \ a practice with adverse impact must be shown to be job-related, \ and a less "
-             r"discriminatory alternative can win", MODEL),
-            (r"differential prediction: \ does the same score predict the same performance in each group? \ studies "
-             r"mostly find similar slopes, \ and intercept differences that shrink with better criteria", PERSON),
-            (r"a test can be equally valid for everyone and still produce adverse impact: \ fairness has several "
-             r"definitions, \ and they conflict (Part 60)", YOU),
-        ], "The law entered in 1971. <bookmark mark='a'/> In Griggs versus Duke Power, the US Supreme Court ruled "
+        board_section(self, [
+            ("gavel !diploma", r"1971: a diploma the job didn't need", WHITE),
+            ("scales p10/3 ?", r"unequal impact must be justified", MODEL),
+            ("straight ? two_crowds", r"same score, same performance?", PERSON),
+            ("shield_check /= scales", r"equally valid, and still unequal", YOU),
+        ], narration="The law entered in 1971. <bookmark mark='a'/> In Griggs versus Duke Power, the US Supreme Court ruled "
            "against a diploma requirement and aptitude tests that excluded Black workers and weren't shown to relate "
            "to the jobs. <bookmark mark='b'/> That's disparate impact: a practice with adverse impact must be shown "
            "to be job-related, and a less discriminatory alternative can win. <bookmark mark='c'/> Psychologists "

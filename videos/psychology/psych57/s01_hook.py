@@ -68,15 +68,15 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def question(self):
-        rows_section(self, r"Today: \ how does the mind get into the body, \ and how does help get to people?", [
-            (r"stress, \ placebo and expectation", SYMP),
-            (r"pain, \ behaviour, \ sleep and mindfulness", MODEL),
-            (r"the treatment gap, \ stepped care and feedback", PERSON),
-            (r"help at scale, \ and what failed", GOOD),
-        ], "So this part asks: how does the mind get into the body, and how does help get to the people who need it? "
+        board_section(self, [
+            ("bolt capsule brain", r"stress, placebo and expectation", SYMP),
+            ("bolt pill_bottle bed", r"pain, behaviour, sleep, mindfulness", MODEL),
+            ("hospital steps clipboard", r"the treatment gap, step by step", PERSON),
+            ("world reject", r"help at scale, and what failed", GOOD),
+        ], narration="So this part asks: how does the mind get into the body, and how does help get to the people who need it? "
            "<bookmark mark='a'/> Stress, placebo and expectation. <bookmark mark='b'/> Pain, behaviour, sleep and "
            "mindfulness. <bookmark mark='c'/> The treatment gap, stepped care and feedback. <bookmark mark='d'/> And "
-           "help at scale, and what failed.", font_size=27, buff=0.48)
+           "help at scale, and what failed.")
 
     def part(self):
         head = VGroup(label(r"Part 57", font_size=34, color=GREY_B), label(r"Health and Care", font_size=56))

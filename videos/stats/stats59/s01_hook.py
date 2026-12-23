@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer.boards import board_section
 from videos.stats.stats59.common import *  # noqa: F403
 from explainer import storyboard as B
 from explainer.industry import draw as D
@@ -166,22 +167,20 @@ class Hook(LectureMixin, StatsScene):
                    f"{100 * br[1]['achieved']:.1f} percent: kept.", [("a", [0]), ("b", [1])])
 
     def why_now(self):
-        self.list_voiceover(
-            (
-            "<bookmark mark='a'/> Why can fixed-dimensional approximations fail? <bookmark mark='b'/> With ordinary "
+        board_section(self, [
+            ("bell reject ?", r"why the old approximations fail"),
+            ("target 1", r"each error, on its own, is small"),
+            ("crowd_dots growth_line", r"but thousands of small errors add up", CLASSC),
+            ("bell_shift expander", r"bias, extra spread, new limits", PROPC),
+            ("wrench*4", r"four tools for exact answers", AMPC),
+        ], narration=("<bookmark mark='a'/> Why can fixed-dimensional approximations fail? <bookmark mark='b'/> With ordinary "
             'unit-scale predictors, individual coordinate errors often shrink at the root-n rate in regular '
             "fixed-dimensional models. <bookmark mark='c'/> Across p coordinates the total squared error is of "
             'order p over n, which need not vanish when p is proportional to n. Taylor remainder rates depend on '
             "the model; p over root n is not a universal formula. <bookmark mark='d'/> Nonnegligible joint "
             "estimation error can change centering, spread and likelihood-ratio limits. <bookmark mark='e'/> We "
             'study exact limiting formulas under stated model assumptions, using random matrices, AMP, Gaussian '
-            'comparison and replica predictions with rigorous results where available.'
-        ),
-            [('Why fixed-$p$ asymptotics fail in proportional regimes', GREY_A),
-             (r"each coordinate's error is $O(1/\sqrt n)$", GREY_A),
-             (r"$p$ coordinates: \ total squared error can be of order $p/n$", CLASSC),
-             (r"new limits: \ bias, \ inflated variance, \ rescaled statistics", PROPC),
-             (r"the tools: \ random matrices, \ AMP, \ Gordon's comparison, \ the replica method", AMPC)], head_size=36)
+            'comparison and replica predictions with rigorous results where available.'))
 
     def upgrade(self):
         cards = [

@@ -50,14 +50,12 @@ class Myths(VoiceoverScene):
         self.clear_scene()
 
     def others(self):
-        chips_section(self, r"Other myths, \ tested", [
-            (r"left and right brains", r"people are not ``left-brained'' or ``right-brained'' learners; \ both "
-                                       r"hemispheres work on almost everything (Part 7)", AUTH),
-            (r"ten percent of the brain", r"imaging shows nearly all of it active over a day (Part 8)", AUTH),
-            (r"laptop notes", r"one study found longhand notes beat laptops on conceptual questions; \ a "
-                              r"preregistered replication found no reliable difference: \ contested", PERSON),
-            (r"why myths last", r"they flatter learners and teachers, \ and nobody runs the crossover test", MODEL),
-        ], "Other myths fare no better. <bookmark mark='a'/> People aren't left-brained or right-brained learners. "
+        board_section(self, [
+            ("!brain_rod brain", r"left and right brains", AUTH),
+            (r"!10\% brain", r"ten percent of the brain", AUTH),
+            ("quill or laptop ?", r"laptop notes", PERSON),
+            ("mask heart", r"why myths last", MODEL),
+        ], narration="Other myths fare no better. <bookmark mark='a'/> People aren't left-brained or right-brained learners. "
            "Both hemispheres work on almost everything, as Part 7 showed. <bookmark mark='b'/> Nor do we use ten "
            "percent of the brain. Imaging shows nearly all of it active over a day. <bookmark mark='c'/> Laptop "
            "notes are a closer case. One study found longhand notes beat laptops on conceptual questions, and a "

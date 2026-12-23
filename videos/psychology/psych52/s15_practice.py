@@ -12,21 +12,17 @@ class Practice(VoiceoverScene):
         self.limits()
 
     def where(self):
-        chips_section(self, r"Where this is a job", [
-            (r"UX research", r"interviews, \ usability tests and diary studies: \ what people try to do and where they "
-                             r"fail", MODEL),
-            (r"quantitative UXR", r"surveys, \ logs and experiments at scale: \ Parts 2 to 4, \ 46 and 47 in daily use",
-             PERSON),
-            (r"design systems", r"shared components with tested sizes, \ contrast and states, \ so every team inherits "
-                                r"them", GOOD),
-            (r"accessibility and data visualization", r"standards to meet, \ and charts that readers judge correctly",
-             SYMP),
-        ], "Where is this a job? <bookmark mark='a'/> In UX research: interviews, usability tests and diary studies, "
+        board_section(self, [
+            ("person speech magnifier", r"UX research", MODEL),
+            ("growth_line ab p5", r"quantitative UXR", PERSON),
+            ("puzzle repeat", r"design systems", GOOD),
+            ("eye hist", r"accessibility and data visualization", SYMP),
+        ], narration="Where is this a job? <bookmark mark='a'/> In UX research: interviews, usability tests and diary studies, "
            "about what people try to do and where they fail. <bookmark mark='b'/> In quantitative UX research: "
            "surveys, logs and experiments at scale, which is Parts 2 to 4, 46 and 47 in daily use. "
            "<bookmark mark='c'/> In design systems: shared components with tested sizes, contrast and states, so "
            "every team inherits them. <bookmark mark='d'/> And in accessibility and data visualization, with "
-           "standards to meet and charts that readers judge correctly.", chip_w=4.4, text_w=7.8)
+           "standards to meet and charts that readers judge correctly.")
 
     def form(self):
         d = load("klm")
@@ -72,12 +68,12 @@ class Practice(VoiceoverScene):
         self.clear_scene()
 
     def limits(self):
-        rows_section(self, r"What the model leaves out", [
-            (r"errors: \ a mistyped card number costs far more than any operator", AUTH),
-            (r"learning: \ a first-time buyer is not a skilled user; \ the model's M's undercount their thinking", MODEL),
-            (r"trust and motivation: \ whether the buyer finishes at all", PERSON),
-            (r"so the model ranks designs for experts quickly, \ and a test with real users finds what it cannot", YOU),
-        ], "What does the model leave out? <bookmark mark='a'/> Errors: a mistyped card number costs far more than "
+        board_section(self, [
+            ("pay_card reject", r"a mistyped card number costs more than any click", AUTH),
+            ("person maze hourglass", r"a first-timer is not an expert", MODEL),
+            ("cart !shield_check", r"do they finish at all?", PERSON),
+            ("calculator + p5", r"rank with the model, then test with people", YOU),
+        ], narration="What does the model leave out? <bookmark mark='a'/> Errors: a mistyped card number costs far more than "
            "any operator. <bookmark mark='b'/> Learning: a first-time buyer isn't a skilled user, and the model's "
            "mental operators undercount their thinking. <bookmark mark='c'/> Trust and motivation: whether the buyer "
            "finishes at all. <bookmark mark='d'/> So the model ranks designs for experts quickly, and a test with real "

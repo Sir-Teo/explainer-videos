@@ -49,17 +49,13 @@ class Spacing(VoiceoverScene):
         self.clear_scene()
 
     def interleave(self):
-        rows_section(self, r"Interleaving", [
-            (r"blocked practice: \ ten problems of type A, \ then ten of B; \ interleaved: \ A, \ C, \ B, \ A, \ in a "
-             r"mixed order", WHITE),
-            (r"Rohrer and Taylor, \ 2007: \ students practising volumes of solids did better during blocked practice, "
-             r"\ and much worse a week later than those who interleaved", AUTH),
-            (r"interleaving makes the learner choose the method, \ which is what the test (and life) will ask; \ "
-             r"blocking tells them", MODEL),
-            (r"a classroom trial in mathematics found the benefit at a month's delay (Rohrer and colleagues, \ 2020)",
-             GOOD),
-            (r"it helps most when the categories are confusable; \ for very different topics the gain is small", YOU),
-        ], "Interleaving is spacing's cousin. <bookmark mark='a'/> Blocked practice is ten problems of one type, then "
+        board_section(self, [
+            ("commits or shuffle", r"ten of one kind, or all mixed up", WHITE),
+            ("!growth_line calendar", r"worse today, far better next week", AUTH),
+            ("two_paths ?", r"mixing makes you choose the method", MODEL),
+            ("schoolhouse calendar shield_check", r"still true a month later, in real classes", GOOD),
+            ("venn", r"best when the kinds look alike", YOU),
+        ], narration="Interleaving is spacing's cousin. <bookmark mark='a'/> Blocked practice is ten problems of one type, then "
            "ten of the next. Interleaved practice mixes them. <bookmark mark='b'/> In 2007 Doug Rohrer and Kelli "
            "Taylor found that students practising volumes of solids did better during blocked practice, and much "
            "worse a week later than those who interleaved. <bookmark mark='c'/> Interleaving makes the learner "

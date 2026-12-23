@@ -48,14 +48,12 @@ class Ranked(VoiceoverScene):
         self.clear_scene()
 
     def why(self):
-        chips_section(self, r"Why the top two work", [
-            (r"retrieval", r"each successful recall makes the memory more retrievable later, \ and shows what is not "
-                           r"yet known", GOOD),
-            (r"spacing", r"a review after some forgetting does more than one while the memory is fresh (Part 21's "
-                         r"model)", MODEL),
-            (r"together", r"spaced retrieval practice: \ flashcards revisited over weeks, \ cumulative quizzes", PERSON),
-            (r"the cost", r"both feel slow and effortful: \ the illusion of fluency points the other way", AUTH),
-        ], "Why do the top two work? <bookmark mark='a'/> Retrieval: each successful recall makes the memory more "
+        board_section(self, [
+            ("key > brain", r"retrieval", GOOD),
+            ("hourglass > growth_line", r"spacing", MODEL),
+            ("repeat calendar exam", r"together", PERSON),
+            ("dumbbell cloud_head", r"the cost", AUTH),
+        ], narration="Why do the top two work? <bookmark mark='a'/> Retrieval: each successful recall makes the memory more "
            "retrievable later, and shows what isn't yet known. <bookmark mark='b'/> Spacing: a review after some "
            "forgetting does more than one while the memory is fresh, which is just what Part 21's model predicts. "
            "<bookmark mark='c'/> Together they are spaced retrieval practice: flashcards revisited over weeks, and "

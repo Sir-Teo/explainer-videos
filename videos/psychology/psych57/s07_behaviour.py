@@ -13,15 +13,12 @@ class Behaviour(VoiceoverScene):
         self.dpp()
 
     def adherence(self):
-        rows_section(self, r"Adherence", [
-            (r"the World Health Organization's 2003 report: \ in rich countries, \ adherence to long-term therapies "
-             r"averages about 50\%", WHITE),
-            (r"increasing adherence may have a far greater impact on health than any improvement in specific "
-             r"treatments, \ the report argued", AUTH),
-            (r"the reasons are Part 26's and Part 55's: \ costs now and benefits later, \ forgetting, \ side "
-             r"effects, \ and doubt", MODEL),
-            (r"what helps: \ simpler regimens, \ reminders, \ packaging, \ and asking about it without blame", GOOD),
-        ], "What if the medicine is what people do? <bookmark mark='a'/> The World Health Organization's 2003 report "
+        board_section(self, [
+            ("pie:50 pill_bottle", r"half of all long-term pills aren't taken as prescribed", WHITE),
+            ("pill_bottle > heart", r"taking them could beat a new drug", AUTH),
+            ("coin calendar cloud_head", r"cost now, benefit later, and we forget", MODEL),
+            ("bell_ring calendar speech", r"simpler, with reminders, without blame", GOOD),
+        ], narration="What if the medicine is what people do? <bookmark mark='a'/> The World Health Organization's 2003 report "
            "found that in rich countries, adherence to long-term therapies averages about fifty percent. "
            "<bookmark mark='b'/> Increasing adherence, it argued, might do more for health than any improvement in "
            "specific treatments. <bookmark mark='c'/> The reasons are Part 26's and Part 55's: costs now and benefits "
@@ -132,16 +129,13 @@ class Behaviour(VoiceoverScene):
         self.clear_scene()
 
     def arithmetic(self):
-        rows_section(self, r"Adherence, \ as arithmetic", [
-            (r"illustrative: \ a drug that cuts the risk of a heart attack by 30\% in people who take it", WHITE),
-            (r"if half of those prescribed it take it as directed, \ the risk falls by about 15\% across everyone "
-             r"prescribed it", AUTH),
-            (r"raising adherence from 50\% to 70\% would add as much benefit as a new drug 40\% stronger", GOOD),
-            (r"what helps: \ simpler regimens (one pill a day), \ reminders, \ and the habit cues of Part 52; \ what "
-             r"does not: \ information alone", MODEL),
-            (r"so a behavioural trial of adherence can be worth more than a pharmacological one: \ the drug already "
-             r"works", YOU),
-        ], "Adherence is arithmetic. <bookmark mark='a'/> Take an illustrative drug that cuts the risk of a heart "
+        board_section(self, [
+            (r"capsule heart 30\%", r"a drug that cuts the risk by 30\%", WHITE),
+            (r"p10/5 > 15\%", r"half take it: the risk falls by 15\%", AUTH),
+            ("bar:50%/70%", r"worth as much as a drug 40\% stronger", GOOD),
+            ("1 capsule bell_ring", r"one pill a day, tied to a habit", MODEL),
+            ("repeat flask pill_bottle", r"the drug already works. now help people take it", YOU),
+        ], narration="Adherence is arithmetic. <bookmark mark='a'/> Take an illustrative drug that cuts the risk of a heart "
            "attack by thirty percent in the people who take it. <bookmark mark='b'/> If half of those prescribed it "
            "take it as directed, the risk falls by only about fifteen percent across everyone prescribed it. "
            "<bookmark mark='c'/> Raising adherence from fifty to seventy percent would add as much benefit as a new "

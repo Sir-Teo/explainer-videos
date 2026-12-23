@@ -53,14 +53,12 @@ class Beliefs(VoiceoverScene):
         self.clear_scene()
 
     def who(self):
-        rows_section(self, r"For whom, \ and where", [
-            (r"the national study found the effect only in schools whose peer norms supported challenge-seeking: \ "
-             r"the lesson needed fertile soil", MODEL),
-            (r"heterogeneity is the finding, \ not a footnote: \ an average of 0.08 can hide 0.2 for some and zero "
-             r"for most (Part 47)", PERSON),
-            (r"the risk: \ ``praise effort'' turned into slogans, \ without the lesson's content", AUTH),
-            (r"how to read an intervention: \ size, \ for whom, \ at what cost, \ and against what alternative", YOU),
-        ], "For whom, and where? <bookmark mark='a'/> The national study found the effect only in schools whose peer "
+        board_section(self, [
+            ("schoolhouse p5 leaf", r"it worked where the peers allowed it", MODEL),
+            ("bar:0.08/0.2", r"a small average can hide a real gain", PERSON),
+            ("megaphone !book", r"a slogan isn't the lesson", AUTH),
+            ("magnifier coin ?", r"how big, for whom, at what cost?", YOU),
+        ], narration="For whom, and where? <bookmark mark='a'/> The national study found the effect only in schools whose peer "
            "norms supported taking on challenges. The lesson needed fertile soil. <bookmark mark='b'/> "
            "Heterogeneity is the finding, not a footnote. An average of zero point zero eight can hide zero point "
            "two for some and nothing for most, which is Part 47's point. <bookmark mark='c'/> The risk is that praise "

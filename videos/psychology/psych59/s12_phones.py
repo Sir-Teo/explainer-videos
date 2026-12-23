@@ -12,20 +12,17 @@ class Phones(VoiceoverScene):
         self.limits()
 
     def insel(self):
-        rows_section(self, r"The phone as an instrument", [
-            (r"Insel, \ 2017: \ phones record movement, \ sleep, \ typing and talk continuously; \ a "
-             r"``digital phenotype'' could track illness between visits", WHITE),
-            (r"active data: \ brief questionnaires several times a day (Part 47's experience sampling)", MODEL),
-            (r"passive data: \ GPS, \ accelerometer, \ screen use, \ calls, \ with no effort from the person", PERSON),
-            (r"early studies of a few dozen people found strong links between GPS features and depression scores; \ "
-             r"larger studies found much weaker ones", AUTH),
-        ], "Can a phone measure a mood? <bookmark mark='a'/> In 2017 Thomas Insel argued that phones record "
+        board_section(self, [
+            ("phone sneaker bed speech", r"it already records how you live", WHITE),
+            ("phone clipboard clock", r"ask a little, several times a day", MODEL),
+            ("phone pin", r"or ask nothing, and just watch", PERSON),
+            ("growth_line > decay", r"strong links in dozens, weak in thousands", AUTH),
+        ], narration="Can a phone measure a mood? <bookmark mark='a'/> In 2017 Thomas Insel argued that phones record "
            "movement, sleep, typing and talk continuously, so a digital phenotype could track illness between "
            "visits. <bookmark mark='b'/> Active data are brief questionnaires several times a day, Part 47's "
            "experience sampling. <bookmark mark='c'/> Passive data come from GPS, the accelerometer, screen use and "
            "calls, with no effort from the person. <bookmark mark='d'/> Early studies of a few dozen people found "
-           "strong links between GPS features and depression scores. Larger studies found much weaker ones.",
-           tag=published_tag(r"Insel (2017)"))
+           "strong links between GPS features and depression scores. Larger studies found much weaker ones.", tag=published_tag(r"Insel (2017)"))
 
     def sim(self):
         head = heading(r"A small sample's strong correlation")
@@ -74,14 +71,12 @@ class Phones(VoiceoverScene):
         self.clear_scene()
 
     def limits(self):
-        chips_section(self, r"What a phone can and cannot do", [
-            (r"within a person", r"changes from a person's own baseline (Part 47) may be more useful than "
-                                 r"comparisons between people", GOOD),
-            (r"missing data", r"people stop using apps; \ the days with no data may be the worst ones", AUTH),
-            (r"privacy", r"location and messages are intimate; \ consent, \ storage and who sees the data are part "
-                         r"of the design", CARE),
-            (r"action", r"a signal is useful only if someone can act on it in time, \ with a person in the loop", PERSON),
-        ], "What can a phone do, and what can't it? <bookmark mark='a'/> Within a person, changes from their own "
+        board_section(self, [
+            ("person calendar growth_line", r"within a person", GOOD),
+            ("calendar ? !phone", r"missing data", AUTH),
+            ("lock phone", r"privacy", CARE),
+            ("bell_ring hand clock", r"action", PERSON),
+        ], narration="What can a phone do, and what can't it? <bookmark mark='a'/> Within a person, changes from their own "
            "baseline, Part 47's idea, may be more useful than comparisons between people. <bookmark mark='b'/> "
            "Missing data: people stop using apps, and the days with no data may be the worst ones. "
            "<bookmark mark='c'/> Privacy: location and messages are intimate, so consent, storage, and who sees the "

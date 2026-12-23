@@ -43,17 +43,16 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def question(self):
-        rows_section(self, r"Today: \ the series ends as a doctorate does", [
-            (r"one question, \ left open by two earlier parts, \ taken through a registered report", SYMP),
-            (r"reviewed before the data are analysed, \ run, \ and reported whatever it shows", MODEL),
-            (r"then the accounts are closed: \ Psyche sits the Battery, \ the Ledger is read top to bottom, \ the "
-             r"Homunculus is drawn one last time", PERSON),
-            (r"and Kant's three objections are answered, \ one at a time", KANT),
-        ], "The series ends as a doctorate does. <bookmark mark='a'/> One question, left open by two earlier parts, "
+        board_section(self, [
+            ("? clipboard", r"one open question, one registered report", SYMP),
+            ("lock > magnifier > megaphone", r"reviewed first, run, reported whatever it shows", MODEL),
+            ("robot_head book brain", r"then the series closes its accounts", PERSON),
+            ("speech reject*3", r"and Kant's three objections get their answer", KANT),
+        ], narration="The series ends as a doctorate does. <bookmark mark='a'/> One question, left open by two earlier parts, "
            "is taken through a registered report. <bookmark mark='b'/> It's reviewed before the data are analysed, "
            "run, and reported whatever it shows. <bookmark mark='c'/> Then the accounts are closed. Psyche sits the "
            "Battery, the Ledger is read from top to bottom, and the Homunculus is drawn one last time. "
-           "<bookmark mark='d'/> And Kant's three objections are answered, one at a time.", font_size=27, buff=0.48)
+           "<bookmark mark='d'/> And Kant's three objections are answered, one at a time.")
 
     def part(self):
         head = VGroup(label(r"Part 62", font_size=34, color=GREY_B), label(r"The Dissertation", font_size=56))

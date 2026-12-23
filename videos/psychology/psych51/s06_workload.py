@@ -10,15 +10,12 @@ class Workload(VoiceoverScene):
         self.tlx()
 
     def resources(self):
-        chips_section(self, r"Multiple resources", [
-            (r"one pool?", r"Part 18's attention as a single bottleneck predicts that any two tasks interfere", AUTH),
-            (r"several pools", r"Christopher Wickens: \ tasks interfere more when they share modality (eyes or ears), "
-                               r"\ code (spatial or verbal) and stage (perceiving or responding)", MODEL),
-            (r"the design rule", r"a pilot flying by eye takes radio calls by ear; \ a driver's navigation speaks "
-                                 r"rather than shows", GOOD),
-            (r"the limit", r"even separate pools share a central executive: \ a phone conversation still slows a "
-                           r"driver's braking (Part 18)", PERSON),
-        ], "How much can one person do at once? <bookmark mark='a'/> If attention were one pool, as a single bottleneck, "
+        board_section(self, [
+            ("brain ?", r"one bottleneck for everything?", AUTH),
+            ("eye ear hand", r"eyes, ears, hands: separate pools", MODEL),
+            ("plane eye headset ear", r"busy eyes? then use the ears", GOOD),
+            ("phone > car", r"still one manager: a call slows the brakes", PERSON),
+        ], narration="How much can one person do at once? <bookmark mark='a'/> If attention were one pool, as a single bottleneck, "
            "any two tasks would interfere. <bookmark mark='b'/> Christopher Wickens proposed several pools. Tasks "
            "interfere more when they share a modality, eyes or ears, a code, spatial or verbal, and a stage, "
            "perceiving or responding. <bookmark mark='c'/> So a pilot flying by eye takes radio calls by ear, and a "

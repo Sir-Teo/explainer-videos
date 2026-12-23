@@ -41,17 +41,13 @@ class Practice(VoiceoverScene):
         self.clear_scene()
 
     def phenotype(self):
-        rows_section(self, r"A computational phenotype, \ worked", [
-            (r"a clinic wants to know whether patients with anxiety learn from losses differently: \ a bandit "
-             r"task, \ 200 choices each", WHITE),
-            (r"the plan: \ simulate the task with the candidate models; \ check that the loss learning rate is "
-             r"recoverable from 200 choices (chapter four)", MODEL),
-            (r"fit hierarchically (chapter eight), \ compare models by cross-validation (chapter six), \ and "
-             r"check the winner reproduces stay-after-loss (chapter seven)", PERSON),
-            (r"then test the group difference on the parameter, \ with its uncertainty, \ preregistered, \ "
-             r"and retest some patients to see if the parameter is stable (the Ledger)", GOOD),
-            (r"a parameter that is not recoverable or not stable is not a phenotype, \ however good the story", YOU),
-        ], "Here's a computational phenotype, worked. <bookmark mark='a'/> A clinic wants to know whether patients "
+        board_section(self, [
+            ("slots 200", r"a clinic, and a bandit task of 200 choices", WHITE),
+            ("robot_head > slots > magnifier", r"simulate first: can the rate be recovered?", MODEL),
+            ("scales clipboard", r"fit, compare, and check the behaviour", PERSON),
+            ("two_crowds calendar", r"test the groups, then test again later", GOOD),
+            ("!fan person", r"not stable? then it's no phenotype", YOU),
+        ], narration="Here's a computational phenotype, worked. <bookmark mark='a'/> A clinic wants to know whether patients "
            "with anxiety learn from losses differently. It uses a bandit task, two hundred choices each. "
            "<bookmark mark='b'/> First, simulate the task with the candidate models, and check that the learning rate "
            "for losses is recoverable from two hundred choices. <bookmark mark='c'/> Fit hierarchically, compare "

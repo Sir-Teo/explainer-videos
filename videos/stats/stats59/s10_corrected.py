@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer.boards import board_section
 from videos.stats.stats59.common import *  # noqa: F403
 
 
@@ -139,14 +140,12 @@ class Corrected(LectureMixin, StatsScene):
                    f"{100 * br[1]['achieved']:.1f} percent, kept.", [("a", [0]), ("b", [1])])
 
     def other(self):
-        self.list_voiceover(
-            (
-            "<bookmark mark='a'/> Other corrections in the proportional regime. <bookmark mark='b'/> Debiased lasso intervals need a degrees-of-freedom adjustment when the support is a constant fraction of n, as Pierre Bellec and Cun-Hui Zhang showed. <bookmark mark='c'/> Under suitable model and validation assumptions, cross-validation can consistently estimate its target risk, but training-sample size and dependence between folds matter for both target and uncertainty. <bookmark mark='d'/> The bootstrap can fail: El Karoui and Purdom showed in 2018 that resampling residuals or pairs misstates the variance of regression estimates when p is a fraction of n."
-        ),
-            [('Further corrections for high-dimensional inference', GREY_A),
-             (r"debiased lasso: \ a degrees-of-freedom adjustment \ (Bellec \& Zhang)", PROPC),
-             (r"cross-validation: \ consistent for risk, \ not for its uncertainty", SIMC),
-             (r"the bootstrap can fail \ (El Karoui \& Purdom 2018)", CLASSC)], head_size=36)
+        board_section(self, [
+            ("wrench*3", r"other repairs, when $p$ is large"),
+            ("intervals wrench", r"the debiased lasso, adjusted again", PROPC),
+            ("shuffle target ?", r"cross-validation: right risk, unsure error", SIMC),
+            ("!repeat hist", r"and the bootstrap can simply fail", CLASSC),
+        ], narration=("<bookmark mark='a'/> Other corrections in the proportional regime. <bookmark mark='b'/> Debiased lasso intervals need a degrees-of-freedom adjustment when the support is a constant fraction of n, as Pierre Bellec and Cun-Hui Zhang showed. <bookmark mark='c'/> Under suitable model and validation assumptions, cross-validation can consistently estimate its target risk, but training-sample size and dependence between folds matter for both target and uncertainty. <bookmark mark='d'/> The bootstrap can fail: El Karoui and Purdom showed in 2018 that resampling residuals or pairs misstates the variance of regression estimates when p is a fraction of n."))
 
     def worked_interval(self):
         heading = label('A hypothetical Gaussian-coordinate interval', font_size=30, color=PROPC).move_to([0, 3.35, 0])

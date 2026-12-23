@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer.boards import board_section
 from videos.stats.stats60.common import *  # noqa: F403
 
 
@@ -104,17 +105,17 @@ class Detect(LectureMixin, StatsScene):
             colors=[(2, FIXC)])
 
     def monitor(self):
-        self.list_voiceover(
-            "<bookmark mark='a'/> A deployment protocol, assembled from this part and the last two. <bookmark mark='b'/> "
+        board_section(self, [
+            ("robot_head hospital eye", r"watching a model in use"),
+            ("clipboard intervals", r"watch its errors, all the time", SRCC),
+            ("magnifier two_paths ?", r"what kind of change is it?", TGTC),
+            ("weights scales", r"correct what can be corrected", FIXC),
+            ("repeat robot_head", r"retrain when the world itself moved", DEPTHC),
+        ], narration=("<bookmark mark='a'/> A deployment protocol, assembled from this part and the last two. <bookmark mark='b'/> "
             "Monitor the model's outputs and its error on a trickle of labelled cases, with a confidence sequence. <bookmark "
             "mark='c'/> When the risk rises, test which kind of shift it is: covariates, labels, or the mechanism. <bookmark "
             "mark='d'/> Correct for the kinds that can be corrected, by weights or by label-shift estimation. <bookmark "
-            "mark='e'/> And retrain, with transfer from the old data, when the mechanism itself has moved.",
-            [('A monitoring protocol for deployed prediction models', GREY_A),
-             (r"1. \ monitor outputs and risk, \ anytime-valid \ (Part 58)", SRCC),
-             (r"2. \ diagnose: \ covariate, \ label, \ or mechanism?", TGTC),
-             (r"3. \ correct: \ importance weights, \ BBSE \ (chapters 5--6)", FIXC),
-             (r"4. \ retrain with transfer \ (chapter 9)", DEPTHC)], head_size=36)
+            "mark='e'/> And retrain, with transfer from the old data, when the mechanism itself has moved."))
 
     def power(self):
         self.lad_voiceover(

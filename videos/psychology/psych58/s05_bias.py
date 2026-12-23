@@ -101,16 +101,12 @@ class Bias(VoiceoverScene):
         self.clear_scene()
 
     def more(self):
-        chips_section(self, r"What else efficiency explains", [
-            (r"Weber's law", r"a code whose resources follow a heavy-tailed distribution of intensities gives "
-                             r"thresholds proportional to intensity (Part 11; \ Ganguli and Simoncelli)", MODEL),
-            (r"capacity limits", r"working memory as a channel with limited information (Part 19): \ precision "
-                                 r"falls as items are added", PERSON),
-            (r"value", r"neurons coding value normalize by the options on offer (Part 26), \ which can produce "
-                       r"context effects in choice", AUTH),
-            (r"the warning", r"almost any bias can be fitted by some prior and some resource limit; \ the test is a "
-                             r"prior measured independently", YOU),
-        ], "What else does efficiency explain? <bookmark mark='a'/> Weber's law: a code whose resources follow a "
+        board_section(self, [
+            ("sun ruler", r"Weber's law", MODEL),
+            ("slots brain", r"capacity limits", PERSON),
+            ("price_tag price_tag scales", r"value", AUTH),
+            ("wrench ?", r"the warning", YOU),
+        ], narration="What else does efficiency explain? <bookmark mark='a'/> Weber's law: a code whose resources follow a "
            "heavy-tailed distribution of intensities gives thresholds proportional to intensity, as Deep Ganguli and "
            "Eero Simoncelli showed. That's Part 11. <bookmark mark='b'/> Capacity limits: working memory as a "
            "channel with limited information, Part 19, where precision falls as items are added. "

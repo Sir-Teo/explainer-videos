@@ -57,32 +57,26 @@ class Interviews(VoiceoverScene):
         self.clear_scene()
 
     def structure(self):
-        chips_section(self, r"Structure, \ as the fix", [
-            (r"job analysis", r"ask about what the job actually needs, \ from a study of the job", MODEL),
-            (r"same questions", r"every candidate gets the same questions, \ in the same order: \ past behaviour "
-                                r"(``tell me about a time...'') or situations", PERSON),
-            (r"anchored scales", r"rate each answer against written examples of poor, \ fair and good answers", GOOD),
-            (r"several raters, \ combined by rule", r"independent ratings, \ averaged, \ before anyone discusses the "
-                                                   r"candidate", SYMP),
-        ], "Structure is the fix, and it's well understood. <bookmark mark='a'/> Base the questions on a job "
+        board_section(self, [
+            ("magnifier hardhat", r"ask about what the job needs", MODEL),
+            ("clipboard = clipboard = clipboard", r"the same questions, for everyone", PERSON),
+            ("ruler star star star", r"score against written examples", GOOD),
+            ("p3 calculator", r"rate alone, then average", SYMP),
+        ], narration="Structure is the fix, and it's well understood. <bookmark mark='a'/> Base the questions on a job "
            "analysis, on what the job actually needs. <bookmark mark='b'/> Give every candidate the same questions in "
            "the same order, about past behaviour or about situations they might face. <bookmark mark='c'/> Rate each "
            "answer against written examples of poor, fair and good answers. <bookmark mark='d'/> And use several "
            "independent raters, averaged by rule, before anyone discusses the candidate. Scott Highhouse called the "
-           "resistance to all this a stubborn reliance on intuition.", chip_w=4.2, text_w=8.0)
+           "resistance to all this a stubborn reliance on intuition.")
 
     def worked(self):
-        rows_section(self, r"One structured question, \ worked", [
-            (r"for a ward nurse: \ ``tell me about a time you noticed a patient getting worse before the monitors "
-             r"did''", WHITE),
-            (r"anchors written in advance: \ 1, \ waited to be told; \ 3, \ noticed and reported; \ 5, \ "
-             r"noticed, \ acted, \ escalated, \ and checked the result", MODEL),
-            (r"two interviewers score alone, \ then average; \ a gap of more than a point is discussed against the "
-             r"anchors, \ not against impressions", PERSON),
-            (r"candidates tend to judge interviews fairer when the questions are visibly about the job", GOOD),
-            (r"the cost is an afternoon of writing per role; \ the gain is the largest improvement in validity an "
-             r"interview can buy", YOU),
-        ], "Here's one structured question, worked. <bookmark mark='a'/> For a ward nurse: tell me about a time you "
+        board_section(self, [
+            ("bed eye speech", r"``tell me about a time you noticed...''", WHITE),
+            ("1 3 5", r"the answers' scores, written in advance", MODEL),
+            ("person ruler person", r"score alone, then compare with the anchors", PERSON),
+            ("scales p2", r"candidates find it fairer", GOOD),
+            ("hourglass > growth_line", r"an afternoon's writing, a big gain", YOU),
+        ], narration="Here's one structured question, worked. <bookmark mark='a'/> For a ward nurse: tell me about a time you "
            "noticed a patient getting worse before the monitors did. <bookmark mark='b'/> The anchors are written in "
            "advance. One: waited to be told. Three: noticed and reported. Five: noticed, acted, escalated, and checked "
            "the result. <bookmark mark='c'/> Two interviewers score alone, then average, and a gap of more than a "

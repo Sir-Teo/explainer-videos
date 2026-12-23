@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer.boards import board_section
 from videos.stats.stats58.common import *  # noqa: F403
 
 
@@ -178,17 +179,15 @@ class GroupSequential(LectureMixin, StatsScene):
             colors=[(2, CSC), (3, FIXEDC)])
 
     def compare(self):
-        self.list_voiceover(
-            (
-            "<bookmark mark='a'/> Where this leaves us. <bookmark mark='b'/> Group-sequential designs are exact, "
+        board_section(self, [
+            ("calendar > eye", r"from planned looks to constant watching"),
+            ("clipboard shield_check gavel", r"planned looks: exact, and accepted", CSC),
+            ("calendar lock", r"but the plan must come first", FIXEDC),
+            ("laptop eye*3", r"a platform looks all day", WEALTHC),
+            ("random_walk shield_check", r"needed: a promise at every time at once", SPRTC),
+        ], narration=("<bookmark mark='a'/> Where this leaves us. <bookmark mark='b'/> Group-sequential designs are exact, "
             "efficient, and accepted by regulators. <bookmark mark='c'/> But they need the looks, or at least a "
             "spending plan, fixed in advance, and a known maximum information. <bookmark mark='d'/> Online "
             'platforms look continuously, stop for business reasons, and add data without plan. <bookmark '
             "mark='e'/> For them we need guarantees that hold at every time at once, which is the next chapter's "
-            'subject.'
-        ),
-            [('From planned looks to continuous monitoring', GREY_A),
-             (r"group-sequential designs: \ exact, \ efficient, \ accepted by regulators", CSC),
-             (r"but: \ looks or a spending plan in advance, \ and a known maximum", FIXEDC),
-             (r"online platforms look continuously and stop for their own reasons", WEALTHC),
-             (r"needed: \ guarantees at every time at once", SPRTC)], head_size=36)
+            'subject.'))

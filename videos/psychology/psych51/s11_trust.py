@@ -107,32 +107,26 @@ class Trust(VoiceoverScene):
         self.clear_scene()
 
     def wolf(self):
-        chips_section(self, r"Better alarms", [
-            (r"raise the base rate", r"alarm on combinations and trends rather than single readings, \ so more alarms "
-                                     r"are real", GOOD),
-            (r"grade the alarm", r"likelihood alarms: \ ``possible'', \ ``likely'', \ ``certain'', \ so the response "
-                                 r"can match (Sorkin)", MODEL),
-            (r"delay and fit", r"a few seconds' delay and limits fitted to the patient remove many alarms that "
-                               r"settle on their own", PERSON),
-            (r"count them", r"alarms per hour and the share acted on are measurable; \ a design review sets targets",
-             SYMP),
-        ], "So how do you build a better alarm? <bookmark mark='a'/> Raise the base rate. Alarm on combinations and "
+        board_section(self, [
+            ("bell_ring two_trends", r"combine signs, so more alarms are real", GOOD),
+            ("gauge_face bell_ring", r"say how likely: possible, likely, certain", MODEL),
+            ("hourglass !bell_ring", r"wait a moment: many settle by themselves", PERSON),
+            ("bell_ring calculator target", r"count them, and set a target", SYMP),
+        ], narration="So how do you build a better alarm? <bookmark mark='a'/> Raise the base rate. Alarm on combinations and "
            "trends rather than single readings, so more alarms are real. <bookmark mark='b'/> Grade the alarm. "
            "Robert Sorkin's likelihood alarms say possible, likely or certain, so the response can match. "
            "<bookmark mark='c'/> Delay and fit. A few seconds' delay, and limits fitted to the patient, remove many "
            "alarms that settle on their own. <bookmark mark='d'/> And count them. Alarms per hour and the share acted "
-           "on are measurable, and a design review can set targets.", chip_w=3.6, text_w=8.6)
+           "on are measurable, and a design review can set targets.")
 
     def ward(self):
-        rows_section(self, r"Alarm fatigue on the ward", [
-            (r"a monitored intensive-care bed can sound hundreds of alarms a day", WHITE),
-            (r"studies of bedside monitors find that most alarms are false or need no action", AUTH),
-            (r"nurses turn volumes down, \ widen limits, \ or stop hearing them: \ the ``cry wolf'' effect, \ "
-             r"a learned criterion", PERSON),
-            (r"in 2013 the US Joint Commission issued an alert on alarm safety, \ after deaths linked to alarms that "
-             r"went unanswered", AUTH),
-            (r"the nurse's criterion is rational for the alarms they have been given: \ fix the alarms", YOU),
-        ], "Here's what that looks like in a hospital. <bookmark mark='a'/> A monitored intensive-care bed can sound "
+        board_section(self, [
+            ("bed bell_ring*6", r"hundreds a day, from one bed", WHITE),
+            ("!bell_ring*4", r"most are false, or need nothing done", AUTH),
+            ("ear !speaker", r"so they stop being heard", PERSON),
+            ("hospital stop_sign", r"2013: a national warning", AUTH),
+            ("wrench bell_ring", r"fix the alarms, not the nurse", YOU),
+        ], narration="Here's what that looks like in a hospital. <bookmark mark='a'/> A monitored intensive-care bed can sound "
            "hundreds of alarms a day. <bookmark mark='b'/> Studies of bedside monitors find that most of those alarms "
            "are false or need no action. <bookmark mark='c'/> So nurses turn volumes down, widen limits, or stop "
            "hearing them. That's the cry wolf effect, and it's a learned criterion. <bookmark mark='d'/> In 2013 the "

@@ -11,23 +11,18 @@ class Screens(VoiceoverScene):
         self.experiments()
 
     def dispute(self):
-        chips_section(self, r"A dispute, \ with each side's best case", [
-            (r"harm", r"teenagers' reported depression rose in several countries from about 2012, \ when "
-                      r"smartphones spread; \ heavy users report worse well-being; \ the timing and mechanisms "
-                      r"(sleep, \ comparison, \ displacement) are plausible", AUTH),
-            (r"little harm", r"the associations are tiny, \ similar to wearing glasses or eating potatoes in one "
-                             r"analysis; \ the trends differ by country and measure; \ the direction of cause is "
-                             r"unknown", GOOD),
-            (r"agreement", r"both sides call for causal designs, \ better measures of use, \ and data from "
-                           r"platforms", MODEL),
-        ], "Are phones harming teenagers? This is a live dispute, so here is each side's best case. "
+        board_section(self, [
+            ("phone two_trends !heart", r"harm", AUTH),
+            ("!phone 0", r"little harm", GOOD),
+            ("flask phone", r"agreement", MODEL),
+        ], narration="Are phones harming teenagers? This is a live dispute, so here is each side's best case. "
            "<bookmark mark='a'/> The case for harm: teenagers' reported depression rose in several countries from "
            "about 2012, when smartphones spread. Heavy users report worse well-being, and the timing and the "
            "mechanisms, lost sleep, social comparison and displaced activities, are plausible. <bookmark mark='b'/> "
            "The case for little harm: the associations are tiny, similar in one analysis to wearing glasses or "
            "eating potatoes. The trends differ by country and by measure, and the direction of cause is unknown. "
            "<bookmark mark='c'/> And where they agree: both sides call for causal designs, better measures of use, "
-           "and data from the platforms.", chip_w=2.6, text_w=9.6, font_size=20)
+           "and data from the platforms.")
 
     def curve(self):
         d = load("spec")
@@ -73,15 +68,12 @@ class Screens(VoiceoverScene):
         self.clear_scene()
 
     def experiments(self):
-        rows_section(self, r"Experiments", [
-            (r"Allcott and colleagues, \ 2020: \ paid to deactivate Facebook for four weeks before an election, \ "
-             r"users reported slightly higher well-being, \ and spent the time on other activities", GOOD),
-            (r"other deactivation and reduction experiments: \ mixed, \ mostly small effects, \ in adults", MODEL),
-            (r"experiments on adolescents at scale are rare; \ natural experiments (broadband rollouts, \ school "
-             r"phone bans) are being studied", PERSON),
-            (r"the honest summary: \ small average effects; \ larger harms for some people and some uses are "
-             r"possible and not yet measured well", YOU),
-        ], "What do experiments say? <bookmark mark='a'/> In 2020 Hunt Allcott and colleagues paid people to "
+        board_section(self, [
+            ("!phone heart coin", r"paid to leave Facebook: slightly happier", GOOD),
+            ("flask*3 ?", r"other trials: mixed, mostly small", MODEL),
+            ("schoolhouse !phone ?", r"in teenagers, trials are rare", PERSON),
+            ("hist person ?", r"small on average, maybe larger for some", YOU),
+        ], narration="What do experiments say? <bookmark mark='a'/> In 2020 Hunt Allcott and colleagues paid people to "
            "deactivate Facebook for four weeks before an election. They reported slightly higher well-being, and "
            "spent the time on other activities. <bookmark mark='b'/> Other deactivation and reduction experiments "
            "are mixed, with mostly small effects, in adults. <bookmark mark='c'/> Experiments on adolescents at scale "

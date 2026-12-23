@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer.boards import board_section
 from videos.stats.stats58.common import *  # noqa: F403
 
 
@@ -194,18 +195,16 @@ class Composite(LectureMixin, StatsScene):
             colors=[(1, CSC), (3, WEALTHC)])
 
     def tests_compare(self):
-        self.list_voiceover(
-            (
-            "<bookmark mark='a'/> Composite nulls require a bet fair against the whole family. <bookmark mark='b'/> "
+        board_section(self, [
+            ("coin scales crowd_dots", r"one bet, fair against a whole family"),
+            ("snip shield_check", r"split the data: valid, often cautious", WEALTHC),
+            ("growth_line gear", r"use the structure, and grow faster", CSC),
+            ("shuffle ?", r"mix, or plug in what you've learned", SPRTC),
+            ("key puzzle", r"choose the one whose assumptions fit"),
+        ], narration=("<bookmark mark='a'/> Composite nulls require a bet fair against the whole family. <bookmark mark='b'/> "
             'Split likelihood ratios give fixed-sample e-values under correct independent evaluation likelihoods, '
             "often conservatively. <bookmark mark='c'/> Growth-optimal constructions can exploit structure, but "
             "their existence, optimality and filtration assumptions matter. <bookmark mark='d'/> Mixtures preserve "
             'a common sequential validity guarantee, and predictable plug-in alternatives work against a simple '
             "conditional null. Neither device alone solves an arbitrary composite null. <bookmark mark='e'/> Choose "
-            'a construction whose assumptions and stopping information match the scientific experiment.'
-        ),
-            [('Constructing e-processes for composite nulls', GREY_A),
-             (r"universal inference: \ independent split, \ correct likelihood model; \ often conservative", WEALTHC),
-             (r"GROW e-values: \ optimal growth; \ explicit for $t$-tests, \ $2 \times 2$ tables, \ exponential families", CSC),
-             (r"sequential extensions need validity in the stated filtration", SPRTC),
-             (r"the choice: \ how much structure can be computed with", GREY_A)], head_size=36)
+            'a construction whose assumptions and stopping information match the scientific experiment.'))

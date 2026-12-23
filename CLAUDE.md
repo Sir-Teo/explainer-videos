@@ -49,6 +49,9 @@ Manim videos with local neural narration. See README.md for layout and build com
   picture for each thing said, and an outro's recap as `B.mosaic`; a picture that is not to scale says `(schematic)`.
   The marks may be phrases of the narration instead of bookmarks; `B.pair` puts pictures side by side at one size,
   `B.numbers` is a card of three or four numbers, and a panel with no colour takes the next of `B.HUES`.
+  A beat that lists points is `board_section(self, [("lever = lever", r"two levers, one shape", COLOUR), ...], narration="...")`
+  (`explainer/boards.py`): the picture is described in a line of names, numbers and signs, and `narration` is always given by name,
+  since the course pages read it from the source.
   `python tools/preview_boards.py <film>` draws every panel as a still in seconds. Computer Science's
   own pictures (code, cells, trees, graphs, gates, tapes) are `explainer/cs/pics.py`, imported as `pix`.
 - Cards carry a picture too: `point_cards` takes a fourth element per card, `history_card(..., pic=)` and

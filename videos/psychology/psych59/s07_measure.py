@@ -89,16 +89,13 @@ class Measure(VoiceoverScene):
         self.clear_scene()
 
     def remedies(self):
-        chips_section(self, r"What fixes it", [
-            (r"model the trials", r"hierarchical models estimate each person's effect with its noise, \ instead of "
-                                  r"a difference of two means (Rouder and Haaf, \ Part 48)", MODEL),
-            (r"skip the difference", r"use the model's parameters, \ or the raw speed and accuracy, \ which are often "
-                                     r"more reliable than a difference", PERSON),
-            (r"spread the trials", r"short sessions on many days, \ at home on a phone, \ average out bad days", GOOD),
-            (r"report reliability", r"every individual-differences study should report its measure's reliability "
-                                    r"in its own sample", SYMP),
-            (r"design for people", r"choose conditions where people differ, \ not where everyone shows the effect", AUTH),
-        ], "What fixes it? <bookmark mark='a'/> Model the trials. Hierarchical models estimate each person's effect "
+        board_section(self, [
+            ("spikes > ruler", r"model the trials", MODEL),
+            ("!wedge", r"skip the difference", PERSON),
+            ("calendar phone", r"spread the trials", GOOD),
+            ("ruler clipboard", r"report reliability", SYMP),
+            ("p5 hues", r"design for people", AUTH),
+        ], narration="What fixes it? <bookmark mark='a'/> Model the trials. Hierarchical models estimate each person's effect "
            "along with its noise, instead of taking a difference of two means. That's Jeffrey Rouder and Julia "
            "Haaf's point, and Part 48's tools. <bookmark mark='b'/> Skip the difference. Use the model's parameters, "
            "or raw speed and accuracy, which are often more reliable than a difference score. <bookmark mark='c'/> "

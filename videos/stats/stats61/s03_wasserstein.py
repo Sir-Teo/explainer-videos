@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer.boards import board_section
 from videos.stats.stats61.common import *  # noqa: F403
 
 
@@ -170,10 +171,10 @@ class Wasserstein(LectureMixin, StatsScene):
             colors=[(0, FLOWC)])
 
     def compare(self):
-        self.list_voiceover(
-            "<bookmark mark='a'/> These discrepancies answer different questions. <bookmark mark='b'/> Total variation and Hellinger reach their maximum for mutually singular probability laws, regardless of geometric separation. They remain finite. <bookmark mark='c'/> KL is infinite when the first law is not absolutely continuous with respect to the second; merely having different supports is not sufficient for infinity in both directions. <bookmark mark='d'/> MMD uses a kernel and has root-n empirical-error bounds for bounded fixed kernels, with kernel-dependent sensitivity. <bookmark mark='e'/> Wasserstein uses the ground distance, with sampling rates depending on dimension, moments, order and regularity.",
-            [('Comparing Wasserstein distance with earlier metrics', GREY_A),
-             (r"TV, \ Hellinger: \ pointwise, \ blind to distance \ (Part 50)", NAIVEC2),
-             (r"KL: \ infinite without the needed absolute continuity \ (Part 22)", NAIVEC2),
-             (r"MMD: \ geometry by a kernel, \ $n^{-1/2}$ \ (Part 60)", ENTC),
-             (r"$W_p$: \ geometry by cost; \ rates depend on order, dimension and tails", PLANC)], head_size=36)
+        board_section(self, [
+            ("hist ? hist", r"four ways to say ``different''"),
+            ("!ruler hist", r"total variation: blind to distance", NAIVEC2),
+            ("!venn blow_up", r"KL: infinite when the supports miss", NAIVEC2),
+            ("bell bell ruler", r"MMD: a kernel decides what's near", ENTC),
+            ("truck ruler", r"Wasserstein: how far must it move?", PLANC),
+        ], narration=("<bookmark mark='a'/> These discrepancies answer different questions. <bookmark mark='b'/> Total variation and Hellinger reach their maximum for mutually singular probability laws, regardless of geometric separation. They remain finite. <bookmark mark='c'/> KL is infinite when the first law is not absolutely continuous with respect to the second; merely having different supports is not sufficient for infinity in both directions. <bookmark mark='d'/> MMD uses a kernel and has root-n empirical-error bounds for bounded fixed kernels, with kernel-dependent sensitivity. <bookmark mark='e'/> Wasserstein uses the ground distance, with sampling rates depending on dimension, moments, order and regularity."))

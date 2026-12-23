@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer.boards import board_section
 from videos.stats.stats58.common import *  # noqa: F403
 
 
@@ -173,18 +174,15 @@ class OpenProblems(LectureMixin, StatsScene):
             colors=[(3, FIXEDC)])
 
     def problems(self):
-        self.list_voiceover(
-            (
-            "<bookmark mark='a'/> Five open problems. <bookmark mark='b'/> An efficiency theory for e-processes "
+        board_section(self, [
+            ("book ?", r"five open problems", S.ACCENT),
+            ("trophy ?", r"how good can an e-process be?"),
+            ("bell ? ruler", r"when is ``approximately'' good enough?"),
+            ("heart trophy intervals", r"one design for all three goals"),
+            ("gavel clipboard", r"what should a regulator accept?"),
+            ("clock map_dots reject", r"delays, spillovers and drift"),
+        ], narration=("<bookmark mark='a'/> Five open problems. <bookmark mark='b'/> An efficiency theory for e-processes "
             "under composite and nonparametric nulls. <bookmark mark='c'/> Finite-sample accuracy of asymptotic "
             "anytime-validity. <bookmark mark='d'/> Adaptive designs that serve welfare, choice and inference "
             "together. <bookmark mark='e'/> Standards that let regulators accept anytime-valid trials. <bookmark "
-            "mark='f'/> And inference for platforms with delays, interference and drift."
-        ),
-            [(r"Open problems", S.ACCENT),
-             (r"1. \ efficiency for e-processes under composite and nonparametric nulls", WHITE),
-             (r"2. \ when asymptotic anytime-validity is accurate at practical sample sizes", WHITE),
-             (r"3. \ designs serving welfare, \ choice and inference at once", WHITE),
-             (r"4. \ regulatory standards: \ estimation after a stop, \ reporting e-values", WHITE),
-             (r"5. \ delays, \ interference and drift on real platforms", WHITE)],
-            buff=0.42, font_size=25, head_size=40)
+            "mark='f'/> And inference for platforms with delays, interference and drift."))

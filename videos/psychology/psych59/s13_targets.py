@@ -23,13 +23,13 @@ class Targets(VoiceoverScene):
         self.scorecard()
 
     def criteria(self):
-        chips_section(self, r"Five tests for a parameter", [
-            (r"reliable", r"retest reliability high enough to place a person, \ about 0.8 or more", MODEL),
-            (r"out of sample", r"its link to symptoms holds in a new sample, \ not just the one it was found in", PERSON),
-            (r"changes with treatment", r"effective treatments move it", GOOD),
-            (r"change comes first", r"the parameter changes before the symptoms do, \ and mediates the effect", SYMP),
-            (r"in new sites", r"the same results in other clinics, \ countries and devices", AUTH),
-        ], "When is a parameter ready for the clinic? Here are five tests. <bookmark mark='a'/> It's reliable: retest "
+        board_section(self, [
+            ("ruler = ruler", r"reliable", MODEL),
+            ("p5 > p5", r"out of sample", PERSON),
+            ("capsule > gauge_face", r"changes with treatment", GOOD),
+            ("gauge_face > heart", r"change comes first", SYMP),
+            ("hospital > world", r"in new sites", AUTH),
+        ], narration="When is a parameter ready for the clinic? Here are five tests. <bookmark mark='a'/> It's reliable: retest "
            "reliability high enough to place a person, about zero point eight or more. <bookmark mark='b'/> Its link "
            "to symptoms holds out of sample, in a new sample, not just the one it was found in. <bookmark mark='c'/> "
            "Effective treatments move it. <bookmark mark='d'/> Its change comes first: the parameter changes before "

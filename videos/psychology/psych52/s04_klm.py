@@ -16,13 +16,12 @@ class Klm(VoiceoverScene):
         self.cpm()
 
     def goms(self):
-        chips_section(self, r"GOMS", [
-            (r"goals", r"what the user wants: \ ``delete this word''", PERSON),
-            (r"operators", r"the elementary acts: \ a keystroke, \ a point, \ a look, \ a moment of thought", MODEL),
-            (r"methods", r"sequences of operators that achieve a goal: \ the shortcut, \ or the menu", SYMP),
-            (r"selection rules", r"how a user picks a method: \ ``if my hands are on the keys, \ use the shortcut''",
-             GOOD),
-        ], "Card, Moran and Newell's next step was GOMS. <bookmark mark='a'/> Goals: what the user wants, like "
+        board_section(self, [
+            ("target", r"what the user wants", PERSON),
+            ("hand eye brain", r"operators: press, look, think", MODEL),
+            ("steps", r"methods: operators in sequence", SYMP),
+            ("two_paths ?", r"rules for picking a method", GOOD),
+        ], narration="Card, Moran and Newell's next step was GOMS. <bookmark mark='a'/> Goals: what the user wants, like "
            "deleting a word. <bookmark mark='b'/> Operators: the elementary acts, a keystroke, a point, a look, a "
            "moment of thought. <bookmark mark='c'/> Methods: sequences of operators that achieve a goal, like the "
            "shortcut or the menu. <bookmark mark='d'/> And selection rules: how a user picks a method. If my hands "
@@ -90,15 +89,12 @@ class Klm(VoiceoverScene):
         self.clear_scene()
 
     def cpm(self):
-        rows_section(self, r"When operators overlap: \ CPM-GOMS", [
-            (r"the keystroke-level model adds operators one after another; \ skilled people overlap them", WHITE),
-            (r"Bonnie John's CPM-GOMS draws each operator on its resource (eyes, \ hands, \ cognition) and finds the "
-             r"critical path", MODEL),
-            (r"in Project Ernestine it predicted each call type's time, \ and the new workstation's loss, \ before a "
-             r"single call was taken", PERSON),
-            (r"the lesson for design: \ shortening a task means shortening its critical path, \ not counting "
-             r"keystrokes", YOU),
-        ], "Skilled people don't do one thing at a time. <bookmark mark='a'/> The keystroke-level model adds "
+        board_section(self, [
+            ("blocks_tower /= threads", r"skilled people overlap their steps", WHITE),
+            ("eye + hand + brain", r"each on its own line: find the critical path", MODEL),
+            ("clipboard > headset clock", r"predicted before a single call", PERSON),
+            ("!hand snip hourglass", r"shorten the path, not the keystrokes", YOU),
+        ], narration="Skilled people don't do one thing at a time. <bookmark mark='a'/> The keystroke-level model adds "
            "operators one after another, but skilled people overlap them. <bookmark mark='b'/> Bonnie John's "
            "CPM-GOMS draws each operator on its resource, eyes, hands or cognition, and finds the critical path, the "
            "chain that sets the time. <bookmark mark='c'/> In Project Ernestine it predicted each type of call's "

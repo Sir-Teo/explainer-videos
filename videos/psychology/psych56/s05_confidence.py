@@ -51,21 +51,15 @@ class Confidence(VoiceoverScene):
 
     def inflation(self):
         d = load("cac")
-        rows_section(self, r"Confidence grows after the fact", [
-            (r"Wells and Bradfield, \ 1998: \ witnesses told ``good, \ you identified the suspect'' became more "
-             r"confident, \ and remembered a better view", WHITE),
-            (rf"in Psyche, \ the same feedback raises every suspect-picker by about one level: \ at the top level, \ "
-             rf"accuracy falls from {100 * d['initial'][-1]:.0f}\% to {100 * d['after'][-1]:.0f}\%, \ and the top "
-             rf"level holds twice as many IDs", AUTH),
-            (r"by the trial, \ months later, \ a witness who said ``maybe number three'' says ``I'll never forget that "
-             r"face''", PERSON),
-            (r"so the confidence that counts is the first one, \ recorded at the line-up, \ in the witness's words",
-             YOU),
-        ], "But confidence grows after the fact. <bookmark mark='a'/> In 1998 Gary Wells and Amy Bradfield found that "
+        board_section(self, [
+            ("speech > shield_check brain", r"``good, that's him'', and she's surer", WHITE),
+            ("shield_check /= target", r"more certain, and no more accurate", AUTH),
+            ("? > calendar > shield_check", r"``maybe'' becomes ``I'll never forget''", PERSON),
+            ("clock quill", r"so write down the first answer", YOU),
+        ], narration="But confidence grows after the fact. <bookmark mark='a'/> In 1998 Gary Wells and Amy Bradfield found that "
            "witnesses told good, you identified the suspect became more confident, and remembered having a better "
            "view. <bookmark mark='b'/> In Psyche, the same feedback raises every suspect-picker by about one level. "
            "At the top level, accuracy falls from ninety-six percent to ninety-three, and the top level now holds "
            "twice as many identifications. <bookmark mark='c'/> By the trial, months later, a witness who said maybe "
            "number three says I'll never forget that face. <bookmark mark='d'/> So the confidence that counts is the "
-           "first one, recorded at the line-up, in the witness's own words.",
-           tag=published_tag(r"Wells \& Bradfield (1998)"))
+           "first one, recorded at the line-up, in the witness's own words.", tag=published_tag(r"Wells \& Bradfield (1998)"))

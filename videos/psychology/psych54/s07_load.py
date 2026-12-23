@@ -11,30 +11,25 @@ class Load(VoiceoverScene):
         self.reversal()
 
     def theory(self):
-        chips_section(self, r"Sweller's cognitive load theory", [
-            (r"the limit", r"Part 19's working memory: \ a few elements at once, \ for new material", MODEL),
-            (r"intrinsic load", r"how many elements the material makes the learner hold together", PERSON),
-            (r"extraneous load", r"load added by the teaching itself: \ a diagram here, \ its labels over there, \ "
-                                 r"search without guidance", AUTH),
-            (r"the design goal", r"cut extraneous load so working memory can go to the material: \ worked examples, \ "
-                                 r"integrated labels, \ one channel each for words and pictures", GOOD),
-        ], "John Sweller's cognitive load theory starts from Part 19. <bookmark mark='a'/> Working memory holds a "
+        board_section(self, [
+            ("brain slots", r"the limit", MODEL),
+            ("puzzle", r"intrinsic load", PERSON),
+            ("!maze photo speech", r"extraneous load", AUTH),
+            ("brain shield_check", r"the design goal", GOOD),
+        ], narration="John Sweller's cognitive load theory starts from Part 19. <bookmark mark='a'/> Working memory holds a "
            "few elements at once, for new material. <bookmark mark='b'/> Intrinsic load is how many elements the "
            "material makes the learner hold together. <bookmark mark='c'/> Extraneous load is added by the teaching "
            "itself: a diagram here and its labels over there, or search without guidance. <bookmark mark='d'/> The "
            "design goal is to cut extraneous load so working memory can go to the material: worked examples, labels "
-           "placed on the diagram, and one channel each for words and pictures.",
-           tag=published_tag(r"Sweller (1988)"))
+           "placed on the diagram, and one channel each for words and pictures.", tag=published_tag(r"Sweller (1988)"))
 
     def reversal(self):
-        rows_section(self, r"Worked examples, \ and when they stop helping", [
-            (r"the worked-example effect: \ novices who study solved problems learn more than those who solve the "
-             r"same problems themselves", GOOD),
-            (r"the expertise reversal effect: \ for learners who already know the method, \ the worked example is "
-             r"redundant, \ and solving does better", AUTH),
-            (r"so fade the support: \ full examples, \ then partial ones, \ then problems", MODEL),
-            (r"the same design is wrong for different learners: \ Part 47's question, \ in the classroom", YOU),
-        ], "Worked examples show the theory at work. <bookmark mark='a'/> Novices who study solved problems learn "
+        board_section(self, [
+            ("person book shield_check", r"beginners: study solved problems", GOOD),
+            ("mortarboard !book", r"experts: solve them yourself", AUTH),
+            ("book > puzzle > person", r"so fade the help, step by step", MODEL),
+            ("p2 /= book", r"one design doesn't fit both", YOU),
+        ], narration="Worked examples show the theory at work. <bookmark mark='a'/> Novices who study solved problems learn "
            "more than those who solve the same problems themselves. <bookmark mark='b'/> But for learners who "
            "already know the method, the worked example is redundant, and solving does better. That's the expertise "
            "reversal effect. <bookmark mark='c'/> So fade the support: full examples, then partial ones, then "

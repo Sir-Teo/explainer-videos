@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer.boards import board_section
 from videos.stats.stats62.common import *  # noqa: F403
 
 
@@ -126,15 +127,14 @@ class OpenProblems(LectureMixin, StatsScene):
             colors=[(3, NAIVEC)])
 
     def problems(self):
-        self.list_voiceover(
-            "<bookmark mark='a'/> Five open problems. <bookmark mark='b'/> Inference with learned adjustment sets for "
+        board_section(self, [
+            ("book ?", r"five open problems", S.ACCENT),
+            ("photo speech ?", r"confounders hidden in text and images"),
+            ("map_dots coin", r"when a policy changes the whole market"),
+            ("clock calendar ?", r"when early signs only half tell"),
+            ("intervals causal_graph", r"error bars for a learned graph"),
+            ("robot_head causal_graph ?", r"do models learn causes?"),
+        ], narration=("<bookmark mark='a'/> Five open problems. <bookmark mark='b'/> Inference with learned adjustment sets for "
             "unstructured confounders. <bookmark mark='c'/> General-equilibrium effects. <bookmark mark='d'/> Long-term "
             "effects when surrogacy is only approximate. <bookmark mark='e'/> Honest uncertainty for learned graphs. "
-            "<bookmark mark='f'/> And when learned representations are causal.",
-            [(r"Open problems", S.ACCENT),
-             (r"1. \ unstructured confounders and learned adjustment", WHITE),
-             (r"2. \ general-equilibrium effects", WHITE),
-             (r"3. \ long-term effects beyond surrogacy", WHITE),
-             (r"4. \ uncertainty for learned causal graphs", WHITE),
-             (r"5. \ causal representation learning", WHITE)],
-            buff=0.42, font_size=25, head_size=40)
+            "<bookmark mark='f'/> And when learned representations are causal."))

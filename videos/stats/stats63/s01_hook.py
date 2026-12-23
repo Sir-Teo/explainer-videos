@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer.boards import board_section
 from videos.stats.stats63.common import *  # noqa: F403
 
 
@@ -140,16 +141,16 @@ class Hook(LectureMixin, StatsScene):
             colors=[(1, GRPA), (2, GRPB), (3, S.ACCENT)])
 
     def taxonomy(self):
-        self.list_voiceover(
-            "<bookmark mark='a'/> The plan. <bookmark mark='b'/> Chapters one to four: differential privacy, the same "
+        board_section(self, [
+            ("lock scales ?", r"privacy, and fairness"),
+            ("lock dice coin", r"what privacy means, and what it costs", PRIVC),
+            ("clipboard world robot_head", r"intervals, a census, and learning", OKC),
+            ("scales two_crowds reject", r"fairness, and what can't all hold", GRPA),
+        ], narration=("<bookmark mark='a'/> The plan. <bookmark mark='b'/> Chapters one to four: differential privacy, the same "
             "definition as a hypothesis test, accountants that add privacy losses, and the minimax cost of privacy. "
             "<bookmark mark='c'/> Chapters five to seven: honest inference on privatized data, the 2020 United States census, "
             "and private machine learning. <bookmark mark='d'/> Chapters eight to eleven: fairness criteria, the theorem "
-            "that they cannot all hold, multicalibration, and causal fairness.",
-            [('Questions about privacy, fairness and statistical guarantees', GREY_A),
-             (r"1--4: \ definition, \ testing, \ accounting, \ the cost of privacy", PRIVC),
-             (r"5--7: \ private inference, \ the 2020 Census, \ DP-SGD", OKC),
-             (r"8--11: \ criteria, \ impossibility, \ multicalibration, \ causal fairness", GRPA)], head_size=36)
+            "that they cannot all hold, multicalibration, and causal fairness."))
 
     def upgrade(self):
         cards = [

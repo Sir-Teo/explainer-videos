@@ -54,22 +54,16 @@ class Pdp(VoiceoverScene):
         self.clear_scene()
 
     def tests(self):
-        chips_section(self, r"What a network model is tested against", [
-            (r"the past tense", r"Rumelhart and McClelland's network learned English past tenses with a dip, \ "
-                                r"``goed'' after ``went'', \ like children; \ Pinker and Prince argued the dip came "
-                                r"from how the training was staged", AUTH),
-            (r"reading aloud", r"the triangle model (Seidenberg and McClelland, \ 1989) read regular and irregular "
-                               r"words with one set of weights, \ and predicted their naming times", MODEL),
-            (r"damage", r"lesioned networks lose specific knowledge first and general knowledge last, \ as in "
-                        r"semantic dementia (Part 21)", PERSON),
-            (r"the standard", r"a network earns its place by predicting the pattern of errors and times, \ not "
-                              r"by being accurate", GOOD),
-        ], "So what is a network model tested against? <bookmark mark='a'/> The past tense. Rumelhart and "
+        board_section(self, [
+            ("speech > dip", r"went, goed, went: a dip like a child's?", AUTH),
+            ("book > neural_net > speaker", r"regular and odd words, one set of weights", MODEL),
+            ("!neural_net > cloud", r"hurt it, and details go before the gist", PERSON),
+            ("reject + clock", r"match the mistakes and the times", GOOD),
+        ], narration="So what is a network model tested against? <bookmark mark='a'/> The past tense. Rumelhart and "
            "McClelland's network learned English past tenses with a dip, saying goed after it had said went, as "
            "children do. Steven Pinker and Alan Prince argued that the dip came from how the training was staged. "
            "<bookmark mark='b'/> Reading aloud. Mark Seidenberg and McClelland's triangle model read regular and "
            "irregular words with one set of weights, and predicted their naming times. <bookmark mark='c'/> Damage. "
            "Lesioned networks lose specific knowledge first and general knowledge last, as people with semantic "
            "dementia do. <bookmark mark='d'/> The standard is the same as for any model in this part. A network "
-           "earns its place by predicting the pattern of errors and times, not by being accurate.",
-           chip_w=3.2, text_w=9.0)
+           "earns its place by predicting the pattern of errors and times, not by being accurate.")

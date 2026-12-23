@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer.boards import board_section
 from videos.stats.stats59.common import *  # noqa: F403
 
 
@@ -169,20 +170,18 @@ class RandomMatrices(LectureMixin, StatsScene):
             colors=[(0, RMTC)])
 
     def uses(self):
-        self.list_voiceover(
-            (
-            "<bookmark mark='a'/> What these tools buy statistics. <bookmark mark='b'/> The spectrum of a sample "
+        board_section(self, [
+            ("matrix shuffle ?", r"what random matrices buy"),
+            ("hist wrench", r"the bias in the eigenvalues", RMTC),
+            ("matrix > target", r"the exact risk of a linear method", RMTC),
+            ("matrix + matrix", r"sums and products of matrices", RMTC),
+            ("matrix > !tangent", r"but nothing nonlinear: that comes next", AMPC),
+        ], narration=("<bookmark mark='a'/> What these tools buy statistics. <bookmark mark='b'/> The spectrum of a sample "
             "covariance, and so the bias of its eigenvalues, which Part fifty-two's shrinkage corrected. <bookmark "
             "mark='c'/> Traces of inverses, and so the exact variance and risk of linear estimators. <bookmark "
             "mark='d'/> Sums and products of matrices, and so models with structured noise. <bookmark mark='e'/> "
             'But not nonlinear estimators, such as the logistic MLE or the lasso: for those we need the next three '
-            'tools.'
-        ),
-            [(r"what random matrices buy:", GREY_A),
-             (r"sample-covariance spectra, \ and their bias", RMTC),
-             (r"traces of inverses: \ exact risks of linear estimators", RMTC),
-             (r"sums and products of matrices: \ structured noise", RMTC),
-             (r"not nonlinear estimators: \ for those, \ AMP, \ Gordon, \ replicas", AMPC)])
+            'tools.'))
 
     def moments(self):
         heading = label('MP moments under isotropy', font_size=30, color=PROPC).move_to([0, 3.35, 0])

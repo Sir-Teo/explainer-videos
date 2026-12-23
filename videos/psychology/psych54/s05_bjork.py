@@ -48,16 +48,13 @@ class Bjork(VoiceoverScene):
         self.clear_scene()
 
     def feel(self):
-        rows_section(self, r"The illusion of fluency", [
-            (r"rereading makes the text feel familiar, \ and familiarity feels like knowing (Part 25's confidence)", WHITE),
-            (r"Kornell and Bjork, \ 2008: \ most learners judged massed study of painters' styles better, \ even after "
-             r"learning more from the interleaved", AUTH),
-            (r"Deslauriers and colleagues, \ 2019: \ physics students learned more in active classes, \ and rated "
-             r"them as teaching them less", MODEL),
-            (r"Freeman and colleagues, \ 2014: \ across 225 studies, \ students in traditional lectures were about one "
-             r"and a half times as likely to fail as in active learning", GOOD),
-            (r"so learners need to be told, \ with evidence on themselves, \ that the hard way works", YOU),
-        ], "The trap has a name: the illusion of fluency. <bookmark mark='a'/> Rereading makes the text feel familiar, "
+        board_section(self, [
+            ("book repeat heart", r"familiar feels like known", WHITE),
+            ("photo*3 ?", r"they learned more, and judged it less", AUTH),
+            ("flask p5 star", r"more learned, rated as less", MODEL),
+            ("bar:1.5/1", r"lectures: one and a half times the failures", GOOD),
+            ("speech person growth_line", r"so show them their own results", YOU),
+        ], narration="The trap has a name: the illusion of fluency. <bookmark mark='a'/> Rereading makes the text feel familiar, "
            "and familiarity feels like knowing. That's Part 25's confidence, misled. <bookmark mark='b'/> Nate "
            "Kornell and Robert Bjork found that most learners judged massed study of painters' styles to be better, "
            "even after learning more from interleaved study. <bookmark mark='c'/> Louis Deslauriers and colleagues "

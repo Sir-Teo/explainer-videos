@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer.boards import board_section
 from videos.stats.stats58.common import *  # noqa: F403
 
 
@@ -25,19 +26,20 @@ class CAST(LectureMixin, StatsScene):
 
     def story(self):
         c = museum.CAST
-        self.list_voiceover(
-            f"<bookmark mark='a'/> The Cardiac Arrhythmia Suppression Trial. <bookmark mark='b'/> After a heart attack, "
+        board_section(self, [
+            ("heart hospital", r"the heart trial called CAST"),
+            ("heart > capsule", r"irregular beats, and drugs that calm them"),
+            ("dice capsule vs !capsule", rf"{c['n']:,} patients, by lottery", SPRTC),
+            (rf"{c['deaths_drug']} vs {c['deaths_placebo']}", r"deaths: on the drugs, and on placebo", FIXEDC),
+            ("!cycle_wave /= heart", r"calmer beats, more deaths", WEALTHC),
+        ], narration=(f"<bookmark mark='a'/> The Cardiac Arrhythmia Suppression Trial. <bookmark mark='b'/> After a heart attack, "
             f"irregular beats predict sudden death, and the drugs encainide and flecainide suppress them. <bookmark "
             f"mark='c'/> The trial randomized "
             f"{c['n']:,} patients whose arrhythmias the drugs had suppressed, to the drug or to placebo. <bookmark mark='d'/> "
             f"Its monitoring board stopped those arms early, in 1989; the final report counted {c['deaths_drug']} deaths "
             f"on the drugs against {c['deaths_placebo']} on placebo. <bookmark mark='e'/> Suppressing the surrogate had not saved lives; it had "
-            f"cost them. Part thirty-five told the story of the surrogate. Here we ask how the evidence accumulated.",
-            [(r"CAST \ (Echt et al., \ \emph{NEJM} 1991):", GREY_A),
-             (r"after a heart attack, \ arrhythmias predict sudden death; \ the drugs suppress them", GREY_A),
-             (rf"{c['n']:,} patients whose arrhythmias were suppressed, \ randomized to drug or placebo", SPRTC),
-             (rf"stopped early: \ {c['deaths_drug']} deaths on the drugs, \ {c['deaths_placebo']} on placebo", FIXEDC),
-             (r"the surrogate improved; \ survival did not \ (Part 35)", WEALTHC)])
+            f"cost them. Part thirty-five told the story of the surrogate. Here we ask how the evidence accumulated."),
+            tag=museum_tag(r"Echt et al., \ \emph{NEJM} (1991)"))
 
     def bet(self):
         d = load("cast")
@@ -133,17 +135,15 @@ class CAST(LectureMixin, StatsScene):
             colors=[(0, FIXEDC), (1, CSC)])
 
     def lessons(self):
-        self.list_voiceover(
-            (
-            "<bookmark mark='a'/> CAST demonstrates the importance of mortality endpoints and safety monitoring. "
+        board_section(self, [
+            ("heart clipboard", r"what CAST teaches"),
+            ("random_walk calendar ?", r"simulated paths can't date the warning", FIXEDC),
+            ("round_table eye", r"boards need to look, honestly", CSC),
+            ("target reject", r"no method rescues the wrong endpoint", WEALTHC),
+        ], narration=("<bookmark mark='a'/> CAST demonstrates the importance of mortality endpoints and safety monitoring. "
             "<bookmark mark='b'/> The aggregate totals also support an illustrative betting calculation under an "
             'explicit working model, but the simulated paths cannot locate the actual earliest warning. <bookmark '
             "mark='c'/> Monitoring boards need sequential methods matched to the trial's assignment and outcome "
             "processes. <bookmark mark='d'/> The central clinical lesson remains: improvement in a surrogate did "
             'not establish improved survival. A sequential method cannot repair a scientifically inappropriate '
-            'endpoint.'
-        ),
-            [('Lessons from CAST for sequential clinical trials', GREY_A),
-             (r"illustrative simulated paths cannot date the actual warning", FIXEDC),
-             (r"boards need to look whenever, \ with honest error rates", CSC),
-             (r"no sequential method rescues the wrong endpoint \ (Part 35)", WEALTHC)], head_size=36)
+            'endpoint.'))

@@ -72,15 +72,15 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def question(self):
-        rows_section(self, r"Today: \ can a model of the mind tell a clinician something a conversation cannot?", [
-            (r"the programme, \ and two worked cases", SYMP),
-            (r"measurement: \ reliability, \ biotypes, \ prediction that travels", MODEL),
-            (r"choosing treatments, \ and new interventions", PERSON),
-            (r"phones, \ and what would count as a target", GOOD),
-        ], "So this part asks: can a model of the mind tell a clinician something a conversation can't? "
+        board_section(self, [
+            ("brain calculator", r"the programme, and two worked cases", SYMP),
+            ("ruler two_docs pin", r"reliability, biotypes, predictions that travel", MODEL),
+            ("two_paths capsule", r"choosing treatments, and new ones", PERSON),
+            ("phone target ?", r"phones, and what counts as a target", GOOD),
+        ], narration="So this part asks: can a model of the mind tell a clinician something a conversation can't? "
            "<bookmark mark='a'/> The programme, and two worked cases. <bookmark mark='b'/> Measurement: reliability, "
            "biotypes, and prediction that travels. <bookmark mark='c'/> Choosing treatments, and new interventions. "
-           "<bookmark mark='d'/> And phones, and what would count as a target.", font_size=27, buff=0.48)
+           "<bookmark mark='d'/> And phones, and what would count as a target.")
 
     def part(self):
         head = VGroup(label(r"Part 59", font_size=34, color=GREY_B), label(r"Computational Psychiatry", font_size=56))

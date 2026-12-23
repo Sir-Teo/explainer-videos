@@ -91,7 +91,8 @@ class Hook(VoiceoverScene):
                           (r"firms hire, \ incomes rise", INDIRECT), (r"the rest spend more", INDIRECT)], box_w=2.4,
                          box_h=1.0, font_size=20, buff=0.45,
                          pics=["decay", "cart", "factory", "cart"])
-        VGroup(old, new).arrange(DOWN, buff=0.9).next_to(hc, DOWN, buff=0.6)
+        chains = VGroup(old, new).arrange(DOWN, buff=0.75)
+        chains.scale(min(1.0, 4.0 / chains.height)).next_to(hc, DOWN, buff=0.55)
         lo = label(r"the textbook: \ directly", font_size=19, color=DIRECT).next_to(old, UP, buff=0.12)
         ln = label(r"with many households: \ mostly through incomes", font_size=19, color=INDIRECT).next_to(
             new, UP, buff=0.12)

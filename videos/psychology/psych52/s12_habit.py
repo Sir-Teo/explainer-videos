@@ -54,14 +54,12 @@ class Habit(VoiceoverScene):
         self.clear_scene()
 
     def schedules(self):
-        rows_section(self, r"Part 16's schedules, \ in your pocket", [
-            (r"a variable-ratio schedule, \ a reward after an unpredictable number of responses, \ gives high, \ steady "
-             r"responding that is slow to extinguish", WHITE),
-            (r"pull to refresh, \ a feed that sometimes holds something good, \ notifications at random moments: \ "
-             r"the same schedule", AUTH),
-            (r"Part 17's prediction errors: \ the uncertain reward keeps the dopamine signal alive", MODEL),
-            (r"whether this amounts to addiction is contested; \ that it is designed to hold attention is not", YOU),
-        ], "Part 16's schedules are in your pocket. <bookmark mark='a'/> A variable-ratio schedule, a reward after an "
+        board_section(self, [
+            ("slots pigeon", r"an unpredictable reward: hard to stop", WHITE),
+            ("phone repeat ?", r"pull to refresh: the same schedule", AUTH),
+            ("brain bolt ?", r"uncertainty keeps dopamine alive", MODEL),
+            ("phone lock ?", r"addiction? contested. designed to hold you? no doubt", YOU),
+        ], narration="Part 16's schedules are in your pocket. <bookmark mark='a'/> A variable-ratio schedule, a reward after an "
            "unpredictable number of responses, gives high, steady responding that is slow to extinguish. "
            "<bookmark mark='b'/> Pull to refresh, a feed that sometimes holds something good, and notifications at "
            "random moments are the same schedule. <bookmark mark='c'/> Part 17's prediction errors explain why: an "
@@ -69,18 +67,14 @@ class Habit(VoiceoverScene):
            "contested. That it's designed to hold attention is not.")
 
     def dark(self):
-        chips_section(self, r"Dark patterns", [
-            (r"the catalogue", r"Mathur and colleagues, \ 2019: \ a crawl of about 11,000 shopping sites found dark "
-                               r"patterns on over a tenth of them", AUTH),
-            (r"how they work", r"false urgency and scarcity, \ hidden costs, \ pre-ticked boxes, \ confirm-shaming, \ "
-                               r"cancellation made hard", PERSON),
-            (r"the psychology", r"Part 26's defaults and loss aversion, \ Part 34's social proof, \ turned against the "
-                                r"user", MODEL),
-            (r"the response", r"regulators now name several of them as unfair; \ a designer can audit their own flows "
-                              r"for each", GOOD),
-        ], "The darker end has a name. <bookmark mark='a'/> In 2019 Arunesh Mathur and colleagues crawled about eleven "
+        board_section(self, [
+            ("magnifier cart 11{,}000", r"11,000 shops crawled: one in ten tricks you", AUTH),
+            ("hourglass price_tag exam", r"false urgency, hidden costs, ticked boxes", PERSON),
+            ("mask brain", r"your biases, turned against you", MODEL),
+            ("gavel clipboard", r"regulators name them; designers can audit", GOOD),
+        ], narration="The darker end has a name. <bookmark mark='a'/> In 2019 Arunesh Mathur and colleagues crawled about eleven "
            "thousand shopping sites and found dark patterns on more than a tenth of them. <bookmark mark='b'/> False "
            "urgency and scarcity, hidden costs, pre-ticked boxes, confirm-shaming, and cancellation made hard. "
            "<bookmark mark='c'/> The psychology is the series' own: Part 26's defaults and loss aversion, and Part "
            "34's social proof, turned against the user. <bookmark mark='d'/> Regulators now name several of them as "
-           "unfair, and a designer can audit their own flows for each one.", chip_w=3.4, text_w=8.8)
+           "unfair, and a designer can audit their own flows for each one.")

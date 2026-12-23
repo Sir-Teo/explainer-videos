@@ -50,16 +50,12 @@ class Numbers(VoiceoverScene):
         self.clear_scene()
 
     def flynn(self):
-        rows_section(self, r"The Flynn effect in capital cases", [
-            (r"Part 32's Flynn effect: \ scores on a test rise over the years after its norms were set, \ about 0.3 "
-             r"points a year for many tests in the twentieth century", WHITE),
-            (r"a person tested on old norms scores higher than on new ones: \ a 72 on a test normed 15 years earlier "
-             r"is roughly a 67.5 on current norms", MODEL),
-            (r"courts have split over whether to adjust: \ the arithmetic is simple; \ whether the average trend "
-             r"applies to one person is not (Part 47)", AUTH),
-            (r"the general lesson: \ a score in court is an estimate with an error and a date, \ not a fact about a "
-             r"person", YOU),
-        ], "There's a second number in these cases. <bookmark mark='a'/> Part 32's Flynn effect: scores on a test rise "
+        board_section(self, [
+            ("growth_line exam", r"scores drift up 0.3 points a year", WHITE),
+            ("72 or 67.5", r"an old test, or a new one?", MODEL),
+            ("gavel ? person", r"does the average trend apply to one man?", AUTH),
+            ("intervals calendar", r"a score has an error, and a date", YOU),
+        ], narration="There's a second number in these cases. <bookmark mark='a'/> Part 32's Flynn effect: scores on a test rise "
            "over the years after its norms were set, by about a third of a point a year for many tests in the "
            "twentieth century. <bookmark mark='b'/> So a person tested on old norms scores higher than on new ones. "
            "A seventy-two on a test normed fifteen years earlier is roughly sixty-seven and a half on current norms. "

@@ -57,28 +57,24 @@ class Rare(VoiceoverScene):
         self.clear_scene()
 
     def gorilla(self):
-        rows_section(self, r"A gorilla in the lungs", [
-            (r"2013: \ Trafton Drew, \ Melissa V\~o and Jeremy Wolfe inserted a small gorilla into a lung CT scan", WHITE),
-            (r"radiologists searching for nodules looked straight at it, \ eye tracking showed, \ and most did not "
-             r"report it", AUTH),
-            (r"experts are not immune to Part 18's inattentional blindness: \ expertise tunes search to what is "
-             r"expected", PERSON),
-            (r"in a screening programme, \ the unexpected finding is the one with no one looking for it", YOU),
-        ], "Expert eyes miss things too. <bookmark mark='a'/> In 2013 Trafton Drew, Melissa Vo and Jeremy Wolfe "
+        board_section(self, [
+            ("scanner monkey", r"a small gorilla in a lung scan", WHITE),
+            ("eye > monkey ?", r"they looked at it, and never reported it", AUTH),
+            ("stethoscope target", r"expertise looks for what it expects", PERSON),
+            ("!eye monkey", r"no one is looking for the unexpected", YOU),
+        ], narration="Expert eyes miss things too. <bookmark mark='a'/> In 2013 Trafton Drew, Melissa Vo and Jeremy Wolfe "
            "inserted a small gorilla into a lung scan. <bookmark mark='b'/> Radiologists searching for nodules looked "
            "straight at it, eye tracking showed, and most of them didn't report it. <bookmark mark='c'/> Experts aren't "
            "immune to Part 18's inattentional blindness. Expertise tunes search to what is expected. "
-           "<bookmark mark='d'/> In a screening programme, the unexpected finding is the one no one is looking for.",
-           tag=published_tag(r"Drew, \ V\~o \& Wolfe (2013)"))
+           "<bookmark mark='d'/> In a screening programme, the unexpected finding is the one no one is looking for.", tag=published_tag(r"Drew, \ V\~o \& Wolfe (2013)"))
 
     def remedies(self):
-        chips_section(self, r"What helps", [
-            (r"insert targets", r"add known fake targets so prevalence feels higher and the criterion stays low; \ "
-                                r"airport systems do this", GOOD),
-            (r"double reading", r"two independent readers, \ or a reader and an algorithm", MODEL),
-            (r"breaks", r"short watches and rotations against the decrement", PERSON),
-            (r"feedback", r"tell searchers what they missed, \ so expectations match the world", SYMP),
-        ], "So what helps? <bookmark mark='a'/> Insert targets: add known fake targets so prevalence feels higher and "
+        board_section(self, [
+            ("briefcase target", r"slip in fakes, so targets feel common", GOOD),
+            ("p2 or person robot_head", r"two readers are better than one", MODEL),
+            ("clock teacup", r"short watches, and rotation", PERSON),
+            ("speech eye", r"tell them what they missed", SYMP),
+        ], narration="So what helps? <bookmark mark='a'/> Insert targets: add known fake targets so prevalence feels higher and "
            "the criterion stays low. Airport systems do this. <bookmark mark='b'/> Double reading: two independent "
            "readers, or a reader and an algorithm. <bookmark mark='c'/> Breaks: short watches and rotations against "
            "the decrement. <bookmark mark='d'/> And feedback: tell searchers what they missed, so their expectations "

@@ -67,20 +67,15 @@ class Century(VoiceoverScene):
 
     def overcorrect(self):
         d = load("overcorrect")
-        rows_section(self, r"How a correction overshoots", [
-            (r"the old practice: \ correct every study for range restriction with one typical ratio, \ borrowed from "
-             r"other settings", WHITE),
-            (r"but most validity studies are concurrent: \ the incumbents were never selected on the test being "
-             r"studied, \ so their range is barely restricted", AUTH),
-            (rf"Psyche: \ an unrestricted study observes {d['r_obs']:.2f}; \ the borrowed correction lifts it to "
-             rf"{d['r_over']:.2f}, \ against a truth of {d['truth']:.2f}", MODEL),
-            (r"a correction is a model of how the data were filtered; \ with the wrong model it adds bias rather than "
-             r"removing it (Part 50's lesson, \ in hiring)", YOU),
-        ], "How does a correction overshoot? <bookmark mark='a'/> The old practice corrected every study for range "
+        board_section(self, [
+            ("scatter > growth_line", r"one borrowed fix, for every study", WHITE),
+            ("p5 !sieve", r"but these workers were never sieved by the test", AUTH),
+            ("gauge_face > blow_up", r"corrected past the truth", MODEL),
+            ("wrench ?", r"a wrong model adds bias", YOU),
+        ], narration="How does a correction overshoot? <bookmark mark='a'/> The old practice corrected every study for range "
            "restriction with one typical ratio, borrowed from other settings. <bookmark mark='b'/> But most validity "
            "studies are concurrent. The incumbents were never selected on the test being studied, so their range is "
            "barely restricted. <bookmark mark='c'/> In Psyche, a study with no restriction observes zero point three "
            "nine. The borrowed correction lifts it to zero point seven eight, against a truth of zero point five. "
            "<bookmark mark='d'/> A correction is a model of how the data were filtered. With the wrong model it adds "
-           "bias rather than removing it. It's Part 50's lesson, in hiring.",
-           tag=psyche_tag(r"\texttt{work.case2} applied where it should not be"))
+           "bias rather than removing it. It's Part 50's lesson, in hiring.", tag=psyche_tag(r"\texttt{work.case2} applied where it should not be"))

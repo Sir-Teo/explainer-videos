@@ -12,31 +12,26 @@ class Traces(VoiceoverScene):
         self.lessons()
 
     def twitter(self):
-        rows_section(self, r"Tweets and the heart", [
-            (r"Eichstaedt and colleagues, \ 2015: \ the language of tweets from US counties predicted deaths from "
-             r"heart disease better than a model of demographic and health factors", WHITE),
-            (r"angry and hostile words went with more deaths; \ words of engagement and optimism with fewer", MODEL),
-            (r"Brown and Coyne, \ 2018: \ the tweeters were not the people who died; \ results changed with the "
-             r"counties included and the analysis chosen", AUTH),
-            (r"Part 47's warning: \ a county-level association says little about individuals", PERSON),
-        ], "Can language online measure a population's health? <bookmark mark='a'/> In 2015 Johannes Eichstaedt and "
+        board_section(self, [
+            ("phone heart hospital", r"tweets that predict heart deaths", WHITE),
+            ("bolt speech > !heart", r"angry words, more deaths", MODEL),
+            ("p2 /= p2", r"but the tweeters weren't the ones who died", AUTH),
+            ("p15 /= person", r"a county isn't a person", PERSON),
+        ], narration="Can language online measure a population's health? <bookmark mark='a'/> In 2015 Johannes Eichstaedt and "
            "colleagues reported that the language of tweets from American counties predicted deaths from heart "
            "disease better than a model of demographic and health factors. <bookmark mark='b'/> Angry and hostile "
            "words went with more deaths, and words of engagement and optimism with fewer. <bookmark mark='c'/> In "
            "2018 Nicholas Brown and James Coyne pointed out that the people tweeting were not the people who died, "
            "and that results changed with the counties included and the analysis chosen. <bookmark mark='d'/> It's "
-           "Part 47's warning: a county-level association says little about individuals.",
-           tag=published_tag(r"Eichstaedt et al.\ (2015)"))
+           "Part 47's warning: a county-level association says little about individuals.", tag=published_tag(r"Eichstaedt et al.\ (2015)"))
 
     def lessons(self):
-        chips_section(self, r"What digital traces need", [
-            (r"validity", r"a word count is not a feeling: \ check the measure against people (Part 3)", MODEL),
-            (r"the right level", r"population claims from population data; \ individual claims need individuals",
-             PERSON),
-            (r"held-out tests", r"prediction scored on regions or people not used to build the model", GOOD),
-            (r"consent and harm", r"traces were not given for research; \ inferring health or traits can harm the "
-                                  r"people inferred about", AUTH),
-        ], "What do digital traces need? <bookmark mark='a'/> Validity: a word count is not a feeling, so check the "
+        board_section(self, [
+            ("ruler heart", r"validity", MODEL),
+            ("person /= p15", r"the right level", PERSON),
+            ("lock target", r"held-out tests", GOOD),
+            ("speech shield_check", r"consent and harm", AUTH),
+        ], narration="What do digital traces need? <bookmark mark='a'/> Validity: a word count is not a feeling, so check the "
            "measure against people, as in Part 3. <bookmark mark='b'/> The right level: population claims from "
            "population data, and individual claims need individuals. <bookmark mark='c'/> Held-out tests: "
            "prediction scored on regions or people not used to build the model. <bookmark mark='d'/> And consent and "

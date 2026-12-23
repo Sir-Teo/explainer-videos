@@ -88,14 +88,12 @@ class Vigilance(VoiceoverScene):
 
     def one(self):
         d = load("onewatch")
-        rows_section(self, r"One watcher's record", [
-            (rf"the same watch for a single watcher: \ detections by half hour {', '.join(f'{100 * h:.0f}' for h in d['hit'])}\%",
-             WHITE),
-            (r"with about seven signals per half hour, \ one record jumps around: \ the decline is real, \ but one "
-             r"person's curve cannot show it reliably", AUTH),
-            (r"Part 47's lesson again: \ group curves describe the task; \ individual curves need many more signals", MODEL),
-            (r"which is why fitness-for-duty tests from a few minutes of data are weak", YOU),
-        ], "One caution. <bookmark mark='a'/> Here's the same watch for a single watcher, by half hour. "
+        board_section(self, [
+            ("eye spikes", r"one watcher, half hour by half hour", WHITE),
+            ("random_walk ?", r"too few signals: one record jumps around", AUTH),
+            ("p10 > decay", r"the curve belongs to the group", MODEL),
+            ("!clipboard hourglass", r"a few minutes can't clear you for duty", YOU),
+        ], narration="One caution. <bookmark mark='a'/> Here's the same watch for a single watcher, by half hour. "
            "<bookmark mark='b'/> With about seven signals per half hour, one record jumps around. The decline is real, "
            "but one person's curve can't show it reliably. <bookmark mark='c'/> It's Part 47's lesson again. Group "
            "curves describe the task, and individual curves need many more signals. <bookmark mark='d'/> That's why "

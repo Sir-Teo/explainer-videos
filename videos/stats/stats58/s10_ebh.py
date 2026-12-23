@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer.boards import board_section
 from videos.stats.stats58.common import *  # noqa: F403
 
 
@@ -134,19 +135,17 @@ class EBH(LectureMixin, StatsScene):
             colors=[(2, CSC)])
 
     def platform(self):
-        self.list_voiceover(
-            (
-            "<bookmark mark='a'/> A valid platform pipeline must define the hypothesis family and the information "
+        board_section(self, [
+            ("ab*3 gear", r"a whole platform of experiments"),
+            ("intervals eye", r"each one: an interval to watch", CSC),
+            ("stop_sign > coins_up", r"each one stopped: an e-value", WEALTHC),
+            ("ab*4 sieve", r"all together: one filter for false finds", WEALTHC),
+            ("!star lock", r"and don't pick the family afterwards", SPRTC),
+        ], narration=("<bookmark mark='a'/> A valid platform pipeline must define the hypothesis family and the information "
             "available for stopping. <bookmark mark='b'/> An experiment can use a confidence sequence in its valid "
             "filtration. <bookmark mark='c'/> Its stopped e-process value is an e-value only for a stopping rule "
             'allowed by that filtration. If other experiments influence stopping, joint-filtration validity needs '
             "justification. <bookmark mark='d'/> Apply e-BH once to the specified family of valid e-values; "
             "arbitrary dependence is allowed. <bookmark mark='e'/> Do not substitute running maxima for e-values, "
             'select only successful finished experiments and redefine the family size, or repeatedly report the '
-            'last significant e-BH set without an additional theorem.'
-        ),
-            [('An end-to-end platform for online FDR control', GREY_A),
-             (r"each experiment: \ a confidence sequence, \ watched at will", CSC),
-             (r"each stopped experiment: \ an e-value", WEALTHC),
-             (r"across experiments: \ e-BH, \ FDR under any dependence", WEALTHC),
-             (r"stopping filtration and hypothesis-family selection still matter", SPRTC)], head_size=36)
+            'last significant e-BH set without an additional theorem.'))

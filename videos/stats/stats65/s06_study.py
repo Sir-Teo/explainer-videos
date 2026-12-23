@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer.boards import board_section
 from videos.stats.stats65.common import *  # noqa: F403
 
 MUS = [0.5, 1.0, 1.5]
@@ -52,21 +53,20 @@ class Study(LectureMixin, StatsScene):
             colors=[(2, HONC)])
 
     def ademp(self):
-        self.list_voiceover(
-            "<bookmark mark='a'/> The protocol follows Tim Morris, Ian White and Michael Crowther's ADEMP, from 2019. "
+        board_section(self, [
+            ("clipboard lock", r"the study, planned before it's run"),
+            ("target ?", r"aim: how much coverage is lost?", THESISC),
+            ("dice table", r"data: made, so the truth is known"),
+            ("weights*3", r"methods: none, true, guessed, and wrong weights"),
+            (r"intervals repeat 1{,}000", r"a thousand runs in every cell", HONC),
+        ], narration=("<bookmark mark='a'/> The protocol follows Tim Morris, Ian White and Michael Crowther's ADEMP, from 2019. "
             "<bookmark mark='b'/> Aims: measure the coverage lost with estimated or wrong weights, and check the bound. "
             "<bookmark mark='c'/> Data: source N of zero and one, target N of mu and one, mu of a half, one, or one and a "
             "half; the outcome sine x plus x over two plus noise whose scale is e to the gamma x, with gamma zero, a half or "
             "one. <bookmark mark='d'/> Estimand: coverage of the target at ninety percent. Methods: no weights, true "
             "weights, logistic estimated weights, tempered weights, and weights from a classifier that sees only the size "
             "of x. <bookmark mark='e'/> Performance: mean coverage with its Monte Carlo error over a thousand replicates "
-            "per cell, widths, infinite intervals, and the bound.",
-            [(r"ADEMP: aims, data, estimand, methods, performance", GREY_A),
-             (r"Aims: \ the coverage lost; \ is the bound right, \ and tight?", THESISC),
-             (r"Data: \ $\mu \in \{0.5, 1, 1.5\}$; \ noise $e^{\gamma x}$, \ $\gamma \in \{0, 0.5, 1\}$", GREY_A),
-             (r"Estimand: \ target coverage; \ Methods: \ none, \ true, \ estimated, \ tempered, \ misspecified", GREY_A),
-             (r"Performance: \ coverage $\pm$ MC SE, \ 1{,}000 replicates per cell", HONC)],
-            buff=0.4, font_size=24, head_size=36)
+            "per cell, widths, infinite intervals, and the bound."))
 
     def mc(self):
         st = cells()
@@ -161,20 +161,19 @@ class Study(LectureMixin, StatsScene):
     def scorecard(self):
         st = cells()
         e15 = st[(1.5, 1.0, "estimated")]["coverage"]
-        self.list_voiceover(
-            f"<bookmark mark='a'/> The predictions, scored. <bookmark mark='b'/> One: no weights under-cover, more as the "
+        board_section(self, [
+            ("crystal target", r"five predictions, scored"),
+            ("!weights reject", r"no weights fail when the world shifts: held", HONC),
+            ("weights shield_check", r"true weights keep their promise: held", HONC),
+            (rf"reject {100*e15:.1f}\%", r"guessed weights within a point: failed", NAIVEC),
+            ("!shield_check > ruler", r"wrong weights stay above the bound: held", HONC),
+            ("ruler growth_line", r"the bound is tightest where noise grows: held", HONC),
+        ], narration=(f"<bookmark mark='a'/> The predictions, scored. <bookmark mark='b'/> One: no weights under-cover, more as the "
             f"shift and gamma grow, and cover ninety percent when gamma is zero. Held. <bookmark mark='c'/> Two: true weights "
             f"within three Monte Carlo errors of ninety percent, or above. Held. <bookmark mark='d'/> Three: estimated weights "
             f"within one point of ninety percent in every cell. Failed: at mu of one and a half they cover up to "
             f"{100 * e15:.1f} percent. <bookmark mark='e'/> Four: tempered and misspecified weights under-cover but stay above "
-            f"the bound. Held. <bookmark mark='f'/> Five: the bound is loosest at gamma zero and tightest at gamma one. Held.",
-            [(r"the predictions, \ scored:", GREY_A),
-             (r"P1 \ no weights fail with shift and $\gamma$; \ fine at $\gamma = 0$: \ held", HONC),
-             (r"P2 \ true weights at or above 90\%: \ held", HONC),
-             (rf"P3 \ estimated within a point of 90\%: \ failed, \ up to {100 * e15:.1f}\%", NAIVEC),
-             (r"P4 \ wrong weights above the bound: \ held", HONC),
-             (r"P5 \ bound tightest at $\gamma = 1$: \ held", HONC)],
-            buff=0.38, font_size=24, head_size=32)
+            f"the bound. Held. <bookmark mark='f'/> Five: the bound is loosest at gamma zero and tightest at gamma one. Held."))
 
     def failure(self):
         st = cells()

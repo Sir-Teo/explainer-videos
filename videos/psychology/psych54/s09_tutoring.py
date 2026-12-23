@@ -44,14 +44,12 @@ class Tutoring(VoiceoverScene):
         self.clear_scene()
 
     def systems(self):
-        chips_section(self, r"How a tutoring system models the learner", [
-            (r"the inner loop", r"feedback and hints on each step of a problem, \ as a good human tutor gives", MODEL),
-            (r"the outer loop", r"choosing the next problem: \ Part 45's knowledge tracing estimates each skill's "
-                                r"mastery", PERSON),
-            (r"mastery learning", r"move on when the estimate passes about 0.95, \ not when the time runs out", GOOD),
-            (r"what it cannot do", r"motivate, \ notice confusion in a face, \ or build a relationship; \ much of a "
-                                   r"human tutor's effect may live there", AUTH),
-        ], "How does a tutoring system model the learner? <bookmark mark='a'/> The inner loop gives feedback and hints "
+        board_section(self, [
+            ("robot_head speech steps", r"the inner loop", MODEL),
+            ("robot_head > puzzle ?", r"the outer loop", PERSON),
+            (r"95\% > steps", r"mastery learning", GOOD),
+            ("!robot_head heart", r"what it cannot do", AUTH),
+        ], narration="How does a tutoring system model the learner? <bookmark mark='a'/> The inner loop gives feedback and hints "
            "on each step of a problem, as a good human tutor does. <bookmark mark='b'/> The outer loop chooses the "
            "next problem, with Part 45's knowledge tracing estimating each skill's mastery. <bookmark mark='c'/> "
            "Mastery learning moves on when the estimate passes about zero point nine five, not when the time runs "

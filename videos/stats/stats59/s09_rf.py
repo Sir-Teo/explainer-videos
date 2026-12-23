@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer.boards import board_section
 from videos.stats.stats59.common import *  # noqa: F403
 
 
@@ -114,20 +115,18 @@ class RandomFeatures(LectureMixin, StatsScene):
             colors=[(1, CLASSC), (3, PROPC)])
 
     def lessons(self):
-        self.list_voiceover(
-            (
-            "<bookmark mark='a'/> The experiment illustrates one random-feature model, with six repeated datasets "
+        board_section(self, [
+            ("neural_net dice", r"a network with a random first layer"),
+            ("double_descent reject", r"trouble at the threshold, not at size", CLASSC),
+            ("weights shield_check", r"a penalty calms the small directions", PROPC),
+            ("calculator neural_net", r"exact formulas, for this simple network", AMPC),
+        ], narration=("<bookmark mark='a'/> The experiment illustrates one random-feature model, with six repeated datasets "
             "per curve. <bookmark mark='b'/> Ridgeless interpolation can have a large spike near the square feature "
             "matrix, while sufficiently overparameterized fits can have lower excess risk. <bookmark mark='c'/> A "
             'positive penalty regularizes small singular values, but neither monotone improvement with width nor a '
             'particular optimal penalty is universal. Read the simulation with its Monte Carlo uncertainty. '
             "<bookmark mark='d'/> Rigorous limiting formulas cover particular input, weight, activation and target "
-            'models. They help explain a frozen first layer, rather than all trained neural networks.'
-        ),
-            [(r"what random features teach:", GREY_A),
-             (r"the threshold $N = n$ is the problem, \ not size", CLASSC),
-             (r"ridge controls small singular values; \ width effects depend on the model", PROPC),
-             (r"exact formulas for a simple network \ (Part 64 goes further)", AMPC)])
+            'models. They help explain a frozen first layer, rather than all trained neural networks.'))
 
     def hermite(self):
         heading = label('Orthogonal Hermite moments, not a feature identity', font_size=30, color=PROPC).move_to([0, 3.35, 0])

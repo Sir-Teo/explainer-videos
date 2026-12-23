@@ -22,24 +22,20 @@ class Unified(VoiceoverScene):
         self.scorecard()
 
     def newell(self):
-        rows_section(self, r"You can't play twenty questions with nature", [
-            (r"Newell, \ 1973: \ psychology studies effect after effect, \ each with its own little model, \ and will "
-             r"never add up", WHITE),
-            (r"his answer: \ unified theories of cognition, \ one architecture that does every task", MODEL),
-            (r"ACT-R (Anderson) and Soar (Laird, \ Newell and Rosenbloom): \ decades of models of memory, \ skill and "
-             r"problem solving in one system", PERSON),
-            (r"the common model of cognition, \ 2017: \ what those architectures agree on", GOOD),
-            (r"today's rivals: \ large brain simulations, \ and models trained on many experiments at once (Part 60)",
-             YOU),
-        ], "What would a theory of everything a mind does have to risk? <bookmark mark='a'/> In 1973 Allen Newell "
+        board_section(self, [
+            ("puzzle*6 ?", r"1973: a hundred small models, no whole", WHITE),
+            ("brain hub", r"his answer: one architecture for every task", MODEL),
+            ("gear*2 brain", r"two of them, built over decades", PERSON),
+            ("venn", r"2017: what the architectures share", GOOD),
+            ("robot_head vs brain_grid", r"today's rivals: simulations, and big models", YOU),
+        ], narration="What would a theory of everything a mind does have to risk? <bookmark mark='a'/> In 1973 Allen Newell "
            "complained that psychology studies effect after effect, each with its own little model, and will never "
            "add up. You can't play twenty questions with nature and win. <bookmark mark='b'/> His answer was unified "
            "theories of cognition: one architecture that does every task. <bookmark mark='c'/> John Anderson's "
            "ACT-R, and Soar, built by John Laird, Newell and Paul Rosenbloom, have decades of models of memory, skill "
            "and problem solving in one system. <bookmark mark='d'/> In 2017 the common model of cognition set out "
            "what those architectures agree on. <bookmark mark='e'/> Today's rivals are large brain simulations, and "
-           "models trained on many experiments at once, which Part 60 takes up.",
-           tag=historical_tag(r"Newell (1973)"))
+           "models trained on many experiments at once, which Part 60 takes up.", tag=historical_tag(r"Newell (1973)"))
 
     def scorecard(self):
         with self.voiceover(

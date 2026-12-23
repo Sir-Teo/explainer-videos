@@ -12,22 +12,19 @@ class Hook(VoiceoverScene):
         self.part()
 
     def story(self):
-        rows_section(self, r"A workstation that would save time", [
-            (r"late 1980s: \ a telephone company's directory and toll operators handle millions of calls a year", WHITE),
-            (r"a new workstation is offered: \ fewer keystrokes per call, \ a better screen, \ expected to save time on "
-             r"every call", GOOD),
-            (r"at that volume, \ every second per call is worth a great deal of money a year", PERSON),
-            (r"Wayne Gray, \ Bonnie John and Michael Atwood model the operators' perception, \ thinking and "
-             r"keystrokes on paper, \ before the trial", MODEL),
-            (r"their model says the new workstation will be slower: \ by about two thirds of a second a call", AUTH),
-        ], "<bookmark mark='a'/> In the late nineteen eighties, a telephone company's operators handle millions of calls "
+        board_section(self, [
+            ("headset desk_phone p5", r"operators, and millions of calls a year", WHITE),
+            ("tv star", r"a new workstation: fewer keystrokes", GOOD),
+            ("clock > coins_up", r"every second is worth a fortune", PERSON),
+            ("clipboard eye hand", r"three researchers model it on paper first", MODEL),
+            ("tv > hourglass", r"their model says: slower", AUTH),
+        ], narration="<bookmark mark='a'/> In the late nineteen eighties, a telephone company's operators handle millions of calls "
            "a year. <bookmark mark='b'/> A new workstation is offered to them: fewer keystrokes per call, a better "
            "screen, and time saved on every call. <bookmark mark='c'/> At that volume, every second per call is worth "
            "a great deal of money a year. <bookmark mark='d'/> Wayne Gray, Bonnie John and Michael Atwood model the "
            "operators' perception, thinking and keystrokes on paper, before the field trial. <bookmark mark='e'/> "
            "Their model "
-           "says the new workstation will be slower, by about two thirds of a second a call.",
-           tag=published_tag(r"Gray, \ John \& Atwood (1993)"))
+           "says the new workstation will be slower, by about two thirds of a second a call.", tag=published_tag(r"Gray, \ John \& Atwood (1993)"))
 
     def path(self):
         d = load("ernestine")
@@ -79,17 +76,16 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def question(self):
-        rows_section(self, r"Today: \ can you predict how long a person will take to use something before it is "
-                           r"built?", [
-            (r"engineering models of the user: \ processors, \ operators, \ pointing and menus", SYMP),
-            (r"how people search, \ act and understand an interface", MODEL),
-            (r"testing with users, \ and reading charts", PERSON),
-            (r"accessibility, \ habits and machines that talk back", GOOD),
-        ], "So this part asks: can you predict how long a person will take to use something, before it's built? "
+        board_section(self, [
+            ("gear person", r"engineering models of the user", SYMP),
+            ("magnifier hand ?", r"searching, acting, understanding", MODEL),
+            ("clipboard p3 growth_line", r"testing with users, reading charts", PERSON),
+            ("hues repeat robot_head", r"access, habits, machines that talk back", GOOD),
+        ], narration="So this part asks: can you predict how long a person will take to use something, before it's built? "
            "<bookmark mark='a'/> Engineering models of the user: processors, operators, pointing and menus. "
            "<bookmark mark='b'/> How people search, act and understand an interface. <bookmark mark='c'/> Testing "
            "with users, and reading charts. <bookmark mark='d'/> And accessibility, habits, and machines that talk "
-           "back.", font_size=27, buff=0.48)
+           "back.")
 
     def part(self):
         head = VGroup(label(r"Part 52", font_size=34, color=GREY_B), label(r"Designing for Minds", font_size=56))

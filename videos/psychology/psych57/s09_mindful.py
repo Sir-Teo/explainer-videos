@@ -11,32 +11,26 @@ class Mindful(VoiceoverScene):
         self.schools()
 
     def evidence(self):
-        rows_section(self, r"The clinical evidence", [
-            (r"mindfulness-based cognitive therapy for people with recurrent depression: \ fewer relapses, \ about as "
-             r"many as maintenance antidepressants, \ in trials and a meta-analysis", GOOD),
-            (r"Goyal and colleagues, \ 2014: \ meditation programmes had small to moderate effects on anxiety, \ "
-             r"depression and pain, \ similar to other active treatments", MODEL),
-            (r"much of the wider research compares mindfulness with nothing, \ not with an equally credible "
-             r"activity: \ chapter three's placebo problem", AUTH),
-            (r"adverse effects, \ rarely asked about in trials, \ occur for some participants", PERSON),
-        ], "How much of the mindfulness boom is evidence? <bookmark mark='a'/> For people with recurrent depression, "
+        board_section(self, [
+            ("cycle_wave > shield_check", r"fewer relapses, about as many as with medication", GOOD),
+            ("brain = pill_bottle", r"small gains, like other active treatments", MODEL),
+            ("brain vs !clipboard", r"often compared with nothing at all", AUTH),
+            ("cloud_head ?", r"harms happen, and are rarely asked about", PERSON),
+        ], narration="How much of the mindfulness boom is evidence? <bookmark mark='a'/> For people with recurrent depression, "
            "mindfulness-based cognitive therapy reduces relapses, by about as much as maintenance antidepressants, in "
            "trials and a meta-analysis. <bookmark mark='b'/> In 2014 Madhav Goyal and colleagues found that meditation "
            "programmes had small to moderate effects on anxiety, depression and pain, similar to other active "
            "treatments. <bookmark mark='c'/> Much of the wider research compares mindfulness with nothing, not with an "
            "equally credible activity. That's chapter three's placebo problem. <bookmark mark='d'/> And adverse "
-           "effects, rarely asked about in trials, do occur for some participants.",
-           tag=published_tag(r"Goyal et al.\ (2014)"))
+           "effects, rarely asked about in trials, do occur for some participants.", tag=published_tag(r"Goyal et al.\ (2014)"))
 
     def schools(self):
-        rows_section(self, r"Mindfulness in schools", [
-            (r"the MYRIAD trial, \ 2022: \ about 8,000 secondary students in 84 UK schools, \ randomized to "
-             r"school-based mindfulness training or usual social-emotional teaching", WHITE),
-            (r"no benefit on depression, \ wellbeing or social-emotional outcomes, \ at one year", AUTH),
-            (r"few students practised outside the lessons", PERSON),
-            (r"an intervention that helps adults who choose it and are at risk may do nothing when given to "
-             r"everyone: \ Part 55's scaling, \ in schools", YOU),
-        ], "Then came the schools. <bookmark mark='a'/> The MYRIAD trial in 2022 randomized about eight thousand "
+        board_section(self, [
+            ("schoolhouse 84 dice", r"84 schools, by lottery", WHITE),
+            ("growth_line = growth_line", r"a year later: no difference", AUTH),
+            ("!repeat brain", r"few practised after class", PERSON),
+            ("person /= p15", r"it helps those who choose it, not everyone", YOU),
+        ], narration="Then came the schools. <bookmark mark='a'/> The MYRIAD trial in 2022 randomized about eight thousand "
            "secondary students in eighty-four UK schools to school-based mindfulness training or usual "
            "social-emotional teaching. <bookmark mark='b'/> There was no benefit on depression, wellbeing or "
            "social-emotional outcomes at one year. <bookmark mark='c'/> Few students practised outside the lessons. "

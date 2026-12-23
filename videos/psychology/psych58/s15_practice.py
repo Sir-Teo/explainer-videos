@@ -11,15 +11,12 @@ class Practice(VoiceoverScene):
         self.levels()
 
     def where(self):
-        chips_section(self, r"Where this is a job", [
-            (r"perceptual codecs", r"JPEG quantizes fine detail coarsely, \ where the eye is least sensitive; \ "
-                                   r"MP3 drops sounds that Part 15's masking hides", MODEL),
-            (r"neuromorphic sensors", r"event cameras report only changes at each pixel: \ predictive coding in "
-                                      r"silicon", PERSON),
-            (r"representation learning", r"sparse dictionaries and autoencoders, \ now used to find "
-                                         r"interpretable features inside AI models", GOOD),
-            (r"display and imaging", r"tone mapping and gamma curves spend levels where people see differences", SYMP),
-        ], "Where does efficient coding earn money? <bookmark mark='a'/> In perceptual codecs. JPEG quantizes fine "
+        board_section(self, [
+            ("photo note_glyph", r"perceptual codecs", MODEL),
+            ("eye bolt chip", r"neuromorphic sensors", PERSON),
+            ("magnifier robot_head", r"representation learning", GOOD),
+            ("tv hues", r"display and imaging", SYMP),
+        ], narration="Where does efficient coding earn money? <bookmark mark='a'/> In perceptual codecs. JPEG quantizes fine "
            "detail coarsely, where the eye is least sensitive, and MP3 drops sounds that Part 15's masking hides. "
            "<bookmark mark='b'/> In neuromorphic sensors: event cameras report only the changes at each pixel, which "
            "is predictive coding in silicon. <bookmark mark='c'/> In representation learning: sparse dictionaries and "

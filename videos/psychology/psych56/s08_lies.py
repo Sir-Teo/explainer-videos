@@ -47,14 +47,12 @@ class Lies(VoiceoverScene):
         self.clear_scene()
 
     def polygraph(self):
-        rows_section(self, r"The polygraph", [
-            (r"it records arousal: \ breathing, \ sweating, \ heart rate; \ arousal is not deception", WHITE),
-            (r"the US National Research Council's 2003 review: \ better than chance in specific-incident testing, \ "
-             r"far from perfect, \ and unsound for screening many people for rare spies", AUTH),
-            (r"the screening problem is Part 51's alarm: \ at a low base rate, \ most alarms are false", MODEL),
-            (r"brain-scan lie detection (Part 8's row) has not done better outside the laboratory; \ the most "
-             r"promising methods ask what a suspect knows, \ not whether they are nervous", PERSON),
-        ], "And machines? <bookmark mark='a'/> The polygraph records arousal: breathing, sweating and heart rate. But "
+        board_section(self, [
+            ("spikes /= mask", r"it records arousal, not lying", WHITE),
+            ("dice < 0.8 < target", r"better than chance, far from proof", AUTH),
+            ("p15/1 bell_ring*3", r"screen many people: most alarms are false", MODEL),
+            ("brain_grid ? key", r"ask what they know, not if they're nervous", PERSON),
+        ], narration="And machines? <bookmark mark='a'/> The polygraph records arousal: breathing, sweating and heart rate. But "
            "arousal isn't deception. <bookmark mark='b'/> In 2003 the US National Research Council's review found it "
            "better than chance in testing about a specific incident, far from perfect, and unsound for screening "
            "many people for a few spies. <bookmark mark='c'/> The screening problem is Part 51's alarm: at a low base "

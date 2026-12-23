@@ -52,14 +52,12 @@ class Defaults(VoiceoverScene):
         self.clear_scene()
 
     def why(self):
-        chips_section(self, r"Three reasons a default works", [
-            (r"effort", r"changing it takes a form, \ a decision and time; \ inertia wins when the stakes feel "
-                        r"distant", PERSON),
-            (r"endorsement", r"a default reads as a recommendation: \ the designer must know best", MODEL),
-            (r"reference point", r"the default becomes what you have, \ and leaving it a loss (Part 26's loss "
-                                 r"aversion)", AUTH),
-            (r"the lesson", r"choosing no default is impossible: \ every form has one, \ so choose it deliberately", GOOD),
-        ], "Why does a pre-ticked box matter so much? <bookmark mark='a'/> Effort: changing it takes a form, a "
+        board_section(self, [
+            ("exam hourglass", r"effort", PERSON),
+            ("capitol speech shield_check", r"endorsement", MODEL),
+            ("wallet !gift", r"reference point", AUTH),
+            ("two_paths ?", r"every form has a default", GOOD),
+        ], narration="Why does a pre-ticked box matter so much? <bookmark mark='a'/> Effort: changing it takes a form, a "
            "decision and time, and inertia wins when the stakes feel distant. <bookmark mark='b'/> Endorsement: a "
            "default reads as a recommendation, as if the designer must know best. <bookmark mark='c'/> And reference "
            "point: the default becomes what you have, and leaving it feels like a loss. That's Part 26's loss "
@@ -67,20 +65,15 @@ class Defaults(VoiceoverScene):
            "choose it deliberately.")
 
     def smart(self):
-        rows_section(self, r"Save More Tomorrow", [
-            (r"Thaler and Benartzi, \ 2004: \ employees committed in advance to raise their saving rate at each "
-             r"future pay rise", WHITE),
-            (r"it used three of Part 26's biases: \ present bias (the cost is later), \ loss aversion (take-home pay "
-             r"never falls), \ and inertia (it continues unless stopped)", MODEL),
-            (r"in the first company, \ saving rates of participants rose from about 3.5\% to about 13.6\% over "
-             r"four years", GOOD),
-            (r"automatic escalation is now common in pension law; \ the evidence is strongest where people would "
-             r"otherwise save too little", PERSON),
-        ], "Defaults can also move over time. <bookmark mark='a'/> In 2004 Richard Thaler and Shlomo Benartzi had "
+        board_section(self, [
+            ("calendar coins_up quill", r"commit today to save from future raises", WHITE),
+            ("brain weights hourglass", r"three biases, put to work for you", MODEL),
+            ("bar:3.5%/13.6%", r"of pay saved, over four years", GOOD),
+            ("gavel piggy", r"now written into pension law", PERSON),
+        ], narration="Defaults can also move over time. <bookmark mark='a'/> In 2004 Richard Thaler and Shlomo Benartzi had "
            "employees commit in advance to raise their saving rate at each future pay rise. <bookmark mark='b'/> It "
            "used three of Part 26's biases: present bias, because the cost comes later; loss aversion, because "
            "take-home pay never falls; and inertia, because it continues unless stopped. <bookmark mark='c'/> In the "
            "first company, participants' saving rates rose from about three and a half percent to about thirteen and "
            "a half over four years. <bookmark mark='d'/> Automatic escalation is now common in pension law. The "
-           "evidence is strongest where people would otherwise save too little.",
-           tag=published_tag(r"Thaler \& Benartzi (2004)"))
+           "evidence is strongest where people would otherwise save too little.", tag=published_tag(r"Thaler \& Benartzi (2004)"))

@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer.boards import board_section
 from videos.stats.stats65.common import *  # noqa: F403
 
 
@@ -24,20 +25,19 @@ class WhereNext(LectureMixin, StatsScene):
                         answers_narration="Assumptions and habits. And a check against the truth.")
 
     def books(self):
-        self.list_voiceover(
-            "<bookmark mark='a'/> A reading list beyond the series, one book for each direction. <bookmark mark='b'/> For "
+        board_section(self, [
+            ("bookshelf", r"one book for each direction"),
+            ("book shield_check", r"theory: van der Vaart; Wainwright", S.EST),
+            ("book tangent", r"models: Gelman; Hastie and Tibshirani", S.KEPT),
+            ("book causal_graph", r"causes: Hernán and Robins", S.ALT),
+            ("book compass", r"the frontier: conformal prediction", S.ACCENT),
+        ], narration=("<bookmark mark='a'/> A reading list beyond the series, one book for each direction. <bookmark mark='b'/> For "
             "theory: Aad van der Vaart's Asymptotic Statistics, and Martin Wainwright's High-Dimensional Statistics. "
             "<bookmark mark='c'/> For modelling: Andrew Gelman and colleagues' Bayesian Data Analysis, and Trevor Hastie, "
             "Robert Tibshirani and Jerome Friedman's Elements of Statistical Learning. <bookmark mark='d'/> For causes: "
             "Miguel Hernan and James Robins's Causal Inference: What If, and Guido Imbens and Donald Rubin's book. <bookmark "
             "mark='e'/> And for the frontier: Anastasios Angelopoulos, Rina Foygel Barber and Stephen Bates's book on "
-            "conformal prediction, and the arXiv's statistics listings, every morning.",
-            [(r"Further reading: theory, modelling, causes and the frontier", WHITE),
-             (r"theory: \ van der Vaart; \ Wainwright", S.EST),
-             (r"modelling: \ Gelman et al.; \ Hastie, \ Tibshirani \& Friedman", S.KEPT),
-             (r"causes: \ Hern\'an \& Robins; \ Imbens \& Rubin", S.ALT),
-             (r"the frontier: \ Angelopoulos, \ Barber \& Bates; \ arXiv stat", S.ACCENT)],
-            buff=0.42, font_size=25, head_size=36)
+            "conformal prediction, and the arXiv's statistics listings, every morning."))
 
     def journals(self):
         self.lad_voiceover(
@@ -67,15 +67,14 @@ class WhereNext(LectureMixin, StatsScene):
             colors=[(3, S.ACCENT)])
 
     def problems_left(self):
-        self.list_voiceover(
-            "<bookmark mark='a'/> The open problems the last ten parts left, as directions within active literatures, not claims that every subproblem lacks existing results. <bookmark mark='b'/> Inference after selection with learned models, and conditional guarantees beyond the marginal. <bookmark mark='c'/> Anytime-valid inference for complex models, and adaptive experiments with honest intervals. <bookmark mark='d'/> Robustness to shift and contamination at once, and transport with estimated maps. <bookmark mark='e'/> Causal inference with learned adjustment sets, interference at scale, privacy beyond the mean, and statistics with models in every loop. <bookmark mark='f'/> And this dissertation's own: extensions beyond this proof for dependent weight fitting, and sharper score-aware analyses. Existing cross-fitting and robustness results should be checked before claiming novelty.",
-            [(r"Research directions beyond the 65-part series", WHITE),
-             (r"selection with learned models; \ conditional guarantees", S.EST),
-             (r"anytime-valid inference for complex models", S.KEPT),
-             (r"shift and contamination together; \ estimated transport", S.ALT),
-             (r"learned adjustment; \ interference; \ privacy; \ models in the loop", S.PRIOR),
-             (r"this thesis: \ cross-fitted weights; \ a score-aware bound", S.ACCENT)],
-            buff=0.38, font_size=25, head_size=36)
+        board_section(self, [
+            ("compass ?", r"where to go next"),
+            ("robot_head star intervals", r"intervals after a model has chosen", S.EST),
+            ("repeat shield_check", r"tests you may watch, for complex models", S.KEPT),
+            ("bug + swap", r"bad data and a changed world, together", S.ALT),
+            ("causal_graph lock robot_head", r"causes, privacy, and models in the loop", S.PRIOR),
+            ("weights bulb", r"and this thesis, taken further", S.ACCENT),
+        ], narration=("<bookmark mark='a'/> The open problems the last ten parts left, as directions within active literatures, not claims that every subproblem lacks existing results. <bookmark mark='b'/> Inference after selection with learned models, and conditional guarantees beyond the marginal. <bookmark mark='c'/> Anytime-valid inference for complex models, and adaptive experiments with honest intervals. <bookmark mark='d'/> Robustness to shift and contamination at once, and transport with estimated maps. <bookmark mark='e'/> Causal inference with learned adjustment sets, interference at scale, privacy beyond the mean, and statistics with models in every loop. <bookmark mark='f'/> And this dissertation's own: extensions beyond this proof for dependent weight fitting, and sharper score-aware analyses. Existing cross-fitting and robustness results should be checked before claiming novelty."))
 
     def replicate(self):
         self.lad_voiceover(

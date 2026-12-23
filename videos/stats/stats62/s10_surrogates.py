@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer.boards import board_section
 from videos.stats.stats62.common import *  # noqa: F403
 
 
@@ -94,18 +95,18 @@ class Surrogates(LectureMixin, StatsScene):
         self.clear_scene()
 
     def uses(self):
-        self.list_voiceover(
-            "<bookmark mark='a'/> Where surrogate methods are used, and checked. <bookmark mark='b'/> Athey and co-authors "
+        board_section(self, [
+            ("clock > calendar", r"early signs of late results"),
+            ("hardhat calendar growth_line", r"job training: earnings years later", IDC),
+            ("phone ab clock", r"apps: a short test, a long habit", TRTC),
+            ("capsule gavel", r"drugs approved early, checked later", HIDC),
+            ("calendar magnifier", r"always check against the real outcome", GOLDC),
+        ], narration=("<bookmark mark='a'/> Where surrogate methods are used, and checked. <bookmark mark='b'/> Athey and co-authors "
             "estimated a job-training programme's long-run earnings effect from a few early quarters, and checked it "
             "against the realized long-run data. <bookmark mark='c'/> Technology companies estimate long-term engagement "
             "from short experiments. <bookmark mark='d'/> Drug regulators accept validated surrogates for accelerated "
             "approval, with confirmatory trials afterward. <bookmark mark='e'/> In each, the check against real long-term "
-            "outcomes, where available, is what earns the assumption.",
-            [('Applications of surrogate outcome models', GREY_A),
-             (r"job training: \ long-run earnings from early quarters", IDC),
-             (r"online platforms: \ long-term engagement", TRTC),
-             (r"accelerated approval: \ validated surrogates", HIDC),
-             (r"always: \ validate against real long-term outcomes", GOLDC)], head_size=36)
+            "outcomes, where available, is what earns the assumption."))
 
     def principal(self):
         self.lad_voiceover(

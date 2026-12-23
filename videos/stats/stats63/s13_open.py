@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer.boards import board_section
 from videos.stats.stats63.common import *  # noqa: F403
 
 
@@ -136,14 +137,13 @@ class OpenProblems(LectureMixin, StatsScene):
             colors=[(3, BADC)])
 
     def problems(self):
-        self.list_voiceover(
-            "<bookmark mark='a'/> Five open problems. <bookmark mark='b'/> Private inference beyond simple statistics. "
+        board_section(self, [
+            ("book ?", r"five open problems", S.ACCENT),
+            ("lock tangent ?", r"private inference beyond the mean"),
+            (r"$\varepsilon$ ?", r"what does this number mean to people?"),
+            ("lock robot_head", r"privacy for the largest models"),
+            ("scales calendar*2", r"fairness that lasts"),
+            ("lock + scales", r"both at once"),
+        ], narration=("<bookmark mark='a'/> Five open problems. <bookmark mark='b'/> Private inference beyond simple statistics. "
             "<bookmark mark='c'/> The meaning of epsilon. <bookmark mark='d'/> Privacy for foundation models. <bookmark "
-            "mark='e'/> Fairness over time. <bookmark mark='f'/> And privacy and fairness together.",
-            [(r"Open problems", S.ACCENT),
-             (r"1. \ private inference beyond simple statistics", WHITE),
-             (r"2. \ the meaning of $\varepsilon$", WHITE),
-             (r"3. \ privacy for foundation models", WHITE),
-             (r"4. \ fairness over time", WHITE),
-             (r"5. \ privacy, \ fairness and efficiency together", WHITE)],
-            buff=0.42, font_size=25, head_size=40)
+            "mark='e'/> Fairness over time. <bookmark mark='f'/> And privacy and fairness together."))

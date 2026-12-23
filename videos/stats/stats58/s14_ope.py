@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer.boards import board_section
 from videos.stats.stats58.common import *  # noqa: F403
 
 
@@ -142,15 +143,13 @@ class OffPolicy(LectureMixin, StatsScene):
             colors=[(1, FIXEDC), (2, CSC)])
 
     def uses(self):
-        self.list_voiceover(
-            (
-            "<bookmark mark='a'/> Where off-policy evaluation is used. <bookmark mark='b'/> Recommendation systems "
+        board_section(self, [
+            ("folder > two_paths ?", r"judging a new policy on old logs"),
+            ("megaphone browser", r"recommendations and adverts", BANDITC),
+            ("stethoscope steps", r"treatments that adapt to the patient", CSC),
+            ("robot_head steps weights", r"many steps: the weights multiply", FIXEDC),
+        ], narration=("<bookmark mark='a'/> Where off-policy evaluation is used. <bookmark mark='b'/> Recommendation systems "
             "and advertising, to test a new ranking policy on old logs before deploying it. <bookmark mark='c'/> "
             'Medicine, to evaluate dynamic treatment regimes from sequentially randomized trials, a subject for '
             "Part sixty-two. <bookmark mark='d'/> And reinforcement learning, where the policy acts over many steps "
-            'and the weights multiply, the hardest case of all.'
-        ),
-            [('Applications of anytime-valid off-policy evaluation', GREY_A),
-             (r"recommenders and advertising: \ test a policy on old logs", BANDITC),
-             (r"medicine: \ dynamic treatment regimes \ (Part 62)", CSC),
-             (r"reinforcement learning: \ weights multiply over steps", FIXEDC)], head_size=36)
+            'and the weights multiply, the hardest case of all.'))

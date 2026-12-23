@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer.boards import board_section
 from videos.stats.stats65.common import *  # noqa: F403
 
 
@@ -37,19 +38,19 @@ class Question(LectureMixin, StatsScene):
             colors=[(3, THESISC)])
 
     def candidates(self):
-        self.list_voiceover(
-            "<bookmark mark='a'/> Candidates from the last ten parts' open problems. <bookmark mark='b'/> Valid inference "
+        board_section(self, [
+            ("two_paths ?", r"choosing a question small enough to answer"),
+            ("causal_graph elephant", r"learned adjustment: important, and huge"),
+            ("lock world", r"privacy beyond the mean: a field of its own"),
+            ("!shield_check speech", r"a promise per answer: impossible in general"),
+            ("weights intervals shield_check", r"intervals when the weights are guessed", THESISC),
+        ], narration=("<bookmark mark='a'/> Candidates from the last ten parts' open problems. <bookmark mark='b'/> Valid inference "
             "with learned adjustment sets, from Part sixty-two: important, but large. <bookmark mark='c'/> Private inference "
             "beyond the mean, from Part sixty-three: important, and a field of its own. <bookmark mark='d'/> Conditional "
             "guarantees for generation, from Part sixty-four: impossible in general, as Part fifty-seven proved. <bookmark "
             "mark='e'/> And coverage of weighted conformal prediction when the weights are estimated, from Parts "
             "fifty-seven and sixty: important for every deployed model whose population drifts, and small enough to make "
-            "progress on.",
-            [(r"Choosing a feasible research question", WHITE),
-             (r"learned adjustment sets \ (Part 62): \ important, \ large", GREY_A),
-             (r"private inference beyond the mean \ (Part 63): \ a field", GREY_A),
-             (r"conditional guarantees \ (Part 64): \ impossible in general", GREY_A),
-             (r"weighted conformal with estimated weights \ (Parts 57, 60): \ chosen", THESISC)], head_size=36)
+            "progress on."))
 
     def chosen(self):
         self.lad_voiceover(

@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer.boards import board_section
 from videos.stats.stats58.common import *  # noqa: F403
 
 
@@ -218,18 +219,16 @@ class Change(LectureMixin, StatsScene):
         self.clear_scene()
 
     def compare(self):
-        self.list_voiceover(
-            (
-            "<bookmark mark='a'/> The error criterion matters when comparing change detectors. <bookmark mark='b'/> "
+        board_section(self, [
+            ("wave ? bell_ring", r"when did it change? two ways to ask"),
+            ("clock bell_ring", r"CUSUM: rare false alarms, quick true ones", CHANGEC),
+            ("brain hist", r"Bayes: a belief about the moment", POSTC),
+            ("clock*3 coins_up", r"a bet started at every moment", WEALTHC),
+        ], narration=("<bookmark mark='a'/> The error criterion matters when comparing change detectors. <bookmark mark='b'/> "
             'CUSUM controls mean time to false alarm, with optimal delay in a specified known-law model. Eventual '
             "false alarms can still have probability one. <bookmark mark='c'/> Bayesian online detection gives a "
             'posterior under chosen segment and hazard models; it does not itself supply a frequentist alarm '
             "guarantee. <bookmark mark='d'/> E-detectors aggregate evidence from staggered possible starts to "
             'obtain run-length guarantees. For an ever-false-alarm probability bound, one can instead use a '
             'prior-weighted mixture of valid start-time processes. An unadjusted maximum over infinitely many '
-            "starts does not inherit Ville's bound."
-        ),
-            [(r"two philosophies of change:", GREY_A),
-             (r"CUSUM: \ mean run length, \ optimal calibrated delay, \ known IID laws", CHANGEC),
-             (r"online Bayes: \ a posterior over the change time, \ unknown parameters", POSTC),
-             (r"e-detectors: \ a test martingale from every possible start", WEALTHC)])
+            "starts does not inherit Ville's bound."))

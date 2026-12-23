@@ -11,15 +11,12 @@ class Algorithms(VoiceoverScene):
         self.audit()
 
     def learned(self):
-        rows_section(self, r"A screen that learned the past", [
-            (r"a model trained to predict who was hired, \ or who was rated well, \ learns whatever those decisions "
-             r"rewarded", WHITE),
-            (r"2018: \ reports described a large company's experimental r\'esum\'e screen that marked down words "
-             r"associated with women, \ learned from a decade of mostly male hires; \ it was dropped", AUTH),
-            (r"the criterion problem again: \ the model's target was past human judgement, \ not performance", MODEL),
-            (r"removing a group label does not remove the group: \ colleges, \ clubs and gaps in a career are "
-             r"proxies", PERSON),
-        ], "What does a model learn from past hiring? <bookmark mark='a'/> A model trained to predict who was hired, "
+        board_section(self, [
+            ("folder > robot_head", r"it learns whatever past choices rewarded", WHITE),
+            ("robot_head !lease", r"2018: marked down for words linked to women", AUTH),
+            ("robot_head person ?", r"its target was judgement, not performance", MODEL),
+            ("!mask mortarboard calendar", r"hide the group; the clues remain", PERSON),
+        ], narration="What does a model learn from past hiring? <bookmark mark='a'/> A model trained to predict who was hired, "
            "or who was rated well, learns whatever those decisions rewarded. <bookmark mark='b'/> In 2018, reports "
            "described a large company's experimental resume screen that marked down words associated with women, "
            "learned from a decade of mostly male hires. The company dropped it. <bookmark mark='c'/> It's the "
@@ -28,14 +25,12 @@ class Algorithms(VoiceoverScene):
            "career are proxies.")
 
     def audit(self):
-        chips_section(self, r"Auditing an algorithm", [
-            (r"validity", r"does the score predict performance, \ measured well, \ in a new sample? \ the same "
-                          r"question as for any test", GOOD),
-            (r"impact", r"selection rates by group and the impact ratio, \ computed on real applicants", MODEL),
-            (r"bias audits by law", r"New York City has required yearly independent bias audits of automated "
-                                    r"hiring tools since 2023", PERSON),
-            (r"transparency", r"candidates told that a tool is used, \ and what it measures", SYMP),
-        ], "So how do you audit an algorithm? <bookmark mark='a'/> Ask the same question as for any test: does the "
+        board_section(self, [
+            ("scatter target", r"does it predict, in a new sample?", GOOD),
+            ("p10/3 scales", r"who gets through, group by group", MODEL),
+            ("city gavel calendar", r"New York: a bias audit every year", PERSON),
+            ("speech robot_head person", r"tell candidates it's being used", SYMP),
+        ], narration="So how do you audit an algorithm? <bookmark mark='a'/> Ask the same question as for any test: does the "
            "score predict performance, measured well, in a new sample? <bookmark mark='b'/> Compute selection rates "
            "by group and the impact ratio, on real applicants. <bookmark mark='c'/> Some laws now require it. New "
            "York City has required yearly independent bias audits of automated hiring tools since 2023. "

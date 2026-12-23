@@ -11,14 +11,12 @@ class Selection(VoiceoverScene):
         self.run()
 
     def model(self):
-        rows_section(self, r"Laboratories as organisms", [
-            (r"Smaldino and McElreath, \ 2016: \ labs differ in effort: \ more care means fewer false positives "
-             r"and fewer studies", WHITE),
-            (r"only positive results are published; \ labs with more publications are copied, \ by students and "
-             r"by hiring", MODEL),
-            (r"no one cheats: \ every lab is honest; \ selection does the work", AUTH),
-            (r"their review of power in the literature: \ no improvement over six decades", PERSON),
-        ], "What do incentives do to methods? <bookmark mark='a'/> In 2016 Paul Smaldino and Richard McElreath "
+        board_section(self, [
+            ("flask hourglass vs flask*3", r"careful and slow, or careless and fast", WHITE),
+            ("trophy > flask*4", r"the labs that publish most are copied", MODEL),
+            ("!mask decay", r"nobody cheats, and the science gets worse", AUTH),
+            ("growth_line = growth_line calendar", r"sixty years, and power never rose", PERSON),
+        ], narration="What do incentives do to methods? <bookmark mark='a'/> In 2016 Paul Smaldino and Richard McElreath "
            "modelled laboratories that differ in effort. More care means fewer false positives, and also fewer "
            "studies. <bookmark mark='b'/> Only positive results are published, and labs with more publications are "
            "copied, by their students and by hiring. <bookmark mark='c'/> No one cheats. Every lab is honest, and "

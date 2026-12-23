@@ -11,20 +11,18 @@ class Integrative(VoiceoverScene):
         self.surrogate()
 
     def idea(self):
-        rows_section(self, r"Beyond twenty questions", [
-            (r"Almaatouq and colleagues, \ 2024: \ Newell's complaint (Part 58), \ answered with design", WHITE),
-            (r"list the dimensions on which experiments on a question differ; \ that defines a space", MODEL),
-            (r"sample many points of the space, \ often online and in parallel", PERSON),
-            (r"fit a surrogate model of the effect across the space; \ theories compete to predict cells nobody has "
-             r"run", GOOD),
-            (r"the result is a map of where an effect holds, \ instead of a debate between two cells", YOU),
-        ], "What if an experiment were a space, not a point? <bookmark mark='a'/> In 2024 Abdullah Almaatouq and "
+        board_section(self, [
+            ("puzzle > blueprint", r"an old complaint, answered by design", WHITE),
+            ("hues ruler clock", r"list everything that could differ", MODEL),
+            ("map_dots flask", r"sample many points of that space", PERSON),
+            ("crystal matrix ?", r"then predict the ones nobody ran", GOOD),
+            ("map_dots > !speech", r"a map, instead of an argument", YOU),
+        ], narration="What if an experiment were a space, not a point? <bookmark mark='a'/> In 2024 Abdullah Almaatouq and "
            "colleagues answered Newell's complaint from Part 58 with design. <bookmark mark='b'/> List the dimensions "
            "on which experiments on a question differ. That defines a space. <bookmark mark='c'/> Sample many points "
            "of the space, often online and in parallel. <bookmark mark='d'/> Fit a surrogate model of the effect "
            "across the space, and let theories compete to predict cells nobody has run. <bookmark mark='e'/> The "
-           "result is a map of where an effect holds, instead of a debate between two cells.",
-           tag=published_tag(r"Almaatouq et al.\ (2024)"))
+           "result is a map of where an effect holds, instead of a debate between two cells.", tag=published_tag(r"Almaatouq et al.\ (2024)"))
 
     def surrogate(self):
         d = load("space")

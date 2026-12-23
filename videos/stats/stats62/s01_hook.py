@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer.boards import board_section
 from videos.stats.stats62.common import *  # noqa: F403
 
 # HIV-CAUSAL Collaboration (Cain et al., Ann. Intern. Med. 2011): hazard ratios against starting at CD4 < 500
@@ -108,15 +109,15 @@ class Hook(LectureMixin, StatsScene):
             colors=[(1, IDC)])
 
     def taxonomy(self):
-        self.list_voiceover(
-            "<bookmark mark='a'/> The plan. <bookmark mark='b'/> Chapters one to three: identification theory, "
+        board_section(self, [
+            ("magnifier causal_graph ?", r"nine questions about cause"),
+            ("causal_graph cloud ?", r"what can data identify at all?", IDC),
+            ("p5 megaphone steps", r"spillovers, policies, treatments in steps", TRTC),
+            ("magnifier world clock", r"finding graphs, travelling, and early signs", HIDC),
+        ], narration=("<bookmark mark='a'/> The plan. <bookmark mark='b'/> Chapters one to three: identification theory, "
             "sensitivity analysis and partial identification, and proximal inference. <bookmark mark='c'/> Chapters four to "
             "six: interference, policy learning, and dynamic treatment regimes. <bookmark mark='d'/> Chapters seven to "
-            "nine: causal discovery, data fusion and transportability, and surrogate outcomes.",
-            [('Questions at the frontier of causal inference', GREY_A),
-             (r"1--3: \ identification, \ sensitivity, \ proximal inference", IDC),
-             (r"4--6: \ interference, \ policy learning, \ dynamic regimes", TRTC),
-             (r"7--9: \ discovery, \ transportability, \ surrogates", HIDC)], head_size=36)
+            "nine: causal discovery, data fusion and transportability, and surrogate outcomes."))
 
     def upgrade(self):
         cards = [

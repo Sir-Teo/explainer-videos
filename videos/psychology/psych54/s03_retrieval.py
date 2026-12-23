@@ -50,29 +50,24 @@ class Retrieval(VoiceoverScene):
         self.clear_scene()
 
     def classroom(self):
-        chips_section(self, r"In classrooms", [
-            (r"low-stakes quizzes", r"short, \ frequent, \ ungraded or nearly so: \ effects on later exams in middle "
-                                    r"schools and universities", GOOD),
-            (r"feedback", r"retrieval helps most when wrong answers are corrected afterwards", MODEL),
-            (r"the transfer question", r"tested facts are remembered; \ transfer to new problems is smaller, \ but "
-                                       r"present when quizzes ask for application", PERSON),
-            (r"why students skip it", r"testing feels like failing, \ and rereading feels like learning", AUTH),
-        ], "And in classrooms? <bookmark mark='a'/> Short, frequent, low-stakes quizzes improve later exams, in "
+        board_section(self, [
+            ("exam*4", r"small quizzes, often", GOOD),
+            ("reject > shield_check", r"and correct the wrong answers", MODEL),
+            ("book > puzzle ?", r"facts last; new problems, less so", PERSON),
+            ("exam cloud_head", r"testing feels like failing", AUTH),
+        ], narration="And in classrooms? <bookmark mark='a'/> Short, frequent, low-stakes quizzes improve later exams, in "
            "middle schools and universities alike. <bookmark mark='b'/> Retrieval helps most when wrong answers are "
            "corrected afterwards. <bookmark mark='c'/> Tested facts are remembered. Transfer to new problems is "
            "smaller, but present when the quizzes ask for application. <bookmark mark='d'/> And students skip it "
            "because testing feels like failing, and rereading feels like learning.")
 
     def formats(self):
-        rows_section(self, r"Which kind of test?", [
-            (r"recall (writing the answer) does more than recognition, \ when the learner can succeed at it", GOOD),
-            (r"multiple choice still works when the wrong options are plausible: \ each must be ruled out, \ which "
-             r"is retrieval", MODEL),
-            (r"even a test before study helps: \ guessing wrong, \ then reading the answer, \ beats reading alone "
-             r"(Richland, \ Kornell and Kao, \ 2009)", PERSON),
-            (r"what does not work is a test too hard to answer and never corrected: \ retrieval needs success, \ or "
-             r"feedback", AUTH),
-        ], "Which kind of test? <bookmark mark='a'/> Recall, writing the answer out, does more than recognizing it, "
+        board_section(self, [
+            ("quill >> clipboard", r"write the answer, don't just spot it", GOOD),
+            ("options reject reject", r"good wrong options must be ruled out", MODEL),
+            ("? > book", r"even a wrong guess first helps", PERSON),
+            ("!exam reject", r"too hard, never corrected: useless", AUTH),
+        ], narration="Which kind of test? <bookmark mark='a'/> Recall, writing the answer out, does more than recognizing it, "
            "as long as the learner can succeed at it. <bookmark mark='b'/> Multiple choice still works when the wrong "
            "options are plausible, because each one has to be ruled out, and that's retrieval too. "
            "<bookmark mark='c'/> Even a test before study helps. Guessing wrong and then reading the answer beats "

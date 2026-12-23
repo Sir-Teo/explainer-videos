@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer.boards import board_section
 from videos.stats.stats58.common import *  # noqa: F403
 
 
@@ -171,16 +172,14 @@ class Bandits(LectureMixin, StatsScene):
             colors=[(2, BANDITC)])
 
     def tension(self):
-        self.list_voiceover(
-            (
-            "<bookmark mark='a'/> Three goals pull against each other. <bookmark mark='b'/> Welfare during the "
+        board_section(self, [
+            ("heart trophy intervals", r"three goals, pulling apart"),
+            ("heart trophy", r"welfare: the better arm, now", BANDITC),
+            ("magnifier trophy", r"choice: keep exploring the contenders", WEALTHC),
+            ("intervals scales", r"inference: enough data on every arm", CSC),
+            ("swap reject", r"adapting can break the usual intervals", FIXEDC),
+        ], narration=("<bookmark mark='a'/> Three goals pull against each other. <bookmark mark='b'/> Welfare during the "
             "experiment: send people to the better arm. <bookmark mark='c'/> Choosing the best arm: keep exploring "
             "the contenders. <bookmark mark='d'/> Inference: estimate every arm's effect with an honest interval, "
             "which needs every arm sampled enough. <bookmark mark='e'/> And adaptivity can invalidate unadjusted "
-            "classical intervals, which is the next chapter's problem."
-        ),
-            [(r"three goals, \ pulling apart:", GREY_A),
-             (r"welfare now: \ send people to the better arm", BANDITC),
-             (r"the best choice later: \ keep exploring the contenders", WEALTHC),
-             (r"inference: \ every arm sampled enough for an honest interval", CSC),
-             (r"adaptivity can invalidate unadjusted intervals", FIXEDC)])
+            "classical intervals, which is the next chapter's problem."))

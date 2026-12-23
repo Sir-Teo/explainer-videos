@@ -17,16 +17,13 @@ class StageTwo(VoiceoverScene):
     def deviation(self):
         d = load("stage2")
         p = load("plan")
-        rows_section(self, r"First, \ a deviation", [
-            (rf"the registered rule (at least {p['registered_min']} usable trials per angle in each half) kept "
-             rf"{d['kept_strict']} of 54 people", AUTH),
-            (r"the data have fewer ``same'' trials per angle than the plan assumed: \ as few as three in a half, \ "
-             r"before errors", MODEL),
-            (rf"the change, \ decided on those counts alone, \ before any reliability was computed: \ a minimum of "
-             rf"{p['used_min']}; \ {d['n']} people kept", PERSON),
-            (r"reported here, \ in the paper and in the code, \ with the original rule beside it", GOOD),
-            (r"a registered report does not forbid changes; \ it makes every change visible", YOU),
-        ], "The plan met the data, and the first thing to report is a deviation. <bookmark mark='a'/> The registered "
+        board_section(self, [
+            ("p10/6", r"the rule kept too few people", AUTH),
+            ("exam*2 !exam*2", r"fewer usable trials than planned", MODEL),
+            ("wrench lock", r"changed before any result was seen", PERSON),
+            ("quill megaphone", r"and reported, with the old rule beside it", GOOD),
+            ("eye swap", r"changes are allowed; hiding them isn't", YOU),
+        ], narration="The plan met the data, and the first thing to report is a deviation. <bookmark mark='a'/> The registered "
            "rule, at least four usable trials per angle in each half, kept nobody: zero of fifty-four people. "
            "<bookmark mark='b'/> The data have fewer same trials per angle than the plan assumed, as few as three in "
            "a half before errors. <bookmark mark='c'/> The change was decided on those counts alone, before any "

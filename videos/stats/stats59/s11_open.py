@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer.boards import board_section
 from videos.stats.stats59.common import *  # noqa: F403
 
 
@@ -168,17 +169,14 @@ class OpenProblems(LectureMixin, StatsScene):
             colors=[(3, PROPC)])
 
     def problems(self):
-        self.list_voiceover(
-            (
-            "<bookmark mark='a'/> Five open problems. <bookmark mark='b'/> A proof of computational hardness in the "
+        board_section(self, [
+            ("book ?", r"five open problems", S.ACCENT),
+            ("maze clock ?", r"is the hard phase really hard?"),
+            ("links matrix", r"real designs, with real structure"),
+            ("neural_net bulb", r"networks that learn their features"),
+            ("ruler 1", r"sharp corrections for real sample sizes"),
+            ("wrench*4 shield_check", r"a full toolkit for inference"),
+        ], narration=("<bookmark mark='a'/> Five open problems. <bookmark mark='b'/> A proof of computational hardness in the "
             "hard phase. <bookmark mark='c'/> Exact theory for realistic, correlated and structured designs. "
             "<bookmark mark='d'/> The proportional asymptotics of feature learning. <bookmark mark='e'/> Sharp "
-            "finite-sample corrections. <bookmark mark='f'/> And a full toolkit for inference when p grows with n."
-        ),
-            [(r"Open problems", S.ACCENT),
-             (r"1. \ computational hardness in the hard phase", WHITE),
-             (r"2. \ realistic, \ correlated and structured designs", WHITE),
-             (r"3. \ feature learning in trained networks", WHITE),
-             (r"4. \ sharp finite-sample corrections", WHITE),
-             (r"5. \ a full inference toolkit when $p \asymp n$", WHITE)],
-            buff=0.42, font_size=25, head_size=40)
+            "finite-sample corrections. <bookmark mark='f'/> And a full toolkit for inference when p grows with n."))

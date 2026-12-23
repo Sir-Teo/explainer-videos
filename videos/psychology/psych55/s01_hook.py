@@ -45,16 +45,13 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def downstream(self):
-        rows_section(self, r"And then the accounting", [
-            (r"consent on a register is not organs donated: \ families, \ hospitals and logistics decide that, \ "
-             r"and opt-out countries do not uniformly donate more", AUTH),
-            (r"still, \ the nudge became policy: \ Thaler and Sunstein's 2008 book, \ and ``nudge units'' in "
-             r"governments around the world", MODEL),
-            (r"in published papers, \ the average nudge moved behaviour by almost nine percentage points", PERSON),
-            (r"across everything two government units actually ran, \ by about one and a half (DellaVigna and Linos, "
-             r"\ 2022)", GOOD),
-            (r"this part is that gap: \ what changes behaviour at scale, \ by how much, \ and how we know", YOU),
-        ], "Then the accounting arrived. <bookmark mark='a'/> Consent on a register isn't organs donated. Families, "
+        board_section(self, [
+            ("exam /= kidney", r"a name on a register isn't a donated organ", AUTH),
+            ("book > capitol", r"a book becomes government policy", MODEL),
+            ("book 9", r"in published papers: almost nine points", PERSON),
+            ("capitol 1.5", r"in everything governments ran: one and a half", GOOD),
+            ("9 > 1.5 ?", r"this part is about that gap", YOU),
+        ], narration="Then the accounting arrived. <bookmark mark='a'/> Consent on a register isn't organs donated. Families, "
            "hospitals and logistics decide that, and opt-out countries don't uniformly donate more. "
            "<bookmark mark='b'/> Still, the nudge became policy: Richard Thaler and Cass Sunstein's book in 2008, "
            "and nudge units in governments around the world. <bookmark mark='c'/> In published papers, the average "
@@ -64,16 +61,15 @@ class Hook(VoiceoverScene):
            "much, and how we know.", tag=published_tag(r"DellaVigna \& Linos (2022)"))
 
     def question(self):
-        rows_section(self, r"Today: \ how much can the way a choice is presented change what millions do?", [
-            (r"defaults, \ the toolbox, \ and a megastudy", SYMP),
-            (r"the reckoning: \ published against practice, \ and for whom", MODEL),
-            (r"incentives, \ backfires, \ persuasion and misinformation", PERSON),
-            (r"a retraction, \ and the ethics of steering people", GOOD),
-        ], "So this part asks: how much can the way a choice is presented change what millions of people do? "
+        board_section(self, [
+            ("exam wrench trophy", r"defaults, a toolbox, and a megastudy", SYMP),
+            ("book vs capitol", r"what's published against what's practised", MODEL),
+            ("coin megaphone reject", r"incentives, backfires, misinformation", PERSON),
+            ("!book scales", r"a retraction, and the ethics of steering", GOOD),
+        ], narration="So this part asks: how much can the way a choice is presented change what millions of people do? "
            "<bookmark mark='a'/> Defaults, the toolbox, and a megastudy. <bookmark mark='b'/> The reckoning: "
            "published against practice, and for whom. <bookmark mark='c'/> Incentives, backfires, persuasion and "
-           "misinformation. <bookmark mark='d'/> And a retraction, and the ethics of steering people.",
-           font_size=27, buff=0.48)
+           "misinformation. <bookmark mark='d'/> And a retraction, and the ethics of steering people.")
 
     def part(self):
         head = VGroup(label(r"Part 55", font_size=34, color=GREY_B), label(r"Behaviour Change at Scale",

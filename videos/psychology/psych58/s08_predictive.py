@@ -12,22 +12,19 @@ class Predictive(VoiceoverScene):
         self.evidence()
 
     def rao(self):
-        rows_section(self, r"Predictions down, \ errors up", [
-            (r"Rao and Ballard, \ 1999: \ a hierarchy where each level predicts the activity of the level below", WHITE),
-            (r"what goes up is only the error: \ the part of the input the prediction did not explain", MODEL),
-            (r"each level adjusts its causes to shrink the errors, \ above and below: \ inference by gradient "
-             r"descent", PERSON),
-            (r"it explained end-stopping: \ a cell that stops firing when a line extends past its field, \ because "
-             r"long lines are predicted from above", GOOD),
-            (r"the same idea as efficient coding: \ do not send what the receiver can already predict", YOU),
-        ], "Does the cortex send its predictions down? <bookmark mark='a'/> In 1999 Rajesh Rao and Dana Ballard "
+        board_section(self, [
+            ("steps brain", r"each level predicts the one below", WHITE),
+            ("growth_line reject", r"only the error travels up", MODEL),
+            ("repeat target", r"adjust until the errors shrink", PERSON),
+            ("ruler !spikes", r"a line too long, and the cell goes quiet", GOOD),
+            ("!speech ear", r"don't send what they already know", YOU),
+        ], narration="Does the cortex send its predictions down? <bookmark mark='a'/> In 1999 Rajesh Rao and Dana Ballard "
            "built a hierarchy where each level predicts the activity of the level below. <bookmark mark='b'/> What "
            "goes up is only the error: the part of the input the prediction didn't explain. <bookmark mark='c'/> "
            "Each level adjusts its causes to shrink the errors above and below it. That's inference by gradient "
            "descent. <bookmark mark='d'/> It explained end-stopping: cells that stop firing when a line extends past "
            "their field, because long lines are predicted from above. <bookmark mark='e'/> It's the same idea as "
-           "efficient coding: don't send what the receiver can already predict.",
-           tag=published_tag(r"Rao \& Ballard (1999)"))
+           "efficient coding: don't send what the receiver can already predict.", tag=published_tag(r"Rao \& Ballard (1999)"))
 
     def errors(self):
         d = load("pc")
@@ -75,19 +72,15 @@ class Predictive(VoiceoverScene):
         self.clear_scene()
 
     def evidence(self):
-        chips_section(self, r"What the evidence supports", [
-            (r"supported", r"expected stimuli evoke smaller responses: \ repetition suppression, \ the mismatch "
-                           r"negativity (Part 15), \ omission responses", GOOD),
-            (r"supported", r"mouse V1 responds to mismatches between running and visual flow (Keller and colleagues, "
-                           r"\ 2012)", GOOD),
-            (r"contested", r"separate error and prediction neurons, \ in separate layers, \ as the scheme requires: \ "
-                           r"evidence is patchy", AUTH),
-            (r"the catch", r"suppression of the expected is also predicted by adaptation and by attention, \ so "
-                           r"it cannot single out predictive coding", PERSON),
-        ], "What does the evidence support? <bookmark mark='a'/> Expected stimuli evoke smaller responses: "
+        board_section(self, [
+            ("photo repeat decay", r"expected things, smaller responses", GOOD),
+            ("rat sneaker eye", r"the world moves wrongly, and V1 notices", GOOD),
+            ("neuron vs neuron ?", r"separate error cells? the evidence is patchy", AUTH),
+            ("decay ? eye", r"adaptation and attention predict it too", PERSON),
+        ], narration="What does the evidence support? <bookmark mark='a'/> Expected stimuli evoke smaller responses: "
            "repetition suppression, the mismatch negativity from Part 15, and responses to omitted stimuli. "
            "<bookmark mark='b'/> Mouse primary visual cortex responds to mismatches between running and visual flow, "
            "as Georg Keller and colleagues found in 2012. <bookmark mark='c'/> Contested: separate error neurons and "
            "prediction neurons, in separate layers, as the scheme requires. The evidence is patchy. "
            "<bookmark mark='d'/> And the catch: suppression of the expected is also predicted by adaptation and by "
-           "attention, so on its own it can't single out predictive coding.", chip_w=3.0, text_w=9.0)
+           "attention, so on its own it can't single out predictive coding.")

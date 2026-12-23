@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer.boards import board_section
 from videos.stats.stats59.common import *  # noqa: F403
 
 
@@ -199,19 +200,17 @@ class Ridge(LectureMixin, StatsScene):
             colors=[(1, CLASSC), (3, SIMC)])
 
     def benign(self):
-        self.list_voiceover(
-            (
-            "<bookmark mark='a'/> What this says about interpolation. <bookmark mark='b'/> Fitting the training "
+        board_section(self, [
+            ("scatter tangent ?", r"must a perfect fit be a bad fit?"),
+            ("scatter shield_check", r"fit every point, and still predict", SIMC),
+            ("trophy lever", r"here, tuned ridge always wins", PROPC),
+            ("double_descent target", r"the whole curve, peak included, is exact", THEORYC),
+        ], narration=("<bookmark mark='a'/> What this says about interpolation. <bookmark mark='b'/> Fitting the training "
             'data exactly is not automatically a disaster: past the threshold, the minimum-norm interpolator can '
             "generalize. <bookmark mark='c'/> With isotropic features it is never better than tuned ridge; with "
             "features whose spectrum decays in the right way, Part fifty-four's benign overfitting, it can be "
             "nearly as good. <bookmark mark='d'/> And the formulas are exact: the whole curve, peak included, is "
-            'determined by gamma, r squared and sigma squared.'
-        ),
-            [('Interpolation and overparameterized prediction', GREY_A),
-             (r"fitting the training data exactly can still generalize", SIMC),
-             (r"isotropic: \ never beats tuned ridge; \ decaying spectra: \ benign overfitting", PROPC),
-             (r"the whole curve is exact, \ peak included", THEORYC)], head_size=36)
+            'determined by gamma, r squared and sigma squared.'))
 
     def ridgeless_worked(self):
         heading = label('Bias and variance beyond interpolation', font_size=30, color=PROPC).move_to([0, 3.35, 0])

@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer.boards import board_section
 from videos.stats.stats62.common import *  # noqa: F403
 
 
@@ -117,13 +118,13 @@ class Sensitivity(LectureMixin, StatsScene):
             colors=[(3, IDC)])
 
     def others(self):
-        self.list_voiceover(
-            "<bookmark mark='a'/> Other sensitivity models, each with its own index. <bookmark mark='b'/> Part thirty-six's Rosenbaum bounds, for matched designs, with Gamma. <bookmark mark='c'/> The E-value of Tyler VanderWeele and Peng Ding: the strength of association a confounder would need. <bookmark mark='d'/> Carlos Cinelli and Chad Hazlett's omitted-variable bounds for regression, in partial R squared. <bookmark mark='e'/> And Lambda, for weighting estimators, with sharp bounds and, as Dorn and Guo showed, population-sharp bounds using quantile balancing under the specified assumptions.",
-            [('Models for sensitivity to unmeasured confounding', GREY_A),
-             (r"Rosenbaum's $\Gamma$, \ matched designs \ (Part 36)", HIDC),
-             (r"the E-value \ (VanderWeele \& Ding 2017)", HIDC),
-             (r"partial $R^2$ bounds \ (Cinelli \& Hazlett 2020)", HIDC),
-             (r"Tan's $\Lambda$, \ weighting \ (Dorn \& Guo 2023: \ sharper)", IDC)], head_size=36)
+        board_section(self, [
+            ("cloud scales ?", r"how strong must a hidden cause be?"),
+            ("p2 scales", r"in matched pairs: Rosenbaum's $\Gamma$", HIDC),
+            ("2.0 cloud", r"the E-value: one number for the strength", HIDC),
+            ("pie:30 cloud", r"in regression: the share it explains", HIDC),
+            ("weights cloud", r"in weighting: Tan's $\Lambda$", IDC),
+        ], narration=("<bookmark mark='a'/> Other sensitivity models, each with its own index. <bookmark mark='b'/> Part thirty-six's Rosenbaum bounds, for matched designs, with Gamma. <bookmark mark='c'/> The E-value of Tyler VanderWeele and Peng Ding: the strength of association a confounder would need. <bookmark mark='d'/> Carlos Cinelli and Chad Hazlett's omitted-variable bounds for regression, in partial R squared. <bookmark mark='e'/> And Lambda, for weighting estimators, with sharp bounds and, as Dorn and Guo showed, population-sharp bounds using quantile balancing under the specified assumptions."))
 
     def inference(self):
         self.lad_voiceover(

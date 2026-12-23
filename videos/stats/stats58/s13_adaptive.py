@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer.boards import board_section
 from videos.stats.stats58.common import *  # noqa: F403
 
 
@@ -182,17 +183,15 @@ class Adaptive(LectureMixin, StatsScene):
                    f"<bookmark mark='a'/> On the Board: after Thompson sampling with two equal arms, the naive ninety-five percent interval for an arm's rate covers {100 * br[2]['achieved']:.1f} percent of the time: broken. <bookmark mark='b'/> The adaptively weighted interval covers {100 * br[3]['achieved']:.1f} percent. This is an asymptotic interval, and the observed shortfall must be read with simulation uncertainty; the Board's tolerance label is not a proof of nominal coverage.", [("a", [0]), ("b", [1])])
 
     def anytime(self):
-        self.list_voiceover(
-            (
-            "<bookmark mark='a'/> Two routes support inference from adaptive experiments under explicit response "
+        board_section(self, [
+            ("two_paths intervals", r"two routes to an honest interval"),
+            ("scales bell", r"reweight, then trust the bell curve", CSC),
+            ("coins_up intervals", r"or bet, and be valid throughout", WEALTHC),
+            ("quill dice", r"either way, write down the odds you used", FIXEDC),
+        ], narration=("<bookmark mark='a'/> Two routes support inference from adaptive experiments under explicit response "
             "and assignment assumptions. <bookmark mark='b'/> Weighted AIPW and batched estimators can give "
             "asymptotic intervals when their martingale central limit conditions hold. <bookmark mark='c'/> "
             'Properly constructed inverse-propensity betting processes can instead give confidence sequences, with '
             "known positive propensities and appropriate outcome bounds or moment assumptions. <bookmark mark='d'/> "
             'Record the assignment probabilities, including the information used for each randomization. Missing '
-            'logs obstruct these methods, although other design-specific analyses may sometimes remain possible.'
-        ),
-            [('Two routes to inference under adaptive sampling', GREY_A),
-             (r"asymptotic: \ weighted AIPW, \ batched OLS, \ intervals at the end", CSC),
-             (r"anytime-valid: \ IPW test martingales, \ confidence sequences throughout", WEALTHC),
-             (r"either way: \ record the propensities $e_t(k)$", FIXEDC)], head_size=36)
+            'logs obstruct these methods, although other design-specific analyses may sometimes remain possible.'))

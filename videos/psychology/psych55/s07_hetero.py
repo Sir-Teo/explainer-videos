@@ -11,14 +11,12 @@ class Hetero(VoiceoverScene):
         self.sites()
 
     def argument(self):
-        rows_section(self, r"Bryan, \ Tipton and Yeager, \ 2021", [
-            (r"behavioural science has treated an average effect as the effect, \ and variation as noise", WHITE),
-            (r"but interventions work for some people in some places, \ and not others: \ the mindset study of Part 54 "
-             r"worked only in some schools", MODEL),
-            (r"their call: \ plan studies to estimate who benefits, \ with samples that span the population, \ and "
-             r"report the spread, \ not just the mean", GOOD),
-            (r"Part 47 in policy form: \ an average describes a population, \ and may describe no one in it", PERSON),
-        ], "Christopher Bryan, Elizabeth Tipton and David Yeager argued in 2021 that heterogeneity is the finding. "
+        board_section(self, [
+            ("hist > 1 ?", r"one average, and the rest called noise", WHITE),
+            ("schoolhouse schoolhouse !schoolhouse", r"it works here, and not there", MODEL),
+            ("world p10/4", r"plan to find out who benefits", GOOD),
+            ("hist !person", r"the average may be nobody", PERSON),
+        ], narration="Christopher Bryan, Elizabeth Tipton and David Yeager argued in 2021 that heterogeneity is the finding. "
            "<bookmark mark='a'/> Behavioural science has treated an average effect as the effect, and variation as "
            "noise. <bookmark mark='b'/> But interventions work for some people in some places, and not others. Part "
            "54's mindset study worked only in some schools. <bookmark mark='c'/> Their call: plan studies to estimate "
@@ -27,13 +25,12 @@ class Hetero(VoiceoverScene):
            "no one in it.", tag=published_tag(r"Bryan, \ Tipton \& Yeager (2021)"))
 
     def sites(self):
-        chips_section(self, r"Why effects shrink when they scale", [
-            (r"site selection", r"the first sites are chosen because they look promising; \ later ones are the "
-                                r"rest (Allcott's energy reports)", AUTH),
-            (r"voltage drop", r"the original team's care is not delivered by a large organization's busy staff", PERSON),
-            (r"ceiling", r"the people who respond easily responded first; \ the rest are harder to move", MODEL),
-            (r"the filter", r"chapter five's selection: \ the pilot that got scaled was the one that looked best", SYMP),
-        ], "Why do effects shrink when they scale? <bookmark mark='a'/> Site selection: the first sites are chosen "
+        board_section(self, [
+            ("pin star", r"site selection", AUTH),
+            ("bolt > plug ?", r"voltage drop", PERSON),
+            ("p10/6", r"ceiling", MODEL),
+            ("sieve trophy", r"the filter", SYMP),
+        ], narration="Why do effects shrink when they scale? <bookmark mark='a'/> Site selection: the first sites are chosen "
            "because they look promising, and later ones are the rest. Allcott's energy reports showed it. "
            "<bookmark mark='b'/> Voltage drop: the original team's care isn't delivered by a large organization's "
            "busy staff. <bookmark mark='c'/> Ceilings: the people who respond easily responded first, and the rest "

@@ -11,16 +11,12 @@ class Learning(VoiceoverScene):
         self.meta()
 
     def backprop(self):
-        chips_section(self, r"Backpropagation and the brain", [
-            (r"the problem", r"deep networks learn by sending exact error gradients backward through every "
-                             r"synapse; \ neurons cannot obviously do that", WHITE),
-            (r"feedback alignment", r"random backward weights still teach a network (Lillicrap and colleagues, \ "
-                                    r"2016)", MODEL),
-            (r"predictive coding", r"its error units, \ settled, \ approximate backpropagation's gradients "
-                                   r"(Whittington and Bogacz, \ 2017)", PERSON),
-            (r"the review", r"Lillicrap and colleagues, \ 2020: \ the brain may approximate it with local signals "
-                            r"and feedback; \ untested in detail", GOOD),
-        ], "How does a brain learn what to predict? <bookmark mark='a'/> Deep networks learn by sending exact error "
+        board_section(self, [
+            ("neural_net > !brain", r"the problem", WHITE),
+            ("shuffle > neural_net", r"feedback alignment", MODEL),
+            ("reject > neural_net", r"predictive coding", PERSON),
+            ("magnifier brain ?", r"the review", GOOD),
+        ], narration="How does a brain learn what to predict? <bookmark mark='a'/> Deep networks learn by sending exact error "
            "gradients backward through every synapse, and neurons can't obviously do that. <bookmark mark='b'/> But "
            "random backward weights still teach a network, which Timothy Lillicrap and colleagues called feedback "
            "alignment. <bookmark mark='c'/> And predictive coding's error units, once settled, approximate "
@@ -29,14 +25,12 @@ class Learning(VoiceoverScene):
            "signals and feedback. It hasn't been tested in detail.", tag=published_tag(r"Lillicrap et al.\ (2020)"))
 
     def meta(self):
-        rows_section(self, r"Learning to learn", [
-            (r"Part 17's dopamine prediction error trains slow weights in prefrontal cortex", WHITE),
-            (r"Wang and colleagues, \ 2018: \ a recurrent network trained this way learns, \ in its activity, \ a "
-             r"fast learning algorithm of its own", MODEL),
-            (r"it reproduced Harlow's ``learning sets'': \ monkeys that get faster at each new problem of a kind", GOOD),
-            (r"the same idea runs today's language models: \ learning from examples in the prompt, \ without "
-             r"changing a weight (Part 60)", YOU),
-        ], "There's a second kind of learning. <bookmark mark='a'/> Part 17's dopamine prediction error trains slow "
+        board_section(self, [
+            ("bolt > brain", r"dopamine slowly trains the network", WHITE),
+            ("neural_net > bolt", r"the network learns to learn, fast", MODEL),
+            ("monkey puzzle growth_line", r"like monkeys, faster at each new puzzle", GOOD),
+            ("robot_head speech", r"and like today's language models", YOU),
+        ], narration="There's a second kind of learning. <bookmark mark='a'/> Part 17's dopamine prediction error trains slow "
            "weights in prefrontal cortex. <bookmark mark='b'/> In 2018 Jane Wang and colleagues showed that a "
            "recurrent network trained this way learns, in its activity, a fast learning algorithm of its own. "
            "<bookmark mark='c'/> It reproduced Harry Harlow's learning sets: monkeys that get faster at each new "

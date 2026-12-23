@@ -11,21 +11,17 @@ class Sequential(VoiceoverScene):
         self.roc()
 
     def history(self):
-        rows_section(self, r"A reform, \ adopted", [
-            (r"1985: \ Lindsay and Wells introduced the sequential line-up: \ one face at a time, \ a yes or no for "
-             r"each, \ no going back", WHITE),
-            (r"studies found fewer false identifications of innocent suspects, \ and fewer correct ones, \ but a higher "
-             r"ratio of correct to false: \ the diagnosticity ratio", MODEL),
-            (r"many US police departments adopted sequential line-ups", PERSON),
-            (r"the ratio, \ though, \ depends on where the criterion sits, \ not only on how well a procedure "
-             r"separates the guilty from the innocent", AUTH),
-        ], "In 1985 a reform was proposed. <bookmark mark='a'/> Rod Lindsay and Gary Wells introduced the sequential "
+        board_section(self, [
+            ("face > face > face ?", r"one face at a time: yes or no", WHITE),
+            ("!lineup two_trends", r"fewer false picks, and fewer right ones", MODEL),
+            ("capitol shield_check", r"police departments adopt it", PERSON),
+            ("gauge_face ?", r"the ratio moves with caution, not just skill", AUTH),
+        ], narration="In 1985 a reform was proposed. <bookmark mark='a'/> Rod Lindsay and Gary Wells introduced the sequential "
            "line-up: one face at a time, a yes or no for each, and no going back. <bookmark mark='b'/> Studies found "
            "fewer false identifications of innocent suspects, and fewer correct ones, but a higher ratio of correct "
            "to false, called the diagnosticity ratio. <bookmark mark='c'/> Many American police departments adopted "
            "sequential line-ups. <bookmark mark='d'/> But that ratio depends on where the witness's criterion sits, "
-           "not only on how well a procedure separates the guilty from the innocent.",
-           tag=published_tag(r"Lindsay \& Wells (1985)"))
+           "not only on how well a procedure separates the guilty from the innocent.", tag=published_tag(r"Lindsay \& Wells (1985)"))
 
     def roc(self):
         d = load("roc")

@@ -11,13 +11,12 @@ class Gap(VoiceoverScene):
         self.iapt()
 
     def gap(self):
-        rows_section(self, r"Prevalence against capacity", [
-            (r"Part 39: \ in a year, \ roughly one adult in five has a diagnosable mental disorder", WHITE),
-            (r"the World Mental Health surveys: \ a minority of them receive any treatment, \ and in low-income "
-             r"countries, \ a small minority", AUTH),
-            (r"treatments that work exist (Part 42); \ the bottleneck is trained people, \ money and access", MODEL),
-            (r"the question becomes logistics: \ who gets what, \ when, \ and how do we know it worked?", YOU),
-        ], "How many people who need help get it? <bookmark mark='a'/> From Part 39: in a year, roughly one adult in "
+        board_section(self, [
+            ("p5/1", r"one adult in five, every year", WHITE),
+            ("world p10/2", r"only a minority get any treatment", AUTH),
+            ("shield_check p2", r"treatments exist; trained people don't", MODEL),
+            ("steps ? clipboard", r"who gets what, when, and did it work?", YOU),
+        ], narration="How many people who need help get it? <bookmark mark='a'/> From Part 39: in a year, roughly one adult in "
            "five has a diagnosable mental disorder. <bookmark mark='b'/> The World Mental Health surveys found that a "
            "minority of them receive any treatment, and in low-income countries, a small minority. "
            "<bookmark mark='c'/> Treatments that work exist, as Part 42 showed. The bottleneck is trained people, "
@@ -73,22 +72,17 @@ class Gap(VoiceoverScene):
         self.clear_scene()
 
     def iapt(self):
-        rows_section(self, r"A national programme that counts", [
-            (r"2008: \ England's Improving Access to Psychological Therapies, \ now NHS Talking Therapies, \ built "
-             r"on the economist Richard Layard's case and David Clark's design", WHITE),
-            (r"stepped care for depression and anxiety disorders, \ with thousands of newly trained therapists", MODEL),
-            (r"its distinguishing rule: \ symptom questionnaires at every session, \ so outcomes are known for "
-             r"nearly every patient, \ not a sample", GOOD),
-            (r"about half of those who finish treatment are reported as recovered; \ the data also expose the "
-             r"services and groups that do worse", PERSON),
-            (r"no control group: \ the recovery rate includes natural recovery (chapter three), \ and comparing "
-             r"services needs care", AUTH),
-        ], "One country built this at scale. <bookmark mark='a'/> In 2008 England began Improving Access to "
+        board_section(self, [
+            ("capitol p10", r"2008: England trains thousands of therapists", WHITE),
+            ("steps speech", r"the lightest help first, then step up", MODEL),
+            ("clipboard repeat", r"the rule: measure at every session", GOOD),
+            ("p10/5", r"about half recover, and they publish it", PERSON),
+            ("!lineup scales", r"but there's no control group", AUTH),
+        ], narration="One country built this at scale. <bookmark mark='a'/> In 2008 England began Improving Access to "
            "Psychological Therapies, now NHS Talking Therapies, built on the economist Richard Layard's case and the "
            "psychologist David Clark's design. <bookmark mark='b'/> It offers stepped care for depression and anxiety "
            "disorders, with thousands of newly trained therapists. <bookmark mark='c'/> Its distinguishing rule: "
            "symptom questionnaires at every session, so outcomes are known for nearly every patient, not a sample. "
            "<bookmark mark='d'/> About half of those who finish treatment are reported as recovered, and the data "
            "also expose the services and groups that do worse. <bookmark mark='e'/> There's no control group, so the "
-           "recovery rate includes natural recovery, and comparing services needs care.",
-           tag=published_tag(r"Clark (2018)"))
+           "recovery rate includes natural recovery, and comparing services needs care.", tag=published_tag(r"Clark (2018)"))

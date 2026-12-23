@@ -50,16 +50,13 @@ class Pointing(VoiceoverScene):
 
     def effective(self):
         d = load("pointing")
-        rows_section(self, r"Throughput, \ from where the clicks land", [
-            (r"people trade speed for accuracy: \ one person aims carefully, \ another sprays", WHITE),
-            (r"so measure the width they actually used: \ $W_e = 4.133 \times$ the SD of the endpoints, \ which "
-             r"covers 96\% of a normal spread", MODEL),
-            (rf"throughput = $ID_e$ / MT, \ in bits per second: \ here {d['TP_mean']:.1f}, \ within the range reported "
-             rf"for a mouse", PERSON),
-            (r"ISO 9241-9 uses it to compare devices: \ a mouse, \ a touchpad, \ a joystick, \ an eye tracker", GOOD),
-            (r"one number per device and person, \ comparable across studies: \ the reason Fitts's law is still used",
-             YOU),
-        ], "One complication: people trade speed for accuracy. <bookmark mark='a'/> One person aims carefully, "
+        board_section(self, [
+            ("target or crowd_dots", r"one aims, another sprays", WHITE),
+            ("hist ruler", r"measure the width they really used", MODEL),
+            ("target clock", r"difficulty over time: bits per second", PERSON),
+            ("cursor phone controller eye", r"one scale for every device", GOOD),
+            ("1 = person", r"one number, comparable everywhere", YOU),
+        ], narration="One complication: people trade speed for accuracy. <bookmark mark='a'/> One person aims carefully, "
            "another sprays. <bookmark mark='b'/> So measure the width they actually used: four point one three times "
            "the spread of their endpoints, which covers ninety-six percent of a normal distribution. "
            "<bookmark mark='c'/> Throughput is the effective index of difficulty divided by movement time, in bits per "

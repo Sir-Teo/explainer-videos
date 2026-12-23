@@ -11,19 +11,17 @@ class Menus(VoiceoverScene):
         self.depth()
 
     def edges(self):
-        chips_section(self, r"Edges, \ corners and the mouse", [
-            (r"infinite width", r"a target at the screen's edge cannot be overshot: \ the cursor stops there, \ so "
-                                r"its effective width is huge", GOOD),
-            (r"corners", r"two edges at once: \ the fastest places on a screen", MODEL),
-            (r"pie menus", r"items around the cursor, \ all at the same short distance", PERSON),
-            (r"touch", r"a fingertip is wide: \ targets need to be several millimetres across, \ whatever the law "
-                       r"says about distance", AUTH),
-        ], "Fitts's law tells you where to put things. <bookmark mark='a'/> A target at the edge of the screen can't "
+        board_section(self, [
+            ("cursor > barrier", r"the edge stops the cursor for you", GOOD),
+            ("cursor > octagon", r"corners: two edges at once", MODEL),
+            ("pie cursor", r"pie menus: everything equally near", PERSON),
+            ("hand phone", r"a fingertip is wide", AUTH),
+        ], narration="Fitts's law tells you where to put things. <bookmark mark='a'/> A target at the edge of the screen can't "
            "be overshot. The cursor stops there, so its effective width is huge, and it's fast to hit. "
            "<bookmark mark='b'/> Corners are two edges at once, the fastest places on a screen. "
            "<bookmark mark='c'/> Pie menus put every item around the cursor, at the same short distance. "
            "<bookmark mark='d'/> And on touch screens, a fingertip is wide. Targets need to be several millimetres "
-           "across, whatever the law says about distance.", chip_w=3.4, text_w=8.8)
+           "across, whatever the law says about distance.")
 
     def depth(self):
         d = load("menus")

@@ -12,17 +12,13 @@ class Sparse(VoiceoverScene):
         self.caveats()
 
     def objective(self):
-        rows_section(self, r"The objective, \ written out", [
-            (r"describe each patch $x$ as a sum of basis functions: \ $x \approx D a$", WHITE),
-            (r"minimize \ $\tfrac{1}{2}\lVert x - D a\rVert^2 + \lambda \sum_i |a_i|$: \ fit well, \ with few "
-             r"active units", MODEL),
-            (r"for each patch, \ find the code $a$ (a few steps of shrinkage, \ ISTA); \ then nudge $D$ to fit "
-             r"better; \ repeat", PERSON),
-            (r"$\lambda$ sets the price of activity: \ too low and the units stay spread out; \ too high and the "
-             r"fit is poor", AUTH),
-            (r"Olshausen and Field ran this on whitened photographs in 1996: \ localized, \ oriented, \ band-pass "
-             r"units, \ like V1's simple cells", GOOD),
-        ], "Why edges? Here's the objective, written out. <bookmark mark='a'/> Describe each patch x as a sum of "
+        board_section(self, [
+            ("photo = matrix + matrix", r"a picture as a sum of parts", WHITE),
+            ("target coin", r"fit well, with few units on", MODEL),
+            ("repeat matrix", r"find the code, nudge the parts, repeat", PERSON),
+            ("price_tag slots", r"set a price on being active", AUTH),
+            ("photo > needles", r"out come cells like the brain's", GOOD),
+        ], narration="Why edges? Here's the objective, written out. <bookmark mark='a'/> Describe each patch x as a sum of "
            "basis functions: D times a code a. <bookmark mark='b'/> Minimize the squared error plus lambda times the "
            "sum of the absolute values of the code. Fit well, with few active units. <bookmark mark='c'/> For each "
            "patch, find the code with a few steps of shrinkage, an algorithm called ISTA. Then nudge the basis "
@@ -73,14 +69,12 @@ class Sparse(VoiceoverScene):
         self.clear_scene()
 
     def caveats(self):
-        chips_section(self, r"How far it goes", [
-            (r"replicated", r"independent component analysis gives the same filters (Bell and Sejnowski, \ 1997); \ "
-                            r"so do many later methods, \ and deep networks' first layers", GOOD),
-            (r"other senses", r"the same objective on sounds gives cochlear-like filters (Lewicki, \ 2002)", MODEL),
-            (r"not exact", r"measured V1 fields are rounder and more varied than the model's (Ringach, \ 2002)", AUTH),
-            (r"Psyche's images", r"synthetic dead leaves, \ not a licensed photograph set: \ the result is the "
-                                 r"same in kind, \ and the fields are smaller", YOU),
-        ], "How far does it go? <bookmark mark='a'/> It's replicated. Independent component analysis gives the same "
+        board_section(self, [
+            ("repeat shield_check", r"replicated", GOOD),
+            ("ear cochlea", r"other senses", MODEL),
+            ("needles /= brain", r"not exact", AUTH),
+            ("leaf*3", r"Psyche's images", YOU),
+        ], narration="How far does it go? <bookmark mark='a'/> It's replicated. Independent component analysis gives the same "
            "filters, as Anthony Bell and Terrence Sejnowski showed in 1997, and so do many later methods, including "
            "the first layers of deep networks. <bookmark mark='b'/> The same objective applied to sounds gives "
            "filters like the cochlea's, as Michael Lewicki showed in 2002. <bookmark mark='c'/> But it isn't exact. "

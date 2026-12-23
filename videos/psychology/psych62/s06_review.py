@@ -63,19 +63,16 @@ class Review(VoiceoverScene):
         self.clear_scene()
 
     def reviews(self):
-        chips_section(self, r"Three reviews, \ written for this film", [
-            (r"reviewer 1", r"``The design cannot detect a reliability near 0.70.'' \ Response: agreed; the "
-                            r"design check states it in advance", MODEL),
-            (r"reviewer 2", r"``Why odd and even trials, \ and why a minimum of four per cell?'' \ Response: "
-                            r"odd and even balance practice and fatigue; the minimum keeps slopes estimable", PERSON),
-            (r"reviewer 3", r"``Report the mean time's reliability as a check that the data are not simply noisy.'' "
-                            r"\ Response: that is H2", GOOD),
-            (r"the editor", r"in-principle acceptance: \ the paper will be published whatever the result", YOU),
-        ], "Now three reviews. They were written for this film, to show what a Stage 1 review asks, and the plan "
+        board_section(self, [
+            ("ruler ?", r"reviewer 1", MODEL),
+            ("exam 1/2 ?", r"reviewer 2", PERSON),
+            ("clock shield_check", r"reviewer 3", GOOD),
+            ("shield_check quill", r"the editor", YOU),
+        ], narration="Now three reviews. They were written for this film, to show what a Stage 1 review asks, and the plan "
            "you saw already carries the answers. <bookmark mark='a'/> Reviewer one: the design can't detect a reliability near "
            "zero point seven. The response: agreed, and the design check states it, so an "
            "inconclusive result is expected, not explained away. <bookmark mark='b'/> Reviewer two: why odd and even trials, and why a minimum of four per "
            "cell? The response: odd and even trials balance practice and fatigue, and the minimum keeps the slopes "
            "estimable. <bookmark mark='c'/> Reviewer three: report the mean time's reliability, as a check that the "
            "data aren't simply noisy. The response: that's H2. <bookmark mark='d'/> And the editor gives "
-           "in-principle acceptance: the paper will be published whatever the result.", chip_w=2.8, text_w=9.6)
+           "in-principle acceptance: the paper will be published whatever the result.")

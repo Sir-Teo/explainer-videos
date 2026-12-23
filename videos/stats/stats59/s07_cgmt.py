@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer.boards import board_section
 from videos.stats.stats59.common import *  # noqa: F403
 
 
@@ -138,21 +139,19 @@ class CGMT(LectureMixin, StatsScene):
             colors=[(0, AMPC), (3, PROPC)])
 
     def compare_tools(self):
-        self.list_voiceover(
-            (
-            "<bookmark mark='a'/> AMP and CGMT provide complementary analyses. <bookmark mark='b'/> AMP's "
+        board_section(self, [
+            ("wrench wrench", r"two tools, one answer"),
+            ("repeat steps", r"AMP: follow an algorithm, step by step", AMPC),
+            ("swap needles", r"the other: compare two landscapes", PROPC),
+            ("venn shield_check", r"where both apply, they agree", THEORYC),
+        ], narration=("<bookmark mark='a'/> AMP and CGMT provide complementary analyses. <bookmark mark='b'/> AMP's "
             'fixed-iteration state evolution does not require convergence. Using it to identify a limiting '
             'estimator does require further convergence and limit arguments. Suitable AMP denoisers can be '
             "nonconvex or Bayesian. <bookmark mark='c'/> CGMT compares Gaussian optimization problems directly, "
             'with convexity for its two-sided conclusion. Risk statements require concentration, localization and a '
             "gap for the target minimizer property. <bookmark mark='d'/> Where both theorems apply with the same "
             'normalizations, their scalar equations agree. Replica methods can suggest formulas beyond those '
-            'rigorously covered cases.'
-        ),
-            [('Comparing AMP and Gaussian min-max methods', GREY_A),
-             (r"AMP: \ an algorithm, \ its trajectory; \ non-convex and Bayesian problems", AMPC),
-             (r"CGMT: \ Gaussian convex problems; \ localization and gap conditions", PROPC),
-             (r"where both apply, \ they agree; \ beyond both, \ the replica method", THEORYC)], head_size=36)
+            'rigorously covered cases.'))
 
     def ridge_cgmt(self):
         heading = label('Normalize the ridge penalty consistently', font_size=30, color=PROPC).move_to([0, 3.35, 0])

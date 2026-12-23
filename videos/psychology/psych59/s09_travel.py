@@ -12,14 +12,12 @@ class Travel(VoiceoverScene):
         self.why()
 
     def chekroud(self):
-        rows_section(self, r"Predicting who responds", [
-            (r"Chekroud and colleagues, \ 2016: \ 25 baseline questions from about 1,900 patients in a large "
-             r"antidepressant trial, \ a machine-learning model of who would remit", WHITE),
-            (r"tested in another trial: \ about 60\% accuracy in a similar drug arm, \ little above chance in a "
-             r"different one", MODEL),
-            (r"Chekroud and colleagues, \ 2024: \ five antipsychotic trials, \ train in one and test in the others", AUTH),
-            (r"good within the trial a model was built in; \ close to chance in the others", AUTH),
-        ], "Will a model that predicts response work in the next clinic? <bookmark mark='a'/> In 2016 Adam Chekroud "
+        board_section(self, [
+            ("clipboard 25 > crystal", r"2016: 25 questions, to predict who recovers", WHITE),
+            (r"60\% ? dice", r"elsewhere: 60\%, or barely above chance", MODEL),
+            ("5 flask shuffle", r"2024: five trials, each tested on the others", AUTH),
+            ("house shield_check > world reject", r"good at home, lost abroad", AUTH),
+        ], narration="Will a model that predicts response work in the next clinic? <bookmark mark='a'/> In 2016 Adam Chekroud "
            "and colleagues took twenty-five baseline questions from about nineteen hundred patients in a large "
            "antidepressant trial, and trained a machine-learning model of who would remit. <bookmark mark='b'/> "
            "Tested in another trial, it was about sixty percent accurate in a similar drug arm, and little better "
@@ -65,16 +63,13 @@ class Travel(VoiceoverScene):
         self.clear_scene()
 
     def why(self):
-        chips_section(self, r"Why prediction does not travel", [
-            (r"selection on all the data", r"choosing features before cross-validation leaks the answer into the "
-                                           r"estimate", AUTH),
-            (r"different patients", r"inclusion criteria, \ sites and severity shift the features' distribution", SYMP),
-            (r"different relations", r"protocols, \ doses and raters change how features relate to outcome", MODEL),
-            (r"a small signal", r"when the true signal is weak, \ noise the model learned is a large share of what "
-                                r"it knows", PERSON),
-            (r"the standard", r"external validation in an independent sample, \ registered before it is run "
-                              r"(TRIPOD)", GOOD),
-        ], "Why doesn't prediction travel? <bookmark mark='a'/> Selection on all the data: choosing features before "
+        board_section(self, [
+            ("bucket drop", r"selection on all the data", AUTH),
+            ("p5 /= p5", r"different patients", SYMP),
+            ("swap ?", r"different relations", MODEL),
+            ("random_walk magnifier", r"a small signal", PERSON),
+            ("lock flask pin", r"the standard", GOOD),
+        ], narration="Why doesn't prediction travel? <bookmark mark='a'/> Selection on all the data: choosing features before "
            "cross-validation leaks the answer into the estimate. <bookmark mark='b'/> Different patients: inclusion "
            "criteria, sites and severity shift the features' distribution. <bookmark mark='c'/> Different relations: "
            "protocols, doses and raters change how features relate to outcome. <bookmark mark='d'/> A small signal: "

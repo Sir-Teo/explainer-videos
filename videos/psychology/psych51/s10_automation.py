@@ -14,36 +14,28 @@ class Automation(VoiceoverScene):
         self.af447()
 
     def levels(self):
-        chips_section(self, r"Levels and stages", [
-            (r"ten levels", r"Sheridan and Verplank, \ 1978: \ from the human doing everything, \ through the computer "
-                            r"suggesting, \ to the computer acting and telling no one", MODEL),
-            (r"four stages", r"Parasuraman, \ Sheridan and Wickens, \ 2000: \ automate acquiring information, \ "
-                             r"analysing it, \ deciding, \ or acting; \ each to its own level", PERSON),
-            (r"driving's levels", r"the SAE's 0 to 5: \ at level 2 the driver supervises at every moment; \ at level 3 "
-                                  r"the car drives, \ and the driver must take over when asked", AUTH),
-            (r"the question", r"not ``how much automation?'' \ but ``which function, \ to what level, \ with the human "
-                              r"doing what?''", YOU),
-        ], "Automation isn't all or nothing. <bookmark mark='a'/> In 1978 Thomas Sheridan and William Verplank laid out "
+        board_section(self, [
+            ("steps robot_head", r"from all human to all machine", MODEL),
+            ("eye brain two_paths hand", r"sense, analyse, decide, act", PERSON),
+            ("car eye clock", r"level 2: watch. level 3: be ready", AUTH),
+            ("robot_head person ?", r"which job, how far, and what's left to you?", YOU),
+        ], narration="Automation isn't all or nothing. <bookmark mark='a'/> In 1978 Thomas Sheridan and William Verplank laid out "
            "ten levels, from the human doing everything, through the computer suggesting, to the computer acting and "
            "telling no one. <bookmark mark='b'/> In 2000 Raja Parasuraman, Sheridan and Christopher Wickens added "
            "stages. You can automate acquiring information, analysing it, deciding, or acting, each to its own level. "
            "<bookmark mark='c'/> Driving has its own scale, from zero to five. At level two the driver supervises at "
            "every moment. At level three the car drives, and the driver must take over when asked. "
            "<bookmark mark='d'/> So the question isn't how much automation. It's which function, to what level, with "
-           "the human doing what?", chip_w=3.4, text_w=8.8)
+           "the human doing what?")
 
     def ironies(self):
-        rows_section(self, r"Lisanne Bainbridge's ironies, \ 1983", [
-            (r"designers automate the tasks people do badly, \ and leave the human the tasks they could not automate",
-             WHITE),
-            (r"the human becomes a monitor: \ Part 18's vigilance, \ asked of someone with nothing to do", PERSON),
-            (r"and the backup when the automation fails: \ but skills fade without practice, \ and the failures that "
-             r"reach the human are the hard ones", AUTH),
-            (r"the more reliable the automation, \ the rarer the practice, \ and the less ready the human when it "
-             r"fails", MODEL),
-            (r"her advice: \ keep the human in practice: \ simulators, \ manual phases, \ displays that show what the "
-             r"automation is doing", GOOD),
-        ], "In 1983 Lisanne Bainbridge named the ironies of automation. <bookmark mark='a'/> Designers automate the "
+        board_section(self, [
+            ("robot_head puzzle", r"what's left is what couldn't be automated", WHITE),
+            ("person eye hourglass", r"hours of watching, with nothing to do", PERSON),
+            ("decay > bolt", r"skills fade, then the hard one arrives", AUTH),
+            ("shield_check > !hand", r"the better it works, the less you practise", MODEL),
+            ("controller plane", r"so keep practising by hand", GOOD),
+        ], narration="In 1983 Lisanne Bainbridge named the ironies of automation. <bookmark mark='a'/> Designers automate the "
            "tasks people do badly, and leave the human the tasks they couldn't automate. <bookmark mark='b'/> The "
            "human becomes a monitor. That's Part 18's vigilance, asked of someone with nothing to do. "
            "<bookmark mark='c'/> And the human is the backup when the automation fails. But skills fade without "
@@ -98,14 +90,13 @@ class Automation(VoiceoverScene):
         self.clear_scene()
 
     def modes(self):
-        rows_section(self, r"Mode confusion", [
-            (r"a mode is the automation's current way of interpreting the same input", WHITE),
-            (r"Strasbourg, \ 1992: \ an Airbus crew meant a 3.3-degree descent path; \ the autopilot was in a "
-             r"vertical-speed mode, \ and the same entry meant 3,300 feet per minute", AUTH),
-            (r"the two modes differed on the display by a few characters", PERSON),
-            (r"``what is it doing now?'' \ is the most common question in automated cockpits (Wiener's surveys)", MODEL),
-            (r"the design rule: \ few modes, \ no silent mode changes, \ and the mode shown where the eyes are", GOOD),
-        ], "Automation adds a new error: mode confusion. <bookmark mark='a'/> A mode is the automation's current way of "
+        board_section(self, [
+            ("latch > two_paths", r"one input, two meanings", WHITE),
+            (r"$3.3^\circ$ /= 3300", r"3.3 degrees, or 3,300 feet a minute?", AUTH),
+            ("$-33$ $-3.3$ eye", r"a few characters apart", PERSON),
+            ("speech ?", r"``what is it doing now?''", MODEL),
+            ("tv eye shield_check", r"few modes, shown where you look", GOOD),
+        ], narration="Automation adds a new error: mode confusion. <bookmark mark='a'/> A mode is the automation's current way of "
            "interpreting the same input. <bookmark mark='b'/> Near Strasbourg in 1992, an Airbus crew is believed to "
            "have meant a three point three degree descent path. The autopilot was in a vertical-speed mode, and the "
            "same entry meant three thousand three hundred feet per minute. <bookmark mark='c'/> The two modes differed "
@@ -114,16 +105,13 @@ class Automation(VoiceoverScene):
            "rule: few modes, no silent mode changes, and the mode shown where the eyes already are.")
 
     def af447(self):
-        rows_section(self, r"Air France 447, \ 2009", [
-            (r"over the Atlantic at night, \ ice blocked the airspeed probes; \ the autopilot disconnected and handed "
-             r"the aircraft back", WHITE),
-            (r"the pilot flying pulled the nose up; \ the aircraft climbed, \ slowed, \ and stalled", AUTH),
-            (r"the stall warning sounded, \ then fell silent when the airspeed read so low it was rejected as "
-             r"invalid; \ lowering the nose brought it back", PERSON),
-            (r"the crew never identified the stall; \ 228 people died", AUTH),
-            (r"the investigators cited the surprise of a takeover at altitude, \ little practice in manual flight "
-             r"there, \ and a warning that taught the wrong lesson", YOU),
-        ], "Here's the takeover problem at its worst. <bookmark mark='a'/> In 2009, over the Atlantic at night, ice "
+        board_section(self, [
+            ("plane cloud moon", r"ice blocks the speed probes, at night", WHITE),
+            ("plane > growth_line", r"nose up: it climbs, slows, and stalls", AUTH),
+            ("bell_ring > !bell_ring", r"the warning stops when things get worse", PERSON),
+            ("!speech 228", r"never recognized; 228 people died", AUTH),
+            ("magnifier hand hourglass", r"surprise, and too little practice", YOU),
+        ], narration="Here's the takeover problem at its worst. <bookmark mark='a'/> In 2009, over the Atlantic at night, ice "
            "blocked an Airbus's airspeed probes. The autopilot disconnected and handed the aircraft back to the crew. "
            "<bookmark mark='b'/> The pilot flying pulled the nose up. The aircraft climbed, slowed, and stalled. "
            "<bookmark mark='c'/> The stall warning sounded, and then fell silent when the airspeed read so low that "

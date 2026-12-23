@@ -10,15 +10,13 @@ class Tmi(VoiceoverScene):
         self.lessons()
 
     def story(self):
-        rows_section(self, r"Three Mile Island, \ 1979", [
-            (r"a relief valve in a nuclear plant's cooling circuit opened as designed, \ and then stuck open", WHITE),
-            (r"a light on the panel went out: \ it showed that the valve had been commanded to close, \ not that it "
-             r"had closed", AUTH),
-            (r"believing the valve shut, \ and reading a rising pressurizer level as too much water, \ the operators "
-             r"cut the emergency cooling", PERSON),
-            (r"hundreds of alarms sounded in the first minutes; \ the core partly melted", AUTH),
-            (r"the investigations found the operators had done what their displays and training implied", YOU),
-        ], "Here's what design-induced error looks like at scale. <bookmark mark='a'/> In 1979, at Three Mile Island, a "
+        board_section(self, [
+            ("reactor tap", r"a valve opened, and stuck open", WHITE),
+            ("!light_bulb /= !tap", r"light out: told to close, not closed", AUTH),
+            ("gauge_face > !drop", r"so they cut the cooling water", PERSON),
+            ("bell_ring*6 flame", r"hundreds of alarms, and a melting core", AUTH),
+            ("magnifier > gauge_face", r"they did what the panel told them", YOU),
+        ], narration="Here's what design-induced error looks like at scale. <bookmark mark='a'/> In 1979, at Three Mile Island, a "
            "relief valve in a nuclear plant's cooling circuit opened as designed, and then stuck open. "
            "<bookmark mark='b'/> A light on the panel went out. It showed that the valve had been commanded to close, "
            "not that it had closed. <bookmark mark='c'/> Believing the valve shut, and reading a rising level in the "
@@ -27,14 +25,12 @@ class Tmi(VoiceoverScene):
            "investigations found that the operators had done what their displays and their training implied.")
 
     def lessons(self):
-        chips_section(self, r"What changed", [
-            (r"show the state", r"display what a component is doing, \ measured, \ not what it was told to do", GOOD),
-            (r"prioritize alarms", r"rank, \ group and suppress consequences, \ so the first cause is visible "
-                                   r"(chapter ten)", MODEL),
-            (r"train for the unexpected", r"simulator training on failures the procedures do not cover: \ "
-                                          r"knowledge-based work, \ practised", PERSON),
-            (r"human factors by law", r"control-room design reviews became part of licensing", SYMP),
-        ], "What changed afterwards? <bookmark mark='a'/> Show the state: display what a component is actually doing, "
+        board_section(self, [
+            ("tap eye", r"show what it does, not what it was told", GOOD),
+            ("bell_ring > bell_ring*4", r"rank them: the first cause first", MODEL),
+            ("!book controller", r"practise what no procedure covers", PERSON),
+            ("capitol clipboard", r"reviewed before it is licensed", SYMP),
+        ], narration="What changed afterwards? <bookmark mark='a'/> Show the state: display what a component is actually doing, "
            "measured, not what it was told to do. <bookmark mark='b'/> Prioritize alarms: rank them, group them, and "
            "suppress the consequences, so the first cause stays visible. <bookmark mark='c'/> Train for the "
            "unexpected, with simulator time on failures the procedures don't cover. <bookmark mark='d'/> And human "

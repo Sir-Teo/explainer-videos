@@ -60,18 +60,15 @@ class Llm(VoiceoverScene):
         self.clear_scene()
 
     def checks(self):
-        chips_section(self, r"Testing a language model as a model of mind", [
-            (r"contamination", r"classic tasks are on the web; \ a model may have read the answers: \ use new "
-                               r"items and new stories", AUTH),
-            (r"process", r"do its errors, \ and the difficulty it finds in each item, \ match people's? \ "
-                         r"surprisal and reading times (Part 23) are one such test", MODEL),
-            (r"people, \ not a person", r"a model's answer distribution is not one person's: \ compare it with "
-                                         r"the spread across people, \ not the mean", PERSON),
-            (r"the baseline", r"beat the simple fitted model of each task before claiming more", GOOD),
-        ], "How should a language model be tested as a model of mind? <bookmark mark='a'/> Watch for contamination. "
+        board_section(self, [
+            ("browser > robot_head", r"it may have read the answers", AUTH),
+            ("robot_head = person ?", r"does it slip where people slip?", MODEL),
+            ("robot_head /= p5", r"one model against a crowd, not a person", PERSON),
+            ("trophy ruler", r"first beat the simple model", GOOD),
+        ], narration="How should a language model be tested as a model of mind? <bookmark mark='a'/> Watch for contamination. "
            "Classic tasks are on the web, and a model may have read the answers, so use new items and new stories. "
            "<bookmark mark='b'/> Test process. Do its errors, and the difficulty it finds in each item, match "
            "people's? Surprisal predicting reading times, from Part 23, is one such test. <bookmark mark='c'/> "
            "Remember it's people, not a person. A model's answers form a distribution that isn't one person's, so "
            "compare it with the spread across people, not just the mean. <bookmark mark='d'/> And beat the "
-           "baseline: the simple fitted model of each task, before claiming more.", chip_w=3.6, text_w=8.6)
+           "baseline: the simple fitted model of each task, before claiming more.")

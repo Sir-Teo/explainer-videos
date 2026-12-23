@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer.boards import board_section
 from videos.stats.stats61.common import *  # noqa: F403
 
 
@@ -121,17 +122,17 @@ class Hook(LectureMixin, StatsScene):
             colors=[(0, PLANC)])
 
     def taxonomy(self):
-        self.list_voiceover(
-            "<bookmark mark='a'/> The plan. <bookmark mark='b'/> Chapters one and two: duality, the line's quantile "
+        board_section(self, [
+            ("truck hist > hist", r"moving one distribution onto another"),
+            ("price_tag ruler", r"the cheapest plan, and its cost", PLANC),
+            ("crowd_dots compass", r"estimating it, and the curse of dimension", ENTC),
+            ("hist*3 trophy", r"averages of shapes, ranks in many dimensions", TGT),
+            ("stream photo", r"flows, sampling, and generated images", FLOWC),
+        ], narration=("<bookmark mark='a'/> The plan. <bookmark mark='b'/> Chapters one and two: duality, the line's quantile "
             "solution, and the Wasserstein distances with their geodesics. <bookmark mark='c'/> Chapters three to five: the "
             "statistics of estimating them, the curse of dimensionality, entropic smoothing, and transport maps. "
             "<bookmark mark='d'/> Chapters six and seven: barycenters, and multivariate ranks with a distribution-free test. "
-            "<bookmark mark='e'/> Chapters eight and nine: gradient flows, Langevin sampling and generative models.",
-            [('Questions about statistical optimal transport', GREY_A),
-             (r"1--2: \ duality, \ Wasserstein distances, \ geodesics", PLANC),
-             (r"3--5: \ empirical rates, \ Sinkhorn, \ transport maps", ENTC),
-             (r"6--7: \ barycenters, \ multivariate ranks", TGT),
-             (r"8--9: \ gradient flows, \ generative models", FLOWC)], head_size=36)
+            "<bookmark mark='e'/> Chapters eight and nine: gradient flows, Langevin sampling and generative models."))
 
     def upgrade(self):
         cards = [

@@ -11,22 +11,18 @@ class Risk(VoiceoverScene):
         self.impossible()
 
     def actuarial(self):
-        rows_section(self, r"Actuarial against clinical", [
-            (r"Part 39's Meehl: \ a formula combining a few factors usually predicts at least as well as a clinician's "
-             r"judgement", WHITE),
-            (r"risk tools for bail, \ sentencing and parole score age, \ criminal history and other factors; \ their "
-             r"accuracy is moderate (areas under the ROC around 0.7)", MODEL),
-            (r"Dressel and Farid, \ 2018: \ untrained people online predicted reoffending about as accurately as a "
-             r"commercial tool, \ around 65\%", AUTH),
-            (r"the question is not machine against human, \ but what the tool's errors are, \ and who bears them", YOU),
-        ], "Can a formula predict who'll reoffend, and fairly? <bookmark mark='a'/> Part 39's Meehl found that a "
+        board_section(self, [
+            ("calculator = stethoscope", r"a formula does as well as an expert", WHITE),
+            ("exam gauge_face 0.7", r"risk scores: moderately accurate", MODEL),
+            ("p10 = robot_head", r"strangers online did as well: 65\%", AUTH),
+            ("reject scales two_crowds", r"who bears its errors?", YOU),
+        ], narration="Can a formula predict who'll reoffend, and fairly? <bookmark mark='a'/> Part 39's Meehl found that a "
            "formula combining a few factors usually predicts at least as well as a clinician's judgement. "
            "<bookmark mark='b'/> Risk tools for bail, sentencing and parole score age, criminal history and other "
            "factors. Their accuracy is moderate, with areas under the ROC curve around zero point seven. "
            "<bookmark mark='c'/> Julia Dressel and Hany Farid found in 2018 that untrained people online predicted "
            "reoffending about as accurately as a commercial tool, around sixty-five percent. <bookmark mark='d'/> So "
-           "the question isn't machine against human. It's what the tool's errors are, and who bears them.",
-           tag=published_tag(r"Dressel \& Farid (2018)"))
+           "the question isn't machine against human. It's what the tool's errors are, and who bears them.", tag=published_tag(r"Dressel \& Farid (2018)"))
 
     def impossible(self):
         d = load("risk")

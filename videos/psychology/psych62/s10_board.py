@@ -58,14 +58,12 @@ class Board(VoiceoverScene):
         self.clear_scene()
 
     def pattern(self):
-        rows_section(self, r"The pattern", [
-            (r"what held best: \ the senses, \ learning and the machinery of thought (Acts III to V): \ effects "
-             r"measured many times, \ in many people, \ with strong manipulations", GOOD),
-            (r"what was contested or failed most: \ social, \ clinical, \ methodological and applied claims (Acts IX to XII): \ small "
-             r"samples, \ subtle manipulations, \ outcomes far from the manipulation", AUTH),
-            (r"the frontier is mostly open: \ its rows are young, \ and many are untested", GREY_B),
-            (r"the date on every row: \ the Ledger is a record of a moment, \ to be checked again", YOU),
-        ], "What's the pattern? <bookmark mark='a'/> What held best: the senses, learning and the machinery of "
+        board_section(self, [
+            ("eye ear brain shield_check", r"held best: senses, learning, thinking", GOOD),
+            ("p5 stethoscope briefcase ?", r"shakiest: social, clinical, applied", AUTH),
+            ("world ?", r"the frontier: mostly untested", GREY_B),
+            ("calendar magnifier repeat", r"every row dated, to be checked again", YOU),
+        ], narration="What's the pattern? <bookmark mark='a'/> What held best: the senses, learning and the machinery of "
            "thought, Acts Three to Five. Those effects were measured many times, in many people, with strong "
            "manipulations. <bookmark mark='b'/> What was contested or failed most: social, clinical, methodological and applied claims, in "
            "Acts Nine to Twelve, with small samples, subtle manipulations, and outcomes far from the "

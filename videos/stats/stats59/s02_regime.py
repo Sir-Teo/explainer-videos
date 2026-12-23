@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer.boards import board_section
 from videos.stats.stats59.common import *  # noqa: F403
 
 
@@ -194,9 +195,13 @@ class Regime(LectureMixin, StatsScene):
             colors=[(2, PROPC), (3, PROPC)])
 
     def universality(self):
-        self.list_voiceover(
-            (
-            "<bookmark mark='a'/> Each theorem has its own design assumptions. <bookmark mark='b'/> The original "
+        board_section(self, [
+            ("magnifier lease", r"read the assumptions"),
+            ("bell matrix", r"Gaussian columns, and a few relatives", PROPC),
+            ("crowd_dots !star", r"no single coefficient dominates", PROPC),
+            ("links ruler", r"correlation: use each column's own scale", CLASSC),
+            ("helix ?", r"then a stress test on real data", AMPC),
+        ], narration=("<bookmark mark='a'/> Each theorem has its own design assumptions. <bookmark mark='b'/> The original "
             'logistic example uses independent Gaussian covariates. Some universality results extend particular '
             'limiting laws to specified independent non-Gaussian designs, with moment and signal conditions. '
             "Matching two moments alone is not a universal theorem. <bookmark mark='c'/> Coordinate-distribution "
@@ -204,13 +209,7 @@ class Regime(LectureMixin, StatsScene):
             'Zhao, Sur and Candes extend logistic coefficient inference to arbitrary nonsingular Gaussian '
             'covariance, using conditional predictor variances. Arbitrary non-Gaussian correlation requires more '
             "justification. <bookmark mark='e'/> The biopsy example is a semi-synthetic stress test outside the "
-            'Gaussian theorem, not evidence that its coverage guarantee automatically transfers.'
-        ),
-            [('Assumptions of proportional-regime asymptotics', GREY_A),
-             (r"Gaussian theorem; \ specified universality extensions need conditions", PROPC),
-             (r"a spread signal: \ no single coefficient dominates", PROPC),
-             (r"correlated Gaussian inference uses conditional predictor scales", CLASSC),
-             (r"chapter 9: \ a real design", AMPC)], head_size=36)
+            'Gaussian theorem, not evidence that its coverage guarantee automatically transfers.'))
 
     def null_worked(self):
         heading = label('Global-null logistic calibration', font_size=30, color=PROPC).move_to([0, 3.35, 0])

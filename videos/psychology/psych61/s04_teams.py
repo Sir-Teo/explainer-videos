@@ -12,13 +12,12 @@ class Teams(VoiceoverScene):
         self.costs()
 
     def history(self):
-        chips_section(self, r"Many labs, \ one protocol", [
-            (r"Many Labs", r"from 2014: \ classic effects run in dozens of labs worldwide with the same protocol", MODEL),
-            (r"the Accelerator", r"the Psychological Science Accelerator (2018): \ hundreds of labs in dozens of "
-                                 r"countries, \ studies chosen by the network", PERSON),
-            (r"ManyBabies", r"infant studies (Part 30) pooled across labs, \ where samples were always tiny", GOOD),
-            (r"the costs", r"years per study, \ coordination, \ and credit shared among hundreds of authors", AUTH),
-        ], "What happens when one study is run in dozens of labs? <bookmark mark='a'/> From 2014 the Many Labs "
+        board_section(self, [
+            ("flask*4 repeat", r"Many Labs", MODEL),
+            ("world hub", r"the Accelerator", PERSON),
+            ("cradle flask*3", r"ManyBabies", GOOD),
+            ("hourglass person coin", r"the costs", AUTH),
+        ], narration="What happens when one study is run in dozens of labs? <bookmark mark='a'/> From 2014 the Many Labs "
            "projects ran classic effects in dozens of labs worldwide with one protocol. <bookmark mark='b'/> In 2018 "
            "the Psychological Science Accelerator joined hundreds of labs in dozens of countries, with studies "
            "chosen by the network. <bookmark mark='c'/> ManyBabies pooled infant studies, Part 30's subject, across "
@@ -68,19 +67,14 @@ class Teams(VoiceoverScene):
         self.clear_scene()
 
     def costs(self):
-        chips_section(self, r"What big team science costs", [
-            (r"time", r"a protocol agreed by dozens of labs, \ translated, \ approved by each ethics board: \ years, "
-                      r"\ not months", AUTH),
-            (r"credit", r"hundreds of authors on one paper; \ contribution statements (who designed, \ who ran, \ "
-                        r"who analysed) replace the author order", MODEL),
-            (r"choice of effect", r"the effects tested are the famous ones; \ a consortium can still pick what is "
-                                  r"easy to run online", PERSON),
-            (r"what it buys", r"an estimate of the effect and its spread across places, \ which no single lab can "
-                              r"give", GOOD),
-        ], "What does big team science cost? <bookmark mark='a'/> Time: a protocol agreed by dozens of labs, "
+        board_section(self, [
+            ("hourglass calendar*2", r"time", AUTH),
+            ("quill p10", r"credit", MODEL),
+            ("star ?", r"choice of effect", PERSON),
+            ("forest world", r"what it buys", GOOD),
+        ], narration="What does big team science cost? <bookmark mark='a'/> Time: a protocol agreed by dozens of labs, "
            "translated, and approved by each ethics board takes years, not months. <bookmark mark='b'/> Credit: "
            "hundreds of authors on one paper, so contribution statements, saying who designed, who ran and who "
            "analysed, replace the order of the names. <bookmark mark='c'/> The choice of effect: the effects tested "
            "are the famous ones, and a consortium can still pick what's easy to run online. <bookmark mark='d'/> "
-           "And what it buys: an estimate of the effect and its spread across places, which no single lab can give.",
-           chip_w=3.8, text_w=8.4)
+           "And what it buys: an estimate of the effect and its spread across places, which no single lab can give.")

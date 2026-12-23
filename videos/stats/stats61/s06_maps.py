@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer.boards import board_section
 from videos.stats.stats61.common import *  # noqa: F403
 
 
@@ -92,17 +93,17 @@ class Maps(LectureMixin, StatsScene):
         self.clear_scene()
 
     def uses(self):
-        self.list_voiceover(
-            "<bookmark mark='a'/> Where estimated maps are used. <bookmark mark='b'/> Single-cell biology: trajectories from "
+        board_section(self, [
+            ("map_dots > ?", r"where a transport map is used"),
+            ("eye cell_virus calendar", r"cells, each photographed only once", PLANC),
+            ("hospital > hospital", r"moving training data to a new clinic", TGT),
+            ("capsule > !capsule", r"what if the treated had not been?", FLOWC),
+            ("trophy crowd_dots", r"ranks in many dimensions", ENTC),
+        ], narration=("<bookmark mark='a'/> Where estimated maps are used. <bookmark mark='b'/> Single-cell biology: trajectories from "
             "snapshots, since a cell can be measured only once. <bookmark mark='c'/> Domain adaptation, as in Part sixty: "
             "map the source covariates onto the target's, and train there. <bookmark mark='d'/> Counterfactual and causal "
             "questions, by transporting a treated population onto a control one. <bookmark mark='e'/> And chapter seven: "
-            "the map to a reference law is a multivariate rank.",
-            [('Statistical applications of estimated transport maps', GREY_A),
-             (r"single-cell trajectories \ (Waddington-OT)", PLANC),
-             (r"domain adaptation \ (Part 60)", TGT),
-             (r"transporting populations \ (Part 62)", FLOWC),
-             (r"ranks and quantiles \ (chapter 7)", ENTC)], head_size=36)
+            "the map to a reference law is a multivariate rank."))
 
     def semidiscrete(self):
         self.lad_voiceover(

@@ -86,15 +86,12 @@ class Charts(VoiceoverScene):
         self.clear_scene()
 
     def preattentive(self):
-        chips_section(self, r"What pops out", [
-            (r"pop-out", r"a single feature, \ a red mark among grey ones, \ is found in parallel (Part 18's feature "
-                         r"search)", GOOD),
-            (r"conjunctions", r"red and square among red circles and grey squares: \ found by serial search, \ slowly",
-             AUTH),
-            (r"the rule", r"highlight one thing with one feature; \ highlighting everything highlights nothing", MODEL),
-            (r"colour maps", r"perceptually uniform scales, \ with equal steps in lightness; \ the rainbow scale invents "
-                             r"boundaries", PERSON),
-        ], "Part 18 tells chart designers what pops out. <bookmark mark='a'/> A single feature, a red mark among grey "
+        board_section(self, [
+            ("crowd_dots eye bolt", r"one feature: it pops out", GOOD),
+            ("mosaic_cells magnifier hourglass", r"two features: a slow search", AUTH),
+            ("crowd_dots /= mosaic_cells", r"highlight one thing, or nothing", MODEL),
+            ("!hues ruler", r"rainbows invent boundaries", PERSON),
+        ], narration="Part 18 tells chart designers what pops out. <bookmark mark='a'/> A single feature, a red mark among grey "
            "ones, is found in parallel. <bookmark mark='b'/> A conjunction, red and square among red circles and grey "
            "squares, needs serial search, and it's slow. <bookmark mark='c'/> So highlight one thing with one "
            "feature. Highlighting everything highlights nothing. <bookmark mark='d'/> And use perceptually uniform "

@@ -12,16 +12,12 @@ class Placebo(VoiceoverScene):
         self.openlabel()
 
     def powerful(self):
-        rows_section(self, r"The powerful placebo, \ reconsidered", [
-            (r"1955: \ Henry Beecher's ``The powerful placebo'' reported that about 35\% of patients improved on "
-             r"placebo across trials", WHITE),
-            (r"but improvement on placebo includes natural recovery and regression to the mean: \ people enrol when "
-             r"symptoms are worst (Part 2)", AUTH),
-            (r"Hr\'objartsson and G\o tzsche, \ 2001: \ trials with a placebo arm and a no-treatment arm; \ little "
-             r"effect on objective or binary outcomes, \ a small one on subjective outcomes like pain", MODEL),
-            (r"the placebo's real effect is the difference between placebo and no treatment, \ not placebo against "
-             r"baseline", YOU),
-        ], "What do sugar pills really do? <bookmark mark='a'/> In 1955 Henry Beecher's paper The powerful placebo "
+        board_section(self, [
+            (r"capsule 35\%", r"1955: a third improve on a dummy pill", WHITE),
+            ("cycle_wave > decay", r"but people enrol at their worst", AUTH),
+            ("!capsule vs capsule", r"compare it with nothing: little is left", MODEL),
+            ("capsule > ruler", r"the real effect is only the difference", YOU),
+        ], narration="What do sugar pills really do? <bookmark mark='a'/> In 1955 Henry Beecher's paper The powerful placebo "
            "reported that about thirty-five percent of patients improved on placebo across trials. "
            "<bookmark mark='b'/> But improvement on placebo includes natural recovery and regression to the mean, "
            "because people enrol when their symptoms are at their worst. That's Part 2. <bookmark mark='c'/> In 2001 "
@@ -31,16 +27,12 @@ class Placebo(VoiceoverScene):
            "not placebo against baseline.", tag=published_tag(r"Hr\'objartsson \& G\o tzsche (2001)"))
 
     def survives(self):
-        rows_section(self, r"What survives: \ placebo analgesia", [
-            (r"Levine, \ Gordon and Fields, \ 1978: \ after dental surgery, \ patients given a placebo reported less "
-             r"pain; \ naloxone, \ which blocks opioid receptors, \ abolished part of the effect", WHITE),
-            (r"the brain's own opioids carry part of placebo pain relief: \ a mechanism, \ not just a reporting "
-             r"bias", GOOD),
-            (r"imaging and pharmacology since then have found expectation changing pain processing, \ with effects "
-             r"that vary greatly between people", MODEL),
-            (r"placebo effects are largest for symptoms that are themselves inferences: \ pain, \ nausea, \ fatigue",
-             PERSON),
-        ], "So what survives? <bookmark mark='a'/> In 1978 Jon Levine, Newton Gordon and Howard Fields gave patients a "
+        board_section(self, [
+            ("capsule > !bolt", r"a dummy pill eased pain, until a drug blocked it", WHITE),
+            ("brain drop", r"the brain's own painkillers do part of it", GOOD),
+            ("scanner growth_line ?", r"expectation changes pain, more in some", MODEL),
+            ("brain bolt bed", r"strongest where the brain infers: pain, nausea", PERSON),
+        ], narration="So what survives? <bookmark mark='a'/> In 1978 Jon Levine, Newton Gordon and Howard Fields gave patients a "
            "placebo after dental surgery, and they reported less pain. Naloxone, which blocks opioid receptors, "
            "abolished part of the effect. <bookmark mark='b'/> The brain's own opioids carry part of placebo pain "
            "relief. That's a mechanism, not just a bias in reporting. <bookmark mark='c'/> Imaging and pharmacology "
@@ -49,22 +41,18 @@ class Placebo(VoiceoverScene):
            "pain, nausea and fatigue.", tag=published_tag(r"Levine, \ Gordon \& Fields (1978)"))
 
     def openlabel(self):
-        rows_section(self, r"Open-label placebo", [
-            (r"Kaptchuk and colleagues, \ 2010: \ 80 patients with irritable bowel syndrome; \ half got pills openly "
-             r"described as inert, \ with an encouraging explanation", WHITE),
-            (r"after three weeks, \ more of the placebo group reported adequate relief: \ about 59\% against 35\%", GOOD),
-            (r"later small trials in back pain and fatigue found similar results; \ the outcomes are self-reported, \ "
-             r"and no one can be blind to taking a pill", AUTH),
-            (r"contested: \ a real benefit from ritual and expectation, \ or reports shaped by attention and hope? \ "
-             r"larger, \ longer trials are needed", YOU),
-        ], "And the answer to your first number. <bookmark mark='a'/> In 2010 Ted Kaptchuk and colleagues gave eighty "
+        board_section(self, [
+            ("pill_bottle speech", r"``this pill has nothing in it''", WHITE),
+            ("bar:59%/35%", r"felt adequate relief, after three weeks", GOOD),
+            ("clipboard !mask", r"no one can be blind to it", AUTH),
+            ("heart or ear ?", r"real benefit, or hopeful reports?", YOU),
+        ], narration="And the answer to your first number. <bookmark mark='a'/> In 2010 Ted Kaptchuk and colleagues gave eighty "
            "patients with irritable bowel syndrome either no treatment or pills openly described as inert, with an "
            "encouraging explanation. <bookmark mark='b'/> After three weeks, more of the placebo group reported "
            "adequate relief: about fifty-nine percent against thirty-five. <bookmark mark='c'/> Later small trials in "
            "back pain and fatigue found similar results. But the outcomes are self-reported, and no one can be blind "
            "to taking a pill. <bookmark mark='d'/> So it's contested. Is it a real benefit from ritual and "
-           "expectation, or reports shaped by attention and hope? Larger, longer trials are needed.",
-           tag=published_tag(r"Kaptchuk et al.\ (2010)"))
+           "expectation, or reports shaped by attention and hope? Larger, longer trials are needed.", tag=published_tag(r"Kaptchuk et al.\ (2010)"))
 
     def rtm(self):
         d = load("rtm")

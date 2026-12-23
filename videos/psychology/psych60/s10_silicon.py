@@ -10,14 +10,12 @@ class Silicon(VoiceoverScene):
         self.chart()
 
     def argyle(self):
-        rows_section(self, r"Out of one, \ many", [
-            (r"Argyle and colleagues, \ 2023: \ a model prompted with thousands of real respondents' backgrounds "
-             r"reproduced the patterns of their vote choices and attitudes in American surveys", GOOD),
-            (r"the promise: \ cheap pilots, \ survey design, \ hard-to-reach groups", MODEL),
-            (r"later studies: \ responses too uniform, \ minority views pulled toward the majority's, \ results that "
-             r"change with the model and its version", AUTH),
-            (r"Part 46's survey science asks: \ the same means, \ but the same spread, \ the same subgroups?", YOU),
-        ], "Can a model stand in for participants? <bookmark mark='a'/> In 2023 Lisa Argyle and colleagues prompted "
+        board_section(self, [
+            ("robot_head > p10", r"play a thousand voters, and it votes like them", GOOD),
+            ("coin clipboard", r"cheap rehearsals for a survey", MODEL),
+            ("robot_head > !hues", r"but the answers are too alike", AUTH),
+            ("two_humps ? skew", r"the right average, but the right spread?", YOU),
+        ], narration="Can a model stand in for participants? <bookmark mark='a'/> In 2023 Lisa Argyle and colleagues prompted "
            "a model with thousands of real respondents' backgrounds, and it reproduced the patterns of their vote "
            "choices and attitudes in American surveys. <bookmark mark='b'/> The promise is cheap pilots, help with "
            "survey design, and hard-to-reach groups. <bookmark mark='c'/> Later studies found responses too "

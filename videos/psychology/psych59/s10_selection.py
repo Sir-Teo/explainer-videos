@@ -11,15 +11,12 @@ class Selection(VoiceoverScene):
         self.alternatives()
 
     def pai(self):
-        rows_section(self, r"The personalized advantage index", [
-            (r"DeRubeis and colleagues, \ 2014: \ in a trial of cognitive therapy against antidepressants, \ fit a "
-             r"model of each patient's outcome under each treatment", WHITE),
-            (r"the index: \ predicted outcome under one minus under the other; \ a patient's predicted advantage", MODEL),
-            (r"most patients had small predicted advantages; \ for a minority, \ the predicted difference was "
-             r"clinically meaningful", PERSON),
-            (r"the test that matters: \ randomize patients to treatment chosen by the index or as usual, \ and "
-             r"compare", GOOD),
-        ], "Can data say which treatment suits which person? <bookmark mark='a'/> In 2014 Robert DeRubeis and "
+        board_section(self, [
+            ("p2 > two_paths", r"predict each patient under each treatment", WHITE),
+            ("capsule vs two_chairs", r"the difference is your advantage", MODEL),
+            ("hist p10/2", r"tiny for most, real for a few", PERSON),
+            ("dice clipboard", r"so randomize the choosing itself", GOOD),
+        ], narration="Can data say which treatment suits which person? <bookmark mark='a'/> In 2014 Robert DeRubeis and "
            "colleagues took a trial of cognitive therapy against antidepressants, and fitted a model of each "
            "patient's outcome under each treatment. <bookmark mark='b'/> The index is the predicted outcome under one "
            "treatment minus that under the other: a patient's predicted advantage. <bookmark mark='c'/> Most patients "
@@ -69,15 +66,12 @@ class Selection(VoiceoverScene):
         self.clear_scene()
 
     def alternatives(self):
-        chips_section(self, r"What works while we wait", [
-            (r"measurement-based care", r"measure symptoms every visit and change treatment when progress stalls "
-                                        r"(Part 57's feedback)", GOOD),
-            (r"stepped care", r"start with the least intensive treatment that may work; \ step up the "
-                              r"non-responders", CARE),
-            (r"shared decisions", r"patients' preferences and side effects are information a model does not have", PERSON),
-            (r"sequential trials", r"randomize again at each step (SMART designs) to learn which next step is best",
-             MODEL),
-        ], "What works while we wait? <bookmark mark='a'/> Measurement-based care: measure symptoms every visit, and "
+        board_section(self, [
+            ("clipboard calendar", r"measurement-based care", GOOD),
+            ("steps", r"stepped care", CARE),
+            ("speech two_chairs", r"shared decisions", PERSON),
+            ("dice > dice", r"sequential trials", MODEL),
+        ], narration="What works while we wait? <bookmark mark='a'/> Measurement-based care: measure symptoms every visit, and "
            "change treatment when progress stalls. That's Part 57's feedback. <bookmark mark='b'/> Stepped care: start "
            "with the least intensive treatment that may work, and step up those who don't respond. "
            "<bookmark mark='c'/> Shared decisions: patients' preferences and side effects are information a model "

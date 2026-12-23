@@ -11,16 +11,13 @@ class Rate(VoiceoverScene):
         self.shepard()
 
     def theory(self):
-        rows_section(self, r"Shannon's other theorem", [
-            (r"rate: \ how many bits a representation carries about the stimulus; \ distortion: \ the expected "
-             r"cost of the errors it allows", WHITE),
-            (r"rate-distortion theory (Shannon, \ 1959): \ for each tolerated distortion, \ the least rate that "
-             r"achieves it", MODEL),
-            (r"minimize \ rate $+\ \beta \times$ distortion: \ $\beta$ is how much errors cost", PERSON),
-            (r"Blahut and Arimoto's algorithm finds the best channel by alternating two simple updates", GOOD),
-            (r"for a brain: \ perception and memory as channels that must be cheap, \ and errors that should be "
-             r"cheap ones", YOU),
-        ], "What's the cheapest representation that's good enough? <bookmark mark='a'/> Rate is how many bits a "
+        board_section(self, [
+            ("stream reject", r"rate: bits sent. distortion: errors allowed", WHITE),
+            ("tangent", r"for each error you'll accept, the fewest bits", MODEL),
+            (r"stream + $\beta$ reject", r"how much does an error cost?", PERSON),
+            ("swap repeat", r"two simple updates, back and forth", GOOD),
+            ("brain coin", r"cheap signals, and cheap mistakes", YOU),
+        ], narration="What's the cheapest representation that's good enough? <bookmark mark='a'/> Rate is how many bits a "
            "representation carries about the stimulus. Distortion is the expected cost of the errors it allows. "
            "<bookmark mark='b'/> Shannon's rate-distortion theory gives, for each tolerated distortion, the least "
            "rate that achieves it. <bookmark mark='c'/> Equivalently, minimize the rate plus beta times the "

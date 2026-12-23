@@ -13,37 +13,30 @@ class Practice(VoiceoverScene):
         self.case()
 
     def where(self):
-        chips_section(self, r"Where human factors works", [
-            (r"aviation", r"certification requires a human-factors case for cockpit designs; \ incidents are reported "
-                          r"without blame and analysed", MODEL),
-            (r"medical devices", r"usability engineering standards: \ test with real users the tasks where a "
-                                 r"use error could harm", SYMP),
-            (r"control rooms", r"nuclear, \ rail and power: \ alarm management targets, \ procedure design, \ "
-                               r"simulator training", PERSON),
-            (r"vehicles", r"driver monitoring, \ takeover requests, \ and the evidence that drivers of partly automated "
-                          r"cars look away", AUTH),
-        ], "Where does this work get done? <bookmark mark='a'/> In aviation, where certification asks for a "
+        board_section(self, [
+            ("plane clipboard", r"aviation", MODEL),
+            ("insulin_pen person shield_check", r"medical devices", SYMP),
+            ("bell_ring tv", r"control rooms", PERSON),
+            ("car eye", r"vehicles", AUTH),
+        ], narration="Where does this work get done? <bookmark mark='a'/> In aviation, where certification asks for a "
            "human-factors case for cockpit designs, and incidents are reported without blame and analysed. "
            "<bookmark mark='b'/> In medical devices, where usability standards require testing with real users on the "
            "tasks where a use error could harm. <bookmark mark='c'/> In control rooms for nuclear power, rail and the "
            "grid: alarm management targets, procedure design, and simulator training. <bookmark mark='d'/> And in "
            "vehicles: driver monitoring, takeover requests, and the evidence that drivers of partly automated cars "
-           "look away.", chip_w=3.4, text_w=8.8)
+           "look away.")
 
     def design(self):
-        chips_section(self, r"The brief", [
-            (r"the situation", r"a level-3 car on a motorway; \ the system will reach the end of the road it can handle "
-                               r"in 40 seconds, \ or meets a fault now", WHITE),
-            (r"what we know", r"chapter nine: \ takeover times stretch with reliability; \ chapter six: \ a driver "
-                              r"out of the loop has lost awareness at levels 2 and 3", MODEL),
-            (r"the target", r"most drivers stable and in control before the budget runs out, \ measured in a "
-                            r"simulator, \ with a pre-registered criterion", GOOD),
-        ], "Here's a worked design. <bookmark mark='a'/> The situation: a level-three car on a motorway. The system "
+        board_section(self, [
+            ("car toll_road 40", r"40 seconds of road it can handle", WHITE),
+            ("!eye car", r"the driver is out of the loop", MODEL),
+            ("controller target", r"most in control before time runs out", GOOD),
+        ], narration="Here's a worked design. <bookmark mark='a'/> The situation: a level-three car on a motorway. The system "
            "will reach the end of the road it can handle in forty seconds, or it meets a fault now. "
            "<bookmark mark='b'/> What we know: chapter nine's takeover times stretch with reliability, and a driver "
            "out of the loop has lost awareness at levels two and three. <bookmark mark='c'/> The target: most drivers "
            "stable and in control before the budget runs out, measured in a simulator, with a criterion written down "
-           "in advance, as Part 43 asked.", chip_w=3.0, text_w=9.2)
+           "in advance, as Part 43 asked.")
 
     def timeline(self):
         head = heading(r"A takeover request, \ in four steps")
@@ -84,13 +77,13 @@ class Practice(VoiceoverScene):
         self.clear_scene()
 
     def case(self):
-        rows_section(self, r"The human-factors section of a safety case", [
-            (r"the tasks: \ what the person must perceive, \ decide and do, \ and in how long", WHITE),
-            (r"the hazards: \ for each step, \ the slips, \ lapses and mistakes that could happen there", MODEL),
-            (r"the evidence: \ user tests and simulator studies, \ with their samples, \ criteria and failures", PERSON),
-            (r"the residual risk: \ what remains, \ and why it is acceptable, \ in numbers where possible", AUTH),
-            (r"and a plan to learn from the field: \ incident reports read for design, \ not for blame", GOOD),
-        ], "All of this goes into a safety case. <bookmark mark='a'/> Its human-factors section lists the tasks: what "
+        board_section(self, [
+            ("person clipboard clock", r"the tasks, and the time for each", WHITE),
+            ("stop_sign reject", r"what could go wrong at each step", MODEL),
+            ("flask p5 clipboard", r"the tests, failures included", PERSON),
+            ("weights ?", r"what risk remains, in numbers", AUTH),
+            ("repeat book", r"and a plan to learn, without blame", GOOD),
+        ], narration="All of this goes into a safety case. <bookmark mark='a'/> Its human-factors section lists the tasks: what "
            "the person must perceive, decide and do, and in how long. <bookmark mark='b'/> The hazards: for each step, "
            "the slips, lapses and mistakes that could happen there. <bookmark mark='c'/> The evidence: user tests and "
            "simulator studies, with their samples, criteria and failures. <bookmark mark='d'/> The residual risk: what "

@@ -11,34 +11,27 @@ class Juries(VoiceoverScene):
         self.hungry()
 
     def story(self):
-        chips_section(self, r"Jurors and judges", [
-            (r"the story model", r"Pennington and Hastie: \ jurors build a story from the evidence, \ and choose the "
-                                 r"verdict that fits it best; \ evidence presented in story order persuades more", MODEL),
-            (r"anchoring", r"Englich, \ Mussweiler and Strack: \ experienced judges' sentences moved toward a number "
-                           r"from a die they had thrown themselves (Part 26)", AUTH),
-            (r"deliberation", r"groups correct some individual errors and amplify others (Part 34's group "
-                              r"polarization)", PERSON),
-            (r"instructions", r"jurors told to ignore evidence often cannot (Part 21's misinformation)", SYMP),
-        ], "How are verdicts and sentences reached? <bookmark mark='a'/> Nancy Pennington and Reid Hastie's story "
+        board_section(self, [
+            ("puzzle > book", r"the story model", MODEL),
+            ("dice anchor gavel", r"anchoring", AUTH),
+            ("round_table swap", r"deliberation", PERSON),
+            ("!snip brain", r"instructions", SYMP),
+        ], narration="How are verdicts and sentences reached? <bookmark mark='a'/> Nancy Pennington and Reid Hastie's story "
            "model: jurors build a story from the evidence, and choose the verdict that fits it best. Evidence "
            "presented in story order persuades more. <bookmark mark='b'/> Anchoring: Birte Englich, Thomas Mussweiler "
            "and Fritz Strack found that experienced judges' sentences moved toward a number from a die they'd thrown "
            "themselves. That's Part 26. <bookmark mark='c'/> Deliberation: groups correct some individual errors, "
            "and amplify others, as in Part 34's group polarization. <bookmark mark='d'/> And jurors told to ignore "
-           "evidence often can't.", tag=published_tag(r"Englich, \ Mussweiler \& Strack (2006)"), chip_w=3.4,
-           text_w=8.8)
+           "evidence often can't.", tag=published_tag(r"Englich, \ Mussweiler \& Strack (2006)"))
 
     def hungry(self):
-        rows_section(self, r"Hungry judges?", [
-            (r"Danziger, \ Levav and Avnaim-Pesso, \ 2011: \ Israeli parole boards granted about 65\% of requests "
-             r"after a food break, \ falling to near zero just before the next", WHITE),
-            (r"read as mental fatigue or hunger, \ it became one of psychology's most quoted findings", PERSON),
-            (r"Weinshall-Margel and Shapard: \ the order of cases was not random; \ prisoners without lawyers, \ "
-             r"usually refused, \ were heard last in each session", AUTH),
-            (r"Gl\"ockner's simulations: \ the boards' practice of ending a session before an expected long case "
-             r"could produce much of the pattern by itself", MODEL),
-            (r"contested: \ the decline is real in the data; \ what causes it is not settled", YOU),
-        ], "Then there are the hungry judges. <bookmark mark='a'/> In 2011 Shai Danziger, Jonathan Levav and Liora "
+        board_section(self, [
+            (r"65\% > $\approx\!0$ gavel", r"parole after the break, and before the next", WHITE),
+            ("teacup gavel", r"hungry judges? everyone quoted it", PERSON),
+            ("!briefcase person hourglass", r"but those without lawyers were heard last", AUTH),
+            ("calendar clock", r"long cases wait for the next session", MODEL),
+            ("decay ?", r"the drop is real; the cause isn't settled", YOU),
+        ], narration="Then there are the hungry judges. <bookmark mark='a'/> In 2011 Shai Danziger, Jonathan Levav and Liora "
            "Avnaim-Pesso reported that Israeli parole boards granted about sixty-five percent of requests after a "
            "food break, falling to near zero just before the next. <bookmark mark='b'/> Read as mental fatigue or "
            "hunger, it became one of psychology's most quoted findings. <bookmark mark='c'/> But Keren "

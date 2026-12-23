@@ -51,15 +51,13 @@ class Normalize(VoiceoverScene):
         self.clear_scene()
 
     def everywhere(self):
-        chips_section(self, r"The same equation, \ everywhere", [
-            (r"retina", r"light adaptation: \ responses divided by the mean light level", SYMP),
-            (r"visual cortex", r"contrast saturation and cross-orientation suppression", MODEL),
-            (r"attention", r"Reynolds and Heeger, \ 2009: \ attention multiplies the drive before normalization, \ "
-                           r"reproducing many of Part 18's findings", PERSON),
-            (r"value", r"the value of an option divided by the others on offer (Part 26)", AUTH),
-            (r"why efficient", r"dividing out shared activity removes redundancy between neighbours: \ Barlow's "
-                               r"principle again (Schwartz and Simoncelli, \ 2001)", GOOD),
-        ], "The same equation appears everywhere. <bookmark mark='a'/> In the retina, light adaptation divides "
+        board_section(self, [
+            ("eye sun", r"retina", SYMP),
+            ("eye brain needles", r"visual cortex", MODEL),
+            ("light_bulb eye", r"attention", PERSON),
+            ("price_tag scales", r"value", AUTH),
+            ("snip stream", r"why efficient", GOOD),
+        ], narration="The same equation appears everywhere. <bookmark mark='a'/> In the retina, light adaptation divides "
            "responses by the mean light level. <bookmark mark='b'/> In visual cortex, it gives contrast saturation "
            "and cross-orientation suppression. <bookmark mark='c'/> In attention: John Reynolds and David Heeger's "
            "2009 model has attention multiply the drive before normalization, and it reproduces many of Part 18's "

@@ -11,19 +11,17 @@ class Biotypes(VoiceoverScene):
         self.stability()
 
     def drysdale(self):
-        rows_section(self, r"Four biotypes", [
-            (r"Drysdale and colleagues, \ 2017: \ resting-state scans of about 1,200 people", WHITE),
-            (r"they chose the connectivity features most correlated with symptoms, \ then clustered patients on them",
-             MODEL),
-            (r"four clusters, \ with different symptom profiles, \ and different responses to TMS in a subset", GOOD),
-            (r"a promise: \ a scan that tells you which kind of depression, \ and which treatment", PERSON),
-        ], "Are there kinds of depression in the brain? <bookmark mark='a'/> In 2017 Andrew Drysdale and colleagues "
+        board_section(self, [
+            ("scanner p15", r"2017: scans of 1,200 people", WHITE),
+            ("magnifier brain_grid", r"pick the links that track symptoms", MODEL),
+            ("crowd_dots > mosaic_cells 4", r"four clusters of patients", GOOD),
+            ("scanner > capsule ?", r"a scan that picks your treatment?", PERSON),
+        ], narration="Are there kinds of depression in the brain? <bookmark mark='a'/> In 2017 Andrew Drysdale and colleagues "
            "analysed resting-state scans from about twelve hundred people. <bookmark mark='b'/> They chose the "
            "connectivity features most correlated with symptoms, then clustered patients on them. "
            "<bookmark mark='c'/> They found four clusters, with different symptom profiles, and different responses "
            "to magnetic stimulation in a subset. <bookmark mark='d'/> It was a promise: a scan that tells you which "
-           "kind of depression a person has, and which treatment to give.",
-           tag=published_tag(r"Drysdale et al.\ (2017)"))
+           "kind of depression a person has, and which treatment to give.", tag=published_tag(r"Drysdale et al.\ (2017)"))
 
     def pipeline(self):
         d = load("biotypes")

@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer.boards import board_section
 from videos.stats.stats60.common import *  # noqa: F403
 
 
@@ -95,17 +96,17 @@ class Hook(LectureMixin, StatsScene):
                    f"The importance-weighted interval covers {100 * br[1]['achieved']:.1f} percent: kept.", [("a", [0]), ("b", [1])])
 
     def taxonomy(self):
-        self.list_voiceover(
-            "<bookmark mark='a'/> The plan. <bookmark mark='b'/> Chapters one to four: robustness, from Tukey's depth to "
+        board_section(self, [
+            ("world swap ?", r"when the data aren't what you'd hoped"),
+            ("bug sieve", r"bad points: depth, filters, lists", DEPTHC),
+            ("two_crowds > scales", r"a new mix of people, or of labels", TGTC),
+            ("umbrella ?", r"a change you can't name", FIXC),
+            ("bell_ring wave", r"and noticing that it changed", SRCC),
+        ], narration=("<bookmark mark='a'/> The plan. <bookmark mark='b'/> Chapters one to four: robustness, from Tukey's depth to "
             "efficient filters, list decoding, and heavy tails. <bookmark mark='c'/> Chapters five and six: covariate shift "
             "and label shift, each with a correction and its price. <bookmark mark='d'/> Chapters seven to nine: protecting "
             "against shifts one cannot name, by robust optimization, invariance, and transfer. <bookmark mark='e'/> And "
-            "chapter ten: detecting that a shift has happened at all.",
-            [('Questions about robustness and distribution shift', GREY_A),
-             (r"1--4: \ depth, \ filtering, \ list decoding, \ heavy tails", DEPTHC),
-             (r"5--6: \ covariate shift, \ label shift", TGTC),
-             (r"7--9: \ DRO, \ invariance, \ transfer", FIXC),
-             (r"10: \ detecting shift", SRCC)], head_size=36)
+            "chapter ten: detecting that a shift has happened at all."))
 
     def upgrade(self):
         cards = [

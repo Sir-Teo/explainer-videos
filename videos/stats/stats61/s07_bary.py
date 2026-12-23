@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer.boards import board_section
 from videos.stats.stats61.common import *  # noqa: F403
 
 
@@ -103,18 +104,18 @@ class Barycenters(LectureMixin, StatsScene):
             colors=[(3, PLANC)])
 
     def uses(self):
-        self.list_voiceover(
-            "<bookmark mark='a'/> Where barycenters are used. <bookmark mark='b'/> Averaging growth curves, or brain images, "
+        board_section(self, [
+            ("hist*3", r"an average of whole distributions"),
+            ("growth_line brain", r"growth curves, and brain images", PLANC),
+            ("puzzle laptop", r"many machines, one answer", ENTC),
+            ("scales two_crowds", r"fair scores, with the least change", TGT),
+            ("hist scatter", r"each data point is a distribution", FLOWC),
+        ], narration=("<bookmark mark='a'/> Where barycenters are used. <bookmark mark='b'/> Averaging growth curves, or brain images, "
             "after aligning them: Part twenty-nine's registration problem, solved by transport. <bookmark mark='c'/> "
             "Combining posteriors computed on separate shards of data, by averaging them in Wasserstein space. <bookmark "
             "mark='d'/> Fair prediction: mapping each group's score distribution onto the barycenter removes the group "
             "difference with the least change to the scores, Part sixty-three's subject. <bookmark mark='e'/> And Victor "
-            "Panaretos and Yoav Zemel's book treats distributions themselves as data points, with barycenters as their means.",
-            [('Statistical applications of Wasserstein barycenters', GREY_A),
-             (r"averaging curves and images after alignment", PLANC),
-             (r"combining posteriors from shards", ENTC),
-             (r"fair scores: \ map each group to the barycenter \ (Part 63)", TGT),
-             (r"distributions as data \ (Panaretos \& Zemel)", FLOWC)], head_size=36)
+            "Panaretos and Yoav Zemel's book treats distributions themselves as data points, with barycenters as their means."))
 
     def computing(self):
         self.lad_voiceover(

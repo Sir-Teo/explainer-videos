@@ -11,14 +11,12 @@ class MachinePsych(VoiceoverScene):
         self.prompts()
 
     def binz(self):
-        rows_section(self, r"The classic problems, \ given to a model", [
-            (r"Binz and Schulz, \ 2023: \ a language model given Part 26's vignettes (the Linda problem, \ framing, "
-             r"\ the cognitive reflection test) answered much as people do, \ biases included", WHITE),
-            (r"later models solved the same classic items: \ the biases shrank or vanished (Hagendorff and "
-             r"colleagues, \ 2023)", MODEL),
-            (r"was that reasoning, \ or the items, \ famous and much discussed online, \ in the training text?", AUTH),
-            (r"three traps follow, \ each one a lesson from earlier in this series", YOU),
-        ], "What happens when a model sits psychology's tests? <bookmark mark='a'/> In 2023 Marcel Binz and Eric "
+        board_section(self, [
+            ("robot_head = person", r"2023: fooled by the same puzzles as us", WHITE),
+            ("robot_head > shield_check", r"later models: the biases vanish", MODEL),
+            ("brain or bookshelf ?", r"reasoning, or had it read the answers?", AUTH),
+            ("mask speech dice", r"three traps, from earlier in the series", YOU),
+        ], narration="What happens when a model sits psychology's tests? <bookmark mark='a'/> In 2023 Marcel Binz and Eric "
            "Schulz gave a language model Part 26's vignettes: the Linda problem, framing, and the cognitive "
            "reflection test. It answered much as people do, biases included. <bookmark mark='b'/> Later models solved "
            "the same classic items, and the biases shrank or vanished. <bookmark mark='c'/> Was that reasoning, or "

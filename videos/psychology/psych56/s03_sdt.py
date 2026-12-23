@@ -51,14 +51,12 @@ class Sdt(VoiceoverScene):
         self.clear_scene()
 
     def estimator(self):
-        chips_section(self, r"What lowers $d'$", [
-            (r"viewing conditions", r"distance, \ light, \ duration: \ a glimpse at 30 metres is not a look at 3", PERSON),
-            (r"stress and weapons", r"attention drawn to a weapon (``weapon focus'') leaves less for the face (Part 18)",
-             AUTH),
-            (r"cross-race effect", r"faces of other groups are recognized less accurately, \ with more false "
-                                   r"identifications", MODEL),
-            (r"delay", r"Part 21's forgetting: \ weeks between the crime and the line-up", SYMP),
-        ], "Gary Wells divided the factors into two kinds. Estimator variables lower d prime, and the justice system "
+        board_section(self, [
+            ("moon eye hourglass", r"viewing conditions", PERSON),
+            ("bolt !face", r"stress and weapons", AUTH),
+            ("face /= face ?", r"cross-race effect", MODEL),
+            ("calendar decay", r"delay", SYMP),
+        ], narration="Gary Wells divided the factors into two kinds. Estimator variables lower d prime, and the justice system "
            "can't control them. <bookmark mark='a'/> Viewing conditions: distance, light and duration. A glimpse at "
            "thirty metres isn't a look at three. <bookmark mark='b'/> Stress and weapons: attention drawn to a weapon "
            "leaves less for the face. That's weapon focus, and Part 18's attention. <bookmark mark='c'/> The "

@@ -11,16 +11,13 @@ class Megastudy(VoiceoverScene):
         self.shrink()
 
     def design(self):
-        rows_section(self, r"Fifty-three ways to the gym", [
-            (r"Milkman and colleagues, \ 2021: \ about 61,000 members of a gym chain, \ randomized to 53 four-week "
-             r"interventions or a control", WHITE),
-            (r"reminders, \ rewards, \ planning, \ norms, \ commitments: \ every arm measured on the same outcome, \ "
-             r"weekly visits", MODEL),
-            (r"many arms helped a little; \ the best-performing one paid small bonus points for returning after a "
-             r"missed workout", GOOD),
-            (r"neither behavioural scientists nor laypeople forecast well which arms would work", AUTH),
-            (r"and the winner's estimate is biased upwards, \ simply because it won", PERSON),
-        ], "What if you test fifty nudges at once? <bookmark mark='a'/> In 2021 Katherine Milkman and colleagues "
+        board_section(self, [
+            ("dumbbell 53", r"61,000 members, 53 ways to try", WHITE),
+            ("clipboard calendar = ruler", r"every arm on the same yardstick", MODEL),
+            ("trophy repeat coin", r"the best: a small bonus for coming back", GOOD),
+            ("crystal !brain", r"hardly anyone forecast the winners", AUTH),
+            ("trophy dice", r"the winner was also lucky", PERSON),
+        ], narration="What if you test fifty nudges at once? <bookmark mark='a'/> In 2021 Katherine Milkman and colleagues "
            "randomized about sixty-one thousand members of a gym chain to fifty-three four-week interventions, or a "
            "control. <bookmark mark='b'/> Reminders, rewards, planning, norms and commitments, every arm measured on "
            "the same outcome: weekly visits. <bookmark mark='c'/> Many arms helped a little. The best-performing one "
@@ -69,16 +66,12 @@ class Megastudy(VoiceoverScene):
 
     def shrink(self):
         d, c = load("mega"), load("curse")
-        rows_section(self, r"Shrinkage", [
-            (r"empirical Bayes (\emph{Statistics, Built} Part 25): \ pull each estimate toward the average of all "
-             r"arms, \ by how noisy it is relative to the real spread", WHITE),
-            (rf"here the weight on each arm's own estimate is {d['weight']:.2f}: \ the winner's {100 * d['winner_est']:+.1f} "
-             rf"becomes {100 * d['winner_shrunk']:+.1f}", MODEL),
-            (rf"over 400 simulated megastudies: \ the winner averages {100 * c['est']:+.1f} points estimated, \ "
-             rf"{100 * c['true']:+.1f} true, \ {100 * c['shrunk']:+.1f} shrunk", GOOD),
-            (rf"shrinkage cuts the winner's squared error by a factor of about {c['mse_raw'] / c['mse_shrunk']:.0f}; \ "
-             rf"Milkman and colleagues reported shrunk estimates for this reason", PERSON),
-        ], "The fix is shrinkage. <bookmark mark='a'/> Empirical Bayes, from Statistics, Built's Part 25, pulls each "
+        board_section(self, [
+            ("shrink", r"pull every estimate towards the average", WHITE),
+            ("trophy > trophy ?", r"the noisier the arm, the harder the pull", MODEL),
+            ("dice trophy > decay", r"winners look better than they are", GOOD),
+            ("shrink > target", r"shrunk estimates land closer", PERSON),
+        ], narration="The fix is shrinkage. <bookmark mark='a'/> Empirical Bayes, from Statistics, Built's Part 25, pulls each "
            "estimate toward the average of all arms, by how noisy it is relative to the real spread. "
            "<bookmark mark='b'/> Here the weight on each arm's own estimate is under a half, and the winner's seven "
            "points become about four. <bookmark mark='c'/> Over four hundred simulated megastudies, the winner "

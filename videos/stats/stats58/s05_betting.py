@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer.boards import board_section
 from videos.stats.stats58.common import *  # noqa: F403
 
 
@@ -200,19 +201,17 @@ class Betting(LectureMixin, StatsScene):
             colors=[(1, WEALTHC), (3, CSC)])
 
     def compare(self):
-        self.list_voiceover(
-            (
-            "<bookmark mark='a'/> A p-value describes a tail probability under a null model; an e-value is a "
+        board_section(self, [
+            ("bell_shift vs coins_up", r"a tail probability, or money won"),
+            ("coins_up + coins_up", r"average them, or multiply them", CSC),
+            ("stop_sign ? shield_check", r"valid at one time isn't valid at every time", CSC),
+            ("calendar repeat", r"$p$-values can be anytime-valid too", WEALTHC),
+            ("scales magnifier", r"what counts is the guarantee, not the letter", FIXEDC),
+        ], narration=("<bookmark mark='a'/> A p-value describes a tail probability under a null model; an e-value is a "
             'nonnegative payoff with null expectation at most one. Both can support valid tests. <bookmark '
             "mark='b'/> Fixed-sample e-values are convenient to average, while independent or conditionally fair "
             "factors can be multiplied. <bookmark mark='c'/> A collection of e-values valid at separate fixed times "
             'is not automatically an e-process. Validity at stopping times needs an additional sequential '
             "construction. <bookmark mark='d'/> Likewise, anytime-valid p-values are possible. <bookmark mark='e'/> "
             'The practical distinction is the guarantee of the particular construction, rather than the letter used '
-            'to report evidence.'
-        ),
-            [('Combining $p$-values and e-values in sequential analysis', GREY_A),
-             (r"both $p$-values and e-values can be fixed-sample or anytime-valid", CSC),
-             (r"combine with difficulty \ $|$ \ average under any dependence, \ multiply in sequence", CSC),
-             (r"surprise under $H_0$ \ $|$ \ money won, \ optimized by Kelly's criterion", WEALTHC),
-             (r"sequential validity is an additional guarantee, \ not automatic", FIXEDC)], head_size=36)
+            'to report evidence.'))

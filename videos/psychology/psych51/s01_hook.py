@@ -12,15 +12,13 @@ class Hook(VoiceoverScene):
         self.part()
 
     def levers(self):
-        rows_section(self, r"Two levers that felt the same", [
-            (r"1940s: \ pilots of some bomber types kept retracting the landing gear after landing, \ when they meant "
-             r"to raise the flaps", WHITE),
-            (r"the two levers sat side by side, \ the same shape, \ the same feel", AUTH),
-            (r"1947: \ Paul Fitts and Richard Jones collected 460 ``pilot errors'' and found the same few again and "
-             r"again: \ controls confused, \ instruments misread", PERSON),
-            (r"the errors were predictable from the cockpit, \ not from the pilot", MODEL),
-            (r"human factors begins here: \ error is designed in, \ and can be designed out", YOU),
-        ], "In the 1940s, pilots of some bomber types kept doing something strange. <bookmark mark='a'/> After "
+        board_section(self, [
+            ("bomber > lever ?", r"the wrong lever, after landing", WHITE),
+            ("lever = lever", r"side by side, and alike to the hand", AUTH),
+            ("clipboard 460", r"460 ``pilot errors'', the same few", PERSON),
+            ("gauge_face > reject", r"predictable from the cockpit, not the pilot", MODEL),
+            ("wrench > shield_check", r"error is designed in, and can be designed out", YOU),
+        ], narration="In the 1940s, pilots of some bomber types kept doing something strange. <bookmark mark='a'/> After "
            "landing, they retracted the landing gear when they meant to raise the flaps. <bookmark mark='b'/> The two "
            "levers sat side by side, with the same shape and the same feel. <bookmark mark='c'/> In 1947 Paul Fitts "
            "and Richard Jones collected four hundred and sixty reports of pilot error, and found the same few again "
@@ -47,15 +45,15 @@ class Hook(VoiceoverScene):
            "direction of motion.", extra=VGroup(wheel, flap, lw, lf))
 
     def question(self):
-        rows_section(self, r"Today: \ when a person makes a fatal error with a machine, \ whose error is it?", [
-            (r"errors designed in, \ and the kinds of error", SYMP),
-            (r"attention at work: \ load, \ vigilance, \ rare targets and awareness", MODEL),
-            (r"automation, \ trust and alarms", PERSON),
-            (r"systems, \ checklists, \ crews and fatigue", GOOD),
-        ], "So this part asks: when a person makes a fatal error with a machine, whose error is it? "
+        board_section(self, [
+            ("lever reject", r"errors designed in", SYMP),
+            ("brain weights", r"attention at work", MODEL),
+            ("robot_head bell_ring", r"automation, trust and alarms", PERSON),
+            ("clipboard p4 bed", r"checklists, crews and fatigue", GOOD),
+        ], narration="So this part asks: when a person makes a fatal error with a machine, whose error is it? "
            "<bookmark mark='a'/> Errors designed in, and the kinds of error. <bookmark mark='b'/> Attention at work: "
            "load, vigilance, rare targets, and awareness. <bookmark mark='c'/> Automation, trust, and alarms. "
-           "<bookmark mark='d'/> And systems, checklists, crews, and fatigue.", font_size=27, buff=0.48)
+           "<bookmark mark='d'/> And systems, checklists, crews, and fatigue.")
 
     def part(self):
         head = VGroup(label(r"Part 51", font_size=34, color=GREY_B), label(r"Human Factors", font_size=56))

@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer.boards import board_section
 from videos.stats.stats60.common import *  # noqa: F403
 
 
@@ -86,15 +87,15 @@ class ListDecoding(LectureMixin, StatsScene):
             colors=[(2, FIXC)])
 
     def uses(self):
-        self.list_voiceover(
-            "<bookmark mark='a'/> Where list decoding is used. <bookmark mark='b'/> Clustering mixtures: each component is a "
+        board_section(self, [
+            ("bug bug person", r"when most of the data are bad"),
+            ("hues crowd_dots", r"mixtures: every group is a minority", FIXC),
+            ("p10/2 clipboard", r"a trusted few check the list", TGTC),
+            ("scatter needles", r"a short list of fits, not one", DEPTHC),
+        ], narration=("<bookmark mark='a'/> Where list decoding is used. <bookmark mark='b'/> Clustering mixtures: each component is a "
             "minority, and list decoding finds every component's mean. <bookmark mark='c'/> Learning from untrusted sources: a "
             "trusted few verify the list. <bookmark mark='d'/> And robust regression with a majority of corrupted responses, "
-            "where a short list of candidate regressions replaces a single fit.",
-            [('Applications of list-decodable robust estimation', GREY_A),
-             (r"mixtures: \ each component is a minority", FIXC),
-             (r"untrusted data: \ a trusted few verify the list", TGTC),
-             (r"regression with mostly corrupted responses", DEPTHC)], head_size=36)
+            "where a short list of candidate regressions replaces a single fit."))
 
     def lower(self):
         self.lad_voiceover(

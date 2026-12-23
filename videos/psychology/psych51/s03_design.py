@@ -11,15 +11,12 @@ class Design(VoiceoverScene):
         self.hick()
 
     def compat(self):
-        chips_section(self, r"Compatibility and stereotypes", [
-            (r"spatial compatibility", r"the control for the left burner on the left: \ Chapanis's stove experiments "
-                                       r"found errors whenever the layout broke the map", SYMP),
-            (r"movement stereotypes", r"turn right for more, \ up for on (in some countries down), \ clockwise to "
-                                      r"close a tap: \ expectations a design must meet or overcome", MODEL),
-            (r"coding", r"shape, \ size, \ colour, \ position, \ texture: \ several codes at once, \ so one failure "
-                        r"is caught by another", PERSON),
-            (r"consistency", r"the same action in the same place across every system an operator uses", GOOD),
-        ], "Some designs invite the wrong action. <bookmark mark='a'/> Spatial compatibility: the control for the left "
+        board_section(self, [
+            ("flame = hand", r"left burner, left knob", SYMP),
+            ("repeat tap", r"clockwise to close, right for more", MODEL),
+            ("octagon hues ruler", r"shape, colour, size: several at once", PERSON),
+            ("lever = lever = lever", r"the same action, in the same place", GOOD),
+        ], narration="Some designs invite the wrong action. <bookmark mark='a'/> Spatial compatibility: the control for the left "
            "burner on the left. Chapanis's stove experiments found errors whenever the layout broke the map. "
            "<bookmark mark='b'/> Movement stereotypes: turn right for more, clockwise to close a tap. These are "
            "expectations a design must meet, or pay to overcome. <bookmark mark='c'/> Coding: shape, size, colour, "

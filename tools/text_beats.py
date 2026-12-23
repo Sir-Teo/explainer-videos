@@ -41,9 +41,20 @@ def name(call: ast.Call) -> str:
     return f.attr if isinstance(f, ast.Attribute) else getattr(f, "id", "?")
 
 
-def spoken(node) -> int:
+def tellers(video_dir: Path) -> set:
+    """The helpers of a part's ``common.py`` that do the talking themselves (``rows_section(self, title, items, narration)``)."""
+    f = video_dir / "common.py"
+    return {"board_section"} | ({x.name for x in ast.parse(f.read_text()).body if isinstance(x, ast.FunctionDef)
+            and any(isinstance(y, ast.Call) and name(y) == "voiceover" for y in ast.walk(x))} if f.exists() else set())
+
+
+def spoken(node, tell: set = frozenset()) -> int:
     n = 0
     for c in ast.walk(node):
+        if isinstance(c, ast.Call) and name(c) in tell:                 # its narration is the argument that says the most
+            texts = ["".join(x.value for x in ast.walk(a) if isinstance(x, ast.Constant) and isinstance(x.value, str))
+                     for a in [*c.args, *[k.value for k in c.keywords]] if isinstance(a, (ast.Constant, ast.JoinedStr, ast.BinOp))]
+            n += max((len(re.sub(r"<bookmark[^>]*/>", " ", s).split()) for s in texts), default=0)
         if isinstance(c, ast.Call) and name(c) == "voiceover" and c.args:
             s = "".join(x.value for x in ast.walk(c.args[0]) if isinstance(x, ast.Constant) and isinstance(x.value, str))
             n += len(re.sub(r"<bookmark[^>]*/>", " ", s).split())
@@ -70,6 +81,7 @@ def worded(video_dir: Path) -> tuple[set, set]:
 def beats(video_dir: Path):
     """``(file, class, method, line, seconds, only words)`` of every narrated beat, in the film's order."""
     plain, says = worded(video_dir)
+    tell = tellers(video_dir)
     mod = ".".join(video_dir.relative_to(ROOT).parts)
     for m, cls, *_ in importlib.import_module(f"{mod}.manifest").SCENES:
         f = video_dir / f"{m}.py"
@@ -80,7 +92,7 @@ def beats(video_dir: Path):
             order = [name(x) for x in ast.walk(methods["construct"]) if isinstance(x, ast.Call)] if "construct" in methods else []
             for k in ["construct", *[o for o in order if o in methods]]:
                 x = methods.get(k)
-                n = spoken(x) if x is not None else 0
+                n = spoken(x, tell) if x is not None else 0
                 if not n:
                     continue
                 calls = {name(y) for y in ast.walk(x) if isinstance(y, ast.Call)}

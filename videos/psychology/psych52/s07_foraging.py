@@ -52,13 +52,12 @@ class Foraging(VoiceoverScene):
         self.clear_scene()
 
     def scent(self):
-        chips_section(self, r"Information scent", [
-            (r"scent", r"the cues a link gives about what lies behind it: \ its words, \ its picture, \ its place", GOOD),
-            (r"following it", r"users choose the link whose words best match their goal, \ and leave a site when the "
-                              r"scent fades", MODEL),
-            (r"designing it", r"label links with the words users would use, \ not the organization's own names", PERSON),
-            (r"testing it", r"first-click tests: \ if the first click is right, \ the task usually succeeds", SYMP),
-        ], "Foragers follow scent. <bookmark mark='a'/> Information scent is what a link tells you about what lies "
+        board_section(self, [
+            ("links ?", r"what a link hints lies behind it", GOOD),
+            ("dog > two_paths", r"follow the scent, leave when it fades", MODEL),
+            ("speech > web_page", r"use the users' words, not yours", PERSON),
+            ("cursor 1 shield_check", r"first click right? the task usually works", SYMP),
+        ], narration="Foragers follow scent. <bookmark mark='a'/> Information scent is what a link tells you about what lies "
            "behind it: its words, its picture, its place on the page. <bookmark mark='b'/> Users choose the link whose "
            "words best match their goal, and they leave a site when the scent fades. <bookmark mark='c'/> So label "
            "links with the words users would use, not the organization's own names for its departments. "

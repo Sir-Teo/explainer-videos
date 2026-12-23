@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer.boards import board_section
 from videos.stats.stats62.common import *  # noqa: F403
 
 
@@ -134,17 +135,17 @@ class Discovery(LectureMixin, StatsScene):
         self.clear_scene()
 
     def lessons(self):
-        self.list_voiceover(
-            "<bookmark mark='a'/> Lessons from causal discovery. <bookmark mark='b'/> Data identify a graph only up to an "
+        board_section(self, [
+            ("magnifier causal_graph", r"what a found graph is worth"),
+            ("causal_graph = causal_graph ?", r"several graphs fit the same data", HIDC),
+            ("ruler reject", r"some methods only read the units", NAIVEC),
+            ("hand causal_graph", r"an experiment narrows it down", IDC),
+            ("flask causal_graph ?", r"a graph is a guess, to be tested", GOLDC),
+        ], narration=("<bookmark mark='a'/> Lessons from causal discovery. <bookmark mark='b'/> Data identify a graph only up to an "
             "equivalence class, unless further assumptions are made. <bookmark mark='c'/> Benchmarks must be scale-free, "
             "or methods can win by reading units. <bookmark mark='d'/> Interventional data, from experiments on some "
             "variables, shrink the equivalence class, the basis of modern discovery from perturbation screens. <bookmark "
-            "mark='e'/> And a learned graph is a hypothesis, to be tested, not a premise for chapter one's formulas.",
-            [('Lessons and limits of causal discovery algorithms', GREY_A),
-             (r"identified up to equivalence, \ unless more is assumed", HIDC),
-             (r"benchmarks should diagnose scale and covariance shortcuts", NAIVEC),
-             (r"interventions shrink the class", IDC),
-             (r"a learned graph is a hypothesis", GOLDC)], head_size=36)
+            "mark='e'/> And a learned graph is a hypothesis, to be tested, not a premise for chapter one's formulas."))
 
     def interventions(self):
         self.lad_voiceover(

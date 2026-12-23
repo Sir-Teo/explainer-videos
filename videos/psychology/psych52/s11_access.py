@@ -47,27 +47,24 @@ class Access(VoiceoverScene):
         self.clear_scene()
 
     def colour(self):
-        rows_section(self, r"Colour-vision deficiency", [
-            (r"about one man in twelve and one woman in two hundred of Northern European descent has a red-green "
-             r"deficiency (Part 13's cones)", WHITE),
-            (r"a chart that separates its lines only by red and green separates nothing for them", AUTH),
-            (r"redundant coding: \ colour plus shape, \ position, \ labels or dashes", GOOD),
-            (r"palettes chosen to differ in lightness as well as hue survive both deficiency and grey-scale printing",
-             MODEL),
-        ], "Colour vision differs too. <bookmark mark='a'/> About one man in twelve, and one woman in two hundred, of "
+        board_section(self, [
+            ("p12/1 hues", r"one man in twelve", WHITE),
+            ("!two_trends eye", r"red against green: one line, not two", AUTH),
+            ("hues + options", r"colour, plus shape or a label", GOOD),
+            ("bump_dent shield_check", r"differ in lightness too", MODEL),
+        ], narration="Colour vision differs too. <bookmark mark='a'/> About one man in twelve, and one woman in two hundred, of "
            "Northern European descent has a red-green deficiency, from Part 13's cones. <bookmark mark='b'/> A chart "
            "that separates its lines only by red and green separates nothing for them. <bookmark mark='c'/> The fix "
            "is redundant coding: colour plus shape, position, labels or dashes. <bookmark mark='d'/> And palettes that "
            "differ in lightness as well as hue survive both colour deficiency and printing in grey.")
 
     def motor(self):
-        chips_section(self, r"Size, \ time and motor tolerance", [
-            (r"text size", r"acuity falls with age: \ text that can be enlarged, \ and layouts that reflow", PERSON),
-            (r"targets", r"Fitts's law for a tremor: \ larger targets and more space between them", MODEL),
-            (r"time limits", r"Part 31's slower processing: \ adjustable or no time limits", SYMP),
-            (r"other routes", r"keyboard-only use, \ screen readers and captions: \ the same task by another sense",
-             GOOD),
-        ], "Motor and cognitive tolerances follow the same logic. <bookmark mark='a'/> Acuity falls with age, so text "
+        board_section(self, [
+            ("eye book magnifier", r"text that can grow", PERSON),
+            ("target hand", r"bigger targets, further apart", MODEL),
+            ("!hourglass", r"no time limits, or adjustable ones", SYMP),
+            ("speaker or hand or eye", r"the same task, by another sense", GOOD),
+        ], narration="Motor and cognitive tolerances follow the same logic. <bookmark mark='a'/> Acuity falls with age, so text "
            "should be enlargeable, and layouts should reflow. <bookmark mark='b'/> Fitts's law for a hand with a "
            "tremor means larger targets with more space between them. <bookmark mark='c'/> Part 31's slower "
            "processing in later life means adjustable time limits, or none. <bookmark mark='d'/> And other routes, "

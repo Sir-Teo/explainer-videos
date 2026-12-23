@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer.boards import board_section
 from videos.stats.stats63.common import *  # noqa: F403
 
 
@@ -162,9 +163,9 @@ class Impossibility(LectureMixin, StatsScene):
             colors=[(0, BADC)])
 
     def choice(self):
-        self.list_voiceover(
-            "<bookmark mark='a'/> The algebra clarifies a conflict, rather than certifying either party's entire empirical case. <bookmark mark='b'/> With unequal nondegenerate base rates and a shared positive error factor, equal PPV and false-negative rates force unequal false-positive rates. PPV equal to one is a zero-false-positive exception even when some positives are missed; that is not necessarily perfect prediction. <bookmark mark='c'/> The result does not choose which rates matter. Decisions, costs, labels and uncertainty all enter that judgment. <bookmark mark='d'/> Report the full descriptive table with appropriate uncertainty and distinguish PPV parity of a binary decision from sufficiency of a full score.",
-            [('Choosing which fairness criterion to prioritize', GREY_A),
-             (r"clarifies: \ exact criteria conflict under explicit conditions", S.ACCENT),
-             (r"does not settle: \ which criterion, \ for which decision", GREY_A),
-             (r"owed: \ every rate by group, \ with its uncertainty", OKC)], head_size=36)
+        board_section(self, [
+            ("scales ?", r"which fairness comes first?"),
+            ("reject scales", r"with unequal rates, they can't all hold", S.ACCENT),
+            ("two_paths gavel", r"the algebra doesn't choose for you"),
+            ("clipboard two_crowds", r"so show every rate, for every group", OKC),
+        ], narration=("<bookmark mark='a'/> The algebra clarifies a conflict, rather than certifying either party's entire empirical case. <bookmark mark='b'/> With unequal nondegenerate base rates and a shared positive error factor, equal PPV and false-negative rates force unequal false-positive rates. PPV equal to one is a zero-false-positive exception even when some positives are missed; that is not necessarily perfect prediction. <bookmark mark='c'/> The result does not choose which rates matter. Decisions, costs, labels and uncertainty all enter that judgment. <bookmark mark='d'/> Report the full descriptive table with appropriate uncertainty and distinguish PPV parity of a binary decision from sufficiency of a full score."))

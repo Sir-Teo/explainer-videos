@@ -48,16 +48,12 @@ class Reading(VoiceoverScene):
         self.clear_scene()
 
     def wars(self):
-        rows_section(self, r"The reading wars", [
-            (r"for decades, \ ``whole language'' teaching held that children learn to read as they learn to talk, \ "
-             r"from meaning and context", WHITE),
-            (r"the evidence: \ English spelling maps to sounds systematically enough that explicit, \ systematic "
-             r"phonics helps beginners, \ most of all those at risk (the US National Reading Panel, \ 2000)", GOOD),
-            (r"guessing words from pictures and context, \ taught as a strategy, \ trains what skilled readers do "
-             r"not do: \ Part 18's eye movements land on nearly every word", AUTH),
-            (r"Castles, \ Rastle and Nation, \ 2018: \ phonics first, \ then fluency, \ vocabulary and knowledge; \ "
-             r"decoding is necessary, \ not sufficient", MODEL),
-        ], "For decades, the reading wars were fought between two views. <bookmark mark='a'/> Whole-language teaching "
+        board_section(self, [
+            ("speech = book ?", r"read as you learned to talk, from meaning?", WHITE),
+            ("ab speaker book", r"letters map to sounds: teach it", GOOD),
+            ("photo !book", r"guessing from pictures is the wrong habit", AUTH),
+            ("speaker > book > brain", r"sounds first, then fluency and knowledge", MODEL),
+        ], narration="For decades, the reading wars were fought between two views. <bookmark mark='a'/> Whole-language teaching "
            "held that children learn to read as they learn to talk, from meaning and context. <bookmark mark='b'/> "
            "The evidence says English spelling maps to sounds systematically enough that explicit, systematic phonics "
            "helps beginners, most of all those at risk. The US National Reading Panel concluded so in 2000. "

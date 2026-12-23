@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer.boards import board_section
 from videos.stats.stats61.common import *  # noqa: F403
 
 
@@ -130,15 +131,14 @@ class OpenProblems(LectureMixin, StatsScene):
             colors=[(3, NAIVEC2)])
 
     def problems(self):
-        self.list_voiceover(
-            "<bookmark mark='a'/> Five open problems. <bookmark mark='b'/> The right surrogate for the Wasserstein distance. "
+        board_section(self, [
+            ("book ?", r"five open problems", S.ACCENT),
+            ("ruler ?", r"the best stand-in for the distance"),
+            ("intervals map_dots", r"honest error bars for maps"),
+            ("trophy crowd_dots clock", r"ranks for millions of points"),
+            ("dice clock ?", r"how fast can we sample?"),
+            ("photo robot_head ?", r"why do generators generalize?"),
+        ], narration=("<bookmark mark='a'/> Five open problems. <bookmark mark='b'/> The right surrogate for the Wasserstein distance. "
             "<bookmark mark='c'/> Confidence statements for distances and maps in several dimensions. <bookmark mark='d'/> "
             "Multivariate ranks at scale. <bookmark mark='e'/> The query complexity of sampling. <bookmark mark='f'/> And "
-            "when generative models generalize.",
-            [(r"Open problems", S.ACCENT),
-             (r"1. \ the right surrogate for $W_p$", WHITE),
-             (r"2. \ intervals for distances, \ bands for maps, \ $d \ge 2$", WHITE),
-             (r"3. \ multivariate ranks at scale", WHITE),
-             (r"4. \ the complexity of sampling", WHITE),
-             (r"5. \ generalization in generative models", WHITE)],
-            buff=0.42, font_size=25, head_size=40)
+            "when generative models generalize."))

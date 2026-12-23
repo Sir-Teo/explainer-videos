@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer.boards import board_section
 from videos.stats.stats58.common import *  # noqa: F403
 
 
@@ -219,18 +220,16 @@ class ConfidenceSequences(LectureMixin, StatsScene):
             colors=[(0, FIXEDC), (1, CSC)])
 
     def duality(self):
-        self.list_voiceover(
-            (
-            "<bookmark mark='a'/> What to take away. <bookmark mark='b'/> A confidence sequence can be built by "
+        board_section(self, [
+            ("intervals calendar", r"an interval you may watch"),
+            ("exam*3 !exam", r"keep every value not yet rejected", WEALTHC),
+            ("eye repeat shield_check", r"watch, stop, extend: it still covers", CSC),
+            ("intervals > ruler", r"it narrows almost as fast as it can", CSC),
+            ("ab laptop eye", r"why testing platforms adopted it", SPRTC),
+        ], narration=("<bookmark mark='a'/> What to take away. <bookmark mark='b'/> A confidence sequence can be built by "
             'inverting anytime-valid tests: test every candidate value, keep those not yet rejected. <bookmark '
             "mark='c'/> It may be watched continuously, stopped at any time, and extended with more data, keeping "
             "its coverage. <bookmark mark='d'/> Its width can approach the law of the iterated logarithm's limit, "
             "and adapts to the variance when built by betting. <bookmark mark='e'/> And online experimentation "
             'platforms have adopted always-valid inference, as Ramesh Johari and colleagues argued they should, '
-            'because their users look every day.'
-        ),
-            [('Confidence sequences: guarantees and efficiency', GREY_A),
-             (r"a CS construction: \ invert an anytime-valid test per candidate", WEALTHC),
-             (r"watch continuously, \ stop at any time, \ extend with more data", CSC),
-             (r"width near the LIL limit; \ betting adapts to the variance", CSC),
-             (r"A/B platforms adopted always-valid inference \ (Johari et al.): \ users look daily", SPRTC)], head_size=36)
+            'because their users look every day.'))

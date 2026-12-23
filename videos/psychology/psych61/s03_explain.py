@@ -11,31 +11,26 @@ class Explain(VoiceoverScene):
         self.both()
 
     def yarkoni(self):
-        chips_section(self, r"Two goals", [
-            (r"explanation", r"identify causes and mechanisms, \ usually by testing whether a coefficient differs "
-                             r"from zero in one sample", MODEL),
-            (r"prediction", r"forecast new cases accurately, \ judged on data the model has not seen", PERSON),
-            (r"Yarkoni and Westfall, \ 2017", r"psychology chose explanation, \ and its models often predict "
-                                              r"poorly out of sample, \ which should worry an explainer too", AUTH),
-            (r"overfitting", r"Part 59's lesson: \ in-sample fit flatters every model, \ explanatory ones included",
-             SYMP),
-        ], "What is psychology for? There are two goals. <bookmark mark='a'/> Explanation identifies causes and "
+        board_section(self, [
+            ("gear ?", r"explanation", MODEL),
+            ("crystal target", r"prediction", PERSON),
+            ("bulb !target", r"Yarkoni and Westfall, \ 2017", AUTH),
+            ("? speech ?", r"overfitting", SYMP),
+        ], narration="What is psychology for? There are two goals. <bookmark mark='a'/> Explanation identifies causes and "
            "mechanisms, usually by testing whether a coefficient differs from zero in one sample. "
            "<bookmark mark='b'/> Prediction forecasts new cases accurately, judged on data the model hasn't seen. "
            "<bookmark mark='c'/> In 2017 Tal Yarkoni and Jacob Westfall argued that psychology chose explanation, and "
            "that its models often predict poorly out of sample, which should worry an explainer too. "
            "<bookmark mark='d'/> That's Part 59's lesson: in-sample fit flatters every model, explanatory ones "
-           "included.", tag=published_tag(r"Yarkoni \& Westfall (2017)"), chip_w=4.0, text_w=8.0)
+           "included.", tag=published_tag(r"Yarkoni \& Westfall (2017)"))
 
     def both(self):
-        rows_section(self, r"Having both", [
-            (r"Hofman and colleagues, \ 2021: \ integrative modelling: \ causal models that are also scored on "
-             r"held-out prediction", WHITE),
-            (r"report the ceiling: \ how predictable is the outcome at all, \ given the noise in it?", MODEL),
-            (r"a theory that explains a little of the variance can still be right and useful: \ small causes add "
-             r"up across a population", GOOD),
-            (r"and a model that predicts well can still be wrong about causes (Part 47's within and between)", AUTH),
-        ], "How do you have both? <bookmark mark='a'/> Jake Hofman and colleagues proposed integrative modelling in "
+        board_section(self, [
+            ("gear + target", r"explain it, and predict new cases", WHITE),
+            ("steps ?", r"how predictable could it ever be?", MODEL),
+            ("drop > stream", r"small causes add up across millions", GOOD),
+            ("target !gear", r"right predictions, wrong causes", AUTH),
+        ], narration="How do you have both? <bookmark mark='a'/> Jake Hofman and colleagues proposed integrative modelling in "
            "2021: causal models that are also scored on held-out prediction. <bookmark mark='b'/> Report the ceiling: "
            "how predictable is the outcome at all, given the noise in it? <bookmark mark='c'/> A theory that "
            "explains a little of the variance can still be right and useful, because small causes add up across a "

@@ -54,18 +54,14 @@ class Usability(VoiceoverScene):
         self.clear_scene()
 
     def tools(self):
-        chips_section(self, r"Tests, \ questionnaires and experiments", [
-            (r"think-aloud", r"a user does real tasks and says what they are thinking: \ finds problems, \ not rates",
-             MODEL),
-            (r"SUS", r"the System Usability Scale: \ ten items, \ a score from 0 to 100; \ about 68 is average across "
-                     r"many studies", PERSON),
-            (r"task metrics", r"success, \ time and errors on set tasks, \ with intervals, \ not just averages (Part 4)",
-             SYMP),
-            (r"an experiment", r"when the question is ``is B better than A?'': \ randomize users and measure "
-                               r"(\emph{Computer Science, Built} Part 44)", GOOD),
-        ], "So what does a usability team actually use? <bookmark mark='a'/> Think-aloud tests: a user does real tasks "
+        board_section(self, [
+            ("person speech", r"say what you're thinking: finds problems", MODEL),
+            ("clipboard 68", r"ten items, 0 to 100; 68 is average", PERSON),
+            ("shield_check clock reject", r"success, time and errors", SYMP),
+            ("ab dice", r"is B better? randomize", GOOD),
+        ], narration="So what does a usability team actually use? <bookmark mark='a'/> Think-aloud tests: a user does real tasks "
            "and says what they're thinking. They find problems, not rates. <bookmark mark='b'/> Questionnaires like "
            "the System Usability Scale: ten items and a score from zero to a hundred, where about sixty-eight is "
            "average across many studies. <bookmark mark='c'/> Task metrics: success, time and errors on set tasks, "
            "reported with intervals, not just averages. <bookmark mark='d'/> And when the question is whether design "
-           "B is better than A, an experiment: randomize users and measure.", chip_w=3.2, text_w=9.0)
+           "B is better than A, an experiment: randomize users and measure.")

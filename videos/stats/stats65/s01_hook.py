@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer.boards import board_section
 from videos.stats.stats65.common import *  # noqa: F403
 
 
@@ -72,16 +73,16 @@ class Hook(LectureMixin, StatsScene):
             colors=[(1, THESISC)])
 
     def plan(self):
-        self.list_voiceover(
-            "<bookmark mark='a'/> The plan. <bookmark mark='b'/> Chapters one to four: choosing the question, reading the "
+        board_section(self, [
+            ("mortarboard book", r"a dissertation, start to finish"),
+            ("magnifier bulb shield_check", r"a question, a conjecture, a proof", THESISC),
+            ("flask hospital quill", r"a study, real patients, a paper", HONC),
+            ("clipboard mortarboard two_paths", r"then the whole degree, and what next", S.ACCENT),
+        ], narration=("<bookmark mark='a'/> The plan. <bookmark mark='b'/> Chapters one to four: choosing the question, reading the "
             "literature, stating a conjecture, and proving a theorem. <bookmark mark='c'/> Chapters five to seven: the "
             "protocol-guided simulation study, the real-data application, and writing it up for review. <bookmark mark='d'/> "
             "Chapters eight to ten: the full Coverage Board of the whole degree, the completed transcript, and where to go "
-            "next.",
-            [(r"The dissertation: question, proof, study and application", WHITE),
-             (r"1--4: \ the question, \ the literature, \ a conjecture, \ a theorem", THESISC),
-             (r"5--7: \ a protocol-guided study, \ NHANES, \ writing and review", HONC),
-             (r"8--10: \ the full Board, \ the transcript, \ what next", S.ACCENT)], head_size=36)
+            "next."))
 
     def upgrade(self):
         cards = [

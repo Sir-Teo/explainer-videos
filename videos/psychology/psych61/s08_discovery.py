@@ -11,14 +11,12 @@ class Discovery(VoiceoverScene):
         self.simulate()
 
     def peterson(self):
-        rows_section(self, r"Ten thousand gambles", [
-            (r"Peterson and colleagues, \ 2021: \ choices on nearly 10,000 pairs of gambles (Part 26's choices13k), "
-             r"\ far more than any earlier study", WHITE),
-            (r"neural networks constrained to different classes of theory were fitted and compared", MODEL),
-            (r"the best learned theory contained prospect theory's pieces, \ and showed where they bend with "
-             r"context", GOOD),
-            (r"the machine searches; \ people still read and judge what it found", YOU),
-        ], "Can a machine help find a theory? <bookmark mark='a'/> In 2021 Joshua Peterson and colleagues collected "
+        board_section(self, [
+            ("dice coin p15", r"ten thousand gambles", WHITE),
+            ("neural_net vs neural_net", r"networks compete, one per theory", MODEL),
+            ("tangent wrench", r"the winner: an old theory, bent by context", GOOD),
+            ("robot_head > person magnifier", r"machines search; people judge", YOU),
+        ], narration="Can a machine help find a theory? <bookmark mark='a'/> In 2021 Joshua Peterson and colleagues collected "
            "choices on nearly ten thousand pairs of gambles, Part 26's choices13k, far more than any earlier study. "
            "<bookmark mark='b'/> They fitted neural networks constrained to different classes of theory, and "
            "compared them. <bookmark mark='c'/> The best learned theory contained prospect theory's pieces, and "
@@ -26,15 +24,12 @@ class Discovery(VoiceoverScene):
            "and judge what it found.", tag=published_tag(r"Peterson et al.\ (2021)"))
 
     def adaptive(self):
-        chips_section(self, r"Choosing the next experiment", [
-            (r"adaptive design", r"after each trial or study, \ choose the next one that best separates the "
-                                 r"theories still standing (Myung and Pitt)", MODEL),
-            (r"why it works", r"the expected information about which theory is right, \ computed before running", PERSON),
-            (r"Part 45's link", r"the same idea as adaptive testing: \ ask the question whose answer you cannot "
-                                r"yet predict", GOOD),
-            (r"the guard", r"the theories and the stopping rule are fixed in advance, \ or adaptivity becomes "
-                           r"forking paths", AUTH),
-        ], "Machines can also choose the next experiment. <bookmark mark='a'/> In adaptive design, after each trial "
+        board_section(self, [
+            ("flask > two_paths", r"adaptive design", MODEL),
+            ("calculator bulb", r"why it works", PERSON),
+            ("exam ?", r"Part 45's link", GOOD),
+            ("lock two_paths", r"the guard", AUTH),
+        ], narration="Machines can also choose the next experiment. <bookmark mark='a'/> In adaptive design, after each trial "
            "or study you choose the next one that best separates the theories still standing, as Jay Myung and Mark "
            "Pitt developed. <bookmark mark='b'/> It works by computing the expected information about which theory is "
            "right, before running. <bookmark mark='c'/> It's the same idea as Part 45's adaptive testing: ask the "

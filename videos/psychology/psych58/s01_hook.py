@@ -68,19 +68,18 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def question(self):
-        rows_section(self, r"Today: \ is there one principle from which the mind's mechanisms follow?", [
-            (r"Barlow, \ 1961: \ sensory neurons exist to remove redundancy", SYMP),
-            (r"Olshausen and Field, \ 1996: \ the optimization you just watched, \ on photographs", MODEL),
-            (r"its descendants: \ efficient coding, \ predictive coding, \ the free-energy principle", PERSON),
-            (r"and the question every grand theory must answer: \ what would it have to risk?", GOOD),
-        ], "So this part asks: is there one principle from which the mind's mechanisms follow? "
+        board_section(self, [
+            ("eye > snip photo*3", r"1961: neurons remove what repeats", SYMP),
+            ("photo > matrix", r"1996: the learning you just watched", MODEL),
+            ("tangent waves_match brain", r"efficient, predictive, free energy", PERSON),
+            ("dice brain ?", r"what would a grand theory have to risk?", GOOD),
+        ], narration="So this part asks: is there one principle from which the mind's mechanisms follow? "
            "<bookmark mark='a'/> In 1961 Horace Barlow proposed that sensory neurons exist to remove redundancy from "
            "their input. <bookmark mark='b'/> In 1996 Bruno Olshausen and David Field ran the optimization you just "
            "watched, on photographs of nature, and got the same result. An optimization principle produced biology. "
            "<bookmark mark='c'/> We'll follow its descendants: efficient coding, predictive coding, and the "
            "free-energy principle, a theory that claims to explain everything a brain does. <bookmark mark='d'/> And "
-           "we'll ask the question every grand theory must answer: what would it have to risk?", font_size=26,
-           buff=0.48)
+           "we'll ask the question every grand theory must answer: what would it have to risk?")
 
     def part(self):
         head = VGroup(label(r"Part 58", font_size=34, color=GREY_B),

@@ -5,6 +5,7 @@ from explainer import storyboard as B
 
 import numpy as np
 
+from explainer.boards import board_section
 from videos.stats.stats64.common import *  # noqa: F403
 
 
@@ -111,16 +112,16 @@ class Hook(LectureMixin, StatsScene):
             colors=[(2, HONC)])
 
     def taxonomy(self):
-        self.list_voiceover(
-            "<bookmark mark='a'/> The plan. <bookmark mark='b'/> Chapters one to five: benchmarks as samples, paired "
+        board_section(self, [
+            ("robot_head ruler ?", r"how do we measure a model?"),
+            ("exam trophy", r"benchmarks, arenas, and reused tests", MODB),
+            ("robot_head quill repeat", r"labels, data and doubt made by models", JUDGEC),
+            ("seal photo world", r"watermarks, simulators, and real use", HONC),
+        ], narration=("<bookmark mark='a'/> The plan. <bookmark mark='b'/> Chapters one to five: benchmarks as samples, paired "
             "comparisons, arenas, item response theory, and the reuse of test sets. <bookmark mark='c'/> Chapters six to "
             "eight: labels from models, synthetic data and model collapse, and uncertainty for language models. <bookmark "
             "mark='d'/> Chapters nine to twelve: watermarks as tests, simulation-based inference, generative models as "
-            "density estimators, and causal questions about deployments.",
-            [('Questions about inference for modern AI systems', GREY_A),
-             (r"1--5: \ benchmarks, \ pairs, \ arenas, \ IRT, \ test-set reuse", MODB),
-             (r"6--8: \ model-made labels, \ model collapse, \ LLM uncertainty", JUDGEC),
-             (r"9--12: \ watermarks, \ simulators, \ diffusion, \ deployments", HONC)], head_size=36)
+            "density estimators, and causal questions about deployments."))
 
     def upgrade(self):
         cards = [

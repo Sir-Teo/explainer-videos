@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer.boards import board_section
 from videos.stats.stats60.common import *  # noqa: F403
 
 
@@ -116,15 +117,14 @@ class OpenProblems(LectureMixin, StatsScene):
             colors=[(3, NAIVEC)])
 
     def problems(self):
-        self.list_voiceover(
-            "<bookmark mark='a'/> Five open problems. <bookmark mark='b'/> Which statistical-computational gaps in robust "
+        board_section(self, [
+            ("book ?", r"five open problems", S.ACCENT),
+            ("clock maze ?", r"robust, and fast: can we have both?"),
+            ("magnifier swap ?", r"which kind of shift is this?"),
+            ("umbrella ruler ?", r"how much shift should we fear?"),
+            ("robot_head umbrella", r"robustness for very large models"),
+            ("intervals scales", r"honest intervals under a guessed shift"),
+        ], narration=("<bookmark mark='a'/> Five open problems. <bookmark mark='b'/> Which statistical-computational gaps in robust "
             "estimation are real. <bookmark mark='c'/> Identifying the kind of shift, or bounding its damage. <bookmark "
             "mark='d'/> Principled uncertainty sets. <bookmark mark='e'/> A theory of robustness for large models. "
-            "<bookmark mark='f'/> And honest inference under estimated shift.",
-            [(r"Open problems", S.ACCENT),
-             (r"1. \ statistical-computational gaps in robust estimation", WHITE),
-             (r"2. \ identifying the kind of shift, \ or sharp bounds", WHITE),
-             (r"3. \ principled uncertainty sets for DRO", WHITE),
-             (r"4. \ robustness and the accuracy line for large models", WHITE),
-             (r"5. \ honest inference under estimated shift", WHITE)],
-            buff=0.42, font_size=25, head_size=40)
+            "<bookmark mark='f'/> And honest inference under estimated shift."))

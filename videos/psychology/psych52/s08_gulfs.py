@@ -49,17 +49,14 @@ class Gulfs(VoiceoverScene):
         self.clear_scene()
 
     def affordances(self):
-        chips_section(self, r"Affordances and signifiers", [
-            (r"affordance", r"what an object allows a person to do: \ a flat plate affords pushing, \ a handle "
-                            r"pulling (Gibson's word, \ Norman's use)", GOOD),
-            (r"signifier", r"what tells the person the affordance is there: \ the plate, \ an underline, \ a raised "
-                           r"button", MODEL),
-            (r"the Norman door", r"a handle on a door that must be pushed: \ a signifier that lies", AUTH),
-            (r"the flat screen", r"a screen affords touching everywhere: \ so every action needs a signifier, \ and "
-                                 r"flat design that removes them hides the actions", PERSON),
-        ], "Norman borrowed a word from James Gibson. <bookmark mark='a'/> An affordance is what an object allows a "
+        board_section(self, [
+            ("door hand", r"what a thing lets you do", GOOD),
+            ("door eye", r"what tells you it's there", MODEL),
+            ("door reject", r"a handle that says pull, on a door you push", AUTH),
+            ("phone hand ?", r"no signs: the actions are hidden", PERSON),
+        ], narration="Norman borrowed a word from James Gibson. <bookmark mark='a'/> An affordance is what an object allows a "
            "person to do. A flat plate affords pushing, and a handle affords pulling. <bookmark mark='b'/> A "
            "signifier is what tells the person the affordance is there: the plate, an underline, a raised button. "
            "<bookmark mark='c'/> A door with a handle that has to be pushed has a signifier that lies. People call it "
            "a Norman door. <bookmark mark='d'/> A screen affords touching everywhere, so every action needs a "
-           "signifier, and flat designs that remove them hide the actions.", chip_w=3.4, text_w=8.8)
+           "signifier, and flat designs that remove them hide the actions.")

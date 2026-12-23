@@ -50,16 +50,13 @@ class Fatigue(VoiceoverScene):
         self.clear_scene()
 
     def clock(self):
-        rows_section(self, r"Not only hours: \ the clock", [
-            (r"Part 10's two processes: \ sleep pressure builds with hours awake; \ the circadian clock adds a trough "
-             r"in the small hours", WHITE),
-            (r"single-vehicle crashes from falling asleep peak in the early morning, \ and again in mid-afternoon",
-             AUTH),
-            (r"microsleeps: \ seconds of lost attention the person often does not notice", PERSON),
-            (r"tired people judge their own impairment poorly: \ Part 25's confidence, \ again out of step with "
-             r"accuracy", MODEL),
-            (r"so a rule about hours alone misses the night shift's trough and the long commute home", YOU),
-        ], "It's not only the hours. <bookmark mark='a'/> Part 10's two processes: sleep pressure builds with hours "
+        board_section(self, [
+            ("hourglass + moon", r"hours awake, plus the body clock", WHITE),
+            ("car bed clock", r"crashes peak before dawn, and mid-afternoon", AUTH),
+            ("!eye clock", r"asleep for seconds, and unaware", PERSON),
+            ("person shield_check ?", r"tired people think they're fine", MODEL),
+            ("!clock moon car", r"hours alone miss the night, and the drive home", YOU),
+        ], narration="It's not only the hours. <bookmark mark='a'/> Part 10's two processes: sleep pressure builds with hours "
            "awake, and the circadian clock adds a trough in the small hours. <bookmark mark='b'/> Crashes from "
            "falling asleep at the wheel peak in the early morning, and again in mid-afternoon. <bookmark mark='c'/> "
            "There are microsleeps, seconds of lost attention that the person often doesn't notice. "
@@ -68,20 +65,16 @@ class Fatigue(VoiceoverScene):
            "shift's trough and the long drive home.")
 
     def manage(self):
-        chips_section(self, r"Managing fatigue", [
-            (r"hours of service", r"limits on duty and driving hours: \ simple to audit, \ blind to the clock and to "
-                                  r"the sleep a person actually got", MODEL),
-            (r"risk management", r"fatigue risk management systems: \ model the rosters with the two-process clock, "
-                                 r"\ report fatigue without blame, \ and adjust", GOOD),
-            (r"countermeasures", r"planned naps, \ caffeine timed to the trough, \ light, \ and a ride home after a "
-                                 r"night shift", PERSON),
-            (r"junior doctors", r"trials of shorter shifts for interns found fewer serious errors; \ later, \ larger "
-                                r"trials of duty-hour rules found smaller or mixed effects", AUTH),
-        ], "So how is fatigue managed? <bookmark mark='a'/> With limits on hours of service. They're simple to "
+        board_section(self, [
+            ("clock truck", r"easy to audit, blind to sleep", MODEL),
+            ("calendar moon wrench", r"model the rota, report without blame", GOOD),
+            ("bed teacup taxi", r"naps, coffee, light, a ride home", PERSON),
+            ("stethoscope clock ?", r"shorter shifts: fewer errors, then mixed results", AUTH),
+        ], narration="So how is fatigue managed? <bookmark mark='a'/> With limits on hours of service. They're simple to "
            "audit, and blind to the clock and to the sleep a person actually got. <bookmark mark='b'/> With fatigue "
            "risk management systems, which model the rosters with the two-process clock, collect fatigue reports "
            "without blame, and adjust. <bookmark mark='c'/> With countermeasures: planned naps, caffeine timed to the "
            "trough, light, and a ride home after a night shift. <bookmark mark='d'/> And for junior doctors, a "
            "contested case. A trial of shorter shifts for interns found fewer serious errors. Later and larger trials "
            "of duty-hour rules found smaller or mixed effects. The schedule matters, and so does what happens at "
-           "each handover.", chip_w=3.6, text_w=8.6)
+           "each handover.")

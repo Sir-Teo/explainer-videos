@@ -94,13 +94,13 @@ class Speed(WatchScene):
     def measured(self):
         rows_ = load("blas")["rows"]
         head = label(r"Timed on this machine", font_size=36).to_edge(UP, buff=0.3)
-        ax = CornerAxes(x_range=[-1.5, 2.5, 1], y_range=[-1.5, 1.5, 1], x_length=6.4, y_length=4.4, tips=False,
+        ax = CornerAxes(x_range=[-2, 2.5, 1], y_range=[-1, 2.1, 1], x_length=6.4, y_length=4.4, tips=False,
                         axis_config={"stroke_color": GREY_C})
         ax.move_to([-2.5, 0.0, 0])
-        xt = VGroup(*[MathTex(t, font_size=20, color=GREY_B).next_to(ax.c2p(p, -1.5), DOWN, buff=0.1)
+        xt = VGroup(*[MathTex(t, font_size=20, color=GREY_B).next_to(ax.c2p(p, -1), DOWN, buff=0.1)
                       for t, p in ((r"0.1", -1), (r"1", 0), (r"10", 1), (r"100", 2))])
-        yt = VGroup(*[MathTex(t, font_size=20, color=GREY_B).next_to(ax.c2p(-1.5, p), LEFT, buff=0.1)
-                      for t, p in ((r"0.1", -1), (r"1", 0), (r"10", 1))])
+        yt = VGroup(*[MathTex(t, font_size=20, color=GREY_B).next_to(ax.c2p(-2, p), LEFT, buff=0.1)
+                      for t, p in ((r"0.1", -1), (r"1", 0), (r"10", 1), (r"100", 2))])
         xl = label(r"arithmetic intensity, \ flops per byte \ (log scale)", font_size=17, color=GREY_A).next_to(
             xt, DOWN, buff=0.08)
         yl = label(r"billions of flops per second, \ measured \ (log scale)", font_size=17, color=GREY_A).next_to(
@@ -113,8 +113,8 @@ class Speed(WatchScene):
                 p = ax.c2p(math.log10(r[f"{key}_intensity"]), math.log10(r[f"{key}_gflops"]))
                 g.add(Dot(p, radius=0.07, color=c))
             dots[key] = g
-        gl = VGroup(*[label(f"{r['n']:,}", font_size=16, color=YES).next_to(d, RIGHT, buff=0.1)
-                      for r, d in zip(rows_, dots["gemm"])])
+        gl = VGroup(label(rf"$n = {rows_[0]['n']}$", font_size=18, color=YES).next_to(dots["gemm"][0], UP, buff=0.12),
+                    label(f"{rows_[-1]['n']:,}", font_size=18, color=YES).next_to(dots["gemm"][-1], RIGHT, buff=0.12))
         gline = VMobject(color=YES, stroke_width=2).set_points_as_corners([d.get_center() for d in dots["gemm"]])
         kl = VGroup(label(r"\texttt{axpy}", font_size=18, color=KERN).next_to(dots["axpy"], LEFT, buff=0.15),
                     label(r"\texttt{gemv}", font_size=18, color=LAM).next_to(dots["gemv"], RIGHT, buff=0.15),

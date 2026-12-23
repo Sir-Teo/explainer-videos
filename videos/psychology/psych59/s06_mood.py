@@ -10,30 +10,24 @@ class Mood(VoiceoverScene):
         self.simulate()
 
     def rutledge(self):
-        rows_section(self, r"Happiness, \ moment to moment", [
-            (r"Rutledge and colleagues, \ 2014: \ in a gambling task, \ momentary happiness was predicted by recent "
-             r"expected rewards and reward prediction errors (Part 17), \ not by total winnings", WHITE),
-            (r"the same model fitted the ratings of about 18,000 smartphone app users", GOOD),
-            (r"Eldar and Niv: \ mood as momentum, \ an integral of recent prediction errors that biases how new "
-             r"outcomes are perceived; \ a loop that could tip into mania or depression", MODEL),
-            (r"the promise: \ mood disorders as mis-set integrators; \ the evidence so far is from healthy samples and "
-             r"models, \ not patients", AUTH),
-        ], "What is a mood, computationally? <bookmark mark='a'/> In 2014 Robb Rutledge and colleagues found that in a "
+        board_section(self, [
+            ("dice star heart", r"happy when it beats your expectations", WHITE),
+            ("phone p15", r"the same in 18,000 app users", GOOD),
+            ("heart repeat growth_line", r"mood as momentum, colouring what comes next", MODEL),
+            ("flask hospital ?", r"not yet tested in patients", AUTH),
+        ], narration="What is a mood, computationally? <bookmark mark='a'/> In 2014 Robb Rutledge and colleagues found that in a "
            "gambling task, momentary happiness was predicted by recent expected rewards and reward prediction errors, "
            "Part 17's signal, not by total winnings. <bookmark mark='b'/> The same model fitted the ratings of about "
            "eighteen thousand smartphone app users. <bookmark mark='c'/> Eran Eldar and Yael Niv proposed mood as "
            "momentum: an integral of recent prediction errors that biases how new outcomes are perceived. It's a loop "
            "that could tip into mania or depression. <bookmark mark='d'/> The promise is mood disorders as mis-set "
-           "integrators. The evidence so far is from healthy samples and models, not patients.",
-           tag=published_tag(r"Rutledge et al.\ (2014)"))
-        chips_section(self, r"Testing a computational account of mood", [
-            (r"prediction", r"does the integrator's time constant, \ fitted in a week of ratings, \ predict the next "
-                            r"month's course?", MODEL),
-            (r"reliability", r"is it stable across weeks in the same person?", PERSON),
-            (r"intervention", r"do treatments that help mood change the parameter, \ and does the change come first?",
-             GOOD),
-            (r"the bar", r"each step is a separate study; \ few have been done", AUTH),
-        ], "How would a computational account of mood be tested? <bookmark mark='a'/> Prediction: does the "
+           "integrators. The evidence so far is from healthy samples and models, not patients.", tag=published_tag(r"Rutledge et al.\ (2014)"))
+        board_section(self, [
+            ("calendar crystal", r"prediction", MODEL),
+            ("ruler calendar*2", r"reliability", PERSON),
+            ("capsule > gauge_face > heart", r"intervention", GOOD),
+            ("steps ?", r"the bar", AUTH),
+        ], narration="How would a computational account of mood be tested? <bookmark mark='a'/> Prediction: does the "
            "integrator's time constant, fitted from a week of ratings, predict the next month's course? "
            "<bookmark mark='b'/> Reliability: is it stable across weeks in the same person? <bookmark mark='c'/> "
            "Intervention: do treatments that help mood change the parameter, and does the change come first? "

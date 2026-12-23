@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer.boards import board_section
 from videos.stats.stats65.common import *  # noqa: F403
 
 
@@ -64,36 +65,34 @@ class FullBoard(LectureMixin, StatsScene):
         self.clear_scene()
 
     def breaks(self):
-        self.list_voiceover(
-            "<bookmark mark='a'/> What breaks a promise, in the Board's own words. <bookmark mark='b'/> Ignored dependence: "
+        board_section(self, [
+            ("!shield_check ?", r"what breaks a promise?"),
+            ("links p5", r"counting friends as strangers", S.RESID),
+            ("eye star", r"peeking, and picking winners", S.RESID),
+            ("phone /= world", r"asking the wrong people", S.RESID),
+            ("cloud ruler", r"forgetting the noise in the measuring", S.RESID),
+        ], narration=("<bookmark mark='a'/> What breaks a promise, in the Board's own words. <bookmark mark='b'/> Ignored dependence: "
             "clustered pupils analysed as independent in Part thirty-five, two random walks regressed on each other in Part "
             "thirty-eight, benchmark questions in Part sixty-four. <bookmark mark='c'/> Selection and adaptivity: peeking at "
             "five looks in Part thirty-five, the winner's Wald interval in Part fifty-six, intervals after Thompson sampling in "
             "Part fifty-eight. <bookmark mark='d'/> A sample that is not the population: the opt-in poll of Part forty-one, the "
             "shifted sample of Part sixty, this part's unweighted intervals. <bookmark mark='e'/> And noise left out of the "
             "model: measurement error in Part forty-one, privacy noise in Part sixty-three, a judge's errors in Part "
-            "sixty-four.",
-            [(r"Why statistical promises fail in the Coverage Board", WHITE),
-             (r"ignored dependence: \ clusters, \ random walks, \ benchmark passages", S.RESID),
-             (r"selection and adaptivity: \ peeking, \ winners, \ bandits", S.RESID),
-             (r"the wrong population: \ opt-in polls, \ shifted samples", S.RESID),
-             (r"noise left out: \ measurement error, \ privacy noise, \ judges", S.RESID)],
-            buff=0.42, font_size=25, head_size=36)
+            "sixty-four."))
 
     def keeps(self):
-        self.list_voiceover(
-            "<bookmark mark='a'/> What keeps one. <bookmark mark='b'/> Randomization, which makes a design's own "
+        board_section(self, [
+            ("shield_check key", r"and what keeps one?"),
+            ("dice scales", r"randomize, and let the lottery speak", S.KEPT),
+            ("shuffle = shuffle", r"things you may swap without harm", S.KEPT),
+            ("umbrella ruler", r"errors that don't trust the model", S.KEPT),
+            ("quill snip", r"honesty about what you chose", S.KEPT),
+        ], narration=("<bookmark mark='a'/> What keeps one. <bookmark mark='b'/> Randomization, which makes a design's own "
             "probabilities the basis of inference: Fisher's tests, Neyman's intervals, PPI's random human labels. <bookmark "
             "mark='c'/> Exchangeability, used carefully: permutation tests, conformal prediction, and weights when it fails. "
             "<bookmark mark='d'/> Robust variances that do not trust the model: the sandwich, cluster-robust errors, the "
             "bootstrap of clusters. <bookmark mark='e'/> And honest bookkeeping of what was chosen from the data: sample "
-            "splitting, selective inference, anytime-valid tests.",
-            [(r"Designs and assumptions that preserve statistical guarantees", WHITE),
-             (r"randomization: \ the design's own probabilities", S.KEPT),
-             (r"exchangeability: \ permutations, \ conformal, \ weights", S.KEPT),
-             (r"robust variances: \ sandwich, \ clusters, \ the bootstrap", S.KEPT),
-             (r"honest selection: \ splitting, \ conditioning, \ anytime-valid", S.KEPT)],
-            buff=0.42, font_size=25, head_size=36)
+            "splitting, selective inference, anytime-valid tests."))
 
     def lesson(self):
         f = load("fullboard")
@@ -109,20 +108,23 @@ class FullBoard(LectureMixin, StatsScene):
     def stages_(self):
         f = load("fullboard")
         bs = f["by_stage"]
-        names = {"1": r"I \ foundations", "2": r"II \ methods", "3": r"III \ the MSc", "4": r"IV \ theory", "5": r"V \ the frontier"}
-        lines = [(r"The Coverage Board by stage: kept, conservative and broken", WHITE)]
-        for k in ("1", "2", "3", "4", "5"):
-            c = bs.get(k, {})
-            lines.append((rf"{names[k]}: \ {c.get('kept', 0)}, \ {c.get('conservative', 0)}, \ {c.get('broken', 0)}", WHITE))
-        self.list_voiceover(
+        names = ("foundations", "methods", "the master's", "theory", "the frontier")
+        hues = {"kept": S.KEPT, "conservative": S.EST, "broken": S.RESID}
+
+        def stage(k):                                               # a tile for every row of the stage, by its verdict
+            c = bs.get(str(k), {})
+            tiles = [Square(0.36, stroke_width=0, fill_color=hues[v], fill_opacity=0.95) for v in hues for _ in range(c.get(v, 0))]
+            words = ", ".join(f"{c.get(v, 0)} {v}" for v in hues if c.get(v, 0))
+            return VGroup(*tiles).arrange_in_grid(cols=min(20, max(len(tiles), 1)), buff=0.08), rf"{names[k - 1]}: {words}"
+
+        board_section(self, [("clipboard shield_check", r"the Board, stage by stage")] + [stage(k) for k in range(1, 6)], narration=(
             "<bookmark mark='a'/> The Board by stage. <bookmark mark='b'/> The foundations tested a handful of promises, "
             "mostly the first intervals and their small-sample failures. <bookmark mark='c'/> The methods stage tested the "
             "everyday tools, and found the classic traps: unadjusted multiple comparisons, overdispersion, the wrong "
             "variance. <bookmark mark='d'/> The master's stage holds the most rows, because it holds the most methods. "
             "<bookmark mark='e'/> The theory stage tested what theorems promise in finite samples, and found many "
             "conservative rows, the price of worst-case guarantees. <bookmark mark='f'/> And the frontier tested the newest "
-            "methods against the naive ones they replace.",
-            lines, buff=0.38, font_size=25, head_size=36)
+            "methods against the naive ones they replace."))
 
     def memorable(self):
         f = load("fullboard")
@@ -136,8 +138,14 @@ class FullBoard(LectureMixin, StatsScene):
         peek = achieved(35, "peeking:")
         pupil = achieved(35, "pupil-level CI")
         reused = 100 * f["holdout_reuse_accuracy"]
-        self.list_voiceover(
-            f"<bookmark mark='a'/> Five results worth remembering, with figures read from the current computations. "
+        board_section(self, [
+            ("star*5", r"five results to remember"),
+            (rf"phone {poll:.1f}\%", r"a ``90\%'' interval, from an opt-in poll", S.RESID),
+            (rf"clock heart {immortal:.1f}\%", r"another, counting time that couldn't be lost", S.RESID),
+            (rf"eye*3 {peek:.1f}\%", r"a 5\% error rate, after five peeks", S.RESID),
+            (rf"schoolhouse {pupil:.1f}\%", r"an interval that forgot the classrooms", S.RESID),
+            (rf"coin {reused:.1f}\%", r"``accuracy'' for a coin flip, by reusing a test", S.RESID),
+        ], narration=(f"<bookmark mark='a'/> Five results worth remembering, with figures read from the current computations. "
             f"<bookmark mark='b'/> The opt-in poll of Part forty-one, whose ninety percent interval covered the truth "
             f"{poll:.1f} percent of the time in its simulation. <bookmark mark='c'/> The Cox model that counted immortal "
             f"time in Part forty covered {immortal:.1f} percent. <bookmark mark='d'/> Peeking at a z test five times "
@@ -145,14 +153,7 @@ class FullBoard(LectureMixin, StatsScene):
             f"<bookmark mark='e'/> Its pupil-level interval for a school-randomized trial covered {pupil:.1f} percent. "
             f"<bookmark mark='f'/> And, from off the Board, Part sixty-four's reused holdout reported {reused:.1f} "
             f"percent accuracy for a coin flip. These are selected examples from particular simulation designs, "
-            f"not universal numerical failure rates for those methods.",
-            [(r"Five results to remember from the full Coverage Board", WHITE),
-             (rf"Part 41: \ the opt-in poll, \ {poll:.1f}\% coverage", S.RESID),
-             (rf"Part 40: \ immortal time, \ {immortal:.1f}\% coverage", S.RESID),
-             (rf"Part 35: \ peeking five times, \ size {peek:.1f}\%", S.RESID),
-             (rf"Part 35: \ pupil-level school-trial CI, \ {pupil:.1f}\% coverage", S.RESID),
-             (rf"Part 64: \ reused holdout, \ {reused:.1f}\% for a coin flip", S.RESID)],
-            buff=0.38, font_size=25, head_size=36)
+            f"not universal numerical failure rates for those methods."))
 
     def cannot(self):
         self.lad_voiceover(

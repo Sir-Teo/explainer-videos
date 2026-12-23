@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer.boards import board_section
 from videos.stats.stats58.common import *  # noqa: F403
 
 
@@ -117,20 +118,18 @@ class Hook(LectureMixin, StatsScene):
                    f"{100 * br[1]['achieved']:.0f} percent: kept.", [("a", [0]), ("b", [1])])
 
     def turn(self):
-        self.list_voiceover(
-            (
-            "<bookmark mark='a'/> So there are two questions. <bookmark mark='b'/> The first is how to test so that "
+        board_section(self, [
+            ("magnifier repeat ?", r"two questions about looking again and again"),
+            ("eye*3 shield_check", r"look and stop whenever you like", WEALTHC),
+            ("coin > 1939", r"the answer: a bet against the null", CSC),
+            ("two_paths table", r"choosing what to collect as you go", BANDITC),
+            ("swap dice wrench", r"then the design needs its own tools", BANDITC),
+        ], narration=("<bookmark mark='a'/> So there are two questions. <bookmark mark='b'/> The first is how to test so that "
             'you may look whenever you like, and stop whenever you like, and keep your error rate. <bookmark '
             "mark='c'/> The answer will be a single inequality from 1939, Jean Ville's, and the idea of betting "
             "against the null. <bookmark mark='d'/> The second is how to experiment when you choose what to collect "
             "as you go, as an A/B platform or an adaptive trial does. <bookmark mark='e'/> Then the data are no "
-            'longer independent of the design, and inference needs its own tools.'
-        ),
-            [('Two questions about repeatedly inspecting data', GREY_A),
-             (r"1. \ test so that you may look, \ and stop, \ whenever you like", WEALTHC),
-             (r"answer: \ Ville's inequality (1939), \ betting, \ e-values, \ confidence sequences", CSC),
-             (r"2. \ experiment when you choose what to collect as you go", BANDITC),
-             (r"answer: \ adaptive designs, \ and inference that knows how the data were chosen", BANDITC)], head_size=36)
+            'longer independent of the design, and inference needs its own tools.'))
 
     def upgrade(self):
         cards = [
