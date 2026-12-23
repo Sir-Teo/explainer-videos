@@ -70,12 +70,12 @@ class Context(VoiceoverScene):
 
     def decoy(self):
         head = heading(r"Decoys and compromises")
-        A1, d1, l1 = option_plot([-4.6, 0.95, 0], [[6, 4], [4, 6], [5.2, 3.0]], [PERSON, SYMP, GREY_B],
+        A1, d1, l1 = option_plot([-4.6, 0.72, 0], [[6, 4], [4, 6], [5.2, 3.0]], [PERSON, SYMP, GREY_B],
                                  [r"A", r"B", r"decoy"], 3.6, 2.8)
-        A2, d2, l2 = option_plot([-0.2, 0.95, 0], [[6, 4], [4, 6], [8, 2]], [PERSON, SYMP, GREY_B],
+        A2, d2, l2 = option_plot([-0.2, 0.72, 0], [[6, 4], [4, 6], [8, 2]], [PERSON, SYMP, GREY_B],
                                  [r"A", r"B", r"extreme"], 3.6, 2.8)
-        t1 = label(r"attraction", font_size=22, color=PERSON).next_to(A1, UP, buff=0.1)
-        t2 = label(r"compromise", font_size=22, color=PERSON).next_to(A2, UP, buff=0.1)
+        t1 = label(r"attraction", font_size=22, color=PERSON).next_to(A1, UP, buff=0.05)
+        t2 = label(r"compromise", font_size=22, color=PERSON).next_to(A2, UP, buff=0.05)
         rows = rows_of([
             (r"Huber, \ Payne and Puto, \ 1982: \ a decoy slightly worse than A on both attributes raises A's share; "
              r"\ no one picks the decoy, \ yet it matters", PERSON),
