@@ -2,6 +2,9 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
+
 from videos.psychology.psych16.common import *  # noqa: F403
 
 
@@ -154,10 +157,11 @@ class Skinner(VoiceoverScene):
             "scallop. <bookmark mark='d'/> On a variable interval, rewards become available at unpredictable times. "
             "The rate is moderate and remarkably steady, which is why it became the workhorse of the laboratory."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag), *[FadeIn(p[0]) for p in panels], *[FadeIn(p[3]) for p in panels])
+            B.meanwhile(self, vo, "a", picture("lever > pellet_bag ?"), also=(FadeIn(head), FadeIn(tag)))
             for m, k in zip("abcd", range(4)):
                 vo.wait_until(m)
                 p = panels[k]
+                self.play(FadeIn(p[0]), FadeIn(p[3]), run_time=0.6)
                 self.play(Create(p[1]), FadeIn(p[2]), FadeIn(p[4]), run_time=2.0)
         self.clear_scene()
 

@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from explainer.industry import draw as D
 from explainer import storyboard as B
+from explainer.boards import picture
 
 from videos.psychology.psych26.common import *  # noqa: F403
 
@@ -138,10 +139,11 @@ class Reply(VoiceoverScene):
         ) as vo:
             self.play(FadeIn(head), FadeIn(tag))
             vo.wait_until("a")
-            self.play(FadeIn(g1), FadeIn(g2), FadeIn(key))
-            vo.wait_until("b")
+            B.meanwhile(self, vo, "b", picture("steps vs scatter vs calculator"))
+            self.play(FadeIn(g1), FadeIn(key), run_time=0.7)
             self.play(Create(c1), run_time=2)
             vo.wait_until("c")
+            self.play(FadeIn(g2), run_time=0.7)
             self.play(Create(c2), run_time=2)
             vo.wait_until("d")
             self.play(FadeIn(foot))

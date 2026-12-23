@@ -84,8 +84,8 @@ class Research(VoiceoverScene):
         self.clear_scene()
 
     def baumol(self):
-        B = load("baumol")
-        t = np.array(B["t"])
+        W = load("baumol")
+        t = np.array(W["t"])
         axl = plane([0, 100], [0, 0.6], center=LEFT * 3.5 + DOWN * 0.3, x_length=5.6, y_length=4.4,
                     xticks=[0, 25, 50, 75, 100], yticks=[0, 0.2, 0.4, 0.6], xlabel=r"years",
                     ylabel=r"the automated sector's share of spending", xfmt=lambda v: f"{v:.0f}",
@@ -94,25 +94,25 @@ class Research(VoiceoverScene):
                     xticks=[0, 25, 50, 75, 100], yticks=[0, 1, 2, 3, 4], xlabel=r"years",
                     ylabel=r"growth of real output, \ \% a year", xfmt=lambda v: f"{v:.0f}",
                     yfmt=lambda v: f"{v:.0f}", font_size=13)
-        sl = path(axl, t, B["share_fast"], MACH, 3.0)
-        gl = path(axr, t, [100 * x for x in B["growth"]], GDP, 3.0)
-        slow = seg(axr, 0, 100 * B["g_slow"], 100, 100 * B["g_slow"], WORK, 2.0, dashed=True)
+        sl = path(axl, t, W["share_fast"], MACH, 3.0)
+        gl = path(axr, t, [100 * x for x in W["growth"]], GDP, 3.0)
+        slow = seg(axr, 0, 100 * W["g_slow"], 100, 100 * W["g_slow"], WORK, 2.0, dashed=True)
         slab = label(r"the slow sector's growth", font_size=13, color=WORK).next_to(
-            axr.ax.c2p(70, 100 * B["g_slow"]), UP, buff=0.08)
-        head = label(rf"two goods, \ complements; \ one sector's productivity grows {100 * B['g_fast']:.0f}\% a "
-                     rf"year, \ the other's {100 * B['g_slow']:.1f}\%", font_size=20, color=GREY_A).to_edge(
+            axr.ax.c2p(70, 100 * W["g_slow"]), UP, buff=0.08)
+        head = label(rf"two goods, \ complements; \ one sector's productivity grows {100 * W['g_fast']:.0f}\% a "
+                     rf"year, \ the other's {100 * W['g_slow']:.1f}\%", font_size=20, color=GREY_A).to_edge(
             UP, buff=0.4)
         tag = published_tag(r"Baumol, \ AER 57(3) (1967); \ Nordhaus, \ B.E. Journal of Macroeconomics 8(1) (2008); "
                             r"\ agora.automation.baumol", corner=DL, font_size=12)
         with self.voiceover(
             "The same logic applies to the whole economy. <bookmark mark='a'/> Two goods that people want "
             "together, like food and haircuts. Automate the making of one, so its productivity grows "
-            f"{100 * B['g_fast']:.0f} percent a year, while the other's grows {100 * B['g_slow']:.1f}. <bookmark "
+            f"{100 * W['g_fast']:.0f} percent a year, while the other's grows {100 * W['g_slow']:.1f}. <bookmark "
             "mark='b'/> The automated good gets cheaper and cheaper, and because people do not want ever more of "
-            f"it, its share of spending falls, from half to {100 * B['share_fast'][-1]:.0f} percent in a century. "
+            f"it, its share of spending falls, from half to {100 * W['share_fast'][-1]:.0f} percent in a century. "
             "<bookmark mark='c'/> Aggregate growth is the average of the two sectors' growth, weighted by spending, "
-            f"so it slides from {100 * B['growth'][0]:.1f} percent towards the slow sector's "
-            f"{100 * B['g_slow']:.1f}. Agriculture and manufacturing went this way: brilliant productivity, "
+            f"so it slides from {100 * W['growth'][0]:.1f} percent towards the slow sector's "
+            f"{100 * W['g_slow']:.1f}. Agriculture and manufacturing went this way: brilliant productivity, "
             "shrinking shares of GDP. William Nordhaus found the pattern across American industries. Automation "
             "that leaves an essential task to people can make that task the economy's pace-setter."
         ) as vo:

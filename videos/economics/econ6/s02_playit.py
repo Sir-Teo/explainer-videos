@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer.boards import picture
+
 from videos.economics.econ6.common import *  # noqa: F403
 
 XT, YT = 12.0, 18.0     # fish across to 12, coconuts up to 18
@@ -79,12 +81,15 @@ class PlayIt(VoiceoverScene):
             "far corner, where the money and the calories run out together: about six and a half fish and seven "
             "coconuts."
         ) as vo:
-            self.play(FadeIn(tag), FadeIn(ax), FadeIn(rule[0]))
+            home = picture("family wallet")
+            home.scale(0.9 * ax.width / home.width).move_to(ax)
+            self.play(FadeIn(tag), FadeIn(home), FadeIn(rule[0]))
             vo.wait_until("a")
             self.play(FadeIn(rule[1]))
             vo.wait_until("b")
             self.play(FadeIn(tags, shift=DOWN * 0.15), FadeIn(rule[2]))
             vo.wait_until("c")
+            self.play(FadeOut(home), FadeIn(ax), run_time=0.7)
             self.play(Create(budget), FadeIn(bud_l))
             self.play(Create(cal), FadeIn(cal_l))
             vo.wait_until("d")
