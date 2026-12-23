@@ -406,6 +406,7 @@ class Directed:
         self._saying = None           # the line being spoken, its last wait included (``_vo`` is None by then)
         self._pointing = False      # one of the director's own small movements is being played
         self._moved_last = 0.0      # when anything last moved
+        self._read_by = 0.0         # when the last sentence brought on can have been read
         self._met: dict = {}        # labels on screen: when each was first there
         self._lit: dict = {}        # what has been pointed at in this line
         self.shots: list[dict] = []  # what the director did, for the audit and the tests
@@ -620,6 +621,15 @@ class Directed:
         finally:
             if not all(isinstance(a, Wait) for a in anims):
                 self._moved_last = self.renderer.time
+                self._read_by = max(self._read_by, self._moved_last + self._reading(anims))
+
+    def _reading(self, anims) -> float:
+        """How long the longest sentence these bring on needs before it may go again."""
+        said = [str(getattr(x, "tex_string", "") or getattr(x, "text", ""))
+                for m in self._coming([a for a in anims if hasattr(a, "mobject")]) if isinstance(m, VMobject)
+                for x in m.get_family() if is_text(x)]
+        n = max((len(w.split()) for w in said), default=0)
+        return min(2.0, 0.5 + 0.15 * n) if n >= 5 else 0.0
 
     def _film(self, *anims, **kw):
         frame = self._frame()
@@ -1018,6 +1028,10 @@ class Directed:
         extra = [prepare_animation(a) for a in extra]
         if not self._is_home() and not any(a.mobject is self._frame() for a in extra):
             extra += self._move(None, kw.get("run_time", 1.0), tags=False)
+        rest = self._read_by - self.renderer.time
+        if rest > 0.15 and any(is_text(x) for m in self.mobjects if m not in keep for x in m.get_family()):
+            self.wait(rest)         # the last sentence came as the line ended: leave it up to be read
+        self._read_by = 0.0
         super().clear_scene(*keep, extra=extra, **kw)
         self._met, self._lit = {}, {}
         self._drop_frame()

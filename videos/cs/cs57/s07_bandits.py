@@ -209,15 +209,16 @@ class Bandits(WatchScene):
         ) as vo:
             self.play(FadeIn(head), FadeIn(g), FadeIn(names), FadeIn(ill))
             vo.wait_until("a")
-            self.play(Write(col[0][0]), FadeIn(col[0][1]))
+            cur = state(K)
+            self.play(Write(col[0][0]), FadeIn(col[0][1]), FadeIn(cur), Create(truth), FadeIn(tl))
+            for t in range(K + 1, 13):          # the first pulls, as the rule is said
+                self.play(Transform(cur, state(t)), run_time=0.5)
             vo.wait_until("b")
             self.play(Write(col[1][0]), FadeIn(col[1][1]))
             vo.wait_until("c")
             self.play(TransformMatchingTex(rows[1].copy(), rows[2]), FadeIn(col[2][1]))
             vo.wait_until("d")
-            cur = state(K)
-            self.play(FadeIn(cur), Create(truth), FadeIn(tl))
-            for t in list(range(K + 1, 26)) + [40, 60, 100, 150, 200, 300, 400]:
+            for t in list(range(13, 26)) + [40, 60, 100, 150, 200, 300, 400]:
                 self.play(Transform(cur, state(t)), run_time=0.22 if t < 26 else 0.6)
             self.play(FadeIn(foot))
         self.wait(0.4)

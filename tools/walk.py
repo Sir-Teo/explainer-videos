@@ -19,6 +19,8 @@ and measured.  What is listed, with the seconds it stays on screen:
 * ``off``: a line, a curve or some dots of a scatter that run out of the chart they are plotted on;
 * ``lost``: points of a scatter left out because the axes do not reach them;
 * ``low``: a chart whose curves never use half of its height: the axis is wrong for what it shows;
+* ``bare``: axes with nothing plotted in them for twenty seconds or more;
+* ``brief``: a sentence taken away before it can be read;
 * ``empty``: narration over an empty frame;
 * ``still``: nothing at all moves for twenty seconds or more.
 
@@ -95,7 +97,8 @@ def look(scene, view) -> list[tuple]:
                 shapes.append((order, m, box(m), fill, line))
         if isinstance(m, Axes) and len(m.submobjects) >= 2:
             a, b = box(m[0]), box(m[1])
-            charts.append((order, (min(a[0], b[0]), max(a[1], b[1]), min(a[2], b[2]), max(a[3], b[3]))))
+            if a is not None and b is not None:
+                charts.append((order, (min(a[0], b[0]), max(a[1], b[1]), min(a[2], b[2]), max(a[3], b[3]))))
         elif len(m.submobjects) >= 5 and all(isinstance(d, Dot) for d in m.submobjects):
             clouds.append(np.array([d.get_center()[:2] for d in m.submobjects if d.get_fill_opacity() > 0.3]))
         for s in sorted(m.submobjects, key=lambda s: getattr(s, "z_index", 0)):
@@ -191,7 +194,7 @@ def look(scene, view) -> list[tuple]:
             return np.max([a0 - p[:, 0], p[:, 0] - a1, b0 - p[:, 1], p[:, 1] - b1], axis=0)
 
         for o, m, s, fill, line in shapes:
-            if line <= 0.3 or fill > 0.3 or s[1] - s[0] < 0.15 or s[3] - s[2] < 0.15:
+            if line <= 0.3 or fill > 0.3 or s[1] - s[0] < 0.15 or s[3] - s[2] < 0.15 or type(m).__name__.endswith("Rectangle"):
                 continue        # nothing, a filled shape, or a level or upright line: a reference, a leader, an axis
             if s[1] <= a0 or s[0] >= a1 or s[3] <= b0 or s[2] >= b1 or (s[0] < a0 and s[1] > a1 and s[2] < b0 and s[3] > b1):
                 continue
@@ -209,7 +212,7 @@ def look(scene, view) -> list[tuple]:
 
 def filled(scene) -> dict:
     """{chart: (lowest, highest)} for what is drawn in each chart, as shares of its height: a chart whose curves keep to
-    the bottom half has the wrong axis."""
+    the bottom half has the wrong axis.  ``None`` for one with nothing in it yet."""
     from manim import Axes, VMobject
 
     from explainer.director import box, is_text
@@ -221,6 +224,8 @@ def filled(scene) -> dict:
             return
         if isinstance(m, Axes) and len(m.submobjects) >= 2:
             a, b = box(m[0]), box(m[1])
+            if a is None or b is None:
+                return
             c = tuple(round(float(v), 2) for v in (min(a[0], b[0]), max(a[1], b[1]), min(a[2], b[2]), max(a[3], b[3])))
             if c[1] - c[0] > 2 and c[3] - c[2] > 1.2:
                 charts[c] = None
@@ -238,7 +243,7 @@ def filled(scene) -> dict:
         on = [s for s in marks if s[0] > a0 - 0.2 and s[1] < a1 + 0.2 and s[2] > b0 - 0.2 and s[3] < b1 + 0.2 and s[0] < a1 and s[2] < b1]
         if on:
             charts[c] = (min(s[2] for s in on) - b0) / (b1 - b0), (max(s[3] for s in on) - b0) / (b1 - b0)
-    return {c: v for c, v in charts.items() if v}
+    return charts
 
 
 # ------------------------------------------------------------------------------------------------------- one scene
@@ -324,7 +329,9 @@ def _walk(film, module, cls, got):
     shots.mkdir(parents=True, exist_ok=True)
     seen: dict = {}
     charts: dict = {}
-    state = {"still": 0.0, "last": None, "n": 0, "depth": 0, "beat": 0}
+    words: dict = {}
+    bare: dict = {}
+    state = {"still": 0.0, "last": None, "n": 0, "depth": 0, "beat": 0, "bare": []}
 
     def finger(scene):
         frame = getattr(scene.camera, "frame", None)
@@ -350,6 +357,12 @@ def _walk(film, module, cls, got):
             if state["depth"] or dt <= 0:
                 return r
             waits = all(type(a).__name__ == "Wait" for a in anims)
+            self._walk_words()
+            if state["bare"] and not waits:         # is one of them filled now?
+                now = filled(self)
+                state["bare"] = [b for b in state["bare"] if now.get(b[2], 0) is None]
+            for b in state["bare"]:
+                b[0] += dt
             if not waits:
                 state["still"] = 0.0
                 return r
@@ -374,7 +387,31 @@ def _walk(film, module, cls, got):
                 state["still"] = 0.0
             return anim
 
+        def _walk_words(self):          # when each sentence on the screen came
+            from explainer.director import is_text
+
+            now = self.renderer.time
+
+            def walk(m):
+                if is_text(m):
+                    said = str(getattr(m, "tex_string", "") or getattr(m, "text", ""))
+                    if len(said.split()) >= 5 and any(g.get_fill_opacity() > 0.05 for g in m.family_members_with_points()[:3]):
+                        words.setdefault(said, now)     # dimmed while it is said large, it still counts
+                    return
+                for x in m.submobjects:
+                    walk(x)
+
+            for m in [*self.mobjects, *((getattr(self, "_big", None) or (0, []))[1])]:      # or said large in its stead
+                walk(m)
+
         def clear_scene(self, *a, **k):
+            self._walk_words()
+            for said, since in words.items():
+                n, up = len(said.split()), max(self.renderer.time, getattr(self, "_read_by", 0.0)) - since    # the director waits
+                if up < min(2.0, 0.5 + 0.15 * n) - 0.2:
+                    got["faults"].append(["brief", said[:70], n, self._walk_where(), round(up, 1)])
+            words.clear()
+            state["bare"] = []
             r = super().clear_scene(*a, **k)
             state["beat"] += 1
             return r
@@ -396,7 +433,12 @@ def _walk(film, module, cls, got):
             if key == state["last"]:
                 return
             state["last"] = key
-            for c, (lo, hi) in filled(self).items():
+            state["bare"] = []
+            for c, used in filled(self).items():
+                if used is None:
+                    state["bare"].append(bare.setdefault((state["beat"], c), [0.0, self._walk_where(), c]))
+                    continue
+                lo, hi = used
                 old = charts.setdefault((state["beat"], c), [lo, hi, self._walk_where(), 0.0])
                 old[0], old[1], old[3] = min(old[0], lo), max(old[1], hi), old[3] + dt
             try:
@@ -451,6 +493,9 @@ def _walk(film, module, cls, got):
     s.setup()
     s.construct()
     got["seconds"] = round(renderer.time, 1)
+    for up, where, _ in bare.values():
+        if up > 20:
+            got["faults"].append(["bare", "a chart with nothing in it", 0, where, round(up, 1)])
     for lo, hi, where, held_for in charts.values():
         if hi < 0.5 or hi - max(lo, 0) < 0.3:       # half the chart or more is never used
             got["faults"].append(["low", f"{100 * max(lo, 0):.0f}-{100 * hi:.0f}% of the height", round(float(hi - lo), 2), where, round(held_for, 1)])
@@ -526,7 +571,7 @@ def sheet(film: str, scenes: list[dict], cols: int = 10) -> None:
 
 
 def report(names, kinds=None, limit=40) -> None:
-    order = {"crash": 0, "measure": 0.5, "empty": 1, "clash": 2, "under": 2.5, "over": 2.6, "cut": 3, "faint": 4, "struck": 5, "off": 5.5, "lost": 5.6, "low": 5.7, "still": 6}
+    order = {"crash": 0, "measure": 0.5, "empty": 1, "clash": 2, "under": 2.5, "over": 2.6, "cut": 3, "faint": 4, "struck": 5, "off": 5.5, "lost": 5.6, "low": 5.7, "brief": 5.8, "bare": 5.9, "still": 6}
     rows, n = [], {}
     for film in films(names):
         p = OUT / f"{film}.json"
