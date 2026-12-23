@@ -38,7 +38,7 @@ class Practice(VoiceoverScene):
     def called(self):
         c = calls.CALLS["rajan_2005"]
         cc = call_card(tex_safe(c.who), c.when, tex_safe(c.said), tex_safe(c.outcome), c.verdict, width=12.6,
-                       font_size=18).move_to(UP * 0.3)
+                       font_size=18, tall=4.4).move_to(UP * 0.3)
         tag = published_tag(r"Rajan, \ Jackson Hole symposium (2005), \ NBER WP 11728", corner=DR, font_size=12)
         foot = label(r"the call was about incentives and liquidity, \ not housing or a date: \ the right kind of "
                      r"warning, \ and the hard kind to act on", font_size=20, color=GREY_A).to_edge(DOWN, buff=0.75)

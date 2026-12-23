@@ -52,7 +52,7 @@ class Practice(VoiceoverScene):
                        rf"1989--2009: \ imports rose relative to GDP in 20 of 21 industries, \ by a median "
                        rf"{n['median_actual']:.0f}\%, \ most in tobacco (+576\%), \ chemicals (+219\%) \ and "
                        r"beverages (+189\%); \ weighted correlation of forecast and outcome: \ $-0.12$",
-                       c.verdict, width=12.4, font_size=23).move_to(UP * 0.6)
+                       c.verdict, width=12.4, font_size=23, tall=4.4).move_to(UP * 0.6)
         q = label(r"``if we look at the correlations of what we predicted with what happened, \\ they average about "
                   r"zero'' \ \ --- Timothy Kehoe, \ who had worked on the model", font_size=22,
                   color=E.ACCENT).to_edge(DOWN, buff=0.55)

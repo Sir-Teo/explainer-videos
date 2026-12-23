@@ -124,7 +124,7 @@ class LevelK(VoiceoverScene):
                        rf"Nagel's first rounds: \ an average of {nz['mean']:.2f}, \ a winning target near "
                        rf"{g['nagel_target']:.0f}; \ the Financial Times (1997): \ average {ft['mean']:.1f}, \ winning "
                        rf"number {ft['winner']:.0f}",
-                       c.verdict, width=12.4, font_size=23).move_to(UP * 0.6)
+                       c.verdict, width=12.4, font_size=23, tall=4.4).move_to(UP * 0.6)
         q = label(r"but played again, \ choices fall round by round toward 0: \\ equilibrium describes where "
                   r"learning goes, \ not where it starts", font_size=23, color=E.ACCENT).to_edge(DOWN, buff=0.55)
         tag = published_tag(r"Nagel, AER 85(5) (1995); \ Thaler's FT contest (1997)", corner=DR, font_size=13)

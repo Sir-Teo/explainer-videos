@@ -77,7 +77,7 @@ class Practice(VoiceoverScene):
         c = calls.CALLS["millercoors_2008"]
         Mc = tables.MILLERCOORS.data
         cc = call_card(tex_safe(c.who), c.when, tex_safe(c.said), tex_safe(c.outcome), c.verdict, width=12.6,
-                       font_size=20)
+                       font_size=20, tall=4.2)
         tag = published_tag(tables.MILLERCOORS.tag, corner=DR, font_size=11)
         with self.voiceover(
             "Called it? <bookmark mark='a'/> In June 2008 the Department of Justice let SABMiller and Molson Coors "

@@ -53,7 +53,7 @@ class EastAsia(VoiceoverScene):
     def call(self):
         c = calls.CALLS["samuelson_soviet"]
         cc = call_card(tex_safe(c.who), c.when, tex_safe(c.said), tex_safe(c.outcome), c.verdict, width=12.4,
-                       font_size=21).move_to(UP * 0.1)
+                       font_size=21, tall=4.4).move_to(UP * 0.1)
         tag = published_tag(r"Levy and Peart, J.\ Econ.\ Behavior \& Organization 78(1--2) (2011): \ 110--125",
                             corner=DR, font_size=12)
         with self.voiceover(

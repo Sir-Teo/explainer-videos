@@ -39,7 +39,7 @@ class Practice(VoiceoverScene):
         c = calls.CALLS["cairncross_1997"]
         W = load("wfh")
         cc = call_card(tex_safe(c.who), c.when, tex_safe(c.said), tex_safe(c.outcome), c.verdict, width=12.6,
-                       font_size=17).move_to(UP * 0.3)
+                       font_size=17, tall=4.4).move_to(UP * 0.3)
         tag = published_tag(r"Cairncross (1997); \ Barrero, \ Bloom and Davis, \ via FRED", corner=DR, font_size=12)
         foot = label(r"cheaper communication made the best places more valuable, \ not less", font_size=20,
                      color=GREY_A).to_edge(DOWN, buff=0.7)

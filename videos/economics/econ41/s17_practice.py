@@ -90,7 +90,7 @@ class Practice(VoiceoverScene):
         c = calls.CALLS["tcja_2017"]
         R = load("receipts")
         cc = call_card(tex_safe(c.who), c.when, tex_safe(c.said), tex_safe(c.outcome), c.verdict, width=12.6,
-                       font_size=21)
+                       font_size=21, tall=4.2)
         foot = label(rf"federal receipts: \ {R['r2017']:.1f}\% of GDP in 2017, \ {R['r2018']:.1f}\% in 2018, \ "
                      rf"{R['r2019']:.1f}\% in 2019; \ CBO: \ +\${R['cbo']['cbo_total']} trillion to deficits, "
                      r"2018--28", font_size=18, color=GREY_A).to_edge(DOWN, buff=0.5)

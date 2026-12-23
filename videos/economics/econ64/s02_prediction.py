@@ -91,7 +91,7 @@ class Prediction(VoiceoverScene):
     def called(self):
         c = calls.CALLS["meehl_1954"]
         cc = call_card(tex_safe(c.who), c.when, tex_safe(c.said), tex_safe(c.outcome), c.verdict, width=12.6,
-                       font_size=17)
+                       font_size=17, tall=4.4)
         cc.move_to(UP * 0.6)
         lesson = label(r"seventy years on: \ the formula usually wins, \ unless the expert sees what it cannot",
                        font_size=21, color=E.ACCENT).next_to(cc, DOWN, buff=0.55)

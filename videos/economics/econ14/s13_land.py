@@ -100,12 +100,12 @@ class Land(VoiceoverScene):
         c1 = study_card(r"Owned plots and sharecropped ones", r"Radwan Shaban, \ 1987", [
             (r"compared", r"the same households' own plots with the plots they sharecropped, in Indian villages"),
             (r"found", r"less output and fewer inputs on the sharecropped plots"),
-        ], design="regression", width=6.2, font_size=21)
+        ], design="regression", width=6.2, font_size=21, tall=4.4)
         c2 = study_card(r"Operation Barga, \ West Bengal", r"Banerjee, Gertler and Ghatak, \ 2002", [
             (r"the reform", r"from 1978, sharecroppers registered: secure tenure, and a floor on their share"),
             (r"found", rf"about {100 * tn['barga_share_of_growth']:.0f}\% of the state's later growth in farm "
                        r"productivity"),
-        ], design="DiD", width=6.2, font_size=21)
+        ], design="DiD", width=6.2, font_size=21, tall=4.4)
         VGroup(c1, c2).arrange(RIGHT, buff=0.35, aligned_edge=UP).move_to(UP * 0.6)
         foot = label(r"security and a larger share: \ more effort, \ and investment in the land", font_size=23,
                      color=E.ACCENT).to_edge(DOWN, buff=0.6)

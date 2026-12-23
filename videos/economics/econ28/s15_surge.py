@@ -118,7 +118,7 @@ class Surge(VoiceoverScene):
     def called(self):
         c = calls.CALLS["team_transitory"]
         cc = call_card(tex_safe(c.who), c.when, tex_safe(c.said), tex_safe(c.outcome), c.verdict, width=12.4,
-                       font_size=19).move_to(UP * 0.1)
+                       font_size=19, tall=4.4).move_to(UP * 0.1)
         tag = published_tag(r"Federal Reserve, \ press conference, \ 16 June 2021; \ BEA: \ PCE prices, \ via FRED",
                             corner=DR, font_size=12)
         T = load("transitory")

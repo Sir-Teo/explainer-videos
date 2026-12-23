@@ -69,12 +69,12 @@ class Backfire(VoiceoverScene):
             (r"unpaid", rf"{100 * cr['accept_unpaid']:.1f}\% yes"),
             (r"paid", rf"offered \${cr['offers_usd_per_year'][0]:,} to \${cr['offers_usd_per_year'][2]:,} a year "
                       rf"each: {100 * cr['accept_paid']:.1f}\% yes"),
-        ], design="survey", width=6.3, font_size=20)
+        ], design="survey", width=6.3, font_size=20, tall=4.4)
         c2 = study_card(r"Pay enough or don't pay at all", r"Uri Gneezy and Aldo Rustichini, \ 2000", [
             (r"quiz", r"a token payment per right answer: fewer right than with no pay at all"),
             (r"collecting", r"students collecting for charity: a 1\% commission raised less than none"),
             (r"more pay", r"a larger payment beat the token one"),
-        ], design="RCT", width=6.3, font_size=20)
+        ], design="RCT", width=6.3, font_size=20, tall=4.4)
         VGroup(c1, c2).arrange(RIGHT, buff=0.3, aligned_edge=UP).move_to(UP * 0.5)
         foot = label(r"a small payment can do worse than none: \ it changes what the act means", font_size=23,
                      color=E.ACCENT).to_edge(DOWN, buff=0.6)

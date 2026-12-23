@@ -47,7 +47,7 @@ class Frontier(VoiceoverScene):
                         [(r"what", r"pricing software became widely available to German petrol stations in 2017"),
                          (r"found", r"margins rose, \ but only where a station had competitors"),
                          (r"and", r"in markets with two or three stations, \ only when all of them adopted it")],
-                        design="DiD", width=11.0, font_size=23).move_to(UP * 0.1)
+                        design="DiD", width=11.0, font_size=23, tall=4.4).move_to(UP * 0.1)
         src = published_tag(r"\emph{Journal of Political Economy} 132(3), 2024", corner=DR, font_size=16)
         with self.voiceover(
             "Is it happening outside the laboratory? <bookmark mark='a'/> When pricing software became widely "

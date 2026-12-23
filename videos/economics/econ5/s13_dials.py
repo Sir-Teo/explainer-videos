@@ -85,7 +85,7 @@ class Dials(VoiceoverScene):
         cc = call_card(r"BART's share of Bay Area work trips", c.when,
                        rf"McFadden's logit model of travellers' choices: \ {100 * t['mcfadden']:.1f}\% \ (the official "
                        rf"projection: \ about {100 * t['official']:.0f}\%)", rf"{t['year_actual']}: \ "
-                       rf"{100 * t['actual']:.1f}\%", c.verdict, width=11.6, font_size=25).move_to(UP * 0.9)
+                       rf"{100 * t['actual']:.1f}\%", c.verdict, width=11.6, font_size=25, tall=3.5).move_to(UP * 0.9)
         rows = VGroup(
             label(r"choices modelled as a random utility: \ each traveller's ranking has a part \\ the analyst sees "
                   r"(time, cost) and a part they don't", font_size=24),

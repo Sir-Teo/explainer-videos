@@ -64,7 +64,7 @@ class Practice(VoiceoverScene):
         c = calls.CALLS["ss_1983"]
         S = tables.SS_1983.data
         cc = call_card(tex_safe(c.who), c.when, tex_safe(c.said), tex_safe(c.outcome), c.verdict, width=12.6,
-                       font_size=21)
+                       font_size=21, tall=4.2)
         foot = label(rf"75 years from 1983: \ 2058; \ the trust funds' projected end: \ {S['now']}", font_size=19,
                      color=GREY_A).to_edge(DOWN, buff=0.5)
         tag = published_tag(tables.SS_1983.tag + r"; \ SSA (2025)", corner=DR, font_size=12)

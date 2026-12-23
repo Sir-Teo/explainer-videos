@@ -28,13 +28,13 @@ class Evidence(VoiceoverScene):
                          (r"compared", r"parents with and without children, \ before and after"),
                          (r"found", rf"child poverty (SPM) {T['spm_2020']}\% $\to$ {T['spm_2021']}\%; \ work: \ "
                                     r"effects very small, \ of either sign, \ insignificant")],
-                        design="DiD", width=6.3, font_size=19)
+                        design="DiD", width=6.3, font_size=19, tall=4.4)
         c2 = study_card(r"Canada's Child Benefit, \ 2016", r"Baker, Messacar and Stabile (2023)",
                         [(r"varied", r"a larger, \ income-tested, \ permanent benefit"),
                          (r"compared", r"families by how much their benefit rose"),
                          (r"found", rf"poverty about {A['ccb_single']}\% lower for single mothers, \ "
                                     rf"{A['ccb_two']}\% for couples, \ by 2018; \ no sign of less work")],
-                        design="DiD", width=6.3, font_size=19)
+                        design="DiD", width=6.3, font_size=19, tall=4.4)
         VGroup(c1, c2).arrange(RIGHT, buff=0.3, aligned_edge=UP).move_to(UP * 0.2)
         head = label(r"poverty and work", font_size=28, color=E.ACCENT).to_edge(UP, buff=0.45)
         tag = published_tag(r"Ananat et al., \ NBER WP 29823 (2022); \ Baker, Messacar and Stabile, \ JOLE (2023)",
@@ -69,12 +69,12 @@ class Evidence(VoiceoverScene):
                          (r"compared", rf"{A['boys']:,} sons of accepted and rejected mothers".replace(",", "{,}")),
                          (r"found", r"about a year longer life, \ a third of a year more school, \ higher adult "
                                     r"income")],
-                        design="regression", width=6.3, font_size=19)
+                        design="regression", width=6.3, font_size=19, tall=4.4)
         c2 = study_card(r"Canada's child benefits", r"Milligan and Stabile (2011)",
                         [(r"varied", r"benefits that differed across provinces, \ years and family types"),
                          (r"compared", r"children by the benefit their family could get"),
                          (r"found", r"higher test scores; \ better maternal health and mental health")],
-                        design="IV", width=6.3, font_size=19)
+                        design="IV", width=6.3, font_size=19, tall=4.4)
         VGroup(c1, c2).arrange(RIGHT, buff=0.3, aligned_edge=UP).move_to(UP * 0.2)
         head = label(r"the long run", font_size=28, color=E.ACCENT).to_edge(UP, buff=0.45)
         caveat = label(r"the long run is where the value lies, \ and where the evidence is oldest and thinnest",
@@ -113,7 +113,7 @@ class Evidence(VoiceoverScene):
                                      r"to the end of the phase-in and to the added income"),
                         (r"found", rf"about {A['exits']} million working parents ({A['exit_share']}\%) leave work; "
                                    rf"\ child poverty falls by at most {A['max_cut']}\%")],
-                       design="calibration", width=9.4, font_size=20).move_to(UP * 0.6)
+                       design="calibration", width=9.4, font_size=20, tall=4.4).move_to(UP * 0.6)
         why = VGroup(
             label(r"not a measurement: \ a model with borrowed elasticities", font_size=21, color=GREY_A),
             label(r"but it asks the right question: \ what would a permanent policy do?", font_size=21,

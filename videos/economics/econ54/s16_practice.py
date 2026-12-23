@@ -43,7 +43,7 @@ class Practice(VoiceoverScene):
     def called(self):
         c = calls.CALLS["google_flu"]
         cc = call_card(tex_safe(c.who), c.when, tex_safe(c.said), tex_safe(c.outcome), c.verdict, width=12.6,
-                       font_size=17)
+                       font_size=17, tall=3.5)
         cc.move_to(UP * 1.0)
         lesson = VGroup(
             label(r"a pattern with no model of why people search: \ it broke when the searching changed",

@@ -207,7 +207,7 @@ class AdWork(VoiceoverScene):
     def called(self):
         c = calls.CALLS["adwords_roi"]
         cc = call_card(tex_safe(c.who), c.when, tex_safe(c.said), tex_safe(c.outcome).replace("-", "{-}"),
-                       c.verdict, width=12.6, font_size=17)
+                       c.verdict, width=12.6, font_size=17, tall=4.4)
         cc.move_to(UP * 0.6)
         lesson = label(r"the sales that come through an ad are not the sales the ad causes", font_size=22,
                        color=E.ACCENT).next_to(cc, DOWN, buff=0.55)

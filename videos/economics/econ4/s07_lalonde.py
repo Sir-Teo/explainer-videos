@@ -187,7 +187,7 @@ class LaLonde(VoiceoverScene):
         cc = call_card(r"the standard non-experimental evaluation", c.when,
                        r"a survey comparison group, regression-adjusted: \ $-\$8{,}067$",
                        r"the lottery: \ $+\$886$; \ most methods missed it, \ and their tests could not tell",
-                       c.verdict, width=11.6, font_size=25).move_to(UP * 0.2)
+                       c.verdict, width=11.6, font_size=25, tall=4.4).move_to(UP * 0.2)
         nxt = label(r"what came next: \ find the lotteries the world runs anyway", font_size=27, color=E.ACCENT)
         nxt.to_edge(DOWN, buff=0.6)
         with self.voiceover(

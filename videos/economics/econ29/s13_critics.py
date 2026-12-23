@@ -153,7 +153,7 @@ class Critics(VoiceoverScene):
     def called(self):
         c = calls.CALLS["prescott_75"]
         cc = call_card(tex_safe(c.who), c.when, tex_safe(c.said), tex_safe(c.outcome), c.verdict, width=12.6,
-                       font_size=16).move_to(UP * 0.05)
+                       font_size=16, tall=4.4).move_to(UP * 0.05)
         tag = published_tag(r"Prescott (1986); \ Gal\'i (1999); \ Christiano, \ Eichenbaum and Vigfusson (2003); \ "
                             r"Basu, \ Fernald and Kimball (2006); \ Fernald (2007)", corner=DR, font_size=12)
         with self.voiceover(

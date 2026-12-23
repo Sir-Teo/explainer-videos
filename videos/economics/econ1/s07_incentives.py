@@ -46,7 +46,7 @@ class Incentives(VoiceoverScene):
                                      r"per child for picking up 10 minutes late, in 6 centres chosen at random"),
                          (r"controls", r"the other 4 centres: no fine"),
                          (r"then", r"week 17: the fine removed, with no explanation")],
-                        design="RCT", width=9.4, font_size=24).move_to(UP * 0.5)
+                        design="RCT", width=9.4, font_size=24, tall=4.4).move_to(UP * 0.5)
         pp = pause_card(r"Late pick-ups in the fined centres: \ fewer, the same, or more?", color=E.ACCENT,
                         width=8.6).next_to(sc, DOWN, buff=0.45)
         src = published_tag(tables.GNEEZY_RUSTICHINI_2000.tag, corner=DR, font_size=17)

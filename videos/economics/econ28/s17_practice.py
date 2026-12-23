@@ -50,7 +50,7 @@ class Practice(VoiceoverScene):
     def called(self):
         c = calls.CALLS["friedman_1967"]
         cc = call_card(tex_safe(c.who), c.when, tex_safe(c.said), tex_safe(c.outcome), c.verdict, width=12.4,
-                       font_size=19).move_to(UP * 0.1)
+                       font_size=19, tall=4.4).move_to(UP * 0.1)
         tag = published_tag(r"Friedman, \ AER 58(1) (1968); \ BLS via FRED", corner=DR, font_size=12)
         with self.voiceover(
             "And the forecast this part began with. Called it? <bookmark mark='a'/> In December 1967, Friedman "

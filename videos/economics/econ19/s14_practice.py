@@ -25,7 +25,7 @@ class Practice(VoiceoverScene):
                        rf"the world's population passed {e['pop_2022'] / 1e9:.0f} billion in 2022 and food per person "
                        r"rose; \ the famines since, \ terrible as they were, \ killed far fewer, \ and most were made "
                        r"by war and policy",
-                       c.verdict, width=12.4, font_size=23).move_to(UP * 0.5)
+                       c.verdict, width=12.4, font_size=23, tall=4.4).move_to(UP * 0.5)
         q = label(r"Malthus's arithmetic, \ applied just as fertility began to fall and yields to soar",
                   font_size=22, color=E.ACCENT).to_edge(DOWN, buff=0.6)
         tag = published_tag(r"Ehrlich (1968), \ prologue; \ UN, \emph{World Population Prospects}", corner=DR,

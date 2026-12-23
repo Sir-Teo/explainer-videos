@@ -46,7 +46,7 @@ class Critics(VoiceoverScene):
     def called(self):
         c = calls.CALLS["keynes_peace"]
         cc = call_card(tex_safe(c.who), c.when, tex_safe(c.said), tex_safe(c.outcome), c.verdict, width=12.4,
-                       font_size=18).move_to(UP * 0.1)
+                       font_size=18, tall=4.4).move_to(UP * 0.1)
         tag = published_tag(r"Keynes (1919), \ ch.\ 6; \ Mantoux (1946); \ Clavin, \ Corsetti, \ Obstfeld and Tooze "
                             r"(eds., \ 2023)", corner=DR, font_size=12)
         with self.voiceover(

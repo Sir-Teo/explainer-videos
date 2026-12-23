@@ -67,13 +67,13 @@ class Failures(VoiceoverScene):
                           [(r"design", r"students bid for cash prizes with values drawn at random"),
                            (r"found", r"bids above the risk-neutral equilibrium, \ for most bidders"),
                            (r"read", r"consistent with risk aversion, though not only with it")],
-                          design="lab", width=6.0, font_size=20)
+                          design="lab", width=6.0, font_size=20, tall=4.4)
         right = study_card(r"Second-price auctions in the laboratory", r"Kagel, Harstad and Levin (1987); \ Kagel "
                            r"and Levin (1993)",
                            [(r"design", r"the same, \ with Vickrey's rule, and with the English clock"),
                             (r"found", r"sealed: \ many bids above value, and it persists"),
                             (r"found", r"English clock: \ close to value, and quickly")],
-                           design="lab", width=6.0, font_size=20)
+                           design="lab", width=6.0, font_size=20, tall=4.4)
         VGroup(left, right).arrange(RIGHT, buff=0.4, aligned_edge=UP).move_to(UP * 0.4)
         foot = VGroup(
             label(r"a dominant strategy on paper is not always obvious in practice; \ the clock makes it obvious",

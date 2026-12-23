@@ -24,13 +24,13 @@ class Frontier(VoiceoverScene):
                         (r"missing", r"as much as \$800 billion of US investment a year (2003), \ more than "
                                      r"\$3 trillion of capital"),
                         (r"so what", r"counted, output per worker grows faster, \ and labour's share falls")],
-                       design="calibration", width=6.5, font_size=22),
+                       design="calibration", width=6.5, font_size=22, tall=4.4),
             study_card(r"Free and new goods", r"the AI question",
                        [(r"what", r"a chatbot's answer, \ a free translation, \ a map"),
                         (r"in GDP", r"the subscriptions and the advertising; \ the answers themselves, \ at a price "
                                     r"of zero"),
                         (r"open", r"how to price a product that did not exist last year")],
-                       design="survey", width=6.5, font_size=22, color=E.PRED),
+                       design="survey", width=6.5, font_size=22, color=E.PRED, tall=4.4),
         ).arrange(RIGHT, buff=0.3).move_to(UP * 0.4)
         rd = label(r"research and development: \ counted as investment in the US accounts since 2013", font_size=23,
                    color=E.ACCENT).to_edge(DOWN, buff=0.6)

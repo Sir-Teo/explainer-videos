@@ -125,7 +125,7 @@ class Collusion(VoiceoverScene):
                        r"cartels are undone by secret price cuts: \ cheating that goes undetected is what breaks them",
                        r"Levenstein and Suslow's survey (2006): \ cheating or weak monitoring breaks cartels "
                        r"occasionally; \ entry and quarrels among members, \ most often; \ many cartels last for "
-                       r"years", c.verdict, width=12.4, font_size=23).move_to(UP * 0.6)
+                       r"years", c.verdict, width=12.4, font_size=23, tall=4.4).move_to(UP * 0.6)
         q = label(r"newcomers and quarrels ended more cartels than secret cuts; \ then there is the law", font_size=24,
                   color=E.ACCENT).to_edge(DOWN, buff=0.6)
         tag = published_tag(r"Levenstein and Suslow, JEL 44(1) (2006)", corner=DR, font_size=13)

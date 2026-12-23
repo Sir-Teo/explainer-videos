@@ -184,7 +184,7 @@ class Converge(VoiceoverScene):
         c = calls.CALLS["smith_1956"]
         cc = call_card(r"Vernon Smith", c.when, r"the competitive model will fail to predict the outcome",
                        r"the market converged to near the predicted price and quantity, \ and lopsided markets "
-                       r"converged too", c.verdict, width=11.4, font_size=26).move_to(UP * 0.5)
+                       r"converged too", c.verdict, width=11.4, font_size=26, tall=4.4).move_to(UP * 0.5)
         after = label(r"the start of experimental economics: \ Nobel prize, 2002", font_size=26, color=GREY_A)
         after.next_to(cc, DOWN, buff=0.5)
         src = published_tag(r"Smith (1962), \emph{JPE} 70: 111--137; \ Smith, Nobel autobiography (2002)", corner=DR,

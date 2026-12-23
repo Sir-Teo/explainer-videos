@@ -265,7 +265,7 @@ class Engel(VoiceoverScene):
                        rf"as real spending per head grew {e['real_ratio']:.1f}-fold; \ 2024: \ poorest fifth "
                        rf"{100 * e['quintile_share']['lowest']:.0f}\% of income, \ richest "
                        rf"{100 * e['quintile_share']['highest']:.1f}\%", c.verdict, width=12.0,
-                       font_size=25).move_to(UP * 0.4)
+                       font_size=25, tall=4.4).move_to(UP * 0.4)
         foot = label(r"the oldest regularity in empirical economics, \ and still true", font_size=26,
                      color=E.ACCENT).to_edge(DOWN, buff=0.6)
         tag = published_tag(r"Engel (1857) via Zimmerman (1932); BEA via FRED; USDA ERS", corner=DR, font_size=13)

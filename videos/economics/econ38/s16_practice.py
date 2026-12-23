@@ -37,7 +37,7 @@ class Practice(VoiceoverScene):
     def called(self):
         c = calls.CALLS["survey_1979"]
         cc = call_card(tex_safe(c.who), c.when, tex_safe(c.said), tex_safe(c.outcome), c.verdict, width=12.6,
-                       font_size=17).move_to(UP * 0.3)
+                       font_size=17, tall=4.4).move_to(UP * 0.3)
         tag = published_tag(tables.KEARL_1979.tag + r"; \ Cengiz et al.\ (2019); \ Jardim et al.\ (2022)",
                             corner=DR, font_size=11)
         foot = label(r"the sign was right somewhere; \ the size, \ for moderate minimums, \ was not", font_size=20,

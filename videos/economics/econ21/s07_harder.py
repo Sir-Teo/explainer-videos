@@ -16,7 +16,7 @@ class Harder(VoiceoverScene):
     def call(self):
         c = calls.CALLS["romer_scale"]
         cc = call_card(tex_safe(c.who), c.when, tex_safe(c.said), tex_safe(c.outcome), c.verdict, width=12.4,
-                       font_size=21).move_to(UP * 0.1)
+                       font_size=21, tall=4.4).move_to(UP * 0.1)
         tag = published_tag(r"Romer, JPE 98(5) (1990), \ abstract; \ Jones, QJE 110(2) (1995)", corner=DR,
                             font_size=12)
         with self.voiceover(

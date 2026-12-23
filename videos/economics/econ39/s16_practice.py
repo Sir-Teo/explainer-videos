@@ -68,7 +68,7 @@ class Practice(VoiceoverScene):
         c = calls.CALLS["leontief_1983"]
         L = load("leontief")
         cc = call_card(tex_safe(c.who), c.when, tex_safe(c.said), tex_safe(c.outcome), c.verdict, width=12.6,
-                       font_size=21)
+                       font_size=21, tall=4.2)
         foot = label(rf"prime-age employment: \ {L['epop1983']:.1f}\% in 1983, \ {L['epop2025']:.1f}\% in 2025; \ "
                      rf"the labour share: \ down {100 * (1 - L['ls2025'] / L['ls1983']):.0f}\%", font_size=18,
                      color=GREY_A).to_edge(DOWN, buff=0.5)

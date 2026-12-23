@@ -402,9 +402,18 @@ def flowing(path: VMobject, color, n: int = 6, period: float = 3.0, radius: floa
 # Cards
 # ---------------------------------------------------------------------------
 def study_card(title: str, who: str, rows, design: str = "", width: float = 6.2, font_size=22,
-               color=None) -> VGroup:
+               color=None, tall: float | None = None) -> VGroup:
     """A study: its title, who and when, and rows ``(key, value)``: what varied, the sample, the result.  ``design``
-    (``RCT``, ``IV``, ``DiD``, ...) is shown as a chip in the design's colour."""
+    (``RCT``, ``IV``, ``DiD``, ...) is shown as a chip in the design's colour.  With ``tall`` the type grows from
+    ``font_size``, up to 30, while the card stays that low."""
+    if tall is not None:
+        best = None
+        for fs in range(int(font_size), 31, 2):
+            card = study_card(title, who, rows, design, width, fs, color)
+            if best is not None and (card.height > tall or card.head.width > width - (1.6 if design else 0.8)):
+                break
+            best = card
+        return best
     color = color or DESIGN_COLOR.get(design, E.SOURCE)
     t = wrapped_label(title, width - 0.8, font_size + 4, WHITE)
     w = label(who, font_size=font_size - 4, color=GREY_B)
@@ -555,12 +564,23 @@ def fact_card(statement: str, columns=((r"your guess", None), (r"the data", None
 
 
 def call_card(who: str, when: str, said: str, outcome: str, verdict: str, width: float = 11.0, font_size=24,
-              said_value: Mobject | None = None, outcome_value: Mobject | None = None) -> VGroup:
+              said_value: Mobject | None = None, outcome_value: Mobject | None = None, tall: float | None = None) -> VGroup:
     """Called it?  Who predicted what, when; what happened; and a verdict stamp (``right`` green, ``wrong`` red,
-    ``partly right`` amber)."""
+    ``partly right`` amber).  With ``tall`` the type grows from ``font_size``, up to 30, while the card stays that low."""
+    if tall is not None:
+        best = None
+        for fs in range(int(font_size), 31, 2):
+            card = call_card(who, when, said, outcome, verdict, width, fs, said_value, outcome_value)
+            if best is not None and card.height > tall:
+                break
+            best = card
+        return best
     vcolor = {"right": E.GAIN, "wrong": E.MISS, "partly right": "#F2C14E"}.get(verdict, GREY_B)
     tag = label(r"Called it?", font_size=font_size - 4, color=E.PRED)
     w = label(rf"{who}, \ {when}", font_size=font_size - 2, color=GREY_A)
+    room = width - tag.width - 1.6 - label(verdict, font_size=font_size + 6).width      # up to the stamp in the corner
+    if w.width > room:
+        w.scale(room / w.width)
     head = VGroup(tag, w).arrange(RIGHT, buff=0.3, aligned_edge=DOWN)
     cw = (width - 1.2) / 2
 

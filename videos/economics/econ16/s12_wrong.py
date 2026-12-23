@@ -137,7 +137,7 @@ class Wrong(VoiceoverScene):
                        r"Britain's sale",
                        rf"less than {nl['revenue_bn_eur_below']} billion euros: \ five incumbents for five licences, \ "
                        r"entrants who stayed away; \ Paul Klemperer had warned of it in the Dutch press",
-                       c.verdict, width=12.4, font_size=23).move_to(UP * 0.5)
+                       c.verdict, width=12.4, font_size=23, tall=4.4).move_to(UP * 0.5)
         q = label(r"a design copied from a country with more licences than incumbents, \ into one with as many",
                   font_size=22, color=E.ACCENT).to_edge(DOWN, buff=0.6)
         tag = published_tag(r"Klemperer, EER 46 (2002)", corner=DR, font_size=13)

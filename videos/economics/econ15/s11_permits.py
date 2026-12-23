@@ -151,7 +151,7 @@ class Permits(VoiceoverScene):
                        r"the acid-rain programme's benefits \ would be about equal to its costs",
                        rf"benefits of \${b[0]} to \${b[1]} billion a year \ against costs of \${k[0]} to \${k[1]:.0f} "
                        r"billion; \ more than 95\% of the benefits from cleaner air in people's lungs, \ which "
-                       r"nobody had counted", c.verdict, width=12.4, font_size=23).move_to(UP * 0.6)
+                       r"nobody had counted", c.verdict, width=12.4, font_size=23, tall=4.4).move_to(UP * 0.6)
         q = label(r"the ecological benefits alone \ probably did not cover the costs: \ the health benefits did, \ "
                   r"fifty times over", font_size=22, color=E.ACCENT).to_edge(DOWN, buff=0.6)
         tag = published_tag(r"Portney, JEP 4(4) (1990); \ Schmalensee and Stavins, JEP 27(1) (2013), Table 1",

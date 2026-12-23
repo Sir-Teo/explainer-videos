@@ -144,12 +144,12 @@ class Piece(VoiceoverScene):
         c1 = study_card(r"Tree planters in British Columbia", r"Bruce Shearer, \ 2004", [
             (r"varied", r"planters randomly assigned to piece rates or a daily wage"),
             (r"found", rf"piece rates raised output by about {100 * pr['shearer']:.0f}\%"),
-        ], design="RCT", width=6.2, font_size=21)
+        ], design="RCT", width=6.2, font_size=21, tall=4.4)
         c2 = study_card(r"Fruit pickers on a British farm", r"Bandiera, Barankay and Rasul, \ 2005", [
             (r"varied", r"from pay relative to the others' to a piece rate"),
             (r"found", rf"output at least {100 * pr['bbr']:.0f}\% higher under piece rates"),
             (r"why", r"relative pay: picking fast hurts your friends, so pickers held back"),
-        ], design="DiD", width=6.2, font_size=21)
+        ], design="DiD", width=6.2, font_size=21, tall=4.4)
         VGroup(c1, c2).arrange(RIGHT, buff=0.35, aligned_edge=UP).move_to(UP * 0.5)
         foot = label(r"chapter thirteen puts these on a dial", font_size=22, color=GREY_A).to_edge(DOWN, buff=0.6)
         tag = published_tag(r"Shearer, REStud 71(2) (2004); \ Bandiera, Barankay and Rasul, QJE 120(3) (2005)",

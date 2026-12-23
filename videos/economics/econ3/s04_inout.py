@@ -164,13 +164,13 @@ class InOut(VoiceoverScene):
                                    r"people"),
                         (r"Africa", r"85.8\% of employment"),
                         (r"in GDP", r"estimated, \ but the hardest part to measure")],
-                       design="survey", width=6.5, font_size=24),
+                       design="survey", width=6.5, font_size=24, tall=4.4),
             study_card(r"Free goods", r"Brynjolfsson, Collis and Eggers (2019)",
                        [(r"design", r"large online choice experiments: \ what would you need to be paid to give it "
                                     r"up?"),
                         (r"result", r"the median user needed about \$48 to give up Facebook for a month"),
                         (r"in GDP", r"almost nothing: \ the price is zero")],
-                       design="survey", width=6.5, font_size=24),
+                       design="survey", width=6.5, font_size=24, tall=4.4),
         ).arrange(RIGHT, buff=0.3).move_to(UP * 0.3)
         top = label(r"Two more gaps", font_size=34).to_edge(UP, buff=0.45)
         bottom = label(r"GDP measures market production well, \ and stops at the edge of the market", font_size=26,

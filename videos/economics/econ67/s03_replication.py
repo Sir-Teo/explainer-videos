@@ -109,7 +109,7 @@ class Replication(VoiceoverScene):
         M = load("markets")
         c = calls.CALLS["replication_markets_2016"]
         cc = call_card(tex_safe(c.who), tex_safe(c.when), tex_safe(c.said), tex_safe(c.outcome), c.verdict,
-                       width=12.6, font_size=17)
+                       width=12.6, font_size=17, tall=4.4)
         cc.move_to(UP * 0.5)
         lesson = label(r"crowds of experts knew the field was shaky, \ but not which results", font_size=21,
                        color=E.ACCENT).next_to(cc, DOWN, buff=0.5)

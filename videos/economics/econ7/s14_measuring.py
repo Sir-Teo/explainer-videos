@@ -226,7 +226,7 @@ class Measuring(VoiceoverScene):
                        rf"2009: \ {hp['real']['n']} students bidding real money paid a median \$"
                        rf"{hp['real']['median_bid']:.2f}; \ {hp['hypothetical']['n']} asked hypothetically, \$"
                        rf"{hp['hypothetical']['median_bid']:.2f}; \ cut the game to 3 tosses or to 15, \ and bids "
-                       r"stayed at \$1.50 to \$2", c.verdict, width=12.4, font_size=23).move_to(UP * 1.0)
+                       r"stayed at \$1.50 to \$2", c.verdict, width=12.4, font_size=23, tall=3.5).move_to(UP * 1.0)
         tr = VGroup(label(r"Bernoulli's price at \$1{,}000, \ game cut off after", font_size=21, color=GREY_B))
         for k, v in zip(s["trunc_tosses"], s["trunc_log"]):
             tr.add(label(rf"{k} tosses: \ \${v:.2f}", font_size=21, color=COINC))

@@ -101,7 +101,7 @@ class Kuznets(VoiceoverScene):
         c = calls.CALLS["kuznets_1955"]
         K = load("kuznets")
         cc = call_card(tex_safe(c.who), c.when, tex_safe(c.said), tex_safe(c.outcome), c.verdict, width=12.6,
-                       font_size=21)
+                       font_size=21, tall=4.2)
         foot = label(rf"America's top 10\%: \ {K['top10_1928']:.0f}\% in 1928, \ {K['top10_1970']:.0f}\% in 1970, \ "
                      rf"{K['top10_2022']:.0f}\% in 2022", font_size=18, color=GREY_A).to_edge(DOWN, buff=0.5)
         tag = published_tag(tables.KUZNETS_1955.tag + r"; \ Piketty and Saez", corner=DR, font_size=12)

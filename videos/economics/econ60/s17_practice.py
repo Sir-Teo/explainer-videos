@@ -42,7 +42,7 @@ class Practice(VoiceoverScene):
     def called(self):
         c = calls.CALLS["jcpenney_2012"]
         cc = call_card(tex_safe(c.who), c.when, tex_safe(c.said), tex_safe(c.outcome), c.verdict, width=12.6,
-                       font_size=17)
+                       font_size=17, tall=3.5)
         cc.move_to(UP * 0.9)
         lesson = VGroup(
             label(r"the reference price was part of the product: \ chapter nine", font_size=20, color=BUS),

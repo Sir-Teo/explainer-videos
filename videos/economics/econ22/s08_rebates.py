@@ -105,7 +105,7 @@ class Rebates(VoiceoverScene):
     def call(self):
         c = calls.CALLS["hall_random_walk"]
         cc = call_card(tex_safe(c.who), c.when, tex_safe(c.said), tex_safe(c.outcome), c.verdict, width=12.6,
-                       font_size=20).move_to(UP * 0.1)
+                       font_size=20, tall=4.4).move_to(UP * 0.1)
         tag = published_tag(r"Hall (1978); \ Johnson, Parker and Souleles (2006); \ Hsieh (2003); \ Kueng (2018)",
                             corner=DR, font_size=12)
         with self.voiceover(

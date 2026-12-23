@@ -97,7 +97,7 @@ class Nordhaus(VoiceoverScene):
     def verdict(self):
         c = calls.CALLS["nordhaus_2021"]
         cc = call_card(tex_safe(c.who), c.when, tex_safe(c.said), tex_safe(c.outcome), c.verdict, width=12.6,
-                       font_size=18)
+                       font_size=18, tall=4.2)
         tag = published_tag(r"Nordhaus, \ AEJ: Macro 13(1) (2021)", corner=DL, font_size=12)
         with self.voiceover(
             "Nordhaus's own verdict, on data to the late twenty-tens, was that the singularity is not near. "

@@ -38,7 +38,7 @@ class Practice(VoiceoverScene):
     def called(self):
         c = calls.CALLS["heckscher_ohlin_us"]
         cc = call_card(tex_safe(c.who), c.when, tex_safe(c.said), tex_safe(c.outcome), c.verdict, width=12.6,
-                       font_size=17).move_to(UP * 0.3)
+                       font_size=17, tall=4.4).move_to(UP * 0.3)
         tag = published_tag(r"Ohlin (1933); \ Leontief (1953); \ Leamer, \ \emph{JPE} 88(3) (1980); \ Trefler (1995)",
                             corner=DR, font_size=12)
         foot = label(r"a theory that needed a second ingredient: \ technology differs", font_size=20,

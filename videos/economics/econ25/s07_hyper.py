@@ -119,7 +119,7 @@ class Hyper(VoiceoverScene):
     def called(self):
         c = calls.CALLS["cagan_ceiling"]
         cc = call_card(tex_safe(c.who), c.when, tex_safe(c.said), tex_safe(c.outcome), c.verdict, width=12.4,
-                       font_size=19).move_to(UP * 0.1)
+                       font_size=19, tall=4.4).move_to(UP * 0.1)
         tag = published_tag(r"Cagan (1956), \ as summarized in later work on Cagan's paradox", corner=DR, font_size=12)
         with self.voiceover(
             "Called it? <bookmark mark='a'/> The revenue theory says governments print money to pay their bills, and "

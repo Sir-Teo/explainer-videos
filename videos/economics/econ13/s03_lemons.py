@@ -130,7 +130,7 @@ class Lemons(VoiceoverScene):
                        r"trivial; \ or wrong, \ since if it were right \ no goods could be traded",
                        r"published in 1970; \ one of the most cited papers in economics; \ the 2001 Nobel prize with "
                        r"Spence and Stiglitz; \ used goods trade through the guarantees, \ brands and dealers \ the "
-                       r"paper itself described", c.verdict, width=12.4, font_size=23).move_to(UP * 0.6)
+                       r"paper itself described", c.verdict, width=12.4, font_size=23, tall=4.4).move_to(UP * 0.6)
         q = label(r"lemons markets don't vanish: \ they grow institutions, \ and those cost money", font_size=24,
                   color=E.ACCENT).to_edge(DOWN, buff=0.6)
         tag = published_tag(r"Akerlof, QJE 84(3) (1970); \ the Nobel Foundation (2001)", corner=DR, font_size=13)

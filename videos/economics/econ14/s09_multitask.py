@@ -108,7 +108,7 @@ class Multitask(VoiceoverScene):
                        r"narrow, \ incentives should be weak",
                        rf"after Chicago tied schools' fates to test scores, \ Jacob and Levitt found serious cheating "
                        rf"by teachers or staff \ in at least {100 * jl:.0f} to 5\% of elementary classrooms a year",
-                       c.verdict, width=12.4, font_size=23).move_to(UP * 0.6)
+                       c.verdict, width=12.4, font_size=23, tall=4.4).move_to(UP * 0.6)
         q = label(r"the measure became the task: \ effort went into the score itself", font_size=24,
                   color=E.ACCENT).to_edge(DOWN, buff=0.6)
         tag = published_tag(r"Jacob and Levitt, QJE 118(3) (2003)", corner=DR, font_size=13)

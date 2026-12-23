@@ -100,7 +100,7 @@ class Strategic(VoiceoverScene):
                        r"third parties that can't win",
                        r"every American president since 1853 a Democrat or a Republican; \ but Britain, \ Canada and "
                        r"India keep third and regional parties strong where their voters are concentrated",
-                       c.verdict, width=12.4, font_size=23).move_to(UP * 0.5)
+                       c.verdict, width=12.4, font_size=23, tall=4.4).move_to(UP * 0.5)
         q = label(r"strategic voting in action: \ a vote for a sure loser is wasted, \ so voters and politicians move",
                   font_size=22, color=E.ACCENT).to_edge(DOWN, buff=0.6)
         tag = published_tag(r"Duverger (1951); \ Riker, APSR 76(4) (1982)", corner=DR, font_size=13)

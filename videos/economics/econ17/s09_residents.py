@@ -47,7 +47,7 @@ class Residents(VoiceoverScene):
                        r"abandoned",
                        r"Britain: \ both stable clearinghouses still in use; \ four of six unstable ones abandoned; \ the "
                        r"two survivors each served a single school and hospital", c.verdict, width=12.4,
-                       font_size=23).move_to(UP * 0.5)
+                       font_size=23, tall=4.4).move_to(UP * 0.5)
         q = label(r"in the laboratory too, \ stable clearinghouses kept a market from unravelling, \ and unstable "
                   r"ones did not \ (Kagel and Roth, \ 2000)", font_size=21, color=E.ACCENT).to_edge(DOWN, buff=0.6)
         tag = published_tag(r"Roth, JPE 92(6) (1984); \ AER 81(3) (1991); \ Kagel and Roth, QJE 115(1) (2000)",

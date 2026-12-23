@@ -38,7 +38,7 @@ class Practice(VoiceoverScene):
     def called(self):
         c = calls.CALLS["krugman_1995"]
         cc = call_card(tex_safe(c.who), c.when, tex_safe(c.said), tex_safe(c.outcome), c.verdict, width=12.6,
-                       font_size=17).move_to(UP * 0.3)
+                       font_size=17, tall=4.4).move_to(UP * 0.3)
         tag = published_tag(tables.KRUGMAN_1995.tag + r"; \ Autor, \ Dorn and Hanson (2013)", corner=DR,
                             font_size=12)
         foot = label(r"averages can be right while particular places are devastated", font_size=20,

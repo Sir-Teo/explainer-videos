@@ -15,7 +15,7 @@ class Dials(VoiceoverScene):
     def _show(self, dial, title, lo, hi, ticks, unit, say, marks, fmt="{:.2f}", extra=None):
         head = status_head(dial, title)
         frame, rows = dial_rows(dial, lo, hi, ticks, unit, top=2.1, step=0.55, fmt=fmt)
-        meaning = dial_meaning(dial, frame)
+        meaning = dial_meaning(dial, frame, *(extra or ()))
         tag = published_tag(r"explainer.economics.dials, \ checked 2026-11-20", corner=DR, font_size=12)
         with self.voiceover(say) as vo:
             self.play(FadeIn(head), FadeIn(frame), FadeIn(tag), FadeIn(rows[0]))
