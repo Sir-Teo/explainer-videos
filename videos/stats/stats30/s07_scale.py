@@ -37,6 +37,7 @@ class Scale(StatsScene):
                  xticks=[0, 5, 10, 15, 20, 25, 30], yticks=[], center=[-0.4, 1.55, 0])
         ax = A.ax
         dots = VGroup(*[Dot(ax.c2p(v, 0.3 + 0.12 * (k % 4)), radius=0.07, color=WHITE) for k, v in enumerate(x)])
+        dots[0].wide_shot = True        # the stray reading is far out, and the talk is about it
         rows = fit_rows(VGroup(
             label(rf"{d['n']} determinations; \ one reads 28.95", font_size=24),
             label(rf"mean {d['mean']:.2f}, \ SD {d['sd']:.2f}", font_size=24, color=MEANC),
@@ -196,6 +197,7 @@ class Scale(StatsScene):
                  xticks=[-40, -20, 0, 20, 40], yticks=[], center=[-0.4, 1.0, 0])
         ax = A.ax
         dots = VGroup(*[Dot(ax.c2p(v, 0.0), radius=0.06, color=RES if v <= 0 else WHITE) for v in x])
+        dots[0].wide_shot = True        # the stray reading is far out, and the talk is about it
 
         def band(c, w, y, col, txt):
             return VGroup(Line(ax.c2p(max(c - 3 * w, -50), y), ax.c2p(c + 3 * w, y), color=col, stroke_width=5),
