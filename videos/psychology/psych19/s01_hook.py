@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych19.common import *  # noqa: F403
 from explainer.chapter_art import title_art
 
@@ -106,14 +109,6 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def question(self):
-        head = heading(r"Today: \ how much can you hold in mind, \ and what is the limit made of?")
-        rows = rows_of([
-            (r"how much reaches a brief store, \ and how fast does it fade?", WHITE),
-            (r"why do we forget in seconds: \ time, \ or other memories?", LOST),
-            (r"is the limit a number of slots, \ or a resource spread thinner?", MEM),
-            (r"how does a network of neurons hold a thought for a few seconds?", MODEL),
-            (r"and can the limit be raised by practice, \ as an industry promises?", EXEC),
-        ], 11.8, 30, 0.42).move_to([0, -0.3, 0])
         with self.voiceover(
             "This part is about the small, fast, fragile memory you just used. <bookmark mark='a'/> How much of what "
             "you see reaches a brief store, and how quickly does it fade? <bookmark mark='b'/> Why can you forget a "
@@ -122,10 +117,14 @@ class Hook(VoiceoverScene):
             "hold? <bookmark mark='d'/> How does a network of neurons keep a thought alive once the thing itself is "
             "gone? <bookmark mark='e'/> And can practice raise the limit, as a whole industry has promised?"
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("brain"), B.pic("bucket"), B.say_("?", "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"how much can you hold in mind?"),
+                B.Panel(B.pair(B.pic("eye"), B.pic("decay"), h=2.6, w=3.6, buff=0.7), r"how fast does a glimpse fade?"),
+                B.Panel(B.pair(B.pic("clock"), B.say_(r"or", "#4CD98A"), B.pic("two_crowds"), B.say_("?", "#4CD98A"), h=1.9, w=2.4), r"time, or other memories in the way?"),
+                B.Panel(B.pair(B.pic("tiles"), B.say_(r"or", "#B79CFF"), D.drop(1.8), B.say_("?", "#B79CFF"), h=1.9, w=2.4), r"slots, or something spread thin?"),
+                B.Panel(B.pair(B.pic("neuron"), B.pic("repeat"), h=2.6, w=3.6, buff=0.7), r"how neurons keep a thought alive"),
+                B.Panel(B.pair(B.pic("dumbbell"), B.pic("brain"), B.say_("?", "#48D6C8"), h=2.2, w=3.0, buff=0.6), r"can practice raise the limit?"),
+            ])
         self.clear_scene()
 
     def part(self):

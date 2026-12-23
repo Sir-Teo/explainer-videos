@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.psychology.psych17.common import *  # noqa: F403
@@ -71,18 +74,6 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def equation(self):
-        head = heading(r"1997: \ a recording beside an equation")
-        eq = MathTex(r"\delta_t", r"=", r"r_t", r"+", r"\gamma\,V(s_{t+1})", r"-", r"V(s_t)", font_size=72)
-        eq[0].set_color(DELTA)
-        eq[2].set_color(REWARD)
-        eq[4].set_color(VALUE)
-        eq[6].set_color(VALUE)
-        eq.move_to([0, 1.3, 0])
-        rows = rows_of([
-            (r"the temporal-difference error of reinforcement learning, \ from computer science", WHITE),
-            (r"Schultz, \ Dayan and Montague: \ dopamine neurons report $\delta$", DELTA),
-            (r"Part 16's prediction error, \ with time put back in", YOU),
-        ], 12.0, 30, 0.4).move_to([0, -1.3, 0])
         tag = historical_tag(archive.SCHULTZ_1997.cite)
         with self.voiceover(
             "In 1997 Schultz, with the theorists Peter Dayan and Read Montague, laid those recordings beside an "
@@ -92,20 +83,15 @@ class Hook(VoiceoverScene):
             "recordings falls out of it. <bookmark mark='c'/> It is Part 16's prediction error, with one thing added "
             "back: time."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag), Write(eq))
-            for m, r in zip("abc", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.named(B.pair(B.pic("neuron")), r"a recording", size=40), B.say_(r"$=$", "#5AC8FA"), MathTex(r"\delta", font_size=170, color="#FF9F43"), buff=0.9), r"1997: laid side by side"),
+                B.Panel(MathTex(r"\delta = r + \gamma V_{\text{next}} - V_{\text{now}}", font_size=110, color="#FF9F43"), r"what you got, against what you expected"),
+                B.Panel(B.pair(B.pic("neuron"), B.pic("neuron"), B.pic("neuron"), B.pic("shield_check"), h=1.9, w=2.4), r"all three recordings fall out of it"),
+                B.Panel(B.pair(B.pic("clock"), B.say_(r"$+$", "#B79CFF"), B.pic("explosion"), h=2.2, w=3.0, buff=0.6), r"Part 16's error, with time put back"),
+            ], tag=tag)
         self.clear_scene()
 
     def question(self):
-        head = heading(r"Today: \ learning when the reward comes later")
-        rows = rows_of([
-            (r"how can a brain credit a reward to a cue or an action that came seconds, \ or moves, \ before it?", CUE),
-            (r"is dopamine really the error signal of a learning algorithm?", DELTA),
-            (r"how do animals, \ and people, \ balance trying the new against using what works?", REWARD),
-            (r"and when do we plan, \ with a map of the world, \ instead of repeating what paid?", MB),
-        ], 11.8, 31, 0.45).move_to([0, -0.2, 0])
         with self.voiceover(
             "Part 16 ended with a rule written for trials, as if nothing happened between a cue and its reward. "
             "<bookmark mark='a'/> Real rewards come later: a chess game is won forty moves after the move that "
@@ -115,10 +101,13 @@ class Hook(VoiceoverScene):
             "<bookmark mark='d'/> And when do we plan, using a map of the world, rather than just repeating what "
             "paid off before?"
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("bell_ring"), B.pic("clock"), B.say_("?", "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"a rule with nothing between cue and reward"),
+                B.Panel(B.pair(B.pic("horse"), B.pic("clock"), B.pic("clock"), D.trophy(2.0), h=1.9, w=2.4), r"forty moves later, who gets the credit?"),
+                B.Panel(B.row(B.named(B.pair(D.drop(1.6)), r"dopamine", size=40), B.say_(r"$=$", "#4CD98A"), B.pic("explosion"), B.say_("?", "#4CD98A"), buff=0.9), r"is dopamine really the error signal?"),
+                B.Panel(B.pair(B.pic("compass"), B.say_(r"or", "#B79CFF"), B.pic("repeat"), h=2.2, w=3.0, buff=0.6), r"try something new, or use what works?"),
+                B.Panel(B.pair(B.pic("maze"), B.pic("brain"), h=2.6, w=3.6, buff=0.7), r"when do we plan with a map?"),
+            ])
         self.clear_scene()
 
     def part(self):

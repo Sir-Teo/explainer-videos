@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych17.common import *  # noqa: F403
 
 
@@ -45,26 +48,6 @@ class TD(VoiceoverScene):
         self.clear_scene()
 
     def bellman(self):
-        head = heading(r"Derived: \ from the Bellman equation to the TD error")
-        lines = VGroup(
-            MathTex(r"V(s_t) = \mathbb{E}\big[\,r_t + \gamma\,V(s_{t+1})\,\big]", font_size=44),
-            MathTex(r"\delta_t = r_t + \gamma\,V(s_{t+1}) - V(s_t)", font_size=44, color=DELTA),
-            MathTex(r"V(s_t) \leftarrow V(s_t) + \alpha\,\delta_t", font_size=44),
-        ).arrange(DOWN, buff=0.5, aligned_edge=LEFT).move_to([-3.0, 1.0, 0])
-        notes = VGroup(
-            wrapped_label(r"the sum is the reward now plus the discounted value of the next state", 4.6, 22, GREY_A),
-            wrapped_label(r"if the predictions were right, \ its average would be zero", 4.6, 22, DELTA),
-            wrapped_label(r"so move each prediction toward the next one", 4.6, 22, GREY_A),
-        )
-        for n, l in zip(notes, lines):
-            n.next_to(l, RIGHT, buff=0.5)
-            keep_in_frame(n)
-        rows = rows_of([
-            (r"Richard Bellman, \ 1957: \ a value is the reward now plus the value of what follows", WHITE),
-            (r"Richard Sutton, \ 1988: \ learn from the difference between successive predictions", DELTA),
-            (r"no need to wait for the end: \ each step teaches the step before it", VALUE),
-            (r"the same algorithm learned backgammon, \ and later Go: \ \emph{AI, \ Built}, \ Part 26", REWARD),
-        ], 12.4, 26, 0.3).to_edge(DOWN, buff=0.7)
         with self.voiceover(
             "Now the trick. <bookmark mark='a'/> Pull the first reward out of the sum, and what's left is just gamma "
             "times the value of the next state. So the value of now equals the reward now plus the discounted value "
@@ -78,17 +61,14 @@ class TD(VoiceoverScene):
             "built on it taught itself backgammon to world-class level in the early 1990s, and its descendants "
             "learned Go. AI, Built takes that road in Part 26."
         ) as vo:
-            self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(Write(lines[0]), FadeIn(notes[0]), FadeIn(rows[0]))
-            vo.wait_until("b")
-            self.play(Write(lines[1]), FadeIn(notes[1]))
-            vo.wait_until("c")
-            self.play(Write(lines[2]), FadeIn(notes[2]), FadeIn(rows[1]))
-            vo.wait_until("d")
-            self.play(FadeIn(rows[2]))
-            vo.wait_until("e")
-            self.play(FadeIn(rows[3]))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("light_bulb"), D.gear(), h=2.6, w=3.6, buff=0.7), r"now the trick"),
+                B.Panel(MathTex(r"V_{\text{now}} = r + \gamma V_{\text{next}}", font_size=130, color="#5AC8FA"), r"today is one reward, plus tomorrow"),
+                B.Panel(MathTex(r"\delta = r + \gamma V_{\text{next}} - V_{\text{now}}", font_size=115, color="#FF9F43"), r"right on average means zero difference"),
+                B.Panel(MathTex(r"V_{\text{now}} \leftarrow V_{\text{now}} + \alpha\,\delta", font_size=130, color="#4CD98A"), r"otherwise, move a little toward it"),
+                B.Panel(B.pair(B.pic("steps"), B.pic("clock"), h=2.6, w=3.6, buff=0.7), r"every step teaches the step before"),
+                B.Panel(B.pair(B.pic("robot_head"), B.pic("horse"), D.trophy(2.0), h=2.2, w=3.0, buff=0.6), r"backgammon, and then Go"),
+            ])
         self.clear_scene()
 
     def delay_line(self):

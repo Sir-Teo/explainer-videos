@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych18.common import *  # noqa: F403
 
 INK = {"RED": "#EF6F6C", "GREEN": "#5BD18B", "BLUE": "#7EC8F5", "YELLOW": "#F2C14E"}
@@ -22,24 +25,6 @@ class Control(VoiceoverScene):
         self.clear_scene()
 
     def stroop_demo(self):
-        p = archive.STROOP_1935.data
-        head = heading(r"On you: \ name the ink, \ not the word")
-        neutral = VGroup(*[label(r"XXXX", font_size=40, color=c) for c in ("#5BD18B", "#EF6F6C", "#7EC8F5",
-                                                                             "#F2C14E", "#EF6F6C", "#7EC8F5")])
-        conf = VGroup(*[label(w, font_size=40, color=INK[c]) for w, c in (("RED", "GREEN"), ("BLUE", "YELLOW"),
-                                                                            ("GREEN", "RED"), ("YELLOW", "BLUE"),
-                                                                            ("RED", "BLUE"), ("GREEN", "YELLOW"))])
-        neutral.arrange_in_grid(rows=2, buff=(0.6, 0.35)).move_to([-3.4, 1.4, 0])
-        conf.arrange_in_grid(rows=2, buff=(0.6, 0.35)).move_to([3.4, 1.4, 0])
-        nl = label(r"name these inks", font_size=22, color=GREY_A).next_to(neutral, UP, buff=0.25)
-        cl = label(r"now these", font_size=22, color=GREY_A).next_to(conf, UP, buff=0.25)
-        rows = rows_of([
-            (r"1935: \ John Ridley Stroop times people naming the inks of 100 items", WHITE),
-            (rf"colour words in clashing inks took about {p['extra_seconds']:.0f} s longer than coloured squares: \ "
-             rf"{p['extra_percent']:.0f}\% more", CONFLICT),
-            (r"reading the words aloud, \ ignoring the ink, \ barely slowed at all", CUE),
-            (r"MacLeod, \ 1991: \ over 700 studies; \ among the most reliable effects in psychology", DATA),
-        ], 12.4, 26, 0.3).to_edge(DOWN, buff=0.75)
         tag = historical_tag(archive.STROOP_1935.cite)
         with self.voiceover(
             "Try naming the colours of the inks on the left, out loud if you can. <bookmark mark='a'/> Easy. Now the "
@@ -51,17 +36,14 @@ class Control(VoiceoverScene):
             "mattered. <bookmark mark='e'/> By 1991 Colin MacLeod could review more than seven hundred studies of the "
             "effect. It is among the most reliable findings in all of psychology."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag), FadeIn(neutral), FadeIn(nl))
-            vo.wait_until("a")
-            self.play(FadeIn(conf), FadeIn(cl))
-            vo.wait_until("b")
-            self.play(FadeIn(rows[0]))
-            vo.wait_until("c")
-            self.play(FadeIn(rows[1]))
-            vo.wait_until("d")
-            self.play(FadeIn(rows[2]))
-            vo.wait_until("e")
-            self.play(FadeIn(rows[3]))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(*[RoundedRectangle(width=1.5, height=0.9, corner_radius=0.12, stroke_width=0, fill_opacity=1, fill_color=k) for k in ("#FF6B6B", "#5AC8FA", "#4CD98A", "#FFD166")], buff=0.35), r"name the colours, out loud"),
+                B.Panel(VGroup(B.row(B.say_("BLUE", "#FF6B6B"), B.say_("RED", "#4CD98A"), buff=0.9), B.row(B.say_("GREEN", "#FFD166"), B.say_("YELLOW", "#5AC8FA"), buff=0.9)).arrange(DOWN, buff=0.5), r"now the ink, not the word"),
+                B.Panel(B.pair(B.say_(r"1935", "#4CD98A"), B.pic("clock"), h=2.6, w=3.6, buff=0.7), r"Stroop timed a hundred of them"),
+                B.Panel(B.bars([(63, r"63", r"squares", "#B79CFF"), (110, r"110", r"clashing words", "#FF9F43")], width=1.5, buff=1.6, size=48), r"seconds for a hundred"),
+                B.Panel(B.pair(D.book(1.8), B.crossed(B.pic("hues")), B.pic("shield_check"), h=2.2, w=3.0, buff=0.6), r"reading the word, the ink hardly matters"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"$700+$", "#48D6C8")), r"studies", size=40), B.pic("shield_check"), buff=0.9), r"one of psychology's most reliable findings"),
+            ], tag=tag)
         self.clear_scene()
 
     def stroop_model(self):

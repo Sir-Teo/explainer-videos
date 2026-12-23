@@ -74,6 +74,7 @@ def _stills(job):
     class Still:
         """A scene that plays nothing."""
         shown: list = []
+        mobjects: tuple = ()
 
         def voiceover(self, *a, **k):
             return contextlib.nullcontext(self)

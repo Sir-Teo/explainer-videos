@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.psychology.psych18.common import *  # noqa: F403
@@ -132,13 +135,6 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def question(self):
-        head = heading(r"Today: \ what attention is, \ and what it does")
-        rows = rows_of([
-            (r"why does so much reach the eye, \ and so little reach us?", WHITE),
-            (r"where does the selecting happen: \ early, \ before meaning, \ or late, \ after it?", CUE),
-            (r"what does attention do to a neuron, \ and to a decision in progress?", CONTROL),
-            (r"and what does that mean for radiologists, \ drivers, \ alarms and screens?", ATT),
-        ], 11.8, 31, 0.45).move_to([0, -0.2, 0])
         with self.voiceover(
             "This part is about that missing step. <bookmark mark='a'/> Why does so much reach the eye and the ear, "
             "and so little reach awareness? <bookmark mark='b'/> Where in the stream of processing does the selecting "
@@ -147,10 +143,13 @@ class Hook(VoiceoverScene):
             "this mean for people whose jobs are searching and watching: radiologists, drivers, airport screeners, "
             "and anyone with a phone?"
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("eye"), B.pic("funnel"), B.pic("brain"), B.say_("?", "#5AC8FA"), h=1.9, w=2.4), r"what attention is, and does"),
+                B.Panel(B.then(B.pair(B.pic("wave"), B.pic("wave"), B.pic("wave"), h=1.7, w=2.2), B.pair(B.pic("brain"), h=1.7, w=2.2)), r"so much reaches the eye, so little reaches you"),
+                B.Panel(B.row(B.named(B.pair(B.pic("funnel")), r"early", size=40), B.say_(r"or", "#4CD98A"), B.named(B.pair(B.pic("funnel")), r"late", size=40), B.say_("?", "#4CD98A"), buff=0.9), r"where does the selecting happen?"),
+                B.Panel(B.pair(B.pic("neuron"), B.pic("two_paths"), h=2.6, w=3.6, buff=0.7), r"what it does to a neuron, and a decision"),
+                B.Panel(B.pair(D.scanner(2.0), D.car(2.4), D.phone(2.0), h=2.2, w=3.0, buff=0.6), r"and to people paid to watch"),
+            ])
         self.clear_scene()
 
     def part(self):

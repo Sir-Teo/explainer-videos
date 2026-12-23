@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych18.common import *  # noqa: F403
 
 
@@ -20,14 +23,6 @@ class Practice(VoiceoverScene):
         self.clear_scene()
 
     def radiology(self):
-        head = heading(r"Searching for a living")
-        rows = rows_of([
-            (r"radiologists, \ baggage screeners, \ pathologists: \ professional searchers for rare targets", WHITE),
-            (r"satisfaction of search: \ after finding one abnormality, \ readers miss a second more often", BAD),
-            (r"prevalence: \ rare targets are missed more; \ screeners now see inserted test targets", ATT),
-            (r"double reading by a second expert catches a share of misses; \ so do checklists", GOOD),
-            (r"and an algorithm as second reader works only if people neither ignore it nor defer to it", CONTROL),
-        ], 12.4, 27, 0.36).move_to([0, -0.1, 0])
         tag = published_tag(archive.WOLFE_2005.cite)
         with self.voiceover(
             "Attention research has direct customers. <bookmark mark='a'/> Radiologists, airport baggage screeners "
@@ -41,22 +36,17 @@ class Practice(VoiceoverScene):
             "<bookmark mark='e'/> Algorithms are increasingly the second reader. They help only if people neither "
             "ignore their prompts nor stop searching once a prompt appears, which is an attention problem too."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(D.magnifier(), D.briefcase(), h=2.6, w=3.6, buff=0.7), r"searching for a living"),
+                B.Panel(B.pair(D.scanner(2.2), D.parcel(1.8), B.say_(r"rare", "#FF7A7A"), h=2.2, w=3.0, buff=0.6), r"rare targets, and people paid to find them"),
+                B.Panel(B.pair(D.magnifier(), B.pic("explosion"), B.crossed(B.pic("explosion")), h=2.2, w=3.0, buff=0.6), r"find one, and you miss the second"),
+                B.Panel(B.pair(D.parcel(1.8), B.pic("explosion"), B.pic("shield_check"), h=2.2, w=3.0, buff=0.6), r"so fake threats are slipped in, to keep them sharp"),
+                B.Panel(B.pair(B.pic("eye"), B.pic("eye"), B.pic("clipboard"), h=2.2, w=3.0, buff=0.6), r"a second reader, and a checklist"),
+                B.Panel(B.pair(B.pic("robot_head"), B.pic("eye"), h=2.6, w=3.6, buff=0.7), r"an algorithm helps, if you keep looking"),
+            ], tag=tag)
         self.clear_scene()
 
     def alarms(self):
-        head = heading(r"Alarms that are not heard")
-        rows = rows_of([
-            (r"a hospital ward: \ monitors sound hundreds of alarms a day, \ most of them needing no action", WHITE),
-            (r"alarm fatigue: \ staff learn, \ correctly, \ that an alarm usually means nothing", BAD),
-            (r"a learned criterion, \ as in Chapter eleven: \ the rare true alarm pays for it", CONTROL),
-            (r"fixes: \ fewer, \ smarter alarms; \ distinct sounds for distinct urgencies; \ delays for self-correcting "
-             r"blips", GOOD),
-            (r"cockpits and control rooms learned this first: \ every warning competes for the same bottleneck", ATT),
-        ], 12.4, 27, 0.36).move_to([0, -0.1, 0])
         with self.voiceover(
             "Alarms are the vigilance problem turned round. <bookmark mark='a'/> On a hospital ward, patient monitors "
             "can sound hundreds of alarms a day, and most require no action. <bookmark mark='b'/> Staff learn, "
@@ -68,21 +58,17 @@ class Practice(VoiceoverScene):
             "sound. <bookmark mark='e'/> Aviation and process control learned this first. In a cockpit every warning "
             "competes for the same limited channel, so warnings are ranked, and the most urgent silences the rest."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("bell_ring"), B.pic("bell_ring"), B.pic("bell_ring"), h=2.2, w=3.0, buff=0.6), r"alarms that aren't heard"),
+                B.Panel(B.row(D.hospital(2.6), B.named(B.pair(B.say_(r"100s", "#FF7A7A")), r"a day", size=40), buff=0.9), r"most require no action"),
+                B.Panel(B.then(B.pair(B.pic("bell_ring")), B.pair(B.crossed(B.pic("ear")))), r"staff learn, correctly, to ignore them"),
+                B.Panel(B.pair(B.pic("bell_ring"), B.pic("explosion"), h=2.6, w=3.6, buff=0.7), r"and the rare true alarm pays for it"),
+                B.Panel(B.pair(B.crossed(B.pic("bell_ring")), B.pic("clock"), h=2.6, w=3.6, buff=0.7), r"fewer, distinct, and a short delay"),
+                B.Panel(B.pair(D.plane(3.4), B.pic("steps"), B.pic("bell_ring"), h=2.2, w=3.0, buff=0.6), r"in a cockpit, the urgent silences the rest"),
+            ])
         self.clear_scene()
 
     def screens(self):
-        head = heading(r"Roads and screens")
-        rows = rows_of([
-            (r"driving: \ laws ban holding a phone; \ the evidence says the conversation is the problem", BAD),
-            (r"in-car touchscreens and voice assistants are tested for how long they take the eyes and the mind", ATT),
-            (r"advertising sells attention: \ an ad counts as viewable if half of it is on screen for a second", CONTROL),
-            (r"on screen is not attended: \ eye tracking and recall show how much of that is never seen", GREY_A),
-            (r"design for attention, \ and design against it: \ Part 52 returns to both", YOU),
-        ], 12.4, 27, 0.36).move_to([0, -0.1, 0])
         tag = published_tag(archive.STRAYER_2001.cite)
         with self.voiceover(
             "Two more places. <bookmark mark='a'/> On the road, many laws ban holding a phone while driving and allow "
@@ -95,8 +81,12 @@ class Practice(VoiceoverScene):
             "<bookmark mark='e'/> Designing for attention, and designing to capture it against people's own "
             "interests, return in Part 52."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(D.car(2.6), D.phone(2.0), h=2.6, w=3.6, buff=0.7), r"two more places"),
+                B.Panel(B.pair(B.pic("speech"), D.car(2.6), h=2.6, w=3.6, buff=0.7), r"the cost is in the conversation, not the hand"),
+                B.Panel(B.pair(D.car(2.4), D.phone(2.0), B.pic("clock"), h=2.2, w=3.0, buff=0.6), r"makers now time your eyes off the road"),
+                B.Panel(B.row(D.web_page(2.6), B.named(B.pair(B.say_(r"$50\%$", "#B79CFF")), r"on screen", size=40), B.named(B.pair(B.say_(r"$1\,\mathrm{s}$", "#B79CFF")), r"to count", size=40), buff=0.9), r"on screens, attention is the product"),
+                B.Panel(B.pair(D.web_page(2.6), B.say_(r"$\neq$", "#FF9F43"), B.pic("eye"), h=2.2, w=3.0, buff=0.6), r"on screen isn't seen"),
+                B.Panel(B.pair(D.phone(2.2), D.scales(), h=2.6, w=3.6, buff=0.7), r"designing for people, or against them?"),
+            ], tag=tag)
         self.clear_scene()

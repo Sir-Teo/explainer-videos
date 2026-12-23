@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych17.common import *  # noqa: F403
 
 
@@ -19,22 +22,6 @@ class Frontier(VoiceoverScene):
         self.clear_scene()
 
     def solid(self):
-        head = heading(r"What is solid, \ and what is argued")
-        left = rows_of([
-            (r"what is solid", MODEL),
-            (r"dopamine neurons carry reward prediction errors", WHITE),
-            (r"errors at reward time teach, \ causally", WHITE),
-            (r"rats and people learn maps without reward", WHITE),
-            (r"place and grid cells", WHITE),
-        ], 5.6, 26, 0.3)
-        right = rows_of([
-            (r"what is argued", BAD),
-            (r"what ramps and movement signals mean", WHITE),
-            (r"whether people are ever purely model-free", WHITE),
-            (r"what the two-step weight measures", WHITE),
-            (r"where the brain stores a model, \ and how it plans", WHITE),
-        ], 5.6, 26, 0.3)
-        g = VGroup(left, right).arrange(RIGHT, buff=0.8, aligned_edge=UP).move_to([0, 0.4, 0])
         with self.voiceover(
             "Here's where things stand. <bookmark mark='a'/> Solid: dopamine neurons carry reward prediction errors; "
             "an error at the time of reward teaches, causally; rats and people learn maps without reward; and place and "
@@ -42,25 +29,14 @@ class Frontier(VoiceoverScene):
             "people are ever purely model-free; what the two-step task's weight really measures; and where the brain "
             "keeps its model of the world, and how it plans with it. One more question is at the frontier."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(left[0]), FadeIn(right[0]))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r) for r in left[1:]], lag_ratio=0.8), run_time=5.0)
-            vo.wait_until("b")
-            self.play(LaggedStart(*[FadeIn(r) for r in right[1:]], lag_ratio=0.8), run_time=5.0)
+            B.storyboard(self, vo, "ab", [
+                B.Panel(B.pic("two_paths"), r"where things stand"),
+                B.Panel(B.row(B.named(B.pair(B.pic("shield_check")), r"solid", size=40), B.pic("neuron"), B.pic("rat"), B.pic("map_dots"), buff=0.9), r"dopamine errors, maps, place cells"),
+                B.Panel(B.row(B.named(B.pair(B.pic("two_chairs")), r"argued", size=40), B.pic("growth_line"), B.pic("repeat"), B.pic("brain"), buff=0.9), r"ramps, habits, and where the model lives"),
+            ])
         self.clear_scene()
 
     def meta(self):
-        head = heading(r"A learner inside the learner")
-        rows = rows_of([
-            (r"Harlow, \ 1949: \ monkeys given hundreds of different two-object problems got faster at each new one",
-             WHITE),
-            (r"by the end they solved a new problem in one trial: \ win-stay, \ lose-shift, \ on objects never seen",
-             CUE),
-            (r"2018: \ Wang and colleagues: \ dopamine slowly trains the prefrontal cortex's own dynamics", DELTA),
-            (r"the trained network then learns each new task fast, \ by its activity, \ without changing its weights",
-             MB),
-            (r"a recurrent network trained this way reproduces Harlow's monkeys; \ meta-learning, \ Part 58", YOU),
-        ], 12.4, 28, 0.38).move_to([0, -0.1, 0])
         tag = published_tag(archive.WANG_2018.cite)
         with self.voiceover(
             "The question is whether the brain contains a learner that learns how to learn. "
@@ -75,20 +51,17 @@ class Frontier(VoiceoverScene):
             "recurrent network trained this way behaves like Harlow's monkeys. Learning to learn is one theme of "
             "Part 58."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("brain"), B.pic("brain"), B.say_("?", "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"a learner inside the learner?"),
+                B.Panel(B.pair(B.say_(r"1949", "#FF7A7A"), B.pic("two_docs"), B.pic("growth_line"), h=2.2, w=3.0, buff=0.6), r"monkeys, hundreds of small problems"),
+                B.Panel(B.row(B.pic("light_bulb"), B.named(B.pair(B.say_(r"1", "#4CD98A")), r"trial", size=40), buff=0.9), r"in the end, one try was enough"),
+                B.Panel(B.then(B.pair(D.drop(1.6), B.pic("hourglass")), B.pair(B.pic("brain"))), r"slow dopamine tunes the front of the brain"),
+                B.Panel(B.pair(B.pic("brain"), B.pic("wave"), B.crossed(B.pic("synapse")), h=2.2, w=3.0, buff=0.6), r"the tuned circuit learns with no new wiring"),
+                B.Panel(B.pair(B.pic("robot_head"), B.pic("light_bulb"), h=2.6, w=3.6, buff=0.7), r"a network trained so does the same"),
+            ], tag=tag)
         self.clear_scene()
 
     def open_(self):
-        head = heading(r"Open questions")
-        rows = rows_of([
-            (r"how are states built? \ the TD story assumes the animal knows where it is; \ often it does not", CUE),
-            (r"how does the brain represent time inside a trial? \ the delay line was a stand-in", VALUE),
-            (r"what tells the brain when to plan and when to rely on habit? \ effort, \ uncertainty, \ stakes", MB),
-            (r"can one learning rule explain human learning in a world of language and instruction?", YOU),
-        ], 12.4, 29, 0.42).move_to([0, -0.1, 0])
         with self.voiceover(
             "And some questions nobody has answered. <bookmark mark='a'/> The TD story assumes the animal knows what "
             "state it's in. Often it doesn't, and building states, deciding which situations count as the same, may "
@@ -98,8 +71,11 @@ class Frontier(VoiceoverScene):
             "learning rule of this kind explain how people learn in a world of language, where one sentence can "
             "change what we expect? Part 16's frontier asked the same question from the other side."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.say_(r"4", "#5AC8FA"), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"what nobody has answered"),
+                B.Panel(B.pair(B.pic("map_dots"), B.say_("?", "#FF7A7A"), h=2.6, w=3.6, buff=0.7), r"how do we know what state we're in?"),
+                B.Panel(B.pair(B.pic("brain"), B.pic("clock"), B.say_("?", "#4CD98A"), h=2.2, w=3.0, buff=0.6), r"how does it keep time?"),
+                B.Panel(B.pair(B.pic("maze"), B.say_(r"or", "#B79CFF"), B.pic("repeat"), B.say_("?", "#B79CFF"), h=1.9, w=2.4), r"when to plan, when to trust a habit?"),
+                B.Panel(B.then(B.pair(B.pic("speech")), B.pair(B.pic("crystal"))), r"one sentence can change what we expect"),
+            ])
         self.clear_scene()

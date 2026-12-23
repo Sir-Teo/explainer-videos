@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.psychology.psych17.common import *  # noqa: F403
@@ -152,14 +155,6 @@ class Controllers(VoiceoverScene):
         self.clear_scene()
 
     def argued(self):
-        head = heading(r"What the signature means is argued")
-        rows = rows_of([
-            (r"the mixture weight became a measure: \ lower in compulsive disorders, \ under stress, \ under load",
-             YOU),
-            (r"but a clever model-free learner, \ given the right states, \ can mimic the planner's signature", MF),
-            (r"and when the task is explained very carefully, \ people look almost entirely model-based", MB),
-            (r"the Ledger keeps the pattern \ (replicated) \ apart from its reading \ (contested)", GREY_A),
-        ], 12.4, 29, 0.42).move_to([0, -0.1, 0])
         tag = published_tag(archive.FEHER_DA_SILVA_2020.cite)
         with self.voiceover(
             "The task became famous, and its interpretation became an argument. <bookmark mark='a'/> The weight on "
@@ -171,8 +166,11 @@ class Controllers(VoiceoverScene):
             "the apparent habit may be misunderstanding. <bookmark mark='d'/> The Ledger keeps the two apart: the "
             "pattern replicates; what it measures is contested."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("two_chairs"), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"what does the signature mean?"),
+                B.Panel(B.pair(B.pic("ruler"), B.pic("brain"), h=2.6, w=3.6, buff=0.7), r"it became a measure of planning"),
+                B.Panel(B.pair(B.pic("hollow_mask"), B.pic("repeat"), h=2.6, w=3.6, buff=0.7), r"a habit learner can fake a planner"),
+                B.Panel(B.then(B.pair(B.pic("speech")), B.pair(B.pic("brain"))), r"2020: explain it well, and nearly everyone plans"),
+                B.Panel(B.row(B.named(B.pair(B.pic("shield_check")), r"the pattern", size=40), B.named(B.pair(B.say_("?", "#FF9F43")), r"its meaning", size=40), buff=0.9), r"the Ledger keeps the two apart"),
+            ], tag=tag)
         self.clear_scene()

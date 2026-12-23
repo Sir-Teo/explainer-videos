@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych19.common import *  # noqa: F403
 
 
@@ -61,20 +64,6 @@ class Training(VoiceoverScene):
     def controls(self):
         p = archive.REDICK_2013.data
         q = archive.MELBY_LERVAG_2016.data
-        head = heading(r"What happened with an active control")
-        rows = rows_of([
-            (rf"2013: \ Redick and colleagues: \ {p['sessions']} sessions of dual n-back, \ against {p['sessions']} "
-             r"of an adaptive visual search game, \ and a no-contact group", WHITE),
-            (r"everyone improved on what they practised; \ nobody improved on the tests of reasoning, \ memory and "
-             r"speed", MEM),
-            (r"a placebo control matters: \ people who believe they were trained expect to do better, \ and try harder",
-             EXEC),
-            (rf"2016: \ Melby-Lerv\aa{{}}g, \ Redick and Hulme: \ {q['publications']} publications, \ "
-             rf"{q['comparisons']} comparisons", DATA),
-            (r"gains on similar memory tasks, \ near transfer; \ against active controls, \ no reliable far transfer",
-             MEM),
-            (r"and no relation between how much memory improved and how much anything else did", LOST),
-        ], 12.4, 26, 0.32).move_to([0, -0.2, 0])
         tag = published_tag(archive.MELBY_LERVAG_2016.cite)
         with self.voiceover(
             "The replications came quickly. <bookmark mark='a'/> In 2013 Thomas Redick and his colleagues gave "
@@ -90,10 +79,15 @@ class Training(VoiceoverScene):
             "arithmetic. <bookmark mark='f'/> And how much a person's memory improved didn't predict how much "
             "anything else did, which is what transfer would require."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcdef", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.pair(B.pic("repeat"), D.flask(), h=2.6, w=3.6, buff=0.7), r"the replications came quickly"),
+                B.Panel(B.row(B.named(B.pair(B.pic("dumbbell")), r"n-back", size=40), B.named(B.pair(D.controller(2.2)), r"a placebo game", size=40), B.named(B.pair(B.pic("clock")), r"nothing", size=40), B.named(B.pair(B.say_(rf"{p['sessions']}", "#FF7A7A")), r"sessions", size=40), buff=0.9), r"three groups"),
+                B.Panel(B.row(B.named(B.pair(B.pic("growth_line")), r"what they practised", size=40), B.named(B.pair(B.crossed(B.pic("growth_line"))), r"anything else", size=40), buff=0.9), r"better at the task, and only the task"),
+                B.Panel(B.then(B.pair(B.pic("heart")), B.pair(B.pic("dumbbell"))), r"believing you were trained makes you try harder"),
+                B.Panel(B.row(B.pic("forest"), B.named(B.pair(B.say_(rf"{q['publications']}", "#FF9F43")), r"publications", size=40), B.named(B.pair(B.say_(rf"{q['comparisons']}", "#FF9F43")), r"comparisons", size=40), buff=0.9), r"then a meta-analysis"),
+                B.Panel(B.pair(B.crossed(D.bridge(3.0)), h=3.2, w=6.0), r"no convincing jump to reasoning or reading"),
+                B.Panel(B.pair(B.pic("scatter"), B.crossed(B.pic("links")), h=2.6, w=3.6, buff=0.7), r"and more gain in one predicted none in the other"),
+            ], tag=tag)
         self.clear_scene()
 
     def simulation(self):
@@ -141,20 +135,7 @@ class Training(VoiceoverScene):
         self.clear_scene()
 
     def verdict(self):
-        s = archive.SIMONS_2016.data
         f = archive.FTC_LUMOSITY_2016.data
-        head = heading(r"Scientists, \ and then a regulator")
-        rows = rows_of([
-            (rf"2014: \ about {s['consensus_signatories']} scientists sign a consensus: \ brain-game claims are "
-             r"frequently exaggerated and at times misleading", WHITE),
-            (r"weeks later, \ more than a hundred others reply: \ some training has benefits", GREY_A),
-            (r"2016: \ Simons and colleagues review the evidence cited by the companies themselves", EXEC),
-            (r"improvement on the trained tasks; \ little on closely related ones; \ little evidence for everyday "
-             r"cognition", MEM),
-            (rf"January 2016: \ the Federal Trade Commission and Lumosity: \ \$2 million in refunds, \ a "
-             rf"\$50 million judgment suspended", LOST),
-            (r"and an order: \ no claims about cognition without competent and reliable scientific evidence", DATA),
-        ], 12.4, 26, 0.32).move_to([0, -0.2, 0])
         tag = published_tag(archive.SIMONS_2016.cite)
         with self.voiceover(
             "The argument moved outside the laboratory. <bookmark mark='a'/> In 2014 about seventy scientists, "
@@ -169,8 +150,13 @@ class Training(VoiceoverScene):
             "dollar judgment suspended. <bookmark mark='f'/> The order forbids claims about cognitive benefits "
             "without competent and reliable scientific evidence, which is a sentence the Ledger would happily adopt."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcdef", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.then(B.pair(D.flask()), B.pair(D.gavel())), r"out of the laboratory"),
+                B.Panel(B.row(B.pic("quill"), B.named(B.pair(B.say_(r"70", "#FF7A7A")), r"scientists", size=40), buff=0.9), r"2014: the claims are exaggerated"),
+                B.Panel(B.row(B.pic("quill"), B.named(B.pair(B.say_(r"$100+$", "#4CD98A")), r"others", size=40), buff=0.9), r"weeks later: some training does help"),
+                B.Panel(B.pair(D.magnifier(), B.pic("two_docs"), h=2.6, w=3.6, buff=0.7), r"2016: read the companies' own evidence"),
+                B.Panel(B.row(B.named(B.pair(B.pic("steps")), r"the task: yes", size=40), B.named(B.pair(B.crossed(D.house(1.6))), r"daily life: little", size=40), buff=0.9), r"gains that stay where they're made"),
+                B.Panel(B.row(D.gavel(), B.named(B.pair(B.say_(r"\$2", "#48D6C8")), r"million refunded", size=40), buff=0.9), r"and then a regulator"),
+                B.Panel(B.pair(B.crossed(B.pic("megaphone")), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"no claims without evidence"),
+            ], tag=tag)
         self.clear_scene()

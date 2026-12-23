@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych17.common import *  # noqa: F403
 
 
@@ -117,15 +120,6 @@ class Practice(VoiceoverScene):
         self.clear_scene()
 
     def design(self):
-        head = heading(r"Habits, \ by design")
-        rows = rows_of([
-            (r"a habit is a cached value: \ cheap, \ fast, \ and slow to notice when the outcome changes", MF),
-            (r"so breaking one rarely works by reasoning alone: \ the cached value has not heard the argument", INHIB),
-            (r"what works: \ change the cues and the context, \ the triggers that call up the cached action", CUE),
-            (r"and building one: \ the same cue, \ the same action, \ reliably rewarded, \ for a long time", DELTA),
-            (r"apps that reward unpredictably, \ streaks and badges: \ the same tools, \ aimed the other way; \ "
-             r"Part 52", GREY_A),
-        ], 12.4, 28, 0.38).move_to([0, -0.1, 0])
         with self.voiceover(
             "And the theory says something about everyday habits. <bookmark mark='a'/> A habit is a cached value: "
             "cheap and fast, and slow to notice when the outcome has changed, like the overtrained rats pressing for "
@@ -136,8 +130,12 @@ class Practice(VoiceoverScene):
             "rewarded, for a long time. <bookmark mark='e'/> Apps that reward unpredictably, with streaks and badges, "
             "use the same tools aimed the other way. Part 52 is about designing for minds."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("repeat"), B.pic("brain"), h=2.6, w=3.6, buff=0.7), r"what the theory says about habits"),
+                B.Panel(B.pair(B.pic("lock"), B.pic("clock"), h=2.6, w=3.6, buff=0.7), r"a habit is a cached value: fast, and out of date"),
+                B.Panel(B.then(B.pair(B.pic("speech")), B.pair(B.crossed(B.pic("repeat")))), r"reasoning alone rarely breaks one"),
+                B.Panel(B.then(B.pair(D.phone(2.2)), B.pair(B.pic("door"))), r"change the cue: leave the phone elsewhere"),
+                B.Panel(B.then(B.pair(B.pic("bell_ring")), B.pair(B.pic("hand")), B.pair(D.trophy(1.8))), r"to build one: same cue, same act, a reward"),
+                B.Panel(B.pair(D.phone(2.2), B.pic("dice"), D.trophy(1.8), h=2.2, w=3.0, buff=0.6), r"apps use the same tools on you"),
+            ])
         self.clear_scene()

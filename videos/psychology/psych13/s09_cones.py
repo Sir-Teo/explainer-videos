@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.psychology.psych13.common import *  # noqa: F403
@@ -38,15 +41,6 @@ class Cones(VoiceoverScene):
         self.clear_scene()
 
     def history(self):
-        head = heading(r"From a prism to three receptors")
-        rows = rows_of([
-            (r"Newton, \ 1672: \ white light is a mixture; \ a prism spreads it into a spectrum, \ and the rays "
-             r"themselves are not coloured", WHITE),
-            (r"Young, \ 1802: \ the eye cannot have a receptor for every wavelength at every point; \ perhaps it has "
-             r"three", LIGHT),
-            (r"Maxwell and Helmholtz, \ 1850s: \ any colour can be matched by mixing three lights", CENTRE),
-            (r"1983: \ the three cone pigments measured, \ cell by cell, \ in human retinas", MCONE),
-        ], 12.2, 29, 0.42).move_to([0, -0.3, 0])
         with self.voiceover(
             "Colour has a long history, and its central idea came from pure reasoning. <bookmark mark='a'/> Isaac "
             "Newton showed in 1672 that white light is a mixture, which a prism spreads into a spectrum. Later he "
@@ -58,10 +52,13 @@ class Cones(VoiceoverScene):
             "<bookmark mark='d'/> The receptors themselves weren't measured until the nineteen-sixties, and the "
             "three cone pigments of human retinas, one cell at a time, in 1983."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.sun(1.0), B.pic("spectrum"), h=2.6, w=3.6, buff=0.7), r"from a prism to three receptors"),
+                B.Panel(B.then(B.pair(B.pic("light_bulb")), B.pair(B.pic("hues"), B.pic("eye"))), r"1672: white light is a mixture; colour is seeing"),
+                B.Panel(B.pair(B.pic("eye"), B.say_(r"3", "#4CD98A"), B.say_("?", "#4CD98A"), h=2.2, w=3.0, buff=0.6), r"1802: perhaps the eye has three kinds"),
+                B.Panel(B.pair(VGroup(*[Circle(radius=0.95, stroke_width=0, fill_opacity=0.75, color=k).move_to(q) for k, q in (("#FF5C5C", [0, 0.6, 0]), ("#4CD98A", [-0.6, -0.4, 0]), ("#5AA0FF", [0.6, -0.4, 0]))]), B.say_(r"$=$", "#B79CFF"), Circle(radius=0.95, stroke_width=0, fill_opacity=1, color="#F4E9C8"), h=2.2, w=3.0, buff=0.6), r"the 1850s: three lights match any colour"),
+                B.Panel(B.pair(D.magnifier(), B.pic("eye"), B.say_(r"1983", "#FF9F43"), h=2.2, w=3.0, buff=0.6), r"the cones themselves, measured at last"),
+            ])
         self.clear_scene()
 
     def fundamentals(self):

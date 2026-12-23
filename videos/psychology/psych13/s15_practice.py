@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.psychology.psych13.common import *  # noqa: F403
@@ -20,15 +23,6 @@ class Practice(VoiceoverScene):
         self.clear_scene()
 
     def everywhere(self):
-        head = heading(r"Engineering on the standard observer")
-        rows = rows_of([
-            (r"a screen: \ three primaries, \ chosen from the 1931 diagram, \ mixed to make metamers of the world", LIGHT),
-            (r"a camera: \ three filters over its sensor, \ playing the part of the cones", MCONE),
-            (r"a colour standard (sRGB, \ the one the web assumes): \ a triangle on the diagram and a curve for "
-             r"brightness", SCONE),
-            (r"image and video codecs: \ spend bits where the CSF is high, \ fewer where it is low", CENTRE),
-            (r"brightness steps, \ fonts, \ warning lights: \ thresholds and Weber fractions", GREY_A),
-        ], 12.0, 29, 0.42).move_to([0, -0.3, 0])
         with self.voiceover(
             "Almost every piece of imaging technology you own is built on this part. <bookmark mark='a'/> A screen "
             "never reproduces the light of a scene. It mixes three primaries into a metamer, a different light that "
@@ -39,10 +33,14 @@ class Practice(VoiceoverScene):
             "low. <bookmark mark='e'/> Even brightness controls, fonts and warning lights are designed with "
             "thresholds and Weber fractions in mind."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(D.tv(2.4), D.phone(2.2), B.pic("eye"), h=2.2, w=3.0, buff=0.6), r"every screen you own is built on this"),
+                B.Panel(B.pair(D.tv(2.4), B.say_(r"$\neq$", "#FF7A7A"), B.pic("world"), h=2.2, w=3.0, buff=0.6), r"not the scene's light, but your eye can't tell"),
+                B.Panel(B.row(D.phone(2.2), B.named(B.pair(B.say_(r"3", "#4CD98A")), r"filters", size=40), buff=0.9), r"a camera plays the part of the cones"),
+                B.Panel(B.pair(B.pic("hues"), Triangle(color="#FFD166", stroke_width=10).scale(1.2), h=2.6, w=3.6, buff=0.7), r"the web's colours: a triangle, and a curve"),
+                B.Panel(B.pair(D.tv(2.4), B.pic("snip"), h=2.6, w=3.6, buff=0.7), r"compression drops what you can't see"),
+                B.Panel(B.pair(D.sun(1.0), B.pic("stop_sign"), h=2.6, w=3.6, buff=0.7), r"brightness, fonts, warning lights"),
+            ])
         self.clear_scene()
 
     def chroma(self):

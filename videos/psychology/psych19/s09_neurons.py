@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych19.common import *  # noqa: F403
 
 
@@ -164,15 +167,6 @@ class Neurons(VoiceoverScene):
         self.clear_scene()
 
     def silent(self):
-        head = heading(r"Or held in the synapses, \ silently")
-        rows = rows_of([
-            (r"some items are held without sustained firing: \ the activity drops to baseline during the delay", WHITE),
-            (r"2008: \ Mongillo, \ Barak and Tsodyks: \ short-term facilitation leaves a trace in the synapses for a "
-             r"second or more", EXEC),
-            (r"a brief burst refreshes it; \ a nonspecific pulse can read it out", MEM),
-            (r"2016: \ Rose and colleagues: \ a magnetic pulse brings back a decodable trace of an item not in focus", DATA),
-            (r"perhaps the item in focus is held in firing, \ and the others are held silently, \ in the weights", MODEL),
-        ], 12.0, 27, 0.38).move_to([0, -0.2, 0])
         tag = historical_tag(archive.MONGILLO_2008.cite)
         with self.voiceover(
             "Persistent firing is not the only candidate. <bookmark mark='a'/> In some studies the information about "
@@ -187,8 +181,12 @@ class Neurons(VoiceoverScene):
             "attention is held in firing, and the others are held silently, in the weights. Which one is right is "
             "still argued, and we'll come back to it at the frontier."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.crossed(B.pic("wave")), B.pic("synapse"), h=2.6, w=3.6, buff=0.7), r"not in firing, perhaps, but in the synapses"),
+                B.Panel(B.pair(B.crossed(B.pic("neuron")), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"silent for a while, yet recalled perfectly"),
+                B.Panel(B.then(B.pair(B.pic("explosion")), B.pair(B.pic("synapse"), B.pic("clock"))), r"a burst strengthens them, for a second or so"),
+                B.Panel(B.then(B.pair(B.pic("wave")), B.pair(B.pic("synapse")), B.pair(B.pic("neuron"))), r"later bursts refresh it, or read it out"),
+                B.Panel(B.then(B.pair(B.pic("shock")), B.pair(B.pic("brain"), B.pic("wave"))), r"2016: one pulse brought a trace back"),
+                B.Panel(B.row(B.named(B.pair(B.pic("neuron")), r"in focus", size=40), B.named(B.pair(B.pic("synapse")), r"waiting", size=40), buff=0.9), r"perhaps both: firing, and silent weights"),
+            ], tag=tag)
         self.clear_scene()

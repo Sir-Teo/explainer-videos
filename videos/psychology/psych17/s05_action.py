@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych17.common import *  # noqa: F403
 
 
@@ -66,16 +69,6 @@ class Action(VoiceoverScene):
         self.clear_scene()
 
     def qlearning(self):
-        head = heading(r"Q-learning: \ values for actions")
-        eq = MathTex(r"Q(s, a) \leftarrow Q(s, a) + \alpha\,\big[\,r + \gamma \max_{a'} Q(s', a') - Q(s, a)\,\big]",
-                     font_size=46).move_to([0, 1.6, 0])
-        pol = MathTex(r"P(a \mid s) = \frac{e^{\beta Q(s, a)}}{\sum_b e^{\beta Q(s, b)}}", font_size=44).move_to(
-            [0, 0.0, 0])
-        rows = rows_of([
-            (r"learn the value of each action in each state, \ by the same TD error", DELTA),
-            (r"choose by a softmax: \ $\beta$ sets how strongly the best-valued action is preferred", MB),
-            (r"Chris Watkins, \ 1989; \ the core of the program that learned Atari games from pixels in 2015", GREY_A),
-        ], 12.4, 27, 0.32).to_edge(DOWN, buff=0.75)
         with self.voiceover(
             "A simpler design drops the separate actor. <bookmark mark='a'/> Learn a value for every action in every "
             "state, Q of s and a: the reward still to come if you take that action and behave well afterwards. The "
@@ -85,13 +78,12 @@ class Action(VoiceoverScene):
             "one spreads its bets. <bookmark mark='c'/> Chris Watkins introduced Q-learning in 1989, and in 2015 a "
             "version of it, with a deep network for Q, learned dozens of Atari games from the pixels on the screen."
         ) as vo:
-            self.play(FadeIn(head), Write(eq))
-            vo.wait_until("a")
-            self.play(FadeIn(rows[0]))
-            vo.wait_until("b")
-            self.play(Write(pol), FadeIn(rows[1]))
-            vo.wait_until("c")
-            self.play(FadeIn(rows[2]))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.pair(B.crossed(D.person(2.4)), B.pic("two_paths"), h=2.6, w=3.6, buff=0.7), r"drop the separate actor"),
+                B.Panel(MathTex(r"\delta = r + \gamma \max_a Q(s', a) - Q(s, a)", font_size=100, color="#FF9F43"), r"a value for every action"),
+                B.Panel(B.pair(B.pic("two_paths"), MathTex(r"P(a) \propto e^{\beta Q(s,a)}", font_size=110, color="#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"better ones more often; beta says how much"),
+                B.Panel(B.pair(B.pic("robot_head"), D.controller(2.4), h=2.6, w=3.6, buff=0.7), r"2015: Atari games, from the pixels"),
+            ])
         self.clear_scene()
 
     def gonogo(self):

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych19.common import *  # noqa: F403
 
 
@@ -19,18 +22,6 @@ class Practice(VoiceoverScene):
         self.clear_scene()
 
     def design(self):
-        head = heading(r"Designing for a small workspace")
-        raw = label(r"4929381047561203", font_size=44, color=LOST)
-        chunked = label(r"4929 \ 3810 \ 4756 \ 1203", font_size=44, color=MEM)
-        pair = VGroup(raw, chunked).arrange(DOWN, buff=0.35).move_to([0, 2.1, 0])
-        rows = rows_of([
-            (r"card numbers, \ phone numbers, \ bank codes and one-time passcodes are printed in groups: \ chunks", MEM),
-            (r"don't make people carry a code from one screen to the next: \ show it where it is typed", WHITE),
-            (r"``seven plus or minus two'' is often quoted as a menu limit: \ menus are seen, \ not held; \ the "
-             r"limit is for what must be remembered", GREY_A),
-            (r"interruptions are costly because they evict what was being held: \ resuming is a reconstruction", LOST),
-            (r"cognitive load in teaching: \ worked examples free the workspace for learning; \ Part 54", EXEC),
-        ], 12.4, 25, 0.3).move_to([0, -1.1, 0])
         with self.voiceover(
             "A limit of about four chunks shows up all over design. <bookmark mark='a'/> Sixteen digits in a row are "
             "beyond anyone's span. In groups of four they are four chunks of four, which is why card numbers, phone "
@@ -43,32 +34,17 @@ class Practice(VoiceoverScene):
             "teaching, cognitive load theory designs lessons around the workspace, for instance with worked "
             "examples that leave room for learning. Part 54 examines how well that holds up."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(raw))
-            vo.wait_until("a")
-            self.play(FadeIn(chunked, shift=DOWN * 0.1), FadeIn(rows[0]))
-            for m, r in zip("bcde", rows[1:]):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("tiles"), D.blueprint(), h=2.6, w=3.6, buff=0.7), r"designing for a small workspace"),
+                B.Panel(B.pair(D.pay_card(2.6), B.say_("4242 \\ 1310 \\ 5507 \\ 0028", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"sixteen digits become four chunks"),
+                B.Panel(B.then(B.pair(D.web_page(2.4)), B.pair(D.web_page(2.4))), r"don't make people carry a code across screens"),
+                B.Panel(B.pair(B.say_(r"7", "#B79CFF"), B.pic("clipboard"), B.say_("?", "#B79CFF"), h=2.2, w=3.0, buff=0.6), r"the menu rule is a misreading: menus stay in view"),
+                B.Panel(B.then(B.pair(B.pic("bell_ring")), B.pair(B.crossed(B.pic("brain")))), r"an interruption empties the workspace"),
+                B.Panel(B.pair(D.schoolhouse(), B.pic("light_bulb"), h=2.6, w=3.6, buff=0.7), r"worked examples leave room to learn"),
+            ])
         self.clear_scene()
 
     def readback(self):
-        head = heading(r"Read-backs and checklists")
-        atc = VGroup(label(r"``climb and maintain flight level 240, \ turn left heading 270, \ contact 128.75''",
-                           font_size=26, color=LOOP),
-                     label(r"``climb FL240, \ left 270, \ 128.75, \ Skyline 21''", font_size=26, color=MEM)
-                     ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).move_to([0, 2.0, 0])
-        tags = VGroup(label(r"controller", font_size=19, color=LOOP).next_to(atc[0], LEFT, buff=0.3),
-                      label(r"pilot reads back", font_size=19, color=MEM).next_to(atc[1], LEFT, buff=0.3))
-        keep_in_frame(VGroup(atc, tags))
-        rows = rows_of([
-            (r"a clearance holds three or four numbers: \ at the limit, \ and heard once", WHITE),
-            (r"the read-back puts the pilot's memory where the controller can check it: \ a hear-back closes the "
-             r"loop", MEM),
-            (r"a classic error: \ a number from the last clearance, \ or another aircraft's, \ substituted: \ a swap",
-             LOST),
-            (r"checklists and written clearances move the load from memory to paper or screen", GOOD),
-            (r"the same logic in hospitals: \ read-back of verbal orders and test results", GREY_A),
-        ], 12.4, 25, 0.3).move_to([0, -1.1, 0])
         with self.voiceover(
             "Aviation learned this the hard way. <bookmark mark='a'/> An air traffic clearance can carry three or "
             "four numbers, an altitude, a heading, a frequency, heard once over a noisy radio, which is right at the "
@@ -80,26 +56,17 @@ class Practice(VoiceoverScene):
             "same logic for verbal orders and critical test results: say it back. Part 51 takes up this kind of "
             "design in general."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(atc[0]), FadeIn(tags[0]))
-            vo.wait_until("a")
-            self.play(FadeIn(rows[0]))
-            vo.wait_until("b")
-            self.play(FadeIn(atc[1]), FadeIn(tags[1]), FadeIn(rows[1]))
-            for m, r in zip("cde", rows[2:]):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(D.plane(3.4), B.pic("speech"), h=2.6, w=3.6, buff=0.7), r"aviation learned it the hard way"),
+                B.Panel(B.pair(D.headset(2.0), B.say_(r"240", "#FF7A7A"), B.say_(r"35", "#FF7A7A"), B.say_(r"118", "#FF7A7A"), h=1.9, w=2.4), r"three or four numbers, heard once"),
+                B.Panel(B.pair(B.pic("speech"), B.pic("repeat"), B.pic("speech"), h=2.2, w=3.0, buff=0.6), r"say it back, where it can be checked"),
+                B.Panel(B.pic("shuffle"), r"the classic error: right number, wrong slot"),
+                B.Panel(B.pair(B.pic("clipboard"), D.phone(2.0), h=2.6, w=3.6, buff=0.7), r"checklists move the load to paper"),
+                B.Panel(B.pair(D.hospital(2.6), B.pic("speech"), h=2.6, w=3.6, buff=0.7), r"hospitals borrowed it: say it back"),
+            ])
         self.clear_scene()
 
     def testing(self):
-        head = heading(r"Span as a clinical and research measure")
-        rows = rows_of([
-            (r"digit span forwards and backwards is part of the Wechsler intelligence scales", WHITE),
-            (r"backwards is harder: \ you must hold and transform, \ a small complex span", MEM),
-            (r"spans grow through childhood, \ peak in early adulthood, \ and decline slowly with age: \ Part 31", LOOP),
-            (r"low working memory scores are common in ADHD and many learning difficulties: \ Part 41", EXEC),
-            (r"a task score is not a pure measure: \ speed, \ strategy, \ knowledge and effort all enter", LOST),
-            (r"and a reliable score for ranking people may be a poor one for detecting change: \ Part 59", GREY_A),
-        ], 12.4, 26, 0.32).move_to([0, -0.2, 0])
         with self.voiceover(
             "Spans are also measurements of people. <bookmark mark='a'/> Digit span, forwards and backwards, is part "
             "of the Wechsler intelligence scales, and of many neuropsychological batteries. <bookmark mark='b'/> "
@@ -111,8 +78,13 @@ class Practice(VoiceoverScene):
             "enter it. <bookmark mark='f'/> And a score that ranks people reliably can be a poor one for detecting "
             "change within a person, a problem Part 59 calls the reliability paradox."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcdef", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.pair(B.pic("ruler"), D.person(2.4), h=2.6, w=3.6, buff=0.7), r"spans measure people, too"),
+                B.Panel(B.pair(B.pic("clipboard"), B.say_(r"$7\ 2\ 9$", "#FF7A7A"), h=2.6, w=3.6, buff=0.7), r"part of the Wechsler scales"),
+                B.Panel(B.then(B.pair(B.say_(r"$7\ 2\ 9$", "#4CD98A")), B.pair(B.say_(r"$9\ 2\ 7$", "#4CD98A"))), r"backwards is harder: hold it, and turn it"),
+                B.Panel(B.pair(B.pic("laffer"), B.pic("cradle"), h=2.6, w=3.6, buff=0.7), r"up through childhood, down slowly later"),
+                B.Panel(B.pair(B.pic("decay"), D.schoolhouse(), h=2.6, w=3.6, buff=0.7), r"often low in ADHD and learning difficulties"),
+                B.Panel(B.pair(B.pic("speech"), B.pic("clock"), D.book(1.8), h=2.2, w=3.0, buff=0.6), r"but speed, strategy and knowledge count too"),
+                B.Panel(B.pair(B.pic("hist"), B.crossed(B.pic("growth_line")), h=2.6, w=3.6, buff=0.7), r"good for ranking people, poor for change"),
+            ])
         self.clear_scene()

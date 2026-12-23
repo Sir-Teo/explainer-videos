@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
 from explainer import storyboard as B
 
 from videos.psychology.psych18.common import *  # noqa: F403
@@ -74,15 +75,6 @@ class Frontier(VoiceoverScene):
         self.clear_scene()
 
     def machines(self):
-        head = heading(r"Attention in machines")
-        eq = MathTex(r"\text{attention}(Q, K, V) = \text{softmax}\!\Big(\frac{Q K^\top}{\sqrt{d}}\Big)\,V",
-                     font_size=40, color=CONTROL).move_to([0, 1.9, 0])
-        rows = rows_of([
-            (r"2017: \ the transformer: \ every word weighs every other by a softmax of their match", CONTROL),
-            (r"like biased competition, \ the weights are normalized: \ they share a fixed budget", ATT),
-            (r"unlike it, \ nothing is lost: \ every input is processed, \ in parallel, \ at no capacity cost", CUE),
-            (r"a shared word, \ a loose analogy: \ \emph{AI, \ Built} derives it; \ Part 60 compares the two", YOU),
-        ], 12.4, 26, 0.34).move_to([0, -0.5, 0])
         with self.voiceover(
             "The word attention now has a second home. <bookmark mark='a'/> In 2017 Ashish Vaswani and colleagues "
             "built a language model, the transformer, around an operation they called attention: each word's "
@@ -93,8 +85,11 @@ class Frontier(VoiceoverScene):
             "word and a loose analogy. AI, Built derives the transformer, and Part 60 of this series asks what, if "
             "anything, the two kinds of attention have in common."
         ) as vo:
-            self.play(FadeIn(head), Write(eq))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("robot_head"), B.pic("eye"), h=2.6, w=3.6, buff=0.7), r"the word has a second home"),
+                B.Panel(B.pair(B.say_("word", "#5AC8FA"), B.say_(r"$=$", "#FF7A7A"), B.say_(r"$\sum w_i x_i$", "#FF7A7A"), h=2.2, w=3.0, buff=0.6), r"2017: each word, a weighted sum of the rest"),
+                B.Panel(B.pair(B.donut(0.62, "#FF9F43", says="100\\%"), D.scales(), h=2.6, w=3.6, buff=0.7), r"like ours, a fixed budget"),
+                B.Panel(B.pair(B.crossed(B.pic("funnel")), B.pic("robot_head"), h=2.6, w=3.6, buff=0.7), r"unlike ours, nothing is left out"),
+                B.Panel(B.pair(B.pic("eye"), B.say_(r"$\approx$", "#FF9F43"), B.say_("?", "#FF9F43"), h=2.2, w=3.0, buff=0.6), r"a shared word, a loose analogy"),
+            ])
         self.clear_scene()

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych18.common import *  # noqa: F403
 
 
@@ -109,22 +112,6 @@ class Selection(VoiceoverScene):
         self.clear_scene()
 
     def late(self):
-        head = heading(r"Or no early filter at all")
-        early = VGroup(label(r"early selection", font_size=28, color=CUE),
-                       label(r"senses $\to$ filter $\to$ meaning $\to$ response", font_size=24, color=GREY_A))
-        late = VGroup(label(r"late selection", font_size=28, color=ATT),
-                      label(r"senses $\to$ meaning, \ for everything $\to$ selection $\to$ response", font_size=24,
-                            color=GREY_A))
-        for g in (early, late):
-            g.arrange(DOWN, buff=0.15, aligned_edge=LEFT)
-        VGroup(early, late).arrange(DOWN, buff=0.45, aligned_edge=LEFT).move_to([0, 1.45, 0])
-        rows = rows_of([
-            (r"1963: \ Deutsch and Deutsch: \ every input is recognized; \ selection picks what to act on and remember",
-             WHITE),
-            (r"evidence each way: \ unattended words can prime meanings, \ yet people cannot report them", GREY_A),
-            (r"two decades of argument, \ because the same task gave early results in some hands and late in others",
-             CONFLICT),
-        ], 12.4, 26, 0.34).move_to([0, -1.35, 0])
         tag = historical_tag(archive.TREISMAN_1960.cite)
         with self.voiceover(
             "Others went further. <bookmark mark='a'/> In 1963 J. Anthony Deutsch and Diana Deutsch proposed that "
@@ -136,13 +123,12 @@ class Selection(VoiceoverScene):
             "seemed to give early selection in some laboratories and late selection in others. The way out was to "
             "ask not where the filter is, but when it can afford to be late."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag), FadeIn(early))
-            vo.wait_until("a")
-            self.play(FadeIn(late), FadeIn(rows[0]))
-            vo.wait_until("b")
-            self.play(FadeIn(rows[1]))
-            vo.wait_until("c")
-            self.play(FadeIn(rows[2]))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.pair(B.crossed(B.pic("funnel")), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"no early filter at all?"),
+                B.Panel(B.then(B.pair(B.pic("ear"), B.pic("brain")), B.pair(B.pic("funnel"))), r"1963: understand it all, then select"),
+                B.Panel(B.then(B.pair(B.say_("doctor", "#5AC8FA")), B.pair(B.say_("nurse", "#4CD98A"), B.crossed(B.pic("speech")))), r"ignored words still primed their meanings"),
+                B.Panel(B.then(B.pair(B.pic("two_chairs")), B.pair(B.pic("clock"))), r"not where the filter is, but when it can wait"),
+            ], tag=tag)
         self.clear_scene()
 
     def load_theory(self):

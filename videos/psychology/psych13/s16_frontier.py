@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.psychology.psych13.common import *  # noqa: F403
@@ -22,22 +25,6 @@ class Frontier(VoiceoverScene):
         self.clear_scene()
 
     def solid(self):
-        head = heading(r"What is solid, \ and what is argued")
-        left = rows_of([
-            (r"what is solid", MODEL),
-            (r"the eye's limits in physics' units: \ quanta, \ diffraction, \ sampling", WHITE),
-            (r"three cones, \ colour matching, \ metamers: \ exact linear algebra", WHITE),
-            (r"centre-surround and orientation-tuned cells; \ the CSF and its channels", WHITE),
-        ], 5.6, 26, 0.3)
-        right = rows_of([
-            (r"what is argued", BAD),
-            (r"what V1 does with natural scenes, \ beyond gratings and bars", WHITE),
-            (r"what the many kinds of retinal output cell are each for", WHITE),
-            (r"how separate the two streams are", WHITE),
-        ], 5.6, 26, 0.3)
-        g = VGroup(left, right).arrange(RIGHT, buff=0.8, aligned_edge=UP).move_to([0, 0.4, 0])
-        reply = wrapped_label(r"Kant's first objection: \ the eye's threshold is now counted in quanta, \ and colour is a "
-                              r"matrix: \ mathematics applies, \ exactly", 12.0, 28, KANT).to_edge(DOWN, buff=0.7)
         with self.voiceover(
             "Here's where things stand. <bookmark mark='a'/> Solid: the eye's limits, stated in the units of physics: "
             "quanta, diffraction, sampling. Colour matching and metamers, as exact linear algebra. Centre-surround "
@@ -48,13 +35,12 @@ class Frontier(VoiceoverScene):
             "sense, this part is about as strong a reply as the series will offer: a threshold counted in quanta, "
             "and colour experience predicted by a matrix."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(left[0]), FadeIn(right[0]))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r) for r in left[1:]], lag_ratio=0.8), run_time=4.0)
-            vo.wait_until("b")
-            self.play(LaggedStart(*[FadeIn(r) for r in right[1:]], lag_ratio=0.8), run_time=4.0)
-            vo.wait_until("c")
-            self.play(FadeIn(reply))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.pic("two_paths"), r"where things stand"),
+                B.Panel(B.row(B.named(B.pair(B.pic("shield_check")), r"solid", size=40), B.pic("eye"), MathTex(r"C = MS", font_size=130, color="#5AC8FA"), buff=0.9), r"the eye's limits; colour as linear algebra"),
+                B.Panel(B.row(B.named(B.pair(B.pic("two_chairs")), r"argued", size=40), B.pic("brain"), B.pic("world"), buff=0.9), r"what the cortex does with real scenes"),
+                B.Panel(B.pair(B.pic("ruler"), B.pic("brain"), B.pic("shield_check"), h=2.2, w=3.0, buff=0.6), r"a reply to Kant: seeing, in numbers"),
+            ])
         self.clear_scene()
 
     def v1(self):
@@ -136,14 +122,6 @@ class Frontier(VoiceoverScene):
         self.clear_scene()
 
     def open(self):
-        head = heading(r"Open questions")
-        rows = rows_of([
-            (r"what does V1 compute on the scenes it evolved for?", CELL),
-            (r"why twenty kinds of retinal output, \ and what does each tell the brain?", CENTRE),
-            (r"how far does normalization go as a canonical computation?", SURROUND),
-            (r"$\star$ \ design a test that would show a fourth colour dimension, \ and say why ordinary colour matching "
-             r"would miss it", YOU),
-        ], 12.4, 30, 0.45).move_to([0, -0.1, 0])
         with self.voiceover(
             "Four questions to carry out of this part. <bookmark mark='a'/> What does V1 compute on the scenes it "
             "evolved for? <bookmark mark='b'/> Why twenty kinds of retinal output, and what does each one tell the "
@@ -151,8 +129,11 @@ class Frontier(VoiceoverScene):
             "everywhere? <bookmark mark='d'/> And the starred problem: design a test that would reveal a fourth "
             "dimension of colour, and explain why ordinary three-primary matching would miss it."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.say_(r"4", "#5AC8FA"), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"four questions to carry out of here"),
+                B.Panel(B.pair(B.pic("brain"), B.pic("world"), B.say_("?", "#FF7A7A"), h=2.2, w=3.0, buff=0.6), r"what does V1 compute on real scenes?"),
+                B.Panel(B.row(B.pic("eye"), B.named(B.pair(B.say_(r"20", "#4CD98A")), r"kinds of output", size=40), B.say_("?", "#4CD98A"), buff=0.9), r"why so many kinds?"),
+                B.Panel(B.pair(B.say_(r"$\frac{E}{\sigma + S}$", "#B79CFF"), B.say_("?", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"one computation, used everywhere?"),
+                B.Panel(B.pair(B.pic("hues"), B.say_(r"$+1$", "#FF9F43"), B.say_("?", "#FF9F43"), h=2.2, w=3.0, buff=0.6), r"how would you reveal a fourth colour?"),
+            ])
         self.clear_scene()

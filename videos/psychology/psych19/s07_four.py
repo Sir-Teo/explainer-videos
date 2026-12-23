@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych19.common import *  # noqa: F403
 
 SQUARES = [((-1.0, 0.6), 0.2), ((0.9, 0.9), 2.1), ((-0.3, -0.7), 3.6), ((1.2, -0.5), 4.6), ((-1.4, -0.3), 1.2),
@@ -117,16 +120,6 @@ class Four(VoiceoverScene):
 
     def cowan(self):
         p = archive.COWAN_2001.data
-        head = heading(r"The magical number four")
-        rows = rows_of([
-            (r"2001: \ Nelson Cowan reviews every task that blocks rehearsal and chunking", WHITE),
-            (r"change detection, \ running span, \ the size of the recency effect, \ enumeration: \ about 3 to 5 chunks",
-             MEM),
-            (rf"his estimate: \ {p['capacity']} \ $\pm$ 1, \ in adults", MEM),
-            (r"seven was a span with help: \ rehearsal, \ chunking, \ and long-term knowledge of the items", GREY_A),
-            (r"subitizing: \ up to about four dots are counted at a glance; \ beyond, \ one by one", EXEC),
-            (r"but a clean count of slots assumes slots exist: \ an item fully stored, \ or not at all", LOST),
-        ], 12.0, 28, 0.38).move_to([0, -0.2, 0])
         tag = historical_tag(archive.COWAN_2001.cite)
         with self.voiceover(
             "Others had been finding the same number from different directions. <bookmark mark='a'/> In 2001 Nelson "
@@ -139,8 +132,13 @@ class Four(VoiceoverScene):
             "glance; beyond, you count. <bookmark mark='f'/> But every one of these estimates comes through a model in "
             "which an item is held perfectly or not at all. What if that's wrong?"
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcdef", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.pair(D.magnifier(), B.say_(r"4", "#5AC8FA"), B.say_("?", "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"the same number, from every direction"),
+                B.Panel(B.pair(B.crossed(B.pic("repeat")), B.crossed(B.pic("links")), h=2.6, w=3.6, buff=0.7), r"2001: tasks with no rehearsal, no chunking"),
+                B.Panel(B.pair(B.pic("tiles"), B.pic("speech"), B.pic("u_curve"), B.pic("crowd_dots"), h=1.9, w=2.4), r"estimates from three to five"),
+                B.Panel(B.say_(rf"${p['capacity']} \pm 1$", "#B79CFF"), r"Cowan's summary"),
+                B.Panel(B.pair(B.say_(r"7", "#FF9F43"), B.say_(r"$=$", "#FF9F43"), B.say_(r"4", "#FF9F43"), B.say_(r"$+$", "#FF9F43"), B.pic("lever"), h=1.9, w=2.4), r"seven was four, with help"),
+                B.Panel(B.pair(B.row(*[Dot(radius=0.24, color="#5AC8FA") for _ in range(4)], buff=0.35), B.pic("eye"), h=2.6, w=3.6, buff=0.7), r"up to four, you see it at a glance"),
+                B.Panel(B.pair(B.pic("tiles"), B.pic("outage"), B.say_("?", "#FF7AC6"), h=2.2, w=3.0, buff=0.6), r"but what if items aren't all or nothing?"),
+            ], tag=tag)
         self.clear_scene()

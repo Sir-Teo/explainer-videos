@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.psychology.psych17.common import *  # noqa: F403
@@ -23,17 +26,6 @@ class Successor(VoiceoverScene):
         self.clear_scene()
 
     def idea(self):
-        head = heading(r"The successor representation")
-        eqs = VGroup(
-            MathTex(r"M(s, s') = \mathbb{E}\Big[\sum_t \gamma^t\,[\,s_t = s'\,] \;\Big|\; s_0 = s\Big]", font_size=42),
-            MathTex(r"M = (I - \gamma T)^{-1}, \qquad V = M\,r", font_size=46, color=VALUE),
-        ).arrange(DOWN, buff=0.45).move_to([0, 1.3, 0])
-        rows = rows_of([
-            (r"cache, \ for each state, \ where you will tend to be: \ discounted future visits to every state", VALUE),
-            (r"a value is then one multiplication: \ predicted visits times what each state pays", WHITE),
-            (r"change what a state pays, \ and every value updates at once; \ change the paths, \ and they do not", YOU),
-            (r"Peter Dayan, \ 1993; \ a middle way between caching values and planning from scratch", GREY_A),
-        ], 12.4, 26, 0.32).move_to([0, -1.5, 0])
         with self.voiceover(
             "There's a middle way between caching values and planning from scratch. <bookmark mark='a'/> Instead of "
             "caching how good each state is, cache where you tend to go from it: for every other state, how often, "
@@ -45,12 +37,13 @@ class Successor(VoiceoverScene):
             "visits are out of date, as if it were a habit. <bookmark mark='d'/> Peter Dayan proposed it in 1993; "
             "twenty-five years later it became a serious candidate for what the hippocampus computes."
         ) as vo:
-            self.play(FadeIn(head), Write(eqs[0]))
-            vo.wait_until("a")
-            self.play(FadeIn(rows[0]), Write(eqs[1]))
-            for m, r in zip("bcd", rows[1:]):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("lock"), B.say_(r"$+$", "#5AC8FA"), B.pic("maze"), h=2.2, w=3.0, buff=0.6), r"between caching and planning"),
+                B.Panel(MathTex(r"M = (I - \gamma T)^{-1}", font_size=140, color="#5AC8FA"), r"cache where you tend to go"),
+                B.Panel(MathTex(r"V = M\,r", font_size=170, color="#4CD98A"), r"value: visits, times what each place pays"),
+                B.Panel(B.row(B.named(B.pair(D.coin_stack(3, 0.3)), r"new rewards: at once", size=40), B.named(B.pair(B.crossed(B.pic("maze"))), r"new paths: out of date", size=40), buff=0.9), r"half planner, half habit"),
+                B.Panel(B.pair(B.pic("brain"), B.pic("map_dots"), B.say_("?", "#FF9F43"), h=2.2, w=3.0, buff=0.6), r"is this what the hippocampus computes?"),
+            ])
         self.clear_scene()
 
     def revaluation(self):

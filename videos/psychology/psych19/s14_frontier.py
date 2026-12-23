@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
 from explainer import storyboard as B
 
 from videos.psychology.psych19.common import *  # noqa: F403
@@ -82,16 +83,6 @@ class Frontier(VoiceoverScene):
         self.clear_scene()
 
     def codes(self):
-        head = heading(r"Attention, \ memory and machines")
-        rows = rows_of([
-            (r"the focus: \ perhaps one item is held in an active state, \ the rest in a wider, \ quieter store", WHITE),
-            (r"Oberauer's benchmarks, \ 2018: \ a list of findings every model of working memory must explain", EXEC),
-            (r"working memory and long-term memory may be one system in different states: \ Part 20", LOOP),
-            (r"language models hold a context of thousands of words, \ with attention over all of it: \ no small "
-             r"workspace", MODEL),
-            (r"whether a small workspace is a limit to engineer around, \ or a feature that forces abstraction, \ is "
-             r"a live question: \ Part 60", GREY_A),
-        ], 12.4, 26, 0.36).move_to([0, -0.2, 0])
         with self.voiceover(
             "Three threads to follow from here. <bookmark mark='a'/> Many researchers now distinguish a focus of "
             "attention, perhaps a single item held in an especially active state, from a wider set of items held "
@@ -105,8 +96,12 @@ class Frontier(VoiceoverScene):
             "to engineer around, or a constraint that forces compression and abstraction, is one of the questions "
             "that part takes up."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.say_(r"3", "#5AC8FA"), B.pic("links"), h=2.6, w=3.6, buff=0.7), r"three threads to follow"),
+                B.Panel(B.row(B.named(B.pair(B.pic("target")), r"one in focus", size=40), B.named(B.pair(B.pic("tiles")), r"others, quietly", size=40), buff=0.9), r"a focus, and a wider set"),
+                B.Panel(B.pair(B.pic("clipboard"), B.pic("two_docs"), h=2.6, w=3.6, buff=0.7), r"2018: a list any theory must explain"),
+                B.Panel(B.pair(B.pic("brain"), D.bookshelf(2.4), h=2.6, w=3.6, buff=0.7), r"or simply long-term memory, switched on"),
+                B.Panel(B.pair(B.pic("robot_head"), D.bookshelf(2.4), h=2.6, w=3.6, buff=0.7), r"a language model holds thousands of words"),
+                B.Panel(B.pair(B.say_(r"4", "#48D6C8"), B.say_("?", "#48D6C8"), B.pic("light_bulb"), h=2.2, w=3.0, buff=0.6), r"a limit, or what forces us to abstract?"),
+            ])
         self.clear_scene()
