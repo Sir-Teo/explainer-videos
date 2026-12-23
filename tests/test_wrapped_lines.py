@@ -75,6 +75,7 @@ def test_negative_numbers_take_a_minus_sign():
     assert _minus(r"{-}2.00") == r"$-$2.00"
     assert _minus(r"1980{-}{-}90: {-}38\%") == r"1980--90: $-$38\%"
     assert _minus(r"-\$40 a head") == r"$-$\$40 a head"
-    for same in (r"3-28\%", r"$x = -1$ and 1990-95", r"\texttt{x = -1}", r"a\\[-4pt] b", r"\hspace{-2pt}a", r"\kern -1pt a",
+    assert _minus(r"rare ($p < .05$, or p < 0.01)") == r"rare ($p < .05$, or p $<$ 0.01)"
+    for same in (r"3-28\%", r"$x = -1$ and 1990-95", r"\texttt{x = -1}", r"\texttt{a<b>}", r"a\\[-4pt] b", r"\hspace{-2pt}a", r"\kern -1pt a",
                  r"$-$0.65", r"cost \$5 - \$9", r"well-known", r"$\$ -1$"):
         assert _minus(same) == same

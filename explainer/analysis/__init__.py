@@ -50,14 +50,16 @@ MAX_TEXT_WIDTH = 13.6
 
 
 _MINUS = re.compile(r"(\\[\\$]|\$(?:\\.|[^$\\])*\$|\\texttt\{[^}]*\})"
+                    r"|([<>])"
                     r"|(?:(?<=[\s(~])|^)(?:-|\{-\})(?=(?:\\\$)?\.?\d)(?!\.?[\d.]+ ?(?:pt|em|ex|cm|mm)\b)")
 
 
 def _minus(text: str) -> str:
-    """``text`` with the hyphen of a negative number (-0.65, outside mathematics and code) set as a minus sign."""
-    if "-" not in text:
+    """``text`` with the hyphen of a negative number (-0.65, outside mathematics and code) set as a minus sign, and
+    ``<`` and ``>``, which TeX's text font prints as upside-down marks, set as mathematics."""
+    if not any(c in text for c in "-<>"):
         return text
-    return _MINUS.sub(lambda m: m.group(1) or "$-$", text.replace("{-}{-}", "--"))
+    return _MINUS.sub(lambda m: m.group(1) or (f"${m.group(2)}$" if m.group(2) else "$-$"), text.replace("{-}{-}", "--"))
 
 
 def label(text: str, color=WHITE, font_size=32, **kw) -> Tex:
