@@ -149,7 +149,7 @@ laffer likelihood logistic lorenz outage outcomes outlier payoff phillips platea
 separator shock shrink skew spectrum spike spikes steps tangent trojan two_humps two_trends u_curve wave waves_match fifteen
 D.price_tag D.gauge D.nod D.spreadsheet D.scoreboard D.price_board""".split())
 # words that mean another thing in one series than what they draw: a memory's bus, bank and store, a register of voters
-SENSES = {"cs": set("store stores bus buses bank banks traffic bridge bridges school language languages price prices".split()),
+SENSES = {"cs": set("tax taxes store stores bus buses bank banks traffic bridge bridges school language languages price prices".split()),
           "stats": set("bank banks register registers registered cache student".split()),
           "econ": set("register registers registered cache memory secret".split()),
           "psych": set("register registers registered cache store stores bank banks bridge read reading reader readers".split())}
@@ -200,7 +200,7 @@ def charts(scene, coming=()) -> tuple[list, list, list]:
     """``(boxes of the charts, boxes of what is drawn, boxes of words)`` on screen; guide lines are neither."""
     from .director import _shown, box, is_text
 
-    axes, marks, words = [], [], []
+    axes, marks, words, rules = [], [], [], []
     guest = getattr(scene, "_guest", None)
 
     def walk(m):
@@ -222,9 +222,8 @@ def charts(scene, coming=()) -> tuple[list, list, list]:
             return
         if type(m).__name__ in ("DashedLine", "DashedVMobject") and _straight(m):
             return
-        if isinstance(m, VMobject) and len(m.points) and _shown(m) and not (isinstance(m, Line) and _straight(m)):
-            if b := box(m):
-                marks.append(b)
+        if isinstance(m, VMobject) and len(m.points) and _shown(m) and (b := box(m)):
+            (rules if isinstance(m, Line) and _straight(m) else marks).append(b)
         for x in m.submobjects:
             walk(x)
 
@@ -232,6 +231,9 @@ def charts(scene, coming=()) -> tuple[list, list, list]:
     for m in [*scene.mobjects, *coming]:
         if m is not scene._frame() and id(m) not in pinned:
             walk(m)
+    lengths = [n for b in rules if (n := max(b[1] - b[0], b[3] - b[2])) > 0.05]
+    if len(lengths) > 5 and np.std(lengths) > 0.15:         # lines of many lengths are bars, not a grid
+        marks += rules
     return axes, marks, words
 
 
