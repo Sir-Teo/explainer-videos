@@ -77,7 +77,7 @@ class Experiment(VoiceoverScene):
              r"weak competition", COST, "barrier"),
             (r"elsewhere too", r"Mexico, \ 432 small firms: \ a year of consulting raised productivity, \ and "
              r"employment about 50\% five years on \ (Bruhn, \ Karlan and Schoar)", PLANT, "world"),
-        ], width=12.6, cols=2, font_size=20).move_to(DOWN * 0.2)
+        ], width=12.6, cols=2, font_size=20, fill=5.5).move_to(DOWN * 0.2)
         head = label(r"why the money was left on the floor", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         tag = published_tag(r"Bloom et al., \ QJE 128(1) (2013); \ Bruhn, \ Karlan and Schoar, \ JPE 126(2) (2018)",
                             corner=DL, font_size=12)

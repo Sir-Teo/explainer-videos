@@ -134,7 +134,7 @@ class Research(VoiceoverScene):
              r"one, \ or stalls", GDP, "radar"),
             (r"the stakes", r"a century of Part 21's two percent, \ or a world economy that doubles in a few "
              r"years: \ the models allow both", E.ACCENT, "world"),
-        ], width=12.6, cols=2, font_size=19).move_to(DOWN * 0.2)
+        ], width=12.6, cols=2, font_size=19, fill=5.5).move_to(DOWN * 0.2)
         head = label(r"explosion or bottleneck?", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         with self.voiceover(
             "So which is it? <bookmark mark='a'/> The case for explosive growth is the Play-it's last line: if AI "

@@ -21,7 +21,7 @@ class Paris(VoiceoverScene):
              r"insurance \ (Parts 25--33, 41, 42, 47)", STATE, "bank_building"),
             (r"the world", r"trade that brings food from other continents, \ and the politics that can stop it \ "
              r"(Parts 34--36, 66)", ROW, "ship"),
-        ], width=12.6, cols=2, font_size=19).move_to(DOWN * 0.2)
+        ], width=12.6, cols=2, font_size=19, fill=5.5).move_to(DOWN * 0.2)
         head = label(r"who feeds Paris now?", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         with self.voiceover(
             "Bastiat asked who feeds Paris. Sixty-eight parts later, the answer has four layers. <bookmark "

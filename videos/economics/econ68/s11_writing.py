@@ -53,7 +53,7 @@ class Writing(VoiceoverScene):
              r"put on it?'", CTRL, "speech"),
             (r"the reply", r"none from this data; \ the Island in the next chapter shows the direction of the "
              r"bias, \ and the paper says so", MODEL, "bridge"),
-        ], width=12.6, cols=2, font_size=19).move_to(DOWN * 0.2)
+        ], width=12.6, cols=2, font_size=19, fill=5.5).move_to(DOWN * 0.2)
         head = label(r"the referees, \ and the reply", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         with self.voiceover(
             "Then the referees, the colleagues an editor asks to find what is wrong. <bookmark mark='a'/> The first "

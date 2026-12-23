@@ -21,7 +21,7 @@ class WTP(VoiceoverScene):
             (r"make it real", r"Becker, \ DeGroot and Marschak's lottery: \ state a price, \ a random price is drawn, "
              r"\ you buy at it if yours is higher; \ honesty is the best strategy", LEIS, "coin"),
             (r"watch them buy", r"past sales, \ auctions, \ and price experiments: \ chapter three", AIR, "invoice"),
-        ], width=12.6, cols=2, font_size=20).move_to(DOWN * 0.2)
+        ], width=12.6, cols=2, font_size=20, fill=5.5).move_to(DOWN * 0.2)
         head = label(r"four ways to learn what buyers would pay", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         tag = published_tag(r"Murphy, \ Allen, \ Stevens and Weatherhead (2005); \ Becker, \ DeGroot and Marschak "
                             r"(1964)", corner=DL, font_size=12)

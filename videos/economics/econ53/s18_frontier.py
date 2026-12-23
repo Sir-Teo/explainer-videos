@@ -63,7 +63,7 @@ class Frontier(VoiceoverScene):
             (r"attention", r"receivers who cannot or will not read everything they are shown", BELIEF, "hourglass"),
             (r"measurement", r"how much real people update: \ persuasion rates, \ beliefs elicited in surveys",
              SIGNAL, "ruler"),
-        ], width=12.6, cols=2, font_size=20).move_to(DOWN * 0.3)
+        ], width=12.6, cols=2, font_size=20, fill=5.5).move_to(DOWN * 0.3)
         with self.voiceover(
             "What remains open? <bookmark mark='a'/> Receivers who learn: an audience that watches a designer over "
             "many rounds learns her habits, and the receiver may itself be an algorithm. <bookmark mark='b'/> "

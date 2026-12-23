@@ -26,7 +26,7 @@ class Designs(VoiceoverScene):
              r"results; \ a randomization or a cutoff is fixed before", TRUE, "?"),
             (r"Leamer, \ 1983", r"`let's take the con out of econometrics': \ results that depend on unreported "
              r"choices are not evidence", STATE, "gavel"),
-        ], width=12.6, cols=2, font_size=19).move_to(DOWN * 0.2)
+        ], width=12.6, cols=2, font_size=19, fill=5.5).move_to(DOWN * 0.2)
         head = label(r"methods matter", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         tag = published_tag(r"Brodeur, \ Cook and Heyes, \ \emph{AER} 110(11) (2020); \ Leamer, \ \emph{AER} "
                             r"73(1) (1983)", corner=DL, font_size=12)

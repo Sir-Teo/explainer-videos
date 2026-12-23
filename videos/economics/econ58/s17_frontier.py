@@ -77,7 +77,7 @@ class Frontier(VoiceoverScene):
              r"that justified them, \ and published", BEN, "repeat"),
             (r"what remains hard", r"values without markets, \ the rate for centuries, \ the behaviour of people "
              r"who know they are being scored", COST, "?"),
-        ], width=12.6, cols=2, font_size=21).move_to(DOWN * 0.2)
+        ], width=12.6, cols=2, font_size=21, fill=5.5).move_to(DOWN * 0.2)
         head = label(r"what remains open", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         with self.voiceover(
             "Three developments, and what remains hard. <bookmark mark='a'/> Tax and benefit calculators are being "

@@ -579,24 +579,41 @@ def shrink_to(m: Mobject, w: float, h: float) -> Mobject:
 
 
 def point_cards(items, width: float = 12.6, cols: int | None = None, font_size=24, buff: float = 0.3,
-                max_height: float = 5.9, pad: float = 0.5, body_color=WHITE, corner: bool = False) -> VGroup:
+                max_height: float = 5.9, pad: float = 0.5, body_color=WHITE, corner: bool = False,
+                fill: float | None = None) -> VGroup:
     """Key points as a grid of cards: ``items`` is a list of ``(title, body, color)`` (``body`` may be "" or a
     mobject).  Each card has a coloured bar, its title in the colour and its body in white; cards in a row share a
     height.  A ``title`` of "" gives a card with its body only (``body_color``); ``pad`` is the room above and
     below the text.  ``cols`` defaults to 1 for one item, 2 for two or four, else 3.  Returns a VGroup whose ``.cards[i]``
     has ``.box``, ``.title`` and ``.body``, centred at the origin; reveal the cards one at a time.
     A fourth element of an item is its picture: a name :func:`card_picture` knows, or a mobject.  Cards in one row
-    carry it on top of the box; cards in a grid carry it in the corner, beside the title (``card.picture``), and so does one row with ``corner=True``."""
+    carry it on top of the box; cards in a grid carry it in the corner, beside the title (``card.picture``), and so does one row with ``corner=True``.
+    ``fill`` is the height the cards may take when nothing else needs the frame: their type grows from ``font_size``
+    until they fill it (or reach 33, large enough to read anywhere)."""
     n = len(items)
     cols = cols or (1 if n == 1 else 2 if n in (2, 4) else 3)
+    if fill is not None:
+        items = [(t, re.sub(r"\s*\\\\\s*", " ", b) if isinstance(b, str) else b, *x) for t, b, *x in items]  # broken anew at each size
+        rest = dict(width=width, cols=cols, buff=buff, max_height=max(max_height, fill), body_color=body_color, corner=corner)
+        g = point_cards(items, font_size=font_size, pad=pad, **rest)
+        size = min(33, int(font_size * (fill / g.height) ** 0.5))       # twice the type is four times the text's area
+        while size > font_size:
+            more = point_cards(items, font_size=size, pad=pad + 0.03 * (size - font_size), **rest)
+            if more.height <= fill:
+                break
+            size = min(size - 1, int(size * (fill / more.height) ** 0.5))
+        else:
+            size, more = font_size, g
+        loose = min(0.5, (0.94 * fill - more.height) / -(-n // cols))   # what is left goes round the text
+        return more if loose < 0.08 else point_cards(items, font_size=size, pad=pad + 0.03 * (size - font_size) + loose, **rest)
     cw = (width - buff * (cols - 1)) / cols
     inners = []
     items = [(*x, None)[:4] for x in items]
     drawn = [None if p is None else card_picture(p) if isinstance(p, str) else p for *_, p in items]
-    above, side = cols > 1 and n <= cols and not corner, 0.95 if cols > 2 else 1.15
+    above, side = cols > 1 and n <= cols and not corner, (0.95 if cols > 2 else 1.15) * max(1.0, min(1.5, font_size / 21))
     for p in drawn:
         if p is not None:
-            wmax, hmax = (min(2.6, cw * 0.8), 1.3) if above else (side, 0.8 if cols > 2 else 0.95)
+            wmax, hmax = (min(2.6, cw * 0.8), 1.3) if above else (side, 0.84 * side)
             shrink_to(p, wmax, hmax)
     for (title, body, color, _), p in zip(items, drawn):
         beside = side + 0.15 if p is not None and not above else 0

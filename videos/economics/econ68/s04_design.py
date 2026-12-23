@@ -24,7 +24,7 @@ class Design(VoiceoverScene):
              r"before and just after each \ (Parts 47 and 49)", DATA, "clock"),
             (r"the placebos", r"the same comparisons in 2023 and 2024, \ before any charge, \ should show "
              r"nothing", MODEL, "shield_check"),
-        ], width=12.6, cols=2, font_size=19).move_to(DOWN * 0.2)
+        ], width=12.6, cols=2, font_size=19, fill=5.5).move_to(DOWN * 0.2)
         head = label(r"three designs, \ and their placebos", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         with self.voiceover(
             "Three designs, each from earlier in the series. <bookmark mark='a'/> For crossings, a difference in "

@@ -85,7 +85,7 @@ class Frontier(VoiceoverScene):
             (r"banks", r"if deposits move to tokens, \\ who makes the loans?", BANK, "bank_building"),
             (r"privacy", r"cash is anonymous; \\ should digital money be?", CB, "eye_crossed"),
             (r"many moneys", r"Kiyotaki and Wright again: \\ which will people accept?", PRICE, "phone"),
-        ], width=12.0, cols=2, font_size=22).move_to(DOWN * 0.2)
+        ], width=12.0, cols=2, font_size=22, fill=5.5).move_to(DOWN * 0.2)
         head = label(r"open questions", font_size=34, color=E.ACCENT).to_edge(UP, buff=0.6)
         with self.voiceover(
             "Four open questions. <bookmark mark='a'/> Will private digital dollars always be worth a dollar? "

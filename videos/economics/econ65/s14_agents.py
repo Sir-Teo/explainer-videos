@@ -67,7 +67,7 @@ class Agents(VoiceoverScene):
              r"Gonczarowski and Shorrer, \ 2024)", IDEA, "robot_head"),
             (r"the law", r"cartel law punishes agreement; \ software that learns to avoid price wars agrees on "
              r"nothing \ (Part 44)", GDP, "gavel"),
-        ], width=12.6, cols=1, font_size=19).move_to(DOWN * 0.1)
+        ], width=12.6, cols=1, font_size=19, fill=5.5).move_to(DOWN * 0.1)
         head = label(r"and when the sellers are software", font_size=28, color=E.ACCENT).to_edge(UP, buff=0.5)
         tag = published_tag(r"Calvano, \ Calzolari, \ Denicol\`o and Pastorello, \ AER 110(10) (2020); \ Fish, \ "
                             r"Gonczarowski and Shorrer, \ arXiv 2404.00806 (2024)", corner=DL, font_size=12)
@@ -97,7 +97,7 @@ class Agents(VoiceoverScene):
              r"errs?", GDP, "two_docs"),
             (r"speed", r"markets that clear in milliseconds, \ as in finance: \ an arms race of speed, \ "
              r"everywhere", NAIVE, "bolt"),
-        ], width=12.6, cols=2, font_size=19).move_to(DOWN * 0.2)
+        ], width=12.6, cols=2, font_size=19, fill=5.5).move_to(DOWN * 0.2)
         head = label(r"new questions for market design", font_size=28, color=E.ACCENT).to_edge(UP, buff=0.5)
         with self.voiceover(
             "This brings back the questions of market design. <bookmark mark='a'/> When a polished cover letter "

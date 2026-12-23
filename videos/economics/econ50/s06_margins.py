@@ -142,7 +142,7 @@ class Margins(VoiceoverScene):
                                    r"how it is spent", NEW, "price_tag"),
             (r"what it is tied to", r"a work requirement keeps the reward for work, \ and misses the children of "
                                     r"parents who cannot work", WORK, "briefcase"),
-        ], width=12.4, cols=2, font_size=21).move_to(DOWN * 0.2)
+        ], width=12.4, cols=2, font_size=21, fill=5.5).move_to(DOWN * 0.2)
         head = label(r"labels, \ recipients, \ conditions", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.6)
         with self.voiceover(
             "Third, labels and conditions. <bookmark mark='a'/> In the textbook a dollar is a dollar: money given "

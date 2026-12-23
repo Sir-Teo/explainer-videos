@@ -87,7 +87,7 @@ class Practice(VoiceoverScene):
                                    r"policy", TECH, "crystal"),
             (r"the software", r"Dynare, \ free and open: \\ write the conditions; \\ it linearizes, \ solves \\ "
                               r"and simulates", VALUE, "laptop"),
-        ], width=12.8, cols=2, font_size=21).move_to(DOWN * 0.1)
+        ], width=12.8, cols=2, font_size=21, fill=5.5).move_to(DOWN * 0.1)
         tag = published_tag(r"Federal Reserve Bank of New York, \ \emph{Liberty Street Economics}; \ Dynare "
                             r"(dynare.org)", corner=DR, font_size=12)
         with self.voiceover(

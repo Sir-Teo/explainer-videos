@@ -104,7 +104,7 @@ class Deep(VoiceoverScene):
              r"one", TRUTHC, "ruler"),
             (r"the risks", r"no guarantee of a global optimum, \ and errors can hide where the economy rarely goes",
              HOLD, "?"),
-        ], cols=2, width=12.8, font_size=20).move_to(DOWN * 0.2)
+        ], cols=2, width=12.8, font_size=20, fill=5.5).move_to(DOWN * 0.2)
         head = label(r"why economists train networks", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         tag = published_tag(r"Azinovic, \ Gaegauf and Scheidegger, \ IER 63(4) (2022)", corner=DL, font_size=12)
         with self.voiceover(

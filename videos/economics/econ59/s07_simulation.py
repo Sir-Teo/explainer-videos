@@ -75,7 +75,7 @@ class Simulation(VoiceoverScene):
             (r"the outside good", r"how many buyers would stop buying at all? \ it sets the market's size", SHOPS, "door"),
             (r"the savings", r"left out, \ or taken on trust?", SAVE, "piggy"),
             (r"what it adds", r"it forces every assumption into the open, \ where it can be tested", E.ACCENT, "eye"),
-        ], width=12.8, cols=3, font_size=20).move_to(DOWN * 0.2)
+        ], width=12.8, cols=3, font_size=20, fill=5.5).move_to(DOWN * 0.2)
         head = label(r"how a simulation is cross-examined", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         with self.voiceover(
             "So a simulation is attacked in a few standard places. <bookmark mark='a'/> The shape of demand, as you "

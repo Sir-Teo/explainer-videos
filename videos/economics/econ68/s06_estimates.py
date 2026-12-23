@@ -84,7 +84,7 @@ class Estimates(VoiceoverScene):
              rf"{100 * V['er_change']:+.1f}\%".replace("-", "{-}"), TOLL, "toll_road"),
             (r"what it adds up to", r"fewer miles, \ slightly faster buses, \ a small effect on the tolled tunnels: "
              r"\ a modest, \ measurable change", DATA, "scales"),
-        ], width=12.6, cols=2, font_size=19).move_to(DOWN * 0.2)
+        ], width=12.6, cols=2, font_size=19, fill=5.5).move_to(DOWN * 0.2)
         head = label(r"buses and miles", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         tag = data_tag(r"MTA bus speeds and vehicle-miles in the business district", corner=DL, font_size=12)
         with self.voiceover(
@@ -113,7 +113,7 @@ class Estimates(VoiceoverScene):
              r"bridges are not in the data", DATA, "two_paths"),
             (r"what the design cannot say", r"how many trips were given up rather than moved, \ who paid, \ or "
              r"what happens when the toll rises", MODEL, "?"),
-        ], width=12.6, cols=2, font_size=19).move_to(DOWN * 0.2)
+        ], width=12.6, cols=2, font_size=19, fill=5.5).move_to(DOWN * 0.2)
         head = label(r"two answers, \ and why", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         tag = published_tag(r"Office of the Governor (5 January 2026); \ this film", corner=DL, font_size=12)
         with self.voiceover(

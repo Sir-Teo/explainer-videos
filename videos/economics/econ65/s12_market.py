@@ -24,7 +24,7 @@ class Market(VoiceoverScene):
              r"natural monopoly, \ Part 44's platforms", MACH, "city"),
             (r"and against them", r"followers learn from leaders' outputs, \ open-weight models are free to run, "
              r"\ and users switch easily between models", GDP, "p5"),
-        ], width=12.6, cols=2, font_size=19).move_to(DOWN * 0.2)
+        ], width=12.6, cols=2, font_size=19, fill=5.5).move_to(DOWN * 0.2)
         head = label(r"the cost structure of a model", font_size=28, color=E.ACCENT).to_edge(UP, buff=0.5)
         tag = published_tag(r"Epoch AI, \ training compute of notable models (2024); \ Korinek and Vipra, \ "
                             r"Economic Policy 40(121) (2025)", corner=DL, font_size=12)

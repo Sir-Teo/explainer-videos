@@ -48,7 +48,7 @@ class Game(VoiceoverScene):
             (r"but the public knows", r"it will not believe \\ the promise", EXPECT, "p5"),
             (r"the equilibrium", rf"$\pi = \lambda b k = {g['pi_discretion']:.0f}\%$, \ output at $y^*$: \\ loss "
                                   rf"{g['loss_discretion']:.1f}", HOLD, "lock"),
-        ], width=12.6, cols=2, font_size=22).move_to(DOWN * 0.1)
+        ], width=12.6, cols=2, font_size=22, fill=5.5).move_to(DOWN * 0.1)
         head = label(r"discretion: \ the inflation bias", font_size=32, color=E.ACCENT).to_edge(UP, buff=0.5)
         tag = island_tag(corner=DR, font_size=14)
         with self.voiceover(

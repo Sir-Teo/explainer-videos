@@ -95,7 +95,7 @@ class Policy(VoiceoverScene):
             (r"educate", r"the race between education and technology \ (Part 39): \ skills that complement the "
              r"machines", IDEA, "mortarboard"),
             (r"measure", r"usage, \ adoption and displacement, \ in time to act: \ the statistics lag", TEXT, "ruler"),
-        ], width=12.6, cols=3, font_size=18).move_to(DOWN * 0.2)
+        ], width=12.6, cols=3, font_size=18, fill=5.5).move_to(DOWN * 0.2)
         head = label(r"the levers", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         tag = published_tag(r"Acemoglu, \ Manera and Restrepo, \ \emph{Does the US Tax Code Favor Automation?}, \ "
                             r"Brookings (2020); \ Acemoglu and Johnson, \ \emph{Power and Progress} (2023)",

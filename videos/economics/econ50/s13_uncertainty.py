@@ -114,7 +114,7 @@ class Uncertainty(VoiceoverScene):
                                              r"tax return", HOLD, "envelope"),
             (r"if long-run gains are found", r"a large share repaid later makes it pay for itself, \ whatever the "
                                              r"weights", EVIDENCE, "growth_line"),
-        ], width=12.4, cols=2, font_size=21).move_to(DOWN * 0.2)
+        ], width=12.4, cols=2, font_size=21, fill=5.5).move_to(DOWN * 0.2)
         head = label(r"what would change the advice", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.6)
         with self.voiceover(
             "So: what would change the advice? A memo should name the switching points. <bookmark mark='a'/> If "

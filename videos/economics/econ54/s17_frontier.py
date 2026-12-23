@@ -64,7 +64,7 @@ class Frontier(VoiceoverScene):
              r"identify what the model cannot", GAIN, "flask"),
             (r"simulated people", r"language models as survey respondents and players of games: \ a source of "
              r"hypotheses, \ not of parameters, \ until validated", CAUTION, "speech"),
-        ], width=12.6, cols=2, font_size=20).move_to(DOWN * 0.2)
+        ], width=12.6, cols=2, font_size=20, fill=5.5).move_to(DOWN * 0.2)
         head = label(r"what remains open", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         tag = published_tag(r"Horton, \ NBER WP 31122 (2023)", corner=DR, font_size=12)
         with self.voiceover(

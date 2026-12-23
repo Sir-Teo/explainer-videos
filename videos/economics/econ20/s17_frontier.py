@@ -154,7 +154,7 @@ class Frontier(VoiceoverScene):
             (r"convergence", r"to one steady state, \\ or to many?", OUTPUT, "two_paths"),
             (r"the labour share", r"why capital's share rose, \\ and what it does to growth", LABOUR, "pie"),
             (r"r and g", r"why interest rates fell \\ below growth, \ and for how long", RATE, "two_trends"),
-        ], width=12.6, cols=2, font_size=23).move_to(DOWN * 0.2)
+        ], width=12.6, cols=2, font_size=23, fill=5.5).move_to(DOWN * 0.2)
         head = label(r"open questions", font_size=34, color=E.ACCENT).to_edge(UP, buff=0.6)
         with self.voiceover(
             "Four questions for a doctoral student. <bookmark mark='a'/> What drives the residual, and why it slowed. "

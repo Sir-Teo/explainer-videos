@@ -100,7 +100,7 @@ class Practice(VoiceoverScene):
             (r"employment services", r"benefits, \ job centres, \\ training", BENEFIT, "clipboard"),
             (r"platforms", r"ranking, \ recommending, \\ pricing labour", MATCH, "web_page"),
             (r"employers and HR", r"vacancy costs, \\ retention, \ pay ladders", JOB, "briefcase"),
-        ], width=12.0, cols=2, font_size=22).move_to(DOWN * 0.2)
+        ], width=12.0, cols=2, font_size=22, fill=5.5).move_to(DOWN * 0.2)
         head = label(r"who uses this", font_size=34, color=E.ACCENT).to_edge(UP, buff=0.6)
         with self.voiceover(
             "So: central banks read the flows and tightness; treasuries and employment services design benefits "

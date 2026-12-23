@@ -119,7 +119,7 @@ class Power(VoiceoverScene):
              r"cutoffs makes everyone poorer, \ even if no cutoff happens", TARIFF, "coins_up"),
             (r"the counter-move", r"targets build their own hubs: \ payment systems, \ reserve assets, \ "
              r"suppliers \ (chapter eleven)", STATE, "swap"),
-        ], width=12.6, cols=2, font_size=19).move_to(DOWN * 0.2)
+        ], width=12.6, cols=2, font_size=19, fill=5.5).move_to(DOWN * 0.2)
         head = label(r"a framework for geoeconomics", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         tag = published_tag(r"Clayton, \ Maggiori and Schreger, \ \emph{A Framework for Geoeconomics}, \ NBER "
                             r"working paper (2023)", corner=DL, font_size=12)

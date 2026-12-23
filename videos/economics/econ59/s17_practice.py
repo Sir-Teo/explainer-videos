@@ -22,7 +22,7 @@ class Practice(VoiceoverScene):
             (r"academic experts", r"professors who testify, \ and whose papers are cited against them", E.ACCENT, "mortarboard"),
             (r"in-house teams", r"economists at large firms: \ pricing, \ competition risk, \ the documents they "
              r"write", ALDER, "city"),
-        ], width=12.4, cols=2, font_size=20).move_to(DOWN * 0.2)
+        ], width=12.4, cols=2, font_size=20, fill=5.5).move_to(DOWN * 0.2)
         head = label(r"where merger economics is done", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         with self.voiceover(
             "Merger economics is a profession. <bookmark mark='a'/> The agencies employ economists who review "

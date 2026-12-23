@@ -49,7 +49,7 @@ class Practice(VoiceoverScene):
             (r"competition authorities", r"misallocation, \ market power \\ and the spread of firms' productivity",
              WEDGE, "scales"),
             (r"firms and consultancies", r"management practices, \\ technology adoption", INST, "factory"),
-        ], width=12.6, cols=2, font_size=22).move_to(DOWN * 0.2)
+        ], width=12.6, cols=2, font_size=22, fill=5.5).move_to(DOWN * 0.2)
         head = label(r"who uses this", font_size=34, color=E.ACCENT).to_edge(UP, buff=0.6)
         with self.voiceover(
             "Who does this work? <bookmark mark='a'/> Statistical agencies, which publish multifactor productivity, "

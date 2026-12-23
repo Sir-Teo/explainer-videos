@@ -96,7 +96,7 @@ class Surge(VoiceoverScene):
             (r"a bent curve", r"Benigno and Eggertsson: \\ tight labour markets \\ make the curve steep", EXPECT, "laffer"),
             (r"what they agree on", r"the anchor held; \\ the labour market's effect \\ came later and lasted",
              OUTPUT, "pin"),
-        ], width=12.6, cols=2, font_size=22).move_to(DOWN * 0.1)
+        ], width=12.6, cols=2, font_size=22, fill=5.5).move_to(DOWN * 0.1)
         head = label(r"three accounts, \ each at its best", font_size=32, color=E.ACCENT).to_edge(UP, buff=0.5)
         tag = published_tag(r"Bernanke and Blanchard, \ NBER WP 31417 (2023); \ Benigno and Eggertsson, \ NBER WP "
                             r"31197 (2023)", corner=DR, font_size=12)

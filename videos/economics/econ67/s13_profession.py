@@ -66,7 +66,7 @@ class Profession(VoiceoverScene):
              r"editors' tastes, \ and slows careers", STATE, "bookshelf"),
             (r"the selection", r"a filter on significance and on taste: \ chapters one to five, \ seen from the "
              r"inside", FIRST, "sieve"),
-        ], width=12.6, cols=2, font_size=19).move_to(DOWN * 0.2)
+        ], width=12.6, cols=2, font_size=19, fill=5.5).move_to(DOWN * 0.2)
         head = label(r"who decides what is published", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         tag = published_tag(r"Heckman and Moktan, \ \emph{JEL} 58(2) (2020)", corner=DL, font_size=12)
         with self.voiceover(

@@ -155,7 +155,7 @@ class Frontier(VoiceoverScene):
             (r"$\bigstar$ \ research problem", rf"design the most powerful eleven budgets: \\ ours catch "
                                                rf"{100 * b['power']:.1f}\% of random choosers; \ can you beat it?",
              PASS, "quill"),
-        ], width=12.6, cols=2, font_size=21).move_to(UP * 0.2)
+        ], width=12.6, cols=2, font_size=21, fill=5.5).move_to(UP * 0.2)
         head = label(r"What is not known", font_size=34).to_edge(UP, buff=0.4)
         with self.voiceover(
             "What is not known? <bookmark mark='a'/> How to tell a sincere change of mind from a mistake, when we "

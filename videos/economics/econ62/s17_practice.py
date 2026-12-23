@@ -24,7 +24,7 @@ class Practice(VoiceoverScene):
              r"where possible", WORK, "p5"),
             (r"boards and investors", r"setting executive pay, \ watching managers, \ private equity's operating "
              r"partners", OWN, "round_table"),
-        ], width=12.6, cols=2, font_size=20).move_to(DOWN * 0.2)
+        ], width=12.6, cols=2, font_size=20, fill=5.5).move_to(DOWN * 0.2)
         head = label(r"where the economics of the firm is used", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         with self.voiceover(
             "Where is this economics used? <bookmark mark='a'/> In strategy and operations, by consultants and "

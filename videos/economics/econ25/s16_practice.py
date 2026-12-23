@@ -77,7 +77,7 @@ class Practice(VoiceoverScene):
             (r"bank treasurers", r"liquidity, \ reserves, \\ the cost of deposits", BANK, "safe"),
             (r"payment systems", r"settlement, \ fraud, \\ instant payments", MONEY, "pay_card"),
             (r"finance ministries", r"seigniorage, \ debt, \\ and the temptation to print", PRICE, "capitol"),
-        ], width=12.0, cols=2, font_size=22).move_to(DOWN * 0.2)
+        ], width=12.0, cols=2, font_size=22, fill=5.5).move_to(DOWN * 0.2)
         head = label(r"who uses this", font_size=34, color=E.ACCENT).to_edge(UP, buff=0.6)
         with self.voiceover(
             "So: central bank desks steer rates and manage the balance sheet; bank treasurers manage liquidity and "

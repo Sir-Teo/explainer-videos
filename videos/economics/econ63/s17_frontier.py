@@ -93,7 +93,7 @@ class Frontier(VoiceoverScene):
              r"firm, \ in a growing number of countries", GDP, "invoice"),
             (r"what remains hard", r"telling contagion from common shocks and sorting, \ in data that were not "
              r"built for it", SHOCK, "?"),
-        ], cols=2, width=12.8, font_size=20).next_to(head, DOWN, buff=0.45)
+        ], cols=2, width=12.8, font_size=20, fill=5.5).next_to(head, DOWN, buff=0.45)
         tag = published_tag(r"Oberfield, \ Econometrica 86(2) (2018); \ Acemoglu and Azar, \ Econometrica 88(1) "
                             r"(2020)", corner=DL, font_size=12)
         with self.voiceover(

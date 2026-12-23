@@ -23,7 +23,7 @@ class Practice(VoiceoverScene):
             (r"Vickrey's tolls", r"Singapore, \ London, \\ Stockholm, \ New York", ROAD, "toll_road"),
             (r"Ostrom's rules", r"water boards, \ forest \\ and grazing councils", FISH, "p5"),
             (r"plain rules", r"standards for engines, \\ fuels and chimneys", GREY_A, "clipboard"),
-        ], width=12.6, cols=3, font_size=22).move_to(DOWN * 0.2)
+        ], width=12.6, cols=3, font_size=22, fill=5.5).move_to(DOWN * 0.2)
         head = label(r"the toolkit, \ in use", font_size=32, color=E.ACCENT).to_edge(UP, buff=0.5)
         with self.voiceover(
             "Every remedy in this part is in use somewhere. <bookmark mark='a'/> Pigou's prices: carbon taxes, in "

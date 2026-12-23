@@ -100,7 +100,7 @@ class Hook(VoiceoverScene):
             (r"hiring", r"the applicant knows \\ how good they are", POOL, "briefcase"),
             (r"online sellers", r"a stranger, \\ a photo, \ a promise", LEMON, "laptop"),
             (r"art and antiques", r"is it real?", LOSS, "photo"),
-        ], width=12.6, cols=3, font_size=22).move_to(DOWN * 0.3)
+        ], width=12.6, cols=3, font_size=22, fill=5.5).move_to(DOWN * 0.3)
         head = label(r"one side knows something the other can't see", font_size=32, color=E.ACCENT
                      ).to_edge(UP, buff=0.5)
         with self.voiceover(

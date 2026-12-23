@@ -159,7 +159,7 @@ class Hook(VoiceoverScene):
             (r"cloud", r"three providers \\ hold most of it", ENTRANT, "cloud"),
             (r"groceries", r"a few chains \\ in each town", COMPETE, "cart"),
             (r"fuel", r"stations that can see \\ each other's signs", PUMP, "fuel_pump"),
-        ], width=12.6, cols=3, font_size=22).move_to(DOWN * 0.3)
+        ], width=12.6, cols=3, font_size=22, fill=5.5).move_to(DOWN * 0.3)
         head = label(r"most markets have a few sellers, \ not one or many", font_size=32, color=E.ACCENT
                      ).to_edge(UP, buff=0.5)
         with self.voiceover(

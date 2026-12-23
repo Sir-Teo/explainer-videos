@@ -98,7 +98,7 @@ class Reproduce(VoiceoverScene):
             (r"the numbers", r"seeds, \ tolerances, \ grids, \ and their reports", POLICY, "dice"),
             (r"the tests", r"known answers the code must reproduce", PROJ, "clipboard"),
             (r"the README", r"what to run, \ in what order, \ and how long it takes", WHITE, "book"),
-        ], width=12.6, cols=3, font_size=20).move_to(DOWN * 0.2)
+        ], width=12.6, cols=3, font_size=20, fill=5.5).move_to(DOWN * 0.2)
         head = label(r"a replication package", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.6)
         with self.voiceover(
             "Put together, these make a replication package, which leading journals now require. Since 2019 the "

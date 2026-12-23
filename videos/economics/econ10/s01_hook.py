@@ -122,7 +122,7 @@ class Hook(VoiceoverScene):
             (r"subscriptions", r"a fee to join, \\ a price per use", PROFIT, "calendar"),
             (r"bundles", r"channels, \ albums, \\ suites of programs", STUD, "tv"),
             (r"personal prices", r"a price for you, \\ from your data", DWL, "phone"),
-        ], width=12.6, cols=3, font_size=22).move_to(DOWN * 0.3)
+        ], width=12.6, cols=3, font_size=22, fill=5.5).move_to(DOWN * 0.3)
         head = label(r"Dupuit's carriages, \ everywhere", font_size=34, color=E.ACCENT).to_edge(UP, buff=0.5)
         with self.voiceover(
             "That idea is everywhere now. <bookmark mark='a'/> The cheapest airline seat that won't let you choose "

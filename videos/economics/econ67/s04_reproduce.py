@@ -54,7 +54,7 @@ class Reproduce(VoiceoverScene):
              rf"{100 * D['i4r_repro']:.0f}\% computationally reproducible, \ coding errors in about a quarter", PUB, "magnifier"),
             (r"robustness", rf"5,511 re-analyses by other teams: \ about {100 * D['i4r_robust']:.0f}\% kept the "
              r"original's significance", FIRST, "shield_check"),
-        ], width=12.6, cols=2, font_size=19).move_to(DOWN * 0.2)
+        ], width=12.6, cols=2, font_size=19, fill=5.5).move_to(DOWN * 0.2)
         head = label(r"same data, \ same code?", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         tag = published_tag(r"Chang and Li, \ FEDS 2015-083 / \emph{CFR} (2022); \ Brodeur et al., \ IZA DP 16912 "
                             r"(2024); \ the AEA's Data and Code Availability Policy", corner=DL, font_size=12)

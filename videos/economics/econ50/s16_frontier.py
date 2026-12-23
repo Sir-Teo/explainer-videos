@@ -70,7 +70,7 @@ class Frontier(VoiceoverScene):
             (r"at scale", r"rents and local prices where many families gain at once", NEW, "house"),
             (r"the weights", r"how much societies value children's incomes: \ revealed in their budgets, \ "
                              r"and argued about in their elections", GREY_A, "weights"),
-        ], width=12.6, cols=3, font_size=20).move_to(DOWN * 0.2)
+        ], width=12.6, cols=3, font_size=20, fill=5.5).move_to(DOWN * 0.2)
         head = label(r"what would change the memo", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.6)
         with self.voiceover(
             "What else remains unidentified? <bookmark mark='a'/> How parents respond to an allowance they expect "

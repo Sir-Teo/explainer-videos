@@ -100,7 +100,7 @@ class Hook(VoiceoverScene):
             (r"electricity", r"generators' offers, \\ cleared through the day", VALUE, "pylon"),
             (r"art, \ houses, \ fish", r"the oldest auctions \\ of all", ALLPAY, "photo"),
             (r"government contracts", r"auctions in reverse: \\ the lowest bid wins", RESERVE, "capitol"),
-        ], width=12.6, cols=3, font_size=22).move_to(DOWN * 0.3)
+        ], width=12.6, cols=3, font_size=22, fill=5.5).move_to(DOWN * 0.3)
         head = label(r"whenever nobody knows what a thing is worth, \ it is auctioned", font_size=30,
                      color=E.ACCENT).to_edge(UP, buff=0.5)
         with self.voiceover(

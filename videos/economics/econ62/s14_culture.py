@@ -70,7 +70,7 @@ class Culture(VoiceoverScene):
              r"expected and what will be rewarded, \ built over years", OWN, "deal"),
             (r"why it does not transfer", r"a new rule can be copied in a day; \ the trust that makes people "
              r"follow it cannot", GAIN, "two_docs"),
-        ], width=12.6, cols=2, font_size=20).move_to(DOWN * 0.2)
+        ], width=12.6, cols=2, font_size=20, fill=5.5).move_to(DOWN * 0.2)
         head = label(r"why practices do not travel", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         tag = published_tag(r"Gibbons and Henderson, \ Organization Science 23(5) (2012)", corner=DL, font_size=12)
         with self.voiceover(

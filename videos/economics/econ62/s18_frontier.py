@@ -65,7 +65,7 @@ class Frontier(VoiceoverScene):
              r"gain", WORK, "p2"),
             (r"what remains hard", r"measuring management's effect in firms that change faster than any experiment "
              r"can run", COST, "ruler"),
-        ], width=12.6, cols=2, font_size=20).move_to(DOWN * 0.2)
+        ], width=12.6, cols=2, font_size=20, fill=5.5).move_to(DOWN * 0.2)
         head = label(r"what remains open", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         with self.voiceover(
             "What remains open? <bookmark mark='a'/> Whether firms flatten: if workers can solve more, managers can "

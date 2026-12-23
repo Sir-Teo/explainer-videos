@@ -128,7 +128,7 @@ class Value(VoiceoverScene):
             (r"what the economist adds", r"the numbers on each side of the judgment, \ and how sure they are", WORK, "calculator"),
             (r"what the economist cannot add", r"the weights themselves: \ that is the minister's, \ and the "
                                                r"voters'", HOLD, "!scales"),
-        ], width=12.4, cols=2, font_size=21).move_to(DOWN * 0.2)
+        ], width=12.4, cols=2, font_size=21, fill=5.5).move_to(DOWN * 0.2)
         head = label(r"where the numbers stop", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.6)
         with self.voiceover(
             "Where do the numbers stop? <bookmark mark='a'/> Take the cell with nothing repaid and a surtax at an "

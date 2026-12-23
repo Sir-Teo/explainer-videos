@@ -23,7 +23,7 @@ class Frontier(VoiceoverScene):
              r"fast the value of more consumption falls; \ longer lives raise the stakes on both sides", NAIVE, "rocket"),
             (r"what is not modelled", r"politics, \ power, \ and what people want to do with their time: \ "
              r"Keynes's real problem", GDP, "?"),
-        ], width=12.6, cols=1, font_size=20).move_to(DOWN * 0.1)
+        ], width=12.6, cols=1, font_size=20, fill=5.5).move_to(DOWN * 0.1)
         head = label(r"reasoning about transformative AI", font_size=28, color=E.ACCENT).to_edge(UP, buff=0.5)
         tag = published_tag(r"Korinek and Suh, \ NBER WP 32255 (2024); \ Jones, \ AER: Insights 6(4) (2024)",
                             corner=DL, font_size=12)

@@ -85,7 +85,7 @@ class Gig(VoiceoverScene):
              r"how fast", RIDER, "clipboard"),
             (r"what flexibility costs", r"no minimum for waiting time, \ no sick pay, \ no pension: \ the risk "
              r"sits with the driver", SURGE, "!shield_check"),
-        ], width=12.6, cols=2, font_size=20).move_to(DOWN * 0.2)
+        ], width=12.6, cols=2, font_size=20, fill=5.5).move_to(DOWN * 0.2)
         head = label(r"what the drivers' data show", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         tag = published_tag(r"Chen, \ Chevalier, \ Rossi and Oehlsen, \ Journal of Political Economy 127(6) "
                             r"(2019); \ Cook et al., \ Review of Economic Studies 88(5) (2021)", corner=DL,

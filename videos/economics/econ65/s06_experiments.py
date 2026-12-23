@@ -127,7 +127,7 @@ class Experiments(VoiceoverScene):
              r"every new model", IDEA, "random_walk"),
             (r"what is measured", r"time on a set task, \ not the value of the work, \ not learning, \ not what "
              r"happens to the jobs", GREY_B, "hourglass"),
-        ], width=12.6, cols=2, font_size=19).move_to(DOWN * 0.2)
+        ], width=12.6, cols=2, font_size=19, fill=5.5).move_to(DOWN * 0.2)
         head = label(r"Dell'Acqua et al.: \ the jagged technological frontier", font_size=28,
                      color=E.ACCENT).to_edge(UP, buff=0.5)
         tag = published_tag(r"Dell'Acqua, \ McFowland, \ Mollick et al., \ Harvard Business School 24-013 (2023)",

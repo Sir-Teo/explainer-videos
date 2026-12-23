@@ -22,7 +22,7 @@ class Frontier(VoiceoverScene):
              r"agencies themselves, \ and response rates to surveys that keep falling", FIRST, "table"),
             (r"forecasting the forecasters", r"what moves markets is the surprise: \ models of the consensus, \ and "
              r"of when forecasters revise, \ are now part of the job", GB, "crystal"),
-        ], width=12.6, cols=2, font_size=19).move_to(DOWN * 0.15)
+        ], width=12.6, cols=2, font_size=19, fill=5.5).move_to(DOWN * 0.15)
         head = label(r"what remains open", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         tag = published_tag(r"Halawi, \ Zhang, \ Yueh-Han and Steinhardt, \ NeurIPS (2024); \ Blanchet, \ Saez and "
                             r"Zucman, \ NBER WP 30229 (2022)", corner=DR, font_size=11)

@@ -40,7 +40,7 @@ class Rational(VoiceoverScene):
             (r"it does not claim", r"that people know everything, \\ or never make mistakes", HOLD, "!brain"),
             (r"its power", r"a policy everyone can foresee \\ is built into expectations", EXPECT, "eye"),
             (r"its weakness", r"how did people learn the model? \\ which model? \ (chapter 16)", INFL, "?"),
-        ], width=12.6, cols=2, font_size=22).move_to(DOWN * 0.1)
+        ], width=12.6, cols=2, font_size=22, fill=5.5).move_to(DOWN * 0.1)
         head = label(r"what it claims, \ and what it does not", font_size=32, color=E.ACCENT).to_edge(UP, buff=0.5)
         with self.voiceover(
             "Rational expectations is easy to caricature, so be precise. <bookmark mark='a'/> It does claim that "

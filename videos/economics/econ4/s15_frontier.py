@@ -134,7 +134,7 @@ class Frontier(VoiceoverScene):
                                r"markets, \ or correct the bias", "#7BD88F", "map_dots"),
             (r"$\bigstar$ \ research problem", r"design the Island's next trial: \ how many villages, \\ at what "
                                                r"shares, \ to see a spillover of $-0.04$?", E.TRUTH, "clipboard"),
-        ], width=12.6, cols=2, font_size=21).move_to(UP * 0.2)
+        ], width=12.6, cols=2, font_size=21, fill=5.5).move_to(UP * 0.2)
         head = label(r"What is not known", font_size=34).to_edge(UP, buff=0.4)
         tag = published_tag(r"Hudgens and Halloran, JASA (2008); Aronow and Samii, Ann.\ Appl.\ Stat.\ (2017); "
                             r"\emph{Statistics, Built} Parts 35, 62, 64", corner=DR, font_size=12)

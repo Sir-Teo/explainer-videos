@@ -23,7 +23,7 @@ class Record(VoiceoverScene):
              r"gains, \ \$7.2 billion, \ 0.04\% of GDP \ (Fajgelbaum et al.)", US, "cart"),
             (r"the factories", r"industries more exposed to the tariffs lost jobs: \ dearer inputs and "
              r"retaliation outweighed the protection \ (Flaaen and Pierce)", ROW, "factory"),
-        ], width=12.6, cols=2, font_size=19).move_to(DOWN * 0.2)
+        ], width=12.6, cols=2, font_size=19, fill=5.5).move_to(DOWN * 0.2)
         head = label(r"the first round: \ 2018--19", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         tag = published_tag(r"Amiti, \ Redding and Weinstein, \ JEP 33(4) (2019); \ Fajgelbaum, \ Goldberg, \ "
                             r"Kennedy and Khandelwal, \ QJE 135(1) (2020); \ Flaaen and Pierce, \ FEDS 2019-086",

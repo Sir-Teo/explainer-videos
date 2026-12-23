@@ -122,7 +122,7 @@ class Chains(VoiceoverScene):
              r"parts: \ inputs nearly impossible to substitute (Boehm, \ Flaaen and Pandalai-Nayar)", LINK, "factory"),
             (r"and since", r"floods in Thailand (2011), \ the pandemic's chip shortage (2021): \ the same mechanism, \ "
              r"each time a surprise", GDP, "chip"),
-        ], cols=2, width=12.8, font_size=19).next_to(head, DOWN, buff=0.45)
+        ], cols=2, width=12.8, font_size=19, fill=5.5).next_to(head, DOWN, buff=0.45)
         tag = published_tag(r"Carvalho, \ Nirei, \ Saito and Tahbaz-Salehi, \ QJE 136(2) (2021); \ Barrot and "
                             r"Sauvagnat, \ QJE 131(3) (2016); \ Boehm et al., \ REStat 101(1) (2019)", corner=DL,
                             font_size=12)

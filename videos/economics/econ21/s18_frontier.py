@@ -68,7 +68,7 @@ class Frontier(VoiceoverScene):
             (r"misallocation", r"real, \ or measurement error?", WEDGE, "weights"),
             (r"institutions", r"how they change, \\ and how to change them", INST, "capitol"),
             (r"population and AI", r"who, \ or what, \\ will do the research?", RESEARCH, "robot_head"),
-        ], width=12.6, cols=2, font_size=23).move_to(DOWN * 0.2)
+        ], width=12.6, cols=2, font_size=23, fill=5.5).move_to(DOWN * 0.2)
         head = label(r"open questions", font_size=34, color=E.ACCENT).to_edge(UP, buff=0.6)
         with self.voiceover(
             "Four questions for a doctoral student. <bookmark mark='a'/> Why ideas get harder to find: the easy "

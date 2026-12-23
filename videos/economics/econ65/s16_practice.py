@@ -24,7 +24,7 @@ class Practice(VoiceoverScene):
              r"displaced workers", MACH, "scales"),
             (r"productivity measurement", r"free and cheap services GDP undercounts \ (Part 3), \ intangible "
              r"investment it misses \ (the J-curve), \ adoption surveys that lag", GDP, "ruler"),
-        ], width=12.6, cols=2, font_size=19).move_to(DOWN * 0.2)
+        ], width=12.6, cols=2, font_size=19, fill=5.5).move_to(DOWN * 0.2)
         head = label(r"where the economics of AI is used", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         with self.voiceover(
             "Where is this used? <bookmark mark='a'/> In workforce strategy: break each job into its tasks, ask "

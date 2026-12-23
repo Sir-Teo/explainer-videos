@@ -21,7 +21,7 @@ class Practice(VoiceoverScene):
              r"their interference", LEIS, "laptop"),
             (r"business sales", r"deal desks: \ list prices, \ discount authority, \ and the dispersion of what "
              r"customers actually pay", FIRM, "briefcase"),
-        ], width=12.6, cols=2, font_size=20).move_to(DOWN * 0.2)
+        ], width=12.6, cols=2, font_size=20, fill=5.5).move_to(DOWN * 0.2)
         head = label(r"where prices are set", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         with self.voiceover(
             "Pricing is a job. <bookmark mark='a'/> Airlines and hotels employ revenue management analysts who "

@@ -165,7 +165,7 @@ class Analysts(VoiceoverScene):
              r"forecasts", TRUE, "p9"),
             (r"the credentials", r"citations, \ rank and field did not predict who forecast well", PUB, "trophy"),
             (r"the use", r"collect forecasts before a study: \ a result is news by how far it moves the crowd", STATE, "target"),
-        ], width=12.6, cols=2, font_size=19).move_to(DOWN * 0.2)
+        ], width=12.6, cols=2, font_size=19, fill=5.5).move_to(DOWN * 0.2)
         head = label(r"could experts have told us?", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         tag = published_tag(r"DellaVigna and Pope, \ \emph{JPE} 126(6) (2018)", corner=DL, font_size=12)
         with self.voiceover(

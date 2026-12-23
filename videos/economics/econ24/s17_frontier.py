@@ -114,7 +114,7 @@ class Frontier(VoiceoverScene):
             (r"wages of new hires", r"how sticky, \ and \\ how measured?", WAGE, "thermometer"),
             (r"engineered matching", r"do platforms raise $A$, \\ or only move who gets hired?", MATCH, "gear"),
             (r"applications written by AI", r"when everyone's letter is good, \\ what does a letter signal?", JOB, "envelope"),
-        ], width=12.0, cols=2, font_size=22).move_to(DOWN * 0.2)
+        ], width=12.0, cols=2, font_size=22, fill=5.5).move_to(DOWN * 0.2)
         head = label(r"open questions", font_size=34, color=E.ACCENT).to_edge(UP, buff=0.6)
         with self.voiceover(
             "Four open questions. <bookmark mark='a'/> How much of a job's output is really left over after paying "

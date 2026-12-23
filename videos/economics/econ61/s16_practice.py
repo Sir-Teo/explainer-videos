@@ -24,7 +24,7 @@ class Practice(VoiceoverScene):
              r"what a change will do before it ships", RIDER, "crystal"),
             (r"policy", r"antitrust, \ privacy, \ labour law: \ the economist who can say what a rule will do to "
              r"both sides", SURGE, "gavel"),
-        ], width=12.6, cols=2, font_size=20).move_to(DOWN * 0.2)
+        ], width=12.6, cols=2, font_size=20, fill=5.5).move_to(DOWN * 0.2)
         head = label(r"what economists do inside technology companies", font_size=30, color=E.ACCENT).to_edge(
             UP, buff=0.5)
         tag = published_tag(r"Athey and Luca, \ `Economists (and Economics) in Tech Companies', \ Journal of "

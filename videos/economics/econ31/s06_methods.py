@@ -25,7 +25,7 @@ class Methods(VoiceoverScene):
              METHOD["hf_clean"], "two_trends"),
             (r"the information effect", r"an announcement also reveals \\ what the bank knows \\ (Nakamura and "
                                         r"Steinsson, \ 2018)", METHOD["hf_info"], "envelope"),
-        ], width=12.8, cols=2, font_size=21).move_to(DOWN * 0.2)
+        ], width=12.8, cols=2, font_size=21, fill=5.5).move_to(DOWN * 0.2)
         head = label(r"four ways to find the part of a rate move that is the bank's own", font_size=26,
                      color=E.ACCENT).to_edge(UP, buff=0.5)
         tag = published_tag(r"Christiano, \ Eichenbaum and Evans, \ \emph{Handbook of Macroeconomics} 1A (1999); \ "

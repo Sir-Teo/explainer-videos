@@ -48,7 +48,7 @@ class Tableau(VoiceoverScene):
             (r"the household's inside", r"how money and time are shared within a family \ (Part 49)", ROW, "house"),
             (r"the long-run growth rate", r"what sets the speed of ideas, \ and whether it can last \ (Parts 21, "
              r"65)", TRUE, "rocket"),
-        ], width=12.6, cols=2, font_size=19).move_to(DOWN * 0.2)
+        ], width=12.6, cols=2, font_size=19, fill=5.5).move_to(DOWN * 0.2)
         head = label(r"the boxes still sealed", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         with self.voiceover(
             "But the Tableau has boxes, not pipes, that no part could open fully. <bookmark mark='a'/> Expectations: "

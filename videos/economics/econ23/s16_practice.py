@@ -63,7 +63,7 @@ class Practice(VoiceoverScene):
             (r"analysts and investors", r"valuation; \ risk premia \\ and their forecasts", STOCK, "two_trends"),
             (r"pension funds and regulators", r"discounting promises", BILL, "calendar"),
             (r"central banks and treasuries", r"rates, \ house prices \\ and investment", HOUSE, "house"),
-        ], width=12.4, cols=2, font_size=22).move_to(DOWN * 0.2)
+        ], width=12.4, cols=2, font_size=22, fill=5.5).move_to(DOWN * 0.2)
         head = label(r"who uses this", font_size=34, color=E.ACCENT).to_edge(UP, buff=0.6)
         with self.voiceover(
             "Who uses this? <bookmark mark='a'/> Corporate finance teams, setting capital budgets and costs of "

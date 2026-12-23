@@ -83,7 +83,7 @@ class Bundles(VoiceoverScene):
              BUS, "laptop"),
             (r"zero is special", r"buyers treat a price of nothing differently from a small price; \ Part 45's "
              r"behaviour, \ priced", COST, "gift"),
-        ], width=12.6, cols=2, font_size=20).move_to(DOWN * 0.2)
+        ], width=12.6, cols=2, font_size=20, fill=5.5).move_to(DOWN * 0.2)
         head = label(r"subscriptions and the economics of free", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         with self.voiceover(
             "Bundles explain much of modern pricing. <bookmark mark='a'/> A subscription bundles across time as "

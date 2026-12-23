@@ -124,7 +124,7 @@ class Correct(VoiceoverScene):
              r"of effects exaggerated, \ typically twofold", FIRST, "magnifier"),
             (r"what corrections cannot do", r"they assume a model of selection; \ different models give different "
              r"answers; \ none restores the studies never run", STATE, "!crystal"),
-        ], width=12.6, cols=2, font_size=19).move_to(DOWN * 0.2)
+        ], width=12.6, cols=2, font_size=19, fill=5.5).move_to(DOWN * 0.2)
         head = label(r"corrected literatures", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         tag = published_tag(r"Andrews and Kasy (2019); \ Ioannidis, \ Stanley and Doucouliagos, \ \emph{EJ} "
                             r"127(605) (2017)", corner=DL, font_size=12)

@@ -21,7 +21,7 @@ class Patents(VoiceoverScene):
             (r"prizes", r"pay for a result, \\ then give it away: \\ the Longitude prize of 1714", LIGHT, "trophy"),
             (r"public research", r"pay scientists directly; \\ publish everything", INST, "flask"),
             (r"secrecy", r"keep the recipe; \\ no disclosure at all", WEDGE, "lock"),
-        ], width=12.6, cols=2, font_size=22).move_to(DOWN * 0.15)
+        ], width=12.6, cols=2, font_size=22, fill=5.5).move_to(DOWN * 0.15)
         head = label(r"four ways to pay for ideas", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         with self.voiceover(
             "Chapter two showed that ideas must be paid for somehow. Societies have four ways. "

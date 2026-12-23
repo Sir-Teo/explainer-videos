@@ -224,7 +224,7 @@ class Tasks(VoiceoverScene):
              r"Part 39 \ (Autor, \ Levy and Murnane, \ 2003)", GDP, "calculator"),
             (r"what is new about AI", r"it reaches non-routine, \ cognitive tasks: \ writing, \ coding, \ "
              r"advising, \ the tasks the last wave left to people", IDEA, "robot_head"),
-        ], width=12.6, cols=2, font_size=19).move_to(DOWN * 0.2)
+        ], width=12.6, cols=2, font_size=19, fill=5.5).move_to(DOWN * 0.2)
         head = label(r"what the evidence on earlier automation says", font_size=28, color=E.ACCENT).to_edge(
             UP, buff=0.5)
         with self.voiceover(

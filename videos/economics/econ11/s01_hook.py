@@ -107,7 +107,7 @@ class Hook(VoiceoverScene):
             (r"standards", r"which plug, \ which side \\ of the road", COOP, "plug"),
             (r"bargaining", r"over wages, \ prices, \\ a peace", LEVEL, "two_chairs"),
             (r"climate", r"every country gains \\ if the others cut", EQ, "world"),
-        ], width=12.6, cols=3, font_size=22).move_to(DOWN * 0.3)
+        ], width=12.6, cols=3, font_size=22, fill=5.5).move_to(DOWN * 0.3)
         head = label(r"whenever my best choice depends on yours", font_size=34, color=E.ACCENT).to_edge(UP, buff=0.5)
         with self.voiceover(
             "Situations like this are everywhere economics looks once a market has only a few players. "

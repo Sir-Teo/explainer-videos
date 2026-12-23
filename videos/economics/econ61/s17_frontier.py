@@ -73,7 +73,7 @@ class Frontier(VoiceoverScene):
              r"interference is everywhere", TEST, "repeat"),
             (r"what remains hard", r"welfare: \ platforms measure what users do, \ not whether they are better "
              r"off", SURGE, "heart"),
-        ], width=12.6, cols=2, font_size=20).move_to(DOWN * 0.2)
+        ], width=12.6, cols=2, font_size=20, fill=5.5).move_to(DOWN * 0.2)
         head = label(r"what remains open", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         tag = published_tag(r"Allcott, \ Braghieri, \ Eichmeyer and Gentzkow, \ American Economic Review 110(3) "
                             r"(2020)", corner=DL, font_size=12)

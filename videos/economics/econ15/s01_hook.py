@@ -82,7 +82,7 @@ class Hook(VoiceoverScene):
             (r"a vaccination", r"protects the \\ unvaccinated too", GOOD, "syringe"),
             (r"a discovery", r"others build on it \\ for free", POT, "light_bulb"),
             (r"a fishing boat", r"leaves fewer fish \\ for every other", FISH, "sailboat"),
-        ], width=12.6, cols=3, font_size=22).move_to(DOWN * 0.3)
+        ], width=12.6, cols=3, font_size=22, fill=5.5).move_to(DOWN * 0.3)
         head = label(r"my choice lands on you, \ and nobody pays", font_size=32, color=E.ACCENT).to_edge(UP,
                                                                                                     buff=0.5)
         with self.voiceover(

@@ -65,7 +65,7 @@ class Agents(VoiceoverScene):
              r"rules of thumb and politics no simulation was trained on", HOLD, "eye_crossed"),
             (r"where it fits", r"a laboratory for mechanisms, \ beside theory and experiments, \ not a replacement "
              r"for either", TRUTHC, "flask"),
-        ], cols=2, width=12.8, font_size=20).move_to(DOWN * 0.2)
+        ], cols=2, width=12.8, font_size=20, fill=5.5).move_to(DOWN * 0.2)
         head = label(r"learning agents as a laboratory", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         tag = published_tag(r"Zheng, \ Trott, \ Srinivasa, \ Parkes and Socher, \ Science Advances 8(18) (2022)",
                             corner=DL, font_size=12)

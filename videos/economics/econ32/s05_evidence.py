@@ -24,7 +24,7 @@ class Evidence(VoiceoverScene):
                          r"\\ Steinsson, \ 2014)", OUTPUT, "world"),
             (r"forecast errors", r"growth that fell short where \\ austerity was planned \\ (Blanchard and Leigh, "
                                  r"\ 2013)", TAX, "crystal"),
-        ], width=12.8, cols=2, font_size=21).move_to(DOWN * 0.2)
+        ], width=12.8, cols=2, font_size=21, fill=5.5).move_to(DOWN * 0.2)
         head = label(r"spending also responds to the economy: \ four ways around that", font_size=26,
                      color=E.ACCENT).to_edge(UP, buff=0.5)
         tag = published_tag(r"Blanchard and Perotti, \ \emph{QJE} 117(4) (2002); \ Ramey, \ \emph{QJE} 126(1) (2011); "

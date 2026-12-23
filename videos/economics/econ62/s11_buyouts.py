@@ -78,7 +78,7 @@ class Buyouts(VoiceoverScene):
              r"often grow, \ public firms taken private often shrink", MGR, "two_paths"),
             (r"the economist's habit", r"compare with matched firms, \ follow the jobs to new establishments, \ and "
              r"never stop at the first number", OWN, "magnifier"),
-        ], width=12.6, cols=2, font_size=20).move_to(DOWN * 0.2)
+        ], width=12.6, cols=2, font_size=20, fill=5.5).move_to(DOWN * 0.2)
         head = label(r"what to make of private equity", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         with self.voiceover(
             "So what should one make of private equity? <bookmark mark='a'/> The case for: owners who watch, "

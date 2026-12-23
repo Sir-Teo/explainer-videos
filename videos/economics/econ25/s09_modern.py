@@ -66,7 +66,7 @@ class Modern(VoiceoverScene):
             (r"the mechanism", r"printing, \ then flight \\ from money (chapter 6)", MONEY, "note_bill"),
             (r"the paradox", r"printing beyond the \\ Laffer peak", PRICE, "laffer"),
             (r"the end", r"a new fiscal regime, \\ or a new money", CB, "shield_check"),
-        ], width=12.0, cols=2, font_size=22).move_to(DOWN * 0.2)
+        ], width=12.0, cols=2, font_size=22, fill=5.5).move_to(DOWN * 0.2)
         head = label(r"the same framework, \ a century apart", font_size=32, color=E.ACCENT).to_edge(UP, buff=0.6)
         with self.voiceover(
             "The framework of the last three chapters fits both. <bookmark mark='a'/> The cause: a deficit larger than "

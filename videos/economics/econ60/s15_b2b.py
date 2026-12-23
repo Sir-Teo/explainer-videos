@@ -21,7 +21,7 @@ class B2B(VoiceoverScene):
              r"hard they push", COST, "map_dots"),
             (r"tenders", r"for large orders, \ a sealed-bid auction among suppliers: \ Part 16's first-price rules, "
              r"\ and Part 59's bid-rigging screens", LEIS, "envelope"),
-        ], width=12.6, cols=2, font_size=20).move_to(DOWN * 0.2)
+        ], width=12.6, cols=2, font_size=20, fill=5.5).move_to(DOWN * 0.2)
         head = label(r"how businesses price to businesses", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         with self.voiceover(
             "Much of the economy's trade is between firms, and there the posted price is the exception. <bookmark "

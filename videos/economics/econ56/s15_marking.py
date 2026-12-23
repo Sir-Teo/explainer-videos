@@ -114,7 +114,7 @@ class Marking(VoiceoverScene):
             (r"state what you would need", r"`if the instrument is excluded, \ then \dots': \ an assumption named "
              r"is half an argument", GAIN, "key"),
             (r"budget the time", r"a 25-mark question gets a quarter of the time; \ move on, \ and come back", EST, "clock"),
-        ], width=12.6, cols=3, font_size=19).move_to(DOWN * 0.2)
+        ], width=12.6, cols=3, font_size=19, fill=5.5).move_to(DOWN * 0.2)
         head = label(r"what to do when stuck", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         with self.voiceover(
             "What to do when stuck. <bookmark mark='a'/> Write down what you can: the objective, the constraints, "

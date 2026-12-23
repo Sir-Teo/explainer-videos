@@ -19,7 +19,7 @@ class Nordhaus(VoiceoverScene):
              r"share of income rises, \ information capital's share of capital rises", GDP, "growth_line"),
             (r"the method", r"look for the signatures in the data, \ and project how long they would take to get "
              r"there", MACH, "magnifier"),
-        ], width=12.6, cols=1, font_size=21).move_to(DOWN * 0.1)
+        ], width=12.6, cols=1, font_size=21, fill=5.5).move_to(DOWN * 0.1)
         tag = published_tag(r"Nordhaus, \ \emph{Are We Approaching an Economic Singularity?}, \ AEJ: Macro 13(1) "
                             r"(2021)", corner=DL, font_size=12)
         with self.voiceover(

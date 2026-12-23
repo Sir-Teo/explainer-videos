@@ -29,7 +29,7 @@ class Complexity(VoiceoverScene):
              r"from outside \ (Parts 33 and 52)", PUB, "storm"),
             (r"its problem", r"many free parameters; \ many models fit the same facts; \ hard to estimate and "
              r"to refute", STATE, "gauge_face"),
-        ], width=12.6, cols=2, font_size=19).move_to(DOWN * 0.2)
+        ], width=12.6, cols=2, font_size=19, fill=5.5).move_to(DOWN * 0.2)
         head = label(r"complexity economics", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         tag = published_tag(r"Farmer and Foley, \ \emph{Nature} 460 (2009); \ Arthur, \ \emph{Nature Reviews "
                             r"Physics} 3 (2021)", corner=DL, font_size=12)

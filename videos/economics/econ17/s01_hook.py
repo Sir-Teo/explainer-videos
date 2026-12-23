@@ -127,7 +127,7 @@ class Hook(VoiceoverScene):
             (r"university places", r"China's national \\ admissions", HELD, "mortarboard"),
             (r"refugees", r"placing families \\ where they'll find work", MECH, "house"),
             (r"never for money", r"prices are banned, \\ or simply don't work", REJECT, "!note_bill"),
-        ], width=12.6, cols=3, font_size=22).move_to(DOWN * 0.3)
+        ], width=12.6, cols=3, font_size=22, fill=5.5).move_to(DOWN * 0.3)
         head = label(r"markets where prices can't do the work", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         with self.voiceover(
             "Clearinghouses like it now run many markets. <bookmark mark='a'/> Tens of thousands of young doctors a "

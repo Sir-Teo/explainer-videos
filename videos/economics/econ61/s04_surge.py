@@ -145,7 +145,7 @@ class Surge(VoiceoverScene):
                                    r"days, \ less the three highest days", HOLD, "shield_check"),
             (r"what it does not fix", r"if drivers cannot get there in time, \ a higher fare only rations the cars "
                                       r"that are already on the road", GREY_A, "car"),
-        ], width=12.6, cols=2, font_size=20).move_to(DOWN * 0.2)
+        ], width=12.6, cols=2, font_size=20, fill=5.5).move_to(DOWN * 0.2)
         head = label(r"what surge does, \ and why people hate it", font_size=30, color=E.ACCENT).to_edge(UP,
                                                                                                     buff=0.5)
         tag = published_tag(r"New York Attorney General's agreement with Uber, \ 8 July 2014; \ Part 45", corner=DL,

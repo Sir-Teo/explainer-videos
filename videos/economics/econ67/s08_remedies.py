@@ -70,7 +70,7 @@ class Remedies(VoiceoverScene):
             (r"registered reports", rf"the design is reviewed and accepted before results exist: \ the JDE piloted it "
              rf"in {D['jde_start']} and kept it in {D['jde_permanent']}", FIRST, "seal"),
             (r"what they buy", r"the result can no longer decide publication: \ null results enter the record", STATE, "scales"),
-        ], width=12.6, cols=2, font_size=19).move_to(DOWN * 0.2)
+        ], width=12.6, cols=2, font_size=19, fill=5.5).move_to(DOWN * 0.2)
         head = label(r"tying the hands in advance", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         tag = published_tag(r"Olken, \ \emph{JEP} 29(3) (2015); \ the JDE and BITSS, \ pre-results review "
                             r"(2018--2019)", corner=DL, font_size=12)

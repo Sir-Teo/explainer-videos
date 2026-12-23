@@ -60,7 +60,7 @@ class NewData(VoiceoverScene):
              r"seen from satellites to estimate growth where national accounts are weak", GB, "moon"),
             (r"job postings", r"online vacancy ads, \ counted and read, \ give a daily view of labour demand by "
              r"occupation and skill", NOW, "briefcase"),
-        ], width=12.6, cols=2, font_size=19).move_to(DOWN * 0.15)
+        ], width=12.6, cols=2, font_size=19, fill=5.5).move_to(DOWN * 0.15)
         head = label(r"four new windows", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         tag = published_tag(r"Cavallo and Rigobon, \ JEP 30(2) (2016); \ Chetty et al., \ QJE 139(2) (2024); \ "
                             r"Henderson, \ Storeygard and Weil, \ AER 102(2) (2012)", corner=DR, font_size=11)

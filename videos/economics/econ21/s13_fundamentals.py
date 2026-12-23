@@ -25,7 +25,7 @@ class Fundamentals(VoiceoverScene):
                          r"trades trust less today", RESEARCH, "mask"),
             (r"institutions", r"Acemoglu, \ Johnson and Robinson; \\ Rodrik, \ Subramanian and Trebbi \\ (2004): "
                               r"``institutions rule''", INST, "capitol"),
-        ], width=12.6, cols=2, font_size=21).move_to(DOWN * 0.15)
+        ], width=12.6, cols=2, font_size=21, fill=5.5).move_to(DOWN * 0.15)
         head = label(r"four fundamental causes, \ each with its best evidence", font_size=28,
                      color=E.ACCENT).to_edge(UP, buff=0.45)
         tag = published_tag(r"Diamond (1997); \ Gallup, Sachs and Mellinger (1999); \ Alsan, AER 105(1) (2015); \ "

@@ -74,7 +74,7 @@ class Turn(VoiceoverScene):
              r"\ not thousands", FIRST, "table"),
             (r"who can get them", r"access is negotiated, \ often by insiders; \ results that cannot be checked by "
              r"others are harder to replicate", PUB, "lock"),
-        ], width=12.6, cols=2, font_size=19).move_to(DOWN * 0.2)
+        ], width=12.6, cols=2, font_size=19, fill=5.5).move_to(DOWN * 0.2)
         head = label(r"the credibility revolution", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         tag = published_tag(r"Leamer, \ \emph{AER} 73(1) (1983); \ Angrist and Pischke, \ \emph{JEP} 24(2) (2010)",
                             corner=DL, font_size=12)

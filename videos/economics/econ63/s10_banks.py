@@ -148,7 +148,7 @@ class Banks(VoiceoverScene):
             (r"who owes whom", r"supervisors collect the exposures between large banks, \ to see the network "
              r"before the shock", LINK, "map_dots"),
             (r"the catch", r"a star is only as safe as its centre; \ the clearing house must never fail", GDP, "lock"),
-        ], cols=2, width=12.8, font_size=20).next_to(head, DOWN, buff=0.45)
+        ], cols=2, width=12.8, font_size=20, fill=5.5).next_to(head, DOWN, buff=0.45)
         tag = published_tag(r"Elliott, \ Golub and Jackson, \ AER 104(10) (2014); \ G20 Pittsburgh statement (2009)",
                             corner=DL, font_size=12)
         with self.voiceover(

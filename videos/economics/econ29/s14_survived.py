@@ -124,7 +124,7 @@ class Survived(VoiceoverScene):
             (r"investment shocks", r"shocks to how cheaply \\ saving becomes capital: \\ in estimated models, "
                                    r"\\ a large share of the cycle", OUTPUT, "factory"),
             (r"the lesson", r"many shocks, \ many frictions, \\ one framework to \\ put them in", E.ACCENT, "puzzle"),
-        ], width=12.8, cols=2, font_size=21).move_to(DOWN * 0.1)
+        ], width=12.8, cols=2, font_size=21, fill=5.5).move_to(DOWN * 0.1)
         tag = published_tag(r"Beaudry and Portier, \ \emph{AER} 96(4) (2006); \ Bloom, \ \emph{Econometrica} 77(3) "
                             r"(2009); \ Justiniano, \ Primiceri and Tambalotti, \ \emph{JME} 57(2) (2010)", corner=DR,
                             font_size=12)

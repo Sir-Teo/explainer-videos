@@ -24,7 +24,7 @@ class Practice(VoiceoverScene):
             (r"the size", r"is the effect plausible, \ or the size only a lucky estimate could have? \ what do "
              r"other studies find?", FAIL, "weights"),
             (r"the record", r"are the data and code public, \ and has anyone reproduced or replicated it?", FIRST, "code_page"),
-        ], width=12.6, cols=2, font_size=19).move_to(DOWN * 0.2)
+        ], width=12.6, cols=2, font_size=19, fill=5.5).move_to(DOWN * 0.2)
         head = label(r"reading a paper", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         with self.voiceover(
             "Four questions for any empirical paper. <bookmark mark='a'/> The design: what variation identifies the "
@@ -74,7 +74,7 @@ class Practice(VoiceoverScene):
              PUB, "scales"),
             (r"a consensus", r"read the Dial, \ not the loudest estimate: \ is it settled, \ does it depend on the "
              r"setting, \ or is it contested?", TRUE, "megaphone"),
-        ], width=12.6, cols=2, font_size=19).move_to(DOWN * 0.2)
+        ], width=12.6, cols=2, font_size=19, fill=5.5).move_to(DOWN * 0.2)
         head = label(r"reading a forecast, \ a model, \ an op-ed", font_size=30, color=E.ACCENT).to_edge(UP,
                                                                                                          buff=0.5)
         with self.voiceover(

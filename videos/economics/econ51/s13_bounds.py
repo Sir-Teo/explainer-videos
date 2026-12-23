@@ -111,7 +111,7 @@ class Bounds(VoiceoverScene):
             (r"the global way", r"solve the whole nonlinear model, \ with the constraint inside it, \ at a higher "
                                 r"cost", VALUE, "compass"),
             (r"check the answer", r"Euler errors on each side of the kink, \ and at the corner itself", ERR, "clipboard"),
-        ], width=12.4, cols=2, font_size=21).move_to(DOWN * 0.2)
+        ], width=12.4, cols=2, font_size=21, fill=5.5).move_to(DOWN * 0.2)
         head = label(r"what to take away", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.6)
         with self.voiceover(
             "What to take away. <bookmark mark='a'/> Kinks break the smooth methods: a polynomial or a Taylor "

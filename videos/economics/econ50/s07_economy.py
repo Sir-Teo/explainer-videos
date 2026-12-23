@@ -119,7 +119,7 @@ class Economy(VoiceoverScene):
              .replace("8,000", "8{,}000"), CHILD, "cradle"),
             (r"the long run", r"children's health, \ schooling and earnings: \ the budget's biggest unknown",
              EVIDENCE, "calendar"),
-        ], width=12.4, cols=2, font_size=20).move_to(DOWN * 0.2)
+        ], width=12.4, cols=2, font_size=20, fill=5.5).move_to(DOWN * 0.2)
         head = label(r"what else moves", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.6)
         tag = published_tag(r"Milligan, \ REStat (2005); \ Egger et al., \ Econometrica (2022)", corner=DR,
                             font_size=12)

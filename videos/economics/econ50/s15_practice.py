@@ -47,7 +47,7 @@ class Practice(VoiceoverScene):
             (r"static or dynamic", r"ignoring behaviour, \ or assuming too much of it", WORK, "robot_head"),
             (r"the missing table", r"an average gain that hides who loses", CHILD, "eye_crossed"),
             (r"the hidden judgment", r"a value judgment presented as a finding", NEW, "mask"),
-        ], width=12.6, cols=3, font_size=20).move_to(DOWN * 0.2)
+        ], width=12.6, cols=3, font_size=20, fill=5.5).move_to(DOWN * 0.2)
         head = label(r"six ways a memo goes wrong", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.6)
         with self.voiceover(
             "And how do memos go wrong? Six ways, each of which this film has tried to avoid. <bookmark mark='a'/> "

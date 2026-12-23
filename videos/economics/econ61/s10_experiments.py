@@ -132,7 +132,7 @@ class Experiments(VoiceoverScene):
              r"grow, \ over weeks", RIDER, "bell_ring"),
             (r"too good to be true", r"a big surprising win is more often a bug than a breakthrough: \ check it "
              r"before celebrating", GREY_A, "bug"),
-        ], width=12.6, cols=2, font_size=20).move_to(DOWN * 0.2)
+        ], width=12.6, cols=2, font_size=20, fill=5.5).move_to(DOWN * 0.2)
         head = label(r"the habits of an experimentation platform", font_size=30, color=E.ACCENT).to_edge(UP,
                                                                                                     buff=0.5)
         tag = published_tag(r"Kohavi, \ Tang and Xu, \ \emph{Trustworthy Online Controlled Experiments} (2020); \ "

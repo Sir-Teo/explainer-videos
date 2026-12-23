@@ -137,7 +137,7 @@ class AdWork(VoiceoverScene):
              r"1,400\%".replace(",", "{,}"), AD, "scatter"),
             (r"who the ads moved", r"new and occasional buyers; \ the frequent buyers who made most of the "
              r"ad-attributed sales were not moved at all", RIDER, "person"),
-        ], width=12.6, cols=2, font_size=20).move_to(DOWN * 0.2)
+        ], width=12.6, cols=2, font_size=20, fill=5.5).move_to(DOWN * 0.2)
         head = label(r"eBay's experiment", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         tag = published_tag(r"Blake, \ Nosko and Tadelis, \ NBER Working Paper 20171 (2014), \ table 4; \ "
                             r"Econometrica 83(1) (2015)", corner=DL, font_size=12)

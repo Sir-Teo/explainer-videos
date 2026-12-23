@@ -57,7 +57,7 @@ class Practice(VoiceoverScene):
              r"trade-off, \ priced by each firm", ROW, "warehouse"),
             (r"sanctions compliance", r"banks and firms screening every payment and shipment against lists: \ the "
              r"hub's power, \ run by its users", TARIFF, "magnifier"),
-        ], width=12.6, cols=2, font_size=19).move_to(DOWN * 0.2)
+        ], width=12.6, cols=2, font_size=19, fill=5.5).move_to(DOWN * 0.2)
         head = label(r"where geoeconomics is a job", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         with self.voiceover(
             "Where is this used? <bookmark mark='a'/> In trade ministries, which score a tariff or an agreement "

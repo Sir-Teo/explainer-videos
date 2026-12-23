@@ -87,7 +87,7 @@ class Reputation(VoiceoverScene):
              r"as signals", DRIVER, "$3$"),
             (r"the platform's stake", r"a rating system is a public good the platform must supply: \ each rater "
              r"helps strangers, \ not themselves", PLAT, "hub"),
-        ], width=12.6, cols=2, font_size=20).move_to(DOWN * 0.2)
+        ], width=12.6, cols=2, font_size=20, fill=5.5).move_to(DOWN * 0.2)
         head = label(r"redesigning a reputation system", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         tag = published_tag(r"Fradkin, \ Grewal and Holtz, \ Marketing Science 40(6) (2021); \ Tadelis, \ Annual "
                             r"Review of Economics 8 (2016)", corner=DL, font_size=12)

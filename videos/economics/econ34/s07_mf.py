@@ -48,7 +48,7 @@ class MF(VoiceoverScene):
                                       rf"{fx['fiscal']['y']:+.1f}, \ the full multiplier", CALM, "safe"),
             (r"fixed: \ print more", r"the new money buys foreign assets \\ from the bank's reserves \\ and leaves: \ "
                                       r"output $+0.0$", CRISIS, "swap"),
-        ], width=12.4, cols=2, font_size=21).move_to(DOWN * 0.2)
+        ], width=12.4, cols=2, font_size=21, fill=5.5).move_to(DOWN * 0.2)
         head = label(r"a unit of policy, \ in a small open economy \ (the Island's numbers)", font_size=24,
                      color=E.ACCENT).to_edge(UP, buff=0.4)
         tag = island_tag(corner=DR, font_size=13)

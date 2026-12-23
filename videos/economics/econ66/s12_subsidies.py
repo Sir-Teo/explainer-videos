@@ -64,7 +64,7 @@ class Subsidies(VoiceoverScene):
              r"(Part 48) a subsidy can address", US, "shield_check"),
             (r"the risk", r"Brander and Spencer's race: \ each country pays to win business the others also pay "
              r"for; \ buyers elsewhere gain", TARIFF, "race_car"),
-        ], width=12.6, cols=2, font_size=19).move_to(DOWN * 0.2)
+        ], width=12.6, cols=2, font_size=19, fill=5.5).move_to(DOWN * 0.2)
         head = label(r"the subsidy race of the 2020s", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         with self.voiceover(
             "The 2020s brought the race to life. <bookmark mark='a'/> America's CHIPS and Science Act of 2022 "
@@ -92,7 +92,7 @@ class Subsidies(VoiceoverScene):
              r"\ to China, \ scale and learning", PRICE, "warehouse"),
             (r"the second China shock", r"Part 36's shock, \ now in industries rich countries chose to "
              r"subsidize themselves: \ the subsidy race, \ at full speed", TARIFF, "dominoes"),
-        ], width=12.6, cols=2, font_size=19).move_to(DOWN * 0.2)
+        ], width=12.6, cols=2, font_size=19, fill=5.5).move_to(DOWN * 0.2)
         head = label(r"China's model, \ and the debate over it", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         tag = published_tag(r"International Energy Agency, \ \emph{Solar PV Global Supply Chains} (2022); \ Part 36",
                             corner=DL, font_size=12)

@@ -24,7 +24,7 @@ class Frontier(VoiceoverScene):
              r"trade \ (Parts 21 and 65)", FREE, "light_bulb"),
             (r"the measurement", r"firms' own data on where inputs come from, \ customs records, \ shipping: \ "
              r"geoeconomics as it happens", PRICE, "invoice"),
-        ], width=12.6, cols=2, font_size=19).move_to(DOWN * 0.2)
+        ], width=12.6, cols=2, font_size=19, fill=5.5).move_to(DOWN * 0.2)
         head = label(r"a world in blocs", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         with self.voiceover(
             "At the frontier, economists are pricing a divided world. <bookmark mark='a'/> Fragmentation "

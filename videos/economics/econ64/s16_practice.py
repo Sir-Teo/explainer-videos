@@ -24,7 +24,7 @@ class Practice(VoiceoverScene):
             (r"public services", r"inspections, \ tax audits, \ child-welfare screening: \ prediction policy "
              r"problems, \ with selective labels everywhere", JUDGE, "magnifier"),
             (r"the platforms", r"Part 61's ranking, \ pricing and experiments: \ the largest users of all", NET, "web_page"),
-        ], width=12.6, cols=2, font_size=20).move_to(DOWN * 0.2)
+        ], width=12.6, cols=2, font_size=20, fill=5.5).move_to(DOWN * 0.2)
         head = label(r"where machine learning meets policy", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         tag = published_tag(r"Fuster, \ Goldsmith-Pinkham, \ Ramadorai and Walther, \ Journal of Finance 77(1) "
                             r"(2022)", corner=DL, font_size=12)

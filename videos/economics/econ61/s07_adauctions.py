@@ -97,7 +97,7 @@ class AdAuctions(VoiceoverScene):
              r"bids for them: \ the auction's bidders are the platform's own software", PLAT, "robot_head"),
             (r"what the economist does", r"sets reserves, \ quality formulas and auction formats, \ and tests each "
              r"change on a share of the traffic first", TEST, "gear"),
-        ], width=12.6, cols=2, font_size=20).move_to(DOWN * 0.2)
+        ], width=12.6, cols=2, font_size=20, fill=5.5).move_to(DOWN * 0.2)
         head = label(r"auction design is never finished", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         tag = published_tag(r"Ostrovsky and Schwarz (2009); \ Varian, \ International Journal of Industrial "
                             r"Organization 25 (2007); \ Part 16", corner=DL, font_size=12)

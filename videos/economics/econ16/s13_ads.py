@@ -125,7 +125,7 @@ class Ads(VoiceoverScene):
             (r"reserves", r"a floor on every \\ keyword: \ chapter thirteen", RESERVE, "floor_line"),
             (r"billions a day", r"each search \\ its own auction", PRICE, "search_page"),
             (r"display ads", r"moved to pay-your-bid \\ in 2019: \ chapter fifteen", FIRST, "web_page"),
-        ], width=12.0, cols=2, font_size=23).move_to(DOWN * 0.2)
+        ], width=12.0, cols=2, font_size=23, fill=5.5).move_to(DOWN * 0.2)
         head = label(r"the real thing", font_size=32, color=E.ACCENT).to_edge(UP, buff=0.5)
         with self.voiceover(
             "The real auctions add more. <bookmark mark='a'/> Bids are weighted by the predicted chance that the "

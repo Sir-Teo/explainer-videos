@@ -73,7 +73,7 @@ class Governance(VoiceoverScene):
              r"profitability falls by at least four points \ (Bennedsen et al.)", COST, "family"),
             (r"the trick behind that number", r"the instrument: \ whether the departing CEO's first child was a "
              r"son, \ which makes a family successor likelier", MGR, "cradle"),
-        ], width=12.6, cols=2, font_size=20).move_to(DOWN * 0.2)
+        ], width=12.6, cols=2, font_size=20, fill=5.5).move_to(DOWN * 0.2)
         head = label(r"who watches the manager", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         tag = published_tag(r"Bennedsen, \ Nielsen, \ P\'erez-Gonz\'alez and Wolfenzon, \ QJE 122(2) (2007)",
                             corner=DL, font_size=12)

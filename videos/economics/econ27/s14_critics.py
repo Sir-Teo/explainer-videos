@@ -21,7 +21,7 @@ class Critics(VoiceoverScene):
                                     r"1970s", RATE, "robot_head"),
             (r"what each kept", r"Hayek: \ booms matter; \\ Friedman: \ money matters; \\ Lucas: \ expectations "
                                 r"matter", OUTPUT, "clipboard"),
-        ], width=12.6, cols=2, font_size=22).move_to(DOWN * 0.1)
+        ], width=12.6, cols=2, font_size=22, fill=5.5).move_to(DOWN * 0.1)
         head = label(r"the critics", font_size=34, color=E.ACCENT).to_edge(UP, buff=0.5)
         tag = published_tag(r"Hayek, \emph{Prices and Production} (1931); \ Friedman and Schwartz, \emph{A Monetary "
                             r"History} (1963); \ Lucas and Sargent (1979)", corner=DR, font_size=12)

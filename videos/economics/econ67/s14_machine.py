@@ -57,7 +57,7 @@ class Machine(VoiceoverScene):
              r"groomed', \ looking `heavy-faced'", TRUE, "face"),
             (r"the test", r"the hypotheses must then be tested the old way, \ on data the search did not use",
              STATE, "flask"),
-        ], width=12.6, cols=2, font_size=19).move_to(DOWN * 0.2)
+        ], width=12.6, cols=2, font_size=19, fill=5.5).move_to(DOWN * 0.2)
         head = label(r"machines that propose hypotheses", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         tag = published_tag(r"Ludwig and Mullainathan, \ \emph{QJE} 139(2) (2024)", corner=DL, font_size=12)
         with self.voiceover(

@@ -81,7 +81,7 @@ class Hook(VoiceoverScene):
             (r"inequality", r"how much is a dollar to \\ the poor worth, to the rich?", RAWLS, "weights"),
             (r"lives and risks", r"what to spend \\ to save a statistical life", LIFE, "shield_check"),
             (r"machines", r"whose preferences \\ should an AI follow?", RULE, "robot_head"),
-        ], width=12.6, cols=3, font_size=22).move_to(DOWN * 0.3)
+        ], width=12.6, cols=3, font_size=22, fill=5.5).move_to(DOWN * 0.3)
         head = label(r"adding people up, \ everywhere", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         with self.voiceover(
             "The question is everywhere. <bookmark mark='a'/> Elections choose a voting rule, and somebody sets the "

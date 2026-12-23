@@ -21,7 +21,7 @@ class Question(VoiceoverScene):
              r"projection: \ other comparisons are open", TRUE, "?"),
             (r"yours to answer", r"a design you can defend, \ a model small enough to check, \ a counterfactual "
              r"someone needs", MODEL, "key"),
-        ], width=12.6, cols=2, font_size=19).move_to(DOWN * 0.2)
+        ], width=12.6, cols=2, font_size=19, fill=5.5).move_to(DOWN * 0.2)
         head = label(r"three tests for a question, \ and a fourth", font_size=30, color=E.ACCENT).to_edge(UP,
                                                                                                     buff=0.5)
         with self.voiceover(

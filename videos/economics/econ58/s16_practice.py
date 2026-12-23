@@ -25,7 +25,7 @@ class Practice(VoiceoverScene):
              r"check the official ones", TRAV, "book"),
             (r"consultancies", r"traffic and demand forecasts, \ business cases: \ where optimism is paid for",
              COST, "toll_road"),
-        ], width=12.8, cols=3, font_size=20).move_to(DOWN * 0.2)
+        ], width=12.8, cols=3, font_size=20, fill=5.5).move_to(DOWN * 0.2)
         head = label(r"where cost-benefit analysis and scoring are done", font_size=30, color=E.ACCENT).to_edge(
             UP, buff=0.5)
         with self.voiceover(

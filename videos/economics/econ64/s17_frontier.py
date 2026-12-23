@@ -65,7 +65,7 @@ class Frontier(VoiceoverScene):
              r"what does competition policy owe them?", JUDGE, "deal"),
             (r"what remains hard", r"the old questions: \ what would have happened, \ and who decided what was "
              r"measured", HOLD, "?"),
-        ], cols=2, width=12.8, font_size=20).next_to(head, DOWN, buff=0.45)
+        ], cols=2, width=12.8, font_size=20, fill=5.5).next_to(head, DOWN, buff=0.45)
         with self.voiceover(
             "What remains open? <bookmark mark='a'/> Foundation models for economic data: networks pretrained on "
             "millions of firms' accounts, prices or job histories, then tuned to a question, the way language "

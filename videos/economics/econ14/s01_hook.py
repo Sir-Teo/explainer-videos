@@ -91,7 +91,7 @@ class Hook(VoiceoverScene):
             (r"a tenant farmer", r"good land, \\ or hard work?", CHINA, "wheat"),
             (r"a contractor", r"cut corners \\ you can't see?", RISK, "hardhat"),
             (r"a machine-learning model", r"the score, \ or \\ the goal?", TEAM, "robot_head"),
-        ], width=12.6, cols=3, font_size=22).move_to(DOWN * 0.3)
+        ], width=12.6, cols=3, font_size=22, fill=5.5).move_to(DOWN * 0.3)
         head = label(r"you see the result, \ not the effort", font_size=32, color=E.ACCENT).to_edge(UP, buff=0.5)
         with self.voiceover(
             "Xiaogang's problem is everywhere work is done for someone else. <bookmark mark='a'/> A sales manager sees "

@@ -102,7 +102,7 @@ class Practice(VoiceoverScene):
             (r"central banks", r"how spending responds \\ to rates and income", INCOME, "bank_building"),
             (r"pension funds and regulators", r"defaults, \ contribution \\ rates, \ annuities", PENSION, "piggy"),
             (r"banks and fintech", r"account data: \ spending \\ seen day by day", CASH, "pay_card"),
-        ], width=12.4, cols=2, font_size=22).move_to(DOWN * 0.2)
+        ], width=12.4, cols=2, font_size=22, fill=5.5).move_to(DOWN * 0.2)
         head = label(r"who uses this", font_size=34, color=E.ACCENT).to_edge(UP, buff=0.6)
         with self.voiceover(
             "Who uses this? <bookmark mark='a'/> Treasuries and finance ministries, to design stimulus and to "

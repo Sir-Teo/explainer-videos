@@ -25,7 +25,7 @@ class Practice(VoiceoverScene):
             (r"the platforms", r"reserves, \ quality scores, \\ machines that bid", ALLPAY, "web_page"),
             (r"procurement", r"reverse auctions: \ roads, \\ wind and solar contracts", RESERVE, "hardhat"),
             (r"marketplaces", r"auction houses, \ online \\ sales, \ the fish market", VALUE, "fish"),
-        ], width=12.6, cols=3, font_size=22).move_to(DOWN * 0.2)
+        ], width=12.6, cols=3, font_size=22, fill=5.5).move_to(DOWN * 0.2)
         head = label(r"where auction economists work", font_size=32, color=E.ACCENT).to_edge(UP, buff=0.5)
         with self.voiceover(
             "Auction design is now a trade. <bookmark mark='a'/> Regulators have spectrum teams who choose the lots, "

@@ -25,7 +25,7 @@ class Rationality(VoiceoverScene):
                                   r"income compensated \ (Kagel et al.)", E.ACCENT, "rat"),
             (r"not fixed tastes for life", r"only that the choices compared \\ were made by the same tastes",
              GREY_B, "clock"),
-        ], width=12.6, cols=2, font_size=21).move_to(DOWN * 0.2)
+        ], width=12.6, cols=2, font_size=21, fill=5.5).move_to(DOWN * 0.2)
         head = label(r"Rational, \ in the economist's sense, \ means consistent", font_size=32).to_edge(UP,
                                                                                                     buff=0.45)
         tag = published_tag(r"Andreoni and Miller, Econometrica 70(2) (2002); Chen, Lakshminarayanan and Santos, JPE "
