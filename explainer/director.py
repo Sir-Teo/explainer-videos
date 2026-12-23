@@ -60,7 +60,7 @@ TAG_Y = 3.3           # a small thing whose centre is beyond this, top or bottom
 TAG_H = 0.45
 CARD = 1.0            # a rectangle of at least this area is a card or a panel: in the shot whole, or not in it
 SOLID = 7.0           # a filled drawing up to this size is kept whole, or out of the shot
-HALF = 1.3            # what running through such a drawing costs a shot: more than a closer lens or larger words are worth
+HALF = 2.4            # what running through such a drawing costs a shot: more than a closer lens or larger words are worth
 JOIN = 0.06           # filled pieces nearer than this are one drawing: a head on its shoulders, the parts of a bar
 SAFE = 0.2            # a line of text keeps this far from the edge of a shot (in wide-frame units), or stays out of it
 
@@ -354,8 +354,9 @@ def best_shot(target, text, marks, pins=(), wordy=False, max_zoom=1.6, margin=0.
                     v += 1.2
                 if len(solid):          # half a person, or a bar that seems to go on for ever
                     e = 1e-3
-                    whole = ((solid[:, 0] >= r[0] - e) & (solid[:, 1] <= r[1] + e)
-                             & (solid[:, 2] >= r[2] - e) & (solid[:, 3] <= r[3] + e))
+                    s = 0.5 * SAFE * k      # nor pressed against the edge of the frame
+                    whole = ((solid[:, 0] >= r[0] + s) & (solid[:, 1] <= r[1] - s)
+                             & (solid[:, 2] >= r[2] + s) & (solid[:, 3] <= r[3] - s))
                     if not np.all(whole | ~_touch(solid, r, -e)):
                         v -= HALF
                 if v > value + 1e-9:

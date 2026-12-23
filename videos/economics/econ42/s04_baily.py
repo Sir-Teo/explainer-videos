@@ -87,7 +87,7 @@ class Baily(VoiceoverScene):
             (r"$\gamma$", r"risk aversion: \\ how much a fall \\ in consumption hurts", RISK, "dice"),
             (r"$\Delta c / c$", r"the fall in consumption \\ on losing a job: \\ measured in surveys", SMOOTH, "decay"),
             (r"$\varepsilon$", r"how much benefits \\ lengthen unemployment: \\ measured from reforms", COST, "clock"),
-        ], width=11.6, cols=3, font_size=20).to_edge(DOWN, buff=0.6)
+        ], width=11.6, cols=3, font_size=20).to_edge(DOWN, buff=0.35)
         with self.voiceover(
             "To use the formula on real data, one more step. <bookmark mark='a'/> For moderate falls in "
             "consumption, the left side is approximately risk aversion, gamma, times the percentage fall in "

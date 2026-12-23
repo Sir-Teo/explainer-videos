@@ -37,7 +37,7 @@ class Liquidity(VoiceoverScene):
         two = point_cards([
             (r"liquidity", r"cash in hand: \\ no need to take \\ the first job; \\ insurance doing \\ its job", LIQ, "wallet"),
             (r"moral hazard", r"a reward for \\ staying unemployed: \\ a distortion", HAZARD, "bed"),
-        ], width=7.6, cols=2, font_size=19).move_to(DOWN * 1.3)
+        ], width=7.6, cols=2, font_size=19).move_to(DOWN * 1.75)
         tag = island_tag(corner=DR, font_size=14)
         with self.voiceover(
             "Why do benefits lengthen unemployment? In 2008 Raj Chetty separated two reasons. "

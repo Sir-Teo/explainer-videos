@@ -12,7 +12,7 @@ and measured.  What is listed, with the seconds it stays on screen:
 
 * ``crash``: the scene did not run to its end;
 * ``clash``: two pieces of text over each other, letter on letter;
-* ``under``: letters behind a filled drawing put down after them;
+* ``under``: letters behind a filled drawing put down after them; ``over``: words that lie half on a drawing;
 * ``cut``: text that runs past the edge of the frame;
 * ``faint``: text on a filled shape of nearly its own brightness;
 * ``struck``: a line or curve drawn through a line of text;
@@ -139,12 +139,18 @@ def look(scene, view) -> list[tuple]:
         if ot < veil:
             continue            # dimmed, on purpose
         mid = np.c_[(g[:, 0] + g[:, 1]) / 2, (g[:, 2] + g[:, 3]) / 2]
-        hid = np.zeros(len(g), bool)
+        hid, half = np.zeros(len(g), bool), np.zeros(len(g), bool)
         for o, m, s, fill, _ in shapes:
-            if o > ot and fill > 0.6 and s[0] < b[1] and s[1] > b[0] and s[2] < b[3] and s[3] > b[2]:
-                hid |= Path2(m.points[:, :2]).contains_points(mid)
+            if fill > 0.6 and s[0] < b[1] and s[1] > b[0] and s[2] < b[3] and s[3] > b[2]:
+                on_it = Path2(m.points[:, :2]).contains_points(mid)
+                if o > ot:
+                    hid |= on_it
+                elif o > veil and not (s[0] <= b[0] and s[1] >= b[1] and s[2] <= b[2] and s[3] >= b[3]):
+                    half |= on_it       # a word that runs off the drawing it lies on
         if hid.sum() >= 2 and hid.mean() > 0.08:
             out.append(("under", said, int(hid.sum())))
+        elif half.sum() >= 3 and 0.06 < half.mean() < 0.85:
+            out.append(("over", said, int(half.sum())))
     for o, m, s, fill, line in shapes:
         if line <= 0.3 or fill > 0.3:
             continue
@@ -428,7 +434,7 @@ def sheet(film: str, scenes: list[dict], cols: int = 10) -> None:
 
 
 def report(names, kinds=None, limit=40) -> None:
-    order = {"crash": 0, "measure": 0.5, "empty": 1, "clash": 2, "under": 2.5, "cut": 3, "faint": 4, "struck": 5, "still": 6}
+    order = {"crash": 0, "measure": 0.5, "empty": 1, "clash": 2, "under": 2.5, "over": 2.6, "cut": 3, "faint": 4, "struck": 5, "still": 6}
     rows, n = [], {}
     for film in films(names):
         p = OUT / f"{film}.json"
