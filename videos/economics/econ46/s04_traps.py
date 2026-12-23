@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.ai.viz import level
 from videos.economics.econ46.common import *  # noqa: F403
 
 
@@ -116,6 +119,8 @@ class Traps(VoiceoverScene):
                        xticks=[0, 6, 12], yticks=[0, 20, 40, 60] if j == 0 else [],
                        xlabel=r"years", ylabel=r"capital" if j == 0 else "", xfmt=lambda v: f"{v:.0f}",
                        yfmt=lambda v: f"{v:.0f}", font_size=13)
+            first = ax if j == 0 else first
+            level(ax, first)
             th = DashedLine(ax.ax.c2p(0, T["threshold"]), ax.ax.c2p(yrs, T["threshold"]), color=WHITE,
                             stroke_width=1.6)
             g = VGroup(*[path(ax, list(range(yrs + 1)), p, col, 1.4, yr=(0, 60), smooth=False)
@@ -144,9 +149,12 @@ class Traps(VoiceoverScene):
             "a transfer matters in a way it does not in Part twenty's Solow model: a small one is spent, a large "
             "one changes a life."
         ) as vo:
-            self.play(FadeIn(axes), FadeIn(foot), FadeIn(tag), run_time=1.0)
+            B.meanwhile(self, vo, "a", picture("person*10 > coin*3 ?"), r"three thousand households, forty drawn", also=(FadeIn(tag),))
+            self.play(FadeIn(axes[0]), FadeIn(foot), run_time=0.6)
             for mk, j in zip("abc", range(3)):
                 vo.wait_until(mk)
+                if j:
+                    self.play(FadeIn(axes[j]), run_time=0.5)
                 self.play(LaggedStart(*[Create(p) for p in groups[j]], lag_ratio=0.03), FadeIn(labs[j]),
                           run_time=2.5)
         self.clear_scene()

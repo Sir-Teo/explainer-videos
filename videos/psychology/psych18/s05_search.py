@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer.ai.viz import level
 from videos.psychology.psych18.common import *  # noqa: F403
 
 
@@ -65,6 +66,8 @@ class Search(VoiceoverScene):
             A = axes([0, 34], [400, 1800], x_length=4.6, y_length=3.0, xticks=[4, 8, 16, 32],
                      yticks=[500, 1100, 1700], xlabel=r"items in the display", ylabel=r"RT, \ ms" if k == 0 else "",
                      center=[-3.5 + 6.2 * k, 0.82, 0], font_size=17)
+            first_A = A if k == 0 else first_A
+            level(A, first_A)
             ax = A.ax
             cp = VGroup(curve(ax, ss, d[f"{kind}_present"], col, 4), scatter(ax, ss, d[f"{kind}_present"], col, 0.07, 1))
             ca = VGroup(DashedVMobject(curve(ax, ss, d[f"{kind}_absent"], col, 3), num_dashes=24),

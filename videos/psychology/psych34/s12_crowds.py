@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer.ai.viz import level
 from videos.psychology.psych34.common import *  # noqa: F403
 
 
@@ -163,6 +164,8 @@ class Crowds(VoiceoverScene):
             A = axes([0, 0.8], [0, ymax], x_length=4.2, y_length=3.0, xticks=[0, 0.2, 0.4, 0.6, 0.8], yticks=None,
                      xfmt=lambda v: f"{v:g}", xlabel=r"song quality", ylabel=r"market share" if k == 0 else "",
                      center=[-4.6 + 4.9 * k, 0.6, 0], font_size=13)
+            first_A = A if k == 0 else first_A
+            level(A, first_A)
             pts = VGroup(*[scatter(A.ax, q, S_[w], c, radius=0.035) for w in range(S_.shape[0])])
             cap = label(nm, font_size=18, color=c).next_to(A, UP, buff=0.12)
             panels.add(VGroup(A, pts, cap))

@@ -141,23 +141,23 @@ class PlayIt(VoiceoverScene):
         p = load("playit")
         j = p["jump"]
         yrs = np.arange(len(j["y"]))
-        top = plane([0, 80], [0, 1.6], center=UP * 1.6 + LEFT * 1.4, x_length=8.8, y_length=2.4,
-                    xticks=[0, 20, 40, 60, 80], yticks=[0, 0.5, 1.0, 1.5],
+        top = plane([0, 80], [0, 2.0], center=UP * 1.6 + LEFT * 2.0, x_length=7.8, y_length=2.4,
+                    xticks=[0, 20, 40, 60, 80], yticks=[0, 0.5, 1.0, 1.5, 2.0],
                     ylabel=r"log income per worker", font_size=14, yfmt=lambda v: f"{v:.1f}")
         y0 = np.log(j["y"][0])
         up = path(top, yrs, np.log(j["y"]) - y0, color=OUTPUT, width=4, smooth=False)
         stay = path(top, yrs, np.log(j["base"]) - y0, color=GREY_B, width=2.5, smooth=False)
-        bot = plane([0, 80], [0, 0.05], center=DOWN * 2.05 + LEFT * 1.4, x_length=8.8, y_length=2.1,
+        bot = plane([0, 80], [0, 0.05], center=DOWN * 2.05 + LEFT * 2.0, x_length=7.8, y_length=2.1,
                     xticks=[0, 20, 40, 60, 80], yticks=[0, 0.02, 0.04], xlabel=r"years",
                     ylabel=r"growth a year", yfmt=lambda v: f"{100 * v:.0f}\\%", font_size=14)
         gl = path(bot, yrs[1:], j["growth"], color=E.ACCENT, width=4, smooth=False)
         side = VGroup(
-            label(rf"year {j['t0']}: \ saving {100 * j['lo']:.0f}\% $\to$ {100 * j['hi']:.0f}\%", font_size=21,
+            label(rf"year {j['t0']}: \ saving \\ {100 * j['lo']:.0f}\% $\to$ {100 * j['hi']:.0f}\%", font_size=28,
                   color=SAVE),
-            label(rf"growth peaks at {pc(j['peak_growth'])}", font_size=21, color=E.ACCENT),
-            label(rf"half the gain within {j['half']} years", font_size=21, color=GREY_A),
-            label(rf"then back to {pc(j['long_growth'], 0)}", font_size=21, color=E.ACCENT),
-            label(rf"income for good: \ {100 * j['level_gain']:+.0f}\%", font_size=23, color=OUTPUT),
+            label(rf"growth peaks \\ at {pc(j['peak_growth'])}", font_size=28, color=E.ACCENT),
+            label(rf"half the gain \\ within {j['half']} years", font_size=28, color=GREY_A),
+            label(rf"then back to {pc(j['long_growth'], 0)}", font_size=28, color=E.ACCENT),
+            label(rf"income for good: \\ {100 * j['level_gain']:+.0f}\%", font_size=28, color=OUTPUT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.35)
         with self.voiceover(
             "One more experiment shows what saving can and cannot do. <bookmark mark='a'/> In year "
@@ -171,15 +171,17 @@ class PlayIt(VoiceoverScene):
             "to growing faster for ever."
         ) as vo:
             self.play(FadeIn(top), Create(stay))
-            vo.wait_until("a")
-            self.play(FadeIn(side[0]))
-            vo.wait_until("b")
-            self.play(FadeIn(bot), Create(up), Create(gl), run_time=3, rate_func=linear)
-            self.play(FadeIn(side[1]))
-            vo.wait_until("c")
-            self.play(FadeIn(side[2]))
-            vo.wait_until("d")
-            self.play(FadeIn(side[3]))
-            vo.wait_until("e")
-            self.play(FadeIn(side[4]), Indicate(up, color=WHITE))
+            with self.wide():       # both charts whole: the gap in the one is the bump in the other
+                vo.wait_until("a")
+                self.play(FadeIn(side[0]))
+                vo.wait_until("b")
+                self.play(FadeIn(bot), run_time=0.6)
+                self.play(Create(up), Create(gl), run_time=3, rate_func=linear)
+                self.play(FadeIn(side[1]))
+                vo.wait_until("c")
+                self.play(FadeIn(side[2]))
+                vo.wait_until("d")
+                self.play(FadeIn(side[3]))
+                vo.wait_until("e")
+                self.play(FadeIn(side[4]), Indicate(up, color=WHITE))
         self.clear_scene()

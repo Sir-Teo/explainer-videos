@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import boards
+from explainer import storyboard as B
+from explainer.ai.viz import level
 from videos.psychology.psych34.common import *  # noqa: F403
 
 
@@ -91,6 +94,8 @@ class Opinions(VoiceoverScene):
             A = axes([0, 20], [0, 1.0], x_length=3.6, y_length=2.9, xticks=[0, 10, 20], yticks=[0, 0.5, 1.0],
                      xfmt=lambda v: f"{v:.0f}", yfmt=lambda v: f"{v:g}", xlabel=r"round",
                      ylabel=r"opinion" if k == 0 else "", center=[-4.4 + 4.3 * k, 0.7, 0], font_size=13)
+            first_A = A if k == 0 else first_A
+            level(A, first_A)
             tr = VGroup(*[curve(A.ax, np.arange(len(p)), p[:, i], opinion_color(p[0, i]), stroke_width=1.4)
                           for i in range(p.shape[1])])
             cap = label(rf"{nm}: \ {int(d[f'camps_{e}'])} camp" + ("s" if int(d[f"camps_{e}"]) != 1 else ""),
@@ -112,9 +117,8 @@ class Opinions(VoiceoverScene):
             "ends in one. <bookmark mark='c'/> Nobody in those camps is stubborn or irrational. Polarization can "
             "come from nothing more than who listens to whom."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag), *[FadeIn(pn[0]) for pn in panels])
-            vo.wait_until("a")
-            self.play(FadeIn(rows[0]))
+            B.meanwhile(self, vo, "a", boards.picture("person speech person ?"), r"people listen to the near", also=(FadeIn(head),))
+            self.play(FadeIn(tag), *[FadeIn(pn[0]) for pn in panels], FadeIn(rows[0]))
             vo.wait_until("b")
             self.play(*[Create(pn[1]) for pn in panels], *[FadeIn(pn[2]) for pn in panels], FadeIn(rows[1]),
                       run_time=3)

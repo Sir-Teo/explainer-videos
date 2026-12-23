@@ -3,6 +3,7 @@ from __future__ import annotations
 from explainer.industry import draw as D
 from explainer import storyboard as B
 
+from explainer.ai.viz import level
 from videos.psychology.psych34.common import *  # noqa: F403
 
 PRINCIPLES = [r"reciprocity", r"commitment and consistency", r"social proof", r"authority", r"liking", r"scarcity"]
@@ -66,6 +67,8 @@ class Persuasion(VoiceoverScene):
                 (r"the exam would not apply to them", (0.6, 0.62), (0.55, 0.58), True))):
             A = axes([-0.6, 1.6], [0, 1.0], x_length=3.8, y_length=2.8, xticks=None, yticks=None,
                      ylabel=r"agreement" if k == 0 else "", center=[-4.5 + 4.3 * k, 0.4, 0], font_size=14)
+            first_A = A if k == 0 else first_A
+            level(A, first_A)
             xs = [0, 1]
             lines = VGroup(curve(A.ax, xs, [weak[0], strong[0]], AUTH, stroke_width=4),
                            curve(A.ax, xs, [weak[1], strong[1]], GOOD, stroke_width=4))

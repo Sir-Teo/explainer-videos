@@ -5,6 +5,7 @@ from explainer import storyboard as B
 
 import numpy as np
 
+from explainer.ai.viz import level
 from videos.psychology.psych17.common import *  # noqa: F403
 
 class Controllers(VoiceoverScene):
@@ -120,6 +121,8 @@ class Controllers(VoiceoverScene):
                                                 ("hybrid", r"a mixture, \ $w = 0.5$", YOU))):
             A = axes([0, 4], [0.3, 1.0], x_length=3.4, y_length=2.6, xticks=[], yticks=[0.4, 0.6, 0.8, 1.0],
                      ylabel=r"P(stay)" if k == 0 else "", center=[-4.4 + 4.4 * k, 0.4, 0], font_size=16)
+            first_A = A if k == 0 else first_A
+            level(A, first_A)
             bars = VGroup()  # bars start at the axis floor, 0.3
             for x, v, j in zip([0.6, 1.4, 2.6, 3.4], d[name], range(4)):
                 h = A.ax.c2p(0, v)[1] - A.ax.c2p(0, 0.3)[1]

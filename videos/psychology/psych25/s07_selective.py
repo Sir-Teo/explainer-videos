@@ -3,6 +3,7 @@ from __future__ import annotations
 from explainer import storyboard as B
 from explainer.industry import draw as D
 
+from explainer.ai.viz import level
 from videos.psychology.psych25.common import *  # noqa: F403
 
 
@@ -123,9 +124,13 @@ class Selective(VoiceoverScene):
             P = axes([0, 32], [0, 1], x_length=3.4, y_length=1.6, xticks=[0, 16, 32], yticks=[0, 0.5, 1],
                      xfmt=lambda v: f"{v:.0f}", yfmt=lambda v: f"{v:.1f}", ylabel=r"P(``light'')" if k == 0 else "",
                      center=[cx, 1.25, 0], font_size=14)
+            first_P = P if k == 0 else first_P
+            level(P, first_P)
             R = axes([0, 32], [0.2, 1.2], x_length=3.4, y_length=1.6, xticks=[0, 16, 32], yticks=[0.4, 0.8, 1.2],
                      xfmt=lambda v: f"{v:.0f}", yfmt=lambda v: f"{v:.1f}", ylabel=r"mean time, \ s" if k == 0 else "",
                      xlabel=r"brightness" if k == 1 else "", center=[cx, -1.45, 0], font_size=14)
+            first_R = R if k == 0 else first_R
+            level(R, first_R)
             name = label(rf"observer {who}", font_size=19, color=GREY_A).next_to(P, UP, buff=0.12)
             dots, lines = VGroup(), VGroup()
             for j, c in enumerate((SPEED, CAREFUL)):

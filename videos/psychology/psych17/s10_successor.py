@@ -5,6 +5,7 @@ from explainer import storyboard as B
 
 import numpy as np
 
+from explainer.ai.viz import level
 from videos.psychology.psych17.common import *  # noqa: F403
 
 LEARNERS = (("model_free", r"model-free", MF), ("successor", r"successor", VALUE), ("model_based", r"model-based", MB))
@@ -65,6 +66,8 @@ class Successor(VoiceoverScene):
             A = axes([0, 3], [-1, 1], x_length=4.6, y_length=2.4, xticks=[], yticks=[-1, 0, 1],
                      ylabel=r"preference for 2 over 1" if k == 0 else "", center=[-2.0 + 5.6 * k, -1.3, 0],
                      font_size=16)
+            first_A = A if k == 0 else first_A
+            level(A, first_A)
             bars = VGroup()
             for j, (name, nm, col) in enumerate(LEARNERS):
                 v = d[f"{kind}_{name}"]

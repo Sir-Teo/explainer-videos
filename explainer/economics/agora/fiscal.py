@@ -263,7 +263,8 @@ def arellano(tol: float = 1e-7, max_iter: int = 2000, **kw) -> dict:
 
 
 def arellano_simulate(M: dict, T: int = 20000, seed: int = 0, burn: int = 1000) -> dict:
-    """Simulate the solved model: output, debt, spreads (annualized, over the risk-free rate) and default episodes."""
+    """Simulate the solved model: output, debt, spreads (annualized, over the risk-free rate) and default episodes.
+    The hundred years returned for a chart are the first with as many defaults as the average hundred years."""
     rng = np.random.default_rng(seed)
     y, P, B = np.array(M["y"]), np.array(M["P"]), np.array(M["B"])
     q, D, pol = np.array(M["q"]), np.array(M["default"], bool), np.array(M["policy"])
@@ -296,6 +297,9 @@ def arellano_simulate(M: dict, T: int = 20000, seed: int = 0, burn: int = 1000) 
         iy = int(np.searchsorted(cdf[iy], rng.random()))
         iy = min(iy, len(y) - 1)
     d = np.array(defaults)
-    return {"y": ys[:400], "b": bs[:400], "default": d[:400].tolist(), "excluded": excl[:400],
+    counts = [int(d[k:k + 400].sum()) for k in range(0, max(T - 399, 1), 400)]
+    usual = min(counts, key=lambda n: abs(n - 400 * d.mean()))
+    w = slice(400 * counts.index(usual), 400 * counts.index(usual) + 400)
+    return {"y": ys[w], "b": bs[w], "default": d[w].tolist(), "excluded": excl[w],
             "default_rate_annual": float(4 * d.mean()), "mean_spread": float(np.nanmean(spreads)),
             "mean_debt": float(-np.mean([b for b, e in zip(bs, excl) if not e]))}

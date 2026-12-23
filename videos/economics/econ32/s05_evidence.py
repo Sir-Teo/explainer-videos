@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from videos.economics.econ32.common import *  # noqa: F403
 
 
@@ -84,8 +86,9 @@ class Evidence(VoiceoverScene):
             "When the federal government spent more, private spending fell, on average over a century. These are "
             "this film's estimates from their data; they match the published ones to two decimal places."
         ) as vo:
-            self.play(FadeIn(ax), FadeIn(one), FadeIn(tag), FadeIn(side[0]), run_time=0.6)
-            vo.wait_until("a")
+            B.meanwhile(self, vo, "a", picture("$1889$ > bomber*2 > capitol"),
+                        r"more than a century of wars and budgets", also=(FadeIn(tag),))
+            self.play(FadeIn(ax), FadeIn(one), FadeIn(side[0]), run_time=0.6)
             self.play(FadeIn(lp, shift=UP * 0.1))
             vo.wait_until("b")
             self.play(Create(ln), FadeIn(side[1]), lp.animate.scale(0.7).set_opacity(0.55).move_to(

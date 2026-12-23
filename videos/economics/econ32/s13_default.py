@@ -88,8 +88,8 @@ class Default(VoiceoverScene):
         S = D["sim"]
         n = len(S["y"])
         q = np.arange(n)
-        ax = plane([0, n], [0.85, 1.15], center=LEFT * 1.6 + DOWN * 0.3, x_length=8.8, y_length=4.4,
-                   xticks=[0, 100, 200, 300, 400], yticks=[0.9, 1.0, 1.1], xlabel=r"quarters",
+        ax = plane([0, n], [0.8, 1.2], center=LEFT * 1.6 + DOWN * 0.3, x_length=8.8, y_length=4.4,
+                   xticks=[0, 100, 200, 300, 400], yticks=[0.8, 0.9, 1.0, 1.1, 1.2], xlabel=r"quarters",
                    ylabel=r"output, \ relative to average", xfmt=lambda v: f"{v:.0f}", yfmt=lambda v: f"{v:.1f}",
                    font_size=15)
         out = path(ax, q, S["y"], OUTPUT, 2.5, smooth=False)
@@ -101,8 +101,8 @@ class Default(VoiceoverScene):
             if not e and start is not None:
                 excl.append((start, k))
                 start = None
-        shades = shade(ax, excl, 0.85, 1.15, INFL, 0.18)
-        marks = VGroup(*[Line(ax.ax.c2p(k, 0.85), ax.ax.c2p(k, 1.15), color=INFL, stroke_width=2.5)
+        shades = shade(ax, excl, 0.8, 1.2, INFL, 0.18)
+        marks = VGroup(*[Line(ax.ax.c2p(k, 0.8), ax.ax.c2p(k, 1.2), color=INFL, stroke_width=2.5)
                          for k, d in enumerate(S["default"]) if d])
         side = VGroup(
             label(r"green: \ output", font_size=18, color=OUTPUT),

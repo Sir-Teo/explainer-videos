@@ -71,8 +71,8 @@ def read(m, box, is_text):
         bar = rect and min(w, h) < 0.12
         if not (holds or bar or max(w, h) < 0.3):
             return None
-    spoken = [t for t in out if set(_plain(t[0])) - set("`'\"“”")       # not a quotation card's ornamental mark, nor
-              and max(ManimColor(t[1]).to_rgb()) >= 0.3]                # the dark words on a chip beside the sentence
+    spoken = [t for t in out if set(_plain(t[0])) - set("`'\"“”?")      # not a quotation card's ornamental mark, nor
+              and max(ManimColor(t[1]).to_rgb()) >= 0.3]                # a "?" that is a picture, nor dark words on a chip
     return (spoken or out) if b else None
 
 

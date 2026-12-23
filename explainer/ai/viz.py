@@ -642,6 +642,12 @@ def readable_axes(x_range, y_range, x_length=6.0, y_length=3.6, xlabel="", ylabe
     return g
 
 
+def level(g, first):
+    """Stand a chart as high as the ``first`` of its row: :func:`axes` centres a chart with its names on, so of panels that
+    share a vertical axis the one that carries the name sits lower.  Call it before anything is drawn on ``g``."""
+    return g.shift(UP * (first.ax.c2p(0, 0)[1] - g.ax.c2p(0, 0)[1]))
+
+
 def grow_type(below, beside, xname, yname, x_length, tick_size, name_size):
     """Set a chart's numbers and names as near :data:`TICK` and :data:`NAME` as they fit, never smaller than they are:
     numbers keep clear of each other, a name is no longer than its axis (or than it was), nothing leaves the frame."""

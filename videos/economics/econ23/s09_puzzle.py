@@ -3,6 +3,7 @@ from __future__ import annotations
 from explainer.industry import draw as D
 from explainer import storyboard as B
 
+from explainer.boards import picture
 from videos.economics.econ23.common import *  # noqa: F403
 
 
@@ -93,8 +94,8 @@ class Puzzle(VoiceoverScene):
             f"{h['needed_gamma']:.1f}. Consumption is simply too smooth for anyone with ordinary risk aversion to "
             "demand six percent for holding stocks."
         ) as vo:
-            self.play(FadeIn(ax), FadeIn(tag), FadeIn(side[0]), FadeIn(side[1]))
-            vo.wait_until("a")
+            B.meanwhile(self, vo, "a", picture("wave ?"), r"how much must the discount factor swing?", also=(FadeIn(tag),))
+            self.play(FadeIn(ax), FadeIn(side[0]), FadeIn(side[1]), run_time=0.8)
             self.play(Create(bound))
             vo.wait_until("b")
             self.play(FadeIn(side[2]), Indicate(bound))
