@@ -51,8 +51,8 @@ class Outliers(StatsScene):
         d = load("pvals")
         pin, pout = np.asarray(d["inlier"]), np.asarray(d["outlier"])
         edges = np.linspace(0, 1, 11)
-        A = axes([0, 1], [0, 0.3], x_length=5.2, y_length=3.6, xlabel=r"conformal $p$-value", ylabel=r"fraction, \ benign test biopsies",
-                 xticks=[0, 0.5, 1], yticks=[0, 0.1, 0.2, 0.3], center=[-3.4, 0.5, 0])
+        A = axes([0, 1], [0, 0.18], x_length=5.2, y_length=3.6, xlabel=r"conformal $p$-value", ylabel=r"fraction, \ benign test biopsies",
+                 xticks=[0, 0.5, 1], yticks=[0, 0.05, 0.1, 0.15], center=[-3.4, 0.5, 0])
         B = axes([0, 1], [0, 1.0], x_length=5.2, y_length=3.6, xlabel=r"conformal $p$-value", ylabel=r"fraction, \ malignant test biopsies",
                  xticks=[0, 0.5, 1], yticks=[0, 0.5, 1.0], center=[3.4, 0.5, 0])
         hin = hist_bars(A.ax, edges, np.histogram(pin, edges)[0] / len(pin), color=COVC, opacity=0.7)
