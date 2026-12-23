@@ -91,8 +91,6 @@ class Convergence(VoiceoverScene):
         res = label(rf"implied speed: \ $\lambda = {pc(co['lambda'])}$ a year \ $\cdot$ \ half-life about "
                     rf"{np.log(2) / co['lambda']:.0f} years", font_size=23, color=E.ACCENT).to_edge(DOWN, buff=0.25)
         tag = published_tag(r"Barro, QJE 106(2) (1991): \ 98 countries, \ 1960--1985", corner=UR, font_size=12)
-        barro = label(r"Barro, \ 1991: \ compare countries with the same saving, \ population growth and schooling",
-                      font_size=20, color=GREY_A).to_edge(DOWN, buff=0.25)
         with self.voiceover(
             "But the model does not say all countries have the same steady state. A country that saves little, "
             "whose population grows fast, or whose people have little schooling, should be heading for a lower one. "
@@ -106,19 +104,24 @@ class Convergence(VoiceoverScene):
             f"{100 * co['lambda']:.1f} percent of the gap to its own steady state each year: a half-life of about "
             f"{np.log(2) / co['lambda']:.0f} years. That is conditional convergence."
         ) as vo:
-            self.play(FadeIn(tag), FadeIn(left), FadeIn(right))
-            vo.wait_until("a")
-            self.play(FadeIn(barro))
-            vo.wait_until("b")
+            self.play(FadeIn(tag))
+            B.beside(self, vo, (-5.75, 5.75, -3.0, 3.0),
+                     ["A country that saves", "whose population grows", "whose people have", "a"], [
+                (r"fund_jar !coin", r"it saves little", CAPITAL),
+                (r"person*7", r"its population grows fast", HUMAN),
+                (r"!schoolhouse", r"its people have little schooling", OUTPUT),
+                (r"scales", r"Barro, \ 1991: \ compare countries alike in all three", E.ACCENT)], "b")
+            self.play(FadeIn(left), run_time=0.6)
             self.play(LaggedStart(*[FadeIn(dt) for dt in ldots], lag_ratio=0.02), run_time=2)
             vo.wait_until("c")
             self.play(Create(lline), FadeIn(tl))
             vo.wait_until("d")
+            self.play(FadeIn(right), run_time=0.6)
             self.play(LaggedStart(*[FadeIn(dt) for dt in rdots], lag_ratio=0.02), run_time=2)
             vo.wait_until("e")
             self.play(Create(rline), FadeIn(tr))
             vo.wait_until("f")
-            self.play(FadeOut(barro), FadeIn(res, shift=UP * 0.1))
+            self.play(FadeIn(res, shift=UP * 0.1))
         self.clear_scene()
 
     def mrw(self):
