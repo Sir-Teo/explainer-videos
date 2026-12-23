@@ -164,8 +164,11 @@ MOVES = {
     "fish": (drift, "c"), "whale": (drift, "c"), "horse": (waddle, "b"), "bear": (waddle, "b"), "penguin": (waddle, "b"), "pigeon": (waddle, "b"),
     "elephant": (waddle, "b"), "ox": (waddle, "b"), "cow": (waddle, "b"), "pig": (waddle, "b"), "chicken": (waddle, "b"),
     "person": (breathe, "b"), "explosion": (glow, "c"), "compass": (sway, "c"), "hand": (sway, "b"), "flask": (sway, "b"),
+    "bee": (hover, "c"), "bug": (waddle, "b"), "crab": (waddle, "b"), "monkey": (waddle, "b"), "piggy": (waddle, "b"), "bus": (idle, "b"),
+    "cradle": (rock, "b"), "lifebuoy": (rock, "b"), "anchor": (sway, "t"), "disc": (turn, "c"), "baseball": (sway, "c"),
+    "star": (glow, "c"), "crown": (glow, "b"), "lighthouse": (glow, "b"), "speaker": (buzz, "c"), "gift": (waddle, "b"), "dumbbell": (hover, "c"),
 }
-DRIVES = {"car", "van", "taxi", "race_car", "locomotive", "truck", "tractor", "bin_lorry", "army_tank", "sailboat", "ship",
+DRIVES = {"car", "van", "taxi", "bus", "race_car", "locomotive", "truck", "tractor", "bin_lorry", "army_tank", "sailboat", "ship",
           "tanker", "cruise_ship", "fish", "whale", "horse"}
 FLIES = {"plane", "rocket"}
 DROPS = {"coin", "gold_bar", "parcel", "dice", "envelope", "sack", "barrel"}
