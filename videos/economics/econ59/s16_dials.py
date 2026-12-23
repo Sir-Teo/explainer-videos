@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from videos.economics.econ7.s15_dials import dial_rows, status_head
+from videos.economics.econ7.s15_dials import dial_meaning, dial_rows, status_head
 from videos.economics.econ59.common import *  # noqa: F403
 
 
@@ -17,7 +17,7 @@ class Dials(VoiceoverScene):
         head = status_head(dial, r"pass-through of a merger's cost savings \ (new)")
         frame, rows = dial_rows(dial, 0, 100, [0, 20, 40, 60, 80, 100], r"\% of a cut in one firm's marginal cost "
                                 r"that reaches its prices", top=1.7, step=0.75, fmt="{:.0f}")
-        meaning = wrapped_label(tex_safe(dial.meaning), 11.6, 17, GREY_A).to_edge(DOWN, buff=0.5)
+        meaning = dial_meaning(dial, frame)
         tag = published_tag(r"the dial's record: \ explainer/economics/dials.py", corner=DR, font_size=12)
         e = dial.estimates
         with self.voiceover(
@@ -44,7 +44,7 @@ class Dials(VoiceoverScene):
         head = status_head(dial, r"cartel overcharges \ (Part 12's Dial)")
         frame, rows = dial_rows(dial, 0, 40, [0, 10, 20, 30, 40], r"\% by which a cartel's price exceeds the price "
                                 r"without it", top=1.7, step=0.7, fmt="{:.1f}")
-        meaning = wrapped_label(tex_safe(dial.meaning), 11.6, 17, GREY_A).to_edge(DOWN, buff=0.5)
+        meaning = dial_meaning(dial, frame)
         tag = published_tag(r"the dial's record: \ explainer/economics/dials.py", corner=DR, font_size=12)
         e = dial.estimates
         with self.voiceover(

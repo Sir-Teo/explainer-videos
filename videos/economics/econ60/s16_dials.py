@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from videos.economics.econ7.s15_dials import dial_rows, status_head
+from videos.economics.econ7.s15_dials import dial_meaning, dial_rows, status_head
 from videos.economics.econ60.common import *  # noqa: F403
 
 
@@ -17,7 +17,7 @@ class Dials(VoiceoverScene):
         head = status_head(dial, r"cost pass-through to retail prices \ (new)")
         frame, rows = dial_rows(dial, 0, 1.0, [0, 0.25, 0.5, 0.75, 1.0], r"share of a change in producers' prices "
                                 r"that reaches retail prices", top=1.7, step=0.8, fmt="{:.2f}")
-        meaning = wrapped_label(tex_safe(dial.meaning), 11.6, 17, GREY_A).to_edge(DOWN, buff=0.5)
+        meaning = dial_meaning(dial, frame)
         tag = published_tag(r"the dial's record: \ explainer/economics/dials.py", corner=DR, font_size=12)
         e = dial.estimates
         with self.voiceover(
@@ -44,7 +44,7 @@ class Dials(VoiceoverScene):
         head = status_head(dial, r"one product's own-price elasticity \ (Part 43's Dial)")
         frame, rows = dial_rows(dial, -5, 0, [-5, -4, -3, -2, -1, 0], r"percent change in sales for a 1\% price rise",
                                 top=2.0, step=0.62, fmt="{:.2f}")
-        meaning = wrapped_label(tex_safe(dial.meaning), 11.6, 17, GREY_A).to_edge(DOWN, buff=0.45)
+        meaning = dial_meaning(dial, frame)
         tag = published_tag(r"the dial's record: \ explainer/economics/dials.py", corner=DR, font_size=12)
         e = dial.estimates
         with self.voiceover(

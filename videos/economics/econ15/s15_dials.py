@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from videos.economics.econ7.s15_dials import dial_rows, status_head
+from videos.economics.econ7.s15_dials import dial_meaning, dial_rows, status_head
 from videos.economics.econ15.common import *  # noqa: F403
 
 
@@ -23,9 +23,9 @@ class Dials(VoiceoverScene):
 
         one = VGroup(DashedLine([X(1.0), 2.1, 0], [X(1.0), 0.32, 0], color=GOOD, stroke_width=2),
                      label(r"one: \ every new lane fills", font_size=15, color=GOOD).move_to([X(1.0), 2.3, 0]))
-        meaning = wrapped_label(tex_safe(dial.meaning), 12.6, 18, GREY_A).to_edge(DOWN, buff=0.25)
         extra = label(r"the instruments: \ explorers' routes of the 1830s, \ railroads of 1898, \ the 1947 highway "
-                      r"plan", font_size=20, color=GREY_B).next_to(meaning, UP, buff=0.25)
+                      r"plan", font_size=20, color=GREY_B).next_to(frame, DOWN, buff=0.25).set_x(0)
+        meaning = dial_meaning(dial, frame, extra)
         tag = published_tag(r"Duranton and Turner, AER 101(6) (2011), Tables 3 and 5", corner=UR, font_size=12)
         with self.voiceover(
             "This part opens a dial for what new roads do to traffic. An elasticity of one would mean that a city "

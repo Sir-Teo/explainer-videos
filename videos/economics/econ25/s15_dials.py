@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from videos.economics.econ7.s15_dials import dial_rows, status_head
+from videos.economics.econ7.s15_dials import dial_meaning, dial_rows, status_head
 from videos.economics.econ25.common import *  # noqa: F403
 
 
@@ -16,7 +16,7 @@ class Dials(VoiceoverScene):
         head = status_head(dial, r"the interest semi-elasticity of money demand \ (new)")
         frame, rows = dial_rows(dial, -0.08, 0.0, [-0.08, -0.06, -0.04, -0.02, 0.0], r"per point of the interest "
                                 r"rate", top=1.7, step=0.8, fmt="{:.3f}")
-        meaning = wrapped_label(tex_safe(dial.meaning), 12.6, 17, GREY_A).to_edge(DOWN, buff=0.45)
+        meaning = dial_meaning(dial, frame)
         tag = published_tag(r"Ball, JME 47(1) (2001); \ Ireland, AER 99(3) (2009); \ this film", corner=DR,
                             font_size=12)
         ball, ireland, pre, post = dial.estimates

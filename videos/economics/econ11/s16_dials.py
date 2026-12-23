@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from videos.economics.econ7.s15_dials import dial_rows, status_head
+from videos.economics.econ7.s15_dials import dial_meaning, dial_rows, status_head
 from videos.economics.econ11.common import *  # noqa: F403
 
 
@@ -48,9 +48,9 @@ class Dials(VoiceoverScene):
         head = status_head(dial, r"depth of strategic reasoning \ (new)")
         frame, rows = dial_rows(dial, 0.0, 5.0, [0, 1, 2, 3, 4, 5], r"$\tau$: \ average steps of thinking in the "
                                 r"cognitive hierarchy", top=1.9, step=0.75)
-        meaning = wrapped_label(tex_safe(dial.meaning), 12.6, 18, GREY_A).to_edge(DOWN, buff=0.2)
         extra = label(r"equilibrium assumes infinitely many steps; \ real people take one or two, \ more with time, "
-                      r"stakes and practice", font_size=21, color=E.ACCENT).next_to(meaning, UP, buff=0.25)
+                      r"stakes and practice", font_size=21, color=E.ACCENT).next_to(frame, DOWN, buff=0.25).set_x(0)
+        meaning = dial_meaning(dial, frame, extra)
         tag = published_tag(r"Camerer, Ho and Chong, QJE 119(3) (2004); \ Nagel, AER 85(5) (1995); \ fits: \ Agora",
                             corner=UR, font_size=12)
         with self.voiceover(

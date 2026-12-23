@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from videos.economics.econ6.common import *  # noqa: F403
+from videos.economics.econ7.s15_dials import dial_meaning
 
 
 def dial_rows(dial, lo, hi, ticks, unit, x0=-0.2, x1=6.3, top=2.6, step=0.5, fmt="{:+.2f}", highlight=()):
@@ -62,7 +63,7 @@ class Dials(VoiceoverScene):
         head = status_head(dial, r"price elasticity of demand for staples")
         frame, rows = dial_rows(dial, -1.4, 1.0, [-1.0, -0.5, 0, 0.5, 1.0], r"percent change in quantity per "
                                 r"percent change in price", highlight=(6, 7, 8))
-        meaning = wrapped_label(tex_safe(dial.meaning), 12.4, 19, GREY_A).to_edge(DOWN, buff=0.2)
+        meaning = dial_meaning(dial, frame)
         tag = published_tag(r"Part 2's meta-analyses; Jensen and Miller, AER (2008), table 3", corner=UR,
                             font_size=12)
         with self.voiceover(
@@ -98,7 +99,7 @@ class Dials(VoiceoverScene):
                       label(rf"US quintiles, 2024: \ {e['el_bottom_middle']:.2f} and {e['el_middle_top']:.2f}",
                             font_size=20, color=E.ACCENT)).arrange(DOWN, aligned_edge=LEFT, buff=0.1)
         ours.next_to(frame, DOWN, buff=0.35).to_edge(RIGHT, buff=0.6)
-        meaning = wrapped_label(tex_safe(dial.meaning), 12.4, 19, GREY_A).to_edge(DOWN, buff=0.2)
+        meaning = dial_meaning(dial, frame, ours)
         tag = published_tag(r"Houthakker (1957); Seale and Regmi (2006); both via Anker (2011)", corner=UR,
                             font_size=12).next_to(head, DOWN, buff=0.12).align_to(head, LEFT)
         with self.voiceover(

@@ -3,7 +3,7 @@ from __future__ import annotations
 from explainer.industry import draw as D
 from explainer import storyboard as B
 
-from videos.economics.econ7.s15_dials import dial_rows, status_head
+from videos.economics.econ7.s15_dials import dial_meaning, dial_rows, status_head
 from videos.economics.econ58.common import *  # noqa: F403
 
 
@@ -117,7 +117,7 @@ class Life(VoiceoverScene):
         head = status_head(dial, r"the value of a statistical life \ (Part 18's Dial)")
         frame, rows = dial_rows(dial, 0, 16, [0, 4, 8, 12, 16], r"millions of 2024 dollars", top=1.6, step=0.75,
                                 fmt="{:.1f}")
-        meaning = wrapped_label(tex_safe(dial.meaning), 11.6, 17, GREY_A).to_edge(DOWN, buff=0.5)
+        meaning = dial_meaning(dial, frame)
         tag = published_tag(r"the dial's record: \ explainer/economics/dials.py", corner=DR, font_size=12)
         e = dial.estimates
         with self.voiceover(

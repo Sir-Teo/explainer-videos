@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from videos.economics.econ7.s15_dials import dial_rows, status_head
+from videos.economics.econ7.s15_dials import dial_meaning, dial_rows, status_head
 from videos.economics.econ51.common import *  # noqa: F403
 
 GAM = ("#7EC8F5", "#FFFFFF", "#F2A65A")
@@ -22,7 +22,7 @@ class Dials(VoiceoverScene):
         frame, rows = dial_rows(dial, -0.2, 2.2, [0, 0.5, 1.0, 1.5, 2.0], r"percent change in consumption growth "
                                                                           r"per point of interest", top=2.2,
                                 step=0.5, fmt="{:.2f}")
-        meaning = wrapped_label(tex_safe(dial.meaning), 11.2, 15, GREY_A).to_edge(DOWN, buff=0.35)
+        meaning = dial_meaning(dial, frame)
         tag = published_tag(r"explainer.economics.dials, \ checked 2026-11-19", corner=UR, font_size=12)
         with self.voiceover(
             "Every solver in this part was fed numbers: a discount factor, a capital share, and an elasticity of "

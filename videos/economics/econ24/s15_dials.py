@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from videos.economics.econ7.s15_dials import dial_rows, status_head
+from videos.economics.econ7.s15_dials import dial_meaning, dial_rows, status_head
 from videos.economics.econ24.common import *  # noqa: F403
 
 
@@ -19,7 +19,7 @@ class Dials(VoiceoverScene):
         head = status_head(dial, r"the elasticity of matches to unemployment, \ $\eta$ \ (new)")
         frame, rows = dial_rows(dial, 0.0, 1.0, [0, 0.25, 0.5, 0.75, 1.0], r"$\eta$", top=1.6, step=0.85,
                                 fmt="{:.2f}")
-        meaning = wrapped_label(tex_safe(dial.meaning), 12.6, 17, GREY_A).to_edge(DOWN, buff=0.45)
+        meaning = dial_meaning(dial, frame)
         tag = published_tag(r"Petrongolo and Pissarides (2001); \ Shimer (2005); \ this film", corner=DR,
                             font_size=12)
         pp, sh, ours, hires = dial.estimates
@@ -46,7 +46,7 @@ class Dials(VoiceoverScene):
         head = status_head(dial, r"the worker's bargaining share, \ $\beta$ \ (new)")
         frame, rows = dial_rows(dial, 0.0, 1.0, [0, 0.25, 0.5, 0.75, 1.0], r"$\beta$", top=1.4, step=0.95,
                                 fmt="{:.2f}")
-        meaning = wrapped_label(tex_safe(dial.meaning), 12.6, 17, GREY_A).to_edge(DOWN, buff=0.45)
+        meaning = dial_meaning(dial, frame)
         tag = published_tag(r"Shimer (2005); \ Hagedorn and Manovskii (2008); \ Cahuc, Postel-Vinay and Robin (2006)",
                             corner=DR, font_size=12)
         sh, hm, cpr = dial.estimates

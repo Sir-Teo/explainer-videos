@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from videos.economics.econ7.s15_dials import dial_rows, status_head
+from videos.economics.econ7.s15_dials import dial_meaning, dial_rows, status_head
 from videos.economics.econ30.common import *  # noqa: F403
 
 
@@ -16,7 +16,7 @@ class Dials(VoiceoverScene):
         head = status_head(dial, r"the frequency of price changes \ (new)")
         frame, rows = dial_rows(dial, 0.0, 0.3, [0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3], r"share of prices changing in "
                                 r"a month", top=2.0, step=0.68, fmt="{:.3f}")
-        meaning = wrapped_label(tex_safe(dial.meaning), 12.0, 17, GREY_A).to_edge(DOWN, buff=0.45)
+        meaning = dial_meaning(dial, frame)
         tag = published_tag(r"Bils and Klenow (2004); \ Nakamura and Steinsson (2008); \ this film", corner=DR,
                             font_size=12)
         with self.voiceover(

@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from videos.economics.econ7.s15_dials import dial_rows, status_head
+from videos.economics.econ7.s15_dials import dial_meaning, dial_rows, status_head
 from videos.economics.econ14.common import *  # noqa: F403
 
 
@@ -24,9 +24,9 @@ class Dials(VoiceoverScene):
         half = 100 * tables.LAZEAR_2000.data["gain_published"] / 2
         inc = VGroup(Circle(radius=0.085, stroke_color=PAY, stroke_width=2.5).move_to([X(half), 1.9, 0]),
                      label(r"the same workers alone", font_size=14, color=PAY).move_to([X(half), 2.25, 0]))
-        meaning = wrapped_label(tex_safe(dial.meaning), 12.6, 18, GREY_A).to_edge(DOWN, buff=0.2)
         extra = label(r"a fifth to a half, \ where output is one person's and easy to count", font_size=23,
-                      color=E.ACCENT).next_to(meaning, UP, buff=0.25)
+                      color=E.ACCENT).next_to(frame, DOWN, buff=0.25).set_x(0)
+        meaning = dial_meaning(dial, frame, extra)
         tag = published_tag(r"Lazear (2000); \ Shearer (2004); \ Bandiera, Barankay and Rasul (2005)", corner=UR,
                             font_size=12)
         with self.voiceover(

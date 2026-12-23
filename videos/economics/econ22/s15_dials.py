@@ -1,9 +1,8 @@
 from __future__ import annotations
 
-from explainer.industry import draw as D
 from explainer import storyboard as B
-
-from videos.economics.econ7.s15_dials import dial_rows, status_head
+from explainer.industry import draw as D
+from videos.economics.econ7.s15_dials import dial_meaning, dial_rows, status_head
 from videos.economics.econ22.common import *  # noqa: F403
 
 
@@ -21,7 +20,7 @@ class Dials(VoiceoverScene):
         head = status_head(dial, r"the propensity to spend a windfall \ (new)")
         frame, rows = dial_rows(dial, 0, 60, [0, 10, 20, 30, 40, 50, 60], r"percent spent", top=2.2, step=0.68,
                                 fmt="{:.0f}")
-        meaning = wrapped_label(tex_safe(dial.meaning), 12.6, 17, GREY_A).to_edge(DOWN, buff=0.45)
+        meaning = dial_meaning(dial, frame)
         tag = published_tag(r"the six rows' sources: \ see the dial's record", corner=DR, font_size=12)
         e = dial.estimates
         with self.voiceover(

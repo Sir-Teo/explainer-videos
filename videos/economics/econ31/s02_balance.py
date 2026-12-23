@@ -182,11 +182,12 @@ class Balance(VoiceoverScene):
             "followed the administered rate, a little below it: the Federal Reserve moved from a corridor to a "
             "floor, and in 2019 said it would stay there."
         ) as vo:
-            self.play(FadeIn(ax), FadeIn(ax2), FadeIn(tag), run_time=0.6)
+            self.play(FadeIn(ax), FadeIn(tag), run_time=0.6)
             vo.wait_until("a")
             self.play(Create(assets), Create(res), FadeIn(k1), run_time=2)
             vo.wait_until("b")
             self.play(FadeIn(foot))
             vo.wait_until("c")
+            self.play(FadeIn(ax2), run_time=0.6)
             self.play(Create(ff), Create(ior), FadeIn(k2), run_time=2)
         self.clear_scene()

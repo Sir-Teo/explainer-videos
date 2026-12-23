@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from videos.economics.econ7.s15_dials import dial_rows, status_head
+from videos.economics.econ7.s15_dials import dial_meaning, dial_rows, status_head
 from videos.economics.econ16.common import *  # noqa: F403
 
 
@@ -54,7 +54,7 @@ class Dials(VoiceoverScene):
 
         zero = VGroup(DashedLine([X(0), 2.1, 0], [X(0), -0.6, 0], color=GREY_C, stroke_width=2),
                       label(r"no change", font_size=15, color=GREY_B).move_to([X(0), 2.3, 0]))
-        meaning = wrapped_label(tex_safe(dial.meaning), 12.6, 18, GREY_A).to_edge(DOWN, buff=0.25)
+        meaning = dial_meaning(dial, frame)
         tag = published_tag(r"Ostrovsky and Schwarz (2009), Tables 4, 5 and 6", corner=UR, font_size=12)
         with self.voiceover(
             "Here is the dial. <bookmark mark='a'/> Over all keywords, revenue rose by two point seven percent, "

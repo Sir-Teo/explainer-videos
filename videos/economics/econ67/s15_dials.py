@@ -1,9 +1,8 @@
 from __future__ import annotations
 
-from explainer.industry import draw as D
 from explainer import storyboard as B
-
-from videos.economics.econ7.s15_dials import dial_rows, status_head
+from explainer.industry import draw as D
+from videos.economics.econ7.s15_dials import dial_meaning, dial_rows, status_head
 from videos.economics.econ67.common import *  # noqa: F403
 
 
@@ -20,7 +19,7 @@ class Dials(VoiceoverScene):
         head = status_head(dial, r"how often results replicate \ (new)")
         frame, rows = dial_rows(dial, 0, 1.0, [0, 0.25, 0.5, 0.75, 1.0], r"share of significant results "
                                 r"significant again, \ same direction", top=1.9, step=0.85, fmt="{:.2f}")
-        meaning = wrapped_label(tex_safe(dial.meaning), 11.6, 17, GREY_A).to_edge(DOWN, buff=0.4)
+        meaning = dial_meaning(dial, frame)
         tag = published_tag(r"the dial's record: \ explainer/economics/dials.py", corner=UR, font_size=12)
         e = dial.estimates
         with self.voiceover(

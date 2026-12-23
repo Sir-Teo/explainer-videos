@@ -1,9 +1,8 @@
 from __future__ import annotations
 
-from explainer.industry import draw as D
 from explainer import storyboard as B
-
-from videos.economics.econ7.s15_dials import dial_rows, status_head
+from explainer.industry import draw as D
+from videos.economics.econ7.s15_dials import dial_meaning, dial_rows, status_head
 from videos.economics.econ29.common import *  # noqa: F403
 
 
@@ -22,7 +21,7 @@ class Dials(VoiceoverScene):
         head = status_head(dial, r"the Frisch elasticity of labour supply \ (new)")
         frame, rows = dial_rows(dial, 0.0, 3.0, [0, 0.5, 1, 1.5, 2, 2.5, 3], r"\% change in hours per 1\% change "
                                 r"in a temporary wage", top=2.0, step=0.62, fmt="{:.2f}")
-        meaning = wrapped_label(tex_safe(dial.meaning), 12.0, 17, GREY_A).to_edge(DOWN, buff=0.45)
+        meaning = dial_meaning(dial, frame)
         tag = published_tag(r"Chetty, \ Guren, \ Manoli and Weber, \ \emph{AER} 101(3) (2011); \ this film",
                             corner=DR, font_size=12)
         with self.voiceover(

@@ -1,9 +1,8 @@
 from __future__ import annotations
 
-from explainer.industry import draw as D
 from explainer import storyboard as B
-
-from videos.economics.econ7.s15_dials import dial_rows, status_head
+from explainer.industry import draw as D
+from videos.economics.econ7.s15_dials import dial_meaning, dial_rows, status_head
 from videos.economics.econ9.common import *  # noqa: F403
 
 
@@ -48,10 +47,10 @@ class Dials(VoiceoverScene):
         head = status_head(dial, r"TFP gain from equalizing marginal products \ (new)")
         frame, rows = dial_rows(dial, 0.0, 140.0, [0, 20, 40, 60, 80, 100, 120, 140], r"percent more manufacturing "
                                 r"output from the same capital and labour", top=2.2, step=0.62, fmt="{:.0f}")
-        meaning = wrapped_label(tex_safe(dial.meaning), 12.6, 18, GREY_A).to_edge(DOWN, buff=0.15)
         bk = label(rf"Bils, Klenow and Ruane (2021): \ measurement error inflates the gaps; \ correcting it lowers "
                    rf"India's potential gains by {100 * b['india_cut']:.0f}\%, \ America's by "
-                   rf"{100 * b['us_cut']:.0f}\%", font_size=19, color=HOLD).next_to(meaning, UP, buff=0.2)
+                   rf"{100 * b['us_cut']:.0f}\%", font_size=19, color=HOLD).next_to(frame, DOWN, buff=0.25).set_x(0)
+        meaning = dial_meaning(dial, frame, bk)
         tag = published_tag(r"Hsieh and Klenow, QJE 124(4) (2009), tables 4 and 6; Bils, Klenow and Ruane, NBER WP "
                             r"26711", corner=UR, font_size=12)
         with self.voiceover(

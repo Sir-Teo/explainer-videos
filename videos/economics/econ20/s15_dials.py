@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from videos.economics.econ7.s15_dials import dial_rows, status_head
+from videos.economics.econ7.s15_dials import dial_meaning, dial_rows, status_head
 from videos.economics.econ20.common import *  # noqa: F403
 
 
@@ -18,7 +18,7 @@ class Dials(VoiceoverScene):
         head = status_head(dial, r"the speed of convergence \ (new)")
         frame, rows = dial_rows(dial, 0, 7, [0, 1, 2, 3, 4, 5, 6, 7], r"percent of the gap closed a year",
                                 top=1.9, step=0.75, fmt="{:.2f}")
-        meaning = wrapped_label(tex_safe(dial.meaning), 12.6, 16, GREY_A).to_edge(DOWN, buff=0.15)
+        meaning = dial_meaning(dial, frame)
         tag = published_tag(r"MRW (1992); \ Islam (1995); \ Kremer, Willis and You (2022)", corner=UR, font_size=12)
         mrw, oecd, islam, mine, kwy = dial.estimates
         with self.voiceover(
@@ -85,7 +85,7 @@ class Dials(VoiceoverScene):
         head = status_head(dial, r"capital's share \ (from Part 8)")
         frame, rows = dial_rows(dial, 0, 0.5, [0, 0.1, 0.2, 0.3, 0.4, 0.5], r"output elasticity of capital",
                                 top=1.9, step=0.75, fmt="{:.3f}")
-        meaning = wrapped_label(tex_safe(dial.meaning), 12.6, 16, GREY_A).to_edge(DOWN, buff=0.15)
+        meaning = dial_meaning(dial, frame)
         with self.voiceover(
             "The second dial was opened in part eight: capital's share, the alpha that has run through this whole "
             "part. <bookmark mark='a'/> Cobb and Douglas's regression, Gollin's corrected labour shares, and the "

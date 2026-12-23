@@ -1,9 +1,8 @@
 from __future__ import annotations
 
-from explainer.industry import draw as D
 from explainer import storyboard as B
-
-from videos.economics.econ7.s15_dials import dial_rows, status_head
+from explainer.industry import draw as D
+from videos.economics.econ7.s15_dials import dial_meaning, dial_rows, status_head
 from videos.economics.econ17.common import *  # noqa: F403
 
 
@@ -48,7 +47,7 @@ class Dials(VoiceoverScene):
 
         zero = VGroup(DashedLine([X(0), 2.35, 0], [X(0), -1.0, 0], color=GREY_C, stroke_width=2),
                       label(r"no effect", font_size=15, color=GREY_B).move_to([X(0), 2.55, 0]))
-        meaning = wrapped_label(tex_safe(dial.meaning), 12.6, 18, GREY_A).to_edge(DOWN, buff=0.25)
+        meaning = dial_meaning(dial, frame)
         tag = published_tag(r"NBER WP 17264 (2011), Table 4; \ IZA DP 10429 (2016), Table 6", corner=UR, font_size=12)
         with self.voiceover(
             "Here is the dial. <bookmark mark='a'/> Boston's three exam schools admit by a test score, with a sharp "

@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from videos.economics.econ7.s15_dials import dial_rows, status_head
+from videos.economics.econ7.s15_dials import dial_meaning, dial_rows, status_head
 from videos.economics.econ23.common import *  # noqa: F403
 
 
@@ -45,7 +45,7 @@ class Dials(VoiceoverScene):
         head = status_head(dial, r"investment's response to the user cost \ (new)")
         frame, rows = dial_rows(dial, -2.0, 0.0, [-2.0, -1.5, -1.0, -0.5, 0.0], r"elasticity", top=1.4, step=0.95,
                                 fmt="{:.2f}")
-        meaning = wrapped_label(tex_safe(dial.meaning), 12.6, 17, GREY_A).to_edge(DOWN, buff=0.5)
+        meaning = dial_meaning(dial, frame)
         tag = published_tag(r"Chirinko, Fazzari and Meyer (1999); \ Hassett and Hubbard (2002); \ Zwick and Mahon "
                             r"(2017)", corner=DR, font_size=12)
         cfm, hh_, zm = dial.estimates

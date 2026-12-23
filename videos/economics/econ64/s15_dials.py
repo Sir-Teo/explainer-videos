@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from videos.economics.econ7.s15_dials import dial_rows, status_head
+from videos.economics.econ7.s15_dials import dial_meaning, dial_rows, status_head
 from videos.economics.econ64.common import *  # noqa: F403
 
 
@@ -16,7 +16,7 @@ class Dials(VoiceoverScene):
         head = status_head(dial, r"what an algorithm adds to a judge \ (new)")
         frame, rows = dial_rows(dial, 0, 0.4, [0, 0.1, 0.2, 0.3, 0.4], r"proportional fall in the bad outcome, \ "
                                 r"same detention rate", top=1.4, step=0.9, fmt="{:.2f}")
-        meaning = wrapped_label(tex_safe(dial.meaning), 11.6, 17, GREY_A).to_edge(DOWN, buff=0.5)
+        meaning = dial_meaning(dial, frame)
         tag = published_tag(r"the dial's record: \ explainer/economics/dials.py", corner=DR, font_size=12)
         e = dial.estimates
         with self.voiceover(

@@ -1,9 +1,8 @@
 from __future__ import annotations
 
-from explainer.industry import draw as D
 from explainer import storyboard as B
-
-from videos.economics.econ7.s15_dials import dial_rows, status_head
+from explainer.industry import draw as D
+from videos.economics.econ7.s15_dials import dial_meaning, dial_rows, status_head
 from videos.economics.econ21.common import *  # noqa: F403
 
 
@@ -21,7 +20,7 @@ class Dials(VoiceoverScene):
         head = status_head(dial, r"the social return to R\&D \ (new)")
         frame, rows = dial_rows(dial, 0, 70, [0, 10, 20, 30, 40, 50, 60, 70], r"percent a year", top=1.6, step=0.95,
                                 fmt="{:.0f}")
-        meaning = wrapped_label(tex_safe(dial.meaning), 12.6, 17, GREY_A).to_edge(DOWN, buff=0.5)
+        meaning = dial_meaning(dial, frame)
         tag = published_tag(r"Jones and Williams (1998); \ Bloom, Schankerman and Van Reenen (2013); \ Lucking, Bloom "
                             r"and Van Reenen (2019)", corner=DR, font_size=12)
         jw, bsv, lbv = dial.estimates

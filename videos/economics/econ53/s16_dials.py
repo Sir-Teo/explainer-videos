@@ -1,9 +1,8 @@
 from __future__ import annotations
 
-from explainer.industry import draw as D
 from explainer import storyboard as B
-
-from videos.economics.econ7.s15_dials import dial_rows, status_head
+from explainer.industry import draw as D
+from videos.economics.econ7.s15_dials import dial_meaning, dial_rows, status_head
 from videos.economics.econ53.common import *  # noqa: F403
 
 
@@ -21,7 +20,7 @@ class Dials(VoiceoverScene):
         head = status_head(d, r"the depth of strategic reasoning")
         frame, rows = dial_rows(d, -0.2, 5.2, [0, 1, 2, 3, 4, 5], r"average steps of thinking ahead of a naive "
                                                                     r"player", top=1.6, step=0.75, fmt="{:.1f}")
-        meaning = wrapped_label(tex_safe(d.meaning), 11.2, 15, GREY_A).to_edge(DOWN, buff=0.35)
+        meaning = dial_meaning(d, frame)
         tag = published_tag(r"explainer.economics.dials, \ checked 2026-11-19", corner=UR, font_size=12)
         with self.voiceover(
             "Every equilibrium in this part assumed that people reason all the way through: I think about what you "

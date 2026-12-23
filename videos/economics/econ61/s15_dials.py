@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from videos.economics.econ7.s15_dials import dial_rows, status_head
+from videos.economics.econ7.s15_dials import dial_meaning, dial_rows, status_head
 from videos.economics.econ61.common import *  # noqa: F403
 
 
@@ -18,7 +18,7 @@ class Dials(VoiceoverScene):
         head = status_head(dial, r"the elasticity of rides to the surge price \ (new)")
         frame, rows = dial_rows(dial, -1.0, 0, [-1.0, -0.75, -0.5, -0.25, 0], r"percent change in rides booked for a "
                                 r"1\% higher fare", top=2.0, step=0.62, fmt="{:.2f}")
-        meaning = wrapped_label(tex_safe(dial.meaning), 11.6, 17, GREY_A).to_edge(DOWN, buff=0.45)
+        meaning = dial_meaning(dial, frame)
         tag = published_tag(r"the dial's record: \ explainer/economics/dials.py", corner=DR, font_size=12)
         e = dial.estimates
         with self.voiceover(
@@ -48,7 +48,7 @@ class Dials(VoiceoverScene):
         head = status_head(dial, r"the return on search advertising \ (new)")
         frame, rows = dial_rows(dial, -2, 28, [0, 5, 10, 15, 20, 25], r"extra revenue per dollar, \ less the "
                                 r"dollar", top=1.9, step=0.75, fmt="{:.2f}")
-        meaning = wrapped_label(tex_safe(dial.meaning), 11.6, 17, GREY_A).to_edge(DOWN, buff=0.45)
+        meaning = dial_meaning(dial, frame)
         tag = published_tag(r"the dial's record: \ explainer/economics/dials.py", corner=DR, font_size=12)
         e = dial.estimates
         with self.voiceover(
@@ -78,7 +78,7 @@ class Dials(VoiceoverScene):
         head = status_head(dial, r"what a reserve price adds \ (Part 16's Dial)")
         frame, rows = dial_rows(dial, -0.06, 0.08, [-0.05, 0, 0.05], r"proportional change in revenue",
                                 top=1.6, step=0.8, fmt="{:+.3f}")
-        meaning = wrapped_label(tex_safe(dial.meaning), 11.6, 17, GREY_A).to_edge(DOWN, buff=0.5)
+        meaning = dial_meaning(dial, frame)
         tag = published_tag(r"the dial's record: \ explainer/economics/dials.py", corner=DR, font_size=12)
         e = dial.estimates
         with self.voiceover(

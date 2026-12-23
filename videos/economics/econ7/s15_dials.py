@@ -13,6 +13,9 @@ def dial_rows(dial, lo, hi, ticks, unit, x0=-0.2, x1=6.3, top=2.75, step=0.47, l
         return x0 + (x1 - x0) * (v - lo) / (hi - lo)
 
     n = len(dial.estimates)
+    if n > 1:                       # a few rows stand further apart and larger, down to where the dial's meaning goes
+        wide = max(step, min(0.85, (top + 0.45) / (n - 1)))
+        top, step = top - 0.3 * max(0.0, wide - max(step, 0.56)) / 0.29, wide
     axis_y = top - step * (n - 1) - 0.45
     axis = Line([x0, axis_y, 0], [x1, axis_y, 0], color=GREY_C, stroke_width=2)
     tk = VGroup(*[VGroup(Line([X(v), axis_y - 0.06, 0], [X(v), axis_y + 0.06, 0], color=GREY_C),
@@ -22,7 +25,7 @@ def dial_rows(dial, lo, hi, ticks, unit, x0=-0.2, x1=6.3, top=2.75, step=0.47, l
     if un.width > 7.6:
         un.width = 7.6
     un.next_to(tk, DOWN, buff=0.12).shift(RIGHT * min(0.0, 6.9 - un.get_right()[0]))
-    rows, big = VGroup(), min(1.0, step / 0.56)      # tight rows are set a little smaller
+    rows, big = VGroup(), min(1.25, step / 0.56)     # tight rows are set a little smaller, loose ones larger
     for k, e in enumerate(dial.estimates):
         y = top - step * k
         c = DESIGN_COLOR.get(e.design, GREY_B)
@@ -45,6 +48,17 @@ def dial_rows(dial, lo, hi, ticks, unit, x0=-0.2, x1=6.3, top=2.75, step=0.47, l
         g.add(dot, val)
         rows.add(g)
     return VGroup(axis, tk, un), rows
+
+
+def dial_meaning(dial, frame, *more, width=12.6):
+    """What a dial's estimates come to, as large as the room under its axis (and under ``more``) allows."""
+    top = min(m.get_bottom()[1] for m in (frame, *more)) - 0.22
+    low, size = -3.62, 24
+    m = wrapped_label(tex_safe(dial.meaning), width, size, WHITE)
+    while size > 14 and m.height > top - low:           # the type shrinks as the square root of the room it is given
+        size = min(size - 1, int(size * ((top - low) / m.height) ** 0.5)) if top > low else 14
+        m = wrapped_label(tex_safe(dial.meaning), width, max(14, size), WHITE)
+    return m.move_to([0, (top + low) / 2, 0])
 
 
 def status_head(dial, title):
@@ -104,7 +118,7 @@ class Dials(VoiceoverScene):
         f = load("film")
         ours = label(rf"computed here, \ the intermission's century: \ OLS {f['full']['ols']:.2f}, \ instrumented "
                      rf"{signed(f['full']['iv'], 2)}", font_size=19, color=E.ACCENT).next_to(frame, DOWN, buff=0.2)
-        meaning = wrapped_label(tex_safe(dial.meaning), 12.6, 17, GREY_A).to_edge(DOWN, buff=0.12)
+        meaning = dial_meaning(dial, frame, ours)
         with self.voiceover(
             "The second dial is the elasticity of intertemporal substitution. <bookmark mark='a'/> Robert Hall, in "
             "1988, found no strong evidence that it's positive at all in American aggregate data, and our own "

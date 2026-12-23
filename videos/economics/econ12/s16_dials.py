@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from videos.economics.econ7.s15_dials import dial_rows, status_head
+from videos.economics.econ7.s15_dials import dial_meaning, dial_rows, status_head
 from videos.economics.econ12.common import *  # noqa: F403
 
 
@@ -49,9 +49,9 @@ class Dials(VoiceoverScene):
         ten = DashedLine([-0.2 + 6.5 * 10 / 40, 2.35, 0], [-0.2 + 6.5 * 10 / 40, 1.9 - 0.8 * 2 - 0.45, 0],
                          color=E.MISS, stroke_width=2)
         tl = label(r"the guideline's 10\%", font_size=16, color=E.MISS).next_to(ten, UP, buff=0.05)
-        meaning = wrapped_label(tex_safe(dial.meaning), 12.6, 18, GREY_A).to_edge(DOWN, buff=0.2)
         extra = label(r"every estimate sits above the guideline's 10\%; \ how far above is the dispute", font_size=22,
-                      color=E.ACCENT).next_to(meaning, UP, buff=0.25)
+                      color=E.ACCENT).next_to(frame, DOWN, buff=0.25).set_x(0)
+        meaning = dial_meaning(dial, frame, extra)
         tag = published_tag(r"Connor (1998, 2014); \ Boyer and Kotchoni, RIO 47(2) (2015)", corner=UR, font_size=12)
         with self.voiceover(
             "This part opens a dial for cartel overcharges. <bookmark mark='a'/> John Connor has collected the "

@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from videos.economics.econ7.s15_dials import dial_rows, status_head
+from videos.economics.econ7.s15_dials import dial_meaning, dial_rows, status_head
 from videos.economics.econ62.common import *  # noqa: F403
 
 
@@ -17,7 +17,7 @@ class Dials(VoiceoverScene):
         head = status_head(dial, r"what better management adds \ (new)")
         frame, rows = dial_rows(dial, 0, 0.3, [0, 0.1, 0.2, 0.3], r"proportional change in productivity", top=1.4,
                                 step=0.9, fmt="{:.2f}")
-        meaning = wrapped_label(tex_safe(dial.meaning), 11.6, 17, GREY_A).to_edge(DOWN, buff=0.5)
+        meaning = dial_meaning(dial, frame)
         tag = published_tag(r"the dial's record: \ explainer/economics/dials.py", corner=DR, font_size=12)
         e = dial.estimates
         with self.voiceover(
@@ -42,7 +42,7 @@ class Dials(VoiceoverScene):
         head = status_head(dial, r"a CEO's wealth against the shareholders' \ (new)")
         frame, rows = dial_rows(dial, 0, 30, [0, 10, 20, 30], r"dollars per \$1,000 of shareholders' wealth"
                                 .replace(",", "{,}"), top=1.7, step=0.8, fmt="{:.2f}")
-        meaning = wrapped_label(tex_safe(dial.meaning), 11.6, 17, GREY_A).to_edge(DOWN, buff=0.5)
+        meaning = dial_meaning(dial, frame)
         tag = published_tag(r"the dial's record: \ explainer/economics/dials.py", corner=DR, font_size=12)
         e = dial.estimates
         with self.voiceover(

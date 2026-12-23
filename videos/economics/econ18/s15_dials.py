@@ -1,9 +1,8 @@
 from __future__ import annotations
 
-from explainer.industry import draw as D
 from explainer import storyboard as B
-
-from videos.economics.econ7.s15_dials import dial_rows, status_head
+from explainer.industry import draw as D
+from videos.economics.econ7.s15_dials import dial_meaning, dial_rows, status_head
 from videos.economics.econ18.common import *  # noqa: F403
 
 
@@ -21,7 +20,7 @@ class Dials(VoiceoverScene):
         head = status_head(dial, r"the value of a statistical life \ (new)")
         frame, rows = dial_rows(dial, lo, hi, [0, 2, 4, 6, 8, 10, 12, 14, 16],
                                 r"millions of 2024 dollars \ (CPI-U)", top=1.9, step=0.85, fmt="{:.1f}")
-        meaning = wrapped_label(tex_safe(dial.meaning), 12.6, 17, GREY_A).to_edge(DOWN, buff=0.22)
+        meaning = dial_meaning(dial, frame)
         tag = published_tag(r"JPE 112(S1) (2004); \ EPA, \emph{Mortality Risk Valuation}; \ DOT guidance (2024)",
                             corner=UR, font_size=12)
         r0, r1, r2 = dial.estimates

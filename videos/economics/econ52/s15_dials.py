@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from videos.economics.econ7.s15_dials import dial_rows, status_head
+from videos.economics.econ7.s15_dials import dial_meaning, dial_rows, status_head
 from videos.economics.econ52.common import *  # noqa: F403
 
 
@@ -19,7 +19,7 @@ class Dials(VoiceoverScene):
         frame, rows = dial_rows(d, -2, 55, [0, 10, 20, 30, 40, 50], r"percent of a one-off payment spent soon "
                                                                    r"after it arrives", top=2.2, step=0.55,
                                 fmt="{:.0f}")
-        meaning = wrapped_label(tex_safe(d.meaning), 11.2, 15, GREY_A).to_edge(DOWN, buff=0.35)
+        meaning = dial_meaning(d, frame)
         tag = published_tag(r"explainer.economics.dials, \ checked 2026-11-20", corner=UR, font_size=12)
         with self.voiceover(
             "The Dial for this part is the one every model in it turns on: how much of a windfall households "

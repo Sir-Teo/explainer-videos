@@ -1,9 +1,8 @@
 from __future__ import annotations
 
-from explainer.industry import draw as D
 from explainer import storyboard as B
-
-from videos.economics.econ7.s15_dials import dial_rows, status_head
+from explainer.industry import draw as D
+from videos.economics.econ7.s15_dials import dial_meaning, dial_rows, status_head
 from videos.economics.econ54.common import *  # noqa: F403
 
 
@@ -66,7 +65,7 @@ class Dials(VoiceoverScene):
         head = status_head(dial, r"the discount factor of a dynamic decision maker \ (from Part 44)")
         frame, rows = dial_rows(dial, 0.9, 1.0, [0.9, 0.925, 0.95, 0.975, 1.0], r"monthly discount factor", top=1.2,
                                 step=0.9, fmt="{:.4f}")
-        meaning = wrapped_label(tex_safe(dial.meaning), 12.0, 18, GREY_A).to_edge(DOWN, buff=0.6)
+        meaning = dial_meaning(dial, frame)
         with self.voiceover(
             "The other dial this part speaks to has a status of its own. <bookmark mark='a'/> When Part forty-four "
             "estimated Rust's buses, the likelihood barely moved among patient discount factors: it could rule out "

@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from videos.economics.econ7.s15_dials import dial_rows, status_head
+from videos.economics.econ7.s15_dials import dial_meaning, dial_rows, status_head
 from videos.economics.econ8.common import *  # noqa: F403
 
 
@@ -17,7 +17,7 @@ class Dials(VoiceoverScene):
         head = status_head(dial, r"output elasticity of capital \ (new)")
         frame, rows = dial_rows(dial, 0.0, 0.6, [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6], r"percent change in output per "
                                 r"percent change in capital", top=1.8, step=0.75)
-        meaning = wrapped_label(tex_safe(dial.meaning), 12.6, 18, GREY_A).to_edge(DOWN, buff=0.15)
+        meaning = dial_meaning(dial, frame)
         with self.voiceover(
             "Two dials open in this part. The first is the output elasticity of capital: by how much output rises, in "
             "percent, when capital rises one percent. <bookmark mark='a'/> Cobb and Douglas's own data give a "
@@ -47,7 +47,7 @@ class Dials(VoiceoverScene):
                          [frame[0].get_start()[0] + (frame[0].get_end()[0] - frame[0].get_start()[0]) / 1.5,
                           2.45, 0], color=OUT, stroke_width=1.8)
         ol = label(r"Cobb--Douglas", font_size=16, color=OUT).next_to(one, UP, buff=0.05)
-        meaning = wrapped_label(tex_safe(dial.meaning), 12.6, 18, GREY_A).to_edge(DOWN, buff=0.15)
+        meaning = dial_meaning(dial, frame)
         with self.voiceover(
             "The second dial is the elasticity of substitution between capital and labour, the sigma of chapter two. "
             "<bookmark mark='a'/> Robert Chirinko's survey of seventy-five years of estimates concluded in 2008 that "

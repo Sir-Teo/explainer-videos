@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from videos.economics.econ7.s15_dials import dial_rows, status_head
+from videos.economics.econ7.s15_dials import dial_meaning, dial_rows, status_head
 from videos.economics.econ13.common import *  # noqa: F403
 
 
@@ -20,9 +20,9 @@ class Dials(VoiceoverScene):
         x8 = -0.2 + 6.5 * d["hkk"]["handel_loss"] * 100 / 10
         hand = VGroup(DashedLine([x8, 2.35, 0], [x8, -0.15, 0], color=HOLD, stroke_width=2),
                       label(r"Handel: \ if inertia were cured", font_size=15, color=HOLD).move_to([x8, 2.55, 0]))
-        meaning = wrapped_label(tex_safe(dial.meaning), 12.6, 18, GREY_A).to_edge(DOWN, buff=0.2)
         extra = label(r"real, \ measurable, \ and in employer plans \ small: \ a few percent of what's at stake",
-                      font_size=22, color=E.ACCENT).next_to(meaning, UP, buff=0.25)
+                      font_size=22, color=E.ACCENT).next_to(frame, DOWN, buff=0.25).set_x(0)
+        meaning = dial_meaning(dial, frame, extra)
         tag = published_tag(r"Einav, Finkelstein and Cullen (2010); \ Cutler and Reber (1998); \ Hackmann, Kolstad "
                             r"and Kowalski (2015); \ Handel (2013)", corner=UR, font_size=11)
         with self.voiceover(

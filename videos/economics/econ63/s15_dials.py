@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from videos.economics.econ7.s15_dials import dial_rows, status_head
+from videos.economics.econ7.s15_dials import dial_meaning, dial_rows, status_head
 from videos.economics.econ63.common import *  # noqa: F403
 
 
@@ -18,7 +18,7 @@ class Dials(VoiceoverScene):
         head = status_head(dial, r"the cycle from firms' own shocks \ (new)")
         frame, rows = dial_rows(dial, 0, 1, [0, 0.25, 0.5, 0.75, 1.0], r"share of the variance of output growth",
                                 top=1.7, step=0.8, fmt="{:.2f}")
-        meaning = wrapped_label(tex_safe(dial.meaning), 11.6, 17, GREY_A).to_edge(DOWN, buff=0.5)
+        meaning = dial_meaning(dial, frame)
         tag = published_tag(r"the dial's record: \ explainer/economics/dials.py", corner=DR, font_size=12)
         D = load("dials")["granular"]
         with self.voiceover(
@@ -48,7 +48,7 @@ class Dials(VoiceoverScene):
         head = status_head(dial, r"swapping inputs within a year \ (new)")
         frame, rows = dial_rows(dial, 0, 1, [0, 0.25, 0.5, 0.75, 1.0], r"elasticity of substitution between "
                                 r"intermediate inputs", top=1.4, step=0.9, fmt="{:.2f}")
-        meaning = wrapped_label(tex_safe(dial.meaning), 11.6, 17, GREY_A).to_edge(DOWN, buff=0.5)
+        meaning = dial_meaning(dial, frame)
         tag = published_tag(r"the dial's record: \ explainer/economics/dials.py", corner=DR, font_size=12)
         S = load("dials")["substitution"]
         with self.voiceover(
