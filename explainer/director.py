@@ -623,6 +623,12 @@ class Directed:
                 self._moved_last = self.renderer.time
                 self._read_by = max(self._read_by, self._moved_last + self._reading(anims))
 
+    def _dark(self) -> bool:
+        """Whether nothing at all is on screen."""
+        frame = self._frame()
+        return not any(len(x.points) and not isinstance(x, ValueTracker)
+                       for m in self.mobjects if m is not frame for x in m.get_family())
+
     def _reading(self, anims) -> float:
         """How long the longest sentence these bring on needs before it may go again."""
         said = [str(getattr(x, "tex_string", "") or getattr(x, "text", ""))

@@ -126,6 +126,8 @@ class VoiceoverTracker:
 
     def wait_until(self, mark: str) -> None:
         dt = self.mark_time(mark) - self.elapsed()
+        if dt > 1.2 and getattr(self.scene, "_dark", bool)():
+            dt = 0.6                # nothing is drawn yet: don't leave the viewer in the dark until the word
         if dt > 1 / 60:
             self.scene.wait(dt)
         elif dt < (-LATE if self.mark_time(mark) > 0.5 else -3 * LATE) and hasattr(self.scene, "_late"):
