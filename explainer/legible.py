@@ -9,7 +9,8 @@ roads.  A line drawn *over* words afterwards, a deliberate crossing out, is left
 from __future__ import annotations
 
 import numpy as np
-from manim import ManimColor, ValueTracker, VMobject, config
+from manim import Arrow, ManimColor, NumberLine, ValueTracker, VMobject, config
+from manim.mobject.geometry.arc import TipableVMobject
 
 DARK = ManimColor("#0E1117")
 LEAST = 3.0         # contrast below which words on a shape are redrawn dark
@@ -40,6 +41,20 @@ def _keep_tint(self, opacity, family=True):
 
 
 VMobject.set_opacity = _keep_tint
+
+
+def _tip_for_its_line(self) -> float:
+    """The head of an arrow in proportion to its line: manim's is 0.35 long whether the line is a hair or a bar, so a
+    thin arrow ends in a slab, and a row of arrows of several lengths in heads of several sizes."""
+    tip = self.tip_length
+    if tip == 0.35:
+        tip = min(tip, 0.1 + 0.045 * self.stroke_width)
+    ratio = getattr(self, "max_tip_length_to_length_ratio", None)       # straight arrows only
+    return tip if ratio is None else min(tip, ratio * self.get_length())
+
+
+Arrow.get_default_tip_length = TipableVMobject.get_default_tip_length = _tip_for_its_line       # straight and curved
+NumberLine.set_default(tip_width=0.18, tip_height=0.18)      # an axis's head, which would cover its last number
 
 
 def luminance(c) -> float:

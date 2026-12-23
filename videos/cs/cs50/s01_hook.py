@@ -86,6 +86,8 @@ class Hook(WatchScene):
                         color=GREY_A).next_to(year, DOWN, buff=0.1).align_to(year, RIGHT)
             bars.add(VGroup(year, red, name_l, cap))
         bars.arrange(DOWN, buff=0.45).next_to(head, DOWN, buff=0.5).shift(RIGHT * 0.5)
+        for b in bars:
+            b.shift(RIGHT * (0.6 - b[0].get_x()))       # one year under another, whatever its name's length
         foot = wrapped_label(r"each nine costs about ten times more and allows ten times less; \ a system is judged by "
                              r"its worst hours, \ so reliability is engineered as arithmetic", 12.4, font_size=20,
                              color=WHITE).to_edge(DOWN, buff=0.4)

@@ -50,8 +50,8 @@ class Job(WatchScene):
             bnd = Rectangle(width=b[0] - a[0], height=0.35, stroke_width=0, fill_color=col, fill_opacity=0.8)
             bnd.move_to([(a[0] + b[0]) / 2, -1.05, 0])
             bands.add(bnd)
-            names.add(label(rf"counter {f['replica'] + 1} {f['kind'] if f['kind'] != 'slow' else 'slow, 10x'}",
-                            font_size=15, color=col).next_to(bnd, UP, buff=0.08))
+            what = {"slow": r"10$\times$ slow", "crash": r"crashes", "partition": r"cut off"}[f["kind"]]
+            names.add(label(rf"counter {f['replica'] + 1}: \\ {what}", font_size=17, color=col).next_to(bnd, UP, buff=0.08))
         sched = VGroup(tl, ticks, cap, bands, names)
         cfgs = VGroup(*[label(t, font_size=19, color=col) for _, t, col in CFG]).arrange(
             DOWN, aligned_edge=LEFT, buff=0.18).to_edge(DOWN, buff=0.35).to_edge(LEFT, buff=0.6)

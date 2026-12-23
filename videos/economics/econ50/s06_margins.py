@@ -33,7 +33,7 @@ class Margins(VoiceoverScene):
         old = DashedLine(ax.ax.c2p(0, 100 * T["old_poverty"]), ax.ax.c2p(4, 100 * T["old_poverty"]), color=OLD,
                          stroke_width=2)
         old_l = label(rf"old credit: \ {100 * T['old_poverty']:.1f}", font_size=14, color=OLD).next_to(
-            old, UP, buff=0.06).align_to(old, RIGHT)
+            old, UP, buff=0.06).align_to(old, LEFT).shift(RIGHT * 0.1)
         pb = VGroup(bar(ax, 1.2, 100 * tp["at_high"], NEW, f"{100 * tp['at_high']:.1f}"),
                     bar(ax, 2.8, 100 * tp["at_low"], HOLD, f"{100 * tp['at_low']:.1f}"))
         cb = VGroup(bar(bx, 1.2, tc["at_high"], NEW, f"{tc['at_high']:,.0f}".replace(",", "{,}")),

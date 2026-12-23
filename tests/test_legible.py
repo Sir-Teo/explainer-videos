@@ -96,3 +96,14 @@ def test_dimming_keeps_an_outline_an_outline():
     assert abs(tinted.set_opacity(0.5).get_fill_opacity() - 0.1) < 1e-6
     assert abs(tinted.set_opacity(1).get_fill_opacity() - 0.2) < 1e-6
     assert tinted.set_opacity(1).get_fill_opacity() == 1        # lit on purpose
+
+
+def test_a_thin_arrow_has_a_small_head():
+    from manim import LEFT, RIGHT, Arrow, CurvedArrow
+
+    import explainer.legible  # noqa: F401
+
+    heads = [Arrow(LEFT * 3, RIGHT * 3, stroke_width=w).tip.length for w in (2, 4, 9)]
+    assert heads == sorted(heads) and heads[0] < 0.2 and abs(heads[2] - 0.35) < 1e-3
+    assert CurvedArrow(LEFT * 3, RIGHT * 3, stroke_width=2).tip.length < 0.2
+    assert abs(Arrow(LEFT * 3, RIGHT * 3, stroke_width=2, tip_length=0.3).tip.length - 0.3) < 1e-3
