@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych47.common import *  # noqa: F403
 
 
@@ -17,21 +20,6 @@ class Growth(VoiceoverScene):
         self.clear_scene()
 
     def trajectories(self):
-        head = heading(r"Trajectories, \ and what changes with them")
-        eqs = VGroup(
-            MathTex(r"y_{pt} = (\alpha + u_p) + (\beta + v_p)\,t + \gamma\,z_{pt} + \varepsilon_{pt}", font_size=36,
-                    color=MODEL),
-            MathTex(r"z_{pt} = \bar z_p + (z_{pt} - \bar z_p)", font_size=36, color=GOOD),
-        ).arrange(DOWN, buff=0.45).move_to([0, 1.5, 0])
-        rows = rows_of([
-            (r"Part 31's growth curves and Part 44's latent slopes are this model: \ each person's own start and "
-             r"rate", WHITE),
-            (r"now add a predictor that changes too: \ sleep, \ stress, \ or practice on each occasion", MODEL),
-            (r"its single coefficient $\gamma$ mixes two questions: \ do people who sleep more do better, \ and does "
-             r"a person do better on nights they sleep more?", AUTH),
-            (r"split it into the person's average and the occasion's departure, \ and give each its own coefficient: "
-             r"\ the next two chapters", GOOD),
-        ], 12.4, 21, 0.38).move_to([0, -1.5, 0])
         with self.voiceover(
             "Growth is the same model, with time as the predictor. <bookmark mark='a'/> Part 31's growth curves and "
             "Part 44's latent slopes are this model: each person's own start and rate. <bookmark mark='b'/> Now add a "
@@ -40,15 +28,13 @@ class Growth(VoiceoverScene):
             "nights they sleep more? <bookmark mark='d'/> Split the predictor into the person's average and the "
             "occasion's departure from it, and give each its own coefficient. The next two chapters show why."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(eqs[0]))
-            vo.wait_until("a")
-            self.play(FadeIn(rows[0]))
-            vo.wait_until("b")
-            self.play(FadeIn(rows[1]))
-            vo.wait_until("c")
-            self.play(FadeIn(rows[2]))
-            vo.wait_until("d")
-            self.play(FadeIn(rows[3]), FadeIn(eqs[1]))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("growth_line"), B.pic("clock"), h=2.6, w=3.6, buff=0.7), r"growth is the same model, with time"),
+                B.Panel(B.pair(B.pic("steps"), D.person(2.4), h=2.6, w=3.6, buff=0.7), r"your own start, and your own rate"),
+                B.Panel(B.pair(D.bed(2.6), B.pic("calendar"), h=2.6, w=3.6, buff=0.7), r"now add sleep, night by night"),
+                B.Panel(B.pair(D.person(2.0), B.say_(r"or", "#B79CFF"), D.moon(0.9), B.say_("?", "#B79CFF"), h=1.9, w=2.4), r"better sleepers, or better nights?"),
+                B.Panel(B.pair(B.say_(r"$\bar x_i$", "#FF9F43"), B.say_(r"$+$", "#FF9F43"), B.say_(r"$(x_{ij} - \bar x_i)$", "#FF9F43"), h=2.2, w=3.0, buff=0.6), r"split it: your usual, and tonight's difference"),
+            ])
         self.clear_scene()
 
     def split(self):

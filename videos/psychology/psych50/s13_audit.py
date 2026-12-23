@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych50.common import *  # noqa: F403
 
 
@@ -88,18 +91,6 @@ class Audit(VoiceoverScene):
         self.clear_scene()
 
     def caveats(self):
-        head = heading(r"Reading the audit with the part's own tools")
-        rows = rows_of([
-            (r"the Ledger is not a random sample: \ it holds the findings a course would teach, \ the famous and the "
-             r"contested", AUTH),
-            (r"old findings have had a century to be tested and forgotten if they failed: \ survivorship flatters the "
-             r"past", PERSON),
-            (r"precise, \ repeatable measurements of perception and learning make strong tests; \ effects that depend "
-             r"on context and small samples make weak ones", MODEL),
-            (r"the same pattern the replication projects found: \ the predictors of survival were sample size, \ effect "
-             r"size and how surprising the claim was", GOOD),
-            (r"every row has its sources and the date it was checked: \ the audit can be redone, \ and should be", YOU),
-        ], 12.4, 22, 0.42).move_to([0, -0.3, 0])
         with self.voiceover(
             "Read the audit with this part's own tools. <bookmark mark='a'/> The Ledger isn't a random sample. It holds "
             "the findings a course would teach, the famous and the contested. <bookmark mark='b'/> Old findings have "
@@ -110,8 +101,12 @@ class Audit(VoiceoverScene):
             "surprising the claim was. <bookmark mark='e'/> Every row has its sources and the date it was checked, so "
             "the audit can be redone, and it should be."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(D.magnifier(), D.book(1.8), h=2.6, w=3.6, buff=0.7), r"read the audit with its own tools"),
+                B.Panel(B.pair(B.crossed(B.pic("dice")), D.book(1.8), h=2.6, w=3.6, buff=0.7), r"the Ledger isn't a random sample"),
+                B.Panel(B.pair(B.pic("hourglass"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"old findings: the failures are forgotten"),
+                B.Panel(B.row(B.named(B.pair(B.pic("eye")), r"steady", size=40), B.named(B.pair(B.people(5, "#B79CFF")), r"shaky", size=40), buff=0.9), r"what's precise survives; what's contextual wavers"),
+                B.Panel(B.pair(B.pic("bell"), B.pic("explosion"), h=2.6, w=3.6, buff=0.7), r"what predicted survival: size, and surprise"),
+                B.Panel(B.pair(B.pic("calendar"), B.pic("repeat"), h=2.6, w=3.6, buff=0.7), r"every row is dated, so do it again"),
+            ])
         self.clear_scene()

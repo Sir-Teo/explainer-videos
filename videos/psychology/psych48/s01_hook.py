@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych48.common import *  # noqa: F403
 from explainer.chapter_art import title_art
 
@@ -45,15 +48,6 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def craft(self):
-        head = heading(r"Every part has fitted models")
-        rows = rows_of([
-            (r"Part 17 fitted learning rates; \ Part 25 fitted diffusion models; \ Part 40 fitted a model of mood", WHITE),
-            (r"each time, \ a program that turns parameters into behaviour, \ and a search for the parameters that "
-             r"make the data most likely", MODEL),
-            (r"this part opens the harness: \ can the parameters be recovered? \ can the models be told apart? \ "
-             r"does the winner reproduce the data's signature?", PERSON),
-            (r"a model is more than a curve fit when it could have failed, \ and did not", YOU),
-        ], 12.4, 22, 0.44).move_to([0, -0.3, 0])
         with self.voiceover(
             "The series has fitted models all along. <bookmark mark='a'/> Part 17 fitted learning rates. Part 25 "
             "fitted diffusion models, and Part 40 a model of mood. <bookmark mark='b'/> "
@@ -62,20 +56,16 @@ class Hook(VoiceoverScene):
             "the models be told apart? Does the winner reproduce the data's signature? <bookmark mark='d'/> A model "
             "is more than a curve fit when it could have failed, and didn't."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.gear(), B.pic("two_docs"), h=2.6, w=3.6, buff=0.7), r"the series has fitted models all along"),
+                B.Panel(B.pair(B.pic("steps"), B.pic("two_paths"), B.pic("heart"), h=2.2, w=3.0, buff=0.6), r"learning, deciding, mood"),
+                B.Panel(B.then(B.pair(D.gear()), B.pair(B.pic("hand"), B.pic("lever"))), r"dials in, behaviour out, then search"),
+                B.Panel(B.pair(D.magnifier(), D.gear(), B.say_("?", "#B79CFF"), h=2.2, w=3.0, buff=0.6), r"can the dials be recovered?"),
+                B.Panel(B.pair(B.pic("target"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"it could have failed, and didn't"),
+            ])
         self.clear_scene()
 
     def question(self):
-        head = heading(r"Today: \ when is a model of the mind more than a curve fit?")
-        rows = rows_of([
-            (r"generative models, \ likelihoods and fitting", SYMP),
-            (r"recovery, \ trade-offs and model comparison", MODEL),
-            (r"posterior prediction, \ hierarchy and averages", PERSON),
-            (r"rational analysis, \ networks and language models", GOOD),
-        ], 12.4, 27, 0.48).move_to([0, -0.2, 0])
         with self.voiceover(
             "So this part asks when a computational model of the mind is more than a curve fit. "
             "<bookmark mark='a'/> Generative models, likelihoods and fitting. <bookmark mark='b'/> Recovery, "
@@ -83,10 +73,13 @@ class Hook(VoiceoverScene):
             "averages. <bookmark mark='d'/> And rational analysis, neural networks, and language models offered as "
             "models of minds."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.gear(), B.say_(r"$\neq$", "#5AC8FA"), B.pic("growth_line"), B.say_("?", "#5AC8FA"), h=1.9, w=2.4), r"when is it more than a curve fit?"),
+                B.Panel(B.pair(D.gear(), B.pic("likelihood"), h=2.6, w=3.6, buff=0.7), r"generate, score, and fit"),
+                B.Panel(B.pair(B.pic("repeat"), D.scales(), h=2.6, w=3.6, buff=0.7), r"recover, and compare"),
+                B.Panel(B.pair(B.pic("crystal"), B.pic("crowd_dots"), h=2.6, w=3.6, buff=0.7), r"predict, and beware the average"),
+                B.Panel(B.pair(B.pic("robot_head"), B.pic("brain"), h=2.6, w=3.6, buff=0.7), r"and machines, offered as minds"),
+            ])
         self.clear_scene()
 
     def part(self):

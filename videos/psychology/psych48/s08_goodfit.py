@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych48.common import *  # noqa: F403
 
 
@@ -19,16 +22,6 @@ class Goodfit(VoiceoverScene):
         self.clear_scene()
 
     def flexible(self):
-        head = heading(r"How persuasive is a good fit?")
-        rows = rows_of([
-            (r"Roberts and Pashler, \ 2000: \ a fit is persuasive only if the model could have failed", WHITE),
-            (r"ask what data the model cannot produce: \ a model that fits every possible outcome explains none of "
-             r"them", AUTH),
-            (r"ask how variable the data are: \ a fit inside the noise says little", PERSON),
-            (r"and ask whether a plausible alternative fits as well", MODEL),
-            (r"the strongest evidence is a prediction made before the data, \ of an effect the model must produce",
-             GOOD),
-        ], 12.4, 22, 0.44).move_to([0, -0.3, 0])
         tag = published_tag(r"Roberts \& Pashler (2000)")
         with self.voiceover(
             "A model that fits well isn't therefore a good model. <bookmark mark='a'/> In 2000 Seth Roberts and Harold "
@@ -38,10 +31,14 @@ class Goodfit(VoiceoverScene):
             "<bookmark mark='d'/> Ask whether a plausible alternative fits as well. <bookmark mark='e'/> And the "
             "strongest evidence is a prediction made before the data, of an effect the model must produce."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("growth_line"), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"how persuasive is a good fit?"),
+                B.Panel(B.pair(B.pic("target"), B.crossed(B.pic("target")), h=2.6, w=3.6, buff=0.7), r"only if it could have missed"),
+                B.Panel(B.pic("elephant"), r"what can't it produce?"),
+                B.Panel(B.pair(B.pic("wave"), B.pic("bell"), h=2.6, w=3.6, buff=0.7), r"is the fit just inside the noise?"),
+                B.Panel(B.pair(D.gear(), B.say_(r"or", "#FF9F43"), D.gear(), B.say_("?", "#FF9F43"), h=1.9, w=2.4), r"does a rival fit as well?"),
+                B.Panel(B.then(B.pair(B.pic("crystal")), B.pair(D.flask(), B.pic("shield_check"))), r"best of all: said before the data"),
+            ], tag=tag)
         self.clear_scene()
 
     def ppc(self):

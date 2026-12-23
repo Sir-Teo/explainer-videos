@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych50.common import *  # noqa: F403
 
 
@@ -109,17 +112,6 @@ class Funnel(VoiceoverScene):
         self.clear_scene()
 
     def other(self):
-        head = heading(r"Not every asymmetric funnel is bias")
-        rows = rows_of([
-            (r"small studies may really have bigger effects: \ more intensive treatments, \ more select samples, \ "
-             r"better fidelity", WHITE),
-            (r"heterogeneity that happens to line up with study size makes the same slope", MODEL),
-            (r"some effect measures are linked to their own standard errors, \ which tilts the funnel by arithmetic",
-             PERSON),
-            (r"and with few studies, \ chance alone makes funnels lopsided", AUTH),
-            (r"asymmetry is a warning about small-study effects; \ only registration shows the studies that are missing",
-             YOU),
-        ], 12.4, 22, 0.42).move_to([0, -0.3, 0])
         with self.voiceover(
             "But not every lopsided funnel is publication bias. <bookmark mark='a'/> Small studies may really have "
             "bigger effects: more intensive treatments, more select samples, better fidelity. "
@@ -129,8 +121,12 @@ class Funnel(VoiceoverScene):
             "<bookmark mark='e'/> Asymmetry is a warning about small-study effects. Only registration shows the studies "
             "that are missing."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("funnel"), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"a lopsided funnel isn't always bias"),
+                B.Panel(B.pair(D.flask(), B.pic("heart"), h=2.6, w=3.6, buff=0.7), r"small studies may treat harder"),
+                B.Panel(B.pair(B.pic("hues"), B.pic("bell"), h=2.6, w=3.6, buff=0.7), r"or simply differ in kind"),
+                B.Panel(B.pair(D.calculator(1.8), B.pic("funnel"), h=2.6, w=3.6, buff=0.7), r"or tilt by arithmetic"),
+                B.Panel(B.pic("dice"), r"or by chance"),
+                B.Panel(B.pair(B.pic("clipboard"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"only a register shows what's missing"),
+            ])
         self.clear_scene()

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych47.common import *  # noqa: F403
 
 
@@ -55,16 +58,6 @@ class Centre(VoiceoverScene):
         self.clear_scene()
 
     def fallacy(self):
-        head = heading(r"The ecological fallacy, \ inside one mind")
-        rows = rows_of([
-            (r"Robinson, \ 1950: \ US states with more immigrants had higher literacy, \ though immigrants were less "
-             r"often literate; \ the correlation across states said nothing about individuals", WHITE),
-            (r"the same holds one level down: \ a correlation across people says little about how one person works",
-             AUTH),
-            (r"a cross-sectional finding that anxious people sleep less does not show that a person sleeps less on "
-             r"anxious nights", PERSON),
-            (r"the question decides the data: \ a claim about a person needs repeated measures of persons", GOOD),
-        ], 12.4, 22, 0.44).move_to([0, -0.3, 0])
         tag = published_tag(r"Robinson (1950)")
         with self.voiceover(
             "There's an old name for the mistake. <bookmark mark='a'/> In 1950 William Robinson showed that American "
@@ -75,10 +68,13 @@ class Centre(VoiceoverScene):
             "<bookmark mark='d'/> The question decides the data. A claim about a person needs repeated measures of "
             "persons."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.crossed(B.pic("straight")), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"an old name for the mistake"),
+                B.Panel(B.pair(B.pic("world"), D.book(1.8), h=2.6, w=3.6, buff=0.7), r"1950: true of states, false of people"),
+                B.Panel(B.pair(B.pic("crowd_dots"), B.say_(r"$\neq$", "#4CD98A"), B.pic("brain"), h=2.2, w=3.0, buff=0.6), r"true of people, silent about one mind"),
+                B.Panel(B.pair(D.person(2.2), D.bed(2.4), B.say_("?", "#B79CFF"), h=2.2, w=3.0, buff=0.6), r"anxious people sleep less; anxious nights?"),
+                B.Panel(B.pair(B.pic("calendar"), D.person(2.4), h=2.6, w=3.6, buff=0.7), r"so measure the person, again and again"),
+            ], tag=tag)
         self.clear_scene()
 
     def naive(self):

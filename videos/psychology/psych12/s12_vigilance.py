@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.psychology.psych12.common import *  # noqa: F403
@@ -66,17 +69,6 @@ class Vigilance(VoiceoverScene):
 
     def what_it_was(self):
         src = archive.SEE_1995
-        head = heading(r"What does fall on a long watch?")
-        rows = rows_of([
-            (r"applied to real vigilance data, \ detection theory found both: \ criterion shifts and sensitivity losses",
-             WHITE),
-            (rf"See, \ Howe, \ Warm and Dember (1995), \ {src.data['studies']} studies: \ a real loss of sensitivity, \ "
-             r"its size depending on the task and on how fast events come", MODEL),
-            (r"later work: \ some decrements that look like lost sensitivity are criterion shifts in disguise", CRIT),
-            (r"both happen; \ which dominates depends on the watch. \ What matters: \ you can now ask", THRESH),
-            (r"and the fixes differ: \ rest breaks and job rotation for lost sensitivity; \ feedback, \ payoffs and "
-             r"fake targets for caution", HIT),
-        ], 11.6, 29, 0.38).move_to([0, -0.1, 0])
         tag = published_tag(src.cite)
         with self.voiceover(
             "So which was it on the real watches? <bookmark mark='a'/> When the theory was turned on vigilance, it "
@@ -88,8 +80,12 @@ class Vigilance(VoiceoverScene):
             "<bookmark mark='e'/> And it matters, because the remedies differ. Lost sensitivity calls for rest and "
             "shorter watches. Caution calls for feedback, payoffs, and the fake targets of chapter ten."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for i, m in enumerate("abcde"):
-                vo.wait_until(m)
-                self.play(FadeIn(rows[i]))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("clock"), B.pic("eye"), B.say_("?", "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"which was it, on a real watch?"),
+                B.Panel(B.pic("venn"), r"both"),
+                B.Panel(B.row(B.pic("forest"), B.named(B.pair(B.say_(rf"{src.data['studies']}", "#4CD98A")), r"studies", size=40), buff=0.9), r"1995: a real loss of sensitivity"),
+                B.Panel(B.pair(B.pic("mask"), B.pic("bell_shift"), h=2.6, w=3.6, buff=0.7), r"and some losses are caution in disguise"),
+                B.Panel(B.pair(B.pic("two_paths"), B.pic("clock"), h=2.6, w=3.6, buff=0.7), r"which one wins depends on the watch"),
+                B.Panel(B.row(B.named(B.pair(D.bed(2.6)), r"tired: rest", size=40), B.named(B.pair(B.pic("shield_check")), r"cautious: feedback", size=40), buff=0.9), r"and each needs its own cure"),
+            ], tag=tag)
         self.clear_scene()

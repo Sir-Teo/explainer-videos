@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych43.common import *  # noqa: F403
 
 
@@ -56,17 +59,6 @@ class Same(VoiceoverScene):
         self.clear_scene()
 
     def protocols(self):
-        head = heading(r"The two protocols")
-        rows = rows_of([
-            (r"verbal overshadowing: \ a film of a robbery, \ then 20 minutes of a filler task, \ then five minutes "
-             r"describing the robber's face or listing countries and capitals, \ then a line-up", GOOD),
-            (r"the original authors helped write it; \ a first version, \ with the description straight after the "
-             r"film, \ had the order of the original's study changed by mistake, \ and became a second report", GREY_A),
-            (r"ego depletion: \ cross out every e in a text, \ with or without demanding extra rules, \ then a "
-             r"conflict task whose response-time variability is the measure of self-control", AUTH),
-            (r"its protocol followed a single study, \ chosen because it could be run identically by computer in every "
-             r"lab", YOU),
-        ], 12.4, 21, 0.42).move_to([0, -0.3, 0])
         tag = published_tag(r"Alogna et al.\ (2014); \ Hagger et al.\ (2016)")
         with self.voiceover(
             "Both replications followed fixed protocols, written with the original authors. <bookmark mark='a'/> "
@@ -79,8 +71,11 @@ class Same(VoiceoverScene):
             "protocol followed a single earlier study, chosen because a computer could run it identically in every "
             "lab."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("lock"), B.pic("clipboard"), B.pic("clipboard"), h=2.2, w=3.0, buff=0.6), r"two protocols, agreed in advance"),
+                B.Panel(B.then(B.pair(D.film_roll()), B.pair(B.pic("speech")), B.pair(B.pic("lineup"))), r"see a robber, describe him, pick him out"),
+                B.Panel(B.pair(B.crossed(B.pic("shuffle")), B.pic("clock"), h=2.6, w=3.6, buff=0.7), r"a slip in the order became a second report"),
+                B.Panel(B.then(B.pair(B.row(B.say_("th", "#5B6472"), B.crossed(B.say_("e", "#FFD166")), B.say_("n", "#5B6472"), buff=0.12)), B.pair(B.pic("clock"))), r"cross out every e, then resist a conflict"),
+                B.Panel(B.pair(D.laptop(2.4), B.say_(r"$=$", "#FF9F43"), D.laptop(2.4), h=2.2, w=3.0, buff=0.6), r"the same in every lab, because a computer runs it"),
+            ], tag=tag)
         self.clear_scene()

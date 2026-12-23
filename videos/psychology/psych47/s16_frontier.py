@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych47.common import *  # noqa: F403
 
 
@@ -45,14 +48,6 @@ class Frontier(VoiceoverScene):
         self.clear_scene()
 
     def open_questions(self):
-        head = heading(r"Open questions")
-        rows = rows_of([
-            (r"which psychological processes are close enough to ergodic that group studies describe individuals?",
-             WHITE),
-            (r"how many occasions does one person's model need before it beats the population's?", MODEL),
-            (r"can early-warning signals be read from data people will actually give?", AUTH),
-            (r"how should a field choose and report its stimuli, \ so that claims say what they cover?", PERSON),
-        ], 12.4, 23, 0.46).move_to([0, -0.3, 0])
         with self.voiceover(
             "Open questions. <bookmark mark='a'/> Which psychological processes are close enough to ergodic that "
             "group studies describe individuals? <bookmark mark='b'/> How many occasions does one person's model need "
@@ -60,8 +55,11 @@ class Frontier(VoiceoverScene):
             "people will actually give? <bookmark mark='d'/> And how should a field choose and report its stimuli, so "
             "that its claims say what they cover?"
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.say_(r"4", "#5AC8FA"), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"open questions"),
+                B.Panel(B.pair(B.people(5, "#FF7A7A"), B.say_(r"$\approx$", "#FF7A7A"), D.person(2.2), B.say_("?", "#FF7A7A"), h=1.9, w=2.4), r"when is the crowd close enough?"),
+                B.Panel(B.pair(B.pic("calendar"), B.pic("ruler"), B.say_("?", "#4CD98A"), h=2.2, w=3.0, buff=0.6), r"how many days before your own model wins?"),
+                B.Panel(B.pair(B.pic("bell_ring"), D.phone(2.2), B.say_("?", "#B79CFF"), h=2.2, w=3.0, buff=0.6), r"can a warning be read in real data?"),
+                B.Panel(B.pair(B.pic("face"), B.pic("face"), B.pic("face"), B.say_("?", "#FF9F43"), h=1.9, w=2.4), r"how should stimuli be chosen, and reported?"),
+            ])
         self.clear_scene()

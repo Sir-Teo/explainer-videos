@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.psychology.psych12.common import *  # noqa: F403
@@ -107,16 +110,6 @@ class Prevalence(VoiceoverScene):
 
     def reply(self):
         src = archive.FLECK_MITROFF_2007
-        head = heading(r"Or quitting too soon?")
-        rows = rows_of([
-            (r"Fleck and Mitroff (2007): \ let observers take back an answer they had just given", WHITE),
-            (r"most of the extra misses disappeared: \ the answer had come before the looking was done", HIT),
-            (r"so part of the effect is speed: \ with targets rare, \ ``absent'' becomes a habit given fast", CRIT),
-            (r"criterion, \ search that ends early, \ and a fast motor habit all contribute; \ the shares are argued",
-             THRESH),
-            (r"the practical fix used in airports: \ add fake targets to the stream, \ so they are never too rare",
-             MODEL),
-        ], 11.6, 30, 0.4).move_to([0, -0.1, 0])
         tag = published_tag(src.cite)
         with self.voiceover(
             "Not everyone accepts that account. <bookmark mark='a'/> In 2007 the psychologists Fleck and Mitroff let "
@@ -128,8 +121,12 @@ class Prevalence(VoiceoverScene):
             "practical answer, in airport screening, is to project fake threat images into the stream, so that "
             "targets are never quite so rare and a screener's performance can be measured."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for i, m in enumerate("abcde"):
-                vo.wait_until(m)
-                self.play(FadeIn(rows[i]))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("clock"), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"or quitting too soon?"),
+                B.Panel(B.pair(B.pic("repeat"), B.pic("hand"), h=2.6, w=3.6, buff=0.7), r"2007: let them take an answer back"),
+                B.Panel(B.pair(B.crossed(B.pic("explosion")), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"most of the extra misses vanished"),
+                B.Panel(B.pair(B.pic("clock"), B.pic("repeat"), h=2.6, w=3.6, buff=0.7), r"rare targets make ``no'' a fast habit"),
+                B.Panel(B.pair(B.pic("two_paths"), B.pic("two_paths"), B.say_("?", "#FF9F43"), h=2.2, w=3.0, buff=0.6), r"several causes, still being weighed"),
+                B.Panel(B.pair(D.parcel(1.8), B.pic("mask"), B.pic("shield_check"), h=2.2, w=3.0, buff=0.6), r"in airports: fake threats, so it's never so rare"),
+            ], tag=tag)
         self.clear_scene()

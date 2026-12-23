@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych50.common import *  # noqa: F403
 from explainer.chapter_art import title_art
 
@@ -23,17 +26,6 @@ class Hook(VoiceoverScene):
         self.part()
 
     def turner(self):
-        head = heading(r"Two piles of trials")
-        rows = rows_of([
-            (r"2008: \ Erick Turner and colleagues compared 74 antidepressant trials registered with the US regulator "
-             r"against what the journals printed", WHITE),
-            (r"by the regulator's reading, \ about half the trials were positive", PERSON),
-            (r"nearly all the positive trials were published; \ most of the others were not, \ or were written up as "
-             r"if positive", AUTH),
-            (r"in the journals, \ almost every trial looked positive, \ and the average effect looked about a third "
-             r"larger", AUTH),
-            (r"the drugs were not useless; \ the literature was filtered", YOU),
-        ], 12.4, 23, 0.42).move_to([0, -0.4, 0])
         tag = published_tag(r"Turner et al.\ (2008)")
         with self.voiceover(
             "In 2008 Erick Turner and colleagues put two piles side by side. <bookmark mark='a'/> In one, the "
@@ -44,10 +36,14 @@ class Hook(VoiceoverScene):
             "looked positive, and the average effect looked about a third larger than it was. <bookmark mark='e'/> "
             "The drugs weren't useless. The literature was filtered."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("two_docs"), D.pill_bottle(2.2), h=2.6, w=3.6, buff=0.7), r"2008: two piles of trials"),
+                B.Panel(B.row(B.named(B.pair(D.capitol(2.4)), r"registered: 74", size=40), B.named(B.pair(D.newspaper(2.4)), r"printed", size=40), buff=0.9), r"the same drugs"),
+                B.Panel(B.donut(0.51, "#4CD98A"), r"by the regulator's reading, half were positive"),
+                B.Panel(B.then(B.pair(B.pic("funnel")), B.pair(D.newspaper(2.4))), r"the wins were printed; the rest vanished, or were spun"),
+                B.Panel(B.bars([(1, r"1.0", r"all the trials", "#FF9F43"), (1.32, r"1.32", r"in the journals", "#48D6C8")], width=1.5, buff=1.6, size=48), r"the average effect grew by a third"),
+                B.Panel(B.pair(D.pill_bottle(2.2), B.pic("shield_check"), B.pic("funnel"), h=2.2, w=3.0, buff=0.6), r"not useless drugs: a filtered literature"),
+            ], tag=tag)
         self.clear_scene()
 
     def simulated(self):
@@ -88,13 +84,6 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def question(self):
-        head = heading(r"Today: \ what does a whole literature say, \ and can it be trusted to say it?")
-        rows = rows_of([
-            (r"combining studies, \ and the moderators they hide", SYMP),
-            (r"seeing the filter, \ and correcting for it", MODEL),
-            (r"designs that remove it, \ and forensics that catch the impossible", PERSON),
-            (r"many analysts, \ weak theories, \ and the Ledger audited by its own tools", GOOD),
-        ], 12.4, 27, 0.48).move_to([0, -0.2, 0])
         with self.voiceover(
             "So this part asks what a whole literature says, and whether it can be trusted to say it. "
             "<bookmark mark='a'/> Combining studies, and the moderators they hide. <bookmark mark='b'/> Seeing the "
@@ -102,10 +91,13 @@ class Hook(VoiceoverScene):
             "catch numbers that can't be. <bookmark mark='d'/> Many analysts, weak theories, and the series' own "
             "Ledger, audited with its own tools."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.bookshelf(3.0), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"what does a whole literature say?"),
+                B.Panel(B.pair(B.pic("forest"), B.pic("puzzle"), h=2.6, w=3.6, buff=0.7), r"combine the studies"),
+                B.Panel(B.pair(B.pic("funnel"), B.pic("lever"), h=2.6, w=3.6, buff=0.7), r"see the filter, and correct for it"),
+                B.Panel(B.pair(B.crossed(B.pic("funnel")), D.magnifier(), h=2.6, w=3.6, buff=0.7), r"remove it, and catch impossible numbers"),
+                B.Panel(B.pair(B.pic("two_paths"), B.pic("clipboard"), h=2.6, w=3.6, buff=0.7), r"many analysts, weak theories, and an audit"),
+            ])
         self.clear_scene()
 
     def part(self):

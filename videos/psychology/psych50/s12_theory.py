@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych50.common import *  # noqa: F403
 
 
@@ -18,17 +21,6 @@ class Theory(VoiceoverScene):
         self.clear_scene()
 
     def paradox(self):
-        head = heading(r"Meehl's paradox")
-        rows = rows_of([
-            (r"1967 to 1990: \ Paul Meehl contrasted physics with ``soft'' psychology", WHITE),
-            (r"in physics a theory predicts a number; \ better measurement makes the test harder, \ and a theory can "
-             r"fail it", GOOD),
-            (r"in much of psychology a theory predicts only a direction; \ better measurement makes the test easier", AUTH),
-            (r"because in real data almost everything correlates with almost everything a little: \ the crud factor",
-             PERSON),
-            (r"so a significant result in the predicted direction is weak evidence for a theory, \ however large "
-             r"the sample", YOU),
-        ], 12.4, 23, 0.42).move_to([0, -0.3, 0])
         tag = published_tag(r"Meehl (1978); \ Meehl (1990)")
         with self.voiceover(
             "Some argue the deepest problem was never statistics. <bookmark mark='a'/> Paul Meehl spent decades "
@@ -39,10 +31,14 @@ class Theory(VoiceoverScene):
             "with almost everything, a little. Meehl called it the crud factor. <bookmark mark='e'/> So a significant "
             "result in the predicted direction is weak evidence for a theory, however large the sample."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("light_bulb"), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"was it ever about statistics?"),
+                B.Panel(B.pair(D.satellite(2.2), B.say_(r"$\neq$", "#FF7A7A"), B.pic("brain"), h=2.2, w=3.0, buff=0.6), r"physics, against soft psychology"),
+                B.Panel(B.pair(B.say_(r"9.81", "#4CD98A"), B.pic("target"), h=2.6, w=3.6, buff=0.7), r"physics predicts a number: better tools, harder test"),
+                B.Panel(B.pair(B.pic("growth_line"), B.say_("?", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"psychology, a direction: better tools, easier test"),
+                B.Panel(B.pair(B.pic("links"), B.pic("links"), B.pic("links"), h=2.2, w=3.0, buff=0.6), r"everything's a little related: the crud factor"),
+                B.Panel(B.pair(B.pic("bell"), B.crossed(B.pic("shield_check")), h=2.6, w=3.6, buff=0.7), r"so significance alone is weak support"),
+            ], tag=tag)
         self.clear_scene()
 
     def crud(self):
@@ -85,17 +81,6 @@ class Theory(VoiceoverScene):
         self.clear_scene()
 
     def remedies(self):
-        head = heading(r"Stronger theories")
-        rows = rows_of([
-            (r"predict numbers, \ or at least shapes and orderings, \ that the data could contradict: \ Part 48's "
-             r"``what does the model rule out?''", GOOD),
-            (r"formal models, \ written as programs, \ so that predictions are derived and not argued "
-             r"(Oberauer and Lewandowsky, \ 2019)", MODEL),
-            (r"strong inference: \ two rival theories, \ one experiment that one of them must fail", PERSON),
-            (r"and say what a claim covers: \ which people, \ stimuli and settings (Part 47's generalizability "
-             r"critique)", SYMP),
-            (r"the reforms of Part 4 make tests honest; \ only better theories make them severe", YOU),
-        ], 12.4, 22, 0.42).move_to([0, -0.3, 0])
         tag = published_tag(r"Oberauer \& Lewandowsky (2019)")
         with self.voiceover(
             "What would stronger theories look like? <bookmark mark='a'/> They predict numbers, or at least shapes and "
@@ -106,8 +91,12 @@ class Theory(VoiceoverScene):
             "people, stimuli and settings. <bookmark mark='e'/> The reforms of Part 4 make tests honest. Only better "
             "theories make them severe."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("light_bulb"), B.pic("dumbbell"), h=2.6, w=3.6, buff=0.7), r"what would stronger theories do?"),
+                B.Panel(B.pair(B.pic("target"), B.say_(r"$\neq$", "#FF7A7A"), B.say_("?", "#FF7A7A"), h=2.2, w=3.0, buff=0.6), r"predict numbers, and rule things out"),
+                B.Panel(B.pair(B.pic("code_page"), D.gear(), h=2.6, w=3.6, buff=0.7), r"be written as programs"),
+                B.Panel(B.pair(B.pic("two_paths"), D.flask(), h=2.6, w=3.6, buff=0.7), r"meet a rival, where one must fail"),
+                B.Panel(B.pair(B.people(5, "#FF9F43"), B.pic("exam"), B.pic("world"), h=2.2, w=3.0, buff=0.6), r"say whom and what they cover"),
+                B.Panel(B.pair(B.pic("shield_check"), B.say_(r"$+$", "#48D6C8"), B.pic("light_bulb"), h=2.2, w=3.0, buff=0.6), r"honest tests, and severe ones"),
+            ], tag=tag)
         self.clear_scene()

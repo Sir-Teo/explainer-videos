@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych45.common import *  # noqa: F403
 
 
@@ -55,23 +58,6 @@ class Rasch(VoiceoverScene):
         self.clear_scene()
 
     def objectivity(self):
-        head = heading(r"Specific objectivity")
-        eqs = VGroup(
-            MathTex(r"\log\frac{P_{1i}}{1 - P_{1i}} - \log\frac{P_{2i}}{1 - P_{2i}} = \theta_1 - \theta_2", font_size=36,
-                    color=MODEL),
-            MathTex(r"\log\frac{P_{pi}}{1 - P_{pi}} - \log\frac{P_{pj}}{1 - P_{pj}} = b_j - b_i", font_size=36,
-                    color=GOOD),
-        ).arrange(DOWN, buff=0.5).move_to([0, 1.2, 0])
-        rows = rows_of([
-            (r"compare two people on any item: \ the difference in log-odds is their difference in ability, \ "
-             r"whichever item is used", MODEL),
-            (r"compare two items on any person: \ the difference is their difference in difficulty, \ whoever answers",
-             GOOD),
-            (r"Rasch called this specific objectivity: \ comparisons of people free of the items, \ and of items free "
-             r"of the people", PERSON),
-            (r"it holds only if every item's curve has the same slope; \ with different slopes, \ the comparison "
-             r"depends on where you look", AUTH),
-        ], 12.4, 21, 0.38).move_to([0, -1.7, 0])
         with self.voiceover(
             "Now the property Rasch prized. <bookmark mark='a'/> Compare two people on any item. The difference in "
             "their log-odds is their difference in ability, whichever item is used. <bookmark mark='b'/> Compare two "
@@ -80,15 +66,13 @@ class Rasch(VoiceoverScene):
             "and of items free of the people. <bookmark mark='d'/> It holds only if every item's curve has the same "
             "slope. With different slopes, the comparison depends on where you look."
         ) as vo:
-            self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(FadeIn(eqs[0]), FadeIn(rows[0]))
-            vo.wait_until("b")
-            self.play(FadeIn(eqs[1]), FadeIn(rows[1]))
-            vo.wait_until("c")
-            self.play(FadeIn(rows[2]))
-            vo.wait_until("d")
-            self.play(FadeIn(rows[3]))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.scales(), B.pic("ruler"), h=2.6, w=3.6, buff=0.7), r"the property Rasch prized"),
+                B.Panel(B.pair(D.person(2.2), D.person(2.2), B.say_(r"$\theta_1 - \theta_2$", "#FF7A7A"), h=2.2, w=3.0, buff=0.6), r"two people: the same gap on any item"),
+                B.Panel(B.pair(B.pic("exam"), B.pic("exam"), B.say_(r"$b_1 - b_2$", "#4CD98A"), h=2.2, w=3.0, buff=0.6), r"two items: the same gap for anyone"),
+                B.Panel(B.pair(B.pic("lock"), D.scales(), h=2.6, w=3.6, buff=0.7), r"comparisons free of which test, or who"),
+                B.Panel(B.pair(B.crossed(B.pic("item_curves")), h=3.2, w=6.0), r"but only if every curve has the same slope"),
+            ])
         self.clear_scene()
 
     def sufficiency(self):

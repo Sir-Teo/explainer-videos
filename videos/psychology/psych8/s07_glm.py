@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.psychology.psych8.common import *  # noqa: F403
@@ -115,26 +118,6 @@ class Glm(VoiceoverScene):
         self.clear_scene()
 
     def subtraction(self):
-        head = heading(r"What is the map a map of? \ Part 1's subtraction, again")
-        a = VGroup(label(r"task A", font_size=38, color=THRESH),
-                   wrapped_label(r"read a word aloud", 3.6, 33, WHITE)).arrange(DOWN, buff=0.12)
-        b = VGroup(label(r"task B", font_size=38, color=NOISE),
-                   wrapped_label(r"look at a word", 3.6, 33, WHITE)).arrange(DOWN, buff=0.12)
-        minus = label(r"$-$", font_size=70)
-        eq = label(r"$=$", font_size=70)
-        c = VGroup(label(r"the map", font_size=38, color=MODEL),
-                   wrapped_label(r"``the brain areas for speaking''?", 4.4, 33, WHITE)).arrange(DOWN, buff=0.12)
-        line = VGroup(a, minus, b, eq, c).arrange(RIGHT, buff=0.5).move_to([0, 1.5, 0])
-        if line.width > 13.2:
-            line.width = 13.2
-        rows = rows_of([
-            (r"a map is always a contrast: \ one condition minus another", WHITE),
-            (r"Donders, 1868: \ subtract two reaction times to time one mental step", DATA),
-            (r"the same assumption: \ that adding a step leaves the other steps as they were (pure insertion)",
-             THRESH),
-            (r"So the map is only as good as the control task. \ ``Rest'' is not nothing: \ a resting brain is "
-             r"busy.", P.ACCENT),
-        ], 12.6, 30, 0.28).move_to([0, -1.6, 0])
         with self.voiceover(
             "Before that, one thing about what a map can mean. A voxel's signal has no natural zero, so "
             "nobody maps activity. They map a difference. <bookmark mark='a'/> The task, minus a control. "
@@ -148,13 +131,11 @@ class Glm(VoiceoverScene):
             "the things minds do when left alone. Some regions are reliably more active at rest than in "
             "almost any task."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(rows[0]))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(m) for m in line], lag_ratio=0.4), run_time=3.0)
-            vo.wait_until("b")
-            self.play(FadeIn(rows[1]))
-            vo.wait_until("c")
-            self.play(FadeIn(rows[2]))
-            vo.wait_until("d")
-            self.play(FadeIn(rows[3], shift=UP * 0.1))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("brain"), B.say_(r"-", "#5AC8FA"), B.pic("brain"), h=2.2, w=3.0, buff=0.6), r"nobody maps activity: they map a difference"),
+                B.Panel(B.row(B.named(B.pair(B.pic("speech")), r"read aloud", size=40), B.say_(r"-", "#FF7A7A"), B.named(B.pair(B.pic("eye")), r"just look", size=40), buff=0.9), r"the task, minus a control"),
+                B.Panel(B.pair(B.pic("clock"), B.say_(r"-", "#4CD98A"), B.pic("clock"), h=2.2, w=3.0, buff=0.6), r"Donders, from Part 1, again"),
+                B.Panel(B.pair(B.pic("puzzle"), B.say_(r"$+$", "#B79CFF"), D.gear(), B.say_("?", "#B79CFF"), h=1.9, w=2.4), r"does adding a step leave the rest alone?"),
+                B.Panel(B.pair(D.bed(2.6), B.pic("brain"), B.pic("hues"), h=2.2, w=3.0, buff=0.6), r"and doing nothing isn't nothing"),
+            ])
         self.clear_scene()

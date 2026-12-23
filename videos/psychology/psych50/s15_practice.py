@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych50.common import *  # noqa: F403
 
 
@@ -48,17 +51,6 @@ class Practice(VoiceoverScene):
         self.clear_scene()
 
     def drawer(self):
-        head = heading(r"Your own file drawer")
-        rows = rows_of([
-            (r"a company runs hundreds of experiments a year; \ the ones that win are presented, \ the rest forgotten",
-             WHITE),
-            (r"the archive of winners is a filtered literature: \ its average lift is inflated, \ exactly as in "
-             r"chapter one", AUTH),
-            (r"keep every experiment, \ with its pre-stated metric and its result, \ in one searchable register", GOOD),
-            (r"then pool them, \ shrink the winners toward the base rate (Part 48's hierarchy), \ and re-test the "
-             r"biggest before building on them", MODEL),
-            (r"the denominator is the cure here too", YOU),
-        ], 12.4, 22, 0.42).move_to([0, -0.3, 0])
         with self.voiceover(
             "Every organization has its own file drawer. <bookmark mark='a'/> A company runs hundreds of experiments "
             "a year. The ones that win are presented, and the rest are forgotten. <bookmark mark='b'/> That archive "
@@ -68,8 +60,12 @@ class Practice(VoiceoverScene):
             "Part 48's hierarchy, and test the biggest again before building on them. <bookmark mark='e'/> The "
             "denominator is the cure here too."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(D.folder(2.2), D.briefcase(), h=2.6, w=3.6, buff=0.7), r"your own file drawer"),
+                B.Panel(B.pair(D.flask(), D.trophy(2.0), B.crossed(D.flask()), h=2.2, w=3.0, buff=0.6), r"the wins are shown; the rest, forgotten"),
+                B.Panel(B.pair(B.pic("funnel"), B.pic("growth_line"), h=2.6, w=3.6, buff=0.7), r"an archive of winners flatters you"),
+                B.Panel(B.pair(B.pic("clipboard"), B.pic("two_docs"), B.pic("shield_check"), h=2.2, w=3.0, buff=0.6), r"keep every one, in one place"),
+                B.Panel(B.then(B.pair(B.pic("bell")), B.pair(B.pic("target"), B.pic("repeat"))), r"pool, shrink, and test the biggest again"),
+                B.Panel(B.say_(r"$\frac{\text{wins}}{\text{all}}$", "#48D6C8"), r"the denominator is the cure"),
+            ])
         self.clear_scene()

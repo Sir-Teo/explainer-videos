@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych50.common import *  # noqa: F403
 
 
@@ -17,18 +20,6 @@ class Moderators(VoiceoverScene):
         self.clear_scene()
 
     def regression(self):
-        head = heading(r"Meta-regression")
-        eq = MathTex(r"y_i = \beta_0 + \beta_1 x_i + u_i + e_i", font_size=40, color=MODEL).move_to([0, 1.8, 0])
-        rows = rows_of([
-            (r"when effects vary, \ ask why: \ a study-level feature $x$ (age of the sample, \ dose, \ online or in "
-             r"the lab) as a predictor of the effect", WHITE),
-            (r"it is a regression with studies as the cases, \ weighted by precision, \ with the remaining spread "
-             r"$\tau^2$", MODEL),
-            (r"its cases are few, \ and its predictor was not randomized: \ studies that differ in $x$ differ in much "
-             r"else", AUTH),
-            (r"so a moderator is a correlation across studies, \ like Part 47's between-person slope: \ a hypothesis "
-             r"to test by design", YOU),
-        ], 12.4, 22, 0.42).move_to([0, -0.9, 0])
         with self.voiceover(
             "When effects vary, ask why. <bookmark mark='a'/> A feature of each study, such as the age of its sample, "
             "the dose, or whether it ran online, becomes a predictor of its effect. <bookmark mark='b'/> It's a "
@@ -37,10 +28,13 @@ class Moderators(VoiceoverScene):
             "one feature differ in much else. <bookmark mark='d'/> So a moderator is a correlation across studies, "
             "like Part 47's between-person slope: a hypothesis to test by design."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(eq))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("forest"), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"when effects vary, ask why"),
+                B.Panel(B.pair(B.pic("clock"), D.pill_bottle(2.0), D.laptop(2.4), h=2.2, w=3.0, buff=0.6), r"age, dose, online or not"),
+                B.Panel(B.pair(B.pic("scatter"), B.pic("two_docs"), h=2.6, w=3.6, buff=0.7), r"a regression, with studies as the dots"),
+                B.Panel(B.row(B.crossed(B.pic("dice")), B.named(B.pair(B.say_(r"20", "#B79CFF")), r"dots", size=40), buff=0.9), r"few dots, and nothing randomized"),
+                B.Panel(B.then(B.pair(B.pic("light_bulb")), B.pair(D.flask())), r"a hypothesis, to test by design"),
+            ])
         self.clear_scene()
 
     def power(self):

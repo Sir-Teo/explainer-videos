@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych44.common import *  # noqa: F403
 from videos.psychology.psych44.diagrams import three
 
@@ -54,16 +57,6 @@ class Equivalent(VoiceoverScene):
         self.clear_scene()
 
     def lesson(self):
-        head = heading(r"What fit cannot tell you")
-        rows = rows_of([
-            (r"MacCallum and colleagues, \ 1993: \ for most published models there were equivalent models, \ often "
-             r"many, \ with arrows reversed or replaced by correlations", PERSON),
-            (r"in a survey of 53 published applications, \ almost none acknowledged them", AUTH),
-            (r"a good fit says the model is one of a family that the data cannot tell apart; \ the arrows come from "
-             r"design, \ time order and theory, \ not from the fit", MODEL),
-            (r"Part 2's lesson again: \ a direction is something an experiment tests, \ not something a "
-             r"correlation matrix announces", YOU),
-        ], 12.4, 22, 0.44).move_to([0, -0.2, 0])
         tag = published_tag(r"MacCallum et al. (1993)")
         with self.voiceover(
             "This is general. <bookmark mark='a'/> In 1993 Robert MacCallum and colleagues showed that most "
@@ -73,8 +66,11 @@ class Equivalent(VoiceoverScene):
             "come from design, time order and theory, not from the fit. <bookmark mark='d'/> It's Part 2's lesson "
             "again. A direction is something an experiment tests, not something a correlation matrix announces."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("causal_graph"), B.say_(r"$=$", "#5AC8FA"), B.pic("causal_graph"), B.say_("?", "#5AC8FA"), h=1.9, w=2.4), r"this is general"),
+                B.Panel(B.pair(B.say_(r"1993", "#FF7A7A"), B.pic("two_docs"), h=2.6, w=3.6, buff=0.7), r"most published models had equals"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"53", "#4CD98A")), r"papers", size=40), B.crossed(B.pic("speech")), buff=0.9), r"almost none said so"),
+                B.Panel(B.pair(B.crossed(B.pic("target")), B.pic("clock"), D.flask(), h=2.2, w=3.0, buff=0.6), r"arrows come from design, not from fit"),
+                B.Panel(B.then(B.pair(D.flask()), B.pair(B.pic("causal_graph"))), r"a direction is what an experiment tests"),
+            ], tag=tag)
         self.clear_scene()

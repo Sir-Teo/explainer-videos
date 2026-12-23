@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych47.common import *  # noqa: F403
 from explainer.chapter_art import title_art
 
@@ -52,15 +55,6 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def deeper(self):
-        head = heading(r"The deeper point")
-        rows = rows_of([
-            (r"Clark's point is about generalizing across stimuli; \ the deeper version is about generalizing across "
-             r"people", WHITE),
-            (r"a relation that holds across people need not hold within any one of them", AUTH),
-            (r"most psychological theories are about the second: \ what happens in a mind when something changes", MODEL),
-            (r"and most studies measure the first: \ many people, \ once each", PERSON),
-            (r"this part is about telling them apart", YOU),
-        ], 12.4, 24, 0.48).move_to([0, -0.3, 0])
         with self.voiceover(
             "Clark's point is about generalizing across stimuli. <bookmark mark='a'/> There's a deeper version, the "
             "hardest in the series. <bookmark mark='b'/> A relation that holds across people need not hold within "
@@ -68,30 +62,30 @@ class Hook(VoiceoverScene):
             "inside a mind when something changes. <bookmark mark='d'/> And most studies measure the first: many "
             "people, each measured once. <bookmark mark='e'/> This part is about telling them apart."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("exam"), B.pic("world"), h=2.6, w=3.6, buff=0.7), r"does it hold for other stimuli?"),
+                B.Panel(B.pic("light_bulb"), r"the deeper version"),
+                B.Panel(B.pair(B.pic("crowd_dots"), B.say_(r"$\neq$", "#4CD98A"), D.person(2.4), h=2.2, w=3.0, buff=0.6), r"true across people, not within one"),
+                B.Panel(B.pair(B.pic("brain"), B.pic("clock"), h=2.6, w=3.6, buff=0.7), r"theories are about what changes in a mind"),
+                B.Panel(B.row(B.people(5, "#FF9F43"), B.named(B.pair(B.pic("clock")), r"once each", size=40), buff=0.9), r"studies measure many people, once"),
+                B.Panel(B.pic("two_paths"), r"this part tells them apart"),
+            ])
         self.clear_scene()
 
     def question(self):
-        head = heading(r"Today: \ when is a finding about people a finding about a person?")
-        rows = rows_of([
-            (r"repeated measures and multilevel models", SYMP),
-            (r"participants and stimuli, \ both as samples", MODEL),
-            (r"within against between, \ and ergodicity", PERSON),
-            (r"lives in time: \ diaries, \ inertia, \ and tipping points", GOOD),
-        ], 12.4, 27, 0.48).move_to([0, -0.2, 0])
         with self.voiceover(
             "So this part asks when a finding about people is a finding about a person. <bookmark mark='a'/> "
             "Repeated measures and multilevel models. <bookmark mark='b'/> Participants and stimuli, both as samples. "
             "<bookmark mark='c'/> Within against between, and ergodicity. <bookmark mark='d'/> And lives in time: "
             "diaries, inertia, and tipping points."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.people(5, "#5AC8FA"), B.say_(r"$\to$", "#5AC8FA"), D.person(2.4), B.say_("?", "#5AC8FA"), h=1.9, w=2.4), r"when is it about a person?"),
+                B.Panel(B.pair(B.pic("repeat"), B.pic("clipboard"), h=2.6, w=3.6, buff=0.7), r"the same person, measured again and again"),
+                B.Panel(B.pair(B.people(5, "#4CD98A"), B.pic("exam"), h=2.6, w=3.6, buff=0.7), r"people and stimuli, both sampled"),
+                B.Panel(B.pair(B.pic("two_crowds"), B.say_(r"$\neq$", "#B79CFF"), B.pic("wave"), h=2.2, w=3.0, buff=0.6), r"between people, or within one"),
+                B.Panel(B.pair(B.pic("calendar"), B.pic("decay"), h=2.6, w=3.6, buff=0.7), r"and lives, day by day"),
+            ])
         self.clear_scene()
 
     def part(self):

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.psychology.psych12.common import *  # noqa: F403
@@ -23,22 +26,6 @@ class Frontier(VoiceoverScene):
         self.clear_scene()
 
     def solid(self):
-        head = heading(r"What is solid, \ and what is argued")
-        left = rows_of([
-            (r"what is solid", HIT),
-            (r"sensitivity and criterion separate: \ payoffs, \ base rates and ratings move one line", WHITE),
-            (r"ROCs curve; \ the gate-like threshold is gone", WHITE),
-            (r"the ideal observer as a yardstick: \ how far from optimal are people?", WHITE),
-        ], 5.6, 26, 0.3)
-        right = rows_of([
-            (r"what is argued", MISS),
-            (r"what the evidence axis is: \ one number, \ or several summed?", WHITE),
-            (r"why recognition's ROC is lopsided (chapters 6 and 8)", WHITE),
-            (r"how people learn where to put the line, \ and why they stop short of optimal", WHITE),
-        ], 5.6, 26, 0.3)
-        g = VGroup(left, right).arrange(RIGHT, buff=0.8, aligned_edge=UP).move_to([0, 0.4, 0])
-        reply = wrapped_label(r"Kant's third objection: \ the report does mix seeing with saying, \ but the mixture can be "
-                              r"measured and taken apart", 12.0, 28, KANT).to_edge(DOWN, buff=0.7)
         with self.voiceover(
             "Here's where the theory stands. <bookmark mark='a'/> Solid: sensitivity and criterion come apart, and "
             "payoffs, base rates and confidence ratings all move one line. ROCs curve, so the old threshold, a gate "
@@ -48,13 +35,12 @@ class Frontier(VoiceoverScene):
             "why they usually stop short of the optimum. <bookmark mark='c'/> For Kant's third objection, that's a "
             "strong reply. The report does mix seeing with saying. But the mixture can be measured, and taken apart."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(left[0]), FadeIn(right[0]))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r) for r in left[1:]], lag_ratio=0.8), run_time=4.0)
-            vo.wait_until("b")
-            self.play(LaggedStart(*[FadeIn(r) for r in right[1:]], lag_ratio=0.8), run_time=4.0)
-            vo.wait_until("c")
-            self.play(FadeIn(reply))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.pic("two_paths"), r"where the theory stands"),
+                B.Panel(B.row(B.named(B.pair(B.pic("shield_check")), r"solid", size=40), B.pic("two_humps"), B.pic("lever"), buff=0.9), r"seeing and saying come apart"),
+                B.Panel(B.row(B.named(B.pair(B.pic("two_chairs")), r"argued", size=40), B.pic("ruler"), B.say_("?", "#4CD98A"), buff=0.9), r"what the evidence is, and how the line is learned"),
+                B.Panel(B.pair(B.pic("speech"), B.say_(r"$=$", "#B79CFF"), B.pic("eye"), B.say_(r"$+$", "#B79CFF"), B.pic("lock"), h=1.9, w=2.4), r"Kant's objection, answered: take them apart"),
+            ])
         self.clear_scene()
 
     def meta(self):
@@ -106,13 +92,6 @@ class Frontier(VoiceoverScene):
         self.clear_scene()
 
     def open(self):
-        head = heading(r"Open questions")
-        rows = rows_of([
-            (r"is the evidence one number? \ When a radiologist looks, \ many features must be combined", ROCC),
-            (r"why do people set criteria short of the optimum, \ and how do they learn them?", CRIT),
-            (r"what does recognition's lopsided ROC mean: \ wider old items, \ or recollection?", RIVAL),
-            (r"$\star$ \ design a study that tells watcher A from watcher B of chapter 11 in a single session", YOU),
-        ], 12.4, 30, 0.45).move_to([0, -0.1, 0])
         with self.voiceover(
             "Four questions to carry out of this part. <bookmark mark='a'/> Is the evidence really one number? A "
             "radiologist combines many features of a shadow. How? <bookmark mark='b'/> Why do people set their "
@@ -120,8 +99,11 @@ class Frontier(VoiceoverScene):
             "recognition's lopsided curve mean? <bookmark mark='d'/> And the starred problem: design a study that "
             "tells chapter eleven's two watchers apart in a single session."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.say_(r"4", "#5AC8FA"), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"four questions to carry out of here"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"1", "#FF7A7A")), r"number", size=40), B.say_("?", "#FF7A7A"), buff=0.9), r"is the evidence really one number?"),
+                B.Panel(B.pair(B.pic("lever"), B.pic("target"), B.say_("?", "#4CD98A"), h=2.2, w=3.0, buff=0.6), r"why do people stop short of the best line?"),
+                B.Panel(B.pair(B.pic("logistic"), B.say_("?", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"what does memory's lopsided curve mean?"),
+                B.Panel(B.pair(D.flask(), B.pic("eye"), B.pic("clock"), B.pic("eye"), h=1.9, w=2.4), r"the starred problem: two watchers, one session"),
+            ])
         self.clear_scene()

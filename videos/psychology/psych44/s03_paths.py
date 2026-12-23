@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych44.common import *  # noqa: F403
 from videos.psychology.psych44.diagrams import arrow, node
 
@@ -51,18 +54,6 @@ class Paths(VoiceoverScene):
         self.clear_scene()
 
     def matrix(self):
-        head = heading(r"In matrix form")
-        eqs = VGroup(
-            MathTex(r"\mathbf{x} = B\,\mathbf{x} + \boldsymbol{\zeta}", font_size=40, color=WHITE),
-            MathTex(r"\Sigma = (I - B)^{-1}\,\Psi\,(I - B)^{-\top}", font_size=40, color=MODEL),
-        ).arrange(DOWN, buff=0.5).move_to([0, 1.0, 0])
-        rows = rows_of([
-            (r"$B$ holds the arrows (direct effects), \ $\Psi$ the covariances of what the arrows leave unexplained", WHITE),
-            (r"expanding $(I - B)^{-1} = I + B + B^2 + \dots$ \ sums the paths of length 0, \ 1, \ 2 and so on: \ "
-             r"Wright's rule, \ in one line", MODEL),
-            (r"\texttt{sem.path\_implied} computes it for any recursive model; \ the tests check it against the "
-             r"tracing rule", YOU),
-        ], 12.4, 22, 0.4).move_to([0, -1.5, 0])
         with self.voiceover(
             "In matrix form, Wright's rule is one line. <bookmark mark='a'/> Each variable equals the arrows into it "
             "plus a disturbance. B holds the arrows, and psi holds the covariances of what the arrows leave "
@@ -71,11 +62,10 @@ class Paths(VoiceoverScene):
             "one length. That's Wright's rule. <bookmark mark='c'/> Psyche computes it for any model without loops, "
             "and the tests check it against the tracing rule."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(eqs[0]))
-            vo.wait_until("a")
-            self.play(FadeIn(rows[0]))
-            vo.wait_until("b")
-            self.play(FadeIn(eqs[1]), FadeIn(rows[1]))
-            vo.wait_until("c")
-            self.play(FadeIn(rows[2]))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.pic("causal_graph"), r"the arrows, in one line"),
+                B.Panel(MathTex(r"x = Bx + e, \quad \mathrm{Cov}(e) = \Psi", font_size=100, color="#5AC8FA"), r"each variable: its arrows, plus a disturbance"),
+                B.Panel(MathTex(r"\Sigma = (I - B)^{-1}\, \Psi\, (I - B)^{-\top}", font_size=100, color="#4CD98A"), r"each power of B sums the longer paths"),
+                B.Panel(B.pair(B.pic("shield_check"), B.pic("causal_graph"), h=2.6, w=3.6, buff=0.7), r"the same answer as tracing by hand"),
+            ])
         self.clear_scene()

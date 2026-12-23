@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych44.common import *  # noqa: F403
 from videos.psychology.psych44.diagrams import three
 from explainer.chapter_art import title_art
@@ -81,23 +84,19 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def question(self):
-        head = heading(r"Today: \ how do you model what you cannot see?")
-        rows = rows_of([
-            (r"paths, \ factors, \ and the model that joins them", SYMP),
-            (r"estimation, \ fit, \ and the cut-offs people use to judge it", MODEL),
-            (r"invariance, \ mediation, \ and models that fit equally", PERSON),
-            (r"time, \ networks, \ and how to read an SEM paper", GOOD),
-        ], 12.4, 27, 0.48).move_to([0, -0.2, 0])
         with self.voiceover(
             "So this part asks how to model something you can't observe, and how to know the model isn't a fiction. "
             "<bookmark mark='a'/> Paths, factors, and the model that joins them. <bookmark mark='b'/> Estimation, "
             "fit, and the cut-offs people use to judge it. <bookmark mark='c'/> Invariance, mediation, and models "
             "that fit equally. <bookmark mark='d'/> And time, networks, and how to read a paper that uses all this."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("eye_crossed"), D.gear(), B.say_("?", "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"how do you model what you can't see?"),
+                B.Panel(B.pair(B.pic("causal_graph"), B.pic("latent"), h=2.6, w=3.6, buff=0.7), r"paths, factors, and both together"),
+                B.Panel(B.pair(B.pic("ruler"), B.pic("target"), h=2.6, w=3.6, buff=0.7), r"estimation, and what counts as a fit"),
+                B.Panel(B.pair(B.pic("two_crowds"), B.say_(r"$=$", "#B79CFF"), B.pic("causal_graph"), h=2.2, w=3.0, buff=0.6), r"invariance, mediation, and rival models"),
+                B.Panel(B.pair(B.pic("clock"), B.pic("links"), D.newspaper(2.4), h=2.2, w=3.0, buff=0.6), r"time, networks, and reading the papers"),
+            ])
         self.clear_scene()
 
     def part(self):

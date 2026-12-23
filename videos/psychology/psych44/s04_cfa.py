@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych44.common import *  # noqa: F403
 from videos.psychology.psych44.diagrams import arrow, node
 
@@ -69,16 +72,6 @@ class Cfa(VoiceoverScene):
         self.clear_scene()
 
     def identify(self):
-        head = heading(r"Identification: \ counting")
-        rows = rows_of([
-            (r"a factor has no units: \ fix one loading per factor to 1 (or its variance to 1) to give it a scale", WHITE),
-            (r"knowns: \ the 9 variances and 36 covariances, \ 45 in all", PERSON),
-            (r"unknowns: \ 6 free loadings, \ 3 factor variances, \ 3 factor covariances, \ 9 error variances: \ 21", MODEL),
-            (r"degrees of freedom: \ 45 minus 21 = 24 testable constraints; \ a factor needs at least three indicators "
-             r"to be identified on its own", GOOD),
-            (r"a model with more unknowns than knowns cannot be estimated at all; \ one with exactly as many fits "
-             r"perfectly, \ and tests nothing", YOU),
-        ], 12.4, 26, 0.55).move_to([0, -0.2, 0])
         with self.voiceover(
             "Before estimating, count. <bookmark mark='a'/> A factor has no units of its own, so fix one loading per "
             "factor to one, or its variance to one, to give it a scale. <bookmark mark='b'/> The knowns are the nine "
@@ -89,8 +82,12 @@ class Cfa(VoiceoverScene):
             "more unknowns than knowns can't be estimated at all, and one with exactly as many fits perfectly, and "
             "tests nothing."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(D.calculator(1.8), r"before estimating, count"),
+                B.Panel(B.pair(B.pic("ruler"), B.say_(r"$=$", "#FF7A7A"), B.say_(r"1", "#FF7A7A"), h=2.2, w=3.0, buff=0.6), r"a factor has no units: fix one"),
+                B.Panel(B.named(B.pair(B.say_(r"$9 + 36 = 45$", "#4CD98A"), h=2.9, w=5.0), r"known", size=40), r"variances and covariances"),
+                B.Panel(B.named(B.pair(B.say_(r"$6+3+3+9 = 21$", "#B79CFF"), h=2.9, w=5.0), r"unknown", size=40), r"loadings, factors and errors"),
+                B.Panel(B.say_(r"$45 - 21 = 24$", "#FF9F43"), r"twenty-four things that could prove it wrong"),
+                B.Panel(B.pair(B.crossed(D.scales()), B.pic("puzzle"), h=2.6, w=3.6, buff=0.7), r"as many unknowns as knowns tests nothing"),
+            ])
         self.clear_scene()

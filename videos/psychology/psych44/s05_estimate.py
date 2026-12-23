@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych44.common import *  # noqa: F403
 from videos.psychology.psych44.s04_cfa import cfa_diagram
 
@@ -18,16 +21,6 @@ class Estimate(VoiceoverScene):
         self.clear_scene()
 
     def discrepancy(self):
-        head = heading(r"The discrepancy function")
-        eq = MathTex(r"F_{\mathrm{ML}} = \log|\Sigma(\theta)| + \operatorname{tr}\!\big(S\,\Sigma(\theta)^{-1}\big) "
-                     r"- \log|S| - p", font_size=38, color=MODEL).move_to([0, 1.4, 0])
-        rows = rows_of([
-            (r"if the data are multivariate normal, \ minimizing $F$ is maximizing the likelihood; \ $F = 0$ exactly "
-             r"when the model reproduces $S$", WHITE),
-            (r"Psyche minimizes it numerically over the 21 unknowns, \ from rough starting values, \ in about half a "
-             r"second", MODEL),
-            (r"$T = n\,F_{\min}$ is, \ if the model is exactly right, \ a chi-square on the model's degrees of freedom", GOOD),
-        ], 12.4, 22, 0.42).move_to([0, -1.2, 0])
         with self.voiceover(
             "Estimation means choosing the unknowns that bring the model closest to the data. <bookmark mark='a'/> "
             "If the data are multivariate normal, minimizing this discrepancy is maximizing the likelihood. It's zero "
@@ -36,10 +29,12 @@ class Estimate(VoiceoverScene):
             "<bookmark mark='c'/> And n times the minimum is, if the model is exactly right, a chi-square on the "
             "model's degrees of freedom."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(eq))
-            for m, r in zip("abc", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.pair(B.pic("lever"), B.pic("target"), h=2.6, w=3.6, buff=0.7), r"bring the model close to the data"),
+                B.Panel(MathTex(r"F = \log|\Sigma| + \mathrm{tr}(S\Sigma^{-1}) - \log|S| - p", font_size=88, color="#5AC8FA"), r"zero only when they match"),
+                B.Panel(B.row(D.laptop(2.4), B.pic("clock"), B.named(B.pair(B.say_(r"21", "#4CD98A")), r"unknowns", size=40), buff=0.9), r"half a second, from rough guesses"),
+                B.Panel(MathTex(r"n F_{\min} \sim \chi^2_{24}", font_size=130, color="#FF9F43"), r"if the model's right, a known curve"),
+            ])
         self.clear_scene()
 
     def result(self):

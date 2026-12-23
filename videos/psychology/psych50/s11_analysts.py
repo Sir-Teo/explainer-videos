@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych50.common import *  # noqa: F403
 
 
@@ -17,15 +20,6 @@ class Analysts(VoiceoverScene):
         self.clear_scene()
 
     def redcards(self):
-        head = heading(r"Twenty-nine teams and the red cards")
-        rows = rows_of([
-            (r"2018: \ Raphael Silberzahn, \ Eric Uhlmann and colleagues gave 29 teams the same data and one question: "
-             r"\ are footballers with darker skin given more red cards by referees?", WHITE),
-            (r"the teams chose different models, \ covariates and exclusions; \ their estimated odds ratios ran from "
-             r"slightly below 1 to nearly 3", PERSON),
-            (r"about two thirds found a significant effect, \ a third did not", AUTH),
-            (r"the spread came from the analyses, \ like Part 49's seventy teams, \ with no one behaving badly", YOU),
-        ], 12.4, 23, 0.44).move_to([0, -0.3, 0])
         tag = published_tag(r"Silberzahn et al.\ (2018)")
         with self.voiceover(
             "How much does the analyst matter? <bookmark mark='a'/> In 2018 Raphael Silberzahn, Eric Uhlmann and "
@@ -35,10 +29,13 @@ class Analysts(VoiceoverScene):
             "two thirds found a significant effect, and a third did not. <bookmark mark='d'/> The spread came from the "
             "analyses, like Part 49's seventy teams, with no one behaving badly."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("two_paths"), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"how much does the analyst matter?"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"29", "#FF7A7A")), r"teams", size=40), D.soccer_ball(1.2), RoundedRectangle(width=1.1, height=1.6, corner_radius=0.1, stroke_width=0, fill_opacity=1, fill_color="#FF5C5C"), buff=0.9), r"2018: one dataset, one question"),
+                B.Panel(B.bars([(0.9, r"0.9", r"lowest", "#4CD98A"), (2.9, r"2.9", r"highest", "#B79CFF")], width=1.5, buff=1.6, size=48), r"the odds they reported, from none to triple"),
+                B.Panel(B.donut(0.69, "#B79CFF"), r"two thirds found it significant"),
+                B.Panel(B.pair(D.gear(), B.pic("shield_check"), B.say_("?", "#FF9F43"), h=2.2, w=3.0, buff=0.6), r"and nobody behaved badly"),
+            ], tag=tag)
         self.clear_scene()
 
     def curve_(self):

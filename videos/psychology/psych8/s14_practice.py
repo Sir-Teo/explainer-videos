@@ -152,18 +152,6 @@ class Practice(VoiceoverScene):
         self.clear_scene()
 
     def questions(self):
-        head = heading(r"Six questions for any claim that comes with a picture of a brain")
-        items = [
-            (r"How many tests are in the picture, \ and how was the threshold set?", THRESH),
-            (r"Were the voxels chosen with the same data that the number comes from?", THRESH),
-            (r"How many people? \ And how reliable is the measure, \ person by person?", EEGC),
-            (r"Does the claim run forward, from task to brain, \ or backward, from brain to mind?", BLOOD),
-            (r"Was the prediction tested on people the model had never seen?", MODEL),
-            (r"What would the same study have shown without the scanner?", P.ACCENT),
-        ]
-        rows = VGroup(*[wrapped_label(rf"{k + 1}. \ {t}", 12.6, 32, col) for k, (t, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.4).next_to(head, DOWN, buff=0.55)
-        keep_in_frame(rows)
         with self.voiceover(
             "So here's what to carry out of this part: six questions for any claim that arrives with a "
             "picture of a brain. <bookmark mark='a'/> How many tests are in the picture, and how was the "
@@ -175,8 +163,13 @@ class Practice(VoiceoverScene):
             "without the scanner? A picture of a brain makes an explanation feel more solid. Often the "
             "behaviour already told you everything the picture does."
         ) as vo:
-            self.play(FadeIn(head))
-            for k, mark_ in enumerate("abcdef"):
-                vo.wait_until(mark_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.pair(B.pic("brain"), B.say_(r"6", "#5AC8FA"), B.say_("?", "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"six questions for any brain picture"),
+                B.Panel(B.pair(B.pic("dice"), B.say_(r"$\times 100{,}000$", "#FF7A7A"), h=2.6, w=3.6, buff=0.7), r"how many tests, and where's the line?"),
+                B.Panel(B.pair(B.pic("target"), B.pic("repeat"), h=2.6, w=3.6, buff=0.7), r"chosen with the same data?"),
+                B.Panel(B.pair(B.people(5, "#B79CFF"), B.pic("ruler"), h=2.6, w=3.6, buff=0.7), r"how many people, how reliable?"),
+                B.Panel(B.then(B.pair(B.pic("speech"), h=1.7, w=2.2), B.pair(B.pic("brain"), B.say_(r"or", "#FF9F43"), B.pic("brain"), h=1.7, w=2.2), B.pair(B.pic("speech"), h=1.7, w=2.2)), r"forward, or backward?"),
+                B.Panel(B.pair(B.pic("crystal"), B.people(5, "#48D6C8"), h=2.6, w=3.6, buff=0.7), r"tested on people it had never seen?"),
+                B.Panel(B.pair(B.crossed(D.scanner(2.4)), B.say_("?", "#FF7AC6"), h=2.6, w=3.6, buff=0.7), r"and what if there'd been no scanner?"),
+            ])
         self.clear_scene()

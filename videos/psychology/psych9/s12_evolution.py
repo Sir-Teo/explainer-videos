@@ -26,20 +26,6 @@ class Evolution(VoiceoverScene):
         self.clear_scene()
 
     def why(self):
-        head = heading(r"A second kind of ``why''")
-        two = VGroup(
-            VGroup(label(r"how does it work?", font_size=38, color=MODEL),
-                   wrapped_label(r"the mechanism: \ most of this series", 5.2, 30, WHITE)).arrange(DOWN, buff=0.15),
-            VGroup(label(r"what was it for?", font_size=38, color=THRESH),
-                   wrapped_label(r"the history: \ what helped ancestors survive and have children", 5.6, 30, WHITE)).arrange(
-                DOWN, buff=0.15),
-        ).arrange(RIGHT, buff=1.2, aligned_edge=UP).move_to([0, 1.7, 0])
-        rows = rows_of([
-            (r"a fear of snakes and of heights; \ a taste for sugar and fat; \ the pain of being left out", WHITE),
-            (r"the account: \ useful for a very long time, \ in conditions unlike ours", GREY_A),
-            (r"That can generate hypotheses. \ It can also generate stories. \ The difference is the usual one: \ can it "
-             r"fail?", P.ACCENT),
-        ], 12.4, 31, 0.3).move_to([0, -1.45, 0])
         tag = note(r"schematic").to_corner(DR, buff=0.2)
         with self.voiceover(
             "So far we've studied how people's genes differ. But most of the genome is the same in "
@@ -52,13 +38,12 @@ class Evolution(VoiceoverScene):
             "also a way of generating stories. The difference between the two is the usual one. Can it "
             "fail?"
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag), FadeIn(two[0]))
-            vo.wait_until("a")
-            self.play(FadeIn(two[1], shift=LEFT * 0.2))
-            vo.wait_until("b")
-            self.play(FadeIn(rows[0]), FadeIn(rows[1]))
-            vo.wait_until("c")
-            self.play(FadeIn(rows[2], shift=UP * 0.1))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.pair(B.pic("hourglass"), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"a second kind of ``why''"),
+                B.Panel(B.pair(B.pic("funnel"), B.pic("helix"), B.pic("cradle"), h=2.2, w=3.0, buff=0.6), r"what helped ancestors was kept"),
+                B.Panel(B.pair(B.pic("spike"), B.pic("marshmallow"), B.pic("chain_break"), h=2.2, w=3.0, buff=0.6), r"fear, a sweet tooth, the pain of being left out"),
+                B.Panel(B.pair(B.pic("light_bulb"), B.say_(r"or", "#B79CFF"), D.book(1.8), B.say_("?", "#B79CFF"), h=1.9, w=2.4), r"a hypothesis, or a story? Can it fail?"),
+            ], tag=tag)
         self.clear_scene()
 
     def test(self):

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych46.common import *  # noqa: F403
 
 
@@ -19,21 +22,6 @@ class Luce(VoiceoverScene):
         self.clear_scene()
 
     def axiom(self):
-        head = heading(r"One axiom")
-        eqs = VGroup(
-            MathTex(r"\frac{P(i \mid \text{menu})}{P(j \mid \text{menu})} = \frac{v_i}{v_j}", r"\quad\text{whatever else is on the menu}",
-                    font_size=34, color=MODEL),
-            MathTex(r"P(i \mid \text{menu}) = \frac{v_i}{\sum_{k \in \text{menu}} v_k}, \qquad "
-                    r"P(i \succ j) = \frac{v_i}{v_i + v_j}", font_size=36, color=GOOD),
-        ).arrange(DOWN, buff=0.45).move_to([0, 1.4, 0])
-        rows = rows_of([
-            (r"Luce, \ 1959: \ the odds of choosing one option over another do not depend on what else is offered: \ "
-             r"independence from irrelevant alternatives", MODEL),
-            (r"then every option has a strength $v$, \ fixed up to a common factor: \ a ratio scale, \ derived from one "
-             r"assumption about choice", GOOD),
-            (r"for pairs it is Bradley and Terry's model of 1952, \ and Elo's chess ratings in another form", PERSON),
-            (r"on logs, \ $\log v$ is a scale like Thurstone's; \ the logistic replaces his normal curve", WHITE),
-        ], 12.4, 21, 0.38).move_to([0, -1.6, 0])
         with self.voiceover(
             "Luce's starting point was an axiom, not a mechanism. <bookmark mark='a'/> The odds of choosing one "
             "option over another don't depend on what else is offered. It's called independence from irrelevant "
@@ -43,15 +31,13 @@ class Luce(VoiceoverScene):
             "Take logs, and the strengths become a scale like Thurstone's, with the logistic curve in place of his "
             "normal one."
         ) as vo:
-            self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(FadeIn(eqs[0]), FadeIn(rows[0]))
-            vo.wait_until("b")
-            self.play(FadeIn(eqs[1]), FadeIn(rows[1]))
-            vo.wait_until("c")
-            self.play(FadeIn(rows[2]))
-            vo.wait_until("d")
-            self.play(FadeIn(rows[3]))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(B.pic("light_bulb"), B.named(B.pair(B.say_(r"1", "#5AC8FA")), r"axiom", size=40), buff=0.9), r"not a mechanism, an axiom"),
+                B.Panel(B.pair(D.cookie(1.0), B.say_(r"or", "#FF7A7A"), D.banana(1.8), B.crossed(D.loaf(1.8)), h=1.9, w=2.4), r"what else is offered doesn't change the odds"),
+                B.Panel(MathTex(r"P(a) = \frac{v_a}{\sum v}", font_size=140, color="#4CD98A"), r"so every option has a strength"),
+                B.Panel(B.pair(D.trophy(2.0), B.say_(r"1500", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"for pairs: the chess ratings"),
+                B.Panel(B.pair(B.say_(r"$\log v$", "#FF9F43"), B.pic("logistic"), h=2.6, w=3.6, buff=0.7), r"in logs, Thurstone's scale again"),
+            ])
         self.clear_scene()
 
     def mm(self):

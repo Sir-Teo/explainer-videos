@@ -130,8 +130,12 @@ def row(*parts, buff=0.7, edge=ORIGIN):
 
 
 def pair(*parts, h=2.0, w=2.8, buff=0.45):
-    """Pictures side by side at one size, whatever size each was drawn at."""
-    return VGroup(*[resize(m, min(h / max(m.height, 1e-6), w / max(m.width, 1e-6))) for m in parts]).arrange(RIGHT, buff=buff)
+    """Pictures side by side at one size, whatever size each was drawn at; a minus sign stays the size of a sign."""
+    def size(m):
+        wide = w * 0.32 if hasattr(m, "tex_string") and m.width > 6 * m.height else w
+        return min(h / max(m.height, 1e-6), wide / max(m.width, 1e-6))
+
+    return VGroup(*[resize(m, size(m)) for m in parts]).arrange(RIGHT, buff=buff)
 
 
 def people(n=5, color="#C9D3E0", h=1.4, cols=None, lit=(), other="#3A4454", buff=0.22):

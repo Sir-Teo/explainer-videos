@@ -30,22 +30,7 @@ class Outro(VoiceoverScene):
         end_screen(self)
 
     def your_numbers(self):
-        d = load("travel")
         b = load("biotypes")
-        pai = load("pai")
-        head = heading(r"Your four numbers, \ checked")
-        rows = VGroup()
-        for n_, q, ans, col in (
-                (r"1", r"trials for reliability 0.9, \ from 0.5 at 200", r"1{,}800", PERSON),
-                (r"2", r"clusters with no types that differ in symptoms", rf"{int(np.sum(b['none_p'] < 0.05))} in 10",
-                 MODEL),
-                (r"3", r"AUC 0.72 at home; \ in a new trial", rf"{d['new_trial']:.2f} in Psyche", AUTH),
-                (r"4", r"patients to show a choice rule works", rf"about {num(round(pai['inter'][1], -2))}", GOOD)):
-            rows.add(VGroup(label(n_, font_size=30, color=col), wrapped_label(q, 6.4, 22, WHITE),
-                            label(ans, font_size=24, color=col)).arrange(RIGHT, buff=0.4))
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([0, 0.4, 0])
-        foot = wrapped_label(r"real group effects; \ individual measurement and generalization are the work left",
-                             12.0, 22, YOU).to_edge(DOWN, buff=0.8)
         with self.voiceover(
             "First, your four numbers. <bookmark mark='a'/> To go from a reliability of zero point five at two hundred "
             "trials to zero point nine takes eighteen hundred. Clusters in data with no types differed in symptoms in "
@@ -54,11 +39,11 @@ class Outro(VoiceoverScene):
             "four times the trial for the treatment itself. <bookmark mark='b'/> The group effects are real. "
             "Measuring individuals, and generalizing, are the work that's left."
         ) as vo:
-            self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r_, shift=RIGHT * 0.15) for r_ in rows], lag_ratio=0.8), run_time=12.0)
-            vo.wait_until("b")
-            self.play(FadeIn(foot))
+            B.storyboard(self, vo, "ab", [
+                B.Panel(B.pair(B.say_(r"4", "#5AC8FA"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"your four numbers, checked"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"1800", "#FF7A7A")), r"trials needed", size=40), B.named(B.pair(B.say_(r"9/10", "#FF7A7A")), r"false clusters", size=40), B.named(B.pair(B.say_(r"0.57", "#FF7A7A")), r"AUC in a new trial", size=40), B.named(B.pair(B.say_(r"1400", "#FF7A7A")), r"patients", size=40), buff=0.9), r"the four answers"),
+                B.Panel(B.pair(B.people(5, "#4CD98A"), B.pic("shield_check"), D.person(2.2), B.say_("?", "#4CD98A"), h=1.9, w=2.4), r"groups are measured; individuals are the work left"),
+            ])
         self.clear_scene()
 
     def recap(self):

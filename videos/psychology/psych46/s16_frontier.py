@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych46.common import *  # noqa: F403
 
 
@@ -51,13 +54,6 @@ class Frontier(VoiceoverScene):
         self.clear_scene()
 
     def open_questions(self):
-        head = heading(r"Open questions")
-        rows = rows_of([
-            (r"when do stated choices in a survey predict what people actually buy, \ vote for or do?", WHITE),
-            (r"can one model of comparison explain all three context effects, \ and their dependence on time?", MODEL),
-            (r"how should a preference model handle people who disagree, \ rather than average them away?", PERSON),
-            (r"when, \ if ever, \ can simulated respondents stand in for real ones?", AUTH),
-        ], 12.4, 23, 0.46).move_to([0, -0.3, 0])
         with self.voiceover(
             "Open questions. <bookmark mark='a'/> When do stated choices in a survey predict what people actually "
             "buy, vote for, or do? <bookmark mark='b'/> Can one model of comparison explain all three context "
@@ -65,8 +61,11 @@ class Frontier(VoiceoverScene):
             "people who disagree, rather than average them away? <bookmark mark='d'/> And when, if ever, can "
             "simulated respondents stand in for real ones?"
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.say_(r"4", "#5AC8FA"), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"open questions"),
+                B.Panel(B.then(B.pair(B.pic("clipboard")), B.pair(D.cart(2.4), B.say_("?", "#FF7A7A"))), r"when do words become purchases?"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"1", "#4CD98A")), r"model", size=40), B.pic("two_paths"), B.say_("?", "#4CD98A"), buff=0.9), r"one account of every context effect?"),
+                B.Panel(B.pair(B.pic("two_crowds"), B.say_("?", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"what if people simply disagree?"),
+                B.Panel(B.pair(B.pic("robot_head"), B.say_(r"$=$", "#FF9F43"), B.people(5, "#FF9F43"), B.say_("?", "#FF9F43"), h=1.9, w=2.4), r"can simulated people stand in?"),
+            ])
         self.clear_scene()

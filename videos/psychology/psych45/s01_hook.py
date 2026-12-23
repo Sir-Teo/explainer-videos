@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych45.common import *  # noqa: F403
 from explainer.chapter_art import title_art
 
@@ -79,13 +82,6 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def question(self):
-        head = heading(r"Today: \ how do you measure with questions that differ?")
-        rows = rows_of([
-            (r"what classical scores cannot do, \ and the Rasch model that can", SYMP),
-            (r"discrimination, \ guessing, \ and information", MODEL),
-            (r"estimation, \ adaptive tests, \ and rating scales", PERSON),
-            (r"fair items, \ linked forms, \ national surveys, \ and learning", GOOD),
-        ], 12.4, 27, 0.48).move_to([0, -0.2, 0])
         with self.voiceover(
             "So this part asks how to measure with questions that differ from person to person. "
             "<bookmark mark='a'/> What classical scores can't do, and the Rasch model that can. <bookmark mark='b'/> "
@@ -93,10 +89,13 @@ class Hook(VoiceoverScene):
             "tests, and rating scales. <bookmark mark='d'/> And fair items, linked forms, national surveys, and "
             "learning."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("exam"), B.say_(r"$\neq$", "#5AC8FA"), B.pic("exam"), B.say_("?", "#5AC8FA"), h=1.9, w=2.4), r"different questions, one scale?"),
+                B.Panel(B.pair(B.pic("bell"), B.pic("item_curves"), h=2.6, w=3.6, buff=0.7), r"from scores to curves"),
+                B.Panel(B.pair(B.pic("dice"), B.pic("exam"), h=2.6, w=3.6, buff=0.7), r"discrimination, guessing, information"),
+                B.Panel(B.pair(D.laptop(2.4), B.pic("steps"), h=2.6, w=3.6, buff=0.7), r"tests that adapt to you"),
+                B.Panel(B.pair(D.scales(), B.pic("links"), B.pic("world"), h=2.2, w=3.0, buff=0.6), r"fair, linked, and nationwide"),
+            ])
         self.clear_scene()
 
     def part(self):

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych45.common import *  # noqa: F403
 
 
@@ -18,16 +21,6 @@ class Linking(VoiceoverScene):
         self.clear_scene()
 
     def problem(self):
-        head = heading(r"Two years, \ two forms")
-        rows = rows_of([
-            (r"a test is given every year; \ its items must change, \ or they leak", WHITE),
-            (r"each year's calibration puts that year's people at mean 0 and SD 1: \ the scale's zero moves with the "
-             r"cohort", AUTH),
-            (r"if this year's students are abler, \ a separate calibration hides it, \ and makes this year's items "
-             r"look harder than they are", PERSON),
-            (r"the fix: \ common items, \ anchors, \ given in both years, \ whose difficulties tie the two scales "
-             r"together", GOOD),
-        ], 12.4, 23, 0.46).move_to([0, -0.2, 0])
         with self.voiceover(
             "A test given every year faces a problem. <bookmark mark='a'/> Its items must change, or they leak. "
             "<bookmark mark='b'/> But each year's calibration puts that year's people at a mean of zero and a "
@@ -36,10 +29,13 @@ class Linking(VoiceoverScene):
             "they are. <bookmark mark='d'/> The fix is common items, called anchors, given in both years, whose "
             "difficulties tie the two scales together."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("calendar"), B.pic("exam"), B.pic("exam"), h=2.2, w=3.0, buff=0.6), r"a test every year has a problem"),
+                B.Panel(B.then(B.pair(B.pic("exam")), B.pair(B.pic("megaphone"))), r"old questions leak, so they must change"),
+                B.Panel(B.pair(B.pic("bell"), B.say_(r"0", "#4CD98A"), B.say_("?", "#4CD98A"), h=2.2, w=3.0, buff=0.6), r"but each year sets its own zero"),
+                B.Panel(B.pair(B.pic("growth_line"), B.crossed(B.pic("eye")), h=2.6, w=3.6, buff=0.7), r"so real progress can hide"),
+                B.Panel(B.pair(B.pic("exam"), B.pic("pin"), B.pic("exam"), h=2.2, w=3.0, buff=0.6), r"the fix: a few questions in both years"),
+            ])
         self.clear_scene()
 
     def anchors(self):

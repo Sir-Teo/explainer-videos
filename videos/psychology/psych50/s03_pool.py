@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych50.common import *  # noqa: F403
 
 
@@ -18,20 +21,6 @@ class Pool(VoiceoverScene):
         self.clear_scene()
 
     def weights(self):
-        head = heading(r"Two models of a literature")
-        fe = MathTex(r"\text{fixed: } y_i = \mu + e_i,\quad \hat\mu = \frac{\sum w_i y_i}{\sum w_i},\quad w_i = "
-                     r"\frac{1}{v_i}", font_size=32, color=SYMP)
-        re = MathTex(r"\text{random: } y_i = \mu + u_i + e_i,\quad u_i \sim N(0, \tau^2),\quad w_i = \frac{1}{v_i + "
-                     r"\tau^2}", font_size=32, color=MODEL)
-        eqs = VGroup(fe, re).arrange(DOWN, buff=0.45).move_to([0, 1.3, 0])
-        rows = rows_of([
-            (r"fixed effect: \ every study estimates the same true effect; \ weight each by its precision", SYMP),
-            (r"random effects: \ each study has its own true effect, \ spread with SD $\tau$ around a mean", MODEL),
-            (r"with $\tau > 0$, \ big studies count for less and small ones for more than under fixed weights; \ "
-             r"$I^2$ is the share of the variation that is real", PERSON),
-            (r"psychology's effects vary with samples, \ materials and labs: \ random effects is the usual default "
-             r"(\emph{Statistics, Built} Part 25 derives both)", YOU),
-        ], 12.4, 21, 0.34).move_to([0, -1.7, 0])
         tag = published_tag(r"Borenstein et al.\ (2009)")
         with self.voiceover(
             "There are two models of a literature. <bookmark mark='a'/> The fixed-effect model says every study "
@@ -42,14 +31,13 @@ class Pool(VoiceoverScene):
             "<bookmark mark='d'/> Psychology's effects vary with samples, materials and labs, so random effects is the "
             "usual default. Statistics, Built derives both in its Part 25."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            vo.wait_until("a")
-            self.play(FadeIn(fe), FadeIn(rows[0]))
-            vo.wait_until("b")
-            self.play(FadeIn(re), FadeIn(rows[1]))
-            for m, r in zip("cd", rows[2:]):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("two_paths"), D.bookshelf(2.6), h=2.6, w=3.6, buff=0.7), r"two models of a literature"),
+                B.Panel(MathTex(r"w_i = \frac{1}{\sigma_i^2}", font_size=140, color="#5AC8FA"), r"one truth: weigh by precision"),
+                B.Panel(MathTex(r"w_i = \frac{1}{\sigma_i^2 + \tau^2}", font_size=140, color="#4CD98A"), r"many truths, spread around a mean"),
+                B.Panel(B.pair(B.pic("weights"), B.say_(r"$I^2$", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"small studies count for more"),
+                B.Panel(B.pair(B.pic("world"), B.people(5, "#FF9F43"), B.pic("shield_check"), h=2.2, w=3.0, buff=0.6), r"psychology's effects vary: use the second"),
+            ], tag=tag)
         self.clear_scene()
 
     def forest(self):
@@ -101,15 +89,6 @@ class Pool(VoiceoverScene):
         self.clear_scene()
 
     def interval(self):
-        head = heading(r"Which interval answers your question?")
-        rows = rows_of([
-            (r"the confidence interval is about the average effect across studies like these", THRESH),
-            (r"the prediction interval is about the effect in the next study, \ or in your setting", AUTH),
-            (r"with real heterogeneity, \ the second is much wider, \ and is the one a practitioner needs", PERSON),
-            (r"with few studies, \ use Hartung and Knapp's $t$-based interval: \ the usual one is too narrow", MODEL),
-            (r"report $\tau$, \ not only $I^2$: \ $I^2$ depends on how precise the studies are, \ $\tau$ is in the "
-             r"units of the effect", YOU),
-        ], 12.4, 22, 0.42).move_to([0, -0.3, 0])
         with self.voiceover(
             "Two intervals, two questions. <bookmark mark='a'/> The confidence interval is about the average effect "
             "across studies like these. <bookmark mark='b'/> The prediction interval is about the effect in the next "
@@ -118,8 +97,12 @@ class Pool(VoiceoverScene):
             "t-based interval, because the usual one is too narrow. <bookmark mark='e'/> And report tau, not only I "
             "squared. I squared depends on how precise the studies are. Tau is in the units of the effect."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.say_(r"2", "#5AC8FA"), B.pic("ruler"), B.say_("?", "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"two intervals, two questions"),
+                B.Panel(B.pair(B.pic("bell"), Line([-0.5, 0, 0], [0.5, 0, 0], color="#5AC8FA", stroke_width=22), h=2.6, w=3.6, buff=0.7), r"the average, across studies like these"),
+                B.Panel(B.pair(B.pic("bell"), Line([-2, 0, 0], [2, 0, 0], color="#FF9F43", stroke_width=22), h=2.6, w=3.6, buff=0.7), r"the next study, or yours"),
+                B.Panel(B.pair(B.pic("target"), D.briefcase(), h=2.6, w=3.6, buff=0.7), r"the wide one is the one you need"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"5", "#FF9F43")), r"studies", size=40), B.say_(r"$t$", "#FF9F43"), buff=0.9), r"few studies: widen it with a t"),
+                B.Panel(B.pair(B.say_(r"$\tau$", "#48D6C8"), B.say_(r"$>$", "#48D6C8"), B.say_(r"$I^2$", "#48D6C8"), h=2.2, w=3.0, buff=0.6), r"and report the spread, in real units"),
+            ])
         self.clear_scene()

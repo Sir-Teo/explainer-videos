@@ -33,17 +33,6 @@ class Verdict(VoiceoverScene):
         self.clear_scene()
 
     def criteria(self):
-        head = heading(r"Three questions, \ and a fourth")
-        rows = rows_of([
-            (r"significance: \ is the pooled effect significant in the predicted direction?", SYMP),
-            (r"consistency: \ does the replication's 95\% interval contain the original estimate?", PERSON),
-            (r"small telescopes: \ does the interval reach $d_{33}$, \ the effect the original could have seen?", MODEL),
-            (r"Verhagen and Wagenmakers, \ 2014: \ the replication Bayes factor weighs the new data under the original's "
-             r"estimate against no effect at all", GOOD),
-            (r"the three can disagree: \ an effect can be real and smaller than first reported", YOU),
-        ], 12.4, 23, 0.44).move_to([0, -0.3, 0])
-        eq = MathTex(r"\mathrm{BF}_{r0} = \frac{N\big(\hat d_r;\ \hat d_o,\ \mathrm{se}_o^2 + \mathrm{se}_r^2\big)}"
-                     r"{N\big(\hat d_r;\ 0,\ \mathrm{se}_r^2\big)}", font_size=30, color=GOOD).to_edge(DOWN, buff=0.4)
         tag = published_tag(r"Verhagen \& Wagenmakers (2014)")
         with self.voiceover(
             "Was it a replication? The plan fixed three questions in advance. <bookmark mark='a'/> Significance: is "
@@ -54,12 +43,14 @@ class Verdict(VoiceoverScene):
             "the new data under the original's estimate against no effect at all. <bookmark mark='e'/> The three can "
             "disagree. An effect can be real, and smaller than first reported."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
-                if m == "d":
-                    self.play(FadeIn(eq))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("repeat"), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"did it replicate?"),
+                B.Panel(B.pair(B.pic("bell"), B.pic("shield_check"), B.say_("?", "#FF7A7A"), h=2.2, w=3.0, buff=0.6), r"one: significant, in the predicted direction?"),
+                B.Panel(B.pair(D.magnifier(), B.pic("target"), B.say_("?", "#4CD98A"), h=2.2, w=3.0, buff=0.6), r"two: does the interval hold the original?"),
+                B.Panel(B.pair(D.satellite_dish(2.4), B.say_(r"$d_{33}$", "#B79CFF"), B.say_("?", "#B79CFF"), h=2.2, w=3.0, buff=0.6), r"three: could the original have seen it?"),
+                B.Panel(B.pair(D.scales(), B.pic("two_docs"), B.say_("?", "#FF9F43"), h=2.2, w=3.0, buff=0.6), r"four: which claim do the new data favour?"),
+                B.Panel(B.pair(B.pic("shield_check"), B.say_(r"$\neq$", "#48D6C8"), B.pic("ruler"), h=2.2, w=3.0, buff=0.6), r"real, and smaller, can both be true"),
+            ], tag=tag)
         self.clear_scene()
 
     def board(self):

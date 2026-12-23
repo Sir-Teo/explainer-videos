@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.psychology.psych12.common import *  # noqa: F403
@@ -24,16 +27,6 @@ class BaseRates(VoiceoverScene):
 
     def problem(self):
         d = load("baserates")
-        head = heading(r"The mammogram problem")
-        rows = rows_of([
-            (r"1\% of women screened have breast cancer", SIGNALC),
-            (r"if a woman has it, \ the mammogram is positive 80\% of the time: \ the hit rate", HIT),
-            (r"if she does not, \ it is still positive 9.6\% of the time: \ the false-alarm rate", FA),
-            (r"a woman's mammogram is positive. \ How likely is it that she has cancer?", THRESH),
-        ], 11.6, 32, 0.38).move_to([0, 0.6, 0])
-        ans = label(rf"about {pct(d['nf_ppv'])}", font_size=60, color=THRESH).move_to([0, -2.3, 0])
-        tags = VGroup(published_tag(archive.GIGERENZER_HOFFRAGE_1995.cite),
-                      note(r"the problem's numbers, \ as posed in the studies").to_corner(DR, buff=0.3))
         with self.voiceover(
             "Detection theory describes the test. It doesn't, on its own, tell you what a yes means. Here's a "
             "problem that has been put to doctors and students for decades, with these numbers. "
@@ -44,12 +37,14 @@ class BaseRates(VoiceoverScene):
             "cancer? Take a moment. <bookmark mark='e'/> The answer is about eight percent. Most people, doctors "
             "included, guess far higher."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tags), FadeIn(rows[0]))
-            for i, m in enumerate("bcd"):
-                vo.wait_until(m)
-                self.play(FadeIn(rows[i + 1]))
-            vo.wait_until("e")
-            self.play(FadeIn(ans, scale=0.8))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("clipboard"), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"what does a yes mean?"),
+                B.Panel(B.people(100, "#FF7A7A", 0.3, cols=20, lit=range(1)), r"one woman in a hundred has it"),
+                B.Panel(B.donut(0.8, "#4CD98A"), r"if she has it: positive, eighty in a hundred"),
+                B.Panel(B.donut(0.096, "#FF9F43", says=r"9.6\%"), r"if she doesn't: still positive, sometimes"),
+                B.Panel(B.pair(B.pic("clipboard"), B.say_(r"$+$", "#FF9F43"), B.say_("?", "#FF9F43"), h=2.2, w=3.0, buff=0.6), r"hers is positive: how likely is it?"),
+                B.Panel(B.donut(0.08, "#4CD98A", says=r"8\%"), r"about eight in a hundred"),
+            ])
         self.clear_scene()
 
     def tree(self):

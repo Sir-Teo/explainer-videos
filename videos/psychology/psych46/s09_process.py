@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych46.common import *  # noqa: F403
 
 
@@ -54,16 +57,6 @@ class Process(VoiceoverScene):
         self.clear_scene()
 
     def satisficing(self):
-        head = heading(r"Optimizing or satisficing")
-        rows = rows_of([
-            (r"Krosnick, \ 1991: \ doing all four steps carefully takes effort; \ when motivation or ability is low, "
-             r"\ respondents take shortcuts: \ satisficing (Simon's word, \ Part 24)", WHITE),
-            (r"weak satisficing: \ the first acceptable answer, \ agreeing, \ the middle category", PERSON),
-            (r"strong satisficing: \ ``don't know'', \ the same answer down a whole grid, \ or random clicks", AUTH),
-            (r"it rises with difficulty and fatigue: \ late in a long questionnaire, \ on hard questions, \ among "
-             r"less motivated respondents", MODEL),
-            (r"the remedies are in the design: \ shorter surveys, \ clear questions, \ and reasons to care", GOOD),
-        ], 12.4, 22, 0.42).move_to([0, -0.3, 0])
         tag = published_tag(r"Krosnick (1991)")
         with self.voiceover(
             "Doing all four steps carefully takes effort. <bookmark mark='a'/> Jon Krosnick argued in 1991 that when "
@@ -74,8 +67,12 @@ class Process(VoiceoverScene):
             "on hard questions, among less motivated respondents. <bookmark mark='e'/> The remedies are in the "
             "design: shorter surveys, clear questions, and reasons to care."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("steps"), B.pic("brain"), h=2.6, w=3.6, buff=0.7), r"four careful steps take effort"),
+                B.Panel(B.pair(B.pic("shuffle"), B.pic("clock"), h=2.6, w=3.6, buff=0.7), r"so people take shortcuts"),
+                B.Panel(B.pair(B.pic("clipboard"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"weak: the first answer that will do"),
+                B.Panel(B.pair(B.pic("clipboard"), B.pic("straight"), B.pic("dice"), h=2.2, w=3.0, buff=0.6), r"strong: one column, or random clicks"),
+                B.Panel(B.pair(B.pic("clock"), B.pic("growth_line"), h=2.6, w=3.6, buff=0.7), r"worse late, and when it's hard"),
+                B.Panel(B.pair(B.crossed(D.newspaper(2.4)), B.pic("heart"), h=2.6, w=3.6, buff=0.7), r"shorter, clearer, and worth their time"),
+            ], tag=tag)
         self.clear_scene()

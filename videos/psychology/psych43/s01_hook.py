@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych43.common import *  # noqa: F403
 from explainer.chapter_art import title_art
 
@@ -13,16 +16,6 @@ class Hook(VoiceoverScene):
         self.part()
 
     def project(self):
-        head = heading(r"The degree ends with a project")
-        rows = rows_of([
-            (r"forty-two parts have built a model subject, \ a laboratory, \ a measurement library, \ a false-positive "
-             r"lab and a Ledger of findings", WHITE),
-            (r"a degree ends the way research begins: \ with one study, \ done properly, \ from the choice of target to "
-             r"the report", PERSON),
-            (r"this part replicates two classic effects, \ on screen, \ with every tool the series has built", MODEL),
-            (r"the plan is written down before the data are read, \ and the narration of the results is computed from "
-             r"them", YOU),
-        ], 12.4, 24, 0.48).move_to([0, -0.3, 0])
         with self.voiceover(
             "A degree ends with a project. <bookmark mark='a'/> Forty-two parts have built a model subject, a "
             "laboratory, a measurement library, a false-positive lab, and a Ledger of findings. "
@@ -31,10 +24,13 @@ class Hook(VoiceoverScene):
             "screen, with every tool the series has built. <bookmark mark='d'/> The plan is written down before the "
             "data are read, and the narration of the results is computed from them."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.mortarboard(2.6), B.pic("clipboard"), h=2.6, w=3.6, buff=0.7), r"the degree ends with a project"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"42", "#FF7A7A")), r"parts", size=40), D.gear(), B.pic("ruler"), D.flask(), D.book(1.8), buff=0.9), r"what the series has built"),
+                B.Panel(B.then(B.pair(B.pic("target")), B.pair(B.pic("two_docs"))), r"now one study, done properly"),
+                B.Panel(B.pair(B.pic("face"), B.pic("hourglass"), B.pic("repeat"), h=2.2, w=3.0, buff=0.6), r"two classic effects, run again"),
+                B.Panel(B.then(B.pair(B.pic("lock")), B.pair(D.magnifier())), r"the plan first, then the data"),
+            ])
         self.clear_scene()
 
     def untested(self):
@@ -97,23 +93,19 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def question(self):
-        head = heading(r"Today: \ can you run a study that deserves to be believed?")
-        rows = rows_of([
-            (r"what counts as the same study, \ and how many people it needs", SYMP),
-            (r"the plan, \ written as code and tested on simulated data", MODEL),
-            (r"the experiment, \ the ethics, \ and the data", PERSON),
-            (r"the confirmatory test, \ the verdict, \ the exploration, \ and the report", GOOD),
-        ], 12.4, 27, 0.48).move_to([0, -0.2, 0])
         with self.voiceover(
             "So this part asks whether you can run a study that deserves to be believed. <bookmark mark='a'/> What "
             "counts as the same study, and how many people it needs. <bookmark mark='b'/> The plan, written as code "
             "and tested on simulated data. <bookmark mark='c'/> The experiment, the ethics, and the data. "
             "<bookmark mark='d'/> And then the confirmatory test, the verdict, the exploration, and the report."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.flask(), B.pic("shield_check"), B.say_("?", "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"a study that deserves to be believed?"),
+                B.Panel(B.pair(B.pic("two_docs"), B.say_(r"$=$", "#FF7A7A"), B.pic("two_docs"), B.people(5, "#FF7A7A"), h=1.9, w=2.4), r"what counts as the same, and how many people"),
+                B.Panel(B.pair(B.pic("code_page"), D.laptop(2.4), h=2.6, w=3.6, buff=0.7), r"the plan, written as code"),
+                B.Panel(B.pair(B.people(5, "#B79CFF"), D.scales(), B.pic("hist"), h=2.2, w=3.0, buff=0.6), r"the experiment, the ethics, the data"),
+                B.Panel(B.pair(B.pic("target"), B.pic("compass"), D.newspaper(2.4), h=2.2, w=3.0, buff=0.6), r"the test, the exploration, the report"),
+            ])
         self.clear_scene()
 
     def part(self):

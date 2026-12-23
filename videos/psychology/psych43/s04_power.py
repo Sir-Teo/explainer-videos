@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych43.common import *  # noqa: F403
 from explainer.psychology import capstone as C
 
@@ -60,17 +63,6 @@ class Power(VoiceoverScene):
         self.clear_scene()
 
     def telescopes(self):
-        p = load("plans")
-        head = heading(r"Small telescopes")
-        rows = rows_of([
-            (r"Simonsohn, \ 2015: \ a replication cannot prove an effect is zero; \ but it can show the effect is too "
-             r"small for the original study to have seen", WHITE),
-            (r"$d_{33}$: \ the effect the original had a 33\% chance to detect; \ if a replication rules out effects "
-             r"that large, \ the original telescope was too small for what it claimed to see", MODEL),
-            (rf"ego depletion's original, \ 23 and 24 people: \ $d_{{33}} = {p['ed_d33']:.2f}$", AUTH),
-            (rf"verbal overshadowing's original, \ 44 and 44 people, \ {pct(p['vo_p0'])} correct without a "
-             rf"description: \ $d_{{33}}$ = {100 * p['vo_d33']:.0f} fewer correct picks per 100", GOOD),
-        ], 12.4, 22, 0.44).move_to([0, -0.3, 0])
         tag = published_tag(r"Simonsohn (2015)")
         with self.voiceover(
             "A second benchmark comes from astronomy. <bookmark mark='a'/> In 2015 Uri Simonsohn pointed out that a "
@@ -82,10 +74,13 @@ class Power(VoiceoverScene):
             "overshadowing's original, with forty-four people in each group, it's about sixteen fewer correct picks "
             "per hundred people."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.satellite_dish(2.4), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"a benchmark from astronomy"),
+                B.Panel(B.pair(B.crossed(B.say_(r"0", "#FF7A7A")), D.magnifier(), h=2.6, w=3.6, buff=0.7), r"you can't prove zero, only ``too small to see''"),
+                B.Panel(B.row(B.say_(r"$d_{33}$", "#4CD98A"), B.say_(r"$=$", "#4CD98A"), B.named(B.pair(B.say_(r"$\frac{1}{3}$", "#4CD98A")), r"chance to detect", size=40), buff=0.9), r"the smallest effect the first study could see"),
+                B.Panel(B.pair(B.pic("hourglass"), B.say_(r"$d_{33} \approx 0.46$", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"ego depletion"),
+                B.Panel(B.row(B.pic("face"), B.named(B.pair(B.say_(r"16", "#FF9F43")), r"fewer correct, per 100", size=40), buff=0.9), r"verbal overshadowing"),
+            ], tag=tag)
         self.clear_scene()
 
     def curve(self):

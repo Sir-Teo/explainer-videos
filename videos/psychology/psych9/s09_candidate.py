@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.psychology.psych9.common import *  # noqa: F403
@@ -151,28 +154,6 @@ class Candidate(VoiceoverScene):
 
     def collapse(self):
         c, ch, b = archive.CASPI_2003.data, archive.CHABRIS_2012.data, archive.BORDER_2019.data
-        head = heading(r"Then the tests arrived")
-        items = [
-            (r"2009", rf"the serotonin gene and depression, \ pooled: \ {c['risch_studies']} studies, \ more than "
-                      rf"{num(c['risch_people'])} people", r"no association, \ with stress or without", BAD),
-            (r"2012", rf"{ch['variants']} published variants for intelligence, \ retested in three large samples",
-             rf"{ch['significant']} of {ch['tests']} tests significant; \ {ch['expected'][0]} to {ch['expected'][1]} expected "
-             r"if the effects were real", BAD),
-            (r"2019", rf"the {b['genes']} most-studied genes for depression, \ a plan registered in advance, \ up to "
-                      rf"{num(b['n_max'])} people", r"none held up; \ no better than genes picked at random",
-             BAD),
-        ]
-        rows = VGroup()
-        for i, (year, what, found, col) in enumerate(items):
-            y = 2.1 - 1.4 * i
-            yr = label(year, font_size=44, color=DATA).move_to([-5.7, y, 0])
-            txt = VGroup(wrapped_label(what, 10.2, 29, WHITE), wrapped_label(found, 10.2, 30, col)).arrange(
-                DOWN, aligned_edge=LEFT, buff=0.08)
-            txt.move_to([0, y, 0]).align_to(np.array([-4.6, 0, 0]), LEFT)
-            rows.add(VGroup(yr, txt))
-        end = wrapped_label(r"Genes do matter for behaviour: \ the twin studies stand. \ Each gene matters so little that "
-                            r"this method could not see it.", 12.4, 31, P.ACCENT).to_edge(DOWN, buff=0.85)
-        src = published_tag(archive.BORDER_2019.cite + r"; \ " + archive.CHABRIS_2012.cite)
         with self.voiceover(
             "And then the tests arrived. <bookmark mark='a'/> In 2009, a pooled analysis of "
             f"{c['risch_studies']} studies, more than {c['risch_people']:,} people, found no association "
@@ -188,13 +169,11 @@ class Candidate(VoiceoverScene):
             "for behaviour. The twin studies stand. It's that each gene matters so little that this "
             "method couldn't see it."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(src), FadeIn(rows[0][0]))
-            vo.wait_until("a")
-            self.play(FadeIn(rows[0][1]))
-            vo.wait_until("b")
-            self.play(FadeIn(rows[1]))
-            vo.wait_until("c")
-            self.play(FadeIn(rows[2]))
-            vo.wait_until("d")
-            self.play(FadeIn(end, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.flask(), B.pic("helix"), h=2.6, w=3.6, buff=0.7), r"then the tests arrived"),
+                B.Panel(B.row(B.named(B.pair(B.say_(rf"{c['risch_studies']}", "#FF7A7A")), r"studies", size=40), B.named(B.pair(B.say_(rf"{c['risch_people']:,}", "#FF7A7A")), r"people", size=40), B.crossed(B.pic("links")), buff=0.9), r"2009: no link with depression"),
+                B.Panel(B.row(B.named(B.pair(B.say_(rf"{ch['tests']}", "#4CD98A")), r"tests", size=40), B.named(B.pair(B.say_(rf"{ch['significant']}", "#4CD98A")), r"significant", size=40), B.crossed(B.pic("brain")), buff=0.9), r"2012: the genes for intelligence"),
+                B.Panel(B.row(B.named(B.pair(B.say_(rf"{b['genes']}", "#B79CFF")), r"genes", size=40), B.named(B.pair(B.say_(rf"{b['n_max']:,}", "#B79CFF")), r"people, at most", size=40), B.crossed(B.pic("shield_check")), buff=0.9), r"2019: none held up"),
+                B.Panel(B.then(B.named(B.pair(B.say_(r"100s", "#FF9F43")), r"of papers", size=40), B.pair(B.say_(r"0", "#FF9F43"))), r"each gene matters too little to see this way"),
+            ])
         self.clear_scene()

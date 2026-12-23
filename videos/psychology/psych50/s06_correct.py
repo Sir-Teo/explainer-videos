@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych50.common import *  # noqa: F403
 
 
@@ -101,14 +104,6 @@ class Correct(VoiceoverScene):
         self.clear_scene()
 
     def lesson(self):
-        head = heading(r"No method works everywhere")
-        rows = rows_of([
-            (r"Carter, \ Sch\"onbrodt, \ Gervais and Hilgard, \ 2019: \ the same exercise across many simulated "
-             r"literatures; \ every method failed somewhere", WHITE),
-            (r"each correction assumes a particular filter; \ when the real one differs, \ so does the answer", AUTH),
-            (r"report several, \ and treat their disagreement as the honest uncertainty", PERSON),
-            (r"the methods detect a problem better than they fix it: \ the fix is to stop filtering", YOU),
-        ], 12.4, 23, 0.46).move_to([0, -0.3, 0])
         tag = published_tag(r"Carter et al.\ (2019)")
         with self.voiceover(
             "So no method works everywhere. <bookmark mark='a'/> In 2019 Evan Carter and colleagues ran the same "
@@ -117,8 +112,11 @@ class Correct(VoiceoverScene):
             "answer. <bookmark mark='c'/> Report several, and treat their disagreement as the honest uncertainty. "
             "<bookmark mark='d'/> The methods detect a problem better than they fix it. The fix is to stop filtering."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("lever"), B.crossed(B.pic("shield_check")), h=2.6, w=3.6, buff=0.7), r"no method works everywhere"),
+                B.Panel(B.pair(B.pic("two_docs"), B.pic("repeat"), h=2.6, w=3.6, buff=0.7), r"2019: each one tried, each one failed somewhere"),
+                B.Panel(B.pair(B.pic("funnel"), B.say_(r"$\neq$", "#4CD98A"), B.pic("funnel"), h=2.2, w=3.0, buff=0.6), r"each assumes its own filter"),
+                B.Panel(B.pair(B.pic("two_paths"), B.pic("two_paths"), h=2.6, w=3.6, buff=0.7), r"report several; the gap is your uncertainty"),
+                B.Panel(B.pair(B.crossed(B.pic("funnel")), h=3.2, w=6.0), r"the cure: stop filtering"),
+            ], tag=tag)
         self.clear_scene()

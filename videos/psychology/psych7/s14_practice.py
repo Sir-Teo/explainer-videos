@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.psychology.psych7.common import *  # noqa: F403
@@ -170,19 +173,6 @@ class Practice(VoiceoverScene):
         self.clear_scene()
 
     def report(self):
-        head = heading(r"What goes in the report")
-        items = [
-            (r"the question, \ in the referrer's words", WHITE),
-            (r"what she could do before: \ schooling, work, \ tests that damage usually spares", WHITE),
-            (r"each score against people like her, \ with the size of the control sample in the arithmetic",
-             THRESH),
-            (r"how many tests were given, \ and how many low scores that many tests produce by chance", THRESH),
-            (r"the pattern: \ what is low, what is intact, \ and whether the scan says it should be", SPARED),
-            (r"what it means on Monday morning: \ a classroom, a timetable, thirty names", P.ACCENT),
-        ]
-        rows = VGroup(*[wrapped_label(rf"{k + 1}. \ {t}", 12.6, 33, col) for k, (t, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.4).next_to(head, DOWN, buff=0.55)
-        keep_in_frame(rows)
         with self.voiceover(
             "So here's the shape of a careful report. <bookmark mark='a'/> The question, in the words of "
             "whoever asked it. <bookmark mark='b'/> What she could do before, estimated from her schooling, "
@@ -195,8 +185,13 @@ class Practice(VoiceoverScene):
             "part, from Broca onward, is in that list. One person, compared fairly, on tasks chosen to "
             "tell two explanations apart."
         ) as vo:
-            self.play(FadeIn(head))
-            for k, mark_ in enumerate("abcdef"):
-                vo.wait_until(mark_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.pic("two_docs"), r"the shape of a careful report"),
+                B.Panel(B.pair(B.pic("speech"), B.say_("?", "#FF7A7A"), h=2.6, w=3.6, buff=0.7), r"the question, in her own words"),
+                B.Panel(B.pair(D.schoolhouse(), D.briefcase(), h=2.6, w=3.6, buff=0.7), r"what she could do before"),
+                B.Panel(B.pair(B.pic("bell"), D.person(2.2), B.people(5, "#B79CFF"), h=2.2, w=3.0, buff=0.6), r"each score, against people like her"),
+                B.Panel(B.pair(B.pic("exam"), B.pic("exam"), B.pic("exam"), B.pic("dice"), h=1.9, w=2.4), r"how many low scores chance would give"),
+                B.Panel(B.pair(B.pic("puzzle"), B.pic("brain"), h=2.6, w=3.6, buff=0.7), r"what's low, what's spared, and does the scan agree?"),
+                B.Panel(B.pair(B.pic("calendar"), D.schoolhouse(), B.people(5, "#FF7AC6"), h=2.2, w=3.0, buff=0.6), r"and what it means on Monday morning"),
+            ])
         self.clear_scene()

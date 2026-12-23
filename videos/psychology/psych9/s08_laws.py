@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.psychology.psych9.common import *  # noqa: F403
@@ -21,21 +24,7 @@ class Laws(VoiceoverScene):
         self.clear_scene()
 
     def laws(self):
-        t = archive.TURKHEIMER_2000.data
         pm = archive.POLDERMAN_2015.data
-        head = heading(r"2000: \ three laws of behaviour genetics")
-        cols = (GENE, HOME, OWN)
-        rows = VGroup(*[VGroup(label(str(i + 1), font_size=54, color=c), wrapped_label(txt, 10.6, 32, WHITE)).arrange(
-            RIGHT, buff=0.5) for i, (txt, c) in enumerate(zip(t["laws"], cols))]).arrange(DOWN, aligned_edge=LEFT, buff=0.42)
-        rows.move_to([0, 1.2, 0])
-        stats_ = VGroup(
-            big_number(rf"{pm['traits']:,}".replace(",", "{,}"), r"traits", DATA, font_size=50, width=3.0),
-            big_number(r"14.5 million", r"pairs of twins", DATA, font_size=50, width=3.6),
-            big_number(pct(pm["h2"]), r"mean heritability", GENE, font_size=50, width=3.6),
-            big_number(pct(pm["additive_share"]), r"of traits fit the simple additive model", GENE, font_size=50, width=3.8),
-        ).arrange(RIGHT, buff=0.55, aligned_edge=UP).move_to([0, -2.1, 0])
-        keep_in_frame(stats_)
-        src = published_tag(archive.TURKHEIMER_2000.cite + r"; \ " + archive.POLDERMAN_2015.cite)
         with self.voiceover(
             "By the year 2000, twin and adoption studies had piled up so consistently that the "
             "psychologist Eric Turkheimer summed them up as three laws. <bookmark mark='a'/> First: all "
@@ -49,15 +38,13 @@ class Laws(VoiceoverScene):
             "model was enough. The first law has held. As laws of psychology go, it's one of the best "
             "replicated we have."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(src), *[FadeIn(r[0]) for r in rows])
-            vo.wait_until("a")
-            self.play(FadeIn(rows[0][1], shift=RIGHT * 0.15))
-            vo.wait_until("b")
-            self.play(FadeIn(rows[1][1], shift=RIGHT * 0.15))
-            vo.wait_until("c")
-            self.play(FadeIn(rows[2][1], shift=RIGHT * 0.15))
-            vo.wait_until("d")
-            self.play(LaggedStart(*[FadeIn(s, shift=UP * 0.1) for s in stats_], lag_ratio=0.6), run_time=5.0)
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.say_(r"3", "#5AC8FA"), B.pic("helix"), h=2.6, w=3.6, buff=0.7), r"2000: three laws"),
+                B.Panel(B.pair(B.pic("helix"), B.people(5, "#FF7A7A"), h=2.6, w=3.6, buff=0.7), r"one: every trait is partly heritable"),
+                B.Panel(B.pair(D.house(1.6), B.say_(r"$<$", "#4CD98A"), B.pic("helix"), h=2.2, w=3.0, buff=0.6), r"two: the family you're raised in counts less"),
+                B.Panel(B.pair(B.pic("dice"), B.say_("?", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"three: much comes from neither"),
+                B.Panel(B.row(B.named(B.pair(B.say_(rf"{pm['traits']:,}", "#FF9F43")), r"traits", size=40), B.named(B.pair(B.say_(r"14", "#FF9F43")), r"million pairs", size=40), B.named(B.pair(B.say_(rf"{100 * pm['h2']:.0f}\%", "#FF9F43")), r"heritable", size=40), buff=0.9), r"2015: fifty years, pooled"),
+            ])
         self.clear_scene()
 
     def puzzle(self):

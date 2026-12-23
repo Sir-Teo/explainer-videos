@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych46.common import *  # noqa: F403
 from explainer.chapter_art import title_art
 
@@ -71,13 +74,6 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def question(self):
-        head = heading(r"Today: \ how do you turn a preference into a number?")
-        rows = rows_of([
-            (r"paired comparisons, \ Thurstone's law and Luce's axiom", SYMP),
-            (r"random utility, \ the logit, \ and where it fails", MODEL),
-            (r"decoys, \ compromises and conjoint analysis", PERSON),
-            (r"what happens between a survey question and its answer", GOOD),
-        ], 12.4, 27, 0.48).move_to([0, -0.2, 0])
         with self.voiceover(
             "So this part asks how to turn I prefer this one into a number, and what happens between a question and "
             "its answer. <bookmark mark='a'/> Paired comparisons, Thurstone's law and Luce's axiom. "
@@ -85,10 +81,13 @@ class Hook(VoiceoverScene):
             "compromises, and the conjoint studies that price products. <bookmark mark='d'/> And what happens "
             "between a survey question and its answer."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.then(B.pair(B.pic("heart")), B.pair(B.say_(r"0.73", "#5AC8FA"), B.say_("?", "#5AC8FA"))), r"can a preference be a number?"),
+                B.Panel(B.pair(D.cookie(1.0), B.say_(r"or", "#FF7A7A"), D.banana(1.8), h=2.2, w=3.0, buff=0.6), r"this one, or that one"),
+                B.Panel(B.pair(B.pic("dice"), B.say_(r"$\log$", "#4CD98A"), B.say_("?", "#4CD98A"), h=2.2, w=3.0, buff=0.6), r"the logit, and where it fails"),
+                B.Panel(B.pair(D.price_tag("$40"), D.price_tag("$90"), B.say_("?", "#B79CFF"), h=2.2, w=3.0, buff=0.6), r"decoys, compromises, and prices"),
+                B.Panel(B.pair(B.pic("clipboard"), B.pic("brain"), B.pic("speech"), h=2.2, w=3.0, buff=0.6), r"and between the question and the answer"),
+            ])
         self.clear_scene()
 
     def part(self):

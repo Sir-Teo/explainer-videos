@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych46.common import *  # noqa: F403
 
 
@@ -49,17 +52,6 @@ class Practice(VoiceoverScene):
         self.clear_scene()
 
     def ratings(self):
-        head = heading(r"Leaderboards are paired comparisons")
-        rows = rows_of([
-            (r"chess ratings, \ sports rankings and the arenas that rank AI chatbots all fit Bradley and Terry's model "
-             r"to wins and losses", WHITE),
-            (r"the same questions as Thurstone's: \ is one dimension enough, \ and are the comparisons independent?",
-             MODEL),
-            (r"who chooses the pairs matters: \ if strong players meet only each other, \ the scale stretches", PERSON),
-            (r"and the voters are a sample: \ an arena's rating is a fact about its voters' preferences, \ not about "
-             r"everyone's", AUTH),
-            (r"report the uncertainty: \ a ranking gap smaller than its error is not a ranking", YOU),
-        ], 12.4, 22, 0.42).move_to([0, -0.3, 0])
         with self.voiceover(
             "One more place these models run. <bookmark mark='a'/> Chess ratings, sports rankings, and the arenas "
             "that rank AI chatbots by people's votes all fit Bradley and Terry's model to wins and losses. "
@@ -69,8 +61,12 @@ class Practice(VoiceoverScene):
             "about its voters' preferences, not everyone's. <bookmark mark='e'/> Report the uncertainty. A gap "
             "smaller than its error isn't a ranking."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(D.scoreboard(3.0), r"one more place these models run"),
+                B.Panel(B.pair(D.trophy(2.0), B.pic("robot_head"), h=2.6, w=3.6, buff=0.7), r"chess, sport, and chatbot arenas"),
+                B.Panel(B.pair(B.pic("straight"), B.say_("?", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"is one dimension enough?"),
+                B.Panel(B.pair(B.pic("two_crowds"), B.say_("?", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"if the strong meet only the strong, it stretches"),
+                B.Panel(B.pair(B.people(5, "#FF9F43"), D.scoreboard(2.8), h=2.6, w=3.6, buff=0.7), r"a rating is a fact about its voters"),
+                B.Panel(B.pair(B.pic("bell"), B.say_(r"$\pm$", "#48D6C8"), B.pic("bell"), h=2.2, w=3.0, buff=0.6), r"a gap inside the error isn't a ranking"),
+            ])
         self.clear_scene()

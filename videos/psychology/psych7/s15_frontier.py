@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.psychology.psych7.common import *  # noqa: F403
@@ -169,26 +172,6 @@ class Frontier(VoiceoverScene):
         self.clear_scene()
 
     def open(self):
-        head = heading(r"What is not settled")
-        items = [
-            (r"Can a map be corrected for where strokes fall?",
-             r"Methods that weigh all points together help. \ None removes the problem.", THRESH),
-            (r"Is the damage the lesion, \ or what the lesion disconnects?",
-             r"A small hole in a cable can silence regions far away that look intact on the scan.", PARIETAL),
-            (r"What does the cerebellum do for thought?",
-             r"Most of the brain's neurons are there, \ and this part gave it one line.", CEREBELLUM),
-            (r"Are ``areas'' the right unit at all?",
-             r"Or are they our drawing of something that is graded, overlapping, and different in each "
-             r"person?", TEMPORAL),
-        ]
-        rows = VGroup()
-        for q, a, col in items:
-            rows.add(VGroup(wrapped_label(q, 12.6, 34, col), wrapped_label(a, 12.6, 29, GREY_A)).arrange(
-                DOWN, aligned_edge=LEFT, buff=0.1))
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.6).move_to([0, 0.0, 0])
-        keep_in_frame(rows)
-        star = wrapped_label(r"$\star$ \ Problem 7: \ design the lesion study that tells a damaged region from a "
-                             r"damaged connection.", 12.6, 29, P.ACCENT).to_edge(DOWN, buff=0.4)
         with self.voiceover(
             "So here's what isn't settled. <bookmark mark='a'/> Can a map be corrected for where strokes "
             "tend to fall? Methods that weigh all the points together, instead of one at a time, do better. "
@@ -203,10 +186,12 @@ class Frontier(VoiceoverScene):
             "person? <bookmark mark='e'/> The starred problem asks you to design the study that would "
             "tell a damaged region from a damaged connection."
         ) as vo:
-            self.play(FadeIn(head))
-            for k, mark_ in enumerate("abcd"):
-                vo.wait_until(mark_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.15))
-            vo.wait_until("e")
-            self.play(FadeIn(star, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.say_(r"4", "#5AC8FA"), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"what isn't settled"),
+                B.Panel(B.pair(B.pic("brain"), B.pic("world"), B.say_("?", "#FF7A7A"), h=2.2, w=3.0, buff=0.6), r"can the map be corrected for where strokes fall?"),
+                B.Panel(B.pair(B.crossed(B.pic("brain")), B.say_(r"or", "#4CD98A"), B.pic("cable_cut"), B.say_("?", "#4CD98A"), h=1.9, w=2.4), r"the hole, or the cable it cut?"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"$80\%$", "#B79CFF")), r"of the neurons", size=40), B.say_("?", "#B79CFF"), buff=0.9), r"what does the cerebellum do for thought?"),
+                B.Panel(B.pair(B.pic("tiles"), B.say_(r"or", "#FF9F43"), B.pic("hues"), B.say_("?", "#FF9F43"), h=1.9, w=2.4), r"are areas real, or our drawing?"),
+                B.Panel(B.pair(D.flask(), B.pic("cable_cut"), B.pic("brain"), h=2.2, w=3.0, buff=0.6), r"the starred problem: tell them apart"),
+            ])
         self.clear_scene()

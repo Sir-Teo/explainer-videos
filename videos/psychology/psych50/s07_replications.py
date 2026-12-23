@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych50.common import *  # noqa: F403
 
 
@@ -55,13 +58,6 @@ class Replications(VoiceoverScene):
         self.clear_scene()
 
     def lesson(self):
-        head = heading(r"Precise, \ and wrong")
-        rows = rows_of([
-            (r"pooling more filtered studies narrows the interval around the wrong number", AUTH),
-            (r"a meta-analysis cannot be better than the literature it pools: \ garbage in, \ precise garbage out", WHITE),
-            (r"a single large registered study can outweigh a hundred small unregistered ones", GOOD),
-            (r"that is why the Ledger's records are mostly multi-site replications, \ not meta-analyses", YOU),
-        ], 12.4, 23, 0.46).move_to([0, -0.3, 0])
         with self.voiceover(
             "So a meta-analysis can be precise and wrong. <bookmark mark='a'/> Pooling more filtered studies narrows "
             "the interval around the wrong number. <bookmark mark='b'/> A meta-analysis can't be better than the "
@@ -69,8 +65,11 @@ class Replications(VoiceoverScene):
             "unregistered ones. <bookmark mark='d'/> That's why the Ledger's records are mostly multi-site "
             "replications, not meta-analyses."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("target"), B.crossed(B.pic("target")), h=2.6, w=3.6, buff=0.7), r"precise, and wrong"),
+                B.Panel(B.then(B.pair(B.pic("two_docs"), B.pic("two_docs")), B.pair(B.crossed(B.pic("target")))), r"more filtered studies, a tighter mistake"),
+                B.Panel(B.pair(D.bookshelf(2.6), B.pic("lock"), h=2.6, w=3.6, buff=0.7), r"no better than what it pools"),
+                B.Panel(B.row(B.named(B.pair(B.pic("clipboard")), r"one registered", size=40), B.say_(r"$>$", "#B79CFF"), B.named(B.pair(B.pic("two_docs")), r"a hundred not", size=40), buff=0.9), r"size and a plan beat a pile"),
+                B.Panel(B.pair(D.book(1.8), D.flask(), D.flask(), D.flask(), h=1.9, w=2.4), r"so the Ledger prefers many labs"),
+            ])
         self.clear_scene()

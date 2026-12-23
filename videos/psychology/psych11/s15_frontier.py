@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.psychology.psych11.common import *  # noqa: F403
@@ -23,21 +26,6 @@ class Frontier(VoiceoverScene):
         self.clear_scene()
 
     def measure(self):
-        head = heading(r"Did Fechner measure a sensation?")
-        left = VGroup(label(r"what is solid", font_size=34, color=MODEL),
-                      rows_of([(r"thresholds: \ curves fitted to counts, \ with intervals", WHITE),
-                               (r"Weber's law over the middle of each range", WHITE),
-                               (r"power-law form in magnitude estimates, \ and matches that agree", WHITE)], 5.6, 28, 0.25)
-                      ).arrange(DOWN, aligned_edge=LEFT, buff=0.3)
-        right = VGroup(label(r"what is argued", font_size=34, color=BAD),
-                       rows_of([(r"that a just noticeable step is a unit of sensation (Fechner)", WHITE),
-                                (r"that the numbers people say form a ratio scale (Stevens)", WHITE),
-                                (r"that a sensation has a size at all, \ apart from what people can tell apart", WHITE)],
-                               5.6, 28, 0.25)).arrange(DOWN, aligned_edge=LEFT, buff=0.3)
-        VGroup(left, right).arrange(RIGHT, buff=1.0, aligned_edge=UP).move_to([0, 0.5, 0])
-        end = wrapped_label(r"Part 3's lesson, \ at the root of the subject: \ a number is a measurement only if the "
-                            r"structure it claims is really there. \ For discrimination, \ it is. \ For the size of a "
-                            r"sensation, \ the case is still open.", 12.4, 30, THRESH).to_edge(DOWN, buff=0.6)
         with self.voiceover(
             "Here's the frontier, and it's at the root of the subject. Did Fechner, or anyone since, "
             "measure a sensation? <bookmark mark='a'/> What's solid: thresholds, as curves fitted to "
@@ -50,13 +38,12 @@ class Frontier(VoiceoverScene):
             "only if the structure it claims is really there. For telling things apart, it is. For the "
             "size of a sensation, the case is still open, and Kant's first objection still has a foothold."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(left[0]), FadeIn(right[0]))
-            vo.wait_until("a")
-            self.play(FadeIn(left[1], lag_ratio=0.5), run_time=3.0)
-            vo.wait_until("b")
-            self.play(FadeIn(right[1], lag_ratio=0.5), run_time=3.0)
-            vo.wait_until("c")
-            self.play(FadeIn(end, shift=UP * 0.1))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.pair(B.pic("ruler"), B.pic("heart"), B.say_("?", "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"did anyone measure a sensation?"),
+                B.Panel(B.row(B.named(B.pair(B.pic("shield_check")), r"solid", size=40), B.pic("logistic"), B.pic("straight"), buff=0.9), r"thresholds, Weber's law, the power form"),
+                B.Panel(B.row(B.named(B.pair(B.pic("two_chairs")), r"argued", size=40), B.pic("steps"), B.say_("?", "#4CD98A"), buff=0.9), r"is a just noticeable step a unit?"),
+                B.Panel(B.row(B.named(B.pair(D.scales()), r"telling apart: yes", size=40), B.named(B.pair(B.say_("?", "#B79CFF")), r"how big it feels: open", size=40), buff=0.9), r"where Kant still has a foothold"),
+            ])
         self.clear_scene()
 
     def thurstone(self):
@@ -173,14 +160,6 @@ class Frontier(VoiceoverScene):
         self.clear_scene()
 
     def open(self):
-        head = heading(r"Open questions")
-        rows = rows_of([
-            (r"why the near miss? \ Loud tones beat Weber's law slightly, \ and no one account has won", STEVC),
-            (r"growing noise or a compressed code? \ Thresholds cannot say; \ confidence, \ times and cells might", WEBERC),
-            (r"why do exponents differ between senses, \ and how much of each is made by the experiment?", THRESH),
-            (r"$\star$ \ design an experiment that tells Psyche's two observers of chapter 10 apart, \ using anything but "
-             r"thresholds", YOU),
-        ], 12.4, 31, 0.4).move_to([0, -0.1, 0])
         with self.voiceover(
             "Four questions to carry out of this part. <bookmark mark='a'/> Why the near miss? Loud tones "
             "beat Weber's law slightly, and no single account has won. <bookmark mark='b'/> Growing noise "
@@ -190,8 +169,11 @@ class Frontier(VoiceoverScene):
             "an experiment that tells Psyche's two observers of chapter ten apart, using anything except "
             "their thresholds."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(rows[0]))
-            for mark_, r in zip("bcd", rows[1:]):
-                vo.wait_until(mark_)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.say_(r"4", "#5AC8FA"), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"four questions to carry out of here"),
+                B.Panel(B.pair(B.pic("speaker"), B.say_("?", "#FF7A7A"), h=2.6, w=3.6, buff=0.7), r"why do loud tones beat Weber, slightly?"),
+                B.Panel(B.pair(B.pic("wave"), B.say_(r"or", "#4CD98A"), B.pic("logistic"), B.say_("?", "#4CD98A"), h=1.9, w=2.4), r"more noise, or a squeezed code?"),
+                B.Panel(B.pair(B.pic("eye"), B.pic("ear"), B.pic("hand"), B.say_("?", "#B79CFF"), h=1.9, w=2.4), r"why does each sense have its own exponent?"),
+                B.Panel(B.pair(D.flask(), D.person(2.0), B.say_(r"$\neq$", "#FF9F43"), D.person(2.0), h=1.9, w=2.4), r"the starred problem: tell the two observers apart"),
+            ])
         self.clear_scene()

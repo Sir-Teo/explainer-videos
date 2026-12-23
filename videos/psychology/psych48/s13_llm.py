@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych48.common import *  # noqa: F403
 
 
@@ -19,17 +22,6 @@ class Llm(VoiceoverScene):
         self.clear_scene()
 
     def battery(self):
-        head = heading(r"Giving a model the Battery")
-        rows = rows_of([
-            (r"a language model can be given a psychology experiment as text, \ and its answers scored like a "
-             r"participant's", WHITE),
-            (r"Binz and Schulz, \ 2023: \ on classic judgment tasks some models answered much like people, \ biases "
-             r"included, \ and failed in other places", MODEL),
-            (r"later, \ models fine-tuned on trial-level data from many experiments were offered as general models "
-             r"of human choice, \ predicting held-out participants well", PERSON),
-            (r"the same checks apply as to any model: \ recovery, \ comparison against simple models, \ and whether "
-             r"it produces the effects for the right reasons", AUTH),
-        ], 12.4, 22, 0.44).move_to([0, -0.3, 0])
         tag = published_tag(r"Binz \& Schulz (2023)")
         with self.voiceover(
             "A new kind of candidate model. <bookmark mark='a'/> A language model can be given a psychology "
@@ -40,10 +32,13 @@ class Llm(VoiceoverScene):
             "held-out participants well. <bookmark mark='d'/> The same checks apply as to any model: recovery, "
             "comparison against simple models, and whether it produces the effects for the right reasons."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("robot_head"), B.pic("clipboard"), h=2.6, w=3.6, buff=0.7), r"a new kind of candidate"),
+                B.Panel(B.then(B.pair(B.pic("two_docs")), B.pair(B.pic("robot_head")), B.pair(B.pic("clipboard"))), r"give it the experiment, score its answers"),
+                B.Panel(B.pair(B.pic("robot_head"), B.say_(r"$\approx$", "#4CD98A"), D.person(2.4), B.say_("?", "#4CD98A"), h=1.9, w=2.4), r"2023: like people on some, not on others"),
+                B.Panel(B.then(B.pair(B.say_(r"$10^6$", "#B79CFF"), B.pic("two_docs")), B.pair(B.pic("crystal"))), r"later: trained on people's choices"),
+                B.Panel(B.pair(B.pic("repeat"), D.scales(), B.pic("light_bulb"), h=2.2, w=3.0, buff=0.6), r"the same checks as for any model"),
+            ], tag=tag)
         self.clear_scene()
 
     def explain(self):

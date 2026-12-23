@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych43.common import *  # noqa: F403
 
 
@@ -50,15 +53,6 @@ class Build(VoiceoverScene):
         self.clear_scene()
 
     def checks(self):
-        head = heading(r"Checks built in")
-        rows = rows_of([
-            (r"attention checks: \ an occasional trial with an obvious answer; \ the rule for excluding people who "
-             r"miss them is fixed in advance", SYMP),
-            (r"timing: \ a browser's clock and screen add delay and jitter; \ validate them with a photodiode or "
-             r"a known stimulus, \ as Part 1 measured", PERSON),
-            (r"a pilot: \ run the whole pipeline on a few people to find the bugs, \ and throw their data away", MODEL),
-            (r"the experiment, \ its code and its materials are shared, \ so anyone can run the same study", YOU),
-        ], 12.4, 23, 0.46).move_to([0, -0.3, 0])
         with self.voiceover(
             "Checks are built in. <bookmark mark='a'/> Attention checks: an occasional trial with an obvious answer, "
             "and the rule for excluding people who miss them is fixed in advance. <bookmark mark='b'/> Timing: a "
@@ -67,8 +61,11 @@ class Build(VoiceoverScene):
             "find the bugs, and set their data aside. <bookmark mark='d'/> And the experiment, its code and its "
             "materials are shared, so that anyone can run the same study."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("shield_check"), B.pic("clipboard"), h=2.6, w=3.6, buff=0.7), r"checks, built in"),
+                B.Panel(B.pair(B.pic("eye"), B.pic("bell_ring"), h=2.6, w=3.6, buff=0.7), r"attention: an obvious question now and then"),
+                B.Panel(B.pair(D.laptop(2.4), B.pic("light_bulb"), B.pic("clock"), h=2.2, w=3.0, buff=0.6), r"timing: tested with a light sensor"),
+                B.Panel(B.pair(B.people(5, "#B79CFF"), D.flask(), B.crossed(B.pic("two_docs")), h=2.2, w=3.0, buff=0.6), r"a pilot, to find the bugs, then set aside"),
+                B.Panel(B.pair(B.pic("two_docs"), B.pic("links"), B.pic("world"), h=2.2, w=3.0, buff=0.6), r"and all of it shared"),
+            ])
         self.clear_scene()

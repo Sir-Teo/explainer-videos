@@ -44,16 +44,6 @@ class Levels(VoiceoverScene):
         self.clear_scene()
 
     def resource(self):
-        head = heading(r"Optimal, \ given limited computation")
-        rows = rows_of([
-            (r"people are not optimal for the problem; \ they may be optimal for the problem plus their limits", WHITE),
-            (r"Lieder and Griffiths, \ 2020: \ resource-rational analysis treats thinking itself as costly, \ and "
-             r"asks for the best use of a limited budget", MODEL),
-            (r"heuristics and biases (Part 24) become sensible strategies for a mind that cannot compute everything",
-             GOOD),
-            (r"the danger: \ with enough freedom to choose the costs, \ any behaviour can be called rational; \ the "
-             r"costs must be measured, \ not chosen to fit", AUTH),
-        ], 12.4, 22, 0.44).move_to([0, -0.3, 0])
         tag = published_tag(r"Lieder \& Griffiths (2020)")
         with self.voiceover(
             "Real minds have limits. <bookmark mark='a'/> People aren't optimal for the problem; they may be optimal "
@@ -63,10 +53,13 @@ class Levels(VoiceoverScene):
             "can't compute everything. <bookmark mark='d'/> The danger: with enough freedom to choose the costs, any "
             "behaviour can be called rational. The costs must be measured, not chosen to fit."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("brain"), D.sack(1.8), h=2.6, w=3.6, buff=0.7), r"real minds have limits"),
+                B.Panel(B.pair(D.scales(), B.pic("brain"), B.pic("clock"), h=2.2, w=3.0, buff=0.6), r"best for the problem, plus the limits"),
+                B.Panel(B.pair(B.pic("clock"), D.coin_stack(4, 0.5), B.pic("brain"), h=2.2, w=3.0, buff=0.6), r"thinking costs, so spend it well"),
+                B.Panel(B.pair(B.pic("shuffle"), B.pic("light_bulb"), h=2.6, w=3.6, buff=0.7), r"shortcuts start to look sensible"),
+                B.Panel(B.pair(B.pic("lever"), B.say_("?", "#FF9F43"), h=2.6, w=3.6, buff=0.7), r"but free costs explain anything"),
+            ], tag=tag)
         self.clear_scene()
 
     def samples(self):

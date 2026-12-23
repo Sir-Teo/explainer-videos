@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych47.common import *  # noqa: F403
 
 
@@ -55,16 +58,6 @@ class Stimuli(VoiceoverScene):
         self.clear_scene()
 
     def crisis(self):
-        head = heading(r"The generalizability crisis")
-        rows = rows_of([
-            (r"Yarkoni, \ 2022: \ a study of ``ego depletion'' with one task, \ or of ``faces'' with twelve photographs, "
-             r"\ supports a claim about that task and those photographs", WHITE),
-            (r"the verbal claim is far broader than the statistical model that tests it", AUTH),
-            (r"so either widen the model, \ sampling tasks, \ stimuli, \ experimenters and settings, \ and treating "
-             r"them as random", GOOD),
-            (r"or narrow the claim to what was sampled", PERSON),
-            (r"Part 43's replications varied labs; \ few studies vary their stimuli", YOU),
-        ], 12.4, 22, 0.42).move_to([0, -0.3, 0])
         tag = published_tag(r"Yarkoni (2022)")
         with self.voiceover(
             "Tal Yarkoni pushed the point further in 2022. <bookmark mark='a'/> A study of ego depletion with one "
@@ -74,10 +67,14 @@ class Stimuli(VoiceoverScene):
             "treating them as random. <bookmark mark='d'/> Or narrow the claim to what was sampled. "
             "<bookmark mark='e'/> Part 43's replications varied the labs. Few studies vary their stimuli."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.say_(r"2022", "#5AC8FA"), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"Yarkoni pushed it further"),
+                B.Panel(B.then(B.named(B.pair(B.say_(r"12", "#FF7A7A")), r"photographs", size=40), B.pair(B.pic("face"))), r"twelve faces support a claim about twelve faces"),
+                B.Panel(B.pair(B.pic("megaphone"), B.say_(r"$>$", "#4CD98A"), D.flask(), h=2.2, w=3.0, buff=0.6), r"the claim is wider than the test"),
+                B.Panel(B.pair(D.flask(), B.pic("face"), D.house(1.4), B.people(5, "#B79CFF"), h=1.9, w=2.4), r"widen the study: sample everything"),
+                B.Panel(B.pair(B.crossed(B.pic("megaphone")), B.pic("target"), h=2.6, w=3.6, buff=0.7), r"or narrow the claim"),
+                B.Panel(B.pair(B.pic("repeat"), B.people(5, "#48D6C8"), B.crossed(B.pic("face")), h=2.2, w=3.0, buff=0.6), r"labs get varied; stimuli rarely do"),
+            ], tag=tag)
         self.clear_scene()
 
     def grid(self):

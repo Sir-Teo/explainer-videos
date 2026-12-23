@@ -61,28 +61,6 @@ class Causal(VoiceoverScene):
 
     def ladder(self):
         head = heading(r"Four ways to intervene")
-        items = [
-            (r"damage", r"Part 7: \ a region is lost; \ nature chooses where", r"needed?", NOISE),
-            (r"a magnetic pulse", r"1985: \ a coil on the scalp disturbs a patch of cortex for a fraction of a "
-                                  r"second, \ in healthy people, \ where and when you choose", r"needed, and when?", EEGC),
-            (r"a current, during surgery", r"Penfield's method: \ switch a spot on or off in an awake patient",
-             r"needed? \ enough?", DATA),
-            (r"light, in animals", r"cells made sensitive to light can be switched on or off by type, \ to the "
-                                   r"millisecond", r"enough?", MODEL),
-        ]
-        rows = VGroup()
-        for name, what, asks, col in items:
-            left = VGroup(label(name, font_size=36, color=col), wrapped_label(what, 9.0, 30, WHITE)).arrange(
-                DOWN, aligned_edge=LEFT, buff=0.06)
-            right = label(asks, font_size=31, color=col)
-            rows.add(VGroup(left, right).arrange(RIGHT, buff=0.45))
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.34).move_to([0, 0.45, 0])
-        for r in rows:
-            r[1].align_to(rows[1][1], LEFT)
-        keep_in_frame(rows)
-        end = wrapped_label(r"Remove it and the task fails: \ necessary. \ \ Switch it on and the behaviour "
-                            r"appears: \ sufficient. \ \ A scan shows neither.", 12.6, 29, P.ACCENT).to_edge(DOWN, buff=0.8)
-        src = historical_tag(archive.BARKER_1985.cite)
         with self.voiceover(
             "There are four ways to do it. <bookmark mark='a'/> Damage, the subject of Part 7. It tests "
             "whether a region is needed, but nature picks the place. <bookmark mark='b'/> In 1985 Anthony "
@@ -98,12 +76,14 @@ class Causal(VoiceoverScene):
             "necessary. Switch it on and the behaviour appears: it was sufficient. A scan, by itself, "
             "shows neither."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(src))
-            for k, mark_ in enumerate("abcd"):
-                vo.wait_until(mark_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.15))
-            vo.wait_until("e")
-            self.play(FadeIn(end, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.say_(r"4", "#5AC8FA"), B.pic("lever"), h=2.6, w=3.6, buff=0.7), r"four ways to intervene"),
+                B.Panel(B.pair(B.crossed(B.pic("brain")), B.pic("dice"), h=2.6, w=3.6, buff=0.7), r"damage: nature picks the place"),
+                B.Panel(B.then(B.pair(B.pic("shock")), B.pair(B.pic("brain")), B.pair(B.pic("hand"))), r"1985: a pulse through the skull, and a twitch"),
+                B.Panel(B.pair(D.hospital(2.4), B.pic("shock"), B.pic("speech"), h=2.2, w=3.0, buff=0.6), r"in surgery: a spot switched while they talk"),
+                B.Panel(B.then(B.pair(B.pic("light_bulb")), B.pair(B.pic("neuron"), B.pic("clock"))), r"in animals: one cell type, to the millisecond"),
+                B.Panel(B.row(B.named(B.pair(B.crossed(D.gear())), r"necessary", size=40), B.named(B.pair(D.gear()), r"sufficient", size=40), B.named(B.pair(B.crossed(D.scanner(2.2))), r"neither", size=40), buff=0.9), r"what each one can show"),
+            ])
         self.clear_scene()
 
     def settled(self):

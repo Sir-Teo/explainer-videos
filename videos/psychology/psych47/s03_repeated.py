@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych47.common import *  # noqa: F403
 
 
@@ -19,15 +22,6 @@ class Repeated(VoiceoverScene):
         self.clear_scene()
 
     def averaging(self):
-        head = heading(r"Averaging throws away the structure")
-        rows = rows_of([
-            (r"a typical experiment: \ each person does many trials in each condition; \ the analysis averages them "
-             r"into one number per person per condition", WHITE),
-            (r"what is lost: \ how much people differ in the effect, \ how much trials differ, \ which stimuli were "
-             r"used, \ and how the effect changes over the session", AUTH),
-            (r"and with unequal numbers of trials, \ every person counts the same, \ however well measured", PERSON),
-            (r"a model of every trial keeps all of it: \ the multilevel, \ or mixed, \ model", GOOD),
-        ], 12.4, 22, 0.44).move_to([0, -0.3, 0])
         with self.voiceover(
             "Most experiments measure each person many times. <bookmark mark='a'/> The traditional analysis averages "
             "the trials into one number per person per condition, and compares the averages. <bookmark mark='b'/> "
@@ -36,26 +30,16 @@ class Repeated(VoiceoverScene):
             "person counts the same, however well measured. <bookmark mark='d'/> A model of every trial keeps all of "
             "it: the multilevel, or mixed, model."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("repeat"), D.person(2.4), h=2.6, w=3.6, buff=0.7), r"many trials for each person"),
+                B.Panel(B.then(B.pair(B.pic("crowd_dots")), B.pair(Dot(radius=0.4, color="#FFD166"))), r"the old way: average them into one"),
+                B.Panel(B.pair(B.crossed(B.pic("scatter")), B.crossed(B.pic("clock")), B.crossed(B.pic("exam")), h=2.2, w=3.0, buff=0.6), r"lost: people, time and stimuli"),
+                B.Panel(B.pair(B.say_(r"10", "#B79CFF"), B.say_(r"$=$", "#B79CFF"), B.say_(r"1000", "#B79CFF"), B.say_("?", "#B79CFF"), h=1.9, w=2.4), r"ten trials count like a thousand"),
+                B.Panel(B.pair(B.pic("scatter"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"model every trial, and keep it all"),
+            ])
         self.clear_scene()
 
     def levels(self):
-        head = heading(r"Regressions within regressions")
-        eqs = VGroup(
-            MathTex(r"\text{trial: } \quad y_{pt} = a_p + b_p\,x_{pt} + \varepsilon_{pt}", font_size=36, color=WHITE),
-            MathTex(r"\text{person: } \quad a_p = \alpha + u_p, \qquad b_p = \beta + v_p", font_size=36, color=MODEL),
-            MathTex(r"(u_p, v_p) \sim N(\mathbf{0}, G), \qquad \varepsilon_{pt} \sim N(0, \sigma^2)", font_size=36,
-                    color=GOOD),
-        ).arrange(DOWN, buff=0.4).move_to([0, 1.2, 0])
-        rows = rows_of([
-            (r"each person has their own line; \ the lines are drawn from a population of lines", WHITE),
-            (r"$\beta$ is the average effect; \ $G$ says how much people differ in it; \ $\sigma^2$ is trial noise", MODEL),
-            (r"Laird and Ware wrote the general form in 1982; \ \emph{Statistics, Built} Part 25 fits it, \ and this "
-             r"part uses that code", GOOD),
-        ], 12.4, 21, 0.38).move_to([0, -2.1, 0])
         tag = published_tag(r"Laird \& Ware (1982)")
         with self.voiceover(
             "Here's the model. <bookmark mark='a'/> At the level of trials, each person has their own line: an "
@@ -64,10 +48,12 @@ class Repeated(VoiceoverScene):
             "the noise between trials. <bookmark mark='c'/> Nan Laird and James Ware wrote the general form in 1982. "
             "Statistics, Built fits it in its Part 25, and this part uses that code."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag), FadeIn(eqs))
-            for m, r in zip("abc", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.pair(B.pic("steps"), B.say_(r"2", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"regressions inside regressions"),
+                B.Panel(MathTex(r"y_{ij} = b_{0i} + b_{1i}\,x_{ij} + e_{ij}", font_size=110, color="#5AC8FA"), r"each person has a line of their own"),
+                B.Panel(MathTex(r"b_i \sim N(\beta, G), \quad e_{ij} \sim N(0, \sigma^2)", font_size=100, color="#4CD98A"), r"and the lines come from a population of lines"),
+                B.Panel(B.pair(B.say_(r"1982", "#B79CFF"), B.pic("two_docs"), h=2.6, w=3.6, buff=0.7), r"Laird and Ware wrote the general form"),
+            ], tag=tag)
         self.clear_scene()
 
     def neff(self):

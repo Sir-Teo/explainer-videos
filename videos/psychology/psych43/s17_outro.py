@@ -33,19 +33,7 @@ class Outro(VoiceoverScene):
 
     def your_numbers(self):
         c, p = load("confirm"), load("plans")
-        head = heading(r"Your four predictions, \ checked")
         fewer = f"{-100 * c['vo_est']:.0f}"
-        rows = VGroup()
-        for n, q, ans, col in (
-                (r"1", r"fewer correct picks per 100 after describing a face", fewer, PERSON),
-                (r"2", r"ego depletion in 23 labs", rf"$g = {c['ed_est']:.2f}$: \ no", AUTH),
-                (r"3", r"people per group for 95\% power at $d = 0.1$", num(p["ed_n95"]), MODEL),
-                (r"4", r"the original's power for $d = 0.2$", rf"{100 * p['ed_power_orig']:.0f}\%", GOOD)):
-            rows.add(VGroup(label(n, font_size=30, color=col), wrapped_label(q, 6.8, 23, WHITE),
-                            label(ans, font_size=28, color=col)).arrange(RIGHT, buff=0.4))
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([0, 0.4, 0])
-        foot = wrapped_label(r"one effect held, \ smaller; \ one did not; \ and the plan said in advance what each "
-                             r"result would mean", 12.0, 22, YOU).to_edge(DOWN, buff=0.8)
         with self.voiceover(
             f"First, your four predictions. <bookmark mark='a'/> Describing a face cost {fewer} correct picks per "
             f"hundred. Ego depletion, in twenty-three labs: no. One study would need about two thousand six hundred "
@@ -53,11 +41,11 @@ class Outro(VoiceoverScene):
             f"depletion study had about ten percent power for an effect of zero point two. <bookmark mark='b'/> One "
             f"effect held, smaller; one did not; and the plan said in advance what each result would mean."
         ) as vo:
-            self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in rows], lag_ratio=0.8), run_time=8.0)
-            vo.wait_until("b")
-            self.play(FadeIn(foot))
+            B.storyboard(self, vo, "ab", [
+                B.Panel(B.pair(B.say_(r"4", "#5AC8FA"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"your four predictions, checked"),
+                B.Panel(B.row(B.named(B.pair(B.say_(rf"{fewer}", "#FF7A7A")), r"fewer picks, per 100", size=40), B.named(B.pair(B.say_(r"no", "#FF7A7A")), r"ego depletion", size=40), B.named(B.pair(B.say_(r"2600", "#FF7A7A")), r"people per group", size=40), B.named(B.pair(B.say_(r"$10\%$", "#FF7A7A")), r"original power", size=40), buff=0.9), r"the four answers"),
+                B.Panel(B.pair(B.pic("shield_check"), B.crossed(B.pic("hourglass")), B.pic("lock"), h=2.2, w=3.0, buff=0.6), r"one held, one didn't, and the plan came first"),
+            ])
         self.clear_scene()
 
     def recap(self):

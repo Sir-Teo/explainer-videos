@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.psychology.psych12.common import *  # noqa: F403
@@ -25,33 +28,6 @@ class Practice(VoiceoverScene):
         self.clear_scene()
 
     def everywhere(self):
-        head = heading(r"The same picture everywhere")
-        data = [
-            (r"radiology", r"a tumour", r"normal tissue", r"how suspicious before a recall"),
-            (r"airport screening", r"a weapon", r"bags full of clutter", r"how sure before a bag search"),
-            (r"smoke alarms", r"a fire", r"toast, steam", r"the sensor's setting"),
-            (r"spam filters", r"spam", r"real mail", r"the score that sends to junk"),
-            (r"hiring", r"a good employee", r"an applicant who would not be", r"the bar for an offer"),
-        ]
-        widths = [3.0, 2.4, 3.2, 4.0]
-        cols = [WHITE, SIGNALC, NOISEC, CRIT]
-        table = VGroup()
-        hdr = [r"field", r"signal", r"noise", r"criterion"]
-        for r, row in enumerate([hdr] + data):
-            g = VGroup()
-            x = -6.3
-            for c, (txt, w) in enumerate(zip(row, widths)):
-                t = wrapped_label(txt, w - 0.2, 24 if r else 25, GREY_A if r == 0 else cols[c])
-                t.move_to([x + w / 2, 2.3 - 0.75 * r, 0])
-                g.add(t)
-                x += w
-            table.add(g)
-        rows = rows_of([
-            (r"two jobs in every row: \ raise $d'$ (better instruments, \ two readers), \ and set $c$ (whose costs?)",
-             THRESH),
-            (r"Swets, \ Dawes and Monahan (2000): \ the decision process is the same across these fields, \ and so are "
-             r"the tools to improve it", DATA),
-        ], 12.4, 27, 0.24).to_edge(DOWN, buff=0.8)
         tag = published_tag(archive.SWETS_2000.cite)
         with self.voiceover(
             "Once you see the two distributions and the line, you see them everywhere. <bookmark mark='a'/> A "
@@ -64,13 +40,12 @@ class Practice(VoiceoverScene):
             "<bookmark mark='c'/> In 2000, John Swets, Robyn Dawes and John Monahan wrote a report arguing that this "
             "decision process is the same across fields, and that the tools of this part improve it in all of them."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag), FadeIn(table[0]))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r) for r in table[1:]], lag_ratio=0.6), run_time=6.0)
-            vo.wait_until("b")
-            self.play(FadeIn(rows[0]))
-            vo.wait_until("c")
-            self.play(FadeIn(rows[1]))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.pic("two_humps"), r"once you see it, it's everywhere"),
+                B.Panel(B.pair(D.scanner(2.2), D.parcel(1.6), D.flame(1.8), B.pic("envelope"), D.briefcase(), h=1.9, w=2.4), r"scans, bags, alarms, spam, and hiring"),
+                B.Panel(B.row(B.named(B.pair(B.pic("eye")), r"see better", size=40), B.named(B.pair(D.scales()), r"choose the line", size=40), buff=0.9), r"two jobs, never one"),
+                B.Panel(B.pair(D.book(1.8), B.say_(r"2000", "#B79CFF"), B.pic("shield_check"), h=2.2, w=3.0, buff=0.6), r"the same decision, in every field"),
+            ], tag=tag)
         self.clear_scene()
 
     def readers(self):

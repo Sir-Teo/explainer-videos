@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych50.common import *  # noqa: F403
 
 
@@ -50,13 +53,6 @@ class Frontier(VoiceoverScene):
         self.clear_scene()
 
     def open(self):
-        head = heading(r"Open questions")
-        rows = rows_of([
-            (r"can a filtered literature ever be corrected after the fact, \ or only replaced?", WHITE),
-            (r"what share of a field's findings should be replicated, \ and which?", PERSON),
-            (r"how should a meta-analysis weigh a registered study against an unregistered one?", MODEL),
-            (r"what would a literature look like if publication were decided before the results, \ always?", YOU),
-        ], 12.4, 24, 0.5).move_to([0, -0.3, 0])
         with self.voiceover(
             "Open questions. <bookmark mark='a'/> Can a filtered literature ever be corrected after the fact, or "
             "only replaced? <bookmark mark='b'/> What share of a field's findings should be replicated, and which? "
@@ -64,8 +60,11 @@ class Frontier(VoiceoverScene):
             "<bookmark mark='d'/> And what would a literature look like if publication were always decided before "
             "the results?"
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.say_(r"4", "#5AC8FA"), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"open questions"),
+                B.Panel(B.pair(B.pic("funnel"), B.pic("repeat"), B.say_("?", "#FF7A7A"), h=2.2, w=3.0, buff=0.6), r"can a filtered literature be repaired?"),
+                B.Panel(B.pair(B.pic("repeat"), D.bookshelf(2.6), B.say_("?", "#4CD98A"), h=2.2, w=3.0, buff=0.6), r"how much should be redone, and which?"),
+                B.Panel(B.pair(B.pic("clipboard"), D.scales(), B.pic("two_docs"), B.say_("?", "#B79CFF"), h=1.9, w=2.4), r"how much more does a plan weigh?"),
+                B.Panel(B.pair(B.pic("lock"), D.newspaper(2.4), B.say_("?", "#FF9F43"), h=2.2, w=3.0, buff=0.6), r"what if results came after the decision?"),
+            ])
         self.clear_scene()

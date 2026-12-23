@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych45.common import *  # noqa: F403
 
 
@@ -48,14 +51,6 @@ class Frontier(VoiceoverScene):
         self.clear_scene()
 
     def open_questions(self):
-        head = heading(r"Open questions")
-        rows = rows_of([
-            (r"when is a fast wrong answer a guess, \ and a slow right one a careful thinker?", WHITE),
-            (r"can generated items be calibrated without pre-testing each one on people?", PERSON),
-            (r"how should a scale be kept stable when the test-takers, \ human or machine, \ change faster than the "
-             r"items?", AUTH),
-            (r"can an adaptive test be fair to every group while still choosing the most informative item?", MODEL),
-        ], 12.4, 23, 0.46).move_to([0, -0.3, 0])
         with self.voiceover(
             "Open questions. <bookmark mark='a'/> When is a fast wrong answer a guess, and a slow right one a careful "
             "thinker? <bookmark mark='b'/> Can generated items be calibrated without pre-testing each one on people? "
@@ -63,8 +58,11 @@ class Frontier(VoiceoverScene):
             "faster than the items? <bookmark mark='d'/> And can an adaptive test be fair to every group while still "
             "choosing the most informative item?"
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.say_(r"4", "#5AC8FA"), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"open questions"),
+                B.Panel(B.pair(B.pic("clock"), B.pic("dice"), B.say_(r"or", "#FF7A7A"), B.pic("brain"), B.say_("?", "#FF7A7A"), h=1.9, w=2.4), r"fast and wrong: a guess?"),
+                B.Panel(B.pair(B.pic("robot_head"), B.pic("quill"), B.pic("exam"), B.say_("?", "#4CD98A"), h=1.9, w=2.4), r"can written-by-machine items skip the trial?"),
+                B.Panel(B.pair(B.pic("ruler"), B.pic("wave"), B.say_("?", "#B79CFF"), h=2.2, w=3.0, buff=0.6), r"a steady scale, when the takers change?"),
+                B.Panel(B.pair(D.scales(), D.laptop(2.4), B.say_("?", "#FF9F43"), h=2.2, w=3.0, buff=0.6), r"adaptive, and still fair?"),
+            ])
         self.clear_scene()

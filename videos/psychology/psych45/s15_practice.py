@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych45.common import *  # noqa: F403
 
 
@@ -46,17 +49,6 @@ class Practice(VoiceoverScene):
         self.clear_scene()
 
     def machines(self):
-        head = heading(r"Measuring machines")
-        rows = rows_of([
-            (r"benchmarks for AI systems are tests: \ items of different difficulty and discrimination, \ given to "
-             r"many test-takers", WHITE),
-            (r"fit an item response model to models' answers, \ and the benchmark shrinks: \ a small set of "
-             r"informative items ranks systems almost as well as thousands", MODEL),
-            (r"items with low or negative discrimination are often mislabelled; \ an item everyone gets right tells "
-             r"nothing", PERSON),
-            (r"the same questions apply: \ is the item calibrated, \ does it function the same for every kind of "
-             r"system, \ and is the scale stable as the systems change? \ (\emph{Statistics, Built} Part 64)", YOU),
-        ], 12.4, 22, 0.44).move_to([0, -0.3, 0])
         with self.voiceover(
             "And one new kind of test-taker. <bookmark mark='a'/> Benchmarks for AI systems are tests: items of "
             "different difficulty and discrimination, given to many test-takers. <bookmark mark='b'/> Fit an item "
@@ -66,8 +58,11 @@ class Practice(VoiceoverScene):
             "the item calibrated? Does it function the same for every kind of system? And is the scale stable as the "
             "systems change? Statistics, Built takes this up in Part 64."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("robot_head"), B.pic("exam"), h=2.6, w=3.6, buff=0.7), r"a new kind of test-taker"),
+                B.Panel(B.pair(B.say_(r"$10^4$", "#FF7A7A"), B.pic("exam"), B.pic("robot_head"), h=2.2, w=3.0, buff=0.6), r"a benchmark is a test"),
+                B.Panel(B.then(B.pair(B.pic("funnel")), B.pair(B.pic("target"))), r"a few good items rank almost as well"),
+                B.Panel(B.pair(B.crossed(B.pic("exam")), D.magnifier(), h=2.6, w=3.6, buff=0.7), r"bad items are often mislabelled ones"),
+                B.Panel(B.pair(D.scales(), B.pic("clock"), B.say_("?", "#FF9F43"), h=2.2, w=3.0, buff=0.6), r"calibrated, fair, and stable?"),
+            ])
         self.clear_scene()

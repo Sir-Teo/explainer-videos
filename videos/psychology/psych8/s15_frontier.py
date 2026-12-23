@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.psychology.psych8.common import *  # noqa: F403
@@ -182,25 +185,6 @@ class Frontier(VoiceoverScene):
         self.clear_scene()
 
     def open(self):
-        head = heading(r"What is not settled")
-        items = [
-            (r"How far can the small links be strengthened?",
-             r"Better measures, longer scans of each person, and models tested on new people.", THRESH),
-            (r"Can a scan say anything useful about one person?",
-             r"Group averages are solid. \ A diagnosis or a prediction for an individual mostly is not yet.", BLOOD),
-            (r"What is between the blood and the thought?",
-             r"A voxel holds hundreds of thousands of neurons. \ A map of where is not a theory of how.", EEGC),
-            (r"Who may read a brain, and with whose consent?",
-             r"The decoders need cooperation today. \ The question is being asked before they do not.", P.ACCENT),
-        ]
-        rows = VGroup()
-        for q, a, col in items:
-            rows.add(VGroup(wrapped_label(q, 12.6, 34, col), wrapped_label(a, 12.6, 29, GREY_A)).arrange(
-                DOWN, aligned_edge=LEFT, buff=0.1))
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.5).move_to([0, 0.1, 0])
-        keep_in_frame(rows)
-        star = wrapped_label(r"$\star$ \ Problem 7: \ design the study that could show a brain measure predicts "
-                             r"something about one person that their behaviour does not.", 12.6, 29, P.ACCENT).to_edge(DOWN, buff=0.4)
         with self.voiceover(
             "So here's what isn't settled. <bookmark mark='a'/> How far can those small links be "
             "strengthened? By better measures, by scanning each person for much longer, and by models "
@@ -214,10 +198,12 @@ class Frontier(VoiceoverScene):
             "problem asks you to design a study that could show a brain measure tells you something about "
             "a person that their behaviour doesn't."
         ) as vo:
-            self.play(FadeIn(head))
-            for k, mark_ in enumerate("abcd"):
-                vo.wait_until(mark_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.15))
-            vo.wait_until("e")
-            self.play(FadeIn(star, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.say_(r"4", "#5AC8FA"), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"what isn't settled"),
+                B.Panel(B.pair(B.pic("links"), B.pic("dumbbell"), B.pic("clock"), B.say_("?", "#FF7A7A"), h=1.9, w=2.4), r"how strong can the small links get?"),
+                B.Panel(B.pair(B.people(5, "#4CD98A"), B.say_(r"$\neq$", "#4CD98A"), D.person(2.4), B.say_("?", "#4CD98A"), h=1.9, w=2.4), r"can a scan speak for one person?"),
+                B.Panel(B.pair(D.drop(1.6), B.pic("brain"), B.pic("light_bulb"), B.say_("?", "#B79CFF"), h=1.9, w=2.4), r"what lies between blood and thought?"),
+                B.Panel(B.pair(B.pic("lock"), B.pic("brain"), B.say_("?", "#FF9F43"), h=2.2, w=3.0, buff=0.6), r"who may read a brain?"),
+                B.Panel(B.pair(D.flask(), B.pic("brain"), B.pic("hand"), h=2.2, w=3.0, buff=0.6), r"the starred problem: what does it add to behaviour?"),
+            ])
         self.clear_scene()

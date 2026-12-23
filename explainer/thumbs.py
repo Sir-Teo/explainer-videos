@@ -1398,12 +1398,12 @@ def dodo():
     grey, dark, bill = "#9AA7B8", "#76839A", "#F2C14E"
     return VGroup(
         *[c(-1.95 + 0.22 * k, 0.15 + 0.3 * k, 0.34, W) for k in range(3)],
-        *[box(0.2, 0.9, bill, x, -1.95, r=0.08) for x in (-0.5, 0.35)],
-        *[box(0.62, 0.18, bill, x + 0.16, -2.35, r=0.08) for x in (-0.5, 0.35)],
+        *[r(x, -1.95, 0.2, 0.9, bill, rad=0.08) for x in (-0.5, 0.35)],
+        *[r(x + 0.16, -2.35, 0.62, 0.18, bill, rad=0.08) for x in (-0.5, 0.35)],
         Ellipse(width=3.5, height=2.7, stroke_width=0, fill_color=grey, fill_opacity=1).move_to([-0.2, -0.45, 0]),
-        p([(0.55, -0.1), (1.5, -0.1), (1.35, 1.6), (0.65, 1.6)], grey), c(1.05, 1.6, 0.72, grey),
+        p([(0.55, -0.1), (1.5, -0.1), (1.35, 1.6), (0.65, 1.6)], grey, 0, grey, True), c(1.05, 1.6, 0.72, grey),
         Ellipse(width=1.5, height=0.95, stroke_width=0, fill_color=dark, fill_opacity=1).move_to([-0.45, -0.35, 0]).rotate(0.25),
-        p([(1.5, 2.0), (2.5, 1.75), (2.62, 1.0), (2.3, 0.85), (2.15, 1.25), (1.45, 1.2)], bill),
+        p([(1.5, 2.0), (2.5, 1.75), (2.62, 1.0), (2.3, 0.85), (2.15, 1.25), (1.45, 1.2)], bill, 0, bill, True),
         c(1.15, 1.75, 0.16, W), c(1.18, 1.75, 0.09, BG))
 
 

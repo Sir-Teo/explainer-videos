@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.psychology.psych7.common import *  # noqa: F403
@@ -23,17 +26,6 @@ class Tour(VoiceoverScene):
 
     def numbers(self):
         t = load("tour")
-        head = heading(r"A brain, in four numbers")
-        cells = VGroup(
-            big_number(rf"{t['neurons'] / 1e9:.0f} billion", r"neurons", THRESH, 60),
-            big_number(pct(t["cortex_share"]), r"of them in the cerebral cortex", PARIETAL, 60),
-            big_number(pct(t["mass_share"]), r"of the body's weight", VOLT, 60),
-            big_number(pct(t["energy_share"]), r"of the body's energy at rest", LESION, 60),
-        ).arrange_in_grid(2, 2, buff=(1.6, 0.8)).move_to([0, 0.1, 0])
-        end = wrapped_label(rf"About {t['brain_watts']:.0f} watts, \ day and night: \ "
-                            rf"{t['times_fair_share']:.0f} times its share by weight.", 12.6, 30, P.ACCENT)
-        end.to_edge(DOWN, buff=0.75)
-        src = published_tag(archive.AZEVEDO_2009.cite + r"; " + archive.RAICHLE_2002.cite)
         with self.voiceover(
             "Before the tour, four numbers. <bookmark mark='a'/> A human brain has about "
             f"{t['neurons'] / 1e9:.0f} billion neurons. That's a count, made by dissolving brains and "
@@ -45,11 +37,13 @@ class Tour(VoiceoverScene):
             f"{t['times_fair_share']:.0f} times its share by weight. Keep that number. At the end of this "
             "part it disposes of a famous myth."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(src))
-            for k, mark_ in enumerate("abcd"):
-                vo.wait_until(mark_)
-                self.play(FadeIn(cells[k], shift=UP * 0.1))
-            self.play(FadeIn(end, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("brain"), B.say_(r"4", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"a brain, in four numbers"),
+                B.Panel(B.row(B.named(B.pair(B.say_(rf"{t['neurons'] / 1e9:.0f}", "#FF7A7A")), r"billion neurons", size=40), D.flask(), buff=0.9), r"dissolved, and counted"),
+                B.Panel(B.bars([(16, r"16", r"cortex", "#4CD98A"), (80, r"80", r"cerebellum", "#B79CFF")], width=1.5, buff=1.6, size=48), r"where they are, in billions"),
+                B.Panel(B.named(B.pair(B.say_(r"$2\%$", "#B79CFF"), h=2.9, w=5.0), r"of your weight", size=40), r"small"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"$20\%$", "#FF9F43")), r"of your energy", size=40), B.say_(rf"{t['brain_watts']:.0f} watts", "#FF9F43"), B.pic("light_bulb"), buff=0.9), r"and hungry, day and night"),
+            ])
         self.clear_scene()
 
     def outside(self):
