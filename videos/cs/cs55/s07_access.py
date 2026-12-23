@@ -229,7 +229,7 @@ class Access(WatchScene):
         q.move_to([3.7, 1.6, 0])
         tr = leak["trace"][0].replace("_", r"\_").replace(" ", "")
         r1 = wrapped_label(rf"our breadth-first search: \ a leak after {leak['states_explored']} states, \ "
-                           rf"\texttt{{{tr}}}", 5.6, font_size=19, color=NO).next_to(q, DOWN, buff=0.4)
+                           rf"\texttt{{{tr}}}", 5.6, font_size=19, color=NO).next_to(q, DOWN, buff=0.4).align_to(q, LEFT)
         r2 = wrapped_label(rf"a system whose only command revokes: \ {safe['states_explored']} states, \ no leak", 5.6,
                            font_size=19, color=YES).next_to(r1, DOWN, buff=0.3).align_to(r1, LEFT)
         r3 = wrapped_label(r"the search is \textit{bounded}: \ ``safe'' means no leak within its budget of "
@@ -249,7 +249,7 @@ class Access(WatchScene):
             vo.wait_until("b")
             self.play(FadeIn(q))
             vo.wait_until("c")
-            self.play(Indicate(code[1], color=NO), FadeIn(newcell), FadeIn(r1))
+            self.play(Indicate(code[1], color=NO), FadeOut(g.cell[("eve", "secret")][1]), FadeIn(newcell), FadeIn(r1))
             vo.wait_until("d")
             self.play(FadeIn(r2))
             self.play(FadeIn(r3))

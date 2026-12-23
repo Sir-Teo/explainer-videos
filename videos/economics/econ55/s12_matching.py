@@ -60,11 +60,13 @@ class Matching(VoiceoverScene):
             t1 = path(ax, h, tr[:, k], TRUTHC, 1.6, yr=ranges[k])
             nm = label(names[k], font_size=18, color=cols[k]).next_to(ax, UP, buff=0.12)
             panels.add(VGroup(ax, z, errs, pts, s0, f1, t1, nm))
-        panels.arrange(RIGHT, buff=0.45).move_to(UP * 0.55)
+        panels.arrange(RIGHT, buff=0.45)
+        panels.scale(min(1.0, 13.2 / panels.width)).move_to(UP * 0.55)
         e, t_ = M["estimate"], M["truth"]
         rows = VGroup(
-            label(r"dots: \ estimated responses, \ one standard error \qquad grey: \ the model at a poor start "
-                  r"\qquad gold: \ fitted \qquad white: \ the truth", font_size=16, color=GREY_A),
+            VGroup(*[label(t, font_size=20, color=c) for t, c in (
+                (r"dots: \ estimated, \ one standard error", GREY_A), (r"grey: \ a poor start", GREY_B),
+                (r"gold: \ fitted", EST), (r"white: \ the truth", TRUTHC))]).arrange(RIGHT, buff=0.7),
             label(rf"$\sigma$: \ {e['sigma']:.2f} \ (truth {t_['sigma']:.1f}); \ across 60 histories "
                   rf"{M['sigma_5_95'][0]:.2f} to {M['sigma_5_95'][1]:.2f}", font_size=20, color=EST),
             label(rf"$\kappa$: \ {e['kappa']:.3f} \ (truth {t_['kappa']:.1f}); \ across 60 histories "

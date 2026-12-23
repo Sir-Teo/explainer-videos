@@ -199,7 +199,7 @@ class Solvers(WatchScene):
                                                                        color=GREY_A))
         charts = VGroup(VGroup(ct[0], edges).arrange(DOWN, buff=0.25),
                         VGroup(ct[1], iters).arrange(DOWN, buff=0.25)).arrange(RIGHT, buff=1.0, aligned_edge=DOWN)
-        charts.move_to(RIGHT * 4.2 + DOWN * 1.65)
+        charts.scale(min(1.0, 6.0 / charts.width)).move_to(RIGHT * 3.8 + DOWN * 1.65)
         facts = wrapped_label(rf"$G$: \ {d['n']} vertices, \ a grid plus many weak random edges; \ "
                               rf"$\kappa = {d['kappa_L']:.1f}$. \ On 200 random $x$, \ "
                               rf"$x^{{\mathsf T}} L_H x / x^{{\mathsf T}} L_G x$ \ lay in "
