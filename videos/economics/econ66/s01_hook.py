@@ -82,7 +82,7 @@ class Hook(VoiceoverScene):
              r"\ and places Part 36's China shock left behind", STATE, "shield_check"),
             (r"the best case against", r"buyers at home pay the tariff; \ partners retaliate; \ resources move to "
              r"what the country does worse; \ and the deficit is a matter of saving, \ not of tariffs", FREE, "invoice"),
-        ], width=12.6, cols=2, font_size=21).move_to(DOWN * 0.1)
+        ], width=12.6, cols=2, font_size=21, fill=5.3).move_to(DOWN * 0.1)
         head = label(r"each side's best case", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         with self.voiceover(
             "Before the evidence, each side's best case, as its most careful defenders would make it. <bookmark "

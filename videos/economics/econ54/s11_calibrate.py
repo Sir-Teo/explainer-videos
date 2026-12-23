@@ -20,7 +20,7 @@ class Calibrate(VoiceoverScene):
              EST, "ruler"),
             (r"the compromise", r"calibrate what is well measured elsewhere, \ estimate the rest; \ or put the "
              r"outside evidence in as a prior, \ as Bayesian estimation does", GAIN, "scales"),
-        ], width=12.6, cols=3, font_size=21).move_to(UP * 0.4)
+        ], width=12.6, cols=3, font_size=21, fill=5.3).move_to(UP * 0.4)
         tag = published_tag(r"Kydland and Prescott, \ Econometrica (1982), \ JEP 10(1) (1996); \ Hansen and "
                             r"Heckman, \ JEP 10(1) (1996)", corner=DR, font_size=12)
         with self.voiceover(

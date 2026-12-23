@@ -64,7 +64,7 @@ class Tariffs(VoiceoverScene):
                           rf"net of revenue and \\ producer gains, \ \${T['net_loss'] / 1e9:.1f}bn", ARCH, "invoice"),
             (r"2025", rf"the average tariff: \\ {T['rate2024']:.1f}\% $\to$ {T['rate2025']:.1f}\%; \\ imports from "
                       rf"China \\ \${T['imp2024']:.0f}bn $\to$ \${T['imp2025']:.0f}bn", CHINA, "bars_two"),
-        ], width=12.8, cols=4, font_size=19).move_to(DOWN * 0.1)
+        ], width=12.8, cols=4, font_size=19, fill=5.3).move_to(DOWN * 0.1)
         head = label(r"a natural experiment in tariffs", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         tag = published_tag(tables.FAJGELBAUM_2020.tag + r"; \ BEA and Census, \ via FRED", corner=DR, font_size=11)
         with self.voiceover(

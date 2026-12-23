@@ -137,7 +137,7 @@ class Priced(VoiceoverScene):
             (r"the cost of public funds", rf"taxes distort, \ so a public dollar costs society more than a dollar: "
              rf"\ Norway's guidance adds 20\%; \ applied to the bridge, \ the NPV falls from {base:.0f} to "
              rf"{B['npv_mcpf']:.0f}", COST, "coin"),
-        ], width=12.8, cols=3, font_size=21).move_to(DOWN * 0.2)
+        ], width=12.8, cols=3, font_size=21, fill=5.3).move_to(DOWN * 0.2)
         head = label(r"prices that lie, \ and the price of a public dollar", font_size=30, color=E.ACCENT).to_edge(
             UP, buff=0.6)
         tag = published_tag(r"NOU 1997:27 \ (Norway); \ the Island's bridge at 3.5\%", corner=DL, font_size=12)

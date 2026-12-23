@@ -23,7 +23,7 @@ class State(VoiceoverScene):
             (r"legal capacity", r"courts and \\ property rights \\ that hold", DEM, "gavel"),
             (r"investments", r"built in advance, \\ by governments \\ that expect to \\ benefit", ELITE, "city"),
             (r"what helps", r"common threats, \\ stable politics, \\ inclusive \\ institutions", GAIN, "round_table"),
-        ], width=12.8, cols=4, font_size=18).move_to(DOWN * 0.2)
+        ], width=12.8, cols=4, font_size=18, fill=5.3).move_to(DOWN * 0.2)
         head = label(r"Besley and Persson: \ the state as an investment", font_size=30, color=E.ACCENT).to_edge(
             UP, buff=0.6)
         tag = published_tag(tables.STATE_47.tag, corner=DR, font_size=11)

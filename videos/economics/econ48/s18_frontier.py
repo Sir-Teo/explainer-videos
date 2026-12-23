@@ -173,7 +173,7 @@ class Frontier(VoiceoverScene):
                                  r"\ or not", POLICY, "house"),
             (r"the question", r"how much of the \\ damage is left \\ once people adapt, \\ and who pays \\ for it",
              E.ACCENT, "?"),
-        ], width=12.8, cols=4, font_size=18).move_to(DOWN * 0.2)
+        ], width=12.8, cols=4, font_size=18, fill=5.3).move_to(DOWN * 0.2)
         head = label(r"who can adapt?", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.6)
         tag = published_tag(tables.HEALTH_48.tag, corner=DR, font_size=11)
         with self.voiceover(

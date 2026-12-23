@@ -60,7 +60,7 @@ class Salience(VoiceoverScene):
              GAIN, "eye_crossed"),
             (r"elasticities", r"the response to a tax \\ is not the response \\ to the same price", RATE, "ruler"),
             (r"design", r"visibility is \\ a policy choice", E.ACCENT, "eye"),
-        ], width=12.8, cols=4, font_size=19).move_to(DOWN * 0.1)
+        ], width=12.8, cols=4, font_size=19, fill=5.3).move_to(DOWN * 0.1)
         head = label(r"what salience changes", font_size=28, color=E.ACCENT).to_edge(UP, buff=0.6)
         with self.voiceover(
             "Salience changes the textbook. <bookmark mark='a'/> A tax people do not notice falls more on them, "

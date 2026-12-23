@@ -97,7 +97,7 @@ class Conflict(VoiceoverScene):
             (r"the economics", r"a strong currency \\ crowds out other \\ exports: \ the \\ Dutch disease", FEW, "barrel"),
             (r"the caveat", r"measured by reserves, \\ not exports, \ the \\ curse weakens; \\ Norway, \ Botswana",
              GAIN, "magnifier"),
-        ], width=12.8, cols=4, font_size=18).move_to(DOWN * 0.2)
+        ], width=12.8, cols=4, font_size=18, fill=5.3).move_to(DOWN * 0.2)
         head = label(r"the resource curse", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.6)
         tag = published_tag(tables.CONFLICT_47.tag, corner=DR, font_size=11)
         with self.voiceover(

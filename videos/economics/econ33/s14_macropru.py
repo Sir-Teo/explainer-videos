@@ -19,7 +19,7 @@ class Macropru(VoiceoverScene):
             (r"limits on borrowers", r"loan-to-value and \\ debt-to-income caps \\ on mortgages", HOUSE, "house"),
             (r"the evidence", r"119 countries, \ 2000--13: \\ less credit growth, \\ but weaker in open and \\ "
                               r"advanced economies, \ and leaks \\ to lenders outside the rules", CREDIT, "world"),
-        ], width=12.8, cols=3, font_size=21).move_to(DOWN * 0.2)
+        ], width=12.8, cols=3, font_size=21, fill=5.3).move_to(DOWN * 0.2)
         head = label(r"leaning against the boom: \ rules for the system, \ not one bank", font_size=28,
                      color=E.ACCENT).to_edge(UP, buff=0.5)
         tag = published_tag(r"Basel Committee (2010); \ Cerutti, \ Claessens and Laeven, \ \emph{JFS} 28 (2017)",

@@ -116,7 +116,7 @@ class Bunching(VoiceoverScene):
             (r"wage earners", r"almost no bunching: \\ hours are hard \\ to fine-tune", WORKER, "straight"),
             (r"notches", r"where the average rate \\ jumps, \ a hole above: \\ how many fail \\ to respond (Pakistan)",
              GAIN, "two_humps"),
-        ], width=12.8, cols=4, font_size=19).move_to(DOWN * 0.1)
+        ], width=12.8, cols=4, font_size=19, fill=5.3).move_to(DOWN * 0.1)
         head = label(r"what the bunching studies found", font_size=28, color=E.ACCENT).to_edge(UP, buff=0.6)
         tag = published_tag(tables.BUNCHING.tag, corner=DR, font_size=10)
         with self.voiceover(

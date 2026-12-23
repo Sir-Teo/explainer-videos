@@ -120,7 +120,7 @@ class Networks(VoiceoverScene):
             (r"Liebowitz and \\ Margolis, \ 1990", r"`The Fable of the \\ Keys': \ lock-in into \\ a worse standard "
                                                      r"\\ is unproven", BUS, "book"),
             (r"for policy", r"lock-in is possible; \\ whether it happened \\ is a question of \\ evidence", E.ACCENT, "?"),
-        ], width=12.8, cols=4, font_size=17).move_to(DOWN * 0.1)
+        ], width=12.8, cols=4, font_size=17, fill=5.3).move_to(DOWN * 0.1)
         head = label(r"the reply", font_size=28, color=E.ACCENT).to_edge(UP, buff=0.6)
         tag = published_tag(tables.QWERTY.tag, corner=DR, font_size=11)
         with self.voiceover(

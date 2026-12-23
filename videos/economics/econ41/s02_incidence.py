@@ -101,7 +101,7 @@ class Incidence(VoiceoverScene):
             (r"the finding", rf"workers bear \\ about {F['fps_workers']}\% \\ of the burden", WORKER, "briefcase"),
             (r"it varies", r"with labour market \\ institutions, \\ and with how easily \\ firms shift profits", RATE, "two_paths"),
             (r"what it means", r"a corporate tax \\ is partly a tax \\ on wages", E.ACCENT, "note_bill"),
-        ], width=12.8, cols=4, font_size=19).move_to(DOWN * 0.1)
+        ], width=12.8, cols=4, font_size=19, fill=5.3).move_to(DOWN * 0.1)
         head = label(r"what the data say: \ Fuest, \ Peichl and Siegloch (2018)", font_size=26,
                      color=E.ACCENT).to_edge(UP, buff=0.6)
         tag = published_tag(tables.HARBERGER_1962.tag, corner=DR, font_size=10)

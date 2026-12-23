@@ -160,7 +160,7 @@ class Instruments(VoiceoverScene):
                            r"happen anyway", POLICY, "wind_turbine"),
             (r"why use them", r"politics; \ and where \\ prices work badly: \\ new technology, \\ inattentive "
                               r"buyers", E.ACCENT, "puzzle"),
-        ], width=12.8, cols=4, font_size=18).move_to(DOWN * 0.2)
+        ], width=12.8, cols=4, font_size=18, fill=5.3).move_to(DOWN * 0.2)
         head = label(r"the other instruments", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.6)
         with self.voiceover(
             "Most climate policy is neither a tax nor a cap. <bookmark mark='a'/> A single carbon price makes every "

@@ -98,7 +98,7 @@ class History(VoiceoverScene):
             (r"roads", r"their owners \\ lobbied for roads \\ that still reach \\ markets", TOWN, "toll_road"),
             (r"inside", r"smallholders, \ fewer \\ roads, \ more \\ subsistence \\ farming today", LOSS, "house"),
             (r"a caution", r"Part 19: \ maps \\ regressed on maps \\ can find history \\ in noise", HOLD, "map_dots"),
-        ], width=12.8, cols=4, font_size=18).move_to(DOWN * 0.2)
+        ], width=12.8, cols=4, font_size=18, fill=5.3).move_to(DOWN * 0.2)
         head = label(r"why would it last?", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.6)
         tag = published_tag(tables.HISTORY_46.tag, corner=DR, font_size=11)
         with self.voiceover(

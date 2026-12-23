@@ -143,7 +143,7 @@ class Farms(VoiceoverScene):
             (r"the treatment", r"free consulting: \\ inventory, \ quality, \\ maintenance", GAIN, "clipboard"),
             (r"the result", rf"productivity up \\ {T['management']}\% in the \\ first year", E.ACCENT, "growth_line"),
             (r"why not before?", r"owners did not \\ know what they \\ were missing: \\ Part 62", HOLD, "eye_crossed"),
-        ], width=12.8, cols=4, font_size=18).move_to(DOWN * 0.2)
+        ], width=12.8, cols=4, font_size=18, fill=5.3).move_to(DOWN * 0.2)
         head = label(r"firms: \ does management matter?", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.6)
         tag = published_tag(tables.FARMS_46.tag, corner=DR, font_size=11)
         with self.voiceover(

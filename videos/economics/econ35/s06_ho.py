@@ -148,7 +148,7 @@ class HO(VoiceoverScene):
              CLOTH, "steps"),
             (r"Rybczynski", rf"the Archipelago's capital +10\%: \\ machines {100 * R[1]:+.0f}\%, \\ cloth "
                             rf"{100 * R[0]:+.0f}\%", MACH, "factory"),
-        ], width=12.8, cols=4, font_size=20).move_to(DOWN * 0.1)
+        ], width=12.8, cols=4, font_size=20, fill=5.3).move_to(DOWN * 0.1)
         head = label(r"four theorems from one picture", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.6)
         tag = island_tag(corner=DR, font_size=14)
         with self.voiceover(

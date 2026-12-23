@@ -139,7 +139,7 @@ class Algorithms(VoiceoverScene):
             (r"the law", r"collusion is illegal \\ when firms agree; \\ algorithms need \\ no agreement", HOLD, "gavel"),
             (r"the options", r"audit the software, \\ limit what it sees, \\ or treat the result \\ as the offence",
              PATIENT, "code_page"),
-        ], width=12.8, cols=4, font_size=17).move_to(DOWN * 0.1)
+        ], width=12.8, cols=4, font_size=17, fill=5.3).move_to(DOWN * 0.1)
         head = label(r"in markets, \ and in the law", font_size=28, color=E.ACCENT).to_edge(UP, buff=0.6)
         tag = published_tag(tables.ALGORITHMS.tag, corner=DR, font_size=11)
         with self.voiceover(

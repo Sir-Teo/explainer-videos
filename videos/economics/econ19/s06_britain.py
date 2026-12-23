@@ -37,7 +37,7 @@ class Britain(VoiceoverScene):
             (r"prices", r"dear labour, \ cheap coal: \\ machines paid \ (Allen)", WAGE, "price_tag"),
             (r"ideas", r"a culture of useful \\ knowledge \ (Mokyr)", EDU, "light_bulb"),
             (r"institutions", r"Parliament, \ property \\ and credit \ (North and Weingast)", TECH, "capitol"),
-        ], width=12.6, cols=3, font_size=23).move_to(DOWN * 0.2)
+        ], width=12.6, cols=3, font_size=23, fill=5.3).move_to(DOWN * 0.2)
         head = label(r"spinning jennies, \ water frames, \ steam engines: \ why there, \ why then?", font_size=27,
                      color=E.ACCENT).to_edge(UP, buff=0.6)
         with self.voiceover(

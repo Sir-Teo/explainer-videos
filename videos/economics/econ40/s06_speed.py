@@ -68,7 +68,7 @@ class Speed(VoiceoverScene):
             (r"type dependence", rf"high-growth types: \\ founders, \ managers; \\ their tail exponent \\ "
                                  rf"{S['zeta_h'][0]:.1f} $\to$ {S['zeta_h'][1]:.1f}", TYPES, "rocket"),
             (r"what to look for", r"top earners' income \\ growth, \ year to year, \\ in panel tax data", MIDDLE, "calendar"),
-        ], width=12.6, cols=3, font_size=20).move_to(DOWN * 0.1)
+        ], width=12.6, cols=3, font_size=20, fill=5.3).move_to(DOWN * 0.1)
         head = label(r"two ways to make the tail move fast", font_size=28, color=E.ACCENT).to_edge(UP, buff=0.6)
         tag = published_tag(tables.GLLM_2016.tag, corner=DR, font_size=11)
         with self.voiceover(

@@ -68,7 +68,7 @@ class Schedule(VoiceoverScene):
             (r"Saez (2002)", r"if entry responds most, \\ pay more to those \\ who work than to \\ those who do not",
              TOP, "coins_up"),
             (r"the EITC", r"a credit that rises \\ with earnings at first: \\ a negative marginal \\ rate", GAIN, "steps"),
-        ], width=12.8, cols=4, font_size=19).move_to(DOWN * 0.1)
+        ], width=12.8, cols=4, font_size=19, fill=5.3).move_to(DOWN * 0.1)
         head = label(r"the bottom of the schedule: \ work or no work", font_size=28, color=E.ACCENT).to_edge(UP,
                                                                                                     buff=0.6)
         tag = published_tag(tables.MIRRLEES_1971.tag, corner=DR, font_size=11)

@@ -121,7 +121,7 @@ class Health(VoiceoverScene):
                                   r"and Finkelstein)", HOLD, "maze"),
             (r"what was cut", r"care that helped \\ and care that did not, \\ alike", LOSS, "snip"),
             (r"the design", r"cheap care that \\ prevents, \ dear \\ care of low value", GAIN, "pill_bottle"),
-        ], width=12.8, cols=4, font_size=19).move_to(DOWN * 0.1)
+        ], width=12.8, cols=4, font_size=19, fill=5.3).move_to(DOWN * 0.1)
         head = label(r"what moral hazard in health care means", font_size=28, color=E.ACCENT).to_edge(UP, buff=0.6)
         tag = published_tag(tables.RAND_HIE.tag, corner=DR, font_size=10)
         with self.voiceover(

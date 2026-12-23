@@ -159,7 +159,7 @@ class Integrability(VoiceoverScene):
                            r"welfare in dollars", E.ACCENT, "two_docs"),
             (r"Part 5, again", r"for a finite list of purchases, \\ the same question is GARP, \\ and Afriat's "
                                r"theorem answers it", SUB, "cart"),
-        ], width=13.0, cols=3, font_size=29).move_to(DOWN * 0.2)
+        ], width=13.0, cols=3, font_size=29, fill=5.3).move_to(DOWN * 0.2)
         head = label(r"Integrability, in practice", font_size=36).to_edge(UP, buff=0.6)
         with self.voiceover(
             "So integrability matters in three ways. <bookmark mark='a'/> It's a test: an estimated demand system "

@@ -82,7 +82,7 @@ class ETI(VoiceoverScene):
             (r"relabelling", r"the same income \\ in another form, \\ or another year", RATE, "price_tag"),
             (r"avoidance and evasion", r"deductions, \\ shelters, \\ hiding", CAPITAL, "mask"),
             (r"a policy choice", r"a broad base with \\ few escape routes \\ makes $e$ small", GAIN, "door"),
-        ], width=12.8, cols=4, font_size=19).move_to(DOWN * 0.1)
+        ], width=12.8, cols=4, font_size=19, fill=5.3).move_to(DOWN * 0.1)
         head = label(r"why the elasticity is not a law of nature", font_size=28, color=E.ACCENT).to_edge(UP,
                                                                                                 buff=0.6)
         tag = published_tag(tables.ETI_STUDIES.tag, corner=DR, font_size=10)

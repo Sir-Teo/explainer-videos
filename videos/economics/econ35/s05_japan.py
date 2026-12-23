@@ -153,7 +153,7 @@ class Japan(VoiceoverScene):
                                      r"GNP", USA, "ship"),
             (r"why so little?", r"the gains depend \\ on how much is traded, \\ and how different \\ the prices were",
              WHITE, "wedge"),
-        ], width=12.6, cols=3, font_size=21).move_to(DOWN * 0.1)
+        ], width=12.6, cols=3, font_size=21, fill=5.3).move_to(DOWN * 0.1)
         head = label(r"how large are the gains?", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.6)
         tag = published_tag(r"Bernhofen and Brown, \ \emph{AER} 95(1) (2005); \ Irwin, \ \emph{RIE} 13(4) (2005)",
                             corner=DR, font_size=12)

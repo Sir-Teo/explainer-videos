@@ -580,7 +580,7 @@ def shrink_to(m: Mobject, w: float, h: float) -> Mobject:
 
 def point_cards(items, width: float = 12.6, cols: int | None = None, font_size=24, buff: float = 0.3,
                 max_height: float = 5.9, pad: float = 0.5, body_color=WHITE, corner: bool = False,
-                fill: float | None = None) -> VGroup:
+                fill: float | None = None, pic_h: float = 1.3) -> VGroup:
     """Key points as a grid of cards: ``items`` is a list of ``(title, body, color)`` (``body`` may be "" or a
     mobject).  Each card has a coloured bar, its title in the colour and its body in white; cards in a row share a
     height.  A ``title`` of "" gives a card with its body only (``body_color``); ``pad`` is the room above and
@@ -589,12 +589,14 @@ def point_cards(items, width: float = 12.6, cols: int | None = None, font_size=2
     A fourth element of an item is its picture: a name :func:`card_picture` knows, or a mobject.  Cards in one row
     carry it on top of the box; cards in a grid carry it in the corner, beside the title (``card.picture``), and so does one row with ``corner=True``.
     ``fill`` is the height the cards may take when nothing else needs the frame: their type grows from ``font_size``
-    until they fill it (or reach 33, large enough to read anywhere)."""
+    until they fill it (or reach 33, large enough to read anywhere).
+    ``pic_h`` is the height of the pictures that stand on a row."""
     n = len(items)
     cols = cols or (1 if n == 1 else 2 if n in (2, 4) else 3)
     if fill is not None:
         items = [(t, re.sub(r"\s*\\\\\s*", " ", b) if isinstance(b, str) else b, *x) for t, b, *x in items]  # broken anew at each size
-        rest = dict(width=width, cols=cols, buff=buff, max_height=max(max_height, fill), body_color=body_color, corner=corner)
+        rest = dict(width=width, cols=cols, buff=buff, max_height=max(max_height, fill), body_color=body_color, corner=corner,
+                    pic_h=1.65)
         g = point_cards(items, font_size=font_size, pad=pad, **rest)
         size = min(33, int(font_size * (fill / g.height) ** 0.5))       # twice the type is four times the text's area
         while size > font_size:
@@ -613,7 +615,7 @@ def point_cards(items, width: float = 12.6, cols: int | None = None, font_size=2
     above, side = cols > 1 and n <= cols and not corner, (0.95 if cols > 2 else 1.15) * max(1.0, min(1.5, font_size / 21))
     for p in drawn:
         if p is not None:
-            wmax, hmax = (min(2.6, cw * 0.8), 1.3) if above else (side, 0.84 * side)
+            wmax, hmax = (min(2.6, cw * 0.8), pic_h) if above else (side, 0.84 * side)
             shrink_to(p, wmax, hmax)
     for (title, body, color, _), p in zip(items, drawn):
         beside = side + 0.15 if p is not None and not above else 0

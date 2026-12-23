@@ -18,7 +18,7 @@ class Frontier(VoiceoverScene):
                                 r"for much of it", HEALTH, "bed"),
             (r"automation", r"insurance against a \\ skill losing its value: \\ wage insurance that \\ tops up a "
                             r"lower-paid \\ new job", PENSION, "robot_arm"),
-        ], width=12.6, cols=3, font_size=19).move_to(DOWN * 0.2)
+        ], width=12.6, cols=3, font_size=19, fill=5.3).move_to(DOWN * 0.2)
         head = label(r"open questions", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         tag = published_tag(r"the frontier, \ stated in words", corner=DR, font_size=11)
         with self.voiceover(

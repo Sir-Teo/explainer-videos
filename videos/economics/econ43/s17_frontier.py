@@ -22,7 +22,7 @@ class Frontier(VoiceoverScene):
              IV_C, "weights"),
             (r"identification", r"what can be learned \\ from market data \\ alone, \ and what \\ only from "
                                 r"assumptions", HOLD, "?"),
-        ], width=12.8, cols=4, font_size=18).move_to(DOWN * 0.2)
+        ], width=12.8, cols=4, font_size=18, fill=5.3).move_to(DOWN * 0.2)
         head = label(r"open questions", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         tag = published_tag(tables.FRONTIER43.tag, corner=DR, font_size=11)
         with self.voiceover(

@@ -113,7 +113,7 @@ class Defaults(VoiceoverScene):
             (rf"{K['cents']} cent", r"extra saving per \\ dollar of subsidy", LOSS, "coin"),
             (r"Save More Tomorrow", rf"commit now to save \\ from future raises: \\ {100 * T['before']:.1f}\% to "
                                     rf"{100 * T['after']:.1f}\% \\ in {T['months']} months", UNEMP, "growth_line"),
-        ], width=12.8, cols=4, font_size=19).move_to(DOWN * 0.1)
+        ], width=12.8, cols=4, font_size=19, fill=5.3).move_to(DOWN * 0.1)
         head = label(r"defaults against subsidies", font_size=28, color=E.ACCENT).to_edge(UP, buff=0.6)
         tag = published_tag(tables.CHETTY_DK_2014.tag + r"; \ " + tables.THALER_BENARTZI_2004.tag, corner=DR,
                             font_size=10)

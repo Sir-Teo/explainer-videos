@@ -170,7 +170,7 @@ class Credit(VoiceoverScene):
             (r"the top tail", r"gains for existing, \\ high-return \\ businesses", ESCAPE, "rocket"),
             (r"the puzzle", rf"grants to firms earn \\ {Tc['sl_lo']}--{Tc['sl_hi']}\% a month \\ in Sri Lanka: \\ "
                             r"chapter fourteen", POOR, "puzzle"),
-        ], width=12.8, cols=4, font_size=18).move_to(DOWN * 0.2)
+        ], width=12.8, cols=4, font_size=18, fill=5.3).move_to(DOWN * 0.2)
         head = label(r"what the experiments found", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.6)
         tag = published_tag(tables.CREDIT_46.tag, corner=DR, font_size=11)
         with self.voiceover(

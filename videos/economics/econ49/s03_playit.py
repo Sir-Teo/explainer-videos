@@ -120,7 +120,7 @@ class PlayIt(VoiceoverScene):
                            f"{T['lm_elasticity']:.2f}".replace("-", "{-}"), FINE, "person"),
             (r"Becker's reading", r"if the chance deters \\ more, \ offenders act \\ as if they like risk, \\ or "
                                   r"discount the future", E.ACCENT, "clock"),
-        ], width=12.8, cols=4, font_size=18).move_to(DOWN * 0.2)
+        ], width=12.8, cols=4, font_size=18, fill=5.3).move_to(DOWN * 0.2)
         head = label(r"what the data say: \ certainty over severity", font_size=30, color=E.ACCENT).to_edge(UP,
                                                                                                       buff=0.6)
         tag = published_tag(tables.CERTAINTY_49.tag, corner=DR, font_size=11)

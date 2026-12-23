@@ -80,7 +80,7 @@ class Text(VoiceoverScene):
              r"\ and now embeddings from language models, \ which place documents in a space of meanings", SPF, "code_page"),
             (r"the same rules", r"a measure built from text is still a measure: \ check it against the slow, \ "
              r"careful numbers, \ and beware of fitting the past", BENCH, "ruler"),
-        ], width=12.6, cols=3, font_size=19).move_to(DOWN * 0.15)
+        ], width=12.6, cols=3, font_size=19, fill=5.3).move_to(DOWN * 0.15)
         tag = published_tag(r"Baker, \ Bloom and Davis, \ QJE 131(4) (2016); \ Hansen, \ McMahon and Prat, \ QJE "
                             r"133(2) (2018); \ Gentzkow, \ Kelly and Taddy, \ JEL 57(3) (2019)", corner=DR,
                             font_size=11)

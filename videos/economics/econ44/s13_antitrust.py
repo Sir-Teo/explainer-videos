@@ -82,7 +82,7 @@ class Antitrust(VoiceoverScene):
             (r"the remedy", r"September 2025: \\ no sale of Chrome; \\ no exclusive deals; \\ some data shared",
              PATIENT, "!web_page"),
             (r"the question", r"do defaults decide \\ markets? \ (Part 42's \\ lesson, \ for firms)", E.ACCENT, "?"),
-        ], width=12.8, cols=4, font_size=17).move_to(DOWN * 0.1)
+        ], width=12.8, cols=4, font_size=17, fill=5.3).move_to(DOWN * 0.1)
         head = label(r"\emph{United States v. Google}", font_size=28, color=E.ACCENT).to_edge(UP, buff=0.6)
         tag = published_tag(tables.ANTITRUST.tag, corner=DR, font_size=11)
         with self.voiceover(

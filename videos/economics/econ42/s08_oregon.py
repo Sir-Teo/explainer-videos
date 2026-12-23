@@ -75,7 +75,7 @@ class Oregon(VoiceoverScene):
              UNEMP, "heart"),
             (r"blood pressure", r"no statistically \\ significant change \\ in two years, \ nor \\ in cholesterol \\ "
                                 r"or blood sugar", HOLD, "heights"),
-        ], width=12.8, cols=4, font_size=19).move_to(DOWN * 0.1)
+        ], width=12.8, cols=4, font_size=19, fill=5.3).move_to(DOWN * 0.1)
         head = label(r"what Oregon found", font_size=28, color=E.ACCENT).to_edge(UP, buff=0.6)
         tag = published_tag(tables.OREGON_2008.tag, corner=DR, font_size=10)
         with self.voiceover(
@@ -154,7 +154,7 @@ class Oregon(VoiceoverScene):
              HOLD, "pie"),
             (r"who paid before", r"hospitals, \ other \\ patients and \\ taxpayers, \ through \\ unpaid bills", RISK, "hospital"),
             (r"so Medicaid", r"is also insurance \\ for those who \\ would have paid", GAIN, "umbrella"),
-        ], width=12.8, cols=4, font_size=19).move_to(DOWN * 0.1)
+        ], width=12.8, cols=4, font_size=19, fill=5.3).move_to(DOWN * 0.1)
         head = label(r"what is Medicaid worth to those it covers?", font_size=28, color=E.ACCENT).to_edge(UP,
                                                                                                     buff=0.6)
         tag = published_tag(r"Finkelstein, \ Hendren and Luttmer, \ \emph{JPE} (2019)", corner=DR, font_size=11)

@@ -55,7 +55,7 @@ class Debate(VoiceoverScene):
             (r"elsewhere?", r"the next place \\ differs: \ external \\ validity", LOSS, "pin"),
             (r"at scale?", r"prices, \ wages \\ and governments \\ respond: \ chapter \\ six's multiplier", TOWN, "expander"),
             (r"why?", r"without a model, \\ a result does not \\ say why it worked", THEORY, "?"),
-        ], width=12.8, cols=4, font_size=18).move_to(DOWN * 0.2)
+        ], width=12.8, cols=4, font_size=18, fill=5.3).move_to(DOWN * 0.2)
         head = label(r"Deaton's objections, \ 2010", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.6)
         tag = published_tag(tables.DEBATE_46.tag, corner=DR, font_size=11)
         with self.voiceover(

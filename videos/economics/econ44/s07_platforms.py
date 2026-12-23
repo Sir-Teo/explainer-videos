@@ -114,7 +114,7 @@ class Platforms(VoiceoverScene):
             (r"pricing tests", r"a price below cost \\ on one side can \\ be efficient", FIRM2, "price_tag"),
             (r"evidence", r"Rysman: \ Yellow Pages \\ readers value ads, \\ advertisers value \\ readers", PATIENT, "book"),
             (r"competition", r"rival platforms fight \\ for the side that \\ others follow", BUS, "scales"),
-        ], width=12.8, cols=4, font_size=18).move_to(DOWN * 0.1)
+        ], width=12.8, cols=4, font_size=18, fill=5.3).move_to(DOWN * 0.1)
         head = label(r"what changes for antitrust", font_size=28, color=E.ACCENT).to_edge(UP, buff=0.6)
         tag = published_tag(tables.PLATFORMS.tag, corner=DR, font_size=11)
         with self.voiceover(

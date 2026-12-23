@@ -110,7 +110,7 @@ class UBI(VoiceoverScene):
             (r"Kenya, \ 2020s", rf"lump sums of about \\ \${T['ke_lump']} beat the same \\ money paid monthly; \\ no "
                                 r"sign of less work", GAIN, "coins_up"),
             (r"what trials miss", r"who pays, \ and what \\ happens when \\ everyone gets it", HOLD, "?"),
-        ], width=12.8, cols=4, font_size=19).move_to(DOWN * 0.1)
+        ], width=12.8, cols=4, font_size=19, fill=5.3).move_to(DOWN * 0.1)
         head = label(r"what the trials found", font_size=28, color=E.ACCENT).to_edge(UP, buff=0.6)
         tag = published_tag(tables.UBI_TRIALS.tag, corner=DR, font_size=11)
         with self.voiceover(

@@ -25,7 +25,7 @@ class Frontier(VoiceoverScene):
                                         r"\\ grown or not", GAIN, "wheat"),
             (r"the test", rf"log output on \\ predicted output: \\ slope {CD['slope']:.2f}, \\ precisely estimated",
              CAPITAL, "scatter"),
-        ], width=12.6, cols=3, font_size=20).move_to(DOWN * 0.1)
+        ], width=12.6, cols=3, font_size=20, fill=5.3).move_to(DOWN * 0.1)
         head = label(r"Costinot and Donaldson (2012): \ Ricardo, \ seen directly", font_size=28,
                      color=E.ACCENT).to_edge(UP, buff=0.5)
         tag = published_tag(r"Costinot and Donaldson, \ \emph{AER P\&P} 102(3) (2012)", corner=DR, font_size=12)

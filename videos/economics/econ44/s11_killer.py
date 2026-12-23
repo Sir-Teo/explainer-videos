@@ -46,7 +46,7 @@ class Killer(VoiceoverScene):
             (r"the signs", r"many such deals fall \\ just below the size \\ that must be reported \\ to the "
                            r"agencies", FIRM1, "ruler"),
             (r"for policy", r"review of small deals, \\ and of what the \\ target was working on", GAIN, "clipboard"),
-        ], width=12.8, cols=4, font_size=17).move_to(DOWN * 0.1)
+        ], width=12.8, cols=4, font_size=17, fill=5.3).move_to(DOWN * 0.1)
         head = label(r"Cunningham, \ Ederer and Ma \ (2021)", font_size=28, color=E.ACCENT).to_edge(UP, buff=0.6)
         tag = published_tag(tables.INNOVATION.tag, corner=DR, font_size=11)
         with self.voiceover(

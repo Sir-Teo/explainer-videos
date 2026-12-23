@@ -90,7 +90,7 @@ class Returns(VoiceoverScene):
             (r"Britain, \ 1947", rf"the leaving age \\ from {O['from']} to {O['to']}: \\ almost half stayed on; \\ "
                                  r"large returns", WAGE, "schoolhouse"),
             (r"the pattern", r"the instruments \\ give 6 to 15\%, \\ at or above \\ least squares", E.ACCENT, "steps"),
-        ], width=12.8, cols=4, font_size=19).move_to(DOWN * 0.1)
+        ], width=12.8, cols=4, font_size=19, fill=5.3).move_to(DOWN * 0.1)
         head = label(r"more natural experiments", font_size=28, color=E.ACCENT).to_edge(UP, buff=0.6)
         tag = published_tag(tables.AK_1991.tag + r"; \ " + tables.OREOPOULOS_2006.tag, corner=DR, font_size=11)
         with self.voiceover(

@@ -137,7 +137,7 @@ class Wealth(VoiceoverScene):
                               r"estimates are below", TOP, "$=$"),
             (r"what remains", r"returns differ by wealth, \\ and the very top \\ earns the most: \ the \\ tail "
                               r"depends on $r$ there", WEALTH, "steps"),
-        ], width=12.8, cols=4, font_size=18).move_to(DOWN * 0.1)
+        ], width=12.8, cols=4, font_size=18, fill=5.3).move_to(DOWN * 0.1)
         head = label(r"the replies to $r > g$", font_size=28, color=E.ACCENT).to_edge(UP, buff=0.6)
         tag = published_tag(tables.CAPITAL_2014.tag, corner=DR, font_size=11)
         with self.voiceover(

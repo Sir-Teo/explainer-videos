@@ -110,7 +110,7 @@ class Outro(VoiceoverScene):
         self.clear_scene()
 
     def last_market(self):
-        ax = plane([0, 10], [0, 10], center=LEFT * 2.6 + DOWN * 0.2, x_length=5.6, y_length=5.0, xticks=[],
+        ax = plane([0, 10], [0, 10], center=LEFT * 2.6 + UP * 0.45, x_length=5.6, y_length=4.7, xticks=[],
                    yticks=[], xlabel=r"quantity", ylabel=r"price", font_size=16)
         dem = path(ax, [0.5, 9.5], [9.0, 1.0], E.ACCENT, 3.4, smooth=False)
         sup = path(ax, [0.5, 9.5], [1.0, 9.0], FIRST, 3.4, smooth=False)
@@ -123,7 +123,7 @@ class Outro(VoiceoverScene):
             label(rf"{load('calls')['n']} calls, \ scored", font_size=22, color=TOLL),
             label(r"one economy, \ built", font_size=24, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).next_to(ax.ax, RIGHT, buff=1.0)
-        end = label(r"Economics, Built", font_size=54).to_edge(DOWN, buff=0.5)
+        end = label(r"Economics, Built", font_size=54).to_edge(DOWN, buff=0.35)
         with self.voiceover(
             "The series began with a market: traders in a pit, calling bids and asks, and a price nobody chose. "
             "<bookmark mark='a'/> Demand, and supply, the two blades of Marshall's scissors that the score has "

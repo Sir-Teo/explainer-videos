@@ -65,7 +65,7 @@ class Cycles(VoiceoverScene):
              VOTER, "clipboard"),
             (r"rules", r"debt brakes, \\ deficit limits, \\ written into law", ELITE, "lock"),
             (r"the cost", r"decisions taken \\ out of politics \\ answer less \\ to voters", HOLD, "scales"),
-        ], width=12.8, cols=4, font_size=18).move_to(DOWN * 0.2)
+        ], width=12.8, cols=4, font_size=18, fill=5.3).move_to(DOWN * 0.2)
         head = label(r"delegation as a remedy", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.6)
         tag = published_tag(tables.CYCLES_47.tag, corner=DR, font_size=11)
         with self.voiceover(

@@ -144,7 +144,7 @@ class Dynamic(VoiceoverScene):
                            r"\\ (Bajari, \ Benkard, \ Levin)", PATIENT, "steps"),
             (r"cement", r"Ryan: \ the 1990 Clean \\ Air Act raised the cost \\ of building a plant, \\ a loss a static "
                         r"\\ model would miss", BUS, "mixer_truck"),
-        ], width=11.4, cols=3, font_size=18).move_to(DOWN * 0.1)
+        ], width=11.4, cols=3, font_size=18, fill=5.3).move_to(DOWN * 0.1)
         head = label(r"estimating dynamic games", font_size=28, color=E.ACCENT).to_edge(UP, buff=0.6)
         tag = published_tag(tables.DYNAMIC_IO.tag, corner=DR, font_size=11)
         with self.voiceover(

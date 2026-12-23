@@ -131,7 +131,7 @@ class Damages(VoiceoverScene):
                                 rf"{H['years_2017']} years lower", LOSS, "factory"),
             (r"per 10 $\mu$g of PM$_{10}$", rf"{H['per10']} years of \\ life lost; \ the same \\ coal that warms "
                                              r"\\ the planet", LOSS, "coal_plant"),
-        ], width=12.8, cols=4, font_size=18).move_to(DOWN * 0.2)
+        ], width=12.8, cols=4, font_size=18, fill=5.3).move_to(DOWN * 0.2)
         head = label(r"damage to people, \ and how they adapt", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.6)
         tag = published_tag(tables.HEALTH_48.tag, corner=DR, font_size=11)
         with self.voiceover(

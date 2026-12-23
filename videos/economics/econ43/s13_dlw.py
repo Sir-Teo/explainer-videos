@@ -149,7 +149,7 @@ class DLW(VoiceoverScene):
             (r"which firms?", r"public firms are \\ not the economy", DEMAND, "world"),
             (r"the open question", r"a rise in the \\ typical markup, \ or \\ a shift of sales \\ "
                                    r"toward high-markup \\ firms?", GAIN, "swap"),
-        ], width=12.8, cols=4, font_size=17).move_to(DOWN * 0.1)
+        ], width=12.8, cols=4, font_size=17, fill=5.3).move_to(DOWN * 0.1)
         head = label(r"how much has market power risen?", font_size=28, color=E.ACCENT).to_edge(UP, buff=0.6)
         tag = published_tag(tables.MARKUP_CRITIQUE.tag, corner=DR, font_size=11)
         with self.voiceover(

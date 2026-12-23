@@ -128,7 +128,7 @@ class Frontier(VoiceoverScene):
             (r"one number, \ many households",
              r"the cost of living depends on who you are: \\ what you buy, \ how you'd substitute, \\ and what's "
              r"new on your shelves", GIFF, "two_docs"),
-        ], width=13.2, cols=3, font_size=22).move_to(DOWN * 0.2)
+        ], width=13.2, cols=3, font_size=22, fill=5.3).move_to(DOWN * 0.2)
         head = label(r"The frontier: \ welfare that depends on who you are", font_size=34).to_edge(UP, buff=0.5)
         tag = published_tag(r"Jaravel and Lashkari, QJE 139(1); Atkin et al., QJE 139(1) (2024)", corner=DR,
                             font_size=13)

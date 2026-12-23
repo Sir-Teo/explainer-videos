@@ -55,7 +55,7 @@ class Capital(VoiceoverScene):
                                     r"\\ substitution is below one", GAIN, "two_docs"),
             (r"what remains", r"returns differ across \\ people; \ inheritances; \\ rents: \ reasons to \\ tax capital "
                               r"after all", WORKER, "family"),
-        ], width=12.8, cols=4, font_size=18).move_to(DOWN * 0.1)
+        ], width=12.8, cols=4, font_size=18, fill=5.3).move_to(DOWN * 0.1)
         head = label(r"the case against taxing capital, \ and its unravelling", font_size=28,
                      color=E.ACCENT).to_edge(UP, buff=0.6)
         tag = published_tag(tables.CAPITAL_TAX.tag, corner=DR, font_size=10)

@@ -60,7 +60,7 @@ class Hook(VoiceoverScene):
             (r"looking ahead", r"today's choice \\ changes every \\ future month", PATIENT, "crystal"),
             (r"what we see", r"the choices, \\ not the costs \\ or the reasons", HOLD, "eye_crossed"),
             (r"John Rust, \ 1987", r"from the choices, \\ the costs Zurcher \\ must have believed", GAIN, "trophy"),
-        ], width=12.8, cols=4, font_size=19).move_to(DOWN * 0.1)
+        ], width=12.8, cols=4, font_size=19, fill=5.3).move_to(DOWN * 0.1)
         head = label(r"what was Zurcher thinking?", font_size=28, color=E.ACCENT).to_edge(UP, buff=0.6)
         tag = published_tag(tables.RUST_1987.tag, corner=DR, font_size=11)
         with self.voiceover(

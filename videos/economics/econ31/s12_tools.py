@@ -93,7 +93,7 @@ class Tools(VoiceoverScene):
                                          r"target bond; \ dropped in \\ November 2021", PRICE, "sale_sign"),
             (r"the lesson", r"a yield target is a promise \\ that markets can test; \\ it holds until it is "
                             r"doubted", HOLD, "scales"),
-        ], width=12.8, cols=3, font_size=21).move_to(DOWN * 0.1)
+        ], width=12.8, cols=3, font_size=21, fill=5.3).move_to(DOWN * 0.1)
         head = label(r"yield-curve control: \ a price for a long-term bond", font_size=27, color=E.ACCENT).to_edge(
             UP, buff=0.6)
         tag = published_tag(r"Bank of Japan, \ September 2016 and March 2024; \ Reserve Bank of Australia, \ "

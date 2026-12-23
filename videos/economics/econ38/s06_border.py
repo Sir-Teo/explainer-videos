@@ -67,7 +67,7 @@ class Border(VoiceoverScene):
                                         rf"{N['effect']:+.1f}\% \\ in New Jersey", LOSS, "table"),
             (r"2000: \ the reply", r"Card and Krueger, \\ government payroll-tax \\ records: \ no loss", WAGE, "two_docs"),
             (r"since", r"border counties, \\ panels of states, \\ synthetic controls, \\ bunching", E.ACCENT, "map_dots"),
-        ], width=12.8, cols=4, font_size=19).move_to(DOWN * 0.1)
+        ], width=12.8, cols=4, font_size=19, fill=5.3).move_to(DOWN * 0.1)
         head = label(r"the costs went somewhere, \ and the debate began", font_size=26, color=E.ACCENT).to_edge(
             UP, buff=0.6)
         tag = published_tag(tables.NW_2000.tag, corner=DR, font_size=12)

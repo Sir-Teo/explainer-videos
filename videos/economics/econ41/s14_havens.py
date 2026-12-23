@@ -64,7 +64,7 @@ class Havens(VoiceoverScene):
             (r"how", r"if an affiliate pays \\ less, \ the home \\ country collects \\ the difference", RATE, "city"),
             (r"the race to the bottom", r"a floor under it, \\ though the rate is \\ low and the rules \\ have gaps",
              WORKER, "floor_line"),
-        ], width=12.8, cols=4, font_size=19).move_to(DOWN * 0.1)
+        ], width=12.8, cols=4, font_size=19, fill=5.3).move_to(DOWN * 0.1)
         head = label(r"a floor under the race: \ the global minimum tax", font_size=28, color=E.ACCENT).to_edge(UP,
                                                                                                          buff=0.6)
         tag = published_tag(r"OECD/G20 Inclusive Framework (2021)", corner=DR, font_size=11)

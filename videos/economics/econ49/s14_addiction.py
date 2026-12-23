@@ -134,7 +134,7 @@ class Addiction(VoiceoverScene):
             (r"Gruber and Kőszegi", r"yes: \ forward-looking, \\ as Becker and \\ Murphy predicted", GAIN, "crystal"),
             (r"but", r"time-inconsistent \\ smokers, \ who plan \\ to quit and don't, \\ fit as well", HOLD, "hourglass"),
             (r"and so", r"the welfare advice \\ flips: \ a tax helps \\ them keep their \\ own plans", E.ACCENT, "!cigarette_pack"),
-        ], width=12.8, cols=4, font_size=18).move_to(DOWN * 0.2)
+        ], width=12.8, cols=4, font_size=18, fill=5.3).move_to(DOWN * 0.2)
         head = label(r"rational, \ or forward-looking?", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.6)
         tag = published_tag(tables.ADDICTION_49.tag, corner=DR, font_size=11)
         with self.voiceover(

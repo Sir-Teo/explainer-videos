@@ -128,7 +128,7 @@ class Critics(VoiceoverScene):
             (r"what survives", r"crime, \ schools, \\ children, \ smoking: \\ prices matter, \\ measurably", GAIN, "ruler"),
             (r"the reply", r"put the motives \\ in the model, \\ and test it: \ which \\ is what economists did",
              E.ACCENT, "brain"),
-        ], width=12.8, cols=4, font_size=18).move_to(DOWN * 0.2)
+        ], width=12.8, cols=4, font_size=18, fill=5.3).move_to(DOWN * 0.2)
         head = label(r"the verdict", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.6)
         tag = published_tag(r"Frey and Oberholzer-Gee, \ AER (1997); \ Bénabou and Tirole, \ AER (2006)",
                             corner=DR, font_size=11)

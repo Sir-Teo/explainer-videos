@@ -131,7 +131,7 @@ class Crime(VoiceoverScene):
             (r"mistakes", r"the innocent are \\ sometimes convicted: \\ huge, \ rare \\ penalties punish \\ them "
                           r"too", CHANCE, "!gavel"),
             (r"who offends?", r"risk, \ impatience, \\ the next chapter's \\ question", E.ACCENT, "dice"),
-        ], width=12.8, cols=4, font_size=18).move_to(DOWN * 0.2)
+        ], width=12.8, cols=4, font_size=18, fill=5.3).move_to(DOWN * 0.2)
         head = label(r"why real penalties are not like that", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.6)
         tag = published_tag(tables.BECKER_1968.tag + r"; \ Stigler, \ JPE (1970)", corner=DR, font_size=11)
         with self.voiceover(

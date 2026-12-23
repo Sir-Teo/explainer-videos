@@ -161,7 +161,7 @@ class Traps(VoiceoverScene):
                             r"\\ at random", POOR, "house"),
             (r"the finding", rf"a threshold in assets; \\ the trap costs {Tk['misallocation']} \\ times what it "
                              r"would \\ cost to push across", ESCAPE, "floor_line"),
-        ], width=12.8, cols=4, font_size=18).move_to(DOWN * 0.2)
+        ], width=12.8, cols=4, font_size=18, fill=5.3).move_to(DOWN * 0.2)
         head = label(r"do traps exist?", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.6)
         tag = published_tag(tables.TRAPS_46.tag, corner=DR, font_size=11)
         with self.voiceover(
