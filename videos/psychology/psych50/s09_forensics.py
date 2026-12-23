@@ -104,7 +104,12 @@ class Forensics(VoiceoverScene):
             rows.add(VGroup(label(rf"$t({int(df)}) = {t:.2f},\ p {rel} {rp:g}$", font_size=22, color=WHITE),
                             label(rf"recomputed {rc:.3f}", font_size=20, color=GREY_A),
                             label(verdict, font_size=20, color=col)).arrange(RIGHT, buff=0.45))
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.28).move_to([-2.4, 0.4, 0])
+        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.28)
+        for k in (1, 2):                        # three columns, each flush left
+            x = max(r[k - 1].get_right()[0] for r in rows) + 0.45
+            for r in rows:
+                r[k].align_to([x, 0, 0], LEFT)
+        rows.move_to([-2.4, 0.4, 0])
         text = rows_of([
             (r"a reported $t$, \ its degrees of freedom and its $p$ must agree", WHITE),
             (r"Nuijten and colleagues, \ 2016: \ over 250,000 $p$-values from eight journals, \ checked by program: \ "

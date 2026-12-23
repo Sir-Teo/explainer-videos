@@ -24,7 +24,7 @@ class Intermission(SoundScene):
         clip = ClipStore("econ51").load("intermission.melody")
         t = np.array(film["t"], float)
         v = np.array(film["log10"], float)
-        marks_at = [(t[0], DR), (1985.0, UL), (2000.0, UL), (2010.0, UL), (t[-1], DOWN)]
+        marks_at = [(t[0], RIGHT), (1985.0, UL), (2000.0, UL), (2010.0, UL), (t[-1], DOWN * 2.6)]
         ax = plane([1969, 2023], [3, 11], center=DOWN * 0.2 + LEFT * 0.3, x_length=11.6, y_length=5.4,
                    xticks=[1970, 1980, 1990, 2000, 2010, 2020], yticks=[3, 5, 7, 9, 11],
                    ylabel=r"transistors on the largest microprocessor, \ $\log_{10}$", xfmt=lambda x: f"{x:.0f}",
@@ -56,7 +56,8 @@ class Intermission(SoundScene):
         for x, d in marks_at:
             y = float(np.interp(x, t, v))
             val = float(10 ** y) if x not in t else float(raw[list(t).index(x)])
-            m = label(rf"{int(x)}: \ {_num(val)}", font_size=16, color=GREY_A).next_to(ax.ax.c2p(x, y), d, buff=0.2)
+            m = label(rf"{int(x)}: \ {_num(val)}", font_size=16, color=GREY_A).next_to(ax.ax.c2p(x, y), d,
+                                                                                       buff=0.2)
             m.ft = film_time(x)
             marks.add(m)
         tl = label(r"dashed: \ doubling every two years", font_size=15, color=GREY_B).next_to(

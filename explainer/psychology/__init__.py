@@ -301,8 +301,10 @@ def payoff_card(items, font_size=24, title=r"Where this comes back") -> VGroup:
     rows = VGroup()
     for idea, parts in items:
         left = label(idea, font_size=font_size, color=P.ACCENT)
-        right = label(r",\ ".join(rf"{p}\ \textit{{{PARTS[p]}}}" for p in parts), font_size=font_size - 2,
-                      color=GREY_A)
+        names = [rf"{p}\ \textit{{{PARTS[p]}}}" for p in parts]
+        # a whole act goes in as its first and last part: seven titles on a line would be too small to read
+        right = label(r"\ --\ ".join([names[0], names[-1]]) if len(parts) > 3 else r",\ ".join(names),
+                      font_size=font_size - 2, color=GREY_A)
         rows.add(VGroup(left, right))
     lw = max(r[0].width for r in rows)
     for r in rows:

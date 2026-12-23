@@ -390,10 +390,11 @@ class Bvh(WatchScene):
         cs = [(x, cost(x)) for x in xs if cost(x) is not None]
         ax = Axes(x_range=[x0, x1, 1], y_range=[4, 13, 3], x_length=x1 - x0, y_length=2.2,
                   axis_config={"color": GREY_D, "include_ticks": False}).move_to(P(((x0 + x1) / 2, -1.55)))
+        ax.remove(ax.y_axis)            # it would stand at the right: only the shape of the cost matters
         curve = VMobject(color=YES, stroke_width=3).set_points_as_corners([ax.c2p(x, c) for x, c in cs])
         leaf_line = DashedLine(ax.c2p(x0, len(cen)), ax.c2p(x1, len(cen)), color=GREY_B, stroke_width=1.5)
         ll = label(rf"no split: \ {len(cen)} tests", font_size=16, color=GREY_B).next_to(leaf_line, UP, buff=0.04)
-        ll.align_to(ax, RIGHT)
+        ll.align_to(leaf_line, RIGHT)
         best_x, best_c = min(cs, key=lambda p: p[1])
         med_x = float(np.sort(cen[:, 0])[len(cen) // 2]) - 1e-3
         med_c = cost(med_x)
