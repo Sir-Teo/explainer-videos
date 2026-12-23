@@ -292,7 +292,7 @@ class Time(WatchScene):
                                                                                    aligned_edge=RIGHT)
         va = Rectangle(width=X(10) - X(0), height=0.42, stroke_width=0, fill_color=YES, fill_opacity=0.55).move_to(
             [(X(0) + X(10)) / 2, ya, 0])
-        val = label(r"valid for 10 minutes", font_size=17, color=BLACK).move_to(va)
+        val = label(r"valid for 10 minutes", font_size=22, color=WHITE).move_to(va)
         vb = Rectangle(width=X(8) - X(0), height=0.42, stroke_width=0, fill_color=YES, fill_opacity=0.55).move_to(
             [(X(0) + X(8)) / 2, yb, 0])
         eb = Rectangle(width=X(tmax) - X(8), height=0.42, stroke_width=0, fill_color=NO, fill_opacity=0.45).move_to(

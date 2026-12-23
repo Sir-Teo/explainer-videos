@@ -134,12 +134,13 @@ def look(scene, view) -> list[tuple]:
             least = min(area, ((h[:, 1] - h[:, 0]) * (h[:, 3] - h[:, 2])).sum())
             if hit > 0.06 * least and least > 0:
                 out.append(("clash", f"{said} // {said2}", round(float(hit / least), 2)))
+    veil = max([o for o, _, s, fill, _ in shapes if fill > 0.5 and s[1] - s[0] > 0.9 * (x1 - x0)], default=0)
     for ot, _, g, b, said, _ in on:
+        if ot < veil:
+            continue            # dimmed, on purpose
         mid = np.c_[(g[:, 0] + g[:, 1]) / 2, (g[:, 2] + g[:, 3]) / 2]
         hid = np.zeros(len(g), bool)
         for o, m, s, fill, _ in shapes:
-            if s[1] - s[0] > 0.7 * (x1 - x0):
-                continue        # the veil a full sentence is said over
             if o > ot and fill > 0.6 and s[0] < b[1] and s[1] > b[0] and s[2] < b[3] and s[3] > b[2]:
                 hid |= Path2(m.points[:, :2]).contains_points(mid)
         if hid.sum() >= 2 and hid.mean() > 0.08:

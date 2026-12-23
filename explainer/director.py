@@ -747,6 +747,7 @@ class Directed:
             found = spotlight.place(items, blocks, near)
             if found:
                 gone = [m for m, _ in said]
+                gone += [m for m in self.mobjects if m not in gone and any(self._boxes(m, x) for _, x in said)]
         if found is None:
             return None
         from explainer.analysis import wrapped_label
@@ -754,7 +755,8 @@ class Directed:
         if big is None:
             return None
         if homes:       # a frame drawn round the words waits with them: an empty box says nothing
-            frames = [a for a in rest if self._is_frame_of(a, b)]
+            around = [b, *map(box, homes)]
+            frames = [a for a in rest if any(self._is_frame_of(a, x) for x in around)]
             rest = [a for a in rest if a not in frames]
             homes += [a.mobject for a in frames]
         return big, homes, gone, rest
@@ -763,10 +765,18 @@ class Directed:
     def _is_frame_of(anim, b) -> bool:
         """Whether ``anim`` draws nothing but a box close round ``b``."""
         m = anim.mobject
-        if type(anim).__name__ not in ("Create", "FadeIn", "DrawBorderThenFill") or m is None or m.submobjects:
+        return type(anim).__name__ in ("Create", "FadeIn", "DrawBorderThenFill") and Directed._boxes(m, b)
+
+    @staticmethod
+    def _boxes(m, b) -> bool:
+        """Whether ``m`` is nothing but a box close round ``b``."""
+        if m is None or m.submobjects or is_text(m):
             return False
         c = box(m)
-        return c is not None and all(-0.02 <= d <= 0.6 for d in (b[0] - c[0], c[1] - b[1], b[2] - c[2], c[3] - b[3]))
+        return b is not None and c is not None and (
+            all(-0.02 <= d <= 0.6 for d in (b[0] - c[0], c[1] - b[1], b[2] - c[2], c[3] - b[3]))
+            or (all(-0.02 <= d <= 5.0 for d in (b[0] - c[0], c[1] - b[1]))          # the row of a table
+                and all(-0.02 <= d <= 0.15 for d in (b[2] - c[2], c[3] - b[3]))))
 
     def _say_over(self, small, shot, move, gap, plain, kw) -> bool:
         """The last resort: a whole sentence that no shot can enlarge, on a frame with no room.  The picture dims for
