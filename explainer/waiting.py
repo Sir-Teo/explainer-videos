@@ -123,7 +123,8 @@ THINGS = r"""
     exams?|test scores?|sat scores? = exam
     laborator(?:y|ies)|chemist\w*|experiments? = D.flask
     urns? = urn_balls
-    cards?|deck of = four_cards
+    wason\w*|selection task = four_cards
+    playing cards?|deck of = options
     guns?|bombs?|bombers? = bomber
     marriages?|married|husbands?|wi(?:fe|ves) = rings
     neighbours?|strangers|crowds? = two_crowds
@@ -138,7 +139,7 @@ distribution limit limits sample samples count counts tail tails light action po
 history find detect detects dimension interval intervals safe balance order equal end ends wrong error errors mistake mistakes lies lie question
 search treated treatment treat treats state states nation nations country countries risk market markets firm firms production trade growth
 demand supply practice predictor predictors predicted predicts judge judged judges judging develop developed development chance probability future table tables model models step steps change changes program programs
-line rent rents regression impossible weight weights rate rates efficient pitch match matching file files team teams review core source fail fails home play
+game games cell decidable decidability workspace crowding line rent rents regression impossible weight weights rate rates efficient pitch match matching file files team teams review core source fail fails home play
 """.split())
 # drawings that are graphs or carry a number themselves: between real axes a viewer would take them for the data
 PLOTTED = set("""betting blow_up conformal fan forest monopoly spaghetti sparse straight towers transport wedge
@@ -147,6 +148,12 @@ double_descent ecdf edgeworth ellipse_cloud field_plots floor_line funnel growth
 laffer likelihood logistic lorenz outage outcomes outlier payoff phillips plateau prospect random_walk rejection reversal river scatter scissors
 separator shock shrink skew spectrum spike spikes steps tangent trojan two_humps two_trends u_curve wave waves_match fifteen
 D.price_tag D.gauge D.nod D.spreadsheet D.scoreboard D.price_board""".split())
+# words that mean another thing in one series than what they draw: a memory's bus, bank and store, a register of voters
+SENSES = {"cs": set("store stores bus buses bank banks traffic bridge bridges school language languages price prices".split()),
+          "stats": set("bank banks register registers registered cache student".split()),
+          "econ": set("register registers registered cache memory secret".split()),
+          "psych": set("register registers registered cache store stores bank banks bridge".split())}
+SURNAMES = {"Fisher", "Fish", "Baker", "Price", "Wolf", "Cook", "Student", "Bell", "Crow", "Train", "House", "Card", "Banks"}
 # a tick or a cross under a sentence says that the sentence is right or wrong
 JUDGES = {"reject", "shield_check", "seal", "stop_sign", "explosion", "D.certificate"}
 NAMES = {"Gaussian", "Bayes", "Bayesian", "Markov", "Brownian", "Pavlov", "Newton", "Internet", "Web"}
@@ -169,11 +176,12 @@ def named(film: str, said: str) -> list:
     """The pictures of what ``said`` names, in the order it names them."""
     from . import chapter_art
 
-    hits = {}
+    hits, other = {}, SENSES.get(re.match("[a-z]*", film)[0], ())
     for rx, v in _vocabulary(film):
         for m in rx.finditer(said) if v not in chapter_art.LOOSE else ():
             word, before = m[0].split()[0], said[:m.start()].strip()
-            if word.lower() in FAINT or word[0].isdigit() or (word[0].isupper() and before and before[-1] not in ".?!:" and word not in NAMES):
+            if ({word.lower(), word.lower().rstrip("'s")} & (FAINT | other) or word.rstrip("'s") in SURNAMES or word[0].isdigit()
+                    or word[0].isupper() and before and before[-1] not in ".?!:" and word not in NAMES):
                 continue        # a surname names nobody's trade, and every study has a year
             hits.setdefault(m.start(), v)
             break
