@@ -50,7 +50,7 @@ class Error(WatchScene):
                  say="One minus cos x, over x squared, at x equal to ten to the minus eight. The true answer is about one half. "
                      "What does double precision say?",
                  reveal="Zero. Cos x rounds to exactly one, and every digit cancels.")
-        d = load("error")["cancel"]
+        d = [r for r in load("error")["cancel"] if r["x"] > 0.99e-8]     # as far as the axis goes
         head = label(r"Catastrophic cancellation", font_size=38).to_edge(UP, buff=0.3)
         f1 = MathTex(r"f(x) = \frac{1 - \cos x}{x^2} \ \xrightarrow{\ x \to 0\ } \ \frac12", font_size=36,
                      color=CODE).move_to(LEFT * 3.4 + UP * 2.2)

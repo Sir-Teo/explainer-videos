@@ -155,10 +155,9 @@ class Quad(StatsScene):
             "the theory. That fraction is a test's power, the probability that it notices a real effect, and it's "
             "the subject of Part 10."
         ) as vo:
-            self.play(FadeIn(A), Write(f))
-            vo.wait_until("a")
+            self.play(FadeIn(A), Create(cvs[0]), Write(f))
             vo.wait_until("b")
-            self.play(Create(cvs[0]), FadeIn(rows[0]))
+            self.play(FadeIn(rows[0]), Indicate(cvs[0], scale_factor=1.02))
             vo.wait_until("c")
             self.play(Create(cvs[1]), Create(cvs[2]), FadeIn(rows[1:]))
             vo.wait_until("d")

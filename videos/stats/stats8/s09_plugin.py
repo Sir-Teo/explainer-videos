@@ -104,9 +104,16 @@ class PlugIn(StatsScene):
             self.play(FadeIn(tag))
             vo.wait_until("a")
             self.play(FadeOut(intro), run_time=0.25)
-            self.play(*[FadeIn(p[0]) for p in panels], *[FadeIn(p[3]) for p in panels], *[Create(p[1]) for p in panels])
+            B.beside(self, vo, (-5.75, 5.75, -2.8, 2.7), [None, "recomputing five"], [
+                (B.row(D.person(1.2, "#58B7FF"), B.arrow(), B.people(24, "#58B7FF", 0.7, cols=8), buff=0.7), r"ten people, then ten thousand"),
+                ("scatter > growth_line", r"five estimates, again and again")], until="the mean and standard")
+            for mk, ps in ((None, panels[:2]), ("the median and", panels[2:4]), ("and the father–son", panels[4:])):
+                if mk:
+                    vo.wait_until(mk)
+                self.play(*[FadeIn(p[0]) for p in ps], *[FadeIn(p[3]) for p in ps], *[Create(p[1]) for p in ps],
+                          *[Create(p[2]) for p in ps], run_time=2.0)
             vo.wait_until("b")
-            self.play(*[Create(p[2]) for p in panels], FadeIn(side), run_time=3.0)
+            self.play(FadeIn(side), *[Indicate(p[1], color=EXACT, scale_factor=1.03) for p in panels])
         self.clear_scene()
 
     def consistent(self):

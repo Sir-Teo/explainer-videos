@@ -109,11 +109,18 @@ class GaussMarkov(StatsScene):
             "point three four, and least squares point two one, exactly as theory says. The rival wastes eighteen of the "
             "twenty points."
         ) as vo:
-            self.play(FadeIn(A), Create(tr), FadeIn(tag))
-            vo.wait_until("a")
+            self.play(FadeIn(tag))
+            rng = np.random.default_rng(4)
+            px = np.linspace(-3, 3, 20)
+            py = 0.5 * px + rng.normal(0, 0.55, 20)
+            pts = VGroup(*[Dot([a, b, 0], radius=0.09, color=S.POST if i in (0, 19) else "#C9D3E0") for i, (a, b) in enumerate(zip(px, py))])
+            lazy = Line([px[0], py[0], 0], [px[-1], py[-1], 0], color=S.POST, stroke_width=5)
+            B.beside(self, vo, (-6.3, 1.7, -2.6, 2.4), ["a", "draw the line"], [
+                (pts.copy().set_color("#C9D3E0"), r"twenty points"), (VGroup(pts, lazy), r"just join the first and the last", S.POST)],
+                until="It's linear in y")
             self.play(FadeIn(leg), FadeIn(rows[0]))
             vo.wait_until("b")
-            self.play(FadeIn(h2, lag_ratio=0.01), FadeIn(h1, lag_ratio=0.01), FadeIn(rows[1]))
+            self.play(FadeIn(A), Create(tr), FadeIn(h2, lag_ratio=0.01), FadeIn(h1, lag_ratio=0.01), FadeIn(rows[1]))
             vo.wait_until("c")
             self.play(FadeIn(rows[2:]))
         self.clear_scene()

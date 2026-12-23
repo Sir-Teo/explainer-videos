@@ -113,10 +113,10 @@ class PValues(StatsScene):
             "under an alternative, it's a random number that tends to be small. Either way, it's random, which will "
             "matter a great deal in chapter eleven."
         ) as vo:
-            self.play(FadeIn(tag), *[FadeIn(p[0]) for p in panels])
+            self.play(FadeIn(tag))
             for k, m_ in enumerate("abc"):
                 vo.wait_until(m_)
-                self.play(FadeIn(panels[k][1], lag_ratio=0.03), FadeIn(panels[k][2]), FadeIn(panels[k][3]))
+                self.play(FadeIn(panels[k][0]), FadeIn(panels[k][1], lag_ratio=0.03), FadeIn(panels[k][2]), FadeIn(panels[k][3]))
             vo.wait_until("d")
             self.play(FadeIn(foot))
         self.clear_scene()

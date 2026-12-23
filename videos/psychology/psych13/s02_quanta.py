@@ -3,6 +3,7 @@ from __future__ import annotations
 import numpy as np
 from scipy import stats
 
+from explainer import storyboard as B
 from videos.psychology.psych13.common import *  # noqa: F403
 
 
@@ -228,7 +229,7 @@ class Quanta(VoiceoverScene):
 
     def floor(self):
         head = heading(r"Photon noise sets the floor")
-        A = axes([-2, 4], [-1, 3], x_length=6.0, y_length=3.8, xticks=[-2, 0, 2, 4], yticks=[-1, 0, 1, 2, 3],
+        A = axes([-2, 4], [-1, 3.5], x_length=6.0, y_length=3.8, xticks=[-2, 0, 2, 4], yticks=[-1, 0, 1, 2, 3],
                  xfmt=lambda v: f"10^{{{int(v)}}}", yfmt=lambda v: f"10^{{{int(v)}}}",
                  xlabel=r"background light", ylabel=r"smallest visible increment", center=[-3.0, -0.4, 0])
         ax = A.ax
@@ -246,7 +247,7 @@ class Quanta(VoiceoverScene):
             (r"brighter, \ the eye turns its own gain down, \ and Weber's law of Part 11 takes over (chapter 3)", GREY_A),
         ], 5.6, 26, 0.32).move_to([3.6, -0.2, 0])
         keep_in_frame(rows)
-        sq = label(r"slope $\tfrac12$", font_size=22, color=LIGHT).next_to(ax.c2p(0.2, -0.3), UP + LEFT, buff=0.05)
+        sq = label(r"slope $\tfrac12$", font_size=22, color=LIGHT).next_to(ax.c2p(0.2, 0.2), UP + LEFT, buff=0.12)
         wb = label(r"slope 1", font_size=22, color=LIGHT).next_to(ax.c2p(3.0, 1.1), LEFT, buff=0.15)
         tag = note(r"the shape of the law, \ drawn; \ not data").to_corner(DR, buff=0.3)
         with self.voiceover(
@@ -258,11 +259,13 @@ class Quanta(VoiceoverScene):
             "it on Psyche. <bookmark mark='c'/> In brighter light the eye does something else: it turns its own gain "
             "down, and Weber's law takes over. That is chapter three."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(A), FadeIn(tag))
-            vo.wait_until("a")
+            self.play(FadeIn(head), FadeIn(tag))
+            left = (-6.2, 0.4, -2.7, 2.4)
+            B.beside(self, vo, left, [None], [("eye", r"seen against a background")], until="a")
             self.play(FadeIn(rows[0]))
-            vo.wait_until("b")
-            self.play(Create(cv), FadeIn(sq), FadeIn(rows[1]), run_time=2.0)
+            B.beside(self, vo, left, [None, "if N arrive"], [("light_bulb > rain", r"light falls like rain"),
+                                                             (r"$N\pm\sqrt{N}$", r"the count is never steady")], until="b")
+            self.play(FadeIn(A), Create(cv), FadeIn(sq), FadeIn(rows[1]), run_time=2.0)
             vo.wait_until("c")
             self.play(FadeIn(wb), FadeIn(rows[2]))
         self.clear_scene()

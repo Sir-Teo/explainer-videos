@@ -203,7 +203,7 @@ class Curves(WatchScene):
     def wset(self):
         d = load("wset")
         head = label(r"The working set", font_size=36).to_edge(UP, buff=0.3)
-        ax = Axes(x_range=[0, 610, 100], y_range=[0, 40, 10], x_length=10.0, y_length=3.2,
+        ax = Axes(x_range=[0, 760, 100], y_range=[0, 40, 10], x_length=10.0, y_length=3.2,
                   axis_config={"color": GREY_D, "include_numbers": False}).move_to([0.3, 0.6, 0])
         yt = VGroup(*[label(str(y), font_size=15, color=GREY_A).next_to(ax.c2p(0, y), LEFT, buff=0.08)
                       for y in (0, 10, 20, 30, 40)])

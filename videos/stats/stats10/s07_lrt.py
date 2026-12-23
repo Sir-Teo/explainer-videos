@@ -123,11 +123,11 @@ class LRT(StatsScene):
             "size is five point four percent. <bookmark mark='c'/> Wilks' theorem is a large-sample result, like "
             "everything built on Part 9's asymptotics, and Part 22 shows how to correct it in small samples."
         ) as vo:
-            self.play(FadeIn(leg), FadeIn(tag), *[FadeIn(p[0]) for p in panels], *[Create(p[3]) for p in panels])
+            self.play(FadeIn(leg), FadeIn(tag), FadeIn(panels[0][0]), Create(panels[0][3]))
             vo.wait_until("a")
             self.play(FadeIn(panels[0][1], lag_ratio=0.03), Create(panels[0][2]), FadeIn(panels[0][4]))
             vo.wait_until("b")
-            self.play(FadeIn(panels[1][1], lag_ratio=0.03), Create(panels[1][2]), FadeIn(panels[1][4]))
+            self.play(FadeIn(panels[1][0]), Create(panels[1][3]), FadeIn(panels[1][1], lag_ratio=0.03), Create(panels[1][2]), FadeIn(panels[1][4]))
             vo.wait_until("c")
             self.play(FadeIn(foot))
         self.clear_scene()

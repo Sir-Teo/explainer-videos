@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from videos.economics.econ58.common import *  # noqa: F403
 
 
@@ -21,7 +23,7 @@ class Discount(VoiceoverScene):
                    ylabel=r"what a dollar then is worth now", xfmt=lambda v: f"{v:.0f}", yfmt=lambda v: f"{v:g}",
                    font_size=15)
         curves = [(D["df_2"], BEN, r"2\%"), (D["df_35"], RATE, r"3.5\%"), (D["df_7"], COST, r"7\%")]
-        lines = VGroup(*[path(ax, t, df, c_, 3.0, smooth=False) for df, c_, _ in curves])
+        lines = VGroup(*[path(ax, t[t <= 100], np.array(df)[t <= 100], c_, 3.0, smooth=False) for df, c_, _ in curves])
         labs = VGroup(*[label(n_, font_size=19, color=c_).next_to(ax.ax.c2p(x_, df[x_]), UR, buff=0.06)
                         for (df, c_, n_), x_ in zip(curves, (55, 35, 18))])
         v30 = vline(ax, 30, 0, 1.0, GREY_C, 1.5)
@@ -44,11 +46,10 @@ class Discount(VoiceoverScene):
             f"{100 * D['pound100']['0.07']:.1f} cents: at that rate, nothing that happens to our great-grandchildren "
             "counts for much."
         ) as vo:
-            self.play(FadeIn(ax))
-            vo.wait_until("a")
+            B.meanwhile(self, vo, "a", picture("tower_crane > bridge"), r"pay now, gain later")
             self.play(FadeIn(side[0]))
-            vo.wait_until("b")
-            self.play(*[Create(l_) for l_ in lines], FadeIn(labs), Create(v30), FadeIn(side[1:5]), run_time=2.0)
+            B.beside(self, vo, (-6.0, 1.6, -2.7, 2.6), [None], [("coins_up > hourglass > coin", r"a later dollar counts for less")], until="b")
+            self.play(FadeIn(ax), *[Create(l_) for l_ in lines], FadeIn(labs), Create(v30), FadeIn(side[1:5]), run_time=2.0)
             vo.wait_until("c")
             self.play(FadeIn(side[5]))
         self.clear_scene()

@@ -118,11 +118,12 @@ class MSE(StatsScene):
             "best. We use n minus one because unbiasedness is convenient and because it's what the t distribution "
             "needs, not because it's the most accurate."
         ) as vo:
-            self.play(FadeIn(A), FadeIn(tag))
-            vo.wait_until("a")
-            self.play(FadeIn(rows[0]))
-            vo.wait_until("b")
-            self.play(Create(b2), FadeIn(leg[0]))
+            self.play(FadeIn(tag))
+            B.beside(self, vo, (-5.75, 5.75, -2.8, 2.7), [None, "a", "so we can compute"], [
+                (r"$\div(n-1)$ ?", r"why divide by that?"),
+                (r"$\frac{1}{c}\sum(x_i-\bar{x})^2$ > scales", r"try any divisor $c$"),
+                (r"target = $\mathrm{bias}^2$ + $\mathrm{variance}$", r"both can be worked out exactly")], until="b")
+            self.play(FadeIn(A), Create(b2), FadeIn(leg[0]), FadeIn(rows[0]))
             vo.wait_until("c")
             self.play(Create(vr), FadeIn(leg[1]))
             vo.wait_until("d")

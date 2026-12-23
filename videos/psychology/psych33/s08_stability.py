@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from videos.psychology.psych33.common import *  # noqa: F403
 
 
@@ -87,11 +88,13 @@ class Stability(VoiceoverScene):
             "<bookmark mark='d'/> The longitudinal studies agree on the direction. On average people become more "
             "agreeable, conscientious and calm as they grow up, a pattern sometimes called the maturity principle."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag), FadeIn(A))
+            self.play(FadeIn(head), FadeIn(tag))
             vo.wait_until("a")
             self.play(FadeIn(rows[0]))
-            vo.wait_until("b")
-            self.play(LaggedStart(*[FadeIn(l_) for l_ in lines], lag_ratio=0.3), FadeIn(rows[1]))
+            B.beside(self, vo, (-6.3, 0.4, -2.6, 2.3), [None, "Conscientiousness, emotional"], [
+                ("clipboard clipboard clipboard", r"92 studies that followed people"),
+                ("growth_line", r"up, mostly from 20 to 40")], until="b")
+            self.play(FadeIn(A), LaggedStart(*[FadeIn(l_) for l_ in lines], lag_ratio=0.3), FadeIn(rows[1]))
             for m, r in zip("cd", rows[2:]):
                 vo.wait_until(m)
                 self.play(FadeIn(r, shift=RIGHT * 0.15))

@@ -409,9 +409,14 @@ class Forests(StatsScene):
             "rate. These ordinary CART trees are not an implementation of their honest forest theorem."
         ) as vo:
             self.add(friedman_tag())
-            self.play(FadeIn(A), FadeIn(side[0]))
-            vo.wait_until("b")
-            self.play(LaggedStart(*[FadeIn(b) for b in bars], lag_ratio=0.1), FadeIn(side[1]), run_time=3.0)
+            self.play(FadeIn(side[0]))
+            pick = set(np.random.default_rng(34).choice(250, 50, replace=False).tolist())
+            dots = VGroup(*[Dot(radius=0.08, color=TREEC if i in pick else "#3A4454") for i in range(250)]).arrange_in_grid(
+                cols=25, buff=0.1)
+            B.beside(self, vo, (-6.3, 1.9, -2.6, 2.6), [None, "Then each tree", "the infinitesimal jackknife"], [
+                (dots, r"each tree sees 50 of the 250"), ("multiply_tree multiply_tree multiply_tree", r"no one case matters much"),
+                ("intervals", r"so the spread can be measured")], until="b")
+            self.play(FadeIn(A), LaggedStart(*[FadeIn(b) for b in bars], lag_ratio=0.1), FadeIn(side[1]), run_time=3.0)
             vo.wait_until("c")
             self.play(Create(ef), FadeIn(side[2]))
             vo.wait_until("d")

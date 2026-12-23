@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from explainer.industry import draw as D
 from explainer import storyboard as B
+from explainer import storyboard as SB        # a chart below is called B
 
 import numpy as np
 
@@ -114,11 +115,14 @@ class Spectra(StatsScene):
             "to " + say(d["sd_w"], 2) + "."
         ) as vo:
             self.add(seeded_tag())
-            self.play(FadeIn(A), FadeIn(B), FadeIn(lab), Create(t1), Create(t2))
+            SB.beside(self, vo, (-5.75, 5.75, -2.8, 2.7), [None, "the squared size"], [
+                ("wave > spectrum", r"take a series apart, wave by wave"),
+                (r"wave > $|{\cdot}|^2$", r"the periodogram: how big is each?")], until="For white noise")
+            self.play(FadeIn(A), FadeIn(lab[0]), Create(t1))
             vo.wait_until("b")
             self.play(FadeIn(d1))
             vo.wait_until("c")
-            self.play(FadeIn(d2), FadeIn(foot[0]))
+            self.play(FadeIn(B), FadeIn(lab[1]), Create(t2), FadeIn(d2), FadeIn(foot[0]))
             vo.wait_until("d")
             self.play(Create(w), FadeIn(foot[1]))
         self.clear_scene()

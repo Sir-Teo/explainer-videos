@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
 from videos.stats.stats3.common import *  # noqa: F403
 
 LS, MLE = S.RESID, S.LIK
@@ -133,9 +134,9 @@ class Tails(StatsScene, TreeMixin):
         ) as vo:
             self.play(FadeIn(A), Create(diag), FadeIn(tag))
             vo.wait_until("a")
-            self.play(Write(f))
+            self.play(Write(f), Create(cvs[0]))
             vo.wait_until("b")
-            self.play(LaggedStart(*[Create(c) for c in cvs], lag_ratio=0.3), FadeIn(leg), FadeIn(p80), run_time=2.5)
+            self.play(LaggedStart(*[Create(c) for c in cvs[1:]], lag_ratio=0.3), FadeIn(leg), FadeIn(p80), run_time=2.5)
             vo.wait_until("c")
             self.play(FadeIn(world), FadeIn(nt))
         self.clear_scene()

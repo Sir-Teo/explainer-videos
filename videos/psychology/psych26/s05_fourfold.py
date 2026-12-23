@@ -53,13 +53,15 @@ class Fourfold(VoiceoverScene):
             "its expected five: risk aversion, the kind that buys insurance. A large chance of losing it is "
             f"preferred to a sure loss of {abs(d['cell_loss'][1]):.0f}: risk seeking."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag), FadeIn(Ag), FadeIn(Al))
+            self.play(FadeIn(head), FadeIn(tag))
             vo.wait_until("a")
-            self.play(Create(evg), FadeIn(evlab), Create(cg), FadeIn(dg), run_time=2)
-            vo.wait_until("b")
+            self.play(FadeIn(Ag), Create(evg), FadeIn(evlab), Create(cg), FadeIn(dg), run_time=2)
+            right = (0.9, 6.1, -2.8, 2.3)
+            B.beside(self, vo, right, [None], [("dice = wallet", r"a chance, priced in sure money")], until="b")
             self.play(FadeIn(sg), FadeIn(ag))
-            vo.wait_until("c")
-            self.play(Create(evl), Create(cl), FadeIn(dl), FadeIn(al), FadeIn(sl), run_time=2)
+            B.beside(self, vo, right, [None, "For large chances"], [
+                ("dice", r"a long shot: pay extra for it", RISKY), ("wallet", r"nearly certain: take the cash", SURE)], until="c")
+            self.play(FadeIn(Al), Create(evl), Create(cl), FadeIn(dl), FadeIn(al), FadeIn(sl), run_time=2)
         self.clear_scene()
 
     def grid(self):

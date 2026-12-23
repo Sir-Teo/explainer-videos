@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
 from videos.stats.stats1.common import *  # noqa: F403
 
 DISEASE, WOUNDS, OTHER = "#7EB6E8", "#F26D6D", "#8A8F98"
@@ -67,10 +68,12 @@ class Integrity(StatsScene):
             "labour than ever before, and the picture makes the argument at a glance, which is both the power and "
             "the danger of a chart."
         ) as vo:
-            self.play(FadeIn(src), FadeIn(A))
+            self.play(FadeIn(src))
             vo.wait_until("a")
             self.play(FadeIn(hc, shift=LEFT * 0.2))
-            vo.wait_until("b")
+            B.beside(self, vo, (-5.75, 5.75, -2.8, hc.get_bottom()[1] - 0.3), ["published the first", "first pie chart"], [
+                ("growth_line bars_two", r"1786: the line and the bar"), ("pie", r"1801: the pie")], until="b")
+            self.play(FadeIn(A), run_time=0.5)
             self.play(LaggedStart(*[GrowFromEdge(b, DOWN) for b in bars], lag_ratio=0.02), FadeIn(leg[0]),
                       run_time=2.5)
             self.play(Create(wl), FadeIn(leg[1]), run_time=2.0)

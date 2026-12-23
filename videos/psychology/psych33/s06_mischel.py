@@ -102,11 +102,11 @@ class Mischel(VoiceoverScene):
             "trait, and it answers your first number. <bookmark mark='c'/> The same situation met again does "
             f"better, {d['same']:.2f}, because the person's own response to it repeats."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag), FadeIn(A))
+            self.play(FadeIn(head), FadeIn(tag))
             vo.wait_until("a")
             self.play(LaggedStart(*[FadeIn(p) for p in pie], lag_ratio=0.3), FadeIn(key), FadeIn(rows[0]))
             vo.wait_until("b")
-            self.play(FadeIn(dots), FadeIn(r_l), FadeIn(rows[1]))
+            self.play(FadeIn(A), FadeIn(dots), FadeIn(r_l), FadeIn(rows[1]))
             vo.wait_until("c")
             self.play(FadeIn(rows[2]))
         self.clear_scene()

@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
 from videos.stats.stats10.common import *  # noqa: F403
 
 
@@ -105,11 +106,16 @@ class ChiSq(StatsScene):
             "thirty-two. <bookmark mark='c'/> The statistic is point four seven on three degrees of freedom, a p-value "
             "of point nine three. The observed bars sit almost exactly on the expected ones."
         ) as vo:
-            self.play(FadeIn(A), FadeIn(nl), FadeIn(leg), FadeIn(src))
+            self.play(FadeIn(src))
             vo.wait_until("a")
             self.play(FadeIn(rows[:2]))
-            vo.wait_until("b")
-            self.play(FadeIn(bo, lag_ratio=0.2), FadeIn(be, lag_ratio=0.2), FadeIn(rows[2:4]))
+            seed = [Circle(0.5, stroke_width=0, fill_color="#9BC53D", fill_opacity=1) for _ in range(3)]
+            seed.append(RegularPolygon(9, radius=0.5, stroke_width=5, stroke_color="#6E8F2A", fill_color="#9BC53D", fill_opacity=1)
+                        .apply_function(lambda p: p * (1 + 0.12 * np.sin(5 * np.arctan2(p[1], p[0])))))
+            B.beside(self, vo, (-6.3, 0.6, -2.6, 2.4), [None, "He counted", "Pearson's statistic is"], [
+                (VGroup(*seed).arrange(RIGHT, buff=0.35), r"three round, one wrinkled"),
+                (r"$5474$ vs $1850$", r"what he counted"), ("scales", r"as close as chance allows")], until="b")
+            self.play(FadeIn(A), FadeIn(nl), FadeIn(leg), FadeIn(bo, lag_ratio=0.2), FadeIn(be, lag_ratio=0.2), FadeIn(rows[2:4]))
             vo.wait_until("c")
             self.play(FadeIn(rows[4:]))
         self.clear_scene()
