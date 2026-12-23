@@ -54,6 +54,16 @@ def alone(scene) -> tuple | None:
     return tuple(b) if b[3] - b[2] <= LINES else None
 
 
+# headings whose words name no drawing and whose chapter's picture would pass judgement on them (a tick, a cross)
+BY_HAND = {
+    "Three ways to be convinced": "D.magnifier", "Proof by reduction": "links", "never point at something unwritten": "dominoes",
+    "Wilkinson's polynomial": "wave", "Wilkinson's model of rounding": "ruler", "the residual is the backward error": "D.scales",
+    "Derivable": "links", "Big steps for commands": "steps", "The while case": "repeat", "What the picture assumed": "eye",
+    "nobody ever sees a true score": "eye", "The same selection mechanism": "sieve", "A year in the life of a cluster": "calendar",
+    "Counting nines": "D.calculator",
+}
+
+
 def _said(scene) -> str:
     """The words of the heading, as its picture is looked up by."""
     from .director import is_text
@@ -78,12 +88,19 @@ def picture(scene):
     is another."""
     from . import chapter_art
     from .alive import still
+    from .waiting import JUDGES
 
     film = next((p for p in type(scene).__module__.split(".") if re.fullmatch(r"(?:cs|stats|econ|psych)\d+", p)), None)
     if film is None or still(scene):
         return None
     had = scene.__dict__.setdefault("_headed", [])
     names = [*chapter_art.named(film, _said(scene)), chapter_art.own(film, inspect.getsourcefile(type(scene)))]
+    # a cross, a tick or a stop sign under a heading says that it is wrong, or right; an explosion is for what fails
+    fails = re.search(r"\b(?:fail\w*|crash\w*|stops?|explo\w+|incidents?)\b", _said(scene), re.I)
+    names = [n for n in names if n not in JUDGES or (n == "explosion" and fails)]
+    names = [n for words, n in BY_HAND.items() if words in _said(scene)] or names
+    if not names:
+        return None
     name = next((n for n in names if n not in had), names[0])
     had.append(name)
     try:

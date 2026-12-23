@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from videos.psychology.psych53.common import *  # noqa: F403
 
 
@@ -80,13 +81,17 @@ class Utility(VoiceoverScene):
             "would have been seven. <bookmark mark='d'/> The standard deviation in money is the shakiest number. "
             "Estimates of what a better worker is worth vary widely, so treat the money as a scale, not a promise."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag), Write(eq), FadeIn(A), FadeIn(names))
+            self.play(FadeIn(head), FadeIn(tag), Write(eq))
             vo.wait_until("a")
             self.play(FadeIn(rows[0]))
-            vo.wait_until("b")
+            room = (-6.3, -0.2, -2.7, 1.2)
+            B.beside(self, vo, room, [None, "times the money", "minus the cost"], [
+                ("person > wallet", r"what a good choice is worth"), ("person vs person", r"how much better workers differ"),
+                ("clipboard", r"less what the tests cost")], until="b")
             self.play(FadeIn(rows[1]))
-            vo.wait_until("c")
-            self.play(FadeIn(rows[2]), LaggedStart(*[FadeIn(x, shift=UP * 0.1) for x in b], lag_ratio=0.25))
+            B.beside(self, vo, room, [None, "the top fifth"], [
+                ("person*20", r"a hundred hires, five years"), ("pie:20", r"the top fifth of applicants")], until="c")
+            self.play(FadeIn(A), FadeIn(names), FadeIn(rows[2]), LaggedStart(*[FadeIn(x, shift=UP * 0.1) for x in b], lag_ratio=0.25))
             vo.wait_until("d")
             self.play(FadeIn(rows[3]))
         self.clear_scene()

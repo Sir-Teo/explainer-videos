@@ -64,3 +64,12 @@ def test_a_heading_gets_what_its_words_name_and_nothing_misleading():
     assert chapter_art.named("cs34", "Statistical error") == []
     assert "qubit" not in chapter_art.named("cs31", "How long a quantum?")
     assert "qubit" in chapter_art.named("cs53", "Shor's nine qubits")
+
+
+def test_no_heading_is_judged_by_its_picture():
+    """A cross under "But nobody ever sees a true score" said that the heading was wrong."""
+    from explainer.waiting import JUDGES
+
+    assert not JUDGES & set(headline.BY_HAND.values())
+    for name in headline.BY_HAND.values():
+        assert chapter_art.draw(name, headline.PICTURE) is not None

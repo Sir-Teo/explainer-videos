@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
 from videos.psychology.psych3.common import *  # noqa: F403
 
 
@@ -154,14 +155,17 @@ class TrueScore(VoiceoverScene):
         ) as vo:
             self.play(FadeIn(head), FadeIn(tag))
             vo.wait_until("a")
-            self.play(FadeIn(steps[0]), FadeIn(A))
-            vo.wait_until("b")
+            self.play(FadeIn(steps[0]))
+            room = (-6.3, -0.6, -2.7, 2.3)
+            B.beside(self, vo, room, [None], [("clipboard vs clipboard", r"two tests, equally good")], until="b")
             self.play(FadeIn(steps[1]), FadeIn(steps[2]))
+            B.beside(self, vo, room, [None, "the only thing"], [
+                ("target + dice", r"the same score, new luck"), ("person > clipboard*2", r"one person behind both")], until="e")
             vo.wait_until("c")
             self.play(FadeIn(steps[3], shift=UP * 0.1))
             vo.wait_until("d")
             self.play(FadeIn(steps[4], shift=UP * 0.1), FadeIn(steps[5]))
             vo.wait_until("e")
-            self.play(FadeIn(pts, lag_ratio=0.01), run_time=2.0)
+            self.play(FadeIn(A), FadeIn(pts, lag_ratio=0.01), run_time=2.0)
             self.play(FadeIn(rlab))
         self.clear_scene()

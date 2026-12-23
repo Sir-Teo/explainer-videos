@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from videos.economics.econ43.common import *  # noqa: F403
 
 
@@ -49,9 +50,11 @@ class Cars(VoiceoverScene):
             f"{C['mean']['blp_alpha']:.2f}, with a wider spread: the price of a richer model estimated from forty "
             "years of data."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(ax), FadeIn(tag), *[FadeIn(s_[0]) for s_ in strips], run_time=1.2)
-            vo.wait_until("a")
-            self.play(Create(truth[0]), FadeIn(truth[1]))
+            self.play(FadeIn(head), FadeIn(tag))
+            B.beside(self, vo, (-5.75, 5.75, -2.8, 2.5), [None, "Here are", "priced by six", "with buyers whose"], [
+                ("target > ?", r"does it find the truth?"), ("house*20", r"many Islands, forty years of cars each"),
+                ("car vs car", r"six firms set the prices"), ("person > car", r"buyers whose taste we planted")], until="b")
+            self.play(FadeIn(ax), *[FadeIn(s_[0]) for s_ in strips], Create(truth[0]), FadeIn(truth[1]), run_time=1.0)
             for mk, s_ in zip("bcd", strips):
                 vo.wait_until(mk)
                 self.play(Indicate(s_[0], color=WHITE), LaggedStart(*[FadeIn(d) for d in s_[1]], lag_ratio=0.02),
