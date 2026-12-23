@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs37.common import seq_diagram
 from videos.cs.cs43.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, bar_chart, grid_table, load, mono
@@ -280,35 +284,6 @@ class Delivery(WatchScene):
         self.clear_scene()
 
     def theorem(self):
-        d = load("modelcheck")["dedup"]
-        head = label(r"Exactly once, \ proved", font_size=36).to_edge(UP, buff=0.3)
-        thm = wrapped_label(r"\textbf{Theorem.} \ If the sender resends each message until it is acknowledged, \ the "
-                            r"receiver acknowledges every copy but applies each id at most once, \ and the network is "
-                            r"\textbf{fair} \ (a message sent infinitely often is eventually delivered), \ then every "
-                            r"message is applied exactly once.", 12.4, font_size=27, color=HEAD)
-        steps = []
-        for tag, col, text in (
-                (r"never twice", YES, (r"an id is applied only if it is not yet in the receiver's set, \ and joins "
-                                       r"the set in the same step: \ the counter always equals the size of the set")),
-                (r"never zero", DATA, (r"an acknowledgement for $i$ is sent only after a copy of $i$ arrived, \ "
-                                       r"so an acknowledged $i$ was applied; \ an unacknowledged one is resent for "
-                                       r"ever, \ and fairness delivers a copy")),
-                (r"it ends", LAM, (r"acknowledgements are fair too, \ so the sender eventually hears one for "
-                                   r"each message and stops"))):
-            t = label(tag, font_size=24, color=col)
-            box = SurroundingRectangle(t, color=col, buff=0.12, corner_radius=0.06)
-            body = wrapped_label(text, 10.0, font_size=24, color=WHITE)
-            steps.append(VGroup(VGroup(box, t), body))
-        for s in steps:
-            s[1].next_to(s[0], RIGHT, buff=0.35).align_to(s[0], UP)
-        tags_w = max(s[0].width for s in steps)
-        for s in steps:
-            s[1].shift(RIGHT * (tags_w - s[0].width))
-        proof = VGroup(*steps).arrange(DOWN, aligned_edge=LEFT, buff=0.55)
-        VGroup(thm, proof).arrange(DOWN, aligned_edge=LEFT, buff=0.7).next_to(head, DOWN, buff=0.6)
-        foot = wrapped_label(rf"the model checker's resends are bounded, \ so it cannot assume fairness: \ it checked "
-                             rf"the conditional form, \ ``if both were acknowledged, \ the counter is 2'', \ in all "
-                             rf"{d['states']:,} states", 12.4, font_size=20, color=GREY_A).to_edge(DOWN, buff=0.45)
         with self.voiceover(
             "A model checker covers one small case; a proof covers them all. <bookmark mark='a'/> Suppose the sender "
             "resends each message until it is acknowledged, the receiver acknowledges every copy but applies each "
@@ -320,15 +295,14 @@ class Delivery(WatchScene):
             "<bookmark mark='d'/> And with fair acknowledgements, the sender stops. <bookmark mark='e'/> Our "
             "bounded model checked the conditional form instead."
         ) as vo:
-            self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(FadeIn(thm))
-            for mk, s in zip("bcd", steps):
-                vo.wait_until(mk)
-                self.play(FadeIn(s[0]), FadeIn(s[1], shift=RIGHT * 0.15))
-            vo.wait_until("e")
-            self.play(FadeIn(foot))
-        self.wait(0.4)
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(D.book(1.8), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"a proof covers every case"),
+                B.Panel(B.pair(B.pic("envelope"), B.pic("repeat"), B.pic("envelope"), h=2.2, w=3.0, buff=0.6), r"send until you hear back"),
+                B.Panel(B.pair(pix.box("seen: 7", "#F6C453", 56), B.crossed(B.pic("envelope")), h=2.6, w=3.6, buff=0.7), r"never twice: number 7 is on the list"),
+                B.Panel(B.then(B.pair(B.pic("envelope")), B.pair(pix.tick(1.4))), r"never zero: no reply, so send again"),
+                B.Panel(B.pair(B.pic("stop_sign"), B.pic("envelope"), h=2.6, w=3.6, buff=0.7), r"and in the end the sender stops"),
+                B.Panel(B.pair(D.magnifier(), pix.box("small model", "#5BA8FF", 48), h=2.6, w=3.6, buff=0.7), r"our checker tested the small case"),
+            ])
         self.clear_scene()
 
     def keys(self):

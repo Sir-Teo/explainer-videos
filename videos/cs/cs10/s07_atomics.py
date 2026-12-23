@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 import numpy as np
 
 from explainer.cs import *  # noqa: F403
@@ -58,22 +62,6 @@ class Atomics(WatchScene):
 
     # ------------------------------------------------------------------
     def instructions(self):
-        head = label(r"Read, \ modify and write \ as one indivisible step", font_size=32).to_edge(UP, buff=0.3)
-        items = [
-            (r"test-and-set \ (IBM System/360, \ 1964)", "old = *p;  *p = 1;  return old;", DATA),
-            (r"fetch-and-add \ (x86 \texttt{lock xadd})", "old = *p;  *p = old + v;  return old;", YES),
-            (r"compare-and-swap \ (IBM System/370, \ x86 \texttt{cmpxchg})",
-             "if (*p == expected) { *p = new; return 1; } return 0;", CTRL),
-            (r"load-linked, \ store-conditional \ (Arm, \ POWER, \ RISC-V)",
-             "v = LL(p);  ...;  ok = SC(p, v2);   // may fail: retry", FUNC),
-        ]
-        rows = VGroup()
-        for t, c, col in items:
-            rows.add(VGroup(label(t, font_size=22, color=col), mono(c, 18)).arrange(DOWN, aligned_edge=LEFT,
-                                                                                  buff=0.1))
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.32).move_to(DOWN * 0.15 + LEFT * 0.4)
-        how = note(r"abstract pseudocode: \ coherent RMW ownership and LL/SC reservations are different mechanisms",
-                   font_size=18).to_edge(DOWN, buff=0.3)
         with self.voiceover(
             (
             "The fix needs the hardware's help: instructions that read, modify and write a location as a single "
@@ -91,16 +79,14 @@ class Atomics(WatchScene):
             "atomic."
         )
         ) as vo:
-            self.play(FadeIn(head), run_time=0.5)
-            for mk, r in zip('abcd', rows):
-                if mk != 'a':
-                    vo.wait_until(mk)
-                self.play(FadeIn(r, shift=RIGHT * 0.1), run_time=0.6 if mk == 'a' else 1.0)
-                if mk == 'a':
-                    vo.wait_until(mk)
-            vo.wait_until("e")
-            self.play(FadeIn(how))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("lock"), pix.box("read, change, write", "#5BA8FF", 52), h=2.6, w=3.6, buff=0.7), r"one step nobody can cut"),
+                B.Panel(B.then(B.pair(pix.cells("0", side=1.6, size=80)), B.pair(pix.cells("1", lit=(0,), side=1.6, size=80), B.pic("lock"))), r"test-and-set: who got the 0?"),
+                B.Panel(B.then(B.pair(B.say_(r"7", "#4CD98A")), B.pair(B.say_(r"8", "#4CD98A"), pix.box("+1", "#5BC98C", 72))), r"fetch-and-add: the counter, at last"),
+                B.Panel(B.then(B.pair(pix.box("still 7?", "#F6C453", 60)), B.pair(B.say_(r"8", "#B79CFF"))), r"compare-and-swap: only if unchanged"),
+                B.Panel(B.then(B.pair(D.ticket(2.6, text="")), B.pair(B.pic("shield_check"))), r"reserve, then store if still yours"),
+                B.Panel(B.pair(D.chip(1.6), B.say_(r"$\ne$", "#48D6C8"), D.chip(1.6, "#5BA8FF"), h=2.2, w=3.0, buff=0.6), r"each chip has its own way"),
+            ])
         self.clear_scene()
 
     # ------------------------------------------------------------------

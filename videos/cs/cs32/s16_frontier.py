@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 import math
 
 from explainer.cs import *  # noqa: F403
@@ -168,18 +172,6 @@ class Frontier(WatchScene):
         self.clear_scene()
 
     def formal(self):
-        head = label(r"What exactly does the hardware promise?", font_size=36).to_edge(UP, buff=0.3)
-        items = VGroup(*[VGroup(label(t, font_size=24, color=c), label(s, font_size=20, color=GREY_A)).arrange(
-            DOWN, aligned_edge=LEFT, buff=0.08) for t, s, c in (
-            (r"page tables are memory too", r"the walker reads them with ordinary loads, \ racing the kernel's stores "
-                                            r"on other cores \ (Part 10's memory models)", WHITE),
-            (r"a formal model, \ at last", r"Simner et al. \ (2022): \ relaxed virtual memory on Armv8-A, \ checked "
-                                          r"against hardware and architects", HEAD),
-            (r"TLB shootdowns", r"changing a mapping means interrupting every core that may cache it: \ microseconds "
-                                r"each \ (LATR, \ 2018)", NO),
-            (r"verified kernels", r"seL4 and Komodo prove their page-table code \ against a model of the MMU", YES))]
-                      ).arrange(DOWN, buff=0.32, aligned_edge=LEFT).next_to(head, DOWN, buff=0.5)
-        fit_right(items)
         with self.voiceover(
             "The third frontier is the foundations. <bookmark mark='a'/> Page tables are themselves memory. The "
             "hardware walker reads them with ordinary loads, while the kernel on another core may be changing them, "
@@ -191,31 +183,16 @@ class Frontier(WatchScene):
             "verified kernels such as seL4 prove their page-table code correct, against a model of the MMU that must "
             "itself be trusted."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, it in zip("abcd", items):
-                vo.wait_until(mk)
-                self.play(FadeIn(it, shift=RIGHT * 0.1))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("pagetable"), B.say_(r"?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"what does the hardware promise?"),
+                B.Panel(B.pair(D.chip(1.6), B.pic("pagetable"), D.chip(1.6, "#5BA8FF"), h=2.2, w=3.0, buff=0.6), r"one reads the table while another writes it"),
+                B.Panel(B.row(D.book(1.8), B.named(B.pair(B.say_(r"2022", "#4CD98A")), r"Arm, made precise", size=40), buff=0.9), r"the first exact rules"),
+                B.Panel(B.pair(D.chip(1.4), D.chip(1.4), D.chip(1.4), B.pic("stop_sign"), h=1.9, w=2.4), r"one change, and every core must stop"),
+                B.Panel(B.pair(B.pic("shield_check"), pix.box("seL4", "#5BC98C", 64), B.say_(r"?", "#FF9F43"), h=2.2, w=3.0, buff=0.6), r"proved, if the model is right"),
+            ])
         self.clear_scene()
 
     def open_(self):
-        head = label(r"Open problems", font_size=36).to_edge(UP, buff=0.35)
-        items = VGroup(
-            label(r"1. \ Translation for terabyte memories: \ what replaces the four-level radix tree?", font_size=22,
-                  color=WHITE),
-            label(r"2. \ When to form and break huge pages: \ TLB misses against bloat and compaction", font_size=22,
-                  color=WHITE),
-            label(r"3. \ Hot-page detection for tiered memory, \ with bounded overhead and provable accuracy",
-                  font_size=22, color=WHITE),
-            label(r"4. \ Competitive replacement with hints: \ how much can a predictor help LRU?", font_size=22,
-                  color=WHITE),
-            label(r"5. \ TLB shootdowns that scale to hundreds of cores", font_size=22, color=WHITE),
-            label(r"6. \ A verified hypervisor with nested paging, \ on a weak memory model", font_size=22,
-                  color=WHITE),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).next_to(head, DOWN, buff=0.5)
-        fit_right(items)
-        star = label(r"$\bigstar$ \ the part's research problem takes a small case of the second", font_size=22,
-                     color=GREY_A).to_edge(DOWN, buff=0.5)
         with self.voiceover(
             "Six open problems. <bookmark mark='a'/> What should replace the four-level radix tree when memories are "
             "measured in terabytes? <bookmark mark='b'/> When should the kernel form huge pages, and when break them, "
@@ -226,11 +203,14 @@ class Frontier(WatchScene):
             "can a hypervisor with nested paging be verified, on a processor with a weak memory model? <bookmark "
             "mark='g'/> This part's research problem takes a small, computable case of the second."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, it in zip("abcdef", items):
-                vo.wait_until(mk)
-                self.play(FadeIn(it, shift=RIGHT * 0.1))
-            vo.wait_until("g")
-            self.play(FadeIn(star))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcdefg", [
+                B.Panel(B.named(B.pair(B.say_(r"6", "#5AC8FA"), h=2.9, w=5.0), r"open problems", size=40), r"what nobody knows yet"),
+                B.Panel(B.pair(pix.tree(("", ("", "", ""), ("", "", ""))), B.say_(r"$\text{TB}$", "#FF7A7A"), h=2.6, w=3.6, buff=0.7), r"what replaces the tree?"),
+                B.Panel(B.then(B.pair(pix.cells([""] * 8, side=0.5)), B.pair(pix.cells([""], side=1.6), B.say_(r"?", "#4CD98A"))), r"huge pages: when to make, when to break?"),
+                B.Panel(B.pair(B.pic("thermometer"), pix.cells(["", "", "", ""], lit=(1,), hue="#FF7A7A", side=1.0), h=2.6, w=3.6, buff=0.7), r"which pages are hot?"),
+                B.Panel(B.pair(B.pic("crystal"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"a learned guess, with a safety net"),
+                B.Panel(B.pair(D.server_rack(2.2), B.pic("stop_sign"), B.say_(r"?", "#48D6C8"), h=2.2, w=3.0, buff=0.6), r"interrupt hundreds of cores?"),
+                B.Panel(B.pair(pix.box("VM", "#B79CFF", 60), B.pic("shield_check"), B.say_(r"?", "#FF7AC6"), h=2.2, w=3.0, buff=0.6), r"can the whole stack be proved?"),
+                B.Panel(B.pair(B.pic("exam"), pix.cells([""] * 8, side=0.5), h=2.6, w=3.6, buff=0.7), r"your turn: a small case of the second"),
+            ])
         self.clear_scene()

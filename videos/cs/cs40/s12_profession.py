@@ -88,22 +88,6 @@ class Profession(WatchScene):
                  r"bugs in the software"], 1,
                  say="The Post Office's Horizon system showed money missing at branch counters, and hundreds were prosecuted. What was the cause?",
                  reveal="Bugs in the software, which the Post Office insisted were impossible.")
-        head = label(r"When software fails people", font_size=36).to_edge(UP, buff=0.3)
-        lines = VGroup(
-            wrapped_label(r"\textbf{the Post Office Horizon scandal} \ (United Kingdom, \ 1999--2015): \ an "
-                          r"accounting system's errors showed shortfalls at branch counters; \ more than 900 "
-                          r"sub-postmasters were prosecuted, \ and courts presumed the computer was right", 12.4,
-                          font_size=22, color=NO),
-            wrapped_label(r"the 2019 judgment found that Horizon had bugs, \ errors and defects that could cause the "
-                          r"shortfalls; \ convictions have since been overturned, \ some after the people convicted "
-                          r"had died", 12.4, font_size=22, color=HEAD),
-            wrapped_label(r"\textbf{the Boeing 737 MAX} \ (2018--19): \ flight software acting on a single sensor, \ "
-                          r"documented too little for pilots, \ contributed to two crashes that killed 346 people", 12.4,
-                          font_size=22, color=NO),
-            wrapped_label(r"the engineering lessons are this part's: \ evidence over assumption, \ honest reviews of "
-                          r"risk, \ and no single point of failure, \ technical or human", 12.4, font_size=22,
-                          color=YES),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.36).next_to(head, DOWN, buff=0.55)
         with self.voiceover(
             "Engineering ethics is not abstract. <bookmark mark='a'/> From 1999, the British Post Office's Horizon "
             "accounting system showed shortfalls at branch counters, and the Post Office prosecuted more than nine "
@@ -116,11 +100,14 @@ class Profession(WatchScene):
             "own: evidence over assumption, honest reviews of risk, and no single point of failure, whether a "
             "sensor or a presumption."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, l in zip("abcd", lines):
-                vo.wait_until(mk)
-                self.play(FadeIn(l))
-        self.wait(0.4)
+            B.storyboard(self, vo, ["a", "prosecuted more than", "In 2019 a", "c", "d"], [
+                B.Panel(B.pair(D.person(2.2), D.laptop(2.4), h=2.6, w=3.6, buff=0.7), r"people pay when software is wrong"),
+                B.Panel(B.pair(D.shop(2.0), D.laptop(2.4), D.gavel(), h=2.2, w=3.0, buff=0.6), r"the computer said money was missing"),
+                B.Panel(B.named(B.pair(B.say_(r"$900+$", "#4CD98A"), h=2.9, w=5.0), r"prosecuted", size=40), r"from 1999: the Post Office's Horizon"),
+                B.Panel(B.pair(D.gavel(), D.laptop(2.4), h=2.6, w=3.6, buff=0.7), r"2019: the court finds the bugs"),
+                B.Panel(B.row(D.plane(3.0), D.plane(3.0), B.named(B.pair(B.say_(r"346", "#FF9F43")), r"people", size=40), buff=0.9), r"two crashes, one faulty sensor"),
+                B.Panel(B.row(D.magnifier(), B.named(B.pair(B.crossed(B.say_(r"1", "#48D6C8"))), r"sensor", size=40), buff=0.9), r"evidence, honest reviews, never one point of failure"),
+            ])
         self.clear_scene()
 
 

@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs26.common import (BG, CTRL, DATA, HEAD, LAM, NO, PART, YES, fit_right, grid_table, load, mono,
                                    words)
@@ -237,37 +241,16 @@ class Web(WatchScene):
         self.clear_scene()
 
     def karp(self):
-        head = label(r"Karp \ (1972): \ twenty-one problems, \ one family", font_size=32).to_edge(UP, buff=0.3)
-        items = VGroup()
-        for d, nm in KARP:
-            col = [NO, HEAD, DATA, LAM, YES, CTRL, GREY_A][d]
-            t = label(nm, font_size=19, color=col)
-            items.add(t)
-        left = VGroup(*items[:10]).arrange(DOWN, aligned_edge=LEFT, buff=0.12)
-        right = VGroup(*items[10:]).arrange(DOWN, aligned_edge=LEFT, buff=0.12)
-        for grp, start in ((left, 0), (right, 10)):
-            for k, t in enumerate(grp):
-                t.shift(RIGHT * 0.45 * KARP[start + k][0])
-        VGroup(left, right).arrange(RIGHT, buff=1.2, aligned_edge=UP).next_to(head, DOWN, buff=0.4)
-        right.shift(UP * 0)
-        notes = VGroup(
-            label('indentation groups the display; not an exact historical reduction tree', font_size=19, color=GREY_A),
-            label(r"Garey and Johnson's catalogue \ (1979): \ over 300; \ today, \ thousands", font_size=21,
-                  color=WHITE),
-            label(r"each new problem joins with \textbf{one} reduction, \ and they all stand or fall together",
-                  font_size=21, color=YES),
-        ).arrange(DOWN, buff=0.15).to_edge(DOWN, buff=0.3)
         with self.voiceover(
             "In 1972 Richard Karp connected twenty-one classical problems by polynomial reductions. <bookmark mark='a'/> The grouped list includes satisfiability, zero-one integer programming, clique, cover and packing problems, Hamiltonian cycles, colouring, matching, knapsack and max cut. The indentation is a display grouping, not a reconstruction of the exact historical reduction tree. <bookmark mark='b'/> Garey and Johnson later collected hundreds more examples. <bookmark mark='c'/> For a new decision language, proving membership in NP and reducing a known NP-complete language to it adds another complete problem. A polynomial-time algorithm for any one of them would solve all NP languages."
         ) as vo:
-            self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(t, shift=RIGHT * 0.1) for t in items], lag_ratio=0.12), FadeIn(notes[0]),
-                      run_time=5.0)
-            for mk, n_ in zip("bc", notes[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(n_))
-        self.wait(0.3)
+            B.storyboard(self, vo, ["The grouped list", "b", "c", "A polynomial-time"], [
+                B.Panel(B.row(B.named(B.pair(B.say_(r"21", "#5AC8FA")), r"problems", size=40), B.named(B.pair(B.say_(r"1972", "#5AC8FA")), r"Karp", size=40), buff=0.9), r"one paper"),
+                B.Panel(B.pair(B.pic("puzzle"), pix.ring(5, chords=[(0, 2), (1, 3)]), B.pic("weights"), h=2.2, w=3.0, buff=0.6), r"logic, graphs, packing: all one family"),
+                B.Panel(D.bookshelf(3.0), r"hundreds more"),
+                B.Panel(B.then(B.pair(pix.box("new", "#F6C453", 60)), B.pair(B.pic("hubs"))), r"link one more to the web"),
+                B.Panel(B.pic("dominoes"), r"solve one, and all of them fall"),
+            ])
         self.clear_scene()
         self.checkpoint(
             [(r"What does NP-complete mean?", r"In NP, and every NP problem reduces to it"),

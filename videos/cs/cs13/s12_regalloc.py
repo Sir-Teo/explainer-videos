@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs13.common import (CODE, CTRL, DATA, FUNC, HEAD, NO, PALETTE, PART, YES, bar_chart, code, graph,
                                    grid_table, load, mono)
@@ -100,36 +104,16 @@ class RegAlloc(WatchScene):
         self.clear_scene()
 
     def chaitin(self):
-        head = label(r"Chaitin's allocator \ (IBM, 1981)", font_size=34).to_edge(UP, buff=0.3)
-        steps = VGroup(
-            label(r"\textbf{simplify}: \ a node with fewer than $k$ neighbours can always be coloured last;",
-                  font_size=21, color=GREY_A),
-            label(r"remove it, \ push it on a stack, \ repeat \ (Kempe's trick, \ 1879)", font_size=21, color=GREY_A),
-            label(r"\textbf{spill}: \ if every node has $\ge k$ neighbours, \ pick one to live in memory:", font_size=21,
-                  color=NO),
-            label(r"cheapest: \ few uses, \ many neighbours, \ not in a loop", font_size=21, color=NO),
-            label(r"\textbf{select}: \ pop the stack, \ give each node a colour its neighbours lack", font_size=21,
-                  color=YES),
-            label(r"\textbf{coalesce}: \ merge the two ends of a copy, \ if it stays colourable \ (Briggs, \ George)",
-                  font_size=21, color=CTRL),
-            label(r"\textbf{rematerialize}: \ a constant or an address is recomputed, \ not stored", font_size=21,
-                  color=FUNC),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.16).next_to(head, DOWN, buff=0.4).to_edge(LEFT, buff=0.8)
-        spill = code(["sw   t1, 8(sp)    # after the definition", "...", "lw   t1, 8(sp)    # before each use"],
-                     size=16, color=NO).to_edge(DOWN, buff=0.4).to_edge(RIGHT, buff=0.8)
         with self.voiceover("Gregory Chaitin and his colleagues at IBM built the first allocator of this kind in 1981. <bookmark mark='a'/> Simplify: suppose a node has fewer neighbours than there are registers. However its neighbours are coloured, one colour is left for it. So remove it, push it on a stack, and repeat on the smaller graph. Kempe used the same trick in 1879, in a flawed proof of the four colour theorem. <bookmark mark='b'/> If every remaining node has too many neighbours, pick one to spill: it lives in memory, stored after each definition and loaded before each use. Choose the cheapest, a value used rarely, with many neighbours, outside any loop. <bookmark mark='c'/> Select: pop the nodes back off the stack and give each a colour its neighbours do not have. <bookmark mark='d'/> Two refinements matter a great deal. Coalescing merges the two ends of a copy into one node, so the copy disappears; this is how the copies left by phis vanish. Briggs and George gave tests for when merging is safe. <bookmark mark='e'/> And rematerialization: a value that is a constant or an address need not be stored at all, only recomputed where it is needed.") as vo:
-            self.play(FadeIn(head), run_time=0.5)
-            self.play(FadeIn(steps[:2]), run_time=0.6)
-            vo.wait_until('a')
-            vo.wait_until('b')
-            self.play(FadeIn(steps[2:4]), FadeIn(spill))
-            vo.wait_until('c')
-            self.play(FadeIn(steps[4]))
-            vo.wait_until('d')
-            self.play(FadeIn(steps[5]))
-            vo.wait_until('e')
-            self.play(FadeIn(steps[6]))
-        self.wait(0.3)
+            B.storyboard(self, vo, ["a", "Kempe used", "b", "c", "Two refinements", "e"], [
+                B.Panel(pix.ring(5, chords=[(0, 2), (1, 3)]), r"a map to colour"),
+                B.Panel(B.then(B.pair(pix.graph({"a": (0, 0), "b": (2, 0.9), "c": (2, -0.9)}, ["ab", "ac"], lit=("a",))), B.pair(pix.over(*[pix.box(" ", "#5BA8FF", 20, 2.2, 0.55) for _ in range(4)], buff=0.12))), r"few neighbours: set it aside"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"1879", "#4CD98A")), r"Kempe", size=40), B.pic("map_dots"), buff=0.9), r"an old trick, from map colouring"),
+                B.Panel(B.then(B.pair(pix.ring(6, chords=[(0, 2), (0, 3), (0, 4)], lit=(0,))), B.pair(D.folder(2.2))), r"too many: this one lives in memory"),
+                B.Panel(B.then(B.pair(pix.over(*[pix.box(" ", "#5BA8FF", 20, 2.2, 0.55) for _ in range(4)], buff=0.12)), B.pair(pix.graph({"a": (0, 0), "b": (2, 0.9), "c": (2, -0.9)}, ["ab", "ac"], colors={"a": "#FFD166", "b": "#5AC8FA", "c": "#FF7A7A"}))), r"take them back, and colour each"),
+                B.Panel(B.then(B.pair(pix.graph({"a": (0, 0), "b": (2, 0)}, ["ab"], colors={"a": "#FFD166", "b": "#FFD166"})), B.pair(pix.graph({"a": (0, 0)}, [], colors={"a": "#FFD166"}))), r"a copy vanishes: two become one"),
+                B.Panel(B.pair(B.crossed(D.folder(2.2)), pix.mono("x = 42", "#5BC98C", 72), h=2.6, w=3.6, buff=0.7), r"don't store what's easy to remake"),
+            ])
         self.clear_scene()
 
 

@@ -25,24 +25,6 @@ class Frontier(WatchScene):
                  r"yes: Verdi and IronFleet, 2015"], 1,
                  say="Can an implementation of a replicated system be proved correct, machine-checked, all the way down?",
                  reveal="Yes. Verdi and IronFleet did it in 2015.")
-        r = load("raft")
-        head = label(r"Three ways to be sure", font_size=36).to_edge(UP, buff=0.3)
-        rows = VGroup(
-            wrapped_label(r"\textbf{model checking a specification}: \ Amazon engineers wrote TLA$^+$ models of "
-                          r"S3, \ DynamoDB and others; \ the checker found subtle bugs, \ one needing a 35-step "
-                          r"trace, \ that reviews and tests had missed \ (Newcombe et al., 2015; \ Part 54)", 12.4,
-                          font_size=23, color=HEAD),
-            wrapped_label(r"\textbf{testing the real system}: \ Kyle Kingsbury's Jepsen partitions real databases and "
-                          r"checks the histories for linearizability \ (Part 33); \ since 2013 it has found lost writes "
-                          r"or stale reads in a long list of products whose documentation promised otherwise", 12.4,
-                          font_size=23, color=KERN),
-            wrapped_label(r"\textbf{proving the implementation}: \ Verdi \ (Coq) \ and IronFleet \ (Dafny) \ proved "
-                          r"Raft and Paxos implementations correct \ (2015): \ thousands of lines of proof per "
-                          r"thousand of code", 12.4, font_size=23, color=YES),
-            wrapped_label(rf"\textbf{{ours}}: \ random storms found the Figure 8 bug once in 1{{,}}000 runs, \ and the "
-                          rf"forgotten vote never; \ one aimed fault found it in "
-                          rf"{r['forget-vote targeted']['violating_runs']}", 12.4, font_size=23, color=LAM),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).next_to(head, DOWN, buff=0.5)
         with self.voiceover(
             "How does anyone know a distributed system is correct? There are three answers, and the field uses "
             "all of them. <bookmark mark='a'/> Check a model. Engineers at Amazon wrote specifications of S3, "
@@ -57,11 +39,15 @@ class Frontier(WatchScene):
             "surfaced once in a thousand random storms, and the forgotten vote never, until one well-aimed fault "
             "exposed it in eighty-seven."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, rw in zip("abcd", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(rw))
-        self.wait(0.4)
+            B.storyboard(self, vo, ["a", "the model checker found", "b", "c", "d", "and the forgotten vote"], [
+                B.Panel(B.pair(D.server_rack(2.2), D.server_rack(2.2), B.say_(r"?", "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"how would anyone know it's right?"),
+                B.Panel(B.pair(D.blueprint(2.4), D.magnifier(), h=2.6, w=3.6, buff=0.7), r"one: check a model"),
+                B.Panel(B.named(B.pair(B.say_(r"35", "#4CD98A"), h=2.9, w=5.0), r"steps to one bug", size=40), r"what no review had seen"),
+                B.Panel(B.pair(B.pic("cable_cut"), D.server_rack(2.2), h=2.6, w=3.6, buff=0.7), r"two: cut the wires and watch"),
+                B.Panel(B.pair(D.book(1.8), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"three: prove the code itself"),
+                B.Panel(B.row(D.storm(2.2), B.named(B.pair(B.say_(r"1", "#48D6C8")), r"in 1,000 storms", size=40), buff=0.9), r"our Figure 8 bug"),
+                B.Panel(B.row(B.pic("target"), B.named(B.pair(B.say_(r"87", "#FF7AC6")), r"tries, aimed well", size=40), buff=0.9), r"the forgotten vote: never, then found"),
+            ])
         self.clear_scene()
 
     def bounds(self):

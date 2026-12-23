@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 import math
 
 from explainer.cs import *  # noqa: F403
@@ -328,18 +332,6 @@ class Merge(WatchScene):
         self.clear_scene()
 
     def resolution(self):
-        head = label(r"Resolving conflicts", font_size=36).to_edge(UP, buff=0.3)
-        lines = VGroup(
-            wrapped_label(r"a conflict is a question only a person, \ or a test, \ can answer: \ which combination "
-                          r"of the two intentions is right?", 12.4, font_size=23, color=WHITE),
-            wrapped_label(r"\textbf{rerere} \ (``reuse recorded resolution''): \ git remembers how you resolved a "
-                          r"conflict, \ keyed by a hash of its two sides, \ and replays the answer when the same "
-                          r"conflict reappears", 12.4, font_size=23, color=YES),
-            wrapped_label(r"after resolving, \ build and test the merge: \ a merge without textual conflicts can "
-                          r"still be wrong, \ which is Chapter 8's frontier", 12.4, font_size=23, color=NO),
-            wrapped_label(r"the cheapest conflict is the one that never happens: \ small changes, \ merged often "
-                          r"\ (Chapter 6)", 12.4, font_size=23, color=HEAD),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).next_to(head, DOWN, buff=0.55)
         with self.voiceover(
             "When a merge does conflict, someone has to decide. <bookmark mark='a'/> A conflict is a question only a "
             "person, or a test, can answer: which combination of two intentions is correct? "
@@ -350,11 +342,13 @@ class Merge(WatchScene):
             "still be wrong, as the frontier chapter will show. <bookmark mark='d'/> And the cheapest conflict is the "
             "one that never happens, because changes were small and merged often."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, l in zip("abcd", lines):
-                vo.wait_until(mk)
-                self.play(FadeIn(l))
-        self.wait(0.4)
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("two_docs"), B.say_(r"?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"two changes, one place"),
+                B.Panel(B.pair(D.person(2.2), B.pic("light_bulb"), h=2.6, w=3.6, buff=0.7), r"only someone who knows the intent can choose"),
+                B.Panel(B.pair(B.pic("repeat"), D.book(1.8), h=2.6, w=3.6, buff=0.7), r"git can remember your answer"),
+                B.Panel(B.pair(B.pic("exam"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"then test it: a clean merge can still be wrong"),
+                B.Panel(B.pair(pix.over(*[pix.box(" ", "#5BC98C", 20, 1.6, 0.4) for _ in range(4)], buff=0.12), B.pic("calendar"), h=2.6, w=3.6, buff=0.7), r"best of all: small and often"),
+            ])
         self.clear_scene()
         self.checkpoint(
             [(r"Why is a commit's name trustworthy?", r"It hashes everything, history included"),

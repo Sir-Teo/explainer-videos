@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs32.common import (BG, DATA, HEAD, LAM, NO, PART, YES, curve, fit_right, load)
 
@@ -31,30 +35,6 @@ class Alloc(WatchScene):
                  r"merge into one block twice the size"], 1,
                  say="In the buddy system, you free a block, and its buddy is free too. What happens?",
                  reveal="They merge into one block twice the size, and the merge may cascade upwards.")
-        d = load("alloc")
-        sd = d["split_demo"]
-        head = label(r"The buddy system: \ split in halves, \ merge with your buddy", font_size=34).to_edge(UP, buff=0.3)
-        u = 0.72
-        x0 = -5.1
-        rows = [
-            strip([(0, 16, YES, "free: \\ 16")], u, 1.9, x0),
-            strip([(0, 8, GREY_B, ""), (8, 8, YES, "free: \\ 8")], u, 0.9, x0),
-            strip([(0, 4, GREY_B, ""), (4, 4, YES, "free: \\ 4"), (8, 8, YES, "free: \\ 8")], u, -0.1, x0),
-            strip([(0, 4, DATA, "3 pages \\ (+1 wasted)"), (4, 4, YES, "free: \\ 4"), (8, 8, YES, "free: \\ 8")], u,
-                  -1.1, x0),
-        ]
-        tags = VGroup(*[label(t, font_size=17, color=GREY_A).next_to(r, LEFT, buff=0.15) for t, r in zip(
-            (r"16", r"split", r"split", r"take"), rows)])
-        for t in tags:
-            fit_right(t)
-        fl = ", \\ ".join(rf"order {k}: \ {v or '--'}" for k, v in sd.items() if int(k) >= 2)
-        lines = VGroup(
-            label(rf"a request for 3 pages rounds up to 4; \ free lists afterwards: \ {fl}", font_size=20, color=WHITE),
-            label(r"a block at address $a$ of size $2^k$ has its buddy at $a \oplus 2^k$: \ one XOR finds it", font_size=20,
-                  color=LAM),
-            label(r"freeing the 4: \ its buddy at 4 is free, \ merge to 8; \ that one's buddy at 8 is free, \ merge to 16",
-                  font_size=20, color=YES),
-        ).arrange(DOWN, buff=0.14).to_edge(DOWN, buff=0.35)
         with self.voiceover(
             "The kernel needs memory too: for page tables, process control blocks, network buffers. It takes it in "
             "physical frames, and the classic allocator for frames is the buddy system, from Knowlton in 1965. "
@@ -65,18 +45,13 @@ class Alloc(WatchScene):
             "address. <bookmark mark='d'/> So freeing is quick: if the buddy is free too, merge, and try again one "
             "size up. Fragmentation can never leave two free buddies side by side."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(rows[0]), FadeIn(tags[0]))
-            vo.wait_until("a")
-            self.wait(0.1)
-            vo.wait_until("b")
-            for r, t in zip(rows[1:], tags[1:]):
-                self.play(FadeIn(r, shift=DOWN * 0.1), FadeIn(t), run_time=0.8)
-            self.play(FadeIn(lines[0]))
-            vo.wait_until("c")
-            self.play(FadeIn(lines[1]))
-            vo.wait_until("d")
-            self.play(FadeIn(lines[2]))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(pix.cells([""] * 16, side=0.66), r"memory, cut in powers of two"),
+                B.Panel(B.then(B.pair(B.say_(r"3", "#FF7A7A")), B.pair(B.say_(r"4", "#FF7A7A"))), r"ask for three, get four"),
+                B.Panel(pix.over(pix.cells(["16"], side=1.1), pix.cells(["8", "8"], side=1.1), pix.cells(["4", "4", "8"], lit=(0,), side=1.1), buff=0.25), r"split until it fits"),
+                B.Panel(pix.over(pix.mono("0100", "#5AC8FA", 72), pix.mono("0000", "#F6C453", 72), buff=0.4), r"flip one bit: that's its buddy"),
+                B.Panel(B.then(B.pair(pix.cells(["4", "4"], lit=(0, 1), hue="#5BC98C", side=1.2)), B.pair(pix.cells(["8"], lit=(0,), hue="#5BC98C", side=1.5, size=56))), r"both free? join up again"),
+            ])
         self.clear_scene()
 
     def traffic(self):

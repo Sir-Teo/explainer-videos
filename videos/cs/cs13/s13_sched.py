@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs13.common import (CODE, CTRL, DATA, FUNC, HEAD, NO, PART, YES, code, grid_table, load, mono)
 
@@ -68,44 +72,14 @@ class Schedule(WatchScene):
         self.ask(r"Reorder independent instructions within a block. \\ Can that hide a load's delay?", [r"no", r"yes"], 1,
                  say="Move independent instructions between a load and its use. Can that hide the load's delay?",
                  reveal="Yes: the pipeline keeps working instead of stalling.")
-        head = label(r"List scheduling", font_size=34).to_edge(UP, buff=0.3)
-        steps = VGroup(
-            label(r"keep a list of \textbf{ready} instructions: \ everything they wait for has been placed",
-                  font_size=21, color=GREY_A),
-            label(r"each cycle, \ place the ready one with the longest path to the end of the block", font_size=21,
-                  color=GREY_A),
-            label(r"so the critical path starts first, \ and independent work fills the gaps", font_size=21,
-                  color=GREY_A),
-            label(r"finding the best order is NP-hard in general; \ this greedy rule is nearly always used",
-                  font_size=21, color=GREY_B),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.2).next_to(head, DOWN, buff=0.45).to_edge(LEFT, buff=0.8)
-        a = code(["add  t3, a2, s0", "lbu  a5, 0(t3)", "add  t3, t2, s0", "lbu  t3, 0(t3)", "    (stall)",
-                  "beq  a5, t3, body22"], size=17)
-        a[4].set_color(NO)
-        b = code(["add  t3, a2, s0", "add  t4, t2, s0", "lbu  a5, 0(t3)", "lbu  t3, 0(t4)", "    (stall)",
-                  "beq  a5, t3, body22"], size=17, color=YES)
-        b[4].set_color(NO)
-        VGroup(a, b).arrange(RIGHT, buff=1.5, aligned_edge=UP).next_to(steps, DOWN, buff=0.5).to_edge(LEFT,
-                                                                                                    buff=1.2)
-        al = label(r"as allocated", font_size=18, color=GREY_B).next_to(a, UP, buff=0.1).align_to(a, LEFT)
-        bl = label(r"with a spare register", font_size=18, color=YES).next_to(b, UP, buff=0.1).align_to(b, LEFT)
-        verdict = label(r"either way the last load feeds the branch: \ a chain of five has nothing to hide behind",
-                        font_size=20, color=HEAD).next_to(VGroup(a, b), RIGHT, buff=0.5)
-        if verdict.width > 4.5:
-            verdict = VGroup(label(r"either way, \ the last load", font_size=20, color=HEAD),
-                             label(r"feeds the branch:", font_size=20, color=HEAD),
-                             label(r"a block of five", font_size=20, color=HEAD),
-                             label(r"has nothing to hide behind", font_size=20, color=HEAD)).arrange(
-                DOWN, aligned_edge=LEFT, buff=0.08).next_to(VGroup(a, b), RIGHT, buff=0.6)
         with self.voiceover("The standard method is list scheduling. <bookmark mark='a'/> Keep a list of the instructions that are ready, because everything they wait for has been placed. Each cycle, place the ready instruction with the longest path to the end of the block, so the critical path starts as early as possible and independent work fills the gaps. Finding the very best order is NP-hard in general, and this greedy rule is what nearly everyone uses. <bookmark mark='b'/> In our block it cannot help much. Even with a spare register, removing the false dependence, the second load must still come right before the branch that needs it. A block of five instructions in a single chain has nothing to hide the delay behind. To do better, a scheduler must look across blocks, and across loop iterations.") as vo:
-            self.play(FadeIn(head), run_time=0.5)
-            self.play(LaggedStart(*[FadeIn(s) for s in steps], lag_ratio=0.5), run_time=0.6)
-            vo.wait_until('a')
-            vo.wait_until('b')
-            self.play(FadeIn(a), FadeIn(al))
-            self.play(FadeIn(b), FadeIn(bl))
-            self.play(FadeIn(verdict))
-        self.wait(0.3)
+            B.storyboard(self, vo, ["a", "Each cycle, place", "Finding the very best", "b", "To do better"], [
+                B.Panel(B.then(B.pair(pix.cells(["1", "2", "3"], lit=(0,), side=1.2, size=56)), B.pair(D.chip(1.6))), r"a queue of whatever is ready"),
+                B.Panel(pix.graph({"a": (0, 0), "b": (2, 0.9), "c": (4, 0.9), "d": (6, 0.9), "e": (2, -0.9)}, ["ab", "bc", "cd", "ae"], directed=True, lit=("a", "b", "c", "d")), r"the longest chain goes first"),
+                B.Panel(B.pair(B.say_(r"?", "#4CD98A"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"the best is hard; this is good enough"),
+                B.Panel(pix.graph({"1": (0, 0), "2": (1.8, 0), "3": (3.6, 0), "4": (5.4, 0), "5": (7.2, 0)}, ["12", "23", "34", "45"], directed=True), r"one chain: nothing to hide the wait behind"),
+                B.Panel(B.then(B.pair(pix.box("block", "#5BA8FF", 48)), B.pair(pix.box("block", "#5BC98C", 48))), r"look across blocks, and loops"),
+            ])
         self.clear_scene()
 
     def measure(self):

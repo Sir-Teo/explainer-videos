@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs19.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, grid_table, load,
                                    mono, words)
@@ -72,16 +75,6 @@ class Knapsack(WatchScene):
         self.ask(r"Fill the knapsack greedily, best value per kilogram first. \\ Optimal?", [r"always", r"not always"], 1,
                  say="Fill the knapsack with the best value per kilogram first. Is that always optimal?",
                  reveal="Not always: one valuable heavy item can beat several dense light ones.")
-        d = load("knapsack")
-        head = label(r"Greedy by value per kilogram", font_size=34).to_edge(UP, buff=0.3)
-        pts = VGroup(
-            label(r"take items in order of value per unit weight, \ while they fit", font_size=23, color=GREY_A),
-            label(rf"on the six items: \ {d['greedy']}, \ against the best {d['best']}", font_size=23, color=NO),
-            label(rf"on {d['trials']} random sets of 15 items: \ wrong {d['greedy_worse']} times, \ "
-                  rf"once down to {100 * d['greedy_worst']:.0f}\% of the best", font_size=22, color=NO),
-            label(r"0/1 choices are not a matroid; \ \textit{fractional} knapsack, \ where items can be cut, \ is "
-                  r"solved exactly by this greedy", font_size=21, color=HEAD),
-        ).arrange(DOWN, buff=0.4).next_to(head, DOWN, buff=0.8)
         with self.voiceover(
             "Why not be greedy? <bookmark mark='a'/> Take items in order of value per kilogram, as long as they "
             "fit. <bookmark mark='b'/> On our six items that gives a hundred and five, not a hundred and ten. "
@@ -90,11 +83,12 @@ class Knapsack(WatchScene):
             "here are not a matroid. If items could be cut, like gold dust, the same greedy would be exactly "
             "right: the fractional knapsack is a different, easier problem."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, p in zip("abcd", pts):
-                vo.wait_until(mk)
-                self.play(FadeIn(p))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.gold_bar(1.8), D.scales(2.4), h=2.6, w=3.6, buff=0.7), r"best value for its weight first"),
+                B.Panel(B.bars([(105, r"105", r"greedy", "#FF7A7A"), (110, r"110", r"best", "#4CD98A")], width=1.5, buff=1.6, size=48), r"so close, and wrong"),
+                B.Panel(B.row(B.donut(0.4, "#FF7A7A", says=r"2 in 5"), B.named(B.pair(B.say_(r"$78\%$", "#4CD98A")), r"of the best, once", size=40), buff=0.9), r"how often it fails"),
+                B.Panel(B.then(B.pair(D.gold_bar(1.8)), B.pair(D.pile(2.0, "#F6C453"), B.pic("shield_check"))), r"gold dust: greedy is exactly right"),
+            ])
         self.clear_scene()
 
     def pseudo(self):

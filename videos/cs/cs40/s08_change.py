@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs40.common import (DATA, HEAD, KERN, LAM, NO, PART, YES, axes, code_block, load, trace)
 
@@ -119,19 +122,6 @@ class Change(WatchScene):
         self.ask(r"``A production bug costs $100\times$ a design bug.'' \\ The evidence is...", [r"solid", r"thin"], 1,
                  say="A famous curve says a bug fixed in production costs a hundred times one fixed in design. How good is the evidence?",
                  reveal="Thin: a few old projects, often cited second-hand.")
-        head = label(r"How much does a late fix cost?", font_size=36).to_edge(UP, buff=0.3)
-        lines = VGroup(
-            wrapped_label(r"the textbook curve: \ a defect fixed in production costs 100 times one fixed in "
-                          r"design \ (Boehm, 1970s--80s, \ from a few large government projects)", 12.4,
-                          font_size=23, color=NO),
-            wrapped_label(r"Menzies, Nichols, Shull and Layman \ (2016): \ 171 projects, \ tens of thousands of "
-                          r"issues: \ \textbf{no} such effect in modern development; \ the time to fix did not grow "
-                          r"with the phase", 12.4, font_size=23, color=YES),
-            wrapped_label(r"Bossavit, \ \textit{The Leprechauns of Software Engineering} \ (2015): \ several "
-                          r"famous figures, \ traced back, \ rest on very little", 12.4, font_size=23, color=HEAD),
-            wrapped_label(r"the habit to keep: \ ask for the data behind a claim about software, \ as we did for "
-                          r"Brooks' law", 12.4, font_size=23, color=WHITE),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).next_to(head, DOWN, buff=0.6)
         with self.voiceover(
             "Much of what the field knows about change rests on surprisingly little. <bookmark mark='a'/> A famous "
             "curve says a defect fixed in production costs a hundred times as much as one fixed in design. It goes "
@@ -142,11 +132,14 @@ class Change(WatchScene):
             "to their sources and found very little underneath. <bookmark mark='d'/> The habit to keep is to ask for "
             "the data behind any claim about how software is built, including the claims in this part."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, l in zip("abcd", lines):
-                vo.wait_until(mk)
-                self.play(FadeIn(l))
-        self.wait(0.4)
+            B.storyboard(self, vo, ["a", "It goes back to", "b", "c", "d"], [
+                B.Panel(B.pair(B.say_(r"?", "#5AC8FA"), D.newspaper(2.4), h=2.6, w=3.6, buff=0.7), r"a very famous claim"),
+                B.Panel(B.bars([(1, r"1", r"in design", "#FF7A7A"), (100, r"100", r"in use", "#4CD98A")], width=1.5, buff=1.6, size=48), r"a late fix costs 100 times more?"),
+                B.Panel(B.pair(D.folder(2.2), B.say_(r"1970s", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"from a few large projects"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"171", "#B79CFF")), r"projects, 2016", size=40), B.say_(r"$\text{early} = \text{late}$", "#B79CFF"), buff=0.9), r"no such effect found"),
+                B.Panel(B.pair(D.magnifier(), D.book(1.8), B.say_(r"?", "#FF9F43"), h=2.2, w=3.0, buff=0.6), r"back to the sources: very little there"),
+                B.Panel(B.bubble(r"where's the data?", "#48D6C8", 60), r"ask it of everyone, us too"),
+            ])
         self.clear_scene()
 
 

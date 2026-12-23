@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 import numpy as np
 
 from explainer.cs import *  # noqa: F403
@@ -21,16 +25,6 @@ class ThreeC(WatchScene):
                  [r"compulsory miss", r"capacity miss", r"conflict miss"], 2,
                  say="Keep the size, but let any line go anywhere, and a miss disappears. What kind of miss was it?",
                  reveal="A conflict miss: the line was evicted by another that mapped to the same set.")
-        head = label(r"Mark Hill's three Cs \ (1987)", font_size=36).to_edge(UP, buff=0.4)
-        items = VGroup(
-            label("first touch: \\ initially empty, \\ fixed line size, \\ no prior prefetch", font_size=25,
-                  color=YES),
-            label("capacity baseline: \\ repeated misses in same-capacity fully associative LRU", font_size=25, color=DATA),
-            label("per-miss conflict test differs from the signed aggregate delta below", font_size=25,
-                  color=NO),
-            label("delta = target misses minus fully associative LRU reference misses", font_size=26,
-                  color=HEAD),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.38).move_to(DOWN * 0.1)
         with self.voiceover(
             "Miss categories depend on a reference model. <bookmark mark='a'/> A first reference to a line is "
             "compulsory for an initially empty demand-only cache with this line size; prior prefetching or a "
@@ -42,14 +36,13 @@ class ThreeC(WatchScene):
             "negative, so it must not be presented as a partition of individual misses into three nonnegative "
             "groups."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, it in zip("abcd", items):
-                if mk != 'a':
-                    vo.wait_until(mk)
-                self.play(FadeIn(it, shift=RIGHT * 0.1))
-                if mk == 'a':
-                    vo.wait_until(mk)
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.named(B.pair(B.say_(r"3", "#5AC8FA"), h=2.9, w=5.0), r"kinds of miss", size=40), r"why did it miss?"),
+                B.Panel(B.row(B.door(), B.named(B.pair(B.say_(r"1st", "#FF7A7A")), r"visit", size=40), buff=0.9), r"compulsory: never seen before"),
+                B.Panel(B.pic("bucket"), r"capacity: too much to hold"),
+                B.Panel(B.pair(D.car(2.4), D.car(2.4, "#FF7A7A"), h=2.6, w=3.6, buff=0.7), r"conflict: two want one place"),
+                B.Panel(B.pair(pix.math("-"), B.say_(r"!", "#FF9F43"), h=2.6, w=3.6, buff=0.7), r"the totals can even go negative"),
+            ])
         self.clear_scene()
 
     def table(self):

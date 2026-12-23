@@ -68,29 +68,17 @@ class Frontier(WatchScene):
                  r"NEXP", r"the halting problem"], 2,
                  say="Two provers who share quantum entanglement but can't communicate. How much can a verifier check?",
                  reveal="Everything recursively enumerable, the halting problem included: MIP star equals RE.")
-        head = label(r"Why MIP* = RE matters beyond computer science", font_size=32).to_edge(UP, buff=0.35)
-        lines = VGroup(
-            label(r"the verifier checks the provers' answers for \textbf{non-local} correlations, \ like a Bell "
-                  r"test \ (Part 53)", font_size=22, color=WHITE),
-            label(r"entanglement lets honest provers win games no classical pair can: \ and lets cheaters too",
-                  font_size=22, color=GREY_A),
-            label(r"the proof \textbf{compresses} the verifier: \ games recursively checking larger games, \ a "
-                  r"computation of unbounded length", font_size=22, color=HEAD),
-            label(r"consequence: \ \textbf{Tsirelson's problem} has a negative answer: \ two models of quantum "
-                  r"correlations differ", font_size=22, color=DATA),
-            label(r"and \textbf{Connes' embedding conjecture} \ (1976), \ a question about operator algebras, \ is "
-                  r"false", font_size=22, color=NO),
-            label('MIP* = RE: cited theorem and consequences; full proof not reproduced here',
-                  font_size=22, color=YES),
-        ).arrange(DOWN, buff=0.32).next_to(head, DOWN, buff=0.5)
         with self.voiceover(
             "The result has consequences for mathematical models of quantum correlations. <bookmark mark='a'/> The verifier asks separated provers questions and tests their answer correlations. The permitted entanglement helps honest strategies but also enlarges the cheating strategies covered by soundness. <bookmark mark='b'/> The tensor-product model allows finite-dimensional entangled resources without a computable uniform dimension bound sufficient for all instances. <bookmark mark='c'/> Recursive compression links games checking games to computations of unbounded duration. We describe this architecture without reproducing the full proof. <bookmark mark='d'/> The theorem separates the closure of finite-dimensional tensor-product correlations from the commuting-operator correlation model, yielding a negative answer to the relevant Tsirelson problem. <bookmark mark='e'/> Through known equivalences it also refutes Connes’ embedding conjecture. <bookmark mark='f'/>"
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, ln in zip("abcdef", lines):
-                vo.wait_until(mk)
-                self.play(FadeIn(ln, shift=UP * 0.1))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.then(B.pair(pix.box("proof", "#F6C453", 56)), B.pair(D.moon(0.9))), r"a proof idea that reached physics"),
+                B.Panel(B.pair(D.person(2.2), B.say_(r"?", "#FF7A7A"), D.person(2.2, "#5BA8FF"), h=2.2, w=3.0, buff=0.6), r"one asks; two must agree without talking"),
+                B.Panel(B.pair(B.say_(r"$\infty$", "#4CD98A"), B.pic("links"), h=2.6, w=3.6, buff=0.7), r"how much entanglement? no limit known"),
+                B.Panel(B.then(B.pair(pix.box("game", "#5BA8FF", 72)), B.pair(pix.box("game", "#5BA8FF", 48)), B.pair(pix.box("game", "#5BA8FF", 32))), r"games that check games"),
+                B.Panel(B.pair(B.pic("two_squares"), B.say_(r"$\ne$", "#FF9F43"), h=2.6, w=3.6, buff=0.7), r"two pictures of quantum physics, not the same"),
+                B.Panel(B.pair(D.book(1.8), B.pic("chain_break"), h=2.6, w=3.6, buff=0.7), r"and Connes' 1976 conjecture falls"),
+            ])
         self.clear_scene()
 
     def practice(self):

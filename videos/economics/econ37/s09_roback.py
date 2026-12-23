@@ -67,7 +67,7 @@ class Roback(VoiceoverScene):
                    yfmt=lambda v: f"{v:+.1f}", font_size=13)
         diag = seg(ax, -0.15, -0.15, 0.2, 0.2, GREY_B, 1.5, dashed=True)
         pts = VGroup(*[VGroup(dot(ax, a, b, TOWN_COLORS[k], 0.1),
-                              label(names[k], font_size=14, color=TOWN_COLORS[k]).next_to(ax.ax.c2p(a, b), LEFT,
+                              label(names[k], font_size=14, color=TOWN_COLORS[k]).next_to(ax.ax.c2p(a, b), RIGHT if names[k] == "Market" else LEFT,
                                                                                           buff=0.15))
                        for k, (a, b) in enumerate(zip(q, rec))])
         side = VGroup(

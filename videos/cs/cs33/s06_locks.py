@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 import math
 
 from explainer.cs import *  # noqa: F403
@@ -22,28 +26,6 @@ class Locks(WatchScene):
                                                      (1991, r"Mellor-Crummey and Scott: \ MCS")), part=PART, said="Chapter five. Hardware locks.")
 
     def designs(self):
-        head = label(r"One atomic instruction, \ four locks", font_size=34).to_edge(UP, buff=0.3)
-        rows = VGroup()
-        for name, src, why, c in (
-                (r"test-and-set", "while (tas(&lock)) ;", r"every try is a write: \ the line bounces between cores",
-                 NO),
-                (r"test and test-and-set", "while (lock || tas(&lock)) ;",
-                 r"spin on a read in your own cache; \ a stampede at each release", COST),
-                (r"ticket", "t = fai(&next); while (serving != t) ;",
-                 r"first come, first served; \ each release wakes every waiter's cache", HEAD),
-                (r"MCS queue", "swap(&tail, me); spin on me->locked",
-                 r"each waiter spins on its own line; \ a release touches one", YES)):
-            rows.add(VGroup(label(name, font_size=22, color=c), mono(src, 18, WHITE),
-                            label(why, font_size=19, color=GREY_A)).arrange(DOWN, aligned_edge=LEFT, buff=0.08))
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.32).next_to(head, DOWN, buff=0.45).to_edge(LEFT, buff=0.9)
-        side = VGroup(
-            label(r"the instruction: \ \texttt{tas}, \ \texttt{xchg}, \ \texttt{lock cmpxchg}", font_size=20,
-                  color=WHITE),
-            label(r"atomic: \ the core holds the cache line \\ in \textbf{M} state for the whole step \\ (Part 10's "
-                  r"MESI)", font_size=20, color=KERN),
-            label(r"so contention is coherence traffic", font_size=20, color=NO),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).next_to(rows, RIGHT, buff=0.6).align_to(rows, UP)
-        fit_right(side)
         with self.voiceover(
             "Real locks use one atomic instruction, such as test-and-set, which writes a one and returns the old value "
             "in a single indivisible step. The core does it by holding the cache line in the modified state of Part "
@@ -57,13 +39,15 @@ class Locks(WatchScene):
             "spinning on a flag in its own cache line. <bookmark mark='e'/> In every case, what contention costs is "
             "coherence traffic."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(side[0]), FadeIn(side[1]))
-            for mk, r in zip("abcd", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=RIGHT * 0.1))
-            vo.wait_until("e")
-            self.play(FadeIn(side[2]))
-        self.wait(0.3)
+            B.storyboard(self, vo, ["a", "b", "But at each release", "c", "d", "e"], [
+                B.Panel(B.row(B.pic("lock"), B.named(B.pair(B.say_(r"1", "#5AC8FA")), r"atomic instruction", size=40), buff=0.9), r"the hardware's help"),
+                B.Panel(B.pair(D.chip(1.4), pix.cells(["1"], lit=(0,), side=1.2), D.chip(1.4, "#5BA8FF"), B.pic("repeat"), h=1.9, w=2.4), r"everyone writes: the line bounces"),
+                B.Panel(B.pair(B.pic("eye"), B.pic("lock"), h=2.6, w=3.6, buff=0.7), r"just look, until it seems free"),
+                B.Panel(B.pair(B.pic("explosion"), B.pic("lock"), h=2.6, w=3.6, buff=0.7), r"then everyone rushes at once"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"42", "#FF9F43")), r"your number", size=40), B.pic("clock"), buff=0.9), r"take a number, and wait your turn"),
+                B.Panel(pix.graph({"1": (0, 0), "2": (2, 0), "3": (4, 0)}, ["12", "23"], directed=True, lit=("1",)), r"stand in line, each with a private bell"),
+                B.Panel(B.pair(D.chip(1.6), D.truck(2.6), D.chip(1.6, "#5BA8FF"), h=2.2, w=3.0, buff=0.6), r"the real cost: traffic between cores"),
+            ])
         self.clear_scene()
 
     def mcs(self):

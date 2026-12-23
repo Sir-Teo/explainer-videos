@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs30.common import (BG, CTRL, DATA, HEAD, LAM, NO, PART, YES, flow_box, load, mono)
 
@@ -66,21 +70,6 @@ class Pki(WatchScene):
                  r"every website"], 1,
                  say="Your browser trusts hundreds of certificate authorities. One of them is careless. Which websites are at risk?",
                  reveal="Every website: any root can certify any name.")
-        head = label(r"When authorities fail", font_size=34).to_edge(UP, buff=0.3)
-        lines = VGroup(
-            label(r"any of $\sim$150 roots can certify \textbf{any} name: \ the weakest one sets the security of all",
-                  font_size=22, color=NO),
-            label(r"2011: \ DigiNotar, \ a Dutch CA, \ was hacked; \ fake certificates for \texttt{google.com} were "
-                  r"used against users in Iran", font_size=22, color=NO),
-            label(r"\textbf{Certificate Transparency} \ (Laurie and Langley, 2013): \ every certificate goes into "
-                  r"public, \ append-only logs", font_size=22, color=YES),
-            label(r"the logs are Merkle trees \ (Part 29): \ a short proof shows a certificate is in, \ and that the "
-                  r"log only grew", font_size=22, color=HEAD),
-            label(r"browsers reject certificates without log receipts \ (Chrome, 2018): \ misissuance is now "
-                  r"\textit{visible}", font_size=22, color=DATA),
-            label(r"Let's Encrypt \ (2015): \ free, \ automated certificates; \ most of the web is HTTPS since",
-                  font_size=22, color=WHITE),
-        ).arrange(DOWN, buff=0.28).next_to(head, DOWN, buff=0.55)
         with self.voiceover(
             "The weakness of this system is its breadth. <bookmark mark='a'/> Any trusted root can certify any name, so "
             "the least careful authority sets the security of every website. <bookmark mark='b'/> In 2011 the Dutch "
@@ -94,9 +83,14 @@ class Pki(WatchScene):
             "since Let's Encrypt began issuing free, automated certificates in 2015, most of the web has moved to "
             "HTTPS."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, ln in zip("abcdef", lines):
-                vo.wait_until(mk)
-                self.play(FadeIn(ln, shift=RIGHT * 0.1))
-        self.wait(0.3)
+            B.storyboard(self, vo, ["a", "b", "were used to", "c", "d", "e", "And since Let's"], [
+                B.Panel(pix.graph({"root": (0, 1.6), "a": (-3, 0), "b": (0, 0), "c": (3, 0)}, [("root", "a"), ("root", "b"), ("root", "c")], lit=("root",), names={"a": "", "b": "", "c": ""}, r=0.6), r"trust runs down from a few names"),
+                B.Panel(B.pair(D.certificate(2.8, title=""), B.say_(r"?", "#FF7A7A"), B.pic("world"), h=2.2, w=3.0, buff=0.6), r"any of them can vouch for any site"),
+                B.Panel(B.row(B.pic("chain_break"), B.named(B.pair(B.say_(r"2011", "#4CD98A")), r"DigiNotar", size=40), buff=0.9), r"one is broken into"),
+                B.Panel(B.pair(B.pic("envelope"), B.pic("eye"), h=2.6, w=3.6, buff=0.7), r"and mail in Iran is read"),
+                B.Panel(B.then(B.pair(D.certificate(2.8, title="")), B.pair(D.newspaper(2.4))), r"the cure: every certificate in public"),
+                B.Panel(pix.tree(("", ("", "", ""), ("", "", "")), lit=(0,)), r"a log that can only grow"),
+                B.Panel(B.pair(B.pic("browser"), B.crossed(D.certificate(2.8, title="")), h=2.6, w=3.6, buff=0.7), r"since 2018: not in the log, not accepted"),
+                B.Panel(B.pair(B.say_(r"\$0", "#FFD166"), B.pic("lock"), B.pic("browser"), h=2.2, w=3.0, buff=0.6), r"free certificates, and the web locks its doors"),
+            ])
         self.clear_scene()

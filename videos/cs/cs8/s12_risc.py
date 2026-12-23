@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 import numpy as np
 
 from explainer.cs import *  # noqa: F403
@@ -119,17 +123,6 @@ class Risc(WatchScene):
                  r"translated into simpler internal operations"], 1,
                  say="Inside a modern x86 core, how are its complicated instructions executed?",
                  reveal="Mostly translated into simpler internal operations, which the out-of-order core schedules.")
-        head = label(r"Where the instruction sets went", font_size=36).to_edge(UP, buff=0.35)
-        rows = VGroup(
-            label("x86 compatibility: \\ extensive, \\ but mode and extension dependent", font_size=24, color=INF),
-            label(r"Arm: \ Acorn's RISC of 1985 \ (Sophie Wilson, \ Steve Furber): \ phones, \ then Apple's Macs "
-                  r"(2020)", font_size=24, color=YES),
-            label("RISC-V: \\ open ISA; \\ no ISA royalty does not mean no other costs", font_size=24,
-                  color=DATA),
-            label(r"MIPS and its descendants: \ routers, \ game consoles, \ textbooks", font_size=24, color=GREY_A),
-        ).arrange(DOWN, buff=0.35, aligned_edge=LEFT).move_to(UP * 0.2)
-        award = label(r"2017 Turing Award: \ Hennessy and Patterson, \ for the quantitative approach to architecture",
-                      font_size=24, color=HEAD).to_edge(DOWN, buff=0.55)
         with self.voiceover(
             "Instruction sets preserve software investments while implementations evolve. <bookmark mark='a'/> <bookmark mark='b'/> Arm designs span many implementations and markets, with distinct "
             "instruction-set states and encoding choices. <bookmark mark='c'/> RISC-V provides an open ISA that can "
@@ -139,15 +132,11 @@ class Risc(WatchScene):
             "instruction counts, timing and resource measurements, rather than treating RISC or CISC as a complete "
             "performance prediction."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, r in zip("abc", rows):
-                if mk != "a":
-                    vo.wait_until(mk)
-                self.play(FadeIn(r, shift=RIGHT * 0.1))
-                if mk == "a":
-                    vo.wait_until(mk)
-            self.play(FadeIn(rows[3]))
-            vo.wait_until("d")
-            self.play(FadeIn(award))
-        self.wait(0.3)
+            B.storyboard(self, vo, ["b", "c", "MIPS and other", "Across these families"], [
+                B.Panel(B.then(B.pair(B.pic("code_page")), B.pair(D.chip(1.6), D.chip(1.6, "#5BA8FF"))), r"software outlives the chip"),
+                B.Panel(B.pair(D.phone(2.4), D.laptop(2.4), D.server_rack(2.4), h=2.2, w=3.0, buff=0.6), r"Arm: many markets"),
+                B.Panel(B.pair(pix.box("RISC-V", "#5BC98C", 60), B.crossed(D.price_tag("fee", 1.6)), h=2.6, w=3.6, buff=0.7), r"RISC-V: no licence fee for the instructions"),
+                B.Panel(B.pair(D.book(1.8), pix.box("MIPS", "#B79CFF", 60), h=2.6, w=3.6, buff=0.7), r"MIPS taught a generation"),
+                B.Panel(B.pair(B.pic("clock"), D.scales(2.4), h=2.6, w=3.6, buff=0.7), r"don't trust the label: measure"),
+            ])
         self.clear_scene()

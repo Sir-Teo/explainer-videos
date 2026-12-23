@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs33.common import (LAM, NO, PART, YES, grid_table, load, mono, num)
 
@@ -19,28 +23,6 @@ class Tm(WatchScene):
                  r"mostly disabled"], 1,
                  say="Intel shipped hardware transactional memory in 2013. How widely is it used today?",
                  reveal="It's mostly switched off, after bugs and side-channel attacks.")
-        d = load("tsx")
-        head = label(r"Transactional memory", font_size=36).to_edge(UP, buff=0.3)
-        code = VGroup(mono("if (_xbegin() == _XBEGIN_STARTED) {", 19, YES),
-                      mono("    x++;                    // tentative", 19, WHITE),
-                      mono("    _xend();                // commit, all at once", 19, YES),
-                      mono("} else {", 19, GREY_B),
-                      mono("    lock(m); x++; unlock(m);   // fallback", 19, GREY_B),
-                      mono("}", 19, GREY_B)).arrange(DOWN, aligned_edge=LEFT, buff=0.08)
-        box = SurroundingRectangle(code, color=GREY_D, buff=0.18, corner_radius=0.08)
-        cg = VGroup(box, code).next_to(head, DOWN, buff=0.4)
-        items = VGroup(
-            label(r"Herlihy and Moss \ (1993): \ run a block speculatively; \ if another core touches its cache "
-                  r"lines, \ abort and retry", font_size=20, color=WHITE),
-            label(r"the cache already tracks who has each line \ (MESI): \ a conflict is an invalidation",
-                  font_size=20, color=LAM),
-            label(rf"this machine has Intel's RTM: \ {num(d['committed'])} of {num(d['tried'])} tiny transactions "
-                  rf"committed", font_size=20, color=YES),
-            label(r"but: \ a bug disabled it on Haswell \ (2014), \ a leak \ (TAA, \ 2019) \ turned it off by "
-                  r"default, \ and Intel's client chips dropped it", font_size=20, color=NO),
-            label(r"always needs a fallback: \ a transaction may abort for reasons that never go away",
-                  font_size=20, color=GREY_A),
-        ).arrange(DOWN, buff=0.14).next_to(cg, DOWN, buff=0.35)
         with self.voiceover(
             "What if we could mark a block of code atomic, and let the hardware make it so? <bookmark mark='a'/> That "
             "is transactional memory, proposed by Herlihy and Moss in 1993. The block runs speculatively, its writes "
@@ -53,11 +35,14 @@ class Tm(WatchScene):
             "transaction can abort forever, say because its data does not fit in the cache, so every use still needs "
             "an ordinary lock as a fallback."
         ) as vo:
-            self.play(FadeIn(head), Create(box), FadeIn(code))
-            for mk, it in zip("abcde", items):
-                vo.wait_until(mk)
-                self.play(FadeIn(it))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(pix.box("atomic", "#F6C453", 72), B.say_(r"?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"just say: do this all at once"),
+                B.Panel(pix.over(pix.cells(["x", "y", "z"], color="#8B95A7"), pix.cells(["x", "y", "z"], lit=(0, 1, 2), hue="#5BC98C"), buff=0.6), r"work in private, then show it all"),
+                B.Panel(B.pair(B.pic("explosion"), B.pic("repeat"), h=2.6, w=3.6, buff=0.7), r"someone touched it? start again"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"1{,}000{,}000", "#B79CFF")), r"tried", size=40), B.named(B.pair(B.say_(r"73", "#B79CFF")), r"failed", size=40), buff=0.9), r"on this machine"),
+                B.Panel(B.pair(D.chip(1.6), B.crossed(B.pic("shield_check")), h=2.6, w=3.6, buff=0.7), r"bugs, leaks, and switched off"),
+                B.Panel(B.then(B.pair(B.pic("repeat")), B.pair(B.pic("lock"))), r"it may never succeed: keep a lock ready"),
+            ])
         self.clear_scene()
 
     def messages(self):

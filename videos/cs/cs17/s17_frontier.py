@@ -99,18 +99,6 @@ class Frontier(WatchScene):
                  say="Is there a binary search tree that is within a constant factor of the best possible, on every access "
                      "sequence?",
                  reveal="Nobody knows. Sleator and Tarjan conjectured that splay trees are, in 1985, and it's still open.")
-        head = label(r"Is there a best binary search tree?", font_size=34).to_edge(UP, buff=0.3)
-        steps = VGroup(
-            label(r"\textbf{dynamic optimality} \ (Sleator and Tarjan, \ 1985): \ splay trees are within $O(1)$ of "
-                  r"the best BST algorithm, \ on every sequence", font_size=21, color=HEAD),
-            label(r"proved locality theorems: \ working-set, \ "
-                  r"static-finger and sequential-access theorems", font_size=21, color=GREY_A),
-            label(r"Tango trees \ (Demaine, \ Harmon, \ Iacono and P\u{a}tra\c{s}cu, \ 2004): \ $O(\log \log n)$-"
-                  r"competitive, \ a historical general-BST benchmark", font_size=21, color=YES),
-            label(r"a geometric view \ (2009): \ BST executions correspond to arborally satisfied point sets; \ "
-                  r"\textsc{Greedy} may be optimal too", font_size=21, color=LAM),
-            label(r"2026 preprints: \ Splay $O(\log\log n\,(\log\log\log n)^2)$; \ Greedy $2^{O(\sqrt{\log\log n})}$ competitive", font_size=22, color=NO),
-        ).arrange(DOWN, buff=0.3).next_to(head, DOWN, buff=0.5)
         with self.voiceover(
             "Dynamic optimality remains a demanding sequence question. <bookmark mark='a'/> Can an online"
             " binary-search-tree algorithm stay within a constant factor of the best offline execution, "
@@ -124,11 +112,14 @@ class Frontier(WatchScene):
             " rectangle is nonempty. <bookmark mark='e'/> None of these selected statements resolves the "
             "constant-factor conjecture. This is a dated snapshot, not an exhaustive literature survey."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, s in zip("abcde", steps):
-                vo.wait_until(mk)
-                self.play(FadeIn(s))
-        self.wait(0.3)
+            B.storyboard(self, vo, ["a", "b", "c", "Selected 2026", "d", "e"], [
+                B.Panel(B.pair(pix.tree(("", ("", "", ""), ("", "", ""))), B.pic("crystal"), h=2.6, w=3.6, buff=0.7), r"as good as seeing the future?"),
+                B.Panel(B.pair(pix.tree(("", ("", "", ""), ("", "", ""))), B.say_(r"?", "#FF7A7A"), h=2.6, w=3.6, buff=0.7), r"splay: strong, but unproved"),
+                B.Panel(B.pair(B.say_(r"$\log\log n$", "#4CD98A"), D.trophy(2.0), h=2.6, w=3.6, buff=0.7), r"Tango, long the best guarantee"),
+                B.Panel(B.pair(D.newspaper(2.4), B.say_(r"2026", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"new bounds claimed: still preprints"),
+                B.Panel(B.pair(B.pic("scatter"), pix.math(r"\square"), h=2.6, w=3.6, buff=0.7), r"the same question, in points and rectangles"),
+                B.Panel(B.pair(B.say_(r"?", "#48D6C8"), B.pic("lock"), h=2.6, w=3.6, buff=0.7), r"still open"),
+            ])
         self.clear_scene()
 
     def learned(self):

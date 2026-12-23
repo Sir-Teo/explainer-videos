@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs23.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, grid_table, load, mono, words)
 
@@ -126,21 +129,6 @@ class Tsp(WatchScene):
         self.clear_scene()
 
     def practice(self):
-        t = load("tsp")
-        b = t["big"]
-        head = label(r"Real tours", font_size=34).to_edge(UP, buff=0.35)
-        lines = VGroup(
-            label(rf"Held--Karp for 15 cities: \ {t['t_hk15']:.2f} s; \ minimum of 3 shared-host trials; \ exponential DP",
-                  font_size=22, color=NO),
-            label(rf"{b[1]['n']} random cities: \ nearest neighbour {b[1]['nn']:.2f}; \ 2-opt {b[1]['two_opt']:.2f}; \ {b[1]['seconds']:.2f} s (3 trials, minimum)", font_size=22, color=YES),
-            label(rf"uniform planar points: \ asymptotic numerical prediction $0.7124\sqrt n$ ({b[1]['bhh']:.2f}); \ not a finite bound", font_size=22, color=GREY_A),
-            label('Lin--Kernighan and LKH: \\ richer local moves; \\ instance- and configuration-dependent outcomes',
-                  font_size=22, color=LAM),
-            label(r"Concorde \ (Applegate, \ Bixby, \ Chv\'atal and Cook): \ \textbf{proved} optimal tours of 85,900 "
-                  r"cities, \ by LP cutting planes", font_size=22, color=HEAD),
-            label(r"in practice: \ delivery routes, \ drilling circuit boards, \ telescope schedules, \ genome mapping",
-                  font_size=21, color=GREY_A),
-        ).arrange(DOWN, buff=0.32).next_to(head, DOWN, buff=0.5)
         with self.voiceover(
             (
             "Implementation cost matters alongside guarantees. <bookmark mark='a'/> Held-Karp's exponential "
@@ -158,11 +146,15 @@ class Tsp(WatchScene):
             'symmetric metric TSP, so their models require separate checks.'
         )
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, ln in zip("abcdef", lines):
-                vo.wait_until(mk)
-                self.play(FadeIn(ln, shift=UP * 0.1))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.pair(D.truck(2.6), B.pic("clock"), h=2.6, w=3.6, buff=0.7), r"a promise, and a running time"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"15", "#FF7A7A")), r"cities", size=40), B.pic("hourglass"), buff=0.9), r"exact, but only for tiny maps"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"300", "#4CD98A")), r"cities", size=40), B.pic("two_paths"), buff=0.9), r"uncross two roads, again and again"),
+                B.Panel(B.pair(B.say_(r"$0.7124\sqrt{n}$", "#B79CFF"), B.pic("ruler"), h=2.6, w=3.6, buff=0.7), r"how long a random tour should be"),
+                B.Panel(B.pair(D.wrench(2.0), D.wrench(2.4), h=2.6, w=3.6, buff=0.7), r"bigger moves, better tours"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"85{,}900", "#48D6C8")), r"cities, solved exactly", size=40), D.pcb(2.4), buff=0.9), r"a circuit board"),
+                B.Panel(B.pair(D.van(2.4), B.pic("clock"), D.toll_road(3.0), h=2.2, w=3.0, buff=0.6), r"real deliveries have more rules"),
+            ])
         self.clear_scene()
         self.checkpoint(
             [(r"Why are bipartite matching LPs integral?", r"Their matrix is totally unimodular"),

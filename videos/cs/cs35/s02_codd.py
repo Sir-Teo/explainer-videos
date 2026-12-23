@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs35.common import (CODE, DATA, HEAD, LAM, NO, PART, YES, box, code, load, mono)
 
@@ -64,25 +68,6 @@ class Codd(WatchScene):
                         right_narration="Codd's point was the opposite. A query only says what you want. Indexes, join orders "
                                         "and algorithms are the database's choice, and can change without touching the query.")
         self.clear_scene()
-        head = label(r"Codd, \ 1970: \ relations", font_size=36).to_edge(UP, buff=0.3)
-        quote = label(r"``Future users of large data banks must be protected from having to know how the data is "
-                      r"organized in the machine''", font_size=22, color=GREY_A).next_to(head, DOWN, buff=0.4)
-        if quote.width > 12.5:
-            quote.width = 12.5
-        cite = label(r"E. F. Codd, \ \textit{A Relational Model of Data for Large Shared Data Banks}", font_size=17,
-                     color=GREY_B).next_to(quote, DOWN, buff=0.12)
-        pts = VGroup(
-            label(r"a \textbf{relation}: \ a set of tuples, \ a table; \ no pointers, \ no order", font_size=22,
-                  color=DATA),
-            label(r"a \textbf{key}: \ attributes that identify a tuple; \ tables connect by \textit{values}, \ not "
-                  r"addresses", font_size=22, color=HEAD),
-            label(r"a query states the \textbf{result} in logic; \ the system finds the way", font_size=22,
-                  color=YES),
-            label(r"\textbf{data independence}: \ change indexes or layout, \ and no query changes", font_size=22,
-                  color=LAM),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.25).next_to(cite, DOWN, buff=0.5)
-        hist = label(r"System R at IBM and Ingres at Berkeley \ (1974--77) \ proved it could be fast; \ SEQUEL "
-                     r"became SQL; \ Codd's Turing Award, \ 1981", font_size=19, color=GREY_A).to_edge(DOWN, buff=0.4)
         with self.voiceover(
             "In 1970 Edgar Codd, a mathematician at IBM, proposed something else. <bookmark mark='a'/> Users of "
             "large shared databases, he wrote, must be protected from having to know how the data is organised in the "
@@ -94,15 +79,15 @@ class Codd(WatchScene):
             "made fast. System R and Berkeley's Ingres proved it could, and System R's query language, SEQUEL, became "
             "SQL."
         ) as vo:
-            self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(FadeIn(quote), FadeIn(cite))
-            for mk, p in zip("bcde", pts):
-                vo.wait_until(mk)
-                self.play(FadeIn(p, shift=RIGHT * 0.1))
-            vo.wait_until("f")
-            self.play(FadeIn(hist))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.row(D.person(2.2), B.named(B.pair(B.say_(r"1970", "#5AC8FA")), r"Edgar Codd, IBM", size=40), buff=0.9), r"another way"),
+                B.Panel(B.pair(B.crossed(D.gear(0.8)), D.person(2.2), h=2.6, w=3.6, buff=0.7), r"users shouldn't have to know the machinery"),
+                B.Panel(B.pair(B.table_(), h=3.2, w=6.0), r"just tables: no pointers, no order"),
+                B.Panel(B.pair(B.table_(2.4, 1.8), B.pic("key"), B.table_(2.4, 1.8), h=2.2, w=3.0, buff=0.6), r"tables meet through shared values"),
+                B.Panel(B.then(B.pair(pix.mono("SELECT", "#5AC8FA", 64)), B.pair(D.gear(0.8))), r"say what, not how"),
+                B.Panel(B.then(B.pair(D.gear(0.8)), B.pair(D.gear(0.8, color="#5BC98C"), pix.mono("SELECT", "#5AC8FA", 64))), r"change the insides; the question stays"),
+                B.Panel(B.pair(D.trophy(2.0), pix.mono("SQL", "#F6C453", 80), h=2.6, w=3.6, buff=0.7), r"doubted, then everywhere"),
+            ])
         self.clear_scene()
 
     def independence(self):
@@ -110,26 +95,6 @@ class Codd(WatchScene):
                  r"stays the same, and runs faster"], 1,
                  say="We add an index on the word column. What happens to the query about whales?",
                  reveal="Not one character changes, and it runs faster. The database noticed the index by itself.")
-        it = load("iterators")
-        head = label(r"Data independence, \ measured", font_size=36).to_edge(UP, buff=0.3)
-        q = VGroup(*[mono(t, 17, YES) for t in (
-            "SELECT title, COUNT(*) FROM words JOIN books",
-            "  ON words.book_id = books.book_id WHERE word = 'whale'",
-            "  GROUP BY title ORDER BY 2 DESC LIMIT 3")]).arrange(DOWN, aligned_edge=LEFT, buff=0.06)
-        q.next_to(head, DOWN, buff=0.45)
-        ch = it["plans"]["chosen"]
-        sc = it["plans"]["hash join, full scan"]
-        cols = VGroup()
-        for title, p, c in ((r"no index on \texttt{word}: \ scan every row", sc, NO),
-                            (r"with a B+ tree on \texttt{word}", ch, YES)):
-            g = VGroup(label(title, font_size=20, color=c),
-                       label(rf"{p['stats']['pages']:.0f} pages read", font_size=24, color=WHITE),
-                       label(r"answer: \ " + r", \ ".join(rf"\textit{{{t}}} {n}" for t, n in p["rows"][:2]),
-                             font_size=18, color=GREY_A)).arrange(DOWN, buff=0.15)
-            cols.add(g)
-        cols.arrange(RIGHT, buff=1.4).next_to(q, DOWN, buff=0.7)
-        foot = label(r"the same query, \ the same answer: \ only the plan changed, \ and the database chose it",
-                     font_size=21, color=LAM).to_edge(DOWN, buff=0.6)
         with self.voiceover(
             "We can watch data independence at work in our own database. Here is a question about the novels: which "
             "books use the word whale most? <bookmark mark='a'/> Without an index on the word column, the database "
@@ -138,14 +103,12 @@ class Codd(WatchScene):
             "optimizer now finds the whale rows through the index. <bookmark mark='c'/> Moby Dick, of course. The "
             "query never mentioned the index. That is Codd's point."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(q))
-            vo.wait_until("a")
-            self.play(FadeIn(cols[0]))
-            vo.wait_until("b")
-            self.play(FadeIn(cols[1]))
-            vo.wait_until("c")
-            self.play(FadeIn(foot))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.pair(B.pic("whale"), B.say_(r"?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"which novels say whale most?"),
+                B.Panel(B.row(pix.over(pix.mono("whale?", "#5AC8FA", 60), B.table_(3.0, 1.8)), B.named(B.pair(B.say_(r"1{,}200", "#FF7A7A")), r"pages read", size=40), buff=0.9), r"without an index"),
+                B.Panel(B.row(pix.over(pix.mono("whale?", "#5AC8FA", 60), pix.tree(("", ("", "", ""), ("", "", "")), lit=(0, 1))), B.named(B.pair(B.say_(r"85", "#4CD98A")), r"pages read", size=40), buff=0.9), r"the same question, with one"),
+                B.Panel(B.pair(D.book(1.8), B.pic("whale"), h=2.6, w=3.6, buff=0.7), r"Moby-Dick, of course"),
+            ])
         self.clear_scene()
 
 

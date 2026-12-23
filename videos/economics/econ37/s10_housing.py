@@ -106,12 +106,14 @@ class Housing(VoiceoverScene):
                    y_length=4.6, xticks=[np.log(v) for v in (0.5, 1, 2, 3)], yticks=[np.log(v) for v in (2, 3, 4)],
                    xlabel=r"Saiz's supply elasticity \ (log scale)", ylabel=r"house prices, \ 2025 over 2000 \ (log)",
                    xfmt=lambda v: f"{np.exp(v):.1f}", yfmt=lambda v: f"{np.exp(v):.0f}x", font_size=14)
+        side_of = {"Miami": LEFT, "San Diego": RIGHT, "San Francisco": LEFT, "New York": DOWN, "Portland": RIGHT, "Las Vegas": LEFT,
+                   "Denver": RIGHT, "Washington": RIGHT, "Tampa": RIGHT, "Detroit": RIGHT, "Cleveland": DOWN, "Chicago": DOWN}
         pts = VGroup()
         for r in rows:
             x, y = np.log(r["elasticity"]), np.log(r["growth"])
             nm = r["metro"]
-            pts.add(VGroup(dot(ax, x, y, CITY, 0.07), label(nm, font_size=12, color=GREY_A).next_to(
-                ax.ax.c2p(x, y), UP if nm not in ("Detroit", "Cleveland", "Chicago") else DOWN, buff=0.06)))
+            pts.add(VGroup(dot(ax, x, y, CITY, 0.07), label(nm, font_size=15, color=GREY_A).next_to(
+                ax.ax.c2p(x, y), side_of.get(nm, UP), buff=0.12)))
         line = seg(ax, np.log(0.55), H["icpt"] + H["slope"] * np.log(0.55), np.log(3.3),
                    H["icpt"] + H["slope"] * np.log(3.3), E.ACCENT, 2.6)
         side = VGroup(

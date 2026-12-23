@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 import math
 
 import numpy as np
@@ -76,25 +80,6 @@ class Hard(WatchScene):
                  r"the Hamiltonian cycle", r"both"], 0,
                  say="Every edge once, or every vertex once. Which question is easy?",
                  reveal="Every edge once: count degrees. Every vertex once is NP-complete.")
-        head = label(r"Every edge once, \ or every vertex once", font_size=34).to_edge(UP, buff=0.3)
-        left = VGroup(
-            label(r"\textbf{Euler tour}: \ every edge exactly once", font_size=23, color=YES),
-            label(r"exists $\iff$ connected and all degrees even", font_size=21, color=GREY_A),
-            label(r"a local condition, \ checked vertex by vertex", font_size=21, color=GREY_A),
-            label("expected $O(V+E)$ \\\\ including incidence validation", font_size=21, color=YES),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.22)
-        right = VGroup(
-            label(r"\textbf{Hamiltonian cycle}: \ every vertex exactly once", font_size=23, color=NO),
-            label("no known polynomial-time general decision algorithm", font_size=21, color=GREY_A),
-            label("NP-complete decision problem \\\\ undirected randomized algorithms can beat base two", font_size=21, color=GREY_A),
-            label(r"NP-complete \ (Karp, \ 1972): \ Part 26", font_size=21, color=NO),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.22)
-        VGroup(left, right).arrange(RIGHT, buff=1.0, aligned_edge=UP).next_to(head, DOWN, buff=0.8)
-        tsp = VGroup(
-            label(r"the \textbf{travelling salesman}: \ the shortest Hamiltonian cycle", font_size=22, color=HEAD),
-            MathTex(r"\text{Held--Karp (1962): } \ C(S, j) = \min_{k \in S} \bigl(C(S \setminus \{j\}, k) + d_{kj}\bigr),"
-                    r"\quad O(2^n n^2)", font_size=28, color=LAM),
-        ).arrange(DOWN, buff=0.2).to_edge(DOWN, buff=0.6)
         with self.voiceover(
             "Euler circuits and Hamiltonian cycles have different conditions. <bookmark mark='a'/> An "
             "Euler circuit uses every edge once. Connected non-isolated vertices and even degrees give a "
@@ -107,14 +92,12 @@ class Hard(WatchScene):
             "the n times n squared time. That is an algorithm we can measure, not a claim that no "
             "refinements or special-case improvements exist."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(left))
-            vo.wait_until("a")
-            self.play(Indicate(left, color=YES, scale_factor=1.02), run_time=.7)
-            vo.wait_until("b")
-            self.play(FadeIn(right))
-            vo.wait_until("c")
-            self.play(FadeIn(tsp))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abc", [
+                B.Panel(pix.ring(4, chords=[], hot=[(0, 1), (1, 2), (2, 3), (3, 0)]), r"every road, or every town?"),
+                B.Panel(B.pair(pix.ring(5, hot=[(0, 1), (1, 2), (2, 3), (3, 4), (4, 0)]), B.say_(r"$V + E$", "#FF7A7A"), h=2.6, w=3.6, buff=0.7), r"every edge once: easy"),
+                B.Panel(B.pair(pix.ring(5, chords=[(0, 2), (1, 3), (2, 4)], lit=(0, 1, 2, 3, 4)), B.pic("hourglass"), h=2.6, w=3.6, buff=0.7), r"every vertex once: NP-complete"),
+                B.Panel(B.pair(pix.ring(5, chords=[(0, 2), (1, 3), (2, 4), (3, 0), (4, 1)]), pix.math("2^n n^2"), h=2.6, w=3.6, buff=0.7), r"the shortest round trip"),
+            ])
         self.clear_scene()
 
     def measured(self):

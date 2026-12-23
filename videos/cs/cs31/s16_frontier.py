@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 import math
 
 from explainer.cs import *  # noqa: F403
@@ -119,17 +123,6 @@ class Frontier(WatchScene):
 
 
     def ebpf(self):
-        head = label(r"Programs inside the kernel: \ eBPF", font_size=36).to_edge(UP, buff=0.3)
-        steps = VGroup(*[label(t, font_size=21, color=c) for t, c in (
-            (r"1. \ a user writes a small program: \ count system calls, \ filter packets, \ enforce a policy", WHITE),
-            (r"2. \ the kernel's \textbf{verifier} checks it: \ every path ends, \ every memory access in bounds", YES),
-            (r"3. \ a JIT compiles it to machine code \ (Part 15), \ and the kernel runs it on events", HEAD),
-            (r"used by \texttt{bpftrace}, \ Cilium's networking, \ Android, \ Meta's load balancers", GREY_A),
-            (r"the risk: \ verifier and JIT bugs became kernel exploits", NO),
-            (r"research: \ PREVAIL \ (2019, \ abstract interpretation); \ Jitterbug \ (2020, \ verified JITs); \ "
-             r"Agni \ (2023, \ the range analysis checked)", LAM),
-        )]).arrange(DOWN, buff=0.28, aligned_edge=LEFT).next_to(head, DOWN, buff=0.55)
-        fit_right(steps)
         with self.voiceover(
             "The third frontier changes what a kernel is. eBPF lets an ordinary user load small programs into the "
             "running Linux kernel. <bookmark mark='a'/> Count system calls, filter network packets, enforce a "
@@ -143,10 +136,14 @@ class Frontier(WatchScene):
             "with abstract interpretation in PREVAIL, with proofs of the just-in-time compilers in Jitterbug, and "
             "by machine-checking the verifier's arithmetic on ranges in Agni."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, s in zip("abcdef", steps):
-                vo.wait_until(mk)
-                self.play(FadeIn(s, shift=RIGHT * 0.1))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.then(B.pair(B.pic("code_page")), B.pair(pix.box("kernel", "#5BA8FF", 60))), r"your code, inside the kernel"),
+                B.Panel(B.pair(D.calculator(1.8), B.pic("funnel"), B.pic("lock"), h=2.2, w=3.0, buff=0.6), r"count, filter, guard"),
+                B.Panel(B.pair(D.magnifier(), B.pic("code_page"), B.pic("shield_check"), h=2.2, w=3.0, buff=0.6), r"first a check: it ends, and stays in bounds"),
+                B.Panel(B.then(B.pair(pix.box("bytecode", "#B79CFF", 48)), B.pair(D.chip(1.6))), r"then real machine code"),
+                B.Panel(B.pair(B.pic("world"), D.server_rack(2.4), h=2.6, w=3.6, buff=0.7), r"large websites run on it"),
+                B.Panel(B.pair(D.magnifier(), B.pic("chain_break"), h=2.6, w=3.6, buff=0.7), r"but the checker has bugs too"),
+                B.Panel(B.then(B.pair(D.magnifier()), B.pair(D.magnifier())), r"so now they check the checker"),
+            ])
         self.clear_scene()
 

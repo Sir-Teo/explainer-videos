@@ -28,17 +28,6 @@ class Undefined(WatchScene):
                         right_narration="It means much more. The compiler may assume it never happens, and optimize on that "
                                         "assumption.")
         self.clear_scene()
-        head = label(r"Behaviour the standard leaves undefined", font_size=34).to_edge(UP, buff=0.35)
-        pts = VGroup(
-            label(r"signed integer overflow; \ reading past an array; \ dereferencing a null pointer; \ "
-                  r"using freed memory", font_size=22, color=NO),
-            label(r"the C standard says nothing about what happens: \ \textit{anything} is allowed", font_size=22,
-                  color=GREY_A),
-            label(r"why: \ machines differ \ (wrapping, \ trapping, \ saturating), \ and checks cost time", font_size=22,
-                  color=GREY_A),
-            label(r"the twist: \ an optimizer may assume it \textit{never happens}, \ and reason from that", font_size=23,
-                  color=HEAD),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).move_to(DOWN * 0.1)
         with self.voiceover(
             "C leaves some operations undefined. <bookmark mark='a'/> Overflowing a signed integer, reading past "
             "the end of an array, dereferencing a null pointer, using memory after freeing it. <bookmark mark='b'/> "
@@ -48,11 +37,13 @@ class Undefined(WatchScene):
             "draw a sharper conclusion: since a correct program never does these things, the compiler may assume "
             "they never happen, and optimize on that assumption. We measured what that does on this computer."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, p in zip("abcd", pts):
-                vo.wait_until(mk)
-                self.play(FadeIn(p, shift=RIGHT * 0.1))
-        self.wait(0.3)
+            B.storyboard(self, vo, ["a", "b", "There were reasons", "d"], [
+                B.Panel(B.pair(B.pic("code_page"), B.say_(r"?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"C leaves holes"),
+                B.Panel(B.pair(B.pic("counter_wrap"), pix.cells("abc?", lit=(3,), hue="#F25F5C"), B.crossed(B.say_(r"0", "#FF7A7A")), h=2.2, w=3.0, buff=0.6), r"overflow, past the end, null"),
+                B.Panel(B.pair(B.pic("dice"), B.say_(r"?", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"anything may happen"),
+                B.Panel(B.pair(D.chip(1.6), D.chip(1.6, "#F2A65A"), B.pic("clock"), h=2.2, w=3.0, buff=0.6), r"machines differed; checks cost time"),
+                B.Panel(B.pair(B.pic("robot_head"), B.bubble(r"never!", "#FF9F43", 60), h=2.6, w=3.6, buff=0.7), r"the compiler assumes it never happens"),
+            ])
         self.clear_scene()
 
     def overflow(self):

@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 import numpy as np
 
 from explainer.cs import *  # noqa: F403
@@ -114,19 +118,6 @@ class Hook(WatchScene):
 
     # ------------------------------------------------------------------
     def preview(self):
-        cp = load("cpu")
-        job = load("job")
-        head = label(r"By the end of this part", font_size=40).to_edge(UP, buff=0.4)
-        facts = VGroup(
-            label(rf"a 32-bit processor: \ {fmt(cp['gates'])} gates \ and {cp['flip_flops']} flip-flops", font_size=30,
-                  color=YES),
-            label(r"its own instruction set, \ assembler \ and programs", font_size=30, color=CODE),
-            label("300 base-ISA programs: \\ final registers, memory, pc and step count agree", font_size=28,
-                  color=GREY_A),
-            label("a bounded Turing-machine simulation; \\ a Turing machine can simulate Pebble", font_size=30, color=FUNC),
-            label(rf"and the Job: \ ${sci(job['corpus']['cycles'], 3)}$ \ cycles \ for thirty novels", font_size=30,
-                  color=COST),
-        ).arrange(DOWN, buff=0.38).move_to(DOWN * 0.1)
         with self.voiceover(
             "Here is where we are going. <bookmark mark='a'/> A thirty-two-bit processor of about eight thousand gates"
             " and five hundred flip-flops, with its own instruction set, an assembler, and programs written for it. "
@@ -136,14 +127,11 @@ class Hook(WatchScene):
             "the Job, the word count over thirty novels that the series carries from part to part. Version zero is "
             "honest and naive, and it costs a hundred and seven billion cycles."
         ) as vo:
-            self.play(FadeIn(head))
-            self.play(FadeIn(facts[0]), FadeIn(facts[1]))
-            vo.wait_until("a")
-            vo.wait_until("b")
-            self.play(FadeIn(facts[2]))
-            vo.wait_until("c")
-            self.play(FadeIn(facts[3]))
-            self.play(FadeIn(facts[4]))
-        self.wait(0.3)
+            B.storyboard(self, vo, ["A thirty-two-bit", "b", "c", "Version zero"], [
+                B.Panel(B.row(pix.box("gates", "#5BA8FF", 60, 3, 2), B.named(B.pair(B.say_(r"8{,}000", "#5AC8FA")), r"gates", size=40), B.named(B.pair(B.say_(r"500", "#5AC8FA")), r"flip-flops", size=40), buff=0.9), r"a processor, from gates"),
+                B.Panel(B.pair(pix.box("gates", "#5BA8FF", 48, 2.6, 1.6), B.say_(r"$=$", "#FF7A7A"), pix.box("emulator", "#5BC98C", 48, 2.6, 1.6), h=2.2, w=3.0, buff=0.6), r"300 random programs, not one bit apart"),
+                B.Panel(B.then(B.pair(pix.tape(["0","1","1","0"])), B.pair(D.bookshelf(3.0))), r"a Turing machine, then thirty novels"),
+                B.Panel(B.row(B.pic("hourglass"), B.named(B.pair(B.say_(r"107", "#B79CFF")), r"billion cycles", size=40), buff=0.9), r"honest, naive and slow"),
+            ])
         self.clear_scene()
 

@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 import math
 
 from explainer.cs import *  # noqa: F403
@@ -175,33 +179,6 @@ class Curves(WatchScene):
                  r"$3072$ bits", r"$15{,}360$ bits"], 1,
                  say="A two-hundred-and-fifty-six-bit elliptic-curve key. How long an RSA key gives the same strength?",
                  reveal="About three thousand bits: no index calculus works on a curve.")
-        c = load("curves")
-        head = label(r"Why curves won", font_size=34).to_edge(UP, buff=0.3)
-        rows = [(r"128-bit security", "3072-bit RSA", "256-bit curve"),
-                (r"192-bit security", "7680-bit RSA", "384-bit curve"),
-                (r"256-bit security", "15360-bit RSA", "521-bit curve")]
-        tab = VGroup()
-        for a, b, cc in rows:
-            tab.add(VGroup(label(a, font_size=22, color=GREY_A), label(b, font_size=22, color=NO),
-                           label(cc, font_size=22, color=YES)))
-        for r in tab:
-            r[1].next_to(r[0], RIGHT, buff=0.8)
-            r[2].next_to(r[1], RIGHT, buff=0.8)
-        tab.arrange(DOWN, aligned_edge=LEFT, buff=0.25).next_to(head, DOWN, buff=0.6)
-        for r in tab:
-            r[1].set_x(0.2)
-            r[2].set_x(3.6)
-        lines = VGroup(
-            label(r"for good curves, \ no index calculus: \ points don't factor; \ the best attack is rho, \ "
-                  r"$\sqrt{n}$", font_size=21, color=WHITE),
-            label(r"Miller and Koblitz \ (1985) \ proposed them; \ NIST's P-256 \ (2000); \ Bernstein's Curve25519 \ "
-                  r"(2006)", font_size=21, color=HEAD),
-            label(r"X25519: \ a Montgomery ladder, \ the same steps whatever the key: \ constant time by design",
-                  font_size=21, color=DATA),
-            label(rf"ours matches RFC 7748: \ \texttt{{{c['x25519_vector'][:16]}}}$\ldots$; \ and two parties agree: \ "
-                  rf"{'yes' if c['x25519_equal'] else 'no'}", font_size=21, color=YES),
-            label(r"almost every TLS connection today begins with X25519", font_size=21, color=GREY_A),
-        ).arrange(DOWN, buff=0.18).to_edge(DOWN, buff=0.35)
         with self.voiceover(
             "Why use curves at all? <bookmark mark='a'/> Because their keys are small. For the same security, RSA "
             "needs a three-thousand-bit modulus where a curve needs two hundred and fifty-six bits; at higher levels "
@@ -214,11 +191,12 @@ class Curves(WatchScene):
             "parties agree on a secret. <bookmark mark='f'/> Almost every TLS connection today begins with exactly "
             "this computation."
         ) as vo:
-            self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r) for r in tab], lag_ratio=0.3))
-            for mk, ln in zip("bcdef", lines):
-                vo.wait_until(mk)
-                self.play(FadeIn(ln))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.bars([(3072, r"3072", r"RSA bits", "#5AC8FA"), (256, r"256", r"curve bits", "#FF7A7A")], width=1.5, buff=1.6, size=48), r"the same safety, in a much smaller key"),
+                B.Panel(B.pair(B.crossed(pix.math(r"2 \times 3 \times 5")), h=3.2, w=6.0), r"no small factors to work with"),
+                B.Panel(B.then(B.named(B.pair(B.say_(r"1985", "#4CD98A")), r"Miller, Koblitz", size=40), B.named(B.pair(B.say_(r"2006", "#4CD98A")), r"Curve25519", size=40)), r"two inventors, one year"),
+                B.Panel(pix.over(pix.bits("1011"), pix.cells(["+", "+", "+", "+"], color="#5BC98C", side=0.9)), r"the same steps, whatever the key"),
+                B.Panel(B.pair(B.pic("two_docs"), B.say_(r"$=$", "#FF9F43"), B.pic("shield_check"), h=2.2, w=3.0, buff=0.6), r"ours agrees with the standard"),
+                B.Panel(B.pair(B.pic("browser"), B.pic("lock"), h=2.6, w=3.6, buff=0.7), r"nearly every secure page starts here"),
+            ])
         self.clear_scene()

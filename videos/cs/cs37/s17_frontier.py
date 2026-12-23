@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs37.common import (CCC, CCN, DATA, HEAD, KERN, LAM, NO, PART, YES, axes, grid_table, load, trace)
 
@@ -19,23 +23,6 @@ class Frontier(WatchScene):
         self.ask(r"Delay-based congestion control, noisy delays. \\ Can it guarantee fairness?", [r"yes", r"no"], 1,
                  say="Modern algorithms react to delay, and delays are noisy. Can such an algorithm guarantee fairness?",
                  reveal="No: a 2022 theorem shows it must starve someone, or keep long queues.")
-        head = label(r"Starvation \ (2022)", font_size=36).to_edge(UP, buff=0.3)
-        steps = VGroup(
-            wrapped_label(r"Modern algorithms want low delay, \ so they react to \textbf{delay}, \ not loss: \ "
-                          r"Vegas, \ FAST, \ Copa, \ BBR. \ In steady state each keeps the queueing delay within some "
-                          r"range $\delta(C)$ that depends on the link rate.", 12.4, font_size=24, color=WHITE),
-            wrapped_label(r"But not all delay is congestion: \ Wi-Fi and cellular links batch ACKs, \ schedulers "
-                          r"hold packets, \ routes differ by milliseconds. \ Call the bound on such "
-                          r"\textit{non-congestive} delay $D$.", 12.4, font_size=24, color=KERN),
-            wrapped_label(r"\textbf{Theorem} \ (Arun, Alizadeh and Balakrishnan). \ If $D > \delta$, \ then for "
-                          r"any such algorithm there is a network with two flows in which one gets an "
-                          r"\textit{arbitrarily small} share of the other's rate.", 12.4, font_size=25, color=NO),
-            wrapped_label(r"Idea: \ a flow cannot tell its own queue from noise it cannot see; \ add noise to one "
-                          r"flow's path and it believes the link is busier than it is, \ so it yields \ --- \ and "
-                          r"for delay-convergent rules, \ by as much as you like.", 12.4, font_size=24, color=GREY_A),
-            wrapped_label(r"So: \ low delay, \ high utilization, \ fairness under jitter: \ choose two.", 12.4,
-                          font_size=27, color=HEAD),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).next_to(head, DOWN, buff=0.5)
         with self.voiceover(
             "Half a century after the alternating bit, congestion control still has open questions, and in 2022 it "
             "acquired an impossibility theorem. <bookmark mark='a'/> To keep queues short, modern algorithms "
@@ -49,11 +36,15 @@ class Frontier(WatchScene):
             "noise to one flow's path, and it believes the link is busier than it is, and yields. "
             "<bookmark mark='e'/> Low delay, full use of the link, and fairness despite jitter: you can choose two."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, s in zip("abcde", steps):
-                vo.wait_until(mk)
-                self.play(FadeIn(s))
-        self.wait(0.6)
+            B.storyboard(self, vo, ["a", "But some delay", "c", "The reason is", "Add a little noise", "e"], [
+                B.Panel(B.pair(D.server_rack(2.2), B.say_(r"?", "#5AC8FA"), D.server_rack(2.2), h=2.2, w=3.0, buff=0.6), r"fifty years on, still open"),
+                B.Panel(B.then(B.pair(B.pic("clock")), B.pair(pix.over(*[pix.box(" ", "#5BA8FF", 20, 2.2, 0.55) for _ in range(3)], buff=0.12))), r"listen for delay, not for loss"),
+                B.Panel(B.pair(D.cell_tower(2.4), B.pic("clock"), B.say_(r"?", "#4CD98A"), h=2.2, w=3.0, buff=0.6), r"but Wi-Fi is late for its own reasons"),
+                B.Panel(B.bars([(95, r"95", r"one flow", "#B79CFF"), (5, r"5", r"the other", "#FF9F43")], width=1.5, buff=1.6, size=48), r"so one can starve (schematic)"),
+                B.Panel(B.pair(B.pic("clock"), B.say_(r"$=$", "#FF9F43"), B.say_(r"?", "#FF9F43"), h=2.2, w=3.0, buff=0.6), r"your own queue, or someone's Wi-Fi?"),
+                B.Panel(B.pair(D.person(2.2), B.pic("hand"), h=2.6, w=3.6, buff=0.7), r"a noisy path looks busy, so it gives way"),
+                B.Panel(B.pair(pix.box("low delay", "#5AC8FA", 40), pix.box("full use", "#4CD98A", 40), pix.box("fairness", "#FF9F43", 40), h=2.2, w=3.0, buff=0.6), r"choose two"),
+            ])
         self.clear_scene()
 
 

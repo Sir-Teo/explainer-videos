@@ -28,33 +28,15 @@ class Frontier(WatchScene):
                         right_narration="It doesn't, and in general it can't: finding the best equivalent program is undecidable. "
                                         "It applies rules that usually help.")
         self.clear_scene()
-        head = label(r"``Optimizing'' compilers do not optimize", font_size=34).to_edge(UP, buff=0.3)
-        pts = VGroup(
-            label(r"they apply rules that usually help; \ nothing says the result is the best", font_size=22,
-                  color=GREY_A),
-            label("exact semantic questions can be undecidable in an unbounded language", font_size=22, color=GREY_A),
-        ).arrange(DOWN, buff=0.2).next_to(head, DOWN, buff=0.5)
-        loop = VGroup(code(["simulate M silently;", "print(1);"], size=22, color=DATA),
-                      MathTex(r"\stackrel{?}{\equiv}", font_size=36, color=HEAD),
-                      code(["loop:  j loop"], size=22, color=YES)).arrange(
-                          RIGHT, buff=0.65).next_to(pts, DOWN, buff=0.45)
-        why = VGroup(
-            label(r"unbounded semantics: the left program prints if and only if $M$ halts", font_size=21, color=GREY_A),
-            label(r"equivalent to the silent loop if and only if $M$ never halts", font_size=21, color=GREY_A),
-            label(r"an exact equivalence decider would decide halting (Part 25)", font_size=22, color=NO),
-            label(r"``the full employment theorem for compiler writers''", font_size=22, color=HEAD),
-        ).arrange(DOWN, buff=0.2).next_to(loop, DOWN, buff=0.4)
         with self.voiceover("An optimizing compiler usually improves a program according to selected costs; it does not promise the best equivalent program. <bookmark mark='a'/> Even deciding whether a particular replacement is legal can be impossible in a general language with unbounded computation. <bookmark mark='b'/> Consider a program that simulates an arbitrary machine M and prints a character if M halts. A silent infinite loop has the same observable behavior precisely when M never halts. <bookmark mark='c'/> An always-correct decision procedure for that equivalence would decide halting. This argument needs the unbounded semantic model; a fixed finite-memory Pebble machine has a finite state space, even if exhaustive analysis is impractical. It also does not assume an optimizer chooses one canonical spelling among equally short programs. <bookmark mark='d'/> Appel's full-employment theme is that compiler improvement keeps confronting such limits. For small restricted instruction fragments, however, candidate search and proof can still be useful.") as vo:
-            self.play(FadeIn(head), run_time=0.5)
-            self.play(FadeIn(pts[0]), run_time=0.6)
-            vo.wait_until('a')
-            vo.wait_until('b')
-            self.play(FadeIn(pts[1]), FadeIn(loop), FadeIn(why[0]))
-            vo.wait_until('c')
-            self.play(FadeIn(why[1:3]))
-            vo.wait_until('d')
-            self.play(FadeIn(why[3]))
-        self.wait(0.3)
+            B.storyboard(self, vo, ["a", "b", "c", "Appel's", "For small restricted"], [
+                B.Panel(B.then(B.pair(B.pic("code_page")), B.pair(B.pic("code_page"))), r"better, not best"),
+                B.Panel(B.pair(B.pic("code_page"), B.say_(r"$=$", "#FF7A7A"), B.say_(r"?", "#FF7A7A"), h=2.2, w=3.0, buff=0.6), r"even “the same?” can be impossible"),
+                B.Panel(B.then(B.pair(pix.box("M", "#F6C453", 72, 1.8, 1.8)), B.pair(B.bubble(r"!", "#4CD98A", 60))), r"prints only if M halts"),
+                B.Panel(B.pair(pix.box("M", "#F6C453", 72, 1.8, 1.8), B.pic("hourglass"), B.say_(r"?", "#B79CFF"), h=2.2, w=3.0, buff=0.6), r"so the check would solve halting"),
+                B.Panel(B.pair(D.briefcase(2.4), B.say_(r"$\infty$", "#FF9F43"), h=2.6, w=3.6, buff=0.7), r"full employment for compiler writers"),
+                B.Panel(B.pair(B.pic("puzzle"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"small fragments can still be searched"),
+            ])
         self.clear_scene()
 
     def superopt(self):

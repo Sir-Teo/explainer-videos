@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs39.common import (DATA, HEAD, KERN, LAM, NO, PART, YES, axes, box, gantt, grid_table, load, trace)
 
@@ -187,19 +191,6 @@ class MapReduce(WatchScene):
         self.clear_scene()
 
     def beyond(self):
-        head = label(r"After MapReduce", font_size=36).to_edge(UP, buff=0.3)
-        lines = VGroup(
-            wrapped_label(r"\textbf{Spark} \ (Zaharia et al., 2012): \ resilient distributed datasets kept in memory; \ "
-                          r"a lost partition is recomputed from its \textbf{lineage}, \ the chain of transformations "
-                          r"that made it, \ instead of being replicated", 12.4, font_size=22, color=YES),
-            wrapped_label(r"\textbf{streaming} \ (Dataflow, \ Flink): \ unbounded input, \ windows by \textit{event} "
-                          r"time, \ \textbf{watermarks} that say ``no older events are coming'', \ and handling for the "
-                          r"late ones \ (Part 46)", 12.4, font_size=22, color=LAM),
-            wrapped_label(r"\textbf{exactly-once} state: \ periodic Chandy--Lamport snapshots of every operator \ "
-                          r"(Part 38), \ and replay of the input since the last one", 12.4, font_size=22, color=HEAD),
-            wrapped_label(r"the ideas that last: \ deterministic tasks, \ re-execution instead of replication, \ and "
-                          r"computation moved to the data", 12.4, font_size=22, color=WHITE),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).next_to(head, DOWN, buff=0.55)
         with self.voiceover(
             "MapReduce wrote everything to disk between stages, which made long pipelines slow. "
             "<bookmark mark='a'/> Matei Zaharia's Spark, in 2012, kept datasets in memory, and handled failure by "
@@ -212,11 +203,15 @@ class MapReduce(WatchScene):
             "that last are MapReduce's: deterministic tasks, recovery by re-execution, and computation moved to "
             "the data."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, l in zip("abcd", lines):
-                vo.wait_until(mk)
-                self.play(FadeIn(l))
-        self.wait(0.4)
+            B.storyboard(self, vo, ["a", "a lost piece is", "b", "with watermarks", "c", "d"], [
+                B.Panel(B.pair(B.pic("disc"), B.pic("hourglass"), h=2.6, w=3.6, buff=0.7), r"everything to disk, every time"),
+                B.Panel(B.pair(D.chip(1.6), pix.box("Spark, 2012", "#FF9F43", 52), h=2.6, w=3.6, buff=0.7), r"stay in memory instead"),
+                B.Panel(pix.graph({"1": (0, 0), "2": (2, 0), "3": (4, 0)}, ["12", "23"], directed=True, lit=("3",)), r"lost a piece? replay how it was made"),
+                B.Panel(B.pair(B.pic("river"), pix.cells(["", "", ""], lit=(1,), side=1.0), h=2.6, w=3.6, buff=0.7), r"input that never ends, cut in windows"),
+                B.Panel(B.pair(B.pic("clock"), B.pic("envelope"), h=2.6, w=3.6, buff=0.7), r"and a rule for the late ones"),
+                B.Panel(B.pair(D.film_roll(2.0), B.pic("repeat"), h=2.6, w=3.6, buff=0.7), r"snapshots, and replay after a crash"),
+                B.Panel(B.pair(B.pic("repeat"), D.truck(2.4), D.server_rack(2.2), h=2.2, w=3.0, buff=0.6), r"what lasted: redo it, and move the work to the data"),
+            ])
         self.clear_scene()
         self.checkpoint(
             [(r"Why does two-phase commit block?", r"Yes-voters can't decide without the coordinator"),

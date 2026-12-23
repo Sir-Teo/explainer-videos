@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 import numpy as np
 
 from explainer.cs import *  # noqa: F403
@@ -24,21 +28,6 @@ class Wilkinson(WatchScene):
                         right_narration="Sometimes that works. But if the problem itself is ill conditioned, every extra bit "
                                         "buys you almost nothing. The cure is a better formulation.")
         self.clear_scene()
-        head = label(r"Two different questions", font_size=38).to_edge(UP, buff=0.35)
-        cond = VGroup(label(r"conditioning: \ a property of the \textit{problem}", font_size=30, color=HEAD),
-                      MathTex(r"\kappa = \frac{|\Delta f| / |f|}{|\Delta x| / |x|}", font_size=40, color=CODE),
-                      label(r"how much a small change in the input \\ can change the exact answer", font_size=24,
-                            color=GREY_A)).arrange(DOWN, buff=0.25).move_to(LEFT * 3.4 + UP * 0.6)
-        stab = VGroup(label(r"stability: \ a property of the \textit{algorithm}", font_size=30, color=YES),
-                      MathTex(r"\hat f(x) = f(x + \Delta x), \ \ |\Delta x| \lesssim u\,|x|", font_size=34, color=CODE),
-                      label(r"backward stable: \ the exact answer \\ to a slightly different question", font_size=24,
-                            color=GREY_A)).arrange(DOWN, buff=0.25).move_to(RIGHT * 3.4 + UP * 0.6)
-        rule = MathTex(r"\text{error} \;\lesssim\; \kappa \times u", font_size=46, color=NO).move_to(DOWN * 2.0)
-        ex = VGroup(
-            MathTex(r"f=\frac{1-\cos x}{x^2}:\quad \kappa=|x\cot(x/2)-2|\sim x^2/6\to0",
-                    font_size=28, color=YES),
-            note(r"near zero: a well-conditioned problem, \ an unstable formula", font_size=22),
-        ).arrange(DOWN, buff=0.15).next_to(rule, DOWN, buff=0.25)
         with self.voiceover(
             "When a computed answer is wrong, there are two different suspects. <bookmark mark='a'/> The first is the "
             "problem itself. Its condition number measures how much a small relative change in the input can change "
@@ -50,14 +39,14 @@ class Wilkinson(WatchScene):
             "x over two, minus two. Near zero it is about x squared over six, tending to zero. The problem is "
             "well conditioned there; the naive formula is unstable. Rewriting it restores accuracy. But if the problem itself is ill conditioned, no algorithm can recover information already lost in the input. James Wilkinson found that out, painfully, in 1959."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(cond))
-            vo.wait_until("a")
-            self.play(Indicate(cond, scale_factor=1.03))
-            vo.wait_until("b")
-            self.play(FadeIn(stab, lag_ratio=0.2))
-            vo.wait_until("c")
-            self.play(Write(rule), FadeIn(ex))
-        self.wait(0.3)
+            B.storyboard(self, vo, ["a", "b", "c", "For chapter eleven's", "But if the problem"], [
+                B.Panel(B.pair(B.say_(r"?", "#5AC8FA"), B.pic("seal"), B.say_(r"?", "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"two suspects"),
+                B.Panel(B.pair(B.pic("seal"), pix.math("a - b"), h=2.6, w=3.6, buff=0.7), r"one: the problem itself"),
+                B.Panel(B.pair(B.pic("two_docs"), pix.math("+\,u"), h=2.6, w=3.6, buff=0.7), r"two: the algorithm"),
+                B.Panel(pix.math(r"\text{error} \approx \kappa \, u"), r"together"),
+                B.Panel(B.pair(pix.math(r"\frac{1-\cos x}{x^2}"), B.pic("separator"), h=2.6, w=3.6, buff=0.7), r"chapter eleven: a good problem, a bad formula"),
+                B.Panel(B.pair(B.crossed(B.pic("shield_check")), pix.math(r"\kappa \gg 1"), h=2.6, w=3.6, buff=0.7), r"a bad problem: nothing can save it"),
+            ])
         self.clear_scene()
 
     # ------------------------------------------------------------------

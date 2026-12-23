@@ -73,21 +73,6 @@ class Frontier(WatchScene):
                  r"its outputs equal a clean build's"], 1,
                  say="What does it mean for an incremental build to be correct?",
                  reveal="Its outputs are exactly what a clean build would produce.")
-        head = label(r"Builds you can trust", font_size=36).to_edge(UP, buff=0.3)
-        lines = VGroup(
-            wrapped_label(r"\textbf{correctness}: \ after an incremental build, \ the outputs equal those of a clean "
-                          r"build; \ \textbf{minimality}: \ nothing ran that did not need to \ (Mokhov et al.)", 12.4,
-                          font_size=23, color=YES),
-            wrapped_label(r"both fail when declared dependencies are wrong: \ tools now trace every file a task "
-                          r"actually reads \ (forward builds, \ Rattle, \ 2020) \ instead of trusting the declaration",
-                          12.4, font_size=23, color=HEAD),
-            wrapped_label(r"\textbf{complete version solving}: \ resolvers that find a solution whenever one exists, "
-                          r"\ prove none exists otherwise, \ and explain why \ --- \ at the speed of a greedy guess",
-                          12.4, font_size=23, color=DATA),
-            wrapped_label(r"\textbf{reproducibility at scale}: \ Debian and NixOS rebuild most packages "
-                          r"bit-for-bit; \ the remaining few percent are a long tail of compilers, \ archives and "
-                          r"clocks", 12.4, font_size=23, color=LAM),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).next_to(head, DOWN, buff=0.55)
         with self.voiceover(
             "Build systems have their own correctness questions. <bookmark mark='a'/> An incremental build is "
             "correct if its outputs equal those of a clean build, and minimal if nothing ran that did not need to. "
@@ -99,11 +84,14 @@ class Frontier(WatchScene):
             "most of their packages bit for bit, and the last few percent are a long tail of compilers, archive "
             "formats and clocks."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, l in zip("abcd", lines):
-                vo.wait_until(mk)
-                self.play(FadeIn(l))
-        self.wait(0.4)
+            B.storyboard(self, vo, ["a", "b", "c", "d", "and the last few"], [
+                B.Panel(B.pair(D.gear(0.8), B.say_(r"?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"is the build right?"),
+                B.Panel(B.pair(B.pic("two_docs"), B.say_(r"$=$", "#FF7A7A"), B.pic("shield_check"), h=2.2, w=3.0, buff=0.6), r"same as from scratch, with no wasted work"),
+                B.Panel(B.pair(D.magnifier(), D.folder(2.2), h=2.6, w=3.6, buff=0.7), r"don't trust the list: watch what's read"),
+                B.Panel(B.pair(B.pic("puzzle"), B.say_(r"?", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"find versions that fit, or prove none do"),
+                B.Panel(B.pair(B.pic("two_docs"), B.say_(r"$=$", "#FF9F43"), pix.bits("0110"), h=2.2, w=3.0, buff=0.6), r"rebuild it, bit for bit"),
+                B.Panel(B.pair(B.pic("clock"), D.folder(2.2), h=2.6, w=3.6, buff=0.7), r"the last few percent: clocks and formats"),
+            ])
         self.clear_scene()
 
     def open(self):

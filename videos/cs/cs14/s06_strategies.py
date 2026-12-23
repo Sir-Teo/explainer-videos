@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs14.common import CODE, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, grid_table, load, mono, region
 
@@ -132,26 +135,12 @@ class Strategies(WatchScene):
         self.clear_scene()
 
     def theorem(self):
-        head = label(r"The standardization theorem", font_size=36).to_edge(UP, buff=0.3)
-        thm = label(r"if a term has a normal form, \ normal order reaches it \ (Curry and Feys, \ 1958)",
-                    font_size=26, color=HEAD).next_to(head, DOWN, buff=0.6)
-        pts = VGroup(
-            label(r"so normal order is the safe strategy: \ it never misses an answer that exists", font_size=23,
-                  color=GREY_A),
-            label(r"but it may be slow, \ and real languages choose speed: \ call-by-value", font_size=23,
-                  color=GREY_A),
-            label(r"and whichever path finds a normal form, \ they all find the \textit{same} one: \ chapter 6",
-                  font_size=23, color=YES),
-        ).arrange(DOWN, buff=0.3).next_to(thm, DOWN, buff=0.6)
         with self.voiceover("One theorem settles which strategy is safest. <bookmark mark='a'/> If a term has a normal form at all, normal order will reach it. Curry and Feys proved this standardization theorem in 1958. <bookmark mark='b'/> So normal order never misses an answer that exists. It may waste work, and real languages mostly choose call-by-value for speed and predictability, accepting that some programs loop that need not. <bookmark mark='c'/> But could two strategies find different answers? That is the subject of the next chapter.") as vo:
-            self.play(FadeIn(head), run_time=0.5)
-            self.play(FadeIn(thm), run_time=0.6)
-            vo.wait_until('a')
-            vo.wait_until('b')
-            self.play(FadeIn(pts[:2]))
-            vo.wait_until('c')
-            self.play(FadeIn(pts[2]))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.then(B.pair(B.pic("two_paths")), B.pair(B.pic("target"))), r"if an answer exists, normal order finds it"),
+                B.Panel(B.pair(B.pic("hourglass"), D.chip(1.6), h=2.6, w=3.6, buff=0.7), r"but it wastes work, so languages choose speed"),
+                B.Panel(B.then(B.pair(B.pic("two_paths")), B.pair(B.say_(r"?", "#4CD98A"))), r"could two paths end in different places?"),
+            ])
         self.clear_scene()
         self.checkpoint(
             [(r"How do Church numerals represent $n$?", r"Apply $f$ to $x$, $n$ times"),

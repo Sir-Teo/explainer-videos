@@ -28,27 +28,21 @@ class Outro(WatchScene):
         end_screen(self)
 
     def act11(self):
-        head = label(r"Act XI, \ the research frontier", font_size=36).to_edge(UP, buff=0.3)
-        rows = VGroup()
-        for n, t, d, c in ((56, r"Spectral Graphs and Expanders", r"eigenvalues that know a graph", HEAD),
-                           (57, r"Learning Theory", r"when learning is possible", YES),
-                           (58, r"Semantics", r"what a program means", DATA),
-                           (59, r"Distributed Computing Theory", r"what many processes can compute", LAM),
-                           (60, r"Domain-Specific Hardware", r"machines built for one job", KERN),
-                           (61, r"Doing Research", r"how results are made", NO)):
-            rows.add(VGroup(label(rf"{n}", font_size=28, color=c), label(t, font_size=26, color=WHITE),
-                            label(d, font_size=21, color=GREY_A)).arrange(RIGHT, buff=0.4))
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to(DOWN * 0.2)
         with self.voiceover(
             "The last act went past the degree, to the first year of research. <bookmark mark='a'/> Eigenvalues that "
             "know a graph's shape; theorems about when learning is possible; three meanings for every program; the "
             "limits of what distributed processes can compute; hardware built for a single job; and, in this part, "
             "the methods by which every result in the series was made."
         ) as vo:
-            self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in rows], lag_ratio=0.35), run_time=4)
-        self.wait(0.5)
+            B.storyboard(self, vo, ["The last act", "Eigenvalues that know", "theorems about when", "three meanings", "the limits of what", "hardware built for", "and, in this"], [
+                B.Panel(D.mortarboard(2.6), r"past the degree"),
+                B.Panel(B.pair(pix.ring(6, chords=[(0, 3), (1, 4)]), B.say_(r"$\lambda$", "#FF7A7A"), h=2.6, w=3.6, buff=0.7), r"a graph's shape, in a few numbers"),
+                B.Panel(B.pair(D.neural_net(3.0), B.say_(r"?", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"when can a machine learn?"),
+                B.Panel(B.row(B.pic("code_page"), B.named(B.pair(B.say_(r"3", "#B79CFF")), r"meanings", size=40), buff=0.9), r"what a program means"),
+                B.Panel(B.pair(D.server_rack(2.2), B.crossed(B.pic("speech")), D.server_rack(2.2), h=2.2, w=3.0, buff=0.6), r"what machines can't agree on"),
+                B.Panel(B.pair(D.chip(1.8), B.pic("target"), h=2.6, w=3.6, buff=0.7), r"a chip for one job"),
+                B.Panel(B.pair(D.magnifier(), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"and how we know"),
+            ])
         self.clear_scene()
         self.checkpoint(
             [(r"What makes a claim credible?", r"Evidence matched to it, and others able to check"),

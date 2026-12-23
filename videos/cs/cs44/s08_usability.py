@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import random
 
 import numpy as np
@@ -22,32 +25,6 @@ class Usability(WatchScene):
                                    (1993, r"Nielsen and Landauer")), part=PART, said="Chapter seven. Evaluating usability.")
 
     def heuristics(self):
-        head = label(r"Nielsen's ten heuristics \ (1994)", font_size=36).to_edge(UP, buff=0.3)
-        items = [r"visibility of system status", r"match between system and the real world",
-                 r"user control and freedom", r"consistency and standards", r"error prevention",
-                 r"recognition rather than recall", r"flexibility and efficiency of use",
-                 r"aesthetic and minimalist design", r"help users recognize, \ diagnose and recover from errors",
-                 r"help and documentation"]
-        cells = VGroup()
-        for k, t in enumerate(items):
-            num = label(f"{k + 1}", font_size=24, color=HEAD)
-            txt = label(t, font_size=24, color=WHITE)
-            cells.add(VGroup(num, txt).arrange(RIGHT, buff=0.2))
-        left = VGroup(*cells[:5]).arrange(DOWN, aligned_edge=LEFT, buff=0.5)
-        right = VGroup(*cells[5:]).arrange(DOWN, aligned_edge=LEFT, buff=0.5)
-        for col in (left, right):
-            for c in col:
-                c[0].set_x(col[0][0].get_x())
-        cols = VGroup(left, right).arrange(RIGHT, buff=0.7, aligned_edge=UP).next_to(head, DOWN, buff=0.5)
-        if cols.width > 12.8:
-            cols.width = 12.8
-        lines = VGroup(
-            wrapped_label(r"\textbf{heuristic evaluation} \ (Nielsen and Molich, \ 1990): \ a few evaluators each "
-                          r"inspect the design against the list, \ alone, \ then pool what they found", 12.4,
-                          font_size=20, color=YES),
-            wrapped_label(r"cheap and fast, \ but it finds what experts expect; \ watching real users finds what "
-                          r"they do not", 12.4, font_size=20, color=NO),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.22).to_edge(DOWN, buff=0.45)
         with self.voiceover(
             "How do you find out what is wrong with a design before your users do? The cheapest way is to inspect "
             "it. <bookmark mark='a'/> In 1994 Jakob Nielsen distilled ten rules of thumb from hundreds of usability "
@@ -57,14 +34,14 @@ class Usability(WatchScene):
             "on their own, then pool what they found. <bookmark mark='c'/> It is fast and cheap. But it finds the "
             "problems experts expect, and real people find others."
         ) as vo:
-            self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(c, shift=RIGHT * 0.2) for c in cells], lag_ratio=0.25), run_time=4)
-            vo.wait_until("b")
-            self.play(FadeIn(lines[0]))
-            vo.wait_until("c")
-            self.play(FadeIn(lines[1]))
-        self.wait(0.4)
+            B.storyboard(self, vo, ["a", "show people what", "prevent errors", "b", "c"], [
+                B.Panel(B.pair(D.magnifier(), B.pic("browser"), h=2.6, w=3.6, buff=0.7), r"find the trouble before your users do"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"10", "#FF7A7A")), r"rules", size=40), B.named(B.pair(B.say_(r"1994", "#FF7A7A")), r"Jakob Nielsen", size=40), buff=0.9), r"a checklist for screens"),
+                B.Panel(B.pair(B.pic("gauge_face"), B.pic("speech"), B.pic("repeat"), h=2.2, w=3.0, buff=0.6), r"show what's happening; speak plainly; allow undo"),
+                B.Panel(B.pair(B.pic("stop_sign"), B.pic("eye"), h=2.6, w=3.6, buff=0.7), r"prevent mistakes; show, don't make them remember"),
+                B.Panel(B.then(B.pair(B.people(3, "#FF9F43")), B.pair(B.pic("exam"))), r"a few people, each alone, then together"),
+                B.Panel(B.pair(D.person(2.2), B.say_(r"?", "#48D6C8"), h=2.6, w=3.6, buff=0.7), r"cheap; but real people find other things"),
+            ])
         self.clear_scene()
 
     def thinkaloud(self):

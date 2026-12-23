@@ -37,6 +37,9 @@ class Collapse(WatchScene):
         why = wrapped_label(r"every TCP sent a full window as fast as the receiver allowed; \ queues overflowed; \ "
                             r"timers, \ blind to queueing, \ fired; \ the links filled with \textbf{copies} of "
                             r"packets that were not lost", 12.4, font_size=21, color=KERN).to_edge(DOWN, buff=0.4)
+        packets = VGroup(*[Square(0.26, stroke_width=0, fill_color=DATA, fill_opacity=1).move_to([-3.6 + 0.4235 * k, 1.0, 0])
+                           for k in range(18)])
+        first, rest = packets[::3], VGroup(*[p for k, p in enumerate(packets) if k % 3])
         with self.voiceover(
             "In October 1986, the link between the Lawrence Berkeley Laboratory and the University of California "
             "at Berkeley, four hundred yards and three routers apart, normally carried thirty-two kilobits a "
@@ -53,7 +56,11 @@ class Collapse(WatchScene):
             vo.wait_until("a")
             self.play(FadeIn(after), FadeIn(ratio))
             vo.wait_until("b")
-            self.play(FadeIn(why))
+            self.play(FadeIn(why), LaggedStart(*[FadeIn(p, shift=RIGHT * 0.3) for p in first], lag_ratio=0.2))
+            vo.wait_until("Queues in the routers")
+            self.play(LaggedStart(*[FadeIn(p, shift=RIGHT * 0.2) for p in rest], lag_ratio=0.12), run_time=2.0)
+            vo.wait_until("And the links filled")
+            self.play(LaggedStart(*[p.animate.set_fill(NO) for p in rest], lag_ratio=0.12), run_time=2.0)
         self.wait(0.4)
         self.clear_scene()
 

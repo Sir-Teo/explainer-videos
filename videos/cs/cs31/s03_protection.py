@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs31.common import (BG, DATA, HEAD, KERN, LAM, NO, PART, YES, grid_table, load, mono)
 
@@ -15,25 +19,6 @@ class Protection(WatchScene):
         self.chapter(2, r"Protection: \ the mode bit", r"What stops one program from wrecking another?", lit=(1961, 1964), extra=((1961, r"CTSS"), (1964, r"System/360: \ supervisor state")), part=PART, said="Chapter two. Protection, and the mode bit.")
 
     def danger(self):
-        p = load("protect")
-        head = label(r"Three ways to ruin everyone's day", font_size=36).to_edge(UP, buff=0.3)
-        rows = VGroup()
-        for code_, what, color in (
-                ("halt", r"an instruction: \ stop the machine, \ or reprogram its devices", NO),
-                ("sw   t1, 0x100(zero)", r"memory: \ overwrite the kernel, \ or another program", HEAD),
-                ("loop: j loop", r"time: \ never give the processor back", LAM)):
-            rows.add(VGroup(mono(code_, 26, color), label(what, font_size=26, color=WHITE)))
-        for r in rows:
-            r[1].next_to(r[0], RIGHT, buff=0.5)
-            r[1].shift(RIGHT * (4.8 - r[0].width))
-        rows.arrange(DOWN, buff=0.6, aligned_edge=LEFT).next_to(head, DOWN, buff=0.8)
-        lines = VGroup(
-            label(rf"on the bare Pebble of Parts 6--30, \ a program's \texttt{{halt}} ends everything: \ the machine "
-                  rf"stopped after {p['bare_halted_at']} instructions", font_size=21, color=NO),
-            label(r"so three things must be taken away from programs: \ some \textbf{instructions}, \ most of "
-                  r"\textbf{memory}, \ and control of \textbf{time}", font_size=21, color=YES),
-            label(r"and the kernel must be the only way to get them back", font_size=21, color=HEAD),
-        ).arrange(DOWN, buff=0.2).next_to(rows, DOWN, buff=0.9)
         with self.voiceover(
             "Before time-sharing, the one program running owned the machine, and could do anything. With several "
             "programs at once, any one of them can ruin everybody's day, in three ways. <bookmark mark='a'/> By an "
@@ -44,14 +29,15 @@ class Protection(WatchScene):
             "ordinary programs: some instructions, most of memory, and control of time. <bookmark mark='f'/> And "
             "there must be exactly one way to ask for them back, through the kernel."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, r in zip("abc", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=RIGHT * 0.1))
-            for mk, ln in zip("def", lines):
-                vo.wait_until(mk)
-                self.play(FadeIn(ln))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.pair(B.pic("code_page"), D.laptop(2.4), h=2.6, w=3.6, buff=0.7), r"one program, alone, can do anything"),
+                B.Panel(pix.mono("halt", "#FF7A7A", 80), r"one: a bad instruction"),
+                B.Panel(B.pair(pix.cells(["K", "K", "", "A"], lit=(0,), hue="#F25F5C", side=1.2, size=56), B.pic("hand"), h=2.6, w=3.6, buff=0.7), r"two: another's memory"),
+                B.Panel(B.pair(B.pic("repeat"), B.pic("hourglass"), h=2.6, w=3.6, buff=0.7), r"three: never giving the machine back"),
+                B.Panel(B.then(B.pair(pix.mono("halt", "#FF7A7A", 80)), B.pair(B.crossed(D.laptop(2.4)))), r"on our Pebble, one halt stops everyone"),
+                B.Panel(B.pair(B.pic("lock"), pix.box("instructions", "#5AC8FA", 40), pix.box("memory", "#4CD98A", 40), pix.box("time", "#FF9F43", 40), h=1.9, w=2.4), r"so the hardware takes three things away"),
+                B.Panel(B.pair(B.door(), pix.box("kernel", "#5BA8FF", 60), h=2.6, w=3.6, buff=0.7), r"and leaves one door"),
+            ])
         self.clear_scene()
 
     def hardware(self):

@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 import numpy as np
 
 from explainer.cs import *  # noqa: F403
@@ -163,22 +167,6 @@ class Hardware(WatchScene):
         self.clear_scene()
 
     def lesson(self):
-        head = label(r"The abstraction leaked", font_size=36).to_edge(UP, buff=0.3)
-        promise = VGroup(
-            label(r"the promise", font_size=24, color=YES),
-            wrapped_label(r"``memory holds what you wrote''; \ ``rolled-back work leaves no trace''; \ ``the answer "
-                          r"is all you learn''", 5.8, font_size=19, color=GREY_A)).arrange(DOWN, buff=0.2)
-        leak = VGroup(
-            label(r"the leak", font_size=24, color=NO),
-            wrapped_label(r"the physics underneath \ --- \ charge, \ timing, \ shared state \ --- \ shows through "
-                          r"the layer above", 5.8, font_size=19, color=GREY_A)).arrange(DOWN, buff=0.2)
-        VGroup(promise, leak).arrange(RIGHT, buff=0.9).next_to(head, DOWN, buff=0.6)
-        foot = VGroup(
-            wrapped_label(r"mitigations are not free: \ a speculation barrier or an extra refresh costs real "
-                          r"performance \ --- \ the roofline of Part 9 moves", 12.6, font_size=21, color=HEAD),
-            wrapped_label(r"the modern answer: \ a \textbf{hardware--software contract} that says exactly what the "
-                          r"layer below promises not to leak", 12.6, font_size=21, color=WHITE),
-        ).arrange(DOWN, buff=0.3).next_to(VGroup(promise, leak), DOWN, buff=1.0)
         with self.voiceover(
             "Step back, because these share one shape, and it is the thread of the whole series. "
             "<bookmark mark='a'/> Every layer makes a promise so the layer above need not look down. Memory holds "
@@ -190,16 +178,13 @@ class Hardware(WatchScene):
             "contract between hardware and software that states exactly what the layer below promises not to leak, "
             "so the layer above can finally rely on it."
         ) as vo:
-            self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(FadeIn(promise))
-            vo.wait_until("b")
-            self.play(FadeIn(leak))
-            vo.wait_until("c")
-            self.play(FadeIn(foot[0]))
-            vo.wait_until("d")
-            self.play(FadeIn(foot[1]))
-        self.wait(0.4)
+            B.storyboard(self, vo, ["Every layer makes", "b", "c", "d"], [
+                B.Panel(pix.over(*[pix.box(t, c, 36, 4.2, 0.7) for t, c in (("program", "#5AC8FA"), ("system", "#4CD98A"), ("chip", "#FF9F43"))], buff=0.12), r"one shape under them all"),
+                B.Panel(B.pair(B.pic("hand"), pix.box("promise", "#F6C453", 60), h=2.6, w=3.6, buff=0.7), r"each layer makes a promise"),
+                B.Panel(B.pair(D.battery(2.2), B.pic("clock"), B.pic("speaker"), h=2.2, w=3.0, buff=0.6), r"but physics shows through"),
+                B.Panel(B.pair(B.pic("shield_check"), B.pic("hourglass"), h=2.6, w=3.6, buff=0.7), r"every fix costs speed"),
+                B.Panel(B.pair(D.lease(2.0), D.chip(1.6), h=2.6, w=3.6, buff=0.7), r"write down what may leak"),
+            ])
         self.clear_scene()
         self.checkpoint(
             [(r"What does return-oriented programming defeat?", r"W xor X: it reuses existing code"),

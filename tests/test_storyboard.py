@@ -51,7 +51,8 @@ def test_every_storyboard_has_a_picture_for_each_bookmark_it_names():
             assert all(named), where
         else:       # the words each panel comes in on, said in this order
             words = re.sub(r"<bookmark[^>]*/>", " ", said).split()
-            at = [find_words(m, words) for m in marks]
+            at = [len(re.sub(r"<bookmark[^>]*/>", " ", said.split(f"<bookmark mark='{m}'/>")[0]).split()) if ok
+                  else find_words(m, words) for m, ok in zip(marks, named)]
             assert at == sorted(at), where
 
 

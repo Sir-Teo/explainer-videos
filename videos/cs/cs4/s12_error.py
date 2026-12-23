@@ -149,22 +149,6 @@ class Error(WatchScene):
 
     # ------------------------------------------------------------------
     def patriot(self):
-        p = load("error")["patriot"]
-        head = label(r"Dhahran, \ 25 February 1991", font_size=38).to_edge(UP, buff=0.35)
-        steps = VGroup(
-            label(r"the clock counted tenths of a second, \ as an integer", font_size=26, color=GREY_A),
-            label(r"times in seconds: \ the count $\times$ 0.1, \ held in a 24-bit fixed-point register", font_size=26,
-                  color=GREY_A),
-            MathTex(r"0.1 = 0.00011001100110011001100\,1100\ldots_2 \ \to \ 0.00011001100110011001100_2", font_size=30,
-                    color=CODE),
-            MathTex(rf"\text{{error per tick}} = {sci(p['per_tick'])}\ \text{{s}}", font_size=32, color=NO),
-            MathTex(rf"\times\, {p['hours']}\text{{ hours}} \times 36{{,}}000 \text{{ ticks/hour}} = {p['drift']:.2f}\ "
-                    r"\text{s}", font_size=32, color=NO),
-            label(rf"a Scud travels {p['scud']:,} m/s: \ the radar's tracking window was off by more than half a "
-                  r"kilometre", font_size=26, color=HEAD),
-        ).arrange(DOWN, buff=0.28).move_to(DOWN * 0.1)
-        foot = note(r"the system missed the missile; \ 28 soldiers died. \ Corrected software reached Dhahran the next "
-                    r"day \ (GAO report IMTEC-92-26)", font_size=22).to_edge(DOWN, buff=0.3)
         with self.voiceover(
             "In the Gulf War, a Patriot missile battery in Dhahran had been running for about a hundred hours. "
             "<bookmark mark='a'/> Its clock counted tenths of a second as an integer, and to get time in seconds the "
@@ -176,15 +160,12 @@ class Error(WatchScene):
             "twenty-fifth of February 1991 the battery failed to intercept a Scud, and twenty-eight soldiers were "
             "killed. The corrected software, already on its way, arrived the next day."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(VGroup(steps[0], steps[1])))
-            vo.wait_until("a")
-            self.play(Indicate(VGroup(steps[0], steps[1]), scale_factor=1.03))
-            vo.wait_until("b")
-            self.play(FadeIn(steps[2]), FadeIn(steps[3]))
-            vo.wait_until("c")
-            self.play(FadeIn(steps[4]), FadeIn(steps[5]))
-            vo.wait_until("d")
-            self.play(FadeIn(foot))
-        self.wait(0.3)
+            B.storyboard(self, vo, ["a", "b", "c", "On the twenty-fifth"], [
+                B.Panel(B.row(B.pic("radar"), B.named(B.pair(B.say_(r"100", "#5AC8FA")), r"hours", size=40), buff=0.9), r"a radar left running"),
+                B.Panel(B.pair(pix.math(r"\times\, 0.1"), B.pic("clock"), h=2.6, w=3.6, buff=0.7), r"ten ticks a second, each times a tenth"),
+                B.Panel(pix.mono("0.0001100110011...", "#FF7A7A", 64), r"a tenth never ends in binary"),
+                B.Panel(B.then(B.pair(B.pic("clock")), B.named(B.pair(B.say_(r"$\tfrac13$", "#B79CFF")), r"second slow", size=40), B.pair(B.crossed(B.pic("radar")))), r"so it looks in the wrong place"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"28", "#FF9F43")), r"soldiers killed", size=40), B.pic("calendar"), buff=0.9), r"25 February 1991"),
+            ])
         self.clear_scene()
 

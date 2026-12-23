@@ -78,24 +78,6 @@ class Lattices(WatchScene):
                  r"no: lattice reduction broke it"], 1,
                  say="Merkle and Hellman proposed knapsack encryption in 1978. Did it survive?",
                  reveal="No. Shamir broke it in 1982, and lattice reduction breaks its variants.")
-        L = load("lattices")
-        head = label(r"LLL as a weapon", font_size=34).to_edge(UP, buff=0.3)
-        pub = ", ".join(f"{x:,}" for x in L["knap_pub"]).replace(",", "{,}")
-        lines = VGroup(
-            label(r"Merkle and Hellman \ (1978): \ encrypt bits as a subset sum of public weights", font_size=22,
-                  color=WHITE),
-            label(rf"public weights: \ {pub}, \ $\ldots$ \ ({L['knap_n']} of them)", font_size=20, color=GREY_A),
-            label(r"the trapdoor: \ a hidden easy sequence, \ disguised by multiplying mod $q$", font_size=22,
-                  color=HEAD),
-            label(r"Shamir \ (1982): \ broken; \ Lagarias and Odlyzko: \ the message is a short vector in a lattice",
-                  font_size=22, color=NO),
-            label(rf"our LLL finds it: \ all {L['knap_n']} bits correct \ ({L['lll_s']:.0f} s, \ exact arithmetic "
-                  r"in Python)", font_size=22, color=NO),
-            label(r"also chapter 10's biased nonces, \ and Coppersmith's attacks on small RSA exponents", font_size=22,
-                  color=GREY_A),
-            label(r"so lattice cryptography must stay \textbf{far} beyond what LLL and its successors \ (BKZ) \ "
-                  r"reach", font_size=22, color=YES),
-        ).arrange(DOWN, buff=0.24).next_to(head, DOWN, buff=0.55)
         with self.voiceover(
             "LLL first appeared in cryptography as a weapon. <bookmark mark='a'/> In 1978 Merkle and Hellman proposed "
             "encrypting a string of bits as the sum of a subset of public weights. <bookmark mark='b'/> Here are some "
@@ -107,11 +89,16 @@ class Lattices(WatchScene):
             "mark='g'/> So lattice-based schemes must choose parameters far beyond the reach of LLL and its stronger "
             "successors."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, ln in zip("abcdefg", lines):
-                vo.wait_until(mk)
-                self.play(FadeIn(ln, shift=RIGHT * 0.1))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcdefg", [
+                B.Panel(B.pair(D.gavel(), B.pic("lock"), h=2.6, w=3.6, buff=0.7), r"first, a way to break things"),
+                B.Panel(B.then(B.pair(pix.bits("10110")), B.pair(D.scales(2.4))), r"1978: hide the bits in a sum of weights"),
+                B.Panel(B.row(B.pic("weights"), B.named(B.pair(B.say_(r"20", "#4CD98A")), r"public weights", size=40), buff=0.9), r"ours"),
+                B.Panel(B.then(B.pair(pix.cells(["1", "2", "4", "8"], color="#5BC98C")), B.pair(B.pic("shuffle"))), r"an easy puzzle in disguise"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"1982", "#FF9F43")), r"Shamir", size=40), B.pic("chain_break"), buff=0.9), r"broken within four years"),
+                B.Panel(B.then(B.pair(pix.graph({(i, j): (1.1 * i + 0.35 * j, 0.9 * j) for i in range(5) for j in range(4)}, [((1, 1), (2, 1))], directed=True, lit=((1, 1), (2, 1)), hot=[((1, 1), (2, 1))], r=0.13, names={(i, j): "" for i in range(5) for j in range(4)})), B.pair(pix.bits("10110"))), r"the shortest arrow spells the message"),
+                B.Panel(B.pair(pix.box("ECDSA", "#FF7A7A", 52), pix.box("RSA", "#FF7A7A", 52), h=2.6, w=3.6, buff=0.7), r"the same tool breaks careless keys"),
+                B.Panel(B.pair(pix.box("safe size", "#5BC98C", 60), B.pic("ruler"), h=2.6, w=3.6, buff=0.7), r"so new schemes stay far out of its reach"),
+            ])
         self.clear_scene()
 
     def lwe(self):

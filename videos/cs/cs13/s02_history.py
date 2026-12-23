@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs13.common import CODE, COST, CTRL, DATA, FUNC, HEAD, NO, PART, YES, code, load, region
 
@@ -15,41 +19,16 @@ class History(WatchScene):
         self.chapter(1, r"FORTRAN, and the shape of a compiler", r"Can a program write code as good as ours?", lit=(1952, 1957), part=PART, said="Chapter one. FORTRAN, and the shape of a compiler.")
 
     def fortran(self):
-        head = label(r"Automatic programming, \ 1952--1957", font_size=36).to_edge(UP, buff=0.35)
-        a0 = VGroup(label(r"1952: \ Grace Hopper's A-0", font_size=27, color=DATA),
-                    label(r"subroutines from a library, \ stitched together by call number", font_size=22,
-                          color=GREY_A)).arrange(DOWN, aligned_edge=LEFT, buff=0.1)
-        doubt = VGroup(label(r"the general view", font_size=27, color=NO),
-                       label(r"``automatic'' code would be far too slow; \ real programmers write machine code",
-                             font_size=22, color=GREY_A)).arrange(DOWN, aligned_edge=LEFT, buff=0.1)
-        ft = VGroup(label(r"1954--1957: \ John Backus's team at IBM, \ FORTRAN for the 704", font_size=27,
-                          color=YES),
-                    label(r"delivered April 1957, \ about 18 person-years of work", font_size=22, color=GREY_A),
-                    label(r"it simulated the program's flow to guess which loops ran most, \ and gave them the "
-                          r"704's three index registers", font_size=22, color=GREY_A)).arrange(
-            DOWN, aligned_edge=LEFT, buff=0.1)
-        col = VGroup(a0, doubt, ft).arrange(DOWN, aligned_edge=LEFT, buff=0.5).next_to(head, DOWN, buff=0.5)
-        col.to_edge(LEFT, buff=0.7)
-        quote = VGroup(
-            label(r"``if FORTRAN were to translate any reasonable scientific source program", font_size=21,
-                  color=HEAD),
-            label(r"into an object program only half as fast as its hand-coded counterpart,", font_size=21,
-                  color=HEAD),
-            label(r"then acceptance of our system would be in serious danger.''", font_size=21, color=HEAD),
-            label(r"--- John Backus, \ 1978", font_size=18, color=GREY_B),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.08).to_edge(DOWN, buff=0.45)
-        frame = SurroundingRectangle(quote, color=HEAD, buff=0.2, corner_radius=0.1, stroke_width=1.5)
         with self.voiceover("In the early nineteen fifties, programs were written in machine code, by hand. <bookmark mark='a'/> In 1952 Grace Hopper's A-0 system stitched together subroutines from a library by number, and she called it a compiler: it compiled a program out of pieces. <bookmark mark='b'/> But most programmers were sure that anything automatic would produce code far too slow to use. Machine time cost more than programmer time, and the experts wrote tight code. <bookmark mark='c'/> John Backus's team at IBM set out to prove them wrong. Their FORTRAN compiler for the IBM 704 was delivered in April 1957, after about eighteen person-years of work, and most of that work went into optimization. It even simulated the flow of the program to estimate which loops ran most often, and gave those loops the machine's three index registers. <bookmark mark='d'/> Backus explained why, twenty years later: if FORTRAN produced programs only half as fast as hand-coded ones, nobody would have used it. The language was the easy part. The hard part was the promise that the code would be nearly as good as an expert's. That promise is the subject of this part.") as vo:
-            self.play(FadeIn(head), run_time=0.5)
-            self.play(FadeIn(a0, shift=RIGHT * 0.1), run_time=0.6)
-            vo.wait_until('a')
-            vo.wait_until('b')
-            self.play(FadeIn(doubt, shift=RIGHT * 0.1))
-            vo.wait_until('c')
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.1) for r in ft], lag_ratio=0.5), run_time=2.5)
-            vo.wait_until('d')
-            self.play(FadeIn(quote), Create(frame))
-        self.wait(0.5)
+            B.storyboard(self, vo, ["a", "b", "John Backus's", "It even simulated", "d", "The language was"], [
+                B.Panel(B.pair(pix.bits("01101001"), B.pic("hand"), h=2.6, w=3.6, buff=0.7), r"programs, by hand"),
+                B.Panel(B.then(B.pair(D.book(1.8)), B.pair(B.pic("two_docs"))), r"1952: Hopper stitches a library together"),
+                B.Panel(B.pair(B.say_(r"?", "#4CD98A"), B.pic("hourglass"), h=2.6, w=3.6, buff=0.7), r"but surely slower than a person's?"),
+                B.Panel(B.then(B.named(B.pair(B.say_(r"18", "#B79CFF")), r"person-years", size=40), B.pair(pix.box("FORTRAN", "#5BC98C", 60))), r"1957: IBM sets out to prove them wrong"),
+                B.Panel(B.pair(B.pic("dice"), pix.ring(5), h=2.6, w=3.6, buff=0.7), r"it guessed which loops ran most"),
+                B.Panel(B.pair(B.crossed(B.pic("hourglass")), pix.box("half as fast", "#F25F5C", 56), h=2.6, w=3.6, buff=0.7), r"slow code, and nobody would have used it"),
+                B.Panel(B.pair(B.pic("code_page"), B.say_(r"$\approx$", "#FF7AC6"), B.pic("hand"), h=2.2, w=3.0, buff=0.6), r"as good as an expert's"),
+            ])
         self.clear_scene()
 
     def shape(self):

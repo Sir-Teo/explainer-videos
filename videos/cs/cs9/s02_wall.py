@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 import numpy as np
 
 from explainer.cs import *  # noqa: F403
@@ -73,22 +77,6 @@ class Wall(WatchScene):
                  [r"about twice", r"about ten times", r"hundreds of times"], 2,
                  say="A memory read that misses every cache, against an add. How many times longer does it take?",
                  reveal="Hundreds of cycles. That gap is the memory wall.")
-        st = load("staircase")
-        j = load("job")
-        ghz = REFERENCE_GHZ
-        pts = {p["bytes"]: p["ns"] for p in st["points"]}
-        l1, dram = pts[16 << 10], pts[64 << 20]
-        head = label(r"The wall is a ratio", font_size=38).to_edge(UP, buff=0.4)
-        lines = VGroup(
-            label(rf"16 KiB / 64 MiB walks: \ {l1:.1f} ns / {dram:.0f} ns: \ {dram / l1:.0f} times", font_size=26,
-                  color=GREY_A),
-            label(rf"at 885 MHz: \ large-set proxy {j['clocks']['pebble']['latencies'][3]} cycles",
-                  font_size=26, color=DATA),
-            label(rf"at {ghz:g} GHz: \ the same proxy {j['clocks']['comparison clock']['latencies'][3]} "
-                  r"cycles", font_size=26, color=NO),
-            label(r"the faster the core, \ the higher the wall: \ the answer is a hierarchy", font_size=28,
-                  color=HEAD),
-        ).arrange(DOWN, buff=0.45).move_to(DOWN * 0.1)
         with self.voiceover(
             "Nanoseconds become core cycles only after a clock is specified. <bookmark mark='a'/> The displayed "
             "small-set and large-set times come from this host's dependent random walks. They are effective access "
@@ -98,14 +86,13 @@ class Wall(WatchScene):
             "clock turns the same nanoseconds into more cycles. <bookmark mark='d'/> Caches and overlap can reduce exposed waiting, but dependencies, throughput "
             "and memory-system limits determine how much. A single latency ratio does not predict program speedup."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, l in zip("abcd", lines):
-                if mk != 'a':
-                    vo.wait_until(mk)
-                self.play(FadeIn(l, shift=UP * 0.1))
-                if mk == 'a':
-                    vo.wait_until(mk)
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.then(B.pair(B.pic("clock")), B.pair(D.chip(1.6))), r"nanoseconds mean nothing without a clock"),
+                B.Panel(B.pair(B.pic("random_walk"), B.pic("clock"), h=2.6, w=3.6, buff=0.7), r"measured here, by a random walk"),
+                B.Panel(B.pair(pix.math(r"\text{ns} \times \text{GHz}"), B.say_(r"$=$", "#4CD98A"), B.say_(r"$\text{cycles}$", "#4CD98A"), h=2.2, w=3.0, buff=0.6), r"time, in the core's own beats"),
+                B.Panel(B.then(B.pair(D.chip(1.6)), B.pair(B.pic("hourglass"))), r"a faster core waits more beats"),
+                B.Panel(B.pair(pix.over(*[pix.box(" ", "#5BA8FF", 20, 2.2, 0.55) for _ in range(4)], buff=0.12), B.crossed(B.say_(r"$100\times$", "#FF9F43")), h=2.6, w=3.6, buff=0.7), r"caches hide part of it"),
+            ])
         self.clear_scene()
 
     # ------------------------------------------------------------------

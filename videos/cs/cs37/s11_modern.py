@@ -32,7 +32,7 @@ class Modern(WatchScene):
         f = ax.plot(lambda t: (C * (t - K) ** 3 + Wm) / Wm, x_range=[0, 8.7], color=CCC["cubic"], stroke_width=3)
         wm = DashedLine(ax.c2p(0, 1), ax.c2p(12, 1), color=GREY_B, dash_length=0.1)
         kl = DashedLine(ax.c2p(K, 0), ax.c2p(K, 1), color=GREY_B, dash_length=0.08)
-        kt = MathTex(r"K", font_size=26, color=GREY_B).next_to(ax.c2p(K, 0), DOWN, buff=0.1)
+        kt = MathTex(r"K", font_size=26, color=GREY_B).next_to(ax.c2p(K, 0), UR, buff=0.12)
         eq = MathTex(r"W(t) = C\,(t - K)^3 + W_{\max}, \quad K = \sqrt[3]{W_{\max}(1-\beta)/C}", font_size=30,
                      color=CCC["cubic"]).move_to([3.4, 1.6, 0])
         if eq.width > 6.4:

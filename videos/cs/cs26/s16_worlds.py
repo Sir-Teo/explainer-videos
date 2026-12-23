@@ -61,29 +61,19 @@ class Worlds(WatchScene):
                  r"most of public-key cryptography"], 1,
                  say="Suppose P equals NP, with a practical algorithm. What would break?",
                  reveal="Most of public-key cryptography, along with the hardness of finding proofs.")
-        head = label(r"If P = NP", font_size=34).to_edge(UP, buff=0.35)
-        lines = VGroup(
-            label('proofs: polynomially bounded, efficiently checkable formal proof search; not unbounded truth', font_size=21, color=YES),
-            label('optimization: bounded finite NP-verifiable objectives; physical design needs its own model',
-                  font_size=21, color=YES),
-            label('learning: bounded efficiently evaluable circuit searches; unrestricted program minimization stays undecidable',
-                  font_size=21, color=YES),
-            label('cryptography: one-way-function based computational security fails; information-theoretic secrecy is separate',
-                  font_size=21, color=NO),
-            label(r"unless the polynomial were enormous, \ or the proof non-constructive: \ ``P = NP'' could be "
-                  r"useless in practice", font_size=21, color=GREY_A),
-            label(r"in Gasarch's 2019 poll, \ 88\% of respondents \ (99\% of experts) \ believed P $\ne$ NP",
-                  font_size=21, color=HEAD),
-            label(r"a Clay Millennium Prize problem \ (2000): \ \$1,000,000", font_size=21, color=LAM),
-        ).arrange(DOWN, buff=0.3).next_to(head, DOWN, buff=0.5)
         with self.voiceover(
             "What would P equals NP imply? <bookmark mark='a'/> A bounded proof search with an efficiently checkable formal proof could recover a proof in polynomial time in the statement and the chosen length bound. It would not decide unbounded mathematical truth. <bookmark mark='b'/> Efficiently verifiable finite scheduling and routing objectives could be optimized through decision queries. <bookmark mark='c'/> Certain bounded circuit-learning searches would become efficient; finding the smallest unrestricted program remains undecidable. <bookmark mark='d'/> Computational cryptography based on one-way functions would fail. Information-theoretic secrecy, including a properly used one-time pad, is outside that conclusion. <bookmark mark='e'/> Large exponents, constants and the need to identify an algorithm could still make the theorem impractical. <bookmark mark='f'/> Historical opinion polls measure researchers' beliefs, not evidence of a mathematical separation. <bookmark mark='g'/> The Clay prize recognizes a valid resolution; neither applications nor consensus substitute for a proof."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, ln in zip("abcdefg", lines):
-                vo.wait_until(mk)
-                self.play(FadeIn(ln, shift=UP * 0.1))
-        self.wait(0.3)
+            B.storyboard(self, vo, ["a", "b", "c", "d", "Large exponents", "f", "g"], [
+                B.Panel(B.pair(B.say_(r"$P = NP$", "#5AC8FA"), B.say_(r"?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"suppose it were true"),
+                B.Panel(B.then(B.pair(D.book(1.8)), B.pair(B.pic("light_bulb"))), r"short proofs would be easy to find"),
+                B.Panel(B.pair(D.truck(2.4), B.pic("calendar"), h=2.6, w=3.6, buff=0.7), r"perfect routes and timetables"),
+                B.Panel(B.then(B.pair(D.chip(1.6)), B.pair(D.chip(0.9))), r"the smallest circuit for a job"),
+                B.Panel(B.pair(B.pic("chain_break"), B.pic("lock"), h=2.6, w=3.6, buff=0.7), r"and codes would break"),
+                B.Panel(B.pair(B.say_(r"$n^{100}$", "#48D6C8"), B.pic("hourglass"), h=2.6, w=3.6, buff=0.7), r"unless the exponent is huge"),
+                B.Panel(B.pair(B.pic("hand"), B.say_(r"?", "#FF7AC6"), h=2.6, w=3.6, buff=0.7), r"a poll of experts is not a proof"),
+                B.Panel(B.row(D.trophy(2.0), B.named(B.pair(B.say_(r"\$1M", "#FFD166")), r"for a proof, either way", size=40), buff=0.9), r"the prize"),
+            ])
         self.clear_scene()
 
     def unprovable(self):

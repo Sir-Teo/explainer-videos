@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs22.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, fit, load, mono, words)
 
@@ -123,30 +127,16 @@ class Gallery(WatchScene):
         self.clear_scene()
 
     def cost(self):
-        d = load("gallery")
-        rg = d["random_guards"]
-        head = label(r"Triangulating, \ and finding the fewest guards", font_size=32).to_edge(UP, buff=0.35)
-        lines = VGroup(
-            label(rf"rescanning ears: \ up to $O(n^3)$; \ 22-gon: {words(d['tests'])} candidate/containment tests", font_size=22,
-                  color=WHITE),
-            label(r"split into monotone pieces, \ then triangulate each by a stack: \ $O(n \log n)$ \ (Garey, \ "
-                  r"Johnson, \ Preparata and Tarjan, \ 1978)", font_size=22, color=DATA),
-            label('Chazelle (1991): \\ a theoretical $O(n)$ algorithm for simple polygons', font_size=22, color=LAM),
-            label(rf"on 200 random {rg['n']}-gons, \ Fisk's smallest colour averaged {rg['mean']:.1f} guards, \ "
-                  rf"against the bound of {rg['bound']}", font_size=22, color=YES),
-            label(r"but the true minimum is \textbf{NP-hard} to find \ (Lee and Lin, 1986), \ and even "
-                  r"$\exists\mathbb{R}$-complete \ (Abrahamsen, \ Adamaszek and Miltzow, \ 2018)", font_size=22,
-                  color=NO),
-            label('applications: \\ coverage with cameras and sensors, \\ polygon triangulation for graphics',
-                  font_size=21, color=GREY_A),
-        ).arrange(DOWN, buff=0.32).next_to(head, DOWN, buff=0.5)
         with self.voiceover(
             "How fast can we triangulate a simple polygon without holes? <bookmark mark='a'/> Maintaining a set of valid ears gives a quadratic algorithm. Our short implementation repeatedly rescans candidates and containment points, and can take cubic time. The displayed count records candidate and containment tests, not every arithmetic operation. <bookmark mark='b'/> Splitting into monotone pieces, then using stacks, gives n log n time. <bookmark mark='c'/> Chazelle proved a linear-time bound in 1991. <bookmark mark='d'/> Our two hundred polygons, each with sixty vertices, all pass independent triangle, area and colouring checks. The smallest colour gives a valid guard set, usually smaller than the worst-case bound, without certifying a minimum. <bookmark mark='e'/> Finding a minimum continuous point-guard set is existential-real complete, hence NP-hard. This is a different task from Fisk's constructive guarantee. <bookmark mark='f'/> Coverage and triangulation motivate practical variants, whose geometric and visibility assumptions must be stated separately."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(lines[0]))
-            for mk, ln in zip("abcdef", lines):
-                vo.wait_until(mk)
-                if ln is not lines[0]:
-                    self.play(FadeIn(ln, shift=UP * 0.1))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.pair(B.pic("polytope"), B.pic("clock"), h=2.6, w=3.6, buff=0.7), r"how fast can we cut it up?"),
+                B.Panel(B.pair(B.pic("polytope"), pix.mono("ear?", "#F6C453", 60), B.pic("hourglass"), h=2.2, w=3.0, buff=0.6), r"snip ears one by one: slow"),
+                B.Panel(B.pair(pix.math(r"n \log n"), pix.over(*[pix.box(" ", "#5BA8FF", 20, 2.2, 0.55) for _ in range(4)], buff=0.12), h=2.6, w=3.6, buff=0.7), r"split first, then stacks"),
+                B.Panel(B.row(D.trophy(2.0), B.named(B.pair(B.say_(r"1991", "#B79CFF")), r"Chazelle", size=40), buff=0.9), r"linear time"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"200", "#FF9F43")), r"polygons", size=40), B.named(B.pair(B.say_(r"60", "#FF9F43")), r"corners each", size=40), B.pic("shield_check"), buff=0.9), r"ours, checked"),
+                B.Panel(B.pair(B.pic("eye"), B.say_(r"?", "#48D6C8"), h=2.6, w=3.6, buff=0.7), r"the fewest guards: NP-hard"),
+                B.Panel(B.pair(B.pic("map_dots"), D.robot_arm(2.2), h=2.6, w=3.6, buff=0.7), r"real rooms, real robots"),
+            ])
         self.clear_scene()

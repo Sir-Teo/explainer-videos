@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 import numpy as np
 
 from explainer.cs import *  # noqa: F403
@@ -67,19 +71,6 @@ class Counted(WatchScene):
 
     # ------------------------------------------------------------------
     def missing(self):
-        head = label(r"What a real processor adds", font_size=38).to_edge(UP, buff=0.35)
-        rows = VGroup(*[VGroup(label(a, font_size=24, color=c), label(b, font_size=22, color=GREY_A)).arrange(
-            RIGHT, buff=0.4) for a, b, c in (
-            (r"a pipeline, \ then out-of-order execution", r"several instructions at once \ (Parts 7, 8)", DATA),
-            (r"multiply, divide, floating point", r"Part 4's circuits, wired in \ (Part 7)", FUNC),
-            (r"caches", r"most memory accesses never leave the chip \ (Part 9)", YES),
-            (r"several cores", r"and the problem of sharing memory \ (Part 10)", HEAD),
-            (r"privilege, \ virtual memory", r"so an operating system can protect programs \ (Parts 31, 32)", NO),
-        )]).arrange(DOWN, aligned_edge=LEFT, buff=0.32).move_to(DOWN * 0.1)
-        for r in rows:
-            r[1].align_to(rows[0][1], LEFT).set_x(0.4, direction=LEFT)
-        foot = label("base-ISA programs remain compatible; \\ extensions add new instructions", font_size=24,
-                     color=HEAD).to_edge(DOWN, buff=0.35)
         with self.voiceover(
             "Pebble is a complete computer, but a modest one, and the next acts add what real processors have. "
             "<bookmark mark='a'/> Pipelines and then out-of-order execution, to work on many instructions at once. "
@@ -89,17 +80,15 @@ class Counted(WatchScene):
             "trampling each other. <bookmark mark='c'/> Each of these keeps the contract of the instruction set. The "
             "Job's program will not change for the next three parts; only the machine under it will."
         ) as vo:
-            self.play(FadeIn(head))
-            self.play(FadeIn(rows[0]))
-            vo.wait_until("a")
-            self.play(FadeIn(rows[1]))
-            vo.wait_until("b")
-            self.play(FadeIn(rows[2]))
-            self.play(FadeIn(rows[3]))
-            self.play(FadeIn(rows[4]))
-            vo.wait_until("c")
-            self.play(FadeIn(foot))
-        self.wait(0.3)
+            B.storyboard(self, vo, ["Pipelines and then", "Multiplication, division", "Caches, so", "Several cores", "And privilege levels", "c"], [
+                B.Panel(D.laptop(3.0), r"complete, but modest"),
+                B.Panel(B.pic("pipeline"), r"many instructions at once"),
+                B.Panel(B.pair(pix.math(r"\times \;\; \div"), pix.math("3.14"), h=2.6, w=3.6, buff=0.7), r"more arithmetic"),
+                B.Panel(B.pair(D.folder(2.2), D.chip(1.6), h=2.6, w=3.6, buff=0.7), r"memory kept close"),
+                B.Panel(B.pair(D.chip(1.4), D.chip(1.4, "#5BA8FF"), D.chip(1.4, "#5BC98C"), h=2.2, w=3.0, buff=0.6), r"several cores"),
+                B.Panel(B.pair(B.pic("lock"), B.pic("two_docs"), h=2.6, w=3.6, buff=0.7), r"programs kept apart"),
+                B.Panel(B.then(B.pair(B.pic("code_page")), B.pair(D.chip(1.6))), r"the program stays; the machine changes"),
+            ])
         self.clear_scene()
 
     # ------------------------------------------------------------------

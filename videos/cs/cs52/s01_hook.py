@@ -21,23 +21,6 @@ class Hook(WatchScene):
         self.title(PART)
 
     def ten(self):
-        head = label(r"Ten algorithms of the twentieth century", font_size=36).to_edge(UP, buff=0.3)
-        rows = VGroup()
-        for y, name, num in TOP10:
-            r = VGroup(label(y, font_size=20, color=GREY_B), label(name, font_size=22, color=WHITE))
-            r[1].next_to(r[0], RIGHT, buff=0.3)
-            rows.add(r)
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.18)
-        left, right = VGroup(*rows[:5]), VGroup(*rows[5:])
-        left.move_to(LEFT * 3.3 + DOWN * 0.1)
-        right.move_to(RIGHT * 3.3 + DOWN * 0.1)
-        right.align_to(left, UP)
-        src = note(r"Dongarra and Sullivan, \ \textit{Computing in Science and Engineering}, \ January 2000",
-                   font_size=16).to_edge(DOWN, buff=0.3)
-        marks = VGroup(*[SurroundingRectangle(rows[i], color=HEAD, buff=0.08, stroke_width=1.6)
-                         for i, (_, _, num) in enumerate(TOP10) if num])
-        foot = label(r"eight of the ten compute with real numbers", font_size=24, color=HEAD)
-        foot.next_to(src, UP, buff=0.35)
         with self.voiceover(
             "In the year 2000 a journal asked two numerical analysts to name the ten algorithms that had done most "
             "to shape science and engineering in the twentieth century. <bookmark mark='a'/> Their list runs from "
@@ -47,12 +30,14 @@ class Hook(WatchScene):
             "<bookmark mark='b'/> Eight of the ten compute with real numbers. This part is about them, and about the "
             "question that hangs over every one: when every operation rounds, which answers can we trust?"
         ) as vo:
-            self.play(FadeIn(head), FadeIn(src))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.1) for r in rows], lag_ratio=0.25), run_time=5)
-            vo.wait_until("b")
-            self.play(LaggedStart(*[Create(m) for m in marks], lag_ratio=0.1), FadeIn(foot))
-        self.wait(0.4)
+            B.storyboard(self, vo, ["Their list runs", "Krylov iterations", "Quicksort, the fast", "b", "when every operation"], [
+                B.Panel(B.row(B.named(B.pair(B.say_(r"10", "#5AC8FA")), r"algorithms", size=40), B.say_(r"2000", "#5AC8FA"), buff=0.9), r"the best of a century"),
+                B.Panel(B.pair(B.pic("dice"), B.pic("polytope"), h=2.6, w=3.6, buff=0.7), r"Monte Carlo, simplex"),
+                B.Panel(B.pair(B.pic("matrix"), B.pic("code_page"), h=2.6, w=3.6, buff=0.7), r"matrices, and the first good compiler"),
+                B.Panel(B.pair(B.pic("shuffle"), B.pic("waves_match"), h=2.6, w=3.6, buff=0.7), r"sorting, and hearing the notes in a sound"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"8", "#FF9F43")), r"of ten", size=40), pix.math(r"\mathbb{R}"), buff=0.9), r"eight compute with real numbers"),
+                B.Panel(B.pair(pix.mono("3.14159", "#5AC8FA", 72), B.say_(r"?", "#48D6C8"), h=2.6, w=3.6, buff=0.7), r"when every step rounds, what can we trust?"),
+            ])
         self.clear_scene()
 
     def trust(self):

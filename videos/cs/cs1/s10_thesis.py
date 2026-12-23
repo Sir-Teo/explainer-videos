@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs1.common import CODE, COST, CTRL, DATA, FUNC, HEAD, HIST, LIMIT, NO, PART, YES
 
@@ -83,12 +87,6 @@ class Thesis(WatchScene):
                  [r"more than a Turing machine", r"the same functions", r"the same functions, just as fast"], 1,
                  say="What does the thesis say about the laptop you are watching on?",
                  reveal="The same functions as a Turing machine. Nothing about how fast.")
-        head = label(r"What the thesis does \textit{not} say", font_size=40).to_edge(UP, buff=0.4)
-        items = VGroup(*[VGroup(MathTex(r"\times", font_size=52, color=NO), label(t, font_size=34)).arrange(RIGHT, buff=0.35)
-                         for t in (r"that every machine is fast: \ it is about \textit{whether}, \ not \textit{how soon}",
-                                   r"that minds are Turing machines: \ it is about procedures, \ not about thought",
-                                   r"that every \textit{physical} process can be simulated: \ that is a separate claim")])
-        items.arrange(DOWN, aligned_edge=LEFT, buff=0.75).move_to(DOWN * 0.2)
         with self.voiceover(
             "It is easy to read too much into it. <bookmark mark='a'/> It says nothing about speed: a Turing machine "
             "can compute what your laptop computes, only perhaps far more slowly. <bookmark mark='b'/> It says nothing "
@@ -96,10 +94,10 @@ class Thesis(WatchScene):
             "<bookmark mark='c'/> And it says nothing, by itself, about physics. Whether every physical process can be "
             "simulated by a Turing machine is a different question."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, it in zip("abc", items):
-                vo.wait_until(mk)
-                self.play(FadeIn(it, shift=RIGHT * 0.2))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.pair(pix.tape(["0","1","1","0"]), B.pic("hourglass"), D.laptop(2.4), h=2.2, w=3.0, buff=0.6), r"nothing about speed"),
+                B.Panel(B.pair(B.pic("brain"), B.say_(r"?", "#FF7A7A"), h=2.6, w=3.6, buff=0.7), r"nothing about minds"),
+                B.Panel(B.pair(B.pic("world"), B.say_(r"?", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"nothing about physics"),
+            ])
         self.clear_scene()
 

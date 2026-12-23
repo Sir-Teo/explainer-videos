@@ -64,15 +64,6 @@ class Assoc(WatchScene):
                  [r"the least recently used", r"the one used farthest in the future", r"a random one"], 1,
                  say="If you knew every future access, which line should you evict?",
                  reveal="The one needed farthest in the future. That's Belady's optimum, and real policies guess at it.")
-        head = label(r"A set is full: \ which line goes?", font_size=36).to_edge(UP, buff=0.4)
-        items = VGroup(
-            label(r"\textit{LRU}: \ the least recently used \ (a timestamp, \ or an order, \ per set)", font_size=25,
-                  color=DATA),
-            label("\\textit{tree pseudo-LRU}: \\ $w - 1$ direction bits; \\ one recency approximation", font_size=25, color=CTRL),
-            label(r"\textit{FIFO}: \ the oldest arrival; \quad \textit{random}: \ any", font_size=25, color=INF),
-            label(r"\textit{Belady's optimum} \ (1966): \ the one used furthest in the future \ (needs a crystal ball)",
-                  font_size=25, color=YES),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).move_to(DOWN * 0.1)
         with self.voiceover(
             "A miss to a full set requires a victim. <bookmark mark='a'/> LRU evicts the least recently referenced "
             "resident line, using past recency as a heuristic. <bookmark mark='b'/> Tree pseudo-LRU maintains a "
@@ -83,14 +74,13 @@ class Assoc(WatchScene):
             "specified state, uniform miss cost and the same forced-insertion rules. A fully associative MIN result "
             "is not a like-for-like replacement-only comparison with a set-associative cache."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, it in zip("abcd", items):
-                if mk != 'a':
-                    vo.wait_until(mk)
-                self.play(FadeIn(it, shift=RIGHT * 0.1))
-                if mk == 'a':
-                    vo.wait_until(mk)
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(pix.cells("ABCD", side=1.2, size=56), B.say_(r"E?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"the set is full: who leaves?"),
+                B.Panel(B.pair(pix.cells("ABCD", lit=(0,), hue="#F25F5C", side=1.2, size=56), B.pic("clock"), h=2.6, w=3.6, buff=0.7), r"LRU: the one unused for longest"),
+                B.Panel(pix.tree(("", ("", "A", "B"), ("", "C", "D")), lit=(0, 1)), r"a small tree nearly remembers"),
+                B.Panel(B.pair(pix.cells("ABCD", side=1.2, size=56), B.pic("dice"), h=2.6, w=3.6, buff=0.7), r"or first in, or a throw of the dice"),
+                B.Panel(B.pair(B.pic("crystal"), pix.cells("ABCD", lit=(2,), hue="#F25F5C", side=1.2, size=56), h=2.6, w=3.6, buff=0.7), r"the best: used farthest in the future"),
+            ])
         self.clear_scene()
 
     # ------------------------------------------------------------------

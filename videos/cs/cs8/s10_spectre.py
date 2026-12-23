@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from explainer.cs import *  # noqa: F403
@@ -273,17 +276,6 @@ class Spectre(WatchScene):
 
     # ------------------------------------------------------------------
     def world(self):
-        head = label(r"January 2018", font_size=40).to_edge(UP, buff=0.4)
-        items = VGroup(
-            label(r"Spectre \ (Kocher et al.; \ Horn, \ Google Project Zero): \ this attack, \ and one through "
-                  r"indirect branches", font_size=22, color=NO),
-            label(r"Meltdown \ (Lipp et al.): \ on many Intel cores, \ a load from kernel memory passed its value on "
-                  r"\\ before the permission check took effect", font_size=22, color=NO),
-            label(r"the fixes: \ separate kernel page tables, \ retpolines, \ coarser timers and site isolation in "
-                  r"browsers, \ new hardware", font_size=22, color=YES),
-            label("variants affect different implementations; precise state alone is not security", font_size=24,
-                  color=HEAD),
-        ).arrange(DOWN, buff=0.38).move_to(DOWN * 0.1)
         with self.voiceover(
             "Spectre and Meltdown were publicly disclosed in January 2018, with variants affecting different "
             "processor implementations. <bookmark mark='a'/> Spectre-style attacks manipulate predictions to induce "
@@ -297,11 +289,13 @@ class Spectre(WatchScene):
             "implementation is vulnerable to every attack, and precise architectural exceptions alone do not "
             "establish security."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(items[0]))
-            for mk, it in zip("abc", items[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(it, shift=UP * 0.1))
-        self.wait(0.3)
+            B.storyboard(self, vo, ["a", "b", "c", "Speculation does not"], [
+                B.Panel(B.pair(B.pic("calendar"), B.say_(r"2018", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"January 2018"),
+                B.Panel(B.then(B.pair(B.pic("dice")), B.pair(B.pic("speaker"))), r"Spectre: a wrong guess that leaves a trace"),
+                B.Panel(B.pair(B.door(), B.pic("clock"), h=2.6, w=3.6, buff=0.7), r"Meltdown: the check that came late"),
+                B.Panel(B.pair(D.chip(1.6), B.pic("browser"), D.laptop(2.4), h=2.2, w=3.0, buff=0.6), r"everyone had to patch"),
+                B.Panel(B.pair(B.pic("shield_check"), B.say_(r"?", "#FF9F43"), h=2.6, w=3.6, buff=0.7), r"not every chip, not every attack"),
+            ])
         self.clear_scene()
         self.checkpoint(
             [(r"Why does a reorder buffer make exceptions precise?", r"Results commit in program order; younger ones can be discarded"),
