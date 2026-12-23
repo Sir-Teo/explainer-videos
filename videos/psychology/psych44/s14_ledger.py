@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych44.common import *  # noqa: F403
 
 ROWS = [
@@ -60,21 +63,15 @@ class Ledger(VoiceoverScene):
     def tally(self):
         rows = ledger.rows(part=PART)
         assert len(rows) == 3
-        head = heading(r"What the three have in common")
-        items = rows_of([
-            (r"each is a claim about a model, \ not about a single study's data", WHITE),
-            (r"the mediator failed when it was moved by hand; \ the cut-offs failed outside their simulations; \ "
-             r"the theorem holds because it is a theorem", MODEL),
-            (r"a model is a claim too: \ it goes in the Ledger, \ and it can fail", YOU),
-        ], 12.4, 23, 0.46).move_to([0, -0.3, 0])
         with self.voiceover(
             "What the three have in common. <bookmark mark='a'/> Each is a claim about a model, not about a single "
             "study's data. <bookmark mark='b'/> The mediator failed when it was moved by hand. The cut-offs failed "
             "outside the simulations they came from. The theorem holds because it is a theorem. "
             "<bookmark mark='c'/> A model is a claim too. It goes in the Ledger, and it can fail."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abc", items):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "bc", [
+                B.Panel(B.pair(B.pic("latent"), B.say_(r"3", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"three claims about models"),
+                B.Panel(B.pair(B.crossed(B.pic("links")), B.crossed(B.pic("ruler")), B.say_(r"$\checkmark$", "#FF7A7A"), h=2.2, w=3.0, buff=0.6), r"one broke, one didn't travel, one is a theorem"),
+                B.Panel(B.pair(B.pic("latent"), B.pic("clipboard"), h=2.6, w=3.6, buff=0.7), r"a model is a claim too, and it can fail"),
+            ])
         self.clear_scene()

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from explainer.stats.board import coverage_board, load_all
@@ -179,14 +182,6 @@ class Failure(StatsScene):
         self.clear_scene()
 
     def other(self):
-        rows = fit_rows(VGroup(
-            label(r"where the plain bootstrap fails, \ or needs care:", font_size=26),
-            label(r"extremes and edges: \ maxima, \ minima, \ parameters on a boundary", font_size=24, color=RES),
-            label(r"heavy tails with infinite variance: \ the mean of a Cauchy-like sample", font_size=24, color=RES),
-            label(r"dependent data: \ resampling single points destroys the dependence \ (Part 17)", font_size=24, color=RES),
-            label(r"tiny samples: \ $\hat F_n$ is a poor copy of $F$", font_size=24, color=RES),
-            label(r"its success is a theorem with conditions: \ smoothness, \ independence", font_size=26, color=OBS),
-        ), 12.4, 0.42, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The maximum isn't the only failure. <bookmark mark='b'/> Edges in general: maxima, minima, and "
             "parameters at the boundary of the space, such as a variance component that might be zero. "
@@ -197,7 +192,12 @@ class Failure(StatsScene):
             "every theorem it has conditions: smoothness and independence. Within them it's one of the most useful tools in "
             "statistics; outside, it fails without warning, which is why the Board tests it."
         ) as vo:
-            for k, m_ in enumerate("abcdef"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "bcdef", [
+                B.Panel(B.pair(B.crossed(B.pic("repeat")), h=3.2, w=6.0), r"where else does it break?"),
+                B.Panel(B.pair(B.pic("skew"), B.pic("ruler"), h=2.6, w=3.6, buff=0.7), r"at the edges: the largest, the smallest, zero"),
+                B.Panel(B.pair(B.pic("blow_up"), B.say_(r"$\sigma^2 = \infty$", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"when the tails are too heavy"),
+                B.Panel(B.pair(B.pic("cycle_wave"), B.pic("snip"), h=2.6, w=3.6, buff=0.7), r"when each point depends on the last"),
+                B.Panel(B.pair(B.people(3, "#FF9F43"), h=3.2, w=6.0), r"when there's hardly any sample"),
+                B.Panel(B.pic("shield_check"), r"inside its conditions, superb; outside, silent"),
+            ])
         self.clear_scene()

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych56.common import *  # noqa: F403
 
 ROWS = [
@@ -73,16 +76,6 @@ class Ledger(VoiceoverScene):
     def tally(self):
         rows = ledger.rows(part=PART)
         assert len(rows) == 6
-        head = heading(r"What the six have in common")
-        items = rows_of([
-            (r"the reliable findings are about procedure: \ what a line-up, \ an interrogation or an examination "
-             r"does to the evidence", GOOD),
-            (r"the failures came from measuring a procedure by one number, \ or reading a pattern without its "
-             r"design", AUTH),
-            (r"law took up the research, \ and then took up its correction", MODEL),
-            (r"a court should trust a memory, \ a confession or an expert as far as the procedure that produced it "
-             r"deserves", YOU),
-        ], 12.4, 22, 0.44).move_to([0, -0.3, 0])
         with self.voiceover(
             "What the six have in common. <bookmark mark='a'/> The reliable findings are about procedure: what a "
             "line-up, an interrogation or an examination does to the evidence. <bookmark mark='b'/> The failures came "
@@ -91,8 +84,10 @@ class Ledger(VoiceoverScene):
             "answer to this part's question. A court should trust a memory, a confession or an expert as far as the "
             "procedure that produced it deserves."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcd", items):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "bcd", [
+                B.Panel(B.pair(B.pic("lineup"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"solid: what the procedure does"),
+                B.Panel(B.pair(B.say_(r"1", "#FF7A7A"), B.say_(r"?", "#FF7A7A"), D.magnifier(), h=2.2, w=3.0, buff=0.6), r"not one number, not one pattern"),
+                B.Panel(B.pair(D.gavel(), B.pic("repeat"), h=2.6, w=3.6, buff=0.7), r"the law took it up, then the correction"),
+                B.Panel(B.pair(D.gavel(), B.pic("brain"), B.pic("clipboard"), h=2.2, w=3.0, buff=0.6), r"trust it as far as the procedure deserves"),
+            ])
         self.clear_scene()

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats21.common import *  # noqa: F403
@@ -199,12 +202,6 @@ class Proximal(StatsScene):
         self.clear_scene()
 
     def zoo(self):
-        rows = fit_rows(VGroup(
-            label(r"group lasso: \ shrink whole blocks, \ $\big(1 - t\lambda/\|v_G\|\big)_+ v_G$", font_size=24, color=PATH),
-            label(r"nuclear norm: \ soft-threshold the singular values \ (matrix completion, \ Part 52)", font_size=24, color=NEWT),
-            label(r"nonnegativity, \ simplex, \ box constraints: \ projections", font_size=24, color=TEAL),
-            label(r"and the step size can be found by backtracking, \ with no $L$ known", font_size=22, color=GREY_A),
-        ), 12.4, 0.55, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The same recipe covers a zoo of penalties. The group lasso shrinks whole blocks of "
             "coefficients together. <bookmark mark='b'/> The nuclear norm of a matrix, for low-rank problems like filling in a "
@@ -212,7 +209,10 @@ class Proximal(StatsScene):
             "Constraints become projections. <bookmark mark='d'/> And when the curvature bound L isn't known, a backtracking "
             "search finds a safe step."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "bcd", [
+                B.Panel(B.pic("sparse"), r"shrink whole groups at once"),
+                B.Panel(B.pic("matrix"), r"or shrink a matrix's rank"),
+                B.Panel(B.pic("bars_cell"), r"or stay inside the walls"),
+                B.Panel(B.pair(B.say_(r"?", "#B79CFF"), B.pic("steps"), h=2.6, w=3.6, buff=0.7), r"step too long? halve it"),
+            ])
         self.clear_scene()

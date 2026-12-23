@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych58.common import *  # noqa: F403
 
 ROWS = [
@@ -62,14 +65,6 @@ class Ledger(VoiceoverScene):
     def tally(self):
         rows = ledger.rows(part=PART)
         assert len(rows) == 4
-        head = heading(r"What the four have in common")
-        items = rows_of([
-            (r"principles that predicted measured quantities held: \ efficient codes and their biases", GOOD),
-            (r"the bigger the claim, \ the weaker the test: \ error neurons are contested, \ the free-energy "
-             r"principle is not tested", AUTH),
-            (r"each principle earns its keep through models with measured inputs", MODEL),
-            (r"one principle does not yet explain the mind; \ several explain a great deal of perception", YOU),
-        ], 12.4, 22, 0.44).move_to([0, -0.3, 0])
         with self.voiceover(
             "What the four have in common. <bookmark mark='a'/> Principles that predicted measured quantities held: "
             "efficient codes and their biases. <bookmark mark='b'/> The bigger the claim, the weaker the test. Error "
@@ -78,8 +73,10 @@ class Ledger(VoiceoverScene):
             "part's question. One principle doesn't yet explain the mind, but several explain a great deal of "
             "perception."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcd", items):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "bcd", [
+                B.Panel(B.pair(B.pic("gauge_face"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"efficient codes: measured, and held"),
+                B.Panel(B.pair(B.pic("balloon"), B.say_(r"?", "#FF7A7A"), h=2.6, w=3.6, buff=0.7), r"the bigger the claim, the weaker the test"),
+                B.Panel(B.pair(B.pic("ruler"), D.gear(), h=2.6, w=3.6, buff=0.7), r"principles earn it with measured inputs"),
+                B.Panel(B.pair(B.crossed(B.pic("key")), B.pic("eye"), h=2.6, w=3.6, buff=0.7), r"no master key, but several good ones"),
+            ])
         self.clear_scene()

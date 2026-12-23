@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych23.common import *  # noqa: F403
 
 
@@ -116,19 +119,6 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def tally(self):
-        rows = ledger.rows(part=PART)
-        head = heading(r"Part 23 in the Ledger")
-        counts = {}
-        for f in rows:
-            counts[f.status] = counts.get(f.status, 0) + 1
-        lines = VGroup(*[label(rf"{st}: \ {n}", font_size=30, color=GREY_A) for st, n in counts.items()]).arrange(
-            DOWN, buff=0.3, aligned_edge=LEFT).move_to([-3.2, 0.5, 0])
-        rows_ = rows_of([
-            (r"the measurements held: \ word superiority, \ the surprisal relation", MODEL),
-            (r"the claims about language shaping minds, \ in colour and in control, \ did not hold up as first "
-             r"reported", LOST),
-            (r"the pattern of Part 4 again: \ small samples, \ flexible measures, \ appealing stories", STAT),
-        ], 6.2, 22, 0.32).move_to([3.3, 0.3, 0])
         with self.voiceover(
             "The tally. <bookmark mark='a'/> The measurements held: word superiority, and the relation between "
             "surprisal and reading time. <bookmark mark='b'/> The claims that a language shapes the mind's other "
@@ -136,8 +126,9 @@ class Ledger(VoiceoverScene):
             "<bookmark mark='c'/> It's the pattern of Part 4 again: small samples, flexible measures, and stories "
             "people want to be true."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(lines))
-            for m, r in zip("abc", rows_):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "bc", [
+                B.Panel(B.pair(B.pic("shield_check"), B.pic("speech"), h=2.6, w=3.6, buff=0.7), r"the measurements held"),
+                B.Panel(B.pair(B.crossed(B.pic("brain")), B.pic("speech"), h=2.6, w=3.6, buff=0.7), r"“language reshapes the mind” did not"),
+                B.Panel(B.pair(B.people(4, "#4CD98A"), B.pic("heart"), h=2.6, w=3.6, buff=0.7), r"small samples, and stories we want to be true"),
+            ])
         self.clear_scene()

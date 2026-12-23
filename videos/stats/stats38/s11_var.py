@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats38.common import *  # noqa: F403
@@ -179,12 +182,6 @@ class VAR(StatsScene):
         self.clear_scene()
 
     def fevd(self):
-        rows = fit_rows(VGroup(
-            label(r"forecast-error variance decomposition: \ which shocks explain each variable's uncertainty, \ by horizon", font_size=26, color=TAUC),
-            label(r"local projections \ (Jordà 2005): \ regress $y_{t+h}$ on today's shock, \ one $h$ at a time", font_size=26, color=BANDC),
-            label(r"compatible identification and sufficient lag controls are needed for a common response target", font_size=26, color=GREY_A),
-            label(r"both need the same thing: \ a credible shock", font_size=26, color=MISSC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Two more tools. The forecast-error variance decomposition says what share of each "
             "variable's forecast uncertainty, at each horizon, comes from each identified shock. <bookmark mark='b'/>"
@@ -194,7 +191,10 @@ class VAR(StatsScene):
             "target the same responses asymptotically. A fixed misspecified finite VAR need not agree with local "
             "projections. <bookmark mark='d'/> Both need the same thing to mean anything causal: a credible shock."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "bcd", [
+                B.Panel(B.pic("venn"), r"which shock causes how much of the doubt?"),
+                B.Panel(B.row(B.pic("steps"), B.named(B.pair(B.say_(r"2005", "#FF7A7A")), r"Òscar Jordà", size=40), buff=0.9), r"one horizon at a time"),
+                B.Panel(B.pic("waves_match"), r"in large samples, the same answer"),
+                B.Panel(B.pair(B.say_(r"!", "#B79CFF"), B.pic("impulse"), h=2.6, w=3.6, buff=0.7), r"both need a shock you can believe"),
+            ])
         self.clear_scene()

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats30.common import *  # noqa: F403
@@ -153,12 +156,6 @@ class HodgesLehmann(StatsScene):
         self.clear_scene()
 
     def properties(self):
-        rows = fit_rows(VGroup(
-            label(r"breakdown $1 - 1/\sqrt2 \approx 29\%$: \ chapter four", font_size=24, color=HLC),
-            label(r"targets the centre of symmetry; \ for skewed data, \ the pseudo-median", font_size=24, color=RES),
-            label(r"two samples: \ the median of all $x_i - y_j$; \ the Mann--Whitney interval", font_size=24),
-            label(r"regression: \ rank-based slopes \ (Theil 1950; \ Sen 1968)", font_size=24, color=PATH),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Its breakdown point, chapter four's measure, is one minus one over root two, about "
             "twenty-nine percent. <bookmark mark='b'/> It estimates the centre of symmetry; for skewed data it estimates "
@@ -167,9 +164,12 @@ class HodgesLehmann(StatsScene):
             "<bookmark mark='d'/> And for a regression slope, the median of pairwise slopes, Henri Theil's and Pranab Kumar "
             "Sen's estimator."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "bcd", [
+                B.Panel(B.donut(0.29, "#5AC8FA"), r"up to here, spoiled data can't break it"),
+                B.Panel(B.pair(B.pic("skew"), B.say_(r"?", "#FF7A7A"), h=2.6, w=3.6, buff=0.7), r"lopsided? then neither mean nor median"),
+                B.Panel(B.pic("two_crowds"), r"two groups: the middle of all the differences"),
+                B.Panel(B.pair(B.pic("scatter"), B.pic("outlier"), h=2.6, w=3.6, buff=0.7), r"a slope: the middle of all the slopes"),
+            ])
         self.clear_scene()
 
     def darwin(self):

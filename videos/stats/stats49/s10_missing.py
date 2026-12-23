@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.stats.stats49.common import *  # noqa: F403
 
 
@@ -120,16 +123,13 @@ class MissingData(StatsScene):
         self.clear_scene()
 
     def general(self):
-        rows = fit_rows(VGroup(
-            label(r"Robins--Rotnitzky--Zhao: \ every regular estimator under MAR is an IPW estimator plus an augmentation", font_size=26),
-            label(r"the optimal augmentation is $-\big(\tfrac{R}{\pi} - 1\big) m(X)$: \ augmentation subspace $\{(R/\pi-1)a(X)\}$", font_size=26, color=EFFC),
-            label(r"monotone dropout, \ longitudinal data, \ survival with censoring: \ the same recipe", font_size=26, color=TANC),
-            label(r"MNAR without extra restrictions: \ generally not identified; \ sensitivity analysis \ (Part 41) \ is the honest answer", font_size=26, color=NUIC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Robins, Rotnitzky and Zhao proved more: under missing at random, regular asymptotically linear observed-data influence functions have an inverse-probability-weighted plus augmentation representation under suitable MAR conditions. <bookmark mark='b'/> The best augmentation is a projection, onto the functions of the response indicator and the covariates, and it is the regression term of the efficient influence function. <bookmark mark='c'/> The same recipe handles monotone dropout, longitudinal studies and censored survival data. <bookmark mark='d'/> Without additional identifying restrictions, missing-not-at-random data generally do not identify the population mean, and no efficiency theory helps: Part forty-one's sensitivity analysis is the honest answer."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "bcd", [
+                B.Panel(B.pair(B.pic("weights"), B.say_(r"$+$", "#5AC8FA"), B.pic("scatter"), h=2.2, w=3.0, buff=0.6), r"weight, then add a correction"),
+                B.Panel(B.pic("tangent"), r"the best correction is a projection"),
+                B.Panel(B.pair(B.pic("calendar"), B.pic("km_steps"), h=2.6, w=3.6, buff=0.7), r"the same for people who drop out"),
+                B.Panel(B.pair(B.pic("mask"), B.crossed(B.pic("target")), h=2.6, w=3.6, buff=0.7), r"but if silence hides the answer, nothing helps"),
+            ])
         self.clear_scene()

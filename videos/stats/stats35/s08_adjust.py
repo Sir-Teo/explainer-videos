@@ -76,12 +76,6 @@ class Adjust(StatsScene):
         self.clear_scene()
 
     def freedman(self):
-        rows = fit_rows(VGroup(
-            label(r"David Freedman (2008), \ `On regression adjustments to experimental data':", font_size=26),
-            label(r"1. \ the adjusted estimate is biased, \ of order $1/n$", font_size=26, color=GREY_A),
-            label(r"2. \ with unequal arms and varying effects, \ it can be \emph{less} precise than no adjustment", font_size=26, color=MISSC),
-            label(r"3. \ its conventional standard error can be wrong, \ even as $n \to \infty$", font_size=26, color=MISSC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> In 2008 David Freedman, analysing regression adjustment entirely within Neyman's "
             "framework, with no model for the outcomes, published three uncomfortable results. <bookmark mark='b'/> First, "
@@ -90,9 +84,12 @@ class Adjust(StatsScene):
             "make the estimate less precise. <bookmark mark='d'/> Third, the conventional regression standard error, which "
             "assumes a common slope and constant variance, can be wrong, even in very large samples."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "bcd", [
+                B.Panel(B.row(B.named(B.pair(B.say_(r"2008", "#5AC8FA")), r"David Freedman", size=40), B.pic("scatter"), buff=0.9), r"three uncomfortable results"),
+                B.Panel(B.named(B.pair(B.say_(r"$\frac1n$", "#FF7A7A"), h=2.9, w=5.0), r"bias, small", size=40), r"one: a little biased"),
+                B.Panel(B.pic("intervals"), r"two: it can make things less precise"),
+                B.Panel(B.pair(B.pic("bell_shift"), B.crossed(B.pic("ruler")), h=2.6, w=3.6, buff=0.7), r"three: the usual error bar can be wrong"),
+            ])
         self.clear_scene()
 
     def lin_(self):

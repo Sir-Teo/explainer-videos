@@ -125,13 +125,6 @@ class LaLonde(StatsScene):
         self.clear_scene()
 
     def placebo(self):
-        d = load("lalonde2")
-        rows = fit_rows(VGroup(
-            label(r"a placebo test: \ pretend 1975 earnings are the outcome", font_size=26),
-            label(r"the programme cannot have affected them: \ the true effect is zero", font_size=26, color=TAUC),
-            label(rf"experiment: \ \${d['placebo_exp']:,.0f}; \ PSID, \ matched on 1974 and earlier: \ {'$-$' if d['placebo_psid'] < 0 else ''}\${abs(d['placebo_psid']):,.0f}", font_size=26, color=Y0C),
-            label(r"a small placebo point contrast is diagnostic; \ no formal interval is computed", font_size=26, color=MISSC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Guido Imbens and Yiqing Xu, revisiting the data in 2024, stressed a check that "
             "needs no experiment: a placebo test. Treat earnings in 1975, before the programme, as if they were the "
@@ -143,10 +136,12 @@ class LaLonde(StatsScene):
             "the selection into the programme happened after 1975, when the men chose to enrol, and no pre-programme "
             "check can see that."
         ) as vo:
-            self.add(nsw_tag())
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "bcd", [
+                B.Panel(B.row(D.pill_bottle(), B.pic("calendar"), B.named(B.pair(B.say_(r"1975", "#5AC8FA")), r"before the programme", size=40), buff=0.9), r"a placebo test, on earlier earnings"),
+                B.Panel(B.named(B.pair(B.say_(r"0", "#FF7A7A"), h=2.9, w=5.0), r"what a sound method should find", size=40), r"it can't have worked yet"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"200", "#4CD98A")), r"about, in the experiment", size=40), B.named(B.pair(B.say_(r"-140", "#4CD98A")), r"dollars, matched", size=40), buff=0.9), r"both close to nothing"),
+                B.Panel(B.pair(D.magnifier(), B.say_(r"?", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"reassuring, but not proof"),
+            ])
         self.clear_scene()
 
     def lessons(self):

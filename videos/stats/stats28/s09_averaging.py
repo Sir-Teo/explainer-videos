@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 from scipy import stats
 
@@ -61,12 +64,6 @@ class Averaging(StatsScene):
         self.clear_scene()
 
     def closed_open(self):
-        rows = fit_rows(VGroup(
-            label(r"$\mathcal M$-closed: \ the truth is one of the candidates", font_size=26, color=BICC),
-            label(r"$\mathcal M$-open: \ none of them is; \ we want the best combination", font_size=26, color=AICC),
-            label(r"with a unique KL-best candidate, \ BMA can concentrate there", font_size=26, color=RES),
-            label(r"a mixture of wrong models can beat each of them", font_size=26, color=HIT),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> José Bernardo and Adrian Smith named the distinction. In the M-closed world the "
             "truth is one of the candidates. <bookmark mark='b'/> In the M-open world none is, and the honest goal is"
@@ -76,9 +73,12 @@ class Averaging(StatsScene):
             "evidence of each model is a product over observations. <bookmark mark='d'/> Yet a weighted mixture of "
             "wrong models can be much closer to the truth than any one of them."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "bcd", [
+                B.Panel(B.pair(B.pic("target"), B.people(3, "#5AC8FA", lit=range(1)), h=2.6, w=3.6, buff=0.7), r"closed: one of them is right"),
+                B.Panel(B.pair(B.crossed(B.pic("target")), B.people(3, "#FF7A7A"), h=2.6, w=3.6, buff=0.7), r"open: none of them is"),
+                B.Panel(B.pair(D.trophy(), B.people(3, "#4CD98A", lit=range(1)), h=2.6, w=3.6, buff=0.7), r"averaging still ends up backing one"),
+                B.Panel(B.pair(B.pic("venn"), B.pic("target"), h=2.6, w=3.6, buff=0.7), r"though a blend can be closer than any"),
+            ])
         self.clear_scene()
 
     def candidates(self):

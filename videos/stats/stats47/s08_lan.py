@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats47.common import *  # noqa: F403
@@ -53,13 +56,6 @@ class LAN(StatsScene):
         self.clear_scene()
 
     def limit(self):
-        rows = fit_rows(VGroup(
-            label(r"Le Cam: \ the local experiments $\{P^n_{\theta + h/\sqrt n} : h \in \mathbb R^k\}$", font_size=26),
-            label(r"converge to the Gaussian shift experiment $\{N(h, I_\theta^{-1}) : h \in \mathbb R^k\}$", font_size=26, color=GOODC),
-            label(r"finite local parameter sets: \ weak experiment convergence; \ stronger uniform claims need more", font_size=26, color=S.ACCENT),
-            label(r"and nothing more: \ the Gaussian problem's limits are the model's limits", font_size=26, color=HODC),
-            label(r"local decision bounds transfer for suitable losses and regular experiments", font_size=26, color=GREY_A),
-        ), 12.4, 0.55, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Le Cam's theorem says more than a statement about likelihood ratios. On each fixed "
             "finite set of local parameters, convergence of the joint likelihood ratios gives weak convergence of the"
@@ -71,9 +67,13 @@ class LAN(StatsScene):
             "many regular local questions reduce to Gaussian decision problems. That reduction is local and subject "
             "to loss and convergence conditions; it is not a global equivalence for every parameter value and action."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "bcde", [
+                B.Panel(B.pair(D.magnifier(), B.pic("likelihood"), h=2.6, w=3.6, buff=0.7), r"zoom in on the truth"),
+                B.Panel(B.then(B.pair(D.flask()), B.pair(B.pic("likelihood"))), r"the whole experiment becomes one normal"),
+                B.Panel(B.say_(r"$Z \sim N(h, I^{-1})$", "#4CD98A"), r"one number, known spread"),
+                B.Panel(B.pair(B.pic("target"), B.crossed(B.pic("world")), h=2.6, w=3.6, buff=0.7), r"locally, and nothing more"),
+                B.Panel(B.then(B.pair(B.pic("puzzle")), B.pair(B.pic("likelihood"))), r"hard questions turn into an easy one"),
+            ])
         self.clear_scene()
 
     def chart(self):

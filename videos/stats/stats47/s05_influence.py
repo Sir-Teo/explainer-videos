@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats47.common import *  # noqa: F403
@@ -146,12 +149,6 @@ class Influence(StatsScene):
         self.clear_scene()
 
     def uses(self):
-        rows = fit_rows(VGroup(
-            label(r"the influence function, \ three ways:", font_size=28, color=GREY_A),
-            label(r"a variance: \ $\widehat{\mathrm{Var}} = \tfrac{1}{n^2} \sum \widehat{\mathrm{IF}}(X_i)^2$, \ the infinitesimal jackknife", font_size=26, color=GOODC),
-            label(r"a robustness measure: \ the gross-error sensitivity $\sup_x |\mathrm{IF}(x)|$", font_size=26, color=S.ACCENT),
-            label(r"a design tool: \ efficient influence functions \ (Part 49's semiparametric theory)", font_size=26, color=GREY_A),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The influence function earns its keep three ways. <bookmark mark='b'/> It gives a variance "
             "estimate, by averaging its squared estimates over the data: the infinitesimal jackknife, which Part thirty-four "
@@ -159,7 +156,10 @@ class Influence(StatsScene):
             "<bookmark mark='d'/> And in Part forty-nine it becomes a design tool: semiparametric efficiency theory looks for "
             "the influence function with the smallest variance."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "bcd", [
+                B.Panel(B.pair(B.say_(r"$\mathrm{IF}(x)$", "#5AC8FA"), B.say_(r"3", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"one function, three jobs"),
+                B.Panel(B.pic("intervals"), r"an error bar"),
+                B.Panel(B.pair(B.pic("outlier"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"how far one point can pull"),
+                B.Panel(B.pair(D.blueprint(), h=3.2, w=6.0), r"and a design tool"),
+            ])
         self.clear_scene()

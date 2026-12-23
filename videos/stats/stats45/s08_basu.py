@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats45.common import *  # noqa: F403
@@ -142,12 +145,6 @@ class Ancillarity(StatsScene):
         self.clear_scene()
 
     def principle(self):
-        rows = fit_rows(VGroup(
-            label(r"the conditionality principle \ (Cox 1958): \ condition on ancillaries", font_size=28, color=ADMC),
-            label(r"Birnbaum (1962): \ conditionality + sufficiency \ $\Rightarrow$ \ the likelihood principle", font_size=26, color=BAYESC),
-            label(r"which most frequentist methods violate \ (Part 22's stopping rules)", font_size=26, color=INADC),
-            label(r"observed information can approximate conditional precision; it need not be ancillary", font_size=26, color=S.ACCENT),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Cox's conclusion became the conditionality principle: inference should be "
             "conditional on ancillary features of the experiment that was actually performed. <bookmark mark='b'/> In"
@@ -159,9 +156,12 @@ class Ancillarity(StatsScene):
             "precision in regular models. Observed information is not generally ancillary or uniformly preferable to "
             "expected information."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "bcd", [
+                B.Panel(B.pair(D.flask(), B.pic("eye"), h=2.6, w=3.6, buff=0.7), r"judge the experiment you actually ran"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"1962", "#FF7A7A")), r"Allan Birnbaum", size=40), B.pic("links"), buff=0.9), r"from two small rules, a large one"),
+                B.Panel(B.pair(D.gavel(), B.say_(r"?", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"and the argument goes on"),
+                B.Panel(B.pair(B.pic("ruler"), B.pic("target"), h=2.6, w=3.6, buff=0.7), r"report the precision you really had"),
+            ])
         self.clear_scene()
 
     def board(self):

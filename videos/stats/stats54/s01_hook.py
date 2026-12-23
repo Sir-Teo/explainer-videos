@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import itertools
 import math
 
@@ -141,13 +144,6 @@ class Hook(StatsScene):
         self.clear_scene()
 
     def question(self):
-        rows = fit_rows(VGroup(
-            label(r"Questions about generalization and learning algorithms", font_size=36, color=WHITE),
-            label(r"how far can the sample error be from the true error, \ uniformly over a class?", font_size=26, color=TRAINC),
-            label(r"when is the rate $1/n$ \ instead of $1/\sqrt n$?", font_size=26, color=TESTC),
-            label(r"why do boosting and wide margins, \ and averaging posteriors, \ generalize?", font_size=26, color=CLASSC),
-            label(r"and why do models that fit the noise exactly sometimes still predict well?", font_size=26, color=BADC),
-        ), 12.4, 0.55, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The questions of this part. <bookmark mark='b'/> How far can the sample error be from the "
             "true error, uniformly over a class of rules? <bookmark mark='c'/> When does the gap shrink like one over n "
@@ -156,9 +152,13 @@ class Hook(StatsScene):
             "the noise in their training data exactly sometimes still predict well, which the classical theory seems to "
             "forbid?"
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "bcde", [
+                B.Panel(B.pair(D.book(), B.say_(r"?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"the questions"),
+                B.Panel(B.pair(D.book(), B.pic("exam"), h=2.6, w=3.6, buff=0.7), r"good in practice; good in the exam?"),
+                B.Panel(B.pair(B.say_(r"$\frac1n$", "#4CD98A"), B.say_(r"or", "#4CD98A"), B.say_(r"$\frac{1}{\sqrt n}$", "#4CD98A"), h=2.2, w=3.0, buff=0.6), r"when is it faster?"),
+                B.Panel(B.pair(B.people(10, "#B79CFF", cols=5), B.pic("separator"), h=2.6, w=3.6, buff=0.7), r"why do huge teams of rules work?"),
+                B.Panel(B.pic("double_descent"), r"why can learning the noise be harmless?"),
+            ])
         self.clear_scene()
 
     def upgrades(self):

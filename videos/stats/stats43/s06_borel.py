@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats43.common import *  # noqa: F403
@@ -138,12 +141,6 @@ class BorelCantelli(StatsScene):
         self.clear_scene()
 
     def hewitt(self):
-        rows = fit_rows(VGroup(
-            label(r"Hewitt--Savage (1955): \ i.i.d.\ $X_n$, \ events unchanged by permuting finitely many: \ 0 or 1", font_size=26),
-            label(r"$\{S_n = 0 \text{ infinitely often}\}$ for a random walk: \ not a tail event, \ but symmetric", font_size=26, color=GREY_A),
-            label(r"so a simple random walk returns to zero infinitely often \ or only finitely often, \ surely", font_size=26, color=S.ACCENT),
-            label(r"in one dimension: \ infinitely often \ (P\'olya 1921: \ also in two, \ not in three)", font_size=26, color=GOODC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Edwin Hewitt and Leonard Savage extended the law in 1955: for independent and identically "
             "distributed variables, any event unchanged by permuting finitely many of them has probability zero or one. "
@@ -153,7 +150,10 @@ class BorelCantelli(StatsScene):
             "Pólya showed in 1921 which: a walk on the line or the plane returns forever; in three dimensions it eventually "
             "wanders off. Part forty-four takes walks further."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "bcd", [
+                B.Panel(B.then(B.pair(B.pic("shuffle"), h=1.7, w=2.2), B.pair(B.say_(r"0", "#5AC8FA"), B.say_(r"or", "#5AC8FA"), B.say_(r"1", "#5AC8FA"), h=1.7, w=2.2)), r"shuffle the start: still all or nothing"),
+                B.Panel(B.pic("random_walk"), r"does a wanderer keep coming home?"),
+                B.Panel(B.pair(B.say_(r"0", "#4CD98A"), B.say_(r"or", "#4CD98A"), B.say_(r"1", "#4CD98A"), h=2.2, w=3.0, buff=0.6), r"always, or only a few times"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"1921", "#B79CFF")), r"George Pólya", size=40), B.pic("straight"), B.pic("sphere"), buff=0.9), r"home on a line or a plane; lost in space"),
+            ])
         self.clear_scene()

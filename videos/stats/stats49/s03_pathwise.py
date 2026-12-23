@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats49.common import *  # noqa: F403
@@ -134,13 +137,6 @@ class Pathwise(StatsScene):
         self.clear_scene()
 
     def lesson(self):
-        rows = fit_rows(VGroup(
-            label(r"Three steps to the efficient influence function", font_size=36, color=WHITE),
-            label(r"1. \ find one gradient \ (often: the nonparametric influence function of a natural estimator)", font_size=26, color=GRADC),
-            label(r"2. \ project it on the model's tangent space", font_size=26, color=TANC),
-            label(r"3. \ the projection is $\phi^*$; \ its variance is the bound \ (chapter 3)", font_size=26, color=EFFC),
-            label(r"nonparametric model: \ nothing to project: \ every regular estimator has the same $\phi$", font_size=26, color=GREY_A),
-        ), 12.4, 0.55, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> So the recipe, in any model, is three steps. <bookmark mark='b'/> Find one gradient; often "
             "the influence function of a natural estimator that is consistent without the model's restrictions. <bookmark "
@@ -149,7 +145,11 @@ class Pathwise(StatsScene):
             "nonparametric model the tangent space is everything and there is nothing to project: all regular, asymptotically "
             "linear estimators of a quantity share one influence function, and so one asymptotic variance."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "bcde", [
+                B.Panel(B.pair(B.say_(r"1", "#5AC8FA"), B.say_(r"2", "#5AC8FA"), B.say_(r"3", "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"the recipe"),
+                B.Panel(B.pair(B.say_(r"1", "#FF7A7A"), B.pic("compass"), h=2.6, w=3.6, buff=0.7), r"find one gradient"),
+                B.Panel(B.pair(B.say_(r"2", "#4CD98A"), B.pic("tangent"), h=2.6, w=3.6, buff=0.7), r"project it"),
+                B.Panel(B.pair(B.say_(r"3", "#B79CFF"), B.pic("floor_line"), h=2.6, w=3.6, buff=0.7), r"that's the bound"),
+                B.Panel(B.pair(B.pic("world"), B.say_(r"$=$", "#FF9F43"), B.say_(r"1", "#FF9F43"), h=2.2, w=3.0, buff=0.6), r"no restrictions: only one answer"),
+            ])
         self.clear_scene()

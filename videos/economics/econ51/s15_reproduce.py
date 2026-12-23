@@ -74,18 +74,6 @@ class Reproduce(VoiceoverScene):
         self.clear_scene()
 
     def known(self):
-        R = load("reproduce")
-        eq = MathTex(r"\gamma = 1,\ \delta = 1 \;\Longrightarrow\; c = (1 - \alpha\beta)\, k^{\alpha}", font_size=42,
-                     color=THEORY).move_to(UP * 1.6)
-        rows = VGroup(
-            label(r"Brock and Mirman's economy has a formula: \ test the solvers on it", font_size=22, color=WHITE),
-            label(r"collocation, \ degree 8: \ largest error " + sci(R["bm_colloc_err"]), font_size=22,
-                  color=PROJ),
-            label(r"value iteration, \ 500 points: \ largest error " + sci(R["bm_vfi_err"]), font_size=22,
-                  color=VFI),
-            label(r"tests like these run every time Agora changes: \ \texttt{tests/economics/test\_solve.py}",
-                  font_size=19, color=GREY_A),
-        ).arrange(DOWN, buff=0.35).next_to(eq, DOWN, buff=0.6)
         with self.voiceover(
             "And test the solver where the answer is known. <bookmark mark='a'/> With log utility and full "
             "depreciation, the growth model of Brock and Mirman, from Part twenty-nine, has a formula: consume a "
@@ -94,14 +82,12 @@ class Reproduce(VoiceoverScene):
             "thousand, the grid's limit. <bookmark mark='d'/> Tests like these run every time the code changes, so "
             "a mistake introduced next year is caught the day it is made."
         ) as vo:
-            vo.wait_until("a")
-            self.play(Write(eq), FadeIn(rows[0]), run_time=1.6)
-            vo.wait_until("b")
-            self.play(FadeIn(rows[1]))
-            vo.wait_until("c")
-            self.play(FadeIn(rows[2]))
-            vo.wait_until("d")
-            self.play(FadeIn(rows[3]))
+            B.storyboard(self, vo, "bcd", [
+                B.Panel(B.say_(r"$c = (1-\alpha\beta)\,y$", "#5AC8FA"), r"an economy with a known answer"),
+                B.Panel(B.pair(B.pic("waves_match"), B.say_(r"$10^{-7}$", "#FF7A7A"), h=2.6, w=3.6, buff=0.7), r"one method: parts in ten million"),
+                B.Panel(B.pair(B.pic("steps"), B.say_(r"$5 \times 10^{-4}$", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"the other: only as fine as its grid"),
+                B.Panel(B.pair(B.pic("code_page"), B.pic("repeat"), B.pic("shield_check"), h=2.2, w=3.0, buff=0.6), r"tested every time the code changes"),
+            ])
         self.clear_scene()
 
     def package(self):

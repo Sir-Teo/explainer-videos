@@ -97,34 +97,6 @@ class Frontier(VoiceoverScene):
         self.clear_scene()
 
     def open_questions(self):
-        head = heading(r"What is open")
-        items = (
-            (r"Are psychological attributes quantities?",
-             r"The conditions an order must meet are known. \ A way of testing them on data with error is not "
-             r"agreed."),
-            (r"How many sources of error, and how large is each?",
-             r"Generalizability theory splits error into items, days, judges and their mixtures. \ Most of "
-             r"psychology seldom uses it."),
-            (r"Can the field's measures be made fixed and comparable?",
-             r"Proposals for reporting them exist. \ Whether they change practice is being watched now."),
-        )
-        rows = VGroup()
-        for i, (q, a) in enumerate(items, 1):
-            num = label(rf"{i}", font_size=52, color=P.ACCENT)
-            body = VGroup(label(q, font_size=36, color=WHITE), wrapped_label(a, 11.6, 27, GREY_A))
-            body.arrange(DOWN, aligned_edge=LEFT, buff=0.1)
-            rows.add(VGroup(num, body).arrange(RIGHT, buff=0.4, aligned_edge=UP))
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.42).next_to(head, DOWN, buff=0.35)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        star = VGroup(label(r"$\star$ \ Research problem", font_size=28, color=P.ACCENT),
-                      wrapped_label(r"You have each person's answers to each item, with error. \ Devise a test of "
-                                    r"whether an additive scale lies behind them that is fair to both answers: "
-                                    r"it should fail when there is none, and pass when there is one.", 12.4, 27,
-                                    WHITE))
-        star.arrange(DOWN, aligned_edge=LEFT, buff=0.12)
-        box = SurroundingRectangle(star, color=P.ACCENT, buff=0.22, corner_radius=0.12, stroke_width=2)
-        sp = VGroup(box, star).to_edge(DOWN, buff=0.25)
         with self.voiceover(
             "Three things are open. <bookmark mark='a'/> One. Are psychological attributes quantities? We know "
             "what an order has to satisfy. We don't have an agreed way to check it on real, noisy data. "
@@ -137,10 +109,10 @@ class Frontier(VoiceoverScene):
             "of those. Given people's answers to items, with error, devise a test for an additive scale that's "
             "fair in both directions."
         ) as vo:
-            self.play(FadeIn(head))
-            for mark, r in zip("abc", rows):
-                vo.wait_until(mark)
-                self.play(FadeIn(r, shift=LEFT * 0.2))
-            vo.wait_until("d")
-            self.play(FadeIn(sp, shift=UP * 0.2))
+            B.storyboard(self, vo, "bcd", [
+                B.Panel(B.pair(B.pic("brain"), B.pic("ruler"), B.say_(r"?", "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"can a mind be measured like a length?"),
+                B.Panel(B.pair(B.pic("exam"), B.pic("calendar"), D.gavel(), h=2.2, w=3.0, buff=0.6), r"how many kinds of error?"),
+                B.Panel(B.pair(B.pic("ruler"), B.pic("world"), h=2.6, w=3.6, buff=0.7), r"rulers two laboratories can share"),
+                B.Panel(B.pair(D.scales(), B.pic("ruler"), h=2.6, w=3.6, buff=0.7), r"your turn: a fair test for a real scale"),
+            ])
         self.clear_scene()

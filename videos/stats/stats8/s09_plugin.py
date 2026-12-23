@@ -110,14 +110,6 @@ class PlugIn(StatsScene):
         self.clear_scene()
 
     def consistent(self):
-        rows = fit_rows(VGroup(
-            label(r"consistent: \ $\hat\theta_n \to \theta$ in probability (Part 6)", font_size=26),
-            label(r"unbiased and consistent are different things:", font_size=26, color=S.ACCENT),
-            MathTex(r"\tfrac1n\textstyle\sum(x_i - \bar x)^2:\ \text{biased, consistent}", font_size=28),
-            MathTex(r"x_1 \text{ alone}:\ \text{unbiased for } \mu,\ \text{not consistent}", font_size=28),
-            label(r"consistency is the least we ask; \ Part 9 asks how fast, \ and how efficiently", font_size=24, color=GREY_A),
-        ), 12.6, 0.38, [0, 0.2, 0])
-        intro = label('Unbiasedness and consistency are different properties', font_size=36)
         with self.voiceover(
             "<bookmark mark='a'/> An estimator that converges in probability to the truth is called consistent. "
             "<bookmark mark='b'/> Notice that this is a different property from unbiasedness. <bookmark mark='c'/> The "
@@ -126,12 +118,13 @@ class PlugIn(StatsScene):
             "not consistent. <bookmark mark='e'/> Consistency is the least we should ask of an estimator. Part 9 asks "
             "how fast it converges, and whether any estimator could do better."
         ) as vo:
-            self.play(FadeIn(intro))
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                if k == 0:
-                    self.play(FadeOut(intro), run_time=0.25)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "bcde", [
+                B.Panel(B.pair(B.pic("target"), B.pic("decay"), h=2.6, w=3.6, buff=0.7), r"consistent: it closes in on the truth"),
+                B.Panel(B.pair(B.say_(r"$\neq$", "#FF7A7A"), D.scales(), h=2.6, w=3.6, buff=0.7), r"not the same as unbiased"),
+                B.Panel(B.say_(r"$\frac1n \sum (x_i-\bar x)^2$", "#4CD98A"), r"biased, yet it gets there"),
+                B.Panel(B.pair(B.say_(r"$x_1$", "#B79CFF"), B.crossed(B.pic("target")), h=2.6, w=3.6, buff=0.7), r"unbiased, yet it never improves"),
+                B.Panel(B.pic("curves_race"), r"next: how fast?"),
+            ])
         self.clear_scene()
 
     def maximum(self):

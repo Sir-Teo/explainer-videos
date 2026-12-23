@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych54.common import *  # noqa: F403
 
 ROWS = [
@@ -69,14 +72,6 @@ class Ledger(VoiceoverScene):
     def tally(self):
         rows = ledger.rows(part=PART)
         assert len(rows) == 5
-        head = heading(r"What the five have in common")
-        items = rows_of([
-            (r"the techniques built on memory research, \ interleaving like testing and spacing, \ hold up", GOOD),
-            (r"the popular ideas, \ styles and the pen, \ fail or wobble; \ the famous numbers, \ two sigma and "
-             r"mindset, \ shrink", AUTH),
-            (r"learners' own judgements point the wrong way: \ fluency feels like learning", MODEL),
-            (r"the most effective way to learn feels harder, \ and that is why learners choose the opposite", YOU),
-        ], 12.4, 22, 0.44).move_to([0, -0.3, 0])
         with self.voiceover(
             "What the five have in common. <bookmark mark='a'/> The techniques built on memory research, interleaving "
             "like testing and spacing, hold up. <bookmark mark='b'/> The popular ideas, learning styles and the pen, "
@@ -85,8 +80,10 @@ class Ledger(VoiceoverScene):
             "answer to this part's question. The most effective way to learn feels harder, and that's why learners "
             "choose the opposite."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcd", items):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "bcd", [
+                B.Panel(B.pair(B.pic("shuffle"), B.pic("calendar"), B.pic("shield_check"), h=2.2, w=3.0, buff=0.6), r"mixing, testing, spacing: they hold"),
+                B.Panel(B.pair(B.crossed(B.pic("quill")), B.pic("shrink"), h=2.6, w=3.6, buff=0.7), r"the popular ideas fail or shrink"),
+                B.Panel(B.pair(B.pic("mask"), B.pic("light_bulb"), h=2.6, w=3.6, buff=0.7), r"easy feels like learning"),
+                B.Panel(B.pair(B.pic("dumbbell"), B.pic("brain"), h=2.6, w=3.6, buff=0.7), r"what works best feels harder"),
+            ])
         self.clear_scene()

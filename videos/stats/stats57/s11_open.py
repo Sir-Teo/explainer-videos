@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.stats.stats57.common import *  # noqa: F403
 
 
@@ -229,16 +232,6 @@ class OpenProblems(StatsScene):
         self.clear_scene()
 
     def problems(self):
-        rows = fit_rows(VGroup(
-            label(r"Open problems", font_size=40, color=S.ACCENT),
-            label(r"1. \ The right function class: \ choosing $\mathcal F$ from data without losing the guarantee", font_size=25),
-            label(r"2. \ Efficiency: \ the shortest sets with a guarantee; \ optimal scores beyond quantile regression", font_size=25),
-            label(r"3. \ Dependence: \ sharp guarantees for time series and spatial data, \ estimable TV terms", font_size=25),
-            label(r"4. \ Conditional on the calibration set: \ PAC-style guarantees that are not wasteful", font_size=25),
-            label(r"5. \ Structured outputs: \ sets of graphs, \ texts, \ trajectories; \ risk control for language models", font_size=25),
-            label(r"6. \ The weakest assumptions under which a functional of $P$ becomes estimable", font_size=25),
-        ), 12.6, 0.42, [0, 0, 0])
-        rows[0].set_x(0)
         with self.voiceover(
             "<bookmark mark='a'/> Six open problems. <bookmark mark='b'/> First, choosing the function class from the data "
             "without losing the guarantee. <bookmark mark='c'/> Second, efficiency: the shortest sets that keep the guarantee, "
@@ -248,8 +241,13 @@ class OpenProblems(StatsScene):
             "control for language models. <bookmark mark='g'/> And sixth, the weakest assumptions under which a functional of "
             "the distribution becomes estimable at all."
         ) as vo:
-            for k, m_ in enumerate("abcdefg"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.15))
-        self.wait(1.5)
+            B.storyboard(self, vo, "bcdefg", [
+                B.Panel(B.pair(B.say_(r"6", "#5AC8FA"), B.say_(r"?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"six open problems"),
+                B.Panel(B.pair(B.pic("two_paths"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"one: choose the method from the data"),
+                B.Panel(B.pic("ruler"), r"two: the shortest safe sets"),
+                B.Panel(B.pair(B.pic("cycle_wave"), B.pic("map_dots"), h=2.6, w=3.6, buff=0.7), r"three: when neighbours are alike"),
+                B.Panel(B.pair(B.pic("urn_balls"), B.say_(r"!", "#FF9F43"), h=2.6, w=3.6, buff=0.7), r"four: safe for the sample you got"),
+                B.Panel(B.pair(B.pic("robot_head"), D.org_chart(), h=2.6, w=3.6, buff=0.7), r"five: lists, graphs, language models"),
+                B.Panel(B.pair(B.say_(r"?", "#FF7AC6"), B.pic("world"), h=2.6, w=3.6, buff=0.7), r"six: how little must we assume?"),
+            ])
         self.clear_scene()

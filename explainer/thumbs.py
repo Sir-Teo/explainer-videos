@@ -418,6 +418,17 @@ def brain_rod():
 
 
 def fish():
+    """A live fish; the salmon of the brain scanner is `dead_fish`."""
+    fin, body = "#F2A93B", "#FFC857"
+    return VGroup(blob([(1.9, 0), (3.1, 1.15), (2.7, 0), (3.1, -1.15)], fin), blob([(-0.7, 0.9), (0.2, 1.75), (1.1, 0.75)], fin),
+                  blob([(-3, 0), (-1.7, 1.05), (0.2, 1.15), (2.2, 0.2), (2.2, -0.2), (0.2, -1.15), (-1.7, -1.05)], body),
+                  blob([(-0.6, -0.1), (0.35, -0.2), (0.15, -0.75), (-0.55, -0.45)], fin),
+                  Arc(radius=0.85, start_angle=-0.8, angle=1.6, color=fin, stroke_width=8).move_to([-1.2, 0, 0]),
+                  c(-2.15, 0.28, 0.24, W), c(-2.2, 0.28, 0.12, BG))
+
+
+def dead_fish():
+    """The dead salmon whose brain scan lit up."""
     return VGroup(p([(2.0, 0), (3.1, 1.1), (2.8, 0), (3.1, -1.1)], "#FF8A73", 0, "#FF8A73"),
                   blob([(-3, 0), (-1.7, 1.05), (0.2, 1.2), (2.2, 0.15), (2.2, -0.15), (0.2, -1.2), (-1.7, -1.05)], "#FF8A73"),
                   p([(-0.3, 1.1), (0.4, 1.8), (1.0, 0.85)], "#FF8A73", 0, "#FF8A73"), Arc(radius=0.9, start_angle=-0.8, angle=1.6, color=BG, stroke_width=8).move_to([-1.35, 0, 0]),

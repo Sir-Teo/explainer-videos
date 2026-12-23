@@ -153,12 +153,6 @@ class MNAR(StatsScene):
         self.clear_scene()
 
     def exclusion(self):
-        rows = fit_rows(VGroup(
-            label(r"without a variable that affects selection but not the outcome, \ $\lambda$ is nearly linear in $x$", font_size=26, color=MNC),
-            label(r"then the model is identified only by the normal distribution's shape", font_size=26),
-            label(r"so the answer rests on an untestable assumption, \ and the estimates are fragile", font_size=26, color=MNC),
-            label(r"Little (1985), \ Manski (1989): \ treat selection models as sensitivity analyses", font_size=26, color=TAUC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Heckman's model needs care. Without a variable that shifts selection but not the outcome, "
             "the Mills ratio is almost a linear function of the regressors, <bookmark mark='b'/> and the model is "
@@ -166,9 +160,12 @@ class MNAR(StatsScene):
             "assumption no data can check, and the estimates swing widely. <bookmark mark='d'/> Roderick Little and Charles "
             "Manski urged treating selection models as one sensitivity analysis among several, not as the answer."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "bcd", [
+                B.Panel(B.pair(B.pic("mask"), B.pic("scatter"), h=2.6, w=3.6, buff=0.7), r"who answers, and what they'd say, are tangled"),
+                B.Panel(B.pair(B.say_(r"?", "#FF7A7A"), B.pic("hist"), h=2.6, w=3.6, buff=0.7), r"only the exact shape separates them"),
+                B.Panel(B.pair(B.crossed(B.pic("clipboard")), B.pic("spaghetti"), h=2.6, w=3.6, buff=0.7), r"no data can check it"),
+                B.Panel(B.donut(0.25, "#FFD166"), r"one analysis among several"),
+            ])
         self.clear_scene()
 
     def pattern(self):

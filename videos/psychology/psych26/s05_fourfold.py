@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych26.common import *  # noqa: F403
 
 
@@ -108,22 +111,9 @@ class Fourfold(VoiceoverScene):
 
     def common_ratio(self):
         d = load("fourfold")
-        head = heading(r"One more: \ the common-ratio effect")
-        pct_ = d["kt_pct"]
-        rows_l = VGroup(
-            label(r"4{,}000 at .80, \ or 3{,}000 for sure", font_size=26, color=WHITE),
-            label(rf"{100 - pct_['P3']}\% \ take the sure 3{{,}}000", font_size=26, color=SURE),
-            label(r"4{,}000 at .20, \ or 3{,}000 at .25", font_size=26, color=WHITE),
-            label(rf"{pct_['P4']}\% \ take the 4{{,}}000", font_size=26, color=RISKY),
-        ).arrange(DOWN, buff=0.3).move_to([-3.2, 0.6, 0])
-        rows = rows_of([
-            (r"the second pair is the first with every chance divided by four", WHITE),
-            (r"expected utility says the ratio of chances is all that matters: \ the choice should not change", NORM),
-            (r"prospect theory, \ with the 1992 values, \ makes both popular choices: \ the sure thing, \ then the "
-             r"larger prize", MODEL),
-        ], 5.8, 23, 0.32).move_to([3.4, 0.4, 0])
-        tag = published_tag(r"Kahneman \& Tversky (1979), \ Problems 3 and 4, \ $N = 95$")
         assert d["kt_verdict"]["P3"] == "other" and d["kt_verdict"]["P4"] == "risky"
+        pct_ = d["kt_pct"]
+        tag = published_tag(r"Kahneman \& Tversky (1979), \ Problems 3 and 4, \ $N = 95$")
         with self.voiceover(
             "One more classic, which the same two curves also handle. <bookmark mark='a'/> Offered four thousand "
             f"with probability point eight or three thousand for sure, {100 - pct_['P3']} percent took the sure "
@@ -134,10 +124,10 @@ class Fourfold(VoiceoverScene):
             "sure three thousand, and once both are long shots, the bigger prize wins. Computed with the 1992 "
             "values, the theory makes both of the popular choices."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r) for r in rows_l], lag_ratio=0.6), run_time=4)
-            for m, r in zip("bcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "bcd", [
+                B.Panel(B.row(B.named(B.pair(B.say_(rf"{100 - pct_['P3']}\%", "#5AC8FA")), r"take the sure 3{,}000", size=40), B.named(B.pair(B.say_(rf"{pct_['P4']}\%", "#5AC8FA")), r"take the 4{,}000, at long odds", size=40), buff=0.9), r"two choices that don't match"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"0.80", "#FF7A7A")), r"became 0.20", size=40), B.say_(r"$\div 4$", "#FF7A7A"), B.named(B.pair(B.say_(r"1", "#FF7A7A")), r"became 0.25", size=40), buff=0.9), r"the same pair, every chance cut to a quarter"),
+                B.Panel(B.pair(D.scales(), B.say_(r"$=$", "#4CD98A"), D.scales(), h=2.2, w=3.0, buff=0.6), r"by the old rule, nothing should change"),
+                B.Panel(B.pic("prospect"), r"by this curve, it should"),
+            ], tag=tag)
         self.clear_scene()

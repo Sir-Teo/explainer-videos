@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from explainer.stats.board import coverage_board, load_all
@@ -140,14 +143,6 @@ class Overdispersion(StatsScene):
         self.clear_scene()
 
     def remedies(self):
-        rows = fit_rows(VGroup(
-            label(r"quasi-Poisson: \ variance $\phi\mu$; \ a quick fix when the variance is roughly proportional", font_size=24),
-            label(r"negative binomial: \ a gamma-mixed Poisson, \ variance $\mu + \mu^2/k$ \ (Greenwood \& Yule 1920)", font_size=24, color=S.ALT),
-            label(r"sandwich standard errors: \ heteroskedasticity-robust under a correct mean and regularity", font_size=24, color=HIT),
-            label(r"random effects: \ model the towns' differences directly \ (Part 25)", font_size=24, color=S.PRIOR),
-            label(r"always check: \ dispersion, \ deviance on its df, \ residuals against fitted means", font_size=24, color=OBS),
-        ), 12.4, 0.44, [0, 0, 0])
-        intro = label('Match the variance model to the observed dispersion', font_size=36)
         with self.voiceover(
             "The remedies. <bookmark mark='a'/> Quasi-Poisson, a quick fix when the variance is roughly proportional to the mean. "
             "<bookmark mark='b'/> The negative binomial, a Poisson whose rate is itself gamma-distributed, with variance mu plus "
@@ -156,12 +151,13 @@ class Overdispersion(StatsScene):
             "directly, Part 25. <bookmark mark='e'/> And always check before trusting a Poisson standard error: the dispersion, "
             "the deviance against its degrees of freedom, and the residuals against the fitted means."
         ) as vo:
-            self.play(FadeIn(intro))
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                if k == 0:
-                    self.play(FadeOut(intro), run_time=0.25)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "bcde", [
+                B.Panel(B.pair(B.pic("bell_shift"), B.say_(r"$\phi \mu$", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"quick: stretch the variance"),
+                B.Panel(B.row(B.say_(r"$\mu + \mu^2/k$", "#FF7A7A"), B.named(B.pair(B.say_(r"1920", "#FF7A7A")), r"Greenwood and Yule", size=40), buff=0.9), r"let the rate itself vary"),
+                B.Panel(B.pair(D.cookie(), B.pic("intervals"), h=2.6, w=3.6, buff=0.7), r"sandwich error bars"),
+                B.Panel(B.pair(D.house(2.2), D.house(2.0), D.house(2.4), h=2.2, w=3.0, buff=0.6), r"let each town differ"),
+                B.Panel(B.pair(D.magnifier(), B.pic("scatter"), h=2.6, w=3.6, buff=0.7), r"and always check first"),
+            ])
         self.clear_scene()
 
     def board(self):

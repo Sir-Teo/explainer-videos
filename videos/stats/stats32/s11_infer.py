@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from explainer.stats.board import coverage_board, load_all
@@ -305,12 +308,6 @@ class Inference(StatsScene):
         self.clear_scene()
 
     def posi(self):
-        rows = fit_rows(VGroup(
-            label(r"two targets: \ the true $\beta_j$, \ or the coefficient in the selected model", font_size=24),
-            label(r"debiasing aims at the true $\beta_j$, \ assuming sparsity", font_size=24, color=DEB),
-            label(r"PoSI (Berk et al. 2013) and selective inference (Lee et al. 2016) aim at the selected model, \ with no sparsity", font_size=24, color=SPIKE),
-            label(r"both, \ and their costs: \ Part 56", font_size=24, color=GREY_A),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> One subtlety remains: which target? The true coefficient in the full model, or the "
             "coefficient of a variable in whatever model was selected? <bookmark mark='b'/> Debiasing aims at the "
@@ -320,7 +317,10 @@ class Inference(StatsScene):
             "noise conditions. The interval cost depends on the selection and target. <bookmark mark='d'/> Part 56 "
             "develops both."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "bcd", [
+                B.Panel(B.pair(B.pic("target"), B.pic("target"), h=2.6, w=3.6, buff=0.7), r"two targets"),
+                B.Panel(B.pair(B.pic("sparse"), B.pic("intervals"), h=2.6, w=3.6, buff=0.7), r"the full model's"),
+                B.Panel(B.pair(B.pic("forest"), B.pic("intervals"), h=2.6, w=3.6, buff=0.7), r"or the chosen model's"),
+                B.Panel(B.pair(D.book(), B.say_(r"56", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"Part 56 takes up both"),
+            ])
         self.clear_scene()

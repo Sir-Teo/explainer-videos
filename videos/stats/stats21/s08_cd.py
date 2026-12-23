@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats21.common import *  # noqa: F403
@@ -134,16 +137,6 @@ class CoordinateDescent(StatsScene):
         self.clear_scene()
 
     def why_fast(self):
-        rows = fit_rows(VGroup(
-            label(r"each update: \ one inner product, \ $O(n)$", font_size=24, color=PATH),
-            label(r"warm starts: \ solve for a decreasing sequence of $\lambda$, \ each from the last", font_size=24, color=NEWT),
-            label(r"active sets: \ cycle over the non-zero coefficients until they settle", font_size=24, color=TEAL),
-            label(r"screening rules: \ discard predictors that must be zero", font_size=24, color=HIT),
-            label(r"Friedman, \ Hastie \& Tibshirani (2010): \ \texttt{glmnet}, \ efficient regularization paths with warm starts and screening", font_size=22, color=GREY_A),
-        ), 12.4, 0.5, [0, 0, 0])
-        intro = label('Warm starts and sparse updates make regularization paths efficient', font_size=36).move_to([0, 3.35, 0])
-        if intro.width > 12.5:
-            intro.width = 12.5
         with self.voiceover(
             "Coordinate descent became the standard way to fit the lasso for reasons that compound. <bookmark "
             "mark='a'/> Each update costs one inner product. <bookmark mark='b'/> Warm starts: you want the whole "
@@ -154,10 +147,13 @@ class CoordinateDescent(StatsScene):
             "in 2010, and it computes an entire regularization path in a small multiple of the cost of an individual "
             "fit in favorable problems. The speed depends on sparsity, correlations, tolerances and the lambda path."
         ) as vo:
-            self.play(FadeIn(intro))
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "bcde", [
+                B.Panel(B.pair(B.pic("steps"), B.say_(r"O(n)", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"each step is cheap"),
+                B.Panel(B.pic("repeat"), r"start from the last answer"),
+                B.Panel(B.pic("sparse"), r"most are zero: skip them"),
+                B.Panel(B.pic("snip"), r"rule some out before starting"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"2010", "#FF9F43")), r"glmnet", size=40), B.pic("clock"), buff=0.9), r"the whole path, almost for free"),
+            ])
         self.clear_scene()
 
     def stuck(self):

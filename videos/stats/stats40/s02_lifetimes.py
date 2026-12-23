@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats40.common import *  # noqa: F403
@@ -53,12 +56,6 @@ class Lifetimes(StatsScene):
         self.clear_scene()
 
     def hazard_meaning(self):
-        rows = fit_rows(VGroup(
-            label(r"the hazard is a rate, \ per unit time, \ among the living", font_size=26, color=HAZC),
-            label(r"a hazard of 0.01 a year: \ about 1 in 100 of those alive die over the next year", font_size=26),
-            label(r"it can rise \ (ageing), \ fall \ (infant mortality, \ after surgery), \ or be constant", font_size=26, color=TAUC),
-            label(r"constant hazard $\lambda$: \ the exponential, \ no memory, \ $S = e^{-\lambda t}$ \ (Part 3)", font_size=26, color=GREY_A),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The hazard is the natural language for lifetimes because it describes risk among "
             "those still at risk. <bookmark mark='b'/> A hazard of point zero one a year means that, of those alive "
@@ -67,9 +64,12 @@ class Lifetimes(StatsScene):
             "mark='d'/> which gives the exponential distribution of Part three, the only nondegenerate continuous "
             "lifetime distribution with the memoryless property."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "bcd", [
+                B.Panel(B.pair(B.people(10, "#5AC8FA", cols=5), B.pic("clock"), h=2.6, w=3.6, buff=0.7), r"the risk, among those still here"),
+                B.Panel(B.people(100, "#5AC8FA", cols=20, lit=range(1)), r"about one in a hundred, this year"),
+                B.Panel(B.pic("u_curve"), r"it can rise, fall or stay"),
+                B.Panel(B.pair(B.pic("decay"), B.say_(r"$e^{-\lambda t}$", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"staying constant: the memoryless one"),
+            ])
         self.clear_scene()
 
     def graunt(self):

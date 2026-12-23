@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ45.common import *  # noqa: F403
 
 
@@ -39,38 +42,7 @@ class Markets(VoiceoverScene):
         self.clear_scene()
 
     def ledger(self):
-        K = load("contract")
-        S = load("shrouded")
-        X = load("experience")
-        rows = VGroup()
-        spec = [
-            (r"mugs, \ traded often", rf"trade rises from {100 * X['share_traded'][0]:.0f}\% to "
-                                      rf"{100 * X['share_traded'][-1]:.0f}\% with experience", r"cured", GAIN),
-            (r"the gym, \ monopoly", rf"naifs lose {dollars(-K['naif_monopoly']['realized_surplus'])} a month "
-                                    r"by joining", r"exploited", LOSS),
-            (r"the gym, \ competition", rf"fees fall to {dollars(K['naif_competition']['F'])}; \ visits still "
-                                       r"priced below cost", r"passed back", SOPH),
-            (r"printers, \ competition", rf"myopes pay {dollars(S['myope_pays'])}, \ sophisticates "
-                                         rf"{dollars(S['soph_pays'])}", r"cross-subsidy", HOLD),
-            (r"printers, \ honesty", r"the firm that unshrouds \\ gains no customers", r"no cure", LOSS),
-        ]
-        for nm, what, verdict, col in spec:
-            a = label(nm, font_size=20, color=WHITE)
-            b = label(what, font_size=18, color=GREY_A)
-            c = label(verdict, font_size=20, color=col)
-            row = VGroup(a, b, c)
-            rows.add(row)
-        for row in rows:
-            row[0].move_to(np.array([-4.6, 0, 0]))
-            row[1].move_to(np.array([0.3, 0, 0]))
-            row[2].move_to(np.array([4.9, 0, 0]))
-        rows.arrange(DOWN, buff=0.45).move_to(DOWN * 0.2)
-        for row in rows:
-            row[0].set_x(-4.6)
-            row[1].set_x(0.3)
-            row[2].set_x(4.9)
-        head = label(r"the Island's ledger", font_size=28, color=E.ACCENT).to_edge(UP, buff=0.6)
-        tag = island_tag(corner=DR, font_size=14)
+        tag = island_tag(corner=DR, font_size=16)
         with self.voiceover(
             "The Island's markets give a mixed ledger. <bookmark mark='a'/> Where people trade the same good "
             "often, experience cures the endowment effect. <bookmark mark='b'/> A monopoly gym designs its contract "
@@ -81,12 +53,13 @@ class Markets(VoiceoverScene):
             "curse of debiasing. Markets cure some biases and feed on others; which, depends on how often people "
             "decide, how fast they learn, and whether a firm gains by teaching them."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag), FadeIn(rows[0][:2]))
-            vo.wait_until("a")
-            self.play(FadeIn(rows[0][2]))
-            for mk, r_ in zip("bcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.1))
+            B.storyboard(self, vo, "bcde", [
+                B.Panel(B.pair(B.pic("repeat"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"trade often, and the mistake fades"),
+                B.Panel(B.pair(B.pic("dumbbell"), B.pic("mask"), h=2.6, w=3.6, buff=0.7), r"the gym earns from those who overestimate themselves"),
+                B.Panel(B.pair(D.shop(2.4), D.shop(2.4), B.coins(), h=2.2, w=3.0, buff=0.6), r"rivals hand the money back"),
+                B.Panel(B.pair(D.shop(2.4), D.shop(2.4), B.pic("mask"), h=2.2, w=3.0, buff=0.6), r"but the hidden price stays hidden"),
+                B.Panel(B.pair(B.crossed(B.pic("megaphone")), h=3.2, w=6.0), r"and telling the truth doesn't pay"),
+            ], tag=tag)
         self.clear_scene()
 
     def verdict(self):

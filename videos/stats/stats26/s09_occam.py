@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 from scipy import stats
 
@@ -172,12 +175,6 @@ class Occam(StatsScene):
         self.clear_scene()
 
     def lessons(self):
-        rows = fit_rows(VGroup(
-            label(r"empirical Bayes for hyperparameters: \ maximize the evidence over $\alpha$, \ $\sigma$", font_size=24, color=SHRUNK),
-            label(r"`type II maximum likelihood': \ Part 25's REML is one", font_size=24),
-            label(r"Gaussian processes choose their length scales this way \ (Part 39)", font_size=24),
-            label(r"the evidence asks about the prior too: \ a silly prior loses", font_size=24, color=RES),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The evidence is also a tool for tuning. Maximizing it over hyperparameters, like "
             "the prior precision or the noise level, is empirical Bayes once more, <bookmark mark='b'/> called type "
@@ -188,7 +185,10 @@ class Occam(StatsScene):
             "the choice of prior is part of the prediction being judged. Tuning hyperparameters also leaves "
             "uncertainty that plug-in estimates do not propagate."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "bcd", [
+                B.Panel(B.pair(B.pic("gauge_face"), B.pic("contour"), h=2.6, w=3.6, buff=0.7), r"the evidence can also tune"),
+                B.Panel(B.pair(B.say_(r"1", "#FF7A7A"), B.say_(r"$+$", "#FF7A7A"), B.say_(r"2", "#FF7A7A"), h=2.2, w=3.0, buff=0.6), r"maximum likelihood, second kind"),
+                B.Panel(B.pair(B.pic("waves_match"), B.pic("ruler"), h=2.6, w=3.6, buff=0.7), r"how smooth should the curve be?"),
+                B.Panel(B.pair(D.gavel(), B.say_(r"$p(\theta)$", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"it judges the prior too"),
+            ])
         self.clear_scene()

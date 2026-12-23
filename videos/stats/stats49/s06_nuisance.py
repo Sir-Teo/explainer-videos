@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats49.common import *  # noqa: F403
@@ -135,17 +138,14 @@ class EfficientScore(StatsScene):
         self.clear_scene()
 
     def cases(self):
-        rows = fit_rows(VGroup(
-            label(r"adaptive: \ symmetric location; \ certain regression error-density nuisances under suitable independence conditions", font_size=24, color=EFFC),
-            label(r"without a shape-centering restriction, location + unrestricted shape is unidentified", font_size=24, color=NUIC),
-            label(r"not adaptive: \ the ATE: \ unknown regressions add $E[\sigma_1^2/e + \sigma_0^2/(1-e)]$", font_size=24, color=NUIC),
-            label(r"in between: \ Cox's $\beta$: \ the risk-set centring is the price of the unknown baseline", font_size=24, color=GREY_A),
-            label(r"the efficient score is orthogonal to the nuisance: \ chapter 8's Neyman orthogonality", font_size=24, color=TANC),
-        ), 12.4, 0.55, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Adaptation happens in a few lucky models: symmetric location, linear regression with symmetric errors, and partially linear models with suitable independent error-density nuisance assumptions. Adaptation must specify which nuisance is being treated as unknown. <bookmark mark='b'/> An unrestricted location-plus-unknown-shape decomposition is unidentified without a centring convention. Means and medians can still be defined without symmetry; they then represent different models and targets. <bookmark mark='c'/> And it fails for the average treatment effect, whose bound includes the inverse-propensity-weighted residual variances that the unknown outcome regressions bring. <bookmark mark='d'/> Cox's model is in between: centring at the risk set is exactly the price of not knowing the baseline. <bookmark mark='e'/> But the efficient score always has one property, by construction: it is orthogonal to the nuisance directions. Chapter eight shows why that orthogonality is what makes their first-order errors vanish, subject to sufficient remainder rates and stochastic control."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "bcde", [
+                B.Panel(B.pair(B.pic("clock"), B.pic("hist"), h=2.6, w=3.6, buff=0.7), r"sometimes, not knowing costs nothing"),
+                B.Panel(B.pair(B.pic("mask"), B.say_(r"?", "#FF7A7A"), h=2.6, w=3.6, buff=0.7), r"if the shape is free, what is the centre?"),
+                B.Panel(B.pair(B.crossed(B.pic("shield_check")), B.pic("causal_graph"), h=2.6, w=3.6, buff=0.7), r"for a treatment effect, it does cost"),
+                B.Panel(B.pair(B.pic("km_steps"), B.say_(r"1972", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"Cox: in between"),
+                B.Panel(B.pic("orient"), r"but always at right angles to the unknown"),
+            ])
         self.clear_scene()

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych52.common import *  # noqa: F403
 
 ROWS = [
@@ -66,15 +69,6 @@ class Ledger(VoiceoverScene):
     def tally(self):
         rows = ledger.rows(part=PART)
         assert len(rows) == 4
-        head = heading(r"What the four have in common")
-        items = rows_of([
-            (r"two are quantitative models of perception and action, \ tested against users: \ both replicate",
-             GOOD),
-            (r"two are rules of thumb that travelled faster than their evidence: \ one contested, \ one never a "
-             r"finding", AUTH),
-            (r"a design rule is only as good as the measurement under it", WHITE),
-            (r"engineering with psychology works where the psychology is quantitative, \ and tested", YOU),
-        ], 12.4, 22, 0.44).move_to([0, -0.3, 0])
         with self.voiceover(
             "What the four have in common. <bookmark mark='a'/> Two are quantitative models of perception and action, "
             "tested against users, and both replicate. <bookmark mark='b'/> Two are rules of thumb that "
@@ -83,8 +77,10 @@ class Ledger(VoiceoverScene):
             "here's the answer to this part's question. Engineering with psychology works where the psychology is "
             "quantitative, and tested."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcd", items):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "bcd", [
+                B.Panel(B.pair(B.pic("target"), B.pic("clock"), B.pic("shield_check"), h=2.2, w=3.0, buff=0.6), r"two laws, tested on real users"),
+                B.Panel(B.pair(B.pic("megaphone"), B.crossed(B.pic("clipboard")), h=2.6, w=3.6, buff=0.7), r"two rules that outran their evidence"),
+                B.Panel(B.pair(B.pic("ruler"), D.blueprint(), h=2.6, w=3.6, buff=0.7), r"a rule is as good as its measurement"),
+                B.Panel(B.pair(B.pic("gauge_face"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"it works where the psychology is in numbers"),
+            ])
         self.clear_scene()

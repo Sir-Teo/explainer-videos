@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych47.common import *  # noqa: F403
 
 ROWS = [
@@ -59,14 +62,6 @@ class Ledger(VoiceoverScene):
     def tally(self):
         rows = ledger.rows(part=PART)
         assert len(rows) == 3
-        head = heading(r"What the three have in common")
-        items = rows_of([
-            (r"each is about the level at which a claim is made: \ items, \ persons, \ or moments", WHITE),
-            (r"the first is settled because it is arithmetic: \ ignore a source of variation, \ and the error rate "
-             r"rises", GOOD),
-            (r"the other two ask a lot of short, \ noisy series from single people", AUTH),
-            (r"idiographic claims need idiographic data: \ many occasions, \ for each person", YOU),
-        ], 12.4, 23, 0.46).move_to([0, -0.3, 0])
         with self.voiceover(
             "What the three have in common. <bookmark mark='a'/> Each is about the level at which a claim is made: "
             "items, persons, or moments. <bookmark mark='b'/> The first is settled because it's arithmetic. Ignore a "
@@ -74,8 +69,10 @@ class Ledger(VoiceoverScene):
             "noisy series from single people. <bookmark mark='d'/> Claims about a person need data about a person: "
             "many occasions, for each one."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcd", items):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "bcd", [
+                B.Panel(B.pair(B.pic("exam"), D.person(), B.pic("clock"), h=2.2, w=3.0, buff=0.6), r"items, people, or moments?"),
+                B.Panel(B.pair(B.say_(r"$1 + 1 = 2$", "#FF7A7A"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"the first is arithmetic: settled"),
+                B.Panel(B.pair(D.phone(), B.pic("spaghetti"), h=2.6, w=3.6, buff=0.7), r"the others: short, noisy records"),
+                B.Panel(B.pair(D.person(), B.pic("calendar"), h=2.6, w=3.6, buff=0.7), r"to speak of a person, watch the person"),
+            ])
         self.clear_scene()

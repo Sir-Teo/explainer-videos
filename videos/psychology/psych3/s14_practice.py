@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych3.common import *  # noqa: F403
 
 
@@ -61,27 +64,6 @@ class Practice(VoiceoverScene):
     def five(self):
         ts = load("truescore")
         half = 1.96 * ts["sem"]
-        head = label(r"Five questions for any score", font_size=44, color=P.ACCENT).to_edge(UP, buff=0.45)
-        qs = VGroup(
-            label(r"1. \ What kind of scale is it?", font_size=34),
-            label(r"2. \ How much of it is error?", font_size=34),
-            label(r"3. \ Consistent across what?", font_size=34),
-            label(r"4. \ What shows it measures what its name says?", font_size=34),
-            label(r"5. \ Is it a new name for an old thing?", font_size=34),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).move_to([-2.6, 0.35, 0])
-        side = VGroup(
-            label(r"which sentences about it mean something", font_size=24, color=GREY_A),
-            label(rf"a score of 33 is a range: \ $33 \pm {half:.0f}$", font_size=24, color=GREY_A),
-            label(r"questions, days, or judges", font_size=24, color=GREY_A),
-            label(r"other methods agree; \ other traits do not", font_size=24, color=GREY_A),
-            label(r"correct for unreliability, then compare", font_size=24, color=GREY_A),
-        )
-        for s_, q in zip(side, qs):
-            s_.next_to(q, RIGHT, buff=0.5)
-            s_.set_x(3.9)
-        who = wrapped_label(r"Who uses this: \ test developers, survey researchers, clinicians, people-analytics "
-                            r"and data teams, and anyone who is handed a score and asked to act on it.", 12.4, 26,
-                            GREY_A).to_edge(DOWN, buff=0.55)
         with self.voiceover(
             "So here are five questions to carry away, for the next time someone hands you a score. "
             "<bookmark mark='a'/> One: what kind of scale is it? That tells you which sentences about it mean "
@@ -94,11 +76,12 @@ class Practice(VoiceoverScene):
             "researchers, clinicians, and the analysts who turn behaviour into numbers. They cost nothing to "
             "ask, and most scores in circulation have never been asked them."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, q, s_ in zip("abcde", qs, side):
-                vo.wait_until(m)
-                self.play(FadeIn(q, shift=RIGHT * 0.2))
-                self.play(FadeIn(s_), run_time=0.6)
-            vo.wait_until("f")
-            self.play(FadeIn(who))
+            B.storyboard(self, vo, "bcdef", [
+                B.Panel(B.pair(B.say_(r"1", "#5AC8FA"), B.pic("ruler"), h=2.6, w=3.6, buff=0.7), r"what kind of scale?"),
+                B.Panel(B.named(B.pair(B.say_(rf"$33 \pm {half:.0f}$", "#FF7A7A"), h=2.9, w=5.0), r"our score", size=40), r"two: how much is error?"),
+                B.Panel(B.pair(B.say_(r"3", "#4CD98A"), B.pic("calendar"), D.gavel(), h=2.2, w=3.0, buff=0.6), r"three: consistent across what?"),
+                B.Panel(B.pair(B.say_(r"4", "#B79CFF"), B.pic("two_docs"), B.pic("target"), h=2.2, w=3.0, buff=0.6), r"four: does it measure what it says?"),
+                B.Panel(B.pair(B.say_(r"5", "#FF9F43"), D.price_tag(), h=2.6, w=3.6, buff=0.7), r"five: a new name for an old thing?"),
+                B.Panel(B.pair(B.say_(r"\$0", "#48D6C8"), B.pic("clipboard"), h=2.6, w=3.6, buff=0.7), r"they cost nothing to ask"),
+            ])
         self.clear_scene()

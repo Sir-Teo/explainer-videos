@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats39.common import *  # noqa: F403
@@ -166,12 +169,6 @@ class Points(StatsScene):
         self.clear_scene()
 
     def caveat(self):
-        rows = fit_rows(VGroup(
-            label(r"but people do not live at random either", font_size=28, color=MISSC),
-            label(r"deaths would cluster wherever the houses are, \ with or without a bad pump", font_size=26),
-            label(r"the right null: \ an inhomogeneous process \ with intensity $\propto$ the population", font_size=26, color=TAUC),
-            label(r"then: \ the inhomogeneous $K$ \ (Baddeley, \ M{\o}ller \& Waagepetersen 2000), \ or case--control designs", font_size=26, color=BANDC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> But this test answers the wrong question. <bookmark mark='b'/> People do not live at "
             "random, so deaths would cluster wherever the houses are, with or without a contaminated pump. <bookmark "
@@ -180,9 +177,12 @@ class Points(StatsScene):
             "epidemiologists compare the cases with controls drawn from the same population, as Snow in effect did by "
             "counting who drank from which pump."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "bcd", [
+                B.Panel(B.pair(B.say_(r"?", "#5AC8FA"), B.pic("water_pump"), h=2.6, w=3.6, buff=0.7), r"the wrong question"),
+                B.Panel(B.pair(D.house(2.4), D.house(2.4), D.house(2.4), h=2.2, w=3.0, buff=0.6), r"people live in clusters anyway"),
+                B.Panel(B.pair(B.pic("map_dots"), D.scales(), B.pic("crowd_dots"), h=2.2, w=3.0, buff=0.6), r"compare with where people live"),
+                B.Panel(B.pair(B.pic("water_pump"), B.pic("crowd_dots"), h=2.6, w=3.6, buff=0.7), r"as Snow did: who drank from which?"),
+            ])
         self.clear_scene()
 
     def cox(self):

@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from videos.psychology.psych22.common import *  # noqa: F403
 
 
@@ -143,20 +147,6 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def tally(self):
-        rows = ledger.rows(part=PART)
-        head = heading(r"Part 22 in the Ledger")
-        counts = {}
-        for f in rows:
-            counts[f.status] = counts.get(f.status, 0) + 1
-        lines = VGroup(*[label(rf"{st}: \ {n}", font_size=30, color=GREY_A) for st, n in counts.items()]).arrange(
-            DOWN, buff=0.3, aligned_edge=LEFT).move_to([-3.0, 0.5, 0])
-        rows_ = rows_of([
-            (r"the regularities held: \ typicality, \ the basic level, \ the prototype effect, \ the ordering, \ "
-             r"the law", MODEL),
-            (r"what failed was a theory, \ the tidy hierarchy, \ and what shrank were effects first measured on "
-             r"the most favourable items", LOST),
-            (r"a lesson for the theory chapters: \ data that every model predicts can't choose between them", CAT_A),
-        ], 6.2, 22, 0.32).move_to([3.3, 0.3, 0])
         with self.voiceover(
             "Here is the part's tally. <bookmark mark='a'/> The regularities held: typicality, the basic level, the "
             "prototype effect, the ordering of the six problems, and Shepard's law. <bookmark mark='b'/> What failed "
@@ -165,8 +155,9 @@ class Ledger(VoiceoverScene):
             "model predicts can't tell you which model is right. It took designs like the five-four structure, and "
             "the six problems, to make the theories disagree."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(lines))
-            for m, r in zip("abc", rows_):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "bc", [
+                B.Panel(B.pair(B.pic("shield_check"), B.pic("owl"), h=2.6, w=3.6, buff=0.7), r"the patterns held"),
+                B.Panel(B.pair(B.crossed(pix.tree(("", ("", "", ""), ("", "", "")))), B.pic("shrink"), h=2.6, w=3.6, buff=0.7), r"the tidy tree failed; some effects shrank"),
+                B.Panel(B.pair(B.pic("crystal"), B.say_(r"$=$", "#4CD98A"), B.pic("crystal"), h=2.2, w=3.0, buff=0.6), r"if every theory predicts it, it decides nothing"),
+            ])
         self.clear_scene()

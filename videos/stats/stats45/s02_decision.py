@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats45.common import *  # noqa: F403
@@ -26,12 +29,6 @@ class Decision(StatsScene):
         self.chapter(1, r"Decision theory", r"Estimation as a game against nature", lit=(1950,), part=PART, said="Chapter one. Decision theory: estimation as a game against nature.")
 
     def wald(self):
-        rows = fit_rows(VGroup(
-            label(r"1928, \ 1944: \ von Neumann (and Morgenstern): \ the theory of games", font_size=26, color=GREY_A),
-            label(r"1939: \ Abraham Wald: \ estimation and testing as one problem, \ a choice under uncertainty", font_size=26),
-            label(r"1950: \ \emph{Statistical Decision Functions}", font_size=26, color=S.ACCENT),
-            label(r"nature picks $\theta$; \ the statistician picks a rule $\delta$; \ the loss is scored on average", font_size=26, color=MMC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> John von Neumann's theory of games, from 1928 and his 1944 book with Oskar Morgenstern, "
             "studied two players choosing strategies against each other. <bookmark mark='b'/> In 1939 Abraham Wald saw that "
@@ -40,9 +37,12 @@ class Decision(StatsScene):
             "plane crash in India. <bookmark mark='d'/> In Wald's game, nature picks the parameter, the statistician picks a "
             "rule for turning data into an action, and the loss is scored on average over the data."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "bcd", [
+                B.Panel(B.row(B.pic("horse"), B.named(B.pair(B.say_(r"1944", "#5AC8FA")), r"von Neumann and Morgenstern", size=40), buff=0.9), r"two players, choosing"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"1939", "#FF7A7A")), r"Abraham Wald", size=40), B.pic("two_paths"), buff=0.9), r"statistics is a game as well"),
+                B.Panel(B.row(D.book(), B.named(B.pair(B.say_(r"1950", "#4CD98A")), r"his book", size=40), buff=0.9), r"the year he died"),
+                B.Panel(B.then(B.pair(B.pic("world")), B.pair(B.pic("dice")), B.pair(D.scales())), r"nature picks; we answer; count the cost"),
+            ])
         self.clear_scene()
 
     def language(self):

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats47.common import *  # noqa: F403
@@ -114,13 +117,6 @@ class Quantiles(StatsScene):
         self.clear_scene()
 
     def uses(self):
-        rows = fit_rows(VGroup(
-            label(r"what the representation buys:", font_size=28, color=GREY_A),
-            label(r"joint limits of several quantiles: \ the interquartile range, \ L-estimators, \ trimmed means", font_size=26),
-            label(r"Part 23's quantile-regression SEs, \ Part 40's median survival: \ the same linearization", font_size=26, color=GOODC),
-            label(r"the influence function of a quantile: \ $(p - \mathbf 1\{x \le \xi_p\})/f(\xi_p)$, \ bounded: \ robust", font_size=26, color=S.ACCENT),
-            label(r"but it needs $f(\xi_p)$: \ hard to estimate; \ hence bootstrap and order-statistic intervals", font_size=26, color=HODC),
-        ), 12.4, 0.55, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> What does the representation buy? <bookmark mark='b'/> Joint limits of several "
             "quantiles at once, and of statistics built from them: the interquartile range, L-estimators, trimmed "
@@ -131,9 +127,13 @@ class Quantiles(StatsScene):
             "involves the density at the quantile, which is hard to estimate, which is why intervals for quantiles "
             "usually come from order statistics or the bootstrap instead."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "bcde", [
+                B.Panel(B.pair(B.pic("light_bulb"), B.say_(r"?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"what does it buy?"),
+                B.Panel(B.pair(B.pic("two_humps"), B.pic("snip"), h=2.6, w=3.6, buff=0.7), r"trimmed means, and the middle half"),
+                B.Panel(B.pair(B.pic("km_steps"), B.pic("scatter"), h=2.6, w=3.6, buff=0.7), r"the same step, in survival and regression"),
+                B.Panel(B.pair(B.pic("shield_check"), B.pic("outlier"), h=2.6, w=3.6, buff=0.7), r"one wild point can only push so far"),
+                B.Panel(B.pair(B.pic("dip"), B.say_(r"?", "#FF9F43"), h=2.6, w=3.6, buff=0.7), r"but how dense is it there? hard to know"),
+            ])
         self.clear_scene()
 
     def orderci(self):

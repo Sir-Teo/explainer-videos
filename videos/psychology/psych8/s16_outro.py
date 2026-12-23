@@ -40,13 +40,13 @@ class Outro(VoiceoverScene):
 
     def recap(self):
         items = [
-            (B.pic("fish"), r"enough tests always find something", DATA),
+            (B.pic("dead_fish"), r"enough tests always find something", DATA),
             (B.pic("bell"), r"one neuron's tuning curve", SPIKE),
             (B.pair(D.headset(), B.pic("wave")), r"the scalp says when, not where", EEGC),
             (B.pic("waves_match"), r"averaging finds the signal", EEGC),
             (D.scanner(), r"blood says where, not when", BLOOD),
             (B.pic("brain_grid"), r"a regression in every voxel", MODEL),
-            (B.pair(D.sparks(), B.pic("fish")), r"uncorrected, empty brains light up", THRESH),
+            (B.pair(D.sparks(), B.pic("dead_fish")), r"uncorrected, empty brains light up", THRESH),
             (B.pair(D.magnifier(), B.pic("scatter")), r"chosen by the answer", BAD),
             (label(r"$P(A \mid B)$", font_size=60), r"reading a map backwards", THRESH),
             (B.people(8, h=1.0, cols=4), r"it takes thousands of people", GREY_A),

@@ -27,7 +27,7 @@ class Outro(StatsScene):
 
     def recap(self):
         items = [
-            (B.pic("fish"), r"a dead salmon responds", SIGC),
+            (B.pic("dead_fish"), r"a dead salmon responds", SIGC),
             (B.pic("lineup"), r"half the list is noise", FALSEC),
             (B.pic("key"), r"share out the $\alpha$", FWC),
             (B.pic("steps"), r"BH: 10\% false", BHC),

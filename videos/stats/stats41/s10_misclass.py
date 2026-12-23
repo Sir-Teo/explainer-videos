@@ -198,12 +198,6 @@ class Misclassification(StatsScene):
 
 
     def validation(self):
-        rows = fit_rows(VGroup(
-            label(r"a validation substudy: \ the gold standard on a few hundred", font_size=26, color=TAUC),
-            label(r"estimates Se and Sp, \ or the calibration of $W$ on $X$", font_size=26, color=None),
-            label(r"choose the substudy at random within strata, \ and analyse it with the main study", font_size=26, color=MIC),
-            label(r"the same logic as two-phase sampling \ (Part 18) \ and MI for the unvalidated", font_size=26, color=GREY_A),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> All these corrections rest on a validation substudy: the expensive gold-standard measurement "
             "on a few hundred people. <bookmark mark='b'/> It estimates the sensitivity and specificity, or the calibration "
@@ -212,8 +206,11 @@ class Misclassification(StatsScene):
             "eighteen, and the unvalidated majority can even be multiply imputed: missing data and measurement error are "
             "one subject."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "bcd", [
+                B.Panel(B.pair(D.magnifier(), B.people(6, "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"check a few hundred carefully"),
+                B.Panel(B.pair(B.pic("gauge_face"), B.pic("target"), h=2.6, w=3.6, buff=0.7), r"how often is the cheap test right?"),
+                B.Panel(B.pair(B.pic("dice"), B.people(20, "#4CD98A", cols=7, lit=range(6)), h=2.6, w=3.6, buff=0.7), r"choose them at random"),
+                B.Panel(B.pic("puzzle"), r"missing data and bad measurement: one problem"),
+            ])
         self.clear_scene()
 

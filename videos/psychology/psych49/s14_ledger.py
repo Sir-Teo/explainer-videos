@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych49.common import *  # noqa: F403
 
 ROWS = [
@@ -69,17 +72,6 @@ class Ledger(VoiceoverScene):
     def tally(self):
         rows = ledger.rows(part=PART)
         assert len(rows) == 5
-        head = heading(r"What the five have in common")
-        items = rows_of([
-            (r"three replicated: \ a network found in every large sample, \ a pattern found in every lab, \ and the "
-             r"variability of analysis itself", GOOD),
-            (r"two failed, \ and both are failures of method: \ samples too small, \ and an approximation that did "
-             r"not hold", AUTH),
-            (r"both failures were caught by testing methods where the truth was known, \ or by data large enough to "
-             r"know it", PERSON),
-            (r"a brain map is evidence when the pipeline was fixed in advance, \ the threshold matches the noise, \ "
-             r"and the sample matches the effect", YOU),
-        ], 12.4, 22, 0.44).move_to([0, -0.3, 0])
         with self.voiceover(
             "What the five have in common. <bookmark mark='a'/> Three replicated: a network found in every large "
             "sample, a pattern found in every lab, and the variability of analysis itself. <bookmark mark='b'/> Two "
@@ -89,8 +81,10 @@ class Ledger(VoiceoverScene):
             "evidence when the pipeline was fixed in advance, the threshold matches the noise, and the sample "
             "matches the size of the effect."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcd", items):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "bcd", [
+                B.Panel(B.pair(B.pic("brain"), B.pic("map_dots"), B.pic("shield_check"), h=2.2, w=3.0, buff=0.6), r"three held: large samples, every lab"),
+                B.Panel(B.pair(B.crossed(B.pic("brain")), B.people(4, "#FF7A7A"), h=2.6, w=3.6, buff=0.7), r"two failed: too small, or a bad shortcut"),
+                B.Panel(B.pair(B.pic("eye"), B.pic("target"), h=2.6, w=3.6, buff=0.7), r"caught where the truth was known"),
+                B.Panel(B.pair(B.pic("brain"), B.pic("clipboard"), B.pic("crowd_dots"), h=2.2, w=3.0, buff=0.6), r"plan first, the right bar, enough people"),
+            ])
         self.clear_scene()

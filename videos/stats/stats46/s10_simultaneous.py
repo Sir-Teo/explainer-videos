@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import itertools
 
 import numpy as np
@@ -171,12 +174,6 @@ class Simultaneous(StatsScene):
         self.clear_scene()
 
     def beyond(self):
-        rows = fit_rows(VGroup(
-            label(r"the partitioning principle: \ test disjoint pieces of $\Theta$, \ each at level $\alpha$ \ (Finner \& Strassburger 2002)", font_size=24),
-            label(r"it yields confidence sets for the \emph{direction} of each effect, \ not just rejections", font_size=24, color=UMPC),
-            label(r"gatekeeping and graphical procedures: \ closed testing with a hierarchy \ (Bretz et al.\ 2009)", font_size=24, color=GREY_A),
-            label(r"the FDR of Part 33 is a different promise: \ a proportion, \ not a probability", font_size=24, color=S.ACCENT),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Two refinements. The partitioning principle of Helmut Finner and Klaus Strassburger tests "
             "disjoint pieces of the parameter space, each at level alpha, <bookmark mark='b'/> and so yields confidence "
@@ -185,7 +182,10 @@ class Simultaneous(StatsScene):
             "mark='d'/> The false discovery rate of Part thirty-three is a different promise altogether: a bound on the "
             "expected proportion of errors, not on the probability of any."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "bcd", [
+                B.Panel(B.pair(B.pic("venn"), B.pic("snip"), h=2.6, w=3.6, buff=0.7), r"cut the possibilities into pieces, test each"),
+                B.Panel(B.pair(Arrow(DOWN * 1.2, UP * 1.2, color=GREEN, stroke_width=12, buff=0), B.say_(r"or", "#FF7A7A"), Arrow(UP * 1.2, DOWN * 1.2, color=RED, stroke_width=12, buff=0), h=2.2, w=3.0, buff=0.6), r"so we learn which way, not just whether"),
+                B.Panel(B.pair(B.pic("door"), B.pic("door"), B.pic("door"), h=2.2, w=3.0, buff=0.6), r"in drug trials: pass one gate to try the next"),
+                B.Panel(B.pair(B.say_(r"$\neq$", "#B79CFF"), B.donut(0.05, "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"the false discovery rate is another promise"),
+            ])
         self.clear_scene()

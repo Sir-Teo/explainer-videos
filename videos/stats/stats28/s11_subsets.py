@@ -29,12 +29,6 @@ class Subsets(StatsScene):
         self.chapter(10, r"Subset selection", r"Best subsets, \ stepwise, \ and the lasso", lit=(2020,), part=PART, said="Chapter ten. Subset selection.")
 
     def sins(self):
-        rows = fit_rows(VGroup(
-            label(r"stepwise $p$-values and $F$-tests ignore the search", font_size=24, color=RES),
-            label(r"coefficients biased away from zero; \ intervals too narrow", font_size=24, color=RES),
-            label(r"unstable: \ a small change in the data, \ a different model", font_size=24, color=RES),
-            label(r"greedy: \ forward steps can miss the best pair", font_size=24, color=RES),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Stepwise regression has a long charge sheet, set out by Frank Harrell among others. Its "
             "p-values and F-tests ignore the search that produced them, chapter nine's problem. <bookmark mark='b'/> The "
@@ -42,9 +36,12 @@ class Subsets(StatsScene):
             "unstable, Breiman's complaint: perturb the data slightly and a different model comes out. "
             "<bookmark mark='d'/> And it is greedy: adding one variable at a time can miss a pair that only works together."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "bcd", [
+                B.Panel(B.pair(B.pic("forest"), B.pic("mask"), h=2.6, w=3.6, buff=0.7), r"it searched, and doesn't say so"),
+                B.Panel(B.bars([(6, "6", r"reported", "#FF7A7A"), (4, "4", r"true", "#4CD98A")], width=1.5, buff=1.6, size=48), r"the winners look too good (schematic)"),
+                B.Panel(B.pic("dominoes"), r"nudge the data: another model"),
+                B.Panel(B.pair(B.pic("links"), B.say_(r"2", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"and it misses pairs that work together"),
+            ])
         self.clear_scene()
 
     def search(self):

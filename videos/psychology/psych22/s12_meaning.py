@@ -186,6 +186,8 @@ class Meaning(VoiceoverScene):
     def limits(self):
         d = load("austen")
         a = archive.LANDAUER_DUMAIS_1997.data
+        an0, an1 = d["analogy_0"], d["analogy_1"]
+        assert an0[0] == "mother" and an1[0] == "permission" and list(an1).index("aunt") == 3  # named in the narration
         tag = published_tag(r"Landauer \& Dumais (1997); \ Caliskan et al. (2017); \ Harnad (1990)")
         with self.voiceover(
             "How far can company go? <bookmark mark='a'/> In 1997 Thomas Landauer and Susan Dumais trained latent "

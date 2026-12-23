@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats31.common import *  # noqa: F403
@@ -225,12 +228,6 @@ class PCA(StatsScene):
         self.clear_scene()
 
     def cautions(self):
-        rows = fit_rows(VGroup(
-            label(r"a component's sign is arbitrary: \ $a$ and $-a$ are equally good", font_size=24),
-            label(r"components describe variance, \ not causes", font_size=24, color=RES),
-            label(r"high variance is not the same as relevance to an outcome", font_size=24, color=RES),
-            label(r"one gross outlier can capture a component: \ Part 30's MCD helps", font_size=24, color=PATH),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Four cautions. The sign of a component is arbitrary: a and minus a are equally good, and "
             "software disagrees. <bookmark mark='b'/> Components describe variance, not mechanisms. <bookmark mark='c'/> A "
@@ -239,9 +236,12 @@ class PCA(StatsScene):
             "robust, a single gross outlier can claim a whole component. Part 30's minimum covariance determinant gives a "
             "robust covariance to decompose instead."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "bcd", [
+                B.Panel(B.pair(Arrow(LEFT * 1.6, RIGHT * 1.6, color=YELLOW, stroke_width=12, buff=0), B.say_(r"$=$", "#5AC8FA"), Arrow(RIGHT * 1.6, LEFT * 1.6, color=YELLOW, stroke_width=12, buff=0), h=2.2, w=3.0, buff=0.6), r"which way it points means nothing"),
+                B.Panel(B.pair(B.pic("ellipse_cloud"), B.say_(r"$\neq$", "#FF7A7A"), D.gear(), h=2.2, w=3.0, buff=0.6), r"spread, not mechanism"),
+                B.Panel(B.pair(B.pic("ellipse_cloud"), B.pic("snip"), h=2.6, w=3.6, buff=0.7), r"what you throw away may be what you need"),
+                B.Panel(B.pic("outlier"), r"and one bad point can take it over"),
+            ])
         self.clear_scene()
 
     def mds_link(self):

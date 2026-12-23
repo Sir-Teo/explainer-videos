@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats52.common import *  # noqa: F403
@@ -129,17 +132,14 @@ class Support(StatsScene):
         self.clear_scene()
 
     def betamin(self):
-        rows = fit_rows(VGroup(
-            label(r"two more requirements for support recovery:", font_size=28, color=GREY_A),
-            label(r"beta-min: \ $\min_{j \in S}|\beta^*_j| \gtrsim \sigma\sqrt{\log p/n}$, \ or small effects are invisible", font_size=26, color=LASSOC),
-            label(r"and that is untestable from the data: \ a small $\beta_j$ looks just like zero", font_size=26, color=BADC),
-            label(r"so: \ prediction and estimation need far less than selection", font_size=26, color=GOODC),
-            label(r"which is why chapter 11 builds intervals that do not need the support", font_size=26, color=SPIKEC),
-        ), 12.4, 0.55, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Two more requirements stand between the lasso and the right variables. <bookmark mark='b'/> The beta-min condition: every true coefficient must be larger than the noise level, sigma times the root of log p over n, or it is indistinguishable from zero. <bookmark mark='c'/> And whether it holds cannot be checked from the data, because arbitrarily small coefficients can be statistically indistinguishable from zero without an assumed separation. <bookmark mark='d'/> So good prediction and estimation need much less than correct selection. <bookmark mark='e'/> That is why chapter eleven builds confidence intervals that do not depend on selecting the right model."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "bcde", [
+                B.Panel(B.pair(B.pic("target"), B.pic("sparse"), h=2.6, w=3.6, buff=0.7), r"finding exactly the right ones"),
+                B.Panel(B.pair(B.say_(r"$\beta_j$", "#FF7A7A"), B.say_(r"$>$", "#FF7A7A"), B.say_(r"$\sigma\sqrt{\tfrac{\log p}{n}}$", "#FF7A7A"), h=2.2, w=3.0, buff=0.6), r"too small, and it looks like nothing"),
+                B.Panel(B.pair(B.crossed(D.magnifier()), h=3.2, w=6.0), r"and the data can't tell you"),
+                B.Panel(B.pair(B.pic("scatter"), B.say_(r"$<$", "#B79CFF"), B.pic("target"), h=2.2, w=3.0, buff=0.6), r"predicting well is far easier"),
+                B.Panel(B.pic("intervals"), r"so: intervals that don't need it"),
+            ])
         self.clear_scene()

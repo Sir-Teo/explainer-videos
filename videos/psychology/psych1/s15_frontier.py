@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.psychology.psych1.common import *  # noqa: F403
@@ -150,29 +153,6 @@ class Frontier(VoiceoverScene):
         self.clear_scene()
 
     def open_questions(self):
-        head = heading(r"What is open")
-        items = (
-            (r"Is there one mental speed?", r"People quick at one task tend to be quick at others, and speed goes "
-             r"with test scores. \ One cause, or many? \ (Part 32)"),
-            (r"Are there stages at all?", r"A cascade, in which every level passes on partial results "
-             r"continuously, can mimic additive factors (McClelland 1979)."),
-            (r"What is the shape telling us?", r"The best current answer: \ deciding is an accumulation of noisy "
-             r"evidence to a threshold. \ (Part 25)"),
-        )
-        rows = VGroup()
-        for i, (q, a) in enumerate(items, 1):
-            num = label(rf"{i}", font_size=52, color=P.ACCENT)
-            body = VGroup(label(q, font_size=40, color=WHITE), wrapped_label(a, 11.6, 29, GREY_A))
-            body.arrange(DOWN, aligned_edge=LEFT, buff=0.1)
-            rows.add(VGroup(num, body).arrange(RIGHT, buff=0.4, aligned_edge=UP))
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.5).next_to(head, DOWN, buff=0.35)
-        star = VGroup(label(r"$\star$ \ Research problem", font_size=28, color=P.ACCENT),
-                      wrapped_label(r"Design an experiment on Battery task 1 whose reaction-time \emph{distributions} "
-                                    r"would separate discrete stages from a cascade. \ What must each model "
-                                    r"predict that the other cannot?", 12.4, 27, WHITE))
-        star.arrange(DOWN, aligned_edge=LEFT, buff=0.12)
-        box = SurroundingRectangle(star, color=P.ACCENT, buff=0.22, corner_radius=0.12, stroke_width=2)
-        sp = VGroup(box, star).to_edge(DOWN, buff=0.25)
         with self.voiceover(
             "Three things are open. <bookmark mark='a'/> One. Is there a single mental speed, a general "
             "quickness that runs through every task? People who are fast at one thing tend to be fast at others, "
@@ -185,10 +165,10 @@ class Frontier(VoiceoverScene):
             "that's Part 25. <bookmark mark='d'/> This part's research problem sits between the last two. Design "
             "an experiment whose reaction-time distributions would tell stages from a cascade."
         ) as vo:
-            self.play(FadeIn(head))
-            for mark, r in zip("abc", rows):
-                vo.wait_until(mark)
-                self.play(FadeIn(r, shift=LEFT * 0.2))
-            vo.wait_until("d")
-            self.play(FadeIn(sp, shift=UP * 0.2))
+            B.storyboard(self, vo, "bcd", [
+                B.Panel(B.pair(B.pic("clock"), B.say_(r"?", "#5AC8FA"), B.pic("brain"), h=2.2, w=3.0, buff=0.6), r"one speed for the whole mind?"),
+                B.Panel(B.pair(B.pic("steps"), B.say_(r"?", "#FF7A7A"), B.pic("waves_match"), h=2.2, w=3.0, buff=0.6), r"are there stages at all?"),
+                B.Panel(B.pair(B.pic("skew"), B.say_(r"?", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"what is the shape telling us?"),
+                B.Panel(B.pair(D.flask(), B.pic("steps"), B.say_(r"or", "#B79CFF"), B.pic("waves_match"), h=1.9, w=2.4), r"your turn: an experiment to tell them apart"),
+            ])
         self.clear_scene()

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats48.common import *  # noqa: F403
@@ -123,16 +126,13 @@ class Rates(StatsScene):
         self.clear_scene()
 
     def others(self):
-        rows = fit_rows(VGroup(
-            label(r"other cube-root estimators: \ Manski's maximum score; \ the shorth; \ isotonic regression; \ current status data", font_size=26),
-            label(r"direct bootstrap can fail; \ model-specific local-process conditions", font_size=26, color=BADC),
-            label(r"what works: \ subsampling, \ $m$ out of $n$ \ (Part 47's chapter 13), \ or likelihood-ratio inversion", font_size=26, color=GOODC),
-            label(r"certain monotone likelihood models: \ nuisance-free LR limit", font_size=26, color=CLASSC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Cube-root asymptotics occur in several nonsmooth models under specific local curvature and process conditions: Charles Manski's maximum score estimator for binary choice, the shortest half of the data, isotonic regression, and current status data in survival analysis. <bookmark mark='b'/> The direct ordinary bootstrap can fail in these cube-root models because its conditional local process or drift is wrong. This is distinct from the sample-maximum atom mechanism in Part forty-seven. <bookmark mark='c'/> Under appropriate conditions, subsampling or an m out of n bootstrap with m diverging and m over n tending to zero can work, <bookmark mark='d'/> in certain monotone likelihood models, Moulinath Banerjee and Jon Wellner obtained a nuisance-free likelihood-ratio limit. That conclusion does not extend automatically to maximum score or every cube-root estimator."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "bcd", [
+                B.Panel(B.pair(B.say_(r"$n^{1/3}$", "#5AC8FA"), B.pic("steps"), h=2.6, w=3.6, buff=0.7), r"other slow ones"),
+                B.Panel(B.pair(B.crossed(B.pic("repeat")), h=3.2, w=6.0), r"the plain bootstrap can fail here"),
+                B.Panel(B.then(B.pair(B.pic("crowd_dots")), B.pair(B.people(6, "#4CD98A"))), r"smaller resamples can work"),
+                B.Panel(B.pair(B.say_(r"2001", "#B79CFF"), B.pic("likelihood"), h=2.6, w=3.6, buff=0.7), r"sometimes the likelihood ratio needs no tuning"),
+            ])
         self.clear_scene()

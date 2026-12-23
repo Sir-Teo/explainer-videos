@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats26.common import *  # noqa: F403
@@ -139,12 +142,6 @@ class Checking(StatsScene):
         self.clear_scene()
 
     def conservative(self):
-        rows = fit_rows(VGroup(
-            label(r"posterior predictive $p$-values use the data twice: \ to fit, \ then to check", font_size=24),
-            label(r"so they are not uniform under the model: \ they pile up near $\tfrac12$", font_size=24, color=RES),
-            label(r"a check that fails is informative; \ one that passes is weak evidence", font_size=24, color=PATH),
-            label(r"calibrated versions: \ cross-validated, \ or held-out checks", font_size=24, color=SHRUNK),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> One caution. These p-values use the data twice, once to fit and once to check, "
             "<bookmark mark='b'/> they generally are not uniform and often concentrate towards a half. Their behavior"
@@ -153,9 +150,12 @@ class Checking(StatsScene):
             " or cross-validated checks reduce data reuse. Their calibration still depends on the model, discrepancy "
             "and sampling scheme."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "bcd", [
+                B.Panel(B.pair(B.pic("two_docs"), B.say_(r"2", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"the same data, used twice"),
+                B.Panel(B.pair(B.say_(r"0.5", "#FF7A7A"), B.pic("hist"), h=2.6, w=3.6, buff=0.7), r"so the results crowd to the middle"),
+                B.Panel(B.pic("stop_sign"), r"a fail means something; a pass, less"),
+                B.Panel(B.pair(D.folder(), B.pic("lock"), h=2.6, w=3.6, buff=0.7), r"better: check on data held back"),
+            ])
         self.clear_scene()
 
     def prior_predictive(self):

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats57.common import *  # noqa: F403
@@ -163,19 +166,16 @@ class Hook(StatsScene):
                    [("a", [0]), ("b", [1])])
 
     def turn(self):
-        rows = fit_rows(VGroup(
-            label(r"Prediction targets the next observation, not the mean", font_size=36, color=WHITE),
-            label(r"the mean: \ a functional of $P$ that a rare event can move without limit", font_size=26, color=MISSC),
-            label(r"the next observation: \ exchangeable with the ones we have", font_size=26, color=COVC),
-            label(r"its rank among them is uniform, \ whatever $P$ is", font_size=26, color=COVC),
-            label(r"this part: \ what that one fact guarantees, \ and the theorems that say what it cannot", font_size=26, color=TESTPT),
-        ), 12.4, 0.5, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> What changed between the two rows? <bookmark mark='b'/> The mean is a functional of the distribution that a rare event can move without limit. <bookmark mark='c'/> The next observation is different: it is exchangeable with the ones we already have. <bookmark mark='d'/> So its rank is uniform when ties are absent or independently randomized; conservative handling of ties still gives coverage. <bookmark mark='e'/> This part is about what that one fact guarantees, and about the theorems that say what it cannot."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "bcde", [
+                B.Panel(B.pair(B.pic("two_docs"), B.say_(r"?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"what changed?"),
+                B.Panel(B.pic("blow_up"), r"one rare value moves the mean anywhere"),
+                B.Panel(B.pic("urn_balls"), r"but the next draw is like the others"),
+                B.Panel(B.pair(B.say_(r"1", "#B79CFF"), B.say_(r"2", "#B79CFF"), B.say_(r"3", "#B79CFF"), B.say_(r"?", "#B79CFF"), B.say_(r"5", "#B79CFF"), h=1.9, w=2.4), r"its rank could be any, equally"),
+                B.Panel(B.pair(B.pic("shield_check"), B.crossed(B.pic("target")), h=2.6, w=3.6, buff=0.7), r"what that promises, and what it can't"),
+            ])
         self.clear_scene()
 
     def testing(self):

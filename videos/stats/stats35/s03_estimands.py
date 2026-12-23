@@ -56,12 +56,6 @@ class Estimands(StatsScene):
 
     def numbers(self):
         d = load("science")
-        rows = fit_rows(VGroup(
-            label(rf"the trial's 2,000 patients: \ SATE $= {d['ate']:.2f}$ mm Hg", font_size=26, color=TAUC),
-            label(rf"all {d['n_pool']:,} eligible islanders: \ PATE $= {d['ate_pool']:.2f}$", font_size=26, color=Y1C),
-            label(rf"why different? \ the trial's patients average {d['age_trial']:.0f} years, \ the island's {d['age_pool']:.0f}", font_size=26),
-            label(r"the drug works better in the old: \ two honest estimands, \ two numbers", font_size=26, color=GREY_A),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> In the World these are just numbers. The sample average effect in the trial is minus "
             + say(-d["ate"], 2) + " millimetres. <bookmark mark='b'/> Among all " + f"{d['n_pool']:,}" + " islanders who "
@@ -70,10 +64,12 @@ class Estimands(StatsScene):
             "eligible islanders " + f"{d['age_pool']:.0f}" + ". <bookmark mark='d'/> Since the drug works better in older and "
             "sicker patients, these are two different, equally honest estimands, and a study should say which it is after."
         ) as vo:
-            self.add(trial_tag())
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "bcd", [
+                B.Panel(B.named(B.pair(B.say_(rf"${d['ate']:.2f}$", "#5AC8FA"), h=2.9, w=5.0), r"average effect, in mm Hg", size=40), r"in the trial"),
+                B.Panel(B.row(B.named(B.pair(B.say_(rf"${d['ate_pool']:.2f}$", "#FF7A7A")), r"every eligible islander", size=40), B.pic("world"), buff=0.9), r"in the island"),
+                B.Panel(B.row(B.named(B.pair(B.say_(rf"{d['age_trial']:.0f} years", "#4CD98A")), r"in the trial", size=40), B.named(B.pair(B.say_(rf"{d['age_pool']:.0f} years", "#4CD98A")), r"on the island", size=40), buff=0.9), r"younger people enrolled"),
+                B.Panel(B.pair(B.pic("target"), B.say_(r"or", "#B79CFF"), B.pic("world"), h=2.2, w=3.0, buff=0.6), r"two honest questions: say which is yours"),
+            ])
         self.clear_scene()
 
     def sutva(self):

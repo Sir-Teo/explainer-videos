@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych46.common import *  # noqa: F403
 
 ROWS = [
@@ -63,14 +66,6 @@ class Ledger(VoiceoverScene):
     def tally(self):
         rows = ledger.rows(part=PART)
         assert len(rows) == 4
-        head = heading(r"What the four have in common")
-        items = rows_of([
-            (r"two are about the instrument: \ wording and styles change answers, \ reliably", GOOD),
-            (r"one is about choice: \ the decoy is real where dominance is easy to see, \ and fragile elsewhere", AUTH),
-            (r"one is about a business claim, \ made without the data to test it", AUTH),
-            (r"the instrument effects replicate best: \ they are about how people answer, \ which is what surveys "
-             r"measure most", YOU),
-        ], 12.4, 23, 0.46).move_to([0, -0.3, 0])
         with self.voiceover(
             "What the four have in common. <bookmark mark='a'/> Two are about the instrument: wording and response "
             "styles change answers, reliably. <bookmark mark='b'/> One is about choice. The decoy is real where "
@@ -78,8 +73,10 @@ class Ledger(VoiceoverScene):
             "without the data to test it. <bookmark mark='d'/> The effects of the instrument replicate best. They are "
             "about how people answer, which is what surveys measure most directly."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcd", items):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "bcd", [
+                B.Panel(B.pair(B.pic("clipboard"), B.pic("speech"), h=2.6, w=3.6, buff=0.7), r"how you ask changes the answer"),
+                B.Panel(B.pair(B.pic("bars_two"), B.say_(r"?", "#FF7A7A"), h=2.6, w=3.6, buff=0.7), r"the decoy: sometimes real"),
+                B.Panel(B.pair(D.briefcase(), B.crossed(D.magnifier()), h=2.6, w=3.6, buff=0.7), r"a business claim with no data to check"),
+                B.Panel(B.pair(B.pic("shield_check"), B.pic("clipboard"), h=2.6, w=3.6, buff=0.7), r"surest of all: how people answer"),
+            ])
         self.clear_scene()

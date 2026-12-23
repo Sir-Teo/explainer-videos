@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych60.common import *  # noqa: F403
 
 ROWS = [
@@ -68,15 +71,6 @@ class Ledger(VoiceoverScene):
     def tally(self):
         rows = ledger.rows(part=PART)
         assert len(rows) == 5
-        head = heading(r"What the five have in common")
-        items = rows_of([
-            (r"four of five are contested: \ a young field, \ and subjects that change every year", AUTH),
-            (r"the disputes are about method: \ contamination, \ perturbation, \ controls, \ causal "
-             r"designs", MODEL),
-            (r"every one is settled the same way: \ new items, \ many models, \ randomized experiments, \ "
-             r"replication", GOOD),
-            (r"psychology and AI can each tell the other a great deal, \ if both use psychology's methods", YOU),
-        ], 12.4, 22, 0.44).move_to([0, -0.3, 0])
         with self.voiceover(
             "What the five have in common. <bookmark mark='a'/> Four of five are contested. It's a young field, and its "
             "subjects change every year. <bookmark mark='b'/> The disputes are about method: contamination, "
@@ -85,8 +79,10 @@ class Ledger(VoiceoverScene):
             "answer to this part's question. Psychology and AI can each tell the other a great deal, if both use "
             "psychology's methods."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcd", items):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "bcd", [
+                B.Panel(B.pair(B.pic("robot_head"), B.pic("brain"), D.scales(), h=2.2, w=3.0, buff=0.6), r"four of five are still argued over"),
+                B.Panel(B.pair(B.pic("clipboard"), B.say_(r"?", "#FF7A7A"), h=2.6, w=3.6, buff=0.7), r"the fight is about method"),
+                B.Panel(B.pair(B.pic("exam"), B.pic("robot_head"), B.pic("robot_head"), B.pic("repeat"), h=1.9, w=2.4), r"new questions, many models, again and again"),
+                B.Panel(B.pair(B.pic("brain"), B.pic("robot_head"), h=2.6, w=3.6, buff=0.7), r"each can teach the other, with good methods"),
+            ])
         self.clear_scene()

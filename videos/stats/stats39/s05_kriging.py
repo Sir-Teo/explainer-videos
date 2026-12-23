@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats39.common import *  # noqa: F403
@@ -59,12 +62,6 @@ class Kriging(StatsScene):
         self.clear_scene()
 
     def kinds(self):
-        rows = fit_rows(VGroup(
-            label(r"simple kriging: \ the mean is known", font_size=26, color=GREY_A),
-            label(r"ordinary kriging: \ an unknown constant mean \ (weights sum to one)", font_size=26, color=FIELDC),
-            label(r"universal kriging: \ an unknown trend $x(s)^\top\beta$, \ estimated by GLS \ (Part 23)", font_size=26, color=TAUC),
-            label(r"the variance: \ zero at a sample \ (without a nugget), \ the sill far away, \ plus $\hat\beta$'s uncertainty", font_size=26, color=BANDC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Three versions. Simple kriging assumes the mean is known. <bookmark mark='b'/> Ordinary "
             "kriging, the one just derived, assumes only that it is constant. <bookmark mark='c'/> Universal kriging allows "
@@ -72,9 +69,12 @@ class Kriging(StatsScene):
             "residuals. <bookmark mark='d'/> Each comes with a prediction variance: zero at an observed site when there is no "
             "nugget, rising to the sill far from all data, plus the uncertainty of the estimated trend."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "bcd", [
+                B.Panel(B.pair(B.pic("ruler"), B.say_(r"$\mu$", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"simple: the average is known"),
+                B.Panel(B.pair(B.say_(r"$\mu$", "#FF7A7A"), B.say_(r"?", "#FF7A7A"), h=2.6, w=3.6, buff=0.7), r"ordinary: it's constant, but unknown"),
+                B.Panel(B.pair(B.pic("contour"), B.pic("steps"), h=2.6, w=3.6, buff=0.7), r"universal: it can slope"),
+                B.Panel(B.pic("map_dots"), r"sure at a site, unsure far away"),
+            ])
         self.clear_scene()
 
     def meuse_map(self):

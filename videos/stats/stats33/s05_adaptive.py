@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats33.common import *  # noqa: F403
@@ -140,12 +143,6 @@ class Adaptive(StatsScene):
         self.clear_scene()
 
     def when(self):
-        rows = fit_rows(VGroup(
-            label(r"adaptive FDR helps when many hypotheses are false: \ $\pi_0 = 0.5$ doubles the budget", font_size=26, color=BHC),
-            label(r"a valid adaptive procedure needs more than an unbiased plug-in", font_size=26, color=FALSEC),
-            label(r"other estimators: \ Storey's bootstrap $\lambda$, \ Langaas's convex fit, \ Efron's central matching", font_size=26),
-            label(r"next: \ from tail areas to the density itself", font_size=26, color=SIGC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Adaptive procedures help most when many hypotheses are false; with pi zero a half "
             "they roughly double the error budget actually used. <bookmark mark='b'/> Guarantees require a specified "
@@ -154,9 +151,12 @@ class Adaptive(StatsScene):
             "density fits, and Efron's central matching. <bookmark mark='d'/> Efron's approach goes further, from "
             "tail areas to densities: the next chapter."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "bcd", [
+                B.Panel(B.donut(0.5, "#5AC8FA"), r"when half the ideas are true, it pays"),
+                B.Panel(B.pair(B.pic("clipboard"), B.say_(r"!", "#FF7A7A"), h=2.6, w=3.6, buff=0.7), r"but the promise has conditions"),
+                B.Panel(B.pair(B.say_(r"$\hat\pi_0$", "#4CD98A"), B.say_(r"?", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"several ways to guess that share"),
+                B.Panel(B.then(B.pair(B.pic("hist")), B.pair(B.pic("dip"))), r"next: from tails to the curve itself"),
+            ])
         self.clear_scene()
 
     def twostage(self):

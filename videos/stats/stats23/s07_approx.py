@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats23.common import *  # noqa: F403
@@ -200,12 +203,6 @@ class Approx(StatsScene):
         self.clear_scene()
 
     def lesson(self):
-        rows = fit_rows(VGroup(
-            label(r"a linear model is a summary, \ even when it is wrong", font_size=24, color=TEAL),
-            label(r"its target $\beta^*$ depends on the distribution of $x$", font_size=24),
-            label(r"its honest SE is the sandwich; \ the pairs bootstrap agrees", font_size=24, color=HIT),
-            label(r"a coefficient is not an effect without a causal argument: \ Parts 35--37", font_size=24, color=RES),
-        ), 12.4, 0.55, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> So a linear model is a useful summary even when it is wrong, <bookmark mark='b'/> but the "
             "thing it summarizes depends on who was sampled. <bookmark mark='c'/> Its honest standard error is the sandwich, "
@@ -213,7 +210,10 @@ class Approx(StatsScene):
             "coefficient, right or wrong, is a description, not an effect; turning it into a causal claim needs the "
             "arguments of Parts 35 to 37."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "bcd", [
+                B.Panel(B.pic("scatter"), r"useful, even when it's wrong"),
+                B.Panel(B.pair(B.pic("crowd_dots"), B.say_(r"?", "#FF7A7A"), h=2.6, w=3.6, buff=0.7), r"but it depends on who you asked"),
+                B.Panel(B.pair(D.cookie(), B.pic("intervals"), h=2.6, w=3.6, buff=0.7), r"sandwich error bars"),
+                B.Panel(B.pair(B.say_(r"$\beta$", "#B79CFF"), B.say_(r"$\neq$", "#B79CFF"), B.pic("causal_graph"), h=2.2, w=3.0, buff=0.6), r"a description, not a cause"),
+            ])
         self.clear_scene()

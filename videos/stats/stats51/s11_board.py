@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import math
 
 import numpy as np
@@ -171,17 +174,14 @@ class ConcentrationIntervals(StatsScene):
         self.clear_scene()
 
     def lesson(self):
-        rows = fit_rows(VGroup(
-            label(r"what high-dimensional probability says about practice:", font_size=28, color=GREY_A),
-            label(r"a bound that holds at every $n$ protects you where the CLT has not arrived", font_size=26, color=BNDC),
-            label(r"in high dimension, \ sample spectra are spread even with no signal: \ compare with a null", font_size=26, color=MATC),
-            label(r"maxima of many Gaussians are nearly constant: \ $\sqrt{2\log p}$ is a scale; \ calibrate finite-sample error", font_size=26, color=GAUSSC),
-            label(r"the measurements a convex method needs can be computed in advance", font_size=26, color=SPHC),
-        ), 12.4, 0.55, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> What the theory says about practice. <bookmark mark='b'/> A bound that holds at every sample size protects you exactly where the central limit theorem has not yet arrived, as with rare events. <bookmark mark='c'/> In high dimensions, sample covariance spectra are spread out even when there is no signal at all, so a spectrum must be compared with a null, from Marchenko–Pastur or from shuffling. <bookmark mark='d'/> The maximum of many Gaussians is nearly a constant, so root two log p identifies the maximum scale, while a finite-sample error guarantee still requires calibration. <bookmark mark='e'/> And the number of measurements a convex method needs can be computed before any data are collected."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "bcde", [
+                B.Panel(B.pic("clipboard"), r"in practice"),
+                B.Panel(B.pair(B.say_(r"$n = 10$", "#FF7A7A"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"safe even with few data, or rare events"),
+                B.Panel(B.pair(B.pic("spectrum"), B.say_(r"?", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"structure, or only noise?"),
+                B.Panel(B.pair(B.pic("hist"), B.say_(r"$\sqrt{2 \log p}$", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"how large the largest noise gets"),
+                B.Panel(B.pair(B.pic("ruler"), B.pic("calendar"), h=2.6, w=3.6, buff=0.7), r"how much to measure, before measuring"),
+            ])
         self.clear_scene()

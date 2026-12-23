@@ -6,7 +6,7 @@
 5 | How Does a Thought Travel Down a Nerve? | INSIDE / A NEURON | neuron
 6 | How Learning Rewires Your Synapses | REWIRED | synapse
 7 | The Iron Rod That Went Through a Man's Brain | A ROD / THROUGH / THE BRAIN | brain_rod
-8 | The Dead Salmon That Lit Up a Brain Scanner | IT WAS / DEAD | fish
+8 | The Dead Salmon That Lit Up a Brain Scanner | IT WAS / DEAD | dead_fish
 9 | How Much of You Is in Your Genes? | TWO MEN / CALLED / JIM | helix
 10 | What a Month in a Cave Does to Your Body Clock | A MONTH / IN THE / DARK | clock
 11 | What Is the Smallest Difference You Can Notice? | WHICH IS / HEAVIER? | weights

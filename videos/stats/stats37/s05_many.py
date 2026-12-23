@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats37.common import *  # noqa: F403
@@ -31,12 +34,6 @@ class Many(StatsScene):
 
     def thirty(self):
         d = load("many")
-        rows = fit_rows(VGroup(
-            label(r"Angrist \& Krueger also interacted quarter with year and state of birth: \ up to 180 instruments", font_size=26),
-            label(r"in the World: \ quarter $\times$ region, \ 30 instruments \ (Q1 and Q2 contrasts; \ no regional effect modification)", font_size=26, color=IVC),
-            label(rf"full survey: \ 2SLS {d['full30']['beta']:.3f}, \ $F$ = {d['full30']['F']:.1f}; \ LIML {d['full30_liml']['beta']:.3f}", font_size=26, color=TAUC),
-            label(r"each extra instrument adds noise to the first stage, \ and the noise is correlated with the confounder", font_size=26, color=MISSC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> To gain precision, Angrist and Krueger also interacted the quarter of birth with "
             "year and state of birth, up to a hundred and eighty instruments. <bookmark mark='b'/> In the World, "
@@ -46,10 +43,12 @@ class Many(StatsScene):
             "<bookmark mark='d'/> The problem is that the first stage fits noise as well as signal, and the fitted noise in "
             "schooling is correlated with ability, the confounder, so it drags the estimate towards ordinary least squares."
         ) as vo:
-            self.add(survey_tag())
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "bcd", [
+                B.Panel(B.row(B.pic("calendar"), B.say_(r"$\times$", "#5AC8FA"), B.pic("map_dots"), B.say_(r"$=$", "#5AC8FA"), B.named(B.pair(B.say_(r"180", "#5AC8FA")), r"instruments", size=40), buff=0.9), r"the more instruments, the better?"),
+                B.Panel(B.named(B.pair(B.say_(r"30", "#FF7A7A"), h=2.9, w=5.0), r"instruments, in the World", size=40), r"ours: quarter by region"),
+                B.Panel(B.named(B.pair(B.say_(rf"$F = {d['full30']['F']:.1f}$", "#4CD98A"), h=2.9, w=5.0), r"weak", size=40), r"most of them are useless"),
+                B.Panel(B.then(B.pair(B.pic("dice")), B.pair(B.pic("scatter"))), r"they fit noise, and pull towards the wrong answer"),
+            ])
         self.clear_scene()
 
     def hist(self):
@@ -94,12 +93,6 @@ class Many(StatsScene):
 
     def fake(self):
         d = load("many")
-        rows = fit_rows(VGroup(
-            label(r"Bound, \ Jaeger \& Baker (1995): \ replace the real quarters of birth with random ones", font_size=26, color=TAUC),
-            label(r"the instruments are now pure noise: \ they cannot identify anything", font_size=26, color=MISSC),
-            label(rf"in the World: \ fake quarters $\times$ region, \ full survey: \ 2SLS {d['fake_full']['beta']:.3f} \ (SE {d['fake_full']['se']:.3f}), \ $F$ = {d['fake_full']['F']:.2f}", font_size=26, color=IVC),
-            label(r"many irrelevant instruments can pull 2SLS towards OLS", font_size=26, color=GREY_A),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> In 1995, John Bound, David Jaeger and Regina Baker did something devastating. They replaced "
             "the real quarters of birth with randomly generated ones, and reran the estimation. <bookmark mark='b'/> The new "
@@ -110,10 +103,12 @@ class Many(StatsScene):
             "ordinary least squares. That is a finite-sample tendency, not an identity, and its conventional error "
             "can look reassuring. The first-stage F does."
         ) as vo:
-            self.add(survey_tag())
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "bcd", [
+                B.Panel(B.then(B.pair(B.pic("calendar")), B.pair(B.pic("dice"))), r"real birthdays, swapped for random ones"),
+                B.Panel(B.pair(B.pic("dice"), B.crossed(B.pic("target")), h=2.6, w=3.6, buff=0.7), r"pure noise can't identify anything"),
+                B.Panel(B.row(B.named(B.pair(B.say_(rf"${d['fake_full']['beta']:.2f}$", "#4CD98A")), r"the estimate", size=40), B.named(B.pair(B.say_(rf"${d['fake_full']['se']:.2f}$", "#4CD98A")), r"its error bar", size=40), B.named(B.pair(B.say_(rf"${d['fake_full']['F']:.2f}$", "#4CD98A")), r"first-stage F", size=40), buff=0.9), r"and yet it looks like an answer"),
+                B.Panel(B.pair(B.pic("mask"), B.pic("gauge_face"), h=2.6, w=3.6, buff=0.7), r"the error bar is fooled; the F is not"),
+            ])
         self.clear_scene()
 
     def board(self):

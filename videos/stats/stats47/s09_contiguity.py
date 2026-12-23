@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats47.common import *  # noqa: F403
@@ -121,13 +124,6 @@ class Contiguity(StatsScene):
         self.clear_scene()
 
     def trinity(self):
-        rows = fit_rows(VGroup(
-            label(r"the Wald, \ score and likelihood ratio tests:", font_size=28, color=GREY_A),
-            label(r"all asymptotically $\chi^2_q$ under $H_0$, \ by Wilks and Slutsky", font_size=26),
-            label(r"regular model: \ same projected local noncentrality; \ use efficient information with nuisance", font_size=26, color=GOODC),
-            label(r"equivalent to first order; \ they differ only at second order, \ and under misspecification", font_size=26, color=S.ACCENT),
-            label(r"Part 22's trinity, \ explained", font_size=26, color=GREY_A),
-        ), 12.4, 0.55, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The third lemma settles Part twenty-two's trinity of tests. <bookmark mark='b'/> "
             "The Wald, score and likelihood ratio statistics are all asymptotically chi-square under the null. "
@@ -138,9 +134,13 @@ class Contiguity(StatsScene):
             "first order, and differ only at second order, or when the model is misspecified. <bookmark mark='e'/> "
             "Which is why, in practice, their disagreement is a warning sign about the sample size or the model."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "bcde", [
+                B.Panel(B.pair(B.say_(r"Wald", "#5AC8FA"), B.say_(r"score", "#5AC8FA"), B.say_(r"LR", "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"three tests"),
+                B.Panel(B.pair(B.say_(r"$\chi^2$", "#FF7A7A"), B.say_(r"$=$", "#FF7A7A"), B.say_(r"$\chi^2$", "#FF7A7A"), B.say_(r"$=$", "#FF7A7A"), B.say_(r"$\chi^2$", "#FF7A7A"), h=1.9, w=2.4), r"nothing there: the same law"),
+                B.Panel(B.pic("bell_shift"), r"something small there: still the same"),
+                B.Panel(B.pair(B.say_(r"Wald", "#B79CFF"), B.say_(r"$=$", "#B79CFF"), B.say_(r"score", "#B79CFF"), B.say_(r"$=$", "#B79CFF"), B.say_(r"LR", "#B79CFF"), h=1.9, w=2.4), r"equal, to first order"),
+                B.Panel(B.pic("stop_sign"), r"so if they disagree, look again"),
+            ])
         self.clear_scene()
 
     def noncontig(self):

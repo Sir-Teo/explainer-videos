@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych43.common import *  # noqa: F403
 
 ROWS = [
@@ -53,23 +56,15 @@ class Ledger(VoiceoverScene):
     def targets(self):
         rows = ledger.rows(part=PART)
         assert {f.status for f in rows} == {"replicated", "contested"} and len(rows) == 2
-        head = heading(r"And the two targets")
-        c = load("confirm")
-        items = rows_of([
-            (rf"verbal overshadowing (Part 21's row): \ this part's estimate, \ {-100 * c['vo_est']:.0f} fewer correct "
-             rf"picks per 100, \ agrees with its status, \ replicated, \ smaller", GOOD),
-            (rf"ego depletion (Part 28's row): \ this part's estimate, \ $g = {c['ed_est']:.2f}$, \ agrees with its "
-             rf"status, \ failed", AUTH),
-            (r"the Stroop effect (Part 18's row): \ yours, \ on the site, \ joins the thousands that hold", YOU),
-        ], 12.4, 23, 0.46).move_to([0, -0.3, 0])
         with self.voiceover(
             "And the two targets. <bookmark mark='a'/> Verbal overshadowing, Part 21's row: this part's estimate agrees "
             "with its status, replicated, and smaller. <bookmark mark='b'/> Ego depletion, Part 28's row: this part's "
             "estimate agrees with its status, failed. <bookmark mark='c'/> And the Stroop effect, Part 18's row: your "
             "own run, on the site, joins the thousands that hold."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abc", items):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "bc", [
+                B.Panel(B.pair(B.pic("speech"), B.pic("shrink"), B.pic("shield_check"), h=2.2, w=3.0, buff=0.6), r"replicated, and smaller"),
+                B.Panel(B.pair(B.crossed(D.battery()), h=3.2, w=6.0), r"ego depletion: failed again"),
+                B.Panel(B.pair(B.pic("hues"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"Stroop: yours joins the thousands"),
+            ])
         self.clear_scene()

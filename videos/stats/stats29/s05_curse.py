@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats29.common import *  # noqa: F403
@@ -156,12 +159,6 @@ class Curse(StatsScene):
         self.clear_scene()
 
     def escape(self):
-        rows = fit_rows(VGroup(
-            label(r"assume structure: \ additive models \ (chapter ten)", font_size=24, color=SPLC),
-            label(r"single index: \ $f(x) = g(\beta^\top x)$; \ multiple: $g(B^\top x)$", font_size=24, color=KDEC),
-            label(r"sparsity: \ only a few variables matter \ (Part 32)", font_size=24, color=WAVC),
-            label(r"smoothness: \ more derivatives, \ faster rates \ (Part 50)", font_size=24, color=PATH),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The escapes all assume structure. With a fixed number of components and suitable "
             "design and smoothness conditions, additive models can recover one-dimensional component rates. <bookmark"
@@ -170,9 +167,12 @@ class Curse(StatsScene):
             " suitable bounded smoothness classes, the minimax squared-error rate is n to the minus two s over two s "
             "plus d, with regularity and design conditions."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "bcd", [
+                B.Panel(B.pair(B.pic("scatter"), B.say_(r"$+$", "#5AC8FA"), B.pic("cycle_wave"), h=2.2, w=3.0, buff=0.6), r"add up curves, one at a time"),
+                B.Panel(B.pic("orient"), r"look along a few directions"),
+                B.Panel(B.pic("sparse"), r"only a few things matter"),
+                B.Panel(B.say_(r"$n^{-\frac{2s}{2s+d}}$", "#B79CFF"), r"the smoother, the faster"),
+            ])
         self.clear_scene()
 
     def shell(self):

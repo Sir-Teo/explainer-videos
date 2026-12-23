@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats35.common import *  # noqa: F403
@@ -173,12 +176,6 @@ class Fisher(StatsScene):
         self.clear_scene()
 
     def weak(self):
-        rows = fit_rows(VGroup(
-            label(r"Fisher's null: \ no effect on \emph{anyone}", font_size=26, color=Y0C),
-            label(r"Neyman's null: \ no effect \emph{on average}, \ $\bar\tau = 0$", font_size=26, color=TAUC),
-            label(r"different questions: \ a drug that helps some and harms others has $\bar\tau = 0$ \ but is not null", font_size=26),
-            label(r"the 1935 quarrel; \ today: \ randomization tests that are valid for both (Wu \& Ding 2021)", font_size=26, color=GREY_A),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Fisher's null says the treatment affects no one. <bookmark mark='b'/> Neyman's says the "
             "effects average to zero. <bookmark mark='c'/> These are different questions: a drug that helps some patients "
@@ -187,7 +184,10 @@ class Fisher(StatsScene):
             "such as Jason Wu and Peng Ding's of 2021, shows how to studentize a randomization test so that it is exact for "
             "Fisher's null and asymptotically valid for Neyman's. Neyman's approach comes next."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "bcd", [
+                B.Panel(B.then(B.pair(B.people(10, "#5AC8FA", cols=5)), B.pair(B.crossed(B.pic("spike")))), r"Fisher: nobody is affected, at all"),
+                B.Panel(B.pair(B.say_(r"$+3$", "#FF7A7A"), B.say_(r"-3", "#FF7A7A"), B.say_(r"$=$", "#FF7A7A"), B.say_(r"0", "#FF7A7A"), h=1.9, w=2.4), r"Neyman: it averages to zero"),
+                B.Panel(B.pair(D.person(2.4, "#4CD98A"), D.person(2.4, "#FF7A7A"), h=2.6, w=3.6, buff=0.7), r"helps some, harms others"),
+                B.Panel(B.pair(D.gavel(), B.say_(r"1935", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"they quarrelled about it"),
+            ])
         self.clear_scene()

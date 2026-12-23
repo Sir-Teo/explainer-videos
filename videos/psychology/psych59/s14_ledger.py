@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych59.common import *  # noqa: F403
 
 ROWS = [
@@ -63,15 +66,6 @@ class Ledger(VoiceoverScene):
     def tally(self):
         rows = ledger.rows(part=PART)
         assert len(rows) == 4
-        head = heading(r"What the four have in common")
-        items = rows_of([
-            (r"group findings are real; \ measuring individuals is the bottleneck", GOOD),
-            (r"the failures share one cause: \ an analysis that sees its own answer (circular clusters, \ in-sample "
-             r"accuracy)", AUTH),
-            (r"the fixes are old: \ reliability, \ held-out data, \ independent samples", MODEL),
-            (r"a model of the mind can tell a clinician something new only after it passes Part 3's and Part 4's tests "
-             r"in individuals; \ none has yet", YOU),
-        ], 12.4, 22, 0.44).move_to([0, -0.3, 0])
         with self.voiceover(
             "What the four have in common. <bookmark mark='a'/> The group findings are real. Measuring individuals is "
             "the bottleneck. <bookmark mark='b'/> The failures share one cause: an analysis that sees its own answer, "
@@ -80,8 +74,10 @@ class Ledger(VoiceoverScene):
             "question. A model of the mind can tell a clinician something new only after it passes Part 3's and Part "
             "4's tests in individuals, and none has yet."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcd", items):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "bcd", [
+                B.Panel(B.pair(B.pic("crowd_dots"), B.pic("shield_check"), D.person(), B.say_(r"?", "#5AC8FA"), h=1.9, w=2.4), r"groups, yes; one person, not yet"),
+                B.Panel(B.pair(B.pic("repeat"), B.pic("exam"), h=2.6, w=3.6, buff=0.7), r"an analysis that saw its own answer"),
+                B.Panel(B.pair(D.folder(), B.pic("lock"), B.pic("ruler"), h=2.2, w=3.0, buff=0.6), r"the old cure: keep some data back"),
+                B.Panel(B.pair(D.stethoscope(), B.pic("brain"), B.say_(r"?", "#B79CFF"), h=2.2, w=3.0, buff=0.6), r"useful in the clinic? none has passed yet"),
+            ])
         self.clear_scene()

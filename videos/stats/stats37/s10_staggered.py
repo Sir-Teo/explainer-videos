@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats37.common import *  # noqa: F403
@@ -74,12 +77,6 @@ class Staggered(StatsScene):
     def verdict(self):
         d = load("staggered")
         tw = d["twfe"]
-        rows = fit_rows(VGroup(
-            label(r"the standard regression: \ $Y_{it} = \alpha_i + \gamma_t + \beta D_{it} + \varepsilon_{it}$", font_size=28),
-            label(rf"two-way fixed effects: \ $\hat\beta$ = {tw['beta']:.2f} \ (clustered SE {tw['se']:.2f})", font_size=28, color=MISSC),
-            label(rf"the truth: \ +{d['truth']:.2f}", font_size=28, color=TRUEC),
-            label(r"a programme that raised employment everywhere it went, \ estimated to have lowered it", font_size=26, color=GREY_A),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> For decades the standard analysis was the regression of chapter seven: town effects, "
             "year effects, and a treatment indicator. <bookmark mark='b'/> On the World's rollout it says minus "
@@ -89,10 +86,12 @@ class Staggered(StatsScene):
             "parallel trends and there is no anticipation. The constant-effect regression does not identify the "
             "simple average ATT when effects evolve across cohorts and time."
         ) as vo:
-            self.add(rollout_tag())
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "bcd", [
+                B.Panel(B.pair(B.pic("clipboard"), B.pic("scatter"), h=2.6, w=3.6, buff=0.7), r"the usual regression, for decades"),
+                B.Panel(B.named(B.pair(B.say_(rf"${tw['beta']:.2f}$", "#FF7A7A"), h=2.9, w=5.0), r"what it says", size=40), r"the programme did harm?"),
+                B.Panel(B.named(B.pair(B.say_(rf"$+{d['truth']:.2f}$", "#4CD98A"), h=2.9, w=5.0), r"the truth", size=40), r"it helped"),
+                B.Panel(B.pair(B.pic("two_trends"), B.crossed(D.newspaper(2.4)), h=2.6, w=3.6, buff=0.7), r"the wrong sign, with confidence"),
+            ])
         self.clear_scene()
 
     def bacon(self):

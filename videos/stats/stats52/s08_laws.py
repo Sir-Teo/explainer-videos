@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats52.common import *  # noqa: F403
@@ -144,16 +147,13 @@ class Laws(StatsScene):
         self.clear_scene()
 
     def universality(self):
-        rows = fit_rows(VGroup(
-            label(r"Universality of random-matrix bulk laws", font_size=36, color=GREY_A),
-            label(r"i.i.d. standardized covariance entries; \ independent Wigner upper triangle: \ the same semicircle, \ the same MP law", font_size=26, color=BULKC),
-            label(r"general $\Sigma$: \ the Marchenko--Pastur equation for $m$, \ solved numerically (Silverstein 1995)", font_size=26, color=BULKC),
-            label(r"but heavy tails change the edges: \ with infinite fourth moments, \ outliers escape", font_size=26, color=BADC),
-            label(r"edge universality needs additional assumptions: \ the largest eigenvalue is chapter 9's question", font_size=26, color=SPIKEC),
-        ), 12.4, 0.55, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> These laws are universal. <bookmark mark='b'/> For sample covariance with i.i.d. standardized entries and Wigner matrices with independent standardized upper-triangle entries under the appropriate Lindeberg conditions, we obtain the same semicircle and the same Marchenko–Pastur law in the limit, like a central limit theorem for spectra. <bookmark mark='c'/> For a general population covariance, Jack Silverstein's equation of 1995 gives the limiting spectrum, solved numerically, which is how nonlinear shrinkage inverts it. <bookmark mark='d'/> Heavy tails change things at the edges: with infinite fourth moments, the largest eigenvalues escape the bulk. <bookmark mark='e'/> The limiting empirical law describes the bulk. Edge convergence and fluctuations require stronger assumptions. The behaviour of the largest eigenvalue, which decides whether a spike can be detected, is chapter nine's question."       ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "bcde", [
+                B.Panel(B.pair(B.pic("world"), B.pic("spectrum"), h=2.6, w=3.6, buff=0.7), r"the same everywhere"),
+                B.Panel(B.pair(B.pic("dice"), D.coin(), B.say_(r"$=$", "#FF7A7A"), B.pic("spectrum"), h=1.9, w=2.4), r"whatever the entries, one shape"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"1995", "#4CD98A")), r"Jack Silverstein", size=40), B.pic("spectrum"), buff=0.9), r"even when the variables are related"),
+                B.Panel(B.pic("blow_up"), r"unless the tails are heavy"),
+                B.Panel(B.pair(B.pic("spectrum"), B.say_(r"?", "#FF9F43"), h=2.6, w=3.6, buff=0.7), r"and is that spike real?"),
+            ])
         self.clear_scene()

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats45.common import *  # noqa: F403
@@ -192,13 +195,6 @@ class ExpFamilies(StatsScene):
         self.clear_scene()
 
     def pkd(self):
-        rows = fit_rows(VGroup(
-            label(r"Pitman, \ Koopman, \ Darmois (1935--36):", font_size=28, color=S.ACCENT),
-            label(r"regular smooth iid model + statistic, common support, fixed-dimensional sufficiency", font_size=26),
-            label(r"then the family is exponential", font_size=28, color=JSC),
-            label(r"the exception that proves it: \ $U(0, \theta)$, \ whose support moves: \ $\max X_i$ suffices", font_size=26, color=MMC),
-            label(r"the Cauchy family: \ nothing smaller than the whole sorted sample", font_size=26, color=INADC),
-        ), 12.4, 0.55, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Why do exponential families matter so much? Edwin Pitman, Bernard Koopman and "
             "Georges Darmois proved independently, in 1935 and 1936, <bookmark mark='b'/> that under the usual smooth"
@@ -210,7 +206,11 @@ class ExpFamilies(StatsScene):
             "sufficient. <bookmark mark='e'/> And the Cauchy location family, at the other extreme, admits no "
             "reduction below the sorted sample: the next chapter makes these ideas precise."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "bcde", [
+                B.Panel(B.pair(B.people(3, "#5AC8FA"), B.say_(r"1935", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"three people, the same theorem"),
+                B.Panel(B.then(B.pair(B.pic("crowd_dots")), B.pair(B.say_(r"T(x)", "#FF7A7A"))), r"when can data shrink without loss?"),
+                B.Panel(B.pair(B.pic("funnel"), B.say_(r"$e^{\theta T(x)}$", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"only in this family"),
+                B.Panel(B.pair(B.pic("bars_cell"), B.crossed(B.pic("lock")), h=2.6, w=3.6, buff=0.7), r"the uniform escapes: its edge moves"),
+                B.Panel(B.pair(B.pic("skew"), B.say_(r"?", "#FF9F43"), h=2.6, w=3.6, buff=0.7), r"and the Cauchy can't shrink at all"),
+            ])
         self.clear_scene()

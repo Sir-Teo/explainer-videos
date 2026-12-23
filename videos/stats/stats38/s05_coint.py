@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats38.common import *  # noqa: F403
@@ -156,12 +159,6 @@ class Coint(StatsScene):
     def tests(self):
         d = load("coint")
         jo, jc = d["johansen"], d["jo_crit"]
-        rows = fit_rows(VGroup(
-            label(rf"Engle--Granger: \ residual $\tau$ = {d['eg']['t']:.2f} \ against $-3.37$: \ cannot reject no cointegration", font_size=26, color=MISSC),
-            label(r"Johansen (1988): \ a VAR in levels, \ the rank of its long-run matrix by canonical correlations", font_size=26, color=TAUC),
-            label(rf"consumption, \ income, \ investment: \ trace {jo[0]:.1f} vs {jc[0]:.1f} \ (rank 0 rejected); \ {jo[1]:.1f} vs {jc[1]:.1f}", font_size=26, color=BANDC),
-            label(r"rank one selected, barely, under this specification: \ cointegration tests are weak in 200 quarters", font_size=26, color=GREY_A),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The Engle-Granger test on the residual gives minus " + say(-d["eg"]["t"], 2) + ", short of "
             "the critical value of minus three point three seven: it cannot reject that there is no cointegration. <bookmark "
@@ -173,10 +170,12 @@ class Coint(StatsScene):
             "hundred quarters, cointegration tests, like unit-root tests, have little power, and the economics has to"
             " carry part of the argument."
         ) as vo:
-            self.add(macro_tag())
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "bcd", [
+                B.Panel(B.row(B.named(B.pair(B.say_(rf"${d['eg']['t']:.2f}$", "#5AC8FA")), r"the test", size=40), B.named(B.pair(B.say_(r"$-3.37$", "#5AC8FA")), r"the line to cross", size=40), buff=0.9), r"not far enough"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"1988", "#FF7A7A")), r"Søren Johansen", size=40), B.pic("two_trends"), buff=0.9), r"all the series at once"),
+                B.Panel(B.pair(B.pic("links"), B.pic("two_trends"), h=2.6, w=3.6, buff=0.7), r"does anything hold them together?"),
+                B.Panel(B.pair(B.say_(r"1", "#B79CFF"), B.say_(r"?", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"one tie, barely: evidence, not proof"),
+            ])
         self.clear_scene()
 
     def board(self):

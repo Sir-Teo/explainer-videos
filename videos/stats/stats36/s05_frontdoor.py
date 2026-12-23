@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.stats.stats36.common import *  # noqa: F403
 
 
@@ -134,12 +137,6 @@ class Frontdoor(StatsScene):
         self.clear_scene()
 
     def swig(self):
-        rows = fit_rows(VGroup(
-            label(r"graphs and potential outcomes are two languages for one theory", font_size=26),
-            label(r"single-world intervention graphs: \ split $T$ into the value set and the value it would take", font_size=26, color=TAUC),
-            label(r"Richardson \& Robins (2013): \ read $Y(t) \perp\!\!\!\perp T \mid X$ straight off the graph", font_size=26, color=BANDC),
-            label(r"next: \ an old paradox, \ resolved by drawing it", font_size=26, color=GREY_A),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The graphical language and the potential-outcomes language of Part 35 are two notations "
             "for one theory. <bookmark mark='b'/> Thomas Richardson and James Robins's single-world intervention graphs make "
@@ -147,7 +144,10 @@ class Frontdoor(StatsScene):
             "<bookmark mark='c'/> so that statements like unconfoundedness, the independence of Y of t from T given X, can be "
             "read straight off the picture. <bookmark mark='d'/> Next, an old paradox, resolved by drawing it."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "bcd", [
+                B.Panel(B.pair(B.pic("causal_graph"), B.say_(r"$=$", "#5AC8FA"), B.say_(r"Y(t)", "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"two languages, one theory"),
+                B.Panel(B.pair(B.say_(r"$T$", "#FF7A7A"), B.pic("snip"), B.say_(r"$t$", "#FF7A7A"), h=2.2, w=3.0, buff=0.6), r"split it: what it was, what we set it to"),
+                B.Panel(B.pair(B.say_(r"$Y(t) \perp T \mid X$", "#4CD98A"), B.pic("eye"), h=2.6, w=3.6, buff=0.7), r"then read it off the picture"),
+                B.Panel(B.then(B.pair(B.pic("puzzle")), B.pair(B.pic("light_bulb"))), r"next: an old paradox"),
+            ])
         self.clear_scene()

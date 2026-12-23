@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych53.common import *  # noqa: F403
 
 ROWS = [
@@ -64,13 +67,6 @@ class Ledger(VoiceoverScene):
     def tally(self):
         rows = ledger.rows(part=PART)
         assert len(rows) == 4
-        head = heading(r"What the four have in common")
-        items = rows_of([
-            (r"the famous stories, \ Hawthorne and the fine, \ are the least tested", AUTH),
-            (r"the plain result, \ structure, \ is the best replicated, \ like Part 28's goal setting", GOOD),
-            (r"and the biggest number in the field moved by a third when its corrections were rethought", MODEL),
-            (r"work psychology predicts, \ modestly; \ its honest numbers are smaller than its stories", YOU),
-        ], 12.4, 22, 0.44).move_to([0, -0.3, 0])
         with self.voiceover(
             "What the four have in common. <bookmark mark='a'/> The famous stories, Hawthorne and the fine, are the "
             "least tested. <bookmark mark='b'/> The plain result, structure, is the best replicated, like Part 28's goal setting. "
@@ -78,8 +74,10 @@ class Ledger(VoiceoverScene):
             "rethought. <bookmark mark='d'/> So here's the answer to this part's question. Work psychology predicts, "
             "modestly, and its honest numbers are smaller than its stories."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcd", items):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "bcd", [
+                B.Panel(B.pair(D.factory(), B.coins(), B.say_(r"?", "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"the famous stories: least tested"),
+                B.Panel(B.pair(B.pic("clipboard"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"the dull one, structure, holds best"),
+                B.Panel(B.pair(B.pic("shrink"), B.say_(r"$\frac13$", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"the biggest number fell by a third"),
+                B.Panel(B.pair(D.briefcase(), B.pic("ruler"), h=2.6, w=3.6, buff=0.7), r"it predicts, modestly"),
+            ])
         self.clear_scene()

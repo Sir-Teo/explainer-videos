@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from explainer.stats.kit import ts as T
@@ -221,14 +224,6 @@ class Seasonal(StatsScene):
         self.clear_scene()
 
     def variants(self):
-        rows = fit_rows(VGroup(
-            label(r"multiplicative seasons, \ $y = T \times S \times R$: \ take logs first", font_size=24),
-            label(r"STL (Cleveland et al., \ 1990): \ local regression; \ the season may evolve", font_size=24, color=MODEL),
-            label(r"X-11, \ X-13: \ the official seasonal adjustment of economic statistics", font_size=24, color=GREY_A),
-            label(r"seasonally adjusted series: \ the data minus $\hat S$", font_size=24, color=OBS),
-            label(r"decomposition describes; \ forecasting needs a model of how the parts move", font_size=24, color=RES),
-        ), 12.4, 0.48, [0, 0, 0])
-        intro = label('Different decompositions make different assumptions', font_size=36)
         with self.voiceover(
             "Some variations. <bookmark mark='a'/> When the seasonal swing grows with the level, as in retail sales, a multiplicative model may be useful; with positive observations, logarithms turn its components into additive terms. <bookmark mark='b'/> STL, from Robert Cleveland and colleagues "
             "in 1990, replaces the moving averages with local regressions and lets the seasonal pattern change slowly over the "
@@ -237,10 +232,11 @@ class Seasonal(StatsScene):
             "season removed. <bookmark mark='e'/> But a decomposition describes the past. To forecast, we need a model of how "
             "the level, the slope and the season move."
         ) as vo:
-            self.play(FadeIn(intro))
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                if k == 0:
-                    self.play(FadeOut(intro), run_time=0.25)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "bcde", [
+                B.Panel(B.pair(D.shop(2.4), B.say_(r"$\log y$", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"swings that grow: take logs"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"1990", "#FF7A7A")), r"STL", size=40), B.pic("cycle_wave"), buff=0.9), r"seasons that change slowly"),
+                B.Panel(B.pair(D.capitol(2.4), B.pic("calendar"), h=2.6, w=3.6, buff=0.7), r"how the official figures are made"),
+                B.Panel(D.newspaper(2.6), r"the numbers in the news"),
+                B.Panel(B.pair(B.pic("clock"), B.say_(r"?", "#FF9F43"), h=2.6, w=3.6, buff=0.7), r"but that's the past; what next?"),
+            ])
         self.clear_scene()

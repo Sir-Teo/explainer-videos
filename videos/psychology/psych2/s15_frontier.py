@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych2.common import *  # noqa: F403
 
 
@@ -128,33 +131,6 @@ class Frontier(VoiceoverScene):
         self.clear_scene()
 
     def open_questions(self):
-        head = heading(r"What is open")
-        items = (
-            (r"How big is the experimenter's footprint, study by study?",
-             r"Demand can now be measured by hinting at the hypothesis on purpose (de Quidt et al.\ 2018). \ Few "
-             r"studies do it."),
-            (r"Can a design recover the effect when the blind fails?",
-             r"Guesses of one's arm are rarely collected, and there is no agreed way to use them."),
-            (r"Does a finding from one population hold in another?",
-             r"Most samples still come from a small part of humanity. \ Large multi-site studies are the current "
-             r"answer (Part 43)."),
-        )
-        rows = VGroup()
-        for i, (q, a) in enumerate(items, 1):
-            num = label(rf"{i}", font_size=52, color=P.ACCENT)
-            body = VGroup(label(q, font_size=36, color=WHITE), wrapped_label(a, 11.6, 27, GREY_A))
-            body.arrange(DOWN, aligned_edge=LEFT, buff=0.1)
-            rows.add(VGroup(num, body).arrange(RIGHT, buff=0.4, aligned_edge=UP))
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.42).next_to(head, DOWN, buff=0.35)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        star = VGroup(label(r"$\star$ \ Research problem", font_size=28, color=P.ACCENT),
-                      wrapped_label(r"A trial's participants can tell which arm they are in. \ Design a study, "
-                                    r"acceptable to an ethics board, that separates the treatment's effect from "
-                                    r"the effect of knowing. \ Say what it assumes.", 12.4, 27, WHITE))
-        star.arrange(DOWN, aligned_edge=LEFT, buff=0.12)
-        box = SurroundingRectangle(star, color=P.ACCENT, buff=0.22, corner_radius=0.12, stroke_width=2)
-        sp = VGroup(box, star).to_edge(DOWN, buff=0.25)
         with self.voiceover(
             "Three things are open. <bookmark mark='a'/> One. How large is the experimenter's footprint in an "
             "ordinary study? It can be measured now, by hinting at the hypothesis deliberately and seeing how "
@@ -166,10 +142,10 @@ class Frontier(VoiceoverScene):
             "Participants can tell which arm they're in. Design a study that an ethics board would pass, and "
             "that separates the treatment from the knowing."
         ) as vo:
-            self.play(FadeIn(head))
-            for mark, r in zip("abc", rows):
-                vo.wait_until(mark)
-                self.play(FadeIn(r, shift=LEFT * 0.2))
-            vo.wait_until("d")
-            self.play(FadeIn(sp, shift=UP * 0.2))
+            B.storyboard(self, vo, "bcd", [
+                B.Panel(B.pair(B.pic("eye"), B.pic("head_ruler"), h=2.6, w=3.6, buff=0.7), r"how big is the experimenter's footprint?"),
+                B.Panel(B.pair(B.pic("mask"), B.pic("chain_break"), h=2.6, w=3.6, buff=0.7), r"when the blind fails, what's left?"),
+                B.Panel(B.then(B.pair(D.person()), B.pair(B.pic("world"))), r"does it hold for other people?"),
+                B.Panel(B.pair(D.tablet(), B.say_(r"$\neq$", "#B79CFF"), B.pic("light_bulb"), h=2.2, w=3.0, buff=0.6), r"your turn: the treatment, or the knowing?"),
+            ])
         self.clear_scene()

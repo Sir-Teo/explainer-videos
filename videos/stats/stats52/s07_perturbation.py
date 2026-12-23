@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import math
 
 import numpy as np
@@ -145,16 +148,13 @@ class Perturbation(StatsScene):
         self.clear_scene()
 
     def wedin(self):
-        rows = fit_rows(VGroup(
-            label(r"the same for singular vectors, \ and for subspaces:", font_size=28, color=GREY_A),
-            label(r"Wedin (1972): \ $\sin\angle(\hat U, U) \le \sqrt2\,\|E\| / \delta_{\rm sep}$ \ with sample--population singular-value separation", font_size=26, color=BNDC2),
-            label(r"spectral clustering: \ the adjacency matrix's top eigenvectors reveal the communities", font_size=26, color=BULKC),
-            label(r"matrix completion's initialization; \ PCA's subspace; \ ranking from comparisons", font_size=26, color=BULKC),
-            label(r"entrywise versions ($\ell_\infty$ perturbation) \ were substantially sharpened in the late 2010s", font_size=26, color=SPIKEC),
-        ), 12.4, 0.55, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The same theory covers singular vectors and whole subspaces. <bookmark mark='b'/> Per-Åke Wedin's theorem of 1972 bounds the angle between singular subspaces of a rectangular matrix by a perturbation-to-separation ratio. Wedin's separation involves the relevant sample and population singular values; a population-gap-only bound needs additional small-perturbation conditions. <bookmark mark='c'/> It underlies spectral clustering, where a network's adjacency matrix is its expected value plus noise and the top eigenvectors reveal the communities. <bookmark mark='d'/> It starts matrix completion algorithms, bounds PCA's estimated subspace, and ranks items from pairwise comparisons. <bookmark mark='e'/> Bounds on individual coordinates of eigenvectors, which say which node belongs to which community, were substantially sharpened in work from the late twenty-tens."        ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "bcde", [
+                B.Panel(B.pic("orient"), r"arrows, and whole planes"),
+                B.Panel(B.pair(B.say_(r"$\sin\theta \le$", "#FF7A7A"), B.say_(r"$\frac{\text{noise}}{\text{gap}}$", "#FF7A7A"), h=2.6, w=3.6, buff=0.7), r"1972: how far can noise tilt it?"),
+                B.Panel(B.pair(B.pic("two_crowds"), B.pic("map_dots"), h=2.6, w=3.6, buff=0.7), r"communities in a network"),
+                B.Panel(B.pair(B.pic("sparse"), D.trophy(), h=2.6, w=3.6, buff=0.7), r"filling tables, ranking teams"),
+                B.Panel(B.pair(D.magnifier(), B.pic("map_dots"), h=2.6, w=3.6, buff=0.7), r"later: which node goes where"),
+            ])
         self.clear_scene()

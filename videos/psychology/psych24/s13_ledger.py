@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych24.common import *  # noqa: F403
 
 
@@ -117,20 +120,10 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def tally(self):
-        rows = ledger.rows(part=PART)
-        head = heading(r"Part 24 in the Ledger")
         counts = {}
-        for f in rows:
+        for f in ledger.rows(part=PART):
             counts[f.status] = counts.get(f.status, 0) + 1
         assert counts == {"replicated": 5, "story and record": 1}
-        lines = VGroup(*[label(rf"{st}: \ {n}", font_size=30, color=GREY_A) for st, n in counts.items()]).arrange(
-            DOWN, buff=0.3, aligned_edge=LEFT).move_to([-3.2, 0.5, 0])
-        rows_ = rows_of([
-            (r"reasoning's classic effects replicate: \ content, \ belief, \ rotation, \ chunks", MODEL),
-            (r"what is argued is what they mean: \ schemas or information, \ bias or threshold, \ crowds or "
-             r"individuals", LOGIC),
-            (r"the one story that failed is the one that left the laboratory: \ ten thousand hours", LOST),
-        ], 6.2, 23, 0.34).move_to([3.3, 0.3, 0])
         with self.voiceover(
             "The tally. <bookmark mark='a'/> Five rows replicated: the classic effects of reasoning are among the "
             "sturdiest in psychology. <bookmark mark='b'/> What's argued is what they mean: schemas or information, "
@@ -138,8 +131,9 @@ class Ledger(VoiceoverScene):
             "one claim the record doesn't support is the one that left the laboratory and became a rule for life: "
             "ten thousand hours."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(lines))
-            for m, r in zip("abc", rows_):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "bc", [
+                B.Panel(B.row(B.named(B.pair(B.say_(r"5", "#5AC8FA")), r"replicated", size=40), B.pic("shield_check"), buff=0.9), r"sturdy effects"),
+                B.Panel(B.pair(B.pic("speech"), B.pic("speech"), B.say_(r"?", "#FF7A7A"), h=2.2, w=3.0, buff=0.6), r"the argument is over what they mean"),
+                B.Panel(B.pair(B.crossed(B.say_(r"10{,}000", "#4CD98A")), B.pic("clock"), h=2.6, w=3.6, buff=0.7), r"the rule for life was the weak one"),
+            ])
         self.clear_scene()

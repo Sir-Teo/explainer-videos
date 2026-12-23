@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats56.common import *  # noqa: F403
@@ -161,14 +164,6 @@ class PoSI(StatsScene):
         self.clear_scene()
 
     def verdict(self):
-        rows = fit_rows(VGroup(
-            label(r"PoSI: simultaneous protection for any selection rule", font_size=36, color=WHITE),
-            label(r"valid for any selection, \ including informal snooping a paper never reports", font_size=26, color=HYBC),
-            label(r"needs no model of how the selection was made", font_size=26, color=HYBC),
-            label(r"its weaknesses:", font_size=28, color=GREY_A),
-            label(r"conservative for any one rule; \ computing $K$ exactly is exponential in $p$", font_size=26, color=NAIVEC),
-            label(r"next: \ condition on the rule actually used, \ and pay only for it", font_size=26, color=CONDC),
-        ), 12.4, 0.5, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> PoSI's strengths. <bookmark mark='b'/> It is valid for any selection, including the "
             "informal snooping that a paper never reports. <bookmark mark='c'/> And it needs no model of how the selection "
@@ -177,7 +172,12 @@ class PoSI(StatsScene):
             "mark='f'/> The next chapter takes the opposite approach: condition on the rule that was actually used, and pay "
             "only for that."
         ) as vo:
-            for k, m_ in enumerate("abcdef"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "bcdef", [
+                B.Panel(B.pic("shield_check"), r"its strengths"),
+                B.Panel(B.pair(B.pic("forest"), B.pic("eye"), h=2.6, w=3.6, buff=0.7), r"safe however you snooped"),
+                B.Panel(B.pair(B.crossed(B.pic("clipboard")), h=3.2, w=6.0), r"and you needn't say how"),
+                B.Panel(B.pic("chain_break"), r"its weaknesses"),
+                B.Panel(B.pair(B.say_(r"$2^p$", "#FF9F43"), B.pic("intervals"), h=2.6, w=3.6, buff=0.7), r"very wide, very slow"),
+                B.Panel(B.pic("two_paths"), r"next: pay only for the choice you made"),
+            ])
         self.clear_scene()

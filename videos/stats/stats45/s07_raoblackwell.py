@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats45.common import *  # noqa: F403
@@ -198,12 +201,6 @@ class RaoBlackwell(StatsScene):
         self.clear_scene()
 
     def lesson(self):
-        rows = fit_rows(VGroup(
-            label(r"Rao--Blackwell: \ always condition on a sufficient statistic \ (convex loss)", font_size=26, color=ADMC),
-            label(r"Lehmann--Scheff\'e: \ with completeness, \ the best \emph{unbiased} estimator is unique", font_size=26, color=ADMC),
-            label(r"but unbiasedness is a restriction, \ not a virtue: \ it can exclude every sensible rule", font_size=26, color=INADC),
-            label(r"chapter 3's $s^2$ and this $(-1)^X$: \ unbiased, \ and inadmissible", font_size=26, color=S.ACCENT),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The lessons. For integrable estimators, convex actions and convex loss, "
             "Rao–Blackwellization cannot increase risk. Equality is possible. <bookmark mark='b'/> Lehmann–Scheffé, "
@@ -212,7 +209,10 @@ class RaoBlackwell(StatsScene):
             "<bookmark mark='d'/> Chapter three's sample variance and this chapter's minus one to the X are both "
             "unbiased and both inadmissible."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "bcd", [
+                B.Panel(B.pair(B.pic("funnel"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"condition: never worse"),
+                B.Panel(B.pair(D.trophy(), B.say_(r"1", "#FF7A7A"), h=2.6, w=3.6, buff=0.7), r"complete too? then the best unbiased one"),
+                B.Panel(B.pic("bars_cell"), r"but unbiased is only a rule about who may enter"),
+                B.Panel(B.pair(B.crossed(D.trophy()), h=3.2, w=6.0), r"and what's left can still be beaten"),
+            ])
         self.clear_scene()

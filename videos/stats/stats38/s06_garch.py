@@ -33,15 +33,15 @@ class Volatility(StatsScene):
         r = np.asarray(d["r"], float)
         p = np.asarray(d["price"], float)
         n = len(r)
-        A = axes([0, n + 1], [1000, 6500], x_length=10.4, y_length=1.8, xlabel=r"", ylabel=r"DAX", xticks=[], yticks=[2000, 5000],
-                 center=[0, 1.9, 0])
+        A = axes([0, n + 1], [1000, 6500], x_length=10.4, y_length=1.5, xlabel=r"", ylabel=r"DAX", xticks=[], yticks=[2000, 5000],
+                 center=[0, 2.25, 0])
         B = axes([0, n], [-10, 8], x_length=10.4, y_length=2.6, xlabel=r"trading day, \ July 1991 -- August 1998",
-                 ylabel=r"daily return (\%)", xticks=[], yticks=[-8, -4, 0, 4], center=[0, -1.0, 0])
+                 ylabel=r"daily return (\%)", xticks=[], yticks=[-8, -4, 0, 4], center=[0, -1.1, 0])
         cp = series_line(A.ax, np.arange(n + 1), p, GREY_A, 1.8)
         cr = series_line(B.ax, np.arange(n), r, VOLC, 1.2)
         i = int(np.argmin(r))
         mark = VGroup(Dot(B.ax.c2p(i, r[i]), radius=0.08, color=TAUC),
-                      label(rf"August 1991: \ {r[i]:.1f}\%", font_size=20, color=TAUC).next_to(B.ax.c2p(i, r[i]), RIGHT, buff=0.2))
+                      label(rf"August 1991: \ {r[i]:.1f}\%", font_size=20, color=TAUC).next_to(B.ax.c2p(i, r[i]), UR, buff=0.12))
         with self.voiceover(
             "<bookmark mark='a'/> The German stock index, the DAX, at every close from July 1991 to August 1998. <bookmark "
             "mark='b'/> Its daily returns, in percent. They hover around zero with no visible pattern in their signs. But "

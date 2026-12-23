@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych51.common import *  # noqa: F403
 
 ROWS = [
@@ -66,15 +69,6 @@ class Ledger(VoiceoverScene):
     def tally(self):
         rows = ledger.rows(part=PART)
         assert len(rows) == 4
-        head = heading(r"What the four have in common")
-        items = rows_of([
-            (r"three are effects of the person in the system: \ attention over time, \ attention under automation, \ "
-             r"and the clock", WHITE),
-            (r"those replicate well, \ because they rest on Parts 10, \ 12 and 18", GOOD),
-            (r"the contested one is an intervention: \ it works through a team and a culture, \ and a mandate cannot "
-             r"copy those", AUTH),
-            (r"the human limits are stable; \ the fixes depend on the system they are put into", YOU),
-        ], 12.4, 22, 0.44).move_to([0, -0.3, 0])
         with self.voiceover(
             "What the four have in common. <bookmark mark='a'/> Three are effects of the person in the system: "
             "attention over time, attention under automation, and the clock. <bookmark mark='b'/> Those replicate "
@@ -82,8 +76,10 @@ class Ledger(VoiceoverScene):
             "intervention. It works through a team and a culture, and a mandate can't copy those. "
             "<bookmark mark='d'/> The human limits are stable. The fixes depend on the system they're put into."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcd", items):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "bcd", [
+                B.Panel(B.pair(B.pic("eye"), B.pic("robot_head"), B.pic("clock"), h=2.2, w=3.0, buff=0.6), r"attention, automation, the clock"),
+                B.Panel(B.pic("shield_check"), r"these hold: old, solid ground"),
+                B.Panel(B.pair(B.pic("clipboard"), B.people(5, "#4CD98A"), B.say_(r"?", "#4CD98A"), h=2.2, w=3.0, buff=0.6), r"a checklist can't copy a team"),
+                B.Panel(B.pair(D.person(), D.gear(), h=2.6, w=3.6, buff=0.7), r"the limits stay; the fix depends on the system"),
+            ])
         self.clear_scene()

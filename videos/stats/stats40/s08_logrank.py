@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats40.common import *  # noqa: F403
@@ -141,12 +144,6 @@ class LogRank(StatsScene):
         self.clear_scene()
 
     def limits(self):
-        rows = fit_rows(VGroup(
-            label(r"a test, \ not an estimate: \ how big is the difference?", font_size=26, color=TAUC),
-            label(r"crossing curves: \ early harm and late benefit can cancel to $\chi^2 \approx 0$", font_size=26, color=MISSC),
-            label(r"stratified log-rank: \ sum O $-$ E within strata \ (centre, \ stage)", font_size=26, color=GREY_A),
-            label(r"the estimate behind it: \ Cox's hazard ratio, \ next", font_size=26, color=SURVC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The log-rank test answers only whether the curves differ, not by how much. <bookmark "
             "mark='b'/> It can miss a real difference when the curves cross, because early harm and late benefit cancel "
@@ -154,7 +151,10 @@ class LogRank(StatsScene):
             "hospitals or disease stages. <bookmark mark='d'/> And the estimate behind it, the quantity whose score test it "
             "is, is Cox's hazard ratio, which comes next."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "bcd", [
+                B.Panel(B.pair(B.pic("km_steps"), B.say_(r"?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"different, but by how much?"),
+                B.Panel(B.pic("curves_race"), r"if they cross, harm and help cancel"),
+                B.Panel(B.pair(D.hospital(), D.hospital(), D.hospital(), h=2.2, w=3.0, buff=0.6), r"compare within each group, then add"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"1972", "#B79CFF")), r"David Cox", size=40), B.pic("bars_two"), buff=0.9), r"next: how big is the difference?"),
+            ])
         self.clear_scene()

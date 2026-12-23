@@ -74,29 +74,6 @@ class FirstTheorem(VoiceoverScene):
         self.clear_scene()
 
     def assumptions(self):
-        head = label(r"what the proof used, \ and where each fails", font_size=30, color=E.ACCENT).to_edge(UP,
-                                                                                                    buff=0.4)
-        rows = (
-            (r"a price for everything that matters to anyone", r"smoke, \ noise, \ ideas: \ Part 15"),
-            (r"everyone takes prices as given", r"market power: \ Parts 10 and 12"),
-            (r"everyone knows what they are buying", r"lemons and signals: \ Part 13"),
-            (r"markets for every date and every risk", r"chapter 12, \ and Part 23"),
-            (r"efficient is not fair", r"who should get what: \ Parts 18 and 41"),
-        )
-        grid = VGroup()
-        for a, b_ in rows:
-            grid.add(VGroup(label(a, font_size=24), label(b_, font_size=22, color=HOLD)))
-        for r in grid:
-            r[1].next_to(r[0], RIGHT, buff=0.6)
-        grid.arrange(DOWN, aligned_edge=LEFT, buff=0.38).next_to(head, DOWN, buff=0.55)
-        for r in grid:
-            r[1].align_to(grid[0][1], LEFT)
-        col = max(r[0].get_right()[0] for r in grid) + 0.6
-        for r in grid:
-            r[1].set_x(col + r[1].width / 2)
-        grid.move_to(DOWN * 0.3)
-        foot = label(r"Act IV is about what happens when they fail", font_size=24, color=GREY_A).to_edge(DOWN,
-                                                                                                  buff=0.45)
         with self.voiceover(
             "Read the proof again for what it assumed, because each assumption is a part of this series. "
             "<bookmark mark='a'/> It used a price for everything anyone cares about. Smoke from a neighbour's "
@@ -109,10 +86,12 @@ class FirstTheorem(VoiceoverScene):
             "Parts eighteen and forty-one. <bookmark mark='f'/> The first welfare theorem is less a description of "
             "any economy than a list of the ways an economy can go wrong."
         ) as vo:
-            self.play(FadeIn(head, shift=DOWN * 0.2))
-            for mk, r in zip("abcde", grid):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
-            vo.wait_until("f")
-            self.play(FadeIn(foot))
+            B.storyboard(self, vo, "bcdef", [
+                B.Panel(B.row(B.named(B.pair(D.factory()), r"smoke has no price", size=40), B.say_(r"?", "#5AC8FA"), buff=0.9), r"everything has a price?"),
+                B.Panel(B.pair(D.factory(), D.price_tag(), h=2.6, w=3.6, buff=0.7), r"nobody sets the price?"),
+                B.Panel(B.pair(D.car(), B.say_(r"?", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"everyone knows what they're buying?"),
+                B.Panel(B.pair(B.pic("calendar"), D.umbrella(), h=2.6, w=3.6, buff=0.7), r"a market for every day, and every risk?"),
+                B.Panel(B.pair(D.scales(), B.pic("coins_up"), h=2.6, w=3.6, buff=0.7), r"and efficient is not the same as fair"),
+                B.Panel(B.pair(B.pic("clipboard"), B.say_(r"!", "#48D6C8"), h=2.6, w=3.6, buff=0.7), r"a list of the ways it can go wrong"),
+            ])
         self.clear_scene()

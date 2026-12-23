@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from videos.psychology.psych52.common import *  # noqa: F403
 
 
@@ -25,25 +29,6 @@ class Klm(VoiceoverScene):
            "are on the keys, use the shortcut.", tag=published_tag(r"Card, \ Moran \& Newell (1983)"))
 
     def operators(self):
-        head = heading(r"The keystroke-level model")
-        ops = [(r"K", r"a keystroke", r"0.28 s", r"0.12 s for a fast typist, \ 1.2 s for a novice", PERSON),
-               (r"P", r"point with the mouse", r"1.1 s", r"Fitts's law, \ averaged", MODEL),
-               (r"B", r"press or release a button", r"0.1 s", r"a click is BB", SYMP),
-               (r"H", r"home the hand to keyboard or mouse", r"0.4 s", r"each move between the two", CROWD),
-               (r"M", r"prepare mentally", r"1.35 s", r"placed by rules: \ before each new chunk of action", AUTH)]
-        rows = VGroup()
-        for o, what, t, note_, col in ops:
-            rows.add(VGroup(label(o, font_size=34, color=col), wrapped_label(what, 4.2, 21, WHITE),
-                            label(t, font_size=24, color=col), wrapped_label(note_, 4.6, 17, GREY_A))
-                     .arrange(RIGHT, buff=0.45))
-        rows.arrange(DOWN, buff=0.36).move_to([0, -0.2, 0])
-        for r in rows:
-            r[0].set_x(-5.8)
-            r[1].set_x(-5.3 + r[1].width / 2)
-            r[2].set_x(-0.4)
-            r[3].set_x(0.7 + r[3].width / 2)
-        foot = wrapped_label(r"a task's time is the sum of its operators, \ plus the system's response time R",
-                             12.0, 21, YOU).to_edge(DOWN, buff=0.5)
         with self.voiceover(
             "The keystroke-level model is GOMS at its simplest. <bookmark mark='a'/> K, a keystroke: about a quarter "
             "of a second for an average typist. <bookmark mark='b'/> P, pointing with the mouse: about a second, "
@@ -53,12 +38,14 @@ class Klm(VoiceoverScene):
             "new chunk of action. <bookmark mark='f'/> A task's time is the sum of its operators, plus the system's "
             "response time."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
-            vo.wait_until("f")
-            self.play(FadeIn(foot))
+            B.storyboard(self, vo, "bcdef", [
+                B.Panel(B.named(B.pair(pix.box("K", "#FFD166", 90), h=2.9, w=5.0), r"0.28 s", size=40), r"K: a keystroke"),
+                B.Panel(B.named(B.pair(B.pic("cursor"), h=2.9, w=5.0), r"1.1 s", size=40), r"P: point with the mouse"),
+                B.Panel(B.named(B.pair(pix.box("click", "#5AC8FA", 60), h=2.9, w=5.0), r"0.1 s each way", size=40), r"B: press, release; a click is two"),
+                B.Panel(B.named(B.pair(B.pic("hand"), h=2.9, w=5.0), r"0.4 s", size=40), r"H: hand to the mouse and back"),
+                B.Panel(B.named(B.pair(B.pic("brain"), h=2.9, w=5.0), r"1.35 s", size=40), r"M: a moment to think"),
+                B.Panel(B.pair(pix.cells(["K", "P", "B", "H", "M"], color="#5BC98C"), B.pic("clock"), h=2.6, w=3.6, buff=0.7), r"add them up, then the machine's own wait"),
+            ])
         self.clear_scene()
 
     def methods(self):

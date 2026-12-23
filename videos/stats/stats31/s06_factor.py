@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats31.common import *  # noqa: F403
@@ -47,12 +50,6 @@ class Factor(StatsScene):
         self.chapter(5, r"Factor analysis", r"Latent shared variation", lit=(1904,), part=PART, said="Chapter five. Factor analysis.")
 
     def spearman(self):
-        rows = fit_rows(VGroup(
-            label(r"1904: \ Charles Spearman sees that school marks in every subject correlate positively", font_size=24),
-            label(r"his model: \ one general factor $g$ plus a specific part for each test", font_size=24, color=FAC),
-            label(r"Thurstone (1930s): \ several factors, \ and the idea of rotating them", font_size=24, color=FAC),
-            label(r"what $g$ means has been contested for a century; \ the model only describes covariance", font_size=24, color=RES),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> In 1904 Charles Spearman noticed that children's marks in very different subjects, "
             "classics, French, music, all correlated positively. <bookmark mark='b'/> He proposed that each mark is one "
@@ -62,9 +59,12 @@ class Factor(StatsScene):
             "bitterly. The statistics can settle less than either side has wished: a factor model describes a pattern of "
             "covariance, and does not by itself show that a factor is a real thing."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "bcd", [
+                B.Panel(B.row(B.pic("exam"), B.named(B.pair(B.say_(r"1904", "#5AC8FA")), r"Charles Spearman", size=40), buff=0.9), r"good at one, good at others"),
+                B.Panel(B.pic("latent"), r"one hidden thing, plus something of its own"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"1930s", "#4CD98A")), r"Louis Thurstone", size=40), B.pic("latent"), B.pic("latent"), buff=0.9), r"or several"),
+                B.Panel(B.pair(B.pic("mask"), B.say_(r"?", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"a pattern, not proof that it's real"),
+            ])
         self.clear_scene()
 
     def model(self):
@@ -123,17 +123,6 @@ class Factor(StatsScene):
         self.clear_scene()
 
     def tests(self):
-        d = load("fa")
-        R_names = SHORT
-        cols = VGroup(VGroup(*[label(rf"{i + 1}.\ {R_names[i]}", font_size=19) for i in range(12)]).arrange(DOWN, aligned_edge=LEFT, buff=0.14),
-                      VGroup(*[label(rf"{i + 1}.\ {R_names[i]}", font_size=19) for i in range(12, 24)]).arrange(DOWN, aligned_edge=LEFT, buff=0.14))
-        cols.arrange(RIGHT, buff=0.8, aligned_edge=UP).move_to([-2.2, -0.1, 0])
-        rows = fit_rows(VGroup(
-            label(rf"{d['n']} seventh- and eighth-graders, Chicago suburb", font_size=22),
-            label(r"24 tests: \ spatial, \ verbal, \ speed, \ memory, \ reasoning", font_size=22, color=FAC),
-            label(r"275 of 276 correlations positive; mean 0.30", font_size=22),
-            label(rf"first eigenvalue {d['eig'][0]:.1f} of 24: \ Spearman's pattern", font_size=22, color=MAPC),
-        ), 4.2, 0.42, [4.6, 0.3, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The classic data: Karl Holzinger and Frances Swineford gave twenty-four tests to a "
             "hundred and forty-five schoolchildren in a Chicago suburb, as documented in Harman's table. <bookmark "
@@ -143,15 +132,12 @@ class Factor(StatsScene):
             "<bookmark mark='d'/> The first eigenvalue of the correlation matrix is eight point one, a third of the "
             "total: Spearman's pattern, a strong general factor."
         ) as vo:
-            self.add(harman_tag())
-            vo.wait_until("a")
-            self.play(FadeIn(rows[0]))
-            vo.wait_until("b")
-            self.play(LaggedStart(*[FadeIn(x) for x in [*cols[0], *cols[1]]], lag_ratio=0.08), FadeIn(rows[1]), run_time=3.0)
-            vo.wait_until("c")
-            self.play(FadeIn(rows[2]))
-            vo.wait_until("d")
-            self.play(FadeIn(rows[3]))
+            B.storyboard(self, vo, "bcd", [
+                B.Panel(B.row(B.pic("exam"), B.named(B.pair(B.say_(r"24", "#5AC8FA")), r"tests", size=40), B.named(B.pair(B.say_(r"145", "#5AC8FA")), r"schoolchildren", size=40), buff=0.9), r"the classic data"),
+                B.Panel(B.pair(B.pic("matrix_puzzle"), D.book(), B.pic("clock"), B.pic("brain"), h=1.9, w=2.4), r"shapes, words, speed, memory"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"275", "#4CD98A")), r"of 276 correlations, positive", size=40), B.named(B.pair(B.say_(r"0.3", "#4CD98A")), r"on average", size=40), buff=0.9), r"all but one go together"),
+                B.Panel(B.donut(0.33, "#B79CFF"), r"a third of it is one factor"),
+            ])
         self.clear_scene()
 
     def how_many(self):

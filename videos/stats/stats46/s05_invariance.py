@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats46.common import *  # noqa: F403
@@ -116,13 +119,6 @@ class Invariance(StatsScene):
         self.clear_scene()
 
     def huntstein(self):
-        rows = fit_rows(VGroup(
-            label(r"why should we restrict to invariant tests at all?", font_size=28),
-            label(r"Hunt--Stein (1946): \ if the group is amenable \ (it has invariant means),", font_size=26, color=GREY_A),
-            label(r"with invariant loss and suitable averaging: \ optimizing worst-case power can be reduced to invariant tests", font_size=28, color=UMPC),
-            label(r"amenable: \ translations, \ positive scalings, \ scalar positive affine transformations, \ compact groups", font_size=26, color=GREY_A),
-            label(r"not amenable: \ $GL(p)$ for $p\ge2$: \ Stein's example, \ where an invariant test is beaten by a non-invariant one", font_size=24, color=REJC),
-        ), 12.4, 0.55, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> But why should a statistician restrict attention to invariant tests? <bookmark "
             "mark='b'/> Gilbert Hunt and Charles Stein answered in 1946, in a famous unpublished paper: if the group "
@@ -136,9 +132,13 @@ class Invariance(StatsScene):
             "constructed a covariance testing problem in which the best invariant test is beaten by a non-invariant "
             "one: symmetry can be a trap."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "bcde", [
+                B.Panel(B.pair(B.pic("repeat"), B.say_(r"?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"why respect a symmetry?"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"1946", "#FF7A7A")), r"Hunt and Stein", size=40), D.scales(), buff=0.9), r"average over it"),
+                B.Panel(B.pic("shield_check"), r"in the worst case, nothing is lost"),
+                B.Panel(B.pair(B.say_(r"$x + c$", "#B79CFF"), B.say_(r"$c\,x$", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"shifting and stretching: fine"),
+                B.Panel(B.pair(B.crossed(B.pic("sphere")), h=3.2, w=6.0), r"in more dimensions, it can be a trap"),
+            ])
         self.clear_scene()
 
     def ftest(self):

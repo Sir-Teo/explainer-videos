@@ -31,7 +31,7 @@
 30 | What Survives When Some Data Are Wrong? | ONE BAD / POINT | outlier
 31 | How to See in Twenty Dimensions | A MAP FROM / DISTANCES | map_dots
 32 | How to Solve for 1,000 Unknowns With 100 Equations | 100 / EQUATIONS / 1,000 / UNKNOWNS | sparse
-33 | Why a Dead Salmon Passed a Significance Test | ASK 1,000 / QUESTIONS | fish
+33 | Why a Dead Salmon Passed a Significance Test | ASK 1,000 / QUESTIONS | dead_fish
 34 | Can Any AI Prediction Come With a Guarantee? | GUARANTEED | conformal
 35 | What Does It Mean for One Thing to Cause Another? | WHAT / IF? | two_paths
 36 | Can You Prove Cause Without an Experiment? | NO / EXPERIMENT | causal_graph

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from explainer.stats.board import coverage_board, load_all
@@ -205,16 +208,6 @@ class Stochastic(StatsScene):
         self.clear_scene()
 
     def beyond(self):
-        rows = fit_rows(VGroup(
-            label(r"minibatches: \ average the gradient over $b$ observations; \ variance $/b$", font_size=24, color=GRAD),
-            label(r"momentum accumulates a direction; \ Adam adapts steps using gradient moments", font_size=24, color=NEWT),
-            label(r"variance reduction: \ linear guarantees for suitable strongly convex finite sums", font_size=24, color=TEAL),
-            label(r"several passes over the data: \ epochs", font_size=24, color=PATH),
-            label(r"the workhorses of deep learning: \ Part 64", font_size=22, color=GREY_A),
-        ), 12.4, 0.5, [0, 0, 0])
-        intro = label("Modern stochastic methods add batching, momentum and variance reduction", font_size=36).move_to([0, 3.25, 0])
-        if intro.width > 12.5:
-            intro.width = 12.5
         with self.voiceover(
             "Modern practice adds refinements. <bookmark mark='a'/> Minibatches average the gradient over a handful "
             "of observations, cutting its variance and using hardware well. <bookmark mark='b'/> Momentum accumulates"
@@ -225,10 +218,13 @@ class Stochastic(StatsScene):
             "guarantee for deep networks. <bookmark mark='d'/> Training usually makes several passes over the data, "
             "called epochs. <bookmark mark='e'/> These are the workhorses of deep learning, which Part 64 takes up."
         ) as vo:
-            self.add(intro)
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "bcde", [
+                B.Panel(B.pair(B.people(20, "#5AC8FA", cols=7, lit=range(4)), h=3.2, w=6.0), r"a handful at a time"),
+                B.Panel(B.pair(Dot(radius=0.9, color=ORANGE), B.say_(r"$+$", "#FF7A7A"), B.pic("steps"), h=2.2, w=3.0, buff=0.6), r"momentum: keep rolling"),
+                B.Panel(B.pair(B.pic("matrix"), B.pic("repeat"), h=2.6, w=3.6, buff=0.7), r"remember old gradients, wobble less"),
+                B.Panel(B.pair(B.pic("repeat"), B.say_(r"$\times 10$", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"several passes over the data"),
+                B.Panel(B.pair(B.pic("brain"), D.neural_net(), h=2.6, w=3.6, buff=0.7), r"and this is how networks learn"),
+            ])
         self.clear_scene()
 
     def board(self):

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats52.common import *  # noqa: F403
@@ -182,17 +185,14 @@ class Inference(StatsScene):
         self.clear_scene()
 
     def caveats(self):
-        rows = fit_rows(VGroup(
-            label(r"Conditions and limits of debiased lasso inference", font_size=36, color=GREY_A),
-            label(r"the sparsity needed, \ $s\log p/\sqrt n\to0\text{ and inverse/noise conditions}$, \ is stronger than estimation's $s \ll n/\log p$", font_size=26, color=BADC),
-            label(r"coverage can fall short in finite samples, \ especially for large, \ correlated effects", font_size=26, color=BADC),
-            label(r"intervals hold one coordinate at a time: \ many at once needs Part 33's corrections", font_size=26, color=SPIKEC),
-            label(r"the alternative: \ condition on the selection, \ exactly (Part 56)", font_size=26, color=GOODC),
-        ), 12.4, 0.55, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The fine print. <bookmark mark='b'/> The sparsity the theory needs, s much smaller than root n over log p, is much stronger than estimation needs. <bookmark mark='c'/> In finite samples, coverage can fall short, especially for large effects among correlated variables, where the bias term is largest. <bookmark mark='d'/> The intervals hold one coordinate at a time; for many at once, the multiplicity corrections of Part thirty-three apply. <bookmark mark='e'/> And there is a different answer to the same question: under the corresponding linear-Gaussian selection model, condition on the lasso selection event and compute conditional intervals. Those can target selected-model rather than full-model parameters, the selective inference of Part fifty-six."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "bcde", [
+                B.Panel(B.pair(D.magnifier(), B.pic("clipboard"), h=2.6, w=3.6, buff=0.7), r"the fine print"),
+                B.Panel(B.pair(B.pic("sparse"), B.say_(r"$s \ll \frac{\sqrt n}{\log p}$", "#FF7A7A"), h=2.6, w=3.6, buff=0.7), r"it needs very few real effects"),
+                B.Panel(B.pair(B.pic("intervals"), B.say_(r"!", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"with few data, it can miss too often"),
+                B.Panel(B.pair(B.say_(r"1", "#B79CFF"), B.say_(r"$\neq$", "#B79CFF"), B.say_(r"$p$", "#B79CFF"), h=2.2, w=3.0, buff=0.6), r"one at a time, not all at once"),
+                B.Panel(B.pic("two_paths"), r"the other road: condition on the choice"),
+            ])
         self.clear_scene()

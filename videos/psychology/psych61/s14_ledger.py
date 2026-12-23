@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych61.common import *  # noqa: F403
 
 ROWS = [
@@ -62,15 +65,6 @@ class Ledger(VoiceoverScene):
     def tally(self):
         rows = ledger.rows(part=PART)
         assert len(rows) == 4
-        head = heading(r"What the four have in common")
-        items = rows_of([
-            (r"the methods of the next psychology already have records: \ online labs and many-labs designs "
-             r"replicate", GOOD),
-            (r"prediction sets humbling ceilings, \ and digital traces need validation at the right level", AUTH),
-            (r"what changes a field is what it selects: \ registered results, \ shared data, \ big teams", MODEL),
-            (r"designed today, \ psychology would be larger, \ broader, \ formal, \ and selected for "
-             r"rigour", YOU),
-        ], 12.4, 22, 0.44).move_to([0, -0.3, 0])
         with self.voiceover(
             "What the four have in common. <bookmark mark='a'/> The methods of the next psychology already have "
             "records: online labs and many-labs designs replicate. <bookmark mark='b'/> Prediction sets humbling "
@@ -79,8 +73,10 @@ class Ledger(VoiceoverScene):
             "here's the answer to this part's question. Designed today, psychology would be larger, broader and "
             "formal, and it would select for rigour."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcd", items):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "bcd", [
+                B.Panel(B.pair(D.laptop(), B.pic("world"), B.pic("shield_check"), h=2.2, w=3.0, buff=0.6), r"online, in many labs: they hold"),
+                B.Panel(B.pair(B.pic("crystal"), B.pic("floor_line"), h=2.6, w=3.6, buff=0.7), r"prediction has a low ceiling"),
+                B.Panel(B.pair(B.pic("clipboard"), B.pic("two_docs"), B.people(6, "#4CD98A"), h=2.2, w=3.0, buff=0.6), r"plans, open data, big teams"),
+                B.Panel(B.pair(B.pic("crowd_dots"), B.pic("world"), B.pic("shield_check"), h=2.2, w=3.0, buff=0.6), r"larger, broader, and choosing for rigour"),
+            ])
         self.clear_scene()

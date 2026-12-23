@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.stats.stats56.common import *  # noqa: F403
 
 
@@ -79,21 +82,16 @@ class OpenProblems(StatsScene):
         self.clear_scene()
 
     def problems(self):
-        rows = fit_rows(VGroup(
-            label(r"Open problems", font_size=40, color=S.ACCENT),
-            label(r"1. \ Non-Gaussian and dependent data: \ exact conditional inference beyond the normal model", font_size=25),
-            label(r"2. \ Iterative selection: \ what is conditioned on when an analyst tries twenty models?", font_size=25),
-            label(r"3. \ Optimal trade-offs: \ how much randomization or fission maximizes power?", font_size=25),
-            label(r"4. \ Machine-learning selection: \ honest inference on what a forest or network selects", font_size=25),
-            label(r"5. \ Replication: \ combining selected findings without the winner's curse", font_size=25),
-            label(r"6. \ Causal effects chosen after looking: \ subgroups, \ outcomes, \ specifications", font_size=25),
-        ), 12.6, 0.42, [0, 0, 0])
-        rows[0].set_x(0)
         with self.voiceover(
             "<bookmark mark='a'/> Six open problems. <bookmark mark='b'/> First, exact conditional inference beyond the Gaussian linear model, including non-Gaussian dependent estimates and unknown high dimensional covariance. Gaussian dependence with known covariance is already covered by the lemma. <bookmark mark='c'/> Second, complex, iterative selection: what exactly was conditioned on when an analyst tried twenty models and looked at a plot? <bookmark mark='d'/> Third, optimal trade-offs: how much randomization or fission maximizes power for a given task? <bookmark mark='e'/> Fourth, honest inference on what a forest or a neural network selects. <bookmark mark='f'/> Fifth, combining selected findings across studies without the winner's curse. <bookmark mark='g'/> And sixth, selective inference for causal effects chosen after looking: the subgroup, the outcome, the specification."
         ) as vo:
-            for k, m_ in enumerate("abcdefg"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.15))
-        self.wait(1.5)
+            B.storyboard(self, vo, "bcdefg", [
+                B.Panel(B.pair(B.say_(r"6", "#5AC8FA"), B.say_(r"?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"six open problems"),
+                B.Panel(B.pair(B.crossed(B.pic("hist")), h=3.2, w=6.0), r"one: beyond the normal"),
+                B.Panel(B.pair(B.pic("forest"), B.pic("eye"), h=2.6, w=3.6, buff=0.7), r"two: twenty models and a look at a plot"),
+                B.Panel(B.pair(B.pic("dice"), D.scales(), h=2.6, w=3.6, buff=0.7), r"three: how much randomness is best?"),
+                B.Panel(B.pair(D.neural_net(), B.say_(r"?", "#FF9F43"), h=2.6, w=3.6, buff=0.7), r"four: what a network picks"),
+                B.Panel(B.pair(B.pic("two_docs"), D.trophy(), h=2.6, w=3.6, buff=0.7), r"five: winners from many studies"),
+                B.Panel(B.pair(B.pic("causal_graph"), B.people(6, "#FF7AC6", lit=range(2)), h=2.6, w=3.6, buff=0.7), r"six: the subgroup chosen afterwards"),
+            ])
         self.clear_scene()

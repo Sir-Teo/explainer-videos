@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych57.common import *  # noqa: F403
 
 ROWS = [
@@ -75,16 +78,6 @@ class Ledger(VoiceoverScene):
     def tally(self):
         rows = ledger.rows(part=PART)
         assert len(rows) == 7
-        head = heading(r"What the seven have in common")
-        items = rows_of([
-            (r"mind affects body through mechanisms that can be measured: \ stress hormones, \ opioids, \ "
-             r"behaviour", GOOD),
-            (r"the effects that hold are modest and specific; \ the sweeping ones, \ a powerful placebo or a "
-             r"personality that breaks hearts, \ failed", AUTH),
-            (r"the largest health effect in the list is a behaviour, \ changed by a programme", MODEL),
-            (r"the mind gets into the body in measurable, \ modest ways; \ help gets to people through systems, \ "
-             r"not single techniques", YOU),
-        ], 12.4, 22, 0.44).move_to([0, -0.3, 0])
         with self.voiceover(
             "What the seven have in common. <bookmark mark='a'/> Mind affects body through mechanisms that can be "
             "measured: stress hormones, opioids and behaviour. <bookmark mark='b'/> The effects that hold are modest "
@@ -93,8 +86,10 @@ class Ledger(VoiceoverScene):
             "<bookmark mark='d'/> So here's the answer to this part's question. The mind gets into the body in "
             "measurable, modest ways, and help gets to people through systems, not single techniques."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcd", items):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "bcd", [
+                B.Panel(B.pair(B.pic("brain"), B.pic("heart"), B.pic("shield_check"), h=2.2, w=3.0, buff=0.6), r"through hormones, opioids, behaviour"),
+                B.Panel(B.pair(B.crossed(D.tablet()), B.crossed(B.pic("heart")), h=2.6, w=3.6, buff=0.7), r"the sweeping claims failed"),
+                B.Panel(B.pair(D.sneaker(), B.pic("calendar"), h=2.6, w=3.6, buff=0.7), r"the largest effect: what people do"),
+                B.Panel(B.pair(D.hospital(), B.people(6, "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"small, real, and helped by systems"),
+            ])
         self.clear_scene()

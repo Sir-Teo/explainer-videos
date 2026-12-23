@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats8.common import *  # noqa: F403
@@ -185,15 +188,6 @@ class ChiSq(StatsScene):
         self.clear_scene()
 
     def history(self):
-        rows = fit_rows(VGroup(
-            label(r"1876: \ Friedrich Helmert, \ a geodesist checking survey errors, \ derives the law of $\sum(x_i - \bar x)^2$", font_size=24),
-            label(r"his rotation (chapter 3) is how he did it; \ the result was forgotten", font_size=24, color=GREY_A),
-            label(r"1900: \ Karl Pearson rediscovers it for his goodness-of-fit test, \ and names it $\chi^2$", font_size=24),
-            label(r"1922--24: \ Fisher corrects Pearson's degrees of freedom \ \textemdash{} \ estimated parameters use up dimensions",
-                  font_size=24, color=S.ACCENT),
-            label(r"chapter 2's lesson, \ won in a bitter public argument; \ the test itself is Part 10", font_size=22, color=GREY_A),
-        ), 12.6, 0.36, [0, 0.2, 0])
-        intro = label('A distribution with several discoverers', font_size=36)
         with self.voiceover(
             "The distribution has a tangled history. <bookmark mark='a'/> In 1876 Friedrich Helmert, a German geodesist "
             "studying the errors of land surveys, derived the distribution of a sum of squared deviations, <bookmark mark='b'/> "
@@ -204,10 +198,11 @@ class ChiSq(StatsScene):
             "<bookmark mark='e'/> That was chapter two's lesson, established in one of statistics' most bitter public "
             "arguments. The test itself comes in Part 10."
         ) as vo:
-            self.play(FadeIn(intro))
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                if k == 0:
-                    self.play(FadeOut(intro), run_time=0.25)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "bcde", [
+                B.Panel(B.row(B.named(B.pair(B.say_(r"1876", "#5AC8FA")), r"Friedrich Helmert", size=40), B.pic("map_dots"), buff=0.9), r"measuring the land"),
+                B.Panel(B.pair(B.pic("compass"), B.crossed(B.pic("megaphone")), h=2.6, w=3.6, buff=0.7), r"a rotation, and hardly anyone noticed"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"1900", "#4CD98A")), r"Karl Pearson", size=40), B.say_(r"$\chi^2$", "#4CD98A"), buff=0.9), r"found again, and named"),
+                B.Panel(B.pair(B.say_(r"n-1", "#B79CFF"), B.say_(r"$\neq$", "#B79CFF"), B.say_(r"$n$", "#B79CFF"), h=2.2, w=3.0, buff=0.6), r"Fisher: the count was wrong"),
+                B.Panel(B.pair(D.gavel(), B.say_(r"-1", "#FF9F43"), h=2.6, w=3.6, buff=0.7), r"each estimate costs a dimension"),
+            ])
         self.clear_scene()

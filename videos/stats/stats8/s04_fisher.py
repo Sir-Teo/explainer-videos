@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats8.common import *  # noqa: F403
@@ -125,17 +128,6 @@ class Fisher(StatsScene):
         self.clear_scene()
 
     def consequences(self):
-        rows = fit_rows(VGroup(
-            MathTex(r"\bar x \sim N\!\Big(\mu, \frac{\sigma^2}{n}\Big)", r"\quad \text{one coordinate}", font_size=32),
-            MathTex(r"\frac{(n - 1)s^2}{\sigma^2} \sim \chi^2_{n-1}", r"\quad n - 1 \text{ squared coordinates (chapter 4)}", font_size=32),
-            MathTex(r"\bar x \perp s^2", r"\quad \text{different coordinates}", font_size=32),
-            MathTex(r"\frac{\bar x - \mu}{s/\sqrt n} = \frac{Z}{\sqrt{\chi^2_{n-1}/(n - 1)}} \sim t_{n-1}", r"\quad \text{(chapter 5)}",
-                    font_size=32, color=EXACT),
-        ), 12.6, 0.42, [0, 0.4, 0])
-        for r in rows:
-            r[1].set_color(GREY_B)
-        cap = label(r"three distributions, \ one rotation", font_size=28, color=S.ACCENT).to_edge(DOWN, buff=0.6)
-        intro = label('Four consequences under IID normal sampling', font_size=36)
         with self.voiceover(
             "Read off the consequences, for a normal sample with any mean and standard deviation. "
             "<bookmark mark='a'/> The mean is normal, with variance sigma squared over n: it's one coordinate. "
@@ -145,14 +137,13 @@ class Fisher(StatsScene):
             "the root of an independent chi-squared over its degrees of freedom: Student's t. <bookmark mark='e'/> "
             "Three distributions, from one rotation."
         ) as vo:
-            self.play(FadeIn(intro))
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                if k == 0:
-                    self.play(FadeOut(intro), run_time=0.25)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
-            vo.wait_until("e")
-            self.play(FadeIn(cap))
+            B.storyboard(self, vo, "bcde", [
+                B.Panel(B.say_(r"$\bar x \sim N(\mu, \sigma^2/n)$", "#5AC8FA"), r"the mean: normal"),
+                B.Panel(B.say_(r"$\frac{(n-1)s^2}{\sigma^2} \sim \chi^2_{n-1}$", "#FF7A7A"), r"the squares: chi-squared"),
+                B.Panel(B.pair(B.crossed(B.pic("links")), h=3.2, w=6.0), r"they don't touch each other"),
+                B.Panel(B.say_(r"$t = \frac{\bar x - \mu}{s/\sqrt n}$", "#B79CFF"), r"their ratio: Student's t"),
+                B.Panel(B.pair(B.pic("repeat"), B.say_(r"3", "#FF9F43"), h=2.6, w=3.6, buff=0.7), r"three laws, from one rotation"),
+            ])
         self.clear_scene()
 
     def letters(self):

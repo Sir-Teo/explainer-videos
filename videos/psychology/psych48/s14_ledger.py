@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych48.common import *  # noqa: F403
 
 ROWS = [
@@ -54,15 +57,6 @@ class Ledger(VoiceoverScene):
     def tally(self):
         rows = ledger.rows(part=PART)
         assert len(rows) == 2
-        head = heading(r"What the two have in common")
-        items = rows_of([
-            (r"both are claims about individuals made from fits", WHITE),
-            (r"the first fitted an average and called it a learner; \ the second fitted learners and called the fit "
-             r"a trait", AUTH),
-            (r"both were caught by the checks of this part: \ fit person by person, \ and test recovery and "
-             r"reliability before interpreting a parameter", GOOD),
-            (r"a parameter is a measurement; \ Part 3's questions apply to it", YOU),
-        ], 12.4, 23, 0.46).move_to([0, -0.3, 0])
         with self.voiceover(
             "What the two have in common. <bookmark mark='a'/> Both are claims about individuals made from fits. "
             "<bookmark mark='b'/> The first fitted an average and called it a learner. The second fitted learners and "
@@ -70,8 +64,10 @@ class Ledger(VoiceoverScene):
             "person, and test recovery and reliability before interpreting a parameter. <bookmark mark='d'/> A "
             "parameter is a measurement, and Part 3's questions apply to it."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcd", items):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "bcd", [
+                B.Panel(B.pair(D.person(), B.pic("scatter"), h=2.6, w=3.6, buff=0.7), r"claims about one person, from a fitted curve"),
+                B.Panel(B.pair(B.pic("crowd_dots"), B.say_(r"$\neq$", "#FF7A7A"), D.person(), h=2.2, w=3.0, buff=0.6), r"an average is not a learner"),
+                B.Panel(B.pair(B.pic("repeat"), D.magnifier(), h=2.6, w=3.6, buff=0.7), r"fit each person, then check it again"),
+                B.Panel(B.pair(B.pic("ruler"), B.say_(r"?", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"a parameter is a measurement too"),
+            ])
         self.clear_scene()

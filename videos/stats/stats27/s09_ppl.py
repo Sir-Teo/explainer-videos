@@ -41,13 +41,6 @@ class PPL(StatsScene):
         self.chapter(8, r"Built: \ a probabilistic programming language", r"Write the model; \ get the posterior", lit=(2017,), part=PART, said="Chapter eight. Built: a probabilistic programming language.")
 
     def parts(self):
-        rows = fit_rows(VGroup(
-            label(r"1. \ a model is a log density, \ written in ordinary code", font_size=26),
-            label(r"2. \ automatic differentiation gives its gradient: \ \emph{AI, Built}'s reverse mode", font_size=26, color=SAMPLER),
-            label(r"3. \ constrained parameters are mapped to $\mathbb R$, \ with their Jacobians", font_size=26, color=PRIOR),
-            label(r"4. \ NUTS with adaptation, \ several chains", font_size=26, color=HIT),
-            label(r"5. \ diagnostics on everything: \ $\hat R$, \ ESS, \ divergences", font_size=26, color=PATH),
-        ), 12.4, 0.55, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Everything so far assembles into a probabilistic programming language, the design "
             "of Stan and PyMC, and statkit now has a small one. A model is just a function returning the log density."
@@ -58,9 +51,13 @@ class PPL(StatsScene):
             "Stan-inspired warmup runs on the transformed space, with several chains run sequentially here, <bookmark"
             " mark='e'/> and the output supports R-hat, effective sample sizes and divergence checks."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "bcde", [
+                B.Panel(B.pair(B.pic("code_page"), B.say_(r"$\log p(\theta)$", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"a model is just a function"),
+                B.Panel(B.pair(B.say_(r"$\nabla$", "#FF7A7A"), D.gear(), h=2.6, w=3.6, buff=0.7), r"the slopes, worked out for you"),
+                B.Panel(B.pair(B.say_(r"$\sigma > 0$", "#4CD98A"), B.say_(r"$\to$", "#4CD98A"), B.say_(r"$\log \sigma$", "#4CD98A"), h=2.2, w=3.0, buff=0.6), r"stretch the walls away"),
+                B.Panel(B.pair(B.pic("random_walk"), B.pic("random_walk"), B.pic("random_walk"), h=2.2, w=3.0, buff=0.6), r"several walkers explore"),
+                B.Panel(B.pair(B.say_(r"$\hat R$", "#FF9F43"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"and check that they agree"),
+            ])
         self.clear_scene()
 
     def code(self):

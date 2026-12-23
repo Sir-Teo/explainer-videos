@@ -145,11 +145,6 @@ class Shift(StatsScene):
 
     def result(self):
         d = load("shift")
-        rows = fit_rows(VGroup(
-            label(rf"unweighted: \ $\hat q = {d['q']:.1f}$, \ coverage {100 * d['unweighted']:.1f}\%", font_size=26, color=MISSC),
-            label(rf"weighted: \ $\hat q \approx {d['qw']:.1f}$, \ coverage {100 * d['weighted']:.1f}\%", font_size=26, color=BANDC),
-            label(r"the weights raise the threshold to match the harder population", font_size=26),
-        ), 12.4, 0.6, [0, 0.4, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The unweighted threshold was about " + say(d["q"], 1) + " thousand dollars, and covered "
             + say(100 * d["unweighted"], 1) + " percent. <bookmark mark='b'/> The weighted threshold rises to about "
@@ -157,10 +152,11 @@ class Shift(StatsScene):
             "weights simply let the calibration cases from mid-career, the ones that resemble the test population, set "
             "the threshold."
         ) as vo:
-            self.add(income_tag())
-            for k, m_ in enumerate("abc"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "bc", [
+                B.Panel(B.row(B.named(B.pair(B.say_(rf"\${d['q']:.1f}k", "#5AC8FA")), r"threshold", size=40), B.named(B.pair(B.say_(rf"{100 * d['unweighted']:.1f}\%", "#5AC8FA")), r"covered", size=40), buff=0.9), r"without weights"),
+                B.Panel(B.row(B.named(B.pair(B.say_(rf"\${d['qw']:.1f}k", "#FF7A7A")), r"threshold", size=40), B.named(B.pair(B.say_(rf"{100 * d['weighted']:.1f}\%", "#FF7A7A")), r"covered", size=40), buff=0.9), r"with weights"),
+                B.Panel(B.pair(B.people(10, "#4CD98A", cols=5, lit=range(3)), B.pic("weights"), h=2.6, w=3.6, buff=0.7), r"the ones who look like tomorrow count more"),
+            ])
         self.clear_scene()
 
     def board(self):

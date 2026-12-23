@@ -75,13 +75,6 @@ class Potential(StatsScene):
         self.clear_scene()
 
     def trial(self):
-        d = load("science")
-        rows = fit_rows(VGroup(
-            label(rf"the World's clinic trial: \ {d['n']:,} adults with untreated high blood pressure", font_size=26),
-            label(r"outcome: \ systolic pressure after 12 weeks (mm Hg)", font_size=26),
-            label(r"$Y(0)$: \ without the drug; \ $Y(1)$: \ with it", font_size=26, color=Y0C),
-            label(r"the World knows both for every patient", font_size=26, color=TAUC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> This part's patients come from the World. Two thousand adults with untreated high blood "
             "pressure enrol in a trial of a new drug. <bookmark mark='b'/> The outcome is their systolic pressure after twelve "
@@ -89,10 +82,12 @@ class Potential(StatsScene):
             "have with it. <bookmark mark='d'/> Because the World is a simulation, we know both, for every patient. No real "
             "trial ever has this table; we will use it to check every method against the truth."
         ) as vo:
-            self.add(trial_tag())
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "bcd", [
+                B.Panel(B.pair(D.hospital(), D.tablet(), h=2.6, w=3.6, buff=0.7), r"the World's clinic trial"),
+                B.Panel(B.pair(B.pic("gauge_face"), B.pic("calendar"), h=2.6, w=3.6, buff=0.7), r"pressure, after twelve weeks"),
+                B.Panel(B.then(B.pair(D.person()), B.row(B.named(B.pair(B.say_(r"Y(0)", "#4CD98A")), r"without the drug", size=40), B.named(B.pair(B.say_(r"Y(1)", "#4CD98A")), r"with it", size=40))), r"two pressures for each patient"),
+                B.Panel(B.pair(B.pic("eye"), B.pic("world"), h=2.6, w=3.6, buff=0.7), r"here we can see both; no real trial can"),
+            ])
         self.clear_scene()
 
     def table(self):

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych31.common import *  # noqa: F403
 
 STAGES = [
@@ -142,27 +145,6 @@ class Moral(VoiceoverScene):
         self.clear_scene()
 
     def erikson(self):
-        head = heading(r"Identity across the lifespan")
-        ages = [r"infancy", r"early childhood", r"play age", r"school age", r"adolescence", r"young adulthood",
-                r"adulthood", r"old age"]
-        crises = [r"trust \ vs \ mistrust", r"autonomy \ vs \ shame", r"initiative \ vs \ guilt",
-                  r"industry \ vs \ inferiority", r"identity \ vs \ role confusion", r"intimacy \ vs \ isolation",
-                  r"generativity \ vs \ stagnation", r"integrity \ vs \ despair"]
-        col = VGroup()
-        for i, (a, c) in enumerate(zip(ages, crises)):
-            colr = CHILD if i < 4 else (AGE if i < 6 else OLD)
-            col.add(VGroup(label(a, font_size=19, color=colr), label(c, font_size=19))
-                    .arrange(RIGHT, buff=0.3))
-        for r in col:
-            r[0].set_width(min(r[0].width, 2.6))
-        col.arrange(DOWN, aligned_edge=LEFT, buff=0.18).move_to([-3.2, -0.4, 0])
-        rows = rows_of([
-            (r"Erik Erikson, \ 1950: \ eight stages from birth to old age, \ each organized around a tension", WHITE),
-            (r"adolescence's task: \ an identity, \ a sense of who one is across roles and over time", AGE),
-            (r"influential as a map, \ hard to test as a theory: \ the stages are descriptions, \ and their "
-             r"order is not a measured result", LOST),
-            (r"its lasting idea: \ development does not stop at adulthood", YOU),
-        ], 5.6, 21, 0.36).move_to([3.6, -0.3, 0])
         with self.voiceover(
             "Kohlberg's stages ended in adulthood. Erik Erikson's didn't. <bookmark mark='a'/> In 1950 he described "
             "eight stages from birth to old age, each organized around a tension: trust against mistrust in infancy, "
@@ -172,11 +154,10 @@ class Moral(VoiceoverScene):
             "measured result. <bookmark mark='d'/> But its lasting idea runs through the rest of this part: "
             "development doesn't stop at adulthood."
         ) as vo:
-            self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r_, shift=RIGHT * 0.1) for r_ in col], lag_ratio=0.4), FadeIn(rows[0]),
-                      run_time=4.0)
-            for m, r in zip("bcd", rows[1:]):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "bcd", [
+                B.Panel(B.row(B.people(8, "#5AC8FA"), B.named(B.pair(B.say_(r"1950", "#5AC8FA")), r"Erik Erikson", size=40), buff=0.9), r"eight stages, from birth to old age"),
+                B.Panel(B.pair(D.person(), B.say_(r"?", "#FF7A7A"), B.pic("mask"), h=2.2, w=3.0, buff=0.6), r"the teenager's task: who am I?"),
+                B.Panel(B.pair(B.pic("compass"), B.crossed(B.pic("ruler")), h=2.6, w=3.6, buff=0.7), r"a good map, but hard to test"),
+                B.Panel(B.then(B.pair(D.person(1.6)), B.pair(D.person(2.4)), B.pair(D.person(2.4, "#B79CFF"))), r"and we never stop developing"),
+            ])
         self.clear_scene()

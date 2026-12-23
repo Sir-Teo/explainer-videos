@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats32.common import *  # noqa: F403
@@ -247,12 +250,6 @@ class BayesSparse(StatsScene):
         self.clear_scene()
 
     def spike_slab(self):
-        rows = fit_rows(VGroup(
-            label(r"a point-mass sparse prior: \ spike-and-slab, \ $\beta_j \sim (1 - w)\,\delta_0 + w\, N(0, \tau^2)$", font_size=24),
-            label(r"Mitchell \& Beauchamp (1988); \ George \& McCulloch's SSVS (1993)", font_size=24, color=GREY_A),
-            label(r"exact zeros, \ posterior inclusion probabilities, \ $2^p$ possible models; search need not enumerate all", font_size=24, color=RES),
-            label(r"the horseshoe is its continuous stand-in; \ Part 53 proves when these posteriors contract", font_size=24, color=HS),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The most honest sparse prior puts a point mass at zero: a spike for the null "
             "effects and a slab for the real ones. <bookmark mark='b'/> Toby Mitchell and John Beauchamp proposed it "
@@ -262,7 +259,10 @@ class BayesSparse(StatsScene):
             "shrinkage alternative, with no point mass at zero. Neither posterior inference nor computation has a "
             "universal winner. Part 53 proves when such posteriors concentrate on the truth."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "bcd", [
+                B.Panel(B.pair(B.pic("spike"), B.say_(r"$+$", "#5AC8FA"), B.pic("hist"), h=2.2, w=3.0, buff=0.6), r"exactly nothing, or something real"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"1988", "#FF7A7A")), r"Mitchell and Beauchamp", size=40), B.named(B.pair(B.say_(r"1993", "#FF7A7A")), r"George and McCulloch", size=40), buff=0.9), r"an idea, then a way to compute it"),
+                B.Panel(B.pair(B.say_(r"0", "#4CD98A"), B.say_(r"$2^p$", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"real zeros, at a price"),
+                B.Panel(B.pic("horse"), r"the horseshoe: no exact zeros"),
+            ])
         self.clear_scene()

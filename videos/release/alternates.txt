@@ -12,7 +12,7 @@ cs33 | The Bug That Testing Almost Never Finds | PASSED / EVERY TEST | threads
 econ13 | The "Trivial" Paper That Won a Nobel Prize | REJECTED / 3 TIMES | car
 econ13 | How Bad Goods Drive Out Good Ones | BAD CARS / WIN | reject
 psych8 | Can a Brain Scan Read Your Mind? | THIS IS NOT / A PHOTO | brain
-psych8 | The Fish That Embarrassed Brain Imaging | A FISH / THAT THINKS? | fish
+psych8 | The Fish That Embarrassed Brain Imaging | A FISH / THAT THINKS? | dead_fish
 stats41 | The Data You Never Get to See | THE MISSING / PLANES | bomber
 stats41 | Armour the Planes Where They Weren't Hit | NO HOLES / HERE | bomber
 econ45 | You Are Paying Not to Go to the Gym | $17 / A VISIT | dumbbell

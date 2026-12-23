@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.stats.stats36.common import *  # noqa: F403
 
 
@@ -114,12 +117,6 @@ class IPW(StatsScene):
     def numbers(self):
         d = load("obs")
         ip = d["ipw"]
-        rows = fit_rows(VGroup(
-            label(rf"IPW (Hajek): \ ${ip['est']:.2f}$ \ [{ip['lo']:.1f}, \ {ip['hi']:.1f}]", font_size=26, color=PSC),
-            label(rf"the truth: \ ${d['ate']:.2f}$", font_size=26, color=TRUEC),
-            label(rf"largest weight {ip['max_weight']:.0f}; \ effective sizes {ip['ess1']:,.0f} and {ip['ess0']:,.0f} of about 1,500 each", font_size=26, color=MISSC),
-            label(r"a few patients far from overlap carry much of the answer", font_size=26, color=GREY_A),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The weighted estimate is minus " + say(-ip["est"], 1) + ", <bookmark mark='b'/> against the "
             "true minus " + say(-d["ate"], 1) + ": much better than the naive comparison, but in this sample its interval "
@@ -127,19 +124,15 @@ class IPW(StatsScene):
             "are so uneven that each arm's fifteen hundred patients count as about seven hundred. <bookmark mark='d'/> A few "
             "patients at the edges of overlap carry much of the answer, which is IPW's characteristic weakness."
         ) as vo:
-            self.add(obs_tag())
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "bcd", [
+                B.Panel(B.pair(B.pic("weights"), B.say_(rf"${ip['est']:.1f}$", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"the weighted answer"),
+                B.Panel(B.row(B.named(B.pair(B.say_(rf"${ip['est']:.1f}$", "#FF7A7A")), r"weighted", size=40), B.named(B.pair(B.say_(rf"${d['ate']:.1f}$", "#FF7A7A")), r"the truth", size=40), buff=0.9), r"much closer, though the interval misses"),
+                B.Panel(B.row(B.named(B.pair(B.say_(rf"{ip['max_weight']:.0f}", "#4CD98A")), r"the largest weight", size=40), B.named(B.pair(B.say_(r"1500", "#4CD98A")), r"patients in each arm", size=40), B.named(B.pair(B.say_(r"700", "#4CD98A")), r"what they count as", size=40), buff=0.9), r"very uneven weights"),
+                B.Panel(B.pair(B.people(20, "#B79CFF", cols=7, lit=range(1)), h=3.2, w=6.0), r"a few people carry much of the answer"),
+            ])
         self.clear_scene()
 
     def weights(self):
-        rows = fit_rows(VGroup(
-            label(r"remedies for extreme weights:", font_size=26),
-            label(r"trim the sample to overlap \ (Crump et al. 2009): \ a different estimand", font_size=26, color=TAUC),
-            label(r"truncate the weights: \ less variance, \ some bias", font_size=26, color=GREY_A),
-            label(r"overlap: \ treated weight $1-e$, \ control weight $e$ \ (Li, \ Morgan \& Zaslavsky 2018): \ the effect where both treatments happen", font_size=26, color=BANDC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> There are standard remedies for extreme weights. <bookmark mark='b'/> Trim the "
             "sample to the region of good overlap, as Richard Crump and colleagues proposed in 2009, accepting that "
@@ -149,9 +142,12 @@ class IPW(StatsScene):
             "controls. With a converged unpenalized logistic fit, its score equations give exact balance for the "
             "included covariate means."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "bcd", [
+                B.Panel(B.pair(B.pic("weights"), B.say_(r"!", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"when a few weights are huge"),
+                B.Panel(B.pair(B.pic("snip"), B.pic("two_humps"), h=2.6, w=3.6, buff=0.7), r"one: keep only where the groups overlap"),
+                B.Panel(B.bars([(9, "9", r"a huge weight", "#FF7A7A"), (3, "3", r"cut down", "#4CD98A")], width=1.5, buff=1.6, size=48), r"two: cap the largest"),
+                B.Panel(B.pair(B.pic("target"), B.pic("venn"), h=2.6, w=3.6, buff=0.7), r"three: aim at the overlap itself"),
+            ])
         self.clear_scene()
 
     def board(self):

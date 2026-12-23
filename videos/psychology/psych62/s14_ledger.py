@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych62.common import *  # noqa: F403
 
 ROWS = [
@@ -49,13 +52,6 @@ class Ledger(VoiceoverScene):
     def tally(self):
         rows = ledger.rows(part=PART)
         assert len(rows) == 1
-        head = heading(r"Why the series ends on an open row")
-        items = rows_of([
-            (r"every row in the Ledger began like this one: \ a single study, \ honestly reported", MODEL),
-            (r"whether it holds is decided by the studies that come after, \ not by the one that made it", PERSON),
-            (r"the data and the code are open: \ anyone can rerun it, \ or run it on new people", GOOD),
-            (r"the Ledger is not finished; \ it has a date, \ and the next row is yours", YOU),
-        ], 12.4, 22, 0.44).move_to([0, -0.3, 0])
         with self.voiceover(
             "Why does the series end on an open row? <bookmark mark='a'/> Every row in the Ledger began like this "
             "one: a single study, honestly reported. <bookmark mark='b'/> Whether it holds is decided by the studies "
@@ -63,8 +59,10 @@ class Ledger(VoiceoverScene):
             "anyone can rerun it, or run it on new people. <bookmark mark='d'/> The Ledger isn't finished. It has a "
             "date, and the next row is yours."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcd", items):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "bcd", [
+                B.Panel(B.pair(B.pic("two_docs"), B.say_(r"?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"every row began like this one"),
+                B.Panel(B.pair(B.pic("repeat"), D.flask(), h=2.6, w=3.6, buff=0.7), r"later studies decide"),
+                B.Panel(B.pair(B.pic("code_page"), B.pic("world"), h=2.6, w=3.6, buff=0.7), r"open: run it again, on new people"),
+                B.Panel(B.pair(B.pic("quill"), B.pic("clipboard"), h=2.6, w=3.6, buff=0.7), r"the next row is yours"),
+            ])
         self.clear_scene()

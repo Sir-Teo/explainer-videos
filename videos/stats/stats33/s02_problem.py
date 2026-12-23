@@ -75,14 +75,6 @@ class Problem(StatsScene):
         self.clear_scene()
 
     def uncorrected(self):
-        d = load("genes")
-        r = d["res"]["uncorrected"]
-        rows = fit_rows(VGroup(
-            label(r"reject every gene with $p < 0.05$", font_size=28),
-            label(rf"{r['R']} discoveries", font_size=28, color=SIGC),
-            label(rf"{r['S']} real \ \ +\ \ {r['V']} false", font_size=28, color=FALSEC),
-            label(r"about half the list is noise: \ $0.05 \times 4{,}750 \approx 238$ expected", font_size=28, color=GREY_A),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The naive analysis declares every gene with p below five percent a discovery. "
             "<bookmark mark='b'/> That gives four hundred and thirty discoveries. <bookmark mark='c'/> Two hundred "
@@ -90,10 +82,12 @@ class Problem(StatsScene):
             "list is noise. Across repeated studies, five percent of four thousand seven hundred and fifty null genes"
             " is about two hundred and thirty-eight."
         ) as vo:
-            self.add(genes_tag())
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "bcd", [
+                B.Panel(B.say_(r"$p < 0.05$", "#5AC8FA"), r"call every one a discovery"),
+                B.Panel(B.named(B.pair(B.say_(r"430", "#FF7A7A"), h=2.9, w=5.0), r"discoveries", size=40), r"a triumph?"),
+                B.Panel(B.bars([(216, r"216", r"real", "#4CD98A"), (214, r"214", r"false", "#B79CFF")], width=1.5, buff=1.6, size=48), r"half and half"),
+                B.Panel(B.pair(B.crossed(D.trophy()), h=3.2, w=6.0), r"half this list is noise"),
+            ])
         self.clear_scene()
 
     def histogram(self):

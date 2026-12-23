@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych50.common import *  # noqa: F403
 
 ROWS = [
@@ -72,15 +75,6 @@ class Ledger(VoiceoverScene):
     def tally(self):
         rows = ledger.rows(part=PART)
         assert len(rows) == 5
-        head = heading(r"What the five have in common")
-        items = rows_of([
-            (r"all five are about the literature itself: \ what gets published, \ how it is pooled, \ how it is "
-             r"reported, \ and how well the field knows its own weak spots", WHITE),
-            (r"the filter was visible only where a denominator existed: \ a registry, \ a multi-lab protocol, \ a full "
-             r"set of p-values", PERSON),
-            (r"and the reformers' own work is held to the same standard: \ one row is a retraction", AUTH),
-            (r"the weight of evidence is the weight of the studies that would have been seen whatever they found", YOU),
-        ], 12.4, 22, 0.44).move_to([0, -0.3, 0])
         with self.voiceover(
             "What the five have in common. <bookmark mark='a'/> All five are about the literature itself: what gets "
             "published, how it's pooled, how it's reported, and how well the field knows its own weak spots. "
@@ -89,8 +83,10 @@ class Ledger(VoiceoverScene):
             "standard. One row is a retraction. <bookmark mark='d'/> So here's the answer to this part's question. "
             "The weight of evidence is the weight of the studies that would have been seen whatever they found."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcd", items):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "bcd", [
+                B.Panel(B.pair(D.bookshelf(3.0), D.magnifier(), h=2.6, w=3.6, buff=0.7), r"all about the literature itself"),
+                B.Panel(B.pair(B.pic("funnel"), B.say_(r"?", "#FF7A7A"), h=2.6, w=3.6, buff=0.7), r"you see the filter only if you know the total"),
+                B.Panel(B.pair(D.scales(), D.person(), B.crossed(B.pic("two_docs")), h=2.2, w=3.0, buff=0.6), r"reformers too: one paper was retracted"),
+                B.Panel(B.pair(B.pic("weights"), B.pic("two_docs"), h=2.6, w=3.6, buff=0.7), r"count studies you'd have seen either way"),
+            ])
         self.clear_scene()

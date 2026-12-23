@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych45.common import *  # noqa: F403
 
 ROWS = [
@@ -55,14 +58,6 @@ class Ledger(VoiceoverScene):
     def tally(self):
         rows = ledger.rows(part=PART)
         assert len(rows) == 2
-        head = heading(r"What the two have in common")
-        items = rows_of([
-            (r"both are claims about efficiency: \ fewer items, \ better predictions", WHITE),
-            (r"the first held because the model behind it was tested first: \ calibrated items, \ known information",
-             GOOD),
-            (r"the second shrank because the comparison was unfair: \ a strong new model against a weak old one", AUTH),
-            (r"a new method's gain is only as large as the best version of the old one allows", YOU),
-        ], 12.4, 23, 0.46).move_to([0, -0.3, 0])
         with self.voiceover(
             "What the two have in common. <bookmark mark='a'/> Both are claims about efficiency: fewer items, better "
             "predictions. <bookmark mark='b'/> The first held, because the model behind it had been tested first. "
@@ -70,8 +65,10 @@ class Ledger(VoiceoverScene):
             "weak old one. <bookmark mark='d'/> A new method's gain is only as large as the best version of the old "
             "one allows."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcd", items):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "bcd", [
+                B.Panel(B.pair(B.pic("exam"), B.pic("snip"), h=2.6, w=3.6, buff=0.7), r"fewer questions, better predictions?"),
+                B.Panel(B.pair(B.pic("shield_check"), B.pic("item_curves"), h=2.6, w=3.6, buff=0.7), r"the first held: its model was tested first"),
+                B.Panel(B.pair(B.pic("robot_head"), B.say_(r"vs", "#4CD98A"), B.pic("scatter"), h=2.2, w=3.0, buff=0.6), r"the second shrank: a new model against a weak old one"),
+                B.Panel(B.pair(B.pic("two_crowds"), B.pic("ruler"), h=2.6, w=3.6, buff=0.7), r"compare with the best of the old"),
+            ])
         self.clear_scene()

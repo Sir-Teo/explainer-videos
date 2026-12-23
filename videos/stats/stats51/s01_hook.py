@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats51.common import *  # noqa: F403
@@ -121,19 +124,16 @@ class Hook(StatsScene):
         self.clear_scene()
 
     def question(self):
-        rows = fit_rows(VGroup(
-            label(r"the same phenomenon, \ everywhere:", font_size=28, color=GREY_A),
-            label(r"a Gaussian vector's length is $\sqrt n \pm 0.7$: \ a thin shell", font_size=26, color=GAUSSC),
-            label(r"independent random directions are nearly orthogonal", font_size=26, color=SPHC),
-            label(r"Gaussian inputs, \ bounded Lipschitz constant: \ dimension-free concentration", font_size=26, color=GOODC),
-            label(r"a random matrix's singular values sit at $\sqrt n \pm \sqrt p$", font_size=26, color=MATC),
-        ), 12.4, 0.55, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The sphere's equator is one face of a single phenomenon. <bookmark mark='b'/> A Gaussian vector in n dimensions has length root n, give or take about point seven, whatever n is: it lives on a thin shell. <bookmark mark='c'/> Two independent random directions are almost exactly perpendicular. <bookmark mark='d'/> A Lipschitz function of Gaussian inputs has dimension-free concentration when its Lipschitz constant stays bounded. <bookmark mark='e'/> And the singular values of a random matrix sit in a predictable window. This part makes each of these precise, non-asymptotically, with explicit constants, because Part fifty-two will need them at finite n and p."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "bcde", [
+                B.Panel(B.pic("sphere"), r"one face of something larger"),
+                B.Panel(B.pair(B.say_(r"$\sqrt n$", "#FF7A7A"), B.pic("ring"), h=2.6, w=3.6, buff=0.7), r"far from the middle, every time"),
+                B.Panel(B.pair(B.say_(r"$90^\circ$", "#4CD98A"), B.pic("orient"), h=2.6, w=3.6, buff=0.7), r"two random arrows: always perpendicular"),
+                B.Panel(B.pair(B.say_(r"f(x)", "#B79CFF"), B.pic("hist"), h=2.6, w=3.6, buff=0.7), r"smooth functions barely move"),
+                B.Panel(B.pic("spectrum"), r"even a random matrix keeps to its window"),
+            ])
         self.clear_scene()
 
     def upgrades(self):

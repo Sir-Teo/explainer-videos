@@ -116,22 +116,6 @@ class Prosecutor(StatsScene):
         self.clear_scene()
 
     def transposed(self):
-        title = label(r"Error 2: \ transposing the conditional", font_size=38, color=GUILTY).to_edge(UP, buff=0.45)
-        a = cmath(r"P(", r"\text{two deaths}", r"\mid", r"\text{innocent}", r")", font_size=48)
-        b = cmath(r"P(", r"\text{innocent}", r"\mid", r"\text{two deaths}", r")", font_size=48)
-        a[1].set_color(GREY_A)
-        a[3].set_color(INNOCENT)
-        b[1].set_color(INNOCENT)
-        b[3].set_color(GREY_A)
-        a.move_to([0, 1.2, 0])
-        b.move_to([0, -0.6, 0])
-        neq = MathTex(r"\ne", font_size=60, color=GUILTY).move_to([0, 0.3, 0])
-        al = label(r"what the number estimated", font_size=24, color=GREY_B).next_to(a, UP, buff=0.2)
-        bl = label(r"what the jury had to decide", font_size=24, color=GREY_B).next_to(b, DOWN, buff=0.2)
-        lot = VGroup(MathTex(r"P(\text{a given ticket wins} \mid \text{a fair draw}) = \dfrac{1}{13{,}983{,}816}",
-                             font_size=30),
-                     label(r"yet somebody wins most weeks, \ and nobody concludes the draw was rigged", font_size=24,
-                           color=GREY_A)).arrange(DOWN, buff=0.2).to_edge(DOWN, buff=0.45)
         with self.voiceover(
             "The second error is in what the number was taken to mean. <bookmark mark='a'/> One in seventy-three "
             "million was offered as the probability of two such deaths in a family where nothing criminal happened. "
@@ -143,15 +127,12 @@ class Prosecutor(StatsScene):
             "because the comparison that matters isn't with one, it's with the alternative: how likely is the "
             "evidence if the draw was rigged, and how likely was a rigged draw to begin with?"
         ) as vo:
-            self.play(FadeIn(title))
-            vo.wait_until("a")
-            self.play(Write(a), FadeIn(al))
-            vo.wait_until("b")
-            self.play(TransformMatchingTex(a.copy(), b, path_arc=PI / 2), FadeIn(bl), run_time=2.0)
-            vo.wait_until("c")
-            self.play(FadeIn(neq, scale=1.4))
-            vo.wait_until("d")
-            self.play(FadeIn(lot, shift=UP * 0.2))
+            B.storyboard(self, vo, "bcd", [
+                B.Panel(B.say_(r"1 in 73 million", "#5AC8FA"), r"the number the court heard"),
+                B.Panel(B.pair(B.say_(r"$P(\text{two deaths} \mid \text{innocent})$", "#FF7A7A"), B.say_(r"$\neq$", "#FF7A7A"), B.say_(r"$P(\text{innocent} \mid \text{two deaths})$", "#FF7A7A"), h=2.2, w=3.0, buff=0.6), r"same ingredients, another order"),
+                B.Panel(B.pair(D.gavel(), B.say_(r"!", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"the prosecutor's fallacy"),
+                B.Panel(B.row(B.named(B.pair(D.ticket()), r"1 in 14 million", size=40), D.trophy(), buff=0.9), r"someone wins most weeks; was it rigged?"),
+            ])
         self.clear_scene()
 
     def compare(self):

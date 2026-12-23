@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats51.common import *  # noqa: F403
@@ -138,17 +141,14 @@ class MatrixBernstein(StatsScene):
         self.clear_scene()
 
     def uses(self):
-        rows = fit_rows(VGroup(
-            label(r"what matrix Bernstein buys:", font_size=28, color=GREY_A),
-            label(r"isotropic vectors with $\|x\|^2\lesssim p$: \ $n \gtrsim p\log p / \varepsilon^2$", font_size=26, color=MATC),
-            label(r"spectral clustering: \ a random graph's adjacency is its mean plus a small matrix", font_size=26, color=MATC),
-            label(r"matrix completion: \ sampled entries concentrate around the full matrix (Part 52)", font_size=26, color=MATC),
-            label(r"randomized SVD and sketching: \ sampled columns preserve the spectrum", font_size=26, color=MATC),
-        ), 12.4, 0.55, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> What it buys. <bookmark mark='b'/> For isotropic vectors whose squared norm is bounded by a constant times p, matrix Bernstein gives covariance estimation with order p log p over epsilon squared observations, for small epsilon. <bookmark mark='c'/> Spectral clustering, because a random graph's adjacency matrix is its expected value plus a matrix whose norm the inequality controls, so the top eigenvectors reveal the communities. <bookmark mark='d'/> Matrix completion, in Part fifty-two, where a few observed entries concentrate around the full matrix. <bookmark mark='e'/> And randomized numerical linear algebra, where a sample of columns preserves a matrix's spectrum."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "bcde", [
+                B.Panel(B.pair(B.pic("light_bulb"), B.say_(r"?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"what does it buy?"),
+                B.Panel(B.pair(B.pic("ellipse_cloud"), B.say_(r"$\frac{p \log p}{\varepsilon^2}$", "#FF7A7A"), h=2.6, w=3.6, buff=0.7), r"how much data a covariance needs"),
+                B.Panel(B.pair(B.pic("two_crowds"), B.pic("map_dots"), h=2.6, w=3.6, buff=0.7), r"finding the groups in a network"),
+                B.Panel(B.then(B.pair(B.pic("sparse")), B.pair(B.pic("matrix"))), r"a table filled in from a few entries"),
+                B.Panel(B.pair(B.pic("dice"), B.pic("matrix"), h=2.6, w=3.6, buff=0.7), r"huge matrices, sampled by column"),
+            ])
         self.clear_scene()

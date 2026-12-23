@@ -181,12 +181,6 @@ class Sensitivity(StatsScene):
 
     def ch_numbers(self):
         d = load("sens")
-        rows = fit_rows(VGroup(
-            label(rf"$t = {d['t']:.1f}$ \ on {d['dof']:,} df", font_size=26),
-            label(rf"robustness value: \ {d['rv']:.2f}; \ to lose significance at 5\%: \ {d['rv_sig']:.2f}", font_size=26, color=TAUC),
-            label(rf"the actual frailty: \ partial $R^2$ {d['r2_tu']:.3f} with treatment, \ {d['r2_yu']:.3f} with outcome", font_size=26, color=MISSC),
-            label(r"this actual frailty leaves a negative coefficient; \ its size is still biased", font_size=26, color=BANDC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> In the frailty study, the adjusted estimate has a t statistic of about minus twenty. "
             "<bookmark mark='b'/> Its robustness value is " + say(d["rv"]) + ": a confounder explaining thirty percent of the residual variation in both treatment and outcome would "
@@ -196,10 +190,12 @@ class Sensitivity(StatsScene):
             "quarter, and a full sensitivity analysis would plot the bias for every pair of R-squared values, not "
             "just report one number."
         ) as vo:
-            self.add(obs_tag())
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "bcd", [
+                B.Panel(B.say_(rf"$t = {d['t']:.0f}$", "#5AC8FA"), r"a strong result"),
+                B.Panel(B.named(B.pair(B.say_(rf"{100 * d['rv']:.0f}\%", "#FF7A7A"), h=2.9, w=5.0), r"needed to erase it", size=40), r"how strong must a hidden cause be?"),
+                B.Panel(B.named(B.pair(B.say_(r"$9\%$", "#4CD98A"), h=2.9, w=5.0), r"what frailty explains", size=40), r"the one we know about"),
+                B.Panel(B.pair(B.pic("shield_check"), D.scales(), h=2.6, w=3.6, buff=0.7), r"too weak to erase it, enough to bend it"),
+            ])
         self.clear_scene()
 
     def board(self):

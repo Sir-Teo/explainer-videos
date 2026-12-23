@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import itertools
 
 import numpy as np
@@ -128,15 +131,7 @@ class HorvitzThompson(StatsScene):
         self.clear_scene()
 
     def elephants(self):
-        rows = fit_rows(VGroup(
-            label(r"Basu (1971): \ a circus owner must ship 50 elephants, \ and wants their total weight", font_size=24),
-            label(r"three years ago he weighed them all: \ Sambo was about average", font_size=22, color=GREY_A),
-            label(r"plan: \ weigh Sambo, \ multiply by 50", font_size=24, color=HIT),
-            label(r"the statistician: \ that's not a probability sample!", font_size=24, color=RES),
-            label(r"his design: \ Sambo with probability $99/100$, \ each other elephant $1/4900$", font_size=24, color=OBS),
-        ), 12.4, 0.45, [0, 0.4, 0])
         tag = historical_tag(r"D. Basu, \ in \emph{Foundations of Statistical Inference} (1971)", corner=DR)
-        intro = label('An unbiased estimator can still have a poor error distribution', font_size=36)
         with self.voiceover(
             "Unbiasedness isn't everything, as Debabrata Basu showed in 1971 with a famous story. <bookmark "
             "mark='a'/> A circus owner has to ship fifty elephants and needs their total weight. <bookmark mark='b'/>"
@@ -146,13 +141,13 @@ class HorvitzThompson(StatsScene):
             "is. <bookmark mark='e'/> Instead he proposes a design: choose Sambo with probability ninety-nine in a "
             "hundred, and each of the other forty-nine elephants with probability one in four thousand nine hundred."
         ) as vo:
-            self.play(FadeIn(intro))
-            self.add(tag)
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                if k == 0:
-                    self.play(FadeOut(intro), run_time=0.25)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "bcde", [
+                B.Panel(B.pair(B.pic("elephant"), B.say_(r"$\times$", "#5AC8FA"), B.say_(r"50", "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"what do they weigh together?"),
+                B.Panel(B.pair(B.pic("elephant"), B.pic("hist"), h=2.6, w=3.6, buff=0.7), r"Sambo: about average, three years ago"),
+                B.Panel(B.pair(B.pic("elephant"), B.pic("weights"), B.say_(r"$\times$", "#4CD98A"), B.say_(r"50", "#4CD98A"), h=1.9, w=2.4), r"weigh one, multiply"),
+                B.Panel(B.pair(D.person(), B.crossed(B.pic("dice")), h=2.6, w=3.6, buff=0.7), r"the statistician is horrified"),
+                B.Panel(B.row(B.pic("elephant"), B.say_(r"$\frac{99}{100}$", "#FF9F43"), B.named(B.pair(B.say_(r"$\frac{1}{4900}$", "#FF9F43")), r"each of the others", size=40), buff=0.9), r"so: a proper lottery"),
+            ], tag=tag)
         self.clear_scene()
 
     def verdict(self):

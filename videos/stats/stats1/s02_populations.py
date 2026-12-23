@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats1.common import *  # noqa: F403
@@ -88,10 +91,6 @@ class Populations(StatsScene):
                          errl=errl, tag=tag)
 
     def hidden(self):
-        k = self.keep
-        q = label(r"?", font_size=120, color=GREY_C).move_to(k["frame"])
-        qt = MathTex(r"\theta = \ ?", font_size=46, color=GREY_B).move_to(k["tlab"])
-        errq = MathTex(r"\hat\theta - \theta", r"=", r"?", font_size=34, color=S.RESID).move_to(k["errl"])
         with self.voiceover(
             "Now the part that makes it hard. <bookmark mark='a'/> In real life you never see the population. "
             "Graunt never saw London's living. A pollster never hears every voter, and a drug trial never treats "
@@ -102,14 +101,12 @@ class Populations(StatsScene):
             "scatter around theta, you could say how far from theta your one average is likely to be. That "
             "scatter is the subject of Parts 6 and 8, and at the end of this part we'll watch it happen."
         ) as vo:
-            vo.wait_until("a")
-            self.play(k["field"].animate.set_opacity(0.12), FadeIn(q), k["d_pop"].animate.set_opacity(0.35))
-            vo.wait_until("b")
-            self.play(FadeOut(k["tline"]), FadeOut(k["tval"]), ReplacementTransform(k["tlab"], qt))
-            vo.wait_until("c")
-            self.play(Transform(k["errl"], errq))
-            vo.wait_until("d")
-            self.play(Indicate(k["sample"], color=S.EST, scale_factor=1.3))
+            B.storyboard(self, vo, "bcd", [
+                B.Panel(B.pair(B.pic("crowd_dots"), B.crossed(B.pic("eye")), h=2.6, w=3.6, buff=0.7), r"in life, you never see everyone"),
+                B.Panel(B.then(B.pair(B.people(25, "#FF7A7A", cols=9)), B.pair(B.say_(r"$\bar x$", "#FF7A7A"))), r"all you have is the sample"),
+                B.Panel(B.pair(B.say_(r"$\theta$", "#4CD98A"), B.say_(r"?", "#4CD98A"), B.pic("ruler"), h=2.2, w=3.0, buff=0.6), r"so the error can't be known"),
+                B.Panel(B.then(B.pair(B.people(6, "#5AC8FA", cols=3)), B.pair(B.pic("hist"))), r"but how big such errors tend to be, can"),
+            ])
         self.clear_scene()
 
     def promise(self):
