@@ -3,8 +3,9 @@
 :data:`OWN` and :data:`ANY` map what a chapter's title names to a picture that shows that thing; the first line that matches wins,
 and a series can read a word its own way (a computer's memory is a chip, a person's a brain).  A chapter whose
 title names nothing that can be drawn, or only what another chapter of the film already shows, gets a picture its question
-names, or the first one its own scene draws, or else the film's own, the one on its thumbnail
-(``videos/release/<series>.txt``): :func:`plan`.  ``python -m explainer.chapter_art stats9`` lists a film's.
+names, or one its own scene draws, or else the film's own, the one on its thumbnail
+(``videos/release/<series>.txt``): :func:`plan`.  ``explainer/chapter_pics.txt`` has the ones picked by hand, for
+chapters where all that repeats a picture or finds none.  ``python -m explainer.chapter_art stats9`` lists a film's.
 """
 
 from __future__ import annotations
@@ -232,15 +233,27 @@ def _exists(name: str) -> bool:
     return callable(f) and all(p.default is not p.empty for p in inspect.signature(f).parameters.values())
 
 
+def _filed(name: str) -> str:
+    """A drawing as this module writes it: ``D.name`` when only the drawing library has it."""
+    from . import thumbs
+
+    return name if name in thumbs.PICTURES else "D." + name
+
+
 def _drawn(source: str) -> list:
     """The pictures a chapter's own scene draws, in the order it draws them: they are about what it says."""
     out = []
-    for m in re.finditer(r'B\.pic\("(\w+)"|\bD\.([a-z]\w*)\(|pics=\[([^\]]*)\]|pic="(\w+)"', source):
+    for m in re.finditer(r'B\.pic\("(\w+)"|\bD\.([a-z]\w*)\(|pics=\[([^\]]*)\]|pic="(\w+)"|^ +\("([^"\\]+)", r"', source, re.M):
         if m[3] is not None:
             out += re.findall(r'"(\w+)"', m[3])
+        elif m[5] is not None:      # a panel of a board_section: a line of names, numbers and signs
+            out += [_filed(w) for w in re.findall(r"(?<![\w!:/])([a-z]\w{3,})", m[5])]
         else:
             out.append(m[1] or m[4] or "D." + m[2])
     return [n for n in dict.fromkeys(out) if n.removeprefix("D.") not in TOO_PLAIN and _exists(n.removeprefix("D."))]
+
+
+CARDS = ("chapter", "chapter_card", "card", "card_section", "card_voiceover")       # what opens a chapter: number, title, question
 
 
 @lru_cache(None)
@@ -255,8 +268,9 @@ def chapters(film: str) -> list:
     for f in sorted(Path(video_dir(film)).glob("s[0-9]*.py")):
         text = f.read_text()
         for c in ast.walk(ast.parse(text)):
-            if isinstance(c, ast.Call) and getattr(c.func, "attr", getattr(c.func, "id", "")) in ("chapter", "chapter_card", "card"):
+            if isinstance(c, ast.Call) and (name := getattr(c.func, "attr", getattr(c.func, "id", ""))) in CARDS:
                 said = [a.value for a in c.args if isinstance(a, ast.Constant) and isinstance(a.value, str)]
+                said = said[1:] if name == "card_voiceover" else said       # its first words are the narrator's
                 if said:
                     out.append((_plain(said[0]), " ".join(said[1:2]), text))
                     break
@@ -264,19 +278,44 @@ def chapters(film: str) -> list:
 
 
 @lru_cache(None)
+def _picked() -> dict:
+    """``{film: [(the title's first words, picture), ...]}`` from ``explainer/chapter_pics.txt``."""
+    from pathlib import Path
+
+    rows = [ln.split(" | ") for ln in (Path(__file__).parent / "chapter_pics.txt").read_text().splitlines() if ln and ln[0] != "#"]
+    out = {}
+    for film, *cells in rows:
+        out.setdefault(film.strip(), []).extend(tuple(p.strip() for p in cell.rsplit(" = ", 1)) for cell in cells)
+    return out
+
+
+def by_hand(film: str, title: str) -> str | None:
+    """The picture picked by hand for a chapter, if there is one."""
+    rows = _picked().get(film, [])
+    v = next((v for t, v in rows if t == title), None) or next((v for t, v in rows if title.startswith(t)), None)
+    return v and _filed(v)
+
+
+@lru_cache(None)
 def plan(film: str) -> dict:
-    """A picture for every chapter of a film, no two alike as far as there is a choice: what the title names, else what
-    its question names, else the first thing its own scene draws, else the film's picture."""
+    """A picture for every chapter of a film, no two alike as far as there is a choice: the one picked by hand
+    (``explainer/chapter_pics.txt``), else what the title names, else what its question names, else what its
+    own scene draws and the fewest others do, else the film's picture."""
     out, taken = {}, set()
-    kinds = {t: (_named(film, t)[:1], _named(film, q)[:2], _drawn(src)) for t, q, src in chapters(film)}
+    kinds = {t: (_named(film, t), _named(film, q)[:2], _drawn(src)) for t, q, src in chapters(film)}
+    for t in kinds:
+        if v := by_hand(film, t):
+            out[t] = v
+            taken.add(v.removeprefix("D."))
     for t, (title, _, _) in kinds.items():      # a title's own word comes first, whatever the order of the chapters
-        if title and title[0].removeprefix("D.") not in taken:
+        if t not in out and title and title[0].removeprefix("D.") not in taken:
             out[t] = title[0]
             taken.add(title[0].removeprefix("D."))
     for t, (title, question, drawn) in kinds.items():
         if t not in out:
-            free = [n for n in (*question, *drawn, own_picture(film)) if n.removeprefix("D.") not in taken]
-            out[t] = (free or title or question or drawn or [own_picture(film)])[0]
+            own = sorted(drawn, key=lambda n: sum(n in d for _, _, d in kinds.values()))
+            free = [n for n in (*title[1:], *question, *own, own_picture(film)) if n.removeprefix("D.") not in taken]
+            out[t] = (free or title or question or own or [own_picture(film)])[0]
             taken.add(out[t].removeprefix("D."))
     return out
 
@@ -287,7 +326,7 @@ def picture_for(film: str, title: str) -> str:
 
 
 BRIGHT = {"D.skyline": "towers", "D.world_map": "world", "D.wheat": "field"}       # those are backdrops, too dark or thin
-DARK = {"server_rack", "desk_phone", "cell_tower"}                                  # drawn lighter on a card
+DARK = {"server_rack", "desk_phone", "cell_tower", "spreadsheet"}                                  # drawn lighter on a card
 
 
 def draw(name: str, h: float = 2.0):

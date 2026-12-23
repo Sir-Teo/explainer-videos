@@ -89,6 +89,16 @@ def test_every_chapter_has_a_picture_that_can_be_drawn():
     assert chapter_art.picture_for("cs32", r"Memory, \ shared") == "D.chip"
 
 
+def test_no_film_shows_a_chapter_picture_twice():
+    for film in [f"{p}{n}" for p, last in (("cs", 61), ("stats", 65), ("econ", 68), ("psych", 62)) for n in range(1, last + 1)]:
+        pictures = [v.removeprefix("D.") for v in chapter_art.plan(film).values()]
+        assert len(pictures) >= 6 and len(set(pictures)) == len(pictures), film
+        titles = [t for t, _, _ in chapter_art.chapters(film)]
+        for words, name in chapter_art._picked().get(film, []):
+            assert chapter_art._exists(name), f"{film}: no drawing called {name}"
+            assert any(t.startswith(words) for t in titles), f"{film}: no chapter starts with {words!r}"
+
+
 def test_a_card_has_room_for_its_picture():
     from explainer.economics import chapter_card as econ
     from explainer.stats import chapter_card as stats

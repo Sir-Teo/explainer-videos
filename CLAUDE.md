@@ -61,7 +61,7 @@ Manim videos with local neural narration. See README.md for layout and build com
 - Storyboard and recap pictures move like what they are (`explainer/alive.py`: `MOVES` maps a drawing's name to a small motion;
   people drawn large get eyes; charts and formulas hold still), chapter and title cards carry a picture
   (`explainer/chapter_art.py`: no two alike as far as the title, the question or the chapter's own drawings give a choice;
-  `python -m explainer.chapter_art stats9` lists a film's), and `explainer/accents.py` adds quiet music under the opening story, a
+  `python -m explainer.chapter_art stats9` lists a film's, and `explainer/chapter_pics.txt` has the ones picked by hand), and `explainer/accents.py` adds quiet music under the opening story, a
   note as each storyboard picture lands and a tune through the recap, never music under teaching (`--no-accents` leaves it
   out). The films in `alive.GRAVE` (mental illness, care) have none of the three; add a film there when its subject asks for it.
   `EXPLAINER_STILL=1` turns the motion and the card pictures off. A new drawing in `draw.py` or `thumbs.py` moves once it has a
