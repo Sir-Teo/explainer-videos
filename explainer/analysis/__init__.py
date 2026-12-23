@@ -49,9 +49,18 @@ Text.set_default(font="DejaVu Sans")
 MAX_TEXT_WIDTH = 13.6
 
 
+_MINUS = re.compile(r"(\\[\\$]|\$(?:\\.|[^$\\])*\$|\\texttt\{[^}]*\})"
+                    r"|(?:(?<=[\s(~])|^)(?:-|\{-\})(?=(?:\\\$)?\.?\d)(?!\.?[\d.]+ ?(?:pt|em|ex|cm|mm)\b)")
+
+
+def _minus(text: str) -> str:
+    """``text`` with the hyphen of a negative number (-0.65, outside mathematics and code) set as a minus sign."""
+    return _MINUS.sub(lambda m: m.group(1) or "$-$", text) if "-" in text else text
+
+
 def label(text: str, color=WHITE, font_size=32, **kw) -> Tex:
     """A Tex label that never wraps on its own (line breaks are explicit) and shrinks to fit the frame."""
-    t = Tex(text, color=color, font_size=font_size, **kw)
+    t = Tex(_minus(text), color=color, font_size=font_size, **kw)
     if t.width > MAX_TEXT_WIDTH:
         t.width = MAX_TEXT_WIDTH
     t.prose = text      # what it says, so that it can be set again at another size (explainer/spotlight.py)
@@ -398,7 +407,7 @@ def centred_label(text: str, max_width: float, font_size=22, color=WHITE) -> Tex
     """:func:`wrapped_label` for a line or two that stand alone under a title: centred, and broken near the middle
     rather than with a word or two left over."""
     whole = wrapped_label(text, max_width, font_size, color)
-    source = _zh(text)
+    source = _minus(_zh(text))
     if r"\\" in source or label(text, font_size=font_size).width <= max_width:
         return whole
     words, width = _tex_words(source), lambda s: label(s, font_size=font_size).width
@@ -418,6 +427,7 @@ def centred_label(text: str, max_width: float, font_size=22, color=WHITE) -> Tex
 
 
 def _wrap(text: str, max_width: float, font_size=22, color=WHITE) -> Tex:
+    text = _minus(text)
     t = label(text, font_size=font_size, color=color)
     if r"\\" in text:  # explicit line breaks: the lines flush left, as a paragraph
         t = Tex(r"\begin{tabular}{@{}l@{}}" + text + r"\end{tabular}", color=color, font_size=font_size)

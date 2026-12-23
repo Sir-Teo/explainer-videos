@@ -66,3 +66,14 @@ def test_prose_is_broken_with_two_or_three_probes_a_line():
         lines = _wrapped_lines(words, limit, measure)
         assert len(probes) <= 3.2 * len(lines) + 2, (limit, len(probes), len(lines))
         assert lines == linear(words, limit, measure)
+
+
+def test_negative_numbers_take_a_minus_sign():
+    from explainer.analysis import _minus
+
+    assert _minus(r"slope, \ -0.65, \ then (-2) and -.5") == r"slope, \ $-$0.65, \ then ($-$2) and $-$.5"
+    assert _minus(r"{-}2.00") == r"$-$2.00"
+    assert _minus(r"-\$40 a head") == r"$-$\$40 a head"
+    for same in (r"3-28\%", r"$x = -1$ and 1990-95", r"\texttt{x = -1}", r"a\\[-4pt] b", r"\hspace{-2pt}a", r"\kern -1pt a",
+                 r"$-$0.65", r"cost \$5 - \$9", r"well-known", r"$\$ -1$"):
+        assert _minus(same) == same

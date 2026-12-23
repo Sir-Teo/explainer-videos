@@ -27,7 +27,7 @@ class Shrink(VoiceoverScene):
             y = 3.5 - 3.0 * k / len(order)
             lines.add(VGroup(Dot(A.ax.c2p(d["ols"][i], y), radius=0.05, color=AUTH),
                              Arrow(A.ax.c2p(d["ols"][i], y), A.ax.c2p(d["blup"][i], y), buff=0, color=MODEL,
-                                   stroke_width=2, max_tip_length_to_length_ratio=0.25),
+                                   stroke_width=2, tip_length=0.12, max_tip_length_to_length_ratio=0.4),
                              Dot(A.ax.c2p(d["true"][i], y), radius=0.04, color=YOU)))
         mean = DashedLine(A.ax.c2p(d["beta"][1], 0), A.ax.c2p(d["beta"][1], 4), color=GREY_B, stroke_width=1.5)
         key = VGroup(label(r"own line", font_size=18, color=AUTH), label(r"multilevel", font_size=18, color=MODEL),
