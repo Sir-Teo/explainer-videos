@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych30.common import *  # noqa: F403
 
 
@@ -94,16 +97,6 @@ class Others(VoiceoverScene):
         self.clear_scene()
 
     def overimitation(self):
-        head = heading(r"Copying too much")
-        rows = rows_of([
-            (r"Victoria Horner and Andrew Whiten, \ 2005: \ a person opens a puzzle box with some steps that are "
-             r"needed and some that are not", WHITE),
-            (r"with an opaque box, \ young chimpanzees and 3- to 4-year-old children copied everything", GREY_A),
-            (r"with a transparent box, \ where the useless steps were visibly useless, \ chimpanzees skipped them; "
-             r"\ children still copied them", MIND),
-            (r"overimitation: \ children copy the method, \ not just the goal; \ it looks irrational, \ and it may "
-             r"be how cultures pass on ways of doing things whose reasons nobody can see \ (Part 38)", GOOD),
-        ], 12.2, 25, 0.4).move_to([0, -0.2, 0])
         tag = published_tag(r"Horner \& Whiten (2005); \ Lyons, \ Young \& Keil (2007)")
         with self.voiceover(
             "Children learn from others more faithfully than they need to. <bookmark mark='a'/> In 2005 Victoria "
@@ -115,8 +108,11 @@ class Others(VoiceoverScene):
             "goal. It looks irrational, and it may be how cultures pass on ways of doing things whose reasons nobody "
             "can see, a theme of Part 38."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.people(2, "#5AC8FA"), B.pic("puzzle"), h=2.6, w=3.6, buff=0.7), r"faithful copies"),
+                B.Panel(B.pair(D.person(2.4), D.carton(1.6), B.pic("key"), h=2.2, w=3.0, buff=0.6), r"needed steps, and useless ones"),
+                B.Panel(B.then(B.pair(D.carton(1.8, "#6B4A2B")), B.pair(B.pic("repeat"))), r"opaque box: both copy everything"),
+                B.Panel(B.then(B.pair(D.carton(1.8, "#7EC8F5")), B.pair(B.crossed(B.pic("repeat")), D.person(2.0))), r"clear box: only children still copy"),
+                B.Panel(B.then(B.pair(B.people(5, "#FF9F43")), B.pair(B.pic("hand"))), r"copy the method: how culture travels"),
+            ], tag=tag)
         self.clear_scene()

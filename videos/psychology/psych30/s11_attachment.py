@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych30.common import *  # noqa: F403
 
 
@@ -91,16 +94,6 @@ class Attachment(VoiceoverScene):
         self.clear_scene()
 
     def predicts(self):
-        head = heading(r"What early attachment predicts")
-        rows = rows_of([
-            (r"popular accounts: \ the first year sets a child's relationships for life", LOST),
-            (r"Pasco Fearon and colleagues, \ 2010: \ a meta-analysis of 69 samples, \ nearly 6{,}000 children: \ "
-             r"insecure attachment goes with later behaviour problems, \ $d = 0.31$", NUM),
-            (r"real, \ and modest: \ most insecurely attached infants do not develop problems, \ and attachment can "
-             r"change as circumstances change", CARE),
-            (r"the measure is a short observation of one relationship, \ at one age: \ Part 3's reliability "
-             r"limits apply", GREY_A),
-        ], 12.2, 25, 0.4).move_to([0, -0.2, 0])
         tag = published_tag(r"Fearon et al.\ (2010)")
         with self.voiceover(
             "What does it predict? <bookmark mark='a'/> Popular accounts say the first year sets a child's "
@@ -111,8 +104,11 @@ class Attachment(VoiceoverScene):
             "measure is a short observation of one relationship at one age, so Part 3's limits on reliability "
             "apply."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.then(B.pair(B.pic("heart")), B.pair(B.say_("?", "#5AC8FA"))), r"what does it predict?"),
+                B.Panel(B.then(B.pair(B.pic("calendar")), B.pair(B.pic("chain_break"))), r"popular: year one sets you for life"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"69", "#4CD98A")), r"samples", size=40), B.named(B.pair(B.say_(r"${\sim}\,6{,}000$", "#4CD98A")), r"children", size=40), B.named(B.pair(B.say_(r"0.31", "#4CD98A")), r"$d$", size=40), buff=0.9), r"insecure goes with later problems"),
+                B.Panel(B.people(10, "#4CD98A", 1.1, cols=5, lit=range(7)), r"real, and modest: most do well"),
+                B.Panel(B.pair(B.pic("clock"), B.pic("ruler"), h=2.6, w=3.6, buff=0.7), r"one short look at one relationship"),
+            ], tag=tag)
         self.clear_scene()

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych29.common import *  # noqa: F403
 
 
@@ -21,21 +24,6 @@ class Money(VoiceoverScene):
         self.clear_scene()
 
     def two_findings(self):
-        head = heading(r"Two findings that disagreed")
-        left = VGroup(label(r"2010: \ a plateau", font_size=26, color=UNPL), rows_of([
-            (r"Daniel Kahneman and Angus Deaton: \ about 450{,}000 answers to a daily Gallup survey", WHITE),
-            (r"life evaluation rose with log income all the way up", WHITE),
-            (r"yesterday's emotional well-being stopped rising at about \$75{,}000 a year", UNPL),
-        ], 5.4, 21, 0.25)).arrange(DOWN, aligned_edge=LEFT, buff=0.3)
-        right = VGroup(label(r"2021: \ no plateau", font_size=26, color=PLEAS), rows_of([
-            (r"Matthew Killingsworth: \ 1{,}725{,}994 moments sampled by smartphone from 33{,}391 employed US "
-             r"adults", WHITE),
-            (r"``how do you feel right now?'', \ at random times of day", WHITE),
-            (r"happiness rose with log income, \ with no plateau above \$75{,}000", PLEAS),
-        ], 5.4, 21, 0.25)).arrange(DOWN, aligned_edge=LEFT, buff=0.3)
-        VGroup(left, right).arrange(RIGHT, buff=0.8, aligned_edge=UP).move_to([0, 0.2, 0])
-        foot = wrapped_label(r"different measures and samples; \ both careful; \ both widely reported", 12.0, 23,
-                             COG).to_edge(DOWN, buff=0.8)
         tag = published_tag(r"Kahneman \& Deaton (2010); \ Killingsworth (2021)")
         with self.voiceover(
             "Does money buy happiness? Two careful studies gave different answers. <bookmark mark='a'/> In 2010 "
@@ -48,13 +36,12 @@ class Money(VoiceoverScene):
             "seventy-five thousand. <bookmark mark='c'/> Different measures, different samples, both careful, both "
             "widely reported."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            vo.wait_until("a")
-            self.play(FadeIn(left))
-            vo.wait_until("b")
-            self.play(FadeIn(right))
-            vo.wait_until("c")
-            self.play(FadeIn(foot))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.pair(D.coin_stack(6, 0.3), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"does money buy happiness?"),
+                B.Panel(B.row(B.named(B.pair(B.pic("growth_line")), r"life, evaluated", size=40), B.named(B.pair(B.pic("plateau")), r"yesterday's mood", size=40), buff=0.9), r"2010: a plateau at \$75,000"),
+                B.Panel(B.pair(D.phone(2.2), B.pic("growth_line"), h=2.6, w=3.6, buff=0.7), r"2021: asked right now, no plateau"),
+                B.Panel(B.pair(B.pic("two_docs"), D.scales(), h=2.6, w=3.6, buff=0.7), r"different measures, both careful"),
+            ], tag=tag)
         self.clear_scene()
 
     def world(self):
@@ -101,16 +88,6 @@ class Money(VoiceoverScene):
         self.clear_scene()
 
     def resolution(self):
-        head = heading(r"An adversarial collaboration, \ 2023")
-        rows = rows_of([
-            (r"Killingsworth and Kahneman, \ with Barbara Mellers as arbiter, \ reanalysed Killingsworth's data "
-             r"together, \ agreeing in advance what would count", WHITE),
-            (r"for the least happy fifth, \ happiness rose with income up to about \$100{,}000, \ then stopped", UNPL),
-            (r"for everyone else it kept rising, \ and for the happiest it rose faster above \$100{,}000", PLEAS),
-            (r"the 2010 plateau was real for the unhappiest; \ the measure it used was sensitive mainly to them", COG),
-            (r"what it shows about method: \ two rival findings settled by working together, \ as in Part 27's "
-             r"test of theories of consciousness", WHITE),
-        ], 12.2, 25, 0.38).move_to([0, -0.2, 0])
         tag = published_tag(r"Killingsworth, \ Kahneman \& Mellers (2023)")
         with self.voiceover(
             "That is close to what the authors themselves found. <bookmark mark='a'/> In 2023 Killingsworth and "
@@ -122,10 +99,14 @@ class Money(VoiceoverScene):
             "sensitive mainly to them. <bookmark mark='e'/> It's a lesson in method as well: two rival findings, "
             "settled by their authors working together, like the test of theories of consciousness in Part 27."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("two_chairs"), D.scales(), h=2.6, w=3.6, buff=0.7), r"the rivals work together, 2023"),
+                B.Panel(B.pair(B.pic("two_docs"), D.gavel(), h=2.6, w=3.6, buff=0.7), r"terms agreed in advance, with an arbiter"),
+                B.Panel(B.named(B.pair(B.pic("plateau"), h=2.9, w=5.0), r"the unhappiest fifth", size=40), r"income helps, then stops near \$100,000"),
+                B.Panel(B.named(B.pair(B.pic("growth_line"), h=2.9, w=5.0), r"everyone else", size=40), r"it kept rising, fastest for the happiest"),
+                B.Panel(B.pair(B.pic("gauge_face"), B.pic("cloud_head"), h=2.6, w=3.6, buff=0.7), r"the 2010 measure saw mainly the unhappy"),
+                B.Panel(B.then(B.pair(B.pic("two_chairs")), B.pair(B.pic("light_bulb"))), r"two rival findings, settled together"),
+            ], tag=tag)
         self.clear_scene()
 
     def easterlin(self):

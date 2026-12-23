@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych31.common import *  # noqa: F403
 
 
@@ -160,19 +163,6 @@ class Parents(VoiceoverScene):
         self.clear_scene()
 
     def nurture(self):
-        head = heading(r"The nurture assumption")
-        rows = rows_of([
-            (r"for personality, \ adoptive siblings grow up hardly more alike than strangers; \ Plomin and Daniels "
-             r"asked why children in one family are so different", WHITE),
-            (r"Judith Rich Harris, \ 1998, \ \emph{The Nurture Assumption}: \ beyond the genes they pass on, \ "
-             r"parents shape personality far less than assumed; \ peers shape it more", CARE),
-            (r"the replies: \ \emph{shared} environment is not the same as parenting; \ parents treat each child "
-             r"differently, \ and that counts as non-shared", COHORT),
-            (r"and randomized evidence: \ in Bucharest, \ part of foster care's effect on IQ ran through the "
-             r"quality of caregiving and the security of attachment", GOOD),
-            (r"what parenting demonstrably does: \ the extremes matter most, \ deprivation above all; \ within the "
-             r"ordinary range, \ effects on lasting traits are hard to find", YOU),
-        ], 12.4, 24, 0.38).move_to([0, -0.3, 0])
         tag = published_tag(r"Harris (1998); \ Humphreys et al.\ (2022)")
         with self.voiceover(
             "For personality the shared environment is even smaller. <bookmark mark='a'/> Adoptive siblings grow up "
@@ -186,28 +176,17 @@ class Parents(VoiceoverScene):
             "parenting demonstrably does is clearest at the extremes, deprivation above all. Within the ordinary "
             "range of homes, effects on lasting traits are hard to find."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(D.house(1.6), B.people(3, "#5AC8FA"), B.say_("?", "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"what does a shared home do?"),
+                B.Panel(B.pair(B.people(2, "#FF7A7A"), B.say_(r"$\approx$", "#FF7A7A"), B.pic("two_crowds"), h=2.2, w=3.0, buff=0.6), r"adopted siblings: hardly more alike than strangers"),
+                B.Panel(B.pair(B.pic("helix"), B.pic("two_crowds"), B.say_(r"$\gg$", "#4CD98A"), D.person(2.4), h=1.9, w=2.4), r"Harris, 1998: genes and peers, not parents"),
+                B.Panel(B.then(B.pair(D.person(2.4)), B.pair(B.pic("heart"), D.scales())), r"the reply: each child is treated differently"),
+                B.Panel(B.then(B.pair(B.pic("dice"), B.pic("cradle")), B.pair(B.pic("brain"))), r"Bucharest: caregiving raised IQ, by lottery"),
+                B.Panel(B.pair(B.pic("gauge_face"), B.pic("heart"), h=2.6, w=3.6, buff=0.7), r"clearest at the extremes"),
+            ], tag=tag)
         self.clear_scene()
 
     def birth_order(self):
-        head = heading(r"Firstborns, \ middle children, \ the baby of the family")
-        rows = rows_of([
-            (r"Lillian Belmont and Francis Marolla, \ 1973: \ nearly 400{,}000 Dutch 19-year-old men; \ test "
-             r"scores fell with each later birth and with family size", WHITE),
-            (r"Petter Kristensen and Tor Bjerkedal, \ 2007: \ 241{,}310 Norwegian conscripts; \ second-born "
-             r"sons whose elder sibling had died in infancy scored like firstborns: \ the rank in which a child "
-             r"is raised, \ not the order of birth", AGE),
-            (r"Julia Rohrer, \ Boris Egloff and Stefan Schmukle, \ 2015: \ more than 20{,}000 adults in three "
-             r"countries, \ within families: \ a small decline in IQ with birth order, \ and none in the Big Five",
-             COHORT),
-            (r"Rodica Damian and Brent Roberts, \ 2015: \ 377{,}000 American high-school students: \ an average "
-             r"correlation of 0.02 with personality, \ 0.04 with intelligence, \ about one IQ point", CARE),
-            (r"the popular theory, \ birth order shapes personality, \ failed; \ the small IQ difference holds, \ "
-             r"and the first-born is the brighter in only about six pairs in ten", YOU),
-        ], 12.4, 22, 0.32).move_to([0, -0.4, 0])
         tag = published_tag(r"Belmont \& Marolla (1973); \ Kristensen \& Bjerkedal (2007); \ Rohrer et al.\ (2015); "
                             r"\ Damian \& Roberts (2015)")
         with self.voiceover(
@@ -225,10 +204,14 @@ class Parents(VoiceoverScene):
             "order shapes personality, failed. The small IQ difference holds, and even so the first-born is the "
             "brighter in only about six pairs of siblings in ten."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("heights"), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"birth order: the oldest family theory"),
+                B.Panel(B.pair(B.say_(r"$\sim$400{,}000", "#FF7A7A"), B.pic("exam"), B.pic("decay"), h=2.2, w=3.0, buff=0.6), r"1973, Dutch men: each later birth, lower scores"),
+                B.Panel(B.pair(B.pic("heights"), B.say_(r"$\neq$", "#4CD98A"), B.pic("cradle"), h=2.2, w=3.0, buff=0.6), r"Norway: the rank you're raised in, not born in"),
+                B.Panel(B.row(B.named(B.pair(B.pic("brain")), r"IQ: small", size=40), B.named(B.pair(B.crossed(B.pic("big_five"))), r"personality: none", size=40), buff=0.9), r"within families, 20,000 adults"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"0.02", "#FF9F43")), r"personality", size=40), B.named(B.pair(B.say_(r"0.04", "#FF9F43")), r"intelligence", size=40), buff=0.9), r"377,000 students: about one IQ point"),
+                B.Panel(B.people(10, "#4CD98A", 1.1, cols=5, lit=range(6)), r"the first-born is brighter in six pairs of ten"),
+            ], tag=tag)
         self.clear_scene()
 
     def ecology(self):

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych29.common import *  # noqa: F403
 
 
@@ -19,16 +22,6 @@ class Ratio(VoiceoverScene):
         self.clear_scene()
 
     def claim(self):
-        head = heading(r"2.9013")
-        big = MathTex(r"\frac{\text{positive}}{\text{negative}} > 2.9013", font_size=72, color=COG).move_to([0, 1.4, 0])
-        rows = rows_of([
-            (r"2005: \ Barbara Fredrickson and Marcial Losada, \ in \emph{American Psychologist}: \ people flourish "
-             r"when their ratio of positive to negative emotions exceeds 2.9013, \ and stop flourishing above "
-             r"about 11.6", WHITE),
-            (r"the number came from Losada's earlier model of business teams, \ built on the Lorenz equations of "
-             r"fluid flow", BODY),
-            (r"widely cited, \ in a popular book and in workshops: \ ``three to one''", FACE),
-        ], 12.2, 25, 0.4).move_to([0, -1.2, 0])
         tag = historical_tag(r"Fredrickson \& Losada (2005)")
         with self.voiceover(
             "The last story of this part is about a number. <bookmark mark='a'/> In 2005 Barbara Fredrickson and "
@@ -38,10 +31,12 @@ class Ratio(VoiceoverScene):
             "the Lorenz equations, a model of fluid convection. <bookmark mark='c'/> The paper was widely cited, "
             "and three to one became advice in a popular book and in workshops."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag), Write(big))
-            for m, r in zip("abc", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.say_(r"2.9013", "#5AC8FA"), r"a story about a number"),
+                B.Panel(B.pair(B.pic("heart"), B.pic("cloud_head"), B.say_(r"2.9013 : 1", "#FF7A7A"), h=2.2, w=3.0, buff=0.6), r"above it, the paper said, people flourish"),
+                B.Panel(B.then(B.pair(B.pic("wave"), B.pic("cloud")), B.pair(B.say_(r"2.9013", "#4CD98A"))), r"from equations for moving fluid"),
+                B.Panel(B.pair(D.book(), B.pic("megaphone"), B.say_(r"3:1", "#B79CFF"), h=2.2, w=3.0, buff=0.6), r"it became advice, in books and workshops"),
+            ], tag=tag)
         self.clear_scene()
 
     def butterfly(self):
@@ -85,19 +80,6 @@ class Ratio(VoiceoverScene):
         self.clear_scene()
 
     def takedown(self):
-        head = heading(r"2013")
-        rows = rows_of([
-            (r"Nicholas Brown, \ a graduate student in applied positive psychology, \ found the mathematics "
-             r"strange, \ and wrote to Alan Sokal, \ a physicist, \ who brought in Harris Friedman", WHITE),
-            (r"their paper, \ ``The complex dynamics of wishful thinking'': \ the equations were used without "
-             r"justification, \ and the 2.9013 threshold has no basis", UNPL),
-            (r"Losada declined to defend it; \ \emph{American Psychologist} formally withdrew the modelling and "
-             r"its predictions", COG),
-            (r"Fredrickson's reply kept the broader claim: \ within limits, \ more positive emotion goes with "
-             r"better mental health; \ that was not withdrawn", PLEAS),
-            (r"the lesson for reviewers: \ mathematics in a psychology paper must be checked like any other "
-             r"method", WHITE),
-        ], 12.2, 25, 0.38).move_to([0, -0.2, 0])
         tag = published_tag(r"Brown, \ Sokal \& Friedman (2013); \ Fredrickson (2013)")
         with self.voiceover(
             "The number lasted eight years. <bookmark mark='a'/> Nicholas Brown, a graduate student in applied "
@@ -111,8 +93,12 @@ class Ratio(VoiceoverScene):
             "reviewers: mathematics in a psychology paper has to be checked like any other method, which is what the "
             "derivations in this series are for."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(B.say_(r"2.9013", "#5AC8FA"), B.named(B.pair(B.pic("clock")), r"eight years", size=40), buff=0.9), r"how long the number lasted"),
+                B.Panel(B.pair(D.mortarboard(), D.magnifier(), B.say_("?", "#FF7A7A"), h=2.2, w=3.0, buff=0.6), r"a graduate student found it strange"),
+                B.Panel(B.pair(B.crossed(B.say_(r"2.9013", "#4CD98A")), B.pic("two_docs"), h=2.6, w=3.6, buff=0.7), r"2013: the threshold has no basis at all"),
+                B.Panel(D.rating_stamp("withdrawn", 3.0), r"the modelling was formally withdrawn"),
+                B.Panel(B.pair(B.pic("heart"), B.pic("scatter"), h=2.6, w=3.6, buff=0.7), r"the broader claim was kept"),
+                B.Panel(B.pair(MathTex(r"\dot x = \sigma(y - x)", font_size=130, color="#FF9F43"), D.magnifier(), h=2.6, w=3.6, buff=0.7), r"check the mathematics like any other method"),
+            ], tag=tag)
         self.clear_scene()

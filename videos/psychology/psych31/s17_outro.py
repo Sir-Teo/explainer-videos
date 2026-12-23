@@ -35,15 +35,6 @@ class Outro(VoiceoverScene):
         end_screen(self)
 
     def your_guesses(self):
-        head = heading(r"Your three graphs, \ checked")
-        rows = rows_of([
-            (r"most people call graph 1 ageing, \ because every cross-section in it slopes down", YOU),
-            (r"it was cohort: \ the lines moved up between years, \ and nobody aged", COHORT),
-            (r"chapter two's simulation made the same mistake on purpose: \ a cross-section of a world with "
-             r"rising cohorts shows decline from the twenties", PERIOD),
-            (r"the cure is never more data of the same shape; \ it is a design, \ and an assumption, \ chosen "
-             r"in advance", AGE),
-        ], 12.2, 26, 0.42).move_to([0, -0.2, 0])
         with self.voiceover(
             "First, your three graphs. <bookmark mark='a'/> Most people call graph one ageing, because every "
             "cross-section in it slopes down. <bookmark mark='b'/> It was cohort: the lines moved up between the "
@@ -52,10 +43,13 @@ class Outro(VoiceoverScene):
             "<bookmark mark='d'/> The cure is never more data of the same shape. It's a design, and an assumption, "
             "chosen in advance."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("two_trends"), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"your three graphs, checked"),
+                B.Panel(B.pair(B.pic("decay"), B.pic("clock"), h=2.6, w=3.6, buff=0.7), r"most call graph one ageing"),
+                B.Panel(B.pic("heights"), r"it was cohort: nobody aged at all"),
+                B.Panel(B.pair(B.pic("decay"), B.pic("growth_line"), h=2.6, w=3.6, buff=0.7), r"rising cohorts look like decline"),
+                B.Panel(B.pair(B.pic("compass"), B.pic("clipboard"), h=2.6, w=3.6, buff=0.7), r"not more data: a design, chosen first"),
+            ])
         self.clear_scene()
 
     def recap(self):

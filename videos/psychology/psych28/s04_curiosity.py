@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych28.common import *  # noqa: F403
 
 
@@ -144,16 +147,6 @@ class Curiosity(VoiceoverScene):
         self.clear_scene()
 
     def gap(self):
-        head = heading(r"Curiosity as an information gap")
-        rows = rows_of([
-            (r"Berlyne: \ novelty, \ surprise and complexity draw exploration; \ too little is boring, \ too much "
-             r"is aversive", INTR),
-            (r"Loewenstein, \ 1994: \ curiosity is the feeling of a gap between what you know and what you want "
-             r"to know; \ it is strongest when the gap is small enough to close", WANT),
-            (r"Kang and colleagues, \ 2009: \ curiosity about trivia answers rose with confidence up to a point, "
-             r"\ and people paid scarce tokens or waited to learn them", BODY),
-            (r"Part 17's learner explores to reduce uncertainty; \ curiosity is that, \ felt", MODEL),
-        ], 12.2, 27, 0.42).move_to([0, -0.2, 0])
         tag = published_tag(r"Berlyne (1960); \ Loewenstein (1994); \ Kang et al.\ (2009)")
         with self.voiceover(
             "Curiosity itself became a subject. <bookmark mark='a'/> Daniel Berlyne argued in 1960 that novelty, "
@@ -165,8 +158,11 @@ class Curiosity(VoiceoverScene):
             "wait longer to find answers they were curious about. <bookmark mark='d'/> Part 17's learner explores "
             "to reduce its uncertainty about the world. Curiosity may be that computation, felt from the inside."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.magnifier(), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"curiosity became a subject of its own"),
+                B.Panel(B.pair(B.pic("laffer"), B.pic("explosion"), h=2.6, w=3.6, buff=0.7), r"too little bores, too much repels"),
+                B.Panel(B.named(B.pair(B.pic("puzzle"), h=2.9, w=5.0), r"one piece missing", size=40), r"the feeling of a gap you could close"),
+                B.Panel(B.then(B.pair(D.coin_stack(4, 0.3), B.pic("hourglass")), B.pair(B.pic("light_bulb"))), r"people pay, and wait, for an answer"),
+                B.Panel(B.pair(B.pic("brain"), B.pic("compass"), h=2.6, w=3.6, buff=0.7), r"exploring to be less unsure, felt from inside"),
+            ], tag=tag)
         self.clear_scene()

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych31.common import *  # noqa: F403
 
 
@@ -103,17 +106,6 @@ class Adolescence(VoiceoverScene):
 
     def clock_(self):
         d = load("adolescence")
-        head = heading(r"The adolescent clock runs late")
-        rows = rows_of([
-            (r"Part 10's chronotypes: \ the hour of mid-sleep on free days moves later through adolescence", PERIOD),
-            (rf"Till Roenneberg and colleagues, \ 2004, \ about 25{{,}}000 people aged 8 to 90: \ latest at about "
-             rf"{d['late_women']:.1f} in women and {d['late_men']:.0f} in men, \ earlier every year after", WHITE),
-            (r"they proposed it as a biological marker of the end of adolescence", AGE),
-            (r"Fischer and colleagues, \ 2017, \ twelve years of the American Time Use Survey: \ the "
-             r"latest chronotypes again near 19", COHORT),
-            (r"the American Academy of Pediatrics, \ 2014: \ middle and high schools should start at 8:30 or "
-             r"later", GOOD),
-        ], 12.4, 24, 0.4).move_to([0, -0.3, 0])
         tag = published_tag(r"Roenneberg et al.\ (2004); \ Fischer et al.\ (2017)")
         with self.voiceover(
             "Adolescence also shifts the body clock. <bookmark mark='a'/> Part 10 measured chronotype as the hour of "
@@ -126,25 +118,17 @@ class Adolescence(VoiceoverScene):
             "Academy of Pediatrics recommended that middle and high schools start at eight-thirty or later: a "
             "policy built on a lifespan curve."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(D.moon(1.0), B.pic("clock"), h=2.6, w=3.6, buff=0.7), r"the body clock shifts too"),
+                B.Panel(B.then(B.pair(D.bed(2.6)), B.pair(B.pic("clock"))), r"sleep moves later through the teens"),
+                B.Panel(B.bars([(19.5, r"19.5", r"women", "#4CD98A"), (21, r"21", r"men", "#B79CFF")], width=1.5, buff=1.6, size=48), r"the age of latest sleep"),
+                B.Panel(B.pair(B.pic("laffer"), D.person(2.4), h=2.6, w=3.6, buff=0.7), r"the turn: a marker for adolescence's end?"),
+                B.Panel(B.pair(B.pic("repeat"), B.say_(r"19", "#FF9F43"), h=2.6, w=3.6, buff=0.7), r"found again in twelve years of diaries"),
+                B.Panel(B.row(D.schoolhouse(), B.named(B.pair(B.pic("clock")), r"8:30 or later", size=40), buff=0.9), r"a policy built on a lifespan curve"),
+            ], tag=tag)
         self.clear_scene()
 
     def excuse(self):
-        head = heading(r"What ``the teenage brain'' explains, \ and excuses")
-        rows = rows_of([
-            (r"it explains averages: \ more risk with peers, \ later sleep, \ control still maturing into the "
-             r"twenties", AGE),
-            (r"it does not explain a person: \ the spread within any age is far wider than the gap between ages",
-             COHORT),
-            (r"teenagers are not simply irrational: \ alone, \ and with time to think, \ their choices look like "
-             r"adults'", GOOD),
-            (r"a 2014 master's thesis in New Zealand repeated the driving game, \ and did not find adolescents more affected "
-             r"by peers than adults", LOST),
-            (r"courts have used this research to treat juveniles differently: \ chapter fourteen", YOU),
-        ], 12.4, 25, 0.4).move_to([0, -0.3, 0])
         with self.voiceover(
             "So what does the teenage brain explain? <bookmark mark='a'/> It explains averages: more risk with "
             "peers, later sleep, and control still maturing into the twenties. <bookmark mark='b'/> It doesn't "
@@ -155,8 +139,12 @@ class Adolescence(VoiceoverScene):
             "than adults were. <bookmark mark='e'/> Even so, courts have used this research to treat juveniles "
             "differently, which is chapter fourteen."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("brain"), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"what does the teenage brain explain?"),
+                B.Panel(B.pair(B.pic("hist"), D.person(2.4), h=2.6, w=3.6, buff=0.7), r"averages: risk with peers, late sleep"),
+                B.Panel(B.pair(B.pic("two_humps"), B.pic("ruler"), h=2.6, w=3.6, buff=0.7), r"not one person: the spread is far wider"),
+                B.Panel(B.pair(D.person(2.4), B.pic("clock"), D.scales(), h=2.2, w=3.0, buff=0.6), r"alone, with time, they choose like adults"),
+                B.Panel(B.pair(D.car(2.6), B.people(3, "#FF9F43"), B.crossed(B.pic("repeat")), h=2.2, w=3.0, buff=0.6), r"the peer effect needs more replication"),
+                B.Panel(B.pair(D.gavel(), D.scales(), h=2.6, w=3.6, buff=0.7), r"and courts already use it"),
+            ])
         self.clear_scene()

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych29.common import *  # noqa: F403
 
 
@@ -96,27 +99,6 @@ class Regulation(VoiceoverScene):
         self.clear_scene()
 
     def gross(self):
-        head = heading(r"A disgusting film, \ 1998")
-        cols = VGroup()
-        table = [(r"", r"felt disgust", r"showed disgust", r"body's arousal"),
-                 (r"reappraise", r"less", r"less", r"no increase"),
-                 (r"suppress", r"no less", r"less", r"more")]
-        colors = {r"less": PLEAS, r"no increase": PLEAS, r"no less": UNPL, r"more": UNPL}
-        grid = VGroup()
-        for i, row in enumerate(table):
-            for j, cell_ in enumerate(row):
-                col = WHITE if (i == 0 or j == 0) else colors.get(cell_, WHITE)
-                grid.add(label(cell_, font_size=22 if i else 20, color=col if i else GREY_B).move_to(
-                    [-4.6 + 2.6 * j, 1.6 - 0.8 * i, 0]))
-        rows = rows_of([
-            (r"Gross, \ 1998: \ 120 people watched a disgusting film; \ some were told to watch it as a doctor "
-             r"would, \ some to hide their feelings, \ some just to watch", WHITE),
-            (r"reappraisal lowered felt disgust; \ suppression hid the face, \ left the feeling, \ and raised "
-             r"sympathetic arousal", COG),
-            (r"later work: \ habitual reappraisers report more positive emotion and better well-being; \ habitual "
-             r"suppressors, \ less, \ in correlational data", BODY),
-            (r"reappraisal is a core skill of cognitive behavioural therapy \ (Part 42)", PLEAS),
-        ], 12.2, 23, 0.3).move_to([0, -1.6, 0])
         tag = published_tag(r"Gross (1998); \ Gross \& John (2003)")
         with self.voiceover(
             "Gross compared the two directly in 1998. <bookmark mark='a'/> A hundred and twenty people watched a "
@@ -129,13 +111,11 @@ class Regulation(VoiceoverScene):
             "<bookmark mark='d'/> Reappraisal is now a core skill taught in cognitive behavioural therapy, in Part "
             "42."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag), FadeIn(grid[:4]))
-            vo.wait_until("a")
-            self.play(FadeIn(rows[0]))
-            vo.wait_until("b")
-            self.play(FadeIn(grid[4:]), FadeIn(rows[1]))
-            vo.wait_until("c")
-            self.play(FadeIn(rows[2]))
-            vo.wait_until("d")
-            self.play(FadeIn(rows[3]))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(D.tv(2.6), r"Gross, 1998"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"120", "#FF7A7A")), r"people", size=40), B.named(B.pair(D.stethoscope(2.0)), r"be detached", size=40), B.named(B.pair(B.pic("hollow_mask")), r"hide it", size=40), B.named(B.pair(B.pic("eye")), r"just watch", size=40), buff=0.9), r"one disgusting film, three instructions"),
+                B.Panel(B.row(B.named(B.pair(B.pic("light_bulb")), r"rethink: less felt", size=40), B.named(B.pair(B.pic("mask")), r"hide: body works harder", size=40), buff=0.9), r"what each one did"),
+                B.Panel(B.pair(B.pic("heart"), B.pic("scatter"), h=2.6, w=3.6, buff=0.7), r"habitual rethinkers report better lives"),
+                B.Panel(B.pair(D.person(2.4), B.pic("speech"), h=2.6, w=3.6, buff=0.7), r"now a core skill of therapy"),
+            ], tag=tag)
         self.clear_scene()

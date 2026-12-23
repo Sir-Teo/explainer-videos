@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych30.common import *  # noqa: F403
 
 
@@ -20,15 +23,6 @@ class Field(VoiceoverScene):
         self.clear_scene()
 
     def facts(self):
-        head = heading(r"What the error depends on")
-        rows = rows_of([
-            (r"the A-not-B error is one of the most reliable findings in infancy research: \ around eight to twelve "
-             r"months, \ infants reach back to A", WHITE),
-            (r"but it depends on details a missing concept cannot explain: \ the delay between hiding and reaching, "
-             r"\ the number of A trials, \ how different the two lids look, \ whether the infant's posture changes", OBJ),
-            (r"Adele Diamond: \ the delay an infant can bridge without erring grows with age, \ month by month", LOOK),
-            (r"with no delay, \ infants who make the error usually reach correctly", GOOD),
-        ], 12.2, 25, 0.4).move_to([0, -0.2, 0])
         tag = published_tag(r"Diamond (1985); \ Thelen et al.\ (2001)")
         with self.voiceover(
             "Back to the error from the start of this part. <bookmark mark='a'/> The A-not-B error is one of the "
@@ -40,10 +34,13 @@ class Field(VoiceoverScene):
             "delay at all, infants who make the error usually reach correctly. A concept you either have or don't "
             "would not behave like this."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.say_(r"$A$", "#5AC8FA"), B.pic("cradle"), B.say_(r"$B$", "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"back to the error"),
+                B.Panel(B.then(B.pair(B.pic("cradle"), B.pic("hand")), B.pair(B.say_(r"$A$", "#FF7A7A"))), r"one of infancy's most reliable findings"),
+                B.Panel(B.pair(B.pic("clock"), B.pic("repeat"), VGroup(D.can(1.0, "#EF6F6C"), D.can(1.0, "#7EC8F5")).arrange(RIGHT, buff=0.3), h=2.2, w=3.0, buff=0.6), r"delay, repeats, even the lids matter"),
+                B.Panel(B.pair(B.pic("growth_line"), B.pic("clock"), h=2.6, w=3.6, buff=0.7), r"month by month, she bridges a longer delay"),
+                B.Panel(B.then(B.pair(B.crossed(B.pic("clock")), B.pic("cradle")), B.pair(B.say_(r"$B$", "#FF9F43"))), r"no delay: usually no error"),
+            ], tag=tag)
         self.clear_scene()
 
     def model(self):

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych29.common import *  # noqa: F403
 
 
@@ -19,17 +22,6 @@ class Appraisal(VoiceoverScene):
         self.clear_scene()
 
     def lazarus(self):
-        head = heading(r"Emotion follows meaning")
-        rows = rows_of([
-            (r"Magda Arnold and Richard Lazarus: \ an emotion follows an appraisal of what an event means for "
-             r"one's goals and well-being", COG),
-            (r"Lazarus's films, \ 1960s: \ the same distressing film was less upsetting when a narrator framed it "
-             r"in a detached, \ intellectual way", WHITE),
-            (r"Craig Smith and Phoebe Ellsworth, \ 1985: \ people recalled emotional events and rated them on "
-             r"appraisal dimensions; \ a handful of dimensions separated the emotions well", FACE),
-            (r"the same event, \ appraised differently, \ gives a different emotion: \ a delay is frustrating if "
-             r"someone caused it, \ sad if nobody did", PLEAS),
-        ], 12.2, 25, 0.4).move_to([0, -0.2, 0])
         tag = published_tag(r"Lazarus (1966); \ Smith \& Ellsworth (1985)")
         with self.voiceover(
             "The third family of theories puts thought first. <bookmark mark='a'/> For Magda Arnold and Richard "
@@ -41,10 +33,13 @@ class Appraisal(VoiceoverScene):
             "dimensions separated the emotions well. <bookmark mark='d'/> The same event, appraised differently, "
             "gives a different emotion: a delay is infuriating if someone caused it, and merely sad if nobody did."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.then(B.pair(B.pic("light_bulb")), B.pair(B.pic("heart"))), r"the third family puts thought first"),
+                B.Panel(B.then(B.pair(B.pic("eye"), D.scales()), B.pair(B.pic("heart"))), r"an event, weighed, becomes a feeling"),
+                B.Panel(B.then(B.pair(D.tv(2.4), B.pic("speech")), B.pair(B.crossed(B.pic("cloud_head")))), r"a detached narrator made the film less upsetting"),
+                B.Panel(B.pair(B.pic("compass"), B.pic("clipboard"), B.say_(r"?", "#B79CFF"), h=2.2, w=3.0, buff=0.6), r"pleasant? certain? whose fault? in control?"),
+                B.Panel(B.then(B.pair(B.pic("clock")), B.row(B.named(B.pair(B.pic("explosion")), r"someone's fault", size=40), B.named(B.pair(B.pic("cloud_head")), r"nobody's", size=40))), r"one delay, two emotions"),
+            ], tag=tag)
         self.clear_scene()
 
     def model(self):

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych28.common import *  # noqa: F403
 
 
@@ -61,17 +64,6 @@ class Wanting(VoiceoverScene):
         self.clear_scene()
 
     def hotspots(self):
-        head = heading(r"Where liking lives")
-        rows = rows_of([
-            (r"liking has its own small sites: \ hedonic hotspots, \ about a cubic millimetre each in a rat, \ in "
-             r"the nucleus accumbens shell and the ventral pallidum", LIKE),
-            (r"opioid stimulation of a hotspot multiplies the liking faces to sugar; \ dopamine stimulation of the "
-             r"same region raises wanting alone", WANT),
-            (r"wanting's system is large and robust; \ liking's is small and fragile, \ which may be why pleasure "
-             r"is harder to produce than desire", WHITE),
-            (r"Olds and Milner's rat was probably wanting: \ stimulation that pulls without pleasing \ "
-             r"(addiction, \ Part 41)", MODEL),
-        ], 12.2, 27, 0.42).move_to([0, -0.2, 0])
         tag = published_tag(r"Pe\~cina \& Berridge (2005); \ Berridge \& Kringelbach (2015)")
         with self.voiceover(
             "Liking turned out to have its own machinery. <bookmark mark='a'/> Berridge's laboratory found small "
@@ -83,10 +75,13 @@ class Wanting(VoiceoverScene):
             "Milner's rat was probably wanting: stimulation that pulls without pleasing. That gap between wanting "
             "and liking is at the centre of addiction, in Part 41."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("heart"), B.pic("brain"), h=2.6, w=3.6, buff=0.7), r"liking has its own machinery"),
+                B.Panel(B.pair(B.pic("target"), B.say_(r"$1\,\mathrm{mm}^3$", "#FF7A7A"), h=2.6, w=3.6, buff=0.7), r"hotspots a cubic millimetre in size"),
+                B.Panel(B.then(B.named(B.pair(D.drop(1.4)), r"opioids", size=40), B.named(B.pair(B.pic("heart")), r"liking", size=40)), r"stirred by opioids, sweets are liked more"),
+                B.Panel(B.row(B.named(B.pair(B.pic("ox")), r"wanting", size=40), B.named(B.pair(B.pic("teacup")), r"liking", size=40), buff=0.9), r"one robust system, one fragile"),
+                B.Panel(B.pair(B.pic("lever"), B.crossed(B.pic("heart")), h=2.6, w=3.6, buff=0.7), r"the rat was wanting, not enjoying"),
+            ], tag=tag)
         self.clear_scene()
 
     def salt_story(self):

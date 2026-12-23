@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych29.common import *  # noqa: F403
 
 
@@ -90,22 +93,6 @@ class Constructed(VoiceoverScene):
         self.clear_scene()
 
     def cases(self):
-        head = heading(r"The best case for each side")
-        left = VGroup(label(r"basic emotions", font_size=26, color=FACE), rows_of([
-            (r"some expressions are recognized above chance across very different cultures", WHITE),
-            (r"some responses are fast, \ automatic, \ and shared with other mammals: \ startle, \ freezing, \ "
-             r"disgust's gape", WHITE),
-            (r"infants show distinct facial movements early", WHITE),
-        ], 5.6, 21, 0.25)).arrange(DOWN, aligned_edge=LEFT, buff=0.3)
-        right = VGroup(label(r"constructed emotion", font_size=26, color=COG), rows_of([
-            (r"variation within a category is the rule, \ not noise", WHITE),
-            (r"agreement falls when the method stops supplying the categories", WHITE),
-            (r"words and culture change what people perceive and report", WHITE),
-        ], 5.6, 21, 0.25)).arrange(DOWN, aligned_edge=LEFT, buff=0.3)
-        VGroup(left, right).arrange(RIGHT, buff=0.8, aligned_edge=UP).move_to([0, 0.4, 0])
-        foot = wrapped_label(r"a middle view: \ evolved families of responses, \ with large variation, \ categorized "
-                             r"by concepts; \ the argument is now over how much of each", 12.2, 23, PLEAS).to_edge(
-            DOWN, buff=0.75)
         with self.voiceover(
             "Here is the best case for each side. <bookmark mark='a'/> For basic emotions: some expressions are "
             "recognized above chance across very different cultures; some responses are fast, automatic and shared "
@@ -116,11 +103,10 @@ class Constructed(VoiceoverScene):
             "evolved families of responses, with large variation, categorized by learned concepts. The argument is "
             "over how much of each."
         ) as vo:
-            self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(FadeIn(left))
-            vo.wait_until("b")
-            self.play(FadeIn(right))
-            vo.wait_until("c")
-            self.play(FadeIn(foot))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.pic("two_chairs"), r"the best case for each side"),
+                B.Panel(B.pair(B.pic("mask"), B.pic("bear"), B.pic("cradle"), h=2.2, w=3.0, buff=0.6), r"shared across cultures, mammals, infants"),
+                B.Panel(B.pair(B.pic("hues"), B.pic("speech"), B.pic("world"), h=2.2, w=3.0, buff=0.6), r"variation, words and culture shape it"),
+                B.Panel(B.then(B.pair(B.pic("bear")), B.pair(B.pic("hues"))), r"evolved responses, sorted by learned concepts"),
+            ])
         self.clear_scene()

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych31.common import *  # noqa: F403
 
 
@@ -138,17 +141,6 @@ class Windows(VoiceoverScene):
         self.clear_scene()
 
     def closing(self):
-        head = heading(r"What closes a window")
-        rows = rows_of([
-            (r"experience-expectant: \ the brain counts on input every member of the species gets, \ light and "
-             r"patterned sight, \ voices, \ a caregiver, \ at a time it can be counted on", AGE),
-            (r"experience-dependent: \ learning what is particular to one life, \ which stays open for a lifetime "
-             r"\ (Part 7's London taxi drivers)", COHORT),
-            (r"in animals, \ windows can be moved: \ changing the brain's inhibitory signalling can open or close "
-             r"the visual one early or late", MODEL),
-            (r"so early is not destiny: \ some windows close, \ most learning does not; \ the question is always "
-             r"which", YOU),
-        ], 12.4, 25, 0.42).move_to([0, -0.3, 0])
         with self.voiceover(
             "So what makes a window? A useful distinction was made by William Greenough and colleagues. "
             "<bookmark mark='a'/> Some development is experience-expectant: the brain counts on input that every "
@@ -160,8 +152,11 @@ class Windows(VoiceoverScene):
             "is a state of a circuit, not just a date. <bookmark mark='d'/> So early isn't destiny. Some windows "
             "close; most learning doesn't. The question is always which."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("door"), B.pic("clock"), B.say_("?", "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"what makes a window?"),
+                B.Panel(B.then(B.pair(B.pic("eye"), B.pic("speaker"), B.pic("heart"), h=1.7, w=2.2), B.pair(B.pic("brain"), h=1.7, w=2.2)), r"input every baby gets: these windows close"),
+                B.Panel(B.then(B.pair(B.pic("taxi"), B.pic("compass")), B.pair(B.pic("brain"))), r"what one life teaches: open for good"),
+                B.Panel(B.then(B.pair(B.pic("lever"), B.pic("synapse")), B.pair(B.pic("door"))), r"in animals, the window can be moved"),
+                B.Panel(B.row(B.named(B.pair(B.pic("lock")), r"some close", size=40), B.named(B.pair(B.pic("key")), r"most stay open", size=40), buff=0.9), r"early is not destiny"),
+            ])
         self.clear_scene()

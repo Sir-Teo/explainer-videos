@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych31.common import *  # noqa: F403
 from explainer.chapter_art import title_art
 
@@ -88,13 +91,6 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def question(self):
-        head = heading(r"Today: \ what in a life is set early, \ and what stays open?")
-        rows = rows_of([
-            (r"three clocks, \ age, \ period and cohort, \ and why no data can separate them on their own", AGE),
-            (r"three designs that each get ageing wrong in their own way, \ simulated on the Pool", COHORT),
-            (r"growth curves, \ windows that close, \ adolescence, \ and what parents and programmes change", CHILD),
-            (r"moral development, \ ageing, \ dementia, \ and cohorts that keep changing", OLD),
-        ], 12.6, 27, 0.42).move_to([0, -0.3, 0])
         with self.voiceover(
             "Most questions about development can't be settled by a lottery. This part is about the designs that try "
             "to answer them anyway. <bookmark mark='a'/> We'll start with three clocks, age, period and cohort, and "
@@ -104,10 +100,13 @@ class Hook(VoiceoverScene):
             "<bookmark mark='d'/> And then moral development, ageing, dementia, and cohorts that keep changing "
             "underneath it all."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.person(2.4), B.pic("clock"), B.say_("?", "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"designs for what no lottery can settle"),
+                B.Panel(B.row(B.named(B.pair(B.pic("clock")), r"age", size=40), B.named(B.pair(B.pic("calendar")), r"period", size=40), B.named(B.pair(B.pic("cradle")), r"cohort", size=40), buff=0.9), r"three clocks no data can pull apart"),
+                B.Panel(B.pair(B.pic("two_docs"), B.pic("spaghetti"), B.pic("ruler"), h=2.2, w=3.0, buff=0.6), r"three designs, each wrong in its own way"),
+                B.Panel(B.pair(B.pic("growth_line"), B.pic("door"), D.house(1.2), h=2.2, w=3.0, buff=0.6), r"growth, windows, parents, programmes"),
+                B.Panel(B.pair(D.scales(), B.pic("brain"), B.pic("heights"), h=2.2, w=3.0, buff=0.6), r"morals, ageing, dementia, new cohorts"),
+            ])
         self.clear_scene()
 
     def part(self):

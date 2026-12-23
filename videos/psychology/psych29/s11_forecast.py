@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych29.common import *  # noqa: F403
 
 
@@ -38,18 +41,6 @@ class Forecast(VoiceoverScene):
         self.clear_scene()
 
     def tenure(self):
-        head = heading(r"The impact bias")
-        rows = rows_of([
-            (r"Daniel Gilbert, \ Timothy Wilson and colleagues, \ 1998: \ six studies of predicted against "
-             r"experienced feelings", WHITE),
-            (r"assistant professors predicted that the tenure decision would affect their happiness for years; \ "
-             r"former assistant professors who had and had not received tenure were about equally happy", COG),
-            (r"the same in voters after elections, \ people after breakups, \ and more", FACE),
-            (r"we predict the direction of our feelings well, \ and their intensity and duration badly: \ the "
-             r"impact bias", UNPL),
-            (r"immune neglect: \ we forget how quickly we make sense of events and recover; \ focalism: \ we "
-             r"forget everything else that will happen", BODY),
-        ], 12.2, 25, 0.38).move_to([0, -0.2, 0])
         tag = published_tag(r"Gilbert et al.\ (1998); \ Wilson \& Gilbert (2005)")
         with self.voiceover(
             "Most people's answer is too large. <bookmark mark='a'/> In 1998 Daniel Gilbert, Timothy Wilson and "
@@ -62,10 +53,14 @@ class Forecast(VoiceoverScene):
             "<bookmark mark='e'/> Two reasons: immune neglect, forgetting how quickly we make sense of events and "
             "recover, and focalism, forgetting everything else that will happen in the same months."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("crystal"), B.pic("bars_two"), h=2.6, w=3.6, buff=0.7), r"most answers are too large"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"6", "#FF7A7A")), r"studies", size=40), B.pic("crystal"), B.pic("heart"), buff=0.9), r"predicted against experienced feelings"),
+                B.Panel(B.pair(D.mortarboard(), B.say_(r"$\approx$", "#4CD98A"), B.crossed(D.mortarboard()), h=2.2, w=3.0, buff=0.6), r"tenure or not: about equally happy"),
+                B.Panel(B.then(B.pair(B.pic("exam"), B.pic("heart")), B.pair(B.pic("repeat"))), r"voters, breakups, and many more"),
+                B.Panel(B.row(B.named(B.pair(B.pic("compass")), r"direction: right", size=40), B.named(B.pair(B.crossed(B.pic("clock"))), r"duration: wrong", size=40), buff=0.9), r"the impact bias"),
+                B.Panel(B.pair(B.pic("shield_check"), D.magnifier(), h=2.6, w=3.6, buff=0.7), r"we forget we recover, and that life goes on"),
+            ], tag=tag)
         self.clear_scene()
 
     def model(self):

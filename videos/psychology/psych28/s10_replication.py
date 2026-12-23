@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych28.common import *  # noqa: F403
 
 
@@ -113,17 +116,6 @@ class Replication(VoiceoverScene):
         self.clear_scene()
 
     def after(self):
-        head = heading(r"After the report")
-        rows = rows_of([
-            (r"Baumeister and Vohs replied that the letter task was too weak to deplete anyone, \ and that the "
-             r"protocol should not have been run in so many countries and languages", EXTR),
-            (r"so a second multisite test was designed with the theory's proponents, \ using tasks they chose; "
-             r"\ published in 2021, \ it also found an effect close to zero", LOST),
-            (r"what remains: \ people do feel tired after effort, \ and do then prefer easier things; \ what "
-             r"failed is a resource that one act uses up and the next runs short of", WHITE),
-            (r"what changed: \ a famous effect checked in a way its advocates had agreed to, \ and a field that "
-             r"now registers its big tests", INTR),
-        ], 12.2, 26, 0.42).move_to([0, -0.2, 0])
         tag = published_tag(r"Baumeister \& Vohs (2016); \ Vohs et al.\ (2021)")
         with self.voiceover(
             "The original authors did not accept the result. <bookmark mark='a'/> Roy Baumeister and Kathleen Vohs "
@@ -136,8 +128,11 @@ class Replication(VoiceoverScene):
             "<bookmark mark='d'/> And something changed. A famous effect was checked in a way its own advocates had "
             "agreed to, and the field now registers its big tests before running them."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pic("two_chairs"), r"the original authors did not accept it"),
+                B.Panel(B.pair(B.pic("clipboard"), B.pic("world"), h=2.6, w=3.6, buff=0.7), r"too weak a task, too many countries, they said"),
+                B.Panel(B.pair(B.pic("clipboard"), D.flask(), B.say_(r"$\approx 0$", "#4CD98A"), h=2.2, w=3.0, buff=0.6), r"a second test, on their terms: close to zero"),
+                B.Panel(B.row(B.named(B.pair(D.person(2.4)), r"tired: yes", size=40), B.named(B.pair(B.crossed(D.battery(1.8, charge=0.15))), r"used up: no", size=40), buff=0.9), r"what remains, and what failed"),
+                B.Panel(B.pair(B.pic("shield_check"), B.pic("clipboard"), h=2.6, w=3.6, buff=0.7), r"big tests are now registered first"),
+            ], tag=tag)
         self.clear_scene()

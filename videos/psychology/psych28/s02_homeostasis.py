@@ -124,15 +124,6 @@ class Homeostasis(VoiceoverScene):
         self.clear_scene()
 
     def limits(self):
-        head = heading(r"What drive reduction cannot explain")
-        rows = rows_of([
-            (r"rats work for saccharin, \ which is sweet and has no calories: \ no need is reduced", WANT),
-            (r"monkeys solve puzzles and open windows for nothing but the solving and the view \ (chapter three)",
-             INTR),
-            (r"the rat at the lever: \ the current raises arousal, \ and is sought anyway", LOST),
-            (r"what survives of Hull: \ the loops are real, \ and needs change how much things are worth; \ but "
-             r"behaviour is pulled by incentives, \ not only pushed by drives", WHITE),
-        ], 12.2, 27, 0.42).move_to([0, -0.2, 0])
         tag = historical_tag(r"Sheffield \& Roby (1950); \ Olds \& Milner (1954)")
         with self.voiceover(
             "Drive reduction explained a great deal, and then ran into animals doing things for no need at all. "
@@ -143,8 +134,11 @@ class Homeostasis(VoiceoverScene):
             "need changes how much things are worth: food is worth more to the hungry. But behaviour is pulled "
             "toward incentives as well as pushed by drives, and that pull is where the rest of this part lives."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("repeat"), B.crossed(B.say_(r"need", "#5AC8FA")), h=2.6, w=3.6, buff=0.7), r"animals act for no need at all"),
+                B.Panel(B.row(B.named(B.pair(D.drop(1.6)), r"sweet", size=40), B.named(B.pair(B.say_(r"0", "#FF7A7A")), r"calories", size=40), buff=0.9), r"rats work for saccharin"),
+                B.Panel(B.pair(B.pic("puzzle"), D.house(1.6), B.pic("eye"), h=2.2, w=3.0, buff=0.6), r"monkeys solve puzzles, and look out of windows"),
+                B.Panel(B.then(B.pair(B.pic("lever")), B.pair(B.pic("shock"))), r"the rat at the lever raised its arousal"),
+                B.Panel(B.then(B.pair(D.burger(2.0)), B.pair(D.person(2.4))), r"pulled by incentives, as well as pushed by drives"),
+            ], tag=tag)
         self.clear_scene()

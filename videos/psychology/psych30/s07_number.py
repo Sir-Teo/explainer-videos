@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych30.common import *  # noqa: F403
 
 AGE_COL = [BABY, OBJ, LOOK, NUM]
@@ -62,17 +65,6 @@ class Number(VoiceoverScene):
         self.clear_scene()
 
     def record(self):
-        head = heading(r"Thirty years of one plus one")
-        rows = rows_of([
-            (r"Wakeley, \ Rivera and Langer, \ 2000: \ a careful repetition found no reliable "
-             r"effect; \ results across studies were inconsistent", LOST),
-            (r"Wynn replied that most repetitions had succeeded; \ critics showed that a preference for familiar "
-             r"displays could produce the pattern without arithmetic", GREY_A),
-            (r"Christodoulou, \ Lac and Moore, \ 2017: \ a meta-analysis of 12 studies, \ 26 samples, \ 550 "
-             r"infants: \ $d = 0.34$, \ with signs of publication bias in some tests and not others", NUM),
-            (r"the pattern is more likely real than not, \ smaller than first reported; \ whether it is arithmetic "
-             r"is contested", OBJ),
-        ], 12.2, 25, 0.4).move_to([0, -0.2, 0])
         tag = published_tag(r"Wakeley, \ Rivera \& Langer (2000); \ Christodoulou, \ Lac \& Moore (2017)")
         with self.voiceover(
             "The record is mixed. <bookmark mark='a'/> In 2000 Wakeley, Rivera and Langer "
@@ -84,10 +76,13 @@ class Number(VoiceoverScene):
             "of publication bias in some tests and not in others. <bookmark mark='d'/> So the pattern is more likely "
             "real than not, and smaller than first reported. Whether it is arithmetic is contested."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.say_(r"$1+1$", "#5AC8FA"), B.pic("two_docs"), h=2.6, w=3.6, buff=0.7), r"the record is mixed"),
+                B.Panel(B.then(B.named(B.pair(B.say_(r"2000", "#FF7A7A")), r"repeated", size=40), B.pair(B.crossed(B.pic("eye")))), r"one careful repeat: no reliable effect"),
+                B.Panel(B.pair(B.pic("repeat"), D.scales(), B.pic("heart"), h=2.2, w=3.0, buff=0.6), r"most repeats worked; or was it familiarity?"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"12", "#B79CFF")), r"studies", size=40), B.named(B.pair(B.say_(r"550", "#B79CFF")), r"infants", size=40), B.named(B.pair(B.say_(r"0.34", "#B79CFF")), r"pooled $d$", size=40), buff=0.9), r"thirty years, pooled"),
+                B.Panel(B.pair(B.pic("shield_check"), B.say_("?", "#FF9F43"), h=2.6, w=3.6, buff=0.7), r"probably real; arithmetic is contested"),
+            ], tag=tag)
         self.clear_scene()
 
     def ratio(self):
@@ -135,17 +130,6 @@ class Number(VoiceoverScene):
         self.clear_scene()
 
     def later(self):
-        head = heading(r"Does number sense predict mathematics?")
-        rows = rows_of([
-            (r"Justin Halberda, \ Mich\`ele Mazzocco and Lisa Feigenson, \ 2008: \ 14-year-olds' acuity at "
-             r"comparing dot arrays correlated with their mathematics scores back to kindergarten", WHITE),
-            (r"meta-analyses since: \ a real but small correlation, \ around 0.2, \ weaker beyond about age six, "
-             r"\ and partly shared with general ability", NUM),
-            (r"training the approximate number system to improve school mathematics has not shown reliable "
-             r"benefits", LOST),
-            (r"the approximate number system is a foundation, \ but exact number words and counting are learned, "
-             r"\ slowly, \ between two and four \ (Part 31)", LOOK),
-        ], 12.2, 25, 0.4).move_to([0, -0.2, 0])
         tag = published_tag(r"Halberda, \ Mazzocco \& Feigenson (2008); \ Schneider et al.\ (2017)")
         with self.voiceover(
             "Does this number sense matter later? <bookmark mark='a'/> In 2008 Justin Halberda, Michèle Mazzocco "
@@ -156,8 +140,11 @@ class Number(VoiceoverScene):
             "not shown reliable benefits. <bookmark mark='d'/> The approximate system is a foundation. Exact number "
             "words and counting are learned, slowly, between about two and four, which Part 31 takes up."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.then(B.pair(B.pic("crowd_dots")), B.pair(B.say_("?", "#5AC8FA"))), r"does it matter later?"),
+                B.Panel(B.then(B.pair(B.pic("crowd_dots")), B.pair(D.chalkboard())), r"at fourteen, dots went with mathematics"),
+                B.Panel(B.pair(B.pic("scatter"), B.say_(r"$r \approx 0.2$", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"real, but small"),
+                B.Panel(B.then(B.pair(B.pic("dumbbell"), B.pic("crowd_dots")), B.pair(B.crossed(B.pic("exam")))), r"training it hasn't helped school maths"),
+                B.Panel(B.pair(B.pic("steps"), B.say_(r"1, 2, 3", "#FF9F43"), h=2.6, w=3.6, buff=0.7), r"number words are learned slowly"),
+            ], tag=tag)
         self.clear_scene()

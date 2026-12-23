@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych30.common import *  # noqa: F403
 from explainer.chapter_art import title_art
 
@@ -45,15 +48,6 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def puzzle(self):
-        head = heading(r"The A-not-B error")
-        rows = rows_of([
-            (r"Jean Piaget saw it in his own three children, \ and described it in 1937", WHITE),
-            (r"infants of about eight to twelve months search where they found the toy before, \ not where they "
-             r"saw it go", A_COL),
-            (r"Piaget's reading: \ for the infant, \ the toy is not yet an object that exists on its own; \ it is "
-             r"part of the action that found it", OBJ),
-            (r"but an infant cannot tell you what she thinks: \ how could anyone find out what she knows?", LOOK),
-        ], 12.2, 26, 0.42).move_to([0, -0.2, 0])
         tag = historical_tag(r"Piaget (1937)")
         with self.voiceover(
             "This is the A-not-B error. <bookmark mark='a'/> Jean Piaget saw it in his own three children, and "
@@ -63,21 +57,16 @@ class Hook(VoiceoverScene):
             "<bookmark mark='d'/> There's a deeper problem underneath. An infant can't tell you what she thinks. "
             "How could anyone find out what she knows?"
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("cradle"), D.carton(1.4, "#EF6F6C"), D.carton(1.4, "#7EC8F5"), h=2.2, w=3.0, buff=0.6), r"the A-not-B error"),
+                B.Panel(B.pair(D.person(2.6), B.people(3, "#FF7A7A"), h=2.6, w=3.6, buff=0.7), r"Piaget saw it in his own three children"),
+                B.Panel(B.then(B.pair(B.pic("cradle"), B.pic("hand"), h=1.7, w=2.2), B.pair(B.say_(r"$A$", "#4CD98A"), B.crossed(B.say_(r"$B$", "#4CD98A")), h=1.7, w=2.2)), r"they search where they found it before"),
+                B.Panel(B.then(B.pair(B.pic("hand")), B.pair(D.sun(0.7))), r"the toy is part of the action"),
+                B.Panel(B.pair(B.pic("cradle"), B.bubble(r"\dots", "#FF9F43", 60), B.say_("?", "#FF9F43"), h=2.2, w=3.0, buff=0.6), r"she can't tell you what she thinks"),
+            ], tag=tag)
         self.clear_scene()
 
     def question(self):
-        head = heading(r"Today: \ what does a baby know?")
-        rows = rows_of([
-            (r"Piaget's theory, \ built from watching", WHITE),
-            (r"the instrument that replaced it: \ how long a baby looks", LOOK),
-            (r"that instrument tested in 65 laboratories at once, \ and recomputed here", NUM),
-            (r"objects, \ number and statistics in the first year, \ and an error explained by dynamics", OBJ),
-            (r"other minds, \ attachment, \ temperament, \ and learning from others", CARE),
-        ], 12.6, 27, 0.4).move_to([0, -0.3, 0])
         with self.voiceover(
             "So this part asks what a baby knows, and how you can find out. <bookmark mark='a'/> We'll start with "
             "Piaget's theory, built from watching. <bookmark mark='b'/> Then the instrument that replaced it: how "
@@ -87,10 +76,14 @@ class Hook(VoiceoverScene):
             "<bookmark mark='e'/> And then other minds, attachment, temperament, and how children learn from "
             "other people."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("cradle"), B.pic("brain"), B.say_("?", "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"what does a baby know?"),
+                B.Panel(B.pair(D.person(2.6), D.magnifier(), B.pic("cradle"), h=2.2, w=3.0, buff=0.6), r"a theory built from watching"),
+                B.Panel(B.pair(B.pic("eye"), B.pic("clock"), h=2.6, w=3.6, buff=0.7), r"then an instrument: how long she looks"),
+                B.Panel(B.pair(B.say_(r"65", "#B79CFF"), D.flask(), B.pic("forest"), h=2.2, w=3.0, buff=0.6), r"tested in sixty-five laboratories"),
+                B.Panel(B.pair(B.pic("urn_balls"), B.pic("dice"), B.say_(r"$1+1$", "#FF9F43"), h=2.2, w=3.0, buff=0.6), r"objects, number, statistics"),
+                B.Panel(B.pair(B.pic("speech"), B.pic("heart"), B.pic("two_crowds"), h=2.2, w=3.0, buff=0.6), r"minds, attachment, learning from others"),
+            ])
         self.clear_scene()
 
     def part(self):

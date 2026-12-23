@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych31.common import *  # noqa: F403
 
 
@@ -93,19 +96,6 @@ class Flynn(VoiceoverScene):
         self.clear_scene()
 
     def reversal(self):
-        head = heading(r"And then it reversed")
-        rows = rows_of([
-            (r"in Norway, \ Denmark and other countries of northern and western Europe, \ scores of men born from "
-             r"the mid-1970s began to fall", WHITE),
-            (r"Bernt Bratsberg and Ole Rogeberg, \ 2018: \ 736{,}808 Norwegian conscripts' scores, \ compared "
-             r"between brothers in the same families", COHORT),
-            (r"the decline appears within families: \ younger brothers score lower than their older brothers did "
-             r"at the same age", LOST),
-            (r"so not a change in who has children, \ or who arrives: \ something in the environment changed, \ for "
-             r"everyone", AGE),
-            (r"the same design idea as birth order: \ compare within families, \ and the family's genes and home "
-             r"are held fixed", YOU),
-        ], 12.4, 24, 0.4).move_to([0, -0.3, 0])
         tag = published_tag(r"Bratsberg \& Rogeberg (2018)")
         with self.voiceover(
             "And then the rise stopped. <bookmark mark='a'/> In Norway, Denmark and other countries of northern and "
@@ -118,8 +108,12 @@ class Flynn(VoiceoverScene):
             "design idea as the birth-order studies: compare within families, and the family's genes and home are "
             "held fixed. Part 32 takes intelligence up properly."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("growth_line"), B.pic("plateau"), h=2.6, w=3.6, buff=0.7), r"then the rise stopped"),
+                B.Panel(B.row(B.pic("decay"), B.named(B.pair(B.pic("cradle")), r"mid-1970s on", size=40), buff=0.9), r"in northern Europe, scores began to fall"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"736{,}000", "#4CD98A")), r"conscripts", size=40), B.pic("heights"), buff=0.9), r"Norway: compare brothers"),
+                B.Panel(B.row(D.person(2.6), D.person(1.7), edge=DOWN), r"younger brothers score lower"),
+                B.Panel(B.pair(B.crossed(B.pic("helix")), B.pic("world"), h=2.6, w=3.6, buff=0.7), r"the environment changed, for everyone"),
+                B.Panel(B.pair(D.house(1.6), B.pic("lock"), h=2.6, w=3.6, buff=0.7), r"within a family, genes and home are held fixed"),
+            ], tag=tag)
         self.clear_scene()

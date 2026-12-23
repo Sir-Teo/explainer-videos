@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych30.common import *  # noqa: F403
 
 
@@ -55,18 +58,6 @@ class Practice(VoiceoverScene):
         self.clear_scene()
 
     def programmes(self):
-        head = heading(r"Early childhood programmes")
-        rows = rows_of([
-            (r"the Perry Preschool Project, \ Michigan, \ from 1962: \ 123 children from poor families, \ "
-             r"randomized; \ IQ gains faded within a few years, \ while gains in schooling and adult outcomes "
-             r"persisted", GOOD),
-            (r"the Head Start Impact Study, \ a national randomized trial: \ small early effects, \ largely gone by "
-             r"third grade", LOST),
-            (r"Tennessee's statewide pre-kindergarten, \ randomized: \ by sixth grade, \ the children who attended "
-             r"were doing slightly worse than those who did not \ (Durkin and colleagues, \ 2022)", LOST),
-            (r"small, \ intensive programmes and large public ones differ; \ fade-out of test scores is common, \ "
-             r"and what lasts, \ if anything, \ is often not what was measured first", GREY_A),
-        ], 12.2, 24, 0.38).move_to([0, -0.2, 0])
         tag = published_tag(r"Schweinhart et al.\ (2005); \ Puma et al.\ (2012); \ Durkin et al.\ (2022)")
         with self.voiceover(
             "The second is early education, where the stakes and the claims are large. <bookmark mark='a'/> The "
@@ -79,23 +70,16 @@ class Practice(VoiceoverScene):
             "didn't. <bookmark mark='d'/> Small, intensive programmes and large public ones are different things. "
             "Fade-out of test scores is common, and what lasts, if anything, is often not what was measured first."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.schoolhouse(), B.pic("cradle"), B.say_("?", "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"early education: big stakes, big claims"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"123", "#FF7A7A")), r"children", size=40), B.crossed(B.named(B.pair(B.pic("brain")), r"IQ", size=40)), B.named(B.pair(D.mortarboard()), r"schooling", size=40), buff=0.9), r"Perry, 1962: IQ gains faded, schooling lasted"),
+                B.Panel(B.pair(D.capitol(), B.pic("decay"), h=2.6, w=3.6, buff=0.7), r"Head Start: small, and gone by grade three"),
+                B.Panel(B.pair(D.schoolhouse(), B.pic("outage"), h=2.6, w=3.6, buff=0.7), r"Tennessee: slightly worse by grade six"),
+                B.Panel(B.pair(D.house(1.0), B.say_(r"$\neq$", "#FF9F43"), D.schoolhouse(), h=2.2, w=3.0, buff=0.6), r"small and intensive is not large and public"),
+            ], tag=tag)
         self.clear_scene()
 
     def media(self):
-        head = heading(r"Media for babies")
-        rows = rows_of([
-            (r"Judy DeLoache and colleagues, \ 2010: \ 12- to 18-month-olds watched a popular word-learning DVD "
-             r"at home for four weeks", WHITE),
-            (r"they learned no more of its words than children who never saw it; \ the most learning came when "
-             r"parents taught the words in everyday activities", LOST),
-            (r"parents who liked the DVD overestimated what their children had learned", GREY_A),
-            (r"infants learn words from people who respond to them: \ natural pedagogy again, \ and the reason "
-             r"designers of children's toys and media now test with children, \ not only with parents", GOOD),
-        ], 12.2, 25, 0.4).move_to([0, -0.2, 0])
         tag = published_tag(r"DeLoache et al.\ (2010)")
         with self.voiceover(
             "The third is a market: media for babies. <bookmark mark='a'/> In 2010 Judy DeLoache and colleagues gave "
@@ -106,8 +90,11 @@ class Practice(VoiceoverScene):
             "<bookmark mark='d'/> Infants learn words from people who respond to them, natural pedagogy again, and "
             "it's one reason designers of children's toys and media now test with children, not only with parents."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.tv(2.6), B.pic("cradle"), h=2.6, w=3.6, buff=0.7), r"media for babies"),
+                B.Panel(B.pair(D.tv(2.4), B.pic("calendar"), h=2.6, w=3.6, buff=0.7), r"a word-learning DVD, four weeks at home"),
+                B.Panel(B.pair(D.tv(2.2), B.say_(r"$=$", "#4CD98A"), B.crossed(D.tv(2.2)), h=2.2, w=3.0, buff=0.6), r"no more words than children who never saw it"),
+                B.Panel(B.then(B.pair(B.pic("heart")), B.pair(B.pic("crystal"))), r"parents who liked it saw more learning"),
+                B.Panel(B.pair(D.person(2.4), B.pic("speech"), B.pic("cradle"), h=2.2, w=3.0, buff=0.6), r"words come from people who answer"),
+            ], tag=tag)
         self.clear_scene()

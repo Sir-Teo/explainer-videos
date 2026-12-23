@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych29.common import *  # noqa: F403
 
 
@@ -107,17 +110,6 @@ class TwoFactor(VoiceoverScene):
         self.clear_scene()
 
     def record(self):
-        head = heading(r"The record")
-        rows = rows_of([
-            (r"1979: \ Gary Marshall and Philip Zimbardo repeated the euphoria conditions; \ adrenaline did not make "
-             r"people more euphoric", UNPL),
-            (r"1979: \ Christina Maslach produced arousal by hypnotic suggestion; \ unexplained arousal felt "
-             r"negative, \ whatever the stooge did", UNPL),
-            (r"Reisenzein's 1983 review: \ little evidence that arousal is necessary for emotion; \ but arousal "
-             r"from one source can intensify a feeling about another", COG),
-            (r"the strong claim failed; \ the weaker one, \ that arousal can be misattributed, \ survived in many "
-             r"forms", WHITE),
-        ], 12.2, 26, 0.42).move_to([0, -0.2, 0])
         tag = published_tag(r"Marshall \& Zimbardo (1979); \ Maslach (1979); \ Reisenzein (1983)")
         with self.voiceover(
             "The strong version did not fare well. <bookmark mark='a'/> In 1979 Gary Marshall and Philip Zimbardo "
@@ -128,10 +120,13 @@ class TwoFactor(VoiceoverScene):
             "from one source can intensify a feeling about another. <bookmark mark='d'/> So the strong claim "
             "failed, and the weaker one, that arousal can be misattributed, survived in many forms."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pic("chain_break"), r"the strong version did not fare well"),
+                B.Panel(B.pair(D.vial(2.0), B.say_(r"$\neq$", "#FF7A7A"), B.pic("light_bulb"), h=2.2, w=3.0, buff=0.6), r"adrenaline did not make them happier"),
+                B.Panel(B.pair(B.pic("hollow_mask"), B.pic("cloud_head"), h=2.6, w=3.6, buff=0.7), r"unexplained arousal felt bad"),
+                B.Panel(B.then(B.pair(B.pic("heart")), B.pair(B.pic("explosion"))), r"arousal from one source feeds another feeling"),
+                B.Panel(B.row(B.crossed(B.pic("lock")), B.named(B.pair(B.pic("shield_check")), r"misattribution", size=40), buff=0.9), r"the strong claim failed; the weaker survived"),
+            ], tag=tag)
         self.clear_scene()
 
     def bridge(self):

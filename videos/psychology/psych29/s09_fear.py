@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych29.common import *  # noqa: F403
 
 
@@ -105,18 +108,6 @@ class Fear(VoiceoverScene):
         self.clear_scene()
 
     def sm(self):
-        head = heading(r"S.\,M.")
-        rows = rows_of([
-            (r"S.\,M.: \ a woman with damage to both amygdalae from a rare genetic disease, \ Urbach--Wiethe "
-             r"disease", WHITE),
-            (r"Feinstein, \ Adolphs, \ Damasio and Tranel, \ 2011: \ handling live snakes and spiders, \ walking "
-             r"through a haunted house, \ watching horror films, \ she reported no fear", FEAR),
-            (r"in daily life she had walked into dangerous situations, \ including being held at knifepoint, \ "
-             r"without feeling afraid", UNPL),
-            (r"2013: \ breathing air rich in carbon dioxide, \ which signals suffocation from inside the body, \ "
-             r"she felt panic", BODY),
-            (r"the amygdala is needed for fear of things outside the body, \ not for every fear", COG),
-        ], 12.2, 25, 0.38).move_to([0, -0.2, 0])
         tag = published_tag(r"Feinstein et al.\ (2011); \ Feinstein et al.\ (2013)")
         with self.voiceover(
             "In people, the clearest evidence is one woman. <bookmark mark='a'/> The patient known as S.M. has "
@@ -129,24 +120,17 @@ class Fear(VoiceoverScene):
             "panic. <bookmark mark='e'/> So the amygdala is needed for fear of things outside the body, not for "
             "every fear."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(D.person(2.6), r"one woman, known as S.M."),
+                B.Panel(B.pair(B.pic("brain_rod"), B.say_(r"$\times 2$", "#FF7A7A"), h=2.6, w=3.6, buff=0.7), r"both amygdalae damaged by a rare disease"),
+                B.Panel(B.pair(D.house(1.6), D.tv(2.4), B.crossed(B.pic("explosion")), h=2.2, w=3.0, buff=0.6), r"snakes, a haunted house, horror films: no fear"),
+                B.Panel(B.pair(D.person(2.4), B.crossed(B.pic("shield_check")), h=2.6, w=3.6, buff=0.7), r"in daily life she walked into danger"),
+                B.Panel(B.then(B.named(B.pair(D.cylinder(1.6)), r"carbon dioxide", size=40), B.pair(B.pic("explosion"))), r"but suffocation from inside: panic"),
+                B.Panel(B.row(B.named(B.pair(B.pic("eye")), r"outside: needed", size=40), B.named(B.pair(B.pic("heart")), r"inside: not", size=40), buff=0.9), r"the amygdala isn't needed for every fear"),
+            ], tag=tag)
         self.clear_scene()
 
     def circuit(self):
-        head = heading(r"Defence, \ or fear?")
-        rows = rows_of([
-            (r"LeDoux, \ 2015: \ the amygdala circuit detects threat and triggers defensive responses; \ the "
-             r"conscious feeling of fear is assembled elsewhere, \ by the cortex", COG),
-            (r"so a rat freezing is a defensive survival circuit at work; \ whether it feels afraid is a "
-             r"separate question \ (the frontier)", FEAR),
-            (r"why it matters: \ drugs that calm the freezing rat may not ease human anxiety, \ which is a feeling "
-             r"as well as a response \ (Part 40)", BODY),
-            (r"the same distinction runs through this part: \ the body's response, \ and the felt experience, \ "
-             r"are related but not the same", WHITE),
-        ], 12.2, 25, 0.4).move_to([0, -0.2, 0])
         tag = published_tag(r"LeDoux (2015)")
         with self.voiceover(
             "LeDoux himself later drew a sharper line. <bookmark mark='a'/> In 2015 he argued that the amygdala "
@@ -158,8 +142,11 @@ class Fear(VoiceoverScene):
             "same distinction runs through this whole part: the body's response and the felt experience are "
             "related, but they are not the same thing."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pic("two_paths"), r"defence, or fear?"),
+                B.Panel(B.pair(B.pic("radar"), B.pic("shield_check"), B.say_(r"$\neq$", "#FF7A7A"), B.pic("heart"), h=1.9, w=2.4), r"detecting threat is not feeling afraid"),
+                B.Panel(B.pair(B.pic("bear"), B.pic("shield_check"), B.say_("?", "#4CD98A"), h=2.2, w=3.0, buff=0.6), r"a freezing animal defends; does it fear?"),
+                B.Panel(B.then(B.pair(D.pill_bottle(2.0), h=1.7, w=2.2), B.pair(B.pic("bear"), B.say_(r"$\neq$", "#B79CFF"), D.person(2.4), h=1.7, w=2.2)), r"what calms a rat may not ease anxiety"),
+                B.Panel(B.pair(B.pic("heart"), B.pic("brain"), h=2.6, w=3.6, buff=0.7), r"response and feeling: related, not the same"),
+            ], tag=tag)
         self.clear_scene()

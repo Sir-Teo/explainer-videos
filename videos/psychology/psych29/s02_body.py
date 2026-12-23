@@ -78,18 +78,6 @@ class Body(VoiceoverScene):
         self.clear_scene()
 
     def interoception(self):
-        head = heading(r"James's return: \ interoception")
-        rows = rows_of([
-            (r"interoception: \ sensing the body's internal state, \ heartbeat, \ breathing, \ gut, \ temperature",
-             BODY),
-            (r"the insula receives these signals, \ and is active when people report feelings", BODY),
-            (r"people differ in how accurately they sense their own heartbeat; \ whether the better counters feel "
-             r"more intensely is debated, \ because the counting tasks themselves are disputed", COG),
-            (r"Damasio's somatic markers: \ bodily signals as a summary of past outcomes, \ guiding choices "
-             r"\ (contested)", FEAR),
-            (r"the modern form of James: \ feelings as the brain's reading of the body \ (chapter five, \ and "
-             r"the frontier)", WHITE),
-        ], 12.2, 25, 0.38).move_to([0, -0.2, 0])
         tag = published_tag(r"Craig (2009); \ Damasio (1994)")
         with self.voiceover(
             "James's idea came back under a new name. <bookmark mark='a'/> Interoception is the sensing of the "
@@ -102,8 +90,12 @@ class Body(VoiceoverScene):
             "<bookmark mark='e'/> And the modern form of James's theory treats feelings as the brain's reading of "
             "the body, which we'll meet again in chapter five and at the frontier."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(D.person(2.4), B.pic("heart"), h=2.6, w=3.6, buff=0.7), r"James's idea, under a new name"),
+                B.Panel(B.pair(B.pic("heart"), B.pic("thermometer"), B.pic("cloud"), h=2.2, w=3.0, buff=0.6), r"sensing heartbeat, breath, gut, heat"),
+                B.Panel(B.then(B.pair(B.pic("heart")), B.pair(B.pic("brain"))), r"the signals arrive at the insula"),
+                B.Panel(B.pair(B.pic("clock"), B.pic("heart"), B.say_("?", "#B79CFF"), h=2.2, w=3.0, buff=0.6), r"who counts their own heartbeats well?"),
+                B.Panel(B.pair(B.pic("two_paths"), B.pic("heart"), h=2.6, w=3.6, buff=0.7), r"bodily markers that guide choices?"),
+                B.Panel(B.then(B.pair(B.pic("brain"), B.pic("eye")), B.pair(B.pic("heart"))), r"feeling: the brain reading the body"),
+            ], tag=tag)
         self.clear_scene()

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych30.common import *  # noqa: F403
 
 
@@ -64,17 +67,6 @@ class Objects(VoiceoverScene):
         self.clear_scene()
 
     def critique(self):
-        head = heading(r"A rich reading, \ and a lean one")
-        rows = rows_of([
-            (r"the impossible event has more motion: \ the screen sweeps 180 degrees instead of about 112", LOST),
-            (r"after habituating to a 180-degree sweep, \ a longer look at it could be a familiarity preference, "
-             r"\ not surprise", LOST),
-            (r"Richard Bogartz, \ Jeanne Shinskey and Thomas Schilling, \ 2000: \ with 5.5-month-olds, \ the "
-             r"number of familiarization trials changed which event infants preferred; \ they concluded the study "
-             r"did not show object permanence", GREY_A),
-            (r"later experiments by Baillargeon and others used many controls and found infants reasoning about "
-             r"hidden objects in other designs; \ the looking pattern replicates, \ its meaning is still argued", OBJ),
-        ], 12.2, 25, 0.4).move_to([0, -0.2, 0])
         tag = published_tag(r"Bogartz, \ Shinskey \& Schilling (2000)")
         with self.voiceover(
             "Then the lean readings arrived. <bookmark mark='a'/> The impossible event has more motion in it: the "
@@ -87,10 +79,13 @@ class Objects(VoiceoverScene):
             "found infants reasoning about hidden objects in other designs. The looking pattern replicates; its "
             "meaning is still argued."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("two_chairs"), B.pic("cradle"), h=2.6, w=3.6, buff=0.7), r"then the lean readings arrived"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"$180^\circ$", "#FF7A7A")), r"impossible", size=40), B.named(B.pair(B.say_(r"$112^\circ$", "#FF7A7A")), r"possible", size=40), buff=0.9), r"the impossible event moves more"),
+                B.Panel(B.then(B.pair(B.pic("repeat"), B.pic("eye")), B.pair(B.pic("heart"))), r"or a liking for what is familiar"),
+                B.Panel(B.then(B.pair(D.sun(0.6), B.pic("repeat")), B.pair(B.pic("shuffle"))), r"more familiarization changed the winner"),
+                B.Panel(B.then(B.pair(B.pic("target"), B.pic("eye")), B.pair(B.say_("?", "#FF9F43"))), r"the pattern repeats; its meaning is argued"),
+            ], tag=tag)
         self.clear_scene()
 
     def core(self):

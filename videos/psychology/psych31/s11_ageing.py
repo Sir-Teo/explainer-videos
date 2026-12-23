@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych31.common import *  # noqa: F403
 
 
@@ -94,18 +97,6 @@ class Ageing(VoiceoverScene):
         self.clear_scene()
 
     def selectivity(self):
-        head = heading(r"Less time, \ better feelings?")
-        rows = rows_of([
-            (r"Laura Carstensen's socioemotional selectivity theory: \ when the future feels long, \ people seek "
-             r"information and new contacts; \ when it feels short, \ they seek emotional meaning", WHITE),
-            (r"Susan Charles, \ Mara Mather and Carstensen, \ 2003: \ 144 people aged 18 to 80 saw positive, \ "
-             r"negative and neutral pictures; \ the oldest recalled fewer negative ones, \ and the bias grew with "
-             r"each older group", OLD),
-            (r"Andrew Reed, \ Larry Chan and Joseph Mikels, \ 2014: \ a meta-analysis of 100 studies, \ 7{,}129 "
-             r"people: \ the positivity effect is reliable, \ larger when people are free to attend as they like",
-             GOOD),
-            (r"on average, \ emotional well-being holds or improves into old age, \ even as speed declines", YOU),
-        ], 12.4, 24, 0.38).move_to([0, -0.3, 0])
         tag = published_tag(r"Charles et al.\ (2003); \ Reed et al.\ (2014)")
         with self.voiceover(
             "Something improves with age, too. <bookmark mark='a'/> Laura Carstensen's socioemotional selectivity "
@@ -118,8 +109,11 @@ class Ageing(VoiceoverScene):
             "free to attend as they like. <bookmark mark='d'/> On average, emotional well-being holds or improves "
             "into old age, even as speed declines."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("heart"), B.pic("growth_line"), h=2.6, w=3.6, buff=0.7), r"something improves with age"),
+                B.Panel(B.then(B.pair(B.pic("hourglass")), B.pair(B.pic("compass"), B.pic("heart"))), r"short future: meaning before novelty"),
+                B.Panel(B.pair(B.people(3, "#4CD98A"), B.crossed(B.pic("cloud_head")), h=2.6, w=3.6, buff=0.7), r"the oldest recalled fewer bad pictures"),
+                B.Panel(B.row(B.pic("forest"), B.named(B.pair(B.say_(r"100", "#B79CFF")), r"studies", size=40), buff=0.9), r"reliable, and larger when free to look away"),
+                B.Panel(B.row(B.named(B.pair(B.pic("heart")), r"holds", size=40), B.named(B.pair(B.pic("decay")), r"speed falls", size=40), buff=0.9), r"well-being holds while speed declines"),
+            ], tag=tag)
         self.clear_scene()

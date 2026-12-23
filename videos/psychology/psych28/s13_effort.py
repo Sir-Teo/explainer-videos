@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych28.common import *  # noqa: F403
 
 
@@ -129,16 +132,6 @@ class Effort(VoiceoverScene):
         self.clear_scene()
 
     def why(self):
-        head = heading(r"Why should effort cost anything?")
-        rows = rows_of([
-            (r"not fuel: \ the brain uses about the same energy whether it is solving a hard problem or idling", CTRL),
-            (r"opportunity cost: \ control is a limited channel, \ and using it on one thing means not using it "
-             r"on another \ (Kurzban, \ Duckworth, \ Kable and Myers, \ 2013)", WANT),
-            (r"the feeling of effort, \ and of boredom, \ may be the brain's estimate of what else it could be "
-             r"doing", INTR),
-            (r"the effort paradox: \ people also seek effort out, \ climbing mountains and doing crosswords; \ "
-             r"effort can add value as well as cost \ (Inzlicht, \ Shenhav and Olivola, \ 2018)", LIKE),
-        ], 12.2, 26, 0.42).move_to([0, -0.2, 0])
         tag = published_tag(r"Kurzban et al.\ (2013); \ Inzlicht, \ Shenhav \& Olivola (2018)")
         with self.voiceover(
             "But why should effort cost anything? <bookmark mark='a'/> Not because it burns fuel. The brain uses "
@@ -151,8 +144,11 @@ class Effort(VoiceoverScene):
             "effort out: they climb mountains, do crosswords, and value what they worked for. Michael Inzlicht, "
             "Shenhav and Christopher Olivola call it the effort paradox. Effort can add value as well as cost it."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("dumbbell"), B.pic("brain"), B.say_("?", "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"why should effort cost anything?"),
+                B.Panel(B.pair(B.crossed(D.flame(2.0)), B.pic("brain"), h=2.6, w=3.6, buff=0.7), r"the brain burns about the same when idle"),
+                B.Panel(B.pair(B.pic("funnel"), B.pic("two_paths"), h=2.6, w=3.6, buff=0.7), r"one narrow channel: this means not that"),
+                B.Panel(B.then(B.pair(B.pic("clock"), D.scales()), B.pair(B.pic("cloud_head"))), r"boredom: what else could I be doing?"),
+                B.Panel(B.pair(B.pic("steps"), D.trophy(2.0), h=2.6, w=3.6, buff=0.7), r"and yet people climb mountains"),
+            ], tag=tag)
         self.clear_scene()

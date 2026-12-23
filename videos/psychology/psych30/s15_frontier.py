@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych30.common import *  # noqa: F403
 
 
@@ -20,17 +23,6 @@ class Frontier(VoiceoverScene):
         self.clear_scene()
 
     def scale(self):
-        head = heading(r"Infancy research at scale")
-        rows = rows_of([
-            (r"ManyBabies has gone on to test other classic findings across many laboratories, \ including "
-             r"infants' understanding of false belief", NUM),
-            (r"the same design questions as Part 43's capstone: \ a preregistered protocol, \ every laboratory's "
-             r"data shared, \ moderators planned in advance", LOOK),
-            (r"online testing at home, \ with webcam eye tracking, \ widens samples beyond families who can visit "
-             r"a university", MIND),
-            (r"the open question: \ which of the field's famous effects survive at scale, \ and what a typical "
-             r"infant effect size really is", GREY_A),
-        ], 12.2, 25, 0.4).move_to([0, -0.2, 0])
         tag = published_tag(r"ManyBabies Consortium (2020)")
         with self.voiceover(
             "Three frontiers. The first is scale. <bookmark mark='a'/> ManyBabies has gone on to test other classic "
@@ -41,10 +33,13 @@ class Frontier(VoiceoverScene):
             "<bookmark mark='d'/> The open question is which of the field's famous effects survive at scale, and "
             "what a typical infant effect size really is."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("forest"), B.pic("world"), h=2.6, w=3.6, buff=0.7), r"the first frontier: scale"),
+                B.Panel(B.then(B.pair(D.flask(), D.flask(), D.flask(), h=1.7, w=2.2), B.pair(B.pic("cradle"), h=1.7, w=2.2)), r"more classics, many laboratories"),
+                B.Panel(B.pair(B.pic("clipboard"), B.table_(), B.pic("shield_check"), h=2.2, w=3.0, buff=0.6), r"planned in advance, data shared"),
+                B.Panel(B.pair(D.laptop(2.2), D.house(1.4), B.pic("cradle"), h=2.2, w=3.0, buff=0.6), r"testing at home, by webcam"),
+                B.Panel(B.pair(B.pic("target"), B.say_("?", "#FF9F43"), h=2.6, w=3.6, buff=0.7), r"which famous effects survive?"),
+            ], tag=tag)
         self.clear_scene()
 
     def headcams(self):
@@ -79,17 +74,6 @@ class Frontier(VoiceoverScene):
         self.clear_scene()
 
     def machines(self):
-        head = heading(r"Infants as a benchmark for machines")
-        rows = rows_of([
-            (r"Luis Piloto, \ Ari Weinstein, \ Peter Battaglia and Matthew Botvinick, \ 2022: \ a model shown "
-             r"synthetic videos, \ then tested with violation-of-expectation probes adapted from infant studies", WHITE),
-            (r"five concepts: \ solidity, \ object persistence, \ continuity, \ unchangeableness, \ directional "
-             r"inertia", OBJ),
-            (r"the model that represented the scene as objects showed surprise at the impossible events, \ after "
-             r"as little as 28 hours of video; \ models without objects did not pass all the tests", MODEL),
-            (r"the infant's looking paradigm has become a test for machine common sense, \ with the same question "
-             r"attached: \ what does a surprise signal show? \ (Part 60)", GREY_A),
-        ], 12.2, 25, 0.38).move_to([0, -0.2, 0])
         tag = published_tag(r"Piloto et al.\ (2022)")
         with self.voiceover(
             "The third frontier turns the method around. <bookmark mark='a'/> In 2022 Luis Piloto, Ari Weinstein, "
@@ -101,22 +85,16 @@ class Frontier(VoiceoverScene):
             "tests. <bookmark mark='d'/> So the infant's looking paradigm has become a test for machine common sense, "
             "with the same question attached: what does a surprise signal show? Part 60 returns to it."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("robot_head"), B.pic("cradle"), h=2.6, w=3.6, buff=0.7), r"the baby's test, for machines"),
+                B.Panel(B.then(B.pair(B.pic("render_sphere")), B.pair(B.pic("robot_head"))), r"trained on synthetic videos"),
+                B.Panel(B.pair(B.pic("blocks_tower"), B.pic("orient"), B.pic("dominoes"), h=2.2, w=3.0, buff=0.6), r"five concepts of how things behave"),
+                B.Panel(B.pair(B.pic("robot_head"), B.pic("explosion"), B.say_(r"$28\,\mathrm{h}$", "#B79CFF"), h=2.2, w=3.0, buff=0.6), r"surprised, after 28 hours of video"),
+                B.Panel(B.pair(B.pic("robot_head"), B.say_("?", "#FF9F43"), h=2.6, w=3.6, buff=0.7), r"what does a surprise signal show?"),
+            ], tag=tag)
         self.clear_scene()
 
     def open_(self):
-        head = heading(r"Open problems")
-        rows = rows_of([
-            (r"what does a longer look measure: \ surprise, \ novelty, \ familiarity, \ or interest? \ can models "
-             r"of looking decide?", LOOK),
-            (r"which infant findings survive preregistered, \ multi-laboratory tests?", NUM),
-            (r"how much knowledge is in the starting state, \ and how much in a few months of very structured "
-             r"input?", OBJ),
-            (r"which early experiences matter for later life, \ and through what?", CARE),
-        ], 12.2, 27, 0.42).move_to([0, -0.2, 0])
         with self.voiceover(
             "Four open problems. <bookmark mark='a'/> What does a longer look measure: surprise, novelty, "
             "familiarity, or interest? Can models of looking decide? <bookmark mark='b'/> Which infant findings "
@@ -124,8 +102,11 @@ class Frontier(VoiceoverScene):
             "starting state, and how much comes from a few months of very structured input? "
             "<bookmark mark='d'/> And which early experiences matter for later life, and through what?"
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.say_(r"4", "#5AC8FA"), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"four open problems"),
+                B.Panel(B.pair(B.pic("eye"), B.pic("clock"), B.say_("?", "#FF7A7A"), h=2.2, w=3.0, buff=0.6), r"what does a longer look measure?"),
+                B.Panel(B.pair(B.pic("forest"), B.pic("shield_check"), B.say_("?", "#4CD98A"), h=2.2, w=3.0, buff=0.6), r"which findings survive?"),
+                B.Panel(B.pair(B.pic("helix"), B.pic("cradle"), B.pic("calendar"), h=2.2, w=3.0, buff=0.6), r"built in, or learned in months?"),
+                B.Panel(B.pair(B.pic("dominoes"), B.say_("?", "#FF9F43"), h=2.6, w=3.6, buff=0.7), r"which early experiences matter, and how?"),
+            ])
         self.clear_scene()

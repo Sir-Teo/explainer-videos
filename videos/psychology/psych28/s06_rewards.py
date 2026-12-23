@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych28.common import *  # noqa: F403
 
 
@@ -114,18 +117,6 @@ class Rewards(VoiceoverScene):
         self.clear_scene()
 
     def meta(self):
-        head = heading(r"Thirty years of argument, \ and the meta-analyses")
-        rows = rows_of([
-            (r"Deci, \ 1971: \ students paid to solve puzzles spent less of a free period on them afterwards than "
-             r"students who were never paid", WHITE),
-            (r"Cameron and Pierce, \ 1994: \ a meta-analysis finding little overall harm from rewards", EXTR),
-            (r"Deci, \ Koestner and Ryan, \ 1999: \ 128 experiments; \ expected, \ tangible rewards that depend on "
-             r"doing the task reliably reduce later free-choice interest; \ verbal praise tends to raise it", LOST),
-            (r"Cerasoli, \ Nicklin and Ford, \ 2014: \ in schools and workplaces, \ incentives predict the "
-             r"quantity of performance, \ intrinsic motivation its quality, \ and both matter", INTR),
-            (r"the effect is real; \ its scope, \ how large and where outside the laboratory, \ is still argued",
-             MODEL),
-        ], 12.2, 25, 0.38).move_to([0, -0.2, 0])
         tag = published_tag(r"Deci (1971); \ Cameron \& Pierce (1994); \ Deci, \ Koestner \& Ryan (1999); \ "
                             r"Cerasoli, \ Nicklin \& Ford (2014)")
         with self.voiceover(
@@ -141,10 +132,14 @@ class Rewards(VoiceoverScene):
             "<bookmark mark='e'/> The undermining effect is real. Its scope, how large it is and where it matters "
             "outside the laboratory, is still argued."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("two_chairs"), B.pic("hourglass"), h=2.6, w=3.6, buff=0.7), r"thirty years of argument"),
+                B.Panel(B.then(B.pair(B.pic("puzzle"), D.coin_stack(4, 0.3)), B.pair(B.pic("decay"))), r"1971: paid to solve puzzles, they stopped sooner"),
+                B.Panel(B.row(B.pic("forest"), B.named(B.pair(B.say_(r"1994", "#4CD98A")), r"little harm", size=40), buff=0.9), r"a first meta-analysis"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"128", "#B79CFF")), r"experiments", size=40), B.named(B.pair(D.trophy(2.0)), r"prizes hurt", size=40), B.named(B.pair(B.pic("megaphone")), r"praise helps", size=40), buff=0.9), r"1999: it depends on the reward"),
+                B.Panel(B.row(B.named(B.pair(D.coin_stack(5, 0.3)), r"how much", size=40), B.named(B.pair(B.pic("heart")), r"how well", size=40), buff=0.9), r"2014: pay predicts quantity, interest quality"),
+                B.Panel(B.pair(B.pic("shield_check"), B.pic("ruler"), B.say_("?", "#48D6C8"), h=2.2, w=3.0, buff=0.6), r"real; how large is still argued"),
+            ], tag=tag)
         self.clear_scene()
 
     def sdt(self):

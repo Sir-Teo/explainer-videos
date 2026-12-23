@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych28.common import *  # noqa: F403
 
 
@@ -164,16 +167,6 @@ class Hunger(VoiceoverScene):
         self.clear_scene()
 
     def regain(self):
-        head = heading(r"Set point, \ or settling point?")
-        rows = rows_of([
-            (r"after large weight loss, \ people burn less than their new size predicts, \ and are hungrier: "
-             r"\ measured in controlled studies, \ and still present years later in some", WANT),
-            (r"but weight is not held at one value for life: \ it drifts with food, \ age and surroundings, \ "
-             r"like a settling point", BODY),
-            (r"the current view mixes the two: \ defence against loss is stronger than defence against gain", WHITE),
-            (r"motivation enters through the loop: \ hunger is the controller's way of making food worth more",
-             EXTR),
-        ], 12.2, 27, 0.42).move_to([0, -0.2, 0])
         tag = published_tag(r"Leibel, \ Rosenbaum \& Hirsch (1995); \ Hall et al.\ (2011); \ Fothergill et al.\ "
                             r"(2016)")
         with self.voiceover(
@@ -186,8 +179,11 @@ class Hunger(VoiceoverScene):
             "against gain. <bookmark mark='d'/> And this is where motivation enters. Hunger is the controller's way "
             "of making food worth more. The rest of this part is about that worth."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("thermometer"), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"is there really a set point?"),
+                B.Panel(B.row(B.pic("weights"), B.pic("decay"), B.named(B.pair(D.flame(2.0)), r"burns less", size=40), buff=0.9), r"lose weight, and you burn less and hunger more"),
+                B.Panel(B.pair(B.pic("well"), D.burger(2.0), h=2.6, w=3.6, buff=0.7), r"more a settling point: it drifts with the food around"),
+                B.Panel(B.row(B.named(B.pair(B.pic("shield_check")), r"against loss", size=40), B.named(B.pair(B.crossed(B.pic("shield_check"))), r"against gain", size=40), buff=0.9), r"defended more one way than the other"),
+                B.Panel(B.pair(D.burger(2.0), B.say_(r"$\times$", "#FF9F43"), B.pic("growth_line"), h=2.2, w=3.0, buff=0.6), r"hunger makes food worth more"),
+            ], tag=tag)
         self.clear_scene()

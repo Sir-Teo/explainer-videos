@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych31.common import *  # noqa: F403
 
 R_COL = [LOST, PERIOD, GOOD]
@@ -23,16 +26,6 @@ class Dementia(VoiceoverScene):
         self.clear_scene()
 
     def normal(self):
-        head = heading(r"Ageing is not dementia")
-        rows = rows_of([
-            (r"normal ageing: \ slower, \ more trouble finding a name, \ but daily life intact", AGE),
-            (r"dementia: \ a decline in memory or other thinking severe enough to disrupt independent daily life, "
-             r"\ caused by disease, \ most often Alzheimer's", LOST),
-            (r"in between: \ mild cognitive impairment, \ a decline beyond what age predicts, \ with daily life "
-             r"still managed; \ some progress, \ some do not", PERIOD),
-            (r"telling them apart is a measurement problem: \ a test score against norms for age and education, \ "
-             r"and a change against the person's own past", YOU),
-        ], 12.4, 25, 0.42).move_to([0, -0.3, 0])
         with self.voiceover(
             "First, a line that matters to every family. <bookmark mark='a'/> Normal ageing means slower thinking "
             "and more trouble finding a name, with daily life intact. <bookmark mark='b'/> Dementia is a decline in "
@@ -42,10 +35,13 @@ class Dementia(VoiceoverScene):
             "don't. <bookmark mark='d'/> Telling these apart is a measurement problem: a test score compared with "
             "norms for age and education, and a change compared with the person's own past."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("brain"), B.pic("two_paths"), h=2.6, w=3.6, buff=0.7), r"ageing is not dementia"),
+                B.Panel(B.pair(B.pic("clock"), B.bubble(r"\dots", "#FF7A7A", 60), h=2.6, w=3.6, buff=0.7), r"normal: slower, and names slip"),
+                B.Panel(B.pair(B.pic("brain"), B.pic("outage"), h=2.6, w=3.6, buff=0.7), r"dementia: a disease that ends daily independence"),
+                B.Panel(B.pair(B.pic("two_paths"), D.person(2.4), h=2.6, w=3.6, buff=0.7), r"in between: some progress, some don't"),
+                B.Panel(B.pair(B.pic("ruler"), B.pic("hist"), D.person(2.4), h=2.2, w=3.0, buff=0.6), r"against norms, and against your own past"),
+            ])
         self.clear_scene()
 
     def reserve(self):
@@ -91,23 +87,6 @@ class Dementia(VoiceoverScene):
 
     def fractions(self):
         d = load("reserve")
-        head = heading(r"Fourteen risk factors, \ and an attributable fraction")
-        eq = label(r"$\mathrm{PAF} = \dfrac{p\,(\mathrm{RR} - 1)}{1 + p\,(\mathrm{RR} - 1)}$", font_size=40)
-        eq.move_to([-3.4, 1.0, 0])
-        ex = label(rf"$p = 0.3, \ \mathrm{{RR}} = 1.9$: \ PAF $= {d['paf_example']:.2f}$", font_size=26, color=MODEL)
-        ex.next_to(eq, DOWN, buff=0.4)
-        comb = label(rf"$1 - \prod_i (1 - \mathrm{{PAF}}_i)$: \ 7, 7, 5, 5\% \ $\to$ \ "
-                     rf"{100 * d['paf_combined']:.0f}\%, \ not {100 * d['paf_sum']:.0f}\%", font_size=24, color=YOU)
-        comb.next_to(ex, DOWN, buff=0.4)
-        rows = rows_of([
-            (r"the 2024 Lancet Commission: \ 14 modifiable risk factors across life, \ from less education in "
-             r"childhood to untreated vision loss late in life, \ with hearing loss, \ high blood pressure, \ "
-             r"smoking, \ inactivity and high LDL cholesterol among them", WHITE),
-            (r"together, \ about 45\% of dementia potentially preventable; \ untreated hearing loss and high LDL "
-             r"about 7\% each", OLD),
-            (r"the fraction assumes each factor is a cause, \ and that removing it removes its risk; \ for most, "
-             r"\ the evidence is observational", LOST),
-        ], 5.6, 21, 0.36).move_to([3.6, -0.2, 0])
         tag = published_tag(r"Livingston et al.\ (2024)")
         with self.voiceover(
             "In 2024 a Lancet Commission listed fourteen modifiable risk factors for dementia. "
@@ -123,31 +102,17 @@ class Dementia(VoiceoverScene):
             f"{100 * d['paf_sum']:.0f}. <bookmark mark='e'/> And every fraction assumes the factor is a cause, and "
             "that removing it removes its risk. For most of these, the evidence is observational."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            vo.wait_until("a")
-            self.play(FadeIn(rows[0]))
-            vo.wait_until("b")
-            self.play(FadeIn(rows[1]))
-            vo.wait_until("c")
-            self.play(FadeIn(eq), FadeIn(ex))
-            vo.wait_until("d")
-            self.play(FadeIn(comb))
-            vo.wait_until("e")
-            self.play(FadeIn(rows[2]))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(B.named(B.pair(B.say_(r"14", "#5AC8FA")), r"risk factors", size=40), B.pic("brain"), buff=0.9), r"the 2024 Lancet Commission"),
+                B.Panel(B.pair(D.schoolhouse(), D.headset(2.0), B.pic("heart"), h=2.2, w=3.0, buff=0.6), r"from schooling to hearing to blood pressure"),
+                B.Panel(B.donut(0.45, "#4CD98A"), r"potentially preventable, it estimated"),
+                B.Panel(MathTex(r"\frac{p\,(RR-1)}{1+p\,(RR-1)}", font_size=130, color="#4CD98A"), r"the attributable fraction"),
+                B.Panel(MathTex(rf"7+7+5+5 \;\to\; {100 * d['paf_combined']:.0f}\%, \ \text{{not}}\ {100 * d['paf_sum']:.0f}\%", font_size=110, color="#B79CFF"), r"fractions multiply; they don't add"),
+                B.Panel(B.pair(B.pic("causal_graph"), B.say_("?", "#48D6C8"), h=2.6, w=3.6, buff=0.7), r"if each one is a cause"),
+            ], tag=tag)
         self.clear_scene()
 
     def trial(self):
-        head = heading(r"Testing prevention: \ FINGER")
-        rows = rows_of([
-            (r"Tiia Ngandu, \ Miia Kivipelto and colleagues, \ 2015: \ 1{,}260 Finns aged 60 to 77 at raised risk, "
-             r"\ randomized", WHITE),
-            (r"two years of diet advice, \ exercise, \ cognitive training and monitoring of heart risk, \ against "
-             r"general health advice", AGE),
-            (r"a battery of tests, \ in standard units: \ improved by 0.20 with the programme, \ 0.16 without: \ "
-             r"a small difference, \ in the right direction", GOOD),
-            (r"a randomized test of the Commission's logic: \ change several risks at once, \ and see whether "
-             r"thinking changes; \ dementia itself was not the outcome", YOU),
-        ], 12.4, 24, 0.4).move_to([0, -0.3, 0])
         tag = published_tag(r"Ngandu et al.\ (2015)")
         with self.voiceover(
             "Can prevention be tested? <bookmark mark='a'/> In the FINGER trial, Tiia Ngandu, Miia Kivipelto and "
@@ -159,25 +124,16 @@ class Dementia(VoiceoverScene):
             "risks at once and see whether thinking changes. Dementia itself, which takes longer, wasn't the "
             "outcome."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("shield_check"), B.pic("brain"), B.say_("?", "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"can prevention be tested?"),
+                B.Panel(B.row(B.pic("dice"), B.named(B.pair(B.say_(r"1{,}260", "#FF7A7A")), r"Finns, 60 to 77", size=40), buff=0.9), r"FINGER: randomized, at raised risk"),
+                B.Panel(B.pair(D.basket(2.2, tickers=("",) * 3), B.pic("dumbbell"), B.pic("puzzle"), B.pic("heart"), h=1.9, w=2.4), r"diet, exercise, training, heart checks"),
+                B.Panel(B.bars([(0.2, r"0.20", r"programme", "#B79CFF"), (0.16, r"0.16", r"advice", "#FF9F43")], width=1.5, buff=1.6, size=48), r"improvement, in standard units"),
+                B.Panel(B.pair(B.pic("calendar"), B.say_("?", "#FF9F43"), h=2.6, w=3.6, buff=0.7), r"dementia itself takes longer"),
+            ], tag=tag)
         self.clear_scene()
 
     def neurons(self):
-        head = heading(r"New neurons in the adult brain?")
-        rows = rows_of([
-            (r"Peter Eriksson, \ Fred Gage and colleagues, \ 1998: \ five cancer patients had been given a marker "
-             r"of dividing cells; \ after death, \ new neurons were found in the hippocampus", WHITE),
-            (r"Shawn Sorrells and colleagues, \ 2018: \ new neurons fell steeply through childhood, \ and none were "
-             r"detectable in adults", LOST),
-            (r"Maura Boldrini and colleagues, \ 2018, \ and Elena Moreno-Jim\'enez and colleagues, \ 2019: \ "
-             r"immature neurons in adults into their seventies and beyond", GOOD),
-            (r"much of the disagreement is method: \ how quickly tissue is preserved after death, \ and which "
-             r"markers count", PERIOD),
-            (r"so the popular promise, \ grow new neurons and stay young, \ rests on a contested finding", YOU),
-        ], 12.4, 24, 0.4).move_to([0, -0.3, 0])
         tag = published_tag(r"Eriksson et al.\ (1998); \ Sorrells et al.\ (2018); \ Boldrini et al.\ (2018)")
         with self.voiceover(
             "One last question about the ageing brain. Does it make new neurons? <bookmark mark='a'/> In 1998 Peter "
@@ -190,8 +146,12 @@ class Dementia(VoiceoverScene):
             "preserved after death, and which markers count. <bookmark mark='e'/> So the popular promise, grow new "
             "neurons and stay young, rests on a contested finding."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("neuron"), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"does an old brain make new neurons?"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"5", "#FF7A7A")), r"patients", size=40), B.pic("neuron"), buff=0.9), r"1998: new ones, in the hippocampus"),
+                B.Panel(B.pair(B.pic("decay"), B.crossed(B.pic("neuron")), h=2.6, w=3.6, buff=0.7), r"2018: none detectable in adults"),
+                B.Panel(B.row(B.pic("neuron"), B.named(B.pair(B.pic("calendar")), r"past 70", size=40), buff=0.9), r"same year: found into the seventies"),
+                B.Panel(B.pair(B.pic("clock"), D.vial(2.0), h=2.6, w=3.6, buff=0.7), r"how soon preserved, and which markers"),
+                B.Panel(B.pair(B.pic("megaphone"), B.say_("?", "#48D6C8"), h=2.6, w=3.6, buff=0.7), r"a popular promise on a contested finding"),
+            ], tag=tag)
         self.clear_scene()

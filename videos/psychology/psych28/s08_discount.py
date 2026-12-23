@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych28.common import *  # noqa: F403
 
 
@@ -149,16 +152,6 @@ class Discount(VoiceoverScene):
         self.clear_scene()
 
     def meaning(self):
-        head = heading(r"What a discount rate measures")
-        rows = rows_of([
-            (r"heroin users discounted more steeply than controls in 1999, \ and similar results followed for "
-             r"smoking, \ problem drinking and gambling: \ a candidate marker across disorders \ (Part 41)", EXTR),
-            (r"but a choice about money is also a judgment about the world: \ will the later payment really come? \ "
-             r"is money needed now?", WANT),
-            (r"discounting is fairly stable within a person over months, \ and also moves with circumstances", BODY),
-            (r"which is the question behind the next three chapters: \ is self-control a trait, \ a resource, \ or "
-             r"a sensible reading of one's world?", WHITE),
-        ], 12.2, 27, 0.42).move_to([0, -0.2, 0])
         tag = published_tag(r"Kirby, \ Petry \& Bickel (1999); \ Myerson, \ Green \& Warusawitharana (2001)")
         with self.voiceover(
             "What does your number measure? <bookmark mark='a'/> In 1999 Kris Kirby, Nancy Petry and Warren Bickel "
@@ -170,8 +163,11 @@ class Discount(VoiceoverScene):
             "also moves with circumstances. <bookmark mark='d'/> And that is the question behind the next three "
             "chapters. Is self-control a trait, a resource that runs down, or a sensible reading of one's world?"
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("decay"), D.coin_stack(4, 0.3), B.say_("?", "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"what does your number measure?"),
+                B.Panel(B.pair(D.vial(1.8), D.cigarette_pack(), D.bottle(1.8), B.pic("dice"), h=1.9, w=2.4), r"steeper with heroin, smoking, drinking, gambling"),
+                B.Panel(B.pair(D.coin_stack(4, 0.3), B.pic("calendar"), B.say_("?", "#4CD98A"), h=2.2, w=3.0, buff=0.6), r"will the later payment really come?"),
+                B.Panel(B.pair(B.pic("clock"), B.pic("two_paths"), h=2.6, w=3.6, buff=0.7), r"stable over months, and moved by circumstance"),
+                B.Panel(B.pair(B.pic("brain"), D.battery(), B.pic("eye"), h=2.2, w=3.0, buff=0.6), r"a trait, a resource, or a reading of the world?"),
+            ], tag=tag)
         self.clear_scene()

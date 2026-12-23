@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych31.common import *  # noqa: F403
 
 
@@ -139,17 +142,6 @@ class Intervention(VoiceoverScene):
         self.clear_scene()
 
     def abecedarian(self):
-        head = heading(r"Abecedarian: \ from infancy, \ to health at 35")
-        rows = rows_of([
-            (r"North Carolina, \ from 1972: \ 111 infants from poor families, \ randomized; \ the programme ran "
-             r"from the first months of life to age 5", WHITE),
-            (r"Frances Campbell and colleagues, \ 2014: \ medical examinations in the participants' mid-thirties",
-             CARE),
-            (r"treated men: \ mean systolic blood pressure 126, \ against 143 in the control men; \ one control man "
-             r"in four had the metabolic syndrome, \ no treated man did", GOOD),
-            (r"the samples were small, \ and the analysis used exact permutation tests for that reason; \ how a "
-             r"preschool would lower blood pressure thirty years later is not known", LOST),
-        ], 12.4, 24, 0.4).move_to([0, -0.3, 0])
         tag = published_tag(r"Campbell et al.\ (2014)")
         with self.voiceover(
             "The Abecedarian project started earlier still. <bookmark mark='a'/> In North Carolina, from 1972, a "
@@ -161,27 +153,16 @@ class Intervention(VoiceoverScene):
             "the analysis used exact permutation tests for that reason. And how a preschool would lower blood "
             "pressure thirty years later isn't known."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("cradle"), D.schoolhouse(), h=2.6, w=3.6, buff=0.7), r"Abecedarian started earlier still"),
+                B.Panel(B.row(B.pic("dice"), B.named(B.pair(B.say_(r"111", "#FF7A7A")), r"infants", size=40), B.named(B.pair(B.pic("calendar")), r"to age five", size=40), buff=0.9), r"randomized, from the first months of life"),
+                B.Panel(B.pair(D.stethoscope(2.2), B.pic("clipboard"), h=2.6, w=3.6, buff=0.7), r"thirty years later: a medical examination"),
+                B.Panel(B.bars([(126, r"126", r"treated", "#B79CFF"), (143, r"143", r"control", "#FF9F43")], width=1.5, buff=1.6, size=48), r"men's systolic blood pressure"),
+                B.Panel(B.pair(B.say_(r"$n$", "#FF9F43"), B.pic("shuffle"), B.say_("?", "#FF9F43"), h=2.2, w=3.0, buff=0.6), r"small samples, and nobody knows how"),
+            ], tag=tag)
         self.clear_scene()
 
     def word_gap(self):
-        head = heading(r"The thirty-million-word gap")
-        rows = rows_of([
-            (r"Betty Hart and Todd Risley, \ 1995: \ 42 Kansas families, \ one hour recorded each month for two "
-             r"and a half years", WHITE),
-            (r"children in professional families heard far more words than children in families on welfare; \ "
-             r"projected to age four, \ a gap of about 30 million words", CARE),
-            (r"one of the most cited findings in education, \ and the basis of programmes that coach parents to "
-             r"talk more", PERIOD),
-            (r"Douglas Sperry, \ Linda Sperry and Peggy Miller, \ 2019: \ 42 children in five American "
-             r"communities; \ counting the speech children overhear as well, \ the gap by income "
-             r"disappeared", COHORT),
-            (r"Jill Gilkerson and colleagues, \ 2017: \ 3{,}213 day-long automated recordings: \ lower-income "
-             r"children heard fewer adult words, \ with wide variation inside every group", AGE),
-        ], 12.4, 23, 0.34).move_to([0, -0.3, 0])
         tag = published_tag(r"Hart \& Risley (1995); \ Sperry et al.\ (2019); \ Gilkerson et al.\ (2017)")
         with self.voiceover(
             "A different kind of early-childhood finding started a movement. <bookmark mark='a'/> Betty Hart and "
@@ -195,10 +176,14 @@ class Intervention(VoiceoverScene):
             "2017 Jill Gilkerson and colleagues analysed over three thousand day-long automated recordings: "
             "lower-income children did hear fewer adult words, with wide variation inside every group."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("speech"), B.pic("cradle"), h=2.6, w=3.6, buff=0.7), r"a finding that started a movement"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"42", "#FF7A7A")), r"families", size=40), B.named(B.pair(B.pic("clock")), r"one hour a month", size=40), buff=0.9), r"two and a half years of recordings"),
+                B.Panel(B.pair(B.pic("bars_two"), B.say_(r"30{,}000{,}000", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"projected to age four: thirty million words"),
+                B.Panel(B.pair(B.pic("megaphone"), D.house(1.6), h=2.6, w=3.6, buff=0.7), r"the basis for coaching parents to talk"),
+                B.Panel(B.pair(D.headset(2.0), B.pic("speech"), B.pic("speech"), B.say_(r"$=$", "#FF9F43"), h=1.9, w=2.4), r"count overheard speech, and the gap went"),
+                B.Panel(B.pair(B.say_(r"$3{,}000+$", "#48D6C8"), B.pic("hist"), h=2.6, w=3.6, buff=0.7), r"day-long recordings: a gap, and wide variation"),
+            ], tag=tag)
         self.clear_scene()
 
     def one_hour(self):

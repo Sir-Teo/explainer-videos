@@ -37,17 +37,6 @@ class Outro(VoiceoverScene):
         end_screen(self)
 
     def your_forecast(self):
-        head = heading(r"Your forecast, \ checked")
-        rows = rows_of([
-            (r"in chapter ten you guessed how much happier a hoped-for event would make you, \ a month and a "
-             r"year later", YOU),
-            (r"if your year-later number was close to your month-later number, \ you forecast like most people: "
-             r"the impact bias", UNPL),
-            (r"the evidence says the event will matter, \ in the direction you expect, \ and for less long than "
-             r"you expect", COG),
-            (r"write the forecast down, \ and check it next year: \ it is the cheapest experiment in this series",
-             PLEAS),
-        ], 12.2, 26, 0.42).move_to([0, -0.2, 0])
         with self.voiceover(
             "First, your forecast. <bookmark mark='a'/> In chapter ten you guessed how much happier something you "
             "are hoping for would make you, a month later and a year later. <bookmark mark='b'/> If your year-later "
@@ -56,10 +45,13 @@ class Outro(VoiceoverScene):
             "less long than you expect. <bookmark mark='d'/> Write the forecast down, and check it next year. It's "
             "the cheapest experiment in this series."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("crystal"), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"your forecast, checked"),
+                B.Panel(B.pair(B.pic("heart"), B.pic("calendar"), B.pic("calendar"), h=2.2, w=3.0, buff=0.6), r"a month later, and a year later"),
+                B.Panel(B.bars([(1, "", r"a month later", "#FF7A7A"), (0.95, "", r"a year later", "#4CD98A")], width=1.5, size=48), r"close together? that's the impact bias"),
+                B.Panel(B.pair(B.pic("compass"), B.pic("decay"), h=2.6, w=3.6, buff=0.7), r"right direction, shorter than you expect"),
+                B.Panel(B.pair(B.pic("quill"), B.pic("calendar"), h=2.6, w=3.6, buff=0.7), r"write it down; check it next year"),
+            ])
         self.clear_scene()
 
     def recap(self):

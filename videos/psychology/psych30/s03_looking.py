@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych30.common import *  # noqa: F403
 
 
@@ -106,16 +109,6 @@ class Looking(VoiceoverScene):
         self.clear_scene()
 
     def voe(self):
-        head = heading(r"Violation of expectation")
-        rows = rows_of([
-            (r"show an event that is possible, \ and one that would be impossible if the infant knew some fact "
-             r"about the world", WHITE),
-            (r"if the infant looks longer at the impossible one, \ perhaps it expected otherwise", OBJ),
-            (r"the trouble: \ a longer look can mean surprise, \ novelty, \ familiarity, \ or simply more to look "
-             r"at; \ which way a preference points depends on how long the infant was familiarized", LOST),
-            (r"so looking studies need controls for each low-level difference, \ and the interpretation of a "
-             r"long look is always an inference", LOOK),
-        ], 12.2, 25, 0.4).move_to([0, -0.2, 0])
         with self.voiceover(
             "Looking also powers the most used design in infant cognition, violation of expectation. "
             "<bookmark mark='a'/> Show an event that is possible, and one that would be impossible if the infant "
@@ -127,10 +120,13 @@ class Looking(VoiceoverScene):
             "long look as knowledge is always an inference. This is Part 3's question, what does an instrument "
             "measure, in its hardest form."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("eye"), B.pic("explosion"), h=2.6, w=3.6, buff=0.7), r"violation of expectation"),
+                B.Panel(B.then(B.pair(B.say_(r"possible", "#FF7A7A")), B.pair(B.crossed(B.say_(r"impossible", "#FF7A7A")))), r"show one event of each kind"),
+                B.Panel(B.then(B.pair(B.pic("eye"), B.pic("clock")), B.pair(B.say_("?", "#4CD98A"))), r"a longer look: she expected otherwise?"),
+                B.Panel(B.pair(B.pic("explosion"), B.pic("light_bulb"), B.pic("heart"), B.say_("?", "#B79CFF"), h=1.9, w=2.4), r"surprise, or novelty, or the familiar"),
+                B.Panel(B.pair(D.scales(), B.pic("two_docs"), D.magnifier(), h=2.2, w=3.0, buff=0.6), r"a long look is only an inference"),
+            ])
         self.clear_scene()
 
     def goldilocks(self):

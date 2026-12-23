@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych31.common import *  # noqa: F403
 
 
@@ -133,15 +136,6 @@ class Clocks(VoiceoverScene):
         self.clear_scene()
 
     def assumptions(self):
-        head = heading(r"Every answer needs an assumption")
-        rows = rows_of([
-            (r"assume one clock does nothing: \ no period effect, \ say \ (the cohort-sequential design of the "
-             r"next chapter)", PERIOD),
-            (r"assume a shape: \ two neighbouring cohorts are equal, \ or effects are smooth", COHORT),
-            (r"replace a clock by its cause: \ years of schooling for cohort, \ unemployment for period", AGE),
-            (r"or measure within people, \ under a randomization: \ the lottery in Bucharest", GOOD),
-            (r"the data never choose: \ the assumption does, \ so it must be stated, \ and defended", YOU),
-        ], 12.2, 26, 0.42).move_to([0, -0.2, 0])
         with self.voiceover(
             "So every answer to an age, period or cohort question rests on an assumption from outside the data. "
             "<bookmark mark='a'/> You can assume one clock does nothing, for instance that there's no period effect. "
@@ -152,8 +146,12 @@ class Clocks(VoiceoverScene):
             "lottery did. <bookmark mark='e'/> The data never choose. The assumption does, so it has to be stated, "
             "and defended."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.then(B.pair(B.pic("clock"), B.pic("calendar"), B.pic("cradle"), h=1.7, w=2.2), B.pair(B.say_("?", "#5AC8FA"), h=1.7, w=2.2)), r"every answer needs an assumption"),
+                B.Panel(B.pair(B.crossed(B.pic("calendar")), h=3.2, w=6.0), r"one clock does nothing"),
+                B.Panel(B.pair(B.pic("two_trends"), B.say_(r"$=$", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"two neighbours equal, or a smooth shape"),
+                B.Panel(B.then(B.pair(B.pic("cradle")), B.pair(D.schoolhouse())), r"put a measured cause in a clock's place"),
+                B.Panel(B.pair(B.pic("dice"), D.person(2.4), h=2.6, w=3.6, buff=0.7), r"or randomize, and follow the same people"),
+                B.Panel(B.pair(B.table_(3.2, 2.4), B.say_(r"$\neq$", "#48D6C8"), B.pic("light_bulb"), h=2.2, w=3.0, buff=0.6), r"the data never choose: say it, defend it"),
+            ])
         self.clear_scene()

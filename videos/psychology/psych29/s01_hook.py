@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych29.common import *  # noqa: F403
 from explainer.chapter_art import title_art
 
@@ -86,14 +89,6 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def question(self):
-        head = heading(r"Today: \ what is an emotion?")
-        rows = rows_of([
-            (r"the body and the label: \ James, \ Cannon, \ adrenaline and a rickety bridge", BODY),
-            (r"faces: \ six basic emotions, \ and what happens without a list to choose from", FACE),
-            (r"a map of feelings recovered from 1962 data, \ and from you", PLEAS),
-            (r"a pen in the teeth, \ seventeen laboratories, \ and 286 effect sizes", COG),
-            (r"appraisal, \ fear circuits, \ forecasting, \ money, \ and a ratio that was withdrawn", FEAR),
-        ], 12.6, 27, 0.4).move_to([0, -0.3, 0])
         with self.voiceover(
             "So: what is an emotion, and where does it come from? <bookmark mark='a'/> We'll start with the body "
             "and the label: James, his critic Walter Cannon, an injection of adrenaline, and a rickety bridge. "
@@ -104,10 +99,14 @@ class Hook(VoiceoverScene):
             "fear in the brain, how badly we forecast our own feelings, what money does for happiness, and a magic "
             "number that was withdrawn."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("heart"), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"what is an emotion?"),
+                B.Panel(B.pair(B.pic("heart"), D.vial(2.0), B.pic("span"), h=2.2, w=3.0, buff=0.6), r"the body, the label, a rickety bridge"),
+                B.Panel(B.pair(B.pic("mask"), B.pic("four_cards"), h=2.6, w=3.6, buff=0.7), r"six universal faces, or a list of six?"),
+                B.Panel(B.pic("map_dots"), r"a map of feelings, from 1962 and from you"),
+                B.Panel(B.row(B.pic("quill"), B.named(B.pair(B.say_(r"17", "#FF9F43")), r"laboratories", size=40), B.named(B.pair(B.say_(r"286", "#FF9F43")), r"effect sizes", size=40), buff=0.9), r"a pen held in the teeth"),
+                B.Panel(B.pair(B.pic("brain"), B.pic("crystal"), D.coin_stack(5, 0.3), B.say_(r"2.9013", "#48D6C8"), h=1.9, w=2.4), r"fear, forecasts, money, a magic number"),
+            ])
         self.clear_scene()
 
     def part(self):

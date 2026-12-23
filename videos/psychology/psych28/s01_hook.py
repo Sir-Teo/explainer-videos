@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych28.common import *  # noqa: F403
 from explainer.chapter_art import title_art
 
@@ -152,14 +155,6 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def question(self):
-        head = heading(r"Today: \ why do anything at all?")
-        rows = rows_of([
-            (r"drives as control loops: \ a thermostat, \ hunger, \ and why diets are regained", BODY),
-            (r"curiosity, \ arousal, \ and a law that was not one", INTR),
-            (r"wanting is not liking: \ dopamine, \ and a cue that changes value without being relearned", WANT),
-            (r"rewards that undermine, \ goals that work, \ and your own discount curve", EXTR),
-            (r"self-control: \ the depletion story, \ the marshmallow test, \ grit, \ and effort as a cost", CTRL),
-        ], 12.6, 27, 0.4).move_to([0, -0.3, 0])
         with self.voiceover(
             "So: why does anything do anything at all? <bookmark mark='a'/> We'll start where the body starts, with "
             "drives as control loops: a thermostat, hunger, and why weight lost on a diet comes back. "
@@ -170,10 +165,14 @@ class Hook(VoiceoverScene):
             "<bookmark mark='e'/> And finally self-control, where several of psychology's most famous findings did "
             "not survive: ego depletion, the marshmallow test, grit, and what effort costs."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.then(B.pair(D.person(2.4)), B.pair(B.say_("?", "#5AC8FA"))), r"why do anything at all?"),
+                B.Panel(B.pair(B.pic("thermometer"), B.pic("repeat"), D.burger(2.0), h=2.2, w=3.0, buff=0.6), r"drives as control loops"),
+                B.Panel(B.pair(B.pic("puzzle"), B.pic("light_bulb"), B.pic("laffer"), h=2.2, w=3.0, buff=0.6), r"curiosity, play, a law that never was"),
+                B.Panel(B.pair(B.pic("heart"), B.say_(r"$\neq$", "#B79CFF"), B.pic("hand"), h=2.2, w=3.0, buff=0.6), r"liking is not wanting"),
+                B.Panel(B.pair(D.trophy(2.0), B.pic("target"), B.pic("hourglass"), h=2.2, w=3.0, buff=0.6), r"rewards, goals, your own patience"),
+                B.Panel(B.pair(B.pic("marshmallow"), B.pic("outage"), h=2.6, w=3.6, buff=0.7), r"famous findings that did not survive"),
+            ])
         self.clear_scene()
 
     def part(self):

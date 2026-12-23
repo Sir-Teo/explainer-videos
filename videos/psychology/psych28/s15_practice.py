@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych28.common import *  # noqa: F403
 
 
@@ -20,18 +23,6 @@ class Practice(VoiceoverScene):
         self.clear_scene()
 
     def incentives(self):
-        head = heading(r"Incentives that backfire, \ and ones that work")
-        rows = rows_of([
-            (r"Gneezy and Rustichini, \ 2000: \ ten day-care centres in Israel; \ six introduce a small fine for "
-             r"parents who arrive late", WHITE),
-            (r"late arrivals rose, \ and stayed high after the fine was removed: \ a moral obligation had become a "
-             r"price", LOST),
-            (r"incentives that work are large enough to matter, \ immediate, \ and attached to the behaviour "
-             r"itself: \ cash for verified quitting in smoking-cessation trials", INTR),
-            (r"gamification: \ points and badges change what people do while they last, \ and can teach that "
-             r"the activity is only worth doing for points \ (chapter five)", EXTR),
-            (r"incentive design at work: \ Part 53", MODEL),
-        ], 12.2, 25, 0.38).move_to([0, -0.2, 0])
         tag = published_tag(r"Gneezy \& Rustichini (2000)")
         with self.voiceover(
             "Motivation is applied everywhere, often by people who've never read the research. "
@@ -45,25 +36,18 @@ class Practice(VoiceoverScene):
             "activity is only worth doing for points. <bookmark mark='e'/> Incentive design at work returns in "
             "Part 53."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(D.coin_stack(4, 0.3), B.pic("megaphone"), h=2.6, w=3.6, buff=0.7), r"applied everywhere, often without the research"),
+                B.Panel(B.then(B.pair(B.pic("clock"), B.pic("cradle")), B.pair(D.coin_stack(2, 0.3))), r"2000: a small fine for late pick-ups"),
+                B.Panel(B.pair(B.pic("clock"), B.pic("clock"), B.pic("clock"), B.pic("growth_line"), h=1.9, w=2.4), r"late arrivals went up, and stayed up"),
+                B.Panel(B.pair(D.coin_stack(6, 0.3), B.crossed(D.cigarette_pack()), h=2.6, w=3.6, buff=0.7), r"large, immediate, tied to the act: it can work"),
+                B.Panel(B.pair(D.phone(2.2), D.trophy(1.8), h=2.6, w=3.6, buff=0.7), r"points and streaks work while they last"),
+                B.Panel(B.pair(D.briefcase(), h=3.2, w=6.0), r"incentives at work: Part 53"),
+            ], tag=tag)
         self.clear_scene()
 
     def weight(self):
         d = load("weight")
-        head = heading(r"Weight-loss programmes, \ read as control")
-        rows = rows_of([
-            (r"the static rule overpromises: \ planners now use dynamic models of the loop, \ like Hall and "
-             r"colleagues' \ (chapter two)", BODY),
-            (rf"in the loop, \ a lasting change of intake moves weight to a new settling point, \ with a time "
-             rf"constant near a year: \ {d['settle_tau']:.0f} days in Psyche's version", WHITE),
-            (r"most diets lose weight for six months and regain over the next few years; \ the defended set point "
-             r"is one reason", LOST),
-            (r"what lasts is what changes the loop for good: \ the food around a person, \ habits, \ and, \ for "
-             r"some, \ drugs that act on the hunger signals themselves", INTR),
-        ], 12.2, 26, 0.42).move_to([0, -0.2, 0])
         tag = published_tag(r"Hall et al.\ (2011)")
         with self.voiceover(
             "Weight-loss programmes are motivation meeting control theory. <bookmark mark='a'/> The static rule "
@@ -76,24 +60,16 @@ class Practice(VoiceoverScene):
             "and, for some, drugs that act on the hunger signals themselves, which is the newest chapter of this "
             "story."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("weights"), B.pic("repeat"), h=2.6, w=3.6, buff=0.7), r"weight loss as a control problem"),
+                B.Panel(B.then(B.pair(B.crossed(B.pic("ruler"))), B.pair(B.pic("decay"))), r"plan with the loop, not a straight line"),
+                B.Panel(B.row(B.pic("decay"), B.named(B.pair(B.say_(rf"{d['settle_tau']:.0f}", "#4CD98A")), r"days", size=40), buff=0.9), r"a lasting change settles in about a year"),
+                B.Panel(B.pair(B.pic("u_curve"), B.pic("calendar"), h=2.6, w=3.6, buff=0.7), r"down for six months, then back"),
+                B.Panel(B.pair(D.burger(1.8), B.pic("repeat"), D.insulin_pen(2.4), h=2.2, w=3.0, buff=0.6), r"what lasts changes the loop itself"),
+            ], tag=tag)
         self.clear_scene()
 
     def habits(self):
-        head = heading(r"Habits: \ motivation you no longer need")
-        rows = rows_of([
-            (r"Lally and colleagues, \ 2010: \ volunteers chose a new daily habit, \ such as a walk or a glass of "
-             r"water, \ and rated how automatic it felt each day", WHITE),
-            (r"automaticity rose and levelled off, \ on average after a couple of months, \ with enormous variation "
-             r"between people and habits", INTR),
-            (r"a habit is an action triggered by a cue, \ no longer by its goal: \ Part 17's model-free values, "
-             r"\ and the if-then plans of chapter six", BODY),
-            (r"habit apps work best when they fix the cue and the moment; \ streaks and rewards help while they "
-             r"last", EXTR),
-        ], 12.2, 26, 0.42).move_to([0, -0.2, 0])
         tag = published_tag(r"Lally, \ van Jaarsveld, \ Potts \& Wardle (2010)")
         with self.voiceover(
             "And the last application is a way to need motivation less. <bookmark mark='a'/> In 2010 Phillippa "
@@ -104,8 +80,11 @@ class Practice(VoiceoverScene):
             "Part 17's cached, model-free values, and the if-then plans of chapter six. <bookmark mark='d'/> Habit "
             "apps work best when they fix the cue and the moment. Streaks and rewards help, for as long as they last."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("repeat"), B.crossed(B.pic("dumbbell")), h=2.6, w=3.6, buff=0.7), r"a way to need motivation less"),
+                B.Panel(B.pair(D.bottle(1.8), B.pic("calendar"), B.pic("clipboard"), h=2.2, w=3.0, buff=0.6), r"one new habit, rated every day"),
+                B.Panel(B.row(B.pic("plateau"), B.named(B.pair(B.pic("calendar")), r"a couple of months", size=40), buff=0.9), r"it rose, and levelled off"),
+                B.Panel(B.then(B.pair(B.pic("bell_ring")), B.pair(D.sneaker(2.2))), r"a cue, not a goal, sets it off"),
+                B.Panel(B.pair(D.phone(2.2), B.pic("bell_ring"), B.pic("clock"), h=2.2, w=3.0, buff=0.6), r"fix the cue and the moment"),
+            ], tag=tag)
         self.clear_scene()

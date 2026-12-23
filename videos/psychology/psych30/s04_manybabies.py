@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych30.common import *  # noqa: F403
 
 METHOD_COL = {"Central fixation": LOOK, "Eye tracking": MIND, "HPP": OBJ}
@@ -22,15 +25,6 @@ class ManyBabies(VoiceoverScene):
         self.clear_scene()
 
     def problem(self):
-        head = heading(r"Why infant studies are fragile")
-        rows = rows_of([
-            (r"infants are hard to recruit and often fuss out: \ a typical study had a few dozen", LOST),
-            (r"so a single study's estimate is noisy, \ and published ones are a filtered sample \ (Part 4)", LOST),
-            (r"ManyBabies: \ a consortium of laboratories that agree a protocol in advance and all run it", NUM),
-            (r"its first target: \ do infants prefer infant-directed speech, \ the sing-song way adults talk to "
-             r"babies, \ to adult-directed speech?", WHITE),
-            (r"chosen because it was thought robust: \ a test of the method, \ not of a fragile claim", LOOK),
-        ], 12.2, 25, 0.4).move_to([0, -0.2, 0])
         tag = published_tag(r"ManyBabies Consortium (2020)")
         with self.voiceover(
             "Before trusting looking times, ask how well they replicate. <bookmark mark='a'/> Infants are hard to "
@@ -42,10 +36,14 @@ class ManyBabies(VoiceoverScene):
             "<bookmark mark='e'/> It was chosen because it was thought robust. This was a test of the method, not "
             "of a fragile claim."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(D.flask(), B.pic("cradle"), B.say_("?", "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"how well do looking times replicate?"),
+                B.Panel(B.people(12, "#FFB3C7", 1.0, cols=6, lit=range(8)), r"hard to recruit, and many fuss out"),
+                B.Panel(B.pair(B.pic("funnel"), B.pic("two_docs"), h=2.6, w=3.6, buff=0.7), r"noisy studies, then a filtered sample"),
+                B.Panel(B.then(B.pair(D.flask(), D.flask(), D.flask(), h=1.7, w=2.2), B.pair(B.pic("clipboard"), h=1.7, w=2.2)), r"many laboratories, one protocol"),
+                B.Panel(B.pair(B.pic("cradle"), B.pic("megaphone"), h=2.6, w=3.6, buff=0.7), r"do infants prefer sing-song speech?"),
+                B.Panel(B.pair(B.pic("target"), B.pic("clipboard"), B.pic("shield_check"), h=2.2, w=3.0, buff=0.6), r"a test of the method itself"),
+            ], tag=tag)
         self.clear_scene()
 
     def forest(self):

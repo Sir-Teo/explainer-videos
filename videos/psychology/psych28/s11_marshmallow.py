@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych28.common import *  # noqa: F403
 
 
@@ -113,16 +116,6 @@ class Marshmallow(VoiceoverScene):
         self.clear_scene()
 
     def reliable(self):
-        head = heading(r"Waiting is a bet on the world")
-        rows = rows_of([
-            (r"Kidd, \ Palmeri and Aslin, \ 2013: \ before the marshmallow, \ the experimenter promises children "
-             r"better art supplies, \ and either brings them or comes back saying there are none", WHITE),
-            (r"children who had met a reliable adult waited about four times as long as those who had met an "
-             r"unreliable one", INTR),
-            (r"a child who expects the promise to be broken is not failing at self-control; \ they are reading "
-             r"their world", WANT),
-            (r"which raises the question: \ when is giving up the rational thing to do?", MODEL),
-        ], 12.2, 27, 0.42).move_to([0, -0.2, 0])
         tag = published_tag(r"Kidd, \ Palmeri \& Aslin (2013)")
         with self.voiceover(
             "There is a second reason to doubt that waiting measures a trait. <bookmark mark='a'/> In 2013 Celeste "
@@ -134,10 +127,13 @@ class Marshmallow(VoiceoverScene):
             "They're reading their world correctly. <bookmark mark='d'/> Which raises a sharper question: when is "
             "giving up the rational thing to do?"
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("marshmallow"), D.scales(), h=2.6, w=3.6, buff=0.7), r"is waiting a trait?"),
+                B.Panel(B.then(B.pair(B.pic("hand")), B.row(B.named(B.pair(D.parcel(1.8, "#F6C453")), r"kept", size=40), B.named(B.pair(B.crossed(D.parcel(1.8, "#F6C453"))), r"broken", size=40))), r"first, a promise kept, or broken"),
+                B.Panel(B.bars([(4, r"$\times 4$", r"reliable adult", "#4CD98A"), (1, r"$\times 1$", r"unreliable", "#FF7A7A")], width=1.5, buff=1.8, size=48), r"how long the children waited (times)"),
+                B.Panel(B.pair(B.pic("eye"), B.pic("world"), B.pic("shield_check"), h=2.2, w=3.0, buff=0.6), r"they were reading their world correctly"),
+                B.Panel(B.pair(B.pic("hourglass"), B.say_("?", "#FF9F43"), h=2.6, w=3.6, buff=0.7), r"when is giving up the rational thing?"),
+            ], tag=tag)
         self.clear_scene()
 
     def waiting(self):

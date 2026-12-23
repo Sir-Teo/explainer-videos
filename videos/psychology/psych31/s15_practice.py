@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych31.common import *  # noqa: F403
 
 
@@ -92,16 +95,6 @@ class Practice(VoiceoverScene):
         self.clear_scene()
 
     def screening(self):
-        head = heading(r"Later life: \ screening, \ driving and work")
-        rows = rows_of([
-            (r"short cognitive screens in the clinic: \ a score against a threshold, \ with Part 12's hits and "
-             r"false alarms; \ norms must match age and education, \ or the poorly schooled are flagged", AGE),
-            (r"a positive screen starts an assessment, \ not a diagnosis; \ the best evidence is change against "
-             r"the person's own past", GOOD),
-            (r"driving and work: \ some rules use a birthday, \ such as the international upper age of 65 for "
-             r"airline pilots; \ others test function, \ which ageing affects very unequally", PERIOD),
-            (r"chapter two's lesson for policy: \ average curves are made of very different lives", YOU),
-        ], 12.4, 24, 0.4).move_to([0, -0.3, 0])
         with self.voiceover(
             "At the other end of life, the same issues return. <bookmark mark='a'/> Short cognitive screens in "
             "the clinic set a score against a threshold, with Part 12's hits and false alarms. The norms must match "
@@ -112,8 +105,11 @@ class Practice(VoiceoverScene):
             "<bookmark mark='d'/> That's chapter two's lesson for policy: average curves are made of very different "
             "lives."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.stethoscope(2.2), D.car(2.6), h=2.6, w=3.6, buff=0.7), r"later life: screening, driving, work"),
+                B.Panel(B.pair(B.pic("clipboard"), B.pic("target"), D.schoolhouse(), h=2.2, w=3.0, buff=0.6), r"norms must match age and education"),
+                B.Panel(B.then(B.pair(D.magnifier()), B.pair(B.crossed(D.gavel()))), r"a positive screen is a start, not a verdict"),
+                B.Panel(B.row(D.plane(3.4), B.named(B.pair(B.say_(r"65", "#B79CFF")), r"by birthday", size=40), B.named(B.pair(B.pic("gauge_face")), r"by function", size=40), buff=0.9), r"rules by birthday, or by function?"),
+                B.Panel(B.pair(B.pic("spaghetti"), B.pic("hist"), h=2.6, w=3.6, buff=0.7), r"average curves hide very different lives"),
+            ])
         self.clear_scene()

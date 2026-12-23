@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych29.common import *  # noqa: F403
 
 SIX = [(r"happiness", 0.9, 0.35), (r"sadness", -0.8, -0.4), (r"anger", -0.85, 0.55), (r"fear", -0.6, 0.85),
@@ -93,21 +96,6 @@ class Faces(VoiceoverScene):
         self.clear_scene()
 
     def method(self):
-        head = heading(r"What the method adds")
-        forced = VGroup(label(r"forced choice", font_size=24, color=COG),
-                        wrapped_label(r"one face, \ six words: \ which is it?", 4.6, 21, WHITE)).arrange(DOWN, buff=0.2)
-        free = VGroup(label(r"free response", font_size=24, color=FACE),
-                      wrapped_label(r"one face: \ what is this person feeling? \ or sort the faces into piles, \ "
-                                    r"no words given", 4.6, 21, WHITE)).arrange(DOWN, buff=0.2)
-        VGroup(forced, free).arrange(RIGHT, buff=1.2).move_to([0, 1.5, 0])
-        rows = rows_of([
-            (r"James Russell, \ 1994: \ forced choice among a few labels inflates agreement; \ by elimination, "
-             r"\ a face that is not happy is narrowed to five", COG),
-            (r"Maria Gendron and colleagues, \ 2014: \ Himba villagers in Namibia, \ sorting 36 faces freely, \ "
-             r"did not make the six piles; \ given emotion words, \ they came closer", FACE),
-            (r"agreement is real, \ and above chance; \ how much of it is in the face, \ and how much in the task, "
-             r"\ is the question", WHITE),
-        ], 12.2, 24, 0.38).move_to([0, -1.5, 0])
         tag = published_tag(r"Russell (1994); \ Gendron et al.\ (2014)")
         with self.voiceover(
             "Then critics looked at the method. <bookmark mark='a'/> Most studies used forced choice: one face, six "
@@ -119,12 +107,13 @@ class Faces(VoiceoverScene):
             "<bookmark mark='d'/> The agreement is real, and above chance. How much of it is in the face, and how "
             "much in the task, is the question."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            vo.wait_until("a")
-            self.play(FadeIn(forced), FadeIn(free))
-            for m, r in zip("bcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("mask"), D.magnifier(), h=2.6, w=3.6, buff=0.7), r"then critics looked at the method"),
+                B.Panel(B.row(B.pic("mask"), B.named(B.pair(B.pic("clipboard")), r"six words", size=40), B.say_(r"or", "#FF7A7A"), B.named(B.pair(B.pic("speech")), r"your words", size=40), buff=0.9), r"pick from a list, or say what you see"),
+                B.Panel(B.then(B.pair(B.crossed(B.pic("exam"))), B.pair(B.say_(r"5", "#4CD98A"))), r"strike out one, and five are left"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"36", "#B79CFF")), r"faces", size=40), B.pic("shuffle"), B.crossed(B.say_(r"6", "#B79CFF")), buff=0.9), r"Himba sorters did not make six piles"),
+                B.Panel(B.pair(B.pic("mask"), D.scales(), B.pic("clipboard"), h=2.2, w=3.0, buff=0.6), r"how much is in the face, how much in the task?"),
+            ], tag=tag)
         self.clear_scene()
 
     def review(self):

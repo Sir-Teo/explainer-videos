@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych31.common import *  # noqa: F403
 
 
@@ -20,17 +23,6 @@ class Frontier(VoiceoverScene):
         self.clear_scene()
 
     def cohorts(self):
-        head = heading(r"Following ten thousand children")
-        rows = rows_of([
-            (r"the Adolescent Brain Cognitive Development study: \ 11{,}880 children aged 9 and 10 invited at 21 "
-             r"sites in the United States, \ followed into adulthood with repeated brain scans, \ tests and "
-             r"interviews", WHITE),
-            (r"its data are shared with researchers, \ and its size answers Part 8's warning: \ links between brain "
-             r"and behaviour are small, \ and need thousands of people", AGE),
-            (r"but a cohort is still a cohort: \ every finding is about children born around 2007, \ growing up in "
-             r"their period", COHORT),
-            (r"and it is observational: \ a correlation in ten thousand children is precise, \ not causal", LOST),
-        ], 12.4, 24, 0.4).move_to([0, -0.3, 0])
         tag = published_tag(r"Casey et al.\ (2018)")
         with self.voiceover(
             "Three frontiers. The first is scale. <bookmark mark='a'/> The Adolescent Brain Cognitive Development "
@@ -42,10 +34,13 @@ class Frontier(VoiceoverScene):
             "growing up in their period. <bookmark mark='d'/> And it's observational. A correlation in ten "
             "thousand children is precise, not causal."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("world"), B.people(5, "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"the first frontier: scale"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"11{,}880", "#FF7A7A")), r"children", size=40), D.scanner(2.2), buff=0.9), r"the ABCD study: followed into adulthood"),
+                B.Panel(B.pair(B.pic("brain"), B.pic("scatter"), h=2.6, w=3.6, buff=0.7), r"small links need thousands of people"),
+                B.Panel(B.named(B.pair(B.pic("calendar"), h=2.9, w=5.0), r"born around 2007", size=40), r"still one cohort, in one period"),
+                B.Panel(B.pair(B.pic("target"), B.say_(r"$\neq$", "#FF9F43"), B.pic("dominoes"), h=2.2, w=3.0, buff=0.6), r"precise is not causal"),
+            ], tag=tag)
         self.clear_scene()
 
     def causes(self):
@@ -83,17 +78,6 @@ class Frontier(VoiceoverScene):
         self.clear_scene()
 
     def ageing(self):
-        head = heading(r"Measuring, \ and changing, \ ageing")
-        rows = rows_of([
-            (r"ageing clocks: \ patterns of chemical marks on DNA, \ first shown by Steve Horvath in 2013, \ "
-             r"predict chronological age closely; \ the gap between the two is studied as biological ageing", AGE),
-            (r"the open question: \ does a clock measure ageing, \ or only correlate with it? \ Part 3's validity "
-             r"question, \ in a new instrument", LOST),
-            (r"multidomain trials like FINGER are now run in many countries with a shared design, \ so that their "
-             r"results can be pooled", GOOD),
-            (r"the outcome that matters, \ dementia, \ takes many years to observe: \ trials must use earlier "
-             r"measures, \ and those must be validated against it", YOU),
-        ], 12.4, 24, 0.4).move_to([0, -0.3, 0])
         with self.voiceover(
             "The third frontier is ageing itself. <bookmark mark='a'/> Ageing clocks use patterns of chemical marks "
             "on DNA. First shown by Steve Horvath in 2013, they predict chronological age closely, and the gap "
@@ -103,23 +87,16 @@ class Frontier(VoiceoverScene):
             "so that their results can be pooled. <bookmark mark='d'/> And the outcome that matters, dementia, takes "
             "many years to observe, so trials use earlier measures, which must themselves be validated against it."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("clock"), B.pic("heart"), h=2.6, w=3.6, buff=0.7), r"the third frontier: ageing itself"),
+                B.Panel(B.pair(B.pic("helix"), B.pic("clock"), h=2.6, w=3.6, buff=0.7), r"clocks read from marks on DNA"),
+                B.Panel(B.pair(B.pic("clock"), B.say_("?", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"do they measure ageing, or go along with it?"),
+                B.Panel(B.then(B.pair(B.pic("world")), B.pair(B.pic("forest"))), r"many countries, one shared design"),
+                B.Panel(B.then(B.pair(B.pic("calendar")), B.pair(B.pic("brain"))), r"the outcome that matters takes years"),
+            ])
         self.clear_scene()
 
     def open_(self):
-        head = heading(r"Open questions")
-        rows = rows_of([
-            (r"which early experiences open or close windows in people, \ and which only seem to because of who "
-             r"receives them?", CHILD),
-            (r"can the effects of early programmes be predicted from what changes first, \ or only seen decades "
-             r"later?", CARE),
-            (r"how much of cognitive ageing is the passage of time, \ and how much the diseases that come with "
-             r"it?", OLD),
-            (r"what is the Flynn effect made of, \ and what is reversing it?", COHORT),
-        ], 12.4, 26, 0.45).move_to([0, -0.2, 0])
         with self.voiceover(
             "Four open questions. <bookmark mark='a'/> Which early experiences open or close windows in people, and "
             "which only seem to, because of who receives them? <bookmark mark='b'/> Can the effects of early "
@@ -127,8 +104,11 @@ class Frontier(VoiceoverScene):
             "much of cognitive ageing is the passage of time, and how much the diseases that come with it? "
             "<bookmark mark='d'/> And what is the Flynn effect made of, and what is reversing it?"
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.say_(r"4", "#5AC8FA"), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"four open questions"),
+                B.Panel(B.pair(B.pic("door"), B.pic("cradle"), B.say_("?", "#FF7A7A"), h=2.2, w=3.0, buff=0.6), r"which windows are real?"),
+                B.Panel(B.then(B.pair(D.schoolhouse()), B.pair(B.pic("crystal"))), r"can a programme's effects be foreseen?"),
+                B.Panel(B.pair(B.pic("hourglass"), B.pic("cell_virus"), B.say_("?", "#B79CFF"), h=2.2, w=3.0, buff=0.6), r"time itself, or its diseases?"),
+                B.Panel(B.pair(B.pic("growth_line"), B.pic("decay"), B.say_("?", "#FF9F43"), h=2.2, w=3.0, buff=0.6), r"what made scores rise, and fall?"),
+            ])
         self.clear_scene()

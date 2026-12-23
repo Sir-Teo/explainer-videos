@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych28.common import *  # noqa: F403
 
 
@@ -22,19 +25,6 @@ class Grit(VoiceoverScene):
     def grit(self):
         a = archive.CREDE_2017.data
         people = f"{a['people']:,}"
-        head = heading(r"Grit")
-        rows = rows_of([
-            (r"Duckworth, \ Peterson, \ Matthews and Kelly, \ 2007: \ grit, \ perseverance and passion for long-term "
-             r"goals, \ measured by a short questionnaire", WHITE),
-            (r"grittier cadets were likelier to finish their first summer at West Point; \ grittier children went "
-             r"further in a national spelling bee", INTR),
-            (r"a best-selling book, \ and grit in school curricula", EXTR),
-            (rf"Cred\'e, \ Tynan and Harms, \ 2017: \ {a['samples']} samples, \ {num(a['people'])} people; \ grit "
-             rf"and academic performance $\rho = {a['grit_academic_performance']['rho']:.2f}$", WANT),
-            (rf"and grit against conscientiousness, \ corrected for unreliability: \ "
-             rf"$\rho = {a['grit_conscientiousness']['rho']:.2f}$, \ nearly the same trait under a new name \ "
-             r"(Part 3)", LOST),
-        ], 12.2, 25, 0.38).move_to([0, -0.2, 0])
         tag = published_tag(r"Duckworth et al.\ (2007); \ Cred\'e, \ Tynan \& Harms (2017)")
         with self.voiceover(
             "If self-control isn't a fuel, perhaps it's a trait. <bookmark mark='a'/> In 2007 Angela Duckworth, "
@@ -49,10 +39,14 @@ class Grit(VoiceoverScene):
             f"unreliability, was {a['grit_conscientiousness']['rho']:.2f}. That's nearly the same trait under a "
             "new name, the jingle-jangle problem from Part 3."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("steps"), D.person(2.4), h=2.6, w=3.6, buff=0.7), r"if not a fuel, a trait?"),
+                B.Panel(B.pair(B.pic("clipboard"), B.say_(r"2007", "#FF7A7A"), h=2.6, w=3.6, buff=0.7), r"grit: perseverance and passion"),
+                B.Panel(B.pair(B.pic("army_tank"), D.trophy(2.0), h=2.6, w=3.6, buff=0.7), r"cadets stayed, spellers went further"),
+                B.Panel(B.pair(D.book(), D.schoolhouse(), h=2.6, w=3.6, buff=0.7), r"a best-seller, then a curriculum"),
+                B.Panel(B.pair(B.pic("forest"), B.say_(rf"$\rho = {a['grit_academic_performance']['rho']:.2f}$", "#FF9F43"), h=2.6, w=3.6, buff=0.7), r"with grades: real, and modest"),
+                B.Panel(B.row(B.named(B.pair(D.person(2.4)), r"grit", size=40), B.say_(r"$\approx$", "#48D6C8"), B.named(B.pair(D.person(2.4)), r"conscientious", size=40), B.say_(rf"$\rho = {a['grit_conscientiousness']['rho']:.2f}$", "#48D6C8"), buff=0.9), r"nearly the same trait, renamed"),
+            ], tag=tag)
         self.clear_scene()
 
     def increment(self):
@@ -109,18 +103,6 @@ class Grit(VoiceoverScene):
         self.clear_scene()
 
     def mindset(self):
-        head = heading(r"Growth mindset")
-        rows = rows_of([
-            (r"Dweck: \ students who believe ability can grow \ (a growth mindset) \ respond to failure by trying "
-             r"harder; \ those who believe it is fixed give up", WHITE),
-            (r"Sisk and colleagues, \ 2018: \ two meta-analyses; \ mindset and achievement correlate weakly, \ about "
-             r"a tenth, \ and interventions have very small average effects", LOST),
-            (r"Yeager and colleagues, \ 2019: \ a short online lesson given to a national sample of US ninth "
-             r"graders, \ registered in advance; \ a small rise in grades among lower-achieving students, \ little "
-             r"for the rest", INTR),
-            (r"the pattern of this part: \ a real effect, \ smaller than the story, \ concentrated in some people "
-             r"and places \ (continued in Part 54)", MODEL),
-        ], 12.2, 25, 0.4).move_to([0, -0.2, 0])
         tag = published_tag(r"Dweck (2006); \ Sisk et al.\ (2018); \ Yeager et al.\ (2019)")
         with self.voiceover(
             "A related idea is about belief rather than trait. <bookmark mark='a'/> Carol Dweck proposed that "
@@ -133,8 +115,11 @@ class Grit(VoiceoverScene):
             "<bookmark mark='d'/> That's the pattern of this whole part: a real effect, smaller than the story told "
             "about it, and concentrated in some people and places. Part 54 continues it, in schools."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("brain"), B.pic("growth_line"), h=2.6, w=3.6, buff=0.7), r"a related idea, about belief"),
+                B.Panel(B.then(B.pair(B.pic("chain_break")), B.row(B.named(B.pair(B.pic("dumbbell")), r"it can grow", size=40), B.named(B.pair(B.pic("plateau")), r"it's fixed", size=40))), r"after failure: try harder, or stop"),
+                B.Panel(B.pair(B.pic("forest"), B.say_(r"$r \approx 0.1$", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"2018: weak links, very small gains"),
+                B.Panel(B.pair(D.laptop(2.2), D.schoolhouse(), B.pic("steps"), h=2.2, w=3.0, buff=0.6), r"2019: grades up a little, for lower achievers"),
+                B.Panel(B.pair(B.pic("bars_two"), B.pic("two_crowds"), h=2.6, w=3.6, buff=0.7), r"real, smaller than its story, true for some"),
+            ], tag=tag)
         self.clear_scene()

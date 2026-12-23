@@ -35,14 +35,6 @@ class Outro(VoiceoverScene):
         end_screen(self)
 
     def your_guesses(self):
-        head = heading(r"Your six guesses, \ checked")
-        rows = rows_of([
-            (r"most people guess all six reported results, \ because each makes a good story", YOU),
-            (r"the strongest evidence: \ infant-directed speech, \ and the large-ratio number result; \ the "
-             r"drawbridge's looking pattern repeats in its laboratory", GOOD),
-            (r"arithmetic and false belief at fifteen months are contested", LOST),
-            (r"a good guess about where a baby looks is not the same as knowing what the baby knows", LOOK),
-        ], 12.2, 26, 0.42).move_to([0, -0.2, 0])
         with self.voiceover(
             "First, your six guesses. <bookmark mark='a'/> Most people guess all six reported results, because each "
             "makes a good story. <bookmark mark='b'/> Of the six, the evidence is strongest for infant-directed "
@@ -51,10 +43,13 @@ class Outro(VoiceoverScene):
             "<bookmark mark='d'/> And a good guess about where a baby looks is not the same as knowing what the "
             "baby knows."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("clipboard"), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"your six guesses, checked"),
+                B.Panel(B.pair(B.pic("exam"), B.pic("light_bulb"), h=2.6, w=3.6, buff=0.7), r"most people guess all six"),
+                B.Panel(B.pair(B.pic("megaphone"), B.pic("crowd_dots"), B.pic("shield_check"), h=2.2, w=3.0, buff=0.6), r"strongest: baby talk, and large ratios"),
+                B.Panel(B.pair(B.say_(r"$1+1$", "#B79CFF"), B.bubble(r"\dots", "#B79CFF", 60), B.say_("?", "#B79CFF"), h=2.2, w=3.0, buff=0.6), r"contested: arithmetic, false belief"),
+                B.Panel(B.pair(B.pic("eye"), B.say_(r"$\neq$", "#FF9F43"), B.pic("brain"), h=2.2, w=3.0, buff=0.6), r"where she looks is not what she knows"),
+            ])
         self.clear_scene()
 
     def recap(self):
