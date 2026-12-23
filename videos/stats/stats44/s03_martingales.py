@@ -127,7 +127,7 @@ class Martingales(StatsScene):
             label(r"limit: Uniform(0,1); plotted finite draws: 601-point uniform lattice", font_size=22, color=LIMC),
             label(rf"finite-law KS $D={d['ks_d']:.3f}$; Monte Carlo $p={d['ks_p']:.3f}$ (9,999 null runs)", font_size=22, color=GREY_A),
             label(r"the draws are exchangeable: \ de Finetti's mixture, \ seen (Part 5)", font_size=22, color=S.ACCENT),
-        ), 12.4, 0.28, [0, -2.6, 0])
+        ), 12.4, 0.2, [0, -2.42, 0])
         with self.voiceover(
             "<bookmark mark='a'/> George Pólya's urn starts with one red ball and one blue. Draw a ball at random, "
             "and return it with another of the same colour. <bookmark mark='b'/> The share of red is a martingale, "

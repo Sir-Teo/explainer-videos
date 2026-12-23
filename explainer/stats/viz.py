@@ -2735,7 +2735,7 @@ class BettingPaths(VGroup):
         from explainer.analysis import label
 
         line = DashedLine(self.ax.c2p(self.xs[0], y), self.ax.c2p(self.xs[-1], y), color=color or S.RESID, stroke_width=3)
-        t = label(rf"wealth $1/\alpha = {1 / alpha:g}$", font_size=20, color=color or S.RESID).next_to(line, UP, buff=0.08).align_to(line, RIGHT)
+        t = label(rf"wealth $1/\alpha = {1 / alpha:g}$", font_size=20, color=color or S.RESID).next_to(line, UP, buff=0.08).align_to(line, LEFT).shift(RIGHT * 0.15)      # the paths start low: clear of them
         return VGroup(line, t)
 
     def crossers(self, alpha: float, color=None, stroke_width: float = 2.6) -> VGroup:

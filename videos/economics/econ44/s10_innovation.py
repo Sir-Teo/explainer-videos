@@ -53,6 +53,7 @@ class Innovation(VoiceoverScene):
                 np.array([-0.4 + w / 2, y, 0]))
             bars.add(VGroup(label(nm, font_size=19, color=col).next_to(np.array([-0.55, y, 0]), LEFT, buff=0.1), r,
                             label(f"{v:.0f}", font_size=21, color=WHITE).next_to(r, RIGHT, buff=0.15)))
+        bars[0][1].wide_shot = True     # three bars to compare: whole, with their numbers
         head = label(rf"what a cost cut from {N['c']:.0f} to {N['c_new']:.0f} is worth \ (demand $P$ = "
                      rf"{N['a']:.0f} $-$ $Q$)", font_size=24, color=E.ACCENT).to_edge(UP, buff=0.5)
         foot = label(r"the replacement effect: \ the monopolist is already earning most of what the invention brings",

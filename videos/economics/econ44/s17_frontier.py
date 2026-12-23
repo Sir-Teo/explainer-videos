@@ -19,8 +19,8 @@ class Frontier(VoiceoverScene):
             (r"foundation models", r"huge fixed costs \\ of training, \ cheap \\ use: \ few firms \\ or many?",
              PATIENT, "data_hall"),
             (r"algorithms", r"how to tell learned \\ collusion from fast \\ competition in data", LOSS, "robot_head"),
-        ], width=12.8, cols=4, font_size=17).move_to(DOWN * 1.35)
-        head = label(r"open questions", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
+        ], width=12.8, cols=4, font_size=17).move_to(DOWN * 1.55)
+        head = label(r"open questions", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.2)
         tag = published_tag(tables.FRONTIER44.tag, corner=DR, font_size=11)
         loops = [
             [(r"more users", BUS), (r"more data", BUS), (r"a better product", BUS), (r"more users", BUS)],
@@ -33,9 +33,9 @@ class Frontier(VoiceoverScene):
         ]
         pics = [["p5", "table", "phone", "p9"], ["phone", "swap", "links"], ["coins_up", "speech", "decay"],
                 ["robot_head", "price_tag", "scales"]]
-        chains = [flow_chain(st, box_w=2.6, box_h=0.85, buff=0.45, font_size=17, pics=ps, pic_h=0.8).move_to(UP * 2.3)
+        chains = [flow_chain(st, box_w=2.6, box_h=0.85, buff=0.45, font_size=17, pics=ps, pic_h=0.8).move_to(UP * 2.05)
                   for st, ps in zip(loops, pics)]
-        asks = [label(t, font_size=19, color=col).move_to(UP * 1.05) for t, col in (
+        asks = [label(t, font_size=19, color=col).move_to(UP * 0.84) for t, col in (
             (r"a moat that keeps rivals out, \ or the reward for a good product?", BUS),
             (r"Europe's Digital Markets Act (2022) \ requires some portability and interoperability", FIRM2),
             (r"yet several firms compete, \ and open models spread", PATIENT),

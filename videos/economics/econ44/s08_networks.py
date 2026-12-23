@@ -27,7 +27,7 @@ class Networks(VoiceoverScene):
         keys.arrange(DOWN, buff=0.12)
         for k, g in enumerate(keys):
             g.shift(RIGHT * 0.25 * k)
-        keys.move_to(UP * 0.7)
+        keys.move_to(UP * 1.1)
         cards = point_cards([
             (r"David, \ 1985", r"QWERTY was designed \\ for 1870s machines; \\ typists, \ schools and \\ "
                                 r"makers kept it", BUS, "QWERTY"),
