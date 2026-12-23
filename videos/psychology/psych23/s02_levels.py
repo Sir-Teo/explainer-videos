@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych23.common import *  # noqa: F403
 
 LEVELS = (
@@ -28,16 +31,6 @@ class Levels(VoiceoverScene):
         self.clear_scene()
 
     def levels(self):
-        head = heading(r"The levels of language")
-        rows = VGroup()
-        for k, (name, ex, col) in enumerate(LEVELS):
-            rows.add(VGroup(label(name, font_size=26, color=col).move_to([-3.6, 2.0 - 0.75 * k, 0], aligned_edge=LEFT),
-                            label(ex, font_size=22, color=GREY_A).move_to([0.6, 2.0 - 0.75 * k, 0], aligned_edge=LEFT)))
-        for r in rows:
-            r[0].align_to([-6.2, 0, 0], LEFT)
-        note = rows_of([
-            (r"at every level the units combine by rules into more than you could ever list: \ \emph{productivity}",
-             MODEL)], 12.2, 24, 0.3).to_edge(DOWN, buff=0.65)
         with self.voiceover(
             "What do you know when you know a language? Linguists split it into levels. <bookmark mark='a'/> Sounds: "
             "a small set of contrasts, like the b and p that make bat and pat different words. Parts of words: "
@@ -47,13 +40,12 @@ class Levels(VoiceoverScene):
             "question about your arm. <bookmark mark='c'/> At every level, units combine by rules into more than you "
             "could ever list. That is productivity, and it is what Chomsky meant."
         ) as vo:
-            self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in rows[:3]], lag_ratio=0.5), run_time=3)
-            vo.wait_until("b")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in rows[3:]], lag_ratio=0.5), run_time=3)
-            vo.wait_until("c")
-            self.play(FadeIn(note))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.pair(B.pic("speech"), B.pic("steps"), B.say_("?", "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"what do you know when you know a language?"),
+                B.Panel(B.pair(B.say_("bat", "#5AC8FA"), B.say_(r"$\neq$", "#FF7A7A"), B.say_("pat", "#4CD98A"), B.say_("un-happi-ness", "#FF9F43"), h=1.9, w=2.4), r"sounds, and the parts of words"),
+                B.Panel(B.then(B.named(B.pair(B.pic("bear")), r"bit", size=40), B.row(D.person(2.4), B.say_(r"$\neq$", "#4CD98A"), B.named(B.pair(D.person(2.4)), r"bit", size=40)), B.pair(B.pic("bear"), h=1.7, w=2.2)), r"the order carries the meaning"),
+                B.Panel(B.pair(B.pic("blocks_tower"), B.say_(r"$\infty$", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"units combine without end: productivity"),
+            ])
         self.clear_scene()
 
     def wug(self):

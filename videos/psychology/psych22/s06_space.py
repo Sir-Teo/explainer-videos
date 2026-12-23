@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych22.common import *  # noqa: F403
 
 
@@ -32,22 +35,6 @@ class Space(VoiceoverScene):
         self.clear_scene()
 
     def derive(self):
-        head = heading(r"Derivation: \ from distances to a map")
-        eqs = VGroup(
-            MathTex(r"d_{ij}^2 = \|\mathbf{x}_i - \mathbf{x}_j\|^2 = b_{ii} + b_{jj} - 2\, b_{ij}, \quad b_{ij} = "
-                    r"\mathbf{x}_i \cdot \mathbf{x}_j", font_size=34),
-            MathTex(r"B = -\tfrac{1}{2}\, J D^{(2)} J, \qquad J = I - \tfrac{1}{n}\mathbf{1}\mathbf{1}^\top", font_size=34,
-                    color=SPACE),
-            MathTex(r"B = V \Lambda V^\top \;\Rightarrow\; X = V_k \Lambda_k^{1/2}", font_size=34, color=MODEL),
-        ).arrange(DOWN, buff=0.4).move_to([-2.6, 0.9, 0])
-        rows = rows_of([
-            (r"if the dissimilarities were distances between points, \ the inner products $b_{ij}$ could be recovered "
-             r"from them", WHITE),
-            (r"double-centring does it: \ subtract row and column means \ (Torgerson, \ 1952)", SPACE),
-            (r"the top eigenvectors are the map; \ the eigenvalues say how many dimensions it needs", MODEL),
-            (r"Shepard and Kruskal's \emph{non-metric} version uses only the rank order of the dissimilarities: \ "
-             r"find the map whose distances are in the same order, \ with the least \emph{stress}", PROTO),
-        ], 12.4, 23, 0.28).to_edge(DOWN, buff=0.6)
         with self.voiceover(
             "Suppose you have a table of how dissimilar every pair of things is. Can it be turned into a map? "
             "<bookmark mark='a'/> If the dissimilarities really were distances between points, then squared distance "
@@ -60,12 +47,13 @@ class Space(VoiceoverScene):
             "distances come in the same order as the dissimilarities, with the least misfit, called stress. That is "
             "non-metric multidimensional scaling."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, e, r in zip("abc", eqs, rows):
-                vo.wait_until(m)
-                self.play(Write(e), FadeIn(r))
-            vo.wait_until("d")
-            self.play(FadeIn(rows[3]))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.then(B.pair(B.pic("matrix")), B.pair(B.pic("map_dots"), B.say_("?", "#5AC8FA"))), r"can a table of differences become a map?"),
+                B.Panel(MathTex(r"d^2_{ij} = |x_i|^2 + |x_j|^2 - 2\,x_i\cdot x_j", font_size=100, color="#5AC8FA"), r"distances hide inner products"),
+                B.Panel(MathTex(r"B = -\tfrac12\, J D^2 J", font_size=130, color="#FF9F43"), r"subtract the means, and they appear"),
+                B.Panel(B.pair(MathTex(r"X = V\,\Lambda^{1/2}", font_size=130, color="#4CD98A"), B.pic("map_dots"), h=2.6, w=3.6, buff=0.7), r"its top eigenvectors are the map"),
+                B.Panel(B.row(B.named(B.pair(B.pic("steps")), r"only the order", size=40), B.pic("map_dots"), buff=0.9), r"for judgements, keep just the order"),
+            ])
         self.clear_scene()
 
     def colours(self):

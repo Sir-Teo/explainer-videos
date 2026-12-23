@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych20.common import *  # noqa: F403
 
 CONDS = (r"land, \ land", r"land, \ water", r"water, \ land", r"water, \ water")
@@ -23,23 +26,6 @@ class Cues(VoiceoverScene):
         self.clear_scene()
 
     def specificity(self):
-        head = heading(r"Encoding specificity")
-        study = VGroup(label(r"study:", font_size=24, color=GREY_B),
-                       label(r"train \ \ BLACK", font_size=40)).arrange(RIGHT, buff=0.4)
-        strong = VGroup(label(r"cue:", font_size=24, color=GREY_B),
-                        label(r"white \ \ ?", font_size=40, color=LOST)).arrange(RIGHT, buff=0.4)
-        weak = VGroup(label(r"cue:", font_size=24, color=GREY_B),
-                      label(r"train \ \ ?", font_size=40, color=MODEL)).arrange(RIGHT, buff=0.4)
-        col = VGroup(study, strong, weak).arrange(DOWN, aligned_edge=LEFT, buff=0.5).move_to([-3.6, 0.9, 0])
-        ok = label(r"BLACK", font_size=34, color=MODEL).next_to(weak, RIGHT, buff=0.5)
-        no = label(r"often not recognised", font_size=24, color=LOST).next_to(strong, RIGHT, buff=0.5)
-        rows = rows_of([
-            (r"Tulving and Thomson, \ 1973: \ study a word with a weak associate", WHITE),
-            (r"the strong associate, \ white, \ fails to bring BLACK back; \ people may not even recognise it", LOST),
-            (r"the weak cue from study, \ train, \ brings it back", MODEL),
-            (r"a cue works if it was part of what was stored: \ not by its general strength", CUE),
-            (r"memory is not a filing system searched by subject: \ the trace holds the moment of study", WORD),
-        ], 6.0, 22, 0.3).move_to([3.5, -0.2, 0])
         tag = historical_tag(r"Tulving \& Thomson (1973)")
         with self.voiceover(
             "What makes a good cue? The obvious answer is a strong association: white is a much better reminder of "
@@ -52,17 +38,14 @@ class Cues(VoiceoverScene):
             "is not a word in a filing cabinet, found by its subject heading. It is a record of a moment, and it's "
             "found again by things that were part of that moment."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(study), FadeIn(tag))
-            vo.wait_until("a")
-            self.play(FadeIn(rows[0]))
-            vo.wait_until("b")
-            self.play(FadeIn(strong), FadeIn(no), FadeIn(rows[1]))
-            vo.wait_until("c")
-            self.play(FadeIn(weak), FadeIn(ok), FadeIn(rows[2]))
-            vo.wait_until("d")
-            self.play(FadeIn(rows[3]))
-            vo.wait_until("e")
-            self.play(FadeIn(rows[4]))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.then(B.pair(B.say_("white", "#F4F6F8")), B.pair(B.say_("black", "#9AA5B4"))), r"what makes a good cue?"),
+                B.Panel(B.pair(B.say_("train", "#5AC8FA"), B.say_(r"$+$", "#FF7A7A"), B.say_("black", "#9AA5B4"), h=2.2, w=3.0, buff=0.6), r"study a weak pair"),
+                B.Panel(B.then(B.pair(B.crossed(B.say_("white", "#F4F6F8"))), B.pair(B.say_("?", "#4CD98A"))), r"the strong associate often failed"),
+                B.Panel(B.then(B.pair(B.say_("train", "#5AC8FA")), B.pair(B.say_("black", "#9AA5B4"))), r"the weak one, studied with it, worked"),
+                B.Panel(B.then(B.pair(B.pic("key")), B.pair(B.pic("lock"))), r"a cue works if it was part of the moment"),
+                B.Panel(B.pair(B.crossed(D.folder(2.0)), D.house(1.6), B.pic("clock"), h=2.2, w=3.0, buff=0.6), r"not a file: a record of a moment"),
+            ], tag=tag)
         self.clear_scene()
 
     def _bars(self, A, means, se=None, color_same=MODEL, color_diff=LOST):
@@ -192,16 +175,6 @@ class Cues(VoiceoverScene):
         self.clear_scene()
 
     def state(self):
-        head = heading(r"The state you were in")
-        rows = rows_of([
-            (r"state dependence: \ what is learnt drunk is recalled better drunk than sober \ (Goodwin et al., "
-             r"\ 1969)", WHITE),
-            (r"Eich, \ 1980: \ the effect appears in free recall, \ and disappears when good cues are given", CUE),
-            (r"mood works the same way, \ weakly: \ a state is one more part of the context", CTX),
-            (r"the lesson of the chapter: \ remembering is a match between a cue and a trace, \ and the cue that "
-             r"is always present is your own state of mind", WORD),
-            (r"that suggests a model: \ let a slowly changing state of mind be stored with each item", MODEL),
-        ], 12.4, 27, 0.4).move_to([0, -0.2, 0])
         tag = historical_tag(r"Goodwin et al.\ (1969); \ Eich (1980)")
         with self.voiceover(
             "The place you're in is one part of the context. Your own state is another. <bookmark mark='a'/> In "
@@ -215,8 +188,12 @@ class Cues(VoiceoverScene):
             "at that moment. <bookmark mark='e'/> That suggests a model. Suppose a slowly changing internal state "
             "is stored along with everything you experience. Then the chapters ahead almost write themselves."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(D.house(1.6), B.pic("heart"), h=2.6, w=3.6, buff=0.7), r"your own state is a context too"),
+                B.Panel(B.then(B.pair(D.bottle(2.0)), B.pair(B.pic("brain"))), r"learned after a drink, recalled after a drink"),
+                B.Panel(B.pair(B.crossed(B.pic("key")), B.pic("light_bulb"), h=2.6, w=3.6, buff=0.7), r"it matters when you must find your own cues"),
+                B.Panel(B.pair(B.pic("heart"), B.pic("cloud_head"), h=2.6, w=3.6, buff=0.7), r"mood does it too, weakly"),
+                B.Panel(B.pair(D.person(2.4), B.pic("key"), B.pic("brain"), h=2.2, w=3.0, buff=0.6), r"the cue that's always there: your state of mind"),
+                B.Panel(B.pair(B.pic("river"), B.pic("brain"), h=2.6, w=3.6, buff=0.7), r"store a slow drift with everything"),
+            ], tag=tag)
         self.clear_scene()

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych23.common import *  # noqa: F403
 from explainer.chapter_art import title_art
 
@@ -49,18 +52,6 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def colorless(self):
-        head = heading(r"Grammatical, \ and meaningless")
-        s1 = label(r"\emph{Colorless green ideas sleep furiously.}", font_size=40, color=RULE).move_to([0, 1.6, 0])
-        s2 = label(r"\emph{Furiously sleep ideas green colorless.}", font_size=40, color=GREY_B).move_to([0, 0.4, 0])
-        ok = label(r"English", font_size=24, color=GOOD).next_to(s1, RIGHT, buff=0.4)
-        no = label(r"not English", font_size=24, color=LOST).next_to(s2, RIGHT, buff=0.4)
-        rows = rows_of([
-            (r"neither sentence has ever been said before 1957, \ and both mean nothing", WHITE),
-            (r"yet everyone who speaks English knows the first is English and the second is not", RULE),
-            (r"so knowing a language is more than knowing which word sequences you have heard", STAT),
-        ], 12.6, 29, 0.45).move_to([0, -1.6, 0])
-        for m in (ok, no):
-            keep_in_frame(m)
         tag = historical_tag(r"Chomsky (1957), \ \emph{Syntactic Structures}")
         with self.voiceover(
             "Chomsky's most famous example came from his book of 1957. <bookmark mark='a'/> Colorless green ideas "
@@ -71,17 +62,14 @@ class Hook(VoiceoverScene):
             "heard. Whether it's more than statistics is another question, and this part ends with machines that "
             "learn only statistics."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            vo.wait_until("a")
-            self.play(Write(s1))
-            vo.wait_until("b")
-            self.play(Write(s2))
-            vo.wait_until("c")
-            self.play(FadeIn(rows[0]))
-            vo.wait_until("d")
-            self.play(FadeIn(ok), FadeIn(no), FadeIn(rows[1]))
-            vo.wait_until("e")
-            self.play(FadeIn(rows[2]))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(D.book(1.8), B.say_(r"1957", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"Chomsky's most famous example"),
+                B.Panel(label(r"colorless green ideas\\ sleep furiously", font_size=88, color="#4CD98A"), r"grammatical, and meaningless"),
+                B.Panel(label(r"furiously sleep ideas\\ green colorless", font_size=88, color="#FF7A7A"), r"the same words, backwards"),
+                B.Panel(B.row(B.crossed(B.pic("speech")), B.named(B.pair(B.say_(r"0", "#B79CFF")), r"times said before", size=40), buff=0.9), r"neither had ever been said"),
+                B.Panel(B.row(D.person(2.4), B.named(B.pair(B.pic("shield_check")), r"English", size=40), B.named(B.pair(B.crossed(B.pic("shield_check"))), r"not English", size=40), buff=0.9), r"yet everyone can tell them apart"),
+                B.Panel(B.pair(B.pic("crowd_dots"), B.say_(r"or", "#48D6C8"), D.gear(), B.say_("?", "#48D6C8"), h=1.9, w=2.4), r"more than strings? more than statistics?"),
+            ], tag=tag)
         self.clear_scene()
 
     def on_you(self):
@@ -122,15 +110,6 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def question(self):
-        head = heading(r"Today: \ how does a finite experience give an infinite language?")
-        rows = rows_of([
-            (r"the levels of language, \ and productivity at each", WORD),
-            (r"recognizing a word: \ a network that reads, \ and the cost of a surprising word, \ fitted to "
-             r"reading times", MODEL),
-            (r"finding words in a stream, \ the past tense, \ and a critical period", STAT),
-            (r"language in the brain, \ and whether it shapes thought", RULE),
-            (r"and what machines that learn language from text alone show about all of it", SOUND),
-        ], 12.0, 27, 0.4).move_to([0, -0.3, 0])
         with self.voiceover(
             "This part asks how a finite experience gives an infinite language. <bookmark mark='a'/> We'll start with "
             "the levels of language, from sounds to meaning, and the productivity at each level. "
@@ -141,10 +120,14 @@ class Hook(VoiceoverScene):
             "<bookmark mark='e'/> And finally what machines that learn language from text alone tell us about all "
             "of it."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.then(B.pair(B.pic("cradle")), B.pair(B.pic("repeat"), B.say_("?", "#5AC8FA"))), r"finite experience, infinite language"),
+                B.Panel(B.pair(B.pic("steps"), B.pic("speech"), h=2.6, w=3.6, buff=0.7), r"from sounds to meaning"),
+                B.Panel(B.pair(B.pic("eye"), D.book(1.8), B.pic("clock"), h=2.2, w=3.0, buff=0.6), r"reading, and the cost of surprise"),
+                B.Panel(B.pair(B.pic("cradle"), B.pic("wave"), B.pic("hourglass"), h=2.2, w=3.0, buff=0.6), r"words from a stream; a window that closes?"),
+                B.Panel(B.pair(B.pic("brain"), B.pic("world"), h=2.6, w=3.6, buff=0.7), r"language in the brain, and in thought"),
+                B.Panel(B.pair(B.pic("robot_head"), D.book(1.8), h=2.6, w=3.6, buff=0.7), r"machines that learn from text alone"),
+            ])
         self.clear_scene()
 
     def part(self):

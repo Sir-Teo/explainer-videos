@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych22.common import *  # noqa: F403
 
 FOOD_GROUP = {"apple": CAT_A, "banana": CAT_A, "cherry": CAT_A, "carrot": MODEL, "potato": MODEL, "onion": MODEL,
@@ -120,28 +123,6 @@ class Practice(VoiceoverScene):
         self.clear_scene()
 
     def machines(self):
-        head = heading(r"Categories in machines")
-        cols = VGroup()
-        items = [
-            (r"recommendation", MODEL, [r"\emph{people who bought this also bought}: \ item-to-item similarity, \ "
-                                        r"an exemplar model with millions of exemplars",
-                                        r"the neighbours are computed, \ not defined"]),
-            (r"search", CAT_B, [r"documents and queries become vectors, \ and a match is a small angle: \ chapter "
-                                r"eleven at the scale of the web",
-                                r"it inherits the company the words kept, \ biases included"]),
-            (r"labels", LOST, [r"a classifier learns the categories its labels draw; \ ImageNet's people categories "
-                               r"were reviewed in 2019--2020, \ and many removed as offensive or not visual",
-                               r"choosing categories is a decision about people"]),
-        ]
-        for k, (t, c, lines) in enumerate(items):
-            col = VGroup(label(t, font_size=28, color=c),
-                         rows_of([(lines[0], WHITE), (lines[1], GREY_A)], 3.7, 20, 0.3)).arrange(DOWN, buff=0.35,
-                                                                                              aligned_edge=LEFT)
-            col.move_to([-4.4 + 4.4 * k, 0.5, 0])
-            cols.add(col)
-        rows = rows_of([
-            (r"the theories of this part run at industrial scale: \ similarity, \ exemplars, \ vector spaces, \ and "
-             r"the question of who draws the boundaries", MODEL)], 12.4, 22, 0.3).to_edge(DOWN, buff=0.65)
         tag = published_tag(r"Yang et al. (2020), \ the ImageNet person subtree")
         with self.voiceover(
             "And a third place is software. <bookmark mark='a'/> Recommendation: people who bought this also bought "
@@ -154,10 +135,11 @@ class Practice(VoiceoverScene):
             "picture can show. Choosing categories is a decision about people. <bookmark mark='d'/> The theories of "
             "this part run at industrial scale, and so does the question of who draws the boundaries."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, c in zip("abc", cols):
-                vo.wait_until(m)
-                self.play(FadeIn(c, shift=UP * 0.15))
-            vo.wait_until("d")
-            self.play(FadeIn(rows[0]))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.gear(), h=3.2, w=6.0), r"the third place: software"),
+                B.Panel(B.then(B.pair(D.cart(2.2)), B.pair(B.pic("crowd_dots"))), r"bought this, also bought that"),
+                B.Panel(B.pair(D.search_page(2.6), MathTex(r"\cos\theta", font_size=130, color="#4CD98A"), h=2.6, w=3.6, buff=0.7), r"search: a small angle between words"),
+                B.Panel(B.pair(D.person(2.4), D.price_tag(), B.say_("?", "#B79CFF"), h=2.2, w=3.0, buff=0.6), r"labels: who decides the categories?"),
+                B.Panel(B.pair(B.pic("world"), D.scales(), h=2.6, w=3.6, buff=0.7), r"who draws the boundaries?"),
+            ], tag=tag)
         self.clear_scene()

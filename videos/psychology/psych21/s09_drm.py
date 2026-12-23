@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych21.common import *  # noqa: F403
 from videos.psychology.psych21.s07_testing import hist_bars
 
@@ -171,18 +174,6 @@ class Drm(VoiceoverScene):
         self.clear_scene()
 
     def accounts(self):
-        head = heading(r"Three accounts, \ one lesson")
-        rows = rows_of([
-            (r"global matching: \ the lure resembles the whole list, \ so it feels familiar", CUE),
-            (r"activation and monitoring: \ while you study, \ each word activates SLEEP; \ later you fail to tell "
-             r"thought from seen \ (Roediger and colleagues, \ 2001)", FALSE),
-            (r"fuzzy-trace theory: \ you keep a verbatim trace and a gist; \ the gist, \ \emph{sleep}, \ outlasts the "
-             r"verbatim \ (Brainerd and Reyna)", CTX),
-            (r"what they share: \ a memory system built to keep meaning will produce memories of meanings that "
-             r"were never presented", WHITE),
-            (r"one of the most replicated results in memory research: \ in the old, \ in experts, \ in people with "
-             r"superior memory; \ weaker in young children, \ whose gist is weaker", MODEL),
-        ], 12.4, 25, 0.36).move_to([0, -0.2, 0])
         with self.voiceover(
             "There are three main accounts of the illusion, and they're not exclusive. <bookmark mark='a'/> Global "
             "matching: the lure resembles the list as a whole, so it feels familiar. <bookmark mark='b'/> "
@@ -196,8 +187,12 @@ class Drm(VoiceoverScene):
             "memories. It's weaker in young children, whose grasp of the gist is weaker, which is just what "
             "fuzzy-trace theory predicts."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.say_(r"3", "#5AC8FA"), B.pic("two_chairs"), h=2.6, w=3.6, buff=0.7), r"three accounts of the illusion"),
+                B.Panel(B.pair(B.pic("puzzle"), B.pic("clipboard"), h=2.6, w=3.6, buff=0.7), r"it resembles the list as a whole"),
+                B.Panel(B.pair(B.pic("light_bulb"), B.say_(r"$\neq$", "#4CD98A"), B.pic("speech"), h=2.2, w=3.0, buff=0.6), r"did you hear it, or think it?"),
+                B.Panel(B.row(B.named(B.pair(D.book(1.8)), r"verbatim fades", size=40), B.named(B.pair(B.pic("heart")), r"gist stays", size=40), buff=0.9), r"the gist outlasts the words"),
+                B.Panel(B.pair(B.pic("brain"), B.pic("light_bulb"), h=2.6, w=3.6, buff=0.7), r"built for meaning, it remembers meanings"),
+                B.Panel(B.pair(B.pic("steps"), B.pic("cradle"), h=2.6, w=3.6, buff=0.7), r"weaker in children, whose gist is weaker"),
+            ])
         self.clear_scene()

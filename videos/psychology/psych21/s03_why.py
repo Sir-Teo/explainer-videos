@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych21.common import *  # noqa: F403
 
 
@@ -21,21 +24,6 @@ class Why(VoiceoverScene):
         self.clear_scene()
 
     def sleep(self):
-        head = heading(r"Decay, \ or interference?")
-        left = VGroup(label(r"decay", font_size=34, color=LOST),
-                      wrapped_label(r"a trace weakens with time itself, \ like a footprint in sand", 5.4, 24, GREY_A)
-                      ).arrange(DOWN, buff=0.2).move_to([-3.4, 1.5, 0])
-        right = VGroup(label(r"interference", font_size=34, color=CUE),
-                       wrapped_label(r"a trace is still there, \ but other memories compete with it, \ or "
-                                     r"overwrite it", 5.4, 24, GREY_A)).arrange(DOWN, buff=0.2).move_to([3.4, 1.5, 0])
-        rows = rows_of([
-            (r"Jenkins and Dallenbach, \ 1924: \ two subjects learnt lists of ten nonsense syllables, \ then slept "
-             r"or stayed awake for one to eight hours", WHITE),
-            (r"after sleep they forgot much less than after the same hours awake", CTX),
-            (r"time alone cannot be the cause: \ what happens in the time matters", CUE),
-            (r"a modern reading: \ sleep is not only a pause in interference, \ it actively consolidates \ "
-             r"(chapter 3)", MODEL),
-        ], 12.4, 25, 0.3).move_to([0, -1.4, 0])
         tag = historical_tag(r"Jenkins \& Dallenbach (1924)")
         with self.voiceover(
             "Why does a memory get weaker? There are two classic answers. <bookmark mark='a'/> Decay: the trace "
@@ -50,19 +38,15 @@ class Why(VoiceoverScene):
             "sleeper meets nothing new. Today we'd add that sleep does something positive too, which is the next "
             "chapter."
         ) as vo:
-            self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(FadeIn(left))
-            vo.wait_until("b")
-            self.play(FadeIn(right))
-            vo.wait_until("c")
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            vo.wait_until("d")
-            self.play(FadeIn(rows[1]))
-            vo.wait_until("e")
-            self.play(FadeIn(rows[2]))
-            vo.wait_until("f")
-            self.play(FadeIn(rows[3]))
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.pair(B.pic("decay"), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"why does a memory get weaker?"),
+                B.Panel(B.pair(B.pic("hourglass"), B.pic("decay"), h=2.6, w=3.6, buff=0.7), r"decay: like a footprint in sand"),
+                B.Panel(B.pair(B.pic("explosion"), B.pic("two_crowds"), h=2.6, w=3.6, buff=0.7), r"interference: other memories compete"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"10", "#B79CFF")), r"nonsense syllables", size=40), D.bed(2.4), B.say_(r"or", "#B79CFF"), B.pic("eye"), buff=0.9), r"1924: learn, then sleep or stay awake"),
+                B.Panel(B.bars([(1, "", r"asleep", "#4CD98A"), (3, "", r"awake", "#FF7A7A")], width=1.5, buff=1.6, size=48), r"after sleep, far less was forgotten (schematic)"),
+                B.Panel(B.pair(B.crossed(B.pic("clock")), h=3.2, w=6.0), r"time alone doesn't do it"),
+                B.Panel(B.pair(D.bed(2.4), B.pic("shield_check"), B.say_(r"$+$", "#FF7AC6"), D.gear(), h=1.9, w=2.4), r"sleep protects, and does more"),
+            ], tag=tag)
         self.clear_scene()
 
     def proactive(self):
@@ -157,33 +141,6 @@ class Why(VoiceoverScene):
         self.clear_scene()
 
     def rif(self):
-        head = heading(r"Remembering can make you forget")
-        cats = VGroup()
-        spec = ((r"FRUIT", ((r"orange", "plus"), (r"banana", "minus"), (r"lemon", "plus"), (r"cherry", "minus"))),
-                (r"DRINK", ((r"vodka", "base"), (r"gin", "base"), (r"whisky", "base"), (r"rum", "base"))))
-        colors = {"plus": TRACE, "minus": LOST, "base": GREY_A}
-        for name, items in spec:
-            col = VGroup(label(name, font_size=28, color=CUE),
-                         *[label(w, font_size=24, color=colors[k]) for w, k in items]).arrange(DOWN, buff=0.15)
-            cats.add(col)
-        cats.arrange(RIGHT, buff=1.4).move_to([-3.6, 0.6, 0])
-        keys = VGroup(
-            label(r"Rp$+$: \ practised \ (FRUIT -- or\underline{\ \ \ \ })", font_size=22, color=TRACE),
-            label(r"Rp$-$: \ unpractised, \ from a practised category", font_size=22, color=LOST),
-            label(r"Nrp: \ from a category never practised", font_size=22, color=GREY_A),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.2).move_to([3.4, 1.4, 0])
-        order = MathTex(r"\text{Rp}+", r"\;>\;", r"\text{Nrp}", r"\;>\;", r"\text{Rp}-", font_size=40)
-        order[0].set_color(TRACE)
-        order[4].set_color(LOST)
-        order.move_to([3.4, 0.0, 0])
-        rows = rows_of([
-            (r"Anderson, \ Bjork and Bjork, \ 1994: \ practising some members of a category impairs the recall "
-             r"of the rest", WHITE),
-            (r"the account: \ the competitors are suppressed so that the target can win; \ forgetting as a tool of "
-             r"retrieval", CUE),
-            (r"Murayama and colleagues' meta-analysis, \ 2014: \ a reliable effect, \ larger or smaller depending "
-             r"on the test; \ whether it is inhibition is still argued", LOST),
-        ], 12.4, 23, 0.25).to_edge(DOWN, buff=0.65)
         tag = historical_tag(r"Anderson, \ Bjork \& Bjork (1994); \ Murayama et al.\ (2014)")
         with self.voiceover(
             "A last kind of interference is the strangest: remembering can make you forget. "
@@ -198,13 +155,11 @@ class Why(VoiceoverScene):
             "Murayama and colleagues found the effect reliable across many studies, larger in some tests than "
             "others, and whether it truly is inhibition, rather than a kind of blocking, is still argued."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(cats), FadeIn(tag))
-            vo.wait_until("a")
-            self.play(FadeIn(rows[0]), FadeIn(keys[0]))
-            vo.wait_until("b")
-            self.play(FadeIn(keys[1]), FadeIn(keys[2]), Write(order))
-            vo.wait_until("c")
-            self.play(FadeIn(rows[1]), Indicate(order[4], color=LOST))
-            vo.wait_until("d")
-            self.play(FadeIn(rows[2]))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.then(B.pair(D.magnifier()), B.pair(B.pic("outage"))), r"remembering can make you forget"),
+                B.Panel(B.then(B.pair(B.say_("fruit", "#4CD98A")), B.pair(B.say_(r"or\,\_\,\_", "#FF9F43"), B.pic("repeat"))), r"practise some fruits, not the others"),
+                B.Panel(B.bars([(3, r"3", r"orange", "#4CD98A"), (1, r"1", r"banana", "#B79CFF"), (2, r"2", r"vodka", "#FF9F43")], width=1.5, buff=1.6, size=48), r"the unpractised fruit falls below the rest (schematic)"),
+                B.Panel(B.then(B.pair(B.say_("orange", "#FF9F43")), B.pair(B.crossed(B.say_("banana", "#FFD166")))), r"orange pushes banana down"),
+                B.Panel(B.pair(B.pic("forest"), B.pic("shield_check"), B.say_("?", "#FF9F43"), h=2.2, w=3.0, buff=0.6), r"reliable; the reason is still argued"),
+            ], tag=tag)
         self.clear_scene()

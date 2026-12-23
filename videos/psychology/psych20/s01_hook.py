@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych20.common import *  # noqa: F403
 from explainer.chapter_art import title_art
 
@@ -92,14 +95,6 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def question(self):
-        head = heading(r"Today: \ when you remember, \ what is being searched, \ and with what?")
-        rows = rows_of([
-            (r"how fast is a memory lost, \ and what law does the loss follow?", LOST),
-            (r"why the first and the last words, \ and why in that order?", WORD),
-            (r"what you do while learning, \ and where you are, \ when you try to remember", CUE),
-            (r"two models of the search, \ one of them fitted to 3,528 lists of real recall", MODEL),
-            (r"memory as a valley a network rolls into, \ and the brain systems that keep it", CTX),
-        ], 11.8, 30, 0.42).move_to([0, -0.3, 0])
         with self.voiceover(
             "This part is about long-term memory, and above all about how you find something in it. "
             "<bookmark mark='a'/> How quickly is a memory lost, and what law does the loss follow? "
@@ -109,10 +104,14 @@ class Hook(VoiceoverScene):
             "fit one of them to three and a half thousand lists recalled by real people. <bookmark mark='e'/> And "
             "we'll see memory as a valley that a network of neurons rolls into, and the brain systems that make it."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("brain"), D.magnifier(), B.say_("?", "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"what is being searched, and with what?"),
+                B.Panel(B.pair(B.pic("decay"), B.pic("clock"), h=2.6, w=3.6, buff=0.7), r"how fast is a memory lost?"),
+                B.Panel(B.pair(B.pic("u_curve"), B.pic("clipboard"), h=2.6, w=3.6, buff=0.7), r"why the first and last words stay"),
+                B.Panel(B.pair(D.house(1.6), B.pic("light_bulb"), h=2.6, w=3.6, buff=0.7), r"where you were, what you were doing"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"3{,}500", "#FF9F43")), r"lists", size=40), B.pic("growth_line"), buff=0.9), r"two models of the search"),
+                B.Panel(B.pair(B.pic("map_dots"), B.pic("brain"), h=2.6, w=3.6, buff=0.7), r"a valley, and the brain that makes it"),
+            ])
         self.clear_scene()
 
     def part(self):

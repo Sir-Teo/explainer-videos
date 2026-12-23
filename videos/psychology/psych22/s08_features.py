@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych22.common import *  # noqa: F403
 from explainer.psychology.psyche import concepts as K
 
@@ -35,17 +38,6 @@ class Features(VoiceoverScene):
         self.clear_scene()
 
     def axioms(self):
-        head = heading(r"What a distance must obey")
-        eqs = VGroup(
-            MathTex(r"\text{minimality:} \quad d(a, b) \ge d(a, a) = 0", font_size=36),
-            MathTex(r"\text{symmetry:} \quad d(a, b) = d(b, a)", font_size=36),
-            MathTex(r"\text{triangle inequality:} \quad d(a, b) + d(b, c) \ge d(a, c)", font_size=36),
-        ).arrange(DOWN, buff=0.45, aligned_edge=LEFT).move_to([-2.4, 0.9, 0])
-        rows = rows_of([
-            (r"a map like Ekman's or Rothkopf's is a metric space: \ every distance in it obeys these three rules", WHITE),
-            (r"if similarity is closeness in such a space, \ people's judgements must obey them too", SPACE),
-            (r"Amos Tversky, \ 1977: \ they don't, \ and each failure is a clue to what similarity really is", PROTO),
-        ], 12.4, 23, 0.3).to_edge(DOWN, buff=0.65)
         tag = historical_tag(r"Tversky (1977), \ \emph{Psychological Review}")
         with self.voiceover(
             "The last two chapters treated similarity as closeness in a space. That is a strong claim, because any "
@@ -56,14 +48,14 @@ class Features(VoiceoverScene):
             "space, people's judgements must obey all three. <bookmark mark='e'/> In 1977 Amos Tversky showed that "
             "they don't, and that each failure says something about what similarity really is."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag), FadeIn(rows[0]))
-            for m, e in zip("abc", eqs):
-                vo.wait_until(m)
-                self.play(Write(e))
-            vo.wait_until("d")
-            self.play(FadeIn(rows[1]))
-            vo.wait_until("e")
-            self.play(FadeIn(rows[2]))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("ruler"), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"any distance obeys three rules"),
+                B.Panel(MathTex(r"d(a,a) = 0", font_size=140, color="#5AC8FA"), r"nothing is closer to a thing than itself"),
+                B.Panel(MathTex(r"d(a,b) = d(b,a)", font_size=140, color="#4CD98A"), r"the way there equals the way back"),
+                B.Panel(MathTex(r"d(a,c) \le d(a,b) + d(b,c)", font_size=115, color="#FF9F43"), r"a detour is never shorter"),
+                B.Panel(B.pair(D.person(2.4), D.scales(), B.say_("?", "#FF9F43"), h=2.2, w=3.0, buff=0.6), r"do our judgements obey them?"),
+                B.Panel(B.pair(B.crossed(B.pic("ruler")), B.say_(r"1977", "#48D6C8"), h=2.6, w=3.6, buff=0.7), r"Tversky: they don't"),
+            ], tag=tag)
         self.clear_scene()
 
     def violations(self):
@@ -216,23 +208,6 @@ class Features(VoiceoverScene):
         self.clear_scene()
 
     def which(self):
-        head = heading(r"Spaces or features?")
-        left = VGroup(label(r"spaces work for", font_size=28, color=SPACE),
-                      rows_of([(r"stimuli that vary along a few continuous dimensions: \ colours, \ tones, \ sizes, \ "
-                                r"the timing of beeps", WHITE),
-                               (r"Shepard's law, \ which needs a space to state", GREY_A)], 5.4, 22, 0.3)
-                      ).arrange(DOWN, buff=0.35, aligned_edge=LEFT).move_to([-3.4, 0.8, 0])
-        right = VGroup(label(r"features work for", font_size=28, color=PROTO),
-                       rows_of([(r"conceptual things with many discrete properties: \ countries, \ faces described "
-                                 r"in words, \ animals", WHITE),
-                                (r"asymmetry, \ prominence and context, \ which a fixed distance cannot show",
-                                 GREY_A)], 5.4, 22, 0.3)
-                       ).arrange(DOWN, buff=0.35, aligned_edge=LEFT).move_to([3.4, 0.8, 0])
-        rows = rows_of([
-            (r"and similarity is not one thing: \ which features count depends on the task and the comparison, \ "
-             r"as the exemplar models' attention weights already suggested", MODEL),
-            (r"that is a problem for any theory that builds concepts out of similarity alone: \ chapter nine", LOST),
-        ], 12.4, 22, 0.3).to_edge(DOWN, buff=0.65)
         with self.voiceover(
             "So who is right, Shepard or Tversky? <bookmark mark='a'/> Both, for different kinds of thing. Spaces "
             "work for stimuli that vary along a few continuous dimensions, like colours, tones and the timing of "
@@ -243,13 +218,11 @@ class Features(VoiceoverScene):
             "already suggested. <bookmark mark='d'/> That is a problem for any theory that builds concepts out of "
             "similarity alone, and in chapter nine it becomes the central problem."
         ) as vo:
-            self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(FadeIn(left))
-            vo.wait_until("b")
-            self.play(FadeIn(right))
-            vo.wait_until("c")
-            self.play(FadeIn(rows[0]))
-            vo.wait_until("d")
-            self.play(FadeIn(rows[1]))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("map_dots"), B.say_(r"or", "#5AC8FA"), B.pic("clipboard"), B.say_("?", "#5AC8FA"), h=1.9, w=2.4), r"spaces, or features?"),
+                B.Panel(B.then(B.pair(B.pic("hues"), B.pic("speaker"), B.pic("clock"), h=1.7, w=2.2), B.pair(B.pic("map_dots"), h=1.7, w=2.2)), r"spaces for colours, tones and beats"),
+                B.Panel(B.pair(B.pic("world"), B.pic("clipboard"), h=2.6, w=3.6, buff=0.7), r"features for things like countries"),
+                B.Panel(B.pair(B.pic("eye"), B.pic("two_paths"), h=2.6, w=3.6, buff=0.7), r"which ones count depends on the task"),
+                B.Panel(B.pair(B.pic("puzzle"), B.say_("?", "#FF9F43"), h=2.6, w=3.6, buff=0.7), r"so similarity can't carry it all alone"),
+            ])
         self.clear_scene()

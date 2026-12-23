@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.psychology.psych15.common import *  # noqa: F403
@@ -58,14 +61,6 @@ class Smell(VoiceoverScene):
         self.clear_scene()
 
     def flavour(self):
-        head = heading(r"Taste, \ and the map that never was")
-        rows = rows_of([
-            (r"taste has five qualities: \ sweet, \ salty, \ sour, \ bitter, \ umami", WHITE),
-            (r"most of what we call flavour is smell, \ breathed out from the back of the mouth: \ hold your nose and taste", SMELL),
-            (r"1901: \ Hänig measures small differences in sensitivity around the tongue", GREY_A),
-            (r"1942: \ redrawn in a history; \ textbooks turn it into zones: \ sweet at the tip, \ bitter at the back", BAD),
-            (r"every part of the tongue with taste buds detects every taste \ (Collings, \ 1974)", TIMING),
-        ], 12.6, 27, 0.4).move_to([0, -0.1, 0])
         tag = historical_tag(archive.HANIG_1901.cite)
         with self.voiceover(
             "Taste is simpler. <bookmark mark='a'/> The tongue reports five qualities: sweet, salty, sour, bitter, "
@@ -79,20 +74,17 @@ class Smell(VoiceoverScene):
             "remeasured in 1974: the differences are real but small, and every part of the tongue with taste buds "
             "detects every taste. The finding was fine. The story built on it was not."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pic("tongue"), r"taste is simpler"),
+                B.Panel(B.row(B.pic("tongue"), B.named(B.pair(B.say_(r"5", "#FF7A7A")), r"tastes", size=40), buff=0.9), r"sweet, salty, sour, bitter, umami"),
+                B.Panel(B.then(B.pair(B.pic("teacup")), B.pair(B.pic("brain"))), r"most of flavour is smell"),
+                B.Panel(B.pair(B.pic("tongue"), B.pic("ruler"), B.say_(r"1901", "#B79CFF"), h=2.2, w=3.0, buff=0.6), r"small differences, measured"),
+                B.Panel(B.then(B.pair(D.book(1.8)), B.pair(B.pic("tongue"), D.schoolhouse())), r"textbooks turned them into zones"),
+                B.Panel(B.pair(B.crossed(B.pic("map_dots")), B.pic("tongue"), B.pic("shield_check"), h=2.2, w=3.0, buff=0.6), r"every part detects every taste"),
+            ], tag=tag)
         self.clear_scene()
 
     def trillion(self):
-        head = heading(r"A trillion smells?")
-        rows = rows_of([
-            (r"2014: \ Bushdid and colleagues: \ mixtures of 10, \ 20 or 30 odorants from 128", WHITE),
-            (r"26 people tried to tell pairs of mixtures apart, \ sharing more or fewer components", SMELL),
-            (r"from the overlap at which pairs became hard to tell apart, \ they extrapolated: \ at least 1.7 trillion", TIMING),
-            (r"2015: \ Gerkin and Castro, \ and Meister, \ reanalyse: \ the count could have come out almost anywhere", BAD),
-        ], 12.6, 28, 0.42).move_to([0, -0.1, 0])
         tag = published_tag(archive.BUSHDID_2014.cite)
         with self.voiceover(
             "So how many smells can people tell apart? <bookmark mark='a'/> In 2014, Caroline Bushdid and colleagues "
@@ -105,10 +97,13 @@ class Smell(VoiceoverScene):
             "method, with tiny changes, could give almost any number. Meister applied it to colour vision and got an "
             "infinite number of colours."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.vial(1.8), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"how many smells can we tell apart?"),
+                B.Panel(B.row(D.vial(1.8), D.vial(1.8), D.vial(1.8), B.named(B.pair(B.say_(r"128", "#FF7A7A")), r"odorants", size=40), buff=0.9), r"mixtures of ten, twenty or thirty"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"26", "#4CD98A")), r"people", size=40), B.pic("two_docs"), B.say_(r"$=$", "#4CD98A"), B.say_("?", "#4CD98A"), buff=0.9), r"are these two the same?"),
+                B.Panel(B.pair(D.newspaper(), B.say_(r"$10^{12}$", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"a trillion!"),
+                B.Panel(B.pair(B.pic("hues"), B.say_(r"$\infty$", "#FF9F43"), B.crossed(D.newspaper()), h=2.2, w=3.0, buff=0.6), r"the same method gives infinite colours"),
+            ], tag=tag)
         self.clear_scene()
 
     def fragile(self):

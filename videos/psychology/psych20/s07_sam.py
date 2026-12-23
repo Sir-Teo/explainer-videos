@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych20.common import *  # noqa: F403
 
 
@@ -71,18 +74,6 @@ class Sam(VoiceoverScene):
         self.clear_scene()
 
     def search(self):
-        head = heading(r"SAM, \ part 2: \ sample, \ recover, \ stop")
-        eq1 = MathTex(r"P(\text{sample } i) = \frac{S(C, i)\, S(j, i)}{\sum_k S(C, k)\, S(j, k)}", font_size=38,
-                      color=SAM)
-        eq2 = MathTex(r"P(\text{recover } i) = 1 - e^{-[S(C, i) + S(j, i)]}", font_size=38, color=WORD)
-        eqs = VGroup(eq1, eq2).arrange(DOWN, buff=0.4).move_to([0, 1.6, 0])
-        rows = rows_of([
-            (r"first, \ report what is still in the buffer", CTX),
-            (r"then search: \ the cues are the list context $C$ and the last word recalled, \ $j$", CUE),
-            (r"sample a word in proportion to its combined strength; \ recover it, \ or fail", SAM),
-            (r"after too many failures in a row, \ stop", LOST),
-            (r"one model gives serial position, \ the order of recall, \ and when people give up", MODEL),
-        ], 12.4, 25, 0.28).move_to([0, -1.5, 0])
         with self.voiceover(
             "At test, SAM first reports whatever is still in the buffer. <bookmark mark='a'/> Then it searches "
             "long-term memory, using two cues at once: the context of the list, and the word it has just "
@@ -92,17 +83,14 @@ class Sam(VoiceoverScene):
             "search stops. <bookmark mark='e'/> It's a beautiful machine. With a handful of parameters it gives the "
             "serial-position curve, a reason why one word leads to the next, and a reason why people stop."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(rows[0]))
-            vo.wait_until("a")
-            self.play(FadeIn(rows[1]))
-            vo.wait_until("b")
-            self.play(Write(eq1), FadeIn(rows[2]))
-            vo.wait_until("c")
-            self.play(Write(eq2))
-            vo.wait_until("d")
-            self.play(FadeIn(rows[3]))
-            vo.wait_until("e")
-            self.play(FadeIn(rows[4]))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("bucket"), B.pic("brain"), h=2.6, w=3.6, buff=0.7), r"first, empty the buffer"),
+                B.Panel(B.pair(B.pic("key"), B.say_("list", "#5AC8FA"), B.say_("last word", "#4CD98A"), h=2.2, w=3.0, buff=0.6), r"then search with two cues at once"),
+                B.Panel(B.pair(B.pic("urn_balls"), B.say_(r"$P \propto S_1 \times S_2$", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"draw a word, in proportion to its strengths"),
+                B.Panel(B.pair(D.magnifier(), B.pic("two_paths"), h=2.6, w=3.6, buff=0.7), r"recovered, or not"),
+                B.Panel(B.then(B.pair(B.crossed(D.magnifier()), B.crossed(D.magnifier()), B.crossed(D.magnifier()), h=1.7, w=2.2), B.pair(B.pic("hand"), h=1.7, w=2.2)), r"too many failures, and it stops"),
+                B.Panel(B.pair(D.gear(), B.pic("u_curve"), h=2.6, w=3.6, buff=0.7), r"a few parameters, three facts explained"),
+            ])
         self.clear_scene()
 
     def curves(self):

@@ -21,23 +21,6 @@ class Problems(VoiceoverScene):
         self.clear_scene()
 
     def easy_hard(self):
-        head = heading(r"Two kinds of question")
-        easy = VGroup(label(r"the easy problems", font_size=28, color=SEEN),
-                      wrapped_label(r"how the brain discriminates, \ integrates information, \ reports, \ attends, \ "
-                                    r"controls behaviour: \ explained by mechanisms, \ like everything in this series",
-                                    5.2, 22, WHITE)).arrange(DOWN, buff=0.25)
-        hard = VGroup(label(r"the hard problem", font_size=28, color=LOST),
-                      wrapped_label(r"why any of that is accompanied by experience: \ why there is something it is "
-                                    r"like to see red", 5.2, 22, WHITE)).arrange(DOWN, buff=0.25)
-        VGroup(easy, hard).arrange(RIGHT, buff=1.2, aligned_edge=UP).move_to([0, 1.2, 0])
-        rows = rows_of([
-            (r"Nagel, \ 1974: \ \emph{What is it like to be a bat?} \ Chalmers, \ 1995, \ named the hard problem",
-             WHITE),
-            (r"Block, \ 1995: \ access consciousness, \ information available for report and reasoning, \ against "
-             r"phenomenal consciousness, \ the experience itself", HOT),
-            (r"science works on the correlates and on access; \ whether that will reach the hard problem is "
-             r"\emph{Philosophy, Built}, \ Part 31", MODEL),
-        ], 12.0, 24, 0.34).move_to([0, -1.6, 0])
         tag = historical_tag(r"Nagel (1974); \ Chalmers (1995); \ Block (1995)")
         with self.voiceover(
             "Before the theories, two minutes on what they're trying to explain. <bookmark mark='a'/> David "
@@ -51,15 +34,13 @@ class Problems(VoiceoverScene):
             "<bookmark mark='d'/> Science works on the correlates and on access. Whether that will ever reach the "
             "hard problem is a question for philosophy, and it's Part 31 of Philosophy, Built."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            vo.wait_until("a")
-            self.play(FadeIn(easy))
-            vo.wait_until("b")
-            self.play(FadeIn(hard), FadeIn(rows[0]))
-            vo.wait_until("c")
-            self.play(FadeIn(rows[1]))
-            vo.wait_until("d")
-            self.play(FadeIn(rows[2]))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("two_paths"), B.pic("brain"), h=2.6, w=3.6, buff=0.7), r"two kinds of question"),
+                B.Panel(B.pair(D.gear(), B.pic("brain"), B.pic("speech"), h=2.2, w=3.0, buff=0.6), r"easy: how it discriminates, controls, reports"),
+                B.Panel(B.pair(D.drop(1.8, "#FF5C5C"), B.say_("?", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"hard: why is it like something to see red?"),
+                B.Panel(B.row(B.named(B.pair(B.pic("speech")), r"access", size=40), B.say_(r"$\neq$", "#B79CFF"), B.named(B.pair(D.drop(1.6, "#FF5C5C")), r"experience", size=40), buff=0.9), r"only the first can be measured directly"),
+                B.Panel(B.then(B.pair(D.flask()), B.pair(B.crossed(B.pic("lock")))), r"science works on the first; philosophy asks the rest"),
+            ], tag=tag)
         self.clear_scene()
 
     def bet(self):

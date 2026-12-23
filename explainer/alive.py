@@ -158,6 +158,8 @@ MOVES = {
     "truck": (idle, "b"), "tractor": (idle, "b"), "bin_lorry": (idle, "b"), "army_tank": (idle, "b"), "engine": (idle, "b"),
     "flame": (flicker, "b"), "coin": (flip, "c"), "gavel": (knock, "b"), "magnifier": (search, "c"), "phone": (buzz, "c"),
     "feed_phone": (buzz, "c"), "megaphone": (buzz, "c"), "dice": (tumble, "c"), "quill": (write, "b"),
+    "rat": (waddle, "b"), "owl": (waddle, "b"), "cochlea": (turn_slowly, "c"),
+    "balloon": (hover, "c"), "basketball": (turn_slowly, "c"), "tennis_ball": (turn_slowly, "c"),
     "fish": (drift, "c"), "horse": (waddle, "b"), "bear": (waddle, "b"), "penguin": (waddle, "b"), "pigeon": (waddle, "b"),
     "elephant": (waddle, "b"), "ox": (waddle, "b"), "cow": (waddle, "b"), "pig": (waddle, "b"), "chicken": (waddle, "b"),
     "person": (breathe, "b"), "explosion": (glow, "c"), "compass": (sway, "c"), "hand": (sway, "b"), "flask": (sway, "b"),

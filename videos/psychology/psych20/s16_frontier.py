@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych20.common import *  # noqa: F403
 
 
@@ -20,14 +23,6 @@ class Frontier(VoiceoverScene):
         self.clear_scene()
 
     def systems(self):
-        head = heading(r"One system or many?")
-        rows = rows_of([
-            (r"the systems view: \ amnesia spares priming, \ so priming and recognition use different stores", WORD),
-            (r"the single-system challenge: \ one memory strength, \ read by two tests with different noise, \ "
-             r"can produce the same dissociations \ (Berry, \ Shanks and Henson, \ 2008)", CUE),
-            (r"the test between them: \ fit both to the same people's priming and recognition, \ trial by trial", MODEL),
-            (r"the stakes: \ whether ``memory systems'' are parts of the brain, \ or ways of testing one memory", LOST),
-        ], 12.4, 26, 0.38).move_to([0, -0.2, 0])
         tag = published_tag(r"Berry, \ Shanks \& Henson (2008)")
         with self.voiceover(
             "Three open questions. The first is whether memory is one system or many. <bookmark mark='a'/> The "
@@ -40,25 +35,16 @@ class Frontier(VoiceoverScene):
             "<bookmark mark='d'/> At stake is whether the boxes in the textbook diagram are parts of the brain, or "
             "ways of testing one memory."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("brain"), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"one system, or many?"),
+                B.Panel(B.row(B.crossed(B.say_("recall", "#FF7A7A")), B.named(B.pair(B.pic("shield_check")), r"priming", size=40), buff=0.9), r"amnesia spares priming, so: many"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"1", "#4CD98A")), r"strength", size=40), B.pic("wave"), B.pic("wave"), buff=0.9), r"or one strength, read by two noisy tests"),
+                B.Panel(B.pair(B.pic("two_docs"), D.flask(), D.person(2.4), h=2.2, w=3.0, buff=0.6), r"fit both to the same people"),
+                B.Panel(B.pair(B.pic("blocks_tower"), B.say_("?", "#FF9F43"), h=2.6, w=3.6, buff=0.7), r"parts of the brain, or ways of testing?"),
+            ], tag=tag)
         self.clear_scene()
 
     def lives(self):
-        head = heading(r"From lists to lives")
-        rows = rows_of([
-            (r"the laws of this part come from lists of words, \ minutes long", WHITE),
-            (r"Uitvlugt and Healey, \ 2019: \ people recalling the news of the past months show contiguity: \ "
-             r"unrelated stories that broke close in time are recalled together", CTX),
-            (r"contiguity seems roughly scale-free: \ from seconds to months \ (Healey, \ Long and Kahana, \ 2019)",
-             MODEL),
-            (r"open: \ is the context of a life the same drifting vector, \ or a hierarchy of contexts, \ for the "
-             r"hour, \ the day, \ the year?", CUE),
-            (r"open: \ what makes an event boundary, \ a door, \ a new task, \ a new city, \ and what it does to the "
-             r"drift", LOST),
-        ], 12.4, 26, 0.36).move_to([0, -0.2, 0])
         tag = published_tag(r"Uitvlugt \& Healey (2019); \ Healey, \ Long \& Kahana (2019)")
         with self.voiceover(
             "The second question is whether laws found with lists of words describe a life. <bookmark mark='a'/> "
@@ -71,10 +57,14 @@ class Frontier(VoiceoverScene):
             "walking through a door, starting a new job, moving to a new city? Those are some of the most active "
             "questions in memory research."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.then(B.pair(B.pic("clipboard")), B.pair(D.person(2.4))), r"from lists to lives"),
+                B.Panel(B.pair(B.pic("clock"), B.pic("clipboard"), h=2.6, w=3.6, buff=0.7), r"everything today took minutes"),
+                B.Panel(B.pair(D.newspaper(), B.pic("links"), B.pic("calendar"), h=2.2, w=3.0, buff=0.6), r"news that broke together is recalled together"),
+                B.Panel(B.row(B.named(B.pair(B.pic("clock")), r"seconds", size=40), B.named(B.pair(B.pic("calendar")), r"months", size=40), B.say_(r"$=$", "#B79CFF"), buff=0.9), r"the same law at every scale"),
+                B.Panel(B.pair(B.pic("river"), B.say_(r"or", "#FF9F43"), B.pic("graph"), B.say_("?", "#FF9F43"), h=1.9, w=2.4), r"one drift, or many nested ones?"),
+                B.Panel(B.pic("door"), r"what happens at a boundary?"),
+            ], tag=tag)
         self.clear_scene()
 
     def machines(self):

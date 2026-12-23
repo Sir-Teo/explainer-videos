@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych20.common import *  # noqa: F403
 
 # log10(minutes) of a few landmarks, for a log-time axis
@@ -142,17 +145,6 @@ class Savings(VoiceoverScene):
 
     def environment(self):
         head = heading(r"Why would memory fade like that?")
-        rows = rows_of([
-            (r"Anderson and Schooler, \ 1991: \ look at the world, \ not the mind", WHITE),
-            (r"the chance that a word appears in a \emph{New York Times} headline tomorrow, \ against the days since "
-             r"it last did", CUE),
-            (r"the same for the words in parents' speech to children, \ and for the senders of one researcher's email",
-             CUE),
-            (r"in every case, \ the odds of being needed fall as a power of the time since the last use", WORD),
-            (r"so a memory that fades like the odds of its being needed is not failing: \ it is keeping the right "
-             r"things ready", MODEL),
-            (r"the rational analysis of memory: \ ask what problem memory solves, \ then how well", GREY_A),
-        ], 12.4, 27, 0.36).move_to([0, -0.3, 0])
         tag = published_tag(r"Anderson \& Schooler (1991)")
         with self.voiceover(
             "Why should memory fade as a power of time, rather than any other way? <bookmark mark='a'/> In 1991 "
@@ -167,8 +159,13 @@ class Savings(VoiceoverScene):
             "memory is solving, and then how well it solves it. We'll meet the same style of argument again, in "
             "vision and in decision making."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcdef", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.pair(B.pic("decay"), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"why fade like that?"),
+                B.Panel(B.pair(B.crossed(B.pic("brain")), B.pic("world"), h=2.6, w=3.6, buff=0.7), r"1991: look outside the head"),
+                B.Panel(B.pair(D.newspaper(), B.pic("calendar"), B.say_("?", "#4CD98A"), h=2.2, w=3.0, buff=0.6), r"will this word be in the news tomorrow?"),
+                B.Panel(B.pair(B.pic("cradle"), B.pic("speech"), B.pic("envelope"), h=2.2, w=3.0, buff=0.6), r"the same for talk to children, and for email"),
+                B.Panel(B.pair(B.pic("decay"), B.pic("decay"), B.pic("decay"), h=2.2, w=3.0, buff=0.6), r"in all three, need falls as a power of time"),
+                B.Panel(B.pair(B.pic("brain"), B.say_(r"$=$", "#48D6C8"), B.pic("world"), h=2.2, w=3.0, buff=0.6), r"forgetting fits the world it serves"),
+                B.Panel(B.then(B.pair(B.pic("puzzle")), B.pair(B.pic("brain"))), r"first ask what problem memory solves"),
+            ], tag=tag)
         self.clear_scene()

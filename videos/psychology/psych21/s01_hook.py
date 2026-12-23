@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych21.common import *  # noqa: F403
 from explainer.chapter_art import title_art
 
@@ -156,14 +159,6 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def question(self):
-        head = heading(r"Today: \ how memory loses what it had, \ and how it gains what it never had")
-        rows = rows_of([
-            (r"the shape of forgetting, \ and the two great reasons for it", LOST),
-            (r"how memories settle into the brain, \ and why two learning systems are better than one", CTX),
-            (r"spacing and testing: \ the two best-established ways to remember more", CUE),
-            (r"remembering as rebuilding: \ schemas, \ words that were never there, \ suggestion", FALSE),
-            (r"when to trust a memory: \ confidence, \ line-ups, \ and the people who forget nothing", TRACE),
-        ], 11.8, 30, 0.42).move_to([0, -0.3, 0])
         with self.voiceover(
             "Last time, memory was a search, and a remarkably good one. This part is about its two failures, and "
             "they are not the same failure. <bookmark mark='a'/> Memory loses what it had: we'll fit the laws of "
@@ -174,10 +169,14 @@ class Hook(VoiceoverScene):
             "list, the suggestion that becomes a memory. <bookmark mark='e'/> Which leaves the practical question: "
             "when should anyone trust a memory, in a courtroom, a clinic, or a classroom?"
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("brain"), B.pic("two_paths"), h=2.6, w=3.6, buff=0.7), r"memory's two failures"),
+                B.Panel(B.pair(B.pic("decay"), B.say_("?", "#FF7A7A"), h=2.6, w=3.6, buff=0.7), r"it loses what it had"),
+                B.Panel(B.pair(B.pic("hourglass"), B.pic("brain"), h=2.6, w=3.6, buff=0.7), r"how memories settle over time"),
+                B.Panel(B.row(B.named(B.pair(B.pic("calendar")), r"spacing", size=40), B.named(B.pair(B.pic("exam")), r"testing", size=40), buff=0.9), r"the two best ways to remember more"),
+                B.Panel(B.pair(B.say_("never on the list", "#FF7A7A"), B.pic("light_bulb"), h=2.6, w=3.6, buff=0.7), r"it gains what it never had"),
+                B.Panel(B.pair(D.gavel(), D.stethoscope(2.0), D.schoolhouse(), B.say_("?", "#48D6C8"), h=1.9, w=2.4), r"when should anyone trust a memory?"),
+            ])
         self.clear_scene()
 
     def part(self):

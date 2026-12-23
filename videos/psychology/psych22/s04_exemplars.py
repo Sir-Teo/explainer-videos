@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych22.common import *  # noqa: F403
 
 
@@ -153,18 +156,6 @@ class Exemplars(VoiceoverScene):
         self.clear_scene()
 
     def debate(self):
-        head = heading(r"Prototypes or exemplars?")
-        rows = rows_of([
-            (r"Medin and Schwanenflugel, \ 1981: \ categories that no straight boundary separates were not harder to "
-             r"learn: \ a problem for prototypes", EXEMPLAR),
-            (r"Smith and Minda, \ 2000: \ thirty data sets with the 5-4 structure; \ a prototype model with a little "
-             r"memory for exceptions fitted many of them as well", PROTO),
-            (r"Homa's large categories and early learning look prototype-like; \ small categories learnt to "
-             r"perfection look exemplar-like", WHITE),
-            (r"and the models can mimic each other: \ an exemplar model with low precision acts like a prototype \ "
-             r"(Part 48 on telling models apart)", LOST),
-            (r"the most decisive evidence came from problems where attention itself has to be learnt", MODEL),
-        ], 12.4, 25, 0.36).move_to([0, -0.2, 0])
         tag = published_tag(r"Medin \& Schwanenflugel (1981); \ Smith \& Minda (2000)")
         with self.voiceover(
             "The argument has run for forty years. <bookmark mark='a'/> In 1981 Medin and Paula Schwanenflugel showed "
@@ -177,8 +168,12 @@ class Exemplars(VoiceoverScene):
             "much like a prototype. How to tell models apart is Part 48. <bookmark mark='e'/> The most decisive "
             "evidence came from a set of six problems, where it turned out that attention itself has to be learnt."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(B.pic("two_chairs"), B.named(B.pair(B.say_(r"40", "#5AC8FA")), r"years", size=40), buff=0.9), r"averages, or examples?"),
+                B.Panel(B.pair(B.pic("curves_race"), B.crossed(B.pic("ruler")), h=2.6, w=3.6, buff=0.7), r"no straight line needed: not harder to learn"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"30", "#4CD98A")), r"data sets", size=40), B.pic("two_docs"), buff=0.9), r"averages, plus a few exceptions, fit as well"),
+                B.Panel(B.row(B.named(B.pair(B.pic("crowd_dots")), r"large: averages", size=40), B.named(B.pair(B.pic("four_cards")), r"small: examples", size=40), buff=0.9), r"it depends on the category"),
+                B.Panel(B.pair(B.pic("hollow_mask"), B.pic("hollow_mask"), B.say_(r"$\approx$", "#FF9F43"), B.pic("hollow_mask"), h=1.9, w=2.4), r"and the models can mimic each other"),
+                B.Panel(B.pair(B.say_(r"6", "#48D6C8"), B.pic("eye"), h=2.6, w=3.6, buff=0.7), r"six problems made it clear"),
+            ], tag=tag)
         self.clear_scene()

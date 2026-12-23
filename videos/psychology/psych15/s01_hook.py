@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.psychology.psych15.common import *  # noqa: F403
@@ -93,13 +96,6 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def question(self):
-        head = heading(r"Today: \ the other senses")
-        rows = rows_of([
-            (r"how does a pressure wave become a voice, \ a melody, \ a place in space?", SOUND),
-            (r"how do touch, \ the body's position, \ smell, \ taste and balance code the world?", TOUCH),
-            (r"why does pain not simply follow the injury?", PAIN),
-            (r"and when the senses disagree, \ who wins? \ Part 14's rule, \ again", PRIOR),
-        ], 11.8, 32, 0.45).move_to([0, -0.2, 0])
         with self.voiceover(
             "Part 13 followed light into the eye. Today, everything else. <bookmark mark='a'/> How does a pressure "
             "wave, a few millionths of an atmosphere, become a voice, a melody, a place in space? "
@@ -108,10 +104,13 @@ class Hook(VoiceoverScene):
             "notice a wound and an amputee can feel a hand that isn't there? <bookmark mark='d'/> And when the senses "
             "disagree, which wins? The answer, once again, is the rule of Part 14."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.crossed(B.pic("eye")), B.pic("ear"), B.pic("hand"), B.pic("tongue"), h=1.9, w=2.4), r"everything but the eye"),
+                B.Panel(B.then(B.pair(B.pic("wave")), B.pair(B.pic("ear"), B.pic("speech"))), r"how does pressure become a voice?"),
+                B.Panel(B.pair(B.pic("hand"), D.drop(1.6), B.pic("tongue"), B.pic("compass"), h=1.9, w=2.4), r"touch, smell, taste, balance"),
+                B.Panel(B.pair(B.pic("shock"), B.say_("?", "#B79CFF"), D.person(2.4), h=2.2, w=3.0, buff=0.6), r"why doesn't pain follow the injury?"),
+                B.Panel(B.pair(B.pic("eye"), B.say_(r"$\neq$", "#FF9F43"), B.pic("ear"), B.say_("?", "#FF9F43"), h=1.9, w=2.4), r"when they disagree, which wins?"),
+            ])
         self.clear_scene()
 
     def part(self):

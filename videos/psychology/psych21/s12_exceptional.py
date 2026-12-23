@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych21.common import *  # noqa: F403
 
 
@@ -20,17 +23,6 @@ class Exceptional(VoiceoverScene):
         self.clear_scene()
 
     def mnemonist(self):
-        head = heading(r"S., \ the mnemonist")
-        rows = rows_of([
-            (r"Moscow, \ from the 1920s: \ Alexander Luria studied a journalist, \ S., \ for thirty years", WHITE),
-            (r"he repeated long tables of numbers and lists of nonsense, \ forwards or backwards, \ and recalled "
-             r"them again years later", TRACE),
-            (r"every word came with images, \ colours, \ tastes: \ a strong synaesthesia", CTX),
-            (r"his trouble was forgetting: \ he wrote things down and burnt the paper, \ trying to be rid of them",
-             LOST),
-            (r"and abstraction: \ a story read aloud became a flood of images; \ a metaphor, \ a poem, \ a face that "
-             r"changed its expression, \ were hard for him", FALSE),
-        ], 12.4, 26, 0.38).move_to([0, -0.2, 0])
         tag = historical_tag(r"Luria (1968), \ \emph{The Mind of a Mnemonist}")
         with self.voiceover(
             "So far forgetting has been the enemy. What would a memory that didn't forget be like? "
@@ -44,26 +36,18 @@ class Exceptional(VoiceoverScene):
             "got in each other's way; metaphors and poetry troubled him, and faces were hard to recognise because "
             "they kept changing expression. Remembering every particular, he struggled with the general."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("brain"), B.pic("lock"), B.say_("?", "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"what if you never forgot?"),
+                B.Panel(B.row(D.person(2.4), B.pic("clipboard"), B.named(B.pair(B.say_(r"30", "#FF7A7A")), r"years", size=40), buff=0.9), r"Luria studied him from the 1920s"),
+                B.Panel(B.pair(B.pic("tiles"), B.pic("repeat"), h=2.6, w=3.6, buff=0.7), r"long tables, forwards and backwards"),
+                B.Panel(B.then(B.pair(B.pic("speech")), B.pair(B.pic("hues"))), r"every word came in colours and tastes"),
+                B.Panel(B.pair(D.flame(2.0), D.invoice(1.6), B.crossed(B.pic("decay")), h=2.2, w=3.0, buff=0.6), r"he wrote it down and burned it, in vain"),
+                B.Panel(B.pair(B.pic("crowd_dots"), B.say_(r"$\neq$", "#48D6C8"), B.pic("light_bulb"), h=2.2, w=3.0, buff=0.6), r"too many particulars; the general was lost"),
+            ], tag=tag)
         self.clear_scene()
 
     def hsam(self):
         p = archive.PATIHIS_2013.data
-        head = heading(r"Highly superior autobiographical memory")
-        rows = rows_of([
-            (r"Parker, \ Cahill and McGaugh, \ 2006: \ a woman, \ AJ, \ who could say what she did on almost every "
-             r"day of her life since her teens, \ checked against her diaries", WHITE),
-            (r"since then, \ a few dozen people found with the same ability; \ their memory for lists and "
-             r"laboratory tasks is often ordinary", TRACE),
-            (rf"Patihis and colleagues, \ 2013: \ {p['hsam']} people with this memory and {p['controls']} controls, "
-             r"\ given the DRM lists and misinformation", CUE),
-            (r"they were just as susceptible: \ as many false lures, \ as much taken in from misleading accounts",
-             FALSE),
-            (r"even the best autobiographical memories are reconstructed", MODEL),
-        ], 12.4, 25, 0.36).move_to([0, -0.2, 0])
         tag = historical_tag(archive.PATIHIS_2013.cite)
         with self.voiceover(
             "There are people today with a different kind of exceptional memory. <bookmark mark='a'/> In 2006 "
@@ -77,10 +61,14 @@ class Exceptional(VoiceoverScene):
             "recognitions of lures, as many details taken in from a misleading account. <bookmark mark='e'/> Even "
             "the most remarkable autobiographical memories are reconstructed."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("calendar"), B.pic("brain"), h=2.6, w=3.6, buff=0.7), r"a different exceptional memory"),
+                B.Panel(B.pair(B.pic("calendar"), B.pic("quill"), B.pic("shield_check"), h=2.2, w=3.0, buff=0.6), r"almost any date, checked against diaries"),
+                B.Panel(B.pair(D.person(2.4), B.crossed(B.pic("tiles")), h=2.6, w=3.6, buff=0.7), r"for their own lives, not for lists"),
+                B.Panel(B.row(B.named(B.pair(B.say_(rf"{p['hsam']}", "#B79CFF")), r"of them", size=40), B.named(B.pair(B.say_(rf"{p['controls']}", "#B79CFF")), r"others", size=40), B.pic("clipboard"), buff=0.9), r"tested with lists and false details"),
+                B.Panel(B.bars([(1, "", "them", "#FF7A7A"), (1, "", "everyone else", "#5AC8FA")], width=1.6, buff=1.6, size=48), r"just as many false memories"),
+                B.Panel(B.pair(B.pic("blocks_tower"), B.pic("brain"), h=2.6, w=3.6, buff=0.7), r"even these are reconstructed"),
+            ], tag=tag)
         self.clear_scene()
 
     def why_forget(self):

@@ -80,7 +80,7 @@ class Wanting(VoiceoverScene):
                 B.Panel(B.pair(B.pic("target"), B.say_(r"$1\,\mathrm{mm}^3$", "#FF7A7A"), h=2.6, w=3.6, buff=0.7), r"hotspots a cubic millimetre in size"),
                 B.Panel(B.then(B.named(B.pair(D.drop(1.4)), r"opioids", size=40), B.named(B.pair(B.pic("heart")), r"liking", size=40)), r"stirred by opioids, sweets are liked more"),
                 B.Panel(B.row(B.named(B.pair(B.pic("ox")), r"wanting", size=40), B.named(B.pair(B.pic("teacup")), r"liking", size=40), buff=0.9), r"one robust system, one fragile"),
-                B.Panel(B.pair(B.pic("lever"), B.crossed(B.pic("heart")), h=2.6, w=3.6, buff=0.7), r"the rat was wanting, not enjoying"),
+                B.Panel(B.pair(B.pic("rat"), B.pic("lever"), B.crossed(B.pic("heart")), h=2.6, w=3.6, buff=0.7), r"the rat was wanting, not enjoying"),
             ], tag=tag)
         self.clear_scene()
 

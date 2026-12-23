@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych21.common import *  # noqa: F403
 
 
@@ -20,18 +23,6 @@ class Frontier(VoiceoverScene):
         self.clear_scene()
 
     def weaken(self):
-        head = heading(r"Weakening a fear by reconsolidation?")
-        rows = rows_of([
-            (r"Kindt, \ Soeter and Vervliet, \ 2009: \ people learnt to fear a picture paired with a shock; \ a day "
-             r"later, \ propranolol before a single reminder", WHITE),
-            (r"the next day their startle response to the picture was gone, \ though they still knew the "
-             r"picture had meant a shock", CUE),
-            (r"Brunet and colleagues, \ 2018: \ a randomised trial in post-traumatic stress disorder, \ propranolol "
-             r"before recalling the trauma, \ weekly: \ larger improvement than placebo", MODEL),
-            (r"other attempts have failed, \ and the conditions under which a memory reopens are not known: \ "
-             r"open", LOST),
-            (r"and a question beyond the science: \ which memories should anyone be allowed to weaken?", FALSE),
-        ], 12.4, 25, 0.36).move_to([0, -0.2, 0])
         tag = published_tag(r"Kindt, \ Soeter \& Vervliet (2009); \ Brunet et al.\ (2018)")
         with self.voiceover(
             "Three open questions. The first: if recalling a memory reopens it, can a harmful memory be weakened? "
@@ -46,10 +37,14 @@ class Frontier(VoiceoverScene):
             "<bookmark mark='e'/> And if it works, there's a question that isn't scientific: which memories should "
             "anyone be allowed to weaken?"
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.then(B.pair(B.pic("lock")), B.pair(B.pic("brain"), B.say_("?", "#5AC8FA"))), r"can a harmful memory be weakened?"),
+                B.Panel(B.pair(B.pic("shock"), D.pill_bottle(2.0), B.pic("eye"), h=2.2, w=3.0, buff=0.6), r"a fear learned, a drug, a reminder"),
+                B.Panel(B.row(B.named(B.pair(B.crossed(B.pic("explosion"))), r"the startle", size=40), B.named(B.pair(D.book(1.8)), r"the knowledge", size=40), buff=0.9), r"the feeling went; the knowledge stayed"),
+                B.Panel(B.pair(B.pic("dice"), D.pill_bottle(2.0), B.pic("shield_check"), h=2.2, w=3.0, buff=0.6), r"2018: a trial, and symptoms improved"),
+                B.Panel(B.pair(B.pic("two_paths"), B.say_("?", "#FF9F43"), h=2.6, w=3.6, buff=0.7), r"other attempts failed, and nobody knows why"),
+                B.Panel(B.pair(D.scales(), B.pic("brain"), B.say_("?", "#48D6C8"), h=2.2, w=3.0, buff=0.6), r"which memories may anyone weaken?"),
+            ], tag=tag)
         self.clear_scene()
 
     def engrams(self):
@@ -87,21 +82,6 @@ class Frontier(VoiceoverScene):
         self.clear_scene()
 
     def machines(self):
-        head = heading(r"Forgetting in machines")
-        eq = MathTex(r"L(\theta) = L_{\text{new}}(\theta) + \sum_i \frac{\lambda}{2} F_i\,(\theta_i - "
-                     r"\theta^{*}_{\text{old}, i})^2", font_size=36).move_to([0, 1.8, 0])
-        eq[0][6:15].set_color(CUE)
-        rows = rows_of([
-            (r"chapter 4's penguin, \ at scale: \ a network trained on task after task forgets the earlier ones", LOST),
-            (r"Kirkpatrick and colleagues, \ 2017: \ \emph{elastic weight consolidation}: \ make the weights that "
-             r"mattered for old tasks stiff, \ in proportion to their Fisher information $F_i$", MODEL),
-            (r"the brain's answer, \ replay, \ is the other main approach: \ keep or regenerate old examples, \ and "
-             r"interleave them", TRACE),
-            (r"and the reverse problem: \ \emph{unlearning}, \ removing what a model learnt from data it should not "
-             r"keep, \ without retraining from scratch", FALSE),
-            (r"open: \ whether the brain stiffens synapses as this penalty does, \ and whether forgetting on "
-             r"purpose can be made reliable in either", CUE),
-        ], 12.4, 24, 0.32).to_edge(DOWN, buff=0.65)
         tag = published_tag(r"Kirkpatrick et al.\ (2017)")
         with self.voiceover(
             "And the third question is about machines. <bookmark mark='a'/> Chapter four's penguin, at scale: a "
@@ -116,10 +96,12 @@ class Frontier(VoiceoverScene):
             "<bookmark mark='e'/> Open: whether real synapses stiffen the way this penalty does, and whether "
             "forgetting on purpose can be made reliable, in brains or machines."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag), FadeIn(rows[0]))
-            vo.wait_until("b")
-            self.play(Write(eq), FadeIn(rows[1]))
-            for m, r in zip("cde", rows[2:]):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("robot_head"), B.pic("outage"), h=2.6, w=3.6, buff=0.7), r"forgetting, in machines"),
+                B.Panel(B.then(B.pair(B.pic("robot_head"), B.pic("penguin")), B.pair(B.crossed(B.pic("pigeon")))), r"a new task pushes out the old"),
+                B.Panel(B.pair(B.pic("weights"), B.pic("lock"), h=2.6, w=3.6, buff=0.7), r"stiffen the weights that mattered"),
+                B.Panel(B.pair(B.pic("repeat"), B.pic("shuffle"), h=2.6, w=3.6, buff=0.7), r"or replay the old examples"),
+                B.Panel(B.pair(B.pic("robot_head"), B.pic("snip"), h=2.6, w=3.6, buff=0.7), r"and forgetting on purpose: unlearning"),
+                B.Panel(B.pair(B.pic("synapse"), B.pic("robot_head"), B.say_("?", "#48D6C8"), h=2.2, w=3.0, buff=0.6), r"do real synapses stiffen like that?"),
+            ], tag=tag)
         self.clear_scene()

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych26.common import *  # noqa: F403
 
 
@@ -51,24 +54,6 @@ class Systems(VoiceoverScene):
         self.clear_scene()
 
     def story_(self):
-        head = heading(r"System 1 and System 2")
-        s1 = VGroup(label(r"System 1", font_size=30, color=HEUR),
-                    wrapped_label(r"fast, \ automatic, \ effortless, \ associative; \ the answer that comes", 4.8, 23,
-                                  WHITE)).arrange(DOWN, buff=0.2)
-        s2 = VGroup(label(r"System 2", font_size=30, color=NORM),
-                    wrapped_label(r"slow, \ deliberate, \ effortful, \ rule-based; \ the check, \ when it runs", 4.8,
-                                  23, WHITE)).arrange(DOWN, buff=0.2)
-        VGroup(s1, s2).arrange(RIGHT, buff=1.5).move_to([0, 1.3, 0])
-        rows = rows_of([
-            (r"Stanovich and West, \ 2000, \ named them; \ Kahneman's \emph{Thinking, \ Fast and Slow}, \ 2011, "
-             r"\ made them famous", WHITE),
-            (r"default-interventionist: \ System 1 proposes, \ System 2 sometimes intervenes \ (Evans and Stanovich, "
-             r"\ 2013)", MODEL),
-            (r"the evidence: \ time pressure and memory load push answers toward the intuitive; \ some people, \ "
-             r"and some moods, \ check more", GREY_A),
-            (r"the critics: \ the lists of features do not line up; \ one process with a quick default may do as "
-             r"well \ (Keren and Schul, \ 2009; \ Kruglanski and Gigerenzer, \ 2011)", LOSS),
-        ], 12.0, 23, 0.3).move_to([0, -1.5, 0])
         tag = published_tag(r"Stanovich \& West (2000); \ Evans \& Stanovich (2013); \ Kruglanski \& Gigerenzer "
                             r"(2011)")
         with self.voiceover(
@@ -84,12 +69,13 @@ class Systems(VoiceoverScene):
             "near a quick default may produce the same signatures. Gideon Keren and Yaacov Schul made the case in "
             "2009, and Arie Kruglanski and Gigerenzer in 2011."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            vo.wait_until("a")
-            self.play(FadeIn(s1), FadeIn(s2), FadeIn(rows[0]))
-            for m, r in zip("bcd", rows[1:]):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.coin_stack(3, 0.3), B.pic("brain"), h=2.6, w=3.6, buff=0.7), r"the poster child of a popular idea"),
+                B.Panel(B.row(B.named(B.pair(B.pic("explosion")), r"System 1: fast", size=40), B.named(B.pair(D.magnifier()), r"System 2: slow", size=40), buff=0.9), r"one answers, one checks"),
+                B.Panel(B.then(B.pair(B.pic("light_bulb")), B.pair(D.magnifier(), B.say_(r"?", "#4CD98A"))), r"a default, sometimes overruled"),
+                B.Panel(B.then(B.pair(B.pic("clock"), B.pic("weights")), B.pair(B.pic("light_bulb"))), r"rush people, and intuition wins"),
+                B.Panel(B.pair(B.pic("chain_break"), B.pic("two_chairs"), h=2.6, w=3.6, buff=0.7), r"the features often come apart, critics say"),
+            ], tag=tag)
         self.clear_scene()
 
     def one_process(self):

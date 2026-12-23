@@ -62,7 +62,7 @@ class Frontier(VoiceoverScene):
             B.storyboard(self, vo, "abcde", [
                 B.Panel(B.pair(B.pic("bear"), B.pic("pigeon"), B.say_("?", "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"do animals have emotions?"),
                 B.Panel(B.row(B.pic("brain"), B.named(B.pair(B.say_(r"7", "#FF7A7A")), r"systems", size=40), buff=0.9), r"seeking, rage, fear, lust, care, grief, play"),
-                B.Panel(B.pair(B.pic("hand"), B.pic("speaker"), B.say_(r"$50\,\mathrm{kHz}$", "#4CD98A"), h=2.2, w=3.0, buff=0.6), r"tickled rats chirp, and come back for more"),
+                B.Panel(B.pair(B.pic("rat"), B.pic("hand"), B.pic("speaker"), B.say_(r"$50\,\mathrm{kHz}$", "#4CD98A"), h=1.9, w=2.6, buff=0.45), r"tickled rats chirp, and come back for more"),
                 B.Panel(B.pair(B.pic("shield_check"), B.say_(r"$\neq$", "#B79CFF"), B.pic("heart"), h=2.2, w=3.0, buff=0.6), r"the reply: survival circuits, not feelings"),
                 B.Panel(B.pair(B.pic("ruler"), B.pic("clipboard"), h=2.6, w=3.6, buff=0.7), r"measure the state: does it last, does it scale?"),
                 B.Panel(B.then(B.pair(B.pic("hand")), B.pair(VGroup(*[Dot([0.5 * x, 0.35 * y, 0], radius=0.11, color="#48D6C8") for x, y in ((-2, 0), (-1, 1), (0, -1), (1, 1), (2, 0), (0.3, 0.4))]))), r"flies stay alarmed after a shadow"),

@@ -8,7 +8,8 @@ from __future__ import annotations
 import inspect
 
 import numpy as np
-from manim import (BOLD, DOWN, LEFT, ORIGIN, PI, RIGHT, UP, Annulus, Arc, Arrow, Circle, DashedLine, Ellipse, Line,
+from manim import (BOLD, DOWN, LEFT, ORIGIN, PI, RIGHT, UP, Annulus, Arc, ArcBetweenPoints, Arrow, Circle,
+                   CubicBezier, DashedLine, Ellipse, Line,
                    Polygon, RoundedRectangle, Square, Text, Triangle, VGroup, VMobject)
 
 Y, B, R, G, V, O = "#FFD166", "#5AC8FA", "#FF6B6B", "#4CD98A", "#B79CFF", "#FF9F43"
@@ -1287,6 +1288,70 @@ def mosaic_cells():
         for i in range(5):
             g.add(c(-2.2 + i * 1.05 + 0.52 * (j % 2), 1.4 - 0.92 * j, 0.5, (R, G, R, G, B)[(3 * i + 2 * j) % 5]))
     return g
+
+
+def basketball():
+    g = VGroup(c(0, 0, 2.4, O), ln((-2.4, 0), (2.4, 0), BG, 9), ln((0, -2.4), (0, 2.4), BG, 9))
+    for sx in (-1, 1):
+        g.add(ArcBetweenPoints([sx * 1.7, 1.69, 0], [sx * 1.7, -1.69, 0], angle=sx * 2.0, stroke_color=BG, stroke_width=9))
+    return g
+
+
+def tennis_ball():
+    g = VGroup(c(0, 0, 2.3, "#D3EA3A"))
+    for sx in (-1, 1):
+        g.add(ArcBetweenPoints([sx * 1.55, 1.7, 0], [sx * 1.55, -1.7, 0], angle=sx * 2.2, stroke_color=W, stroke_width=12))
+    return g
+
+
+def balloon():
+    return VGroup(CubicBezier([0, -1.1, 0], [0.5, -1.6, 0], [-0.5, -2.2, 0], [0, -2.8, 0], stroke_color=L, stroke_width=6),
+                  Ellipse(width=3.2, height=3.9, stroke_width=0, fill_color=R, fill_opacity=1).move_to([0, 0.9, 0]),
+                  p([(0, -0.95), (-0.32, -1.35), (0.32, -1.35)], R, 0, R),
+                  Ellipse(width=0.5, height=1.0, stroke_width=0, fill_color=W, fill_opacity=0.55).rotate(-0.5).move_to([-0.75, 1.7, 0]))
+
+
+def rat():
+    fur, dark, pink = "#B9C0CC", "#8D96A6", "#F29BB8"
+    return VGroup(CubicBezier([-2.0, -1.0, 0], [-3.4, -1.7, 0], [-3.0, 0.7, 0], [-4.0, 0.3, 0], stroke_color=pink, stroke_width=11),
+                  Ellipse(width=4.4, height=2.7, stroke_width=0, fill_color=fur, fill_opacity=1).move_to([-0.3, -0.2, 0]),
+                  p([(1.0, 0.95), (3.3, -0.35), (3.2, -0.75), (1.0, -1.2)], fur, 0, fur),
+                  c(1.0, 1.0, 0.62, dark), c(1.0, 1.0, 0.38, pink), c(3.28, -0.52, 0.2, pink), c(2.0, 0.2, 0.17, BG),
+                  Ellipse(width=0.9, height=0.4, stroke_width=0, fill_color=pink, fill_opacity=1).move_to([-1.2, -1.5, 0]),
+                  Ellipse(width=0.9, height=0.4, stroke_width=0, fill_color=pink, fill_opacity=1).move_to([0.9, -1.5, 0]))
+
+
+def ear():
+    skin, dark = "#E8B48C", "#B97F58"
+    return VGroup(blob([(-0.9, -2.2), (0.2, -2.4), (0.9, -1.3), (1.9, 0.2), (1.8, 1.8), (0.4, 2.6), (-1.1, 2.0), (-1.6, 0.6), (-1.3, -0.8)], skin),
+                  CubicBezier([-0.9, 0.3, 0], [-0.9, 2.2, 0], [1.5, 2.2, 0], [1.1, 0.4, 0], stroke_color=dark, stroke_width=11),
+                  CubicBezier([1.1, 0.4, 0], [0.9, -0.6, 0], [0.1, -0.6, 0], [0.1, -1.4, 0], stroke_color=dark, stroke_width=11),
+                  CubicBezier([-0.2, 0.9, 0], [0.8, 1.2, 0], [0.7, 0.0, 0], [-0.3, -0.3, 0], stroke_color=dark, stroke_width=11),
+                  Ellipse(width=0.55, height=0.8, stroke_width=0, fill_color="#6E4630", fill_opacity=1).move_to([-0.55, -0.35, 0]))
+
+
+def cochlea():
+    t = np.linspace(0, 5.2 * PI, 90)
+    m = VMobject(stroke_color=B, stroke_width=20)
+    m.set_points_smoothly([np.array([(0.25 + 0.135 * a) * np.cos(a), (0.25 + 0.135 * a) * np.sin(a), 0]) for a in t])
+    return VGroup(m, c(*m.get_end()[:2], 0.26, Y))
+
+
+def tongue():
+    return VGroup(Ellipse(width=5.0, height=2.6, stroke_width=0, fill_color="#D2454F", fill_opacity=1).move_to([0, 0.9, 0]),
+                  Ellipse(width=3.9, height=1.5, stroke_width=0, fill_color="#5A1420", fill_opacity=1).move_to([0, 0.9, 0]),
+                  r(0, 1.45, 2.6, 0.42, W, rad=0.1),
+                  r(0, -0.65, 2.5, 3.1, "#FF8FA3", rad=1.24), ln((0, 0.5), (0, -1.5), "#D2657A", 8))
+
+
+def owl():
+    fur, pale = "#A9794F", "#E9D3B4"
+    g = VGroup(p([(-1.7, 1.2), (-1.75, 2.7), (-0.5, 2.0)], fur, 0, fur), p([(1.7, 1.2), (1.75, 2.7), (0.5, 2.0)], fur, 0, fur),
+               Ellipse(width=4.0, height=5.0, stroke_width=0, fill_color=fur, fill_opacity=1).move_to([0, -0.1, 0]),
+               Ellipse(width=2.5, height=2.7, stroke_width=0, fill_color=pale, fill_opacity=1).move_to([0, -1.2, 0]))
+    for sx in (-1, 1):
+        g.add(c(0.85 * sx, 0.95, 0.85, W), c(0.85 * sx, 0.95, 0.45, BG), c(0.85 * sx + 0.15, 1.1, 0.13, W))
+    return g.add(p([(-0.28, 0.5), (0.28, 0.5), (0, -0.15)], O, 0, O))
 
 
 def marshmallow():

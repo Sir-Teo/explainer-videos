@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych22.common import *  # noqa: F403
 
 LEVEL_COL = (CAT_B, MODEL, EXEMPLAR)
@@ -147,27 +150,6 @@ class Theories(VoiceoverScene):
         self.clear_scene()
 
     def essences(self):
-        head = heading(r"Psychological essentialism")
-        left = VGroup(label(r"Keil, \ 1989: \ transformations", font_size=26, color=CAT_A),
-                      rows_of([(r"a raccoon is dyed, \ shaved and given a sac of smelly liquid, \ until it looks and "
-                                r"smells like a skunk", WHITE),
-                               (r"kindergartners were often swayed by the new looks; \ by fourth grade, \ children "
-                                r"said it is still a raccoon", MODEL),
-                               (r"for artefacts, \ a coffeepot rebuilt into a bird feeder, \ children of every age "
-                                r"accepted the change", GREY_A)], 5.6, 20, 0.28)
-                      ).arrange(DOWN, buff=0.3, aligned_edge=LEFT).move_to([-3.3, 0.6, 0])
-        right = VGroup(label(r"Gelman \& Markman, \ 1986: \ induction", font_size=26, color=PROTO),
-                       rows_of([(r"a flamingo feeds its baby mashed-up food; \ a bat feeds its baby milk; \ a "
-                                 r"blackbird \ (which looks like the bat) \ is called a bird", WHITE),
-                                (r"how does the blackbird feed its baby? \ four-year-olds mostly followed the name, "
-                                 r"\ not the look", MODEL),
-                                (r"a shared name says that kinds share hidden insides, \ and young children use it",
-                                 GREY_A)], 5.6, 20, 0.28)
-                       ).arrange(DOWN, buff=0.3, aligned_edge=LEFT).move_to([3.3, 0.6, 0])
-        rows = rows_of([
-            (r"people treat natural kinds as having an essence they may not know but believe in: \ \emph{psychological "
-             r"essentialism} \ (Medin \& Ortony, \ 1989)", MODEL),
-        ], 12.4, 22, 0.3).to_edge(DOWN, buff=0.65)
         tag = published_tag(r"Keil (1989); \ Gelman \& Markman (1986); \ Medin \& Ortony (1989)")
         with self.voiceover(
             "Where do these theories come from? Children have them early. <bookmark mark='a'/> Frank Keil told "
@@ -182,11 +164,10 @@ class Theories(VoiceoverScene):
             "essence, which they may not know, but believe is there. It is a theory, not a resemblance, and it "
             "appears in preschool."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            vo.wait_until("a")
-            self.play(FadeIn(left))
-            vo.wait_until("b")
-            self.play(FadeIn(right))
-            vo.wait_until("c")
-            self.play(FadeIn(rows[0]))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.pair(B.pic("cradle"), B.pic("light_bulb"), h=2.6, w=3.6, buff=0.7), r"children have theories early"),
+                B.Panel(B.then(B.pair(D.vial(1.8), B.pic("mask")), B.pair(B.say_("?", "#FF7A7A"))), r"a raccoon made to look like a skunk is?"),
+                B.Panel(B.row(B.named(B.pair(B.pic("penguin")), r"a bird", size=40), B.say_(r"$\neq$", "#4CD98A"), B.named(B.pair(D.cow()), r"looks", size=40), buff=0.9), r"children followed the name, not the look"),
+                B.Panel(B.pair(B.pic("lock"), B.pic("helix"), h=2.6, w=3.6, buff=0.7), r"a hidden essence, believed to be there"),
+            ], tag=tag)
         self.clear_scene()

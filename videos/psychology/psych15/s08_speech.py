@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.psychology.psych15.common import *  # noqa: F403
@@ -115,14 +118,6 @@ class Speech(VoiceoverScene):
         self.clear_scene()
 
     def refined(self):
-        head = heading(r"The story, \ and the record")
-        rows = rows_of([
-            (r"the peak at the boundary is robust, \ and found in many languages", TIMING),
-            (r"but ``deaf within a category'' is too strong", BAD),
-            (r"2002: \ McMurray, \ Tanenhaus and Aslin track the eyes as people hear words", WHITE),
-            (r"looks to the competing word rise smoothly as the sound nears the boundary: \ the detail is heard and used", SOUND),
-            (r"categories shape what we report; \ they do not erase what we hear", PRIOR),
-        ], 12.6, 29, 0.4).move_to([0, -0.1, 0])
         tag = published_tag(archive.MCMURRAY_2002.cite)
         with self.voiceover(
             "This is a case where the finding held and the story didn't. <bookmark mark='a'/> The peak in "
@@ -135,10 +130,14 @@ class Speech(VoiceoverScene):
             "<bookmark mark='e'/> Categories shape what people report; they don't erase what people hear. The Ledger "
             "will record this one as story and record."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(B.named(B.pair(B.pic("shield_check")), r"the finding", size=40), B.named(B.pair(B.crossed(D.book(1.8))), r"the story", size=40), buff=0.9), r"the finding held; the story didn't"),
+                B.Panel(B.pair(B.pic("repeat"), B.pic("world"), h=2.6, w=3.6, buff=0.7), r"the peak is there in many languages"),
+                B.Panel(B.pair(B.crossed(B.pic("ear")), h=3.2, w=6.0), r"but we aren't deaf within a category"),
+                B.Panel(B.pair(B.pic("eye"), B.pic("ear"), B.pic("speech"), h=2.2, w=3.0, buff=0.6), r"2002: watch the eyes while they listen"),
+                B.Panel(B.then(B.pair(B.pic("eye")), B.pair(B.pic("bars_two"))), r"the fine detail was heard, and used"),
+                B.Panel(B.pair(B.pic("speech"), B.say_(r"$\neq$", "#48D6C8"), B.pic("ear"), h=2.2, w=3.0, buff=0.6), r"what we report isn't all we hear"),
+            ], tag=tag)
         self.clear_scene()
 
     def mcgurk(self):

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych21.common import *  # noqa: F403
 
 RI_COL = (TRACE, CUE, CTX, FALSE)
@@ -198,17 +201,6 @@ class Spacing(VoiceoverScene):
         self.clear_scene()
 
     def why(self):
-        head = heading(r"Why spacing works: \ three accounts")
-        rows = rows_of([
-            (r"deficient processing: \ a repetition straight after the first feels familiar, \ and gets less "
-             r"attention", CUE),
-            (r"encoding variability: \ context drifts \ (Part 20), \ so spaced repetitions bind the item to more "
-             r"contexts, \ and more cues will find it later", CTX),
-            (r"study-phase retrieval: \ the second study reminds you of the first; \ an effortful reminder, \ after "
-             r"a gap, \ strengthens more: \ Pavlik and Anderson's rule", TRACE),
-            (r"they are not exclusive, \ and the last one leads straight to the next chapter: \ retrieval itself "
-             r"is what strengthens", MODEL),
-        ], 12.4, 26, 0.42).move_to([0, -0.2, 0])
         with self.voiceover(
             "Why does it work? There are three classic accounts. <bookmark mark='a'/> Deficient processing: a "
             "repetition right after the first feels familiar, so it gets less attention. <bookmark mark='b'/> "
@@ -219,8 +211,11 @@ class Spacing(VoiceoverScene):
             "<bookmark mark='d'/> They aren't exclusive, and the last of them leads to the next chapter. If "
             "retrieving a memory is what strengthens it, then the best way to study may be to test yourself."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("calendar"), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"why does spacing work?"),
+                B.Panel(B.pair(B.pic("repeat"), D.bed(2.4), h=2.6, w=3.6, buff=0.7), r"too soon, and it feels familiar: less attention"),
+                B.Panel(B.pair(B.pic("key"), B.pic("key"), B.pic("key"), h=2.2, w=3.0, buff=0.6), r"spaced out, it gets more cues"),
+                B.Panel(B.pair(B.pic("dumbbell"), B.pic("light_bulb"), h=2.6, w=3.6, buff=0.7), r"an effortful reminder strengthens more"),
+                B.Panel(B.pair(B.pic("exam"), D.person(2.4), h=2.6, w=3.6, buff=0.7), r"so the best study may be a test"),
+            ])
         self.clear_scene()

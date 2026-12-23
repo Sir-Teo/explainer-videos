@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych15.common import *  # noqa: F403
 
 
@@ -18,12 +21,6 @@ class Balance(VoiceoverScene):
 
     def vestibular(self):
         head = heading(r"The vestibular sense")
-        rows = rows_of([
-            (r"beside each cochlea: \ three semicircular canals for turning, \ two otolith organs for tilt and acceleration", WHITE),
-            (r"hair cells again, \ the same kind that hear, \ bent by fluid and tiny crystals", SOUND),
-            (r"its fastest job: \ keep the eyes still as the head moves, \ a reflex of about 10 ms", TIMING),
-            (r"shake your head while reading this line: \ the words stay readable; \ shake the screen instead, \ and they blur", YOU),
-        ], 12.6, 28, 0.42).move_to([0, -0.1, 0])
         with self.voiceover(
             "There's a sense organ next to each cochlea that you've probably never thought about. "
             "<bookmark mark='a'/> Three semicircular canals, at right angles to each other, sense the head turning; "
@@ -34,21 +31,16 @@ class Balance(VoiceoverScene):
             "reading this line: the words stay readable. Now keep your head still and imagine the screen shaking at "
             "the same speed: the words would blur, because the reflex only knows about your head."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("cochlea"), B.pic("compass"), h=2.6, w=3.6, buff=0.7), r"the organ next door"),
+                B.Panel(B.row(*[Circle(radius=0.7, stroke_width=14, color=k) for k in ("#5AC8FA", "#4CD98A", "#FF9F43")], buff=0.3), r"three canals for turning, two organs for tilt"),
+                B.Panel(B.then(B.pair(B.pic("crystal"), B.pic("wave")), B.pair(B.pic("neuron"))), r"hair cells again, bent by crystals"),
+                B.Panel(B.pair(B.pic("eye"), B.say_(r"$10\,\mathrm{ms}$", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"it holds your eyes still, fast"),
+                B.Panel(B.pair(D.person(2.4), D.book(1.8), B.pic("shield_check"), h=2.2, w=3.0, buff=0.6), r"shake your head: the words stay put"),
+            ])
         self.clear_scene()
 
     def sickness(self):
-        head = heading(r"When the senses disagree")
-        rows = rows_of([
-            (r"reading in a car: \ the inner ear says moving, \ the eyes say still", SOUND),
-            (r"a headset's game: \ the eyes say moving, \ the inner ear says still", VISION),
-            (r"sensory conflict theory \ (Reason and Brand, \ 1975): \ the mismatch, \ not the motion, \ makes you sick", BAD),
-            (r"usually the senses agree, \ and are combined by reliability: \ Part 14's rule, \ as in the McGurk effect", PRIOR),
-            (r"why nausea? \ one guess: \ conflicting senses can mean poison; \ it is a guess", GREY_A),
-        ], 12.6, 28, 0.42).move_to([0, -0.1, 0])
         with self.voiceover(
             "Balance is where conflicts between the senses are felt most. <bookmark mark='a'/> Reading in a moving "
             "car, your inner ear says you're moving and your eyes, fixed on the page, say you're still. "
@@ -60,8 +52,12 @@ class Balance(VoiceoverScene):
             "felt as nausea is not known. One old suggestion is that, in our evolutionary past, senses that suddenly "
             "disagreed often meant poison, and vomiting was the safe response. It's a guess, and hard to test."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("eye"), B.say_(r"$\neq$", "#5AC8FA"), B.pic("compass"), h=2.2, w=3.0, buff=0.6), r"when the senses disagree"),
+                B.Panel(B.row(B.named(B.pair(D.car(2.6)), r"moving", size=40), B.say_(r"$\neq$", "#FF7A7A"), B.named(B.pair(D.book(1.8)), r"still", size=40), buff=0.9), r"reading in a car"),
+                B.Panel(B.row(B.named(B.pair(D.headset(2.0)), r"flying", size=40), B.say_(r"$\neq$", "#4CD98A"), B.named(B.pair(D.person(2.4)), r"sitting", size=40), buff=0.9), r"in virtual reality, the reverse"),
+                B.Panel(B.pair(B.pic("two_docs"), B.pic("outage"), h=2.6, w=3.6, buff=0.7), r"the mismatch makes us sick, not the motion"),
+                B.Panel(B.pair(D.scales(), B.pic("brain"), h=2.6, w=3.6, buff=0.7), r"most of the time they're combined"),
+                B.Panel(B.pair(D.bottle(2.0), B.say_("?", "#48D6C8"), h=2.6, w=3.6, buff=0.7), r"why nausea? perhaps it once meant poison"),
+            ])
         self.clear_scene()

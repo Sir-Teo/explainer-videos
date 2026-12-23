@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych22.common import *  # noqa: F403
 
 GAMES = (("board games", ("competition", "winning and losing", "skill", "luck")),
@@ -29,19 +32,6 @@ class Definitions(VoiceoverScene):
         self.clear_scene()
 
     def classical(self):
-        head = heading(r"The classical view")
-        eq = MathTex(r"\text{bachelor}", r"\;=\;", r"\text{unmarried}", r"\;\wedge\;", r"\text{adult}", r"\;\wedge\;",
-                     r"\text{male}", font_size=46).move_to([0, 1.7, 0])
-        eq[0].set_color(CAT_A)
-        rows = rows_of([
-            (r"a concept is a definition: \ features each necessary, \ and together sufficient", WHITE),
-            (r"then membership is all or none, \ every member is equally a member, \ and the boundary is sharp",
-             CAT_A),
-            (r"it is how logic, \ law and mathematics define their terms, \ and it was the default for two thousand "
-             r"years", GREY_A),
-            (r"but try it on \emph{bird}, \ or \emph{game}, \ or \emph{furniture}: \ every feature you list has "
-             r"exceptions", LOST),
-        ], 12.0, 27, 0.36).move_to([0, -0.9, 0])
         with self.voiceover(
             "The oldest answer is the classical view, going back to Aristotle. <bookmark mark='a'/> A concept is a "
             "definition: a list of features, each necessary, and together sufficient. A bachelor is an unmarried "
@@ -52,10 +42,13 @@ class Definitions(VoiceoverScene):
             "you list has exceptions, and the ones without exceptions, like has feathers, don't tell you why a robin "
             "is a better bird than a penguin."
         ) as vo:
-            self.play(FadeIn(head), Write(eq))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(D.book(1.8), r"the oldest answer: Aristotle's"),
+                B.Panel(B.pair(D.person(2.4), B.say_(r"$=$", "#FF7A7A"), B.pic("clipboard"), h=2.2, w=3.0, buff=0.6), r"a concept is a list of features"),
+                B.Panel(B.pic("two_crowds"), r"in or out, with a sharp edge"),
+                B.Panel(B.pair(D.gavel(), B.say_(r"$\forall$", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"how law and mathematics still do it"),
+                B.Panel(B.row(B.named(B.pair(B.crossed(B.pic("pigeon"))), r"flies?", size=40), B.pic("penguin"), buff=0.9), r"every feature has its exceptions"),
+            ])
         self.clear_scene()
 
     def games(self):

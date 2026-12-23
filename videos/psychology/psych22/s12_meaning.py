@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych22.common import *  # noqa: F403
 
 GROUPS = {"family": (CAT_A, ("sister", "brother", "mother", "father", "aunt", "uncle", "daughter", "son")),
@@ -30,20 +33,6 @@ class Meaning(VoiceoverScene):
         self.clear_scene()
 
     def company(self):
-        head = heading(r"You shall know a word by the company it keeps")
-        sent = VGroup(*[label(t, font_size=28, color=c) for t, c in (
-            (r"she poured the \emph{tezg\"{u}ino} into a cup", GREY_A),
-            (r"everyone likes \emph{tezg\"{u}ino}", GREY_A),
-            (r"\emph{tezg\"{u}ino} makes you drunk", GREY_A),
-            (r"they make \emph{tezg\"{u}ino} out of corn", GREY_A))]).arrange(DOWN, buff=0.25, aligned_edge=LEFT)
-        sent.move_to([-3.0, 0.9, 0])
-        rows = rows_of([
-            (r"you have never seen the word, \ yet you already know roughly what it means: \ a drink, \ alcoholic, \ "
-             r"made from corn", WHITE),
-            (r"Harris, \ 1954: \ words that occur in similar contexts tend to have similar meanings", MODEL),
-            (r"Firth, \ 1957: \ \emph{you shall know a word by the company it keeps}", CAT_A),
-            (r"most of the words you know, \ you learned this way: \ from reading, \ not from definitions", PROTO),
-        ], 5.6, 21, 0.3).move_to([3.5, 0.3, 0])
         tag = historical_tag(r"Harris (1954); \ Firth (1957); \ the \emph{tezg\"{u}ino} example: \ Nida (1975), \ Lin (1998)")
         with self.voiceover(
             "Concepts aren't only learned from things. Most are learned from words. <bookmark mark='a'/> Here's a "
@@ -55,12 +44,14 @@ class Meaning(VoiceoverScene):
             "shall know a word by the company it keeps. <bookmark mark='e'/> Most of the tens of thousands of words "
             "an adult knows were learned this way, from reading and listening, not from definitions."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(s) for s in sent], lag_ratio=0.5), run_time=3)
-            for m, r in zip("bcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.say_("tezg\u00fcino", "#5AC8FA"), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"a word you've never seen"),
+                B.Panel(B.pair(B.pic("teacup"), B.pic("heart"), D.bottle(2.0), D.corn_plant(2.0), h=1.9, w=2.4), r"a cup, liked, makes you drunk, from corn"),
+                B.Panel(B.pair(B.say_("tezg\u00fcino", "#5AC8FA"), B.say_(r"$=$", "#4CD98A"), D.bottle(2.0), h=2.2, w=3.0, buff=0.6), r"no one defined it, and you know"),
+                B.Panel(B.pair(B.pic("two_docs"), B.pic("heart"), h=2.6, w=3.6, buff=0.7), r"similar contexts, similar meanings"),
+                B.Panel(B.pair(B.pic("crowd_dots"), D.person(2.4), h=2.6, w=3.6, buff=0.7), r"you know a word by its company"),
+                B.Panel(D.bookshelf(2.4), r"most words are learned this way"),
+            ], tag=tag)
         self.clear_scene()
 
     def derive(self):
@@ -195,31 +186,6 @@ class Meaning(VoiceoverScene):
     def limits(self):
         d = load("austen")
         a = archive.LANDAUER_DUMAIS_1997.data
-        head = heading(r"How far does company go?")
-        an0, an1 = d["analogy_0"], d["analogy_1"]
-        assert an0[0] == "mother" and an1[0] == "permission" and list(an1).index("aunt") == 3  # named in the narration
-        cols = VGroup(
-            VGroup(label(r"a vocabulary test", font_size=26, color=MODEL),
-                   rows_of([(rf"LSA, \ trained on an encyclopaedia, \ took 80 items of the TOEFL synonym test: \ "
-                             rf"{a['lsa_pct']:.1f}\% correct", WHITE),
-                            (rf"applicants to US colleges from non-English-speaking countries averaged "
-                             rf"{a['applicants_pct']:.1f}\%", GREY_A)], 3.7, 19, 0.28)),
-            VGroup(label(r"analogies", font_size=26, color=CAT_A),
-                   rows_of([(rf"brother : sister :: father : \ \textbf{{{an0[0]}}}", WHITE),
-                            (rf"son : daughter :: uncle : \ {', '.join(str(x) for x in an1[:4])}", GREY_A),
-                            (r"Austen is too small a corpus: \ word vectors trained on billions of words do far "
-                             r"better", GREY_A)], 3.7, 19, 0.28)),
-            VGroup(label(r"and our prejudices", font_size=26, color=LOST),
-                   rows_of([(r"Caliskan, \ Bryson \& Narayanan, \ 2017: \ vectors trained on the web reproduce the "
-                             r"associations of the Implicit Association Test", WHITE),
-                            (r"flowers with pleasant, \ insects with unpleasant; \ and the same for race and gender",
-                             GREY_A)], 3.7, 19, 0.28)),
-        )
-        for k, c in enumerate(cols):
-            c.arrange(DOWN, buff=0.3, aligned_edge=LEFT).move_to([-4.4 + 4.4 * k, 0.3, 0])
-        rows = rows_of([
-            (r"what company cannot give is \emph{grounding}: \ a word's link to the things it is about \ "
-             r"(Harnad, \ 1990)", PROTO)], 12.4, 22, 0.3).to_edge(DOWN, buff=0.65)
         tag = published_tag(r"Landauer \& Dumais (1997); \ Caliskan et al. (2017); \ Harnad (1990)")
         with self.voiceover(
             "How far can company go? <bookmark mark='a'/> In 1997 Thomas Landauer and Susan Dumais trained latent "
@@ -237,10 +203,11 @@ class Meaning(VoiceoverScene):
             "only by other symbols could ever be about the world. That question, for minds and for machines, is the "
             "frontier."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, c in zip("abc", cols):
-                vo.wait_until(m)
-                self.play(FadeIn(c, shift=UP * 0.15))
-            vo.wait_until("d")
-            self.play(FadeIn(rows[0]))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("map_dots"), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"how far can company go?"),
+                B.Panel(B.bars([(a['lsa_pct'], rf"{a['lsa_pct']:.1f}\%", "the model", "#5AC8FA"), (a['applicants_pct'], rf"{a['applicants_pct']:.1f}\%", "applicants", "#4CD98A")], width=1.6, buff=1.8, size=48), r"a synonym test: a tie"),
+                B.Panel(B.pair(D.book(1.8), B.pic("shuffle"), B.say_("?", "#4CD98A"), h=2.2, w=3.0, buff=0.6), r"analogies need far more text"),
+                B.Panel(B.pair(B.pic("two_docs"), D.scales(), h=2.6, w=3.6, buff=0.7), r"and it mirrors our prejudices"),
+                B.Panel(B.then(B.pair(B.pic("speech")), B.pair(B.pic("world"), B.say_("?", "#FF9F43"))), r"what it can't supply: the world itself"),
+            ], tag=tag)
         self.clear_scene()

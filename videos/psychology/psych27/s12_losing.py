@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych27.common import *  # noqa: F403
 
 
@@ -70,21 +73,6 @@ class Losing(VoiceoverScene):
         self.clear_scene()
 
     def owen(self):
-        head = heading(r"Imagine playing tennis")
-        t1 = VGroup(label(r"``imagine playing tennis''", font_size=24, color=SEEN),
-                    label(r"supplementary motor area", font_size=20, color=GREY_A)).arrange(DOWN, buff=0.15)
-        t2 = VGroup(label(r"``imagine walking through your house''", font_size=24, color=GNW),
-                    label(r"parahippocampal place area", font_size=20, color=GREY_A)).arrange(DOWN, buff=0.15)
-        VGroup(t1, t2).arrange(RIGHT, buff=1.0).move_to([0, 1.8, 0])
-        rows = rows_of([
-            (r"Owen and colleagues, \ 2006: \ a woman in a vegetative state after a road accident, \ asked in the "
-             r"scanner to imagine each, \ activated the same areas as healthy volunteers", WHITE),
-            (r"Monti and colleagues, \ 2010: \ 5 of 54 patients could do it; \ one answered yes-or-no questions by "
-             r"choosing which to imagine", SEEN),
-            (r"Bodien and colleagues, \ 2024: \ in 353 patients with brain injury across several countries, \ about a "
-             r"quarter of those who could not follow commands at the bedside did so in the scanner or EEG", GNW),
-            (r"cognitive--motor dissociation: \ awareness hidden behind an inability to move", MODEL),
-        ], 12.0, 23, 0.34).move_to([0, -1.0, 0])
         tag = published_tag(r"Owen et al.\ (2006); \ Monti et al.\ (2010); \ Bodien et al.\ (2024)")
         with self.voiceover(
             "In 2006 Adrian Owen and colleagues found a way past the body. <bookmark mark='a'/> In the scanner, they "
@@ -98,10 +86,13 @@ class Losing(VoiceoverScene):
             "EEG. <bookmark mark='d'/> It's called cognitive-motor dissociation: awareness hidden behind an "
             "inability to move."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag), FadeIn(t1), FadeIn(t2))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.bed(2.8), B.pic("brain"), h=2.6, w=3.6, buff=0.7), r"2006: a way past the body"),
+                B.Panel(B.pair(D.scanner(2.4), B.pic("tennis_ball"), D.house(1.6), h=2.2, w=3.0, buff=0.6), r"imagine tennis; imagine walking your house"),
+                B.Panel(B.people(54, "#4CD98A", 0.42, cols=18, lit=range(5)), r"five of fifty-four could do it"),
+                B.Panel(B.pair(B.donut(0.25, "#B79CFF"), B.pic("brain"), h=2.6, w=3.6, buff=0.7), r"about a quarter who couldn't respond could, in the scanner"),
+                B.Panel(B.pair(B.pic("eye"), B.pic("lock"), h=2.6, w=3.6, buff=0.7), r"awareness behind a body that can't move"),
+            ], tag=tag)
         self.clear_scene()
 
     def pci_(self):

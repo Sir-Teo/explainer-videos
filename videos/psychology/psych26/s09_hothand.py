@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from fractions import Fraction
 
 from videos.psychology.psych26.common import *  # noqa: F403
@@ -21,15 +24,6 @@ class HotHand(VoiceoverScene):
         self.clear_scene()
 
     def study(self):
-        head = heading(r"A textbook fallacy")
-        rows = rows_of([
-            (r"players and fans: \ after a few hits, \ a shooter is \emph{hot}, \ more likely to hit the next", RISKY),
-            (r"Gilovich, \ Vallone and Tversky, \ 1985: \ the 76ers' shots, \ free throws, \ and a controlled "
-             r"experiment with Cornell's teams, \ 100 shots each", WHITE),
-            (r"the test: \ is the hit rate after a streak of hits higher than after a streak of misses?", NORM),
-            (r"it was not: \ the hot hand was a cognitive illusion, \ people seeing patterns in randomness", HEUR),
-            (r"for thirty years, \ a standard example of a bias, \ in psychology and economics alike", GREY_A),
-        ], 12.0, 25, 0.38).move_to([0, -0.2, 0])
         tag = published_tag(r"Gilovich, \ Vallone \& Tversky (1985)")
         with self.voiceover(
             "Basketball players and fans believe in the hot hand: after a few hits in a row, a shooter is more "
@@ -41,10 +35,13 @@ class HotHand(VoiceoverScene):
             "patterns in randomness, a cousin of representativeness. <bookmark mark='d'/> For thirty years it was "
             "the standard example. Then two economists noticed something about the test itself."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag), FadeIn(rows[0]))
-            for m, r in zip("abcd", rows[1:]):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("basketball"), D.flame(2.0), h=2.6, w=3.6, buff=0.7), r"the hot hand"),
+                B.Panel(B.row(B.say_(r"1985", "#FF7A7A"), B.named(B.pair(B.say_(r"100", "#FF7A7A")), r"shots each", size=40), buff=0.9), r"three sets of shots"),
+                B.Panel(B.pair(B.pic("bars_two"), B.say_("?", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"better after hits than after misses?"),
+                B.Panel(B.pair(B.pic("eye"), B.pic("shuffle"), h=2.6, w=3.6, buff=0.7), r"an illusion: patterns in randomness"),
+                B.Panel(B.row(D.book(), B.named(B.pair(B.say_(r"30", "#FF9F43")), r"years", size=40), D.magnifier(), buff=0.9), r"the standard example, until two economists looked"),
+            ], tag=tag)
         self.clear_scene()
 
     def table(self):

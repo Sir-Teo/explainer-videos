@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych27.common import *  # noqa: F403
 
 
@@ -107,17 +110,6 @@ class Blindsight(VoiceoverScene):
         self.clear_scene()
 
     def doubts(self):
-        head = heading(r"Is blindsight really unconscious?")
-        rows = rows_of([
-            (r"Campion, \ Latto and Smith, \ 1983: \ could light scattered into the seeing field explain it? \ "
-             r"controls with the natural blind spot, \ and the monkey studies, \ say not all of it", WHITE),
-            (r"Overgaard and colleagues, \ 2008: \ with a graded awareness scale, \ a blindsight patient reported "
-             r"faint glimpses on trials a yes or no had called unseen", HOT),
-            (r"Persaud, \ McLeod and Cowey, \ 2007: \ G.\,Y. would not bet on his correct blind-field answers; \ his "
-             r"wagers did not track his accuracy", UNSEEN),
-            (r"so: \ the effect replicates, \ in patients and in monkeys; \ whether it is degraded conscious vision is "
-             r"still argued, \ and the criterion problem of chapter two is why", GNW),
-        ], 12.2, 24, 0.38).move_to([0, -0.2, 0])
         tag = published_tag(r"Campion, \ Latto \& Smith (1983); \ Overgaard et al.\ (2008); \ Persaud, \ McLeod \& "
                             r"Cowey (2007)")
         with self.voiceover(
@@ -133,8 +125,11 @@ class Blindsight(VoiceoverScene):
             "patients and in monkeys. Whether it's a weak form of conscious vision is still argued, and the "
             "criterion problem of the last chapter is the reason it's so hard to settle."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("eye"), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"is blindsight really unconscious?"),
+                B.Panel(B.then(B.pair(B.pic("light_bulb")), B.pair(B.pic("eye"))), r"stray light? it can't explain all of it"),
+                B.Panel(B.row(B.pic("eye"), B.named(B.pair(B.pic("cloud")), r"faint glimpses", size=40), buff=0.9), r"asked in grades, he reported glimpses"),
+                B.Panel(B.pair(D.coin_stack(4, 0.3), B.pic("target"), B.say_("?", "#B79CFF"), h=2.2, w=3.0, buff=0.6), r"right answers, but he wouldn't bet on them"),
+                B.Panel(B.pair(B.pic("repeat"), B.pic("two_chairs"), h=2.6, w=3.6, buff=0.7), r"the effect replicates; its meaning is argued"),
+            ], tag=tag)
         self.clear_scene()

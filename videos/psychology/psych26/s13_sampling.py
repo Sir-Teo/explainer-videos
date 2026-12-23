@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych26.common import *  # noqa: F403
 
 
@@ -72,16 +75,6 @@ class Sampling(VoiceoverScene):
         self.clear_scene()
 
     def ranges(self):
-        head = heading(r"Values move with the range")
-        rows = rows_of([
-            (r"Parducci, \ 1965: \ range--frequency theory; \ a judgement depends on where a value sits in the range "
-             r"and in the ranks of what was seen with it", WHITE),
-            (r"Walasek and Stewart, \ 2015: \ let gains range twice as widely as losses, \ and loss aversion "
-             r"appears; \ reverse the ranges, \ and it disappears, \ or reverses", LOSS),
-            (r"the value curve is partly a summary of the context, \ not a fixed property of the person", MODEL),
-            (r"efficient coding: \ a system with limited precision should spend it where values are common; \ the "
-             r"same logic as Part 13's eye \ (and Part 58)", NORM),
-        ], 12.2, 25, 0.42).move_to([0, -0.1, 0])
         tag = published_tag(r"Parducci (1965); \ Walasek \& Stewart (2015)")
         with self.voiceover(
             "If values are ranks, they should move when the context does. <bookmark mark='a'/> Allen Parducci's "
@@ -95,8 +88,11 @@ class Sampling(VoiceoverScene):
             "spend it where values are common. It's the same logic as the efficient coding in the eye, in Part 13, "
             "and it returns in Part 58."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("ruler"), B.pic("shuffle"), h=2.6, w=3.6, buff=0.7), r"change the context, and values move"),
+                B.Panel(B.pair(B.pic("steps"), B.pic("ruler"), h=2.6, w=3.6, buff=0.7), r"judged by its place among what you've seen"),
+                B.Panel(B.pair(B.pic("two_trends"), B.crossed(B.pic("cloud_head")), h=2.6, w=3.6, buff=0.7), r"widen the losses, and loss aversion goes"),
+                B.Panel(B.pair(B.pic("eye"), B.pic("world"), B.say_(r"$\neq$", "#B79CFF"), D.person(2.4), h=1.9, w=2.4), r"the curve describes the context, not only you"),
+                B.Panel(B.pair(B.pic("eye"), B.pic("hist"), h=2.6, w=3.6, buff=0.7), r"spend precision where values are common"),
+            ], tag=tag)
         self.clear_scene()

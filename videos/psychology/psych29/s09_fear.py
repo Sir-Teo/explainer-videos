@@ -145,8 +145,8 @@ class Fear(VoiceoverScene):
             B.storyboard(self, vo, "abcd", [
                 B.Panel(B.pic("two_paths"), r"defence, or fear?"),
                 B.Panel(B.pair(B.pic("radar"), B.pic("shield_check"), B.say_(r"$\neq$", "#FF7A7A"), B.pic("heart"), h=1.9, w=2.4), r"detecting threat is not feeling afraid"),
-                B.Panel(B.pair(B.pic("bear"), B.pic("shield_check"), B.say_("?", "#4CD98A"), h=2.2, w=3.0, buff=0.6), r"a freezing animal defends; does it fear?"),
-                B.Panel(B.then(B.pair(D.pill_bottle(2.0), h=1.7, w=2.2), B.pair(B.pic("bear"), B.say_(r"$\neq$", "#B79CFF"), D.person(2.4), h=1.7, w=2.2)), r"what calms a rat may not ease anxiety"),
+                B.Panel(B.pair(B.pic("rat"), B.pic("shield_check"), B.say_("?", "#4CD98A"), h=2.2, w=3.0, buff=0.6), r"a freezing animal defends; does it fear?"),
+                B.Panel(B.then(B.pair(D.pill_bottle(2.0), h=1.7, w=2.2), B.pair(B.pic("rat"), B.say_(r"$\neq$", "#B79CFF"), D.person(2.4), h=1.7, w=2.2)), r"what calms a rat may not ease anxiety"),
                 B.Panel(B.pair(B.pic("heart"), B.pic("brain"), h=2.6, w=3.6, buff=0.7), r"response and feeling: related, not the same"),
             ], tag=tag)
         self.clear_scene()

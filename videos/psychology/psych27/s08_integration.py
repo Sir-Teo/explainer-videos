@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych27.common import *  # noqa: F403
 
 
@@ -152,19 +155,6 @@ class Integration(VoiceoverScene):
         self.clear_scene()
 
     def critics(self):
-        head = heading(r"Predictions, \ and an open letter")
-        rows = rows_of([
-            (r"the seat of experience: \ a posterior hot zone of cortex, \ dense with recurrent connections; \ the "
-             r"prefrontal cortex is not needed", IIT),
-            (r"an inactive but well-connected cortex could still be conscious; \ a perfect simulation of a brain on a "
-             r"conventional computer would not be", IIT),
-            (r"Aaronson, \ 2014: \ a large grid of simple logic gates, \ doing nothing interesting, \ would have "
-             r"enormous $\Phi$", LOST),
-            (r"2023: \ an open letter signed by 124 researchers called the theory pseudoscience; \ many others "
-             r"replied that the label was unwarranted", LOST),
-            (r"what all agree: \ it makes bold predictions, \ and some of them have now been tested \ (chapter nine)",
-             MODEL),
-        ], 12.2, 24, 0.36).move_to([0, -0.2, 0])
         tag = published_tag(r"Tononi et al.\ (2016); \ Aaronson (2014); \ Fleming et al.\ (2023)")
         with self.voiceover(
             "Integrated information makes bold predictions. <bookmark mark='a'/> The seat of experience should be a "
@@ -178,8 +168,12 @@ class Integration(VoiceoverScene):
             "Many others replied that the label was unwarranted. <bookmark mark='e'/> What everyone agrees on is that "
             "it makes risky predictions, and that some of them have now been tested against the workspace's."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("crystal"), B.pic("map_dots"), h=2.6, w=3.6, buff=0.7), r"bold predictions"),
+                B.Panel(B.pair(B.pic("brain"), B.say_(r"$\neq$", "#FF7A7A"), B.pic("speech"), h=2.2, w=3.0, buff=0.6), r"the claim: experience lives at the back"),
+                B.Panel(B.pair(D.laptop(2.4), B.crossed(B.pic("brain")), h=2.6, w=3.6, buff=0.7), r"a perfect simulation would not be conscious"),
+                B.Panel(B.pair(D.pcb(2.6), B.say_("?", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"a grid of simple gates, with a rich inner life?"),
+                B.Panel(B.row(D.certificate(2.8, title="LETTER"), B.named(B.pair(B.say_(r"124", "#FF9F43")), r"signed", size=40), buff=0.9), r"2023: called pseudoscience; many disagreed"),
+                B.Panel(B.pair(B.pic("dice"), B.pic("target"), h=2.6, w=3.6, buff=0.7), r"risky predictions, and now they've been tested"),
+            ], tag=tag)
         self.clear_scene()

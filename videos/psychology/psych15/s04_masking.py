@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.psychology.psych15.common import *  # noqa: F403
@@ -59,13 +62,6 @@ class Masking(VoiceoverScene):
         self.clear_scene()
 
     def spread(self):
-        head = heading(r"What masking is for")
-        rows = rows_of([
-            (r"masking spreads upward: \ a loud low sound hides quiet high ones more than the reverse", SOUND),
-            (r"the filters are lopsided: \ each one's low-frequency side is shallow", PLACE),
-            (r"a sound well below threshold, \ or hidden by a louder neighbour, \ need not be sent at all", TIMING),
-            (r"that is how an MP3 throws away most of the data: \ chapter fourteen", GREY_A),
-        ], 12.6, 29, 0.42).move_to([0, -0.1, 0])
         with self.voiceover(
             "Masking isn't symmetrical. <bookmark mark='a'/> A loud low sound hides quieter high sounds far more than a "
             "loud high sound hides low ones, which is why a bass-heavy band can drown a singer. "
@@ -75,8 +71,11 @@ class Masking(VoiceoverScene):
             "stored or sent at all. <bookmark mark='d'/> That's the principle of the MP3 and every codec since, and "
             "it's in chapter fourteen."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("speaker"), B.pic("mask"), h=2.6, w=3.6, buff=0.7), r"masking is lopsided"),
+                B.Panel(B.then(B.named(B.pair(B.pic("speaker")), r"loud and low", size=40), B.named(B.pair(B.crossed(D.microphone(2.0))), r"high and quiet", size=40)), r"a bass can drown a singer"),
+                B.Panel(B.pair(B.pic("skew"), B.pic("cochlea"), h=2.6, w=3.6, buff=0.7), r"each filter leaks to one side"),
+                B.Panel(B.then(B.pair(B.crossed(B.pic("speaker"))), B.pair(D.coin_stack(4, 0.3))), r"what you can't hear needn't be sent"),
+                B.Panel(B.pair(D.phone(2.2), D.headset(2.0), h=2.6, w=3.6, buff=0.7), r"the principle of the MP3"),
+            ])
         self.clear_scene()

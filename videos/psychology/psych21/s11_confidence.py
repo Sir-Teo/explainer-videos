@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych21.common import *  # noqa: F403
 
 D_COL = (FALSE, CUE, TRACE)
@@ -72,18 +75,6 @@ class Confidence(VoiceoverScene):
         self.clear_scene()
 
     def witness(self):
-        head = heading(r"The witness in court")
-        rows = rows_of([
-            (r"in many of the convictions in the United States later overturned by DNA evidence, \ a mistaken "
-             r"eyewitness identification was part of the case", LOST),
-            (r"1984: \ Jennifer Thompson picked Ronald Cotton as the man who attacked her; \ by the trial she was "
-             r"certain; \ DNA cleared him in 1995, \ after more than ten years in prison", WHITE),
-            (r"her first identification, \ from photographs, \ had been slow and hesitant", CUE),
-            (r"Wixted and Wells, \ 2017: \ confidence at trial is inflated by everything that happens after; \ but "
-             r"\emph{initial} confidence, \ under good procedures, \ is highly informative", MODEL),
-            (r"good procedures: \ one suspect per line-up who does not stand out, \ a warning that the culprit may "
-             r"not be there, \ a tester who does not know who the suspect is, \ confidence recorded at once", TRACE),
-        ], 12.4, 24, 0.32).move_to([0, -0.2, 0])
         tag = historical_tag(archive.WIXTED_WELLS_2017.cite)
         with self.voiceover(
             "The question matters most in court. <bookmark mark='a'/> In many of the convictions in the United "
@@ -99,10 +90,14 @@ class Confidence(VoiceoverScene):
             "may not be there, a tester who doesn't know which face is the suspect, and the witness's confidence "
             "written down immediately."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(D.gavel(), B.pic("eye"), h=2.6, w=3.6, buff=0.7), r"it matters most in court"),
+                B.Panel(B.pair(B.pic("helix"), B.crossed(B.pic("eye")), h=2.6, w=3.6, buff=0.7), r"DNA overturned many eyewitness convictions"),
+                B.Panel(B.pair(D.gavel(), B.pic("lock"), B.say_(r"1984", "#4CD98A"), h=2.2, w=3.0, buff=0.6), r"certain at trial, and wrong"),
+                B.Panel(B.pair(B.pic("lineup"), B.pic("clock"), B.say_("?", "#B79CFF"), h=2.2, w=3.0, buff=0.6), r"her first answer had been slow and hesitant"),
+                B.Panel(B.row(B.named(B.pair(B.pic("eye")), r"first: informative", size=40), B.named(B.pair(B.crossed(D.gavel())), r"at trial: not", size=40), buff=0.9), r"trust the first confidence, not the last"),
+                B.Panel(B.pair(B.pic("lineup"), B.pic("quill"), h=2.6, w=3.6, buff=0.7), r"a fair line-up, and write it down at once"),
+            ], tag=tag)
         self.clear_scene()
 
     def model(self):

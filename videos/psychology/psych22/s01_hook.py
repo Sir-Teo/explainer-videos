@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych22.common import *  # noqa: F403
 from explainer.chapter_art import title_art
 
@@ -84,15 +87,6 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def question(self):
-        head = heading(r"Today: \ what do you know when you know what a bird is?")
-        rows = rows_of([
-            (r"a definition, \ as Aristotle thought? \ Why it fails", LOST),
-            (r"an average, \ the prototype; \ or every bird you have met, \ the exemplars: \ two equations", PROTO),
-            (r"six problems that tell the theories apart, \ and attention that learns", EXEMPLAR),
-            (r"similarity as a space, \ and a law of generalization proposed for any mind", SPACE),
-            (r"knowledge as a network, \ concepts as theories, \ learning from a few examples, \ and meaning from "
-             r"the company words keep", MODEL),
-        ], 11.8, 30, 0.42).move_to([0, -0.3, 0])
         with self.voiceover(
             "This part asks a question that sounds simple: what do you know when you know what a bird is? "
             "<bookmark mark='a'/> For two thousand years the answer was a definition. We'll see why it fails. "
@@ -104,10 +98,14 @@ class Hook(VoiceoverScene):
             "finally knowledge as a network, concepts as theories, how a child learns a word from three examples, "
             "and what a computer learns about meaning from Jane Austen's novels."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("pigeon"), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"what do you know when you know a bird?"),
+                B.Panel(B.pair(D.book(1.8), B.pic("outage"), h=2.6, w=3.6, buff=0.7), r"a definition, and why it fails"),
+                B.Panel(B.row(B.named(B.pair(B.pic("hist")), r"an average", size=40), B.say_(r"or", "#4CD98A"), B.named(B.pair(B.pic("crowd_dots")), r"every example", size=40), buff=0.9), r"two great answers"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"6", "#B79CFF")), r"problems", size=40), B.pic("eye"), buff=0.9), r"attention itself has to be learned"),
+                B.Panel(B.pair(B.pic("map_dots"), B.pic("decay"), h=2.6, w=3.6, buff=0.7), r"a space, and a law for any mind"),
+                B.Panel(B.pair(B.pic("graph"), B.pic("cradle"), D.book(1.8), h=2.2, w=3.0, buff=0.6), r"networks, theories, children, Jane Austen"),
+            ])
         self.clear_scene()
 
     def part(self):

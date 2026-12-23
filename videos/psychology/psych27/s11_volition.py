@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych27.common import *  # noqa: F403
 
 
@@ -150,16 +153,6 @@ class Volition(VoiceoverScene):
         self.clear_scene()
 
     def after(self):
-        head = heading(r"Where the debate stands")
-        rows = rows_of([
-            (r"the timing replicates: \ the ramp starts before the reported urge", WHITE),
-            (r"Trevena and Miller, \ 2010: \ a similar ramp appears when people wait for a cue and then decide "
-             r"\emph{not} to move", HOT),
-            (r"Soon and colleagues, \ 2008: \ which hand people would choose could be decoded from brain activity "
-             r"seconds before, \ but only about 60\% of the time", SEEN),
-            (r"what it means for free will is \emph{Philosophy, Built}, \ Part 32; \ the experiments show that "
-             r"the felt moment of deciding is a report, \ timed like any other", MODEL),
-        ], 12.0, 24, 0.38).move_to([0, -0.2, 0])
         tag = published_tag(r"Trevena \& Miller (2010); \ Soon, \ Brass, \ Heinze \& Haynes (2008)")
         with self.voiceover(
             "Where does the debate stand? <bookmark mark='a'/> The timing replicates: the ramp does begin before the "
@@ -171,8 +164,11 @@ class Volition(VoiceoverScene):
             "Part 32 of Philosophy, Built. What the experiments do show is that the felt moment of deciding is a "
             "report, with a time that can be measured and misjudged like any other."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("clock"), B.pic("hand"), B.say_("?", "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"where does the debate stand?"),
+                B.Panel(B.pair(B.pic("growth_line"), B.pic("clock"), B.pic("repeat"), h=2.2, w=3.0, buff=0.6), r"the ramp does start before the urge"),
+                B.Panel(B.then(B.pair(B.pic("growth_line")), B.pair(B.crossed(B.pic("hand")))), r"the same ramp, when people choose not to move"),
+                B.Panel(B.row(B.named(B.pair(B.donut(0.60, "#FFB454", r=1.15)), r"decoded", size=40), B.say_(r"$\approx$", "#B79CFF"), D.coin(1.0), buff=0.9), r"seconds early, but barely better than a coin"),
+                B.Panel(B.pair(B.pic("clock"), B.pic("ruler"), B.say_("?", "#FF9F43"), h=2.2, w=3.0, buff=0.6), r"the felt moment is a report, and can be wrong"),
+            ], tag=tag)
         self.clear_scene()

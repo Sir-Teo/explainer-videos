@@ -102,3 +102,11 @@ def test_an_axis_may_leave_a_tick_unnamed():
 
     readable_axes([0, 1], [0, 1], x_length=4, y_length=3, xticks=[0, 1], yticks=[0, 0.5, 1],
                   yfmt=lambda v: "" if v == 1 else f"{v}")
+
+
+def test_a_wrapped_line_may_start_with_a_bracket():
+    """"clipped to [0, 1]" broken before the bracket: LaTeX would take "[0, 1]" for the length of the line break."""
+    from explainer.analysis import wrapped_label
+
+    t = wrapped_label(r"magnitudes; the display is clipped to [0,1] and [2,3] or [4,5] here", 2.0, font_size=30)
+    assert t.height > 1 and "tabular" in t.tex_string

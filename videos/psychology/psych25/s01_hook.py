@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych25.common import *  # noqa: F403
 from explainer.chapter_art import title_art
 
@@ -145,15 +148,6 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def question(self):
-        head = heading(r"Today: \ why does a decision take the time it takes?")
-        rows = rows_of([
-            (r"two old laws, \ Hick's and Fitts's, \ and the trade between speed and accuracy", BOUND),
-            (r"what a response-time distribution looks like, \ and why its mean misleads", EVIDENCE),
-            (r"Wald's test, \ and the diffusion model it became, \ fitted to 17 people and 3 people's open data",
-             DRIFT),
-            (r"fast errors, \ slow errors, \ and accumulators recorded in the brain", MODEL),
-            (r"races, \ stopping, \ and the feeling of being sure", TIME),
-        ], 12.6, 27, 0.4).move_to([0, -0.3, 0])
         with self.voiceover(
             "So why does a decision take the time it takes? <bookmark mark='a'/> We'll start with two old laws of "
             "response time, and the trade between speed and accuracy that every model has to produce. "
@@ -163,10 +157,14 @@ class Hook(VoiceoverScene):
             "accumulators in the brain. <bookmark mark='e'/> And finally races, stopping, and the feeling of being "
             "sure."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("clock"), B.pic("two_paths"), B.say_("?", "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"why does deciding take the time it takes?"),
+                B.Panel(B.named(B.pair(D.scales(), h=2.9, w=5.0), r"speed or accuracy", size=40), r"two old laws, and one trade"),
+                B.Panel(B.pair(B.pic("hist"), B.crossed(B.pic("ruler")), h=2.6, w=3.6, buff=0.7), r"the shape of response times; why the mean misleads"),
+                B.Panel(B.then(B.pair(B.pic("wave")), B.pair(B.pic("target"))), r"Wald's test becomes the diffusion model"),
+                B.Panel(B.row(B.named(B.pair(B.pic("explosion")), r"fast errors", size=40), B.named(B.pair(B.pic("hourglass")), r"slow errors", size=40), B.pic("neuron"), buff=0.9), r"and accumulators in the brain"),
+                B.Panel(B.pair(D.race_car(3.0), B.pic("gauge_face"), h=2.6, w=3.6, buff=0.7), r"races, stopping, and feeling sure"),
+            ])
         self.clear_scene()
 
     def part(self):

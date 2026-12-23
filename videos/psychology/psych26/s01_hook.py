@@ -136,15 +136,6 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def question(self):
-        head = heading(r"Today: \ why do the same people buy insurance and lottery tickets?")
-        rows = rows_of([
-            (r"the standard: \ expected value, \ Bernoulli's utility, \ and the axioms; \ then Allais's violation",
-             NORM),
-            (r"prospect theory: \ the value and weighting curves, \ and the fourfold pattern they compute", MODEL),
-            (r"thirteen thousand gambles: \ prospect theory fitted to open data, \ and tested out of sample", DATA),
-            (r"heuristics and biases, \ and the reply: \ frequencies, \ and simple rules that win", HEUR),
-            (r"the hot hand, \ time, \ experience, \ and where values come from", TIME),
-        ], 12.6, 27, 0.4).move_to([0, -0.3, 0])
         with self.voiceover(
             "So why do the same people buy insurance and lottery tickets? <bookmark mark='a'/> We'll start with the "
             "standard that choices are measured against, and the first famous violation of it. "
@@ -154,10 +145,14 @@ class Hook(VoiceoverScene):
             "heuristics that produce biases, and the reply that they're often smart. <bookmark mark='e'/> And then "
             "the hot hand, choices over time and from experience, and where values come from in the first place."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(D.umbrella(2.2), B.say_(r"$+$", "#5AC8FA"), D.ticket(), B.say_("?", "#5AC8FA"), h=1.9, w=2.4), r"the same person buys both"),
+                B.Panel(B.pair(B.pic("ruler"), D.scales(), h=2.6, w=3.6, buff=0.7), r"a standard, and its first violation"),
+                B.Panel(B.pair(B.pic("laffer"), B.pic("two_paths"), h=2.6, w=3.6, buff=0.7), r"two curves that explain both"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"13{,}000", "#B79CFF")), r"gambles", size=40), B.pic("growth_line"), buff=0.9), r"fit it, and test it on new problems"),
+                B.Panel(B.pair(B.pic("light_bulb"), B.pic("outage"), h=2.6, w=3.6, buff=0.7), r"shortcuts: biased, or smart?"),
+                B.Panel(B.pair(B.pic("basketball"), B.pic("hourglass"), B.pic("brain"), h=2.2, w=3.0, buff=0.6), r"hot hands, waiting, and where values come from"),
+            ])
         self.clear_scene()
 
     def part(self):

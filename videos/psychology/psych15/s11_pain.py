@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.psychology.psych15.common import *  # noqa: F403
@@ -22,14 +25,6 @@ class Pain(VoiceoverScene):
         self.clear_scene()
 
     def bellrope(self):
-        head = heading(r"A bell rope, \ or a decision?")
-        rows = rows_of([
-            (r"Descartes, \ 1664: \ fire tugs a thread in the foot, \ which rings a bell in the brain", WHITE),
-            (r"pain as a line from injury to sensation: \ more damage, \ more pain", PAIN),
-            (r"but soldiers with grave wounds have often asked for less relief than civilians after surgery", BAD),
-            (r"and amputees feel pain in hands that are gone", BAD),
-            (r"2020 definition: \ an unpleasant sensory and emotional experience associated with, \ or resembling, \ tissue damage", PRIOR),
-        ], 12.6, 28, 0.4).move_to([0, -0.1, 0])
         with self.voiceover(
             "The oldest theory of pain is a bell rope. <bookmark mark='a'/> In a book published in 1664, René "
             "Descartes drew a foot near a fire: the heat tugs a thread running up to the brain, which rings like a "
@@ -41,10 +36,14 @@ class Pain(VoiceoverScene):
             "as an experience, sensory and emotional, associated with, or resembling, tissue damage: not a reading of "
             "the damage itself."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pic("bell_ring"), r"the oldest theory: a bell rope"),
+                B.Panel(B.then(B.pair(D.flame(2.0)), B.pair(B.pic("brain"), B.pic("bell_ring"))), r"1664: heat tugs, the brain rings"),
+                B.Panel(B.pair(B.say_(r"$\text{damage}$", "#4CD98A"), B.say_(r"$=$", "#4CD98A"), B.say_(r"$\text{pain}$", "#4CD98A"), B.say_("?", "#4CD98A"), h=1.9, w=2.4), r"more damage, more pain?"),
+                B.Panel(B.pair(B.pic("army_tank"), B.crossed(D.pill_bottle(2.0)), h=2.6, w=3.6, buff=0.7), r"grave wounds, and little asked for"),
+                B.Panel(B.pair(B.crossed(B.pic("hand")), B.pic("shock"), h=2.6, w=3.6, buff=0.7), r"pain in a hand that isn't there"),
+                B.Panel(B.pair(B.pic("brain"), B.pic("heart"), B.say_(r"$\neq$", "#48D6C8"), B.pic("gauge_face"), h=1.9, w=2.4), r"an experience, not a reading of damage"),
+            ])
         self.clear_scene()
 
     def gatecircuit(self):
@@ -135,14 +134,6 @@ class Pain(VoiceoverScene):
         self.clear_scene()
 
     def phantom(self):
-        head = heading(r"Pain without a body part, \ and relief without a drug")
-        rows = rows_of([
-            (r"phantom limbs: \ most amputees feel the missing limb, \ and many feel pain in it", PAIN),
-            (r"the body map in the cortex is still there, \ and still active: \ Part 7's homunculus", PRIOR),
-            (r"1996: \ Ramachandran's mirror box: \ seeing the intact hand in the mirror can ease the phantom", VISION),
-            (r"1978: \ Levine, \ Gordon and Fields: \ naloxone, \ which blocks opioids, \ undoes placebo relief", TIMING),
-            (r"the brain makes its own painkillers on expectation: \ placebo returns in Part 57", GREY_A),
-        ], 12.6, 27, 0.4).move_to([0, -0.1, 0])
         tag = published_tag(archive.LEVINE_1978.cite)
         with self.voiceover(
             "Two more facts that a bell rope can't explain. <bookmark mark='a'/> Most people who lose a limb continue "
@@ -156,8 +147,12 @@ class Pain(VoiceoverScene):
             "pain worse, but only in the people whose pain a placebo had relieved. <bookmark mark='e'/> Expecting "
             "relief had made their brains release their own opioids. Placebo returns in Part 57, on health and care."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.crossed(B.pic("hand")), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"what a bell rope can't explain"),
+                B.Panel(B.pair(D.person(2.4), B.crossed(B.pic("hand")), B.pic("shock"), h=2.2, w=3.0, buff=0.6), r"the missing limb is still felt"),
+                B.Panel(B.pair(B.pic("brain"), B.pic("map_dots"), h=2.6, w=3.6, buff=0.7), r"its map in the cortex is still active"),
+                B.Panel(B.pair(B.pic("hand"), B.say_(r"|", "#B79CFF"), B.pic("hand"), h=2.2, w=3.0, buff=0.6), r"a mirror box: the evidence is modest"),
+                B.Panel(B.then(B.pair(D.pill_bottle(2.0)), B.pair(B.crossed(B.pic("shield_check")))), r"block opioids, and placebo relief goes"),
+                B.Panel(B.then(B.pair(B.pic("brain")), B.pair(D.drop(1.6), B.pic("heart"))), r"expecting relief released the brain's own"),
+            ], tag=tag)
         self.clear_scene()

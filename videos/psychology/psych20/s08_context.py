@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych20.common import *  # noqa: F403
 
 
@@ -125,21 +128,6 @@ class Context(VoiceoverScene):
         self.clear_scene()
 
     def recency(self):
-        head = heading(r"Recency, \ without a buffer")
-        eq1 = MathTex(r"M^{CF} \mathrel{+}= \mathbf{f}_i\, \mathbf{c}_i^{\top}", font_size=40, color=WORD)
-        eq2 = MathTex(r"a_i = \mathbf{c}_{\text{test}} \cdot \mathbf{c}_i \approx \rho^{\,n-i}", font_size=40,
-                      color=MODEL)
-        eq3 = MathTex(r"P(\text{recall } i) = \frac{a_i^{1/\tau}}{\sum_k a_k^{1/\tau}}", font_size=40, color=CUE)
-        eqs = VGroup(eq1, eq2, eq3).arrange(DOWN, buff=0.35).move_to([-3.4, 0.4, 0])
-        rows = rows_of([
-            (r"at study, \ each word is bound to the context it was studied in", WORD),
-            (r"at test, \ the current context is the cue: \ it is most like the last words' contexts", MODEL),
-            (r"the words compete by a choice rule: \ the last word wins most often, \ and recall starts there", CUE),
-            (r"a delay before recall moves the context away from \emph{all} the words, \ and recency fades", LOST),
-            (r"distraction after every word spreads them all out by the same factor: \ for a choice rule only ratios "
-             r"count, \ so the last word can stand out again", CTX),
-            (r"the argument for the ratio rule; \ whether a fitted model obeys it is the next chapter's test", MODEL),
-        ], 6.6, 22, 0.28).move_to([3.3, -0.3, 0])
         with self.voiceover(
             "Now bind each word to its context. <bookmark mark='a'/> At study, an association matrix from context to "
             "words learns the outer product of the word and the context it was studied in. "
@@ -156,19 +144,15 @@ class Context(VoiceoverScene):
             "argument for the ratio rule, on any time scale. An argument isn't yet a model, though: in the next "
             "chapter we fit one, and test it on exactly these two experiments."
         ) as vo:
-            self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(Write(eq1), FadeIn(rows[0]))
-            vo.wait_until("b")
-            self.play(Write(eq2), FadeIn(rows[1]))
-            vo.wait_until("c")
-            self.play(Write(eq3), FadeIn(rows[2]))
-            vo.wait_until("d")
-            self.play(FadeIn(rows[3]))
-            vo.wait_until("e")
-            self.play(FadeIn(rows[4]))
-            vo.wait_until("f")
-            self.play(FadeIn(rows[5]))
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.pair(B.pic("river"), B.pic("links"), h=2.6, w=3.6, buff=0.7), r"bind each word to its context"),
+                B.Panel(B.pair(B.pic("matrix"), B.pic("links"), h=2.6, w=3.6, buff=0.7), r"study: context to word, learned as a table"),
+                B.Panel(B.pair(B.pic("decay"), B.say_(r"$\rho^{\,k}$", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"test: the match falls with every step back"),
+                B.Panel(B.pair(B.pic("bars_two"), D.trophy(2.0), h=2.6, w=3.6, buff=0.7), r"the last word is nearest to now: it wins"),
+                B.Panel(B.then(B.pair(B.pic("clock")), B.pair(B.crossed(B.pic("u_curve")))), r"wait thirty seconds, and recency fades"),
+                B.Panel(B.then(B.pair(B.pic("clock"), B.pic("clock"), B.pic("clock"), h=1.7, w=2.2), B.pair(B.pic("u_curve"), h=1.7, w=2.2)), r"spread the words out, and it returns"),
+                B.Panel(B.pair(B.say_(r"$\frac{a}{b}$", "#FF7AC6"), D.flask(), h=2.6, w=3.6, buff=0.7), r"only ratios matter; now test it"),
+            ])
         self.clear_scene()
 
     def contiguity(self):

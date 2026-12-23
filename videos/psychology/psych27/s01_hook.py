@@ -99,14 +99,6 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def question(self):
-        head = heading(r"Today: \ what is the difference between information used and information experienced?")
-        rows = rows_of([
-            (r"the contrastive method: \ hold the stimulus fixed, \ vary awareness, \ look for what changes", SEEN),
-            (r"masking and the criterion problem; \ blindsight, \ and whether it is really unconscious", UNSEEN),
-            (r"rivalry, \ and the workspace's ignition, \ computed", GNW),
-            (r"integrated information computed for small networks, \ and the theories put to an agreed test", IIT),
-            (r"Libet's clock, \ and consciousness lost: \ sleep, \ anaesthesia, \ injury", RPT),
-        ], 12.6, 27, 0.4).move_to([0, -0.3, 0])
         with self.voiceover(
             "So what is the difference between information the brain uses and information you experience? "
             "<bookmark mark='a'/> We'll start with the method that made the question scientific: hold the stimulus "
@@ -117,10 +109,14 @@ class Hook(VoiceoverScene):
             "<bookmark mark='e'/> And finally free will on a clock face, and what happens when consciousness is "
             "lost."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("brain"), B.say_(r"$\neq$", "#5AC8FA"), B.pic("eye"), h=2.2, w=3.0, buff=0.6), r"information used, or information experienced?"),
+                B.Panel(B.row(B.named(B.pair(B.pic("lock")), r"same picture", size=40), B.named(B.pair(B.pic("eye")), r"seen", size=40), B.named(B.pair(B.crossed(B.pic("eye"))), r"unseen", size=40), buff=0.9), r"hold the stimulus, vary awareness"),
+                B.Panel(B.pair(B.pic("mask"), B.pic("ruler"), h=2.6, w=3.6, buff=0.7), r"masking, measuring, and blindsight"),
+                B.Panel(B.pair(B.pic("eye"), B.pic("explosion"), h=2.6, w=3.6, buff=0.7), r"rivalry, and ignition"),
+                B.Panel(B.pair(B.pic("map_dots"), B.pic("two_chairs"), h=2.6, w=3.6, buff=0.7), r"integration, and rivals who agree on a test"),
+                B.Panel(B.pair(B.pic("clock"), D.bed(2.6), h=2.6, w=3.6, buff=0.7), r"free will on a clock, and losing consciousness"),
+            ])
         self.clear_scene()
 
     def part(self):

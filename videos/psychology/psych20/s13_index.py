@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych20.common import *  # noqa: F403
 
 
@@ -115,18 +118,6 @@ class Index(VoiceoverScene):
 
     def context_in_brain(self):
         e = archive.LIU_2012.data
-        head = heading(r"Looking for the context, \ and the trace, \ in the brain")
-        rows = rows_of([
-            (r"time cells, \ 2011: \ in rats waiting through an empty delay, \ hippocampal cells fire in sequence, \ "
-             r"each at its own moment", CTX),
-            (r"a slowly changing population code for when: \ the kind of signal a drifting context needs", CTX),
-            (r"Manning and colleagues, \ 2011: \ in patients' implanted electrodes, \ the brain state at recall "
-             r"resembles the state when the word was studied, \ \emph{and its neighbours}", MODEL),
-            (r"context reinstatement, \ seen in the brain: \ the model's central claim", MODEL),
-            (rf"engrams, \ 2012: \ in {e['animal']}, \ reactivating the cells active during learning brings back "
-             r"the fear memory", WORD),
-            (r"what such a cell stores, \ an item or its context, \ is not yet known", GREY_A),
-        ], 12.6, 25, 0.33).move_to([0, -0.25, 0])
         tag = historical_tag(r"MacDonald et al.\ (2011); \ Manning et al.\ (2011); \ " + archive.LIU_2012.cite)
         with self.voiceover(
             "If memory search runs on a drifting context, the brain should contain one. "
@@ -142,8 +133,13 @@ class Index(VoiceoverScene):
             "cells active during learning, by light, brings back a memory in mice. <bookmark mark='f'/> What those "
             "cells hold, the thing remembered or its context, nobody yet knows."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcdef", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.pair(B.pic("river"), B.pic("brain"), B.say_("?", "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"does the brain hold a drifting context?"),
+                B.Panel(B.pair(B.pic("rat"), B.pic("clock"), B.pic("clock"), B.pic("clock"), h=1.9, w=2.4), r"cells that fire at their own moments"),
+                B.Panel(B.pair(B.pic("river"), B.pic("wave"), h=2.6, w=3.6, buff=0.7), r"slow and steady: just what's needed"),
+                B.Panel(B.then(B.pair(B.pic("brain"), B.pic("wave")), B.pair(B.say_("word", "#4CD98A"))), r"the study pattern returns before the word does"),
+                B.Panel(B.pair(B.pic("repeat"), B.pic("brain"), h=2.6, w=3.6, buff=0.7), r"context reinstated, seen in the brain"),
+                B.Panel(B.then(B.pair(B.pic("light_bulb")), B.pair(B.pic("rat"), B.pic("brain"))), r"light can bring a memory back, in mice"),
+                B.Panel(B.pair(B.pic("lock"), B.say_("?", "#FF7AC6"), h=2.6, w=3.6, buff=0.7), r"the thing, or its context? nobody knows"),
+            ], tag=tag)
         self.clear_scene()

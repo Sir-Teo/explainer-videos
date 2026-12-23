@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych20.common import *  # noqa: F403
 
 
@@ -21,16 +24,6 @@ class Systems(VoiceoverScene):
 
     def hm(self):
         h = archive.SCOVILLE_MILNER_1957.data
-        head = heading(r"H.M.: \ what was lost, \ and what was not")
-        rows = rows_of([
-            (rf"{h['year']}: \ to stop his seizures, \ {h['removed']}", WHITE),
-            (r"lost: \ the ability to lay down new memories of facts and events, \ for the rest of his life", LOST),
-            (r"kept: \ his intelligence, \ his language, \ his old memories from long before the operation, \ and a "
-             r"span of about seven digits", MODEL),
-            (r"and something more: \ over three days of mirror drawing he improved like anyone, \ and each day said "
-             r"he had never done it", WORD),
-            (r"short-term and long-term memory came apart; \ so did knowing \emph{that} and knowing \emph{how}", CTX),
-        ], 12.4, 26, 0.35).move_to([0, -0.2, 0])
         tag = historical_tag(archive.SCOVILLE_MILNER_1957.cite + r"; \ Milner (1962)")
         with self.voiceover(
             "Part 7 introduced Henry Molaison, known for fifty years as the patient H.M. "
@@ -45,10 +38,14 @@ class Systems(VoiceoverScene):
             "never done it before. <bookmark mark='e'/> Two splits at once: short-term from long-term memory, and "
             "knowing that from knowing how."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(D.person(2.6), B.pic("brain"), h=2.6, w=3.6, buff=0.7), r"Henry Molaison, known as H.M."),
+                B.Panel(B.pair(B.pic("brain_rod"), B.say_(rf"{h['year']}", "#FF7A7A"), h=2.6, w=3.6, buff=0.7), r"the hippocampus removed, to stop seizures"),
+                B.Panel(B.pair(B.pic("hand"), B.people(2, "#4CD98A"), B.crossed(B.pic("calendar")), h=2.2, w=3.0, buff=0.6), r"he met her as a stranger every time"),
+                B.Panel(B.row(B.pic("speech"), B.named(B.pair(B.pic("shield_check")), r"span, language, intelligence", size=40), buff=0.9), r"a great deal was untouched"),
+                B.Panel(B.pair(Star(n=5, outer_radius=1.1, color="#FFD166"), B.pic("hand"), B.pic("growth_line"), h=2.2, w=3.0, buff=0.6), r"tracing in a mirror, he improved each day"),
+                B.Panel(B.row(B.named(B.pair(D.book(1.8)), r"knowing that", size=40), B.say_(r"$\neq$", "#48D6C8"), B.named(B.pair(B.pic("hand")), r"knowing how", size=40), buff=0.9), r"two splits at once"),
+            ], tag=tag)
         self.clear_scene()
 
     def taxonomy(self):
@@ -108,20 +105,6 @@ class Systems(VoiceoverScene):
         self.clear_scene()
 
     def priming(self):
-        head = heading(r"The same words, \ two instructions")
-        stem = label(r"MOT\underline{\ \ \ \ \ \ \ \ }", font_size=56, color=WORD).move_to([0, 2.1, 0])
-        ins = VGroup(
-            label(r"``complete it with the first word that comes to mind''", font_size=26, color=MODEL),
-            label(r"``complete it with a word from the list you studied''", font_size=26, color=LOST),
-        ).arrange(DOWN, buff=0.3).next_to(stem, DOWN, buff=0.45)
-        rows = rows_of([
-            (r"Warrington and Weiskrantz, \ 1970: \ amnesic patients helped by word fragments as much as anyone", WHITE),
-            (r"Graf, \ Squire and Mandler, \ 1984: \ the same stems, \ two instructions", WHITE),
-            (r"first word that comes to mind: \ amnesic patients complete as many studied words as controls: \ "
-             r"priming is intact", MODEL),
-            (r"a word from the list: \ the same stems, \ now a memory test, \ and the patients fall far behind", LOST),
-            (r"same cue, \ same words, \ only the instruction differs: \ the strongest case for separate systems", CTX),
-        ], 12.4, 25, 0.3).move_to([0, -1.5, 0])
         tag = historical_tag(r"Warrington \& Weiskrantz (1970); \ Graf, \ Squire \& Mandler (1984)")
         with self.voiceover(
             "In 1970 Elizabeth Warrington and Lawrence Weiskrantz found that amnesic patients, who could not "
@@ -135,13 +118,11 @@ class Systems(VoiceoverScene):
             "instruction changes, from use to remember. That's about as clean a dissociation as there is, and it's "
             "the strongest case that remembering and being influenced by the past rest on different systems."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(stem), FadeIn(tag), FadeIn(rows[0]))
-            vo.wait_until("a")
-            self.play(FadeIn(rows[1]))
-            vo.wait_until("b")
-            self.play(FadeIn(ins[0]), FadeIn(rows[2]))
-            vo.wait_until("c")
-            self.play(FadeIn(ins[1]), FadeIn(rows[3]))
-            vo.wait_until("d")
-            self.play(FadeIn(rows[4]))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("clipboard"), B.pic("brain"), B.say_("?", "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"can't recall, yet the words still help"),
+                B.Panel(B.then(B.pair(B.say_("motel", "#5AC8FA")), B.pair(B.say_(r"mot\,\_\,\_", "#4CD98A"))), r"study the word, then see its first letters"),
+                B.Panel(B.pair(B.pic("light_bulb"), B.say_(r"$=$", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"say what comes to mind: just as good"),
+                B.Panel(B.pair(B.pic("clipboard"), B.pic("bars_two"), h=2.6, w=3.6, buff=0.7), r"say what was on the list: patients fail"),
+                B.Panel(B.pair(B.pic("two_paths"), B.pic("brain"), h=2.6, w=3.6, buff=0.7), r"only the instruction changed"),
+            ], tag=tag)
         self.clear_scene()

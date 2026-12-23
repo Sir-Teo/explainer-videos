@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych27.common import *  # noqa: F403
 
 
@@ -65,18 +68,6 @@ class Frontier(VoiceoverScene):
         self.clear_scene()
 
     def next_(self):
-        head = heading(r"What comes next")
-        rows = rows_of([
-            (r"more adversarial collaborations, \ pitting other pairs of theories against each other, \ with the "
-             r"same rules: \ predictions registered before the data", GNW),
-            (r"causal tests in people: \ stimulating or silencing prefrontal cortex while experience is measured "
-             r"without report", RPT),
-            (r"consciousness in infants and animals, \ judged by markers that do not need language", SEEN),
-            (r"predictive accounts, \ in which experience is the brain's best guess about the world and the body "
-             r"\ (Part 58)", MODEL),
-            (r"and the measurement problem underneath it all: \ every one of these tests still has to decide what "
-             r"counts as unseen", HOT),
-        ], 12.0, 24, 0.4).move_to([0, -0.2, 0])
         with self.voiceover(
             "What comes next? <bookmark mark='a'/> More adversarial collaborations, pitting other pairs of theories "
             "against each other under the same rules, with predictions registered before any data. "
@@ -87,8 +78,12 @@ class Frontier(VoiceoverScene):
             "all, the measurement problem from chapter two: every one of these tests still has to decide what counts "
             "as unseen."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("compass"), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"what comes next?"),
+                B.Panel(B.pair(B.pic("two_chairs"), B.pic("two_docs"), h=2.6, w=3.6, buff=0.7), r"more rivals, under the same rules"),
+                B.Panel(B.pair(B.pic("lever"), B.pic("brain"), B.crossed(B.pic("speech")), h=2.2, w=3.0, buff=0.6), r"switch areas on and off, without report"),
+                B.Panel(B.pair(B.pic("cradle"), B.pic("bear"), B.pic("pigeon"), h=2.2, w=3.0, buff=0.6), r"infants and animals, without language"),
+                B.Panel(B.then(B.pair(B.pic("brain")), B.pair(B.pic("world"))), r"experience as the brain's best guess"),
+                B.Panel(B.pair(B.pic("eye"), B.pic("ruler"), B.say_("?", "#48D6C8"), h=2.2, w=3.0, buff=0.6), r"and still: what counts as unseen?"),
+            ])
         self.clear_scene()

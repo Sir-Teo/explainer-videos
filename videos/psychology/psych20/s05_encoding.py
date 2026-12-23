@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych20.common import *  # noqa: F403
 
 
@@ -87,22 +90,6 @@ class Encoding(VoiceoverScene):
 
     def generation(self):
         g = archive.BERTSCH_2007.data
-        head = heading(r"Making the word yourself")
-        read = VGroup(label(r"read:", font_size=26, color=GREY_B), label(r"RAPID \ -- \ FAST", font_size=40))
-        gen = VGroup(label(r"generate:", font_size=26, color=GREY_B),
-                     label(r"RAPID \ -- \ F\underline{\ \ \ \ \ \ }", font_size=40, color=WORD))
-        for v in (read, gen):
-            v.arrange(RIGHT, buff=0.4)
-        pair = VGroup(read, gen).arrange(DOWN, aligned_edge=LEFT, buff=0.45).move_to([0, 1.8, 0])
-        rows = rows_of([
-            (r"Slamecka and Graf, \ 1978: \ a word you produce from a cue is remembered better than one you read",
-             WORD),
-            (r"not explained by time on the word; \ found in recognition, \ cued recall and free recall", WHITE),
-            (rf"Bertsch and colleagues, \ 2007: \ {g['studies']} studies, \ {g['effects']} effect sizes, \ "
-             rf"a mean of $d = {g['d']:.2f}$: \ about half a standard deviation", DATA),
-            (r"smallest in free recall, \ where generating each word may cost the links between words", LOST),
-            (r"the same family as the testing effect of Part 21: \ effort spent retrieving is spent well", MODEL),
-        ], 12.4, 25, 0.3).move_to([0, -1.1, 0])
         tag = published_tag(r"Slamecka \& Graf (1978); \ Bertsch et al.\ (2007)")
         with self.voiceover(
             "A second way to change what you remember is to make the word yourself. <bookmark mark='a'/> In 1978 "
@@ -116,12 +103,14 @@ class Encoding(VoiceoverScene):
             "where generating each word on its own seems to cost the links between them. <bookmark mark='e'/> It "
             "belongs with the testing effect of Part 21: work you put into producing a memory is work well spent."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(read), FadeIn(tag))
-            vo.wait_until("a")
-            self.play(FadeIn(gen), FadeIn(rows[0]))
-            for m, r in zip("bcde", rows[1:]):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("quill"), B.pic("light_bulb"), h=2.6, w=3.6, buff=0.7), r"make the word yourself"),
+                B.Panel(B.then(B.pair(B.say_("rapid", "#5AC8FA")), B.pair(B.say_(r"f\,\_\,\_\,\_", "#4CD98A"))), r"fill it in, and you remember it better"),
+                B.Panel(B.pair(B.crossed(B.pic("clock")), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"not just more time on the word"),
+                B.Panel(B.row(B.pic("forest"), B.named(B.pair(B.say_(rf"{g['effects']}", "#B79CFF")), r"effects", size=40), B.named(B.pair(B.say_(rf"{g['d']:.1f}", "#B79CFF")), r"standard deviations", size=40), buff=0.9), r"hundreds of tests: real, and moderate"),
+                B.Panel(B.pic("chain_break"), r"smallest where links between words matter"),
+                B.Panel(B.then(B.pair(B.pic("dumbbell")), B.pair(B.pic("brain"))), r"producing a memory is work well spent"),
+            ], tag=tag)
         self.clear_scene()
 
     def loci(self):

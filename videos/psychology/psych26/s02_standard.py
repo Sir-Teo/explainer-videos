@@ -24,20 +24,6 @@ class Standard(VoiceoverScene):
         self.clear_scene()
 
     def expected(self):
-        head = heading(r"Expected value: \ the first rule")
-        tab = VGroup(
-            label(r"a gamble: \ 100 with probability 0.3, \ else 0", font_size=28, color=RISKY),
-            MathTex(r"\mathrm{EV} = \sum_i p_i\,x_i = 0.3 \times 100 + 0.7 \times 0 = 30", font_size=40),
-            label(r"a sure 25, \ or the gamble? \ by expected value, \ the gamble", font_size=26, color=NORM),
-        ).arrange(DOWN, buff=0.45).move_to([0, 0.9, 0])
-        rows = rows_of([
-            (r"Pascal and Fermat, \ 1654: \ how to split the stakes of an unfinished game; \ the birth of "
-             r"probability, \ and of the rule \emph{weight each outcome by its chance}", WHITE),
-            (r"over many plays the average prize tends to the expected value: \ so a gambler who plays often should "
-             r"maximize it", NORM),
-            (r"but people buy insurance, \ which has a lower expected value than not buying it; \ and so the rule "
-             r"needed amending", LOSS),
-        ], 11.8, 25, 0.32).move_to([0, -1.7, 0])
         tag = historical_tag(r"Pascal--Fermat letters (1654); \ Huygens (1657)")
         with self.voiceover(
             "The first standard for a choice under risk is about as old as probability itself. <bookmark mark='a'/> "
@@ -49,13 +35,13 @@ class Standard(VoiceoverScene):
             "plays often should maximize it. <bookmark mark='d'/> But everyone who buys insurance pays more, on "
             "average, than they get back. If they're not simply wrong, the rule needs amending."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            vo.wait_until("a")
-            self.play(FadeIn(tab[0]), Write(tab[1]))
-            self.play(FadeIn(tab[2]))
-            for m, r in zip("bcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.scales(), B.pic("dice"), h=2.6, w=3.6, buff=0.7), r"the first rule for choosing under risk"),
+                B.Panel(MathTex(r"0.3\times 100 = 30 \;>\; 25", font_size=120, color="#5BC8FF"), r"outcome times chance: take the gamble"),
+                B.Panel(B.pair(B.pic("two_docs"), B.pic("dice"), B.say_(r"1654", "#4CD98A"), h=2.2, w=3.0, buff=0.6), r"Pascal and Fermat, by letter"),
+                B.Panel(B.pair(B.pic("repeat"), B.pic("dice"), B.pic("plateau"), h=2.2, w=3.0, buff=0.6), r"over many plays, the average gets there"),
+                B.Panel(B.pair(D.umbrella(2.2), B.say_(r"$<$", "#FF9F43"), D.coin_stack(5, 0.3), h=2.2, w=3.0, buff=0.6), r"but insurance costs more than it returns"),
+            ], tag=tag)
         self.clear_scene()
 
     def petersburg(self):

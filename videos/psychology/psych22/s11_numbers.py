@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych22.common import *  # noqa: F403
 
 SETS = (("a", MODEL), ("b", CAT_A), ("c", CAT_B))
@@ -22,19 +25,6 @@ class Numbers(VoiceoverScene):
         self.clear_scene()
 
     def game(self):
-        head = heading(r"The number game")
-        rule = label(r"a concept picks out some of the numbers 1 to 100", font_size=26, color=GREY_A).move_to([0, 2.3, 0])
-        lines = VGroup()
-        for k, (key, col) in enumerate(SETS):
-            ex = {"a": "16", "b": "16, \\ 8, \\ 2, \\ 64", "c": "16, \\ 23, \\ 19, \\ 20"}[key]
-            lines.add(VGroup(label(rf"these are in it: \ {ex}", font_size=30, color=col),
-                             label(r"is 32? \ 17? \ 87?", font_size=26, color=GREY_B)).arrange(RIGHT, buff=0.8))
-        lines.arrange(DOWN, buff=0.5, aligned_edge=LEFT).move_to([0, 0.3, 0])
-        rows = rows_of([
-            (r"one example leaves you unsure; \ four can make you nearly certain, \ and of very different things", WHITE),
-            (r"prototypes and exemplars answer by similarity alone; \ here the answer is sometimes a rule, \ sometimes "
-             r"a range", MODEL),
-        ], 12.4, 23, 0.3).to_edge(DOWN, buff=0.65)
         with self.voiceover(
             "Play a game Joshua Tenenbaum invented. <bookmark mark='a'/> A concept picks out some of the numbers from "
             "1 to 100. I tell you sixteen is in it. Is thirty-two in it? Seventeen? Eighty-seven? You're not sure. "
@@ -45,14 +35,14 @@ class Numbers(VoiceoverScene):
             "different kinds of thing: a rule in one case, a range in the other. <bookmark mark='e'/> Similarity "
             "alone can't do that. Sixteen is the same distance from thirty-two in both games."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(rule))
-            for m, ln in zip("abc", lines):
-                vo.wait_until(m)
-                self.play(FadeIn(ln, shift=RIGHT * 0.15))
-            vo.wait_until("d")
-            self.play(FadeIn(rows[0]))
-            vo.wait_until("e")
-            self.play(FadeIn(rows[1]))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.say_(r"$1\ldots100$", "#5AC8FA"), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"the number game"),
+                B.Panel(B.then(B.pair(B.say_(r"16", "#FF7A7A")), B.pair(B.say_(r"32? \ 17? \ 87?", "#FF7A7A"))), r"one example: you can't be sure"),
+                B.Panel(B.then(B.pair(B.say_(r"16, \ 8, \ 2, \ 64", "#4CD98A")), B.pair(B.say_(r"32", "#4CD98A"))), r"powers of two!"),
+                B.Panel(B.then(B.pair(B.say_(r"16, \ 23, \ 19, \ 20", "#B79CFF")), B.pair(B.say_(r"17", "#B79CFF"))), r"around twenty"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"1", "#FF9F43")), r"unsure", size=40), B.named(B.pair(B.say_(r"4", "#FF9F43")), r"nearly certain", size=40), buff=0.9), r"a rule, or a range"),
+                B.Panel(B.pair(B.say_(r"16", "#48D6C8"), B.crossed(B.pic("ruler")), B.say_(r"32", "#48D6C8"), h=2.2, w=3.0, buff=0.6), r"the same distance both times"),
+            ])
         self.clear_scene()
 
     def derive(self):

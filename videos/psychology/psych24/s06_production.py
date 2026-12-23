@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych24.common import *  # noqa: F403
 
 
@@ -110,20 +113,6 @@ class Production(VoiceoverScene):
         self.clear_scene()
 
     def protocols(self):
-        head = heading(r"Thinking aloud as data")
-        quote = VGroup(
-            label(r"``\ldots the big one has to go to C, \ so the little one", font_size=28, color=CONTENT),
-            label(r"has to get out of the way first, \ to B? \ No, \ to C\ldots''", font_size=28, color=CONTENT),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.12).move_to([0, 1.8, 0])
-        ql = label(r"an illustration of a think-aloud protocol, \ not a recorded one", font_size=19, color=GREY_B
-                   ).next_to(quote, DOWN, buff=0.15)
-        rows = rows_of([
-            (r"Ericsson \& Simon, \ 1980 and 1993: \ ask people only to say what they are attending to, \ and "
-             r"thinking aloud barely changes the thinking", WHITE),
-            (r"ask them to explain why, \ and it does: \ it slows them, \ and changes what they do", LOST),
-            (r"a protocol shows the sequence of states a solver visits, \ which a model must then reproduce", MODEL),
-            (r"what it cannot show: \ processes too fast or too automatic to put into words", GREY_A),
-        ], 12.6, 25, 0.34).move_to([0, -1.3, 0])
         tag = published_tag(r"Ericsson \& Simon (1980, \ 1993)")
         with self.voiceover(
             "How do you check that a model searches the way a person does? Ask the person to think aloud. "
@@ -135,8 +124,11 @@ class Production(VoiceoverScene):
             "automatic to put into words, which, as the next chapter shows, may be where the hardest problems are "
             "solved."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag), FadeIn(quote), FadeIn(ql))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("maze"), D.person(2.4), B.pic("speech"), h=2.2, w=3.0, buff=0.6), r"check the model: ask them to think aloud"),
+                B.Panel(B.pair(D.person(2.4), B.pic("speech"), B.say_(r"$\approx$", "#FF7A7A"), B.pic("brain"), h=1.9, w=2.4), r"saying what you attend to changes little"),
+                B.Panel(B.then(B.named(B.pair(B.pic("speech")), r"but why?", size=40), B.pair(B.pic("clock"))), r"asked to explain, they slow down and change"),
+                B.Panel(B.pair(B.pic("steps"), B.say_(r"$=$", "#B79CFF"), B.pic("maze"), h=2.2, w=3.0, buff=0.6), r"every state in order, for the model to match"),
+                B.Panel(B.pair(B.crossed(B.pic("speech")), B.pic("light_bulb"), h=2.6, w=3.6, buff=0.7), r"what's too fast for words may matter most"),
+            ], tag=tag)
         self.clear_scene()

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.psychology.psych15.common import *  # noqa: F403
@@ -154,14 +157,6 @@ class Cochlea(VoiceoverScene):
         self.clear_scene()
 
     def amplifier(self):
-        head = heading(r"An ear that amplifies itself")
-        rows = rows_of([
-            (r"about 3{,}500 inner hair cells send the signal; \ about 12{,}000 outer hair cells do something else", WHITE),
-            (r"1978: \ Kemp puts a microphone in the ear canal: \ the ear sends sound back out", SOUND),
-            (r"outer hair cells change length with voltage \ (Brownell, \ 1985), \ pumping energy into the wave", PLACE),
-            (r"the cochlear amplifier: \ sharper tuning, \ 40 to 60 dB more sensitivity; \ lost first in most hearing loss", TIMING),
-            (r"those echoes are now a screening test for every newborn's hearing", GREY_A),
-        ], 12.6, 28, 0.36).move_to([0, -0.1, 0])
         tag = historical_tag(archive.KEMP_1978.cite)
         with self.voiceover(
             "Why are living cochleas so much sharper than dead ones? <bookmark mark='a'/> The membrane carries two kinds "
@@ -175,10 +170,14 @@ class Cochlea(VoiceoverScene):
             "also fragile, and their loss is the commonest cause of hearing loss. <bookmark mark='e'/> And Kemp's "
             "echoes are now a routine test of every newborn's hearing in many countries."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("cochlea"), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"why are living ears so much sharper?"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"3{,}500", "#FF7A7A")), r"inner: they listen", size=40), B.named(B.pair(B.say_(r"12{,}000", "#FF7A7A")), r"outer: something else", size=40), buff=0.9), r"two kinds of hair cell"),
+                B.Panel(B.then(B.pair(B.pic("ear"), B.pic("speaker")), B.pair(D.microphone(2.2))), r"1978: the ear makes sound"),
+                B.Panel(B.pair(B.pic("neuron"), B.pic("steps"), h=2.6, w=3.6, buff=0.7), r"outer hair cells stretch with their voltage"),
+                B.Panel(B.pair(B.pic("cochlea"), B.pic("megaphone"), B.say_(r"$+50\,\mathrm{dB}$", "#FF9F43"), h=2.2, w=3.0, buff=0.6), r"an amplifier, and a fragile one"),
+                B.Panel(B.pair(B.pic("cradle"), B.pic("ear"), B.pic("shield_check"), h=2.2, w=3.0, buff=0.6), r"now a test for newborns"),
+            ], tag=tag)
         self.clear_scene()
 
     def bank(self):

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych20.common import *  # noqa: F403
 
 
@@ -59,19 +62,6 @@ class Practice(VoiceoverScene):
         self.clear_scene()
 
     def surveys(self):
-        head = heading(r"Asking people about their past")
-        q1 = label(r"``In the last six months, \ has anyone broken into your home?''", font_size=26, color=LOST)
-        q2 = label(r"``Since New Year's Day, \ has anyone broken into your home?''", font_size=26, color=MODEL)
-        qs = VGroup(q1, q2).arrange(DOWN, aligned_edge=LEFT, buff=0.3).move_to([0, 2.0, 0])
-        rows = rows_of([
-            (r"telescoping: \ events are remembered as more recent than they were, \ and pulled into the period "
-             r"asked about", LOST),
-            (r"a landmark gives the period an edge you can remember: \ fewer events are pulled in \ (Loftus and "
-             r"Marburger, \ 1983)", MODEL),
-            (r"dates are poor cues; \ events are good ones: \ ask about the period, \ then about what happened in it",
-             CTX),
-            (r"for diaries and calendars, \ the same logic: \ the cue that works is part of the episode", WORD),
-        ], 12.4, 25, 0.32).move_to([0, -0.9, 0])
         tag = historical_tag(r"Loftus \& Marburger (1983)")
         with self.voiceover(
             "Surveys depend on recall all the time: how many times did you see a doctor last year, were you a "
@@ -85,31 +75,16 @@ class Practice(VoiceoverScene):
             "<bookmark mark='d'/> Calendars and diaries used in research work the same way: the cue that works is "
             "part of the episode."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(q1), FadeIn(tag))
-            vo.wait_until("a")
-            self.play(FadeIn(rows[0]))
-            vo.wait_until("b")
-            self.play(FadeIn(q2), FadeIn(rows[1]))
-            vo.wait_until("c")
-            self.play(FadeIn(rows[2]))
-            vo.wait_until("d")
-            self.play(FadeIn(rows[3]))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("clipboard"), B.pic("calendar"), B.say_("?", "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"how often did you see a doctor last year?"),
+                B.Panel(B.then(B.pair(B.pic("clock")), B.pair(B.pic("calendar"))), r"events feel more recent than they were"),
+                B.Panel(B.pair(D.skyline(3.0), B.pic("calendar"), h=2.6, w=3.6, buff=0.7), r"anchor the question to a landmark"),
+                B.Panel(B.row(B.named(B.pair(B.crossed(B.pic("calendar"))), r"a date", size=40), B.named(B.pair(B.pic("key")), r"an event", size=40), buff=0.9), r"dates are poor cues; events are good ones"),
+                B.Panel(B.pair(B.pic("quill"), B.pic("calendar"), B.pic("repeat"), h=2.2, w=3.0, buff=0.6), r"diaries work the same way"),
+            ], tag=tag)
         self.clear_scene()
 
     def clinic(self):
-        head = heading(r"Memory in the clinic")
-        rows = rows_of([
-            (r"word-list learning tests: \ a list of 15 words read aloud, \ recalled, \ five times; \ then a second "
-             r"list; \ then a delay", WHITE),
-            (r"the Rey Auditory Verbal Learning Test, \ the California Verbal Learning Test: \ standard in "
-             r"neuropsychology", GREY_A),
-            (r"the learning curve over trials, \ what survives the interfering list, \ what survives the delay, \ "
-             r"and recognition at the end", MODEL),
-            (r"recall that fails while recognition holds points to search; \ both failing points to storage", CUE),
-            (r"the serial-position curve as a symptom: \ in early Alzheimer's disease the first words, \ which need "
-             r"long-term storage, \ fall before the last", WORD),
-            (r"chapter 2's curve, \ read for one person, \ against norms for their age", CTX),
-        ], 12.4, 25, 0.33).move_to([0, -0.2, 0])
         with self.voiceover(
             "And the clinic. <bookmark mark='a'/> Almost every neuropsychological assessment includes a word-list "
             "test like the one you took today. A list of fifteen words is read aloud and recalled, five times over; "
@@ -122,8 +97,13 @@ class Practice(VoiceoverScene):
             "the first words, which depends on long-term storage, falls before recall of the last few. "
             "<bookmark mark='f'/> It's chapter two's curve, read for one person, against norms for their age."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcdef", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.pair(D.stethoscope(2.2), B.pic("clipboard"), h=2.6, w=3.6, buff=0.7), r"memory in the clinic"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"15", "#FF7A7A")), r"words", size=40), B.pic("repeat"), B.named(B.pair(B.say_(r"5", "#FF7A7A")), r"times", size=40), buff=0.9), r"learn, interfere, wait, recall"),
+                B.Panel(B.pic("two_docs"), r"the Rey test and the California test"),
+                B.Panel(B.row(B.named(B.pair(B.pic("growth_line")), r"learning", size=40), B.named(B.pair(B.pic("outage")), r"interference", size=40), B.named(B.pair(B.pic("decay")), r"delay", size=40), buff=0.9), r"each stage asks its own question"),
+                B.Panel(B.row(B.named(B.pair(D.magnifier()), r"search", size=40), B.say_(r"or", "#FF9F43"), B.named(B.pair(B.pic("bucket")), r"never stored", size=40), buff=0.9), r"the pattern tells you which failed"),
+                B.Panel(B.pair(B.crossed(B.pic("u_curve")), B.pic("brain"), h=2.6, w=3.6, buff=0.7), r"early Alzheimer's: the first words go first"),
+                B.Panel(B.pair(B.pic("u_curve"), D.person(2.4), B.pic("hist"), h=2.2, w=3.0, buff=0.6), r"one person's curve, against their age"),
+            ])
         self.clear_scene()

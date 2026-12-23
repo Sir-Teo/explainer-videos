@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.psychology.psych15.common import *  # noqa: F403
@@ -85,14 +88,6 @@ class Music(VoiceoverScene):
         self.clear_scene()
 
     def culture(self):
-        head = heading(r"Roughness is universal; \ the preference is not")
-        rows = rows_of([
-            (r"2016: \ McDermott and colleagues play chords to the Tsimane', \ in the Bolivian Amazon", WHITE),
-            (r"their own music is mostly sung one voice at a time, \ with little harmony", GREY_A),
-            (r"they rated consonant and dissonant chords as equally pleasant", TIMING),
-            (r"but they disliked roughness, \ like everyone tested: \ the cochlea's part is shared", PLACE),
-            (r"the preference for consonance seems to be learned from a musical culture", PRIOR),
-        ], 12.6, 29, 0.4).move_to([0, -0.1, 0])
         tag = published_tag(archive.MCDERMOTT_2016.cite)
         with self.voiceover(
             "In 2016, Josh McDermott and colleagues took the question to the Tsimane', who live in the Bolivian "
@@ -105,8 +100,12 @@ class Music(VoiceoverScene):
             "It's one study, in one society, and it's been argued over; Philosophy, Built returns to roughness and "
             "taste in its Part 40."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("world"), D.vinyl(1.2), h=2.6, w=3.6, buff=0.7), r"2016: ask someone new"),
+                B.Panel(B.then(B.pair(B.pic("speaker")), B.pair(B.pic("heart"), B.say_("?", "#FF7A7A"))), r"how pleasant is this chord?"),
+                B.Panel(B.row(D.microphone(2.2), B.named(B.pair(B.say_(r"1", "#4CD98A")), r"voice at a time", size=40), buff=0.9), r"music with little harmony"),
+                B.Panel(B.bars([(1, r"1", r"smooth", "#B79CFF"), (1, r"1", r"rough", "#FF9F43")], width=1.5, buff=1.6, size=48), r"the Tsimane': equally pleasant (schematic)"),
+                B.Panel(B.pair(B.pic("wave"), B.crossed(B.pic("heart")), h=2.6, w=3.6, buff=0.7), r"but everyone dislikes roughness"),
+                B.Panel(B.then(B.pair(B.pic("cradle"), B.pic("world")), B.pair(B.pic("heart"))), r"the preference seems to be learned"),
+            ], tag=tag)
         self.clear_scene()

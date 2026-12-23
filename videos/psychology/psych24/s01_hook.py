@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych24.common import *  # noqa: F403
 from explainer.chapter_art import title_art
 
@@ -114,14 +117,6 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def question(self):
-        head = heading(r"Today: \ are people logical, \ and if not, \ what are they instead?")
-        rows = rows_of([
-            (r"deduction: \ syllogisms on 139 people's answers, \ and what logic, \ rules and shortcuts predict", LOGIC),
-            (r"why content helps: \ cheaters, \ permissions, \ and the information in each card", CONTENT),
-            (r"problem solving as search: \ states, \ moves, \ a production system, \ and insight", SEARCH),
-            (r"expertise, \ analogy and mental imagery, \ fitted to open data", INSIGHT),
-            (r"causes and everyday predictions, \ and the bounded mind that makes them", MODEL),
-        ], 12.6, 27, 0.4).move_to([0, -0.3, 0])
         with self.voiceover(
             "The difference between those two puzzles is the subject of this part. <bookmark mark='a'/> We'll start "
             "with deduction, the oldest kind of reasoning, with the answers of a hundred and thirty-nine people to "
@@ -131,10 +126,14 @@ class Hook(VoiceoverScene):
             "eye. <bookmark mark='e'/> And finally reasoning about causes and about everyday life, and the bounded "
             "mind that does it."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("puzzle"), B.say_(r"$\neq$", "#5AC8FA"), D.person(2.4), h=2.2, w=3.0, buff=0.6), r"are people logical, and if not, what?"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"139", "#FF7A7A")), r"people", size=40), B.pic("clipboard"), buff=0.9), r"every syllogism there is"),
+                B.Panel(B.pair(B.pic("four_cards"), B.say_("?", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"why content helps"),
+                B.Panel(B.pair(B.pic("maze"), B.pic("light_bulb"), h=2.6, w=3.6, buff=0.7), r"problems as search, and insight"),
+                B.Panel(B.pair(B.pic("horse"), B.pic("two_docs"), B.pic("eye"), h=2.2, w=3.0, buff=0.6), r"expertise, analogy, the mind's eye"),
+                B.Panel(B.pair(B.pic("dominoes"), B.pic("brain"), h=2.6, w=3.6, buff=0.7), r"causes, everyday reasons, a bounded mind"),
+            ])
         self.clear_scene()
 
     def part(self):

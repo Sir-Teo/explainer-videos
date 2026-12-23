@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.psychology.psych15.common import *  # noqa: F403
@@ -22,13 +25,6 @@ class Pitch(VoiceoverScene):
         self.clear_scene()
 
     def history(self):
-        head = heading(r"Place, \ or time?")
-        rows = rows_of([
-            (r"1841: \ Seebeck's sirens: \ puffs of air make a pitch even when the fundamental is weak", WHITE),
-            (r"Ohm and Helmholtz: \ the ear hears the frequencies in a sound, \ place by place", PLACE),
-            (r"1940: \ Schouten: \ remove the fundamental and the pitch stays: \ the residue", TIMING),
-            (r"so pitch cannot just be the place that vibrates most: \ nothing vibrates at 200 Hz", BAD),
-        ], 12.6, 29, 0.42).move_to([0, -0.1, 0])
         with self.voiceover(
             "The missing fundamental is an old puzzle. In 1841, the physicist August Seebeck "
             "made tones with sirens, discs with holes that chop a jet of air, and found that the pitch followed the "
@@ -40,10 +36,12 @@ class Pitch(VoiceoverScene):
             "can't simply be the place that vibrates most. In our missing-fundamental sound, no place vibrates at two "
             "hundred hertz at all."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(rows[0], shift=RIGHT * 0.15))
-            for m, r in zip("bcd", rows[1:]):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "bcd", [
+                B.Panel(B.pair(B.pic("disc"), B.pic("wave"), B.say_("?", "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"1841: a pitch with no frequency to match"),
+                B.Panel(B.pair(B.pic("cochlea"), B.say_(r"$=$", "#FF7A7A"), D.note_glyph(1.4), h=2.2, w=3.0, buff=0.6), r"Helmholtz: each place is a pitch"),
+                B.Panel(B.pair(B.crossed(B.pic("wave")), B.pic("ear"), h=2.6, w=3.6, buff=0.7), r"1940: remove it, and the pitch stays"),
+                B.Panel(B.pair(B.crossed(B.pic("cochlea")), B.say_(r"$200\,\mathrm{Hz}$", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"no place vibrates there at all"),
+            ])
         self.clear_scene()
 
     def timing(self):
@@ -121,13 +119,6 @@ class Pitch(VoiceoverScene):
         self.clear_scene()
 
     def verdict(self):
-        head = heading(r"Place and time, \ together")
-        rows = rows_of([
-            (r"pitch from resolved harmonics is stronger and more precise than from unresolved ones", PLACE),
-            (r"above about 5 kHz phase locking fails, \ and melodies become hard to hear", TIMING),
-            (r"so both cues matter: \ which filters respond, \ and when the fibres fire", WHITE),
-            (r"and people differ: \ some hear the missing fundamental strongly, \ others the harmonics; \ the course's experiment tests you", YOU),
-        ], 12.6, 29, 0.42).move_to([0, -0.1, 0])
         with self.voiceover(
             "So is pitch place or time? <bookmark mark='a'/> Both, it seems. Pitch from resolved harmonics, the ones "
             "with filters of their own, is stronger and more precise than pitch from unresolved ones, so place "
@@ -138,8 +129,11 @@ class Pitch(VoiceoverScene):
             "follow the fundamental and some the harmonics. This part's interactive experiment tests which kind of "
             "listener you are."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("cochlea"), B.say_(r"or", "#5AC8FA"), B.pic("clock"), B.say_("?", "#5AC8FA"), h=1.9, w=2.4), r"place, or time?"),
+                B.Panel(B.pair(B.pic("cochlea"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"clear harmonics give stronger pitch: place"),
+                B.Panel(B.pair(B.crossed(B.pic("clock")), B.say_(r"$5{,}000\,\mathrm{Hz}$", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"above this, melodies blur: time"),
+                B.Panel(B.then(B.pair(B.pic("cochlea"), B.say_(r"$+$", "#B79CFF"), B.pic("clock"), h=1.7, w=2.2), B.pair(B.pic("brain"), h=1.7, w=2.2)), r"the brain uses both"),
+                B.Panel(B.pair(B.pic("ear"), B.pic("two_paths"), B.say_("?", "#FF9F43"), h=2.2, w=3.0, buff=0.6), r"which kind of listener are you?"),
+            ])
         self.clear_scene()

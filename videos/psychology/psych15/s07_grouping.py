@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.psychology.psych15.common import *  # noqa: F403
@@ -107,14 +110,6 @@ class Grouping(VoiceoverScene):
         self.clear_scene()
 
     def cues(self):
-        head = heading(r"Bregman's grouping cues")
-        rows = rows_of([
-            (r"harmonicity: \ components at multiples of one fundamental belong to one source", TIMING),
-            (r"common onset: \ components that start together came from one event", SOUND),
-            (r"similar pitch and timbre over time: \ the streams you just heard", PLACE),
-            (r"common location: \ the two ears' cues, \ chapter five", WHITE),
-            (r"each a regularity of the world, \ like the Gestalt laws: \ priors for sounds; \ attention, \ Part 18", PRIOR),
-        ], 12.6, 29, 0.4).move_to([0, -0.1, 0])
         with self.voiceover(
             "What tells the brain which pieces go together? <bookmark mark='a'/> Harmonicity: components at multiples "
             "of one fundamental almost always come from one source, like the harmonics of a voice. Mistune one "
@@ -124,8 +119,12 @@ class Grouping(VoiceoverScene):
             "of chapter five. <bookmark mark='e'/> Each is a regularity of the world, like the Gestalt laws of vision: "
             "they're priors about sound. Which stream you then follow is the business of attention, in Part 18."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("puzzle"), B.pic("ear"), B.say_("?", "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"which pieces go together?"),
+                B.Panel(B.pair(B.pic("wave"), B.pic("wave"), B.say_(r"$f,\,2f,\,3f$", "#FF7A7A"), h=2.2, w=3.0, buff=0.6), r"harmonics of one voice"),
+                B.Panel(B.pair(B.pic("clock"), B.say_(r"$=$", "#4CD98A"), B.pic("clock"), h=2.2, w=3.0, buff=0.6), r"started together"),
+                B.Panel(B.pair(B.pic("links"), B.pic("wave"), h=2.6, w=3.6, buff=0.7), r"alike, one after another"),
+                B.Panel(B.pair(B.pic("compass"), B.pic("ear"), h=2.6, w=3.6, buff=0.7), r"from the same place"),
+                B.Panel(B.then(B.pair(B.pic("world")), B.pair(B.pic("brain"))), r"each one is a regularity of the world"),
+            ])
         self.clear_scene()

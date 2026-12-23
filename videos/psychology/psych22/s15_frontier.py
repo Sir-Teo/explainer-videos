@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych22.common import *  # noqa: F403
 
 
@@ -116,30 +119,6 @@ class Frontier(VoiceoverScene):
         self.clear_scene()
 
     def machines(self):
-        head = heading(r"Learning concepts the way people do")
-        cols = VGroup()
-        items = [
-            (r"one example", CAT_A, [r"Lake, \ Salakhutdinov \& Tenenbaum, \ 2015: \ handwritten characters from 50 "
-                                     r"alphabets, \ learned from one example each",
-                                     r"a model that infers how a character was drawn erred on 3.3\% of one-shot "
-                                     r"tests; \ people on 4.5\%"]),
-            (r"attention, \ again", MODEL, [r"Peterson, \ Abbott \& Griffiths, \ 2018: \ deep networks' image "
-                                            r"features predict human similarity only moderately",
-                                            r"reweighting the features, \ like ALCOVE's attention, \ brings them "
-                                            r"much closer"]),
-            (r"composition", PROTO, [r"Lake \& Baroni, \ 2023: \ a network trained on many small tasks learned to "
-                                     r"combine new words the way people did",
-                                     r"including people's typical errors"]),
-        ]
-        for k, (t, c, lines) in enumerate(items):
-            col = VGroup(label(t, font_size=28, color=c),
-                         rows_of([(lines[0], WHITE), (lines[1], GREY_A)], 3.7, 19, 0.3)).arrange(DOWN, buff=0.35,
-                                                                                              aligned_edge=LEFT)
-            col.move_to([-4.4 + 4.4 * k, 0.5, 0])
-            cols.add(col)
-        rows = rows_of([
-            (r"the old theories return as engineering: \ the size principle, \ attention weights, \ structured "
-             r"hypotheses", MODEL)], 12.4, 22, 0.3).to_edge(DOWN, buff=0.65)
         tag = published_tag(r"Lake et al. (2015); \ Peterson et al. (2018); \ Lake \& Baroni (2023)")
         with self.voiceover(
             "Can machines learn concepts the way people do? <bookmark mark='a'/> Brenden Lake, Ruslan Salakhutdinov "
@@ -153,26 +132,16 @@ class Frontier(VoiceoverScene):
             "including the errors people typically make. <bookmark mark='d'/> The old theories of this part keep "
             "coming back as engineering."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, c in zip("abc", cols):
-                vo.wait_until(m)
-                self.play(FadeIn(c, shift=UP * 0.15))
-            vo.wait_until("d")
-            self.play(FadeIn(rows[0]))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("robot_head"), B.pic("cradle"), B.say_("?", "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"can machines learn concepts as we do?"),
+                B.Panel(B.row(B.pic("quill"), B.bars([(3.3, r"3.3\%", r"model", "#FF7A7A"), (4.5, r"4.5\%", r"people", "#4CD98A")], width=1.5, buff=1.6, size=48), buff=0.9), r"one example each: errors"),
+                B.Panel(B.pair(B.pic("eye"), B.pic("weights"), B.pic("robot_head"), h=2.2, w=3.0, buff=0.6), r"reweight the features, and they match us"),
+                B.Panel(B.pair(B.pic("robot_head"), B.say_(r"$\approx$", "#B79CFF"), D.person(2.4), h=2.2, w=3.0, buff=0.6), r"trained on many small tasks, even our errors"),
+                B.Panel(B.then(B.pair(D.book(1.8)), B.pair(D.gear())), r"old theories, returning as engineering"),
+            ], tag=tag)
         self.clear_scene()
 
     def open_questions(self):
-        head = heading(r"Open questions")
-        rows = rows_of([
-            (r"where are concepts in the brain? \ Huth and colleagues, \ 2016, \ mapped which cortex responds to "
-             r"which meanings while people listened to stories: \ broad, \ bilateral maps, \ much alike from person "
-             r"to person", WHITE),
-            (r"is a concept one thing? \ prototypes, \ exemplars and theories may each describe a different use: \ "
-             r"recognising, \ remembering, \ explaining", MODEL),
-            (r"does a model that matches our similarities share our concepts? \ matching a table is not the same as "
-             r"knowing why the members belong", CAT_A),
-            (r"grounding: \ how text-trained systems, \ and children, \ tie words to the world", PROTO),
-        ], 12.0, 22, 0.42).move_to([0, -0.1, 0])
         tag = published_tag(r"Huth, \ de Heer, \ Griffiths, \ Theunissen \& Gallant (2016)")
         with self.voiceover(
             "Four questions are open. <bookmark mark='a'/> Where are concepts in the brain? Alexander Huth and "
@@ -184,8 +153,11 @@ class Frontier(VoiceoverScene):
             "the members belong, which was chapter nine's lesson. <bookmark mark='d'/> And grounding: how do "
             "systems trained on text, and children, come to tie their words to the world?"
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.say_(r"4", "#5AC8FA"), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"four open questions"),
+                B.Panel(B.pair(B.pic("brain"), B.pic("hues"), B.pic("speaker"), h=2.2, w=3.0, buff=0.6), r"where in the brain? broadly, all over"),
+                B.Panel(B.row(B.named(B.pair(B.pic("eye")), r"recognise", size=40), B.named(B.pair(B.pic("clock")), r"remember", size=40), B.named(B.pair(B.pic("speech")), r"explain", size=40), buff=0.9), r"is a concept one thing at all?"),
+                B.Panel(B.pair(B.pic("matrix"), B.say_(r"$=$", "#B79CFF"), B.pic("matrix"), B.say_("?", "#B79CFF"), h=1.9, w=2.4), r"same table, same concept?"),
+                B.Panel(B.then(B.pair(B.pic("speech")), B.pair(B.pic("world"), B.say_("?", "#FF9F43"))), r"how do words get tied to the world?"),
+            ], tag=tag)
         self.clear_scene()

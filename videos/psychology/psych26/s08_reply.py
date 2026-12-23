@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych26.common import *  # noqa: F403
 
 
@@ -74,23 +77,8 @@ class Reply(VoiceoverScene):
         self.clear_scene()
 
     def ttb_rule(self):
-        head = heading(r"Take-the-best")
-        q = label(r"Which city has more people: \ A or B?", font_size=28, color=WHITE).move_to([0, 2.2, 0])
         cues = [(r"is it a capital?", "?", "?", r"neither knows: \ next cue"),
                 (r"has a top-league football team?", "yes", "no", r"it discriminates: \ choose A, \ stop")]
-        rows_g = VGroup()
-        for k, (cue, a, b, act) in enumerate(cues):
-            col = GREY_B if k == 0 else GAIN
-            r = VGroup(label(rf"cue {k + 1}: \ {cue}", font_size=24, color=col),
-                       label(rf"A: \ {a}", font_size=24, color=SURE), label(rf"B: \ {b}", font_size=24, color=RISKY),
-                       label(act, font_size=22, color=col)).arrange(RIGHT, buff=0.5)
-            rows_g.add(r)
-        rows_g.arrange(DOWN, aligned_edge=LEFT, buff=0.4).move_to([0, 0.8, 0])
-        rows = rows_of([
-            (r"order the cues by validity: \ how often each, \ when it discriminates, \ points the right way", WHITE),
-            (r"look up cues in that order; \ the first that discriminates decides; \ ignore the rest", HEUR),
-            (r"no weights, \ no adding: \ Gigerenzer and Goldstein, \ 1996, \ called it fast and frugal", MODEL),
-        ], 12.0, 24, 0.3).move_to([0, -1.6, 0])
         tag = published_tag(r"Gigerenzer \& Goldstein (1996)")
         with self.voiceover(
             "His second point was more radical: that simple rules aren't a poor substitute for rational "
@@ -102,15 +90,13 @@ class Reply(VoiceoverScene):
             "no adding up. Gigerenzer and Daniel Goldstein called it fast and frugal, in 1996, and showed it could "
             "match strategies that weigh every cue."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            vo.wait_until("a")
-            self.play(FadeIn(q))
-            vo.wait_until("b")
-            self.play(FadeIn(rows[0]), FadeIn(rows_g[0]))
-            vo.wait_until("c")
-            self.play(FadeIn(rows_g[1]), FadeIn(rows[1]))
-            vo.wait_until("d")
-            self.play(FadeIn(rows[2]))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("light_bulb"), B.say_(r"$>$", "#5AC8FA"), D.gear(), h=2.2, w=3.0, buff=0.6), r"can a simple rule beat calculation?"),
+                B.Panel(B.pair(B.city(), B.say_("?", "#FF7A7A"), B.city(), h=2.2, w=3.0, buff=0.6), r"which of two cities has more people?"),
+                B.Panel(B.pair(D.soccer_ball(1.6), B.pic("clipboard"), h=2.6, w=3.6, buff=0.7), r"order the cues by how often they're right"),
+                B.Panel(B.then(B.pair(B.pic("steps")), B.pair(D.magnifier())), r"the first cue that differs decides"),
+                B.Panel(B.pair(B.crossed(D.scales()), B.crossed(B.say_(r"$+$", "#FF9F43")), h=2.6, w=3.6, buff=0.7), r"no weights, no adding up"),
+            ], tag=tag)
         self.clear_scene()
 
     def ttb_test(self):

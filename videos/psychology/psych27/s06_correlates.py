@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych27.common import *  # noqa: F403
 
 
@@ -143,22 +146,6 @@ class Correlates(VoiceoverScene):
         self.clear_scene()
 
     def no_report(self):
-        head = heading(r"Report, \ or experience?")
-        left = VGroup(label(r"with report", font_size=26, color=HOT),
-                      wrapped_label(r"people press a key at each switch: \ frontal and parietal areas light up with "
-                                    r"the switches", 4.8, 22, WHITE)).arrange(DOWN, buff=0.25)
-        right = VGroup(label(r"without report", font_size=26, color=SEEN),
-                       wrapped_label(r"the switch is read from the eyes' reflexes instead: \ much of the frontal "
-                                     r"activity disappears", 4.8, 22, WHITE)).arrange(DOWN, buff=0.25)
-        VGroup(left, right).arrange(RIGHT, buff=1.4, aligned_edge=UP).move_to([0, 1.3, 0])
-        rows = rows_of([
-            (r"Frässle and colleagues, \ 2014: \ in rivalry between moving gratings, \ the eyes' slow-following "
-             r"movements reveal each switch with no key to press", WHITE),
-            (r"Tsuchiya and colleagues, \ 2015: \ the no-report paradigm, \ separating experience from what is done "
-             r"to report it", MODEL),
-            (r"the front-or-back question: \ is the prefrontal cortex needed for experience, \ or only for report? "
-             r"\ the workspace says front; \ integrated information says the back", GNW),
-        ], 12.0, 23, 0.32).move_to([0, -1.5, 0])
         tag = published_tag(r"Frässle et al.\ (2014); \ Tsuchiya et al.\ (2015)")
         with self.voiceover(
             "But there's a confound in every one of these studies. People, and monkeys, report what they see, and "
@@ -171,13 +158,11 @@ class Correlates(VoiceoverScene):
             "it sharpens the central dispute of the field: is the front of the brain needed for experience, or only "
             "for reporting it? The two leading theories answer differently."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            vo.wait_until("a")
-            self.play(FadeIn(left))
-            vo.wait_until("b")
-            self.play(FadeIn(right), FadeIn(rows[0]))
-            vo.wait_until("c")
-            self.play(FadeIn(rows[1]))
-            vo.wait_until("d")
-            self.play(FadeIn(rows[2]))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("brain"), B.pic("speech"), h=2.6, w=3.6, buff=0.7), r"reporting is something the brain does too"),
+                B.Panel(B.then(B.pair(B.pic("hand")), B.pair(B.pic("brain"))), r"a key pressed at every switch lights the front"),
+                B.Panel(B.pair(B.pic("eye"), B.crossed(B.pic("hand")), h=2.6, w=3.6, buff=0.7), r"let the eyes give it away: no key"),
+                B.Panel(B.pair(B.pic("speech"), B.say_(r"$\neq$", "#B79CFF"), B.pic("eye"), h=2.2, w=3.0, buff=0.6), r"the no-report paradigm"),
+                B.Panel(B.pair(B.pic("brain"), B.say_("?", "#FF9F43"), h=2.6, w=3.6, buff=0.7), r"is the front for experience, or for reporting?"),
+            ], tag=tag)
         self.clear_scene()

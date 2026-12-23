@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych20.common import *  # noqa: F403
 
 
@@ -19,16 +22,6 @@ class Recognition(VoiceoverScene):
         self.clear_scene()
 
     def butcher(self):
-        head = heading(r"The butcher on the bus")
-        rows = rows_of([
-            (r"a face on a bus is familiar: \ you know you know it, \ and nothing more", CUE),
-            (r"then it comes: \ the butcher, \ from the shop on the corner \ (Mandler, \ 1980)", WORD),
-            (r"familiarity: \ a graded sense of having met something before; \ fast", CUE),
-            (r"recollection: \ bringing back the episode, \ where and when and what else; \ slower, \ all or none",
-             WORD),
-            (r"Tulving, \ 1985: \ people can say which: \ ``I remember'' against ``I just know''", MODEL),
-            (r"recall needs recollection; \ recognition can run on either", GREY_A),
-        ], 12.4, 27, 0.38).move_to([0, -0.2, 0])
         tag = historical_tag(r"Mandler (1980); \ Tulving (1985)")
         with self.voiceover(
             "So far we've asked people to recall. Recognising is different, and George Mandler gave the classic "
@@ -41,10 +34,15 @@ class Recognition(VoiceoverScene):
             "I remember seeing it, or I just know it was there. <bookmark mark='f'/> Recall needs recollection. "
             "Recognition, it seems, can run on either."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcdef", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.pair(D.person(2.4), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"the butcher on the bus"),
+                B.Panel(B.pair(D.van(2.6), D.person(2.4), h=2.6, w=3.6, buff=0.7), r"you know him, and that is all"),
+                B.Panel(B.pair(D.shop(2.4), B.pic("light_bulb"), h=2.6, w=3.6, buff=0.7), r"then it comes: the shop on the corner"),
+                B.Panel(B.named(B.pair(B.pic("thermometer"), h=2.9, w=5.0), r"familiar", size=40), r"a graded feeling, and fast"),
+                B.Panel(B.row(B.named(B.pair(D.house(1.6)), r"where", size=40), B.named(B.pair(B.pic("clock")), r"when", size=40), buff=0.9), r"the whole episode, or nothing"),
+                B.Panel(B.row(B.named(B.pair(B.pic("speech")), r"I remember", size=40), B.named(B.pair(B.pic("speech")), r"I just know", size=40), buff=0.9), r"people can tell you which"),
+                B.Panel(B.pair(B.pic("key"), D.magnifier(), h=2.6, w=3.6, buff=0.7), r"recall needs one; recognition runs on either"),
+            ], tag=tag)
         self.clear_scene()
 
     def rocs(self):
@@ -107,17 +105,6 @@ class Recognition(VoiceoverScene):
         self.clear_scene()
 
     def debate(self):
-        head = heading(r"Where are the two processes?")
-        rows = rows_of([
-            (r"one view: \ the hippocampus recollects, \ the nearby perirhinal cortex signals familiarity", WORD),
-            (r"evidence: \ some patients with damage limited to the hippocampus lose recollection and keep "
-             r"familiarity", WORD),
-            (r"the other view (Wixted, \ Squire): \ both depend on the hippocampus; \ ``remember'' is just "
-             r"stronger memory", CUE),
-            (r"evidence: \ remember and know responses behave like high and low confidence on one scale", CUE),
-            (r"the same lesson as the last chapter: \ a dissociation needs tests matched for difficulty", LOST),
-            (r"and the same tool as Part 12: \ a model of the decision makes the argument testable", MODEL),
-        ], 12.4, 26, 0.36).move_to([0, -0.2, 0])
         tag = historical_tag(r"Yonelinas et al.\ (2002); \ Wixted (2007); \ Squire et al.\ (2007)")
         with self.voiceover(
             "The argument extends into the brain. <bookmark mark='a'/> On one view, the hippocampus does "
@@ -131,8 +118,13 @@ class Recognition(VoiceoverScene):
             "<bookmark mark='f'/> And the tool is the one from Part 12: a model of the decision, which turns a "
             "debate about words into one about curves."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcdef", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.pair(B.pic("brain"), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"where are the two processes?"),
+                B.Panel(B.pair(B.pic("brain"), B.pic("two_paths"), h=2.6, w=3.6, buff=0.7), r"one view: a place for each"),
+                B.Panel(B.pair(B.crossed(B.pic("light_bulb")), B.pic("thermometer"), h=2.6, w=3.6, buff=0.7), r"some patients keep only the familiar"),
+                B.Panel(B.pair(B.pic("brain"), B.say_(r"1", "#B79CFF"), B.pic("weights"), h=2.2, w=3.0, buff=0.6), r"the other: one system, and strong memories"),
+                B.Panel(B.named(B.pair(B.pic("ruler"), h=2.9, w=5.0), r"low to high confidence", size=40), r"remember and know, on a single scale"),
+                B.Panel(B.pair(B.pic("two_docs"), B.say_(r"$=$", "#48D6C8"), B.say_("?", "#48D6C8"), h=2.2, w=3.0, buff=0.6), r"only as good as the match between tests"),
+                B.Panel(B.then(B.pair(B.pic("two_chairs")), B.pair(B.pic("item_curves"))), r"turn words into curves"),
+            ], tag=tag)
         self.clear_scene()

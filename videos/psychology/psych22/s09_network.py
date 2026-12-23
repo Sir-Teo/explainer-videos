@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych22.common import *  # noqa: F403
 
 TREE = {
@@ -88,26 +91,6 @@ class Network(VoiceoverScene):
         self.clear_scene()
 
     def failures(self):
-        head = heading(r"Where the hierarchy fails")
-        cols = VGroup()
-        items = [
-            (r"typicality", LOST, [r"\emph{a robin is a bird} is checked faster than \emph{a penguin is a bird}, \ "
-                                   r"though both are one link", r"the hierarchy has no place for a good member"]),
-            (r"levels reversed", PROTO, [r"\emph{a bear is an animal} can be faster than \emph{a bear is a mammal}, "
-                                         r"\ though animal is further up", r"Rips, \ Shoben \& Smith, \ 1973"]),
-            (r"familiarity", CAT_B, [r"Conrad, \ 1972: \ properties people often mention with a word are checked "
-                                     r"fast at any level",
-                                     r"the link counts were confounded with how familiar each fact is"]),
-        ]
-        for k, (t, c, lines) in enumerate(items):
-            col = VGroup(label(t, font_size=28, color=c),
-                         rows_of([(lines[0], WHITE), (lines[1], GREY_A)], 3.7, 20, 0.3)).arrange(DOWN, buff=0.35,
-                                                                                              aligned_edge=LEFT)
-            col.move_to([-4.4 + 4.4 * k, 0.5, 0])
-            cols.add(col)
-        rows = rows_of([
-            (r"the tidy tree was wrong; \ the idea of a network, \ and of time spent moving through it, \ survived",
-             MODEL)], 12.4, 23, 0.3).to_edge(DOWN, buff=0.65)
         tag = published_tag(r"Rips, \ Shoben \& Smith (1973); \ Conrad (1972)")
         with self.voiceover(
             "The tree soon ran into trouble. <bookmark mark='a'/> Typicality, again. A robin is a bird is checked "
@@ -119,12 +102,13 @@ class Network(VoiceoverScene):
             "had been confounded with how familiar each fact was. <bookmark mark='d'/> The tidy tree was wrong. But "
             "two of its ideas survived: knowledge is a network, and using it takes time spent moving through it."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, c in zip("abc", cols):
-                vo.wait_until(m)
-                self.play(FadeIn(c, shift=UP * 0.15))
-            vo.wait_until("d")
-            self.play(FadeIn(rows[0]))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("graph"), B.pic("outage"), h=2.6, w=3.6, buff=0.7), r"the tidy tree ran into trouble"),
+                B.Panel(B.pair(B.pic("pigeon"), B.pic("clock"), B.pic("penguin"), B.pic("clock"), B.pic("clock"), h=1.9, w=2.4), r"both one link away, but not equally fast"),
+                B.Panel(B.then(B.pair(B.pic("bear")), B.pair(B.say_("animal", "#4CD98A"), B.crossed(B.say_("mammal", "#FF7A7A")))), r"the higher level came first"),
+                B.Panel(B.pair(B.pic("megaphone"), B.pic("clock"), h=2.6, w=3.6, buff=0.7), r"the familiar facts are the fast ones"),
+                B.Panel(B.then(B.pair(B.crossed(B.pic("graph"))), B.pair(B.pic("map_dots"))), r"not a tree; still a network, and still travel"),
+            ], tag=tag)
         self.clear_scene()
 
     def spreading(self):

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.psychology.psych15.common import *  # noqa: F403
@@ -106,14 +109,6 @@ class Touch(VoiceoverScene):
         self.clear_scene()
 
     def position(self):
-        head = heading(r"The sense you never notice")
-        rows = rows_of([
-            (r"proprioception: \ where your limbs are, \ from stretch receptors in the muscles and tendons", WHITE),
-            (r"close your eyes and touch your nose: \ no other sense tells you where your hand is", YOU),
-            (r"1972: \ vibrate the tendon of the biceps and the arm feels straighter than it is", SOUND),
-            (r"vibration mimics stretch: \ the brain believes its receptors, \ as with any illusion", PRIOR),
-            (r"lose it, \ as a few people have after nerve damage, \ and every movement must be watched", BAD),
-        ], 12.6, 28, 0.4).move_to([0, -0.1, 0])
         with self.voiceover(
             "There's a sense most people have never heard of, and use every second. <bookmark mark='a'/> "
             "Proprioception: the sense of where your limbs are, from stretch receptors in the muscles, tendons and "
@@ -125,10 +120,14 @@ class Touch(VoiceoverScene):
             "entirely, after damage to their large sensory nerves. They can still move, but only by watching every "
             "movement, and in the dark they can barely move at all."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(D.person(2.6), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"the sense you never notice"),
+                B.Panel(B.pair(B.pic("hand"), B.pic("gauge_face"), h=2.6, w=3.6, buff=0.7), r"where your limbs are, from stretch"),
+                B.Panel(B.pair(B.crossed(B.pic("eye")), B.pic("hand"), h=2.6, w=3.6, buff=0.7), r"close your eyes, touch your nose"),
+                B.Panel(B.then(B.named(B.pair(D.phone(2.0)), r"vibrate the tendon", size=40), B.named(B.pair(B.pic("hand")), r"feels straighter", size=40)), r"1972: an arm in the wrong place"),
+                B.Panel(B.then(B.pair(B.pic("wave")), B.pair(B.pic("brain"))), r"the brain believes its receptors"),
+                B.Panel(B.then(B.pair(B.pic("eye")), B.pair(B.pic("hand"), B.pic("light_bulb"))), r"without it, you move only by watching"),
+            ])
         self.clear_scene()
 
     def rubber(self):

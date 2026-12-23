@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.psychology.psych15.common import *  # noqa: F403
@@ -143,14 +146,6 @@ class Where(VoiceoverScene):
         self.clear_scene()
 
     def mammals(self):
-        head = heading(r"Owls, \ yes; \ mammals, \ perhaps not")
-        rows = rows_of([
-            (r"barn owls: \ delay lines and a map of coincidence detectors, \ much as Jeffress drew", TIMING),
-            (r"gerbils, \ 2002: \ precisely timed inhibition shifts each neuron's best delay", PLACE),
-            (r"mammalian neurons are broadly tuned, \ most preferring sounds from the opposite side", WHITE),
-            (r"a code in the balance of two broad channels, \ not a map: \ the same answer, \ another algorithm", PRIOR),
-            (r"and up or down, \ front or back: \ the folds of the outer ear filter sound differently from each direction", SOUND),
-        ], 12.6, 27, 0.36).move_to([0, -0.1, 0])
         with self.voiceover(
             "Did evolution build Jeffress's circuit? <bookmark mark='a'/> In birds, largely yes. Barn owls, which hunt "
             "mice in the dark by sound, have axons that act as delay lines and a map of coincidence detectors, much as "
@@ -164,8 +159,12 @@ class Where(VoiceoverScene):
             "filtering, which is why a recording made through someone else's ears often places sounds wrongly, "
             "most often front-to-back."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(D.pcb(2.6), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"did evolution build the circuit?"),
+                B.Panel(B.pair(B.pic("owl"), B.pic("ruler"), h=2.6, w=3.6, buff=0.7), r"in owls, yes: a map of delays"),
+                B.Panel(B.pair(B.pic("rat"), B.pic("clock"), h=2.6, w=3.6, buff=0.7), r"in gerbils, inhibition shifts the timing"),
+                B.Panel(B.pair(B.pic("ear"), B.pic("brain"), B.pic("ear"), h=2.2, w=3.0, buff=0.6), r"each side prefers the opposite ear"),
+                B.Panel(B.then(B.pair(D.scales()), B.pair(B.pic("compass"))), r"direction is a balance, not a map"),
+                B.Panel(B.pair(B.pic("ear"), D.microphone(2.0), B.crossed(B.pic("compass")), h=2.2, w=3.0, buff=0.6), r"through someone else's ears, sounds move"),
+            ])
         self.clear_scene()

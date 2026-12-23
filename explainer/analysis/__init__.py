@@ -428,6 +428,8 @@ def _wrap(text: str, max_width: float, font_size=22, color=WHITE) -> Tex:
     if len(lines) == 1:
         t.width = max_width
         return t
+    # a line that starts with "[0, 1]" or "*" would be read as an argument of the line break before it
+    lines = ["{}" + ln if ln.lstrip()[:1] in ("[", "*") else ln for ln in lines]
     t = Tex(r"\begin{tabular}{@{}l@{}}" + r"\\".join(lines) + r"\end{tabular}", color=color, font_size=font_size)
     if t.width > max_width:
         t.width = max_width

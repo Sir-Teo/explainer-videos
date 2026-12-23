@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych26.common import *  # noqa: F403
 
 
@@ -101,23 +104,6 @@ class Practice(VoiceoverScene):
 
     def risk(self):
         d = load("bayes")
-        head = heading(r"Communicating risk")
-        left = VGroup(label(r"relative risk", font_size=26, color=LOSS),
-                      label(r"``doubles your risk''", font_size=30, color=WHITE),
-                      label(r"``halves your risk''", font_size=30, color=WHITE)).arrange(DOWN, buff=0.3)
-        right = VGroup(label(r"absolute risk", font_size=26, color=GAIN),
-                       label(r"from 1 in 7{,}000 to 2 in 7{,}000", font_size=26, color=WHITE),
-                       label(r"from 2 in 1{,}000 to 1 in 1{,}000", font_size=26, color=WHITE)).arrange(DOWN, buff=0.3)
-        VGroup(left, right).arrange(RIGHT, buff=1.6).move_to([0, 1.4, 0])
-        rows = rows_of([
-            (r"the same change can sound alarming or trivial; \ relative risks without baselines mislead patients "
-             r"and doctors alike", WHITE),
-            (r"the 1995 pill scare in Britain: \ a doubling from a tiny baseline, \ reported as a doubling, \ was "
-             r"followed by a rise in unwanted pregnancies and abortions", LOSS),
-            (rf"natural frequencies and icon arrays help: \ 8 of the 103 women who test positive have cancer, \ "
-             rf"about {100 * d['mam']:.0f}\%", NORM),
-            (r"medical guidelines now ask for absolute risks, \ in frequencies, \ with the same denominator", GAIN),
-        ], 12.0, 23, 0.3).move_to([0, -1.6, 0])
         tag = published_tag(r"Gigerenzer et al.\ (2007); \ Furedi (1999)")
         with self.voiceover(
             "Last, risk communication, where framing can do harm. <bookmark mark='a'/> A drug that halves your "
@@ -131,8 +117,11 @@ class Practice(VoiceoverScene):
             "<bookmark mark='d'/> Medical guidelines now ask for absolute risks, in frequencies, with the same "
             "denominator throughout, which Gerd Gigerenzer and colleagues have campaigned for since the 1990s."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag), FadeIn(left), FadeIn(right))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("megaphone"), B.say_(r"$\times 2$", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"where framing can do harm"),
+                B.Panel(B.then(B.pair(B.say_(r"2/1000", "#FF7A7A")), B.pair(B.say_(r"1/1000", "#FF7A7A"))), r"halved, but from what?"),
+                B.Panel(B.pair(D.newspaper(2.0), D.pill_bottle(2.0), B.say_(r"1995", "#4CD98A"), h=2.2, w=3.0, buff=0.6), r"``doubled'' made headlines; the baseline was tiny"),
+                B.Panel(B.people(100, "#FFD75E", 0.3, cols=20, lit=range(2)), r"show people, not percentages"),
+                B.Panel(B.pair(B.pic("clipboard"), D.stethoscope(2.0), h=2.6, w=3.6, buff=0.7), r"same denominator, every time"),
+            ], tag=tag)
         self.clear_scene()

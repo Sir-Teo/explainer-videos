@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych27.common import *  # noqa: F403
 
 
@@ -18,22 +21,6 @@ class Adversarial(VoiceoverScene):
         self.clear_scene()
 
     def design(self):
-        head = heading(r"Agreeing in advance on how to lose")
-        rows = rows_of([
-            (r"the theories' own authors agreed on experiments, \ and on which results would count against each "
-             r"theory, \ before any data", WHITE),
-            (r"visual stimuli \ (faces, \ objects, \ letters, \ false fonts) \ shown for half a second to a second "
-             r"and a half, \ some relevant to the task, \ some not", SEEN),
-            (r"three methods in several laboratories: \ fMRI, \ MEG, \ and recordings from electrodes in epilepsy "
-             r"patients", MODEL),
-        ], 12.0, 24, 0.36).move_to([0, 1.3, 0])
-        gnw = VGroup(label(r"the workspace predicted", font_size=24, color=GNW),
-                     wrapped_label(r"ignition in prefrontal cortex at the stimulus's onset and again at its offset; \ "
-                                   r"the stimulus's content decodable there", 5.4, 21, WHITE)).arrange(DOWN, buff=0.2)
-        iit = VGroup(label(r"integrated information predicted", font_size=24, color=IIT),
-                     wrapped_label(r"activity in posterior cortex sustained for as long as the stimulus is seen, \ "
-                                   r"and sustained synchrony within it", 5.4, 21, WHITE)).arrange(DOWN, buff=0.2)
-        VGroup(gnw, iit).arrange(RIGHT, buff=0.8, aligned_edge=UP).move_to([0, -1.7, 0])
         tag = published_tag(r"Melloni et al.\ (2021); \ Cogitate Consortium (2025)")
         with self.voiceover(
             "In 2019 the Templeton World Charity Foundation funded something unusual. <bookmark mark='a'/> The "
@@ -47,29 +34,16 @@ class Adversarial(VoiceoverScene):
             "there. Integrated information predicted activity in the back of the brain sustained for as long as the "
             "stimulus was seen, and sustained synchrony within it."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abc", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
-            vo.wait_until("d")
-            self.play(FadeIn(gnw), FadeIn(iit))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("two_chairs"), D.coin_stack(4, 0.3), h=2.6, w=3.6, buff=0.7), r"2019: something unusual gets funded"),
+                B.Panel(B.pair(B.pic("two_docs"), D.certificate(2.8, title="AGREED"), h=2.6, w=3.6, buff=0.7), r"agreed in writing: what would count against you"),
+                B.Panel(B.pair(B.pic("eye"), D.person(2.4), B.pic("teacup"), B.bubble(r"A", "#4CD98A", 60), h=1.9, w=2.4), r"faces, objects, letters, symbols"),
+                B.Panel(B.pair(D.scanner(2.4), D.headset(2.0), B.pic("brain"), h=2.2, w=3.0, buff=0.6), r"three ways of recording"),
+                B.Panel(B.row(B.named(B.pair(B.pic("explosion")), r"on, and off", size=40), B.say_(r"or", "#FF9F43"), B.named(B.pair(B.pic("plateau")), r"all through", size=40), buff=0.9), r"bursts at the front, or a hold at the back?"),
+            ], tag=tag)
         self.clear_scene()
 
     def results(self):
-        head = heading(r"What each theory got wrong")
-        g = VGroup(label(r"global workspace", font_size=26, color=GNW),
-                   wrapped_label(r"no ignition in prefrontal cortex when the stimulus went off; \ some content "
-                                 r"\ (category) \ was readable there, \ some \ (orientation) \ was not", 5.6, 22,
-                                 WHITE)).arrange(DOWN, buff=0.25)
-        i = VGroup(label(r"integrated information", font_size=26, color=IIT),
-                   wrapped_label(r"content was sustained in posterior cortex, \ as predicted; \ but the sustained "
-                                 r"synchrony within it was not found", 5.6, 22, WHITE)).arrange(DOWN, buff=0.25)
-        VGroup(g, i).arrange(RIGHT, buff=0.9, aligned_edge=UP).move_to([0, 1.0, 0])
-        rows = rows_of([
-            (r"first results announced in 2023; \ published in \emph{Nature} in 2025", GREY_A),
-            (r"neither theory won; \ both lost something they had staked in advance", LOST),
-            (r"the method is the result: \ theories made to risk being wrong, \ on terms they set themselves", MODEL),
-        ], 12.0, 24, 0.32).move_to([0, -1.9, 0])
         tag = published_tag(r"Cogitate Consortium (2025)")
         with self.voiceover(
             "The first results were announced in 2023, and the full paper appeared in Nature in 2025. "
@@ -81,13 +55,11 @@ class Adversarial(VoiceoverScene):
             "<bookmark mark='d'/> The lasting result may be the method itself: theories made to risk being wrong, on "
             "terms they set themselves. More such collaborations are under way."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            vo.wait_until("a")
-            self.play(FadeIn(g))
-            vo.wait_until("b")
-            self.play(FadeIn(i))
-            vo.wait_until("c")
-            self.play(FadeIn(rows[0]), FadeIn(rows[1]))
-            vo.wait_until("d")
-            self.play(FadeIn(rows[2]))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.newspaper(), B.pic("clipboard"), h=2.6, w=3.6, buff=0.7), r"announced 2023, published 2025"),
+                B.Panel(B.row(B.named(B.pair(B.pic("explosion")), r"on", size=40), B.named(B.pair(B.crossed(B.pic("explosion"))), r"off", size=40), buff=0.9), r"the workspace: no burst when it went off"),
+                B.Panel(B.row(B.named(B.pair(B.pic("plateau")), r"held", size=40), B.named(B.pair(B.crossed(B.pic("wave"))), r"in step", size=40), buff=0.9), r"integration: held at the back, but not in step"),
+                B.Panel(B.pair(B.crossed(D.trophy()), h=3.2, w=6.0), r"neither theory won"),
+                B.Panel(B.then(B.pair(B.pic("two_chairs")), B.pair(D.flask())), r"the method is the lasting result"),
+            ], tag=tag)
         self.clear_scene()

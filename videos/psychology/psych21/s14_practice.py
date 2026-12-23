@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych21.common import *  # noqa: F403
 
 GAP_COL = (LOST, CUE, TRACE)
@@ -24,21 +27,6 @@ class Practice(VoiceoverScene):
         self.clear_scene()
 
     def study(self):
-        d = archive.DUNLOSKY_2013.data
-        head = heading(r"Ten ways to study, \ rated")
-        cols = VGroup()
-        for name, items, col in ((r"high utility", d["high"], GOOD), (r"moderate", d["moderate"], CUE),
-                                 (r"low utility", d["low"], LOST)):
-            cols.add(VGroup(label(name, font_size=28, color=col),
-                            *[label(i, font_size=23, color=GREY_A) for i in items]).arrange(DOWN, buff=0.18))
-        cols.arrange(RIGHT, buff=1.0, aligned_edge=UP).move_to([0, 0.8, 0])
-        rows = rows_of([
-            (r"Dunlosky, \ Rawson, \ Marsh, \ Nathan and Willingham, \ 2013: \ ten techniques, \ judged on how well "
-             r"they work across learners, \ materials, \ tests and delays", WHITE),
-            (r"the two at the top are this part's chapters 5 and 6; \ the most popular, \ re-reading and "
-             r"highlighting, \ are at the bottom", TRACE),
-            (r"students choose by how fluent study feels, \ and chapter 6 showed that feeling misleads", FALSE),
-        ], 12.4, 24, 0.3).to_edge(DOWN, buff=0.65)
         tag = historical_tag(archive.DUNLOSKY_2013.cite)
         with self.voiceover(
             "Three places where this part's science is put to work. The first is study. <bookmark mark='a'/> In "
@@ -49,11 +37,12 @@ class Practice(VoiceoverScene):
             "highlighting. <bookmark mark='c'/> Students choose by how study feels, and as Roediger and Karpicke "
             "showed, that feeling misleads."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag), FadeIn(rows[0]))
-            vo.wait_until("b")
-            self.play(LaggedStart(*[FadeIn(c, shift=UP * 0.1) for c in cols], lag_ratio=0.4), FadeIn(rows[1]))
-            vo.wait_until("c")
-            self.play(FadeIn(rows[2]))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.named(B.pair(B.say_(r"10", "#5AC8FA")), r"techniques", size=40), B.pic("exam"), buff=0.9), r"how students study, rated"),
+                B.Panel(B.pair(B.pic("two_docs"), B.pic("steps"), h=2.6, w=3.6, buff=0.7), r"scored across learners, tests and delays"),
+                B.Panel(B.row(B.named(B.pair(B.pic("exam")), r"test yourself", size=40), B.named(B.pair(B.pic("calendar")), r"space it", size=40), B.named(B.pair(B.crossed(D.book(1.8))), r"re-read", size=40), buff=0.9), r"two at the top, and the favourites at the bottom"),
+                B.Panel(B.pair(B.pic("heart"), B.crossed(B.pic("shield_check")), h=2.6, w=3.6, buff=0.7), r"study by feel, and the feeling misleads"),
+            ], tag=tag)
         self.clear_scene()
 
     def apps(self):
@@ -195,19 +184,6 @@ class Practice(VoiceoverScene):
         self.clear_scene()
 
     def lineups(self):
-        head = heading(r"Line-ups, \ interviews, \ therapy")
-        rows = rows_of([
-            (r"line-ups: \ the procedures of chapter 10 are now recommended practice \ (Wells and colleagues, \ "
-             r"2020), \ and the US Department of Justice adopted many of them in 2017", CUE),
-            (r"record the witness's confidence at the first identification, \ in their own words, \ before any "
-             r"feedback", TRACE),
-            (r"interviews: \ open questions first, \ no leading ones; \ the cognitive interview of Part 20", CTX),
-            (r"therapy: \ imagining an event can make people more confident it happened \ (imagination inflation, \ "
-             r"Garry and colleagues, \ 1996); \ techniques that ask people to imagine or recover memories carry "
-             r"that risk", FALSE),
-            (r"memory evidence is like physical evidence: \ it can be contaminated, \ and procedures can prevent "
-             r"that \ (Wixted and Wells)", MODEL),
-        ], 12.4, 24, 0.34).move_to([0, -0.2, 0])
         tag = historical_tag(r"Wells et al.\ (2020); \ Garry et al.\ (1996)")
         with self.voiceover(
             "The third place is the justice system, and the clinic. <bookmark mark='a'/> The line-up procedures of "
@@ -221,8 +197,12 @@ class Practice(VoiceoverScene):
             "<bookmark mark='e'/> Wixted and Wells put the principle simply: memory is like trace evidence. It can "
             "be contaminated, and good procedures prevent that."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(D.gavel(), D.stethoscope(2.0), h=2.6, w=3.6, buff=0.7), r"the justice system, and the clinic"),
+                B.Panel(B.pair(B.pic("lineup"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"the fair line-up is now official advice"),
+                B.Panel(B.pair(B.pic("quill"), B.pic("speech"), B.pic("clock"), h=2.2, w=3.0, buff=0.6), r"record the confidence at the first look"),
+                B.Panel(B.pair(B.pic("speech"), B.say_("?", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"open questions first; none that lead"),
+                B.Panel(B.then(B.pair(B.pic("light_bulb"), B.pic("cradle")), B.pair(B.pic("eye"))), r"just imagining it makes it feel real"),
+                B.Panel(B.pair(D.magnifier(), B.pic("hand"), B.pic("lock"), h=2.2, w=3.0, buff=0.6), r"memory is trace evidence: keep it clean"),
+            ], tag=tag)
         self.clear_scene()

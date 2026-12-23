@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych27.common import *  # noqa: F403
 
 
@@ -150,17 +153,6 @@ class Workspace(VoiceoverScene):
         self.clear_scene()
 
     def signatures(self):
-        head = heading(r"Four signatures of conscious access")
-        items = [
-            (r"a late, \ large wave over the scalp, \ the P3b, \ from about 300 ms", GNW),
-            (r"a sudden rise in prefrontal and parietal activity: \ ignition", GNW),
-            (r"long-distance synchrony between distant areas", SEEN),
-            (r"information about the stimulus decodable across the whole cortex", SEEN),
-        ]
-        rows = rows_of(items, 11.6, 26, 0.4).move_to([0, 0.6, 0])
-        foot = wrapped_label(r"Dehaene and Changeux, \ 2011; \ each signature has been challenged: \ the P3b tracks "
-                             r"the report and the task as well as the experience, \ and disappears in some no-report "
-                             r"designs", 12.0, 23, LOST).to_edge(DOWN, buff=0.8)
         tag = published_tag(r"Dehaene \& Changeux (2011)")
         with self.voiceover(
             "From such experiments, Dehaene and Changeux listed four signatures of conscious access in 2011. "
@@ -171,10 +163,12 @@ class Workspace(VoiceoverScene):
             "The P3b in particular tracks the task and the report as much as the experience, and shrinks or vanishes "
             "in some no-report designs, which is exactly where the rival theory pushes."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
-            vo.wait_until("e")
-            self.play(FadeIn(foot))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.say_(r"4", "#5AC8FA"), B.pic("brain"), h=2.6, w=3.6, buff=0.7), r"four signatures of conscious access"),
+                B.Panel(B.pair(B.pic("wave"), B.say_(r"$300\,\mathrm{ms}$", "#FF7A7A"), h=2.6, w=3.6, buff=0.7), r"a late, large wave"),
+                B.Panel(B.pair(B.pic("explosion"), B.pic("brain"), h=2.6, w=3.6, buff=0.7), r"a sudden rise: ignition"),
+                B.Panel(B.pair(B.pic("wave"), B.pic("wave"), h=2.6, w=3.6, buff=0.7), r"distant areas in step"),
+                B.Panel(B.pair(D.magnifier(), B.pic("brain"), h=2.6, w=3.6, buff=0.7), r"content readable across the cortex"),
+                B.Panel(B.pair(B.crossed(B.pic("speech")), B.pic("wave"), B.say_("?", "#48D6C8"), h=2.2, w=3.0, buff=0.6), r"without a report, the wave may vanish"),
+            ], tag=tag)
         self.clear_scene()

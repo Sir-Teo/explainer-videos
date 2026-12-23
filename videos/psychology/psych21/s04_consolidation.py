@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych21.common import *  # noqa: F403
 
 HIPPO = "#FFB86B"
@@ -24,17 +27,6 @@ class Consolidation(VoiceoverScene):
 
     def ribot(self):
         head = heading(r"A memory is fragile at first")
-        rows = rows_of([
-            (r"M\"uller and Pilzecker, \ 1900: \ a second list learnt soon after the first harms it more than one "
-             r"learnt later; \ the trace needs time to \emph{consolidate}", WHITE),
-            (r"Ribot, \ 1882: \ after a brain injury, \ the newest memories are lost first and the oldest last", LOST),
-            (r"H.M. \ (Part 20): \ besides losing new learning, \ he lost some years before his operation, \ and "
-             r"kept his childhood", TRACE),
-            (r"electroconvulsive therapy, \ head injuries, \ the early stages of Alzheimer's disease: \ the same "
-             r"slope, \ recent lost, \ remote kept", CUE),
-            (r"so a memory changes where it lives: \ it starts out needing the hippocampus and comes to need it less",
-             CTX),
-        ], 12.4, 26, 0.36).move_to([0, -0.3, 0])
         tag = historical_tag(r"M\"uller \& Pilzecker (1900); \ Ribot (1882)")
         with self.voiceover(
             "Jenkins and Dallenbach's sleepers point to an older idea. <bookmark mark='a'/> In 1900, in "
@@ -49,10 +41,14 @@ class Consolidation(VoiceoverScene):
             "changes where it lives: at first it needs the hippocampus, and with time it comes to depend on the "
             "cortex instead. Let's build that as a model."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("hourglass"), D.book(1.8), h=2.6, w=3.6, buff=0.7), r"an older idea"),
+                B.Panel(B.pair(D.mixer_truck(3.0), B.pic("hourglass"), h=2.6, w=3.6, buff=0.7), r"1900: a trace takes time to set"),
+                B.Panel(B.row(B.named(B.pair(B.pic("decay")), r"newest first", size=40), B.crossed(B.pic("brain")), buff=0.9), r"after injury, the newest memories go first"),
+                B.Panel(B.pair(D.person(2.4), B.crossed(B.pic("calendar")), B.pic("cradle"), h=2.2, w=3.0, buff=0.6), r"H.M. lost recent years, kept his childhood"),
+                B.Panel(B.pair(B.pic("shock"), B.pic("explosion"), B.pic("brain"), h=2.2, w=3.0, buff=0.6), r"the same gradient, whatever the injury"),
+                B.Panel(B.then(B.named(B.pair(B.pic("brain")), r"hippocampus", size=40), B.named(B.pair(B.pic("brain")), r"cortex", size=40)), r"a memory changes where it lives"),
+            ], tag=tag)
         self.clear_scene()
 
     def model(self):
@@ -108,18 +104,6 @@ class Consolidation(VoiceoverScene):
         self.clear_scene()
 
     def sleep(self):
-        head = heading(r"What sleep does")
-        rows = rows_of([
-            (r"Wilson and McNaughton, \ 1994: \ place cells that fired together as a rat ran a track fire together "
-             r"again in its sleep afterwards: \ \emph{replay}", HIPPO),
-            (r"replay in sleep is fast, \ many times the speed of the run, \ and coordinated with the cortex", CTX),
-            (r"Rasch and colleagues, \ 2007: \ an odour present while people learnt, \ presented again in deep "
-             r"sleep, \ improved their memory of the locations next day", TRACE),
-            (r"the same odour while awake, \ or during dreaming sleep, \ did not: \ \emph{targeted memory "
-             r"reactivation}", CUE),
-            (r"so sleep is not only time without interference: \ it is when the hippocampus rehearses the day to "
-             r"the cortex", MODEL),
-        ], 12.4, 25, 0.34).move_to([0, -0.3, 0])
         tag = historical_tag(r"Wilson \& McNaughton (1994); \ Rasch et al.\ (2007)")
         with self.voiceover(
             "How does the hippocampus teach the cortex? One answer came from recording rats. "
@@ -134,10 +118,14 @@ class Consolidation(VoiceoverScene):
             "<bookmark mark='e'/> So Jenkins and Dallenbach were half right. Sleep is time without interference, and "
             "it's also when the hippocampus rehearses the day to the rest of the brain."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(D.bed(2.6), B.pic("brain"), B.say_("?", "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"what does sleep do?"),
+                B.Panel(B.then(B.pair(B.pic("rat"), B.pic("maze")), B.pair(D.bed(2.2))), r"the day's run, replayed asleep"),
+                B.Panel(B.pair(B.pic("repeat"), D.race_car(2.8), h=2.6, w=3.6, buff=0.7), r"many times faster than the run itself"),
+                B.Panel(B.then(B.pair(D.vial(1.8), D.bed(2.4)), B.pair(B.pic("shield_check"))), r"a rose scent in deep sleep helped memory"),
+                B.Panel(B.pair(B.crossed(B.pic("eye")), h=3.2, w=6.0), r"awake, the scent did nothing"),
+                B.Panel(B.then(B.pair(D.bed(2.4), B.pic("speech")), B.pair(B.pic("brain"))), r"sleep: no interference, and a rehearsal"),
+            ], tag=tag)
         self.clear_scene()
 
     def reconsolidation(self):

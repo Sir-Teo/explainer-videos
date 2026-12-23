@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych22.common import *  # noqa: F403
 
 PRIOR_COL = {"erlang": MODEL, "uniform": CAT_A, "exponential": CAT_B, "gaussian": PROTO}
@@ -22,19 +25,6 @@ class Law(VoiceoverScene):
         self.clear_scene()
 
     def claim(self):
-        head = heading(r"Shepard's law, \ 1987")
-        eq = MathTex(r"g(\mathbf{x}, \mathbf{y}) = e^{-k\, d(\mathbf{x}, \mathbf{y})}", font_size=52, color=MODEL)
-        eq.move_to([0, 1.6, 0])
-        rows = rows_of([
-            (r"something with a consequence, \ a food that nourished, \ a tone followed by a shock: \ how likely is it "
-             r"that something else will have it too?", WHITE),
-            (r"Shepard gathered generalization data from people and pigeons, \ for colours, \ tones, \ shapes and "
-             r"Morse code, \ and scaled each into a space", SPACE),
-            (r"in every case generalization fell off with distance in the same way: \ exponentially, \ concave "
-             r"upwards, \ not like a bell curve", MODEL),
-            (r"he called it a candidate for the first general law of psychology, \ one that should hold for any "
-             r"mind evolved anywhere", PROTO),
-        ], 12.4, 25, 0.34).move_to([0, -1.0, 0])
         tag = historical_tag(r"Shepard (1987), \ \emph{Science}")
         with self.voiceover(
             "Psychology has few laws. In 1987 Roger Shepard proposed one, in the journal Science. "
@@ -47,10 +37,13 @@ class Law(VoiceoverScene):
             "candidate for the first general law of psychology, and that it should hold for any mind that evolved "
             "anywhere. Let's test it, and then see why he thought so."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag), Write(eq))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.book(1.8), B.say_(r"1987", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"one of psychology's few laws"),
+                B.Panel(B.then(B.pair(D.burger(1.8)), B.pair(B.pic("heart"), B.say_("?", "#FF7A7A"))), r"will the next one do the same?"),
+                B.Panel(B.pair(B.pic("pigeon"), D.person(2.4), B.pic("hues"), B.pic("speaker"), h=1.9, w=2.4), r"people, pigeons, colours, tones, Morse"),
+                B.Panel(B.pair(B.pic("decay"), B.crossed(B.pic("bell")), h=2.6, w=3.6, buff=0.7), r"always exponential, never a bell"),
+                B.Panel(B.pair(B.pic("world"), B.pic("brain"), h=2.6, w=3.6, buff=0.7), r"a law for any mind, anywhere?"),
+            ], tag=tag)
         self.clear_scene()
 
     def measure(self):

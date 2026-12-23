@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych26.common import *  # noqa: F403
 
 
@@ -112,24 +115,6 @@ class Frontier(VoiceoverScene):
         self.clear_scene()
 
     def trait(self):
-        head = heading(r"Is risk preference one trait?")
-        left = VGroup(label(r"stated", font_size=28, color=GAIN),
-                      wrapped_label(r"questionnaires: \ ``how willing are you to take risks?'', \ in general and in "
-                                    r"driving, \ money, \ health", 5.0, 22, WHITE),
-                      wrapped_label(r"reliable over time, \ and sharing one general factor", 5.0, 22, GAIN)).arrange(
-            DOWN, buff=0.25)
-        right = VGroup(label(r"revealed", font_size=28, color=LOSS),
-                       wrapped_label(r"behavioural tasks: \ lotteries, \ balloon pumping, \ gambling games", 5.0, 22,
-                                     WHITE),
-                       wrapped_label(r"less reliable, \ and weakly related to each other and to the questionnaires",
-                                     5.0, 22, LOSS)).arrange(DOWN, buff=0.25)
-        VGroup(left, right).arrange(RIGHT, buff=1.4, aligned_edge=UP).move_to([0, 0.8, 0])
-        foot = rows_of([
-            (r"Frey, \ Pedroni, \ Mata, \ Rieskamp and Hertwig, \ 2017: \ about 1{,}500 adults, \ dozens of "
-             r"measures", WHITE),
-            (r"the measurement problem of Part 3, \ returning: \ a parameter fitted to choices is a claim about a "
-             r"person only if it is stable in that person \ (Part 33)", MODEL),
-        ], 12.0, 23, 0.3).move_to([0, -2.1, 0])
         tag = published_tag(r"Frey et al.\ (2017)")
         with self.voiceover(
             "The last frontier is the person. Is risk preference one trait, as personality traits are? "
@@ -142,11 +127,10 @@ class Frontier(VoiceoverScene):
             "measurement problem from Part 3 returning: a parameter fitted to someone's choices is a claim about "
             "that person only if it's stable in that person. Part 33, on personality, takes it up."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            vo.wait_until("a")
-            self.play(FadeIn(left), FadeIn(foot[0]))
-            vo.wait_until("b")
-            self.play(FadeIn(right))
-            vo.wait_until("c")
-            self.play(FadeIn(foot[1]))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.pair(D.person(2.4), B.pic("dice"), B.say_("?", "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"is risk preference one trait?"),
+                B.Panel(B.row(B.named(B.pair(B.pic("clipboard")), r"asked", size=40), B.pic("shield_check"), buff=0.9), r"asked, people are consistent"),
+                B.Panel(B.row(B.named(B.pic("balloon"), "tested"), D.ticket(), B.pic("dice"), B.pic("chain_break"), buff=0.9), r"tested, the tasks barely agree"),
+                B.Panel(B.pair(B.pic("ruler"), D.person(2.4), B.say_("?", "#B79CFF"), h=2.2, w=3.0, buff=0.6), r"a fitted number is a claim about you, if stable"),
+            ], tag=tag)
         self.clear_scene()

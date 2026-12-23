@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych27.common import *  # noqa: F403
 
 
@@ -51,16 +54,6 @@ class Progress(VoiceoverScene):
         self.clear_scene()
 
     def meta(self):
-        head = heading(r"Metacognition: \ knowing that you see")
-        rows = rows_of([
-            (r"metacognition: \ how well confidence tracks accuracy; \ measured by Part 12's meta-$d'$, \ and in "
-             r"Part 25 as the balance of evidence", HOT),
-            (r"it varies between people at the same accuracy, \ and with the anterior prefrontal cortex \ (Fleming "
-             r"and colleagues, \ 2010)", WHITE),
-            (r"higher-order theories say metacognition is close to what makes a state conscious; \ the workspace "
-             r"and integrated information say it is a separate, \ later step", MODEL),
-            (r"blindsight is the test case: \ accurate guesses, \ wagers that do not follow them", UNSEEN),
-        ], 12.0, 24, 0.4).move_to([0, -0.2, 0])
         tag = published_tag(r"Fleming, \ Weil, \ Nagy, \ Dolan \& Rees (2010); \ Fleming \& Dolan (2012)")
         with self.voiceover(
             "The second neighbour is metacognition. <bookmark mark='a'/> It's how well your confidence tracks your "
@@ -71,22 +64,16 @@ class Progress(VoiceoverScene):
             "integrated information, it's a separate, later step. <bookmark mark='d'/> Blindsight is the test case: "
             "accurate guesses, with wagers that don't follow them."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("eye"), D.magnifier(), h=2.6, w=3.6, buff=0.7), r"the second neighbour: metacognition"),
+                B.Panel(B.pair(B.pic("gauge_face"), B.pic("target"), h=2.6, w=3.6, buff=0.7), r"does confidence track being right?"),
+                B.Panel(B.pair(B.pic("two_crowds"), B.pic("brain"), h=2.6, w=3.6, buff=0.7), r"people differ, at the same accuracy"),
+                B.Panel(B.pic("two_paths"), r"part of consciousness, or a later step?"),
+                B.Panel(B.row(B.named(B.pair(B.pic("target")), r"right", size=40), B.named(B.pair(B.crossed(D.coin_stack(4, 0.3))), r"no bet", size=40), buff=0.9), r"blindsight: right answers, no confidence"),
+            ], tag=tag)
         self.clear_scene()
 
     def what_counts(self):
-        head = heading(r"What would count as progress")
-        rows = rows_of([
-            (r"theories that make risky predictions, \ agreed in advance, \ and some of them fail", GNW),
-            (r"measures that do not depend on report: \ no-report designs, \ the complexity index", SEEN),
-            (r"interventions, \ not just correlations: \ lesions, \ stimulation, \ anaesthetics", RPT),
-            (r"the same answers from different methods, \ labs and species", IIT),
-            (r"and a way to judge hard cases: \ infants, \ unresponsive patients, \ animals, \ machines \ (Part 60)",
-             HOT),
-        ], 12.0, 25, 0.42).move_to([0, -0.2, 0])
         tag = published_tag(r"Seth \& Bayne (2022)")
         with self.voiceover(
             "So what would count as progress? <bookmark mark='a'/> Theories that make risky predictions, agreed in "
@@ -97,8 +84,12 @@ class Progress(VoiceoverScene):
             "judge the hard cases: infants, unresponsive patients, other animals, and machines, the subject of "
             "Part 60."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("steps"), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"what would count as progress?"),
+                B.Panel(B.pair(B.pic("dice"), B.pic("clipboard"), h=2.6, w=3.6, buff=0.7), r"risky predictions, agreed in advance"),
+                B.Panel(B.pair(B.crossed(B.pic("speech")), B.pic("ruler"), h=2.6, w=3.6, buff=0.7), r"measures that don't need a report"),
+                B.Panel(B.pair(B.pic("lever"), B.pic("brain"), h=2.6, w=3.6, buff=0.7), r"interventions, not only correlations"),
+                B.Panel(B.pair(D.flask(), B.pic("world"), B.pic("repeat"), h=2.2, w=3.0, buff=0.6), r"many methods, labs and species agree"),
+                B.Panel(B.pair(B.pic("cradle"), D.bed(2.2), B.pic("bear"), B.pic("robot_head"), h=1.9, w=2.4), r"a fair way to judge the hard cases"),
+            ], tag=tag)
         self.clear_scene()

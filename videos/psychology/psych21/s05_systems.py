@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych21.common import *  # noqa: F403
 
 
@@ -21,20 +24,6 @@ class Systems(VoiceoverScene):
         self.clear_scene()
 
     def catastrophe(self):
-        head = heading(r"Catastrophic interference")
-        ones = VGroup(*[label(rf"$1 + {k} = {1 + k}$", font_size=26, color=TRACE) for k in range(1, 10)])
-        twos = VGroup(*[label(rf"$2 + {k} = {2 + k}$", font_size=26, color=CUE) for k in range(1, 10)])
-        ones.arrange(DOWN, buff=0.12).move_to([-4.4, 0.3, 0])
-        twos.arrange(DOWN, buff=0.12).move_to([-2.2, 0.3, 0])
-        rows = rows_of([
-            (r"McCloskey and Cohen, \ 1989: \ a network trained by back-propagation learnt the ones facts, \ then "
-             r"the twos", WHITE),
-            (r"learning the twos wiped out the ones: \ far worse than any person", LOST),
-            (r"the same weights hold everything, \ and gradient descent on new facts alone pulls them wherever the "
-             r"new facts want", CUE),
-            (r"a problem for distributed memory as a theory of the brain, \ and today for every machine-learning "
-             r"system that learns in sequence", FALSE),
-        ], 6.6, 23, 0.32).move_to([3.3, 0.0, 0])
         tag = historical_tag(r"McCloskey \& Cohen (1989)")
         with self.voiceover(
             "Chapter two's network blended an old memory with a new one. In bigger networks it can be much worse. "
@@ -47,16 +36,13 @@ class Systems(VoiceoverScene):
             "catastrophic interference. It looked like a fatal flaw in distributed networks as models of memory. "
             "And under the name catastrophic forgetting it's still a central problem in machine learning."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            vo.wait_until("a")
-            self.play(FadeIn(rows[0]), LaggedStart(*[FadeIn(o) for o in ones], lag_ratio=0.1))
-            vo.wait_until("b")
-            self.play(LaggedStart(*[FadeIn(t_) for t_ in twos], lag_ratio=0.1), FadeIn(rows[1]))
-            self.play(ones.animate.set_opacity(0.15))
-            vo.wait_until("c")
-            self.play(FadeIn(rows[2]))
-            vo.wait_until("d")
-            self.play(FadeIn(rows[3]))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("map_dots"), B.pic("explosion"), h=2.6, w=3.6, buff=0.7), r"in bigger networks, it gets worse"),
+                B.Panel(B.then(B.named(B.pair(B.say_(r"$1+1$", "#5AC8FA")), r"the ones", size=40), B.named(B.pair(B.say_(r"$2+1$", "#FF9F43")), r"the twos", size=40)), r"teach the ones, then the twos"),
+                B.Panel(B.row(B.crossed(B.say_(r"the ones", "#5AC8FA")), B.say_(r"the twos", "#FF9F43"), buff=1.0), r"learning the twos wiped out the ones"),
+                B.Panel(B.pair(B.pic("map_dots"), B.pic("weights"), h=2.6, w=3.6, buff=0.7), r"every fact shares the same weights"),
+                B.Panel(B.pair(B.pic("explosion"), B.pic("robot_head"), B.say_("?", "#FF9F43"), h=2.2, w=3.0, buff=0.6), r"still a central problem for machines"),
+            ], tag=tag)
         self.clear_scene()
 
     def network(self):

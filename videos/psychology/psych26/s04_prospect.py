@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych26.common import *  # noqa: F403
 
 
@@ -163,26 +166,6 @@ class Prospect(VoiceoverScene):
         self.clear_scene()
 
     def cumulative(self):
-        head = heading(r"Derivation: \ cumulative prospect theory")
-        eq1 = MathTex(r"V = \sum_i \pi_i\, v(x_i)", font_size=42, color=MODEL)
-        eq2 = MathTex(r"\pi_i^{+} = w^{+}\!\big(P(X \ge x_i)\big) - w^{+}\!\big(P(X > x_i)\big)", font_size=36,
-                      color=GAIN)
-        eq3 = MathTex(r"\pi_i^{-} = w^{-}\!\big(P(X \le x_i)\big) - w^{-}\!\big(P(X < x_i)\big)", font_size=36,
-                      color=LOSS)
-        eqs = VGroup(eq1, eq2, eq3).arrange(DOWN, buff=0.35).move_to([-3.7, 0.8, 0])
-        eqs.width = min(eqs.width, 6.0)
-        rows = rows_of([
-            (r"1979: \ weight each probability separately; \ but then a lottery can be worth more than a better "
-             r"one, \ splitting an outcome in two raises its weight", LOSS),
-            (r"1992: \ weight the cumulative probability instead: \ an outcome's weight is how much it raises the "
-             r"weighted chance of doing at least that well", MODEL),
-            (r"the weights then never violate dominance, \ and still overweight the extremes: \ the best and worst "
-             r"outcomes, \ when rare", GAIN),
-            (r"Quiggin's rank-dependent utility, \ 1982, \ is the same idea without the kink", GREY_A),
-        ], 5.9, 22, 0.3).move_to([3.7, 0.3, 0])
-        cap = wrapped_label(r"the 1992 values: \ $\alpha = \beta = 0.88$, \ $\lambda = 2.25$, \ $\gamma = 0.61$, "
-                            r"\ $\delta = 0.69$, \ medians of graduate students' certainty equivalents", 12.0, 24,
-                            RISKY).to_edge(DOWN, buff=0.75)
         tag = published_tag(r"Tversky \& Kahneman (1992); \ Quiggin (1982)")
         with self.voiceover(
             "There's a technical problem in the 1979 version, and the fix is worth seeing. <bookmark mark='a'/> If "
@@ -198,15 +181,12 @@ class Prospect(VoiceoverScene):
             "for dozens of gambles: point eight eight for the curvature, two point two five for loss aversion, "
             "and point six one and point six nine for the weights."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag), Write(eq1))
-            vo.wait_until("a")
-            self.play(FadeIn(rows[0]))
-            vo.wait_until("b")
-            self.play(Write(eq2), Write(eq3), FadeIn(rows[1]))
-            vo.wait_until("c")
-            self.play(FadeIn(rows[2]))
-            vo.wait_until("d")
-            self.play(FadeIn(rows[3]))
-            vo.wait_until("e")
-            self.play(FadeIn(cap))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("snip"), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"a flaw in the 1979 version"),
+                B.Panel(B.then(B.pair(D.coin()), B.pair(D.coin(), D.coin())), r"split one outcome in two, and it weighs more"),
+                B.Panel(B.pair(B.pic("steps"), B.say_(r"1992", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"rank the outcomes, and weight the running total"),
+                B.Panel(B.row(B.named(B.pair(B.pic("u_curve")), r"rare extremes weigh most", size=40), B.pic("shield_check"), buff=0.9), r"a better lottery now always wins"),
+                B.Panel(B.pair(D.book(1.8), B.say_(r"1982", "#FF9F43"), h=2.6, w=3.6, buff=0.7), r"Quiggin had the idea first"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"0.88", "#48D6C8")), r"curvature", size=40), B.named(B.pair(B.say_(r"2.25", "#48D6C8")), r"loss aversion", size=40), B.named(B.pair(B.say_(r"0.61", "#48D6C8")), r"gains", size=40), B.named(B.pair(B.say_(r"0.69", "#48D6C8")), r"losses", size=40), buff=0.9), r"the parameters we've been using"),
+            ], tag=tag)
         self.clear_scene()
