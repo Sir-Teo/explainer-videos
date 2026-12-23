@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats38.common import *  # noqa: F403
@@ -29,12 +32,6 @@ class Forecast(StatsScene):
         self.chapter(12, r"The forecasting frontier", r"Big models, \ and honest evaluation", lit=(2018, 2020, 2024), part=PART, said="Chapter twelve. The forecasting frontier.")
 
     def competitions(self):
-        rows = fit_rows(VGroup(
-            label(r"Part 17: \ the M-competitions found simple methods hard to beat", font_size=26, color=GREY_A),
-            label(r"M4 (2018): \ 100,000 series; \ a hybrid of exponential smoothing and a neural network won", font_size=26, color=TAUC),
-            label(r"M5 (2020): \ Walmart sales; \ gradient-boosted trees across many related series dominated", font_size=26, color=BANDC),
-            label(r"the lesson: \ learning across many series pays; \ combinations beat single models", font_size=26, color=Y0C),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Part seventeen told the story of Spyros Makridakis's competitions, in which simple "
             "methods proved hard to beat. <bookmark mark='b'/> The fourth competition, in 2018, with a hundred "
@@ -44,18 +41,15 @@ class Forecast(StatsScene):
             "mark='d'/> The lesson was that learning across many series pays, and that combinations often perform "
             "well; no method wins universally."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.trophy(2.2), B.pic("straight"), h=2.6, w=3.6, buff=0.7), r"simple methods were hard to beat"),
+                B.Panel(B.pair(B.pic("robot_head"), B.pic("straight"), B.say_(r"100{,}000", "#FF7A7A"), h=2.2, w=3.0, buff=0.6), r"2018: a hybrid wins"),
+                B.Panel(B.pair(B.pic("trolley"), B.pic("multiply_tree"), h=2.6, w=3.6, buff=0.7), r"2020: trees win at Walmart"),
+                B.Panel(B.pair(B.pic("links"), B.pic("wave"), B.pic("wave"), h=2.2, w=3.0, buff=0.6), r"learn across many series; combine"),
+            ])
         self.clear_scene()
 
     def pretrained(self):
-        rows = fit_rows(VGroup(
-            label(r"the next step: \ one model pretrained on a huge corpus of series, \ used without fitting", font_size=26, color=TAUC),
-            label(r"TimeGPT, \ Lag-Llama, \ TimesFM, \ Chronos, \ Moirai \ (2023--24), \ and successors", font_size=26),
-            label(r"``zero-shot'': \ give it a history, \ get a forecast distribution", font_size=26, color=BANDC),
-            label(r"benchmarks: \ often competitive, \ sometimes beaten by seasonal naive; \ check current results", font_size=26, color=MISSC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The next step borrows from language models: train one large model on a huge corpus "
             "of time series, then use it on new series without fitting anything. <bookmark mark='b'/> Nixtla's "
@@ -65,9 +59,12 @@ class Forecast(StatsScene):
             "benchmarks they are often competitive with tuned statistical methods, and sometimes beaten by a seasonal"
             " naive forecast. The rankings change quickly; what does not change is how to evaluate them."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("robot_head"), B.pic("wave"), B.pic("wave"), B.pic("wave"), h=1.9, w=2.4), r"learn from a huge pile of series"),
+                B.Panel(B.then(B.pair(B.say_(r"2023", "#FF7A7A")), B.pair(D.rocket(2.4))), r"and then they came in a rush"),
+                B.Panel(B.then(B.pair(B.pic("wave")), B.pair(B.pic("crystal"))), r"a history in, a forecast out"),
+                B.Panel(B.pair(D.trophy(2.0), B.say_("?", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"often good, sometimes beaten by ``same as last year''"),
+            ])
         self.clear_scene()
 
     def rolling(self):
@@ -129,12 +126,6 @@ class Forecast(StatsScene):
 
     def leakage(self):
         d = load("forecast")
-        rows = fit_rows(VGroup(
-            label(r"leakage in miniature: \ make 50 small tweaks of the Holt--Winters forecast", font_size=26),
-            label(r"and keep the one that scores best on the test period itself", font_size=26, color=MISSC),
-            label(rf"its MASE: \ {d['leak_best']:.2f}, \ against the honest {d['leak_honest']:.2f}", font_size=26, color=MISSC),
-            label(r"a selected test score is optimistic; future performance has not been evaluated", font_size=26, color=TAUC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Leakage in miniature. Take the Holt-Winters forecast at the last origin and make fifty "
             "small random adjustments to it. <bookmark mark='b'/> Keep whichever scores best on the test period itself. "
@@ -143,19 +134,15 @@ class Forecast(StatsScene):
             " test outcomes. Whether they improve a future period requires fresh data, which this example does not "
             "provide. It is Part twenty-eight's optimism of the training error, in time."
         ) as vo:
-            self.add(co2_tag())
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("dice"), B.say_(r"50", "#5AC8FA"), B.pic("lever"), h=2.2, w=3.0, buff=0.6), r"fifty small, random tweaks"),
+                B.Panel(B.pair(D.trophy(2.0), B.pic("eye"), h=2.6, w=3.6, buff=0.7), r"keep the best, on the test itself"),
+                B.Panel(B.row(B.named(B.pair(B.say_(rf"{d['leak_best']:.2f}", "#4CD98A")), r"it seems", size=40), B.named(B.pair(B.say_(rf"{d['leak_honest']:.2f}", "#4CD98A")), r"honest", size=40), buff=0.9), r"the error"),
+                B.Panel(B.pair(B.crossed(B.pic("crystal")), h=3.2, w=6.0), r"chosen by looking: no proof at all"),
+            ])
         self.clear_scene()
 
     def lesson(self):
-        rows = fit_rows(VGroup(
-            label(r"big models change what is possible, \ not how to judge it", font_size=26, color=TAUC),
-            label(r"rolling origins, \ scale-free errors, \ probabilistic scores, \ no leakage, \ strong baselines", font_size=26, color=BANDC),
-            label(r"and the structure of this part still matters: \ unit roots, \ volatility, \ breaks, \ long memory", font_size=26, color=GREY_A),
-            label(r"Part 64 returns to statistics in the age of large models", font_size=26, color=Y0C),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Big models change what is possible, not how to judge it. <bookmark mark='b'/> Rolling "
             "origins, scale-free errors, scores for the whole forecast distribution, no leakage, and strong simple baselines. "
@@ -163,7 +150,10 @@ class Forecast(StatsScene):
             "volatility cluster, a break or long memory will be confidently wrong. <bookmark mark='d'/> Part sixty-four "
             "returns to statistics in the age of large models."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("robot_head"), D.scales(), h=2.6, w=3.6, buff=0.7), r"bigger models, same exam"),
+                B.Panel(B.pair(B.pic("lock"), B.pic("repeat"), B.pic("straight"), h=2.2, w=3.0, buff=0.6), r"no leaks, fair scores, simple rivals"),
+                B.Panel(B.pair(B.pic("random_walk"), B.pic("explosion"), B.say_("?", "#4CD98A"), h=2.2, w=3.0, buff=0.6), r"ignore the structure: confidently wrong"),
+                B.Panel(B.pair(B.pic("robot_head"), D.book(1.8), h=2.6, w=3.6, buff=0.7), r"more, in Part 64"),
+            ])
         self.clear_scene()

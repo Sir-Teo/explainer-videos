@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats37.common import *  # noqa: F403
@@ -26,12 +29,6 @@ class Instruments(StatsScene):
         self.chapter(2, r"Instrumental variables", r"A nudge that reaches the outcome only through the treatment", lit=(1928, 1990, 1991), part=PART, said="Chapter two. Instrumental variables.")
 
     def wright(self):
-        rows = fit_rows(VGroup(
-            label(r"Philip Wright (1928): \ \emph{The Tariff on Animal and Vegetable Oils}, \ Appendix B", font_size=26, color=TAUC),
-            label(r"price and quantity are set together by supply and demand: \ regressing one on the other finds neither", font_size=26),
-            label(r"a variable that shifts supply but not demand \ (the weather on the flax fields) \ traces out the demand curve", font_size=26, color=IVC),
-            label(r"the slope: \ the change in quantity over the change in price that the weather caused", font_size=26, color=BANDC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The idea first appears in an appendix to a 1928 book about tariffs on butter and flaxseed, "
             "by the economist Philip Wright, probably with help from his son Sewall, the inventor of path diagrams in Part "
@@ -40,9 +37,12 @@ class Instruments(StatsScene):
             "demand, such as the weather where flax is grown, moves the market along the demand curve. <bookmark mark='d'/> "
             "The demand curve's slope is then the change in quantity divided by the change in price that the weather caused."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.book(1.8), B.say_(r"1928", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"an appendix, in a book on butter tariffs"),
+                B.Panel(B.pair(B.pic("edgeworth"), B.say_("?", "#FF7A7A"), h=2.6, w=3.6, buff=0.7), r"price and quantity move together"),
+                B.Panel(B.then(B.pair(D.umbrella(2.4)), B.pair(D.field(3.4))), r"the weather moves supply alone"),
+                B.Panel(B.pair(B.pic("scatter"), B.say_(r"$\Delta q / \Delta p$", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"and so traces out demand"),
+            ])
         self.clear_scene()
 
     def graph(self):
@@ -172,12 +172,6 @@ class Instruments(StatsScene):
         self.clear_scene()
 
     def lottery(self):
-        rows = fit_rows(VGroup(
-            label(r"Angrist (1990): \ the Vietnam draft lottery ranked birthdays at random", font_size=26, color=TAUC),
-            label(r"a low number made service more likely: \ an instrument for being a veteran", font_size=26, color=IVC),
-            label(r"IV estimate for white draft compliers: \ earnings about 15\% lower", font_size=26, color=BANDC),
-            label(r"the effect for compliers: \ men who served because their number came up", font_size=26, color=GREY_A),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Angrist's earlier instrument, from 1990, was a real lottery. In the Vietnam era, "
             "birthdays were drawn at random to set the order of the draft. <bookmark mark='b'/> A low number made "
@@ -187,7 +181,10 @@ class Instruments(StatsScene):
             "<bookmark mark='d'/> That effect belongs to the compliers, men who served because their number came up "
             "and otherwise would not have, not to volunteers or to those who avoided service anyway."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("urn_balls"), B.pic("calendar"), h=2.6, w=3.6, buff=0.7), r"birthdays, drawn at random"),
+                B.Panel(B.then(B.pair(B.pic("envelope")), B.pair(B.pic("army_tank"))), r"a low number meant service"),
+                B.Panel(B.bars([(100, r"100", r"without service", "#4CD98A"), (85, r"85", r"with it", "#B79CFF")], width=1.5, buff=1.6, size=48), r"earnings in the early 1980s"),
+                B.Panel(B.pair(D.person(2.2), B.pic("envelope"), B.say_("?", "#B79CFF"), h=2.2, w=3.0, buff=0.6), r"true of those the letter moved"),
+            ])
         self.clear_scene()

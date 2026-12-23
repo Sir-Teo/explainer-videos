@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.stats.stats36.common import *  # noqa: F403
 
 
@@ -126,19 +129,16 @@ class Simpson(StatsScene):
         self.clear_scene()
 
     def lesson(self):
-        rows = fit_rows(VGroup(
-            label(r"Simpson's paradox is not a paradox of probability", font_size=26),
-            label(r"it is a reminder that causal questions need causal assumptions", font_size=26, color=TAUC),
-            label(r"with the graph, \ the right comparison is a calculation", font_size=26, color=BANDC),
-            label(r"next: \ computing the adjustment formula when $X$ is not one binary variable", font_size=26, color=GREY_A),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> So Simpson's paradox is not a paradox of probability; the arithmetic is fine. <bookmark "
             "mark='b'/> It is a reminder that causal questions need causal assumptions. <bookmark mark='c'/> With the graph, "
             "choosing the right comparison is a calculation. <bookmark mark='d'/> Next, carrying out that calculation when the "
             "covariates are many and continuous."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.calculator(1.8), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"the arithmetic was fine"),
+                B.Panel(B.pair(B.pic("causal_graph"), B.say_("?", "#FF7A7A"), h=2.6, w=3.6, buff=0.7), r"the question was causal"),
+                B.Panel(B.then(B.pair(B.pic("causal_graph")), B.pair(D.calculator(1.8))), r"with a graph, it's a calculation"),
+                B.Panel(B.pair(B.pic("hues"), B.pic("wave"), h=2.6, w=3.6, buff=0.7), r"next: many covariates at once"),
+            ])
         self.clear_scene()

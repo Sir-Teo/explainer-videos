@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats35.common import *  # noqa: F403
@@ -28,12 +31,6 @@ class Sequential(StatsScene):
         self.chapter(12, r"Sequential trials", r"Looking early without cheating", lit=(1977, 1979, 1983), part=PART, said="Chapter twelve. Sequential trials.")
 
     def why_(self):
-        rows = fit_rows(VGroup(
-            label(r"a trial runs for years; \ patients keep arriving", font_size=26),
-            label(r"if the drug clearly works, \ or clearly harms, \ it is unethical to continue", font_size=26, color=TAUC),
-            label(r"so data monitoring committees look at the data as it accumulates", font_size=26),
-            label(r"but each look is another chance for noise to cross 1.96", font_size=26, color=MISSC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> A large trial runs for years, with patients enrolling throughout. <bookmark mark='b'/> If "
             "the drug clearly works, it is unethical to keep giving placebo; if it clearly harms, unethical to keep giving "
@@ -41,9 +38,12 @@ class Sequential(StatsScene):
             "planned interim analyses. <bookmark mark='d'/> But every look is another chance for random noise to cross the "
             "significance line."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("calendar"), B.people(5, "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"trials run for years"),
+                B.Panel(B.pair(D.scales(), D.pill_bottle(2.2), h=2.6, w=3.6, buff=0.7), r"once it's clear, going on is wrong"),
+                B.Panel(B.pair(B.pic("two_chairs"), D.magnifier(), h=2.6, w=3.6, buff=0.7), r"so a committee looks, on set dates"),
+                B.Panel(B.pair(B.pic("dice"), B.pic("repeat"), B.pic("explosion"), h=2.2, w=3.0, buff=0.6), r"but every look is another roll"),
+            ])
         self.clear_scene()
 
     def peek(self):
@@ -226,12 +226,6 @@ class Sequential(StatsScene):
                    [("a", [0]), ("b", [1, 2])])
 
     def dsmb(self):
-        rows = fit_rows(VGroup(
-            label(r"stopping for benefit overstates the effect: \ the winner's curse again", font_size=26, color=MISSC),
-            label(r"futility boundaries: \ stop when success has become unlikely", font_size=26),
-            label(r"the committee weighs safety, \ external evidence, \ and the boundary", font_size=26, color=GREY_A),
-            label(r"Part 58: \ e-values and always-valid inference, \ for looking at any time", font_size=26, color=TAUC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Two cautions. A trial stopped early for benefit tends to overstate the effect, because it "
             "stopped at a lucky high point: Part 33's winner's curse, in time. <bookmark mark='b'/> Trials also use "
@@ -239,7 +233,10 @@ class Sequential(StatsScene):
             "committee weighs safety and outside evidence as well as the boundary. <bookmark mark='d'/> Part 58 goes further, "
             "with e-values and always-valid inference that allow looking at any time, as often as you like."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.trophy(2.0), B.pic("blow_up"), h=2.6, w=3.6, buff=0.7), r"stopped at a lucky high point"),
+                B.Panel(B.pair(B.pic("door"), B.crossed(D.pill_bottle(2.2)), h=2.6, w=3.6, buff=0.7), r"or stopped because it can't succeed"),
+                B.Panel(B.pair(B.pic("two_chairs"), D.scales(), h=2.6, w=3.6, buff=0.7), r"the committee weighs safety, too"),
+                B.Panel(B.pair(B.pic("eye"), B.pic("repeat"), B.pic("shield_check"), h=2.2, w=3.0, buff=0.6), r"Part 58: look as often as you like"),
+            ])
         self.clear_scene()

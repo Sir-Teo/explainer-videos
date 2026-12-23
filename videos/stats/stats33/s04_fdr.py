@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats33.common import *  # noqa: F403
@@ -40,12 +43,6 @@ class FDR(StatsScene):
         self.chapter(3, r"The false discovery rate", r"Control the share of errors, \ not their existence", lit=(1995,), part=PART, said="Chapter three. The false discovery rate.")
 
     def history(self):
-        rows = fit_rows(VGroup(
-            label(r"Yoav Benjamini and Yosef Hochberg, \ Tel Aviv, \ late 1980s", font_size=24),
-            label(r"the paper was rejected by several journals before 1995", font_size=24, color=FALSEC),
-            label(r"`Controlling the false discovery rate', \ JRSS B 57 (1995)", font_size=24, color=BHC),
-            label(r"now among the most cited papers in all of statistics", font_size=24, color=SIGC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Yoav Benjamini and Yosef Hochberg, in Tel Aviv in the late 1980s, proposed changing the "
             "promise: control not the chance of any false discovery, but the expected share of discoveries that are false. "
@@ -53,9 +50,12 @@ class FDR(StatsScene):
             "<bookmark mark='c'/> It appeared in the Journal of the Royal Statistical Society in 1995, <bookmark mark='d'/> "
             "just before genomics made it indispensable, and it is now among the most cited papers in statistics."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.say_(r"1980s", "#5AC8FA"), B.people(5, "#5AC8FA"), B.pic("light_bulb"), h=2.2, w=3.0, buff=0.6), r"a new promise: the share that's false"),
+                B.Panel(B.pair(B.pic("envelope"), B.crossed(D.newspaper(2.4)), h=2.6, w=3.6, buff=0.7), r"turned down for five years"),
+                B.Panel(B.pair(B.say_(r"1995", "#4CD98A"), D.newspaper(2.4), h=2.6, w=3.6, buff=0.7), r"printed at last"),
+                B.Panel(B.pair(B.pic("helix"), B.pic("growth_line"), h=2.6, w=3.6, buff=0.7), r"just before genomics needed it"),
+            ])
         self.clear_scene()
 
     def procedure(self):
@@ -228,22 +228,18 @@ class FDR(StatsScene):
     def by_results(self):
         d = load("genes")
         r = d["res"]
-        rows = fit_rows(VGroup(
-            label(r"the genes, \ $q = 0.1$", font_size=28),
-            label(rf"BH: \ {r['bh10']['R']} discoveries, \ {r['bh10']['V']} false", font_size=28, color=BHC),
-            label(rf"BY: \ {r['by10']['R']} discoveries, \ {r['by10']['V']} false", font_size=28, color=BYC),
-            label(r"BY's guarantee holds for any dependence, \ and costs a third of the discoveries", font_size=26, color=GREY_A),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> On the genes, whose pathways are correlated, at q of ten percent: <bookmark mark='b'/> BH "
             "makes a hundred and eighty-four discoveries, nineteen of them false. <bookmark mark='c'/> BY makes a hundred and "
             "twelve, two of them false. <bookmark mark='d'/> BY's guarantee holds whatever the dependence, and it costs "
             "about a third of the discoveries."
         ) as vo:
-            self.add(genes_tag())
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("helix"), B.pic("links"), B.say_(r"$q = 0.1$", "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"the genes, whose pathways move together"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"184", "#FF7A7A")), r"found", size=40), B.named(B.pair(B.say_(r"19", "#FF7A7A")), r"false", size=40), buff=0.9), r"Benjamini–Hochberg"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"112", "#4CD98A")), r"found", size=40), B.named(B.pair(B.say_(r"2", "#4CD98A")), r"false", size=40), buff=0.9), r"Benjamini–Yekutieli"),
+                B.Panel(B.pair(B.pic("links"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"safe whatever the dependence, at a price"),
+            ])
         self.clear_scene()
 
     def plugin(self):

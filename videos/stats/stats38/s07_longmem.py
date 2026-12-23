@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats38.common import *  # noqa: F403
@@ -143,12 +146,6 @@ class LongMemory(StatsScene):
         self.clear_scene()
 
     def caveat(self):
-        rows = fit_rows(VGroup(
-            label(r"but: \ shifts in the mean, \ or slowly changing regimes, \ mimic long memory", font_size=26, color=MISSC),
-            label(r"Diebold \& Inoue (2001): \ regime switching produces Hurst-like statistics", font_size=26),
-            label(r"so ``long memory'' and ``occasional breaks'' are hard to tell apart in one series", font_size=26, color=TAUC),
-            label(r"either way: \ the mean is far less certain than $s/\sqrt{n}$ says", font_size=26, color=BANDC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> A caveat. Occasional shifts in the mean, or regimes that change slowly, produce the"
             " same statistics. <bookmark mark='b'/> Francis Diebold and Atsushi Inoue showed in 2001 that switching "
@@ -157,18 +154,15 @@ class LongMemory(StatsScene):
             "fell abruptly around 1899, as chapter seven will show. <bookmark mark='d'/> Either way, the practical "
             "lesson stands: the long-run mean is far less certain than the textbook standard error claims."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(VMobject(stroke_color="#FFD166", stroke_width=14).set_points_as_corners([[-1.6, -0.7, 0], [0, -0.7, 0], [0, 0.7, 0], [1.6, 0.7, 0]]), B.say_(r"$\approx$", "#5AC8FA"), B.pic("links"), h=2.2, w=3.0, buff=0.6), r"a few shifts can look like memory"),
+                B.Panel(B.pair(B.pic("lever"), B.pic("dice"), B.say_(r"2001", "#FF7A7A"), h=2.2, w=3.0, buff=0.6), r"switching worlds fool the test too"),
+                B.Panel(B.pair(B.pic("river"), VMobject(stroke_color="#FFD166", stroke_width=14).set_points_as_corners([[-1.6, -0.7, 0], [0, -0.7, 0], [0, 0.7, 0], [1.6, 0.7, 0]]), B.say_(r"1899", "#4CD98A"), h=2.2, w=3.0, buff=0.6), r"and the Nile did fall abruptly"),
+                B.Panel(B.pair(B.pic("ruler"), B.say_("?", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"either way: the mean is less certain"),
+            ])
         self.clear_scene()
 
     def elsewhere(self):
-        rows = fit_rows(VGroup(
-            label(r"internet traffic \ (Leland, \ Taqqu, \ Willinger \& Wilson 1994): \ bursty at every time scale", font_size=26, color=LMC),
-            label(r"financial absolute returns can show slower decay than short-memory GARCH", font_size=26, color=VOLC),
-            label(r"temperature records, \ river flows, \ inflation rates", font_size=26, color=Y0C),
-            label(r"in each, \ the variance of averages shrinks more slowly than $1/n$", font_size=26, color=GREY_A),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Long memory turned up far from the Nile. Will Leland, Murad Taqqu, Walter Willinger"
             " and Daniel Wilson found in 1994 that Ethernet traffic is bursty at every time scale, from milliseconds "
@@ -179,7 +173,10 @@ class LongMemory(StatsScene):
             "averages are less precise than independent-data formulas say, and averaging over longer periods helps "
             "less than one would hope."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.server_rack(2.2), B.pic("spike"), h=2.6, w=3.6, buff=0.7), r"internet traffic: bursts at every scale"),
+                B.Panel(B.pair(B.pic("growth_line"), B.pic("spike"), h=2.6, w=3.6, buff=0.7), r"markets: slow to forget"),
+                B.Panel(B.pair(B.pic("thermometer"), B.pic("river"), D.coin_stack(4, 0.5), h=2.2, w=3.0, buff=0.6), r"climate, rivers, inflation"),
+                B.Panel(B.pair(B.pic("ruler"), B.crossed(B.pic("shield_check")), h=2.6, w=3.6, buff=0.7), r"averages are less sure than they look"),
+            ])
         self.clear_scene()

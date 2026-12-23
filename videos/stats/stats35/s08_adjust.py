@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.stats.stats35.common import *  # noqa: F403
 
 
@@ -56,12 +59,6 @@ class Adjust(StatsScene):
 
     def trial(self):
         d = load("adjust")
-        rows = fit_rows(VGroup(
-            label(r"the World's trial, \ adjusting for baseline pressure and age:", font_size=26),
-            label(rf"SD of the estimate, \ 600 randomizations: \ unadjusted {d['sd_unadj']:.3f}", font_size=26, color=GREY_B),
-            label(rf"ANCOVA {d['sd_ancova']:.3f}; \ Lin {d['sd_lin']:.3f}", font_size=26, color=BANDC),
-            label(r"variance cut by 38\%: \ the same gain as blocking", font_size=26, color=TAUC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> On the World's trial, with two thousand patients and equal arms, adjust for baseline "
             "pressure and age. <bookmark mark='b'/> Over six hundred randomizations, the unadjusted estimate has a standard "
@@ -70,10 +67,12 @@ class Adjust(StatsScene):
             "the baseline covariates improve precision. Lin's result describes the asymptotic comparison under "
             "suitable conditions."
         ) as vo:
-            self.add(trial_tag())
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(B.people(5, "#5AC8FA"), B.named(B.pair(B.say_(r"2000", "#5AC8FA")), r"patients", size=40), D.stethoscope(2.0), buff=0.9), r"adjust for baseline pressure and age"),
+                B.Panel(B.row(B.pic("bell"), B.named(B.pair(B.say_(rf"{d['sd_unadj']:.2f}", "#FF7A7A")), r"unadjusted", size=40), buff=0.9), r"the spread over 600 redraws"),
+                B.Panel(B.row(B.pic("bell"), B.named(B.pair(B.say_(rf"{d['sd_ancova']:.2f}", "#4CD98A")), r"adjusted", size=40), buff=0.9), r"and after adjusting"),
+                B.Panel(B.row(B.pic("decay"), B.named(B.pair(B.say_(r"$-\frac{2}{5}$", "#B79CFF")), r"variance", size=40), buff=0.9), r"nearly what blocking bought"),
+            ])
         self.clear_scene()
 
     def freedman(self):
@@ -165,12 +164,6 @@ class Adjust(StatsScene):
                    [("a", [0]), ("b", [1])])
 
     def rules(self):
-        rows = fit_rows(VGroup(
-            label(r"choose the covariates before seeing outcomes: \ in the protocol", font_size=26, color=BANDC),
-            label(r"interact them with treatment; \ use sandwich standard errors", font_size=26, color=BANDC),
-            label(r"in small trials, \ adjust for a few strong predictors only", font_size=26, color=GREY_A),
-            label(r"FDA (2023): \ prespecify prognostic covariates; \ interactions are optional", font_size=26, color=TAUC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The practical rules that came out of this exchange: choose the covariates before "
             "seeing any outcomes, and write them into the protocol, so that adjustment cannot become a fishing "
@@ -179,7 +172,10 @@ class Adjust(StatsScene):
             "mark='d'/> The American Food and Drug Administration's 2023 guidance emphasizes prespecified prognostic "
             "covariates and appropriate standard errors. Interactions are allowed, rather than universally required."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("lock"), B.pic("clipboard"), h=2.6, w=3.6, buff=0.7), r"choose the covariates first, in writing"),
+                B.Panel(B.pair(B.pic("shuffle"), B.pic("ruler"), h=2.6, w=3.6, buff=0.7), r"interact them; use sandwich errors"),
+                B.Panel(B.pair(B.say_(r"3", "#4CD98A"), B.pic("target"), h=2.6, w=3.6, buff=0.7), r"small trial: a few strong ones only"),
+                B.Panel(B.pair(D.capitol(2.6), B.say_(r"2023", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"the regulator's guidance agrees"),
+            ])
         self.clear_scene()

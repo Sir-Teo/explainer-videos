@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats37.common import *  # noqa: F403
@@ -37,12 +40,6 @@ class Honest(StatsScene):
         self.chapter(10, r"Honest parallel trends", r"What if the trends were not quite parallel?", lit=(2022, 2023), part=PART, said="Chapter ten. Honest parallel trends.")
 
     def pretests(self):
-        rows = fit_rows(VGroup(
-            label(r"common practice: \ test the leads; \ if none is significant, \ assume parallel trends", font_size=26),
-            label(r"Roth (2022): \ such pre-tests often have little power against trends that matter", font_size=26, color=MISSC),
-            label(r"and conditioning on passing them biases what is reported", font_size=26, color=MISSC),
-            label(r"better: \ say how far from parallel the trends may be, \ and carry that into the interval", font_size=26, color=BANDC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Common practice treats the leads of an event study as a test: if none is significantly "
             "different from zero, assume parallel trends and move on. <bookmark mark='b'/> Jonathan Roth showed in 2022 "
@@ -51,9 +48,12 @@ class Honest(StatsScene):
             "again. <bookmark mark='d'/> The better approach is to say how far from parallel the trends might plausibly be, "
             "and carry that uncertainty into the conclusion."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(Line([-2, 0, 0], [2, 0.6, 0], color="#5AC8FA", stroke_width=14), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"no trend beforehand, so all is well?"),
+                B.Panel(B.pair(B.crossed(D.magnifier()), h=3.2, w=6.0), r"the check is often too weak to see"),
+                B.Panel(B.pair(B.pic("funnel"), D.newspaper(2.4), h=2.6, w=3.6, buff=0.7), r"and only the lucky ones get printed"),
+                B.Panel(B.pair(B.pic("ruler"), B.pic("lever"), h=2.6, w=3.6, buff=0.7), r"better: how far from parallel could it be?"),
+            ])
         self.clear_scene()
 
     def example(self):
@@ -193,12 +193,6 @@ class Honest(StatsScene):
         self.clear_scene()
 
     def lesson(self):
-        rows = fit_rows(VGroup(
-            label(r"parallel trends is an assumption about counterfactuals: \ the leads inform it, \ not prove it", font_size=26, color=TAUC),
-            label(r"report the event study, \ the sensitivity sets, \ and the breakdown value", font_size=26, color=BANDC),
-            label(r"the same spirit as Part 36's E-values and robustness values", font_size=26, color=GREY_A),
-            label(r"next: \ one treated unit and many possible controls", font_size=26, color=Y0C),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Parallel trends is an assumption about what would have happened. The leads inform it; "
             "they cannot prove it. <bookmark mark='b'/> So report the event study, the sensitivity sets, and the breakdown "
@@ -206,7 +200,10 @@ class Honest(StatsScene):
             "E-values and robustness values of Part thirty-six. <bookmark mark='d'/> Next: what to do when only one unit was "
             "treated, and there are many possible controls."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("two_paths"), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"a claim about what didn't happen"),
+                B.Panel(B.pair(B.pic("two_docs"), B.pic("outage"), h=2.6, w=3.6, buff=0.7), r"show what would change your mind"),
+                B.Panel(B.pair(B.pic("lever"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"the same spirit as Part 36"),
+                B.Panel(B.pair(B.say_(r"1", "#B79CFF"), B.pic("map_dots"), h=2.6, w=3.6, buff=0.7), r"next: when only one place was treated"),
+            ])
         self.clear_scene()

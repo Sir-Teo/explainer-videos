@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats34.common import *  # noqa: F403
@@ -274,12 +277,6 @@ class Interpret(StatsScene):
         self.clear_scene()
 
     def inference(self):
-        rows = fit_rows(VGroup(
-            label(r"an explanation of $\hat f$ is an estimate with its own sampling error", font_size=26),
-            label(r"retrain on a bootstrap sample: \ the importances move (chapter one's Rashomon)", font_size=26, color=TREEC),
-            label(r"estimands of the model or of nature? \ say which", font_size=26, color=CALC),
-            label(r"of nature: \ LOCO and its relatives, \ with intervals", font_size=26, color=BOOSTC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> So an explanation is an estimate, and has a sampling distribution. <bookmark mark='b'/> "
             "Retrain on a bootstrap sample and the importances move, as the trees' root splits moved in chapter one. "
@@ -287,9 +284,12 @@ class Interpret(StatsScene):
             "model, or nature, which is what a scientist wants. <bookmark mark='d'/> For nature, population quantities such "
             "as LOCO's, estimated with intervals, are the honest choice."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("speech"), B.say_(r"$=$", "#5AC8FA"), B.pic("bell"), h=2.2, w=3.0, buff=0.6), r"an explanation is an estimate"),
+                B.Panel(B.pair(B.pic("repeat"), B.pic("shuffle"), h=2.6, w=3.6, buff=0.7), r"retrain, and the ranking moves"),
+                B.Panel(B.pair(D.gear(), B.say_(r"or", "#4CD98A"), B.pic("world"), B.say_("?", "#4CD98A"), h=1.9, w=2.4), r"about the model, or about nature?"),
+                B.Panel(B.pair(B.pic("world"), B.pic("bell"), B.pic("shield_check"), h=2.2, w=3.0, buff=0.6), r"for nature: a quantity, with an interval"),
+            ])
         self.clear_scene()
 
     def lesson(self):

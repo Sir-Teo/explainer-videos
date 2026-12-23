@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from explainer.stats.board import coverage_board, load_all
@@ -175,12 +178,6 @@ class Spread(StatsScene):
         self.clear_scene()
 
     def fdx(self):
-        rows = fit_rows(VGroup(
-            label(r"to control the FDP of your own study: \ $P(\text{FDP} > \gamma) \le \alpha$", font_size=26, color=BHC),
-            label(r"the false discovery exceedance \ (Lehmann \& Romano 2005; \ Genovese \& Wasserman 2006)", font_size=26),
-            label(r"or simultaneous bounds on the FDP of every list \ (Goeman \& Solari 2011)", font_size=26, color=GREY_A),
-            label(r"stronger promises cost discoveries, \ as always", font_size=26, color=FALSEC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> If you care about your own study rather than the average, control the false discovery "
             "proportion directly: the probability that it exceeds some gamma at most alpha. <bookmark mark='b'/> Erich "
@@ -189,9 +186,12 @@ class Spread(StatsScene):
             "proportion of every possible list at once, so the list can be chosen after looking. <bookmark mark='d'/> "
             "Stronger promises cost discoveries, as always."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("target"), D.person(2.2), h=2.6, w=3.6, buff=0.7), r"your study, not the average one"),
+                B.Panel(MathTex(r"P(\text{FDP} > \gamma) \le \alpha", font_size=110, color="#5AC8FA"), r"promise the share itself"),
+                B.Panel(B.pair(B.pic("clipboard"), B.pic("clipboard"), B.pic("shield_check"), h=2.2, w=3.0, buff=0.6), r"or a bound for every list, chosen after looking"),
+                B.Panel(B.pair(D.scales(), D.coin_stack(4, 0.5), h=2.6, w=3.6, buff=0.7), r"stronger promises cost discoveries"),
+            ])
         self.clear_scene()
 
     def widen(self):

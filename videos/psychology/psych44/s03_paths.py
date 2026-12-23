@@ -22,13 +22,13 @@ class Paths(VoiceoverScene):
 
     def tracing(self):
         head = heading(r"The tracing rule")
-        A, B, C, D = node("A", SYMP), node("B", PERSON), node("C", MODEL), node("D", GOOD)
+        A, B_, C, D_ = node("A", SYMP), node("B", PERSON), node("C", MODEL), node("D", GOOD)
         A.move_to([-5.2, 1.2, 0])
-        B.move_to([-3.2, 1.2, 0])
+        B_.move_to([-3.2, 1.2, 0])
         C.move_to([-5.2, -0.8, 0])
-        D.move_to([-3.2, -0.8, 0])
-        arrs = VGroup(arrow(A, B, text=r"$a$"), arrow(A, C, text=r"$b$"), arrow(B, D, text=r"$c$"),
-                      arrow(C, D, text=r"$d$"))
+        D_.move_to([-3.2, -0.8, 0])
+        arrs = VGroup(arrow(A, B_, text=r"$a$"), arrow(A, C, text=r"$b$"), arrow(B_, D_, text=r"$c$"),
+                      arrow(C, D_, text=r"$d$"))
         rows = rows_of([
             (r"standardized variables, \ arrows as direct effects, \ no loops", WHITE),
             (r"Wright's rule: \ a correlation is the sum, \ over every path that links two variables, \ of the product "
@@ -46,7 +46,7 @@ class Paths(VoiceoverScene):
             "twice. <bookmark mark='d'/> Here, the correlation of A and D is a c plus b d. And B and C correlate a "
             "times b, though neither causes the other, through their common cause A."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(VGroup(A, B, C, D)), FadeIn(arrs))
+            self.play(FadeIn(head), FadeIn(VGroup(A, B_, C, D_)), FadeIn(arrs))
             for m, r in zip("abcd", rows):
                 vo.wait_until(m)
                 self.play(FadeIn(r, shift=RIGHT * 0.15))

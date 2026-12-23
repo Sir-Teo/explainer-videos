@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from explainer.stats import museum
@@ -34,12 +37,6 @@ class Subgroups(StatsScene):
 
     def isis(self):
         a, p = museum.ISIS2["aspirin"], museum.ISIS2["placebo"]
-        rows = fit_rows(VGroup(
-            label(r"ISIS-2 (1988): \ 17,187 patients with a suspected heart attack, \ aspirin vs placebo", font_size=26),
-            label(rf"vascular deaths at five weeks: \ {a[0]} of {a[1]:,} \ ({100 * a[0] / a[1]:.1f}\%) \ vs \ {p[0]:,} of {p[1]:,} \ ({100 * p[0] / p[1]:.1f}\%)", font_size=26, color=BANDC),
-            label(r"a cheap drug, \ a quarter fewer deaths: \ one of the great trials", font_size=26, color=TAUC),
-            label(r"then the reviewers asked for subgroup analyses", font_size=26, color=GREY_A),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The second International Study of Infarct Survival, ISIS-2, randomized seventeen thousand "
             "one hundred and eighty-seven patients with a suspected heart attack to aspirin or placebo, among other "
@@ -48,19 +45,15 @@ class Subgroups(StatsScene):
             "<bookmark mark='c'/> A drug costing pennies cut deaths by about a fifth to a quarter: one of the great trials. "
             "<bookmark mark='d'/> When the paper went to The Lancet, the reviewers asked for analyses by subgroup."
         ) as vo:
-            self.add(historical_tag(r"ISIS-2 Collaborative Group, \ \emph{Lancet} (1988)"))
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("heart"), D.pill_bottle(2.2), B.say_(r"17,187", "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"1988: aspirin after a heart attack"),
+                B.Panel(B.bars([(9.4, r"9.4\%", r"aspirin", "#FF7A7A"), (11.8, r"11.8\%", r"placebo", "#4CD98A")], width=1.5, buff=1.6, size=48), r"died within five weeks"),
+                B.Panel(B.pair(D.pill_bottle(2.2), D.coin(0.9), B.pic("shield_check"), h=2.2, w=3.0, buff=0.6), r"pennies, and one death in five avoided"),
+                B.Panel(B.pair(D.newspaper(2.4), B.pic("snip"), B.say_("?", "#B79CFF"), h=2.2, w=3.0, buff=0.6), r"but the reviewers wanted subgroups"),
+            ])
         self.clear_scene()
 
     def zodiac(self):
-        rows = fit_rows(VGroup(
-            label(r"the investigators obliged, \ and added one of their own: \ by star sign", font_size=26),
-            label(r"Gemini or Libra: \ " + museum.ISIS2["gemini_libra"].replace("%", r"\%"), font_size=26, color=MISSC),
-            label(r"all other signs: \ " + museum.ISIS2["other_signs"].replace("%", r"\%").replace("<", r"$<$"), font_size=26, color=BANDC),
-            label(r"so: \ no aspirin for Geminis and Librans?", font_size=26, color=TAUC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The investigators, led by Richard Peto and Rory Collins, obliged, and added a subgroup "
             "analysis of their own, to make a point: by the patients' astrological sign. <bookmark mark='b'/> For patients "
@@ -69,10 +62,12 @@ class Subgroups(StatsScene):
             "<bookmark mark='d'/> Should Geminis and Librans be denied aspirin? Of course not. Then why believe any other "
             "subgroup found the same way?"
         ) as vo:
-            self.add(historical_tag(r"ISIS-2 Collaborative Group, \ \emph{Lancet} (1988)"))
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.moon(0.9), B.pic("clipboard"), h=2.6, w=3.6, buff=0.7), r"so they added one: by star sign"),
+                B.Panel(B.named(B.pair(B.say_(r"$+9\%$", "#FF7A7A"), h=2.9, w=5.0), r"Gemini and Libra", size=40), r"aspirin looked harmful (not significant)"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"$-28\%$", "#4CD98A")), r"everyone else", size=40), B.pic("shield_check"), buff=0.9), r"and for the rest, a triumph"),
+                B.Panel(B.pair(D.moon(0.9), B.say_("?", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"would you deny Geminis aspirin?"),
+            ])
         self.clear_scene()
 
     def simulate(self):
@@ -168,12 +163,6 @@ class Subgroups(StatsScene):
         self.clear_scene()
 
     def rules(self):
-        rows = fit_rows(VGroup(
-            label(r"pre-specify a few subgroups, \ with a biological reason, \ before the data", font_size=26, color=BANDC),
-            label(r"test the interaction, \ not significance in each subgroup separately", font_size=26, color=BANDC),
-            label(r"believe the overall effect unless the evidence is strong \ (Yusuf et al. 1991)", font_size=26, color=GREY_A),
-            label(r"real heterogeneity exists: \ Part 62 estimates it with care", font_size=26, color=TAUC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The rules trialists adopted: pre-specify a few subgroups, with a scientific reason, before "
             "seeing the data. <bookmark mark='b'/> Test whether the effect differs between subgroups, rather than whether it "
@@ -181,7 +170,10 @@ class Subgroups(StatsScene):
             "believe the overall effect for everyone unless the evidence of a difference is strong. <bookmark mark='d'/> "
             "Real heterogeneity does exist, as the World's drug shows, and Part 62 estimates it with the care it needs."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("lock"), B.pic("clipboard"), B.say_(r"3", "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"a few subgroups, chosen before the data"),
+                B.Panel(B.pair(B.pic("two_crowds"), B.say_(r"$\neq$", "#FF7A7A"), B.say_("?", "#FF7A7A"), h=2.2, w=3.0, buff=0.6), r"test the difference, not each alone"),
+                B.Panel(B.pair(B.people(5, "#4CD98A"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"else, believe the overall effect"),
+                B.Panel(B.pair(D.person(2.2), B.say_(r"$\neq$", "#B79CFF"), D.person(2.2), h=2.2, w=3.0, buff=0.6), r"real differences exist: Part 62"),
+            ])
         self.clear_scene()

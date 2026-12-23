@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.stats.stats37.common import *  # noqa: F403
 
 
@@ -23,12 +26,6 @@ class Credibility(StatsScene):
         self.chapter(1, r"The credibility revolution", r"Design before regression", lit=(1983, 2010), part=PART, said="Chapter one. The credibility revolution.")
 
     def con(self):
-        rows = fit_rows(VGroup(
-            label(r"Edward Leamer (1983): \ \emph{Let's Take the Con out of Econometrics}", font_size=26, color=TAUC),
-            label(r"a regression's answer depended on which controls the analyst chose to include", font_size=26),
-            label(r"and the analyst chose after seeing the answers: \ Part 33's garden of forking paths", font_size=26, color=MISSC),
-            label(r"few took anyone else's observational regressions seriously", font_size=26, color=GREY_A),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> In 1983 the econometrician Edward Leamer published a paper called Let's Take the Con out "
             "of Econometrics. <bookmark mark='b'/> His complaint was that the answer an observational regression gave "
@@ -38,9 +35,12 @@ class Credibility(StatsScene):
             "reasonable specifications. But his diagnosis stuck: few people took anyone else's observational regressions "
             "seriously."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.newspaper(2.4), B.say_(r"1983", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"``Let's take the con out of econometrics''"),
+                B.Panel(B.pair(B.pic("lever"), B.say_("?", "#FF7A7A"), B.pic("scatter"), h=2.2, w=3.0, buff=0.6), r"change the controls, change the answer"),
+                B.Panel(B.pair(B.pic("two_paths"), B.pic("eye"), h=2.6, w=3.6, buff=0.7), r"chosen after seeing the answers"),
+                B.Panel(B.pair(B.pic("two_paths"), B.pic("two_paths"), B.pic("ruler"), h=2.2, w=3.0, buff=0.6), r"so show how far the answer moves"),
+            ])
         self.clear_scene()
 
     def design(self):
@@ -99,12 +99,6 @@ class Credibility(StatsScene):
         self.clear_scene()
 
     def local(self):
-        rows = fit_rows(VGroup(
-            label(r"each design trades unconfoundedness for a narrower, \ more checkable assumption", font_size=26, color=BANDC),
-            label(r"and each identifies a narrower effect: \ for compliers, \ at a cutoff, \ for the treated", font_size=26, color=TAUC),
-            label(r"credibility is bought with generality: \ internal against external validity", font_size=26, color=MISSC),
-            label(r"Part 35's transport and Part 36's sensitivity analysis still apply", font_size=26, color=GREY_A),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The trade is always the same. Each design replaces unconfoundedness, which cannot be "
             "checked, with an assumption that is narrower and partly checkable. <bookmark mark='b'/> And each identifies a "
@@ -113,18 +107,15 @@ class Credibility(StatsScene):
             "have argued the price is sometimes too high. <bookmark mark='d'/> So the tools of Part thirty-five for "
             "transporting effects, and of Part thirty-six for sensitivity, still matter."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.then(B.pair(B.crossed(B.pic("lock"))), B.pair(D.magnifier(), B.pic("shield_check"))), r"trade a claim you can't check for a smaller one"),
+                B.Panel(B.row(B.pic("target"), B.named(B.pair(B.say_(r"1", "#FF7A7A")), r"group", size=40), buff=0.9), r"and learn about fewer people"),
+                B.Panel(B.pair(D.scales(), B.pic("shield_check"), B.pic("world"), h=2.2, w=3.0, buff=0.6), r"belief, bought with reach"),
+                B.Panel(B.pair(B.pic("two_docs"), B.pic("lever"), h=2.6, w=3.6, buff=0.7), r"so checking still matters"),
+            ])
         self.clear_scene()
 
     def nobel(self):
-        rows = fit_rows(VGroup(
-            label(r"2021: \ the Nobel memorial prize in economics", font_size=28, color=TAUC),
-            label(r"David Card: \ empirical contributions to labour economics \ (the minimum wage, \ chapter 7)", font_size=26),
-            label(r"Joshua Angrist and Guido Imbens: \ the analysis of causal relationships \ (LATE, \ Part 35)", font_size=26),
-            label(r"next: \ the oldest design, \ the instrument", font_size=26, color=IVC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> In 2021 the economics Nobel went to the movement. <bookmark mark='b'/> Half to David Card, "
             "for empirical contributions to labour economics, including the minimum-wage study of chapter seven. <bookmark "
@@ -132,7 +123,10 @@ class Credibility(StatsScene):
             "relationships, including the local average treatment effect of Part thirty-five. <bookmark mark='d'/> We begin "
             "with the oldest of the designs, the instrument."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.trophy(2.2), B.say_(r"2021", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"the Nobel goes to natural experiments"),
+                B.Panel(B.pair(D.burger(1.8), D.coin_stack(4, 0.5), h=2.6, w=3.6, buff=0.7), r"Card: the minimum wage"),
+                B.Panel(B.pair(B.pic("lever"), B.people(5, "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"Angrist and Imbens: whose effect is it?"),
+                B.Panel(B.pair(D.book(1.8), B.pic("lever"), h=2.6, w=3.6, buff=0.7), r"first, the oldest design: the instrument"),
+            ])
         self.clear_scene()

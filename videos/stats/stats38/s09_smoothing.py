@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats38.common import *  # noqa: F403
@@ -154,12 +157,6 @@ class Smoothing(StatsScene):
         self.clear_scene()
 
     def apollo(self):
-        rows = fit_rows(VGroup(
-            label(r"1960: \ K\'alm\'an visits Stanley Schmidt at NASA's Ames Research Center", font_size=26, color=TAUC),
-            label(r"Schmidt's team linearizes the filter around the trajectory: \ the extended Kalman filter", font_size=26),
-            label(r"Apollo's guidance computer navigated to the Moon with it", font_size=26, color=STATEC),
-            label(r"today: \ GPS, \ phones, \ aircraft, \ weather forecasting \ (ensemble filters)", font_size=26, color=BANDC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The filter's first great application came within a year of its publication. Kálmán visited "
             "Stanley Schmidt at NASA's Ames Research Center, which was studying navigation for a voyage to the Moon. "
@@ -168,18 +165,15 @@ class Smoothing(StatsScene):
             "navigation used it. <bookmark mark='d'/> Today descendants of Kálmán's filter run in satellite navigation, every "
             "phone, aircraft, and, as ensemble filters with millions of states, in weather forecasting."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.moon(0.9), D.rocket(2.6), B.say_(r"1960", "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"how do you steer to the Moon?"),
+                B.Panel(B.pair(B.pic("target"), B.pic("curves_race"), h=2.6, w=3.6, buff=0.7), r"straighten the path near your guess"),
+                B.Panel(B.pair(D.rocket(2.6), D.moon(0.9), B.pic("shield_check"), h=2.2, w=3.0, buff=0.6), r"Apollo flew with it"),
+                B.Panel(B.pair(D.satellite(2.6), D.phone(2.2), D.plane(3.0), h=2.2, w=3.0, buff=0.6), r"and now it's in your phone"),
+            ])
         self.clear_scene()
 
     def structural(self):
-        rows = fit_rows(VGroup(
-            label(r"the state can hold many components: \ level, \ slope, \ seasonal, \ regression effects", font_size=26, color=TAUC),
-            label(r"Harvey (1989): \ structural time-series models, \ each component a small random walk", font_size=26, color=STATEC),
-            label(r"one filter estimates them all, \ handles gaps, \ and gives the likelihood", font_size=26, color=BANDC),
-            label(r"ARIMA models are state space models too: \ one framework for chapters 1 to 9", font_size=26, color=GREY_A),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The state can hold many components at once: a level, a slope, a seasonal pattern, the "
             "effects of regressors or interventions. <bookmark mark='b'/> Andrew Harvey's structural time-series models of "
@@ -188,7 +182,10 @@ class Smoothing(StatsScene):
             "Every ARIMA model of Part seventeen can be written in state-space form too, so the state space is one framework "
             "for almost everything in this part."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("two_trends"), B.pic("calendar"), B.pic("lever"), h=2.2, w=3.0, buff=0.6), r"level, slope, season, causes"),
+                B.Panel(B.pair(B.pic("random_walk"), B.pic("repeat"), h=2.6, w=3.6, buff=0.7), r"let each one drift"),
+                B.Panel(B.pair(D.gear(), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"one filter does them all"),
+                B.Panel(B.pair(B.pic("wave"), B.say_(r"$=$", "#B79CFF"), B.pic("latent"), h=2.2, w=3.0, buff=0.6), r"and it holds Part 17's models too"),
+            ])
         self.clear_scene()

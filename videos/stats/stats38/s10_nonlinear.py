@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats38.common import *  # noqa: F403
@@ -168,12 +171,6 @@ class Nonlinear(StatsScene):
         self.clear_scene()
 
     def pmcmc(self):
-        rows = fit_rows(VGroup(
-            label(r"the product of stepwise mean unnormalized weights estimates the likelihood without bias", font_size=26, color=STATEC),
-            label(r"Andrieu, \ Doucet \& Holenstein (2010): \ use it inside Metropolis--Hastings: \ PMCMC", font_size=26, color=TAUC),
-            label(r"exact Bayesian inference for parameters of nonlinear state space models", font_size=26, color=BANDC),
-            label(r"stochastic volatility, \ epidemic models, \ ecology: \ Part 27's ideas, \ at scale", font_size=26, color=GREY_A),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The particle filter also gives a likelihood. The average of each step's "
             "unnormalized weights, multiplied over time, is an unbiased estimate of the likelihood of the parameters."
@@ -185,7 +182,10 @@ class Nonlinear(StatsScene):
             "volatility, epidemic models and animal populations are fitted this way: the ideas of Part twenty-seven, "
             "at scale."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.then(B.pair(B.pic("crowd_dots")), B.pair(B.say_(r"$\hat L$", "#5AC8FA"))), r"a cloud of guesses gives a likelihood"),
+                B.Panel(B.pair(B.pic("dice"), B.pic("likelihood"), B.pic("target"), h=2.2, w=3.0, buff=0.6), r"noisy but fair, so the answer is exact"),
+                B.Panel(B.pair(B.pic("repeat"), B.pic("clock"), B.say_("?", "#4CD98A"), h=2.2, w=3.0, buff=0.6), r"in the long run: still check"),
+                B.Panel(B.pair(B.pic("growth_line"), B.pic("cell_virus"), B.pic("fish"), h=2.2, w=3.0, buff=0.6), r"markets, epidemics, animals"),
+            ])
         self.clear_scene()

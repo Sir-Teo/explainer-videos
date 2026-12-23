@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats36.common import *  # noqa: F403
@@ -115,12 +118,6 @@ class GComp(StatsScene):
         self.clear_scene()
 
     def extrapolate(self):
-        rows = fit_rows(VGroup(
-            label(r"g-computation leans on the outcome model exactly where overlap is poor", font_size=26),
-            label(r"flexible models (forests, \ boosting) reduce the risk of the wrong shape \ldots", font_size=26, color=BANDC),
-            label(r"\ldots but bring their own bias, \ and no simple standard error", font_size=26, color=MISSC),
-            label(r"the alternative: \ model the treatment instead of the outcome", font_size=26, color=PSC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The weakness is that the outcome model is trusted most exactly where there are fewest data "
             "of the other arm to check it. <bookmark mark='b'/> Flexible models such as forests reduce the risk of the wrong "
@@ -128,7 +125,10 @@ class GComp(StatsScene):
             "problem chapter ten will solve. <bookmark mark='d'/> The alternative strategy models how the treatment was "
             "chosen, not how the outcome is produced."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("outage"), B.pic("two_crowds"), h=2.6, w=3.6, buff=0.7), r"it leans on the model where data are few"),
+                B.Panel(B.pair(B.pic("multiply_tree"), B.pic("growth_line"), h=2.6, w=3.6, buff=0.7), r"flexible models guess shapes better"),
+                B.Panel(B.pair(B.pic("ruler"), B.say_("?", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"but bring bias, and no simple error"),
+                B.Panel(B.pair(B.pic("two_paths"), D.person(2.2), h=2.6, w=3.6, buff=0.7), r"or model how the treatment was chosen"),
+            ])
         self.clear_scene()

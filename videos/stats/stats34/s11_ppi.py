@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats34.common import *  # noqa: F403
@@ -274,12 +277,6 @@ class PPI(StatsScene):
                    [("a", [0]), ("b", [1]), ("c", [2, 3])])
 
     def lineage(self):
-        rows = fit_rows(VGroup(
-            label(r"survey sampling knew this as the difference estimator", font_size=26, color=GREY_A),
-            label(r"$\hat\theta = \bar f_{\text{population}} + \overline{(y - f)}_{\text{sample}}$: \ Part 18's model-assisted estimation", font_size=26),
-            label(r"Cassel, \ S\"arndal \& Wretman (1976); \ Breidt \& Opsomer (2017): \ with machine learning", font_size=26, color=GREY_A),
-            label(r"what is new: \ regression coefficients, \ quantiles, \ any M-estimand; \ power tuning", font_size=26, color=BANDC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Survey statisticians will recognize the estimator. <bookmark mark='b'/> With the "
             "population's guesses known and a random sample measured, it is the difference estimator, the simplest case "
@@ -290,18 +287,15 @@ class PPI(StatsScene):
             "loss, and the tuning of lambda; and, perhaps most of all, a reason for the many fields now flooded with "
             "machine-learning labels to use it."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("clipboard"), B.pic("world"), h=2.6, w=3.6, buff=0.7), r"survey statisticians knew this one"),
+                B.Panel(B.pair(B.pic("robot_head"), B.say_(r"$+$", "#FF7A7A"), B.pic("ruler"), h=2.2, w=3.0, buff=0.6), r"the guess, plus the average miss"),
+                B.Panel(B.pair(B.say_(r"1976", "#4CD98A"), D.book(1.8), h=2.6, w=3.6, buff=0.7), r"the difference estimator"),
+                B.Panel(B.pair(B.pic("growth_line"), B.pic("robot_head"), h=2.6, w=3.6, buff=0.7), r"new: any estimand, and a flood of machine labels"),
+            ])
         self.clear_scene()
 
     def uses(self):
-        rows = fit_rows(VGroup(
-            label(r"the labelled cases must be a random sample of the same population", font_size=26, color=MISSC),
-            label(r"the model must be trained on other data, \ or cross-fitted", font_size=26, color=MISSC),
-            label(r"power tuning can protect asymptotic efficiency; plain PPI can hurt", font_size=26, color=BANDC),
-            label(r"next: \ what do interpretation methods estimate?", font_size=26, color=CALC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Two conditions carry the guarantee. The labelled cases must be a random sample from the "
             "same population as the unlabelled ones; if the clinic only sees the sick, no rectifier can save us. "
@@ -310,7 +304,10 @@ class PPI(StatsScene):
             "model can improve precision; plain PPI with weight one can increase variance. <bookmark mark='d'/> One last question about black "
             "boxes: when we ask one to explain itself, what are we estimating?"
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("dice"), B.people(5, "#5AC8FA"), B.pic("shield_check"), h=2.2, w=3.0, buff=0.6), r"the labelled must be a random sample"),
+                B.Panel(B.pair(B.crossed(D.magnifier()), B.pic("robot_head"), h=2.6, w=3.6, buff=0.7), r"and unseen in training"),
+                B.Panel(B.pair(B.pic("lever"), B.pic("bell"), h=2.6, w=3.6, buff=0.7), r"tuned, it can only help; untuned, it can hurt"),
+                B.Panel(B.pair(B.pic("robot_head"), B.pic("speech"), B.say_("?", "#B79CFF"), h=2.2, w=3.0, buff=0.6), r"and when it explains itself?"),
+            ])
         self.clear_scene()

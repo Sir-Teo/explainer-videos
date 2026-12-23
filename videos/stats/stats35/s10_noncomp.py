@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.stats.stats35.common import *  # noqa: F403
 
 
@@ -177,12 +180,6 @@ class Noncompliance(StatsScene):
                    [("a", [0]), ("b", [1])])
 
     def meaning(self):
-        rows = fit_rows(VGroup(
-            label(r"the LATE is the effect for compliers, \ whose full membership is not observed", font_size=26),
-            label(r"intention to treat answers the policy question: \ what happens if we offer the drug?", font_size=26, color=Y0C),
-            label(r"the LATE answers a scientific one: \ what does the drug do to those who take it only when offered?", font_size=26, color=BANDC),
-            label(r"report both; \ never as-treated alone", font_size=26, color=TAUC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The local average treatment effect is the effect for compliers, a group whose full "
             "membership we cannot list from one assignment. <bookmark mark='b'/> The intention-to-treat effect "
@@ -190,7 +187,10 @@ class Noncompliance(StatsScene):
             "The local effect answers a scientific one: what does the drug do for those who take it only when it is "
             "offered? <bookmark mark='d'/> Report both; and never report the as-treated comparison alone."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.person(2.4), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"the effect for those who comply"),
+                B.Panel(B.pair(D.capitol(2.4), D.pill_bottle(2.2), h=2.6, w=3.6, buff=0.7), r"offer it: what happens? (policy)"),
+                B.Panel(B.pair(D.flask(), D.pill_bottle(2.2), h=2.6, w=3.6, buff=0.7), r"take it: what happens? (science)"),
+                B.Panel(B.pair(B.pic("two_docs"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"report both"),
+            ])
         self.clear_scene()

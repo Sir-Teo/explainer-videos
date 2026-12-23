@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats37.common import *  # noqa: F403
@@ -30,12 +33,6 @@ class DiD(StatsScene):
         self.chapter(7, r"Difference-in-differences", r"Two changes, \ subtracted", lit=(1855, 1994), part=PART, said="Chapter seven. Difference-in-differences.")
 
     def story(self):
-        rows = fit_rows(VGroup(
-            label(r"Snow had a second argument: \ in 1849 both companies drew from the tidal Thames", font_size=26, color=GREY_A),
-            label(r"Lambeth moved upstream in 1852; \ its customers' cholera fell, \ its rival's did not", font_size=26, color=Y0C),
-            label(r"New Jersey, \ 1 April 1992: \ the minimum wage rises from \$4.25 to \$5.05", font_size=26, color=Y1C),
-            label(r"Card \& Krueger survey 410 fast-food restaurants, \ before and after, \ in New Jersey and eastern Pennsylvania", font_size=26, color=TAUC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Snow had a second argument, about time. In the epidemic of 1849, both companies drew their "
             "water from the tidal Thames in London. <bookmark mark='b'/> Lambeth moved its intake upstream in 1852. Between "
@@ -45,9 +42,12 @@ class DiD(StatsScene):
             "mark='d'/> David Card and Alan Krueger surveyed four hundred and ten fast-food restaurants on both sides of the "
             "border, before the rise and eight months after."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.drop(1.8), D.drop(1.8), B.say_(r"1849", "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"both companies drew from the Thames"),
+                B.Panel(B.row(B.named(B.pair(D.drop(1.8)), r"stayed", size=40), B.named(B.pair(D.drop(1.8)), r"moved upstream", size=40), B.pic("shield_check"), buff=0.9), r"then one moved upstream"),
+                B.Panel(B.then(B.pair(D.burger(1.8), B.say_(r"\$4.25", "#4CD98A")), B.pair(B.say_(r"\$5.05", "#4CD98A"))), r"1992: New Jersey's minimum wage"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"410", "#B79CFF")), r"restaurants", size=40), B.pic("two_crowds"), B.pic("clock"), buff=0.9), r"both sides of the border, before and after"),
+            ])
         self.clear_scene()
 
     def picture(self):
@@ -122,13 +122,6 @@ class DiD(StatsScene):
         self.clear_scene()
 
     def debate(self):
-        ck = museum.CARD_KRUEGER
-        rows = fit_rows(VGroup(
-            label(rf"Card \& Krueger: \ +{ck['did']:.2f} \ (SE {ck['se_did']:.2f}): \ no sign that jobs were lost", font_size=26, color=TAUC),
-            label(r"against the textbook prediction that a price floor on labour reduces employment", font_size=26),
-            label(r"Neumark \& Wascher (2000): \ payroll records give the opposite sign; \ Card \& Krueger (2000) reply", font_size=26, color=MISSC),
-            label(r"the design made the disagreement about data and comparisons, \ not about models", font_size=26, color=BANDC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Card and Krueger reported a difference of plus two point seven six, with a standard error "
             "of one point three six. <bookmark mark='b'/> It went against the textbook prediction that a price floor on "
@@ -137,9 +130,12 @@ class DiD(StatsScene):
             "official employment data of their own. <bookmark mark='d'/> But the design changed the nature of the argument. "
             "It was about which data and which comparison group, things anyone could check, not about whose model was right."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(B.named(B.pair(B.say_(r"$+2.76$", "#5AC8FA")), r"jobs", size=40), B.named(B.pair(B.say_(r"1.36", "#5AC8FA")), r"standard error", size=40), buff=0.9), r"no sign that jobs were lost"),
+                B.Panel(B.pair(D.book(1.8), B.pic("explosion"), h=2.6, w=3.6, buff=0.7), r"the textbook said otherwise"),
+                B.Panel(B.pair(B.pic("two_docs"), B.pic("two_chairs"), h=2.6, w=3.6, buff=0.7), r"others' records said the opposite"),
+                B.Panel(B.pair(D.magnifier(), D.scales(), h=2.6, w=3.6, buff=0.7), r"a quarrel about data, which anyone can check"),
+            ])
         self.clear_scene()
 
     def world(self):

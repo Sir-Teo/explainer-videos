@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats35.common import *  # noqa: F403
@@ -27,12 +30,6 @@ class Blocks(StatsScene):
 
     def idea(self):
         d = load("blocks")
-        rows = fit_rows(VGroup(
-            label(r"Part 13: \ block on the soil gradient; \ here: \ block on the baseline pressure", font_size=26),
-            label(rf"baseline predicts $Y(0)$: \ correlation {d['corr_base_y0']:.2f}", font_size=26, color=Y0C),
-            label(r"sort the 2,000 by baseline; \ ten blocks of 200; \ randomize 100 and 100 within each", font_size=26),
-            label(r"between-block imbalance is removed; \ within-block imbalance remains", font_size=26, color=BANDC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Part 13 blocked a field trial on the soil gradient. The same idea works for patients. "
             "<bookmark mark='b'/> A patient's baseline pressure strongly predicts their pressure twelve weeks later, with "
@@ -41,10 +38,12 @@ class Blocks(StatsScene):
             "mark='d'/> Then the arms cannot differ much in baseline by bad luck, because every block is split exactly in "
             "half."
         ) as vo:
-            self.add(trial_tag())
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.then(B.pair(D.field(4.0)), B.pair(B.people(5, "#5AC8FA"))), r"from soil to patients"),
+                B.Panel(B.pair(B.pic("scatter"), B.say_(rf"{d['corr_base_y0']:.2f}", "#FF7A7A"), h=2.6, w=3.6, buff=0.7), r"before predicts after"),
+                B.Panel(B.people(10, "#5AC8FA", 1.1, cols=5, lit=range(5)), r"ten blocks, each split half and half"),
+                B.Panel(B.pair(D.scales(), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"no bad luck in the baseline"),
+            ])
         self.clear_scene()
 
     def estimator(self):
@@ -134,12 +133,6 @@ class Blocks(StatsScene):
         self.clear_scene()
 
     def rerand(self):
-        rows = fit_rows(VGroup(
-            label(r"rerandomization: \ draw again until the arms balance on the covariates", font_size=26),
-            label(r"Morgan \& Rubin (2012): \ accept only if the Mahalanobis imbalance is small", font_size=26, color=GREY_A),
-            label(r"valid if the analysis respects the rule \ (Li, \ Ding \& Rubin 2018)", font_size=26, color=BANDC),
-            label(r"blocking for continuous covariates, \ in effect", font_size=26, color=TAUC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> A related design is rerandomization: draw the assignment, check the balance of the "
             "covariates, and if it is poor, draw again. <bookmark mark='b'/> Kari Lock Morgan and Rubin formalized it in "
@@ -147,23 +140,23 @@ class Blocks(StatsScene):
             "Ding and Rubin worked out its asymptotic theory in 2018: valid, and more precise, provided the analysis takes "
             "the acceptance rule into account. <bookmark mark='d'/> It is blocking for continuous covariates, in effect."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("dice"), B.pic("repeat"), D.scales(), h=2.2, w=3.0, buff=0.6), r"not balanced? draw again"),
+                B.Panel(B.pair(B.pic("ruler"), B.say_(r"2012", "#FF7A7A"), h=2.6, w=3.6, buff=0.7), r"keep only draws below a set imbalance"),
+                B.Panel(B.pair(B.pic("two_docs"), B.say_(r"2018", "#4CD98A"), B.pic("shield_check"), h=2.2, w=3.0, buff=0.6), r"valid, if the analysis knows the rule"),
+                B.Panel(B.pair(B.pic("tiles"), B.say_(r"$\to$", "#B79CFF"), B.pic("wave"), h=2.2, w=3.0, buff=0.6), r"blocking, for things you can't cut into blocks"),
+            ])
         self.clear_scene()
 
     def lesson(self):
-        rows = fit_rows(VGroup(
-            label(r"`block what you can, \ randomize what you cannot'", font_size=28, color=BANDC),
-            label(r"Box, \ Hunter \& Hunter (1978)", font_size=22, color=GREY_A),
-            label(r"next: \ adjusting for covariates after the fact, \ instead of before", font_size=26, color=TAUC),
-        ), 12.4, 0.6, [0, 0.4, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The rule of thumb is old: block what you can, and randomize what you cannot, <bookmark "
             "mark='b'/> in the words of George Box, William Hunter and Stuart Hunter. <bookmark mark='c'/> But often the "
             "covariates are only used after the trial, in the analysis. Is that as good?"
         ) as vo:
-            for k, m_ in enumerate("abc"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.pair(B.pic("tiles"), B.say_(r"$+$", "#5AC8FA"), B.pic("dice"), h=2.2, w=3.0, buff=0.6), r"block what you can; randomize the rest"),
+                B.Panel(D.book(1.8), r"Box, Hunter and Hunter"),
+                B.Panel(B.pair(D.calculator(1.8), B.say_("?", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"is adjusting afterwards as good?"),
+            ])
         self.clear_scene()

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats35.common import *  # noqa: F403
@@ -28,12 +31,6 @@ class Interference(StatsScene):
         self.chapter(10, r"Interference", r"When your treatment affects me", lit=(2008,), part=PART, said="Chapter ten. Interference.")
 
     def herd(self):
-        rows = fit_rows(VGroup(
-            label(r"a vaccine protects the vaccinated, \ and the people they would have infected", font_size=26),
-            label(r"so my outcome depends on your vaccination: \ SUTVA fails", font_size=26, color=MISSC),
-            label(r"also: \ classroom peers, \ job-training markets, \ social networks, \ online platforms", font_size=26, color=GREY_A),
-            label(r"assume interference only within groups: \ partial interference \ (Sobel 2006)", font_size=26, color=TAUC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> A vaccine protects the person vaccinated, and also the people that person would otherwise "
             "have infected. <bookmark mark='b'/> So my chance of infection depends on whether you were vaccinated, and "
@@ -42,9 +39,12 @@ class Interference(StatsScene):
             "interact. <bookmark mark='d'/> A workable compromise, which Michael Sobel called partial interference in 2006, "
             "assumes that units affect each other only within groups, such as towns, and not across them."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.then(B.pair(B.pic("shield_check"), D.person(2.2)), B.pair(B.people(5, "#5AC8FA"))), r"my vaccine protects you"),
+                B.Panel(B.pair(D.person(2.2), B.pic("links"), D.person(2.2), h=2.2, w=3.0, buff=0.6), r"so my risk depends on you"),
+                B.Panel(B.pair(D.schoolhouse(), D.briefcase(), B.pic("map_dots"), h=2.2, w=3.0, buff=0.6), r"classmates, job-seekers, networks"),
+                B.Panel(B.pair(D.house(1.2), D.house(1.2), VGroup(*[Dot([0, 0.45 * k, 0], radius=0.09, color="#F4F5F7") for k in range(-3, 4)]), D.house(1.2), D.house(1.2), h=1.9, w=2.4), r"assume it stops at the town's edge"),
+            ])
         self.clear_scene()
 
     def epidemic(self):
@@ -166,12 +166,6 @@ class Interference(StatsScene):
 
     def naive(self):
         d = load("interfere")
-        rows = fit_rows(VGroup(
-            label(r"an ordinary trial: \ vaccinate a random half of everyone", font_size=26),
-            label(rf"it estimates the direct effect at 50\% coverage: \ {100 * d['rct50']:.1f} points", font_size=26, color=Y0C),
-            label(r"and is silent about the herd effect, \ the reason for mass vaccination", font_size=26, color=MISSC),
-            label(r"worse: \ the direct effect itself depends on the coverage", font_size=26, color=GREY_A),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> An ordinary individually randomized trial would vaccinate a random half of everyone. "
             "<bookmark mark='b'/> It estimates a direct effect, about " + say(100 * d["rct50"], 0) + " points here, at fifty "
@@ -179,19 +173,15 @@ class Interference(StatsScene):
             "vaccinating whole populations. <bookmark mark='d'/> Worse, its direct effect is specific to its own coverage: "
             "in a population with different coverage, the vaccine's direct effect is different."
         ) as vo:
-            self.add(epi_tag())
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.people(10, "#4CD98A", 1.1, cols=5, lit=range(5)), r"an ordinary trial: half of everyone"),
+                B.Panel(B.row(B.named(B.pair(B.say_(rf"{100 * d['rct50']:.0f}", "#FF7A7A")), r"points", size=40), B.pic("shield_check"), buff=0.9), r"the direct effect, at half coverage"),
+                B.Panel(B.pair(B.crossed(B.pic("links")), B.people(5, "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"silent about the spillover"),
+                B.Panel(B.pair(B.donut(0.9, "#B79CFF"), B.say_("?", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"and at another coverage, another answer"),
+            ])
         self.clear_scene()
 
     def exposure(self):
-        rows = fit_rows(VGroup(
-            label(r"general networks: \ exposure mappings, \ e.g. `treated, \ with $k$ treated friends'", font_size=26),
-            label(r"Aronow \& Samii (2017): \ Horvitz--Thompson estimators with known exposure probabilities", font_size=26, color=GREY_A),
-            label(r"markets and platforms: \ switchback and cluster designs (Part 58)", font_size=26, color=GREY_A),
-            label(r"the lesson: \ define the estimand for the interference you believe in", font_size=26, color=TAUC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> When the interference runs through a social network rather than fixed groups, the "
             "approach generalizes through exposure mappings, such as treated with k treated friends. <bookmark mark='b'/> "
@@ -201,7 +191,10 @@ class Interference(StatsScene):
             "geography. <bookmark mark='d'/> The lesson is to define the estimand for the interference you believe in, and "
             "randomize at the level it implies."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("map_dots"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"treated, with k treated friends"),
+                B.Panel(B.pair(B.pic("map_dots"), B.pic("dice"), D.scales(), h=2.2, w=3.0, buff=0.6), r"weigh by the chance of each exposure"),
+                B.Panel(B.pair(B.pic("clock"), B.say_(r"or", "#4CD98A"), B.pic("world"), h=2.2, w=3.0, buff=0.6), r"switch by hour, or by city"),
+                B.Panel(B.pair(B.pic("target"), B.pic("links"), h=2.6, w=3.6, buff=0.7), r"define what you believe, then randomize there"),
+            ])
         self.clear_scene()

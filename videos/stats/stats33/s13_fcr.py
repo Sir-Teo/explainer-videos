@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from explainer.stats.board import coverage_board, load_all
 from videos.stats.stats33.common import *  # noqa: F403
 
@@ -127,12 +130,6 @@ class FCR(StatsScene):
         self.clear_scene()
 
     def beyond(self):
-        rows = fit_rows(VGroup(
-            label(r"FCR intervals are wide, \ and centred on the biased estimates", font_size=26),
-            label(r"shrinkage helps: \ Tweedie's formula corrects selection bias \ (Efron 2011; \ Part 25)", font_size=26, color=BHC),
-            label(r"conditional intervals given selection: \ Fithian, \ Sun \& Taylor (2014)", font_size=26, color=SIGC),
-            label(r"inference after selection, \ in full: \ Part 56", font_size=26, color=GREY_A),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> FCR intervals are honest but wide, and still centred on the biased estimates. "
             "<bookmark mark='b'/> Empirical Bayes shrinkage, through Tweedie's formula from Part 25, corrects the "
@@ -141,9 +138,12 @@ class FCR(StatsScene):
             "exact under their specified sampling and selection models. <bookmark mark='d'/> Part 56 develops "
             "inference after selection in full."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(Line([-2.5, 0, 0], [2.5, 0, 0], color="#5AC8FA", stroke_width=22), B.crossed(B.pic("target")), h=2.6, w=3.6, buff=0.7), r"honest, but wide, and off-centre"),
+                B.Panel(B.pic("shrink"), r"shrinkage moves the centre"),
+                B.Panel(B.pair(B.pic("lock"), B.pic("funnel"), B.pic("shield_check"), h=2.2, w=3.0, buff=0.6), r"or condition on having been chosen"),
+                B.Panel(B.pair(D.book(1.8), B.say_(r"56", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"in full, in Part 56"),
+            ])
         self.clear_scene()
 
     def whyRm(self):

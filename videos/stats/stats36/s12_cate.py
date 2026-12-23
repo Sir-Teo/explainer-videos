@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats36.common import *  # noqa: F403
@@ -201,12 +204,6 @@ class CATE(StatsScene):
         self.clear_scene()
 
     def cautions(self):
-        rows = fit_rows(VGroup(
-            label(r"heterogeneity found by search is Part 33's multiplicity again", font_size=26, color=MISSC),
-            label(r"test for it: \ calibration tests, \ the best linear predictor (Chernozhukov et al. 2018)", font_size=26, color=GREY_A),
-            label(r"use it for policy: \ treat when $\hat\tau(x)$ beats the cost \ (Athey \& Wager 2021)", font_size=26, color=BANDC),
-            label(r"and remember chapter 11 of Part 35: \ most subgroup findings are noise", font_size=26, color=TAUC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Some cautions. Heterogeneity discovered by searching is Part 33's multiplicity problem in "
             "new clothes. <bookmark mark='b'/> It should be tested, for instance by checking whether the predicted effects "
@@ -215,7 +212,10 @@ class CATE(StatsScene):
             "exceeds the cost, as in Athey and Wager's policy learning. <bookmark mark='d'/> And recall the subgroup chapter "
             "of Part 35: most claimed differences between subgroups are noise. Part 62 returns to all this."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.magnifier(), B.pic("dice"), h=2.6, w=3.6, buff=0.7), r"found by searching: multiplicity again"),
+                B.Panel(B.pair(B.pic("crystal"), B.pic("target"), B.say_("?", "#FF7A7A"), h=2.2, w=3.0, buff=0.6), r"so test what it predicts"),
+                B.Panel(B.pair(D.scales(), D.pill_bottle(2.2), h=2.6, w=3.6, buff=0.7), r"treat when the benefit beats the cost"),
+                B.Panel(B.pair(B.pic("two_crowds"), B.pic("dice"), B.say_("?", "#B79CFF"), h=2.2, w=3.0, buff=0.6), r"most claimed differences are noise"),
+            ])
         self.clear_scene()

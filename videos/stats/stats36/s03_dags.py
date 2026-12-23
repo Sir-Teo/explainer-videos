@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.stats.stats36.common import *  # noqa: F403
 
 
@@ -24,12 +27,6 @@ class DAGs(StatsScene):
         self.chapter(2, r"Causal diagrams", r"Arrows for causes, \ paths for associations", lit=(1921, 1995), part=PART, said="Chapter two. Causal diagrams.")
 
     def wright(self):
-        rows = fit_rows(VGroup(
-            label(r"Sewall Wright (1921): \ path diagrams for the inheritance of coat colour in guinea pigs", font_size=26, color=Y0C),
-            label(r"ignored by statisticians for half a century", font_size=26, color=GREY_A),
-            label(r"Judea Pearl (1995, \ 2000): \ directed acyclic graphs, \ d-separation, \ the do-operator", font_size=26, color=TAUC),
-            label(r"a causal graph is an assumption: \ which variables cause which", font_size=26, color=BANDC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> In 1921 the geneticist Sewall Wright drew diagrams of arrows to describe how coat "
             "colour was inherited in guinea pigs, and showed how to read correlations off them. <bookmark mark='b'/> "
@@ -40,9 +37,12 @@ class DAGs(StatsScene):
             "independence implications follow under the causal Markov assumptions; effect sizes still need data or "
             "further assumptions."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("helix"), B.pic("links"), B.say_(r"1921", "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"arrows, for guinea pigs' coats"),
+                B.Panel(B.pair(B.pic("hourglass"), B.crossed(D.book(1.8)), h=2.6, w=3.6, buff=0.7), r"ignored for half a century"),
+                B.Panel(B.pair(B.pic("causal_graph"), D.laptop(2.4), h=2.6, w=3.6, buff=0.7), r"the 1990s: Pearl's rules for arrows"),
+                B.Panel(B.pair(B.pic("causal_graph"), B.say_(r"$=$", "#B79CFF"), B.pic("lock"), h=2.2, w=3.0, buff=0.6), r"a graph is an assumption you can see"),
+            ])
         self.clear_scene()
 
     def graph(self):
@@ -164,19 +164,16 @@ class DAGs(StatsScene):
         self.clear_scene()
 
     def lesson(self):
-        rows = fit_rows(VGroup(
-            label(r"the graph is built from knowledge, \ not from the data", font_size=26, color=TAUC),
-            label(r"its testable implications: \ the d-separations it predicts", font_size=26, color=GREY_A),
-            label(r"its untestable core: \ the arrows it leaves out", font_size=26, color=MISSC),
-            label(r"next: \ what to adjust for, \ and what to leave alone", font_size=26, color=BANDC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The graph comes from knowledge of the subject, not from the data. <bookmark mark='b'/> Some "
             "of its implications can be tested, because it predicts particular independences. <bookmark mark='c'/> Its core "
             "cannot: the arrows it leaves out, especially to and from unmeasured variables. <bookmark mark='d'/> Next, how "
             "the graph tells us what to adjust for, and what to leave alone."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.then(B.pair(D.book(1.8)), B.pair(B.pic("causal_graph"))), r"built from knowledge, not the data"),
+                B.Panel(B.pair(B.pic("causal_graph"), D.flask(), h=2.6, w=3.6, buff=0.7), r"parts of it can be tested"),
+                B.Panel(B.pair(B.crossed(B.pic("links")), B.say_("?", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"the missing arrows can't"),
+                B.Panel(B.pair(B.pic("causal_graph"), B.pic("lever"), h=2.6, w=3.6, buff=0.7), r"next: what to adjust, what to leave"),
+            ])
         self.clear_scene()

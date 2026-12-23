@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats34.common import *  # noqa: F403
@@ -230,12 +233,6 @@ class Calibration(StatsScene):
         self.clear_scene()
 
     def limits(self):
-        rows = fit_rows(VGroup(
-            label(r"calibration is an average over cases: \ `of all the patients told 0.8, \ 80\% have cancer'", font_size=26),
-            label(r"it says nothing about \emph{this} patient's 0.8", font_size=26, color=MISSC),
-            label(r"calibrated within groups? \ multicalibration (H\'ebert-Johnson et al. 2018)", font_size=26, color=GREY_A),
-            label(r"next: \ a marginal guarantee under exchangeability", font_size=26, color=CALC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Calibration is a promise about averages: of all the patients told point eight, "
             "eighty percent have cancer. <bookmark mark='b'/> It says nothing about whether this patient's point "
@@ -245,7 +242,10 @@ class Calibration(StatsScene):
             "again in Part 63 on fairness. <bookmark mark='d'/> Next, a marginal guarantee for a new exchangeable "
             "case. It does not promise conditional coverage for each individual."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.donut(0.8, "#5AC8FA"), B.people(5, "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"of all those told 0.8"),
+                B.Panel(B.pair(D.person(2.4), B.say_("?", "#FF7A7A"), h=2.6, w=3.6, buff=0.7), r"silent about this one"),
+                B.Panel(B.pair(B.pic("tiles"), D.scales(), h=2.6, w=3.6, buff=0.7), r"so ask it of every group at once"),
+                B.Panel(B.pair(B.people(5, "#B79CFF"), B.pic("shield_check"), B.crossed(D.person(2.2)), h=2.2, w=3.0, buff=0.6), r"next: a promise for new cases, on average"),
+            ])
         self.clear_scene()

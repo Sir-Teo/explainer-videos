@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.stats.stats35.common import *  # noqa: F403
 
 
@@ -24,12 +27,6 @@ class Cluster(StatsScene):
         self.chapter(8, r"Cluster randomization", r"When whole groups are assigned", lit=(1978,), part=PART, said="Chapter eight. Cluster randomization.")
 
     def why_(self):
-        rows = fit_rows(VGroup(
-            label(r"some treatments can only be given to groups: \ a teaching method, \ a village's water, \ a ward's protocol", font_size=26),
-            label(r"or should be, \ to keep the control group uncontaminated", font_size=26, color=GREY_A),
-            label(r"so randomize schools, \ villages, \ hospitals: \ clusters", font_size=26, color=TAUC),
-            label(r"the unit of randomization is the cluster, \ not the pupil", font_size=26, color=MISSC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Some treatments can only be given to groups: a teaching method to a school, clean water to "
             "a village, a hygiene protocol to a hospital ward. <bookmark mark='b'/> Others could be given to individuals, "
@@ -37,19 +34,16 @@ class Cluster(StatsScene):
             "So we randomize clusters: whole schools, villages or hospitals. <bookmark mark='d'/> The unit of randomization "
             "is then the cluster, and that fact must carry through to the analysis."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.schoolhouse(), D.tap(1.8), D.hospital(2.2), h=2.2, w=3.0, buff=0.6), r"some treatments come by the group"),
+                B.Panel(B.pair(B.pic("speech"), B.pic("links"), B.pic("speech"), h=2.2, w=3.0, buff=0.6), r"neighbours talk"),
+                B.Panel(B.then(B.pair(B.pic("dice")), B.pair(D.schoolhouse(), D.schoolhouse())), r"so toss a coin for each group"),
+                B.Panel(B.pair(D.calculator(1.8), D.schoolhouse(), h=2.6, w=3.6, buff=0.7), r"and analyse by the group"),
+            ])
         self.clear_scene()
 
     def schools(self):
         d = load("cluster")
-        rows = fit_rows(VGroup(
-            label(rf"the World's {d['k']} schools, \ {d['n']:,} pupils, \ about {d['mean_size']:.0f} per school", font_size=26),
-            label(r"a tutoring programme, \ randomized to half the schools", font_size=26, color=Y1C),
-            label(rf"its true effect: \ $+{d['effect']:.0f}$ points on every pupil's score", font_size=26, color=TAUC),
-            label(rf"schools differ: \ intraclass correlation {d['icc']:.3f}", font_size=26, color=GREY_A),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The World has four hundred schools, from Parts 23 and 25, with about sixty pupils "
             "each. <bookmark mark='b'/> A tutoring programme is randomized to half of them. <bookmark mark='c'/> In "
@@ -57,10 +51,12 @@ class Cluster(StatsScene):
             "<bookmark mark='d'/> And schools differ: pupils in the same school resemble each other, through shared "
             "school effects and background. The unadjusted model's intraclass correlation includes both sources."
         ) as vo:
-            self.add(schools_tag())
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.schoolhouse(), B.named(B.pair(B.say_(rf"{d['k']}", "#5AC8FA")), r"schools", size=40), B.named(B.pair(B.say_(rf"{d['mean_size']:.0f}", "#5AC8FA")), r"pupils each", size=40), buff=0.9), r"the World's schools"),
+                B.Panel(B.pair(B.people(10, "#4CD98A", 1.1, cols=5, lit=range(5)), D.book(1.8), h=2.6, w=3.6, buff=0.7), r"tutoring for half of them"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"$+20$", "#4CD98A")), r"points", size=40), B.pic("shield_check"), buff=0.9), r"what the World knows is true"),
+                B.Panel(B.pair(D.schoolhouse(), B.pic("links"), B.people(5, "#B79CFF"), h=2.2, w=3.0, buff=0.6), r"classmates resemble each other"),
+            ])
         self.clear_scene()
 
     def deff(self):
@@ -131,12 +127,6 @@ class Cluster(StatsScene):
                    [("a", [0]), ("b", [1])])
 
     def analysis(self):
-        rows = fit_rows(VGroup(
-            label(r"Cornfield (1978): \ randomizing by cluster and analysing by individual", font_size=26),
-            label(r"`is an exercise in self-deception'", font_size=28, color=MISSC),
-            label(r"valid analyses: \ cluster means, \ cluster-robust SEs (Part 23), \ mixed models (Part 25)", font_size=26, color=BANDC),
-            label(r"design: \ count clusters, \ not people; \ with few clusters, \ the wild cluster bootstrap", font_size=26, color=GREY_A),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Jerome Cornfield wrote in 1978 that randomizing by cluster and then analysing as if"
             " individuals had been randomized <bookmark mark='b'/> is an exercise in self-deception. <bookmark "
@@ -146,7 +136,10 @@ class Cluster(StatsScene):
             "approximations can be unreliable. Small-sample corrections, design-based randomization tests or a "
             "suitable wild cluster bootstrap need careful assessment."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("dice"), D.schoolhouse(), B.say_(r"$\neq$", "#5AC8FA"), D.person(2.2), h=1.9, w=2.4), r"tossed by school, analysed by child"),
+                B.Panel(B.pic("eye_crossed"), r"``an exercise in self-deception''"),
+                B.Panel(B.pair(D.schoolhouse(), B.pic("bell"), B.pic("shield_check"), h=2.2, w=3.0, buff=0.6), r"cluster means, or errors that know them"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"5", "#B79CFF")), r"clusters", size=40), B.pic("outage"), buff=0.9), r"what counts is how many groups"),
+            ])
         self.clear_scene()

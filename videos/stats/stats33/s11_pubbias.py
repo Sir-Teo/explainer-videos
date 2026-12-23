@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats33.common import *  # noqa: F403
@@ -26,21 +29,18 @@ class PubBias(StatsScene):
         self.chapter(10, r"Publication bias", r"The literature is a filtered sample", lit=(1997,), part=PART, said="Chapter ten. Publication bias.")
 
     def drawer(self):
-        rows = fit_rows(VGroup(
-            label(r"Rosenthal (1979): \ the file-drawer problem", font_size=26),
-            label(r"significant results are published; \ null results stay in the drawer", font_size=26, color=FALSEC),
-            label(r"a meta-analysis of the published record then measures the filter, \ not the effect", font_size=26, color=SIGC),
-            label(r"Part 25's meta-analysis, \ fed a biased sample", font_size=26, color=GREY_A),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Robert Rosenthal named it in 1979: the file-drawer problem. <bookmark mark='b'/> Studies "
             "with significant results are published; studies without them stay in the file drawer. <bookmark mark='c'/> A "
             "meta-analysis of the published record then partly measures the filter rather than the effect. "
             "<bookmark mark='d'/> Part 25's careful pooling, fed a biased sample."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.folder(2.2), B.say_(r"1979", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"the file drawer"),
+                B.Panel(B.row(B.named(B.pair(B.pic("shield_check")), r"printed", size=40), B.named(B.pair(D.folder(2.0)), r"filed away", size=40), buff=0.9), r"what happens to results"),
+                B.Panel(B.pair(B.pic("funnel"), B.pic("ruler"), h=2.6, w=3.6, buff=0.7), r"then you measure the filter"),
+                B.Panel(B.pair(B.crossed(D.scales()), B.pic("two_docs"), h=2.6, w=3.6, buff=0.7), r"careful pooling, of a biased pile"),
+            ])
         self.clear_scene()
 
     def funnel(self):
@@ -190,12 +190,6 @@ class PubBias(StatsScene):
         self.clear_scene()
 
     def selection(self):
-        rows = fit_rows(VGroup(
-            label(r"selection models: \ model the filter, \ $P(\text{published} \mid p)$, \ and correct for it", font_size=26, color=BHC),
-            label(r"Hedges (1984); \ Vevea \& Hedges (1995); \ Andrews \& Kasy (2019)", font_size=26),
-            label(r"trim-and-fill \ (Duval \& Tweedie 2000): \ impute the missing studies", font_size=26, color=GREY_A),
-            label(r"none fully repairs a filtered record: \ register the studies instead", font_size=26, color=FALSEC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The most principled corrections model the filter directly: the probability that a study is "
             "published, as a function of its p-value, estimated jointly with the effect. <bookmark mark='b'/> Larry Hedges "
@@ -204,7 +198,10 @@ class PubBias(StatsScene):
             "<bookmark mark='d'/> None of these fully repairs a filtered record. The real cure is to make the record "
             "complete: register every study before it is run."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(MathTex(r"P(\text{published} \mid p)", font_size=110, color="#5AC8FA"), r"model the filter itself"),
+                B.Panel(B.then(B.pair(B.pic("repeat")), B.pair(B.pic("funnel"))), r"replications reveal its shape"),
+                B.Panel(B.pair(B.pic("funnel"), B.say_(r"$+$", "#4CD98A"), B.say_("?", "#4CD98A"), h=2.2, w=3.0, buff=0.6), r"or guess the missing studies"),
+                B.Panel(B.pair(B.pic("clipboard"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"the real cure: register them all"),
+            ])
         self.clear_scene()

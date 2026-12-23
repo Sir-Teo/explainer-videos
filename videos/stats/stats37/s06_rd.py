@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats37.common import *  # noqa: F403
@@ -33,12 +36,6 @@ class RD(StatsScene):
         self.chapter(5, r"Regression discontinuity", r"Nature's experiment at a cutoff", lit=(1960, 2012, 2014), part=PART, said="Chapter five. Regression discontinuity.")
 
     def history(self):
-        rows = fit_rows(VGroup(
-            label(r"Thistlethwaite \& Campbell (1960): \ certificates of merit for students above a test-score cutoff", font_size=26, color=TAUC),
-            label(r"students just above and just below the line are alike in everything but the award", font_size=26),
-            label(r"so the jump in outcomes at the line is the award's effect, \ there", font_size=26, color=CUTC),
-            label(r"ignored for decades; \ revived in economics around 2000 \ (Hahn, \ Todd \& van der Klaauw 2001)", font_size=26, color=GREY_A),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> In 1960 the psychologists Donald Thistlethwaite and Donald Campbell studied the National "
             "Merit Scholarship programme, which gave certificates of merit to students who scored above a cutoff. <bookmark "
@@ -48,9 +45,12 @@ class RD(StatsScene):
             "years, then revived by economists around 2000, when Jinyong Hahn, Petra Todd and Wilbert van der Klaauw set out "
             "its assumptions formally."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.trophy(2.0), B.say_(r"1960", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"certificates, for scores above a line"),
+                B.Panel(B.row(B.named(B.pair(D.person(2.2)), r"one below", size=40), B.named(B.pair(D.person(2.2)), r"one above", size=40), buff=0.9), r"nearly the same student"),
+                B.Panel(B.pair(VMobject(stroke_color="#FFD166", stroke_width=14).set_points_as_corners([[-1.6, -0.7, 0], [0, -0.7, 0], [0, 0.7, 0], [1.6, 0.7, 0]]), B.say_("?", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"so a jump at the line is the certificate's"),
+                B.Panel(B.pair(B.pic("hourglass"), B.say_(r"2000", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"ignored for forty years, then revived"),
+            ])
         self.clear_scene()
 
     def picture(self):
@@ -221,12 +221,6 @@ class RD(StatsScene):
 
     def study(self):
         d = load("rd")["study"]
-        rows = fit_rows(VGroup(
-            label(r"one study: \ 2,000 school-leavers drawn from the World", font_size=26),
-            label(rf"teaching bandwidth {d['h']:.1f}; \ conventional: \ {d['conv']['tau']:.2f}, \ 90\% CI {d['conv']['ci'][0]:.2f} to {d['conv']['ci'][1]:.2f}", font_size=26, color=MISSC),
-            label(rf"robust bias-corrected: \ {d['robust']['tau']:.2f}, \ 90\% CI {d['robust']['ci'][0]:.2f} to {d['robust']['ci'][1]:.2f}", font_size=26, color=BANDC),
-            label(r"wider, \ and centred elsewhere: \ the correction is not only a wider interval", font_size=26, color=GREY_A),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> A single study of two thousand school-leavers. <bookmark mark='b'/> The conventional "
             "interval runs from " + say(d["conv"]["ci"][0], 1) + " to " + say(d["conv"]["ci"][1], 1) + ". <bookmark "
@@ -234,10 +228,12 @@ class RD(StatsScene):
             + say(d["robust"]["ci"][1], 1) + ". <bookmark mark='d'/> It is wider, and centred somewhere else: the correction "
             "moves the estimate as well as widening the interval."
         ) as vo:
-            self.add(schol_tag())
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.say_(r"2{,}000", "#5AC8FA"), D.schoolhouse(), h=2.6, w=3.6, buff=0.7), r"one study, near the line"),
+                B.Panel(B.row(B.named(B.pair(B.say_(rf"{d['conv']['ci'][0]:.1f}", "#FF7A7A")), r"from", size=40), B.named(B.pair(B.say_(rf"{d['conv']['ci'][1]:.1f}", "#FF7A7A")), r"to", size=40), buff=0.9), r"the usual interval"),
+                B.Panel(B.row(B.named(B.pair(B.say_(rf"{d['robust']['ci'][0]:.1f}", "#4CD98A")), r"from", size=40), B.named(B.pair(B.say_(rf"{d['robust']['ci'][1]:.1f}", "#4CD98A")), r"to", size=40), buff=0.9), r"the corrected interval"),
+                B.Panel(B.pic("bell_shift"), r"wider, and moved"),
+            ])
         self.clear_scene()
 
     def board(self):

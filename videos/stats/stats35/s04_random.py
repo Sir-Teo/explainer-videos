@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats35.common import *  # noqa: F403
@@ -146,12 +149,6 @@ class Randomization(StatsScene):
         self.clear_scene()
 
     def why_(self):
-        rows = fit_rows(VGroup(
-            label(r"the doctor's rule used the baseline: \ we could adjust for it", font_size=26),
-            label(r"but real doctors also use what the data do not record: \ how the patient looks, \ their history", font_size=26, color=MISSC),
-            label(r"a coin balances the unrecorded too, \ on average", font_size=26, color=BANDC),
-            label(r"Part 36: \ when we must rely on recording enough", font_size=26, color=GREY_A),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Here the doctor's rule used only the baseline reading, which we recorded, so we could "
             "adjust for it. <bookmark mark='b'/> Real doctors also use what no data set records: how the patient looks, "
@@ -159,9 +156,12 @@ class Randomization(StatsScene):
             "average, which no adjustment can promise. <bookmark mark='d'/> Part 36 asks what can be done when there is no "
             "coin, and we must hope we have recorded enough."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.stethoscope(2.0), B.pic("clipboard"), h=2.6, w=3.6, buff=0.7), r"the doctor's rule used what we recorded"),
+                B.Panel(B.pair(B.pic("eye"), B.pic("speech"), B.say_("?", "#FF7A7A"), h=2.2, w=3.0, buff=0.6), r"real doctors use what nobody records"),
+                B.Panel(B.pair(D.coin(1.0), D.scales(), h=2.6, w=3.6, buff=0.7), r"a coin balances that too, on average"),
+                B.Panel(B.pair(B.crossed(D.coin(1.0)), B.say_("?", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"and without a coin? Part 36"),
+            ])
         self.clear_scene()
 
     def board(self):
@@ -173,12 +173,6 @@ class Randomization(StatsScene):
                    [("a", [0])])
 
     def balance(self):
-        rows = fit_rows(VGroup(
-            label(r"randomization does not make the groups identical, \ only exchangeable", font_size=26),
-            label(r"a bad draw can still be unbalanced: \ chance, \ not bias", font_size=26, color=GREY_A),
-            label(r"its size is what Neyman's variance measures, \ and blocking reduces", font_size=26, color=TAUC),
-            label(r"and Fisher's test asks whether chance is enough to explain what we saw", font_size=26, color=Y0C),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> One caution. Randomization does not make the two groups identical; it makes them "
             "exchangeable, alike in distribution. <bookmark mark='b'/> Any one draw can be unbalanced by chance, but that is "
@@ -186,7 +180,10 @@ class Randomization(StatsScene):
             "Neyman's variance measures, and what blocking reduces. <bookmark mark='d'/> And whether chance alone could "
             "explain what we saw is Fisher's question, next."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("two_crowds"), B.say_(r"$\approx$", "#5AC8FA"), B.say_("?", "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"alike in distribution, not identical"),
+                B.Panel(B.pair(B.pic("dice"), D.scales(), h=2.6, w=3.6, buff=0.7), r"one draw can tilt: chance, not bias"),
+                B.Panel(B.pair(B.pic("ruler"), B.pic("bell"), h=2.6, w=3.6, buff=0.7), r"Neyman's variance measures that tilt"),
+                B.Panel(B.pair(B.pic("dice"), B.say_("?", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"could chance alone do it? Fisher's question"),
+            ])
         self.clear_scene()

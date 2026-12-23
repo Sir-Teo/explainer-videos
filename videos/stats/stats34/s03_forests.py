@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import math
 
 import numpy as np
@@ -234,12 +237,6 @@ class Forests(StatsScene):
         self.clear_scene()
 
     def consistency(self):
-        rows = fit_rows(VGroup(
-            label(r"is a forest consistent? \ Breiman's own algorithm resisted proof for years", font_size=26),
-            label(r"simplified forests: \ Biau, \ Devroye \& Lugosi (2008); \ Biau (2012)", font_size=26, color=GREY_A),
-            label(r"Breiman's forests, \ additive regression: \ Scornet, \ Biau \& Vert (2015)", font_size=26, color=TREEC),
-            label(r"`honest' trees are asymptotically normal: \ Wager \& Athey (2018)", font_size=26, color=PREDC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Is the forest a consistent estimator of the regression function? For Breiman's own "
             "algorithm, with its bootstrap, its data-dependent splits and its fully grown trees, the question resisted "
@@ -251,9 +248,12 @@ class Forests(StatsScene):
             "choose the splits and the other half to fill the leaves, are asymptotically normal. That opens the door to "
             "confidence intervals."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("multiply_tree"), B.pic("target"), B.say_("?", "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"does the forest find the truth?"),
+                B.Panel(B.pair(B.pic("multiply_tree"), B.pic("dice"), B.say_(r"2008", "#FF7A7A"), h=2.2, w=3.0, buff=0.6), r"proved first for simpler forests"),
+                B.Panel(B.pair(B.pic("multiply_tree"), B.pic("shield_check"), B.say_(r"2015", "#4CD98A"), h=2.2, w=3.0, buff=0.6), r"then for Breiman's own, almost"),
+                B.Panel(B.pair(B.pic("multiply_tree"), B.pic("bell"), B.say_(r"2018", "#B79CFF"), h=2.2, w=3.0, buff=0.6), r"honest trees: a bell curve, so intervals"),
+            ])
         self.clear_scene()
 
     def importance(self):

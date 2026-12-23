@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.stats.stats36.common import *  # noqa: F403
 
 
@@ -132,12 +135,6 @@ class TimeVarying(StatsScene):
         self.clear_scene()
 
     def target(self):
-        rows = fit_rows(VGroup(
-            label(r"target-trial emulation \ (Hern\'an \& Robins 2016):", font_size=26, color=TAUC),
-            label(r"write the protocol of the trial you would run: \ eligibility, \ strategies, \ start, \ outcome", font_size=26),
-            label(r"then emulate it in observational data, \ aligning eligibility and time zero", font_size=26),
-            label(r"avoids immortal-time and prevalent-user biases: \ the WHI hormone-therapy reconciliation", font_size=26, color=BANDC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> These tools are now organized by a discipline Miguel Hernán and Robins called "
             "target-trial emulation, in 2016. <bookmark mark='b'/> First write the protocol of the randomized trial "
@@ -149,7 +146,10 @@ class TimeVarying(StatsScene):
             "follow-up helped explain important differences between observational and randomized hormone-therapy "
             "findings."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("target"), B.pic("dice"), h=2.6, w=3.6, buff=0.7), r"target-trial emulation"),
+                B.Panel(B.pair(B.pic("clipboard"), B.pic("two_paths"), B.pic("clock"), h=2.2, w=3.0, buff=0.6), r"write the trial you'd run if you could"),
+                B.Panel(B.then(B.pair(B.pic("clipboard")), B.pair(B.pic("two_docs"))), r"then copy it, line by line, in the data"),
+                B.Panel(B.pair(B.crossed(B.pic("clock")), B.say_("?", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"many failures: starting the clock wrong"),
+            ])
         self.clear_scene()

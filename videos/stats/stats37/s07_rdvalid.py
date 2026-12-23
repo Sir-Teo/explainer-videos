@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats37.common import *  # noqa: F403
@@ -27,12 +30,6 @@ class RDValid(StatsScene):
         self.chapter(6, r"RD validity", r"What a cutoff can hide", lit=(2008,), part=PART, said="Chapter six. Is the discontinuity valid?")
 
     def remark(self):
-        rows = fit_rows(VGroup(
-            label(r"precise sorting can undermine continuity of potential outcomes", font_size=26, color=MISSC),
-            label(r"in the World's second version, \ teachers re-mark scripts that fell just short", font_size=26),
-            label(r"35\% of the scripts scoring 56 to 59.9 are pushed to 60 or just above", font_size=26, color=CUTC),
-            label(r"then those just above the line include students who would have been just below", font_size=26, color=GREY_A),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> One threat to the design is precise sorting across the cutoff, which can make "
             "potential-outcome means discontinuous there. Validity also needs consistency and exclusion of other "
@@ -42,9 +39,12 @@ class RDValid(StatsScene):
             "few extra marks and pushed over the line. <bookmark mark='d'/> Now the students just above the line "
             "include weaker students who would have been below it."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("two_crowds"), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"what if people can choose their side?"),
+                B.Panel(B.pair(D.person(2.2), B.pic("quill"), h=2.6, w=3.6, buff=0.7), r"a kind teacher marks again"),
+                B.Panel(B.then(B.pair(B.say_(r"$56\text{--}60$", "#4CD98A")), B.pair(B.say_(r"61", "#4CD98A"))), r"a few extra marks, over the line"),
+                B.Panel(B.pair(B.pic("two_crowds"), B.say_(r"$\neq$", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"now the two sides are different people"),
+            ])
         self.clear_scene()
 
     def density(self):
@@ -85,12 +85,6 @@ class RDValid(StatsScene):
     def balance(self):
         d = load("rdvalid")
         bc, br, o = d["bal_clean"], d["bal_rem"], d["out_rem"]
-        rows = fit_rows(VGroup(
-            label(r"second check: \ pre-treatment covariates should not jump \ (here: \ aptitude)", font_size=26, color=TAUC),
-            label(rf"honest marking: \ jump {bc['tau']:+.3f} \ (SE {bc['se']:.3f})", font_size=26, color=Y0C),
-            label(rf"re-marked: \ jump {br['tau']:+.3f} \ (SE {br['se']:.3f}): \ a hint, \ $z$ = {br['tau'] / br['se']:.1f}", font_size=26, color=MISSC),
-            label(rf"the RD estimate after re-marking: \ {o['tau']:.2f}, \ against a truth of 3.0", font_size=26, color=MISSC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> A second check: characteristics fixed before the exam should not jump at the line. In the "
             "World we can use aptitude itself. <bookmark mark='b'/> With honest marking, no jump. <bookmark mark='c'/> After "
@@ -99,10 +93,12 @@ class RDValid(StatsScene):
             "students were moved. <bookmark mark='d'/> Yet the estimated effect of the scholarship falls to "
             + say(o["tau"], 2) + ", from a truth of three. The density test shouted; the covariate test barely whispered."
         ) as vo:
-            self.add(schol_tag())
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("ruler"), B.pic("clock"), h=2.6, w=3.6, buff=0.7), r"what was fixed before shouldn't jump"),
+                B.Panel(B.pair(Line([-2, 0, 0], [2, 0.6, 0], color="#5AC8FA", stroke_width=14), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"honest marks: no jump"),
+                B.Panel(B.pair(B.say_(rf"z = {br['tau'] / br['se']:.1f}", "#4CD98A"), B.say_("?", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"re-marked: a small dip, easily missed"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"3", "#B79CFF")), r"the truth", size=40), B.named(B.pair(B.say_(rf"{o['tau']:.2f}", "#B79CFF")), r"the estimate", size=40), buff=0.9), r"yet the answer is spoiled"),
+            ])
         self.clear_scene()
 
     def fuzzy_plot(self):
@@ -163,12 +159,6 @@ class RDValid(StatsScene):
         self.clear_scene()
 
     def elections(self):
-        rows = fit_rows(VGroup(
-            label(r"Lee (2008): \ US House elections, \ running variable = the vote margin", font_size=26, color=TAUC),
-            label(r"a party that barely wins is otherwise like one that barely loses: \ the incumbency advantage", font_size=26),
-            label(r"Caughey \& Sekhon (2011): \ in the closest post-war House races, \ incumbents won too often", font_size=26, color=MISSC),
-            label(r"Eggers et al. (2015): \ that sorting is rare elsewhere: \ check each application", font_size=26, color=BANDC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The most famous discontinuity is political. David Lee, in 2008, took the vote margin in "
             "elections to the United States House of Representatives as the running variable. <bookmark mark='b'/> A party "
@@ -178,19 +168,15 @@ class RDValid(StatsScene):
             "if close contests could be nudged. <bookmark mark='d'/> Andrew Eggers and colleagues found that such sorting is "
             "rare in other countries and offices. The lesson is to check each application, not the design in general."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.capitol(2.6), B.say_(r"$50\%$", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"the line is half the vote"),
+                B.Panel(B.then(B.pair(D.trophy(1.8)), B.pair(D.trophy(1.8), B.say_("?", "#FF7A7A"))), r"does winning help you win again?"),
+                B.Panel(B.pair(B.crossed(D.scales()), D.capitol(2.4), h=2.6, w=3.6, buff=0.7), r"the closest races weren't quite chance"),
+                B.Panel(B.pair(D.magnifier(), B.pic("two_docs"), h=2.6, w=3.6, buff=0.7), r"so check every case, not the method"),
+            ])
         self.clear_scene()
 
     def checklist(self):
-        rows = fit_rows(VGroup(
-            label(r"1. \ the density of the running variable: \ smooth at the cutoff", font_size=26, color=CUTC),
-            label(r"2. \ pre-treatment covariates: \ no jumps", font_size=26, color=Y0C),
-            label(r"3. \ placebo cutoffs: \ no jumps where nothing happens", font_size=26, color=TAUC),
-            label(r"4. \ bandwidths and polynomial orders: \ the answer should not hinge on them", font_size=26, color=BANDC),
-            label(r"5. \ donut sensitivity: \ changes extrapolation; does not automatically repair sorting", font_size=26, color=GREY_A),
-        ), 12.4, 0.5, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> So every discontinuity should come with checks. The density of the running "
             "variable, smooth through the cutoff. <bookmark mark='b'/> Covariates fixed before treatment, with no "
@@ -200,7 +186,11 @@ class RDValid(StatsScene):
             "<bookmark mark='e'/> A donut can be a sensitivity check: dropping the nearest scores changes the "
             "extrapolation problem and may lose local identification. It does not automatically repair manipulation."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("hist"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"one: no pile-up at the line"),
+                B.Panel(B.pair(D.scales(), B.people(5, "#FF7A7A"), h=2.6, w=3.6, buff=0.7), r"two: the two sides look alike"),
+                B.Panel(B.pair(B.pic("target"), B.crossed(VMobject(stroke_color="#FFD166", stroke_width=14).set_points_as_corners([[-1.6, -0.7, 0], [0, -0.7, 0], [0, 0.7, 0], [1.6, 0.7, 0]])), h=2.6, w=3.6, buff=0.7), r"three: no jumps where nothing happens"),
+                B.Panel(B.pair(B.pic("lever"), D.book(1.8), h=2.6, w=3.6, buff=0.7), r"four: it survives other choices"),
+                B.Panel(B.pair(Annulus(inner_radius=0.55, outer_radius=1.3, color="#FF9F43", fill_opacity=1), B.say_("?", "#FF9F43"), h=2.6, w=3.6, buff=0.7), r"five: drop the nearest, with care"),
+            ])
         self.clear_scene()

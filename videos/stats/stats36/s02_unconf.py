@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats36.common import *  # noqa: F403
@@ -136,12 +139,6 @@ class Unconfounded(StatsScene):
         self.clear_scene()
 
     def untestable(self):
-        rows = fit_rows(VGroup(
-            label(r"overlap problems can be diagnosed; \ unconfoundedness needs substantive justification", font_size=26, color=MISSC),
-            label(r"it is a claim about what we did \emph{not} measure", font_size=26),
-            label(r"so it must be argued from knowledge of how treatment was chosen", font_size=26, color=TAUC),
-            label(r"the next three chapters give that argument a language: \ causal diagrams", font_size=26, color=Y0C),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Observed covariate support can reveal overlap problems, but finite data cannot "
             "establish positivity everywhere. Unconfoundedness cannot generally be verified from these observed "
@@ -150,7 +147,10 @@ class Unconfounded(StatsScene):
             "the treatment was actually chosen. <bookmark mark='d'/> The next chapters give that argument a precise "
             "language: causal diagrams."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("two_crowds"), D.magnifier(), h=2.6, w=3.6, buff=0.7), r"you can see where groups don't overlap"),
+                B.Panel(B.pair(B.pic("latent"), B.say_("?", "#FF7A7A"), h=2.6, w=3.6, buff=0.7), r"but not what you never measured"),
+                B.Panel(B.pair(D.gear(), D.person(2.2), h=2.6, w=3.6, buff=0.7), r"argue from how people came to be treated"),
+                B.Panel(B.pic("causal_graph"), r"and argue precisely: with diagrams"),
+            ])
         self.clear_scene()

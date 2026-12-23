@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats37.common import *  # noqa: F403
@@ -94,12 +97,6 @@ class Bounds(StatsScene):
 
     def lee_problem(self):
         d = load("bounds")
-        rows = fit_rows(VGroup(
-            label(r"a harder problem: \ the effect of training on wages", font_size=26, color=TAUC),
-            label(rf"wages exist only for the employed: \ {100 * d['emp1']:.0f}\% of the trained, \ {100 * d['emp0']:.0f}\% of the others", font_size=26),
-            label(r"training draws in marginal workers, \ who earn little", font_size=26, color=MISSC),
-            label(rf"comparing employed wages: \ +{d['naive']:.2f} an hour; \ the effect on those always employed: \ +1.00", font_size=26, color=MISSC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> A harder problem: the effect of training on wages. <bookmark mark='b'/> Wages exist only "
             "for people who are employed: " + str(round(100 * d["emp1"])) + " percent of the trained, "
@@ -108,10 +105,12 @@ class Bounds(StatsScene):
             "So comparing the wages of the employed gives plus " + say(d["naive"], 2) + " dollars an hour, though for the "
             "workers who would be employed either way the effect is a full dollar. The comparison is not of like with like."
         ) as vo:
-            self.add(seeded_tag())
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.then(B.pair(D.book(1.8)), B.pair(D.coin_stack(4, 0.5), B.say_("?", "#5AC8FA"))), r"does training raise wages?"),
+                B.Panel(B.pair(B.donut(d['emp1'], "#4CD98A", says=rf"{100 * d['emp1']:.0f}\%"), B.donut(d['emp0'], "#FF9F43", says=rf"{100 * d['emp0']:.0f}\%"), h=2.6, w=3.6, buff=0.7), r"employed: trained, and not"),
+                B.Panel(B.pair(B.pic("door"), B.people(5, "#4CD98A"), D.coin(0.9), h=2.2, w=3.0, buff=0.6), r"it draws in workers who earn little"),
+                B.Panel(B.row(B.named(B.pair(B.say_(rf"+{d['naive']:.2f}", "#B79CFF")), r"it seems", size=40), B.named(B.pair(B.say_(r"$+1.00$", "#B79CFF")), r"the truth", size=40), buff=0.9), r"not like with like"),
+            ])
         self.clear_scene()
 
     def lee_math(self):
@@ -181,12 +180,6 @@ class Bounds(StatsScene):
         self.clear_scene()
 
     def law(self):
-        rows = fit_rows(VGroup(
-            label(r"Manski's law of decreasing credibility:", font_size=26, color=TAUC),
-            label(r"the credibility of inference decreases with the strength of the assumptions maintained", font_size=26),
-            label(r"every chapter of this part: \ a stronger assumption, \ a sharper answer, \ a smaller audience", font_size=26, color=MISSC),
-            label(r"bounds show where the data end and the assumptions begin", font_size=26, color=BANDC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Manski summarized the trade in what he called the law of decreasing credibility: "
             "<bookmark mark='b'/> the credibility of inference decreases with the strength of the assumptions maintained. "
@@ -194,7 +187,10 @@ class Bounds(StatsScene):
             "fewer people who believe it. <bookmark mark='d'/> Bounds draw the line between what the data show and what the "
             "assumptions add, and that line is worth showing even when one goes beyond it."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.gavel(), B.pic("decay"), h=2.6, w=3.6, buff=0.7), r"a law of decreasing credibility"),
+                B.Panel(B.then(B.pair(B.pic("weights")), B.pair(B.pic("decay"))), r"stronger assumptions, less belief"),
+                B.Panel(B.pair(B.pic("target"), B.crossed(B.people(5, "#4CD98A")), h=2.6, w=3.6, buff=0.7), r"a sharper answer convinces fewer"),
+                B.Panel(B.pair(B.pic("two_docs"), B.pic("ruler"), h=2.6, w=3.6, buff=0.7), r"show the data's part, and yours"),
+            ])
         self.clear_scene()

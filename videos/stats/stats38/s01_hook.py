@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats38.common import *  # noqa: F403
@@ -135,12 +138,6 @@ class Hook(StatsScene):
         self.clear_scene()
 
     def joseph(self):
-        rows = fit_rows(VGroup(
-            label(r"Mandelbrot \& Wallis (1968): \ the Joseph effect", font_size=26, color=LMC),
-            label(r"``seven years of great plenty \ldots \ and seven years of famine'' \ (Genesis 41)", font_size=26, color=GREY_A),
-            label(r"persistence at every scale: \ long memory", font_size=26, color=TAUC),
-            label(r"Hurst's storage work informed Nile dam planning, \ built in the 1960s", font_size=26, color=Y0C),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Benoit Mandelbrot and James Wallis named it the Joseph effect in 1968, <bookmark "
             "mark='b'/> after Pharaoh's dream of seven years of great plenty followed by seven years of famine. <bookmark "
@@ -148,18 +145,15 @@ class Hook(StatsScene):
             "Part seventeen. <bookmark mark='d'/> Hurst's analysis fed into the planning of the Aswan High Dam, built in the "
             "1960s with storage for years of flow, not one."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.field(3.6), B.say_(r"1968", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"the Joseph effect"),
+                B.Panel(B.pair(D.cow(2.4), B.say_(r"7", "#FF7A7A"), B.say_(r"7", "#FF7A7A"), B.crossed(D.field(2.6)), h=1.9, w=2.4), r"seven fat years, seven lean"),
+                B.Panel(B.pair(B.pic("wave"), B.pic("links"), B.pic("clock"), h=2.2, w=3.0, buff=0.6), r"what happens now, lasts"),
+                B.Panel(B.pair(B.pic("river"), D.dam(2.0), h=2.6, w=3.6, buff=0.7), r"so the dam must hold years, not one"),
+            ])
         self.clear_scene()
 
     def question(self):
-        rows = fit_rows(VGroup(
-            label(r"Part 17: \ stationary, \ short memory, \ constant variance, \ everything observed", font_size=26, color=GREY_A),
-            label(r"what if the memory is long? \ \ \ what if the series wanders without a mean?", font_size=26, color=LMC),
-            label(r"what if the variance moves? \ \ \ what if the thing we care about is hidden?", font_size=26, color=VOLC),
-            label(r"spectra, \ unit roots, \ volatility, \ long memory, \ state space, \ VARs", font_size=26, color=TAUC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Part seventeen's series were stationary, with short memory and constant variance, and "
             "everything was observed. <bookmark mark='b'/> This part asks what changes when the memory is long, or when a "
@@ -168,7 +162,10 @@ class Hook(StatsScene):
             "The tools: spectra, unit-root tests, volatility models, long-memory models, the state space and the Kalman "
             "filter, and vector autoregressions."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("wave"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"Part 17: tame series"),
+                B.Panel(B.pair(B.pic("random_walk"), B.say_("?", "#FF7A7A"), h=2.6, w=3.6, buff=0.7), r"what if there is no mean to return to?"),
+                B.Panel(B.pair(B.pic("gauge_face"), B.crossed(B.pic("eye")), h=2.6, w=3.6, buff=0.7), r"what if the swings change, or it's hidden?"),
+                B.Panel(B.pair(D.folder(2.2), D.gear(), h=2.6, w=3.6, buff=0.7), r"and the tools for each"),
+            ])
         self.clear_scene()

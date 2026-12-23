@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.stats.stats36.common import *  # noqa: F403
 
 
@@ -168,11 +171,6 @@ class AIPW(StatsScene):
                    [("a", [0]), ("b", [1]), ("c", [2])])
 
     def lesson(self):
-        rows = fit_rows(VGroup(
-            label(r"double robustness is insurance against one mistake, \ not two", font_size=26, color=TAUC),
-            label(r"the replies: \ bounded weights, \ better propensity fits, \ targeted estimators (TMLE)", font_size=26, color=GREY_A),
-            label(r"and the modern answer: \ flexible models for both, \ fitted carefully", font_size=26, color=BANDC),
-        ), 12.4, 0.6, [0, 0.4, 0])
         with self.voiceover(
             "<bookmark mark='a'/> So double robustness is insurance against one mistake, not against two. <bookmark "
             "mark='b'/> The replies to Kang and Schafer proposed bounded weights, propensity models fitted for balance, and "
@@ -180,7 +178,9 @@ class AIPW(StatsScene):
             "data. <bookmark mark='c'/> The modern answer is to fit both models flexibly, with machine learning, so that "
             "neither is badly wrong, and to do it carefully, which is the next chapter."
         ) as vo:
-            for k, m_ in enumerate("abc"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.pair(D.umbrella(2.4), B.say_(r"1", "#5AC8FA"), B.crossed(B.say_(r"2", "#5AC8FA")), h=2.2, w=3.0, buff=0.6), r"insurance against one mistake, not two"),
+                B.Panel(B.pair(B.pic("lock"), B.pic("weights"), h=2.6, w=3.6, buff=0.7), r"then: weights kept in bounds"),
+                B.Panel(B.pair(B.pic("robot_head"), B.pic("robot_head"), B.pic("shield_check"), h=2.2, w=3.0, buff=0.6), r"now: both models learned, with care"),
+            ])
         self.clear_scene()

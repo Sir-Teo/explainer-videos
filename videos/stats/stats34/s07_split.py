@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats34.common import *  # noqa: F403
@@ -42,12 +45,6 @@ class Split(StatsScene):
         self.chapter(6, r"Split conformal", r"A guarantee from ranks alone", lit=(2005,), part=PART, said="Chapter six. Split conformal prediction.")
 
     def history(self):
-        rows = fit_rows(VGroup(
-            label(r"Vladimir Vovk, \ Alex Gammerman \& Glenn Shafer, \ \emph{Algorithmic Learning in a Random World} (2005)", font_size=24),
-            label(r"from Kolmogorov's algorithmic randomness: \ how strange is a new case among the old ones?", font_size=24, color=GREY_A),
-            label(r"split (inductive) conformal: \ Papadopoulos, \ Proedrou, \ Vovk \& Gammerman (2002)", font_size=24, color=CALC),
-            label(r"brought to statistics: \ Lei, \ G'Sell, \ Rinaldo, \ Tibshirani \& Wasserman (2018)", font_size=24, color=PREDC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Conformal prediction was developed by Vladimir Vovk, Alex Gammerman and Glenn Shafer, and "
             "set out in their 2005 book, Algorithmic Learning in a Random World. <bookmark mark='b'/> Vovk had been a "
@@ -58,9 +55,12 @@ class Split(StatsScene):
             "Rinaldo, Ryan Tibshirani and Larry Wasserman in 2018, and is now everywhere. Its guarantee rests on one "
             "simple fact about ranks."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.book(1.8), B.say_(r"2005", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"conformal prediction"),
+                B.Panel(B.pair(D.person(2.2), B.people(5, "#FF7A7A"), B.say_("?", "#FF7A7A"), h=2.2, w=3.0, buff=0.6), r"how strange would this one look?"),
+                B.Panel(B.pair(B.pic("snip"), B.pic("two_docs"), B.say_(r"2002", "#4CD98A"), h=2.2, w=3.0, buff=0.6), r"the cheap version: split once"),
+                B.Panel(B.pair(B.pic("growth_line"), B.say_(r"2018", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"and then everywhere"),
+            ])
         self.clear_scene()
 
     def exchange(self):

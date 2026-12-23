@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats36.common import *  # noqa: F403
@@ -209,17 +212,14 @@ class Sensitivity(StatsScene):
                    [("a", [0])])
 
     def lesson(self):
-        rows = fit_rows(VGroup(
-            label(r"report the estimate with its sensitivity, \ not alone", font_size=26, color=TAUC),
-            label(r"Cornfield's 1959 argument: \ an early formal sensitivity analysis", font_size=26, color=GREY_A),
-            label(r"next: \ the case where it mattered most", font_size=26, color=MISSC),
-        ), 12.4, 0.6, [0, 0.4, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The lesson is to report an observational estimate with its sensitivity analysis, "
             "never alone. <bookmark mark='b'/> An early formal sensitivity analysis was Jerome Cornfield's, in 1959, "
             "<bookmark mark='c'/> in the case where it mattered most."
         ) as vo:
-            for k, m_ in enumerate("abc"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.pair(B.pic("two_docs"), B.pic("lever"), h=2.6, w=3.6, buff=0.7), r"never report it alone"),
+                B.Panel(B.pair(B.say_(r"1959", "#FF7A7A"), D.book(1.8), h=2.6, w=3.6, buff=0.7), r"Cornfield did it first"),
+                B.Panel(D.cigarette_pack(1.6), r"where it mattered most"),
+            ])
         self.clear_scene()

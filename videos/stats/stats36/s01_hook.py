@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.stats.stats36.common import *  # noqa: F403
 
 
@@ -47,12 +50,6 @@ class Hook(StatsScene):
 
     def experiment(self):
         d = load("lalonde")
-        rows = fit_rows(VGroup(
-            label(rf"Dehejia \& Wahba's subsample: \ {d['n']['treated']} trainees, \ {d['n']['exp_control']} randomized controls", font_size=26),
-            label(r"outcome: \ earnings in 1978, \ after the programme (1982 dollars)", font_size=26),
-            label(rf"the experiment: \ \${d['exp']['est']:,.0f} \ (95\% CI \${d['exp']['lo']:,.0f} to \${d['exp']['hi']:,.0f})", font_size=26, color=BANDC),
-            label(r"a randomized benchmark, \ with its own sampling uncertainty", font_size=26, color=TAUC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The data have been reanalysed ever since. In the subsample that Rajeev Dehejia and "
             "Sadek Wahba used in 1999, one hundred and eighty-five men took part in the programme and two hundred and"
@@ -61,10 +58,12 @@ class Hook(StatsScene):
             "eight hundred dollars, with a wide interval. <bookmark mark='d'/> This noisy experimental estimate "
             "provides a valuable benchmark; it is not the exact treatment effect."
         ) as vo:
-            self.add(nsw_tag())
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(B.named(B.pair(B.say_(r"185", "#5AC8FA")), r"trainees", size=40), B.named(B.pair(B.say_(r"260", "#5AC8FA")), r"controls", size=40), B.pic("dice"), buff=0.9), r"a jobs programme, tossed by coin"),
+                B.Panel(B.pair(D.coin_stack(5, 0.5), B.say_(r"1978", "#FF7A7A"), h=2.6, w=3.6, buff=0.7), r"what they earned afterwards"),
+                B.Panel(B.pair(B.say_(r"+\$1{,}800", "#4CD98A"), B.pic("bell"), h=2.6, w=3.6, buff=0.7), r"the coin's answer, with a wide interval"),
+                B.Panel(B.pair(B.pic("ruler"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"a yardstick, not the exact truth"),
+            ])
         self.clear_scene()
 
     def swap(self):
@@ -119,11 +118,6 @@ class Hook(StatsScene):
         self.clear_scene()
 
     def verdict(self):
-        rows = fit_rows(VGroup(
-            label(r"Dehejia \& Wahba (1999): \ propensity scores, \ on their subsample, \ come close", font_size=26, color=BANDC),
-            label(r"Smith \& Todd (2005): \ only on that subsample, \ and only with some specifications", font_size=26, color=MISSC),
-            label(r"the debate became a lesson: \ assumptions and overlap, \ not methods, \ decide", font_size=26, color=TAUC),
-        ), 12.4, 0.6, [0, 0.4, 0])
         with self.voiceover(
             "<bookmark mark='a'/> In 1999, Dehejia and Wahba showed that propensity-score methods, the subject of chapter "
             "seven, come close to the experimental answer on their subsample. <bookmark mark='b'/> In 2005, Jeffrey Smith and "
@@ -132,25 +126,24 @@ class Hook(StatsScene):
             "observational causal inference works is not the cleverness of the method but the assumptions it rests on, and "
             "whether the data contain comparable people at all."
         ) as vo:
-            for k, m_ in enumerate("abc"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.pair(B.pic("target"), D.book(1.8), B.say_(r"1999", "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"one method comes close"),
+                B.Panel(B.pair(B.crossed(B.pic("target")), D.book(1.8), B.say_(r"2005", "#FF7A7A"), h=2.2, w=3.0, buff=0.6), r"but only on that subsample"),
+                B.Panel(B.pair(B.crossed(D.gear()), B.pic("lock"), B.people(5, "#4CD98A"), h=2.2, w=3.0, buff=0.6), r"not a clever method: assumptions, and comparable people"),
+            ])
         self.clear_scene()
 
     def question(self):
-        rows = fit_rows(VGroup(
-            label(r"most causal questions cannot be randomized: \ smoking, \ schooling, \ policy, \ history", font_size=26),
-            label(r"so: \ what must we assume to learn causes from observation?", font_size=26, color=TAUC),
-            label(r"how do we adjust, \ and for what?", font_size=26, color=Y0C),
-            label(r"and how wrong might we be?", font_size=26, color=MISSC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Most causal questions can never be put to a coin: whether smoking causes cancer, whether "
             "schooling raises earnings, whether a policy worked, why a war began. <bookmark mark='b'/> So what must we assume "
             "to learn about causes from observation? <bookmark mark='c'/> How do we adjust, and for what? <bookmark "
             "mark='d'/> And how wrong might we be?"
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.cigarette_pack(1.6), D.schoolhouse(), D.capitol(2.2), B.pic("army_tank"), h=1.9, w=2.4), r"no coin can settle these"),
+                B.Panel(B.pair(B.pic("eye"), B.pic("lock"), B.say_("?", "#FF7A7A"), h=2.2, w=3.0, buff=0.6), r"what must we assume?"),
+                B.Panel(B.pair(B.pic("lever"), B.say_("?", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"what do we adjust for?"),
+                B.Panel(B.pair(B.pic("ruler"), B.pic("outage"), B.say_("?", "#B79CFF"), h=2.2, w=3.0, buff=0.6), r"and how wrong might we be?"),
+            ])
         self.clear_scene()

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 from scipy import stats
 
@@ -123,12 +126,6 @@ class UnitRoot(StatsScene):
         self.clear_scene()
 
     def kpss_(self):
-        rows = fit_rows(VGroup(
-            label(r"Dickey--Fuller's null is the unit root: \ failing to reject is weak evidence", font_size=26, color=MISSC),
-            label(r"near a unit root, \ $\phi = 0.95$ say, \ the test has little power in short samples", font_size=26),
-            label(r"KPSS \ (Kwiatkowski, \ Phillips, \ Schmidt \& Shin 1992): \ the null is stationarity", font_size=26, color=BANDC),
-            label(r"use both: \ the four combinations of verdicts say different things", font_size=26, color=TAUC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Dickey and Fuller's null hypothesis is the unit root, so failing to reject it is "
             "weak evidence for it. <bookmark mark='b'/> A stationary series with coefficient nought point nine five "
@@ -139,9 +136,12 @@ class UnitRoot(StatsScene):
             "support a unit-root or stationary model, but neither outcome proves the null. Both rejected suggests "
             "misspecification; neither rejected means the data cannot tell."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("random_walk"), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"not rejected isn't proved"),
+                B.Panel(B.pair(B.say_(r"0.95", "#FF7A7A"), B.say_(r"$\approx$", "#FF7A7A"), B.say_(r"1", "#FF7A7A"), h=2.2, w=3.0, buff=0.6), r"hard to tell in a few decades"),
+                B.Panel(B.pair(B.pic("shuffle"), D.scales(), h=2.6, w=3.6, buff=0.7), r"so ask the question the other way round"),
+                B.Panel(B.pair(B.pic("tiles"), B.say_(r"4", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"two tests, four answers"),
+            ])
         self.clear_scene()
 
     def macro(self):
@@ -188,12 +188,6 @@ class UnitRoot(StatsScene):
                    [("a", [0]), ("b", [1, 2])])
 
     def breaks(self):
-        rows = fit_rows(VGroup(
-            label(r"Perron (1989): \ a stationary series around a trend that breaks once looks like a unit root", font_size=26, color=MISSC),
-            label(r"the 1929 crash and the 1973 oil shock: \ allow those breaks, \ and many unit roots vanish", font_size=26, color=TAUC),
-            label(r"Zivot \& Andrews (1992): \ let the data choose the break date, \ with new critical values", font_size=26, color=BANDC),
-            label(r"the honest conclusion: \ persistence is high; \ its exact form is hard to pin down", font_size=26, color=GREY_A),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> A further complication. Pierre Perron showed in 1989 that a stationary series moving around a "
             "trend that shifts once looks, to the Dickey-Fuller test, like a unit root: the test mistakes one permanent "
@@ -203,7 +197,10 @@ class UnitRoot(StatsScene):
             "searching for the best break is another garden of forking paths. <bookmark mark='d'/> The honest conclusion "
             "for many economic series is that persistence is high, and its exact form is hard to pin down."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(VMobject(stroke_color="#FFD166", stroke_width=14).set_points_as_corners([[-1.6, -0.7, 0], [0, -0.7, 0], [0, 0.7, 0], [1.6, 0.7, 0]]), B.say_(r"$\approx$", "#5AC8FA"), B.pic("random_walk"), h=2.2, w=3.0, buff=0.6), r"one break can look like wandering"),
+                B.Panel(B.pair(B.say_(r"1929", "#FF7A7A"), B.say_(r"1973", "#FF7A7A"), h=2.6, w=3.6, buff=0.7), r"allow two breaks, and it changes"),
+                B.Panel(B.pair(D.magnifier(), B.pic("two_paths"), h=2.6, w=3.6, buff=0.7), r"but searching for breaks has a price"),
+                B.Panel(B.pair(B.pic("wave"), B.pic("lock"), B.say_("?", "#B79CFF"), h=2.2, w=3.0, buff=0.6), r"persistent, yes; exactly how, unclear"),
+            ])
         self.clear_scene()

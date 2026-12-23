@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from explainer.stats import museum
 from videos.stats.stats35.common import *  # noqa: F403
 
@@ -25,12 +28,6 @@ class Surrogates(StatsScene):
         self.chapter(13, r"Surrogates", r"When the endpoint you measure is not the one you care about", lit=(1989,), part=PART, said="Chapter thirteen. Surrogate endpoints.")
 
     def why_(self):
-        rows = fit_rows(VGroup(
-            label(r"strokes and deaths take years and thousands of patients to count", font_size=26),
-            label(r"blood pressure, \ cholesterol, \ tumour size, \ viral load: \ weeks", font_size=26, color=Y0C),
-            label(r"a surrogate endpoint: \ measured early, \ standing in for the outcome that matters", font_size=26, color=TAUC),
-            label(r"the hope: \ change the surrogate, \ change the outcome", font_size=26, color=GREY_A),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The outcomes that matter, strokes, heart attacks, deaths, take years and thousands of "
             "patients to count. <bookmark mark='b'/> Blood pressure, cholesterol, tumour size and viral load change within "
@@ -38,9 +35,12 @@ class Surrogates(StatsScene):
             "matters, so that trials can be smaller and faster. <bookmark mark='d'/> The hope is that a drug that improves "
             "the surrogate improves the outcome."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("heart"), B.pic("hourglass"), B.say_(r"1000s", "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"deaths take years to count"),
+                B.Panel(B.pair(D.stethoscope(2.0), B.pic("clock"), h=2.6, w=3.6, buff=0.7), r"blood pressure moves in weeks"),
+                B.Panel(B.then(B.pair(D.stethoscope(2.0)), B.pair(B.pic("heart"), B.say_("?", "#4CD98A"))), r"a stand-in for what matters"),
+                B.Panel(B.pair(B.pic("crystal"), B.pic("heart"), h=2.6, w=3.6, buff=0.7), r"the hope: fix one, fix the other"),
+            ])
         self.clear_scene()
 
     def cast(self):
@@ -101,22 +101,18 @@ class Surrogates(StatsScene):
         self.clear_scene()
 
     def world(self):
-        rows = fit_rows(VGroup(
-            label(r"two drugs for the World's patients, \ each lowering pressure by about 8 points", font_size=26),
-            label(r"five-year stroke risk rises with the 12-week pressure", font_size=26, color=Y0C),
-            label(r"drug A acts only through pressure", font_size=26, color=BANDC),
-            label(r"drug B also has an off-target harm", font_size=26, color=MISSC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Two invented drugs for the World's patients, each lowering twelve-week pressure by about "
             "eight points. <bookmark mark='b'/> A patient's five-year risk of stroke rises with their twelve-week pressure. "
             "<bookmark mark='c'/> Drug A acts only through pressure. <bookmark mark='d'/> Drug B has, in addition, an "
             "off-target harm, as CAST's drugs did."
         ) as vo:
-            self.add(trial_tag())
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(B.named(B.pair(D.pill_bottle(2.2)), r"A", size=40), B.named(B.pair(D.pill_bottle(2.2)), r"B", size=40), B.named(B.pair(B.say_(r"-8", "#5AC8FA")), r"points each", size=40), buff=0.9), r"two invented drugs"),
+                B.Panel(B.then(B.pair(D.stethoscope(2.0)), B.pair(B.pic("brain"))), r"higher pressure, more strokes"),
+                B.Panel(B.then(B.named(B.pair(D.pill_bottle(2.2)), r"A", size=40), B.pair(D.stethoscope(2.0)), B.pair(B.pic("brain"))), r"A works through pressure alone"),
+                B.Panel(B.then(B.named(B.pair(D.pill_bottle(2.2)), r"B", size=40), B.pair(B.pic("explosion")), B.pair(B.pic("brain"))), r"B does harm by another road"),
+            ])
         self.clear_scene()
 
     def table(self):
@@ -149,12 +145,6 @@ class Surrogates(StatsScene):
         self.clear_scene()
 
     def lessons(self):
-        rows = fit_rows(VGroup(
-            label(r"a surrogate is valid for a mechanism, \ not for every drug", font_size=26, color=TAUC),
-            label(r"Fleming \& DeMets (1996): \ `Surrogate end points in clinical trials: \ are we being misled?'", font_size=26, color=GREY_A),
-            label(r"modern validation: \ meta-analyses of many trials (Buyse et al. 2000)", font_size=26),
-            label(r"conditional independence is not causal mediation: \ further assumptions are needed", font_size=26, color=BANDC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The lesson is that a surrogate is valid for a mechanism, not for every drug that "
             "moves it. <bookmark mark='b'/> Thomas Fleming and David DeMets, in a 1996 paper titled Surrogate end "
@@ -165,7 +155,10 @@ class Surrogates(StatsScene):
             "interpretation needs additional assumptions, because the surrogate itself is not randomized; Part 36 "
             "develops that point."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.gear(), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"valid for a mechanism, not every drug"),
+                B.Panel(B.pair(D.book(1.8), B.pic("outage"), h=2.6, w=3.6, buff=0.7), r"1996: a collection of failures"),
+                B.Panel(B.pair(B.pic("forest"), B.pic("links"), h=2.6, w=3.6, buff=0.7), r"check it across many trials"),
+                B.Panel(B.pair(B.pic("causal_graph"), B.say_("?", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"the surrogate itself wasn't randomized"),
+            ])
         self.clear_scene()

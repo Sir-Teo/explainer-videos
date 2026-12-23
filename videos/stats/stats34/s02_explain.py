@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats34.common import *  # noqa: F403
@@ -253,12 +256,6 @@ class Explain(StatsScene):
         self.clear_scene()
 
     def lesson(self):
-        rows = fit_rows(VGroup(
-            label(r"a good predictor is not an explanation", font_size=26, color=PREDC),
-            label(r"many models, \ one accuracy: \ the data do not choose between them", font_size=26, color=TREEC),
-            label(r"but prediction is a statistical problem too: \ it has estimands, \ errors, \ guarantees", font_size=26, color=CALC),
-            label(r"next: \ the forest as an estimator", font_size=26, color=GREY_A),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> So the first lesson: a good predictor is not an explanation. <bookmark mark='b'/> When "
             "many models predict equally well, the data simply do not choose between their stories. <bookmark mark='c'/> "
@@ -266,7 +263,10 @@ class Explain(StatsScene):
             "random variable; and we can ask for guarantees about it. <bookmark mark='d'/> We start with the forest "
             "itself."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("crystal"), B.say_(r"$\neq$", "#5AC8FA"), B.pic("light_bulb"), h=2.2, w=3.0, buff=0.6), r"a good predictor isn't an explanation"),
+                B.Panel(B.pair(B.pic("two_docs"), B.pic("two_docs"), D.scales(), h=2.2, w=3.0, buff=0.6), r"the data don't choose between stories"),
+                B.Panel(B.pair(D.gear(), B.pic("bell"), h=2.6, w=3.6, buff=0.7), r"but a predictor is an estimator, with an error"),
+                B.Panel(B.pair(B.pic("multiply_tree"), B.pic("multiply_tree"), h=2.6, w=3.6, buff=0.7), r"so start with the forest"),
+            ])
         self.clear_scene()

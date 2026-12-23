@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats38.common import *  # noqa: F403
@@ -191,12 +194,6 @@ class Spectra(StatsScene):
         self.clear_scene()
 
     def lesson(self):
-        rows = fit_rows(VGroup(
-            label(r"the spectrum and the ACF are one object in two bases", font_size=26, color=SPECC),
-            label(r"periodograms need smoothing; \ peaks need a null to be judged against", font_size=26, color=MISSC),
-            label(r"a random walk has no stationary spectrum; fractional long memory has an integrable pole", font_size=26, color=LMC),
-            label(r"next: \ the series with no mean to return to", font_size=26, color=GREY_A),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The spectrum and the autocorrelation function are one object, written in two bases."
             " <bookmark mark='b'/> Periodograms need smoothing, and an apparent peak needs a null spectrum to be "
@@ -205,7 +202,10 @@ class Spectra(StatsScene):
             "frequency response diverges at zero. Stationary fractional long memory has a pole there that can still "
             "be integrated. <bookmark mark='d'/> Next, the series with no mean to return to."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("spectrum"), B.say_(r"$=$", "#5AC8FA"), B.pic("wave"), h=2.2, w=3.0, buff=0.6), r"one object, seen two ways"),
+                B.Panel(B.pair(B.pic("spike"), B.say_("?", "#FF7A7A"), h=2.6, w=3.6, buff=0.7), r"a peak needs something to beat"),
+                B.Panel(B.pair(B.pic("random_walk"), B.pic("explosion"), h=2.6, w=3.6, buff=0.7), r"wandering piles up at zero"),
+                B.Panel(B.pair(B.pic("random_walk"), B.say_("?", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"next: no mean to return to"),
+            ])
         self.clear_scene()

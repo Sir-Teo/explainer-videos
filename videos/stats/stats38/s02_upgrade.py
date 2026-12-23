@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats38.common import *  # noqa: F403
@@ -104,12 +107,6 @@ class Upgrade(StatsScene):
 
     def plan(self):
         d = load("gallery")
-        rows = fit_rows(VGroup(
-            label(r"and a fifth departure: \ the series we care about may be hidden", font_size=26, color=STATEC),
-            label(r"we see a noisy measurement; \ the state underneath must be inferred", font_size=26),
-            label(r"the Kalman filter \ (chapters 7--9): \ Gaussian conditioning, \ one step at a time", font_size=26, color=TAUC),
-            label(r"first: \ look at a series one frequency at a time", font_size=26, color=SPECC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> There is a fifth departure. The series we care about may be hidden: a position, a level, "
             "a state of the economy. <bookmark mark='b'/> We see only noisy measurements, and the state underneath must be "
@@ -117,18 +114,15 @@ class Upgrade(StatsScene):
             "one step at a time. <bookmark mark='d'/> But first, a different way to look at any stationary series: one "
             "frequency at a time."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("latent"), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"the thing we want may be hidden"),
+                B.Panel(B.pair(D.satellite_dish(2.2), B.pic("wave"), h=2.6, w=3.6, buff=0.7), r"we see it through noise"),
+                B.Panel(B.pair(B.pic("target"), B.pic("repeat"), h=2.6, w=3.6, buff=0.7), r"Kalman: infer it, one step at a time"),
+                B.Panel(B.pic("spectrum"), r"but first: by frequency"),
+            ])
         self.clear_scene()
 
     def ergodic(self):
-        rows = fit_rows(VGroup(
-            label(r"we see one realization: \ one Nile, \ one DAX, \ one history", font_size=26, color=GREY_A),
-            label(r"ergodicity: \ time averages converge to the averages over realizations", font_size=26, color=TAUC),
-            label(r"mixing can ensure ergodicity; covariance decay alone ensures mean convergence", font_size=26, color=MISSC),
-            label(r"nonstationary models require their own limit conditions", font_size=26, color=BANDC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> One thing every time-series method assumes quietly. We observe one realization: one"
             " Nile, one stock index, one history. Probability talks about averages over many possible histories. "
@@ -140,7 +134,10 @@ class Upgrade(StatsScene):
             " in this part require different stationarity, ergodicity or nonstationary limit conditions. Leaving Part"
             " seventeen's world requires checking which conditions survive."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("river"), B.say_(r"1", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"we get one history"),
+                B.Panel(B.pair(B.pic("clock"), B.say_(r"$=$", "#FF7A7A"), B.people(5, "#FF7A7A"), B.say_("?", "#FF7A7A"), h=1.9, w=2.4), r"can time stand in for many worlds?"),
+                B.Panel(B.pair(B.crossed(B.pic("straight")), B.say_("?", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"slowly, or not at all, if memory is long"),
+                B.Panel(B.pair(B.pic("lock"), D.magnifier(), h=2.6, w=3.6, buff=0.7), r"so check which conditions survive"),
+            ])
         self.clear_scene()

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats37.common import *  # noqa: F403
@@ -28,13 +31,6 @@ class Weak(StatsScene):
     def one(self):
         d = load("iv")
         s = d["sample1"]
-        ar = d["ar"]
-        rows = fit_rows(VGroup(
-            label(r"one realistic study: \ 5,000 adults from the survey, \ quarter 1 as the instrument", font_size=26),
-            label(rf"first-stage $F$ = {s['F']:.1f}", font_size=26, color=IVC),
-            label(rf"2SLS: \ {s['beta']:.3f}, \ 90\% CI {s['ci'][0]:.3f} to {s['ci'][1]:.3f}", font_size=26, color=TAUC),
-            label(rf"OLS: \ {s['ols']:.3f}; \ the truth: \ {d['truth']:.3f}", font_size=26, color=GREY_A),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The full survey has two hundred thousand people. A realistic study might have five "
             "thousand. <bookmark mark='b'/> In one such sample, the first-stage F statistic, which measures how strongly the "
@@ -42,10 +38,12 @@ class Weak(StatsScene):
             + say(s["beta"], 3) + ", with an interval from about zero to " + say(s["ci"][1], 2) + ". <bookmark mark='d'/> "
             "Ordinary least squares says " + say(s["ols"], 2) + ". With an instrument this weak, can the interval be trusted?"
         ) as vo:
-            self.add(survey_tag())
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.people(5, "#5AC8FA"), B.say_(r"5{,}000", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"a study of realistic size"),
+                B.Panel(B.pair(B.pic("lever"), B.say_(rf"F = {s['F']:.1f}", "#FF7A7A"), h=2.6, w=3.6, buff=0.7), r"how hard the instrument pushes"),
+                B.Panel(B.row(B.named(B.pair(B.say_(rf"{s['beta']:.3f}", "#4CD98A")), r"two-stage", size=40), B.named(B.pair(B.say_(rf"{s['ci'][1]:.2f}", "#4CD98A")), r"upper end", size=40), buff=0.9), r"from almost zero to this"),
+                B.Panel(B.row(B.named(B.pair(B.say_(rf"{s['ols']:.2f}", "#B79CFF")), r"least squares", size=40), B.say_("?", "#B79CFF"), buff=0.9), r"can we trust that interval?"),
+            ])
         self.clear_scene()
 
     def spread(self):

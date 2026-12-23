@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.stats.stats35.common import *  # noqa: F403
 
 
@@ -103,12 +106,6 @@ class Estimands(StatsScene):
         self.clear_scene()
 
     def versions(self):
-        rows = fit_rows(VGroup(
-            label(r"`the effect of obesity on mortality': \ by diet? \ by surgery? \ by exercise? \ by disease?", font_size=26),
-            label(r"each intervention has its own potential outcomes, \ and its own effect", font_size=26, color=TAUC),
-            label(r"Hern\'an \& Taubman (2008): \ ill-defined interventions give ill-defined effects", font_size=26, color=GREY_A),
-            label(r"the remedy: \ name the trial you would run, \ even if you cannot", font_size=26, color=BANDC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Hidden versions matter most when the treatment is not something we do. What is the "
             "effect of obesity on mortality? Losing weight by diet, by surgery, by exercise and by illness are different "
@@ -117,9 +114,12 @@ class Estimands(StatsScene):
             "intervention is specified. <bookmark mark='d'/> The remedy, which Part 36 will turn into a method, is to name "
             "the trial you would run if you could: the target trial."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.burger(1.8), D.hospital(2.2), B.pic("dumbbell"), B.pic("cell_virus"), h=1.9, w=2.4), r"``the effect of obesity'': lost how?"),
+                B.Panel(B.pair(B.pic("two_paths"), B.pic("two_paths"), B.pic("two_paths"), h=2.2, w=3.0, buff=0.6), r"each way has an effect of its own"),
+                B.Panel(B.row(B.say_("?", "#4CD98A"), B.say_(r"2008", "#4CD98A"), B.named(B.pair(B.crossed(B.say_(r"1", "#4CD98A"))), r"answer", size=40), buff=0.9), r"no single answer until you say which"),
+                B.Panel(B.pair(B.pic("target"), B.pic("clipboard"), h=2.6, w=3.6, buff=0.7), r"name the trial you would run"),
+            ])
         self.clear_scene()
 
     def risk(self):

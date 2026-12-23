@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats33.common import *  # noqa: F403
@@ -27,12 +30,6 @@ class Forking(StatsScene):
         self.chapter(8, r"The garden of forking paths", r"Many analyses of one data set", lit=(2011,), part=PART, said="Chapter eight. The garden of forking paths.")
 
     def sixty_four(self):
-        rows = fit_rows(VGroup(
-            label(r"2011: \ Joseph Simmons, \ Leif Nelson \& Uri Simonsohn, \ `False-positive psychology'", font_size=24),
-            label(r"a real experiment: \ students listened to the Beatles' `When I'm Sixty-Four'", font_size=24),
-            label(r"result: \ they became 1.5 years younger, \ $p = 0.04$", font_size=24, color=FALSEC),
-            label(r"a deliberate demonstration using flexible analysis choices", font_size=24, color=SIGC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> In 2011 the psychologists Joseph Simmons, Leif Nelson and Uri Simonsohn published a"
             " paper called False-Positive Psychology. <bookmark mark='b'/> In a real experiment, students listened "
@@ -41,9 +38,12 @@ class Forking(StatsScene):
             "point oh four. <bookmark mark='d'/> An impossible result, constructed deliberately as a demonstration, "
             "by a handful of entirely common choices in the analysis, each reported as though it had been planned."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.book(1.8), B.say_(r"2011", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"False-Positive Psychology"),
+                B.Panel(B.pair(D.headset(2.0), D.note_glyph(1.4), h=2.6, w=3.6, buff=0.7), r"a real experiment, with a Beatles song"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"-1.5", "#4CD98A")), r"years of age", size=40), B.say_(r"$p = 0.04$", "#4CD98A"), buff=0.9), r"and they came out younger"),
+                B.Panel(B.pair(B.pic("two_paths"), B.pic("two_paths"), B.pic("mask"), h=2.2, w=3.0, buff=0.6), r"impossible, by ordinary choices"),
+            ])
         self.clear_scene()
 
     def garden(self):
@@ -175,12 +175,6 @@ class Forking(StatsScene):
         self.clear_scene()
 
     def multiverse(self):
-        rows = fit_rows(VGroup(
-            label(r"disclose every choice: \ Simmons et al.'s six rules for authors", font_size=26),
-            label(r"the multiverse analysis: \ run every reasonable path and show them all \ (Steegen et al. 2016)", font_size=26, color=BHC),
-            label(r"many analysts, \ one data set: \ 29 teams, \ odds ratios from 0.9 to 2.9 \ (Silberzahn et al. 2018)", font_size=26, color=SIGC),
-            label(r"or fix the path before seeing the data: \ chapter eleven", font_size=26, color=GREY_A),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Remedies follow from the diagnosis. Simmons and colleagues proposed simple rules: decide "
             "when to stop in advance, report every measure and condition, and show results with and without covariates and "
@@ -189,7 +183,10 @@ class Forking(StatsScene):
             "football referees give more red cards to dark-skinned players, their odds ratios ranged from point nine to "
             "two point nine. <bookmark mark='d'/> Or fix the path before seeing the data, as chapter eleven discusses."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("clipboard"), B.pic("lock"), h=2.6, w=3.6, buff=0.7), r"say when you'll stop; report it all"),
+                B.Panel(B.pair(B.pic("two_paths"), B.pic("two_paths"), B.pic("two_paths"), h=2.2, w=3.0, buff=0.6), r"or run every path, and show them"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"29", "#4CD98A")), r"teams", size=40), B.bars([(0.9, r"0.9", r"lowest", "#4CD98A"), (2.9, r"2.9", r"highest", "#B79CFF")], width=1.5, buff=1.6, size=48), buff=0.9), r"one question, many odds ratios"),
+                B.Panel(B.pair(B.pic("lock"), B.pic("two_paths"), h=2.6, w=3.6, buff=0.7), r"or choose the path first"),
+            ])
         self.clear_scene()

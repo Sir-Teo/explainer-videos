@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats37.common import *  # noqa: F403
@@ -56,12 +59,6 @@ class DiDInference(StatsScene):
         self.clear_scene()
 
     def bdm(self):
-        rows = fit_rows(VGroup(
-            label(r"Bertrand, \ Duflo \& Mullainathan (2004): \ women's wages in the Current Population Survey, \ 50 states", font_size=26, color=TAUC),
-            label(r"invent laws: \ pick states and years at random, \ and estimate the laws' effects by DiD", font_size=26),
-            label(r"the laws do not exist, \ so a 5\% test should reject 5\% of the time", font_size=26, color=BANDC),
-            label(r"with conventional standard errors it rejected about 45\% of the time", font_size=26, color=MISSC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> In 2004 Marianne Bertrand, Esther Duflo and Sendhil Mullainathan ran a devastating check, "
             "using wages of women in the Current Population Survey across fifty American states. <bookmark mark='b'/> They "
@@ -70,9 +67,12 @@ class DiDInference(StatsScene):
             "five percent test should have found an effect five percent of the time. <bookmark mark='d'/> With the "
             "conventional standard errors, it found one about forty-five percent of the time."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.coin_stack(4, 0.5), B.named(B.pair(B.say_(r"50", "#5AC8FA")), r"states", size=40), buff=0.9), r"women's wages, state by state"),
+                B.Panel(B.pair(D.gavel(), B.pic("mask"), B.pic("dice"), h=2.2, w=3.0, buff=0.6), r"laws that never happened"),
+                B.Panel(B.bars([(5, r"5\%", r"promised", "#4CD98A")], width=1.5, buff=1.6, size=48), r"so a fair test cries wolf one time in twenty"),
+                B.Panel(B.bars([(5, r"5\%", r"promised", "#B79CFF"), (45, r"45\%", r"found", "#FF9F43")], width=1.5, buff=1.6, size=48), r"and in practice, nearly half the time"),
+            ])
         self.clear_scene()
 
     def placebo(self):
@@ -114,12 +114,6 @@ class DiDInference(StatsScene):
         self.clear_scene()
 
     def fixes(self):
-        rows = fit_rows(VGroup(
-            label(r"cluster by the unit of treatment: \ the town, \ the state \ (Part 23)", font_size=26, color=BANDC),
-            label(r"or collapse each unit to one before and one after average", font_size=26, color=Y0C),
-            label(r"few treated clusters: \ the wild cluster bootstrap \ (Part 23), \ or randomization inference over placebo laws", font_size=26, color=TAUC),
-            label(r"one treated state: \ inference needs additional assumptions; \ chapter 11", font_size=26, color=MISSC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The fixes are the ones Part twenty-three introduced. Cluster the standard errors by"
             " the unit at which the policy was assigned: the town, or the state. <bookmark mark='b'/> Or collapse "
@@ -131,9 +125,12 @@ class DiDInference(StatsScene):
             "additional design or structural assumptions. Chapter eleven uses placebo comparisons, whose validity "
             "also needs justification."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.house(1.2), D.house(1.2), D.house(1.2), B.pic("links"), h=1.9, w=2.4), r"count towns, not people"),
+                B.Panel(B.pair(B.pic("two_docs"), B.say_(r"2", "#FF7A7A"), h=2.6, w=3.6, buff=0.7), r"or one number before, one after"),
+                B.Panel(B.pair(D.house(1.4), B.say_("?", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"few treated towns: take care"),
+                B.Panel(B.pair(B.say_(r"1", "#B79CFF"), B.pic("lock"), B.say_("?", "#B79CFF"), h=2.2, w=3.0, buff=0.6), r"only one? then assume, and say so"),
+            ])
         self.clear_scene()
 
     def board(self):

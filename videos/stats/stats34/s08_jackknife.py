@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats34.common import *  # noqa: F403
@@ -34,12 +37,6 @@ class Jackknife(StatsScene):
         self.chapter(7, r"Jackknife+ and CQR", r"Using all the data; \ bands that breathe", lit=(2021,), part=PART, said="Chapter seven. The jackknife plus, and conformalized quantile regression.")
 
     def waste(self):
-        rows = fit_rows(VGroup(
-            label(r"split conformal spends half the data on calibration", font_size=26),
-            label(r"full conformal: \ refit with each candidate $y$ added, \ keep those that conform", font_size=26, color=GREY_A),
-            label(r"exact, \ uses every case, \ but one refit per candidate per new point", font_size=26, color=GREY_A),
-            label(r"in between: \ leave-one-out", font_size=26, color=CALC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Split conformal has a cost: the model is trained on only part of the data, and the "
             "calibration cases are used for nothing else. With small data sets that hurts. <bookmark mark='b'/> Full "
@@ -49,9 +46,12 @@ class Jackknife(StatsScene):
             "new point, which is affordable only for special models such as ridge regression. <bookmark mark='d'/> The "
             "natural compromise is to leave one case out at a time."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("snip"), B.pic("two_docs"), h=2.6, w=3.6, buff=0.7), r"half the data does only one job"),
+                B.Panel(B.pair(D.person(2.2), B.say_(r"$+$", "#FF7A7A"), B.people(5, "#FF7A7A"), B.say_("?", "#FF7A7A"), h=1.9, w=2.4), r"full version: try every answer"),
+                B.Panel(B.pair(B.pic("repeat"), B.pic("clock"), B.crossed(D.gear()), h=2.2, w=3.0, buff=0.6), r"exact, but endless refits"),
+                B.Panel(B.pair(B.people(4, "#B79CFF"), B.say_(r"$+$", "#B79CFF"), D.person(2.2, color="#FFD166"), h=2.2, w=3.0, buff=0.6), r"compromise: leave out one at a time"),
+            ])
         self.clear_scene()
 
     def naive(self):

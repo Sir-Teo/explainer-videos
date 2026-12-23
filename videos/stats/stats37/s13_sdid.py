@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats37.common import *  # noqa: F403
@@ -152,12 +155,6 @@ class SDID(StatsScene):
         self.clear_scene()
 
     def lesson(self):
-        rows = fit_rows(VGroup(
-            label(r"in the paper's simulations, \ SDID was never far behind the better of the two, \ and often ahead", font_size=26, color=BANDC),
-            label(r"but with one treated state, \ every estimate is within two SEs of every other", font_size=26, color=MISSC),
-            label(r"point estimates suggest lower sales; \ 15--25 packs is not a confidence interval", font_size=26, color=TAUC),
-            label(r"next: \ panels with many treated units, \ and their fixed effects", font_size=26, color=GREY_A),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> In the paper's simulations, built on real panel data, synthetic DiD was rarely far "
             "behind the better of the other two and often ahead of both. <bookmark mark='b'/> But with one treated "
@@ -168,7 +165,10 @@ class SDID(StatsScene):
             "policies and spillovers. <bookmark mark='d'/> Next, panels with many units, and what their fixed effects"
             " do and do not remove."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("two_docs"), D.trophy(2.0), h=2.6, w=3.6, buff=0.7), r"near the best of both"),
+                B.Panel(B.pair(B.pic("bell"), B.pic("bell"), B.say_(r"1", "#FF7A7A"), h=2.2, w=3.0, buff=0.6), r"with one state, can't tell them apart"),
+                B.Panel(B.bars([(15, r"15", r"packs at least", "#4CD98A"), (25, r"25", r"at most", "#B79CFF")], width=1.5, buff=1.6, size=48), r"point estimates, not an interval"),
+                B.Panel(B.pair(B.pic("map_dots"), B.pic("calendar"), h=2.6, w=3.6, buff=0.7), r"next: many units, many years"),
+            ])
         self.clear_scene()

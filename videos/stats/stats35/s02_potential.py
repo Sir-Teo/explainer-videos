@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats35.common import *  # noqa: F403
@@ -27,12 +30,6 @@ class Potential(StatsScene):
         self.chapter(1, r"Potential outcomes", r"Two futures for every unit", lit=(1923, 1974), part=PART, said="Chapter one. Potential outcomes.")
 
     def history(self):
-        rows = fit_rows(VGroup(
-            label(r"Jerzy Neyman (1923): \ the yield plot $i$ \emph{would} give under each variety", font_size=26, color=Y0C),
-            label(r"written in Polish, \ for agricultural trials; \ translated only in 1990", font_size=26, color=GREY_A),
-            label(r"Donald Rubin (1974): \ the same idea for observational studies, \ and for people", font_size=26, color=Y1C),
-            label(r"Paul Holland (1986): \ `the Rubin causal model', \ and its fundamental problem", font_size=26, color=TAUC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The language comes from Jerzy Neyman's master's thesis of 1923. Writing about field "
             "trials, he imagined, for each plot of land, the yield it would give under each variety of seed, only one of "
@@ -41,9 +38,12 @@ class Potential(StatsScene):
             "observational studies and for people, <bookmark mark='d'/> and in 1986 Paul Holland named it the Rubin causal "
             "model and stated its central difficulty."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.field(4.0), B.pic("two_paths"), B.say_(r"1923", "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"each plot has a yield for every seed"),
+                B.Panel(B.pair(D.book(1.8), B.pic("hourglass"), B.say_(r"1990", "#FF7A7A"), h=2.2, w=3.0, buff=0.6), r"sixty-seven years, untranslated"),
+                B.Panel(B.pair(B.people(5, "#4CD98A"), B.say_(r"1974", "#4CD98A"), B.pic("two_paths"), h=2.2, w=3.0, buff=0.6), r"Rubin took it from fields to people"),
+                B.Panel(B.pair(D.book(1.8), B.say_("?", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"1986: a name, and its central difficulty"),
+            ])
         self.clear_scene()
 
     def define(self):

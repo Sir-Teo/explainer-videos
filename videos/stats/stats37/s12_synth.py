@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats37.common import *  # noqa: F403
@@ -32,12 +35,6 @@ class Synth(StatsScene):
         self.chapter(11, r"Synthetic control", r"One treated state, \ and a weighted mix of the others", lit=(2003, 2010), part=PART, said="Chapter eleven. The synthetic control.")
 
     def story(self):
-        rows = fit_rows(VGroup(
-            label(r"November 1988: \ California votes for Proposition 99", font_size=26, color=Y1C),
-            label(r"25 cents more tax on every pack from January 1989, \ spent on anti-smoking campaigns", font_size=26),
-            label(r"one treated state: \ which state, \ or which mix of states, \ is California without it?", font_size=26, color=TAUC),
-            label(r"Abadie \& Gardeazabal (2003), \ the Basque Country; \ Abadie, \ Diamond \& Hainmueller (2010), \ Prop 99", font_size=26, color=GREY_A),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> In November 1988, California's voters passed Proposition 99. <bookmark mark='b'/> From "
             "January 1989, every pack of cigarettes carried twenty-five cents more tax, and the money paid for anti-smoking "
@@ -47,9 +44,12 @@ class Synth(StatsScene):
             "Gardeazabal's answer, first used in 2003 for the economic cost of terrorism in the Basque Country, was to build "
             "one. Abadie, Alexis Diamond and Jens Hainmueller applied it to Proposition 99 in 2010."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.capitol(2.6), B.say_(r"1988", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"California votes"),
+                B.Panel(B.pair(D.cigarette_pack(1.6), B.say_(r"$+25$", "#FF7A7A"), D.coin(0.9), h=2.2, w=3.0, buff=0.6), r"every pack costs more: did it work?"),
+                B.Panel(B.pair(B.say_(r"1", "#4CD98A"), B.say_("?", "#4CD98A"), B.pic("map_dots"), h=2.2, w=3.0, buff=0.6), r"who is California without the law?"),
+                B.Panel(B.then(B.pair(B.pic("map_dots")), B.pair(D.capitol(2.2))), r"mix one from the other states"),
+            ])
         self.clear_scene()
 
     def average(self):
@@ -213,12 +213,6 @@ class Synth(StatsScene):
         self.clear_scene()
 
     def caveats(self):
-        rows = fit_rows(VGroup(
-            label(r"needs a long pre-period: \ a good fit over a few years can be luck", font_size=26, color=TAUC),
-            label(r"needs the treated unit inside the donors' range: \ no extrapolation", font_size=26, color=MISSC),
-            label(r"assumes no spillovers: \ smokers buying in Nevada would bias it", font_size=26, color=MISSC),
-            label(r"and still an assumption: \ that the mix tracking before would have tracked after", font_size=26, color=GREY_A),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The method's assumptions. It needs a long pre-period: a close fit over a few years can be "
             "luck, while one over nineteen years, through booms and recessions, is harder to fake. <bookmark mark='b'/> It "
@@ -227,7 +221,10 @@ class Synth(StatsScene):
             "cigarettes, Nevada's sales, and the synthetic California, would rise. <bookmark mark='d'/> And it still assumes "
             "that a mixture that tracked California before would have kept tracking it, without the law."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(B.named(B.pair(B.say_(r"19", "#5AC8FA")), r"years", size=40), B.pic("clock"), B.pic("shield_check"), buff=0.9), r"a long fit is hard to fake"),
+                B.Panel(B.pair(B.pic("outlier"), B.say_("?", "#FF7A7A"), h=2.6, w=3.6, buff=0.7), r"no mix can match an extreme"),
+                B.Panel(B.then(B.pair(D.car(2.6)), B.pair(D.cigarette_pack(1.5))), r"unless they shop next door"),
+                B.Panel(B.pair(B.pic("two_paths"), B.pic("lock"), h=2.6, w=3.6, buff=0.7), r"and the match must have lasted"),
+            ])
         self.clear_scene()

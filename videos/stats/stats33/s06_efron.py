@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats33.common import *  # noqa: F403
@@ -250,12 +253,6 @@ class Efron(StatsScene):
         self.clear_scene()
 
     def lesson(self):
-        rows = fit_rows(VGroup(
-            label(r"estimating a null from the center needs modeling assumptions", font_size=26, color=BHC),
-            label(r"local fdr estimates posterior null probabilities under a two-groups model", font_size=26),
-            label(r"model tail-area null probability averages local fdr in that tail", font_size=26, color=SIGC),
-            label(r"Part 25's borrowing of strength, \ for hypothesis testing", font_size=26, color=GREY_A),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> With thousands of parallel tests, the data can estimate their own null "
             "distribution. <bookmark mark='b'/> Under the two-groups model, local fdr estimates each gene’s posterior"
@@ -263,7 +260,10 @@ class Efron(StatsScene):
             "average of its local fdr in that tail. This is related to, but distinct from, finite-family FDR. "
             "<bookmark mark='d'/> It is Part 25's idea of borrowing strength, applied to testing."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.then(B.pair(B.pic("crowd_dots")), B.pair(B.pic("bell"))), r"thousands of tests reveal their own null"),
+                B.Panel(B.pair(B.pic("bell_shift"), Dot(radius=0.4, color="#FFD166"), h=2.6, w=3.6, buff=0.7), r"each gene's chance of being nothing"),
+                B.Panel(B.pair(B.pic("bell"), B.pic("crowd_dots"), h=2.6, w=3.6, buff=0.7), r"average it over a tail"),
+                B.Panel(B.pair(B.pic("links"), B.pic("hand"), h=2.6, w=3.6, buff=0.7), r"borrowed strength, for testing"),
+            ])
         self.clear_scene()

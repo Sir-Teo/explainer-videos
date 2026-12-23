@@ -29,12 +29,6 @@ class Smoking(StatsScene):
 
     def doll(self):
         d = load("smoking")
-        rows = fit_rows(VGroup(
-            label(r"Richard Doll \& Austin Bradford Hill (1950): \ patients in twenty London hospitals", font_size=26),
-            label(rf"men with lung cancer: \ {d['cases_smokers']} of {d['cases']} smokers", font_size=26, color=MISSC),
-            label(rf"men with other diseases: \ {d['controls_smokers']} of {d['controls']}", font_size=26, color=Y0C),
-            label(rf"odds ratio \ $\approx {d['odds_ratio']:.0f}$; \ and the risk rose with the amount smoked", font_size=26, color=TAUC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> In 1950 Richard Doll and Austin Bradford Hill interviewed patients in London hospitals, "
             "comparing those with lung cancer with patients admitted for other diseases. <bookmark mark='b'/> Of six hundred "
@@ -43,19 +37,15 @@ class Smoking(StatsScene):
             "difference was decisive: <bookmark mark='d'/> an odds ratio of about fourteen, and the risk climbed steadily "
             "with the amount smoked. Ernst Wynder and Evarts Graham published similar findings in America the same year."
         ) as vo:
-            self.add(historical_tag(r"Doll \& Hill, \ \emph{BMJ} (1950)"))
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.hospital(2.6), B.pic("speech"), B.say_(r"1950", "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"patients in London, asked about smoking"),
+                B.Panel(B.pair(B.donut(0.997, "#FF7A7A", says="647"), B.say_(r"$\mathrm{of}\ 649$", "#FF7A7A"), h=2.6, w=3.6, buff=0.7), r"with lung cancer: smokers"),
+                B.Panel(B.pair(B.donut(0.958, "#5AC8FA", says="622"), B.say_(r"$\mathrm{of}\ 649$", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"with other diseases: smokers"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"$14\times$", "#B79CFF")), r"the odds", size=40), B.pic("steps"), D.cigarette_pack(1.4), buff=0.9), r"and the risk climbed with the dose"),
+            ])
         self.clear_scene()
 
     def cohort(self):
-        rows = fit_rows(VGroup(
-            label(r"a case-control study could be biased by who is asked and how they remember", font_size=26, color=GREY_A),
-            label(r"so in 1951 Doll and Hill wrote to every doctor in Britain", font_size=26),
-            label(r"fifty-year analysis: \ 34,439 male British doctors", font_size=26, color=Y0C),
-            label(r"lung cancer deaths rose with cigarettes per day; \ stopping cut the risk", font_size=26, color=TAUC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> A comparison of hospital patients could be biased by who is admitted, who is asked,"
             " and how they remember their habits; Berkson's warning from chapter three applies. <bookmark mark='b'/> "
@@ -65,9 +55,12 @@ class Smoking(StatsScene):
             " lung cancer rose with the number of cigarettes smoked, and doctors who stopped had lower risks than "
             "those who continued."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.hospital(2.4), B.pic("speech"), B.say_("?", "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"memory and admission could mislead"),
+                B.Panel(B.pair(B.pic("envelope"), D.stethoscope(2.2), h=2.6, w=3.6, buff=0.7), r"1951: so write to every doctor"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"34{,}439", "#4CD98A")), r"doctors", size=40), B.named(B.pair(B.say_(r"50", "#4CD98A")), r"years", size=40), buff=0.9), r"and follow them"),
+                B.Panel(B.pair(B.pic("steps"), D.cigarette_pack(1.4), B.pic("door"), h=2.2, w=3.0, buff=0.6), r"more smoked, more died; those who quit did better"),
+            ])
         self.clear_scene()
 
     def fisher(self):
@@ -143,12 +136,6 @@ class Smoking(StatsScene):
         self.clear_scene()
 
     def lesson(self):
-        rows = fit_rows(VGroup(
-            label(r"harmful long-term smoking assignments are unethical; \ cessation trials are possible", font_size=26),
-            label(r"the case was made by triangulation: \ many designs, \ many populations, \ a sensitivity argument", font_size=26, color=TAUC),
-            label(r"1964: \ the US Surgeon General's report", font_size=26, color=BANDC),
-            label(r"next: \ when the treatment itself changes over time", font_size=26, color=GREY_A),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Assigning people to prolonged harmful smoking exposure is not an ethical way to "
             "establish this causal effect. Smoking-cessation interventions can, and do, use randomized trials. "
@@ -158,7 +145,10 @@ class Smoking(StatsScene):
             "concluded that cigarette smoking causes lung cancer. <bookmark mark='d'/> Next, treatments that are not "
             "a single decision but a sequence of them."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.crossed(B.pic("dice")), D.cigarette_pack(1.6), h=2.6, w=3.6, buff=0.7), r"nobody may be assigned to smoke"),
+                B.Panel(B.pair(B.pic("forest"), B.pic("two_crowds"), B.pic("steps"), B.pic("door"), h=1.9, w=2.4), r"so the case was built from many sides"),
+                B.Panel(B.pair(B.say_(r"1964", "#4CD98A"), D.capitol(2.6), h=2.6, w=3.6, buff=0.7), r"smoking causes lung cancer"),
+                B.Panel(B.pair(B.pic("calendar"), B.pic("two_paths"), h=2.6, w=3.6, buff=0.7), r"next: decisions that come in sequence"),
+            ])
         self.clear_scene()

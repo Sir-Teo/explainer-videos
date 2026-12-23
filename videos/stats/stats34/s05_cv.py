@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats34.common import *  # noqa: F403
@@ -255,12 +258,6 @@ class CV(StatsScene):
                    [("b", [0])])
 
     def lesson(self):
-        rows = fit_rows(VGroup(
-            label(r"cross-validation targets fold-training performance; \ full-fit conditional error is a different target", font_size=26, color=CALC),
-            label(r"naive independent-loss errors can understate uncertainty", font_size=26, color=MISSC),
-            label(r"tune inside, \ assess outside", font_size=26, color=TREEC),
-            label(r"next: \ can a predicted probability be taken at its word?", font_size=26, color=GREY_A),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Cross-validation targets average performance at the fold training size, and need "
             "not closely track the conditional error of the full-data fit. <bookmark mark='b'/> The naive "
@@ -269,7 +266,10 @@ class CV(StatsScene):
             "mark='d'/> Next, a different kind of honesty: when a model says seventy percent, does it mean seventy "
             "percent?"
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("snip"), B.pic("target"), B.say_("?", "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"it scores the method, not your model"),
+                B.Panel(B.pair(B.pic("bell"), B.crossed(B.pic("shield_check")), h=2.6, w=3.6, buff=0.7), r"its usual error bar is too short"),
+                B.Panel(B.pair(B.pic("lock"), B.pic("two_docs"), h=2.6, w=3.6, buff=0.7), r"judge every choice outside it"),
+                B.Panel(B.pair(B.say_(r"$70\%$", "#B79CFF"), B.say_("?", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"when it says seventy, is it seventy?"),
+            ])
         self.clear_scene()

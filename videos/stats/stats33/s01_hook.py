@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats33.common import *  # noqa: F403
@@ -189,12 +192,6 @@ class Hook(StatsScene):
         self.clear_scene()
 
     def lesson(self):
-        rows = fit_rows(VGroup(
-            label(r"genomics: \ 20{,}000 genes; \ imaging: \ 100{,}000 voxels; \ A/B testing: \ dozens of metrics", font_size=26),
-            label(r"and quietly: \ many analyses of one data set", font_size=26, color=FALSEC),
-            label(r"which discoveries are real?", font_size=26, color=SIGC),
-            label(r"and what does `real' even mean for a list of thousands?", font_size=26, color=BHC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Modern science asks thousands of questions at once: twenty thousand genes, a hundred "
             "thousand voxels, dozens of metrics in every online experiment. <bookmark mark='b'/> And quietly, many analyses "
@@ -202,7 +199,10 @@ class Hook(StatsScene):
             "of the questions, which answers are real? <bookmark mark='d'/> And what should we even promise about a list of "
             "thousands of discoveries? This part changes what error control means."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("helix"), B.pic("brain"), D.web_page(2.4), B.say_(r"20{,}000", "#5AC8FA"), h=1.9, w=2.4), r"thousands of questions at once"),
+                B.Panel(B.pair(D.gear(), D.gear(), D.gear(), B.pic("two_docs"), h=1.9, w=2.4), r"or many analyses of one data set"),
+                B.Panel(B.pair(B.pic("dice"), B.pic("shield_check"), B.say_("?", "#4CD98A"), h=2.2, w=3.0, buff=0.6), r"which answers are real?"),
+                B.Panel(B.pair(B.pic("clipboard"), B.pic("lock"), B.say_("?", "#B79CFF"), h=2.2, w=3.0, buff=0.6), r"and what can we promise about the list?"),
+            ])
         self.clear_scene()

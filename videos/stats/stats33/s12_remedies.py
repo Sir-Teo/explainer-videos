@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.stats.stats33.common import *  # noqa: F403
 
 
@@ -24,12 +27,6 @@ class Remedies(StatsScene):
         self.chapter(11, r"Remedies argued", r"What should change, \ and who disagrees", lit=(2016,), part=PART, said="Chapter eleven. Remedies, argued.")
 
     def prereg(self):
-        rows = fit_rows(VGroup(
-            label(r"preregistration: \ hypotheses, \ outcomes, \ sample size and analysis, \ fixed in advance", font_size=26, color=BHC),
-            label(r"ICMJE publication policy: prospective registration since 2005 \ (ICMJE; \ ClinicalTrials.gov)", font_size=26),
-            label(r"Kaplan \& Irvin (2015): \ NHLBI trials with a positive primary outcome fell from 57\% to 8\% after 2000", font_size=26, color=SIGC),
-            label(r"it closes the garden of forking paths; \ exploratory analysis stays allowed, \ labelled", font_size=26, color=GREY_A),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The first remedy is preregistration: write down the hypotheses, outcomes, sample "
             "size and analysis plan before collecting the data. <bookmark mark='b'/> Since 2005, ICMJE journals have "
@@ -41,18 +38,15 @@ class Remedies(StatsScene):
             "detailed, adhered-to plan limits undisclosed flexibility; exploratory analysis remains allowed, as long "
             "as it is labelled as such."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("lock"), B.pic("clipboard"), h=2.6, w=3.6, buff=0.7), r"write the plan before the data"),
+                B.Panel(B.pair(D.newspaper(2.4), B.say_(r"2005", "#FF7A7A"), h=2.6, w=3.6, buff=0.7), r"journals began to require it"),
+                B.Panel(B.bars([(57, r"57\%", r"before 2000", "#4CD98A"), (8, r"8\%", r"after", "#B79CFF")], width=1.5, buff=1.6, size=48), r"big heart trials showing a benefit"),
+                B.Panel(B.pair(B.pic("clipboard"), B.pic("compass"), h=2.6, w=3.6, buff=0.7), r"not proof, but a plan limits wandering"),
+            ])
         self.clear_scene()
 
     def registered(self):
-        rows = fit_rows(VGroup(
-            label(r"registered reports \ (Chambers 2013): \ peer review before the results exist", font_size=26, color=BHC),
-            label(r"the journal commits to publish whatever the outcome", font_size=26),
-            label(r"Scheel et al. (2021): \ 44\% positive results, \ against 96\% in the standard literature", font_size=26, color=SIGC),
-            label(r"reduces publication decisions based on the results", font_size=26, color=TRUEC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Registered reports, championed by Chris Chambers from 2013, go further: the study "
             "is peer reviewed on its question and methods before any results exist, <bookmark mark='b'/> and the "
@@ -62,9 +56,12 @@ class Remedies(StatsScene):
             "comparable standard papers. <bookmark mark='d'/> Acceptance based on the question and protocol reduces "
             "results-dependent publication, although attrition and reporting still matter."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("clipboard"), B.pic("shield_check"), B.pic("hourglass"), h=2.2, w=3.0, buff=0.6), r"reviewed before there are results"),
+                B.Panel(B.pair(B.pic("envelope"), B.pic("lock"), h=2.6, w=3.6, buff=0.7), r"accepted in principle"),
+                B.Panel(B.bars([(96, r"96\%", r"ordinary papers", "#4CD98A"), (44, r"44\%", r"registered", "#B79CFF")], width=1.5, buff=1.6, size=48), r"first hypothesis supported"),
+                B.Panel(B.pair(B.pic("light_bulb"), D.scales(), h=2.6, w=3.6, buff=0.7), r"judged on the question, not the answer"),
+            ])
         self.clear_scene()
 
     def alpha005(self):
@@ -97,12 +94,6 @@ class Remedies(StatsScene):
         self.clear_scene()
 
     def abandon(self):
-        rows = fit_rows(VGroup(
-            label(r"McShane, \ Gal, \ Gelman, \ Robert \& Tackett (2019): \ abandon statistical significance", font_size=26),
-            label(r"Amrhein, \ Greenland \& McShane in \emph{Nature} (2019), \ with 800 signatories", font_size=26, color=SIGC),
-            label(r"report estimates and intervals; \ treat $p$ as continuous; \ no bright lines", font_size=26, color=BHC),
-            label(r"critics: \ decisions are binary anyway; \ thresholds discipline the hopeful", font_size=26, color=FALSEC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Others want no line at all. Blakeley McShane, Andrew Gelman and colleagues argued in 2019 "
             "for abandoning statistical significance, <bookmark mark='b'/> and Valentin Amrhein, Sander Greenland and "
@@ -111,9 +102,12 @@ class Remedies(StatsScene):
             "<bookmark mark='d'/> Critics answer that many decisions are binary whatever we call them, and that a threshold "
             "fixed in advance disciplines the hopeful. The debate is not settled."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(Line([0, -1.2, 0], [0, 1.2, 0], color="#FFD166", stroke_width=16), B.crossed(B.say_(r"0.05", "#5AC8FA")), h=2.6, w=3.6, buff=0.7), r"some want no line at all"),
+                B.Panel(B.row(B.pic("quill"), B.named(B.pair(B.say_(r"800", "#FF7A7A")), r"signatures", size=40), buff=0.9), r"2019: in Nature"),
+                B.Panel(B.pair(B.pic("bell"), B.pic("ruler"), h=2.6, w=3.6, buff=0.7), r"show the estimate, and its interval"),
+                B.Panel(B.pair(B.pic("two_chairs"), B.pic("two_paths"), h=2.6, w=3.6, buff=0.7), r"but decisions are yes or no: still argued"),
+            ])
         self.clear_scene()
 
     def asa(self):
@@ -139,17 +133,6 @@ class Remedies(StatsScene):
         self.clear_scene()
 
     def position(self):
-        heading = label(r"Count the questions; report the uncertainty", font_size=36).move_to([0, 3.3, 0])
-        if heading.width > 12.5:
-            heading.width = 12.5
-        self.add(heading)
-        rows = fit_rows(VGroup(
-            label(r"this course's position", font_size=28),
-            label(r"count your questions, \ including the analyses you did not report", font_size=26, color=BHC),
-            label(r"control an error rate that matches the use: \ FWER to confirm, \ FDR to discover", font_size=26, color=SIGC),
-            label(r"report estimates with honest intervals, \ and register what you can", font_size=26, color=TRUEC),
-            label(r"evidence you can check at every look: \ e-values, \ Part 58", font_size=26, color=GREY_A),
-        ), 12.4, 0.55, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> This course's position, for what it is worth. <bookmark mark='b'/> Count your questions, "
             "including the analyses you tried and did not report. <bookmark mark='c'/> Control an error rate that matches "
@@ -157,9 +140,13 @@ class Remedies(StatsScene):
             "intervals, and register what you can. <bookmark mark='e'/> And for evidence that stays valid however often you "
             "look, Part 58 builds e-values."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("hand"), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"where this course stands"),
+                B.Panel(B.pair(D.calculator(1.8), B.pic("two_paths"), h=2.6, w=3.6, buff=0.7), r"count every question you asked"),
+                B.Panel(B.row(B.named(B.pair(B.pic("lock")), r"to confirm", size=40), B.named(B.pair(B.pic("compass")), r"to explore", size=40), buff=0.9), r"match the promise to the use"),
+                B.Panel(B.pair(B.pic("bell"), B.pic("clipboard"), h=2.6, w=3.6, buff=0.7), r"honest intervals, registered plans"),
+                B.Panel(B.pair(B.pic("eye"), B.pic("repeat"), h=2.6, w=3.6, buff=0.7), r"and to look often: Part 58"),
+            ])
         self.clear_scene()
 
     def bayes(self):

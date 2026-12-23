@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats34.common import *  # noqa: F403
@@ -98,12 +101,6 @@ class Hook(StatsScene):
         self.clear_scene()
 
     def lessons(self):
-        rows = fit_rows(VGroup(
-            label(r"\textbf{Rashomon}: \ many different models predict equally well", font_size=26, color=TREEC),
-            label(r"\textbf{Occam}: \ simplicity and accuracy can trade off", font_size=26, color=BOOSTC),
-            label(r"\textbf{Bellman}: \ more features can be a blessing, \ not a curse", font_size=26, color=PREDC),
-            label(r"his examples: \ forests beat logistic regression on medical data", font_size=26, color=GREY_A),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> He named three lessons. The Rashomon effect, after Kurosawa's film in which four "
             "witnesses tell four different stories of one crime: many quite different models fit the data equally "
@@ -114,9 +111,12 @@ class Hook(StatsScene):
             " mark='d'/> His examples were medical: on a hepatitis survival data set and others, random forests, "
             "which he had just invented, beat logistic regression."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.film_roll(), B.people(4, "#5AC8FA"), B.say_("?", "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"Rashomon: many stories fit"),
+                B.Panel(B.row(B.named(B.pair(B.pic("map_dots")), r"accurate", size=40), B.say_(r"or", "#FF7A7A"), B.named(B.pair(B.pic("straight")), r"simple", size=40), B.say_("?", "#FF7A7A"), buff=0.9), r"Occam's dilemma"),
+                B.Panel(B.pair(B.pic("growth_line"), B.pic("hues"), h=2.6, w=3.6, buff=0.7), r"more features can be a blessing"),
+                B.Panel(B.pair(D.hospital(2.4), B.pic("multiply_tree"), B.pic("shield_check"), h=2.2, w=3.0, buff=0.6), r"his example: a forest won"),
+            ])
         self.clear_scene()
 
     def replies(self):
@@ -151,12 +151,6 @@ class Hook(StatsScene):
         self.clear_scene()
 
     def since(self):
-        rows = fit_rows(VGroup(
-            label(r"2009: \ the Netflix Prize, \ won by a blend of hundreds of models", font_size=26),
-            label(r"2012: \ deep networks win the ImageNet competition", font_size=26),
-            label(r"tabular data: \ boosted trees performed strongly in this benchmark (Grinsztajn et al. 2022)", font_size=26, color=BOOSTC),
-            label(r"the algorithms won prediction; \ statistics was asked a new question", font_size=26, color=CALC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> In the twenty-five years since, prediction contests went Breiman's way. The Netflix"
             " Prize in 2009 was won by a large blend of models. <bookmark mark='b'/> In 2012 a deep convolutional "
@@ -166,9 +160,12 @@ class Hook(StatsScene):
             " algorithms won prediction. But that left statistics with a new question, and it is the question of this"
             " part."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.film_roll(), D.trophy(2.0), B.say_(r"2009", "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"the Netflix Prize, won by a blend"),
+                B.Panel(B.pair(B.pic("eye"), B.pic("robot_head"), B.say_(r"2012", "#FF7A7A"), h=2.2, w=3.0, buff=0.6), r"then vision, speech and language"),
+                B.Panel(B.pair(B.table_(2.4, 1.8), B.pic("multiply_tree"), h=2.6, w=3.6, buff=0.7), r"on tables, boosted trees still win"),
+                B.Panel(B.pair(D.trophy(2.0), B.say_("?", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"they win prediction; so what's left for statistics?"),
+            ])
         self.clear_scene()
 
     def question(self):

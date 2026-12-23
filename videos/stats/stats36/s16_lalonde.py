@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats36.common import *  # noqa: F403
@@ -147,12 +150,6 @@ class LaLonde(StatsScene):
         self.clear_scene()
 
     def lessons(self):
-        rows = fit_rows(VGroup(
-            label(r"1. \ overlap first: \ look at the propensity scores before estimating anything", font_size=26, color=PSC),
-            label(r"2. \ pre-treatment outcomes are the most important covariates", font_size=26, color=TAUC),
-            label(r"3. \ overlap helps; \ it does not remove model error or hidden confounding", font_size=26, color=BANDC),
-            label(r"4. \ unconfoundedness is a substantive claim: \ test what can be tested, \ bound the rest", font_size=26, color=MISSC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The lessons that forty years of re-analysis drew. First, check overlap before "
             "estimating anything: most of the survey men should never have been in the comparison. <bookmark "
@@ -163,7 +160,10 @@ class LaLonde(StatsScene):
             "unconfoundedness is a claim about the world: test what can be tested, with placebos, and bound the rest,"
             " with sensitivity analysis."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("two_crowds"), D.magnifier(), h=2.6, w=3.6, buff=0.7), r"one: check the overlap first"),
+                B.Panel(B.pair(D.coin_stack(4, 0.5), B.pic("clock"), h=2.6, w=3.6, buff=0.7), r"two: past earnings matter most"),
+                B.Panel(B.pair(B.pic("venn"), B.say_("?", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"three: overlap helps, but guarantees nothing"),
+                B.Panel(B.pair(B.pic("lock"), D.flask(), B.pic("lever"), h=2.2, w=3.0, buff=0.6), r"four: test what you can, bound the rest"),
+            ])
         self.clear_scene()

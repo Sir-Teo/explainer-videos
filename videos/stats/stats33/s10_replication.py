@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from explainer.stats.kit.multiple import ppv
 from videos.stats.stats33.common import *  # noqa: F403
 
@@ -30,12 +33,6 @@ class Replication(StatsScene):
         self.chapter(9, r"Replication", r"How many published findings are true?", lit=(2005, 2015), part=PART, said="Chapter nine. Replication.")
 
     def ioannidis(self):
-        rows = fit_rows(VGroup(
-            label(r"2005: \ John Ioannidis, \ `Why most published research findings are false'", font_size=26),
-            label(r"a calculation, \ not a measurement", font_size=26, color=GREY_A),
-            label(r"an influential analysis of priors, power and bias", font_size=26, color=SIGC),
-            label(r"its logic is Bayes's rule \ and this part's multiple comparisons", font_size=26, color=BHC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> In 2005 the physician and epidemiologist John Ioannidis published an essay with a "
             "provocative title: Why Most Published Research Findings Are False. <bookmark mark='b'/> It was a "
@@ -43,9 +40,12 @@ class Replication(StatsScene):
             "plausibility and power affect positive findings. <bookmark mark='d'/> Its logic is Bayes's rule, Part "
             "15, applied to the stream of hypotheses a field tests."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.newspaper(2.4), B.say_(r"2005", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"``most published findings are false''"),
+                B.Panel(B.pair(D.calculator(1.8), B.say_(r"$\neq$", "#FF7A7A"), B.pic("ruler"), h=2.2, w=3.0, buff=0.6), r"a calculation, not a measurement"),
+                B.Panel(B.pair(B.pic("dumbbell"), B.pic("dice"), h=2.6, w=3.6, buff=0.7), r"how likely, and how well tested?"),
+                B.Panel(B.say_(r"$P(H \mid D)$", "#B79CFF"), r"Bayes's rule, for a whole field"),
+            ])
         self.clear_scene()
 
     def derive(self):
@@ -129,13 +129,6 @@ class Replication(StatsScene):
         self.clear_scene()
 
     def others(self):
-        rows = fit_rows(VGroup(
-            label(r"Camerer et al. (2018): \ 21 social-science experiments in \emph{Nature} and \emph{Science}: \ 13 replicated", font_size=24),
-            label(r"replication effect sizes about half the originals", font_size=24, color=FALSEC),
-            label(r"Camerer et al. (2016), \ economics: \ 11 of 18", font_size=24),
-            label(r"prediction markets of researchers guessed which would replicate, \ well", font_size=24, color=SIGC),
-            label(r"cancer biology \ (Errington et al. 2021): \ 50 experiments, \ median effect 85\% smaller", font_size=24, color=FALSEC),
-        ), 12.4, 0.55, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Other fields followed. Colin Camerer and colleagues replicated twenty-one "
             "social-science experiments published in Nature and Science between 2010 and 2015; thirteen replicated, "
@@ -145,18 +138,16 @@ class Replication(StatsScene):
             "information. <bookmark mark='e'/> In preclinical cancer biology, the median replication effect across "
             "fifty experiments was eighty-five percent smaller."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.bars([(21, r"21", r"redone", "#5AC8FA"), (13, r"13", r"replicated", "#FF7A7A")], width=1.5, buff=1.6, size=48), r"Nature and Science, 2010 to 2015"),
+                B.Panel(B.bars([(1, r"1.0", r"before", "#FF7A7A"), (0.5, r"0.5", r"after", "#4CD98A")], width=1.5, buff=1.6, size=48), r"effects: about half the size"),
+                B.Panel(B.bars([(18, r"18", r"redone", "#4CD98A"), (11, r"11", r"replicated", "#B79CFF")], width=1.5, buff=1.6, size=48), r"experimental economics"),
+                B.Panel(B.pair(B.pic("crystal"), B.people(5, "#B79CFF"), B.pic("shield_check"), h=2.2, w=3.0, buff=0.6), r"researchers could guess which"),
+                B.Panel(B.bars([(1, r"1.0", r"before", "#FF9F43"), (0.15, r"0.15", r"after", "#48D6C8")], width=1.5, buff=1.6, size=48), r"cancer biology: far smaller"),
+            ])
         self.clear_scene()
 
     def reading(self):
-        rows = fit_rows(VGroup(
-            label(r"a failed replication does not prove the original false", font_size=26),
-            label(r"but shrinking effect sizes are what selection predicts: \ the winner's curse", font_size=26, color=FALSEC),
-            label(r"significance filters exaggerate: \ `type M' errors \ (Gelman \& Carlin 2014)", font_size=26, color=SIGC),
-            label(r"the cure is in design and reporting, \ not just in thresholds", font_size=26, color=BHC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> How to read this. A single failed replication does not prove the original false; both are "
             "noisy. <bookmark mark='b'/> But effect sizes that shrink on replication are exactly what selection predicts: "
@@ -164,9 +155,12 @@ class Replication(StatsScene):
             "magnitude: when power is low, the significant estimates are the exaggerated ones. <bookmark mark='d'/> The "
             "cures lie in design and reporting, the subject of the next two chapters."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.crossed(B.pic("repeat")), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"one failure proves little"),
+                B.Panel(B.pair(B.pic("blow_up"), B.pic("decay"), h=2.6, w=3.6, buff=0.7), r"but shrinking is what selection predicts"),
+                B.Panel(B.pair(B.crossed(B.pic("dumbbell")), D.magnifier(), h=2.6, w=3.6, buff=0.7), r"low power exaggerates"),
+                B.Panel(B.pair(D.blueprint(), D.newspaper(2.4), h=2.6, w=3.6, buff=0.7), r"the cure: design, and reporting"),
+            ])
         self.clear_scene()
 
     def power(self):

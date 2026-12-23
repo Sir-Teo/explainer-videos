@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats37.common import *  # noqa: F403
@@ -117,19 +120,6 @@ class Hook(StatsScene):
         self.clear_scene()
 
     def grand(self):
-        quote = VGroup(
-            label(r"\emph{``No fewer than three hundred thousand people of both sexes, of every age and occupation,}", font_size=26, color=GREY_A),
-            label(r"\emph{and of every rank and station, \ldots \ were divided into two groups without their choice,}", font_size=26, color=GREY_A),
-            label(r"\emph{and in most cases, without their knowledge.''}", font_size=26, color=GREY_A),
-        ).arrange(DOWN, buff=0.18)
-        if quote.width > 12.0:
-            quote.width = 12.0
-        quote.move_to([0, 1.7, 0])
-        rows = fit_rows(VGroup(
-            label(r"nobody flipped a coin: \ Snow argued that the pipe history made neighbouring groups comparable", font_size=26, color=TAUC),
-            label(r"a natural experiment: \ treatment as good as random, \ found rather than made", font_size=26, color=BANDC),
-            label(r"it convinced almost no one at the time: \ the sewers were rebuilt for the smell", font_size=26, color=MISSC),
-        ), 12.4, 0.5, [0, -1.0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Snow saw what kind of evidence this was. \"No fewer than three hundred thousand "
             "people of both sexes, of every age and occupation, and of every rank and station, were divided into two "
@@ -140,22 +130,15 @@ class Hook(StatsScene):
             "than made. <bookmark mark='d'/> It convinced almost no one at the time. London did rebuild its sewers, "
             "after the Great Stink of 1858, but to remove the smell."
         ) as vo:
-            self.add(snow_tag())
-            vo.wait_until("a")
-            self.play(FadeIn(quote))
-            for k, m_ in enumerate("bcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(B.named(B.pair(B.say_(r"300{,}000", "#5AC8FA")), r"people", size=40), B.pic("two_crowds"), buff=0.9), r"``divided without their choice''"),
+                B.Panel(B.pair(B.crossed(D.coin(1.0)), B.pic("pipeline"), h=2.6, w=3.6, buff=0.7), r"no coin: the pipes had done it"),
+                B.Panel(B.pair(B.pic("map_dots"), D.magnifier(), h=2.6, w=3.6, buff=0.7), r"a natural experiment is found, not made"),
+                B.Panel(B.pair(D.drop(1.8), B.pic("hourglass"), h=2.6, w=3.6, buff=0.7), r"few believed him; the sewers came for the smell"),
+            ])
         self.clear_scene()
 
     def question(self):
-        rows = fit_rows(VGroup(
-            label(r"Part 36: \ measure every confounder, \ and say how wrong you might be", font_size=26, color=GREY_A),
-            label(r"here: \ find a piece of the world that was randomized by accident", font_size=26, color=TAUC),
-            label(r"a lottery or a birthday that nudges treatment: \ an instrument", font_size=26, color=IVC),
-            label(r"a rule with a cutoff: \ a discontinuity", font_size=26, color=CUTC),
-            label(r"a policy that starts in some places and not others: \ differences-in-differences", font_size=26, color=Y0C),
-        ), 12.4, 0.5, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Part thirty-six adjusted for measured confounders, and asked how wrong an unmeasured one "
             "could make us. <bookmark mark='b'/> This part looks instead for a piece of the world that was randomized by "
@@ -164,7 +147,11 @@ class Hook(StatsScene):
             "a discontinuity. <bookmark mark='e'/> A policy that starts in some places and not others: "
             "differences-in-differences, and its descendants."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("eye_crossed"), B.pic("ruler"), h=2.6, w=3.6, buff=0.7), r"the last part: what if something's unmeasured?"),
+                B.Panel(B.pair(D.magnifier(), B.pic("dice"), h=2.6, w=3.6, buff=0.7), r"this one: look for accidents"),
+                B.Panel(B.then(B.pair(B.pic("urn_balls"), B.pic("calendar")), B.pair(B.people(5, "#4CD98A"))), r"a lottery that nudges: an instrument"),
+                B.Panel(B.pair(B.say_(r"60", "#B79CFF"), B.pic("steps"), h=2.6, w=3.6, buff=0.7), r"a rule with a line: a discontinuity"),
+                B.Panel(B.pair(B.pic("map_dots"), B.pic("clock"), h=2.6, w=3.6, buff=0.7), r"here first, there later: differences in differences"),
+            ])
         self.clear_scene()

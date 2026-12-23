@@ -99,12 +99,6 @@ class Hook(StatsScene):
         self.clear_scene()
 
     def why(self):
-        rows = fit_rows(VGroup(
-            label(r"who consents? \ wealthier, \ better-educated families", font_size=26),
-            label(r"polio was a disease of hygiene: \ cleaner homes, \ later exposure, \ worse infections", font_size=26, color=MISSC),
-            label(r"so the consenting second-graders were \emph{more} at risk than the controls", font_size=26, color=MISSC),
-            label(r"in the randomized areas, \ refusers: \ 46, \ not 71", font_size=26, color=BANDC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Why the difference? Consent was not random. The families who volunteered their "
             "children were, on average, wealthier and better educated. <bookmark mark='b'/> And polio was, "
@@ -116,18 +110,15 @@ class Hook(StatsScene):
             "forty-six cases per hundred thousand, far fewer than the seventy-one among the consenting children who "
             "got placebo."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.house(1.6), D.coin_stack(5, 0.5), B.pic("quill"), h=2.2, w=3.0, buff=0.6), r"who says yes? wealthier families"),
+                B.Panel(B.pair(D.soap(1.8), B.pic("cradle"), B.pic("cell_virus"), h=2.2, w=3.0, buff=0.6), r"clean homes met polio later, and worse"),
+                B.Panel(B.row(B.named(B.pair(D.house(1.4)), r"at most risk", size=40), B.say_(r"$\neq$", "#4CD98A"), B.named(B.pair(B.people(5, "#4CD98A")), r"everyone", size=40), buff=0.9), r"two different kinds of family"),
+                B.Panel(B.bars([(46, r"46", r"refused", "#B79CFF"), (71, r"71", r"said yes: placebo", "#FF9F43")], width=1.5, buff=1.6, size=48), r"cases per 100,000, and neither had the vaccine"),
+            ])
         self.clear_scene()
 
     def blind(self):
-        rows = fit_rows(VGroup(
-            label(r"diagnosis of mild polio was a judgement call", font_size=26),
-            label(r"a doctor who knows the child was vaccinated may call it something else", font_size=26, color=MISSC),
-            label(r"the placebo and the blinding removed that path too", font_size=26, color=BANDC),
-            label(r"April 12, 1955: \ `safe, effective and potent'", font_size=26, color=TAUC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> There was a second problem. Many cases of polio were mild, and the diagnosis was a "
             "judgement. <bookmark mark='b'/> A doctor who knew that a child had been vaccinated might be readier to call "
@@ -136,18 +127,15 @@ class Hook(StatsScene):
             "vaccine was safe, effective and potent. The randomized half of the trial is the part that statisticians still "
             "cite."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.stethoscope(2.2), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"mild polio was a judgement call"),
+                B.Panel(B.then(B.pair(D.vial(2.0)), B.pair(D.stethoscope(2.0), B.pic("mask"))), r"knowing who had the vaccine bends it"),
+                B.Panel(B.pair(B.pic("eye_crossed"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"so nobody was told"),
+                B.Panel(B.pair(B.say_(r"1955", "#B79CFF"), D.newspaper(2.4), h=2.6, w=3.6, buff=0.7), r"safe, effective, and potent"),
+            ])
         self.clear_scene()
 
     def question(self):
-        rows = fit_rows(VGroup(
-            label(r"`the vaccine prevented 43 cases per 100,000': \ compared with what?", font_size=26),
-            label(r"with what would have happened to the \emph{same} children without it", font_size=26, color=TAUC),
-            label(r"which no one can observe", font_size=26, color=MISSC),
-            label(r"randomization lets us estimate it anyway: \ this part says exactly how, \ and when it fails", font_size=26, color=BANDC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> But what does it mean to say the vaccine prevented forty-three cases per hundred "
             "thousand? <bookmark mark='b'/> It means: compared with what would have happened to the same children without "
@@ -155,7 +143,10 @@ class Hook(StatsScene):
             "<bookmark mark='d'/> Randomization lets us estimate it anyway. This part makes that precise, with the language "
             "of potential outcomes, and then follows experiments into the places where they become difficult."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("shield_check"), B.say_(r"43", "#5AC8FA"), B.say_("?", "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"prevented 43: compared with what?"),
+                B.Panel(B.pair(B.pic("two_paths"), B.pic("cradle"), h=2.6, w=3.6, buff=0.7), r"with the same children, without it"),
+                B.Panel(B.pair(B.pic("cradle"), B.crossed(B.pic("two_paths")), h=2.6, w=3.6, buff=0.7), r"but each child lives only one of them"),
+                B.Panel(B.pair(B.pic("dice"), D.scales(), h=2.6, w=3.6, buff=0.7), r"a coin lets us estimate it anyway"),
+            ])
         self.clear_scene()

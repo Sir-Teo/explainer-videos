@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats38.common import *  # noqa: F403
@@ -189,12 +192,6 @@ class Volatility(StatsScene):
         self.clear_scene()
 
     def lesson(self):
-        rows = fit_rows(VGroup(
-            label(r"uncorrelated is not independent: \ the variance is forecastable", font_size=26, color=VOLC),
-            label(r"descendants: \ EGARCH (leverage), \ stochastic volatility, \ realized volatility from intraday data", font_size=26),
-            label(r"stochastic volatility: \ the variance as a hidden state \ (chapter 9's particle filters)", font_size=26, color=STATEC),
-            label(r"Engle's Nobel, \ 2003: \ ``for methods of analyzing economic time series with time-varying volatility''", font_size=24, color=GREY_A),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The lesson is that uncorrelated is not independent: the sign of tomorrow's return is "
             "unpredictable, but its size is not. <bookmark mark='b'/> The family has grown: exponential GARCH lets falls "
@@ -203,9 +200,12 @@ class Volatility(StatsScene):
             "of the filters in chapters seven to nine. <bookmark mark='d'/> Engle received the 2003 Nobel prize for methods "
             "of analyzing economic time series with time-varying volatility."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(B.named(B.pair(B.pic("dice")), r"the sign", size=40), B.named(B.pair(B.pic("gauge_face")), r"the size", size=40), buff=0.9), r"the sign is luck; the size isn't"),
+                B.Panel(B.pair(B.pic("impulse"), B.pic("two_trends"), h=2.6, w=3.6, buff=0.7), r"falls shake markets more than rises"),
+                B.Panel(B.pair(B.pic("latent"), B.pic("wave"), h=2.6, w=3.6, buff=0.7), r"treat the variance as hidden"),
+                B.Panel(B.pair(D.trophy(2.2), B.say_(r"2003", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"Engle's Nobel"),
+            ])
         self.clear_scene()
 
     def forecast_vol(self):

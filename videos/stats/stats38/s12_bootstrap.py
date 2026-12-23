@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats38.common import *  # noqa: F403
@@ -26,12 +29,6 @@ class BlockBootstrap(StatsScene):
         self.chapter(11, r"The block bootstrap", r"Resampling without breaking the memory", lit=(1989, 1994), part=PART, said="Chapter eleven. The block bootstrap.")
 
     def problem(self):
-        rows = fit_rows(VGroup(
-            label(r"Part 16's bootstrap resamples observations independently", font_size=26, color=GREY_A),
-            label(r"for a series, \ that shuffles away the dependence: \ the resamples are white noise", font_size=26, color=MISSC),
-            label(r"so it estimates the variance the mean would have if the data were independent", font_size=26),
-            label(r"positive autocorrelation: \ that is too small", font_size=26, color=MISSC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Part sixteen's bootstrap resamples the observations independently, with "
             "replacement. <bookmark mark='b'/> Applied to a time series, it shuffles the order away: the resampled "
@@ -40,9 +37,12 @@ class BlockBootstrap(StatsScene):
             "observations were independent. <bookmark mark='d'/> With positive autocorrelation, that is too small, "
             "just as the naive standard error was in Part seventeen."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("urn_balls"), D.person(2.2), h=2.6, w=3.6, buff=0.7), r"the bootstrap draws one at a time"),
+                B.Panel(B.then(B.pair(B.pic("wave")), B.pair(B.pic("shuffle"))), r"and so scrambles the order"),
+                B.Panel(B.pair(B.pic("bell"), B.crossed(B.pic("links")), h=2.6, w=3.6, buff=0.7), r"it forgets that neighbours are alike"),
+                B.Panel(B.pair(B.crossed(B.pic("ruler")), h=3.2, w=6.0), r"so its error bar is too short"),
+            ])
         self.clear_scene()
 
     def blocks(self):
@@ -165,12 +165,6 @@ class BlockBootstrap(StatsScene):
                    [("a", [0]), ("b", [1])])
 
     def choose_b(self):
-        rows = fit_rows(VGroup(
-            label(r"too short a block: \ the dependence is cut, \ the SE too small; \ too long: \ few blocks, \ noisy", font_size=26, color=MISSC),
-            label(r"Politis \& White (2004): \ choose $b$ automatically from the estimated autocorrelations", font_size=26, color=TAUC),
-            label(r"alternatives: \ subsampling, \ the sieve bootstrap \ (fit an AR, \ resample its residuals)", font_size=26, color=BANDC),
-            label(r"long-memory subsampling and specialized bootstraps require different theory", font_size=26, color=GREY_A),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Choosing the block length is the bootstrap's own bias-variance trade. Too short, "
             "and the dependence is cut at too many joins, so the standard error is too small. Too long, and there are"
@@ -182,7 +176,10 @@ class BlockBootstrap(StatsScene):
             "long-memory rate, or specialized fractional bootstraps, can still be valid; the plain formulas shown are"
             " not justified if the Nile's minima do not respect."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("snip"), B.pic("wave"), B.say_("?", "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"short blocks cut the links; long ones are few"),
+                B.Panel(B.pair(B.pic("lever"), B.say_(r"2004", "#FF7A7A"), h=2.6, w=3.6, buff=0.7), r"a rule to choose the length"),
+                B.Panel(B.pair(B.pic("two_paths"), B.pic("snip"), h=2.6, w=3.6, buff=0.7), r"or other ways to resample"),
+                B.Panel(B.pair(B.pic("lock"), B.say_("?", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"long memory needs its own version"),
+            ])
         self.clear_scene()

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats35.common import *  # noqa: F403
@@ -30,12 +33,6 @@ class Transport(StatsScene):
         self.chapter(14, r"External validity", r"Transporting a trial", lit=(2011, 2019), part=PART, said="Chapter fourteen. External validity.")
 
     def who(self):
-        rows = fit_rows(VGroup(
-            label(r"randomization gives internal validity: \ the right answer for these patients", font_size=26, color=BANDC),
-            label(r"trial patients are volunteers, \ younger, \ healthier, \ near big hospitals", font_size=26, color=MISSC),
-            label(r"if the effect varies, \ the answer for them is not the answer for everyone", font_size=26, color=TAUC),
-            label(r"external validity: \ carrying the result to a target population", font_size=26, color=GREY_A),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Randomization gives internal validity: the right answer for the patients in the trial. "
             "<bookmark mark='b'/> But trial patients are volunteers, usually younger and healthier than the patients who "
@@ -43,9 +40,12 @@ class Transport(StatsScene):
             "varies between kinds of patient, the answer for them is not the answer for everyone. <bookmark mark='d'/> "
             "External validity is the problem of carrying a trial's result to a target population."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("dice"), B.pic("shield_check"), B.people(5, "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"right, for these patients"),
+                B.Panel(B.pair(D.person(2.2), D.hospital(2.4), h=2.6, w=3.6, buff=0.7), r"who are younger, fitter, and nearby"),
+                B.Panel(B.pair(B.pic("two_crowds"), B.say_(r"$\neq$", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"if effects vary, theirs isn't ours"),
+                B.Panel(B.then(B.pair(B.people(5, "#B79CFF")), B.pair(B.pic("world"), B.say_("?", "#B79CFF"))), r"can the answer travel?"),
+            ])
         self.clear_scene()
 
     def ages(self):
@@ -134,12 +134,6 @@ class Transport(StatsScene):
         self.clear_scene()
 
     def positivity(self):
-        rows = fit_rows(VGroup(
-            label(r"over-80s are a fifth of the island and almost absent from the trial", font_size=26),
-            label(r"their weights are huge, \ and if there were none, \ nothing could be transported", font_size=26, color=MISSC),
-            label(r"an unmeasured effect modifier breaks the method silently", font_size=26, color=MISSC),
-            label(r"design answer: \ enrol the population you will treat \ (pragmatic trials)", font_size=26, color=BANDC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The weakness is overlap. Islanders over eighty are a large share of the target, and"
             " almost absent from the trial. <bookmark mark='b'/> The few who did enrol carry enormous weights, and if"
@@ -149,23 +143,23 @@ class Transport(StatsScene):
             "pragmatic trial, which enrols the kinds of patients who will actually be treated, in the places they "
             "will be treated."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(B.named(B.pair(B.say_(r"$1\ \mathrm{in}\ 5$", "#5AC8FA")), r"on the island", size=40), B.named(B.pair(B.say_(r"$\approx 0$", "#5AC8FA")), r"in the trial", size=40), buff=0.9), r"the over-80s"),
+                B.Panel(B.pair(B.pic("weights"), D.person(2.2), h=2.6, w=3.6, buff=0.7), r"so a few carry enormous weights"),
+                B.Panel(B.pair(B.pic("latent"), B.say_("?", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"and what's unmeasured can still spoil it"),
+                B.Panel(B.pair(B.pic("world"), B.people(5, "#B79CFF"), D.hospital(2.4), h=2.2, w=3.0, buff=0.6), r"better: enrol the patients who'll be treated"),
+            ])
         self.clear_scene()
 
     def lesson(self):
-        rows = fit_rows(VGroup(
-            label(r"internal validity comes from the coin", font_size=28, color=BANDC),
-            label(r"external validity needs assumptions, \ as observational studies always do", font_size=28, color=TAUC),
-            label(r"which is where Part 36 begins", font_size=26, color=GREY_A),
-        ), 12.4, 0.6, [0, 0.4, 0])
         with self.voiceover(
             "<bookmark mark='a'/> So internal validity comes from the coin. <bookmark mark='b'/> External validity needs "
             "assumptions about what was measured, exactly as observational studies always do. <bookmark mark='c'/> Which is "
             "where Part 36 begins."
         ) as vo:
-            for k, m_ in enumerate("abc"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.pair(D.coin(1.0), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"inside the trial: the coin"),
+                B.Panel(B.pair(B.pic("world"), B.pic("lock"), B.say_("?", "#FF7A7A"), h=2.2, w=3.0, buff=0.6), r"outside it: assumptions"),
+                B.Panel(B.then(B.pair(D.coin(1.0)), B.pair(B.say_("?", "#4CD98A"))), r"Part 36: no coin at all"),
+            ])
         self.clear_scene()

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats34.common import *  # noqa: F403
@@ -28,12 +31,6 @@ class Boosting(StatsScene):
         self.chapter(3, r"Boosting", r"Stagewise additive modelling", lit=(2000,), part=PART, said="Chapter three. Boosting.")
 
     def adaboost(self):
-        rows = fit_rows(VGroup(
-            label(r"Kearns \& Valiant (1988): \ can weak learners be combined into a strong one?", font_size=26),
-            label(r"Schapire (1990): \ yes; \ Freund \& Schapire (1997): \ AdaBoost", font_size=26, color=BOOSTC),
-            label(r"reweight the cases the last classifier got wrong; \ fit again; \ vote", font_size=26),
-            label(r"Breiman: \ `the best off-the-shelf classifier in the world'", font_size=26, color=CALC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Boosting came from computer science. In 1988 Michael Kearns and Leslie Valiant asked "
             "whether learners that are only slightly better than guessing could be combined into one that is arbitrarily "
@@ -44,9 +41,12 @@ class Boosting(StatsScene):
             "worked so well, and overfitted so little, that Breiman called it the best off-the-shelf classifier in the "
             "world. Nobody quite knew why it worked."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.then(B.pair(B.crossed(B.pic("dumbbell")), B.crossed(B.pic("dumbbell")), h=1.7, w=2.2), B.pair(B.pic("dumbbell"), B.say_("?", "#5AC8FA"), h=1.7, w=2.2)), r"can weak learners make a strong one?"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"1990", "#FF7A7A")), r"yes", size=40), B.named(B.pair(B.say_(r"1997", "#FF7A7A")), r"AdaBoost", size=40), buff=0.9), r"proved, then made practical"),
+                B.Panel(B.then(B.pair(B.crossed(B.pic("target"))), B.pair(B.pic("weights")), B.pair(B.pic("repeat"))), r"reweigh what it got wrong, and go again"),
+                B.Panel(B.pair(D.trophy(2.0), B.say_("?", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"it worked, and nobody quite knew why"),
+            ])
         self.clear_scene()
 
     def stagewise(self):
@@ -261,12 +261,6 @@ class Boosting(StatsScene):
         self.clear_scene()
 
     def modern(self):
-        rows = fit_rows(VGroup(
-            label(r"XGBoost (Chen \& Guestrin 2016), \ LightGBM, \ CatBoost: \ second-order steps, \ penalties, \ speed", font_size=26),
-            label(r"subsampling each stage: \ Friedman's stochastic boosting (2002)", font_size=26, color=GREY_A),
-            label(r"a boosted model is an estimator: \ bias, \ variance, \ a tuning parameter", font_size=26, color=BOOSTC),
-            label(r"next: \ which error does validation actually estimate?", font_size=26, color=CALC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Today's boosting libraries, XGBoost from Tianqi Chen and Carlos Guestrin in 2016, then "
             "LightGBM and CatBoost, add second-order steps using the Hessian of the loss, penalties on the leaf values, and "
@@ -276,7 +270,10 @@ class Boosting(StatsScene):
             "tuning parameter, the number of trees, chosen by validation. <bookmark mark='d'/> Which brings us to a "
             "question that sounds simple: when we validate, what error are we estimating?"
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.gear(), B.pic("multiply_tree"), B.pic("clock"), h=2.2, w=3.0, buff=0.6), r"XGBoost, LightGBM, CatBoost"),
+                B.Panel(B.pair(B.pic("dice"), B.pic("scatter"), h=2.6, w=3.6, buff=0.7), r"each step on a random part of the data"),
+                B.Panel(B.pair(B.pic("bell"), B.pic("lever"), h=2.6, w=3.6, buff=0.7), r"an estimator, with one main dial"),
+                B.Panel(B.pair(B.pic("two_docs"), B.say_("?", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"so when we validate, what do we measure?"),
+            ])
         self.clear_scene()

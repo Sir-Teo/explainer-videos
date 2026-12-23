@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats34.common import *  # noqa: F403
@@ -96,12 +99,6 @@ class Shift(StatsScene):
 
     def unweighted(self):
         d = load("shift")
-        rows = fit_rows(VGroup(
-            label(r"split conformal, \ calibrated on everyone, \ used on the tilted group", font_size=26),
-            label(rf"coverage: \ {100 * d['unweighted']:.1f}\% \ (promised 90\%)", font_size=26, color=MISSC),
-            label(r"the threshold was set by a population with more young and old people", font_size=26, color=GREY_A),
-            label(r"the fix: \ make the calibration cases look like the test population", font_size=26, color=CALC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Use the ordinary split conformal band, calibrated on everyone, on the tilted group, over "
             "two hundred repetitions. <bookmark mark='b'/> It covers " + say(100 * d["unweighted"], 1) + " percent, not "
@@ -109,9 +106,12 @@ class Shift(StatsScene):
             "incomes are easier to predict. <bookmark mark='d'/> The repair is to reweight the calibration cases so that, "
             "in effect, they come from the test population."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("two_crowds"), B.pic("ruler"), h=2.6, w=3.6, buff=0.7), r"calibrated on all, used on some"),
+                B.Panel(B.donut(d['unweighted'], "#FF7A7A", says=rf"{100 * d['unweighted']:.0f}\%"), r"not the ninety it promised"),
+                B.Panel(B.pair(B.pic("bell"), B.people(5, "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"its threshold came from easier cases"),
+                B.Panel(B.pair(B.pic("weights"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"the repair: reweigh"),
+            ])
         self.clear_scene()
 
     def weighted(self):

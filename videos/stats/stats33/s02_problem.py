@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats33.common import *  # noqa: F403
@@ -28,12 +31,6 @@ class Problem(StatsScene):
 
     def study(self):
         d = load("genes")
-        rows = fit_rows(VGroup(
-            label(r"the World's gene-expression study", font_size=26),
-            label(r"25 patients, \ 25 healthy controls, \ 5{,}000 genes each", font_size=26, color=BHC),
-            label(r"for each gene: \ a two-sample $t$-test, \ patient vs control", font_size=26),
-            label(rf"the truth, \ known only to us: \ {d['m1']} genes really differ", font_size=26, color=TRUEC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The World has a gene-expression study. <bookmark mark='b'/> Twenty-five patients and "
             "twenty-five healthy controls, with the expression of five thousand genes measured in each. Genes come in "
@@ -42,10 +39,12 @@ class Problem(StatsScene):
             "truth: two hundred and fifty genes, in ten pathways, really differ; the other four thousand seven hundred and "
             "fifty do not."
         ) as vo:
-            self.add(genes_tag())
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("helix"), D.flask(), h=2.6, w=3.6, buff=0.7), r"the World's gene study"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"25", "#FF7A7A")), r"patients", size=40), B.named(B.pair(B.say_(r"25", "#FF7A7A")), r"controls", size=40), B.named(B.pair(B.say_(r"5000", "#FF7A7A")), r"genes", size=40), buff=0.9), r"everyone's genes, measured"),
+                B.Panel(B.pair(B.pic("two_crowds"), D.scales(), B.say_(r"$\times 5000$", "#4CD98A"), h=2.2, w=3.0, buff=0.6), r"one test per gene"),
+                B.Panel(B.bars([(250, r"250", r"really differ", "#B79CFF"), (4750, r"4750", r"don't", "#FF9F43")], width=1.5, buff=1.6, size=48), r"because it's the World, we know"),
+            ])
         self.clear_scene()
 
     def sea(self):

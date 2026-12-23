@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats33.common import *  # noqa: F403
@@ -239,12 +242,6 @@ class FWER(StatsScene):
         self.clear_scene()
 
     def verdict(self):
-        rows = fit_rows(VGroup(
-            label(r"FWER: \ right when a single false claim is costly", font_size=26, color=FWC),
-            label(r"a drug's primary endpoints; \ a court; \ a confirmatory trial", font_size=26),
-            label(r"FDR may suit exploratory lists with independent follow-up", font_size=26, color=FALSEC),
-            label(r"choose the error criterion for the scientific cost", font_size=26, color=BHC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Family-wise control is the right promise when a single false claim is costly: "
             "<bookmark mark='b'/> a drug's primary endpoints, a legal finding, a confirmatory trial. <bookmark "
@@ -253,7 +250,10 @@ class FWER(StatsScene):
             " perfectly useful, when the chosen average error criterion suits the scientific loss. That is the false "
             "discovery rate."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("explosion"), D.scales(), h=2.6, w=3.6, buff=0.7), r"when one false claim is costly"),
+                B.Panel(B.pair(D.pill_bottle(2.2), D.gavel(), D.flask(), h=2.2, w=3.0, buff=0.6), r"a drug, a verdict, a final trial"),
+                B.Panel(B.pair(B.pic("compass"), B.pic("map_dots"), h=2.6, w=3.6, buff=0.7), r"but for exploring, that's too strict"),
+                B.Panel(B.pair(B.pic("clipboard"), B.pic("shield_check"), B.crossed(Dot(radius=0.4, color="#FF7A7A")), h=2.2, w=3.0, buff=0.6), r"a few false entries can be fine"),
+            ])
         self.clear_scene()

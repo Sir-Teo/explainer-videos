@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.stats.stats36.common import *  # noqa: F403
 
 
@@ -78,12 +81,6 @@ class Propensity(StatsScene):
         self.clear_scene()
 
     def subclass(self):
-        rows = fit_rows(VGroup(
-            label(r"William Cochran (1968): \ cut the score into five strata", font_size=26),
-            label(r"compare treated and untreated within each, \ then average", font_size=26),
-            label(r"his finding: \ five strata remove about 90\% of the bias from a covariate", font_size=26, color=BANDC),
-            label(r"the rest remains: \ within a stratum, \ patients still differ", font_size=26, color=MISSC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> An older idea, from William Cochran in 1968, cuts the score into five strata. <bookmark "
             "mark='b'/> Compare treated and untreated within each stratum, then average the five differences. <bookmark "
@@ -91,9 +88,12 @@ class Propensity(StatsScene):
             "conditions he worked out. <bookmark mark='d'/> The other ten percent remains, because within a broad stratum the "
             "treated still have somewhat higher scores than the untreated."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("tiles"), B.say_(r"5", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"1968: cut the score into five"),
+                B.Panel(B.pair(B.pic("two_crowds"), D.scales(), h=2.6, w=3.6, buff=0.7), r"compare inside each, then average"),
+                B.Panel(B.donut(0.9, "#4CD98A"), r"five strata remove most of the bias"),
+                B.Panel(B.pair(B.donut(0.1, "#B79CFF"), B.say_("?", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"the rest hides inside the strata"),
+            ])
         self.clear_scene()
 
     def numbers(self):
@@ -126,12 +126,6 @@ class Propensity(StatsScene):
         self.clear_scene()
 
     def design(self):
-        rows = fit_rows(VGroup(
-            label(r"the score is estimated \emph{without looking at outcomes}", font_size=26, color=BANDC),
-            label(r"so the analyst can redesign until balance is good, \ like rerandomization, \ without fishing", font_size=26),
-            label(r"Rubin (2008): \ `for objective causal inference, \ design trumps analysis'", font_size=26, color=TAUC),
-            label(r"next: \ use the score as a weight", font_size=26, color=PSC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> A real virtue of propensity methods is that the score is built without looking at "
             "the outcomes. <bookmark mark='b'/> The analyst can refine the score, the matches and the strata until "
@@ -140,7 +134,10 @@ class Propensity(StatsScene):
             "Rubin put it in a title in 2008: for objective causal inference, design trumps analysis. <bookmark "
             "mark='d'/> Next, using the score as a weight."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("eye_crossed"), D.gear(), h=2.6, w=3.6, buff=0.7), r"built without looking at outcomes"),
+                B.Panel(B.pair(D.scales(), B.pic("repeat"), h=2.6, w=3.6, buff=0.7), r"refine it until the groups balance"),
+                B.Panel(B.pair(D.blueprint(), B.say_(r"$>$", "#4CD98A"), D.calculator(1.8), h=2.2, w=3.0, buff=0.6), r"design trumps analysis"),
+                B.Panel(B.pic("weights"), r"next: the score as a weight"),
+            ])
         self.clear_scene()
