@@ -6,7 +6,7 @@
     python tools/text_beats.py economics --openings    # the films whose very first beat is only words
 
 A beat is a scene's method with narration in it.  It counts as "only words" when nothing it calls can draw anything but
-text: labels, their layout and fades, tags.  A call the tool does not know is given the benefit of the doubt, so the
+text: labels, their layout and fades, tags, and the part's own helpers that only do that.  A call the tool does not know is given the benefit of the doubt, so the
 list is a floor.  Chapter cards, titles and beats under eight seconds are left out.  Seconds are words at 150 a minute.
 """
 
@@ -50,8 +50,26 @@ def spoken(node) -> int:
     return n
 
 
+def worded(video_dir: Path) -> tuple[set, set]:
+    """The helpers of a part's ``common.py`` that can draw nothing but text, and those of them that do set text."""
+    f = video_dir / "common.py"
+    if not f.exists():
+        return set(), set()
+    defs = {x.name: {name(y) for y in ast.walk(x) if isinstance(y, ast.Call)} for x in ast.parse(f.read_text()).body
+            if isinstance(x, ast.FunctionDef)}
+    plain, says = set(), set()
+    while True:
+        more = {k for k, calls in defs.items() if k not in plain and calls <= KNOWN | plain}
+        if not more:
+            return plain, says
+        plain |= more
+        for _ in defs:
+            says |= {k for k in plain if defs[k] & (WORDS | says)}
+
+
 def beats(video_dir: Path):
     """``(file, class, method, line, seconds, only words)`` of every narrated beat, in the film's order."""
+    plain, says = worded(video_dir)
     mod = ".".join(video_dir.relative_to(ROOT).parts)
     for m, cls, *_ in importlib.import_module(f"{mod}.manifest").SCENES:
         f = video_dir / f"{m}.py"
@@ -67,7 +85,7 @@ def beats(video_dir: Path):
                     continue
                 calls = {name(y) for y in ast.walk(x) if isinstance(y, ast.Call)}
                 own = {y.name for y in ast.walk(x) if isinstance(y, ast.FunctionDef)}
-                yield f, cls, k, x.lineno, 60 * n / 150, calls <= KNOWN | own and bool(calls & WORDS)
+                yield f, cls, k, x.lineno, 60 * n / 150, calls <= KNOWN | own | plain and bool(calls & (WORDS | says))
 
 
 def main() -> int:
