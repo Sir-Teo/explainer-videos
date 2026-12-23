@@ -171,7 +171,7 @@ class Network(WatchScene):
         for k, (x, y) in enumerate(sites):
             sq = Square(side_length=0.5, stroke_color=HEAD, fill_color=BG, fill_opacity=1).move_to([x, y, 0])
             inner_sq = Square(side_length=0.5, stroke_width=0, fill_color=HEAD, fill_opacity=0.3).move_to(sq)
-            sl = label(rf"site {'ABC'[k]}", font_size=17, color=HEAD).next_to(sq, UP, buff=0.08)
+            sl = label(rf"site {'ABC'[k]}", font_size=17, color=HEAD).next_to(sq, DOWN if k == 2 else UP, buff=0.08)
             sl.add_background_rectangle(color=BG, opacity=1, buff=0.04)
             sg.add(VGroup(sq, inner_sq, sl))
         ann = mono("all announce 192.0.2.1", size=15, color=HEAD).move_to([3.7, 2.45, 0])

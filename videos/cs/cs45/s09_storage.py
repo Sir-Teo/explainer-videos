@@ -103,7 +103,7 @@ class Storage(WatchScene):
         who = VGroup(label(r"writer", font_size=20, color=DATA).next_to([-4.9, yw, 0], LEFT, buff=0.2),
                      label(r"reader", font_size=20, color=LAM).next_to([-4.9, yr, 0], LEFT, buff=0.2))
         put = tag_box("PUT novels/emma.txt (v2)", color=DATA, size=17).move_to([-3.0, yw, 0])
-        ok = label(r"succeeds", font_size=19, color=YES).next_to(put, RIGHT, buff=0.3)
+        ok = label(r"succeeds", font_size=19, color=YES).next_to(put, RIGHT, buff=0.3).shift(UP * 0.22)
         tick = DashedLine([ok.get_right()[0] + 0.25, yw + 0.35, 0], [ok.get_right()[0] + 0.25, yr - 2.2, 0],
                           color=GREY_B, dash_length=0.08)
         get = tag_box("GET novels/emma.txt", color=LAM, size=17).next_to([tick.get_x(), yr, 0], RIGHT, buff=0.4)
