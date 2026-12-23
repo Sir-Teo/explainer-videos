@@ -60,22 +60,6 @@ class China(VoiceoverScene):
     def accounting(self):
         c = load("china")
         per = c["periods"]
-        rows = VGroup()
-        head = VGroup(*[label(t, font_size=21, color=col) for t, col in (
-            (r"China", COUNTRY["CHN"][1]), (r"output per hour", OUTPUT), (r"capital deepening", CAPITAL),
-            (r"schooling", HUMAN), (r"residual", TFP))])
-        xs = [-4.6, -1.8, 0.8, 3.0, 5.0]
-        for m, x in zip(head, xs):
-            m.move_to([x, 1.9, 0])
-        for i, (k, v) in enumerate(per.items()):
-            y = 1.0 - i * 0.75
-            rows.add(VGroup(label(k.replace("-", "--"), font_size=23, color=GREY_A).move_to([xs[0], y, 0]),
-                            *[label(pc(v[key]), font_size=23, color=col).move_to([x, y, 0])
-                              for key, col, x in (("per_hour", OUTPUT, xs[1]), ("deepening", CAPITAL, xs[2]),
-                                                  ("human_capital", HUMAN, xs[3]), ("tfp", TFP, xs[4]))]))
-        note_ = label(r"after 2008: \ more of the growth from capital, \ less from the residual", font_size=23,
-                      color=HOLD).to_edge(DOWN, buff=0.8)
-        src = data_tag(r"Penn World Table 11.0", corner=DR, font_size=11)
         p1, p3 = per["1980-1995"], per["2008-2019"]
         with self.voiceover(
             "Take China's growth apart, period by period. <bookmark mark='a'/> From 1980 to 1995, output per hour "
@@ -87,11 +71,11 @@ class China(VoiceoverScene):
             f"the work, and the residual fell to {100 * p3['tfp']:.1f} percent. That is what growth that runs into "
             "diminishing returns looks like."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(src))
-            for mk, r in zip("abc", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=RIGHT * 0.1))
-            self.play(FadeIn(note_))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.bars([(100 * p1['per_hour'], rf"{100 * p1['per_hour']:.1f}\%", "output per hour", "#5AC8FA"), (100 * p1['tfp'], rf"{100 * p1['tfp']:.1f}\%", "the residual", "#4CD98A")], width=1.5, buff=1.9, size=48), r"1980 to 1995: better ways of working"),
+                B.Panel(B.pair(D.tower_crane(2.8), D.gear(), B.pic("growth_line"), h=2.2, w=3.0, buff=0.6), r"1995 to 2008: faster, with more machines"),
+                B.Panel(B.row(D.tower_crane(2.8), B.named(B.pair(B.say_(rf"{100 * p3['tfp']:.1f}\%", "#4CD98A")), r"the residual", size=40), buff=0.9), r"since 2008: mostly machines"),
+            ])
         self.clear_scene()
 
     def ssz(self):

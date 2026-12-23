@@ -94,17 +94,8 @@ class Misallocation(VoiceoverScene):
 
     def dial(self):
         dial = dials.DIALS["misallocation"]
-        rows = VGroup(
-            label(r"the misallocation dial \ (opened in Part 9)", font_size=27, color=E.ACCENT),
-            *[label(rf"{tex_safe(e.who)} ({e.year}): \ {tex_safe(e.sample)}: \ {e.value:g}\%", font_size=19,
-                    color=GREY_A) for e in dial.estimates],
-            wrapped_label(tex_safe(dial.meaning), 12.4, 18, HOLD),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).move_to(UP * 0.1)
-        for r in rows[1:-1]:
-            if r.width > 12.8:
-                r.width = 12.8
         tag = published_tag(r"Hsieh and Klenow (2009), \ table 6; \ Bils, Klenow and Ruane (2021)", corner=DR,
-                            font_size=12)
+                            font_size=16)
         with self.voiceover(
             "Hsieh and Klenow measured it in the real thing, census data on manufacturing plants. "
             "<bookmark mark='a'/> If China's plants in 2005 had been allocated as efficiently as America's were in "
@@ -114,9 +105,8 @@ class Misallocation(VoiceoverScene):
             "America most of all. That is why the dial reads contested. Misallocation is part of the residual, "
             "but how large a part is still argued."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r) for r in rows[1:-1]], lag_ratio=0.3), run_time=2.5)
-            vo.wait_until("b")
-            self.play(FadeIn(rows[-1]))
+            B.storyboard(self, vo, "ab", [
+                B.Panel(B.bars([(30, r"30\%", r"China", "#5AC8FA"), (60, r"60\%", r"India", "#FF7A7A")], width=1.5, buff=1.6, size=48), r"how much more, if plants shared as in America"),
+                B.Panel(B.pair(B.pic("ruler"), B.say_("?", "#FF7A7A"), h=2.6, w=3.6, buff=0.7), r"but errors in the data look the same"),
+            ], tag=tag)
         self.clear_scene()

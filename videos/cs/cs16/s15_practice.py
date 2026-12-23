@@ -89,20 +89,6 @@ class Practice(WatchScene):
 
     def external(self):
         d = load("practice")
-        head = label(r"When the data does not fit: \ external merge sort", font_size=34).to_edge(UP, buff=0.3)
-        pts = VGroup(
-            label(r"1. \ read what fits in memory, \ sort it, \ write it out as a \textbf{run}", font_size=22,
-                  color=GREY_A),
-            label(r"2. \ merge $k$ runs at once with a heap, \ one block of each in memory", font_size=22,
-                  color=GREY_A),
-            label(r"\textbf{replacement selection}: \ iid continuous input, long-run expected run length about $2M$ "
-                  r"\ (Knuth)", font_size=22, color=YES),
-            label(rf"ours: \ $M = {words(d['rs_m'])}$, \ {words(d['rs_records'])} random records: \ {d['rs_runs']} runs, "
-                  rf"\ the inner ones average {d['rs_mean']:,.0f}", font_size=22, color=YES),
-            label(r"on sorted input, \ a single run: \ the whole file", font_size=21, color=GREY_B),
-            label(r"the cost that matters is passes over the disk: \ the external-memory model of chapter 1",
-                  font_size=21, color=HEAD),
-        ).arrange(DOWN, buff=0.2).next_to(head, DOWN, buff=0.55)
         with self.voiceover(
             "Sorting a file larger than memory changes what is expensive. <bookmark mark='a'/> Read as much as "
             "fits, sort it, and write it back as a sorted run. <bookmark mark='b'/> Then merge many runs at once, "
@@ -114,9 +100,12 @@ class Practice(WatchScene):
             "input it makes one run: the whole file. <bookmark mark='f'/> Fewer runs means fewer passes over the "
             "disk, which is the cost that matters in the external-memory model, and in every database's sort."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, p in zip("abcdef", pts):
-                vo.wait_until(mk)
-                self.play(FadeIn(p))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.then(B.pair(D.server_rack(2.2)), B.pair(B.pic("snip"), B.pic("two_docs"))), r"sort what fits, and write it back"),
+                B.Panel(B.then(B.pair(B.pic("two_docs"), B.pic("two_docs"), B.pic("two_docs"), h=1.7, w=2.2), B.pair(D.folder(2.2), h=1.7, w=2.2)), r"then merge many at once"),
+                B.Panel(B.pair(B.say_(r"2M", "#4CD98A"), B.pic("light_bulb"), h=2.6, w=3.6, buff=0.7), r"a trick makes the runs longer than memory"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"1{,}000", "#B79CFF")), r"in memory", size=40), B.named(B.pair(B.say_(r"2{,}000", "#B79CFF")), r"per run", size=40), buff=0.9), r"ours, measured"),
+                B.Panel(B.row(B.pic("steps"), B.named(B.pair(B.say_(r"1", "#FF9F43")), r"run", size=40), buff=0.9), r"already sorted? one run"),
+                B.Panel(B.pair(B.crossed(B.pic("disc")), D.rocket(2.6), h=2.6, w=3.6, buff=0.7), r"fewer trips to the disk"),
+            ])
         self.clear_scene()

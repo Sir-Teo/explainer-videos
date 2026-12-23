@@ -98,26 +98,8 @@ class Capabilities(VoiceoverScene):
     def index(self):
         n = load("hdi")["named"]
         q, c, u = n["QAT"], n["CUB"], n["USA"]
-        formula = MathTex(r"\text{HDI} = \big(I_{\text{health}} \cdot I_{\text{education}} \cdot "
-                          r"I_{\text{income}}\big)^{1/3}", font_size=36, color=WHITE).to_edge(UP, buff=0.5)
-        rows = VGroup(
-            label(r"1990: \ Mahbub ul Haq and Sen build the Human Development Index", font_size=23),
-            label(r"each index runs from 0 to 1 between a floor and a goal; \ income enters as a logarithm",
-                  font_size=21, color=GREY_A),
-            label(rf"Qatar: \ {ordinal(q['gni_rank'])} of {len(load('hdi')['rows'])} by income, \ "
-                  rf"{ordinal(q['hdi_rank'])} by the HDI", font_size=23, color=LIFE),
-            label(rf"Cuba: \ {ordinal(c['gni_rank'])} by income, \ {ordinal(c['hdi_rank'])} by the HDI; \ the United "
-                  rf"States: \ {ordinal(u['gni_rank'])} and {ordinal(u['hdi_rank'])}", font_size=23, color=HARS),
-            label(r"but the weights are a choice: \ in the poorest countries the HDI trades a year of life for very "
-                  r"little income \ (Ravallion)", font_size=21, color=CYCLE),
-            label(r"a measure is a welfare function in disguise: \ ask what it trades for what", font_size=23,
-                  color=E.ACCENT),
-        ).arrange(DOWN, buff=0.36).next_to(formula, DOWN, buff=0.45)
-        for r in rows:
-            if r.width > 13.0:
-                r.width = 13.0
         tag = published_tag(r"UNDP, \emph{Human Development Report} (1990, 2025); \ Ravallion, JDE 99(2) (2012)",
-                            corner=DR, font_size=12)
+                            corner=DR, font_size=16)
         with self.voiceover(
             "In 1990 the Pakistani economist Mahbub ul Haq, working with Sen, turned the idea into a number for "
             "the United Nations. <bookmark mark='a'/> The Human Development Index combines health, education and "
@@ -131,8 +113,12 @@ class Capabilities(VoiceoverScene):
             "poorest countries, the index treats a year of life as worth very little income. "
             "<bookmark mark='f'/> Every index is a welfare function in disguise. Ask what it trades for what."
         ) as vo:
-            self.play(FadeIn(formula), FadeIn(rows[0]), FadeIn(tag))
-            for mk, r in zip("bcdef", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.pair(B.pic("heart"), D.book(1.8), D.coin_stack(5, 0.5), h=2.2, w=3.0, buff=0.6), r"health, education, income"),
+                B.Panel(B.pair(B.say_(r"$0 \to 1$", "#FF7A7A"), B.say_(r"$\sqrt[3]{abc}$", "#FF7A7A"), h=2.6, w=3.6, buff=0.7), r"each on one scale, then multiplied"),
+                B.Panel(B.row(B.named(B.pair(B.say_(rf"{q['gni_rank']}", "#4CD98A")), r"by income", size=40), B.named(B.pair(B.say_(rf"{q['hdi_rank']}", "#4CD98A")), r"by the index", size=40), buff=0.9), r"Qatar"),
+                B.Panel(B.row(B.named(B.pair(MathTex(rf"{c['gni_rank']} \to {c['hdi_rank']}", font_size=100, color="#FF9F43")), r"Cuba", size=40), B.named(B.pair(MathTex(rf"{u['gni_rank']} \to {u['hdi_rank']}", font_size=100, color="#5AC8FA")), r"United States", size=40), buff=0.9), r"by income, then by the index"),
+                B.Panel(B.pair(B.pic("clock"), D.coin(0.9), B.say_("?", "#FF9F43"), h=2.2, w=3.0, buff=0.6), r"what is a year of life worth?"),
+                B.Panel(B.pair(D.scales(), D.magnifier(), h=2.6, w=3.6, buff=0.7), r"every index trades one thing for another"),
+            ], tag=tag)
         self.clear_scene()

@@ -51,13 +51,6 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def why(self):
-        rows = rows_card([
-            (r"why it matters beyond Wall Street", E.ACCENT, 28),
-            (r"the premium is the price of risk: \ what investors demand to bear bad times", STOCK, 24),
-            (r"it sets the cost of capital, \ and so which factories, \ houses and ideas get built", FIRM, 24),
-            (r"it values pensions, \ insurance, \ and the long-run future in climate policy", BILL, 24),
-            (r"and a model that cannot price it does not understand how people fear risk", SDF, 24),
-        ])
         with self.voiceover(
             "Why should anyone outside a trading floor care? <bookmark mark='a'/> Because the premium is the price "
             "of risk: what people demand for holding something that does badly in bad times. "
@@ -65,10 +58,12 @@ class Hook(VoiceoverScene):
             "<bookmark mark='c'/> It values pensions and insurance, and the long-run future in climate policy. "
             "<bookmark mark='d'/> And a model that cannot price it does not yet understand how people fear risk."
         ) as vo:
-            self.play(FadeIn(rows[0]))
-            for mk, r_ in zip("abcd", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.umbrella(2.4), D.coin_stack(5, 0.5), B.pic("explosion"), h=2.2, w=3.0, buff=0.6), r"the price of risk"),
+                B.Panel(B.pair(D.factory(2.8), D.house(1.4), B.pic("light_bulb"), h=2.2, w=3.0, buff=0.6), r"it decides what gets built"),
+                B.Panel(B.pair(D.person(2.2), B.pic("clock"), B.pic("world"), h=2.2, w=3.0, buff=0.6), r"and what pensions, and the future, are worth"),
+                B.Panel(B.pair(D.gear(), B.say_("?", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"can't price it? then we don't know how people fear"),
+            ])
         self.clear_scene()
 
     def question(self):

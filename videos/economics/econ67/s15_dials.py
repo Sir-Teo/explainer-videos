@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ7.s15_dials import dial_rows, status_head
 from videos.economics.econ67.common import *  # noqa: F403
 
@@ -41,12 +44,7 @@ class Dials(VoiceoverScene):
     def ledger(self):
         A = load("audit")
         most = A["most_visited"][:4]
-        rows = VGroup(*[label(rf"{tex_safe(m['name'])}: \ Parts {', '.join(str(p) for p in m['parts'])}",
-                              font_size=20, color=GREY_A) for m in most]).arrange(DOWN, aligned_edge=LEFT, buff=0.2)
-        head = label(r"the Dials most often reopened", font_size=26, color=E.ACCENT)
-        foot = label(r"each reopening adds estimates; \ none so far has closed a Dial", font_size=20, color=PUB)
-        VGroup(head, rows, foot).arrange(DOWN, aligned_edge=LEFT, buff=0.4).move_to(UP * 0.2)
-        tag = published_tag(r"the Dials' records: \ explainer/economics/dials.py", corner=DL, font_size=12)
+        tag = published_tag(r"the Dials' records: \ explainer/economics/dials.py", corner=DL, font_size=16)
         with self.voiceover(
             "And the ledger as a whole. <bookmark mark='a'/> Some Dials were opened once and left. Others kept coming "
             "back, as new parts met the same number from another side. <bookmark mark='b'/> The most often reopened: "
@@ -55,9 +53,9 @@ class Dials(VoiceoverScene):
             "or the setting is named, but the record stays open. That is what a cumulative science looks like from "
             "the inside."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            vo.wait_until("b")
-            self.play(LaggedStart(*[FadeIn(r_, shift=RIGHT * 0.1) for r_ in rows], lag_ratio=0.3), run_time=2.0)
-            vo.wait_until("c")
-            self.play(FadeIn(foot))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.pair(B.pic("gauge_face"), B.pic("repeat"), h=2.6, w=3.6, buff=0.7), r"some numbers kept coming back"),
+                B.Panel(B.row(*[VGroup(B.pic("gauge_face"), wrapped_label(tex_safe(m["name"]), 5.6, 44)).arrange(DOWN, buff=0.4) for m in most[:3]], buff=0.9), r"the most often reopened"),
+                B.Panel(B.pair(B.pic("gauge_face"), B.pic("funnel"), h=2.6, w=3.6, buff=0.7), r"the range narrows; the record stays open"),
+            ], tag=tag)
         self.clear_scene()

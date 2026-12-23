@@ -27,21 +27,8 @@ class Practice(VoiceoverScene):
         long_ = us["tfp"]
         g1 = HOURS + recent / (1 - alpha)
         g2 = HOURS + long_ / (1 - alpha)
-        rows = VGroup(
-            label(r"the Congressional Budget Office: \ potential output built on a Solow growth model",
-                  font_size=22, color=GREY_A),
-            MathTex(r"g_Y = \alpha\,g_K + (1-\alpha)\,g_L + g_A", font_size=44),
-            MathTex(r"\text{balanced path: } g_K = g_Y \;\Rightarrow\; g_Y = g_L + \frac{g_A}{1-\alpha}",
-                    font_size=42, color=E.ACCENT),
-            label(rf"hours: \ +{100 * HOURS:.1f}\% a year \ (an assumption) \ $\cdot$ \ $\alpha = {alpha:.2f}$",
-                  font_size=22, color=LABOUR),
-            label(rf"residual as in 2005--2019, \ {pc(recent, 2)}: \ potential growth {pc(g1)}", font_size=24,
-                  color=TFP),
-            label(rf"residual as in 1950--2019, \ {pc(long_, 2)}: \ potential growth {pc(g2)}", font_size=24,
-                  color=OUTPUT),
-        ).arrange(DOWN, buff=0.32).move_to(UP * 0.1)
         tag = published_tag(r"CBO, \emph{CBO's Method for Estimating Potential Output: An Update} (2001)",
-                            corner=DR, font_size=12)
+                            corner=DR, font_size=16)
         with self.voiceover(
             "This part's model is at work every year in budget offices. <bookmark mark='a'/> The Congressional "
             "Budget Office describes its estimate of potential output, the economy's output at full employment, "
@@ -54,10 +41,14 @@ class Practice(VoiceoverScene):
             f"<bookmark mark='f'/> If it grows as it did on average since 1950, about {100 * g2:.1f}. Half a point "
             "of the residual, and the whole budget outlook, ride on a number the model does not explain."
         ) as vo:
-            self.play(FadeIn(tag), FadeIn(rows[0]))
-            for mk, r in zip("bcdef", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.pair(D.capitol(2.4), D.calculator(1.8), h=2.6, w=3.6, buff=0.7), r"the model at work, in Washington"),
+                B.Panel(B.pair(D.gear(), B.say_(r"$+$", "#FF7A7A"), B.people(5, "#FF7A7A"), B.say_(r"$+$", "#FF7A7A"), B.pic("light_bulb"), h=1.9, w=2.4), r"capital, labour, and the rest"),
+                B.Panel(B.pair(B.pic("light_bulb"), B.pic("repeat"), D.gear(), h=2.2, w=3.0, buff=0.6), r"the rest counts more than once"),
+                B.Panel(B.row(B.pic("clock"), B.named(B.pair(B.say_(rf"{100 * HOURS:.1f}\%", "#B79CFF")), r"hours", size=40), buff=0.9), r"suppose hours grow like this"),
+                B.Panel(B.row(B.named(B.pair(B.say_(rf"{100 * g1:.1f}\%", "#FF9F43")), r"growth", size=40), B.pic("light_bulb"), buff=0.9), r"with recent progress"),
+                B.Panel(B.row(B.named(B.pair(B.say_(rf"{100 * g2:.1f}\%", "#48D6C8")), r"growth", size=40), B.pic("light_bulb"), buff=0.9), r"with the long-run average"),
+            ], tag=tag)
         self.clear_scene()
 
     def debt(self):

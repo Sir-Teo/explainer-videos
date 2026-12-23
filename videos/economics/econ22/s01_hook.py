@@ -56,13 +56,6 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def random(self):
-        rows = rows_card([
-            (r"the digit has nothing to do with a household's income, \ needs or plans", GREY_A, 25),
-            (r"so the timing was random: \ an experiment no one designed", SAVE, 27),
-            (r"and every household knew in advance when its cheque would come", GREY_A, 25),
-            (r"the theory of the day: \ money you know is coming is already in your spending", INCOME, 25),
-            (r"so the day it arrives should change nothing", INCOME, 25),
-        ])
         with self.voiceover(
             "That digit has nothing to do with a household's income, its needs or its plans. "
             "<bookmark mark='a'/> So the timing was random: an experiment that no one had designed. "
@@ -71,10 +64,12 @@ class Hook(VoiceoverScene):
             "coming is already in your spending plans. <bookmark mark='d'/> So the day it arrives should change "
             "nothing."
         ) as vo:
-            self.play(FadeIn(rows[0]))
-            for mk, r_ in zip("abcd", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("dice"), B.pic("envelope"), h=2.6, w=3.6, buff=0.7), r"who gets it first? pure chance"),
+                B.Panel(B.pair(B.pic("calendar"), B.pic("speech"), h=2.6, w=3.6, buff=0.7), r"and everyone knew the date"),
+                B.Panel(B.pair(D.book(1.8), D.coin_stack(5, 0.5), B.pic("clock"), h=2.2, w=3.0, buff=0.6), r"the theory: you've already planned for it"),
+                B.Panel(B.pair(B.pic("calendar"), B.say_(r"0", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"so on the day: nothing"),
+            ])
         self.clear_scene()
 
     def aggregate(self):

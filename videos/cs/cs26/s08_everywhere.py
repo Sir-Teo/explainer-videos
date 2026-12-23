@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs26.common import (BG, CODE, CTRL, DATA, HEAD, LAM, NO, PART, YES, fit_right, mono)
 
@@ -74,31 +77,16 @@ class Everywhere(WatchScene):
         self.clear_scene()
 
     def work(self):
-        head = label(r"At work: \ recognize it, \ then don't despair", font_size=32).to_edge(UP, buff=0.35)
-        rows = VGroup(
-            label(r"\textbf{scheduling} \ (exams, \ shifts, \ jobs on machines) \ $\to$ \ integer programming \ "
-                  r"(Part 23), \ constraint solvers", font_size=21, color=WHITE),
-            label('packing: first-fit decreasing uses at most $11\\,\\mathrm{OPT}/9+2/3$ bins (one-dimensional model)', font_size=21, color=WHITE),
-            label(r"\textbf{dependency resolution} \ (``install these packages'') \ is NP-complete \ (Mancinelli et "
-                  r"al., 2006)", font_size=21, color=HEAD),
-            label('package managers differ: SAT, incompatibility learning, or backtracking (Part 41)', font_size=21,
-                  color=DATA),
-            label(r"\textbf{configuration}, \ routing, \ register allocation \ (Part 13: \ graph colouring)",
-                  font_size=21, color=WHITE),
-            label('NP-complete: a polynomial-time general algorithm would imply P = NP; many real instances are easy', font_size=22, color=YES),
-            label(r"the playbook: \ exact solver for small or structured inputs, \ approximation \ (Part 23), \ or "
-                  r"a heuristic with a bound", font_size=21, color=GREY_A),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.28).next_to(head, DOWN, buff=0.45)
-        fit_right(rows)
-        if rows.get_left()[0] < -6.9:
-            rows.width = 13.6
-            rows.next_to(head, DOWN, buff=0.45)
         with self.voiceover(
             "Engineers meet these problems in general-purpose forms. <bookmark mark='a'/> Scheduling models often lead to integer programming or constraint programming. <bookmark mark='b'/> In one-dimensional bin packing, first-fit decreasing has an eleven-ninths asymptotic guarantee with an additive constant; it is not a pure eleven-ninths bound for every small instance. <bookmark mark='c'/> Expressive dependency constraints can make package installation NP-complete. <bookmark mark='d'/> Actual package managers use different techniques, including SAT, incompatibility learning and backtracking; PubGrub is not the algorithm of every manager. <bookmark mark='e'/> Configuration and register allocation also produce hard general models. <bookmark mark='f'/> NP-completeness describes worst-case reductions. A polynomial-time algorithm for all instances would imply P equals NP; many real instances remain easy. <bookmark mark='g'/> Match the model to the task, then consider exact solvers, structure, approximation guarantees or explicitly limited heuristics."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, r in zip("abcdefg", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcdefg", [
+                B.Panel(B.pair(B.pic("calendar"), D.gear(), h=2.6, w=3.6, buff=0.7), r"who works when?"),
+                B.Panel(B.pair(D.pallet(2.4), B.say_(r"$\frac{11}{9}$", "#FF7A7A"), h=2.6, w=3.6, buff=0.7), r"packing boxes: never far off"),
+                B.Panel(B.pair(B.pic("links"), B.pic("code_page"), h=2.6, w=3.6, buff=0.7), r"installing packages"),
+                B.Panel(B.pair(D.gear(), D.gear(), D.gear(), h=2.2, w=3.0, buff=0.6), r"and tools cope in different ways"),
+                B.Panel(B.pic("puzzle"), r"fitting variables into registers"),
+                B.Panel(B.pair(B.pic("light_bulb"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"worst case hard; yours may be easy"),
+                B.Panel(B.pair(D.scales(), B.pic("key"), h=2.6, w=3.6, buff=0.7), r"match the tool to the job"),
+            ])
         self.clear_scene()

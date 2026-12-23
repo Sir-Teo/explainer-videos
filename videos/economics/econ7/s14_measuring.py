@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ7.common import *  # noqa: F403
 
 
@@ -188,28 +191,7 @@ class Measuring(VoiceoverScene):
     def surveys(self):
         m = load("measuring")
         b = m["barsky"]
-        hrs = m["hrs"]
-        q = VGroup(label(r"the Health and Retirement Study (Barsky, Juster, Kimball and Shapiro, 1997):",
-                         font_size=24, color=GREY_B),
-                   wrapped_label(tex_safe(b["question"]), 12.2, 27, WHITE)).arrange(DOWN, buff=0.2).to_edge(UP,
-                                                                                                buff=0.5)
-        cuts = VGroup()
-        for c, txt in ((0.5, r"a half"), (1 / 3, r"a third"), (0.2, r"a fifth")):
-            g_ = hrs[f"{c:.4f}"]
-            cuts.add(VGroup(label(rf"double, \ or cut by {txt}", font_size=27),
-                            label(rf"indifferent at $\gamma$ = {g_:.2f}", font_size=27, color=RISKY)).arrange(
-                RIGHT, buff=0.7))
-        cuts.arrange(DOWN, aligned_edge=LEFT, buff=0.25).next_to(q, DOWN, buff=0.5)
-        res = VGroup(
-            label(rf"answers sort people into four groups by $\gamma$; \ the mean risk tolerance was "
-                  rf"{b['mean_risk_tolerance']:.2f}, \ a $\gamma$ near 4", font_size=24),
-            label(r"risk tolerance predicted behaviour: \ smoking, \ drinking, \ going uninsured, \ holding stocks",
-                  font_size=24, color=GREY_A),
-            label(r"Deal or No Deal (Post, van den Assem, Baltussen and Thaler, 2008): \ contestants took bigger "
-                  r"risks \\ after bad luck and after good: \ the path mattered, \ as reference points predict",
-                  font_size=22, color=FAN),
-        ).arrange(DOWN, buff=0.25).next_to(cuts, DOWN, buff=0.45)
-        tag = published_tag(r"Barsky et al., QJE (1997); Post et al., AER (2008)", corner=DR, font_size=14)
+        tag = published_tag(r"Barsky et al., QJE (1997); Post et al., AER (2008)", corner=DR, font_size=16)
         with self.voiceover(
             "Laboratory stakes are small. To ask about the stakes of a whole life, Robert Barsky, Thomas Juster, Miles "
             "Kimball and Matthew Shapiro put questions to thousands of older Americans in the Health and Retirement "
@@ -224,15 +206,12 @@ class Measuring(VoiceoverScene):
             "his colleagues found that contestants took bigger risks after bad luck, and after good luck, than at the "
             "start: their choices depended on the path that led there, as reference points predict."
         ) as vo:
-            self.play(FadeIn(q), FadeIn(tag))
-            vo.wait_until("a")
-            self.play(Indicate(q[1], color=WHITE, scale_factor=1.02))
-            vo.wait_until("b")
-            self.play(LaggedStart(*[FadeIn(c, shift=RIGHT * 0.15) for c in cuts], lag_ratio=0.5), run_time=3)
-            vo.wait_until("c")
-            self.play(FadeIn(res[0]), FadeIn(res[1]))
-            vo.wait_until("d")
-            self.play(FadeIn(res[2]))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.briefcase(), B.say_(r"$\times 2$", "#5AC8FA"), B.say_(r"or", "#5AC8FA"), B.say_(r"$-\frac{1}{3}$", "#5AC8FA"), h=1.9, w=2.4), r"would you take that job?"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"1", "#FF7A7A")), r"halving", size=40), B.named(B.pair(B.say_(r"2", "#FF7A7A")), r"losing a third", size=40), B.named(B.pair(B.say_(r"3.76", "#FF7A7A")), r"losing a fifth", size=40), buff=0.9), r"how afraid of risk are you, if you'd hesitate?"),
+                B.Panel(B.pair(B.crossed(D.briefcase()), D.cigarette_pack(1.6), B.say_(r"4", "#4CD98A"), h=2.2, w=3.0, buff=0.6), r"most refused; most were near four"),
+                B.Panel(B.pair(D.briefcase(), B.pic("explosion"), B.pic("dice"), h=2.2, w=3.0, buff=0.6), r"on television: after good or bad luck, bolder"),
+            ], tag=tag)
         self.clear_scene()
 
     def called(self):

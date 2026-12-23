@@ -106,14 +106,6 @@ class PIH(VoiceoverScene):
         self.clear_scene()
 
     def growth(self):
-        rows = rows_card([
-            (r"what the life cycle says about nations", E.ACCENT, 28),
-            (r"saving comes from the young, \ dissaving from the old", GREY_A, 24),
-            (r"faster income growth: \ the young are richer than the old were, \ so the nation saves more", SAVE, 24),
-            (r"an ageing population: \ more retirees running down wealth, \ so the nation saves less", OLD, 24),
-            (r"no Keynesian constant needed: \ the ratio of saving to income depends on growth and age", SPEND, 24),
-            (r"Modigliani's Nobel prize, \ 1985: \ for his analyses of saving and of financial markets", GREY_B, 21),
-        ], buff=0.4)
         with self.voiceover(
             "The life cycle says something about nations, too. <bookmark mark='a'/> Saving comes from the young and "
             "dissaving from the old. <bookmark mark='b'/> If income grows quickly, each young generation is richer "
@@ -124,8 +116,11 @@ class PIH(VoiceoverScene):
             "<bookmark mark='e'/> Modigliani's Nobel prize, in 1985, was for his analyses of saving and of financial "
             "markets."
         ) as vo:
-            self.play(FadeIn(rows[0]))
-            for mk, r_ in zip("abcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(B.named(B.pair(B.pic("cradle")), r"the young save", size=40), B.named(B.pair(B.pic("clock")), r"the old spend", size=40), buff=0.9), r"who saves, and who spends"),
+                B.Panel(B.pair(B.pic("growth_line"), D.coin_stack(5, 0.5), h=2.6, w=3.6, buff=0.7), r"grow fast, and the savers win"),
+                B.Panel(B.pair(B.pic("clock"), B.people(5, "#4CD98A"), B.pic("decay"), h=2.2, w=3.0, buff=0.6), r"grow old, and saving falls"),
+                B.Panel(B.pair(B.crossed(B.pic("brain")), B.pic("growth_line"), h=2.6, w=3.6, buff=0.7), r"no law of psychology needed"),
+                B.Panel(B.pair(D.trophy(2.0), B.say_(r"1985", "#FF9F43"), h=2.6, w=3.6, buff=0.7), r"Modigliani's Nobel"),
+            ])
         self.clear_scene()

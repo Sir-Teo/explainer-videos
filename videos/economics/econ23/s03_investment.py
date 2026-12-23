@@ -18,21 +18,8 @@ class Investment(VoiceoverScene):
 
     def user_cost(self):
         f = load("firm")
-        rows = VGroup(
-            label(r"Dale Jorgenson, \ 1963: \ what does it cost to use a machine for a year?", font_size=25,
-                  color=E.ACCENT),
-            MathTex(r"c \;=\; p_K\,\big(r + \delta - \pi_K\big)\,\frac{1 - \tau z}{1 - \tau}", font_size=48,
-                    color=FIRM),
-            label(r"interest forgone, \ wear and tear, \ less any rise in the machine's price; \ adjusted for tax",
-                  font_size=22, color=GREY_A),
-            label(r"invest until the marginal product of capital equals its user cost", font_size=24, color=WHITE),
-            label(rf"the island's firm: \ $r = {pc(f['r'], 0)}$, \ $\delta = {pc(f['delta'], 0)}$: \ "
-                  rf"$c = {f['user_cost']:.2f}$ a year per unit", font_size=22, color=FIRM),
-            label(r"a lower interest rate or a tax break lowers $c$, \ and raises the capital a firm wants", font_size=23,
-                  color=STOCK),
-        ).arrange(DOWN, buff=0.4).move_to(UP * 0.1)
         tag = published_tag(r"Jorgenson, AER 53(2) (1963); \ Hall and Jorgenson, AER 57(3) (1967)", corner=DR,
-                            font_size=12)
+                            font_size=16)
         with self.voiceover(
             "Now the firm, and what gets built. <bookmark mark='a'/> In 1963 Dale Jorgenson asked what it costs to use "
             "a machine for a year, even if you own it. <bookmark mark='b'/> The interest you could have earned on "
@@ -43,10 +30,13 @@ class Investment(VoiceoverScene):
             "the interest rate, or give the firm a tax break, and the user cost falls and the capital it wants rises. "
             "This is the channel through which interest rates move investment."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("abcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(D.gear(), B.pic("calendar"), B.say_(r"1963", "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"what does a machine cost for a year?"),
+                B.Panel(B.pair(D.coin_stack(5, 0.5), B.say_(r"$+$", "#FF7A7A"), D.gear(), B.say_(r"$-\,$", "#FF7A7A"), D.capitol(2.4), h=1.9, w=2.4), r"lost interest, wear, and the taxman"),
+                B.Panel(B.then(B.pair(D.gear(), h=1.7, w=2.2), B.pair(D.coin_stack(5, 0.5), B.say_(r"$=$", "#4CD98A"), D.coin(0.9), h=1.7, w=2.2)), r"buy until the last one just pays"),
+                B.Panel(B.row(B.named(B.pair(B.say_(rf"{f['user_cost']:.2f}", "#B79CFF")), r"a year", size=40), D.gear(), buff=0.9), r"on the Island"),
+                B.Panel(B.then(B.pair(B.pic("lever")), B.pair(D.gear(), D.gear())), r"cheaper money, more machines"),
+            ], tag=tag)
         self.clear_scene()
 
     def q(self):

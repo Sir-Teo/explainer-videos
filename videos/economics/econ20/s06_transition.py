@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ20.common import *  # noqa: F403
 
 
@@ -94,15 +97,6 @@ class Transition(VoiceoverScene):
 
     def puzzle(self):
         c = load("convergence")["lit"]
-        rows = VGroup(
-            label(r"the textbook model: \ about 5\% a year", font_size=27, color=OUTPUT),
-            label(rf"the cross-country regressions of the early 1990s: \ about 2\% \ (MRW: {pc(c['mrw_lambda_nonoil'])})",
-                  font_size=25, color=E.ACCENT),
-            label(r"so either capital's share is far larger than a third, \ or the steady states differ, \ or both",
-                  font_size=24, color=GREY_A),
-            label(r"the data, \ in the next chapter", font_size=24, color=HOLD),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.45).move_to(DOWN * 0.1)
-        head = label(r"the model against the data", font_size=34, color=GREY_A).to_edge(UP, buff=0.8)
         with self.voiceover(
             "That is the model's prediction, and it can be checked. <bookmark mark='a'/> With capital's share at "
             "a third, the textbook says about five percent a year. <bookmark mark='b'/> When economists in the early "
@@ -113,8 +107,10 @@ class Transition(VoiceoverScene):
             "capital. <bookmark mark='d'/> To see how those numbers were found, and whether poor countries catch up "
             "at all, we need the data."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, r in zip("abcd", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.book(1.8), B.say_(r"$5\%$", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"the textbook's speed of catching up"),
+                B.Panel(B.pair(B.pic("world"), B.say_(r"$2\%$", "#FF7A7A"), D.gavel(), h=2.2, w=3.0, buff=0.6), r"what everyone kept finding"),
+                B.Panel(B.row(B.named(B.pair(B.donut(0.75, "#FF9F43", says="3/4")), r"it needs", size=40), B.named(B.pair(B.donut(0.333, "#5AC8FA", says="1/3")), r"we pay", size=40), buff=0.9), r"capital's share"),
+                B.Panel(B.pair(B.pic("world"), D.magnifier(), B.say_("?", "#B79CFF"), h=2.2, w=3.0, buff=0.6), r"so do poor countries catch up at all?"),
+            ])
         self.clear_scene()

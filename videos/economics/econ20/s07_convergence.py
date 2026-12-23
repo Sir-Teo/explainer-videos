@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ20.common import *  # noqa: F403
 
 XT = [500, 1000, 3000, 10000, 30000]
@@ -165,21 +168,9 @@ class Convergence(VoiceoverScene):
 
     def panels(self):
         lit = load("convergence")["lit"]
-        rows = VGroup(
-            label(r"but each country may have its own steady state, \ for reasons no regression measures", font_size=24,
-                  color=GREY_A),
-            label(rf"Nazrul Islam, \ 1995: \ five-year panels with a constant for each country \ $\Rightarrow$ \ "
-                  rf"$\lambda \approx {pc(lit['islam_lambda_nonoil'], 1)}$", font_size=23, color=E.ACCENT),
-            label(r"faster, \ because now each country converges to its \emph{own} level, \ wherever that is",
-                  font_size=23, color=GREY_A),
-            label(r"but with short panels a constant for each country pushes the estimated speed up \ (Nickell, "
-                  r"1981)", font_size=20, color=HOLD),
-            label(r"Quah, \ 1996: \ perhaps no single path at all, \ but clubs: \ twin peaks of rich and poor",
-                  font_size=23, color=OUTPUT),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to(UP * 0.1)
         tag = published_tag(r"Islam, QJE 110(4) (1995), \ table IV; \ Nickell, Econometrica 49(6) (1981); \ "
                             r"Quah, EJ 106(437) (1996)", corner=DR,
-                            font_size=12)
+                            font_size=16)
         with self.voiceover(
             "The controls are only what can be measured. <bookmark mark='a'/> Each country may have its own steady "
             "state, set by its institutions, geography or culture. <bookmark mark='b'/> In 1995 Nazrul Islam cut the "
@@ -192,10 +183,13 @@ class Convergence(VoiceoverScene):
             "is not converging to one distribution but splitting into clubs: twin peaks of the rich and the poor. "
             "Conditional convergence is a fact. Whether the poor catch up is another question."
         ) as vo:
-            self.play(FadeIn(tag))
-            for mk, r in zip("abcde", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=RIGHT * 0.12))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(D.field(3.6), D.capitol(2.4), B.pic("world"), h=2.2, w=3.0, buff=0.6), r"each country may have its own destination"),
+                B.Panel(B.bars([(2, r"2\%", "one destination", "#FF9F43"), (100 * lit['islam_lambda_nonoil'], rf"{100 * lit['islam_lambda_nonoil']:.0f}\%", "one each", "#4CD98A")], width=1.5, buff=1.9, size=48), r"speed of catching up, a year"),
+                B.Panel(B.pair(B.pic("two_paths"), B.pic("target"), B.pic("target"), h=2.2, w=3.0, buff=0.6), r"not a contradiction: different finish lines"),
+                B.Panel(B.pair(B.pic("clock"), B.pic("bell_shift"), h=2.6, w=3.6, buff=0.7), r"short panels push the speed up"),
+                B.Panel(B.pair(B.pic("two_humps"), B.pic("world"), h=2.6, w=3.6, buff=0.7), r"and the world may be splitting in two"),
+            ], tag=tag)
         self.clear_scene()
 
     def fact(self):
