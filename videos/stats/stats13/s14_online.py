@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from explainer.stats.board import coverage_board, load_all
@@ -225,14 +228,6 @@ class Online(StatsScene):
         self.clear_scene()
 
     def pitfalls(self):
-        rows = fit_rows(VGroup(
-            label(r"peeking at the $p$-value every day and stopping when it dips: \ Part 10's broken promise", font_size=24, color=RES),
-            label(r"novelty: \ users react to anything new, \ then settle", font_size=24),
-            label(r"interference: \ on a social network, \ one user's treatment reaches their friends", font_size=24),
-            label(r"many metrics, \ many segments: \ chapter four's multiplicity", font_size=24),
-            label(r"A/A tests: \ run the platform against itself, \ and check that 5\% means 5\%", font_size=24, color=OBS),
-        ), 12.4, 0.44, [0, 0, 0])
-        intro = label('An online experiment still needs a valid design', font_size=36)
         with self.voiceover(
             "The old pitfalls come back at scale. <bookmark mark='a'/> Watching the p-value every day and stopping when it dips "
             "below five percent breaks the test, as Part 10 showed; Part 58 builds tests that allow it. "
@@ -242,12 +237,13 @@ class Online(StatsScene):
             "chapter four's multiplicity. <bookmark mark='e'/> And A/A tests, where both arms get the same version, check that "
             "the platform's five percent really is five percent."
         ) as vo:
-            self.play(FadeIn(intro))
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                if k == 0:
-                    self.play(FadeOut(intro), run_time=0.25)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "bcde", [
+                B.Panel(B.pair(B.pic("eye"), B.pic("repeat"), B.pic("explosion"), h=2.2, w=3.0, buff=0.6), r"peeking every day breaks the test"),
+                B.Panel(B.pair(B.pic("light_bulb"), B.pic("decay"), h=2.6, w=3.6, buff=0.7), r"new things please, then don't"),
+                B.Panel(B.pair(B.pic("speech"), B.pic("links"), B.pic("speech"), h=2.2, w=3.0, buff=0.6), r"your friends see it, too"),
+                B.Panel(B.pair(B.pic("gauge_face"), B.pic("gauge_face"), B.pic("gauge_face"), h=2.2, w=3.0, buff=0.6), r"dozens of dials"),
+                B.Panel(B.pair(B.pic("two_docs"), B.say_(r"$=$", "#FF9F43"), B.pic("two_docs"), B.say_("?", "#FF9F43"), h=1.9, w=2.4), r"same against same: does it say five percent?"),
+            ])
         self.clear_scene()
 
     def board(self):

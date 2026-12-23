@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats16.common import *  # noqa: F403
@@ -185,13 +188,6 @@ class Permutation(StatsScene):
         self.clear_scene()
 
     def limits(self):
-        rows = fit_rows(VGroup(
-            label(r"the null must make the data exchangeable", font_size=26),
-            label(r"``same mean, \ different spreads'' does not: \ the test then answers a different question", font_size=24, color=RES),
-            label(r"time and cluster dependence may require restricted permutations: \ Part 17", font_size=24, color=RES),
-            label(r"invert permutation tests for intervals; \ bootstrap also estimates SEs", font_size=24, color=BOOT),
-        ), 12.4, 0.5, [0, 0, 0])
-        intro = label('Exact calibration depends on the null symmetry', font_size=36)
         with self.voiceover(
             "The limits. <bookmark mark='a'/> The null hypothesis must make the observations exchangeable. "
             "<bookmark mark='b'/> \"Same mean, but perhaps different spreads\" doesn't: shuffling then tests whether the "
@@ -199,10 +195,10 @@ class Permutation(StatsScene):
             "clusters, generally need permutations that respect their dependence: Part 17. Some dependent laws are exchangeable. <bookmark mark='d'/> Permutation tests can also be inverted for confidence sets. "
             "For standard errors and another approach to intervals, we turn to the bootstrap."
         ) as vo:
-            self.play(FadeIn(intro))
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                if k == 0:
-                    self.play(FadeOut(intro), run_time=0.25)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "bcd", [
+                B.Panel(B.pair(B.pic("shuffle"), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"shuffling needs things to be swappable"),
+                B.Panel(B.pair(B.pic("two_humps"), B.say_(r"$\neq$", "#FF7A7A"), B.pic("bell"), h=2.2, w=3.0, buff=0.6), r"same middle, different spread: not enough"),
+                B.Panel(B.pair(B.pic("links"), B.crossed(B.pic("shuffle")), h=2.6, w=3.6, buff=0.7), r"linked data can't be shuffled freely"),
+                B.Panel(B.pair(B.pic("shuffle"), B.pic("ruler"), h=2.6, w=3.6, buff=0.7), r"and it gives intervals, too"),
+            ])
         self.clear_scene()

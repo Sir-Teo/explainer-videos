@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats32.common import *  # noqa: F403
@@ -46,12 +49,6 @@ class Hook(StatsScene):
         self.clear_scene()
 
     def mri(self):
-        rows = fit_rows(VGroup(
-            label(r"an MRI scanner does not take a photograph", font_size=26),
-            label(r"it measures the image's Fourier coefficients, \ one line of `k-space' at a time", font_size=26, color=SPIKE),
-            label(r"each line costs time in the scanner: \ minutes for a child holding still", font_size=26),
-            label(r"so: \ how few coefficients can we get away with?", font_size=26, color=LASSO),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The setting matters. A magnetic resonance scanner does not take a photograph. "
             "<bookmark mark='b'/> It measures the Fourier coefficients of the image, the amplitudes of waves of every "
@@ -60,9 +57,12 @@ class Hook(StatsScene):
             "<bookmark mark='d'/> So the practical question is: how few Fourier coefficients can we measure and still get "
             "the image?"
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.crossed(D.film_roll()), B.pic("brain"), h=2.6, w=3.6, buff=0.7), r"not a photograph"),
+                B.Panel(B.pair(B.pic("wave"), B.pic("wave"), B.pic("wave"), h=2.2, w=3.0, buff=0.6), r"it measures waves, line by line"),
+                B.Panel(B.pair(B.pic("clock"), B.pic("cradle"), h=2.6, w=3.6, buff=0.7), r"each line takes time; hold still!"),
+                B.Panel(B.pair(B.pic("snip"), B.pic("wave"), B.say_("?", "#B79CFF"), h=2.2, w=3.0, buff=0.6), r"how few lines are enough?"),
+            ])
         self.clear_scene()
 
     def phantom(self):
@@ -179,12 +179,6 @@ class Hook(StatsScene):
         self.clear_scene()
 
     def count(self):
-        rows = fit_rows(VGroup(
-            label(r"regression has the same problem: \ more variables than observations", font_size=26),
-            label(r"gene expression: \ 20{,}000 genes, \ 100 patients", font_size=26, color=LASSO),
-            label(r"least squares has infinitely many exact fits", font_size=26, color=RES),
-            label(r"the bet on sparsity: \ assume few coefficients matter, \ and find them", font_size=26, color=SPIKE),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Statistics meets the same problem constantly. <bookmark mark='b'/> In a "
             "gene-expression study there may be twenty thousand genes measured on a hundred patients. <bookmark "
@@ -194,7 +188,10 @@ class Hook(StatsScene):
             "smoothness, low rank or many small effects, can support different methods; the sparse assumption must be"
             " assessed."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("crowd_dots"), B.say_(r"$>$", "#5AC8FA"), B.table_(2.4, 1.8), h=2.2, w=3.0, buff=0.6), r"the same problem, everywhere"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"20{,}000", "#FF7A7A")), r"genes", size=40), B.named(B.pair(B.say_(r"100", "#FF7A7A")), r"patients", size=40), buff=0.9), r"more unknowns than people"),
+                B.Panel(B.pair(B.say_(r"$\infty$", "#4CD98A"), B.say_("?", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"endless perfect fits, all meaningless"),
+                B.Panel(B.pair(B.pic("sparse"), D.coin(1.0), h=2.6, w=3.6, buff=0.7), r"so bet that few matter"),
+            ])
         self.clear_scene()

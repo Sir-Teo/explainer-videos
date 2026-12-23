@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats19.common import *  # noqa: F403
@@ -242,20 +245,17 @@ class Metrics(StatsScene):
         self.clear_scene()
 
     def lessons(self):
-        rows = fit_rows(VGroup(
-            label(r"accuracy hides imbalance: \ always compare with the base rate", font_size=24),
-            label(r"recall and precision trade off through the threshold", font_size=24, color=OBS),
-            label(r"ROC and AUC: \ ranking quality, \ threshold-free", font_size=24, color=HIT),
-            label(r"precision--recall: \ when positives are rare", font_size=24, color=S.CTRL),
-            label(r"calibration and the Brier score: \ are the probabilities honest?", font_size=24, color=GREY_A),
-        ), 12.4, 0.5, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> So: accuracy hides imbalance, so always compare with the base rate. <bookmark mark='b'/> Recall "
             "and precision trade off through the threshold, which costs should set. <bookmark mark='c'/> The ROC curve and its "
             "area measure ranking quality, free of any threshold. <bookmark mark='d'/> Precision–recall curves matter when "
             "positives are rare. <bookmark mark='e'/> And calibration asks whether the probabilities themselves can be trusted."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.donut(0.99, "#5AC8FA"), B.pic("mask"), h=2.6, w=3.6, buff=0.7), r"``99 percent right'' can mean nothing"),
+                B.Panel(B.pair(B.pic("lever"), D.scales(), h=2.6, w=3.6, buff=0.7), r"catch more, or cry wolf less"),
+                B.Panel(B.pair(B.pic("curves_race"), B.pic("ruler"), h=2.6, w=3.6, buff=0.7), r"one number for the ranking"),
+                B.Panel(B.pair(B.pic("sparse"), D.magnifier(), h=2.6, w=3.6, buff=0.7), r"when what you seek is rare"),
+                B.Panel(B.pair(B.pic("gauge_face"), B.say_("?", "#FF9F43"), h=2.6, w=3.6, buff=0.7), r"and do its percentages mean what they say?"),
+            ])
         self.clear_scene()

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats11.common import *  # noqa: F403
@@ -77,13 +80,6 @@ class Prediction(StatsScene):
 
     def skewed(self):
         d = load("prediction")
-        rows = fit_rows(VGroup(
-            label(r"but the pivot needs normal data", font_size=28),
-            MathTex(rf"\text{{the World's incomes, }} n = 19:\ \ \text{{normal prediction interval covers }} {100 * d['pi_inc']:.1f}\%", font_size=30,
-                    color=MISS),
-            label(r"averaging rescues confidence intervals for means (Part 6's CLT); \ nothing rescues a prediction for one person", font_size=24),
-            label(r"a prediction interval depends on the shape of the population, \ not just its mean and SD", font_size=24, color=GREY_A),
-        ), 12.6, 0.42, [0, 0.0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> There's a catch. The prediction pivot needs normal data, and here the central limit "
             "theorem can't help. <bookmark mark='b'/> On the World's skewed incomes, with nineteen observations, the "
@@ -92,9 +88,12 @@ class Prediction(StatsScene):
             "rescued by averaging; a prediction for one person has nothing to average. <bookmark mark='d'/> Predicting an "
             "individual requires knowing the shape of the population. Or does it?"
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.crossed(B.pic("bell")), B.pic("outage"), h=2.6, w=3.6, buff=0.7), r"it needs a bell curve"),
+                B.Panel(B.pair(B.donut(0.937, "#FF9F43", says=r"93.7\%"), D.coin_stack(5, 0.5), h=2.6, w=3.6, buff=0.7), r"incomes aren't one"),
+                B.Panel(B.pair(D.person(2.2), B.say_("?", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"one person has nobody to average with"),
+                B.Panel(B.pair(B.pic("hist"), B.say_("?", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"so must we know the shape?"),
+            ])
         self.clear_scene()
 
     def wilks(self):

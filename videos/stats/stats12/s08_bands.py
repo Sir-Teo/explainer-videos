@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats12.common import *  # noqa: F403
@@ -95,13 +98,6 @@ class Bands(StatsScene):
         self.clear_scene()
 
     def lesson(self):
-        rows = fit_rows(VGroup(
-            label(r"which band answers your question?", font_size=30, color=OBS),
-            label(r"``how tall are children of 180 cm parents, \ on average?'': \ the confidence band", font_size=24),
-            label(r"``how tall will \emph{this} child be?'': \ the prediction band", font_size=24),
-            label(r"``where is the whole regression line?'': \ Working--Hotelling", font_size=24),
-            label(r"software draws the first by default; \ the question usually wants the second", font_size=24, color=GREY_A),
-        ), 12.6, 0.42, [0, 0.0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> So which band answers your question? <bookmark mark='b'/> How tall are the children of tall "
             "parents, on average? The confidence band. <bookmark mark='c'/> How tall will this particular child be? The "
@@ -109,9 +105,13 @@ class Bands(StatsScene):
             "<bookmark mark='e'/> Plotting software usually draws the first by default, while the question people are asking "
             "is usually the second."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("two_docs"), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"which band?"),
+                B.Panel(B.pair(B.people(5, "#FF7A7A"), B.pic("ruler"), h=2.6, w=3.6, buff=0.7), r"children like these, on average"),
+                B.Panel(B.pair(D.person(2.2), B.pic("ruler"), h=2.6, w=3.6, buff=0.7), r"this one child: much wider"),
+                B.Panel(Line([-2, -0.6, 0], [2, 0.6, 0], color="#5AC8FA", stroke_width=14), r"the whole line at once"),
+                B.Panel(B.pair(D.laptop(2.4), B.say_(r"$\neq$", "#FF9F43"), D.person(2.2), h=2.2, w=3.0, buff=0.6), r"software draws the first; people ask the second"),
+            ])
         self.clear_scene()
 
     def one_family(self):

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats17.common import *  # noqa: F403
@@ -227,13 +230,6 @@ class Forecast(StatsScene):
 
     def cautions(self):
         d = load("forecast")
-        rows = fit_rows(VGroup(
-            label(r"intervals assume the model is right, \ and its parameters known", font_size=24),
-            label(r"estimated parameters add error; \ the bootstrap can include it (Part 16)", font_size=24, color=BOOT),
-            label(r"normal shocks gave intervals below zero: \ check the error distribution", font_size=24, color=RES),
-            label(r"of the 31 years, \ 87\% (AR(2)) and 90\% (AR(8)) fell inside the 95\% bands", font_size=24, color=OBS),
-            label(r"score forecasts on data the model never saw", font_size=26, color=HIT),
-        ), 12.4, 0.48, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Some cautions. Forecast intervals assume the model is right and its parameters known. "
             "<bookmark mark='b'/> Estimated parameters add error, which refitting simulated training histories and adding new future shocks in Part 16's "
@@ -243,7 +239,11 @@ class Forecast(StatsScene):
             "percent inside the AR eight's: short of the promise, though thirty-one correlated years are a small test. "
             "<bookmark mark='e'/> Above all, score forecasts on data the model never saw."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("lock"), D.gear(), h=2.6, w=3.6, buff=0.7), r"the band assumes the model is right"),
+                B.Panel(B.pair(B.pic("bell"), B.say_(r"$+$", "#FF7A7A"), B.pic("bell"), h=2.2, w=3.0, buff=0.6), r"add the doubt about its numbers"),
+                B.Panel(B.pair(B.say_(r"$< 0$", "#4CD98A"), B.crossed(D.sun(0.9)), h=2.6, w=3.6, buff=0.7), r"and sunspots can't be negative"),
+                B.Panel(B.pair(B.donut(0.87, "#5AC8FA", says=r"87\%"), B.donut(0.90, "#4CD98A", says=r"90\%"), B.crossed(B.say_(r"$95\%$", "#B79CFF")), h=2.2, w=3.0, buff=0.6), r"promised ninety-five; got less"),
+                B.Panel(B.pair(B.pic("lock"), B.pic("clock"), h=2.6, w=3.6, buff=0.7), r"score it on what it never saw"),
+            ])
         self.clear_scene()

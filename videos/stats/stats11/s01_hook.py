@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats11.common import *  # noqa: F403
@@ -14,12 +17,6 @@ class Hook(StatsScene):
         self.title(PART)
 
     def textbook(self):
-        f = MathTex(r"\hat p \pm 1.96\sqrt{\frac{\hat p(1 - \hat p)}{n}}", font_size=60, color=OBS).move_to([0, 1.2, 0])
-        rows = fit_rows(VGroup(
-            label(r"the interval for a proportion in nearly every textbook, \ poll and spreadsheet", font_size=28),
-            label(r"Laplace (1812) to Wald (1943): \ ``the Wald interval''", font_size=24, color=GREY_A),
-            label(r"it promises to catch $p$ 95\% of the time. \ Does it?", font_size=30, color=OBS),
-        ), 12.6, 0.36, [0, -1.4, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Here's the most widely used confidence interval in the world: the sample proportion, "
             "plus or minus one point nine six standard errors. <bookmark mark='b'/> It's in nearly every textbook, every "
@@ -28,11 +25,11 @@ class Hook(StatsScene):
             "time. Let's check, exactly. For a binomial count there are only n plus one possible outcomes, so the "
             "chance the interval covers the truth can be computed exactly, with no simulation at all."
         ) as vo:
-            vo.wait_until("a")
-            self.play(Write(f))
-            for k, m_ in enumerate("bc"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k] if k == 0 else rows[1:], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.say_(r"$\hat p \pm 1.96\,\mathrm{SE}$", "#5AC8FA"), r"the most used interval in the world"),
+                B.Panel(B.pair(D.book(1.8), B.pic("speech"), B.table_(2.4, 1.8), h=2.2, w=3.0, buff=0.6), r"textbooks, polls, spreadsheets"),
+                B.Panel(B.pair(B.donut(0.95, "#4CD98A"), B.say_("?", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"let's check that promise, exactly"),
+            ])
         self.clear_scene()
 
     def sawtooth(self):

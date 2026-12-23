@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats21.common import *  # noqa: F403
@@ -198,12 +201,6 @@ class Lagrange(StatsScene):
         self.clear_scene()
 
     def uses(self):
-        rows = fit_rows(VGroup(
-            label(r"constrained MLEs: \ proportions, \ ordered means (isotonic regression)", font_size=24, color=FIT),
-            label(r"estimates on a boundary: \ a variance of zero, \ a probability of one", font_size=24, color=RES),
-            label(r"there, \ Wald and LR tests change their distributions: \ Parts 46--47", font_size=22, color=GREY_A),
-            label(r"multipliers as sensitivities: \ how much the optimum moves if the constraint relaxes", font_size=24, color=PATH),
-        ), 12.4, 0.55, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Constraints are everywhere in statistics: probabilities that add to one, means "
             "known to be ordered, which isotonic regression handles. <bookmark mark='b'/> Sometimes the best estimate"
@@ -212,7 +209,10 @@ class Lagrange(StatsScene):
             " suitable sensitivity regularity, a multiplier gives the local derivative of the optimal value when the "
             "constraint is relaxed, the shadow price of the bakery."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.say_(r"$\sum p_i = 1$", "#5AC8FA"), B.pic("steps"), h=2.6, w=3.6, buff=0.7), r"sums to one; kept in order"),
+                B.Panel(B.pair(B.pic("door"), B.say_(r"0", "#FF7A7A"), h=2.6, w=3.6, buff=0.7), r"sometimes the best is on the edge"),
+                B.Panel(B.pair(B.crossed(B.pic("bell")), h=3.2, w=6.0), r"and there the usual tests fail"),
+                B.Panel(B.pair(D.price_tag("$40"), B.pic("lock"), h=2.6, w=3.6, buff=0.7), r"a limit has a price"),
+            ])
         self.clear_scene()

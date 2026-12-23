@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats13.common import *  # noqa: F403
@@ -223,13 +226,6 @@ class Optimal(StatsScene):
         self.clear_scene()
 
     def caveat(self):
-        rows = fit_rows(VGroup(
-            label(r"other criteria: \ A (average variance), \ E (worst direction), \ I (average prediction variance)", font_size=24),
-            label(r"the design is optimal for the model you assumed", font_size=26, color=OBS),
-            label(r"thirds at $-1, 0, 1$ cannot detect a cubic: \ add a few points to test lack of fit", font_size=24, color=RES),
-            label(r"Box \& Draper (1959): \ bias from the wrong model often matters more than variance", font_size=24),
-            label(r"designs that adapt to the data as they arrive: \ Part 58", font_size=22, color=GREY_A),
-        ), 12.4, 0.44, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> There are other criteria: A for the average variance of the coefficients, E for the worst "
             "direction, I for the average prediction variance. They often agree roughly, and the theory handles them all. "
@@ -240,7 +236,11 @@ class Optimal(StatsScene):
             "For nonlinear models the best design depends on the unknown parameters themselves, which suggests choosing each "
             "observation from the data so far. Adaptive designs, and the care their inference needs, come back in Part 58."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(D.trophy(2.0), B.pic("lever"), B.say_("?", "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"best at what?"),
+                B.Panel(B.pair(B.pic("lock"), B.pic("wave"), h=2.6, w=3.6, buff=0.7), r"best only for the model you assumed"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"3", "#4CD98A")), r"points", size=40), B.say_("?", "#4CD98A"), buff=0.9), r"three points can't show a third bend"),
+                B.Panel(B.pair(D.scales(), B.pic("outage"), h=2.6, w=3.6, buff=0.7), r"a wrong model hurts more than noise"),
+                B.Panel(B.pair(B.pic("repeat"), B.pic("target"), h=2.6, w=3.6, buff=0.7), r"or choose the next point from the last"),
+            ])
         self.clear_scene()

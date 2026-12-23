@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 from scipy import stats
 
@@ -174,14 +177,6 @@ class Priors(StatsScene):
         self.clear_scene()
 
     def kinds(self):
-        rows = fit_rows(VGroup(
-            label(r"informative: \ real earlier evidence, \ stated and defended", font_size=26, color=S.CTRL),
-            label(r"weakly informative: \ rule out the absurd, \ e.g. \ Cauchy(0, 2.5) on scaled log-odds slopes \ (Gelman et al. 2008)", font_size=24, color=S.LIK),
-            label(r"reference and Jeffreys priors: \ specified reference rules; \ not automatic coverage guarantees", font_size=24, color=S.ALT),
-            label(r"improper priors: \ fine if the posterior integrates, \ fatal if it does not", font_size=24, color=RES),
-            label(r"always: \ a sensitivity analysis, \ several priors side by side", font_size=26, color=OBS),
-        ), 12.4, 0.46, [0, 0, 0])
-        intro = label('State the prior and check sensitivity', font_size=36)
         with self.voiceover(
             "In practice there are several kinds of prior. <bookmark mark='a'/> Informative priors encode real earlier evidence, "
             "a previous trial or a physical law, and should be stated and defended like any other assumption. "
@@ -192,12 +187,13 @@ class Priors(StatsScene):
             "with separated logistic data, as in Part 14, a flat prior gives an improper posterior. <bookmark mark='e'/> And "
             "always do what we just did: a sensitivity analysis, reporting how the conclusion moves across reasonable priors."
         ) as vo:
-            self.play(FadeIn(intro))
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                if k == 0:
-                    self.play(FadeOut(intro), run_time=0.25)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "bcde", [
+                B.Panel(B.pair(D.folder(2.2), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"informed: by earlier evidence"),
+                B.Panel(B.pair(B.crossed(B.tower()), B.pic("wave"), h=2.6, w=3.6, buff=0.7), r"weakly informed: rule out the absurd"),
+                B.Panel(B.pair(B.pic("bell"), B.pic("speech"), h=2.6, w=3.6, buff=0.7), r"reference: let the data speak"),
+                B.Panel(B.pair(B.say_(r"$\int = \infty$", "#B79CFF"), B.pic("outage"), h=2.6, w=3.6, buff=0.7), r"improper: handle with care"),
+                B.Panel(B.pair(B.pic("lever"), B.pic("ruler"), h=2.6, w=3.6, buff=0.7), r"and always: does the answer move?"),
+            ])
         self.clear_scene()
 
     def prior_predictive(self):

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.stats.stats26.common import *  # noqa: F403
 
 
@@ -23,15 +26,6 @@ class Argument(StatsScene):
         self.chapter(12, r"The argument, \ honestly", r"Two hundred years of disagreement", lit=(1763, 1990), part=PART, said="Chapter twelve. The argument, honestly.")
 
     def history(self):
-        items = [
-            (r"1763--1812: \ Bayes and Laplace; \ inverse probability is simply probability", PATH),
-            (r"1920s--30s: \ Fisher calls it `founded upon an error'; \ Neyman and Pearson build frequentism", RES),
-            (r"1939--54: \ Jeffreys keeps it alive; \ de Finetti and Savage ground it in coherence", PRIOR),
-            (r"1960s--80s: \ a minority view; \ hard integrals limit it to conjugate models", GREY_A),
-            (r"1990: \ Gelfand \& Smith help make many complex models practical", SHRUNK),
-            (r"today: \ both schools in daily use, \ often by the same people", HIT),
-        ]
-        rows = fit_rows(VGroup(*[label(t, font_size=24, color=c) for t, c in items]), 12.6, 0.45, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> A short history, as Sharon McGrayne tells it in The Theory That Would Not Die. For "
             "Bayes and Laplace, reasoning from data to causes was simply probability. <bookmark mark='b'/> In the "
@@ -45,9 +39,14 @@ class Argument(StatsScene):
             "Bayesian methods spread fast. <bookmark mark='f'/> Today both schools are in daily use, often by the "
             "same people."
         ) as vo:
-            for k, m_ in enumerate("abcdef"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.pair(B.say_(r"1700s", "#5AC8FA"), D.moon(0.9), h=2.6, w=3.6, buff=0.7), r"once, it was simply probability"),
+                B.Panel(B.pair(B.crossed(D.book(1.8)), B.say_(r"1920s", "#FF7A7A"), h=2.6, w=3.6, buff=0.7), r"then dismissed"),
+                B.Panel(B.pair(D.book(1.8), D.coin_stack(5, 0.5), h=2.6, w=3.6, buff=0.7), r"kept alive by a few"),
+                B.Panel(B.pair(B.pic("hourglass"), B.pic("matrix"), h=2.6, w=3.6, buff=0.7), r"too hard to compute"),
+                B.Panel(B.pair(B.say_(r"1990", "#FF9F43"), D.laptop(2.4), D.rocket(2.6), h=2.2, w=3.0, buff=0.6), r"until a trick, and computers"),
+                B.Panel(B.pair(B.pic("two_chairs"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"today, both, often side by side"),
+            ])
         self.clear_scene()
 
     def coherence(self):
@@ -80,12 +79,6 @@ class Argument(StatsScene):
         self.clear_scene()
 
     def objections(self):
-        rows = fit_rows(VGroup(
-            label(r"whose prior? \ two analysts, \ two posteriors", font_size=24, color=RES),
-            label(r"coherence is about one person's beliefs, \ not about being right", font_size=24, color=RES),
-            label(r"a model that is wrong is updated coherently to wrong answers", font_size=24, color=RES),
-            label(r"replies: \ priors in the open, \ sensitivity, \ checking, \ chapters 3, \ 10, \ 11", font_size=24, color=SHRUNK),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The objections are serious too. Whose prior? Two analysts with different priors reach "
             "different conclusions from the same data. <bookmark mark='b'/> Coherence guarantees consistency within one "
@@ -94,9 +87,12 @@ class Argument(StatsScene):
             "modern replies are this part's practical chapters: priors stated openly, sensitivity analysis, and model "
             "checking, which steps outside pure coherence."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.person(2.2), B.say_(r"$\neq$", "#5AC8FA"), D.person(2.2), B.say_("?", "#5AC8FA"), h=1.9, w=2.4), r"whose belief?"),
+                B.Panel(B.pair(D.scales(), B.crossed(B.pic("target")), h=2.6, w=3.6, buff=0.7), r"consistent isn't correct"),
+                B.Panel(B.pair(D.gear(), B.pic("outage"), h=2.6, w=3.6, buff=0.7), r"a wrong model learns wrong things"),
+                B.Panel(B.pair(B.pic("speech"), B.pic("lever"), D.magnifier(), h=2.2, w=3.0, buff=0.6), r"so be open, vary it, check it"),
+            ])
         self.clear_scene()
 
     def calibrated(self):

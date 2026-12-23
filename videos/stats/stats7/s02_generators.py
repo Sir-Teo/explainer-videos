@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats7.common import *  # noqa: F403
@@ -224,16 +227,6 @@ class Generators(StatsScene):
         self.clear_scene()
 
     def twister(self):
-        rows = fit_rows(VGroup(
-            label(r"the Mersenne Twister \ (Matsumoto \& Nishimura, 1998)", font_size=28, color=S.MUSEUM),
-            MathTex(r"\text{period } 2^{19937} - 1, \ \ 623\text{-dimensionally equidistributed at 32-bit accuracy}", font_size=30),
-            label(r"the default in Python's \texttt{random}, \ in R, \ in MATLAB, \ for a quarter of a century", font_size=24,
-                  color=GREY_A),
-            label(r"but it is linear over the bits: \ it fails two of BigCrush's linear-complexity tests", font_size=24, color=BAD),
-            label(r"and its 2.5 KB state recovers from a bad seed slowly", font_size=24, color=BAD),
-            label(r"a long period is necessary, \ never sufficient", font_size=28, color=S.ACCENT),
-        ), 12.6, 0.32, [0, 0.2, 0])
-        intro = label('Period and equidistribution are different checks', font_size=36)
         with self.voiceover(
             "You've almost certainly used another generator. <bookmark mark='a'/> In 1998 Makoto Matsumoto and Takuji "
             "Nishimura published the Mersenne Twister. <bookmark mark='b'/> Its period is two to the nineteen thousand "
@@ -244,10 +237,12 @@ class Generators(StatsScene):
             "many zeros. <bookmark mark='f'/> The lesson: an astronomically long period is necessary, but it is never "
             "enough."
         ) as vo:
-            self.play(FadeIn(intro))
-            for k, m in enumerate("abcdef"):
-                vo.wait_until(m)
-                if k == 0:
-                    self.play(FadeOut(intro), run_time=0.25)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "bcdef", [
+                B.Panel(B.pair(B.pic("dice"), B.say_(r"1998", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"the Mersenne Twister"),
+                B.Panel(B.pair(B.say_(r"$2^{19937} - 1$", "#FF7A7A"), B.pic("repeat"), h=2.6, w=3.6, buff=0.7), r"how long until it repeats"),
+                B.Panel(B.pair(D.laptop(2.4), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"the default nearly everywhere"),
+                B.Panel(B.pair(B.crossed(B.pic("shield_check")), D.magnifier(), h=2.6, w=3.6, buff=0.7), r"but built from straight lines, and it shows"),
+                B.Panel(B.pair(B.say_(r"000000", "#FF9F43"), B.pic("hourglass"), h=2.6, w=3.6, buff=0.7), r"a bad seed takes ages to shake off"),
+                B.Panel(B.pair(Line([-2, -0.6, 0], [2, 0.6, 0], color="#5AC8FA", stroke_width=14), B.crossed(B.pic("shield_check")), h=2.6, w=3.6, buff=0.7), r"a long period is needed, never enough"),
+            ])
         self.clear_scene()

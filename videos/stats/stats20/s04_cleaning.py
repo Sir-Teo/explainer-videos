@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.stats.stats20.common import *  # noqa: F403
 
 
@@ -166,13 +169,6 @@ class Cleaning(StatsScene):
 
     def meds(self):
         r = load("reverse")
-        rows = fit_rows(VGroup(
-            label(rf"on BP medicine: \ {100 * r['meds_share']:.0f}\% of adults", font_size=26, color=BP),
-            label(r"their pressure reflects treatment as well as diet", font_size=24),
-            label(r"so the primary sample excludes them, \ and the estimand changes:", font_size=24, color=OBS),
-            label(r"``US adults 20+ \emph{not taking blood-pressure medicine}''", font_size=26, color=SALT),
-            label(r"a cleaning step that redefines the question must say so, \ in the report", font_size=22, color=RES),
-        ), 12.4, 0.45, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> That last step deserves a pause. Twenty-four percent of American adults take "
             "medicine for blood pressure. <bookmark mark='b'/> Their pressure may reflect treatment as well as diet, "
@@ -184,22 +180,16 @@ class Cleaning(StatsScene):
             "are retained unless a positive test is recorded. Those assumptions and the exclusions belong in the "
             "report; they do not establish every person's true eligibility."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.donut(r['meds_share'], "#FF9F43", says=rf"{100 * r['meds_share']:.0f}\%"), D.pill_bottle(2.2), h=2.6, w=3.6, buff=0.7), r"take medicine for blood pressure"),
+                B.Panel(B.pair(D.pill_bottle(2.2), B.pic("salt"), B.say_("?", "#FF7A7A"), h=2.2, w=3.0, buff=0.6), r"diet, or the pills?"),
+                B.Panel(B.pair(B.crossed(B.people(5, "#4CD98A")), B.say_(r"$\neq$", "#4CD98A"), B.pic("snip"), h=2.2, w=3.0, buff=0.6), r"leave them out: that's not just cleaning"),
+                B.Panel(B.pair(B.people(5, "#B79CFF"), B.pic("clock"), h=2.6, w=3.6, buff=0.7), r"who is left: younger, healthier"),
+                B.Panel(B.pair(B.pic("clipboard"), B.pic("speech"), h=2.6, w=3.6, buff=0.7), r"so the report must say so"),
+            ])
         self.clear_scene()
 
     def rules(self):
-        rows = fit_rows(VGroup(
-            label(r"read the codebook before the data", font_size=24),
-            label(r"never overwrite the raw file; \ clean in code, \ from the raw file, \ every time", font_size=24, color=DES),
-            label(r"log every exclusion: \ what, \ why, \ how many", font_size=24, color=OBS),
-            label(r"rules fixed in advance; \ never ``remove the outliers'' after the fit", font_size=24, color=RES),
-            label(r"a step that changes the population changes the estimand: \ say so", font_size=24, color=SALT),
-        ), 12.4, 0.5, [0, 0, 0])
-        intro = label('Apply explicit plausibility rules and retain an audit trail', font_size=36).move_to([0, 3.2, 0])
-        if intro.width > 12.5:
-            intro.width = 12.5
         with self.voiceover(
             "So the rules of cleaning. <bookmark mark='a'/> Read the codebook before the data. <bookmark mark='b'/> Never edit "
             "the raw file: do every step in code, starting from the original download, so the whole chain can be rerun. "
@@ -207,8 +197,11 @@ class Cleaning(StatsScene):
             "fitting, and never drop points afterwards because they pull the line the wrong way. <bookmark mark='e'/> And when a "
             "step changes who is in the population, it changes the question, and the report must say so."
         ) as vo:
-            self.play(FadeIn(intro))
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "bcde", [
+                B.Panel(B.pair(D.book(1.8), D.magnifier(), h=2.6, w=3.6, buff=0.7), r"read the codebook first"),
+                B.Panel(B.pair(B.pic("lock"), D.folder(2.2), B.pic("code_page"), h=2.2, w=3.0, buff=0.6), r"never touch the raw file"),
+                B.Panel(B.pair(B.pic("clipboard"), B.pic("snip"), h=2.6, w=3.6, buff=0.7), r"write down every exclusion"),
+                B.Panel(B.pair(B.pic("lock"), B.crossed(B.pic("lever")), h=2.6, w=3.6, buff=0.7), r"set the rules before you fit"),
+                B.Panel(B.pair(B.people(5, "#FF9F43"), B.say_(r"$\to$", "#FF9F43"), B.say_("?", "#FF9F43"), h=2.2, w=3.0, buff=0.6), r"change who's in, change the question"),
+            ])
         self.clear_scene()

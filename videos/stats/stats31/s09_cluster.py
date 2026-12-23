@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats31.common import *  # noqa: F403
@@ -244,12 +247,6 @@ class Cluster(StatsScene):
         self.clear_scene()
 
     def cautions(self):
-        rows = fit_rows(VGroup(
-            label(r"clustering always returns clusters, \ even from structureless data", font_size=24, color=RES),
-            label(r"scaling the variables changes $k$-means's answer", font_size=24),
-            label(r"other notions: \ hierarchical trees, \ density (DBSCAN), \ spectral", font_size=24, color=MAPC),
-            label(r"is a cluster real? \ check it survives resampling \ (Part 16)", font_size=24, color=PATH),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Cautions. K-means returns the requested partition even from structureless data; "
             "some density algorithms may instead label points as noise. <bookmark mark='b'/> Rescaling a variable "
@@ -259,9 +256,12 @@ class Cluster(StatsScene):
             "cluster is real is a statistical question: at the least, check its resampling stability and relevance to"
             " the task. Stability alone does not prove a natural kind or a unique true partition."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.then(B.pair(B.pic("dice")), B.pair(B.pic("two_crowds"), B.say_("?", "#5AC8FA"))), r"it always finds clusters"),
+                B.Panel(B.pair(B.pic("ruler"), B.pic("lever"), h=2.6, w=3.6, buff=0.7), r"change the unit, change the groups"),
+                B.Panel(B.pair(B.pic("multiply_tree"), B.pic("map_dots"), B.pic("contour"), h=2.2, w=3.0, buff=0.6), r"and there are other kinds of cluster"),
+                B.Panel(B.pair(B.pic("repeat"), D.magnifier(), h=2.6, w=3.6, buff=0.7), r"real? at least, do it again"),
+            ])
         self.clear_scene()
 
     def pitfalls(self):

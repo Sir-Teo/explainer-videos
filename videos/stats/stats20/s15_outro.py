@@ -98,16 +98,6 @@ class Outro(StatsScene):
         self.clear_scene()
 
     def degree(self):
-        rows = fit_rows(VGroup(
-            label(r"Stage I: \ the foundations, \ Parts 1--10", font_size=26, color=GREY_A),
-            label(r"Stage II: \ the methods, \ Parts 11--20", font_size=26, color=GREY_A),
-            label(r"probability, \ inference, \ regression, \ design, \ Bayes, \ the bootstrap, \ time series, \ surveys, \ prediction", font_size=22),
-            label(r"and one analysis, \ start to finish", font_size=26, color=SALT),
-            label(r"the Bachelor's", font_size=48, color=S.ACCENT),
-        ), 12.4, 0.5, [0, 0, 0])
-        intro = label('The course completes its bachelor-level stage', font_size=36)
-        if intro.width > 12.5:
-            intro.width = 12.5
         with self.voiceover(
             "<bookmark mark='a'/> That completes the first two stages: the foundations, <bookmark mark='b'/> and the "
             "methods. <bookmark mark='c'/> Probability and inference, regression and experimental design, counts and "
@@ -115,13 +105,13 @@ class Outro(StatsScene):
             "done honestly from beginning to end. <bookmark mark='e'/> That completes this course's bachelor-level "
             "stage; the curriculum is not an accredited degree."
         ) as vo:
-            self.play(FadeIn(intro))
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                if k == 0:
-                    self.play(FadeOut(intro), run_time=0.25)
-                self.play(FadeIn(rows[k], shift=UP * 0.15))
-        self.wait(1.5)
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(B.tower(), B.named(B.pair(B.say_(r"10", "#5AC8FA")), r"parts", size=40), buff=0.9), r"the foundations"),
+                B.Panel(B.row(D.gear(), B.named(B.pair(B.say_(r"10", "#FF7A7A")), r"parts", size=40), buff=0.9), r"and the methods"),
+                B.Panel(B.pair(B.pic("dice"), Line([-2, -0.6, 0], [2, 0.6, 0], color="#5AC8FA", stroke_width=14), B.pic("crystal"), h=2.2, w=3.0, buff=0.6), r"chance, lines, forecasts"),
+                B.Panel(B.pair(B.pic("clipboard"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"and one honest analysis"),
+                B.Panel(D.book(1.8), r"a first course, done"),
+            ])
         self.clear_scene()
 
     def transcript(self):

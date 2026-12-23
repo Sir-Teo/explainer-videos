@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 from scipy import stats
 
@@ -149,13 +152,6 @@ class NormalModel(StatsScene):
         self.clear_scene()
 
     def agreement(self):
-        rows = fit_rows(VGroup(
-            label(r"here, \ the reference prior reproduces the classical intervals exactly", font_size=26, color=OBS),
-            label(r"the numbers agree; \ the interpretations do not", font_size=24),
-            label(r"a probability for $\mu$, \ given these data, \ versus a promise about a procedure", font_size=24, color=GREY_A),
-            label(r"Jeffreys (1939) \ and \ Fisher's fiducial argument (1930) \ reached these intervals by different roads", font_size=24, color=S.ALT),
-            label(r"add real prior information, \ and they part: \ chapter nine", font_size=24, color=POST),
-        ), 12.4, 0.46, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> So in the normal model, the reference prior reproduces the classical intervals exactly. "
             "<bookmark mark='b'/> The numbers agree; the interpretations don't. <bookmark mark='c'/> One is a probability "
@@ -164,9 +160,13 @@ class NormalModel(StatsScene):
             "1930, reached these same intervals by different roads, and argued about it for decades. <bookmark mark='e'/> Put real "
             "prior information in, and the two part company. Chapter nine measures how."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("two_docs"), B.say_(r"$=$", "#5AC8FA"), B.pic("two_docs"), h=2.2, w=3.0, buff=0.6), r"the same interval"),
+                B.Panel(B.pair(B.pic("speech"), B.say_(r"$\neq$", "#FF7A7A"), B.pic("speech"), h=2.2, w=3.0, buff=0.6), r"a different meaning"),
+                B.Panel(B.row(B.named(B.pair(D.person(2.2)), r"these data", size=40), B.named(B.pair(B.pic("repeat")), r"over and over", size=40), buff=0.9), r"one about now, one about always"),
+                B.Panel(B.pair(B.pic("two_chairs"), B.say_(r"1930s", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"two roads, decades of argument"),
+                B.Panel(B.pair(D.folder(2.2), B.pic("two_paths"), h=2.6, w=3.6, buff=0.7), r"add real evidence, and they part"),
+            ])
         self.clear_scene()
 
     def widths(self):

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 from scipy import stats
 
@@ -98,14 +101,6 @@ class Collinear(StatsScene):
         self.clear_scene()
 
     def remedies(self):
-        rows = fit_rows(VGroup(
-            label(r"collinearity is a shortage of information, \ not a bug", font_size=30, color=OBS),
-            label(r"the estimates are still unbiased; \ prediction can remain precise along the observed predictor combinations", font_size=24),
-            label(r"what you cannot learn: \ the separate effects of things that never vary separately", font_size=24),
-            label(r"cures: \ more data, \ data where they vary separately (design, \ Part 13), \ or ask about combinations", font_size=24,
-                  color=GREY_A),
-            label(r"or accept bias for variance: \ ridge regression (Hoerl \& Kennard, 1970; \ Part 32)", font_size=24, color=GREY_A),
-        ), 12.6, 0.42, [0, 0.0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Collinearity is a shortage of information, not an error in the method. "
             "<bookmark mark='b'/> The estimates are still unbiased, and collinearity alone need not ruin predictions, as long as the "
@@ -115,9 +110,13 @@ class Collinear(StatsScene):
             "separate effects. <bookmark mark='e'/> Or accept a little bias to reduce the variance, Arthur Hoerl and Robert "
             "Kennard's ridge regression, Part 32."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("links"), B.crossed(D.gear()), h=2.6, w=3.6, buff=0.7), r"too little information, not a bug"),
+                B.Panel(B.pair(B.pic("crystal"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"predictions can still be fine"),
+                B.Panel(B.pair(B.pic("links"), B.say_("?", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"you can't split what never came apart"),
+                B.Panel(B.pair(D.blueprint(), B.pic("crowd_dots"), h=2.6, w=3.6, buff=0.7), r"more data, or better designed"),
+                B.Panel(B.pic("shrink"), r"or a little bias, for much less noise"),
+            ])
         self.clear_scene()
 
     def condition(self):

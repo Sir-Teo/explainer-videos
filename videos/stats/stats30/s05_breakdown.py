@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats30.common import *  # noqa: F403
@@ -148,12 +151,6 @@ class Breakdown(StatsScene):
         self.clear_scene()
 
     def limits(self):
-        rows = fit_rows(VGroup(
-            label(r"breakdown is a worst case: \ adversarial, \ arbitrary values", font_size=24, color=RES),
-            label(r"maximal bias curves: \ how far, \ for each share $\varepsilon$ below breakdown", font_size=24, color=HUBC),
-            label(r"in regression and many dimensions, \ 50\% is hard to reach: \ chapters seven and eight", font_size=24, color=BIWC),
-            label(r"in high dimensions, \ with computation, \ Part 60", font_size=24, color=PATH),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Breakdown is a worst case: arbitrary values, chosen adversarially. <bookmark mark='b'/> "
             "Below it, maximal bias curves say how far an estimator can be pushed for each share of contamination. "
@@ -161,9 +158,12 @@ class Breakdown(StatsScene):
             "subject of chapters seven and eight. <bookmark mark='d'/> And achieving it with computation that scales to high "
             "dimensions is recent work, Part 60."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("mask"), B.pic("explosion"), h=2.6, w=3.6, buff=0.7), r"the worst case: an enemy picks the values"),
+                B.Panel(B.pair(B.pic("ruler"), B.pic("lever"), h=2.6, w=3.6, buff=0.7), r"short of that: how far can it be pushed?"),
+                B.Panel(B.pair(B.pic("scatter"), B.say_(r"$50\%$", "#4CD98A"), B.say_("?", "#4CD98A"), h=2.2, w=3.0, buff=0.6), r"much harder for lines"),
+                B.Panel(B.pair(D.rocket(2.6), D.book(1.8), h=2.6, w=3.6, buff=0.7), r"and in many dimensions: Part 60"),
+            ])
         self.clear_scene()
 
     def maxbias(self):

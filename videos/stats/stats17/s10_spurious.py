@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 from scipy import stats
 
@@ -227,13 +230,6 @@ class Spurious(StatsScene):
         self.clear_scene()
 
     def lessons(self):
-        rows = fit_rows(VGroup(
-            label(r"regressing one trending series on another proves nothing by itself", font_size=24),
-            label(r"look at the residuals: \ Durbin--Watson far below 2 is a red flag", font_size=24, color=RES),
-            label(r"difference, \ or model the dependence, \ before testing", font_size=24, color=HIT),
-            label(r"Yule's marriages and deaths: \ $r = 0.95$ in levels, \ 0.02 in changes", font_size=24, color=OBS),
-            label(r"the same trap: \ shared trends can create misleading level correlations", font_size=22, color=GREY_A),
-        ), 12.4, 0.5, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> So: regressing one trending series on another proves nothing by itself. "
             "<bookmark mark='b'/> Look at the residuals; a Durbin–Watson statistic far below two is a red flag. "
@@ -241,7 +237,11 @@ class Spurious(StatsScene):
             "marriages and deaths showed it in 1926: point nine five in levels, point oh two in changes. "
             "<bookmark mark='e'/> The trap is everywhere. Common trends can create misleading association between unrelated series: in a famous joke, global temperatures with the falling number of pirates."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("two_trends"), B.crossed(B.pic("links")), h=2.6, w=3.6, buff=0.7), r"two rising lines prove nothing"),
+                B.Panel(B.pair(D.magnifier(), B.pic("wave"), h=2.6, w=3.6, buff=0.7), r"look at what's left over"),
+                B.Panel(B.say_(r"$y_t - y_{t-1}$", "#4CD98A"), r"compare the changes instead"),
+                B.Panel(B.bars([(0.95, r"0.95", r"levels", "#B79CFF"), (0.02, r"0.02", r"changes", "#FF9F43")], width=1.5, buff=1.6, size=48), r"marriages and deaths: the correlation"),
+                B.Panel(B.pair(B.pic("thermometer"), D.ship(3.0), B.say_("?", "#FF9F43"), h=2.2, w=3.0, buff=0.6), r"fewer pirates, warmer world?"),
+            ])
         self.clear_scene()

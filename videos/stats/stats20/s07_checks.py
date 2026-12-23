@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats20.common import *  # noqa: F403
@@ -208,17 +211,6 @@ class Checking(StatsScene):
         self.clear_scene()
 
     def summary(self):
-        rows = fit_rows(VGroup(
-            label(r"residuals: \ no systematic pattern", font_size=24, color=HIT),
-            label(r"a skewed tail: \ normality is not required for design inference", font_size=24, color=HIT),
-            label(r"age is curved: \ fixing it leaves sodium unchanged", font_size=24, color=HIT),
-            label(r"an unplanned interaction: \ reported, \ flagged, \ not believed yet", font_size=24, color=OBS),
-            label(r"no influential handful", font_size=24, color=HIT),
-            label(r"these checks do not establish that the model is correct", font_size=26, color=SALT),
-        ), 12.4, 0.45, [0, 0, 0])
-        intro = label('Diagnostics can reveal problems without proving a model correct', font_size=36).move_to([0, 3.2, 0])
-        if intro.width > 12.5:
-            intro.width = 12.5
         with self.voiceover(
             "<bookmark mark='a'/> So: the residuals show no systematic pattern; <bookmark mark='b'/> the tail does "
             "not itself require normality for design-based inference; <bookmark mark='c'/> the spline suggests "
@@ -227,8 +219,12 @@ class Checking(StatsScene):
             "mark='f'/> These checks leave the main recall-day estimate similar. They cannot prove the model correct "
             "or explain every difference from trials."
         ) as vo:
-            self.add(intro)
-            for k, m_ in enumerate("abcdef"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.pair(B.pic("scatter"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"no pattern left over"),
+                B.Panel(B.pair(B.pic("bell"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"the tails are no trouble"),
+                B.Panel(B.pair(B.pic("wave"), Line([-2, -0.6, 0], [2, 0.6, 0], color="#5AC8FA", stroke_width=14), h=2.6, w=3.6, buff=0.7), r"a bend, but the answer holds"),
+                B.Panel(B.pair(B.crossed(B.pic("clipboard")), B.pic("links"), h=2.6, w=3.6, buff=0.7), r"one surprise, labelled as a surprise"),
+                B.Panel(B.pair(B.pic("outlier"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"no few people drive it"),
+                B.Panel(B.pair(D.magnifier(), B.say_("?", "#48D6C8"), h=2.6, w=3.6, buff=0.7), r"checked; not proved"),
+            ])
         self.clear_scene()

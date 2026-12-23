@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from explainer.stats.kit import learn as L
@@ -193,14 +196,6 @@ class NaiveBayes(StatsScene):
 
     def overconfident(self):
         d = load("decided")
-        rows = fit_rows(VGroup(
-            MathTex(rf"\text{{naive Bayes, \ disputed papers}}: \log_{{10}}\text{{odds up to}}\ {max(d['log10_odds']):.0f}", font_size=28),
-            label(r"odds of $10^{20}$ to 1: \ not credible", font_size=24, color=RES),
-            label(r"independence counts correlated words as separate evidence", font_size=22),
-            label(r"the ranking can be right while the probabilities are wildly overconfident", font_size=22, color=OBS),
-            label(r"Mosteller \& Wallace: \ negative binomial rates, \ careful priors, \ sensitivity analysis", font_size=22, color=HIT),
-        ), 12.4, 0.45, [0, 0, 0])
-        intro = label('Classification accuracy does not establish calibration', font_size=36)
         with self.voiceover(
             "A warning before we use it. <bookmark mark='a'/> On the disputed papers, our naive Bayes gives log odds,"
             " base ten, as large as twenty: <bookmark mark='b'/> odds of a hundred billion billion to one, which "
@@ -211,11 +206,11 @@ class NaiveBayes(StatsScene):
             "sensitivity, to assess how sensitive their odds were to the modelling assumptions. Our plug-in "
             "calculation also omits uncertainty in the estimated word rates."
         ) as vo:
-            intro.scale_to_fit_width(min(intro.width, 12.5))
-            self.play(FadeIn(intro))
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                if k == 0:
-                    self.play(FadeOut(intro), run_time=0.25)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "bcde", [
+                B.Panel(B.pair(B.say_(r"$10^{20}$", "#5AC8FA"), B.pic("explosion"), h=2.6, w=3.6, buff=0.7), r"odds nobody should believe"),
+                B.Panel(B.pair(B.say_(r"100{,}000{,}000", "#FF7A7A"), B.say_(r"$\times 10^{12}$", "#FF7A7A"), h=2.6, w=3.6, buff=0.7), r"to one"),
+                B.Panel(B.pair(B.pic("links"), B.pic("repeat"), h=2.6, w=3.6, buff=0.7), r"words that travel together, counted twice"),
+                B.Panel(B.pair(B.pic("target"), B.crossed(B.pic("gauge_face")), h=2.6, w=3.6, buff=0.7), r"often right, always too sure"),
+                B.Panel(B.pair(D.magnifier(), B.pic("lever"), h=2.6, w=3.6, buff=0.7), r"so the authors checked, and checked"),
+            ])
         self.clear_scene()

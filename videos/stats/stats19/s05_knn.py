@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from explainer.stats.kit import learn as L
@@ -235,13 +238,6 @@ class Neighbours(StatsScene):
         self.clear_scene()
 
     def lessons(self):
-        rows = fit_rows(VGroup(
-            label(r"$k$-NN: \ no model, \ just local averaging", font_size=24),
-            label(r"excellent in low dimensions with plenty of data", font_size=24, color=HIT),
-            label(r"in high dimensions, \ neighbourhoods stop being local", font_size=24, color=RES),
-            label(r"structure beats proximity: \ assumptions buy back what dimensions take away", font_size=24, color=OBS),
-            label(r"Parts 29, \ 51 and 52: \ smoothing and high-dimensional statistics", font_size=22, color=GREY_A),
-        ), 12.4, 0.5, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> So nearest neighbours impose no parametric response model, while relying on the "
             "sampling assumptions and a meaningful distance: they just average locally. <bookmark mark='b'/> In low "
@@ -250,7 +246,11 @@ class Neighbours(StatsScene):
             "about the form of the rule, such as linearity or sparsity, buy back what the dimensions take away. "
             "<bookmark mark='e'/> Parts 29, 51 and 52 take this further."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(D.house(1.4), D.house(1.4), D.house(1.4), h=2.2, w=3.0, buff=0.6), r"ask the neighbours"),
+                B.Panel(B.pair(B.pic("map_dots"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"few dimensions, much data: superb"),
+                B.Panel(B.pair(B.pic("sphere"), B.say_("?", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"many dimensions: nobody lives nearby"),
+                B.Panel(B.pair(Line([-2, -0.6, 0], [2, 0.6, 0], color="#5AC8FA", stroke_width=14), B.say_(r"$>$", "#B79CFF"), D.house(1.4), h=2.2, w=3.0, buff=0.6), r"there, structure beats nearness"),
+                B.Panel(B.pair(D.book(1.8), B.pic("sphere"), h=2.6, w=3.6, buff=0.7), r"more in Parts 29, 51 and 52"),
+            ])
         self.clear_scene()

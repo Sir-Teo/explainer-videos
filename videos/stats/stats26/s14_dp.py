@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats26.common import *  # noqa: F403
@@ -195,12 +198,6 @@ class DP(StatsScene):
         self.clear_scene()
 
     def uses(self):
-        rows = fit_rows(VGroup(
-            label(r"DP mixtures: \ clusters without choosing how many \ (Antoniak 1974; \ Escobar \& West 1995)", font_size=24, color=SHRUNK),
-            label(r"the eight schools with a DP population: \ no normality assumed", font_size=24),
-            label(r"Gaussian processes: \ priors on functions \ (Part 39)", font_size=24),
-            label(r"posterior consistency can fail: \ Diaconis \& Freedman; \ Part 53", font_size=24, color=RES),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> In practice the Dirichlet process sits inside mixture models, where each table is a"
             " cluster with its own parameters, with posterior uncertainty about the number of occupied components. "
@@ -211,7 +208,10 @@ class DP(StatsScene):
             "theorem need not apply. Consistency and functional limits require additional conditions; Part 53 takes "
             "up the theory."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("map_dots"), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"how many groups? let the data say"),
+                B.Panel(B.pair(D.schoolhouse(), B.pic("two_crowds"), h=2.6, w=3.6, buff=0.7), r"schools could fall into kinds"),
+                B.Panel(B.pair(B.pic("wave"), B.pic("bell"), h=2.6, w=3.6, buff=0.7), r"a prior on whole curves"),
+                B.Panel(B.pair(B.say_(r"$\infty$", "#B79CFF"), B.pic("lock"), h=2.6, w=3.6, buff=0.7), r"endless dimensions need more care"),
+            ])
         self.clear_scene()

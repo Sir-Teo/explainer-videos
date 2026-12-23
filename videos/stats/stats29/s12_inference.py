@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 from scipy import stats
 
@@ -172,12 +175,6 @@ class Inference(StatsScene):
         self.clear_scene()
 
     def bands(self):
-        rows = fit_rows(VGroup(
-            label(r"pointwise: \ 95\% at each $x$; \ the whole curve: \ much less", font_size=24),
-            label(r"simultaneous bands: \ the supremum of a Gaussian process \ (Bickel \& Rosenblatt 1973)", font_size=24, color=KDEC),
-            label(r"Bayesian spline bands: \ approximate average coverage under conditions \ (Nychka 1988)", font_size=24, color=SPLC),
-            label(r"bias is never visible in the data: \ only theory can bound it \ (Part 53)", font_size=24, color=RES),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> These are pointwise intervals: each covers at its own x. Covering the whole curve "
             "at once needs simultaneous bands, <bookmark mark='b'/> built from the distribution of the supremum of a "
@@ -187,7 +184,10 @@ class Inference(StatsScene):
             "But bias can never be seen in the data alone: it is bounded only by assumptions about smoothness, which "
             "Part 53 studies in Bayesian form."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.donut(0.95, "#5AC8FA"), Dot(radius=0.4, color="#FFD166"), h=2.6, w=3.6, buff=0.7), r"right at each point"),
+                B.Panel(B.pair(B.pic("ruler"), B.pic("wave"), h=2.6, w=3.6, buff=0.7), r"for the whole curve: wider"),
+                B.Panel(B.pair(D.stethoscope(2.0), B.say_("?", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"on average it works; here, who knows"),
+                B.Panel(B.pair(B.pic("eye_crossed"), B.pic("wave"), h=2.6, w=3.6, buff=0.7), r"the bias can't be seen"),
+            ])
         self.clear_scene()

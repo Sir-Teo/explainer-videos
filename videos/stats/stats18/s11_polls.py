@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats18.common import *  # noqa: F403
@@ -168,13 +171,6 @@ class Polls(StatsScene):
         self.clear_scene()
 
     def y2016(self):
-        rows = fit_rows(VGroup(
-            label(r"2016: \ national polls were close: \ Clinton won the popular vote by 2.1 points", font_size=24),
-            label(r"state polls in the upper Midwest underestimated Trump", font_size=24, color=RES),
-            label(r"AAPOR's review (2017): \ late deciders broke for Trump", font_size=22),
-            label(r"and many state polls didn't weight by education", font_size=22, color=OBS),
-            label(r"college graduates answer polls more, \ and voted Clinton", font_size=22, color=GREY_A),
-        ), 12.4, 0.48, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> In 2016, national polls in the United States were close to the result: Hillary "
             "Clinton won the popular vote by two point one points, and the polls averaged about three. <bookmark "
@@ -185,20 +181,16 @@ class Polls(StatsScene):
             "more likely to answer polls, and that year voted heavily for Clinton. A missing weighting variable, "
             "exactly chapter nine's lesson."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(B.named(B.pair(B.say_(r"2.1", "#5AC8FA")), r"the vote", size=40), B.named(B.pair(B.say_(r"3", "#5AC8FA")), r"the polls", size=40), buff=0.9), r"nationally, close"),
+                B.Panel(B.pair(B.pic("map_dots"), B.pic("outage"), h=2.6, w=3.6, buff=0.7), r"but three states were missed"),
+                B.Panel(B.pair(B.pic("clock"), B.people(5, "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"late deciders broke one way"),
+                B.Panel(B.pair(B.crossed(D.mortarboard(2.4)), B.pic("weights"), h=2.6, w=3.6, buff=0.7), r"and education wasn't weighted"),
+                B.Panel(B.pair(D.mortarboard(2.4), B.pic("speech"), h=2.6, w=3.6, buff=0.7), r"graduates answer more"),
+            ])
         self.clear_scene()
 
     def y2020(self):
-        rows = fit_rows(VGroup(
-            label(r"2020: \ the national polls overstated Biden's margin by 3.9 points", font_size=24, color=RES),
-            label(r"AAPOR (2021): \ the largest error in 40 years", font_size=22),
-            label(r"education weighting was in place; \ late deciders didn't explain it", font_size=22, color=GREY_A),
-            label(r"the likely cause: \ Trump supporters were less likely to respond, \ within every weighting cell", font_size=22,
-                  color=OBS),
-            label(r"missing not at random: \ the Digest's problem, \ in miniature", font_size=24, color=RES),
-        ), 12.4, 0.48, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> In 2020 the national polls overstated Joe Biden's winning margin by about three "
             "point nine points, <bookmark mark='b'/> the largest polling error in forty years, according to AAPOR's "
@@ -209,21 +201,16 @@ class Polls(StatsScene):
             "depends on the answer itself: the Digest's problem, eighty-four years later, at a small fraction of the "
             "size, and still beyond the reach of weighting."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(B.named(B.pair(B.say_(r"$+3.9$", "#5AC8FA")), r"points", size=40), B.pic("outage"), buff=0.9), r"2020: too far one way"),
+                B.Panel(B.row(B.tower(), B.named(B.pair(B.say_(r"40", "#FF7A7A")), r"years", size=40), buff=0.9), r"the biggest miss in forty years"),
+                B.Panel(B.pair(D.mortarboard(2.4), B.pic("weights"), B.pic("shield_check"), h=2.2, w=3.0, buff=0.6), r"this time education was weighted"),
+                B.Panel(B.pair(B.crossed(B.pic("speech")), B.say_("?", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"one side answered less, whatever its age or schooling"),
+                B.Panel(B.row(B.pic("envelope"), B.pic("repeat"), B.named(B.pair(B.say_(r"84", "#FF9F43")), r"years", size=40), buff=0.9), r"the Digest's trouble again"),
+            ])
         self.clear_scene()
 
     def xbox(self):
-        rows = fit_rows(VGroup(
-            label(r"2012: \ an opt-in poll on Microsoft's Xbox games console", font_size=24),
-            label(r"345,858 unique respondents; \ 93\% of respondents men, \ two thirds aged 18--29", font_size=22, color=RES),
-            label(r"raw: \ badly skewed toward Romney", font_size=22, color=GREY_A),
-            label(r"multilevel regression and post-stratification to the electorate", font_size=22, color=WEIGHT),
-            label(r"close to the result, \ and to the best probability polls", font_size=22, color=HIT),
-            label(r"Wang, \ Rothschild, \ Goel \& Gelman (2015): \ the model does the work the lottery can't", font_size=20, color=GREY_B),
-        ), 12.4, 0.42, [0, 0, 0])
-        intro = label('Strong adjustment can help an opt-in sample', font_size=36)
         with self.voiceover(
             "Can a self-selected sample ever be rescued? Sometimes, with a strong model. <bookmark mark='a'/> In 2012"
             " a poll was run on Microsoft's Xbox games console, open to anyone who wanted to answer. <bookmark "
@@ -236,22 +223,17 @@ class Polls(StatsScene):
             " the lottery couldn't, which only succeeds if, within its cells, the people who answered resemble those "
             "who didn't. Part 25 builds the method."
         ) as vo:
-            self.play(FadeIn(intro))
-            for k, m_ in enumerate("abcdef"):
-                vo.wait_until(m_)
-                if k == 0:
-                    self.play(FadeOut(intro), run_time=0.25)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "bcdef", [
+                B.Panel(B.pair(D.controller(2.4), B.pic("speech"), h=2.6, w=3.6, buff=0.7), r"anyone may answer"),
+                B.Panel(B.row(B.donut(0.93, "#5AC8FA", says=r"93\%"), B.named(B.pair(B.say_(r"345{,}000", "#FF7A7A")), r"people", size=40), buff=0.9), r"men, and mostly young"),
+                B.Panel(B.pair(B.crossed(B.pic("target")), h=3.2, w=6.0), r"taken raw: wrong"),
+                B.Panel(B.pair(B.pic("tiles"), D.calculator(1.8), h=2.6, w=3.6, buff=0.7), r"model each kind of voter, then reweigh"),
+                B.Panel(B.pair(B.pic("target"), D.trophy(2.0), h=2.6, w=3.6, buff=0.7), r"as good as the best polls"),
+                B.Panel(B.pair(B.pic("lock"), B.say_("?", "#48D6C8"), h=2.6, w=3.6, buff=0.7), r"if, inside each cell, the silent are alike"),
+            ])
         self.clear_scene()
 
     def lessons(self):
-        rows = fit_rows(VGroup(
-            label(r"ask how the sample was chosen before asking how big it is", font_size=24),
-            label(r"a margin of error covers sampling error only", font_size=24, color=GREY_A),
-            label(r"an SRS makes data defect correlation zero on average", font_size=24, color=HIT),
-            label(r"nonresponse brings it back; \ weighting fixes only what it can see", font_size=24, color=RES),
-            label(r"next: \ models of the population can help: \ MRP (Part 25), \ missing data (Part 41)", font_size=22, color=WEIGHT),
-        ), 12.4, 0.5, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> So: ask how a sample was chosen before you ask how big it is. <bookmark mark='b'/> "
             "A margin of error covers sampling error only. <bookmark mark='c'/> A simple random sample makes the data"
@@ -260,7 +242,11 @@ class Polls(StatsScene):
             "the population can help further: multilevel regression and post-stratification in Part 25, and the "
             "theory of missing data in Part 41."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("hand"), B.say_(r"or", "#5AC8FA"), B.pic("dice"), B.say_("?", "#5AC8FA"), h=1.9, w=2.4), r"how were they chosen? ask that first"),
+                B.Panel(B.pair(B.pic("ruler"), B.pic("dice"), h=2.6, w=3.6, buff=0.7), r"the margin covers luck alone"),
+                B.Panel(B.pair(B.pic("dice"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"drawing at random removes the lean"),
+                B.Panel(B.pair(B.crossed(B.pic("speech")), B.pic("weights"), h=2.6, w=3.6, buff=0.7), r"silence brings it back"),
+                B.Panel(B.pair(D.book(1.8), D.gear(), h=2.6, w=3.6, buff=0.7), r"what models can do: Parts 25 and 41"),
+            ])
         self.clear_scene()

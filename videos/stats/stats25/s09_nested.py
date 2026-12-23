@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats25.common import *  # noqa: F403
@@ -94,13 +97,6 @@ class Nested(StatsScene):
         self.clear_scene()
 
     def radon(self):
-        rows = fit_rows(VGroup(
-            label(r"Gelman \& Hill (2007): \ radon in 919 Minnesota homes, \ 85 counties", font_size=24, color=PATH),
-            label(r"house level: \ measured in the basement or on the first floor", font_size=24),
-            label(r"county level: \ the soil's uranium, \ a predictor for the county effects", font_size=24),
-            label(r"a county with 2 homes is pulled to the line its uranium predicts", font_size=24, color=SHRUNK),
-            label(r"group-level predictors make the shrinkage target smarter", font_size=24, color=HIT),
-        ), 12.4, 0.5, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The classic teaching example, from Andrew Gelman and Jennifer Hill's book: radon gas "
             "measured in nine hundred and nineteen Minnesota homes in eighty-five counties. <bookmark mark='b'/> Each house "
@@ -110,9 +106,13 @@ class Nested(StatsScene):
             "uranium predicts. <bookmark mark='e'/> Group-level predictors make the target of shrinkage smarter, as "
             "chapter eleven will use for towns."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(B.named(B.pair(B.say_(r"919", "#5AC8FA")), r"homes", size=40), B.named(B.pair(B.say_(r"85", "#5AC8FA")), r"counties", size=40), D.house(1.4), buff=0.9), r"radon, in Minnesota"),
+                B.Panel(B.pair(D.house(1.4), B.pic("steps"), h=2.6, w=3.6, buff=0.7), r"basement, or first floor?"),
+                B.Panel(B.pair(B.pic("map_dots"), B.pic("gauge_face"), h=2.6, w=3.6, buff=0.7), r"uranium in the soil, county by county"),
+                B.Panel(B.then(B.pair(D.house(1.4), D.house(1.4)), B.pair(B.pic("target"))), r"two homes? lean on the soil"),
+                B.Panel(B.pair(B.pic("target"), B.pic("light_bulb"), h=2.6, w=3.6, buff=0.7), r"a smarter target to shrink toward"),
+            ])
         self.clear_scene()
 
     def crossed_model(self):

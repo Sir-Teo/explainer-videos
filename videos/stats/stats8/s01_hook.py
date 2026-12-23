@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats8.common import *  # noqa: F403
@@ -133,16 +136,6 @@ class Hook(StatsScene):
 
 
     def brewery(self):
-        rows = fit_rows(VGroup(
-            label(r"1904: \ Gosset's internal report, \ ``The application of the `law of error' to the work of the brewery''",
-                  font_size=24, color=S.MUSEUM),
-            label(r"barley varieties, \ hop resins, \ yeast counts: \ experiments of a few runs each", font_size=24),
-            label(r"1906--07: \ a year in Karl Pearson's laboratory in London, \ learning the large-sample theory \ \ldots", font_size=24),
-            label(r"\ldots{} \ and seeing that it did not fit a brewer's samples", font_size=24, color=RESID),
-            label(r"1907: \ counting yeast cells with a haemocytometer \ \textemdash{} \ he rediscovered the Poisson law (Part 3)",
-                  font_size=24, color=GREY_A),
-        ), 12.6, 0.36, [0, 0.2, 0])
-        intro = label("A brewer's small-sample problem", font_size=36)
         with self.voiceover(
             "Gosset's problems were real ones. <bookmark mark='a'/> In a 1904 report to the Guinness board he set out "
             "to apply the law of error to the work of the brewery. <bookmark mark='b'/> His experiments compared barley "
@@ -152,10 +145,11 @@ class Hook(StatsScene):
             "of hundreds, not a brewer's handful. <bookmark mark='e'/> The same year he studied counts of yeast cells "
             "under a microscope, and rediscovered the Poisson distribution of Part 3."
         ) as vo:
-            self.play(FadeIn(intro))
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                if k == 0:
-                    self.play(FadeOut(intro), run_time=0.25)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(D.barrel(2.0), D.folder(2.2), B.say_(r"1904", "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"the law of error, at the brewery"),
+                B.Panel(B.pair(D.field(3.6), B.pic("calendar"), B.say_(r"3", "#FF7A7A"), h=2.2, w=3.0, buff=0.6), r"one season, one run: a handful of numbers"),
+                B.Panel(B.pair(D.book(1.8), D.person(2.2), B.say_(r"1906", "#4CD98A"), h=2.2, w=3.0, buff=0.6), r"a year in Karl Pearson's laboratory"),
+                B.Panel(B.pair(B.say_(r"300", "#B79CFF"), B.say_(r"$\neq$", "#B79CFF"), B.say_(r"4", "#B79CFF"), h=2.2, w=3.0, buff=0.6), r"theory for hundreds, not for handfuls"),
+                B.Panel(B.pair(D.magnifier(), B.pic("crowd_dots"), h=2.6, w=3.6, buff=0.7), r"and counting yeast under the microscope"),
+            ])
         self.clear_scene()

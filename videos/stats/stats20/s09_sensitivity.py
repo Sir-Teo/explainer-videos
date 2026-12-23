@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats20.common import *  # noqa: F403
@@ -229,16 +232,6 @@ class Sensitivity(StatsScene):
         self.clear_scene()
 
     def verdict(self):
-        rows = fit_rows(VGroup(
-            label(r"64 specified alternatives: \ all compatible with zero", font_size=24, color=DES),
-            label(r"two recalls: \ weak conditional calibration, \ with unverified error assumptions", font_size=24, color=SALT),
-            label(r"exploratory calibration: \ broad approximate intervals, \ weak first stage", font_size=24, color=OBS),
-            label(r"a better survey: \ several recall days, \ or 24-hour urine collections", font_size=24, color=HIT),
-            label(r"INTERSALT (1988): \ urine in 10,079 people, \ 52 centres", font_size=22, color=GREY_A),
-        ), 12.4, 0.5, [0, 0, 0])
-        intro = label('Replicate measurements help only under an adequate error model', font_size=36)
-        if intro.width > 12.5:
-            intro.width = 12.5
         with self.voiceover(
             "<bookmark mark='a'/> The sixty-four specified alternatives all remain compatible with zero. <bookmark "
             "mark='b'/> The two-recall correlation and the small conditional calibration slope raise serious "
@@ -250,10 +243,11 @@ class Sensitivity(StatsScene):
             "association between sodium and the rise of pressure with age; that cross-centre comparison alone does "
             "not establish an individual causal effect."
         ) as vo:
-            self.play(FadeIn(intro))
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                if k == 0:
-                    self.play(FadeOut(intro), run_time=0.25)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.say_(r"64", "#5AC8FA"), B.say_(r"$\ni$", "#5AC8FA"), B.say_(r"0", "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"every way of doing it: zero is possible"),
+                B.Panel(B.pair(B.pic("cloud_head"), B.pic("ruler"), B.say_("?", "#FF7A7A"), h=2.2, w=3.0, buff=0.6), r"but the diet was measured badly"),
+                B.Panel(B.pair(B.pic("lever"), B.pic("bell"), h=2.6, w=3.6, buff=0.7), r"corrected: very wide intervals"),
+                B.Panel(B.pair(D.test_tubes(3, 1.9), B.pic("calendar"), h=2.6, w=3.6, buff=0.7), r"better: more days, or urine"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"52", "#FF9F43")), r"centres", size=40), B.pic("world"), B.say_("?", "#FF9F43"), buff=0.9), r"INTERSALT saw a link between places, not people"),
+            ])
         self.clear_scene()

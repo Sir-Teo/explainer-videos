@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats19.common import *  # noqa: F403
@@ -149,19 +152,16 @@ class Hook(StatsScene):
         self.clear_scene()
 
     def prediction(self):
-        rows = fit_rows(VGroup(
-            label(r"a new goal: \ not a parameter, \ but a prediction", font_size=26),
-            label(r"given the words, \ who wrote it?", font_size=24, color=DISP),
-            label(r"how good is a rule at predicting cases it hasn't seen?", font_size=24, color=OBS),
-            label(r"and how do we know, \ honestly?", font_size=24, color=RES),
-        ), 12.4, 0.5, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> This is a different kind of problem from most of the course so far. The goal isn't a "
             "parameter with an interval, but a prediction: <bookmark mark='b'/> given these word counts, who wrote this paper? "
             "<bookmark mark='c'/> The question that matters is how well a prediction rule works on cases it hasn't seen, "
             "<bookmark mark='d'/> and how to find that out without fooling ourselves."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("crystal"), B.crossed(B.say_(r"$\theta$", "#5AC8FA")), h=2.6, w=3.6, buff=0.7), r"not a number to find: a guess to make"),
+                B.Panel(B.pair(D.book(1.8), B.pic("quill"), B.say_("?", "#FF7A7A"), h=2.2, w=3.0, buff=0.6), r"who wrote this paper?"),
+                B.Panel(B.pair(B.pic("two_docs"), B.pic("target"), B.say_("?", "#4CD98A"), h=2.2, w=3.0, buff=0.6), r"how good is it on new cases?"),
+                B.Panel(B.pair(B.pic("mask"), D.magnifier(), h=2.6, w=3.6, buff=0.7), r"and how do we not fool ourselves?"),
+            ])
         self.clear_scene()

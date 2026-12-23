@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats14.common import *  # noqa: F403
@@ -175,13 +178,6 @@ class CaseControl(StatsScene):
         self.clear_scene()
 
     def rare(self):
-        rows = fit_rows(VGroup(
-            label(r"for a rare disease, \ the odds ratio is close to the relative risk \ (chapter seven)", font_size=26),
-            label(r"case--control ORs can approximate risk ratios when risks are small", font_size=26, color=OBS),
-            label(r"their weak point is not the arithmetic but the controls: \ do they represent exposure in the source population?", font_size=24, color=RES),
-            label(r"and recall: \ cases may remember their past differently", font_size=24, color=RES),
-            label(r"Doll \& Hill then followed 40,000 British doctors from 1951: \ the cohort confirmed it", font_size=24, color=GREY_A),
-        ), 12.4, 0.46, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> For a rare disease, chapter seven showed that the odds ratio is close to the relative risk. "
             "<bookmark mark='b'/> So a case–control study can estimate how much a factor multiplies the risk of a rare "
@@ -190,7 +186,11 @@ class CaseControl(StatsScene):
             "<bookmark mark='e'/> Doll and Hill knew this, and in 1951 began following forty thousand British doctors forward "
             "in time. The cohort confirmed the case–control result, and then some."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.say_(r"$\mathrm{OR} \approx \mathrm{RR}$", "#5AC8FA"), r"for a rare disease"),
+                B.Panel(B.pair(B.say_(r"100s", "#FF7A7A"), B.crossed(B.say_(r"100{,}000s", "#FF7A7A")), h=2.6, w=3.6, buff=0.7), r"a few hundred people will do"),
+                B.Panel(B.pair(B.pic("two_crowds"), B.say_("?", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"but are the healthy ones fairly chosen?"),
+                B.Panel(B.pair(B.pic("cloud_head"), D.magnifier(), h=2.6, w=3.6, buff=0.7), r"and the ill remember differently"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"40{,}000", "#FF9F43")), r"doctors", size=40), B.pic("clock"), B.pic("shield_check"), buff=0.9), r"so they followed doctors: the same answer"),
+            ])
         self.clear_scene()

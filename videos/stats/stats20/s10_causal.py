@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats20.common import *  # noqa: F403
@@ -197,16 +200,6 @@ class CausalOrNot(StatsScene):
         self.clear_scene()
 
     def can_say(self):
-        rows = fit_rows(VGroup(
-            label(r"we can say: \ in 2017--18, \ among untreated adults, \ yesterday's sodium barely predicts pressure", font_size=22, color=DES),
-            label(r"we can say: \ one day's recall is too noisy to detect an effect of the trials' size", font_size=22, color=SALT),
-            label(r"we cannot say: \ ``salt does not raise blood pressure''", font_size=24, color=RES),
-            label(r"the guideline rests on the trials; \ this survey neither supports nor undermines it", font_size=22, color=OBS),
-            label(r"designs that can answer causal questions from observational data: \ Parts 35--37", font_size=20, color=GREY_A),
-        ), 12.4, 0.5, [0, 0, 0])
-        intro = label('Report the descriptive association within its causal limits', font_size=36)
-        if intro.width > 12.5:
-            intro.width = 12.5
         with self.voiceover(
             "<bookmark mark='a'/> The report can describe the adjusted recall-day association in this analytic "
             "sample, with survey weights and explicit exclusions. Extending it to all eligible adults needs "
@@ -217,10 +210,11 @@ class CausalOrNot(StatsScene):
             "by trials in different populations and interventions. <bookmark mark='e'/> Observational causal designs "
             "and their assumptions return in Parts thirty-five to thirty-seven."
         ) as vo:
-            self.play(FadeIn(intro))
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                if k == 0:
-                    self.play(FadeOut(intro), run_time=0.25)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("clipboard"), B.pic("salt"), D.stethoscope(2.0), h=2.2, w=3.0, buff=0.6), r"what we can say: a description"),
+                B.Panel(B.pair(B.pic("cloud_head"), B.pic("ruler"), h=2.6, w=3.6, buff=0.7), r"with one day's memory"),
+                B.Panel(B.pair(B.say_(r"0", "#4CD98A"), B.say_(r"$\neq$", "#4CD98A"), B.crossed(B.pic("salt")), h=2.2, w=3.0, buff=0.6), r"not that salt does nothing"),
+                B.Panel(B.pair(D.capitol(2.4), D.flask(), h=2.6, w=3.6, buff=0.7), r"nor that the guideline is wrong"),
+                B.Panel(B.pair(B.pic("dice"), D.book(1.8), h=2.6, w=3.6, buff=0.7), r"for causes: Parts 35 to 37"),
+            ])
         self.clear_scene()

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats31.common import *  # noqa: F403
@@ -212,13 +215,6 @@ class LDA(StatsScene):
         self.clear_scene()
 
     def history(self):
-        rows = fit_rows(VGroup(
-            label(r"Edgar Anderson measured the irises on the Gasp\'e Peninsula, \ studying how species evolve", font_size=24),
-            label(r"Fisher used them in `The use of multiple measurements in taxonomic problems'", font_size=24, color=SP[2]),
-            label(r"published in the \emph{Annals of Eugenics}, \ which Fisher edited", font_size=24, color=RES),
-            label(r"Rao's 1948 multi-group extension: \ anthropometry of Indian castes, \ with Mahalanobis", font_size=24, color=GREY_A),
-            label(r"today: \ a standard baseline classifier, \ from medicine to face recognition", font_size=24, color=PATH),
-        ), 12.4, 0.55, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The history, as promised. The botanist Edgar Anderson collected the irises, mostly on the "
             "Gaspé Peninsula in Quebec, to study how species evolve. <bookmark mark='b'/> Fisher used them to illustrate the "
@@ -227,9 +223,13 @@ class LDA(StatsScene):
             "extension grew from Mahalanobis's measurements of Indian castes. <bookmark mark='e'/> Today the method is a "
             "standard baseline classifier, used in everything from medical diagnosis to face recognition."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("iris"), B.pic("map_dots"), h=2.6, w=3.6, buff=0.7), r"irises, on the Gaspé Peninsula"),
+                B.Panel(B.pair(D.book(1.8), B.say_(r"1936", "#FF7A7A"), h=2.6, w=3.6, buff=0.7), r"Fisher's example"),
+                B.Panel(B.pair(D.book(1.8), B.say_("?", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"in a eugenics journal"),
+                B.Panel(B.pair(B.pic("two_crowds"), D.book(1.8), h=2.6, w=3.6, buff=0.7), r"Rao: more than two groups"),
+                B.Panel(B.pair(D.stethoscope(2.0), B.pic("face"), h=2.6, w=3.6, buff=0.7), r"still in use everywhere"),
+            ])
         self.clear_scene()
 
     def logistic(self):

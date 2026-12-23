@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats14.common import *  # noqa: F403
@@ -39,14 +42,6 @@ class Scoring(StatsScene):
 
     def task(self):
         d = load("scoring")
-        rows = fit_rows(VGroup(
-            label(r"fit a risk model on 50,000 of the World's adults; \ judge it on 50,000 others", font_size=26),
-            label(r"model 1: \ age alone", font_size=26, color=S.ALT),
-            label(r"model 2: \ age and the two screening tests (Part 2)", font_size=26, color=OBS),
-            label(r"model 1$'$: \ model 1 with every risk's odds multiplied by four", font_size=26, color=RES),
-            label(rf"the condition affects {100 * d['prevalence']:.1f}\% of them: \ how good is each forecast?", font_size=24, color=GREY_A),
-        ), 12.4, 0.44, [0, 0, 0])
-        intro = label('Evaluate forecasts on adults excluded from training', font_size=36)
         with self.voiceover(
             "Logistic regression produces probabilities. How do you judge a probability forecast? <bookmark mark='a'/> Fit risk "
             "models for the World's silent condition on fifty thousand adults, and judge them on fifty thousand others. "
@@ -55,12 +50,13 @@ class Scoring(StatsScene):
             "multiplies every risk's odds by four. <bookmark mark='e'/> The condition affects one adult in a hundred. Which "
             "forecasts are good, and in what sense?"
         ) as vo:
-            self.play(FadeIn(intro))
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                if k == 0:
-                    self.play(FadeOut(intro), run_time=0.25)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "bcde", [
+                B.Panel(B.row(B.named(B.pair(B.say_(r"50{,}000", "#5AC8FA")), r"learn", size=40), B.named(B.pair(B.say_(r"50{,}000", "#5AC8FA")), r"judge", size=40), buff=0.9), r"fit on some, test on others"),
+                B.Panel(B.pair(B.pic("cradle"), B.pic("clock"), h=2.6, w=3.6, buff=0.7), r"one: age alone"),
+                B.Panel(B.pair(B.pic("clipboard"), B.pic("clipboard"), B.say_(r"$+$", "#4CD98A"), B.pic("clock"), h=1.9, w=2.4), r"two: age, and two tests"),
+                B.Panel(B.pair(B.say_(r"$\times 4$", "#B79CFF"), B.pic("explosion"), h=2.6, w=3.6, buff=0.7), r"three: made bad on purpose"),
+                B.Panel(B.pair(B.people(20, "#FF7A7A", 1.1, cols=10, lit=range(1)), B.say_("?", "#FF9F43"), h=2.6, w=3.6, buff=0.7), r"a rare condition: which forecast is good?"),
+            ])
         self.clear_scene()
 
     def roc(self):

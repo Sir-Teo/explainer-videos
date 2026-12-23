@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats29.common import *  # noqa: F403
@@ -186,12 +189,6 @@ class Lambda(StatsScene):
         self.clear_scene()
 
     def which(self):
-        rows = fit_rows(VGroup(
-            label(r"GCV: \ targets prediction, \ no model for the curve", font_size=24, color=SPLC),
-            label(r"REML: \ a variance-component model; stable here", font_size=24, color=NWC),
-            label(r"the mixed-model view gives intervals too: \ chapter eleven", font_size=24, color=PATH),
-            label(r"and lets splines sit inside bigger models: \ GAMs, \ GLMMs", font_size=24, color=KDEC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> GCV targets prediction and needs no model for the curve. <bookmark mark='b'/> REML "
             "treats roughness through a variance-component model, and is more stable in this experiment, rather than "
@@ -199,9 +196,12 @@ class Lambda(StatsScene):
             "intervals, chapter eleven. <bookmark mark='d'/> And it lets smooth terms sit inside larger models: "
             "additive models, generalized mixed models, Simon Wood's GAM software."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("crystal"), B.pic("wave"), h=2.6, w=3.6, buff=0.7), r"tuned to predict"),
+                B.Panel(B.pair(B.pic("latent"), B.pic("wave"), h=2.6, w=3.6, buff=0.7), r"or tuned as a hidden spread: steadier here"),
+                B.Panel(B.pair(B.pic("bell"), B.pic("wave"), h=2.6, w=3.6, buff=0.7), r"and that gives intervals, too"),
+                B.Panel(B.pair(B.pic("puzzle"), B.pic("wave"), D.gear(), h=2.2, w=3.0, buff=0.6), r"and curves inside bigger models"),
+            ])
         self.clear_scene()
 
     def bayes_band(self):

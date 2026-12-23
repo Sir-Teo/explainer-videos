@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats12.common import *  # noqa: F403
@@ -116,13 +119,6 @@ class GaussMarkov(StatsScene):
         self.clear_scene()
 
     def limits(self):
-        rows = fit_rows(VGroup(
-            label(r"what Gauss--Markov does not say", font_size=30, color=OBS),
-            label(r"``linear'': \ a nonlinear estimator can win, \ by far, \ when errors have heavy tails (LAD, \ Part 30)", font_size=24),
-            label(r"``unbiased'': \ a biased one can win in MSE: \ ridge regression and James--Stein (Parts 25, 32)", font_size=24),
-            label(r"``equal variances, \ uncorrelated'': \ known positive-definite covariance: \ generalized least squares is BLUE", font_size=24),
-            label(r"and its covariance formula needs only second moments; \ exact tests need more (ch.~4, \ ch.~10)", font_size=24, color=GREY_A),
-        ), 12.6, 0.42, [0, 0.0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> It matters what the theorem doesn't say. <bookmark mark='b'/> It compares only linear "
             "estimators. With heavy-tailed errors a nonlinear estimator, like least absolute deviations, can be far better. "
@@ -132,9 +128,13 @@ class GaussMarkov(StatsScene):
             "instead. <bookmark mark='e'/> It gives the classical covariance formula under its assumptions; exact distributional tests need more, as "
             "the next chapter and chapter ten show."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(D.trophy(2.0), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"best of what, exactly?"),
+                B.Panel(B.pair(B.pic("straight"), B.say_(r"$\neq$", "#FF7A7A"), B.pic("wave"), h=2.2, w=3.0, buff=0.6), r"only among straight-line recipes"),
+                B.Panel(B.pair(B.pic("shrink"), D.scales(), h=2.6, w=3.6, buff=0.7), r"only among the unbiased"),
+                B.Panel(B.pair(B.pic("hockey"), B.pic("links"), h=2.6, w=3.6, buff=0.7), r"only if the noise is even, and unlinked"),
+                B.Panel(B.pair(B.pic("bell"), B.pic("ruler"), h=2.6, w=3.6, buff=0.7), r"and tests need more than this"),
+            ])
         self.clear_scene()
 
     def wls(self):

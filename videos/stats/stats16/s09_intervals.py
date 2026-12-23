@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 from scipy import stats
 
@@ -258,13 +261,6 @@ class BootIntervals(StatsScene):
         self.clear_scene()
 
     def lessons(self):
-        rows = fit_rows(VGroup(
-            label(r"percentile: \ in range; \ usually first-order under regularity", font_size=24, color=BOOT),
-            label(r"basic: \ the right logic, \ but it can leave the parameter space", font_size=24, color=RES),
-            label(r"bootstrap-$t$: \ second-order, \ needs a standard error for every resample", font_size=24, color=OBS),
-            label(r"BCa: \ second-order under regularity; \ a common option", font_size=24, color=OBS),
-            label(r"none can see the tail the sample missed", font_size=26, color=GREY_A),
-        ), 12.4, 0.46, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The percentile interval is simple and stays in range, but its coverage error shrinks slowly "
             "and small-sample coverage can be poor in either direction. <bookmark mark='b'/> The basic interval has the right logic but can leave the "
@@ -273,7 +269,11 @@ class BootIntervals(StatsScene):
             "second-order accurate under suitable regularity, stays in range, and is a common software option. Its finite-sample fitted acceleration need not transform exactly. <bookmark mark='e'/> And none of "
             "them can see what the sample didn't contain."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("hist"), B.pic("snip"), h=2.6, w=3.6, buff=0.7), r"the percentile: simple, slow to be right"),
+                B.Panel(B.pair(B.crossed(B.pic("lock")), B.pic("ruler"), h=2.6, w=3.6, buff=0.7), r"the basic: right logic, can stray outside"),
+                B.Panel(B.pair(B.pic("bell"), B.pic("urn_balls"), B.pic("urn_balls"), h=2.2, w=3.0, buff=0.6), r"bootstrap-t: a bootstrap in a bootstrap"),
+                B.Panel(B.pair(D.trophy(2.0), D.laptop(2.4), h=2.6, w=3.6, buff=0.7), r"BCa: the usual choice"),
+                B.Panel(B.pair(B.pic("eye_crossed"), B.pic("urn_balls"), h=2.6, w=3.6, buff=0.7), r"none can see what you never sampled"),
+            ])
         self.clear_scene()

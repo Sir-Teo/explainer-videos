@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from explainer.stats.board import coverage_board, load_all
@@ -33,13 +36,6 @@ class World(StatsScene):
 
     def setup_world(self):
         d = load("board")
-        rows = fit_rows(VGroup(
-            label(rf"the World's adult women: \ mean height {d['mu']:.2f} cm", font_size=26),
-            label(rf"samples of {d['n']}; \ nominal 95\% references, evaluated at the latent mean; \ {d['reps']:,} times", font_size=26),
-            label(r"clean: \ heights as measured", font_size=26, color=HIT),
-            label(r"gross errors: \ 10\% get a random error, \ $N(0, 40^2)$ cm", font_size=26, color=HUBC),
-            label(r"unit errors: \ 10\% recorded in inches, \ not centimetres", font_size=26, color=RES),
-        ), 12.4, 0.55, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The Board tests both kinds of interval on the World. The target: the mean height of"
             " its adult women, a hundred and sixty-three centimetres. <bookmark mark='b'/> Draw thirty women, apply "
@@ -50,10 +46,13 @@ class World(StatsScene):
             "symmetric, standard deviation forty centimetres. <bookmark mark='e'/> And unit errors: a tenth are "
             "written down in inches, a one-sided error of about a hundred centimetres."
         ) as vo:
-            self.add(world_tag())
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(B.pic("world"), B.named(B.pair(B.say_(rf"{d['mu']:.1f}", "#5AC8FA")), r"cm", size=40), buff=0.9), r"women's mean height"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"30", "#FF7A7A")), r"women", size=40), B.pic("repeat"), B.named(B.pair(B.say_(r"2000", "#FF7A7A")), r"times", size=40), buff=0.9), r"two intervals, many samples"),
+                B.Panel(B.pair(B.pic("ruler"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"clean measurements"),
+                B.Panel(B.pair(B.pic("ruler"), B.pic("explosion"), h=2.6, w=3.6, buff=0.7), r"one in ten badly wrong"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"64", "#FF9F43")), r"inches", size=40), B.say_(r"$\neq$", "#FF9F43"), B.named(B.pair(B.say_(r"64", "#FF9F43")), r"cm", size=40), buff=0.9), r"one in ten in the wrong unit"),
+            ])
         self.clear_scene()
 
     def widths(self):
@@ -111,12 +110,6 @@ class World(StatsScene):
         self.clear_scene()
 
     def lesson(self):
-        rows = fit_rows(VGroup(
-            label(r"robust methods cost little when the data are clean", font_size=24, color=HIT),
-            label(r"they pay off when errors are symmetric and occasional", font_size=24, color=HUBC),
-            label(r"resistant location fitting cannot identify an unknown common shift", font_size=24, color=RES),
-            label(r"Newcomb's 33 and the inch-recorded heights: \ the same lesson", font_size=24, color=PATH),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> So robust methods cost little when the data are clean, <bookmark mark='b'/> and pay"
             " off when errors are occasional and symmetric. <bookmark mark='c'/> These resistant location estimators "
@@ -124,9 +117,12 @@ class World(StatsScene):
             "error model is needed. <bookmark mark='d'/> The inches written as centimetres and Newcomb's "
             "measurements, all short of thirty-three, teach the same lesson."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.coin_stack(5, 0.5), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"robust costs little on clean data"),
+                B.Panel(B.pair(D.umbrella(2.4), B.pic("explosion"), h=2.6, w=3.6, buff=0.7), r"and saves you from wild errors"),
+                B.Panel(B.pair(B.crossed(D.umbrella(2.4)), B.pic("bell_shift"), h=2.6, w=3.6, buff=0.7), r"but not from errors all one way"),
+                B.Panel(B.pair(D.magnifier(), B.pic("ruler"), h=2.6, w=3.6, buff=0.7), r"find those at the source"),
+            ])
         self.clear_scene()
 
     def reject(self):

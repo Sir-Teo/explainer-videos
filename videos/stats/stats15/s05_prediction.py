@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats15.common import *  # noqa: F403
@@ -131,13 +134,6 @@ class Prediction(StatsScene):
         self.clear_scene()
 
     def checks(self):
-        rows = fit_rows(VGroup(
-            label(r"the predictive also tests the model", font_size=26),
-            label(r"simulate replicated datasets from the posterior predictive", font_size=24, color=POST),
-            label(r"compare a feature of the real data with the replicates", font_size=24),
-            label(r"if the real data look unlike every replicate, \ the model is missing something", font_size=24, color=RES),
-            label(r"posterior predictive checks: \ Rubin (1984), \ Gelman et al. \ (Part 26)", font_size=22, color=GREY_A),
-        ), 12.4, 0.44, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The predictive distribution has a second use: checking the model. <bookmark mark='b'/> Simulate "
             "many replicated datasets from it, datasets the fitted model says could have happened. <bookmark mark='c'/> Then "
@@ -146,9 +142,13 @@ class Prediction(StatsScene):
             "<bookmark mark='e'/> These posterior predictive checks, developed by Donald Rubin in 1984 and by Andrew Gelman and "
             "colleagues since, are a core part of the Bayesian workflow in Part 26."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("crystal"), D.magnifier(), h=2.6, w=3.6, buff=0.7), r"a forecast can also test the model"),
+                B.Panel(B.then(B.pair(D.gear(), h=1.7, w=2.2), B.pair(B.pic("two_docs"), B.pic("two_docs"), B.pic("two_docs"), h=1.7, w=2.2)), r"let the model make up data"),
+                B.Panel(B.pair(B.pic("two_docs"), D.scales(), B.pic("ruler"), h=2.2, w=3.0, buff=0.6), r"compare with the real thing"),
+                B.Panel(B.pair(B.pic("outlier"), B.say_("?", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"unlike them all? something's missing"),
+                B.Panel(B.pair(B.pic("repeat"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"a habit worth having"),
+            ])
         self.clear_scene()
 
     def kicks(self):

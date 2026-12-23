@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats14.common import *  # noqa: F403
@@ -158,13 +161,6 @@ class Simpson(StatsScene):
         self.clear_scene()
 
     def meaning(self):
-        rows = fit_rows(VGroup(
-            label(r"Bickel, \ Hammel \& O'Connell: \ the aggregate gap did not establish within-department discrimination", font_size=24),
-            label(r"the gap came from where women applied: \ crowded fields with few places", font_size=24, color=WOMEN),
-            label(r"which raises its own questions, \ about earlier choices and funding", font_size=24, color=GREY_A),
-            label(r"the right comparison depends on the question: \ the department is part of the story", font_size=24, color=OBS),
-            label(r"causal diagrams decide which table to read \ (Parts 35--36)", font_size=22, color=GREY_A),
-        ), 12.4, 0.44, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Bickel, Hammel and O'Connell concluded that the admissions committees, taken together, showed "
             "little evidence of an overall within-department disadvantage for women. These aggregate counts alone cannot establish the absence of discrimination. <bookmark mark='b'/> The aggregate gap arose "
@@ -173,7 +169,11 @@ class Simpson(StatsScene):
             "asked. <bookmark mark='e'/> Deciding which variables to condition on is a causal question, and Parts 35 and 36 "
             "give the tools, diagrams among them, for answering it."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(D.mortarboard(2.4), D.scales(), B.say_("?", "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"what the counts showed, and didn't"),
+                B.Panel(B.pair(B.people(5, "#FF7A7A"), B.pic("door"), h=2.6, w=3.6, buff=0.7), r"women applied where places were few"),
+                B.Panel(B.pair(B.pic("causal_graph"), B.say_("?", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"why there? the counts can't say"),
+                B.Panel(B.pair(B.pic("two_docs"), B.say_("?", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"the right table depends on the question"),
+                B.Panel(B.pair(B.pic("causal_graph"), D.book(1.8), h=2.6, w=3.6, buff=0.7), r"which to use is a causal question: Parts 35, 36"),
+            ])
         self.clear_scene()

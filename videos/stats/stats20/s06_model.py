@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.stats.stats20.common import *  # noqa: F403
 
 NAMES = {"intercept": r"intercept", "sodium": r"sodium, \ per g", "age": r"age, \ per year", "female": r"female",
@@ -57,17 +60,6 @@ class FirstModel(StatsScene):
         self.clear_scene()
 
     def weighting(self):
-        rows = fit_rows(VGroup(
-            label(r"why weight a regression?", font_size=28),
-            label(r"with a correct mean model and ignorable sampling, \ coefficients may agree", font_size=22, color=GREY_A),
-            label(r"if the model is misspecified: \ the sample distribution changes its projection", font_size=22, color=RES),
-            label(r"weighted: \ the slope you'd get by fitting the whole population", font_size=22, color=DES),
-            label(r"DuMouchel \& Duncan (1983); \ Solon, \ Haider \& Wooldridge (2015)", font_size=20, color=GREY_B),
-            label(r"we pre-specified weights; \ chapter eight shows both", font_size=22, color=OBS),
-        ), 12.4, 0.42, [0, 0, 0])
-        intro = label('Regression weighting depends on the target and sampling model', font_size=36)
-        if intro.width > 12.5:
-            intro.width = 12.5
         with self.voiceover(
             "<bookmark mark='a'/> Chapter two said weighting a mean isn't optional. For a regression slope the "
             "argument is subtler. <bookmark mark='b'/> Under a correct conditional-mean model and sampling "
@@ -80,12 +72,14 @@ class FirstModel(StatsScene):
             "in 1983, and Gary Solon and colleagues revisited it in 2015. <bookmark mark='f'/> We chose weights in "
             "the plan, and chapter eight shows the answer both ways."
         ) as vo:
-            self.play(FadeIn(intro))
-            for k, m_ in enumerate("abcdef"):
-                vo.wait_until(m_)
-                if k == 0:
-                    self.play(FadeOut(intro), run_time=0.25)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.pair(B.pic("weights"), Line([-2, -0.6, 0], [2, 0.6, 0], color="#5AC8FA", stroke_width=14), B.say_("?", "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"must a slope be weighted?"),
+                B.Panel(B.pair(D.gear(), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"if the model's right, maybe not"),
+                B.Panel(B.pair(B.pic("two_crowds"), B.say_(r"$\neq$", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"but if groups differ, it matters"),
+                B.Panel(B.pair(B.pic("weights"), B.pic("world"), h=2.6, w=3.6, buff=0.7), r"weighted: the slope for the whole country"),
+                B.Panel(B.pair(B.pic("two_chairs"), B.say_(r"1983", "#FF9F43"), B.say_(r"2015", "#FF9F43"), h=2.2, w=3.0, buff=0.6), r"argued then, and again"),
+                B.Panel(B.pair(B.pic("lock"), B.pic("two_docs"), h=2.6, w=3.6, buff=0.7), r"we chose; we'll show both"),
+            ])
         self.clear_scene()
 
     def table(self):
@@ -187,16 +181,6 @@ class FirstModel(StatsScene):
         self.clear_scene()
 
     def verdict(self):
-        rows = fit_rows(VGroup(
-            label(r"the plan was followed; \ the primary result is reported as it came", font_size=24, color=HIT),
-            label(r"a null result from a survey this size is still information", font_size=24),
-            label(r"but before believing it: \ is the model wrong? \ chapter six", font_size=24, color=OBS),
-            label(r"are the intervals right? \ chapter seven", font_size=24, color=DES),
-            label(r"does it depend on our choices? \ is the exposure measured well? \ chapter eight", font_size=24, color=SALT),
-        ), 12.4, 0.5, [0, 0, 0])
-        intro = label('A compatible-with-zero result still needs its assumptions checked', font_size=36)
-        if intro.width > 12.5:
-            intro.width = 12.5
         with self.voiceover(
             "<bookmark mark='a'/> We followed the plan, and the primary result goes in the report as it came out. "
             "<bookmark mark='b'/> A null result from three thousand people measured this carefully is information, not a "
@@ -204,10 +188,11 @@ class FirstModel(StatsScene):
             "hides the effect? <bookmark mark='d'/> Are the intervals right? <bookmark mark='e'/> And does the answer depend on "
             "the choices we made, and on how badly one day's recall measures the usual diet?"
         ) as vo:
-            self.play(FadeIn(intro))
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                if k == 0:
-                    self.play(FadeOut(intro), run_time=0.25)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("clipboard"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"reported as it came"),
+                B.Panel(B.pair(B.say_(r"0", "#FF7A7A"), B.pic("light_bulb"), h=2.6, w=3.6, buff=0.7), r"``nothing found'' is news, too"),
+                B.Panel(B.pair(D.gear(), B.say_("?", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"is the model hiding something?"),
+                B.Panel(B.pair(B.pic("ruler"), B.say_("?", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"are the intervals right?"),
+                B.Panel(B.pair(B.pic("lever"), B.pic("cloud_head"), B.say_("?", "#FF9F43"), h=2.2, w=3.0, buff=0.6), r"and do our choices, or bad memory, decide it?"),
+            ])
         self.clear_scene()

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from explainer.stats.board import coverage_board, load_all
@@ -223,13 +226,6 @@ class Weighting(StatsScene):
         self.clear_scene()
 
     def costs(self):
-        rows = fit_rows(VGroup(
-            label(r"weights correct for the variables you weight on, \ and only those", font_size=24),
-            label(r"Kish weight-only diagnostic: \ Kish's $n_{\text{eff}} = (\sum w)^2 / \sum w^2$", font_size=24, color=GREY_A),
-            label(r"choose weighting variables that predict both response and the answer", font_size=24, color=HIT),
-            label(r"a probability sample with weights beats a huge self-selected one", font_size=24, color=OBS),
-            label(r"the 2016 polls missed one such variable: \ education", font_size=24, color=RES),
-        ), 12.4, 0.5, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> So: weights correct for the variables you weight on, and only those. <bookmark "
             "mark='b'/> Kish's effective sample size describes weight dispersion under a working independent, "
@@ -239,7 +235,11 @@ class Weighting(StatsScene):
             "self-selected one. <bookmark mark='e'/> And forgetting one such variable has consequences, as the "
             "American polls of 2016 found with education, which is the last chapter's story."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("weights"), B.pic("lock"), h=2.6, w=3.6, buff=0.7), r"they fix only what you weight on"),
+                B.Panel(B.pair(B.say_(r"$n_{\mathrm{eff}}$", "#FF7A7A"), B.pic("weights"), h=2.6, w=3.6, buff=0.7), r"and they cost sample size"),
+                B.Panel(B.pair(D.magnifier(), B.pic("speech"), h=2.6, w=3.6, buff=0.7), r"best: things tied to answering, and to the answer"),
+                B.Panel(B.pair(B.pic("dice"), B.say_(r"1{,}000", "#B79CFF"), B.say_(r"$>$", "#B79CFF"), B.pic("crowd_dots"), h=1.9, w=2.4), r"small and drawn beats huge and chosen"),
+                B.Panel(B.pair(D.mortarboard(2.4), B.pic("outage"), B.say_(r"2016", "#FF9F43"), h=2.2, w=3.0, buff=0.6), r"forget one, and pay for it"),
+            ])
         self.clear_scene()

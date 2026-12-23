@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats21.common import *  # noqa: F403
@@ -176,12 +179,6 @@ class ADMM(StatsScene):
         self.clear_scene()
 
     def verdict(self):
-        rows = fit_rows(VGroup(
-            label(r"ADMM: \ split into pieces, \ each with an easy step", font_size=24, color=PATH),
-            label(r"distributed: \ each machine fits its share; \ a consensus step averages", font_size=24, color=NEWT),
-            label(r"generalized lasso, \ graphical lasso, \ robust PCA, \ trend filtering", font_size=24, color=TEAL),
-            label(r"two-block convex guarantees need regularity; \ speed depends on $\rho$", font_size=22, color=GREY_A),
-        ), 12.4, 0.55, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> ADMM's strength is that it turns one hard problem into a sequence of easy ones. "
             "<bookmark mark='b'/> The pieces can even live on different computers: each fits its own share of the "
@@ -191,7 +188,10 @@ class ADMM(StatsScene):
             "point and adequately solved subproblems give convergence guarantees for fixed positive rho. Arbitrary "
             "nonconvex or multi-block extensions need separate analysis."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.then(B.pair(B.pic("puzzle")), B.pair(D.calculator(1.8))), r"one hard problem, many easy ones"),
+                B.Panel(B.pair(D.laptop(2.4), D.laptop(2.4), D.laptop(2.4), B.pic("links"), h=1.9, w=2.4), r"each on its own machine"),
+                B.Panel(B.pair(B.pic("map_dots"), B.pic("matrix"), h=2.6, w=3.6, buff=0.7), r"networks, trends, clean pictures"),
+                B.Panel(B.pair(B.pic("lock"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"guaranteed, for two convex pieces"),
+            ])
         self.clear_scene()

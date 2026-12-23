@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats31.common import *  # noqa: F403
@@ -202,12 +205,6 @@ class Hook(StatsScene):
         self.clear_scene()
 
     def lesson(self):
-        rows = fit_rows(VGroup(
-            label(r"many numbers, \ few dimensions: \ the structure is low-rank", font_size=26),
-            label(r"eigenvectors find it: \ scaling, \ principal components, \ factors", font_size=26, color=PCC),
-            label(r"covariance and its inverse carry the geometry", font_size=26, color=MAPC),
-            label(r"and when variables outnumber observations, \ it all breaks: \ chapter ten", font_size=26, color=RES),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The lesson of the map: a table of many numbers can have few real dimensions. "
             "<bookmark mark='b'/> Eigenvectors find them, here and again and again in this part: in scaling, principal "
@@ -215,9 +212,12 @@ class Hook(StatsScene):
             "carry the geometry of the data. <bookmark mark='d'/> And when there are almost as many variables as "
             "observations, the classical toolkit breaks, which chapter ten makes precise."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.then(B.pair(B.table_(2.4, 1.8)), B.pair(B.pic("map_dots"))), r"many numbers, few dimensions"),
+                B.Panel(B.then(B.pair(B.pic("matrix")), B.pair(B.pic("compass"))), r"eigenvectors find them"),
+                B.Panel(B.pic("ellipse_cloud"), r"the covariance is the shape"),
+                B.Panel(B.pair(B.table_(2.4, 1.8), B.pic("outage"), h=2.6, w=3.6, buff=0.7), r"too many columns, and it breaks"),
+            ])
         self.clear_scene()
 
 

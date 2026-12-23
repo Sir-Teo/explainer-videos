@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats17.common import *  # noqa: F403
@@ -197,14 +200,6 @@ class Estimate(StatsScene):
         self.clear_scene()
 
     def choice(self):
-        best = load("order")["best"]
-        rows = fit_rows(VGroup(
-            label(r"Yule--Walker and least squares approach the same regular AR target", font_size=24),
-            label(r"AIC chooses how much memory to keep", font_size=24, color=HIT),
-            label(r"residual checks catch what the model missed; \ Ljung--Box is coarse", font_size=24, color=RES),
-            label(rf"AR(2): \ 3 parameters, \ the physics; \ AR({best}): \ 9, \ the better fit", font_size=24, color=OBS),
-            label(r"the honest referee is prediction: \ next chapter", font_size=26, color=FC),
-        ), 12.4, 0.5, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> So: under regular stable autoregressive assumptions, Yule–Walker and least squares approach the same target. "
             "<bookmark mark='b'/> AIC chooses how much memory to keep. <bookmark mark='c'/> Residual checks catch what a model "
@@ -212,7 +207,11 @@ class Estimate(StatsScene):
             "parameters and a physical story; the AR eight has nine, and fits better. <bookmark mark='e'/> Which is better in "
             "the sense that matters? The honest referee is prediction of data the model hasn't seen."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("two_paths"), B.pic("target"), h=2.6, w=3.6, buff=0.7), r"two routes, one answer"),
+                B.Panel(B.pair(B.pic("lever"), B.pic("cloud_head"), h=2.6, w=3.6, buff=0.7), r"how much should it remember?"),
+                B.Panel(B.pair(D.magnifier(), B.pic("wave"), h=2.6, w=3.6, buff=0.7), r"check what's left over"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"3", "#B79CFF")), r"numbers", size=40), B.named(B.pair(B.say_(r"9", "#B79CFF")), r"numbers", size=40), B.say_("?", "#B79CFF"), buff=0.9), r"three numbers, or nine?"),
+                B.Panel(B.pair(B.pic("crystal"), D.scales(), h=2.6, w=3.6, buff=0.7), r"let forecasts decide"),
+            ])
         self.clear_scene()

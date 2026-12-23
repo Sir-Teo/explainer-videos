@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats8.common import *  # noqa: F403
@@ -140,14 +143,6 @@ class NMinus1(StatsScene):
         self.clear_scene()
 
     def dof(self):
-        rows = fit_rows(VGroup(
-            label(r"degrees of freedom: \ the dimension of the space the residuals live in", font_size=28, color=S.ACCENT),
-            MathTex(r"\text{one mean estimated: } n - 1", font_size=30),
-            MathTex(r"\text{a full-rank linear regression with } p \text{ coefficients: } n - p \quad \text{(Part 4's hat matrix; Part 12)}", font_size=30),
-            MathTex(r"\text{a } k\text{-group comparison: } n - k \quad \text{(Part 13)}", font_size=30),
-            label(r"each independent fitted linear direction uses one residual dimension", font_size=26, color=GREY_A),
-        ), 12.6, 0.4, [0, 0.2, 0])
-        intro = label('Independent fitted directions use residual dimensions', font_size=36)
         with self.voiceover(
             "This idea has a name that will follow us through the course. <bookmark mark='a'/> Degrees of freedom: the "
             "dimension of the space the residuals live in. <bookmark mark='b'/> Estimate one mean, lose one dimension: "
@@ -155,12 +150,13 @@ class NMinus1(StatsScene):
             "p dimensions, the trace of Part 4's residual projection. <bookmark mark='d'/> Compare k groups, and it's "
             "n minus k. <bookmark mark='e'/> Each independent fitted linear direction uses one dimension; redundant coefficients do not."
         ) as vo:
-            self.play(FadeIn(intro))
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                if k == 0:
-                    self.play(FadeOut(intro), run_time=0.25)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "bcde", [
+                B.Panel(B.pair(B.pic("lock"), B.say_(r"$n$", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"how many numbers are still free?"),
+                B.Panel(B.named(B.pair(B.say_(r"$n-1\,$", "#FF7A7A"), h=2.9, w=5.0), r"after one mean", size=40), r"one estimate, one freedom spent"),
+                B.Panel(B.named(B.pair(B.say_(r"$n-p\,$", "#4CD98A"), h=2.9, w=5.0), r"after a regression", size=40), r"p coefficients, p spent"),
+                B.Panel(B.named(B.pair(B.say_(r"$n-k\,$", "#B79CFF"), h=2.9, w=5.0), r"after k groups", size=40), r"one for each group"),
+                B.Panel(B.pair(B.pic("lever"), B.pic("lever"), B.say_(r"$=$", "#FF9F43"), B.say_(r"2", "#FF9F43"), h=1.9, w=2.4), r"each separate dial costs one"),
+            ])
         self.clear_scene()
 
     def sbias(self):

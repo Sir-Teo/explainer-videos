@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats29.common import *  # noqa: F403
@@ -184,12 +187,6 @@ class Hook(StatsScene):
         self.clear_scene()
 
     def lesson(self):
-        rows = fit_rows(VGroup(
-            label(r"a curve has infinitely many parameters: \ no finite family is obliged to contain it", font_size=26),
-            label(r"every curve estimate smooths: \ bins, \ bandwidths, \ penalties", font_size=26, color=KDEC),
-            label(r"too little: \ noise; \ \ too much: \ bias", font_size=26, color=RES),
-            label(r"the right amount: \ a rate, \ $n^{-4/5}$, \ and it decays with dimension", font_size=26, color=PATH),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Part 28 chose among models with a fixed number of parameters. A curve has "
             "infinitely many, and no finite family need contain it. <bookmark mark='b'/> Every method in this part "
@@ -198,7 +195,10 @@ class Hook(StatsScene):
             "optimal worst-case integrated squared error has rate n to the minus four fifths. The rate depends on "
             "smoothness and deteriorates with dimension."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("wave"), B.say_(r"$\infty$", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"a curve needs endless numbers"),
+                B.Panel(B.pair(B.pic("lever"), B.pic("hist"), h=2.6, w=3.6, buff=0.7), r"every method smooths"),
+                B.Panel(B.row(B.named(B.pair(B.pic("spike")), r"too little", size=40), B.named(B.pair(Line([-2, -0.6, 0], [2, 0.6, 0], color="#5AC8FA", stroke_width=14)), r"too much", size=40), buff=0.9), r"noise, or nothing"),
+                B.Panel(B.pair(B.say_(r"$n^{-4/5}$", "#B79CFF"), B.pic("ruler"), h=2.6, w=3.6, buff=0.7), r"and there's a best possible rate"),
+            ])
         self.clear_scene()

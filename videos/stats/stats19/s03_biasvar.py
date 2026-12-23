@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats19.common import *  # noqa: F403
@@ -195,13 +198,6 @@ class BiasVariance(StatsScene):
         self.clear_scene()
 
     def lessons(self):
-        rows = fit_rows(VGroup(
-            label(r"test error = noise + bias$^2$ + variance", font_size=26),
-            label(r"more flexible: \ less bias, \ more variance", font_size=24, color=OBS),
-            label(r"the best flexibility depends on the noise and the sample size", font_size=24),
-            label(r"more data: \ variance falls, \ so more flexibility pays", font_size=24, color=HIT),
-            label(r"but the bias and variance are unseen: \ estimate the total directly", font_size=24, color=CVC),
-        ), 12.4, 0.5, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> So: test error is noise plus squared bias plus variance. <bookmark mark='b'/> In "
             "this example, extra flexibility trades lower bias against higher variance; this is not a universal law. "
@@ -210,7 +206,11 @@ class BiasVariance(StatsScene):
             "variance are never observed in practice. What we can estimate directly is the total, and that's "
             "cross-validation."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("dice"), B.say_(r"$+$", "#5AC8FA"), B.pic("target"), B.say_(r"$+$", "#5AC8FA"), B.pic("wave"), h=1.9, w=2.4), r"noise, bias squared, variance"),
+                B.Panel(B.pair(B.pic("lever"), D.scales(), h=2.6, w=3.6, buff=0.7), r"trade one for the other"),
+                B.Panel(B.pair(B.pic("crowd_dots"), B.pic("u_curve"), h=2.6, w=3.6, buff=0.7), r"the best point depends on the data"),
+                B.Panel(B.pair(B.pic("crowd_dots"), B.pic("growth_line"), h=2.6, w=3.6, buff=0.7), r"more data, more freedom"),
+                B.Panel(B.pair(B.pic("latent"), B.pic("snip"), h=2.6, w=3.6, buff=0.7), r"you can't see the parts, only the total"),
+            ])
         self.clear_scene()

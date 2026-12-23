@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.stats.stats20.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -108,17 +111,14 @@ class BScProblems(StatsScene):
         self.clear_scene()
 
     def close(self):
-        rows = fit_rows(VGroup(
-            label(r"Bayes's rule; \ survey margins; \ attenuation; \ power; \ the bootstrap; \ multiplicity", font_size=24),
-            label(r"each one appeared in this capstone", font_size=24, color=SALT),
-            label(r"full solutions, \ and more problems, \ in the README", font_size=22, color=GREY_A),
-        ), 12.4, 0.5, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Bayes's rule, a survey's margin of error, attenuation, power, the bootstrap and multiplicity: "
             "<bookmark mark='b'/> every one of them turned up in this one analysis. <bookmark mark='c'/> Full solutions, with "
             "more detail, are in the README."
         ) as vo:
-            for k, m_ in enumerate("abc"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.pair(D.calculator(1.8), D.mortarboard(2.4), h=2.6, w=3.6, buff=0.7), r"six problems"),
+                B.Panel(B.pair(B.say_(r"1", "#FF7A7A"), D.folder(2.2), h=2.6, w=3.6, buff=0.7), r"all from one analysis"),
+                B.Panel(D.book(1.8), r"solutions in the notes"),
+            ])
         self.clear_scene()

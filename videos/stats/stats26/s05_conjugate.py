@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.stats.stats26.common import *  # noqa: F403
 
 
@@ -146,12 +149,6 @@ class Conjugate(StatsScene):
         self.clear_scene()
 
     def beyond(self):
-        rows = fit_rows(VGroup(
-            label(r"mixtures approximate many priors under suitable conditions \ (Dalal \& Hall 1983)", font_size=24),
-            label(r"conjugate pieces inside bigger models: \ Gibbs sampling, \ Part 27", font_size=24, color=SHRUNK),
-            label(r"logistic normal priors and most hierarchies need numerical methods", font_size=24, color=RES),
-            label(r"convenience is not a reason to believe a prior", font_size=24, color=PATH),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Conjugacy goes further than it seems. Under suitable approximation conditions, "
             "mixtures of conjugate priors can represent many useful prior shapes, retaining tractable component "
@@ -161,9 +158,12 @@ class Conjugate(StatsScene):
             "integration. Most useful hierarchies need approximation or simulation. <bookmark mark='d'/> And a "
             "prior's convenience is never a reason to believe it."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("bell"), B.say_(r"$+$", "#5AC8FA"), B.pic("bell"), h=2.2, w=3.0, buff=0.6), r"mix easy shapes to make any shape"),
+                B.Panel(B.pair(B.pic("puzzle"), B.pic("repeat"), h=2.6, w=3.6, buff=0.7), r"easy pieces inside a big machine"),
+                B.Panel(B.pair(B.pic("logistic"), D.laptop(2.4), h=2.6, w=3.6, buff=0.7), r"most need a computer"),
+                B.Panel(B.pair(D.calculator(1.8), B.say_(r"$\neq$", "#B79CFF"), B.pic("shield_check"), h=2.2, w=3.0, buff=0.6), r"easy isn't the same as true"),
+            ])
         self.clear_scene()
 
     def predictive(self):

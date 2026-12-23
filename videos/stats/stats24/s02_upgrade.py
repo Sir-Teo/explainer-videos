@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.stats.stats24.common import *  # noqa: F403
 
 
@@ -101,16 +104,6 @@ class Upgrade(StatsScene):
         self.clear_scene()
 
     def recipe(self):
-        rows = fit_rows(VGroup(
-            label(r"choose the family: \ what kind of number is $y$?", font_size=24, color=MODEL),
-            label(r"choose the link: \ on what scale are effects additive?", font_size=24, color=PATH),
-            label(r"fit by IRLS; \ check by the deviance and residuals", font_size=24),
-            label(r"if the variance is wrong: \ quasi-likelihood or the sandwich", font_size=24, color=HIT),
-            label(r"if units cluster: \ GEE, \ or Part 25's mixed models", font_size=24, color=TEAL),
-        ), 12.4, 0.5, [0, 0, 0])
-        intro = label("A GLM recipe connects family, link, fitting and diagnostics", font_size=36).move_to([0, 3.3, 0])
-        if intro.width > 12.5:
-            intro.width = 12.5
         with self.voiceover(
             "The recipe this part follows. <bookmark mark='a'/> Choose the family from what kind of number the outcome is: "
             "a proportion, a count, a positive amount. <bookmark mark='b'/> Choose the link from the scale on which "
@@ -119,8 +112,11 @@ class Upgrade(StatsScene):
             "quasi-likelihood or the sandwich of Parts 22 and 23. <bookmark mark='e'/> And if units come in clusters, use "
             "generalized estimating equations, or wait for Part 25's mixed models."
         ) as vo:
-            self.add(intro)
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "bcde", [
+                B.Panel(B.pair(B.donut(0.3, "#5AC8FA"), B.pic("crowd_dots"), D.coin_stack(5, 0.5), h=2.2, w=3.0, buff=0.6), r"a share, a count, an amount?"),
+                B.Panel(B.pair(Line([-2, -0.6, 0], [2, 0.6, 0], color="#5AC8FA", stroke_width=14), B.pic("lever"), h=2.6, w=3.6, buff=0.7), r"on what scale do effects add up?"),
+                B.Panel(B.pair(D.calculator(1.8), D.magnifier(), h=2.6, w=3.6, buff=0.7), r"fit it, then check it"),
+                B.Panel(B.pair(B.pic("bell"), B.pic("ruler"), h=2.6, w=3.6, buff=0.7), r"spread wrong? mend the error bars"),
+                B.Panel(B.pair(D.house(1.4), B.pic("links"), B.people(5, "#FF9F43"), h=2.2, w=3.0, buff=0.6), r"clusters? say so"),
+            ])
         self.clear_scene()

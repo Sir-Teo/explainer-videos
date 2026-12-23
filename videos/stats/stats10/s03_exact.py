@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats10.common import *  # noqa: F403
@@ -309,17 +312,6 @@ class Exact(StatsScene):
         self.clear_scene()
 
     def why_random(self):
-        rows = fit_rows(VGroup(
-            label(r"where the null distribution comes from", font_size=32, color=OBS),
-            label(r"in a properly randomized experiment: the sharp no-effect null supplies the randomization distribution",
-                  font_size=24),
-            label(r"no normality model needed; the assignment mechanism, sharp null and no-interference assumptions still matter",
-                  font_size=24),
-            label(r"in the World's regions, \ nobody randomized: \ exchangeability under $H_0$ is an assumption", font_size=24,
-                  color=GREY_A),
-            label(r"randomization inference: \ Parts 13 and 35; \ permutation tests and ranks: \ Part 16", font_size=24, color=GREY_A),
-        ), 12.6, 0.42, [0, 0.0, 0])
-        intro = label('Randomization and exchangeability are different justifications', font_size=36)
         with self.voiceover(
             "There's a deep point here about where null distributions come from. <bookmark mark='a'/> <bookmark mark='b'/> "
             "In the tea test and in a properly designed experiment, the experimenter randomized: for example, the order of the tea cups. For Darwin's historical data, do not assume an undocumented random assignment mechanism; the sign-flip calculation can instead be read under a symmetry model. Then the null distribution isn't a model at all. It's the "
@@ -330,10 +322,11 @@ class Exact(StatsScene):
             "<bookmark mark='e'/> Randomization inference returns with designed experiments in Part 13 and causal "
             "inference in Part 35, and permutation and rank tests in Part 16."
         ) as vo:
-            self.play(FadeIn(intro))
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                if k == 0:
-                    self.play(FadeOut(intro), run_time=0.25)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "bcde", [
+                B.Panel(B.pair(B.pic("bell"), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"where does ``by luck alone'' come from?"),
+                B.Panel(B.pair(B.pic("teacup"), D.coin(1.0), h=2.6, w=3.6, buff=0.7), r"you tossed it, so you know the odds"),
+                B.Panel(B.pair(B.crossed(B.pic("bell")), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"no bell curve needed"),
+                B.Panel(B.pair(B.pic("map_dots"), B.say_("?", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"nobody tossed for where men live"),
+                B.Panel(B.pair(B.pic("dice"), D.book(1.8), h=2.6, w=3.6, buff=0.7), r"more, in Parts 13, 16 and 35"),
+            ])
         self.clear_scene()

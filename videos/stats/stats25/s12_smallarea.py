@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats25.common import *  # noqa: F403
@@ -168,13 +171,6 @@ class SmallArea(StatsScene):
         self.clear_scene()
 
     def practice(self):
-        rows = fit_rows(VGroup(
-            label(r"SAIPE: \ a family of small-area methods, \ not one identical model", font_size=24, color=PATH),
-            label(r"linking covariates: \ tax records, \ benefit counts, \ the last census", font_size=24),
-            label(r"benchmarking: \ population-weighted means match a national total", font_size=24),
-            label(r"unit-level models: \ Battese, Harter \& Fuller (1988), \ individuals, \ not area means", font_size=24),
-            label(r"Part 18's surveys, \ plus Part 25's shrinkage", font_size=24, color=HIT),
-        ), 12.4, 0.5, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> This is how official statistics are made locally. The US Census Bureau's small-area"
             " income and poverty estimates for every state and county, which feed the allocation of federal school "
@@ -186,7 +182,11 @@ class SmallArea(StatsScene):
             "version models individuals rather than area means, as this part's mixed models do. <bookmark mark='e'/> "
             "It is Part 18's survey sampling, joined to this part's shrinkage."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(D.capitol(2.4), B.pic("map_dots"), D.schoolhouse(), h=2.2, w=3.0, buff=0.6), r"how school money is shared out"),
+                B.Panel(B.pair(D.coin_stack(5, 0.5), B.pic("clipboard"), B.table_(2.4, 1.8), h=2.2, w=3.0, buff=0.6), r"taxes, benefits, the census"),
+                B.Panel(B.pair(D.scales(), B.pic("world"), h=2.6, w=3.6, buff=0.7), r"and it must add up to the nation"),
+                B.Panel(B.then(B.pair(D.person(2.2)), B.pair(B.pic("map_dots"))), r"or model people, not places"),
+                B.Panel(B.pair(B.pic("dice"), B.say_(r"$+$", "#FF9F43"), B.pic("shrink"), h=2.2, w=3.0, buff=0.6), r"survey sampling, joined to shrinkage"),
+            ])
         self.clear_scene()

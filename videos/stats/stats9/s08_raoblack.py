@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats9.common import *  # noqa: F403
@@ -272,15 +275,6 @@ class RaoBlackwell(StatsScene):
         self.clear_scene()
 
     def legacy(self):
-        rows = fit_rows(VGroup(
-            label(r"Rao--Blackwellization, \ everywhere:", font_size=30, color=S.ACCENT),
-            label(r"Monte Carlo: \ average a conditional expectation instead of raw draws \ (Gelfand \& Smith, 1990; \ Part 27)",
-                  font_size=24),
-            label(r"particle filters: \ integrate out the linear part exactly \ (Part 38)", font_size=24),
-            label(r"survey sampling: \ weight by what you know about who was sampled \ (Part 18)", font_size=24),
-            label(r"the lesson: \ any randomness that does not depend on $\theta$ \ can only add variance", font_size=26,
-                  color=S.ACCENT),
-        ), 12.6, 0.44, [0, 0.0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The idea reaches far beyond estimators. <bookmark mark='b'/> In Monte Carlo, if you "
             "can compute a conditional expectation exactly, average that instead of the raw draws: Alan Gelfand and "
@@ -290,7 +284,11 @@ class RaoBlackwell(StatsScene):
             "<bookmark mark='e'/> The lesson in each case is the same: randomness that carries no information about "
             "the parameter can only add variance, and it should be averaged out."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("light_bulb"), B.pic("world"), h=2.6, w=3.6, buff=0.7), r"the idea travels"),
+                B.Panel(B.then(B.pair(B.pic("dice")), B.pair(D.calculator(1.8))), r"what you can work out, don't simulate"),
+                B.Panel(B.pair(B.pic("crowd_dots"), D.calculator(1.8), h=2.6, w=3.6, buff=0.7), r"particle filters do it"),
+                B.Panel(B.pair(B.pic("clipboard"), B.pic("lock"), h=2.6, w=3.6, buff=0.7), r"so do surveys"),
+                B.Panel(B.pair(B.crossed(B.pic("dice")), B.pic("bell"), h=2.6, w=3.6, buff=0.7), r"luck that tells you nothing only adds noise"),
+            ])
         self.clear_scene()

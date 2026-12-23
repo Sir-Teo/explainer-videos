@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats16.common import *  # noqa: F403
@@ -206,14 +209,6 @@ class CrossValidation(StatsScene):
         self.clear_scene()
 
     def cautions(self):
-        rows = fit_rows(VGroup(
-            label(r"CV estimates the error of a \emph{procedure}, \ fitted to data like these", font_size=24),
-            label(r"the minimum of many CV scores is optimistic: \ selection again (Part 10)", font_size=24, color=RES),
-            label(r"to report the error of a tuned model, \ tune inside the folds: \ nested CV", font_size=24, color=OBS),
-            label(r"folds must respect the structure: \ whole clusters, \ blocks of time", font_size=24, color=RES),
-            label(r"Part 19: \ prediction, \ bias and variance, \ and model choice in full", font_size=24, color=GREY_A),
-        ), 12.4, 0.46, [0, 0, 0])
-        intro = label('Validation must match how predictions will be used', font_size=36)
         with self.voiceover(
             "Some cautions. <bookmark mark='a'/> Cross-validation estimates how well a procedure performs on data like these, "
             "not the error of the one fitted curve. <bookmark mark='b'/> If you try many models and report the smallest "
@@ -223,10 +218,11 @@ class CrossValidation(StatsScene):
             "whole clusters, or blocks of time, never single points from them. <bookmark mark='e'/> Part 19 takes prediction "
             "and model choice up in full."
         ) as vo:
-            self.play(FadeIn(intro))
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                if k == 0:
-                    self.play(FadeOut(intro), run_time=0.25)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "bcde", [
+                B.Panel(B.pair(D.gear(), B.pic("ruler"), h=2.6, w=3.6, buff=0.7), r"it scores the method, not your one curve"),
+                B.Panel(B.pair(D.trophy(2.0), B.pic("dice"), h=2.6, w=3.6, buff=0.7), r"the best of many looks too good"),
+                B.Panel(B.pair(B.pic("snip"), B.pic("snip"), B.pic("lock"), h=2.2, w=3.0, buff=0.6), r"so choose inside every fold"),
+                B.Panel(B.pair(B.pic("links"), B.pic("calendar"), B.pic("snip"), h=2.2, w=3.0, buff=0.6), r"and cut along the joints"),
+                B.Panel(B.pair(D.book(1.8), B.say_(r"19", "#FF9F43"), h=2.6, w=3.6, buff=0.7), r"in full, in Part 19"),
+            ])
         self.clear_scene()

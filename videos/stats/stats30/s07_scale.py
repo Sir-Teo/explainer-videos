@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats30.common import *  # noqa: F403
@@ -141,12 +144,6 @@ class Scale(StatsScene):
         self.clear_scene()
 
     def why_scale(self):
-        rows = fit_rows(VGroup(
-            label(r"M-estimates need a scale to judge `far': \ it must be robust too", font_size=24),
-            label(r"outlier rules: \ $|x - \mathrm{median}| > 3\, \mathrm{MAD}$, \ not 3 SD", font_size=24, color=MEDC),
-            label(r"the SD hides the outliers that inflate it: \ masking", font_size=24, color=RES),
-            label(r"next: \ the same problems, \ worse, \ in regression", font_size=24, color=PATH),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Robust scale matters beyond reporting spread. Every M-estimate needs a scale to "
             "decide what counts as far, and that scale must be robust too. <bookmark mark='b'/> Median and MAD can "
@@ -154,9 +151,12 @@ class Scale(StatsScene):
             "skewed or rounded data, <bookmark mark='c'/> because outliers inflate the standard deviation and so hide"
             " themselves: masking. <bookmark mark='d'/> In regression the same problems return, in a worse form."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("ruler"), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"what counts as far?"),
+                B.Panel(B.pair(B.pic("ruler"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"the median's ruler doesn't stretch"),
+                B.Panel(B.pair(B.pic("outlier"), B.pic("mask"), h=2.6, w=3.6, buff=0.7), r"outliers stretch the usual one, and hide"),
+                B.Panel(B.pair(Line([-2, -0.6, 0], [2, 0.6, 0], color="#5AC8FA", stroke_width=14), B.pic("outlier"), h=2.6, w=3.6, buff=0.7), r"in regression it's worse"),
+            ])
         self.clear_scene()
 
     def mscale(self):

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats28.common import *  # noqa: F403
@@ -165,21 +168,18 @@ class BIC(StatsScene):
         self.clear_scene()
 
     def choose(self):
-        rows = fit_rows(VGroup(
-            label(r"want the true model, \ believe it is among the candidates: \ BIC", font_size=24, color=BICC),
-            label(r"want predictions, \ truth more complex than any candidate: \ AIC or AICc, \ or CV", font_size=24, color=AICC),
-            label(r"neither tells you the chosen model is right", font_size=24, color=RES),
-            label(r"neither makes the chosen model's $p$-values honest \ (chapter nine)", font_size=24, color=RES),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> So: if you want to identify the true model and believe it is among your candidates, BIC. "
             "<bookmark mark='b'/> If you want good predictions and suspect the truth is more complex than any candidate, as "
             "it usually is, AIC, AICc or cross-validation. <bookmark mark='c'/> Neither tells you the chosen model is right, "
             "<bookmark mark='d'/> and neither makes its p-values honest, Freedman's lesson, which chapter nine takes up."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("light_bulb"), B.say_(r"$\mathrm{BIC}$", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"looking for the truth"),
+                B.Panel(B.pair(B.pic("crystal"), B.say_(r"$\mathrm{AIC}$", "#FF7A7A"), h=2.6, w=3.6, buff=0.7), r"looking for good forecasts"),
+                B.Panel(B.pair(B.crossed(B.pic("shield_check")), B.say_("?", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"neither says the winner is right"),
+                B.Panel(B.pair(B.crossed(B.say_(r"$p$", "#B79CFF")), h=3.2, w=6.0), r"nor makes its p-values honest"),
+            ])
         self.clear_scene()
 
     def plateau(self):

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from explainer.stats.world import World
@@ -30,15 +33,6 @@ class DesignBased(StatsScene):
         self.chapter(3, r"Design-based inference", r"The randomness is in the selection", lit=(1934,), part=PART, said="Chapter three. Design-based inference.")
 
     def history(self):
-        rows = fit_rows(VGroup(
-            label(r"1895: \ Anders Kiær, \ Norway's statistics office: \ the ``representative method''", font_size=24),
-            label(r"a partial count can stand for a census, \ if the parts are chosen to resemble the whole", font_size=22,
-                  color=GREY_A),
-            label(r"1912: \ Arthur Bowley, \ Reading: \ one house in twenty from the street lists", font_size=24, color=HIT),
-            label(r"and an estimate of his error, \ from the theory of chance", font_size=22, color=GREY_A),
-            label(r"1934: \ Jerzy Neyman: \ random selection, \ stratification, \ and confidence intervals", font_size=24, color=OBS),
-        ), 12.4, 0.42, [0, 0.2, 0])
-        intro = label('Probability sampling gives uncertainty a known source', font_size=36)
         with self.voiceover(
             "Sampling a population, rather than counting it, was once controversial. <bookmark mark='a'/> In 1895 "
             "Anders Kiær, director of Norway's statistics office, proposed his representative method to the "
@@ -50,23 +44,16 @@ class DesignBased(StatsScene):
             "<bookmark mark='e'/> In 1934 Jerzy Neyman, in London, settled the argument with a paper on the two ways "
             "of choosing a representative sample: random selection, or deliberately picking units to match the "
             "population."        ) as vo:
-            self.play(FadeIn(intro))
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                if k == 0:
-                    self.play(FadeOut(intro), run_time=0.25)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "bcde", [
+                B.Panel(B.pair(D.capitol(2.4), B.say_(r"1895", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"Norway: count a part"),
+                B.Panel(B.pair(B.pic("map_dots"), B.say_(r"$=$", "#FF7A7A"), B.pic("world"), B.say_("?", "#FF7A7A"), h=1.9, w=2.4), r"could a part stand for the whole?"),
+                B.Panel(B.pair(D.house(1.4), D.house(1.4), B.say_(r"1:20", "#4CD98A"), h=2.2, w=3.0, buff=0.6), r"one house in twenty, off the list"),
+                B.Panel(B.pair(B.pic("ruler"), B.pic("dice"), h=2.6, w=3.6, buff=0.7), r"and an error bar, from chance"),
+                B.Panel(B.pair(B.pic("hand"), B.say_(r"or", "#FF9F43"), B.pic("dice"), B.say_("?", "#FF9F43"), h=1.9, w=2.4), r"chosen, or drawn? 1934 settles it"),
+            ])
         self.clear_scene()
 
     def purposive(self):
-        rows = fit_rows(VGroup(
-            label(r"purposive selection: \ Gini \& Galvani's sample of the 1921 Italian census", font_size=24),
-            label(r"29 of 214 districts, \ chosen so their averages matched the nation's on several controls", font_size=22),
-            label(r"the controls matched; \ other characteristics did not", font_size=24, color=RES),
-            label(r"Neyman: \ with purposive choice, \ there is no way to say how far off you might be", font_size=24, color=OBS),
-            label(r"random choice gives both an estimate and its error", font_size=24, color=HIT),
-        ), 12.4, 0.48, [0, 0, 0])
-        intro = label('Matching a few controls does not guarantee representativeness', font_size=36)
         with self.voiceover(
             "Neyman's main exhibit was a careful purposive sample. <bookmark mark='a'/> Corrado Gini and Luigi "
             "Galvani had summarized the 1921 Italian census by keeping the returns of a sample of districts, "
@@ -77,12 +64,13 @@ class DesignBased(StatsScene):
             "didn't control. <bookmark mark='e'/> Random selection gives both an estimate and a measure of its error,"
             " and that's why it won."
         ) as vo:
-            self.play(FadeIn(intro))
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                if k == 0:
-                    self.play(FadeOut(intro), run_time=0.25)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "bcde", [
+                B.Panel(B.pair(D.capitol(2.4), B.say_(r"1921", "#5AC8FA"), B.pic("clipboard"), h=2.2, w=3.0, buff=0.6), r"a census, summarized"),
+                B.Panel(B.bars([(214, r"214", r"districts", "#FF7A7A"), (29, r"29", r"chosen", "#4CD98A")], width=1.5, buff=1.6, size=48), r"chosen to match"),
+                B.Panel(B.pair(B.pic("target"), B.crossed(B.pic("target")), h=2.6, w=3.6, buff=0.7), r"matched on some things, far off on others"),
+                B.Panel(B.pair(B.pic("hand"), B.crossed(B.pic("ruler")), h=2.6, w=3.6, buff=0.7), r"hand-picked: no way to know the error"),
+                B.Panel(B.pair(B.pic("dice"), B.pic("ruler"), h=2.6, w=3.6, buff=0.7), r"drawn: an answer, and its error"),
+            ])
         self.clear_scene()
 
     def principle(self):

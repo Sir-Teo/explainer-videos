@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats30.common import *  # noqa: F403
@@ -190,12 +193,6 @@ class Heavy(StatsScene):
         self.clear_scene()
 
     def lesson(self):
-        rows = fit_rows(VGroup(
-            label(r"robust to what? \ outliers, \ or heavy tails: \ different goals", font_size=24),
-            label(r"symmetric contamination: \ estimate the centre \ (Huber, \ HL)", font_size=24, color=HUBC),
-            label(r"heavy tails, \ the mean wanted: \ median of means, \ Catoni", font_size=24, color=MOMC),
-            label(r"adversarial corruption in many dimensions: \ Part 60", font_size=24, color=PATH),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Robust to what? Gross errors and heavy tails are different problems. "
             "<bookmark mark='b'/> If a few observations are wrong and the rest symmetric, estimate the centre with Huber or "
@@ -203,9 +200,12 @@ class Heavy(StatsScene):
             "you want its mean, use median of means or Catoni. <bookmark mark='d'/> And if an adversary corrupts a fraction of "
             "high-dimensional data, Part 60 has the modern answers."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.say_("?", "#5AC8FA"), D.umbrella(2.4), h=2.6, w=3.6, buff=0.7), r"robust to what?"),
+                B.Panel(B.pair(Dot(radius=0.4, color="#FF7A7A"), B.pic("snip"), h=2.6, w=3.6, buff=0.7), r"a few wrong numbers: Huber"),
+                B.Panel(B.pair(B.pic("spike"), D.calculator(1.8), h=2.6, w=3.6, buff=0.7), r"true but wild numbers: median of means"),
+                B.Panel(B.pair(B.pic("mask"), B.pic("sphere"), h=2.6, w=3.6, buff=0.7), r"an enemy, many dimensions: Part 60"),
+            ])
         self.clear_scene()
 
     def vectors(self):

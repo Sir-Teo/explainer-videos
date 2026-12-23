@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats13.common import *  # noqa: F403
@@ -250,14 +253,6 @@ class Blocking(StatsScene):
         self.clear_scene()
 
     def when(self):
-        rows = fit_rows(VGroup(
-            label(r"block on what you know varies: \ soil strips, \ days, \ batches, \ litters, \ operators, \ patients", font_size=26),
-            label(r"each block should be as uniform as possible inside, \ however different from the next", font_size=26, color=BLOCK),
-            label(r"blocks cost degrees of freedom: \ $b - 1$ of them leave the error", font_size=26),
-            label(r"useless blocks lose a little precision; \ ignored blocks can lose a great deal", font_size=26, color=RES),
-            label(r"incomplete blocks (Yates 1936): \ when a block cannot hold every treatment", font_size=24, color=GREY_A),
-        ), 12.6, 0.42, [0, 0, 0])
-        intro = label('Block on known sources of variation', font_size=36)
         with self.voiceover(
             "When should you block? <bookmark mark='a'/> Whenever you know something varies: strips of soil, days of the week, "
             "batches of material, litters of mice, the technician running the assay, the patient in a crossover trial. "
@@ -268,10 +263,11 @@ class Blocking(StatsScene):
             "for two of four varieties, say, Frank Yates's balanced incomplete block designs of 1936 arrange the treatments so "
             "that every pair meets equally often."
         ) as vo:
-            self.play(FadeIn(intro))
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                if k == 0:
-                    self.play(FadeOut(intro), run_time=0.25)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "bcde", [
+                B.Panel(B.pair(D.field(3.6), B.pic("calendar"), D.flask(), h=2.2, w=3.0, buff=0.6), r"whatever you know varies"),
+                B.Panel(B.pic("tiles"), r"alike inside, different between"),
+                B.Panel(B.pair(D.coin_stack(5, 0.5), B.say_(r"$b-1\,$", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"each block costs a little"),
+                B.Panel(B.pair(D.scales(), B.pic("explosion"), h=2.6, w=3.6, buff=0.7), r"useless block: small loss; missing one: big"),
+                B.Panel(B.pair(B.pic("puzzle"), B.say_(r"1936", "#FF9F43"), h=2.6, w=3.6, buff=0.7), r"block too small? every pair still meets"),
+            ])
         self.clear_scene()

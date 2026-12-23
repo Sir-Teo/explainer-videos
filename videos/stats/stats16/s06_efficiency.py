@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 from scipy import stats
 
@@ -179,13 +182,6 @@ class Efficiency(StatsScene):
         self.clear_scene()
 
     def lessons(self):
-        rows = fit_rows(VGroup(
-            label(r"ranks cost little when the data are normal: \ 4.5\%", font_size=24),
-            label(r"and gain a lot when they are not: \ heavy tails, \ gross errors", font_size=24, color=RANK),
-            label(r"both tests keep their size here: \ the difference is power", font_size=24, color=OBS),
-            label(r"but ranks answer a narrower question: \ $P(X > Y)$, \ not the mean difference", font_size=24, color=RES),
-            label(r"for an estimate and interval: \ Hodges--Lehmann, \ or the bootstrap", font_size=24, color=BOOT),
-        ), 12.4, 0.46, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> So: rank tests cost little when the data are normal, <bookmark mark='b'/> and can gain a great "
             "deal when they aren't. <bookmark mark='c'/> Both kinds of test keep their size in these examples: the difference "
@@ -194,7 +190,11 @@ class Efficiency(StatsScene):
             "such as total income or total cost. <bookmark mark='e'/> For estimates and intervals of whatever quantity you "
             "care about, without a model, we turn to resampling: first the jackknife, then the bootstrap."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(D.coin_stack(5, 0.5), B.say_(r"$4.5\%$", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"ranks cost little on normal data"),
+                B.Panel(B.pair(D.trophy(2.0), B.pic("spike"), h=2.6, w=3.6, buff=0.7), r"and win big on wild data"),
+                B.Panel(B.pair(D.scales(), B.pic("dumbbell"), h=2.6, w=3.6, buff=0.7), r"both honest; one stronger"),
+                B.Panel(B.pair(B.pic("steps"), B.say_(r"$\neq$", "#B79CFF"), D.coin_stack(5, 0.5), h=2.2, w=3.0, buff=0.6), r"but ranks answer another question"),
+                B.Panel(B.pair(B.pic("urn_balls"), B.pic("repeat"), h=2.6, w=3.6, buff=0.7), r"next: resampling, for any quantity"),
+            ])
         self.clear_scene()

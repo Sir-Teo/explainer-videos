@@ -1407,6 +1407,21 @@ def dodo():
         c(1.15, 1.75, 0.16, W), c(1.18, 1.75, 0.09, BG))
 
 
+def iris():
+    """An iris in flower: three upright petals, three that fall, a stem and two sword leaves."""
+    pur, pale = "#8E6BFF", "#C3AEFF"
+
+    def petal(x, y, w, h, a, col):
+        return Ellipse(width=w, height=h, stroke_width=0, fill_color=col, fill_opacity=1).rotate(a).move_to([x, y, 0])
+
+    return VGroup(
+        r(0, -1.4, 0.16, 2.6, G, rad=0.06),
+        p([(-0.05, -2.7), (-1.15, -0.5), (-0.35, -2.7)], G, 0, G, True), p([(0.05, -2.7), (1.05, -0.9), (0.35, -2.7)], G, 0, G, True),
+        petal(-0.55, 1.35, 0.85, 1.9, 0.35, pale), petal(0.55, 1.35, 0.85, 1.9, -0.35, pale), petal(0, 1.5, 0.85, 2.0, 0, pur),
+        petal(-1.0, 0.05, 0.9, 1.9, -0.95, pur), petal(1.0, 0.05, 0.9, 1.9, 0.95, pur), petal(0, -0.15, 0.95, 1.5, 0, pur),
+        petal(0, 0.05, 0.28, 0.9, 0, Y))
+
+
 def marshmallow():
     return VGroup(Ellipse(width=5.4, height=1.3, stroke_width=0, fill_color=L, fill_opacity=1).move_to([0, -1.5, 0]),
                   r(0, -0.35, 2.4, 2.1, W, rad=0.5), Ellipse(width=2.4, height=0.8, stroke_width=0, fill_color="#D9DEE6", fill_opacity=1).move_to([0, 0.6, 0]))

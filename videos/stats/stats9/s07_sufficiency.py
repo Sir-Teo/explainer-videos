@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats9.common import *  # noqa: F403
@@ -260,18 +263,6 @@ class Sufficiency(StatsScene):
         self.clear_scene()
 
     def minimal(self):
-        rows = fit_rows(VGroup(
-            label(r"the whole data set is always sufficient; \ the aim is the smallest", font_size=26),
-            label(r"\emph{minimal} sufficient: \ a function of every other sufficient statistic", font_size=26, color=S.ACCENT),
-            MathTex(r"T(x) = T(y)\ \iff\ \frac{p_\theta(x)}{p_\theta(y)} \text{ is free of } \theta \qquad (\text{Lehmann \& Scheff\'e, 1950})",
-                    font_size=28),
-            label(r"Pitman--Koopman--Darmois (1935--36): \ a sufficient statistic of fixed dimension for every $n$", font_size=24,
-                  color=GREY_A),
-            label(r"under regularity and fixed support: only in exponential families", font_size=24, color=GREY_A),
-            label(r"so the normal, Poisson, gamma compress perfectly; \ the Cauchy needs the whole sample, \ sorted", font_size=24,
-                  color=GREY_A),
-        ), 12.6, 0.4, [0, 0.0, 0])
-        intro = label('How much can a regular statistic compress?', font_size=36)
         with self.voiceover(
             "How far can the data be compressed? <bookmark mark='a'/> The full dataset is trivially sufficient, so the "
             "aim is the smallest sufficient statistic. <bookmark mark='b'/> A minimal sufficient statistic is one that "
@@ -283,10 +274,11 @@ class Sufficiency(StatsScene):
             "normal, the Poisson and the gamma compress perfectly into a few sums, while for the Cauchy location model with known scale, nothing less than the whole sorted sample will do. Exponential families are special, and Part 22 shows how "
             "much else follows from that."
         ) as vo:
-            self.play(FadeIn(intro))
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                if k == 0:
-                    self.play(FadeOut(intro), run_time=0.25)
-                self.play(FadeIn(rows[k] if k < 3 else (rows[3:5] if k == 3 else rows[5]), shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "bcde", [
+                B.Panel(B.then(B.pair(B.pic("two_docs")), B.pair(D.magnifier())), r"how small can the summary be?"),
+                B.Panel(B.pair(D.folder(1.4), B.say_(r"$<$", "#FF7A7A"), D.folder(2.2), h=2.2, w=3.0, buff=0.6), r"one that fits inside every other"),
+                B.Panel(B.pair(B.pic("two_docs"), B.say_(r"$=$", "#4CD98A"), D.scales(), h=2.2, w=3.0, buff=0.6), r"same value when likelihoods match"),
+                B.Panel(B.pair(B.pic("bell"), B.pic("links"), D.book(1.8), h=2.2, w=3.0, buff=0.6), r"only one family shrinks to a fixed size"),
+                B.Panel(B.pair(B.pic("bell"), B.say_(r"$\neq$", "#FF9F43"), B.pic("spike"), h=2.2, w=3.0, buff=0.6), r"the Cauchy keeps every number"),
+            ])
         self.clear_scene()

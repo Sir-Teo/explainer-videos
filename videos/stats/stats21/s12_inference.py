@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats21.common import *  # noqa: F403
@@ -182,16 +185,6 @@ class OptimAndInference(StatsScene):
         self.clear_scene()
 
     def warnings(self):
-        rows = fit_rows(VGroup(
-            label(r"weak curvature: \ large regular SE; \ exact nonidentification breaks the formula", font_size=24, color=RES),
-            label(r"a long ridge: \ strongly correlated estimates \ (chapter five's intercept and slope)", font_size=24, color=OBS),
-            label(r"nonconvergence: \ check the model, \ scaling and algorithm", font_size=24, color=GRAD),
-            label(r"separation in logistic regression: \ the maximum is at infinity", font_size=22, color=GREY_A),
-            label(r"the optimizer's struggles are diagnostics", font_size=26, color=PATH),
-        ), 12.4, 0.5, [0, 0, 0])
-        intro = label('The landscape can reveal identification and numerical problems', font_size=36).move_to([0, 3.25, 0])
-        if intro.width > 12.5:
-            intro.width = 12.5
         with self.voiceover(
             "<bookmark mark='a'/> The shape of the problem also warns us. A weakly curved regular direction can give "
             "a large standard error. An exactly flat, nonidentified direction instead invalidates the usual "
@@ -204,30 +197,26 @@ class OptimAndInference(StatsScene):
             "infinity, and the iterations march off forever. <bookmark mark='e'/> The optimizer's struggles are "
             "diagnostics."
         ) as vo:
-            self.add(intro)
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(Line([-2.2, 0, 0], [2.2, 0, 0], color="#FF9F43", stroke_width=14), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"a flat top: a vague answer"),
+                B.Panel(B.pair(B.pic("contour"), B.pic("links"), h=2.6, w=3.6, buff=0.7), r"a long ridge: two answers, tied together"),
+                B.Panel(B.pair(B.pic("repeat"), B.say_("?", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"never settles? find out why"),
+                B.Panel(B.pair(B.pic("two_crowds"), B.say_(r"$\infty$", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"perfect split: it marches off for ever"),
+                B.Panel(B.pair(D.stethoscope(2.0), D.magnifier(), h=2.6, w=3.6, buff=0.7), r"its struggles are symptoms"),
+            ])
         self.clear_scene()
 
     def summary(self):
-        rows = fit_rows(VGroup(
-            label(r"estimate: \ the optimum", font_size=26, color=PATH),
-            label(r"uncertainty: \ curvature plus appropriate model and sampling assumptions", font_size=26, color=NEWT),
-            label(r"accuracy needed: \ a fraction of the standard error", font_size=26, color=HIT),
-            label(r"problems: \ read in the landscape's shape", font_size=26, color=OBS),
-        ), 12.4, 0.6, [0, 0, 0])
-        intro = label('Computation and uncertainty require separate accuracy assessments', font_size=36).move_to([0, 3.25, 0])
-        if intro.width > 12.5:
-            intro.width = 12.5
         with self.voiceover(
             "<bookmark mark='a'/> So: the estimate is the optimum; <bookmark mark='b'/> curvature supports "
             "uncertainty calculations under regular likelihood assumptions, with sandwich corrections when needed; "
             "<bookmark mark='c'/> the accuracy worth having is a fraction of that uncertainty; <bookmark mark='d'/> "
             "and the landscape's shape tells us when something is wrong."
         ) as vo:
-            self.add(intro)
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.trophy(2.0), B.pic("target"), h=2.6, w=3.6, buff=0.7), r"the peak is the estimate"),
+                B.Panel(B.pair(B.pic("bell"), B.pic("ruler"), h=2.6, w=3.6, buff=0.7), r"the bend is the error bar"),
+                B.Panel(B.pair(B.pic("clock"), B.pic("ruler"), h=2.6, w=3.6, buff=0.7), r"stop when you're well inside it"),
+                B.Panel(B.pair(B.pic("outage"), B.pic("eye"), h=2.6, w=3.6, buff=0.7), r"and an odd shape is a warning"),
+            ])
         self.clear_scene()

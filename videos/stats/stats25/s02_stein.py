@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats25.common import *  # noqa: F403
@@ -156,13 +159,6 @@ class Stein(StatsScene):
         self.clear_scene()
 
     def remarks(self):
-        rows = fit_rows(VGroup(
-            label(r"the gain is in the total: \ some individual estimates get worse", font_size=24, color=RES),
-            label(r"James--Stein itself is inadmissible: \ the positive part beats it", font_size=24),
-            label(r"any target works; \ a good one works better", font_size=24, color=SHRUNK),
-            label(r"why it works: \ the next chapter's empirical Bayes", font_size=24, color=PRIOR),
-            label(r"admissibility in general: \ Part 45", font_size=24, color=GREY_A),
-        ), 12.4, 0.5, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Three cautions. The guarantee is for the total error: some individual players, the truly "
             "exceptional ones, can be estimated worse. <bookmark mark='b'/> James–Stein is itself inadmissible, since the "
@@ -170,9 +166,13 @@ class Stein(StatsScene):
             "<bookmark mark='d'/> Why it works at all is clearest from the empirical Bayes view of the next chapter, "
             "<bookmark mark='e'/> and Part 45 develops the theory of admissibility in general."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.people(5, "#5AC8FA"), B.pic("shield_check"), B.crossed(D.trophy(2.0)), h=2.2, w=3.0, buff=0.6), r"better for the team, not for its star"),
+                B.Panel(B.pair(B.pic("shrink"), B.say_(r"$<$", "#FF7A7A"), B.pic("shrink"), h=2.2, w=3.0, buff=0.6), r"and it can be beaten itself"),
+                B.Panel(B.pair(B.pic("target"), B.pic("lever"), h=2.6, w=3.6, buff=0.7), r"any target works; a good one works better"),
+                B.Panel(B.pair(D.book(1.8), B.say_("?", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"why it works: next chapter"),
+                B.Panel(B.pair(D.book(1.8), B.say_(r"45", "#FF9F43"), h=2.6, w=3.6, buff=0.7), r"and in full, in Part 45"),
+            ])
         self.clear_scene()
 
     def geometry(self):

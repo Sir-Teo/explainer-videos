@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 from scipy import special
 
@@ -196,13 +199,6 @@ class Separation(StatsScene):
 
     def practice(self):
         d = load("separation")
-        rows = fit_rows(VGroup(
-            label(r"swap two points across the line, \ and the MLE exists:", font_size=24),
-            label(rf"slope {d['overlap'][1]:.2f}, \ SE {d['overlap_se'][1]:.2f}", font_size=24, color=MODEL),
-            label(r"under separation: \ Firth, \ profile-likelihood or exact intervals", font_size=24, color=HIT),
-            label(r"or a weakly informative prior: \ Part 26", font_size=24, color=TEAL),
-            label(r"never: \ drop the variable because its SE is huge", font_size=24, color=RES),
-        ), 12.4, 0.5, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Separation is fragile. Move just two of the twelve points across the line <bookmark"
             " mark='b'/> and the maximum likelihood estimate exists, a slope of three point four five with a sizeable"
@@ -211,7 +207,11 @@ class Separation(StatsScene):
             "weakly informative prior, Part 26, works too. <bookmark mark='e'/> What not to do is drop the variable "
             "because its standard error looked huge: it is the strongest predictor in the data."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("shuffle"), B.say_(r"2", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"swap just two points"),
+                B.Panel(B.pair(B.pic("target"), B.say_(r"3.45", "#FF7A7A"), h=2.6, w=3.6, buff=0.7), r"and the answer exists"),
+                B.Panel(B.pair(B.pic("shrink"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"or use a method that copes"),
+                B.Panel(B.pair(B.pic("hand"), B.pic("bell"), h=2.6, w=3.6, buff=0.7), r"or a gentle prior"),
+                B.Panel(B.pair(B.crossed(B.pic("snip")), D.trophy(2.0), h=2.6, w=3.6, buff=0.7), r"don't drop the best predictor you have"),
+            ])
         self.clear_scene()

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats31.common import *  # noqa: F403
@@ -185,12 +188,6 @@ class DataMatrix(StatsScene):
         self.clear_scene()
 
     def history(self):
-        rows = fit_rows(VGroup(
-            label(r"Mahalanobis built it for anthropometry of castes in Bengal", font_size=24),
-            label(r"Fisher's iris paper appeared in the \emph{Annals of Eugenics}", font_size=24, color=RES),
-            label(r"the methods outlived the purposes: \ we use them, \ and say where they came from", font_size=24, color=PATH),
-            label(r"Mahalanobis also founded the Indian Statistical Institute \ (1931)", font_size=24, color=MAPC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> A word on history. Mahalanobis designed his distance to compare body measurements of castes "
             "and communities in Bengal. <bookmark mark='b'/> Fisher's discriminant and the iris data appeared in the Annals "
@@ -199,9 +196,12 @@ class DataMatrix(StatsScene):
             "from. <bookmark mark='d'/> Mahalanobis also founded the Indian Statistical Institute and designed India's "
             "national sample surveys, a different legacy."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("ruler"), B.people(5, "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"made to measure peoples in Bengal"),
+                B.Panel(B.pair(D.book(1.8), B.say_("?", "#FF7A7A"), h=2.6, w=3.6, buff=0.7), r"printed in a eugenics journal"),
+                B.Panel(B.pair(B.pic("speech"), D.scales(), h=2.6, w=3.6, buff=0.7), r"use the tool; say where it came from"),
+                B.Panel(B.pair(D.capitol(2.4), B.pic("clipboard"), h=2.6, w=3.6, buff=0.7), r"and he built India's surveys"),
+            ])
         self.clear_scene()
 
     def whiten(self):

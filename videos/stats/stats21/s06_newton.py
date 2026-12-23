@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats21.common import *  # noqa: F403
@@ -211,13 +214,6 @@ class Newton(StatsScene):
         self.clear_scene()
 
     def remedies(self):
-        rows = fit_rows(VGroup(
-            label(r"line search: \ shrink the step until the objective improves", font_size=24, color=HIT),
-            label(r"trust region: \ trust the quadratic only within a radius \ (Levenberg--Marquardt)", font_size=24, color=NEWT),
-            label(r"quasi-Newton: \ build the curvature from gradients \ (BFGS)", font_size=24, color=TEAL),
-            label(r"several starting points, \ for problems that are not concave", font_size=24, color=OBS),
-            label(r"dense factorization: \ $O(p^3)$, \ plus Hessian formation; \ for millions of parameters, \ chapters seven to ten", font_size=22, color=GREY_A),
-        ), 12.4, 0.5, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The standard repairs: a line search, which shrinks each step until the objective improves; "
             "<bookmark mark='b'/> a trust region, which trusts the quadratic only within a radius it adjusts as it goes, the "
@@ -226,7 +222,11 @@ class Newton(StatsScene):
             "problems that aren't concave. <bookmark mark='e'/> Newton's real limit is cost: solving with a p by p matrix takes "
             "of order p cubed operations. With millions of parameters we need the cheaper methods of the coming chapters."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("steps"), B.pic("ruler"), h=2.6, w=3.6, buff=0.7), r"too far? take a shorter step"),
+                B.Panel(B.pair(Circle(radius=1.1, color="#5AC8FA", stroke_width=12), B.pic("compass"), h=2.6, w=3.6, buff=0.7), r"or trust the map only nearby"),
+                B.Panel(B.pair(D.magnifier(), B.pic("contour"), h=2.6, w=3.6, buff=0.7), r"or learn the bend as you go"),
+                B.Panel(B.pair(B.pic("random_walk"), B.pic("random_walk"), h=2.6, w=3.6, buff=0.7), r"or start in several places"),
+                B.Panel(B.pair(B.say_(r"$p^3$", "#FF9F43"), B.pic("hourglass"), h=2.6, w=3.6, buff=0.7), r"the real limit: the cost"),
+            ])
         self.clear_scene()

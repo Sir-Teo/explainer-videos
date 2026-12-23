@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 from scipy import stats
 
@@ -186,13 +189,6 @@ class Principle(StatsScene):
         self.clear_scene()
 
     def debate(self):
-        rows = fit_rows(VGroup(
-            label(r"Savage (1962): \ praised the principle\'s implications", font_size=24, color=PRIOR),
-            label(r"Birnbaum himself later doubted it; \ Mayo (2014): \ the proof has a gap", font_size=24, color=RES),
-            label(r"Gandenberger (2015), \ Evans (2013): \ the argument repaired and re-attacked", font_size=24, color=GREY_A),
-            label(r"the practical answer: \ coverage is a property of the procedure", font_size=24, color=HIT),
-            label(r"so the plan matters to the Board: \ peeking, \ optional stopping, \ Part 58", font_size=24, color=OBS),
-        ), 12.4, 0.5, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Jimmie Savage, discussing the paper, said the likelihood principle had striking "
             "implications for statistical inference. Savage had already published his Bayesian Foundations of "
@@ -204,7 +200,11 @@ class Principle(StatsScene):
             "and stops when the result looks good does change the Board's verdict, even when the final likelihood is "
             "the same. Part 58 builds tests that stay valid however you stop."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(D.book(1.8), B.say_(r"1962", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"praise from Savage"),
+                B.Panel(B.pair(B.say_("?", "#FF7A7A"), B.pic("two_chairs"), h=2.6, w=3.6, buff=0.7), r"then doubts: is there a gap in the proof?"),
+                B.Panel(B.pair(B.pic("repeat"), B.pic("two_chairs"), h=2.6, w=3.6, buff=0.7), r"still argued today"),
+                B.Panel(B.pair(B.pic("ruler"), B.pic("clipboard"), h=2.6, w=3.6, buff=0.7), r"in practice: the method includes the plan"),
+                B.Panel(B.pair(B.pic("eye"), B.pic("repeat"), B.pic("explosion"), h=2.2, w=3.0, buff=0.6), r"peeking changes the promise"),
+            ])
         self.clear_scene()

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats21.common import *  # noqa: F403
@@ -199,12 +202,6 @@ class MM(StatsScene):
         self.clear_scene()
 
     def verdict(self):
-        rows = fit_rows(VGroup(
-            label(r"MM: \ stable, \ monotone, \ no step sizes to tune", font_size=24, color=HIT),
-            label(r"each step easy: \ a weighted mean, \ a least-squares fit, \ a closed form", font_size=24, color=PATH),
-            label(r"often locally linear under regularity; \ no universal rate", font_size=24, color=RES),
-            label(r"remedies: \ acceleration (SQUAREM), \ or switch to Newton near the end", font_size=22, color=GREY_A),
-        ), 12.4, 0.55, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> So MM algorithms are stable and monotone, with no step size to choose. <bookmark "
             "mark='b'/> Each step is something simple, a weighted mean or a least-squares fit. <bookmark mark='c'/> "
@@ -212,7 +209,10 @@ class MM(StatsScene):
             "slow when the surrogate is much more curved than the function. <bookmark mark='d'/> The standard fixes "
             "are extrapolation schemes like SQUAREM, or switching to Newton once close."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("steps"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"steady, and nothing to tune"),
+                B.Panel(D.calculator(1.8), r"each step is easy"),
+                B.Panel(B.pic("hourglass"), r"but it can crawl"),
+                B.Panel(D.rocket(2.6), r"so jump ahead, or switch near the end"),
+            ])
         self.clear_scene()

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 from scipy import stats
 
@@ -184,14 +187,6 @@ class Machinery(StatsScene):
         self.clear_scene()
 
     def history(self):
-        rows = fit_rows(VGroup(
-            label(r"nineteenth century: \ ``inverse probability'', \ Laplace's method, \ used everywhere", font_size=24),
-            label(r"Boole (1854), \ Venn (1866): \ where does the prior come from?", font_size=24, color=RES),
-            label(r"Fisher (1922): \ likelihood instead; \ inverse probability ``must be wholly rejected''", font_size=24, color=S.ALT),
-            label(r"Ramsey (1926), \ de Finetti (1937), \ Savage (1954): \ probability as coherent belief", font_size=24, color=POST),
-            label(r"from about 1990: \ MCMC makes it computable \ (Gelfand \& Smith 1990)", font_size=24, color=OBS),
-        ), 12.4, 0.44, [0, 0, 0])
-        intro = label('Bayesian inference has a long mathematical history', font_size=36)
         with self.voiceover(
             "A little history. <bookmark mark='a'/> Through the nineteenth century, Laplace's method, then called inverse "
             "probability, was simply how inference was done, in astronomy, geodesy and the social sciences. "
@@ -201,10 +196,11 @@ class Machinery(StatsScene):
             "Finetti and Leonard Savage rebuilt the foundations, with probability as the coherent degree of belief of a person "
             "who acts on it. <bookmark mark='e'/> And from about 1990, Markov chain Monte Carlo, popularized in applied Bayesian statistics by Alan Gelfand and Adrian Smith, made a wider range of models practical. Earlier MCMC methods and applications predate their paper. Part 26 picks up the modern story."
         ) as vo:
-            self.play(FadeIn(intro))
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                if k == 0:
-                    self.play(FadeOut(intro), run_time=0.25)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "bcde", [
+                B.Panel(B.pair(D.moon(0.9), B.pic("ruler"), D.book(1.8), h=2.2, w=3.0, buff=0.6), r"a century ago, it was simply inference"),
+                B.Panel(B.pair(B.say_("?", "#FF7A7A"), B.pic("explosion"), h=2.6, w=3.6, buff=0.7), r"but where does the prior come from?"),
+                B.Panel(B.pair(B.crossed(D.book(1.8)), B.say_(r"1922", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"Fisher: throw it out"),
+                B.Panel(B.pair(D.person(2.2), D.coin_stack(5, 0.5), D.scales(), h=2.2, w=3.0, buff=0.6), r"others: belief is what you'd bet"),
+                B.Panel(B.pair(D.laptop(2.4), B.say_(r"1990", "#FF9F43"), D.rocket(2.6), h=2.2, w=3.0, buff=0.6), r"then computers made it practical"),
+            ])
         self.clear_scene()

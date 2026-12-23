@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
 from explainer import storyboard as B
 
 from videos.stats.stats20.common import *  # noqa: F403
@@ -144,16 +145,6 @@ class Reproducibility(StatsScene):
         self.clear_scene()
 
     def ethics(self):
-        rows = fit_rows(VGroup(
-            label(r"race and ethnicity: \ social categories, \ reported with care, \ not biology", font_size=22, color=GREY_A),
-            label(r"a null result deserves publication as much as a positive one", font_size=22, color=HIT),
-            label(r"funding and interests: \ salt has an industry, \ and so does advice", font_size=22, color=OBS),
-            label(r"consequences: \ a careless headline can change what millions eat", font_size=22, color=RES),
-            label(r"the analyst's duty: \ say what the data show, \ and no more", font_size=24, color=SALT),
-        ), 12.4, 0.5, [0, 0, 0])
-        intro = label('Communicate what the data can support', font_size=36)
-        if intro.width > 12.5:
-            intro.width = 12.5
         with self.voiceover(
             "And the ethics of the analysis itself. <bookmark mark='a'/> NHANES records race and ethnicity, and differences "
             "between groups are real, but they reflect social and environmental conditions; reporting them as biology causes "
@@ -163,12 +154,13 @@ class Reproducibility(StatsScene):
             "harmless could change what millions of people eat. <bookmark mark='e'/> The analyst's duty is to say what the "
             "data show, as precisely as they show it, and no more."
         ) as vo:
-            self.play(FadeIn(intro))
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                if k == 0:
-                    self.play(FadeOut(intro), run_time=0.25)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "bcde", [
+                B.Panel(B.pair(B.people(5, "#5AC8FA"), B.say_(r"$\neq$", "#5AC8FA"), B.pic("helix"), h=2.2, w=3.0, buff=0.6), r"social categories, not biology"),
+                B.Panel(B.pair(B.say_(r"0", "#FF7A7A"), D.newspaper(2.4), h=2.6, w=3.6, buff=0.7), r"a null result deserves print"),
+                B.Panel(B.pair(B.pic("salt"), D.coin_stack(5, 0.5), B.say_("?", "#4CD98A"), h=2.2, w=3.0, buff=0.6), r"say who paid"),
+                B.Panel(B.pair(D.newspaper(2.4), D.burger(1.8), B.people(5, "#B79CFF"), h=2.2, w=3.0, buff=0.6), r"a headline can change what millions eat"),
+                B.Panel(B.pair(B.pic("speech"), D.scales(), h=2.6, w=3.6, buff=0.7), r"say what the data show, and no more"),
+            ])
         self.clear_scene()
 
     def checklist(self):

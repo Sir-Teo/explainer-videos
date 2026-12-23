@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 from scipy import special
 
@@ -161,12 +164,6 @@ class Rasch(StatsScene):
         self.clear_scene()
 
     def beyond(self):
-        rows = fit_rows(VGroup(
-            label(r"PISA, \ the GRE, \ national exams: \ item response models", font_size=24, color=PATH),
-            label(r"adaptive testing: \ ask the item most informative at the current $\hat\theta$", font_size=24),
-            label(r"equating: \ put two forms of an exam on one scale", font_size=24),
-            label(r"Part 64: \ the same model rates AI systems on benchmark questions", font_size=24, color=SHRUNK),
-        ), 12.4, 0.55, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Item response models score international surveys like PISA and admissions tests like the "
             "GRE. <bookmark mark='b'/> Computerized adaptive tests choose each next question to be the most informative at "
@@ -174,9 +171,12 @@ class Rasch(StatsScene):
             "versions of an exam on one scale through shared items. <bookmark mark='d'/> Part 64 uses the same model to rate "
             "AI systems by the benchmark questions they answer, separating how hard a question is from how good a system is."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("world"), D.mortarboard(2.4), h=2.6, w=3.6, buff=0.7), r"the exams of the world"),
+                B.Panel(B.pair(B.pic("clipboard"), B.pic("lever"), h=2.6, w=3.6, buff=0.7), r"a test that picks your next question"),
+                B.Panel(B.pair(B.pic("ruler"), B.say_(r"$=$", "#4CD98A"), B.pic("ruler"), h=2.2, w=3.0, buff=0.6), r"two papers, one scale"),
+                B.Panel(B.pair(B.pic("robot_head"), B.pic("clipboard"), h=2.6, w=3.6, buff=0.7), r"and how we'll grade machines"),
+            ])
         self.clear_scene()
 
     def information(self):

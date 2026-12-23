@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 from scipy import stats
 
@@ -116,16 +119,7 @@ class SimpleRandom(StatsScene):
 
     def town(self):
         d = load("srs")
-        rows = fit_rows(VGroup(
-            label(rf"one town: \ {d['N']:,} adults; \ sample half of them, \ {d['n']}", font_size=24),
-            MathTex(rf"1 - n/N = {d['fpc']:.2f}:\ \ \text{{the SE shrinks by }} \sqrt{{0.5}} = 0.71", font_size=28),
-            MathTex(rf"\text{{coverage with the fpc}}: {100 * d['cover_fpc']:.1f}\%", font_size=28, color=HIT),
-            MathTex(rf"\text{{without it}}: {100 * d['cover_no']:.1f}\%", font_size=28, color=S.CONS),
-            label(r"too wide, \ not wrong: \ ignoring the fpc is conservative", font_size=22, color=GREY_A),
-            label(r"incomes are skewed: \ 93.7\%, \ not quite 95", font_size=20, color=GREY_B),
-        ), 12.0, 0.42, [0, 0, 0])
         tag = simulated_tag(r"4,000 samples of mean income", corner=DR)
-        intro = label('The sampling fraction matters in a small population', font_size=36)
         with self.voiceover(
             "When does the correction matter? When the sample is a large share of the population. <bookmark "
             "mark='a'/> Take one town of eleven hundred adults and sample half of them, to estimate their mean "
@@ -136,13 +130,14 @@ class SimpleRandom(StatsScene):
             "correction is always conservative. <bookmark mark='f'/> The small shortfall with it comes from the skew "
             "of incomes, Part 11's old enemy, not from the design."
         ) as vo:
-            self.play(FadeIn(intro))
-            self.add(tag)
-            for k, m_ in enumerate("abcdef"):
-                vo.wait_until(m_)
-                if k == 0:
-                    self.play(FadeOut(intro), run_time=0.25)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "bcdef", [
+                B.Panel(B.row(B.named(B.pair(B.say_(rf"{d['N']:,}", "#5AC8FA")), r"adults", size=40), B.named(B.pair(B.say_(rf"{d['n']}", "#5AC8FA")), r"asked", size=40), buff=0.9), r"half a town"),
+                B.Panel(B.pair(B.pic("ruler"), B.say_(r"$0.71\times$", "#FF7A7A"), h=2.6, w=3.6, buff=0.7), r"the error bar shrinks"),
+                B.Panel(B.donut(0.937, "#4CD98A", says=r"93.7\%"), r"with the correction"),
+                B.Panel(B.donut(0.985, "#FF9F43", says=r"98.5\%"), r"without it"),
+                B.Panel(B.pair(B.pic("shield_check"), B.tower(), h=2.6, w=3.6, buff=0.7), r"too wide, but safe"),
+                B.Panel(B.pair(B.pic("spike"), B.say_("?", "#48D6C8"), h=2.6, w=3.6, buff=0.7), r"what's missing is the rich few's doing"),
+            ], tag=tag)
         self.clear_scene()
 
     def systematic(self):
@@ -176,13 +171,6 @@ class SimpleRandom(StatsScene):
         self.clear_scene()
 
     def soup(self):
-        rows = fit_rows(VGroup(
-            label(r"``you don't have to eat the whole pot to taste the soup''", font_size=26, color=OBS),
-            label(r"if it's well stirred: \ the stirring is the randomization", font_size=24),
-            label(r"a spoonful's accuracy depends on the spoon, \ not the pot", font_size=24, color=HIT),
-            label(r"unstirred, \ a bucketful from the top tells you about the top", font_size=24, color=RES),
-        ), 12.4, 0.55, [0, 0, 0])
-        intro = label('Randomization is what stirs the statistical soup', font_size=36)
         with self.voiceover(
             "There's an old line about this. <bookmark mark='a'/> You don't have to eat the whole pot to know how the"
             " soup tastes, <bookmark mark='b'/> as long as it's well stirred. The stirring is the randomization. "
@@ -190,10 +178,10 @@ class SimpleRandom(StatsScene):
             "<bookmark mark='d'/> If the soup isn't stirred, a whole bucketful from the top tells you only about the "
             "top. That's the Digest."
         ) as vo:
-            self.play(FadeIn(intro))
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                if k == 0:
-                    self.play(FadeOut(intro), run_time=0.25)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "bcd", [
+                B.Panel(B.pair(B.pic("teacup"), D.person(2.2), h=2.6, w=3.6, buff=0.7), r"you needn't eat the whole pot"),
+                B.Panel(B.pair(B.pic("repeat"), B.pic("dice"), h=2.6, w=3.6, buff=0.7), r"if it's well stirred: that's the chance"),
+                B.Panel(B.pair(B.pic("ruler"), B.say_(r"$\neq$", "#4CD98A"), B.tower(), h=2.2, w=3.0, buff=0.6), r"the spoon matters, not the pot"),
+                B.Panel(B.pair(B.crossed(B.pic("repeat")), B.pic("envelope"), h=2.6, w=3.6, buff=0.7), r"unstirred: a bucket from the top"),
+            ])
         self.clear_scene()

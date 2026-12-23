@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from explainer.stats.board import coverage_board, load_all
@@ -171,15 +174,6 @@ class Hetero(StatsScene):
 
     def log_fix(self):
         d = load("hetero")
-        rows = fit_rows(VGroup(
-            label(r"the World's incomes on the log scale", font_size=28),
-            MathTex(rf"\widehat{{\beta}}_{{\text{{age}}}}\ \text{{on log income}}:\ \ \text{{classical SE}}\ {d['log_se'][1]:.4f},\ \ \text{{HC3}}\ {d['log_hc3'][1]:.4f}",
-                    font_size=30),
-            label(r"logs can stabilize multiplicative spread; \ the mean model still needs checking", font_size=24, color=OBS),
-            label(r"the coefficient now means a percentage: \ a fitted log-income association under 67, \ not a causal age effect", font_size=24,
-                  color=GREY_A),
-            label(r"choose the scale for the question first; \ fix the standard errors second", font_size=24, color=GREY_A),
-        ), 12.6, 0.42, [0, 0.0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Incomes are a natural case for logs. <bookmark mark='b'/> On the log scale, the classical and "
             "robust standard errors for the age slope agree closely. <bookmark mark='c'/> Taking logs turns noise that grows in "
@@ -187,7 +181,11 @@ class Hetero(StatsScene):
             "meaning, to a percentage change per year of age. <bookmark mark='e'/> Choose the scale for the question first, and "
             "fix the standard errors second."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(D.coin_stack(5, 0.5), B.pic("ruler"), h=2.6, w=3.6, buff=0.7), r"incomes suit logs"),
+                B.Panel(B.pair(B.pic("ruler"), B.say_(r"$=$", "#FF7A7A"), B.pic("ruler"), h=2.2, w=3.0, buff=0.6), r"now both error bars agree"),
+                B.Panel(B.then(B.pair(B.pic("growth_line")), B.pair(Line([-2, -0.6, 0], [2, 0.6, 0], color="#5AC8FA", stroke_width=14))), r"growing noise becomes even"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"$\%$", "#B79CFF")), r"per year", size=40), B.pic("clock"), buff=0.9), r"and the slope is a percentage"),
+                B.Panel(B.pair(B.say_("?", "#FF9F43"), B.pic("lever"), h=2.6, w=3.6, buff=0.7), r"question first, error bars second"),
+            ])
         self.clear_scene()

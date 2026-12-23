@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 from scipy import stats
 
@@ -151,13 +154,6 @@ class Frequency(StatsScene):
         self.clear_scene()
 
     def lessons(self):
-        rows = fit_rows(VGroup(
-            label(r"vague priors: \ credible $\approx$ confidence, \ with similar coverage, \ and similar weak spots", font_size=24),
-            label(r"informative priors can shorten intervals; \ pointwise coverage still varies", font_size=24, color=HIT),
-            label(r"a wrong informative prior: \ confident and wrong, \ until the data outweigh it", font_size=24, color=RES),
-            label(r"averaged over a true prior: \ exactly calibrated", font_size=24, color=OBS),
-            label(r"so: \ a prior is a strong assumption; \ check it, \ and check sensitivity", font_size=26, color=POST),
-        ), 12.4, 0.46, [0, 0, 0])
         with self.voiceover(
             "So: <bookmark mark='a'/> with vague priors, credible and confidence intervals nearly coincide, with similar coverage "
             "and the same weak spots near boundaries. <bookmark mark='b'/> An informative prior can shorten intervals, but pointwise coverage can be high or low even when the truth is plausible under it. <bookmark mark='c'/> A wrong one is confident and wrong, until enough data outweigh it. "
@@ -165,9 +161,13 @@ class Frequency(StatsScene):
             "calibrated. <bookmark mark='e'/> The prior is a strong assumption, as strong as any model. Treat it like one: "
             "justify it, check it against the data, and report how much the answer depends on it."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("two_docs"), B.say_(r"$\approx$", "#5AC8FA"), B.pic("two_docs"), h=2.2, w=3.0, buff=0.6), r"vague prior: about the same"),
+                B.Panel(B.pair(B.pic("shrink"), B.pic("ruler"), B.say_("?", "#FF7A7A"), h=2.2, w=3.0, buff=0.6), r"an informed one: shorter, sometimes"),
+                B.Panel(B.pair(B.pic("outage"), D.person(2.2), h=2.6, w=3.6, buff=0.7), r"a wrong one: sure, and mistaken"),
+                B.Panel(B.pair(B.pic("world"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"a true one: exactly right on average"),
+                B.Panel(B.pair(B.pic("lock"), D.magnifier(), h=2.6, w=3.6, buff=0.7), r"so treat it as an assumption"),
+            ])
         self.clear_scene()
 
     def sbc(self):

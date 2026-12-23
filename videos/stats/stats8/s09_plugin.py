@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats8.common import *  # noqa: F403
@@ -199,15 +202,6 @@ class PlugIn(StatsScene):
         self.clear_scene()
 
     def bootstrap(self):
-        rows = fit_rows(VGroup(
-            label(r"plug-in, \ one level up:", font_size=28, color=S.ACCENT),
-            MathTex(r"\mathrm{SE}_F(\hat\theta) \ \text{depends on the unknown } F", font_size=30),
-            MathTex(r"\Rightarrow\ \text{estimate it by } \mathrm{SE}_{\hat F_n}(\hat\theta)", font_size=30, color=SIM),
-            label(r"compute it by simulation: \ resample the data with replacement (Part 7's inverted ECDF), \ recompute, \ repeat",
-                  font_size=24, color=GREY_A),
-            label(r"Efron's bootstrap (1979): \ a resampling standard error under regularity conditions \ \textemdash{} \ Part 16", font_size=26, color=S.ACCENT),
-        ), 12.6, 0.36, [0, 0.2, 0])
-        intro = label('Estimate sampling uncertainty by resampling', font_size=36)
         with self.voiceover(
             "The plug-in principle has a second, more powerful use. <bookmark mark='a'/> Apply it one level up. "
             "<bookmark mark='b'/> The standard error of any estimator is itself a feature of the unknown population. "
@@ -216,10 +210,11 @@ class PlugIn(StatsScene):
             "replacement, recompute the estimator each time, and measure the spread. <bookmark mark='e'/> That is "
             "Bradley Efron's bootstrap of 1979, a resampling standard error under regularity conditions, and the subject of Part 16."
         ) as vo:
-            self.play(FadeIn(intro))
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                if k == 0:
-                    self.play(FadeOut(intro), run_time=0.25)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "bcde", [
+                B.Panel(B.pic("urn_balls"), r"the same trick, one level up"),
+                B.Panel(B.pair(B.pic("bell"), B.say_("?", "#FF7A7A"), h=2.6, w=3.6, buff=0.7), r"an error bar is itself unknown"),
+                B.Panel(B.pair(B.pic("two_docs"), B.say_(r"$=$", "#4CD98A"), B.say_("?", "#4CD98A"), h=2.2, w=3.0, buff=0.6), r"so estimate it from the sample"),
+                B.Panel(B.pair(B.pic("urn_balls"), B.pic("repeat"), B.pic("hist"), h=2.2, w=3.0, buff=0.6), r"draw from the data, again and again"),
+                B.Panel(B.pair(B.say_(r"1979", "#FF9F43"), B.pic("repeat"), h=2.6, w=3.6, buff=0.7), r"Efron's bootstrap: Part 16"),
+            ])
         self.clear_scene()

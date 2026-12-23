@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.stats.stats27.common import *  # noqa: F403
 
 CODE = r"""from explainer.stats.kit import ppl as P
@@ -133,31 +136,21 @@ class PPL(StatsScene):
         self.clear_scene()
 
     def real(self):
-        rows = fit_rows(VGroup(
-            label(r"Stan (2017): \ its own language, \ C++, \ NUTS; \ the standard", font_size=24, color=SAMPLER),
-            label(r"PyMC, \ NumPyro, \ Turing.jl: \ the same ideas in Python and Julia", font_size=24),
-            label(r"BUGS and JAGS: \ the Gibbs generation", font_size=24, color=GREY_A),
-            label(r"statkit's: \ 700 lines, \ slow, \ readable: \ for understanding, \ not production", font_size=24, color=PATH),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The real systems: Stan, with its own modelling language compiled to C++, is the standard. "
             "<bookmark mark='b'/> PyMC, NumPyro and Turing bring the same ideas to Python and Julia. <bookmark mark='c'/> BUGS "
             "and JAGS were the Gibbs-sampling generation before them. <bookmark mark='d'/> Statkit's is about seven hundred lines, slow "
             "and readable: meant for understanding what the real ones do."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.laptop(2.4), D.trophy(2.0), h=2.6, w=3.6, buff=0.7), r"Stan: the standard"),
+                B.Panel(B.pair(B.pic("code_page"), B.pic("code_page"), B.pic("code_page"), h=2.2, w=3.0, buff=0.6), r"the same ideas, other languages"),
+                B.Panel(B.pair(B.pic("hourglass"), B.pic("code_page"), h=2.6, w=3.6, buff=0.7), r"and the generation before"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"700", "#B79CFF")), r"lines", size=40), B.pic("light_bulb"), buff=0.9), r"ours is small, to be understood"),
+            ])
         self.clear_scene()
 
     def debugging(self):
-        rows = fit_rows(VGroup(
-            label(r"1. \ simulate fake data from the model; \ fit it; \ recover the parameters?", font_size=24, color=WHITE),
-            label(r"2. \ check gradients by finite differences", font_size=24, color=SAMPLER),
-            label(r"3. \ compare with an exact answer on a simpler case", font_size=24, color=EXACTC),
-            label(r"4. \ run SBC: \ the rank histograms must be flat", font_size=24, color=HIT),
-            label(r"5. \ read every warning: \ divergences, \ $\hat R$, \ low ESS", font_size=24, color=DIV),
-        ), 12.4, 0.55, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> When building or using such a system, a checklist. Simulate fake data from the model, fit "
             "it, and see whether the parameters come back. <bookmark mark='b'/> Check gradients against finite differences, "
@@ -165,9 +158,13 @@ class PPL(StatsScene):
             "<bookmark mark='d'/> Run simulation-based calibration. <bookmark mark='e'/> And read every warning the sampler "
             "gives."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("mask"), D.magnifier(), h=2.6, w=3.6, buff=0.7), r"plant a truth; does it come back?"),
+                B.Panel(B.pair(B.pic("ruler"), D.calculator(1.8), h=2.6, w=3.6, buff=0.7), r"check every slope"),
+                B.Panel(B.pair(B.say_(r"$2 + 2 = 4$", "#4CD98A"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"check a case you know"),
+                B.Panel(B.pair(B.pic("repeat"), B.pic("hist"), h=2.6, w=3.6, buff=0.7), r"test it over and over"),
+                B.Panel(B.pair(B.pic("bell_ring"), B.pic("eye"), h=2.6, w=3.6, buff=0.7), r"and read the warnings"),
+            ])
         self.clear_scene()
 
     def autodiff(self):

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from explainer.stats.board import load_all
@@ -229,14 +232,6 @@ class SplitPlot(StatsScene):
         self.clear_scene()
 
     def industry(self):
-        rows = fit_rows(VGroup(
-            label(r"split plots hide everywhere a factor is hard to change", font_size=26),
-            label(r"a furnace temperature set once per day, \ several recipes baked in it", font_size=24, color=WET),
-            label(r"a classroom's teaching method, \ students within it", font_size=24, color=WET),
-            label(r"a mouse's diet, \ several tissues measured from it", font_size=24, color=WET),
-            label(r"the hard-to-change factor's sample size is the number of times it was set", font_size=24, color=OBS),
-            label(r"analyse as you randomized: \ one error stratum per randomization", font_size=24, color=OBS),
-        ), 12.4, 0.42, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Split plots hide wherever a factor is hard to change. <bookmark mark='b'/> In a factory, the "
             "furnace temperature is set once a day and several recipes are baked at it: temperature is a whole-plot factor. "
@@ -247,7 +242,12 @@ class SplitPlot(StatsScene):
             "randomized, with one error stratum for each randomization. That's chapter one's last principle, and here is where "
             "ignoring it costs the most."
         ) as vo:
-            for k, m_ in enumerate("abcdef"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.pair(B.crossed(B.pic("lever")), h=3.2, w=6.0), r"some things are hard to change"),
+                B.Panel(B.pair(D.flame(2.2), B.pic("calendar"), h=2.6, w=3.6, buff=0.7), r"a furnace, set once a day"),
+                B.Panel(B.pair(D.schoolhouse(), D.book(1.8), h=2.6, w=3.6, buff=0.7), r"a method, given to a classroom"),
+                B.Panel(B.pair(B.pic("rat"), D.magnifier(), h=2.6, w=3.6, buff=0.7), r"a diet, given to a mouse"),
+                B.Panel(B.pair(D.calculator(1.8), B.pic("calendar"), D.schoolhouse(), B.pic("rat"), h=1.9, w=2.4), r"count days, rooms, mice"),
+                B.Panel(B.pair(B.pic("dice"), B.say_(r"$=$", "#48D6C8"), D.calculator(1.8), h=2.2, w=3.0, buff=0.6), r"analyse it the way you tossed it"),
+            ])
         self.clear_scene()

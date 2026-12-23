@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats16.common import *  # noqa: F403
@@ -93,12 +96,6 @@ class Hook(StatsScene):
         self.clear_scene()
 
     def name(self):
-        rows = fit_rows(VGroup(
-            label(r"``to pull oneself up by one's bootstraps'': \ an impossible feat, \ as of Baron Munchausen", font_size=24, color=GREY_A),
-            label(r"the bootstrap seems to get something from nothing: \ a sampling distribution from one sample", font_size=24, color=BOOT),
-            label(r"and ranks, \ older still: \ exact tests with no distribution at all \ (Wilcoxon 1945, \ Mann \& Whitney 1947)", font_size=24, color=RANK),
-            label(r"two families of methods, \ one idea: \ use the data's own symmetries", font_size=26, color=OBS),
-        ), 12.4, 0.46, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The name is a joke: to pull oneself up by one's own bootstraps, an impossible feat attributed to "
             "Baron Munchausen. <bookmark mark='b'/> The bootstrap seems to get something from nothing: a whole sampling "
@@ -107,7 +104,10 @@ class Hook(StatsScene):
             "Frank Wilcoxon's of 1945, Henry Mann and Donald Whitney's of 1947. <bookmark mark='d'/> Both families rest on the "
             "same idea: use the symmetries the data themselves possess."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.sneaker(2.4), B.say_(r"$\uparrow$", "#5AC8FA"), B.say_("?", "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"lift yourself by your own bootstraps"),
+                B.Panel(B.then(B.named(B.pair(B.say_(r"1", "#FF7A7A")), r"sample", size=40), B.pair(B.pic("hist"))), r"something from nothing?"),
+                B.Panel(B.pair(B.pic("steps"), B.say_(r"1, 2, 3", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"and an older trick: ranks"),
+                B.Panel(B.pair(B.pic("shuffle"), D.scales(), h=2.6, w=3.6, buff=0.7), r"both use symmetry in the data"),
+            ])
         self.clear_scene()

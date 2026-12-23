@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats7.common import *  # noqa: F403
@@ -183,14 +186,6 @@ class Metropolis(StatsScene):
         self.clear_scene()
 
     def lessons(self):
-        rows = fit_rows(VGroup(
-            label(r"draws are dependent: \ effective sample size is often smaller; \ negative autocorrelation can reverse this", font_size=26),
-            label(r"the start matters until the chain has mixed: \ discarding early steps cannot repair missing modes", font_size=26),
-            label(r"several chains from scattered starts: \ do they agree? \ (Gelman \& Rubin's $\hat R$, Part 27)", font_size=26),
-            label(r"in high dimensions, \ random-walk steps often shrink in common high-dimensional models: \ Hamiltonian Monte Carlo (Part 27)", font_size=26),
-            label(r"the same machine samples Part 15's posteriors, \ when conjugacy runs out", font_size=26, color=S.ACCENT),
-        ), 12.6, 0.38, [0, 0.2, 0])
-        intro = label('Checking whether a Markov chain has explored its target', font_size=36)
         with self.voiceover(
             "This was a first look; Part 27 does it in full. <bookmark mark='a'/> The draws are dependent, so a chain "
             "of six thousand steps usually carries less information for a given estimand than six thousand independent draws; negative autocorrelation can improve efficiency. <bookmark mark='b'/> "
@@ -201,12 +196,13 @@ class Metropolis(StatsScene):
             "is the machine that samples posterior distributions in Bayesian statistics, once the conjugate formulas "
             "of Part 15 run out."
         ) as vo:
-            self.play(FadeIn(intro))
-            for k, m in enumerate("abcde"):
-                vo.wait_until(m)
-                if k == 0:
-                    self.play(FadeOut(intro), run_time=0.25)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "bcde", [
+                B.Panel(B.pair(B.pic("links"), B.say_(r"$<$", "#5AC8FA"), B.pic("dice"), h=2.2, w=3.0, buff=0.6), r"linked draws tell you less"),
+                B.Panel(B.pair(B.pic("door"), B.pic("repeat"), h=2.6, w=3.6, buff=0.7), r"throw away the start; it's no cure-all"),
+                B.Panel(B.pair(B.pic("random_walk"), B.pic("random_walk"), B.pic("random_walk"), h=2.2, w=3.0, buff=0.6), r"run several, from far apart"),
+                B.Panel(B.pair(B.pic("target"), D.rocket(2.6), h=2.6, w=3.6, buff=0.7), r"in many dimensions: follow the slope"),
+                B.Panel(B.pair(B.pic("bell"), B.say_(r"15", "#FF9F43"), h=2.6, w=3.6, buff=0.7), r"and so: any posterior you like"),
+            ])
         self.clear_scene()
 
     def gibbs(self):

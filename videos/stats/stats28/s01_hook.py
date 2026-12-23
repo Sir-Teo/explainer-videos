@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats28.common import *  # noqa: F403
@@ -137,12 +140,6 @@ class Hook(StatsScene):
         self.clear_scene()
 
     def lesson(self):
-        rows = fit_rows(VGroup(
-            label(r"choosing a model with the data, \ then testing it on the same data, \ is circular", font_size=26, color=RES),
-            label(r"the fit always improves with more choice: \ that is optimism", font_size=26),
-            label(r"estimate predictive optimism (AIC, CV); \ compare evidence (BIC); \ separate selection from inference", font_size=26, color=HIT),
-            label(r"and ask what the chosen model is for: \ prediction, \ or truth?", font_size=26, color=PATH),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The lesson: choosing a model with the data, then testing it on the same data, is "
             "circular. <bookmark mark='b'/> The more choice you have, the better the chosen fit looks, whether or not"
@@ -152,7 +149,10 @@ class Hook(StatsScene):
             "it asks what the chosen model is for: to predict well, or to find the truth, which turn out to be "
             "different goals."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("eye"), B.pic("repeat"), B.pic("two_docs"), h=2.2, w=3.0, buff=0.6), r"chosen and tested on the same data"),
+                B.Panel(B.pair(B.pic("growth_line"), B.pic("dice"), h=2.6, w=3.6, buff=0.7), r"more choice, better-looking luck"),
+                B.Panel(B.pair(B.pic("ruler"), B.pic("snip"), h=2.6, w=3.6, buff=0.7), r"measure it, or split it away"),
+                B.Panel(B.pair(B.pic("crystal"), B.say_(r"or", "#B79CFF"), B.pic("light_bulb"), B.say_("?", "#B79CFF"), h=1.9, w=2.4), r"to predict, or to be true?"),
+            ])
         self.clear_scene()

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats10.common import *  # noqa: F403
@@ -160,15 +163,6 @@ class Many(StatsScene):
         self.clear_scene()
 
     def forking(self):
-        rows = fit_rows(VGroup(
-            label(r"the garden of forking paths", font_size=32, color=OBS),
-            label(r"the tests need not be run: \ choosing among outcomes, \ subgroups, \ covariates \ and exclusions after seeing the data",
-                  font_size=24),
-            label(r"multiplies them invisibly \ (Gelman \& Loken, 2013; \ Simmons, Nelson \& Simonsohn, 2011: \ ``false-positive psychology'')",
-                  font_size=24, color=GREY_A),
-            label(r"remedies: \ preregistration; \ correction for the tests actually considered; \ selective inference (Part 56)",
-                  font_size=24, color=GREY_A),
-        ), 12.6, 0.42, [0, 0.0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> There's a quieter version of the problem that Andrew Gelman and Eric Loken called the "
             "garden of forking paths. <bookmark mark='b'/> The extra tests don't have to be run. If the choice of "
@@ -179,7 +173,10 @@ class Many(StatsScene):
             "remedies are deciding the analysis in advance, correcting for every test actually considered, and the "
             "theory of inference after selection, Part 56."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("two_paths"), B.pic("two_paths"), B.pic("two_paths"), h=2.2, w=3.0, buff=0.6), r"the garden of forking paths"),
+                B.Panel(B.then(B.pair(B.pic("eye")), B.pair(B.pic("two_paths"))), r"you needn't run them all: choosing is enough"),
+                B.Panel(B.donut(0.5, "#FF7A7A", says=r"$>$50\%"), r"false alarms, from innocent choices"),
+                B.Panel(B.pair(B.pic("lock"), B.pic("clipboard"), h=2.6, w=3.6, buff=0.7), r"choose first; count what you tried"),
+            ])
         self.clear_scene()

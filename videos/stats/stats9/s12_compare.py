@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from math import comb
 
 import numpy as np
@@ -171,19 +174,6 @@ class Compare(StatsScene):
         self.clear_scene()
 
     def lessons(self):
-        rows = fit_rows(VGroup(
-            label(r"efficiency is bought with assumptions", font_size=32, color=S.ACCENT),
-            VGroup(label(r"the UMVUE is best when serials start at 1 and capture is uniform;", font_size=26),
-                   label(r"the range estimator gives up 60\% more RMSE to survive an unknown start", font_size=26)
-                   ).arrange(DOWN, aligned_edge=LEFT, buff=0.14),
-            VGroup(label(r"Ruggles \& Brodie's real work was learning the numbering:", font_size=26, color=GREY_A),
-                   label(r"blocks by maker, \ codes on gearboxes and wheel moulds, \ serials never used", font_size=26, color=GREY_A)
-                   ).arrange(DOWN, aligned_edge=LEFT, buff=0.14),
-            label(r"misspecified models: \ the MLE still estimates something, \ the KL-closest member (Part 22)", font_size=26,
-                  color=GREY_A),
-            label(r"robust statistics: \ estimators that degrade gracefully (Part 30)", font_size=26, color=GREY_A),
-        ), 12.6, 0.45, [0, 0.0, 0])
-        intro = label('Accuracy depends on the model assumptions', font_size=36)
         with self.voiceover(
             "What does the board teach? <bookmark mark='a'/> Efficiency is bought with assumptions. "
             "<bookmark mark='b'/> The best unbiased estimator is the best only in the world it was derived for, where "
@@ -196,10 +186,11 @@ class Compare(StatsScene):
             "Kullback–Leibler divergence, which Part 22 makes precise. <bookmark mark='e'/> And estimators designed to "
             "degrade gracefully when the model is a little wrong are the subject of robust statistics, in Part 30."
         ) as vo:
-            self.play(FadeIn(intro))
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                if k == 0:
-                    self.play(FadeOut(intro), run_time=0.25)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "bcde", [
+                B.Panel(B.pair(D.trophy(2.0), B.pic("lock"), h=2.6, w=3.6, buff=0.7), r"the best costs assumptions"),
+                B.Panel(B.pair(B.pic("army_tank"), B.say_(r"1", "#FF7A7A"), B.say_("?", "#FF7A7A"), h=2.2, w=3.0, buff=0.6), r"best only if the serials start at one"),
+                B.Panel(B.pair(D.gear(), D.magnifier(), B.pic("army_tank"), h=2.2, w=3.0, buff=0.6), r"they checked: wheels, gearboxes, stamps"),
+                B.Panel(B.pair(B.pic("curves_race"), B.pic("target"), h=2.6, w=3.6, buff=0.7), r"if the model's wrong: the nearest one"),
+                B.Panel(B.pair(D.umbrella(2.4), D.book(1.8), h=2.6, w=3.6, buff=0.7), r"and there are methods that bend, not break"),
+            ])
         self.clear_scene()

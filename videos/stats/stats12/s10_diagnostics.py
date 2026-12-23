@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats12.common import *  # noqa: F403
@@ -190,13 +193,6 @@ class Diagnostics(StatsScene):
         self.clear_scene()
 
     def honesty(self):
-        rows = fit_rows(VGroup(
-            label(r"what to do with an influential point", font_size=30, color=OBS),
-            label(r"check it: \ a typing error, \ a different population, \ a broken instrument?", font_size=24),
-            label(r"report the fit with and without it; \ if conclusions change, \ say so", font_size=24),
-            label(r"never delete points just because they are inconvenient: \ that is a forking path (Part 10)", font_size=24, color=MISS),
-            label(r"if outliers are expected, \ use a method built for them: \ robust regression (Part 30)", font_size=24, color=GREY_A),
-        ), 12.6, 0.42, [0, 0.0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> What should you do with an influential point? <bookmark mark='b'/> First, check it. Is it a "
             "typing error, a member of a different population, a broken instrument? <bookmark mark='c'/> Then report the fit "
@@ -204,9 +200,13 @@ class Diagnostics(StatsScene):
             "they're inconvenient: that's one of Part 10's forking paths. <bookmark mark='e'/> And if outliers are part of the "
             "process, use a method designed for them, the robust regression of Part 30."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("outlier"), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"one point pulls the line"),
+                B.Panel(D.magnifier(), r"a typing slip? a broken scale?"),
+                B.Panel(B.pair(B.pic("two_docs"), D.scales(), h=2.6, w=3.6, buff=0.7), r"show the fit with it, and without"),
+                B.Panel(B.pair(B.crossed(B.pic("snip")), h=3.2, w=6.0), r"never cut it because it's inconvenient"),
+                B.Panel(B.pair(D.umbrella(2.4), D.book(1.8), h=2.6, w=3.6, buff=0.7), r"or use a method built for outliers"),
+            ])
         self.clear_scene()
 
     def qq(self):

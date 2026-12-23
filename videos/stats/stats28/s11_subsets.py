@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats28.common import *  # noqa: F403
@@ -158,12 +161,6 @@ class Subsets(StatsScene):
         self.clear_scene()
 
     def lesson(self):
-        rows = fit_rows(VGroup(
-            label(r"low signal: \ shrink \ (lasso, \ ridge, \ Part 25)", font_size=24, color=HIT),
-            label(r"high signal, \ sparse truth: \ best subset can win", font_size=24, color=PATH),
-            label(r"relaxed lasso: \ select with the lasso, \ shrink less", font_size=24, color=AICC),
-            label(r"either way: \ tune by CV, \ and don't trust the chosen model's $p$-values", font_size=24, color=RES),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The lesson. With weak signals, shrink: the lasso, ridge, and Part 25's James–Stein. "
             "<bookmark mark='b'/> With strong signals and a truly sparse truth, best subset can win. <bookmark mark='c'/> "
@@ -171,9 +168,12 @@ class Subsets(StatsScene):
             "the best of both. <bookmark mark='d'/> Tune any of them by cross-validation, and don't believe the chosen model's "
             "p-values."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pic("shrink"), r"weak signals: shrink"),
+                B.Panel(B.pair(D.trophy(2.0), B.pic("sparse"), h=2.6, w=3.6, buff=0.7), r"strong and few: pick the best set"),
+                B.Panel(B.pair(B.pic("sparse"), B.say_(r"$+$", "#4CD98A"), B.pic("lever"), h=2.2, w=3.0, buff=0.6), r"or pick first, then shrink less"),
+                B.Panel(B.pair(B.pic("two_docs"), B.crossed(B.say_(r"$p$", "#B79CFF")), h=2.6, w=3.6, buff=0.7), r"tune by testing; distrust the p-values"),
+            ])
         self.clear_scene()
 
     def stability(self):

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from explainer.stats.board import coverage_board, load_all
@@ -27,15 +30,6 @@ class Workflow(StatsScene):
         self.chapter(11, r"Workflow", r"Building a model you can defend", lit=(2020,), part=PART, said="Chapter eleven. The Bayesian workflow.")
 
     def steps(self):
-        items = [
-            (r"1. \ write the model: \ what generated the data?", WHITE),
-            (r"2. \ prior predictive checks: \ are the priors believable?", PRIOR),
-            (r"3. \ fit on fake data with known parameters: \ does it recover them?", PATH),
-            (r"4. \ fit the real data; \ check the computation", POST),
-            (r"5. \ posterior predictive checks: \ what does the model miss?", SHRUNK),
-            (r"6. \ expand or change the model; \ compare; \ report all of it", HIT),
-        ]
-        rows = fit_rows(VGroup(*[label(t, font_size=24, color=c) for t, c in items]), 12.4, 0.45, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Andrew Gelman and colleagues set out a Bayesian workflow in 2020, the habits that turn a "
             "posterior into an analysis. First, write down a model of how the data arose. <bookmark mark='b'/> Check that "
@@ -45,9 +39,14 @@ class Workflow(StatsScene):
             "<bookmark mark='f'/> Then improve the model, compare the versions, and report the whole path, not just the last "
             "model standing."
         ) as vo:
-            for k, m_ in enumerate("abcdef"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.pair(B.pic("quill"), D.gear(), h=2.6, w=3.6, buff=0.7), r"write down how the data arose"),
+                B.Panel(B.pair(B.pic("dice"), B.pic("eye"), h=2.6, w=3.6, buff=0.7), r"do its guesses look like data?"),
+                B.Panel(B.pair(B.pic("mask"), D.magnifier(), h=2.6, w=3.6, buff=0.7), r"can it find a truth you planted?"),
+                B.Panel(B.pair(D.calculator(1.8), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"then the real data"),
+                B.Panel(B.pair(B.pic("outlier"), B.say_("?", "#FF9F43"), h=2.6, w=3.6, buff=0.7), r"what does it miss?"),
+                B.Panel(B.pair(B.pic("repeat"), B.pic("clipboard"), h=2.6, w=3.6, buff=0.7), r"improve, compare, report it all"),
+            ])
         self.clear_scene()
 
     def sbc_idea(self):
@@ -140,21 +139,18 @@ class Workflow(StatsScene):
         self.clear_scene()
 
     def sensitivity(self):
-        rows = fit_rows(VGroup(
-            label(r"report the prior, \ and what changes when it does", font_size=24, color=PRIOR),
-            label(r"the eight schools: \ uniform vs half-Cauchy, \ medians 5.2 and 4.8", font_size=24, color=SHRUNK),
-            label(r"if the conclusion flips with a reasonable prior, \ the data have not settled it", font_size=24, color=RES),
-            label(r"that is a finding, \ not a failure", font_size=24, color=PATH),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Finally, sensitivity. Report the prior you used, and show what moves when you change it "
             "within reason. <bookmark mark='b'/> For the eight schools, the uniform and half-Cauchy priors on tau agree "
             "closely, as chapter three showed. <bookmark mark='c'/> When a conclusion flips between reasonable priors, the "
             "data simply haven't settled the question, <bookmark mark='d'/> and saying so is a finding, not a failure."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("speech"), B.pic("lever"), h=2.6, w=3.6, buff=0.7), r"say what you assumed"),
+                B.Panel(B.pair(B.pic("two_docs"), B.say_(r"$\approx$", "#FF7A7A"), B.pic("two_docs"), h=2.2, w=3.0, buff=0.6), r"here, two priors agree"),
+                B.Panel(B.pair(B.pic("two_paths"), B.say_("?", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"if they don't: the data haven't settled it"),
+                B.Panel(B.pic("light_bulb"), r"and that's a finding"),
+            ])
         self.clear_scene()
 
     def computation(self):

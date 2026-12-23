@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats21.common import *  # noqa: F403
@@ -227,13 +230,6 @@ class Convexity(StatsScene):
         self.clear_scene()
 
     def families(self):
-        rows = fit_rows(VGroup(
-            label(r"concave log likelihoods: \ exponential families in their natural parameter", font_size=24, color=FIT),
-            label(r"so: \ GLMs with the canonical link, \ logistic and Poisson regression (Part 14)", font_size=22, color=FIT),
-            label(r"convex penalized losses: \ ridge, \ the lasso, \ quantile regression", font_size=24, color=HIT),
-            label(r"not convex: \ mixtures, \ Cauchy, \ factor models, \ neural networks", font_size=24, color=RES),
-            label(r"there: \ several starts, \ and humility", font_size=22, color=GREY_A),
-        ), 12.4, 0.5, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Which statistical problems are convex? Exponential families, written in their "
             "natural parameter, have concave log likelihoods, because the log-partition function is convex. <bookmark"
@@ -243,7 +239,11 @@ class Convexity(StatsScene):
             "factor models and neural networks are not. <bookmark mark='e'/> For those we use several starting "
             "points, and some humility about whether we found the best answer."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(ParametricFunction(lambda t: [t, 0.5 * t * t - 0.9, 0], t_range=[-2, 2], color="#5AC8FA", stroke_width=14), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"one bowl, one bottom"),
+                B.Panel(B.pair(B.pic("logistic"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"yes-or-no and counts: one peak"),
+                B.Panel(B.pair(B.pic("ruler"), B.pic("sparse"), h=2.6, w=3.6, buff=0.7), r"ridge, lasso, quantiles: fine"),
+                B.Panel(B.pair(B.pic("bumps"), B.say_("?", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"mixtures and networks: many peaks"),
+                B.Panel(B.pair(B.pic("random_walk"), B.pic("random_walk"), B.pic("random_walk"), h=2.2, w=3.0, buff=0.6), r"there, start in several places"),
+            ])
         self.clear_scene()

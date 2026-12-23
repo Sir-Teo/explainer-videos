@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 from scipy import stats
 
@@ -211,12 +214,6 @@ class Funnel(StatsScene):
         self.clear_scene()
 
     def lessons(self):
-        rows = fit_rows(VGroup(
-            label(r"weak data (few groups, \ big $\sigma_j$): \ non-centre", font_size=24, color=HIT),
-            label(r"strong data (big groups): \ centring is better: \ the funnel flips", font_size=24, color=PATH),
-            label(r"Papaspiliopoulos, Roberts \& Sk\"old (2007): \ which to use depends on the data", font_size=24),
-            label(r"divergences are information about your model's geometry", font_size=24, color=DIV),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Which form to use depends on the data. When groups carry little information, as here, "
             "non-centre. <bookmark mark='b'/> When each group has lots of data, the likelihood pins each effect down and the "
@@ -224,9 +221,12 @@ class Funnel(StatsScene):
             "Papaspiliopoulos, Gareth Roberts and Martin Sköld worked out the theory. <bookmark mark='d'/> Either way, a "
             "divergence is information about your model's geometry, not noise to be suppressed."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("funnel"), B.pic("shuffle"), h=2.6, w=3.6, buff=0.7), r"little data: change the coordinates"),
+                B.Panel(B.pair(B.pic("crowd_dots"), B.pic("funnel"), h=2.6, w=3.6, buff=0.7), r"lots of data: leave them"),
+                B.Panel(B.pair(D.book(1.8), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"there's a theory of when"),
+                B.Panel(B.pair(B.pic("bell_ring"), D.magnifier(), h=2.6, w=3.6, buff=0.7), r"a warning tells you about the shape"),
+            ])
         self.clear_scene()
 
     def other(self):

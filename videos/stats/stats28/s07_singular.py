@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats28.common import *  # noqa: F403
@@ -202,12 +205,6 @@ class Singular(StatsScene):
         self.clear_scene()
 
     def where(self):
-        rows = fit_rows(VGroup(
-            label(r"singular: \ mixtures, \ hidden Markov models, \ factor analysis, \ reduced rank, \ neural networks", font_size=24),
-            label(r"WAIC and LOO: \ asymptotic relations under suitable assumptions", font_size=24, color=LOOC),
-            label(r"WBIC: \ the evidence from one tempered posterior \ (Watanabe 2013)", font_size=24, color=HIT),
-            label(r"sBIC: \ a BIC with the right $\lambda$ \ (Drton \& Plummer 2017)", font_size=24, color=BICC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Singular models are everywhere: mixtures, hidden Markov models, factor analysis, "
             "reduced-rank regression, and neural networks with redundant or inactive units. A finite permutation "
@@ -218,9 +215,12 @@ class Singular(StatsScene):
             " <bookmark mark='d'/> And Mathias Drton and Martyn Plummer's singular BIC puts the right lambda into a "
             "BIC, model by model."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("robot_head"), B.pic("two_humps"), B.pic("latent"), h=2.2, w=3.0, buff=0.6), r"mixtures, hidden states, networks"),
+                B.Panel(B.pair(B.pic("shield_check"), B.pic("lock"), h=2.6, w=3.6, buff=0.7), r"some tools survive, with care"),
+                B.Panel(B.pair(B.pic("thermometer"), D.calculator(1.8), h=2.6, w=3.6, buff=0.7), r"one warm run gives the evidence"),
+                B.Panel(B.pair(D.book(1.8), B.pic("ruler"), h=2.6, w=3.6, buff=0.7), r"or a penalty made to measure"),
+            ])
         self.clear_scene()
 
     def table(self):

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats19.common import *  # noqa: F403
@@ -158,13 +161,6 @@ class Decided(StatsScene):
 
     def joint(self):
         d = load("decided")["joint"]
-        rows = fit_rows(VGroup(
-            label(r"the three joint papers, \ 18, \ 19 and 20", font_size=24),
-            MathTex(r"\log_{10}\text{ odds}: " + ",\\ ".join(f"{v:.0f}" for v in d["log10"]), font_size=28, color=MAD),
-            label(r"the words look like Madison's", font_size=22, color=MAD),
-            label(r"historians: \ Madison drafted them from notes he and Hamilton shared", font_size=22, color=GREY_A),
-            label(r"the classifier agrees with the record where the record exists", font_size=22, color=HIT),
-        ), 12.4, 0.45, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> A side check: the three joint papers, eighteen to twenty, which both men had a hand in. "
             "<bookmark mark='b'/> The classifier says Madison for all three. <bookmark mark='c'/> Their words look like his. "
@@ -172,9 +168,13 @@ class Decided(StatsScene):
             "shared. <bookmark mark='e'/> Where the record exists, the classifier agrees with it, which is some reassurance about "
             "where it doesn't."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(B.named(B.pair(D.book(1.8)), r"No. 18", size=40), B.named(B.pair(D.book(1.8)), r"No. 19", size=40), B.named(B.pair(D.book(1.8)), r"No. 20", size=40), buff=0.9), r"papers both men worked on"),
+                B.Panel(B.pair(B.pic("robot_head"), B.pic("quill"), h=2.6, w=3.6, buff=0.7), r"Madison, says the classifier"),
+                B.Panel(B.pair(D.book(1.8), B.say_(r"$=$", "#4CD98A"), D.book(1.8), h=2.2, w=3.0, buff=0.6), r"the words look like his"),
+                B.Panel(B.pair(D.folder(2.2), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"and the history agrees"),
+                B.Panel(B.pair(D.magnifier(), B.say_("?", "#FF9F43"), h=2.6, w=3.6, buff=0.7), r"a little comfort where there's no record"),
+            ])
         self.clear_scene()
 
     def robust(self):
@@ -232,13 +232,6 @@ class Decided(StatsScene):
         self.clear_scene()
 
     def conclusion(self):
-        rows = fit_rows(VGroup(
-            label(r"Mosteller \& Wallace (1964): \ Madison wrote all twelve", font_size=26, color=MAD),
-            label(r"their weakest case: \ No. 55, \ still favouring Madison", font_size=22),
-            label(r"negative binomial rates, \ priors from other writings, \ sensitivity checks", font_size=22, color=GREY_A),
-            label(r"historians now generally agree", font_size=22, color=HIT),
-            label(r"one of the first large Bayesian analyses, \ done by hand and early computer", font_size=22, color=OBS),
-        ), 12.4, 0.48, [0, 0, 0])
         tag = historical_tag(r"Mosteller \& Wallace, \ \emph{Inference and Disputed Authorship} (1964)", corner=DR)
         with self.voiceover(
             "<bookmark mark='a'/> Mosteller and Wallace's conclusion, in 1964, was that Madison wrote all twelve. "
@@ -248,8 +241,11 @@ class Decided(StatsScene):
             "generally accept the verdict. <bookmark mark='e'/> It was one of the first large Bayesian analyses ever carried "
             "out, and one of the first triumphs of what we'd now call machine learning."
         ) as vo:
-            self.add(tag)
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("quill"), B.say_(r"12", "#5AC8FA"), B.say_(r"/", "#5AC8FA"), B.say_(r"12", "#5AC8FA"), h=1.9, w=2.4), r"Madison wrote them all"),
+                B.Panel(B.pair(B.say_(r"55", "#FF7A7A"), B.say_("?", "#FF7A7A"), h=2.6, w=3.6, buff=0.7), r"the weakest case, and still his"),
+                B.Panel(B.pair(B.pic("lever"), D.magnifier(), h=2.6, w=3.6, buff=0.7), r"better models, checked every way"),
+                B.Panel(B.pair(D.book(1.8), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"historians agree"),
+                B.Panel(B.pair(D.trophy(2.0), B.pic("robot_head"), h=2.6, w=3.6, buff=0.7), r"an early triumph of machine learning"),
+            ], tag=tag)
         self.clear_scene()

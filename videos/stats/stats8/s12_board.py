@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from explainer.stats.board import Row, coverage_board
 from videos.stats.stats8.common import *  # noqa: F403
 
@@ -27,16 +30,6 @@ class Board(StatsScene):
         self.chapter(11, r"The Coverage Board opens", r"Promises, tested on a population we know", part=PART, said="Chapter eleven. The Coverage Board opens.")
 
     def protocol(self):
-        rows = fit_rows(VGroup(
-            label(r"a method promises: \ ``95\% of my intervals catch the truth''", font_size=28),
-            label(r"draw 10,000 samples from the World, \ where the truth is known", font_size=26),
-            label(r"compute the interval each time; \ count how often it catches the truth", font_size=26),
-            MathTex(r"\text{Monte Carlo SE} = \sqrt{0.95 \times 0.05 / 10{,}000} = 0.22\%", font_size=28, color=GREY_A),
-            VGroup(label(r"kept:", font_size=26, color=S.KEPT), label(r"within 3 nominal MC SEs of 95\%; screening, not proof", font_size=26)).arrange(RIGHT, buff=0.2),
-            VGroup(label(r"broken:", font_size=26, color=S.BROKEN), label(r"covers less", font_size=26),
-                   label(r"\quad conservative:", font_size=26, color=S.CONS), label(r"covers more", font_size=26)).arrange(RIGHT, buff=0.2),
-        ), 12.6, 0.32, [0, 0.2, 0])
-        intro = label('A prespecified Monte Carlo screening rule', font_size=36)
         with self.voiceover(
             "In Part 1 we set up an empty scoreboard. Now it gets its first rows. <bookmark mark='a'/> Every interval "
             "makes a promise: ninety-five percent of the intervals it produces will catch the truth. "
@@ -47,12 +40,14 @@ class Board(StatsScene):
             "error. <bookmark mark='e'/> A method whose coverage is within three Monte Carlo standard errors of "
             "ninety-five percent is labeled kept by this screening rule, not proven exact for every population. <bookmark mark='f'/> Below that, it's broken; above, conservative."
         ) as vo:
-            self.play(FadeIn(intro))
-            for k, m_ in enumerate("abcdef"):
-                vo.wait_until(m_)
-                if k == 0:
-                    self.play(FadeOut(intro), run_time=0.25)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "bcdef", [
+                B.Panel(B.pair(B.donut(0.95, "#5AC8FA"), B.pic("target"), h=2.6, w=3.6, buff=0.7), r"every interval makes a promise"),
+                B.Panel(B.pair(B.pic("world"), B.pic("eye"), h=2.6, w=3.6, buff=0.7), r"only here can we check it"),
+                B.Panel(B.pair(B.pic("repeat"), B.say_(r"10{,}000", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"draw, and count the catches"),
+                B.Panel(B.row(B.pic("ruler"), B.named(B.pair(B.say_(r"0.2", "#B79CFF")), r"points", size=40), buff=0.9), r"how finely we can tell"),
+                B.Panel(B.pic("shield_check"), r"close enough: kept"),
+                B.Panel(B.pair(B.pic("outage"), B.tower(), h=2.6, w=3.6, buff=0.7), r"below: broken; above: too cautious"),
+            ])
         self.clear_scene()
 
     def board(self):

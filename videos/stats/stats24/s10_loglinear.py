@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats24.common import *  # noqa: F403
@@ -181,12 +184,6 @@ class LogLinear(StatsScene):
         self.clear_scene()
 
     def logistic_link(self):
-        rows = fit_rows(VGroup(
-            label(r"when one variable is a response: \ a log-linear model with all its predictors' margins fixed", font_size=24),
-            label(r"is the logistic regression of that response on the others", font_size=24, color=MODEL),
-            label(r"the Poisson and multinomial likelihoods give the same $\hat\beta$", font_size=24, color=HIT),
-            label(r"the Poisson trick: \ fit a multinomial with Poisson software", font_size=24, color=GREY_A),
-        ), 12.4, 0.55, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> When one variable is naturally the response, being told, a log-linear model that "
             "includes every interaction among the predictors <bookmark mark='b'/> is the same as a logistic "
@@ -195,7 +192,10 @@ class LogLinear(StatsScene):
             "response-association estimates. <bookmark mark='d'/> That's the Poisson trick, and it's how the next "
             "chapter's multinomial models can be fitted with ordinary Poisson software."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.table_(2.4, 1.8), B.pic("speech"), h=2.6, w=3.6, buff=0.7), r"one variable is the answer"),
+                B.Panel(B.pair(B.table_(2.4, 1.8), B.say_(r"$=$", "#FF7A7A"), B.pic("logistic"), h=2.2, w=3.0, buff=0.6), r"then the two models agree"),
+                B.Panel(B.pair(B.pic("links"), B.say_(r"$=$", "#4CD98A"), B.pic("links"), h=2.2, w=3.0, buff=0.6), r"same link, same number"),
+                B.Panel(B.pair(D.calculator(1.8), B.pic("light_bulb"), h=2.6, w=3.6, buff=0.7), r"so count software does both"),
+            ])
         self.clear_scene()

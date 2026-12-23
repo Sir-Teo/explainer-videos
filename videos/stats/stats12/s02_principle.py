@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats12.common import *  # noqa: F403
@@ -148,14 +151,6 @@ class Principle(StatsScene):
         self.clear_scene()
 
     def why_squares(self):
-        rows = fit_rows(VGroup(
-            label(r"why squares, \ and not absolute values, \ or the largest miss?", font_size=30, color=OBS),
-            label(r"convenience: \ a smooth bowl, \ linear equations, \ a unique coefficient vector when $X$ has full column rank", font_size=24),
-            label(r"probability: \ if errors are normal, \ least squares is maximum likelihood (Gauss, 1809; \ Part 9)", font_size=24),
-            label(r"optimality without normality: \ the best linear unbiased estimator (Gauss, 1821; \ ch.~3)", font_size=24),
-            label(r"geometry: \ the closest point in a plane, \ in ordinary distance (ch.~2)", font_size=24),
-            label(r"the price: \ squares give big misses big weight, \ so outliers pull hard", font_size=24, color=RES),
-        ), 12.6, 0.4, [0, 0.0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Why squares, and not absolute values, or the largest miss? There are four good answers. "
             "<bookmark mark='b'/> Convenience: squares give a smooth bowl, linear equations and, with full column rank, a unique answer, which was "
@@ -166,9 +161,14 @@ class Principle(StatsScene):
             "<bookmark mark='f'/> The price is that squaring gives large misses great weight, so a single outlier pulls the "
             "line hard."
         ) as vo:
-            for k, m_ in enumerate("abcdef"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.pair(B.pic("two_squares"), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"why squares?"),
+                B.Panel(B.pic("contour"), r"convenience: one smooth bowl, one bottom"),
+                B.Panel(B.pair(B.pic("bell"), B.pic("shield_check"), B.say_(r"1809", "#4CD98A"), h=2.2, w=3.0, buff=0.6), r"chance: best, if errors are bell-shaped"),
+                B.Panel(B.pair(D.trophy(2.0), B.say_(r"1821", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"and good even when they aren't"),
+                B.Panel(B.pair(Line([-2, -0.6, 0], [2, 0.6, 0], color="#5AC8FA", stroke_width=14), B.pic("target"), h=2.6, w=3.6, buff=0.7), r"geometry: the nearest point"),
+                B.Panel(B.pair(B.pic("outlier"), B.pic("explosion"), h=2.6, w=3.6, buff=0.7), r"the price: one bad point pulls hard"),
+            ])
         self.clear_scene()
 
     def lad(self):

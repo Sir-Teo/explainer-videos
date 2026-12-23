@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats8.common import *  # noqa: F403
@@ -129,16 +132,6 @@ class MSE(StatsScene):
         self.clear_scene()
 
     def lesson(self):
-        rows = fit_rows(VGroup(
-            label(r"the bias--variance trade-off", font_size=30, color=S.ACCENT),
-            label(r"shrinkage: \ pull an estimate toward a fixed point, \ accept bias, \ cut variance", font_size=26),
-            label(r"James--Stein: $p\ge3$ independent normal coordinates, known common variance; fixed-center shrinkage",
-                  font_size=24, color=GREY_A),
-            label(r"ridge and lasso (Part 32), \ smoothing (Part 29), \ many priors (Part 15)", font_size=24, color=GREY_A),
-            label(r"but MSE is not everything: \ intervals need the bias to be understood, \ not just small", font_size=24,
-                  color=GREY_A),
-        ), 12.6, 0.38, [0, 0.2, 0])
-        intro = label('Shrinkage can trade bias for reduced variance', font_size=36)
         with self.voiceover(
             "This is the first glimpse of an idea that runs through modern statistics. <bookmark mark='a'/> The "
             "bias–variance trade-off. <bookmark mark='b'/> Pull an estimate toward a fixed point, accept some bias, "
@@ -148,12 +141,13 @@ class MSE(StatsScene):
             "prior are versions of the same bargain. <bookmark mark='e'/> But mean squared error isn't everything: an "
             "interval needs its bias to be understood, not just small."
         ) as vo:
-            self.play(FadeIn(intro))
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                if k == 0:
-                    self.play(FadeOut(intro), run_time=0.25)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "bcde", [
+                B.Panel(B.pair(D.scales(), B.pic("bell"), h=2.6, w=3.6, buff=0.7), r"a bargain between bias and spread"),
+                B.Panel(B.pic("shrink"), r"pull toward a point: a little wrong, much steadier"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"$3+$", "#4CD98A")), r"means at once", size=40), B.pic("shrink"), D.trophy(2.0), buff=0.9), r"1961: it beats the obvious"),
+                B.Panel(B.pair(B.pic("lever"), B.pic("sparse"), B.pic("wave"), h=2.2, w=3.0, buff=0.6), r"the same bargain, everywhere"),
+                B.Panel(B.pair(B.pic("ruler"), B.say_("?", "#FF9F43"), h=2.6, w=3.6, buff=0.7), r"but an interval must know its own bias"),
+            ])
         self.clear_scene()
 
     def shrinkp(self):

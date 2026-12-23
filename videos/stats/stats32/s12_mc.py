@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats32.common import *  # noqa: F403
@@ -32,12 +35,6 @@ class Completion(StatsScene):
         self.chapter(11, r"Matrix completion", r"Sparsity in the singular values", lit=(2010,), part=PART, said="Chapter eleven. Matrix completion.")
 
     def netflix(self):
-        rows = fit_rows(VGroup(
-            label(r"2006: \ Netflix offers \$1 million for a 10\% better film recommender", font_size=24),
-            label(r"480{,}189 users $\times$ 17{,}770 films; \ about 1\% of the ratings known", font_size=24, color=LASSO),
-            label(r"fill in the rest: \ which films would each user like?", font_size=24, color=SPIKE),
-            label(r"won in 2009 by BellKor's Pragmatic Chaos: \ low-rank factor models at the core", font_size=24, color=GREY_A),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> In 2006 Netflix offered a million dollars to anyone who could improve its film "
             "recommendations by ten percent. <bookmark mark='b'/> The data were a matrix of four hundred and eighty thousand "
@@ -46,9 +43,12 @@ class Completion(StatsScene):
             "won in 2009 by a team whose methods had, at their core, low-rank factor models: the idea that tastes are "
             "described by a few hidden dimensions."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.film_roll(), B.say_(r"\$1{,}000{,}000", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"for ten percent better guesses"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"480{,}000", "#FF7A7A")), r"viewers", size=40), B.named(B.pair(B.say_(r"17{,}700", "#FF7A7A")), r"films", size=40), B.donut(0.01, "#FF7A7A"), buff=0.9), r"of the table is filled in"),
+                B.Panel(B.pair(B.table_(2.4, 1.8), B.say_("?", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"fill in the rest"),
+                B.Panel(B.pair(B.pic("latent"), D.film_roll(), B.say_(r"2009", "#B79CFF"), h=2.2, w=3.0, buff=0.6), r"a few hidden tastes did it"),
+            ])
         self.clear_scene()
 
     def lowrank(self):

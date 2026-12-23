@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats12.common import *  # noqa: F403
@@ -181,14 +184,6 @@ class Fallacy(StatsScene):
         self.clear_scene()
 
     def medicine(self):
-        rows = fit_rows(VGroup(
-            label(r"regression to the mean in medicine", font_size=30, color=OBS),
-            label(r"patients enrol in a trial because their blood pressure is high \emph{today}", font_size=24),
-            label(r"next month, \ untreated, \ it is lower on average: \ partly real variation, \ partly regression", font_size=24),
-            label(r"a before--after comparison credits the drug with all of it", font_size=24, color=MISS),
-            label(r"the placebo arm of a randomized trial regresses by the same amount in expectation, \ and subtracts it out", font_size=24, color=FIT),
-            label(r"Bland \& Altman, \ ``Regression towards the mean'' (\emph{BMJ}, 1994)", font_size=22, color=GREY_A),
-        ), 12.6, 0.4, [0, 0.0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> In medicine the stakes are concrete. <bookmark mark='b'/> Patients often enrol in a trial "
             "because a measurement, say blood pressure, is high on the day they're tested. <bookmark mark='c'/> A month later, "
@@ -197,7 +192,12 @@ class Fallacy(StatsScene):
             "randomized trial regresses by the same amount in expectation, so comparing arms subtracts it out. <bookmark mark='f'/> Martin "
             "Bland and Douglas Altman's short note on this, in the British Medical Journal in 1994, is still worth reading."
         ) as vo:
-            for k, m_ in enumerate("abcdef"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.pair(D.hospital(2.4), D.stethoscope(2.0), h=2.6, w=3.6, buff=0.7), r"medicine"),
+                B.Panel(B.pair(B.tower(), D.stethoscope(2.0), h=2.6, w=3.6, buff=0.7), r"you join because today's reading is high"),
+                B.Panel(B.pair(B.pic("decay"), B.pic("calendar"), h=2.6, w=3.6, buff=0.7), r"a month on, it falls by itself"),
+                B.Panel(B.pair(D.pill_bottle(2.2), B.crossed(D.trophy(2.0)), h=2.6, w=3.6, buff=0.7), r"and the pill gets the credit"),
+                B.Panel(B.pair(B.pic("two_crowds"), D.scales(), h=2.6, w=3.6, buff=0.7), r"so compare with people on nothing"),
+                B.Panel(B.pair(D.newspaper(2.4), B.say_(r"1994", "#48D6C8"), h=2.6, w=3.6, buff=0.7), r"a short note, still worth reading"),
+            ])
         self.clear_scene()

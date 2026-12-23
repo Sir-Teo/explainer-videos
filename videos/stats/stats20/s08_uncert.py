@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats20.common import *  # noqa: F403
@@ -173,16 +176,6 @@ class Uncertainty(StatsScene):
         self.clear_scene()
 
     def silent(self):
-        rows = fit_rows(VGroup(
-            label(r"what the interval covers: \ the luck of which people were drawn", font_size=24, color=DES),
-            label(r"what it says nothing about:", font_size=24),
-            label(r"the noise in one day's recall \ (chapter eight)", font_size=24, color=SALT),
-            label(r"who chooses to eat salt, \ and why \ (chapter nine)", font_size=24, color=TRUE),
-            label(r"Part 11: \ an interval is only as honest as its assumptions", font_size=22, color=GREY_A),
-        ), 12.4, 0.5, [0, 0, 0])
-        intro = label('Sampling uncertainty does not remove measurement or causal bias', font_size=36)
-        if intro.width > 12.5:
-            intro.width = 12.5
         with self.voiceover(
             "<bookmark mark='a'/> One caution about all of these intervals. They measure one thing: the luck of which people "
             "the survey happened to draw. <bookmark mark='b'/> They say nothing about two other problems, which may be far "
@@ -190,10 +183,11 @@ class Uncertainty(StatsScene):
             "spreading it. <bookmark mark='d'/> The other is who eats salt, and why. <bookmark mark='e'/> As Part 11 put it, an "
             "interval is only as honest as its assumptions, and the next two chapters examine those."
         ) as vo:
-            self.play(FadeIn(intro))
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                if k == 0:
-                    self.play(FadeOut(intro), run_time=0.25)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("dice"), B.people(5, "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"the interval covers one kind of luck"),
+                B.Panel(B.pic("eye_crossed"), r"and is silent on the rest"),
+                B.Panel(B.pair(B.pic("cloud_head"), B.pic("salt"), h=2.6, w=3.6, buff=0.7), r"what did you eat yesterday?"),
+                B.Panel(B.pair(B.pic("salt"), D.person(2.2), B.say_("?", "#B79CFF"), h=2.2, w=3.0, buff=0.6), r"and who eats salt, and why?"),
+                B.Panel(B.pair(B.pic("lock"), B.pic("ruler"), h=2.6, w=3.6, buff=0.7), r"only as honest as its assumptions"),
+            ])
         self.clear_scene()

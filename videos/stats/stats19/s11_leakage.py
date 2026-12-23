@@ -376,12 +376,6 @@ class Leakage(StatsScene):
         self.clear_scene()
 
     def closing(self):
-        rows = fit_rows(VGroup(
-            label(r"Mosteller \& Wallace chose their words on some papers, \ then checked them on others", font_size=24, color=MAD),
-            label(r"words picked for discriminating looked weaker on new papers: \ the selection effect, \ measured", font_size=22),
-            label(r"our fixed literature-based features: a reproduction, not external validation", font_size=22, color=GREY_A),
-            label(r"an error estimate is only as honest as the separation behind it", font_size=26, color=OBS),
-        ), 12.4, 0.5, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Mosteller and Wallace knew all this. They chose their discriminating words using "
             "some papers and checked them on others. <bookmark mark='b'/> And they found exactly what this chapter "
@@ -393,8 +387,10 @@ class Leakage(StatsScene):
             "whole part, in a sentence: an error estimate is only as honest as the separation between what was "
             "learned and what it's tested on."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
-        self.wait(1.0)
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.book(1.8), B.pic("snip"), D.book(1.8), h=2.2, w=3.0, buff=0.6), r"words chosen here, tested there"),
+                B.Panel(B.pair(B.pic("decay"), B.pic("ruler"), h=2.6, w=3.6, buff=0.7), r"and they did work less well on new papers"),
+                B.Panel(B.pair(B.say_(r"70", "#4CD98A"), B.say_(r"$+$", "#4CD98A"), B.say_(r"21", "#4CD98A"), B.pic("lock"), h=1.9, w=2.4), r"our words were fixed beforehand"),
+                B.Panel(B.pair(B.pic("lock"), B.pic("two_docs"), h=2.6, w=3.6, buff=0.7), r"keep learning and testing apart"),
+            ])
         self.clear_scene()

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats19.common import *  # noqa: F403
@@ -254,13 +257,6 @@ class PredictionError(StatsScene):
         self.clear_scene()
 
     def lessons(self):
-        rows = fit_rows(VGroup(
-            label(r"nested OLS spaces cannot increase minimum training error", font_size=24),
-            label(r"this example has the classical U-shaped test curve", font_size=24, color=TEST),
-            label(r"too stiff: \ underfitting; \ too flexible: \ overfitting", font_size=24, color=OBS),
-            label(r"never judge a rule by how well it fits its own data", font_size=24, color=RES),
-            label(r"next: \ why the U? \ bias and variance", font_size=24, color=HIT),
-        ), 12.4, 0.5, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> So: Within these nested, unpenalized least-squares polynomial spaces, extra terms "
             "cannot increase the minimum training error. <bookmark mark='b'/> This example has the classical U-shaped"
@@ -269,7 +265,11 @@ class PredictionError(StatsScene):
             "noise overfit. <bookmark mark='d'/> So never judge a prediction rule by how well it fits the data it "
             "learned from. <bookmark mark='e'/> Next: where the U comes from."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("growth_line"), Line([-2, -0.6, 0], [2, 0.6, 0], color="#5AC8FA", stroke_width=14), h=2.6, w=3.6, buff=0.7), r"more terms always fit better"),
+                B.Panel(B.pic("u_curve"), r"but new data give a U"),
+                B.Panel(B.row(B.named(B.pair(B.pic("straight")), r"too stiff", size=40), B.named(B.pair(B.pic("wave")), r"too loose", size=40), buff=0.9), r"miss the pattern, or chase the noise"),
+                B.Panel(B.pair(B.crossed(D.trophy(2.0)), B.pic("two_docs"), h=2.6, w=3.6, buff=0.7), r"so never judge on what it learned from"),
+                B.Panel(B.pair(B.pic("u_curve"), B.say_("?", "#FF9F43"), h=2.6, w=3.6, buff=0.7), r"next: where the U comes from"),
+            ])
         self.clear_scene()

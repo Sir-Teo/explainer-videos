@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats31.common import *  # noqa: F403
@@ -81,12 +84,6 @@ class CCA(StatsScene):
         self.clear_scene()
 
     def data(self):
-        rows = fit_rows(VGroup(
-            label(r"50 countries, \ averaged over 1960--1970", font_size=26),
-            label(r"demography: \ the share of the population under 15, \ and over 75", font_size=26, color=CCC),
-            label(r"economy: \ the savings rate, \ income per head, \ and its growth", font_size=26, color=MAPC),
-            label(r"Modigliani's life-cycle hypothesis: \ people save in middle age and spend when young or old", font_size=26, color=GREY_A),
-        ), 12.4, 0.55, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The data are Arlie Sterling's savings data, made famous by Belsley, Kuh and Welsch: fifty "
             "countries, averaged over the 1960s. <bookmark mark='b'/> One block is demographic: the percentage of the "
@@ -95,10 +92,12 @@ class CCA(StatsScene):
             "Franco Modigliani's life-cycle hypothesis: people save in middle age and draw down savings when young or old, so "
             "a country's age structure should be linked to its savings."
         ) as vo:
-            self.add(savings_tag())
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(B.pic("world"), B.named(B.pair(B.say_(r"50", "#5AC8FA")), r"countries", size=40), buff=0.9), r"the 1960s"),
+                B.Panel(B.pair(B.pic("cradle"), B.pic("clock"), h=2.6, w=3.6, buff=0.7), r"how young, how old"),
+                B.Panel(B.pair(D.coin_stack(5, 0.5), B.pic("growth_line"), h=2.6, w=3.6, buff=0.7), r"saving, income, growth"),
+                B.Panel(B.pair(D.person(2.2), D.coin_stack(5, 0.5), B.say_("?", "#B79CFF"), h=2.2, w=3.0, buff=0.6), r"do the young and old save less?"),
+            ])
         self.clear_scene()
 
     def scatter_pair(self):
@@ -202,14 +201,6 @@ class CCA(StatsScene):
         self.clear_scene()
 
     def family(self):
-        rows = fit_rows(VGroup(
-            label(r"one SVD, \ four methods", font_size=28),
-            label(r"principal components: \ the SVD of the data", font_size=24, color=PCC),
-            label(r"canonical correlation: \ the SVD of the whitened cross-covariance", font_size=24, color=CCC),
-            label(r"discriminant analysis: \ CCA of $x$ with group indicators \ (next chapter)", font_size=24, color=SP[2]),
-            label(r"correspondence analysis: \ the SVD of a contingency table's residuals", font_size=24, color=MAPC),
-        ), 12.4, 0.55, [0, 0, 0])
-        self.add(label("Singular value decomposition connects four multivariate methods",font_size=36).move_to([0,3.3,0]))
         with self.voiceover(
             "<bookmark mark='a'/> Step back and a family appears. <bookmark mark='b'/> Principal components are the SVD of "
             "the data. <bookmark mark='c'/> Canonical correlation is the SVD of the whitened cross-covariance. "
@@ -217,9 +208,13 @@ class CCA(StatsScene):
             "group indicators. <bookmark mark='e'/> And correspondence analysis, Jean-Paul Benzécri's method, is the SVD of a "
             "contingency table's standardized residuals. One decomposition underlies them all."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("matrix"), B.people(5, "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"a family, from one decomposition"),
+                B.Panel(B.pic("ellipse_cloud"), r"principal components"),
+                B.Panel(B.pair(B.pic("two_docs"), B.pic("links"), h=2.6, w=3.6, buff=0.7), r"canonical correlation"),
+                B.Panel(B.pair(B.pic("two_crowds"), Line([-2, -0.6, 0], [2, 0.6, 0], color="#5AC8FA", stroke_width=14), h=2.6, w=3.6, buff=0.7), r"telling groups apart"),
+                B.Panel(B.pair(B.table_(2.4, 1.8), B.pic("matrix"), h=2.6, w=3.6, buff=0.7), r"and tables of counts"),
+            ])
         self.clear_scene()
 
     def overfit(self):

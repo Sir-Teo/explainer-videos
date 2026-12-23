@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats26.common import *  # noqa: F403
@@ -170,12 +173,6 @@ class BayesFactors(StatsScene):
         self.clear_scene()
 
     def cautions(self):
-        rows = fit_rows(VGroup(
-            label(r"Bayes factors need proper priors on the parameters being tested", font_size=24, color=RES),
-            label(r"report them with the prior, \ and a sensitivity range", font_size=24),
-            label(r"point nulls are rarely exactly true: \ is $\mu = 0$ the question?", font_size=24, color=PATH),
-            label(r"for estimation, \ the posterior; \ for prediction, \ Part 28's cross-validation", font_size=24, color=SHRUNK),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The lessons. Bayes factors need genuine, proper priors on whatever is being tested; "
             "improper priors make them arbitrary. <bookmark mark='b'/> Report them with the prior used, and how they move "
@@ -183,9 +180,12 @@ class BayesFactors(StatsScene):
             "rarely plausible, and an interval estimate may say more. <bookmark mark='d'/> For estimating sizes, use the "
             "posterior; for choosing models to predict with, Part 28's cross-validation."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("lock"), B.pic("ruler"), h=2.6, w=3.6, buff=0.7), r"needs a real prior"),
+                B.Panel(B.pair(B.pic("lever"), B.pic("speech"), h=2.6, w=3.6, buff=0.7), r"show how it moves with the prior"),
+                B.Panel(B.pair(B.say_(r"0", "#4CD98A"), B.say_("?", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"is exactly zero even the question?"),
+                B.Panel(B.pair(B.pic("ruler"), B.pic("crystal"), h=2.6, w=3.6, buff=0.7), r"sizes: the posterior; forecasts: Part 28"),
+            ])
         self.clear_scene()
 
     def bma(self):

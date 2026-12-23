@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats32.common import *  # noqa: F403
@@ -29,12 +32,6 @@ class Ridge(StatsScene):
         self.chapter(2, r"Ridge", r"Stability by shrinking", lit=(1970,), part=PART, said="Chapter two. Ridge regression.")
 
     def history(self):
-        rows = fit_rows(VGroup(
-            label(r"1962: \ Arthur Hoerl, \ a chemical engineer at DuPont, \ fits response surfaces", font_size=24),
-            label(r"his predictors are nearly collinear: \ least squares swings wildly", font_size=24, color=RES),
-            label(r"he adds a small constant to the diagonal of $X^\top X$", font_size=24, color=RIDGE),
-            label(r"1970, \ with Robert Kennard: \ `Ridge regression: \ biased estimation for nonorthogonal problems'", font_size=24, color=GREY_A),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Arthur Hoerl was a chemical engineer at DuPont in the early 1960s, fitting response "
             "surfaces to process data. <bookmark mark='b'/> His predictors were nearly collinear, and least-squares "
@@ -43,9 +40,12 @@ class Ridge(StatsScene):
             "surfaces he had studied. <bookmark mark='d'/> With Robert Kennard he published the theory in Technometrics in "
             "1970: biased estimation for nonorthogonal problems."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.flask(), B.say_(r"1962", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"an engineer's problem"),
+                B.Panel(B.pair(B.pic("links"), B.pic("explosion"), h=2.6, w=3.6, buff=0.7), r"twin inputs, wild answers"),
+                B.Panel(B.pair(B.pic("matrix"), B.say_(r"$+$", "#4CD98A"), B.say_(r"$\lambda$", "#4CD98A"), h=2.2, w=3.0, buff=0.6), r"add a little to the diagonal"),
+                B.Panel(B.pair(D.book(1.8), B.say_(r"1970", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"a ridge, and a theory"),
+            ])
         self.clear_scene()
 
     def derive(self):
@@ -264,12 +264,6 @@ class Ridge(StatsScene):
         self.clear_scene()
 
     def never(self):
-        rows = fit_rows(VGroup(
-            label(r"ridge: \ unique, \ stable, \ efficient for many small effects", font_size=26, color=RIDGE),
-            label(r"generically dense: no automatic thresholded support selection", font_size=26, color=RES),
-            label(r"with $p = 20{,}000$ genes, \ the model still has 20{,}000 terms", font_size=26),
-            label(r"a convex separable penalty can select through a corner at zero", font_size=26, color=LASSO),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> So ridge is unique, stable, and very good when there are many small effects. "
             "<bookmark mark='b'/> But it is generically dense, without a thresholded region of exact zeros. <bookmark"
@@ -278,7 +272,10 @@ class Ridge(StatsScene):
             "permits a thresholded zero region. Hard constraints and nonconvex counting penalties provide other "
             "selection mechanisms. The next chapter finds the right one."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("shrink"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"steady, and good at many small effects"),
+                B.Panel(B.pair(B.crossed(B.say_(r"0", "#FF7A7A")), h=3.2, w=6.0), r"but nothing is ever exactly zero"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"20{,}000", "#4CD98A")), r"in", size=40), B.named(B.pair(B.say_(r"20{,}000", "#4CD98A")), r"out", size=40), buff=0.9), r"it can't tell you which matter"),
+                B.Panel(B.pair(Square(1.7, color="#5AC8FA", stroke_width=12).rotate(PI / 4), B.say_(r"0", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"for zeros, you need a corner"),
+            ])
         self.clear_scene()

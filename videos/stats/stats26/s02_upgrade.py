@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.stats.stats26.common import *  # noqa: F403
 
 
@@ -101,12 +104,6 @@ class Upgrade(StatsScene):
         self.clear_scene()
 
     def partial(self):
-        rows = fit_rows(VGroup(
-            label(r"exchangeable given what we know: \ add covariates when schools differ in known ways", font_size=24),
-            label(r"school size, \ coaching hours: \ $\theta_j \sim N(x_j^\top\beta, \tau^2)$", font_size=24, color=SHRUNK),
-            label(r"not exchangeable: \ a ninth `school' that is a university", font_size=24, color=RES),
-            label(r"judgement enters here, \ and it should be stated", font_size=24, color=PATH),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Exchangeability is a judgement, and it can be conditional. If schools differed in a known "
             "way, say in the hours of coaching offered, we would make them exchangeable given that, <bookmark mark='b'/> by "
@@ -114,19 +111,15 @@ class Upgrade(StatsScene):
             "<bookmark mark='c'/> A university's programme would not belong in the same exchangeable group at all. "
             "<bookmark mark='d'/> This is where judgement enters a Bayesian analysis, and it should be stated openly."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.schoolhouse(), B.say_(r"$\approx$", "#5AC8FA"), D.schoolhouse(), h=2.2, w=3.0, buff=0.6), r"alike, as far as we know"),
+                B.Panel(B.pair(B.pic("lever"), B.pic("clock"), h=2.6, w=3.6, buff=0.7), r"hours differ? put them in the model"),
+                B.Panel(B.pair(D.schoolhouse(), B.say_(r"$\neq$", "#4CD98A"), D.mortarboard(2.4), h=2.2, w=3.0, buff=0.6), r"some don't belong at all"),
+                B.Panel(B.pair(B.pic("hand"), B.pic("speech"), h=2.6, w=3.6, buff=0.7), r"a judgement: say it openly"),
+            ])
         self.clear_scene()
 
     def everywhere(self):
-        rows = fit_rows(VGroup(
-            label(r"hospitals, \ schools, \ counties: \ Part 25's league tables and small areas", font_size=24, color=SHRUNK),
-            label(r"opinion polls: \ multilevel regression and post-stratification for every state", font_size=24),
-            label(r"genes: \ thousands of effects sharing one prior \ (Part 33)", font_size=24),
-            label(r"sport: \ players' skills; \ medicine: \ trials in a meta-analysis", font_size=24),
-            label(r"wherever many related units each have little data", font_size=24, color=PATH),
-        ), 12.4, 0.55, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Hierarchical models are everywhere this judgement fits. Hospitals, schools and counties, "
             "Part 25's league tables and small areas. <bookmark mark='b'/> Election forecasts that estimate opinion in every "
@@ -135,7 +128,11 @@ class Upgrade(StatsScene):
             "in a medical meta-analysis. <bookmark mark='e'/> Wherever many related units each have little data, the "
             "hierarchy lets them inform each other."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(D.hospital(2.4), D.schoolhouse(), B.pic("map_dots"), h=2.2, w=3.0, buff=0.6), r"hospitals, schools, counties"),
+                B.Panel(B.pair(D.capitol(2.4), B.pic("crystal"), h=2.6, w=3.6, buff=0.7), r"elections, state by state"),
+                B.Panel(B.pair(B.pic("helix"), B.pic("crowd_dots"), h=2.6, w=3.6, buff=0.7), r"thousands of genes"),
+                B.Panel(B.pair(D.trophy(2.0), D.pill_bottle(2.2), h=2.6, w=3.6, buff=0.7), r"players, and trials"),
+                B.Panel(B.pair(B.pic("links"), B.pic("hand"), h=2.6, w=3.6, buff=0.7), r"each has little; together, plenty"),
+            ])
         self.clear_scene()

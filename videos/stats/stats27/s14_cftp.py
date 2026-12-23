@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats27.common import *  # noqa: F403
@@ -41,20 +44,17 @@ class CFTP(StatsScene):
         self.chapter(13, r"Exact sampling", r"Coupling from the past", lit=(1996,), part=PART, said="Chapter thirteen. Exact sampling.")
 
     def problem(self):
-        rows = fit_rows(VGroup(
-            label(r"every chain so far is only approximately at its target", font_size=26),
-            label(r"how long is long enough? \ diagnostics can only warn", font_size=26, color=RES),
-            label(r"Propp \& Wilson (1996): \ sometimes we can know, \ and stop exactly", font_size=26, color=HIT),
-        ), 12.4, 0.7, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Every chain in this part reaches its target only in the limit. After any finite run it is "
             "approximately there, and chapter four's diagnostics can only warn when it isn't. <bookmark mark='b'/> How long "
             "is long enough? <bookmark mark='c'/> In 1996 James Propp and David Wilson showed that for some chains the "
             "question has an exact answer, and a sampler can stop knowing its draw is perfect."
         ) as vo:
-            for k, m_ in enumerate("abc"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.pair(B.pic("random_walk"), B.pic("target"), B.say_("?", "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"always nearly there"),
+                B.Panel(B.pair(B.pic("hourglass"), B.say_("?", "#FF7A7A"), h=2.6, w=3.6, buff=0.7), r"how long is long enough?"),
+                B.Panel(B.pair(B.say_(r"1996", "#4CD98A"), B.pic("target"), B.pic("shield_check"), h=2.2, w=3.0, buff=0.6), r"sometimes there's an exact answer"),
+            ])
         self.clear_scene()
 
     def idea(self):
@@ -152,21 +152,18 @@ class CFTP(StatsScene):
         self.clear_scene()
 
     def limits(self):
-        rows = fit_rows(VGroup(
-            label(r"needs monotonicity, \ or another way to bound all starting states", font_size=24),
-            label(r"the running time is random, \ and can be long", font_size=24, color=RES),
-            label(r"most posteriors have no such structure", font_size=24, color=RES),
-            label(r"but it shows what `converged' means, \ exactly", font_size=24, color=HIT),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The price: the method needs monotonicity, or some other way to bound all starting states. "
             "<bookmark mark='b'/> Its running time is random, and can be long. <bookmark mark='c'/> Most posteriors offer no "
             "such structure, so in practice we rely on the diagnostics. <bookmark mark='d'/> But coupling from the past makes "
             "precise what we mean when we hope a chain has converged."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("lock"), B.pic("steps"), h=2.6, w=3.6, buff=0.7), r"it needs order"),
+                B.Panel(B.pair(B.pic("dice"), B.pic("hourglass"), h=2.6, w=3.6, buff=0.7), r"it may take long"),
+                B.Panel(B.pair(B.crossed(B.pic("steps")), D.stethoscope(2.0), h=2.6, w=3.6, buff=0.7), r"most problems lack it: so check symptoms"),
+                B.Panel(B.pair(B.pic("light_bulb"), B.pic("target"), h=2.6, w=3.6, buff=0.7), r"but now ``converged'' means something"),
+            ])
         self.clear_scene()
 
     def coupling_now(self):

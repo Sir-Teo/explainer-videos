@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.stats.stats20.common import *  # noqa: F403
 
 
@@ -175,13 +178,6 @@ class Estimand(StatsScene):
 
     def why_plan(self):
         d = load("spec")
-        rows = fit_rows(VGroup(
-            label(r"each line of the plan is a fork in the garden of paths (Part 10)", font_size=24),
-            label(rf"six reasonable binary choices: \ $2^6 = {len(d['runs'])}$ analyses", font_size=24, color=OBS),
-            label(r"selection after seeing results can inflate false positives", font_size=24, color=RES),
-            label(r"choose first, \ then show all 64: \ chapter eight", font_size=24, color=HIT),
-            label(r"many trial journals require prospective registration; \ surveys can register too", font_size=22, color=GREY_A),
-        ), 12.4, 0.5, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Why so formal? Because each line is a fork in Part 10's garden of paths. <bookmark "
             "mark='b'/> Medicine users in or out, energy in the model or not, weights or not, a spline for age, which"
@@ -193,7 +189,11 @@ class Estimand(StatsScene):
             "trial. A survey analysis can also register its plan. Our displayed teaching plan is not evidence of "
             "registration."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pic("two_paths"), r"every line is a fork"),
+                B.Panel(B.say_(r"$2^6 = 64$", "#FF7A7A"), r"six choices"),
+                B.Panel(B.then(B.pair(B.pic("eye")), B.pair(B.pic("dice"))), r"choose after looking, and luck gets in"),
+                B.Panel(B.then(B.pair(B.pic("lock")), B.pair(B.pic("two_paths"), B.pic("two_paths"))), r"so choose first, then show them all"),
+                B.Panel(B.pair(D.newspaper(2.4), B.pic("clipboard"), h=2.6, w=3.6, buff=0.7), r"trials must register; surveys can"),
+            ])
         self.clear_scene()

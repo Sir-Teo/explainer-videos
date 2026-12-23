@@ -192,14 +192,6 @@ class Power(StatsScene):
         self.clear_scene()
 
     def lesson(self):
-        rows = fit_rows(VGroup(
-            label(r"the winner's curse", font_size=32, color=OBS),
-            label(r"filter noisy estimates by significance and you select the lucky ones", font_size=26),
-            label(r"replication then disappoints: \ large replication projects in psychology (2015) found effects about half as large",
-                  font_size=24, color=GREY_A),
-            label(r"remedies: \ adequate power, \ preregistration, \ reporting estimates with intervals (Part 11), \ shrinkage (Part 25)",
-                  font_size=24, color=GREY_A),
-        ), 12.6, 0.42, [0, 0.0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Economists call it the winner's curse. <bookmark mark='b'/> If you filter noisy "
             "estimates by whether they're significant, you select the lucky ones. <bookmark mark='c'/> So when the "
@@ -208,7 +200,10 @@ class Power(StatsScene):
             "adequate power, deciding the analysis in advance, reporting estimates with honest intervals, the subject of "
             "Part 11, and the shrinkage estimators of Part 25, which can reduce exaggeration under an appropriate hierarchical model; selection still needs to be accounted for."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.trophy(2.0), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"the winner's curse"),
+                B.Panel(B.pair(B.pic("funnel"), D.trophy(2.0), h=2.6, w=3.6, buff=0.7), r"keep only the significant: keep the lucky"),
+                B.Panel(B.bars([(1, r"1.0", r"first time", "#4CD98A"), (0.5, r"0.5", r"repeated", "#B79CFF")], width=1.5, buff=1.6, size=48), r"effects in psychology, 2015"),
+                B.Panel(B.pair(B.pic("dumbbell"), B.pic("lock"), B.pic("shrink"), h=2.2, w=3.0, buff=0.6), r"more power, a plan, some shrinking"),
+            ])
         self.clear_scene()

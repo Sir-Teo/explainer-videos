@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats8.common import *  # noqa: F403
@@ -169,16 +172,6 @@ class StudentT(StatsScene):
 
     def unpaired(self):
         e = load("extras")["unpaired"]
-        rows = fit_rows(VGroup(
-            label(r"the same 20 numbers, \ analysed as two separate groups of 10:", font_size=26),
-            MathTex(r"t = \frac{\bar x_2 - \bar x_1}{s_p\sqrt{2/10}} = " + f"{e['t']:.2f}" + r",\quad 18\ df,\quad p = " + f"{e['p']:.3f}",
-                    font_size=30, color=RESID),
-            MathTex(r"\text{paired: } t = 4.06,\quad 9\ df,\quad p = 0.003", font_size=30, color=SIM),
-            MathTex(rf"\operatorname{{corr}}(\text{{drug 1}}, \text{{drug 2}}) = {e['r']:.2f}", font_size=28),
-            label(r"patients differ a lot from each other; \ pairing subtracts that variation out", font_size=24, color=S.ACCENT),
-            label(r"the design decides the analysis: \ Part 10 (two-sample tests), \ Part 13 (blocking)", font_size=22, color=GREY_A),
-        ), 12.6, 0.35, [0, 0.2, 0])
-        intro = label('Ignoring the pairing changes the analysis', font_size=36)
         with self.voiceover(
             "What if Student had ignored the pairing? <bookmark mark='a'/> Treat the same twenty numbers as two "
             "independent groups of ten. <bookmark mark='b'/> The two-sample t statistic is only one point eight six, "
@@ -188,10 +181,11 @@ class StudentT(StatsScene):
             "subtracts that variation out. <bookmark mark='e'/> The way the data were collected decides the right "
             "analysis, a theme of Parts 10 and 13."
         ) as vo:
-            self.play(FadeIn(intro))
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                if k == 0:
-                    self.play(FadeOut(intro), run_time=0.25)
-                self.play(FadeIn(rows[k] if k < 4 else rows[4:], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "bcde", [
+                B.Panel(B.row(B.named(B.pair(B.say_(r"10", "#5AC8FA")), r"on one drug", size=40), B.named(B.pair(B.say_(r"10", "#5AC8FA")), r"on the other", size=40), buff=0.9), r"forget the pairs"),
+                B.Panel(B.pair(B.say_(r"$t = 1.86$", "#FF7A7A"), B.say_(r"$p = 0.08$", "#FF7A7A"), h=2.6, w=3.6, buff=0.7), r"no clear evidence"),
+                B.Panel(B.pair(B.say_(r"$t = 4.06$", "#4CD98A"), B.say_(r"$p = 0.003$", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"the same numbers, in pairs"),
+                B.Panel(B.pair(D.person(2.2), B.say_(r"-", "#B79CFF"), D.person(2.2), h=2.2, w=3.0, buff=0.6), r"each patient against themselves"),
+                B.Panel(B.then(B.pair(D.blueprint()), B.pair(D.calculator(1.8))), r"how you collect it decides how to analyse it"),
+            ])
         self.clear_scene()

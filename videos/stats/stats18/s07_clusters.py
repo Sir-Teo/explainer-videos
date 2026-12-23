@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from explainer.stats.board import coverage_board, load_all
@@ -36,15 +39,6 @@ class Clusters(StatsScene):
         self.chapter(6, r"Clusters and stages", r"Cheaper interviews, \ correlated answers", part=PART, said="Chapter six. Clusters and stages.")
 
     def multistage(self):
-        rows = fit_rows(VGroup(
-            label(r"a national household survey, \ for instance a labour force survey:", font_size=24),
-            label(r"strata: \ regions $\times$ urban/rural", font_size=22, color=OBS),
-            label(r"stage 1: \ areas drawn with probability proportional to size", font_size=22, color=HIT),
-            label(r"stage 2: \ households within each area; \ stage 3: \ people within households", font_size=22, color=RESP),
-            label(r"standard errors: \ linearization, \ or replicate weights (jackknife, \ bootstrap: \ Part 16)", font_size=22, color=GREY_A),
-            label(r"analyse as designed: \ strata, \ clusters and weights all enter the SE", font_size=24, color=RES),
-        ), 12.4, 0.42, [0, 0, 0])
-        intro = label('Real surveys combine strata, clusters and weights', font_size=36)
         with self.voiceover(
             "Real surveys combine everything in this chapter. <bookmark mark='a'/> A national household survey, such "
             "as a labour force survey that measures unemployment, <bookmark mark='b'/> stratifies the country by "
@@ -56,12 +50,14 @@ class Clusters(StatsScene):
             "column. <bookmark mark='f'/> The rule is to analyse as designed. Software that treats survey records as "
             "independent observations will report standard errors that are much too small."
         ) as vo:
-            self.play(FadeIn(intro))
-            for k, m_ in enumerate("abcdef"):
-                vo.wait_until(m_)
-                if k == 0:
-                    self.play(FadeOut(intro), run_time=0.25)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "bcdef", [
+                B.Panel(B.pair(D.capitol(2.4), D.briefcase(), h=2.6, w=3.6, buff=0.7), r"how many are out of work?"),
+                B.Panel(B.pair(B.pic("tiles"), B.pic("map_dots"), h=2.6, w=3.6, buff=0.7), r"cut the country into strata"),
+                B.Panel(B.pair(B.pic("map_dots"), B.pic("urn_balls"), h=2.6, w=3.6, buff=0.7), r"draw areas, big ones more often"),
+                B.Panel(B.then(B.pair(D.house(1.4)), B.pair(D.person(2.2))), r"then homes, then one person"),
+                B.Panel(B.pair(B.pic("two_docs"), B.pic("weights"), D.calculator(1.8), h=2.2, w=3.0, buff=0.6), r"with weights to redo the sums"),
+                B.Panel(B.pair(B.crossed(D.laptop(2.4)), B.pic("ruler"), h=2.6, w=3.6, buff=0.7), r"ignore the design, and look too sure"),
+            ])
         self.clear_scene()
 
     def why_clusters(self):

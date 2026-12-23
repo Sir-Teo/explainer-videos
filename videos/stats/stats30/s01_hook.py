@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats30.common import *  # noqa: F403
@@ -171,21 +174,18 @@ class Hook(StatsScene):
         self.clear_scene()
 
     def lesson(self):
-        rows = fit_rows(VGroup(
-            label(r"optimal under the model is not good near the model", font_size=26),
-            label(r"efficiency: \ how much you lose when the model is true", font_size=26, color=HLC),
-            label(r"influence and breakdown: \ how much a few bad points can do", font_size=26, color=RES),
-            label(r"the goal: \ lose little when all is well, \ and fail gracefully when it isn't", font_size=26, color=PATH),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The lesson: an estimator that is optimal when the model is exactly true can be poor when "
             "the model is nearly true. <bookmark mark='b'/> This part measures estimators in two ways: efficiency, how much "
             "we lose when the model holds; <bookmark mark='c'/> and influence and breakdown, how much damage a few bad points "
             "can do. <bookmark mark='d'/> The goal is to lose little when all is well, and to fail gracefully when it isn't."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.trophy(2.0), D.gear(), B.pic("outage"), h=2.2, w=3.0, buff=0.6), r"best for the model, bad beside it"),
+                B.Panel(B.pair(B.pic("ruler"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"what do we lose when all is well?"),
+                B.Panel(B.pair(Dot(radius=0.4, color="#FF7A7A"), B.pic("explosion"), h=2.6, w=3.6, buff=0.7), r"what can a few bad points do?"),
+                B.Panel(D.umbrella(2.4), r"lose little; fail gently"),
+            ])
         self.clear_scene()
 
 

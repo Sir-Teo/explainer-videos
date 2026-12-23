@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats28.common import *  # noqa: F403
@@ -35,12 +38,6 @@ class Calibration(StatsScene):
         self.chapter(11, r"Calibrated forecasts", r"Judge a model by what it predicts", lit=(1984,), part=PART, said="Chapter eleven. Calibrated forecasts.")
 
     def prequential(self):
-        rows = fit_rows(VGroup(
-            label(r"a model is a machine for issuing forecasts", font_size=26),
-            label(r"judge it only by its forecasts and what then happened", font_size=26, color=PATH),
-            label(r"not by its parameters, \ its story, \ or its likelihood alone", font_size=26, color=GREY_A),
-            label(r"two questions: \ calibrated? \ \ sharp?", font_size=26, color=HIT),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Chapter seven ended with Philip Dawid's view: a statistical model is a machine for issuing "
             "forecasts, one observation ahead. <bookmark mark='b'/> His prequential principle says to judge it only by the "
@@ -48,9 +45,12 @@ class Calibration(StatsScene):
             "<bookmark mark='d'/> Two questions follow. Are its forecasts calibrated, meaning events it calls seventy percent "
             "likely happen seventy percent of the time? And, among calibrated forecasts, how sharp are they?"
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.then(B.pair(D.gear()), B.pair(B.pic("crystal"))), r"a model makes forecasts"),
+                B.Panel(B.pair(B.pic("crystal"), D.scales(), h=2.6, w=3.6, buff=0.7), r"judge it by what then happened"),
+                B.Panel(B.pair(B.crossed(D.book(1.8)), h=3.2, w=6.0), r"not by its story"),
+                B.Panel(B.pair(B.donut(0.7, "#B79CFF"), D.umbrella(2.4), B.say_("?", "#B79CFF"), h=2.2, w=3.0, buff=0.6), r"says seventy: is it seventy? and is it sharp?"),
+            ])
         self.clear_scene()
 
     def pit(self):
@@ -166,12 +166,6 @@ class Calibration(StatsScene):
         self.clear_scene()
 
     def sharp(self):
-        rows = fit_rows(VGroup(
-            label(r"maximize sharpness, \ subject to calibration \ (Gneiting, Balabdaoui \& Raftery 2007)", font_size=24, color=HIT),
-            label(r"climatology: \ a marginally calibrated baseline may miss conditional information", font_size=24, color=GREY_A),
-            label(r"check the PIT; \ compare by a proper score", font_size=24, color=PATH),
-            label(r"weather services have done this since the 1950s \ (Brier 1950)", font_size=24, color=BICC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Gneiting, Fadoua Balabdaoui and Raftery summed it up: maximize the sharpness of the"
             " forecasts, subject to calibration. <bookmark mark='b'/> Calibration alone isn't enough: a "
@@ -181,9 +175,12 @@ class Calibration(StatsScene):
             "Brier's score of 1950, Scoring helps evaluate progress; improvements also depend on observations, "
             "physical models and computation."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("target"), B.pic("gauge_face"), h=2.6, w=3.6, buff=0.7), r"sharp, but honest"),
+                B.Panel(B.pair(D.umbrella(2.4), B.pic("calendar"), B.say_("?", "#FF7A7A"), h=2.2, w=3.0, buff=0.6), r"``the usual weather'' is honest, and useless"),
+                B.Panel(B.pair(B.pic("hist"), B.pic("ruler"), h=2.6, w=3.6, buff=0.7), r"check it, then score it"),
+                B.Panel(B.pair(B.say_(r"1950", "#B79CFF"), D.umbrella(2.4), h=2.6, w=3.6, buff=0.7), r"forecasters have done it ever since"),
+            ])
         self.clear_scene()
 
     def prostate_pit(self):

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from explainer.stats.kit import ts as T
@@ -185,13 +188,6 @@ class Cycles(StatsScene):
         self.clear_scene()
 
     def lesson(self):
-        rows = fit_rows(VGroup(
-            label(r"complex roots $\Rightarrow$ damped oscillation in the ACF", font_size=24),
-            label(r"random shocks keep it going: \ cycles of varying height and length", font_size=24, color=SERIES),
-            label(r"a cycle in the data is not proof of a clock", font_size=24, color=OBS),
-            label(r"averaging noise makes waves: \ Slutsky's warning", font_size=24, color=RES),
-            label(r"business cycles, \ predator--prey counts, \ sunspots: \ the same picture", font_size=24, color=GREY_A),
-        ), 12.4, 0.5, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> So: complex roots give a damped oscillation in the autocorrelations, <bookmark mark='b'/> and "
             "random shocks keep it alive, so the cycles vary in height and length. <bookmark mark='c'/> A cycle in the data "
@@ -199,7 +195,11 @@ class Cycles(StatsScene):
             "and Slutsky's picture, random shocks driving a resonant system, became the standard model of business cycles in "
             "economics, and it fits lynx and hare counts, river flows and sunspots alike."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("cradle"), B.pic("decay"), h=2.6, w=3.6, buff=0.7), r"a push, and it rings down"),
+                B.Panel(B.pair(B.pic("dice"), B.pic("wave"), h=2.6, w=3.6, buff=0.7), r"random pushes keep it ringing"),
+                B.Panel(B.pair(B.pic("wave"), B.crossed(D.gear()), h=2.6, w=3.6, buff=0.7), r"a cycle needn't have a clock behind it"),
+                B.Panel(B.pair(B.pic("dice"), B.say_(r"$\to$", "#B79CFF"), B.pic("wave"), h=2.2, w=3.0, buff=0.6), r"averages of noise can make one"),
+                B.Panel(B.pair(D.coin_stack(5, 0.5), B.pic("river"), D.sun(0.9), h=2.2, w=3.0, buff=0.6), r"booms, rivers, sunspots"),
+            ])
         self.clear_scene()

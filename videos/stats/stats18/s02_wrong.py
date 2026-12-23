@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats18.common import *  # noqa: F403
@@ -152,14 +155,6 @@ class WhatWentWrong(StatsScene):
 
     def squire(self):
         d = load("digest")
-        rows = fit_rows(VGroup(
-            label(r"Squire (1988): \ a 1937 Gallup survey asked who had received, \ and who had returned, \ a Digest ballot", font_size=24),
-            label(r"both the list and the response were biased toward Landon", font_size=24, color=RES),
-            label(r"even those who \emph{received} a ballot favoured Roosevelt", font_size=24, color=BLUE),
-            label(r"had they all replied, \ the Digest would at least have picked the winner", font_size=24, color=OBS),
-            MathTex(rf"\text{{the World: \ the listed are }}{100 * d['blue_listed']:.1f}\%\ \text{{Blue, \ still a Red majority}}", font_size=26,
-                    color=FRAME),
-        ), 12.4, 0.48, [0, 0, 0])
         tag = historical_tag(r"P. Squire, \ \emph{Public Opinion Quarterly} 52 (1988)", corner=DR)
         with self.voiceover(
             "Was it really both? <bookmark mark='a'/> In 1988 Peverill Squire found a Gallup survey from May 1937 "
@@ -170,10 +165,13 @@ class WhatWentWrong(StatsScene):
             "poor sample into a disaster. <bookmark mark='e'/> The World tells the same story: its listed adults are "
             "forty-seven percent Blue, still a Red majority, and it's the returns that flip it."
         ) as vo:
-            self.add(tag)
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "bcde", [
+                B.Panel(B.pair(D.magnifier(), B.say_(r"1937", "#5AC8FA"), B.pic("speech"), h=2.2, w=3.0, buff=0.6), r"a survey about the survey"),
+                B.Panel(B.pair(B.pic("envelope"), D.scales(), D.capitol(2.4), h=2.2, w=3.0, buff=0.6), r"the list leaned, and so did the replies"),
+                B.Panel(B.pair(B.pic("envelope"), B.people(5, "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"yet those who got one mostly liked Roosevelt"),
+                B.Panel(B.pair(B.crossed(B.pic("envelope")), B.pic("outage"), h=2.6, w=3.6, buff=0.7), r"the silent ones made it a disaster"),
+                B.Panel(B.pair(B.pic("world"), B.pic("envelope"), h=2.6, w=3.6, buff=0.7), r"the World tells the same story"),
+            ], tag=tag)
         self.clear_scene()
 
     def gallup(self):

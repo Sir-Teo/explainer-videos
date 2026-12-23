@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats17.common import *  # noqa: F403
@@ -64,14 +67,6 @@ class Competition(StatsScene):
         self.clear_scene()
 
     def results(self):
-        rows = fit_rows(VGroup(
-            label(r"what the competitions found, \ again and again:", font_size=26),
-            label(r"1. \ \ sophisticated methods are not necessarily more accurate", font_size=24, color=SERIES),
-            label(r"2. \ \ the ranking depends on the accuracy measure and the horizon", font_size=24, color=SERIES),
-            label(r"3. \ \ combining forecasts beats most of the methods combined", font_size=24, color=HIT),
-            label(r"4. \ \ simple benchmarks, \ such as damped trend smoothing, \ are hard to beat", font_size=24, color=OBS),
-            label(r"M4 (2018): \ the winners combined statistics with machine learning", font_size=22, color=GREY_A),
-        ), 12.4, 0.45, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The conclusions held up through every round. <bookmark mark='b'/> Sophisticated methods aren't "
             "necessarily more accurate than simple ones. <bookmark mark='c'/> Which method wins depends on how accuracy is "
@@ -80,9 +75,14 @@ class Competition(StatsScene):
             "especially, are very hard to beat. <bookmark mark='f'/> In M4, the top entries combined statistical models with "
             "machine learning, and pure machine-learning entries did poorly: a lesson Part 19 will return to."
         ) as vo:
-            for k, m_ in enumerate("abcdef"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.pair(D.trophy(2.0), B.pic("repeat"), h=2.6, w=3.6, buff=0.7), r"every round, the same story"),
+                B.Panel(B.pair(D.gear(), D.gear(), B.say_(r"$=$", "#FF7A7A"), B.pic("straight"), h=1.9, w=2.4), r"fancy isn't always better"),
+                B.Panel(B.pair(B.pic("ruler"), B.pic("hourglass"), B.say_("?", "#4CD98A"), h=2.2, w=3.0, buff=0.6), r"it depends how you score, and how far ahead"),
+                B.Panel(B.pair(B.pic("two_docs"), B.say_(r"$+$", "#B79CFF"), B.pic("two_docs"), D.trophy(2.0), h=1.9, w=2.4), r"averages of forecasts beat most"),
+                B.Panel(B.pair(B.pic("straight"), D.trophy(2.0), h=2.6, w=3.6, buff=0.7), r"and simple ones are hard to beat"),
+                B.Panel(B.pair(B.pic("robot_head"), B.say_(r"$+$", "#48D6C8"), Line([-2, -0.6, 0], [2, 0.6, 0], color="#5AC8FA", stroke_width=14), h=2.2, w=3.0, buff=0.6), r"the winners mixed both"),
+            ])
         self.clear_scene()
 
     def mini(self):
@@ -220,13 +220,6 @@ class Competition(StatsScene):
         self.clear_scene()
 
     def lessons(self):
-        rows = fit_rows(VGroup(
-            label(r"judge forecasts on data held out, \ never on the fit", font_size=24),
-            label(r"always compare with naive benchmarks: \ the last value, \ last year's value", font_size=24, color=OBS),
-            label(r"models are tools: \ the best-fitting model is not always the best forecaster", font_size=24, color=SERIES),
-            label(r"combine when unsure", font_size=24, color=HIT),
-            label(r"intervals matter as much as point forecasts", font_size=24, color=FC),
-        ), 12.4, 0.5, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The lessons for practice. Judge forecasts on data held out, never on the fit. "
             "<bookmark mark='b'/> Always compare with naive benchmarks: the last value, or last year's value. A method that "
@@ -235,7 +228,11 @@ class Competition(StatsScene):
             "<bookmark mark='e'/> And report intervals, which the later competitions scored too: a forecast without its "
             "uncertainty invites false confidence."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("lock"), B.pic("clock"), h=2.6, w=3.6, buff=0.7), r"judge on data held back"),
+                B.Panel(B.pair(B.pic("straight"), D.scales(), h=2.6, w=3.6, buff=0.7), r"compare with ``same as last time''"),
+                B.Panel(B.pair(D.book(1.8), B.say_(r"$\neq$", "#4CD98A"), B.pic("crystal"), h=2.2, w=3.0, buff=0.6), r"fitting the past isn't the future"),
+                B.Panel(B.pair(B.pic("links"), B.pic("two_docs"), h=2.6, w=3.6, buff=0.7), r"unsure? combine"),
+                B.Panel(B.pair(B.pic("bell"), B.pic("crystal"), h=2.6, w=3.6, buff=0.7), r"and always say how unsure"),
+            ])
         self.clear_scene()

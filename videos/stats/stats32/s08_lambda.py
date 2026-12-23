@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats32.common import *  # noqa: F403
@@ -55,12 +58,6 @@ class Choosing(StatsScene):
         self.clear_scene()
 
     def quad(self):
-        rows = fit_rows(VGroup(
-            label(r"the LARS paper's quadratic model for the diabetes data", font_size=26),
-            label(r"10 main effects \ + \ 45 interactions \ + \ 9 squares \ = \ 64 candidate terms", font_size=26, color=LASSO),
-            label(r"$2^{64}$ subsets: \ chapter three's 585 years", font_size=26, color=RES),
-            label(r"one lasso path: \ a fraction of a second", font_size=26, color=HIT),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> A harder test: the quadratic model of the LARS paper, built from the standardized "
             "diabetes variables. <bookmark mark='b'/> Ten main effects, forty-five pairwise interactions and nine "
@@ -69,10 +66,12 @@ class Choosing(StatsScene):
             "that hypothetical rate; pruning and integer solvers can do better. <bookmark mark='d'/> The lasso path "
             "takes a fraction of a second."
         ) as vo:
-            self.add(diabetes_tag())
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.stethoscope(2.0), B.table_(2.4, 1.8), h=2.6, w=3.6, buff=0.7), r"the diabetes data, made harder"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"64", "#FF7A7A")), r"terms", size=40), B.named(B.pair(B.say_(r"442", "#FF7A7A")), r"patients", size=40), buff=0.9), r"pairs and squares, too"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"585", "#4CD98A")), r"years", size=40), B.pic("hourglass"), buff=0.9), r"to try them all"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"$<1$", "#B79CFF")), r"second", size=40), D.rocket(2.6), buff=0.9), r"for the lasso's whole path"),
+            ])
         self.clear_scene()
 
     def cvplot(self):

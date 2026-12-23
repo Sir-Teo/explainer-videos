@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats28.common import *  # noqa: F403
@@ -178,12 +181,6 @@ class LOO(StatsScene):
         self.clear_scene()
 
     def compare(self):
-        rows = fit_rows(VGroup(
-            label(r"report differences in elpd with their SE, \ not just the winner", font_size=24),
-            label(rf"pooled minus hierarchical: {load('loo')['comparison']['pooled_minus_hierarchical']:.2f}; rough paired SE {load('loo')['comparison']['paired_se']:.2f}", font_size=24, color=PATH),
-            label(r"LOO and WAIC estimate prediction; \ they do not test truth", font_size=24, color=RES),
-            label(r"use them to choose, \ or better, \ to weight: \ chapter eight", font_size=24, color=HIT),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> When comparing models this way, report the differences in elpd with their standard "
             "errors. <bookmark mark='b'/> For these eight schools the pooling-versus-hierarchy lead is small and "
@@ -192,9 +189,12 @@ class LOO(StatsScene):
             "<bookmark mark='c'/> These are estimates of predictive accuracy, not tests of which model is true. "
             "<bookmark mark='d'/> And rather than choose, it is often better to weight, chapter eight."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("bell"), B.pic("ruler"), h=2.6, w=3.6, buff=0.7), r"report the gap, and its error"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"8", "#FF7A7A")), r"schools", size=40), B.say_("?", "#FF7A7A"), buff=0.9), r"here: a small lead, uncertain"),
+                B.Panel(B.pair(B.pic("crystal"), B.say_(r"$\neq$", "#4CD98A"), B.pic("light_bulb"), h=2.2, w=3.0, buff=0.6), r"better forecasts, not proof"),
+                B.Panel(B.pair(B.pic("weights"), B.pic("two_docs"), h=2.6, w=3.6, buff=0.7), r"and often: weight, don't choose"),
+            ])
         self.clear_scene()
 
     def waic_vs_loo(self):

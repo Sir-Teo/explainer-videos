@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats30.common import *  # noqa: F403
@@ -120,12 +123,6 @@ class Multivariate(StatsScene):
         self.clear_scene()
 
     def swamping(self):
-        rows = fit_rows(VGroup(
-            label(r"the MCD is the start for robust PCA, \ discriminant analysis, \ regression", font_size=24, color=HLC),
-            label(r"its cost grows fast with dimension: \ subsets of $p + 1$ points", font_size=24, color=RES),
-            label(r"in high dimensions: \ Tukey depth, \ spectral filtering \ (Part 60)", font_size=24, color=PATH),
-            label(r"look at the data: \ the distance--distance plot is the diagnosis", font_size=24),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The MCD is the robust starting point for principal components, discriminant analysis and "
             "regression with many predictors, the next part's territory. <bookmark mark='b'/> But its cost grows quickly "
@@ -133,9 +130,12 @@ class Multivariate(StatsScene):
             "filtering, returns in Part 60. <bookmark mark='d'/> And always look at the data: the distance–distance plot is "
             "itself the diagnosis."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.wrench(2.0), D.gear(), h=2.6, w=3.6, buff=0.7), r"a robust start for other methods"),
+                B.Panel(B.pair(B.pic("crowd_dots"), B.pic("hourglass"), h=2.6, w=3.6, buff=0.7), r"but slow in many dimensions"),
+                B.Panel(B.pair(B.pic("sphere"), D.rocket(2.6), h=2.6, w=3.6, buff=0.7), r"Part 60 goes further"),
+                B.Panel(B.pair(B.pic("eye"), B.pic("map_dots"), h=2.6, w=3.6, buff=0.7), r"and always look at the data"),
+            ])
         self.clear_scene()
 
     def ellipses(self):

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats19.common import *  # noqa: F403
@@ -213,13 +216,6 @@ class Trees(StatsScene):
         self.clear_scene()
 
     def pros_cons(self):
-        rows = fit_rows(VGroup(
-            label(r"trees: \ readable, \ numeric or suitably encoded categorical variables, \ find interactions", font_size=24, color=HIT),
-            label(r"but unstable: \ a slightly different sample, \ a different tree", font_size=24, color=RES),
-            label(r"high variance: \ chapter two's problem", font_size=24),
-            label(r"the cure: \ ensembles: bagging and forests average; boosting adds sequentially", font_size=24, color=OBS),
-            label(r"Breiman (1996, \ 2001); \ Friedman (2001): \ Parts 54 and 64", font_size=22, color=GREY_A),
-        ), 12.4, 0.5, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Small trees can be readable and find interactions automatically. Numeric thresholds"
             " need no feature scaling; categorical variables still need suitable split rules or encoding. <bookmark "
@@ -231,7 +227,11 @@ class Trees(StatsScene):
             "boosting of the same year are among the most accurate off-the-shelf predictors there are; Parts 54 and "
             "64 take them up."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("multiply_tree"), B.pic("eye"), h=2.6, w=3.6, buff=0.7), r"easy to read"),
+                B.Panel(B.pair(B.pic("multiply_tree"), B.pic("shuffle"), h=2.6, w=3.6, buff=0.7), r"but change a few points, and it changes"),
+                B.Panel(B.pair(B.pic("wave"), B.pic("spike"), h=2.6, w=3.6, buff=0.7), r"variance, in its purest form"),
+                B.Panel(B.pair(B.pic("multiply_tree"), B.pic("multiply_tree"), B.pic("multiply_tree"), h=2.2, w=3.0, buff=0.6), r"so grow a forest"),
+                B.Panel(B.pair(D.trophy(2.0), B.say_(r"2001", "#FF9F43"), h=2.6, w=3.6, buff=0.7), r"still hard to beat"),
+            ])
         self.clear_scene()

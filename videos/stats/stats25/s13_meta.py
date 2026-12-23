@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from explainer.stats.board import coverage_board, load_all
@@ -195,13 +198,6 @@ class Meta(StatsScene):
         self.clear_scene()
 
     def cautions(self):
-        rows = fit_rows(VGroup(
-            label(r"publication bias: \ studies that found nothing stay in drawers", font_size=24, color=RES),
-            label(r"the funnel plot: \ small studies should scatter symmetrically", font_size=24),
-            label(r"garbage in: \ combining biased studies gives a precise biased answer", font_size=24, color=RES),
-            label(r"each study's own effect: \ shrunk towards $\hat\mu$, \ as the hitters were", font_size=24, color=SHRUNK),
-            label(r"Part 26: \ the eight schools, \ a meta-analysis done the Bayesian way", font_size=24, color=GREY_A),
-        ), 12.4, 0.5, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Two cautions. Studies that found nothing are less often published, so the "
             "literature overstates effects. <bookmark mark='b'/> Under a common effect and suitable sampling "
@@ -211,9 +207,13 @@ class Meta(StatsScene):
             "shrinks each study's own effect towards the mean, as Efron and Morris shrank the hitters. <bookmark "
             "mark='e'/> Part 26 begins with exactly such a meta-analysis, the eight schools, done the Bayesian way."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(D.folder(2.2), B.crossed(D.newspaper(2.4)), h=2.6, w=3.6, buff=0.7), r"what found nothing stays in the drawer"),
+                B.Panel(B.pair(B.pic("funnel"), B.say_("?", "#FF7A7A"), h=2.6, w=3.6, buff=0.7), r"a lopsided funnel: a hint, not a proof"),
+                B.Panel(B.pair(B.pic("target"), B.crossed(B.pic("target")), h=2.6, w=3.6, buff=0.7), r"many biased studies: precisely wrong"),
+                B.Panel(B.pic("shrink"), r"and each study is pulled in"),
+                B.Panel(B.pair(D.schoolhouse(), D.book(1.8), h=2.6, w=3.6, buff=0.7), r"next: eight schools"),
+            ])
         self.clear_scene()
 
     def shrunk(self):

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats31.common import *  # noqa: F403
@@ -216,12 +219,6 @@ class Graphs(StatsScene):
         self.clear_scene()
 
     def reading(self):
-        rows = fit_rows(VGroup(
-            label(r"an absent edge: \ conditionally independent, \ if the data are normal", font_size=24),
-            label(r"an edge is not a cause: \ the graph is undirected", font_size=24, color=RES),
-            label(r"$\lambda$ trades edges for stability: \ choose it by CV, \ BIC, \ or stability selection", font_size=24, color=MAPC),
-            label(r"directed graphs: \ Part 36; \ causal discovery: \ Part 62", font_size=24, color=PATH),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Reading such a graph. An absent edge represents conditional independence in the "
             "fitted Gaussian model. Estimation and tuning can miss or add population edges. <bookmark mark='b'/> A "
@@ -230,9 +227,12 @@ class Graphs(StatsScene):
             "resampling. <bookmark mark='d'/> Graphs with arrows come in Part 36, and what data alone can say about "
             "causal direction in Part 62."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.crossed(B.pic("links")), h=3.2, w=6.0), r"no edge: no direct link, in the model"),
+                B.Panel(B.pair(B.pic("links"), B.say_(r"$\neq$", "#FF7A7A"), B.pic("lever"), h=2.2, w=3.0, buff=0.6), r"an edge isn't a cause"),
+                B.Panel(B.pair(B.pic("lever"), B.pic("snip"), h=2.6, w=3.6, buff=0.7), r"fewer edges, more reliable"),
+                B.Panel(B.pair(B.pic("causal_graph"), D.book(1.8), h=2.6, w=3.6, buff=0.7), r"arrows: Parts 36 and 62"),
+            ])
         self.clear_scene()
 
     def neighbourhood(self):

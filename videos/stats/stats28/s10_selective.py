@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 from scipy import stats
 
@@ -162,12 +165,6 @@ class Selective(StatsScene):
         self.clear_scene()
 
     def split(self):
-        rows = fit_rows(VGroup(
-            label(r"splitting: \ select on one half, \ infer on the other \ (Cox 1975)", font_size=24, color=HIT),
-            label(r"valid held-out inference needs its model assumptions and a well-defined target", font_size=24, color=HIT),
-            label(r"the price: \ half the data for each task, \ and a random answer", font_size=24, color=RES),
-            label(r"the selection share: \ about the same, \ with half the data", font_size=24, color=GREY_A),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Splitting is the oldest fix, from David Cox in 1975. <bookmark mark='b'/> With a "
             "valid inferential model and a well-defined target, an untouched independent half supports inference "
@@ -177,9 +174,12 @@ class Selective(StatsScene):
             "random split. <bookmark mark='d'/> Here x one was kept about as often from half the data as from all of "
             "it, but its intervals are wider by a factor of about root two."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("snip"), B.pic("two_docs"), h=2.6, w=3.6, buff=0.7), r"choose on one half, test on the other"),
+                B.Panel(B.pair(B.pic("lock"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"the untouched half is honest"),
+                B.Panel(B.pair(B.say_(r"$\sqrt{2}\times$", "#4CD98A"), B.pic("ruler"), h=2.6, w=3.6, buff=0.7), r"the price: wider intervals"),
+                B.Panel(B.bars([(1, r"1.0", r"all the data", "#B79CFF"), (1.41, r"1.41", r"half", "#FF9F43")], width=1.5, buff=1.6, size=48), r"width of the interval"),
+            ])
         self.clear_scene()
 
     def fixes(self):

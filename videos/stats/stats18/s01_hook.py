@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from explainer.stats.world import World
@@ -147,19 +150,16 @@ class Hook(StatsScene):
         self.clear_scene()
 
     def question(self):
-        rows = fit_rows(VGroup(
-            label(r"34,588 ballots, \ wrong by 20 points", font_size=28, color=RES),
-            label(r"1,000 random people, \ right to within 3", font_size=28, color=HIT),
-            label(r"how can a small sample speak for a nation?", font_size=26),
-            label(r"and why can't a huge one?", font_size=26, color=OBS),
-        ), 12.4, 0.5, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Thirty-four thousand ballots, wrong by twenty points. <bookmark mark='b'/> A "
             "thousand random people, right to within three. <bookmark mark='c'/> How can so few speak for so many, "
             "<bookmark mark='d'/> and why can't the many speak for themselves? The answers are about how the sample "
             "was chosen, not how big it is."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(B.named(B.pair(B.say_(r"34{,}588", "#5AC8FA")), r"ballots", size=40), B.pic("explosion"), B.named(B.pair(B.say_(r"20", "#5AC8FA")), r"points off", size=40), buff=0.9), r"huge, and wrong"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"1{,}000", "#FF7A7A")), r"people", size=40), B.pic("shield_check"), B.named(B.pair(B.say_(r"3", "#FF7A7A")), r"points", size=40), buff=0.9), r"small, and right"),
+                B.Panel(B.pair(D.person(2.2), B.pic("speech"), B.people(5, "#4CD98A"), B.say_("?", "#4CD98A"), h=1.9, w=2.4), r"how can so few speak for so many?"),
+                B.Panel(B.pair(B.pic("crowd_dots"), B.say_("?", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"and why can't the many?"),
+            ])
         self.clear_scene()

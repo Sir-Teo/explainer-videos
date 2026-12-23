@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats8.common import *  # noqa: F403
@@ -156,16 +159,6 @@ class Laplace(StatsScene):
         self.clear_scene()
 
     def design(self):
-        rows = fit_rows(VGroup(
-            label(r"Laplace chose his communes deliberately, \ for good registers and a spread of climates", font_size=24),
-            label(r"his error formula treated the sample as if drawn at random from a ``super-population''", font_size=24,
-                  color=GREY_A),
-            label(r"the theory of random sampling from a finite list: \ Bowley (1906), \ Neyman (1934)", font_size=24),
-            label(r"Neyman showed that \emph{purposive} selection can fail badly, \ and randomization supports design-based uncertainty calculations", font_size=24,
-                  color=RESID),
-            label(r"chapter 10, \ and Part 18", font_size=24, color=S.ACCENT),
-        ), 12.6, 0.36, [0, 0.2, 0])
-        intro = label('Selection determines which error calculation applies', font_size=36)
         with self.voiceover(
             "There's a subtlety in Laplace's survey that took another century to resolve. <bookmark mark='a'/> He didn't "
             "pick his communes at random: he chose them for reliable registers and a spread of regions. "
@@ -175,10 +168,11 @@ class Laplace(StatsScene):
             "fail badly, and that random selection is what makes a standard error trustworthy. "
             "<bookmark mark='e'/> The next chapter and Part 18 take this up."
         ) as vo:
-            self.play(FadeIn(intro))
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                if k == 0:
-                    self.play(FadeOut(intro), run_time=0.25)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "bcde", [
+                B.Panel(B.pair(B.pic("map_dots"), B.pic("hand"), h=2.6, w=3.6, buff=0.7), r"he picked them for good records"),
+                B.Panel(B.pair(B.pic("dice"), B.say_("?", "#FF7A7A"), h=2.6, w=3.6, buff=0.7), r"and reckoned as if they'd been drawn"),
+                B.Panel(B.pair(D.book(1.8), B.say_(r"1934", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"the theory came a century later"),
+                B.Panel(B.pair(B.crossed(B.pic("hand")), B.pic("dice"), B.pic("shield_check"), h=2.2, w=3.0, buff=0.6), r"hand-picked can fail; random earns its error bar"),
+                B.Panel(B.pair(D.book(1.8), B.say_(r"18", "#FF9F43"), h=2.6, w=3.6, buff=0.7), r"more, in Part 18"),
+            ])
         self.clear_scene()

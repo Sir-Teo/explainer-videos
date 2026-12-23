@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats20.common import *  # noqa: F403
@@ -201,16 +204,6 @@ class Exploration(StatsScene):
         self.clear_scene()
 
     def lessons(self):
-        rows = fit_rows(VGroup(
-            label(r"pressure: \ skewed, \ rising with age, \ different for men and women", font_size=24, color=BP),
-            label(r"sodium: \ skewed, \ noisy, \ falling with age, \ tied to energy", font_size=24, color=SALT),
-            label(r"confounders push in both directions", font_size=24, color=OBS),
-            label(r"the raw picture is flat: \ the model must hold the others fixed", font_size=24),
-            label(r"we looked, \ but we change nothing in the plan because of what we saw", font_size=22, color=RES),
-        ), 12.4, 0.5, [0, 0, 0])
-        intro = label('Exploration reveals patterns without identifying their causes', font_size=36)
-        if intro.width > 12.5:
-            intro.width = 12.5
         with self.voiceover(
             "<bookmark mark='a'/> What did we learn? Pressure is skewed, rises with age, and differs between men and women. "
             "<bookmark mark='b'/> Sodium is skewed, noisy, falls with age, and tracks energy. <bookmark mark='c'/> The "
@@ -218,10 +211,11 @@ class Exploration(StatsScene):
             "must compare like with like. <bookmark mark='e'/> And one discipline: we looked at everything, but we don't change "
             "the plan because of what we saw. If we did, the plan would no longer protect us."
         ) as vo:
-            self.play(FadeIn(intro))
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                if k == 0:
-                    self.play(FadeOut(intro), run_time=0.25)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("hist"), B.pic("clock"), D.stethoscope(2.0), h=2.2, w=3.0, buff=0.6), r"pressure climbs with age"),
+                B.Panel(B.pair(B.pic("salt"), D.burger(1.8), h=2.6, w=3.6, buff=0.7), r"salt goes with eating more"),
+                B.Panel(B.pic("two_paths"), r"the other causes pull both ways"),
+                B.Panel(B.pair(B.pic("scatter"), B.crossed(B.pic("light_bulb")), h=2.6, w=3.6, buff=0.7), r"so the raw picture can't answer"),
+                B.Panel(B.pair(B.pic("eye"), B.pic("lock"), h=2.6, w=3.6, buff=0.7), r"we looked; the plan stays"),
+            ])
         self.clear_scene()

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats29.common import *  # noqa: F403
@@ -186,12 +189,6 @@ class Shape(StatsScene):
         self.clear_scene()
 
     def more(self):
-        rows = fit_rows(VGroup(
-            label(r"log-concave densities: \ an MLE with no tuning \ (Walther 2002; \ Cule, Samworth \& Stewart 2010)", font_size=24, color=SPLC),
-            label(r"convex regression; \ unimodal densities", font_size=24, color=KDEC),
-            label(r"monotone hazards in survival \ (Part 40)", font_size=24, color=PATH),
-            label(r"constraints adapt: \ near-parametric rates when the truth is simple", font_size=24, color=HIT),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The idea has grown: Log-concave densities include normals and gamma laws with shape"
             " at least one. Their MLE exists under a full-dimensional convex-hull condition, with sample size "
@@ -201,7 +198,10 @@ class Shape(StatsScene):
             "mark='d'/> And shape-constrained estimators adapt: some procedures attain near-parametric risk bounds "
             "for suitable simple piecewise truths, with the dimension, loss and model class specified."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("bell"), B.pic("hist"), h=2.6, w=3.6, buff=0.7), r"one peak, no tuning"),
+                B.Panel(B.pair(Line([-2, -0.6, 0], [2, 0.6, 0], color="#5AC8FA", stroke_width=14), ParametricFunction(lambda t: [t, 0.5 * t * t - 0.9, 0], t_range=[-2, 2], color="#5AC8FA", stroke_width=14), h=2.6, w=3.6, buff=0.7), r"bends one way; one summit"),
+                B.Panel(B.pair(B.pic("km_steps"), B.pic("clock"), h=2.6, w=3.6, buff=0.7), r"rising risk: Part 40"),
+                B.Panel(B.pair(B.pic("steps"), D.rocket(2.6), h=2.6, w=3.6, buff=0.7), r"and simple truths are learned fast"),
+            ])
         self.clear_scene()

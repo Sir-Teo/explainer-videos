@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats27.common import *  # noqa: F403
@@ -153,12 +156,6 @@ class Hook(StatsScene):
         self.clear_scene()
 
     def problem(self):
-        rows = fit_rows(VGroup(
-            label(r"Part 26 integrated on a grid: \ fine in one dimension", font_size=26),
-            label(r"100 parameters, \ 10 grid points each: \ $10^{100}$ evaluations", font_size=26, color=RES),
-            label(r"good geometry can avoid a grid; \ sampling can still be exponentially hard", font_size=26, color=SAMPLER),
-            label(r"but which sampler, \ how to know it worked, \ and what to do when it fails?", font_size=26, color=PATH),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Part 26 integrated over tau on a grid, which works in one dimension. <bookmark "
             "mark='b'/> With a hundred parameters and only ten grid points each, a grid needs ten to the hundred "
@@ -167,9 +164,12 @@ class Hook(StatsScene):
             "mark='d'/> The questions of this part are which sampler, how to know it worked, and what to do when it "
             "doesn't."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.table_(2.4, 1.8), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"one dimension: a grid will do"),
+                B.Panel(B.pair(B.say_(r"$10^{100}$", "#FF7A7A"), B.pic("explosion"), h=2.6, w=3.6, buff=0.7), r"a hundred dimensions: hopeless"),
+                B.Panel(B.pair(B.pic("random_walk"), B.pic("contour"), h=2.6, w=3.6, buff=0.7), r"so walk the landscape instead"),
+                B.Panel(B.pair(D.magnifier(), B.say_("?", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"which walk, and did it work?"),
+            ])
         self.clear_scene()
 
 

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats20.common import *  # noqa: F403
@@ -150,27 +153,18 @@ class Report(StatsScene):
         self.clear_scene()
 
     def appendix(self):
-        rows = fit_rows(VGroup(
-            label(r"the appendix holds everything else:", font_size=26),
-            label(r"the decision log, \ with every count", font_size=24, color=OBS),
-            label(r"the analysis plan, \ and every deviation from it", font_size=24, color=SALT),
-            label(r"all 64 analyses, \ and the exploratory interaction, \ flagged", font_size=24, color=DES),
-            label(r"the checks of chapter six; \ the World's replay of chapter ten", font_size=24, color=WLD),
-            label(r"the code, \ and how to rerun it", font_size=24, color=HIT),
-        ), 12.4, 0.48, [0, 0, 0])
-        intro = label('A short report needs a reproducible supporting appendix', font_size=36)
-        if intro.width > 12.5:
-            intro.width = 12.5
         with self.voiceover(
             "<bookmark mark='a'/> The page is short because the appendix is long. <bookmark mark='b'/> It holds the decision "
             "log, <bookmark mark='c'/> the analysis plan and any deviation from it, <bookmark mark='d'/> all sixty-four analyses "
             "and the exploratory interaction, clearly labelled, <bookmark mark='e'/> the model checks and the replay on the "
             "World, <bookmark mark='f'/> and the code, which is the subject of the next chapter."
         ) as vo:
-            self.play(FadeIn(intro))
-            for k, m_ in enumerate("abcdef"):
-                vo.wait_until(m_)
-                if k == 0:
-                    self.play(FadeOut(intro), run_time=0.25)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.pair(B.say_(r"1", "#5AC8FA"), B.say_(r"$+$", "#5AC8FA"), D.folder(2.2), h=2.2, w=3.0, buff=0.6), r"one page, and a long appendix"),
+                B.Panel(B.pair(B.pic("clipboard"), B.pic("clock"), h=2.6, w=3.6, buff=0.7), r"every decision"),
+                B.Panel(B.pair(B.pic("lock"), B.pic("clipboard"), h=2.6, w=3.6, buff=0.7), r"the plan, and what changed"),
+                B.Panel(B.pair(B.say_(r"64", "#B79CFF"), B.pic("two_paths"), h=2.6, w=3.6, buff=0.7), r"every analysis"),
+                B.Panel(B.pair(B.pic("world"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"the checks, and the World's replay"),
+                B.Panel(B.pic("code_page"), r"and the code"),
+            ])
         self.clear_scene()
