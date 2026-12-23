@@ -20,7 +20,7 @@ class Spacing(VoiceoverScene):
         cs = VGroup(*[curve(A.ax, lg, d["recall"][i], cols[i], stroke_width=3) for i in range(4)])
         dots = VGroup(*[Dot(A.ax.c2p(float(np.log10(d["best_gap"][i])), float(d["recall"][i].max())), radius=0.07,
                             color=cols[i]) for i in range(4)])
-        key = VGroup(*[label(rf"test {int(r)} days later", font_size=12, color=c) for r, c in zip(d["retention"], cols)])
+        key = VGroup(*[label(rf"test {int(r)} days later", font_size=18, color=c) for r, c in zip(d["retention"], cols)])
         key.arrange(RIGHT, buff=0.25).next_to(A, UP, buff=0.2)
         rows = rows_of([
             (r"Part 21's ridgeline (Cepeda and colleagues, \ 2008), \ on Psyche's memory: \ study, \ restudy after a "

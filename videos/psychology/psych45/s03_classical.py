@@ -25,7 +25,7 @@ class Classical(VoiceoverScene):
         xs = np.arange(1, 11)
         pw = VGroup(*[Dot(A.ax.c2p(x, p), radius=0.07, color=AUTH) for x, p in zip(xs, d["p_weak"])])
         ps = VGroup(*[Dot(A.ax.c2p(x, p), radius=0.07, color=GOOD) for x, p in zip(xs, d["p_strong"])])
-        key = VGroup(label(r"weaker group", font_size=14, color=AUTH), label(r"stronger group", font_size=14,
+        key = VGroup(label(r"weaker group", font_size=18, color=AUTH), label(r"stronger group", font_size=18,
                                                                              color=GOOD)).arrange(RIGHT, buff=0.5)
         key.next_to(A, UP, buff=0.1)
         rows = rows_of([

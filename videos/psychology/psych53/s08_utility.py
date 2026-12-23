@@ -17,7 +17,7 @@ class Utility(VoiceoverScene):
                  xlabel=r"share of applicants hired", ylabel=r"hires who succeed", center=[-3.3, 0.3, 0], font_size=12)
         cols = [GREY_B, SYMP, MODEL, PERSON, GOOD]
         cs = VGroup(*[curve(A.ax, d["ratios"], d["success"][i], cols[i], stroke_width=3) for i in range(5)])
-        key = VGroup(*[label(rf"$r$ = {v:.1f}", font_size=12, color=c) for v, c in zip(d["validity"], cols)])
+        key = VGroup(*[label(rf"$r$ = {v:.1f}", font_size=18, color=c) for v, c in zip(d["validity"], cols)])
         key.arrange(RIGHT, buff=0.3).next_to(A, UP, buff=0.2)
         k = int(np.where(np.isclose(d["ratios"], 0.2))[0][0])
         rows = rows_of([

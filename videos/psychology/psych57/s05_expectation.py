@@ -21,8 +21,8 @@ class Expectation(VoiceoverScene):
         prior = curve(A.ax, x, stats.norm.pdf(x, 4, 1.5) * 1.0, MODEL, stroke_width=3)
         post_mu, post_sd = d["placebo"], np.sqrt(1 / (1 / 1.0 + 1 / 1.5 ** 2))
         post = curve(A.ax, x, stats.norm.pdf(x, post_mu, post_sd), GOOD, stroke_width=4)
-        key = VGroup(label(r"signal", font_size=13, color=PERSON), label(r"expectation", font_size=13, color=MODEL),
-                     label(r"felt", font_size=13, color=GOOD)).arrange(RIGHT, buff=0.35).next_to(A, UP, buff=0.15)
+        key = VGroup(label(r"signal", font_size=18, color=PERSON), label(r"expectation", font_size=18, color=MODEL),
+                     label(r"felt", font_size=18, color=GOOD)).arrange(RIGHT, buff=0.35).next_to(A, UP, buff=0.15)
         B = axes([0.3, 3.3], [0, 1.8], x_length=4.0, y_length=1.8, xticks=[0.5, 1, 1.5, 2, 3], yticks=[0, 1],
                  xfmt=lambda v: f"{v:g}", yfmt=lambda v: f"{v:.0f}", xlabel=r"noise in the bodily signal (SD)",
                  ylabel=r"placebo effect", center=[-3.6, -2.2, 0], font_size=11)

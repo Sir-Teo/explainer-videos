@@ -49,7 +49,7 @@ class Expertise(VoiceoverScene):
         bs = VGroup(*[bars(A.ax, [x + 0.18 * side], [v], c, 0.33) for x, v, c, side in vals])
         bl = VGroup(label(r"game", font_size=16, color=GREY_A).next_to(A.ax.c2p(0.5, 0), DOWN, buff=0.08),
                     label(r"random", font_size=16, color=GREY_A).next_to(A.ax.c2p(1.5, 0), DOWN, buff=0.08))
-        key = legend([(LOGIC, r"master"), (GREY_B, r"beginner")], font_size=15).next_to(A, RIGHT, buff=0.2)
+        key = legend([(LOGIC, r"master"), (GREY_B, r"beginner")], font_size=18).next_to(A, RIGHT, buff=0.2)
         sch = label(r"schematic of the reported pattern", font_size=15, color=GREY_B).next_to(key, DOWN, buff=0.1)
         rows = rows_of([
             (r"de Groot, \ 1946: \ grandmasters do not search more moves than club players; \ they consider better "

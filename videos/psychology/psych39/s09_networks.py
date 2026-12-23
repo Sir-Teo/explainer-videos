@@ -88,7 +88,7 @@ class Networks(VoiceoverScene):
         wd = curve(B.ax, lev, d["weak_down"], SYMP, stroke_width=3)
         la = label(r"strongly connected", font_size=14, color=GREY_A).next_to(A, UP, buff=0.05)
         lb = label(r"weakly connected", font_size=14, color=GREY_A).next_to(B, UP, buff=0.05)
-        key = legend([(AUTH, r"stress rising"), (SYMP, r"stress falling")], font_size=13).move_to(A.ax.c2p(0.2, 7))
+        key = legend([(AUTH, r"stress rising"), (SYMP, r"stress falling")], font_size=18).move_to(A.ax.c2p(0.2, 7))
         rows = rows_of([
             (r"Psyche: \ nine symptoms, \ each switching on with a chance that rises with stress and with how many "
              r"of its neighbours are on", WHITE),
@@ -134,7 +134,7 @@ class Networks(VoiceoverScene):
         ls = label(r"a stressful spell", font_size=13, color=AUTH).next_to(span, UP, buff=0.05)
         strong = curve(A.ax, t, d["strong_path"], AUTH, stroke_width=3)
         weak = curve(A.ax, t, d["weak_path"], GOOD, stroke_width=2)
-        key = legend([(AUTH, r"strongly connected"), (GOOD, r"weakly connected")], font_size=13).move_to(
+        key = legend([(AUTH, r"strongly connected"), (GOOD, r"weakly connected")], font_size=18).move_to(
             A.ax.c2p(240, 7.5))
         rows = rows_of([
             (r"everyday stress, \ then a stressful spell, \ then everyday stress again", WHITE),

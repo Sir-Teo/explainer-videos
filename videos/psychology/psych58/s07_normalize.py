@@ -19,8 +19,8 @@ class Normalize(VoiceoverScene):
         x = np.log10(np.asarray(d["c"]))
         cs = [curve(A.ax, x, d[k], c, stroke_width=4) for k, c in (("none", PERSON), ("mask_low", MODEL),
                                                                    ("mask_high", AUTH))]
-        key = VGroup(label(r"alone", font_size=13, color=PERSON), label(r"weak mask", font_size=13, color=MODEL),
-                     label(r"strong mask", font_size=13, color=AUTH)).arrange(RIGHT, buff=0.35)
+        key = VGroup(label(r"alone", font_size=18, color=PERSON), label(r"weak mask", font_size=18, color=MODEL),
+                     label(r"strong mask", font_size=18, color=AUTH)).arrange(RIGHT, buff=0.35)
         key.next_to(A, DOWN, buff=0.45)
         rows = rows_of([
             (r"a neuron's drive $c^n$, \ divided by the summed activity of a pool of neighbours (here $m$) plus a "

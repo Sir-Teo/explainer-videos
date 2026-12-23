@@ -36,8 +36,8 @@ class Selection(VoiceoverScene):
         x = np.asarray(d["d"])
         bm = bars(A.ax, x - 0.022, d["main"], CROWD, width=0.04)
         bi = bars(A.ax, x + 0.022, d["inter"], AUTH, width=0.04)
-        key = VGroup(label(r"a treatment works", font_size=13, color=CROWD),
-                     label(r"a choice rule works", font_size=13, color=AUTH)).arrange(RIGHT, buff=0.4)
+        key = VGroup(label(r"a treatment works", font_size=18, color=CROWD),
+                     label(r"a choice rule works", font_size=18, color=AUTH)).arrange(RIGHT, buff=0.4)
         key.next_to(A, UP, buff=0.2)
         i3 = int(np.argmin(abs(x - 0.3)))
         rows = rows_of([

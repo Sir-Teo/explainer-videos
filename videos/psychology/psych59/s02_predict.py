@@ -28,7 +28,7 @@ class Predict(VoiceoverScene):
         cols = [AUTH, PERSON, MODEL, SYMP, GOOD, CARE]
         sh = np.asarray(d["shares"])
         cs = VGroup(*[curve(A.ax, sh, np.asarray(d["reliability"])[i], cols[i], stroke_width=3) for i in range(6)])
-        key = VGroup(*[label(rf"{int(n)}", font_size=12, color=c) for n, c in zip(d["trials"], cols)])
+        key = VGroup(*[label(rf"{int(n)}", font_size=18, color=c) for n, c in zip(d["trials"], cols)])
         key.arrange(RIGHT, buff=0.25).next_to(A, UP, buff=0.2)
         kt = label(r"trials per condition:", font_size=12, color=GREY_A).next_to(key, LEFT, buff=0.2)
         rows = rows_of([

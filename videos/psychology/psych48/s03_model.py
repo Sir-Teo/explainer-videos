@@ -94,8 +94,8 @@ class Model(VoiceoverScene):
         bl = bars(A.ax, xs + 0.18, d["loss"], AUTH, width=0.32)
         names = VGroup(*[wrapped_label(t, 1.3, 11, WHITE).next_to(A.ax.c2p(i + 1, 0), DOWN, buff=0.1) for i, t in
                          enumerate((r"random", r"win-stay lose-shift", r"Q-learning", r"Q + perseveration"))])
-        key = VGroup(label(r"after a win", font_size=13, color=GOOD),
-                     label(r"after a loss", font_size=13, color=AUTH)).arrange(RIGHT, buff=0.4)
+        key = VGroup(label(r"after a win", font_size=18, color=GOOD),
+                     label(r"after a loss", font_size=18, color=AUTH)).arrange(RIGHT, buff=0.4)
         key.next_to(A, UP, buff=0.25)
         rows = rows_of([
             (r"before fitting anything, \ run each model and look at what it does: \ 40 simulated players each", WHITE),

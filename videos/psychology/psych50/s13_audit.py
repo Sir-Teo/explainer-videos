@@ -69,7 +69,7 @@ class Audit(VoiceoverScene):
         bb = bars(A.ax, x + 0.18, bad, AUTH, width=0.34)
         labs = VGroup(*[label(a, font_size=13, color=GREY_A).next_to(A.ax.c2p(i + 1, 0), DOWN, buff=0.1)
                         for i, a in enumerate(acts)])
-        key = VGroup(label(r"held", font_size=13, color=GOOD), label(r"failed or retracted", font_size=13, color=AUTH))
+        key = VGroup(label(r"held", font_size=18, color=GOOD), label(r"failed or retracted", font_size=18, color=AUTH))
         key.arrange(RIGHT, buff=0.4).next_to(A, UP, buff=0.2)
         rows = rows_of([
             (r"by act: \ perception, \ learning and cognition (Acts III to VI) held 80\% or more", GOOD),

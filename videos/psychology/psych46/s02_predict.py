@@ -31,16 +31,16 @@ class Predict(VoiceoverScene):
         pairs = ((0, 1), (2, 3), (0, 2), (1, 3), (0, 3), (1, 2))
         rows = VGroup()
         for a, b in pairs:
-            rows.add(VGroup(word_chip(items[a], color=PERSON, font_size=17, width=4.2), label(r"or", font_size=16,
+            rows.add(VGroup(word_chip(items[a], color=PERSON, font_size=21, width=3.4), label(r"or", font_size=20,
                                                                                                color=GREY_B),
-                            word_chip(items[b], color=SYMP, font_size=17, width=4.2)).arrange(RIGHT, buff=0.3))
-        rows.arrange(DOWN, buff=0.22).move_to([-1.6, -0.2, 0])
+                            word_chip(items[b], color=SYMP, font_size=21, width=3.4)).arrange(RIGHT, buff=0.25))
+        rows.arrange(DOWN, buff=0.22).move_to([-2.3, -0.3, 0])
         note = rows_of([
             (r"pick one of each pair, \ quickly", WHITE),
             (r"four options make six pairs; \ count your wins", PERSON),
             (r"if you chose the sea over the city, \ and the city over home, \ did you choose the sea over home?", MODEL),
             (r"on the site: \ twelve comparisons of your own, \ turned into a scale, \ and a decoy", YOU),
-        ], 3.4, 17, 0.3).move_to([4.6, -0.3, 0])
+        ], 3.9, 20, 0.3).move_to([4.25, -0.3, 0])
         with self.voiceover(
             "First, a small version of Thurstone's task. <bookmark mark='a'/> For each pair, pick one, quickly. "
             "<bookmark mark='b'/> Four options make six pairs. Count how often each one won. <bookmark mark='c'/> "

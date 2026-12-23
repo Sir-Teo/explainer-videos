@@ -22,8 +22,8 @@ class Rare(VoiceoverScene):
                                                                                         buff=0.1)
                          for i, p in enumerate(d["prev"])])
         nl = label(r"targets present in", font_size=13, color=GREY_A).next_to(names, DOWN, buff=0.1)
-        key = VGroup(label(r"criterion shifted all the way", font_size=13, color=GREY_B),
-                     label(r"a third of the way, \ like people", font_size=13, color=AUTH)).arrange(RIGHT, buff=0.4)
+        key = VGroup(label(r"criterion shifted all the way", font_size=18, color=GREY_B),
+                     label(r"a third of the way, \ like people", font_size=18, color=AUTH)).arrange(RIGHT, buff=0.4)
         key.next_to(A, UP, buff=0.25)
         rows = rows_of([
             (r"Part 12's row: \ Wolfe, \ Horowitz and Kenner, \ 2005: \ a search for tools in baggage images; \ at low "

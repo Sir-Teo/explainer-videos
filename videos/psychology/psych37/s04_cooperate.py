@@ -60,7 +60,7 @@ class Cooperate(VoiceoverScene):
         noisy = bars(A.ax, xs + 0.18, d["noisy_score"], AUTH, width=0.34)
         lab = VGroup(*[wrapped_label(n, 1.25, 14, GREY_A).next_to(A.ax.c2p(k, 1.5), DOWN, buff=0.12)
                        for k, n in enumerate(names)])
-        key = legend([(CROWD, r"exact moves"), (AUTH, r"5\% of moves flipped")], font_size=14).next_to(A, RIGHT,
+        key = legend([(CROWD, r"exact moves"), (AUTH, r"5\% of moves flipped")], font_size=18).next_to(A, RIGHT,
                                                                                                     buff=0.2)
         best_c = names[int(np.argmax(d["clean_score"]))]
         best_n = names[int(np.argmax(d["noisy_score"]))]

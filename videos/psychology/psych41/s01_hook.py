@@ -84,8 +84,8 @@ class Hook(VoiceoverScene):
         g1 = VGroup(label(r"most people", font_size=18, color=GREY_A), fooled).arrange(DOWN, buff=0.15)
         g2 = VGroup(label(r"many people with schizophrenia", font_size=18, color=GREY_A), notf).arrange(DOWN, buff=0.15)
         VGroup(g1, g2).arrange(DOWN, buff=0.5).move_to([-3.6, 0.0, 0])
-        key = VGroup(VGroup(Dot(color=GOOD), label(r"sees a face", font_size=15, color=GOOD)).arrange(RIGHT, buff=0.1),
-                     VGroup(Dot(color=AUTH), label(r"sees the hollow", font_size=15, color=AUTH)).arrange(RIGHT,
+        key = VGroup(VGroup(Dot(color=GOOD), label(r"sees a face", font_size=18, color=GOOD)).arrange(RIGHT, buff=0.1),
+                     VGroup(Dot(color=AUTH), label(r"sees the hollow", font_size=18, color=AUTH)).arrange(RIGHT,
                                                                                                        buff=0.1))
         key.arrange(RIGHT, buff=0.5).next_to(g2, DOWN, buff=0.35)
         sch = label(r"schematic", font_size=13, color=GREY_B).next_to(key, DOWN, buff=0.15)

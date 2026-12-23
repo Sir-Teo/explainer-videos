@@ -52,7 +52,7 @@ class Measure(VoiceoverScene):
         mids = (np.linspace(-4, 5, 37)[:-1] + np.linspace(-4, 5, 37)[1:]) / 2
         ba = bars(B.ax, mids, d["beh_a"], WEST, width=0.22, opacity=0.6)
         bb = bars(B.ax, mids, d["beh_b"], WORLD, width=0.22, opacity=0.6)
-        key = legend([(WEST, r"culture A"), (WORLD, r"culture B")], font_size=14).move_to([-1.6, 2.3, 0])
+        key = legend([(WEST, r"culture A"), (WORLD, r"culture B")], font_size=18).move_to([-1.6, 2.3, 0])
         rows = rows_of([
             (r"Psyche: \ two cultures, \ B higher than A on a trait by 0.8 standard deviations", WHITE),
             (rf"asked to rate themselves, \ each person compares with the people around them: \ the means are "

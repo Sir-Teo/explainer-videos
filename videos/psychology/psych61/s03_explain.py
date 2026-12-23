@@ -53,9 +53,9 @@ class Explain(VoiceoverScene):
         ceil = DashedLine(A.ax.c2p(-0.3, d["true_r2"]), A.ax.c2p(9.0, d["true_r2"]), color=GOOD, stroke_width=2)
         ci = curve(A.ax, x, d["in"], AUTH, stroke_width=4)
         co = curve(A.ax, x, d["out"], PERSON, stroke_width=4)
-        key = VGroup(label(r"in the sample it was fitted to", font_size=13, color=AUTH),
-                     label(r"on new people", font_size=13, color=PERSON),
-                     label(r"the ceiling", font_size=13, color=GOOD)).arrange(RIGHT, buff=0.35)
+        key = VGroup(label(r"in the sample it was fitted to", font_size=18, color=AUTH),
+                     label(r"on new people", font_size=18, color=PERSON),
+                     label(r"the ceiling", font_size=18, color=GOOD)).arrange(RIGHT, buff=0.35)
         key.next_to(A, UP, buff=0.2)
         k_best = int(d["k"][int(np.argmax(d["out"]))])
         rows = rows_of([

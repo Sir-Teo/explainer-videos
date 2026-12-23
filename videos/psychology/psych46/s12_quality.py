@@ -27,8 +27,8 @@ class Quality(VoiceoverScene):
                  center=[-3.3, 0.3, 0], font_size=13)
         ca = curve(A.ax, d["shares"], d["alpha"], GOOD, stroke_width=4)
         cr = curve(A.ax, d["shares"], d["r"], AUTH, stroke_width=4)
-        key = VGroup(label(r"alpha of one scale", font_size=13, color=GOOD),
-                     label(r"correlation between two scales", font_size=13, color=AUTH)).arrange(RIGHT, buff=0.4)
+        key = VGroup(label(r"alpha of one scale", font_size=18, color=GOOD),
+                     label(r"correlation between two scales", font_size=18, color=AUTH)).arrange(RIGHT, buff=0.4)
         key.next_to(A, UP, buff=0.05)
         rows = rows_of([
             (r"Psyche: \ two six-item scales whose traits correlate 0.3; \ some respondents give the same answer to "
@@ -89,8 +89,8 @@ class Quality(VoiceoverScene):
                  ylabel=r"", center=[-3.3, 0.3, 0], font_size=13)
         cc = curve(A.ax, d["k"], d["caught"], GOOD, stroke_width=4)
         cw = curve(A.ax, d["k"], d["wrong"], AUTH, stroke_width=4)
-        key = VGroup(label(r"random responders caught", font_size=13, color=GOOD),
-                     label(r"attentive people excluded", font_size=13, color=AUTH)).arrange(RIGHT, buff=0.4)
+        key = VGroup(label(r"random responders caught", font_size=18, color=GOOD),
+                     label(r"attentive people excluded", font_size=18, color=AUTH)).arrange(RIGHT, buff=0.4)
         key.next_to(A, UP, buff=0.3)
         rows = rows_of([
             (r"a check on a five-point item: \ a random responder passes by luck one time in five; \ say an attentive "

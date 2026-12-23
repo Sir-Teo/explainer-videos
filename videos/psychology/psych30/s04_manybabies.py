@@ -64,7 +64,7 @@ class ManyBabies(VoiceoverScene):
         pool = Polygon(A.ax.c2p(d["re_lo"], k + 2.5), A.ax.c2p(d["re"], k + 3.2), A.ax.c2p(d["re_hi"], k + 2.5),
                        A.ax.c2p(d["re"], k + 1.8), color=GOOD, fill_color=GOOD, fill_opacity=0.9, stroke_width=0)
         key = legend([(LOOK, r"central fixation"), (MIND, r"eye tracking"), (OBJ, r"head-turn preference")],
-                     font_size=15).move_to(A.ax.c2p(1.45, 20))
+                     font_size=18).move_to(A.ax.c2p(1.45, 20))
         n_inf = num(d["infants"])
         rows = rows_of([
             (rf"the open table: \ {k} estimates from {d['labs']} laboratories, \ {n_inf} infants aged 3 to 15 "

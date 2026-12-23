@@ -35,7 +35,7 @@ class MachinePsych(VoiceoverScene):
         names = VGroup(label(r"published items", font_size=13, color=GREY_A).next_to(A.ax.c2p(1, 0), DOWN, buff=0.1),
                        label(r"reworded", font_size=13, color=GREY_A).next_to(A.ax.c2p(2, 0), DOWN, buff=0.1))
         chance = DashedLine(A.ax.c2p(0.3, 0.25), A.ax.c2p(2.7, 0.25), color=GREY_B, stroke_width=1.5)
-        key = VGroup(label(r"memorizer", font_size=13, color=AUTH), label(r"reasoner", font_size=13, color=GOOD))
+        key = VGroup(label(r"memorizer", font_size=18, color=AUTH), label(r"reasoner", font_size=18, color=GOOD))
         key.arrange(RIGHT, buff=0.4).next_to(A, UP, buff=0.2)
         rows = rows_of([
             (r"Psyche's two test-takers: \ one saw 80\% of the published items in training; \ one reasons, \ "

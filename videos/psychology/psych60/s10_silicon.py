@@ -37,7 +37,7 @@ class Silicon(VoiceoverScene):
                                                                                        buff=0.1)
                          for i, s in enumerate(d["shares"])])
         nl = label(r"share of the population", font_size=13, color=GREY_A).next_to(names, DOWN, buff=0.1)
-        key = VGroup(label(r"people", font_size=13, color=PERSON), label(r"silicon", font_size=13, color=MODEL))
+        key = VGroup(label(r"people", font_size=18, color=PERSON), label(r"silicon", font_size=18, color=MODEL))
         key.arrange(RIGHT, buff=0.4).next_to(A, UP, buff=0.2)
         rows = rows_of([
             (rf"overall means match: \ {d['human_mean']:.2f} against {d['silicon_mean']:.2f}", GOOD),

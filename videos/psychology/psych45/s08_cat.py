@@ -50,7 +50,7 @@ class Cat(VoiceoverScene):
         cat_ = Dot(A.ax.c2p(d["mean_items"], d["cat_rmse"]), radius=0.11, color=GOOD)
         cat_l = label(r"adaptive", font_size=15, color=GOOD).next_to(cat_, DOWN, buff=0.1)
         line = DashedLine(A.ax.c2p(0, d["cat_rmse"]), A.ax.c2p(62, d["cat_rmse"]), color=GOOD, stroke_width=1.5)
-        key = VGroup(label(r"best fixed form", font_size=14, color=SYMP), label(r"random fixed form", font_size=14,
+        key = VGroup(label(r"best fixed form", font_size=18, color=SYMP), label(r"random fixed form", font_size=18,
                                                                                  color=GREY_B)).arrange(RIGHT, buff=0.4)
         key.next_to(A, UP, buff=0.05)
         k_match = int(d["lengths"][np.argmax(d["fixed_best"] <= d["cat_rmse"] + 0.002)])

@@ -32,8 +32,8 @@ class Hier(VoiceoverScene):
                                  max_tip_length_to_length_ratio=0.25),
                            Dot(A.ax.c2p(float(d["true"][i]), y), radius=0.04, color=YOU)))
         mu = DashedLine(A.ax.c2p(d["mu"], 0), A.ax.c2p(d["mu"], 3.2), color=GREY_B, stroke_width=1.5)
-        key = VGroup(label(r"each alone", font_size=13, color=AUTH), label(r"as a population", font_size=13, color=MODEL),
-                     label(r"truth", font_size=13, color=YOU)).arrange(RIGHT, buff=0.4).next_to(A, UP, buff=0.05)
+        key = VGroup(label(r"each alone", font_size=18, color=AUTH), label(r"as a population", font_size=18, color=MODEL),
+                     label(r"truth", font_size=18, color=YOU)).arrange(RIGHT, buff=0.4).next_to(A, UP, buff=0.05)
         rows = rows_of([
             (r"Psyche: \ 30 people, \ 60 trials each, \ learning rates that differ around a population average", WHITE),
             (r"fitted alone, \ each estimate is noisy, \ and some run off to the bounds", AUTH),
@@ -72,8 +72,8 @@ class Hier(VoiceoverScene):
                  ylabel=r"error in each learning rate", center=[-3.3, 0.3, 0], font_size=12)
         cm = curve(A.ax, d["trials"], d["ml"], AUTH, stroke_width=4)
         ce = curve(A.ax, d["trials"], d["eb"], GOOD, stroke_width=4)
-        key = VGroup(label(r"each person alone", font_size=13, color=AUTH),
-                     label(r"people as a population", font_size=13, color=GOOD)).arrange(RIGHT, buff=0.4)
+        key = VGroup(label(r"each person alone", font_size=18, color=AUTH),
+                     label(r"people as a population", font_size=18, color=GOOD)).arrange(RIGHT, buff=0.4)
         key.next_to(A, UP, buff=0.25)
         rows = rows_of([
             (r"40 people, \ four simulated groups at each length (logit scale)", WHITE),

@@ -54,9 +54,9 @@ class Decoding(VoiceoverScene):
         chance = DashedLine(A.ax.c2p(0.3, 0.5), A.ax.c2p(6.7, 0.5), color=GREY_B, stroke_width=1.5)
         grp = VGroup(label(r"pure noise", font_size=15, color=WHITE).next_to(A.ax.c2p(2, 0.4), DOWN, buff=0.45),
                      label(r"a weak signal", font_size=15, color=WHITE).next_to(A.ax.c2p(5.6, 0.4), DOWN, buff=0.45))
-        key = VGroup(label(r"all voxels", font_size=13, color=GREY_B), label(r"selected inside each fold", font_size=13,
+        key = VGroup(label(r"all voxels", font_size=18, color=GREY_B), label(r"selected inside each fold", font_size=18,
                                                                            color=GOOD),
-                     label(r"selected on all the data first", font_size=13, color=AUTH)).arrange(RIGHT, buff=0.3)
+                     label(r"selected on all the data first", font_size=18, color=AUTH)).arrange(RIGHT, buff=0.3)
         key.next_to(A, UP, buff=0.25)
         rows = rows_of([
             (r"two categories, \ 40 trials each, \ 1,000 voxels; \ a nearest-centroid decoder, \ five-fold "

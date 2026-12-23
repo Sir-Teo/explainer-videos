@@ -17,8 +17,8 @@ class Bjork(VoiceoverScene):
                  ylabel=r"recall, \ if tested now", center=[-3.3, 0.3, 0], font_size=12)
         cm = curve(A.ax, d["days"], d["massed"], AUTH, stroke_width=4)
         cf = curve(A.ax, d["days"], d["fixed"], GOOD, stroke_width=4)
-        key = VGroup(label(r"four reviews crammed on day 0", font_size=13, color=AUTH),
-                     label(r"four reviews a week apart", font_size=13, color=GOOD)).arrange(RIGHT, buff=0.4)
+        key = VGroup(label(r"four reviews crammed on day 0", font_size=18, color=AUTH),
+                     label(r"four reviews a week apart", font_size=18, color=GOOD)).arrange(RIGHT, buff=0.4)
         key.next_to(A, UP, buff=0.2)
         k5, k60 = int(np.argmin(np.abs(d["days"] - 5))), len(d["days"]) - 1
         rows = rows_of([

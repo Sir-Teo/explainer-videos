@@ -32,9 +32,9 @@ class Power(VoiceoverScene):
         for n, c in ((47, AUTH), (200, PERSON), (1000, GOOD)):
             pw = np.array([C.power2(x, n, n) for x in d])
             curves.add(curve(A.ax, d, pw, c, stroke_width=3))
-        key = VGroup(label(r"23 and 24 per group (the study the protocol followed)", font_size=12, color=AUTH),
-                     label(r"200 per group", font_size=12, color=PERSON),
-                     label(r"1{,}000 per group", font_size=12, color=GOOD)).arrange(DOWN, aligned_edge=LEFT, buff=0.08)
+        key = VGroup(label(r"23 and 24 per group (the study the protocol followed)", font_size=18, color=AUTH),
+                     label(r"200 per group", font_size=18, color=PERSON),
+                     label(r"1{,}000 per group", font_size=18, color=GOOD)).arrange(DOWN, aligned_edge=LEFT, buff=0.08)
         key.next_to(A, DOWN, buff=0.3)
         rows = rows_of([
             (r"Lakens, \ 2022: \ justify the sample size by the smallest effect that would matter, \ not by the effect "
@@ -93,9 +93,9 @@ class Power(VoiceoverScene):
         c1 = curve(A.ax, d["d"], d["orig"], AUTH, stroke_width=4)
         c2 = curve(A.ax, d["d"], d["pooled"], MODEL, stroke_width=4)
         c3 = curve(A.ax, d["d"], d["big"], GOOD, stroke_width=4)
-        key = VGroup(label(r"original, \ 23 and 24", font_size=13, color=AUTH),
-                     label(rf"23 labs pooled, \ about {num(d['n_pool'])} per group", font_size=13, color=MODEL),
-                     label(r"2{,}600 per group", font_size=13, color=GOOD)).arrange(RIGHT, buff=0.3)
+        key = VGroup(label(r"original, \ 23 and 24", font_size=18, color=AUTH),
+                     label(rf"23 labs pooled, \ about {num(d['n_pool'])} per group", font_size=18, color=MODEL),
+                     label(r"2{,}600 per group", font_size=18, color=GOOD)).arrange(RIGHT, buff=0.3)
         key.next_to(A, UP, buff=0.3)
         rows = rows_of([
             (rf"the original study had {100 * p['ed_power_orig']:.0f}\% power for $d = 0.2$, \ and needed $d$ near "

@@ -32,8 +32,8 @@ class Review(VoiceoverScene):
         names = VGroup(*[label(rf"{t:.2f}", font_size=13, color=GREY_A).next_to(A.ax.c2p(i + 1, 0), DOWN, buff=0.1)
                          for i, t in enumerate(tr)])
         nl = label(r"true reliability", font_size=13, color=GREY_A).next_to(names, DOWN, buff=0.1)
-        key = VGroup(label(r"H1 supported", font_size=13, color=AUTH), label(r"inconclusive", font_size=13, color=GREY_B),
-                     label(r"H1 refuted", font_size=13, color=GOOD)).arrange(RIGHT, buff=0.35)
+        key = VGroup(label(r"H1 supported", font_size=18, color=AUTH), label(r"inconclusive", font_size=18, color=GREY_B),
+                     label(r"H1 refuted", font_size=18, color=GOOD)).arrange(RIGHT, buff=0.35)
         key.next_to(A, UP, buff=0.2)
         rows = rows_of([
             (r"54 simulated people, \ 200 simulated studies at each true reliability, \ the registered rule applied",

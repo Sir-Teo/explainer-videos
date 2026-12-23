@@ -65,9 +65,9 @@ class Trust(VoiceoverScene):
         ch = curve(A.ax, th, d["hit"], PERSON, stroke_width=4)
         cp = curve(A.ax, th, d["ppv"], AUTH, stroke_width=4)
         cc = curve(A.ax, th, d["caught"], GOOD, stroke_width=4)
-        key = VGroup(label(r"events alarmed", font_size=13, color=PERSON), label(r"alarms that are real", font_size=13,
+        key = VGroup(label(r"events alarmed", font_size=18, color=PERSON), label(r"alarms that are real", font_size=18,
                                                                                    color=AUTH),
-                     label(r"events answered", font_size=13, color=GOOD)).arrange(RIGHT, buff=0.3)
+                     label(r"events answered", font_size=18, color=GOOD)).arrange(RIGHT, buff=0.3)
         key.next_to(A, UP, buff=0.2)
         k1 = int(np.argmin(np.abs(th - 1.0)))
         best = float(d["best"])

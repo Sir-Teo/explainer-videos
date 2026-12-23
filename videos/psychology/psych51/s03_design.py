@@ -70,8 +70,8 @@ class Design(VoiceoverScene):
                  ylabel=r"reaction time (s)", center=[-3.3, 0.3, 0], font_size=12)
         cc = curve(A.ax, d["n"], d["compatible"], GOOD, stroke_width=4)
         ci = curve(A.ax, d["n"], d["incompatible"], AUTH, stroke_width=4)
-        key = VGroup(label(r"compatible mapping", font_size=13, color=GOOD),
-                     label(r"incompatible mapping", font_size=13, color=AUTH)).arrange(RIGHT, buff=0.4)
+        key = VGroup(label(r"compatible mapping", font_size=18, color=GOOD),
+                     label(r"incompatible mapping", font_size=18, color=AUTH)).arrange(RIGHT, buff=0.4)
         key.next_to(A, UP, buff=0.25)
         rows = rows_of([
             (r"the Hick-Hyman law: \ reaction time grows with the log of the number of equally likely choices", WHITE),

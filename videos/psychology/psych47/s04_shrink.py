@@ -30,8 +30,8 @@ class Shrink(VoiceoverScene):
                                    stroke_width=2, max_tip_length_to_length_ratio=0.25),
                              Dot(A.ax.c2p(d["true"][i], y), radius=0.04, color=YOU)))
         mean = DashedLine(A.ax.c2p(d["beta"][1], 0), A.ax.c2p(d["beta"][1], 4), color=GREY_B, stroke_width=1.5)
-        key = VGroup(label(r"own line", font_size=13, color=AUTH), label(r"multilevel", font_size=13, color=MODEL),
-                     label(r"truth", font_size=13, color=YOU)).arrange(RIGHT, buff=0.4).next_to(A, UP, buff=0.05)
+        key = VGroup(label(r"own line", font_size=18, color=AUTH), label(r"multilevel", font_size=18, color=MODEL),
+                     label(r"truth", font_size=18, color=YOU)).arrange(RIGHT, buff=0.4).next_to(A, UP, buff=0.05)
         rows = rows_of([
             (r"Psyche: \ 40 people, \ 15 noisy observations each, \ slopes that truly differ (SD 0.3)", WHITE),
             (r"each person's own regression is unbiased but noisy; \ the multilevel model pulls each slope toward the "

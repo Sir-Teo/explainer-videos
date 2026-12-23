@@ -130,7 +130,7 @@ class Field(VoiceoverScene):
         co = curve(A.ax, d["delays"], d["err_old"], B_COL, 4)
         ca = curve(A.ax, d["delays"], d["acc_young"], GREY_B, 2)
         key = legend([(A_COL, r"younger field"), (B_COL, r"older field"), (GREY_B, r"younger: \ correct on A trials")],
-                     font_size=15).move_to(A.ax.c2p(7.0, 0.85))
+                     font_size=18).move_to(A.ax.c2p(7.0, 0.85))
         na = d["n_a"]
         rows = rows_of([
             (r"no delay: \ no error; \ a delay of two or three seconds: \ almost every younger field errs", A_COL),

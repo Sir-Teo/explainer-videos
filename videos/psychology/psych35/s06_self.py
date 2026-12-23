@@ -101,7 +101,7 @@ class Self(VoiceoverScene):
                     label(r"thought 62nd", font_size=16, color=AUTH).next_to(A.ax.c2p(1, 62), UP, buff=0.1),
                     Dot(A.ax.c2p(1, 12), radius=0.1, color=GOOD),
                     label(r"scored 12th", font_size=16, color=GOOD).next_to(A.ax.c2p(1, 12), RIGHT, buff=0.1))
-        key = legend([(GOOD, r"actual percentile"), (AUTH, r"self-estimate")], font_size=15).move_to(A.ax.c2p(3.4, 15))
+        key = legend([(GOOD, r"actual percentile"), (AUTH, r"self-estimate")], font_size=18).move_to(A.ax.c2p(3.4, 15))
         rows = rows_of([
             (r"Kruger and Dunning, \ 1999: \ students took tests of humour, \ grammar and logic, \ and estimated "
              r"their percentile", WHITE),
@@ -136,7 +136,7 @@ class Self(VoiceoverScene):
         noisy = VGroup(curve(A.ax, qs, d["noisy"], AUTH, stroke_width=4), scatter(A.ax, qs, d["noisy"], AUTH, radius=0.07))
         rand = curve(A.ax, qs, d["random"], GREY_B, stroke_width=2)
         key = legend([(GOOD, r"actual"), (AUTH, r"self-estimate: \ $r = 0.3$, \ +15 points"),
-                      (GREY_B, r"self-estimate: \ pure noise")], font_size=14).move_to(A.ax.c2p(3.3, 18))
+                      (GREY_B, r"self-estimate: \ pure noise")], font_size=18).move_to(A.ax.c2p(3.3, 18))
         rows = rows_of([
             (r"Psyche: \ 4{,}000 people whose self-estimates correlate only 0.3 with their scores, \ and who all add "
              r"15 points of better-than-average", MODEL),

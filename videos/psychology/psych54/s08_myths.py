@@ -17,8 +17,8 @@ class Myths(VoiceoverScene):
                        Line(A.ax.c2p(0.7, 0.8), A.ax.c2p(2.3, 0.3), color=MODEL, stroke_width=4))
         lab = VGroup(label(r"taught visually", font_size=13, color=GREY_A).next_to(A.ax.c2p(0.7, 0), DOWN, buff=0.12),
                      label(r"taught verbally", font_size=13, color=GREY_A).next_to(A.ax.c2p(2.3, 0), DOWN, buff=0.12))
-        key = VGroup(label(r"``visual learners''", font_size=13, color=MODEL),
-                     label(r"``verbal learners''", font_size=13, color=PERSON)).arrange(RIGHT, buff=0.3)
+        key = VGroup(label(r"``visual learners''", font_size=18, color=MODEL),
+                     label(r"``verbal learners''", font_size=18, color=PERSON)).arrange(RIGHT, buff=0.3)
         key.next_to(A, UP, buff=0.2)
         rows = rows_of([
             (r"the meshing hypothesis: \ teaching matched to a learner's preferred style improves learning", WHITE),

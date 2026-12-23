@@ -8,7 +8,8 @@ def option_plot(center, opts, colors, names, x_length=4.0, y_length=3.0):
              xfmt=lambda v: f"{v:.0f}", yfmt=lambda v: f"{v:.0f}", xlabel=r"quality", ylabel=r"value for money",
              center=center, font_size=12)
     dots = VGroup(*[Dot(A.ax.c2p(*o), radius=0.1, color=c) for o, c in zip(opts, colors)])
-    labs = VGroup(*[label(n, font_size=14, color=c).next_to(d, UR, buff=0.05) for n, c, d in zip(names, colors, dots)])
+    labs = VGroup(*[label(n, font_size=20, color=c).next_to(d, UR if len(n) == 1 else DOWN, buff=0.08)
+                    for n, c, d in zip(names, colors, dots)])
     return A, dots, labs
 
 
@@ -36,7 +37,7 @@ class Context(VoiceoverScene):
         b2 = bars(A.ax, xs + 0.17, d["truth3"], [GOOD] * 3, width=0.3)
         names = VGroup(*[label(t, font_size=14, color=GREY_A).next_to(A.ax.c2p(i + 1, 0), DOWN, buff=0.12)
                          for i, t in enumerate((r"car", r"red bus", r"blue bus"))])
-        key = VGroup(label(r"logit", font_size=13, color=AUTH), label(r"two identical buses", font_size=13,
+        key = VGroup(label(r"logit", font_size=18, color=AUTH), label(r"two identical buses", font_size=18,
                                                                       color=GOOD)).arrange(RIGHT, buff=0.4)
         key.next_to(A, UP, buff=0.05)
         rows = rows_of([
@@ -69,12 +70,12 @@ class Context(VoiceoverScene):
 
     def decoy(self):
         head = heading(r"Decoys and compromises")
-        A1, d1, l1 = option_plot([-4.6, 0.4, 0], [[6, 4], [4, 6], [5.5, 3.5]], [PERSON, SYMP, GREY_B],
+        A1, d1, l1 = option_plot([-4.6, 0.95, 0], [[6, 4], [4, 6], [5.2, 3.0]], [PERSON, SYMP, GREY_B],
                                  [r"A", r"B", r"decoy"], 3.6, 2.8)
-        A2, d2, l2 = option_plot([-0.6, 0.4, 0], [[6, 4], [4, 6], [8, 2]], [PERSON, SYMP, GREY_B],
+        A2, d2, l2 = option_plot([-0.2, 0.95, 0], [[6, 4], [4, 6], [8, 2]], [PERSON, SYMP, GREY_B],
                                  [r"A", r"B", r"extreme"], 3.6, 2.8)
-        t1 = label(r"attraction", font_size=17, color=PERSON).next_to(A1, UP, buff=0.1)
-        t2 = label(r"compromise", font_size=17, color=PERSON).next_to(A2, UP, buff=0.1)
+        t1 = label(r"attraction", font_size=22, color=PERSON).next_to(A1, UP, buff=0.1)
+        t2 = label(r"compromise", font_size=22, color=PERSON).next_to(A2, UP, buff=0.1)
         rows = rows_of([
             (r"Huber, \ Payne and Puto, \ 1982: \ a decoy slightly worse than A on both attributes raises A's share; "
              r"\ no one picks the decoy, \ yet it matters", PERSON),
@@ -82,10 +83,10 @@ class Context(VoiceoverScene):
              MODEL),
             (r"Tversky, \ 1972: \ a new option takes most from the options it resembles: \ the similarity effect", SYMP),
             (r"each breaks Luce's axiom: \ the menu changes the odds between the same two options", AUTH),
-        ], 12.4, 19, 0.3).move_to([0, -2.3, 0])
+        ], 12.4, 19, 0.24).move_to([0, -2.4, 0])
         rows.shift(RIGHT * 0)
-        side = wrapped_label(r"two attributes, \ more is better; \ A and B trade one off against the other", 3.4, 16,
-                             GREY_A).move_to([4.9, 0.6, 0])
+        side = wrapped_label(r"two attributes, \ more is better; \ A and B trade one off against the other", 3.4, 20,
+                             GREY_A).move_to([4.9, 0.95, 0])
         tag = published_tag(r"Huber, Payne \& Puto (1982); \ Simonson (1989); \ Tversky (1972)")
         with self.voiceover(
             "Menus also bend preferences in ways that similarity can't explain. Take two options, A and B, each better "

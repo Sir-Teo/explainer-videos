@@ -42,7 +42,7 @@ class Sequential(VoiceoverScene):
                    stroke_width=4)
         ps = Dot(A.ax.c2p(d["s_point"][0], d["s_point"][1]), radius=0.09, color=GOOD)
         pq = Dot(A.ax.c2p(d["q_point"][0], d["q_point"][1]), radius=0.09, color=AUTH)
-        key = VGroup(label(r"simultaneous", font_size=13, color=GOOD), label(r"sequential", font_size=13, color=AUTH))
+        key = VGroup(label(r"simultaneous", font_size=18, color=GOOD), label(r"sequential", font_size=18, color=AUTH))
         key.arrange(RIGHT, buff=0.4).next_to(A, UP, buff=0.2)
         rows = rows_of([
             (rf"two typical operating points: \ simultaneous with diagnosticity {d['s_point'][2]:.1f}; \ sequential, \ "

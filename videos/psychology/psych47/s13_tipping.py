@@ -113,8 +113,8 @@ class Tipping(VoiceoverScene):
                  ylabel=r"", center=[-3.3, 0.3, 0], font_size=13)
         ch = curve(A.ax, d["window"], d["hit"], GOOD, stroke_width=4)
         cf = curve(A.ax, d["window"], d["false_alarm"], AUTH, stroke_width=4)
-        key = VGroup(label(r"warnings before a tip", font_size=13, color=GOOD),
-                     label(r"false alarms", font_size=13, color=AUTH)).arrange(RIGHT, buff=0.4)
+        key = VGroup(label(r"warnings before a tip", font_size=18, color=GOOD),
+                     label(r"false alarms", font_size=18, color=AUTH)).arrange(RIGHT, buff=0.4)
         key.next_to(A, UP, buff=0.3)
         rows = rows_of([
             (r"a fresh set of 60 lives that tip and 60 that never do; \ only the width of the rolling window changes", WHITE),

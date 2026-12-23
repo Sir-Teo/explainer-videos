@@ -35,8 +35,8 @@ class Utility(VoiceoverScene):
         b2 = bars(A.ax, xs + 0.17, d["logit"], [MODEL] * 3, width=0.3)
         names = VGroup(*[label(rf"$V = {v:g}$", font_size=13, color=GREY_A).next_to(A.ax.c2p(i + 1, 0), DOWN, buff=0.1)
                          for i, v in enumerate(d["V"])])
-        key = VGroup(label(r"400{,}000 simulated choices", font_size=12, color=PERSON),
-                     label(r"logit formula", font_size=12, color=MODEL)).arrange(RIGHT, buff=0.3).next_to(A, UP, buff=0.05)
+        key = VGroup(label(r"400{,}000 simulated choices", font_size=18, color=PERSON),
+                     label(r"logit formula", font_size=18, color=MODEL)).arrange(RIGHT, buff=0.3).next_to(A, UP, buff=0.05)
         rows = rows_of([
             (r"each option's utility is a systematic part, \ from its attributes, \ plus a random part", WHITE),
             (r"if the random parts are independent Gumbel (the law of the largest of many shocks), \ the chance of "

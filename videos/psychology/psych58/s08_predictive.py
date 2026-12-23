@@ -40,9 +40,9 @@ class Predictive(VoiceoverScene):
         ce = curve(A.ax, t, d["exp_e0"], GOOD, stroke_width=4)
         cs = curve(A.ax, t, d["sur_e0"], AUTH, stroke_width=4)
         cp = curve(A.ax, t, d["sur_e1"], MODEL, stroke_width=3)
-        key = VGroup(label(r"expected input", font_size=13, color=GOOD),
-                     label(r"surprising input", font_size=13, color=AUTH),
-                     label(r"its prior error", font_size=13, color=MODEL)).arrange(RIGHT, buff=0.35)
+        key = VGroup(label(r"expected input", font_size=18, color=GOOD),
+                     label(r"surprising input", font_size=18, color=AUTH),
+                     label(r"its prior error", font_size=18, color=MODEL)).arrange(RIGHT, buff=0.35)
         key.next_to(A, UP, buff=0.2)
         rows = rows_of([
             (r"Psyche's two-level network: \ 16 inputs, \ 4 causes, \ a prior on the causes", WHITE),

@@ -29,7 +29,7 @@ class Punishment(VoiceoverScene):
         r = np.arange(1, 11)
         plain = curve(A.ax, r, d["plain"], CROWD)
         pun = curve(A.ax, r, d["punish"], GOOD)
-        key = legend([(CROWD, r"no punishment"), (GOOD, r"punishment allowed")], font_size=15).move_to(
+        key = legend([(CROWD, r"no punishment"), (GOOD, r"punishment allowed")], font_size=18).move_to(
             A.ax.c2p(6.5, 0.9))
         rows = rows_of([
             (r"Psyche: \ 200 groups of four; \ most players are conditional cooperators, \ who give a little less "

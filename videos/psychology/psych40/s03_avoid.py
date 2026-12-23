@@ -68,7 +68,7 @@ class Avoid(VoiceoverScene):
         av = np.asarray(d["avoided"], bool)
         ticks = VGroup(*[Line(A.ax.c2p(i, -0.02), A.ax.c2p(i, 0.05), color=PERSON, stroke_width=2)
                          for i in range(n) if av[i]])
-        key = legend([(PERSON, r"avoidance allowed"), (GOOD, r"exposure, \ no escape")], font_size=14).move_to(
+        key = legend([(PERSON, r"avoidance allowed"), (GOOD, r"exposure, \ no escape")], font_size=18).move_to(
             A.ax.c2p(62, 0.85))
         rows = rows_of([
             (r"Psyche: \ a Rescorla-Wagner learner gets 20 signal-shock pairings, \ then 60 trials with no shock", WHITE),

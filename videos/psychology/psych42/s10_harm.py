@@ -73,7 +73,7 @@ class Harm(VoiceoverScene):
                 b.add(bars(A.ax, [x], [d[f"{a}_{k}"]], col, width=0.3))
         names = VGroup(wrapped_label(r"no treatment", 1.6, 13, GREY_A).next_to(A.ax.c2p(1, 0), DOWN, buff=0.15),
                        wrapped_label(r"a therapy that harms", 1.6, 13, AUTH).next_to(A.ax.c2p(2, 0), DOWN, buff=0.15))
-        key = VGroup(label(r"recovered", font_size=12, color=GOOD), label(r"deteriorated", font_size=12, color=AUTH))
+        key = VGroup(label(r"recovered", font_size=18, color=GOOD), label(r"deteriorated", font_size=18, color=AUTH))
         key.arrange(RIGHT, buff=0.4).next_to(names, DOWN, buff=0.2)
         rows = rows_of([
             (r"Psyche: \ a therapy that leaves people 3 points worse than no treatment", WHITE),

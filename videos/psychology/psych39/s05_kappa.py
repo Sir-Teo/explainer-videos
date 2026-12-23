@@ -120,7 +120,7 @@ class Kappa(VoiceoverScene):
         k1 = curve(A.ax, d["noise"], d["kappa"], SYMP, stroke_width=4)
         k2 = curve(A.ax, d["noise"], d["validity"], GOOD, stroke_width=4)
         key = legend([(SYMP, r"clinician with clinician"), (GOOD, r"clinician with the truth")],
-                     font_size=14).move_to(A.ax.c2p(1.75, 0.85))
+                     font_size=18).move_to(A.ax.c2p(1.75, 0.85))
         i3 = int(np.argmin(np.abs(d["kappa"] - 0.3)))
         dot = Dot(A.ax.c2p(d["noise"][i3], d["kappa"][i3]), radius=0.08, color=AUTH)
         rows = rows_of([

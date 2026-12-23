@@ -27,7 +27,7 @@ class System(VoiceoverScene):
                  xlabel=r"level", ylabel=r"the other group's share", center=[-3.2, -0.3, 0], font_size=15)
         lv = np.arange(1, 9)
         cs = VGroup(*[curve(A.ax, lv, d[k], c) for k, c in (("a05", IN), ("a10", PERSON), ("a20", OUTG))])
-        key = legend([(IN, r"advantage 0.05 SD"), (PERSON, r"0.1 SD"), (OUTG, r"0.2 SD")], font_size=14).move_to(
+        key = legend([(IN, r"advantage 0.05 SD"), (PERSON, r"0.1 SD"), (OUTG, r"0.2 SD")], font_size=18).move_to(
             A.ax.c2p(2.6, 0.27))
         rows = rows_of([
             (r"Psyche's ladder: \ at each of eight levels, \ everyone is scored afresh and the top half moves up; "

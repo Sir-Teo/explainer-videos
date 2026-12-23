@@ -62,8 +62,8 @@ class Forensics(VoiceoverScene):
         c2 = np.bincount(s2, minlength=8)[1:]
         b1 = bars(A.ax, np.arange(1, 8) - 0.18, c1, MODEL, width=0.34)
         b2 = bars(A.ax, np.arange(1, 8) + 0.18, c2, PERSON, width=0.34)
-        key = VGroup(label(r"mean 3.50, \ SD 1.50", font_size=13, color=MODEL),
-                     label(r"mean 3.50, \ SD 1.00", font_size=13, color=PERSON)).arrange(RIGHT, buff=0.4)
+        key = VGroup(label(r"mean 3.50, \ SD 1.50", font_size=18, color=MODEL),
+                     label(r"mean 3.50, \ SD 1.00", font_size=18, color=PERSON)).arrange(RIGHT, buff=0.4)
         key.next_to(A, UP, buff=0.2)
         rows = rows_of([
             (r"Heathers and colleagues, \ 2018: \ from a reported mean, \ SD, \ sample size and scale, \ search for "

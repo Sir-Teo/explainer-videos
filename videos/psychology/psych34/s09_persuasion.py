@@ -76,7 +76,7 @@ class Persuasion(VoiceoverScene):
                            label(r"strong", font_size=14, color=GREY_A).next_to(A.ax.c2p(1, 0), DOWN, buff=0.15))
             t = wrapped_label(title, 3.8, 17, WHITE).next_to(A, UP, buff=0.15)
             panels.add(VGroup(A, lines, names, t))
-        key = legend([(AUTH, r"a non-expert source"), (GOOD, r"an expert source")], font_size=15)
+        key = legend([(AUTH, r"a non-expert source"), (GOOD, r"an expert source")], font_size=18)
         key.next_to(panels, DOWN, buff=0.35)
         rows = rows_of([
             (r"Petty, \ Cacioppo and Goldman, \ 1981: \ students read a case for a senior exam, \ with strong or weak "

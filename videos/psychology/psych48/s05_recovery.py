@@ -64,8 +64,8 @@ class Recovery(VoiceoverScene):
                  ylabel=r"recovery: \ $r$(true, \ fitted)", center=[-3.3, 0.3, 0], font_size=12)
         ca = curve(A.ax, d["trials"], d["r_alpha"], MODEL, stroke_width=4)
         cb = curve(A.ax, d["trials"], d["r_beta"], PERSON, stroke_width=4)
-        key = VGroup(label(r"learning rate", font_size=13, color=MODEL),
-                     label(r"inverse temperature", font_size=13, color=PERSON)).arrange(RIGHT, buff=0.4)
+        key = VGroup(label(r"learning rate", font_size=18, color=MODEL),
+                     label(r"inverse temperature", font_size=18, color=PERSON)).arrange(RIGHT, buff=0.4)
         key.next_to(A, UP, buff=0.25)
         rows = rows_of([
             (r"the same recovery study at 50, \ 100, \ 200 and 400 trials per learner (72 learners each)", WHITE),

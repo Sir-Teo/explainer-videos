@@ -37,7 +37,7 @@ class Rate(VoiceoverScene):
         dist = np.asarray(d["distance"])
         cols = [AUTH, PERSON, GOOD]
         cs = [curve(A.ax, dist[:13], d["gradients"][i][:13], cols[i], stroke_width=4) for i in range(3)]
-        key = VGroup(*[label(rf"{r_:.1f} bits", font_size=13, color=c) for r_, c in zip(d["rates"], cols)])
+        key = VGroup(*[label(rf"{r_:.1f} bits", font_size=18, color=c) for r_, c in zip(d["rates"], cols)])
         key.arrange(RIGHT, buff=0.4).next_to(A, UP, buff=0.2)
         rows = rows_of([
             (r"Part 22: \ Shepard, \ 1987: \ across species and stimuli, \ generalization falls off roughly "

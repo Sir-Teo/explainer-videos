@@ -107,8 +107,8 @@ class Trial(VoiceoverScene):
             dots.add(Dot(A.ax.c2p(float(np.clip(x, -1.15, 1.15)), i + 0.5), radius=0.045,
                          color=GOOD if l > 0 else SYMP))
         zero = DashedLine(A.ax.c2p(0, 0), A.ax.c2p(0, 61), color=GREY_B, stroke_width=1.5)
-        key = VGroup(label(r"team loyal to A", font_size=13, color=GOOD),
-                     label(r"team loyal to B", font_size=13, color=SYMP)).arrange(RIGHT, buff=0.5).next_to(A, DOWN, buff=0.3)
+        key = VGroup(label(r"team loyal to A", font_size=18, color=GOOD),
+                     label(r"team loyal to B", font_size=18, color=SYMP)).arrange(RIGHT, buff=0.5).next_to(A, DOWN, buff=0.3)
         rows = rows_of([
             (r"Psyche: \ 60 trials comparing two equally good therapies; \ each team's loyalty adds a little to its "
              r"own side's result", WHITE),

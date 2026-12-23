@@ -80,7 +80,7 @@ class Couples(VoiceoverScene):
         bl = label(r"always guess ``stays married''", font_size=14, color=GREY_A).next_to(A.ax.c2p(d["base"], 1.0),
                                                                                        UP, buff=0.08)
         key = legend([(AUTH, r"on the couples it was fitted to"), (CROWD, r"on couples it has not seen")],
-                     font_size=14).move_to(A.ax.c2p(0.4, 0.8))
+                     font_size=18).move_to(A.ax.c2p(0.4, 0.8))
         rows = rows_of([
             (r"Psyche: \ 56 couples, \ 30 measured variables, \ only one weakly related to divorce; \ a classifier is "
              r"fitted, \ 200 times over", WHITE),

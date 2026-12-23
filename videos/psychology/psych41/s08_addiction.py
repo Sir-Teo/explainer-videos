@@ -49,8 +49,8 @@ class Addiction(VoiceoverScene):
         t = np.linspace(0, 10, 200)
         want = curve(A.ax, t, 0.2 + 0.75 * (1 - np.exp(-t / 3)), AUTH, stroke_width=3)
         like = curve(A.ax, t, 0.8 * np.exp(-t / 6) + 0.15, GOOD, stroke_width=3)
-        key = VGroup(label(r"wanting: \ craving set off by cues", font_size=14, color=AUTH),
-                     label(r"liking: \ the pleasure of the drug", font_size=14, color=GOOD)).arrange(
+        key = VGroup(label(r"wanting: \ craving set off by cues", font_size=18, color=AUTH),
+                     label(r"liking: \ the pleasure of the drug", font_size=18, color=GOOD)).arrange(
             DOWN, aligned_edge=LEFT, buff=0.1).next_to(A, DOWN, buff=0.3)
         lm = label(r"schematic", font_size=13, color=GREY_B).next_to(key, DOWN, buff=0.12)
         rows = rows_of([
@@ -86,8 +86,8 @@ class Addiction(VoiceoverScene):
         steep = curve(A.ax, d["delay"], d["v5"], AUTH, stroke_width=3)
         fifty = DashedLine(A.ax.c2p(0, 50), A.ax.c2p(365, 50), color=GREY_B, stroke_width=1.5)
         f_l = label(r"50 now", font_size=12, color=GREY_B).next_to(A.ax.c2p(365, 50), UP, buff=0.05)
-        key = VGroup(label(r"$k = 0.01$ per day", font_size=14, color=GOOD),
-                     label(r"$k = 0.05$ per day", font_size=14, color=AUTH)).arrange(DOWN, aligned_edge=LEFT,
+        key = VGroup(label(r"$k = 0.01$ per day", font_size=18, color=GOOD),
+                     label(r"$k = 0.05$ per day", font_size=18, color=AUTH)).arrange(DOWN, aligned_edge=LEFT,
                                                                                     buff=0.1).next_to(A, DOWN, buff=0.3)
         eq = MathTex(r"V = \frac{A}{1 + kD}", font_size=34, color=MODEL).next_to(key, RIGHT, buff=0.7)
         rows = rows_of([

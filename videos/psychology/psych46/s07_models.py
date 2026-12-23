@@ -67,8 +67,8 @@ class Models(VoiceoverScene):
         c2 = VGroup(*[Dot(A.ax.c2p(x, y), radius=0.07, color=MODEL) for x, y in zip(d["steps_grid"], d["comp_by_steps"])])
         l1 = curve(A.ax, d["steps_grid"], d["decoy_by_steps"], GOOD, stroke_width=2)
         l2 = curve(A.ax, d["steps_grid"], d["comp_by_steps"], MODEL, stroke_width=2)
-        key = VGroup(label(r"with a decoy for A", font_size=13, color=GOOD),
-                     label(r"A in the middle", font_size=13, color=MODEL)).arrange(RIGHT, buff=0.4).next_to(A, UP, buff=0.05)
+        key = VGroup(label(r"with a decoy for A", font_size=18, color=GOOD),
+                     label(r"A in the middle", font_size=18, color=MODEL)).arrange(RIGHT, buff=0.4).next_to(A, UP, buff=0.05)
         rows = rows_of([
             (r"in the model, \ both effects grow with deliberation: \ more comparisons, \ more chances for the menu "
              r"to act", WHITE),

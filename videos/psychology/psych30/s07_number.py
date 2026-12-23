@@ -94,7 +94,7 @@ class Number(VoiceoverScene):
         cvs = VGroup(*[curve(A.ax, d["ratio"], d[f"p{i}"], AGE_COL[i], 3) for i in range(4)])
         ref = DashedLine(A.ax.c2p(1, 0.75), A.ax.c2p(4, 0.75), color=GREY_B, stroke_width=2)
         key = legend([(AGE_COL[i], rf"{a}: \ $w = {d[f'w{i}']:.2f}$") for i, a in enumerate(d["ages"])],
-                     font_size=15).move_to(A.ax.c2p(3.2, 0.62))
+                     font_size=18).move_to(A.ax.c2p(3.2, 0.62))
         rows = rows_of([
             (r"Fei Xu and Elizabeth Spelke, \ 2000: \ 6-month-olds habituated to 8 dots noticed 16, \ but not 12; "
              r"\ size and brightness were controlled", WHITE),

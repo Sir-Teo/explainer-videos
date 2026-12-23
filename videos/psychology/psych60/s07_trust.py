@@ -40,9 +40,9 @@ class Trust(VoiceoverScene):
         cr = curve(A.ax, t, d["reliance_t"], AUTH, stroke_width=4)
         ca = curve(A.ax, t, d["acc_t"], PERSON, stroke_width=4)
         best = DashedLine(A.ax.c2p(0, d["best"]), A.ax.c2p(T, d["best"]), color=GOOD, stroke_width=2)
-        key = VGroup(label(r"share relying on the aid", font_size=13, color=AUTH),
-                     label(r"accuracy", font_size=13, color=PERSON),
-                     label(r"always relying", font_size=13, color=GOOD)).arrange(RIGHT, buff=0.35)
+        key = VGroup(label(r"share relying on the aid", font_size=18, color=AUTH),
+                     label(r"accuracy", font_size=18, color=PERSON),
+                     label(r"always relying", font_size=18, color=GOOD)).arrange(RIGHT, buff=0.35)
         key.next_to(A, UP, buff=0.2)
         rows = rows_of([
             (r"Psyche's 2,000 people: \ an aid right 80\% of the time, \ their own judgment 70\%", WHITE),

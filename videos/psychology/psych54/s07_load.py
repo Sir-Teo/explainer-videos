@@ -62,8 +62,8 @@ class Load(VoiceoverScene):
             stacks.add(VGroup(lo, hi))
         lab = VGroup(*[label(t, font_size=12, color=GREY_A).next_to(A.ax.c2p(i + 1, 0), DOWN, buff=0.12)
                        for i, t in enumerate(names)])
-        key = VGroup(label(r"intrinsic", font_size=13, color=PERSON), label(r"extraneous", font_size=13, color=GREY_B),
-                     label(r"over the limit", font_size=13, color=AUTH)).arrange(RIGHT, buff=0.35)
+        key = VGroup(label(r"intrinsic", font_size=18, color=PERSON), label(r"extraneous", font_size=18, color=GREY_B),
+                     label(r"over the limit", font_size=18, color=AUTH)).arrange(RIGHT, buff=0.35)
         key.next_to(A, UP, buff=0.55)
         rows = rows_of([
             (r"a novice solving a new kind of problem holds the goal, \ the givens and the search for a method: \ "

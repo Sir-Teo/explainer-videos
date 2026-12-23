@@ -54,8 +54,8 @@ class Mood(VoiceoverScene):
                       for i, r in zip(t, d["rpe"])])
         cf = curve(A.ax, t, d["fast"], PERSON, stroke_width=4)
         cs = curve(A.ax, t, d["slow"], MODEL, stroke_width=4)
-        key = VGroup(label(r"errors fade fast", font_size=13, color=PERSON),
-                     label(r"errors fade slowly", font_size=13, color=MODEL)).arrange(RIGHT, buff=0.4)
+        key = VGroup(label(r"errors fade fast", font_size=18, color=PERSON),
+                     label(r"errors fade slowly", font_size=18, color=MODEL)).arrange(RIGHT, buff=0.4)
         key.next_to(A, UP, buff=0.15)
         lo_f, lo_s = float(d["fast"][16:26].min()), float(d["slow"][16:26].min())
         rows = rows_of([

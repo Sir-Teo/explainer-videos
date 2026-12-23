@@ -96,7 +96,7 @@ class Linking(VoiceoverScene):
                                  stroke_width=2),
                       DashedLine(A.ax.c2p(th15, d["equated"][k]), A.ax.c2p(-4, d["equated"][k]), color=GOOD,
                                  stroke_width=2))
-        key = VGroup(label(r"last year's form", font_size=13, color=GOOD), label(r"this year's form", font_size=13,
+        key = VGroup(label(r"last year's form", font_size=18, color=GOOD), label(r"this year's form", font_size=18,
                                                                                  color=PERSON)).arrange(RIGHT, buff=0.4)
         key.next_to(A, UP, buff=0.05)
         rows = rows_of([

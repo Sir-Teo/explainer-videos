@@ -49,8 +49,8 @@ class Preprocess(VoiceoverScene):
         zero = DashedLine(A.ax.c2p(0, 0), A.ax.c2p(1, 0), color=GREY_B, stroke_width=1.5)
         c_raw = curve(A.ax, d["dist"], d["diff_raw"], AUTH, stroke_width=4)
         c_cen = curve(A.ax, d["dist"], d["diff_censored"], GOOD, stroke_width=4)
-        key = VGroup(label(r"all scans", font_size=13, color=AUTH),
-                     label(r"moving scans removed", font_size=13, color=GOOD)).arrange(RIGHT, buff=0.4)
+        key = VGroup(label(r"all scans", font_size=18, color=AUTH),
+                     label(r"moving scans removed", font_size=18, color=GOOD)).arrange(RIGHT, buff=0.4)
         key.next_to(A, UP, buff=0.3)
         rows = rows_of([
             (r"Psyche: \ 80 people with identical brains; \ half move their heads more, \ in brief jerks", WHITE),
@@ -96,7 +96,7 @@ class Preprocess(VoiceoverScene):
             groups.add(bars(A.ax, [h + 1 - 0.22, h + 1, h + 1 + 0.22], [S[k, h] for k in range(3)], cols, width=0.2))
         names = VGroup(*[label(rf"H{h + 1}", font_size=14, color=GREY_A).next_to(A.ax.c2p(h + 1, 0), DOWN, buff=0.1)
                          for h in range(5)])
-        key = VGroup(*[label(rf"{float(s):g} voxels", font_size=13, color=c) for s, c in zip(d["smoothings"], cols)])
+        key = VGroup(*[label(rf"{float(s):g} voxels", font_size=18, color=c) for s, c in zip(d["smoothings"], cols)])
         key.arrange(RIGHT, buff=0.4).next_to(A, UP, buff=0.3)
         rows = rows_of([
             (r"the same 72 pipelines, \ split by how much they smooth; \ the regions are discs eight voxels across",

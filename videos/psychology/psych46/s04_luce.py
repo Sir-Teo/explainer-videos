@@ -85,8 +85,8 @@ class Luce(VoiceoverScene):
                  ylabel=r"", center=[-3.3, 0.3, 0], font_size=13)
         cr = curve(A.ax, d["m"], d["rho"], MODEL, stroke_width=4)
         ct = curve(A.ax, d["m"], d["top"], PERSON, stroke_width=4)
-        key = VGroup(label(r"rank correlation with the truth", font_size=13, color=MODEL),
-                     label(r"the best entrant ranked first", font_size=13, color=PERSON)).arrange(DOWN, buff=0.1,
+        key = VGroup(label(r"rank correlation with the truth", font_size=18, color=MODEL),
+                     label(r"the best entrant ranked first", font_size=18, color=PERSON)).arrange(DOWN, buff=0.1,
                                                                                                aligned_edge=LEFT)
         key.next_to(A, UP, buff=0.2)
         i400 = list(d["m"]).index(400)

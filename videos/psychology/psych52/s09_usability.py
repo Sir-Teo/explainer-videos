@@ -18,8 +18,8 @@ class Usability(VoiceoverScene):
         ch = curve(A.ax, d["n"], d["homog"], GOOD, stroke_width=4)
         ce = curve(A.ax, d["n"], d["hetero"], AUTH, stroke_width=4)
         v5 = DashedLine(A.ax.c2p(5, 0), A.ax.c2p(5, 1.0), color=GREY_B)
-        key = VGroup(label(r"every problem equally findable", font_size=13, color=GOOD),
-                     label(r"problems that differ", font_size=13, color=AUTH)).arrange(RIGHT, buff=0.4)
+        key = VGroup(label(r"every problem equally findable", font_size=18, color=GOOD),
+                     label(r"problems that differ", font_size=18, color=AUTH)).arrange(RIGHT, buff=0.4)
         key.next_to(A, UP, buff=0.2)
         rows = rows_of([
             (r"Nielsen and Landauer, \ 1993: \ if each user finds each problem with probability $p$, \ $n$ users find "

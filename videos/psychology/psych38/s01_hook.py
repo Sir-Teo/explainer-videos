@@ -37,7 +37,7 @@ class Hook(VoiceoverScene):
         names = VGroup(wrapped_label(r"samples in six leading journals", 2.2, 15, GREY_A).next_to(left, DOWN, buff=0.2),
                        wrapped_label(r"the world's population", 2.2, 15, GREY_A).next_to(right, DOWN, buff=0.2))
         key = legend([(PERSON, r"United States"), (WEST, r"other Western, \ industrialized"),
-                      (WORLD, r"the rest of the world")], font_size=15).next_to(right, RIGHT, buff=0.35)
+                      (WORLD, r"the rest of the world")], font_size=18).next_to(right, RIGHT, buff=0.35)
         key.shift(UP * 1.2)
         n1 = label(r"68\%", font_size=20, color=BLACK).move_to(left[0])
         n2 = label(r"88\%", font_size=20, color=BLACK).move_to(right[2])

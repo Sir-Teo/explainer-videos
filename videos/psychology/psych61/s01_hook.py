@@ -20,9 +20,9 @@ class Hook(VoiceoverScene):
                         for i, v in enumerate(sc)])
         base = DashedLine(A.ax.c2p(0, d["baseline"]), A.ax.c2p(len(sc), d["baseline"]), color=AUTH, stroke_width=2)
         ceil = DashedLine(A.ax.c2p(0, d["ceiling"]), A.ax.c2p(len(sc), d["ceiling"]), color=GOOD, stroke_width=2)
-        key = VGroup(label(r"teams, \ sorted", font_size=13, color=MODEL),
-                     label(r"four variables, \ least squares", font_size=13, color=AUTH),
-                     label(r"the most any model could get", font_size=13, color=GOOD)).arrange(RIGHT, buff=0.3)
+        key = VGroup(label(r"teams, \ sorted", font_size=18, color=MODEL),
+                     label(r"four variables, \ least squares", font_size=18, color=AUTH),
+                     label(r"the most any model could get", font_size=18, color=GOOD)).arrange(RIGHT, buff=0.3)
         key.next_to(A, UP, buff=0.2)
         rows = rows_of([
             (r"Salganik and colleagues, \ 2020: \ 160 teams, \ thousands of variables on about 4,000 families, \ any "

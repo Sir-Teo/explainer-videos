@@ -77,7 +77,7 @@ class IAT(VoiceoverScene):
         m = max(dc.max(), di.max())
         cc = curve(A.ax, t, dc / m * 0.95, GOOD)
         ci = curve(A.ax, t, di / m * 0.95, AUTH)
-        key = legend([(GOOD, r"compatible block"), (AUTH, r"incompatible block")], font_size=15).move_to(
+        key = legend([(GOOD, r"compatible block"), (AUTH, r"incompatible block")], font_size=18).move_to(
             A.ax.c2p(1.05, 0.8))
         rows = rows_of([
             (r"each decision is a diffusion, \ Part 25's model: \ evidence drifts to a bound", WHITE),
@@ -146,7 +146,7 @@ class IAT(VoiceoverScene):
         o = np.argsort(d["sweep_retest"])
         sim = scatter(A.ax, d["sweep_retest"][o], d["sweep_r"][o], MODEL, radius=0.06)
         ceil = curve(A.ax, d["sweep_retest"][o], d["sweep_ceiling"][o], GREY_A)
-        key = legend([(MODEL, r"simulated"), (GREY_A, r"$0.3\sqrt{\text{reliability}}$")], font_size=14).move_to(
+        key = legend([(MODEL, r"simulated"), (GREY_A, r"$0.3\sqrt{\text{reliability}}$")], font_size=18).move_to(
             A.ax.c2p(0.25, 0.27))
         rows = rows_of([
             (r"in Psyche, \ the stable association correlates 0.3 with a behaviour; \ more occasion-to-occasion "

@@ -50,10 +50,10 @@ class Redish(VoiceoverScene):
         natc = curve(A.ax, t, d["natural_cost"], GREY_B, stroke_width=2)
         drug = curve(A.ax, t, d["drug"], AUTH, stroke_width=3)
         drugc = DashedVMobject(curve(A.ax, t, d["drug_cost"], PERSON, stroke_width=3), num_dashes=40)
-        key = VGroup(label(r"natural reward 1", font_size=13, color=GOOD),
-                     label(r"natural reward 1, \ cost 1", font_size=13, color=GREY_B),
-                     label(r"drug: \ reward 0.5, \ surge 0.2", font_size=13, color=AUTH),
-                     label(r"drug with a cost of 1", font_size=13, color=PERSON)).arrange(DOWN, aligned_edge=LEFT,
+        key = VGroup(label(r"natural reward 1", font_size=18, color=GOOD),
+                     label(r"natural reward 1, \ cost 1", font_size=18, color=GREY_B),
+                     label(r"drug: \ reward 0.5, \ surge 0.2", font_size=18, color=AUTH),
+                     label(r"drug with a cost of 1", font_size=18, color=PERSON)).arrange(DOWN, aligned_edge=LEFT,
                                                                                          buff=0.08)
         key.next_to(A, DOWN, buff=0.3)
         rows = rows_of([

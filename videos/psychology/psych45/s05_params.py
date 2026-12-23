@@ -35,8 +35,8 @@ class Params(VoiceoverScene):
             (r"the price: \ with unequal slopes, \ the sum score is no longer sufficient, \ and specific objectivity "
              r"is lost", YOU),
         ], 6.0, 19, 0.38).move_to([3.4, -0.6, 0])
-        key = VGroup(label(r"$a = 0.5$", font_size=14, color=SYMP), label(r"$a = 2.5$", font_size=14, color=PERSON),
-                     label(r"$a = 1.5, \ c = 0.25$", font_size=14, color=AUTH)).arrange(RIGHT, buff=0.4)
+        key = VGroup(label(r"$a = 0.5$", font_size=18, color=SYMP), label(r"$a = 2.5$", font_size=18, color=PERSON),
+                     label(r"$a = 1.5, \ c = 0.25$", font_size=18, color=AUTH)).arrange(RIGHT, buff=0.4)
         key.next_to(A, UP, buff=0.05)
         tag = published_tag(r"Lord \& Novick (1968); \ Lord (1980)")
         with self.voiceover(
@@ -68,8 +68,8 @@ class Params(VoiceoverScene):
         rc = VGroup(*[icc(A.ax, d["rasch_a"], b, c, stroke_width=2) for b, c in zip(d["rasch_b"], cols)])
         tc = VGroup(*[DashedVMobject(icc(A.ax, a, b, c, stroke_width=2), num_dashes=30)
                       for a, b, c in zip(d["twopl_a"], d["twopl_b"], cols)])
-        key = VGroup(label(r"Rasch (solid)", font_size=14, color=WHITE),
-                     label(r"two-parameter (dashed)", font_size=14, color=GREY_A)).arrange(RIGHT, buff=0.4)
+        key = VGroup(label(r"Rasch (solid)", font_size=18, color=WHITE),
+                     label(r"two-parameter (dashed)", font_size=18, color=GREY_A)).arrange(RIGHT, buff=0.4)
         key.next_to(A, UP, buff=0.05)
         rows = rows_of([
             (r"section 6 of the Law School Admission Test: \ five items, \ 1{,}000 people (Bock and Lieberman, \ 1970)",

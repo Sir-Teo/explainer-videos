@@ -31,8 +31,8 @@ class Century(VoiceoverScene):
             new_b.add(Rectangle(width=abs(A.ax.c2p(new[nm], 0)[0] - A.ax.c2p(0, 0)[0]), height=0.22, color=MODEL,
                                 fill_opacity=0.85, stroke_width=0).move_to(A.ax.c2p(new[nm] / 2, y - 0.14)))
             labs.add(label(nm, font_size=15, color=WHITE).next_to(A.ax.c2p(0, y), LEFT, buff=0.15))
-        key = VGroup(label(r"Schmidt \& Hunter, \ 1998", font_size=14, color=GREY_B),
-                     label(r"Sackett et al., \ 2022", font_size=14, color=MODEL)).arrange(RIGHT, buff=0.4)
+        key = VGroup(label(r"Schmidt \& Hunter, \ 1998", font_size=18, color=GREY_B),
+                     label(r"Sackett et al., \ 2022", font_size=18, color=MODEL)).arrange(RIGHT, buff=0.4)
         key.next_to(A, UP, buff=0.15)
         rows = rows_of([
             (r"1998: \ Frank Schmidt and John Hunter summarized 85 years of studies: \ ability tests and work samples "

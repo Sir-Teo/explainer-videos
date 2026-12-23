@@ -62,7 +62,7 @@ class Practice(VoiceoverScene):
                  ylabel=r"after an identification", center=[-3.6, 0.2, 0], font_size=12)
         diag = DashedLine(A.ax.c2p(0, 0), A.ax.c2p(1, 1), color=GREY_C, stroke_width=1.5)
         cs = VGroup(*[curve(A.ax, ps, ps * lr / (ps * lr + 1 - ps), col, stroke_width=4) for lr, col, _ in picks])
-        key = VGroup(*[label(rf"{n}: \ LR {lr:.0f}", font_size=13, color=col) for lr, col, n in picks]).arrange(
+        key = VGroup(*[label(rf"{n}: \ LR {lr:.0f}", font_size=18, color=col) for lr, col, n in picks]).arrange(
             RIGHT, buff=0.3).next_to(A, UP, buff=0.2)
         lr = picks[1][0]
         post = lambda p: p * lr / (p * lr + 1 - p)

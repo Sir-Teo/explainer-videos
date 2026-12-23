@@ -86,7 +86,7 @@ class Stereotypes(VoiceoverScene):
         judged = bars(A.ax, [0.15, 1.15], d["b6"], [IN, OUTG], width=0.28)
         names = VGroup(label(r"group A: \ 26", font_size=15, color=IN).next_to(A.ax.c2p(0, 0), DOWN, buff=0.15),
                        label(r"group B: \ 13", font_size=15, color=OUTG).next_to(A.ax.c2p(1, 0), DOWN, buff=0.15))
-        key = legend([(GREY_B, r"as shown"), (OUTG, r"as remembered (model)")], font_size=14).move_to(
+        key = legend([(GREY_B, r"as shown"), (OUTG, r"as remembered (model)")], font_size=18).move_to(
             A.ax.c2p(0.5, 0.56))
         rows = rows_of([
             (r"Hamilton and Gifford, \ 1976: \ people read about members of two groups, \ A twice as large as B, \ "

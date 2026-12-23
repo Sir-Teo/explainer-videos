@@ -27,7 +27,7 @@ class Drugs(VoiceoverScene):
                        label(r"placebo", font_size=15, color=GREY_A).next_to(A.ax.c2p(1, 0), DOWN, buff=0.15))
         gap = DoubleArrow(A.ax.c2p(1.45, 7.8), A.ax.c2p(1.45, 9.6), color=AUTH, buff=0, stroke_width=3,
                           tip_length=0.12)
-        lg = label(r"about 1.8", font_size=15, color=AUTH).next_to(gap, RIGHT, buff=0.08)
+        lg = label(r"about 1.8", font_size=18, color=AUTH).next_to(gap, RIGHT, buff=0.08)
         note = label(r"schematic heights; \ the gap as reported", font_size=13, color=GREY_B).next_to(A, DOWN,
                                                                                                    buff=0.55)
         rows = rows_of([

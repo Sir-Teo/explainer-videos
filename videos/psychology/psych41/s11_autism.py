@@ -73,8 +73,8 @@ class Autism(VoiceoverScene):
         odd = curve(A.ax, d["grid"], d["mse60"], AUTH, stroke_width=3)
         b1 = Dot(A.ax.c2p(d["best95"], float(np.min(d["mse95"]))), radius=0.07, color=GOOD)
         b2 = Dot(A.ax.c2p(d["best60"], float(np.min(d["mse60"]))), radius=0.07, color=AUTH)
-        key = VGroup(label(r"the world matches the prior 95\% of the time", font_size=13, color=GOOD),
-                     label(r"only 60\% of the time", font_size=13, color=AUTH)).arrange(DOWN, aligned_edge=LEFT,
+        key = VGroup(label(r"the world matches the prior 95\% of the time", font_size=18, color=GOOD),
+                     label(r"only 60\% of the time", font_size=18, color=AUTH)).arrange(DOWN, aligned_edge=LEFT,
                                                                                       buff=0.08)
         key.next_to(A, DOWN, buff=0.3)
         rows = rows_of([

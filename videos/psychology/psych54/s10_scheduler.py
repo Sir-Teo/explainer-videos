@@ -88,7 +88,7 @@ class Scheduler(VoiceoverScene):
                  ylabel=r"recall on day 60", center=[-3.3, 0.3, 0], font_size=12)
         cm = curve(A.ax, d["reviews"], d["massed"], AUTH, stroke_width=4)
         cf = curve(A.ax, d["reviews"], d["fixed"], GOOD, stroke_width=4)
-        key = VGroup(label(r"massed", font_size=13, color=AUTH), label(r"spaced over four weeks", font_size=13,
+        key = VGroup(label(r"massed", font_size=18, color=AUTH), label(r"spaced over four weeks", font_size=18,
                                                                      color=GOOD)).arrange(RIGHT, buff=0.4)
         key.next_to(A, UP, buff=0.2)
         rows = rows_of([

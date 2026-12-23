@@ -89,8 +89,8 @@ class Fit(VoiceoverScene):
             hist.add(bars(A.ax, (bins[:-1] + bins[1:]) / 2, h, c, width=0.0045, opacity=0.6))
         cut = DashedLine(A.ax.c2p(0.06, 0), A.ax.c2p(0.06, 0.97 * top), color=YOU, stroke_width=2)
         c_l = label(r"0.06", font_size=12, color=YOU).next_to(A.ax.c2p(0.06, 0.97 * top), UP, buff=0.05)
-        key = VGroup(label(r"the model is right", font_size=13, color=GOOD),
-                     label(r"one cross-loading of 0.4 left out", font_size=13, color=AUTH)).arrange(
+        key = VGroup(label(r"the model is right", font_size=18, color=GOOD),
+                     label(r"one cross-loading of 0.4 left out", font_size=18, color=AUTH)).arrange(
             DOWN, aligned_edge=LEFT, buff=0.08).next_to(A, DOWN, buff=0.3)
         q = lambda a, p: float(np.quantile(a, p))  # noqa: E731
         rows = rows_of([

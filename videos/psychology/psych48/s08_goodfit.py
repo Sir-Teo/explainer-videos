@@ -52,8 +52,8 @@ class Goodfit(VoiceoverScene):
         b2 = bars(A.ax, xs + 0.22, d["pred_persev"], [GOOD] * 2, width=0.2)
         names = VGroup(label(r"after a win", font_size=14, color=GREY_A).next_to(A.ax.c2p(1, 0.5), DOWN, buff=0.1),
                        label(r"after a loss", font_size=14, color=GREY_A).next_to(A.ax.c2p(2, 0.5), DOWN, buff=0.1))
-        key = VGroup(label(r"data", font_size=13, color=WHITE), label(r"Q-learner", font_size=13, color=AUTH),
-                     label(r"with perseveration", font_size=13, color=GOOD)).arrange(RIGHT, buff=0.3).next_to(A, UP, buff=0.3)
+        key = VGroup(label(r"data", font_size=18, color=WHITE), label(r"Q-learner", font_size=18, color=AUTH),
+                     label(r"with perseveration", font_size=18, color=GOOD)).arrange(RIGHT, buff=0.3).next_to(A, UP, buff=0.3)
         rows = rows_of([
             (r"Psyche's learners have a pull toward repeating themselves; \ fit both models, \ then simulate from "
              r"each fit", WHITE),

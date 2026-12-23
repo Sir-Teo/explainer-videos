@@ -49,7 +49,7 @@ class Threat(VoiceoverScene):
         raw2 = bars(A.ax, [0.15, 1.15], [0.58, 0.40], [OUTG, OUTG], width=0.28)
         names = VGroup(label(r"not diagnostic", font_size=15, color=GREY_A).next_to(A.ax.c2p(0, 0), DOWN, buff=0.15),
                        label(r"diagnostic", font_size=15, color=GREY_A).next_to(A.ax.c2p(1, 0), DOWN, buff=0.15))
-        key = legend([(IN, r"white students"), (OUTG, r"Black students")], font_size=14).move_to(A.ax.c2p(0.5, 0.95))
+        key = legend([(IN, r"white students"), (OUTG, r"Black students")], font_size=18).move_to(A.ax.c2p(0.5, 0.95))
         note = label(r"the pattern reported, \ drawn schematically", font_size=14, color=GREY_B).next_to(A, DOWN,
                                                                                                     buff=0.45)
         rows = rows_of([

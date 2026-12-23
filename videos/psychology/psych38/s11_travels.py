@@ -33,7 +33,7 @@ class Travels(VoiceoverScene):
         r_ = scatter(A.ax, rep, ys, WEST, radius=0.05)
         links = VGroup(*[Line(A.ax.c2p(a, y), A.ax.c2p(b, y), color=GREY_D, stroke_width=1.2) for a, b, y in
                          zip(orig, rep, ys)])
-        key = legend([(GREY_A, r"original"), (WEST, r"replication")], font_size=14).move_to(A.ax.c2p(0.7, 3))
+        key = legend([(GREY_A, r"original"), (WEST, r"replication")], font_size=18).move_to(A.ax.c2p(0.7, 3))
         note = label(r"schematic: \ medians as reported", font_size=13, color=GREY_B).next_to(A, DOWN, buff=0.3)
         rows = rows_of([
             (r"Many Labs 2, \ 2018: \ 28 classic findings, \ 125 samples, \ 15{,}305 people in 36 countries and "

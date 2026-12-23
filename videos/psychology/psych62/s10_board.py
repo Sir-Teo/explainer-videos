@@ -31,7 +31,7 @@ class Board(VoiceoverScene):
                          for i, a in enumerate(d["acts"])])
         ns = VGroup(*[label(f"{int(t)}", font_size=13, color=GREY_B).move_to([x0 + i * 0.86, y0 + H + 0.2, 0])
                       for i, t in enumerate(tab.sum(1))])
-        key = VGroup(*[label(t, font_size=15, color=c) for t, c in zip(
+        key = VGroup(*[label(t, font_size=18, color=c) for t, c in zip(
             (r"held", r"contested", r"failed or retracted", r"not directly tested"), cols)]).arrange(RIGHT, buff=0.4)
         key.next_to(head, DOWN, buff=0.2)
         c = d["counts"]

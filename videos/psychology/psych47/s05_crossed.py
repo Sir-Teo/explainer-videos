@@ -28,7 +28,7 @@ class Crossed(VoiceoverScene):
                  center=[-3.0, 0.3, 0], font_size=13)
         dots = VGroup(*[Dot(A.ax.c2p(j + 1, m), radius=0.08, color=GOOD if c else SYMP)
                         for j, (m, c) in enumerate(zip(d["item_means"], d["item_cond"]))])
-        key = VGroup(label(r"related primes", font_size=13, color=GOOD), label(r"unrelated primes", font_size=13,
+        key = VGroup(label(r"related primes", font_size=18, color=GOOD), label(r"unrelated primes", font_size=18,
                                                                                 color=SYMP)).arrange(RIGHT, buff=0.4)
         key.next_to(A, UP, buff=0.05)
         rows = rows_of([

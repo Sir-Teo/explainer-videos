@@ -22,8 +22,8 @@ class Resource(VoiceoverScene):
         ticks = VGroup(*[label(f"{int(v)}", font_size=12, color=GREY_A).next_to(A.ax.c2p(np.log10(v), 0), DOWN,
                                                                               buff=0.1) for v in (1, 2, 5, 10, 20, 50)])
         xl = label(r"samples drawn before deciding", font_size=13, color=GREY_A).next_to(ticks, DOWN, buff=0.1)
-        key = VGroup(label(r"accuracy", font_size=13, color=MODEL),
-                     label(r"reward per unit time (scaled)", font_size=13, color=GOOD)).arrange(RIGHT, buff=0.4)
+        key = VGroup(label(r"accuracy", font_size=18, color=MODEL),
+                     label(r"reward per unit time (scaled)", font_size=18, color=GOOD)).arrange(RIGHT, buff=0.4)
         key.next_to(A, UP, buff=0.2)
         rows = rows_of([
             (r"Vul, \ Goodman, \ Griffiths and Tenenbaum, \ 2014: \ decide by drawing a few samples from your "

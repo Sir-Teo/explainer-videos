@@ -115,7 +115,7 @@ class Change(VoiceoverScene):
                 base += h
         names = VGroup(*[wrapped_label(t, 1.3, 12, GREY_A).next_to(A.ax.c2p(i + 1, 0), DOWN, buff=0.15)
                          for i, (_, t) in enumerate(arms)])
-        key = VGroup(*[label(k, font_size=12, color=c) for k, c in cats]).arrange(RIGHT, buff=0.3).next_to(
+        key = VGroup(*[label(k, font_size=18, color=c) for k, c in cats]).arrange(RIGHT, buff=0.3).next_to(
             names, DOWN, buff=0.2)
         rows = rows_of([
             (r"Psyche applies both rules to everyone in chapter two's trial, \ 2{,}000 per arm", WHITE),

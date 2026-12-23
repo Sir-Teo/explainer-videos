@@ -26,7 +26,7 @@ class Control(VoiceoverScene):
         cols = {"escapable": GOOD, "none": GREY_A, "inescapable": AUTH}
         lines = VGroup(*[curve(A.ax, t, d[k], c, stroke_width=4) for k, c in cols.items()])
         key = legend([(GOOD, r"escapable first"), (GREY_A, r"no shock first"), (AUTH, r"inescapable first")],
-                     font_size=14).move_to(A.ax.c2p(7.5, 0.45))
+                     font_size=18).move_to(A.ax.c2p(7.5, 0.45))
         rows = rows_of([
             (r"Psyche: \ a learner believes, \ to some degree, \ that its actions control shock, \ and tries to "
              r"escape as often as it believes; \ trying updates the belief", WHITE),

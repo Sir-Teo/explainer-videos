@@ -114,7 +114,7 @@ class Attribution(VoiceoverScene):
         names = VGroup(label(r"writer chose", font_size=16, color=GREY_A).next_to(A.ax.c2p(0, 10), DOWN, buff=0.2),
                        label(r"position assigned", font_size=16, color=GREY_A).next_to(A.ax.c2p(1, 10), DOWN,
                                                                                     buff=0.2))
-        key = legend([(GOOD, r"pro-Castro essay"), (AUTH, r"anti-Castro essay")], font_size=15).next_to(A, UP, buff=0.1)
+        key = legend([(GOOD, r"pro-Castro essay"), (AUTH, r"anti-Castro essay")], font_size=18).next_to(A, UP, buff=0.1)
         rows = rows_of([
             (r"Jones and Harris, \ 1967: \ students read an essay for or against Fidel Castro and judged the "
              r"writer's true attitude", WHITE),

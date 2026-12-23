@@ -27,7 +27,7 @@ class Ratings(VoiceoverScene):
                  ylabel=r"P(category)", center=[-3.4, -0.6, 0], font_size=13)
         cols = (AUTH, PERSON, SYMP, GOOD)
         cs = VGroup(*[curve(A.ax, d["th"], d["curves"][j][:, m], c) for m, c in enumerate(cols)])
-        key = VGroup(*[label(t, font_size=13, color=c) for t, c in zip(d["levels"], cols)]).arrange(RIGHT, buff=0.3)
+        key = VGroup(*[label(t, font_size=18, color=c) for t, c in zip(d["levels"], cols)]).arrange(RIGHT, buff=0.3)
         key.next_to(A, UP, buff=0.05)
         rows = rows_of([
             (r"each threshold $b_k$ is where a person becomes likelier than not to answer at least category $k$", WHITE),

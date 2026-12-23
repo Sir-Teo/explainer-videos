@@ -76,8 +76,8 @@ class Samples(VoiceoverScene):
         truth = DashedLine(A.ax.c2p(0.3, d["true_r"]), A.ax.c2p(5.7, d["true_r"]), color=GREY_B, stroke_width=1.5)
         names = VGroup(*[label(num(n), font_size=14, color=GREY_A).next_to(A.ax.c2p(i + 1, 0), DOWN, buff=0.1)
                          for i, n in enumerate(ns)])
-        key = VGroup(label(r"average $|r|$ among significant results", font_size=13, color=AUTH),
-                     label(r"share significant (power)", font_size=13, color=GOOD)).arrange(RIGHT, buff=0.4)
+        key = VGroup(label(r"average $|r|$ among significant results", font_size=18, color=AUTH),
+                     label(r"share significant (power)", font_size=18, color=GOOD)).arrange(RIGHT, buff=0.4)
         key.next_to(A, UP, buff=0.25)
         rows = rows_of([
             (rf"with 25 people, \ {100 * d['power'][0]:.0f}\% of studies are significant, \ and those report an "

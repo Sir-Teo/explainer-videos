@@ -94,8 +94,8 @@ class Inference(VoiceoverScene):
         x = np.arange(1, nb + 1)
         lo = VGroup(curve(A.ax, x, d["low"], GOOD, stroke_width=3), scatter(A.ax, x, d["low"], GOOD, radius=0.06))
         hi = VGroup(curve(A.ax, x, d["high"], AUTH, stroke_width=3), scatter(A.ax, x, d["high"], AUTH, radius=0.06))
-        key = VGroup(label(r"prior weight 0.3", font_size=14, color=GOOD),
-                     label(r"prior weight 1.5", font_size=14, color=AUTH)).arrange(DOWN, aligned_edge=LEFT, buff=0.1)
+        key = VGroup(label(r"prior weight 0.3", font_size=18, color=GOOD),
+                     label(r"prior weight 1.5", font_size=18, color=AUTH)).arrange(DOWN, aligned_edge=LEFT, buff=0.1)
         key.next_to(A, DOWN, buff=0.35)
         rows = rows_of([
             (r"Powers, \ Mathys and Corlett, \ 2017: \ a light and a faint tone together, \ again and again; \ then "

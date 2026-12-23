@@ -36,8 +36,8 @@ class Practice(VoiceoverScene):
         bm = bars(A.ax, x + 0.2, d["matched_use"], GOOD, width=0.38)
         flat = DashedLine(A.ax.c2p(0.3, 0.05), A.ax.c2p(20.7, 0.05), color=GREY_B, stroke_width=1.5)
         xl = label(r"response level, \ low to high", font_size=13, color=GREY_A).next_to(A, DOWN, buff=0.1)
-        key = VGroup(label(r"evenly spaced", font_size=13, color=AUTH),
-                     label(r"matched to the world", font_size=13, color=GOOD)).arrange(RIGHT, buff=0.4)
+        key = VGroup(label(r"evenly spaced", font_size=18, color=AUTH),
+                     label(r"matched to the world", font_size=18, color=GOOD)).arrange(RIGHT, buff=0.4)
         key.next_to(A, UP, buff=0.2)
         gain = d["matched_bits"] / d["linear_bits"] - 1
         rows = rows_of([

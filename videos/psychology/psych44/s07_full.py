@@ -96,7 +96,7 @@ class Full(VoiceoverScene):
         ba = bars(A.ax, xs + 0.17, d["alpha"], [GREY_B] * 3, width=0.3)
         names = VGroup(*[label(t, font_size=15, color=GREY_A).next_to(A.ax.c2p(i + 1, 0), DOWN, buff=0.12)
                          for i, t in enumerate((r"visual", r"verbal", r"speed"))])
-        key = VGroup(label(r"omega", font_size=14, color=MODEL), label(r"alpha", font_size=14, color=GREY_B)).arrange(
+        key = VGroup(label(r"omega", font_size=18, color=MODEL), label(r"alpha", font_size=18, color=GREY_B)).arrange(
             RIGHT, buff=0.4).next_to(A, UP, buff=0.05)
         rows = rows_of([
             (r"the factor model gives each test's true-score share directly: \ McDonald's omega", MODEL),

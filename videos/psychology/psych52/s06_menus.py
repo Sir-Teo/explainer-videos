@@ -33,8 +33,8 @@ class Menus(VoiceoverScene):
                  ylabel=r"time to select", center=[-3.3, 0.3, 0], font_size=12)
         cp = curve(A.ax, d["breadth"], d["practised"], GOOD, stroke_width=4)
         cu = curve(A.ax, d["breadth"], d["unpractised"], AUTH, stroke_width=4)
-        key = VGroup(label(r"practised: \ Hick", font_size=13, color=GOOD),
-                     label(r"unfamiliar: \ scanning", font_size=13, color=AUTH)).arrange(RIGHT, buff=0.4)
+        key = VGroup(label(r"practised: \ Hick", font_size=18, color=GOOD),
+                     label(r"unfamiliar: \ scanning", font_size=18, color=AUTH)).arrange(RIGHT, buff=0.4)
         key.next_to(A, UP, buff=0.2)
         k = int(np.argmin(d["unpractised"]))
         rows = rows_of([

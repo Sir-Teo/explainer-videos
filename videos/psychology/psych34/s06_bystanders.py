@@ -111,7 +111,7 @@ class Bystanders(VoiceoverScene):
         cs = VGroup(*[curve(A.ax, N, d[f"any_{k}"], c, stroke_width=4) for k, c in ((5, GOOD), (10, CROWD),
                                                                                      (15, AUTH))])
         key = legend([(GOOD, r"each one's chance falls slowly"), (CROWD, r"falls as $1/N$"),
-                      (AUTH, r"falls faster than $1/N$")], font_size=15)
+                      (AUTH, r"falls faster than $1/N$")], font_size=18)
         key.move_to(A.ax.c2p(13.0, 0.42))
         rows = rows_of([
             (r"suppose one person alone helps with chance 0.85, \ and each of $N$ bystanders with chance "

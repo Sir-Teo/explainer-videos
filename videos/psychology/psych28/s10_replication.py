@@ -82,7 +82,7 @@ class Replication(VoiceoverScene):
         diamond = Polygon(A.ax.c2p(d["re_lo"], dy), A.ax.c2p(d["re"], dy + 0.45), A.ax.c2p(d["re_hi"], dy),
                           A.ax.c2p(d["re"], dy - 0.45), color=WANT, fill_opacity=0.9, stroke_width=0)
         dl = label(r"all 23, \ pooled", font_size=15, color=WANT).next_to(A.ax.c2p(x1, dy), RIGHT, buff=0.1)
-        key = legend([(INTR, r"English-speaking labs"), (BODY, r"other languages")], font_size=15)
+        key = legend([(INTR, r"English-speaking labs"), (BODY, r"other languages")], font_size=18)
         key.next_to(A.ax.c2p(x1, k - 3), RIGHT, buff=0.1)
         info = rows_of([
             (rf"the original: \ $g = {d['orig_g']:.2f}$, \ {d['orig_n']} people", EXTR),

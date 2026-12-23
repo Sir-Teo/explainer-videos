@@ -89,7 +89,7 @@ class Ergodic(VoiceoverScene):
                  ylabel=r"error predicting their later correlation", center=[-3.3, 0.3, 0], font_size=12)
         co = curve(A.ax, d["k"], d["own_err"], GOOD, stroke_width=4)
         cg = curve(A.ax, d["k"], d["group_err"], AUTH, stroke_width=4)
-        key = VGroup(label(r"the person's own", font_size=13, color=GOOD), label(r"the group's", font_size=13,
+        key = VGroup(label(r"the person's own", font_size=18, color=GOOD), label(r"the group's", font_size=18,
                                                                               color=AUTH)).arrange(RIGHT, buff=0.4)
         key.next_to(A, UP, buff=0.3)
         rows = rows_of([

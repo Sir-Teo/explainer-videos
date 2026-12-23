@@ -38,8 +38,8 @@ class Efficient(VoiceoverScene):
         hist = np.asarray(d["hist"]) / np.max(d["hist"])
         hb = bars(A.ax, mids, hist, CROWD, width=0.045, opacity=0.5)
         resp = curve(A.ax, d["grid"], d["response"], PERSON, stroke_width=4)
-        key = VGroup(label(r"how often each contrast occurs", font_size=13, color=CROWD),
-                     label(r"the best response curve", font_size=13, color=PERSON)).arrange(RIGHT, buff=0.4)
+        key = VGroup(label(r"how often each contrast occurs", font_size=18, color=CROWD),
+                     label(r"the best response curve", font_size=18, color=PERSON)).arrange(RIGHT, buff=0.4)
         key.next_to(A, UP, buff=0.2)
         rows = rows_of([
             (r"Laughlin, \ 1981: \ a fly's large monopolar cells have a limited range of responses", WHITE),
@@ -83,7 +83,7 @@ class Efficient(VoiceoverScene):
         ws = np.asarray(d["white_spectrum"])[:-1]
         c1 = curve(A.ax, np.log10(k[:-1]), np.log10(sp / sp[0]), CROWD, stroke_width=4)
         c2 = curve(A.ax, np.log10(k[:-1]), np.log10(np.maximum(ws / ws[0], 1e-3)), GOOD, stroke_width=4)
-        key = VGroup(label(r"patches", font_size=13, color=CROWD), label(r"whitened", font_size=13, color=GOOD))
+        key = VGroup(label(r"patches", font_size=18, color=CROWD), label(r"whitened", font_size=18, color=GOOD))
         key.arrange(RIGHT, buff=0.4).next_to(A, UP, buff=0.2)
         f = np.asarray(d["filter"])
         filt = heat(np.clip(f / 1.2, -1, 1) * 0.5 + 0.5, height=2.4, grey=True, center=[0.6, 0.4, 0])

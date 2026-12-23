@@ -44,7 +44,7 @@ class Everyday(VoiceoverScene):
         gt = label(rf"guess: \ \${g:.0f} million", font_size=18, color=MODEL).next_to(A.ax.c2p(g, 1.0), UP,
                                                                                        buff=0.06)
         key = legend([(CONTENT, r"prior: \ a power law"), (LOGIC, r"likelihood: \ $1/t_{\text{total}}$, \ above 40"),
-                      (MODEL, r"posterior")], font_size=15).move_to(A.ax.c2p(225, 0.62))
+                      (MODEL, r"posterior")], font_size=18).move_to(A.ax.c2p(225, 0.62))
         rows = rows_of([
             (r"Griffiths \& Tenenbaum, \ 2006: \ you meet a quantity at a random moment of its course, \ and "
              r"know how such totals are spread in the world", WHITE),

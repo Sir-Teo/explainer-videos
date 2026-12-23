@@ -70,7 +70,7 @@ class Trolley(VoiceoverScene):
         dots = VGroup(*[scatter(A.ax, np.arange(n), share[:, k], c, radius=0.05) for k, c in enumerate(cols)])
         links = VGroup(*[Line(A.ax.c2p(i, share[i, 0]), A.ax.c2p(i, share[i, 2]), color=GREY_D, stroke_width=1.5)
                          for i in range(n)])
-        key = legend([(WEST, r"Switch"), (MODEL, r"Loop"), (WORLD, r"Footbridge")], font_size=14).move_to(
+        key = legend([(WEST, r"Switch"), (MODEL, r"Loop"), (WORLD, r"Footbridge")], font_size=18).move_to(
             A.ax.c2p(33, 0.32))
         rows = rows_of([
             (r"Awad and colleagues, \ 2020: \ the classic cases from 70{,}000 people in 42 countries", WHITE),

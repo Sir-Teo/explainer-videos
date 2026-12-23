@@ -76,7 +76,7 @@ class Pointing(VoiceoverScene):
                  ylabel=r"time", center=[-3.3, 0.3, 0], font_size=12)
         cols = [AUTH, PERSON, GOOD]
         cs = VGroup(*[curve(A.ax, d["L"], d["t"][i], cols[i], stroke_width=4) for i in range(3)])
-        key = VGroup(*[label(rf"width {int(w)}", font_size=13, color=c) for w, c in zip(d["W"], cols)])
+        key = VGroup(*[label(rf"width {int(w)}", font_size=18, color=c) for w, c in zip(d["W"], cols)])
         key.arrange(RIGHT, buff=0.4).next_to(A, UP, buff=0.2)
         rows = rows_of([
             (r"Accot and Zhai, \ 1997: \ moving along a path of length $A$ and width $W$ takes $a + b\,A/W$", WHITE),

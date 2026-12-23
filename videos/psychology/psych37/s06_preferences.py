@@ -51,7 +51,7 @@ class Preferences(VoiceoverScene):
         best = DashedLine(A.ax.c2p(d["best"], 0), A.ax.c2p(d["best"], 1.0), color=PERSON)
         bl = label(rf"best offer: \ {pct(d['best'])}", font_size=16, color=PERSON).next_to(A.ax.c2p(d["best"], 1.0),
                                                                                          UP, buff=0.08)
-        key = legend([(CROWD, r"chance of acceptance"), (GOOD, r"proposer's expected share")], font_size=14).move_to(
+        key = legend([(CROWD, r"chance of acceptance"), (GOOD, r"proposer's expected share")], font_size=18).move_to(
             A.ax.c2p(0.14, 0.85))
         rows = rows_of([
             (r"Psyche's responders: \ 30\% care only about money; \ the rest have $\alpha$ between 0.3 and 1.5", WHITE),

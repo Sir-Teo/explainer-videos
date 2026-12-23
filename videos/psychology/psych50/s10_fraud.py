@@ -29,8 +29,8 @@ class Fraud(VoiceoverScene):
                  r"readings", ylabel=r"customers", center=[-3.3, 0.3, 0], font_size=12)
         br = bars(A.ax, mid, d["real"], SYMP, width=2200, opacity=0.7)
         bf = bars(A.ax, mid, d["fake"], AUTH, width=2200, opacity=0.7)
-        key = VGroup(label(r"how real driving looks", font_size=13, color=SYMP),
-                     label(r"numbers drawn evenly from 0 to 50,000", font_size=13, color=AUTH)).arrange(RIGHT, buff=0.4)
+        key = VGroup(label(r"how real driving looks", font_size=18, color=SYMP),
+                     label(r"numbers drawn evenly from 0 to 50,000", font_size=18, color=AUTH)).arrange(RIGHT, buff=0.4)
         key.next_to(A, UP, buff=0.25)
         rows = rows_of([
             (r"a 2012 field study reported that signing an honesty pledge at the top of an insurance form made "
