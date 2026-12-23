@@ -122,8 +122,8 @@ class Buffer(VoiceoverScene):
                    xfmt=lambda v: f"{v:g}", yfmt=lambda v: f"{v:g}", font_size=16)
         diag = seg(ax, 0, 0, 2.0, 2.0, color=GREY_B, width=2, dashed=True)
         dlab = label(r"spend it all", font_size=16, color=GREY_B).next_to(ax.ax.c2p(1.75, 1.95), LEFT, buff=0.1)
-        sure = path(ax, m, b["sure_c"], color=INCOME, width=3, yr=(0, 2.0))
-        risky = path(ax, m, b["c"], color=SPEND, width=4, yr=(0, 2.0))
+        sure = path(ax, m[m <= 5], np.asarray(b["sure_c"])[m <= 5], color=INCOME, width=3, yr=(0, 2.0))
+        risky = path(ax, m[m <= 5], np.asarray(b["c"])[m <= 5], color=SPEND, width=4, yr=(0, 2.0))
         tgt = DashedLine(ax.ax.c2p(b["target"], 0), ax.ax.c2p(b["target"], b["c_target"]), color=SAVE,
                          stroke_width=2)
         tlab = label(rf"target $m^* = {b['target']:.2f}$", font_size=17, color=SAVE).next_to(

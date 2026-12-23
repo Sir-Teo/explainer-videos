@@ -58,13 +58,17 @@ class Neurons(VoiceoverScene):
             "activity was weaker. Something was holding the location in activity. How can a circuit do that, "
             "with neurons whose own activity dies away in tens of milliseconds?"
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag), FadeIn(A), FadeIn(band))
-            vo.wait_until("a")
+            room = (-6.3, 1.2, -2.6, 2.4)
+            self.play(FadeIn(head), FadeIn(tag))
+            B.beside(self, vo, room, [None], [("brain > ?", r"where is it held?")], until="a")
             self.play(FadeIn(rows[0]))
-            vo.wait_until("b")
+            B.beside(self, vo, room, [None, "trained monkeys", "while another"], [
+                ("monkey", r"a monkey, watching a spot"), ("monkey > eye", r"eyes on the middle"),
+                ("eye > light_bulb", r"a flash, off to one side")], until="b")
             self.play(FadeIn(rows[1]))
-            vo.wait_until("c")
-            self.play(Create(c1), Create(c2), FadeIn(key), FadeIn(rows[2]), run_time=2.0)
+            B.beside(self, vo, room, [None, "the fixation spot"], [
+                ("hourglass", r"a few seconds, with nothing there"), ("eye > target", r"and it looks where the flash was")], until="c")
+            self.play(FadeIn(A), FadeIn(band), Create(c1), Create(c2), FadeIn(key), FadeIn(rows[2]), run_time=2.0)
             vo.wait_until("d")
             self.play(FadeIn(rows[3]))
         self.clear_scene()

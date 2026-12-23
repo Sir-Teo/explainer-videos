@@ -98,10 +98,13 @@ class Machine(VoiceoverScene):
             "takes time: the water has to go round."
         ) as vo:
             self.add(water, num)
-            self.play(FadeIn(main), FadeIn(name), FadeIn(ax), FadeIn(tag), run_time=1)
+            self.play(FadeIn(main), FadeIn(name), FadeIn(tag), run_time=1)
             vo.wait_until("a")
             self.play(FadeIn(out), GrowArrow(arrows[0]), GrowArrow(arrows[1]))
-            vo.wait_until("b")
+            B.beside(self, vo, (-0.9, 6.2, -2.7, 2.5), [None, "households spend", "Saving and taxes", "Investment and"], [
+                ("water_pump", r"the water is income"), ("wallet > cart > wallet", r"one spends, another earns"),
+                ("water_pump > drop*3", r"saving and taxes leak out"), ("tap > drop*3", r"investment and government pour in")], until="b")
+            self.play(FadeIn(ax))
             self.add(trace)
             self.play(tr.animate.set_value(M["shock_at"] / (steps - 1)), run_time=1.5, rate_func=linear)
             vo.wait_until("c")

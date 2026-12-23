@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
 from videos.psychology.psych11.common import *  # noqa: F403
 
 
@@ -132,9 +133,11 @@ class Weber(VoiceoverScene):
             "the values, so here's the safer statement: within a sense, over the middle of its range, "
             "the fraction is roughly constant."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag), FadeIn(src), FadeIn(A), FadeIn(rows[0]))
-            vo.wait_until("a")
-            self.play(Create(flat), FadeIn(weber_line), FadeIn(wl), FadeIn(rows[1]), run_time=3.0)
+            self.play(FadeIn(head), FadeIn(tag), FadeIn(src), FadeIn(rows[0]))
+            B.beside(self, vo, (-6.3, 1.2, -2.5, 2.4), [None, "a fixed floor", "Then compute"], [
+                ("brain", r"a head with some noise in it"), ("wave", r"a fixed hum, and one that grows"),
+                ("weights", r"the smallest difference it can feel")], until="a")
+            self.play(FadeIn(A), Create(flat), FadeIn(weber_line), FadeIn(wl), FadeIn(rows[1]), run_time=3.0)
             vo.wait_until("b")
             self.play(FadeIn(floor), FadeIn(fl), FadeIn(rows[2]), Indicate(flat, color=BAD, scale_factor=1.0))
             vo.wait_until("c")

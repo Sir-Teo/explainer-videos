@@ -83,11 +83,12 @@ class Sensitivity(VoiceoverScene):
             f"truth, a median of {r['iv_median']:.2f}. <bookmark mark='d'/> But they are wide. Sixty years of "
             "quarters is not much data, and the instrument predicts income growth only modestly."
         ) as vo:
-            self.play(FadeIn(ax), FadeIn(tag))
+            self.play(FadeIn(tag))
             vo.wait_until("a")
-            self.play(Create(truth), FadeIn(side[0]))
-            vo.wait_until("b")
-            self.play(LaggedStart(*[GrowFromEdge(b, DOWN) for b in h_ols], lag_ratio=0.03), FadeIn(side[1]),
+            self.play(FadeIn(side[0]))
+            B.beside(self, vo, (-6.3, 1.0, -2.6, 2.4), [None, "Then we run"], [
+                ("pie:40", r"four tenths of income: spent as it comes"), ("house*20", r"two hundred islands, sixty years each")], until="b")
+            self.play(FadeIn(ax), Create(truth), LaggedStart(*[GrowFromEdge(b, DOWN) for b in h_ols], lag_ratio=0.03), FadeIn(side[1]),
                       run_time=2)
             vo.wait_until("c")
             self.play(LaggedStart(*[GrowFromEdge(b, DOWN) for b in h_iv], lag_ratio=0.03), FadeIn(side[2]),

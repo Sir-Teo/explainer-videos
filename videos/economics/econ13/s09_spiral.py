@@ -119,9 +119,11 @@ class Spiral(VoiceoverScene):
             "<bookmark mark='e'/> So the charge rises, the healthiest leave, the average cost rises, and the charge "
             "rises again. Within four years almost no one is left."
         ) as vo:
-            self.play(FadeIn(ax), FadeIn(tag), FadeIn(side[0]))
-            vo.wait_until("b")
-            self.play(FadeIn(bars[0]), FadeIn(side[1]))
+            self.play(FadeIn(tag), FadeIn(side[0]))
+            B.beside(self, vo, (-6.3, 0.2, -2.6, 2.4), [None, "extra cost of care", "Risk aversion"], [
+                ("person*20", r"twenty thousand employees"), ("pill_bottle < hospital", r"some will cost far more than others"),
+                ("umbrella", r"and all will pay extra to be safe")], until="b")
+            self.play(FadeIn(ax), FadeIn(bars[0]), FadeIn(side[1]))
             vo.wait_until("c")
             self.play(FadeIn(side[2]), FadeIn(bars[1]))
             vo.wait_until("d")

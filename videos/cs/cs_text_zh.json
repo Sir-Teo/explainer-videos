@@ -16710,7 +16710,7 @@
     "all 32{,}767 possible process IDs \\ (each square: \\ 32 of them)": "全部 32{,}767 个可能的进程号 \\ （每个方块：\\ 32 个）",
     "Debian, \\ 2006--2008: \\ a line removed from OpenSSL left the process ID as the \\textbf{only} randomness": "Debian，\\ 2006--2008：\\ 从 OpenSSL 删掉的一行，让进程号成了\\textbf{唯一的}随机性",
     "so every key generated on Debian and Ubuntu came from a list of 32{,}767 per key type: \\ SSH keys, \\ TLS certificates": "于是 Debian 和 Ubuntu 上生成的每把密钥，每种类型都来自一张 32{,}767 项的列表：\\ SSH 密钥、\\ TLS 证书",
-    "our toy: \\ a 128-bit AES key seeded by PID 23107: \\ found after 23{,}107 tries{,} \\ 2 seconds": "我们的玩具：\\ 以进程号 23107 为种子的 128 位 AES 密钥：\\ 23{,}107 次尝试后找到{,} \\ 2 秒",
+    "our toy: \\ a 128-bit AES key seeded by PID 23107: \\ found after 23{,}107 tries{,} \\ 2 seconds": "我们的玩具：\\ 128 位 AES 密钥，以进程号 23107 为种子：\\ 23{,}107 次尝试后找到{,} \\ 2 秒",
     "Dual\\_EC\\_DRBG \\ (NIST, 2006--2014): \\ a generator whose constants could hide a back door": "Dual\\_EC\\_DRBG \\ （NIST，2006--2014）：\\ 一个常数里可能藏着后门的生成器",
     "use the operating system's generator: \\ \\texttt{os.urandom}, \\ \\texttt{secrets}, \\ \\texttt{getrandom()}": "用操作系统的生成器：\\ \\texttt{os.urandom}、\\ \\texttt{secrets}、\\ \\texttt{getrandom()}",
     "Substitution and frequency analysis": "替换密码与频率分析",

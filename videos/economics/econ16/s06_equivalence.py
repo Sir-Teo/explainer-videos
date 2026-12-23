@@ -106,12 +106,12 @@ class Equivalence(VoiceoverScene):
             "average, with less than two thirds of the spread. A seller who fears a bad day, like a government with "
             "a budget to meet, should prefer to be paid the bids."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(axs[0]), FadeIn(axs[1]), FadeIn(tag))
+            self.play(FadeIn(head), FadeIn(tag))
             vo.wait_until("a")
-            self.play(LaggedStart(*[GrowFromEdge(r, DOWN) for r in bars[0]], lag_ratio=0.05), FadeIn(notes[0]),
+            self.play(FadeIn(axs[0]), LaggedStart(*[GrowFromEdge(r, DOWN) for r in bars[0]], lag_ratio=0.05), FadeIn(notes[0]),
                       run_time=2)
             vo.wait_until("b")
-            self.play(LaggedStart(*[GrowFromEdge(r, DOWN) for r in bars[1]], lag_ratio=0.05), FadeIn(notes[1]),
+            self.play(FadeIn(axs[1]), LaggedStart(*[GrowFromEdge(r, DOWN) for r in bars[1]], lag_ratio=0.05), FadeIn(notes[1]),
                       run_time=2)
             vo.wait_until("c")
             self.play(FadeIn(foot))
