@@ -99,11 +99,12 @@ class Search(VoiceoverScene):
             "the target. Psyche's version of these searches, built in the next chapter, is shallower, and the next "
             "chapter explains why."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag), FadeIn(ptag), *[FadeIn(p[0]) for p in panels],
-                      *[FadeIn(p[1]) for p in panels], FadeIn(key))
+            self.play(FadeIn(head), FadeIn(tag), FadeIn(ptag), FadeIn(panels[0][0]), FadeIn(panels[0][1]),
+                      FadeIn(key))
             vo.wait_until("a")
             self.play(Create(panels[0][2]), Create(panels[0][3]), FadeIn(panels[0][4]), FadeIn(rows[0]), run_time=1.5)
             vo.wait_until("b")
+            self.play(FadeIn(panels[1][0]), FadeIn(panels[1][1]), run_time=0.5)
             self.play(Create(panels[1][2]), Create(panels[1][3]), FadeIn(panels[1][4]), FadeIn(rows[1]), run_time=1.5)
             vo.wait_until("c")
             self.play(FadeIn(rows[2]))

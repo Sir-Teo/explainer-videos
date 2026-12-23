@@ -150,10 +150,12 @@ class Controllers(VoiceoverScene):
             "functional imaging, carried prediction errors computed both ways. People are neither pure creatures of "
             "habit nor pure planners."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag), *[FadeIn(p[0]) for p in panels], *[FadeIn(p[2]) for p in panels],
-                      *[FadeIn(p[3]) for p in panels], FadeIn(lg))
+            self.play(FadeIn(head), FadeIn(tag), FadeIn(panels[0][0]), FadeIn(panels[0][2]), FadeIn(panels[0][3]),
+                      FadeIn(lg))
             for m, p, r in zip("abc", panels, rows):
                 vo.wait_until(m)
+                if m != "a":
+                    self.play(FadeIn(p[0]), FadeIn(p[2]), FadeIn(p[3]), run_time=0.5)
                 self.play(LaggedStart(*[GrowFromEdge(b, DOWN) for b in p[1]], lag_ratio=0.2), FadeIn(r), run_time=1.5)
         self.clear_scene()
 

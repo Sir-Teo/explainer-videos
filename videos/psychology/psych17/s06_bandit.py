@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer import boards
 from videos.psychology.psych17.common import *  # noqa: F403
 
 
@@ -46,18 +48,20 @@ class Bandit(VoiceoverScene):
         with self.voiceover(
             "The simplest place to watch a learner choose is a two-armed bandit, named after slot machines, the "
             "one-armed bandits. <bookmark mark='a'/> Two machines; one pays eighty percent of the time and the other "
-            "twenty. Halfway through, without warning, they swap. Here's Psyche playing, a Q-learner with a "
+            "twenty. Halfway through, without warning, they swap. <bookmark mark='a2'/> Here's Psyche playing, a Q-learner with a "
             "learning rate of point three. The lines are its two values; each tick is a choice, coloured when it "
             "paid. <bookmark mark='b'/> It settles on the good machine, keeps sampling the other now and then, and "
             "after the swap it takes a few disappointments to notice and switch. <bookmark mark='c'/> A summary often "
             "used with people is win-stay, lose-shift: how often you repeat a choice that paid, and leave one that "
             "didn't. The course page lets you play this game yourself, and fits your own learning rate."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(A), FadeIn(lg), FadeIn(tag))
-            vo.wait_until("a")
+            B.meanwhile(self, vo, "a", boards.picture("lever vs lever"), r"which machine would you play?", also=(FadeIn(head), FadeIn(tag)))
+            self.play(FadeIn(A), FadeIn(lg), run_time=0.8)
             self.play(Create(flip), FadeIn(fl), FadeIn(rows[0]))
+            vo.wait_until("a2")
+            self.play(Create(qa), Create(qb), LaggedStart(*[FadeIn(k) for k in ticks], lag_ratio=0.01), run_time=6.0)
             vo.wait_until("b")
-            self.play(Create(qa), Create(qb), LaggedStart(*[FadeIn(k) for k in ticks], lag_ratio=0.01), run_time=4.0)
+            self.play(Indicate(fl, color=WHITE))
             vo.wait_until("c")
             self.play(FadeIn(rows[1]))
         self.clear_scene()

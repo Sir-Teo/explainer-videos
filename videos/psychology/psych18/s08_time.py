@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer import boards
 from videos.psychology.psych18.common import *  # noqa: F403
 
 
@@ -63,16 +65,17 @@ class Time(VoiceoverScene):
             "the next letter in the stream overwrites it. At lag one it slips into consolidation together with the "
             "first. Psyche's version reproduces the dip and the sparing."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag), FadeIn(A))
+            B.meanwhile(self, vo, "a", boards.picture("eye > hourglass"), r"attention also runs out in time", also=(FadeIn(head), FadeIn(tag)))
             vo.wait_until("a")
             self.play(LaggedStart(*[FadeIn(x) for x in stream], lag_ratio=0.15), FadeIn(rows[0]), run_time=1.5)
             self.play(FadeIn(t1), FadeIn(t2))
             vo.wait_until("b")
-            self.play(FadeIn(win), FadeIn(wl), FadeIn(rows[1]))
+            self.play(FadeIn(A), FadeIn(ptag), run_time=0.6)
+            self.play(Create(c), FadeIn(win), FadeIn(wl), FadeIn(rows[1]), run_time=2.0)
             vo.wait_until("c")
             self.play(FadeIn(rows[2]))
             vo.wait_until("d")
-            self.play(FadeIn(rows[3]), Create(c), FadeIn(ptag), run_time=2.0)
+            self.play(FadeIn(rows[3]), Indicate(c, color=WHITE, scale_factor=1.0))
         self.clear_scene()
 
     def bottleneck(self):

@@ -3,6 +3,7 @@ from __future__ import annotations
 from explainer.industry import draw as D
 from explainer import storyboard as B
 
+from explainer import boards
 from videos.psychology.psych34.common import *  # noqa: F403
 
 
@@ -136,14 +137,11 @@ class Groups(VoiceoverScene):
         k, m = np.asarray(d["k"]), np.asarray(d["mention"])
         b = bars(A.ax, k, m, [AUTH] + [CROWD] * 4, width=0.6)
         rows = rows_of([
-            (r"Stasser and Titus, \ 1985: \ each member of a group read part of the information about political "
-             r"candidates; \ pooled, \ it favoured one, \ but each member's share favoured another", WHITE),
-            (r"groups discussed what everyone already knew, \ and rarely found the best candidate", AUTH),
             (r"their sampling model: \ if each person who knows a fact mentions it with chance $p$, \ a fact known "
              r"to $k$ comes up with chance $1 - (1 - p)^k$", MODEL),
             (r"shared facts win the discussion by arithmetic alone: \ ask members to write down what they know "
              r"first", YOU),
-        ], 5.6, 19, 0.32).move_to([3.6, -0.3, 0])
+        ], 5.6, 26, 0.5).move_to([3.6, -0.3, 0])
         tag = psyche_tag(r"\texttt{social.mentions}; \ Stasser \& Titus (1985)")
         with self.voiceover(
             "The second weakness of groups is subtler. <bookmark mark='a'/> In 1985 Stasser and Titus "
@@ -155,13 +153,12 @@ class Groups(VoiceoverScene):
             "<bookmark mark='d'/> Shared facts win the discussion by arithmetic alone. The remedy is cheap: ask "
             "members to write down what they know before anyone talks."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag), FadeIn(A))
-            vo.wait_until("a")
-            self.play(FadeIn(rows[0]))
-            vo.wait_until("b")
-            self.play(FadeIn(rows[1]))
-            vo.wait_until("c")
-            self.play(LaggedStart(*[GrowFromEdge(b_, DOWN) for b_ in b], lag_ratio=0.3), FadeIn(rows[2]))
+            B.meanwhile(self, vo, "a", boards.picture("p5 ?"), r"what does a group not say?", also=(FadeIn(head),))
+            B.meanwhile(self, vo, "b", boards.picture("matrix_puzzle > ballot"), r"each member holds one piece, 1985",
+                        also=(FadeIn(tag),))
+            B.meanwhile(self, vo, "c", boards.picture("speech = speech = speech"), r"they talk about what all of them know", AUTH)
+            self.play(FadeIn(A), run_time=0.6)
+            self.play(LaggedStart(*[GrowFromEdge(b_, DOWN) for b_ in b], lag_ratio=0.3), FadeIn(rows[0]))
             vo.wait_until("d")
-            self.play(FadeIn(rows[3]))
+            self.play(FadeIn(rows[1]))
         self.clear_scene()
