@@ -2,6 +2,8 @@ from __future__ import annotations
 
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs58.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, load, mono
+from explainer.industry import draw as D
+from explainer import storyboard as B
 
 
 class Hook(WatchScene):
@@ -45,8 +47,8 @@ class Hook(WatchScene):
             "<bookmark mark='d'/> These are operational, denotational and axiomatic semantics, and the deep results "
             "of this part say when they agree."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(prog))
-            vo.wait_until("a")
+            B.meanwhile(self, vo, "a", B.pair(B.pic("code_page"), B.arrow(), B.say_("?", HEAD), h=2.4, w=2.6),
+                        r"one program, three answers", HEAD, also=(FadeIn(head), FadeIn(prog),))
             self.play(FadeIn(b1[0]), LaggedStart(*[FadeIn(s) for s in steps], lag_ratio=0.2), run_time=2)
             vo.wait_until("b")
             self.play(FadeIn(b2[0]), LaggedStart(*[FadeIn(r) for r in chain], lag_ratio=0.25), FadeIn(b2[2]),

@@ -3,6 +3,8 @@ from __future__ import annotations
 import numpy as np
 
 from videos.stats.stats5.common import *  # noqa: F403
+from explainer.industry import draw as D
+from explainer import storyboard as B
 
 
 class Hook(StatsScene):
@@ -34,8 +36,8 @@ class Hook(StatsScene):
             "eugenics, the attempt to improve the human race by controlling who has children. The statistics he "
             "invented outlived those aims, which this series does not share; but the record should say both."
         ) as vo:
-            self.play(FadeIn(tl))
-            vo.wait_until("a")
+            B.meanwhile(self, vo, "a", B.row(*[D.person(h, color=c) for h, c in ((2.7, "#7FC8F8"), (2.2, "#F6C453"), (2.45, "#5BC98C"), (1.8, "#F29CB7"))]),
+                        r"how tall are the children of tall parents?", S.MUSEUM, also=(FadeIn(tl),))
             self.play(FadeIn(hc, shift=RIGHT * 0.2))
             vo.wait_until("b")
             self.play(FadeIn(rec))

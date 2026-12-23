@@ -155,6 +155,7 @@
   "How does an FM-index count a pattern?": "FM 索引怎样统计一个模式？",
   "Backward search: one rank step per character": "后向搜索：每个字符一步秩查询",
   "What does Myers' diff find?": "迈尔斯的 diff 找到什么？",
-  "A shortest edit script": "一个最短的编辑脚本"
+  "A shortest edit script": "一个最短的编辑脚本",
+  "where, in twenty-five megabytes?": "在25兆字节的哪里？"
  }
 }

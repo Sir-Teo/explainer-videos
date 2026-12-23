@@ -2,6 +2,8 @@ from __future__ import annotations
 
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs47.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, load
+from explainer.industry import draw as D
+from explainer import storyboard as B
 
 
 class Hook(WatchScene):
@@ -46,8 +48,9 @@ class Hook(WatchScene):
             "began with an index of twenty-four million pages. <bookmark mark='c'/> Today's indexes hold hundreds of "
             "billions of pages, and rank them with learned models and dense vectors as well as words."
         ) as vo:
-            self.play(FadeIn(head), Create(axis))
-            vo.wait_until("a")
+            B.meanwhile(self, vo, "a", B.pair(B.pic("two_docs"), B.arrow(), D.magnifier(), h=2.8, w=3.2),
+                        r"ten pages, out of hundreds of billions", HEAD, also=(FadeIn(head),))
+            self.play(Create(axis), run_time=0.5)
             self.play(LaggedStart(*[FadeIn(m) for m in marks[:3]], lag_ratio=0.5), run_time=3)
             vo.wait_until("b")
             self.play(FadeIn(marks[3]))

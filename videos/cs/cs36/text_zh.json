@@ -53,6 +53,7 @@
   "What decides BGP routes?": "是什么决定 BGP 路由？",
   "Business policy, not distance": "商业策略，而不是距离",
   "What does RPKI sign?": "RPKI 签的是什么？",
-  "Which system may originate a prefix": "哪个系统可以宣告一个前缀"
+  "Which system may originate a prefix": "哪个系统可以宣告一个前缀",
+  "San Francisco to Frankfurt": "从旧金山到法兰克福"
  }
 }

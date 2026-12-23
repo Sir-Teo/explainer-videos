@@ -2,6 +2,8 @@ from __future__ import annotations
 
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs31.common import (BG, DATA, HEAD, KERN, NO, PART, YES, gantt, load, mono, time_axis)
+from explainer.industry import draw as D
+from explainer import storyboard as B
 
 
 class Hook(WatchScene):
@@ -46,8 +48,8 @@ class Hook(WatchScene):
             "machine for a fraction of a second in turn. <bookmark mark='e'/> Every user then sees a whole computer of "
             "their own, while the computer itself works through a queue."
         ) as vo:
-            self.play(FadeIn(head))
-            vo.wait_until("a")
+            B.meanwhile(self, vo, "a", B.pair(D.server_rack(), D.coin_stack(6), B.pic("hourglass"), h=2.6, w=3.0),
+                        r"millions of dollars, and mostly waiting", NO, also=(FadeIn(head),))
             self.play(LaggedStart(*[FadeIn(b) for b in bars], lag_ratio=0.08), FadeIn(cap[0]), run_time=2.0)
             vo.wait_until("b")
             self.play(FadeIn(cap[1]))

@@ -147,6 +147,22 @@ def storyboard(scene, vo, marks, panels: list[Panel], tag=None, strip: bool = Tr
         # (the last picture lives on until the beat ends: clear_scene drops what drives it)
 
 
+def meanwhile(scene, vo, mark, picture, words: str = "", color=None, also=()):
+    """A large picture for what is said before the beat's own drawing has anything to show: up at once, with ``also``
+    (the heading, a timeline), and gone when ``mark`` is reached.  A film's first ten seconds are where most viewers
+    decide, so they never pass over a title on black."""
+    pic = fit(picture)
+    text = phrase_of(words, color or HUES[0]).move_to(DOWN * 2.72) if words else VGroup()
+    with scene.wide():
+        scene.play(enter(scene, pic, 0.8), FadeIn(text, shift=UP * 0.15), *also, run_time=0.8)
+        scene.add(pic, text)
+        life = Life(scene, pic)
+        life.start()
+        vo.wait_until(mark)
+        life.stop()
+        scene.play(FadeOut(pic), FadeOut(text), run_time=0.35)
+
+
 # ------------------------------------------------------------------------------------------------- small compositions
 def row(*parts, buff=0.7, edge=ORIGIN):
     return VGroup(*parts).arrange(RIGHT, buff=buff, aligned_edge=edge)

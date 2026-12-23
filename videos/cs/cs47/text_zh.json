@@ -67,6 +67,7 @@
   "Why partition an index by document?": "为什么按文档划分索引？",
   "Balanced load, local scoring; at the cost of the tail": "负载均衡，本地打分；代价是尾部延迟",
   "How does product quantization save space?": "乘积量化怎样节省空间？",
-  "Codes for sub-vectors from small codebooks": "用小码本给子向量编码"
+  "Codes for sub-vectors from small codebooks": "用小码本给子向量编码",
+  "ten pages, out of hundreds of billions": "几千亿个网页里，挑出十个"
  }
 }

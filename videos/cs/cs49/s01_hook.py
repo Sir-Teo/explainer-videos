@@ -2,6 +2,8 @@ from __future__ import annotations
 
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs49.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES
+from explainer.industry import draw as D
+from explainer import storyboard as B
 
 
 def tile(title, idea, part, col, w=3.1, h=1.55):
@@ -36,15 +38,16 @@ class Hook(WatchScene):
                              r"built, \ each stress-tested in simulation", 12.4, font_size=21, color=WHITE).to_edge(
             DOWN, buff=0.5)
         with self.voiceover(
-            "This part designs eight systems that almost everyone uses. <bookmark mark='a'/> A URL shortener, a news "
-            "feed, a chat service and a web crawler. <bookmark mark='b'/> A ride-hailing dispatcher, a video "
+            "Tap a short link. One address, out of billions, has to come back before you notice the wait. "
+            "<bookmark mark='a'/> This part designs eight systems like that one, the kind almost everyone uses. A URL "
+            "shortener, a news feed, a chat service and a web crawler. <bookmark mark='b'/> A ride-hailing dispatcher, a video "
             "platform, a payment ledger and a collaborative editor. <bookmark mark='c'/> Each one turns on a single "
             "hard idea, and every one of those ideas is something this series has already built: the birthday bound, "
             "fan-out, logical clocks, Bloom filters, the assignment problem, control loops, idempotency and CRDTs. "
             "Each design starts on a napkin and ends in a simulation."
         ) as vo:
-            self.play(FadeIn(head))
-            vo.wait_until("a")
+            B.meanwhile(self, vo, "a", B.pair(D.phone(), B.arrow(), B.pic("links"), B.arrow(), D.web_page(), h=2.6, w=2.6),
+                        r"one address, out of billions", HEAD, also=(FadeIn(head),))
             self.play(LaggedStart(*[FadeIn(t, shift=UP * 0.1) for t in tiles[:4]], lag_ratio=0.3), run_time=2.5)
             vo.wait_until("b")
             self.play(LaggedStart(*[FadeIn(t, shift=UP * 0.1) for t in tiles[4:]], lag_ratio=0.3), run_time=2.5)

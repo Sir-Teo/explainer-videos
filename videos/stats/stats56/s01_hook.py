@@ -30,8 +30,7 @@ class Hook(StatsScene):
             label(r"so replications come in smaller: \ the winner's curse", font_size=28, color=SELC),
         ), 12.4, 0.35, [0, -1.6, 0])
         with self.voiceover(
-            "This is the first part of the research stage. Each part from here centres on a few recent papers, proves their "
-            "main results, reproduces their central experiment, and ends with open problems. <bookmark mark='a'/> In 2008 "
+            "<bookmark mark='a'/> In 2008 "
             "John Ioannidis published a paper with a blunt title: why most discovered true associations are inflated. "
             "<bookmark mark='b'/> A field tests many associations, and reports the ones whose estimates cross a threshold. "
             "<bookmark mark='c'/> But crossing the threshold selects the lucky draws, the ones whose noise happened to push "

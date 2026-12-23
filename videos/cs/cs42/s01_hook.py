@@ -3,6 +3,8 @@ from __future__ import annotations
 from explainer.cs import *  # noqa: F403
 from explainer.tts import REPO_ROOT
 from videos.cs.cs42.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, load
+from explainer.industry import draw as D
+from explainer import storyboard as B
 
 # a typical first visit, in milliseconds (illustrative): (layer, start, end, colour, part it comes from)
 STEPS = [
@@ -58,8 +60,9 @@ class Hook(WatchScene):
             "element, lays out the page, and paints it. <bookmark mark='d'/> That last stretch, from bytes to "
             "pixels, is this part's subject: what a browser does with a page once it has one."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(bar), Write(url))
-            vo.wait_until("a")
+            B.meanwhile(self, vo, "a", B.row(B.note_("enter", "#7FC8F8", 54), B.arrow(), D.web_page()),
+                        r"a few hundred milliseconds", HEAD, also=(FadeIn(head),))
+            self.play(FadeIn(bar), FadeIn(url), run_time=0.5)
             self.play(Create(axis), FadeIn(ticks), FadeIn(illus))
             self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.2) for r in rows[:3]], lag_ratio=0.5), run_time=3)
             vo.wait_until("b")

@@ -61,6 +61,7 @@
   "OT or CRDT for an editor?": "编辑器用 OT 还是 CRDT？",
   "Transform positions, or give characters identities": "变换位置，或给字符以身份",
   "What is hinted handoff?": "什么是提示移交？",
-  "A stand-in stores writes for a down node": "一个替补节点替宕机的节点保存写入"
+  "A stand-in stores writes for a down node": "一个替补节点替宕机的节点保存写入",
+  "one address, out of billions": "几十亿个地址中的一个"
  }
 }

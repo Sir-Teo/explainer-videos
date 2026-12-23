@@ -2,6 +2,8 @@ from __future__ import annotations
 
 from videos.psychology.psych3.common import *  # noqa: F403
 from explainer.chapter_art import title_art
+from explainer.industry import draw as D
+from explainer import storyboard as B
 
 
 class Hook(VoiceoverScene):
@@ -46,8 +48,8 @@ class Hook(VoiceoverScene):
             "door they went in. They ask for more time. <bookmark mark='d'/> In 1940 comes the final report. It "
             "doesn't reach a conclusion. It prints the members' separate opinions, and they run from yes to never."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(src))
-            vo.wait_until("a")
+            B.meanwhile(self, vo, "a", B.pic("round_table", 4.0),
+                        r"1932: a committee is appointed", P.ACCENT, also=(FadeIn(head), FadeIn(src),))
             self.play(LaggedStart(*[FadeIn(p, shift=UP * 0.1) for p in crowd], lag_ratio=0.08), FadeIn(who), run_time=2.5)
             self.play(FadeIn(q, shift=UP * 0.2))
             vo.wait_until("b")

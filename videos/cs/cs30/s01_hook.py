@@ -2,6 +2,8 @@ from __future__ import annotations
 
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs30.common import (BG, CTRL, DATA, HEAD, LAM, NO, PART, YES, flow_box, load, mono)
+from explainer.industry import draw as D
+from explainer import storyboard as B
 
 
 def person(name, color, pos):
@@ -50,8 +52,9 @@ class Hook(WatchScene):
             "computed five to the power six times fifteen, by different routes. Whitfield Diffie and Martin Hellman "
             "published this in 1976, and it changed what cryptography could do."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(alice), FadeIn(bob), FadeIn(eve))
-            vo.wait_until("a")
+            B.meanwhile(self, vo, "a", B.pair(D.person(2.4, color=DATA), B.pic("speech"), B.pic("ear"), B.pic("speech"), D.person(2.4, color=HEAD), h=2.3, w=2.2),
+                        r"every word is overheard", NO, also=(FadeIn(head),))
+            self.play(FadeIn(alice), FadeIn(bob), FadeIn(eve), run_time=0.5)
             self.play(FadeIn(pub))
             vo.wait_until("b")
             self.play(FadeIn(a_secret), FadeIn(b_secret))

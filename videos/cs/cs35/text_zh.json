@@ -48,6 +48,7 @@
   "What is write skew?": "什么是写偏斜？",
   "Two snapshots each keep an invariant; together they break it": "两个快照各自保持不变量；合起来却破坏了它",
   "ARIES's three passes?": "ARIES 的三遍？",
-  "Analysis, redo, undo": "分析、重做、撤销"
+  "Analysis, redo, undo": "分析、重做、撤销",
+  "count the words, sort, print the top twenty": "数单词，排序，打印前二十名"
  }
 }

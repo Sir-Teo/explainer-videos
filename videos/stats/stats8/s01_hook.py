@@ -35,8 +35,8 @@ class Hook(StatsScene):
             "or minus one point nine six standard errors, is too narrow. Guinness let him publish the answer in 1908, "
             "but only under a pen name: Student."
         ) as vo:
-            self.play(FadeIn(tl))
-            vo.wait_until("a")
+            B.meanwhile(self, vo, "a", B.pair(D.barrel(), D.flask(), D.person(2.6, color="#F6C453"), h=2.6, w=2.8),
+                        r"a brewery hires a chemist", S.MUSEUM, also=(FadeIn(tl),))
             self.play(FadeIn(hc, shift=UP * 0.2), FadeIn(rows[0]))
             vo.wait_until("b")
             self.play(FadeIn(rows[1]))

@@ -31,7 +31,9 @@ class Hook(WatchScene):
         with self.voiceover(
             f"Queequeg, the harpooner of Moby-Dick. Where does his name appear in the thirty novels, twenty-five megabytes of text? <bookmark mark='a'/> The obvious method compares the name against the text at every position: about twenty-five million character comparisons, roughly one per character. <bookmark mark='b'/> Knuth, Morris and Pratt's algorithm guarantees it never needs more than two per character, and never looks back. <bookmark mark='c'/> Boyer and Moore's algorithm looks at the end of the name first and skips ahead: three and a half million comparisons, seven times fewer. <bookmark mark='d'/> And an index built from a strange permutation of the text, the Burrows–Wheeler transform, counts with sixteen rank requests. A rank request can do more work than one character comparison; the index build and locating all positions are separate costs. <bookmark mark='e'/> All four agree on the count: {d['hits']} occurrences."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(VGroup(*tab.cells[0])), FadeIn(tab.rule))
+            B.meanwhile(self, vo, "a", B.pair(D.bookshelf(), B.pic("whale"), B.say_("?", HEAD), h=2.6, w=3.6),
+                        r"where, in twenty-five megabytes?", HEAD, also=(FadeIn(head),))
+            self.play(FadeIn(VGroup(*tab.cells[0])), FadeIn(tab.rule), run_time=0.4)
             for mk, r in zip("abcd", tab.cells[1:]):
                 vo.wait_until(mk)
                 self.play(FadeIn(VGroup(*r), shift=RIGHT * 0.1))

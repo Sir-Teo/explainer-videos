@@ -46,8 +46,8 @@ class Hook(VoiceoverScene):
             "lexical hypothesis: the differences between people that matter in daily life are the ones a language "
             "bothers to name."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            vo.wait_until("a")
+            B.meanwhile(self, vo, "a", B.pair(D.book(), B.arrow(), D.person(2.6, color="#F6C453"), h=2.8, w=3.0),
+                        r"every word there is for a person", WHITE, also=(FadeIn(head), FadeIn(tag)))
             self.play(FadeIn(book, shift=RIGHT * 0.2))
             vo.wait_until("b")
             self.play(LaggedStart(*[FadeIn(w, scale=0.8) for w in cloud], lag_ratio=0.12), run_time=3.5)

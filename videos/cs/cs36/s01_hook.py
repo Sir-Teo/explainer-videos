@@ -3,6 +3,8 @@ from __future__ import annotations
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs36.common import (CODE, ETH, HEAD, IPC, NO, PART, PAY, UDPC, YES, grid_table, header_strip, load,
                                    mono, world)
+from explainer.industry import draw as D
+from explainer import storyboard as B
 
 
 class Hook(WatchScene):
@@ -36,8 +38,8 @@ class Hook(WatchScene):
             "<bookmark mark='b'/> Here are the actual bytes, as our network builds them. <bookmark mark='c'/> Every "
             "layer adds its own envelope, and every one of them is there for a reason this part will find."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(msg))
-            vo.wait_until("a")
+            B.meanwhile(self, vo, "a", B.pair(D.laptop(), B.arrow(), B.pic("envelope"), B.arrow(), D.laptop(), h=2.0, w=2.6),
+                        r"San Francisco to Frankfurt", HEAD, also=(FadeIn(head), FadeIn(msg),))
             self.play(LaggedStart(*[FadeIn(s, shift=DOWN * 0.1) for s in strip], lag_ratio=0.25))
             vo.wait_until("b")
             self.play(FadeIn(dump))

@@ -2,6 +2,8 @@ from __future__ import annotations
 
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs35.common import (CODE, DATA, HEAD, LAM, NO, PART, YES, box, code, grid_table, load, mono, num)
+from explainer.industry import draw as D
+from explainer import storyboard as B
 
 
 class Hook(WatchScene):
@@ -48,8 +50,8 @@ class Hook(WatchScene):
             "million rows, one per word, it gives exactly the same twenty answers, <bookmark mark='d'/> and sqlite, "
             "on this machine, answers in about two seconds, with no instructions at all about hash tables or sorts."
         ) as vo:
-            self.play(FadeIn(head))
-            vo.wait_until("a")
+            B.meanwhile(self, vo, "a", B.pair(D.book(), B.arrow(), B.pic("hash"), B.arrow(), B.pic("clipboard"), h=2.7, w=2.0),
+                        r"count the words, sort, print the top twenty", HEAD, also=(FadeIn(head),))
             self.play(FadeIn(lg))
             vo.wait_until("b")
             self.play(FadeIn(rg))

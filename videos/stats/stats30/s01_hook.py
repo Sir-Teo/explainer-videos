@@ -38,10 +38,9 @@ class Hook(StatsScene):
             "from one normal, and now and then one from a normal three times as wide, a gross error. "
             "<bookmark mark='c'/> His answer reshaped statistics."
         ) as vo:
-            self.play(FadeIn(tl))
-            vo.wait_until("a")
-            self.play(FadeIn(rows[0]))
-            vo.wait_until("b")
+            B.meanwhile(self, vo, "b", B.pair(B.pic("bell"), B.say_("$s$", PATH), D.trophy(), h=2.5, w=3.2),
+                        r"for normal data, the standard deviation wins", PATH, also=(FadeIn(tl),))
+            self.play(FadeIn(rows[0]), run_time=0.4)
             self.play(FadeIn(hc, shift=UP * 0.2), FadeIn(rows[1]))
             vo.wait_until("c")
         self.clear_scene()

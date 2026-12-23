@@ -3,6 +3,8 @@ from __future__ import annotations
 import numpy as np
 
 from videos.stats.stats3.common import *  # noqa: F403
+from explainer.industry import draw as D
+from explainer import storyboard as B
 
 
 class Hook(StatsScene):
@@ -45,8 +47,8 @@ class Hook(StatsScene):
             f"average of {d['lam']:.2f} per corps per year. Random misfortunes, as unpredictable as anything could "
             "be. And yet Bortkiewicz showed they follow a formula."
         ) as vo:
-            self.play(FadeIn(tl))
-            vo.wait_until("a")
+            B.meanwhile(self, vo, "a", B.pair(D.book(), B.say_("?", S.RESID), h=2.8, w=2.8),
+                        r"a small book with a strange subject", S.MUSEUM, also=(FadeIn(tl),))
             self.play(FadeIn(hc, shift=RIGHT * 0.2))
             vo.wait_until("b")
             self.play(FadeIn(grid, lag_ratio=0.01), FadeIn(cl), FadeIn(yl), FadeIn(tag), run_time=2.0)

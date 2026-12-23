@@ -2,6 +2,8 @@ from __future__ import annotations
 
 from videos.psychology.psych58.common import *  # noqa: F403
 from explainer.chapter_art import title_art
+from explainer.industry import draw as D
+from explainer import storyboard as B
 
 
 def tiles(D, cols: int = 8, size: int = 8, height: float = 4.0, center=ORIGIN) -> Group:
@@ -51,8 +53,8 @@ class Hook(VoiceoverScene):
             "much. After fifty, structure. <bookmark mark='e'/> After four hundred, they've become small, oriented "
             "edge detectors: Part 13's simple cells, grown from a principle."
         ) as vo:
-            self.play(FadeIn(head))
-            vo.wait_until("a")
+            B.meanwhile(self, vo, "a", B.pair(Line([-0.9, -1.1, 0], [0.9, 1.1, 0], color="#F6C453", stroke_width=16), B.arrow(), B.pic("neuron"), h=2.6, w=3.4),
+                        r"a brain cell that answers to one tilt", MODEL, also=(FadeIn(head),))
             self.play(FadeIn(pic), FadeIn(cap))
             vo.wait_until("b")
             self.play(FadeIn(rows[0]), FadeIn(tag))

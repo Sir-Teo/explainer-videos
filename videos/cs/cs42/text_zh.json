@@ -46,6 +46,7 @@
   "What does the same-origin policy stop?": "同源策略阻止了什么？",
   "Pages reading other origins' responses": "页面读取其他源的响应",
   "How does CSP limit XSS?": "CSP 怎样限制 XSS？",
-  "Scripts run only from listed sources": "脚本只能来自列出的来源"
+  "Scripts run only from listed sources": "脚本只能来自列出的来源",
+  "a few hundred milliseconds": "几百毫秒"
  }
 }

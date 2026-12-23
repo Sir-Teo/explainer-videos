@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 from videos.stats.stats42.common import *  # noqa: F403
+from explainer.industry import draw as D
+from explainer import storyboard as B
 
 
 class Hook(StatsScene):
@@ -21,11 +23,11 @@ class Hook(StatsScene):
             (r"--- the Ministry of Health", S.ACCENT),
         ], r"Ministry of Health \ \textbullet\ \ request for statistical advice").move_to([0, -0.6, 0])
         with self.voiceover(
-            "This part closes the master's degree, and like the last part of the bachelor's, it introduces no new method. "
-            "<bookmark mark='a'/> It begins with a letter. The World's ministry of health has two decisions to make before "
+            "A letter arrives. <bookmark mark='a'/> The World's ministry of health has two decisions to make before "
             "its budget closes, in six weeks. Both are about blood pressure, the island's largest cause of early death. "
             "They have some data, not as clean as they would like, and they want help. A statistician's working life is "
-            "made of letters like this one, and the master's is the degree that says you can answer them."
+            "made of letters like this one, and the master's is the degree that says you can answer them. This part closes "
+            "it, with no new method: only the letter, and the answer."
         ) as vo:
             self.play(FadeIn(tl))
             vo.wait_until("a")

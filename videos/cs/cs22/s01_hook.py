@@ -4,6 +4,8 @@ import numpy as np
 
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs22.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, load, mono, words)
+from explainer.industry import draw as D
+from explainer import storyboard as B
 
 
 def sign_image(fl, ex=None, scale=4):
@@ -68,8 +70,9 @@ class Hook(WatchScene):
             "and algorithms built on contradictory answers crash, loop forever, or return hulls that are not "
             "convex."
         ) as vo:
-            self.play(FadeIn(head), Create(line), FadeIn(q), FadeIn(r))
-            vo.wait_until("a")
+            B.meanwhile(self, vo, "a", VGroup(Line([-2.6, -1.2, 0], [2.6, 1.2, 0], color=WHITE, stroke_width=8), Dot([-0.9, 0.75, 0], radius=0.17, color=HEAD), label("?", font_size=90, color=HEAD).move_to([-1.7, 1.25, 0])),
+                        r"left of the line, right of it, or on it?", HEAD, also=(FadeIn(head),))
+            self.play(Create(line), FadeIn(q), FadeIn(r), run_time=0.6)
             self.play(FadeIn(labs), FadeIn(p), FadeIn(pv))
             vo.wait_until("b")
             self.play(LaggedStart(*[FadeIn(x, shift=RIGHT * 0.1) for x in rows], lag_ratio=0.6), run_time=3.0)

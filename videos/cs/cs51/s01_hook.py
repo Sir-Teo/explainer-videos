@@ -36,9 +36,10 @@ class Hook(WatchScene):
             "<bookmark mark='d'/> The error falls like one over the square root of the number of paths, the "
             "Monte Carlo rate of Part 20, so four times the work halves the noise."
         ) as vo:
-            self.play(FadeIn(head))
+            best = image(p["spp256"], height=5.2).move_to(DOWN * 0.45)
+            self.play(FadeIn(head), FadeIn(best), run_time=0.8)
             vo.wait_until("a")
-            self.play(FadeIn(imgs[0]))
+            self.play(FadeOut(best), FadeIn(imgs[0]), run_time=0.8)
             vo.wait_until("b")
             self.play(FadeIn(imgs[1]))
             self.play(FadeIn(imgs[2]))

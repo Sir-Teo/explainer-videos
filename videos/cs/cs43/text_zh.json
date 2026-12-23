@@ -65,6 +65,7 @@
   "What does a transactional outbox fix?": "事务性发件箱修复了什么？",
   "Lost events between two writes": "两次写之间丢失的事件",
   "What does a saga give up?": "saga 放弃了什么？",
-  "Isolation: steps commit one by one": "隔离：各步骤逐一提交"
+  "Isolation: steps commit one by one": "隔离：各步骤逐一提交",
+  "easy to assume, and false": "想当然，却不成立"
  }
 }

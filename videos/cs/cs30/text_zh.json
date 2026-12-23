@@ -52,6 +52,7 @@
   "Why does Shor threaten RSA and ECC?": "肖尔为什么威胁 RSA 和 ECC？",
   "Period finding solves factoring and discrete logs": "求周期能解决分解和离散对数",
   "What is learning with errors?": "什么是带误差学习？",
-  "Recover $s$ from $As + e$, with small noise $e$": "从 $As + e$ 恢复 $s$，其中噪声 $e$ 很小"
+  "Recover $s$ from $As + e$, with small noise $e$": "从 $As + e$ 恢复 $s$，其中噪声 $e$ 很小",
+  "every word is overheard": "每句话都有人偷听"
  }
 }

@@ -3,6 +3,8 @@ from __future__ import annotations
 import numpy as np
 
 from videos.stats.stats2.common import *  # noqa: F403
+from explainer.industry import draw as D
+from explainer import storyboard as B
 
 
 def coin_pile(n=64, cols=8, r=0.13, center=ORIGIN) -> VGroup:
@@ -57,8 +59,8 @@ class Hook(StatsScene):
             "<bookmark mark='d'/> In a few letters, they did, and in solving it they invented the mathematics of "
             "chance."
         ) as vo:
-            self.play(FadeIn(tl))
-            vo.wait_until("a")
+            B.meanwhile(self, vo, "a", B.pair(B.pic("quill"), B.pic("envelope"), B.pic("dice"), h=2.5, w=3.2),
+                        r"letters about a gamble", S.MUSEUM, also=(FadeIn(tl),))
             self.play(FadeIn(paris, shift=RIGHT * 0.2))
             vo.wait_until("b")
             self.play(FadeIn(toulouse, shift=LEFT * 0.2))

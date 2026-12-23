@@ -22,8 +22,8 @@ CHAPTERS = {
 
 ZH = {
     # ------------------------------------------------------------------ s01_hook
-    "This part designs eight systems that almost everyone uses.":
-        "这一部分设计8个几乎人人都在用的系统。<bookmark mark='a'/>短网址服务、信息流、聊天服务和网络爬虫。<bookmark mark='b'/>网约车派单系统、视频平台、支付账本和协同编辑器。"
+    "Tap a short link. One address, out of billions, has to":
+        "点一下短链接。几十亿个地址中的那一个，必须在你察觉到等待之前返回。<bookmark mark='a'/>这一部分设计8个这样的系统，也就是几乎人人都在用的那种。短网址服务、信息流、聊天服务和网络爬虫。<bookmark mark='b'/>网约车派单系统、视频平台、支付账本和协同编辑器。"
         "<bookmark mark='c'/>每一个都取决于一个困难的思想，而每一个这样的思想，这个系列都已经构建过：生日界、扇出、逻辑时钟、布隆过滤器、指派问题、控制回路、幂等性和 CRDT。"
         "每个设计都从一张餐巾纸开始，在一次模拟中结束。",
     "Every case follows the method of Part 48. <bookmark":

@@ -117,6 +117,7 @@
   "conjectured impossible": "猜想不可能",
   "How many guards for $n$ walls?": "$n$ 面墙需要几个警卫？",
   "Why is exact nearest-neighbour search hard in high dimensions?": "为什么高维里的精确最近邻搜索很难？",
-  "Distances concentrate": "距离集中了"
+  "Distances concentrate": "距离集中了",
+  "left of the line, right of it, or on it?": "在直线左边、右边，还是在线上？"
  }
 }

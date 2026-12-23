@@ -61,8 +61,8 @@ class Hook(VoiceoverScene):
             "quarter. <bookmark mark='c'/> A control group got nothing. It's a clean experiment: the price of one "
             "food falls, for some households and not others, and nothing else changes."
         ) as vo:
-            self.play(FadeIn(head, shift=DOWN * 0.2), FadeIn(tag))
-            vo.wait_until("a")
+            B.meanwhile(self, vo, "a", B.pair(D.magnifier(), D.house(), B.pic("piggy"), h=2.5, w=3.0),
+                        r"among the poorest households in China", COCO, also=(FadeIn(head, shift=DOWN * 0.2), FadeIn(tag),))
             self.play(FadeIn(facts[0]), FadeIn(facts[1]))
             vo.wait_until("b")
             self.play(LaggedStart(*[FadeIn(c, shift=RIGHT * 0.2) for c in cards], lag_ratio=0.3), FadeIn(facts[2]))

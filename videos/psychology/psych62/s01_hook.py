@@ -2,6 +2,8 @@ from __future__ import annotations
 
 from videos.psychology.psych62.common import *  # noqa: F403
 from explainer.chapter_art import title_art
+from explainer.industry import draw as D
+from explainer import storyboard as B
 
 
 class Hook(VoiceoverScene):
@@ -33,7 +35,8 @@ class Hook(VoiceoverScene):
             "alters and distorts the thing observed. <bookmark mark='d'/> Sixty-one parts later, it's time to "
             "answer him. Was Kant right?"
         ) as vo:
-            self.play(FadeIn(head), FadeIn(src))
+            B.meanwhile(self, vo, "a", B.pair(B.pic("quill"), B.crossed(B.pic("brain")), h=2.8, w=3.6),
+                        r"1786: never a science of the mind", KANT, also=(FadeIn(head), FadeIn(src)))
             for m, t in zip("abc", tiles):
                 vo.wait_until(m)
                 self.play(FadeIn(t, shift=UP * 0.2))

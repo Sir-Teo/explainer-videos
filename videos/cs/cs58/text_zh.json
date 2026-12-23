@@ -41,6 +41,7 @@
   "What are a monad's two operations?": "单子的两个操作是什么？",
   "return and bind": "return 和 bind",
   "What is a proposition under Curry--Howard?": "在柯里--霍华德之下，命题是什么？",
-  "A type; its proofs are programs": "一个类型；它的证明就是程序"
+  "A type; its proofs are programs": "一个类型；它的证明就是程序",
+  "one program, three answers": "一个程序，三种回答"
  }
 }

@@ -2,6 +2,8 @@ from __future__ import annotations
 
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs43.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, grid_table, load
+from explainer.industry import draw as D
+from explainer import storyboard as B
 
 FALLACIES = [r"the network is reliable", r"latency is zero", r"bandwidth is infinite", r"the network is secure",
              r"topology doesn't change", r"there is one administrator", r"transport cost is zero",
@@ -34,8 +36,8 @@ class Hook(WatchScene):
             "remote call looks exactly like a local one. <bookmark mark='c'/> And every one of them has taken down "
             "real systems."
         ) as vo:
-            self.play(FadeIn(head))
-            vo.wait_until("a")
+            B.meanwhile(self, vo, "a", B.pair(D.laptop(), B.pic("cable_cut"), D.server_rack(), h=2.4, w=3.2),
+                        r"easy to assume, and false", NO, also=(FadeIn(head),))
             self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in rows], lag_ratio=0.35), run_time=5)
             vo.wait_until("b")
             self.play(FadeIn(who))

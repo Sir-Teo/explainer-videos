@@ -2,6 +2,8 @@ from __future__ import annotations
 
 from videos.psychology.psych4.common import *  # noqa: F403
 from explainer.chapter_art import title_art
+from explainer.industry import draw as D
+from explainer import storyboard as B
 
 
 class Hook(VoiceoverScene):
@@ -44,8 +46,8 @@ class Hook(VoiceoverScene):
             "better in the test they'd already taken. The practice worked backwards in time. The author was "
             "Daryl Bem, a respected social psychologist at Cornell, and he called the paper Feeling the Future."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(src))
-            vo.wait_until("a")
+            B.meanwhile(self, vo, "a", B.pair(D.book(), B.pic("shuffle"), h=2.7, w=3.6),
+                        r"one step of the experiment, moved", SIG, also=(FadeIn(head), FadeIn(src),))
             self.play(FadeIn(l1), LaggedStart(*[FadeIn(s_) for s_ in usual], lag_ratio=0.5), FadeIn(arrows[:2]),
                       run_time=3.0)
             vo.wait_until("b")
