@@ -45,7 +45,7 @@ class Outro(VoiceoverScene):
         ) as vo:
             B.storyboard(self, vo, "ab", [
                 B.Panel(B.pair(B.say_(r"4", "#5AC8FA"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"your four numbers, checked"),
-                B.Panel(B.row(B.named(B.pair(B.say_(r"$26\%$", "#FF7A7A")), r"lowest offer", size=40), B.named(B.pair(B.say_(r"$0\%$", "#FF7A7A")), r"desire, predicted", size=40), B.named(B.pair(B.say_(r"$1.5\times$", "#FF7A7A")), r"survival odds", size=40), B.named(B.pair(B.say_(rf"{spct(d['mean_loo'])}", "#FF7A7A")), r"divorce model", size=40), buff=0.9), r"the four answers"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"$26\%$", "#FF7A7A")), r"lowest offer", size=40), B.named(B.pair(B.say_(r"$0\%$", "#FF7A7A")), r"desire, predicted", size=40), B.named(B.pair(B.say_(r"$1.5\times$", "#FF7A7A")), r"survival odds", size=40), B.named(B.pair(B.say_(rf"${100 * d['mean_loo']:.0f}\%$", "#FF7A7A")), r"divorce model", size=40), buff=0.9), r"the four answers"),
                 B.Panel(B.pair(B.pic("crowd_dots"), B.pic("shield_check"), B.crossed(B.pic("heart")), h=2.2, w=3.0, buff=0.6), r"bargains are predictable; bonds are not"),
             ])
         self.clear_scene()

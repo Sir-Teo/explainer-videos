@@ -18,7 +18,7 @@ class Societies(VoiceoverScene):
     def fifteen(self):
         head = heading(r"The same game, \ far from campus")
         A = axes([0, 0.7], [0, 1.0], x_length=5.6, y_length=1.6, xticks=[0, 0.2, 0.4, 0.6], yticks=None,
-                 xfmt=lambda v: f"{100 * v:.0f}\\%", xlabel=r"average ultimatum offer", center=[-3.2, 0.6, 0],
+                 xfmt=lambda v: f"{100 * v:.0f}\\%", xlabel=r"average ultimatum offer", center=[-3.2, 1.15, 0],
                  font_size=15)
         rng_bar = Line(A.ax.c2p(0.26, 0.5), A.ax.c2p(0.58, 0.5), color=PERSON, stroke_width=10)
         lo = label(r"26\%", font_size=18, color=PERSON).next_to(A.ax.c2p(0.26, 0.5), UP, buff=0.15)

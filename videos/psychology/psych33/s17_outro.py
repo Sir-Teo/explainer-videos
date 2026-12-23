@@ -45,7 +45,7 @@ class Outro(VoiceoverScene):
         ) as vo:
             B.storyboard(self, vo, "ab", [
                 B.Panel(B.pair(B.say_(r"4", "#5AC8FA"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"your four numbers, checked"),
-                B.Panel(B.row(B.named(B.pair(B.say_(rf"$0.3$", "#FF7A7A")), r"one situation", size=40), B.named(B.pair(B.say_(rf"$0.9$", "#FF7A7A")), r"sixteen", size=40), B.named(B.pair(B.say_(rf"{spct(t['all4'][1])}", "#FF7A7A")), r"same type again", size=40), B.named(B.pair(B.say_(r"$40\%$", "#FF7A7A")), r"with genes", size=40), buff=0.9), r"the four answers"),
+                B.Panel(B.row(B.named(B.pair(B.say_(rf"$0.3$", "#FF7A7A")), r"one situation", size=40), B.named(B.pair(B.say_(rf"$0.9$", "#FF7A7A")), r"sixteen", size=40), B.named(B.pair(B.say_(rf"${100 * t['all4'][1]:.0f}\%$", "#FF7A7A")), r"same type again", size=40), B.named(B.pair(B.say_(r"$40\%$", "#FF7A7A")), r"with genes", size=40), buff=0.9), r"the four answers"),
                 B.Panel(B.then(B.pair(Dot(radius=0.22, color="#FF7A7A")), B.pair(B.pic("crowd_dots"))), r"that gap is the whole debate"),
             ])
         self.clear_scene()

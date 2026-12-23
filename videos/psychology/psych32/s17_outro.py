@@ -47,7 +47,7 @@ class Outro(VoiceoverScene):
             B.storyboard(self, vo, "abcd", [
                 B.Panel(B.pair(B.pic("tiles"), B.pic("tiles"), B.pic("tiles"), h=2.2, w=3.0, buff=0.6), r"your three matrices, checked"),
                 B.Panel(B.row(B.named(B.pair(B.say_(r"3", "#FF7A7A")), r"rules at once", size=40), B.pic("tiles"), buff=0.9), r"the third is the hard one"),
-                B.Panel(B.row(B.named(B.pair(B.say_(rf"{spct(d['acc_pop'][1])}", "#4CD98A")), r"one rule", size=40), B.named(B.pair(B.say_(rf"{spct(d['acc_pop'][3])}", "#4CD98A")), r"three rules", size=40), buff=0.9), r"what Psyche's population got right"),
+                B.Panel(B.row(B.named(B.pair(B.say_(rf"${100 * d['acc_pop'][1]:.0f}\%$", "#4CD98A")), r"one rule", size=40), B.named(B.pair(B.say_(rf"${100 * d['acc_pop'][3]:.0f}\%$", "#4CD98A")), r"three rules", size=40), buff=0.9), r"what Psyche's population got right"),
                 B.Panel(B.pair(B.say_(r"3", "#B79CFF"), B.pic("bell"), B.say_("?", "#B79CFF"), h=2.2, w=3.0, buff=0.6), r"three items make a poor test"),
                 B.Panel(B.pair(B.pic("clipboard"), B.people(5, "#FF9F43"), B.pic("bell"), h=2.2, w=3.0, buff=0.6), r"dozens of items, thousands of people, a band"),
             ])
