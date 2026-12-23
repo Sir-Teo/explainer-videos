@@ -183,7 +183,12 @@ class Outro(VoiceoverScene):
             "inside, is Part 10: chemistry and clocks."
         ) as vo:
             self.play(FadeIn(hm), FadeIn(tally))
-            vo.wait_until("b")
+            B.beside(self, vo, (0.2, 6.9, -2.6, 2.6), ['some from genes', 'a good deal', 'a', 'after a coffee', 'hormones and drugs'], [
+                ("helix house", r"some from genes, \ less from home"),
+                ("dice", r"and a good deal from neither"),
+                ("sun moon", r"four in the afternoon, \ four in the morning"),
+                ("teacup bed", r"after a coffee, \ after bad sleep"),
+                ("clock pill_bottle", r"rhythms, hormones, drugs")], "b")
             self.play(FadeIn(nxt, shift=UP * 0.2))
         self.wait(1.5)
         self.clear_scene()

@@ -22,7 +22,7 @@ import re
 from functools import lru_cache
 
 import numpy as np
-from manim import Axes, FadeOut, Line, NumberLine, VMobject
+from manim import Arc, Axes, Ellipse, FadeOut, Line, NumberLine, VMobject
 
 LEAST = 3.6         # seconds of wait before a picture is worth bringing on
 LEAST_SPARE = 5.0   # and on a page of a few words
@@ -41,7 +41,7 @@ THINGS = r"""
     dice|die is|six-sided = dice
     coins?\b(?! word)|heads and tails|coin toss\w* = coin_pound
     lotter\w+|raffle|tickets? = D.ticket
-    letters? (?:to|from|home)|envelopes?|mail|e-?mails? = envelope
+    letters? (?:to|from|home)|envelopes?(?! theorem| condition)|mail|e-?mails? = envelope
     telephones?|phoned|phone calls? = D.phone
     aeroplanes?|airplanes?|planes?(?= (?:landed|crash|took|fl))|flights?|airlines? = D.plane
     trains?(?= (?:left|leav|arriv|station|stop|driver|journey|ran))|railways?|railroads? = D.train
@@ -77,7 +77,7 @@ THINGS = r"""
     stars?(?! rating)|astronom\w+|telescope\w* = star
     satellites? = D.satellite
     rockets?|launch\w*|challenger|shuttle = D.rocket
-    wheat|harvests?|crops?|farmers?|fields? of = D.wheat
+    wheat|harvests?|crops?|farmers?|fields? of (?:wheat|corn|grain|crops) = D.wheat
     coffee|tea\b|teacups? = teacup
     bread|bakery|loa(?:f|ves) = D.loaf
     restaurants?|hamburgers? = burger
@@ -138,7 +138,7 @@ distribution limit limits sample samples count counts tail tails light action po
 history find detect detects dimension interval intervals safe balance order equal end ends wrong error errors mistake mistakes lies lie question
 search treated treatment treat treats state states nation nations country countries risk market markets firm firms production trade growth
 demand supply practice predictor predictors predicted predicts judge judged judges judging develop developed development chance probability future table tables model models step steps change changes program programs
-line regression impossible weight weights rate rates efficient pitch match matching file files team teams review core source fail fails home play
+line rent rents regression impossible weight weights rate rates efficient pitch match matching file files team teams review core source fail fails home play
 """.split())
 # drawings that are graphs or carry a number themselves: between real axes a viewer would take them for the data
 PLOTTED = set("""betting blow_up conformal fan forest monopoly spaghetti sparse straight towers transport wedge
@@ -260,6 +260,9 @@ def _boxes(scene) -> list | None:
                 return "PREDICT" not in str(getattr(m, "tex_string", "") or getattr(m, "text", "")).upper()
             return True
         if isinstance(m, VMobject) and len(m.points) and _shown(m) and (b := box(m)):
+            if isinstance(m, (Line, Arc, Ellipse)) and max(b[1] - b[0], b[3] - b[2]) > 0.8:     # part of a figure, unless it is a rule
+                if b[3] - b[2] > 0.1 or type(m).__name__ == "Arrow" or m.has_tip():
+                    return False
             marks.append(b)
         return all(walk(x) for x in m.submobjects)
 
@@ -277,6 +280,8 @@ def _boxes(scene) -> list | None:
     if sum(level.count(y) >= 2 for y in set(level)) >= 3:       # a table: its empty cells are waiting for their numbers
         return None
     cards = [m for m in marks if any(holds(m, w) for w in words)]
+    if len(cards) > 4:
+        return None
     for m in marks:         # a card's own picture, a rule, a bullet: anything else is a drawing to look at
         if max(m[1] - m[0], 0.05) * max(m[3] - m[2], 0.05) > 0.35 and not any(holds(c, m) for c in cards):
             return None

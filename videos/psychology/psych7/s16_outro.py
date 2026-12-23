@@ -180,7 +180,11 @@ class Outro(VoiceoverScene):
             "blob, and what the blobs have and haven't delivered, is Part 8: reading the brain."
         ) as vo:
             self.play(FadeIn(hm), FadeIn(tally))
-            vo.wait_until("b")
+            B.beside(self, vo, (0.2, 6.9, -2.6, 2.6), ['a', 'But all of it', 'What we want is', 'the pictures they'], [
+                ("gear links gear", r"jobs, \ and cables between them"),
+                ("explosion > brain", r"read from accidents"),
+                ("heart brain book", r"a healthy brain at work?"),
+                ("photo ?", r"persuasive pictures")], "b")
             self.play(FadeIn(nxt, shift=UP * 0.2))
         self.wait(1.5)
         self.clear_scene()

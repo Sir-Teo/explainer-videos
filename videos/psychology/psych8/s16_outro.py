@@ -183,7 +183,11 @@ class Outro(VoiceoverScene):
             "psychology. What it measures, and what it can't, is Part 9: genes and evolution."
         ) as vo:
             self.play(FadeIn(hm), FadeIn(tally))
-            vo.wait_until("b")
+            B.beside(self, vo, (0.2, 6.9, -2.6, 2.6), ['a', 'the people those brains', 'how hard it is', "There's an older"], [
+                ("brain", r"a brain in general"),
+                ("person <> person", r"people are not alike"),
+                ("scanner ?", r"hard to read off a scan"),
+                ("helix ?", r"an older way to ask")], "b")
             self.play(FadeIn(nxt, shift=UP * 0.2))
         self.wait(1.5)
         self.clear_scene()
