@@ -62,7 +62,7 @@ class Presence(VoiceoverScene):
         D = np.asarray(d["D"])
         cs = VGroup(curve(A.ax, D, d["easy"], GOOD, stroke_width=4), curve(A.ax, D, d["hard"], AUTH, stroke_width=4))
         key = legend([(GOOD, r"well learned: \ the right response dominates"),
-                      (AUTH, r"new: \ a wrong response dominates")], font_size=18).move_to(A.ax.c2p(1.9, 0.12))
+                      (AUTH, r"new: \ a wrong response dominates")], font_size=18).move_to(A.ax.c2p(1.9, 0.58))
         rows = rows_of([
             (r"Zajonc, \ 1965: \ the presence of others raises arousal, \ or drive", WHITE),
             (r"drive multiplies the strength of whatever response is already dominant", MODEL),

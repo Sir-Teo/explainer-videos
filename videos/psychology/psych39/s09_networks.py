@@ -134,8 +134,8 @@ class Networks(VoiceoverScene):
         ls = label(r"a stressful spell", font_size=13, color=AUTH).next_to(span, UP, buff=0.05)
         strong = curve(A.ax, t, d["strong_path"], AUTH, stroke_width=3)
         weak = curve(A.ax, t, d["weak_path"], GOOD, stroke_width=2)
-        key = legend([(AUTH, r"strongly connected"), (GOOD, r"weakly connected")], font_size=18).move_to(
-            A.ax.c2p(240, 7.5))
+        key = legend([(AUTH, r"strongly connected"), (GOOD, r"weakly connected")], font_size=18).next_to(
+            A.ax.c2p(235, 9), UP, buff=0.12)
         rows = rows_of([
             (r"everyday stress, \ then a stressful spell, \ then everyday stress again", WHITE),
             (rf"the strongly connected network tips into an episode fast, \ and after the stress ends it takes "

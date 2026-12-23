@@ -75,7 +75,7 @@ class Power(VoiceoverScene):
         true = DashedLine(A.ax.c2p(0.2, 0), A.ax.c2p(0.2, 1.0), color=GOOD, stroke_width=3)
         tl = label(r"true $d = 0.2$", font_size=16, color=GOOD).next_to(A.ax.c2p(0.2, 1.0), RIGHT, buff=0.08)
         key = legend([(AUTH, r"21 per group, \ significant ones"), (CROWD, r"100 per group, \ significant ones")],
-                     font_size=18).move_to(A.ax.c2p(1.1, 0.75))
+                     font_size=18).move_to(A.ax.c2p(1.32, 0.75))
         rows = rows_of([
             (r"Psyche runs 20{,}000 studies of a true effect of $d = 0.2$, \ with 21 people per group, \ about the "
              r"size of the 2010 study, \ and with 100", WHITE),
