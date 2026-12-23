@@ -64,7 +64,12 @@ class MissingData(StatsScene):
             f"<bookmark mark='a'/> The World's survey of Part forty-one: {d['n']:,} adults, of whom {d['n_obs']:,} report their income; the young, and the people of two regions, answer less often, and their incomes differ. Complete cases overstate mean log income by {say(e['cc'] - t, 3)}. Inverse probability weighting, regression imputation and the augmented estimator all reduce the realized error in this example, and the augmented estimator's ninety percent interval contains the complete survey-sample mean in this draw. Its influence-function SE is an iid superpopulation reference; it is not an exact interval for a fixed finite survey."
         ) as vo:
             vo.wait_until("a")
-            self.play(FadeIn(tab), FadeIn(foot), FadeIn(simulated_tag(r"the World: \ one draw, \ truth known")))
+            self.play(FadeIn(foot), FadeIn(simulated_tag(r"the World: \ one draw, \ truth known")))
+            B.beside(self, vo, (-5.75, 5.75, -1.7, 2.8), [None], [("clipboard > house reject", r"some never answer")], until="Complete cases overstate")
+            self.play(FadeIn(tab[0]), FadeIn(tab[1]), FadeIn(tab[5]))
+            for said, row in (("Inverse probability weighting", 2), ("regression imputation", 3), ("the augmented estimator all", 4)):
+                vo.wait_until(said)
+                self.play(FadeIn(tab[row], shift=RIGHT * 0.15), run_time=0.6)
         self.wait(2.0)
         self.clear_scene()
 

@@ -3,6 +3,7 @@ from __future__ import annotations
 import numpy as np
 from scipy import stats
 
+from explainer import storyboard as B
 from videos.stats.stats44.common import *  # noqa: F403
 
 
@@ -143,13 +144,18 @@ class Donsker(StatsScene):
         with self.voiceover(
             f"<bookmark mark='a'/> And the promise from Part thirty-eight. For a unit-root regression with neither an intercept nor a trend, the least-squares estimate of rho, scaled by n rather than root n, converges to B one squared minus one, over twice the integral of B squared. <bookmark mark='b'/> First use the exact identity: twice the sum of lagged y times the innovation equals the final y squared minus the sum of squared innovations. The law of large numbers makes that last sum over n tend to the innovation variance. Donsker and the continuous mapping theorem then give the displayed ratio. Donsker alone does not justify convergence of the stochastic integral. <bookmark mark='c'/> Twenty thousand simulated random walks of two hundred and fifty steps: the Dickey–Fuller t statistic is skewed left, negative {100 * d['df_t_frac_neg']:.0f} percent of the time, with a five percent point of {say(d['df_t_q05'], 2)}. <bookmark mark='d'/> This no-intercept, no-trend limit has a five-percent critical value about minus one point nine four; adding an intercept changes it to about minus two point eight six. Here the normal would say minus one point six four five. <bookmark mark='e'/> The critical values of Part thirty-eight are quantiles of Brownian functionals."
         ) as vo:
-            self.play(FadeIn(A), FadeIn(exact_tag(r"simulated: 20,000 random walks")))
+            self.play(FadeIn(exact_tag(r"simulated: 20,000 random walks")))
             vo.wait_until("a")
             self.play(FadeIn(side[0]))
-            vo.wait_until("b")
+            room = (-6.3, 0.3, -2.7, 2.6)
+            B.beside(self, vo, room, [None, "converges to"], [
+                ("random_walk", r"a walk that never turns home"),
+                (r"$\frac{B(1)^2-1}{2\int_0^1B^2}$", r"its limit is made of Brownian motion")], until="b")
             self.play(FadeIn(side[1]))
-            vo.wait_until("c")
-            self.play(FadeIn(bars), Create(nc), Create(q), FadeIn(side[2]))
+            B.beside(self, vo, room, [None, "The law of large", "Donsker and"], [
+                (r"$2\sum{}y_{t-1}\varepsilon_t=y_n^2-\sum\varepsilon_t^2$", r"an exact identity"),
+                ("plateau", r"one sum settles down"), ("random_walk > wave", r"the other becomes a path")], until="c")
+            self.play(FadeIn(A), FadeIn(bars), Create(nc), Create(q), FadeIn(side[2]))
             vo.wait_until("d")
             self.play(FadeIn(side[3]))
             vo.wait_until("e")

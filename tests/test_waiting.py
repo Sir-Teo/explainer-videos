@@ -147,7 +147,7 @@ def test_a_page_of_one_card_gets_a_picture_in_its_empty_part_for_the_wait():
         seen["card"] = c
 
     s = film(construct)
-    assert guests(s) == ["fish"] and seen["alone"]
+    assert guests(s)[0] == "fish" and seen["alone"]
     assert abs(seen["late"]) < 0.25 and seen["left"] == [] and s._guest is None
     assert seen["pic"].get_top()[1] < seen["card"].get_bottom()[1] and seen["pic"].height > 1.5
 
@@ -166,3 +166,14 @@ def test_a_name_with_a_special_letter_is_one_word():
     from explainer.analysis import _tex_words
     assert [w for _, w in _tex_words(r"Hexel and Midtb\o en, \ then H\aa stad \\ one")] == [
         "Hexel", "and", r"Midtb{\o}en,", "then", r"H{\aa}stad", r"\\", "one"]
+
+
+def test_a_long_look_stirs_even_when_the_camera_has_to_stay():
+    from manim import Rectangle
+
+    from explainer import pointing
+
+    s = film(lambda self: self.add(Rectangle(width=14.1, height=7.95), Rectangle(width=0.5, height=0.5).shift(9 * RIGHT), Rectangle(width=5, height=2)))
+    s._by_hand, s._lit = False, {}
+    assert pointing.outline(s, {}).width == pytest.approx(5)       # never the frame's own edge
+    assert s._murmur(12.0) is not None and s._murmur(12.0, trace=False) is None

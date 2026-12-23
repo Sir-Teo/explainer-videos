@@ -5,7 +5,8 @@ director (``explainer/director.py``) can do the same through every wait of a lin
 
 * a **label** whose words are being spoken brightens and swells a little, as they are spoken;
 * where nothing on screen is named for a while, a light runs along the **curve** last drawn;
-* where there is no curve either, the camera **breathes**: in by three per cent and back out.
+* where there is no curve either, the camera **breathes**: in by three per cent and back out;
+* where that would cut something off at the edge, a light runs round the **card** or shape last drawn, or the curve again.
 
 Each is over before the next reveal and leaves everything exactly where it was.  A label is pointed at once in a line of
 narration, not in the moment after it appeared (it has just been noticed), and never on a question still open, whose
@@ -143,6 +144,21 @@ def curve(scene, done):
             if np.ptp(p[:, 0]) < 2.0 or np.linalg.norm(p[0] - p[-1]) < 0.3 or np.ptp(m.get_color().to_rgb()) < 0.12:
                 continue
             best = m
+    return best
+
+
+def outline(scene, done):
+    """The card, box or shape last drawn whose edge is drawn too: closed, seen, and large enough to be worth a look."""
+    best = None
+    for top in scene.mobjects:
+        for m in top.get_family():
+            if (not isinstance(m, VMobject) or isinstance(m, ValueTracker) or id(m) in done or not 4 <= m.get_num_curves() <= 64
+                    or m.get_stroke_opacity() < 0.4 or m.get_stroke_width() < 1.0):
+                continue
+            p = m.points
+            wide, high = np.ptp(p[:, 0]), np.ptp(p[:, 1])
+            if np.linalg.norm(p[0] - p[-1]) < 0.05 and wide > 1.5 and high > 0.7 and wide < 12:
+                best = m
     return best
 
 

@@ -70,6 +70,7 @@ Manim videos with local neural narration. See README.md for layout and build com
   `("fund_jar > house", r"a few words", COLOUR)`, all gone at the mark `until`. A word that means something else in one series
   goes in `SENSES`, a surname that is also a thing in `SURNAMES`, a picture that looks like a graph in `PLOTTED`, one that
   passes judgement (a tick, a cross) in `JUDGES`.
+- A storyboard fills the frame: the beat before it ends with `clear_scene` (`tests/test_clear_stage.py`).
 - Bars start at zero or at a level that means something; where an axis has to be zoomed, the values are dots or level marks, not bars.
   A chart comes up with its first curve (or its panel with it), not before.
 - Card pages fill the frame: `point_cards(..., fill=5.5)` (a single row: 5.3) and Economics' `call_card`/`study_card(..., tall=4.4)` grow

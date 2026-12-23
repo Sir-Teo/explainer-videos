@@ -81,11 +81,11 @@ class LifeCycle(VoiceoverScene):
             "<bookmark mark='c'/> The purple lines are the model at the estimated values. They pass through "
             "every point: sixteen facts matched with two numbers."
         ) as vo:
-            self.play(FadeIn(axc), FadeIn(axw), FadeIn(key), Create(ret_c), Create(ret_w), FadeIn(tag))
+            self.play(FadeIn(axc), FadeIn(key), Create(ret_c), FadeIn(tag))
             vo.wait_until("a")
             self.play(LaggedStart(*[FadeIn(p_, scale=0.5) for p_ in dc], lag_ratio=0.1))
             vo.wait_until("b")
-            self.play(LaggedStart(*[FadeIn(p_, scale=0.5) for p_ in dw], lag_ratio=0.1))
+            self.play(FadeIn(axw), Create(ret_w), LaggedStart(*[FadeIn(p_, scale=0.5) for p_ in dw], lag_ratio=0.1))
             vo.wait_until("c")
             self.play(Create(fc), Create(fw), run_time=2.0)
         self.clear_scene()

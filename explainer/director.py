@@ -609,7 +609,7 @@ class Directed:
                     hold = min(0.6 * left, left - 2.0)
                     if self._big_until is not None:
                         hold = max(0.1, min(hold, self._big_until - self.renderer.time))
-                    VoiceoverScene.wait(self, hold)
+                    self._hold(hold)
                     self._file()
                     left = tr.duration - tr.elapsed()
                 if self._directing() and not self._is_home() and left >= self.LAST_LOOK:
@@ -914,7 +914,13 @@ class Directed:
         end = self.renderer.time + duration
         while end - self.renderer.time > pointing.QUIET + 3.0 and self.POINT and not os.environ.get("EXPLAINER_STILL"):
             super().wait(0.7 * pointing.QUIET)
-            anim = self._murmur(end - self.renderer.time - 0.3, trace=False)
+            room = end - self.renderer.time - 0.3
+            anim = self._murmur(room, trace=False)
+            if anim is None:        # the camera has to stay: the picture beside the words stirs, or the words do
+                big = self._big[0] if self._big else None
+                anim = self._edge(room) if not hasattr(big, "veil") else None
+                if anim is None and big in self.mobjects:
+                    anim = big.animate(run_time=min(room, pointing.BREATH), rate_func=rate_functions.there_and_back).scale(1.025)
             if anim is None:
                 break
             super().play(anim)
@@ -983,7 +989,7 @@ class Directed:
             self._lit[id(line)] = line
             return pointing.glint(line)
         if room < 0.7 * pointing.BREATH or self._by_hand:
-            return None
+            return self._edge(room) if trace else None
         f = self._frame()
         x0, x1, y0, y1 = f.get_left()[0], f.get_right()[0], f.get_bottom()[1], f.get_top()[1]
         boxes = [b for b in (box(m) for m in self.mobjects if m is not f) if b]
@@ -1006,11 +1012,21 @@ class Directed:
                     break
             else:
                 if self._is_home() or room < 5.0:
-                    return None
+                    return self._edge(room) if trace else None
                 back = AnimationGroup(*map(prepare_animation, self._move(None, 2.4)))     # stand back, and stay there
                 back.home = True
                 return back
         return f.animate(run_time=min(room, pointing.BREATH), rate_func=rate_functions.there_and_back).scale(k)
+
+    def _edge(self, room):
+        """What is left when the camera has to stay where it is: a light round a card or a shape, or along the curve again."""
+        if room < 2.5:
+            return None
+        m = pointing.outline(self, self._lit) or pointing.curve(self, ()) or pointing.outline(self, ())
+        if m is not None:
+            self._lit[id(m)] = m
+            return pointing.glint(m)
+        return None
 
     def _pace(self, anims, gap):
         """A drawing followed by seconds of talk is drawn while it is talked about."""

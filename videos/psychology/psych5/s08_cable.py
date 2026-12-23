@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
 from videos.psychology.psych5.common import *  # noqa: F403
 
 
@@ -65,10 +66,10 @@ class Cable(VoiceoverScene):
             "metre this way. Nothing measurable would arrive. Passive spread is good for the short "
             "distances inside a dendrite. For the axon, something has to renew the signal on the way."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag), FadeIn(A), FadeIn(pipe))
+            self.play(FadeIn(head), FadeIn(tag), FadeIn(pipe))
             self.play(GrowArrow(poke[0]), FadeIn(poke[1]))
-            vo.wait_until("a")
-            self.play(Create(line), LaggedStart(*[GrowArrow(a_) for a_ in leaks], lag_ratio=0.2), FadeIn(side[0]),
+            B.beside(self, vo, (-6.3, 0.9, -2.8, 1.4), ["how an event"], [("bolt > ?", r"how far does it get?")], until="a")
+            self.play(FadeIn(A), Create(line), LaggedStart(*[GrowArrow(a_) for a_ in leaks], lag_ratio=0.2), FadeIn(side[0]),
                       run_time=3.0)
             vo.wait_until("b")
             self.play(FadeIn(mark), FadeIn(mark_l))
