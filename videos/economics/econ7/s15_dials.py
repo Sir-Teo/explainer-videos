@@ -28,7 +28,7 @@ def dial_rows(dial, lo, hi, ticks, unit, x0=-0.2, x1=6.3, top=2.75, step=0.47, l
         c = DESIGN_COLOR.get(e.design, GREY_B)
         # an author list is shortened to its first name; the film's own rows ("this film (...)") are shown whole
         who = e.who.split(",")[0] + r" et al." if ("," in e.who and not e.who.startswith("this film")) else e.who
-        who = who.replace("&", r"\&")
+        who = who.replace("&", r"\&").replace("%", r"\%")
         t = VGroup(label(rf"{who} ({e.year}) \ $\cdot$ \ {e.design}", font_size=23 * big, color=WHITE),
                    label(tex_safe(e.sample), font_size=15 * big, color=GREY_B)).arrange(DOWN, aligned_edge=RIGHT, buff=0.04)
         room = x0 - 0.3 + 6.9

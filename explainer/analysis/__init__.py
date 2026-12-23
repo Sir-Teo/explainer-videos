@@ -55,7 +55,9 @@ _MINUS = re.compile(r"(\\[\\$]|\$(?:\\.|[^$\\])*\$|\\texttt\{[^}]*\})"
 
 def _minus(text: str) -> str:
     """``text`` with the hyphen of a negative number (-0.65, outside mathematics and code) set as a minus sign."""
-    return _MINUS.sub(lambda m: m.group(1) or "$-$", text) if "-" in text else text
+    if "-" not in text:
+        return text
+    return _MINUS.sub(lambda m: m.group(1) or "$-$", text.replace("{-}{-}", "--"))
 
 
 def label(text: str, color=WHITE, font_size=32, **kw) -> Tex:

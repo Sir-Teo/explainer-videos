@@ -78,3 +78,17 @@ def test_words_that_bring_their_own_ground(tmp_path, monkeypatch):
     words.add_background_rectangle(opacity=0.9)
     shown(tmp_path, monkeypatch, pale, words)
     assert words.family_members_with_points()[-1].get_fill_color() == WHITE
+
+
+def test_dimming_keeps_an_outline_an_outline():
+    from manim import BLUE, Rectangle, VGroup
+
+    import explainer.legible  # noqa: F401
+
+    box, slab = Rectangle(stroke_width=2), Rectangle(fill_color=BLUE, fill_opacity=0.8, stroke_width=2)
+    g = VGroup(box, slab)
+    g.set_opacity(0.35)
+    assert box.get_fill_opacity() == 0 and box.get_stroke_opacity() == 0.35 and slab.get_fill_opacity() == 0.35
+    g.set_opacity(0)
+    g.set_opacity(1)
+    assert box.get_fill_opacity() == 0 and box.get_stroke_opacity() == 1 and slab.get_fill_opacity() == 1

@@ -16,6 +16,25 @@ LEAST = 3.0         # contrast below which words on a shape are redrawn dark
 HALO = 3.6          # width of a label's edge, in manim's stroke units, at 40 point
 
 
+_set_opacity = VMobject.set_opacity
+
+
+def _keep_hollow(self, opacity, family=True):
+    """``set_opacity`` that leaves an outline an outline.  Manim's own also gives a shape without a fill that much
+    fill, so that a box dimmed to 0.35 turns into a grey slab over its words, and a dimmed curve is filled in."""
+    hollow = [m for m in (self.get_family() if family else [self])
+              if len(m.points) and m.get_fill_opacity() == 0
+              and (getattr(m, "hollow", False) or (m.get_stroke_opacity() > 0 and m.get_stroke_width() > 0))]
+    _set_opacity(self, opacity, family)
+    for m in hollow:
+        m.hollow = True     # so that one hidden altogether comes back as it was
+        m.set_fill(opacity=0, family=False)
+    return self
+
+
+VMobject.set_opacity = _keep_hollow
+
+
 def luminance(c) -> float:
     r, g, b = (x / 12.92 if x <= 0.03928 else ((x + 0.055) / 1.055) ** 2.4 for x in c.to_rgb())
     return 0.2126 * r + 0.7152 * g + 0.0722 * b

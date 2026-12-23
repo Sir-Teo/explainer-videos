@@ -62,7 +62,7 @@ class Frontier(VoiceoverScene):
             g.add(label(txt, font_size=13, color=WHITE).next_to(g[1] if hi > lo else r, RIGHT, buff=0.1))
             sccs.add(g)
         doubt = label(r"the doubt: \ can the world's temperature be separated from everything else that moves the "
-                      r"world economy?", font_size=18, color=GREY_A).to_edge(DOWN, buff=0.3)
+                      r"world economy?", font_size=18, color=GREY_A).to_edge(DOWN, buff=0.65)
         head = label(r"how large is the damage?", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         tag = published_tag(tables.FRONTIER48.tag + r"; \ EPA (2023)", corner=DR, font_size=11)
         with self.voiceover(
