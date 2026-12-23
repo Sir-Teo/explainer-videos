@@ -152,7 +152,7 @@ D.price_tag D.gauge D.nod D.spreadsheet D.scoreboard D.price_board""".split())
 SENSES = {"cs": set("store stores bus buses bank banks traffic bridge bridges school language languages price prices".split()),
           "stats": set("bank banks register registers registered cache student".split()),
           "econ": set("register registers registered cache memory secret".split()),
-          "psych": set("register registers registered cache store stores bank banks bridge".split())}
+          "psych": set("register registers registered cache store stores bank banks bridge read reading reader readers".split())}
 SURNAMES = {"Fisher", "Fish", "Baker", "Price", "Wolf", "Cook", "Student", "Bell", "Crow", "Train", "House", "Card", "Banks"}
 # a tick or a cross under a sentence says that the sentence is right or wrong
 JUDGES = {"reject", "shield_check", "seal", "stop_sign", "explosion", "D.certificate"}
@@ -257,7 +257,7 @@ def _boxes(scene) -> list | None:
     """The boxes of everything on a page of words and cards; None if there is a drawing on it."""
     from .director import _shown, box, is_text
 
-    words, marks = [], []
+    words, marks, solid = [], [], []
 
     def walk(m) -> bool:
         if getattr(m, "wide_shot", False) or type(m).__name__ == "ImageMobject" or getattr(m, "drawing", False) or isinstance(m, (Axes, NumberLine)):
@@ -272,6 +272,8 @@ def _boxes(scene) -> list | None:
                 if b[3] - b[2] > 0.1 or type(m).__name__ == "Arrow" or m.has_tip():
                     return False
             marks.append(b)
+            if m.get_fill_opacity() > 0.45 and max(m.get_fill_color().to_rgb()) > 0.3 and (b[1] - b[0]) * (b[3] - b[2]) > 0.35:
+                solid.append(b)     # a bar, though it has its number on it
         return all(walk(x) for x in m.submobjects)
 
     big, homes, gone = scene._big or (None, [], [])
@@ -287,7 +289,7 @@ def _boxes(scene) -> list | None:
     level = [round((w[2] + w[3]) / 2, 1) for w in words]
     if sum(level.count(y) >= 2 for y in set(level)) >= 3:       # a table: its empty cells are waiting for their numbers
         return None
-    cards = [m for m in marks if any(holds(m, w) for w in words)]
+    cards = [m for m in marks if m not in solid and any(holds(m, w) for w in words)]
     if len(cards) > 4:
         return None
     for m in marks:         # a card's own picture, a rule, a bullet: anything else is a drawing to look at
