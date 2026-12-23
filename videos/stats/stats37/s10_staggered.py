@@ -163,12 +163,6 @@ class Staggered(StatsScene):
     def fixes(self):
         d = load("staggered")
         cs = d["cs"]
-        rows = fit_rows(VGroup(
-            label(r"never use the already treated as controls", font_size=26, color=TAUC),
-            label(rf"Callaway \& Sant'Anna (2021): \ ATT$(g,t)$ against the never treated, \ then average: \ {cs['att']:.2f} \ ({cs['ci'][0]:.2f} to {cs['ci'][1]:.2f})", font_size=26, color=BANDC),
-            label(rf"Borusyak, \ Jaravel \& Spiess (2024): \ fit $\alpha_i + \gamma_t$ on untreated cells, \ impute $Y(0)$: \ {d['imputation']:.2f}", font_size=26, color=BANDC),
-            label(rf"Sun \& Abraham (2021): \ interact the event-study leads and lags with cohort; \ the truth {d['truth']:.2f}", font_size=26, color=GREY_A),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The cure, discovered by several teams at once, is never to use already-treated units as "
             "controls. <bookmark mark='b'/> Brantly Callaway and Pedro Sant'Anna estimate a separate effect for each "
@@ -179,10 +173,12 @@ class Staggered(StatsScene):
             "The two estimates computed here land near the truth; the Sun-Abraham alternative is described rather "
             "than fitted. The true average is " + say(d["truth"], 2) + "."
         ) as vo:
-            self.add(rollout_tag())
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.crossed(B.city()), B.pic("swap"), B.city(), h=2.2, w=3.0, buff=0.6), r"never compare with towns already treated"),
+                B.Panel(B.pair(B.pic("calendar"), B.city(), B.say_(rf"{cs['att']:.2f}", "#FF7A7A"), h=2.2, w=3.0, buff=0.6), r"each group against the never-treated"),
+                B.Panel(B.pair(B.pic("crystal"), B.table_(), B.say_(rf"{d['imputation']:.2f}", "#4CD98A"), h=2.2, w=3.0, buff=0.6), r"or predict each town, untreated"),
+                B.Panel(B.pair(B.pic("target"), B.say_(rf"{d['truth']:.2f}", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"the truth: both land close"),
+            ])
         self.clear_scene()
 
     def event(self):

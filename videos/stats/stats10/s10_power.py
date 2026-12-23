@@ -72,21 +72,6 @@ class Power(StatsScene):
 
     def planning(self):
         d = load("power")["n80"]
-        hdr = VGroup(*[label(t, font_size=26, color=GREY_B) for t in (r"effect $\delta/\sigma$", r"Cohen's label", r"$n$ for 80\% power")])
-        xs = [-3.8, 0.0, 3.8]
-        for j, h in enumerate(hdr):
-            h.move_to([xs[j], 2.0, 0])
-        cells = VGroup()
-        for i, (dl, nm) in enumerate((("0.2", r"small"), ("0.5", r"medium"), ("0.8", r"large"))):
-            y = 1.2 - 0.7 * i
-            cells.add(VGroup(MathTex(dl, font_size=34).move_to([xs[0], y, 0]), label(nm, font_size=28, color=GREY_A).move_to([xs[1], y, 0]),
-                             MathTex(str(d[dl]), font_size=34, color=OBS).move_to([xs[2], y, 0])))
-        rows = fit_rows(VGroup(
-            MathTex(r"n \propto 1/\delta^2:\ \ \text{halve the effect, \ quadruple the sample}", font_size=30, color=OBS),
-            label(r"a power analysis needs an effect size chosen \emph{before} the data: \ the smallest effect worth detecting",
-                  font_size=24),
-            label(r"Jacob Cohen, \ \emph{Statistical Power Analysis for the Behavioral Sciences} (1969, 1988)", font_size=22, color=GREY_A),
-        ), 12.6, 0.32, [0, -1.7, 0])
         with self.voiceover(
             "Planning a study means turning that around. <bookmark mark='a'/> For a one-sample z-test at five percent, "
             "eighty percent power against an effect of point two standard deviations, which the psychologist Jacob Cohen "
@@ -96,12 +81,13 @@ class Power(StatsScene):
             "analysis needs an effect size chosen before the data are seen, ideally the smallest effect that would "
             "matter. <bookmark mark='d'/> Cohen's book on power analysis made this standard practice, at least on paper."
         ) as vo:
-            self.play(FadeIn(hdr))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(c, shift=RIGHT * 0.15) for c in cells], lag_ratio=0.5))
-            for k, m_ in enumerate("bcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k]))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("clipboard"), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"how many do we need?"),
+                B.Panel(B.bars([(197, r"197", r"small", "#FF7A7A"), (32, r"32", r"medium", "#4CD98A"), (13, r"13", r"large", "#B79CFF")], width=1.5, buff=1.6, size=48), r"sample size, by the size of the effect"),
+                B.Panel(B.then(B.pair(B.say_(r"$\delta \to \tfrac12\delta$", "#4CD98A")), B.pair(B.say_(r"$4 \times n$", "#4CD98A"))), r"half the effect, four times the data"),
+                B.Panel(B.pair(B.pic("target"), B.pic("clock"), h=2.6, w=3.6, buff=0.7), r"choose the smallest effect that matters, first"),
+                B.Panel(B.pair(D.book(), h=3.2, w=6.0), r"Cohen made it standard, at least on paper"),
+            ])
         self.clear_scene()
 
     def cohen(self):

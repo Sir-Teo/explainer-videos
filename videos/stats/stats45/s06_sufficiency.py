@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats45.common import *  # noqa: F403
@@ -180,13 +183,6 @@ class Sufficiency(StatsScene):
         self.clear_scene()
 
     def fullrank(self):
-        rows = fit_rows(VGroup(
-            label(r"the theorem that covers most cases:", font_size=28, color=GREY_A),
-            label(r"in an exponential family whose natural parameters fill an open set,", font_size=28),
-            label(r"$T = \sum_i T(x_i)$ is complete and minimal sufficient", font_size=30, color=ADMC),
-            label(r"proof: \ $E_\eta g(T) = 0$ on an open set \ $\Rightarrow$ \ a Laplace transform vanishes \ $\Rightarrow g = 0$", font_size=26, color=S.ACCENT),
-            label(r"curved families \ (fewer parameters than statistics) \ can fail it", font_size=26, color=MMC),
-        ), 12.4, 0.55, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Most of the families in this course are covered by one theorem. <bookmark mark='b'/> In an "
             "exponential family whose natural parameter ranges over a set with nonempty interior, <bookmark mark='c'/> the "
@@ -195,7 +191,11 @@ class Sufficiency(StatsScene):
             "and by its uniqueness the function is zero. <bookmark mark='e'/> Curved families, with fewer free parameters "
             "than statistics, like the normal whose mean equals its standard deviation, can fail it."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(D.umbrella(), B.pic("family"), h=2.6, w=3.6, buff=0.7), r"one theorem covers most families"),
+                B.Panel(B.pair(B.say_(r"$\eta \in$", "#FF7A7A"), B.pic("expander"), h=2.6, w=3.6, buff=0.7), r"the parameter has room in every direction"),
+                B.Panel(B.say_(r"$T = \sum T(x_i)$", "#4CD98A"), r"then this keeps all, and wastes nothing"),
+                B.Panel(B.then(B.pair(B.say_(r"0", "#B79CFF")), B.pair(B.say_(r"0", "#B79CFF"))), r"zero mean everywhere: it must be zero"),
+                B.Panel(B.pair(B.pic("tangent"), B.crossed(B.pic("shield_check")), h=2.6, w=3.6, buff=0.7), r"a curved family can fail"),
+            ])
         self.clear_scene()

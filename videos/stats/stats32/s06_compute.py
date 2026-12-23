@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats32.common import *  # noqa: F403
@@ -52,12 +54,6 @@ class Computing(StatsScene):
         self.clear_scene()
 
     def tricks(self):
-        rows = fit_rows(VGroup(
-            label(r"warm starts: \ solve for a decreasing grid of $\lambda$, \ each from the last", font_size=26, color=LASSO),
-            label(r"active sets: \ sweep only the nonzero coefficients until they settle", font_size=26, color=LASSO),
-            label(r"strong rules: \ discard $j$ if $|x_j^\top r|/n < 2\lambda - \lambda_{\text{prev}}$, \ then check KKT", font_size=26, color=LASSO),
-            label(r"glmnet (Friedman, \ Hastie \& Tibshirani 2010): \ fast paths in many examples; no universal timing ratio", font_size=26, color=SPIKE),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Three tricks make it fast. Warm starts: solve for a decreasing grid of lambdas, "
             "starting each from the previous solution, which is already close. <bookmark mark='b'/> Active sets: once"
@@ -68,9 +64,12 @@ class Computing(StatsScene):
             "full paths fast on favorable problems; the cost depends on dimensions, conditioning, sparsity and the "
             "convergence tolerance."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("steps"), B.pic("thermometer"), h=2.6, w=3.6, buff=0.7), r"warm starts: begin from the last answer"),
+                B.Panel(B.pair(B.pic("light_bulb"), B.pic("sparse"), h=2.6, w=3.6, buff=0.7), r"active sets: work only on what's not zero"),
+                B.Panel(B.pair(B.pic("sieve"), B.pic("repeat"), h=2.6, w=3.6, buff=0.7), r"screen out the hopeless, then double-check"),
+                B.Panel(B.pair(B.pic("bolt"), B.pic("growth_line"), h=2.6, w=3.6, buff=0.7), r"together: whole paths, fast"),
+            ])
         self.clear_scene()
 
     def lars_idea(self):

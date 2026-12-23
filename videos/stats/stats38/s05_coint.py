@@ -189,12 +189,6 @@ class Coint(StatsScene):
                    [("a", [0]), ("b", [1])])
 
     def superconsistent(self):
-        rows = fit_rows(VGroup(
-            label(r"if they are cointegrated, \ $\hat\beta$ converges at rate $T$, \ not $\sqrt{T}$: \ super-consistent", font_size=26, color=BANDC),
-            label(r"Stock (1987): \ ordinary OLS standard errors need not support valid inference", font_size=26, color=MISSC),
-            label(r"FM-OLS \ (Phillips \& Hansen 1990), \ DOLS \ (Stock \& Watson 1993): \ valid $t$-tests for $\beta$", font_size=26, color=TAUC),
-            label(r"the error-correction speed $\alpha$: \ how fast a gap closes", font_size=26, color=GREY_A),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> When series are cointegrated, the regression has a surprising property. The slope "
             "converges to the truth at rate T rather than the square root of T, because any wrong slope leaves a "
@@ -205,7 +199,10 @@ class Coint(StatsScene):
             "dynamic least squares, of Stock and Mark Watson, correct it. <bookmark mark='d'/> And the "
             "error-correction coefficient says how quickly a gap between the series closes."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("dog"), B.pic("links"), B.people(1, "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"two walks on one leash: learned at rate $T$"),
+                B.Panel(B.pair(B.crossed(B.pic("ruler")), B.say_(r"$t$", "#FF7A7A"), h=2.6, w=3.6, buff=0.7), r"but the usual $t$-test is still wrong"),
+                B.Panel(B.pair(D.wrench(), B.pic("ruler"), h=2.6, w=3.6, buff=0.7), r"corrected versions fix the margins"),
+                B.Panel(B.pair(B.pic("lever"), B.pic("hourglass"), h=2.6, w=3.6, buff=0.7), r"and how fast a gap closes"),
+            ])
         self.clear_scene()

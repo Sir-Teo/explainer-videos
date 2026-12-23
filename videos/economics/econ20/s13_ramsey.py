@@ -171,18 +171,6 @@ class Ramsey(VoiceoverScene):
 
     def result(self):
         r = load("ramsey")
-        rows = VGroup(
-            label(r"the modified golden rule", font_size=30, color=E.ACCENT),
-            MathTex(r"f'(k^\ast) - \delta = \rho + \theta g", font_size=48),
-            label(rf"island: \ $\rho = {r['rho']}$, \ $\theta = {r['theta']:g}$, \ $g = 0.02$ \ $\Rightarrow$ \ "
-                  rf"$r = {pc(r['r_ss'], 0)}$", font_size=24, color=RATE),
-            label(rf"capital: \ $k^\ast = {r['k_ss']:.2f}$, \ against the golden rule's {r['k_gold']:.2f}",
-                  font_size=24, color=CAPITAL),
-            label(rf"saving: \ {pc(r['s_ramsey'], 0)}, \ against the golden rule's 33\%", font_size=24, color=SAVE),
-            label(r"impatient people stop short of the golden rule, \ and never pass it: \ no dynamic inefficiency",
-                  font_size=22, color=GREY_A),
-            label(r"the same machinery runs the climate models of Part 48", font_size=21, color=HOLD),
-        ).arrange(DOWN, buff=0.32).move_to(UP * 0.1)
         with self.voiceover(
             "What does the island choose? <bookmark mark='a'/> In the steady state the Euler equation says the "
             "interest rate, the net marginal product of capital, equals impatience plus theta times growth: the "
@@ -194,8 +182,13 @@ class Ramsey(VoiceoverScene):
             "never overshoot it into dynamic inefficiency. <bookmark mark='f'/> The same machinery, with the climate "
             "added, is how economists put a price on carbon."
         ) as vo:
-            self.play(FadeIn(rows[0]))
-            for mk, m in zip("abcdef", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(m, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.pair(B.people(1, "#5AC8FA"), D.sailboat(), B.say_("?", "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"what does the island choose?"),
+                B.Panel(B.pair(B.say_(r"$r = \rho + \theta g$", "#FF7A7A"), B.pic("hourglass"), B.pic("growth_line"), h=2.2, w=3.0, buff=0.6), r"interest pays for impatience and for growth"),
+                B.Panel(B.say_(rf"{100 * r['r_ss']:.0f}\%", "#4CD98A"), r"the interest rate it settles at"),
+                B.Panel(B.pair(D.gear(), B.say_(rf"{r['k_ss']:.2f}", "#B79CFF"), B.say_(r"$<$", "#B79CFF"), B.say_(rf"{r['k_gold']:.2f}", "#B79CFF"), h=1.9, w=2.4), r"less capital than the golden rule's"),
+                B.Panel(B.pair(B.pic("piggy"), B.say_(rf"{100 * r['s_ramsey']:.0f}\%", "#FF9F43"), h=2.6, w=3.6, buff=0.7), r"saved, not a third"),
+                B.Panel(B.pair(B.pic("clock"), B.pic("barrier"), h=2.6, w=3.6, buff=0.7), r"impatience stops them short, never beyond"),
+                B.Panel(B.pair(B.pic("thermometer"), D.price_tag(), h=2.6, w=3.6, buff=0.7), r"add the climate, and it prices carbon"),
+            ])
         self.clear_scene()

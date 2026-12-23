@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats11.common import *  # noqa: F403
@@ -25,14 +28,6 @@ class Fieller(StatsScene):
         self.chapter(7, r"Ratios: \ Fieller", r"When the denominator might be near zero", part=PART, said="Chapter seven. Ratios, and Fieller's interval.")
 
     def problem(self):
-        rows = fit_rows(VGroup(
-            label(r"many targets are ratios of means, \ $\rho = \mu_y/\mu_x$", font_size=28),
-            label(r"bioassay: \ the relative potency of two drugs; \ the dose that kills half (ED50)", font_size=24, color=GREY_A),
-            label(r"economics: \ cost per life saved, \ an incremental cost-effectiveness ratio", font_size=24, color=GREY_A),
-            label(r"Part 8's Laplace: \ people per birth", font_size=24, color=GREY_A),
-            label(r"the delta method gives $\hat\rho \pm 1.96\,\mathrm{SE}$; \ it breaks when $\bar x$ might be near zero", font_size=26,
-                  color=MISS),
-        ), 12.6, 0.42, [0, 0.0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Many quantities of interest are ratios of two means. <bookmark mark='b'/> In bioassay, "
             "the relative potency of two drugs, or the dose that kills half the subjects. <bookmark mark='c'/> In health "
@@ -41,9 +36,13 @@ class Fieller(StatsScene):
             "That works when the denominator is far from zero compared with its uncertainty, and fails badly when it "
             "isn't."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.say_(r"$\rho = \frac{\mu_y}{\mu_x}$", "#5AC8FA"), r"many targets are a ratio of two means"),
+                B.Panel(B.pair(D.capsule(), D.capsule(), D.scales(), h=2.2, w=3.0, buff=0.6), r"how strong is one drug against another?"),
+                B.Panel(B.pair(B.pic("coins_up"), B.pic("heart"), h=2.6, w=3.6, buff=0.7), r"the cost of each life saved"),
+                B.Panel(B.pair(B.people(9, "#B79CFF", cols=5), B.pic("cradle"), h=2.6, w=3.6, buff=0.7), r"Laplace: people per birth"),
+                B.Panel(B.pair(B.say_(r"$\frac{\ \cdot\ }{0\,?}$", "#FF9F43"), B.pic("explosion"), h=2.6, w=3.6, buff=0.7), r"it breaks when the bottom may be zero"),
+            ])
         self.clear_scene()
 
     def derivation(self):

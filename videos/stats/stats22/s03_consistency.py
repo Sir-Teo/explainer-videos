@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats22.common import *  # noqa: F403
@@ -126,13 +128,6 @@ class Consistency(StatsScene):
         self.clear_scene()
 
     def limits(self):
-        rows = fit_rows(VGroup(
-            label(r"no proof used normality, \ smoothness, \ or even a derivative", font_size=24, color=LIK),
-            label(r"it needs: \ identifiability, \ and a fixed parameter space as $n$ grows", font_size=24),
-            label(r"with parameters that multiply with $n$: \ Neyman--Scott, \ chapter seven", font_size=24, color=RES),
-            label(r"with a wrong model: \ the peak of $M$ is the closest wrong answer, \ chapter ten", font_size=24, color=OBS),
-            label(r"the same argument: \ M-estimators in general, \ Part 47", font_size=22, color=GREY_A),
-        ), 12.4, 0.5, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Notice what the argument didn't use: no normality, no smoothness, not even a "
             "derivative. <bookmark mark='b'/> It needs identifiability and a parameter space that stays fixed as n "
@@ -142,7 +137,11 @@ class Consistency(StatsScene):
             "approximation to the truth, as chapter ten shows. <bookmark mark='e'/> And the same argument applies to "
             "other average-objective estimators when its conditions hold, which Part 47 exploits."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.crossed(B.pic("bell")), B.crossed(B.pic("tangent")), h=2.6, w=3.6, buff=0.7), r"no normality, no smoothness"),
+                B.Panel(B.pair(B.pic("two_crowds"), B.pic("lock"), h=2.6, w=3.6, buff=0.7), r"only: tell $\theta$'s apart, in a fixed space"),
+                B.Panel(B.pair(B.people(9, "#4CD98A", cols=5), B.say_(r"$\theta_1 \ldots \theta_n$", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"a new parameter for each datum: it can fail"),
+                B.Panel(B.pair(B.pic("target"), B.crossed(B.pic("target")), h=2.6, w=3.6, buff=0.7), r"a wrong model finds its closest wrong answer"),
+                B.Panel(B.pic("key"), r"the same argument opens many estimators"),
+            ])
         self.clear_scene()

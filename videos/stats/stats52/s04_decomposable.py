@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.stats.stats52.common import *  # noqa: F403
 
 
@@ -111,17 +114,14 @@ class Decomposable(StatsScene):
         self.clear_scene()
 
     def rates(self):
-        rows = fit_rows(VGroup(
-            label(r"and they are the right rates:", font_size=28, color=GREY_A),
-            label(r"$s\log(p/s)/n$ \ is Part 50's Fano lower bound for sparse vectors: \ log-$p$ lasso bound vs log-$(p/s)$ minimax rate", font_size=26, color=GOODC),
-            label(r"$r(p_1 + p_2)/n$ \ matches the degrees of freedom of a rank-$r$ matrix", font_size=26, color=BULKC),
-            label(r"the price is the restricted curvature: \ no curvature on the cone, \ no rate", font_size=26, color=BADC),
-            label(r"and a computable estimator: \ every one of these is a convex program", font_size=26, color=SPIKEC),
-        ), 12.4, 0.55, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> And these are the right rates. <bookmark mark='b'/> s log of p over s, over n, is exactly Part fifty's Fano lower bound for sparse vectors, so the log-p lasso rate is within that logarithmic comparison of the log-p-over-s minimax rate. The distinction matters when sparsity is a large fraction of p. <bookmark mark='c'/> r times the sum of the dimensions, over n, matches the number of free parameters in a rank-r matrix. <bookmark mark='d'/> The price is curvature: if the loss is flat in some direction of the cone, no rate follows. <bookmark mark='e'/> And each estimator is a convex program, so the minimax rates of Part fifty are achieved here by algorithms that run in polynomial time, unlike sparse PCA's, in chapter ten."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("target"), B.pic("seal"), h=2.6, w=3.6, buff=0.7), r"and these rates are right"),
+                B.Panel(B.say_(r"$\frac{s \log(p/s)}{n}$", "#FF7A7A"), r"sparse: Part 50's lower bound, nearly"),
+                B.Panel(B.pair(B.say_(r"$\frac{r(d_1 + d_2)}{n}$", "#4CD98A"), B.pic("matrix"), h=2.6, w=3.6, buff=0.7), r"low rank: one share for each free number"),
+                B.Panel(B.pair(B.crossed(B.pic("straight")), B.pic("tangent"), h=2.6, w=3.6, buff=0.7), r"the price: the loss must curve"),
+                B.Panel(B.pair(D.laptop(), B.pic("bolt"), h=2.6, w=3.6, buff=0.7), r"and a computer can reach them"),
+            ])
         self.clear_scene()

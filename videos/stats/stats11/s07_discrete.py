@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 from scipy import stats
 
@@ -79,13 +82,6 @@ class Discrete(StatsScene):
         self.clear_scene()
 
     def impossible(self):
-        rows = fit_rows(VGroup(
-            label(r"with $n + 1$ possible outcomes, \ coverage is a finite sum of polynomials in $p$, \ with jumps", font_size=26),
-            label(r"it cannot equal 0.95 for every $p$: \ exact coverage is impossible without randomization", font_size=28, color=OBS),
-            label(r"randomized intervals (Stevens, 1950) achieve it, \ by tossing a coin after seeing the data", font_size=24, color=GREY_A),
-            label(r"randomized intervals need an additional random draw: \ so we choose what to give up", font_size=24,
-                  color=GREY_A),
-        ), 12.6, 0.42, [0, 0.0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> It's a theorem, not a failure of imagination. With finitely many outcomes, the coverage "
             "of any fixed family of intervals is a sum of polynomials in p that jumps at the endpoints. "
@@ -94,9 +90,12 @@ class Discrete(StatsScene):
             "the data, toss a coin to decide exactly where the interval ends, just as the Neyman–Pearson lemma "
             "randomized at ties. <bookmark mark='d'/> Many applications avoid intervals that depend on an additional random draw. So we have to choose what to give up."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pic("steps"), r"finitely many outcomes, so coverage jumps"),
+                B.Panel(B.pair(B.crossed(B.pic("straight")), B.say_(r"$95\%$", "#FF7A7A"), h=2.6, w=3.6, buff=0.7), r"exactly 95\% everywhere is impossible"),
+                B.Panel(B.pair(D.coin(), B.pic("ruler"), h=2.6, w=3.6, buff=0.7), r"Stevens, 1950: toss a coin for the last bit"),
+                B.Panel(B.pair(B.crossed(D.coin()), B.pic("options"), h=2.6, w=3.6, buff=0.7), r"nobody wants that: choose what to give up"),
+            ])
         self.clear_scene()
 
     def midp(self):
@@ -131,14 +130,6 @@ class Discrete(StatsScene):
         self.clear_scene()
 
     def choice(self):
-        rows = fit_rows(VGroup(
-            label(r"guaranteed and approximate uses of ``95\%''", font_size=32, color=OBS),
-            label(r"strict: \ at least 95\% for every $p$ \ (Neyman's definition): \ Clopper--Pearson", font_size=26,
-                  color=METHOD_COL["clopper_pearson"]),
-            label(r"on average: \ close to 95\%, \ dipping a little: \ Wilson, \ Jeffreys, \ mid-$p$", font_size=26, color=METHOD_COL["wilson"]),
-            label(r"poor approximation: \ far below 95\% for whole ranges of $p$: \ Wald", font_size=26, color=METHOD_COL["wald"]),
-            label(r"the Board's verdicts: \ kept within 3 MC SEs, \ ``conservative'' above, \ ``broken'' below", font_size=24, color=GREY_A),
-        ), 12.6, 0.42, [0, 0.0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Distinguish guaranteed coverage from approximate nominal coverage. <bookmark mark='b'/> The strict "
             "one, Neyman's: at least ninety-five percent for every p. Clopper–Pearson keeps it. <bookmark mark='c'/> The "
@@ -147,9 +138,13 @@ class Discrete(StatsScene):
             "Wald interval. <bookmark mark='e'/> The Coverage Board's verdicts reflect this: kept within Monte Carlo "
             "error, conservative if well above, broken if well below."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("lock"), B.say_(r"or", "#5AC8FA"), B.pic("target"), h=2.2, w=3.0, buff=0.6), r"two promises: guaranteed, or about right"),
+                B.Panel(B.pair(B.pic("lock"), B.say_(r"$\ge 95\%$", "#FF7A7A"), h=2.6, w=3.6, buff=0.7), r"strict: Clopper--Pearson keeps it for every $p$"),
+                B.Panel(B.pair(B.pic("target"), B.say_(r"$\approx 95\%$", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"about right: Wilson, Jeffreys, mid-$p$"),
+                B.Panel(B.pair(B.crossed(B.pic("shield_check")), B.say_(r"$\ll 95\%$", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"Wald: far below, for whole ranges of $p$"),
+                B.Panel(B.pic("gauge_face"), r"the Board: kept, conservative, or broken"),
+            ])
         self.clear_scene()
 
     def poisson(self):

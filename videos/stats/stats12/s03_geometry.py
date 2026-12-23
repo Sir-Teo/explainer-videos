@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats12.common import *  # noqa: F403
@@ -203,14 +205,6 @@ class Geometry(StatsScene):
         self.clear_scene()
 
     def many_x(self):
-        rows = fit_rows(VGroup(
-            label(r"with $p$ independent columns, including the intercept, the picture is the same, \ one dimension up", font_size=28),
-            label(r"the fit is a $p$-dimensional plane in $\mathbb R^n$; \ $\hat y$ is the foot of the perpendicular from $y$", font_size=24),
-            label(r"every coefficient is a FWL slope (ch.~5): \ its predictor, \ cleaned of all the others", font_size=24, color=OBS),
-            label(r"the residual space has $n - p$ dimensions: \ with rank $p$ close to $n$, \ almost nothing is left to estimate $\sigma$", font_size=24,
-                  color=GREY_A),
-            label(r"$p > n$, full row rank: \ interpolation; \ prediction needs further structure (Part 32)", font_size=24, color=MISS),
-        ), 12.6, 0.42, [0, 0.0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> With many predictors, nothing in the picture changes except the dimension. "
             "<bookmark mark='b'/> The possible fits form a p-dimensional plane inside n-dimensional space, and the fitted values "
@@ -219,7 +213,11 @@ class Geometry(StatsScene):
             "live in the remaining n minus p dimensions, so as p approaches n there's little left over to estimate the noise. "
             "<bookmark mark='e'/> And when p exceeds n, a full-row-rank design spans the whole space and can interpolate the data. Prediction then needs further structure or regularization. That's the starting point of Part 32."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.say_(r"$x_1,\ x_2,\ \ldots,\ x_p$", "#5AC8FA"), r"many predictors: the same picture"),
+                B.Panel(B.pair(B.say_(r"$\mathbb R^n$", "#FF7A7A"), B.say_(r"$\hat y$", "#FF7A7A"), h=2.6, w=3.6, buff=0.7), r"the fit: straight down onto a flat of $p$ dimensions"),
+                B.Panel(B.pair(B.pic("water_pump"), B.say_(r"$x_j$", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"each slope: its predictor, cleaned of the others"),
+                B.Panel(B.pair(B.say_(r"$n - p$", "#B79CFF"), B.crossed(B.pic("ruler")), h=2.6, w=3.6, buff=0.7), r"what's left measures the noise: soon, nothing"),
+                B.Panel(B.pair(B.say_(r"$p > n$", "#FF9F43"), B.pic("puzzle"), h=2.6, w=3.6, buff=0.7), r"more columns than rows: it can fit anything"),
+            ])
         self.clear_scene()

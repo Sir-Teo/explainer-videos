@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats44.common import *  # noqa: F403
@@ -132,12 +135,6 @@ class Counting(StatsScene):
         self.clear_scene()
 
     def rebolledo(self):
-        rows = fit_rows(VGroup(
-            label(r"Rebolledo (1980): \ a martingale CLT for counting processes", font_size=26),
-            label(r"brackets $\to$ deterministic continuous $V$, plus Lindeberg: Gaussian limit", font_size=26, color=MARTC),
-            label(r"normalized KM/NA estimators, log-rank scores and regular Cox estimates: asymptotic normality", font_size=26, color=GOODC),
-            label(r"Andersen, \ Borgan, \ Gill \& Keiding, \ \emph{Statistical Models Based on Counting Processes} (1993)", font_size=22, color=GREY_A),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Rolando Rebolledo's central limit theorem for counting-process martingales "
             "completes the picture. <bookmark mark='b'/> If normalized predictable variations converge to a "
@@ -150,9 +147,12 @@ class Counting(StatsScene):
             "book by Andersen, Borgan, Gill and Keiding. Every standard error in Part forty was, underneath, a "
             "martingale calculation."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.then(B.pair(B.pic("steps")), B.pair(B.pic("bell"))), r"many tiny jumps make a Gaussian"),
+                B.Panel(B.pair(B.pic("links"), B.pic("ruler"), h=2.6, w=3.6, buff=0.7), r"if the variance settles, and no jump is large"),
+                B.Panel(B.pair(B.pic("km_steps"), B.say_(r"$\text{log-rank}$", "#4CD98A"), B.say_(r"$\text{Cox}$", "#4CD98A"), h=2.2, w=3.0, buff=0.6), r"survival analysis, all at once"),
+                B.Panel(B.pair(D.book(), B.pic("km_steps"), h=2.6, w=3.6, buff=0.7), r"every margin in Part 40 was a martingale's"),
+            ])
         self.clear_scene()
 
     def logrank(self):

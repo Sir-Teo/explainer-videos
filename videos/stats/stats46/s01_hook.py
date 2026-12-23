@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats46.common import *  # noqa: F403
@@ -137,13 +140,6 @@ class Hook(StatsScene):
         self.clear_scene()
 
     def linnik(self):
-        rows = fit_rows(VGroup(
-            label(r"a \emph{similar} test: \ size exactly $\alpha$ for every $(\sigma_1, \sigma_2)$", font_size=26),
-            label(r"Linnik: \ negative results restrict the shape and regularity of nonrandomized regions", font_size=26, color=REJC),
-            label(r"counterexample to blanket impossibility: \ $\phi(x)=\alpha$ is smooth and similar, \ but powerless", font_size=26, color=GREY_A),
-            label(r"so: \ Welch approximation; \ fiducial size curve; \ prior-dependent Bayesian analysis", font_size=26, color=UMPC),
-            label(r"this part: \ when exact optimal tests exist, \ and what to do when they do not", font_size=26, color=S.ACCENT),
-        ), 12.4, 0.55, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The precise question is whether a similar test exists: one whose size is exactly "
             "alpha for every pair of variances. <bookmark mark='b'/> Linnik's negative results concern specified "
@@ -155,9 +151,13 @@ class Hook(StatsScene):
             "supplies an exact similar test. <bookmark mark='e'/> This part builds the theory that tells us when "
             "exact, optimal tests exist, as for the t test, and what can and cannot be promised when they do not."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.say_(r"$\alpha$", "#5AC8FA"), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"exactly right, whatever the two variances?"),
+                B.Panel(B.pair(B.crossed(B.pic("key")), D.book(), h=2.6, w=3.6, buff=0.7), r"Linnik: not within these classes"),
+                B.Panel(B.pair(B.pic("dice"), B.say_(r"$\alpha$", "#4CD98A"), B.crossed(D.magnifier()), h=2.2, w=3.0, buff=0.6), r"ignore the data: exact, and useless"),
+                B.Panel(B.pic("options"), r"Welch, fiducial, Bayes: each has a price"),
+                B.Panel(B.pair(B.pic("compass"), B.pic("seal"), h=2.6, w=3.6, buff=0.7), r"when is an exact, best test possible?"),
+            ])
         self.clear_scene()
 
     def upgrades(self):

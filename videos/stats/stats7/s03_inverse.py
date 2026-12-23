@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats7.common import *  # noqa: F403
@@ -171,13 +174,6 @@ class Inverse(StatsScene):
         self.clear_scene()
 
     def limits(self):
-        rows = fit_rows(VGroup(
-            label(r"inversion needs $F^{-1}$ in a usable form", font_size=28),
-            MathTex(r"\text{normal: } \Phi^{-1}(u) \text{ has no elementary formula}", font_size=30, color=BAD),
-            label(r"it can be computed (Wichura's algorithm AS 241, 1988, to about 16 digits), \ using numerical approximation", font_size=24, color=GREY_A),
-            MathTex(r"\text{gamma, beta: no elementary quantile in general}", font_size=30, color=BAD),
-            label(r"so: \ samplers that never invert anything \ (chapters 3 and 4)", font_size=26, color=S.ACCENT),
-        ), 12.4, 0.35, [0, 0.3, 0])
         with self.voiceover(
             "Inversion has one requirement: an inverse CDF you can compute. <bookmark mark='a'/> The normal's "
             "inverse CDF has no elementary formula. It can be computed to sixteen digits, with a rational approximation "
@@ -185,13 +181,12 @@ class Inverse(StatsScene):
             "<bookmark mark='b'/> Gamma and beta CDFs use special functions in general; their quantiles usually need numerical inversion. "
             "<bookmark mark='c'/> Alternative samplers can avoid numerical inversion. The next two chapters build them."
         ) as vo:
-            self.play(FadeIn(rows[0]))
-            vo.wait_until("a")
-            self.play(FadeIn(rows[1:3]))
-            vo.wait_until("b")
-            self.play(FadeIn(rows[3]))
-            vo.wait_until("c")
-            self.play(FadeIn(rows[4]))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.say_(r"$x = F^{-1}(u)$", "#5AC8FA"), r"you must be able to compute this"),
+                B.Panel(B.pair(B.pic("bell"), B.say_(r"$\Phi^{-1}(u)$", "#FF7A7A"), D.calculator(), h=2.2, w=3.0, buff=0.6), r"the normal: no simple formula, careful arithmetic"),
+                B.Panel(B.pair(B.pic("skew"), B.pic("spikes"), B.pic("hourglass"), h=2.2, w=3.0, buff=0.6), r"gamma and beta: solve it numerically, each time"),
+                B.Panel(B.pair(B.pic("dice"), B.crossed(B.say_(r"$F^{-1}$", "#B79CFF")), B.pic("shield_check"), h=2.2, w=3.0, buff=0.6), r"next: samplers that never invert anything"),
+            ])
         self.clear_scene()
 
     def empirical(self):

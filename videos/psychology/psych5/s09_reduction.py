@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.psychology.psych5.common import *  # noqa: F403
@@ -23,27 +25,10 @@ class Reduction(VoiceoverScene):
 
     def two_variables(self):
         d = load("fhn")
-        head = heading(r"From four variables to two")
-        four = VGroup(*[label(t, font_size=40, color=c) for t, c in ((r"$V$", VOLT), (r"$m$", GATE["m"]),
-                                                                    (r"$h$", GATE["h"]), (r"$n$", GATE["n"]))])
-        four.arrange(RIGHT, buff=0.9).move_to([0, 2.0, 0])
-        notes = VGroup(
-            wrapped_label(r"$m$ is so fast that it is always where the voltage says it should be: \ fold it "
-                          r"into $V$.", 5.6, 27, GATE["m"]),
-            wrapped_label(r"$h$ and $n$ are both slow, and move together: \ one recovery variable will do for "
-                          r"both.", 5.6, 27, GATE["n"]),
-        ).arrange(RIGHT, buff=0.8, aligned_edge=UP).move_to([0, 0.5, 0])
         two = VGroup(
             MathTex(r"\frac{dv}{dt} \;=\; v - \frac{v^3}{3} - w + I", font_size=44, color=VOLT),
             MathTex(rf"\frac{{dw}}{{dt}} \;=\; \varepsilon\,(v + a - b\,w)", font_size=44, color=GATE["n"]),
         ).arrange(RIGHT, buff=1.2).move_to([0, -1.3, 0])
-        names = VGroup(label(r"fast: \ the voltage, with sodium's self-feeding loop built in", font_size=24,
-                             color=GREY_A).next_to(two[0], DOWN, buff=0.2),
-                       label(rf"slow ($\varepsilon = {d['eps']}$): \ recovery", font_size=24, color=GREY_A).next_to(
-                           two[1], DOWN, buff=0.2))
-        keep_in_frame(VGroup(two, names))
-        end = label(r"Not a model of any real membrane. \ A model of what the four equations are doing.", font_size=28,
-                    color=P.ACCENT).to_edge(DOWN, buff=0.5)
         with self.voiceover(
             "Four equations reproduce the nerve signal. A natural next question, and it's the question a "
             "theorist always asks, is whether you need all four. <bookmark mark='a'/> Look at the gates "
@@ -59,15 +44,13 @@ class Reduction(VoiceoverScene):
             "machinery that behaves like a nerve. And two variables have a great advantage over four. You "
             "can draw them on a sheet of paper."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(four, lag_ratio=0.2))
-            vo.wait_until("a")
-            self.play(FadeIn(notes[0]), four[1].animate.set_opacity(0.3))
-            vo.wait_until("b")
-            self.play(FadeIn(notes[1]), four[2].animate.set_opacity(0.3))
-            vo.wait_until("c")
-            self.play(Write(two[0]), Write(two[1]), FadeIn(names), run_time=3.0)
-            vo.wait_until("d")
-            self.play(FadeIn(end, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.say_(r"4", "#5AC8FA"), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"do we need all four?"),
+                B.Panel(B.pair(B.pic("bolt"), B.pic("links"), B.say_(r"$m$", "#FF7A7A"), h=2.2, w=3.0, buff=0.6), r"$m$ is so fast, it just follows the voltage"),
+                B.Panel(B.pair(B.pic("hourglass"), B.say_(r"$h$", "#4CD98A"), B.pic("swap"), B.say_(r"$n$", "#4CD98A"), h=1.9, w=2.4), r"$h$ and $n$ move together: one ``recovery''"),
+                B.Panel(B.pair(B.say_(r"$v$", "#B79CFF"), B.pic("repeat"), B.say_(r"$w$", "#B79CFF"), h=2.2, w=3.0, buff=0.6), r"one fast, one slow: FitzHugh, 1961"),
+                B.Panel(B.pair(B.crossed(B.pic("fish")), B.pic("quill"), h=2.6, w=3.6, buff=0.7), r"a model of the model, on one sheet of paper"),
+            ])
         self.clear_scene()
 
     def phase_plane(self):

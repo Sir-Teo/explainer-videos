@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych18.common import *  # noqa: F403
 
 
@@ -18,18 +21,6 @@ class Capacity(VoiceoverScene):
         self.clear_scene()
 
     def race(self):
-        head = heading(r"Bundesen's theory of visual attention")
-        eq = MathTex(r"v(x, i)", r"=", r"\eta(x, i)\,\beta_i", r"\,\frac{w_x}{\sum_z w_z}", font_size=46)
-        eq[0].set_color(ATT)
-        eq[3].set_color(CONTROL)
-        eq.move_to([0, 2.1, 0])
-        notes = rows_of([
-            (r"$v(x, i)$: \ the rate at which item $x$ is encoded as belonging to category $i$", ATT),
-            (r"$\eta\,\beta$: \ the sensory evidence, \ and a bias toward the categories you are looking for", WHITE),
-            (r"$w_x / \sum w$: \ item $x$'s share of attention; \ the shares add to one", CONTROL),
-            (r"items race to be encoded; \ the winners fill a short-term store of about four slots", CUE),
-            (r"two numbers per person: \ total processing capacity $C$, \ and storage $K$", MODEL),
-        ], 12.4, 26, 0.32).move_to([0, -0.85, 0])
         tag = historical_tag(archive.BUNDESEN_1990.cite)
         with self.voiceover(
             "If attention selects, how much can it select at once, and how fast? <bookmark mark='a'/> Claus "
@@ -44,10 +35,14 @@ class Capacity(VoiceoverScene):
             "how many they can hold. It has been used to measure attention in patients with brain damage and in "
             "children with reading difficulties."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag), Write(eq))
-            for m, r in zip("abcde", notes):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("eye"), B.pic("options"), B.say_("?", "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"how much at once, and how fast?"),
+                B.Panel(B.pair(D.race_car(), D.race_car(), D.race_car(), h=2.2, w=3.0, buff=0.6), r"everything in view races for memory"),
+                B.Panel(B.pair(D.magnifier(), B.pic("heart"), h=2.6, w=3.6, buff=0.7), r"how clear it is, times what you want"),
+                B.Panel(B.pic("pie"), r"times its share of your attention"),
+                B.Panel(B.pair(B.pic("dice"), D.trophy(), B.say_(r"4", "#FF9F43"), h=2.2, w=3.0, buff=0.6), r"the first few home fill the store"),
+                B.Panel(B.pair(B.pic("clock"), B.say_(r"$C$", "#48D6C8"), B.pic("mosaic_cells"), B.say_(r"$K$", "#48D6C8"), h=1.9, w=2.4), r"two numbers: how fast, and how many"),
+            ], tag=tag)
         self.clear_scene()
 
     def report(self):

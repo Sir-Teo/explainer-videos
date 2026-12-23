@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats53.common import *  # noqa: F403
@@ -148,17 +151,14 @@ class Semiparametric(StatsScene):
         self.clear_scene()
 
     def castillo(self):
-        rows = fit_rows(VGroup(
-            label(r"semiparametric BvM \ (Castillo \& Rousseau 2015):", font_size=28, color=GREY_A),
-            label(r"for $\psi(P)$ smooth, \ the marginal posterior of $\psi$ \ $\approx$ \ $N(\hat\psi, I_\psi^{-1}/n)$, \ $I_\psi$ efficient (Part 49)", font_size=26, color=GOODC),
-            label(r"conditions: \ the prior must not be too biased in the direction of the efficient influence function", font_size=26, color=FREQC),
-            label(r"failures: \ priors that ignore a nuisance can give the wrong centre (Rivoirard \& Rousseau 2012)", font_size=26, color=BADC),
-            label(r"in causal inference: \ least-favourable outcome-prior alignment can remove bias (Ray \& van der Vaart 2020)", font_size=26, color=BALLC),
-        ), 12.4, 0.55, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The general theory is Ismaël Castillo and Judith Rousseau's of 2015. <bookmark mark='b'/> For a smooth functional of the distribution, the marginal posterior is asymptotically normal, centred at an efficient estimator with the efficient variance of Part forty-nine. <bookmark mark='c'/> The condition is that the prior is not too biased in the direction of the efficient influence function. <bookmark mark='d'/> When it is, the posterior can centre in the wrong place, as Vincent Rivoirard and Rousseau showed for densities. <bookmark mark='e'/> And in causal inference, Kolyan Ray and Aad van der Vaart showed in 2020 that aligning the outcome-regression prior with a least-favourable direction involving an estimated propensity score can remove bias under overlap and nuisance-rate conditions. An unrelated prior on the propensity score is not sufficient."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(D.book(), B.say_(r"2015", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"Castillo and Rousseau"),
+                B.Panel(B.pair(B.pic("bell"), B.pic("target"), h=2.6, w=3.6, buff=0.7), r"the posterior centres in the right place"),
+                B.Panel(B.pair(B.pic("compass"), B.crossed(B.pic("lever")), h=2.6, w=3.6, buff=0.7), r"if the prior doesn't lean the wrong way"),
+                B.Panel(B.pair(B.crossed(B.pic("target")), B.pic("bell_shift"), h=2.6, w=3.6, buff=0.7), r"when it leans, it misses"),
+                B.Panel(B.pair(B.pic("lever"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"the cure: tilt the prior the right way"),
+            ])
         self.clear_scene()

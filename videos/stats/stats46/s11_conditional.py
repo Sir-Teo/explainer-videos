@@ -3,7 +3,6 @@ from __future__ import annotations
 from explainer.industry import draw as D
 from explainer import storyboard as B
 
-import numpy as np
 
 from videos.stats.stats46.common import *  # noqa: F403
 
@@ -106,12 +105,6 @@ class Conditional(StatsScene):
         self.clear_scene()
 
     def betting(self):
-        rows = fit_rows(VGroup(
-            label(r"Buehler's betting game: \ you state $C(x)$ with confidence $1 - \alpha$; \ I may bet against it at those odds", font_size=24),
-            label(r"if I can win on average whatever $\theta$ is, \ your confidence is incoherent", font_size=26, color=REJC),
-            label(r"Robinson (1979): \ a general theory of relevant and semi-relevant subsets", font_size=24, color=GREY_A),
-            label(r"exact posterior content under a proper prior: \ no uniform gap on a prior-predictively possible event", font_size=26, color=UMPC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Buehler's framing is a betting game. You announce an interval with confidence one "
             "minus alpha; I may bet against it at the odds you implied. <bookmark mark='b'/> If I have a strategy "
@@ -124,9 +117,12 @@ class Conditional(StatsScene):
             "content can diagnose one form of conditional inconsistency. This does not make every good confidence "
             "procedure a proper-prior posterior interval."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("speech"), D.coin(), D.scales(), h=2.2, w=3.0, buff=0.6), r"you state 95\%; I may bet against you"),
+                B.Panel(B.pair(D.trophy(), B.crossed(B.pic("shield_check")), h=2.6, w=3.6, buff=0.7), r"if I can always win, you're wrong here"),
+                B.Panel(B.pair(D.book(), B.say_(r"$t$", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"for the $t$ interval, my edge is tiny"),
+                B.Panel(B.pair(B.pic("bell"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"a real prior leaves me nothing to exploit"),
+            ])
         self.clear_scene()
 
     def resolution(self):

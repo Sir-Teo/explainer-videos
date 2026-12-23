@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats49.common import *  # noqa: F403
@@ -92,12 +95,6 @@ class Hook(StatsScene):
         self.clear_scene()
 
     def question(self):
-        rows = fit_rows(VGroup(
-            label(r"a semiparametric model: \ a number of interest $\psi(P)$, \ and the rest of $P$ unrestricted, \ or nearly", font_size=26),
-            label(r"the question: \ how well can $\psi$ be estimated, \ by anyone? \ and by what?", font_size=28, color=EFFC),
-            label(r"the answer: \ one function, \ the efficient influence function $\phi^*$; \ the bound is $E\,\phi^{*2}$", font_size=26, color=TANC),
-            label(r"and it explains: \ AIPW, \ double robustness, \ DML, \ TMLE, \ missing-data estimators", font_size=26, color=GREY_A),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The symmetric-centre problem is a semiparametric model: a finite-dimensional quantity of "
             "interest, and everything else about the distribution left unknown and infinite dimensional. <bookmark "
@@ -110,9 +107,12 @@ class Hook(StatsScene):
             "estimate and average. Most of this part is about finding that function, and about what to do with it once it "
             "is found, when the nuisance parts of the model are estimated by flexible, imperfect machine learning."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("pin"), B.pic("wave"), h=2.6, w=3.6, buff=0.7), r"one number we want, and an unknown curve"),
+                B.Panel(B.pair(D.trophy(), B.say_("?", "#FF7A7A"), h=2.6, w=3.6, buff=0.7), r"how well can anyone estimate it?"),
+                B.Panel(B.pair(B.pic("key"), B.say_(r"$\varphi(x)$", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"one function holds the answer"),
+                B.Panel(B.pair(B.pic("lock"), B.pic("robot_head"), B.table_(), h=2.2, w=3.0, buff=0.6), r"and it explains the estimators we took on trust"),
+            ])
         self.clear_scene()
 
     def upgrades(self):

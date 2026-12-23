@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 from scipy import stats
 
@@ -125,14 +128,6 @@ class Neyman(StatsScene):
         self.clear_scene()
 
     def not_meaning(self):
-        rows = fit_rows(VGroup(
-            label(r"after the data are in: \ one interval, \ say $[171.4, 180.2]$", font_size=28),
-            label(r"wrong: \ ``there is a 95\% chance that $\mu$ is in $[171.4, 180.2]$''", font_size=28, color=MISS),
-            label(r"$\mu$ is in it, \ or it is not: \ the 95\% belongs to the procedure, \ not this interval", font_size=26),
-            label(r"a ring-toss machine that rings the peg 95\% of the time: \ this throw either rang it or did not", font_size=24,
-                  color=GREY_A),
-            label(r"a probability for $\mu$ itself needs a prior: \ chapter 10, \ Part 15", font_size=24, color=GREY_A),
-        ), 12.6, 0.42, [0, 0.0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Now the hard part. You've collected your one sample and computed your one interval: "
             "say, a hundred and seventy-one point four to a hundred and eighty point two. <bookmark mark='b'/> It's very "
@@ -143,9 +138,13 @@ class Neyman(StatsScene):
             "rang the peg or it didn't. <bookmark mark='e'/> To put a probability on the mean itself, you need a prior "
             "distribution for it, which is the Bayesian answer of chapter ten and Part 15."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.say_(r"[171.4,180.2]", "#5AC8FA"), r"one sample, one interval"),
+                B.Panel(B.pair(B.crossed(B.bubble(r"95\%","#FF7A7A",60)), h=3.2, w=6.0), r"tempting, and in Neyman's theory wrong"),
+                B.Panel(B.row(B.named(B.pair(D.gear()), r"95\% right", size=40), B.named(B.pair(B.say_(r"$[\ ,\ ]$", "#4CD98A")), r"just one", size=40), buff=0.9), r"the 95\% belongs to the procedure"),
+                B.Panel(B.pair(B.say_(r"$\bigcirc$", "#B79CFF"), B.pic("target"), h=2.6, w=3.6, buff=0.7), r"this throw rang the peg, or it didn't"),
+                B.Panel(B.pair(B.say_(r"$P(\mu)$", "#FF9F43"), B.say_("?", "#FF9F43"), h=2.6, w=3.6, buff=0.7), r"a chance for $\mu$ itself needs a prior: Part 15"),
+            ])
         self.clear_scene()
 
     def levels(self):

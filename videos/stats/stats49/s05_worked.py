@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.stats.stats49.common import *  # noqa: F403
 
 
@@ -146,17 +149,14 @@ class Worked(StatsScene):
         self.clear_scene()
 
     def cox(self):
-        rows = fit_rows(VGroup(
-            label(r"Cox's model: \ $\lambda(t \mid x) = \lambda_0(t)\, e^{\beta^\top x}$, \ the baseline hazard $\lambda_0$ unknown", font_size=26),
-            label(r"the nuisance tangent space: \ all changes $\lambda_0(t)(1 + t\,h(t))$ in the baseline", font_size=26, color=NUIC),
-            label(r"projecting the score for $\beta$ off it \ = \ centring $x$ at each risk set's weighted mean", font_size=26, color=TANC),
-            label(r"that is the partial-likelihood score: \ Cox's estimator is semiparametrically efficient", font_size=26, color=EFFC),
-            label(r"Efron (1977); \ Begun, \ Hall, \ Huang \& Wellner (1983)", font_size=24, color=GREY_A),
-        ), 12.4, 0.55, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> And one result from Part forty. In Cox's proportional hazards model the baseline hazard is an unknown function. <bookmark mark='b'/> Its directions of change form the nuisance tangent space. <bookmark mark='c'/> Projecting the full-likelihood score for beta off that space amounts to centring each subject's covariates at the weighted mean of the risk set at each event time, <bookmark mark='d'/> which is exactly the score of Cox's partial likelihood. Under the proportional-hazards model, conditionally independent censoring and suitable regularity, Cox's partial-likelihood estimator is semiparametrically efficient, <bookmark mark='e'/> as Bradley Efron found in 1977 and Begun, Hall, Huang and Wellner proved in general in 1983."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("km_steps"), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"Cox's model leaves the baseline unknown"),
+                B.Panel(B.pair(B.pic("wave"), B.pic("expander"), h=2.6, w=3.6, buff=0.7), r"every way it could wiggle"),
+                B.Panel(B.pair(B.people(9, "#4CD98A", cols=5, lit=range(1)), D.scales(), h=2.6, w=3.6, buff=0.7), r"take that out: compare with those at risk"),
+                B.Panel(B.pair(B.say_(r"$=$", "#B79CFF"), B.pic("seal"), h=2.6, w=3.6, buff=0.7), r"what's left is Cox's own score: efficient"),
+                B.Panel(B.pair(D.book(), B.say_(r"1977", "#FF9F43"), B.say_(r"1983", "#FF9F43"), h=2.2, w=3.0, buff=0.6), r"Efron, then a general proof"),
+            ])
         self.clear_scene()

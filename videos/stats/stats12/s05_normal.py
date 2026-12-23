@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+
 import numpy as np
 from scipy import stats
 
@@ -126,13 +128,6 @@ class NormalTheory(StatsScene):
         self.clear_scene()
 
     def r2_caveats(self):
-        rows = fit_rows(VGroup(
-            label(r"what $R^2$ is not", font_size=30, color=OBS),
-            label(r"not a test: \ adding any variable never lowers it \ (adjusted $R^2$ penalizes)", font_size=24),
-            label(r"not ``the share caused'': \ the father's 3\% here, \ the mother's 18\%, \ say nothing about mechanism", font_size=24),
-            label(r"not comparable across samples: \ it depends on the spread of $x$ you happened to sample", font_size=24),
-            label(r"not a check of linearity: \ Anscombe's four data sets all have $R^2 = 0.67$ (ch.~9)", font_size=24, color=GREY_A),
-        ), 12.6, 0.42, [0, 0.0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> R squared is the most quoted and most misread number in regression. "
             "<bookmark mark='b'/> It isn't a test: adding any variable, even pure noise, can only raise it. The adjusted "
@@ -141,34 +136,16 @@ class NormalTheory(StatsScene):
             "happened to sample were. <bookmark mark='e'/> And it isn't a check that the model is right: chapter nine shows "
             "four datasets with identical R squared and wildly different shapes."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.say_(r"$R^2$", "#5AC8FA"), B.pic("speech"), h=2.6, w=3.6, buff=0.7), r"the most quoted, most misread number"),
+                B.Panel(B.pair(B.pic("growth_line"), B.pic("dice"), h=2.6, w=3.6, buff=0.7), r"not a test: pure noise can only raise it"),
+                B.Panel(B.pair(B.crossed(B.pic("links")), h=3.2, w=6.0), r"not the share ``caused''"),
+                B.Panel(B.pair(B.pic("two_crowds"), B.pic("ruler"), h=2.6, w=3.6, buff=0.7), r"not comparable: it depends on the spread of $x$"),
+                B.Panel(B.pair(B.pic("scatter"), B.pic("wave"), B.pic("outlier"), h=2.2, w=3.0, buff=0.6), r"not a check: four shapes, one $R^2$"),
+            ])
         self.clear_scene()
 
     def anova_table(self):
-        d = load("normal")
-        tss, rs, rf = d["tss"], d["rss_small"], d["rss_full"]
-        hdr = VGroup(*[label(t, font_size=24, color=GREY_B) for t in (r"source", r"sum of squares", r"df", r"mean square", r"$F$")])
-        xs = [-4.6, -1.8, 0.6, 2.6, 4.8]
-        for j, h in enumerate(hdr):
-            h.move_to([xs[j], 2.0, 0])
-        ms_res = rf / 97
-        lines = [(r"father", tss - rs, 1, (tss - rs), (tss - rs) / ms_res), (r"mother, \ given father", rs - rf, 1, rs - rf, (rs - rf) / ms_res),
-                 (r"residual", rf, 97, ms_res, None), (r"total", tss, 99, None, None)]
-        cells = VGroup()
-        for i, (nm, ss, df, ms, f) in enumerate(lines):
-            y = 1.3 - 0.6 * i
-            cells.add(VGroup(label(nm, font_size=24).move_to([xs[0], y, 0]), MathTex(f"{ss:,.0f}".replace(",", "{,}"), font_size=28).move_to([xs[1], y, 0]),
-                             MathTex(str(df), font_size=28).move_to([xs[2], y, 0]),
-                             MathTex("" if ms is None else f"{ms:,.1f}".replace(",", "{,}"), font_size=28).move_to([xs[3], y, 0]),
-                             MathTex("" if f is None else f"{f:.1f}", font_size=28, color=OBS).move_to([xs[4], y, 0])))
-        foot = fit_rows(VGroup(
-            label(r"the analysis of variance: \ Pythagoras, \ one right angle per row", font_size=26, color=OBS),
-            label(r"sequential sums of squares depend on the order the variables enter, \ unless the columns are orthogonal", font_size=22,
-                  color=GREY_A),
-            label(r"orthogonal columns are what a designed experiment builds: \ Part 13", font_size=22, color=GREY_A),
-        ), 12.6, 0.3, [0, -2.2, 0])
         with self.voiceover(
             "The nested sums of squares are usually laid out in a table, the analysis of variance, Fisher's invention. "
             "<bookmark mark='a'/> The total sum of squares of the hundred children's heights splits into the part explained "
@@ -179,13 +156,12 @@ class NormalTheory(StatsScene):
             "enter, unless the columns are orthogonal. Making them orthogonal on purpose is exactly what a designed "
             "experiment does, in Part 13."
         ) as vo:
-            self.play(FadeIn(hdr))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(c, shift=RIGHT * 0.15) for c in cells], lag_ratio=0.4))
-            vo.wait_until("b")
-            self.play(FadeIn(foot[0]))
-            vo.wait_until("c")
-            self.play(FadeIn(foot[1:]))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.pair(B.table_(), h=3.2, w=6.0), r"Fisher's table: the analysis of variance"),
+                B.Panel(B.pic("pie"), r"fathers' part, mothers' extra part, and the rest"),
+                B.Panel(B.say_(r"$F = \frac{\text{mean square}}{\text{residual mean square}}$", "#4CD98A"), r"for the mother: 23"),
+                B.Panel(B.pic("swap"), r"the order matters, unless the design prevents it"),
+            ])
         self.clear_scene()
 
     def non_normal(self):

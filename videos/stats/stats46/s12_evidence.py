@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats46.common import *  # noqa: F403
@@ -159,13 +161,6 @@ class Evidence(StatsScene):
         self.clear_scene()
 
     def lessons(self):
-        rows = fit_rows(VGroup(
-            label(r"against a point null, \ $p = 0.05$ is weak evidence: \ equal prior odds: \ at most 6.8:1 (all $g$), \ 2.45:1 (symmetric unimodal)", font_size=26),
-            label(r"the bounds are for the \emph{most favourable} alternative: \ real ones are weaker still", font_size=26, color=REJC),
-            label(r"Lindley's paradox \ (Part 15): \ regular $n\to\infty$, fixed $p$, fixed proper continuous alternative: \ posterior null probability can tend to 1", font_size=26, color=GREY_A),
-            label(r"the ASA's statement (2016); \ proposals to use $p < 0.005$ for discoveries \ (Benjamin et al.\ 2018)", font_size=24, color=S.ACCENT),
-            label(r"p-values remain valid tests: \ what they are not is a measure of the probability of $H_0$", font_size=26, color=UMPC),
-        ), 12.4, 0.55, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The lesson. In this normal model at equal prior odds, p equal to point zero five "
             "allows posterior odds of about six point eight to one against the null over all alternative priors. "
@@ -181,7 +176,11 @@ class Evidence(StatsScene):
             "calibrated p-values yield tests with their advertised size or a conservative level. They are simply not "
             "the probability that the null is true."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.say_(r"$p = 0.05$", "#5AC8FA"), B.say_(r"6.8 : 1", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"at the very best"),
+                B.Panel(B.pair(B.say_(r"2.45 : 1", "#FF7A7A"), B.pic("shrink"), h=2.6, w=3.6, buff=0.7), r"against fairer rivals, much less"),
+                B.Panel(B.pair(B.say_(r"$p = 0.05$", "#4CD98A"), B.say_(r"$n \to \infty$", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"Lindley: the null can still win"),
+                B.Panel(B.pair(B.pic("megaphone"), B.say_(r"0.005", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"hence a call for a stricter line"),
+                B.Panel(B.pair(B.pic("shield_check"), B.crossed(B.say_(r"$P(H_0)$", "#FF9F43")), h=2.6, w=3.6, buff=0.7), r"still a valid test: just not that probability"),
+            ])
         self.clear_scene()

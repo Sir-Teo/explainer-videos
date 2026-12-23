@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats53.common import *  # noqa: F403
@@ -160,17 +163,14 @@ class BvM(StatsScene):
         self.clear_scene()
 
     def meaning(self):
-        rows = fit_rows(VGroup(
-            label(r"what BvM does and does not say:", font_size=28, color=GREY_A),
-            label(r"it does: \ regular credible intervals: \ pointwise asymptotic coverage", font_size=26, color=GOODC),
-            label(r"it does not: \ cover small $n$, \ boundaries, \ or $p$ growing with $n$", font_size=26, color=BADC),
-            label(r"nor misspecified models: \ the variance is then wrong (chapter 11)", font_size=26, color=BADC),
-            label(r"nor infinite-dimensional ones: \ there it can fail outright (chapter 5)", font_size=26, color=BALLC),
-        ), 12.4, 0.55, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> What the theorem does and does not say. <bookmark mark='b'/> It does say that credible regular intervals for smooth finite-dimensional parameters have pointwise asymptotic coverage under the stated assumptions. <bookmark mark='c'/> It says nothing about small samples, parameters near a boundary, or dimensions that grow with n. <bookmark mark='d'/> Nor about misspecified models, where, as chapter eleven shows, the posterior's spread is wrong. <bookmark mark='e'/> And in infinite-dimensional models, the next chapter shows, it can fail outright."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(D.book(), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"what does the theorem say?"),
+                B.Panel(B.pair(B.pic("bell"), B.say_(r"$=$", "#FF7A7A"), B.pic("bell"), h=2.2, w=3.0, buff=0.6), r"in smooth models, Bayes and frequentist agree"),
+                B.Panel(B.pair(B.crossed(B.pic("shrink")), B.pic("barrier"), h=2.6, w=3.6, buff=0.7), r"nothing about small samples or edges"),
+                B.Panel(B.pair(B.crossed(B.pic("seal")), B.pic("bell_shift"), h=2.6, w=3.6, buff=0.7), r"nor about wrong models"),
+                B.Panel(B.pair(B.say_(r"$\infty$", "#FF9F43"), B.pic("explosion"), h=2.6, w=3.6, buff=0.7), r"and with whole curves, it can fail"),
+            ])
         self.clear_scene()

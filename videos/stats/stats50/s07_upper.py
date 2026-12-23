@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats50.common import *  # noqa: F403
@@ -162,16 +165,13 @@ class UpperBounds(StatsScene):
         self.clear_scene()
 
     def besov(self):
-        rows = fit_rows(VGroup(
-            label(r"Sobolev balls: \ smooth everywhere: \ linear rules suffice, \ block JS adapts", font_size=26),
-            label(r"Besov balls $B^s_{p,q}$ with $p < 2$: \ smooth with a few jumps, \ spikes, \ sparse wavelet coefficients", font_size=26, color=UPC),
-            label(r"in suitable $L_2$-embedded regimes, linear rules are rate-suboptimal: \ Donoho \& Johnstone (1998)", font_size=26, color=LOWC),
-            label(r"wavelet thresholding is near-minimax over the whole Besov scale: \ one estimator, \ many classes", font_size=26, color=ADAPTC),
-            label(r"the moral: \ match the estimator to the geometry of the class", font_size=26, color=GREY_A),
-        ), 12.4, 0.55, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Over the specified Sobolev ellipsoids, linear shrinkage is enough, and blockwise James–Stein adapts. <bookmark mark='b'/> Over Besov balls with p below two, functions that are smooth except for a few jumps or spikes, the wavelet coefficients are sparse. <bookmark mark='c'/> There, as David Donoho and Iain Johnstone showed in 1998, linear estimators can be rate-suboptimal in the relevant L-two-embedded Besov regimes. The precise smoothness, integrability and loss conditions matter. <bookmark mark='d'/> Wavelet thresholding is near-minimax over suitable Besov classes embedded in the specified loss space, with the theorem's wavelet and parameter restrictions. <bookmark mark='e'/> The moral: the shape of the class, round or spiky, decides which estimator can be optimal."       ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("wave"), B.pic("shrink"), h=2.6, w=3.6, buff=0.7), r"smooth curves: plain shrinking is enough"),
+                B.Panel(B.pair(B.pic("steps"), B.pic("spikes"), h=2.6, w=3.6, buff=0.7), r"curves with jumps and spikes are different"),
+                B.Panel(B.pair(B.pic("straight"), B.crossed(D.trophy()), h=2.6, w=3.6, buff=0.7), r"there, linear methods fall behind"),
+                B.Panel(B.pair(B.pic("sieve"), D.trophy(), h=2.6, w=3.6, buff=0.7), r"keep the big wavelets, drop the small"),
+                B.Panel(B.pair(B.pic("sphere"), B.say_(r"$\text{or}$", "#FF9F43"), B.pic("spikes"), h=2.2, w=3.0, buff=0.6), r"the shape of the class picks the winner"),
+            ])
         self.clear_scene()

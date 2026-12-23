@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats56.common import *  # noqa: F403
@@ -142,21 +145,17 @@ class Winners(StatsScene):
 
     def microarray(self):
         d = load("microarray")
-        rows = fit_rows(VGroup(
-            label(rf"Singh's prostate microarray: \ {d['m']:,} genes, \ $z$-values; \ the top two: \ {d['top'][0]:.2f}, \ {d['top'][1]:.2f}", font_size=26, color=GREY_A),
-            label(rf"naive 95\% for the top gene's mean: \ $({d['naive'][0]:.2f}, {d['naive'][1]:.2f})$", font_size=26, color=NAIVEC),
-            label(rf"conditional: \ $({d['cond'][0]:.2f}, {d['cond'][1]:.2f})$; \ median-unbiased {d['median_unbiased']:.2f}", font_size=26, color=CONDC),
-            label(rf"hybrid: \ $({d['hybrid'][0]:.2f}, {d['hybrid'][1]:.2f})$; \ projection $({d['proj'][0]:.2f}, {d['proj'][1]:.2f})$", font_size=26, color=HYBC),
-            label(r"independent-Gaussian working illustration: \ no certified gene discovery", font_size=26, color=SELC),
-            label(r"(correlated approximate $z$-statistics; \ the displayed coverage is not established)", font_size=22, color=GREY_B),
-        ), 12.4, 0.45, [0, 0, 0])
         with self.voiceover(
             f"<bookmark mark='a'/> On real data: Singh's prostate cancer microarray, Efron's example, with six thousand and thirty-three genes. The top gene's z-value is {say(d['top'][0], 2)}, and the runner-up's {say(d['top'][1], 2)}. <bookmark mark='b'/> The naive interval for the top gene's mean runs from {say(d['naive'][0], 2)} to {say(d['naive'][1], 2)}. <bookmark mark='c'/> Conditional on its winning so narrowly, the interval runs from {say(d['cond'][0], 2)} to {say(d['cond'][1], 2)}, and the median-unbiased estimate is {say(d['median_unbiased'], 2)}. <bookmark mark='d'/> The hybrid interval, {say(d['hybrid'][0], 2)} to {say(d['hybrid'][1], 2)}, excludes zero. <bookmark mark='e'/> That exclusion is a working-model calculation, not evidence with a certified ninety-five percent guarantee that the selected gene has a nonzero effect. <bookmark mark='f'/> These transformed gene test statistics are correlated and only approximately Gaussian. Known Gaussian covariance can already be handled by the polyhedral lemma; learning covariance and calibrating this high dimensional approximation are the challenges."
         ) as vo:
-            self.play(FadeIn(museum_tag(r"Singh et al. (2002); \ Efron (2010)")))
-            for k, m_ in enumerate("abcdef"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.pair(B.pic("helix"), D.trophy(), B.say_(rf"$z = {d['top'][0]:.2f}$", "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"the top gene, of 6,033"),
+                B.Panel(B.say_(rf"$[{d['naive'][0]:.2f},\ {d['naive'][1]:.2f}]$", "#FF7A7A"), r"the naive interval"),
+                B.Panel(B.say_(rf"$[{d['cond'][0]:.2f},\ {d['cond'][1]:.2f}]$", "#4CD98A"), r"knowing it won by a hair"),
+                B.Panel(B.say_(rf"$[{d['hybrid'][0]:.2f},\ {d['hybrid'][1]:.2f}]$", "#B79CFF"), r"the hybrid: above zero"),
+                B.Panel(B.pair(B.crossed(B.pic("seal")), h=3.2, w=6.0), r"a working model's answer, not a guarantee"),
+                B.Panel(B.pair(B.pic("links"), B.pic("bell"), B.say_("?", "#48D6C8"), h=2.2, w=3.0, buff=0.6), r"genes move together, and only roughly normally"),
+            ])
         self.clear_scene()
 
     def practice(self):

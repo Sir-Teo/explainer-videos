@@ -86,12 +86,6 @@ class Efron(StatsScene):
 
     def data(self):
         d = load("prostate")
-        rows = fit_rows(VGroup(
-            label(r"Singh et al. (2002): \ 6{,}033 genes, \ 50 healthy men and 52 with prostate cancer", font_size=26),
-            label(r"for each gene, \ a two-sample $t$ with 100 df, \ turned into a $z$-value", font_size=26, color=BHC),
-            label(r"Efron's running example in \emph{Large-Scale Inference} (2010)", font_size=26, color=GREY_A),
-            label(rf"{d['n_z3']} genes have $|z| > 3$; \ about {d['exp_z3']:.0f} expected by chance", font_size=26, color=SIGC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Real data: Dinesh Singh and colleagues' prostate cancer microarray of 2002, six thousand "
             "and thirty-three genes measured on fifty healthy men and fifty-two with cancer. <bookmark mark='b'/> Each gene "
@@ -99,10 +93,12 @@ class Efron(StatsScene):
             "freedom. <bookmark mark='c'/> These are Efron's running example in his book on large-scale inference. "
             "<bookmark mark='d'/> Ninety genes have z beyond three in size, where chance alone would give about sixteen."
         ) as vo:
-            self.add(prostate_tag())
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(B.named(B.pair(B.people(5, "#5AC8FA")), r"50 healthy", size=40), B.named(B.pair(B.people(5, "#5AC8FA")), r"52 with cancer", size=40), B.named(B.pair(B.pic("helix")), r"6{,}033 genes", size=40), buff=0.9), r"a prostate cancer study, 2002"),
+                B.Panel(B.then(B.pair(B.pic("helix")), B.pair(B.say_(r"$t$", "#FF7A7A")), B.pair(B.say_(r"$z$", "#FF7A7A"))), r"one test for each gene, as a $z$-value"),
+                B.Panel(B.pair(D.book(), D.magnifier(), h=2.6, w=3.6, buff=0.7), r"Efron's running example"),
+                B.Panel(B.bars([(90, r"90", r"found", "#B79CFF"), (16, r"16", r"by chance", "#FF9F43")], width=1.5, buff=1.6, size=48), r"genes beyond 3 in size"),
+            ])
         self.clear_scene()
 
     def hist(self):

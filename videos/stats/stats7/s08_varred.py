@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 from scipy import stats as st
 
@@ -179,16 +182,6 @@ class VarRed(StatsScene):
         self.clear_scene()
 
     def warning(self):
-        rows = fit_rows(VGroup(
-            label(r"importance sampling can also fail, \ silently", font_size=30),
-            MathTex(r"\mathrm{Var} = \int \frac{h(y)^2 \phi(y)^2}{g(y)}\,dy - I^2", font_size=32),
-            label(r"require $g>0$ wherever $h\phi\ne0$; \ lighter tails can cause \ rare huge weights, \ possibly infinite variance", font_size=24,
-                  color=BAD),
-            label(r"the estimate looks stable for a long time, \ then jumps", font_size=24, color=BAD),
-            label(r"check support and finite $\int h^2\phi^2/g$; \ heavier tails can help (Part 27: PSIS)",
-                  font_size=24, color=S.ACCENT),
-        ), 12.6, 0.35, [0, 0.2, 0])
-        intro = label('Check importance weights and their moments', font_size=36)
         with self.voiceover(
             "<bookmark mark='a'/> Importance sampling can also fail, and silently. <bookmark mark='b'/> Its variance "
             "involves the target density squared over the proposal. <bookmark mark='c'/> If the proposal has lighter "
@@ -198,12 +191,13 @@ class VarRed(StatsScene):
             "cover the integrand's support, check the second moment of the weights, and inspect them. Heavier tails can help but are not a universal guarantee. Part 27 turns that "
             "advice into a diagnostic."
         ) as vo:
-            self.play(FadeIn(intro))
-            for k, m in enumerate("abcde"):
-                vo.wait_until(m)
-                if k == 0:
-                    self.play(FadeOut(intro), run_time=0.25)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("weights"), B.crossed(B.pic("bell_ring")), h=2.6, w=3.6, buff=0.7), r"importance sampling can fail, silently"),
+                B.Panel(B.say_(r"$\int \frac{(h\phi)^2}{g}\,dy$", "#FF7A7A"), r"its variance: target squared, over the proposal"),
+                B.Panel(B.then(B.pair(B.pic("dice")), B.pair(B.pic("whale"))), r"light tails: one rare draw, one enormous weight"),
+                B.Panel(B.then(B.pair(B.pic("straight")), B.pair(B.pic("crash"))), r"it looks stable for a long time, then jumps"),
+                B.Panel(B.pair(D.umbrella(), B.pic("weights"), D.magnifier(), h=2.2, w=3.0, buff=0.6), r"cover the target, and look at the weights"),
+            ])
         self.clear_scene()
 
     def stratified(self):

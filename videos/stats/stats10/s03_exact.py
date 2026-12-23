@@ -66,25 +66,6 @@ class Exact(StatsScene):
 
     def designs(self):
         d = load("tea")
-        hdr = VGroup(*[label(t, font_size=26, color=GREY_A) for t in (r"cups", r"ways to choose", r"$p$ for a perfect score")])
-        xs = [-4.0, -0.4, 3.6]
-        for j, h in enumerate(hdr):
-            h.move_to([xs[j], 2.4, 0])
-        cells = VGroup()
-        for i, cups in enumerate(("6", "8", "10", "12")):
-            y = 1.7 - 0.6 * i
-            r = d[cups]
-            cells.add(VGroup(MathTex(cups, font_size=32).move_to([xs[0], y, 0]),
-                             MathTex(f"{r['splits']}", font_size=32).move_to([xs[1], y, 0]),
-                             MathTex(rf"\tfrac{{1}}{{{r['splits']}}} = {r['all']:.4f}", font_size=30, color=OBS).move_to([xs[2], y, 0])))
-        pw = d["power"]
-        rows = fit_rows(VGroup(
-            label(r"and a lady with real but imperfect skill? \ independent binary perceptions correct with chance $q$; choose four, breaking ties randomly:", font_size=24),
-            MathTex(rf"P(\text{{perfect score with 8 cups}}):\ \ q = 0.7:\ {pw['0.7']:.2f},\quad q = 0.8:\ {pw['0.8']:.2f},\quad q = 0.9:\ {pw['0.9']:.2f}",
-                    font_size=28, color=ALTC),
-            label(r"only a perfect observed score passes; even a skilled taster can fail: \ Fisher's design has little \emph{power} \ (ch.~4)", font_size=24,
-                  color=GREY_A),
-        ), 12.6, 0.3, [0, -1.9, 0])
         tag = simulated_tag(r"simulated: \ 40,000 sessions per $q$", corner=DR)
         with self.voiceover(
             "The design decides how much evidence is possible. <bookmark mark='a'/> With six cups, three of each, a "
@@ -97,15 +78,13 @@ class Exact(StatsScene):
             "fooled by a guesser, but it often fails to detect a genuine skill. That second kind of failure is what "
             "Neyman and Pearson would build their theory on, in chapter four."
         ) as vo:
-            self.play(FadeIn(hdr))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(c, shift=RIGHT * 0.15) for c in cells], lag_ratio=0.4))
-            vo.wait_until("b")
-            self.play(FadeIn(rows[0]))
-            vo.wait_until("c")
-            self.play(FadeIn(rows[1]), FadeIn(tag))
-            vo.wait_until("d")
-            self.play(FadeIn(rows[2]))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("teacup"), D.scales(), h=2.6, w=3.6, buff=0.7), r"the design sets how much evidence is possible"),
+                B.Panel(B.bars([(20, r"20", r"6 cups", "#FF7A7A"), (70, r"70", r"8 cups", "#4CD98A"), (252, r"252", r"10 cups", "#B79CFF")], width=1.5, buff=1.6, size=48), r"odds against a perfect guess: one in\dots"),
+                B.Panel(B.pair(B.pic("face"), B.pic("teacup"), B.say_("?", "#4CD98A"), h=2.2, w=3.0, buff=0.6), r"what if she has real, imperfect skill?"),
+                B.Panel(B.bars([(11, r"11\%", r"70% right", "#B79CFF"), (25, r"25\%", r"80% right", "#FF9F43"), (50, r"50\%", r"90% right", "#48D6C8")], width=1.5, buff=1.6, size=48), r"her chance of a perfect score, 8 cups"),
+                B.Panel(B.pair(B.pic("shield_check"), B.crossed(D.magnifier()), h=2.6, w=3.6, buff=0.7), r"it won't be fooled, but it often misses real skill"),
+            ], tag=tag)
         self.clear_scene()
 
     def table(self):

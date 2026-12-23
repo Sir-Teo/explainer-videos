@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats25.common import *  # noqa: F403
@@ -77,13 +79,6 @@ class EB(StatsScene):
         self.clear_scene()
 
     def js_is_eb(self):
-        rows = fit_rows(VGroup(
-            label(r"plug the estimated $B$ into Bayes' rule:", font_size=24),
-            label(r"$\bar x + \big(1 - \frac{p - 3}{\sum (x_i - \bar x)^2}\big)(x_i - \bar x)$ \ $=$ \ James--Stein", font_size=26, color=SHRUNK),
-            label(r"Efron \& Morris (1973): \ Stein's estimator is empirical Bayes", font_size=24, color=GREY_A),
-            label(r"a large spread: \ little shrinkage; \ a small spread: \ a lot", font_size=24),
-            label(r"the baseball: \ the early averages spread about as much as luck alone allows", font_size=24, color=PATH),
-        ), 12.4, 0.5, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Plug that estimate into Bayes' rule <bookmark mark='b'/> and out comes exactly the "
             "James–Stein estimator shrinking towards the grand mean. <bookmark mark='c'/> Efron and Morris made this "
@@ -93,9 +88,13 @@ class EB(StatsScene):
             " almost all the way in. <bookmark mark='e'/> The eighteen early batting averages spread out only a "
             "little more than luck alone allows, so James–Stein kept just a fifth of each player's transformed-scale "
             "distance from the middle."       ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.then(B.pair(B.say_(r"$\hat B$", "#5AC8FA")), B.pair(B.say_(r"$P(\theta \mid x)$", "#5AC8FA"))), r"plug the estimate into Bayes' rule"),
+                B.Panel(B.pic("shrink"), r"out comes James--Stein"),
+                B.Panel(B.then(B.pair(B.say_("?", "#4CD98A")), B.pair(B.pic("key"))), r"Stein's mystery: a prior learned from the data"),
+                B.Panel(B.pic("dots_motion"), r"spread wide: left alone. Bunched: pulled in"),
+                B.Panel(B.pair(B.pic("baseball"), B.say_(r"$20\%$", "#FF9F43"), h=2.6, w=3.6, buff=0.7), r"eighteen batters: a fifth of each distance kept"),
+            ])
         self.clear_scene()
 
     def robbins(self):

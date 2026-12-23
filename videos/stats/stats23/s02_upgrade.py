@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.stats.stats23.common import *  # noqa: F403
 
 
@@ -99,17 +102,6 @@ class Upgrade(StatsScene):
         self.clear_scene()
 
     def map_(self):
-        rows = fit_rows(VGroup(
-            label(r"$\sigma^2 \Omega$, \ known shape: \ GLS, \ chapter three", font_size=24, color=GLS_C),
-            label(r"$\mathrm{diag}(\sigma_i^2)$, \ unknown: \ HC standard errors, \ chapter four", font_size=24, color=OLS_C),
-            label(r"blocks, \ one per cluster: \ cluster-robust SEs, \ chapter five", font_size=24, color=CLUSTER),
-            label(r"a mean that is not linear: \ the best linear predictor, \ chapter six", font_size=24, color=TEAL),
-            label(r"an $X$ measured with error: \ attenuation, \ chapter seven", font_size=24, color=NOISY),
-            label(r"and the arithmetic: \ chapter ten", font_size=24, color=GREY_A),
-        ), 12.4, 0.45, [0, 0, 0])
-        intro = label('Different model departures require different repairs', font_size=36).move_to([0, 3.3, 0])
-        if intro.width > 12.5:
-            intro.width = 12.5
         with self.voiceover(
             "The map. <bookmark mark='a'/> If the errors' covariance has a known shape, generalized least squares "
             "uses it. <bookmark mark='b'/> If each error has its own unknown variance, heteroskedasticity-consistent "
@@ -120,8 +112,13 @@ class Upgrade(StatsScene):
             "slope; with several regressors the direction of bias can vary. <bookmark mark='f'/> And the arithmetic "
             "needs care too."
         ) as vo:
-            self.add(intro)
-            for k, m_ in enumerate("abcdef"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.pic("compass"), r"the map of this part"),
+                B.Panel(B.pair(B.say_(r"$\sigma^2\,\Omega$", "#FF7A7A"), B.pic("key"), h=2.6, w=3.6, buff=0.7), r"known shape: generalized least squares"),
+                B.Panel(B.pic("bumps"), r"each its own variance: robust standard errors"),
+                B.Panel(B.pair(D.schoolhouse(), D.schoolhouse(), h=2.6, w=3.6, buff=0.7), r"errors that share a group: cluster them"),
+                B.Panel(B.pair(B.pic("straight"), B.pic("wave"), h=2.6, w=3.6, buff=0.7), r"a curved mean: still the best straight line"),
+                B.Panel(B.then(B.pair(B.pic("scatter")), B.pair(B.pic("decay"))), r"a fuzzy predictor: a slope too flat"),
+                B.Panel(B.pair(D.calculator(), h=3.2, w=6.0), r"and the arithmetic needs care"),
+            ])
         self.clear_scene()

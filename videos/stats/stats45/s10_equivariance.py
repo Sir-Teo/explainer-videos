@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats45.common import *  # noqa: F403
@@ -178,13 +180,6 @@ class Equivariance(StatsScene):
         self.clear_scene()
 
     def haar(self):
-        rows = fit_rows(VGroup(
-            label(r"in general: \ a group acts on the data and the parameter; \ the loss is invariant", font_size=26),
-            label(r"the best equivariant rule = \ generalized Bayes for the right Haar measure", font_size=26, color=BAYESC),
-            label(r"Girshick \& Savage (1951): \ Pitman's estimator is minimax", font_size=26, color=MMC),
-            label(r"normal means with identity covariance: $X$ admissible iff $p\le2$", font_size=26, color=INADC),
-            label(r"in $\mathbb R^p$ with $f = N(0, I)$: \ Pitman's estimator is $X$ \ itself", font_size=26, color=S.ACCENT),
-        ), 12.4, 0.55, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The general setting: a group acts on the sample space and on the parameter, and the"
             " loss is unchanged by it. <bookmark mark='b'/> Under conditions, the best equivariant rule is the "
@@ -196,7 +191,11 @@ class Equivariance(StatsScene):
             "Pitman's estimator is just X: best equivariant, minimax, and, as the hook showed, inadmissible. "
             "Equivariance cannot see Stein's paradox, because the James–Stein estimator is not translation "
             "equivariant: it shrinks toward a particular point."       ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("swap"), B.pic("ruler"), h=2.6, w=3.6, buff=0.7), r"change the units: the answer should follow"),
+                B.Panel(B.pair(B.say_(r"$d\mu$", "#FF7A7A"), B.say_(r"$\frac{d\sigma}{\sigma}$", "#FF7A7A"), h=2.6, w=3.6, buff=0.7), r"the best such rule: Bayes, with a flat prior"),
+                B.Panel(B.pair(B.pic("seal"), B.say_(r"1951", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"Pitman's estimator is minimax"),
+                B.Panel(B.pair(B.say_(r"1,2", "#B79CFF"), B.say_(r"$\text{or}$", "#B79CFF"), B.say_(r"$\ge 3$", "#B79CFF"), h=2.2, w=3.0, buff=0.6), r"one or two dimensions, or three and more"),
+                B.Panel(B.pair(B.crossed(B.pic("eye")), B.pic("shrink"), h=2.6, w=3.6, buff=0.7), r"it can't see Stein's: that one has a favourite point"),
+            ])
         self.clear_scene()

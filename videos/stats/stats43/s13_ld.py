@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import math
 
 import numpy as np
@@ -124,12 +127,6 @@ class LargeDeviations(StatsScene):
         self.clear_scene()
 
     def sanov(self):
-        rows = fit_rows(VGroup(
-            label(r"Sanov (1957): \ the empirical law $L_n$ of $n$ draws from $P$", font_size=26),
-            label(r"$P(L_n \in A)\approx e^{-n\inf_{Q\in A}\mathrm{KL}(Q\|P)}$ for rate-continuity sets", font_size=28, color=LAWC),
-            label(r"the most likely way for something unlikely to happen: \ the nearest $Q$ in KL", font_size=24, color=S.ACCENT),
-            label(r"testing $P$ against $Q$: \ the best type II error decays like $e^{-n \, \text{KL}(P \| Q)}$ \ (Stein's lemma, \ Part 46)", font_size=24, color=GOODC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Ivan Sanov lifted Cramér's theorem from averages to whole empirical distributions. "
             "<bookmark mark='b'/> The chance that the empirical law of n draws from P falls in a set A decays like e "
@@ -141,7 +138,10 @@ class LargeDeviations(StatsScene):
             "divergence is the exponent of the best type two error, Chernoff and Stein's lemma, which Part forty-six "
             "proves."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.then(B.pair(B.pic("bell")), B.pair(B.pic("hist"))), r"from averages to whole histograms"),
+                B.Panel(B.say_(r"$e^{-n\,\mathrm{KL}(Q\,\|\,P)}$", "#FF7A7A"), r"how fast the chance of looking like $Q$ dies"),
+                B.Panel(B.pair(B.pic("random_walk"), B.pic("pin"), h=2.6, w=3.6, buff=0.7), r"the rare thing happens in its likeliest way"),
+                B.Panel(B.pair(D.magnifier(), B.pic("decay"), h=2.6, w=3.6, buff=0.7), r"in testing: how fast the misses vanish"),
+            ])
         self.clear_scene()

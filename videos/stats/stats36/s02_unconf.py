@@ -84,13 +84,6 @@ class Unconfounded(StatsScene):
 
     def world(self):
         d = load("obs")
-        rows = fit_rows(VGroup(
-            label(r"the World's observational study: \ 3,000 eligible patients, \ no trial", font_size=26),
-            label(r"doctors prescribe the drug more often to higher pressures, \ older and heavier patients", font_size=26, color=Y1C),
-            label(rf"{100 * d['share']:.0f}\% are treated; \ the truth: \ ATE ${d['ate']:.2f}$, \ ATT ${d['att']:.2f}$", font_size=26, color=TAUC),
-            label(rf"the naive comparison: \ ${d['naive']['est']:.2f}$", font_size=26, color=MISSC),
-            label(r"unconfounded given baseline, \ age, \ BMI, \ sex: \ by construction, \ here only", font_size=26, color=BANDC),
-        ), 12.4, 0.55, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The World gives us a test bed. Take three thousand eligible patients from the island and no "
             "trial at all: <bookmark mark='b'/> doctors prescribe the drug as they see fit, more often to patients with "
@@ -100,10 +93,13 @@ class Unconfounded(StatsScene):
             "comparison says minus " + say(-d["naive"]["est"], 1) + ". <bookmark mark='e'/> Here, unlike in life, we know that "
             "the doctors used only the four recorded covariates, so unconfoundedness holds by construction."
         ) as vo:
-            self.add(obs_tag())
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("world"), B.people(9, "#5AC8FA", cols=5), h=2.6, w=3.6, buff=0.7), r"3,000 patients, and no trial"),
+                B.Panel(B.pair(D.stethoscope(), D.capsule(), B.pic("heart"), h=2.2, w=3.0, buff=0.6), r"doctors give it more to the sicker"),
+                B.Panel(B.pair(B.say_(rf"{100 * d['share']:.0f}\%", "#4CD98A"), D.capsule(), h=2.6, w=3.6, buff=0.7), r"the World knows the true effect"),
+                B.Panel(B.pair(B.say_(rf"$-{-d['naive']['est']:.1f}$", "#B79CFF"), B.crossed(B.pic("target")), h=2.6, w=3.6, buff=0.7), r"the naive comparison"),
+                B.Panel(B.pair(B.pic("eye"), B.pic("lock"), h=2.6, w=3.6, buff=0.7), r"here we know what the doctors looked at"),
+            ])
         self.clear_scene()
 
     def overlap(self):

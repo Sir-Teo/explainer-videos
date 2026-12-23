@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+
 from videos.stats.stats36.common import *  # noqa: F403
 
 
@@ -25,12 +27,6 @@ class DML(StatsScene):
         self.chapter(10, r"Double machine learning", r"Flexible nuisances, \ honest intervals", lit=(2018,), part=PART, said="Chapter ten. Double machine learning.")
 
     def problem(self):
-        rows = fit_rows(VGroup(
-            label(r"real confounding is not linear: \ thresholds, \ interactions, \ curves", font_size=26),
-            label(r"so fit $\mu_t$ and $e$ by forests, \ boosting, \ lasso, \ networks (Part 34)", font_size=26, color=BANDC),
-            label(r"but machine learning trades bias for variance, \ and the bias leaks into $\hat\tau$", font_size=26, color=MISSC),
-            label(r"and it overfits: \ residuals on its own training data are too small", font_size=26, color=MISSC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Real confounding is rarely linear: doctors use thresholds, effects interact, risks curve. "
             "<bookmark mark='b'/> So it is natural to fit the outcome regressions and the propensity score with the flexible "
@@ -39,9 +35,12 @@ class DML(StatsScene):
             "overfit: their residuals on the data they were trained on are too small, which makes any standard error built "
             "from them too small."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.crossed(B.pic("straight")), B.pic("wave"), h=2.6, w=3.6, buff=0.7), r"real confounding is rarely a straight line"),
+                B.Panel(B.pair(B.pic("btree"), B.pic("neuron"), h=2.6, w=3.6, buff=0.7), r"so let flexible learners fit it"),
+                B.Panel(B.pair(B.pic("water_pump"), B.say_(r"$\hat\tau$", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"but their bias leaks into the answer"),
+                B.Panel(B.pair(B.pic("shrink"), B.crossed(B.pic("ruler")), h=2.6, w=3.6, buff=0.7), r"and their errors look too small"),
+            ])
         self.clear_scene()
 
     def orthogonal(self):

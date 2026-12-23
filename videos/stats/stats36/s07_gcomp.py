@@ -98,12 +98,6 @@ class GComp(StatsScene):
 
     def numbers(self):
         d = load("obs")
-        rows = fit_rows(VGroup(
-            label(r"four covariates, \ a linear model in each arm", font_size=26),
-            label(rf"g-computation: \ ${d['gcomp']:.2f}$", font_size=26, color=BANDC),
-            label(rf"the truth: \ ${d['ate']:.2f}$; \ the naive comparison: \ ${d['naive']['est']:.2f}$", font_size=26, color=TRUEC),
-            label(r"here the World's outcomes really are nearly linear in the covariates", font_size=26, color=GREY_A),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> With all four covariates and a linear model in each arm, <bookmark mark='b'/> g-computation "
             "estimates minus " + say(-d["gcomp"], 1) + ", <bookmark mark='c'/> against the true minus " + say(-d["ate"], 1) + "; "
@@ -111,10 +105,12 @@ class GComp(StatsScene):
             "World's outcomes really are close to linear in the covariates. When the outcome model is wrong, so is the "
             "answer, and nothing in the procedure warns us."
         ) as vo:
-            self.add(obs_tag())
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.table_(), B.pic("straight"), h=2.6, w=3.6, buff=0.7), r"four covariates, one line for each group"),
+                B.Panel(B.pair(B.pic("straight"), B.say_(rf"$-{-d['gcomp']:.1f}$", "#FF7A7A"), h=2.6, w=3.6, buff=0.7), r"what g-computation says"),
+                B.Panel(B.pair(B.say_(rf"$-{-d['ate']:.1f}$", "#4CD98A"), B.pic("target"), h=2.6, w=3.6, buff=0.7), r"the truth"),
+                B.Panel(B.pair(B.pic("straight"), B.say_("?", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"it works because this world is nearly straight"),
+            ])
         self.clear_scene()
 
     def extrapolate(self):

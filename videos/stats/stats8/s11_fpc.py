@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats8.common import *  # noqa: F403
@@ -89,16 +92,6 @@ class FPC(StatsScene):
         self.clear_scene()
 
     def surprise(self):
-        rows = fit_rows(VGroup(
-            label(r"a surprise: \ precision depends on $n$, \ almost not on $N$", font_size=28, color=S.ACCENT),
-            MathTex(r"n = 1{,}000:\ \ \mathrm{SE}(\hat p) \le \tfrac{1}{2\sqrt{1000}} = 1.6\% \ \text{ for a city, a country, or the world}",
-                    font_size=28),
-            label(r"a spoonful tastes the soup, \ whatever the size of the pot \ \textemdash{} \ if the soup is stirred", font_size=26,
-                  color=GREY_A),
-            label(r"stirring is random sampling: \ Part 18 (and the \emph{Literary Digest}'s 2.4 million unstirred replies)",
-                  font_size=24, color=RESID),
-        ), 12.6, 0.4, [0, 0.2, 0])
-        intro = label('Precision depends mainly on sample size', font_size=36)
         with self.voiceover(
             "The formula hides a surprise that puzzles people about opinion polls. <bookmark mark='a'/> The precision of "
             "a sample depends on its size, n, and hardly at all on the size of the population, N. "
@@ -109,12 +102,13 @@ class FPC(StatsScene):
             "two point four million unstirred replies, and missed the election by twenty points. Size is no substitute for "
             "randomness: a huge biased sample only measures its own bias very precisely."
         ) as vo:
-            self.play(FadeIn(intro))
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                if k == 0:
-                    self.play(FadeOut(intro), run_time=0.25)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("speech"), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"a surprise about opinion polls"),
+                B.Panel(B.row(B.named(B.pair(B.people(5, "#FF7A7A")), r"$n$: matters", size=40), B.named(B.pair(B.pic("world")), r"$N$: hardly", size=40), buff=0.9), r"precision depends on the sample's size"),
+                B.Panel(B.pair(B.city(), D.capitol(), B.pic("world"), h=2.2, w=3.0, buff=0.6), r"1,000 people: about 3 points either way, in all three"),
+                B.Panel(B.pic("teacup"), r"a spoonful tastes the soup, if it's stirred"),
+                B.Panel(B.row(B.named(B.pair(B.pic("envelope")), r"2.4 million", size=40), B.named(B.pair(B.crossed(B.pic("ballot"))), r"20 points off", size=40), buff=0.9), r"stirring is random sampling: size can't replace it"),
+            ])
         self.clear_scene()
 
     def planning(self):

@@ -89,7 +89,7 @@ class Addiction(VoiceoverScene):
         key = VGroup(label(r"$k = 0.01$ per day", font_size=14, color=GOOD),
                      label(r"$k = 0.05$ per day", font_size=14, color=AUTH)).arrange(DOWN, aligned_edge=LEFT,
                                                                                     buff=0.1).next_to(A, DOWN, buff=0.3)
-        eq = MathTex(r"V = \frac{A}{1 + kD}", font_size=34, color=MODEL).move_to([-3.3, -2.6, 0])
+        eq = MathTex(r"V = \frac{A}{1 + kD}", font_size=34, color=MODEL).next_to(key, RIGHT, buff=0.7)
         rows = rows_of([
             (r"Part 26's hyperbolic discounting: \ a reward's value falls with its delay $D$, \ at a rate $k$", WHITE),
             (rf"with $k = 0.01$, \ 100 later beats 50 now until the wait passes {d['switch1']:.0f} days; \ with "

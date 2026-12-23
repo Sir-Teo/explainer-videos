@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats12.common import *  # noqa: F403
@@ -156,14 +159,6 @@ class FWL(StatsScene):
         self.clear_scene()
 
     def lesson(self):
-        rows = fit_rows(VGroup(
-            label(r"a regression coefficient answers a comparison, \ not an intervention", font_size=30, color=OBS),
-            label(r"``among people with the same $X_2$, \ those with one more unit of $X_1$ have $\hat\beta_1$ more $y$, \ on average''",
-                  font_size=24),
-            label(r"causal interpretation needs valid adjustment, overlap, consistency and a suitable model", font_size=24),
-            label(r"you can never be sure of that from the data alone: \ hence experiments (Part 13), \ and Parts 35--37", font_size=24,
-                  color=GREY_A),
-        ), 12.6, 0.42, [0, 0.0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> So a regression coefficient answers a question about comparison, not intervention. "
             "<bookmark mark='b'/> It says: among people with the same values of the other variables, those with one more "
@@ -171,9 +166,12 @@ class FWL(StatsScene):
             "that nothing has been left out. That's why the next part is about designing the data instead, and why Parts 35 "
             "to 37 exist."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("two_crowds"), B.crossed(B.pic("lever")), h=2.6, w=3.6, buff=0.7), r"it compares people; it doesn't change them"),
+                B.Panel(B.pair(B.pic("family"), B.pic("family"), B.pic("ruler"), h=2.2, w=3.0, buff=0.6), r"alike in $X_2$, one more unit of $X_1$"),
+                B.Panel(B.pair(B.pic("causal_graph"), B.pic("clipboard"), h=2.6, w=3.6, buff=0.7), r"to call it a cause: many more conditions"),
+                B.Panel(B.pair(B.crossed(D.magnifier()), B.say_("?", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"no data can prove that nothing was left out"),
+            ])
         self.clear_scene()
 
     def simpson(self):

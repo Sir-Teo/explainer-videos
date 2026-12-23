@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from explainer.stats.board import coverage_board, load_all
@@ -267,16 +270,6 @@ class EIV(StatsScene):
         self.clear_scene()
 
     def fixes(self):
-        rows = fit_rows(VGroup(
-            label(r"know the reliability: \ regression calibration, \ Part 20", font_size=24, color=GLS_C),
-            label(r"know the error ratio: \ Deming", font_size=24, color=GLS_C),
-            label(r"IV: relevant $x$, \ uncorrelated with $u$ and $\varepsilon$, \ exclusion", font_size=24, color=OLS_C),
-            label(r"simulate more error and extrapolate back: \ SIMEX (Cook \& Stefanski 1994)", font_size=24, color=TEAL),
-            label(r"and the whole subject: \ Part 41", font_size=24, color=GREY_A),
-        ), 12.4, 0.5, [0, 0, 0])
-        intro = label('Correcting measurement error requires information beyond the regression', font_size=36).move_to([0, 3.3, 0])
-        if intro.width > 12.5:
-            intro.width = 12.5
         with self.voiceover(
             "Every cure needs information from outside the regression itself. <bookmark mark='a'/> If repeated "
             "measurements give the reliability, divide by it: Part 20's regression calibration. <bookmark mark='b'/> "
@@ -286,8 +279,12 @@ class EIV(StatsScene):
             "SIMEX adds extra simulated error in steps, watches the slope shrink, and extrapolates back to no error "
             "at all. <bookmark mark='e'/> Part 41 treats measurement error in full."
         ) as vo:
-            self.add(intro)
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.crossed(B.table_()), B.pic("key"), h=2.6, w=3.6, buff=0.7), r"every cure needs outside information"),
+                B.Panel(B.pair(B.pic("repeat"), B.pic("ruler"), h=2.6, w=3.6, buff=0.7), r"measured twice: divide by the reliability"),
+                B.Panel(B.pair(D.scales(), B.say_(r"$\sigma_x\,/\,\sigma_y$", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"the error ratio is known: Deming"),
+                B.Panel(B.pair(B.pic("lever"), B.say_(r"$Z$", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"something that moves only the true $x$: an instrument"),
+                B.Panel(B.pair(B.pic("growth_line"), B.pic("crystal"), h=2.6, w=3.6, buff=0.7), r"add more noise, then extrapolate back: SIMEX"),
+                B.Panel(B.pair(D.book(), h=3.2, w=6.0), r"measurement error in full: Part 41"),
+            ])
         self.clear_scene()

@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats48.common import *  # noqa: F403
@@ -126,16 +128,13 @@ class Donsker(StatsScene):
         self.clear_scene()
 
     def failures(self):
-        rows = fit_rows(VGroup(
-            label(r"Donsker is stronger than Glivenko--Cantelli: \ it fixes the rate, \ $1/\sqrt n$, \ and the limit", font_size=26),
-            label(r"too rich to be Donsker: \ smooth functions with $\alpha \le d/2$; \ convex sets in $\mathbb R^d$, \ $d \ge 4$", font_size=26, color=BADC),
-            label(r"there the sup still goes to 0, \ but more slowly than $1/\sqrt n$: \ chapter 9's rates", font_size=26, color=CLASSC),
-            label(r"Donsker classes are what make $\sqrt n$-asymptotics of M-estimators, \ bootstraps and bands work", font_size=26, color=GOODC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Being Donsker is a stronger property than being Glivenko–Cantelli: it fixes the rate, one over root n, and the limiting law. <bookmark mark='b'/> Some classes are Glivenko–Cantelli without being Donsker: smoothness classes whose smoothness is no more than half the dimension, or the convex sets in four or more dimensions. <bookmark mark='c'/> In suitable regular examples uniform consistency holds with slower rates. Failure to be Donsker alone does not determine a rate, which is where chapter nine's rates come from. <bookmark mark='d'/> Donsker classes are what make the root n theory of M-estimators, the bootstrap and confidence bands work, and the next chapters use them for all three."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("clock"), B.pic("bell"), h=2.6, w=3.6, buff=0.7), r"not just that it settles: how fast, and to what"),
+                B.Panel(B.pair(B.pic("hourglass"), B.pic("bumps"), h=2.6, w=3.6, buff=0.7), r"rough classes settle, but too slowly"),
+                B.Panel(B.pair(B.pic("decay"), B.say_("?", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"some other rate: chapter nine"),
+                B.Panel(B.pair(B.pic("key"), B.pic("shuffle"), B.pic("intervals"), h=2.2, w=3.0, buff=0.6), r"the good ones give us bootstraps and bands"),
+            ])
         self.clear_scene()

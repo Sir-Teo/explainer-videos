@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats49.common import *  # noqa: F403
@@ -113,16 +116,13 @@ class HigherOrder(StatsScene):
         self.clear_scene()
 
     def beyond(self):
-        rows = fit_rows(VGroup(
-            label(r"higher-order influence functions: \ U-statistics of order $m$ that cancel the remainder term by term", font_size=26),
-            label(r"when nuisances are too rough for root-$n$: \ quadratic-density RMSE $n^{-\min(1/2,4s/(4s+d))}$ under suitable smoothness", font_size=26, color=EFFC),
-            label(r"the ATE: \ the same, \ with $\|\hat e - e\|\,\|\hat\mu - \mu\|$ in place of $\|\hat f - f\|^2$", font_size=26, color=TANC),
-            label(r"minimax lower bounds say this is the best possible: \ Part 50", font_size=26, color=GREY_A),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Higher-order corrections can be implemented by U-statistics, often using finite-dimensional projection kernels. Exact higher-order influence functions need not exist as square-integrable kernels in an unrestricted continuous model. <bookmark mark='b'/> They matter when the nuisances are too rough for root n estimation: for integrated squared density in suitable smoothness balls, the low-smoothness minimax root-mean-square rate is n to the minus four s over four s plus d, capped at root n. This is a model-specific rate, not a universal rate for all functionals. <bookmark mark='c'/> Higher-order treatment-effect estimators can also reduce product remainders, but their rates depend on several nuisance smoothness levels, covariate dimension and design assumptions, with the product of the propensity's and the outcome regression's errors in place of the density's squared error. <bookmark mark='d'/> That this rate is the best anyone can do is a minimax statement, which is Part fifty's subject."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("steps"), B.pic("growth_line"), h=2.6, w=3.6, buff=0.7), r"corrections to the correction"),
+                B.Panel(B.pair(B.pic("wave"), B.crossed(B.pic("bolt")), h=2.6, w=3.6, buff=0.7), r"needed when the curves are too rough"),
+                B.Panel(B.pair(B.say_(r"$\hat\pi - \pi$", "#4CD98A"), B.say_(r"$\times$", "#4CD98A"), B.say_(r"$\hat\mu - \mu$", "#4CD98A"), h=2.2, w=3.0, buff=0.6), r"for treatments: two errors, multiplied"),
+                B.Panel(B.pair(B.pic("barrier"), D.book(), h=2.6, w=3.6, buff=0.7), r"can anyone do better? Part 50"),
+            ])
         self.clear_scene()

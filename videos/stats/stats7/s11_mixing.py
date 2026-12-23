@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats7.common import *  # noqa: F403
@@ -181,16 +183,6 @@ class Mixing(StatsScene):
         self.clear_scene()
 
     def cutoff(self):
-        rows = fit_rows(VGroup(
-            label(r"the cutoff phenomenon: \ distance $\approx 1$, \ then an asymptotic drop near $\tfrac32 \log_2 n$ in an $O(1)$ window", font_size=26),
-            MathTex(r"n = 52:\quad \tfrac32\log_2 52 \approx 8.6;\ \ \text{the drop starts at 5, and is a third by 7}", font_size=28,
-                    color=S.ACCENT),
-            label(r"other shuffles are far slower: \ overhand shuffling needs thousands (order $n^2 \log n$)", font_size=24,
-                  color=GREY_A),
-            label(r"for MCMC (chapter 11, \ Part 27): \ how long before a chain has forgotten its start?", font_size=26, color=CHAIN),
-            label(r"the answer, \ like the deck's, \ is a property of the chain, \ not of patience", font_size=24, color=GREY_A),
-        ), 12.6, 0.35, [0, 0.2, 0])
-        intro = label('Mixing time depends on the chain', font_size=36)
         with self.voiceover(
             "<bookmark mark='a'/> The shape of that curve has a name: the cutoff phenomenon. The distance stays near one, "
             "then falls off a cliff, around one and a half times the base-two log of the number of cards. "
@@ -200,10 +192,11 @@ class Mixing(StatsScene):
             "forgotten where it started, is the central practical question of Markov chain Monte Carlo, coming next "
             "and in Part 27. <bookmark mark='e'/> And the answer, like the deck's, depends on the chain."
         ) as vo:
-            self.play(FadeIn(intro))
-            for k, m in enumerate("abcde"):
-                vo.wait_until(m)
-                if k == 0:
-                    self.play(FadeOut(intro), run_time=0.25)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.then(B.pair(B.pic("shuffle")), B.pair(B.say_(r"$\tfrac32 \log_2 n$", "#5AC8FA"))), r"the cutoff: mixed all at once"),
+                B.Panel(B.bars([(92, r"92\%", r"5 shuffles", "#FF7A7A"), (33, r"33\%", r"7 shuffles", "#4CD98A"), (17, r"17\%", r"8 shuffles", "#B79CFF")], width=1.5, buff=1.6, size=48), r"52 cards: the drop starts at five"),
+                B.Panel(B.pair(B.pic("hand"), B.pic("shuffle"), B.say_(r"$\sim 10{,}000$", "#4CD98A"), h=2.2, w=3.0, buff=0.6), r"the overhand shuffle needs thousands"),
+                B.Panel(B.pair(B.pic("random_walk"), B.pic("clock"), B.say_("?", "#B79CFF"), h=2.2, w=3.0, buff=0.6), r"how long until a chain forgets its start?"),
+                B.Panel(B.pair(B.pic("links"), B.pic("hourglass"), h=2.6, w=3.6, buff=0.7), r"it depends on the chain"),
+            ])
         self.clear_scene()

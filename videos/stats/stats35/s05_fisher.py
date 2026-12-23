@@ -153,13 +153,6 @@ class Fisher(StatsScene):
 
     def all2000(self):
         d = load("fisher")
-        rows = fit_rows(VGroup(
-            label(r"all 2,000 patients: \ $\binom{2000}{1000} \approx 10^{600}$ assignments", font_size=26),
-            label(r"so sample 10,000 of them at random", font_size=26, color=GREY_A),
-            label(rf"observed difference: \ ${d['big_obs']:.2f}$", font_size=26, color=TAUC),
-            label(rf"the largest of 10,000 null differences: \ {d['big_max']:.2f} \ (SD {d['big_sd']:.2f})", font_size=26, color=Y0C),
-            label(r"$p_{\rm MC}=1/10{,}001$: \ strong evidence against the sharp null", font_size=26, color=BANDC),
-        ), 12.4, 0.55, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> With all two thousand patients there are about ten to the six hundred possible "
             "assignments, <bookmark mark='b'/> so we sample ten thousand of them at random instead. <bookmark mark='c'/> "
@@ -169,10 +162,13 @@ class Fisher(StatsScene):
             "evidence against the sharp null. This is simulation resolution, not a proven upper bound on the exact "
             "randomization p-value."
         ) as vo:
-            self.add(trial_tag())
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.say_(r"$10^{600}$", "#5AC8FA"), B.pic("dice"), h=2.6, w=3.6, buff=0.7), r"more ways to split them than atoms in the universe"),
+                B.Panel(B.pair(B.pic("dice"), B.say_(r"10{,}000", "#FF7A7A"), h=2.6, w=3.6, buff=0.7), r"so draw ten thousand at random"),
+                B.Panel(B.pair(B.pic("two_crowds"), B.say_(rf"$-{-d['big_obs']:.1f}$", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"the difference we saw, in points"),
+                B.Panel(B.pair(B.pic("bell"), B.say_(rf"{d['big_max']:.1f}", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"the largest that chance produced"),
+                B.Panel(B.say_(r"$p = \frac{1}{10{,}001}$", "#FF9F43"), r"none came close"),
+            ])
         self.clear_scene()
 
     def weak(self):

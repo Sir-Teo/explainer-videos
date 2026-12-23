@@ -162,12 +162,6 @@ class VAR(StatsScene):
         self.clear_scene()
 
     def lesson(self):
-        rows = fit_rows(VGroup(
-            label(r"VARs: \ honest forecasting machines, \ few restrictions, \ many parameters", font_size=26, color=TAUC),
-            label(r"with $k$ series and $p$ lags: \ $k^2 p$ coefficients; \ Bayesian shrinkage (the Minnesota prior)", font_size=26),
-            label(r"causal claims need identification: \ orderings, \ sign restrictions, \ external instruments \ (Part 37)", font_size=26, color=MISSC),
-            label(r"Sims's Nobel, \ 2011, \ shared with Thomas Sargent", font_size=24, color=GREY_A),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Vector autoregressions are honest forecasting machines with few restrictions. <bookmark "
             "mark='b'/> But their parameters multiply, the number of series squared times the number of lags, so in practice "
@@ -176,9 +170,12 @@ class VAR(StatsScene):
             "the natural experiments of Part thirty-seven. <bookmark mark='d'/> Sims shared the 2011 Nobel prize with "
             "Thomas Sargent for empirical research on cause and effect in the macroeconomy."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("crystal"), B.pic("lever"), h=2.6, w=3.6, buff=0.7), r"an honest forecasting machine"),
+                B.Panel(B.pair(B.pic("matrix"), B.pic("shrink"), h=2.6, w=3.6, buff=0.7), r"so many coefficients: shrink them"),
+                B.Panel(B.pair(B.pic("causal_graph"), B.pic("lock"), h=2.6, w=3.6, buff=0.7), r"to call it cause, you must assume something"),
+                B.Panel(B.pair(D.trophy(), B.say_(r"2011", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"Sims and Sargent's Nobel prize"),
+            ])
         self.clear_scene()
 
     def fevd(self):

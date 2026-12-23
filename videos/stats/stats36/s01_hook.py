@@ -98,12 +98,6 @@ class Hook(StatsScene):
 
     def table(self):
         d = load("lalonde")
-        rows = fit_rows(VGroup(
-            label(rf"the experiment: \ \${d['exp']['est']:,.0f}", font_size=28, color=BANDC),
-            label(rf"trainees vs PSID men, \ raw: \ $-$\${-d['naive']['est']:,.0f}", font_size=28, color=MISSC),
-            label(rf"adjusting for age, \ education, \ race, \ marriage and past earnings: \ \${d['ols']['est']:,.0f}", font_size=28, color=TAUC),
-            label(r"and other reasonable methods give anything from \$400 to \$1,700 \ (chapter 15)", font_size=26, color=GREY_A),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The experiment: plus one thousand eight hundred dollars. <bookmark mark='b'/> Comparing the "
             "trainees with the survey men directly: minus six hundred and thirty-five. The programme appears to hurt. "
@@ -112,10 +106,12 @@ class Hook(StatsScene):
             "other methods that sound equally reasonable give anything from four hundred to seventeen hundred dollars. "
             "Without the experiment, how would we know which to believe?"
         ) as vo:
-            self.add(nsw_tag())
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.bars([(1800, r"\$1800", r"the experiment", "#5AC8FA")], width=1.5, buff=1.6, size=48), r"the trainees earned more"),
+                B.Panel(B.pair(B.say_(r"$+\$1{,}800$", "#FF7A7A"), B.say_(r"$-\$635$", "#FF7A7A"), B.say_("?", "#FF7A7A"), h=2.2, w=3.0, buff=0.6), r"next to survey men, training seems to hurt"),
+                B.Panel(B.bars([(1800, r"\$1800", r"the experiment", "#4CD98A"), (1500, r"\$1500", r"adjusted", "#B79CFF")], width=1.5, buff=1.6, size=48), r"adjusted by regression: much closer"),
+                B.Panel(B.pair(B.say_(r"\$400", "#B79CFF"), B.say_("?", "#B79CFF"), B.say_(r"\$1{,}700", "#B79CFF"), h=2.2, w=3.0, buff=0.6), r"other sensible methods: anything in between"),
+            ])
         self.clear_scene()
 
     def verdict(self):

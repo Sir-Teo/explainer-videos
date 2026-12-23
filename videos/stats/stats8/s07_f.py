@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats8.common import *  # noqa: F403
@@ -114,16 +116,6 @@ class FDist(StatsScene):
         self.clear_scene()
 
     def relations(self):
-        rows = fit_rows(VGroup(
-            MathTex(r"t_k^2 \overset{d}{=} F_{1,k}", r"\quad \text{a squared } t \text{ is an } F \text{ with one numerator df}", font_size=30),
-            MathTex(r"a\,F_{a,b} \to \chi^2_a \ \ (b \to \infty)", r"\quad \text{the denominator becomes exact}", font_size=30),
-            MathTex(r"\frac{a F_{a,b}}{b + a F_{a,b}} \sim \mathrm{Beta}\big(\tfrac a2, \tfrac b2\big)", r"\quad \text{Part 3's family tree}", font_size=30),
-            label(r"normal, \ $\chi^2$, \ $t$, \ $F$, \ beta, \ gamma: \ normal-theory cases come from squared normal coordinates", font_size=26,
-                  color=S.ACCENT),
-        ), 12.6, 0.42, [0, 0.2, 0])
-        for r in rows[:3]:
-            r[1].set_color(GREY_B)
-        intro = label('Links within the normal-theory family', font_size=36)
         with self.voiceover(
             "The four distributions of normal theory are one family. <bookmark mark='a'/> A squared t is an F with one "
             "degree of freedom on top. <bookmark mark='b'/> As the denominator's degrees of freedom grow, a times F "
@@ -131,12 +123,13 @@ class FDist(StatsScene):
             "beta, which puts all of them on Part 3's family tree. <bookmark mark='d'/> Normal, chi-squared, t, F, "
             "beta, gamma: the normal-theory cases are lengths and ratios of normal coordinates in Fisher's round cloud."
         ) as vo:
-            self.play(FadeIn(intro))
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                if k == 0:
-                    self.play(FadeOut(intro), run_time=0.25)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pic("family"), r"the four laws of normal theory are one family"),
+                B.Panel(B.say_(r"$t_k^2 = F_{1,k}$", "#FF7A7A"), r"square a $t$, get an $F$"),
+                B.Panel(B.say_(r"$a\,F_{a,b} \to \chi^2_a$", "#4CD98A"), r"let $b$ grow, get a chi-squared"),
+                B.Panel(B.say_(r"$\frac{aF}{b + aF} \sim \mathrm{Beta}$", "#B79CFF"), r"squeeze it into 0 to 1, get a beta"),
+                B.Panel(B.pair(B.pic("bell"), B.pic("ruler"), B.pic("sphere"), h=2.2, w=3.0, buff=0.6), r"all are lengths and ratios in one round cloud"),
+            ])
         self.clear_scene()
 
     def anova(self):

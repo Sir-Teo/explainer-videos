@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from explainer.stats.board import coverage_board, load_all
 from videos.stats.stats11.common import *  # noqa: F403
 
@@ -104,14 +107,6 @@ class Board(StatsScene):
         self.clear_scene()
 
     def lessons(self):
-        rows = fit_rows(VGroup(
-            label(r"what the Board has taught so far", font_size=32, color=OBS),
-            label(r"exact theory keeps exact promises \ ($z$, $t$: normal model; \ permutation: exchangeability)", font_size=24),
-            label(r"plugging in an estimate without paying for it breaks them \ (Wald, \ $z$ with $s$)", font_size=24, color=MISS),
-            label(r"assumptions about shape break them in the tails \ (skewed incomes: \ $t$, \ $F$, \ prediction)", font_size=24, color=MISS),
-            label(r"habits break them \ (peeking)", font_size=24, color=MISS),
-            label(r"every later part adds rows; \ Part 65 reads the whole board", font_size=24, color=GREY_A),
-        ), 12.6, 0.4, [0, 0.0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Four parts in, the board has a pattern. <bookmark mark='b'/> Exact theory keeps exact "
             "promises: z and t in their normal models, and permutation tests under exchangeability. Welch's t approximation is not exact under unequal variances. <bookmark mark='c'/> Plugging in "
@@ -120,9 +115,14 @@ class Board(StatsScene):
             "<bookmark mark='e'/> And habits break them, like peeking. <bookmark mark='f'/> Every part from here on adds "
             "rows, and Part 65 reads the whole board."
         ) as vo:
-            for k, m_ in enumerate("abcdef"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.pair(B.pic("clipboard"), D.magnifier(), h=2.6, w=3.6, buff=0.7), r"four parts in, a pattern"),
+                B.Panel(B.pair(B.say_(r"$z,\ t$", "#FF7A7A"), B.pic("shuffle"), B.pic("shield_check"), h=2.2, w=3.0, buff=0.6), r"exact theory keeps exact promises"),
+                B.Panel(B.pair(B.say_(r"$\sigma \to s$", "#4CD98A"), B.crossed(B.pic("shield_check")), h=2.6, w=3.6, buff=0.7), r"plugging in for free breaks them"),
+                B.Panel(B.pair(B.pic("heights"), B.crossed(B.pic("bell")), h=2.6, w=3.6, buff=0.7), r"wrong shapes break them in the tails"),
+                B.Panel(B.pair(B.pic("eye"), B.pic("clock"), B.crossed(B.pic("shield_check")), h=2.2, w=3.0, buff=0.6), r"habits break them: peeking"),
+                B.Panel(B.pair(B.table_(), D.trophy(), h=2.6, w=3.6, buff=0.7), r"every part adds rows; Part 65 reads them all"),
+            ])
         self.clear_scene()
 
     def replications(self):

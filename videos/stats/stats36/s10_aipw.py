@@ -86,20 +86,16 @@ class AIPW(StatsScene):
     def world(self):
         d = load("obs")
         a = d["aipw"]
-        rows = fit_rows(VGroup(
-            label(rf"the World's study: \ AIPW ${a['est']:.2f}$ \ [{a['lo']:.1f}, \ {a['hi']:.1f}]", font_size=26, color=BANDC),
-            label(rf"IPW ${d['ipw']['est']:.2f}$; \ g-computation ${d['gcomp']:.2f}$; \ truth ${d['ate']:.2f}$", font_size=26, color=GREY_A),
-            label(rf"standard error {a['se']:.2f}, \ against IPW's {d['ipw']['se']:.2f}", font_size=26, color=TAUC),
-        ), 12.4, 0.6, [0, 0.4, 0])
         with self.voiceover(
             "<bookmark mark='a'/> On the World's study, the doubly robust estimate is minus " + say(-a["est"], 1) + ", "
             "<bookmark mark='b'/> very close to the truth, with an interval that covers it. <bookmark mark='c'/> And its "
             "standard error is about two thirds of IPW's: the outcome models absorb most of the noise."
         ) as vo:
-            self.add(obs_tag())
-            for k, m_ in enumerate("abc"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.pair(B.pic("lock"), B.pic("lock"), B.say_(rf"$-{-a['est']:.1f}$", "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"two chances to be right"),
+                B.Panel(B.pair(B.pic("target"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"close to the truth, and the interval covers it"),
+                B.Panel(B.pair(B.pic("ruler"), B.say_(r"$\tfrac23$", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"its margin: two thirds of weighting's"),
+            ])
         self.clear_scene()
 
     def kang(self):

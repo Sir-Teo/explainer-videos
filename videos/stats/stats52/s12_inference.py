@@ -3,7 +3,6 @@ from __future__ import annotations
 from explainer.industry import draw as D
 from explainer import storyboard as B
 
-import numpy as np
 
 from videos.stats.stats52.common import *  # noqa: F403
 
@@ -78,19 +77,16 @@ class Inference(StatsScene):
         self.clear_scene()
 
     def theory(self):
-        rows = fit_rows(VGroup(
-            label(r"Why the debiased lasso has a small bias remainder", font_size=36, color=GREY_A),
-            label(r"the lasso's $\ell_1$ error, \ $s\sqrt{\log p/n}$, \ from chapter 1", font_size=26, color=LASSOC),
-            label(r"the nodewise error, \ $\|\theta_j^\top\hat\Sigma - e_j^\top\|_\infty \lesssim \sqrt{\log p/n}$", font_size=26, color=BNDC2),
-            label(r"their product is the bias, \ by H\"older: \ $\sqrt n \times s\log p/n$", font_size=26, color=SPIKEC),
-            label(r"and the efficient variance: \ the interval is as short as semiparametric theory allows (Part 49)", font_size=26, color=GOODC),
-        ), 12.4, 0.55, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Why the bias is small. <bookmark mark='b'/> The lasso's l-one error is s times the root of log p over n, from chapter one. <bookmark mark='c'/> The nodewise regression makes the approximate inverse accurate to the root of log p over n in each entry. <bookmark mark='d'/> By Hölder's inequality the bias is at most root n times their product, s log p over root n. <bookmark mark='e'/> And van de Geer and colleagues showed the resulting variance is the semiparametric efficiency bound of Part forty-nine: under their regularity and inverse-estimation conditions it can attain that bound; arbitrary regularized directions need not be efficient."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.say_("?", "#5AC8FA"), B.pic("shrink"), h=2.6, w=3.6, buff=0.7), r"why is the bias small?"),
+                B.Panel(B.say_(r"$s\sqrt{\tfrac{\log p}{n}}$", "#FF7A7A"), r"the lasso's own error"),
+                B.Panel(B.say_(r"$\sqrt{\tfrac{\log p}{n}}$", "#4CD98A"), r"the approximate inverse's error"),
+                B.Panel(B.say_(r"$\frac{s \log p}{\sqrt n}$", "#B79CFF"), r"multiplied: the bias"),
+                B.Panel(B.pair(B.pic("seal"), B.pic("ruler"), h=2.6, w=3.6, buff=0.7), r"and the margin is the best there is"),
+            ])
         self.clear_scene()
 
     def data(self):

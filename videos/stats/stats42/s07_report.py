@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import math
 
 import numpy as np
@@ -164,16 +167,13 @@ class SurveyReport(StatsScene):
     def truth(self):
         o = load("obs")
         r = o["res"]
-        rows = fit_rows(VGroup(
-            label(rf"the World's truth: \ the substitute lowers pressure by {-o['tau']:.1f} mm Hg, \ for everyone", font_size=26, color=EXACT),
-            label(rf"our estimate: \ ${r['mi_aipw'][0]:.2f}$, \ interval [{r['mi_aipw'][2]:.2f}, \ {r['mi_aipw'][3]:.2f}]: \ it covers", font_size=26, color=GOODC),
-            label(rf"with every income known: \ ${o['true_aipw'][0]:.2f}$: \ sampling variation and fitted-model approximation remain", font_size=24, color=GREY_A),
-            label(rf"the headline's estimate: \ $+{r['naive'][0]:.1f}$: \ the wrong sign, \ with great confidence", font_size=26, color=NAIVEC),
-        ), 12.4, 0.55, [0, 0, 0])
         with self.voiceover(
             f"<bookmark mark='a'/> The World can tell us what no real consultant ever learns. The substitute lowers everyone's pressure by exactly three millimetres. <bookmark mark='b'/> Our estimate, {say(r['mi_aipw'][0], 2)}, has an interval that covers it. <bookmark mark='c'/> Had every income been known, the same estimator would have given {say(o['true_aipw'][0], 2)}; the remaining gap can reflect sampling variation and fitted-model approximation, which the interval was built to allow for. <bookmark mark='d'/> The headline's comparison had the wrong sign, and a narrow interval around it."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("world"), B.say_(r"-3", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"the truth, known only here: 3 mmHg lower"),
+                B.Panel(B.pair(B.say_(rf"{r['mi_aipw'][0]:.2f}", "#FF7A7A"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"our estimate: its interval covers the truth"),
+                B.Panel(B.pair(B.table_(), B.say_(rf"{o['true_aipw'][0]:.2f}", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"had no income been missing"),
+                B.Panel(B.pair(D.newspaper(), B.crossed(B.pic("compass")), h=2.6, w=3.6, buff=0.7), r"the headline pointed the wrong way"),
+            ])
         self.clear_scene()

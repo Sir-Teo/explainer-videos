@@ -1,6 +1,8 @@
 from __future__ import annotations
 
-import numpy as np
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 
 from videos.stats.stats46.common import *  # noqa: F403
 
@@ -105,29 +107,19 @@ class LRT(StatsScene):
 
     def boundary(self):
         d = load("lrt")
-        rows = fit_rows(VGroup(
-            label(rf"simulated under $H_0$: \ $-2\log\Lambda = 0$ in {100 * d['zero_share']:.1f}\% of data sets", font_size=28),
-            label(rf"with the $\chi^2_1$ critical value 3.84: \ size {100 * d['naive_size']:.1f}\% \ (conservative)", font_size=28, color=REJC),
-            label(rf"with the mixture's 2.71: \ size {100 * d['chibar_size']:.1f}\%", font_size=28, color=UMPC),
-            label(r"Self \& Liang (1987): \ boundary limits depend on tangent cones and nuisance parameters", font_size=26, color=GREY_A),
-            label(r"single variance component: \ half-mixture only with suitable regular nuisance parameters", font_size=26, color=S.ACCENT),
-        ), 12.4, 0.55, [0, 0, 0])
         with self.voiceover(
             f"<bookmark mark='a'/> Simulated, the statistic is exactly zero in half the data sets. <bookmark mark='b'/> Using the chi-square critical value anyway gives a test of size {100 * d['naive_size']:.1f} percent: valid, but conservative, wasting power. <bookmark mark='c'/> The mixture's critical value gives exactly five percent in this normal example; its simulated estimate has Monte Carlo uncertainty. <bookmark mark='d'/> Steven Self and Kung-Yee Liang studied likelihood-ratio limits under several boundary configurations in 1987. Chi-bar-square mixtures arise in important regular cone problems, but boundary problems do not all have the same law. <bookmark mark='e'/> The everyday case is Part twenty-five's test that a variance component is zero, where a half-chi-square approximation applies only to suitable single-component problems with otherwise regular identifiable nuisance parameters. Multiple components or unidentified nuisance parameters need a separate limit or validated calibration."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.say_(r"0", "#5AC8FA"), B.say_(r"$50\%$", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"half the time, exactly zero"),
+                B.Panel(B.pair(B.pic("gauge_face"), B.say_(rf"{100 * d['naive_size']:.1f}\%", "#FF7A7A"), h=2.6, w=3.6, buff=0.7), r"the usual cut-off: too careful, wasting power"),
+                B.Panel(B.pair(B.pic("two_docs"), B.say_(r"$5\%$", "#4CD98A"), B.pic("shield_check"), h=2.2, w=3.0, buff=0.6), r"the mixture's cut-off: right"),
+                B.Panel(B.pair(B.pic("barrier"), B.pic("options"), h=2.6, w=3.6, buff=0.7), r"other edges, other mixtures"),
+                B.Panel(B.pair(D.schoolhouse(), B.say_(r"$\sigma^2 = 0$", "#FF9F43"), B.say_("?", "#FF9F43"), h=2.2, w=3.0, buff=0.6), r"the everyday case: is a variance zero?"),
+            ])
         self.clear_scene()
 
     def failures(self):
-        rows = fit_rows(VGroup(
-            label(r"when Wilks fails outright:", font_size=28, color=GREY_A),
-            label(r"certain unrestricted mixture models: \ a parameter vanishes under $H_0$; \ $-2\log\Lambda \to \infty$ slowly (Hartigan 1985)", font_size=24, color=REJC),
-            label(r"a change point, \ a threshold: \ the null leaves a parameter unidentified \ (Davies 1977)", font_size=24, color=REJC),
-            label(r"many parameters: \ $q$ growing with $n$, \ the Bartlett correction and beyond \ (Part 59)", font_size=24, color=REJC),
-            label(r"validated model-specific bootstrap, \ or a test built for the geometry", font_size=26, color=UMPC),
-        ), 12.4, 0.55, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> And sometimes Wilks fails outright. <bookmark mark='b'/> In certain unrestricted "
             "mixture models, testing one component against two: under the null, the second component's location is "
@@ -138,7 +130,11 @@ class LRT(StatsScene):
             "validity for the specific model is established; singular models can also invalidate a naive bootstrap. "
             "Other remedies use a test and limit theory designed for the model geometry."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pic("crash"), r"sometimes it fails outright"),
+                B.Panel(B.pair(B.pic("bell"), B.say_("?", "#FF7A7A"), B.pic("bell"), h=2.2, w=3.0, buff=0.6), r"one hump or two? the statistic grows forever"),
+                B.Panel(B.pair(B.pic("bump_dent"), B.pic("calendar"), h=2.6, w=3.6, buff=0.7), r"when did it change? the same disease"),
+                B.Panel(B.pair(B.say_(r"$k$", "#B79CFF"), B.pic("growth_line"), h=2.6, w=3.6, buff=0.7), r"too many constraints: it drifts"),
+                B.Panel(B.pair(B.pic("shuffle"), B.say_("?", "#FF9F43"), h=2.6, w=3.6, buff=0.7), r"simulate, but check that it's allowed"),
+            ])
         self.clear_scene()

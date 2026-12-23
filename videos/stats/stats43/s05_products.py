@@ -1,6 +1,7 @@
 from __future__ import annotations
 
-import numpy as np
+from explainer import storyboard as B
+
 
 from videos.stats.stats43.common import *  # noqa: F403
 
@@ -150,12 +151,6 @@ class Products(StatsScene):
         self.clear_scene()
 
     def likelihood(self):
-        rows = fit_rows(VGroup(
-            label(r"$n$ i.i.d.\ observations: \ the law of the data is $\mu_\theta^{\otimes n}$", font_size=26),
-            label(r"its density with respect to $\lambda^{\otimes n}$: \ $\prod_i f_\theta(x_i)$, \ the likelihood", font_size=26, color=LAWC),
-            label(r"a likelihood is a Radon--Nikodym derivative: \ $dP_\theta / d\nu$", font_size=26, color=S.ACCENT),
-            label(r"one fixed dominating measure for the parameter family is required", font_size=26, color=GOODC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Statistics lives on these products. A sample of n independent observations has the "
             "n-fold product law. <bookmark mark='b'/> Its density, with respect to the product of Lebesgue measures, "
@@ -165,7 +160,10 @@ class Products(StatsScene):
             "survival times and mixtures of them: when the whole parameter family admits one fixed, "
             "parameter-independent dominating measure. Some statistical families are not dominated in this way."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("dice"), B.say_(r"$\times$", "#5AC8FA"), B.pic("dice"), B.say_(r"$\times$", "#5AC8FA"), B.pic("dice"), h=1.9, w=2.4), r"independent draws: multiply their laws"),
+                B.Panel(B.say_(r"$\prod_i f_\theta(x_i)$", "#FF7A7A"), r"their density: the likelihood"),
+                B.Panel(B.say_(r"$\frac{dP_\theta}{d\mu}$", "#4CD98A"), r"in general, a density against a fixed measure"),
+                B.Panel(B.pair(B.pic("blocks_tower"), B.pic("ruler"), B.pic("hourglass"), h=2.2, w=3.0, buff=0.6), r"one definition: counts, sizes, survival times"),
+            ])
         self.clear_scene()

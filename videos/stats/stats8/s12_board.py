@@ -76,16 +76,6 @@ class Board(StatsScene):
 
     def read(self):
         d = load("board")["rows"]
-        rows = fit_rows(VGroup(
-            label(r"what the first rows say", font_size=30, color=S.ACCENT),
-            label(r"exact for IID normal data; \ World results are empirical checks", font_size=26, color=S.KEPT),
-            label(r"plugging in $s$ without paying for it breaks them: \ Gosset's point", font_size=26, color=S.BROKEN),
-            label(r"approximations fail in the tails: \ skewed incomes, \ even at $n = 500$", font_size=26, color=S.BROKEN),
-            label(rf"the widths: \ $z$ with $s$ is narrower ({d[1]['width']:.1f} cm) than $t$ ({d[2]['width']:.1f} cm) \ \textemdash{{}} \ and "
-                  r"that is exactly why it fails", font_size=24, color=GREY_A),
-            label(r"every later part adds rows; \ Part 65 shows the whole board", font_size=24, color=GREY_A),
-        ), 12.6, 0.36, [0, 0.2, 0])
-        intro = label('Interpret results within the tested settings', font_size=36)
         with self.voiceover(
             "<bookmark mark='a'/> What do the first rows say? <bookmark mark='b'/> Exact normal theory has exact coverage under its assumptions. These finite-World checks are evidence about these settings, not proof of those assumptions. "
             "<bookmark mark='c'/> Plugging in an estimate without paying for its uncertainty breaks them. "
@@ -95,12 +85,14 @@ class Board(StatsScene):
             "<bookmark mark='f'/> Every later part will add rows to this board, and Part 65 will show it whole: a public "
             "record of which promises statistics keeps, measured rather than assumed."
         ) as vo:
-            self.play(FadeIn(intro))
-            for k, m_ in enumerate("abcdef"):
-                vo.wait_until(m_)
-                if k == 0:
-                    self.play(FadeOut(intro), run_time=0.25)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.pair(B.pic("clipboard"), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"what do the first rows say?"),
+                B.Panel(B.pair(B.say_(r"$z,\ t$", "#FF7A7A"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"exact theory keeps its promise, where it applies"),
+                B.Panel(B.pair(B.say_(r"$\sigma \to s$", "#4CD98A"), B.crossed(B.pic("shield_check")), h=2.6, w=3.6, buff=0.7), r"plug in an estimate for free: broken"),
+                B.Panel(B.pair(B.pic("heights"), B.crossed(B.pic("shield_check")), h=2.6, w=3.6, buff=0.7), r"heavy tails: broken, even with large samples"),
+                B.Panel(B.pair(B.pic("intervals"), B.pic("ruler"), h=2.6, w=3.6, buff=0.7), r"too narrow is exactly why it fails"),
+                B.Panel(B.then(B.pair(B.table_()), B.pair(D.trophy())), r"every part adds rows, to Part 65"),
+            ])
         self.clear_scene()
 
     def stack(self):

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from math import comb
 
 import numpy as np
@@ -105,17 +108,6 @@ class Logic(StatsScene):
         self.clear_scene()
 
     def disjunction(self):
-        q = label(r"``Either an exceptionally rare chance has occurred, \ or the theory of random distribution is not true.''",
-                  font_size=30).move_to([0, 1.2, 0])
-        who = label(r"R. A. Fisher, \ \emph{Statistical Methods and Scientific Inference} (1956)", font_size=22,
-                    color=GREY_A).next_to(q, DOWN, buff=0.3)
-        rows = fit_rows(VGroup(
-            label(r"a small $p$ is evidence against $H_0$, \ graded, \ not a verdict", font_size=26, color=OBS),
-            label(r"a large $p$ is not evidence for $H_0$: \ the data may simply be too few to tell", font_size=26),
-            label(r"``the null hypothesis is never proved or established, \ but is possibly disproved'' \ (\emph{Design}, 1935)",
-                  font_size=24, color=GREY_A),
-        ), 12.6, 0.36, [0, -1.6, 0])
-        intro = label('Interpreting incompatibility with a null model', font_size=36)
         with self.voiceover(
             "What does a small p-value license us to say? <bookmark mark='a'/> Fisher put it as a disjunction: either "
             "an exceptionally rare chance has occurred, or the theory of random distribution is not true. "
@@ -125,13 +117,13 @@ class Logic(StatsScene):
             "<bookmark mark='d'/> In The Design of Experiments he wrote that the null hypothesis is never proved or "
             "established, but is possibly disproved, in the course of experimentation."
         ) as vo:
-            self.play(FadeIn(intro))
-            vo.wait_until("a")
-            self.play(FadeOut(intro), run_time=0.25)
-            self.play(FadeIn(q), FadeIn(who))
-            for k, m_ in enumerate("bcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.say_(r"$p = 0.01$", "#5AC8FA"), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"what does it let us say?"),
+                B.Panel(B.pair(B.pic("dice"), B.say_(r"or", "#FF7A7A"), B.crossed(D.book()), h=2.2, w=3.0, buff=0.6), r"a rare chance has happened, or the theory is wrong"),
+                B.Panel(B.pic("gauge_face"), r"evidence, by degrees: not a verdict"),
+                B.Panel(B.pair(B.say_(r"$p = 0.4$", "#B79CFF"), B.crossed(B.pic("shield_check")), h=2.6, w=3.6, buff=0.7), r"a large $p$ is not evidence for the null"),
+                B.Panel(B.pair(B.crossed(B.pic("seal")), h=3.2, w=6.0), r"``never proved or established''"),
+            ])
         self.clear_scene()
 
     def which_null(self):

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats42.common import *  # noqa: F403
@@ -208,13 +211,6 @@ class TrialUnit(StatsScene):
     def planning(self):
         d = load("pilot")
         s = load("size")
-        rows = fit_rows(VGroup(
-            label(rf"the pilot's estimate: \ $\hat\rho = {d['icc']:.3f}$, \ up to {d['icc_ci'][1]:.3f}", font_size=26, color=CASE1),
-            label(r"a design must survive the bad end of what we don't know", font_size=26, color=GREY_A),
-            label(r"and towns drift between the pilot and the trial, \ adding between-town variance", font_size=26, color=GREY_A),
-            label(rf"planning value: \ $\rho = {s['icc']:.3f}$, \ $\sigma = {s['sigma']:.1f}$ mm Hg, \ $\delta = 4$ mm Hg", font_size=28, color=S.ACCENT),
-            label(rf"the World's truth, \ revealed: \ {d['true_icc']:.3f} in the pilot year, \ {d['trial_icc']:.3f} in the trial year", font_size=24, color=EXACT),
-        ), 12.4, 0.5, [0, 0, 0])
         with self.voiceover(
             f"<bookmark mark='a'/> Which value should the plan use? The pilot says {say(d['icc'], 3)}, but its interval reaches "
             f"{say(d['icc_ci'][1], 3)}. <bookmark mark='b'/> A design should survive the bad end of what we don't know, because "
@@ -225,7 +221,11 @@ class TrialUnit(StatsScene):
             f"caution: {say(d['true_icc'], 3)} in the pilot year, and {say(d['trial_icc'], 3)} in the year of the trial, almost "
             f"exactly the planning value. The pilot's estimate alone would have left the trial short of towns."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.say_(rf"{d['icc']:.3f}", "#5AC8FA"), B.say_(r"$\to$", "#5AC8FA"), B.say_(rf"{d['icc_ci'][1]:.3f}", "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"the pilot's value, and how high it could be"),
+                B.Panel(B.pair(D.umbrella(), D.storm(), h=2.6, w=3.6, buff=0.7), r"plan for the bad end"),
+                B.Panel(B.pair(B.pic("calendar"), B.city(), B.city(), h=2.2, w=3.0, buff=0.6), r"in a year, towns drift apart"),
+                B.Panel(B.pair(B.pic("clipboard"), B.say_(rf"{s['icc']:.3f}", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"so we plan with this"),
+                B.Panel(B.pair(B.pic("target"), B.say_(rf"{d['trial_icc']:.3f}", "#FF9F43"), h=2.6, w=3.6, buff=0.7), r"the truth, in the trial's year: caution paid"),
+            ])
         self.clear_scene()

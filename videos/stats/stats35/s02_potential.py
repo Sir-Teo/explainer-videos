@@ -190,12 +190,6 @@ class Potential(StatsScene):
         self.clear_scene()
 
     def holland(self):
-        rows = fit_rows(VGroup(
-            label(r"\textbf{the fundamental problem of causal inference}: \ we never see both $Y_i(0)$ and $Y_i(1)$", font_size=26, color=MISSC),
-            label(r"so causal inference is a missing-data problem: \ half the science is always missing", font_size=26),
-            label(r"`no causation without manipulation': \ potential outcomes need a well-defined treatment", font_size=26, color=GREY_A),
-            label(r"the way out: \ give up on $\tau_i$, \ aim at averages, \ and let the design do the work", font_size=26, color=BANDC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Holland called this the fundamental problem of causal inference: we never observe both "
             "potential outcomes for the same unit. <bookmark mark='b'/> Causal inference is therefore a missing-data "
@@ -205,7 +199,10 @@ class Potential(StatsScene):
             "<bookmark mark='d'/> The way forward is to give up on individual effects, aim at averages over units, and let "
             "the design of the study tell us which missing outcomes look like which observed ones."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pic("two_paths"), r"you only ever see one road"),
+                B.Panel(B.pair(B.table_(), B.say_("?", "#FF7A7A"), h=2.6, w=3.6, buff=0.7), r"half the table is always missing"),
+                B.Panel(B.pair(B.pic("lever"), B.say_(r"$\Rightarrow$", "#4CD98A"), B.say_("?", "#4CD98A"), h=2.2, w=3.0, buff=0.6), r"no causation without something you could change"),
+                B.Panel(B.pair(B.people(9, "#B79CFF", cols=5), B.pic("target"), h=2.6, w=3.6, buff=0.7), r"give up on each person; aim at the average"),
+            ])
         self.clear_scene()

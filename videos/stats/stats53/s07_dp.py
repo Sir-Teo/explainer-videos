@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats53.common import *  # noqa: F403
@@ -208,13 +210,6 @@ class Dirichlet(StatsScene):
         self.clear_scene()
 
     def polya(self):
-        rows = fit_rows(VGroup(
-            label(r"Pólya trees: \ the other classical prior on distributions", font_size=28, color=GREY_A),
-            label(r"split $[0, 1]$ dyadically; \ send mass left with a Beta$(a_j, a_j)$ fraction at level $j$", font_size=26, color=PRIORC),
-            label(r"$a_j = j^2$ or faster: \ the draws have densities, \ almost surely", font_size=26, color=GOODC),
-            label(r"conjugate, \ like the DP: \ the posterior just counts points in each piece", font_size=26, color=POSTC),
-            label(r"but its densities jump at the dyadic points: \ the partition shows", font_size=26, color=BADC),
-        ), 12.4, 0.55, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The other classical prior on distributions is the Pólya tree, studied by Michael Lavine in "
             "1992 and Mauldin, Sudderth and Williams. <bookmark mark='b'/> Split the interval in half, again and again, and at "
@@ -224,7 +219,11 @@ class Dirichlet(StatsScene):
             "the counts of points in each piece to the Beta parameters. <bookmark mark='e'/> Its weakness is that its "
             "densities jump at the dyadic split points, so the partition shows through."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("leaf"), B.pic("btree"), h=2.6, w=3.6, buff=0.7), r"the other classic: the P\'olya tree"),
+                B.Panel(B.pair(B.pic("snip"), B.pic("repeat"), B.pic("dice"), h=2.2, w=3.0, buff=0.6), r"halve it, again and again, at random"),
+                B.Panel(B.pair(B.pic("bumps"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"tune it, and it makes smooth densities"),
+                B.Panel(B.pair(B.pic("blocks_tower"), B.say_(r"$+1$", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"learning is just counting"),
+                B.Panel(B.pair(B.pic("steps"), B.crossed(B.pic("wave")), h=2.6, w=3.6, buff=0.7), r"the weakness: it jumps where you cut"),
+            ])
         self.clear_scene()

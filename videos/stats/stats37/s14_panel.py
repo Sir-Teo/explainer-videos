@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats37.common import *  # noqa: F403
@@ -80,12 +82,6 @@ class Panel(StatsScene):
         self.clear_scene()
 
     def limits(self):
-        rows = fit_rows(VGroup(
-            label(r"fixed effects remove what is fixed: \ not what changes over time", font_size=26, color=TAUC),
-            label(r"they amplify measurement error: \ within-unit changes in $x$ are mostly noise", font_size=26, color=MISSC),
-            label(r"they need strict exogeneity: \ today's $\varepsilon$ may not affect tomorrow's $x$", font_size=26, color=MISSC),
-            label(r"and with a lagged outcome as a regressor, \ they are biased by construction", font_size=26, color=GREY_A),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Fixed effects remove confounders that do not change. Anything that changes over time "
             "within a unit, and drives both x and y, remains. <bookmark mark='b'/> They amplify measurement error: if x "
@@ -94,9 +90,12 @@ class Panel(StatsScene):
             "must be unrelated to x in every period, so feedback from outcomes to later treatment breaks them. <bookmark "
             "mark='d'/> And with the lagged outcome as a regressor, they are biased by construction."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("clock"), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"what changes over time slips through"),
+                B.Panel(B.pair(B.pic("wave"), B.pic("shrink"), h=2.6, w=3.6, buff=0.7), r"small changes, mostly noise: a flattened slope"),
+                B.Panel(B.pair(B.pic("repeat"), B.crossed(B.pic("shield_check")), h=2.6, w=3.6, buff=0.7), r"outcomes that feed back break it"),
+                B.Panel(B.pair(B.pic("repeat"), B.say_(r"$y_{t-1}$", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"and yesterday's outcome biases it"),
+            ])
         self.clear_scene()
 
     def nickell(self):

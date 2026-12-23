@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats16.common import *  # noqa: F403
@@ -216,14 +218,6 @@ class Principle(StatsScene):
         self.clear_scene()
 
     def assumes(self):
-        rows = fit_rows(VGroup(
-            label(r"the bootstrap assumes:", font_size=26),
-            label(r"the observations are independent draws from one $F$: \ resample what was sampled", font_size=24, color=BOOT),
-            label(r"$\hat F_n$ is close to $F$ in the ways the statistic cares about: \ $n$ not tiny", font_size=24, color=BOOT),
-            label(r"the statistic depends smoothly on $F$: \ means, \ correlations, \ yes; \ maxima, \ no", font_size=24, color=RES),
-            label(r"no normality, \ no formula: \ that's the gift", font_size=26, color=OBS),
-        ), 12.4, 0.46, [0, 0, 0])
-        intro = label('The bootstrap needs sampling and regularity assumptions', font_size=36)
         with self.voiceover(
             "<bookmark mark='a'/> What does the bootstrap assume? <bookmark mark='b'/> That the observations are independent "
             "draws from one distribution: you must resample in the way the data were sampled. Pairs stay pairs, as the law "
@@ -233,9 +227,11 @@ class Principle(StatsScene):
             "maximum doesn't, and chapter nine shows what happens then. <bookmark mark='e'/> What it doesn't assume is the gift: "
             "no normality, and no formula for the standard error."
         ) as vo:
-            intro.scale_to_fit_width(min(intro.width, 12.5)).move_to([0, 3.2, 0])
-            self.play(FadeIn(intro))
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("shuffle"), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"what does it assume?"),
+                B.Panel(B.pair(B.pic("dice"), B.pic("shuffle"), h=2.6, w=3.6, buff=0.7), r"resample the way the data were sampled"),
+                B.Panel(B.pair(B.people(9, "#4CD98A", cols=5), B.people(5, "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"a sample big enough to stand for the whole"),
+                B.Panel(B.row(B.named(B.pair(B.pic("bell")), r"mean: yes", size=40), B.named(B.pair(B.crossed(B.pic("steps"))), r"maximum: no", size=40), buff=0.9), r"a statistic that moves smoothly"),
+                B.Panel(B.pair(B.crossed(B.pic("bell")), B.crossed(B.say_(r"f(x)", "#FF9F43")), B.pic("gift"), h=2.2, w=3.0, buff=0.6), r"no normality, and no formula: the gift"),
+            ])
         self.clear_scene()

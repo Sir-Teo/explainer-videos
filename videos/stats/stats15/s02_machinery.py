@@ -160,15 +160,6 @@ class Machinery(StatsScene):
         self.clear_scene()
 
     def meaning(self):
-        rows = fit_rows(VGroup(
-            label(r"frequentist (Parts 8--14): \ $\theta$ is fixed; \ the data are random", font_size=26),
-            label(r"a 95\% interval: \ the procedure catches $\theta$ in 95\% of repeated samples", font_size=24, color=S.ALT),
-            label(r"Bayesian: \ $\theta$ is unknown, \ so it gets a probability distribution", font_size=26, color=POST),
-            label(r"a 95\% credible interval: \ given these data, \ $P(\theta \in \text{interval}) = 0.95$", font_size=24, color=POST),
-            label(r"the price: \ a prior; \ the reward: \ direct statements about $\theta$", font_size=24, color=OBS),
-            label(r"de Finetti (Part 5): \ infinitely exchangeable Bernoulli data are a mixture of IID laws", font_size=22, color=GREY_A),
-        ), 12.4, 0.4, [0, 0, 0])
-        intro = label('Probability can describe uncertainty about a parameter', font_size=36)
         with self.voiceover(
             "What has changed? <bookmark mark='a'/> Since Part 8, the parameter has been a fixed number and the data random. "
             "<bookmark mark='b'/> A ninety-five percent confidence interval was a promise about a procedure, over repeated "
@@ -178,12 +169,15 @@ class Machinery(StatsScene):
             "think a confidence interval makes. <bookmark mark='e'/> The price is a prior; the reward is a direct answer. "
             "<bookmark mark='f'/> And de Finetti's theorem from Part 5 says the prior isn't arbitrary decoration: an infinitely extendible exchangeable Bernoulli sequence has an IID mixture representation. Finite exchangeability alone does not guarantee it."
         ) as vo:
-            self.play(FadeIn(intro))
-            for k, m_ in enumerate("abcdef"):
-                vo.wait_until(m_)
-                if k == 0:
-                    self.play(FadeOut(intro), run_time=0.25)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.pic("swap"), r"what has changed?"),
+                B.Panel(B.row(B.named(B.pair(B.pic("pin")), r"$\theta$ fixed", size=40), B.named(B.pair(B.pic("dice")), r"data random", size=40), buff=0.9), r"since Part 8"),
+                B.Panel(B.pair(D.gear(), B.pic("repeat"), B.say_(r"$95\%$", "#4CD98A"), h=2.2, w=3.0, buff=0.6), r"a promise about the procedure"),
+                B.Panel(B.pair(B.say_(r"$\theta$", "#B79CFF"), B.pic("bell"), h=2.6, w=3.6, buff=0.7), r"Bayes: unknown, so it gets a distribution"),
+                B.Panel(B.pair(B.say_(r"$[\ \theta\ ]$", "#FF9F43"), B.say_(r"$95\%$", "#FF9F43"), h=2.6, w=3.6, buff=0.7), r"given these data, it's in here"),
+                B.Panel(B.pair(B.pic("coins_up"), B.pic("speech"), h=2.6, w=3.6, buff=0.7), r"the price is a prior; the reward, a direct answer"),
+                B.Panel(B.then(B.pair(B.pic("shuffle")), B.pair(B.pic("bell"))), r"exchangeable data act as if there were a prior"),
+            ])
         self.clear_scene()
 
     def history(self):

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 from scipy import stats
 
@@ -173,13 +176,6 @@ class Summaries(StatsScene):
         self.clear_scene()
 
     def reading(self):
-        rows = fit_rows(VGroup(
-            label(r"``given the data and the prior, \ $P(0.047 < p < 0.428) = 0.95$''", font_size=26, color=POST),
-            label(r"a statement about $p$, \ conditional on what was actually observed", font_size=24),
-            label(r"a confidence interval's 95\% is a statement about the procedure", font_size=24, color=S.ALT),
-            label(r"they often nearly agree: \ chapter nine checks when", font_size=24, color=OBS),
-            label(r"regular identifiable models: posterior SD often shrinks like $1/\sqrt n$", font_size=22, color=GREY_A),
-        ), 12.4, 0.44, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> A credible interval reads the way people want an interval to read: given these data and this "
             "prior, the probability that p lies between point oh four seven and point four two eight is ninety-five percent. "
@@ -188,9 +184,13 @@ class Summaries(StatsScene):
             "<bookmark mark='d'/> They're different promises, and yet they often nearly agree, numerically; chapter nine checks "
             "when, on the Coverage Board. <bookmark mark='e'/> Under regular finite-dimensional identifiable models with a prior positive near the truth, posterior width typically shrinks like one over root n. Boundaries, nonidentification and other irregular cases can differ."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.say_(r"$0.047 < p < 0.428$", "#5AC8FA"), r"95\% likely: said the way people hear it"),
+                B.Panel(B.pair(B.table_(), B.crossed(B.pic("repeat")), h=2.6, w=3.6, buff=0.7), r"about these data, not imagined repetitions"),
+                B.Panel(B.pair(D.gear(), B.say_(r"$95\%$", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"a confidence interval's 95\% is its maker's"),
+                B.Panel(B.pair(B.say_(r"$95\%$", "#B79CFF"), D.scales(), B.say_(r"$95\%$", "#B79CFF"), h=2.2, w=3.0, buff=0.6), r"different promises, often nearly equal numbers"),
+                B.Panel(B.say_(r"$1/\sqrt n$", "#FF9F43"), r"more data, narrower: in regular models"),
+            ])
         self.clear_scene()
 
     def laplace_approx(self):

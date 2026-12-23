@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+
 from videos.stats.stats22.common import *  # noqa: F403
 
 
@@ -72,15 +74,6 @@ class Upgrade(StatsScene):
         self.clear_scene()
 
     def conditions(self):
-        rows = fit_rows(VGroup(
-            label(r"1. \ the support does not depend on $\theta$", font_size=24, color=LIK),
-            label(r"2. \ the truth is inside the parameter space, \ not on its edge", font_size=24, color=LIK),
-            label(r"3. \ local smoothness, \ integrable derivative envelopes, \ nonsingular information", font_size=24, color=LIK),
-            label(r"4. \ identifiable: \ different $\theta$, \ different distributions", font_size=24, color=LIK),
-            label(r"5. \ a fixed number of parameters, \ however large $n$", font_size=24, color=LIK),
-            label(r"6. \ the model is true", font_size=24, color=LIK),
-            label(r"broken here: \ 1 in chapter 1, \ 2--4 in chapter 9, \ 5 in chapter 7, \ 6 in chapter 10", font_size=22, color=RES),
-        ), 12.4, 0.38, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Here is a useful checklist of sufficient regularity assumptions, not a complete "
             "theorem. We also need integrability and uniform local derivative control, nonsingular information, and a"
@@ -92,9 +85,15 @@ class Upgrade(StatsScene):
             "them: the first in a moment, the second, third and fourth in chapter nine, the fifth in chapter seven, "
             "the sixth in chapter ten."
         ) as vo:
-            for k, m_ in enumerate("abcdefg"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcdefg", [
+                B.Panel(B.pair(B.say_(r"$[0,\ \theta]$", "#5AC8FA"), B.pic("lock"), h=2.6, w=3.6, buff=0.7), r"1. the range doesn't move with $\theta$"),
+                B.Panel(B.pair(B.pic("target"), B.pic("maze"), h=2.6, w=3.6, buff=0.7), r"2. the truth is inside, not on the edge"),
+                B.Panel(B.pic("likelihood"), r"3. the likelihood is smooth"),
+                B.Panel(B.pic("two_crowds"), r"4. different $\theta$, different data"),
+                B.Panel(B.pair(B.pic("lock"), B.say_(r"$p$", "#FF9F43"), h=2.6, w=3.6, buff=0.7), r"5. the number of parameters stays fixed"),
+                B.Panel(B.pic("seal"), r"6. the model is true"),
+                B.Panel(B.pic("crash"), r"this part breaks every one"),
+            ])
         self.clear_scene()
 
     def tanks(self):

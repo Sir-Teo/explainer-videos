@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats54.common import *  # noqa: F403
@@ -192,17 +194,14 @@ class Margins(StatsScene):
         self.clear_scene()
 
     def svm(self):
-        rows = fit_rows(VGroup(
-            label(r"the same idea, \ for support vector machines:", font_size=28, color=GREY_A),
-            label(r"maximize the margin $\gamma$ subject to correct classification, \ $\|w\| \le 1$", font_size=26, color=CLASSC),
-            label(r"generalization depends on $R^2/\gamma^2$, \ not on the dimension of the feature space", font_size=26, color=GOODC),
-            label(r"infinite-dimensional kernels need norm and margin control", font_size=26, color=GOODC),
-            label(r"Vapnik's insight: \ control capacity by the margin, \ not by the number of parameters", font_size=26, color=BOUNDC),
-        ), 12.4, 0.55, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Hard-margin support vector machines choose a largest-margin separating hyperplane when the data are separable. <bookmark mark='b'/> Radius and margin must be normalized together. <bookmark mark='c'/> Capacity bounds can depend on their squared ratio rather than the ambient dimension. <bookmark mark='d'/> Thus infinite-dimensional kernels can generalize when norms, radii and margins are controlled; the kernel trick by itself does not prevent overfitting. <bookmark mark='e'/> Soft-margin methods also pay for violations. The useful insight is to measure effective capacity rather than count parameters alone."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("two_crowds"), B.pic("ruler"), h=2.6, w=3.6, buff=0.7), r"the widest street between two groups"),
+                B.Panel(B.pair(B.pic("ruler"), B.say_(r"/", "#FF7A7A"), B.pic("sphere"), h=2.2, w=3.0, buff=0.6), r"compare the street with the size of the town"),
+                B.Panel(B.pair(B.say_(r"$R^2/\gamma^2$", "#4CD98A"), B.crossed(B.say_(r"$d$", "#4CD98A")), h=2.6, w=3.6, buff=0.7), r"that counts, not the number of dimensions"),
+                B.Panel(B.pair(B.say_(r"$\infty$", "#B79CFF"), B.pic("lock"), h=2.6, w=3.6, buff=0.7), r"even infinite dimensions, if controlled"),
+                B.Panel(B.pair(B.pic("barrier"), B.pic("coins_up"), h=2.6, w=3.6, buff=0.7), r"soft margins: pay for each trespass"),
+            ])
         self.clear_scene()

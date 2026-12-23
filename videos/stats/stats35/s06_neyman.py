@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats35.common import *  # noqa: F403
@@ -157,12 +159,6 @@ class Neyman(StatsScene):
                    [("a", [0])])
 
     def bounds(self):
-        rows = fit_rows(VGroup(
-            label(r"$S_\tau^2$ is not identified, \ but it is bounded by the marginals", font_size=26),
-            label(r"its smallest possible value: \ pair the sorted $Y(1)$'s with the sorted $Y(0)$'s", font_size=26, color=TAUC),
-            label(r"a sharper, \ still valid, \ variance estimate \ (Aronow, \ Green \& Lee 2014)", font_size=26, color=BANDC),
-            label(r"the general lesson: \ some features of the science are beyond any experiment", font_size=26, color=MISSC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The variance of the effects cannot be estimated, but it can be bounded, because we "
             "do know the distributions of the treated and untreated outcomes separately. <bookmark mark='b'/> Its "
@@ -172,7 +168,10 @@ class Neyman(StatsScene):
             "conditions. <bookmark mark='d'/> The lesson is more general: some features of the science, such as the "
             "exact share of patients harmed, are not generally identified by a parallel-arm randomized trial alone."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.crossed(B.pic("ruler")), B.pic("ruler"), h=2.6, w=3.6, buff=0.7), r"can't be measured, but it can be fenced in"),
+                B.Panel(B.pair(B.pic("heights"), B.pic("links"), B.pic("heights"), h=2.2, w=3.0, buff=0.6), r"the smallest case: pair them off in order"),
+                B.Panel(B.pair(B.pic("gauge_face"), B.pic("shrink"), h=2.6, w=3.6, buff=0.7), r"2014: a sharper margin, still honest"),
+                B.Panel(B.pair(B.pic("dice"), B.say_("?", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"some things even a trial can't tell"),
+            ])
         self.clear_scene()

@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+
 from videos.stats.stats57.common import *  # noqa: F403
 
 
@@ -156,13 +158,6 @@ class Online(StatsScene):
         self.clear_scene()
 
     def beyond(self):
-        rows = fit_rows(VGroup(
-            label(r"Online coverage: average error and per-time limits", font_size=36, color=WHITE),
-            label(r"long-run frequency of misses $\to \alpha$, \ for any data", font_size=26, color=COVC),
-            label(r"nothing about any single time, \ or about a subgroup", font_size=26, color=MISSC),
-            label(r"choosing $\gamma$: \ fast adaptation or stable sets; \ later work adapts $\gamma$ itself", font_size=26, color=WEIGHTC),
-            label(r"the same online-learning idea will give anytime-valid tests in Part 58", font_size=26, color=TESTPT),
-        ), 12.4, 0.5, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> What it says, and what it does not. <bookmark mark='b'/> The long-run frequency of misses "
             "tends to alpha for any data. <bookmark mark='c'/> It says nothing about any single time, or about any subgroup. "
@@ -170,7 +165,11 @@ class Online(StatsScene):
             "<bookmark mark='e'/> And the same online-learning idea, of controlling a cumulative error against every sequence, "
             "will give anytime-valid tests in Part fifty-eight."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pic("clipboard"), r"what it says, and what it doesn't"),
+                B.Panel(B.pair(B.pic("repeat"), B.say_(r"$\alpha$", "#FF7A7A"), h=2.6, w=3.6, buff=0.7), r"in the long run, the right share of misses"),
+                B.Panel(B.pair(B.crossed(B.pic("clock")), B.crossed(B.pic("family")), h=2.6, w=3.6, buff=0.7), r"nothing about today, or about a group"),
+                B.Panel(B.pair(B.pic("lever"), B.say_(r"$\gamma$", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"adapt fast, or stay steady: one knob"),
+                B.Panel(B.pair(B.pic("shield_check"), B.pic("calendar"), h=2.6, w=3.6, buff=0.7), r"the same idea makes anytime tests: Part 58"),
+            ])
         self.clear_scene()

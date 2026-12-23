@@ -39,12 +39,6 @@ class PPI(StatsScene):
         self.chapter(10, r"Prediction-powered inference", r"Many guesses, \ a few labels", lit=(2023,), part=PART, said="Chapter ten. Prediction-powered inference.")
 
     def problem(self):
-        rows = fit_rows(VGroup(
-            label(r"$n$ cases with the true label $Y$: \ expensive", font_size=26, color=LABC),
-            label(r"$N \gg n$ cases with only a model's guess $f(X)$: \ cheap", font_size=26, color=GUESSC),
-            label(r"protein structures from AlphaFold; \ galaxies classified by a network; \ text coded by a language model", font_size=24, color=GREY_A),
-            label(r"estimate a population quantity $\theta$, \ with a valid interval", font_size=26, color=CALC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> So far we have put intervals around predictions. Now turn it round: use predictions to "
             "estimate something else. Suppose measuring the truth is expensive, so we have it for only n cases. "
@@ -54,9 +48,12 @@ class PPI(StatsScene):
             "language model instead of by researchers. <bookmark mark='d'/> We want a population quantity, a mean or a "
             "regression coefficient, with an interval we can trust, and we want the guesses to help."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.stethoscope(), B.pic("coins_up"), h=2.6, w=3.6, buff=0.7), r"the true answer costs a lot: a few cases"),
+                B.Panel(B.pair(B.pic("robot_head"), B.people(9, "#FF7A7A", cols=5), h=2.6, w=3.6, buff=0.7), r"a model's guess is cheap: thousands"),
+                B.Panel(B.pair(B.pic("helix"), B.pic("star"), B.pic("code_page"), h=2.2, w=3.0, buff=0.6), r"proteins, galaxies, documents"),
+                B.Panel(B.pair(B.pic("target"), B.say_(r"$[\ \theta\ ]$", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"use the guesses, and still trust the interval"),
+            ])
         self.clear_scene()
 
     def watch(self):

@@ -136,12 +136,6 @@ class CV(StatsScene):
         self.clear_scene()
 
     def why_(self):
-        rows = fit_rows(VGroup(
-            label(r"the CV estimate and $\mathrm{Err}_{XY}$ are computed from the same data", font_size=26),
-            label(r"a data set that happens to fit well looks good in CV \ldots", font_size=26, color=PREDC),
-            label(r"\ldots but its $\hat\beta$ was not closer to $\beta$ for that reason", font_size=26, color=MISSC),
-            label(r"the same holds for the bootstrap, \ AIC, \ $C_p$ \ (Hastie et al. 2009, \S 7.12)", font_size=26, color=GREY_A),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Why should this be? Both quantities depend on the same training data, but on different "
             "features of it. <bookmark mark='b'/> A data set with small, well-behaved noise makes the held-out errors "
@@ -151,9 +145,12 @@ class CV(StatsScene):
             "Mallows' C p behave the same way. Estimating the error of the model in hand, rather than of the procedure, is "
             "simply very hard."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("two_docs"), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"same data, two different numbers"),
+                B.Panel(B.pair(B.crossed(B.pic("wave")), D.trophy(), h=2.6, w=3.6, buff=0.7), r"a lucky, quiet sample makes the score look good"),
+                B.Panel(B.pair(B.say_(r"$\hat\beta$", "#4CD98A"), B.crossed(B.pic("target")), h=2.6, w=3.6, buff=0.7), r"but the model is no nearer the truth"),
+                B.Panel(B.pair(B.say_(r"$\text{AIC}$", "#B79CFF"), B.say_(r"$C_p$", "#B79CFF"), B.pic("shuffle"), h=2.2, w=3.0, buff=0.6), r"the bootstrap, AIC and $C_p$ do the same"),
+            ])
         self.clear_scene()
 
     def intervals(self):

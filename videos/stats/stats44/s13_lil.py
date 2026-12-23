@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats44.common import *  # noqa: F403
@@ -90,12 +92,6 @@ class IteratedLogarithm(StatsScene):
         self.clear_scene()
 
     def meaning(self):
-        rows = fit_rows(VGroup(
-            label(r"a confidence interval valid at one $n$ \ is not valid at every $n$ at once", font_size=26),
-            label(r"monitoring a fixed-$n$ interval forever: \ it is eventually violated, \ surely", font_size=26, color=BADC),
-            label(r"intervals that hold at all $n$ must widen by about $\sqrt{\log\log n}$", font_size=26, color=MARTC),
-            label(r"confidence sequences, \ built from Ville's inequality: \ Part 58", font_size=26, color=GOODC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The statistical lesson is the one chapter four drew from Ville. An interval valid "
             "at one sample size is not valid at every sample size simultaneously. <bookmark mark='b'/> Watch a "
@@ -105,9 +101,12 @@ class IteratedLogarithm(StatsScene):
             "not a universal width theorem for every possible test or interval construction. <bookmark mark='d'/> "
             "Such intervals, confidence sequences, are built from Ville's inequality in Part fifty-eight."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("clock"), B.crossed(B.pic("shield_check")), h=2.6, w=3.6, buff=0.7), r"valid once isn't valid always"),
+                B.Panel(B.pair(B.pic("intervals"), B.pic("eye"), B.pic("hourglass"), h=2.2, w=3.0, buff=0.6), r"watch it forever, and it will miss"),
+                B.Panel(B.say_(r"$\sqrt{\frac{\log\log n}{n}}$", "#4CD98A"), r"the price of watching: a slightly wider band"),
+                B.Panel(B.pair(B.pic("lock"), B.pic("repeat"), h=2.6, w=3.6, buff=0.7), r"such bands: Part 58"),
+            ])
         self.clear_scene()
 
     def proof(self):

@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats45.common import *  # noqa: F403
@@ -191,12 +193,6 @@ class EmpiricalBayes(StatsScene):
         self.clear_scene()
 
     def modeling(self):
-        rows = fit_rows(VGroup(
-            label(r"$f$-modeling: \ estimate the marginal, \ plug into Robbins or Tweedie", font_size=26, color=INADC),
-            label(r"$g$-modeling: \ estimate the prior, \ then compute its Bayes rule \ (Efron 2014)", font_size=26, color=JSC),
-            label(r"James--Stein has a normal empirical Bayes interpretation, not a fixed proper-prior posterior", font_size=26, color=MMC),
-            label(r"Stein, \ Robbins and Wald, \ reconciled: \ frequentist risk, \ Bayesian form", font_size=26, color=S.ACCENT),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Bradley Efron's 2014 survey sorts empirical Bayes methods into two kinds. "
             "f-modeling estimates the marginal density of the data and plugs it into Robbins's or Tweedie's formula. "
@@ -209,7 +205,10 @@ class EmpiricalBayes(StatsScene):
             "three threads of this part meet: Wald's frequentist risk as the criterion, Stein's shrinkage as the "
             "phenomenon, and Robbins's empirical Bayes as the method, all in Bayesian form."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.then(B.pair(B.pic("hist")), B.pair(B.pic("lever"))), r"learn the data's curve, then correct"),
+                B.Panel(B.then(B.pair(B.say_(r"$g$", "#FF7A7A")), B.pair(B.pic("bell"))), r"or learn the prior itself, then use Bayes"),
+                B.Panel(B.pair(B.pic("shrink"), B.say_("?", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"James--Stein: a prior with a learned width"),
+                B.Panel(B.pair(B.pic("links"), B.pic("puzzle"), h=2.6, w=3.6, buff=0.7), r"Wald's risk, Stein's shrinking, Robbins's trick"),
+            ])
         self.clear_scene()

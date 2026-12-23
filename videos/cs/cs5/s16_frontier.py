@@ -7,8 +7,8 @@ from explainer.cs import pics as pix
 import numpy as np
 
 from explainer.cs import *  # noqa: F403
-from videos.cs.cs5.common import (BG, CLOCK, CODE, COST, CTRL, DATA, FUNC, HEAD, HIST, INF, LIMIT, NO, PART, YES, fmt,
-                                  load, say)
+from videos.cs.cs5.common import (COST, CTRL, DATA, HEAD, LIMIT, NO, PART, YES, fmt,
+                                  load)
 
 
 class Frontier(WatchScene):
@@ -130,31 +130,6 @@ class Frontier(WatchScene):
     # ------------------------------------------------------------------
     def counting(self):
         d = load("hammerdefence")
-        head = label(r"Defence by counting: \ Misra and Gries \ (1982)", font_size=36).to_edge(UP, buff=0.3)
-        alg = VGroup(
-            label(r"$k$ positive counters; a bounded-window teaching model", font_size=20, color=CTRL),
-            label(r"tracked row: add one", font_size=20, color=GREY_A),
-            label(r"new row, free slot: insert count one", font_size=20, color=GREY_A),
-            label(r"full table: decrement all; remove zero entries", font_size=20, color=GREY_A),
-            label(r"after modeled victim refresh: remove that row's counter", font_size=20, color=HEAD),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.18).move_to(LEFT*3.2+UP*1.2)
-        proof = VGroup(
-            label(r"each decrement consumes $k+1$ events; at most $\lfloor W/(k+1)\rfloor$", font_size=20, color=GREY_A),
-            MathTex(r"\text{true count}-\text{estimate}\le\left\lfloor\frac{W}{k+1}\right\rfloor", font_size=32, color=HEAD),
-            label(r"since last modeled victim refresh, within one aligned window", font_size=19, color=GREY_B),
-            label(r"immediate refresh at $T/2$; $k\ge2W/T$ is sufficient, not necessary", font_size=20, color=YES),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.18).move_to(LEFT*2.6+DOWN*1.3)
-        tab = VGroup()
-        for k, r in enumerate(d["counters"]):
-            y = 1.5 - 0.5 * k
-            tab.add(VGroup(MathTex(rf"T = {fmt(r['t'])}", font_size=28, color=GREY_A).move_to([3.0, y, 0],
-                                                                                           aligned_edge=LEFT),
-                           MathTex(rf"k = {fmt(r['k'])}", font_size=28, color=COST).move_to([5.3, y, 0],
-                                                                                         aligned_edge=LEFT)))
-        th = label(rf"counters per bank, \ $W = {fmt(d['window'])}$", font_size=20, color=GREY_B).next_to(
-            tab, UP, buff=0.2)
-        gr = label(r"Graphene \ (Park et al., \ 2020): \\ related counting, with a spillover table", font_size=20,
-                   color=HIST).next_to(tab, DOWN, buff=0.3).to_edge(RIGHT, buff=0.3)
         with self.voiceover(
             "The other way is to count. Exact counts for every row would need a counter per row, millions of "
             "them. But the problem is one Part 20 will study, finding the frequent items of a stream, and Jayadev "
@@ -172,17 +147,13 @@ class Frontier(WatchScene):
             "uses a spillover-counter implementation and accounts for refresh-window alignment and multiple "
             "contributing aggressors. Our toy tracker is not its full physical guarantee."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(alg))
-            vo.wait_until("a")
-            self.play(Indicate(alg, scale_factor=1.02))
-            vo.wait_until("b")
-            self.play(FadeIn(proof[0]), Write(proof[1]))
-            vo.wait_until("c")
-            self.play(FadeIn(proof[2]), FadeIn(proof[3]))
-            vo.wait_until("d")
-            self.play(FadeIn(th), LaggedStart(*[FadeIn(t) for t in tab], lag_ratio=0.2), run_time=2.0)
-            self.play(FadeIn(gr))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.magnifier(), B.table_(), h=2.6, w=3.6, buff=0.7), r"don't count every row: just the frequent ones"),
+                B.Panel(B.pair(B.pic("blocks_tower"), B.say_(r"$+1$", "#FF7A7A"), B.say_(r"-1", "#FF7A7A"), h=2.2, w=3.0, buff=0.6), r"a few counters: add one, or all lose one"),
+                B.Panel(B.pair(B.pic("snip"), B.pic("ruler"), h=2.6, w=3.6, buff=0.7), r"each loss is small, so no count is far out"),
+                B.Panel(B.pair(B.pic("bell_ring"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"half the limit? refresh the neighbours"),
+                B.Panel(B.bars([(20, r"20", r"limit in 2014", "#FF9F43"), (277, r"277", r"at ten thousand", "#48D6C8"), (3000, r"3000", r"at a thousand", "#FF7AC6")], width=1.5, buff=1.6, size=48), r"counters needed in each bank"),
+            ])
         self.clear_scene()
 
     # ------------------------------------------------------------------

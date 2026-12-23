@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats42.common import *  # noqa: F403
@@ -62,12 +64,6 @@ class SurveyEstimate(StatsScene):
     def cc(self):
         o = load("obs")
         r = o["res"]["cc_aipw"]
-        rows = fit_rows(VGroup(
-            label(r"complete cases: \ drop the 37\%", font_size=28, color=NAIVEC),
-            label(r"but who is dropped depends on the \emph{outcome}: \ high pressure answers more", font_size=26, color=GREY_A),
-            label(r"selection on $Y$ given $T$ and $X$: \ complete-case estimates are biased", font_size=26, color=GREY_A),
-            label(rf"in this survey: \ ${r[0]:.2f}$ \ [{r[2]:.2f}, \ {r[3]:.2f}]; \ over repeated surveys, \ see the Board", font_size=26, color=NAIVEC),
-        ), 12.4, 0.55, [0, 0, 0])
         with self.voiceover(
             f"<bookmark mark='a'/> The easy fix is to drop everyone with a hole. <bookmark mark='b'/> But here whether income "
             f"is seen depends on pressure, the outcome, <bookmark mark='c'/> and Part forty-one showed what that does: a "
@@ -75,9 +71,12 @@ class SurveyEstimate(StatsScene):
             f"survey, the complete-case estimate happens to be {say(r[0], 2)}; whether that is luck or method, one survey "
             f"cannot say. The Board will."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.table_(), B.pic("snip"), h=2.6, w=3.6, buff=0.7), r"the easy fix: drop everyone with a hole"),
+                B.Panel(B.then(B.pair(B.pic("heart")), B.pair(B.crossed(B.pic("clipboard")))), r"but the hole depends on blood pressure"),
+                B.Panel(B.pair(B.pic("sieve"), B.crossed(B.pic("shield_check")), h=2.6, w=3.6, buff=0.7), r"so the ones left are a biased few"),
+                B.Panel(B.pair(B.say_(rf"{r[0]:.2f}", "#B79CFF"), B.say_("?", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"luck or method? one survey can't say"),
+            ])
         self.clear_scene()
 
     def impute(self):

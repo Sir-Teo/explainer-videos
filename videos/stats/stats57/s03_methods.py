@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+
 from videos.stats.stats57.common import *  # noqa: F403
 
 
@@ -55,16 +57,6 @@ class Methods(StatsScene):
 
     def compare(self):
         d = load("full")
-        rows = fit_rows(VGroup(
-            VGroup(
-                label(r"Full versus split conformal: a ridge-regression experiment", font_size=36, color=WHITE),
-                label(rf"ridge regression, \ $n = {d['n']}$, \ $p = {d['p']}$, \ {d['reps']} repetitions, \ $\alpha = 0.1$", font_size=26, color=GREY_A),
-            ).arrange(DOWN, buff=0.2),
-            label(rf"full conformal: \ coverage {100 * d['full']['coverage']:.1f}\%, \ median length {d['full']['len']:.2f}", font_size=28, color=COVC),
-            label(rf"split conformal \ (20 to fit, \ 20 to calibrate): \ {100 * d['split']['coverage']:.1f}\%, \ {d['split']['len']:.2f}", font_size=28, color=CALC),
-            label(rf"in this simulation, \ full is {100 * (1 - d['full']['len'] / d['split']['len']):.0f}\% shorter, \ because no data are set aside", font_size=28, color=TESTPT),
-        ), 12.4, 0.6, [0, 0, 0])
-        self.add(rows[0])
         with self.voiceover(
             f"<bookmark mark='a'/> A comparison: ridge regression with forty observations and five features, two hundred "
             f"repetitions. <bookmark mark='b'/> Full conformal covers {100 * d['full']['coverage']:.1f} percent, with median "
@@ -73,11 +65,12 @@ class Methods(StatsScene):
             f"<bookmark mark='d'/> Both are valid; full conformal is about {100 * (1 - d['full']['len'] / d['split']['len']):.0f} "
             f"percent shorter, because it sets no data aside."
         ) as vo:
-            self.play(FadeIn(simulated_tag(r"simulated")))
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                if k:
-                    self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.table_(), B.pic("dice"), h=2.6, w=3.6, buff=0.7), r"40 observations, 200 repetitions"),
+                B.Panel(B.pair(B.say_(rf"{100 * d['full']['coverage']:.1f}\%", "#FF7A7A"), B.pic("ruler"), B.say_(rf"{d['full']['len']:.2f}", "#FF7A7A"), h=2.2, w=3.0, buff=0.6), r"full conformal: how often right, how wide"),
+                B.Panel(B.pair(B.say_(rf"{100 * d['split']['coverage']:.1f}\%", "#4CD98A"), B.pic("ruler"), B.say_(rf"{d['split']['len']:.2f}", "#4CD98A"), h=2.2, w=3.0, buff=0.6), r"split conformal: just as valid, wider"),
+                B.Panel(B.pair(B.pic("puzzle"), B.pic("shrink"), h=2.6, w=3.6, buff=0.7), r"full wins by setting no data aside"),
+            ])
         self.clear_scene()
 
     def homotopy(self):

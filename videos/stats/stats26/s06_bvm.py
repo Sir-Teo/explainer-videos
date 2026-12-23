@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats26.common import *  # noqa: F403
@@ -125,13 +128,6 @@ class BvM(StatsScene):
         self.clear_scene()
 
     def failures(self):
-        rows = fit_rows(VGroup(
-            label(r"few groups: \ the eight schools' $\tau$ is nonnormal in this example", font_size=24, color=RES),
-            label(r"boundaries: \ $\tau = 0$ is on the edge, \ as in Part 25", font_size=24, color=RES),
-            label(r"parameters growing with $n$: \ Neyman--Scott, \ high-dimensional regression", font_size=24, color=RES),
-            label(r"nonparametric priors: \ Freedman (1963), \ Diaconis \& Freedman (1986)", font_size=24, color=RES),
-            label(r"the basic theorem can fail; \ additional assumptions matter", font_size=24, color=PATH),
-        ), 12.4, 0.55, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> But the truce has borders. The eight schools' tau is learned from eight numbers, "
             "and its posterior is far from normal for these data. Eight groups are not a large-group asymptotic "
@@ -143,9 +139,13 @@ class BvM(StatsScene):
             "apply. Some high-dimensional or nonparametric functionals still have positive results under additional "
             "conditions; the prior and the target both matter."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(D.schoolhouse(), B.say_(r"$\times\ 8$", "#5AC8FA"), B.crossed(B.pic("bell")), h=2.2, w=3.0, buff=0.6), r"eight schools are not infinitely many"),
+                B.Panel(B.pair(B.pic("barrier"), B.say_(r"$\tau = 0$", "#FF7A7A"), h=2.6, w=3.6, buff=0.7), r"the truth sits on an edge"),
+                B.Panel(B.pair(B.people(9, "#4CD98A", cols=5), B.say_(r"$\theta_1 \ldots \theta_n$", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"parameters that grow with the data"),
+                B.Panel(B.pair(B.say_(r"$\infty$", "#B79CFF"), B.crossed(B.pic("target")), h=2.6, w=3.6, buff=0.7), r"priors on whole curves can settle on the wrong answer"),
+                B.Panel(B.pair(D.magnifier(), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"here, check: the theorem makes no promise"),
+            ])
         self.clear_scene()
 
     def why(self):

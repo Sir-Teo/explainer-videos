@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats11.common import *  # noqa: F403
@@ -127,16 +129,6 @@ class Pivots(StatsScene):
         self.clear_scene()
 
     def approximate(self):
-        rows = fit_rows(VGroup(
-            label(r"most problems have no exact pivot; \ the asymptotic one is", font_size=28),
-            MathTex(r"\frac{\hat\theta - \theta}{\widehat{\mathrm{SE}}} \approx N(0, 1) \ \Rightarrow\ \hat\theta \pm 1.96\,\widehat{\mathrm{SE}}",
-                    font_size=34, color=OBS),
-            label(r"a Wald interval in a regular asymptotically normal model", font_size=24, color=GREY_A),
-            label(r"it fails when the SE is badly estimated, \ or the plug-in degenerates at a boundary: \ $\sqrt{\hat p(1 - \hat p)/n}$ is 0 when $x = 0$",
-                  font_size=24, color=MISS),
-            label(r"the cure: \ invert a test that uses the null's own SE \ (next chapter), \ or transform first (log-odds, Fisher's $z$)",
-                  font_size=24, color=GREY_A),
-        ), 12.6, 0.4, [0, 0.0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Most problems have no exact pivot. In regular models an asymptotic pivot may work: <bookmark mark='b'/> "
             "the estimate minus the truth, over the estimated standard error, is approximately standard normal, so the "
@@ -147,9 +139,13 @@ class Pivots(StatsScene):
             "error the null hypothesis implies, which is the next chapter, or transform to a scale where the "
             "approximation is better, like the log-odds or Fisher's z at interior values. These transformations do not fix zero counts automatically."
         ) as vo:
-            for kk, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[kk], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.crossed(B.pic("key")), h=3.2, w=6.0), r"most problems have no exact pivot"),
+                B.Panel(B.say_(r"$\frac{\hat\theta - \theta}{\mathrm{SE}} \approx N(0,1)$", "#FF7A7A"), r"but this is nearly normal, in regular models"),
+                B.Panel(B.say_(r"$\hat\theta \pm 1.96\,\mathrm{SE}$", "#4CD98A"), r"the Wald interval"),
+                B.Panel(B.pair(B.say_(r"0", "#B79CFF"), B.say_(r"$\pm\,0$", "#B79CFF"), B.crossed(B.pic("intervals")), h=2.2, w=3.0, buff=0.6), r"zero successes: the interval shrinks to a point"),
+                B.Panel(B.pair(B.pic("repeat"), B.pic("wave"), h=2.6, w=3.6, buff=0.7), r"two cures: use the null's SE, or change scale"),
+            ])
         self.clear_scene()
 
     def shortest(self):

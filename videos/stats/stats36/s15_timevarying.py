@@ -52,12 +52,6 @@ class TimeVarying(StatsScene):
         self.clear_scene()
 
     def dilemma(self):
-        rows = fit_rows(VGroup(
-            label(r"$L_1$ confounds $A_1$: \ it causes $A_1$ and $Y$, \ so we must adjust for it", font_size=26, color=TAUC),
-            label(r"$L_1$ mediates $A_0$: \ part of $A_0$'s effect flows through it, \ so we must not", font_size=26, color=MISSC),
-            label(r"and $L_1$ is a collider on $A_0 \to L_1 \leftarrow U \to Y$: \ adjusting opens a bias path", font_size=26, color=MISSC),
-            label(r"ordinary adjusted coefficients miss the total effect; \ the g-formula can use outcome regression", font_size=26, color=GREY_A),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Here is the dilemma that Robins identified in 1986. The health measure confounds "
             "the second treatment: it causes both the treatment and the outcome, so we must adjust for it. <bookmark "
@@ -68,9 +62,12 @@ class TimeVarying(StatsScene):
             "ordinary adjustment for the health measure identifies the total regime effect here. Outcome regression "
             "remains useful inside the longitudinal g-formula."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("causal_graph"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"it drives the second dose: adjust"),
+                B.Panel(B.pair(B.pic("causal_graph"), B.crossed(B.pic("shield_check")), h=2.6, w=3.6, buff=0.7), r"it's how the first dose works: don't"),
+                B.Panel(B.pair(B.pic("door"), B.pic("bolt"), h=2.6, w=3.6, buff=0.7), r"and adjusting opens a back door"),
+                B.Panel(B.then(B.pair(B.crossed(B.pic("two_paths"))), B.pair(D.book())), r"neither way is right: a new formula"),
+            ])
         self.clear_scene()
 
     def msm(self):

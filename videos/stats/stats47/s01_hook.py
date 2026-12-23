@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats47.common import *  # noqa: F403
@@ -108,12 +111,6 @@ class Hook(StatsScene):
         self.clear_scene()
 
     def price(self):
-        rows = fit_rows(VGroup(
-            label(r"the question: \ in what sense is the MLE best, \ if not pointwise?", font_size=28),
-            label(r"answer \ (chapter 9): \ local minimax: \ first $n\to\infty$, \ then $c\to\infty$ over $|h|\le c$", font_size=26, color=GOODC),
-            label(r"the tools: \ $o_P$, \ $O_P$, \ M-estimators, \ influence functions, \ U-statistics, \ LAN, \ contiguity", font_size=26, color=GREY_A),
-            label(r"and their uses: \ efficient tests, \ the bootstrap's accuracy, \ saddlepoints, \ non-regular models", font_size=26, color=S.ACCENT),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> So the question of this part: if not at each point separately, in what sense is the"
             " maximum likelihood estimate best? <bookmark mark='b'/> The answer, in chapter nine, is local and "
@@ -124,9 +121,12 @@ class Hook(StatsScene):
             "also explains why tests have the power they have, why the bootstrap is accurate, and what to do when the"
             " regularity fails."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.trophy(), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"in what sense is it best?"),
+                B.Panel(B.pair(D.magnifier(), B.pic("target"), h=2.6, w=3.6, buff=0.7), r"locally, and all at once"),
+                B.Panel(B.pair(D.wrench(), D.gear(), h=2.6, w=3.6, buff=0.7), r"it takes the modern toolkit"),
+                B.Panel(B.pair(D.magnifier(), B.pic("shuffle"), B.pic("crash"), h=2.2, w=3.0, buff=0.6), r"which also explains power, the bootstrap, and failure"),
+            ])
         self.clear_scene()
 
     def upgrades(self):

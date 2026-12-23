@@ -111,14 +111,6 @@ class Remedies(StatsScene):
         self.clear_scene()
 
     def asa(self):
-        rows = fit_rows(VGroup(
-            label(r"the ASA statement (Wasserstein \& Lazar 2016): \ six principles", font_size=26, color=BHC),
-            label(r"a $p$-value is not the probability the hypothesis is true", font_size=24),
-            label(r"scientific conclusions should not rest on $p$ passing a threshold", font_size=24),
-            label(r"proper inference requires full reporting and transparency", font_size=24),
-            label(r"$p$ does not measure the size or importance of an effect", font_size=24),
-            label(r"by itself, \ $p$ is not a good measure of evidence", font_size=24, color=SIGC),
-        ), 12.4, 0.5, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The American Statistical Association weighed in, for the first time in its history, with a "
             "statement on p-values in 2016, already met in Part 10. <bookmark mark='b'/> Among selected principles: a "
@@ -127,9 +119,14 @@ class Remedies(StatsScene):
             "<bookmark mark='e'/> the p-value does not measure the size of an effect; <bookmark mark='f'/> and by itself it "
             "is not a good measure of evidence."
         ) as vo:
-            for k, m_ in enumerate("abcdef"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.pair(B.pic("megaphone"), B.say_(r"2016", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"the statisticians' first statement on $p$"),
+                B.Panel(B.pair(B.crossed(B.say_(r"$P(H_0)$", "#FF7A7A")), h=3.2, w=6.0), r"not the chance that the null is true"),
+                B.Panel(B.pair(B.crossed(B.pic("barrier")), B.say_(r"0.05", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"don't decide by a threshold alone"),
+                B.Panel(B.pair(B.pic("clipboard"), B.pic("eye"), h=2.6, w=3.6, buff=0.7), r"report everything you tried"),
+                B.Panel(B.pair(B.crossed(B.pic("ruler")), B.say_(r"$p$", "#FF9F43"), h=2.6, w=3.6, buff=0.7), r"it doesn't measure the size of an effect"),
+                B.Panel(B.pair(B.crossed(D.scales()), B.say_(r"$p$", "#48D6C8"), h=2.6, w=3.6, buff=0.7), r"alone, a poor measure of evidence"),
+            ])
         self.clear_scene()
 
     def position(self):

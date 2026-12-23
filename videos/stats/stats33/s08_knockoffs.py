@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats33.common import *  # noqa: F403
@@ -236,12 +239,6 @@ class Knockoffs(StatsScene):
         self.clear_scene()
 
     def reach(self):
-        rows = fit_rows(VGroup(
-            label(r"model-X needs the law of $X$, \ not of $y \mid X$: \ any model for the outcome", font_size=26, color=BHC),
-            label(r"genetics: \ genotypes modeled by fitted hidden Markov models \ (Sesia, Sabatti \& Cand\`es 2019)", font_size=26),
-            label(r"the price: \ $X$'s distribution must be right", font_size=26, color=FALSEC),
-            label(r"conformal prediction uses exchangeable observations: \ Part 34", font_size=26, color=GREY_A),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The striking feature of model-X knockoffs is where the assumption sits: on the "
             "distribution of the variables, not on how the outcome depends on them. Any outcome model, any "
@@ -250,9 +247,12 @@ class Knockoffs(StatsScene):
             "mark='c'/> The price is that the distribution of X must be right. <bookmark mark='d'/> A different "
             "exchangeability assumption, across observations, powers conformal prediction, in Part 34."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(B.named(B.pair(B.pic("helix")), r"assumed", size=40), B.named(B.pair(B.crossed(B.say_(r"$y$", "#5AC8FA"))), r"not assumed", size=40), buff=0.9), r"know the $x$'s; assume nothing about $y$"),
+                B.Panel(B.pair(B.pic("links"), B.pic("helix"), h=2.6, w=3.6, buff=0.7), r"a chain along the chromosome: whole genomes"),
+                B.Panel(B.pair(B.pic("helix"), B.say_("?", "#4CD98A"), D.scales(), h=2.2, w=3.0, buff=0.6), r"the price: the law of $X$ must be right"),
+                B.Panel(B.then(B.pair(B.pic("shuffle")), B.pair(B.pic("intervals"))), r"exchangeable people, not variables: Part 34"),
+            ])
         self.clear_scene()
 
     def fixedx(self):

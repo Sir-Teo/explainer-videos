@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-from explainer.industry import draw as D
 from explainer import storyboard as B
 
 import numpy as np
@@ -112,12 +111,6 @@ class Weak(StatsScene):
         self.clear_scene()
 
     def rules(self):
-        rows = fit_rows(VGroup(
-            label(r"Staiger \& Stock (1997): \ worry if the first-stage $F$ is below 10", font_size=26, color=IVC),
-            label(r"Stock \& Yogo (2005): \ critical values for bias and size, \ by the number of instruments", font_size=26),
-            label(r"Lee, \ McCrary, \ Moreira \& Porter (2022): \ just-identified Gaussian approximation: \ 1.96 needs $F>104.7$", font_size=26, color=MISSC),
-            label(r"their $tF$ procedure: \ at $F = 10$, \ reject only if $|t| > 3.43$", font_size=26, color=TAUC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Practice settled on a rule of thumb from Douglas Staiger and James Stock in 1997: "
             "worry if the first-stage F is below ten. <bookmark mark='b'/> Stock and Motohiro Yogo turned it into "
@@ -129,9 +122,12 @@ class Weak(StatsScene):
             "procedure adjusts the critical value to the observed F: at an F of ten, the t statistic must exceed "
             "three point four three."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.say_(r"$F > 10$", "#5AC8FA"), B.pic("hand"), h=2.6, w=3.6, buff=0.7), r"1997: a rule of thumb"),
+                B.Panel(B.pair(B.table_(), B.pic("ruler"), h=2.6, w=3.6, buff=0.7), r"then proper critical values"),
+                B.Panel(B.say_(r"$F > 104.7$", "#4CD98A"), r"2022: for the usual interval, ten is far too low"),
+                B.Panel(B.pair(B.pic("gauge_face"), B.say_(r"3.43", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"or raise the bar for $t$ when $F$ is only 10"),
+            ])
         self.clear_scene()
 
     def ar(self):

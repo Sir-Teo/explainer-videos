@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych24.common import *  # noqa: F403
 
 MOODS = {"A": r"All", "I": r"Some", "E": r"No", "O": r"Some \ldots\ not"}
@@ -37,21 +40,6 @@ class Deduction(VoiceoverScene):
         self.clear_scene()
 
     def forms(self):
-        head = heading(r"Sixty-four syllogisms")
-        ex = VGroup(label(r"All \emph{artists} are \emph{beekeepers}.", font_size=34, color=WHITE),
-                    label(r"All \emph{beekeepers} are \emph{chemists}.", font_size=34, color=WHITE),
-                    label(r"So: \ all \emph{artists} are \emph{chemists}.", font_size=34, color=MODEL)
-                    ).arrange(DOWN, aligned_edge=LEFT, buff=0.25).move_to([-3.2, 1.3, 0])
-        moods = VGroup(*[label(rf"{k}: \ {v}", font_size=28, color=LOGIC) for k, v in
-                         (("A", r"All $X$ are $Y$"), ("I", r"Some $X$ are $Y$"), ("E", r"No $X$ are $Y$"),
-                          ("O", r"Some $X$ are not $Y$"))]).arrange(DOWN, aligned_edge=LEFT, buff=0.2)
-        moods.move_to([3.6, 1.3, 0])
-        rows = rows_of([
-            (r"two premises, \ each in one of four moods, \ and the middle term in one of four arrangements: \ "
-             r"$4 \times 4 \times 4 = 64$ syllogisms", WHITE),
-            (r"nine possible answers: \ four moods, \ in either direction, \ or \emph{no valid conclusion}", LOGIC),
-            (r"Aristotle catalogued the valid ones; \ for two thousand years they were the core of logic", GREY_A),
-        ], 12.6, 26, 0.36).move_to([0, -1.9, 0])
         with self.voiceover(
             "The oldest piece of formal reasoning is the syllogism. <bookmark mark='a'/> All artists are beekeepers. "
             "All beekeepers are chemists. So all artists are chemists. <bookmark mark='b'/> Each premise has one of "
@@ -61,14 +49,14 @@ class Deduction(VoiceoverScene):
             "conclusion at all. <bookmark mark='e'/> Aristotle catalogued the valid ones, and for two thousand years "
             "they were most of logic."
         ) as vo:
-            self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in ex], lag_ratio=0.8), run_time=3)
-            vo.wait_until("b")
-            self.play(FadeIn(moods))
-            for m, r in zip("cde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(D.book(), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"the oldest formal reasoning"),
+                B.Panel(B.then(B.pair(B.people(1, "#FF7A7A")), B.pair(B.pic("bee")), B.pair(D.flask())), r"all artists keep bees; all beekeepers are chemists"),
+                B.Panel(B.pair(B.say_(r"$\text{all}$", "#4CD98A"), B.say_(r"$\text{some}$", "#4CD98A"), B.say_(r"$\text{none}$", "#4CD98A"), B.say_(r"$\text{not all}$", "#4CD98A"), h=1.9, w=2.4), r"four kinds of sentence"),
+                B.Panel(B.say_(r"$4 \times 4 \times 4 = 64$", "#B79CFF"), r"that makes sixty-four puzzles"),
+                B.Panel(B.pair(B.pic("options"), B.say_("?", "#FF9F43"), h=2.6, w=3.6, buff=0.7), r"nine possible answers to each"),
+                B.Panel(B.pair(B.pic("quill"), B.pic("hourglass"), h=2.6, w=3.6, buff=0.7), r"Aristotle's list lasted two thousand years"),
+            ])
         self.clear_scene()
 
     def derive(self):

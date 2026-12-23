@@ -112,12 +112,6 @@ class Transport(StatsScene):
 
     def result(self):
         d = load("transport")
-        rows = fit_rows(VGroup(
-            label(rf"the trial, \ analysed as usual: \ ${d['trial']['est']:.2f}$ \ [{d['trial']['lo']:.1f}, \ {d['trial']['hi']:.1f}]", font_size=26, color=ESTC),
-            label(r"weights from age, \ baseline pressure, \ sex and BMI, \ against 20,000 islanders", font_size=26),
-            label(rf"transported: \ ${d['transported']:.2f}$; \ target-sample truth ${d['ate_target_sample']:.2f}$; \ island ${d['ate_pool']:.2f}$", font_size=26, color=BANDC),
-            label(rf"the price: \ an effective sample of {d['ess']:,.0f} instead of 2,000", font_size=26, color=MISSC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The trial, analysed as usual, estimates minus " + say(-d["trial"]["est"], 1) + ", close to "
             "its own patients' average effect. <bookmark mark='b'/> Now weight it to twenty thousand of the eligible islanders, "
@@ -127,10 +121,12 @@ class Transport(StatsScene):
             "uneven, and uneven weights reduce the effective sample size; that number alone is not a confidence "
             "interval."
         ) as vo:
-            self.add(trial_tag())
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("clipboard"), B.say_(rf"$-{-d['trial']['est']:.1f}$", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"the trial, for its own patients"),
+                B.Panel(B.pair(B.pic("weights"), B.pic("map_dots"), h=2.6, w=3.6, buff=0.7), r"weight them to look like the island"),
+                B.Panel(B.pair(B.say_(rf"$-{-d['transported']:.1f}$", "#4CD98A"), B.pic("target"), B.say_(rf"$-{-d['ate_pool']:.1f}$", "#4CD98A"), h=2.2, w=3.0, buff=0.6), r"carried over, against the island's truth"),
+                B.Panel(B.pair(B.people(9, "#B79CFF", cols=5, lit=range(3)), B.pic("shrink"), h=2.6, w=3.6, buff=0.7), r"the price: fewer people's worth of data"),
+            ])
         self.clear_scene()
 
     def positivity(self):

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats7.common import *  # noqa: F403
@@ -168,17 +171,6 @@ class MonteCarlo(StatsScene):
 
     def lazzarini(self):
         d = load("montecarlo")
-        rows = fit_rows(VGroup(
-            label(r"Mario Lazzarini (1901): \ $\ell = \tfrac56 t$, \ $n = 3{,}408$ throws, \ $1{,}808$ crossings", font_size=26),
-            MathTex(r"\hat\pi = \frac{2 \cdot \tfrac56 \cdot 3408}{1808} = \frac{355}{113} = 3.1415929\ldots", font_size=32, color=BAD),
-            label(r"correct to six decimal places", font_size=24, color=BAD),
-            MathTex(rf"\text{{but the standard error of 3,408 throws is }} {d['buffon_sd']:.3f}", font_size=28, color=GOOD),
-            label(r"$355/113$ is a famous approximation, \ and with $\ell = \tfrac56 t$ it needs $n$ a multiple of 213: \ $3{,}408 = 16 \times 213$", font_size=22,
-                  color=GREY_A),
-            label(r"the lesson: \ a simulation is only as honest as its stopping rule, \ and its error bar", font_size=26,
-                  color=S.ACCENT),
-        ), 12.6, 0.3, [0, 0.2, 0])
-        intro = label('A historical warning about stopping rules', font_size=36)
         with self.voiceover(
             "And one of them is a cautionary tale. <bookmark mark='a'/> In 1901 the Italian mathematician Mario "
             "Lazzarini reported three thousand four hundred and eight throws of a needle five sixths as long as the "
@@ -190,18 +182,14 @@ class MonteCarlo(StatsScene):
             "<bookmark mark='e'/> The lesson for every simulation in this course: report the error bar, and decide "
             "in advance when to stop."
         ) as vo:
-            self.play(FadeIn(intro))
-            vo.wait_until("a")
-            self.play(FadeOut(intro), run_time=0.25)
-            self.play(FadeIn(rows[0]))
-            vo.wait_until("b")
-            self.play(FadeIn(rows[1:3]))
-            vo.wait_until("c")
-            self.play(FadeIn(rows[3]))
-            vo.wait_until("d")
-            self.play(FadeIn(rows[4]))
-            vo.wait_until("e")
-            self.play(FadeIn(rows[5]))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(D.newspaper(), h=3.2, w=6.0), r"a cautionary tale"),
+                B.Panel(B.pair(B.pic("needles"), B.say_(r"3{,}408", "#FF7A7A"), h=2.6, w=3.6, buff=0.7), r"1901: Lazzarini throws 3,408 needles"),
+                B.Panel(B.say_(r"$\frac{355}{113} = 3.141592\ldots$", "#4CD98A"), r"$\pi$, correct to six decimal places"),
+                B.Panel(B.pair(B.say_(r"$\pm\,0.05$", "#B79CFF"), B.crossed(B.pic("target")), h=2.6, w=3.6, buff=0.7), r"too correct: expect the second decimal to be wrong"),
+                B.Panel(B.say_(r"$3408 = 16 \times 213$", "#FF9F43"), r"only multiples of 213 can give 355/113"),
+                B.Panel(B.pair(B.pic("stop_sign"), B.pic("ruler"), h=2.6, w=3.6, buff=0.7), r"give the error bar; decide first when to stop"),
+            ])
         self.clear_scene()
 
     def quasi(self):

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats47.common import *  # noqa: F403
@@ -89,13 +92,6 @@ class Bootstrap(StatsScene):
         self.clear_scene()
 
     def pivot(self):
-        rows = fit_rows(VGroup(
-            label(r"one-sided coverage errors, \ the theory:", font_size=28, color=GREY_A),
-            label(r"normal-theory and percentile intervals: \ $O(n^{-1/2})$", font_size=26, color=HODC),
-            label(r"bootstrap-$t$ \ (resample the studentized statistic): \ $O(n^{-1})$", font_size=26, color=GOODC),
-            label(r"BCa \ (bias correction $z_0$, \ acceleration $a$): \ $O(n^{-1})$", font_size=26, color=GOODC),
-            label(r"balanced two-sided errors may cancel; \ tail calibration and finite-$B$ error still matter", font_size=26, color=S.ACCENT),
-        ), 12.4, 0.55, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The theory, for the coverage error of a one-sided interval: <bookmark mark='b'/> "
             "the normal-theory interval and the percentile bootstrap are wrong by order one over root n; <bookmark "
@@ -105,9 +101,13 @@ class Bootstrap(StatsScene):
             "total coverage. This is not automatic for every interval, and good total coverage need not mean that "
             "each tail is calibrated."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("target"), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"how far off is a one-sided 95\%?"),
+                B.Panel(B.pair(B.say_(r"$1/\sqrt n$", "#FF7A7A"), B.crossed(D.trophy()), h=2.6, w=3.6, buff=0.7), r"the normal, and the plain bootstrap"),
+                B.Panel(B.pair(B.say_(r"1/n", "#4CD98A"), D.trophy(), h=2.6, w=3.6, buff=0.7), r"the bootstrap-$t$: far closer"),
+                B.Panel(B.pair(B.say_(r"1/n", "#B79CFF"), D.wrench(), h=2.6, w=3.6, buff=0.7), r"so is BCa, which fixes bias and skew"),
+                B.Panel(B.pair(B.pic("swap"), D.scales(), h=2.6, w=3.6, buff=0.7), r"two sides can cancel: check each one"),
+            ])
         self.clear_scene()
 
     def table(self):

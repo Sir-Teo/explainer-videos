@@ -87,12 +87,6 @@ class Frontdoor(StatsScene):
 
     def numbers(self):
         d = load("frontdoor")
-        rows = fit_rows(VGroup(
-            label(r"a simulated population of 400,000: \ 30\% carry the genotype", font_size=26),
-            label(rf"naive: \ smokers' cancer risk minus non-smokers': \ {d['naive']:.3f}", font_size=26, color=MISSC),
-            label(rf"the truth, \ $P(Y \mid do(T = 1)) - P(Y \mid do(T = 0))$: \ {d['truth']:.3f}", font_size=26, color=TRUEC),
-            label(rf"the front-door formula, \ from $T$, $M$, $Y$ alone: \ {d['front']:.3f}", font_size=26, color=BANDC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> A simulated population of four hundred thousand, thirty percent of whom carry the "
             "genotype. <bookmark mark='b'/> The naive comparison of smokers with non-smokers gives a difference in cancer "
@@ -100,10 +94,12 @@ class Frontdoor(StatsScene):
             "cancer. <bookmark mark='c'/> The true causal difference is " + say(d["truth"], 3) + ". <bookmark mark='d'/> The "
             "front-door formula, using only smoking, tar and cancer, gives " + say(d["front"], 3) + "."
         ) as vo:
-            self.add(seeded_tag())
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.people(9, "#5AC8FA", cols=5, lit=range(3)), B.pic("helix"), h=2.6, w=3.6, buff=0.7), r"400,000 people, 30\% with the genotype"),
+                B.Panel(B.pair(D.cigarette_pack(), B.say_(rf"{d['naive']:.3f}", "#FF7A7A"), B.crossed(B.pic("target")), h=2.2, w=3.0, buff=0.6), r"naive: nearly double the truth"),
+                B.Panel(B.pair(B.pic("target"), B.say_(rf"{d['truth']:.3f}", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"the true difference in risk"),
+                B.Panel(B.pair(B.pic("door"), B.say_(rf"{d['front']:.3f}", "#B79CFF"), B.pic("shield_check"), h=2.2, w=3.0, buff=0.6), r"through the front door"),
+            ])
         self.clear_scene()
 
     def docalc(self):

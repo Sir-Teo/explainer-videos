@@ -3,7 +3,6 @@ from __future__ import annotations
 from explainer.industry import draw as D
 from explainer import storyboard as B
 
-import numpy as np
 
 from videos.stats.stats39.common import *  # noqa: F403
 
@@ -132,12 +131,6 @@ class Confounding(StatsScene):
         self.clear_scene()
 
     def rsr(self):
-        rows = fit_rows(VGroup(
-            label(r"restricted spatial regression: \ force the random effect orthogonal to $x$", font_size=26, color=TAUC),
-            label(r"Gaussian linear RSR can retain OLS confounding and understate uncertainty", font_size=26, color=MISSC),
-            label(r"Hanks et al.\ (2015), \ Khan \& Calder (2022): \ do not use it to protect $\hat\beta$", font_size=26, color=GREY_A),
-            label(r"newer proposals \ (spatial+, \ Dupont et al.\ 2022): \ remove $x$'s smooth part first", font_size=26, color=BANDC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> A once-popular fix, restricted spatial regression, makes the random effect "
             "orthogonal to the exposure, so the two no longer compete. <bookmark mark='b'/> But that simply hands "
@@ -149,9 +142,12 @@ class Confounding(StatsScene):
             "used, which is Paciorek's idea made into a method under further assumptions; this does not automatically"
             " identify a causal effect."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("world"), B.crossed(B.pic("world")), h=2.6, w=3.6, buff=0.7), r"a popular fix: forbid them to compete"),
+                B.Panel(B.pair(B.crossed(B.pic("shield_check")), B.say_(r"$\hat\beta$", "#FF7A7A"), h=2.6, w=3.6, buff=0.7), r"it hands every shared pattern to the exposure"),
+                B.Panel(B.pair(B.crossed(B.pic("repeat")), B.pic("megaphone"), h=2.6, w=3.6, buff=0.7), r"later work: don't"),
+                B.Panel(B.then(B.pair(B.pic("wave")), B.pair(B.pic("ruler"))), r"instead: use only the fine-scale variation"),
+            ])
         self.clear_scene()
 
     def lessons(self):

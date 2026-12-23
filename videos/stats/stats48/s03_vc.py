@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats48.common import *  # noqa: F403
@@ -144,17 +147,14 @@ class VC(StatsScene):
         self.clear_scene()
 
     def covering(self):
-        rows = fit_rows(VGroup(
-            label(r"Haussler (1995): \ a VC class of dimension $V$ has $N(\varepsilon, L_2(Q)) \le K\,(1/\varepsilon)^{2V}$ \ for every $Q$", font_size=26),
-            label(r"so: \ VC $\Rightarrow$ Glivenko--Cantelli, \ for every $P$, \ uniformly", font_size=26, color=GOODC),
-            label(r"VC-subgraph functions: \ finite-dimensional spaces; \ a fixed monotone transformation", font_size=26, color=CLASSC),
-            label(r"but $\{x \mapsto \mathbf 1\{\sin(\omega x) > 0\} : \omega > 0\}$ has infinite VC dimension, \ with one parameter", font_size=26, color=BADC),
-            label(r"dimension is not the number of parameters", font_size=26, color=GREY_A),
-        ), 12.4, 0.55, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> VC classes are small in a stronger sense too. David Haussler showed that a class of dimension V can be covered by about one over epsilon to the two V balls of radius epsilon in L two of any probability measure. <bookmark mark='b'/> So a VC class is Glivenko–Cantelli for every underlying distribution at once. <bookmark mark='c'/> The idea extends to functions through their subgraphs: finite dimensional vector spaces are VC-subgraph, as are their images under a fixed monotone transformation. Uniform laws for unbounded functions also require an integrable envelope. <bookmark mark='d'/> But beware counting parameters. The class of indicators of sine of omega x being positive has one parameter and infinite VC dimension: with a high enough frequency it can realise any labelling of suitably placed points. <bookmark mark='e'/> Complexity is about what a class can do, not how it is written down."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(D.umbrella(), B.say_(r"$(1/\varepsilon)^V$", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"a few balls cover the whole class"),
+                B.Panel(B.pair(B.pic("world"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"so its averages settle, whatever the law"),
+                B.Panel(B.pair(B.pic("wave"), B.pic("wave"), B.pic("wave"), h=2.2, w=3.0, buff=0.6), r"and the same for functions"),
+                B.Panel(B.pair(B.pic("wave"), B.say_(r"1", "#B79CFF"), B.crossed(B.say_(r"$= 1$", "#B79CFF")), h=2.2, w=3.0, buff=0.6), r"one parameter, and it can fit anything"),
+                B.Panel(B.pair(B.pic("hand"), B.crossed(D.book()), h=2.6, w=3.6, buff=0.7), r"count what it can do, not its symbols"),
+            ])
         self.clear_scene()

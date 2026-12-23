@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats48.common import *  # noqa: F403
@@ -125,17 +127,14 @@ class Concentration(StatsScene):
         self.clear_scene()
 
     def uses(self):
-        rows = fit_rows(VGroup(
-            label(r"Uses of empirical-process concentration inequalities", font_size=36, color=WHITE),
-            label(r"bounded measurable class: mean GC + concentration gives a.s. GC", font_size=26, color=GOODC),
-            label(r"finite-sample bands: \ DKW gives $\pm\sqrt{\log(2/\alpha)/(2n)}$ for every $n$ \ (chapter 11)", font_size=26, color=EMPC),
-            label(r"oracle inequalities for ERM and the lasso: \ risk $\le$ best in class $+$ complexity", font_size=26, color=CLASSC),
-            label(r"the rest of the theory reduces to bounding $E\,\|P_n - P\|_{\mathcal F}$", font_size=26, color=S.ACCENT),
-        ), 12.4, 0.55, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> What concentration buys. <bookmark mark='b'/> It turns statements about expectations into almost sure ones: for a measurable uniformly bounded class, convergence in mean combines with bounded-difference concentration and Borel–Cantelli to give almost sure convergence. <bookmark mark='c'/> It gives honest finite-sample bands, like the DKW band, valid separately at each fixed n, rather than simultaneously over all sampling times, which chapter eleven tests on the Coverage Board. <bookmark mark='d'/> And it underlies oracle inequalities for empirical risk minimization and the lasso. <bookmark mark='e'/> With concentration in hand, the whole theory comes down to bounding one number, the expected supremum, by symmetrization and chaining."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("gift"), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"what does it buy?"),
+                B.Panel(B.then(B.pair(B.pic("bell")), B.pair(B.pic("lock"))), r"true on average becomes almost surely true"),
+                B.Panel(B.pair(B.pic("intervals"), B.pic("ruler"), h=2.6, w=3.6, buff=0.7), r"honest bands at a finite $n$"),
+                B.Panel(B.pair(B.pic("seal"), B.pic("sparse"), h=2.6, w=3.6, buff=0.7), r"guarantees for learning, and the lasso"),
+                B.Panel(B.say_(r"$\mathbb E \sup$", "#FF9F43"), r"one number left to bound"),
+            ])
         self.clear_scene()

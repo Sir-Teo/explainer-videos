@@ -238,12 +238,6 @@ class Boosting(StatsScene):
         self.clear_scene()
 
     def lasso_link(self):
-        rows = fit_rows(VGroup(
-            label(r"forward stagewise with tiny steps on the coefficients $\approx$ the lasso path", font_size=26, color=BOOSTC),
-            label(r"Efron, \ Hastie, \ Johnstone \& Tibshirani (2004): \ Part 32's LARS", font_size=26, color=GREY_A),
-            label(r"boosting $\approx$ an $L_1$-regularized fit in the space of all trees", font_size=26, color=CALC),
-            label(r"Rosset, \ Zhu \& Hastie (2004): \ the margin-maximizing limit", font_size=26, color=GREY_A),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Why should small steps help? A clue came from Part 32. Forward stagewise regression"
             " on the coefficients of a linear model, with infinitesimal steps, can follow the lasso path under "
@@ -255,9 +249,12 @@ class Boosting(StatsScene):
             "Hastie showed that for classification its limit maximizes a margin, which goes a long way to explaining "
             "why it overfits so slowly."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("steps"), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"why should small steps help?"),
+                B.Panel(B.pair(B.pic("steps"), B.say_(r"$\approx$", "#FF7A7A"), B.pic("sparse"), h=2.2, w=3.0, buff=0.6), r"tiny steps nearly follow the lasso's path"),
+                B.Panel(B.pair(B.pic("btree"), B.pic("btree"), B.pic("btree"), h=2.2, w=3.0, buff=0.6), r"boosting: tiny steps, among all possible trees"),
+                B.Panel(B.pair(B.pic("two_crowds"), B.pic("ruler"), h=2.6, w=3.6, buff=0.7), r"and it keeps widening the margin"),
+            ])
         self.clear_scene()
 
     def modern(self):

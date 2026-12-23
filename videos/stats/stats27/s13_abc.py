@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from explainer.stats.board import coverage_board, load_all
@@ -128,13 +131,6 @@ class ABC(StatsScene):
         self.clear_scene()
 
     def neural(self):
-        rows = fit_rows(VGroup(
-            label(r"regression ABC: \ adjust kept draws by regressing $\theta$ on $S$ \ (Beaumont et al.\ 2002)", font_size=24),
-            label(r"synthetic likelihood: \ a normal fitted to simulated summaries \ (Wood 2010)", font_size=24),
-            label(r"neural posterior estimation: \ train a network to output $p(\theta \mid y)$ from simulations", font_size=24, color=SAMPLER),
-            label(r"amortized: \ train once, \ infer in milliseconds for data within the training model and design", font_size=24, color=HIT),
-            label(r"and check every one of them with SBC", font_size=24, color=PATH),
-        ), 12.4, 0.55, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Better versions keep more of the simulations: Mark Beaumont's regression adjustment"
             " corrects each kept draw for how far its summaries missed. <bookmark mark='b'/> Simon Wood's synthetic "
@@ -144,9 +140,13 @@ class ABC(StatsScene):
             "require additional checks. <bookmark mark='e'/> All of them approximate, so all of them need checking, "
             "by Part 26's simulation-based calibration: the Board."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("target"), B.pic("ruler"), h=2.6, w=3.6, buff=0.7), r"correct each kept draw for how far it missed"),
+                B.Panel(B.pair(B.pic("bell"), B.pic("clipboard"), h=2.6, w=3.6, buff=0.7), r"fit a normal to the simulated summaries"),
+                B.Panel(B.then(B.pair(B.pic("neuron")), B.pair(B.pic("bell"))), r"train a network: data in, posterior out"),
+                B.Panel(B.pair(B.pic("clock"), B.pic("bolt"), h=2.6, w=3.6, buff=0.7), r"learn once, then answer in milliseconds"),
+                B.Panel(B.pair(D.magnifier(), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"all approximate, so all need checking"),
+            ])
         self.clear_scene()
 
     def sbc_board(self):

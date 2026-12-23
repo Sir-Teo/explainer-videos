@@ -92,13 +92,6 @@ class BorelCantelli(StatsScene):
         self.clear_scene()
 
     def monkey(self):
-        rows = fit_rows(VGroup(
-            label(r"a monkey types forever, \ one of 27 keys at random each second", font_size=26),
-            label(r"$A_k$: \ the $k$-th block of 9 keys spells \texttt{statistic}: \ $P(A_k) = 27^{-9} \approx 1.3 \times 10^{-13}$", font_size=26, color=GREY_A),
-            label(r"the blocks are independent and $\sum_k P(A_k) = \infty$", font_size=26, color=S.ACCENT),
-            label(r"BC II: \ the word appears infinitely often, \ with probability one", font_size=26, color=GOODC),
-            label(r"(expected wait for the first: \ about $27^9$ blocks of nine seconds, \ some 2.2 million years)", font_size=22, color=GREY_B),
-        ), 12.4, 0.5, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Borel's own illustration was a typing monkey. Give it twenty-seven keys and let it type one "
             "at random each second, forever. <bookmark mark='b'/> Cut the stream into blocks of nine keys; each block spells "
@@ -107,9 +100,13 @@ class BorelCantelli(StatsScene):
             "second lemma the word appears infinitely often, with probability one. <bookmark mark='e'/> The first appearance, "
             "block by block, takes on average some two million years. Almost sure is not soon."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("monkey"), D.calculator(), h=2.6, w=3.6, buff=0.7), r"a monkey, 27 keys, one a second, forever"),
+                B.Panel(B.pair(B.say_(r"$\text{s t a t i s t i c}$", "#FF7A7A"), B.say_(r"$27^{-9}$", "#FF7A7A"), h=2.6, w=3.6, buff=0.7), r"nine keys at a time: one in eight trillion"),
+                B.Panel(B.say_(r"$\sum p = \infty$", "#4CD98A"), r"independent tries, forever"),
+                B.Panel(B.pair(D.book(), B.say_(r"$\infty$", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"so the word comes, infinitely often"),
+                B.Panel(B.pair(B.pic("hourglass"), B.say_(r"2{,}000{,}000", "#FF9F43"), h=2.6, w=3.6, buff=0.7), r"years to wait: almost sure is not soon"),
+            ])
         self.clear_scene()
 
     def zero_one(self):

@@ -1,7 +1,10 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
-from scipy import special, stats
+from scipy import stats
 
 from explainer.stats.kit import glm
 from videos.stats.stats14.common import *  # noqa: F403
@@ -196,13 +199,6 @@ class ChallengerFit(StatsScene):
 
     def extrapolation(self):
         d = load("challenger")
-        rows = fit_rows(VGroup(
-            label(r"31$^\circ$F is 22 degrees below the coldest flight: \ an extrapolation", font_size=26, color=RES),
-            label(rf"the tail is the model's: \ logit {d['p31']:.4f}, \ probit 0.999998 \ (chapter two)", font_size=24),
-            label(r"linear in temperature on the log-odds scale? \ The data cannot check it below 53$^\circ$F", font_size=24),
-            label(rf"Dalal et al.'s binomial model, \ 6 rings per flight: \ each ring {d['p6_31']:.2f}, \ at least one: \ virtually 1", font_size=24, color=S.ALT),
-            label(r"the fitted models agree: \ colder is associated with more distress, \ and nothing in the data suggests 31$^\circ$F is safe", font_size=24, color=OBS),
-        ), 12.6, 0.44, [0, 0.1, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Now the caveat that every statistics course must teach with this example. Thirty-one "
             "degrees is twenty-two degrees colder than any flight: an extrapolation. <bookmark mark='b'/> The probability "
@@ -213,9 +209,13 @@ class ChallengerFit(StatsScene):
             "number. They agree about the direction: colder is worse, and nothing in twenty-three flights suggests that "
             "thirty-one degrees was safe. The fitted probabilities describe thermal distress, not the probability of catastrophic vehicle loss."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(D.rocket(), B.pic("thermometer"), h=2.6, w=3.6, buff=0.7), r"22 degrees colder than any flight before"),
+                B.Panel(B.pic("two_paths"), r"two good models, a hundredfold apart out there"),
+                B.Panel(B.pair(B.crossed(B.pic("ruler")), B.say_(r"$< 53^\circ$", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"no data to check the line below 53$^\circ$F"),
+                B.Panel(B.pair(B.say_(r"$\bigcirc$", "#B79CFF"), B.say_(r"$\bigcirc$", "#B79CFF"), B.say_(r"$\bigcirc$", "#B79CFF"), B.pic("bolt"), h=1.9, w=2.4), r"ring by ring: at least one in trouble, almost surely"),
+                B.Panel(B.pair(B.pic("thermometer"), B.crossed(B.pic("shield_check")), h=2.6, w=3.6, buff=0.7), r"on one thing all agree: colder is worse"),
+            ])
         self.clear_scene()
 
     def verdict(self):

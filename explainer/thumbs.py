@@ -453,6 +453,13 @@ def crab():
                   Ellipse(width=3.2, height=2.0, stroke_width=0, fill_color=k, fill_opacity=1).shift(DOWN * 0.2), *[VGroup(ln((s * 0.4, 0.6), (s * 0.45, 1.2), k, 9), c(s * 0.45, 1.25, 0.2, W), c(s * 0.45, 1.25, 0.09, BG)) for s in (-1, 1)])
 
 
+def monkey():
+    k, t = "#8A5A34", "#E9C39B"
+    return VGroup(*[c(x, 0.3, 0.75, k) for x in (-1.75, 1.75)], *[c(x, 0.3, 0.42, t) for x in (-1.75, 1.75)], c(0, 0.2, 1.8, k), *[c(x, 0.55, 0.72, t) for x in (-0.55, 0.55)],
+                  Ellipse(width=2.7, height=1.7, stroke_width=0, fill_color=t, fill_opacity=1).shift(DOWN * 0.65), *[c(x, 0.6, 0.24, BG) for x in (-0.55, 0.55)], *[c(x, -0.35, 0.07, BG) for x in (-0.18, 0.18)],
+                  Arc(radius=0.75, start_angle=PI + 0.5, angle=PI - 1.0, arc_center=[0, -0.35, 0], stroke_color=BG, stroke_width=8))
+
+
 def coins_up():
     g = VGroup()
     for k, n in enumerate((1, 2, 4, 7)):

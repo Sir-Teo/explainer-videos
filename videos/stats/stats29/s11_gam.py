@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats29.common import *  # noqa: F403
@@ -147,12 +149,6 @@ class GAM(StatsScene):
         self.clear_scene()
 
     def extensions(self):
-        rows = fit_rows(VGroup(
-            label(r"interactions: \ tensor-product smooths $f(x_1, x_2)$, \ sparingly", font_size=24, color=SPLC),
-            label(r"penalized regression splines: \ a few dozen knots, \ REML for every $\lambda$ (Wood 2011)", font_size=24, color=KDEC),
-            label(r"varying coefficients: \ $\beta(t)\, x$", font_size=24, color=PATH),
-            label(r"the additive assumption is a model: \ check it, \ like linearity", font_size=24, color=RES),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Extensions add structure back carefully: a few two-dimensional tensor-product smooths for "
             "interactions that matter. <bookmark mark='b'/> Simon Wood's penalized regression splines use a few dozen knots "
@@ -160,9 +156,12 @@ class GAM(StatsScene):
             "<bookmark mark='c'/> Varying-coefficient models let slopes change smoothly with time or place. "
             "<bookmark mark='d'/> But additivity is itself an assumption, to be checked like linearity was in Part 23."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.say_(r"$f(x_1,\ x_2)$", "#5AC8FA"), r"two features together, sparingly"),
+                B.Panel(B.pair(B.pic("wave"), B.say_(r"$30$", "#FF7A7A"), h=2.6, w=3.6, buff=0.7), r"dozens of knots, not thousands"),
+                B.Panel(B.pair(B.pic("wave"), B.pic("clock"), h=2.6, w=3.6, buff=0.7), r"slopes that drift with time or place"),
+                B.Panel(B.pair(B.say_(r"$f_1 + f_2$", "#B79CFF"), B.say_("?", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"adding is itself an assumption: check it"),
+            ])
         self.clear_scene()
 
     def concurvity(self):

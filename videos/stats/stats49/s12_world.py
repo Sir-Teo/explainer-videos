@@ -98,13 +98,6 @@ class WorldTest(StatsScene):
         self.clear_scene()
 
     def practice(self):
-        rows = fit_rows(VGroup(
-            label(r"Applying orthogonal estimators in practice", font_size=36, color=GREY_A),
-            label(r"1. \ write down $\phi^*$ for your estimand \ (or look it up: \ Kennedy 2022)", font_size=26, color=EFFC),
-            label(r"2. \ estimate every nuisance in it, \ as well as you can, \ with cross-fitting", font_size=26, color=GRADC),
-            label(r"3. \ one-step or TMLE; \ SE from the empirical variance of $\hat\phi^*$", font_size=26, color=OSC),
-            label(r"4. \ check overlap: \ the bound has $1/e$ in it, \ and no method escapes it", font_size=26, color=NUIC),
-        ), 12.4, 0.55, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The practical recipe that falls out of the theory. <bookmark mark='b'/> Write down the "
             "efficient influence function for the quantity you want, or look it up; Edward Kennedy's 2022 review collects "
@@ -113,7 +106,11 @@ class WorldTest(StatsScene):
             "variance of the estimated influence function. <bookmark mark='e'/> And check overlap first: the bound has one "
             "over the propensity in it, and no estimator, however clever, can escape it."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pic("clipboard"), r"the recipe"),
+                B.Panel(B.pair(B.say_(r"$\varphi(x)$", "#FF7A7A"), D.book(), h=2.6, w=3.6, buff=0.7), r"1. write down the influence function"),
+                B.Panel(B.pair(B.pic("robot_head"), B.pic("shuffle"), h=2.6, w=3.6, buff=0.7), r"2. estimate each piece, on other people's data"),
+                B.Panel(B.pair(B.pic("target"), B.pic("ruler"), h=2.6, w=3.6, buff=0.7), r"3. correct, and read the margin off it"),
+                B.Panel(B.pair(B.pic("two_crowds"), B.say_(r"$1/\pi$", "#FF9F43"), h=2.6, w=3.6, buff=0.7), r"4. but first: do the groups overlap?"),
+            ])
         self.clear_scene()

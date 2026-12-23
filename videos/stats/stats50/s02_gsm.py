@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats50.common import *  # noqa: F403
@@ -84,35 +87,29 @@ class SequenceModel(StatsScene):
         self.clear_scene()
 
     def equivalence(self):
-        rows = fit_rows(VGroup(
-            label(r"Le Cam's deficiency: \ two experiments are equivalent if each can simulate the other's decisions", font_size=26),
-            label(r"Brown \& Low (1996): \ regression on $[0,1]$ $\equiv$ white noise $dY = f\,dt + \tfrac{\sigma}{\sqrt n}\,dW$, \ for $f$ smoother than $\tfrac12$", font_size=26, color=UPC),
-            label(r"Nussbaum (1996): \ density estimation $\equiv$ white noise with $f$ replaced by $2\sqrt f$", font_size=26, color=S.ALT),
-            label(r"transfer needs the specified classes, transformation and loss conditions", font_size=26, color=HYPC),
-            label(r"the same role the Gaussian shift played for LAN in Part 47", font_size=26, color=GREY_A),
-        ), 12.4, 0.55, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The connection is more than an analogy. Le Cam defined when two statistical experiments are equivalent: when each can mimic the other's decisions with vanishing loss. <bookmark mark='b'/> In 1996 Lawrence Brown and Mark Low proved that nonparametric regression is asymptotically equivalent to the white-noise model, and so to the sequence model, on appropriate bounded smoothness classes above one half, with regular design and known Gaussian noise. <bookmark mark='c'/> The same year Michael Nussbaum proved it for density estimation, for sufficiently smooth densities bounded away from zero, with twice the square root of the density as the white-noise drift. <bookmark mark='d'/> Within the equivalence theorem's model classes and suitable loss conditions, decision bounds can transfer asymptotically. Density transformations and constants must be tracked; arbitrary unbounded losses do not transfer automatically. <bookmark mark='e'/> The sequence model plays the role here that the Gaussian shift played for local asymptotic normality in Part forty-seven: a useful clean experiment that these regular models approach as the data grow, so that one theorem proved there is many theorems proved at once."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("swap"), D.scales(), h=2.6, w=3.6, buff=0.7), r"two experiments are equal if each can mimic the other"),
+                B.Panel(B.pair(B.pic("wave"), B.say_(r"$=$", "#FF7A7A"), B.pic("bars_two"), h=2.2, w=3.0, buff=0.6), r"1996: a noisy curve is a noisy list"),
+                B.Panel(B.pair(B.pic("hist"), B.say_(r"$=$", "#4CD98A"), B.pic("bars_two"), h=2.2, w=3.0, buff=0.6), r"the same year: so is a histogram's density"),
+                B.Panel(B.pair(B.pic("envelope"), B.pic("lock"), h=2.6, w=3.6, buff=0.7), r"bounds carry over, under conditions"),
+                B.Panel(B.pair(B.pic("key"), B.pic("puzzle"), B.pic("puzzle"), B.pic("puzzle"), h=1.9, w=2.4), r"prove it once, and it holds for them all"),
+            ])
         self.clear_scene()
 
     def examples(self):
-        rows = fit_rows(VGroup(
-            label(r"the same model, \ in other clothes:", font_size=28, color=GREY_A),
-            label(r"Part 29's smoothing: \ kernels, \ splines and wavelets are coordinate-wise shrinkers in some basis", font_size=26, color=UPC),
-            label(r"Part 25's James--Stein: \ the sequence model with $K$ coordinates and a common shrinkage", font_size=26, color=LINC),
-            label(r"Part 32's sparse means: \ the sequence model with most $\theta_k = 0$", font_size=26, color=HYPC),
-            label(r"inverse problems, \ deconvolution, \ spectral density estimation: \ the noise level varies with $k$", font_size=26, color=GREY_A),
-        ), 12.4, 0.55, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The sequence model has appeared before, in other clothes. <bookmark mark='b'/> Part twenty-nine's many linear smoothers can be understood spectrally as shrinkage in a suitable basis. Boundary rules, irregular designs and nonlinear procedures require their own analysis. <bookmark mark='c'/> Part twenty-five's James–Stein estimator is the sequence model with a finite number of coordinates and one common shrinkage. <bookmark mark='d'/> Part thirty-two's sparse means are the sequence model with most coefficients zero. <bookmark mark='e'/> And inverse problems, such as deconvolution or estimating a spectral density, are sequence models whose noise level grows with k. One model, studied once, answers all of them."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pic("mask"), r"you've met it before, in other clothes"),
+                B.Panel(B.pair(B.pic("wave"), B.pic("shrink"), h=2.6, w=3.6, buff=0.7), r"smoothing: shrinking, frequency by frequency"),
+                B.Panel(B.pair(B.pic("baseball"), B.pic("shrink"), h=2.6, w=3.6, buff=0.7), r"James--Stein: a short list, shrunk as one"),
+                B.Panel(B.pic("sparse"), r"the lasso's world: mostly zeros"),
+                B.Panel(B.then(B.pair(B.pic("photo")), B.pair(D.magnifier())), r"deblurring: the noise grows down the list"),
+            ])
         self.clear_scene()
 
     def ellipsoid(self):

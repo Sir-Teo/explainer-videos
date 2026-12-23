@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats31.common import *  # noqa: F403
@@ -204,12 +207,6 @@ class Hotelling(StatsScene):
         self.clear_scene()
 
     def which(self):
-        rows = fit_rows(VGroup(
-            label(r"$T^2$ and MANOVA assume equal covariance matrices", font_size=24),
-            label(r"Box's $M$ test checks it, \ but is itself very sensitive to non-normality", font_size=24, color=RES),
-            label(r"with $p$ near $n$, \ $S^{-1}$ is unstable: \ chapter ten", font_size=24, color=RES),
-            label(r"follow up with the directions: \ which combination differs?", font_size=24, color=PATH),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Cautions. T squared and MANOVA assume the groups share one covariance matrix. "
             "<bookmark mark='b'/> George Box's M test checks that, but it is so sensitive to non-normality that its verdicts "
@@ -217,9 +214,12 @@ class Hotelling(StatsScene):
             "chapter ten's subject. <bookmark mark='d'/> And a significant result invites the real question: which "
             "combination of variables differs? The eigenvectors answer it."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("two_crowds"), B.say_(r"$\Sigma_1 = \Sigma_2$", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"it assumes both groups share one covariance"),
+                B.Panel(B.pair(D.magnifier(), B.pic("bell_ring"), h=2.6, w=3.6, buff=0.7), r"the test for that cries wolf"),
+                B.Panel(B.pair(B.say_(r"$S^{-1}$", "#4CD98A"), B.pic("crash"), h=2.6, w=3.6, buff=0.7), r"too many variables: the inverse blows up"),
+                B.Panel(B.pair(B.pic("compass"), B.say_("?", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"it differs: but in which direction?"),
+            ])
         self.clear_scene()
 
     def ellipsoid(self):

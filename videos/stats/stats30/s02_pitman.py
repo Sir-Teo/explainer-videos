@@ -1,6 +1,8 @@
 from __future__ import annotations
 
-import numpy as np
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 
 from videos.stats.stats30.common import *  # noqa: F403
 
@@ -168,12 +170,6 @@ class Pitman(StatsScene):
 
     def scores(self):
         d = load("are")["normal_scores"]
-        rows = fit_rows(VGroup(
-            label(r"normal scores: \ replace rank $i$ by $\Phi^{-1}(i/(n + 1))$", font_size=24, color=HLC),
-            label(rf"ARE to $t$: \ normal {d['normal']:.3f}; \ logistic {d['logistic']:.3f}; \ $t_3$ {d['t_3']:.2f}", font_size=24),
-            label(r"Chernoff \& Savage (1958): \ local ARE $\ge 1$ under regular location assumptions", font_size=24, color=HIT),
-            label(r"an asymptotic local-power result, not finite-sample dominance", font_size=24, color=PATH),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> One more step. Replace each rank by the corresponding normal quantile: the "
             "normal-scores test. <bookmark mark='b'/> At the normal it is fully efficient; at the logistic it beats t"
@@ -182,9 +178,12 @@ class Pitman(StatsScene):
             " regular finite-variance location-model conditions. <bookmark mark='d'/> This is an asymptotic "
             "local-power result under its assumptions, not dominance at every sample size or alternative."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.then(B.pair(B.say_(r"$1,\ 2,\ 3$", "#5AC8FA")), B.pair(B.pic("bell"))), r"swap each rank for a normal's quantile"),
+                B.Panel(B.bars([(100, r"100\%", r"normal", "#FF7A7A"), (105, r"105\%", r"logistic", "#4CD98A"), (164, r"164\%", r"$t_3$", "#B79CFF")], width=1.5, buff=1.6, size=48), r"its efficiency against the $t$-test"),
+                B.Panel(B.pair(D.trophy(), B.say_(r"$\ge 1$", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"1958: in large samples, never worse than $t$"),
+                B.Panel(B.pair(B.crossed(B.pic("shield_check")), B.people(5, "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"small samples come with no such promise"),
+            ])
         self.clear_scene()
 
     def estimators(self):

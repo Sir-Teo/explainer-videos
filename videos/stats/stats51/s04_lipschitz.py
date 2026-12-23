@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats51.common import *  # noqa: F403
@@ -176,17 +179,14 @@ class Lipschitz(StatsScene):
         self.clear_scene()
 
     def talagrand(self):
-        rows = fit_rows(VGroup(
-            label(r"Concentration beyond Gaussian inputs", font_size=36, color=GREY_A),
-            label(r"bounded independent coordinates: \ Talagrand's convex-distance inequality (1995)", font_size=26, color=GAUSSC),
-            label(r"for \emph{convex} 1-Lipschitz $f$ of independent $X_i \in [0, 1]$: \ $P(|f - Mf| \ge t) \le 4 e^{-t^2/4}$", font_size=26, color=GOODC),
-            label(r"convexity is needed: \ without it, \ bounded coordinates can fail to concentrate", font_size=26, color=BADC),
-            label(r"the same mechanism powers Part 48's Talagrand inequality for empirical processes", font_size=26, color=SPHC),
-        ), 12.4, 0.55, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Beyond Gaussian inputs. <bookmark mark='b'/> For independent bounded coordinates, Michel Talagrand's convex-distance inequality of 1995 does the same job, <bookmark mark='c'/> for convex, one-Lipschitz functions: they are within t of their median except with probability four e to the minus t squared over four, whatever the dimension. <bookmark mark='d'/> Convexity cannot be dropped: there are non-convex Lipschitz functions of bounded coordinates that do not concentrate at this rate. <bookmark mark='e'/> And the same mechanism lies under Part forty-eight's Talagrand inequality for the supremum of an empirical process, which is a supremum of sample sums. Its general proof does not require convexity in the original observations."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.crossed(B.pic("bell")), B.pic("dice"), h=2.6, w=3.6, buff=0.7), r"beyond bell curves"),
+                B.Panel(B.pair(D.book(), B.say_(r"1995", "#FF7A7A"), h=2.6, w=3.6, buff=0.7), r"Talagrand: any bounded, independent inputs"),
+                B.Panel(B.say_(r"$4e^{-t^2/4}$", "#4CD98A"), r"how rarely it strays, in any dimension"),
+                B.Panel(B.pair(B.pic("crash"), B.crossed(B.pic("tangent")), h=2.6, w=3.6, buff=0.7), r"only for bowl-shaped functions"),
+                B.Panel(B.pair(D.umbrella(), B.pic("wave"), h=2.6, w=3.6, buff=0.7), r"the same idea controls a whole class at once"),
+            ])
         self.clear_scene()

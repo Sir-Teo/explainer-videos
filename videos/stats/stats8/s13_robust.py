@@ -1,6 +1,8 @@
 from __future__ import annotations
 
-import numpy as np
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 
 from videos.stats.stats8.common import *  # noqa: F403
 
@@ -131,15 +133,6 @@ class Robust(StatsScene):
 
     def onesided(self):
         d = load("extras")["tails"]
-        rows = fit_rows(VGroup(
-            label(r"exponential data, \ $n = 10$, \ the two-sided $t$-test at 5\%:", font_size=26),
-            MathTex(rf"\text{{rejects too low: }} {100 * d['lo']:.1f}\%\qquad \text{{too high: }} {100 * d['hi']:.1f}\%", font_size=30, color=RESID),
-            label(r"nominal: \ 2.5\% in each tail", font_size=24, color=GREY_A),
-            label(r"a right-skewed sample: \ big $\bar x$ comes with big $s$, \ small $\bar x$ with small $s$", font_size=24),
-            label(r"the errors don't cancel: \ one-sided conclusions can be badly wrong (Part 16's bootstrap-$t$)", font_size=24,
-                  color=S.ACCENT),
-        ), 12.6, 0.35, [0, 0.2, 0])
-        intro = label('Skewness makes the two tails behave differently', font_size=36)
         with self.voiceover(
             "There's more to the exponential's ten percent than a number. <bookmark mark='a'/> Split it by tail. "
             "<bookmark mark='b'/> The test rejects in the lower tail nine and a half percent of the time, and in the "
@@ -149,10 +142,12 @@ class Robust(StatsScene):
             "cancel; they pile up on one side. A one-sided conclusion from skewed data can be badly wrong even when "
             "the two-sided rate looks tolerable. Part 16's bootstrap-t is can improve skewness corrections under regularity conditions; it is not a universal repair."
         ) as vo:
-            self.play(FadeIn(intro))
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                if k == 0:
-                    self.play(FadeOut(intro), run_time=0.25)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.say_(r"$10\%$", "#5AC8FA"), D.magnifier(), h=2.6, w=3.6, buff=0.7), r"there is more to this number"),
+                B.Panel(B.pic("two_paths"), r"split it by tail"),
+                B.Panel(B.bars([(9.5, r"9.5\%", r"too low", "#4CD98A"), (0.5, r"0.5\%", r"too high", "#B79CFF")], width=1.5, buff=1.6, size=48), r"the $t$-test on skewed data, $n = 10$"),
+                B.Panel(B.pair(B.say_(r"$2.5\%$", "#B79CFF"), B.say_(r"$2.5\%$", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"what it should be, on each side"),
+                B.Panel(B.pair(B.pic("skew"), B.pic("links"), h=2.6, w=3.6, buff=0.7), r"big mean, big spread; small mean, small spread"),
+                B.Panel(B.pair(B.crossed(D.scales()), h=3.2, w=6.0), r"the errors don't cancel: they pile up on one side"),
+            ])
         self.clear_scene()

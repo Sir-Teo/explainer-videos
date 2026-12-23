@@ -1,6 +1,8 @@
 from __future__ import annotations
 
-import numpy as np
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 
 from explainer.stats.board import coverage_board, load_all
 from videos.stats.stats31.common import *  # noqa: F403
@@ -180,12 +182,6 @@ class HighDim(StatsScene):
         self.clear_scene()
 
     def lesson(self):
-        rows = fit_rows(VGroup(
-            label(r"classical multivariate methods invert $S$, \ and $S$ is unreliable when $p/n$ is not small", font_size=24),
-            label(r"sample eigenvalues spread, \ canonical correlations approach 1, \ LDA overfits", font_size=24, color=RES),
-            label(r"the cures: \ do without $S^{-1}$, \ shrink it, \ or assume sparsity", font_size=24, color=MAPC),
-            label(r"sparsity: \ Part 32; \ the full theory: \ Parts 51, \ 52 and 59", font_size=24, color=PATH),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The lesson of this chapter. The classical multivariate toolkit is built on S inverse, and S "
             "is unreliable whenever the ratio of variables to observations is not small. <bookmark mark='b'/> Sample "
@@ -195,9 +191,12 @@ class HighDim(StatsScene):
             "did. <bookmark mark='d'/> That last idea, sparsity, is the next part. The full theory of high dimensions comes "
             "in Parts 51, 52 and 59."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.say_(r"$S^{-1}$", "#5AC8FA"), B.crossed(B.pic("shield_check")), h=2.6, w=3.6, buff=0.7), r"the old toolkit leans on an inverse it can't trust"),
+                B.Panel(B.pair(B.pic("fan"), B.crossed(B.pic("target")), h=2.6, w=3.6, buff=0.7), r"eigenvalues spread, and rules overfit"),
+                B.Panel(B.pair(B.crossed(B.say_(r"$S^{-1}$", "#4CD98A")), B.pic("shrink"), B.pic("sparse"), h=2.2, w=3.0, buff=0.6), r"three cures: avoid it, shrink it, or assume zeros"),
+                B.Panel(B.pair(B.pic("sparse"), D.book(), h=2.6, w=3.6, buff=0.7), r"that last idea, sparsity, is the next part"),
+            ])
         self.clear_scene()
 
     def shrinkage(self):

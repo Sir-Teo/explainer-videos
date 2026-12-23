@@ -1,6 +1,8 @@
 from __future__ import annotations
 
-import numpy as np
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 
 from videos.stats.stats44.common import *  # noqa: F403
 
@@ -110,19 +112,16 @@ class OptionalStopping(StatsScene):
 
     def doubling(self):
         d = load("ruin")
-        rows = fit_rows(VGroup(
-            label(r"the doubling strategy: \ bet 1; \ after each loss, \ double; \ stop at the first win", font_size=26),
-            label(r"you always end exactly 1 ahead: \ $M_\tau = 1$, \ but $M_0 = 0$", font_size=26, color=S.ACCENT),
-            label(rf"with unlimited credit: \ total funding $2^T-1$ including the winning bet has infinite mean \ (simulated: \ max {d['max_need']:,.0f})", font_size=24, color=BADC),
-            label(rf"with a bankroll of {d['bank']:,}: \ ten losses ruin you; \ fair coin: \ expected gain {d['ev_fair']:.0f}", font_size=24, color=GOODC),
-            label(rf"roulette: \ ruin with probability {d['lose_all_roulette']:.4f}, \ expected gain ${d['ev_roulette']:.2f}$ per strategy cycle", font_size=24, color=BADC),
-        ), 12.4, 0.5, [0, 0, 0])
         with self.voiceover(
             f"<bookmark mark='a'/> Then why does the doubling strategy, the martingale of the casinos, seem to work? Bet one; after each loss, double the bet; stop at the first win. <bookmark mark='b'/> You always finish exactly one ahead, so the expected final fortune is one, not zero: the optional-stopping equality does not apply. <bookmark mark='c'/> The stopping time is finite, but the conditions are not met: the losses before the first win are unbounded, and their expected size is infinite; in two hundred thousand simulated strategy cycles, one needed over a million in credit. <bookmark mark='d'/> Give the gambler a real bankroll, one thousand and twenty-three, enough for ten losing bets, one through five hundred and twelve, and the theorem applies: on a fair coin the expected gain is exactly zero, many small wins balanced by a rare ruin. <bookmark mark='e'/> At the roulette wheel ruin comes once in about six hundred rounds, and the strategy loses {say(-d['ev_roulette'], 2)} per strategy cycle on average."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(D.coin(), B.say_(r"1,2,4,8", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"double after each loss, stop at a win"),
+                B.Panel(B.pair(B.say_(r"$+1$", "#FF7A7A"), D.trophy(), h=2.6, w=3.6, buff=0.7), r"you always end one ahead\dots"),
+                B.Panel(B.pair(B.pic("coins_up"), B.crossed(B.pic("wallet")), h=2.6, w=3.6, buff=0.7), r"\dots if your credit has no bottom"),
+                B.Panel(B.pair(B.pic("wallet"), B.say_(r"1{,}023", "#B79CFF"), B.crossed(B.pic("gift")), h=2.2, w=3.0, buff=0.6), r"a real bankroll: gain exactly zero"),
+                B.Panel(B.pair(B.pic("dice"), B.say_(rf"$-{-d['ev_roulette']:.2f}$", "#FF9F43"), h=2.6, w=3.6, buff=0.7), r"at roulette: ruin, about once in 600 rounds"),
+            ])
         self.clear_scene()
 
     def wald(self):

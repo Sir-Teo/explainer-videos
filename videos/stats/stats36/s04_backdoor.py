@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.stats.stats36.common import *  # noqa: F403
 
 
@@ -142,12 +145,6 @@ class Backdoor(StatsScene):
         self.clear_scene()
 
     def rules(self):
-        rows = fit_rows(VGroup(
-            label(r"adjust for confounders: \ common causes of $T$ and $Y$", font_size=26, color=BANDC),
-            label(r"do not adjust for colliders, \ or for mediators and other consequences of $T$", font_size=26, color=MISSC),
-            label(r"disjunctive cause criterion: \ needs an adequate measured pre-treatment set", font_size=26, color=GREY_A),
-            label(r"a data set cannot tell you which is which; \ a graph can", font_size=26, color=TAUC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> So: adjust for confounders, the common causes of treatment and outcome. <bookmark "
             "mark='b'/> Do not adjust for colliders, nor for mediators or anything else the treatment affects. "
@@ -158,7 +155,10 @@ class Backdoor(StatsScene):
             "Conditional-independence evidence can help constrain graphs under further assumptions, but does not "
             "replace causal knowledge. Only knowledge of the causal structure can."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("causal_graph"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"do adjust: common causes of both"),
+                B.Panel(B.pair(B.crossed(B.pic("causal_graph")), h=3.2, w=6.0), r"don't: common effects, or steps on the way"),
+                B.Panel(B.pair(B.pic("clipboard"), B.say_(r"$\text{causes only}$", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"unsure? take every earlier cause of either"),
+                B.Panel(B.pair(B.crossed(B.pic("matrix")), D.book(), h=2.6, w=3.6, buff=0.7), r"correlations can't tell you which: knowledge can"),
+            ])
         self.clear_scene()

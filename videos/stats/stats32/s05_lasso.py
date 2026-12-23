@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats32.common import *  # noqa: F403
@@ -237,12 +239,6 @@ class Lasso(StatsScene):
         self.clear_scene()
 
     def bias(self):
-        rows = fit_rows(VGroup(
-            label(r"the lasso does two jobs with one $\lambda$: \ select, \ and shrink", font_size=26),
-            label(r"large $\lambda$ to remove noise variables shrinks the real effects too", font_size=26, color=RES),
-            label(r"small $\lambda$ to keep the effects lets noise variables in", font_size=26, color=RES),
-            label(r"fixes: \ refit (relaxed lasso), \ reweight (adaptive), \ or bend the penalty (MCP, SCAD)", font_size=26, color=LASSO),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The lasso does two jobs with one tuning parameter: it selects variables and it "
             "shrinks their coefficients. <bookmark mark='b'/> A lambda large enough to remove every noise variable "
@@ -252,7 +248,10 @@ class Lasso(StatsScene):
             "smaller penalty, the relaxed lasso; reweight the penalty by a first estimate, the adaptive lasso; or "
             "bend the penalty so that large coefficients are not penalized at all. Chapter six."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("sieve"), B.pic("shrink"), h=2.6, w=3.6, buff=0.7), r"one knob, two jobs: pick, and shrink"),
+                B.Panel(B.pair(B.say_(r"$\lambda\uparrow$", "#FF7A7A"), B.pic("decay"), h=2.6, w=3.6, buff=0.7), r"turn it up: the noise goes, the real effects shrink"),
+                B.Panel(B.pair(B.say_(r"$\lambda\downarrow$", "#4CD98A"), B.pic("wave"), h=2.6, w=3.6, buff=0.7), r"turn it down: the noise creeps in"),
+                B.Panel(B.pair(B.pic("sieve"), B.say_(r"$+$", "#B79CFF"), B.pic("ruler"), h=2.2, w=3.0, buff=0.6), r"the fixes: pick first, then fit more gently"),
+            ])
         self.clear_scene()

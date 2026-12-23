@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats16.common import *  # noqa: F403
@@ -161,12 +163,6 @@ class Density(StatsScene):
         self.clear_scene()
 
     def choosing(self):
-        rows = fit_rows(VGroup(
-            label(r"choosing $h$ from the data: \ cross-validation, \ chapter ten, \ again", font_size=24, color=OBS),
-            label(r"the kernel's shape matters little; \ the bandwidth matters a lot", font_size=24),
-            label(r"in many dimensions it fails: \ the curse of dimensionality (Part 29)", font_size=24, color=RES),
-            label(r"a smoothed bootstrap: \ resample from $\hat f_h$ instead of $\hat F_n$", font_size=24, color=BOOT),
-        ), 12.4, 0.5, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The bandwidth can also be chosen by cross-validation: leave each point out, and ask how "
             "well the estimate from the others predicts it. <bookmark mark='b'/> Which kernel you use matters little; the "
@@ -176,7 +172,10 @@ class Density(StatsScene):
             "bootstrap meet: resampling from the smooth estimate instead of the raw data is the smoothed bootstrap, one cure "
             "for the spiky bootstrap of the median in chapter seven."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("puzzle"), B.pic("ruler"), h=2.6, w=3.6, buff=0.7), r"leave a point out; how well is it predicted?"),
+                B.Panel(B.pair(B.pic("bell"), B.crossed(B.pic("bell_shift")), h=2.6, w=3.6, buff=0.7), r"the kernel's shape hardly matters: the width does"),
+                B.Panel(B.pic("maze"), r"many dimensions: far too many points needed"),
+                B.Panel(B.pair(B.pic("wave"), B.pic("dice"), h=2.6, w=3.6, buff=0.7), r"sample from the smooth curve: the smoothed bootstrap"),
+            ])
         self.clear_scene()

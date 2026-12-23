@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats26.common import *  # noqa: F403
@@ -194,13 +197,6 @@ class Lindley(StatsScene):
         self.clear_scene()
 
     def lessons(self):
-        rows = fit_rows(VGroup(
-            label(r"the two answers ask different questions", font_size=24, color=PATH),
-            label(r"$p$: \ is the data surprising if $H_0$ is exactly true?", font_size=24, color=RES),
-            label(r"BF: \ which hypothesis predicted the data better?", font_size=24, color=SHRUNK),
-            label(r"PEAR: \ a real but tiny bias, \ $1.8 \times 10^{-4}$, \ is also possible: \ machines drift", font_size=24),
-            label(r"so report the size of the effect, \ always", font_size=24, color=HIT),
-        ), 12.4, 0.55, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Neither answer is a mistake; they answer different questions. <bookmark mark='b'/> The "
             "p-value asks whether the data would be surprising if the null were exactly true. <bookmark mark='c'/> The Bayes "
@@ -209,7 +205,11 @@ class Lindley(StatsScene):
             "parts in ten thousand, that could come from the equipment rather than the operators. <bookmark mark='e'/> Which "
             "is why the size of an effect, with its interval, should always be reported alongside any test."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("two_docs"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"neither answer is a mistake"),
+                B.Panel(B.pair(B.say_(r"$p$", "#FF7A7A"), B.say_("?", "#FF7A7A"), h=2.6, w=3.6, buff=0.7), r"would these data be surprising under the null?"),
+                B.Panel(B.pair(D.scales(), h=3.2, w=6.0), r"which hypothesis predicted them better?"),
+                B.Panel(B.pair(B.pic("dice"), B.pic("lever"), B.say_(r"0.0002", "#B79CFF"), h=2.2, w=3.0, buff=0.6), r"a third story: a tiny bias in the machine"),
+                B.Panel(B.pair(B.pic("ruler"), B.say_(r"$[\ \cdot\ ]$", "#FF9F43"), h=2.6, w=3.6, buff=0.7), r"always report the size, with its interval"),
+            ])
         self.clear_scene()

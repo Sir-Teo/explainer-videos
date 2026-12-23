@@ -36,12 +36,6 @@ class Noncompliance(StatsScene):
         self.chapter(9, r"Noncompliance", r"Assigned is not treated", lit=(1994,), part=PART, said="Chapter nine. Noncompliance.")
 
     def problem(self):
-        rows = fit_rows(VGroup(
-            label(r"$Z$: \ the coin's assignment; \ $D$: \ the treatment actually taken", font_size=26),
-            label(r"some assigned the drug never take it; \ some controls get it elsewhere", font_size=26, color=MISSC),
-            label(r"$Z$ is random; \ $D$ is not: \ it is chosen, \ by patients", font_size=26, color=TAUC),
-            label(r"ITT targets assignment; \ LATE targets compliers under extra assumptions", font_size=26, color=GREY_A),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> In a real trial, the coin's assignment Z and the treatment actually taken, D, can "
             "differ. <bookmark mark='b'/> Some patients assigned the drug never take it; some assigned to control "
@@ -49,9 +43,12 @@ class Noncompliance(StatsScene):
             "reasons that may be related to their health. <bookmark mark='d'/> Different analyses target different "
             "effects. Intention to treat preserves randomization; a complier effect needs further assumptions."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.coin(), B.say_(r"$\ne$", "#5AC8FA"), D.capsule(), h=2.2, w=3.0, buff=0.6), r"told to take it isn't taking it"),
+                B.Panel(B.pair(B.crossed(D.capsule()), B.people(1, "#FF7A7A"), B.say_(r"$+$", "#FF7A7A"), D.capsule(), h=1.9, w=2.4), r"some never take it; some get it elsewhere"),
+                B.Panel(B.row(B.named(B.pair(B.pic("dice")), r"assigned", size=40), B.named(B.pair(B.pic("hand")), r"taken", size=40), buff=0.9), r"one is random; the other is chosen"),
+                B.Panel(B.pair(B.pic("two_paths"), D.scales(), h=2.6, w=3.6, buff=0.7), r"two analyses, two different questions"),
+            ])
         self.clear_scene()
 
     def types(self):
@@ -149,16 +146,6 @@ class Noncompliance(StatsScene):
         self.clear_scene()
 
     def assumptions(self):
-        heading = label(r"Four assumptions identify the complier effect", font_size=36).move_to([0, 3.3, 0])
-        if heading.width > 12.5:
-            heading.width = 12.5
-        self.add(heading)
-        rows = fit_rows(VGroup(
-            label(r"1. \ $Z$ randomized", font_size=26, color=BANDC),
-            label(r"2. \ exclusion: \ $Z$ affects $Y$ only through $D$ \ (blinding helps)", font_size=26, color=TAUC),
-            label(r"3. \ monotonicity: \ no defiers", font_size=26, color=TAUC),
-            label(r"4. \ a first stage: \ $\pi_c > 0$; \ weak if small (Part 37)", font_size=26, color=GREY_A),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The derivation used four assumptions. The assignment is randomized, which the trial "
             "guarantees. <bookmark mark='b'/> Exclusion: being assigned the drug changes the outcome only through taking "
@@ -166,9 +153,12 @@ class Noncompliance(StatsScene):
             "their assignment. <bookmark mark='d'/> And there must be some compliers; when there are few, the ratio becomes "
             "unstable, the weak-instrument problem of Part 37."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.coin(), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"1. assignment is a coin toss"),
+                B.Panel(B.then(B.pair(B.pic("envelope")), B.pair(D.capsule()), B.pair(B.pic("heart"))), r"2. it works only through the drug"),
+                B.Panel(B.pair(B.crossed(B.pic("swap")), B.people(1, "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"3. nobody does the opposite"),
+                B.Panel(B.pair(B.people(9, "#B79CFF", cols=5, lit=range(3)), h=3.2, w=6.0), r"4. enough people do as they're told"),
+            ])
         self.clear_scene()
 
     def board(self):

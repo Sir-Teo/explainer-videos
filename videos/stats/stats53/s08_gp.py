@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats53.common import *  # noqa: F403
@@ -162,17 +165,14 @@ class GaussianProcess(StatsScene):
         self.clear_scene()
 
     def examples(self):
-        rows = fit_rows(VGroup(
-            label(r"the same theory covers:", font_size=28, color=GREY_A),
-            label(r"squared-exponential kernels: \ analytic paths, \ rates only logarithmic unless rescaled", font_size=26, color=BADC),
-            label(r"rescaling the length scale with $n$: \ any rate, \ if you know $\beta$", font_size=26, color=PRIORC),
-            label(r"a random length scale: \ adaptation to all $\beta$ at once (van der Vaart \& van Zanten 2009)", font_size=26, color=GOODC),
-            label(r"in practice: \ the length scale is estimated, \ the subject of the next chapter", font_size=26, color=BALLC),
-        ), 12.4, 0.55, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The same theory covers the popular kernels. <bookmark mark='b'/> The squared-exponential kernel has analytic sample paths, so with a fixed length scale its uniform rates over certain finite-smoothness classes can be only logarithmic. Some particular truths are learned faster. <bookmark mark='c'/> Shrinking the length scale with n can restore the appropriate near-minimax polynomial rate, if you know the truth's smoothness. <bookmark mark='d'/> Van der Vaart and van Zanten showed in 2009 that putting a prior on the length scale can adapt over the smoothness range covered by the hyperprior and theorem, typically with logarithmic factors. <bookmark mark='e'/> And in practice the length scale is usually estimated from the data, which is the empirical Bayes of the next chapter."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("wave"), B.pic("options"), h=2.6, w=3.6, buff=0.7), r"the popular kernels"),
+                B.Panel(B.pair(B.pic("sphere"), B.pic("hourglass"), h=2.6, w=3.6, buff=0.7), r"the smoothest one can learn very slowly"),
+                B.Panel(B.pair(B.pic("shrink"), B.pic("bolt"), h=2.6, w=3.6, buff=0.7), r"shrink its scale as data grow: fast again"),
+                B.Panel(B.pair(B.pic("dice"), B.pic("ruler"), h=2.6, w=3.6, buff=0.7), r"or put a prior on the scale"),
+                B.Panel(B.pair(D.magnifier(), B.pic("ruler"), h=2.6, w=3.6, buff=0.7), r"in practice: estimate it"),
+            ])
         self.clear_scene()

@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats32.common import *  # noqa: F403
@@ -287,12 +289,6 @@ class Compressed(StatsScene):
         self.clear_scene()
 
     def noise(self):
-        rows = fit_rows(VGroup(
-            label(r"with noise, \ exact recovery becomes stable recovery: \ error $\propto$ noise", font_size=26),
-            label(r"the lasso is basis pursuit's noisy cousin: \ $\min \tfrac12\|y - Ax\|^2 + \lambda\|x\|_1$", font_size=26, color=LASSO),
-            label(r"in statistics we don't choose $X$: \ RIP becomes restricted eigenvalue conditions", font_size=26, color=GREY_A),
-            label(r"Part 52 proves the lasso's oracle inequality under them", font_size=26, color=SPIKE),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Real measurements are noisy, and then exact recovery becomes stable recovery: the error is "
             "proportional to the noise. <bookmark mark='b'/> The lasso is the natural noisy version of basis pursuit. "
@@ -301,7 +297,10 @@ class Compressed(StatsScene):
             "conditions. <bookmark mark='d'/> Under them, Part 52 proves that the lasso estimates s coefficients from n "
             "observations with error of order s log p over n, the oracle inequality."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("wave"), B.pic("target"), h=2.6, w=3.6, buff=0.7), r"with noise: close, as close as the noise allows"),
+                B.Panel(B.pair(B.pic("two_docs"), B.pic("wave"), h=2.6, w=3.6, buff=0.7), r"the lasso is basis pursuit for noisy data"),
+                B.Panel(B.pair(B.pic("matrix"), B.crossed(B.pic("hand")), h=2.6, w=3.6, buff=0.7), r"in statistics nobody hands us a random design"),
+                B.Panel(B.pair(B.pic("seal"), B.say_(r"$\frac{s \log p}{n}$", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"Part 52 proves how close"),
+            ])
         self.clear_scene()

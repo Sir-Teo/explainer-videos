@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats27.common import *  # noqa: F403
@@ -152,12 +155,6 @@ class Gibbs(StatsScene):
         self.clear_scene()
 
     def limits(self):
-        rows = fit_rows(VGroup(
-            label(r"BUGS (1989): \ Gibbs for any conjugate graphical model", font_size=24, color=SAMPLER),
-            label(r"Metropolis-within-Gibbs for the pieces that are not conjugate", font_size=24),
-            label(r"slow when parameters are strongly dependent", font_size=24, color=RES),
-            label(r"the eight schools: \ $\theta \mid \tau$ and $\tau \mid \theta$ lock each other near $\tau = 0$", font_size=24, color=RES),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The BUGS project, from 1989, automated this: describe a graphical model, and the software "
             "derives and samples every conditional. <bookmark mark='b'/> Pieces that aren't conjugate get Metropolis steps "
@@ -165,9 +162,12 @@ class Gibbs(StatsScene):
             "the eight schools, when tau is small the effects are pinned near mu, and when the effects are close together "
             "tau stays small: each conditional traps the other, the geometry chapter seven returns to."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("bug"), B.pic("causal_graph"), D.laptop(), h=2.2, w=3.0, buff=0.6), r"BUGS, 1989: draw the graph, press run"),
+                B.Panel(B.pair(B.pic("puzzle"), B.pic("random_walk"), h=2.6, w=3.6, buff=0.7), r"awkward pieces get a Metropolis step"),
+                B.Panel(B.pair(B.pic("links"), B.pic("hourglass"), h=2.6, w=3.6, buff=0.7), r"parameters tied together: slow"),
+                B.Panel(B.pair(B.pic("lock"), B.say_(r"$\theta \leftrightarrow \tau$", "#B79CFF"), B.pic("lock"), h=2.2, w=3.0, buff=0.6), r"the eight schools: each traps the other"),
+            ])
         self.clear_scene()
 
     def blocking(self):

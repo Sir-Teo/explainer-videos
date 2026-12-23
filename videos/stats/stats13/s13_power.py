@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats13.common import *  # noqa: F403
@@ -236,14 +239,6 @@ class Power(StatsScene):
         self.clear_scene()
 
     def planning(self):
-        rows = fit_rows(VGroup(
-            label(r"a power calculation needs the effect worth detecting, \ and $\sigma$", font_size=26),
-            label(r"$\sigma$ comes from a pilot or past trials, \ and is itself uncertain: \ plan for a range", font_size=24),
-            label(r"the effect should be the smallest that matters, \ not the one you hope for", font_size=24, color=OBS),
-            label(r"``post hoc power'' from the observed effect is a function of the $p$-value: \ it adds nothing", font_size=24, color=RES),
-            label(r"design reduces $\sigma$; \ only the budget increases $n$", font_size=26, color=OBS),
-        ), 12.4, 0.46, [0, 0, 0])
-        intro = label('Plan for the smallest effect worth detecting', font_size=36)
         with self.voiceover(
             "Some practical rules. <bookmark mark='a'/> A power calculation needs two inputs: the effect worth detecting, and "
             "the noise. <bookmark mark='b'/> The noise comes from a pilot study or past trials, and it's uncertain itself, so "
@@ -253,10 +248,12 @@ class Power(StatsScene):
             "that number is just a transformation of the p-value, and tells you nothing new. <bookmark mark='e'/> Finally, "
             "remember the trade: design reduces sigma, and only money increases n."
         ) as vo:
-            self.play(FadeIn(intro))
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                if k == 0:
-                    self.play(FadeOut(intro), run_time=0.25)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pic("clipboard"), r"some practical rules"),
+                B.Panel(B.pair(B.pic("target"), B.pic("wave"), h=2.6, w=3.6, buff=0.7), r"two inputs: the effect, and the noise"),
+                B.Panel(B.pair(D.flask(), B.pic("ruler"), h=2.6, w=3.6, buff=0.7), r"noise comes from a pilot: plan for a range"),
+                B.Panel(B.pair(B.pic("target"), B.crossed(B.pic("crystal")), h=2.6, w=3.6, buff=0.7), r"the smallest effect that matters, not the hoped-for one"),
+                B.Panel(B.pair(B.crossed(B.pic("repeat")), B.say_(r"$p$", "#FF9F43"), h=2.6, w=3.6, buff=0.7), r"don't compute power afterwards: it's just $p$ again"),
+                B.Panel(B.row(B.named(B.pair(B.pic("lever")), r"design cuts $\sigma$", size=40), B.named(B.pair(B.pic("coins_up")), r"money buys $n$", size=40), buff=0.9), r"the trade"),
+            ])
         self.clear_scene()

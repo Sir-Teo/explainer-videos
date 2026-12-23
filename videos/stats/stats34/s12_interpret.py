@@ -146,12 +146,6 @@ class Interpret(StatsScene):
         self.clear_scene()
 
     def extrapolate(self):
-        rows = fit_rows(VGroup(
-            label(r"permuting $x_1$ alone creates cases with $x_1 = 0.9$ and its twin $= 0.1$", font_size=26),
-            label(r"such mismatched pairs are extremely rare under this design", font_size=26, color=MISSC),
-            label(r"permutation importance measures the model's behaviour off the data", font_size=26, color=CALC),
-            label(r"Hooker, \ Mentch \& Zhou (2021): \ `permute-and-predict' forces extrapolation", font_size=26, color=GREY_A),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Why does permutation give the twin so much credit? Scrambling x one alone creates "
             "artificial cases in which x one is point nine and its twin point one. <bookmark mark='b'/> Such cases "
@@ -162,9 +156,12 @@ class Interpret(StatsScene):
             " stop permuting features. Partial dependence plots extrapolate in exactly the same way when features are"
             " correlated."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("shuffle"), B.say_(r"0.9", "#5AC8FA"), B.say_(r"0.1", "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"shuffling one twin makes impossible pairs"),
+                B.Panel(B.pair(B.say_(r"$\approx 0$", "#FF7A7A"), B.pic("dice"), h=2.6, w=3.6, buff=0.7), r"almost never seen, so the forest just guesses"),
+                B.Panel(B.pair(B.pic("robot_head"), B.crossed(B.pic("world")), h=2.6, w=3.6, buff=0.7), r"it describes the model, not the world"),
+                B.Panel(B.pair(B.crossed(B.pic("shuffle")), B.pic("megaphone"), h=2.6, w=3.6, buff=0.7), r"2021: ``please stop permuting features''"),
+            ])
         self.clear_scene()
 
     def loco(self):
@@ -293,17 +290,14 @@ class Interpret(StatsScene):
         self.clear_scene()
 
     def lesson(self):
-        rows = fit_rows(VGroup(
-            label(r"and none of them is causal", font_size=28, color=MISSC),
-            label(r"`the model uses $x_j$' \ $\neq$ \ `changing $x_j$ changes $y$'", font_size=28),
-            label(r"next: \ the outro, \ and a model that told doctors asthma protects you", font_size=26, color=CALC),
-        ), 12.4, 0.6, [0, 0.4, 0])
         with self.voiceover(
             "<bookmark mark='a'/> And none of them is causal. <bookmark mark='b'/> That the model leans on a feature does "
             "not mean that changing the feature would change the outcome. <bookmark mark='c'/> The outro tells the story of "
             "a model that concluded asthma protects you from dying of pneumonia, and was right about the data."
         ) as vo:
-            for k, m_ in enumerate("abc"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.pair(B.crossed(B.pic("causal_graph")), h=3.2, w=6.0), r"none of this is causal"),
+                B.Panel(B.pair(B.pic("robot_head"), B.say_(r"$x$", "#FF7A7A"), B.crossed(B.pic("lever")), h=2.2, w=3.0, buff=0.6), r"leaning on it isn't the same as moving it"),
+                B.Panel(B.pair(D.stethoscope(), B.pic("shield_check"), B.say_("?", "#4CD98A"), h=2.2, w=3.0, buff=0.6), r"asthma ``protects'' you: the outro"),
+            ])
         self.clear_scene()

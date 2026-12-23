@@ -79,13 +79,6 @@ class Hook(StatsScene):
         self.clear_scene()
 
     def unrelated(self):
-        rows = fit_rows(VGroup(
-            label(r"$\theta_1$: \ the price of tea in Leeds; \ $\theta_2$: \ a hitter's average; \ $\theta_3$: \ a star's brightness", font_size=26),
-            label(r"measure each once, \ with unit noise", font_size=26, color=GREY_A),
-            label(r"the combined estimate shrinks all three \ toward 0, \ by a common factor", font_size=26, color=JSC),
-            label(r"its \emph{total} squared error is smaller on average, \ for every $(\theta_1, \theta_2, \theta_3)$", font_size=26, color=S.ACCENT),
-            label(r"no single coordinate is guaranteed to improve", font_size=26, color=INADC),
-        ), 12.4, 0.55, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> What made the result so hard to accept is that the coordinates need have nothing to"
             " do with each other: the price of tea in Leeds, a hitter's batting average, the brightness of a star. "
@@ -96,9 +89,13 @@ class Hook(StatsScene):
             "mark='e'/> The catch, which we will make precise, is that the guarantee is for the total; no single "
             "coordinate is promised an improvement."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("teacup"), B.pic("baseball"), B.pic("star"), h=2.2, w=3.0, buff=0.6), r"tea in Leeds, a batter, a star"),
+                B.Panel(B.pair(B.pic("ruler"), B.pic("ruler"), B.pic("ruler"), h=2.2, w=3.0, buff=0.6), r"measure each once, with the same noise"),
+                B.Panel(B.pic("shrink"), r"shrink all three toward zero, together"),
+                B.Panel(B.pair(D.trophy(), D.scales(), h=2.6, w=3.6, buff=0.7), r"the total error falls, whatever the truth"),
+                B.Panel(B.pair(B.pic("teacup"), B.say_("?", "#FF9F43"), h=2.6, w=3.6, buff=0.7), r"but no single one is promised a gain"),
+            ])
         self.clear_scene()
 
     def question(self):

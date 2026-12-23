@@ -36,13 +36,6 @@ class Sensitivity(StatsScene):
 
     def setup_(self):
         d = load("sens")
-        rows = fit_rows(VGroup(
-            label(r"the World's study again, \ but now doctors also judge an unrecorded frailty", font_size=26),
-            label(r"frail patients are treated more, \ and their pressure is higher anyway", font_size=26, color=MISSC),
-            label(rf"adjusting for the four recorded covariates: \ ${d['est']:.2f}$ \ (SE {d['se']:.2f})", font_size=26, color=Y0C),
-            label(rf"the truth: \ ${d['ate']:.2f}$; \ with frailty measured: \ ${d['est_with_u']:.2f}$", font_size=26, color=TRUEC),
-            label(r"no test can detect this; \ but we can ask how strong a confounder would have to be", font_size=26, color=TAUC),
-        ), 12.4, 0.55, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Return to the World's study, but now let the doctors also judge each patient's frailty, "
             "which no data set records. <bookmark mark='b'/> Frail patients are treated more often, and their pressure would "
@@ -51,10 +44,13 @@ class Sensitivity(StatsScene):
             + "; had frailty been measured, adjusting for it would have given minus " + say(-d["est_with_u"], 1) + ". <bookmark mark='e'/> The observed data alone do not generally identify this hidden-confounding bias. "
             "What we can do is ask how strong an unmeasured confounder would have to be to change the conclusion."
         ) as vo:
-            self.add(obs_tag())
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("eye"), B.pic("heart"), B.crossed(B.pic("clipboard")), h=2.2, w=3.0, buff=0.6), r"the doctors see frailty; no record does"),
+                B.Panel(B.pair(D.capsule(), B.pic("heart"), h=2.6, w=3.6, buff=0.7), r"the frail are treated more, and are sicker anyway"),
+                B.Panel(B.pair(B.say_(rf"$-{-d['est']:.1f}$", "#4CD98A"), B.crossed(B.pic("target")), h=2.6, w=3.6, buff=0.7), r"adjusted for everything recorded"),
+                B.Panel(B.pair(B.pic("target"), B.say_(rf"$-{-d['ate']:.1f}$", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"the truth"),
+                B.Panel(B.pair(B.pic("dumbbell"), B.say_("?", "#FF9F43"), h=2.6, w=3.6, buff=0.7), r"how strong must a hidden cause be?"),
+            ])
         self.clear_scene()
 
     def rosenbaum(self):

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats21.common import *  # noqa: F403
@@ -251,13 +254,6 @@ class LinearProgramming(StatsScene):
         self.clear_scene()
 
     def summary(self):
-        rows = fit_rows(VGroup(
-            label(r"LAD and quantile regression: \ linear programs", font_size=24, color=PATH),
-            label(r"basic optimal fits can interpolate $p$ independent rows; \ alternatives can tie", font_size=24),
-            label(r"robust to outliers in $y$, \ not in $x$ (Part 30)", font_size=24, color=RES),
-            label(r"quantiles describe the whole conditional distribution", font_size=24, color=HIT),
-            label(r"their standard errors: \ the density at the quantile, \ Part 47", font_size=22, color=GREY_A),
-        ), 12.4, 0.5, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> So least absolute deviations and quantile regression are linear programs, <bookmark"
             " mark='b'/> for which a basic optimum can interpolate p independent rows under full-rank regular "
@@ -267,7 +263,11 @@ class LinearProgramming(StatsScene):
             "mark='e'/> Their standard errors involve the density at the quantile, which Part 47's asymptotics will "
             "explain."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pic("polytope"), r"least absolute errors: a linear program"),
+                B.Panel(B.pair(B.pic("straight"), B.pic("pin"), B.pic("pin"), h=2.2, w=3.0, buff=0.6), r"the best line passes through a few points exactly"),
+                B.Panel(B.pair(B.pic("outlier"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"outliers in $y$ hardly move it"),
+                B.Panel(B.pic("fan"), r"quantiles: the whole spread, not just the middle"),
+                B.Panel(B.pair(B.say_("?", "#FF9F43"), D.book(), h=2.6, w=3.6, buff=0.7), r"and the standard errors: Part 47"),
+            ])
         self.clear_scene()
