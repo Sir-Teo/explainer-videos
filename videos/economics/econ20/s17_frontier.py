@@ -85,6 +85,7 @@ class Frontier(VoiceoverScene):
         band = Polygon(*[ax.ax.c2p(x, y) for x, y in zip(xs, hi)], *[ax.ax.c2p(x, y) for x, y in
                                                                      zip(xs[::-1], lo[::-1])],
                        stroke_width=0, fill_color=OUTPUT, fill_opacity=0.2)
+        band.wide_shot = True      # the words say where the band is: keep it whole
         line = path(ax, xs, ys, color=OUTPUT, width=4, smooth=False)
         div = label(r"above zero: \ the rich grew faster", font_size=18, color=LABOUR).move_to(
             ax.ax.c2p(1975, 0.0105))
