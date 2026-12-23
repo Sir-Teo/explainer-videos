@@ -133,7 +133,8 @@ demand supply practice predictor predictors predicted predicts judge judged judg
 line regression impossible weight weights rate rates efficient pitch match matching file files team teams review core source fail fails home play
 """.split())
 # drawings that are graphs or carry a number themselves: between real axes a viewer would take them for the data
-PLOTTED = set("""bars_cell bars_two bell bell_shift boxplot bump_dent bumps coins_up contour crash curves_race cycle_wave decay diff_in_diff dip
+PLOTTED = set("""betting blow_up conformal fan forest monopoly spaghetti sparse straight towers transport wedge
+bars_cell bars_two bell bell_shift boxplot bump_dent bumps coins_up contour crash curves_race cycle_wave decay diff_in_diff dip
 double_descent ecdf edgeworth ellipse_cloud field_plots floor_line funnel growth_line heights hist hockey hues impulse intervals item_curves km_steps
 laffer likelihood logistic lorenz outage outcomes outlier payoff phillips plateau prospect random_walk rejection reversal river scatter scissors
 separator shock shrink skew spectrum spike spikes steps tangent trojan two_humps two_trends u_curve wave waves_match fifteen
