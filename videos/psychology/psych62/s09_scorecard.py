@@ -41,9 +41,9 @@ class Scorecard(VoiceoverScene):
         d = load("failures")
         head = heading(r"The two failures, \ drawn")
         sizes = np.asarray(d["sizes"], dtype=float)
-        A1 = axes([0, 34], [400, 1800], x_length=4.4, y_length=2.2, xticks=[4, 8, 16, 32], yticks=[500, 1000, 1500],
+        A1 = axes([0, 34], [400, 1800], x_length=4.4, y_length=1.85, xticks=[4, 8, 16, 32], yticks=[500, 1000, 1500],
                   xfmt=lambda v: f"{v:.0f}", yfmt=lambda v: f"{v:.0f}", xlabel=r"items in the display",
-                  ylabel=r"ms", center=[-4.0, 1.45, 0], font_size=11)
+                  ylabel=r"ms", center=[-4.0, 1.65, 0], font_size=11)
         lines = VGroup()
         tags = VGroup()
         for key, col, name, ty in (("feature", GOOD, r"feature", 1400),
@@ -54,9 +54,9 @@ class Scorecard(VoiceoverScene):
             tags.add(label(name, font_size=13, color=col).move_to(A1.ax.c2p(2, ty), aligned_edge=LEFT))
         spc = np.asarray(d["spc"])
         pos = np.arange(1, len(spc) + 1)
-        A2 = axes([0, 17], [0, 1.0], x_length=4.4, y_length=2.2, xticks=[1, 4, 8, 12, 16], yticks=[0, 0.5, 1.0],
+        A2 = axes([0, 17], [0, 1.0], x_length=4.4, y_length=1.85, xticks=[1, 4, 8, 12, 16], yticks=[0, 0.5, 1.0],
                   xfmt=lambda v: f"{v:.0f}", yfmt=lambda v: f"{v:g}", xlabel=r"position in the list",
-                  ylabel=r"recalled", center=[-4.0, -1.65, 0], font_size=11)
+                  ylabel=r"recalled", center=[-4.0, -1.75, 0], font_size=11)
         sp = VGroup(curve(A2.ax, pos, spc, PERSON, stroke_width=3), scatter(A2.ax, pos, spc, PERSON, radius=0.05))
         ratio = (d["absent"][-1] - d["absent"][0]) / (d["present"][-1] - d["present"][0])
         rows = rows_of([

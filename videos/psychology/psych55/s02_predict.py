@@ -31,7 +31,7 @@ class Predict(VoiceoverScene):
             (r"on the course site: \ rank five interventions from a gym megastudy, \ before seeing the results", WHITE),
             (r"then your ranking against the outcome, \ and against experts' forecasts", MODEL),
             (r"the descriptions are simplified versions of the kinds of arms tested", YOU),
-        ], 4.2, 19, 0.36).move_to([4.6, -0.3, 0])
+        ], 4.0, 19, 0.36).move_to([4.2, -0.3, 0])
         with self.voiceover(
             "First, a bet. <bookmark mark='a'/> On the course site you'll rank five interventions to get people to the "
             "gym: a text reminder before each planned workout, bonus points for coming back after a missed one, a "

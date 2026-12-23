@@ -27,12 +27,12 @@ class Selection(VoiceoverScene):
         d = load("science")
         head = heading(r"Two hundred generations, \ two rules")
         g = np.arange(1, len(d["pos_fdr"]) + 1)
-        A1 = axes([0, 200], [0, 100], x_length=4.4, y_length=2.2, xticks=[0, 100, 200], yticks=[0, 50, 100],
+        A1 = axes([0, 200], [0, 100], x_length=4.4, y_length=2.0, xticks=[0, 100, 200], yticks=[0, 50, 100],
                   xfmt=lambda v: f"{v:.0f}", yfmt=lambda v: f"{v:.0f}", ylabel=r"mean effort",
-                  center=[-4.0, 1.5, 0], font_size=11)
-        A2 = axes([0, 200], [0, 1.0], x_length=4.4, y_length=2.2, xticks=[0, 100, 200], yticks=[0, 0.5, 1.0],
+                  center=[-4.0, 1.7, 0], font_size=11)
+        A2 = axes([0, 200], [0, 1.0], x_length=4.4, y_length=2.0, xticks=[0, 100, 200], yticks=[0, 0.5, 1.0],
                   xfmt=lambda v: f"{v:.0f}", yfmt=lambda v: f"{v:g}", xlabel=r"generations",
-                  ylabel=r"false share of positives", center=[-4.0, -1.5, 0], font_size=11)
+                  ylabel=r"false share of positives", center=[-4.0, -1.6, 0], font_size=11)
         e1 = curve(A1.ax, g, d["pos_effort"], AUTH, stroke_width=3)
         e2 = curve(A1.ax, g, d["reg_effort"], GOOD, stroke_width=3)
         sm = lambda v: np.convolve(v, np.ones(9) / 9, mode="same")

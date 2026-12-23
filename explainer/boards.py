@@ -19,7 +19,7 @@ from explainer.psychology.viz import card_picture, shrink_to
 
 __all__ = ["board_section", "picture"]
 
-SIGNS = {">": None, "<>": None, "=": "$=$", "+": "$+$", "?": "?", "/=": r"$\neq$", "<": "$<$", ">>": "$>$", "or": "or", "vs": "vs"}
+SIGNS = {">": None, "<>": None, "=": "$=$", "+": "$+$", "?": "?", "/=": r"$\neq$", "<": "$<$", "<<": "$<$", ">>": "$>$", "or": "or", "vs": "vs"}
 
 
 def _part(word: str):
@@ -58,11 +58,12 @@ def _part(word: str):
 
 def picture(spec: str):
     """The picture ``spec`` describes: names of drawings (as on the cards of :func:`explainer.psychology.viz.point_cards`),
-    numbers and signs, set in a row.  ``>`` is an arrow, ``= + ? /= < >> or vs`` are signs, ``!name`` is crossed out, ``name*3``
+    numbers and signs, set in a row.  ``>`` is an arrow, ``= + ? /= < << >> or vs`` (``<<`` is ``<`` too) are signs, ``!name`` is crossed out, ``name*3``
     comes three times, ``p10/3`` is ten people with three lit, ``pie:66`` is a share, ``bar:11%/7%`` bars with their numbers."""
     parts = [_part(w) for w in spec.split()]
-    if len(parts) == 1:
-        return parts[0][0]
+    if len(parts) == 1:             # alone on its panel, so as large as a panel takes; a number no more than twice its size
+        m = parts[0][0]
+        return m.scale(max(1.0, min(5.5 / m.width, 3.2 / m.height, 2.0)))
     things = sum(1 for _, sign in parts if not sign)
     w, h = {1: (5.0, 3.2), 2: (3.6, 2.8), 3: (2.9, 2.4)}.get(things, (2.3, 2.0))
     return B.row(*[shrink_to(m, 1.3, 1.3) if sign else shrink_to(m, w, h) for m, sign in parts], buff=0.55)

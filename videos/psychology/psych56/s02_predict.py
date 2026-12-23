@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from videos.psychology.psych56.common import *  # noqa: F403
 
 QUESTIONS = [
@@ -19,9 +20,9 @@ class Predict(VoiceoverScene):
     def lineup(self):
         d = load("onyou")
         stage = demo_stage(13.2, 6.0, center=[0, -0.3, 0])
-        faces = VGroup(*[VGroup(Circle(0.42, color=GREY_B, stroke_width=3),
-                                label(str(k + 1), font_size=20, color=GREY_A).shift(DOWN * 0.7)) for k in range(6)])
-        faces.arrange(RIGHT, buff=0.35).move_to([-2.4, 0.8, 0])
+        faces = VGroup(*[VGroup(B.resize(B.pic("face"), 0.5), label(str(k + 1), font_size=26, color=GREY_A)).arrange(DOWN, buff=0.12)
+                         for k in range(6)])
+        faces.arrange_in_grid(2, 3, buff=(0.45, 0.35)).move_to([-3.5, -0.4, 0])
         rows = rows_of([
             (r"on the course site: \ a short staged event, \ then a six-person line-up, \ and your confidence", WHITE),
             (rf"Psyche's witnesses, \ culprit present: \ {100 * d['present_culprit']:.0f}\% pick the culprit, \ "

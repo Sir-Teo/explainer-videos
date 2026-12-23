@@ -41,9 +41,9 @@ class Discovery(VoiceoverScene):
         head = heading(r"Adaptive against fixed, \ in Psyche")
         lags = np.asarray(d["lags"])
         tt = np.linspace(0, 60, 121)
-        A1 = axes([0, 60], [0, 1.0], x_length=4.4, y_length=2.1, xticks=[0, 20, 40, 60], yticks=[0, 0.5, 1.0],
+        A1 = axes([0, 60], [0, 1.0], x_length=4.4, y_length=1.85, xticks=[0, 20, 40, 60], yticks=[0, 0.5, 1.0],
                   xfmt=lambda v: f"{v:.0f}", yfmt=lambda v: f"{v:g}", xlabel=r"delay", ylabel=r"recall",
-                  center=[-4.0, 1.45, 0], font_size=11)
+                  center=[-4.0, 1.65, 0], font_size=11)
         pw = curve(A1.ax, tt, 0.95 * (1 + tt) ** -0.45, MODEL, stroke_width=3)
         ex = curve(A1.ax, tt, 0.95 * np.exp(-0.08 * tt), PERSON, stroke_width=3)
         k1 = label(r"power law", font_size=15, color=MODEL).move_to(A1.ax.c2p(30, 0.92), aligned_edge=LEFT)
@@ -51,9 +51,9 @@ class Discovery(VoiceoverScene):
         ticks = VGroup(*[Line(A1.ax.c2p(x, 0), A1.ax.c2p(x, 0.06), color=GREY_B, stroke_width=2) for x in lags])
         n = len(d["median_fixed"])
         g = np.arange(n)
-        A2 = axes([0, n - 1], [0.5, 1.0], x_length=4.4, y_length=2.1, xticks=[0, 20, 40, 60, 80],
-                  yticks=[0.5, 0.75, 1.0], xfmt=lambda v: f"{v:.0f}", yfmt=lambda v: f"{v:g}",
-                  xlabel=r"tests", ylabel=r"P(power law)", center=[-4.0, -1.6, 0], font_size=11)
+        A2 = axes([0, n - 1], [0.3, 1.0], x_length=4.4, y_length=1.85, xticks=[0, 20, 40, 60, 80],
+                  yticks=[0.4, 0.6, 0.8, 1.0], xfmt=lambda v: f"{v:.0f}", yfmt=lambda v: f"{v:g}",
+                  xlabel=r"tests", ylabel=r"P(power law)", center=[-4.0, -1.75, 0], font_size=11)
         target = DashedLine(A2.ax.c2p(0, 0.95), A2.ax.c2p(n - 1, 0.95), color=GREY_B, stroke_width=1.5)
         fx = curve(A2.ax, g, d["median_fixed"], AUTH, stroke_width=3)
         ad = curve(A2.ax, g, d["median_adaptive"], GOOD, stroke_width=3)
