@@ -170,6 +170,10 @@ class Aversion(VoiceoverScene):
             LEFT * 0.9)
         l2 = label(r"CRRA: \ $x^{1-\gamma}/(1-\gamma)$", font_size=21, color=UTIL).next_to(ax.ax.c2p(400, cr[-1]), UP,
                                                                                            buff=0.12).shift(LEFT * 1.4)
+        prem = float(np.interp(120, ws, ca))
+        ana = VGroup(DashedLine(ax.ax.c2p(120, 0), ax.ax.c2p(120, prem), color=GREY_B, stroke_width=2),
+                     Dot(ax.ax.c2p(120, prem), radius=0.1, color=WHITE),
+                     label(r"Ana, \ at \$120", font_size=22).next_to(ax.ax.c2p(120, prem), UR, buff=0.12))
         side = VGroup(
             label(r"both set to Ana's aversion at \$120", font_size=24, color=GREY_A),
             flush(r"constant absolute aversion: \\ the same premium at any wealth", font_size=24, color=FAN),
@@ -192,7 +196,7 @@ class Aversion(VoiceoverScene):
         ) as vo:
             self.play(FadeIn(ax), FadeIn(side[0]))
             vo.wait_until("a")
-            self.play(Indicate(side[0], color=WHITE, scale_factor=1.02))
+            self.play(Create(ana[0]), FadeIn(ana[1:], scale=1.3))
             vo.wait_until("b")
             self.play(Create(c1), FadeIn(l1), FadeIn(side[1]))
             vo.wait_until("c")

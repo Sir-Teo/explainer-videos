@@ -34180,7 +34180,9 @@
   "with the game": "有游戏时",
   "without it": "没有游戏时",
   "sum of the item variances": "各题方差之和",
-  "variance of the total": "总分的方差"
+  "variance of the total": "总分的方差",
+  "a hit: \\\\ $+0.34$": "命中： \\\\ $+0.34$",
+  "a miss: \\\\ $-0.51$": "脱靶： \\\\ $-0.51$"
  },
  "patterns": []
 }

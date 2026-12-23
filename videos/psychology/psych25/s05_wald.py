@@ -32,6 +32,11 @@ class Wald(VoiceoverScene):
         ll = label(r"accept $p = 0.5$", font_size=17, color=BOUND).next_to(lo, DOWN, buff=0.05).align_to(lo, RIGHT)
         walk = VMobject(color=EVIDENCE, stroke_width=3).set_points_as_corners(
             [A.ax.c2p(k, float(v)) for k, v in enumerate(path)])
+        # the two steps a shot can take, drawn at four times their size until the run itself is drawn
+        steps = VGroup(*[VGroup(Arrow(A.ax.c2p(12, 0), A.ax.c2p(20, 4 * v), buff=0, color=c, stroke_width=6),
+                                label(t, font_size=26, color=c).next_to(A.ax.c2p(20, 4 * v), RIGHT, buff=0.15))
+                         for v, c, t in ((float(np.log(1.4)), MODEL, r"a hit: \ $+0.34$"),
+                                         (float(np.log(0.6)), LOST, r"a miss: \ $-0.51$"))])
         stop = Dot(A.ax.c2p(n, float(path[-1])), radius=0.09, color=MODEL)
         sl = label(rf"stop at shot {n}", font_size=18, color=MODEL).next_to(stop, RIGHT, buff=0.15).shift(DOWN * 0.35)
         eqs = VGroup(
@@ -64,10 +69,12 @@ class Wald(VoiceoverScene):
             vo.wait_until("a")
             self.play(FadeIn(rows[0]))
             vo.wait_until("b")
-            self.play(Write(eqs[0]), Write(eqs[1]), FadeIn(rows[1]))
+            self.play(Write(eqs[0]), Write(eqs[1]), FadeIn(rows[1]),
+                      LaggedStart(*[AnimationGroup(GrowArrow(s[0]), FadeIn(s[1])) for s in steps], lag_ratio=0.6))
             vo.wait_until("c")
             self.play(Write(eqs[2]), Create(up), Create(lo), FadeIn(ul), FadeIn(ll))
             vo.wait_until("d")
+            self.play(FadeOut(steps), run_time=0.4)
             self.play(Create(walk), run_time=4, rate_func=linear)
             self.play(FadeIn(stop), FadeIn(sl), FadeIn(rows[2]))
         self.clear_scene()
