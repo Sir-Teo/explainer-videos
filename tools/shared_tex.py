@@ -88,6 +88,7 @@ def _keep_parsed(where: Path, mine: Path) -> None:
     """Keep the outlines read from a typeset line beside its SVG: reading them is the other slow step."""
     import os
     import pickle
+    import zlib
 
     from manim.mobject.svg.svg_mobject import SVGMobject
 
@@ -100,14 +101,14 @@ def _keep_parsed(where: Path, mine: Path) -> None:
         style = repr((sorted(self.svg_default.items()), sorted(self.path_string_config.items())))
         kept = where / f"{name.stem}_{hashlib.sha256(style.encode()).hexdigest()[:10]}.pkl"
         try:
-            mobs, groups = pickle.loads(kept.read_bytes())
-        except (OSError, EOFError, pickle.UnpicklingError):
+            mobs, groups = pickle.loads(zlib.decompress(kept.read_bytes()))
+        except (OSError, EOFError, zlib.error, pickle.UnpicklingError):
             read(self)
             mobs, groups = self.submobjects, self.id_to_vgroup_dict
             for m in mobs:
                 m.path_obj = None
             tmp = mine / kept.name
-            tmp.write_bytes(pickle.dumps((mobs, groups), protocol=5))
+            tmp.write_bytes(zlib.compress(pickle.dumps((mobs, groups), protocol=5), 1))
             shutil.copyfile(tmp, f"{kept}.{os.getpid()}")
             os.replace(f"{kept}.{os.getpid()}", kept)
             return self
