@@ -13,7 +13,7 @@ class Pointing(VoiceoverScene):
     def law(self):
         d = load("pointing")
         head = heading(r"Sixteen conditions, \ one line")
-        A = axes([0.5, 6.5], [0, 1.0], x_length=5.6, y_length=3.2, xticks=[1, 2, 3, 4, 5, 6], yticks=[0, 0.5, 1.0],
+        A = axes([0.5, 6.5], [0, 1.5], x_length=5.6, y_length=3.2, xticks=[1, 2, 3, 4, 5, 6], yticks=[0, 0.5, 1.0, 1.5],
                  xfmt=lambda v: f"{v:.0f}", yfmt=lambda v: f"{v:.1f}", xlabel=r"index of difficulty (bits)",
                  ylabel=r"movement time (s)", center=[-3.3, 0.3, 0], font_size=12)
         pts = scatter(A.ax, d["ID"], d["MT"], MODEL, radius=0.07)

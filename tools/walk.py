@@ -16,6 +16,8 @@ and measured.  What is listed, with the seconds it stays on screen:
 * ``cut``: text that runs past the edge of the frame;
 * ``faint``: text on a filled shape of nearly its own brightness;
 * ``struck``: a line or curve drawn through a line of text;
+* ``off``: a line, a curve or some dots of a scatter that run out of the chart they are plotted on;
+* ``lost``: points of a scatter left out because the axes do not reach them;
 * ``empty``: narration over an empty frame;
 * ``still``: nothing at all moves for twenty seconds or more.
 
@@ -63,14 +65,14 @@ def films(names) -> list[str]:
 def look(scene, view) -> list[tuple]:
     """Faults in the frame as it stands: (kind, what, more)."""
     import numpy as np
-    from manim import ValueTracker, VMobject
+    from manim import Axes, Dot, ValueTracker, VMobject
     from matplotlib.path import Path as Path2
 
     from explainer.director import box, is_text
     from explainer.legible import ground, luminance, shade
 
     x0, x1, y0, y1 = view
-    texts, shapes, order = [], [], 0
+    texts, shapes, charts, clouds, order = [], [], [], [], 0
     layers = sorted(scene.mobjects, key=lambda m: getattr(m, "z_index", 0))
 
     def walk(m):
@@ -90,6 +92,11 @@ def look(scene, view) -> list[tuple]:
             line = m.get_stroke_opacity() if m.get_stroke_width() > 0.4 else 0
             if fill > 0.05 or line > 0.3:
                 shapes.append((order, m, box(m), fill, line))
+        if isinstance(m, Axes) and len(m.submobjects) >= 2:
+            a, b = box(m[0]), box(m[1])
+            charts.append((order, (min(a[0], b[0]), max(a[1], b[1]), min(a[2], b[2]), max(a[3], b[3]))))
+        elif len(m.submobjects) >= 5 and all(isinstance(d, Dot) for d in m.submobjects):
+            clouds.append(np.array([d.get_center()[:2] for d in m.submobjects if d.get_fill_opacity() > 0.3]))
         for s in sorted(m.submobjects, key=lambda s: getattr(s, "z_index", 0)):
             walk(s)
 
@@ -178,6 +185,24 @@ def look(scene, view) -> list[tuple]:
                     (pts[:, None, 1] > np.maximum(g[None, :, 2], b[2] + my)) & (pts[:, None, 1] < np.minimum(g[None, :, 3], b[3] - my))).any(0).sum()
             if hits >= max(2, 0.12 * len(g)):
                 out.append(("struck", said, int(hits)))
+    for a0, a1, b0, b1 in {c for _, c in charts}:
+        def beyond(p):          # how far outside the chart each point lies
+            return np.max([a0 - p[:, 0], p[:, 0] - a1, b0 - p[:, 1], p[:, 1] - b1], axis=0)
+
+        for o, m, s, fill, line in shapes:
+            if line <= 0.3 or fill > 0.3 or s[1] - s[0] < 0.15 or s[3] - s[2] < 0.15:
+                continue        # nothing, a filled shape, or a level or upright line: a reference, a leader, an axis
+            if s[1] <= a0 or s[0] >= a1 or s[3] <= b0 or s[2] >= b1 or (s[0] < a0 and s[1] > a1 and s[2] < b0 and s[3] > b1):
+                continue
+            q = m.points[:len(m.points) // 4 * 4].reshape(-1, 4, 3)
+            d = beyond(np.concatenate([(1 - u) * q[:, 0] + u * q[:, 3] for u in (0, 0.2, 0.4, 0.6, 0.8, 1)]))
+            if (d <= 0.02).mean() > 0.3 and d.max() > 0.3:
+                out.append(("off", type(m).__name__, round(float(d.max()), 2)))
+        for c in clouds:
+            if len(c) >= 5:
+                d = beyond(c)
+                if (d <= 0.02).mean() > 0.6 and d.max() > 0.15:
+                    out.append(("off", f"{int((d > 0.15).sum())} of {len(c)} dots", round(float(d.max()), 2)))
     return out
 
 
@@ -228,6 +253,28 @@ def _clips(film: str) -> None:
     ClipStore.load = find
 
 
+def _count_dots(module, got):
+    """A ``scatter(ax, x, y, ...)`` that leaves out what the axes do not reach says so in the report."""
+    import inspect
+
+    import numpy as np
+
+    mod = sys.modules[module]
+    draw = getattr(mod, "scatter", None)
+    if not inspect.isfunction(draw) or list(inspect.signature(draw).parameters)[:1] != ["ax"]:
+        return
+
+    def scatter(ax, x, y, *a, **k):
+        g = draw(ax, x, y, *a, **k)
+        given = int((np.isfinite(np.asarray(x, float)) & np.isfinite(np.asarray(y, float))).sum())
+        if 0 < len(g) < given:
+            f = sys._getframe(1)
+            got["faults"].append(["lost", f"{given - len(g)} of {given} points", 0, f"{Path(f.f_code.co_filename).name}:{f.f_lineno}", 0])
+        return g
+
+    mod.scatter = scatter
+
+
 def _walk(film, module, cls, got):
     import numpy as np
     from manim import config
@@ -237,6 +284,7 @@ def _walk(film, module, cls, got):
     _clips(film)
     config.pixel_width, config.pixel_height, config.frame_rate = 640, 360, 5
     Scene = getattr(importlib.import_module(module), cls)
+    _count_dots(module, got)
     shots = OUT / "frames" / film
     shots.mkdir(parents=True, exist_ok=True)
     seen: dict = {}
@@ -436,7 +484,7 @@ def sheet(film: str, scenes: list[dict], cols: int = 10) -> None:
 
 
 def report(names, kinds=None, limit=40) -> None:
-    order = {"crash": 0, "measure": 0.5, "empty": 1, "clash": 2, "under": 2.5, "over": 2.6, "cut": 3, "faint": 4, "struck": 5, "still": 6}
+    order = {"crash": 0, "measure": 0.5, "empty": 1, "clash": 2, "under": 2.5, "over": 2.6, "cut": 3, "faint": 4, "struck": 5, "off": 5.5, "lost": 5.6, "still": 6}
     rows, n = [], {}
     for film in films(names):
         p = OUT / f"{film}.json"

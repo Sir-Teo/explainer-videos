@@ -19,7 +19,8 @@ class Foraging(VoiceoverScene):
                  xfmt=lambda v: f"{v:.0f}", yfmt=lambda v: f"{v:.0f}", xlabel=r"seconds (travel to the left of 0)",
                  ylabel=r"useful facts found", center=[-3.2, 0.3, 0], font_size=12)
         g = curve(A.ax, d["tt"], d["gain"], GOOD, stroke_width=4)
-        tangent = Line(A.ax.c2p(-tr, 0), A.ax.c2p(120, rate * (120 + tr)), color=PERSON, stroke_width=3)
+        top = min(120.0, 10.8 / rate - tr)  # the tangent stops where the chart does
+        tangent = Line(A.ax.c2p(-tr, 0), A.ax.c2p(top, rate * (top + tr)), color=PERSON, stroke_width=3)
         dot = Dot(A.ax.c2p(t_star, rate * (t_star + tr)), radius=0.09, color=PERSON)
         rows = rows_of([
             (r"Pirolli and Card, \ 1999: \ people looking for information behave like animals foraging for food", WHITE),
