@@ -19,7 +19,7 @@ and measured.  What is listed, with the seconds it stays on screen:
 * ``off``: a line, a curve or some dots of a scatter that run out of the chart they are plotted on;
 * ``lost``: points of a scatter left out because the axes do not reach them;
 * ``low``: a chart whose curves never use half of its height: the axis is wrong for what it shows;
-* ``bare``: axes with nothing plotted in them for twenty seconds or more;
+* ``bare``: axes with nothing plotted in them, and no picture waiting there (``explainer/waiting.py``), for ten seconds or more;
 * ``brief``: a sentence taken away before it can be read;
 * ``empty``: narration over an empty frame;
 * ``still``: nothing at all moves for twenty seconds or more.
@@ -216,11 +216,14 @@ def filled(scene) -> dict:
     from manim import Axes, VMobject
 
     from explainer.director import box, is_text
+    from explainer.waiting import _straight
 
     charts, marks = {}, []
 
     def walk(m):
-        if is_text(m):
+        if is_text(m) or getattr(m, "guest", False):        # a picture that waits in an empty chart is not its curve
+            return
+        if type(m).__name__ in ("DashedLine", "DashedVMobject") and _straight(m):
             return
         if isinstance(m, Axes) and len(m.submobjects) >= 2:
             a, b = box(m[0]), box(m[1])
@@ -361,7 +364,7 @@ def _walk(film, module, cls, got):
             if state["bare"] and not waits:         # is one of them filled now?
                 now = filled(self)
                 state["bare"] = [b for b in state["bare"] if now.get(b[2], 0) is None]
-            for b in state["bare"]:
+            for b in state["bare"] if not getattr(self, "_guest", None) else ():
                 b[0] += dt
             if not waits:
                 state["still"] = 0.0
@@ -496,7 +499,7 @@ def _walk(film, module, cls, got):
     got["headlines"] = [[x["time"], x["headline"]] for x in getattr(s, "shots", ()) if "headline" in x]    # headings
     # that stood alone, and the picture each got (``explainer/headline.py``)
     for up, where, _ in bare.values():
-        if up > 20:
+        if up > 10:
             got["faults"].append(["bare", "a chart with nothing in it", 0, where, round(up, 1)])
     for lo, hi, where, held_for in charts.values():
         if hi < 0.5 or hi - max(lo, 0) < 0.3:       # half the chart or more is never used

@@ -106,8 +106,8 @@ class Roback(VoiceoverScene):
             for k, (nm, key, c) in enumerate(rows):
                 v = d[key]
                 y = 1.3 - 0.85 * k
-                r = Rectangle(width=max(abs(v) * 18, 0.02), height=0.42, stroke_width=0, fill_color=c,
-                              fill_opacity=0.85).move_to(np.array([x0 + 0.4 + v * 9, y, 0]))
+                r = Rectangle(width=max(abs(v) * 16, 0.02), height=0.42, stroke_width=0, fill_color=c,
+                              fill_opacity=0.85).move_to(np.array([x0 + 0.4 + v * 8, y, 0]))
                 g.add(VGroup(label(nm, font_size=16, color=GREY_A).move_to(np.array([x0 - 1.7, y, 0])), r,
                              label(f"{100 * v:+.1f}\\%", font_size=16, color=WHITE).next_to(
                                  r, RIGHT if v >= 0 else LEFT, buff=0.08)))
@@ -115,8 +115,8 @@ class Roback(VoiceoverScene):
                        color=GREY_B, stroke_width=1.5))
             return g
 
-        left = panel(P, -3.5, r"Harbour: \ productivity +10\%", WAGE)
-        right = panel(A, 3.3, r"Lagoon: \ amenity +10\%", AMENITY)
+        left = panel(P, -3.7, r"Harbour: \ productivity +10\%", WAGE)
+        right = panel(A, 3.0, r"Lagoon: \ amenity +10\%", AMENITY)
         foot = label(r"in spatial equilibrium a local boom shows up in rents and people, \ while the gain in "
                      r"welfare spreads across the Island", font_size=18, color=E.ACCENT).to_edge(DOWN, buff=0.45)
         tag = island_tag(corner=DR, font_size=14)

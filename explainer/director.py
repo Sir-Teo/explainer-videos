@@ -25,6 +25,8 @@ chooses the shot for it:
   names, and the camera breathes when there is neither (``explainer/pointing.py``; ``POINT = False`` turns it off);
 * **a heading is never left at the top of an empty frame**: with seconds to go before anything joins it, it stands large
   in the middle, over the picture its words name (``explainer/headline.py``);
+* **a chart does not stand empty while its story is told**: until its first curve arrives, a picture of what is being
+  said stands in it (``explainer/waiting.py``);
 * **words can be read where they land**: dark ink on a pale shape, a halo on a label a line runs behind
   (``explainer/legible.py``);
 * **sources and ``simulated`` tags travel with the camera** in their corner, at the size they were set, and a shot in
@@ -52,7 +54,7 @@ from manim import (DOWN, UP, AnimationGroup, FadeIn, FadeOut, MovingCameraScene,
                    VMobject, Wait, config, rate_functions)
 from manim.animation.animation import prepare_animation
 
-from explainer import headline, legible, pointing, spotlight
+from explainer import headline, legible, pointing, spotlight, waiting
 from explainer.entrances import regroup
 from explainer.voiceover import VoiceoverScene
 
@@ -659,6 +661,12 @@ class Directed:
             return None
         if not anims or all(isinstance(a, Wait) for a in anims):
             return super().play(*anims, **kw)
+        if (going := waiting.leaves(self, anims)) is not None:      # the chart it stood in is being drawn in
+            for k in [k for k in kw if not k.startswith("subcaption")]:
+                v = kw.pop(k)
+                for a in anims:
+                    setattr(a, k, v)
+            anims += (prepare_animation(going),)
         self._file(instead=anims)
         if self._frame() is not None and self.DIRECT and os.environ.get("EXPLAINER_DIRECTOR", "1") != "0":
             legible.tidy(self, [m for m in self._coming(anims) if isinstance(m, VMobject)], is_text, box,
@@ -880,6 +888,8 @@ class Directed:
 
     def wait(self, duration=1.0, *a, **k):
         """Before the next bookmark lands, what was said large is already in its place."""
+        if not a and not k:
+            duration -= waiting.show(self, duration)
         if self._big and duration > self.FILE + 0.6 and not a and not k and self._vo is not None:
             read = duration if self._big_until is None else self._big_until - self.renderer.time
             first = max(0.1, min(duration - self.FILE, read))
@@ -1042,6 +1052,7 @@ class Directed:
         if self._big and any(m in keep for m in self._big[1] + self._big[2]):
             self._file()
         self._big = None
+        waiting.drop(self)
         extra = [prepare_animation(a) for a in extra]
         if not self._is_home() and not any(a.mobject is self._frame() for a in extra):
             extra += self._move(None, kw.get("run_time", 1.0), tags=False)

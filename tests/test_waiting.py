@@ -1,0 +1,109 @@
+"""A chart does not stand empty while its story is told (explainer/waiting.py)."""
+
+from __future__ import annotations
+
+import pytest
+
+pytest.importorskip("manim")
+from manim import LEFT, RIGHT, Axes, Circle, Create, FadeIn, tempconfig  # noqa: E402
+
+from explainer import chapter_art, waiting  # noqa: E402
+from explainer.analysis import label  # noqa: E402
+from explainer.director import DirectedScene  # noqa: E402
+
+SAID = ("In 1949 a man went down to the harbour with a notebook, and asked every fisherman the same two questions about "
+        "his catch and his price. <bookmark mark='a'/> Here is what they told him, plotted one point for each of them.")
+
+
+def film(construct):
+    with tempconfig({"dry_run": True, "disable_caching": True, "frame_rate": 10}):
+        S = type("S", (DirectedScene,), {"construct": construct, "__module__": __name__})
+        s = S(skip_animations=True)
+        s.setup()
+        s.construct()
+        return s
+
+
+@pytest.fixture(autouse=True)
+def silent(monkeypatch):
+    monkeypatch.setenv("EXPLAINER_TTS", "silent")
+    monkeypatch.delenv("EXPLAINER_STILL", raising=False)
+    monkeypatch.setattr(waiting, "_film_of", lambda scene: "econ5")
+    monkeypatch.setattr(waiting, "_chapters", lambda scene, film: "plug")
+
+
+def axes():
+    return Axes([0, 4], [0, 4], x_length=6, y_length=4)
+
+
+def guests(s):
+    return [x["guest"] for x in s.shots if "guest" in x]
+
+
+def test_a_picture_stands_in_an_empty_chart_until_the_curve_comes():
+    seen = {}
+
+    def construct(self):
+        ax = axes()
+        curve = ax.plot(lambda x: x)
+        with self.voiceover(SAID) as vo:
+            self.play(FadeIn(ax))
+            vo.wait_until("a")
+            seen["late"], seen["up"] = vo.elapsed() - vo.mark_time("a"), self._guest[0]
+            self.play(Create(curve))
+            seen["after"] = list(self.mobjects)
+
+    s = film(construct)
+    assert guests(s) == ["fish"]
+    assert abs(seen["late"]) < 0.25
+    assert seen["up"] not in seen["after"] and s._guest is None
+
+
+@pytest.mark.parametrize("beside", [lambda: Circle(1).shift(4 * RIGHT), lambda: axes().plot(lambda x: x)])
+def test_not_beside_a_drawing_nor_in_a_chart_that_has_a_curve(beside):
+    def construct(self):
+        ax = axes()
+        with self.voiceover(SAID) as vo:
+            self.play(FadeIn(ax.shift(2 * LEFT)), FadeIn(beside()))
+            vo.wait_until("a")
+
+    assert guests(film(construct)) == []
+
+
+def test_words_beside_the_chart_do_not_send_it_away():
+    seen = {}
+
+    def construct(self):
+        ax = axes().shift(3 * LEFT)
+        with self.voiceover(SAID) as vo:
+            self.play(FadeIn(ax))
+            self.wait(4)
+            self.play(FadeIn(label("the harbour", font_size=34).move_to(4 * RIGHT)))
+            seen["up"] = self._guest is not None
+            vo.wait_until("a")
+
+    film(construct)
+    assert seen["up"]
+
+
+def test_it_goes_with_the_frame():
+    def construct(self):
+        with self.voiceover(SAID):
+            self.play(FadeIn(axes()))
+        assert self._guest is not None
+        self.clear_scene()
+        assert self._guest is None and not [m for m in self.mobjects if getattr(m, "guest", False)]
+
+    film(construct)
+
+
+def test_what_is_said_is_named_in_order_and_surnames_are_not():
+    assert waiting.named("econ5", "Miss Baker asked each household what the fish cost it in dollars.") == ["D.house", "fish", "coins_up"]
+    assert waiting.named("psych25", "Jan Drugowitsch showed that it falls.") == []
+    assert waiting.named("econ60", "An airline books more seats than it has.") == ["D.plane"]
+
+
+def test_every_picture_named_exists():
+    lines = [ln.rsplit(" = ", 1)[1].strip() for ln in waiting.THINGS.strip().splitlines()]
+    assert [v for v in lines if not chapter_art._exists(v.removeprefix("D."))] == []
+    assert not [v for v in lines if v.startswith("D.") and not hasattr(__import__("explainer.industry.draw", fromlist=["x"]), v[2:])]
