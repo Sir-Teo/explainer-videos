@@ -42,7 +42,7 @@ def departments(n: int = 80, seed: int = 80) -> VGroup:
     for k in range(n):
         a = TAU * k / n + rng.uniform(-0.03, 0.03)
         r = rng.uniform(2.2, 3.35)
-        p = np.array([1.75 * r * np.cos(a), 1.08 * r * np.sin(a), 0])
+        p = np.array([1.75 * r * np.cos(a), (1.08 if np.sin(a) > 0 else 0.78) * r * np.sin(a), 0])     # room for the words below
         d = Dot(p, radius=0.045, color=GREY_B)
         road = Line(p, p * 0.24, color=GREY_D, stroke_width=1.2)
         dots.add(d)
@@ -72,7 +72,7 @@ class Hook(VoiceoverScene):
         where.arrange(DOWN, aligned_edge=LEFT, buff=0.12).to_corner(UL, buff=0.45)
         ring = departments()
         quote = quote_card(b["million"] + r" \dots \ " + b["sleeping"], r"Fr\'ed\'eric Bastiat, \emph{Economic "
-                           r"Sophisms} (1845)", width=8.6, font_size=28).to_edge(DOWN, buff=0.35)
+                           r"Sophisms} (1845)", width=8.6, font_size=28).to_edge(DOWN, buff=0.75)
         src = published_tag(tables.BASTIAT_1845.tag, corner=DR, font_size=18)
         with self.voiceover(
             "In the 1840s, a French economist named Frédéric Bastiat came to Paris for a visit, and found himself "
@@ -88,14 +88,14 @@ class Hook(VoiceoverScene):
             self.play(LaggedStart(*[FadeIn(h) for h in city.houses], lag_ratio=0.004),
                       LaggedStart(*[FadeIn(w) for w in city.windows], lag_ratio=0.004), FadeIn(where), run_time=2.4)
             vo.wait_until("a")
-            self.play(city.animate.scale(0.72).shift(UP * 1.35), FadeIn(quote, shift=UP * 0.2), FadeIn(src))
+            self.play(city.animate.scale(0.72).shift(UP * 1.75), FadeIn(quote, shift=UP * 0.2), FadeIn(src))
             vo.wait_until("c")
             order = np.random.default_rng(7).permutation(len(city.windows))
             self.play(LaggedStart(*[city.windows[int(i)].animate.set_fill(opacity=0.06) for i in order],
                                   lag_ratio=0.02), run_time=vo.remaining(1.0))
         self.play(FadeOut(quote), FadeOut(src), FadeOut(where), city.animate.scale(1 / 0.72).move_to(ORIGIN))
 
-        how = label(r"neither too much, \ nor too little", font_size=44, color=E.ACCENT).to_edge(DOWN, buff=0.45)
+        how = label(r"neither too much, \ nor too little", font_size=44, color=E.ACCENT).to_edge(DOWN, buff=0.72)
         q_src = published_tag(tables.BASTIAT_1845.tag, corner=DR, font_size=18)
         flows = VGroup()
         with self.voiceover(
