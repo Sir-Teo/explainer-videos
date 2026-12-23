@@ -116,8 +116,17 @@ def units(mobjects):
     return tuple(np.array([b for b in bs if b], float).reshape(-1, 4) for bs in (text, marks, cards))
 
 
+def _outline(m) -> bool:
+    """A shape drawn round or shaded: a ring, a node, a band.  Not a curve or an axis, which run on past a frame."""
+    p = m.points
+    if m.get_fill_opacity() > 0.1 and m.get_fill_opacity() * max(np.ptp(p[:, 0]), 1e-3) * np.ptp(p[:, 1]) > 0.02:
+        return True
+    return (m.get_stroke_opacity() > 0.3 and m.get_stroke_width() > 0.5 and np.allclose(p[0], p[-1], atol=1e-3)
+            and min(np.ptp(p[:, 0]), np.ptp(p[:, 1])) > 0.2)
+
+
 def solids(mobjects):
-    """The boxes of what is filled in and drawn as one thing: a person, a bar, a pile of boxes.  Pieces that touch are
+    """The boxes of what is drawn as one thing: a person, a bar, a pile of boxes, a ring, a shaded band.  Pieces that touch are
     one drawing.  A shot that runs through one of these looks like a mistake, where one that runs through an axis or a
     curve does not.  Things too big to keep whole at any zoom, and specks, are left out."""
     out = []
@@ -125,7 +134,7 @@ def solids(mobjects):
     def walk(m):
         if isinstance(m, ValueTracker) or is_text(m):
             return
-        if isinstance(m, VMobject) and len(m.points) and m.get_fill_opacity() > 0.5:
+        if isinstance(m, VMobject) and len(m.points) and (m.get_fill_opacity() > 0.5 or _outline(m)):
             pts = m.points
             b = [pts[:, 0].min(), pts[:, 0].max(), pts[:, 1].min(), pts[:, 1].max()]
             if b[1] - b[0] <= SOLID and b[3] - b[2] <= SOLID and max(b[1] - b[0], b[3] - b[2]) > 0.05:

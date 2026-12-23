@@ -85,10 +85,10 @@ class Frontier(WatchScene):
         al = w["allowed_lateness"]
         star = Star(n=5, outer_radius=0.15, color=YES, fill_opacity=1).move_to(pt(al))
         sl = label(rf"5 s watermark $+$ 60 s allowed lateness: \ {al['refinements']} refinements", font_size=17,
-                   color=YES).next_to(star, LEFT, buff=0.15)
+                   color=YES).next_to(star, UP, buff=0.12)
         xl = label(r"mean latency of a window's first answer \ (log)", font_size=17, color=GREY_B).next_to(ax[0], DOWN,
                                                                                                     buff=0.35)
-        yl = label(r"share of events counted", font_size=17, color=GREY_B).next_to(ax[1], UP, buff=0.1)
+        yl = label(r"share of events counted", font_size=17, color=GREY_B).next_to(ax[1], UP, buff=0.55).align_to(ax[1], LEFT)
         side = VGroup(
             wrapped_label(r"a watermark is a heuristic claim that no older events will come; \ every choice of lag "
                           r"trades completeness for latency \ (chapter 4)", 5.4, font_size=19, color=WHITE),

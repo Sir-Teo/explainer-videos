@@ -30,9 +30,9 @@ class Predict(VoiceoverScene):
         d = load("cat")
         stage = demo_stage(13.2, 6.0, center=[0, -0.3, 0])
         n = len(d["ex_items"])
-        A = axes([0, n + 1], [-3, 3], x_length=8.0, y_length=4.2, xticks=list(range(0, n + 1, 4)), yticks=[-2, 0, 2],
+        A = axes([0, n + 1], [-3, 3], x_length=8.0, y_length=3.9, xticks=list(range(0, n + 1, 4)), yticks=[-2, 0, 2],
                  xfmt=lambda v: f"{v:.0f}", yfmt=lambda v: f"{v:g}", xlabel=r"question", ylabel=r"ability",
-                 center=[-2.0, -0.4, 0], font_size=14)
+                 center=[-2.0, -0.55, 0], font_size=14)
         path, ses = d["ex_path"], d["ex_ses"]
         band = VGroup(*[Line(A.ax.c2p(k, path[k] - 1.96 * ses[k]), A.ax.c2p(k, path[k] + 1.96 * ses[k]), color=MODEL,
                              stroke_width=5, stroke_opacity=0.5) for k in range(len(path))])

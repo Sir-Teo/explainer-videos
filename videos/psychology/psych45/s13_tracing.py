@@ -21,12 +21,12 @@ class Tracing(VoiceoverScene):
     def bkt(self):
         d = load("bkt")
         head = heading(r"Bayesian knowledge tracing")
-        u = word_chip(r"not yet known", color=AUTH, font_size=20, width=3.0).move_to([-4.4, 1.2, 0])
-        k = word_chip(r"known", color=GOOD, font_size=20, width=3.0).move_to([-1.4, 1.2, 0])
+        u = word_chip(r"not yet known", color=AUTH, font_size=22, width=2.3).move_to([-5.4, 1.2, 0])
+        k = word_chip(r"known", color=GOOD, font_size=22, width=2.3).move_to([-1.35, 1.2, 0])
         arr = Arrow(u.get_right(), k.get_left(), buff=0.1, color=PERSON, stroke_width=3)
-        t_l = label(r"learn: \ $T$", font_size=17, color=PERSON).next_to(arr, UP, buff=0.05)
-        g_l = label(r"right anyway: \ guess $G$", font_size=16, color=AUTH).next_to(u, DOWN, buff=0.25)
-        s_l = label(r"wrong anyway: \ slip $S$", font_size=16, color=GOOD).next_to(k, DOWN, buff=0.25)
+        t_l = label(r"learn: \ $T$", font_size=22, color=PERSON).next_to(arr, UP, buff=0.05)
+        g_l = label(r"right anyway: \ guess $G$", font_size=22, color=AUTH).next_to(u, DOWN, buff=0.25)
+        s_l = label(r"wrong anyway: \ slip $S$", font_size=22, color=GOOD).next_to(k, DOWN, buff=0.25)
         f, t = d["fit"], d["truth"]
         rows = rows_of([
             (r"Corbett and Anderson, \ 1995: \ each skill is a hidden state, \ unknown or known; \ each practice may "
@@ -35,7 +35,7 @@ class Tracing(VoiceoverScene):
             (rf"Psyche: \ 500 simulated students, \ 10 practices each; \ fitted $T = {f['T']:.2f}$, \ $G = {f['G']:.2f}$, "
              rf"\ $S = {f['S']:.2f}$; \ the truth: \ {t['T']}, \ {t['G']}, \ {t['S']}", GOOD),
             (r"a tutor moves a student on when the chance the skill is known passes about 0.95", YOU),
-        ], 6.0, 19, 0.38).move_to([3.4, -0.1, 0])
+        ], 6.0, 19, 0.38).move_to([3.7, -0.1, 0])
         tag = psyche_tag(r"\texttt{irt.bkt\_fit}, \ 500 simulated students")
         with self.voiceover(
             "Testing assumes ability holds still. Tutoring software assumes the opposite. <bookmark mark='a'/> In "

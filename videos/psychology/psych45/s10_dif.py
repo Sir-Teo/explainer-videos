@@ -27,9 +27,9 @@ class Dif(VoiceoverScene):
                       if np.isfinite(y)])
         g1 = VGroup(*[Dot(A.ax.c2p(x, y), radius=0.06, color=PERSON) for x, y in zip(s, d["by_score_none"][1])
                       if np.isfinite(y)])
-        key = VGroup(label(r"reference group", font_size=14, color=SYMP), label(r"focal group", font_size=14,
+        key = VGroup(label(r"reference group", font_size=20, color=SYMP), label(r"focal group", font_size=20,
                                                                                 color=PERSON)).arrange(RIGHT, buff=0.4)
-        key.next_to(A, UP, buff=0.05)
+        key.next_to(A, UP, buff=0.12).align_to(A, RIGHT)
         rows = rows_of([
             (r"Psyche: \ two groups of 3{,}000 whose mean abilities differ by 0.8 SD; \ 15 items, \ all perfectly fair", WHITE),
             (rf"on item 8 the groups' proportions correct differ by {d['gap_none']:.2f}: \ that is impact, \ a "

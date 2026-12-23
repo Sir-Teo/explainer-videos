@@ -141,14 +141,15 @@ class Simultaneous(StatsScene):
                 boxes[S] = row[-1]
             row.arrange(RIGHT, buff=0.35)
             g.add(row)
-        g.arrange(DOWN, buff=0.45).move_to([-2.4, 0.3, 0])
+        g.arrange(DOWN, buff=0.45).move_to([-3.9, 0.3, 0])
+        g.wide_shot = True      # all fifteen, whatever is being said of them
         side = fit_rows(VGroup(
-            label(r"$p = 0.011, \ 0.018, \ 0.024, \ 0.040$", font_size=22),
-            label(r"the 15 intersections of $H_1, \ldots, H_4$", font_size=22, color=GREY_A),
-            label(r"local Bonferroni: \ red = rejected; \ only $H_1$ is rejected by closure", font_size=22, color=REJC),
-            label(r"local Simes: \ every intersection rejected: \ all four", font_size=22, color=UMPC),
-            label(r"Bonferroni alone: \ only $H_1$ \ ($0.011 < 0.0125$)", font_size=22, color=CIC),
-        ), 4.6, 0.42, [4.45, 0.4, 0])
+            label(r"$p = 0.011, \ 0.018, \ 0.024, \ 0.040$", font_size=28),
+            label(r"the 15 intersections of $H_1, \ldots, H_4$", font_size=28, color=GREY_A),
+            label(r"local Bonferroni: \ closure rejects only $H_1$ (red)", font_size=28, color=REJC),
+            label(r"local Simes: \ every intersection rejected: \ all four", font_size=28, color=UMPC),
+            label(r"Bonferroni alone: \ only $H_1$ \ ($0.011 < 0.0125$)", font_size=28, color=CIC),
+        ), 6.4, 0.42, [3.5, 0.4, 0])
         bon = lambda: [boxes[S][0].animate.set_fill(REJC, opacity=0.5) for S in boxes if rej(S, "bonferroni")]  # noqa: E731
         sim = lambda: [boxes[S][0].animate.set_fill(UMPC, opacity=0.5) for S in boxes if rej(S, "simes")]  # noqa: E731
         with self.voiceover(

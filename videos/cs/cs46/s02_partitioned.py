@@ -178,6 +178,7 @@ class Partitioned(WatchScene):
             row[0].next_to(row[1], LEFT, buff=0.5)
         rows[0].shift(UP * 1.45)
         rows[1].shift(UP * 0.05)
+        rows.wide_shot = True   # the two rows, their names and what moved, together
         legend = VGroup(*[VGroup(Square(0.22, stroke_width=0, fill_color=c, fill_opacity=0.8),
                                  mono(m, size=16, color=c)).arrange(RIGHT, buff=0.1) for m, c in OWNER.items()])
         legend.arrange(RIGHT, buff=0.4).next_to(head, DOWN, buff=0.3).set_x(1.0)

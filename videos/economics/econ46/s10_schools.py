@@ -68,11 +68,11 @@ class Schools(VoiceoverScene):
         R = load("inpres")
         I = np.array(R["intensity"])
         ds, dw = np.array(R["dschool"]), np.array(R["dwage"])
-        a1 = plane([0, 5], [0, 2], center=LEFT * 3.4 + DOWN * 0.3, x_length=5.0, y_length=4.2,
+        a1 = plane([0, 5], [0, 2], center=LEFT * 3.4 + UP * 0.1, x_length=5.0, y_length=4.2,
                    xticks=[0, 1, 2, 3, 4, 5], yticks=[0, 0.5, 1, 1.5, 2], xlabel=r"new schools per 1,000 children",
                    ylabel=r"extra years of school, \ young - old", xfmt=lambda v: f"{v:.0f}",
                    yfmt=lambda v: f"{v:.1f}", font_size=13)
-        a2 = plane([0, 5], [0, 0.35], center=RIGHT * 3.0 + DOWN * 0.3, x_length=5.0, y_length=4.2,
+        a2 = plane([0, 5], [0, 0.35], center=RIGHT * 3.0 + UP * 0.1, x_length=5.0, y_length=4.2,
                    xticks=[0, 1, 2, 3, 4, 5], yticks=[0, 0.1, 0.2, 0.3], xlabel=r"new schools per 1,000 children",
                    ylabel=r"extra log wage, \ young - old", xfmt=lambda v: f"{v:.0f}", yfmt=lambda v: f"{v:.1f}",
                    font_size=13)
@@ -85,7 +85,7 @@ class Schools(VoiceoverScene):
                                                                                                     buff=0.15)
         l2 = label(rf"slope {R['wage_per_school']:.4f}", font_size=17, color=E.ACCENT).next_to(a2, UP, buff=0.15)
         wald = MathTex(rf"\frac{{{R['wage_per_school']:.4f}}}{{{R['school_per_school']:.3f}}} = "
-                       rf"{R['wald']:.3f}", font_size=38, color=THEORY).to_edge(DOWN, buff=0.35)
+                       rf"{R['wald']:.3f}", font_size=38, color=THEORY).to_edge(DOWN, buff=0.3)
         wl = label(rf"planted: \ {R['truth']:.2f}", font_size=18, color=GREY_A).next_to(wald, RIGHT, buff=0.4)
         tag = island_tag(corner=DR, font_size=14)
         with self.voiceover(
