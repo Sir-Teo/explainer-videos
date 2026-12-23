@@ -152,7 +152,7 @@ class Frontier(WatchScene):
                 B.Panel(B.pair(B.pic("blocks_tower"), B.say_(r"$+1$", "#FF7A7A"), B.say_(r"-1", "#FF7A7A"), h=2.2, w=3.0, buff=0.6), r"a few counters: add one, or all lose one"),
                 B.Panel(B.pair(B.pic("snip"), B.pic("ruler"), h=2.6, w=3.6, buff=0.7), r"each loss is small, so no count is far out"),
                 B.Panel(B.pair(B.pic("bell_ring"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"half the limit? refresh the neighbours"),
-                B.Panel(B.bars([(20, r"20", r"limit in 2014", "#FF9F43"), (277, r"277", r"at ten thousand", "#48D6C8"), (3000, r"3000", r"at a thousand", "#FF7AC6")], width=1.5, buff=1.6, size=48), r"counters needed in each bank"),
+                B.Panel(B.bars([(20, r"20", r"in 2014", "#FF9F43"), (277, r"277", r"10{,}000", "#48D6C8"), (3000, r"3000", r"1{,}000", "#FF7AC6")], width=1.5, buff=1.6, size=48), r"counters each bank needs, as the limit falls"),
             ])
         self.clear_scene()
 

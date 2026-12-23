@@ -52,7 +52,7 @@ class Deduction(VoiceoverScene):
             B.storyboard(self, vo, "abcde", [
                 B.Panel(B.pair(D.book(), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"the oldest formal reasoning"),
                 B.Panel(B.then(B.pair(B.people(1, "#FF7A7A")), B.pair(B.pic("bee")), B.pair(D.flask())), r"all artists keep bees; all beekeepers are chemists"),
-                B.Panel(B.pair(B.say_(r"$\text{all}$", "#4CD98A"), B.say_(r"$\text{some}$", "#4CD98A"), B.say_(r"$\text{none}$", "#4CD98A"), B.say_(r"$\text{not all}$", "#4CD98A"), h=1.9, w=2.4), r"four kinds of sentence"),
+                B.Panel(B.say_(r"$\text{all / some / none / not all}$", "#4CD98A"), r"four kinds of sentence"),
                 B.Panel(B.say_(r"$4 \times 4 \times 4 = 64$", "#B79CFF"), r"that makes sixty-four puzzles"),
                 B.Panel(B.pair(B.pic("options"), B.say_("?", "#FF9F43"), h=2.6, w=3.6, buff=0.7), r"nine possible answers to each"),
                 B.Panel(B.pair(B.pic("quill"), B.pic("hourglass"), h=2.6, w=3.6, buff=0.7), r"Aristotle's list lasted two thousand years"),

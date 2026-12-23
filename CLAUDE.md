@@ -50,6 +50,10 @@ Manim videos with local neural narration. See README.md for layout and build com
   `B.numbers` is a card of three or four numbers, and a panel with no colour takes the next of `B.HUES`.
   `python tools/preview_boards.py <film>` draws every panel as a still in seconds. Computer Science's
   own pictures (code, cells, trees, graphs, gates, tapes) are `explainer/cs/pics.py`, imported as `pix`.
+- Cards carry a picture too: `point_cards` takes a fourth element per card, `history_card(..., pic=)` and
+  `flow_chain(..., pics=[...])` a name from `explainer/thumbs.py` or a drawing. Names that draw something else than they
+  say: `gate` is a logic gate (`barrier`), `funnel` a funnel plot (`sieve`), `scissors` supply and demand (`snip`),
+  `trolley` a supermarket's (`tram`), `basket` a fund's (`cart`), `tape` Turing's (`cassette`), `slices` a CPU's (`pie`).
 - Storyboard and recap pictures move like what they are (`explainer/alive.py`: `MOVES` maps a drawing's name to a small motion;
   people drawn large get eyes; charts and formulas hold still), chapter and title cards carry a picture
   (`explainer/chapter_art.py`: words of the title -> picture, else the film's own thumbnail picture;
