@@ -17,8 +17,8 @@ class PlayIt(VoiceoverScene):
     def choose(self):
         P = load("playit")["pairs"]
         cards = point_cards([
-            (rf"{ch}: \ {NAMES[c]}", rf"GDP \${P[c]['gdp']:.2f} trillion \\ {P[c]['dist']:,.0f} km from Spain", col)
-            for ch, c, col in zip("ABC", ("PRT", "JPN", "BRA"), CHIP)
+            (rf"{ch}: \ {NAMES[c]}", rf"GDP \${P[c]['gdp']:.2f} trillion \\ {P[c]['dist']:,.0f} km from Spain", col, pic)
+            for ch, c, col, pic in zip("ABC", ("PRT", "JPN", "BRA"), CHIP, ("fish", "car", "teacup"))
         ], width=12.0, cols=3, font_size=22).move_to(UP * 0.2)
         q = label(r"in 2019, \ to which did Spain sell the most goods?", font_size=28, color=E.ACCENT).to_edge(
             UP, buff=0.7)

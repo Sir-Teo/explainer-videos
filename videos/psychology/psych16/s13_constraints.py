@@ -138,8 +138,8 @@ class Constraints(VoiceoverScene):
         sch = note(r"schematic: \ the direction of the result", font_size=19).next_to(A, UP, buff=0.05).shift(RIGHT * 0.6)
         cards = point_cards([
             (r"No reward, \ to anyone", r"learning by observation, \ which neither Pavlov's nor Skinner's account "
-             r"allowed", CR),
-            (r"Monkeys too", r"fear of snakes, \ learned from another monkey's fear; \ not fear of flowers", YOU),
+             r"allowed", CR, "eye"),
+            (r"Monkeys too", r"fear of snakes, \ learned from another monkey's fear; \ not fear of flowers", YOU, "monkey"),
         ], width=6.3, cols=1, font_size=20, buff=0.22)
         cards.move_to([3.35, -2.0, 0])
         tag = historical_tag(archive.BANDURA_1961.cite)
@@ -197,9 +197,9 @@ class Constraints(VoiceoverScene):
         sch = note(r"schematic: \ the pattern of the result, \ not its means", font_size=19)
         sch.next_to(names, DOWN, buff=0.12)
         cards = point_cards([
-            (r"Vicarious reinforcement", r"what happens to the model changes what the watcher does", US),
+            (r"Vicarious reinforcement", r"what happens to the model changes what the watcher does", US, "eye"),
             (r"Learning and performance", r"reward decides what we do with what we know, \ not whether we "
-             r"learn it", CR),
+             r"learn it", CR, "brain"),
         ], width=4.9, cols=1, font_size=20, buff=0.22)
         cards.move_to([4.15, -0.95, 0])
         lg.next_to(cards, DOWN, buff=0.3).align_to(cards, LEFT)

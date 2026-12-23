@@ -137,9 +137,9 @@ class Obedience(VoiceoverScene):
     def archives(self):
         head = heading(r"What the archives show")
         top = point_cards([
-            (r"Gina Perry, \ \emph{Behind the Shock Machine}, \ 2012", r"the tapes and papers at Yale", WHITE),
+            (r"Gina Perry, \ \emph{Behind the Shock Machine}, \ 2012", r"the tapes and papers at Yale", WHITE, "cassette"),
             (r"Off the script", r"the experimenter improvised prods, \ and pressed some people beyond the four",
-             AUTH),
+             AUTH, "speech"),
         ], width=12.4, font_size=21)
         top.move_to([0, 1.85, 0])
         src = label(r"Milgram's own unpublished questionnaires, \ 656 of them, \ reanalysed", font_size=21,
@@ -196,9 +196,9 @@ class Obedience(VoiceoverScene):
         restage.next_to(least, DOWN, buff=0.22)
         cards = point_cards([
             (r"Milgram: \ the agentic state", r"people hand responsibility to the authority, \ and simply follow",
-             AUTH),
+             AUTH, "cloud_head"),
             (r"Haslam and Reicher, \ 2012: \ engaged followership", r"people went on when they identified with the "
-             r"experimenter's scientific cause: \ followers, \ not automata", GOOD),
+             r"experimenter's scientific cause: \ followers, \ not automata", GOOD, "megaphone"),
         ], width=6.6, cols=1, font_size=21)
         cards.move_to([3.15, 0.75, 0])
         foot = wrapped_label(r"what is solid: \ ordinary people will hurt someone at an authority's request in some "

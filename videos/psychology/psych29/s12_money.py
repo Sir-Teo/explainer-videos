@@ -136,9 +136,9 @@ class Money(VoiceoverScene):
         hap_l.align_to(inc_l, RIGHT)
         why = point_cards([
             (r"comparison", r"income is judged against other people's; \ when everyone grows richer, \ nobody "
-             r"moves up", COG),
+             r"moves up", COG, "two_crowds"),
             (r"adaptation", r"like chapter ten's lottery winners, \ last year's raise becomes this year's normal",
-             BODY),
+             BODY, "repeat"),
         ], width=12.4, font_size=20)
         why.move_to([0, -2.05, 0])
         checks = verdict_row([

@@ -206,9 +206,9 @@ class Power(VoiceoverScene):
         eq.move_to([3.6, 1.55, 0])
         cards = point_cards([
             (r"More likely true than false", r"only when $R > \alpha/(1-\beta)$: \ odds better than 1 in 16 at "
-             r"power 0.8, \ 1 in 4 at power 0.2", SIG),
+             r"power 0.8, \ 1 in 4 at power 0.2", SIG, "weights"),
             (r"And then the rest", r"bias, \ many teams on one question, \ flexible analysis: \ each pulls the "
-             r"curve down", BAD),
+             r"curve down", BAD, "two_paths"),
         ], width=6.0, cols=1, font_size=19, buff=0.22)
         cards.next_to(eq, DOWN, buff=0.35)
         tag = published_tag(r"Ioannidis (2005)")

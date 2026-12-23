@@ -167,13 +167,13 @@ class Reply(VoiceoverScene):
         key.move_to(ax.c2p(0.515, 0.93), aligned_edge=UL)
         cards = point_cards([
             (r"Lichtenstein, \ Fischhoff and Phillips, \ 1982",
-             r"people answering two-choice questions are right less often than they say they are sure", LOSS),
+             r"people answering two-choice questions are right less often than they say they are sure", LOSS, "gauge_face"),
             (rf"Psyche, \ calibrated by construction", rf"on random questions: \ sure {pct(d['conf_random'])}, "
              rf"\ right {pct(d['hit_random'])}; \ on chosen ones: \ sure {pct(d['conf_chosen'])}, \ right "
-             rf"{pct(d['hit_chosen'])}", MODEL),
+             rf"{pct(d['hit_chosen'])}", MODEL, "robot_head"),
             (r"The reply, \ and what is left", r"random samples of questions shrink the effect \ (Gigerenzer et "
              r"al., \ 1991; \ Juslin, \ 1994); \ intervals people set around estimates stay far too narrow "
-             r"\ (Klayman et al., \ 1999)", NORM),
+             r"\ (Klayman et al., \ 1999)", NORM, "ruler"),
         ], width=6.4, cols=1, font_size=19, buff=0.22)
         cards.move_to([3.4, -0.35, 0])
         tag = published_tag(r"Lichtenstein, \ Fischhoff \& Phillips (1982); \ Gigerenzer, \ Hoffrage \& "

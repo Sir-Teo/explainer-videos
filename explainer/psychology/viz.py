@@ -579,21 +579,21 @@ def shrink_to(m: Mobject, w: float, h: float) -> Mobject:
 
 
 def point_cards(items, width: float = 12.6, cols: int | None = None, font_size=24, buff: float = 0.3,
-                max_height: float = 5.9, pad: float = 0.5, body_color=WHITE) -> VGroup:
+                max_height: float = 5.9, pad: float = 0.5, body_color=WHITE, corner: bool = False) -> VGroup:
     """Key points as a grid of cards: ``items`` is a list of ``(title, body, color)`` (``body`` may be "" or a
     mobject).  Each card has a coloured bar, its title in the colour and its body in white; cards in a row share a
     height.  A ``title`` of "" gives a card with its body only (``body_color``); ``pad`` is the room above and
     below the text.  ``cols`` defaults to 1 for one item, 2 for two or four, else 3.  Returns a VGroup whose ``.cards[i]``
     has ``.box``, ``.title`` and ``.body``, centred at the origin; reveal the cards one at a time.
     A fourth element of an item is its picture: a name :func:`card_picture` knows, or a mobject.  Cards in one row
-    carry it on top of the box; cards in a grid carry it in the corner, beside the title (``card.picture``)."""
+    carry it on top of the box; cards in a grid carry it in the corner, beside the title (``card.picture``), and so does one row with ``corner=True``."""
     n = len(items)
     cols = cols or (1 if n == 1 else 2 if n in (2, 4) else 3)
     cw = (width - buff * (cols - 1)) / cols
     inners = []
     items = [(*x, None)[:4] for x in items]
     drawn = [None if p is None else card_picture(p) if isinstance(p, str) else p for *_, p in items]
-    above, side = cols > 1 and n <= cols, 0.95 if cols > 2 else 1.15
+    above, side = cols > 1 and n <= cols and not corner, 0.95 if cols > 2 else 1.15
     for p in drawn:
         if p is not None:
             wmax, hmax = (min(2.6, cw * 0.8), 1.3) if above else (side, 0.8 if cols > 2 else 0.95)

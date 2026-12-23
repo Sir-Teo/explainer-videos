@@ -335,11 +335,12 @@ class Remember(VoiceoverScene):
         sch = label(r"schematic", font_size=15, color=GREY_B).next_to(A, DOWN, buff=0.05).align_to(A, RIGHT)
         cards = point_cards([
             (r"Minutes: \ the same synapse, \ stronger or weaker",
-             r"habituation: \ less transmitter from S onto M; \ sensitization: \ serotonin makes S release more", DATA),
+             r"habituation: \ less transmitter from S onto M; \ sensitization: \ serotonin makes S release more", DATA,
+             "clock"),
             (r"Days: \ new proteins, \ new synapses",
              r"repeated training needs gene expression; \ S's synapses gain release sites after sensitization, \ "
-             r"lose them after habituation \ (Bailey and Chen, \ 1983)", RULE),
-        ], width=12.6, font_size=19)
+             r"lose them after habituation \ (Bailey and Chen, \ 1983)", RULE, "calendar"),
+        ], width=12.8, font_size=19, corner=True)
         cards.move_to([0, -2.45, 0])
         tag = published_tag(r"Castellucci \& Kandel (1974); \ Brunelli, \ Castellucci \& Kandel (1976); \ Bailey \& "
                             r"Chen (1983)")

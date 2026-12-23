@@ -201,7 +201,7 @@ class Skinner(VoiceoverScene):
                             label(r"a press that did not", font_size=19, color=GREY_A)).arrange(RIGHT, buff=0.12)
                      ).arrange(RIGHT, buff=0.5).move_to([3.4, 2.8, 0])
         tantrum = point_cards([(r"The partial reinforcement extinction effect", r"a parent who gives in to tantrums "
-                                r"now and then trains the most persistent tantrums", INHIB)],
+                                r"now and then trains the most persistent tantrums", INHIB, "family")],
                               width=9.6, font_size=22)
         tantrum.move_to([0, -2.55, 0])
         with self.voiceover(

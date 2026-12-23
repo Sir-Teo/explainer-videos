@@ -79,10 +79,10 @@ class Goals(VoiceoverScene):
         vague.next_to(chain.boxes[2], DOWN, buff=0.18)
         cards = point_cards([
             (r"When they work", r"with commitment, \ feedback and the ability to reach them; \ for a complex new "
-             r"task, \ a goal to learn beats a goal to perform", WANT),
+             r"task, \ a goal to learn beats a goal to perform", WANT, "target"),
             (r"The cost", r"goals narrow attention to what they measure; \ hard targets invite cutting corners "
-             r"and cheating \ (Ord\'o\~nez et al., \ 2009)", LOST),
-        ], width=12.0, font_size=22)
+             r"and cheating \ (Ord\'o\~nez et al., \ 2009)", LOST, "eye_crossed"),
+        ], width=12.4, font_size=21, corner=True)
         cards.move_to([0, -2.05, 0])
         tag = published_tag(r"Locke \& Latham (2002); \ Ord\'o\~nez et al.\ (2009)")
         with self.voiceover(
