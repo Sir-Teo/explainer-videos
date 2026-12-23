@@ -118,6 +118,7 @@ class Boole(WatchScene):
         t1 = MathTex(r"x + y z", font_size=40, color=HEAD).next_to(v1, DOWN, buff=0.35)
         t2 = MathTex(r"(x + y)(x + z)", font_size=40, color=HEAD).next_to(v2, DOWN, buff=0.35)
         eq = MathTex(r"=", font_size=60).move_to(DOWN * 0.3)
+        eq.wide_shot = True     # both drawings, whole
         with self.voiceover(
             "A picture makes it believable. Draw x, y and z as overlapping regions, true inside and false outside. "
             "<bookmark mark='a'/> On the left, y and z is the region inside both; add x, and you get everything in x, "

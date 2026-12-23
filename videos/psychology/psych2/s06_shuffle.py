@@ -112,6 +112,7 @@ class Shuffle(VoiceoverScene):
                                                                                      buff=0.06)
             anchor = np.array([ax.c2p(x if label_x is None else label_x, 0)[0], ln.get_end()[1], 0])
             t.next_to(anchor, LEFT, buff=0.15).align_to(anchor, UP)
+            t.add_background_rectangle(color=BACKGROUND, opacity=1, buff=0.05)      # the axis passes behind the words
             return VGroup(ln, keep_in_frame(t))
 
         left_most = min(ss["speed"], eye["speed"])

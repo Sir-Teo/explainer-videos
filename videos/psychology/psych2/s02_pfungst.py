@@ -41,6 +41,7 @@ class Pfungst(VoiceoverScene):
                            (r"questioner does not", b["share"], b["lo"], b["hi"], b["n"], BLIND)],
                           width=1.5, height=3.3, gap=1.5, font_size=26)
         bars.move_to([3.4, -0.55, 0])
+        bars.bars[1].wide_shot = True     # the two bars are one comparison: keep both whole
         ylab = label(r"answers right", font_size=24, color=GREY_A).next_to(bars, UP, buff=0.25)
         src = historical_tag(archive.PFUNGST_1907.cite + r", ch.~II")
         with self.voiceover(

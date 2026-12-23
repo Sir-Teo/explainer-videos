@@ -194,7 +194,6 @@ class Constraints(VoiceoverScene):
             names.add(Tex(r"\begin{tabular}{c}" + nm + r"\end{tabular}", font_size=19, color=GREY_A).next_to(
                 ax.c2p(i, 0), DOWN, buff=0.12))
         lg = legend([(GREY_B, r"left to play"), (CR, r"offered a reward to show them")], font_size=19)
-        lg.next_to(A, UP, buff=0.12).align_to(A, LEFT).shift(RIGHT * 0.6)
         sch = note(r"schematic: \ the pattern of the result, \ not its means", font_size=19)
         sch.next_to(names, DOWN, buff=0.12)
         cards = point_cards([
@@ -202,7 +201,8 @@ class Constraints(VoiceoverScene):
             (r"Learning and performance", r"reward decides what we do with what we know, \ not whether we "
              r"learn it", CR),
         ], width=4.9, cols=1, font_size=20, buff=0.22)
-        cards.move_to([4.15, -1.15, 0])
+        cards.move_to([4.15, -0.95, 0])
+        lg.next_to(cards, DOWN, buff=0.3).align_to(cards, LEFT)
         tag = published_tag(r"Bandura (1965); \ the bars are schematic")
         with self.voiceover(
             "Bandura then asked what the watching had actually taught. <bookmark mark='a'/> In 1965 he showed "

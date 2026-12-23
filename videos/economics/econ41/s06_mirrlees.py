@@ -16,7 +16,7 @@ class Mirrlees(VoiceoverScene):
         steps = flow_chain([(r"ability \\ (unseen)", WORKER), (r"effort \\ (unseen)", RATE), (r"income \\ (seen)", TOP),
                             (r"the tax", REVENUE)],
                            notes=[r"what society \\ would like \\ to tax", r"what people \\ choose",
-                                  r"ability times \\ effort", r"can depend \\ only on income"], box_w=2.6,
+                                  r"ability times \\ effort", r"it can depend \\ only on income"], box_w=2.6,
                            font_size=20,
                            note_size=15,
                            pics=["brain", "dumbbell", "wallet", "note_bill"]).move_to(UP * 1.0)
