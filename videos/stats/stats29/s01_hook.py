@@ -37,11 +37,9 @@ class Hook(StatsScene):
             "whole distribution, and the question this part asks is how to estimate a curve. <bookmark mark='c'/> "
             "In 1981 Bernard Silverman asked a sharper version: how many humps does the distribution have?"
         ) as vo:
-            self.play(FadeIn(tl))
-            vo.wait_until("a")
-            self.play(FadeIn(rows[0]))
-            vo.wait_until("b")
-            self.play(FadeIn(rows[1]))
+            B.meanwhile(self, vo, "b", B.pair(B.pic("two_humps"), B.pic("clock"), h=3.0, w=4.4),
+                        r"about two minutes, or about four and a half", also=(FadeIn(tl),))
+            self.play(FadeIn(rows[0]), FadeIn(rows[1]))
             vo.wait_until("c")
             self.play(FadeIn(hc, shift=UP * 0.2))
         self.clear_scene()

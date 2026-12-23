@@ -19,14 +19,6 @@ class Hook(StatsScene):
         self.title(PART)
 
     def quarrel(self):
-        tl = timeline(lit=(1935, 1968)).to_edge(UP, buff=0.35)
-        rows = fit_rows(VGroup(
-            label(r"two normal samples, \ unequal and unknown variances: \ are the means equal?", font_size=26),
-            label(r"1929: \ Walter Behrens; \ 1935: \ Fisher's fiducial answer", font_size=26, color=H1C),
-            label(r"Neyman and Bartlett: \ its size is not $\alpha$ for every variance ratio", font_size=26, color=REJC),
-            label(r"1938, \ 1947: \ Bernard Welch's approximate degrees of freedom", font_size=26, color=UMPC),
-            label(r"1966--68: \ Yuri Linnik: \ impossibility under restrictions on classical rejection regions", font_size=26, color=S.ACCENT),
-        ), 12.4, 0.5, [0, -0.6, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Are two averages different? When the two groups vary by different, unknown "
             "amounts, that simple question is the oldest open sore in testing. <bookmark mark='b'/> Walter "
@@ -40,10 +32,13 @@ class Hook(StatsScene):
             "exact randomized test. This part is the theory behind that quarrel: what an optimal test is, and "
             "what an interval can promise."
         ) as vo:
-            self.play(FadeIn(tl))
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pic("two_crowds"), r"are two averages different?"),
+                B.Panel(B.pair(B.pic("quill"), B.pic("clipboard")), r"Behrens, 1929, and Fisher, 1935: a test"),
+                B.Panel(B.pair(D.person(2.6, color="#5AC8FA"), B.pic("speech"), D.person(2.6, color="#FF7A7A")), r"Neyman and Bartlett: its error rate is not exact"),
+                B.Panel(D.wrench(), r"Welch: an approximation that works"),
+                B.Panel(B.pic("barrier"), r"1960s, Linnik: some exact tests cannot exist"),
+            ])
         self.clear_scene()
 
     def sizes(self):

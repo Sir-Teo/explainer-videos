@@ -16,21 +16,16 @@ class Hook(StatsScene):
         self.title(PART)
 
     def story(self):
-        tl = timeline(lit=(1986,)).to_edge(UP, buff=0.35)
-        rows = fit_rows(VGroup(
-            label(r"1986: \ Persi Diaconis and David Freedman, \ ``On inconsistent Bayes estimates of location''", font_size=28),
-            label(r"a location problem: \ estimate the centre $\theta$ of a symmetric distribution", font_size=26, color=GREY_A),
-            label(r"a reasonable Bayesian: \ a prior on $\theta$, \ and a Dirichlet-process prior on the shape", font_size=26, color=PRIORC),
-            label(r"the data come from a nice, \ symmetric distribution centred at 0", font_size=26, color=TRUTHC),
-            label(r"the posterior for $\theta$ never settles at 0: \ it need not concentrate on the true centre", font_size=26, color=BADC),
-        ), 12.4, 0.55, [0, -0.4, 0])
         with self.voiceover(
             "<bookmark mark='a'/> In 1986, Persi Diaconis and David Freedman published a paper on inconsistent Bayes estimates of location that unsettled a generation of Bayesians. <bookmark mark='b'/> The problem could hardly be simpler: estimate the centre of a symmetric distribution. <bookmark mark='c'/> Their Bayesian was reasonable: a smooth prior on the centre, and a Dirichlet-process prior, the standard nonparametric choice, on the shape of the distribution, symmetrized about the centre. <bookmark mark='d'/> The data came from a perfectly well-behaved symmetric distribution, centred at zero. <bookmark mark='e'/> And as the data grew, the posterior for the centre did not settle at zero. Their constructed model shows that increasing the sample size need not force posterior concentration at the true centre."
         ) as vo:
-            self.play(FadeIn(tl))
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(D.person(2.6, color="#5AC8FA"), B.pic("two_docs"), D.person(2.6, color="#FFD166")), r"1986: Diaconis and Freedman"),
+                B.Panel(B.pic("target"), r"find the centre of a symmetric shape"),
+                B.Panel(B.pair(D.person(2.6), B.arrow(), B.pic("two_humps")), r"a Bayesian with reasonable beliefs"),
+                B.Panel(B.pic("bell"), r"well-behaved data, centred at zero"),
+                B.Panel(B.crossed(B.pic("target")), r"and still it never settles at zero"),
+            ])
         self.clear_scene()
 
     def model(self):

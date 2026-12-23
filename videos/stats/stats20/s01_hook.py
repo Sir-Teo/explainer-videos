@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats20.common import *  # noqa: F403
@@ -17,33 +20,26 @@ class Hook(StatsScene):
         self.title(PART)
 
     def question(self):
-        tl = timeline(lit=(1971, 1988)).to_edge(UP, buff=0.35)
         d = load("explore")
-        rows = fit_rows(VGroup(
-            label(r"the US guideline: \ under 2,300 mg of sodium a day", font_size=26, color=SALT),
-            label(rf"untreated adults in our analytic sample: \ mean \ {1000 * d['mean_na']:,.0f} mg", font_size=26, color=SALT),
-            label(rf"{100 * d['share_over_2300']:.0f}\% of adults are over the guideline on a given day", font_size=24, color=GREY_A),
-            label(r"the question: \ how does blood pressure depend on salt?", font_size=30, color=BP),
-            label(r"and how much can a survey tell us about it?", font_size=26, color=OBS),
-        ), 12.4, 0.45, [0, -0.6, 0])
-        intro = label('An observational analysis of sodium and blood pressure', font_size=36).move_to([0, 1.9, 0])
-        if intro.width > 12.5:
-            intro.width = 12.5
         with self.voiceover(
-            "This is the last part of the bachelor's degree, and it introduces no new method. Instead we take one "
-            "question all the way through, the way a working statistician would. <bookmark mark='a'/> The question is"
-            " about salt. American dietary guidelines say adults should eat less than two thousand three hundred "
-            "milligrams of sodium a day. <bookmark mark='b'/> In our weighted analytic sample, untreated adults "
-            "average about three and a half thousand. <bookmark mark='c'/> On any given day, three in four are over "
-            "the guideline. <bookmark mark='d'/> The reason for the guideline is blood pressure: salt is thought to "
-            "raise it, and high pressure causes strokes and heart attacks. So, how does blood pressure depend on "
-            "salt? <bookmark mark='e'/> And how much can a national survey tell us about that?"
+            "<bookmark mark='a'/> How much salt did you eat yesterday? American dietary guidelines say adults should "
+            "eat less than two thousand three hundred milligrams of sodium a day. <bookmark mark='b'/> In our weighted "
+            "analytic sample, untreated adults average about three and a half thousand. <bookmark mark='c'/> On any "
+            "given day, three in four are over the guideline. <bookmark mark='d'/> The reason for the guideline is "
+            "blood pressure: salt is thought to raise it, and high pressure causes strokes and heart attacks. So, how "
+            "does blood pressure depend on salt? <bookmark mark='e'/> And how much can a national survey tell us about "
+            "that? This part takes that one question all the way through, the way a working statistician would."
         ) as vo:
-            self.play(FadeIn(intro))
-            self.play(FadeIn(tl))
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pic("salt"), r"the guideline: under 2,300 mg of sodium a day"),
+                B.Panel(B.bars([(2300, "2,300 mg", "guideline", "#4CD98A"),
+                                (1000 * d["mean_na"], f"{1000 * d['mean_na']:,.0f} mg", "average", "#FF7A7A")]),
+                        r"what untreated adults eat, on average"),
+                B.Panel(B.donut(d["share_over_2300"], "#FF7A7A", says=f"{100 * d['share_over_2300']:.0f}\\%"),
+                        r"over the guideline on a given day"),
+                B.Panel(B.pair(B.pic("salt"), B.arrow(), B.pic("heart")), r"does salt raise blood pressure?"),
+                B.Panel(B.pair(B.pic("clipboard"), D.magnifier()), r"and what can a survey tell us?"),
+            ])
         self.clear_scene()
 
     def nhanes(self):

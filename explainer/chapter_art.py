@@ -220,6 +220,25 @@ def _named(film: str, text: str) -> list:
     return [v for rx, v in _words(series_of(film)) if rx.search(_plain(text))]
 
 
+# pictures that fit a chapter's title better than one line of its lesson: a red cross for every "error"
+LOOSE = set("reject door spike spikes hollow_mask".split())
+
+
+def named(film: str, text: str) -> list:
+    """The pictures the words of ``text`` name (a heading's: ``explainer/headline.py``), the best first."""
+    said = _plain(text)
+    return [n for n in _named(film, text) if n not in LOOSE and (n != "qubit" or re.search("qubit|quantum c", said, re.I))
+            and (n != "trojan" or "attack" in said.lower())]
+
+
+def own(film: str, file: str) -> str:
+    """The picture of the chapter that the scene written in ``file`` films, or the film's own."""
+    from pathlib import Path
+
+    text = Path(file).read_text()
+    return next((plan(film)[t] for t, _, src in chapters(film) if src == text), own_picture(film))
+
+
 TOO_PLAIN = set("reject check check_mark question arrow_right pic person people face two_docs text dot".split())
 
 

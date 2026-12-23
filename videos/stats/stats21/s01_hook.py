@@ -26,7 +26,7 @@ class Hook(StatsScene):
             label(r"1947: \ the simplex method, \ for planning the US Air Force", font_size=24, color=PATH),
         ), 12.0, 0.35, [0, -1.7, 0])
         with self.voiceover(
-            "The master's stage begins with a story statisticians like to tell. <bookmark mark='a'/> In 1939 George "
+            "<bookmark mark='a'/> In 1939 George "
             "Dantzig, a graduate student at Berkeley, arrived late to a class of Jerzy Neyman's. Two problems were on"
             " the board, and he copied them down as homework. A few days later he handed in solutions, apologizing "
             "that they had taken longer than usual. They were two famous unsolved problems in statistics. <bookmark "

@@ -48,9 +48,9 @@ class Hook(VoiceoverScene):
             "The payments came for six months. <bookmark mark='d'/> In January 2022 they stopped: the law that "
             "created them lapsed, and Congress did not renew it."
         ) as vo:
-            self.play(FadeIn(tag), LaggedStart(*[FadeIn(c) for c in coins[:1]]), FadeIn(yr[0]), run_time=1.0)
-            vo.wait_until("a")
-            self.play(FadeIn(notes[0], shift=UP * 0.1))
+            B.meanwhile(self, vo, "a", B.pair(B.pic("envelope"), B.arrow(), B.pic("family"), h=2.8, w=3.4),
+                        r"15 July 2021: a payment they had never had before", also=(FadeIn(tag),))
+            self.play(FadeIn(coins[0]), FadeIn(yr[0]), FadeIn(notes[0], shift=UP * 0.1))
             vo.wait_until("b")
             self.play(FadeIn(notes[1], shift=UP * 0.1))
             vo.wait_until("b2")

@@ -56,6 +56,10 @@ Manim videos with local neural narration. See README.md for layout and build com
   since the course pages read it from the source.
   `python tools/preview_boards.py <film>` draws every panel as a still in seconds. Computer Science's
   own pictures (code, cells, trees, graphs, gates, tapes) are `explainer/cs/pics.py`, imported as `pix`.
+- No frame waits empty: `B.meanwhile(self, vo, "a", picture, r"a few words", also=(FadeIn(head),))` holds a large picture until
+  the beat's own drawing starts at mark `a` (a film's first beat never opens on a title over black), and a heading or a
+  first line that stands alone for 4.5 seconds or more is brought to the middle by the director over the picture its words name,
+  or its chapter's (`explainer/headline.py`; the walk lists these as `headlines` in `renders/walk/<film>.json`).
 - Cards carry a picture too: `point_cards` takes a fourth element per card, `history_card(..., pic=)` and
   `flow_chain(..., pics=[...])` a name from `explainer/thumbs.py` or a drawing. Names that draw something else than they
   say: `gate` is a logic gate (`barrier`), `funnel` a funnel plot (`sieve`), `scissors` supply and demand (`snip`),

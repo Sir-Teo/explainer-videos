@@ -25,14 +25,6 @@ class Hook(StatsScene):
         self.title(PART)
 
     def story(self):
-        tl = timeline(lit=(1971,)).to_edge(UP, buff=0.35)
-        rows = fit_rows(VGroup(
-            label(r"Moscow, \ 1971: \ Vladimir Vapnik and Alexey Chervonenkis", font_size=28),
-            label(r"choose the rule with the fewest mistakes on the sample", font_size=26, color=TRAINC),
-            label(r"when will its error on new data be close to its error on the sample?", font_size=26, color=TESTC),
-            label(r"not for one rule: \ for all the rules at once, \ uniformly", font_size=26, color=CLASSC),
-            label(r"the answer is one number: \ how many ways the class can label points", font_size=26, color=GOODC),
-        ), 12.4, 0.55, [0, -0.4, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Moscow, 1971. Vladimir Vapnik and Alexey Chervonenkis, working on pattern recognition, "
             "asked a question that became the foundation of learning theory. <bookmark mark='b'/> Suppose you choose, from "
@@ -42,10 +34,13 @@ class Hook(StatsScene):
             "mark='e'/> Their answer turned on a single combinatorial number: how many different ways the class can label a "
             "set of points."
         ) as vo:
-            self.play(FadeIn(tl))
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(D.person(2.6, color="#5AC8FA"), D.chalkboard(), D.person(2.6, color="#FFD166")), r"Moscow, 1971: Vapnik and Chervonenkis"),
+                B.Panel(B.pair(B.pic("clipboard"), D.trophy()), r"pick the rule with the fewest mistakes"),
+                B.Panel(B.pair(B.pic("separator"), B.say_("?", size=150)), r"will it do as well on new data?"),
+                B.Panel(B.many(lambda _: B.pic("separator"), 6, 3), r"the promise must hold for every rule at once"),
+                B.Panel(B.pic("options"), r"one number decides: the labellings it can make"),
+            ])
         self.clear_scene()
 
     def three(self):

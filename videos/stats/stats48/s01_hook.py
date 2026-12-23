@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats48.common import *  # noqa: F403
@@ -15,20 +18,15 @@ class Hook(StatsScene):
         self.title(PART)
 
     def story(self):
-        tl = timeline(lit=(1933, 1949, 1952)).to_edge(UP, buff=0.35)
-        rows = fit_rows(VGroup(
-            label(r"1933: \ Kolmogorov: \ the law of $\sqrt n \sup_x |F_n(x) - F(x)|$, \ by hard analysis", font_size=26),
-            label(r"1949: \ Doob: \ $\sqrt n(F_n - F)$ looks like a Brownian bridge, \ so its absolute supremum should too", font_size=26, color=EMPC),
-            label(r"1952: \ Donsker proves the guess: \ a central limit theorem for a whole random function", font_size=26, color=GOODC),
-            label(r"1956--1978: \ Skorokhod, \ Dudley: \ the measure theory it needed, \ and a far wider reach", font_size=26, color=CLASSC),
-        ), 12.4, 0.55, [0, -0.6, 0])
         with self.voiceover(
             "<bookmark mark='a'/> In 1933 Andrei Kolmogorov found the limiting law of the largest gap between an empirical distribution function and the true one, scaled by root n, by a long and difficult calculation. <bookmark mark='b'/> In 1949 Joseph Doob made a guess. Root n times the gap, as a function of x, behaves like a Brownian bridge, a Brownian motion pinned to zero at both ends. So its largest absolute value should behave like the largest absolute value of the bridge, and Kolmogorov's law should simply be the law of that maximum. <bookmark mark='c'/> Three years later Monroe Donsker proved it: a central limit theorem, not for a number, but for an entire random function. <bookmark mark='d'/> Making the proof airtight took Skorokhod and Dudley, and what they built became the theory of empirical processes, which now sits underneath most of modern statistics and machine learning."
         ) as vo:
-            self.play(FadeIn(tl))
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pic("ecdf"), r"1933, Kolmogorov: the largest gap"),
+                B.Panel(B.pair(B.pic("pin"), B.pic("random_walk"), B.pic("pin")), r"1949, Doob: a random path, pinned at both ends"),
+                B.Panel(B.pic("shield_check"), r"1952, Donsker proves the guess"),
+                B.Panel(B.pair(B.pic("blocks_tower"), B.pic("robot_head")), r"now it holds up statistics and machine learning"),
+            ])
         self.clear_scene()
 
     def paths(self):

@@ -18,13 +18,6 @@ class Hook(StatsScene):
         self.title(PART)
 
     def berkeley(self):
-        tl = timeline(lit=(1956, 1961)).to_edge(UP, buff=0.35)
-        rows = fit_rows(VGroup(
-            label(r"Berkeley, \ 1954--55: \ the Third Symposium on Mathematical Statistics and Probability", font_size=26, color=GREY_A),
-            label(r"Charles Stein: \ for three or more normal means, \ the sample means are \emph{inadmissible}", font_size=26, color=JSC),
-            label(r"another estimator has smaller expected squared error \ for every value of the means", font_size=26),
-            label(r"1961: \ with Willard James, \ an explicit one: \ the James--Stein estimator", font_size=26, color=S.ACCENT),
-        ), 12.4, 0.55, [0, -0.6, 0])
         with self.voiceover(
             "<bookmark mark='a'/> At the Third Berkeley Symposium, held in 1954 and 1955 and published in 1956, "
             "Charles Stein presented a result that many statisticians at first refused to believe. <bookmark "
@@ -33,10 +26,12 @@ class Hook(StatsScene):
             "whose expected squared error is smaller for every possible value of the means, with no exceptions. "
             "<bookmark mark='d'/> In 1961, with Willard James, he wrote one down: the James–Stein estimator, which "
             "shrinks every observation toward zero."       ) as vo:
-            self.play(FadeIn(tl))
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.chalkboard(), B.pic("explosion")), r"a result many refused to believe"),
+                B.Panel(B.pair(B.pic("target"), B.pic("target"), B.pic("target")), r"three averages? the obvious estimate can be beaten"),
+                B.Panel(D.trophy(), r"a smaller error, whatever the truth is"),
+                B.Panel(B.pic("shrink"), r"1961, James and Stein: pull them all toward zero"),
+            ])
         self.clear_scene()
 
     def risk(self):

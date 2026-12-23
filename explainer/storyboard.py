@@ -72,6 +72,8 @@ def resize(m, k: float):
 
 
 def fit(m, room=ROOM, at=CENTRE, grow=1.35):
+    if getattr(m, "what", None):        # one drawing alone: a wrench on an empty stage is drawn large
+        grow = max(grow, 3.0 / max(m.height, 1e-6))
     resize(m, min(room[0] / max(m.width, 1e-6), room[1] / max(m.height, 1e-6), grow))
     return m.move_to(at)
 

@@ -19,20 +19,15 @@ class Hook(StatsScene):
         self.title(PART)
 
     def story(self):
-        tl = timeline(lit=(1967,)).to_edge(UP, buff=0.35)
-        rows = fit_rows(VGroup(
-            label(r"a thousand people, \ five hundred measurements each, \ all pure noise", font_size=28),
-            label(r"every variable independent, \ variance 1: \ no structure at all", font_size=26, color=GREY_A),
-            label(r"run PCA: \ the top component's variance is 2.92, \ the bottom's 0.09", font_size=26, color=SPIKEC),
-            label(r"a naive reading: \ a strong first factor, \ and near-collinear directions", font_size=26, color=BADC),
-            label(r"both are artefacts of $p/n = 1/2$", font_size=26, color=BULKC),
-        ), 12.4, 0.55, [0, -0.4, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Take a thousand people and measure five hundred things about each, but make every measurement pure noise. <bookmark mark='b'/> Every variable is independent of every other, with variance one: there is no structure at all. <bookmark mark='c'/> Now run principal components. The top component has a variance of two point nine two, nearly three times what any direction truly has, and the bottom one a variance of point zero nine. <bookmark mark='d'/> A naive reading finds a strong first factor and a set of nearly collinear directions. <bookmark mark='e'/> Both are artefacts of having half as many variables as observations, and the Marchenko–Pastur law of Part fifty-one predicts their limiting scale; the finite-sample extremes fluctuate."       ) as vo:
-            self.play(FadeIn(tl))
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("crowd_dots"), D.spreadsheet()), r"a thousand people, five hundred columns"),
+                B.Panel(B.pic("dice"), r"and every number is pure noise"),
+                B.Panel(B.bars([(2.92, "2.92", "largest", "#FF7A7A"), (1.0, "1", "truth", "#C9D3E0"), (0.09, "0.09", "smallest", "#5AC8FA")]), r"yet one direction looks three times too strong"),
+                B.Panel(B.pic("hollow_mask"), r"a strong first factor? an illusion"),
+                B.Panel(B.say_(r"$p/n = 1/2$"), r"it comes from having too many columns"),
+            ])
         self.clear_scene()
 
     def spectrum(self):

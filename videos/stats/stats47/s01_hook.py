@@ -18,13 +18,6 @@ class Hook(StatsScene):
         self.title(PART)
 
     def story(self):
-        tl = timeline(lit=(1951,)).to_edge(UP, buff=0.35)
-        rows = fit_rows(VGroup(
-            label(r"Fisher's claim: \ the MLE's asymptotic variance $1/(nI)$ is the smallest possible", font_size=26),
-            label(r"1951: \ Joseph Hodges: \ $T_n = \bar x$ if $|\bar x| \ge n^{-1/4}$, \ else $0$", font_size=28, color=HODC),
-            label(r"at $\theta = 0$: \ $n\,E\,T_n^2 \to 0$; \ \ elsewhere: \ the same limit as $\bar x$", font_size=26, color=HODC),
-            label(r"Le Cam (1953): \ such points form a set of measure zero; \ Hájek (1970, 1972): \ the right theorem", font_size=26, color=S.ACCENT),
-        ), 12.4, 0.55, [0, -0.6, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Fisher had claimed that no estimator can have a smaller asymptotic variance than "
             "the maximum likelihood estimate's, one over n times the information. <bookmark mark='b'/> In 1951 Joseph"
@@ -36,10 +29,12 @@ class Hook(StatsScene):
             "is best. This part builds the toolkit and proof outlines for the regular-model convolution and local "
             "asymptotic minimax theorems."
         ) as vo:
-            self.play(FadeIn(tl))
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(D.trophy(), r"Fisher: nothing beats maximum likelihood"),
+                B.Panel(B.pair(B.say_(r"$\bar x$"), B.arrow(), B.say_(r"$0$")), r"1951, Hodges: close to zero? then say zero"),
+                B.Panel(B.pic("dip"), r"at zero, it beats the bound"),
+                B.Panel(B.pair(D.magnifier(), B.pic("shield_check")), r"Le Cam and Hájek: only at rare points"),
+            ])
         self.clear_scene()
 
     def risk(self):

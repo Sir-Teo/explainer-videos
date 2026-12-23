@@ -43,8 +43,9 @@ class Hook(VoiceoverScene):
             "how much of language is built in and how much is learned from statistics, has now run for nearly "
             "seventy years, and machines have joined it."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag), FadeIn(book))
-            vo.wait_until("a")
+            B.meanwhile(self, vo, "a", B.pair(D.book(), B.pic("speech"), B.pic("pigeon"), h=2.8, w=3.2),
+                        r"language, learnt like a pigeon's peck", also=(FadeIn(head), FadeIn(tag)))
+            self.play(FadeIn(book), run_time=0.5)
             self.play(GrowArrow(arrow), FadeIn(rev))
             for m, r in zip("bcd", rows):
                 vo.wait_until(m)

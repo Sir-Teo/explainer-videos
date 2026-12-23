@@ -20,21 +20,16 @@ class Hook(StatsScene):
         self.title(PART)
 
     def story(self):
-        tl = timeline(lit=(1956, 1982)).to_edge(UP, buff=0.35)
-        rows = fit_rows(VGroup(
-            label(r"the centre $\theta$ of a symmetric law with an \emph{unknown} shape $f$", font_size=28),
-            label(r"if $f$ were known: \ regular MLE, \ asymptotic variance $1/(n I_f)$, \ $I_f = \int (f'/f)^2 f$", font_size=26, color=GRADC),
-            label(r"1956: \ Stein asks: \ can we do as well \emph{without} knowing $f$?", font_size=26, color=GREY_A),
-            label(r"1975: \ Stone: \ yes, \ by estimating the score $-f'/f$ from the data", font_size=26, color=EFFC),
-            label(r"1982: \ Bickel: \ when, \ and why: \ knowing nothing can cost nothing", font_size=26, color=TANC),
-        ), 12.4, 0.55, [0, -0.6, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Here is a question that sounds impossible. Data come from a symmetric distribution centred at theta, but the shape of the distribution is unknown: it might be normal, or logistic, or heavy tailed, or bimodal. <bookmark mark='b'/> If the shape f were known, the maximum likelihood estimator under suitable regularity would have asymptotic variance one over n times the Fisher information of f, and nothing regular could do better. <bookmark mark='c'/> In 1956 Charles Stein asked whether the same accuracy can be had without knowing f. <bookmark mark='d'/> In 1975 Charles Stone showed that it can: estimate the shape's score function from the data themselves, and use it. <bookmark mark='e'/> And in 1982 Peter Bickel explained when and why this works. Sometimes, knowing nothing about an infinite-dimensional nuisance costs nothing at all."
         ) as vo:
-            self.play(FadeIn(tl))
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("bell"), B.pic("two_humps"), B.say_("?", size=150)), r"symmetric, but which shape?"),
+                B.Panel(B.pair(B.pic("bell"), B.arrow(), D.trophy()), r"if you knew the shape, the best is known"),
+                B.Panel(B.pic("eye_crossed"), r"1956, Stein: as good without knowing it?"),
+                B.Panel(B.pair(B.pic("scatter"), D.magnifier()), r"1975, Stone: yes, learn it from the data"),
+                B.Panel(B.pic("piggy"), r"1982, Bickel: not knowing can cost nothing"),
+            ])
         self.clear_scene()
 
     def table(self):

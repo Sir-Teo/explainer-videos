@@ -19,20 +19,15 @@ class Hook(StatsScene):
         self.title(PART)
 
     def story(self):
-        tl = timeline(lit=(1922,)).to_edge(UP, buff=0.35)
-        rows = fit_rows(VGroup(
-            label(r"pick a point uniformly on the sphere in $\mathbb R^n$; \ look at its first coordinate", font_size=28),
-            label(r"in 3 dimensions: \ anything from $-1$ to $1$, \ evenly spread", font_size=26, color=GREY_A),
-            label(r"in 1,000 dimensions: \ within $\pm 0.062$ of zero with probability 95\%", font_size=26, color=SPHC),
-            label(r"95\% lies near each equator fixed before sampling the point", font_size=26, color=SPHC),
-            label(r"Lévy (1922): \ the first concentration of measure", font_size=26, color=GOODC),
-        ), 12.4, 0.55, [0, -0.6, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Choose a point uniformly at random on the surface of a sphere and look at one of its coordinates. <bookmark mark='b'/> In three dimensions that coordinate is spread evenly between minus one and one: Archimedes knew that the sphere's area is uniform in height. <bookmark mark='c'/> In a thousand dimensions it is within about six hundredths of zero with probability ninety-five percent. <bookmark mark='d'/> So almost all of a high-dimensional sphere lies in a thin band around its equator. And since nothing distinguishes one coordinate from another, the same is true for each fixed equator. This is not a simultaneous claim: every point is the pole of some equator. <bookmark mark='e'/> Paul Lévy noticed this in his 1922 lectures. It was the first instance of what is now called concentration of measure, and it is the key to this part."        ) as vo:
-            self.play(FadeIn(tl))
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pic("sphere"), r"pick a random point on a sphere"),
+                B.Panel(B.pair(B.pic("sphere"), B.pic("ruler")), r"in three dimensions, every height is as likely"),
+                B.Panel(B.pic("bell"), r"in a thousand dimensions, its height is nearly zero"),
+                B.Panel(B.pic("world"), r"almost everything hugs the equator"),
+                B.Panel(B.pair(B.pic("quill"), D.book()), r"1922, Lévy: concentration of measure"),
+            ])
         self.clear_scene()
 
     def sphere(self):

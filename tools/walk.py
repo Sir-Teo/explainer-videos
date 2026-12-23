@@ -493,6 +493,8 @@ def _walk(film, module, cls, got):
     s.setup()
     s.construct()
     got["seconds"] = round(renderer.time, 1)
+    got["headlines"] = [[x["time"], x["headline"]] for x in getattr(s, "shots", ()) if "headline" in x]    # headings
+    # that stood alone, and the picture each got (``explainer/headline.py``)
     for up, where, _ in bare.values():
         if up > 20:
             got["faults"].append(["bare", "a chart with nothing in it", 0, where, round(up, 1)])

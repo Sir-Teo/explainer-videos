@@ -48,8 +48,9 @@ class Hook(VoiceoverScene):
             "a list, and yet it was still in him: he learned it again in two thirds of the time. Memory is more than "
             "what you can call up."
         ) as vo:
-            self.play(FadeIn(tag), FadeIn(rows[0]))
-            vo.wait_until("a")
+            B.meanwhile(self, vo, "a", B.pair(B.pic("brain"), B.pic("ruler"), B.say_("?", size=150), h=2.8, w=3.4),
+                        r"can memory be measured?", also=(FadeIn(tag),))
+            self.play(FadeIn(rows[0]), run_time=0.5)
             self.play(LaggedStart(*[FadeIn(s, shift=DOWN * 0.15) for s in syll], lag_ratio=0.25), run_time=2.0)
             vo.wait_until("b")
             self.play(FadeOut(syll), FadeIn(strip))

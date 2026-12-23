@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats9.common import *  # noqa: F403
@@ -22,7 +25,6 @@ class Hook(StatsScene):
             label(r"numbered in sequence: \ the largest number seen says something about how many exist", font_size=24, color=S.ACCENT),
             label(r"R. Ruggles \& H. Brodie, \ \emph{JASA} (1947), \ told the story after the war", font_size=22, color=GREY_A),
         ), 12.6, 0.3, [0, -1.6, 0])
-        intro = label('Estimating production from captured serial numbers', font_size=36)
         with self.voiceover(
             "In the Second World War, Allied planners needed a number: how many tanks was Germany building each month? "
             "<bookmark mark='a'/> Conventional intelligence, from spies, aerial photographs and prisoners, gave one "
@@ -32,10 +34,8 @@ class Hook(StatsScene):
             "sequence carry information: the largest one you've seen tells you something about how many exist. "
             "<bookmark mark='d'/> Richard Ruggles and Henry Brodie described the work after the war, in 1947."
         ) as vo:
-            self.play(FadeIn(intro))
-            self.play(FadeIn(tl))
-            vo.wait_until("a")
-            self.play(FadeOut(intro), run_time=0.25)
+            B.meanwhile(self, vo, "a", B.pair(B.pic("army_tank"), B.pic("army_tank"), B.say_("?", size=150), h=2.8, w=4.0),
+                        r"how many tanks a month?", also=(FadeIn(tl),))
             self.play(FadeIn(hc, shift=UP * 0.2))
             for k, m_ in enumerate("bcd"):
                 vo.wait_until(m_)

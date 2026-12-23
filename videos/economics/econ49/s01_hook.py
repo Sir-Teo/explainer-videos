@@ -53,9 +53,9 @@ class Hook(VoiceoverScene):
             "the cars and how large to make the fine. His paper, Crime and Punishment: An Economic Approach, "
             f"appeared in {T['paper']}."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag), FadeIn(who[0], shift=UP * 0.1), run_time=1.0)
-            vo.wait_until("a")
-            self.play(FadeIn(who[1]))
+            B.meanwhile(self, vo, "a", B.pair(D.car(), B.pic("clock"), h=2.8, w=4.4),
+                        r"an economist, late, looking for a place to park", also=(FadeIn(head), FadeIn(tag)))
+            self.play(FadeIn(who, shift=UP * 0.1))
             vo.wait_until("b")
             self.play(FadeIn(opts[0], shift=UP * 0.1))
             vo.wait_until("c")

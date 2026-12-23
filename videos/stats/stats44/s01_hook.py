@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 import numpy as np
 
 from videos.stats.stats44.common import *  # noqa: F403
@@ -15,13 +18,6 @@ class Hook(StatsScene):
         self.title(PART)
 
     def quarrel(self):
-        tl = timeline(lit=(1906, 1913)).to_edge(UP, buff=0.35)
-        rows = fit_rows(VGroup(
-            label(r"1902: \ Pavel Nekrasov, \ Moscow: \ the law of large numbers \emph{requires} independence", font_size=26, color=GREY_A),
-            label(r"so, \ he argued, \ the regularity of social statistics proves free will", font_size=24, color=GREY_A),
-            label(r"1906: \ Andrei Markov, \ St Petersburg: \ the law holds for dependent chains too", font_size=26, color=CHAINC),
-            label(r"1913: \ to show it on real data, \ he counts the letters of a poem", font_size=26, color=S.ACCENT),
-        ), 12.4, 0.55, [0, -0.6, 0])
         with self.voiceover(
             "<bookmark mark='a'/> In 1902 the Moscow mathematician Pavel Nekrasov argued that the law of large "
             "numbers requires independence, <bookmark mark='b'/> and concluded, because social statistics are "
@@ -31,10 +27,12 @@ class Hook(StatsScene):
             "<bookmark mark='d'/> And in January 1913, at the two hundredth anniversary of Bernoulli's law, he showed"
             " it on real data, by counting the letters of a poem."
         ) as vo:
-            self.play(FadeIn(tl))
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pic("urn_balls"), r"1902, Nekrasov: averages settle only for independent events"),
+                B.Panel(B.pair(B.pic("two_paths"), B.pic("brain")), r"so our acts must be free, he argued"),
+                B.Panel(B.pic("links"), r"1906, Markov: linked events settle too"),
+                B.Panel(B.pair(D.book(), D.magnifier()), r"1913: he counts the letters of a poem"),
+            ])
         self.clear_scene()
 
     def letters(self):

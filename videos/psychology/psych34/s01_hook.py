@@ -73,8 +73,9 @@ class Hook(VoiceoverScene):
             "for each wrong answer give the learner an electric shock, fifteen volts stronger than the last. "
             "<bookmark mark='d'/>"
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag), FadeIn(rows[0]))
-            vo.wait_until("a")
+            B.meanwhile(self, vo, "a", B.pair(D.newspaper(), B.arrow(), B.pic("brain"), h=2.8, w=3.4),
+                        r"wanted: men for a study of memory", also=(FadeIn(head), FadeIn(tag)))
+            self.play(FadeIn(rows[0]), run_time=0.5)
             self.play(FadeIn(rooms), FadeIn(exp_), FadeIn(tea), FadeIn(lea), FadeIn(cap), FadeIn(rows[1]))
             vo.wait_until("b")
             self.play(FadeIn(rows[2]), Indicate(lea, color=CROWD))

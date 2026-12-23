@@ -23,6 +23,8 @@ chooses the shot for it:
   an empty frame fill the picture instead;
 * **it points**: through a wait, the label whose words are being spoken lights up, a light runs along a curve nobody
   names, and the camera breathes when there is neither (``explainer/pointing.py``; ``POINT = False`` turns it off);
+* **a heading is never left at the top of an empty frame**: with seconds to go before anything joins it, it stands large
+  in the middle, over the picture its words name (``explainer/headline.py``);
 * **words can be read where they land**: dark ink on a pale shape, a halo on a label a line runs behind
   (``explainer/legible.py``);
 * **sources and ``simulated`` tags travel with the camera** in their corner, at the size they were set, and a shot in
@@ -50,7 +52,7 @@ from manim import (DOWN, UP, AnimationGroup, FadeIn, FadeOut, MovingCameraScene,
                    VMobject, Wait, config, rate_functions)
 from manim.animation.animation import prepare_animation
 
-from explainer import legible, pointing, spotlight
+from explainer import headline, legible, pointing, spotlight
 from explainer.entrances import regroup
 from explainer.voiceover import VoiceoverScene
 
@@ -880,7 +882,8 @@ class Directed:
             return None
         if a or k:
             return super().wait(duration, *a, **k)
-        return self._pass(duration)
+        duration -= headline.show(self, duration)
+        return self._pass(duration) if duration > 1.0 / self.renderer.camera.frame_rate else None
 
     def _hold(self, duration):
         """A long look at words said large: the camera breathes, so the picture is never a photograph."""
@@ -1043,6 +1046,9 @@ class Directed:
         self._drop_frame()
         self._opened = False
         self._by_hand = self._by_hand and not self._is_home()
+
+
+Directed._director = Directed      # where the scene's own verbs begin, for ``headline``
 
 
 class DirectedScene(Directed, VoiceoverScene, MovingCameraScene):

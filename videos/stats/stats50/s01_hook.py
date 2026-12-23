@@ -19,21 +19,16 @@ class Hook(StatsScene):
         self.title(PART)
 
     def story(self):
-        tl = timeline(lit=(1972, 1980)).to_edge(UP, buff=0.35)
-        rows = fit_rows(VGroup(
-            label(r"Part 29: \ a kernel density estimate's error $\asymp n^{-4/5}$, \ for twice-differentiable densities", font_size=26),
-            label(r"could a cleverer method do better? \ $n^{-1}$, \ like a parametric model?", font_size=26, color=GREY_A),
-            label(r"1972: \ Farrell: \ no: \ at a point, \ no estimator beats $n^{-2s/(2s+1)}$ uniformly", font_size=26, color=LOWC),
-            label(r"1980: \ Stone: \ for $s$ derivatives in $d$ dimensions, \ the rate is $n^{-2s/(2s+d)}$, \ for every method", font_size=26, color=LOWC),
-            label(r"a speed limit, \ and the curse of dimensionality, \ as theorems", font_size=26, color=HYPC),
-        ), 12.4, 0.55, [0, -0.6, 0])
         with self.voiceover(
             "<bookmark mark='a'/> In Part twenty-nine a kernel density estimate's squared error shrank like n to the minus four fifths for a density with two derivatives, slower than the one over n of a parametric model. <bookmark mark='b'/> The natural question is whether a cleverer method could do better. <bookmark mark='c'/> In 1972 Roger Farrell proved that it cannot: at a single point, no estimator, of any kind, beats that rate uniformly over the smoothness class. <bookmark mark='d'/> In 1980 Charles Stone found the general law: with s derivatives in d dimensions, over the specified bounded smoothness class, the minimax squared-error rate is n to the minus two s over two s plus d, for every method whatsoever. <bookmark mark='e'/> It is a speed limit, and it turns the curse of dimensionality from a slogan into a theorem. It also changed what statisticians try to prove about their methods: not just that an estimator converges, but that it converges as fast as anything possibly could."
         ) as vo:
-            self.play(FadeIn(tl))
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pic("decay"), r"the error falls, but slowly"),
+                B.Panel(B.pair(B.pic("light_bulb"), B.say_("?", size=150)), r"could a cleverer method do better?"),
+                B.Panel(B.pic("barrier"), r"1972, Farrell: no"),
+                B.Panel(B.pic("gauge_face"), r"1980, Stone: a speed limit for every method"),
+                B.Panel(B.pair(B.pic("sphere"), B.pic("hourglass")), r"more dimensions, slower learning: now a theorem"),
+            ])
         self.clear_scene()
 
     def rates(self):
