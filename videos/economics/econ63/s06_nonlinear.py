@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from videos.economics.econ63.common import *  # noqa: F403
 
 THETAS = (("theta_0.15", 0.15, SHOCK), ("theta_0.5", 0.5, SEED), ("theta_1", 1.0, GREY_B), ("theta_1.5", 1.5, LINK))
@@ -90,11 +91,11 @@ class Nonlinear(VoiceoverScene):
             "costs more than the last. The network matters again, through prices: a sector that everyone needs "
             "and nobody can replace becomes a bigger share of the economy exactly when it fails."
         ) as vo:
-            self.play(FadeIn(ax), FadeIn(tag))
+            self.play(FadeIn(tag))
             vo.wait_until("a")
             self.play(FadeIn(side[0]), FadeIn(side[1]))
-            vo.wait_until("b")
-            self.play(Create(lines[2]), run_time=1.2)
+            B.beside(self, vo, (-6.3, 0.9, -2.6, 2.4), [None], [("plug > pie", r"the slope: energy's share of sales")], until="b")
+            self.play(FadeIn(ax), Create(lines[2]), run_time=1.2)
             vo.wait_until("c")
             self.play(Create(lines[0]), Create(lines[1]), Create(lines[3]), FadeIn(side[2]), run_time=1.6)
         self.clear_scene()

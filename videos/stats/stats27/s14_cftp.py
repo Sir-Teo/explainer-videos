@@ -129,10 +129,10 @@ class CFTP(StatsScene):
             group.add(A)
             anims.append((top, bot, grid, T))
         rows = fit_rows(VGroup(
-            label(r"green: \ from all $+$; \ red: \ from all $-$; \ $16 \times 16$ spins", font_size=22),
-            label(rf"$\beta = 0.3$: \ coalesced from $T = {d['warm']['T']}$", font_size=22, color=HIT),
-            label(rf"$\beta = 0.42$, \ nearer the critical 0.44: \ $T = {d['near']['T']}$", font_size=22, color=PATH),
-        ), 12.0, 0.2, [0, -3.25, 0])
+            label(r"green: \ from all $+$ \\ red: \ from all $-$", font_size=22),
+            label(rf"$\beta = 0.3$: \ they meet \\ from $T = {d['warm']['T']}$", font_size=22, color=HIT),
+            label(rf"$\beta = 0.42$: \ slower, \\ from $T = {d['near']['T']}$", font_size=22, color=PATH),
+        ), 4.0, 0.3, [0, -1.75, 0])
         with self.voiceover(
             "<bookmark mark='a'/> A sixteen-by-sixteen grid. In green, the magnetization of the chain started from "
             "all plus; in red, from all minus. <bookmark mark='b'/> At beta of point three the two meet within "
@@ -143,8 +143,10 @@ class CFTP(StatsScene):
             "observed coalescence horizon is a random computational cost, not the exact mixing time."
         ) as vo:
             self.add(seeded_tag())
-            self.play(FadeIn(group), FadeIn(rows[0]))
             vo.wait_until("a")
+            B.beside(self, vo, (-5.75, 5.75, -2.6, 2.6), [None, "In green"], [
+                ("tiles", r"a grid of plus and minus"), ("two_paths", r"two chains, from opposite ends")], until="b")
+            self.play(FadeIn(group), FadeIn(rows[0]))
             for k, m_ in enumerate("bc"):
                 vo.wait_until(m_)
                 top, bot, grid, T = anims[k]

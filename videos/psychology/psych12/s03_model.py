@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from videos.psychology.psych12.common import *  # noqa: F403
 
 
@@ -60,9 +62,14 @@ class Model(VoiceoverScene):
             f"{100 * d['hit']:.0f} percent. <bookmark mark='e'/> The part of the noise distribution past the "
             f"line is the false-alarm rate: {100 * d['fa']:.0f} percent."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag), FadeIn(A), FadeIn(rows[0]))
-            vo.wait_until("b")
-            self.play(Create(g.noise), FadeIn(ln), Create(g.signal), FadeIn(ls), FadeIn(rows[1]), run_time=2.0)
+            self.play(FadeIn(head), FadeIn(tag))
+            room = (-6.3, 1.2, -2.6, 2.4)
+            B.beside(self, vo, room, [None, "brought into"], [
+                ("radar", r"worked out for radar receivers"), ("radar > eye", r"then for people")], until="a")
+            self.play(FadeIn(rows[0]))
+            B.beside(self, vo, room, [None, "noisy"], [
+                ("eye > $x$", r"each trial gives one number"), ("dice > $x$", r"and the number is noisy")], until="b")
+            self.play(FadeIn(A), Create(g.noise), FadeIn(ln), Create(g.signal), FadeIn(ls), FadeIn(rows[1]), run_time=2.0)
             vo.wait_until("c")
             self.play(Create(crit), FadeIn(cl), FadeIn(rows[2]))
             vo.wait_until("d")

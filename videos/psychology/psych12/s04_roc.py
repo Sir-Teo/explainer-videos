@@ -3,6 +3,7 @@ from __future__ import annotations
 import numpy as np
 from scipy import stats
 
+from explainer import storyboard as B
 from videos.psychology.psych12.common import *  # noqa: F403
 
 
@@ -207,13 +208,14 @@ class Roc(VoiceoverScene):
             "on the same curve the payoffs would have traced. That agreement, ratings and payoffs moving one "
             "line, was among the early evidence that the theory describes something real."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag), FadeIn(R), Create(diag))
-            vo.wait_until("a")
+            self.play(FadeIn(head), FadeIn(tag))
+            B.beside(self, vo, (-5.75, 5.75, -2.6, 2.4), [None, "a faster way"], [
+                ("clock*5 > pin*5", r"a whole session for every point"), ("clock > pin*5", r"five points from one session?")], until="a")
             self.play(FadeIn(table), FadeIn(rows[0]))
             vo.wait_until("b")
             self.play(FadeIn(rows[1]))
             vo.wait_until("c")
-            self.play(LaggedStart(*[FadeIn(p, scale=0.5) for p in pts[::-1]], lag_ratio=0.3), FadeIn(rows[2]), run_time=2.5)
+            self.play(FadeIn(R), Create(diag), LaggedStart(*[FadeIn(p, scale=0.5) for p in pts[::-1]], lag_ratio=0.3), FadeIn(rows[2]), run_time=2.5)
             vo.wait_until("d")
             self.play(Create(true), FadeIn(rows[3]))
         self.clear_scene()

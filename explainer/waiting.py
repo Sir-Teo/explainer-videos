@@ -149,7 +149,8 @@ laffer likelihood logistic lorenz outage outcomes outlier payoff phillips platea
 separator shock shrink skew spectrum spike spikes steps tangent trojan two_humps two_trends u_curve wave waves_match fifteen
 D.price_tag D.gauge D.nod D.spreadsheet D.scoreboard D.price_board""".split())
 # words that mean another thing in one series than what they draw: a memory's bus, bank and store, a register of voters
-SENSES = {"cs": set("tax taxes store stores bus buses bank banks traffic bridge bridges school language languages price prices".split()),
+SENSES = {"cs": set("tax taxes store stores bus buses bank banks traffic bridge bridges school language languages price prices expensive cheap cheaper cheapest cheaply".split()),
+          "cs28": {"code", "codes", "source"},       # the codes that correct errors, not programs
           "stats": set("bank banks register registers registered cache student".split()),
           "econ": set("register registers registered cache memory secret".split()),
           "psych": set("register registers registered cache store stores bank banks bridge read reading reader readers".split())}
@@ -176,7 +177,7 @@ def named(film: str, said: str) -> list:
     """The pictures of what ``said`` names, in the order it names them."""
     from . import chapter_art
 
-    hits, other = {}, SENSES.get(re.match("[a-z]*", film)[0], ())
+    hits, other = {}, set(SENSES.get(re.match("[a-z]*", film)[0], ())) | set(SENSES.get(film, ()))
     for rx, v in _vocabulary(film):
         for m in rx.finditer(said) if v not in chapter_art.LOOSE else ():
             if re.match(r"famil\w+ of\b", said[m.start():]) and not re.match(r"famil\w+ of (?:two|three|four|five|six|the)\b", said[m.start():]):
