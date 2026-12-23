@@ -209,12 +209,13 @@ class Text(WatchScene):
             "eight hundred and eighty-eight words, more than a third of the vocabulary, occur exactly once. So an "
             "index must handle a few enormous postings lists and a vast number of tiny ones, both cheaply."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(g))
+            large = right.copy().scale_to_fit_height(5.4).move_to([0, -0.4, 0])     # the chart comes when it is plotted
+            self.play(FadeIn(head), FadeIn(large[0]))
             vo.wait_until("a")
-            self.play(FadeIn(btitle), LaggedStart(*[FadeIn(r, shift=RIGHT * 0.2) for r in bars], lag_ratio=0.2),
-                      run_time=2)
-            self.play(FadeIn(notes[0]))
+            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.2) for r in large[1]], lag_ratio=0.2), run_time=2)
             vo.wait_until("b")
+            self.play(ReplacementTransform(large, right), run_time=0.7)
+            self.play(FadeIn(g), FadeIn(notes[0]), run_time=0.5)
             self.play(LaggedStart(*[FadeIn(d, scale=0.5) for d in dots], lag_ratio=0.12), run_time=2)
             self.play(Create(fit), FadeIn(fl))
             vo.wait_until("c")

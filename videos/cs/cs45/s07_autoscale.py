@@ -128,9 +128,11 @@ class Autoscale(WatchScene):
             "hundred. <bookmark mark='d'/> At a gain of one, Kubernetes' rule, it slams between one server and "
             "the quota of two hundred. Only the gain changed."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(cap_l), *[FadeIn(p[0]) for p in panels], *[Create(p[1]) for p in panels])
+            self.play(FadeIn(head), FadeIn(cap_l), FadeIn(panels[0][0]), Create(panels[0][1]))
             for mk, p in zip("abcd", panels):
                 vo.wait_until(mk)
+                if mk != "a":           # each run's chart comes with its curve, so none waits empty
+                    self.play(FadeIn(p[0]), Create(p[1]), run_time=0.6)
                 self.play(Create(p[2]), run_time=2.0)
         self.wait(0.4)
         self.clear_scene()
@@ -168,6 +170,18 @@ class Autoscale(WatchScene):
                           rf"$K < {k_max(3):.2f}$ \ --- \ every one of our four runs lands on the predicted side",
                           5.4, font_size=19, color=HEAD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.2).move_to([3.5, -0.2, 0])
+        # until the map of gains is told: the run that never settles, and what its controller sees, three steps late
+        late = a["0.5-3"]
+        sees = [(x["t"], x["servers"]) for x in late["series"]][:44]
+        w = axes([0, 44, 10], [0, 120, 40], x_length=5.6, y_length=3.7, x_label=r"step", y_label=r"servers",
+                 xticks=range(0, 41, 10), yticks=(0, 40, 80, 120)).move_to([-3.35, -0.35, 0])
+        now = trace(w.ax, sees, NO, width=4)
+        old = DashedVMobject(trace(w.ax, [(t + late["delay"], v) for t, v in sees[:-late["delay"]]], HEAD, width=3),
+                             num_dashes=70)
+        goal = DashedLine(w.ax.c2p(0, late["ideal"]), w.ax.c2p(44, late["ideal"]), color=GREY_B, stroke_width=2)
+        key = VGroup(label(r"servers now", font_size=24, color=NO),
+                     label(rf"what it acts on: \ {late['delay']} steps old", font_size=24, color=HEAD)).arrange(
+            RIGHT, buff=0.5).next_to(w, DOWN, buff=0.12)
         with self.voiceover(
             "Here is why. <bookmark mark='a'/> Near the right size, each step corrects the"
             " error by K times the error as it was d steps ago. So once the fleet is big enough, the controller"
@@ -177,10 +191,15 @@ class Autoscale(WatchScene):
             " runs land exactly where the curve predicts. As Maxwell found for steam-engine governors in 1868, "
             "the more a loop lags, the gentler it must be."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(g))
+            self.play(FadeIn(head), FadeIn(w), Create(goal))
             vo.wait_until("a")
             self.play(FadeIn(steps[0]), FadeIn(steps[1]), FadeIn(steps[2]))
+            self.play(Create(now), FadeIn(key[0]), run_time=3)
+            vo.wait_until("So once the fleet")
+            self.play(Create(old), FadeIn(key[1]), run_time=2.5)
             vo.wait_until("b")
+            self.play(FadeOut(VGroup(w, now, old, goal, key)), run_time=0.35)
+            self.play(FadeIn(g), run_time=0.5)
             self.play(FadeIn(steps[3]), FadeIn(steps[4]))
             self.play(FadeIn(region), Create(curve), FadeIn(dots), FadeIn(rl), FadeIn(ul), FadeIn(steps[5]))
             vo.wait_until("c")

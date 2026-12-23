@@ -206,12 +206,12 @@ class Orchestration(WatchScene):
             " step, but after each crash it is short for a single step, whatever was lost. <bookmark mark='c'/>"
             " Kubernetes' controllers work this way: an event is only a hint to look sooner."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(top[0]), FadeIn(bot[0]), FadeIn(xl), Create(top[1]), Create(bot[1]),
-                      Create(top[2]), Create(bot[2]), FadeIn(crash_l))
+            self.play(FadeIn(head), FadeIn(top[0]), Create(top[1]), Create(top[2]), FadeIn(crash_l))
             vo.wait_until("a")
             self.play(Create(top[3]), run_time=2.5)
             self.play(FadeIn(notes[0]))
             vo.wait_until("b")
+            self.play(FadeIn(bot[0]), FadeIn(xl), Create(bot[1]), Create(bot[2]), run_time=0.6)
             self.play(Create(bot[3]), run_time=2.5)
             self.play(FadeIn(notes[1]))
             vo.wait_until("c")
