@@ -84,13 +84,15 @@ class Crash(WatchScene):
             "the file system corrupt, and 22 more show the wrong bytes."
         ) as vo:
             self.play(FadeIn(head), FadeIn(steps[0]))
-            vo.wait_until("a")
+            room = (-5.75, 5.75, -2.9, 0.3)
+            B.beside(self, vo, room, ["records every"], [("disc > clipboard", r"every write, written down")], until="a")
             self.play(FadeIn(steps[1]))
-            vo.wait_until("b")
+            B.beside(self, vo, room, [None, "Of the writes"], [
+                ("barrier", r"a flush: all before it are safe"), ("shuffle", r"after it: any of them, in any order")], until="b")
             self.play(FadeIn(steps[2]))
-            vo.wait_until("c")
+            B.beside(self, vo, room, [None], [("disc*3 > magnifier", r"every disk there could be, examined")], until="c")
             self.play(FadeIn(steps[3]))
-            vo.wait_until("d")
+            B.beside(self, vo, room, [None], [("folder*4", r"four everyday operations")], until="d")
             self.play(FadeIn(tab), FadeIn(foot))
         self.wait(0.3)
         self.clear_scene()

@@ -6,6 +6,7 @@ import random
 import numpy as np
 
 from explainer.cs import *  # noqa: F403
+from explainer import storyboard as B
 from videos.cs.cs36.common import (DATA, HEAD, KERN, LAM, NO, PART, YES, box, grid_table, load)
 
 
@@ -60,9 +61,10 @@ class Mac(WatchScene):
             "<bookmark mark='d'/> If stations may start only at slot boundaries, the window halves, and the "
             "throughput doubles to one over e."
         ) as vo:
-            self.play(FadeIn(head), GrowArrow(axis), FadeIn(tl))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(f) for f in frames], lag_ratio=0.12), run_time=2.0)
+            B.beside(self, vo, (-5.75, 5.75, -2.8, 2.6), [None, "every station", "when you have"], [
+                ("cell_tower > world", r"the islands of Hawaii, by radio"), ("cell_tower*4", r"many stations, one frequency"),
+                ("envelope > cell_tower", r"a frame? send it")], until="a")
+            self.play(FadeIn(head), GrowArrow(axis), FadeIn(tl), LaggedStart(*[FadeIn(f) for f in frames], lag_ratio=0.12), run_time=2.0)
             vo.wait_until("b")
             self.play(FadeIn(vg), FadeIn(deriv[0]))
             vo.wait_until("c")

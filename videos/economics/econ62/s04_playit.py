@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from videos.economics.econ62.common import *  # noqa: F403
 
 ORDER = ("record and act on defects", "count and cut inventory", "a faster loom", "pay for performance")
@@ -25,7 +26,7 @@ class PlayIt(VoiceoverScene):
             rows.add(label(rf"{n} \ \ {key}: \ costs \${t['cost']:.0f} thousand; \ {what} if it works; \ works "
                            rf"{100 * t['p']:.0f}\% of the time", font_size=21,
                            color=(PLANT, OWN, GREY_A, WORK)[NAMES.index(n)]))
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.35).move_to(UP * 0.3)
+        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.28).move_to(UP * 1.45)
         if rows.width > 13.0:
             rows.width = 13.0
         facts = label(rf"one Island plant: \ revenue \${P['revenue'] / 1000:.0f} million a year, \ inventory worth "
@@ -45,10 +46,12 @@ class PlayIt(VoiceoverScene):
             "time. <bookmark mark='e'/> Which pays the most for each dollar it costs, over three years?"
         ) as vo:
             self.play(FadeIn(facts), FadeIn(tag))
+            pics = [("magnifier > wrench", r"find each defect, and fix it", PLANT), ("parcel*3 > parcel*2", r"hold a third less stock", OWN),
+                    ("factory > tshirt*3", r"a faster machine, more cloth", COST), ("person > wallet", r"pay for what is made", WORK)]
             for k, mk in enumerate("abcd"):
                 vo.wait_until(mk)
                 self.play(FadeIn(rows[k], shift=RIGHT * 0.15))
-            vo.wait_until("e")
+                B.beside(self, vo, (-5.75, 5.75, -2.9, 0.2), [None], [pics[k]], until="bcde"[k])
         ring = countdown().scale(0.6).next_to(rows, DOWN, buff=0.5)
         self.play(FadeIn(ring))
         self.add(ring[1])

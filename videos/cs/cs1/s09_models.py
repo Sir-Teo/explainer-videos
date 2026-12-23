@@ -3,6 +3,7 @@ from __future__ import annotations
 import numpy as np
 
 from explainer.cs import *  # noqa: F403
+from explainer import storyboard as B
 from videos.cs.cs1.common import (COST, CTRL, DATA, FUNC, HEAD, HIST, NO, PART, YES, bowl, fmt, say, load, pebble,
                                   pebble_pile, step_counter)
 
@@ -281,7 +282,8 @@ class Models(WatchScene):
             "Turing machine. Eight cases, and nothing else, is universal."
         ) as vo:
             self.play(LaggedStart(*[FadeIn(i, shift=DOWN * 0.1) for i in icons], lag_ratio=0.1), FadeIn(il))
-            vo.wait_until("a")
+            B.beside(self, vo, (-5.75, 5.75, -2.8, 1.5), [None, "by a fixed table"], [
+                (icons[1].copy().scale(4), r"three cells in, one cell out"), (icons.copy().scale(1.5), r"eight cases: the whole machine")], until="a")
             self.play(FadeIn(img), FadeIn(tl))
             vo.wait_until("b")
             self.play(Indicate(img, scale_factor=1.02, color=HEAD))

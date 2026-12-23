@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from videos.economics.econ49.common import *  # noqa: F403
 
 SERIES_COLS = {"World": WHITE, "China": "#F25F5C", "South Korea": "#C9A0FF", "India": "#F2C14E",
@@ -152,9 +153,11 @@ class Fertility(VoiceoverScene):
             "weeks. With all a quarter of a million, Angrist and Evans found the effect real but smaller than "
             "the naive comparison suggests, and absent for more educated women."
         ) as vo:
-            self.play(FadeIn(ax), FadeIn(tag), FadeIn(steps[0]), run_time=1.0)
-            vo.wait_until("a")
-            self.play(LaggedStart(*[GrowFromEdge(b[0], DOWN) for b in bars], lag_ratio=0.3),
+            self.play(FadeIn(tag))
+            B.beside(self, vo, (-5.75, 5.75, -2.8, 2.6), [None, "or do women", "found a lever"], [
+                ("cradle > briefcase", r"do children change the work?"), ("briefcase > cradle", r"or work, the children?"),
+                ("dice > family", r"a lottery nature runs")], until="a")
+            self.play(FadeIn(ax), FadeIn(steps[0]), LaggedStart(*[GrowFromEdge(b[0], DOWN) for b in bars], lag_ratio=0.3),
                       LaggedStart(*[FadeIn(VGroup(b[1], b[2])) for b in bars], lag_ratio=0.3), run_time=2.0)
             vo.wait_until("b")
             self.play(Indicate(VGroup(bars[0], bars[1]), color=WHITE, scale_factor=1.04), run_time=1.2)

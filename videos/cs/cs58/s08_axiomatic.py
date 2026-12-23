@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from explainer.cs import *  # noqa: F403
+from explainer import storyboard as B
 from videos.cs.cs58.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, load, mono
 
 
@@ -357,8 +358,9 @@ class Axiomatic(WatchScene):
             "assertions are given, and that assertions can express wlp. <bookmark mark='g'/> Part fifty-four's "
             "tools discharge exactly those assertions; this chapter is why their rules are right."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(wl))
-            vo.wait_until("a")
+            self.play(FadeIn(head))
+            B.beside(self, vo, (-5.75, 5.75, -2.8, 2.4), [None], [("target or repeat", r"it ends in $Q$, or it runs forever")], until="a")
+            self.play(FadeIn(wl))
             stepwise(self, rows, whys, "bcde", vo)
             vo.wait_until("f")
             self.play(Create(frame), LaggedStart(*[FadeIn(t) for t in right], lag_ratio=0.4), run_time=2.4)

@@ -367,3 +367,15 @@ def test_a_mobject_with_its_own_heads_is_not_a_table():
 
     g = MaskGrid(4, ["age", "income"])
     assert isinstance(d.tables([g]), (dict, list))
+
+
+def test_a_picture_can_still_be_seen_behind_a_sentence_and_cards_do_not_make_way():
+    from manim import RoundedRectangle, VGroup
+
+    from explainer.analysis import label
+    from explainer.director import Directed
+
+    assert 0.4 < Directed.VEIL < 0.75
+    words = label("a small chance of a gain", font_size=24)
+    assert Directed._is_card(VGroup(RoundedRectangle(width=5.6, height=2.0), words))
+    assert not Directed._is_card(words)

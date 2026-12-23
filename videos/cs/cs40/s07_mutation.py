@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from explainer.cs import *  # noqa: F403
+from explainer import storyboard as B
 from videos.cs.cs40.common import (DATA, HEAD, KERN, LAM, NO, PART, YES, code_block, grid_table, load)
 
 
@@ -97,9 +98,10 @@ class Mutation(WatchScene):
             "mutants. <bookmark mark='c'/> Most survivors live on lines the tests never run: error paths and "
             "directives nobody tested. Ten are worse. They change lines the tests do run, and the tests still pass."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(stats[0]))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(s) for s in squares], lag_ratio=0.01), run_time=3)
+            self.play(FadeIn(head))
+            B.beside(self, vo, (-5.75, 5.75, -2.8, 2.4), [None, "unit tests"], [
+                ("code_page > chip", r"the assembler: words into machine code"), ("shield_check", r"its tests, and every one passes")], until="a")
+            self.play(FadeIn(stats[0]), LaggedStart(*[FadeIn(s) for s in squares], lag_ratio=0.01), run_time=3)
             vo.wait_until("b")
             self.play(FadeIn(stats[1]), FadeIn(stats[3]))
             self.play(FadeIn(stats[2]), FadeIn(key[0]))

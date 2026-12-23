@@ -50,7 +50,7 @@ import weakref
 from contextlib import contextmanager
 
 import numpy as np
-from manim import (DOWN, UP, AnimationGroup, FadeIn, FadeOut, MovingCameraScene, Rectangle, ValueTracker, VGroup,
+from manim import (DOWN, UP, AnimationGroup, FadeIn, FadeOut, MovingCameraScene, Rectangle, RoundedRectangle, ValueTracker, VGroup,
                    VMobject, Wait, config, rate_functions)
 from manim.animation.animation import prepare_animation
 
@@ -389,6 +389,7 @@ class Directed:
     FILE = 0.55         # seconds a line said large takes to go to its place
     READING = 16.0      # characters a second, for a sentence said over a dimmed picture
     OVER_LEAST = 36     # characters: a shorter line is never worth dimming a picture for
+    VEIL = 0.62         # how far it is dimmed
     OVER_REST = 6.0     # seconds a picture stays before it can be dimmed again
     MOVE = 1.2          # seconds a camera move takes
     MIN_SHOT = 2.4      # a shot is held at least this long before the camera goes in on something else
@@ -787,7 +788,8 @@ class Directed:
             rest, homes = [a for a in anims], []
         near = ((b[0] + b[1]) / 2, (b[2] + b[3]) / 2)
         found, gone = spotlight.place(items, blocks + [x for _, x in said], near), []
-        if found is None and said:      # the frame is full of lines already said: they make way, and come back
+        if found is None and said and not any(self._is_card(m) for m, _ in said):
+            # the frame is full of lines already said: they make way, and come back.  Cards stay: they are the picture
             found = spotlight.place(items, blocks, near)
             if found:
                 gone = [m for m, _ in said]
@@ -804,6 +806,13 @@ class Directed:
             rest = [a for a in rest if a not in frames]
             homes += [a.mobject for a in frames]
         return big, homes, gone, rest
+
+    @staticmethod
+    def _is_card(m) -> bool:
+        """Whether ``m`` is words in a frame of their own."""
+        b = box(m)
+        return any(isinstance(x, Rectangle) and c is not None and c[1] - c[0] >= 0.9 * (b[1] - b[0]) and c[3] - c[2] >= 0.9 * (b[3] - b[2])
+                   for x in m.get_family() for c in [box(x)])
 
     @staticmethod
     def _is_frame_of(anim, b) -> bool:
@@ -846,8 +855,10 @@ class Directed:
         words = found and spotlight.set_large(items, *found, wrapped_label)
         if words is None:
             return False
-        veil = Rectangle(width=FRAME_W + 1, height=FRAME_H + 1, stroke_width=0, fill_color=config.background_color,
-                         fill_opacity=0.93)
+        veil = VGroup(Rectangle(width=FRAME_W + 1, height=FRAME_H + 1, stroke_width=0, fill_color=config.background_color,
+                                fill_opacity=self.VEIL),        # the picture stays to be seen; behind the words it is dark
+                      RoundedRectangle(corner_radius=0.2, width=words.width + 0.7, height=words.height + 0.6, stroke_width=0,
+                                       fill_color=config.background_color, fill_opacity=0.9).move_to(words))
         big = VGroup(veil, *words).set_z_index(90)
         words.words.set_z_index(91)
         big.words, big.veil = words.words, veil

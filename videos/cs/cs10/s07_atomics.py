@@ -113,9 +113,10 @@ class Atomics(WatchScene):
         with self.voiceover(
             f"Here are four correct counters, timed on this host with their final counts checked. The vertical unit is elapsed nanoseconds per aggregate increment, unlike the previous chapter's per-thread interval. <bookmark mark='a'/> With one thread, the split relaxed load-store counter takes {plain:.0f} nanoseconds per increment. Fetch-and-add, a compare-and-swap retry loop, a mutex and a simple test-and-set spinlock have the costs in the chart. These timings include the surrounding loop and implementation overhead, not just instruction latency. <bookmark mark='b'/> Four threads contend for one counter. Ownership transfers, retries, scheduling and lock behavior all matter. Fetch-and-add performs one atomic update per call; CAS may retry, and a test-and-set spinlock may generate heavy traffic while waiting. The ranking belongs to this benchmark and this run. Reducing shared updates is often a larger improvement than choosing a cheaper primitive."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(cmp_), FadeIn(yl), FadeIn(c[0]))
-            vo.wait_until("a")
-            self.play(FadeIn(g1), *[GrowFromEdge(c.bars[k], DOWN) for k in range(4)],
+            self.play(FadeIn(head))
+            B.beside(self, vo, (-5.75, 5.75, -2.8, 2.4), [None, "The vertical unit"], [
+                ("clock + clipboard", r"timed, and the final count checked"), ("clock / calculator", r"nanoseconds for each increment")], until="a")
+            self.play(FadeIn(cmp_), FadeIn(yl), FadeIn(c[0]), FadeIn(g1), *[GrowFromEdge(c.bars[k], DOWN) for k in range(4)],
                       *[FadeIn(c.vals[k]) for k in range(4)], *[FadeIn(c.names[k]) for k in range(4)])
             vo.wait_until("b")
             self.play(FadeIn(g4), *[GrowFromEdge(c.bars[k], DOWN) for k in range(4, 8)],

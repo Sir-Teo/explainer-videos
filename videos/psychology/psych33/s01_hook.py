@@ -49,7 +49,8 @@ class Hook(VoiceoverScene):
             B.meanwhile(self, vo, "a", B.pair(D.book(), B.arrow(), D.person(2.6, color="#F6C453"), h=2.8, w=3.0),
                         r"every word there is for a person", WHITE, also=(FadeIn(head), FadeIn(tag)))
             self.play(FadeIn(book, shift=RIGHT * 0.2))
-            vo.wait_until("b")
+            B.beside(self, vo, (-2.6, 6.0, -2.7, 2.5), [None, "copied"], [
+                ("bookshelf", r"four hundred thousand entries"), ("magnifier > quill", r"copy out every word about people")], until="b")
             self.play(LaggedStart(*[FadeIn(w, scale=0.8) for w in cloud], lag_ratio=0.12), run_time=3.5)
             vo.wait_until("c")
             self.play(FadeIn(count, shift=UP * 0.2))

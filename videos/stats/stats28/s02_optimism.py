@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
 from videos.stats.stats28.common import *  # noqa: F403
 
 
@@ -180,10 +181,10 @@ class Optimism(StatsScene):
             "count of coefficients."
         ) as vo:
             self.add(prostate_tag())
-            vo.wait_until("a")
-            self.play(FadeIn(tb[0]), FadeIn(foot[0]))
-            vo.wait_until("b")
-            self.play(LaggedStart(*[FadeIn(r) for r in tb[1:]], lag_ratio=0.3), FadeIn(foot[1]))
+            B.beside(self, vo, (-5.75, 5.75, -2.8, 2.6), ["a", "at four penalties", "measure its"], [
+                ("dice > scatter", r"responses made up round real predictors"), ("snip*4", r"four penalties: how hard to cut"),
+                ("ruler", r"how much freedom did the fit use?")], until="b")
+            self.play(FadeIn(tb[0]), FadeIn(foot[0]), LaggedStart(*[FadeIn(r) for r in tb[1:]], lag_ratio=0.3), FadeIn(foot[1]))
         self.wait(1.0)
         self.clear_scene()
 

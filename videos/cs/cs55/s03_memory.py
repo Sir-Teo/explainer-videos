@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from explainer.cs import *  # noqa: F403
+from explainer import storyboard as B
 from videos.cs.cs55.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, grid_table, load, mono
 
 
@@ -107,12 +108,13 @@ class Memory(WatchScene):
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
+            room = (-6.3, 2.0, -2.8, 2.4)
             self.play(FadeIn(notes[0]))
-            vo.wait_until("b")
+            B.beside(self, vo, room, [None], [("seal > eye", r"a seal, checked on the way out", HEAD)], until="b")
             self.play(FadeIn(notes[1]))
-            vo.wait_until("c")
+            B.beside(self, vo, room, [None], [("quill or gear", r"write it or run it, never both", YES)], until="c")
             self.play(FadeIn(notes[2]))
-            vo.wait_until("d")
+            B.beside(self, vo, room, [None], [("pin > ?", r"the address keeps moving", DATA)], until="d")
             self.play(FadeIn(g))
         self.wait(0.4)
         self.clear_scene()

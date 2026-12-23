@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from videos.economics.econ1.common import *  # noqa: F403
 
 LOW_E, HIGH_E = "#2E5D9F", "#A6E6F2"  # no substitute ... a good substitute
@@ -192,9 +193,9 @@ class Prices(VoiceoverScene):
             f"{d['numbers_planner']} numbers here, and far more in any real economy, and they change whenever a "
             "factory opens or a recipe does. The market did it with one number, which nobody had to collect."
         ) as vo:
-            self.play(FadeIn(ax), FadeIn(yl), FadeIn(right[0]))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[GrowFromEdge(b, DOWN) for b in bars], lag_ratio=0.02), FadeIn(right[1]),
+            B.beside(self, vo, (-5.75, 5.75, -2.8, 2.6), [None, "orders", "Fair shares"], [
+                ("capitol", r"a ministry of tin"), ("megaphone > snip*3", r"everyone cuts by the same share"), ("scales", r"fair shares. \ Is it wise?")], until="a")
+            self.play(FadeIn(ax), FadeIn(yl), LaggedStart(*[GrowFromEdge(b, DOWN) for b in bars], lag_ratio=0.02), FadeIn(right[:2]),
                       run_time=2.5)
             vo.wait_until("b")
             self.play(Create(line), FadeIn(ll))

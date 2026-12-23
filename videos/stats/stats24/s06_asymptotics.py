@@ -3,6 +3,7 @@ from __future__ import annotations
 import numpy as np
 from scipy import stats
 
+from explainer import storyboard as B
 from videos.stats.stats24.common import *  # noqa: F403
 
 
@@ -232,7 +233,7 @@ class Asymptotics(StatsScene):
             label(r"the deviance itself as a fit test: \ only for well-grouped data", font_size=24, color=PATH),
             label(r"intervals: \ profile likelihood beats Wald when $\hat p$ is extreme", font_size=24),
             label(r"small samples: \ exact conditional tests, \ or the parametric bootstrap", font_size=24, color=GREY_A),
-        ), 12.4, 0.55, [0, 0, 0])
+        ), 12.4, 0.35, [0, 1.6, 0])
         with self.voiceover(
             "<bookmark mark='a'/> So: under regular, correctly specified models with dispersion one, "
             "fixed-dimensional nested deviance differences are asymptotically chi-squared. Separation, boundary "
@@ -243,7 +244,10 @@ class Asymptotics(StatsScene):
             " <bookmark mark='d'/> And in small samples, suitable exact conditional methods, where available, or a "
             "plug-in parametric bootstrap can improve calibration. A parametric bootstrap is itself an approximation."
         ) as vo:
+            pics = [("weights", r"a small model against a larger one"), ("urn_balls", r"enough in every group?"),
+                    ("logistic", r"near zero or one, follow the curve"), ("dice", r"too few cases: count, or simulate")]
             for k, m_ in enumerate("abcd"):
                 vo.wait_until(m_)
                 self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+                B.beside(self, vo, (-5.75, 5.75, -3.0, 0.1), [None], [pics[k]], until="bcd"[k] if k < 3 else "is itself an approximation")
         self.clear_scene()

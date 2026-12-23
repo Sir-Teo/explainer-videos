@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from explainer.cs import *  # noqa: F403
+from explainer import storyboard as B
 from videos.cs.cs14.common import CODE, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, grid_table, load, mono
 
 
@@ -161,9 +162,10 @@ class CurryHoward(WatchScene):
             "search finds a two-world model like this for each of the first three laws, and a three-world model "
             "for de Morgan's."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(side[0]))
-            vo.wait_until("a")
-            self.play(FadeIn(w0), FadeIn(w1), GrowArrow(up), FadeIn(a0), FadeIn(a1))
+            self.play(FadeIn(head))
+            B.beside(self, vo, (-5.75, 5.75, -2.8, 2.6), [None, "Saul Kripke"], [
+                ("world + ?", r"a world where the formula fails"), ("steps", r"states of knowledge, each above the last")], until="a")
+            self.play(FadeIn(side[0]), FadeIn(w0), FadeIn(w1), GrowArrow(up), FadeIn(a0), FadeIn(a1))
             vo.wait_until("b")
             self.play(FadeIn(side[1:4]))
             vo.wait_until("c")
