@@ -48,7 +48,9 @@ class Planning(VoiceoverScene):
             "few pointers, as an engineer might watch the hands of a few dials."
         ) as vo:
             self.play(FadeIn(tag), FadeIn(cards[0], shift=UP * 0.2))
-            vo.wait_until("b")
+            B.under(self, vo, cards[0], ["In 1920 Ludwig", "would have no prices", "no way to calculate"],
+                    [("gear field !shop", r"no market for machines and land"), ("gear field !price_tag", r"so no prices for them"),
+                     ("calculator ?", r"and nothing to calculate with")], "b", floor=-2.6)
             self.play(FadeIn(cards[1], shift=UP * 0.2))
             vo.wait_until("c")
             self.play(FadeIn(cards[2], shift=UP * 0.2))

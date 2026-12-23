@@ -138,7 +138,8 @@ class Outro(VoiceoverScene):
             "and how economists learned to find the experiments hidden in the world."
         ) as vo:
             self.play(FadeIn(hc, shift=UP * 0.2))
-            vo.wait_until("b")
+            B.under(self, vo, hc, ["plotted the prices", "is the cloud of points"],
+                    [("price_tag wheat", r"prices and quantities, \ year after year"), ("scatter ? scissors", r"demand, \ or supply?")], "b")
             self.play(FadeIn(nxt, shift=UP * 0.1))
         self.wait(3.0)
         self.play(*[FadeOut(m) for m in self.mobjects], run_time=1.5)

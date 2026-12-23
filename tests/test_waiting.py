@@ -5,7 +5,8 @@ from __future__ import annotations
 import pytest
 
 pytest.importorskip("manim")
-from manim import LEFT, RIGHT, Axes, Circle, Create, FadeIn, tempconfig  # noqa: E402
+from manim import (DOWN, LEFT, RIGHT, UP, Axes, Circle, Create, FadeIn, RoundedRectangle, VGroup,  # noqa: E402
+                   tempconfig)  # noqa: E402
 
 from explainer import chapter_art, waiting  # noqa: E402
 from explainer.analysis import label  # noqa: E402
@@ -117,3 +118,45 @@ def test_no_graph_stands_in_a_graph():
     for name in waiting.PLOTTED:
         assert name in thumbs.PICTURES or hasattr(draw, name.removeprefix("D.")), name
     assert not {v for _, v in waiting._things()} & waiting.PLOTTED
+
+
+def card(at=2.6, h=1.4):
+    return VGroup(RoundedRectangle(width=7, height=h), label("a note on the catch of the day", font_size=30)).move_to(at * UP)
+
+
+def test_a_page_of_one_card_gets_a_picture_in_its_empty_part_for_the_wait():
+    seen = {}
+
+    def construct(self):
+        c = card()
+        with self.voiceover(SAID) as vo:
+            self.play(FadeIn(c))
+            stand = waiting._stand
+
+            def look(scene, name, room, alone):
+                took = stand(scene, name, room, alone)
+                seen["pic"], seen["alone"] = scene._guest[0].copy(), alone
+                return took
+
+            waiting._stand = look
+            try:
+                vo.wait_until("a")
+            finally:
+                waiting._stand = stand
+            seen["late"], seen["left"] = vo.elapsed() - vo.mark_time("a"), [m for m in self.mobjects if getattr(m, "guest", False)]
+        seen["card"] = c
+
+    s = film(construct)
+    assert guests(s) == ["fish"] and seen["alone"]
+    assert abs(seen["late"]) < 0.25 and seen["left"] == [] and s._guest is None
+    assert seen["pic"].get_top()[1] < seen["card"].get_bottom()[1] and seen["pic"].height > 1.5
+
+
+@pytest.mark.parametrize("page", [lambda: VGroup(card(), Circle(1).shift(2 * DOWN)), lambda: VGroup(*[card(y) for y in (2.9, 1.3, -0.3, -1.9)])])
+def test_a_page_with_a_drawing_or_little_room_is_left_alone(page):
+    def construct(self):
+        with self.voiceover(SAID) as vo:
+            self.play(FadeIn(page()))
+            vo.wait_until("a")
+
+    assert guests(film(construct)) == []

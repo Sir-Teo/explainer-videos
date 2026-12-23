@@ -7,6 +7,9 @@ empty chart: what the coming words name (:data:`THINGS`, then the series' words 
 the chapter's own picture.  When the talk moves on to another thing, so does the picture.  :func:`leaves` takes it away
 as the first curve, dot or label arrives.  The scene's own drawing is neither moved nor delayed.
 
+A page that holds one card or a line or two of words, the rest of the frame bare, is treated alike (:func:`spare`): the
+picture stands in the largest empty part and is gone again when the wait is over (:func:`gone`).
+
 Only a chart that is all there is to look at gets one: not beside another drawing or a chart with something in it, not
 where words stand in the way, not on a frame a scene holds wide or drives with a tracker, and not in the films in ``alive.GRAVE``.
 """
@@ -22,6 +25,11 @@ import numpy as np
 from manim import Axes, FadeOut, Line, VMobject
 
 LEAST = 3.6         # seconds of wait before a picture is worth bringing on
+LEAST_SPARE = 5.0   # and on a page of a few words
+FALL_BACK = 7.0     # and before the chapter's own picture stands there, when nothing that is said can be seen
+FEW = 0.24          # how much of the frame the words may take for the page to count as one of a few
+SPARE = (4.6, 2.5)  # the least room such a page must have left over, and how tall a picture stands in it
+SPARE_TALL = 3.3
 STAYS = 7.0         # a picture is up at least this long before another takes its place
 IN, OUT = 0.7, 0.35
 TALL = 0.58         # how much of the chart's height it takes, at most
@@ -76,7 +84,7 @@ THINGS = r"""
     beers?|brew\w+|guinness = D.bottle
     cigarettes?|smok(?:e|ed|ers?|ing) = D.cigarette_pack
     houses?|homes?|households?|landlords? = D.house
-    cit(?:y|ies)|towns?|neighbourhoods? = towers
+    cit(?:y|ies)|towns?|neighbourhoods? = D.office_tower
     factor(?:y|ies)|workshops? = D.factory
     shops?|stores?|supermarkets? = D.shop
     banks?|bankers? = D.bank_building
@@ -139,6 +147,8 @@ double_descent ecdf edgeworth ellipse_cloud field_plots floor_line funnel growth
 laffer likelihood logistic lorenz outage outcomes outlier payoff phillips plateau prospect random_walk rejection reversal river scatter scissors
 separator shock shrink skew spectrum spike spikes steps tangent trojan two_humps two_trends u_curve wave waves_match fifteen
 D.price_tag D.gauge D.nod D.spreadsheet D.scoreboard D.price_board""".split())
+# a tick or a cross under a sentence says that the sentence is right or wrong
+JUDGES = {"reject", "shield_check", "seal", "stop_sign", "explosion", "D.certificate"}
 NAMES = {"Gaussian", "Bayes", "Bayesian", "Markov", "Brownian", "Pavlov", "Newton", "Internet", "Web"}
 
 
@@ -235,6 +245,73 @@ def empty(scene, coming=()):
     return max(axes, key=lambda c: (c[1] - c[0]) * (c[3] - c[2]))
 
 
+def _boxes(scene) -> list | None:
+    """The boxes of everything on a page of words and cards; None if there is a drawing on it."""
+    from .director import _shown, box, is_text
+
+    words, marks = [], []
+
+    def walk(m) -> bool:
+        if getattr(m, "wide_shot", False) or type(m).__name__ == "ImageMobject" or isinstance(m, Axes):
+            return False
+        if is_text(m):
+            if (b := box(m)) and any(_shown(x) for x in m.family_members_with_points()[:4]):
+                words.append(b)
+                return "PREDICT" not in str(getattr(m, "tex_string", "") or getattr(m, "text", "")).upper()
+            return True
+        if isinstance(m, VMobject) and len(m.points) and _shown(m) and (b := box(m)):
+            marks.append(b)
+        return all(walk(x) for x in m.submobjects)
+
+    big, homes, gone = scene._big or (None, [], [])
+    guest = getattr(scene, "_guest", None)
+    if hasattr(big, "veil"):
+        return None
+    if not all(walk(m) for m in scene.mobjects if m is not scene._frame() and (guest is None or m is not guest[0])):
+        return None
+
+    def holds(a, b):
+        return b[0] >= a[0] - 0.05 and b[1] <= a[1] + 0.05 and b[2] >= a[2] - 0.05 and b[3] <= a[3] + 0.05
+
+    cards = [m for m in marks if any(holds(m, w) for w in words)]
+    for m in marks:         # a card's own picture, a rule, a bullet: anything else is a drawing to look at
+        if max(m[1] - m[0], 0.05) * max(m[3] - m[2], 0.05) > 0.35 and not any(holds(c, m) for c in cards):
+            return None
+    dots = [m for m in marks if m[1] - m[0] > 0.06 and m[3] - m[2] > 0.06 and not any(holds(c, m) for c in cards)]
+    if len(dots) > 6 and np.ptp([m[0] for m in dots]) * np.ptp([m[2] for m in dots]) > 2.0:     # a field of dots, a figure in pieces
+        return None
+    return words + marks + [b for m in [*homes, *gone] if (b := box(m))]
+
+
+def spare(scene):
+    """``(x, y, w, h)`` for a picture in the largest empty part of a page of a few words; None if the page is full, or is
+    a heading alone (``explainer/headline.py`` has those)."""
+    from . import headline
+    from .director import FRAME_H, FRAME_W
+    from .spotlight import rooms
+
+    if not scene._is_home() or (scene._big is None or not scene._big) and headline.alone(scene) is not None:
+        return None
+    boxes = _boxes(scene)
+    if not boxes:
+        return None
+    grid = np.zeros((40, 72), bool)
+    for a, b, c, d in boxes:
+        i, j = [int(np.clip((v + FRAME_W / 2) / FRAME_W * 72, 0, 72)) for v in (a, b)], [int(np.clip((v + FRAME_H / 2) / FRAME_H * 40, 0, 40)) for v in (c, d)]
+        grid[j[0]:j[1] + 1, i[0]:i[1] + 1] = True
+    if grid.mean() > FEW:
+        return None
+    best = None
+    for x0, x1, y0, y1 in rooms(boxes, *SPARE, top=3.7, foot=-3.6):
+        h = min(0.78 * (y1 - y0), SPARE_TALL)
+        w = min(0.8 * (x1 - x0), 1.8 * h)
+        x = float(np.clip(0.0, x0 + w / 2 + 0.3, x1 - w / 2 - 0.3)) if x0 + w + 0.6 < x1 else (x0 + x1) / 2
+        v = min(h, w / 1.3) - 0.12 * abs(x)
+        if best is None or v > best[0]:
+            best = (v, x, (y0 + y1) / 2, w, h)
+    return best[1:] if best else None
+
+
 def _room(c, words):
     """``(x, y, w, h)`` of a clear place for a picture inside the chart ``c``, as near its middle as there is one."""
     w, h = c[1] - c[0], c[3] - c[2]
@@ -281,16 +358,16 @@ def _chapters(scene, film: str) -> str:
     return chapter_art.own(film, inspect.getsourcefile(type(scene)))
 
 
-def choose(scene, duration: float) -> str | None:
+def choose(scene, duration: float, own: bool = True, never=frozenset()) -> str | None:
     """The name of the picture for the next ``duration`` seconds, not one this scene has had; None to leave what is up."""
     film = _film_of(scene)
     if film is None:
         return None
-    had = scene.__dict__.setdefault("_guests", [])
+    had = [*scene.__dict__.setdefault("_guests", []), *never]
     names = [n for n in named(film, _coming_words(scene, duration)) if n not in PLOTTED]
     if getattr(scene, "_guest", None) is not None:
         return next((n for n in names if n not in had), None) if scene._guest[0].name not in names else None
-    return next((n for n in [*names, _chapters(scene, film)] if n not in had and n not in PLOTTED), None)
+    return next((n for n in [*names, *([_chapters(scene, film)] if own else [])] if n not in had and n not in PLOTTED), None)
 
 
 def show(scene, duration: float) -> float:
@@ -307,7 +384,9 @@ def show(scene, duration: float) -> float:
         return 0.0
     c = empty(scene)
     if c is None:
-        return 0.0
+        room = spare(scene) if duration >= LEAST_SPARE else None
+        name = choose(scene, duration, own=duration >= FALL_BACK, never=JUDGES) if room else None
+        return _stand(scene, name, room, True) if name else 0.0
     f = scene._frame()
     if c[0] < f.get_left()[0] - 0.1 or c[1] > f.get_right()[0] + 0.1 or c[2] < f.get_bottom()[1] - 0.1 or c[3] > f.get_top()[1] + 0.1:
         return 0.0
@@ -318,8 +397,11 @@ def show(scene, duration: float) -> float:
     if room is None:
         return 0.0
     name = choose(scene, duration)
-    if name is None:
-        return 0.0
+    return _stand(scene, name, room, False) if name else 0.0
+
+
+def _stand(scene, name: str, room, alone: bool) -> float:
+    """Bring the picture called ``name`` into ``room``; ``alone``: on a page of words, not in a chart."""
     from . import chapter_art
     from .storyboard import Life, enter, resize
 
@@ -330,9 +412,9 @@ def show(scene, duration: float) -> float:
         return 0.0
     if pic.width > w:
         resize(pic, w / pic.width)
-    pic.name, pic.guest = name, True
+    pic.name, pic.guest, pic.alone = name, True, alone
     pic.move_to([x, y, 0])
-    start = scene.renderer.time
+    start, guest = scene.renderer.time, getattr(scene, "_guest", None)
     play = super(type(scene)._director, scene).play
     gone = [_away(scene)] if guest is not None else []
     play(enter(scene, pic, IN), *gone)
@@ -357,6 +439,18 @@ def _away(scene):
     life.stop()
     scene._guest = None
     return FadeOut(pic, run_time=OUT)
+
+
+def alone(scene) -> bool:
+    """Whether a picture stands on a page of words now."""
+    guest = getattr(scene, "_guest", None)
+    return guest is not None and guest[0].alone
+
+
+def gone(scene) -> None:
+    """The picture on a page of words leaves, as its wait ends: the room is the scene's own again."""
+    if alone(scene):
+        super(type(scene)._director, scene).play(_away(scene))
 
 
 def leaves(scene, anims):

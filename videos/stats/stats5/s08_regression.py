@@ -140,7 +140,7 @@ class RegressionToMean(StatsScene):
         hc = history_card(r"1960s", r"Daniel Kahneman and the Israeli Air Force flight instructors",
                           r"``praise makes cadets worse, \ and punishment makes them better'': \ after an exceptionally good "
                           r"landing, the next is usually worse, \ whatever the instructor says", color=S.MUSEUM, width=8.4,
-                          font_size=24, pic="plane").move_to([0, 1.0, 0])
+                          font_size=24, pic="plane").to_edge(UP, buff=0.5)
         cite = note(r"D. Kahneman, \emph{Thinking, Fast and Slow} (2011), ch.~17; \ Tversky \& Kahneman (1974)").to_edge(DOWN, buff=0.5)
         moral = label(r"to learn whether something works, \ compare with what would have happened anyway", font_size=28,
                       color=S.ACCENT).move_to([0, -1.4, 0])
@@ -158,7 +158,10 @@ class RegressionToMean(StatsScene):
             vo.wait_until("a")
             self.play(FadeOut(intro), run_time=0.25)
             self.play(FadeIn(hc, shift=UP * 0.2), FadeIn(cite))
-            vo.wait_until("c")
+            B.under(self, vo, hc, ["whenever he praised", "whenever he shouted", "b", "Exceptional performances"],
+                    [("star > plane", r"praise, \ then a worse landing", S.RESID), ("megaphone > plane", r"a shout, \ then a better one", S.ACCENT),
+                     ("plane > $\\mu$", r"regression to the mean", S.ACCENT),
+                     ("dice > plane", r"a perfect landing is partly luck", WHITE)], "c", floor=-2.7)
             self.play(FadeIn(moral))
         self.clear_scene()
 

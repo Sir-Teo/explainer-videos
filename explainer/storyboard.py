@@ -165,6 +165,34 @@ def meanwhile(scene, vo, mark, picture, words: str = "", color=None, also=()):
         scene.play(FadeOut(pic), FadeOut(text), run_time=0.35)
 
 
+def under(scene, vo, card, marks, items, until: str, floor: float = -3.0):
+    """Pictures in the empty room under ``card`` (already up, near the top) while what it says is being told: ``items`` are
+    (picture, a few words, colour), one for each of ``marks``, each in the last one's place, all gone when ``until`` is
+    reached, for the beat's own next drawing.  For a page that would hold one card for twenty seconds."""
+    from explainer.boards import picture as read
+
+    top = card.get_bottom()[1] - 0.35
+    room, now, life = top - floor, None, None
+    with scene.wide():
+        for k, (mk, (pic, words, *c)) in enumerate(zip(marks, items, strict=True)):
+            text = phrase_of(words, c[0] if c else HUES[k % len(HUES)], 38)
+            text.move_to([0, floor + text.height / 2, 0])
+            pic = fit(read(pic) if isinstance(pic, str) else pic, (11.5, room - text.height - 0.35),
+                      [0, (top + text.get_top()[1] + 0.35) / 2, 0])
+            if mk:
+                vo.wait_until(mk)
+            if now is not None:
+                life.stop()
+                scene.play(FadeOut(now), run_time=0.3)
+            scene.play(enter(scene, pic, 0.7), FadeIn(text, shift=UP * 0.12), run_time=0.7)
+            scene.add(pic, text)
+            now, life = VGroup(pic, text), Life(scene, pic)
+            life.start()
+        vo.wait_until(until)
+        life.stop()
+        scene.play(FadeOut(now), run_time=0.35)
+
+
 # ------------------------------------------------------------------------------------------------- small compositions
 def row(*parts, buff=0.7, edge=ORIGIN):
     return VGroup(*parts).arrange(RIGHT, buff=buff, aligned_edge=edge)

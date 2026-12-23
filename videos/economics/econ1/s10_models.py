@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from videos.economics.econ1.common import *  # noqa: F403
 
 
@@ -96,9 +97,13 @@ class Models(VoiceoverScene):
             "is what changes it. That's a story for Part four."
         ) as vo:
             self.play(FadeIn(fr, shift=UP * 0.2))
-            vo.wait_until("b")
+            B.under(self, vo, VGroup(fr, ro), ["An expert billiard", "though he has never", "predicts his shots"],
+                    [("person > billiard", r"he plays the shot"), ("person ? $F=ma$", r"no equations in his head"),
+                     ("$F=ma$ > billiard", r"and yet they predict it")], "b")
             self.play(FadeIn(ro, shift=UP * 0.2))
-            vo.wait_until("c")
+            B.under(self, vo, VGroup(fr, ro), ["not one model", "each true of some", "the skill of an"],
+                    [("bookshelf", r"a library of models"), ("seal book reject", r"true here, \ false there"),
+                     ("magnifier > key", r"the skill: \ which one fits?")], "c")
             self.play(FadeIn(mid))
         self.clear_scene()
 

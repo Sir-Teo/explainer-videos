@@ -132,7 +132,8 @@ class Outro(VoiceoverScene):
             "out, how you compare prices across years, and how a country counts its unemployed."
         ) as vo:
             self.play(FadeIn(hc, shift=UP * 0.2))
-            vo.wait_until("b")
+            B.under(self, vo, hc, ["In 1934 Simon", "in the middle of the"],
+                    [("person > research_report > capitol", r"the first official estimates"), ("factory ?", r"how much had it shrunk?")], "b")
             self.play(FadeIn(nxt, shift=UP * 0.1))
         self.wait(3.0)
         self.play(*[FadeOut(m) for m in self.mobjects], run_time=1.5)

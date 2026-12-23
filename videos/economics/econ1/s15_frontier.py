@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from videos.economics.econ1.common import *  # noqa: F403
 
 GREEN, RED, BLUE = "#4CAF6E", "#E5484D", "#8EC5FF"
@@ -68,7 +69,9 @@ class Frontier(VoiceoverScene):
             "1991."
         ) as vo:
             self.play(FadeIn(hc, shift=UP * 0.2))
-            vo.wait_until("b")
+            B.under(self, vo, hc, ["If the price system", "Inside a firm", "A worker moves"],
+                    [("price_tag > factory ?", r"prices do so well: \ why firms?"), ("factory !price_tag", r"inside, \ nobody uses prices"),
+                     ("megaphone > person", r"a manager says so")], "b")
             self.play(FadeIn(ans[0]), FadeIn(ans[1]))
             vo.wait_until("c")
             self.play(FadeIn(ans[2]))

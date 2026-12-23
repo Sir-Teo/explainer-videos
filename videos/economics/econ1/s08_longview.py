@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from videos.economics.econ1.common import *  # noqa: F403
 
 LINES = {"GBR": (r"United Kingdom", "#5DADEC"), "NLD": (r"Netherlands", "#7EC8F5"), "CHN": (r"China", "#F26D6D"),
@@ -55,7 +56,7 @@ class LongView(VoiceoverScene):
         src = data_tag(maddison_cite(), font_size=15)
         gdp = definition_card(r"GDP per head", r"the value of everything an economy produces in a year, divided by "
                               r"its people; \ here in 2011 dollars, adjusted for what things cost in each place and "
-                              r"time", color=WHITE, width=5.8, font_size=22).move_to([2.6, 1.0, 0])
+                              r"time", color=WHITE, width=11.0, font_size=28).to_edge(UP, buff=0.5)
         with self.voiceover(
             "Step back from Paris and the pin factory, and look at the whole of history at once. "
             "<bookmark mark='a'/> This is income per head, the value of everything produced in a year divided by "
@@ -67,11 +68,14 @@ class LongView(VoiceoverScene):
             "<bookmark mark='d'/> Then, around 1800, it takes off, and so does the world. This shape is sometimes "
             "called the hockey stick, and it is the most important fact in economic history."
         ) as vo:
-            self.play(FadeIn(ax), FadeIn(yl), FadeIn(src))
-            vo.wait_until("a")
+            B.meanwhile(self, vo, "a", B.pic("world"), r"all of history at once", also=(FadeIn(src),))
             self.play(FadeIn(gdp, shift=UP * 0.1))
-            vo.wait_until("b")
-            self.play(LaggedStart(*[FadeIn(a, scale=0.5) for a in anc], lag_ratio=0.15), FadeIn(al), FadeOut(gdp))
+            B.under(self, vo, gdp, ["everything produced", "a team of economic", "from wages"],
+                    [("factory / p10", r"all that is made, \ shared by everyone"),
+                     ("p3 > book", r"the Maddison Project"),
+                     ("coin wheat invoice", r"wages, \ harvests, \ tax records")], "b")
+            self.play(FadeOut(gdp), run_time=0.3)
+            self.play(FadeIn(ax), FadeIn(yl), LaggedStart(*[FadeIn(a, scale=0.5) for a in anc], lag_ratio=0.15), FadeIn(al))
             vo.wait_until("c")
             k = int(np.searchsorted(d["uk_year"], 1800))
             part = curve(ax.ax, d["uk_year"][:k], d["uk"][:k], LINES["GBR"][1], 3)

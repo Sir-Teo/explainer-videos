@@ -26,7 +26,7 @@ chooses the shot for it:
 * **a heading is never left at the top of an empty frame**: with seconds to go before anything joins it, it stands large
   in the middle, over the picture its words name (``explainer/headline.py``);
 * **a chart does not stand empty while its story is told**: until its first curve arrives, a picture of what is being
-  said stands in it (``explainer/waiting.py``);
+  said stands in it, as in the empty part of a page that holds one card or a line of words (``explainer/waiting.py``);
 * **words can be read where they land**: dark ink on a pale shape, a halo on a label a line runs behind
   (``explainer/legible.py``);
 * **sources and ``simulated`` tags travel with the camera** in their corner, at the size they were set, and a shot in
@@ -890,6 +890,12 @@ class Directed:
         """Before the next bookmark lands, what was said large is already in its place."""
         if not a and not k:
             duration -= waiting.show(self, duration)
+            if waiting.alone(self) and duration > waiting.OUT + 0.5:        # it stands there for this wait only
+                self._rest(duration - waiting.OUT)
+                return waiting.gone(self)
+        return self._rest(duration, *a, **k)
+
+    def _rest(self, duration, *a, **k):
         if self._big and duration > self.FILE + 0.6 and not a and not k and self._vo is not None:
             read = duration if self._big_until is None else self._big_until - self.renderer.time
             first = max(0.1, min(duration - self.FILE, read))

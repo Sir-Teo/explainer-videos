@@ -124,8 +124,11 @@ class Robust(StatsScene):
             "bootstrap in Part 16, and robust statistics in Part 30."
         ) as vo:
             vo.wait_until("a")
-            self.play(FadeIn(hc, shift=UP * 0.2), FadeIn(rows[0]))
-            vo.wait_until("b")
+            self.play(FadeIn(hc, shift=UP * 0.2))
+            B.under(self, vo, hc, ["Testing whether variances", "putting to sea", "the preliminary test"],
+                    [("$s_1^2$ ? $s_2^2$", r"are the spreads equal?"), ("sailboat ?", r"is it calm enough?"),
+                     ("sailboat << ship", r"the test is the fragile one")], "b")
+            self.play(FadeIn(rows[0]))
             self.play(FadeIn(rows[1]))
             vo.wait_until("c")
             self.play(FadeIn(rows[2]))
