@@ -22,7 +22,7 @@ import re
 from functools import lru_cache
 
 import numpy as np
-from manim import Axes, FadeOut, Line, VMobject
+from manim import Axes, FadeOut, Line, NumberLine, VMobject
 
 LEAST = 3.6         # seconds of wait before a picture is worth bringing on
 LEAST_SPARE = 5.0   # and on a page of a few words
@@ -252,7 +252,7 @@ def _boxes(scene) -> list | None:
     words, marks = [], []
 
     def walk(m) -> bool:
-        if getattr(m, "wide_shot", False) or type(m).__name__ == "ImageMobject" or isinstance(m, Axes):
+        if getattr(m, "wide_shot", False) or type(m).__name__ == "ImageMobject" or getattr(m, "drawing", False) or isinstance(m, (Axes, NumberLine)):
             return False
         if is_text(m):
             if (b := box(m)) and any(_shown(x) for x in m.family_members_with_points()[:4]):
@@ -273,12 +273,15 @@ def _boxes(scene) -> list | None:
     def holds(a, b):
         return b[0] >= a[0] - 0.05 and b[1] <= a[1] + 0.05 and b[2] >= a[2] - 0.05 and b[3] <= a[3] + 0.05
 
+    level = [round((w[2] + w[3]) / 2, 1) for w in words]
+    if sum(level.count(y) >= 2 for y in set(level)) >= 3:       # a table: its empty cells are waiting for their numbers
+        return None
     cards = [m for m in marks if any(holds(m, w) for w in words)]
     for m in marks:         # a card's own picture, a rule, a bullet: anything else is a drawing to look at
         if max(m[1] - m[0], 0.05) * max(m[3] - m[2], 0.05) > 0.35 and not any(holds(c, m) for c in cards):
             return None
     dots = [m for m in marks if m[1] - m[0] > 0.06 and m[3] - m[2] > 0.06 and not any(holds(c, m) for c in cards)]
-    if len(dots) > 6 and np.ptp([m[0] for m in dots]) * np.ptp([m[2] for m in dots]) > 2.0:     # a field of dots, a figure in pieces
+    if len(dots) > 14 or len(dots) > 6 and np.ptp([m[0] for m in dots]) * np.ptp([m[2] for m in dots]) > 2.0:     # a field of dots, a figure in pieces
         return None
     return words + marks + [b for m in [*homes, *gone] if (b := box(m))]
 

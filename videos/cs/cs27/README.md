@@ -35,6 +35,9 @@ cross-checks resolved SAT queries. UNSAT agreement is not called a checked proof
 
 ## Computations
 
+The first `compute` compiles `reference_native.cpp`, which needs `g++` and GMP's C++ headers
+(`apt-get install libgmp-dev`).
+
 ```bash
 python -m unittest tests.test_cs27_proofs -v
 python -m videos.cs.cs27.compute             # build every missing/current item

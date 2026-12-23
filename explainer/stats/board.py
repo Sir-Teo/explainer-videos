@@ -178,6 +178,8 @@ def coverage_board(rows: list[Row], lit_part: int | None = None, placeholders: i
     legend.next_to(axis, DOWN, buff=0.55)
     out = VGroup(head, g, legend)
     out.head, out.body, out.axis, out.legend = head, body, axis, legend
+    for m in (head, axis, *body):
+        m.drawing = True        # a thing to look at: no picture joins it (explainer/waiting.py)
     out.move_to([0, 0, 0])
     if out.height > 7.4:
         out.height = 7.4
