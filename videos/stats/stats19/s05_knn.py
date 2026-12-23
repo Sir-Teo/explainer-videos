@@ -205,6 +205,18 @@ class Neighbours(StatsScene):
             label(rf"gold: \ $\sqrt n$-NN, \ down to {100 * d['errk'][-1]:.1f}\%", font_size=22, color=OBS),
             label(r"Cover \& Hart (1967); \ Stone (1977)", font_size=20, color=GREY_B),
         ), 3.45, 0.38, [5.1, 0.3, 0])
+        # the two classes themselves, cut halfway: shown until there is an error rate to plot
+        C = axes([-3, 4.5], [0, 0.45], x_length=8.4, y_length=3.6, xlabel=r"$x$", ylabel=r"", xticks=[0, 0.75, 1.5], yticks=[],
+                 xfmt=lambda v: f"{v:g}", center=[-1.6, -0.1, 0])
+        xs = np.linspace(-3, 4.5, 160)
+        bell = [np.exp(-(xs - m) ** 2 / 2) / np.sqrt(2 * np.pi) for m in (0.0, 1.5)]
+        hills = VGroup(*[polyline(C.ax, xs, b_, c_, 4) for b_, c_ in zip(bell, (BLUE, OBS))])
+        cut = DashedLine(C.ax.c2p(0.75, 0), C.ax.c2p(0.75, 0.43), color=HIT, stroke_width=4)
+        wrong = VGroup(*[Polygon(*[C.ax.c2p(a, b) for a, b in zip(xs[m_], b_[m_])],
+                                 *[C.ax.c2p(a, 0) for a in xs[m_][[-1, 0]]], stroke_width=0, fill_color=c_,
+                                 fill_opacity=0.55)
+                         for b_, c_, m_ in ((bell[0], BLUE, xs >= 0.75), (bell[1], OBS, xs <= 0.75))])
+        cutl = label(r"cut here", font_size=26, color=HIT).next_to(cut, UP, buff=0.1)
         tag = simulated_tag(r"simulated: \ 20 training sets per $n$")
         with self.voiceover(
             "Nearest neighbours have one beautiful guarantee, in low dimensions. <bookmark mark='a'/> Take two "
@@ -223,13 +235,14 @@ class Neighbours(StatsScene):
             "invalidating that fixed-dimension limit."
         ) as vo:
             self.add(tag)
-            self.play(FadeIn(A))
+            self.play(FadeIn(C))
             vo.wait_until("a")
-            self.play(FadeIn(rows[0]))
+            self.play(LaggedStart(*[Create(h_) for h_ in hills], lag_ratio=0.5), FadeIn(rows[0]), run_time=2.0)
             vo.wait_until("b")
-            self.play(Create(bayes), FadeIn(rows[1]))
+            self.play(Create(cut), FadeIn(cutl), FadeIn(wrong), FadeIn(rows[1]))
             vo.wait_until("c")
-            self.play(Create(c1), FadeIn(d1), Create(limit), FadeIn(rows[2]), run_time=2.0)
+            self.play(FadeOut(VGroup(C, hills, cut, cutl, wrong)), run_time=0.5)
+            self.play(FadeIn(A), Create(bayes), Create(c1), FadeIn(d1), Create(limit), FadeIn(rows[2]), run_time=2.0)
             vo.wait_until("d")
             self.play(Create(bound), FadeIn(rows[3]))
             vo.wait_until("e")
