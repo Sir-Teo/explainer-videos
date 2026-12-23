@@ -72,14 +72,15 @@ class ExpFamilies(StatsScene):
         tan = polyline(A.ax,[e0-2.2,e0+2.2],[a0-2.2*m0,a0+2.2*m0],MMC,3)
         dot_a = Dot(A.ax.c2p(e0, a0), radius=0.09, color=MMC)
         as0 = m0 * np.log(m0) + (1 - m0) * np.log(1 - m0)
-        tb = Line(B.ax.c2p(m0 - 0.25, as0 - 0.25 * e0), B.ax.c2p(m0 + 0.25, as0 + 0.25 * e0), color=MMC, stroke_width=3)
+        tb = Line(B.ax.c2p(m0 - 0.2, as0 - 0.2 * e0), B.ax.c2p(m0 + 0.25, as0 + 0.25 * e0), color=MMC, stroke_width=3)
+        ca.wide_shot = cb.wide_shot = True       # the two curves are read against each other
         dot_b = Dot(B.ax.c2p(m0, as0), radius=0.09, color=MMC)
         side = fit_rows(VGroup(
-            label(r"Bernoulli: \ $\eta = \log\frac{p}{1 - p}$, \ $T(x) = x$", font_size=22),
-            label(rf"left: \ $A$; \ its slope at $\eta = {e0}$ is the mean $\mu = {m0:.3f}$", font_size=22, color=MMC),
-            label(r"right: \ $A^*(\mu) = \mu \log \mu + (1 - \mu) \log(1 - \mu)$, \ minus the entropy", font_size=22, color=JSC),
-            label(rf"its slope at $\mu = {m0:.3f}$ is back to $\eta = {e0}$: \ $(A^*)' = (A')^{{-1}}$", font_size=22, color=MMC),
-        ), 12.4, 0.25, [0, -2.45, 0])
+            label(r"Bernoulli: \ $\eta = \log\frac{p}{1 - p}$, \ $T(x) = x$", font_size=26),
+            label(rf"left: \ $A$; \ its slope at $\eta = {e0}$ is the mean $\mu = {m0:.3f}$", font_size=26, color=MMC),
+            label(r"right: \ $A^*(\mu) = \mu \log \mu + (1 - \mu) \log(1 - \mu)$, \ minus the entropy", font_size=26, color=JSC),
+            label(rf"its slope at $\mu = {m0:.3f}$ is back to $\eta = {e0}$: \ $(A^*)' = (A')^{{-1}}$", font_size=26, color=MMC),
+        ), 12.4, 0.17, [0, -2.62, 0])
         with self.voiceover(
             f"<bookmark mark='a'/> The Bernoulli family, drawn. Its natural parameter is the log-odds, and its statistic is "
             f"the outcome itself. <bookmark mark='b'/> On the left, A of eta, the log of one plus e to the eta: convex, with "

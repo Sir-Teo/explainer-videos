@@ -20,8 +20,8 @@ class Frontier(VoiceoverScene):
                                    r"forward guidance fade?", PLAN, "bank_building"),
             (r"theories from data", r"how much of what \\ is predictable \\ do our theories \\ capture?", GYM, "brain"),
             (r"robustness", r"which findings \\ replicate, \ at \\ what size, \ for \\ whom?", HOLD, "repeat"),
-        ], width=12.8, cols=4, font_size=17).move_to(DOWN * 1.35)
-        head = label(r"open questions", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
+        ], width=12.8, cols=4, font_size=17).move_to(DOWN * 1.55)
+        head = label(r"open questions", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.2)
         loops = [
             [(r"a field \\ choice", SOPH), (r"a behavioural \\ model", SOPH), (r"its parameters", SOPH),
              (r"a policy not \\ yet tried", SOPH)],
@@ -34,9 +34,9 @@ class Frontier(VoiceoverScene):
         ]
         pics = [["options", "brain", "ruler", "compass"], ["speech", "hourglass", "decay"],
                 ["options", "neuron", "target", "ruler"], ["newspaper", "flask", "sieve"]]
-        chains = [flow_chain(st, box_w=2.6, box_h=0.85, buff=0.45, font_size=17, pics=ps, pic_h=0.8).move_to(UP * 2.3)
+        chains = [flow_chain(st, box_w=2.6, box_h=0.85, buff=0.45, font_size=17, pics=ps, pic_h=0.8).move_to(UP * 2.05)
                   for st, ps in zip(loops, pics)]
-        asks = [label(t, font_size=19, color=col).move_to(UP * 1.05) for t, col in (
+        asks = [label(t, font_size=19, color=col).move_to(UP * 0.72) for t, col in (
             (r"the welfare effects of a policy need the parameters, \\ not only the treatment effect", SOPH),
             (r"Part 30's forward-guidance puzzle shrinks \\ if people look less far ahead", PLAN),
             (r"Part 26 of Psychology, Built: \\ prospect theory on 13,000 gamble problems", GYM),

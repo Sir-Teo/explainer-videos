@@ -107,21 +107,21 @@ class Present(VoiceoverScene):
                                                   ("reward", r"a film: \ the pleasure comes the week it is seen",
                                                    r"pleasure"))):
             R = O[key]
-            y0 = 1.6 - 3.0 * b_i
-            hd = label(title, font_size=21, color=E.ACCENT).move_to(np.array([-0.5, y0 + 0.55, 0]))
+            y0 = 1.95 - 3.1 * b_i
+            hd = label(title, font_size=26, color=E.ACCENT).move_to(np.array([-1.9, y0 + 0.7, 0]))
             weeks = VGroup()
             for w, v in enumerate(R["values"]):
-                box = RoundedRectangle(width=1.7, height=0.75, corner_radius=0.1, stroke_color=GREY_B, stroke_width=1.6,
+                box = RoundedRectangle(width=2.15, height=0.9, corner_radius=0.1, stroke_color=GREY_B, stroke_width=1.6,
                                        fill_color="#141821", fill_opacity=1)
-                t = label(rf"week {w + 1}: \ {unit} {v:.0f}", font_size=15, color=WHITE).move_to(box)
+                t = label(rf"week {w + 1}: \ {unit} {v:.0f}", font_size=21, color=WHITE).move_to(box)
                 weeks.add(VGroup(box, t))
-            weeks.arrange(RIGHT, buff=0.2).move_to(np.array([-1.6, y0 - 0.15, 0]))
+            weeks.arrange(RIGHT, buff=0.2).move_to(np.array([-1.9, y0 - 0.15, 0]))
             who = VGroup()
             for j, k in enumerate(("tc", "naif", "soph")):
                 wk = R[k] - 1
-                d = Dot(weeks[wk].get_bottom() + DOWN * (0.18 + 0.22 * j), radius=0.08, color=cols[k])
+                d = Dot(weeks[wk].get_bottom() + DOWN * (0.2 + 0.26 * j), radius=0.11, color=cols[k])
                 who.add(d)
-            legend = VGroup(*[label(rf"{names[k]}: \ week {R[k]}", font_size=17, color=cols[k])
+            legend = VGroup(*[label(rf"{names[k]}: \ week {R[k]}", font_size=22, color=cols[k])
                               for k in ("tc", "naif", "soph")]).arrange(DOWN, aligned_edge=LEFT, buff=0.12)
             legend.next_to(weeks, RIGHT, buff=0.5)
             blocks.add(VGroup(hd, weeks, who, legend))
