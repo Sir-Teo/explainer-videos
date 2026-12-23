@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import numpy as np
 
 from explainer.boards import board_section
 from videos.stats.stats65.common import *  # noqa: F403
@@ -43,14 +42,13 @@ class Study(LectureMixin, StatsScene):
         self.answer()
 
     def why_pre(self):
-        self.lad_voiceover(
-            "<bookmark mark='a'/> Simulation designs can be selected after seeing flattering results. A written protocol helps expose that selection. <bookmark mark='b'/> Preserve original aims, methods, predictions and their timing evidence; record amendments separately rather than rewriting a prediction after it fails. <bookmark mark='c'/> This repository contains an original protocol stating that it preceded the historical run. Its initial commit also includes results and source, so that commit alone does not independently establish the earlier execution timing. <bookmark mark='d'/> The current QA correction was designed after seeing those published results. A separate QA amendment was committed before this corrected rerun. This is a transparent post hoc revision, not a new preregistered confirmation; the original protocol remains unchanged.",
-            [(r"\text{simulations}", r":", r"\text{experiments, \ with the same risks}", 40),
-             (r"\text{the risk}", r":", r"\text{flattering settings, \ found afterwards}", 40),
-             (r"\text{remedy}", r":", r"\text{protocol and predictions first}", 40),
-             (r"\text{here}", r":", r"\text{original protocol + post hoc QA amendment}", 40)],
-            [r"Part 7", r"Part 56", r"historical timing unverified", r"QA amendment committed before rerun"],
-            colors=[(2, HONC)])
+        board_section(self, [
+            ("sieve star", r"it is easy to show the best run"),
+            ("clipboard lock", r"so write the plan first"),
+            ("calendar ?", r"the old record cannot prove its own date"),
+            ("clipboard + clipboard", r"the correction is marked as one"),
+        ], narration=(
+            "<bookmark mark='a'/> Simulation designs can be selected after seeing flattering results. A written protocol helps expose that selection. <bookmark mark='b'/> Preserve original aims, methods, predictions and their timing evidence; record amendments separately rather than rewriting a prediction after it fails. <bookmark mark='c'/> This repository contains an original protocol stating that it preceded the historical run. Its initial commit also includes results and source, so that commit alone does not independently establish the earlier execution timing. <bookmark mark='d'/> The current QA correction was designed after seeing those published results. A separate QA amendment was committed before this corrected rerun. This is a transparent post hoc revision, not a new preregistered confirmation; the original protocol remains unchanged."))
 
     def ademp(self):
         board_section(self, [
@@ -237,16 +235,15 @@ class Study(LectureMixin, StatsScene):
             colors=[(2, HONC), (3, NAIVEC)])
 
     def limits(self):
-        self.lad_voiceover(
+        board_section(self, [
+            ("magnifier !clipboard", r"what the study left out"),
+            ("spike /= maze", r"one covariate, \ not many"),
+            ("500", r"one calibration size"),
+            ("target ? wrench", r"and a perfect model of the mean"),
+        ], narration=(
             "<bookmark mark='a'/> What the study did not vary, stated as limitations. <bookmark mark='b'/> One covariate. "
             "In many dimensions, density-ratio estimation is far harder, and the classifier's errors far larger: Part "
             "fifty-two's curse. <bookmark mark='c'/> One calibration size, five hundred. Smaller sets make the weighted "
             "quantile noisier and infinite intervals more common. <bookmark mark='d'/> And the true mean function as the "
             "model, which isolates the conformal step but hides how a fitted model's errors interact with the shift. Each is "
-            "a natural next study, and the protocol's code makes each a small change.",
-            [(r"\text{dimension}", r":", r"\text{one covariate only}", 40),
-             (r"\text{calibration size}", r":", r"n = 500 \ \text{only}", 40),
-             (r"\text{the model}", r":", r"\text{the true mean, \ not a fit}", 40),
-             (r"\text{next}", r":", r"\text{small changes to the protocol}", 40)],
-            [r"Part 52", r"noisier quantiles", r"isolation", r"future work"],
-            colors=[(0, NAIVEC)])
+            "a natural next study, and the protocol's code makes each a small change."))

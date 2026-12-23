@@ -94,30 +94,31 @@ class EBH(LectureMixin, StatsScene):
         if heading.width > 12.5:
             heading.width = 12.5
         self.add(heading)
-        self.lad_voiceover(
-            (
+        board_section(self, [
+            ("clock*3", r"each experiment stops on its own schedule"),
+            ("wallet > sieve", r"stopped wealth is an $e$-value: \ feed it to e-BH"),
+            ("hubs ?", r"unknown dependence costs BH a factor near $\log m$"),
+            ("shuffle > weights", r"derandomized knockoffs average many draws"),
+        ], narration=(
             "<bookmark mark='a'/> So when is e-BH the right tool? When the e-values come from sequential tests: "
             'each experiment on a platform runs its own test martingale and stops on its own schedule. <bookmark '
             "mark='b'/> For stops allowed by each process's filtration, stopped wealth is an e-value. Fix the "
             "family and combine those valid inputs by e-BH. <bookmark mark='c'/> When the dependence is unknown and "
             'possibly negative, where BH would need the Benjamini–Yekutieli factor, about log m. <bookmark '
             "mark='d'/> And when the e-values are not independent of the selection, as with Part fifty-six's "
-            'derandomized knockoffs, built by averaging e-values from many knockoff draws.'
-        ),
-            [(r"\text{sequential tests}", r":", r"\text{each experiment stops on its own schedule}", 38),
-             (r"\text{stopped wealth}", r":", r"\text{an e-value: \ combine by e-BH}", 38),
-             (r"\text{unknown dependence}", r":", r"\text{BH needs } \textstyle\sum_{i \le m} 1/i \approx \log m", 38),
-             (r"\text{derandomized knockoffs}", r":", r"\text{average the e-values of many draws}", 38)],
-            [r"anytime-valid platforms", r"chapter 3", r"Benjamini \& Yekutieli (2001)", r"Ren \& Barber (2024)"],
-            colors=[(1, WEALTHC), (3, CSC)])
+            'derandomized knockoffs, built by averaging e-values from many knockoff draws.'))
 
     def closure(self):
         heading = label('The e-closure principle', font_size=30, color=WEALTHC).move_to([0, 3.35, 0])
         if heading.width > 12.5:
             heading.width = 12.5
         self.add(heading)
-        self.lad_voiceover(
-            (
+        board_section(self, [
+            ("venn", r"an $e$-value for every intersection"),
+            ("sieve results", r"reject the sets the intersections permit"),
+            ("venn star", r"closed e-BH holds all of e-BH's discoveries"),
+            ("growth_line star", r"and it improves Benjamini--Yekutieli"),
+        ], narration=(
             "<bookmark mark='a'/> Recent work develops an e-value closure principle for false discovery rate "
             "control. The merged paper is by Xu, Solari, Fischer, de Heide, Ramdas and Goeman. <bookmark mark='b'/> "
             'Its constructions associate e-values with intersections and use them to permit rejection sets, '
@@ -125,14 +126,7 @@ class EBH(LectureMixin, StatsScene):
             'ordinary e-BH rejection set with the same FDR guarantee, and can add discoveries for some inputs. '
             "<bookmark mark='d'/> The paper also gives uniform improvements of Benjamini-Yekutieli. These are "
             'specific constructions with their own assumptions and computation, not a license to enlarge any '
-            'rejection set arbitrarily.'
-        ),
-            [(r"\text{closure for the FDR}", r":", r"\text{e-values for every intersection}", 38),
-             (r"\text{keep}", r":", r"\text{rejection sets the intersections permit}", 38),
-             (r"\text{closed e-BH}", r":", r"\supseteq \text{e-BH, \ same guarantee}", 38),
-             (r"\text{also}", r":", r"\text{Benjamini--Yekutieli is inadmissible}", 38)],
-            [r"Xu, \ Solari, \ Fischer, \ de Heide, \ Ramdas \& Goeman; \ arXiv:2509.02517", r"Part 33's closure", r"uniformly better", r"a corollary"],
-            colors=[(2, CSC)])
+            'rejection set arbitrarily.'))
 
     def platform(self):
         board_section(self, [

@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer.boards import board_section
 from videos.stats.stats60.common import *  # noqa: F403
 
 
@@ -131,11 +132,10 @@ class Invariance(LectureMixin, StatsScene):
         self.clear_scene()
 
     def irm(self):
-        self.lad_voiceover(
-            "<bookmark mark='a'/> Invariant risk minimization seeks a representation on which the same classifier is optimal across training environments. <bookmark mark='b'/> Rosenfeld, Ravikumar and Risteski give failures and environment-diversity requirements in their studied models; more environments than spurious dimensions is not a universal theorem for all IRM settings. <bookmark mark='c'/> DomainBed found carefully tuned empirical-risk minimization competitive with evaluated domain-generalization methods on its benchmarks and selection protocols. It did not establish that every invariance method always ties ordinary training. <bookmark mark='d'/> Causal structure, environmental diversity and model selection determine how far these ideas transfer.",
-            [(r"\text{IRM}", r":", r"\text{one classifier optimal in every environment}", 40),
-             (r"\text{fragile}", r":", r"\text{counterexamples depend on the model and environments}", 38),
-             (r"\text{DomainBed}", r":", r"\text{careful ERM competitive on evaluated benchmarks}", 38),
-             (r"\text{so}", r":", r"\text{simple structure: \ yes; \ deep features: \ open}", 40)],
-            [r"Arjovsky et al. (2019)", r"Rosenfeld, \ Ravikumar \& Risteski (2021)", r"Gulrajani \& Lopez-Paz (2021)", r"chapter 11"],
-            colors=[(1, NAIVEC), (2, NAIVEC)])
+        board_section(self, [
+            ("world*3 = key", r"one rule, \ best in every environment"),
+            ("chain_break ?", r"it can fail when environments are few"),
+            ("trophy = trophy", r"tuned ordinary training kept up"),
+            ("causal_graph shield_check", r"simple structure transfers; \ deep features may not"),
+        ], narration=(
+            "<bookmark mark='a'/> Invariant risk minimization seeks a representation on which the same classifier is optimal across training environments. <bookmark mark='b'/> Rosenfeld, Ravikumar and Risteski give failures and environment-diversity requirements in their studied models; more environments than spurious dimensions is not a universal theorem for all IRM settings. <bookmark mark='c'/> DomainBed found carefully tuned empirical-risk minimization competitive with evaluated domain-generalization methods on its benchmarks and selection protocols. It did not establish that every invariance method always ties ordinary training. <bookmark mark='d'/> Causal structure, environmental diversity and model selection determine how far these ideas transfer."))

@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer.boards import board_section
 from videos.stats.stats62.common import *  # noqa: F403
 
 
@@ -83,39 +84,36 @@ class Identification(LectureMixin, StatsScene):
         self.clear_scene()
 
     def docalculus(self):
-        self.lad_voiceover(
-            "<bookmark mark='a'/> The do-calculus has rules for transforming interventional probability expressions. <bookmark mark='b'/> They insert or remove observations, exchange actions and observations, or insert and remove actions under graphical separation conditions. <bookmark mark='c'/> A derivation that removes the intervention operators expresses the target through observed laws, subject to support conditions. <bookmark mark='d'/> Completeness results concern the specified nonparametric acyclic latent-variable graphical model and available observational distribution. They do not settle every causal question under arbitrary structural restrictions or additional data sources.",
-            [(r"\text{rule 1}", r":", r"\text{insert or delete observations}", 40),
-             (r"\text{rule 2}", r":", r"\text{exchange an action and an observation}", 40),
-             (r"\text{rule 3}", r":", r"\text{insert or delete actions}", 40),
-             (r"\text{complete}", r":", r"\text{no rules} \Rightarrow \text{not identified}", 40)],
-            [r"Pearl (1995)", r"by d-separation", r"in modified graphs", r"Huang \& Valtorta; \ Shpitser \& Pearl (2006)"],
-            colors=[(3, IDC)])
+        board_section(self, [
+            ("causal_graph wrench", r"three rules for rewriting a cause"),
+            ("eye swap hand", r"drop what you saw; \ trade doing for seeing"),
+            ("hand > eye", r"until only what can be seen is left"),
+            ("seal ?", r"if the rules fail, \ no formula exists"),
+        ], narration=(
+            "<bookmark mark='a'/> The do-calculus has rules for transforming interventional probability expressions. <bookmark mark='b'/> They insert or remove observations, exchange actions and observations, or insert and remove actions under graphical separation conditions. <bookmark mark='c'/> A derivation that removes the intervention operators expresses the target through observed laws, subject to support conditions. <bookmark mark='d'/> Completeness results concern the specified nonparametric acyclic latent-variable graphical model and available observational distribution. They do not settle every causal question under arbitrary structural restrictions or additional data sources."))
 
     def id_algorithm(self):
-        self.lad_voiceover(
-            "<bookmark mark='a'/> Identification algorithms automate this graphical problem, building on Tian, Pearl and Shpitser. <bookmark mark='b'/> In a latent-projection graph they decompose bidirected districts, traditionally called c-components. <bookmark mark='c'/> A hedge can certify nonidentification of an intervention distribution in this model class. Such obstructions need not contain a literal two-node bow. <bookmark mark='d'/> An identified functional still needs positivity, estimation assumptions and a suitable statistical procedure; graphical identification alone does not promise an efficient or regular estimator.",
-            [(r"\text{ID algorithm}", r":", r"\text{Tian \& Pearl (2002); \ Shpitser \& Pearl (2006)}", 38),
-             (r"\text{c-components}", r":", r"\text{groups joined by hidden confounders}", 40),
-             (r"\text{failure}", r":", r"\text{a hedge: \ a proof of non-identification}", 40),
-             (r"\text{so}", r":", r"\text{a complete, \ mechanical answer}", 40)],
-            [r"the algorithm", r"divide and conquer", r"a certificate", r"the decision is solved"],
-            colors=[(3, IDC)])
+        board_section(self, [
+            ("causal_graph gear", r"a machine that applies the rules"),
+            ("hubs pie", r"it splits the graph into hidden-linked groups"),
+            ("barrier causal_graph", r"a hedge proves there is no answer"),
+            ("clipboard scatter", r"a formula still needs data and care"),
+        ], narration=(
+            "<bookmark mark='a'/> Identification algorithms automate this graphical problem, building on Tian, Pearl and Shpitser. <bookmark mark='b'/> In a latent-projection graph they decompose bidirected districts, traditionally called c-components. <bookmark mark='c'/> A hedge can certify nonidentification of an intervention distribution in this model class. Such obstructions need not contain a literal two-node bow. <bookmark mark='d'/> An identified functional still needs positivity, estimation assumptions and a suitable statistical procedure; graphical identification alone does not promise an efficient or regular estimator."))
 
     def limits(self):
-        self.lad_voiceover(
+        board_section(self, [
+            ("causal_graph ?", r"what it does not solve"),
+            ("causal_graph magnifier", r"is the graph right?"),
+            ("chalkboard ? ruler", r"a formula is not yet a good estimate"),
+            ("intervals", r"and if there is no formula, \ a range"),
+        ], narration=(
             "<bookmark mark='a'/> What identification does not solve. <bookmark mark='b'/> It assumes the graph is right; "
             "chapter seven asks whether graphs can be learned. <bookmark mark='c'/> It gives a formula, not an estimator "
             "with good properties: front-door and other identified functionals need Part forty-nine's influence functions "
             "for efficient, doubly robust estimation, worked out by Isabel Fulcher and co-authors in 2020. <bookmark "
             "mark='d'/> And when the answer is 'not identified', the next question is how much can still be said: chapter "
-            "two.",
-            [(r"\text{assumes}", r":", r"\text{the graph is right}", 40),
-             (r"\text{a formula}", r":", r"\text{not yet an efficient estimator}", 40),
-             (r"\text{front door, \ efficiently}", r":", r"\text{influence functions; \ doubly robust}", 38),
-             (r"\text{not identified}", r":", r"\text{bound it}", 40)],
-            [r"chapter 7", r"Part 49", r"Fulcher et al. (2020)", r"chapter 2"],
-            colors=[(3, HIDC)])
+            "two."))
 
     def bow(self):
         self.lad_voiceover(
@@ -128,19 +126,18 @@ class Identification(LectureMixin, StatsScene):
             colors=[(3, NAIVEC)])
 
     def balke(self):
-        self.lad_voiceover(
+        board_section(self, [
+            ("causal_graph intervals", r"no formula, \ but still a range"),
+            ("matrix_puzzle", r"try every way people could respond"),
+            ("pill_bottle intervals", r"the more comply, \ the narrower it gets"),
+            ("pin ? intervals", r"a point only when we are lucky"),
+        ], narration=(
             "<bookmark mark='a'/> When identification fails, a graph can still bound the effect. <bookmark mark='b'/> With "
             "a binary instrument, treatment and outcome, Alexander Balke and Pearl solved in 1997 a linear program over all "
             "response types consistent with the data: the sharpest possible bounds on the average effect. <bookmark "
             "mark='c'/> With strong compliance the bounds are narrow; with weak compliance they approach Manski's "
             "no-assumption bounds. <bookmark mark='d'/> This is identification's "
-            "general form: the set of all effects consistent with the data and the graph, a point when we are lucky.",
-            [(r"\text{Balke--Pearl}", r":", r"\text{an LP over response types}", 40),
-             (r"\text{output}", r":", r"\text{sharp bounds on the ATE}", 40),
-             (r"\text{tight when}", r":", r"\text{compliance is strong}", 40),
-             (r"\text{general view}", r":", r"\text{the identified set}", 40)],
-            [r"Balke \& Pearl (1997)", r"Part 21's LP", r"Part 37's IV", r"partial identification"],
-            colors=[(1, IDC)])
+            "general form: the set of all effects consistent with the data and the graph, a point when we are lucky."))
 
     def napkin(self):
         self.lad_voiceover(

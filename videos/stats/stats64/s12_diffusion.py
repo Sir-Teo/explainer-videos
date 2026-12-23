@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer.boards import board_section
 from videos.stats.stats64.common import *  # noqa: F403
 
 
@@ -100,14 +101,13 @@ class Diffusion(LectureMixin, StatsScene):
             colors=[(1, HONC)])
 
     def memorize(self):
-        self.lad_voiceover(
-            "<bookmark mark='a'/> Now the statistical puzzle. <bookmark mark='b'/> With n training points, the score that minimizes the training loss exactly is the score of the empirical distribution, noised: a mixture of n tiny normals centred on the training points. <bookmark mark='c'/> Sampling with it reproduces the training points. The optimal model, on the training data, is a lookup table: memorization. <bookmark mark='d'/> Architecture, optimization, stopping and data can regularize real diffusion models, while large networks may still memorize. Explicit smoothness in this toy acts as a bandwidth, Part twenty-nine's kernel smoothing, applied implicitly.",
-            [(r"\text{training optimum}", r":", r"\text{the empirical score}", 40),
-             (r"p_\sigma", r"=", r"\frac1n \sum_i N(x_i, \sigma^2)", 40),
-             (r"\text{samples}", r":", r"\text{the training points}", 40),
-             (r"\text{generalization}", r":", r"\text{implicit smoothing}", 40)],
-            [r"overfitting", r"exact", r"memorization", r"Part 29's bandwidth"],
-            colors=[(2, NAIVEC), (3, HONC)])
+        board_section(self, [
+            ("puzzle ?", r"now the puzzle"),
+            ("spikes", r"the perfect fit is a spike on every point"),
+            ("photo = photo", r"so it hands back the training data"),
+            ("wave bell", r"some smoothing is what makes it new"),
+        ], narration=(
+            "<bookmark mark='a'/> Now the statistical puzzle. <bookmark mark='b'/> With n training points, the score that minimizes the training loss exactly is the score of the empirical distribution, noised: a mixture of n tiny normals centred on the training points. <bookmark mark='c'/> Sampling with it reproduces the training points. The optimal model, on the training data, is a lookup table: memorization. <bookmark mark='d'/> Architecture, optimization, stopping and data can regularize real diffusion models, while large networks may still memorize. Explicit smoothness in this toy acts as a bandwidth, Part twenty-nine's kernel smoothing, applied implicitly."))
 
     def chart(self):
         d = load("diffusion")
@@ -142,11 +142,10 @@ class Diffusion(LectureMixin, StatsScene):
         self.clear_scene()
 
     def rates(self):
-        self.lad_voiceover(
-            "<bookmark mark='a'/> What the theory says. <bookmark mark='b'/> Kazusato Oko, Shunta Akiyama and Taiji Suzuki proved in 2023 that diffusion models with suitably chosen networks estimate a smooth density at nearly minimax rates, up to stated logarithmic factors, in total variation and Wasserstein-one for specified Besov smoothness classes, suitable networks, loss minimization and sampling conditions. This is not a guarantee for arbitrary trained networks or data distributions. <bookmark mark='c'/> Fitted to an unrestricted class instead, they memorize, as the red curve showed. <bookmark mark='d'/> So generative modelling inherits density estimation's whole theory: the curse of dimensionality, unless the data lie near a low-dimensional set; and the bandwidth choice, now hidden inside the network and its training.",
-            [(r"\text{suitable networks}", r":", r"\text{minimax-optimal densities}", 40),
-             (r"\text{unrestricted}", r":", r"\text{memorization}", 40),
-             (r"\text{dimension}", r":", r"\text{the curse, \ unless low-dimensional}", 40),
-             (r"\text{bandwidth}", r":", r"\text{inside the network}", 40)],
-            [r"Oko, \ Akiyama \& Suzuki (2023)", r"the empirical score", r"Part 29", r"implicit regularization"],
-            colors=[(0, HONC), (1, NAIVEC)])
+        board_section(self, [
+            ("chalkboard", r"what the theory says"),
+            ("bell ruler", r"smooth laws are learned about as fast as can be"),
+            ("spikes !star", r"with no limits, \ it memorizes"),
+            ("maze logistic", r"many dimensions hurt, \ unless the data lie on a sheet"),
+        ], narration=(
+            "<bookmark mark='a'/> What the theory says. <bookmark mark='b'/> Kazusato Oko, Shunta Akiyama and Taiji Suzuki proved in 2023 that diffusion models with suitably chosen networks estimate a smooth density at nearly minimax rates, up to stated logarithmic factors, in total variation and Wasserstein-one for specified Besov smoothness classes, suitable networks, loss minimization and sampling conditions. This is not a guarantee for arbitrary trained networks or data distributions. <bookmark mark='c'/> Fitted to an unrestricted class instead, they memorize, as the red curve showed. <bookmark mark='d'/> So generative modelling inherits density estimation's whole theory: the curse of dimensionality, unless the data lie near a low-dimensional set; and the bandwidth choice, now hidden inside the network and its training."))

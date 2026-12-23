@@ -108,6 +108,7 @@ def bridge(spec) -> VGroup:
     tp = label(topic, font_size=17, color=HEAD)
     tp.add_background_rectangle(color=BG, opacity=1, buff=0.05)
     tp.move_to(line.point_from_proportion(frac))
+    tp.set_z_index(5)               # a bridge built later passes behind the names already there
     g = VGroup(line, t1, t2, tp)
     g.line, g.tags, g.topic, g.spec = line, VGroup(t1, t2), tp, spec
     return g

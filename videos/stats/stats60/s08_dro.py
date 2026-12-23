@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer.boards import board_section
 from videos.stats.stats60.common import *  # noqa: F403
 
 
@@ -131,26 +132,24 @@ class DRO(LectureMixin, StatsScene):
             colors=[(2, FIXC)])
 
     def price(self):
-        self.lad_voiceover(
+        board_section(self, [
+            ("umbrella sun", r"the price is pessimism"),
+            ("storm ? ruler", r"a big set guards against storms that never come"),
+            ("world ? repeat", r"reweighting cannot see new places"),
+            ("causal_graph key", r"so put knowledge into the set"),
+        ], narration=(
             "<bookmark mark='a'/> The price is pessimism. <bookmark mark='b'/> A large set protects against shifts that will "
             "never happen, and the robust model is worse on the training distribution; the radius is rarely known. <bookmark "
             "mark='c'/> Divergence balls guard against reweighting but are blind to genuinely new regions, and Weihua Hu "
             "and co-authors showed in 2018 that for classification, DRO with a divergence ball can return the same "
             "classifier as ordinary training. <bookmark mark='d'/> So the set should carry knowledge: known groups, plausible "
-            "directions of change, or, as the next chapter shows, the causal structure.",
-            [(r"\text{price}", r":", r"\text{pessimism}", 40),
-             (r"\text{radius}", r":", r"\text{rarely known}", 40),
-             (r"\text{divergence balls}", r":", r"\text{may change nothing for 0--1 loss}", 40),
-             (r"\text{better}", r":", r"\text{a set built from knowledge}", 40)],
-            [r"insurance costs", r"a tuning parameter", r"Hu et al. (2018)", r"chapter 8"],
-            colors=[(2, NAIVEC), (3, FIXC)])
+            "directions of change, or, as the next chapter shows, the causal structure."))
 
     def fairness(self):
-        self.lad_voiceover(
-            "<bookmark mark='a'/> This age example displays unequal empirical risks. It does not by itself establish every notion of fairness. <bookmark mark='b'/> Hashimoto and co-authors study a feedback mechanism in which poorly served groups leave and become less represented. <bookmark mark='c'/> A divergence ball can bound every subgroup risk when its radius is large enough to contain each subgroup-conditional distribution of the same base law. For our chi-square convention, groups of mass at least alpha fit at radius one half times one over alpha minus one. Moving from an empirical base to a population needs generalization assumptions. <bookmark mark='d'/> This links robust worst-group risk with one fairness objective. It does not ensure parity or individual fairness.",
-            [(r"\text{the age model}", r":", r"\text{good for the young, \ bad for the old}", 40),
-             (r"\text{feedback}", r":", r"\text{poorly served groups leave, \ and shrink}", 40),
-             (r"\chi^2 \text{ DRO}", r":", r"\rho\ge\tfrac12(\alpha^{-1}-1) \ \text{covers groups of mass }\ge\alpha", 40),
-             (r"\text{so}", r":", r"\text{robust worst-group risk is one fairness objective}", 40)],
-            [r"a disparity", r"Hashimoto et al. (2018)", r"no demographics needed", r"Part 63"],
-            colors=[(2, FIXC)])
+        board_section(self, [
+            ("two_crowds bars_two", r"good for the young, \ worse for the old"),
+            ("p10/3 > door", r"the badly served leave, \ and count for less"),
+            ("venn shield_check", r"a wide enough ball covers every large group"),
+            ("scales ?", r"one kind of fairness, \ not all of them"),
+        ], narration=(
+            "<bookmark mark='a'/> This age example displays unequal empirical risks. It does not by itself establish every notion of fairness. <bookmark mark='b'/> Hashimoto and co-authors study a feedback mechanism in which poorly served groups leave and become less represented. <bookmark mark='c'/> A divergence ball can bound every subgroup risk when its radius is large enough to contain each subgroup-conditional distribution of the same base law. For our chi-square convention, groups of mass at least alpha fit at radius one half times one over alpha minus one. Moving from an empirical base to a population needs generalization assumptions. <bookmark mark='d'/> This links robust worst-group risk with one fairness objective. It does not ensure parity or individual fairness."))

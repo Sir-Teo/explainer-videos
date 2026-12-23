@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer.boards import board_section
 from videos.stats.stats61.common import *  # noqa: F403
 
 
@@ -137,11 +138,10 @@ class Duality(LectureMixin, StatsScene):
             colors=[(1, PLANC)])
 
     def algorithms(self):
-        self.lad_voiceover(
-            "<bookmark mark='a'/> Exact discrete transport has several algorithms, with different complexity guarantees. <bookmark mark='b'/> For uniform equal-size clouds an optimal permutation coupling exists by the transport polytope's structure. Other optimal couplings can be mixtures of permutations. Modern Hungarian implementations have cubic worst-case complexity for a dense square assignment problem; the original 1955 implementation was slower. <bookmark mark='c'/> Auction algorithms use price updates and require suitable precision or termination rules. <bookmark mark='d'/> General weighted transport can use network or linear-programming methods. Their costs are not all described by one universal cubic formula.",
-            [(r"\text{equal weights}", r":", r"\text{an optimal permutation plan exists}", 40),
-             (r"\text{Hungarian}", r":", r"O(n^3), \ \text{Kuhn (1955)}", 40),
-             (r"\text{auction}", r":", r"\text{bids raise the dual prices}", 40),
-             (r"\text{exact methods}", r":", r"\text{cost depends on algorithm, size and precision}", 40)],
-            [r"Birkhoff's theorem", r"K\H{o}nig; \ Egerv\'ary", r"Bertsekas (1979)", r"chapter 4"],
-            colors=[(1, PLANC)])
+        board_section(self, [
+            ("matching", r"equal clouds: \ pair them one to one"),
+            ("matrix hourglass", r"the Hungarian method: \ $n^3$ steps"),
+            ("gavel price_tag", r"the auction: \ bids raise the prices"),
+            ("map_dots truck", r"uneven weights: \ a network problem"),
+        ], narration=(
+            "<bookmark mark='a'/> Exact discrete transport has several algorithms, with different complexity guarantees. <bookmark mark='b'/> For uniform equal-size clouds an optimal permutation coupling exists by the transport polytope's structure. Other optimal couplings can be mixtures of permutations. Modern Hungarian implementations have cubic worst-case complexity for a dense square assignment problem; the original 1955 implementation was slower. <bookmark mark='c'/> Auction algorithms use price updates and require suitable precision or termination rules. <bookmark mark='d'/> General weighted transport can use network or linear-programming methods. Their costs are not all described by one universal cubic formula."))

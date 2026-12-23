@@ -71,8 +71,12 @@ class OffPolicy(LectureMixin, StatsScene):
         if heading.width > 12.5:
             heading.width = 12.5
         self.add(heading)
-        self.lad_voiceover(
-            (
+        board_section(self, [
+            ("crystal", r"predict each action's value"),
+            ("crystal + weights", r"then correct with the weighted misses"),
+            ("shield_check", r"known propensities keep it unbiased"),
+            ("gauge_face decay", r"a good model can also cut the variance"),
+        ], narration=(
             "<bookmark mark='a'/> Add a fixed or predictable model of each arm's mean to obtain an augmented "
             "estimator. <bookmark mark='b'/> Predict the target value, then correct it using weighted residuals for "
             "the actions actually taken. <bookmark mark='c'/> With the true positive logging probabilities, the "
@@ -80,14 +84,7 @@ class OffPolicy(LectureMixin, StatsScene):
             'future responses needs additional justification, such as a suitable independent evaluation design. A '
             'good model can reduce variance, but improvement is not automatic for an arbitrary fit. <bookmark '
             "mark='d'/> Dudik, Langford and Li developed this approach for bandit policy evaluation in 2011. Our "
-            'numerical example uses a fixed constant model and asymptotic normal intervals.'
-        ),
-            [(r"\hat V_{\mathrm{DR}}", r"=", r"\frac1T\textstyle\sum_t \Big\{\sum_a \pi(a)\hat m(a) + \frac{\pi(A_t)}{e_t(A_t)}\big(Y_t - \hat m(A_t)\big)\Big\}", 34),
-             (r"\text{model term}", r":", r"\text{the prediction}", 40),
-             (r"\text{unbiased}", r":", r"\text{known propensities, predictable model; \ potential variance gain}", 38),
-             (r"\text{history}", r":", r"\text{Dud\'ik, \ Langford \& Li (2011)}", 38)],
-            [r"Part 36's AIPW", r"plug in", r"double robustness", r"bandit logs"],
-            colors=[(0, CSC)])
+            'numerical example uses a fixed constant model and asymptotic normal intervals.'))
 
     def results(self):
         d = load("ope")

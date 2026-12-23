@@ -87,16 +87,13 @@ class RandomFeatures(LectureMixin, StatsScene):
         if heading.width > 12.5:
             heading.width = 12.5
         self.add(heading)
-        self.lad_voiceover(
-            (
-            "<bookmark mark='a'/> Song Mei and Andrea Montanari computed the exact limiting test error of random-features ridge regression in 2022. <bookmark mark='b'/> The key fact is a linearization: the nonlinear features behave, in the proportional limit, like a Gaussian-equivalent matrix for the risk quantities in the theorem, with coefficients determined by the activation's Hermite moments. This is not an identity in distribution for each individual feature. <bookmark mark='c'/> The error is then a ridge-type formula in chapter two's random-matrix transforms, now of a structured matrix. <bookmark mark='d'/> Under their spherical input/weight and target assumptions it gives an exact limiting risk. Our finite Gaussian-input simulation is an illustration, with no computed theorem curve overlaid."
-        ),
-            [(r"\text{Mei \& Montanari (2022)}", r":", r"\text{the exact test error}", 40),
-             (r"\sigma(w'x)", r"\approx", r"\mu_0 + \mu_1 w'x + \mu_\star Z", 40),
-             (r"\text{error}", r"=", r"\text{a ridge formula in structured-matrix transforms}", 38),
-             (r"\text{reproduces}", r":", r"\text{the spike, \ the descent, \ the best penalty}", 40)],
-            [r"\emph{CPAM}", r"Gaussian equivalence", r"chapter 2's tools", r"double descent, \ derived"],
-            colors=[(1, AMPC), (3, PROPC)])
+        board_section(self, [
+            ("matrix_puzzle ruler", r"the exact test error, \ 2022"),
+            ("logistic = bell", r"bent features act like straight ones plus noise"),
+            ("matrix > spectrum", r"the error reads off a random matrix's spectrum"),
+            ("double_descent", r"the spike, \ the descent, \ the best penalty"),
+        ], narration=(
+            "<bookmark mark='a'/> Song Mei and Andrea Montanari computed the exact limiting test error of random-features ridge regression in 2022. <bookmark mark='b'/> The key fact is a linearization: the nonlinear features behave, in the proportional limit, like a Gaussian-equivalent matrix for the risk quantities in the theorem, with coefficients determined by the activation's Hermite moments. This is not an identity in distribution for each individual feature. <bookmark mark='c'/> The error is then a ridge-type formula in chapter two's random-matrix transforms, now of a structured matrix. <bookmark mark='d'/> Under their spherical input/weight and target assumptions it gives an exact limiting risk. Our finite Gaussian-input simulation is an illustration, with no computed theorem curve overlaid."))
 
     def kernel(self):
         heading = label('Kernel limits with normalized features', font_size=30, color=PROPC).move_to([0, 3.35, 0])

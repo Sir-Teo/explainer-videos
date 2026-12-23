@@ -1,7 +1,7 @@
 from __future__ import annotations
 
-import numpy as np
 
+from explainer.boards import board_section
 from videos.stats.stats63.common import *  # noqa: F403
 
 
@@ -29,36 +29,34 @@ class Census(LectureMixin, StatsScene):
                         answers_narration="Local. And the state totals.")
 
     def why_(self):
-        self.lad_voiceover(
+        board_section(self, [
+            ("capitol lock", r"the law: \ reveal no one's answers"),
+            ("puzzle p10/4", r"then the Bureau rebuilt its own 2010 records"),
+            ("!shuffle laptop", r"swapping could not survive modern computers"),
+            ("capitol wave", r"2020: \ differential privacy"),
+        ], narration=(
             "<bookmark mark='a'/> The Census Bureau is bound by law not to reveal any person's answers. For decades it "
             "protected them by swapping some households between blocks and keeping the details secret. <bookmark mark='b'/> "
             "Then it attacked its own 2010 publications. From the billions of published table cells, it reconstructed "
             "person-level records of block, sex, age, race and ethnicity, and linked many to commercial data, an exercise "
             "in Dinur and Nissim's reconstruction. <bookmark mark='c'/> The conclusion was that swapping could not survive "
             "modern computing. <bookmark mark='d'/> For 2020 the Bureau, led on this by its chief scientist John Abowd, "
-            "adopted differential privacy for its main products.",
-            [(r"\text{Title 13}", r":", r"\text{no one's answers revealed}", 40),
-             (r"\text{2010 tables}", r":", r"\text{reconstructed, \ then linked}", 40),
-             (r"\text{conclusion}", r":", r"\text{swapping will not survive}", 40),
-             (r"\text{2020}", r":", r"\text{differential privacy}", 40)],
-            [r"the law", r"the Bureau's own attack", r"Dinur \& Nissim (2003)", r"Abowd et al. (2022)"],
-            colors=[(1, BADC), (3, PRIVC)])
+            "adopted differential privacy for its main products."))
 
     def topdown(self):
-        self.lad_voiceover(
+        board_section(self, [
+            ("world > house", r"from the nation down to the block"),
+            ("wave scales", r"each level gets a share of the budget"),
+            ("pin capitol", r"state totals stay exact"),
+            ("table wrench", r"then make every count whole and consistent"),
+        ], narration=(
             "<bookmark mark='a'/> The TopDown algorithm works down the geographic hierarchy: nation, state, county, "
             "tract, block group, block. <bookmark mark='b'/> At each level it measures many tables of counts with "
             "discrete Gaussian noise, spending a share of the total budget, rho of 2.63 for the redistricting data. "
             "<bookmark mark='c'/> Some numbers, called invariants, were published exactly, including each state's total "
             "population, which apportions Congress. <bookmark mark='d'/> Then post-processing: an optimization finds "
             "nonnegative integer counts, consistent across levels and with the invariants, as close as possible to the noisy "
-            "measurements. The optimization costs no additional privacy conditional on the published invariants. Publishing a confidential total exactly is not free post-processing of noisy counts: it restricts the protected universe or adds an unprotected release.",
-            [(r"\text{hierarchy}", r":", r"\text{nation} \to \text{state} \to \cdots \to \text{block}", 40),
-             (r"\text{measure}", r":", r"\text{discrete Gaussian noise}, \ \rho = 2.63", 40),
-             (r"\text{invariants}", r":", r"\text{state totals, \ exact}", 40),
-             (r"\text{post-process}", r":", r"\text{nonnegative, \ consistent integers}", 40)],
-            [r"top down", r"zCDP", r"apportionment", r"conditional on public invariants"],
-            colors=[(1, PRIVC), (3, OKC)])
+            "measurements. The optimization costs no additional privacy conditional on the published invariants. Publishing a confidential total exactly is not free post-processing of noisy counts: it restricts the protected universe or adds an unprotected release."))
 
     def projection(self):
         self.lad_voiceover(
@@ -121,41 +119,38 @@ class Census(LectureMixin, StatsScene):
         self.clear_scene()
 
     def why_bias(self):
-        self.lad_voiceover(
-            "<bookmark mark='a'/> Why the bias? <bookmark mark='b'/> A block of one person with noise of standard deviation four is pushed below zero about a third of the time, and nonnegativity lifts every such measurement up to zero. Truncation raises the mean. <bookmark mark='c'/> To keep the total exact, the projection takes the excess from everyone else, a little from each large block. <bookmark mark='d'/> Related nonnegativity and consistency constraints can bias small-area counts in real releases. The actual hierarchy and optimization are more complex than this toy, so it does not quantify the real census bias. The Bureau later published the noisy measurements themselves, which analysts can use without the post-processing bias: the redistricting file appeared in June 2023.",
-            [(r"\text{a block of one}", r":", r"P(\tilde c < 0) \approx 0.35", 40),
-             (r"\text{nonnegativity}", r":", r"\text{truncation raises the mean}", 40),
-             (r"\text{exact total}", r":", r"\text{taken from large blocks}", 40),
-             (r"\text{cure}", r":", r"\text{publish the noisy measurements}", 40)],
-            [r"$\Phi(-1.5/4)$, \ with rounding", r"Part 41's truncation", r"a constant shift", r"analysable noise"],
-            colors=[(1, BADC), (3, OKC)])
+        board_section(self, [
+            ("house ?", r"where does the bias come from?"),
+            ("!0 > 0", r"counts below zero are lifted to zero"),
+            ("city > house", r"the big blocks pay for it"),
+            ("wave speaker", r"in 2023 the raw noisy counts came out"),
+        ], narration=(
+            "<bookmark mark='a'/> Why the bias? <bookmark mark='b'/> A block of one person with noise of standard deviation four is pushed below zero about a third of the time, and nonnegativity lifts every such measurement up to zero. Truncation raises the mean. <bookmark mark='c'/> To keep the total exact, the projection takes the excess from everyone else, a little from each large block. <bookmark mark='d'/> Related nonnegativity and consistency constraints can bias small-area counts in real releases. The actual hierarchy and optimization are more complex than this toy, so it does not quantify the real census bias. The Bureau later published the noisy measurements themselves, which analysts can use without the post-processing bias: the redistricting file appeared in June 2023."))
 
     def debate(self):
-        self.lad_voiceover(
+        board_section(self, [
+            ("megaphone*2", r"not everyone agreed"),
+            ("map_dots ballot", r"could noise distort the voting maps?"),
+            ("gavel", r"a state sued; \ the court did not stop it"),
+            ("scales lock", r"a bigger budget: \ more accuracy, \ less privacy"),
+        ], narration=(
             "<bookmark mark='a'/> The change was fought over. <bookmark mark='b'/> Christopher Kenny and coauthors, "
             "studying the Bureau's demonstration data in 2021, argued that the noise could distort redistricting and "
             "voting-rights analyses, especially for racially mixed areas. <bookmark mark='c'/> The State of Alabama sued "
             "to stop the method in 2021; in June a three-judge federal court declined to block it, calling the challenge premature. <bookmark mark='d'/> Demographers worried "
             "about small-area estimates, and the Bureau set the final budget above that of its early demonstration data, "
-            "buying accuracy with privacy. Every user of census data now works with a declared privacy-accuracy trade-off.",
-            [(r"\text{redistricting}", r":", r"\text{distortion in mixed areas}", 40),
-             (r"\text{Alabama}", r":", r"\text{sued, \ 2021; \ not blocked}", 40),
-             (r"\text{demographers}", r":", r"\text{small-area accuracy}", 40),
-             (r"\text{response}", r":", r"\text{a larger final budget}", 40)],
-            [r"Kenny et al. (2021)", r"a federal court", r"small areas", r"a declared trade-off"],
-            colors=[(0, BADC)])
+            "buying accuracy with privacy. Every user of census data now works with a declared privacy-accuracy trade-off."))
 
     def choice(self):
-        self.lad_voiceover(
+        board_section(self, [
+            ("hand gauge_face ?", r"who sets the dial?"),
+            ("scales", r"privacy and accuracy are both public goods"),
+            ("u_curve", r"the trade-off can be drawn"),
+            ("p10/10 ballot", r"where to stand on it is for society"),
+        ], narration=(
             "<bookmark mark='a'/> Who should choose epsilon? <bookmark mark='b'/> John Abowd and Ian Schmutte argued in "
             "2019 that privacy and accuracy are both public goods, and that the budget is an economic choice: spend it until "
             "the marginal social cost of lost privacy equals the marginal social benefit of accuracy. <bookmark mark='c'/> "
             "Mathematical models and empirical evaluations describe privacy-accuracy trade-offs under specified releases and losses. <bookmark mark='d'/> It "
             "does not say where to stand on the curve. That is a decision for the society whose data they are, informed by "
-            "the curve, which is more than any previous disclosure method offered.",
-            [(r"\text{who chooses } \varepsilon", r":", r"\text{a social decision}", 40),
-             (r"\text{economics}", r":", r"\text{marginal cost} = \text{marginal benefit}", 40),
-             (r"\text{statistics}", r":", r"\text{a model-specific privacy--accuracy curve}", 40),
-             (r"\text{not decided by}", r":", r"\text{the mathematics alone}", 40)],
-            [r"the open question", r"Abowd \& Schmutte (2019)", r"chapters 4--5", r"Part 45's decisions"],
-            colors=[(2, OKC)])
+            "the curve, which is more than any previous disclosure method offered."))

@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+from explainer.boards import board_section
 from videos.stats.stats64.common import *  # noqa: F403
 
 
@@ -27,19 +28,18 @@ class Collapse(LectureMixin, StatsScene):
         self.answer()
 
     def story(self):
-        self.lad_voiceover(
+        board_section(self, [
+            ("photo robot_head", r"models now learn from models"),
+            ("two_docs shrink", r"copy after copy, \ the tails go first"),
+            ("bell", r"it shows in the simplest model there is"),
+            ("bell > dots_motion > bell", r"fit, \ sample, \ fit again"),
+        ], narration=(
             "<bookmark mark='a'/> Models are now trained partly on text and images that earlier models produced. "
             "<bookmark mark='b'/> Ilia Shumailov and colleagues reported in Nature in 2024 that training generation after "
             "generation on the previous generation's output makes models forget: the tails of the distribution go first, and "
             "the output narrows towards a few typical modes. They called it model collapse. <bookmark mark='c'/> The "
             "phenomenon has a one-line statistical core, visible in the simplest model there is. <bookmark mark='d'/> Fit a "
-            "normal distribution; sample from the fit; fit again.",
-            [(r"\text{generations}", r":", r"\text{each trained on the last one's output}", 40),
-             (r"\text{observed}", r":", r"\text{tails lost, \ variance shrinks}", 40),
-             (r"\text{core}", r":", r"\text{a statistical fact}", 40),
-             (r"\text{the toy}", r":", r"N(\mu, \sigma^2) \ \text{refitted to itself}", 40)],
-            [r"synthetic data", r"Shumailov et al. (2024)", r"no deep network needed", r"Part 9's MLE"],
-            colors=[(1, NAIVEC)])
+            "normal distribution; sample from the fit; fit again."))
 
     def setup_(self):
         self.lad_voiceover(
@@ -123,24 +123,22 @@ class Collapse(LectureMixin, StatsScene):
         self.clear_scene()
 
     def tails(self):
-        self.lad_voiceover(
-            "<bookmark mark='a'/> This is a mechanism, not a universal theorem for every synthetic-data pipeline. <bookmark mark='b'/> Finite resamples can omit rare events, and repeated fitting can amplify omissions; the effect depends on the estimator, regularization, sample size and access to real data. <bookmark mark='c'/> In this fixed-size Gaussian replacement chain, variance tends to zero almost surely. At finite times it remains positive almost surely; convergence is not finite-time absorption. <bookmark mark='d'/> Other estimators and refreshed real data can behave differently. Our multiplicative calculation explains this toy exactly, while the cited empirical studies examine richer models under particular training recipes.",
-            [(r"\text{finite samples}", r":", r"\text{miss rare events}", 40),
-             (r"\text{so}", r":", r"\text{the tails go first}", 40),
-             (r"\text{no anchor}", r":", r"\text{the truth has left the data}", 40),
-             (r"\text{a Markov chain}", r":", r"\text{converges toward degeneracy in this toy}", 40)],
-            [r"unsampled events", r"rare words, \ rare faces", r"compounding", r"Part 44"],
-            colors=[(1, NAIVEC)])
+        board_section(self, [
+            ("bell shrink", r"one mechanism, \ not a law for all"),
+            ("dice !outlier", r"a small sample can miss what is rare"),
+            ("decay", r"here the spread shrinks towards zero"),
+            ("rain shield_check", r"fresh real data changes the story"),
+        ], narration=(
+            "<bookmark mark='a'/> This is a mechanism, not a universal theorem for every synthetic-data pipeline. <bookmark mark='b'/> Finite resamples can omit rare events, and repeated fitting can amplify omissions; the effect depends on the estimator, regularization, sample size and access to real data. <bookmark mark='c'/> In this fixed-size Gaussian replacement chain, variance tends to zero almost surely. At finite times it remains positive almost surely; convergence is not finite-time absorption. <bookmark mark='d'/> Other estimators and refreshed real data can behave differently. Our multiplicative calculation explains this toy exactly, while the cited empirical studies examine richer models under particular training recipes."))
 
     def accumulate(self):
-        self.lad_voiceover(
-            "<bookmark mark='a'/> The cure follows from the toy. <bookmark mark='b'/> Matthias Gerstgrasser and colleagues showed in 2024 that if real data are kept and synthetic data are added to it, rather than replacing it, the error remains controlled under their specified accumulation models, because each new generation is a shrinking fraction of the pool, and the errors it adds form a convergent sum. <bookmark mark='c'/> Keep the real data, mark the synthetic, and weight towards the real. <bookmark mark='d'/> And measure: Part sixty's shift diagnostics, run between generations, catch a narrowing distribution early.",
-            [(r"\text{replace}", r":", r"\text{collapse}", 40),
-             (r"\text{accumulate}", r":", r"\text{bounded error}", 40),
-             (r"\text{practice}", r":", r"\text{keep, \ mark, \ weight the real data}", 40),
-             (r"\text{monitor}", r":", r"\text{shift tests between generations}", 40)],
-            [r"the toy", r"Gerstgrasser et al. (2024)", r"provenance", r"Part 60"],
-            colors=[(0, NAIVEC), (1, HONC)])
+        board_section(self, [
+            ("shield_check", r"the cure follows"),
+            ("two_docs + photo", r"add the made-up data, \ keep the real"),
+            ("seal photo", r"mark which is which"),
+            ("gauge_face clock", r"and measure between rounds"),
+        ], narration=(
+            "<bookmark mark='a'/> The cure follows from the toy. <bookmark mark='b'/> Matthias Gerstgrasser and colleagues showed in 2024 that if real data are kept and synthetic data are added to it, rather than replacing it, the error remains controlled under their specified accumulation models, because each new generation is a shrinking fraction of the pool, and the errors it adds form a convergent sum. <bookmark mark='c'/> Keep the real data, mark the synthetic, and weight towards the real. <bookmark mark='d'/> And measure: Part sixty's shift diagnostics, run between generations, catch a narrowing distribution early."))
 
 
 def band_(ax, t, lo, hi, color, opacity):

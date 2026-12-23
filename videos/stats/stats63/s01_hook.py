@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import numpy as np
 
 from explainer.boards import board_section
 from videos.stats.stats63.common import *  # noqa: F403
@@ -98,7 +97,12 @@ class Hook(LectureMixin, StatsScene):
         self.clear_scene()
 
     def more(self):
-        self.lad_voiceover(
+        board_section(self, [
+            ("envelope calendar p10/9", r"ZIP, \ sex, \ birth date: \ most people are unique"),
+            ("film_roll star", r"2008: \ film ratings gave viewers away"),
+            ("helix bars_two", r"the averages alone showed whose DNA was in"),
+            ("puzzle table", r"answer enough questions, \ and the table comes back"),
+        ], narration=(
             "<bookmark mark='a'/> The governor was not unlucky. In 2000 Sweeney estimated from the 1990 census that about "
             "eighty-seven percent of Americans were unique by five-digit ZIP code, sex and birth date; Philippe Golle, "
             "repeating it with the 2000 census, found sixty-three percent, still a majority. <bookmark mark='b'/> In 2008 "
@@ -107,38 +111,30 @@ class Hook(LectureMixin, StatsScene):
             "statistics of a genetic study, allele frequencies alone, could reveal whether a person's DNA was in it, and "
             "access to such summaries was restricted. <bookmark mark='d'/> And Irit Dinur and Kobbi Nissim had proved in "
             "2003 that answering too many counting queries too accurately lets anyone reconstruct the database itself. "
-            "Aggregates leak too.",
-            [(r"\text{ZIP, sex, birth date}", r":", r"87\% \ (1990), \ \ 63\% \ (2000) \ \text{unique}", 38),
-             (r"\text{Netflix Prize}", r":", r"\text{a few ratings and dates}", 40),
-             (r"\text{genomics}", r":", r"\text{membership from summary statistics}", 40),
-             (r"\text{reconstruction}", r":", r"\text{too many accurate answers}", 40)],
-            [r"Sweeney (2000); \ Golle (2006)", r"Narayanan \& Shmatikov (2008)", r"Homer et al. (2008)", r"Dinur \& Nissim (2003)"],
-            colors=[(3, BADC)])
+            "Aggregates leak too."))
 
     def lesson(self):
-        self.lad_voiceover(
+        board_section(self, [
+            ("hourglass", r"it took ten years to sink in"),
+            ("mask ? magnifier", r"no name does not mean no trace"),
+            ("dice > envelope", r"so protect the process, \ not the file"),
+            ("lock wave", r"the promise is differential privacy, \ its price is noise"),
+        ], narration=(
             "<bookmark mark='a'/> The lesson took a decade to sink in. <bookmark mark='b'/> Anonymity is not a property of "
             "a dataset, because what identifies someone depends on what else the attacker knows, and that cannot be listed in "
             "advance. <bookmark mark='c'/> So privacy has to be a property of the process that produces a release: a "
             "promise about what any attacker, with any side knowledge, can learn about any one person. <bookmark mark='d'/> "
             "That promise is differential privacy, and its price is noise. This part prices it in the statistician's own "
-            "currency: mean squared error, coverage and power.",
-            [(r"\text{anonymity}", r":", r"\text{not a property of the data}", 40),
-             (r"\text{because}", r":", r"\text{side knowledge cannot be listed}", 40),
-             (r"\text{instead}", r":", r"\text{a property of the release process}", 40),
-             (r"\text{the price}", r":", r"\text{noise, \ in MSE, \ coverage and power}", 40)],
-            [r"the linkage lesson", r"any attacker", r"differential privacy", r"chapters 1--7"],
-            colors=[(2, PRIVC)])
+            "currency: mean squared error, coverage and power."))
 
     def decisions(self):
-        self.lad_voiceover(
-            "<bookmark mark='a'/> The same records feed decisions. <bookmark mark='b'/> ProPublica studied COMPAS scores for Broward County defendants in 2016, using two-year rearrest as its outcome. <bookmark mark='c'/> Among defendants without a recorded rearrest, Black defendants were labelled medium or high risk nearly twice as often as white defendants. <bookmark mark='d'/> The company emphasized predictive performance and approximate calibration instead. These are different criteria, and both descriptive patterns can coexist. The empirical predictive values and score-specific rates are not exactly equal across groups; the mathematical conflict does not prove every empirical claim made in that dispute.",
-            [(r"\text{COMPAS}", r":", r"\text{a risk score for defendants}", 40),
-             (r"\text{ProPublica}", r":", r"\text{false positives twice as common for Black defendants}", 36),
-             (r"\text{Northpointe}", r":", r"\text{emphasized approximate predictive parity}", 38),
-             (r"\text{both patterns}", r":", r"\text{can coexist}", 40)],
-            [r"Broward County, \ Florida", r"Angwin et al. (2016)", r"Dieterich et al. (2016)", r"chapter 9"],
-            colors=[(1, GRPA), (2, GRPB), (3, S.ACCENT)])
+        board_section(self, [
+            ("table gavel", r"the same records decide things"),
+            ("scales clipboard", r"2016: \ a score for defendants"),
+            ("bars_two", r"wrongly called risky, \ nearly twice as often"),
+            ("scales ? scales", r"two fair-sounding tests, \ one conflict"),
+        ], narration=(
+            "<bookmark mark='a'/> The same records feed decisions. <bookmark mark='b'/> ProPublica studied COMPAS scores for Broward County defendants in 2016, using two-year rearrest as its outcome. <bookmark mark='c'/> Among defendants without a recorded rearrest, Black defendants were labelled medium or high risk nearly twice as often as white defendants. <bookmark mark='d'/> The company emphasized predictive performance and approximate calibration instead. These are different criteria, and both descriptive patterns can coexist. The empirical predictive values and score-specific rates are not exactly equal across groups; the mathematical conflict does not prove every empirical claim made in that dispute."))
 
     def taxonomy(self):
         board_section(self, [

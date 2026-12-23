@@ -72,14 +72,13 @@ class OpenProblems(LectureMixin, StatsScene):
         self.clear_scene()
 
     def op_inference(self):
-        self.lad_voiceover(
-            "<bookmark mark='a'/> Problem one: private inference beyond simple statistics. <bookmark mark='b'/> For a proportion or a mean, noise-aware intervals are understood. For a regression with many coefficients, a mixed model, or a survival analysis on privatized data, valid finite-sample intervals are mostly not known, and the parametric bootstrap can fail when the privacy noise and clipping interact. <bookmark mark='c'/> Private synthetic data, released for analysts to explore freely, is a promising route, but inference from it requires compatibility and uncertainty propagation between generator and analysis; some general-purpose guarantees exist for specified query classes, rather than arbitrary downstream inference. <bookmark mark='d'/> Useful inference results already exist for many specific models. Broadly efficient finite-sample methods across complex models, clipping rules and releases remain an active frontier.",
-            [(r"\text{problem 1}", r":", r"\text{private inference, \ beyond the mean}", 40),
-             (r"\text{regression, \ mixed models}", r":", r"\text{model-specific results; broad efficient methods needed}", 40),
-             (r"\text{synthetic data}", r":", r"\text{valid for anticipated analyses}", 40),
-             (r"\text{open}", r":", r"\text{efficient valid private inference}", 40)],
-            [r"chapter 5's limits", r"clipping and noise", r"Raghunathan, \ Reiter \& Rubin (2003)", r"Parts 23--40"],
-            colors=[(3, BADC)])
+        board_section(self, [
+            ("lock intervals", r"beyond simple statistics"),
+            ("matrix ? lock", r"a regression, \ a survival curve: \ mostly unknown"),
+            ("table swap table", r"made-up data to explore freely"),
+            ("puzzle ?", r"one efficient method for them all"),
+        ], narration=(
+            "<bookmark mark='a'/> Problem one: private inference beyond simple statistics. <bookmark mark='b'/> For a proportion or a mean, noise-aware intervals are understood. For a regression with many coefficients, a mixed model, or a survival analysis on privatized data, valid finite-sample intervals are mostly not known, and the parametric bootstrap can fail when the privacy noise and clipping interact. <bookmark mark='c'/> Private synthetic data, released for analysts to explore freely, is a promising route, but inference from it requires compatibility and uncertainty propagation between generator and analysis; some general-purpose guarantees exist for specified query classes, rather than arbitrary downstream inference. <bookmark mark='d'/> Useful inference results already exist for many specific models. Broadly efficient finite-sample methods across complex models, clipping rules and releases remain an active frontier."))
 
     def op_epsilon(self):
         self.lad_voiceover(
@@ -97,44 +96,41 @@ class OpenProblems(LectureMixin, StatsScene):
             colors=[(3, BADC)])
 
     def op_models(self):
-        self.lad_voiceover(
+        board_section(self, [
+            ("neural_net lock", r"privacy for large models"),
+            ("two_docs or person or pin", r"what is one unit of privacy?"),
+            ("world > neural_net", r"the first training data was never private"),
+            ("world lock ?", r"what promise fits the whole internet?"),
+        ], narration=(
             "<bookmark mark='a'/> Problem three: privacy for foundation models. <bookmark mark='b'/> Training with "
             "DP-SGD at the scale of modern language models costs accuracy and computation, and the unit of privacy is "
             "unclear: one document, one user who wrote thousands, or one fact repeated across the web. <bookmark mark='c'/> "
             "Fine-tuning a publicly pretrained model privately works far better than training from scratch, but the "
             "pretraining data were not private. <bookmark mark='d'/> What guarantee is meaningful for a model trained on "
-            "the internet, and how to scale reliable audits beyond existing single-run methods, remains an active question.",
-            [(r"\text{problem 3}", r":", r"\text{privacy for foundation models}", 40),
-             (r"\text{the unit}", r":", r"\text{document, \ user, \ or fact?}", 40),
-             (r"\text{public pretraining}", r":", r"\text{private fine-tuning works}", 40),
-             (r"\text{open}", r":", r"\text{meaningful, \ auditable guarantees}", 40)],
-            [r"chapter 7", r"user-level privacy", r"not private upstream", r"Part 64"],
-            colors=[(3, BADC)])
+            "the internet, and how to scale reliable audits beyond existing single-run methods, remains an active question."))
 
     def op_dynamics(self):
-        self.lad_voiceover(
-            "<bookmark mark='a'/> Problem four: fairness over time. <bookmark mark='b'/> Decisions change the data: a lending rule changes who repays, and a policing model changes where arrests are recorded, which changes the next model's training labels. Danielle Ensign and colleagues showed how predictive policing can run away in such a loop. <bookmark mark='c'/> Static criteria, checked once, can make the long-run outcome worse. <bookmark mark='d'/> Existing dynamic fairness models provide some guarantees. Robust decisions across uncertain feedback models and multiple fairness objectives remain open.",
-            [(r"\text{problem 4}", r":", r"\text{fairness over time}", 40),
-             (r"\text{feedback}", r":", r"\text{decisions change future labels}", 40),
-             (r"\text{static criteria}", r":", r"\text{can worsen the long run}", 40),
-             (r"\text{open}", r":", r"\text{guarantees over the dynamics}", 40)],
-            [r"Liu et al. (2018)", r"Ensign et al. (2018)", r"delayed impact", r"Part 58's adaptivity"],
-            colors=[(3, BADC)])
+        board_section(self, [
+            ("clock scales", r"fairness over time"),
+            ("cycle3 megaphone", r"decisions make the next data"),
+            ("!clipboard dip", r"checked once, \ it can still get worse"),
+            ("cycle3 shield_check ?", r"rules that stay fair in the loop"),
+        ], narration=(
+            "<bookmark mark='a'/> Problem four: fairness over time. <bookmark mark='b'/> Decisions change the data: a lending rule changes who repays, and a policing model changes where arrests are recorded, which changes the next model's training labels. Danielle Ensign and colleagues showed how predictive policing can run away in such a loop. <bookmark mark='c'/> Static criteria, checked once, can make the long-run outcome worse. <bookmark mark='d'/> Existing dynamic fairness models provide some guarantees. Robust decisions across uncertain feedback models and multiple fairness objectives remain open."))
 
     def op_together(self):
-        self.lad_voiceover(
+        board_section(self, [
+            ("lock + scales", r"both at once"),
+            ("lock ? venn", r"checking fairness needs the most private facts"),
+            ("p10/1 wave", r"the smallest groups pay the most"),
+            ("lock scales growth_line", r"all three, \ priced together"),
+        ], narration=(
             "<bookmark mark='a'/> Problem five: privacy and fairness together. <bookmark mark='b'/> Checking fairness "
             "needs group labels, often the most sensitive attributes of all, and auditing error rates by group from "
             "privatized data adds noise to the very small groups that most need checking. <bookmark mark='c'/> And chapter "
             "seven showed privacy's accuracy cost falls hardest on small groups. <bookmark mark='d'/> Procedures that are "
             "private, fair across many groups, and statistically efficient at once, with the trade-offs among the three "
-            "priced exactly, are open.",
-            [(r"\text{problem 5}", r":", r"\text{privacy and fairness at once}", 40),
-             (r"\text{auditing}", r":", r"\text{needs sensitive group labels}", 40),
-             (r"\text{DP's cost}", r":", r"\text{largest for small groups}", 40),
-             (r"\text{open}", r":", r"\text{the three-way trade-off}", 40)],
-            [r"sensitive attributes", r"chapter 5's noise", r"Bagdasaryan et al. (2019)", r"the frontier"],
-            colors=[(3, BADC)])
+            "priced exactly, are open."))
 
     def problems(self):
         board_section(self, [

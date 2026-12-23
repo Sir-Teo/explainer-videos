@@ -42,35 +42,33 @@ class Hook(LectureMixin, StatsScene):
         self.clear_scene()
 
     def who(self):
-        self.lad_voiceover(
+        board_section(self, [
+            ("person book", r"Graunt worked alone"),
+            ("bell + intervals + dice", r"each one added a piece"),
+            ("? > magnifier > seal", r"question, \ evidence, \ proof, \ paper"),
+            ("clipboard film_roll", r"here it is done once, \ on screen"),
+        ], narration=(
             "<bookmark mark='a'/> Graunt worked alone, from data no one had collected for his purpose. <bookmark mark='b'/> "
             "The statisticians of this series each added a piece: Gauss and Laplace the normal law, Fisher the likelihood "
             "and the experiment, Neyman the interval, Wald the decision, Efron the bootstrap, and the frontier's many "
             "names. <bookmark mark='c'/> Each piece began as an open question, a conjecture, a proof for a special case, "
             "evidence that it worked, and a paper that others could check. <bookmark mark='d'/> This part carries out that "
             "process once, on screen, on one of the open problems from the last ten parts, and reports the result "
-            "honestly, whatever it turns out to be.",
-            [(r"\text{Graunt}", r":", r"\text{a ledger, \ alone}", 40),
-             (r"\text{since}", r":", r"\text{each method a contribution}", 40),
-             (r"\text{each one}", r":", r"\text{question, \ conjecture, \ proof, \ evidence, \ paper}", 40),
-             (r"\text{this part}", r":", r"\text{the process, \ once, \ in full}", 40)],
-            [r"1662", r"Parts 1--64", r"how research works", r"a dissertation"],
-            colors=[(3, THESISC)])
+            "honestly, whatever it turns out to be."))
 
     def dissertation(self):
-        self.lad_voiceover(
+        board_section(self, [
+            ("speech", r"the whole thesis in one sentence"),
+            ("weights swap ?", r"the weights are estimated. \ what does that cost?"),
+            ("seal cycle3 hospital", r"a theorem, \ a study, \ real data"),
+            ("clipboard ?", r"what held, \ and what did not"),
+        ], narration=(
             "<bookmark mark='a'/> The dissertation in one sentence. <bookmark mark='b'/> Weighted conformal prediction "
             "keeps its coverage under covariate shift when the shift is known; in practice it is estimated, and the "
             "question is how much coverage the estimation costs. <bookmark mark='c'/> The answer here: a theorem that "
             "bounds the loss by a total variation distance, a protocol-guided simulation study that tests the bound and five "
             "predictions, and an application to the Museum's NHANES data. <bookmark mark='d'/> Some predictions will "
-            "hold and some may not; the report says which.",
-            [(r"\text{the question}", r":", r"\text{coverage with estimated weights}", 40),
-             (r"\text{the theorem}", r":", r"\text{loss} \le \mathrm{TV}(P_{\hat w}, Q)", 40),
-             (r"\text{the evidence}", r":", r"\text{a protocol-guided study, \ NHANES}", 40),
-             (r"\text{the report}", r":", r"\text{whatever it shows}", 40)],
-            [r"one sentence", r"chapters 1--4", r"chapters 5--6", r"chapter 7"],
-            colors=[(1, THESISC)])
+            "hold and some may not; the report says which."))
 
     def plan(self):
         board_section(self, [
@@ -107,11 +105,10 @@ class Hook(LectureMixin, StatsScene):
 
 
     def doctorate(self):
-        self.lad_voiceover(
-            "<bookmark mark='a'/> A doctorate is a supervised research qualification assessed by a university, rather than a checklist of topics. <bookmark mark='b'/> This series' exams and transcript are teaching metaphors; watching the course does not award a degree or establish mastery of everything in statistics. <bookmark mark='c'/> A dissertation typically contributes defensible knowledge: formulate a question, establish what follows under assumptions, test computational claims and state limitations. <bookmark mark='d'/> We illustrate that workflow on one small conformal-prediction problem. The result is a teaching derivation and reproducible study, with no claim that its theorem is novel or that a committee has examined this lesson.",
-            [(r"\text{not}", r":", r"\text{knowing everything}", 40),
-             (r"\text{but}", r":", r"\text{adding something, \ defensibly}", 40),
-             (r"\text{how}", r":", r"\text{state, \ prove, \ test, \ limit}", 40),
-             (r"\text{judged by}", r":", r"\text{a committee, \ like referees}", 40)],
-            [r"Parts 42 and 55", r"a contribution", r"the method", r"chapter 7"],
-            colors=[(1, THESISC)])
+        board_section(self, [
+            ("mortarboard clipboard", r"a doctorate is supervised and examined"),
+            ("!diploma film_roll", r"this series gives no degree"),
+            ("? > seal > magnifier", r"ask, \ prove, \ test, \ say the limits"),
+            ("chalkboard intervals", r"here, \ one small problem shows the way"),
+        ], narration=(
+            "<bookmark mark='a'/> A doctorate is a supervised research qualification assessed by a university, rather than a checklist of topics. <bookmark mark='b'/> This series' exams and transcript are teaching metaphors; watching the course does not award a degree or establish mastery of everything in statistics. <bookmark mark='c'/> A dissertation typically contributes defensible knowledge: formulate a question, establish what follows under assumptions, test computational claims and state limitations. <bookmark mark='d'/> We illustrate that workflow on one small conformal-prediction problem. The result is a teaching derivation and reproducible study, with no claim that its theorem is novel or that a committee has examined this lesson."))

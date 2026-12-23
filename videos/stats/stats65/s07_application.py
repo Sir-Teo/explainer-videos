@@ -1,7 +1,7 @@
 from __future__ import annotations
 
-import numpy as np
 
+from explainer.boards import board_section
 from videos.stats.stats65.common import *  # noqa: F403
 
 
@@ -90,19 +90,18 @@ class Application(LectureMixin, StatsScene):
 
     def reading(self):
         d = load("nhanes")
-        self.lad_voiceover(
+        board_section(self, [
+            ("magnifier intervals", r"how to read it"),
+            ("p10/3 dip", r"the old are still covered a little less"),
+            ("shield_check pin", r"it works in this one setting"),
+            ("mask ?", r"what the classifier cannot see is left out"),
+        ], narration=(
             f"<bookmark mark='a'/> How to read it. <bookmark mark='b'/> The weighted intervals still under-cover the old "
             f"slightly, {100 * d['old']['oracle']:.0f} percent: the guarantee is marginal over the target, and the old are a "
             f"subgroup of it, Part sixty-three's lesson about subgroups. <bookmark mark='c'/> The application supports the "
             f"study's message in one setting where the classifier was well specified. <bookmark mark='d'/> It does not show "
             f"what happens when the selection depends on something the classifier cannot see; that is a limitation to state, "
-            f"not to hide.",
-            [(r"\text{the old}", r":", rf"{100 * d['old']['oracle']:.0f}\% \ \text{{even with true weights}}", 40),
-             (r"\text{why}", r":", r"\text{marginal, \ not conditional}", 40),
-             (r"\text{supports}", r":", r"\text{the study, \ here}", 40),
-             (r"\text{limitation}", r":", r"\text{selection on unseen variables}", 40)],
-            [r"a subgroup", r"Parts 57 and 63", r"one setting", r"stated"],
-            colors=[(0, NAIVEC), (3, NAIVEC)])
+            f"not to hide."))
 
     def diagnostics(self):
         d = load("nhanes")
@@ -116,11 +115,10 @@ class Application(LectureMixin, StatsScene):
             colors=[(2, NAIVEC)])
 
     def workflow(self):
-        self.lad_voiceover(
-            "<bookmark mark='a'/> In practice no one knows the truth, so here is the workflow the application suggests. <bookmark mark='b'/> Fit the classifier for the weights on data separate from the calibration set, and check it, by its calibration and its area under the curve, as in Part thirty-four. <bookmark mark='c'/> Compute the effective sample size of the weighted calibration set, and the share of the largest weight; large maximum shares or low Kish effective size flag concentration and potential instability, not a formal impossibility of target inference. AUC measures discrimination and does not itself certify density-ratio accuracy or interval coverage. <bookmark mark='d'/> Then report the weighted interval beside the unweighted one. A large difference is itself the finding: weighting changes this particular calibrated residual distribution. That interval difference alone does not measure a unique amount of population shift.",
-            [(r"\text{weights}", r":", r"\text{a checked classifier, \ separate data}", 40),
-             (r"\text{diagnose}", r":", r"n_{\text{eff}}, \ \text{the largest weight}", 40),
-             (r"\text{alarm}", r":", r"\text{concentrated weights; \ check overlap}", 40),
-             (r"\text{report}", r":", r"\text{weighted beside unweighted}", 40)],
-            [r"Part 34", r"Part 18", r"diagnostic, not a theorem", r"sensitivity to weighting"],
-            colors=[(3, HONC)])
+        board_section(self, [
+            ("? target", r"nobody knows the truth in practice"),
+            ("two_docs gauge_face", r"fit the weights on other data, \ and check"),
+            ("weights outlier", r"does one point carry it all?"),
+            ("intervals vs intervals", r"show both intervals, \ side by side"),
+        ], narration=(
+            "<bookmark mark='a'/> In practice no one knows the truth, so here is the workflow the application suggests. <bookmark mark='b'/> Fit the classifier for the weights on data separate from the calibration set, and check it, by its calibration and its area under the curve, as in Part thirty-four. <bookmark mark='c'/> Compute the effective sample size of the weighted calibration set, and the share of the largest weight; large maximum shares or low Kish effective size flag concentration and potential instability, not a formal impossibility of target inference. AUC measures discrimination and does not itself certify density-ratio accuracy or interval coverage. <bookmark mark='d'/> Then report the weighted interval beside the unweighted one. A large difference is itself the finding: weighting changes this particular calibrated residual distribution. That interval difference alone does not measure a unique amount of population shift."))

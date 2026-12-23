@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer.boards import board_section
 from videos.stats.stats60.common import *  # noqa: F403
 
 
@@ -115,14 +116,13 @@ class HeavyTails(LectureMixin, StatsScene):
             colors=[(2, FIXC)])
 
     def catoni(self):
-        self.lad_voiceover(
-            "<bookmark mark='a'/> Catoni's scalar estimator uses a smoothed estimating equation. Near-optimal constants require the theorem's variance information, tuning and confidence range. <bookmark mark='b'/> Extensions to regression and covariance estimation require their own moment and structural assumptions. <bookmark mark='c'/> Median-of-means methods can also resist adversarial observations, provided enough blocks remain clean: the block count must account for the number of corrupted points as well as the confidence level. A fixed thirty-block choice does not resist an arbitrary fraction at every sample size. <bookmark mark='d'/> Heavy-tail and contamination guarantees can be combined when these conditions are made explicit.",
-            [(r"\text{Catoni}", r":", r"\text{near-optimal constants under scale/tuning conditions}", 40),
-             (r"\text{extensions}", r":", r"\text{regression, \ covariance}", 40),
-             (r"\text{combined}", r":", r"\text{heavy tails and outliers together}", 40),
-             (r"\text{so}", r":", r"\text{one theory}", 40)],
-            [r"Part 30", r"Lugosi \& Mendelson's survey", r"block medians", r"unification"],
-            colors=[(3, FIXC)])
+        board_section(self, [
+            ("weights bell", r"Catoni: \ a gentler average"),
+            ("scatter matrix", r"and so for regression and covariance"),
+            ("pie !bug", r"enough clean blocks also resist bad data"),
+            ("rain + outlier", r"heavy tails and outliers, \ together"),
+        ], narration=(
+            "<bookmark mark='a'/> Catoni's scalar estimator uses a smoothed estimating equation. Near-optimal constants require the theorem's variance information, tuning and confidence range. <bookmark mark='b'/> Extensions to regression and covariance estimation require their own moment and structural assumptions. <bookmark mark='c'/> Median-of-means methods can also resist adversarial observations, provided enough blocks remain clean: the block count must account for the number of corrupted points as well as the confidence level. A fixed thirty-block choice does not resist an arbitrary fraction at every sample size. <bookmark mark='d'/> Heavy-tail and contamination guarantees can be combined when these conditions are made explicit."))
 
     def delta(self):
         self.lad_voiceover(

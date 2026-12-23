@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer.boards import board_section
 from videos.stats.stats63.common import *  # noqa: F403
 
 
@@ -106,19 +107,18 @@ class Inference(LectureMixin, StatsScene):
                    f"covers {100 * q['board_aware']:.1f} percent in this experiment. Its normal approximation is not a universal finite-sample guarantee.", [("a", [0]), ("b", [1])])
 
     def beyond(self):
-        self.lad_voiceover(
+        board_section(self, [
+            ("gauge_face ?", r"two old difficulties"),
+            ("!0 snip", r"below zero? \ clip it, \ and pay with bias"),
+            ("snip rain", r"clip the data first, \ and that biases too"),
+            ("scales", r"too tight or too loose: \ the old trade-off"),
+        ], narration=(
             "<bookmark mark='a'/> Two subtleties, both familiar. <bookmark mark='b'/> The released proportion can be "
             "negative, or above one, and clipping it to the unit interval is free post-processing for privacy but biases it, "
             "the census problem of the next chapter. <bookmark mark='c'/> And when the data are clipped before release, to "
             "bound the sensitivity of a mean of unbounded values, the clipping introduces a bias the analyst must also model. "
             "Clip too tightly and the bias dominates; too loosely and the noise does. <bookmark mark='d'/> The best clipping "
-            "level is a bias-variance trade-off, Part nine's oldest lesson, with the privacy budget in it.",
-            [(r"\text{clip the output}", r":", r"\text{free for privacy, \ biased}", 40),
-             (r"\text{clip the inputs}", r":", r"\text{bounded sensitivity, \ biased}", 40),
-             (r"\text{too tight / too loose}", r":", r"\text{bias / noise}", 40),
-             (r"\text{choose}", r":", r"\text{bias-variance, \ with } \varepsilon", 40)],
-            [r"post-processing bias", r"sensitivity's price", r"the trade-off", r"Part 9"],
-            colors=[(1, BADC)])
+            "level is a bias-variance trade-off, Part nine's oldest lesson, with the privacy budget in it."))
 
     def tests(self):
         self.lad_voiceover(
@@ -137,11 +137,10 @@ class Inference(LectureMixin, StatsScene):
             colors=[(0, BADC), (1, OKC)])
 
     def public(self):
-        self.lad_voiceover(
-            "<bookmark mark='a'/> Transparency helps inference. <bookmark mark='b'/> Traditional swapping often concealed design details, making its induced measurement error hard to model. Suppression rules and some earlier disclosure methods have also been public, so secrecy is not universal. <bookmark mark='c'/> Differential privacy permits publication of the mechanism and its parameters. The realized noise itself must not be disclosed alongside the noisy answer, since subtraction would recover the original. <bookmark mark='d'/> With a fully specified release, users can incorporate privacy randomization into inference. Complex optimization, clipping and invariants can still make that likelihood difficult; transparency enables the calculation without making every calculation easy.",
-            [(r"\text{swapping, \ suppression}", r":", r"\text{details often undisclosed}", 40),
-             (r"\text{so}", r":", r"\text{harder to model error}", 40),
-             (r"\text{DP}", r":", r"\text{published mechanism, not realized noise}", 40),
-             (r"\text{result}", r":", r"\text{inference can model it}", 40)],
-            [r"the old way", r"unknowable effects", r"transparency", r"transparent release design"],
-            colors=[(2, OKC), (3, OKC)])
+        board_section(self, [
+            ("chalkboard", r"openness helps the analyst"),
+            ("shuffle mask", r"swapping kept its details secret"),
+            ("speaker wave", r"here the noise can be described to all"),
+            ("calculator shield_check", r"so it can enter the calculation"),
+        ], narration=(
+            "<bookmark mark='a'/> Transparency helps inference. <bookmark mark='b'/> Traditional swapping often concealed design details, making its induced measurement error hard to model. Suppression rules and some earlier disclosure methods have also been public, so secrecy is not universal. <bookmark mark='c'/> Differential privacy permits publication of the mechanism and its parameters. The realized noise itself must not be disclosed alongside the noisy answer, since subtraction would recover the original. <bookmark mark='d'/> With a fully specified release, users can incorporate privacy randomization into inference. Complex optimization, clipping and invariants can still make that likelihood difficult; transparency enables the calculation without making every calculation easy."))

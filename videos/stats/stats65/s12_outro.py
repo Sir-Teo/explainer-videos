@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer.boards import board_section
 from explainer import storyboard as B
 from explainer.industry import draw as D
 
@@ -98,30 +99,28 @@ class Outro(LectureMixin, StatsScene):
         self.clear_scene()
 
     def three(self):
-        self.lad_voiceover(
+        board_section(self, [
+            ("? ? ?", r"the degree in three questions"),
+            ("dice cloud", r"what could the data have been?"),
+            ("clipboard shield_check", r"what is assumed, \ and why is it true?"),
+            ("intervals ruler", r"and how sure, \ honestly?"),
+        ], narration=(
             "<bookmark mark='a'/> If the whole degree had to fit in three questions, they would be these. <bookmark "
             "mark='b'/> What could the data have been? That is the sampling distribution, the idea behind every interval "
             "and test since Part eight. <bookmark mark='c'/> What is assumed, and what makes it true? Randomization, "
             "exchangeability, a model checked against the data. <bookmark mark='d'/> And how sure, honestly? An interval "
-            "whose promise has been tested, a Board row that says kept, or a broken one that says why not.",
-            [(r"\text{one}", r":", r"\text{what could the data have been?}", 40),
-             (r"\text{two}", r":", r"\text{what is assumed, \ and why is it true?}", 40),
-             (r"\text{three}", r":", r"\text{how sure, \ honestly?}", 40),
-             (r"\text{the answer}", r":", r"\text{a tested promise}", 40)],
-            [r"Part 8", r"design", r"the Board", r"the degree"],
-            colors=[(3, S.ACCENT)])
+            "whose promise has been tested, a Board row that says kept, or a broken one that says why not."))
 
     def reflection(self):
-        self.lad_voiceover(
+        board_section(self, [
+            ("book ?", r"what it did"),
+            ("weights ruler", r"proved a little, \ and measured the gap"),
+            (r"!star $\infty$", r"one prediction failed, \ and taught the most"),
+            ("steps person", r"one careful step to stand on"),
+        ], narration=(
             "<bookmark mark='a'/> A last reflection on the dissertation itself. <bookmark mark='b'/> It did not overturn "
             "anything. It took a method people already use, stated what it promises when its main assumption is only "
             "approximately true, proved it, measured how pessimistic the statement is, and showed the method on real data. "
             "<bookmark mark='c'/> One of its five predictions failed, and the failure taught something the theorem did not: "
             "infinite intervals are the hidden cost of large shifts. <bookmark mark='d'/> That is what most research is. A "
-            "careful step, honestly reported, that the next person can stand on.",
-            [(r"\text{did not}", r":", r"\text{overturn anything}", 40),
-             (r"\text{did}", r":", r"\text{state, \ prove, \ measure, \ apply}", 40),
-             (r"\text{a failed prediction}", r":", r"\text{taught the most}", 40),
-             (r"\text{research}", r":", r"\text{a careful step, \ honestly reported}", 40)],
-            [r"modest", r"complete", r"P3", r"what a thesis is"],
-            colors=[(3, THESISC)])
+            "careful step, honestly reported, that the next person can stand on."))

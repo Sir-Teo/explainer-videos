@@ -54,8 +54,12 @@ class CGMT(LectureMixin, StatsScene):
         if heading.width > 12.5:
             heading.width = 12.5
         self.add(heading)
-        self.lad_voiceover(
-            (
+        board_section(self, [
+            ("barrier wave", r"Gordon gives one side: \ a lower bound"),
+            ("contour", r"convexity gives the other side"),
+            ("plateau target", r"the minimizer follows if there is a gap"),
+            ("ruler seal", r"exact errors of convex estimators"),
+        ], narration=(
             "<bookmark mark='a'/> Gordon's lower-tail comparison needs compact index sets and a continuous "
             'deterministic objective term, with the stated Gaussian construction. It does not claim every auxiliary '
             "problem automatically collapses to scalars. <bookmark mark='b'/> Convex compact sets and a "
@@ -65,14 +69,7 @@ class CGMT(LectureMixin, StatsScene):
             'restricted auxiliary problem outside the desired error region and establish a positive value gap. An '
             "arbitrary property of an auxiliary minimizer does not transfer for free. <bookmark mark='d'/> "
             'Noncompact estimators require localization or truncation justified by the problem. The theorem is a '
-            'tool for deriving risk, not a universal formula for every convex estimator.'
-        ),
-            [(r"\text{one way}", r":", r"\text{Gordon: \ a lower bound}", 40),
-             (r"\psi \text{ convex-concave}", r":", r"\text{primary} \approx \text{auxiliary}", 40),
-             (r"\text{minimizers}", r":", r"\text{target property transfers if a restricted-value gap holds}", 40),
-             (r"\text{CGMT}", r":", r"\text{exact errors of convex estimators}", 40)],
-            [r"Gordon's direction", r"Thrampoulidis, \ Oymak \& Hassibi (2015)", r"the key step", r"a general tool"],
-            colors=[(1, PROPC), (3, PROPC)])
+            'tool for deriving risk, not a universal formula for every convex estimator.'))
 
     def recipe(self):
         heading = label('Conjugacy and a scalar auxiliary optimization', font_size=30, color=PROPC).move_to([0, 3.35, 0])
@@ -158,18 +155,15 @@ class CGMT(LectureMixin, StatsScene):
         if heading.width > 12.5:
             heading.width = 12.5
         self.add(heading)
-        self.lad_voiceover(
-            (
+        board_section(self, [
+            ("weights matrix", r"ridge adds its penalty"),
+            ("matrix > 2", r"the whole problem falls to two numbers"),
+            ("two_docs = two_docs", r"the optimum is chapter three's formula"),
+            ("3 > 1", r"three routes, \ one number"),
+        ], narration=(
             "<bookmark mark='a'/> The same calculation for ridge adds the penalty to the auxiliary problem. "
             "<bookmark mark='b'/> The minimization over directions now trades the residual term against the "
             'penalty, leaving two scalars: the error norm and the projection of the estimate on the truth. '
             "<bookmark mark='c'/> Their optimum reproduces chapter three's Dobriban–Wager formula, which there came "
             "from the Marchenko–Pastur Stieltjes transform. <bookmark mark='d'/> Random matrices, Gordon, and AMP: "
-            'three derivations of one number, which is the strongest evidence that it is right.'
-        ),
-            [('\\text{ridge}', ':', '\\min_\\beta \\tfrac1{2n}\\|y-X\\beta\\|^2+\\tfrac\\lambda2\\|\\beta\\|^2', 40),
-             ('\\text{auxiliary}', ':', '\\text{two scalars: \\ error norm, \\ alignment}', 40),
-             ('\\text{optimum}', '=', "\\text{chapter 3's formula}", 40),
-             ('\\text{three routes}', ':', '\\text{RMT, \\ CGMT, \\ AMP}', 40)],
-            ['a penalty', 'one more scalar', 'Dobriban \\& Wager', 'one answer'],
-            colors=[(3, PROPC)])
+            'three derivations of one number, which is the strongest evidence that it is right.'))

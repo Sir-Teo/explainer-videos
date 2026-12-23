@@ -63,68 +63,63 @@ class OpenProblems(LectureMixin, StatsScene):
         self.clear_scene()
 
     def op_unstructured(self):
-        self.lad_voiceover(
+        board_section(self, [
+            ("envelope photo ?", r"causes hidden in text and images"),
+            ("clipboard scanner", r"a doctor's notes, \ a scan"),
+            ("brain ? sieve", r"it works if the summary drops nothing"),
+            ("intervals ? neural_net", r"honest doubt about what was missed"),
+        ], narration=(
             "<bookmark mark='a'/> Problem one: confounders in text, images and records. <bookmark mark='b'/> A doctor's notes "
             "or a patient's scans may hold the confounding information, but no one knows which features matter. <bookmark "
             "mark='c'/> Adjusting for learned representations, as Victor Veitch and co-authors proposed for text in 2020, "
             "works when the representation keeps every confounding signal, which cannot be checked from data alone. "
             "<bookmark mark='d'/> Valid inference when the adjustment set is learned by a deep model, with honest "
-            "uncertainty about what it missed, is open.",
-            [(r"\text{problem 1}", r":", r"\text{unstructured confounders}", 40),
-             (r"\text{examples}", r":", r"\text{notes, \ scans, \ records}", 40),
-             (r"\text{learned adjustment}", r":", r"\text{valid if nothing is lost}", 40),
-             (r"\text{open}", r":", r"\text{inference with learned adjustment sets}", 40)],
-            [r"high-dimensional and unknown", r"the data exist", r"Veitch, \ Sridhar \& Blei (2020)", r"Part 64"],
-            colors=[(3, NAIVEC)])
+            "uncertainty about what it missed, is open."))
 
     def op_equilibrium(self):
-        self.lad_voiceover(
-            "<bookmark mark='a'/> Problem two: interference at scale. <bookmark mark='b'/> A job-training programme that helps its participants may hurt non-participants competing for the same jobs; a price change ripples through a market. <bookmark mark='c'/> These general-equilibrium effects are interference with everyone, beyond simple local exposure mappings, and experiments at the level of whole markets are rare. <bookmark mark='d'/> Identifying equilibrium effects from partial experiments and observational networks, with guarantees, is open.",
-            [(r"\text{problem 2}", r":", r"\text{general equilibrium}", 40),
-             (r"\text{examples}", r":", r"\text{labour markets, \ prices}", 40),
-             (r"\text{beyond}", r":", r"\text{any local exposure mapping}", 40),
-             (r"\text{open}", r":", r"\text{identification from partial experiments}", 40)],
-            [r"interference with everyone", r"displacement effects", r"chapter 4's limit", r"economics' frontier"],
-            colors=[(3, NAIVEC)])
+        board_section(self, [
+            ("hubs city", r"when everyone is touched"),
+            ("briefcase scales", r"training helps some, \ and hurts their rivals"),
+            ("wave world", r"a price change reaches everybody"),
+            ("pin ? city", r"learn the whole from a partial trial"),
+        ], narration=(
+            "<bookmark mark='a'/> Problem two: interference at scale. <bookmark mark='b'/> A job-training programme that helps its participants may hurt non-participants competing for the same jobs; a price change ripples through a market. <bookmark mark='c'/> These general-equilibrium effects are interference with everyone, beyond simple local exposure mappings, and experiments at the level of whole markets are rare. <bookmark mark='d'/> Identifying equilibrium effects from partial experiments and observational networks, with guarantees, is open."))
 
     def op_longterm(self):
-        self.lad_voiceover(
+        board_section(self, [
+            ("hourglass growth_line", r"effects many years away"),
+            ("two_paths chain_break", r"the early signal can mislead, \ silently"),
+            ("book*3", r"learn from past trials which signals to trust"),
+            ("gauge_face ?", r"guarantees when it is only nearly true"),
+        ], narration=(
             "<bookmark mark='a'/> Problem three: long-term effects without surrogacy. <bookmark mark='b'/> Chapter nine's "
             "index needs every path through the surrogates, which the surrogate paradox shows can fail silently. <bookmark "
             "mark='c'/> Combining many past experiments, each with both short and long outcomes, to learn which surrogates "
             "can be trusted for which treatments, is a promising route, a kind of meta-learning of surrogacy. <bookmark "
-            "mark='d'/> Methods with guarantees that degrade gracefully when surrogacy is only approximate are open.",
-            [(r"\text{problem 3}", r":", r"\text{long-term effects}", 40),
-             (r"\text{surrogacy}", r":", r"\text{can fail silently}", 40),
-             (r"\text{route}", r":", r"\text{learn surrogacy from past experiments}", 40),
-             (r"\text{open}", r":", r"\text{graceful guarantees}", 40)],
-            [r"beyond the index", r"CAST's lesson", r"meta-analysis of surrogates", r"robustness"],
-            colors=[(3, NAIVEC)])
+            "mark='d'/> Methods with guarantees that degrade gracefully when surrogacy is only approximate are open."))
 
     def op_discovery(self):
-        self.lad_voiceover(
-            "<bookmark mark='a'/> Hidden variables and finite samples complicate discovery. <bookmark mark='b'/> FCI describes a broader equivalence class using partial ancestral graphs under its assumptions. <bookmark mark='c'/> Plain faithfulness does not by itself ensure uniformly consistent discovery as models approach near-cancellation. This does not imply that all honest confidence sets are impossible: some can be wide or uninformative, and stronger model classes admit more specific results. <bookmark mark='d'/> Useful, scalable uncertainty statements under plausible model restrictions remain an active area, alongside existing restricted-class methods.",
-            [(r"\text{problem 4}", r":", r"\text{discovery with latent variables}", 40),
-             (r"\text{FCI}", r":", r"\text{a larger equivalence class}", 40),
-             (r"\text{impossibility}", r":", r"\text{no uniform consistency under faithfulness}", 38),
-             (r"\text{open}", r":", r"\text{confidence statements for graphs}", 40)],
-            [r"Spirtes et al.", r"partial ancestral graphs", r"Robins et al. (2003)", r"chapter 7's caution"],
-            colors=[(3, NAIVEC)])
+        board_section(self, [
+            ("latent causal_graph", r"hidden causes, \ small samples"),
+            ("causal_graph ? causal_graph", r"the answer is a wider family of graphs"),
+            ("scales matching", r"near-cancelling paths fool every method"),
+            ("intervals ? causal_graph", r"error bars for a graph"),
+        ], narration=(
+            "<bookmark mark='a'/> Hidden variables and finite samples complicate discovery. <bookmark mark='b'/> FCI describes a broader equivalence class using partial ancestral graphs under its assumptions. <bookmark mark='c'/> Plain faithfulness does not by itself ensure uniformly consistent discovery as models approach near-cancellation. This does not imply that all honest confidence sets are impossible: some can be wide or uninformative, and stronger model classes admit more specific results. <bookmark mark='d'/> Useful, scalable uncertainty statements under plausible model restrictions remain an active area, alongside existing restricted-class methods."))
 
     def op_representation(self):
-        self.lad_voiceover(
+        board_section(self, [
+            ("photo > causal_graph", r"find the causes in the pixels"),
+            ("brain ?", r"can a machine learn them by itself?"),
+            ("hand world", r"yes, \ with pushes or many environments"),
+            ("seal ?", r"when can we trust them as causes?"),
+        ], narration=(
             "<bookmark mark='a'/> Problem five: causal representation learning. <bookmark mark='b'/> Bernhard Schölkopf and "
             "co-authors asked in 2021 whether the causal variables themselves can be learned from raw data such as pixels. "
             "<bookmark mark='c'/> Identifiability results exist with interventions or multiple environments, Part sixty's "
             "invariance, but they need strong assumptions about how the data arose. <bookmark mark='d'/> When learned "
             "variables support valid causal conclusions, and how to test it, is open, and connects to Part sixty-four's "
-            "questions about large models.",
-            [(r"\text{problem 5}", r":", r"\text{causal representation learning}", 40),
-             (r"\text{question}", r":", r"\text{learn the causal variables themselves}", 40),
-             (r"\text{known}", r":", r"\text{specified intervention/environment models can identify representations}", 40),
-             (r"\text{open}", r":", r"\text{when learned variables are causal}", 40)],
-            [r"beyond given variables", r"Sch\"olkopf et al. (2021)", r"Part 60's environments", r"Part 64"],
-            colors=[(3, NAIVEC)])
+            "questions about large models."))
 
     def problems(self):
         board_section(self, [

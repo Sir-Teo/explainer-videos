@@ -73,69 +73,64 @@ class OpenProblems(LectureMixin, StatsScene):
         self.clear_scene()
 
     def op_construct(self):
-        self.lad_voiceover(
-            "<bookmark mark='a'/> Problem one: what benchmarks measure. <bookmark mark='b'/> A benchmark score is used as evidence of reasoning, or coding ability, or knowledge: a latent construct, in Part forty-one's and psychometrics' language. <bookmark mark='c'/> Whether a score measures its construct, and nothing else, is the question of construct validity, which educational testing spent a century on, and which model evaluation has barely begun. <bookmark mark='d'/> IRT and other measurement models already address parts of this question. Validating and transporting constructs across changing model families and uses remains an active research problem.",
-            [(r"\text{problem 1}", r":", r"\text{construct validity}", 40),
-             (r"\text{scores as evidence}", r":", r"\text{of a latent ability}", 40),
-             (r"\text{psychometrics}", r":", r"\text{a century of method}", 40),
-             (r"\text{open}", r":", r"\text{validated measurement of model abilities}", 40)],
-            [r"what is measured", r"Part 41", r"Cronbach \& Meehl (1955)", r"chapter 4's IRT, \ extended"],
-            colors=[(3, NAIVEC)])
+        board_section(self, [
+            ("clipboard ?", r"what does a benchmark measure?"),
+            ("latent brain", r"reasoning, \ knowledge: \ hidden things"),
+            ("ruler ? latent", r"does the score measure that, \ and only that?"),
+            ("bridge ? robot_head", r"and does it carry to the next model?"),
+        ], narration=(
+            "<bookmark mark='a'/> Problem one: what benchmarks measure. <bookmark mark='b'/> A benchmark score is used as evidence of reasoning, or coding ability, or knowledge: a latent construct, in Part forty-one's and psychometrics' language. <bookmark mark='c'/> Whether a score measures its construct, and nothing else, is the question of construct validity, which educational testing spent a century on, and which model evaluation has barely begun. <bookmark mark='d'/> IRT and other measurement models already address parts of this question. Validating and transporting constructs across changing model families and uses remains an active research problem."))
 
     def op_moving(self):
-        self.lad_voiceover(
+        board_section(self, [
+            ("clipboard hourglass", r"tests that wear out"),
+            ("plateau", r"full marks within a year or two"),
+            ("swap ruler", r"a fresh test changes the ruler"),
+            ("links clipboard ?", r"tests that change and still compare"),
+        ], narration=(
             "<bookmark mark='a'/> Problem two: benchmarks that outlive their usefulness. <bookmark mark='b'/> Models now "
             "saturate a new benchmark within a year or two, and test questions leak into training data. <bookmark mark='c'/> "
             "Dynamic benchmarks, refreshed continually, can reduce leakage while complicating comparability across time: Part "
             "seventeen's problem of a changing measuring instrument. <bookmark mark='d'/> Designs for evaluation that stay "
             "comparable as the questions change, with linking and equating from testing, and that resist contamination, "
-            "are open.",
-            [(r"\text{problem 2}", r":", r"\text{saturation and leakage}", 40),
-             (r"\text{dynamic benchmarks}", r":", r"\text{fresh, \ but not comparable}", 40),
-             (r"\text{testing's answer}", r":", r"\text{linking and equating}", 40),
-             (r"\text{open}", r":", r"\text{comparable, \ contamination-resistant designs}", 40)],
-            [r"a short life", r"Part 17's drifting instrument", r"anchor items", r"chapter 5"],
-            colors=[(3, NAIVEC)])
+            "are open."))
 
     def op_agents(self):
-        self.lad_voiceover(
+        board_section(self, [
+            ("robot_head cursor", r"agents that act"),
+            ("two_paths clock", r"long runs, \ hours for each"),
+            ("stop_sign wallet", r"few of them, \ so stop early"),
+            ("intervals robot_head ?", r"honest error bars for that"),
+        ], narration=(
             "<bookmark mark='a'/> Problem three: evaluating agents. <bookmark mark='b'/> A model that acts over many "
             "steps, using tools and a computer, produces long trajectories whose outcomes are noisy and expensive: each "
             "episode can take hours. <bookmark mark='c'/> The relevant statistics are Part fifty-eight's sequential "
             "designs and Part sixty-two's off-policy evaluation: few, costly, highly variable episodes, and the wish to stop "
             "early. <bookmark mark='d'/> Variance reduction, anytime-valid comparisons and honest error bars for long-horizon "
-            "agent evaluations are open.",
-            [(r"\text{problem 3}", r":", r"\text{agents over many steps}", 40),
-             (r"\text{episodes}", r":", r"\text{long, \ noisy, \ expensive}", 40),
-             (r"\text{tools}", r":", r"\text{sequential tests, \ off-policy evaluation}", 40),
-             (r"\text{open}", r":", r"\text{efficient, \ valid agent evaluation}", 40)],
-            [r"interactive tasks", r"high variance", r"Parts 58 and 62", r"the frontier"],
-            colors=[(3, NAIVEC)])
+            "agent evaluations are open."))
 
     def op_feedback(self):
-        self.lad_voiceover(
+        board_section(self, [
+            ("cycle3 robot_head", r"models in every loop"),
+            ("photo clipboard scales", r"they make, \ label and judge the data"),
+            ("links", r"one step's errors feed the next"),
+            ("intervals ? cycle3", r"inference inside such a loop"),
+        ], narration=(
             "<bookmark mark='a'/> Problem four: statistics with models in every loop. <bookmark mark='b'/> Models label "
             "the data, generate the data, judge the outputs, and are trained on the judgements: chapter six, chapter seven and "
             "chapter three at once. <bookmark mark='c'/> Each step's errors can be correlated with the next step's, which "
             "can break the sampling and conditional-mean assumptions used by a simple analysis. Prediction-powered inference permits predictor errors correlated with outcomes; the issue is uncontrolled fitting dependence, selection or shift, not any correlation of errors. <bookmark "
             "mark='d'/> Inference that remains valid when the measuring instruments are themselves trained on what they "
-            "measure is open.",
-            [(r"\text{problem 4}", r":", r"\text{models in every loop}", 40),
-             (r"\text{label, \ generate, \ judge}", r":", r"\text{and train on it}", 40),
-             (r"\text{breaks}", r":", r"\text{independence of errors}", 40),
-             (r"\text{open}", r":", r"\text{validity with self-trained instruments}", 40)],
-            [r"chapters 3, 6, 7", r"feedback", r"Parts 34 and 62", r"Part 65's question"],
-            colors=[(3, NAIVEC)])
+            "measure is open."))
 
     def op_conditional(self):
-        self.lad_voiceover(
-            "<bookmark mark='a'/> Problem five: guarantees for this question. <bookmark mark='b'/> The conformal and coverage demonstrations average over their specified sampling experiments. Other guarantees, such as fixed-model testing bounds, condition on different objects; not every guarantee in this part is the same kind of marginal statement. <bookmark mark='c'/> A person relying on one answer wants a conditional statement, about their question, which Part fifty-seven proved impossible without assumptions, in general. <bookmark mark='d'/> Which useful conditional guarantees are achievable for generative models, over which classes of questions, and at what price in informativeness, is open.",
-            [(r"\text{problem 5}", r":", r"\text{conditional guarantees}", 40),
-             (r"\text{so far}", r":", r"\text{marginal, \ on average}", 40),
-             (r"\text{impossible in general}", r":", r"\text{without assumptions}", 40),
-             (r"\text{open}", r":", r"\text{which classes, \ at what price}", 40)],
-            [r"for one person", r"chapters 1--12", r"Part 57", r"chapter 8"],
-            colors=[(3, NAIVEC)])
+        board_section(self, [
+            ("pin ?", r"a promise for this question"),
+            ("crowd_dots shield_check", r"today's promise is an average"),
+            ("person speech ?", r"a person has one question"),
+            ("scales ?", r"how close can we get, \ and at what price?"),
+        ], narration=(
+            "<bookmark mark='a'/> Problem five: guarantees for this question. <bookmark mark='b'/> The conformal and coverage demonstrations average over their specified sampling experiments. Other guarantees, such as fixed-model testing bounds, condition on different objects; not every guarantee in this part is the same kind of marginal statement. <bookmark mark='c'/> A person relying on one answer wants a conditional statement, about their question, which Part fifty-seven proved impossible without assumptions, in general. <bookmark mark='d'/> Which useful conditional guarantees are achievable for generative models, over which classes of questions, and at what price in informativeness, is open."))
 
     def problems(self):
         board_section(self, [

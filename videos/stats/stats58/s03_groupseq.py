@@ -138,8 +138,12 @@ class GroupSequential(LectureMixin, StatsScene):
         if heading.width > 12.5:
             heading.width = 12.5
         self.add(heading)
-        self.lad_voiceover(
-            (
+        board_section(self, [
+            ("stop_sign sieve", r"stopping selects on the estimates"),
+            ("growth_line trophy", r"stopped early on a good run: \ selected high"),
+            ("scales", r"over all trials, \ it partly cancels"),
+            ("clipboard magnifier", r"so say how the trial stopped"),
+        ], narration=(
             "<bookmark mark='a'/> Stopping selects on the estimates. In our two-sided trial, an early positive "
             "crossing selects high estimates; an early negative crossing selects low ones. <bookmark mark='b'/> The "
             'gold curve conditions specifically on a positive early crossing. Its upward bias can greatly exceed '
@@ -147,14 +151,7 @@ class GroupSequential(LectureMixin, StatsScene):
             'crossings, and can show partial cancellation. The five simulated effect values do not establish a '
             "uniform bound over all effects. <bookmark mark='d'/> This is why an estimate reported after a "
             'particular type of stop needs a stopping-aware analysis. Pooling selected early efficacy stops can '
-            'inherit the same selection problem.'
-        ),
-            [(r"\text{stopping}", r":", r"\text{a selection rule on the estimates}", 38),
-             (r"\text{positive early stop}", r":", r"\hat\theta \text{ beyond the boundary: \ selected high}", 38),
-             (r"\text{continuers}", r":", r"\text{a selected mix; \ partial cancellation overall}", 38),
-             (r"\text{so}", r":", r"\text{small bias overall, \ large given the outcome}", 38)],
-            [r"Part 56's theme", r"truncation from below", r"the other side", r"how results are read"],
-            colors=[(1, WEALTHC), (3, FIXEDC)])
+            'inherit the same selection problem.'))
 
     def remedies(self):
         heading = label('Stagewise inversion after stopping', font_size=30, color=WEALTHC).move_to([0, 3.35, 0])

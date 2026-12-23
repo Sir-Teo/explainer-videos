@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer.boards import board_section
 from videos.stats.stats63.common import *  # noqa: F403
 
 
@@ -45,14 +46,13 @@ class Definition(LectureMixin, StatsScene):
             colors=[(1, PRIVC)])
 
     def meaning(self):
-        self.lad_voiceover(
-            "<bookmark mark='a'/> The Bayesian reading is precise for two fixed neighboring alternatives, with the other records held fixed. <bookmark mark='b'/> Under pure epsilon privacy, the likelihood ratio multiplies prior odds by a factor between e to minus epsilon and e to epsilon. This is not a universal bound on learning every correlated secret under an arbitrary prior over whole databases. <bookmark mark='c'/> The mechanism's guarantee continues to hold in the presence of auxiliary information, including the other records; no list of possible linkage keys is needed. <bookmark mark='d'/> Its object is the incremental effect of this record under the stated adjacency. Population patterns and correlations can remain highly informative.",
-            [(r"\text{attacker}", r":", r"\text{any prior, \ any side knowledge}", 40),
-             (r"\text{posterior odds}", r"\le", r"e^{\varepsilon} \times \text{prior odds}", 40),
-             (r"\text{so}", r":", r"\text{no list of quasi-identifiers}", 40),
-             (r"\text{protects}", r":", r"\text{the effect of participating}", 40)],
-            [r"worst case", r"fixed neighboring alternatives; pure DP", r"auxiliary information allowed", r"not secrecy of facts"],
-            colors=[(1, PRIVC)])
+        board_section(self, [
+            ("two_docs", r"two databases, \ one record apart"),
+            ("scales lock", r"your odds can move only by a fixed factor"),
+            ("key*3 shield_check", r"whatever else the attacker holds"),
+            ("p10/1 vs crowd_dots", r"it hides one person, \ not the pattern"),
+        ], narration=(
+            "<bookmark mark='a'/> The Bayesian reading is precise for two fixed neighboring alternatives, with the other records held fixed. <bookmark mark='b'/> Under pure epsilon privacy, the likelihood ratio multiplies prior odds by a factor between e to minus epsilon and e to epsilon. This is not a universal bound on learning every correlated secret under an arbitrary prior over whole databases. <bookmark mark='c'/> The mechanism's guarantee continues to hold in the presence of auxiliary information, including the other records; no list of possible linkage keys is needed. <bookmark mark='d'/> Its object is the incremental effect of this record under the stated adjacency. Population patterns and correlations can remain highly informative."))
 
     def response(self):
         self.lad_voiceover(

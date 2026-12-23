@@ -108,14 +108,13 @@ class Sensitivity(LectureMixin, StatsScene):
         self.clear_scene()
 
     def reading(self):
-        self.lad_voiceover(
-            "<bookmark mark='a'/> Lambda measures a bound on a specified hidden-selection odds ratio. <bookmark mark='b'/> Dropping a measured variable and refitting can provide a descriptive comparison, but it does not establish the strength or outcome relevance of an unmeasured confounder. <bookmark mark='c'/> This demonstration does not compute a strongest-covariate benchmark or identify motivation as the omitted cause. Propensity clipping and population comparability also matter. <bookmark mark='d'/> Report the sensitivity curve, sampling uncertainty, target and assumptions together, rather than treating one tipping value as a causal conclusion.",
-            [(r"\text{benchmark}", r":", r"\text{how much each measured covariate moves the odds}", 38),
-             (r"\text{compare}", r":", r"\text{a hidden factor as strong as the strongest measured one}", 38),
-             (r"\text{here}", r":", r"\text{earlier earnings; \ motivation, \ unmeasured}", 40),
-             (r"\text{report}", r":", r"\text{the curve, \ not a number}", 40)],
-            [r"calibration", r"Cinelli \& Hazlett (2020)", r"LaLonde's lesson", r"honesty"],
-            colors=[(3, IDC)])
+        board_section(self, [
+            ("latent gauge_face", r"how strong could the hidden factor be?"),
+            ("!clipboard ?", r"leave out a known one, \ and see what moves"),
+            ("latent /= key", r"that does not name what is missing"),
+            ("logistic clipboard", r"report the whole curve"),
+        ], narration=(
+            "<bookmark mark='a'/> Lambda measures a bound on a specified hidden-selection odds ratio. <bookmark mark='b'/> Dropping a measured variable and refitting can provide a descriptive comparison, but it does not establish the strength or outcome relevance of an unmeasured confounder. <bookmark mark='c'/> This demonstration does not compute a strongest-covariate benchmark or identify motivation as the omitted cause. Propensity clipping and population comparability also matter. <bookmark mark='d'/> Report the sensitivity curve, sampling uncertainty, target and assumptions together, rather than treating one tipping value as a causal conclusion."))
 
     def others(self):
         board_section(self, [

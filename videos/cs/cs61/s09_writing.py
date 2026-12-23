@@ -3,7 +3,7 @@ from __future__ import annotations
 import numpy as np
 
 from explainer.cs import *  # noqa: F403
-from videos.cs.cs61.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, code_block, load, mono
+from videos.cs.cs61.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, code_block, load, mono, ruled, share_said
 
 _ONES = ("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen "
          "seventeen eighteen nineteen").split()
@@ -49,7 +49,7 @@ B = load("bias")
 ENV_SPREAD = 100 * B["env_spread"]
 LINK = B["link"]
 MEDS = [r["median"] for r in LINK]
-FLOOR = 0.138                                       # the cut axis of the misleading chart: just below every median
+FLOOR = min(MEDS) - 0.18 * (max(MEDS) - min(MEDS))     # the cut axis of the misleading chart: just below every median
 TALL = (max(MEDS) - FLOOR) / (min(MEDS) - FLOOR)    # how much taller its tallest bar looks
 RUN_SPREADS = [100 * (max(r["runs"]) / min(r["runs"]) - 1) for r in LINK]
 G = load("goldbach")
@@ -197,7 +197,7 @@ class Writing(WatchScene):
         cols = (DATA, KERN, LAM)
         # left: medians only, the axis cut just below the smallest
         hmax = 3.0
-        lo_l, hi_l = FLOOR, 0.1396
+        lo_l, hi_l = FLOOR, max(MEDS) + 0.02 * (max(MEDS) - FLOOR)
         x0l, y0 = -6.0, -1.6
         bars = VGroup()
         for i, (m, c) in enumerate(zip(MEDS, cols)):
@@ -207,22 +207,22 @@ class Writing(WatchScene):
         axl = Line([x0l, y0, 0], [x0l, y0 + hmax, 0], color=GREY_C, stroke_width=1.5)
         basel = Line([x0l, y0, 0], [x0l + 4.8, y0, 0], color=GREY_C, stroke_width=1.5)
         ytl = VGroup(*[label(rf"{v:.4f}", font_size=16, color=GREY_B).next_to(
-            [x0l, y0 + (v - lo_l) / (hi_l - lo_l) * hmax, 0], LEFT, buff=0.08) for v in (0.1380, 0.1388, 0.1396)])
+            [x0l, y0 + (v - lo_l) / (hi_l - lo_l) * hmax, 0], LEFT, buff=0.08) for v in (FLOOR, (FLOOR + max(MEDS)) / 2, max(MEDS))])
         xnl = VGroup(*[label(n, font_size=16, color=c).next_to([b.get_x(), y0, 0], DOWN, buff=0.12)
                        for n, b, c in zip(names, bars, cols)])
         tl = label(r"``Link order changes speed!''", font_size=22, color=NO).move_to([x0l + 2.4, 2.35, 0])
-        cl = wrapped_label(r"medians only; \ the axis starts at 0.138 s", 5.0, font_size=18, color=GREY_A).next_to(
+        cl = wrapped_label(r"medians only; \ the axis starts at " + f"{FLOOR:.3f} s", 5.0, font_size=18, color=GREY_A).next_to(
             xnl, DOWN, buff=0.2).align_to(axl, LEFT)
         left = VGroup(bars, axl, basel, ytl, xnl, tl, cl)
         left.shift(RIGHT * (-6.75 - ytl.get_left()[0]))
         # right: every run, an axis that shows the spread
-        lo_r, hi_r = 0.12, 0.18
+        lo_r, hi_r, tick_r, dec_r = ruled([x for r in LINK for x in r["runs"]], 3)
         x0r = 1.4
         yp = lambda v: y0 + (v - lo_r) / (hi_r - lo_r) * hmax  # noqa: E731
         axr = Line([x0r, y0, 0], [x0r, y0 + hmax, 0], color=GREY_C, stroke_width=1.5)
         baser = Line([x0r, y0, 0], [x0r + 4.8, y0, 0], color=GREY_C, stroke_width=1.5)
-        ytr = VGroup(*[label(rf"{v:.2f}", font_size=16, color=GREY_B).next_to([x0r, yp(v), 0], LEFT, buff=0.08)
-                       for v in (0.12, 0.14, 0.16, 0.18)])
+        ytr = VGroup(*[label(rf"{v:.{dec_r}f}", font_size=16, color=GREY_B).next_to([x0r, yp(v), 0], LEFT, buff=0.08)
+                       for v in tick_r])
         rng = np.random.default_rng(3)
         strips = VGroup()
         for i, (r, c) in enumerate(zip(LINK, cols)):
@@ -237,7 +237,7 @@ class Writing(WatchScene):
         tr = label(r"Link order: \ no difference beyond noise", font_size=22, color=YES).move_to(
             [x0r + 2.4, 2.35, 0])
         cr = wrapped_label(rf"every run \ ({len(LINK[0]['runs'])} per order); \ white lines: \ medians; \ "
-                           r"seconds from 0.12", 5.0, font_size=18, color=GREY_A).next_to(xnr, DOWN, buff=0.2).align_to(
+                           rf"seconds from {lo_r:.2f}", 5.0, font_size=18, color=GREY_A).next_to(xnr, DOWN, buff=0.2).align_to(
             axr, LEFT)
         same = note(r"the same data: \ chapter 2's three link orders, \ measured on this machine",
                     font_size=17).to_edge(DOWN, buff=0.25)
@@ -247,7 +247,7 @@ class Writing(WatchScene):
             f"cut just below the smallest. The tallest bar stands {say1(TALL)} times taller than the shortest, and "
             "the title announces that link order changes speed. <bookmark mark='b'/> On the right, the same "
             f"experiment: every one of the {say(sum(len(r['runs']) for r in LINK))} runs, the medians marked, and "
-            "an axis that shows the spread. The medians differ by under one percent; the runs within each order "
+            f"an axis that shows the spread. The medians differ by {share_said((max(MEDS) - min(MEDS)) / min(MEDS), say)} percent; the runs within each order "
             f"spread by {say(min(RUN_SPREADS))} to {say(max(RUN_SPREADS))} percent. <bookmark mark='c'/> And its "
             "title states the claim the figure supports. Edward Tufte, in 1983, put the rule this way: the "
             "representation of numbers should be directly proportional to the quantities they represent. Show the "

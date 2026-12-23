@@ -135,7 +135,7 @@ def main() -> int:
         for c in ast.parse((d / f"{m}.py").read_text()).body:
             if isinstance(c, ast.ClassDef) and c.name == cls:
                 jobs += [(f"{pkg}.{m}", cls, f.name, a.w) for f in c.body if isinstance(f, ast.FunctionDef)
-                         and any(isinstance(x, ast.Attribute) and x.attr in ("storyboard", "mosaic", "numbers") for x in ast.walk(f))]
+                         and any(getattr(x, "attr", getattr(x, "id", "")) in ("storyboard", "mosaic", "numbers", "board_section") for x in ast.walk(f))]
     with ProcessPoolExecutor(a.j) as ex:
         by_beat = list(ex.map(stills, jobs))
     with ProcessPoolExecutor(1) as ex:          # what LaTeX collided on, again, alone

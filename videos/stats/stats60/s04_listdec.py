@@ -77,14 +77,13 @@ class ListDecoding(LectureMixin, StatsScene):
         self.clear_scene()
 
     def theory(self):
-        self.lad_voiceover(
-            "<bookmark mark='a'/> Clustering is adequate for these four well-separated groups. K-means has no adversarial list-decoding guarantee here. <bookmark mark='b'/> Theoretical algorithms use convex relaxation, filtering or moment certificates and need explicit inlier covariance and sample assumptions. <bookmark mark='c'/> For bounded covariance, dimension-free error of order one over root alpha is the reference scale. Runtime depends on the chosen accuracy, list size and model; we make no universal near-linear runtime claim. <bookmark mark='d'/> Crowdsourcing provides one motivation: a reliable minority may need a small amount of trusted information to select from the list.",
-            [(r"\text{clustering}", r":", r"\text{fine when separated}", 40),
-             (r"\text{no separation}", r":", r"\text{a convex program, \ then rounding}", 40),
-             (r"\text{optimal}", r":", r"O(1/\sqrt\alpha) \ \text{for bounded-covariance inliers}", 40),
-             (r"\text{use}", r":", r"\text{crowdsourcing with a reliable minority}", 40)],
-            [r"the easy case", r"Charikar et al.", r"later work", r"Steinhardt's motivation"],
-            colors=[(2, FIXC)])
+        board_section(self, [
+            ("two_crowds", r"groups far apart: \ clustering will do"),
+            ("sieve seal", r"the theory uses filters and certificates"),
+            (r"$1/\sqrt{\alpha}$", r"the error to beat, \ whatever the dimension"),
+            ("p10/2 key", r"a reliable few, \ and a little trust to find them"),
+        ], narration=(
+            "<bookmark mark='a'/> Clustering is adequate for these four well-separated groups. K-means has no adversarial list-decoding guarantee here. <bookmark mark='b'/> Theoretical algorithms use convex relaxation, filtering or moment certificates and need explicit inlier covariance and sample assumptions. <bookmark mark='c'/> For bounded covariance, dimension-free error of order one over root alpha is the reference scale. Runtime depends on the chosen accuracy, list size and model; we make no universal near-linear runtime claim. <bookmark mark='d'/> Crowdsourcing provides one motivation: a reliable minority may need a small amount of trusted information to select from the list."))
 
     def uses(self):
         board_section(self, [

@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer.boards import board_section
 from videos.stats.stats62.common import *  # noqa: F403
 from videos.stats.stats62.compute import _true_value
 
@@ -120,14 +121,13 @@ class Policy(LectureMixin, StatsScene):
                    f"kept.", [("a", [0]), ("b", [1])])
 
     def regret(self):
-        self.lad_voiceover(
-            "<bookmark mark='a'/> More complex policy classes can improve flexibility while increasing optimization and statistical difficulty. <bookmark mark='b'/> Shallow policy trees can be optimized exactly for specified finite search spaces, but general tree optimization is computationally difficult; fixed depth alone does not make every search cheap. <bookmark mark='c'/> Budget and fairness constraints alter the feasible policies and the available algorithms. <bookmark mark='d'/> Adaptive logging requires correct action probabilities, support and inference appropriate to the dependence. Reweighting alone does not guarantee a valid interval.",
-            [(r"\text{policy trees}", r":", r"\text{readable; \ optimization cost depends on the search class}", 40),
-             (r"\text{constraints}", r":", r"\text{budgets, \ fairness}", 40),
-             (r"\text{same method}", r":", r"\text{a different class}", 40),
-             (r"\text{adaptive data}", r":", r"\text{reweighted scores}", 40)],
-            [r"Athey \& Wager", r"Part 63", r"weighted classification", r"Part 58"],
-            colors=[(0, IDC)])
+        board_section(self, [
+            ("btree growth_line", r"richer rules, \ harder search"),
+            ("btree magnifier", r"small trees can be searched in full"),
+            ("piggy scales", r"budgets and fairness change the choice"),
+            ("robot_head weights", r"data from an adaptive rule needs its own care"),
+        ], narration=(
+            "<bookmark mark='a'/> More complex policy classes can improve flexibility while increasing optimization and statistical difficulty. <bookmark mark='b'/> Shallow policy trees can be optimized exactly for specified finite search spaces, but general tree optimization is computationally difficult; fixed depth alone does not make every search cheap. <bookmark mark='c'/> Budget and fairness constraints alter the feasible policies and the available algorithms. <bookmark mark='d'/> Adaptive logging requires correct action probabilities, support and inference appropriate to the dependence. Reweighting alone does not guarantee a valid interval."))
 
     def ope(self):
         self.lad_voiceover(
@@ -145,16 +145,15 @@ class Policy(LectureMixin, StatsScene):
             colors=[(2, NAIVEC)])
 
     def winners(self):
-        self.lad_voiceover(
+        board_section(self, [
+            ("snip two_docs", r"splitting costs half the data"),
+            ("trophy intervals", r"or correct for having picked the winner"),
+            ("trophy p10/1", r"the learned rule is a winner among many"),
+            ("swap repeat", r"or swap the halves, \ and average"),
+        ], narration=(
             "<bookmark mark='a'/> Splitting costs half the data. Part fifty-six offers alternatives. <bookmark mark='b'/> "
             "Isaiah Andrews, Toru Kitagawa and Adam McCloskey's inference on winners, from 2024, gives intervals for the "
             "value of the selected option using all the data, by conditioning on the selection event or by a hybrid "
             "projection. <bookmark mark='c'/> For a finite class of candidate policies, the learned policy is exactly a "
             "winner among them. <bookmark mark='d'/> Cross-fitting, rotating the roles of the halves and averaging, recovers "
-            "most of the efficiency, though its intervals need care, because the folds' rules differ.",
-            [(r"\text{splitting}", r":", r"\text{honest, \ but half the data}", 40),
-             (r"\text{inference on winners}", r":", r"\text{condition on the selection}", 40),
-             (r"\text{finite class}", r":", r"\text{the learned rule is a winner}", 40),
-             (r"\text{cross-fitting}", r":", r"\text{efficiency, \ with care}", 40)],
-            [r"the price", r"Andrews, \ Kitagawa \& McCloskey (2024)", r"Part 56", r"rotate and average"],
-            colors=[(1, IDC)])
+            "most of the efficiency, though its intervals need care, because the folds' rules differ."))

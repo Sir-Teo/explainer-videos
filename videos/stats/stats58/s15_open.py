@@ -68,8 +68,12 @@ class OpenProblems(LectureMixin, StatsScene):
         if heading.width > 12.5:
             heading.width = 12.5
         self.add(heading)
-        self.lad_voiceover(
-            (
+        board_section(self, [
+            ("cloud magnifier", r"power against broad, \ composite nulls"),
+            ("seal shield_check", r"simple nulls: \ optimal growth is known"),
+            ("swap ?", r"symmetry alone does not settle it"),
+            ("ruler ? trophy", r"how close do practical tests come to the best?"),
+        ], narration=(
             "<bookmark mark='a'/> A research direction is efficiency for broad composite and nonparametric nulls. "
             "<bookmark mark='b'/> Simple-null likelihood ratios and some invariant problems have log-growth "
             'optimality results, with their stated alternatives and filtrations. A group symmetry alone is not a '
@@ -77,22 +81,19 @@ class OpenProblems(LectureMixin, StatsScene):
             'as are several efficiency results. What remains problem dependent is how closely practical '
             "constructions approach a specified optimality benchmark. <bookmark mark='d'/> A useful project should "
             'identify its model, alternatives and loss, then establish a precise gap. It should not claim that the '
-            'entire efficiency theory is missing.'
-        ),
-            [(r"\text{problem 1}", r":", r"\text{power for composite and nonparametric nulls}", 38),
-             (r"\text{known}", r":", r"\text{simple nulls; \ group-invariant nulls}", 38),
-             (r"\text{but}", r":", r"\text{nonparametric nulls: \ problem-specific efficiency questions}", 38),
-             (r"\text{open}", r":", r"\text{an efficiency theory for e-processes}", 38)],
-            [r"how fast can wealth grow?", r"chapters 4--5", r"symmetry, \ independence", r"Part 49's analogue"],
-            colors=[(1, CSC), (2, FIXEDC)])
+            'entire efficiency theory is missing.'))
 
     def op_asymptotic(self):
         heading = label('Finite-sample accuracy of asymptotic inference', font_size=30, color=WEALTHC).move_to([0, 3.35, 0])
         if heading.width > 12.5:
             heading.width = 12.5
         self.add(heading)
-        self.lad_voiceover(
-            (
+        board_section(self, [
+            (r"$\infty$ > hourglass", r"how good are large-sample sequences early on?"),
+            ("seal book", r"the definitions and the constructions exist"),
+            ("gauge_face ?", r"their accuracy at a real sample size does not"),
+            ("steps magnifier", r"measure the rate in one stated model"),
+        ], narration=(
             "<bookmark mark='a'/> Another direction is understanding finite-sample reliability of asymptotic "
             "anytime-valid inference. <bookmark mark='b'/> Waudby-Smith and colleagues give formal definitions and "
             'constructions of asymptotic confidence sequences using time-uniform approximation. Exact sequences can '
@@ -100,78 +101,62 @@ class OpenProblems(LectureMixin, StatsScene):
             'Existing theory does not by itself quantify the accuracy for every realistic sample size, dependence '
             "pattern or estimated nuisance parameter. <bookmark mark='d'/> A concrete open project can study "
             'approximation rates or diagnostics in a specified model. Definitions and an entire process asymptotic '
-            'theory are not simply absent.'
-        ),
-            [(r"\text{problem 2}", r":", r"\text{asymptotic anytime-validity}", 38),
-             (r"\text{known}", r":", r"\text{asymptotic CSs from a time-uniform CLT}", 38),
-             (r"\text{but}", r":", r"\text{finite-sample accuracy of formal asymptotic definitions}", 38),
-             (r"\text{open}", r":", r"\text{accuracy and rates in specified process models}", 38)],
-            [r"beyond bounded data", r"Waudby-Smith and colleagues", r"definitions matter", r"Part 47's analogue"],
-            colors=[(1, CSC)])
+            'theory are not simply absent.'))
 
     def op_design(self):
         heading = label('A stated mixture of design objectives', font_size=30, color=WEALTHC).move_to([0, 3.35, 0])
         if heading.width > 12.5:
             heading.width = 12.5
         self.add(heading)
-        self.lad_voiceover(
-            (
+        board_section(self, [
+            ("target*3", r"one design, \ several goals"),
+            ("heart two_paths intervals", r"welfare, \ choice, \ inference"),
+            ("scales", r"proved: \ not all at their best at once"),
+            ("puzzle ?", r"a practical design for a stated mix"),
+        ], narration=(
             "<bookmark mark='a'/> Problem three: designs that serve several goals. <bookmark mark='b'/> Thompson "
             'sampling serves welfare, exploration sampling serves the final choice, balanced designs serve '
             "inference. <bookmark mark='c'/> Some results characterize the trade-off between regret and estimation "
             "error, showing that one cannot have both at their best. <bookmark mark='d'/> But designs that are "
             'near-optimal for a stated mixture of goals, with valid inference built in, and practical for real '
-            'platforms, are open.'
-        ),
-            [(r"\text{problem 3}", r":", r"\text{designs for several goals at once}", 38),
-             (r"\text{goals}", r":", r"\text{welfare, \ choice, \ inference}", 38),
-             (r"\text{known}", r":", r"\text{trade-offs: \ not all can be optimal}", 38),
-             (r"\text{open}", r":", r"\text{practical designs for a stated mix}", 38)],
-            [r"chapter 11's tension", r"three losses", r"Pareto frontiers", r"with valid inference built in"],
-            colors=[(3, BANDITC)])
+            'platforms, are open.'))
 
     def op_regulation(self):
         heading = label('Reporting and regulatory standards', font_size=30, color=WEALTHC).move_to([0, 3.35, 0])
         if heading.width > 12.5:
             heading.width = 12.5
         self.add(heading)
-        self.lad_voiceover(
-            (
+        board_section(self, [
+            ("book > capitol", r"from theory to regulation"),
+            ("calendar seal", r"group-sequential plans are filed in advance"),
+            ("ruler ? trojan", r"estimates after stopping, \ power, \ gaming"),
+            ("clipboard ?", r"standards for reporting $e$-values"),
+        ], narration=(
             "<bookmark mark='a'/> Problem four: from theory to regulation. <bookmark mark='b'/> Regulators accept "
             'group-sequential designs because their properties are known and their plans are filed in advance. '
             "<bookmark mark='c'/> E-processes give stronger guarantees under weaker plans, but the questions a "
             'regulator asks, about estimation after stopping, about power, about how a sponsor might game the bets, '
             "have only partial answers. <bookmark mark='d'/> Estimation after an anytime-valid stop, and standards "
-            'for reporting e-values, are open and practical.'
-        ),
-            [(r"\text{problem 4}", r":", r"\text{anytime-valid trials in regulation}", 38),
-             (r"\text{today}", r":", r"\text{group-sequential designs, \ filed in advance}", 38),
-             (r"\text{questions}", r":", r"\text{estimation after stopping, \ power, \ gaming}", 38),
-             (r"\text{open}", r":", r"\text{standards for reporting e-values}", 38)],
-            [r"the practical frontier", r"chapter 2", r"what a regulator asks", r"and estimation after a stop"],
-            colors=[(3, WEALTHC)])
+            'for reporting e-values, are open and practical.'))
 
     def op_delays(self):
         heading = label('Delays, interference and changing targets', font_size=30, color=WEALTHC).move_to([0, 3.35, 0])
         if heading.width > 12.5:
             heading.width = 12.5
         self.add(heading)
-        self.lad_voiceover(
-            (
+        board_section(self, [
+            ("clock hubs swap", r"delays, \ interference, \ drift"),
+            ("parcel hourglass", r"a sale can arrive long after the ad"),
+            ("repeat clipboard", r"rebuild what is known, \ and when"),
+            ("browser shield_check ?", r"one guarantee for one stated mix"),
+        ], narration=(
             "<bookmark mark='a'/> Practical extensions include delayed outcomes, interference and changing "
             "populations. <bookmark mark='b'/> A delayed conversion may arrive after the next assignment; "
             "interference changes the response model; drift can change the estimand. <bookmark mark='c'/> These "
             'require revisiting the filtration and conditional means. Delay alone need not invalidate a martingale '
             'if only revealed information is used, and existing methods address several such settings. <bookmark '
             "mark='d'/> The research challenge is a useful guarantee for a specified combination of these features, "
-            'rather than a claim that anytime-valid inference for real platforms is wholly undeveloped.'
-        ),
-            [(r"\text{problem 5}", r":", r"\text{delays, \ interference, \ drift}", 38),
-             (r"\text{e.g.}", r":", r"\text{late conversions, \ marketplaces, \ seasons}", 38),
-             (r"\text{breaks}", r":", r"\text{revisit the response model and filtration}", 38),
-             (r"\text{open}", r":", r"\text{anytime-valid inference for real platforms}", 38)],
-            [r"the real setting", r"Parts 35 and 39", r"of this part", r"what is actually run"],
-            colors=[(3, FIXEDC)])
+            'rather than a claim that anytime-valid inference for real platforms is wholly undeveloped.'))
 
     def problems(self):
         board_section(self, [

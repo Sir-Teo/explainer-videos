@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer.boards import board_section
 from videos.stats.stats64.common import *  # noqa: F403
 
 
@@ -139,11 +140,10 @@ class Paired(LectureMixin, StatsScene):
         self.clear_scene()
 
     def multiplicity(self):
-        self.lad_voiceover(
-            "<bookmark mark='a'/> Comparing many models requires a stated error criterion. <bookmark mark='b'/> Holm controls familywise false rejection for valid individual tests; BH instead controls false discovery rate under its dependence conditions and does not certify a selected best model. <bookmark mark='c'/> A confidence set for the best model can be formed from simultaneous pairwise contrast bounds, retaining every model that no other model demonstrably exceeds. Overlap of ordinary marginal intervals is only a descriptive screen and has no automatic simultaneous rank coverage. <bookmark mark='d'/> Confirm a selected winner on fresh questions or use justified selective inference. The confirmation target, question distribution and stopping rule should be fixed before looking.",
-            [(r"\text{many comparisons}", r":", r"\text{Holm, \ BH, \ simultaneous intervals}", 40),
-             (r"\text{simultaneous rank-1 set}", r":", r"\text{every model that might be best}", 40),
-             (r"\text{confirm}", r":", r"\text{fresh questions}", 40),
-             (r"\text{or}", r":", r"\text{condition on the selection}", 40)],
-            [r"Part 33", r"rank sets", r"a holdout", r"Part 56"],
-            colors=[(1, HONC)])
+        board_section(self, [
+            ("robot_head*4", r"many models at once"),
+            ("sieve shield_check", r"Holm for any mistake, \ BH for the share"),
+            ("trophy p10/3", r"keep every model nobody clearly beats"),
+            ("trophy clipboard", r"then test the winner on fresh questions"),
+        ], narration=(
+            "<bookmark mark='a'/> Comparing many models requires a stated error criterion. <bookmark mark='b'/> Holm controls familywise false rejection for valid individual tests; BH instead controls false discovery rate under its dependence conditions and does not certify a selected best model. <bookmark mark='c'/> A confidence set for the best model can be formed from simultaneous pairwise contrast bounds, retaining every model that no other model demonstrably exceeds. Overlap of ordinary marginal intervals is only a descriptive screen and has no automatic simultaneous rank coverage. <bookmark mark='d'/> Confirm a selected winner on fresh questions or use justified selective inference. The confirmation target, question distribution and stopping rule should be fixed before looking."))

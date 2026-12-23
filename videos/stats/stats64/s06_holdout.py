@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer.boards import board_section
 from videos.stats.stats64.common import *  # noqa: F403
 
 
@@ -24,20 +25,19 @@ class Holdout(LectureMixin, StatsScene):
         self.answer()
 
     def problem(self):
-        self.lad_voiceover(
+        board_section(self, [
+            ("clipboard repeat", r"one test, \ used again and again"),
+            ("clipboard ? eye", r"each look at the score is a question asked"),
+            ("target pin", r"in the end the field fits the test"),
+            ("lock clipboard", r"the cure came from privacy"),
+        ], narration=(
             "<bookmark mark='a'/> A test set is meant to be used once. In practice, the same public test set is used to "
             "compare thousands of models, and each new model is designed knowing how the last one scored. <bookmark "
             "mark='b'/> Every decision informed by the test score is a query to the test set. <bookmark mark='c'/> After "
             "enough adaptive queries, the test score measures how well the field has fitted that particular test set, "
             "not the population. Part twenty-eight's model selection, at the scale of a research community. <bookmark "
             "mark='d'/> Cynthia Dwork, Vitaly Feldman, Moritz Hardt, Toniann Pitassi, Omer Reingold and Aaron Roth showed "
-            "in 2015, in Science, that differential privacy is the tool that controls it.",
-            [(r"\text{a test set}", r":", r"\text{meant to be used once}", 40),
-             (r"\text{each decision}", r":", r"\text{a query}", 40),
-             (r"\text{adaptive queries}", r":", r"\text{overfit the test set}", 40),
-             (r"\text{the fix}", r":", r"\text{answer queries privately}", 40)],
-            [r"Part 19", r"adaptivity", r"Part 28 at scale", r"Dwork et al. (2015)"],
-            colors=[(2, NAIVEC), (3, HONC)])
+            "in 2015, in Science, that differential privacy is the tool that controls it."))
 
     def experiment(self):
         d = load("holdout")
@@ -101,26 +101,24 @@ class Holdout(LectureMixin, StatsScene):
             colors=[(3, HONC)])
 
     def ladder(self):
-        self.lad_voiceover(
+        board_section(self, [
+            ("towers results", r"a simpler rule for contests"),
+            ("towers trophy", r"post a score only when it clearly wins"),
+            ("wave !results", r"tiny gains are noise, \ so say nothing"),
+            ("dice*3 !towers", r"random entries can no longer climb"),
+        ], narration=(
             "<bookmark mark='a'/> Competitions have a simpler version. <bookmark mark='b'/> Avrim Blum and Moritz Hardt's "
             "Ladder, in 2015, updates a public leaderboard only when a submission beats the best so far by more than a set "
             "margin, and then rounds the score. <bookmark mark='c'/> Small improvements, which are mostly noise, are not "
             "reported, so the leaderboard leaks little about the test set. <bookmark mark='d'/> They showed that an attacker "
             "can climb an ordinary leaderboard with random submissions, by keeping those that happen to score well, and "
-            "that the Ladder stops it.",
-            [(r"\text{the Ladder}", r":", r"\text{update only on a clear improvement}", 40),
-             (r"\text{and}", r":", r"\text{round the reported score}", 40),
-             (r"\text{small gains}", r":", r"\text{not reported}", 40),
-             (r"\text{the attack}", r":", r"\text{random submissions, \ kept if lucky}", 40)],
-            [r"Blum \& Hardt (2015)", r"less information", r"noise suppressed", r"a boosting attack"],
-            colors=[(0, HONC), (3, NAIVEC)])
+            "that the Ladder stops it."))
 
     def contamination(self):
-        self.lad_voiceover(
-            "<bookmark mark='a'/> The modern form of reuse is worse. <bookmark mark='b'/> Benchmarks are published on the web, and models are trained on the web, so test questions leak into training data. <bookmark mark='c'/> Detecting it is Part sixty-three's membership inference, asked of a benchmark: does the model treat these questions as familiar, more likely than rephrasings of them? <bookmark mark='d'/> Likelihood contrasts can also reflect ordinary differences in wording or difficulty; calibrated controls are needed before treating familiarity as proof of membership. Practical defenses include fresh, private test sets, written after the training data were collected, and rotated before they leak.",
-            [(r"\text{contamination}", r":", r"\text{test questions in training data}", 40),
-             (r"\text{detect}", r":", r"\text{membership inference}", 40),
-             (r"\text{signal}", r":", r"\text{originals more likely than rephrasings}", 40),
-             (r"\text{defence}", r":", r"\text{fresh, \ private, \ rotated tests}", 40)],
-            [r"leakage", r"Part 63", r"a test", r"the holdout, \ renewed"],
-            colors=[(0, NAIVEC), (3, HONC)])
+        board_section(self, [
+            ("clipboard rain", r"a worse kind of reuse"),
+            ("world > neural_net", r"the questions are on the web, \ and so in training"),
+            ("eye ? clipboard", r"does the model find them familiar?"),
+            ("lock clipboard calendar", r"fresh, \ private questions, \ often changed"),
+        ], narration=(
+            "<bookmark mark='a'/> The modern form of reuse is worse. <bookmark mark='b'/> Benchmarks are published on the web, and models are trained on the web, so test questions leak into training data. <bookmark mark='c'/> Detecting it is Part sixty-three's membership inference, asked of a benchmark: does the model treat these questions as familiar, more likely than rephrasings of them? <bookmark mark='d'/> Likelihood contrasts can also reflect ordinary differences in wording or difficulty; calibrated controls are needed before treating familiarity as proof of membership. Practical defenses include fresh, private test sets, written after the training data were collected, and rotated before they leak."))

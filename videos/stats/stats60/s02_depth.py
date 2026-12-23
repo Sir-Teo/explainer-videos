@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer.boards import board_section
 from videos.stats.stats60.common import *  # noqa: F403
 
 
@@ -130,15 +131,14 @@ class Depth(LectureMixin, StatsScene):
             colors=[(1, FIXC), (2, FIXC)])
 
     def cost(self):
-        self.lad_voiceover(
+        board_section(self, [
+            ("orient hourglass", r"depth checks every direction"),
+            ("map_dots ? cloud", r"easy in two dimensions, \ hopeless in fifty"),
+            ("shield_check or billing_clock", r"for decades: \ robust, \ or fast"),
+            ("shield_check + billing_clock", r"2016: \ both"),
+        ], narration=(
             "<bookmark mark='a'/> The catch is computation. Depth is defined by a minimum over all directions, and in d "
             "dimensions there are too many: exact depth computation is NP-hard when dimension is part of the input; standard exact algorithms have costs that grow rapidly with dimension. <bookmark "
             "mark='b'/> In two dimensions it is easy, as the map showed; in fifty, hopeless. <bookmark mark='c'/> For decades, "
             "statistics had estimators that were robust or computable in high dimensions, not both. <bookmark mark='d'/> "
-            "Chapter two is the 2016 breakthrough that ended the dilemma.",
-            [(r"\text{computing depth}", r":", r"\text{a minimum over all directions}", 40),
-             (r"\text{Tukey median}", r":", r"\text{NP-hard when dimension varies}", 40),
-             (r"\text{the dilemma}", r":", r"\text{robust \ or \ computable}", 40),
-             (r"\text{2016}", r":", r"\text{both}", 40)],
-            [r"the hard part", r"NP-hard in general", r"for decades", r"chapter 2"],
-            colors=[(1, NAIVEC), (3, FIXC)])
+            "Chapter two is the 2016 breakthrough that ended the dilemma."))

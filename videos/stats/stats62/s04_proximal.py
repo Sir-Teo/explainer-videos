@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer.boards import board_section
 from videos.stats.stats62.common import *  # noqa: F403
 
 
@@ -112,18 +113,17 @@ class Proximal(LectureMixin, StatsScene):
                    f"squares covers {100 * br[1]['achieved']:.1f} percent: kept.", [("a", [0]), ("b", [1])])
 
     def beyond(self):
-        self.lad_voiceover(
+        board_section(self, [
+            ("logistic bridge", r"beyond straight lines"),
+            ("weights bridge", r"a second bridge, \ made of weights"),
+            ("bridge + bridge", r"both: \ either may be wrong"),
+            ("wave ? hourglass", r"the price: \ slow, \ and strong stand-ins needed"),
+        ], narration=(
             "<bookmark mark='a'/> Beyond the linear case. <bookmark mark='b'/> A treatment bridge, solving the dual integral "
             "equation, gives a weighting estimator, and combining the two bridges gives a doubly robust one, from Yifan Cui "
             "and co-authors in 2023. <bookmark mark='c'/> The bridges can be estimated by kernel or neural methods, as "
             "minimax solutions of conditional moment equations. <bookmark mark='d'/> The price: the integral equations are "
-            "ill-posed, like nonparametric instrumental variables, so rates are slower and proxies must be strong.",
-            [(r"\text{treatment bridge}", r":", r"\text{weights}", 40),
-             (r"\text{both}", r":", r"\text{doubly robust}", 40),
-             (r"\text{nonparametric}", r":", r"\text{kernel, \ neural, \ minimax}", 40),
-             (r"\text{price}", r":", r"\text{ill-posed: \ strong proxies needed}", 40)],
-            [r"inverse weighting", r"Cui et al. (2023)", r"conditional moments", r"like nonparametric IV"],
-            colors=[(1, IDC), (3, NAIVEC)])
+            "ill-posed, like nonparametric instrumental variables, so rates are slower and proxies must be strong."))
 
     def negcontrols(self):
         self.lad_voiceover(

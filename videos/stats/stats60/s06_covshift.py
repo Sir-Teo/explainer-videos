@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer.boards import board_section
 from videos.stats.stats60.common import *  # noqa: F403
 
 
@@ -174,11 +175,10 @@ class CovariateShift(LectureMixin, StatsScene):
                    f"{100 * br[1]['achieved']:.1f} percent: kept, at the price of a wider interval.", [("a", [0]), ("b", [1])])
 
     def variants(self):
-        self.lad_voiceover(
-            "<bookmark mark='a'/> Clipping weights trades bias for variance. <bookmark mark='b'/> Kernel mean matching and KLIEP estimate the ratio through other criteria. <bookmark mark='c'/> A doubly robust target-mean estimator averages an outcome regression on target covariates and adds a weighted source residual correction. Consistency can survive one correctly estimated nuisance; confidence intervals additionally require overlap and suitable error rates. <bookmark mark='d'/> Weighted conformal is exactly valid under its known-ratio and exchangeability conditions. Estimated ratios need a compatible fitting or splitting scheme and an explicit approximation-error bound.",
-            [(r"\text{clipping}", r":", r"\min(w, c): \ \text{bias for variance}", 40),
-             (r"\text{direct ratio}", r":", r"\text{kernel mean matching; \ KLIEP}", 40),
-             (r"\text{doubly robust}", r":", r"\text{weights or outcome model}", 40),
-             (r"\text{prediction sets}", r":", r"\text{weighted conformal}", 40)],
-            [r"a standard trick", r"Huang et al.; \ Sugiyama et al.", r"Part 41's AIPW", r"Part 57"],
-            colors=[(2, FIXC)])
+        board_section(self, [
+            ("snip weights", r"clip the weights: \ a little bias, \ less variance"),
+            ("waves_match", r"or match the two samples directly"),
+            ("crystal + weights", r"doubly robust: \ either model may fail"),
+            ("intervals shield_check", r"weighted conformal for prediction sets"),
+        ], narration=(
+            "<bookmark mark='a'/> Clipping weights trades bias for variance. <bookmark mark='b'/> Kernel mean matching and KLIEP estimate the ratio through other criteria. <bookmark mark='c'/> A doubly robust target-mean estimator averages an outcome regression on target covariates and adds a weighted source residual correction. Consistency can survive one correctly estimated nuisance; confidence intervals additionally require overlap and suitable error rates. <bookmark mark='d'/> Weighted conformal is exactly valid under its known-ratio and exchangeability conditions. Estimated ratios need a compatible fitting or splitting scheme and an explicit approximation-error bound."))

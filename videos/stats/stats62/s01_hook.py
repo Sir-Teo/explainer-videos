@@ -94,19 +94,18 @@ class Hook(LectureMixin, StatsScene):
             colors=[(1, IDC)])
 
     def lesson(self):
-        self.lad_voiceover(
+        board_section(self, [
+            ("dice shield_check pin", r"so far: \ chance, \ no hidden causes, \ or luck"),
+            ("!dice ?", r"what is left when all three fail?"),
+            ("causal_graph intervals key", r"identify, \ bound, \ or use a stand-in"),
+            ("hubs two_paths world", r"and larger questions"),
+        ], narration=(
             "<bookmark mark='a'/> Parts thirty-five to thirty-seven assumed one of three things: randomization, no "
             "unmeasured confounding, or a natural experiment. <bookmark mark='b'/> This part asks what remains when those "
             "fail. <bookmark mark='c'/> Some effects are identified from a graph in surprising ways; some can only be "
             "bounded; some need proxies for what is hidden. <bookmark mark='d'/> And the questions themselves grow: effects "
             "that spill between people, rules instead of treatments, graphs learned from data, and results carried from one "
-            "population to another.",
-            [(r"\text{so far}", r":", r"\text{randomized, \ unconfounded, \ or a natural experiment}", 38),
-             (r"\text{when they fail}", r":", r"\text{identify, \ bound, \ or use proxies}", 40),
-             (r"\text{new questions}", r":", r"\text{interference, \ regimes, \ discovery, \ transport}", 40),
-             (r"\text{throughout}", r":", r"\text{say exactly what is assumed}", 40)],
-            [r"Parts 35--37", r"chapters 1--3", r"chapters 4--9", r"the discipline"],
-            colors=[(1, IDC)])
+            "population to another."))
 
     def taxonomy(self):
         board_section(self, [

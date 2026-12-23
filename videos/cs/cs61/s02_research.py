@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from explainer.cs import *  # noqa: F403
-from videos.cs.cs61.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, load
+from videos.cs.cs61.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, load, share_said
 
 _ONES = ("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen "
          "seventeen eighteen nineteen").split()
@@ -78,6 +78,8 @@ class Research(WatchScene):
                                                                                color=DATA),
                       label(r"which machine", font_size=17, color=DATA), label(r"compared with what", font_size=17,
                                                                               color=DATA)).arrange(RIGHT, buff=0.8)
+        if sharp.width > 12.6:
+            sharp.scale(12.6 / sharp.width)
         tags.next_to(sharp, DOWN, buff=0.2)
         steps = VGroup(box(r"hypothesis", HEAD, size=19, w=2.4), box(r"prediction", DATA, size=19, w=2.4),
                        box(r"test", KERN, size=19, w=2.4)).arrange(RIGHT, buff=0.9).move_to([-1.5, -0.6, 0])
@@ -257,7 +259,7 @@ class Research(WatchScene):
             f"this machine? <bookmark mark='b'/> The method: {say(sizes)} sizes, {say(reps)} runs each, "
             f"interleaved; {say(len(B['link']))} link orders, {say(link_runs)} runs each; medians compared with "
             "the run-to-run noise. <bookmark mark='c'/> The evidence: the medians spread by about "
-            f"{say(100 * B['env_spread'])} percent across sizes and under one percent across link orders, both "
+            f"{say(100 * B['env_spread'])} percent across sizes and {share_said(B['link_spread'], say)} percent across link orders, both "
             "within the noise. <bookmark mark='d'/> Threats to validity, the section honest papers never skip: a "
             "shared machine, one program, one compiler, and address randomization switched on. "
             "<bookmark mark='e'/> The conclusion: no effect shown here, which is not the same as no effect. The "

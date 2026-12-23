@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import numpy as np
 
 from explainer.boards import board_section
 from videos.stats.stats65.common import *  # noqa: F403
@@ -24,18 +23,17 @@ class Question(LectureMixin, StatsScene):
         self.answer()
 
     def criteria(self):
-        self.lad_voiceover(
+        board_section(self, [
+            ("star ?", r"what makes a good question"),
+            ("p5 scales", r"it matters to someone"),
+            ("door ?", r"it is still open"),
+            ("snip clock", r"and small enough to finish"),
+        ], narration=(
             "<bookmark mark='a'/> A good dissertation question has four properties. <bookmark mark='b'/> It matters: "
             "someone's decisions depend on the answer. <bookmark mark='c'/> It is open: the literature does not already "
             "settle it, which takes reading to establish. <bookmark mark='d'/> And it is small enough to answer in the time "
             "available, with a precise statement that could turn out false. Most first questions are too large; the craft "
-            "is in cutting them down without cutting out what made them matter.",
-            [(r"\text{matters}", r":", r"\text{a decision depends on it}", 40),
-             (r"\text{open}", r":", r"\text{not settled, \ by reading}", 40),
-             (r"\text{small enough}", r":", r"\text{answerable in the time}", 40),
-             (r"\text{falsifiable}", r":", r"\text{a statement that could be wrong}", 40)],
-            [r"importance", r"novelty", r"feasibility", r"precision"],
-            colors=[(3, THESISC)])
+            "is in cutting them down without cutting out what made them matter."))
 
     def candidates(self):
         board_section(self, [
@@ -63,55 +61,51 @@ class Question(LectureMixin, StatsScene):
             colors=[(3, THESISC)])
 
     def why(self):
-        self.lad_voiceover(
+        board_section(self, [
+            ("world ?", r"why it matters"),
+            ("hospital > hospital", r"trained in one place, \ used in another"),
+            (r"90\% ? 60\%", r"is the promised ninety still ninety?"),
+            ("weights dip", r"how far can it fall if the weights are off?"),
+        ], narration=(
             "<bookmark mark='a'/> Why it matters. <bookmark mark='b'/> A model trained on one hospital's patients and "
             "deployed at another, a survey's volunteers standing in for a population, a benchmark's questions for a user's: "
             "each can involve covariate shift, but equal conditional outcome laws must be justified rather than assumed from different populations alone, and each uses estimated weights if it corrects at all. <bookmark mark='c'/> A "
             "practitioner needs to know whether the promised ninety percent is still about ninety, or sixty. <bookmark "
             "mark='d'/> The question, stated so it can be answered: by how much can coverage fall, as a function of how wrong "
-            "the weights are?",
-            [(r"\text{hospitals}", r":", r"\text{trained here, \ used there}", 40),
-             (r"\text{surveys}", r":", r"\text{volunteers for a population}", 40),
-             (r"\text{the need}", r":", r"\text{is 90\% still about 90\%?}", 40),
-             (r"\text{the question}", r":", r"\text{coverage loss vs weight error}", 40)],
-            [r"Part 60", r"Part 18", r"a decision", r"precise"],
-            colors=[(3, THESISC)])
+            "the weights are?"))
 
     def scope(self):
-        self.lad_voiceover(
-            "<bookmark mark='a'/> Cutting the question to size. <bookmark mark='b'/> Split conformal only, not full conformal or jackknife+, because its calibration set is cleanly separate. <bookmark mark='c'/> Covariate shift only, with the conditional law of Y given X unchanged, because that is the setting where weights are the right fix. <bookmark mark='d'/> Weights estimated on data independent of the calibration set, because that is the case a clean proof can reach; same-sample estimation and cross-fitting need additional analysis outside this proof. That does not mean all such cases are globally unsolved in the literature.",
-            [(r"\text{method}", r":", r"\text{split conformal only}", 40),
-             (r"\text{shift}", r":", r"\text{covariate shift only}", 40),
-             (r"\text{weights}", r":", r"\text{estimated on independent data}", 40),
-             (r"\text{left open}", r":", r"\text{the same data for both}", 40)],
-            [r"a clean separation", r"Part 60's setting", r"a provable case", r"stated, \ not hidden"],
-            colors=[(3, NAIVEC)])
+        board_section(self, [
+            ("snip ?", r"cut the question to size"),
+            ("snip two_docs", r"split conformal only"),
+            ("bell_shift", r"only the covariates move"),
+            ("lock two_docs", r"and the weights come from other data"),
+        ], narration=(
+            "<bookmark mark='a'/> Cutting the question to size. <bookmark mark='b'/> Split conformal only, not full conformal or jackknife+, because its calibration set is cleanly separate. <bookmark mark='c'/> Covariate shift only, with the conditional law of Y given X unchanged, because that is the setting where weights are the right fix. <bookmark mark='d'/> Weights estimated on data independent of the calibration set, because that is the case a clean proof can reach; same-sample estimation and cross-fitting need additional analysis outside this proof. That does not mean all such cases are globally unsolved in the literature."))
 
     def what_counts(self):
-        self.lad_voiceover(
+        board_section(self, [
+            ("target calendar", r"decide first what an answer is"),
+            ("barrier shield_check", r"a bound someone can use"),
+            ("ruler ? barrier", r"and is it close, \ or only true?"),
+            ("clipboard target", r"one real case where the truth is known"),
+        ], narration=(
             "<bookmark mark='a'/> What would count as an answer? Decide before starting. <bookmark mark='b'/> A bound on "
             "the coverage loss in terms of something a user can estimate, or at least reason about. <bookmark mark='c'/> "
             "Evidence of whether the bound is useful in practice, or only true. <bookmark mark='d'/> And one real dataset "
             "where the truth is known, so the method's behaviour can be seen rather than assumed. Each of the next five "
-            "chapters delivers one of these.",
-            [(r"\text{a bound}", r":", r"\text{loss in usable terms}", 40),
-             (r"\text{evidence}", r":", r"\text{useful, \ or only true?}", 40),
-             (r"\text{real data}", r":", r"\text{truth known by design}", 40),
-             (r"\text{deliverables}", r":", r"\text{chapters 3--7}", 40)],
-            [r"theory", r"simulation", r"application", r"the plan"],
-            colors=[(0, THESISC)])
+            "chapters delivers one of these."))
 
     def finding(self):
-        self.lad_voiceover(
+        board_section(self, [
+            ("magnifier ?", r"where questions come from"),
+            ("book*3", r"the last page of good papers"),
+            ("wrench ?", r"something odd at work"),
+            ("speech speech", r"and talking to people outside"),
+        ], narration=(
             "<bookmark mark='a'/> Where do questions come from, in practice? <bookmark mark='b'/> From the open problems "
             "at the end of good papers, and of the last ten parts, which are lists other researchers left on purpose. "
             "<bookmark mark='c'/> From applied work: an analyst who used a method, saw something odd, and asked why. Many of "
             "the Board's broken rows began that way, as a practitioner's surprise. <bookmark mark='d'/> And from talking: a "
             "supervisor, a seminar, a colleague in another field whose data break your assumptions. A question that someone "
-            "outside statistics needs answered is usually a good one.",
-            [(r"\text{papers}", r":", r"\text{their open problems}", 40),
-             (r"\text{practice}", r":", r"\text{a surprise, \ explained}", 40),
-             (r"\text{people}", r":", r"\text{supervisors, \ seminars, \ other fields}", 40),
-             (r"\text{a good sign}", r":", r"\text{someone outside needs it}", 40)],
-            [r"left on purpose", r"the Board's origins", r"conversation", r"importance"],
-            colors=[(3, THESISC)])
+            "outside statistics needs answered is usually a good one."))

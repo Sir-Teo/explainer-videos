@@ -75,19 +75,18 @@ class Discovery(LectureMixin, StatsScene):
             colors=[(2, NAIVEC), (3, NAIVEC)])
 
     def restrictions(self):
-        self.lad_voiceover(
+        board_section(self, [
+            ("> ? >", r"which way does the arrow point?"),
+            ("scatter spikes", r"straight lines and odd-shaped noise tell"),
+            ("logistic scatter", r"so do curves with added noise"),
+            ("bell = bell", r"and so does equal noise. \ each is an assumption"),
+        ], narration=(
             "<bookmark mark='a'/> Within an equivalence class, more structure can orient every edge. <bookmark mark='b'/> "
             "Shohei Shimizu and co-authors' LiNGAM, in 2006: in linear models with non-Gaussian noise, the direction is "
             "identified, because only in the causal direction is the residual independent of the regressor. <bookmark "
             "mark='c'/> Patrik Hoyer and co-authors' additive noise models extend this to nonlinear functions. <bookmark "
             "mark='d'/> And with equal noise variances, Jonas Peters and Bühlmann showed, even linear Gaussian models are "
-            "identified. Each is an assumption, and each is untestable from the class alone.",
-            [(r"\text{LiNGAM}", r":", r"\text{linear, \ non-Gaussian noise} \Rightarrow \text{identified}", 40),
-             (r"\text{ANM}", r":", r"Y = f(X) + N, \ N \perp X", 40),
-             (r"\text{equal variances}", r":", r"\text{Gaussian, \ still identified}", 40),
-             (r"\text{but}", r":", r"\text{each restriction is an assumption}", 40)],
-            [r"Shimizu et al. (2006)", r"Hoyer et al. (2009)", r"Peters \& B\"uhlmann (2014)", r"no free arrows"],
-            colors=[(0, IDC)])
+            "identified. Each is an assumption, and each is untestable from the class alone."))
 
     def notears(self):
         self.lad_voiceover(
@@ -148,11 +147,10 @@ class Discovery(LectureMixin, StatsScene):
             "mark='e'/> And a learned graph is a hypothesis, to be tested, not a premise for chapter one's formulas."))
 
     def interventions(self):
-        self.lad_voiceover(
-            "<bookmark mark='a'/> Appropriate interventions can shrink an observational equivalence class. <bookmark mark='b'/> If intervening on X changes Y, it may demonstrate a total causal influence through a path; it does not by itself prove a direct X-to-Y edge. A null change can also reflect cancellation, the chosen intervention or inadequate power. <bookmark mark='c'/> Interventional-equivalence theory specifies what can be oriented under particular intervention targets and structural assumptions. <bookmark mark='d'/> Gene perturbation screens provide useful tests, but intervention specificity, hidden variables and measurement errors remain relevant.",
-            [(r"\text{intervene on } X", r":", r"\text{does } Y \text{ change?}", 40),
-             (r"\text{orients}", r":", r"\text{edges an observational class cannot}", 40),
-             (r"\text{theory}", r":", r"\text{interventional equivalence classes}", 40),
-             (r"\text{data}", r":", r"\text{gene perturbation screens}", 40)],
-            [r"experiments, \ again", r"the arrow's direction", r"Hauser \& B\"uhlmann (2012)", r"Perturb-seq"],
-            colors=[(1, IDC)])
+        board_section(self, [
+            ("hand causal_graph", r"push one, \ and see what moves"),
+            ("hand ? links", r"it moved: \ a path, \ maybe not a direct one"),
+            ("causal_graph magnifier", r"each push can settle some arrows"),
+            ("helix snip", r"genes, \ switched off one by one"),
+        ], narration=(
+            "<bookmark mark='a'/> Appropriate interventions can shrink an observational equivalence class. <bookmark mark='b'/> If intervening on X changes Y, it may demonstrate a total causal influence through a path; it does not by itself prove a direct X-to-Y edge. A null change can also reflect cancellation, the chosen intervention or inadequate power. <bookmark mark='c'/> Interventional-equivalence theory specifies what can be oriented under particular intervention targets and structural assumptions. <bookmark mark='d'/> Gene perturbation screens provide useful tests, but intervention specificity, hidden variables and measurement errors remain relevant."))

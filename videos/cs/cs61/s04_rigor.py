@@ -3,7 +3,7 @@ from __future__ import annotations
 import numpy as np
 
 from explainer.cs import *  # noqa: F403
-from videos.cs.cs61.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, grid_table, load
+from videos.cs.cs61.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, grid_table, load, ruled
 
 _ONES = ("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen "
          "seventeen eighteen nineteen").split()
@@ -50,21 +50,22 @@ class Rigor(WatchScene):
 
     def runs(self):
         head = label(r"One run is an anecdote", font_size=36).to_edge(UP, buff=0.3)
-        lo, hi = 0.86, 0.97
+        lo, hi, ticks, dec = ruled(TIMES, 5)
         x0, x1, y0 = -6.2, 0.6, -1.6
         xp = lambda v: x0 + (v - lo) / (hi - lo) * (x1 - x0)  # noqa: E731
         base = Line([x0, y0, 0], [x1, y0, 0], color=GREY_C, stroke_width=1.5)
-        xt = VGroup(*[label(rf"{v:.2f}", font_size=16, color=GREY_B).move_to([xp(v), y0 - 0.3, 0])
-                      for v in (0.86, 0.88, 0.90, 0.92, 0.94, 0.96)])
+        xt = VGroup(*[label(rf"{v:.{dec}f}", font_size=16, color=GREY_B).move_to([xp(v), y0 - 0.3, 0])
+                      for v in ticks])
         xl = label(r"seconds per run of the Job, \ in Python", font_size=18, color=GREY_A).next_to(xt, DOWN,
                                                                                                    buff=0.15)
-        bins = np.floor((TIMES - lo) / 0.005).astype(int)
+        wide = (hi - lo) / 22
+        bins = np.floor((TIMES - lo) / wide).astype(int)
         seen: dict[int, int] = {}
         dots = VGroup()
         for b in bins:
             k = seen.get(b, 0)
             seen[b] = k + 1
-            dots.add(Dot([xp(lo + (b + 0.5) * 0.005), y0 + 0.17 + 0.3 * k, 0], radius=0.12, color=DATA))
+            dots.add(Dot([xp(lo + (b + 0.5) * wide), y0 + 0.17 + 0.3 * k, 0], radius=0.12, color=DATA))
         tops = y0 + 0.3 * max(seen.values()) + 0.4
 
         def mark(v, color, text):
@@ -128,15 +129,15 @@ class Rigor(WatchScene):
                                                                                                            LEFT)
         ill = note(r"illustrative: \ a JIT-compiled runtime \ (Part 15)", font_size=16).next_to(a1x, DOWN, buff=0.12)
         # right: our runs in order
-        lo, hi = 0.85, 0.98
-        ax2 = Axes(x_range=[0, N + 1, 5], y_range=[lo, hi, 0.05], x_length=5.4, y_length=3.2,
+        lo, hi, ticks, dec = ruled(TIMES, 3)
+        ax2 = Axes(x_range=[0, N + 1, 5], y_range=[lo, hi, ticks[1] - ticks[0]], x_length=5.4, y_length=3.2,
                    axis_config={"color": GREY_D, "include_numbers": False, "include_tip": False}).move_to([3.4, 0.2, 0])
         jd = VGroup(*[Dot(ax2.c2p(i, v), radius=0.05, color=DATA) for i, v in enumerate(TIMES, 1)])
         jl = VMobject(color=DATA, stroke_width=1.4).set_points_as_corners([d.get_center() for d in jd])
         xt2 = VGroup(*[label(rf"{v}", font_size=16, color=GREY_B).next_to(ax2.c2p(v, lo), DOWN, buff=0.1)
                        for v in (1, 10, 20, 30)])
-        yt2 = VGroup(*[label(rf"{v:.2f}", font_size=16, color=GREY_B).next_to(ax2.c2p(0, v), LEFT, buff=0.1)
-                       for v in (0.87, 0.92, 0.97)])
+        yt2 = VGroup(*[label(rf"{v:.{dec}f}", font_size=16, color=GREY_B).next_to(ax2.c2p(0, v), LEFT, buff=0.1)
+                       for v in ticks])
         a2x = label(r"run of the Job", font_size=17, color=GREY_A).next_to(xt2, DOWN, buff=0.1)
         a2y = label(r"seconds, \ measured here", font_size=17, color=GREY_A).next_to(ax2, UP, buff=0.12).align_to(
             yt2, LEFT)
@@ -170,7 +171,7 @@ class Rigor(WatchScene):
 
     def bootstrap(self):
         head = label(r"The bootstrap", font_size=36).to_edge(UP, buff=0.3)
-        lo, hi = 0.86, 0.97
+        lo, hi, ticks, dec = ruled(TIMES, 3)
         x0, x1 = -6.3, 0.2
         xp = lambda v: x0 + (v - lo) / (hi - lo) * (x1 - x0)  # noqa: E731
         ys, yr = 2.1, 0.75
@@ -178,8 +179,8 @@ class Rigor(WatchScene):
         line_r = Line([x0, yr, 0], [x1, yr, 0], color=GREY_C, stroke_width=1.2)
         ls = label(rf"our {N} runs", font_size=17, color=DATA).next_to(line_s, UP, buff=0.18).align_to(line_s, LEFT)
         lr = label(r"one resample", font_size=17, color=HEAD).next_to(line_r, DOWN, buff=0.1).align_to(line_r, LEFT)
-        st = VGroup(*[label(rf"{v:.2f}", font_size=16, color=GREY_B).next_to([xp(v), ys, 0], DOWN, buff=0.08)
-                      for v in (0.87, 0.92, 0.97)])
+        st = VGroup(*[label(rf"{v:.{dec}f}", font_size=16, color=GREY_B).next_to([xp(v), ys, 0], DOWN, buff=0.08)
+                      for v in ticks])
         sample = VGroup(*[Dot([xp(v), ys, 0], radius=0.06, color=DATA) for v in TIMES])
         rng = np.random.default_rng(1)
 
@@ -193,10 +194,10 @@ class Rigor(WatchScene):
                 g.add(Dot([xp(TIMES[i]), yr + 0.13 * k, 0], radius=0.05, color=HEAD))
             return g, float(TIMES[idx].mean())
         # the histogram of resampled means, on its own (narrower) scale
-        mlo, mhi = 0.885, 0.93
         hx0, hx1, hy0 = -6.3, 0.2, -2.55
-        hp = lambda v: hx0 + (v - mlo) / (mhi - mlo) * (hx1 - hx0)  # noqa: E731
         boots = TIMES[rng.integers(0, N, (4000, N))].mean(axis=1)
+        mlo, mhi, mticks, mdec = ruled(boots, 4)
+        hp = lambda v: hx0 + (v - mlo) / (mhi - mlo) * (hx1 - hx0)  # noqa: E731
         cnt, edges = np.histogram(boots, bins=36, range=(mlo, mhi))
         bw = (hx1 - hx0) / 36
         bars = VGroup(*[Rectangle(width=bw - 0.02, height=max(0.01, 1.9 * c / cnt.max()), stroke_width=0,
@@ -204,8 +205,8 @@ class Rigor(WatchScene):
                                                                               aligned_edge=DOWN)
                         for i, c in enumerate(cnt)])
         hbase = Line([hx0, hy0, 0], [hx1, hy0, 0], color=GREY_C, stroke_width=1.2)
-        ht = VGroup(*[label(rf"{v:.2f}", font_size=16, color=GREY_B).next_to([hp(v), hy0, 0], DOWN, buff=0.08)
-                      for v in (0.89, 0.90, 0.91, 0.92, 0.93)])
+        ht = VGroup(*[label(rf"{v:.{mdec}f}", font_size=16, color=GREY_B).next_to([hp(v), hy0, 0], DOWN, buff=0.08)
+                      for v in mticks])
         hl = label(r"mean of each resample", font_size=17, color=GREY_A).next_to(ht, DOWN, buff=0.06)
         clo, chi = T["ci_mean"]
         cil = VGroup(*[DashedLine([hp(v), hy0, 0], [hp(v), hy0 + 2.1, 0], color=YES, stroke_width=2.5)
@@ -260,13 +261,14 @@ class Rigor(WatchScene):
 
     def narrowing(self):
         head = label(r"More runs, \ narrower intervals", font_size=36).to_edge(UP, buff=0.3)
-        lo, hi = 0.86, 0.95
         k = len(NARROW)
-        ax = Axes(x_range=[0, k + 1, 1], y_range=[lo, hi, 0.01], x_length=6.0, y_length=4.4,
+        far = [TIMES.mean() + s_ * 1.96 * SD / np.sqrt(w["runs"]) for w in NARROW for s_ in (-1, 1)]
+        lo, hi, ticks, dec = ruled([*far, *[w[e] for w in NARROW for e in ("lo", "hi")]], 4, foot=0.12)
+        ax = Axes(x_range=[0, k + 1, 1], y_range=[lo, hi, ticks[1] - ticks[0]], x_length=6.0, y_length=4.4,
                   axis_config={"color": GREY_D, "include_numbers": False, "include_ticks": False,
                                "include_tip": False}).move_to([-3.3, -0.25, 0])
-        yt = VGroup(*[label(rf"{v:.2f}", font_size=16, color=GREY_B).next_to(ax.c2p(0, v), LEFT, buff=0.1)
-                      for v in (0.87, 0.89, 0.91, 0.93)])
+        yt = VGroup(*[label(rf"{v:.{dec}f}", font_size=16, color=GREY_B).next_to(ax.c2p(0, v), LEFT, buff=0.1)
+                      for v in ticks])
         yl = label(r"seconds", font_size=17, color=GREY_A).next_to(ax, UP, buff=0.1).align_to(yt, LEFT)
         xt = VGroup(*[label(rf"{w['runs']}", font_size=17, color=GREY_B).next_to(ax.c2p(i + 1, lo), DOWN, buff=0.1)
                       for i, w in enumerate(NARROW)])
@@ -277,7 +279,7 @@ class Rigor(WatchScene):
             dot = Dot(ax.c2p(i + 1, w["mean"]), radius=0.07, color=HEAD)
             bars.add(VGroup(seg, dot))
             wl.add(label(rf"{1000 * (w['hi'] - w['lo']):.0f} ms", font_size=16, color=YES).move_to(
-                ax.c2p(i + 1, lo + 0.004)))
+                ax.c2p(i + 1, lo + 0.045 * (hi - lo))))
         mean_all = float(TIMES.mean())
         pred = [(i + 1, 1.96 * SD / np.sqrt(w["runs"])) for i, w in enumerate(NARROW)]
         up = DashedVMobject(VMobject(stroke_width=2, color=GREY_A).set_points_as_corners(

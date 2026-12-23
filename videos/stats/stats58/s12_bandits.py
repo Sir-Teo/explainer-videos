@@ -34,21 +34,18 @@ class Bandits(LectureMixin, StatsScene):
         if heading.width > 12.5:
             heading.width = 12.5
         self.add(heading)
-        self.lad_voiceover(
-            (
+        board_section(self, [
+            ("pill_bottle vs vial", r"two treatments, \ patients one at a time"),
+            ("dice weights", r"treat by the chance that each is best"),
+            ("p10/5 > p10/9", r"half and half at first, \ then mostly the better one"),
+            ("cursor coins_up", r"it earns while it learns"),
+        ], narration=(
             "<bookmark mark='a'/> William Thompson, in 1933, asked how to allocate patients between two treatments "
             "when each patient's outcome is seen before the next arrives. <bookmark mark='b'/> His answer: give "
             "each treatment with the posterior probability that it is the better one. <bookmark mark='c'/> Early "
             'on, when little is known, that is close to half and half; as evidence accumulates, the better '
             "treatment gets more patients. <bookmark mark='d'/> Forgotten for decades, Thompson sampling is now the "
-            'workhorse of online experimentation, because it earns while it learns.'
-        ),
-            [(r"\text{Thompson (1933)}", r":", r"\text{allocate as the outcomes arrive}", 38),
-             (r"P(\text{give } k)", r"=", r"P(\text{arm } k \text{ is best} \mid \text{data so far})", 38),
-             (r"\text{early}", r":", r"\approx \text{balanced; \ later: \ mostly the better arm}", 38),
-             (r"\text{today}", r":", r"\text{the workhorse of adaptive experiments}", 38)],
-            [r"\emph{Biometrika} 25", r"probability matching", r"explore, \ then exploit", r"rediscovered"],
-            colors=[(1, BANDITC)])
+            'workhorse of online experimentation, because it earns while it learns.'))
 
     def how(self):
         heading = label('Exact Thompson versus finite-MC matching', font_size=30, color=WEALTHC).move_to([0, 3.35, 0])
@@ -153,8 +150,12 @@ class Bandits(LectureMixin, StatsScene):
         if heading.width > 12.5:
             heading.width = 12.5
         self.add(heading)
-        self.lad_voiceover(
-            (
+        board_section(self, [
+            ("two_paths target", r"choose a policy after the trial"),
+            ("piggy ? target", r"earning now is not the same as choosing well"),
+            ("$p_k(1-p_k)$", r"exploration sampling: \ spend where the doubt is"),
+            ("phone wheat", r"tried on six ways to reach farmers in India"),
+        ], narration=(
             "<bookmark mark='a'/> Some experiments aim to choose a policy after the trial rather than maximize "
             "rewards during it. <bookmark mark='b'/> Regret-oriented Thompson sampling still explores worse arms, "
             "but its allocation need not optimize final policy choice. <bookmark mark='c'/> Kasy and Sautmann "
@@ -162,14 +163,7 @@ class Bandits(LectureMixin, StatsScene):
             'minus that probability. Their asymptotic analysis concerns their policy-choice criterion and model. '
             "For two arms these products are equal, giving balanced allocation. <bookmark mark='d'/> They applied "
             'the method to six recruitment strategies for agricultural extension in India. This does not establish '
-            'universal optimality for every best-arm identification loss or finite horizon.'
-        ),
-            [(r"\text{goal}", r":", r"\text{choose a policy afterwards, \ not earn now}", 38),
-             (r"\text{Thompson}", r":", r"\text{too greedy for that}", 38),
-             (r"\text{exploration sampling}", r":", r"q_k \propto p_k(1 - p_k), \ p_k = P(k \text{ best})", 38),
-             (r"\text{result}", r":", r"\text{policy-choice asymptotics under stated model; \ field application}", 38)],
-            [r"a different loss", r"exploits too soon", r"Kasy \& Sautmann (2021)", r"\emph{Econometrica} 89"],
-            colors=[(2, BANDITC)])
+            'universal optimality for every best-arm identification loss or finite horizon.'))
 
     def tension(self):
         board_section(self, [

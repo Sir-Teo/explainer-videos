@@ -62,59 +62,54 @@ class OpenProblems(LectureMixin, StatsScene):
         self.clear_scene()
 
     def op_gaps(self):
-        self.lad_voiceover(
-            "<bookmark mark='a'/> Computational gaps are model-specific. <bookmark mark='b'/> For isotropic Gaussian means, information-theoretic contamination error is order epsilon. Strong or total-variation corruption has statistical-query and related restricted-model evidence for a larger efficient-error scale. Huber mixtures instead admit order-epsilon polynomial algorithms, including the 2023 almost-linear-time result. <bookmark mark='c'/> Sparse means, covariance estimation and mixtures have different gaps, assumptions and reductions. Restricted-model lower bounds are not unconditional lower bounds for every polynomial algorithm. <bookmark mark='d'/> Pinning down which gaps follow from standard complexity assumptions remains an active question.",
-            [(r"\text{problem 1}", r":", r"\text{statistical-computational gaps}", 40),
-             (r"\text{Gaussian mean}", r":", r"\text{Huber } O(\varepsilon);\ \text{strong corruption: SQ barrier}", 36),
-             (r"\text{harder problems}", r":", r"\text{gaps only in restricted models}", 40),
-             (r"\text{open}", r":", r"\text{which gaps are real}", 40)],
-            [r"computation as a resource", r"Diakonikolas, \ Kane \& Stewart (2017)", r"sparse, \ covariance, \ mixtures", r"Part 59's hard phase, \ again"],
-            colors=[(3, NAIVEC)])
+        board_section(self, [
+            ("trophy ? billing_clock", r"what is possible, \ and what is fast"),
+            ("bell stop_sign", r"even for a Gaussian mean, \ it depends on the attack"),
+            ("puzzle*3", r"sparse means, \ covariances, \ mixtures: \ other gaps"),
+            ("seal ?", r"which gaps are real?"),
+        ], narration=(
+            "<bookmark mark='a'/> Computational gaps are model-specific. <bookmark mark='b'/> For isotropic Gaussian means, information-theoretic contamination error is order epsilon. Strong or total-variation corruption has statistical-query and related restricted-model evidence for a larger efficient-error scale. Huber mixtures instead admit order-epsilon polynomial algorithms, including the 2023 almost-linear-time result. <bookmark mark='c'/> Sparse means, covariance estimation and mixtures have different gaps, assumptions and reductions. Restricted-model lower bounds are not unconditional lower bounds for every polynomial algorithm. <bookmark mark='d'/> Pinning down which gaps follow from standard complexity assumptions remains an active question."))
 
     def op_which(self):
-        self.lad_voiceover(
-            "<bookmark mark='a'/> Which shift happened? <bookmark mark='b'/> Unlabelled target covariates do not in general distinguish covariate shift, label shift and outcome-mechanism changes. These models impose different assumptions, which can overlap in special cases. <bookmark mark='c'/> Real shifts can combine several changes. ImageNetV2 alone does not identify which conditional mechanism changed. <bookmark mark='d'/> Identification and sharp risk bounds require a specified model, labels, multiple environments or other information; many formulations remain open.",
-            [(r"\text{problem 2}", r":", r"\text{identifying the kind of shift}", 40),
-             (r"\text{covariate vs label}", r":", r"\text{different, generally untestable without labels}", 40),
-             (r"\text{real shifts}", r":", r"\text{mixtures, \ plus a changed mechanism}", 40),
-             (r"\text{open}", r":", r"\text{identification, \ or sharp bounds}", 40)],
-            [r"the modelling question", r"chapters 5--6", r"the hook", r"Part 37's Manski bounds"],
-            colors=[(3, NAIVEC)])
+        board_section(self, [
+            ("swap ?", r"which kind of shift was it?"),
+            ("cloud ? cloud", r"without labels, \ many look the same"),
+            ("photo shuffle", r"real shifts mix several"),
+            ("puzzle key ?", r"pin it down, \ or bound the harm"),
+        ], narration=(
+            "<bookmark mark='a'/> Which shift happened? <bookmark mark='b'/> Unlabelled target covariates do not in general distinguish covariate shift, label shift and outcome-mechanism changes. These models impose different assumptions, which can overlap in special cases. <bookmark mark='c'/> Real shifts can combine several changes. ImageNetV2 alone does not identify which conditional mechanism changed. <bookmark mark='d'/> Identification and sharp risk bounds require a specified model, labels, multiple environments or other information; many formulations remain open."))
 
     def op_radius(self):
-        self.lad_voiceover(
-            "<bookmark mark='a'/> The uncertainty set is the essential modeling choice. <bookmark mark='b'/> A risk bound is useful only when the target is actually in that set. <bookmark mark='c'/> Ordinary random-split validation evaluates the same distribution and cannot certify protection from an arbitrary unseen shift. Environment-held-out validation and theoretically calibrated radii can still help under suitable assumptions. <bookmark mark='d'/> Learning useful future-environment sets from limited environments, domain knowledge or drift models remains an active problem.",
-            [(r"\text{problem 3}", r":", r"\text{choosing the uncertainty set}", 40),
-             (r"\text{radius}", r":", r"\text{usually a guess}", 40),
-             (r"\text{cross-validation}", r":", r"\text{validates the wrong distribution}", 40),
-             (r"\text{open}", r":", r"\text{sets learned from past environments}", 40)],
-            [r"DRO's weak point", r"chapter 7", r"a circularity", r"meta-distributional"],
-            colors=[(3, NAIVEC)])
+        board_section(self, [
+            ("target ?", r"how large a set?"),
+            ("target shield_check", r"it helps only if the truth is inside"),
+            ("repeat = repeat", r"cross-validation tests the same world"),
+            ("calendar > target", r"learn the set from past changes"),
+        ], narration=(
+            "<bookmark mark='a'/> The uncertainty set is the essential modeling choice. <bookmark mark='b'/> A risk bound is useful only when the target is actually in that set. <bookmark mark='c'/> Ordinary random-split validation evaluates the same distribution and cannot certify protection from an arbitrary unseen shift. Environment-held-out validation and theoretically calibrated radii can still help under suitable assumptions. <bookmark mark='d'/> Learning useful future-environment sets from limited environments, domain knowledge or drift models remains an active problem."))
 
     def op_deep(self):
-        self.lad_voiceover(
+        board_section(self, [
+            ("robot_head*3 world", r"robustness of large models"),
+            ("hospital photo world", r"WILDS: \ real shifts, \ and gaps that stay"),
+            ("scatter", r"accuracy there follows accuracy here, \ on a line"),
+            ("scatter ? rocket", r"why, \ and how to beat it?"),
+        ], narration=(
             "<bookmark mark='a'/> Problem four: robustness at scale. <bookmark mark='b'/> The WILDS benchmark of Pang Wei "
             "Koh and co-authors, in 2021, collected real shifts, across hospitals, cameras and countries, and found large "
             "gaps between in-distribution and out-of-distribution accuracy that no method closed. <bookmark mark='c'/> One "
             "regularity, found by John Miller and co-authors that year: across many models, out-of-distribution accuracy is "
             "close to a linear function of in-distribution accuracy, on a probit scale. <bookmark mark='d'/> A theory of "
-            "why, and of which training choices move models off that line, is open, and is Part sixty-four's question.",
-            [(r"\text{problem 4}", r":", r"\text{robustness of large models}", 40),
-             (r"\text{WILDS}", r":", r"\text{real shifts, \ persistent gaps}", 40),
-             (r"\text{accuracy on the line}", r":", r"\Phi^{-1}(\text{OOD}) \approx a + b\,\Phi^{-1}(\text{ID})", 40),
-             (r"\text{open}", r":", r"\text{why, \ and how to beat the line}", 40)],
-            [r"beyond linear models", r"Koh et al. (2021)", r"Miller et al. (2021)", r"Part 64"],
-            colors=[(3, NAIVEC)])
+            "why, and of which training choices move models off that line, is open, and is Part sixty-four's question."))
 
     def op_inference(self):
-        self.lad_voiceover(
-            "<bookmark mark='a'/> Inference under shift needs more than point estimation. <bookmark mark='b'/> Our low-dimensional example includes ratio-fit and reference-sample uncertainty, but its observed coverage is a finite Monte Carlo result under a correctly specified logistic ratio. It is not a guarantee for arbitrary estimated weights. <bookmark mark='c'/> Doubly robust estimation, balance and weighted conformal each require their own support, fitting and error-rate assumptions. <bookmark mark='d'/> Honest inference in high dimensions and under weak overlap requires careful formulation of the estimand and what can be identified.",
-            [(r"\text{problem 5}", r":", r"\text{inference under shift}", 40),
-             (r"\text{high dimensions}", r":", r"\text{extreme weights, \ small } n_{\text{eff}}", 40),
-             (r"\text{partial tools}", r":", r"\text{doubly robust, \ balancing, \ conformal}", 40),
-             (r"\text{open}", r":", r"\text{honest intervals with weak overlap}", 40)],
-            [r"beyond point predictions", r"chapter 5's price", r"Parts 41 and 57", r"Part 62's overlap problem"],
-            colors=[(3, NAIVEC)])
+        board_section(self, [
+            ("intervals ? swap", r"honest intervals after a shift"),
+            ("weights outlier", r"in many dimensions a few weights take over"),
+            ("wrench*3", r"partial tools: \ doubly robust, \ balance, \ conformal"),
+            ("venn ?", r"the hard case: \ hardly any overlap"),
+        ], narration=(
+            "<bookmark mark='a'/> Inference under shift needs more than point estimation. <bookmark mark='b'/> Our low-dimensional example includes ratio-fit and reference-sample uncertainty, but its observed coverage is a finite Monte Carlo result under a correctly specified logistic ratio. It is not a guarantee for arbitrary estimated weights. <bookmark mark='c'/> Doubly robust estimation, balance and weighted conformal each require their own support, fitting and error-rate assumptions. <bookmark mark='d'/> Honest inference in high dimensions and under weak overlap requires careful formulation of the estimand and what can be identified."))
 
     def problems(self):
         board_section(self, [

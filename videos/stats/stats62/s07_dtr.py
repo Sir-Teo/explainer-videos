@@ -1,7 +1,7 @@
 from __future__ import annotations
 
-import numpy as np
 
+from explainer.boards import board_section
 from videos.stats.stats62.common import *  # noqa: F403
 
 
@@ -100,36 +100,33 @@ class Regimes(LectureMixin, StatsScene):
         self.clear_scene()
 
     def smart(self):
-        self.lad_voiceover(
-            "<bookmark mark='a'/> Sequential multiple-assignment randomized trials randomize treatments at specified decision points. <bookmark mark='b'/> Designs may re-randomize nonresponders, responders or other eligible subgroups according to their protocol. <bookmark mark='c'/> Randomization supplies sequential exchangeability for the assigned decisions; consistency, sufficient treatment support and handling of loss to follow-up still matter. <bookmark mark='d'/> Such trials study adaptive interventions in many areas. Observational emulation can complement them when waiting for a trial is impractical, but does not inherit randomization automatically.",
-            [(r"\text{SMART}", r":", r"\text{randomize, \ then re-randomize non-responders}", 40),
-             (r"\text{embedded regimes}", r":", r"\text{compared on randomized data}", 40),
-             (r"\text{exchangeability}", r":", r"\text{exchangeability by design}", 40),
-             (r"\text{uses}", r":", r"\text{depression, \ autism, \ smoking, \ addiction}", 40)],
-            [r"Murphy (2005)", r"sequential randomization", r"the design does the work", r"applied widely"],
-            colors=[(2, IDC)])
+        board_section(self, [
+            ("dice > dice", r"randomize, \ then randomize again"),
+            ("two_paths dice", r"those who did not respond, \ or who did"),
+            ("shield_check calendar", r"fair by design at every step"),
+            ("brain cigarette_pack", r"depression, \ autism, \ smoking, \ addiction"),
+        ], narration=(
+            "<bookmark mark='a'/> Sequential multiple-assignment randomized trials randomize treatments at specified decision points. <bookmark mark='b'/> Designs may re-randomize nonresponders, responders or other eligible subgroups according to their protocol. <bookmark mark='c'/> Randomization supplies sequential exchangeability for the assigned decisions; consistency, sufficient treatment support and handling of loss to follow-up still matter. <bookmark mark='d'/> Such trials study adaptive interventions in many areas. Observational emulation can complement them when waiting for a trial is impractical, but does not inherit randomization automatically."))
 
     def emulation(self):
-        self.lad_voiceover(
+        board_section(self, [
+            ("target clipboard", r"the trial you would have run"),
+            ("clipboard book", r"write down its plan"),
+            ("clock calendar", r"same start line for everyone"),
+            ("!hourglass clock", r"and no one is counted immortal"),
+        ], narration=(
             "<bookmark mark='a'/> The HIV-CAUSAL analysis is now the model for target-trial emulation, Miguel Hernán and "
             "Robins's framework. <bookmark mark='b'/> Write down the protocol of the trial one would run: eligibility, "
             "regimes, start of follow-up, outcome. <bookmark mark='c'/> Then mimic it with observational data, aligning "
             "time zero for every regime so that no one's survival is counted before they could be classified. <bookmark "
             "mark='d'/> Many famous observational failures, such as early hormone-therapy studies, were partly failures of "
-            "time zero, and emulation removes that error by construction.",
-            [(r"\text{target trial}", r":", r"\text{the protocol one would run}", 40),
-             (r"\text{emulate}", r":", r"\text{same eligibility, \ regimes, \ time zero}", 40),
-             (r"\text{time zero}", r":", r"\text{aligned for every regime}", 40),
-             (r"\text{removes}", r":", r"\text{immortal-time bias}", 40)],
-            [r"Hern\'an \& Robins (2016)", r"Part 36's target trials", r"cloning", r"the hormone-therapy lesson"],
-            colors=[(2, IDC)])
+            "time zero, and emulation removes that error by construction."))
 
     def gest(self):
-        self.lad_voiceover(
-            "<bookmark mark='a'/> Q-learning models conditional outcome levels as well as treatment contrasts. <bookmark mark='b'/> Structural nested models instead parameterize the treatment blip. Specific g-estimation procedures can be robust to some nuisance misspecification when the blip model and the required treatment or outcome nuisance are correct. <bookmark mark='c'/> A-learning similarly focuses on action advantages. <bookmark mark='d'/> Known randomization probabilities help with nuisance robustness, but do not protect a wrong blip model or an incorrectly specified treatment history.",
-            [(r"\text{Q-learning}", r":", r"\text{models the outcome}", 40),
-             (r"\text{g-estimation}", r":", r"\text{models only the blip } \gamma(h, a)", 40),
-             (r"\text{A-learning}", r":", r"\text{the advantage of each action}", 40),
-             (r"\text{robust}", r":", r"\text{known propensities, \ wrong outcome model}", 40)],
-            [r"a strong demand", r"Robins (2004)", r"Murphy (2003)", r"SMARTs help"],
-            colors=[(1, IDC)])
+        board_section(self, [
+            ("crystal two_paths", r"Q-learning models the whole outcome"),
+            ("magnifier spike", r"g-estimation models only what treatment adds"),
+            ("scales two_paths", r"A-learning: \ how much better is each action?"),
+            ("dice shield_check", r"known odds help; \ a wrong contrast still hurts"),
+        ], narration=(
+            "<bookmark mark='a'/> Q-learning models conditional outcome levels as well as treatment contrasts. <bookmark mark='b'/> Structural nested models instead parameterize the treatment blip. Specific g-estimation procedures can be robust to some nuisance misspecification when the blip model and the required treatment or outcome nuisance are correct. <bookmark mark='c'/> A-learning similarly focuses on action advantages. <bookmark mark='d'/> Known randomization probabilities help with nuisance robustness, but do not protect a wrong blip model or an incorrectly specified treatment history."))

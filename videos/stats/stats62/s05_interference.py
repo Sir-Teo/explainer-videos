@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer.boards import board_section
 from videos.stats.stats62.common import *  # noqa: F403
 
 
@@ -100,62 +101,58 @@ class Interference(LectureMixin, StatsScene):
         self.clear_scene()
 
     def designs(self):
-        self.lad_voiceover(
+        board_section(self, [
+            ("hubs dice", r"design the trial to catch the spillovers"),
+            ("house*4", r"treat whole communities"),
+            ("p10/3 p10/8", r"vary the share treated from place to place"),
+            ("shop swap", r"markets: \ switch it on and off"),
+        ], narration=(
             "<bookmark mark='a'/> The design can be chosen to target the spillovers. <bookmark mark='b'/> Cluster "
             "randomization, treating whole communities, makes the treat-everyone condition common, so the total effect "
             "becomes estimable: Johan Ugander and co-authors' graph cluster randomization, in 2013. <bookmark mark='c'/> "
             "Saturation designs randomize the fraction treated in each group, separating direct from spillover effects "
             "at several doses. <bookmark mark='d'/> In online marketplaces, where buyers and sellers interact, two-sided "
-            "and switchback designs are now standard practice.",
-            [(r"\text{cluster}", r":", r"\text{treat whole communities}", 40),
-             (r"\text{graph clusters}", r":", r"\text{Ugander et al. (2013)}", 40),
-             (r"\text{saturation}", r":", r"\text{randomize the fraction treated}", 40),
-             (r"\text{marketplaces}", r":", r"\text{two-sided, \ switchback designs}", 40)],
-            [r"design, \ not analysis", r"total effects", r"Baird et al. (2018)", r"Part 64's experiments"],
-            colors=[(1, IDC)])
+            "and switchback designs are now standard practice."))
 
     def dependence(self):
-        self.lad_voiceover(
+        board_section(self, [
+            ("hubs intervals", r"the network makes outcomes move together"),
+            ("<> ruler", r"so take a cautious variance"),
+            ("wave pin", r"influence that fades with distance is enough"),
+            ("hubs ?", r"with no experiment, \ it is open"),
+        ], narration=(
             "<bookmark mark='a'/> Inference is harder too. <bookmark mark='b'/> Outcomes are dependent through the network, "
             "so the variance of the Hájek estimator is not the independent formula. Aronow and Samii give conservative "
             "variance bounds. <bookmark mark='c'/> And the exposure mapping might be wrong: Michael Leung showed in 2022 "
             "that with approximate neighbourhood interference, where influence decays with distance, the estimators remain "
             "consistent and asymptotically normal. <bookmark mark='d'/> For observational network data, with no design to "
-            "lean on, identification needs strong assumptions about who influences whom and why: an open area.",
-            [(r"\text{dependence}", r":", r"\text{outcomes linked through the network}", 40),
-             (r"\text{variance}", r":", r"\text{conservative bounds}", 40),
-             (r"\text{misspecified exposure}", r":", r"\text{approximate neighbourhood interference}", 38),
-             (r"\text{observational}", r":", r"\text{open}", 40)],
-            [r"not independent", r"Aronow \& Samii", r"Leung (2022)", r"chapter 10"],
-            colors=[(2, IDC), (3, NAIVEC)])
+            "lean on, identification needs strong assumptions about who influences whom and why: an open area."))
 
     def vaccines(self):
-        self.lad_voiceover(
+        board_section(self, [
+            ("syringe book", r"vaccine trials gave us the words"),
+            ("syringe shield_check", r"direct: \ the vaccinated. \ indirect: \ those around them"),
+            ("house dice", r"first the community, \ then the person"),
+            ("p10/7 shield_check", r"herd immunity is a spillover"),
+        ], narration=(
             "<bookmark mark='a'/> Vaccine trials gave the vocabulary. <bookmark mark='b'/> M. Elizabeth Halloran and Claudio "
             "Struchiner distinguished, in 1991 and 1995, the direct effect of a vaccine on the vaccinated, the indirect "
             "effect on the unvaccinated around them, and the total and overall effects. <bookmark mark='c'/> Michael Hudgens "
             "and Halloran's two-stage randomization, Part thirty-five's design, randomizes communities to coverage levels, "
             "then individuals within them. <bookmark mark='d'/> Herd immunity is an indirect effect: in a cholera vaccine "
             "trial in Bangladesh, the unvaccinated in high-coverage neighbourhoods were protected too, as John Ali and "
-            "co-authors reported in 2005.",
-            [(r"\text{direct}", r":", r"\text{on the vaccinated}", 40),
-             (r"\text{indirect}", r":", r"\text{on those around them}", 40),
-             (r"\text{two-stage}", r":", r"\text{coverage, \ then individuals}", 40),
-             (r"\text{herd immunity}", r":", r"\text{an indirect effect}", 40)],
-            [r"Halloran \& Struchiner (1991, 1995)", r"spillover", r"Hudgens \& Halloran (2008)", r"Ali et al. (2005)"],
-            colors=[(3, IDC)])
+            "co-authors reported in 2005."))
 
     def versions(self):
-        self.lad_voiceover(
+        board_section(self, [
+            ("pill_bottle ? pill_bottle", r"one treatment, \ or several versions?"),
+            ("vial syringe", r"one dose or another, \ one surgeon or another"),
+            ("pie ?", r"the average depends on the mix"),
+            ("clipboard pin", r"say exactly what the treatment is"),
+        ], narration=(
             "<bookmark mark='a'/> SUTVA has a second half, often forgotten: no hidden versions of treatment. <bookmark "
             "mark='b'/> Treatment with a drug means one dose, one schedule; treatment with surgery means one surgeon's "
             "skill or another's. <bookmark mark='c'/> If versions differ in effect, the average effect is an average over "
             "whatever mix of versions the data contain, and changes when the mix does. <bookmark mark='d'/> Defining the "
             "intervention precisely, as a target trial would, is the remedy, and it is a modelling decision, not a "
-            "statistical one.",
-            [(r"\text{second half}", r":", r"\text{no hidden versions of treatment}", 40),
-             (r"\text{examples}", r":", r"\text{doses, \ schedules, \ surgeons}", 40),
-             (r"\text{else}", r":", r"\text{the effect of the observed mix}", 40),
-             (r"\text{remedy}", r":", r"\text{define the intervention}", 40)],
-            [r"Rubin (1980)", r"versions", r"mix-dependent", r"Hern\'an's well-defined interventions"],
-            colors=[(2, NAIVEC)])
+            "statistical one."))

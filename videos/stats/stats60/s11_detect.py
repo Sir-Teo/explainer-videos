@@ -26,19 +26,18 @@ class Detect(LectureMixin, StatsScene):
         self.answer()
 
     def question(self):
-        self.lad_voiceover(
+        board_section(self, [
+            ("bell ? bell_shift", r"has anything changed?"),
+            ("km_steps", r"in one dimension, \ Kolmogorov--Smirnov"),
+            ("cloud ? cloud", r"in many, \ compare whole clouds"),
+            ("bell or robot_head", r"a kernel, \ or a classifier that tells them apart"),
+        ], narration=(
             "<bookmark mark='a'/> Every correction in this part needs to know that a shift happened. Detecting it is a "
             "two-sample test: are the training covariates and the deployment covariates from the same distribution? "
             "<bookmark mark='b'/> In one dimension, Part sixteen's Kolmogorov–Smirnov test answers. <bookmark mark='c'/> In "
             "many, a test must compare whole distributions without estimating their densities. <bookmark mark='d'/> Two "
             "modern answers: compare the distributions' embeddings in a kernel's feature space, or ask whether a classifier "
-            "can tell them apart.",
-            [(r"H_0", r":", r"P_{\text{train}}(x) = P_{\text{deploy}}(x)", 40),
-             (r"\text{one dimension}", r":", r"\text{Kolmogorov--Smirnov}", 40),
-             (r"\text{many}", r":", r"\text{no density estimates}", 40),
-             (r"\text{two answers}", r":", r"\text{kernel embeddings; \ classifiers}", 40)],
-            [r"a two-sample problem", r"Part 16", r"the curse of dimension", r"this chapter"],
-            colors=[(3, FIXC)])
+            "can tell them apart."))
 
     def mmd(self):
         self.lad_voiceover(
@@ -95,14 +94,13 @@ class Detect(LectureMixin, StatsScene):
             colors=[(2, NAIVEC), (3, FIXC)])
 
     def harmful(self):
-        self.lad_voiceover(
-            "<bookmark mark='a'/> Detectable covariate change need not increase predictive risk, and a fixed classifier or non-characteristic feature map may miss some changes entirely. <bookmark mark='b'/> Failing Loudly compares detection representations and methods; low-dimensional model outputs often helped on its evaluated shifts, not uniformly on every alternative. <bookmark mark='c'/> Risk increase is a separate, task-relevant null. It usually needs outcome feedback or additional assumptions. <bookmark mark='d'/> Sequential risk monitoring can use anytime-valid methods under the stated bounded-loss or conditional assumptions, with uncertainty in the reference risk accounted for.",
-            [(r"\text{any shift}", r":", r"\text{detectability and harmfulness are different}", 40),
-             (r"\text{test outputs}", r":", r"\text{outputs can improve power on some shifts}", 40),
-             (r"\text{better}", r":", r"H_0: \ R_{\text{deploy}} \le R_{\text{train}} + \epsilon", 40),
-             (r"\text{sequentially}", r":", r"\text{anytime-valid risk monitoring}", 40)],
-            [r"significance is not importance", r"Rabanser et al. (2019)", r"the harmful-shift test", r"Podkopaev \& Ramdas (2022)"],
-            colors=[(2, FIXC)])
+        board_section(self, [
+            ("bell_shift /= crash", r"a change need not do harm"),
+            ("gauge_face magnifier", r"watching the model's outputs often helps"),
+            ("growth_line stop_sign", r"better: \ has the risk gone up?"),
+            ("clock shield_check", r"and keep checking, \ safely, \ as data arrive"),
+        ], narration=(
+            "<bookmark mark='a'/> Detectable covariate change need not increase predictive risk, and a fixed classifier or non-characteristic feature map may miss some changes entirely. <bookmark mark='b'/> Failing Loudly compares detection representations and methods; low-dimensional model outputs often helped on its evaluated shifts, not uniformly on every alternative. <bookmark mark='c'/> Risk increase is a separate, task-relevant null. It usually needs outcome feedback or additional assumptions. <bookmark mark='d'/> Sequential risk monitoring can use anytime-valid methods under the stated bounded-loss or conditional assumptions, with uncertainty in the reference risk accounted for."))
 
     def monitor(self):
         board_section(self, [

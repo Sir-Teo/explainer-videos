@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer.boards import board_section
 from videos.stats.stats63.common import *  # noqa: F403
 
 
@@ -142,11 +143,10 @@ class Criteria(LectureMixin, StatsScene):
         self.clear_scene()
 
     def pairs(self):
-        self.lad_voiceover(
-            "<bookmark mark='a'/> Before COMPAS, a general fact: the criteria conflict in pairs. <bookmark mark='b'/> Independence and sufficiency cannot both hold if the group and the outcome are dependent, because a calibrated score must then track the different base rates. <bookmark mark='c'/> Independence and separation cannot both hold for a binary score when the base rates differ, unless the score is useless, independent of the outcome. <bookmark mark='d'/> And separation and sufficiency cannot both hold when the base rates differ, unless the outcome is recoverable from the score, including a perfectly inverted binary score. This full sufficiency statement is stronger than equality of positive predictive value alone. That last one is the COMPAS dispute, and the next chapter proves it with one line of algebra.",
-            [(r"\text{independence + sufficiency}", r":", r"\text{need } A \perp Y", 40),
-             (r"\text{independence + separation}", r":", r"\text{need a useless score}", 40),
-             (r"\text{separation + sufficiency}", r":", r"\text{need equal base rates, \ or perfection}", 40),
-             (r"\text{COMPAS}", r":", r"\text{the third conflict}", 40)],
-            [r"base rates", r"binary $R$", r"chapter 9", r"the dispute"],
-            colors=[(2, BADC)])
+        board_section(self, [
+            ("two_squares ?", r"the criteria clash in pairs"),
+            ("scales vs target", r"equal scores, \ or honest scores"),
+            ("scales vs !clipboard", r"equal scores, \ or equal errors"),
+            ("target vs !clipboard", r"honest scores, \ or equal errors"),
+        ], narration=(
+            "<bookmark mark='a'/> Before COMPAS, a general fact: the criteria conflict in pairs. <bookmark mark='b'/> Independence and sufficiency cannot both hold if the group and the outcome are dependent, because a calibrated score must then track the different base rates. <bookmark mark='c'/> Independence and separation cannot both hold for a binary score when the base rates differ, unless the score is useless, independent of the outcome. <bookmark mark='d'/> And separation and sufficiency cannot both hold when the base rates differ, unless the outcome is recoverable from the score, including a perfectly inverted binary score. This full sufficiency statement is stronger than equality of positive predictive value alone. That last one is the COMPAS dispute, and the next chapter proves it with one line of algebra."))

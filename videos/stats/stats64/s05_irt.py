@@ -1,7 +1,7 @@
 from __future__ import annotations
 
-import numpy as np
 
+from explainer.boards import board_section
 from videos.stats.stats64.common import *  # noqa: F403
 
 
@@ -109,31 +109,29 @@ class IRT(LectureMixin, StatsScene):
             colors=[(1, HONC)])
 
     def tiny(self):
-        self.lad_voiceover(
+        board_section(self, [
+            ("clipboard > pin", r"the same idea on real benchmarks"),
+            ("item_curves", r"fitted to hundreds of models' answers"),
+            ("100 = $14{,}000$", r"a hundred good questions do the work"),
+            ("plateau rocket", r"and it shows when a test is used up"),
+        ], narration=(
             "<bookmark mark='a'/> The same idea on real benchmarks. <bookmark mark='b'/> Felipe Maia Polo and colleagues' "
             "tinyBenchmarks, in 2024, fitted item response models to the published answers of hundreds of language models. "
             "<bookmark mark='c'/> They found that a hundred curated questions estimate a model's accuracy on the fourteen "
             "thousand of MMLU, a standard knowledge benchmark, with an average error under two points. <bookmark mark='d'/> "
             "The fitted abilities also show what a benchmark measures, and when a benchmark is saturated: when the best "
-            "models' abilities sit beyond nearly every question's difficulty.",
-            [(r"\text{tinyBenchmarks}", r":", r"\text{IRT on published model answers}", 40),
-             (r"\text{MMLU}", r":", r"14{,}000 \to 100 \ \text{questions}", 40),
-             (r"\text{error}", r":", r"\text{under 2 points on average}", 40),
-             (r"\text{saturation}", r":", r"\text{abilities beyond the items}", 40)],
-            [r"Maia Polo et al. (2024)", r"curated anchors", r"their report", r"a benchmark's lifetime"],
-            colors=[(2, HONC)])
+            "models' abilities sit beyond nearly every question's difficulty."))
 
     def cautions(self):
-        self.lad_voiceover(
+        board_section(self, [
+            ("ruler ?", r"two cautions"),
+            ("code_page vs book", r"a model has more than one ability"),
+            ("robot_head ? robot_head", r"a new kind of model may not fit the scale"),
+            ("magnifier clipboard", r"so check against the full test now and then"),
+        ], narration=(
             "<bookmark mark='a'/> Two cautions. <bookmark mark='b'/> The model assumes one ability. Language models have "
             "many, and a model strong at code and weak at history breaks a one-dimensional scale; multidimensional item "
             "response theory, Part thirty-one's factor analysis with logistic links, is the remedy. <bookmark mark='c'/> And "
             "the item parameters were learned from past models. A new kind of model, unlike any in the calibration set, is "
             "Part sixty's distribution shift. <bookmark mark='d'/> Check the small-sample estimate against the full benchmark "
-            "now and then.",
-            [(r"\text{one ability}", r":", r"\text{too simple}", 40),
-             (r"\text{remedy}", r":", r"\text{multidimensional IRT}", 40),
-             (r"\text{new kinds of model}", r":", r"\text{distribution shift}", 40),
-             (r"\text{so}", r":", r"\text{audit with the full benchmark}", 40)],
-            [r"many skills", r"Part 31", r"Part 60", r"a check"],
-            colors=[(0, NAIVEC)])
+            "now and then."))

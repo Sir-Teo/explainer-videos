@@ -130,7 +130,12 @@ class Impossibility(LectureMixin, StatsScene):
             colors=[(2, BADC)])
 
     def thresholds(self):
-        self.lad_voiceover(
+        board_section(self, [
+            ("scales ?", r"something has to give"),
+            ("barrier vs door", r"detain or release: \ each mistake has a cost"),
+            ("barrier scales", r"one line for all is cheapest"),
+            ("steps scales", r"equal errors may need two lines"),
+        ], narration=(
             "<bookmark mark='a'/> So something must give, and the statistics can say what each choice costs. <bookmark "
             "mark='b'/> Sam Corbett-Davies, Emma Pierson, Avi Feller, Sharad Goel and Aziz Huq framed it in 2017 as Part "
             "forty-five's decision theory: detaining someone has a cost, releasing someone who reoffends has another. "
@@ -138,29 +143,22 @@ class Impossibility(LectureMixin, StatsScene):
             "risk, the same for everyone, under group-invariant classification costs. Different base rates alone do not force this particular threshold to violate equalized odds; the full score and operating point matter. <bookmark mark='d'/> "
             "Equalizing false positive rates instead can require group-dependent or randomized thresholds, detaining some "
             "lower-risk people of one group or releasing some higher-risk people of another. Each option is a value "
-            "judgement; the arithmetic makes the trade explicit.",
-            [(r"\text{decision theory}", r":", r"\text{costs of detaining and releasing}", 40),
-             (r"\text{optimal}", r":", r"\text{one threshold on calibrated risk}", 40),
-             (r"\text{consequence}", r":", r"\text{unequal error rates}", 40),
-             (r"\text{equal FPR}", r":", r"\text{group-specific thresholds}", 40)],
-            [r"Corbett-Davies et al. (2017)", r"Part 45", r"separation fails", r"a value judgement"],
-            colors=[(1, S.ACCENT)])
+            "judgement; the arithmetic makes the trade explicit."))
 
     def label_(self):
-        self.lad_voiceover(
+        board_section(self, [
+            ("clipboard ?", r"what does the score predict?"),
+            ("lock /= person", r"rearrest is not reoffending"),
+            ("megaphone*3 house", r"more patrols, \ more arrests, \ same behaviour"),
+            ("causal_graph ?", r"the data alone cannot show it"),
+        ], narration=(
             "<bookmark mark='a'/> And a statistician's caution about the outcome itself. <bookmark mark='b'/> Y is "
             "rearrest, not reoffending. Arrest depends on where police patrol and whom they stop. <bookmark mark='c'/> If "
             "one group is policed more heavily, its members are rearrested more often for the same behaviour, and a score "
             "calibrated to rearrest is calibrated to the policing, not to the conduct. <bookmark mark='d'/> That is Part "
             "forty-one's differential measurement error, in the outcome. Every criterion in this chapter inherits it, and no "
             "criterion computed from the data alone can detect it. Chapter eleven needs a causal model for exactly this "
-            "reason.",
-            [(r"Y", r"=", r"\text{rearrest, \ not reoffending}", 40),
-             (r"\text{arrests}", r":", r"\text{depend on policing}", 40),
-             (r"\text{calibration to}", r":", r"\text{a biased label}", 40),
-             (r"\text{the fix}", r":", r"\text{a model of the measurement}", 40)],
-            [r"the outcome", r"the measurement", r"bias inherited", r"Part 41; \ chapter 11"],
-            colors=[(0, BADC)])
+            "reason."))
 
     def choice(self):
         board_section(self, [

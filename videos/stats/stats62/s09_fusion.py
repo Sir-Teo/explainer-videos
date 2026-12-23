@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer.boards import board_section
 from videos.stats.stats62.common import *  # noqa: F403
 
 
@@ -26,18 +27,17 @@ class Fusion(LectureMixin, StatsScene):
         self.answer()
 
     def problem(self):
-        self.lad_voiceover(
+        board_section(self, [
+            ("clipboard p10/3", r"a trial speaks for those it enrolled"),
+            ("p5 ? p10", r"the young and the nearby, \ or everyone?"),
+            ("truck world", r"can the effect be carried over?"),
+            ("weights book", r"Part 35 weighed; \ here is when it works"),
+        ], narration=(
             "<bookmark mark='a'/> A trial answers its question for the people it enrolled. Trials enrol the young, the "
             "healthy, the nearby. <bookmark mark='b'/> If the effect varies with age, the trial's average effect is not the "
             "target population's. <bookmark mark='c'/> Elias Bareinboim and Judea Pearl formalized when an effect can be "
             "carried across, transportability, in a series of papers culminating in 2016. <bookmark mark='d'/> Part "
-            "thirty-five gave the inverse-odds estimator; this chapter gives the conditions and their graph.",
-            [(r"\text{trial}", r":", r"\text{its own population}", 40),
-             (r"\text{if}", r":", r"\tau(x) \text{ varies and } P_{\text{trial}}(x) \ne P_{\text{target}}(x)", 40),
-             (r"\text{transportability}", r":", r"\text{Bareinboim \& Pearl (2016)}", 40),
-             (r"\text{estimator}", r":", r"\text{Part 35's inverse odds}", 40)],
-            [r"external validity", r"effect modification", r"selection diagrams", r"Westreich et al.; \ Dahabreh et al."],
-            colors=[(1, NAIVEC)])
+            "thirty-five gave the inverse-odds estimator; this chapter gives the conditions and their graph."))
 
     def selection(self):
         self.lad_voiceover(
@@ -99,51 +99,47 @@ class Fusion(LectureMixin, StatsScene):
         self.clear_scene()
 
     def fusion(self):
-        self.lad_voiceover(
+        board_section(self, [
+            ("puzzle two_docs", r"join several partial studies"),
+            ("dice + crowd_dots", r"a small fair trial, \ a large biased record"),
+            ("causal_graph key", r"the graphs say which mixes work"),
+            ("lock two_docs", r"no shared records: \ join the summaries"),
+        ], narration=(
             "<bookmark mark='a'/> Data fusion goes further: combine several studies, each partial. <bookmark mark='b'/> A "
             "small trial and a large observational study can be combined so the trial corrects the observational study's "
             "confounding, and the observational study extends the trial's reach: Kallus, Puli and Shalit, and others. "
             "<bookmark mark='c'/> Bareinboim and Pearl's do-calculus for fusion decides, from a set of selection diagrams, "
             "which combinations identify the target effect. <bookmark mark='d'/> Part sixty-three's privacy constraints add "
-            "a twist: studies that cannot share individual records must be fused from summaries.",
-            [(r"\text{fusion}", r":", r"\text{several partial studies}", 40),
-             (r"\text{trial + observational}", r":", r"\text{each corrects the other}", 40),
-             (r"\text{decision}", r":", r"\text{do-calculus with selection diagrams}", 40),
-             (r"\text{privacy}", r":", r"\text{fuse from summaries}", 40)],
-            [r"the general problem", r"Kallus, \ Puli \& Shalit (2018)", r"Bareinboim \& Pearl (2016)", r"Part 63"],
-            colors=[(2, IDC)])
+            "a twist: studies that cannot share individual records must be fused from summaries."))
 
     def limits(self):
-        self.lad_voiceover(
-            "<bookmark mark='a'/> Transport requires a clearly specified target and assumptions connecting it to the study. <bookmark mark='b'/> Without target-support coverage in the trial, reweighting cannot identify the missing response surface without extrapolation assumptions. <bookmark mark='c'/> Measured covariates must suffice for the required conditional effect invariance. An unmeasured modifier need not bias transport if its relevant distribution does not differ after conditioning; it is not necessary to measure every conceivable modifier. <bookmark mark='d'/> Sensitivity analyses can study violations within a specified model, rather than making transport assumption-free.",
-            [(r"\text{overlap}", r":", r"\text{or extrapolation}", 40),
-             (r"\text{sufficient modifiers for population differences}", r":", r"\text{measured in both samples}", 40),
-             (r"\text{else}", r":", r"\text{biased, \ like a hidden confounder}", 40),
-             (r"\text{remedy}", r":", r"\text{sensitivity bounds}", 40)],
-            [r"Part 60", r"the transport assumption", r"untestable", r"chapter 2"],
-            colors=[(2, NAIVEC)])
+        board_section(self, [
+            ("target ? clipboard", r"carried where, \ and on what grounds?"),
+            ("venn !person", r"nobody like them in the trial: \ a guess"),
+            ("latent swap", r"a hidden difference spoils it, \ if it differs"),
+            ("logistic shield_check", r"say how wrong you could be"),
+        ], narration=(
+            "<bookmark mark='a'/> Transport requires a clearly specified target and assumptions connecting it to the study. <bookmark mark='b'/> Without target-support coverage in the trial, reweighting cannot identify the missing response surface without extrapolation assumptions. <bookmark mark='c'/> Measured covariates must suffice for the required conditional effect invariance. An unmeasured modifier need not bias transport if its relevant distribution does not differ after conditioning; it is not necessary to measure every conceivable modifier. <bookmark mark='d'/> Sensitivity analyses can study violations within a specified model, rather than making transport assumption-free."))
 
     def meta(self):
-        self.lad_voiceover(
+        board_section(self, [
+            ("forest", r"the oldest way to join studies"),
+            ("bell scatter", r"each study's effect, \ a draw"),
+            ("p5 ? p10", r"they differ because the people differ"),
+            ("target forest", r"carry each to one target, \ then combine"),
+        ], narration=(
             "<bookmark mark='a'/> Meta-analysis is the oldest form of fusion. <bookmark mark='b'/> Part twenty-five's "
             "random-effects model treats each study's effect as a draw from a distribution, and estimates its mean and "
             "spread. <bookmark mark='c'/> Transportability adds a reason for the spread: studies enrol different people, so "
             "their effects differ by their covariate mix. <bookmark mark='d'/> Transporting each study to a common target "
             "population before combining, as Dahabreh and co-authors propose, separates genuine effect heterogeneity from "
-            "differences in who was studied.",
-            [(r"\text{meta-analysis}", r":", r"\text{effects as random draws}", 40),
-             (r"\text{transport}", r":", r"\text{a reason for heterogeneity}", 40),
-             (r"\text{standardize}", r":", r"\text{each study to one target}", 40),
-             (r"\text{then}", r":", r"\text{combine}", 40)],
-            [r"Part 25", r"case mix", r"causally interpretable meta-analysis", r"Dahabreh et al. (2020)"],
-            colors=[(2, IDC)])
+            "differences in who was studied."))
 
     def sites(self):
-        self.lad_voiceover(
-            "<bookmark mark='a'/> Meager's analysis pooled seven randomized microcredit evaluations with a Bayesian hierarchical model. <bookmark mark='b'/> It separates sampling noise from estimated between-site effect variation under that model. <bookmark mark='c'/> Limited estimated heterogeneity for some outcomes does not establish equality of effects or describe every new population. Posterior uncertainty and outcome-specific findings matter. <bookmark mark='d'/> Predicting effects in a new site additionally needs a model for how that site relates to the studied sites. Between-site spread alone is not a complete measure of generalizability.",
-            [(r"\text{seven sites}", r":", r"\text{microcredit, \ randomized}", 40),
-             (r"\text{model}", r":", r"\text{Bayesian hierarchical}", 40),
-             (r"\text{finding}", r":", r"\text{small effects, \ little true heterogeneity}", 40),
-             (r"\text{lesson}", r":", r"\text{new-site prediction needs a model and uncertainty}", 38)],
-            [r"Meager (2019)", r"Part 25", r"noise, \ not difference", r"partial pooling"],
-            colors=[(3, IDC)])
+        board_section(self, [
+            ("world piggy", r"seven trials of small loans"),
+            ("scales forest", r"noise in one hand, \ true differences in the other"),
+            ("forest ?", r"small spread is not proof of no spread"),
+            ("pin ? world", r"a new place needs a model of its own"),
+        ], narration=(
+            "<bookmark mark='a'/> Meager's analysis pooled seven randomized microcredit evaluations with a Bayesian hierarchical model. <bookmark mark='b'/> It separates sampling noise from estimated between-site effect variation under that model. <bookmark mark='c'/> Limited estimated heterogeneity for some outcomes does not establish equality of effects or describe every new population. Posterior uncertainty and outcome-specific findings matter. <bookmark mark='d'/> Predicting effects in a new site additionally needs a model for how that site relates to the studied sites. Between-site spread alone is not a complete measure of generalizability."))

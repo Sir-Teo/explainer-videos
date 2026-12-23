@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer.boards import board_section
 from videos.stats.stats60.common import *  # noqa: F403
 
 
@@ -57,14 +58,13 @@ class Filter(LectureMixin, StatsScene):
             colors=[(2, NAIVEC), (3, NAIVEC)])
 
     def idea(self):
-        self.lad_voiceover(
-            "<bookmark mark='a'/> Spectral filtering exploits the relation between a displaced mean and inflated variance, together with stability of the clean sample. <bookmark mark='b'/> The displayed implementation uses a Marchenko-Pastur edge plus heuristic slack as its stopping threshold. This threshold alone is not a robust-estimation certificate. <bookmark mark='c'/> It removes the most extreme five percent of top-eigenvector projections each round. <bookmark mark='d'/> Certified filters instead choose thresholds with a proof that contamination decreases relative to retained clean mass. Our deterministic trimming illustrates the idea on this planted attack; it does not implement that theorem.",
-            [(r"\text{key fact}", r":", r"\text{a shifted mean} \Rightarrow \text{an inflated variance in that direction}", 36),
-             (r"\lambda_{\max}(\hat\Sigma)", r"\le", r"(1 + \sqrt{d/n})^2 + C\varepsilon\log\tfrac1\varepsilon: \ \text{heuristic stop}", 36),
-             (r"\text{else}", r":", r"\text{project on the top eigenvector; \ remove the extremes}", 38),
-             (r"\text{repeat}", r":", r"\text{certified filters prove progress; \ this trimming is heuristic}", 38)],
-            [r"a certificate", r"the clean edge plus slack", r"one direction at a time", r"a potential argument"],
-            colors=[(1, FIXC)])
+        board_section(self, [
+            ("bell_shift = ellipse_cloud", r"pull the mean, \ and the spread grows too"),
+            ("barrier ruler", r"stop when the spread looks normal"),
+            ("sieve outlier", r"else cut the most extreme five percent"),
+            ("seal vs wrench", r"certified filters come with a proof; \ ours does not"),
+        ], narration=(
+            "<bookmark mark='a'/> Spectral filtering exploits the relation between a displaced mean and inflated variance, together with stability of the clean sample. <bookmark mark='b'/> The displayed implementation uses a Marchenko-Pastur edge plus heuristic slack as its stopping threshold. This threshold alone is not a robust-estimation certificate. <bookmark mark='c'/> It removes the most extreme five percent of top-eigenvector projections each round. <bookmark mark='d'/> Certified filters instead choose thresholds with a proof that contamination decreases relative to retained clean mass. Our deterministic trimming illustrates the idea on this planted attack; it does not implement that theorem."))
 
     def why(self):
         self.lad_voiceover(

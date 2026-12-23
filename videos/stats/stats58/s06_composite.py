@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import numpy as np
 
 from explainer.boards import board_section
 from videos.stats.stats58.common import *  # noqa: F403
@@ -130,22 +129,19 @@ class Composite(LectureMixin, StatsScene):
         if heading.width > 12.5:
             heading.width = 12.5
         self.add(heading)
-        self.lad_voiceover(
-            (
+        board_section(self, [
+            ("two_docs barrier", r"half the data, \ and a higher bar"),
+            ("bars_two", r"where Wilks works, \ it has less power"),
+            ("two_humps wedge", r"where Wilks fails: \ mixtures, \ shapes, \ edges"),
+            ("bell shield_check", r"a valid test of log-concavity"),
+        ], narration=(
             "<bookmark mark='a'/> The price can be read off. Universal inference's rejection threshold corresponds "
             'roughly to a likelihood-ratio statistic of two log of one over alpha, computed on half the data. '
             "<bookmark mark='b'/> In regular problems, where Wilks's chi-squared threshold applies, that makes it "
             "clearly less powerful, as the table showed. <bookmark mark='c'/> It is a price worth paying where "
             'Wilks fails: mixtures, shape constraints such as log-concavity, and boundaries, where no classical '
             "test has a known null distribution. <bookmark mark='d'/> Robin Dunn and colleagues, for example, built "
-            'from it a practical test of log-concavity.'
-        ),
-            [(r"\text{threshold}", r":", r"2\log U \ge 2\log(1/\alpha) \text{ on half the data}", 38),
-             (r"\text{regular problems}", r":", r"\text{less power than the classical test}", 38),
-             (r"\text{where it shines}", r":", r"\text{mixtures, \ shape constraints, \ boundaries}", 38),
-             (r"\text{example}", r":", r"\text{a valid test of log-concavity}", 38)],
-            [r"compare $\chi^2_{1, 0.95} = 3.84$", r"for $\sigma$ unknown", r"where Wilks fails", r"Dunn and colleagues"],
-            colors=[(2, CSC)])
+            'from it a practical test of log-concavity.'))
 
     def grow(self):
         heading = label('Growth optimality for a specified alternative', font_size=30, color=WEALTHC).move_to([0, 3.35, 0])
@@ -176,8 +172,12 @@ class Composite(LectureMixin, StatsScene):
         if heading.width > 12.5:
             heading.width = 12.5
         self.add(heading)
-        self.lad_voiceover(
-            (
+        board_section(self, [
+            ("target drop", r"project $q$ onto the null family"),
+            (r"$E_P[q/p]\leq1$", r"the slope at the closest point says this"),
+            ("crowd_dots shield_check", r"so it holds for every member of the null"),
+            ("ellipse_cloud pin", r"the closest point may be a mixture of them"),
+        ], narration=(
             "<bookmark mark='a'/> Suppose the reverse information projection exists as a dominating density and the "
             "differentiation conditions hold. <bookmark mark='b'/> Perturb that minimizing density toward any "
             'density in the convex null family. The nonnegative directional derivative of the Kullback-Leibler '
@@ -185,14 +185,7 @@ class Composite(LectureMixin, StatsScene):
             "mark='c'/> This is precisely the e-value requirement for every original null member. <bookmark "
             "mark='d'/> The least favourable comparison can lie in the convex hull rather than the original family. "
             'Without an attained projection, a generalized projection theorem is needed; the displayed ratio is not '
-            'an unconditional existence claim.'
-        ),
-            [(r"\text{why fair}", r":", r"\text{the projection's first-order condition}", 38),
-             (r"E_P\big[q/p_{\mathrm{RIPr}}\big]", r"\le", r"1 \text{ for all } P \in \mathrm{conv}(H_0)", 38),
-             (r"=", r"\;", r"\text{validity for the whole null}", 38),
-             (r"\text{reading}", r":", r"\text{a likelihood ratio against the least favourable null}", 36)],
-            [r"convex duality", r"Gr\"unwald, \ de Heide \& Koolen", r"the requirement, \ met", r"Part 50's idea"],
-            colors=[(1, CSC), (3, WEALTHC)])
+            'an unconditional existence claim.'))
 
     def tests_compare(self):
         board_section(self, [

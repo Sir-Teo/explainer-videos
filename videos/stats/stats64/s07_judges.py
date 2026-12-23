@@ -1,7 +1,7 @@
 from __future__ import annotations
 
-import numpy as np
 
+from explainer.boards import board_section
 from videos.stats.stats64.common import *  # noqa: F403
 
 
@@ -28,19 +28,18 @@ class Judges(LectureMixin, StatsScene):
                         answers_narration="Almost none. And prediction-powered inference.")
 
     def judges(self):
-        self.lad_voiceover(
+        board_section(self, [
+            ("robot_head clipboard", r"a model that grades"),
+            ("gauge_face ?", r"it is an instrument, \ and makes errors"),
+            ("speech ruler", r"it likes long answers, \ and its own kind"),
+            ("bell_shift", r"so its score is off from people's"),
+        ], narration=(
             "<bookmark mark='a'/> Grading open-ended answers by hand is slow, so evaluations increasingly ask another model "
             "to grade: an LLM judge. <bookmark mark='b'/> A judge is a measurement instrument, Part forty-one's, with a "
             "sensitivity and a specificity: how often it passes a correct answer, and how often it fails a wrong one. "
             "<bookmark mark='c'/> Judges are known to prefer longer answers, answers in the first position, and answers that "
             "resemble their own. <bookmark mark='d'/> So a model's score according to a judge is a biased estimate of its "
-            "score according to people.",
-            [(r"\text{LLM judge}", r":", r"\text{a model grades a model}", 40),
-             (r"\text{an instrument}", r":", r"\text{sensitivity, \ specificity}", 40),
-             (r"\text{known biases}", r":", r"\text{length, \ position, \ self-preference}", 40),
-             (r"\text{so}", r":", r"\text{biased scores}", 40)],
-            [r"cheap labels", r"Part 41", r"systematic", r"measurement error"],
-            colors=[(3, NAIVEC)])
+            "score according to people."))
 
     def bias(self):
         d = load("judges")
@@ -117,11 +116,10 @@ class Judges(LectureMixin, StatsScene):
             colors=[(2, HONC)])
 
     def cautions(self):
-        self.lad_voiceover(
-            "<bookmark mark='a'/> Two cautions. <bookmark mark='b'/> The human labels must be a random sample of the same answers; unweighted labels only from hard cases break this simple design. Deliberate unequal-probability labeling can be valid with positive known probabilities and suitable weighting. <bookmark mark='c'/> And the human labels themselves are measurements, with their own disagreement: the target is what a person would say, not the truth. <bookmark mark='d'/> When people disagree, report their agreement, for example by Jacob Cohen's kappa, and define the target rater or consensus process. Pairwise human agreement is not a universal accuracy ceiling: an aggregate judge can agree with a reliable consensus more than two noisy individual raters agree with one another.",
-            [(r"\text{design}", r":", r"\text{a random human subsample}", 40),
-             (r"\text{humans}", r":", r"\text{also measurements}", 40),
-             (r"\text{estimand}", r":", r"\text{what a person would say}", 40),
-             (r"\text{report}", r":", r"\text{inter-rater agreement}", 40)],
-            [r"Part 18", r"Part 41", r"say it", r"Cohen's kappa (1960)"],
-            colors=[(0, HONC)])
+        board_section(self, [
+            ("clipboard ?", r"two cautions"),
+            ("dice clipboard", r"people must grade a random sample"),
+            ("person ? person", r"people disagree as well"),
+            ("scales p5", r"say whose verdict is the target"),
+        ], narration=(
+            "<bookmark mark='a'/> Two cautions. <bookmark mark='b'/> The human labels must be a random sample of the same answers; unweighted labels only from hard cases break this simple design. Deliberate unequal-probability labeling can be valid with positive known probabilities and suitable weighting. <bookmark mark='c'/> And the human labels themselves are measurements, with their own disagreement: the target is what a person would say, not the truth. <bookmark mark='d'/> When people disagree, report their agreement, for example by Jacob Cohen's kappa, and define the target rater or consensus process. Pairwise human agreement is not a universal accuracy ceiling: an aggregate judge can agree with a reliable consensus more than two noisy individual raters agree with one another."))

@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer.boards import board_section
 from videos.stats.stats60.common import *  # noqa: F403
 
 
@@ -104,32 +105,30 @@ class Transfer(LectureMixin, StatsScene):
         self.clear_scene()
 
     def negative(self):
-        self.lad_voiceover(
+        board_section(self, [
+            ("coins_up ? dip", r"more data, \ worse estimate"),
+            ("two_docs ?", r"how alike are the two problems?"),
+            ("weights two_docs", r"let held-out target data weigh each source"),
+            ("stop_sign dip", r"never much worse than the target alone"),
+        ], narration=(
             "<bookmark mark='a'/> The failure of pooling has a name: negative transfer. Adding data can make an estimator "
             "worse, when the added data answer a different question. <bookmark mark='b'/> Guarding against it needs either "
             "knowledge of the similarity, or a way to estimate it. <bookmark mark='c'/> With several candidate sources, Li, "
             "Cai and Li aggregate the Trans-Lasso fits from each, with weights chosen on held-out target data, so that "
             "useless sources are ignored automatically. <bookmark mark='d'/> The principle generalizes: a transfer method "
-            "should never do much worse than using the target alone.",
-            [(r"\text{negative transfer}", r":", r"\text{more data, \ worse estimate}", 40),
-             (r"\text{needs}", r":", r"\text{knowing or estimating the similarity}", 40),
-             (r"\text{many sources}", r":", r"\text{aggregate with held-out target data}", 40),
-             (r"\text{principle}", r":", r"\text{never much worse than target-only}", 40)],
-            [r"the gold line", r"$h$, \ or its estimate", r"Trans-Lasso's aggregation", r"an objective requiring model and aggregation assumptions"],
-            colors=[(0, NAIVEC), (3, FIXC)])
+            "should never do much worse than using the target alone."))
 
     def domain(self):
-        self.lad_voiceover(
+        board_section(self, [
+            ("brain ? two_crowds", r"features that hide where the data came from"),
+            ("shrink", r"bring source and target closer"),
+            ("swap chain_break", r"but if the labels shifted, \ classes get crossed"),
+            ("anchor ?", r"every method assumes something stays fixed"),
+        ], narration=(
             "<bookmark mark='a'/> In deep learning, domain adaptation learns a representation in which source and target "
             "look alike: Yaroslav Ganin and co-authors' domain-adversarial networks, in 2016, train a feature extractor to "
             "fool a classifier of domain membership. <bookmark mark='b'/> It shrinks the divergence term in Ben-David's bound. "
             "<bookmark mark='c'/> But matching the covariate distributions can hurt, when the label proportions also "
             "differ: aligning the features then misaligns the classes, as Han Zhao and co-authors showed in 2019. <bookmark "
             "mark='d'/> Every adaptation method encodes an assumption about what stays fixed; the statistics is in "
-            "knowing which.",
-            [(r"\text{DANN}", r":", r"\text{features that fool a domain classifier}", 40),
-             (r"\text{aim}", r":", r"\text{shrink } d_{\mathcal H\Delta\mathcal H}", 40),
-             (r"\text{but}", r":", r"\text{with label shift, \ alignment hurts}", 40),
-             (r"\text{so}", r":", r"\text{each method assumes something fixed}", 40)],
-            [r"Ganin et al. (2016)", r"Ben-David's bound", r"Zhao et al. (2019)", r"chapters 5, \ 6 and 8"],
-            colors=[(2, NAIVEC)])
+            "knowing which."))

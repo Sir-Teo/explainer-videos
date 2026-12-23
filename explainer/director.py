@@ -531,6 +531,14 @@ class Directed:
             elif a.mobject is not None and not isinstance(a, FadeOut):
                 yield a.mobject
 
+    def _becoming(self, anims):
+        """What ``anims`` turn things into: a sentence that grows into a longer one is framed as the longer one."""
+        for a in anims:
+            if isinstance(a, AnimationGroup):
+                yield from self._becoming(a.animations)
+            elif isinstance(getattr(a, "target_mobject", None), VMobject):
+                yield a.target_mobject
+
     def _moving(self, anims):
         """Everything ``anims`` act on, what they take away included."""
         for a in anims:
@@ -1020,7 +1028,7 @@ class Directed:
         settled = self.renderer.time - self._moved_at >= self.MIN_SHOT
         if not home and inside and (not settled or gap < 4.0):
             return None, False
-        coming = list(self._coming(anims))
+        coming = [*self._coming(anims), *self._becoming(anims)]
         if gap < 2.0 or (not settled and home):     # no time to look: stay, or step back so it is seen
             return (None, False) if home or inside else (self._whole(coming), True)
         wordy = not len(units(coming)[1])

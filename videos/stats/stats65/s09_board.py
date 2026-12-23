@@ -26,14 +26,13 @@ class FullBoard(LectureMixin, StatsScene):
 
     def recall(self):
         f = load("fullboard")
-        self.lad_voiceover(
-            "<bookmark mark='a'/> The Coverage Board collects repeated-sampling experiments across the course. <bookmark mark='b'/> A row has a specific target, nominal level, simulation design and achieved rate; some coverage rows average many correlated intervals within a replicate. <bookmark mark='c'/> Its kept, conservative and broken labels use a three-Monte-Carlo-SE screening rule. Where supplied, the SE comes from independent dataset-level averages. Legacy rows use a nominal Bernoulli reference. These labels are descriptive diagnostics rather than simultaneous hypothesis tests across the course. <bookmark mark='d'/> The rebuilt mosaic derives its row count, part count and stage totals from all current cached Board inputs. Missing inputs are rebuilt before totals are quoted, and their hashes are saved with this part.",
-            [(r"\text{a row}", r":", r"\text{a method's promise}", 40),
-             (r"\text{tested}", r":", r"\text{by simulation, \ many times}", 40),
-             (r"\text{verdict}", r":", r"\text{kept, \ conservative, \ broken}", 40),
-             (r"\text{now}", r":", rf"{f['n']} \ \text{{rows, \ {f['parts']} parts}}", 40)],
-            [r"Part 1", r"nominal level", r"three Monte Carlo SEs", r"the degree"],
-            colors=[(3, S.ACCENT)])
+        board_section(self, [
+            ("mosaic_cells", r"a board for the whole course"),
+            ("target results", r"each row: \ one promise, \ tested"),
+            ("shield_check or !shield_check", r"kept, \ or broken"),
+            ("mosaic_cells calculator", r"counted afresh from every part"),
+        ], narration=(
+            "<bookmark mark='a'/> The Coverage Board collects repeated-sampling experiments across the course. <bookmark mark='b'/> A row has a specific target, nominal level, simulation design and achieved rate; some coverage rows average many correlated intervals within a replicate. <bookmark mark='c'/> Its kept, conservative and broken labels use a three-Monte-Carlo-SE screening rule. Where supplied, the SE comes from independent dataset-level averages. Legacy rows use a nominal Bernoulli reference. These labels are descriptive diagnostics rather than simultaneous hypothesis tests across the course. <bookmark mark='d'/> The rebuilt mosaic derives its row count, part count and stage totals from all current cached Board inputs. Missing inputs are rebuilt before totals are quoted, and their hashes are saved with this part."))
 
     def mosaic(self):
         f = load("fullboard")
@@ -96,14 +95,13 @@ class FullBoard(LectureMixin, StatsScene):
 
     def lesson(self):
         f = load("fullboard")
-        self.lad_voiceover(
-            "<bookmark mark='a'/> The degree's lesson, in one line of the Board. <bookmark mark='b'/> A procedure's promise is a statement about repeated use, and it can be checked: by proof where possible, by simulation in the modeled settings. Passing finitely many simulations cannot establish a theorem for every distribution. <bookmark mark='c'/> The methods that keep their promises are the ones whose assumptions are made true by design, or made weak enough to be believable. <bookmark mark='d'/> And a broken row is not an embarrassment. It is the most useful thing a statistician can show a colleague: here is the method you were about to use, and here is what it actually does.",
-            [(r"\text{a promise}", r":", r"\text{about repeated use, \ checkable}", 40),
-             (r"\text{check it}", r":", r"\text{proof if possible, \ simulation always}", 40),
-             (r"\text{kept by}", r":", r"\text{design, \ or weak assumptions}", 40),
-             (r"\text{a broken row}", r":", r"\text{the most useful thing to show}", 40)],
-            [r"frequentist calibration", r"Part 7", r"the pattern", r"the Board's purpose"],
-            colors=[(2, HONC)])
+        board_section(self, [
+            ("mosaic_cells speech", r"the lesson in one line"),
+            ("repeat shield_check", r"a promise about repeated use can be checked"),
+            ("dice shield_check", r"they hold when design makes them true"),
+            ("!shield_check star", r"a broken row is the most useful one"),
+        ], narration=(
+            "<bookmark mark='a'/> The degree's lesson, in one line of the Board. <bookmark mark='b'/> A procedure's promise is a statement about repeated use, and it can be checked: by proof where possible, by simulation in the modeled settings. Passing finitely many simulations cannot establish a theorem for every distribution. <bookmark mark='c'/> The methods that keep their promises are the ones whose assumptions are made true by design, or made weak enough to be believable. <bookmark mark='d'/> And a broken row is not an embarrassment. It is the most useful thing a statistician can show a colleague: here is the method you were about to use, and here is what it actually does."))
 
     def stages_(self):
         f = load("fullboard")
@@ -156,11 +154,10 @@ class FullBoard(LectureMixin, StatsScene):
             f"not universal numerical failure rates for those methods."))
 
     def cannot(self):
-        self.lad_voiceover(
-            "<bookmark mark='a'/> What the Board cannot show. <bookmark mark='b'/> Coverage is one property. A kept interval can be uselessly wide, and a test of the right size can have no power: the Board's rows recorded widths and power where they mattered, but the verdict ignores them. <bookmark mark='c'/> Coverage is marginal, over repeated samples from one simulated world; Part fifty-seven showed that conditional coverage is a different, harder promise. <bookmark mark='d'/> And every row is about the World or the Museum as simulated. A kept row means compatibility with its nominal rate in this experiment, and does not establish the assumptions on new data. A non-rejection of miscalibration is not proof of correct coverage. The Board is evidence, not proof.",
-            [(r"\text{not shown}", r":", r"\text{width, \ power}", 40),
-             (r"\text{marginal}", r":", r"\text{not conditional}", 40),
-             (r"\text{simulated}", r":", r"\text{flaws nobody imagined}", 40),
-             (r"\text{so}", r":", r"\text{evidence, \ not proof}", 40)],
-            [r"efficiency", r"Part 57", r"the World's limits", r"humility"],
-            colors=[(3, NAIVEC)])
+        board_section(self, [
+            ("mosaic_cells ?", r"what it cannot show"),
+            ("<> shield_check", r"kept, \ but uselessly wide"),
+            ("crowd_dots ? person", r"kept on average, \ not for you"),
+            ("clipboard /= seal", r"evidence, \ not proof"),
+        ], narration=(
+            "<bookmark mark='a'/> What the Board cannot show. <bookmark mark='b'/> Coverage is one property. A kept interval can be uselessly wide, and a test of the right size can have no power: the Board's rows recorded widths and power where they mattered, but the verdict ignores them. <bookmark mark='c'/> Coverage is marginal, over repeated samples from one simulated world; Part fifty-seven showed that conditional coverage is a different, harder promise. <bookmark mark='d'/> And every row is about the World or the Museum as simulated. A kept row means compatibility with its nominal rate in this experiment, and does not establish the assumptions on new data. A non-rejection of miscalibration is not proof of correct coverage. The Board is evidence, not proof."))

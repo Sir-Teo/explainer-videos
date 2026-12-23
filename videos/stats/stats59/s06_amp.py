@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer.boards import board_section
 from videos.stats.stats59.common import *  # noqa: F403
 
 
@@ -54,22 +55,19 @@ class AMP(LectureMixin, StatsScene):
         if heading.width > 12.5:
             heading.width = 12.5
         self.add(heading)
-        self.lad_voiceover(
-            (
+        board_section(self, [
+            ("threads", r"without it, \ each step's errors tangle"),
+            ("snip threads", r"the extra term cuts the link with the past"),
+            ("target + bell", r"what is left: \ the truth plus fresh noise"),
+            ("magnet spikes", r"borrowed from spin glasses, \ 1977"),
+        ], narration=(
             "<bookmark mark='a'/> Without the Onsager term, this resembles iterative soft thresholding with a unit "
             'step; ordinary ISTA also needs a suitable step size, and its pseudo-observations are a tangle of '
             "correlated errors. <bookmark mark='b'/> The extra term cancels, to leading order, the correlation "
             "between the current estimate and the noise in A transpose z. <bookmark mark='c'/> The effect is "
             'remarkable: at every iteration, the pseudo-observation behaves like the truth plus independent '
             "Gaussian noise, coordinate by coordinate. <bookmark mark='d'/> The idea comes from statistical "
-            'physics, where Thouless, Anderson and Palmer used such a reaction term for spin glasses in 1977.'
-        ),
-            [(r"\text{without it}", r":", r"\text{ISTA: \ correlated errors}", 40),
-             (r"\text{with it}", r":", r"\text{the correlation with the past cancels}", 40),
-             (r"r^t", r"\approx", r"x + \tau_t Z \ \ \text{coordinatewise, \ } Z \sim N(0, 1)", 40),
-             (r"\text{origin}", r":", r"\text{Thouless, \ Anderson \& Palmer (1977)}", 40)],
-            [r"Part 21's ISTA", r"a reaction term", r"the miracle", r"spin glasses"],
-            colors=[(2, AMPC)])
+            'physics, where Thouless, Anderson and Palmer used such a reaction term for spin glasses in 1977.'))
 
     def se(self):
         heading = label('State evolution at each fixed iteration', font_size=30, color=PROPC).move_to([0, 3.35, 0])
@@ -217,8 +215,12 @@ class AMP(LectureMixin, StatsScene):
         if heading.width > 12.5:
             heading.width = 12.5
         self.add(heading)
-        self.lad_voiceover(
-            (
+        board_section(self, [
+            ("matrix magnifier", r"condition on what the steps have used"),
+            ("threads snip", r"the correction removes the feedback"),
+            ("dominoes", r"then step by step, \ for a fixed number of steps"),
+            ("lock = sparse", r"where it stops, \ it is a lasso"),
+        ], narration=(
             "<bookmark mark='a'/> A proof conditions on the matrix information revealed by earlier iterates. For an "
             'IID Gaussian design the unexplored component retains a controlled Gaussian distribution. <bookmark '
             "mark='b'/> The Onsager correction cancels the leading feedback from reusing the same matrix. <bookmark "
@@ -227,14 +229,7 @@ class AMP(LectureMixin, StatsScene):
             'independent Gaussians, or justify exchanging iteration and dimension limits without more work. '
             "<bookmark mark='d'/> At a converged fixed point, the soft threshold's KKT conditions match a lasso "
             'with a calibrated positive penalty. Additional convergence analysis connects fixed-iteration AMP '
-            "theory to the estimator's limiting risk."
-        ),
-            [(r"\text{Bolthausen}", r":", r"\text{condition on what the algorithm has used}", 38),
-             (r"\text{Onsager}", r":", r"\text{removes the used part's influence}", 40),
-             (r"\text{induction}", r":", r"(x_j,r_j^t)\Rightarrow(X,X+\tau_tZ) \text{ empirically; }t\text{ fixed}", 40),
-             (r"\text{fixed points}", r":", r"\text{KKT matches lasso at a calibrated positive penalty}", 40)],
-            [r"Bolthausen (2014)", r"why the term", r"the theorem", r"Bayati \& Montanari (2012)"],
-            colors=[(3, PROPC)])
+            "theory to the estimator's limiting risk."))
 
     def cost(self):
         heading = label('Dense matrix products and convergence limits', font_size=30, color=PROPC).move_to([0, 3.35, 0])

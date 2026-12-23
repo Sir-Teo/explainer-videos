@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer.boards import board_section
 from videos.stats.stats59.common import *  # noqa: F403
 
 
@@ -141,42 +142,36 @@ class Replica(LectureMixin, StatsScene):
         if heading.width > 12.5:
             heading.width = 12.5
         self.add(heading)
-        self.lad_voiceover(
-            (
+        board_section(self, [
+            ("trophy ruler", r"the best error of any method"),
+            ("maze stop_sign", r"the answer is there, \ and AMP misses it"),
+            ("robot_head stop_sign ?", r"conjecture: \ no fast algorithm finds it"),
+            ("magnifier !seal", r"evidence, \ but no proof"),
+        ], narration=(
             "<bookmark mark='a'/> The replica formula predicts the minimum mean squared error of any method, "
             "efficient or not. <bookmark mark='b'/> In some regions, AMP's fixed point from an uninformative start "
             "is not the potential's global minimum: the information is there, but AMP does not find it. <bookmark "
             "mark='c'/> Physicists call this the hard phase, and conjecture that no polynomial-time algorithm can "
             "do better there. <bookmark mark='d'/> Evidence for the conjecture comes from low-degree polynomials "
-            "and other restricted models of computation; a proof is open, and it is chapter ten's first problem."
-        ),
-            [(r"\text{replica MMSE}", r":", r"\text{the best error of any method}", 40),
-             (r"\text{hard phase}", r":", r"\text{AMP's fixed point} \ne \text{the global minimum}", 40),
-             (r"\text{conjecture}", r":", r"\text{no efficient algorithm does better there}", 40),
-             (r"\text{evidence}", r":", r"\text{low-degree polynomials; \ no proof}", 40)],
-            [r"information-theoretic", r"information without computation", r"statistical-computational gaps", r"chapter 10"],
-            colors=[(1, CLASSC), (2, CLASSC)])
+            "and other restricted models of computation; a proof is open, and it is chapter ten's first problem."))
 
     def proofs(self):
         heading = label('Rigorous replica formulas under model assumptions', font_size=30, color=PROPC).move_to([0, 3.35, 0])
         if heading.width > 12.5:
             heading.width = 12.5
         self.add(heading)
-        self.lad_voiceover(
-            (
+        board_section(self, [
+            ("crystal hourglass", r"predictions first, \ proofs decades later"),
+            ("seal star", r"2019: \ the replica formula, \ proved"),
+            ("two_paths shrink", r"deform the problem slowly into a simple one"),
+            ("links seal", r"the linear model had come first"),
+        ], narration=(
             "<bookmark mark='a'/> The predictions came first; the proofs came decades later. <bookmark mark='b'/> "
             'Jean Barbier, Florent Krzakala, Nicolas Macris, Léo Miolane and Lenka Zdeborová proved in 2019 the '
             "replica formula for generalized linear models with i.i.d. Gaussian designs, <bookmark mark='c'/> by "
             'interpolation: deform the problem continuously into the scalar channel and control the change in free '
             "energy. <bookmark mark='d'/> Earlier proofs covered the linear model, by Reeves and Pfister and by "
-            "Barbier and colleagues; all confirm the physicists' formulas."
-        ),
-            [(r"\text{first}", r":", r"\text{predictions, \ 1980s onwards}", 40),
-             (r"\text{Barbier et al. (2019)}", r":", r"\text{the replica formula for GLMs, \ proved}", 38),
-             (r"\text{method}", r":", r"\text{interpolation to the scalar channel}", 40),
-             (r"\text{also}", r":", r"\text{the linear model: \ Reeves \& Pfister; \ Barbier et al.}", 38)],
-            [r"heuristics", r"\emph{PNAS}", r"Guerra's idea", r"the physicists were right"],
-            colors=[(1, PROPC)])
+            "Barbier and colleagues; all confirm the physicists' formulas."))
 
     def denoiser_worked(self):
         heading = label('Prior weights: 18 to 1 for each signed component', font_size=30, color=PROPC).move_to([0, 3.35, 0])

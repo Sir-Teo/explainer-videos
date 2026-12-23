@@ -61,7 +61,7 @@ ZH = {
         "这是这一部分自己的实验，按一篇论文的写法写出来。<bookmark mark='a'/>问题：一个没用到的环境变量，或者链接的顺序，会不会改变这台机器上一个 C 程序的运行时间？"
         "<bookmark mark='b'/>方法：{say(sizes)}种大小，每种运行{say(reps)}次，交错进行；{say(len(B['link']))}种链接顺序，"
         "每种运行{say(link_runs)}次；把中位数和每次运行之间的噪声相比较。<bookmark mark='c'/>证据：在各种大小之间，"
-        "中位数相差大约百分之{say(100 * B['env_spread'])}；在各种链接顺序之间，相差不到百分之一，两者都在噪声范围之内。<bookmark mark='d'/>效度威胁，"
+        "中位数相差大约百分之{say(100 * B['env_spread'])}；在各种链接顺序之间，相差百分之{share_said(B['link_spread'], say)}，两者都在噪声范围之内。<bookmark mark='d'/>效度威胁，"
         "这是诚实的论文从不跳过的一节：一台共享的机器，一个程序，一个编译器，并且地址随机化是开着的。<bookmark mark='e'/>结论：这里没有显示出效应，而这和没有效应不是一回事。下一章会把这个实验拆开来看。",
     # ------------------------------------------------------------------ s03_bias
     "Chapter two. Measurement bias.":
@@ -80,7 +80,7 @@ ZH = {
         "是全部中位数波动的{say(ONE_RANGE / B['env_spread'])}倍。在把任何事归咎于栈之前，我们得先知道机器自己会动多少。",
     'f"The second experiment changes nothing in the':
         "第二个实验不改源代码里的任何东西，只改交给链接器的三个目标文件的顺序。<bookmark mark='a'/>链接器按这个顺序排布代码，所以每个函数都落到一个新地址上。这会改变热循环与处理器取指令所用的块怎样对齐，"
-        "也会改变它的分支共用分支预测器的哪些表项。<bookmark mark='b'/>这是每种顺序各运行{say(len(LINK[0]['runs']))}次的结果，环境为空。中位数相差不到百分之一，"
+        "也会改变它的分支共用分支预测器的哪些表项。<bookmark mark='b'/>这是每种顺序各运行{say(len(LINK[0]['runs']))}次的结果，环境为空。中位数相差百分之{share_said(B['link_spread'], say)}，"
         "远远落在各次运行的散布之内。<bookmark mark='c'/>在这台机器上，对这个小循环，链接顺序没有显示出我们能检测到的效应。这和没有效应不是一回事：一个比噪声还小的效应，看起来恰恰就是这样。",
     "This is what Todd Mytkowicz, Amer Diwan, Matthias Hauswirth":
         "这正是 Todd Mytkowicz、Amer Diwan、Matthias Hauswirth 和 Peter Sweeney 2009年在 ASPLOS 上报告的，论文标题是《没做任何明显的错事，"
@@ -93,7 +93,7 @@ ZH = {
         "那么，我们的测量说明了什么？<bookmark mark='a'/>假设起作用的只有噪声。从{say(len(POOL))}次空环境的运行中，抽出{say(len(ENV))}个中位数，"
         "每个取{say(B['reps'])}次运行，测量它们的波动，再把这个过程重复4000次。<bookmark mark='b'/>单凭噪声，通常就会给出大约百分之{say(100 * NULL_MED)}。"
         "我们的百分之{say(100 * B['env_spread'])}稳稳地落在其中。<bookmark mark='c'/>我们已经表明：当一个没用到的变量增大时，"
-        "中位数变动了百分之{say(100 * B['env_spread'])}；在不同的链接顺序之间，变动不到百分之一。<bookmark mark='d'/>我们没有表明是环境造成了这个变动。而且，"
+        "中位数变动了百分之{say(100 * B['env_spread'])}；在不同的链接顺序之间，变动了百分之{share_said(B['link_spread'], say)}。<bookmark mark='d'/>我们没有表明是环境造成了这个变动。而且，"
         "有一个理由让它可能根本没有起作用：在这台机器上，地址随机化是开着的，Linux 每次运行都让栈从不同的位置开始，以16字节为一步。我们核对过："
         "一个很小的 C 程序在{say(stk['runs'])}次运行中打印出了{say(stk['distinct'])}个不同的地址。这相当于替我们做了一次设置随机化，它把对齐效应抹进了每一种设置的噪声里。要找到原因，"
         "你得把它关掉，再去干预。",
@@ -274,7 +274,7 @@ ZH = {
     'f"A figure should carry the claim, and the same':
         "一张图应该承载主张，而同样的数据，可以被做得承载相反的主张。这是第二章的三种链接顺序。<bookmark mark='a'/>左边只有中位数，坐标轴在最小值下方一点点就截断了。"
         "最高的柱子是最矮那根的{say1(TALL)}倍高，而标题宣称链接顺序会改变速度。<bookmark mark='b'/>右边是同一个实验："
-        "全部{say(sum((len(r['runs']) for r in LINK)))}次运行，标出了中位数，坐标轴能显示出波动。中位数相差不到百分之一；每种顺序内部的各次运行，"
+        "全部{say(sum((len(r['runs']) for r in LINK)))}次运行，标出了中位数，坐标轴能显示出波动。中位数相差百分之{share_said((max(MEDS) - min(MEDS)) / min(MEDS), say)}；每种顺序内部的各次运行，"
         "波动在百分之{say(min(RUN_SPREADS))}到百分之{say(max(RUN_SPREADS))}之间。<bookmark mark='c'/>它的标题陈述的，是这张图所支持的主张。"
         "Edward Tufte 在1983年这样表述这条规则：数字的表示，应当与它们所代表的量成正比。展示波动，标明单位，让读者能检验你。",
     "This series holds itself to a rule: every number on screen":
@@ -389,7 +389,7 @@ ZH = {
         "《计算机科学，从零搭建》到这里就结束了。感谢你把它全部看完。这些开放问题是真实的，其中一些会被这样的人解决：他们恰恰从这个系列起步的地方出发，带着几颗石子和一条规则。挑一个，开始吧。",
 }
 
-PHRASES = {"one": "一", "two": "两", "three": "三", "four": "四", "five": "五", "six": "六", "seven": "七",
+PHRASES = {"under one": "一以下", "one": "一", "two": "两", "three": "三", "four": "四", "five": "五", "six": "六", "seven": "七",
            "eight": "八", "nine": "九", "ten": "十"}
 
 import json as _json  # noqa: E402

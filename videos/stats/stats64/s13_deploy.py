@@ -1,7 +1,7 @@
 from __future__ import annotations
 
-import numpy as np
 
+from explainer.boards import board_section
 from videos.stats.stats64.common import *  # noqa: F403
 
 
@@ -24,19 +24,18 @@ class Deployment(LectureMixin, StatsScene):
         self.answer()
 
     def questions(self):
-        self.lad_voiceover(
+        board_section(self, [
+            ("clipboard ? world", r"out of the lab"),
+            ("code_page growth_line ?", r"does it make people faster, \ or better?"),
+            ("dice p10/5", r"that takes an experiment"),
+            ("hubs hourglass", r"people interact, \ and it takes time"),
+        ], narration=(
             "<bookmark mark='a'/> Benchmarks measure a model in isolation. The questions people care about are causal. "
             "<bookmark mark='b'/> Does deploying the assistant make programmers more productive? Do students who use it "
             "learn more, or less? Does a new recommender increase sales, or move them from one seller to another? <bookmark "
             "mark='c'/> These are Part thirty-five's potential outcomes, and randomized experiments answer them, when they "
             "are run. <bookmark mark='d'/> Two complications from Part sixty-two come with them: users interact, and the "
-            "outcomes that matter take a long time to observe.",
-            [(r"\text{benchmarks}", r":", r"\text{the model alone}", 40),
-             (r"\text{the questions}", r":", r"\text{effects on people}", 40),
-             (r"\text{the tool}", r":", r"\text{randomized experiments}", 40),
-             (r"\text{complications}", r":", r"\text{interference, \ long horizons}", 40)],
-            [r"capability", r"impact", r"Part 35", r"Part 62"],
-            colors=[(2, HONC)])
+            "outcomes that matter take a long time to observe."))
 
     def market(self):
         d = load("market")
@@ -87,39 +86,36 @@ class Deployment(LectureMixin, StatsScene):
         self.clear_scene()
 
     def designs(self):
-        self.lad_voiceover(
+        board_section(self, [
+            ("hubs wrench", r"designs that cope"),
+            ("city dice city", r"by city or by school"),
+            ("swap clock", r"the whole market, \ on and off"),
+            ("cart shop", r"or both sides at once"),
+        ], narration=(
             "<bookmark mark='a'/> The designs that handle it. <bookmark mark='b'/> Cluster randomization by market, city or "
             "school, Part thirteen. <bookmark mark='c'/> Switchback experiments, which alternate a whole market between "
             "treatment and control over time, a crossover design, used by ride-hailing and delivery platforms. <bookmark "
             "mark='d'/> And two-sided randomization, of both buyers and sellers, whose combinations let the spillover "
-            "itself be estimated, as Ramesh Johari and colleagues analysed in 2022.",
-            [(r"\text{clusters}", r":", r"\text{markets, \ cities, \ schools}", 40),
-             (r"\text{switchbacks}", r":", r"\text{alternate a market over time}", 40),
-             (r"\text{two-sided}", r":", r"\text{randomize buyers and sellers}", 40),
-             (r"\text{price}", r":", r"\text{fewer, \ larger units}", 40)],
-            [r"Part 13", r"a crossover", r"Johari et al. (2022)", r"precision for validity"],
-            colors=[(0, HONC)])
+            "itself be estimated, as Ramesh Johari and colleagues analysed in 2022."))
 
     def longterm(self):
-        self.lad_voiceover(
-            "<bookmark mark='a'/> Long-term effects create another measurement problem. <bookmark mark='b'/> Whether students learn more may be visible only much later; homework scores and engagement are faster but can change meaning when an assistant is introduced. <bookmark mark='c'/> A surrogate index learned from older data needs conditional-mean comparability across samples and an appropriate surrogacy condition, together with the relevant causal design, overlap and estimation assumptions. A graph with no bypass is not a complete substitute for those conditions. <bookmark mark='d'/> An assistant could raise homework scores by writing the answers while learning stays unchanged. That can invalidate the older conditional outcome mapping. Short-term metric gains alone do not identify long-term benefits.",
-            [(r"\text{long-term}", r":", r"\text{learning, \ careers, \ health}", 40),
-             (r"\text{surrogate index}", r":", r"\text{predict it from short-term outcomes}", 40),
-             (r"\text{condition}", r":", r"\text{surrogacy, comparability, overlap and causal design}", 40),
-             (r"\text{the risk}", r":", r"\text{homework rises, \ learning does not}", 40)],
-            [r"slow outcomes", r"Athey et al. (2019)", r"surrogacy", r"Part 62's paradox"],
-            colors=[(3, NAIVEC)])
+        board_section(self, [
+            ("hourglass", r"long-term effects"),
+            ("mortarboard ? calendar", r"learning shows only years later"),
+            ("growth_line links hourglass", r"a quick signal can stand in, \ if it holds"),
+            ("robot_head quill", r"homework up, \ learning flat"),
+        ], narration=(
+            "<bookmark mark='a'/> Long-term effects create another measurement problem. <bookmark mark='b'/> Whether students learn more may be visible only much later; homework scores and engagement are faster but can change meaning when an assistant is introduced. <bookmark mark='c'/> A surrogate index learned from older data needs conditional-mean comparability across samples and an appropriate surrogacy condition, together with the relevant causal design, overlap and estimation assumptions. A graph with no bypass is not a complete substitute for those conditions. <bookmark mark='d'/> An assistant could raise homework scores by writing the answers while learning stays unchanged. That can invalidate the older conditional outcome mapping. Short-term metric gains alone do not identify long-term benefits."))
 
     def observational(self):
-        self.lad_voiceover(
+        board_section(self, [
+            ("!dice", r"and with no experiment?"),
+            ("p5 ? p5", r"users differ from the rest"),
+            ("diff_in_diff", r"a staggered rollout can help"),
+            ("clipboard capitol", r"it is policy evaluation, \ as before"),
+        ], narration=(
             "<bookmark mark='a'/> And when no experiment was run. <bookmark mark='b'/> People who choose to use an assistant "
             "differ from those who do not, so comparing them is Part thirty-six's confounded comparison. <bookmark "
             "mark='c'/> The staggered rollout of a tool across teams or countries is Part thirty-seven's difference in "
             "differences, with its modern estimators for staggered adoption. <bookmark mark='d'/> The statistics of AI "
-            "deployment is the statistics of policy evaluation: the same designs, the same assumptions, stated as clearly.",
-            [(r"\text{self-selected users}", r":", r"\text{confounded}", 40),
-             (r"\text{staggered rollouts}", r":", r"\text{difference in differences}", 40),
-             (r"\text{estimators}", r":", r"\text{Callaway--Sant'Anna and kin}", 40),
-             (r"\text{in short}", r":", r"\text{policy evaluation}", 40)],
-            [r"Part 36", r"Part 37", r"Part 37", r"the same discipline"],
-            colors=[(0, NAIVEC), (3, HONC)])
+            "deployment is the statistics of policy evaluation: the same designs, the same assumptions, stated as clearly."))

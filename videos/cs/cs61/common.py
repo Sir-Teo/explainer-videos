@@ -14,6 +14,29 @@ from .compute import load  # noqa: F401
 PART = 61
 
 
+def ruled(values, n: int = 4, foot: float = 0.0, head: float = 0.0):
+    """``(lo, hi, ticks, decimals)`` of an axis that holds measured ``values``: they are taken on the machine that renders
+    the film, so a chart's range cannot be written down in advance.  ``foot`` and ``head`` leave a share of it empty."""
+    v0, v1 = float(np.min(values)), float(np.max(values))
+    v1 = max(v1, v0 * 1.001 + 1e-9)
+    lo, hi = v0 - (0.06 + foot) * (v1 - v0), v1 + (0.06 + head) * (v1 - v0)
+    while True:
+        raw = (hi - lo) / n
+        ten = 10.0 ** np.floor(np.log10(raw))
+        step = next(k * ten for k in (1, 2, 2.5, 5, 10) if k * ten >= raw * 0.999)
+        ticks = [float(t) for t in np.arange(np.ceil(lo / step), np.floor(hi / step) + 1) * step]
+        if len(ticks) >= 3:
+            break
+        n += 1
+    decimals = next(d for d in range(7) if abs(round(step, d) - step) < 1e-9)
+    return lo, hi, ticks, decimals
+
+
+def share_said(x: float, say) -> str:
+    """A share as the narrator says it before "percent": 'under one', or a whole number."""
+    return "under one" if x < 0.01 else say(100 * x)
+
+
 def tag_box(text: str, color=DATA, size=18, w=None, h=0.5):
     """A DOM node or a token drawn as a rounded box with monospace text."""
     t = mono(text, size=size, color=color)

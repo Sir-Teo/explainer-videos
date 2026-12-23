@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import numpy as np
 
 from explainer.boards import board_section
 from videos.stats.stats62.common import *  # noqa: F403

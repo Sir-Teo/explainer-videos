@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer.boards import board_section
 from videos.stats.stats65.common import *  # noqa: F403
 
 
@@ -22,18 +23,17 @@ class Literature(LectureMixin, StatsScene):
         self.answer()
 
     def how(self):
-        self.lad_voiceover(
+        board_section(self, [
+            ("book magnifier", r"how to read a paper"),
+            ("seal quill", r"find the one theorem, \ write it your way"),
+            ("clipboard ?", r"needed? \ checkable?"),
+            ("puzzle ?", r"then look for the case nobody tried"),
+        ], narration=(
             "<bookmark mark='a'/> How to read a statistics paper. <bookmark mark='b'/> Find the main theorem and write it "
             "in your own notation; most of a paper's length is the setup for one statement. <bookmark mark='c'/> List its "
             "conditions, and ask of each: is it needed, and is it checkable in practice? <bookmark mark='d'/> Then read the "
             "simulations and the application as evidence about the conditions that the theorem could not cover, and look "
-            "for the case nobody tried. That case is often the gap.",
-            [(r"\text{the theorem}", r":", r"\text{one statement, \ your notation}", 40),
-             (r"\text{the conditions}", r":", r"\text{needed? \ checkable?}", 40),
-             (r"\text{the evidence}", r":", r"\text{simulations, \ data}", 40),
-             (r"\text{the gap}", r":", r"\text{the case nobody tried}", 40)],
-            [r"read for the claim", r"read for the assumptions", r"read for the support", r"read for what is missing"],
-            colors=[(3, THESISC)])
+            "for the case nobody tried. That case is often the gap."))
 
     def weighted(self):
         self.lad_voiceover(
@@ -68,14 +68,13 @@ class Literature(LectureMixin, StatsScene):
             colors=[(3, THESISC)])
 
     def gap(self):
-        self.lad_voiceover(
-            "<bookmark mark='a'/> The lesson's role is deliberately modest: a worked research exercise, rather than an established new literature contribution. <bookmark mark='b'/> Derive a clean robustness bound using one population distance, analytically computable in the specified simulation laws. It is not automatically observable or estimable in an arbitrary application. <bookmark mark='c'/> Give a short proof with its conditioning and independence assumptions, then compare calculations against independent references. <bookmark mark='d'/> Preserve the original protocol, identify the present correction as post hoc, and report how coverage, widths, infinite intervals and slack behave. The goal is a checkable account of an existing idea, without an unsupported priority claim.",
-            [(r"\text{contribution}", r":", r"\text{modest, \ precise}", 40),
-             (r"\text{a statement}", r":", r"\text{loss} \le \mathrm{TV}(P_{\hat w}, Q)", 40),
-             (r"\text{a proof}", r":", r"\text{short, \ checkable}", 40),
-             (r"\text{a measurement}", r":", r"\text{how loose, \ and when}", 40)],
-            [r"most theses", r"chapter 3", r"chapter 4", r"chapters 5--6"],
-            colors=[(1, THESISC)])
+        board_section(self, [
+            ("puzzle clipboard", r"a modest aim"),
+            ("ruler barrier", r"one clean bound, \ from one distance"),
+            ("seal two_docs", r"a short proof, \ checked two ways"),
+            ("clipboard magnifier", r"first plan kept, \ changes shown"),
+        ], narration=(
+            "<bookmark mark='a'/> The lesson's role is deliberately modest: a worked research exercise, rather than an established new literature contribution. <bookmark mark='b'/> Derive a clean robustness bound using one population distance, analytically computable in the specified simulation laws. It is not automatically observable or estimable in an arbitrary application. <bookmark mark='c'/> Give a short proof with its conditioning and independence assumptions, then compare calculations against independent references. <bookmark mark='d'/> Preserve the original protocol, identify the present correction as post hoc, and report how coverage, widths, infinite intervals and slack behave. The goal is a checkable account of an existing idea, without an unsupported priority claim."))
 
     def exch(self):
         self.lad_voiceover(
@@ -88,14 +87,13 @@ class Literature(LectureMixin, StatsScene):
             colors=[(2, HONC)])
 
     def tables(self):
-        self.lad_voiceover(
-            "<bookmark mark='a'/> And reading the simulations. <bookmark mark='b'/> Ask what was varied, and what was held fixed: a study that varies only the sample size says nothing about the shift's size. <bookmark mark='c'/> Ask for Monte Carlo errors: a coverage of 89.6 percent from two hundred replicates cannot be told apart from ninety. <bookmark mark='d'/> And ask which settings are missing. The founding papers' simulations estimated the weights well; this lesson deliberately includes tempered and misspecified weights to illustrate degradation. We have not established that earlier literature omitted all such stress tests, so this is an educational design choice rather than a certified novel literature gap.",
-            [(r"\text{varied}", r":", r"\text{and what was held fixed}", 40),
-             (r"\text{MC error}", r":", r"200 \text{ reps}: \ \pm 2 \text{ points}", 40),
-             (r"\text{missing}", r":", r"\text{badly estimated weights}", 40),
-             (r"\text{so}", r":", r"\text{tempered and misspecified arms}", 40)],
-            [r"design", r"Part 7", r"the gap", r"chapter 5"],
-            colors=[(2, NAIVEC)])
+        board_section(self, [
+            ("table magnifier", r"reading the simulations"),
+            ("gauge_face lock", r"what varied, \ and what stood still?"),
+            (r"89.6\% ? 90\%", r"from two hundred runs, \ no difference"),
+            ("!table ?", r"which rows are missing?"),
+        ], narration=(
+            "<bookmark mark='a'/> And reading the simulations. <bookmark mark='b'/> Ask what was varied, and what was held fixed: a study that varies only the sample size says nothing about the shift's size. <bookmark mark='c'/> Ask for Monte Carlo errors: a coverage of 89.6 percent from two hundred replicates cannot be told apart from ninety. <bookmark mark='d'/> And ask which settings are missing. The founding papers' simulations estimated the weights well; this lesson deliberately includes tempered and misspecified weights to illustrate degradation. We have not established that earlier literature omitted all such stress tests, so this is an educational design choice rather than a certified novel literature gap."))
 
     def check(self):
         self.lad_voiceover(

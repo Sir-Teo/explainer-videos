@@ -66,16 +66,13 @@ class Corrected(LectureMixin, StatsScene):
         if heading.width > 12.5:
             heading.width = 12.5
         self.add(heading)
-        self.lad_voiceover(
-            (
-            "<bookmark mark='a'/> These corrections depend on an unknown signal-strength parameter. The numerical tables use the known simulation truth, so they are oracle illustrations rather than an implementation of a feasible estimator. <bookmark mark='b'/> ProbeFrontier estimates signal by examining separability under subsampling, using the theoretical phase boundary. <bookmark mark='c'/> SLOE instead estimates the corrupted predictor variance from leave-one-out fitted predictions. Combined with the scalar equations, that reparameterization supports feasible inference with the paper's Gaussian-model consistency guarantees. It is not simply a sample variance of response residuals. <bookmark mark='d'/> Nuisance estimation contributes its own finite-sample error; neither method automatically validates corrections outside its assumptions."
-        ),
-            [(r"\text{needed}", r":", r"\gamma^2 = \mathrm{Var}(x'\beta), \ \text{unknown}", 40),
-             (r"\text{ProbeFrontier}", r":", r"\text{find where subsamples become separable}", 40),
-             (r"\text{SLOE}", r":", r"\text{leave-one-out predictor variance; \ reparameterized system}", 40),
-             (r"\text{so}", r":", r"\text{feasible corrections}", 40)],
-            [r"a nuisance parameter", r"Sur \& Cand\`es (2019)", r"Yadlowsky et al. (2021)", r"in practice"],
-            colors=[(3, PROPC)])
+        board_section(self, [
+            ("key ?", r"the correction needs the signal's strength"),
+            ("scatter separator", r"ProbeFrontier: \ when do subsamples separate?"),
+            ("!person crowd_dots", r"SLOE: \ leave one out, \ and look at the spread"),
+            ("wrench shield_check", r"either way, \ a correction you can use"),
+        ], narration=(
+            "<bookmark mark='a'/> These corrections depend on an unknown signal-strength parameter. The numerical tables use the known simulation truth, so they are oracle illustrations rather than an implementation of a feasible estimator. <bookmark mark='b'/> ProbeFrontier estimates signal by examining separability under subsampling, using the theoretical phase boundary. <bookmark mark='c'/> SLOE instead estimates the corrupted predictor variance from leave-one-out fitted predictions. Combined with the scalar equations, that reparameterization supports feasible inference with the paper's Gaussian-model consistency guarantees. It is not simply a sample variance of response residuals. <bookmark mark='d'/> Nuisance estimation contributes its own finite-sample error; neither method automatically validates corrections outside its assumptions."))
 
     def real(self):
         d = load("real")

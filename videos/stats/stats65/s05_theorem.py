@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer.boards import board_section
 from videos.stats.stats65.common import *  # noqa: F403
 
 
@@ -89,14 +90,13 @@ class Theorem(LectureMixin, StatsScene):
             colors=[(1, ESTC)])
 
     def remarks(self):
-        self.lad_voiceover(
-            "<bookmark mark='a'/> What the theorem does not say. <bookmark mark='b'/> It needs the weights fixed in advance. Estimating them on the calibration data itself, or cross-fitting, couples the weights to the scores; that case is not covered here. <bookmark mark='c'/> It is a lower bound only, and the doubts of chapter three suggest it may be far from tight. <bookmark mark='d'/> And it is close to known results: Barber and colleagues' 2023 bounds for weighted methods, under any departure from exchangeability, are of the same kind. The value here is a teaching reformulation and a measured illustration of slack. We have not established a novel theorem or exhaustive priority claim. Saying so is part of the work.",
-            [(r"\text{needs}", r":", r"\hat w \text{ independent of calibration}", 40),
-             (r"\text{only}", r":", r"\text{a lower bound}", 40),
-             (r"\text{prior art}", r":", r"\text{close to Barber et al. (2023)}", 40),
-             (r"\text{contribution}", r":", r"\text{one distance, \ and its tightness}", 40)],
-            [r"cross-fitting: \ open", r"chapter 5", r"credit where due", r"honest scope"],
-            colors=[(2, NAIVEC)])
+        board_section(self, [
+            ("seal ?", r"what it does not say"),
+            ("lock weights", r"the weights must be fixed beforehand"),
+            ("barrier growth_line", r"a floor, \ perhaps far below"),
+            ("book = book", r"and close to known results: \ say so"),
+        ], narration=(
+            "<bookmark mark='a'/> What the theorem does not say. <bookmark mark='b'/> It needs the weights fixed in advance. Estimating them on the calibration data itself, or cross-fitting, couples the weights to the scores; that case is not covered here. <bookmark mark='c'/> It is a lower bound only, and the doubts of chapter three suggest it may be far from tight. <bookmark mark='d'/> And it is close to known results: Barber and colleagues' 2023 bounds for weighted methods, under any departure from exchangeability, are of the same kind. The value here is a teaching reformulation and a measured illustration of slack. We have not established a novel theorem or exhaustive priority claim. Saying so is part of the work."))
 
     def example(self):
         st = {(x["mu"], x["gamma"], x["method"]): x for x in load("study")["rows"]}

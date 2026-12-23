@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer.boards import board_section
 from videos.stats.stats64.common import *  # noqa: F403
 
 NAMES = [r"A", r"B", r"C", r"D", r"E", r"F", r"G", r"H"]
@@ -31,19 +32,18 @@ class Arena(LectureMixin, StatsScene):
                         answers_narration="About one point three. And smaller.")
 
     def votes(self):
-        self.lad_voiceover(
+        board_section(self, [
+            ("two_docs ?", r"which essay is better? \ no answer key"),
+            ("speech vs speech", r"two hidden models, \ one vote"),
+            ("ballot*3 results", r"millions of votes, \ one ranking"),
+            ("horse teacup", r"first built for chess and for taste tests"),
+        ], narration=(
             "<bookmark mark='a'/> Some things have no answer key: which of two essays is better written, which explanation "
             "is clearer. <bookmark mark='b'/> Wei-Lin Chiang and colleagues' Chatbot Arena, described in 2024, shows a "
             "visitor two anonymous models' answers to the visitor's own prompt, and records a vote. <bookmark mark='c'/> "
             "Millions of votes later, the models are ranked. <bookmark mark='d'/> The statistics are a century old: Ernst "
             "Zermelo in 1929, and Ralph Bradley and Milton Terry in 1952, for ranking chess players and taste tests from "
-            "pairwise contests.",
-            [(r"\text{no answer key}", r":", r"\text{preferences}", 40),
-             (r"\text{arena}", r":", r"\text{two answers, \ one vote}", 40),
-             (r"\text{many votes}", r":", r"\text{a ranking}", 40),
-             (r"\text{model}", r":", r"\text{Zermelo (1929), \ Bradley \& Terry (1952)}", 40)],
-            [r"open-ended tasks", r"Chiang et al. (2024)", r"crowdsourced", r"Part 21's MM"],
-            colors=[(3, HONC)])
+            "pairwise contests."))
 
     def model(self):
         self.lad_voiceover(
@@ -177,15 +177,14 @@ class Arena(LectureMixin, StatsScene):
         self.clear_scene()
 
     def cautions(self):
-        self.lad_voiceover(
+        board_section(self, [
+            ("megaphone p10/3", r"three cautions"),
+            ("crowd_dots ? world", r"the voters chose themselves"),
+            ("dice*3 trophy", r"try many in private, \ show the best"),
+            ("heart /= target", r"liked is not the same as right"),
+        ], narration=(
             "<bookmark mark='a'/> Cautions an arena inherits from the degree. <bookmark mark='b'/> The voters are a "
             "self-selected sample, and their prompts are not a designed population: Part eighteen. <bookmark mark='c'/> "
             "Models that are tested many times privately before release, with only the best version shown, enjoy the "
             "winner's curse of chapter two. <bookmark mark='d'/> And the ranking answers one question, which answer this "
-            "crowd prefers, not which model is more accurate or more helpful for a given use.",
-            [(r"\text{voters}", r":", r"\text{a self-selected sample}", 40),
-             (r"\text{private variants}", r":", r"\text{the winner's curse}", 40),
-             (r"\text{the estimand}", r":", r"\text{this crowd's preference}", 40),
-             (r"\text{not}", r":", r"\text{accuracy for your use}", 40)],
-            [r"Part 18", r"chapter 2", r"say what is estimated", r"Part 19"],
-            colors=[(0, NAIVEC), (1, NAIVEC)])
+            "crowd prefers, not which model is more accurate or more helpful for a given use."))

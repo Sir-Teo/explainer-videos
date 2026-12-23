@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer.boards import board_section
 from videos.stats.stats63.common import *  # noqa: F403
 
 
@@ -133,27 +134,25 @@ class Multicalibration(LectureMixin, StatsScene):
             colors=[(0, OKC), (1, BADC)])
 
     def conformal(self):
-        self.lad_voiceover(
+        board_section(self, [
+            ("intervals", r"the same move for prediction sets"),
+            ("bars_two", r"95\% on average, \ less for some"),
+            ("venn shield_check", r"ask for every group you can describe"),
+            ("p10/1 ?", r"right on average is not right for you"),
+        ], narration=(
             "<bookmark mark='a'/> Part fifty-seven made the same move for prediction sets. <bookmark mark='b'/> Split "
             "conformal prediction covers ninety-five percent on average, and can cover far less in a subgroup. Mondrian "
             "conformal fixes coverage within a few named groups, by calibrating separately in each. <bookmark mark='c'/> "
             "Isaac Gibbs, John Cherian and Emmanuel Candes asked for coverage over a whole class of groups, or of weighting "
             "functions, at once, and achieved it with a quantile regression over that class, the conformal analogue of "
             "multicalibration. <bookmark mark='d'/> Both answer the same question: guaranteed on average is not guaranteed "
-            "for you, so ask for every subpopulation one can describe, and pay with data.",
-            [(r"\text{split conformal}", r":", r"\text{marginal coverage}", 40),
-             (r"\text{Mondrian}", r":", r"\text{coverage in named groups}", 40),
-             (r"\text{conditional conformal}", r":", r"\text{coverage over a class}", 40),
-             (r"\text{shared idea}", r":", r"\text{guarantees for a specified function class}", 40)],
-            [r"Part 57", r"group by group", r"Gibbs, \ Cherian \& Cand\`es", r"multicalibration's twin"],
-            colors=[(2, OKC)])
+            "for you, so ask for every subpopulation one can describe, and pay with data."))
 
     def family(self):
-        self.lad_voiceover(
-            "<bookmark mark='a'/> Several related notions extend this idea. <bookmark mark='b'/> Multiaccuracy controls average residuals over a specified function or group class without requiring score-bin calibration. <bookmark mark='c'/> Outcome indistinguishability restricts which tests can distinguish real outcomes from simulated model outcomes. Its strength depends on what the tests observe and their computational class. <bookmark mark='d'/> Omniprediction results post-process suitably multicalibrated scores into decisions competitive with a specified comparator class for a specified class of losses. This does not mean optimal for every loss or every possible decision. Exact sufficiency retains its conflict with separation under the usual nondegeneracy assumptions; approximate finite-class calibration needs quantitative analysis.",
-            [(r"\text{multiaccuracy}", r":", r"E[Y - R \mid G] \approx 0", 40),
-             (r"\text{outcome indistinguishability}", r":", r"\text{no test in a class can tell}", 40),
-             (r"\text{omniprediction}", r":", r"\text{good for every loss at once}", 40),
-             (r"\text{still}", r":", r"\text{sufficiency, \ not separation}", 40)],
-            [r"Kim, \ Ghorbani \& Zou (2019)", r"Dwork et al. (2021)", r"Gopalan et al. (2022)", r"chapter 9"],
-            colors=[(3, BADC)])
+        board_section(self, [
+            ("family", r"a family of related ideas"),
+            ("scales magnifier", r"small average error in every group"),
+            ("two_docs ? eye", r"real and made-up outcomes no test can tell apart"),
+            ("key door", r"one score, \ many good decisions"),
+        ], narration=(
+            "<bookmark mark='a'/> Several related notions extend this idea. <bookmark mark='b'/> Multiaccuracy controls average residuals over a specified function or group class without requiring score-bin calibration. <bookmark mark='c'/> Outcome indistinguishability restricts which tests can distinguish real outcomes from simulated model outcomes. Its strength depends on what the tests observe and their computational class. <bookmark mark='d'/> Omniprediction results post-process suitably multicalibrated scores into decisions competitive with a specified comparator class for a specified class of losses. This does not mean optimal for every loss or every possible decision. Exact sufficiency retains its conflict with separation under the usual nondegeneracy assumptions; approximate finite-class calibration needs quantitative analysis."))

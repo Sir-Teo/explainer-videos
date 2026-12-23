@@ -6,7 +6,7 @@
     python tools/text_beats.py economics --openings    # the films whose very first beat is only words
 
 A beat is a scene's method with narration in it.  It counts as "only words" when nothing it calls can draw anything but
-text: labels, their layout and fades, tags, and the part's own helpers that only do that.  A call the tool does not know is given the benefit of the doubt, so the
+text: labels, their layout and fades, tags, formulas whose rows are words in ``\\text``, and the part's own helpers that only do that.  A call the tool does not know is given the benefit of the doubt, so the
 list is a floor.  Chapter cards, titles and beats under eight seconds are left out.  Seconds are words at 150 a minute.
 """
 
@@ -33,6 +33,7 @@ PLAIN = {"zip", "enumerate", "range", "len", "min", "max", "round", "int", "floa
          "dict", "load", "format", "join", "append", "items", "values", "keys", "index", "replace", "commas", "say_num", "say_pct",
          "dollars", "pct", "money_words", "lower", "upper", "strip", "split", "reversed", "next", "iter", "get", "np", "array"}
 KNOWN = WORDS | LAYOUT | MOVES | PLAIN
+TYPESET = {"cmath", "MathTex", "ladder", "lad_voiceover", "list_voiceover", "why", "fit_rows", "step", "TransformMatchingTex"}
 SKIP = {"title", "card", "part", "chapter", "advice"}
 
 
@@ -41,10 +42,30 @@ def name(call: ast.Call) -> str:
     return f.attr if isinstance(f, ast.Attribute) else getattr(f, "id", "?")
 
 
+def in_words(tex: str) -> bool:
+    r"""Is a piece of LaTeX words in the clothes of a formula (``\text{pick}``, ``:``), with no symbol in it?"""
+    rest = re.sub(r"\\(text\w*|mathrm)\{(?:[^{}]|\{[^{}]*\})*\}", "", tex)
+    return not re.sub(r"\\(to|rightarrow|Rightarrow|Leftrightarrow|quad|qquad|approx|neq?|cdots|[ld]ots)\b|\\[ ,;:!]|[\s:;,.?!+=>|/&-]", "", rest)
+
+
+def formulas(node) -> tuple[int, int]:
+    """How many typeset rows of a beat are words, and how many rows there are."""
+    rows = []
+    for c in ast.walk(node):
+        if isinstance(c, ast.Call) and name(c) in ("cmath", "MathTex"):
+            rows.append(c.args)
+        elif isinstance(c, ast.Call) and name(c) == "lad_voiceover" and len(c.args) > 1:
+            rows += [r.elts for r in getattr(c.args[1], "elts", []) if isinstance(r, ast.Tuple)]
+    said = [["".join(x.value for x in ast.walk(a) if isinstance(x, ast.Constant) and isinstance(x.value, str)) for a in r
+             if not (isinstance(a, ast.Constant) and not isinstance(a.value, str))] for r in rows]
+    said = [r for r in said if any(r)]
+    return sum(all(in_words(p) for p in r) for r in said), len(said)
+
+
 def tellers(video_dir: Path) -> set:
     """The helpers of a part's ``common.py`` that do the talking themselves (``rows_section(self, title, items, narration)``)."""
     f = video_dir / "common.py"
-    return {"board_section"} | ({x.name for x in ast.parse(f.read_text()).body if isinstance(x, ast.FunctionDef)
+    return {"board_section", "lad_voiceover", "list_voiceover"} | ({x.name for x in ast.parse(f.read_text()).body if isinstance(x, ast.FunctionDef)
             and any(isinstance(y, ast.Call) and name(y) == "voiceover" for y in ast.walk(x))} if f.exists() else set())
 
 
@@ -97,7 +118,9 @@ def beats(video_dir: Path):
                     continue
                 calls = {name(y) for y in ast.walk(x) if isinstance(y, ast.Call)}
                 own = {y.name for y in ast.walk(x) if isinstance(y, ast.FunctionDef)}
-                yield f, cls, k, x.lineno, 60 * n / 150, calls <= KNOWN | own | plain and bool(calls & (WORDS | says))
+                wordy, rows = formulas(x)
+                known = KNOWN | own | plain | (TYPESET if rows and wordy >= max(2, rows - 1) else set())
+                yield f, cls, k, x.lineno, 60 * n / 150, calls <= known and bool(calls & (WORDS | TYPESET | says))
 
 
 def main() -> int:

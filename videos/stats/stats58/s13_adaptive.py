@@ -31,8 +31,12 @@ class Adaptive(LectureMixin, StatsScene):
         if heading.width > 12.5:
             heading.width = 12.5
         self.add(heading)
-        self.lad_voiceover(
-            (
+        board_section(self, [
+            ("dip ruler", r"an arm's own average can sit too low"),
+            ("rain hourglass", r"a bad start is sampled less, \ so it stays"),
+            ("sun repeat", r"a good start is sampled more, \ and washes out"),
+            ("intervals ?", r"whether intervals still cover is another question"),
+        ], narration=(
             "<bookmark mark='a'/> Adaptive sampling can bias an arm's sample mean. Nie and colleagues prove "
             'downward bias for a class of optimistic sampling designs under their conditions; it is not a theorem '
             "for every adaptive rule. <bookmark mark='b'/> A poor early outcome can reduce subsequent sampling, "
@@ -40,14 +44,7 @@ class Adaptive(LectureMixin, StatsScene):
             'observations and be averaged away. This explains the direction in our example, while different '
             "stopping and selection rules can produce other biases. <bookmark mark='d'/> Bias alone does not "
             'determine coverage. We simulate the actual nominal intervals and report their empirical coverage with '
-            'Monte Carlo uncertainty.'
-        ),
-            [(r"\text{Nie et al. (2018)}", r":", r"E[\bar Y_k] \le \mu_k \text{ for optimistic designs}", 38),
-             (r"\text{bad start}", r":", r"\text{sampled less: \ the bad luck stays}", 38),
-             (r"\text{good start}", r":", r"\text{sampled more: \ the good luck is diluted}", 38),
-             (r"\text{so}", r":", r"\text{downward bias for stated designs; \ assess coverage separately}", 38)],
-            [r"Nie, \ Tian, \ Taylor \& Zou", r"stuck with it", r"averaged away", r"the Board's next row"],
-            colors=[(0, FIXEDC), (3, FIXEDC)])
+            'Monte Carlo uncertainty.'))
 
     def why_bias(self):
         heading = label(r"Why adaptive averages are biased", font_size=30, color=WEALTHC).move_to([0, 3.35, 0])
@@ -113,8 +110,12 @@ class Adaptive(LectureMixin, StatsScene):
         if heading.width > 12.5:
             heading.width = 12.5
         self.add(heading)
-        self.lad_voiceover(
-            (
+        board_section(self, [
+            ("bell /= two_humps", r"with equal arms, \ the statistic need not be normal"),
+            ("scales dice", r"the shares never settle"),
+            ("!intervals", r"so the usual interval can miss"),
+            ("pie > bell", r"studentize each batch, \ then combine"),
+        ], narration=(
             "<bookmark mark='a'/> Zhang, Janson and Murphy give batched-bandit examples in which the usual "
             'estimator and t statistic fail to become normal, even asymptotically. Equal arms are the difficult '
             "case in their model. <bookmark mark='b'/> Allocation probabilities need not concentrate at a "
@@ -123,14 +124,7 @@ class Adaptive(LectureMixin, StatsScene):
             'resulting ordinary studentized statistic can have a nonnormal limit and invalidate nominal intervals. '
             "Our one-visitor-at-a-time simulation is a separate finite-sample illustration. <bookmark mark='d'/> "
             'Their batched OLS combines appropriately studentized batch contributions and is asymptotically normal '
-            "under the paper's sampling, moment and clipping conditions."
-        ),
-            [(r"\text{Zhang, \ Janson \& Murphy}", r":", r"\text{a nonnormal equal-arm batched-bandit example}", 38),
-             (r"\text{allocations}", r":", r"\text{need not concentrate at a deterministic limit}", 38),
-             (r"\Rightarrow", r"\;", r"\text{the } t\text{-statistic is not asymptotically normal}", 38),
-             (r"\text{fix}", r":", r"\text{studentize per batch, \ then combine}", 38)],
-            [r"NeurIPS (2020)", r"no stable allocation", r"the naive interval's failure", r"batched OLS"],
-            colors=[(2, FIXEDC), (3, CSC)])
+            "under the paper's sampling, moment and clipping conditions."))
 
     def aipw(self):
         heading = label('Predictable augmented scores', font_size=30, color=WEALTHC).move_to([0, 3.35, 0])

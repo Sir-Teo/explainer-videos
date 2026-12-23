@@ -1,7 +1,7 @@
 from __future__ import annotations
 
-import numpy as np
 
+from explainer.boards import board_section
 from videos.stats.stats64.common import *  # noqa: F403
 
 
@@ -62,19 +62,18 @@ class Benchmarks(LectureMixin, StatsScene):
             colors=[(3, HONC)])
 
     def clusters(self):
-        self.lad_voiceover(
+        board_section(self, [
+            ("links clipboard", r"questions are rarely independent"),
+            ("book > clipboard", r"one passage, \ several questions"),
+            ("!book !clipboard", r"misread the passage, \ miss them all"),
+            ("pie intervals", r"so count passages, \ not questions"),
+        ], narration=(
             "<bookmark mark='a'/> But benchmark questions are rarely independent. <bookmark mark='b'/> Reading-comprehension "
             "benchmarks ask several questions about each passage; coding benchmarks test several cases of each problem; "
             "translated benchmarks ask the same question in many languages. <bookmark mark='c'/> A model that misunderstands "
             "a passage tends to miss all its questions together. The scores are correlated within clusters. <bookmark "
             "mark='d'/> Then the iid error bar is too small, and the fix is Part twenty-three's cluster-robust standard "
-            "error: sum the residuals within each cluster before squaring.",
-            [(r"\text{clusters}", r":", r"\text{passages, \ problems, \ languages}", 40),
-             (r"\text{within}", r":", r"\text{correlated scores}", 40),
-             (r"\text{iid SE}", r":", r"\text{too small}", 40),
-             (r"\mathrm{SE}_{\text{CR}}^2", r"=", r"\frac{G}{G - 1}\,\frac{1}{n^2} \sum_c \Big(\sum_{i \in c} (s_i - \bar s)\Big)^2", 40)],
-            [r"the usual design", r"shared difficulty", r"over-confident", r"Part 23's CR1"],
-            colors=[(2, NAIVEC), (3, HONC)])
+            "error: sum the residuals within each cluster before squaring."))
 
     def chart(self):
         d = load("clustered")
@@ -133,15 +132,14 @@ class Benchmarks(LectureMixin, StatsScene):
             colors=[(2, NAIVEC), (3, HONC)])
 
     def practice(self):
-        self.lad_voiceover(
+        board_section(self, [
+            ("intervals clipboard", r"in practice"),
+            ("bars_two intervals", r"an error bar on every score"),
+            ("book*3", r"cluster on what was sampled"),
+            ("shuffle book", r"resample passages, \ not questions"),
+        ], narration=(
             "<bookmark mark='a'/> In practice. <bookmark mark='b'/> Report an error bar with every score, and say how it was "
             "computed. <bookmark mark='c'/> Cluster on the unit that was sampled: the passage, the problem, the source "
             "document. If questions were written by a handful of annotators, the annotator is a cluster too. <bookmark "
             "mark='d'/> Bootstrapping is rarely needed for a mean; when it is, resample clusters, not questions, or the "
-            "bootstrap inherits the iid mistake, as Part sixteen warned.",
-            [(r"\text{report}", r":", r"\text{every score with its SE}", 40),
-             (r"\text{cluster on}", r":", r"\text{the sampled unit}", 40),
-             (r"\text{annotators}", r":", r"\text{clusters too}", 40),
-             (r"\text{bootstrap}", r":", r"\text{resample clusters}", 40)],
-            [r"Miller (2024)", r"design-based", r"hidden clusters", r"Part 16"],
-            colors=[(3, HONC)])
+            "bootstrap inherits the iid mistake, as Part sixteen warned."))

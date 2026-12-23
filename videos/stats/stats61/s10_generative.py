@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer.boards import board_section
 from videos.stats.stats61.common import *  # noqa: F403
 
 
@@ -56,14 +57,13 @@ class Generative(LectureMixin, StatsScene):
             colors=[(2, FLOWC)])
 
     def pairing(self):
-        self.lad_voiceover(
-            "<bookmark mark='a'/> Pairing affects the regression problem used to learn a flow. <bookmark mark='b'/> Independent endpoint pairs can yield a curved conditional-mean velocity flow, so a one-step Euler approximation can be poor. Neither curvature nor integration difficulty is universal. <bookmark mark='c'/> Minibatch transport pairing often shortens paths and reduces conflicts. Its coupling is not the population optimal map. <bookmark mark='d'/> The ideal population quadratic-optimal coupling gives straight displacement interpolation under regularity. Finite batches, kernel smoothing, network error and numerical integration need not preserve this exactly. The next picture measures one toy implementation.",
-            [(r"\text{independent}", r":", r"\text{paths cross} \Rightarrow \text{curved flow}", 40),
-             (r"\text{many steps}", r":", r"\text{to integrate a curved flow}", 40),
-             (r"\text{OT pairing}", r":", r"\text{minibatch assignment}", 40),
-             (r"\text{no crossing}", r":", r"\text{straight flow, \ few steps}", 40)],
-            [r"rectified flow's motivation", r"the cost of curvature", r"Tong et al.; \ Pooladian et al.", r"Monge, \ 1781"],
-            colors=[(0, NAIVEC2), (3, PLANC)])
+        board_section(self, [
+            ("threads", r"pairs at random: \ paths cross"),
+            ("river steps", r"curved flow, \ many small steps"),
+            ("matching", r"pair by transport, \ batch by batch"),
+            ("straight", r"straight paths, \ few steps"),
+        ], narration=(
+            "<bookmark mark='a'/> Pairing affects the regression problem used to learn a flow. <bookmark mark='b'/> Independent endpoint pairs can yield a curved conditional-mean velocity flow, so a one-step Euler approximation can be poor. Neither curvature nor integration difficulty is universal. <bookmark mark='c'/> Minibatch transport pairing often shortens paths and reduces conflicts. Its coupling is not the population optimal map. <bookmark mark='d'/> The ideal population quadratic-optimal coupling gives straight displacement interpolation under regularity. Finite batches, kernel smoothing, network error and numerical integration need not preserve this exactly. The next picture measures one toy implementation."))
 
     def samples(self):
         d = load("flow")
@@ -140,20 +140,19 @@ class Generative(LectureMixin, StatsScene):
         self.clear_scene()
 
     def theory(self):
-        self.lad_voiceover(
+        board_section(self, [
+            ("dots_motion > photo", r"learn which way the data lie, \ through noise"),
+            ("target > photo", r"a good score gives good samples"),
+            ("straight < river", r"straight paths cost less to follow"),
+            ("neural_net book", r"more in AI, Built, \ Part 21"),
+        ], narration=(
             "<bookmark mark='a'/> What statistics can say about these models is just beginning. <bookmark mark='b'/> Diffusion "
             "models, a stochastic cousin of flow matching, estimate the score of the noised data; Kazusato Oko, Shunta Akiyama and Taiji Suzuki, "
             "and Sitan Chen, Sinho Chewi and co-authors, showed in 2023 that the score can be estimated at minimax rates "
             "for smooth densities, and that with a well-estimated score the samples are close to the data law. <bookmark mark='c'/> The "
             "transport view explains why straight, non-crossing paths are cheaper to integrate. <bookmark mark='d'/> The "
             "deep-learning side of this story, with the networks themselves, is *AI, Built* Part twenty-one; Part sixty-four "
-            "returns to what such models mean for statistics.",
-            [(r"\text{diffusion}", r":", r"\text{estimate the score } \nabla\log p_t", 40),
-             (r"\text{guarantees}", r":", r"\text{good score} \Rightarrow \text{good samples}", 40),
-             (r"\text{transport}", r":", r"\text{straight paths, \ cheap integration}", 40),
-             (r"\text{more}", r":", r"\textit{AI, Built} \text{ Part 21; \ Part 64}", 40)],
-            [r"Ho et al.; \ Song et al.", r"Oko et al.; \ Chen et al. (2023)", r"chapter 9's lesson", r"cross-references"],
-            colors=[(1, PLANC)])
+            "returns to what such models mean for statistics."))
 
     def penalty(self):
         self.lad_voiceover(

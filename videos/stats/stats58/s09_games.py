@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer.boards import board_section
 from videos.stats.stats58.common import *  # noqa: F403
 
 
@@ -144,8 +145,12 @@ class Games(LectureMixin, StatsScene):
         if heading.width > 12.5:
             heading.width = 12.5
         self.add(heading)
-        self.lad_voiceover(
-            (
+        board_section(self, [
+            ("coin scales", r"an $e$-value is what a test bet pays"),
+            ("stop_sign ? calendar", r"no fixed sample size, \ but the null's assumptions stay"),
+            ("coins_up > coins_up", r"fair bets multiply"),
+            ("speech coin", r"Shafer: \ a way to talk about evidence"),
+        ], narration=(
             "<bookmark mark='a'/> An e-value measures the payoff of a test bet, rather than the probability that a "
             "hypothesis is true. <bookmark mark='b'/> A sequentially valid betting construction can allow "
             'data-dependent stopping without a preplanned sample size. Its null-model or conditional-forecast '
@@ -153,14 +158,7 @@ class Games(LectureMixin, StatsScene):
             'conditional null expectation at most one. Merely choosing a bet before seeing its outcome does not '
             "establish that fairness. <bookmark mark='d'/> Shafer advocates this betting interpretation as a useful "
             'way for scientists to communicate evidence. That philosophical interpretation is separate from the '
-            'mathematical assumptions behind the guarantee.'
-        ),
-            [(r"\text{an e-value}", r":", r"\text{evidence, \ in units of money}", 38),
-             (r"\text{not needed}", r":", r"\text{a planned } n; \ \text{conditional null assumptions still needed}", 36),
-             (r"\text{it compounds}", r":", r"\text{the next study's bet multiplies in}", 38),
-             (r"\text{Shafer}", r":", r"\text{closer to how scientists reason}", 38)],
-            [r"a different currency", r"freedoms", r"chapter 4's product", r"a philosophical claim"],
-            colors=[(0, WEALTHC)])
+            'mathematical assumptions behind the guarantee.'))
 
     def scale(self):
         heading = label('A descriptive evidence scale', font_size=30, color=WEALTHC).move_to([0, 3.35, 0])

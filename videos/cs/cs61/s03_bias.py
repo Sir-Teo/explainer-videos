@@ -3,7 +3,7 @@ from __future__ import annotations
 import numpy as np
 
 from explainer.cs import *  # noqa: F403
-from videos.cs.cs61.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, load, mono, module_box
+from videos.cs.cs61.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, load, mono, module_box, ruled, share_said
 
 _ONES = ("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen "
          "seventeen eighteen nineteen").split()
@@ -44,6 +44,7 @@ def null_spreads(trials: int = 4000, seed: int = 0) -> np.ndarray:
 
 NULL = null_spreads()
 NULL_MED = float(np.median(NULL))
+TOP = max(0.30, 0.1 * float(np.ceil(10.5 * max(np.quantile(NULL, 0.995), B["env_spread"]))))     # of the histogram's axis
 NULL_ABOVE = float(np.mean(NULL >= B["env_spread"]))
 
 
@@ -154,15 +155,15 @@ class Bias(WatchScene):
                  say="Change nothing but the size of an environment variable the program never reads. Does its running time change?",
                  reveal="It shifts measurably: the stack moves, and with it alignment and caching.")
         head = label(r"Experiment one: \ the environment grows", font_size=36).to_edge(UP, buff=0.3)
-        lo, hi = 0.125, 0.165
-        ax = Axes(x_range=[0, 4096, 1024], y_range=[lo, hi, 0.01], x_length=7.4, y_length=4.4,
+        lo, hi, ticks, dec = ruled([*ONE, *[x for r in ENV for x in (r["min"], r["median"])]])
+        ax = Axes(x_range=[0, 4096, 1024], y_range=[lo, hi, ticks[1] - ticks[0]], x_length=7.4, y_length=4.4,
                   axis_config={"color": GREY_D, "include_numbers": False, "include_tip": False}).move_to(
             [-2.1, -0.15, 0])
         xt = VGroup(*[label(rf"{v:,}", font_size=16, color=GREY_B).next_to(ax.c2p(v, lo), DOWN, buff=0.1)
                       for v in (0, 1024, 2048, 3072, 4096)])
         xl = label(r"bytes added to the environment", font_size=18, color=GREY_A).next_to(xt, DOWN, buff=0.15)
-        yt = VGroup(*[label(rf"{v:.2f}", font_size=16, color=GREY_B).next_to(ax.c2p(0, v), LEFT, buff=0.12)
-                      for v in (0.13, 0.14, 0.15, 0.16)])
+        yt = VGroup(*[label(rf"{v:.{dec}f}", font_size=16, color=GREY_B).next_to(ax.c2p(0, v), LEFT, buff=0.12)
+                      for v in ticks])
         yl = label(r"seconds", font_size=18, color=GREY_A).next_to(ax, UP, buff=0.12).align_to(yt, LEFT)
         meds = VGroup(*[Dot(ax.c2p(r["bytes"], r["median"]), radius=0.055, color=HEAD) for r in ENV])
         mins = VGroup(*[Dot(ax.c2p(r["bytes"], r["min"]), radius=0.04, color=DATA) for r in ENV])
@@ -225,12 +226,12 @@ class Bias(WatchScene):
         lays.arrange(DOWN, aligned_edge=LEFT, buff=0.45).move_to([-4.3, 0.55, 0])
         addr = label(r"code laid out in this order, \ low addresses to high", font_size=17,
                      color=GREY_B).next_to(lays, DOWN, buff=0.3).align_to(lays, LEFT)
-        lo, hi = 0.125, 0.18
-        ax = Axes(x_range=[0, 3, 1], y_range=[lo, hi, 0.01], x_length=5.4, y_length=4.4,
+        lo, hi, ticks, dec = ruled(POOL)
+        ax = Axes(x_range=[0, 3, 1], y_range=[lo, hi, ticks[1] - ticks[0]], x_length=5.4, y_length=4.4,
                   axis_config={"color": GREY_D, "include_numbers": False, "include_ticks": False,
                                "include_tip": False}).move_to([3.5, -0.2, 0])
-        yt = VGroup(*[label(rf"{v:.2f}", font_size=16, color=GREY_B).next_to(ax.c2p(0, v), LEFT, buff=0.12)
-                      for v in (0.13, 0.15, 0.17)])
+        yt = VGroup(*[label(rf"{v:.{dec}f}", font_size=16, color=GREY_B).next_to(ax.c2p(0, v), LEFT, buff=0.12)
+                      for v in ticks])
         yl = label(r"seconds", font_size=18, color=GREY_A).next_to(ax, UP, buff=0.12).align_to(yt, LEFT)
         rng = np.random.default_rng(7)
         strips, medl, names = VGroup(), VGroup(), VGroup()
@@ -251,7 +252,7 @@ class Bias(WatchScene):
             "function lands at a new address. That changes how the hot loop lines up with the blocks in which the "
             "processor fetches instructions, and which branch-predictor entries its branches share. "
             f"<bookmark mark='b'/> Here are {say(len(LINK[0]['runs']))} runs of each order, with the environment "
-            "empty. The medians differ by under one percent, far inside the scatter of the runs. "
+            f"empty. The medians differ by {share_said(B['link_spread'], say)} percent, far inside the scatter of the runs. "
             "<bookmark mark='c'/> On this machine, for this small loop, link order shows no effect we can detect. "
             "That is not the same as no effect: an effect smaller than the noise would look exactly like this."
         ) as vo:
@@ -342,16 +343,16 @@ class Bias(WatchScene):
 
     def verdict(self):
         head = label(r"What our measurement shows, \ and what it does not", font_size=36).to_edge(UP, buff=0.3)
-        cnt, edges = np.histogram(NULL, bins=30, range=(0.0, 0.30))
+        cnt, edges = np.histogram(NULL, bins=30, range=(0.0, TOP))
         bw = 0.19
         bars = VGroup(*[Rectangle(width=bw - 0.02, height=max(0.02, 3.0 * c / cnt.max()), stroke_width=0,
                                   fill_color=GREY_B, fill_opacity=0.8) for c in cnt])
         bars.arrange(RIGHT, buff=0.02, aligned_edge=DOWN).move_to([-3.6, -0.4, 0]).align_to([0, -1.8, 0], DOWN)
         x0 = bars.get_left()[0]
-        xpos = lambda f: x0 + f / 0.30 * bars.width  # noqa: E731
+        xpos = lambda f: x0 + f / TOP * bars.width  # noqa: E731
         base = Line([x0, -1.8, 0], [bars.get_right()[0], -1.8, 0], color=GREY_C, stroke_width=1.5)
         xt = VGroup(*[label(rf"{v}\%", font_size=16, color=GREY_B).move_to([xpos(v / 100), -2.05, 0])
-                      for v in (0, 10, 20, 30)])
+                      for v in np.arange(0, 100 * TOP + 1, 10 if TOP <= 0.3 else 20).astype(int)])
         xl = label(rf"spread of {len(ENV)} medians, \ noise alone", font_size=17, color=GREY_A).next_to(
             xt, DOWN, buff=0.12)
         obs = DashedLine([xpos(B["env_spread"]), -1.8, 0], [xpos(B["env_spread"]), 1.5, 0], color=HEAD,
@@ -367,7 +368,7 @@ class Bias(WatchScene):
         stk = load("stack")
         shown = VGroup(label(r"shown", font_size=22, color=YES),
                        wrapped_label(rf"the medians moved by {100 * B['env_spread']:.0f}\% as an unused variable "
-                                     rf"grew, \ and by under 1\% across link orders", 5.6, font_size=19,
+                                     rf"grew, \ and by {'under 1' if B['link_spread'] < 0.01 else round(100 * B['link_spread'])}\% across link orders", 5.6, font_size=19,
                                      color=WHITE)).arrange(DOWN, aligned_edge=LEFT, buff=0.15)
         not_shown = VGroup(label(r"not shown", font_size=22, color=NO),
                            wrapped_label(r"that the environment caused it: \ noise alone explains a spread this size",
@@ -385,7 +386,8 @@ class Bias(WatchScene):
             " and repeat that four thousand times. <bookmark mark='b'/> Noise alone typically gives about "
             f"{say(100 * NULL_MED)} percent. Our {say(100 * B['env_spread'])} percent sits well inside it. "
             f"<bookmark mark='c'/> We have shown that the medians moved by {say(100 * B['env_spread'])} percent "
-            "while an unused variable grew, and by under one percent across link orders. <bookmark mark='d'/> We "
+            f"while an unused variable grew, and by {share_said(B['link_spread'], say)} percent across link orders. "
+            "<bookmark mark='d'/> We "
             "have not shown that the environment caused it. And there is a reason it may not have: on this "
             "machine, with address randomization on, Linux starts the stack at a different place on every run, "
             f"in sixteen-byte steps. We checked: a tiny C program printed {say(stk['distinct'])} different "

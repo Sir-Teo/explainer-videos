@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer.boards import board_section
 from videos.stats.stats64.common import *  # noqa: F403
 
 
@@ -55,20 +56,19 @@ class SBI(LectureMixin, StatsScene):
             colors=[(3, NAIVEC)])
 
     def crisis(self):
-        self.lad_voiceover(
+        board_section(self, [
+            ("magnifier book", r"2022: \ a trust crisis?"),
+            ("target !intervals", r"90\% regions that hold the truth less often"),
+            ("clipboard shield_check", r"so check coverage every time"),
+            ("cycle3 target", r"a simulator lets you"),
+        ], narration=(
             "<bookmark mark='a'/> Joeri Hermans and colleagues checked, in 2022, under the title A Trust Crisis in "
             "Simulation-Based Inference? <bookmark mark='b'/> Across benchmark problems and methods, many posterior "
             "approximations were overconfident: their ninety percent credible regions contained the true parameter "
             "less than ninety percent of the time. <bookmark mark='c'/> They recommended checking coverage routinely, and "
             "preferring conservative methods, such as ensembles of estimators. <bookmark mark='d'/> Coverage is checkable "
             "because the simulator is available: simulate new pairs, and see how often the credible region contains the "
-            "parameter that generated the data.",
-            [(r"\text{audit}", r":", r"\text{Hermans et al. (2022)}", 40),
-             (r"\text{found}", r":", r"\text{overconfident posteriors}", 40),
-             (r"\text{advice}", r":", r"\text{check coverage; \ prefer conservative}", 40),
-             (r"\text{possible because}", r":", r"\text{fresh simulations}", 40)],
-            [r"TMLR (2022)", r"under-coverage", r"ensembles", r"Part 26's SBC"],
-            colors=[(1, NAIVEC)])
+            "parameter that generated the data."))
 
     def toy(self):
         self.lad_voiceover(
@@ -123,11 +123,10 @@ class SBI(LectureMixin, StatsScene):
         self.clear_scene()
 
     def sbc(self):
-        self.lad_voiceover(
-            "<bookmark mark='a'/> The general check is Part twenty-six's simulation-based calibration. <bookmark mark='b'/> Draw theta from the prior, simulate x, compute the approximate posterior, and record the rank of the true theta among posterior draws. <bookmark mark='c'/> Correct posterior draws give uniform ranks under the SBC experiment. U shapes, humps and slopes can suggest spread or bias errors, but do not uniquely diagnose them. Uniform ranks are necessary and not sufficient: returning the prior while ignoring data can also pass basic SBC. <bookmark mark='d'/> And when the simulator itself is wrong about the world, no calibration on simulations can reveal it: Part twenty-eight's model checking against real data is still required.",
-            [(r"\text{SBC}", r":", r"\text{rank of the true } \theta \text{ among draws}", 40),
-             (r"\text{calibrated}", r":", r"\text{uniform ranks}", 40),
-             (r"\text{shapes}", r":", r"\text{U: \ overconfident; \ hump: \ under}", 40),
-             (r"\text{misspecified simulator}", r":", r"\text{invisible to SBC}", 40)],
-            [r"Talts et al. (2018)", r"Part 26", r"diagnosis", r"Part 28"],
-            colors=[(3, NAIVEC)])
+        board_section(self, [
+            ("target ruler", r"a check for any simulator"),
+            ("dice > dots_motion > results", r"draw, \ simulate, \ fit, \ rank"),
+            ("bars_two = bars_two", r"the ranks should come out flat"),
+            ("world ? cycle3", r"but a wrong simulator passes too"),
+        ], narration=(
+            "<bookmark mark='a'/> The general check is Part twenty-six's simulation-based calibration. <bookmark mark='b'/> Draw theta from the prior, simulate x, compute the approximate posterior, and record the rank of the true theta among posterior draws. <bookmark mark='c'/> Correct posterior draws give uniform ranks under the SBC experiment. U shapes, humps and slopes can suggest spread or bias errors, but do not uniquely diagnose them. Uniform ranks are necessary and not sufficient: returning the prior while ignoring data can also pass basic SBC. <bookmark mark='d'/> And when the simulator itself is wrong about the world, no calibration on simulations can reveal it: Part twenty-eight's model checking against real data is still required."))

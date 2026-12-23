@@ -3,7 +3,6 @@ from __future__ import annotations
 from explainer.industry import draw as D
 from explainer import storyboard as B
 
-import numpy as np
 
 from explainer.boards import board_section
 from videos.stats.stats64.common import *  # noqa: F403
@@ -82,34 +81,32 @@ class Hook(LectureMixin, StatsScene):
             colors=[(2, NAIVEC)])
 
     def everywhere(self):
-        self.lad_voiceover(
+        board_section(self, [
+            ("clipboard", r"the benchmark is the easy case"),
+            ("ballot speech", r"arenas: \ people vote between answers"),
+            ("robot_head clipboard", r"models grade models, \ and feed them"),
+            ("hubs phone", r"and the users affect each other"),
+        ], narration=(
             "<bookmark mark='a'/> And the benchmark is the easy case. <bookmark mark='b'/> Arenas rank models by people's "
             "votes between pairs of answers: a logistic regression, Part twenty-four's. <bookmark mark='c'/> Labels are "
             "increasingly produced by other models, which makes them measurements with error, Part forty-one's. Training data "
             "is increasingly produced by models too, which feeds a fitted distribution back into its own fit. <bookmark "
             "mark='d'/> And when a model is deployed, its users interact, Part sixty-two's interference. Every lesson of the "
-            "degree has a new home.",
-            [(r"\text{benchmarks}", r":", r"\text{samples of questions}", 40),
-             (r"\text{arenas}", r":", r"\text{Bradley--Terry regressions}", 40),
-             (r"\text{labels and data}", r":", r"\text{from models}", 40),
-             (r"\text{deployment}", r":", r"\text{interference}", 40)],
-            [r"Parts 8 and 11", r"Part 24", r"Parts 34 and 41", r"Part 62"],
-            colors=[(2, JUDGEC)])
+            "degree has a new home."))
 
     def lesson(self):
-        self.lad_voiceover(
+        board_section(self, [
+            ("clipboard", r"a modest claim"),
+            ("robot_head ruler", r"a score is an estimate from a sample"),
+            ("wrench*3", r"the tools to report it honestly exist"),
+            ("hollow_mask repeat", r"new: \ a model fed on its own output"),
+        ], narration=(
             "<bookmark mark='a'/> The thesis of this part is modest. <bookmark mark='b'/> Machine learning's evaluations "
             "are statistical estimates, made from samples, often reused, sometimes graded by machines. <bookmark mark='c'/> "
             "The tools to report them honestly already exist: clustered standard errors, paired designs, sandwich "
             "intervals, prediction-powered inference, conformal guarantees, randomized designs. <bookmark mark='d'/> What is "
             "new is the scale, and a few genuinely new questions, such as what happens when a model learns from its own "
-            "output.",
-            [(r"\text{evaluations}", r":", r"\text{statistical estimates}", 40),
-             (r"\text{often}", r":", r"\text{reused, \ machine-graded}", 40),
-             (r"\text{the tools}", r":", r"\text{already in the degree}", 40),
-             (r"\text{new}", r":", r"\text{scale, \ and self-consumption}", 40)],
-            [r"the thesis", r"the setting", r"Parts 11--58", r"chapter 7"],
-            colors=[(2, HONC)])
+            "output."))
 
     def taxonomy(self):
         board_section(self, [

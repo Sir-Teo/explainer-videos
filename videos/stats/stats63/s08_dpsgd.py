@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer.boards import board_section
 from videos.stats.stats63.common import *  # noqa: F403
 
 
@@ -86,20 +87,19 @@ class DPSGD(LectureMixin, StatsScene):
         self.clear_scene()
 
     def memorize(self):
-        self.lad_voiceover(
+        board_section(self, [
+            ("neural_net ? table", r"why protect a model?"),
+            ("speech envelope", r"GPT-2 recited names and addresses"),
+            ("neural_net = table", r"a model is a statistic of its data"),
+            ("!p10/1 neural_net", r"take one person out: \ it says nearly the same"),
+        ], narration=(
             "<bookmark mark='a'/> Why bother, for a model rather than a table? <bookmark mark='b'/> Because large models "
             "memorize. Nicholas Carlini and colleagues extracted, in 2021, hundreds of verbatim training sequences from the "
             "language model GPT-2, including names, phone numbers and addresses, by sampling from it and ranking the outputs. "
             "<bookmark mark='c'/> A model is a statistic of its training data, with millions of parameters: Dinur and "
             "Nissim's reconstruction warning applies to it. <bookmark mark='d'/> Differential privacy bounds memorization "
             "directly: whatever the model outputs, it would have output with nearly the same probability without any one "
-            "training example.",
-            [(r"\text{memorization}", r":", r"\text{verbatim training text extracted}", 40),
-             (r"\text{a model}", r":", r"\text{a statistic with many parameters}", 40),
-             (r"\text{so}", r":", r"\text{reconstruction applies}", 40),
-             (r"\text{DP}", r":", r"\text{bounds every example's influence}", 40)],
-            [r"Carlini et al. (2021)", r"a release", r"Dinur \& Nissim (2003)", r"the guarantee"],
-            colors=[(0, BADC), (3, OKC)])
+            "training example."))
 
     def membership(self):
         self.lad_voiceover(
@@ -130,16 +130,15 @@ class DPSGD(LectureMixin, StatsScene):
             colors=[(1, OKC)])
 
     def disparate(self):
-        self.lad_voiceover(
+        board_section(self, [
+            ("bridge scales", r"from privacy to fairness"),
+            ("p10/2 decay", r"the rare groups can lose more accuracy"),
+            ("spike snip", r"their examples stand out, \ and get clipped"),
+            ("scales ?", r"so what would fair mean?"),
+        ], narration=(
             "<bookmark mark='a'/> A bridge to the second half. <bookmark mark='b'/> Eugene Bagdasaryan, Omid Poursaeed "
             "and Vitaly Shmatikov documented settings in 2019 where DP-SGD imposed larger accuracy losses on underrepresented groups. This is an empirical risk, not a universal ordering for every dataset or training recipe. "
             "<bookmark mark='c'/> The reason is in the mechanism: rare examples have large, unusual gradients, which are the "
             "ones clipping cuts, and their signal is the one the noise drowns. <bookmark mark='d'/> Privacy for everyone can "
             "be paid for unequally. Which raises the question of the next four chapters: what would it mean for a "
-            "statistical procedure to be fair?",
-            [(r"\text{DP-SGD}", r":", r"\text{larger accuracy loss for small groups}", 40),
-             (r"\text{why}", r":", r"\text{clipping and noise hit rare gradients}", 40),
-             (r"\text{so}", r":", r"\text{privacy paid for unequally}", 40),
-             (r"\text{next}", r":", r"\text{what is fair?}", 40)],
-            [r"Bagdasaryan et al. (2019)", r"the mechanism", r"a disparity", r"chapters 8--11"],
-            colors=[(0, BADC)])
+            "statistical procedure to be fair?"))

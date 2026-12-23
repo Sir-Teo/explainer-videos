@@ -1,7 +1,7 @@
 from __future__ import annotations
 
-import numpy as np
 
+from explainer.boards import board_section
 from videos.stats.stats63.common import *  # noqa: F403
 
 
@@ -26,19 +26,18 @@ class CausalFairness(LectureMixin, StatsScene):
         self.answer()
 
     def limits(self):
-        self.lad_voiceover(
+        board_section(self, [
+            ("scatter eye", r"all of these only watch"),
+            ("causal_graph = causal_graph", r"two worlds can give the same data"),
+            ("eye_crossed", r"no such test tells them apart"),
+            ("causal_graph gavel", r"unfair is about how it came to be"),
+        ], narration=(
             "<bookmark mark='a'/> The criteria of chapter eight are all observational: statements about the joint "
             "distribution of score, outcome and group. <bookmark mark='b'/> Moritz Hardt and coauthors noted that two "
             "worlds with different causal structures can produce identical joint distributions, one in which the score "
             "uses the group through a legitimate path and one in which it uses it through an illegitimate one. <bookmark "
             "mark='c'/> No observational criterion can tell them apart. <bookmark mark='d'/> To say which dependence is "
-            "unfair, one needs to say how it arose, and that is a causal question, Part thirty-six's territory.",
-            [(r"\text{chapter 8}", r":", r"\text{statements about } P(R, Y, A)", 40),
-             (r"\text{two worlds}", r":", r"\text{same distribution, \ different causes}", 40),
-             (r"\text{so}", r":", r"\text{observational criteria cannot decide}", 40),
-             (r"\text{needed}", r":", r"\text{a causal model}", 40)],
-            [r"observational", r"Hardt, \ Price \& Srebro (2016)", r"indistinguishable", r"Part 36"],
-            colors=[(2, BADC), (3, OKC)])
+            "unfair, one needs to say how it arose, and that is a causal question, Part thirty-six's territory."))
 
     def definition(self):
         self.lad_voiceover(
@@ -115,36 +114,34 @@ class CausalFairness(LectureMixin, StatsScene):
         self.clear_scene()
 
     def paths(self):
-        self.lad_voiceover(
+        board_section(self, [
+            ("links ?", r"not every path is unfair"),
+            ("two_paths door", r"a free choice may pass, \ a stand-in may not"),
+            ("snip links", r"cut only the forbidden paths"),
+            ("gavel", r"which ones is a moral choice"),
+        ], narration=(
             "<bookmark mark='a'/> Not every path from the group is unfair. <bookmark mark='b'/> Niki Kilbertus and "
             "colleagues, also in 2017, separated proxy variables from resolving variables: a path through a variable "
             "chosen freely, such as the department applied to, may be acceptable, while a path through a proxy for the "
             "group is not. <bookmark mark='c'/> Razieh Nabi and Ilya Shpitser made it a path-specific effect, Part "
             "thirty-six's mediation analysis: constrain the effect of A along the forbidden paths only, and estimate the "
             "best predictor subject to that. <bookmark mark='d'/> Which paths are forbidden is a moral and legal choice; "
-            "once made, the statistics are identification and estimation, as in Part sixty-two.",
-            [(r"\text{resolving variables}", r":", r"\text{acceptable paths}", 40),
-             (r"\text{proxies}", r":", r"\text{forbidden paths}", 40),
-             (r"\text{path-specific}", r":", r"\text{constrain effects on forbidden paths}", 40),
-             (r"\text{then}", r":", r"\text{identify and estimate}", 40)],
-            [r"Kilbertus et al. (2017)", r"proxies", r"Nabi \& Shpitser (2018)", r"Part 62"],
-            colors=[(2, OKC)])
+            "once made, the statistics are identification and estimation, as in Part sixty-two."))
 
     def critique(self):
-        self.lad_voiceover(
+        board_section(self, [
+            ("megaphone ?", r"the idea has critics"),
+            ("person ? person", r"the same life, \ with another race?"),
+            ("crystal causal_graph", r"and it rests on a model nobody can check"),
+            ("clipboard scales", r"say what you assume, \ and let others judge"),
+        ], narration=(
             "<bookmark mark='a'/> The approach has critics. <bookmark mark='b'/> It needs a counterfactual: what would "
             "this person's record have been, had their race been different? The legal scholar Issa Kohler-Hausmann argued "
             "that race is not a variable one can intervene on while holding the rest of a life fixed, because so much of a "
             "life is constituted by it. <bookmark mark='c'/> And the answer depends entirely on an unverifiable model, here "
             "of how policing adds priors. A different model gives a different fair predictor. <bookmark mark='d'/> The "
             "honest position, as in Part sixty-two's sensitivity analysis: state the causal assumptions, show how the "
-            "conclusion moves when they change, and let the reader judge.",
-            [(r"\text{the counterfactual}", r":", r"\text{race as an intervention?}", 40),
-             (r"\text{the model}", r":", r"\text{unverifiable from the data}", 40),
-             (r"\text{different model}", r":", r"\text{different fair predictor}", 40),
-             (r"\text{honest}", r":", r"\text{assumptions, \ then sensitivity}", 40)],
-            [r"Kohler-Hausmann (2019)", r"the policing model", r"no free lunch", r"Part 62"],
-            colors=[(0, BADC), (3, OKC)])
+            "conclusion moves when they change, and let the reader judge."))
 
     def rules(self):
         self.lad_voiceover(

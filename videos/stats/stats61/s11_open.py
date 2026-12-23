@@ -61,19 +61,18 @@ class OpenProblems(LectureMixin, StatsScene):
         self.clear_scene()
 
     def op_curse(self):
-        self.lad_voiceover(
+        board_section(self, [
+            ("ruler ? cloud", r"what to measure instead?"),
+            ("wave pie separator", r"smooth, \ slice, \ or project"),
+            ("spike billing_clock ?", r"possible with little data, \ but maybe not fast"),
+            ("puzzle ruler", r"the right stand-in is open"),
+        ], narration=(
             "<bookmark mark='a'/> Problem one: what to estimate instead. <bookmark mark='b'/> The curse can be escaped by "
             "smoothing, entropic or kernel; by slicing, averaging one-dimensional distances over random directions; or by "
             "projecting onto the few directions where the laws differ most. <bookmark mark='c'/> Jonathan Niles-Weed and "
             "Philippe Rigollet's spiked transport model, in 2022, showed that a low-dimensional difference can be estimated "
             "fast in principle, and gave evidence that no efficient algorithm achieves it. <bookmark mark='d'/> Which "
-            "surrogate keeps the geometry that matters, with rates and algorithms that match, is open.",
-            [(r"\text{problem 1}", r":", r"\text{surrogates for } W_p", 40),
-             (r"\text{routes}", r":", r"\text{smooth, \ slice, \ project}", 40),
-             (r"\text{spiked transport}", r":", r"\text{fast statistically, \ maybe not computationally}", 38),
-             (r"\text{open}", r":", r"\text{the right surrogate, \ with matching rates}", 40)],
-            [r"the curse", r"sliced and max-sliced $W$", r"Niles-Weed \& Rigollet (2022)", r"a statistical-computational gap"],
-            colors=[(3, NAIVEC2)])
+            "surrogate keeps the geometry that matters, with rates and algorithms that match, is open."))
 
     def op_inference(self):
         self.lad_voiceover(
@@ -86,49 +85,46 @@ class OpenProblems(LectureMixin, StatsScene):
             colors=[(3, NAIVEC2)])
 
     def op_ranks(self):
-        self.lad_voiceover(
+        board_section(self, [
+            ("results cloud", r"ranks in many dimensions, \ at scale"),
+            ("hourglass vs cloud", r"exact is slow, \ fast is not exact"),
+            ("scatter contour", r"quantiles of a vector outcome"),
+            ("wrench ?", r"a full toolkit is open"),
+        ], narration=(
             "<bookmark mark='a'/> Problem three: ranks at scale, and beyond testing. <bookmark mark='b'/> The exact "
             "assignment costs n cubed; entropic ranks are faster but lose exact distribution-freeness. <bookmark mark='c'/> "
             "Vector quantile regression, from Guillaume Carlier, Victor Chernozhukov and Alfred Galichon, extends "
             "conditional quantiles to vector outcomes, with open questions about estimation rates and inference. <bookmark "
             "mark='d'/> A full multivariate rank-based toolkit, with efficient tests, regression and confidence regions that "
-            "scale to large n, is open.",
-            [(r"\text{problem 3}", r":", r"\text{multivariate ranks at scale}", 40),
-             (r"\text{cost}", r":", r"O(n^3) \text{ exact; \ entropic: \ fast, \ not exact}", 40),
-             (r"\text{regression}", r":", r"\text{vector quantile regression}", 40),
-             (r"\text{open}", r":", r"\text{an efficient, \ scalable rank toolkit}", 40)],
-            [r"chapter 7", r"a trade-off", r"Carlier, \ Chernozhukov \& Galichon (2016)", r"Part 16, \ in $\mathbb R^d$"],
-            colors=[(3, NAIVEC2)])
+            "scale to large n, is open."))
 
     def op_sampling(self):
-        self.lad_voiceover(
+        board_section(self, [
+            ("contour steps ?", r"how many looks at the slope?"),
+            ("bell shield_check", r"one smooth peak: \ well understood"),
+            ("two_humps maze", r"many peaks: \ it can be exponentially hard"),
+            ("map_dots ?", r"the map in between is open"),
+        ], narration=(
             "<bookmark mark='a'/> Problem four: the complexity of sampling. <bookmark mark='b'/> For strongly log-concave "
             "targets, upper bounds on the number of gradient queries are sharp in some regimes; Sinho Chewi and co-authors "
             "proved the first matching lower bounds in low dimension. <bookmark mark='c'/> For general targets, with "
             "several modes, sampling can be exponentially hard, and the useful middle ground is not mapped. <bookmark "
             "mark='d'/> The query complexity of sampling, as complete as that of convex optimization, is open: see Chewi's "
-            "book on log-concave sampling.",
-            [(r"\text{problem 4}", r":", r"\text{how many gradient queries?}", 40),
-             (r"\text{log-concave}", r":", r"\text{upper bounds; \ some lower bounds}", 40),
-             (r"\text{multimodal}", r":", r"\text{exponentially hard in general}", 40),
-             (r"\text{open}", r":", r"\text{a complexity theory like optimization's}", 40)],
-            [r"chapter 8", r"Chewi et al.", r"metastability", r"Chewi, \ \emph{Log-Concave Sampling}"],
-            colors=[(3, NAIVEC2)])
+            "book on log-concave sampling."))
 
     def op_generative(self):
-        self.lad_voiceover(
+        board_section(self, [
+            ("photo ? photo", r"does the model make, \ or copy?"),
+            ("photo = photo", r"a perfect fit gives back the training data"),
+            ("photo*3 star", r"some copying seen, \ and much that is new"),
+            ("ruler ?", r"when, \ and how would we measure it?"),
+        ], narration=(
             "<bookmark mark='a'/> Problem five: the statistics of generative models. <bookmark mark='b'/> A flow fitted "
             "perfectly to the training sample reproduces the training points: the empirical law is the minimizer. <bookmark "
             "mark='c'/> Nicholas Carlini and co-authors extracted near copies of training images from a diffusion model in "
             "2023. Yet trained models also generalize, producing new, plausible samples. <bookmark mark='d'/> When a "
             "learned flow generalizes rather than memorizes, and how to measure the distance between its samples and the "
-            "true law in high dimension, are open, and are Part sixty-four's questions.",
-            [(r"\text{problem 5}", r":", r"\text{generalization of generative models}", 40),
-             (r"\text{the optimum}", r":", r"\text{the empirical law: \ memorization}", 40),
-             (r"\text{observed}", r":", r"\text{some copying, \ much generalization}", 40),
-             (r"\text{open}", r":", r"\text{when, \ and how to measure it}", 40)],
-            [r"chapter 9", r"the plug-in's fixed point", r"Carlini et al. (2023)", r"Part 64"],
-            colors=[(3, NAIVEC2)])
+            "true law in high dimension, are open, and are Part sixty-four's questions."))
 
     def problems(self):
         board_section(self, [
