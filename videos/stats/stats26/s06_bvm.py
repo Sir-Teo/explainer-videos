@@ -69,6 +69,7 @@ class BvM(StatsScene):
             tv = label(rf"TV $= {P['tv']:.3f}$", font_size=22, color=HIT).next_to(A, DOWN, buff=0.25)
             group.add(A)
             curves.append((c1, c2, tv))
+        group.wide_shot = True      # the three are compared
         rows = fit_rows(VGroup(
             label(r"orange: \ the posterior for a Poisson rate, \ Jeffreys's prior", font_size=22, color=POST),
             label(r"blue dashed: \ $N(\hat\lambda, \hat\lambda/n)$, \ likelihood-based normal uncertainty", font_size=22, color=RAW),

@@ -9,7 +9,7 @@ import numpy as np
 import pytest
 
 pytest.importorskip("manim")
-from manim import (DOWN, LEFT, RIGHT, UP, Circle, Create, FadeIn, MovingCameraScene, Rectangle, RoundedRectangle, Text,  # noqa: E402
+from manim import (DOWN, LEFT, RIGHT, UP, Circle, Create, FadeIn, FadeOut, MovingCameraScene, Rectangle, RoundedRectangle, Text,  # noqa: E402
                    ValueTracker, VGroup, tempconfig)
 
 from explainer import director as d  # noqa: E402
@@ -198,6 +198,41 @@ def test_it_stands_back(why, monkeypatch):
 
     s = film(body)
     assert not s.shots and s._is_home()
+
+
+def test_a_shot_of_a_table_keeps_the_heads_of_its_columns():
+    def body(self):
+        rows = VGroup(*[VGroup(*[Text(f"{10 * i + j}", font_size=22).move_to([j - 5, 2.6 - 0.7 * i, 0]) for j in range(3)])
+                        for i in range(6)])
+        table = d.headed(rows, rows[0])
+        reveal(self, table[0], *table[1:])
+        f = self._frame()
+        self.top, self.left = f.get_top()[1], f.get_left()[0]
+        self.heads = d.box(table[0])
+        self.close = not self._is_home()
+
+    s = film(body)
+    assert s.close and s.top >= s.heads[3] and s.left <= s.heads[0]
+
+
+def test_what_a_scene_takes_away_does_not_come_back():
+    """Lines that fade out as the next is said large in their place are gone for good."""
+    from explainer.analysis import label, wrapped_label
+
+    def body(self):
+        old = VGroup(*[wrapped_label("what was said here first, and what followed from it, has had its time on screen",
+                                     12.0, 22).move_to([0, y, 0]) for y in (-1.5, -2.3, -3.1)])
+        new = label("the next thing said is a sentence too, and it needs the room", font_size=16).move_to(DOWN * 2.3)
+        self._vo = Line(self, 100.0, {})
+        self.add(*[Rectangle(width=4.4, height=4.6).move_to([x, 1.6, 0]) for x in (-4.7, 0, 4.7)], *old)
+        self._opened = True
+        self.play(FadeOut(old), FadeIn(new))
+        assert self._big, "said large, where the old lines were"
+        self._file()
+        on = {id(x) for m in self.mobjects for x in m.get_family()}
+        self.back = [x for x in old.get_family() if id(x) in on]
+
+    assert not film(body).back
 
 
 def test_a_source_line_keeps_its_place_in_the_frame():

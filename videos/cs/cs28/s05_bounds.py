@@ -47,7 +47,7 @@ class Bounds(WatchScene):
                       label(r"Hamming: \ balls must fit", font_size=17, color=HEAD),
                       label(r"linear programming \ (MRRW)", font_size=17, color=NO),
                       label(r"Gilbert--Varshamov: \ achievable", font_size=17, color=YES)).arrange(
-            DOWN, aligned_edge=LEFT, buff=0.1).move_to(ax.c2p(0.36, 0.86))
+            DOWN, aligned_edge=LEFT, buff=0.1).next_to(ax.c2p(0.5, 1.07), DOWN, buff=0).align_to(ax.c2p(0.52, 0), RIGHT)
         pts = VGroup()
         for p in b["points"]:
             if p["delta"] > 0.5:

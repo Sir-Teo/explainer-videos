@@ -83,14 +83,14 @@ class Stopping(VoiceoverScene):
     def inhibition(self):
         d = load("stop")
         head = heading(r"The inhibition function, \ and the stop time recovered")
-        A = axes([0, 0.5], [0, 1], x_length=5.6, y_length=3.2, xticks=[0, 0.1, 0.2, 0.3, 0.4, 0.5],
+        A = axes([0, 0.5], [0, 1], x_length=5.6, y_length=2.4, xticks=[0, 0.1, 0.2, 0.3, 0.4, 0.5],
                  yticks=[0, 0.5, 1], xfmt=lambda v: f"{v:.1f}", yfmt=lambda v: f"{v:.1f}",
-                 xlabel=r"stop-signal delay, \ s", ylabel=r"P(respond on a stop trial)", center=[-3.3, 0.8, 0],
+                 xlabel=r"stop-signal delay, \ s", ylabel=r"P(respond on a stop trial)", center=[-3.3, 1.35, 0],
                  font_size=15)
         inh = curve(A.ax, d["ssd"], d["p_respond"], LOST, 3)
         B = axes([0, 0.5], [0.15, 0.3], x_length=5.6, y_length=1.6, xticks=[0, 0.25, 0.5], yticks=[0.15, 0.22, 0.3],
                  xfmt=lambda v: f"{v:.2f}", yfmt=lambda v: f"{v:.2f}", ylabel=r"SSRT estimate, \ s",
-                 center=[-3.3, -2.3, 0], font_size=15)
+                 center=[-3.3, -2.0, 0], font_size=15)
         ok = np.isfinite(d["estimates"])
         est = scatter(B.ax, d["ssd"][ok], d["estimates"][ok], MODEL, 0.07, 1)
         truth = DashedLine(B.ax.c2p(0, d["ssrt"]), B.ax.c2p(0.5, d["ssrt"]), color=BOUND, stroke_width=2)

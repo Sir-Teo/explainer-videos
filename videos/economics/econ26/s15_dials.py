@@ -47,7 +47,7 @@ class Dials(VoiceoverScene):
         dial = dials.DIALS["crisis_cost"]
         c = load("crisis")
         head = status_head(dial, r"the output cost of a banking crisis \ (new)")
-        frame, rows = dial_rows(dial, 0.0, 20.0, [0, 5, 10, 15, 20], r"percent of GDP", top=2.0, step=0.68,
+        frame, rows = dial_rows(dial, 0.0, 20.0, [0, 5, 10, 15, 20], r"percent of GDP", top=2.2, step=0.6,
                                 fmt="{:.1f}")
         meaning = wrapped_label(tex_safe(dial.meaning), 12.0, 17, GREY_A).to_edge(DOWN, buff=0.55)
         tag = published_tag(r"Reinhart and Rogoff, \ AER 99(2) (2009); \ Cerra and Saxena, \ AER 98(1) (2008); \ "

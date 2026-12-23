@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer.director import headed
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs6.common import box, fmt, sci  # noqa: F401
 from videos.cs.cs7.common import mono as _mono
@@ -70,7 +71,7 @@ def grid_table(header, rows, widths, row_h=0.42, font_size=18, header_color=GREY
         g.cells.append(line)
     g.rule = Line([0, -row_h / 2, 0], [sum(widths), -row_h / 2, 0], color=GREY_D, stroke_width=1.5)
     g.add(g.rule)
-    return g
+    return headed(g, g.cells[0])
 
 
 def ir_block(label: str, lines: list, color=DATA, size=15, width=None):

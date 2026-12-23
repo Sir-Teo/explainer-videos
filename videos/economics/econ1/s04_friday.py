@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer.director import headed
 from videos.economics.econ1.common import *  # noqa: F403
 
 
@@ -23,7 +24,7 @@ def grid_table(header, rows, col_w=(2.6, 2.4, 2.4), row_h=0.62, font_size=28, co
     total_w = sum(col_w)
     g.add(Line([0, -row_h / 2, 0], [total_w, -row_h / 2, 0], color=GREY_D, stroke_width=1.5))
     g.cells = cells
-    return g
+    return headed(g, g.cells[0])
 
 
 class Friday(VoiceoverScene):

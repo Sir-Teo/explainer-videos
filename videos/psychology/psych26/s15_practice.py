@@ -21,7 +21,7 @@ class Practice(VoiceoverScene):
 
     def defaults(self):
         head = heading(r"The power of the default")
-        A = axes([-0.5, 1.5], [0, 100], x_length=4.4, y_length=3.6, xticks=None, yticks=[0, 50, 100],
+        A = axes([-0.5, 1.5], [0, 112], x_length=4.4, y_length=4.0, xticks=None, yticks=[0, 50, 100],
                  yfmt=lambda v: f"{v:.0f}\\%", ylabel=r"effective consent to organ donation",
                  center=[-3.6, -0.3, 0], font_size=16)
         b = VGroup(bars(A.ax, [0], [12.0], LOSS, width=0.6), bars(A.ax, [1], [99.98], GAIN, width=0.6))

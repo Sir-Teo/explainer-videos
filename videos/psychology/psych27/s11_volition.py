@@ -36,7 +36,9 @@ class Volition(VoiceoverScene):
                             (0.0, r"movement", WHITE)]:
             tick = Line(line.n2p(v) + DOWN * 0.18, line.n2p(v) + UP * 0.18, color=col, stroke_width=5)
             marks.add(VGroup(tick, label(txt, font_size=18, color=col).next_to(tick, UP, buff=0.1)))
-        marks[0][1].shift(LEFT * 0.4)
+        marks[0][1].shift(LEFT * 0.75)
+        marks[1][1].shift(LEFT * 0.35)
+        marks[2][1].shift(RIGHT * 0.45)
         sec = label(r"seconds from the movement", font_size=18, color=GREY_B).next_to(nums, DOWN, buff=0.15)
         rows = rows_of([
             (r"Kornhuber and Deecke, \ 1965: \ a slow negative ramp over motor areas before a voluntary movement, \ "

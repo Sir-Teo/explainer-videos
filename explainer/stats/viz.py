@@ -1704,6 +1704,7 @@ class TauExplorer(VGroup):
         self.bottom.ylabel = label(r"p($\tau \mid y$)", font_size=font_size + 2, color=GREY_A).next_to(self.bottom.ax, LEFT, buff=0.2)
         self.bottom.add(self.bottom.ylabel)
         ax, bx = self.top.ax, self.bottom.ax
+        self.bottom.shift(RIGHT * (ax.c2p(0, 0)[0] - bx.c2p(0, 0)[0]))      # one tau axis: the cursor stands upright
         cols = colors or [S.EST] * cm.shape[1]
         self.curves = VGroup()
         self.names = VGroup()

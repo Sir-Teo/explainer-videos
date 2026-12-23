@@ -55,9 +55,9 @@ class Feedback(VoiceoverScene):
 
     def rrr(self):
         head = heading(r"Seventeen laboratories, \ 2016")
-        A = axes([-0.4, 1.4], [0, 3], x_length=8.0, y_length=2.4, xticks=[0, 0.5, 1.0],
+        A = axes([-0.4, 1.4], [0, 3], x_length=8.0, y_length=2.1, xticks=[0, 0.5, 1.0],
                  yticks=None, xfmt=lambda v: f"{v:g}", xlabel=r"how much funnier with the pen in the teeth \ "
-                 r"(points of 10)", center=[0, 0.6, 0], font_size=16)
+                 r"(points of 10)", center=[0, 1.35, 0], font_size=16)
         zero = DashedLine(A.ax.c2p(0, 0), A.ax.c2p(0, 3), color=GREY_B, stroke_width=2)
         orig = Dot(A.ax.c2p(0.82, 2.2), radius=0.09, color=FACE)
         ol = label(r"1988: \ 0.82", font_size=18, color=FACE).next_to(orig, UP, buff=0.1)
@@ -73,7 +73,7 @@ class Feedback(VoiceoverScene):
             (r"Strack's objection: \ the replications filmed participants, \ and the cartoons were older", COG),
             (r"2018: \ Tom Noah, \ Yaacov Schul and Ruth Mayo tested exactly that; \ the effect appeared without "
              r"a camera, \ and vanished with one", FACE),
-        ], 12.0, 22, 0.3).move_to([0, -2.1, 0])
+        ], 12.0, 22, 0.28).move_to([0, -1.95, 0])
         tag = published_tag(r"Wagenmakers et al.\ (2016); \ Noah, \ Schul \& Mayo (2018)")
         with self.voiceover(
             "In 2016 it was tested by seventeen laboratories at once. <bookmark mark='a'/> Eric-Jan Wagenmakers led "
@@ -101,8 +101,8 @@ class Feedback(VoiceoverScene):
         d = load("feedback")
         head = heading(r"Every study at once")
         k = d["k_studies"]
-        A = axes([-1.5, 2.5], [0, k + 6], x_length=6.6, y_length=5.6, xticks=[-1, 0, 1, 2], yticks=None,
-                 xfmt=lambda v: f"{v:g}", xlabel=r"Cohen's $d$, \ study by study", center=[-2.8, -0.35, 0],
+        A = axes([-1.5, 2.5], [0, k + 6], x_length=6.6, y_length=5.1, xticks=[-1, 0, 1, 2], yticks=None,
+                 xfmt=lambda v: f"{v:g}", xlabel=r"Cohen's $d$, \ study by study", center=[-2.8, -0.05, 0],
                  font_size=15)
         zero = DashedLine(A.ax.c2p(0, 0), A.ax.c2p(0, k + 6), color=GREY_B, stroke_width=2)
         lines = VGroup()

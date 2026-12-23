@@ -20,7 +20,7 @@ class Dials(VoiceoverScene):
                                 fmt="{:.0f}")
         note_ = label(r"the cross's $b$ is the share of a lasting rise in income spent over a year: \ larger than "
                       r"these quarterly shares, \ smaller than the Island's 0.6 once taxes and imports leak",
-                      font_size=17, color=GREY_A).to_edge(DOWN, buff=0.35)
+                      font_size=17, color=GREY_A).to_edge(DOWN, buff=0.7)
         tag = published_tag(r"the dial's record: \ explainer/economics/dials.py", corner=DR, font_size=12)
         with self.voiceover(
             "Two dials. The first returns from Part twenty-two, because the multiplier is built on it: how much of "

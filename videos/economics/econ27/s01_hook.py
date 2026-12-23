@@ -70,6 +70,7 @@ class Hook(VoiceoverScene):
                    xticks=[0, 50, 100, 150, 200], yticks=[0, 0.1, 0.2, 0.3], xlabel=r"week",
                    ylabel=r"evenings out, \ per couple per week", xfmt=lambda v: f"{v:.0f}",
                    yfmt=lambda v: f"{v:.1f}", font_size=16)
+        ax.wide_shot = True         # before and after are read on one axis
         pot = seg(ax, 0, c["potential"], c["weeks"], c["potential"], color=OUTPUT, width=2, dashed=True)
         before = path(ax, c["weeks_"][:c["print_at"]], c["smooth"][:c["print_at"]], color=PRICE, width=3,
                       smooth=False)

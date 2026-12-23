@@ -169,7 +169,8 @@ class Prospect(VoiceoverScene):
                       color=GAIN)
         eq3 = MathTex(r"\pi_i^{-} = w^{-}\!\big(P(X \le x_i)\big) - w^{-}\!\big(P(X < x_i)\big)", font_size=36,
                       color=LOSS)
-        eqs = VGroup(eq1, eq2, eq3).arrange(DOWN, buff=0.35).move_to([-2.6, 0.8, 0])
+        eqs = VGroup(eq1, eq2, eq3).arrange(DOWN, buff=0.35).move_to([-3.7, 0.8, 0])
+        eqs.width = min(eqs.width, 6.0)
         rows = rows_of([
             (r"1979: \ weight each probability separately; \ but then a lottery can be worth more than a better "
              r"one, \ splitting an outcome in two raises its weight", LOSS),
@@ -178,7 +179,7 @@ class Prospect(VoiceoverScene):
             (r"the weights then never violate dominance, \ and still overweight the extremes: \ the best and worst "
              r"outcomes, \ when rare", GAIN),
             (r"Quiggin's rank-dependent utility, \ 1982, \ is the same idea without the kink", GREY_A),
-        ], 5.9, 22, 0.3).move_to([3.4, 0.3, 0])
+        ], 5.9, 22, 0.3).move_to([3.7, 0.3, 0])
         cap = wrapped_label(r"the 1992 values: \ $\alpha = \beta = 0.88$, \ $\lambda = 2.25$, \ $\gamma = 0.61$, "
                             r"\ $\delta = 0.69$, \ medians of graduate students' certainty equivalents", 12.0, 24,
                             RISKY).to_edge(DOWN, buff=0.75)

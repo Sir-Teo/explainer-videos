@@ -23,19 +23,20 @@ class Diffusion(VoiceoverScene):
         head = heading(r"Four numbers")
         a, z = d["a"], d["a"] * d["w"]
         A = axes([0, 1.4], [-0.9, 2.1], x_length=7.4, y_length=4.8, xticks=[0, 0.5, 1.0], yticks=[],
-                 xfmt=lambda v: f"{v:.1f}", xlabel=r"decision time, \ s", center=[-2.6, -0.2, 0], font_size=16)
+                 xfmt=lambda v: f"{v:.1f}", xlabel=r"decision time, \ s", center=[-2.3, -0.2, 0], font_size=16)
         top = Line(A.ax.c2p(0, a), A.ax.c2p(1.4, a), color=BOUND, stroke_width=3)
         bot = Line(A.ax.c2p(0, 0), A.ax.c2p(1.4, 0), color=BOUND, stroke_width=3)
         tl = label(r"``word''", font_size=20, color=BOUND).next_to(top, RIGHT, buff=0.1)
         bl = label(r"``not a word''", font_size=20, color=BOUND).next_to(bot, RIGHT, buff=0.1)
-        brace = BraceBetweenPoints(A.ax.c2p(1.42, 0), A.ax.c2p(1.42, a), RIGHT, color=BOUND)
+        brace = BraceBetweenPoints(A.ax.c2p(1.1, 0), A.ax.c2p(1.1, a), RIGHT, color=BOUND)
         bt = label(r"$a$, \ caution", font_size=20, color=BOUND).next_to(brace, RIGHT, buff=0.08)
         zd = Dot(A.ax.c2p(0, z), radius=0.08, color=WHITE)
-        zt = label(r"$z$, \ start", font_size=18, color=WHITE).next_to(zd, UR, buff=0.06)
+        zt = label(r"$z$, \ start", font_size=18, color=WHITE).next_to(zd, LEFT, buff=0.12)
         ds = A.ax.c2p(0.0, z)
         de = A.ax.c2p(0.35, z + d["v"] * 0.35)
         darr = Arrow(ds, de, buff=0, color=DRIFT, stroke_width=5, max_tip_length_to_length_ratio=0.15)
-        dt_ = label(r"$v$, \ drift", font_size=20, color=DRIFT).next_to(darr.get_end(), UP, buff=0.05)
+        dt_ = label(r"$v$, \ drift", font_size=20, color=DRIFT).move_to(A.ax.c2p(0.9, 0.8 * a))
+        dt_ = VGroup(BackgroundRectangle(dt_, color=config.background_color, fill_opacity=1, buff=0.04), dt_)
         paths = VGroup()
         for p, n in zip(d["paths"], d["path_len"]):
             p = p[:n]

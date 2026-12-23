@@ -20,7 +20,7 @@ class Sampling(VoiceoverScene):
     def dbs(self):
         d = load("sampling")
         head = heading(r"Decision by sampling")
-        A = axes([0, 4], [0, 1], x_length=5.0, y_length=2.0, xticks=[0, 1, 2, 3, 4], yticks=None,
+        A = axes([0, 4], [0, 1.5], x_length=5.0, y_length=2.0, xticks=[0, 1, 2, 3, 4], yticks=None,
                  xfmt=lambda v: f"10^{{{v:.0f}}}", xlabel=r"amount, \ dollars", center=[-3.5, 1.55, 0],
                  font_size=16)
         hb = d["hist_bins"]
@@ -31,7 +31,7 @@ class Sampling(VoiceoverScene):
         bd = bars(A.ax, mids + 0.03, hd, LOSS, width=0.06, opacity=0.6)
         key = legend([(GAIN, rf"credits: \ {num(d['n_credits'])}, \ larger"),
                       (LOSS, rf"debits: \ {num(d['n_debits'])}, \ smaller")], font_size=17).move_to(
-            A.ax.c2p(3.2, 0.8))
+            A.ax.c2p(2.0, 1.32))
         B = axes([0, 1000], [-1, 1], x_length=5.0, y_length=2.0, xticks=[0, 500, 1000], yticks=[-1, 0, 1],
                  xfmt=lambda v: f"{v:.0f}", yfmt=lambda v: f"{v:.0f}", xlabel=r"amount, \ dollars",
                  ylabel=r"value: \ rank among remembered amounts", center=[-3.5, -2.0, 0], font_size=16)

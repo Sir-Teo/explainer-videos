@@ -59,6 +59,8 @@ class Run(VoiceoverScene):
         dots_ = VGroup(*[Dot(radius=0.11, color=GREY_B) for _ in range(n)]).arrange_in_grid(rows=4, cols=10,
                                                                                             buff=0.35)
         dots_.move_to(UP * 0.6)
+        for d_ in dots_:
+            d_.wide_shot = True     # the queue is seen whole
         door = label(r"the bank's door", font_size=20, color=GREY_A).next_to(dots_, LEFT, buff=0.5)
         rows = VGroup(
             label(rf"sequential service: \ paid in order of arrival, \ {r['c1']:.2f} each, \ until the cash is gone",

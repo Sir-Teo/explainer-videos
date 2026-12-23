@@ -81,6 +81,7 @@ class Practice(VoiceoverScene):
         fc = fact_card(tex_safe(f.statement), columns=((r"the data", data_m), (r"the theory", theory_m),
                                                          (r"Agora", agora_m)), width=12.4, font_size=22,
                        colors=(WHITE, SPEND, None)).move_to(UP * 0.3)
+        fc.card.wide_shot = True        # the three columns are read against each other
         tag = published_tag(r"Okun (1962); \ this film's regression on FRED's data", corner=DR, font_size=12)
         with self.voiceover(
             "That is one of the series' facts: Okun's law. <bookmark mark='a'/> In the data, the unemployment gap "

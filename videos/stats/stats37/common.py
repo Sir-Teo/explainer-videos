@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer.director import headed
 from explainer.stats import *  # noqa: F403
 from explainer.stats import museum  # noqa: F401
 from explainer.stats.world import World  # noqa: F401
@@ -108,7 +109,7 @@ def table_rows(rows, font_size=24, col_buff=0.5, row_buff=0.22, colors=None):
         y -= max(c.height for c in r) + row_buff
     if g.width > 12.8:
         g.width = 12.8
-    return g
+    return headed(g, g[0])
 
 
 PRIOR, LIKE, POST = S.PRIOR, S.LIK, S.POST

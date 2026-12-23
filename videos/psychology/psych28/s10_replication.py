@@ -58,9 +58,9 @@ class Replication(VoiceoverScene):
         head = heading(r"The forest plot")
         k = d["k"]
         x0, x1 = -1.2, 1.4
-        A = axes([x0, x1], [0, k + 3.5], x_length=6.6, y_length=5.6, xticks=[-1, -0.5, 0, 0.5, 1],
+        A = axes([x0, x1], [0, k + 3.5], x_length=6.6, y_length=5.1, xticks=[-1, -0.5, 0, 0.5, 1],
                  yticks=None, xfmt=lambda v: f"{v:g}", xlabel=r"Hedges's $g$: \ depleted minus control",
-                 center=[-2.6, -0.35, 0], font_size=15)
+                 center=[-2.6, -0.05, 0], font_size=15)
         zero = DashedLine(A.ax.c2p(0, 0), A.ax.c2p(0, k + 3.5), color=GREY_B, stroke_width=2)
         rows_ = VGroup()
         for i in range(k):

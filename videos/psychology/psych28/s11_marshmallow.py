@@ -71,7 +71,7 @@ class Marshmallow(VoiceoverScene):
             g.add(VGroup(box, label(t, font_size=17, color=c).move_to(box)))
             pos[k] = box
         def arr(a, b, col=GREY_B, w=3):
-            return Arrow(pos[a].get_center(), pos[b].get_center(), buff=0.5, color=col, stroke_width=w,
+            return Arrow(pos[a].get_center(), pos[b].get_center(), buff=1.0 if {a, b} == {"W", "Y"} else 0.5, color=col, stroke_width=w,
                          max_tip_length_to_length_ratio=0.15)
         arrows = VGroup(arr("B", "W"), arr("A", "W"), arr("B", "Y", BODY, 4), arr("A", "Y", BODY, 4),
                         arr("W", "Y", CTRL, 2))

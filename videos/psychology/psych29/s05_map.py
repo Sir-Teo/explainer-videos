@@ -144,7 +144,7 @@ class Map(VoiceoverScene):
             placed.append((t.get_left()[0], t.get_right()[0], t.get_bottom()[1], t.get_top()[1]))
             texts[i] = t
         for dt, t in zip(dots, texts):
-            pts.add(VGroup(dt, t))
+            pts.add(VGroup(BackgroundRectangle(t, color=config.background_color, fill_opacity=1, buff=0.03), dt, t))
         def arrow_for(key, col, name):
             v = np.asarray(d[f"{key}_dir"], float)
             a = Arrow(origin - 2.6 * np.array([v[0], v[1], 0]), origin + 2.6 * np.array([v[0], v[1], 0]), buff=0,

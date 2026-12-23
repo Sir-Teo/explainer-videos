@@ -73,8 +73,8 @@ class Standard(VoiceoverScene):
         x = np.log10(d["plays"])
         run = curve(B.ax, x, np.minimum(d["avg"], 30), RISKY, stroke_width=3)
         lg = curve(B.ax, x, np.log2(d["plays"]), GREY_B, stroke_width=2)
-        lgl = label(r"$\log_2 n$ \ (Feller)", font_size=18, color=GREY_B).next_to(B.ax.c2p(4.0, np.log2(10 ** 4.0)),
-                                                                              DOWN, buff=0.15)
+        lgl = label(r"$\log_2 n$ \ (Feller)", font_size=18, color=GREY_B).next_to(B.ax.c2p(4.2, np.log2(10 ** 4.2)),
+                                                                              DOWN, buff=0.35)
         tag = psyche_tag(r"\texttt{choice.st\_petersburg\_ev}; \ 100{,}000 plays, \ the median run of 101")
         with self.voiceover(
             "Here is the problem that forced the amendment. <bookmark mark='a'/> Toss a coin until it lands heads. "

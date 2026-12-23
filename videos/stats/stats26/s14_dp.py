@@ -111,6 +111,9 @@ class DP(StatsScene):
         z = np.asarray(d["first"])
         n_tab = int(z.max()) + 1
         tables = VGroup(*[Circle(radius=0.55, stroke_color=GREY_B, stroke_width=2).move_to([-5.2 + 1.45 * t, 1.4, 0]) for t in range(n_tab)])
+        tables.wide_shot = True
+        for t_ in tables:
+            t_.wide_shot = True     # every table is watched as it fills
         counts = [0] * n_tab
         guests = []
         for i, t in enumerate(z):

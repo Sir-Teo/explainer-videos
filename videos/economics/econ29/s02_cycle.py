@@ -30,6 +30,7 @@ class Cycle(VoiceoverScene):
                   color=GREY_A)).arrange(DOWN, buff=0.12).to_edge(UP, buff=0.3)
         key = label(rf"grey: \ the NBER's {len(C['recessions'])} recessions since 1947", font_size=18,
                     color=GREY_B).next_to(ax.ax.c2p(1990, 7.6), UP, buff=0.05)
+        key = VGroup(BackgroundRectangle(key, color=config.background_color, fill_opacity=1, buff=0.06), key)
         tag = data_tag(r"BEA: \ real GDP; \ NBER: \ recession dates; \ via FRED", corner=DR, font_size=12)
         with self.voiceover(
             "First, what is a business cycle? <bookmark mark='a'/> In 1946, Arthur Burns and Wesley Mitchell "

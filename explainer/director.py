@@ -41,6 +41,7 @@ directed film costs little more to render than the undirected one.
 from __future__ import annotations
 
 import os
+import weakref
 from contextlib import contextmanager
 
 import numpy as np
@@ -149,6 +150,26 @@ def solids(mobjects):
         b = np.array(joined, float)
     size = np.maximum(b[:, 1] - b[:, 0], b[:, 3] - b[:, 2])
     return b[(size > 0.2) & (size <= SOLID)]
+
+
+def headed(table, head):
+    """Say that ``head`` (its cells) are the column heads of ``table``: a shot of a cell keeps them in the picture, and
+    a shot of anything else has the whole table in it or none of it.  Returns ``table``."""
+    for m in head:
+        m.heads = weakref.ref(table)
+    return table
+
+
+def tables(mobjects):
+    """``(box of the table, box of its column heads)`` for each headed table with its heads on screen."""
+    found = {}
+    for top in mobjects:
+        for m in top.get_family():
+            table = m.heads() if hasattr(m, "heads") else None
+            b = box(m) if table is not None else None
+            if b:
+                found.setdefault(id(table), (table, []))[1].append(b)
+    return [(b, union(heads)) for table, heads in found.values() if (b := box(table))]
 
 
 def is_tag(b) -> bool:
@@ -463,6 +484,10 @@ class Directed:
             whole = [b for b in whole if b and (b[1] - b[0]) * (b[3] - b[2]) > 2.0]
             if whole:
                 marks = np.concatenate([marks, np.array(whole, float)])
+        for whole, heads in tables(on):     # a number is nothing without the head of its column
+            if np.any(_touch(np.array(boxes, float), whole, 0.0)):
+                boxes = [*boxes, heads]
+            cards = np.concatenate([cards, np.array([whole], float)])
         closest = max(self.MAX_ZOOM, min(self.READ_ZOOM, need * 1.12))
         return best_shot(union(boxes), text, marks, [p[2] for _, p in pins], wordy, closest, cards=cards, need=need,
                          solid=solids(on))
@@ -634,7 +659,9 @@ class Directed:
             return None
         mine = {id(m) for _, m, _ in small}
         rest = [a for i, a in enumerate(anims) if i not in {i for i, _, _ in small}]
-        there = [m for m in self.mobjects if m is not self._frame()] + [m for m in self._coming(rest) if id(m) not in mine]
+        leaving = {id(x) for a in anims if isinstance(a, FadeOut) and a.mobject is not None
+                   for x in a.mobject.get_family()}     # what the scene takes away is not there to come back
+        there = [m for m in self.mobjects if m is not self._frame() and id(m) not in leaving] + [m for m in self._coming(rest) if id(m) not in mine]
         if any(getattr(x, "wide_shot", False) for m in there for x in m.get_family()):
             return None
         blocks, said = [], []
