@@ -88,7 +88,11 @@ def test_dimming_keeps_an_outline_an_outline():
     box, slab = Rectangle(stroke_width=2), Rectangle(fill_color=BLUE, fill_opacity=0.8, stroke_width=2)
     g = VGroup(box, slab)
     g.set_opacity(0.35)
-    assert box.get_fill_opacity() == 0 and box.get_stroke_opacity() == 0.35 and slab.get_fill_opacity() == 0.35
+    assert box.get_fill_opacity() == 0 and box.get_stroke_opacity() == 0.35 and abs(slab.get_fill_opacity() - 0.28) < 1e-6
     g.set_opacity(0)
     g.set_opacity(1)
     assert box.get_fill_opacity() == 0 and box.get_stroke_opacity() == 1 and slab.get_fill_opacity() == 1
+    tinted = Rectangle(fill_color=BLUE, fill_opacity=0.2, stroke_width=2)
+    assert abs(tinted.set_opacity(0.5).get_fill_opacity() - 0.1) < 1e-6
+    assert abs(tinted.set_opacity(1).get_fill_opacity() - 0.2) < 1e-6
+    assert tinted.set_opacity(1).get_fill_opacity() == 1        # lit on purpose

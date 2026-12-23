@@ -19,20 +19,27 @@ HALO = 3.6          # width of a label's edge, in manim's stroke units, at 40 po
 _set_opacity = VMobject.set_opacity
 
 
-def _keep_hollow(self, opacity, family=True):
-    """``set_opacity`` that leaves an outline an outline.  Manim's own also gives a shape without a fill that much
-    fill, so that a box dimmed to 0.35 turns into a grey slab over its words, and a dimmed curve is filled in."""
-    hollow = [m for m in (self.get_family() if family else [self])
-              if len(m.points) and m.get_fill_opacity() == 0
-              and (getattr(m, "hollow", False) or (m.get_stroke_opacity() > 0 and m.get_stroke_width() > 0))]
+def _keep_tint(self, opacity, family=True):
+    """``set_opacity`` that leaves an outline an outline.  Manim's own gives every shape that much fill, so that a box
+    with a faint tint or none, dimmed to 0.35, turns into a grey slab over its words, and a dimmed curve is filled in.
+    Here the fill of an outlined shape keeps its share of the outline's opacity, dimmed or brought back."""
+    kept = []
+    for m in (self.get_family() if family else [self]):
+        if not len(m.points):
+            continue
+        fill, line = m.get_fill_opacity(), m.get_stroke_opacity() if m.get_stroke_width() > 0 else 0
+        if fill == 0 and (line > 0 or getattr(m, "hollow", False)):
+            m.hollow = True     # so that one hidden altogether comes back as it was
+            kept.append((m, 0))
+        elif 0 < fill < line and not opacity == line == 1:
+            kept.append((m, opacity * fill / line))
     _set_opacity(self, opacity, family)
-    for m in hollow:
-        m.hollow = True     # so that one hidden altogether comes back as it was
-        m.set_fill(opacity=0, family=False)
+    for m, fill in kept:
+        m.set_fill(opacity=fill, family=False)
     return self
 
 
-VMobject.set_opacity = _keep_hollow
+VMobject.set_opacity = _keep_tint
 
 
 def luminance(c) -> float:

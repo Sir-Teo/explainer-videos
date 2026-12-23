@@ -61,18 +61,17 @@ class Fertility(VoiceoverScene):
     def record(self):
         F = load("fertility")
         T = tables.FERTILITY_49.data
-        ax = plane([1950, 2025], [0, 7], center=LEFT * 2.0 + DOWN * 0.35, x_length=7.8, y_length=4.4,
-                   xticks=[1950, 1970, 1990, 2010], yticks=[0, 1, 2, 3, 4, 5, 6, 7], ylabel=r"children per woman",
+        ax = plane([1950, 2025], [0, 8], center=LEFT * 2.0 + DOWN * 0.35, x_length=7.8, y_length=4.4,
+                   xticks=[1950, 1970, 1990, 2010], yticks=[0, 2, 4, 6, 8], ylabel=r"children per woman",
                    xfmt=lambda v: f"{v:.0f}", yfmt=lambda v: f"{v:.0f}", font_size=14)
         lines = {}
         for e, d in F["series"].items():
             lines[e] = path(ax, d["year"], d["value"], SERIES_COLS[e], 3.4 if e in ("China", "World") else 2.4,
                             smooth=False)
         rep = DashedLine(ax.ax.c2p(1950, 2.1), ax.ax.c2p(2025, 2.1), color=GREY_B, stroke_width=1.4)
-        rep_l = label(r"2.1: \ replacement", font_size=14, color=GREY_B).next_to(ax.ax.c2p(2025, 2.1), UP, buff=0.05)
-        rep_l.shift(LEFT * 0.8)
-        pol = vline(ax, T["one_child"], 0, 7, LOSS)
-        pol_l = label(r"1980: \ one child", font_size=15, color=LOSS).next_to(ax.ax.c2p(T["one_child"], 6.8), RIGHT,
+        rep_l = label(r"2.1: \ replacement", font_size=14, color=GREY_B).next_to(ax.ax.c2p(2025, 2.1), RIGHT, buff=0.1)
+        pol = vline(ax, T["one_child"], 0, 8, LOSS)
+        pol_l = label(r"1980: \ one child", font_size=15, color=LOSS).next_to(ax.ax.c2p(T["one_child"], 7.7), RIGHT,
                                                                              buff=0.08)
         keys = VGroup(*[label(e, font_size=15, color=c) for e, c in SERIES_COLS.items()]).arrange(DOWN,
                                                                                                 aligned_edge=LEFT,
