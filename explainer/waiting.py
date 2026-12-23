@@ -139,7 +139,7 @@ distribution limit limits sample samples count counts tail tails light action po
 history find detect detects dimension interval intervals safe balance order equal end ends wrong error errors mistake mistakes lies lie question
 search treated treatment treat treats state states nation nations country countries risk market markets firm firms production trade growth
 demand supply practice predictor predictors predicted predicts judge judged judges judging develop developed development chance probability future table tables model models step steps change changes program programs
-launch launched launches launching game games cell decidable decidability workspace crowding line rent rents regression impossible weight weights rate rates efficient pitch match matching file files team teams review core source fail fails home play
+launch launched launches launching lesson lessons game games cell decidable decidability workspace crowding line rent rents regression impossible weight weights rate rates efficient pitch match matching file files team teams review core source fail fails home play
 """.split())
 # drawings that are graphs or carry a number themselves: between real axes a viewer would take them for the data
 PLOTTED = set("""betting blow_up conformal fan forest monopoly spaghetti sparse straight towers transport wedge
@@ -179,6 +179,8 @@ def named(film: str, said: str) -> list:
     hits, other = {}, SENSES.get(re.match("[a-z]*", film)[0], ())
     for rx, v in _vocabulary(film):
         for m in rx.finditer(said) if v not in chapter_art.LOOSE else ():
+            if re.match(r"famil\w+ of\b", said[m.start():]) and not re.match(r"famil\w+ of (?:two|three|four|five|six|the)\b", said[m.start():]):
+                continue        # a family of curves, of methods
             word, before = m[0].split()[0], said[:m.start()].strip()
             if ({word.lower(), word.lower().rstrip("'s")} & (FAINT | other) or word.rstrip("'s") in SURNAMES or word[0].isdigit()
                     or word[0].isupper() and before and before[-1] not in ".?!:" and word not in NAMES):
