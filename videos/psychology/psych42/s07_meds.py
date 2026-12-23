@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych42.common import *  # noqa: F403
 
 
@@ -17,15 +20,6 @@ class Meds(VoiceoverScene):
         self.clear_scene()
 
     def compare(self):
-        head = heading(r"Head to head")
-        rows = rows_of([
-            (r"for depression, \ in trials that compare them directly, \ cognitive therapy and antidepressants do "
-             r"about equally well in the short term", WHITE),
-            (r"combining them does somewhat better than either alone", GOOD),
-            (r"people differ: \ some prefer one, \ some respond to one and not the other, \ and preference itself "
-             r"affects who stays in treatment", PERSON),
-            (r"which to choose is a shared decision, \ not a contest (Part 40's chapter on the drugs)", YOU),
-        ], 12.4, 24, 0.48).move_to([0, -0.3, 0])
         with self.voiceover(
             "How does therapy compare with medication? <bookmark mark='a'/> For depression, in trials that compare "
             "them directly, cognitive therapy and antidepressants do about equally well in the short term. "
@@ -33,10 +27,13 @@ class Meds(VoiceoverScene):
             "differ. Some prefer one; some respond to one and not the other; and preference itself affects who stays "
             "in treatment. <bookmark mark='d'/> Which to choose is a shared decision, not a contest."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("speech"), B.say_(r"or", "#5AC8FA"), D.pill_bottle(2.2), B.say_("?", "#5AC8FA"), h=1.9, w=2.4), r"how do they compare?"),
+                B.Panel(B.pair(B.pic("speech"), B.say_(r"$\approx$", "#FF7A7A"), D.pill_bottle(2.2), h=2.2, w=3.0, buff=0.6), r"short term: about equal"),
+                B.Panel(B.pair(B.pic("speech"), B.say_(r"$+$", "#4CD98A"), D.pill_bottle(2.2), B.pic("shield_check"), h=1.9, w=2.4), r"together, somewhat better"),
+                B.Panel(B.pair(D.person(2.2), B.pic("two_paths"), h=2.6, w=3.6, buff=0.7), r"people differ, and preference matters"),
+                B.Panel(B.pair(B.pic("two_chairs"), B.pic("hand"), h=2.6, w=3.6, buff=0.7), r"a shared decision, not a contest"),
+            ])
         self.clear_scene()
 
     def relapse(self):

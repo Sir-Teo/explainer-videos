@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych41.common import *  # noqa: F403
 from explainer.chapter_art import title_art
 
@@ -107,13 +110,6 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def question(self):
-        head = heading(r"Today: \ inference and learning, \ set wrongly")
-        rows = rows_of([
-            (r"psychosis: \ dopamine, \ salience, \ and perception and belief with mis-weighted priors", SYMP),
-            (r"addiction: \ a learning system captured by a drug", MODEL),
-            (r"autism and ADHD: \ brains that develop along a different path", PERSON),
-            (r"and the same few parameters across the diagnoses", GOOD),
-        ], 12.4, 27, 0.48).move_to([0, -0.2, 0])
         with self.voiceover(
             "So this part uses the series' own models as a language for three kinds of condition. "
             "<bookmark mark='a'/> Psychosis: dopamine, salience, and perception and belief with priors weighted "
@@ -121,10 +117,13 @@ class Hook(VoiceoverScene):
             "autism and ADHD: brains that develop along a different path. <bookmark mark='d'/> At the end, the same "
             "few parameters turn up across the diagnoses."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("brain"), D.gear(), B.say_("?", "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"the series' own models, set differently"),
+                B.Panel(B.pair(B.pic("eye"), B.pic("brain"), D.scales(), h=2.2, w=3.0, buff=0.6), r"psychosis: expectations weighted wrongly"),
+                B.Panel(B.then(B.pair(D.pill_bottle(2.2)), B.pair(B.pic("repeat"))), r"addiction: learning, captured"),
+                B.Panel(B.pair(B.pic("cradle"), B.pic("two_paths"), h=2.6, w=3.6, buff=0.7), r"autism and ADHD: another path"),
+                B.Panel(B.pair(B.pic("lever"), B.pic("lever"), B.pic("lever"), h=2.2, w=3.0, buff=0.6), r"the same few dials, across diagnoses"),
+            ])
         self.clear_scene()
 
     def part(self):

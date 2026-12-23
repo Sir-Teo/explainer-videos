@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych40.common import *  # noqa: F403
 
 
@@ -18,16 +21,6 @@ class Frontier(VoiceoverScene):
         self.clear_scene()
 
     def fast(self):
-        head = heading(r"Three frontiers")
-        rows = rows_of([
-            (r"subtypes: \ if depression is many conditions (Part 39), \ treatments may work for some and not "
-             r"others; \ finding the subtypes from symptoms, \ biology or course has proved hard", SYMP),
-            (r"speed: \ most antidepressants take weeks; \ ketamine, \ a drug acting on glutamate, \ can lift mood "
-             r"within hours in some people, \ which a slow monoamine story cannot explain", MODEL),
-            (r"computation: \ fitting learning models like chapter eight's to each person's choices, \ to measure "
-             r"what differs in that person (Part 59)", PERSON),
-            (r"each promises treatment matched to the person; \ none has yet delivered it reliably", YOU),
-        ], 12.4, 22, 0.44).move_to([0, -0.3, 0])
         with self.voiceover(
             "At the frontier, three ideas. <bookmark mark='a'/> Subtypes: if depression is many conditions, as Part "
             "39 suggested, treatments may work for some and not others. Finding the subtypes, from symptoms, "
@@ -37,21 +30,16 @@ class Frontier(VoiceoverScene):
             "to each person's choices, to measure what differs in that person. That's Part 59. "
             "<bookmark mark='d'/> Each promises treatment matched to the person. None has yet delivered it reliably."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.say_(r"3", "#5AC8FA"), B.pic("two_paths"), h=2.6, w=3.6, buff=0.7), r"three ideas at the frontier"),
+                B.Panel(B.pair(B.pic("hues"), D.person(2.4), B.say_("?", "#FF7A7A"), h=2.2, w=3.0, buff=0.6), r"subtypes: hard to find so far"),
+                B.Panel(B.row(B.named(B.pair(B.pic("clock")), r"hours", size=40), B.say_(r"or", "#4CD98A"), B.named(B.pair(B.pic("calendar")), r"weeks", size=40), buff=0.9), r"speed: ketamine doesn't fit the old story"),
+                B.Panel(B.pair(D.laptop(2.4), D.person(2.4), h=2.6, w=3.6, buff=0.7), r"computation: a model of each person"),
+                B.Panel(B.pair(B.pic("puzzle"), D.person(2.4), B.say_("?", "#FF9F43"), h=2.2, w=3.0, buff=0.6), r"treatment matched to the person: not yet"),
+            ])
         self.clear_scene()
 
     def open_questions(self):
-        head = heading(r"Open questions")
-        rows = rows_of([
-            (r"how can exposure's gains be made to last outside the clinic?", GOOD),
-            (r"is anhedonia a problem of liking, \ learning or effort, \ and does it differ between people?", MODEL),
-            (r"who benefits from an antidepressant, \ and can that be known before starting?", PERSON),
-            (r"what does a fast-acting treatment act on, \ if not a monoamine shortage?", SYMP),
-            (r"how can people at risk of suicide be helped without relying on prediction?", YOU),
-        ], 12.4, 24, 0.46).move_to([0, -0.2, 0])
         with self.voiceover(
             "So, open questions. How can exposure's gains be made to last outside the clinic? "
             "<bookmark mark='b'/> Is anhedonia a problem of liking, learning or effort, and does it differ between "
@@ -59,8 +47,11 @@ class Frontier(VoiceoverScene):
             "starting? <bookmark mark='d'/> What does a fast-acting treatment act on, if not a monoamine shortage? "
             "<bookmark mark='e'/> And how can people at risk of suicide be helped without relying on prediction?"
         ) as vo:
-            self.play(FadeIn(head), FadeIn(rows[0], shift=RIGHT * 0.15))
-            for m, r in zip("bcde", rows[1:]):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "bcde", [
+                B.Panel(B.pair(D.house(1.6), B.pic("clock"), B.say_("?", "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"open: how can gains last outside the clinic?"),
+                B.Panel(B.pair(B.pic("heart"), B.say_(r"or", "#FF7A7A"), B.pic("steps"), B.say_(r"or", "#FF7A7A"), B.pic("weights"), B.say_("?", "#FF7A7A"), h=1.9, w=2.4), r"liking, learning, or effort?"),
+                B.Panel(B.pair(D.pill_bottle(2.2), D.person(2.4), B.say_("?", "#4CD98A"), h=2.2, w=3.0, buff=0.6), r"who benefits, and can we know before?"),
+                B.Panel(B.pair(B.pic("clock"), B.pic("synapse"), B.say_("?", "#B79CFF"), h=2.2, w=3.0, buff=0.6), r"what does a fast treatment act on?"),
+                B.Panel(B.pair(B.pic("hand"), D.person(2.4), B.say_("?", "#FF9F43"), h=2.2, w=3.0, buff=0.6), r"how to help without prediction?"),
+            ])
         self.clear_scene()

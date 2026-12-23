@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych38.common import *  # noqa: F403
 
 
@@ -122,18 +125,6 @@ class Selves(VoiceoverScene):
         self.clear_scene()
 
     def measures(self):
-        head = heading(r"How good are the measures?")
-        rows = rows_of([
-            (r"Hofstede, \ 1980: \ surveys of employees of one company, \ IBM, \ in dozens of countries, \ "
-             r"summarized as national scores on dimensions such as individualism", WHITE),
-            (r"Oyserman, \ Coon and Kemmelmeier, \ 2002: \ a meta-analysis of individualism and collectivism "
-             r"questionnaires", WEST),
-            (r"European Americans did score higher on individualism and lower on collectivism than others, \ but "
-             r"the differences were smaller and less consistent than the theory implied, \ and varied with the "
-             r"scale used", WORLD),
-            (r"Part 3's lesson: \ a difference on a questionnaire is only as good as the questionnaire's meaning "
-             r"in each place; \ the next chapters show how that can fail", YOU),
-        ], 12.4, 21, 0.42).move_to([0, -0.3, 0])
         tag = published_tag(r"Hofstede (1980); \ Oyserman, \ Coon \& Kemmelmeier (2002)")
         with self.voiceover(
             "How good are the measures behind these contrasts? <bookmark mark='a'/> Geert Hofstede's famous "
@@ -146,8 +137,11 @@ class Selves(VoiceoverScene):
             "questionnaire is only as good as the questionnaire's meaning in each place, and the next chapters show "
             "how that can fail."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("ruler"), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"how good are the measures?"),
+                B.Panel(B.row(D.briefcase(), B.pic("world"), B.named(B.pair(B.say_(r"1", "#FF7A7A")), r"company", size=40), buff=0.9), r"famous dimensions, from IBM's employees"),
+                B.Panel(B.pair(B.pic("clipboard"), B.pic("forest"), h=2.6, w=3.6, buff=0.7), r"2002: the questionnaires, pooled"),
+                B.Panel(B.pair(B.pic("two_humps"), B.say_(r"$\approx$", "#B79CFF"), B.pic("two_humps"), h=2.2, w=3.0, buff=0.6), r"real, but smaller and less steady"),
+                B.Panel(B.pair(B.pic("clipboard"), B.say_(r"$\neq$", "#FF9F43"), B.pic("clipboard"), h=2.2, w=3.0, buff=0.6), r"the same question may not mean the same"),
+            ], tag=tag)
         self.clear_scene()

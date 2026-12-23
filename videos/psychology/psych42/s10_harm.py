@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych42.common import *  # noqa: F403
 
 
@@ -54,14 +57,6 @@ class Harm(VoiceoverScene):
         self.clear_scene()
 
     def why(self):
-        head = heading(r"Why harm goes unseen")
-        rows = rows_of([
-            (r"everyone improves anyway (chapter two), \ so a harmful treatment can look helpful without a control", WHITE),
-            (r"a minority of clients get worse in any therapy, \ often put at 5 to 10\%, \ and therapists tend not to "
-             r"notice", AUTH),
-            (r"trials rarely measure harms with the care they give to benefits", PERSON),
-            (r"so the same tools that test benefit, \ controls and monitoring, \ are needed to find harm", YOU),
-        ], 12.4, 24, 0.48).move_to([0, -0.3, 0])
         with self.voiceover(
             "Why does harm go unseen? <bookmark mark='a'/> Because everyone improves anyway, as chapter two showed, "
             "a harmful treatment can look helpful without a control group. <bookmark mark='b'/> A minority of clients "
@@ -70,10 +65,13 @@ class Harm(VoiceoverScene):
             "<bookmark mark='d'/> So the same tools that test benefit, controls and monitoring, are needed to find "
             "harm."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pic("eye_crossed"), r"why does harm go unseen?"),
+                B.Panel(B.pair(B.pic("growth_line"), B.pic("two_crowds"), h=2.6, w=3.6, buff=0.7), r"everyone improves, so harm can look like help"),
+                B.Panel(B.people(20, "#FF9F43", 0.85, cols=10, lit=range(2)), r"five to ten percent get worse"),
+                B.Panel(B.pair(D.magnifier(), B.say_("?", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"and trials rarely look for it"),
+                B.Panel(B.pair(B.pic("ruler"), B.pic("clipboard"), B.pic("shield_check"), h=2.2, w=3.0, buff=0.6), r"the tools for benefit can find harm"),
+            ])
         self.clear_scene()
 
     def detect(self):

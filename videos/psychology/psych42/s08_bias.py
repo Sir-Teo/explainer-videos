@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych42.common import *  # noqa: F403
 
 
@@ -95,19 +98,6 @@ class Bias(VoiceoverScene):
         self.clear_scene()
 
     def eysenck_again(self):
-        head = heading(r"Was Eysenck right after all?")
-        rows = rows_of([
-            (r"Driessen and colleagues, \ 2015: \ of the psychotherapy trials for depression funded by the US "
-             r"National Institutes of Health, \ about a quarter were never published; \ adding them shrank the effect",
-             PERSON),
-            (r"Cuijpers and colleagues, \ 2019: \ all trials of therapy for adult depression average near $g = 0.7$; "
-             r"\ restricted to trials at low risk of bias, \ without waiting lists, \ and adjusted for bias, \ the "
-             r"effect is considerably smaller", AUTH),
-            (r"their answer to their own title: \ no, \ therapy works; \ but the effect is smaller than the literature "
-             r"suggests", GOOD),
-            (r"the Ledger: \ therapy against no treatment, \ replicated; \ the published size, \ replicated, \ "
-             r"smaller", YOU),
-        ], 12.4, 22, 0.44).move_to([0, -0.3, 0])
         tag = published_tag(r"Driessen et al.\ (2015); \ Cuijpers et al.\ (2019)")
         with self.voiceover(
             "And for psychotherapy? <bookmark mark='a'/> In 2015 Ellen Driessen and colleagues tracked the "
@@ -120,8 +110,11 @@ class Bias(VoiceoverScene):
             "than the literature suggests. <bookmark mark='d'/> The Ledger: therapy against no treatment, replicated. "
             "The published size, replicated, and smaller."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("two_docs"), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"was he right after all?"),
+                B.Panel(B.pair(B.donut(0.25, "#FF7A7A"), B.crossed(B.pic("two_docs")), h=2.6, w=3.6, buff=0.7), r"2015: a quarter was never published"),
+                B.Panel(B.then(B.named(B.pair(B.say_(r"0.7", "#4CD98A")), r"all trials", size=40), B.named(B.pair(B.pic("decay")), r"careful ones", size=40)), r"2019: smaller in the careful trials"),
+                B.Panel(B.pair(B.pic("speech"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"their answer: no, therapy works"),
+                B.Panel(B.pair(B.pic("ruler"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"real, and smaller than published"),
+            ], tag=tag)
         self.clear_scene()

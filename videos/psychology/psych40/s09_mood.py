@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych40.common import *  # noqa: F403
 
 
@@ -18,16 +21,6 @@ class Mood(VoiceoverScene):
         self.clear_scene()
 
     def anhedonia(self):
-        head = heading(r"Anhedonia")
-        rows = rows_of([
-            (r"anhedonia, \ the loss of interest or pleasure, \ is one of depression's two core symptoms", WHITE),
-            (r"Part 17's dopamine signal is a reward prediction error: \ how much better or worse things went than "
-             r"expected", SYMP),
-            (r"anhedonia could be a blunted response to those errors, \ less learning from good outcomes, \ or "
-             r"less willingness to spend effort for reward", MODEL),
-            (r"the three predict different things, \ and tasks that separate them are a frontier of Part 59's "
-             r"computational psychiatry", YOU),
-        ], 12.4, 23, 0.46).move_to([0, -0.3, 0])
         with self.voiceover(
             "Depression is also a problem of reward. <bookmark mark='a'/> Anhedonia, the loss of interest or "
             "pleasure, is one of its two core symptoms. <bookmark mark='b'/> In Part 17, dopamine carried a reward "
@@ -36,10 +29,13 @@ class Mood(VoiceoverScene):
             "spend effort for reward. <bookmark mark='d'/> The three predict different things, and tasks that tell "
             "them apart are a frontier of computational psychiatry, in Part 59."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.coin(1.0), D.person(2.4), h=2.6, w=3.6, buff=0.7), r"also a problem of reward"),
+                B.Panel(B.then(B.pair(B.pic("heart")), B.pair(B.pic("decay"))), r"the loss of interest or pleasure"),
+                B.Panel(MathTex(r"\delta = r - V", font_size=150, color="#FF9F43"), r"dopamine: better or worse than expected"),
+                B.Panel(B.row(B.named(B.pair(B.pic("straight")), r"a blunted response?", size=40), B.named(B.pair(B.pic("steps")), r"less learning?", size=40), B.named(B.pair(B.pic("weights")), r"less effort?", size=40), buff=0.9), r"three things it could be"),
+                B.Panel(B.pair(B.pic("two_docs"), B.pic("brain"), h=2.6, w=3.6, buff=0.7), r"tasks that can tell them apart: Part 59"),
+            ])
         self.clear_scene()
 
     def model(self):

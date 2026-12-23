@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych40.common import *  # noqa: F403
 
 
@@ -18,16 +21,6 @@ class Stress(VoiceoverScene):
         self.clear_scene()
 
     def events(self):
-        head = heading(r"Social origins")
-        rows = rows_of([
-            (r"Brown and Harris, \ 1978: \ interviews with women in a London borough", WHITE),
-            (r"severe life events, \ above all losses and humiliations, \ often came before the onset of "
-             r"depression", AUTH),
-            (r"vulnerability factors, \ such as lacking a close confiding relationship, \ made a depression after "
-             r"such an event more likely", PERSON),
-            (r"the diathesis-stress frame of Part 39, \ in a community: \ who the stress lands on matters as much "
-             r"as the stress", YOU),
-        ], 12.4, 23, 0.46).move_to([0, -0.3, 0])
         tag = historical_tag(r"Brown \& Harris (1978)")
         with self.voiceover(
             "Depression often follows something. <bookmark mark='a'/> In 1978 George Brown and Tirril Harris "
@@ -37,10 +30,13 @@ class Stress(VoiceoverScene):
             "event more likely. <bookmark mark='d'/> It's the diathesis-stress frame of Part 39, in a community. Who "
             "the stress lands on matters as much as the stress."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.then(B.pair(B.pic("calendar")), B.pair(D.person(2.4))), r"it often follows something"),
+                B.Panel(B.pair(B.say_(r"1978", "#FF7A7A"), B.pic("two_chairs"), h=2.6, w=3.6, buff=0.7), r"interviews with women in London"),
+                B.Panel(B.then(B.pair(B.pic("calendar")), B.pair(B.pic("decay"))), r"losses and humiliations came before"),
+                B.Panel(B.pair(D.person(2.4), B.crossed(B.pic("speech")), h=2.6, w=3.6, buff=0.7), r"worse with nobody to confide in"),
+                B.Panel(B.pair(D.sack(1.8), B.say_(r"$+$", "#FF9F43"), D.person(2.4), h=2.2, w=3.0, buff=0.6), r"who it lands on matters as much"),
+            ], tag=tag)
         self.clear_scene()
 
     def gene(self):

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych42.common import *  # noqa: F403
 
 
@@ -55,15 +58,6 @@ class Dose(VoiceoverScene):
         self.clear_scene()
 
     def gap(self):
-        head = heading(r"Most people get none")
-        rows = rows_of([
-            (r"Part 39's treatment gap: \ most people with a common mental disorder receive no treatment, \ and few "
-             r"receive therapy that matches the trials", WHITE),
-            (r"trained therapists are scarce and expensive; \ waits are long", AUTH),
-            (r"responses: \ guided self-help, \ group and digital programmes, \ and lay counsellors trained to "
-             r"deliver simple therapies, \ tested in trials of their own", GOOD),
-            (r"how well these scale, \ and for whom, \ is Part 57's question", YOU),
-        ], 12.4, 24, 0.48).move_to([0, -0.3, 0])
         with self.voiceover(
             "And most people get none. <bookmark mark='a'/> Part 39's treatment gap: most people with a common mental "
             "disorder receive no treatment, and few receive therapy that matches what the trials tested. "
@@ -72,8 +66,11 @@ class Dose(VoiceoverScene):
             "counsellors trained to deliver simple therapies, each tested in trials of its own. "
             "<bookmark mark='d'/> How well these scale, and for whom, is Part 57's question."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.people(10, "#4CD98A", 1.1, cols=5, lit=range(3)), r"most people get none (schematic)"),
+                B.Panel(B.pair(B.crossed(D.hospital(2.6)), D.person(2.4), h=2.6, w=3.6, buff=0.7), r"the treatment gap"),
+                B.Panel(B.pair(B.pic("clock"), D.coin_stack(6, 0.5), h=2.6, w=3.6, buff=0.7), r"scarce, expensive, and slow to reach"),
+                B.Panel(B.pair(D.phone(2.0), D.book(1.8), B.people(5, "#B79CFF"), h=2.2, w=3.0, buff=0.6), r"guided self-help, groups, trained neighbours"),
+                B.Panel(B.pair(B.pic("growth_line"), B.say_("?", "#FF9F43"), h=2.6, w=3.6, buff=0.7), r"how far they scale: Part 57"),
+            ])
         self.clear_scene()

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych40.common import *  # noqa: F403
 
 
@@ -55,20 +58,6 @@ class Bipolar(VoiceoverScene):
         self.clear_scene()
 
     def prediction(self):
-        head = heading(r"Why suicide is so hard to predict")
-        rows = rows_of([
-            (r"Franklin and colleagues, \ 2017: \ a meta-analysis of 365 studies over fifty years of risk factors "
-             r"for suicidal thoughts and behaviours", WHITE),
-            (r"every known risk factor predicted only slightly better than chance, \ and prediction had not "
-             r"improved over the fifty years", AUTH),
-            (r"the base-rate problem of Part 39: \ suicide is rare in any short period, \ so even a strong risk "
-             r"factor flags far more people than will act", PERSON),
-            (r"so care does not rest on prediction: \ asking directly about suicidal thoughts is safe and helps, \ "
-             r"and support is offered to everyone who is struggling", GOOD),
-        ], 12.4, 22, 0.44).move_to([0, 0.2, 0])
-        help_ = wrapped_label(r"if you are struggling: \ call your local emergency number; \ in the US call or text "
-                              r"988; \ in the UK and Ireland, \ Samaritans on 116 123; \ findahelpline.com for other "
-                              r"countries", 12.0, 19, CARE).to_edge(DOWN, buff=0.7)
         tag = published_tag(r"Franklin et al.\ (2017)")
         with self.voiceover(
             "Finally, suicide, and what research can and can't do. <bookmark mark='a'/> In 2017 Joseph Franklin and "
@@ -81,12 +70,19 @@ class Bipolar(VoiceoverScene):
             "thoughts is safe, and it helps, and support is offered to everyone who is struggling. If that's you, "
             "the numbers are on the screen."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
-            self.play(FadeIn(help_))
-        self.wait(1.5)
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pic("two_chairs"), r"what research can and can't do"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"365", "#FF7A7A")), r"studies", size=40), B.named(B.pair(B.say_(r"50", "#FF7A7A")), r"years", size=40), buff=0.9), r"2017: every known risk factor"),
+                B.Panel(B.pic("dice"), r"each only slightly better than chance"),
+                B.Panel(B.pic("crowd_dots"), r"it's rare, so most people flagged are safe"),
+                B.Panel(VGroup(*[label(t, font_size=n, color=c) for t, n, c in (
+                    (r"if you are struggling", 44, CARE), (r"call your local emergency number", 40, WHITE),
+                    (r"in the US: \ call or text 988", 40, WHITE),
+                    (r"in the UK and Ireland: \ Samaritans, 116 123", 40, WHITE),
+                    (r"elsewhere: \ findahelpline.com", 40, WHITE))]).arrange(DOWN, buff=0.3).move_to(UP * 0.6),
+                    r"asking directly is safe, and it helps"),
+            ], tag=tag)
+        self.wait(3)
         self.clear_scene()
 
     def base_rate(self):

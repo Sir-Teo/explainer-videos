@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych41.common import *  # noqa: F403
 
 
@@ -94,15 +97,6 @@ class Causes(VoiceoverScene):
         self.clear_scene()
 
     def mothers(self):
-        head = heading(r"A theory that did harm")
-        rows = rows_of([
-            (r"Fromm-Reichmann, \ 1948: \ the ``schizophrenogenic mother'', \ cold and controlling, \ was said to cause "
-             r"schizophrenia in her child", AUTH),
-            (r"for decades families were blamed, \ and mothers were treated as the cause of their children's illness", WHITE),
-            (r"no evidence supported it; \ twin and adoption studies pointed elsewhere", GOOD),
-            (r"a theory is not harmless because it is only a theory: \ autism's ``refrigerator mother'' repeated the "
-             r"mistake", YOU),
-        ], 12.4, 23, 0.46).move_to([0, -0.3, 0])
         tag = historical_tag(r"Fromm-Reichmann (1948)")
         with self.voiceover(
             "One theory of cause did real harm. <bookmark mark='a'/> In 1948 the psychoanalyst Frieda Fromm-Reichmann "
@@ -112,8 +106,11 @@ class Causes(VoiceoverScene):
             "elsewhere. <bookmark mark='d'/> A theory isn't harmless because it's only a theory. Autism's refrigerator "
             "mother, later in this part, repeated the mistake."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(D.book(1.8), r"a theory that did harm"),
+                B.Panel(B.pair(B.say_(r"1948", "#FF7A7A"), B.pic("megaphone"), D.person(2.4), h=2.2, w=3.0, buff=0.6), r"it blamed the mother"),
+                B.Panel(B.pair(D.house(1.6), B.pic("calendar"), h=2.6, w=3.6, buff=0.7), r"for decades, families carried it"),
+                B.Panel(B.pair(B.crossed(B.pic("two_docs")), B.pic("helix"), h=2.6, w=3.6, buff=0.7), r"no evidence supported it"),
+                B.Panel(B.row(D.book(1.8), B.say_(r"$\neq$", "#FF9F43"), B.named(B.pair(B.say_(r"0", "#FF9F43")), r"harm", size=40), buff=0.9), r"no theory is only a theory"),
+            ], tag=tag)
         self.clear_scene()

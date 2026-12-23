@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych41.common import *  # noqa: F403
 
 
@@ -53,17 +56,6 @@ class Autism(VoiceoverScene):
         self.clear_scene()
 
     def vaccines(self):
-        head = heading(r"A fraud, \ and 657{,}461 children")
-        rows = rows_of([
-            (r"Wakefield and colleagues, \ 1998: \ a case series of 12 children suggested the measles, \ mumps and "
-             r"rubella vaccine might cause autism", AUTH),
-            (r"investigations found misconduct; \ the \emph{Lancet} retracted the paper in 2010, \ and Wakefield was "
-             r"struck off the UK medical register", WHITE),
-            (r"Hviid and colleagues, \ 2019: \ 657{,}461 Danish children followed for years: \ no higher rate of "
-             r"autism after vaccination", GOOD),
-            (r"meanwhile vaccination fell in several countries, \ and measles came back: \ Part 4's lesson, \ with "
-             r"children paying for it", YOU),
-        ], 12.4, 23, 0.46).move_to([0, -0.3, 0])
         tag = published_tag(r"Wakefield et al.\ (1998), \ retracted; \ Hviid et al.\ (2019)")
         with self.voiceover(
             "Then came a fraud. <bookmark mark='a'/> In 1998 Andrew Wakefield and colleagues published a case series "
@@ -74,10 +66,13 @@ class Autism(VoiceoverScene):
             "years. There was no higher rate of autism after vaccination. <bookmark mark='d'/> Meanwhile vaccination "
             "fell in several countries, and measles came back. It's Part 4's lesson, with children paying for it."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.crossed(B.pic("two_docs")), h=3.2, w=6.0), r"then came a fraud"),
+                B.Panel(B.row(B.say_(r"1998", "#FF7A7A"), B.named(B.pair(B.say_(r"12", "#FF7A7A")), r"children", size=40), buff=0.9), r"a small paper blamed a vaccine"),
+                B.Panel(B.pair(B.crossed(B.pic("two_docs")), D.gavel(), h=2.6, w=3.6, buff=0.7), r"2010: retracted; its author struck off"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"657{,}461", "#B79CFF")), r"children", size=40), B.pic("shield_check"), buff=0.9), r"2019: no higher rate after vaccination"),
+                B.Panel(B.row(B.named(B.pair(B.pic("decay")), r"vaccination", size=40), B.named(B.pair(B.pic("growth_line")), r"measles", size=40), buff=0.9), r"and children paid for it (schematic)"),
+            ], tag=tag)
         self.clear_scene()
 
     def priors(self):

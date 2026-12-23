@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych41.common import *  # noqa: F403
 
 
@@ -53,15 +56,6 @@ class Environment(VoiceoverScene):
         self.clear_scene()
 
     def vietnam(self):
-        head = heading(r"Coming home")
-        rows = rows_of([
-            (r"Robins, \ 1974: \ heroin was cheap and pure in Vietnam, \ and many soldiers used it; \ a large "
-             r"minority became addicted there", WHITE),
-            (r"after coming home, \ only about 5\% of those addicted in Vietnam were addicted again within a year", GOOD),
-            (r"what changed was the setting: \ the cues, \ the supply, \ the stress and the company", PERSON),
-            (r"one cohort, \ in unusual conditions: \ it shows recovery without treatment is common, \ not that "
-             r"setting is everything", YOU),
-        ], 12.4, 23, 0.46).move_to([0, -0.3, 0])
         tag = published_tag(r"Robins (1974)")
         with self.voiceover(
             "A larger natural experiment came from a war. <bookmark mark='a'/> In Vietnam, heroin was cheap and pure, "
@@ -71,10 +65,13 @@ class Environment(VoiceoverScene):
             "setting: the cues, the supply, the stress and the company. <bookmark mark='d'/> It's one cohort, in "
             "unusual conditions. It shows that recovery without treatment is common, not that setting is everything."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.house(1.6), B.pic("world"), h=2.6, w=3.6, buff=0.7), r"a natural experiment, from a war"),
+                B.Panel(B.pair(B.people(5, "#FF7A7A"), D.pill_bottle(2.2), h=2.6, w=3.6, buff=0.7), r"many soldiers there became addicted"),
+                B.Panel(B.pair(B.people(20, "#FF7A7A", 0.85, cols=10, lit=range(1)), D.house(1.4), h=2.6, w=3.6, buff=0.7), r"home again: about one in twenty relapsed"),
+                B.Panel(B.pair(B.crossed(B.pic("repeat")), B.pic("door"), h=2.6, w=3.6, buff=0.7), r"the cues, the supply and the company changed"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"1", "#FF9F43")), r"cohort", size=40), B.say_("?", "#FF9F43"), buff=0.9), r"recovery is common; setting isn't everything"),
+            ], tag=tag)
         self.clear_scene()
 
     def vouchers(self):

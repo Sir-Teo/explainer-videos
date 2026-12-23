@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych39.common import *  # noqa: F403
 
 
@@ -19,14 +22,6 @@ class Meehl(VoiceoverScene):
         self.clear_scene()
 
     def book(self):
-        head = heading(r"A disturbing little book")
-        rows = rows_of([
-            (r"Meehl, \ 1954: \ \emph{Clinical versus Statistical Prediction}", WHITE),
-            (r"the same information about a patient, \ a parolee or a student, \ combined two ways: \ by an "
-             r"expert's judgment, \ or by a fixed formula", SYMP),
-            (r"in the studies he could find, \ the formula did as well or better, \ almost every time", AUTH),
-            (r"he later called it ``my disturbing little book'': \ clinicians did not welcome it", YOU),
-        ], 12.4, 23, 0.46).move_to([0, -0.3, 0])
         tag = historical_tag(r"Meehl (1954)")
         with self.voiceover(
             "If diagnosis is hard, maybe expert judgment can rescue it. <bookmark mark='a'/> In 1954 Paul Meehl "
@@ -35,10 +30,13 @@ class Meehl(VoiceoverScene):
             "<bookmark mark='c'/> In the studies he could find, the formula did as well or better, almost every time. "
             "<bookmark mark='d'/> He later called it his disturbing little book. Clinicians didn't welcome it."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("two_chairs"), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"can expert judgment rescue it?"),
+                B.Panel(B.pair(D.book(1.8), B.say_(r"1954", "#FF7A7A"), h=2.6, w=3.6, buff=0.7), r"Meehl's comparison"),
+                B.Panel(B.pair(B.pic("brain"), B.say_(r"or", "#4CD98A"), D.calculator(1.8), h=2.2, w=3.0, buff=0.6), r"the same facts, two ways to combine them"),
+                B.Panel(B.pair(D.calculator(1.8), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"the formula did as well, or better"),
+                B.Panel(D.book(1.8), r"``my disturbing little book''"),
+            ], tag=tag)
         self.clear_scene()
 
     def meta(self):

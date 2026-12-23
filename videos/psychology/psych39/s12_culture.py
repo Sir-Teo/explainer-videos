@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych39.common import *  # noqa: F403
 
 
@@ -18,19 +21,6 @@ class Culture(VoiceoverScene):
         self.clear_scene()
 
     def idioms(self):
-        head = heading(r"Idioms of distress")
-        rows = rows_of([
-            (r"Nichter, \ 1981: \ working with Havik Brahmin women in South India, \ he called the culturally "
-             r"shaped ways of expressing suffering ``idioms of distress''", WHITE),
-            (r"Kaiser and colleagues, \ 2015: \ a systematic review of ``thinking too much'', \ an idiom described "
-             r"in many countries", SYMP),
-            (r"it overlaps with depression and anxiety, \ but is neither a translation of them nor a single "
-             r"syndrome", PERSON),
-            (r"DSM-5 now lists cultural concepts of distress, \ and a cultural formulation interview; \ Part 38's "
-             r"lesson about measures applies to diagnoses too", MODEL),
-            (r"stigma: \ the label itself can harm, \ through shame, \ lost work and avoided care; \ the language of "
-             r"this series is people-first for that reason", YOU),
-        ], 12.4, 21, 0.4).move_to([0, -0.3, 0])
         tag = published_tag(r"Nichter (1981); \ Kaiser et al.\ (2015)")
         with self.voiceover(
             "Suffering doesn't speak one language. <bookmark mark='a'/> In 1981 the anthropologist Mark Nichter, "
@@ -43,10 +33,14 @@ class Culture(VoiceoverScene):
             "the label itself can harm, through shame, lost work, and care that's avoided. That's why this series "
             "speaks of people with a disorder, not of the disorder as the person."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("speech"), B.pic("world"), h=2.6, w=3.6, buff=0.7), r"suffering doesn't speak one language"),
+                B.Panel(B.pair(B.pic("speech"), B.pic("heart"), B.say_(r"1981", "#FF7A7A"), h=2.2, w=3.0, buff=0.6), r"idioms of distress"),
+                B.Panel(B.pair(B.pic("cloud_head"), B.pic("world"), h=2.6, w=3.6, buff=0.7), r"``thinking too much'', in many countries"),
+                B.Panel(B.pic("venn"), r"it overlaps with depression, but isn't it"),
+                B.Panel(B.pair(D.book(1.8), B.pic("speech"), h=2.6, w=3.6, buff=0.7), r"the manual now asks about culture"),
+                B.Panel(B.pair(D.person(2.4), B.say_(r"$\neq$", "#48D6C8"), B.pic("clipboard"), h=2.2, w=3.0, buff=0.6), r"a person with a disorder, not a label"),
+            ], tag=tag)
         self.clear_scene()
 
     def frame(self):

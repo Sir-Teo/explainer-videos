@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych41.common import *  # noqa: F403
 
 
@@ -19,16 +22,6 @@ class Adhd(VoiceoverScene):
         self.clear_scene()
 
     def what(self):
-        head = heading(r"Attention-deficit hyperactivity disorder")
-        rows = rows_of([
-            (r"two clusters: \ inattention, \ and hyperactivity with impulsivity, \ beginning in childhood and "
-             r"impairing life in more than one setting", WHITE),
-            (r"a dimension, \ like most of Part 39's: \ the diagnosis is a line drawn across a continuum", MODEL),
-            (r"Faraone and Larsson, \ 2019: \ twin studies put heritability near 0.74, \ again from many genes of "
-             r"small effect", SYMP),
-            (r"it often persists into adulthood, \ though symptoms change: \ restlessness becomes inner, \ and "
-             r"disorganization matters more", PERSON),
-        ], 12.4, 23, 0.46).move_to([0, -0.3, 0])
         tag = published_tag(r"Faraone \& Larsson (2019)")
         with self.voiceover(
             "ADHD, attention-deficit hyperactivity disorder. <bookmark mark='a'/> It has two clusters of symptoms: "
@@ -39,10 +32,13 @@ class Adhd(VoiceoverScene):
             "<bookmark mark='d'/> It often persists into adulthood, though the symptoms change. Restlessness turns "
             "inward, and disorganization matters more."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("clock"), D.person(2.4), h=2.6, w=3.6, buff=0.7), r"attention-deficit hyperactivity disorder"),
+                B.Panel(B.row(B.named(B.pair(B.pic("cloud_head")), r"inattention", size=40), B.named(B.pair(B.pic("lever")), r"restlessness", size=40), buff=0.9), r"two clusters, beginning in childhood"),
+                B.Panel(B.pic("bell_shift"), r"a dimension, with a line drawn across it"),
+                B.Panel(B.pair(B.pic("helix"), B.say_(r"$74\%$", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"much of the difference runs with genes"),
+                B.Panel(B.then(B.pair(B.pic("cradle")), B.pair(D.person(2.4))), r"it often lasts, and changes shape"),
+            ], tag=tag)
         self.clear_scene()
 
     def age(self):

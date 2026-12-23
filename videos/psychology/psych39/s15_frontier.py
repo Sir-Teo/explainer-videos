@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych39.common import *  # noqa: F403
 
 
@@ -51,14 +54,6 @@ class Frontier(VoiceoverScene):
         self.clear_scene()
 
     def open_questions(self):
-        head = heading(r"Open questions")
-        rows = rows_of([
-            (r"are any common mental disorders natural kinds, \ or all of them conventions on continua?", SYMP),
-            (r"what does the p factor stand for: \ a cause, \ a severity, \ or a statistical summary?", PERSON),
-            (r"can networks estimated in one person predict that person's next episode?", MODEL),
-            (r"why has more treatment not lowered prevalence?", AUTH),
-            (r"who should decide where the threshold for a diagnosis lies, \ and on what evidence?", YOU),
-        ], 12.4, 24, 0.46).move_to([0, -0.2, 0])
         with self.voiceover(
             "So, open questions. Are any common mental disorders natural kinds, or are all of them conventions on "
             "continua? <bookmark mark='b'/> What does the p factor stand for: a cause, a severity, or a statistical "
@@ -66,8 +61,11 @@ class Frontier(VoiceoverScene):
             "<bookmark mark='d'/> Why hasn't more treatment lowered prevalence? <bookmark mark='e'/> And who should "
             "decide where the threshold for a diagnosis lies, and on what evidence?"
         ) as vo:
-            self.play(FadeIn(head), FadeIn(rows[0], shift=RIGHT * 0.15))
-            for m, r in zip("bcde", rows[1:]):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "bcde", [
+                B.Panel(B.pair(B.pic("tiles"), B.say_(r"or", "#5AC8FA"), B.pic("bell"), B.say_("?", "#5AC8FA"), h=1.9, w=2.4), r"open: natural kinds, or conventions?"),
+                B.Panel(B.pair(B.say_(r"$p$", "#FF7A7A"), B.say_("?", "#FF7A7A"), h=2.6, w=3.6, buff=0.7), r"what does the p factor stand for?"),
+                B.Panel(B.then(B.pair(B.pic("links")), B.pair(B.pic("calendar"), B.say_("?", "#4CD98A"))), r"can a network foresee the next episode?"),
+                B.Panel(B.pair(D.hospital(2.6), B.pic("straight"), B.say_("?", "#B79CFF"), h=2.2, w=3.0, buff=0.6), r"why hasn't treatment lowered the total?"),
+                B.Panel(B.pair(B.pic("quill"), B.pic("two_paths"), B.say_("?", "#FF9F43"), h=2.2, w=3.0, buff=0.6), r"and who should draw the line?"),
+            ])
         self.clear_scene()

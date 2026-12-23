@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych39.common import *  # noqa: F403
 
 
@@ -46,17 +49,6 @@ class Practice(VoiceoverScene):
         self.clear_scene()
 
     def checklist(self):
-        head = heading(r"A checklist score is not a diagnosis")
-        rows = rows_of([
-            (r"screening questionnaires are built to catch most cases, \ so they flag many people who are not "
-             r"cases: \ chapter one's 9\%", WHITE),
-            (r"a positive screen should lead to an assessment by a clinician, \ not to a label", SYMP),
-            (r"risk tools in practice, \ from suicide risk scales to violence risk instruments, \ have the same "
-             r"problem when the outcome is rare: \ most people flagged will not have the outcome", AUTH),
-            (r"the formulas of chapter ten beat judgment; \ they still cannot beat the base rate", MODEL),
-            (r"good practice: \ say what the score means in natural frequencies, \ and decide what follows from a "
-             r"positive before you screen", YOU),
-        ], 12.4, 21, 0.42).move_to([0, -0.3, 0])
         with self.voiceover(
             "And a warning that applies to every app and questionnaire. <bookmark mark='a'/> Screening tools are "
             "built to catch most cases, so they flag many people who aren't cases, like the nine percent in chapter "
@@ -67,8 +59,12 @@ class Practice(VoiceoverScene):
             "<bookmark mark='e'/> Good practice: say what a score means in natural frequencies, and decide what "
             "follows from a positive before you screen."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(D.phone(2.2), B.pic("clipboard"), h=2.6, w=3.6, buff=0.7), r"a warning for every app and form"),
+                B.Panel(B.pair(B.pic("funnel"), B.pic("crowd_dots"), h=2.6, w=3.6, buff=0.7), r"built to catch most, so it flags many"),
+                B.Panel(B.then(B.pair(B.pic("clipboard")), B.pair(B.pic("two_chairs"))), r"a positive leads to a conversation, not a label"),
+                B.Panel(B.pair(B.pic("crowd_dots"), B.say_("?", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"if it's rare, most who are flagged are fine"),
+                B.Panel(B.pair(D.calculator(1.8), B.say_(r"$<$", "#FF9F43"), B.pic("crowd_dots"), h=2.2, w=3.0, buff=0.6), r"formulas beat judgment, not the base rate"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"9", "#48D6C8")), r"of 100", size=40), B.pic("two_paths"), buff=0.9), r"say it in counts, and plan the next step first"),
+            ])
         self.clear_scene()

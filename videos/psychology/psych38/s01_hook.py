@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych38.common import *  # noqa: F403
 from explainer.chapter_art import title_art
 
@@ -63,21 +66,6 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def weird(self):
-        head = heading(r"WEIRD")
-        letters = VGroup()
-        for ch, word in (("W", r"Western"), ("E", r"educated"), ("I", r"industrialized"), ("R", r"rich"),
-                         ("D", r"democratic")):
-            letters.add(VGroup(label(ch, font_size=44, color=WEST), label(word, font_size=24, color=GREY_A))
-                        .arrange(RIGHT, buff=0.3, aligned_edge=DOWN))
-        letters.arrange(DOWN, aligned_edge=LEFT, buff=0.22).move_to([-4.0, -0.3, 0])
-        rows = rows_of([
-            (r"Henrich, \ Heine and Norenzayan, \ 2010: \ ``The weirdest people in the world?''", WHITE),
-            (r"on visual illusions, \ fairness, \ cooperation, \ reasoning, \ the self, \ these samples are often at "
-             r"one end of the human range", WORLD),
-            (r"and American undergraduates are often at the end of that end", PERSON),
-            (r"the claim is not that WEIRD people are wrong, \ but that a science of humans built on them may "
-             r"describe a special case", YOU),
-        ], 7.0, 21, 0.42).move_to([2.6, -0.3, 0])
         tag = published_tag(r"Henrich, \ Heine \& Norenzayan (2010)")
         with self.voiceover(
             "Two years later a paper gave the problem a name. <bookmark mark='a'/> Joseph Henrich, Steven Heine and "
@@ -88,23 +76,16 @@ class Hook(VoiceoverScene):
             "that end. <bookmark mark='d'/> The claim isn't that WEIRD people are wrong. It's that a science of "
             "humans built on them may be describing a special case."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag), LaggedStart(*[FadeIn(l_, shift=RIGHT * 0.2) for l_ in letters],
-                                                            lag_ratio=0.3))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("clipboard"), B.say_(r"WEIRD", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"the problem gets a name"),
+                B.Panel(B.pair(D.capitol(2.4), D.schoolhouse(), D.factory(2.4), D.coin(0.9), h=1.9, w=2.4), r"Western, educated, industrialized, rich, democratic"),
+                B.Panel(B.pair(B.pic("bell"), D.scales(), B.pic("eye"), h=2.2, w=3.0, buff=0.6), r"often at one end of the human range"),
+                B.Panel(B.pair(D.mortarboard(2.4), B.pic("bell"), h=2.6, w=3.6, buff=0.7), r"and students, at the end of that end"),
+                B.Panel(B.pair(B.pic("puzzle"), B.pic("world"), h=2.6, w=3.6, buff=0.7), r"not wrong, but perhaps a special case"),
+            ], tag=tag)
         self.clear_scene()
 
     def question(self):
-        head = heading(r"Today: \ whose mind has psychology been describing?")
-        rows = rows_of([
-            (r"what varies across societies, \ from a visual illusion to the self, \ and what causes the variation",
-             WORLD),
-            (r"how to measure across cultures without fooling yourself", MODEL),
-            (r"culture as a second inheritance, \ with its own mathematics", GOOD),
-            (r"and morality as the test case: \ one trolley, \ millions of people, \ and a puppet show for babies",
-             PERSON),
-        ], 12.4, 27, 0.48).move_to([0, -0.2, 0])
         with self.voiceover(
             "So this part asks whose mind psychology has been describing. <bookmark mark='a'/> It looks at what "
             "varies across societies, from a visual illusion to the self, and at what causes the variation. "
@@ -113,10 +94,13 @@ class Hook(VoiceoverScene):
             "<bookmark mark='d'/> And it takes morality as the test case: one trolley, millions of people, and a "
             "puppet show for babies."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("world"), B.pic("brain"), B.say_("?", "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"whose mind has been described?"),
+                B.Panel(B.pair(B.pic("eye"), B.pic("world"), B.pic("face"), h=2.2, w=3.0, buff=0.6), r"from illusions to the self"),
+                B.Panel(B.pair(B.pic("ruler"), B.pic("world"), h=2.6, w=3.6, buff=0.7), r"measuring without fooling yourself"),
+                B.Panel(B.pair(B.pic("cradle"), B.pic("links"), B.pic("two_docs"), h=2.2, w=3.0, buff=0.6), r"culture, a second inheritance"),
+                B.Panel(B.pair(D.locomotive(2.8), B.pic("world"), B.pic("cradle"), h=2.2, w=3.0, buff=0.6), r"and morality: one trolley, millions of people"),
+            ])
         self.clear_scene()
 
     def part(self):

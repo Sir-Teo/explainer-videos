@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych42.common import *  # noqa: F403
 
 
@@ -55,16 +58,6 @@ class Therapies(VoiceoverScene):
         self.clear_scene()
 
     def dbt(self):
-        head = heading(r"A therapy built for self-harm")
-        rows = rows_of([
-            (r"Linehan, \ 1991: \ dialectical behaviour therapy for women with borderline personality disorder and "
-             r"repeated self-harm: \ acceptance and change, \ skills groups, \ and phone coaching", WHITE),
-            (r"against treatment as usual for a year, \ fewer and less severe acts of self-harm, \ and fewer days in "
-             r"hospital", GOOD),
-            (r"Linehan and colleagues, \ 2006: \ against treatment by community experts, \ about half the rate of "
-             r"suicide attempts", SYMP),
-            (r"later meta-analyses find smaller effects; \ the Ledger marks it replicated", YOU),
-        ], 12.4, 23, 0.46).move_to([0, -0.3, 0])
         tag = published_tag(r"Linehan et al.\ (1991); \ Linehan et al.\ (2006)")
         with self.voiceover(
             "One therapy was built for a problem other therapies struggled with. <bookmark mark='a'/> In 1991 Marsha "
@@ -75,8 +68,11 @@ class Therapies(VoiceoverScene):
             "community therapists, the rate of suicide attempts was about halved. <bookmark mark='d'/> Later "
             "meta-analyses find smaller effects, and the Ledger marks it replicated."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("two_chairs"), B.pic("heart"), h=2.6, w=3.6, buff=0.7), r"built where others struggled"),
+                B.Panel(B.pair(B.say_(r"1991", "#FF7A7A"), B.pic("heart"), B.say_(r"$+$", "#FF7A7A"), B.pic("steps"), h=1.9, w=2.4), r"acceptance, and change"),
+                B.Panel(B.pair(B.crossed(D.hospital(2.6)), B.pic("calendar"), h=2.6, w=3.6, buff=0.7), r"fewer acts of self-harm, fewer hospital days"),
+                B.Panel(B.bars([(1, r"1.0", r"expert therapists", "#B79CFF"), (0.5, r"0.5", r"this therapy", "#FF9F43")], width=1.5, buff=1.6, size=48), r"2006: attempts, about halved"),
+                B.Panel(B.pair(B.pic("repeat"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"later effects smaller; replicated"),
+            ], tag=tag)
         self.clear_scene()

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych42.common import *  # noqa: F403
 
 
@@ -17,18 +20,6 @@ class Frontier(VoiceoverScene):
         self.clear_scene()
 
     def three(self):
-        head = heading(r"Three frontiers")
-        rows = rows_of([
-            (r"mechanisms: \ therapies claim to work by changing thoughts, \ skills or relationships, \ but showing "
-             r"that the change comes first, \ and causes the improvement, \ is rare", SYMP),
-            (r"matching: \ models that predict, \ from a person's characteristics, \ which of two treatments will suit "
-             r"them better; \ promising, \ and still to be tested prospectively (Part 59)", MODEL),
-            (r"psychedelics: \ psilocybin and MDMA given with therapy; \ participants nearly always know whether they "
-             r"had the drug, \ so blinding fails, \ and in 2024 the US regulator declined to approve MDMA-assisted "
-             r"therapy for PTSD", PERSON),
-            (r"each frontier needs what this part used: \ a good control, \ an unfiltered record, \ and outcomes that "
-             r"matter to the person", YOU),
-        ], 12.4, 22, 0.42).move_to([0, -0.3, 0])
         with self.voiceover(
             "At the frontier, three ideas. <bookmark mark='a'/> Mechanisms: therapies claim to work by changing "
             "thoughts, skills or relationships. But showing that the change comes first, and causes the improvement, "
@@ -39,21 +30,16 @@ class Frontier(VoiceoverScene):
             "approve MDMA-assisted therapy for post-traumatic stress. <bookmark mark='d'/> Each frontier needs what "
             "this part used: a good control, an unfiltered record, and outcomes that matter to the person."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.say_(r"3", "#5AC8FA"), B.pic("two_paths"), h=2.6, w=3.6, buff=0.7), r"three ideas at the frontier"),
+                B.Panel(B.pair(D.gear(), B.pic("clock"), B.say_("?", "#FF7A7A"), h=2.2, w=3.0, buff=0.6), r"mechanisms: did the change come first?"),
+                B.Panel(B.pair(B.pic("puzzle"), D.person(2.4), B.pic("crystal"), h=2.2, w=3.0, buff=0.6), r"matching: which therapy for whom?"),
+                B.Panel(B.pair(B.pic("eye"), D.pill_bottle(2.2), h=2.6, w=3.6, buff=0.7), r"psychedelics: you know what you took"),
+                B.Panel(B.pair(B.pic("two_crowds"), B.pic("two_docs"), B.pic("heart"), h=2.2, w=3.0, buff=0.6), r"each needs a control, a full record, and people"),
+            ])
         self.clear_scene()
 
     def open_questions(self):
-        head = heading(r"Open questions")
-        rows = rows_of([
-            (r"how much of therapy's effect is common factors, \ and how much specific technique?", SYMP),
-            (r"what is the right placebo for a talking therapy?", MODEL),
-            (r"why do some clients get worse, \ and can it be predicted?", AUTH),
-            (r"can simpler, \ cheaper therapies close the treatment gap without losing the effect?", GOOD),
-            (r"can trials of psychedelic therapy be made blind, \ or should they be judged differently?", YOU),
-        ], 12.4, 24, 0.46).move_to([0, -0.2, 0])
         with self.voiceover(
             "So, open questions. How much of therapy's effect is common factors, and how much specific technique? "
             "<bookmark mark='b'/> What's the right placebo for a talking therapy? <bookmark mark='c'/> Why do some "
@@ -61,8 +47,11 @@ class Frontier(VoiceoverScene):
             "the treatment gap without losing the effect? <bookmark mark='e'/> And can trials of psychedelic therapy "
             "be made blind, or should they be judged differently?"
         ) as vo:
-            self.play(FadeIn(head), FadeIn(rows[0], shift=RIGHT * 0.15))
-            for m, r in zip("bcde", rows[1:]):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "bcde", [
+                B.Panel(B.pair(B.pic("links"), B.say_(r"or", "#5AC8FA"), D.gear(), B.say_("?", "#5AC8FA"), h=1.9, w=2.4), r"open: shared parts, or specific ones?"),
+                B.Panel(B.pair(B.pic("speech"), B.say_(r"$=$", "#FF7A7A"), B.say_("?", "#FF7A7A"), h=2.2, w=3.0, buff=0.6), r"what's the placebo for talking?"),
+                B.Panel(B.pair(B.pic("decay"), B.pic("crystal"), B.say_("?", "#4CD98A"), h=2.2, w=3.0, buff=0.6), r"can getting worse be foreseen?"),
+                B.Panel(B.pair(D.phone(2.0), B.people(5, "#B79CFF"), B.say_("?", "#B79CFF"), h=2.2, w=3.0, buff=0.6), r"can simpler care close the gap?"),
+                B.Panel(B.pair(B.pic("eye_crossed"), B.say_("?", "#FF9F43"), h=2.6, w=3.6, buff=0.7), r"can those trials ever be blind?"),
+            ])
         self.clear_scene()

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych41.common import *  # noqa: F403
 
 
@@ -17,15 +20,6 @@ class Salience(VoiceoverScene):
         self.clear_scene()
 
     def idea(self):
-        head = heading(r"When everything seems to mean something")
-        rows = rows_of([
-            (r"Part 17: \ dopamine carries a prediction error, \ and marks what deserves attention and learning", SYMP),
-            (r"Kapur, \ 2003: \ in psychosis, \ dopamine fires out of step with events, \ and lends significance to "
-             r"things that have none", AUTH),
-            (r"a number plate, \ a song on the radio, \ a stranger's glance begin to feel meant", PERSON),
-            (r"a delusion is then the explanation a person builds for a world that has started to feel strange: \ "
-             r"a reasonable inference from unreasonable inputs", MODEL),
-        ], 12.4, 23, 0.46).move_to([0, -0.3, 0])
         tag = published_tag(r"Kapur (2003)")
         with self.voiceover(
             "How could too much dopamine produce a delusion? <bookmark mark='a'/> In Part 17, dopamine carried a "
@@ -35,10 +29,13 @@ class Salience(VoiceoverScene):
             "begin to feel meant. <bookmark mark='d'/> A delusion is then the explanation a person builds for a world "
             "that has started to feel strange. A reasonable inference, from unreasonable inputs."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.then(B.pair(D.drop(1.6)), B.pair(B.pic("puzzle"), B.say_("?", "#5AC8FA"))), r"how could dopamine produce a delusion?"),
+                B.Panel(B.pair(D.drop(1.6), B.say_(r"$=$", "#FF7A7A"), B.pic("bell_ring"), h=2.2, w=3.0, buff=0.6), r"it marks what deserves attention"),
+                B.Panel(B.pair(D.drop(1.6), B.pic("clock"), B.pic("wave"), h=2.2, w=3.0, buff=0.6), r"2003: it fires out of step with events"),
+                B.Panel(B.pair(D.car(2.4), D.note_glyph(1.4), B.pic("eye"), h=2.2, w=3.0, buff=0.6), r"ordinary things begin to feel meant"),
+                B.Panel(B.pair(B.pic("puzzle"), B.pic("light_bulb"), h=2.6, w=3.6, buff=0.7), r"a reasonable inference, from strange inputs"),
+            ], tag=tag)
         self.clear_scene()
 
     def model(self):

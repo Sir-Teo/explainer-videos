@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych40.common import *  # noqa: F403
 from explainer.chapter_art import title_art
 
@@ -113,13 +116,6 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def question(self):
-        head = heading(r"Today: \ what are anxiety and depression made of?")
-        rows = rows_of([
-            (r"anxiety built from conditioning: \ fear that avoidance keeps alive, \ and exposure that removes it", SYMP),
-            (r"depression built from reward and control: \ helplessness, \ anhedonia, \ and a model of mood", MODEL),
-            (r"what the drugs act on, \ and what the trials say they do", PERSON),
-            (r"stress, \ genes and life events; \ bipolar disorder; \ and why suicide is so hard to predict", GOOD),
-        ], 12.4, 27, 0.48).move_to([0, -0.2, 0])
         with self.voiceover(
             "So this part asks what anxiety and depression are made of, and what treatments act on. "
             "<bookmark mark='a'/> It builds anxiety from the conditioning of Part 16: fear that avoidance keeps "
@@ -128,10 +124,13 @@ class Hook(VoiceoverScene):
             "what the trials say they do. <bookmark mark='d'/> And it turns to stress, genes and life events, to "
             "bipolar disorder, and to why suicide is so hard to predict."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.person(2.4), B.pic("puzzle"), B.say_("?", "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"what are they made of?"),
+                B.Panel(B.then(B.pair(B.pic("bell_ring")), B.pair(B.pic("door"))), r"anxiety: fear that avoidance keeps alive"),
+                B.Panel(B.pair(D.coin(1.0), B.pic("lever"), B.pic("decay"), h=2.2, w=3.0, buff=0.6), r"depression: reward, and control"),
+                B.Panel(B.pair(D.pill_bottle(2.2), B.pic("brain"), h=2.6, w=3.6, buff=0.7), r"what the drugs act on, and what trials say"),
+                B.Panel(B.pair(B.pic("helix"), B.pic("calendar"), B.pic("two_chairs"), h=2.2, w=3.0, buff=0.6), r"stress, genes, life events, and help"),
+            ])
         self.clear_scene()
 
     def part(self):

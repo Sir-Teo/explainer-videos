@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych42.common import *  # noqa: F403
 
 
@@ -51,15 +54,6 @@ class Body(VoiceoverScene):
         self.clear_scene()
 
     def ect(self):
-        head = heading(r"ECT, \ then and now")
-        rows = rows_of([
-            (r"1938: \ Cerletti and Bini in Rome induce a seizure with an electric current to treat psychosis", WHITE),
-            (r"early ECT was given without anaesthesia, \ sometimes as punishment, \ and its image never recovered", AUTH),
-            (r"modern ECT is given under general anaesthesia with a muscle relaxant; \ for severe depression it beats "
-             r"simulated ECT, \ in which only the anaesthetic is given", GOOD),
-            (r"its cost is memory loss, \ mostly around the treatment period; \ it is a choice for severe illness "
-             r"that has not responded to other treatment", YOU),
-        ], 12.4, 23, 0.46).move_to([0, -0.3, 0])
         tag = historical_tag(r"Cerletti \& Bini (1938)")
         with self.voiceover(
             "Electroconvulsive therapy went the other way. <bookmark mark='a'/> In 1938 Ugo Cerletti and Lucio Bini in "
@@ -70,8 +64,11 @@ class Body(VoiceoverScene):
             "<bookmark mark='d'/> Its cost is memory loss, mostly around the treatment period. It's a choice for "
             "severe illness that hasn't responded to other treatment."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.hospital(2.6), B.pic("clock"), h=2.6, w=3.6, buff=0.7), r"ECT, then and now"),
+                B.Panel(B.pair(B.say_(r"1938", "#FF7A7A"), D.hospital(2.6), h=2.6, w=3.6, buff=0.7), r"a seizure, to treat psychosis"),
+                B.Panel(D.book(1.8), r"the early years left a dark image"),
+                B.Panel(B.pair(D.bed(2.6), D.iv_drip(2.4), B.pic("shield_check"), h=2.2, w=3.0, buff=0.6), r"now: asleep, relaxed, and better than a sham"),
+                B.Panel(B.pair(B.pic("brain"), B.pic("calendar"), B.say_("?", "#FF9F43"), h=2.2, w=3.0, buff=0.6), r"its cost: some memory"),
+            ], tag=tag)
         self.clear_scene()

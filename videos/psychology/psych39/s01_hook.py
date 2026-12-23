@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych39.common import *  # noqa: F403
 from explainer.chapter_art import title_art
 
@@ -64,18 +67,6 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def doubts(self):
-        head = heading(r"What the archive showed")
-        rows = rows_of([
-            (r"the paper helped force a revolution: \ in 1980 the third edition of the diagnostic manual, \ "
-             r"DSM-III, \ replaced descriptions with explicit criteria, \ checked for agreement between clinicians",
-             SYMP),
-            (r"Cahalan, \ 2019: \ the journalist Susannah Cahalan went looking for the eight; \ she could identify "
-             r"only two besides Rosenhan", WHITE),
-            (r"one, \ who had a good experience in hospital, \ had been left out of the paper; \ details in "
-             r"Rosenhan's notes did not match what he published", AUTH),
-            (r"the study's data are in serious doubt; \ the problem it pointed to, \ unreliable diagnosis, \ was "
-             r"real, \ and this part measures it", YOU),
-        ], 12.4, 21, 0.42).move_to([0, -0.3, 0])
         tag = published_tag(r"Cahalan, \ \emph{The Great Pretender} (2019)")
         with self.voiceover(
             "It changed the field. <bookmark mark='a'/> In 1980 the third edition of the diagnostic manual, "
@@ -86,20 +77,16 @@ class Hook(VoiceoverScene):
             "what he published. <bookmark mark='d'/> The study's data are now in serious doubt. But the problem it "
             "pointed to, unreliable diagnosis, was real, and this part measures it."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.hospital(2.6), B.pic("two_docs"), h=2.6, w=3.6, buff=0.7), r"it changed the field"),
+                B.Panel(B.pair(B.say_(r"1980", "#FF7A7A"), D.book(1.8), B.pic("clipboard"), h=2.2, w=3.0, buff=0.6), r"DSM-III: explicit criteria"),
+                B.Panel(B.row(D.magnifier(), B.named(B.pair(B.say_(r"2", "#4CD98A")), r"of 8 found", size=40), buff=0.9), r"then a journalist went looking"),
+                B.Panel(B.pair(B.crossed(B.pic("two_docs")), h=3.2, w=6.0), r"one was left out; notes didn't match"),
+                B.Panel(B.pair(B.pic("two_chairs"), B.pic("ruler"), h=2.6, w=3.6, buff=0.7), r"the data are in doubt; the problem was real"),
+            ], tag=tag)
         self.clear_scene()
 
     def question(self):
-        head = heading(r"Today: \ what is a disorder?")
-        rows = rows_of([
-            (r"where the line between suffering and illness has been drawn, \ and by whom", PERSON),
-            (r"how far two clinicians agree, \ and why agreement is not enough", SYMP),
-            (r"categories or dimensions, \ one factor or many, \ and symptoms that hold each other in place", MODEL),
-            (r"how common disorders are, \ what a positive screen means, \ and why formulas beat experts", GOOD),
-        ], 12.4, 27, 0.48).move_to([0, -0.2, 0])
         with self.voiceover(
             "So this part asks what a disorder is. <bookmark mark='a'/> Where the line between suffering and illness "
             "has been drawn, and by whom. <bookmark mark='b'/> How far two clinicians agree, and why agreement isn't "
@@ -107,10 +94,13 @@ class Hook(VoiceoverScene):
             "how symptoms can hold each other in place. <bookmark mark='d'/> And how common disorders are, what a "
             "positive screen means, and why simple formulas beat experts."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.person(2.4), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"what is a disorder?"),
+                B.Panel(B.pair(B.pic("two_paths"), B.pic("quill"), h=2.6, w=3.6, buff=0.7), r"where was the line drawn, and by whom?"),
+                B.Panel(B.pair(B.pic("two_chairs"), D.scales(), h=2.6, w=3.6, buff=0.7), r"do two clinicians agree, and is that enough?"),
+                B.Panel(B.pair(B.pic("tiles"), B.say_(r"or", "#B79CFF"), B.pic("bell"), B.say_(r"or", "#B79CFF"), B.pic("links"), B.say_("?", "#B79CFF"), h=1.9, w=2.4), r"boxes, dimensions, or webs?"),
+                B.Panel(B.pair(B.pic("crowd_dots"), B.pic("clipboard"), h=2.6, w=3.6, buff=0.7), r"how common, and what a screen means"),
+            ])
         self.clear_scene()
 
     def part(self):

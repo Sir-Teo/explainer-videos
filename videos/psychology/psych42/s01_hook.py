@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych42.common import *  # noqa: F403
 from explainer.chapter_art import title_art
 
@@ -65,15 +68,6 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def answer(self):
-        head = heading(r"An answer, \ and harder questions")
-        rows = rows_of([
-            (r"1977: \ Smith and Glass pooled 375 controlled studies with a new method, \ meta-analysis, \ and found "
-             r"the average treated client better off than about three quarters of untreated ones", GOOD),
-            (r"then the harder questions: \ better than what? \ through which ingredient? \ and how much of the "
-             r"published effect is real?", PERSON),
-            (r"Eysenck's deeper point survives: \ people improve anyway, \ and only a control group can say how "
-             r"much of the improvement therapy caused", YOU),
-        ], 12.4, 24, 0.5).move_to([0, -0.3, 0])
         with self.voiceover(
             "The answer came in 1977. <bookmark mark='a'/> Mary Lee Smith and Gene Glass pooled three hundred and "
             "seventy-five controlled studies with a new method, meta-analysis, and found the average treated client "
@@ -82,20 +76,15 @@ class Hook(VoiceoverScene):
             "<bookmark mark='c'/> Eysenck's deeper point survives. People improve anyway, and only a control group "
             "can say how much of the improvement therapy caused."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abc", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.pair(B.pic("two_docs"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"the answer came in 1977"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"375", "#FF7A7A")), r"studies", size=40), B.pic("bell_shift"), B.say_(r"$75\%$", "#FF7A7A"), buff=0.9), r"the average client beat three in four untreated"),
+                B.Panel(B.pair(B.pic("two_docs"), B.say_("?", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"better than what? through what? how much is real?"),
+                B.Panel(B.pair(B.pic("growth_line"), B.pic("clock"), h=2.6, w=3.6, buff=0.7), r"people improve anyway: hence control groups"),
+            ])
         self.clear_scene()
 
     def question(self):
-        head = heading(r"Today: \ how would you know that talking helped?")
-        rows = rows_of([
-            (r"the trial: \ randomization, \ and the choice of control", SYMP),
-            (r"meta-analysis, \ the dodo bird, \ and the alliance between client and therapist", MODEL),
-            (r"the therapies, \ medication, \ and the published effect against the real one", PERSON),
-            (r"clinical significance, \ treatments that harm, \ and how much therapy is enough", GOOD),
-        ], 12.4, 27, 0.48).move_to([0, -0.2, 0])
         with self.voiceover(
             "So this part asks how you would know that talking to someone helped. <bookmark mark='a'/> It starts "
             "with the trial: randomization, and the choice of control. <bookmark mark='b'/> Then meta-analysis, the "
@@ -103,10 +92,13 @@ class Hook(VoiceoverScene):
             "medication, and the published effect against the real one. <bookmark mark='d'/> And finally clinical "
             "significance, treatments that harm, and how much therapy is enough."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("speech"), D.person(2.4), B.say_("?", "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"how would you know talking helped?"),
+                B.Panel(B.pair(B.pic("dice"), B.pic("two_crowds"), h=2.6, w=3.6, buff=0.7), r"the trial, and its control"),
+                B.Panel(B.pair(B.pic("forest"), B.pic("two_chairs"), h=2.6, w=3.6, buff=0.7), r"the evidence, and the alliance"),
+                B.Panel(B.pair(D.pill_bottle(2.2), B.say_(r"or", "#B79CFF"), B.pic("speech"), h=2.2, w=3.0, buff=0.6), r"the therapies, and medication"),
+                B.Panel(B.pair(D.scales(), B.pic("clock"), h=2.6, w=3.6, buff=0.7), r"harm, and how much is enough"),
+            ])
         self.clear_scene()
 
     def part(self):

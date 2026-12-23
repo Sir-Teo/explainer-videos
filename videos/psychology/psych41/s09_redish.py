@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych41.common import *  # noqa: F403
 
 
@@ -19,21 +22,6 @@ class Redish(VoiceoverScene):
         self.clear_scene()
 
     def idea(self):
-        head = heading(r"An error that never goes away")
-        eq1 = MathTex(r"\delta = r - V", font_size=40, color=GOOD)
-        eq2 = MathTex(r"\delta = \max(r - V + D,\; D)", font_size=40, color=AUTH)
-        l1 = label(r"a natural reward: \ the error shrinks to zero as $V$ learns $r$", font_size=18, color=GOOD)
-        l2 = label(r"a drug, \ in Redish's model: \ the surge $D$ keeps the error at least $D$", font_size=18,
-                   color=AUTH)
-        g = VGroup(VGroup(eq1, l1).arrange(DOWN, buff=0.2), VGroup(eq2, l2).arrange(DOWN, buff=0.2)).arrange(
-            DOWN, buff=0.6).move_to([0, 1.1, 0])
-        rows = rows_of([
-            (r"Part 17: \ learning stops when a reward is fully predicted, \ because the prediction error falls to "
-             r"zero", WHITE),
-            (r"Redish, \ 2004: \ a drug that releases dopamine directly adds a surge $D$ that no prediction can "
-             r"cancel", AUTH),
-            (r"so the value of taking the drug keeps rising, \ with every use, \ without limit", YOU),
-        ], 12.4, 22, 0.4).move_to([0, -1.9, 0])
         tag = published_tag(r"Redish (2004)")
         with self.voiceover(
             "Now put the drug into Part 17's learning rule. <bookmark mark='a'/> For a natural reward, learning stops "
@@ -42,13 +30,12 @@ class Redish(VoiceoverScene):
             "surge that no prediction can cancel. The error never falls below it. <bookmark mark='c'/> So the value "
             "of taking the drug keeps rising, with every use, without limit."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag), FadeIn(g[0]))
-            vo.wait_until("a")
-            self.play(FadeIn(rows[0]))
-            vo.wait_until("b")
-            self.play(FadeIn(rows[1]), FadeIn(g[1]))
-            vo.wait_until("c")
-            self.play(FadeIn(rows[2]))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.pair(D.pill_bottle(2.2), B.say_(r"$+$", "#5AC8FA"), B.say_(r"$\delta$", "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"put a drug into Part 17's rule"),
+                B.Panel(MathTex(r"\delta = r - V \to 0", font_size=140, color="#4CD98A"), r"a natural reward: learning stops"),
+                B.Panel(MathTex(r"\delta \ge D > 0", font_size=140, color="#FF7A7A"), r"a drug adds a surge nothing can cancel"),
+                B.Panel(B.pic("blow_up"), r"so its value keeps rising (schematic)"),
+            ], tag=tag)
         self.clear_scene()
 
     def computed(self):
@@ -98,16 +85,6 @@ class Redish(VoiceoverScene):
         self.clear_scene()
 
     def test(self):
-        head = heading(r"A prediction, \ tested")
-        rows = rows_of([
-            (r"the model makes a sharp prediction: \ since the drug's error never reaches zero, \ a drug reward "
-             r"should never be ``blocked'' (Part 16), \ because it always teaches something new", MODEL),
-            (r"Panlilio and colleagues, \ 2007: \ in rats self-administering cocaine, \ blocking happened anyway", AUTH),
-            (r"so the simplest version fails; \ later models add habits, \ multiple learning systems and changes "
-             r"with use", WHITE),
-            (r"what survives: \ addiction as a learning system the drug exploits, \ with predictions that can be "
-             r"tested and fail", YOU),
-        ], 12.4, 23, 0.46).move_to([0, -0.3, 0])
         tag = published_tag(r"Panlilio et al.\ (2007)")
         with self.voiceover(
             "A good model makes predictions that could fail, and this one did. <bookmark mark='a'/> Since the drug's "
@@ -118,8 +95,11 @@ class Redish(VoiceoverScene):
             "<bookmark mark='d'/> What survives is addiction as a learning system that a drug exploits, described in "
             "models precise enough to be tested, and to fail."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("crystal"), D.flask(), h=2.6, w=3.6, buff=0.7), r"a prediction that could fail"),
+                B.Panel(B.then(B.pair(B.pic("light_bulb"), B.say_(r"$+$", "#FF7A7A"), B.pic("bell_ring"), h=1.7, w=2.2), B.pair(D.pill_bottle(2.2), h=1.7, w=2.2)), r"a drug should never be blocked"),
+                B.Panel(B.pair(B.pic("rat"), B.crossed(B.pic("crystal")), h=2.6, w=3.6, buff=0.7), r"2007: in rats, it was"),
+                B.Panel(B.pair(D.gear(), B.pic("repeat"), h=2.6, w=3.6, buff=0.7), r"later models add habits, and more"),
+                B.Panel(B.pair(D.flask(), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"a model precise enough to fail"),
+            ], tag=tag)
         self.clear_scene()

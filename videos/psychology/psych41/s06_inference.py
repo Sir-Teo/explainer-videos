@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych41.common import *  # noqa: F403
 
 
@@ -63,13 +66,6 @@ class Inference(VoiceoverScene):
         self.clear_scene()
 
     def voices(self):
-        head = heading(r"Hearing what is expected")
-        rows = rows_of([
-            (r"Part 14: \ perception is a prior combined with sensory evidence", MODEL),
-            (r"when the evidence is weak, \ a strong enough prior can produce a percept with no input at all", AUTH),
-            (r"many people who never seek care hear voices; \ hearing voices is not by itself a disorder", GOOD),
-            (r"the question becomes testable: \ do voice hearers weight their expectations more?", YOU),
-        ], 12.4, 24, 0.46).move_to([0, -0.3, 0])
         with self.voiceover(
             "Now hallucinations. <bookmark mark='a'/> In Part 14, perception was a prior combined with sensory "
             "evidence. <bookmark mark='b'/> When the evidence is weak, a strong enough prior can produce a percept "
@@ -78,10 +74,13 @@ class Inference(VoiceoverScene):
             "<bookmark mark='d'/> So the question becomes testable. Do voice hearers weight their expectations more "
             "heavily?"
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("ear"), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"now, hallucinations"),
+                B.Panel(B.pair(B.pic("crystal"), B.say_(r"$+$", "#FF7A7A"), B.pic("eye"), h=2.2, w=3.0, buff=0.6), r"seeing is expectation plus evidence"),
+                B.Panel(B.then(B.pair(B.pic("crystal"), B.crossed(B.pic("eye"))), B.pair(B.pic("ear"))), r"weak evidence, strong expectation: a voice"),
+                B.Panel(B.pair(B.people(5, "#B79CFF"), B.pic("ear"), h=2.6, w=3.6, buff=0.7), r"many hear voices, and aren't ill"),
+                B.Panel(B.pair(D.scales(), B.pic("ear"), B.say_("?", "#FF9F43"), h=2.2, w=3.0, buff=0.6), r"do they weigh expectation more?"),
+            ])
         self.clear_scene()
 
     def conditioned(self):

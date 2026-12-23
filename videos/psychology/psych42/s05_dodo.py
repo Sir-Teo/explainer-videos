@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych42.common import *  # noqa: F403
 
 
@@ -20,17 +23,6 @@ class Dodo(VoiceoverScene):
         self.clear_scene()
 
     def verdict(self):
-        head = heading(r"``Everybody has won''")
-        rows = rows_of([
-            (r"in \emph{Alice in Wonderland}, \ the dodo judges a race: \ ``everybody has won, \ and all must have "
-             r"prizes''", GREY_A),
-            (r"Rosenzweig, \ 1936: \ different therapies may work equally well, \ through factors they share", WHITE),
-            (r"Luborsky, \ Singer and Luborsky, \ 1975: \ a review of comparisons found few differences, \ and borrowed "
-             r"the dodo's verdict", PERSON),
-            (r"Wampold and colleagues, \ 1997: \ direct comparisons of bona fide therapies, \ meant to help, \ "
-             r"differed by about zero on average", SYMP),
-            (r"the Ledger: \ contested; \ near-equivalence on average, \ with exceptions", YOU),
-        ], 12.4, 23, 0.44).move_to([0, -0.3, 0])
         tag = published_tag(r"Luborsky, \ Singer \& Luborsky (1975); \ Wampold et al.\ (1997)")
         with self.voiceover(
             "Which therapy works best? <bookmark mark='a'/> In Alice in Wonderland, the dodo judges a race and "
@@ -42,10 +34,14 @@ class Dodo(VoiceoverScene):
             "about zero on average. <bookmark mark='e'/> The Ledger marks it contested: near-equivalence on average, "
             "with exceptions."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("two_chairs"), B.pic("two_chairs"), B.say_("?", "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"which therapy works best?"),
+                B.Panel(B.pair(B.pic("dodo"), D.trophy(2.0), h=2.6, w=3.6, buff=0.7), r"the dodo: everybody has won"),
+                B.Panel(B.pair(B.say_(r"1936", "#4CD98A"), B.pic("links"), h=2.6, w=3.6, buff=0.7), r"perhaps through what they share"),
+                B.Panel(B.pair(B.pic("two_docs"), B.say_(r"$=$", "#B79CFF"), B.pic("two_docs"), h=2.2, w=3.0, buff=0.6), r"1975: few differences found"),
+                B.Panel(B.pair(B.say_(r"$\approx 0$", "#FF9F43"), B.pic("forest"), h=2.6, w=3.6, buff=0.7), r"1997: compared directly, about zero"),
+                B.Panel(B.pair(D.scales(), B.say_("?", "#48D6C8"), h=2.6, w=3.6, buff=0.7), r"contested: about equal, with exceptions"),
+            ], tag=tag)
         self.clear_scene()
 
     def rogers(self):
@@ -141,16 +137,6 @@ class Dodo(VoiceoverScene):
         self.clear_scene()
 
     def specific(self):
-        head = heading(r"Where ingredients matter")
-        rows = rows_of([
-            (r"for some problems, \ the specific technique clearly matters: \ exposure for phobias, \ panic and OCD "
-             r"(Part 40)", GOOD),
-            (r"Tolin, \ 2010: \ cognitive behavioural therapy did a little better than other therapies for anxiety "
-             r"and depression", SYMP),
-            (r"the debate continues because both sides are partly right: \ common factors carry much of the effect, "
-             r"\ and specific ones add to it where the mechanism is known", PERSON),
-            (r"the best test is a dismantling study: \ remove one ingredient, \ and see what is lost", YOU),
-        ], 12.4, 23, 0.46).move_to([0, -0.3, 0])
         tag = published_tag(r"Tolin (2010)")
         with self.voiceover(
             "But the dodo isn't always right. <bookmark mark='a'/> For some problems the specific technique clearly "
@@ -161,8 +147,11 @@ class Dodo(VoiceoverScene):
             "mechanism is known. <bookmark mark='d'/> The best test is a dismantling study: remove one ingredient, "
             "and see what's lost."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.crossed(B.pic("dodo")), h=3.2, w=6.0), r"the dodo isn't always right"),
+                B.Panel(B.pair(B.pic("door"), D.person(2.4), B.pic("shield_check"), h=2.2, w=3.0, buff=0.6), r"for phobias and panic: exposure"),
+                B.Panel(B.pair(B.pic("dip"), B.say_(r"CBT", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"2010: a little better, for some"),
+                B.Panel(B.pair(B.pic("links"), B.say_(r"$+$", "#B79CFF"), D.gear(), h=2.2, w=3.0, buff=0.6), r"shared parts carry most; specific parts add"),
+                B.Panel(B.pair(B.pic("puzzle"), B.crossed(D.gear()), h=2.6, w=3.6, buff=0.7), r"the test: take one part out"),
+            ], tag=tag)
         self.clear_scene()

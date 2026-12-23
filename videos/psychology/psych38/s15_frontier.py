@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych38.common import *  # noqa: F403
 
 
@@ -53,16 +56,6 @@ class Frontier(VoiceoverScene):
         self.clear_scene()
 
     def open_questions(self):
-        head = heading(r"Open questions")
-        rows = rows_of([
-            (r"which psychological differences are caused by ecology, \ institutions or history, \ and how could "
-             r"one tell?", WORLD),
-            (r"can self-report scales be made comparable across cultures, \ or should comparisons rest on "
-             r"behaviour?", MODEL),
-            (r"is any moral intuition present before experience, \ and how would a registered test show it?", GOOD),
-            (r"what would a psychology look like if it were built from the majority world outward?", PERSON),
-            (r"whose values should a machine learn, \ and who decides?", YOU),
-        ], 12.4, 24, 0.46).move_to([0, -0.2, 0])
         with self.voiceover(
             "So, open questions. Which psychological differences are caused by ecology, institutions or history, "
             "and how could anyone tell? <bookmark mark='b'/> Can self-report scales be made comparable across "
@@ -71,8 +64,11 @@ class Frontier(VoiceoverScene):
             "psychology look like if it were built from the majority world outward? <bookmark mark='e'/> And whose "
             "values should a machine learn, and who decides?"
         ) as vo:
-            self.play(FadeIn(head), FadeIn(rows[0], shift=RIGHT * 0.15))
-            for m, r in zip("bcde", rows[1:]):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "bcde", [
+                B.Panel(B.pair(B.pic("world"), D.capitol(2.4), B.say_("?", "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"open: what causes the differences?"),
+                B.Panel(B.pair(B.pic("clipboard"), B.say_(r"or", "#FF7A7A"), B.pic("hand"), B.say_("?", "#FF7A7A"), h=1.9, w=2.4), r"compare answers, or behaviour?"),
+                B.Panel(B.pair(B.pic("cradle"), D.scales(), B.say_("?", "#4CD98A"), h=2.2, w=3.0, buff=0.6), r"is any moral sense there from the start?"),
+                B.Panel(B.pair(B.pic("world"), B.pic("light_bulb"), B.say_("?", "#B79CFF"), h=2.2, w=3.0, buff=0.6), r"and if we began from the majority world?"),
+                B.Panel(B.pair(B.pic("robot_head"), B.pic("heart"), B.say_("?", "#FF9F43"), h=2.2, w=3.0, buff=0.6), r"whose values should a machine learn?"),
+            ])
         self.clear_scene()
