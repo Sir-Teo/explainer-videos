@@ -280,7 +280,7 @@ class Contrasts(StatsScene):
         pv = d["dunnett_p"]
         hc = history_card(1955, r"Charles Dunnett, \ Lederle Laboratories", r"``A multiple comparison procedure for comparing several "
                           r"treatments with a control'': \ the family is only the $k - 1$ comparisons with the control, \ so the "
-                          r"multiplier is smaller than Tukey's", color=S.ALT, width=10.4, font_size=22).move_to([0, 1.5, 0])
+                          r"multiplier is smaller than Tukey's", color=S.ALT, width=10.4, font_size=22, pic="options").move_to([0, 1.5, 0])
         tab = table_rows([[r"vs control", r"A", r"B", r"C", r"D"],
                           [r"Dunnett $p$"] + [rf"{v:.3f}" for v in pv]], font_size=26, col_buff=0.7, row_buff=0.3,
                          colors=[GREY_B, None]).move_to([0, -0.9, 0])

@@ -25,7 +25,7 @@ class Hook(WatchScene):
     # ------------------------------------------------------------------
     def thesis(self):
         hc = history_card(1937, r"Claude Shannon, \ aged 21, \ MIT", r"master's thesis: \ \textit{A Symbolic Analysis "
-                          r"of Relay and Switching Circuits}", width=6.6, font_size=26).move_to(UP * 1.4)
+                          r"of Relay and Switching Circuits}", width=6.6, font_size=26, pic="gate").move_to(UP * 1.4)
         q = label(r"``possibly the most important, \ and also the most famous, \\ master's thesis of the century''",
                   font_size=30, color=GREY_A).next_to(hc, DOWN, buff=0.7)
         src = note(r"Howard Gardner, \textit{The Mind's New Science} (1985)", font_size=22).next_to(q, DOWN, buff=0.2)

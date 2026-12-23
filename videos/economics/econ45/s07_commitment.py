@@ -14,10 +14,10 @@ class Commitment(VoiceoverScene):
 
     def puzzle(self):
         cards = point_cards([
-            (r"Part 5's agent", r"never pays to \\ lose an option: \\ it can always \\ choose not to use it", TC),
-            (r"Ulysses", r"has himself tied \\ to the mast before \\ the sirens sing", SOPH),
-            (r"savers", r"accounts that lock \\ money until a date \\ or a goal", GYM),
-            (r"the test", r"demand for commitment \\ reveals present bias, \\ and knowing it", E.ACCENT),
+            (r"Part 5's agent", r"never pays to \\ lose an option: \\ it can always \\ choose not to use it", TC, "two_paths"),
+            (r"Ulysses", r"has himself tied \\ to the mast before \\ the sirens sing", SOPH, "sailboat"),
+            (r"savers", r"accounts that lock \\ money until a date \\ or a goal", GYM, "piggy"),
+            (r"the test", r"demand for commitment \\ reveals present bias, \\ and knowing it", E.ACCENT, "lock"),
         ], width=12.8, cols=4, font_size=18).move_to(DOWN * 0.2)
         head = label(r"why would anyone want fewer choices?", font_size=28, color=E.ACCENT).to_edge(UP, buff=0.6)
         tag = published_tag(tables.SEED_2006.tag, corner=DR, font_size=11)

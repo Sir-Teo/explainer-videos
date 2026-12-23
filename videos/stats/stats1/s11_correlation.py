@@ -76,7 +76,7 @@ class Correlation(StatsScene):
         counts.move_to([4.6, -2.4, 0])
         tag = simulated_tag(r"simulated: 400 World families")
         hc = history_card(1886, r"Francis Galton", r"``co-relation'', \ from the heights of parents and children",
-                          color=S.MUSEUM, width=4.6, font_size=20).move_to([4.6, 2.6, 0])
+                          color=S.MUSEUM, width=4.6, font_size=20, pic="family").move_to([4.6, 2.6, 0])
         with self.voiceover(
             "Now two variables at once. <bookmark mark='a'/> Four hundred families from the World: the mid-parent "
             "height, the average of the two parents, with mothers' heights scaled up by eight percent as Galton "

@@ -28,7 +28,7 @@ class Bayesian(VoiceoverScene):
         ).arrange(DOWN, buff=0.3).next_to(steps, DOWN, buff=0.8)
         tag = published_tag(r"Harsanyi, \ Management Science 14 (1967--68)", corner=DR, font_size=12)
         hc = history_card(1967, r"John Harsanyi", r"``Games with incomplete information played by `Bayesian' "
-                          r"players'', \ in three parts", color=E.ACCENT, width=10.0, font_size=24).move_to(UP * 0.4)
+                          r"players'', \ in three parts", color=E.ACCENT, width=10.0, font_size=24, pic="options").move_to(UP * 0.4)
         with self.voiceover(
             "How do you play a game against someone whose payoffs you do not know? In three papers in 1967 and "
             "1968, John Harsanyi gave the answer economics still uses. <bookmark mark='a'/> Imagine that nature "

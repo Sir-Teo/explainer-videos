@@ -28,7 +28,7 @@ class Floods(StatsScene):
     def flood(self):
         hc = history_card(1953, r"the North Sea flood, \ night of 31 January -- 1 February",
                           r"a storm surge on a spring tide breaches the dikes of Zeeland and South Holland: \ 1,836 dead in the "
-                          r"Netherlands, \ more than 300 in England", color=S.MUSEUM, width=8.4, font_size=24).move_to([0, 1.5, 0])
+                          r"Netherlands, \ more than 300 in England", color=S.MUSEUM, width=8.4, font_size=24, pic="wave").move_to([0, 1.5, 0])
         rows = VGroup(label(r"the Delta Committee: \ how high must the dikes be?", font_size=26),
                       label(r"its mathematician, David van Dantzig: \ an economic answer (1956)", font_size=26, color=GREY_A),
                       label(r"the standard adopted for central Holland: \ design water-level exceedance probability $10^{-4}$ per year", font_size=26,

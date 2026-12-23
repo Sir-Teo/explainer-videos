@@ -87,12 +87,12 @@ class Intermission(SoundScene):
             self.wait(1.2)
             self.play(*[FadeOut(m) for m in (ax, gb, gm, gp, year, legend, marks, ends, src, stag)], run_time=1.0)
             story = point_cards([
-                (r"barter", rf"a double coincidence: \\ 1 in {1 / bt['barter'][k10]:.0f} with ten goods", COCO),
-                (r"Kiyotaki--Wright", r"salt becomes money; \\ smoked fish too", SALT),
-                (r"coin to paper", r"from Lydia to \\ 15 August 1971", MONEY),
-                (r"the quantity theory", rf"slope {w['slope']:.2f} across \\ {w['n']} countries", MONEY),
-                (r"hyperinflation", r"the inflation tax \\ and its Laffer curve", PRICE),
-                (r"the ends", r"new fiscal regimes, \\ or someone else's money", CB),
+                (r"barter", rf"a double coincidence: \\ 1 in {1 / bt['barter'][k10]:.0f} with ten goods", COCO, "fish"),
+                (r"Kiyotaki--Wright", r"salt becomes money; \\ smoked fish too", SALT, "salt"),
+                (r"coin to paper", r"from Lydia to \\ 15 August 1971", MONEY, "coin"),
+                (r"the quantity theory", rf"slope {w['slope']:.2f} across \\ {w['n']} countries", MONEY, "straight"),
+                (r"hyperinflation", r"the inflation tax \\ and its Laffer curve", PRICE, "flame"),
+                (r"the ends", r"new fiscal regimes, \\ or someone else's money", CB, "stop_sign"),
             ], width=12.6, cols=3, font_size=22).move_to(DOWN * 0.3)
             head = label(r"The story so far", font_size=40).to_edge(UP, buff=0.5)
             self.play(FadeIn(head), LaggedStart(*[FadeIn(c, shift=UP * 0.1) for c in story.cards], lag_ratio=0.6),

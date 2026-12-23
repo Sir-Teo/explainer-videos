@@ -111,7 +111,7 @@ class Fallacy(StatsScene):
     def secrist(self):
         hc = history_card(1933, r"Horace Secrist, \ \emph{The Triumph of Mediocrity in Business}", r"468 pages showing that firms with the best "
                           r"and worst profits drift toward the average over time: \ evidence, \ he argued, \ of competition levelling business",
-                          color=GREY_B, width=9.6, font_size=24).move_to([0, 1.2, 0])
+                          color=GREY_B, width=9.6, font_size=24, pic="city").move_to([0, 1.2, 0])
         rows = fit_rows(VGroup(
             label(r"Harold Hotelling's review (\emph{JASA}, 1933): \ the result is a statistical necessity, \ ``and proves nothing''",
                   font_size=24, color=OBS),

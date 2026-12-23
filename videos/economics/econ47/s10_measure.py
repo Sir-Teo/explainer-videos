@@ -15,10 +15,10 @@ class Measure(VoiceoverScene):
 
     def four(self):
         cards = point_cards([
-            (r"physical audits", r"core samples: \\ what was built \\ against what was \\ paid for", AUDIT),
-            (r"prices", r"share prices that \\ move with a \\ patron's health", LOBBY),
-            (r"behaviour", r"diplomats' unpaid \\ parking tickets, \\ when nothing \\ forces payment", POL),
-            (r"surveys", r"what firms and \\ experts say they \\ see or pay", VOTER),
+            (r"physical audits", r"core samples: \\ what was built \\ against what was \\ paid for", AUDIT, "toll_road"),
+            (r"prices", r"share prices that \\ move with a \\ patron's health", LOBBY, "two_trends"),
+            (r"behaviour", r"diplomats' unpaid \\ parking tickets, \\ when nothing \\ forces payment", POL, "car"),
+            (r"surveys", r"what firms and \\ experts say they \\ see or pay", VOTER, "clipboard"),
         ], width=12.8, cols=4, font_size=18).move_to(DOWN * 0.3)
         head = label(r"four ways to see what is hidden", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.6)
         tag = published_tag(tables.CORRUPTION_47.tag, corner=DR, font_size=11)

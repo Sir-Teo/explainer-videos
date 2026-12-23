@@ -29,7 +29,7 @@ class Pfungst(VoiceoverScene):
         rows = {r["name"]: r for r in d["rows"]}
         a, b = rows["numerals, questioner knows"], rows["numerals, questioner does not know"]
         hc = history_card(1904, r"Oskar Pfungst, Berlin", r"Stumpf's student: \ change one thing at a time, and "
-                          r"count", color=P.ARCHIVE, width=6.6, font_size=30).to_corner(UL, buff=0.4)
+                          r"count", color=P.ARCHIVE, width=6.6, font_size=30, pic="horse").to_corner(UL, buff=0.4)
         # the test: a card only the horse can see
         hans = horse(2.0).move_to([-4.6, -1.6, 0])
         asker = questioner(1.7).move_to([-1.9, -1.75, 0])

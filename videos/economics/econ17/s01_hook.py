@@ -18,7 +18,7 @@ class Hook(VoiceoverScene):
     def early(self):
         r = load("roth")["interns"]
         hc = history_card(r["two_years_before_by"], r"American hospitals and medical students", r"interns hired two "
-                          r"years before they graduate", color=REJECT, width=11.2, font_size=24).to_edge(UP, buff=0.45)
+                          r"years before they graduate", color=REJECT, width=11.2, font_size=24, pic="stethoscope").to_edge(UP, buff=0.45)
         rows = VGroup(
             label(r"each hospital wanted the best students, \ so it made offers a little earlier than the rest",
                   font_size=24),
@@ -92,7 +92,7 @@ class Hook(VoiceoverScene):
     def clearinghouse(self):
         hc = history_card(1952, r"the National Intern Matching Program", r"students rank hospitals; \ hospitals rank "
                           r"students; \ a procedure does the rest", color=STABLE, width=11.0, font_size=24
-                          ).to_edge(UP, buff=0.45)
+                          , pic="clipboard").to_edge(UP, buff=0.45)
         rows = VGroup(
             label(r"voluntary, \ yet within a few years nearly everyone went through it", font_size=24),
             label(r"run in the 1950s on card-sorting machines", font_size=23, color=GREY_A),
@@ -121,12 +121,12 @@ class Hook(VoiceoverScene):
 
     def today(self):
         rows = point_cards([
-            (r"young doctors", r"tens of thousands of \\ residency places a year", STABLE),
-            (r"school places", r"New York, \ Boston, \\ Denver, \ many more", SCHOOL),
-            (r"kidneys", r"exchanges between pairs, \\ and long chains", KIDNEY),
-            (r"university places", r"China's national \\ admissions", HELD),
-            (r"refugees", r"placing families \\ where they'll find work", MECH),
-            (r"never for money", r"prices are banned, \\ or simply don't work", REJECT),
+            (r"young doctors", r"tens of thousands of \\ residency places a year", STABLE, "stethoscope"),
+            (r"school places", r"New York, \ Boston, \\ Denver, \ many more", SCHOOL, "schoolhouse"),
+            (r"kidneys", r"exchanges between pairs, \\ and long chains", KIDNEY, "kidney"),
+            (r"university places", r"China's national \\ admissions", HELD, "mortarboard"),
+            (r"refugees", r"placing families \\ where they'll find work", MECH, "house"),
+            (r"never for money", r"prices are banned, \\ or simply don't work", REJECT, "!note_bill"),
         ], width=12.6, cols=3, font_size=22).move_to(DOWN * 0.3)
         head = label(r"markets where prices can't do the work", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         with self.voiceover(

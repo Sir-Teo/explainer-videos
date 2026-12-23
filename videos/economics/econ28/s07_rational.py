@@ -36,10 +36,10 @@ class Rational(VoiceoverScene):
 
     def claims(self):
         cards = point_cards([
-            (r"it does claim", r"no systematic, \ exploitable \\ errors, \ on average", OUTPUT),
-            (r"it does not claim", r"that people know everything, \\ or never make mistakes", HOLD),
-            (r"its power", r"a policy everyone can foresee \\ is built into expectations", EXPECT),
-            (r"its weakness", r"how did people learn the model? \\ which model? \ (chapter 16)", INFL),
+            (r"it does claim", r"no systematic, \ exploitable \\ errors, \ on average", OUTPUT, "crystal"),
+            (r"it does not claim", r"that people know everything, \\ or never make mistakes", HOLD, "!brain"),
+            (r"its power", r"a policy everyone can foresee \\ is built into expectations", EXPECT, "eye"),
+            (r"its weakness", r"how did people learn the model? \\ which model? \ (chapter 16)", INFL, "?"),
         ], width=12.6, cols=2, font_size=22).move_to(DOWN * 0.1)
         head = label(r"what it claims, \ and what it does not", font_size=32, color=E.ACCENT).to_edge(UP, buff=0.5)
         with self.voiceover(

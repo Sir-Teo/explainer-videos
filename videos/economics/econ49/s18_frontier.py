@@ -58,10 +58,10 @@ class Frontier(VoiceoverScene):
     def new_era(self):
         cards = point_cards([
             (r"the old pattern", r"across rich countries \\ in 1980: \ more women \\ at work, \ fewer \\ children",
-             HOLD),
-            (r"the new one", r"now: \ more women \\ at work, \ more \\ children", GAIN),
-            (r"what changed", r"childcare, \ fathers \\ who share the work, \\ flexible jobs, \\ norms", CHILD),
-            (r"the open question", r"which of these \\ policy can move, \\ and how much", E.ACCENT),
+             HOLD, "cradle"),
+            (r"the new one", r"now: \ more women \\ at work, \ more \\ children", GAIN, "briefcase"),
+            (r"what changed", r"childcare, \ fathers \\ who share the work, \\ flexible jobs, \\ norms", CHILD, "family"),
+            (r"the open question", r"which of these \\ policy can move, \\ and how much", E.ACCENT, "?"),
         ], width=12.8, cols=4, font_size=18).move_to(DOWN * 0.2)
         head = label(r"fertility and work: \ a new era", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.6)
         tag = published_tag(tables.FRONTIER49.tag, corner=DR, font_size=11)

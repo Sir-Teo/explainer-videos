@@ -20,7 +20,7 @@ class LaLonde(VoiceoverScene):
     def leamer(self):
         t = tables.LEAMER_1983.data
         who = history_card(r"1983", r"Edward Leamer, UCLA, \ ``Let's Take the Con out of Econometrics''",
-                           r"in the \emph{American Economic Review}", color=NONEXP, width=7.4, font_size=25)
+                           r"in the \emph{American Economic Review}", color=NONEXP, width=7.4, font_size=25, pic="newspaper")
         who.to_edge(UP, buff=0.5)
         q1 = quote_card(t["quote"], r"Leamer (1983), p.\ 37", width=11.4, font_size=30, color=NONEXP)
         q2 = quote_card(t["birds"], r"Leamer (1983), p.\ 37", width=11.4, font_size=26, color=NONEXP)

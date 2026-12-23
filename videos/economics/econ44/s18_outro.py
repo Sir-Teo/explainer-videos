@@ -129,7 +129,7 @@ class Outro(VoiceoverScene):
     def next_part(self):
         hc = history_card(2006, r"DellaVigna and Malmendier", r"show gym members on monthly contracts paying more than "
                           r"\$17 a visit when a ten-visit pass cost \$10 a visit: \ paying not to go to the gym",
-                          color=E.ACCENT, width=10.4, font_size=24)
+                          color=E.ACCENT, width=10.4, font_size=24, pic="dumbbell")
         nxt = VGroup(label(r"Next: \ Part 45 \ $\cdot$ \ Act IX, \ The Fields", font_size=30, color=GREY_B),
                      label(r"Behavioural Economics", font_size=46),
                      label(r"what changes in economics when people are not the agents of Part 5?", font_size=24,

@@ -119,7 +119,7 @@ class Outro(VoiceoverScene):
     def next_part(self):
         hc = history_card(1934, r"Simon Kuznets reports to the United States Senate",
                           r"the first estimates of the national income: \ how big is the economy, \ and how much did "
-                          r"it shrink?", color=E.ACCENT, width=9.0, font_size=26).move_to(UP * 0.6)
+                          r"it shrink?", color=E.ACCENT, width=9.0, font_size=26, pic="calculator").move_to(UP * 0.6)
         nxt = VGroup(label(r"Next: \ Part 3", font_size=30, color=GREY_B),
                      label(r"The Measure", font_size=56, color=WHITE),
                      label(r"GDP three ways, \ prices and indices, \ unemployment as a survey", font_size=26,

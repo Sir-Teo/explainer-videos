@@ -62,8 +62,8 @@ class Algorithms(VoiceoverScene):
         n1 = VGroup(vline(ax, 1, 0, 1.0, MONO, 2.4), label(r"monopoly", font_size=16, color=MONO).next_to(
             ax.ax.c2p(1, 1.0), UP, buff=0.05))
         mean = VGroup(vline(ax, Q["mean_gain"], 0, 1.0, E.ACCENT, 2.0),
-                      label(rf"mean {Q['mean_gain']:.2f}", font_size=17, color=E.ACCENT).next_to(
-                          ax.ax.c2p(Q["mean_gain"], 0.0), DOWN, buff=0.45))
+                      label(rf"mean {Q['mean_gain']:.2f}", font_size=24, color=E.ACCENT).next_to(
+                          ax.ax.c2p(Q["mean_gain"], 1.0), UP, buff=0.4))
         side = VGroup(
             label(rf"{len(gains)} sessions, \\ about {Q['iterations'] / 1e6:.1f} million \\ periods each", font_size=18,
                   color=WHITE),
@@ -134,11 +134,11 @@ class Algorithms(VoiceoverScene):
     def evidence(self):
         cards = point_cards([
             (r"Germany's petrol", r"stations that adopted \\ pricing algorithms \\ raised margins only \\ where they "
-                                  r"had rivals", BUS),
-            (r"duopolies", r"margins rose only \\ when both stations \\ adopted", LOSS),
-            (r"the law", r"collusion is illegal \\ when firms agree; \\ algorithms need \\ no agreement", HOLD),
+                                  r"had rivals", BUS, "fuel_pump"),
+            (r"duopolies", r"margins rose only \\ when both stations \\ adopted", LOSS, "two_docs"),
+            (r"the law", r"collusion is illegal \\ when firms agree; \\ algorithms need \\ no agreement", HOLD, "gavel"),
             (r"the options", r"audit the software, \\ limit what it sees, \\ or treat the result \\ as the offence",
-             PATIENT),
+             PATIENT, "code_page"),
         ], width=12.8, cols=4, font_size=17).move_to(DOWN * 0.1)
         head = label(r"in markets, \ and in the law", font_size=28, color=E.ACCENT).to_edge(UP, buff=0.6)
         tag = published_tag(tables.ALGORITHMS.tag, corner=DR, font_size=11)

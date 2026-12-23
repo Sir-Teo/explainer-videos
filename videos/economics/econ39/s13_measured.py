@@ -62,13 +62,13 @@ class Measured(VoiceoverScene):
         D = tables.DISCRIMINATION.data
         cards = point_cards([
             (r"audits", r"trained pairs of \\ applicants, \ matched \\ but for race or sex: \\ realistic, \ but the "
-                        r"\\ actors know the aim", GREY_B),
-            (r"correspondence", r"written applications \\ only: \ clean, \\ but only the first step", WHITE_N),
+                        r"\\ actors know the aim", GREY_B, "p2"),
+            (r"correspondence", r"written applications \\ only: \ clean, \\ but only the first step", WHITE_N, "envelope"),
             (rf"{D['meta_studies']} studies since {D['meta_since']}",
              rf"White applicants: \ {D['meta_black']}\% more \\ call-backs than \\ African Americans; \\ "
-             r"no change over time", BLACK_N),
+             r"no change over time", BLACK_N, "growth_line"),
             (r"blind auditions", r"orchestras that hid \\ the player behind a \\ screen advanced \\ and hired "
-                                 r"more women", WOMEN),
+                                 r"more women", WOMEN, "mask"),
         ], width=12.8, cols=4, font_size=18).move_to(DOWN * 0.1)
         head = label(r"field experiments", font_size=28, color=E.ACCENT).to_edge(UP, buff=0.6)
         foot = label(r"Goldin and Rouse: \ some estimates are imprecise, \ as they note", font_size=17,

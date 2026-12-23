@@ -99,10 +99,10 @@ class VCG(VoiceoverScene):
         b = load("bridge")
         rows = point_cards([
             (r"the budget", rf"Ana's {b['tax'][0]:.0f} shells can't go back \\ to the islanders, \ or truth fails",
-             MONEY),
-            (r"collusion", r"two who lie together \\ can beat the rule", REJECT),
-            (r"tiny revenue", r"in some auctions, \\ near nothing at all", HELD),
-            (r"complexity", r"everyone must report \\ every value", GREY_A),
+             MONEY, "can"),
+            (r"collusion", r"two who lie together \\ can beat the rule", REJECT, "p2"),
+            (r"tiny revenue", r"in some auctions, \\ near nothing at all", HELD, "coin"),
+            (r"complexity", r"everyone must report \\ every value", GREY_A, "maze"),
         ], width=12.0, cols=2, font_size=23).move_to(DOWN * 0.3)
         head = label(r"lovely, \ but rarely used", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         tag = published_tag(r"Green and Laffont, Econometrica 45(2) (1977); \ Ausubel and Milgrom, in \emph{Combinatorial "

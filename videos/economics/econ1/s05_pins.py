@@ -24,7 +24,7 @@ class Pins(VoiceoverScene):
                            box_h=0.95, buff=0.14, font_size=20).move_to(DOWN * 0.2)
         hc = history_card(1776, r"Adam Smith, \emph{The Wealth of Nations}, Book I, chapter 1",
                           r"``a very trifling manufacture'': \ the trade of the pin-maker", color=E.FIRMS, width=7.6,
-                          font_size=26).to_edge(UP, buff=0.4)
+                          font_size=26, pic="pin").to_edge(UP, buff=0.4)
         n = label(rf"about {s['operations']} distinct operations, \ ``all performed by distinct hands''", font_size=26,
                   color=GREY_A).next_to(chain, DOWN, buff=0.5)
         src = published_tag(tables.SMITH_1776.tag, corner=DL, font_size=18)
@@ -109,11 +109,11 @@ class Pins(VoiceoverScene):
 
     def reasons(self):
         cards_ = point_cards([
-            (r"dexterity", r"a man who only points pins gets very good at pointing pins", E.FIRMS),
+            (r"dexterity", r"a man who only points pins gets very good at pointing pins", E.FIRMS, "pin"),
             (r"no time lost switching", r"from one kind of work to another: walking, setting up, warming to it",
-             E.FIRMS),
+             E.FIRMS, "clock"),
             (r"machines", r"invented, Smith noticed, by people whose whole attention was on one small task",
-             E.FIRMS),
+             E.FIRMS, "gear"),
         ], width=12.6, cols=3, font_size=24).to_edge(UP, buff=1.3)
         why_head = heading(r"Why so many more pins?")
         limit = VGroup(label(r"Book I, chapter 3:", font_size=26, color=GREY_B),

@@ -15,11 +15,11 @@ class Calibrate(VoiceoverScene):
     def debate(self):
         cards = point_cards([
             (r"calibration", r"take each parameter from other evidence: \ micro studies, \ long-run averages; \ "
-             r"then judge the model on what it was not built to match", PATIENCE),
+             r"then judge the model on what it was not built to match", PATIENCE, "gauge_face"),
             (r"estimation", r"fit the parameters to the data at hand, \ with standard errors and a test of fit",
-             EST),
+             EST, "ruler"),
             (r"the compromise", r"calibrate what is well measured elsewhere, \ estimate the rest; \ or put the "
-             r"outside evidence in as a prior, \ as Bayesian estimation does", GAIN),
+             r"outside evidence in as a prior, \ as Bayesian estimation does", GAIN, "scales"),
         ], width=12.6, cols=3, font_size=21).move_to(UP * 0.4)
         tag = published_tag(r"Kydland and Prescott, \ Econometrica (1982), \ JEP 10(1) (1996); \ Hansen and "
                             r"Heckman, \ JEP 10(1) (1996)", corner=DR, font_size=12)

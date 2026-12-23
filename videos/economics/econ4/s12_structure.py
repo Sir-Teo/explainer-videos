@@ -75,14 +75,14 @@ class Structure(VoiceoverScene):
             history_card(r"Deaton", r"``Instruments, Randomization, and Learning about Development''",
                          r"the people an instrument moves may not be the people a policy would; an experiment says "
                          r"what happened, not why; without the why, results do not travel", color="#F28C6F",
-                         width=4.15, font_size=21),
+                         width=4.15, font_size=21, pic="lever"),
             history_card(r"Imbens", r"``Better LATE Than Nothing''",
                          r"a credible answer to a narrow question beats an incredible answer to a broad one; and "
                          r"designs can be repeated where the policy will go", color=COMPLIER, width=4.15,
-                         font_size=21),
+                         font_size=21, pic="target"),
             history_card(r"Heckman", r"``Building Bridges between Structural and Program Evaluation Approaches''",
                          r"use the designs to pin down the parameters of an economic model, then let the model "
-                         r"answer the new question", color=STRUCT, width=4.15, font_size=21),
+                         r"answer the new question", color=STRUCT, width=4.15, font_size=21, pic="bridge"),
         ).arrange(RIGHT, buff=0.25, aligned_edge=UP).move_to(UP * 0.4)
         head = label(r"\emph{Journal of Economic Literature} 48(2), June 2010", font_size=26,
                      color=GREY_A).to_edge(UP, buff=0.4)

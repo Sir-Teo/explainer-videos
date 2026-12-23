@@ -141,7 +141,7 @@ class Power(StatsScene):
         nc = d["n_cohen"]
         hc = history_card(1962, r"Jacob Cohen, \ ``The statistical power of abnormal-social psychological research''",
                           r"a year of a leading psychology journal: \ for effects of medium size, \ the typical study had less "
-                          r"than an even chance of detecting them", color=S.PRIOR, width=10.4, font_size=22).move_to([0, 1.8, 0])
+                          r"than an even chance of detecting them", color=S.PRIOR, width=10.4, font_size=22, pic="gauge_face").move_to([0, 1.8, 0])
         tab = table_rows([[r"effect", r"$d$", r"normal-approx. $n$ per group for 80\%"],
                           [r"small", r"0.2", rf"{nc['small']}"],
                           [r"medium", r"0.5", rf"{nc['medium']}"],

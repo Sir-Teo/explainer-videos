@@ -19,13 +19,13 @@ class Designs(VoiceoverScene):
         D = tables.SELECTION_67.data
         cards = point_cards([
             (r"the data", rf"over {D['bch_tests']:,} tests in {D['bch_journals']} leading journals, \ 2015 and "
-             r"2018, \ each tagged by its design", FIRST),
+             r"2018, \ each tagged by its design", FIRST, "two_humps"),
             (r"the finding", r"instruments show the most bunching just past 1.96, \ difference in differences "
-             r"some, \ trials and discontinuities the least", FAIL),
+             r"some, \ trials and discontinuities the least", FAIL, "lever"),
             (r"why it fits", r"an instrument, \ a control group or a time window can be chosen after seeing "
-             r"results; \ a randomization or a cutoff is fixed before", TRUE),
+             r"results; \ a randomization or a cutoff is fixed before", TRUE, "?"),
             (r"Leamer, \ 1983", r"`let's take the con out of econometrics': \ results that depend on unreported "
-             r"choices are not evidence", STATE),
+             r"choices are not evidence", STATE, "gavel"),
         ], width=12.6, cols=2, font_size=19).move_to(DOWN * 0.2)
         head = label(r"methods matter", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         tag = published_tag(r"Brodeur, \ Cook and Heyes, \ \emph{AER} 110(11) (2020); \ Leamer, \ \emph{AER} "

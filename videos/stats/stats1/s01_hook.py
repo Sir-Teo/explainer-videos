@@ -32,7 +32,7 @@ class Hook(StatsScene):
         card = self.bill_card().scale(1.25).move_to([-3.3, 0.2, 0])
         hc = history_card(1662, r"John Graunt, haberdasher of London",
                           r"\emph{Natural and Political Observations Made upon the Bills of Mortality}",
-                          color=S.MUSEUM, width=5.4, font_size=26).move_to([3.6, 0.6, 0])
+                          color=S.MUSEUM, width=5.4, font_size=26, pic="book").move_to([3.6, 0.6, 0])
         A = axes([1625, 1712], [0, 100_000], x_length=10.6, y_length=4.6, xlabel=r"year",
                  xticks=[1630, 1650, 1670, 1690, 1710], yticks=[0, 25_000, 50_000, 75_000, 100_000],
                  yfmt=lambda v: fmt_int(v), center=[0.4, -0.3, 0])

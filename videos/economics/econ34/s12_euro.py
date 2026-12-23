@@ -16,9 +16,9 @@ class Euro(VoiceoverScene):
 
     def oca(self):
         cards = point_cards([
-            (r"the gain", r"no exchange-rate risk, \\ cheaper trade, \\ one market", CALM),
-            (r"the cost", r"no exchange rate \\ to absorb a shock \\ that hits one region", CRISIS),
-            (r"what makes it work", r"workers who move, \\ a shared budget, \\ similar shocks, \\ flexible wages", DEM),
+            (r"the gain", r"no exchange-rate risk, \\ cheaper trade, \\ one market", CALM, "coin_pound"),
+            (r"the cost", r"no exchange rate \\ to absorb a shock \\ that hits one region", CRISIS, "!lever"),
+            (r"what makes it work", r"workers who move, \\ a shared budget, \\ similar shocks, \\ flexible wages", DEM, "p5"),
         ], width=12.6, cols=3, font_size=22).move_to(DOWN * 0.1)
         head = label(r"Mundell (1961): \ an optimum currency area", font_size=28, color=E.ACCENT).to_edge(UP,
                                                                                                           buff=0.5)

@@ -133,7 +133,7 @@ class Outro(VoiceoverScene):
     def next_part(self):
         hc = history_card(1817, r"David Ricardo", r"England makes cloth with 100 men and wine with 120; \ Portugal "
                           r"needs 90 and 80, \ fewer for both. \ Yet both gain if England makes the cloth and "
-                          r"Portugal the wine", color=E.ACCENT, width=10.4, font_size=24)
+                          r"Portugal the wine", color=E.ACCENT, width=10.4, font_size=24, pic="ship")
         nxt = VGroup(label(r"Next: \ Part 35 \ $\cdot$ \ Act VII, \ The World Economy", font_size=30, color=GREY_B),
                      label(r"Trade I: \ Comparative Advantage", font_size=46),
                      label(r"why do countries trade, \ and who wins and loses when they do?", font_size=26,

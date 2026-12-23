@@ -17,13 +17,13 @@ class Practice(VoiceoverScene):
     def roles(self):
         cards = point_cards([
             (r"market design", r"prices, \ fees, \ auctions, \ matching and ranking rules: \ chapters two to six",
-             PLAT),
+             PLAT, "puzzle"),
             (r"measurement", r"experiments and their pitfalls, \ demand and supply estimated from the platform's "
-             r"own records: \ chapters seven to ten", TEST),
+             r"own records: \ chapters seven to ten", TEST, "ab"),
             (r"forecasting and planning", r"how many drivers next Friday, \ how much server capacity next year, \ "
-             r"what a change will do before it ships", RIDER),
+             r"what a change will do before it ships", RIDER, "crystal"),
             (r"policy", r"antitrust, \ privacy, \ labour law: \ the economist who can say what a rule will do to "
-             r"both sides", SURGE),
+             r"both sides", SURGE, "gavel"),
         ], width=12.6, cols=2, font_size=20).move_to(DOWN * 0.2)
         head = label(r"what economists do inside technology companies", font_size=30, color=E.ACCENT).to_edge(
             UP, buff=0.5)

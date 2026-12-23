@@ -19,12 +19,12 @@ class Frontier(VoiceoverScene):
         CD = tables.COSTINOT_DONALDSON_2012.data
         cards = point_cards([
             (r"the problem", r"productivity is seen \\ only in goods \\ a country makes: \\ the rest are \\ "
-                             r"counterfactual", WHITE),
+                             r"counterfactual", WHITE, "eye_crossed"),
             (r"the agronomists' answer", rf"an FAO model predicts \\ the yield of {CD['crops']} crops \\ on "
                                         rf"{CD['parcels'] / 1e6:.1f} million plots \\ in {CD['countries']} countries, "
-                                        r"\\ grown or not", GAIN),
+                                        r"\\ grown or not", GAIN, "wheat"),
             (r"the test", rf"log output on \\ predicted output: \\ slope {CD['slope']:.2f}, \\ precisely estimated",
-             CAPITAL),
+             CAPITAL, "scatter"),
         ], width=12.6, cols=3, font_size=20).move_to(DOWN * 0.1)
         head = label(r"Costinot and Donaldson (2012): \ Ricardo, \ seen directly", font_size=28,
                      color=E.ACCENT).to_edge(UP, buff=0.5)

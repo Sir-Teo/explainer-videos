@@ -20,7 +20,7 @@ class Hook(LectureMixin, StatsScene):
         hc = history_card(1781, r"G. Monge, \ \emph{M\'emoire sur la th\'eorie des d\'eblais et des remblais}",
                           r"to the Paris Academy of Sciences: \ earth dug from one place (the \emph{d\'eblais}) must fill "
                           r"holes elsewhere (the \emph{remblais}); \ which shovelful should go where, \ so that the total "
-                          r"distance carried is least?", color=TGT, width=11.4, font_size=23).move_to([0, 1.0, 0])
+                          r"distance carried is least?", color=TGT, width=11.4, font_size=23, pic="excavator").move_to([0, 1.0, 0])
         rows = fit_rows(VGroup(
             label(r"a question about moving mass at least cost", font_size=26, color=GREY_A),
             label(r"on a line: \ monotone pairing is optimal for convex difference costs", font_size=26, color=PLANC),

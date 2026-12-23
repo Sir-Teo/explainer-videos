@@ -15,10 +15,10 @@ class Firms(VoiceoverScene):
         F = load("firms")
         cards = point_cards([
             (r"few", rf"exporting plants: \\ {F['bj76']:.1f}\% of US manufacturing \\ plants in 1976, \\ "
-                     rf"{F['bj87']:.1f}\% in 1987", FIRM),
-            (r"large", r"they made \\ over half \\ of all shipments", ARCH),
+                     rf"{F['bj87']:.1f}\% in 1987", FIRM, "p2"),
+            (r"large", r"they made \\ over half \\ of all shipments", ARCH, "factory"),
             (r"better", r"more productive, \\ more capital-intensive, \\ higher wages, \\ before they export",
-             GAIN),
+             GAIN, "gear"),
         ], width=12.6, cols=3, font_size=21).move_to(DOWN * 0.1)
         head = label(r"Bernard and Jensen (1995): \ inside the plants", font_size=28, color=E.ACCENT).to_edge(
             UP, buff=0.6)

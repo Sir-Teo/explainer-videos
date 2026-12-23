@@ -105,12 +105,12 @@ class Games(VoiceoverScene):
     def agreements(self):
         cards = point_cards([
             (r"the escape", r"a trade agreement is a way out of the dilemma: \ each lowers its tariff because the "
-             r"other does \ (reciprocity)", FREE),
+             r"other does \ (reciprocity)", FREE, "door"),
             (r"the GATT and the WTO", r"since 1947: \ bound tariffs, \ the same tariff for every member \ (most "
-             r"favoured nation), \ and a court for disputes", STATE),
+             r"favoured nation), \ and a court for disputes", STATE, "deal"),
             (r"Ossa's numbers", r"in a model of the world economy, \ Nash tariffs average 63\%, \ and a breakdown "
-             r"of cooperation costs 2.9\% of income on average", TARIFF),
-            (r"why it held", r"repetition: \ Part 11's folk theorem; \ a deviation today is answered tomorrow", US),
+             r"of cooperation costs 2.9\% of income on average", TARIFF, "ruler"),
+            (r"why it held", r"repetition: \ Part 11's folk theorem; \ a deviation today is answered tomorrow", US, "repeat"),
         ], width=12.6, cols=2, font_size=19).move_to(DOWN * 0.2)
         head = label(r"why trade agreements exist", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         tag = published_tag(r"Bagwell and Staiger, \ AER 89(1) (1999); \ Ossa, \ AER 104(12) (2014)", corner=DL,

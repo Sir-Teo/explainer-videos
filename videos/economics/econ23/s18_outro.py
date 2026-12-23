@@ -132,7 +132,7 @@ class Outro(VoiceoverScene):
 
     def next_part(self):
         hc = history_card(1982, r"Peter Diamond", r"an island where a taboo forbids eating the coconuts you pick: \ "
-                          r"climbing pays only if others climb too", color=E.ACCENT, width=10.4, font_size=24)
+                          r"climbing pays only if others climb too", color=E.ACCENT, width=10.4, font_size=24, pic="pin")
         nxt = VGroup(label(r"Next: \ Part 24 \ $\cdot$ \ Act V, \ The Long Run", font_size=30, color=GREY_B),
                      label(r"Looking for Work", font_size=46),
                      label(r"why are there unemployed workers and unfilled jobs at the same time?", font_size=26,

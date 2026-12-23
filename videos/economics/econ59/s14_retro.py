@@ -66,13 +66,13 @@ class Retro(VoiceoverScene):
         cards = VGroup(
             history_card(2010, r"Orley Ashenfelter and Daniel Hosken", r"five consumer-product mergers the agencies "
                          r"had let through: \ four raised prices, \ typically by 3 to 7\%", color=ALDER, width=11.8,
-                         font_size=19),
+                         font_size=19, pic="cart"),
             history_card(2019, r"Zack Cooper, \ Stuart Craig, \ Martin Gaynor and John Van Reenen",
                          r"hospital mergers within five miles of each other: \ prices about 6\% higher afterwards",
-                         color=WORK, width=11.8, font_size=19),
+                         color=WORK, width=11.8, font_size=19, pic="hospital"),
             history_card(2024, r"Brot-Goldberg, \ Cooper, \ Craig and Klarnet", r"the FTC challenged 13 hospital "
                          r"mergers in 2000--2020, \ about 1\%; \ standard screens would have flagged about 20\%",
-                         color=CARTEL, width=11.8, font_size=19),
+                         color=CARTEL, width=11.8, font_size=19, pic="hospital"),
         ).arrange(DOWN, buff=0.32).move_to(UP * 0.35)
         note_ = label(r"the samples are selected: \ mergers studied are those someone thought worth studying",
                       font_size=19, color=HOLD).next_to(cards, DOWN, buff=0.4)

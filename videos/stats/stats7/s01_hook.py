@@ -26,7 +26,7 @@ class Hook(StatsScene):
         tl = timeline(lit=(1951,)).to_edge(UP, buff=0.35)
         hc = history_card(1951, r"John von Neumann, \ ``Various techniques used in connection with random digits''",
                           r"``Anyone who considers arithmetical methods of producing random digits is, \ of course, \ in a "
-                          r"state of sin.''", color=S.MUSEUM, width=8.6, font_size=26).move_to([0, 0.6, 0])
+                          r"state of sin.''", color=S.MUSEUM, width=8.6, font_size=26, pic="dice").move_to([0, 0.6, 0])
         ctx = label(r"Los Alamos: \ simulating neutrons for the hydrogen bomb on ENIAC, \ which needed random numbers by the "
                     r"million", font_size=22, color=GREY_A).next_to(hc, DOWN, buff=0.5)
         if ctx.width > 12.6:
@@ -94,7 +94,7 @@ class Hook(StatsScene):
         cl = ns.cloud(P, color=BAD, radius=0.016, opacity=0.8)
         hc = history_card(1968, r"George Marsaglia, \ ``Random numbers fall mainly in the planes''", r"\emph{PNAS} 61: \ every "
                           r"multiplicative generator puts its triples on a few planes; \ RANDU's lie on 15",
-                          color=S.MUSEUM, width=5.0, font_size=20).to_corner(UR, buff=0.3)
+                          color=S.MUSEUM, width=5.0, font_size=20, pic="two_squares").to_corner(UR, buff=0.3)
         f = MathTex(r"x_{k+1} = 65539\, x_k \bmod 2^{31}", font_size=30, color=BAD).to_corner(UL, buff=0.4)
         why_ = MathTex(r"65539 = 2^{16} + 3:\ \ x_{k+2} = 6x_{k+1} - 9x_k \pmod{2^{31}}", font_size=26, color=GREY_A)
         why_.next_to(f, DOWN, buff=0.2).align_to(f, LEFT)

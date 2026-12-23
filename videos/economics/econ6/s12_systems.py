@@ -20,13 +20,13 @@ class Systems(VoiceoverScene):
         cards = VGroup(
             history_card(r"1954", r"Richard Stone: \ the linear expenditure system",
                          r"committed quantities first, then fixed shares of what's left: fitted to Britain's "
-                         r"spending", color=IC, width=4.2, font_size=21),
+                         r"spending", color=IC, width=4.2, font_size=21, pic="table"),
             history_card(r"1980", r"Angus Deaton and John Muellbauer: \ an almost ideal demand system",
                          r"budget shares linear in log prices and log real income; flexible, and its restrictions "
-                         r"can be tested", color=HICKS, width=4.2, font_size=21),
+                         r"can be tested", color=HICKS, width=4.2, font_size=21, pic="pie"),
             history_card(r"1953", r"W.\ M.\ Gorman: \ when is a society one consumer?",
                          r"only if every household's Engel curves are straight and parallel", color=E.ACCENT,
-                         width=4.2, font_size=21),
+                         width=4.2, font_size=21, pic="p5"),
         ).arrange(RIGHT, buff=0.3, aligned_edge=UP).move_to(UP * 0.2)
         head = label(r"From theory to equations that fit data", font_size=34).to_edge(UP, buff=0.5)
         foot = label(r"Stone won the Nobel prize in 1984, \ Deaton in 2015", font_size=23, color=GREY_A).to_edge(

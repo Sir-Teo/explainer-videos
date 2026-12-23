@@ -157,11 +157,11 @@ class Dials(VoiceoverScene):
     def why(self):
         dial = dials.DIALS["return_schooling"]
         reasons = point_cards([
-            (r"ability bias is small", r"the fear that sank the regressions \\ was overstated", OLSC),
-            (r"schooling is mismeasured", r"errors in reported years \\ pull least squares down", GREY_B),
+            (r"ability bias is small", r"the fear that sank the regressions \\ was overstated", OLSC, "brain"),
+            (r"schooling is mismeasured", r"errors in reported years \\ pull least squares down", GREY_B, "ruler"),
             (r"the people moved gain more", r"instruments move those who \\ would have left early: a LATE",
-             E.ACCENT),
-            (r"publication", r"large, significant IV estimates \\ are likelier to be printed", E.MISS),
+             E.ACCENT, "person"),
+            (r"publication", r"large, significant IV estimates \\ are likelier to be printed", E.MISS, "bars_two"),
         ], width=12.6, cols=2, font_size=21).move_to(UP * 0.7)
         meaning = wrapped_label(dial.meaning, 12.2, 21, GREY_A).to_edge(DOWN, buff=0.95)
         sc = load("schooling")

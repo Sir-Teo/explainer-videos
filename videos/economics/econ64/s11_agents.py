@@ -58,13 +58,13 @@ class Agents(VoiceoverScene):
     def planner(self):
         cards = point_cards([
             (r"the AI Economist", r"a planner that learns a tax schedule while the workers it taxes learn how much "
-             r"to work and trade, \ in a simulated economy \ (Zheng et al., \ 2022)", NET),
+             r"to work and trade, \ in a simulated economy \ (Zheng et al., \ 2022)", NET, "robot_head"),
             (r"why it is interesting", r"no closed form is needed: \ the agents can be as rich as a simulation "
-             r"allows, \ and the planner adapts to how they respond", ALGO),
+             r"allows, \ and the planner adapts to how they respond", ALGO, "laptop"),
             (r"why to be careful", r"the agents learn what the simulation rewards; \ real people bring habits, \ "
-             r"rules of thumb and politics no simulation was trained on", HOLD),
+             r"rules of thumb and politics no simulation was trained on", HOLD, "eye_crossed"),
             (r"where it fits", r"a laboratory for mechanisms, \ beside theory and experiments, \ not a replacement "
-             r"for either", TRUTHC),
+             r"for either", TRUTHC, "flask"),
         ], cols=2, width=12.8, font_size=20).move_to(DOWN * 0.2)
         head = label(r"learning agents as a laboratory", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         tag = published_tag(r"Zheng, \ Trott, \ Srinivasa, \ Parkes and Socher, \ Science Advances 8(18) (2022)",

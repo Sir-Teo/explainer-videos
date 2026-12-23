@@ -58,10 +58,10 @@ class Tableau(VoiceoverScene):
     def history(self):
         qc = history_card(1758, r"Fran\c{c}ois Quesnay, \ physician to Louis XV", r"the \emph{Tableau "
                           r"\'economique}: \ the economy as a circulation, like the blood", color=E.ACCENT, width=6.0,
-                          font_size=22)
+                          font_size=22, pic="heart")
         pc = history_card(1949, r"Bill Phillips, \ a student at the London School of Economics",
                           r"a machine of tanks and pipes, \ water for money; \ about a dozen were built",
-                          color="#7EC8F5", width=6.0, font_size=22)
+                          color="#7EC8F5", width=6.0, font_size=22, pic="water_pump")
         VGroup(qc, pc).arrange(RIGHT, buff=0.5, aligned_edge=UP).to_edge(UP, buff=0.35)
         z = quesnay().scale(0.85).next_to(qc, DOWN, buff=0.45)
         m = phillips().scale(0.8).next_to(pc, DOWN, buff=0.45)

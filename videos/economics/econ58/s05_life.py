@@ -32,7 +32,7 @@ class Life(VoiceoverScene):
                   color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).to_edge(RIGHT, buff=0.6)
         hc = history_card(1968, r"Thomas Schelling", r"`The Life You Save May Be Your Own': \ value the risk, \ not "
-                          r"the life", color=SAFE, width=5.4, font_size=19)
+                          r"the life", color=SAFE, width=5.4, font_size=19, pic="umbrella")
         hc.to_edge(UP, buff=0.5).to_edge(RIGHT, buff=0.4)
         eq.next_to(hc, DOWN, buff=0.45).to_edge(RIGHT, buff=0.6)
         with self.voiceover(
@@ -84,7 +84,7 @@ class Life(VoiceoverScene):
         tag = island_tag(rf"the Island: \ {V['n']:,} workers, \ 600 shown".replace(",", "{,}"), corner=DR,
                          font_size=12)
         tr = history_card(1976, r"Richard Thaler and Sherwin Rosen", r"`The value of saving a life': \ the extra pay "
-                          r"in riskier jobs, \ other things equal", color=SAFE, width=5.8, font_size=19).move_to(
+                          r"in riskier jobs, \ other things equal", color=SAFE, width=5.8, font_size=19, pic="hardhat").move_to(
             ax.get_center())
         with self.voiceover(
             "Where do such numbers come from? Mostly from pay. Richard Thaler and Sherwin Rosen, in 1976, asked how "

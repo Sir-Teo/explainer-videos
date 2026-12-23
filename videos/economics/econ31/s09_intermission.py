@@ -64,14 +64,14 @@ class Intermission(SoundScene):
             self.wait(1.0)
             self.play(*[FadeOut(m) for m in (ax, grow, year, marks, src, stag)], run_time=1.0)
             story = point_cards([
-                (r"the balance sheet", r"reserves: \ a corridor before 2008, \\ a floor since", CB),
+                (r"the balance sheet", r"reserves: \ a corridor before 2008, \\ a floor since", CB, "bank_building"),
                 (r"the chair, \ 1979", rf"the gap of the day {P['gap_rt']:+.1f}\%; \\ today's "
-                                      rf"{P['gap_today']:+.1f}\%", OUTPUT),
-                (r"transmission", r"rates, \ credit, \ assets, \\ the currency, \ expectations", RATE),
-                (r"the problem", r"the bank acts on what it sees: \\ rate rises predict booms", HOLD),
-                (r"four answers", rf"narrative and clean surprises \\ find the truth; \ {M['reps']} Islands", PRICE),
+                                      rf"{P['gap_today']:+.1f}\%", OUTPUT, "briefcase"),
+                (r"transmission", r"rates, \ credit, \ assets, \\ the currency, \ expectations", RATE, "dominoes"),
+                (r"the problem", r"the bank acts on what it sees: \\ rate rises predict booms", HOLD, "eye"),
+                (r"four answers", rf"narrative and clean surprises \\ find the truth; \ {M['reps']} Islands", PRICE, "compass"),
                 (r"the consensus", rf"output {U['commod']['ip_trough']['value']:+.1f}\% after "
-                                   rf"{U['commod']['ip_trough']['h']} months; \\ prices later", INFL),
+                                   rf"{U['commod']['ip_trough']['h']} months; \\ prices later", INFL, "hockey"),
             ], width=12.6, cols=3, font_size=22).move_to(DOWN * 0.3)
             head = label(r"The story so far", font_size=40).to_edge(UP, buff=0.5)
             self.play(FadeIn(head), LaggedStart(*[FadeIn(c, shift=UP * 0.1) for c in story.cards], lag_ratio=0.6),

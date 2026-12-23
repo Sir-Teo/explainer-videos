@@ -126,7 +126,7 @@ class Outro(VoiceoverScene):
     def next_part(self):
         hc = history_card(1992, r"David Card and Alan Krueger", r"New Jersey raises its minimum wage from \$4.25 to "
                           r"\$5.05; \ Pennsylvania, \ next door, \ does not; \ two economists survey the fast-food "
-                          r"restaurants on both sides of the border", color=E.ACCENT, width=10.4, font_size=24)
+                          r"restaurants on both sides of the border", color=E.ACCENT, width=10.4, font_size=24, pic="burger")
         nxt = VGroup(label(r"Next: \ Part 38 \ $\cdot$ \ Act VIII, \ Work and the State", font_size=30,
                            color=GREY_B),
                      label(r"Work and Wages", font_size=46),

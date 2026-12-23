@@ -210,7 +210,7 @@ class Misreadings(StatsScene):
     def asa(self):
         hc = history_card(2016, r"R. Wasserstein \& N. Lazar, \ for the American Statistical Association",
                           r"the first formal statement on a matter of statistical practice in the ASA's 177 years", color=OBS, width=9.4,
-                          font_size=22).to_edge(UP, buff=0.4)
+                          font_size=22, pic="clipboard").to_edge(UP, buff=0.4)
         items = [
             r"$p$-values can indicate how incompatible the data are with a specified statistical model",
             r"they do not measure the probability that the hypothesis is true, \ or that the data arose by chance alone",

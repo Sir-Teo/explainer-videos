@@ -17,7 +17,7 @@ class Hook(VoiceoverScene):
     def condorcet(self):
         m = load("cycle")
         hc = history_card(1785, r"the Marquis de Condorcet, \ Paris", r"an essay on decisions made by majority vote",
-                          color=CYCLE, width=11.0, font_size=24).to_edge(UP, buff=0.4)
+                          color=CYCLE, width=11.0, font_size=24, pic="ballot").to_edge(UP, buff=0.4)
         ballots = VGroup(*[ballot(r, w=1.2) for _, r in m["profile"]]).arrange(RIGHT, buff=0.8).next_to(hc, DOWN,
                                                                                                 buff=0.5)
         who = VGroup(*[label(rf"voter {k + 1}", font_size=19, color=GREY_A).next_to(b, UP, buff=0.1)
@@ -49,7 +49,7 @@ class Hook(VoiceoverScene):
 
     def arrow(self):
         hc = history_card(1950, r"Kenneth Arrow, \ a graduate student", r"``A Difficulty in the Concept of Social "
-                          r"Welfare''", color=RULE, width=11.0, font_size=24).to_edge(UP, buff=0.45)
+                          r"Welfare''", color=RULE, width=11.0, font_size=24, pic="!ballot").to_edge(UP, buff=0.45)
         rows = VGroup(
             label(r"the trouble is not majority rule", font_size=26),
             label(r"every rule for turning individual rankings into a social ranking \ breaks a reasonable condition",
@@ -75,12 +75,12 @@ class Hook(VoiceoverScene):
 
     def today(self):
         rows = point_cards([
-            (r"elections", r"which voting rule, \\ and who sets the agenda", VOTE["B"]),
-            (r"committees", r"budgets, \ hirings, \\ juries, \ boards", VOTE["A"]),
-            (r"policy appraisal", r"adding up gains \\ and losses in money", MONEY),
-            (r"inequality", r"how much is a dollar to \\ the poor worth, to the rich?", RAWLS),
-            (r"lives and risks", r"what to spend \\ to save a statistical life", LIFE),
-            (r"machines", r"whose preferences \\ should an AI follow?", RULE),
+            (r"elections", r"which voting rule, \\ and who sets the agenda", VOTE["B"], "ballot"),
+            (r"committees", r"budgets, \ hirings, \\ juries, \ boards", VOTE["A"], "round_table"),
+            (r"policy appraisal", r"adding up gains \\ and losses in money", MONEY, "scales"),
+            (r"inequality", r"how much is a dollar to \\ the poor worth, to the rich?", RAWLS, "weights"),
+            (r"lives and risks", r"what to spend \\ to save a statistical life", LIFE, "shield_check"),
+            (r"machines", r"whose preferences \\ should an AI follow?", RULE, "robot_head"),
         ], width=12.6, cols=3, font_size=22).move_to(DOWN * 0.3)
         head = label(r"adding people up, \ everywhere", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         with self.voiceover(

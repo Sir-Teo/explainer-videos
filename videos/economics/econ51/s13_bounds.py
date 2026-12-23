@@ -105,12 +105,12 @@ class Bounds(VoiceoverScene):
     def lesson(self):
         cards = point_cards([
             (r"kinks break smooth methods", r"a polynomial or a Taylor series assumes the rule is smooth \ "
-                                            r"everywhere", PROJ),
+                                            r"everywhere", PROJ, "explosion"),
             (r"grids and regimes cope", r"the endogenous grid finds the kink; \ guess and verify finds the regime",
-             EGM),
+             EGM, "mesh"),
             (r"the global way", r"solve the whole nonlinear model, \ with the constraint inside it, \ at a higher "
-                                r"cost", VALUE),
-            (r"check the answer", r"Euler errors on each side of the kink, \ and at the corner itself", ERR),
+                                r"cost", VALUE, "compass"),
+            (r"check the answer", r"Euler errors on each side of the kink, \ and at the corner itself", ERR, "clipboard"),
         ], width=12.4, cols=2, font_size=21).move_to(DOWN * 0.2)
         head = label(r"what to take away", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.6)
         with self.voiceover(

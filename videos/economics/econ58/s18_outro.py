@@ -129,7 +129,7 @@ class Outro(VoiceoverScene):
     def next_part(self):
         hc = history_card(1997, r"the FTC against Staples and Office Depot", r"the companies say they compete with "
                           r"every shop that sells a pen; \ the economists look at the prices in towns with one, \ "
-                          r"two or three office superstores", color=E.ACCENT, width=10.4, font_size=23)
+                          r"two or three office superstores", color=E.ACCENT, width=10.4, font_size=23, pic="gavel")
         nxt = VGroup(label(r"Next: \ Part 59 \ $\cdot$ \ Act XI, \ Economics at Work", font_size=30, color=GREY_B),
                      label(r"The Expert Witness", font_size=46),
                      label(r"what survives cross-examination?", font_size=24, color=E.ACCENT)).arrange(DOWN,

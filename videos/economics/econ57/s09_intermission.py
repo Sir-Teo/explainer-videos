@@ -69,15 +69,15 @@ class Intermission(SoundScene):
             r0 = SC["rows"]
             story = point_cards([
                 (r"two scorecards", r"nine alarms for five recessions; \ 5 of 153 recessions foreseen a year "
-                 r"ahead", NOW),
+                 r"ahead", NOW, "radar"),
                 (r"numbers are made", rf"GDP revised by {R['mae']:.1f} points on average; \ 2008Q4 from "
-                 rf"${R['path_2008q4'][0]['growth']:.1f}$ to ${R['path_2008q4'][-1]['growth']:.1f}$", FIRST),
-                (r"seasons", r"a filter can invent an April; \ left-out extremes fix it", LATEST),
+                 rf"${R['path_2008q4'][0]['growth']:.1f}$ to ${R['path_2008q4'][-1]['growth']:.1f}$", FIRST, "newspaper"),
+                (r"seasons", r"a filter can invent an April; \ left-out extremes fix it", LATEST, "calendar"),
                 (r"nowcasts", rf"errors fall from {I_['rmse'][0]:.1f} to {I_['rmse'][-1]:.1f} as the data come; \ "
-                 rf"American bridges {B['rmse_ar']:.1f} to {B['rmse_m3']:.1f}", SPF),
-                (r"signals", rf"the yield curve's AUC {P['auc']:.2f}; \ 2022--24's alarms, \ no recession", GB),
+                 rf"American bridges {B['rmse_ar']:.1f} to {B['rmse_m3']:.1f}", SPF, "crystal"),
+                (r"signals", rf"the yield curve's AUC {P['auc']:.2f}; \ 2022--24's alarms, \ no recession", GB, "bell_ring"),
                 (r"scores", rf"{r0[0]['rmse']:.1f} points now, \ {r0[-1]['rmse']:.1f} a year ahead: \ the "
-                 r"average's {:.1f}".format(r0[-1]['rmse_mean']), BENCH),
+                 r"average's {:.1f}".format(r0[-1]['rmse_mean']), BENCH, "target"),
             ], width=12.6, cols=3, font_size=20).move_to(DOWN * 0.3)
             head = label(r"The story so far", font_size=40).to_edge(UP, buff=0.5)
             self.play(FadeIn(head), LaggedStart(*[FadeIn(c, shift=UP * 0.1) for c in story.cards], lag_ratio=0.6),

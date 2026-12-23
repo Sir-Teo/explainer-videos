@@ -75,10 +75,10 @@ class Mergers(VoiceoverScene):
         rows = VGroup(
             history_card(r"\$240 bn", r"lost by acquirers' shareholders, \ 1998--2001", r"12 cents per dollar spent, "
                          r"\ around the announcements; \ against \$7 billion in all of the 1980s \ (Moeller, \ "
-                         r"Schlingemann and Stulz)", color=COST, width=11.4, font_size=20),
+                         r"Schlingemann and Stulz)", color=COST, width=11.4, font_size=20, pic="decay"),
             history_card(1998, r"Daimler-Benz and Chrysler", r"billed as a merger of equals, \ about \$36 billion; \ "
                          r"in 2007, \ 80.1\% of Chrysler is sold to Cerberus for \$7.4 billion", color=CEO,
-                         width=11.4, font_size=20),
+                         width=11.4, font_size=20, pic="car"),
         ).arrange(DOWN, buff=0.35).move_to(UP * 0.7)
         why = label(r"why: \ overconfident bidders, \ empire building, \ the winner's curse of Part 16, \\ and "
                     r"cultures, \ chapter twelve's relational contracts, \ that do not merge", font_size=20,

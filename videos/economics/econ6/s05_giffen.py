@@ -16,13 +16,13 @@ class Giffen(VoiceoverScene):
     def legend(self):
         c1 = history_card(r"1895", r"Marshall, citing Sir Robert Giffen",
                           r"the poorest labourers eat more bread when bread is dearer; no data, no reference",
-                          color=GIFF, width=4.2, font_size=21)
+                          color=GIFF, width=4.2, font_size=21, pic="loaf")
         c2 = history_card(r"1947", r"George Stigler looks for Giffen's claim",
                           r"and cannot find it anywhere in Giffen's writings; Britain's bread and wheat were not Giffen either",
-                          color=GREY_B, width=4.2, font_size=21)
+                          color=GREY_B, width=4.2, font_size=21, pic="magnifier")
         c3 = history_card(r"1999", r"Sherwin Rosen, ``Potato Paradoxes''",
                           r"the textbook example, potatoes in the Irish famine, fails: the blight destroyed the crop, "
-                          r"so the Irish could not have eaten more", color=GREY_B, width=4.2, font_size=21)
+                          r"so the Irish could not have eaten more", color=GREY_B, width=4.2, font_size=21, pic="field")
         cards = VGroup(c1, c2, c3).arrange(RIGHT, buff=0.3, aligned_edge=UP).move_to(UP * 0.3)
         foot = label(r"a market's price and quantity can't both rise after a harvest fails: \ look at households, "
                      r"\ and change the price yourself", font_size=24, color=E.ACCENT).to_edge(DOWN, buff=0.6)

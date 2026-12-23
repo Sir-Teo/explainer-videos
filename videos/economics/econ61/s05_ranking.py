@@ -123,14 +123,14 @@ class Ranking(VoiceoverScene):
     def steering(self):
         cards = point_cards([
             (r"self-preferencing", r"a platform that sells its own products can rank them first: \ Part 44's worry, "
-             r"now a question of measurement", PLAT),
+             r"now a question of measurement", PLAT, "web_page"),
             (r"Google Shopping, \ 2017", r"the European Commission fines Google 2.42 billion euros for "
              r"favouring its own comparison shopping in its results; \ upheld by the EU's Court of Justice in 2024",
-             SURGE),
+             SURGE, "gavel"),
             (r"what the economist measures", r"how much of the ranking is relevance and how much is ownership, \ "
-             r"and what shoppers lose", TEST),
+             r"and what shoppers lose", TEST, "ruler"),
             (r"the remedy's problem", r"a rule against favouring yourself needs a definition of the neutral "
-             r"ranking, \ and there is none", GREY_A),
+             r"ranking, \ and there is none", GREY_A, "?"),
         ], width=12.6, cols=2, font_size=20).move_to(DOWN * 0.2)
         head = label(r"when the ranker also sells", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         tag = published_tag(r"European Commission, \ case AT.39740 (2017); \ Court of Justice, \ C-48/22 P (2024)",

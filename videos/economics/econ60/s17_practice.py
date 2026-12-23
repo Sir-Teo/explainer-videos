@@ -14,13 +14,13 @@ class Practice(VoiceoverScene):
     def teams(self):
         cards = point_cards([
             (r"airlines and hotels", r"revenue management analysts: \ forecasts, \ fare classes, \ overbooking, \ "
-             r"and the software that runs every night", AIR),
+             r"and the software that runs every night", AIR, "plane"),
             (r"retail", r"pricing and promotion teams: \ elasticities by category, \ the promotion calendar, \ "
-             r"zone or uniform prices", SHOP),
+             r"zone or uniform prices", SHOP, "shelf"),
             (r"software and subscriptions", r"packaging into tiers, \ seats against usage, \ price experiments and "
-             r"their interference", LEIS),
+             r"their interference", LEIS, "laptop"),
             (r"business sales", r"deal desks: \ list prices, \ discount authority, \ and the dispersion of what "
-             r"customers actually pay", FIRM),
+             r"customers actually pay", FIRM, "briefcase"),
         ], width=12.6, cols=2, font_size=20).move_to(DOWN * 0.2)
         head = label(r"where prices are set", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         with self.voiceover(

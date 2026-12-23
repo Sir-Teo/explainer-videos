@@ -267,7 +267,7 @@ class Fraction(StatsScene):
         grid = self.sign_grid(pb, [-3.0, -0.2, 0], cell=0.36, names=[str(k + 1) for k in range(11)], font_size=16)
         hc = history_card(1946, r"Robin Plackett \ and \ J. Peter Burman, \ \emph{Biometrika}",
                           r"``The design of optimum multifactorial experiments'': \ wartime work for the Ministry of Supply; \ "
-                          r"up to $N - 1$ factors in $N$ runs, \ for many $N$ divisible by 4", color=S.ALT, width=5.6, font_size=20).move_to([3.7, 1.2, 0])
+                          r"up to $N - 1$ factors in $N$ runs, \ for many $N$ divisible by 4", color=S.ALT, width=5.6, font_size=20, pic="field_plots").move_to([3.7, 1.2, 0])
         rows = fit_rows(VGroup(
             MathTex(r"X^\top X = 12\,I_{11}", font_size=32, color=OBS),
             label(r"11 factors, \ 12 runs: \ each row a shift of the first", font_size=22),

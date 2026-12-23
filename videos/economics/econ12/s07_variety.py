@@ -72,7 +72,7 @@ class Variety(VoiceoverScene):
         v = load("variety")
         hc = history_card(1977, r"Avinash Dixit and Joseph Stiglitz", r"``Monopolistic Competition and Optimum "
                           r"Product Diversity'': \ Chamberlin's idea, \ made exact", color=VAR, width=11.0,
-                          font_size=24).to_edge(UP, buff=0.45)
+                          font_size=24, pic="shelf").to_edge(UP, buff=0.45)
         eqs = VGroup(
             MathTex(r"U = \Big( \sum_{i=1}^{n} x_i^{\frac{\sigma - 1}{\sigma}} \Big)^{\frac{\sigma}{\sigma - 1}}",
                     font_size=40, color=VAR),

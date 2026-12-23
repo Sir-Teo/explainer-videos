@@ -88,14 +88,14 @@ class Frontier(VoiceoverScene):
             history_card(r"2013", r"Cr\'epon, Duflo, Gurgand, Rathelot and Zamora: \ job counselling in France",
                          r"235 labour markets, each with 0 to 100\% of young job seekers offered help; the gains "
                          r"were partly at the expense of those not offered, and little was left overall",
-                         color="#F28C6F", width=4.15, font_size=20),
+                         color="#F28C6F", width=4.15, font_size=20, pic="map_dots"),
             history_card(r"2022", r"Egger, Haushofer, Miguel, Niehaus and Walker: \ cash in rural Kenya",
                          r"about \$1{,}000 each to over 10{,}500 households in 653 villages; each dollar raised "
                          r"local spending and income by about 2.5, with little inflation", color=TREATED,
-                         width=4.15, font_size=20),
+                         width=4.15, font_size=20, pic="house"),
             history_card(r"2023", r"Muralidharan, Niehaus and Sukhtankar: \ a better-run job guarantee in India",
                          r"earnings rose about 14\%, mostly not from the programme but from higher private wages: "
-                         r"the spillover was the larger part", color="#C9A0FF", width=4.15, font_size=20),
+                         r"the spillover was the larger part", color="#C9A0FF", width=4.15, font_size=20, pic="note_bill"),
         ).arrange(RIGHT, buff=0.25, aligned_edge=UP).move_to(UP * 0.35)
         head = label(r"Trials that randomize the share treated", font_size=32).to_edge(UP, buff=0.45)
         foot = label(r"the spillover can shrink the effect, \ multiply it, \ or be most of it", font_size=26,
@@ -127,13 +127,13 @@ class Frontier(VoiceoverScene):
     def open(self):
         items = point_cards([
             (r"not known", r"when a trial's effect survives being scaled up \\ to a whole market, \ and how to "
-                           r"tell in advance", E.MISS),
+                           r"tell in advance", E.MISS, "?"),
             (r"the tools", r"two-stage designs \ (Hudgens and Halloran, 2008); \\ exposure mappings \ (Aronow and "
-                           r"Samii, 2017)", E.ACCENT),
+                           r"Samii, 2017)", E.ACCENT, "gear"),
             (r"the platforms", r"in two-sided markets, \ buyers and sellers share a market: \\ randomize whole "
-                               r"markets, \ or correct the bias", "#7BD88F"),
+                               r"markets, \ or correct the bias", "#7BD88F", "map_dots"),
             (r"$\bigstar$ \ research problem", r"design the Island's next trial: \ how many villages, \\ at what "
-                                               r"shares, \ to see a spillover of $-0.04$?", E.TRUTH),
+                                               r"shares, \ to see a spillover of $-0.04$?", E.TRUTH, "clipboard"),
         ], width=12.6, cols=2, font_size=21).move_to(UP * 0.2)
         head = label(r"What is not known", font_size=34).to_edge(UP, buff=0.4)
         tag = published_tag(r"Hudgens and Halloran, JASA (2008); Aronow and Samii, Ann.\ Appl.\ Stat.\ (2017); "

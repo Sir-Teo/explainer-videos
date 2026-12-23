@@ -105,7 +105,7 @@ class Controls(VoiceoverScene):
     def waiting(self):
         hc = history_card(r"1973--74 and 1979", r"petrol queues in the United States",
                           r"with the price of petrol held down by law, drivers waited for hours, and states let cars "
-                          r"fill up only on odd or even days", color=CAP, width=8.6, font_size=25).to_edge(UP, buff=0.6)
+                          r"fill up only on odd or even days", color=CAP, width=8.6, font_size=25, pic="fuel_pump").to_edge(UP, buff=0.6)
         price = VGroup(
             label(r"a queue is a price", font_size=36, color=E.ACCENT),
             label(r"paid in time, \ which nobody receives", font_size=28, color=GREY_A),

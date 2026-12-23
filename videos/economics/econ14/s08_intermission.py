@@ -86,12 +86,12 @@ class Intermission(SoundScene):
             self.play(*[FadeOut(m) for m in (*fills, ax, *grown.values(), year, legend, intro, src, stag,
                                              *[m for m, _, _ in notes_])], run_time=1.0)
             story = point_cards([
-                (r"Play it", r"two-thirds of the harvest: \\ the best share", PAY),
-                (r"teams", r"eighteen households, \\ an eighteenth of the effort", TEAM),
-                (r"the agency problem", r"pay as an inference \\ about effort", SIGNAL),
-                (r"Holmström--Milgrom", r"$\beta^* = 1/(1 + r c \sigma^2)$", E.ACCENT),
-                (r"informativeness", r"filter out the weather, \\ and the oil price", NEIGHBOUR_),
-                (r"Safelite", r"44\% more: \\ half effort, \ half sorting", EFFORT),
+                (r"Play it", r"two-thirds of the harvest: \\ the best share", PAY, "field"),
+                (r"teams", r"eighteen households, \\ an eighteenth of the effort", TEAM, "p9"),
+                (r"the agency problem", r"pay as an inference \\ about effort", SIGNAL, "magnifier"),
+                (r"Holmström--Milgrom", r"$\beta^* = 1/(1 + r c \sigma^2)$", E.ACCENT, "$f(x)$"),
+                (r"informativeness", r"filter out the weather, \\ and the oil price", NEIGHBOUR_, "rain"),
+                (r"Safelite", r"44\% more: \\ half effort, \ half sorting", EFFORT, "car"),
             ], width=12.6, cols=3, font_size=22).move_to(DOWN * 0.3)
             head = label(r"The story so far", font_size=40).to_edge(UP, buff=0.5)
             self.play(FadeIn(head), LaggedStart(*[FadeIn(c, shift=UP * 0.1) for c in story.cards], lag_ratio=0.6),

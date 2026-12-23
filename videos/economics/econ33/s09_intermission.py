@@ -66,17 +66,17 @@ class Intermission(SoundScene):
             self.wait(1.0)
             self.play(*[FadeOut(m) for m in (ax, grow, year, ticks, marks, src, stag)], run_time=1.0)
             story = point_cards([
-                (r"the pattern", r"displacement, \ credit boom, \\ euphoria, \ distress, \ panic", HOUSE),
+                (r"the pattern", r"displacement, \ credit boom, \\ euphoria, \ distress, \ panic", HOUSE, "blow_up"),
                 (r"debt deflation", rf"loans $-{F['loans_fall']:.0f}\%$, \ yet \\ loans to GDP "
-                                    rf"{F['ratio29']:.0f}\% $\to$ {F['ratio32']:.0f}\%", CREDIT),
+                                    rf"{F['ratio29']:.0f}\% $\to$ {F['ratio32']:.0f}\%", CREDIT, "dominoes"),
                 (r"the accelerator", rf"net worth $-{100 * B['N_fall']:.0f}\%$: \\ investment "
-                                     rf"{B['K_fall']:.1f}\%", RATE),
-                (r"collateral", rf"a 1\% shock moves \\ farmers' land {K['dynamic']:.1f}\%", HOUSE),
+                                     rf"{B['K_fall']:.1f}\%", RATE, "shrink"),
+                (r"collateral", rf"a 1\% shock moves \\ farmers' land {K['dynamic']:.1f}\%", HOUSE, "links"),
                 (r"leverage", rf"price {L['cycle']['p0']:.2f} $\to$ {L['cycle']['pD']:.2f}; \\ margins "
                               rf"{100 * L['cycle']['margin0']:.0f}\% $\to$ {100 * L['cycle']['marginD']:.0f}\%",
-                 CRISIS),
+                 CRISIS, "lever"),
                 (r"2008", rf"the Fed's assets \\ \${G['wal_before']:.2f} $\to$ \${G['wal_after']:.2f} trillion",
-                 CB),
+                 CB, "bank_building"),
             ], width=12.6, cols=3, font_size=22).move_to(DOWN * 0.3)
             head = label(r"The story so far", font_size=40).to_edge(UP, buff=0.5)
             self.play(FadeIn(head), LaggedStart(*[FadeIn(c, shift=UP * 0.1) for c in story.cards], lag_ratio=0.6),

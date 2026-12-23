@@ -67,7 +67,7 @@ class Maxima(StatsScene):
         whys = [why(r"i.i.d. Exp(1); $x\ge-\log n$: subtract $\log n$"), why(r"$e^{-\log n} = 1/n$"),
                 why(r"$(1 + y/n)^n \to e^y$: \ the Gumbel distribution")]
         hc = history_card(1958, r"Emil Gumbel, \ \emph{Statistics of Extremes}", r"the standard text for engineers designing for "
-                          r"floods, \ droughts and gales", color=S.MUSEUM, width=5.6, font_size=22).to_edge(DOWN, buff=0.5)
+                          r"floods, \ droughts and gales", color=S.MUSEUM, width=5.6, font_size=22, pic="storm").to_edge(DOWN, buff=0.5)
         intro = label('Follow an exponential maximum', font_size=36)
         with self.voiceover(
             "Follow it, and the limit appears. <bookmark mark='a'/> Subtract log n from the maximum of n "

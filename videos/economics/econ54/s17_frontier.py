@@ -56,13 +56,13 @@ class Frontier(VoiceoverScene):
     def open_(self):
         cards = point_cards([
             (r"learned estimators", r"fast, \ and approximate: \ their own errors need checking against the truth, "
-             r"\ as the Island allows", EST),
+             r"\ as the Island allows", EST, "robot_head"),
             (r"machine learning inside", r"flexible first stages and nuisance functions, \ with the structural "
-             r"parameter kept in view", PATIENCE),
+             r"parameter kept in view", PATIENCE, "gear"),
             (r"models meet experiments", r"estimate on one arm, \ predict the other; \ or let an experiment "
-             r"identify what the model cannot", GAIN),
+             r"identify what the model cannot", GAIN, "flask"),
             (r"simulated people", r"language models as survey respondents and players of games: \ a source of "
-             r"hypotheses, \ not of parameters, \ until validated", CAUTION),
+             r"hypotheses, \ not of parameters, \ until validated", CAUTION, "speech"),
         ], width=12.6, cols=2, font_size=20).move_to(DOWN * 0.2)
         head = label(r"what remains open", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         tag = published_tag(r"Horton, \ NBER WP 31122 (2023)", corner=DR, font_size=12)

@@ -84,7 +84,7 @@ class PIH(VoiceoverScene):
         note_ = label(r"income and consumption drawn at ten times their scale", font_size=15,
                       color=GREY_B).next_to(ax, DOWN, buff=0.12)
         hc = history_card(1954, r"Franco Modigliani and Richard Brumberg", r"the life-cycle hypothesis",
-                          color=SAVE, width=6.4, font_size=19).to_corner(UR, buff=0.25)
+                          color=SAVE, width=6.4, font_size=19, pic="piggy").to_corner(UR, buff=0.25)
         tag = agora_tag(corner=DR, font_size=14)
         with self.voiceover(
             "Franco Modigliani and Richard Brumberg, in 1954, gave the same logic a lifetime with an end. "

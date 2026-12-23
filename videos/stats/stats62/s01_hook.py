@@ -25,7 +25,7 @@ class Hook(LectureMixin, StatsScene):
         hc = history_card(2011, r"The HIV-CAUSAL Collaboration (L. Cain et al.), \ \emph{Annals of Internal Medicine}",
                           r"20{,}971 eligible adults; \ 8{,}392 contributed after CD4 fell below 500: \ when should combined "
                           r"antiretroviral therapy start, \ as soon as the CD4 count falls below 500, \ below 350, \ or "
-                          r"below 200? \ No trial had compared them", color=TRTC, width=11.4, font_size=23).move_to([0, 1.0, 0])
+                          r"below 200? \ No trial had compared them", color=TRTC, width=11.4, font_size=23, pic="pill_bottle").move_to([0, 1.0, 0])
         rows = fit_rows(VGroup(
             label(r"the question is a rule, \ not a treatment: \ a dynamic regime", font_size=26, color=GREY_A),
             label(r"the data are observational, \ and treatment depends on a changing CD4 count", font_size=26, color=HIDC),

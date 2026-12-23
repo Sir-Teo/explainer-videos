@@ -18,10 +18,10 @@ class Markets(VoiceoverScene):
 
     def three(self):
         cards = point_cards([
-            (r"learning", r"people who trade \\ often learn: \\ the dealers of \\ chapter three", GAIN),
-            (r"arbitrage", r"the rational profit \\ from others' errors, \\ and push prices back", PLAN),
-            (r"selection", r"biased firms \\ lose money \\ and leave", SOPH),
-            (r"but", r"each has limits, \\ and firms can \\ profit from biases \\ that remain", LOSS),
+            (r"learning", r"people who trade \\ often learn: \\ the dealers of \\ chapter three", GAIN, "two_trends"),
+            (r"arbitrage", r"the rational profit \\ from others' errors, \\ and push prices back", PLAN, "swap"),
+            (r"selection", r"biased firms \\ lose money \\ and leave", SOPH, "sieve"),
+            (r"but", r"each has limits, \\ and firms can \\ profit from biases \\ that remain", LOSS, "scales"),
         ], width=12.8, cols=4, font_size=18).move_to(DOWN * 0.2)
         head = label(r"three reasons to hope markets cure biases", font_size=28, color=E.ACCENT).to_edge(UP, buff=0.6)
         tag = published_tag(tables.WELFARE_45.tag, corner=DR, font_size=11)

@@ -137,7 +137,7 @@ class Outro(VoiceoverScene):
     def next_part(self):
         hc = history_card(1985, r"Rajnish Mehra and Edward Prescott", r"the standard model says stocks should pay a "
                           r"fraction of a percent over bills; \ they paid about six", color=E.ACCENT, width=10.4,
-                          font_size=24)
+                          font_size=24, pic="coins_up")
         nxt = VGroup(label(r"Next: \ Part 23 \ $\cdot$ \ Act V, \ The Long Run", font_size=30, color=GREY_B),
                      label(r"Capital and Asset Prices", font_size=46),
                      label(r"what is a claim on the future worth, \ and how does that decide what gets built?",

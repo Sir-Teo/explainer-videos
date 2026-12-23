@@ -14,13 +14,13 @@ class Paris(VoiceoverScene):
     def paris(self):
         cards = point_cards([
             (r"prices", r"the signal and the incentive: \ every farmer, \ shipper and baker responds to the same "
-             r"numbers \ (Parts 1--9)", DATA),
+             r"numbers \ (Parts 1--9)", DATA, "price_tag"),
             (r"firms and networks", r"supply chains, \ contracts, \ market power, \ and the shocks that travel "
-             r"along them \ (Parts 8--17, 43, 63)", TRUE),
+             r"along them \ (Parts 8--17, 43, 63)", TRUE, "truck"),
             (r"money, \ banks, \ states", r"payment, \ credit, \ property, \ courts, \ safety rules, \ taxes and "
-             r"insurance \ (Parts 25--33, 41, 42, 47)", STATE),
+             r"insurance \ (Parts 25--33, 41, 42, 47)", STATE, "bank_building"),
             (r"the world", r"trade that brings food from other continents, \ and the politics that can stop it \ "
-             r"(Parts 34--36, 66)", ROW),
+             r"(Parts 34--36, 66)", ROW, "ship"),
         ], width=12.6, cols=2, font_size=19).move_to(DOWN * 0.2)
         head = label(r"who feeds Paris now?", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         with self.voiceover(
@@ -43,7 +43,7 @@ class Paris(VoiceoverScene):
         Q = tables.BRITISH_ACADEMY_2009
         hc = history_card(r"November 2008", r"the Queen's question", r"at the London School of Economics, \ about "
                           r"the financial crisis: \ why did nobody notice?", color=E.ACCENT, width=11.6,
-                          font_size=22).to_edge(UP, buff=0.5)
+                          font_size=22, pic="crown").to_edge(UP, buff=0.5)
         rows = VGroup(
             label(r"the British Academy's answer (2009): \ a failure of the collective imagination of many bright "
                   r"people \\ to understand the risks to the system as a whole", font_size=19, color=GREY_A),

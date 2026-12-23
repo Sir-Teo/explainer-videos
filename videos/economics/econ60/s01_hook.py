@@ -27,13 +27,13 @@ class Hook(VoiceoverScene):
     def story(self):
         cards = VGroup(
             history_card(1981, r"People Express", r"a no-frills airline out of Newark: \ fares far below the big "
-                         r"carriers', \ bags and snacks extra", color=LEIS, width=11.2, font_size=21),
+                         r"carriers', \ bags and snacks extra", color=LEIS, width=11.2, font_size=21, pic="plane"),
             history_card(1985, r"American Airlines, \ January", r"Ultimate Super Saver fares as low as People's, \ on "
                          r"a limited number of seats per flight, \ with conditions business travellers would not "
                          r"accept",
-                         color=AIR, width=11.2, font_size=21),
+                         color=AIR, width=11.2, font_size=21, pic="plane"),
             history_card(1986, r"People Express is sold", r"to Texas Air, \ after its traffic fell for the first time",
-                         color=COST, width=11.2, font_size=21),
+                         color=COST, width=11.2, font_size=21, pic="plane"),
         ).arrange(DOWN, buff=0.35).move_to(UP * 0.4)
         quote = label(r"`We had been profitable from the day we started \\ until American came at us with Ultimate "
                       r"Super Savers.' \ --- Donald Burr, \ as he later told it", font_size=20, color=GREY_A).next_to(

@@ -92,12 +92,12 @@ class Intermission(SoundScene):
             self.play(*[FadeOut(m) for m in (*fills, ax, *grown.values(), year, legend, intro, src, stag, *marks)],
                       run_time=1.0)
             story = point_cards([
-                (r"the guessing game", r"two-thirds of the average: \\ 0 in theory, \ 13 to 25 in practice", ANA),
-                (r"dominance", r"rule out what a rational \\ player never does, \ repeatedly", LEVEL),
-                (r"Nash equilibrium", r"nobody gains by \\ changing alone", EQ),
-                (r"four games", r"coordination, \ battle, \\ chicken, \ stag hunt", COOP),
-                (r"mixing", r"penalty kicks: \ equal \\ success either side", BO),
-                (r"time", r"backward induction; \\ empty threats ruled out", DEFECT),
+                (r"the guessing game", r"two-thirds of the average: \\ 0 in theory, \ 13 to 25 in practice", ANA, "target"),
+                (r"dominance", r"rule out what a rational \\ player never does, \ repeatedly", LEVEL, "snip"),
+                (r"Nash equilibrium", r"nobody gains by \\ changing alone", EQ, "lock"),
+                (r"four games", r"coordination, \ battle, \\ chicken, \ stag hunt", COOP, "mesh"),
+                (r"mixing", r"penalty kicks: \ equal \\ success either side", BO, "soccer_ball"),
+                (r"time", r"backward induction; \\ empty threats ruled out", DEFECT, "two_paths"),
             ], width=12.6, cols=3, font_size=22).move_to(DOWN * 0.3)
             head = label(r"The story so far", font_size=40).to_edge(UP, buff=0.5)
             self.play(FadeIn(head), LaggedStart(*[FadeIn(c, shift=UP * 0.1) for c in story.cards], lag_ratio=0.6),

@@ -66,7 +66,7 @@ class Hook(StatsScene):
         hc = history_card(1919, r"R. A. Fisher at Rothamsted Experimental Station",
                           r"hired for six months to look at 66 years of data from the Broadbalk wheat field; \ he stayed 14 "
                           r"years, \ and invented much of experimental design in answering the station's questions",
-                          color=CASE1, width=11.4, font_size=23).move_to([0, 1.3, 0])
+                          color=CASE1, width=11.4, font_size=23, pic="field").move_to([0, 1.3, 0])
         q = VGroup(
             label(r"``To consult the statistician after an experiment is finished", font_size=27),
             label(r"is often merely to ask him to conduct a \emph{post mortem} examination.", font_size=27),

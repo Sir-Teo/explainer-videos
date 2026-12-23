@@ -26,7 +26,7 @@ class Hook(VoiceoverScene):
         f = tables.FLOOD_1952.data
         hc = history_card(1950, r"Merrill Flood and Melvin Dresher, \ at the RAND Corporation", r"a new game, \ played "
                           r"a hundred times in a row by two colleagues, \ Armen Alchian and John Williams", color=EQ,
-                          width=11.6, font_size=24).to_edge(UP, buff=0.45)
+                          width=11.6, font_size=24, pic="two_chairs").to_edge(UP, buff=0.45)
         cc, dd = f["mutual_cooperation"], f["mutual_defection"]
         other = f["rounds"] - cc - dd
         colors = [COOP] * cc + [MIXED] * other + [DEFECT] * dd
@@ -69,7 +69,7 @@ class Hook(VoiceoverScene):
         f = tables.FLOOD_1952.data
         hc = history_card(1950, r"John Nash, \ a Princeton graduate student", r"``Equilibrium Points in $n$-Person "
                           r"Games'': \ a choice for each player that is best, \ given everyone else's", color=EQ,
-                          width=11.0, font_size=24).to_edge(UP, buff=0.5)
+                          width=11.0, font_size=24, pic="two_chairs").to_edge(UP, buff=0.5)
         q = quote_card(r"the flaw in this experiment as a test of equilibrium point theory is that the experiment "
                        r"really amounts to having the players play one large multimove game", r"John Nash, \ in a "
                        r"comment printed in Flood's report", width=11.0, font_size=25).next_to(hc, DOWN, buff=0.5)
@@ -101,12 +101,12 @@ class Hook(VoiceoverScene):
 
     def today(self):
         rows = point_cards([
-            (r"a few firms", r"setting prices, \\ each watching the others", BO),
-            (r"bidding", r"for a painting, \ a licence, \\ an advertising slot", ANA),
-            (r"arms races", r"and the treaties \\ that slowed them", USSR),
-            (r"standards", r"which plug, \ which side \\ of the road", COOP),
-            (r"bargaining", r"over wages, \ prices, \\ a peace", LEVEL),
-            (r"climate", r"every country gains \\ if the others cut", EQ),
+            (r"a few firms", r"setting prices, \\ each watching the others", BO, "p3"),
+            (r"bidding", r"for a painting, \ a licence, \\ an advertising slot", ANA, "gavel"),
+            (r"arms races", r"and the treaties \\ that slowed them", USSR, "missile"),
+            (r"standards", r"which plug, \ which side \\ of the road", COOP, "plug"),
+            (r"bargaining", r"over wages, \ prices, \\ a peace", LEVEL, "two_chairs"),
+            (r"climate", r"every country gains \\ if the others cut", EQ, "world"),
         ], width=12.6, cols=3, font_size=22).move_to(DOWN * 0.3)
         head = label(r"whenever my best choice depends on yours", font_size=34, color=E.ACCENT).to_edge(UP, buff=0.5)
         with self.voiceover(

@@ -123,7 +123,7 @@ class Frost(VoiceoverScene):
         d = load("frost")
         hc = history_card(r"18 July 1975", r"the black frost, \ Paran\'a, \ southern Brazil",
                           r"a hard frost kills coffee trees across the state that grew most of Brazil's coffee",
-                          color=STORM, width=6.6, font_size=24).to_corner(UL, buff=0.45)
+                          color=STORM, width=6.6, font_size=24, pic="thermometer").to_corner(UL, buff=0.45)
         crop = price_axes(2, (0, 80), x_length=4.4, y_length=2.6, qticks=None, pticks=[0, 20, 40, 60, 80],
                           qlabel="", plabel=r"million 60 kg bags", money=False, font_size=18)
         crop.to_corner(UR, buff=0.5).shift(DOWN * 0.2)
@@ -204,9 +204,9 @@ class Frost(VoiceoverScene):
                     r"to 1977", font_size=21, color=GREY_B).next_to(eq, DOWN, buff=0.3)
         caveats = point_cards([
             (r"stocks", r"warehouses sold coffee picked in earlier years, \ so less was drunk than the crop alone "
-             r"suggests", COFFEE),
-            (r"expectations", r"traders bid for the next harvests too, \ which were also damaged", STORM),
-            (r"the long run", r"supply came back: \ the world's crop recovered by 1978, \ and the price fell", E.SUPPLY),
+             r"suggests", COFFEE, "warehouse"),
+            (r"expectations", r"traders bid for the next harvests too, \ which were also damaged", STORM, "crystal"),
+            (r"the long run", r"supply came back: \ the world's crop recovered by 1978, \ and the price fell", E.SUPPLY, "field"),
         ], width=12.8, cols=3, font_size=22).move_to(DOWN * 1.3)
         with self.voiceover(
             "What does that tell us? <bookmark mark='a'/> If supply moved and demand stayed put, the price slid "

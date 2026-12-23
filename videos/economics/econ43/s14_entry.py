@@ -31,9 +31,9 @@ class Entry(VoiceoverScene):
         ).arrange(DOWN, buff=0.25).to_edge(DOWN, buff=1.2)
         tag = published_tag(tables.BR_1991.tag, corner=DR, font_size=11)
         intro = point_cards([
-            (r"about 200 towns", r"isolated, \\ in the western \\ United States", DEMAND),
-            (r"local trades", r"doctors, \ dentists, \\ plumbers and \\ other businesses", PRICE),
-            (r"one count", r"how many firms \\ each town \\ supports", GAIN),
+            (r"about 200 towns", r"isolated, \\ in the western \\ United States", DEMAND, "pin"),
+            (r"local trades", r"doctors, \ dentists, \\ plumbers and \\ other businesses", PRICE, "stethoscope"),
+            (r"one count", r"how many firms \\ each town \\ supports", GAIN, "$3$"),
         ], width=11.4, cols=3, font_size=19).move_to(DOWN * 0.2)
         with self.voiceover(
             "Sometimes market power can be read from the simplest data of all: how many firms there are. In 1991 "

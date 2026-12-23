@@ -72,10 +72,10 @@ class Algorithms(VoiceoverScene):
         cards = VGroup(
             history_card(2020, r"Calvano, \ Calzolari, \ Denicol\`o and Pastorello", r"Part 44: \ two Q-learning "
                          r"algorithms, \ left to learn, \ settled on prices above competition and punished "
-                         r"deviations, \ with no instruction to collude", color=AIR, width=11.4, font_size=20),
+                         r"deviations, \ with no instruction to collude", color=AIR, width=11.4, font_size=20, pic="robot_head"),
             history_card(2024, r"United States v. RealPage", r"the Justice Department sues the maker of rent-pricing "
                          r"software used by many landlords, \ alleging that sharing their data through it raised "
-                         r"rents", color=COST, width=11.4, font_size=20),
+                         r"rents", color=COST, width=11.4, font_size=20, pic="house_key"),
         ).arrange(DOWN, buff=0.4).move_to(UP * 0.4)
         q = label(r"the legal question: \ is a shared algorithm an agreement?", font_size=22, color=E.ACCENT).next_to(
             cards, DOWN, buff=0.5)

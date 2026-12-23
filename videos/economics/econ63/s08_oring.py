@@ -34,7 +34,7 @@ class ORing(VoiceoverScene):
     def weak(self):
         hc = history_card(1986, r"28 January, \ the Challenger", r"the space shuttle breaks apart 73 seconds after "
                           r"launch: \ a rubber seal, \ an O-ring, \ fails in the cold", color=SHOCK, width=11.4,
-                          font_size=21).to_edge(UP, buff=0.4)
+                          font_size=21, pic="rocket").to_edge(UP, buff=0.4)
         good = team([0.99, 0.99, 0.99, 0.99])
         bad = team([0.99, 0.99, 0.60, 0.99])
         eq_g = label(rf"$= {0.99 ** 4:.2f}$", font_size=30, color=PEOPLE)

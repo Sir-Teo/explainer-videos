@@ -30,9 +30,9 @@ class Steps(VoiceoverScene):
         head = label(r"a cost-benefit analysis, \ in six steps", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.4)
         guides = VGroup(
             history_card(2003, r"HM Treasury, \ \emph{The Green Book}", r"how British government appraises "
-                         r"projects, \ programmes and policies", color=RATE, width=5.4, font_size=20),
+                         r"projects, \ programmes and policies", color=RATE, width=5.4, font_size=20, pic="book"),
             history_card(2003, r"OMB, \ \emph{Circular A-4}", r"how American agencies analyse their "
-                         r"regulations", color=CBO, width=5.4, font_size=20),
+                         r"regulations", color=CBO, width=5.4, font_size=20, pic="clipboard"),
         ).arrange(RIGHT, buff=0.5).move_to(DOWN * 0.2)
         with self.voiceover(
             "Every cost-benefit analysis, from a flood wall to a rule on lorry brakes, goes through the same steps, "

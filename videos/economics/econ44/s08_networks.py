@@ -30,9 +30,9 @@ class Networks(VoiceoverScene):
         keys.move_to(UP * 0.7)
         cards = point_cards([
             (r"David, \ 1985", r"QWERTY was designed \\ for 1870s machines; \\ typists, \ schools and \\ "
-                                r"makers kept it", BUS),
-            (r"the mechanism", r"each typist's keyboard \\ is worth more when \\ others use the same", PATIENT),
-            (r"the claim", r"a better layout \\ could not break in", LOSS),
+                                r"makers kept it", BUS, "QWERTY"),
+            (r"the mechanism", r"each typist's keyboard \\ is worth more when \\ others use the same", PATIENT, "multiply_tree"),
+            (r"the claim", r"a better layout \\ could not break in", LOSS, "lock"),
         ], width=11.4, cols=3, font_size=18).move_to(DOWN * 2.0)
         tag = published_tag(tables.QWERTY.tag, corner=DR, font_size=11)
         with self.voiceover(
@@ -114,12 +114,12 @@ class Networks(VoiceoverScene):
     def reply(self):
         cards = point_cards([
             (r"the evidence", r"the studies showing \\ Dvorak faster were \\ weak; \ later tests \\ found little gain",
-             LOSS),
+             LOSS, "magnifier"),
             (r"the market", r"if a layout were much \\ better, \ firms could \\ profit by switching \\ their typists",
-             PATIENT),
+             PATIENT, "shop"),
             (r"Liebowitz and \\ Margolis, \ 1990", r"`The Fable of the \\ Keys': \ lock-in into \\ a worse standard "
-                                                     r"\\ is unproven", BUS),
-            (r"for policy", r"lock-in is possible; \\ whether it happened \\ is a question of \\ evidence", E.ACCENT),
+                                                     r"\\ is unproven", BUS, "book"),
+            (r"for policy", r"lock-in is possible; \\ whether it happened \\ is a question of \\ evidence", E.ACCENT, "?"),
         ], width=12.8, cols=4, font_size=17).move_to(DOWN * 0.1)
         head = label(r"the reply", font_size=28, color=E.ACCENT).to_edge(UP, buff=0.6)
         tag = published_tag(tables.QWERTY.tag, corner=DR, font_size=11)

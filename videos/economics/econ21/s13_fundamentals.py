@@ -18,13 +18,13 @@ class Fundamentals(VoiceoverScene):
     def rivals(self):
         cards = point_cards([
             (r"geography", r"Jared Diamond: \ Eurasia's east--west axis \\ let crops and animals spread; \\ Sachs: "
-                           r"tropics and distance from the sea", "#D4A373"),
+                           r"tropics and distance from the sea", "#D4A373", "compass"),
             (r"disease", r"Marcella Alsan: \ where the tsetse fly \\ thrived, \ Africans kept fewer animals, \\ "
-                         r"ploughed less, \ lived less densely", MORT),
+                         r"ploughed less, \ lived less densely", MORT, "bug"),
             (r"culture", r"Nathan Nunn and Leonard Wantchekon: \\ descendants of groups raided hardest \\ by the slave "
-                         r"trades trust less today", RESEARCH),
+                         r"trades trust less today", RESEARCH, "mask"),
             (r"institutions", r"Acemoglu, \ Johnson and Robinson; \\ Rodrik, \ Subramanian and Trebbi \\ (2004): "
-                              r"``institutions rule''", INST),
+                              r"``institutions rule''", INST, "capitol"),
         ], width=12.6, cols=2, font_size=21).move_to(DOWN * 0.15)
         head = label(r"four fundamental causes, \ each with its best evidence", font_size=28,
                      color=E.ACCENT).to_edge(UP, buff=0.45)

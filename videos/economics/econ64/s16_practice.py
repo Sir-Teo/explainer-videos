@@ -18,12 +18,12 @@ class Practice(VoiceoverScene):
         cards = point_cards([
             (r"credit", r"lenders score borrowers with machine learning; \ better prediction moves who gets credit "
              r"and at what price, \ not always in the same direction for every group \ (Fuster et al., \ 2022)",
-             ALGO),
+             ALGO, "pay_card"),
             (r"targeting", r"proxy means tests for cash transfers, \ outreach for programmes: \ the effect, \ not "
-             r"the risk, \ is what to rank by", CAUSE),
+             r"the risk, \ is what to rank by", CAUSE, "envelope"),
             (r"public services", r"inspections, \ tax audits, \ child-welfare screening: \ prediction policy "
-             r"problems, \ with selective labels everywhere", JUDGE),
-            (r"the platforms", r"Part 61's ranking, \ pricing and experiments: \ the largest users of all", NET),
+             r"problems, \ with selective labels everywhere", JUDGE, "magnifier"),
+            (r"the platforms", r"Part 61's ranking, \ pricing and experiments: \ the largest users of all", NET, "web_page"),
         ], width=12.6, cols=2, font_size=20).move_to(DOWN * 0.2)
         head = label(r"where machine learning meets policy", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         tag = published_tag(r"Fuster, \ Goldsmith-Pinkham, \ Ramadorai and Walther, \ Journal of Finance 77(1) "

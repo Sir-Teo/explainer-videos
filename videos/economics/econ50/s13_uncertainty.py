@@ -107,13 +107,13 @@ class Uncertainty(VoiceoverScene):
         B = load("budget")
         cards = point_cards([
             (r"if parents respond strongly", rf"above an elasticity of about {Fn['deep_cross']:.2f}, \ deep poverty "
-                                             r"rises: \ keep a small phase-in for the extra", WORK),
+                                             r"rises: \ keep a small phase-in for the extra", WORK, "briefcase"),
             (r"if little comes back later", rf"with a surtax, \ {B['rows'][1]['mvpf']:.2f} of value per dollar: "
-                                            r"\ the case rests on the weight given to poor children", BUDGET),
+                                            r"\ the case rests on the weight given to poor children", BUDGET, "calendar"),
             (r"if the poorest do not claim", r"fix delivery first: \ automatic payment from records, \ not a "
-                                             r"tax return", HOLD),
+                                             r"tax return", HOLD, "envelope"),
             (r"if long-run gains are found", r"a large share repaid later makes it pay for itself, \ whatever the "
-                                             r"weights", EVIDENCE),
+                                             r"weights", EVIDENCE, "growth_line"),
         ], width=12.4, cols=2, font_size=21).move_to(DOWN * 0.2)
         head = label(r"what would change the advice", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.6)
         with self.voiceover(

@@ -87,10 +87,10 @@ class Mixed(VoiceoverScene):
     def test(self):
         cards = VGroup(
             history_card(2002, r"Chiappori, Levitt and Groseclose", r"penalty kicks in the French and Italian first "
-                         r"divisions: \ the aggregate predictions hold", color=KICK, width=5.8, font_size=21),
+                         r"divisions: \ the aggregate predictions hold", color=KICK, width=5.8, font_size=21, pic="soccer_ball"),
             history_card(2003, r"Ignacio Palacios-Huerta", r"1{,}417 penalty kicks in professional football: \ "
                          r"scoring rates equal across sides, \ and choices unpredictable from one kick to the next",
-                         color=KEEP, width=5.8, font_size=21),
+                         color=KEEP, width=5.8, font_size=21, pic="soccer_ball"),
         ).arrange(RIGHT, buff=0.35).to_edge(UP, buff=0.5)
         rows = VGroup(
             label(r"professional players, \ with money and careers at stake, \ mix as the theory says", font_size=24,

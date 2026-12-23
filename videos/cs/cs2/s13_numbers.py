@@ -156,7 +156,7 @@ class Numbers(WatchScene):
         d = load("numbers")
         head = label(r"Sunzi's remainder problem", font_size=38).to_edge(UP, buff=0.3)
         hc = history_card(r"c.\,400", r"\textit{Sunzi Suanjing}", r"a number leaves 2 when divided by 3, \ 3 by 5, \ "
-                          r"2 by 7. \ What is it?", width=5.4, font_size=22).to_corner(UL, buff=0.35).shift(DOWN * 0.6)
+                          r"2 by 7. \ What is it?", width=5.4, font_size=22, pic="?").to_corner(UL, buff=0.35).shift(DOWN * 0.6)
         clocks = VGroup(*[Clock(m, radius=0.9, target=r, font_size=20) for m, r in zip(d["mods"], d["res"])]).arrange(
             RIGHT, buff=0.9).move_to(RIGHT * 2.6 + UP * 0.4)
         x = live_int(0, 54, HEAD)

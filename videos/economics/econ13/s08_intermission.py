@@ -77,12 +77,12 @@ class Intermission(SoundScene):
             self.play(*[FadeOut(m) for m in (*fills, ax, *grown.values(), year, legend, intro, src, stag)],
                       run_time=1.0)
             story = point_cards([
-                (r"Akerlof", r"bad goods drive out good; \\ markets unravel", LEMON),
-                (r"Play it", r"your best blind offer \\ left most boats unsold", GOOD),
-                (r"guarantees", r"cheap only \\ for the honest", SIGNAL),
-                (r"Spence", r"school that sorts, \\ and teaches nothing", POOL),
-                (r"the GED", r"a certificate worth \\ 10 to 19\% to some", USED),
-                (r"Rothschild--Stiglitz", r"menus that sort, \\ and may not exist", LOSS),
+                (r"Akerlof", r"bad goods drive out good; \\ markets unravel", LEMON, "car"),
+                (r"Play it", r"your best blind offer \\ left most boats unsold", GOOD, "sailboat"),
+                (r"guarantees", r"cheap only \\ for the honest", SIGNAL, "shield_check"),
+                (r"Spence", r"school that sorts, \\ and teaches nothing", POOL, "mortarboard"),
+                (r"the GED", r"a certificate worth \\ 10 to 19\% to some", USED, "seal"),
+                (r"Rothschild--Stiglitz", r"menus that sort, \\ and may not exist", LOSS, "options"),
             ], width=12.6, cols=3, font_size=22).move_to(DOWN * 0.3)
             head = label(r"The story so far", font_size=40).to_edge(UP, buff=0.5)
             self.play(FadeIn(head), LaggedStart(*[FadeIn(c, shift=UP * 0.1) for c in story.cards], lag_ratio=0.6),

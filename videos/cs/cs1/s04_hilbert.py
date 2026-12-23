@@ -61,10 +61,10 @@ class Hilbert(WatchScene):
     def godel(self):
         h1 = history_card(r"7 Sept 1930", r"Kurt G\"odel, \ aged 24, \ K\"onigsberg",
                           r"announces, in a discussion at the end of a conference, that arithmetic contains true "
-                          r"statements it cannot prove", width=6.2, font_size=23).to_corner(UL, buff=0.35)
+                          r"statements it cannot prove", width=6.2, font_size=23, pic="book").to_corner(UL, buff=0.35)
         h2 = history_card(r"8 Sept 1930", r"David Hilbert, \ the same city, \ on the radio",
                           r"``\textit{Wir m\"ussen wissen. \ Wir werden wissen.}'' \ We must know. \ We will know.",
-                          width=6.2, font_size=23).to_corner(UR, buff=0.35)
+                          width=6.2, font_size=23, pic="microphone").to_corner(UR, buff=0.35)
         g = RoundedRectangle(width=5.6, height=1.0, corner_radius=0.2, stroke_color=LIMIT, stroke_width=3,
                              fill_color=LIMIT, fill_opacity=0.1).move_to(DOWN * 1.0)
         gt = label(r"$G$: \ ``this statement has no proof''", font_size=32).move_to(g)
@@ -116,8 +116,8 @@ class Hilbert(WatchScene):
         bar = Line(UP * 2.0, DOWN * 0.3, color=GREY_D)
         hs = VGroup(
             history_card(r"April 1936", r"Alonzo Church", r"answers with the $\lambda$-calculus: \ no", width=5.6,
-                         font_size=24),
-            history_card(r"May 1936", r"Alan Turing", r"answers with machines: \ no", width=5.6, font_size=24),
+                         font_size=24, pic=r"$\lambda$"),
+            history_card(r"May 1936", r"Alan Turing", r"answers with machines: \ no", width=5.6, font_size=24, pic="gear"),
         ).arrange(RIGHT, buff=0.5).to_edge(DOWN, buff=0.5)
         with self.voiceover(
             "Gödel had not answered the third question, the decision problem, and there was a reason it was hard. "

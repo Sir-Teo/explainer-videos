@@ -144,10 +144,10 @@ class Credibility(VoiceoverScene):
 
     def revolution(self):
         designs = point_cards([
-            (r"instruments", r"something that moves the cause \\ and nothing else: \ a lottery, a birthday", IVC),
-            (r"difference in differences", r"a group that changed beside \\ one that did not: \ a border", E.ACCENT),
-            (r"regression discontinuity", r"a rule with a cutoff: \\ just above against just below", "#F28C6F"),
-            (r"randomized experiments", r"the lottery, \ run on purpose", EXP),
+            (r"instruments", r"something that moves the cause \\ and nothing else: \ a lottery, a birthday", IVC, "lever"),
+            (r"difference in differences", r"a group that changed beside \\ one that did not: \ a border", E.ACCENT, "two_trends"),
+            (r"regression discontinuity", r"a rule with a cutoff: \\ just above against just below", "#F28C6F", "steps"),
+            (r"randomized experiments", r"the lottery, \ run on purpose", EXP, "dice"),
         ], width=12.4, cols=2, font_size=23).move_to(DOWN * 0.1)
         head = label(r"The credibility revolution", font_size=36).to_edge(UP, buff=0.4)
         foot = label(r"Nobel prize, 2021: \ David Card; \ Joshua Angrist and Guido Imbens", font_size=25,

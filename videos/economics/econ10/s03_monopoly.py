@@ -118,7 +118,7 @@ class Monopoly(VoiceoverScene):
                   r"is inelastic", font_size=25, color=E.ACCENT),
         ).arrange(DOWN, buff=0.38)
         hc = history_card(1934, r"Abba Lerner", r"``The Concept of Monopoly and the Measurement of Monopoly Power''",
-                          color=PROFIT, width=9.0, font_size=22)
+                          color=PROFIT, width=9.0, font_size=22, pic="price_tag")
         VGroup(hc, rows).arrange(DOWN, buff=0.4)
         tag = published_tag(r"Lerner, Review of Economic Studies 1(3) (1934)", corner=DR, font_size=14)
         with self.voiceover(

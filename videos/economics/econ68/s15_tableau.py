@@ -42,12 +42,12 @@ class Tableau(VoiceoverScene):
     def sealed(self):
         cards = point_cards([
             (r"expectations", r"how people form beliefs about the future: \ rational, \ adaptive, \ diagnostic, \ "
-             r"or learned \ (Parts 28, 45, 57)", MODEL),
+             r"or learned \ (Parts 28, 45, 57)", MODEL, "crystal"),
             (r"institutions", r"why some countries have the rules that make markets work, \ and how rules change "
-             r"\ (Parts 21, 47)", STATE),
-            (r"the household's inside", r"how money and time are shared within a family \ (Part 49)", ROW),
+             r"\ (Parts 21, 47)", STATE, "capitol"),
+            (r"the household's inside", r"how money and time are shared within a family \ (Part 49)", ROW, "house"),
             (r"the long-run growth rate", r"what sets the speed of ideas, \ and whether it can last \ (Parts 21, "
-             r"65)", TRUE),
+             r"65)", TRUE, "rocket"),
         ], width=12.6, cols=2, font_size=19).move_to(DOWN * 0.2)
         head = label(r"the boxes still sealed", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         with self.voiceover(

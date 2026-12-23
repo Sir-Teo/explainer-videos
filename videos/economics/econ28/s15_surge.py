@@ -91,11 +91,11 @@ class Surge(VoiceoverScene):
     def accounts(self):
         cards = point_cards([
             (r"supply", r"Bernanke and Blanchard (2023): \\ energy, \ food and shortages \\ did most of it at first",
-             WAGE),
-            (r"demand", r"stimulus and savings \\ met an economy \\ that could not keep up", INFL),
-            (r"a bent curve", r"Benigno and Eggertsson: \\ tight labour markets \\ make the curve steep", EXPECT),
+             WAGE, "fuel_pump"),
+            (r"demand", r"stimulus and savings \\ met an economy \\ that could not keep up", INFL, "coins_up"),
+            (r"a bent curve", r"Benigno and Eggertsson: \\ tight labour markets \\ make the curve steep", EXPECT, "laffer"),
             (r"what they agree on", r"the anchor held; \\ the labour market's effect \\ came later and lasted",
-             OUTPUT),
+             OUTPUT, "pin"),
         ], width=12.6, cols=2, font_size=22).move_to(DOWN * 0.1)
         head = label(r"three accounts, \ each at its best", font_size=32, color=E.ACCENT).to_edge(UP, buff=0.5)
         tag = published_tag(r"Bernanke and Blanchard, \ NBER WP 31417 (2023); \ Benigno and Eggertsson, \ NBER WP "

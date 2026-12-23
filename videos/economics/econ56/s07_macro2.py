@@ -134,10 +134,10 @@ class Macro2(VoiceoverScene):
         cards = VGroup(
             history_card(1990, r"Lawrence Katz and Bruce Meyer", r"American spells: \ the rate of leaving "
                          r"unemployment rises sharply in the weeks around benefit exhaustion", color=MACRO,
-                         width=11.0, font_size=22),
+                         width=11.0, font_size=22, pic="calendar"),
             history_card(2007, r"David Card, \ Raj Chetty and Andrea Weber", r"Austrian records: \ the spike in "
                          r"leaving the unemployment register is far larger than the spike in starting new jobs",
-                         color=GAIN, width=11.0, font_size=22),
+                         color=GAIN, width=11.0, font_size=22, pic="calendar"),
         ).arrange(DOWN, buff=0.45).move_to(DOWN * 0.1)
         head = label(r"and in the data?", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.6)
         tag = published_tag(r"Katz and Meyer, \ J. Public Econ. 41 (1990); \ Card, \ Chetty and Weber, \ AER P\&P "

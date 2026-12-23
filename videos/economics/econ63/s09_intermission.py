@@ -77,16 +77,16 @@ class Intermission(SoundScene):
             Rw = {r["sector"]: r for r in P["rows"]}
             story = point_cards([
                 (r"Leontief's paths", r"sales per dollar of GDP add to 1.9; \ energy sells mostly to other "
-                 r"sectors", NODE),
-                (r"Hulten", r"a small shock matters by the sector's sales, \ and nothing else", GDP),
+                 r"sectors", NODE, "envelope"),
+                (r"Hulten", r"a small shock matters by the sector's sales, \ and nothing else", GDP, "pylon"),
                 (r"Play it", rf"services cost {100 * (1 - np.exp(Rw['services']['loss'])):.0f}\%; \ energy a third "
-                 r"more than its sales say", LINK),
+                 r"more than its sales say", LINK, "controller"),
                 (r"granular", rf"Zipf-sized firms: \ {100 * Gr['rows'][-1]['zipf']:.1f}\% swings that do not "
-                 r"cancel", SHOCK),
+                 r"cancel", SHOCK, "bars_two"),
                 (r"supply chains", rf"{100 * Q['direct_only']:.0f}\% lost at the hit firms, \ "
-                 rf"{100 * Q['total_loss']:.1f}\% with the links", SEED),
+                 rf"{100 * Q['total_loss']:.1f}\% with the links", SEED, "links"),
                 (r"the O-ring", rf"one weak link costs two fifths; \ sorting adds {100 * O['gain']:.0f}\%",
-                 PEOPLE),
+                 PEOPLE, "rocket"),
             ], width=12.6, cols=3, font_size=19).move_to(DOWN * 0.3)
             head = label(r"The story so far", font_size=40).to_edge(UP, buff=0.5)
             self.play(FadeIn(head), LaggedStart(*[FadeIn(c, shift=UP * 0.1) for c in story.cards], lag_ratio=0.6),

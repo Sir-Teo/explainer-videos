@@ -20,7 +20,7 @@ class Hook(StatsScene):
         tl = timeline(lit=(1979,)).to_edge(UP, buff=0.35)
         hc = history_card(1979, r"Bradley Efron, \ Stanford, \ \emph{Annals of Statistics}",
                           r"``Bootstrap methods: \ another look at the jackknife'': \ estimate the sampling distribution of almost any "
-                          r"statistic by resampling the data themselves", color=BOOT, width=10.4, font_size=24).move_to([0, 1.1, 0])
+                          r"statistic by resampling the data themselves", color=BOOT, width=10.4, font_size=24, pic="shuffle").move_to([0, 1.1, 0])
         rows = fit_rows(VGroup(
             label(r"every interval since Part 8 leaned on a model: \ normal, \ binomial, \ Poisson", font_size=24),
             label(r"what if the statistic has no formula, \ or the model is doubtful?", font_size=24, color=RES),

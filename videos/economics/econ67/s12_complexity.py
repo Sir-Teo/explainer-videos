@@ -22,13 +22,13 @@ class Complexity(VoiceoverScene):
     def case(self):
         cards = point_cards([
             (r"the complaint", r"equilibrium models assume the economy has settled; \ agents are alike or average "
-             r"out; \ expectations are right on average", FAIL),
+             r"out; \ expectations are right on average", FAIL, "?"),
             (r"the alternative", r"agent-based models: \ many different agents with rules, \ interacting; \ the "
-             r"aggregate is whatever emerges \ (Arthur; \ Farmer and Foley)", FIRST),
+             r"aggregate is whatever emerges \ (Arthur; \ Farmer and Foley)", FIRST, "robot_head"),
             (r"its best case", r"booms, \ crashes and fat tails can come from inside the economy, \ without a shock "
-             r"from outside \ (Parts 33 and 52)", PUB),
+             r"from outside \ (Parts 33 and 52)", PUB, "storm"),
             (r"its problem", r"many free parameters; \ many models fit the same facts; \ hard to estimate and "
-             r"to refute", STATE),
+             r"to refute", STATE, "gauge_face"),
         ], width=12.6, cols=2, font_size=19).move_to(DOWN * 0.2)
         head = label(r"complexity economics", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         tag = published_tag(r"Farmer and Foley, \ \emph{Nature} 460 (2009); \ Arthur, \ \emph{Nature Reviews "

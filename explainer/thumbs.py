@@ -8,9 +8,9 @@ from __future__ import annotations
 import inspect
 
 import numpy as np
-from manim import (BOLD, DOWN, LEFT, ORIGIN, PI, RIGHT, UP, Annulus, Arc, ArcBetweenPoints, Arrow, Circle,
+from manim import (BOLD, DOWN, LEFT, ORIGIN, PI, RIGHT, UP, Annulus, AnnularSector, Arc, ArcBetweenPoints, Arrow, Circle,
                    CubicBezier, DashedLine, Ellipse, Line,
-                   Polygon, RoundedRectangle, Square, Text, Triangle, VGroup, VMobject)
+                   Polygon, RoundedRectangle, Sector, Square, Star, TAU, Text, Triangle, VGroup, VMobject)
 
 Y, B, R, G, V, O = "#FFD166", "#5AC8FA", "#FF6B6B", "#4CD98A", "#B79CFF", "#FF9F43"
 W, L, D, BG = "#F4F6F8", "#9AA5B4", "#3A4454", "#0E1117"
@@ -328,6 +328,129 @@ def tram():
     return VGroup(ln((0.3, 1.6), (1.5, 2.6), L, 9), ln((-3.2, 2.62), (3.3, 2.62), L, 5), r(0, 1.45, 4.4, 0.35, "#B94A3D", rad=0.12), r(0, 0.1, 5.4, 2.6, R, rad=0.35), r(0, -0.55, 5.4, 0.28, Y),
                   *[r(x, 0.55, 0.85, 0.95, "#CFEAFB", rad=0.08) for x in (-1.95, -0.98, 0.0, 0.98)], r(2.02, 0.2, 0.75, 1.65, "#CFEAFB", rad=0.08), c(-2.35, -0.85, 0.17, W),
                   *[VGroup(c(x, -1.4, 0.45, D), c(x, -1.4, 0.18, L)) for x in (-1.6, 1.6)], ln((-3.3, -1.95), (3.3, -1.95), L, 11))
+
+
+def ballot():
+    """A ballot half way into its box."""
+    return VGroup(r(0, 1.2, 1.9, 2.2, W, rad=0.06), p([(-0.5, 1.35), (-0.1, 0.9), (0.6, 1.8)], G, 13), r(0, -1.1, 4.2, 2.5, "#3F6FA8", rad=0.15), r(0, 0.2, 4.6, 0.4, "#5B8FCB", rad=0.08), r(0, 0.2, 2.4, 0.13, BG, rad=0.05))
+
+
+def piggy():
+    """A piggy bank, a coin above its slot."""
+    k, dark = "#F29CB3", "#C96F8A"
+    return VGroup(*[r(x, -1.45, 0.55, 1.0, dark, rad=0.12) for x in (-1.2, 1.0)], Ellipse(width=4.4, height=3.0, stroke_width=0, fill_color=k, fill_opacity=1), p([(0.9, 1.0), (1.25, 1.95), (1.8, 0.9)], dark, 0, dark),
+                  r(2.2, -0.1, 0.75, 1.0, dark, rad=0.25), c(1.45, 0.45, 0.14, BG), ln((-0.75, 1.2), (0.35, 1.2), BG, 11), c(-0.2, 2.2, 0.55, Y), CubicBezier([-2.1, 0.1, 0], [-2.8, 0.2, 0], [-2.7, 0.9, 0], [-2.3, 0.7, 0], stroke_color=dark, stroke_width=10))
+
+
+def pie():
+    """A cake cut in two unequal shares."""
+    return VGroup(Sector(radius=2.1, start_angle=PI / 2, angle=1.5 * PI, fill_color=B, fill_opacity=1, stroke_width=0), Sector(radius=2.1, start_angle=0, angle=PI / 2, fill_color=Y, fill_opacity=1, stroke_width=0).shift([0.22, 0.22, 0]))
+
+
+def star():
+    return Star(5, outer_radius=2.1, inner_radius=0.95, stroke_width=0, fill_color=Y, fill_opacity=1)
+
+
+def family():
+    """Two grown-ups and two children."""
+    from .industry.draw import person
+
+    ms = [person(h, color=k) for h, k in ((3.4, B), (1.9, Y), (1.5, G), (3.1, R))]
+    return VGroup(*ms).arrange(RIGHT, buff=0.15, aligned_edge=DOWN)
+
+
+def wallet():
+    return VGroup(r(-0.2, 0.95, 3.2, 1.3, "#6FBF8B", rad=0.06), r(0, -0.25, 4.4, 2.9, "#8A5A34", rad=0.3), r(1.5, -0.2, 1.7, 0.95, "#6B4426", rad=0.25), c(1.15, -0.2, 0.2, Y))
+
+
+def bus():
+    return VGroup(r(0, 0.2, 6.0, 2.7, "#3F7FC4", rad=0.35), *[r(x, 0.65, 0.95, 0.95, "#CFEAFB", rad=0.08) for x in (-2.2, -1.1, 0.0, 1.1)], r(2.3, 0.35, 0.85, 1.6, "#CFEAFB", rad=0.08), r(-0.55, -0.45, 4.5, 0.2, W, rad=0.05),
+                  *[VGroup(c(x, -1.15, 0.52, "#1C232E", L, 6), c(x, -1.15, 0.2, L)) for x in (-1.7, 1.6)])
+
+
+def fuel_pump():
+    return VGroup(r(-0.5, 0.1, 2.3, 3.6, R, rad=0.2), r(-0.5, 0.95, 1.6, 1.05, "#CFEAFB", rad=0.08), r(-0.5, -1.95, 3.0, 0.4, L, rad=0.08), p([(0.65, -0.6), (1.35, -0.6), (1.35, -1.3), (2.0, -1.3), (2.0, 1.0), (1.4, 1.6)], L, 11))
+
+
+def crown():
+    return VGroup(p([(-2.2, -1.1), (-2.5, 1.2), (-1.1, 0.1), (0, 1.8), (1.1, 0.1), (2.5, 1.2), (2.2, -1.1)], Y, 0, Y), r(0, -1.3, 4.4, 0.6, "#D9A93C", rad=0.08), *[c(x, y, 0.27, k) for x, y, k in ((-2.5, 1.4, R), (0, 2.0, B), (2.5, 1.4, R))])
+
+
+def kidney():
+    """Two kidneys."""
+    k = "#C9584F"
+    one = VGroup(Ellipse(width=1.7, height=3.0, stroke_width=0, fill_color=k, fill_opacity=1), c(0.85, 0.0, 0.62, BG), CubicBezier([0.3, 0, 0], [0.9, -0.2, 0], [0.85, -1.2, 0], [0.85, -2.3, 0], stroke_color=Y, stroke_width=11))
+    return VGroup(one.copy().shift(LEFT * 1.35), one.copy().flip(UP).move_to([1.35, one.get_y(), 0]))
+
+
+def bug():
+    """A six-legged insect."""
+    return VGroup(*[ln((0, y), (s * 1.7, y + d), L, 8) for y, d in ((0.5, 0.7), (-0.2, 0.0), (-0.9, -0.7)) for s in (-1, 1)], *[ln((0, 1.4), (s * 0.7, 2.4), L, 7) for s in (-1, 1)], Ellipse(width=1.9, height=2.9, stroke_width=0, fill_color=R, fill_opacity=1).shift(DOWN * 0.3),
+                  c(0, 1.35, 0.6, D), ln((0, 0.95), (0, -1.7), BG, 7), *[c(x, y, 0.2, BG) for x, y in ((-0.45, 0.2), (0.45, 0.2), (-0.45, -0.8), (0.45, -0.8))])
+
+
+def bee():
+    return VGroup(*[Ellipse(width=1.3, height=2.1, stroke_width=0, fill_color="#CFEAFB", fill_opacity=0.85).rotate(a).move_to([x, 1.2, 0]) for x, a in ((-0.7, 0.35), (0.35, -0.35))], Ellipse(width=3.6, height=2.0, stroke_width=0, fill_color=Y, fill_opacity=1),
+                  *[r(x, 0, 0.36, h, BG, rad=0.1) for x, h in ((-0.95, 1.65), (-0.2, 1.9), (0.55, 1.8))], c(1.75, 0.1, 0.62, D), c(1.95, 0.25, 0.12, W), p([(-1.75, 0.2), (-2.35, 0), (-1.75, -0.2)], D, 0, D))
+
+
+def safe():
+    """A bank's safe."""
+    return VGroup(*[r(x, -2.0, 0.6, 0.5, D, rad=0.05) for x in (-1.3, 1.3)], r(0, 0, 4.0, 3.8, L, rad=0.25), r(0, 0, 3.3, 3.1, "#5D6B7E", rad=0.15), c(0.1, 0, 0.8, L, W, 7), *[ln((0.1, 0), (0.1 + 1.1 * np.cos(a), 1.1 * np.sin(a)), W, 9) for a in (PI / 2, PI / 2 + TAU / 3, PI / 2 + 2 * TAU / 3)], r(-1.3, 0, 0.22, 1.1, W, rad=0.06))
+
+
+def lifebuoy():
+    return VGroup(Annulus(inner_radius=1.0, outer_radius=2.0, stroke_width=0, fill_color=W, fill_opacity=1), *[AnnularSector(inner_radius=1.0, outer_radius=2.0, start_angle=a - 0.38, angle=0.76, stroke_width=0, fill_color=R, fill_opacity=1) for a in (PI / 4, 3 * PI / 4, 5 * PI / 4, 7 * PI / 4)])
+
+
+def gift():
+    return VGroup(r(0, -0.8, 3.4, 2.4, B, rad=0.08), r(0, 0.6, 3.9, 0.7, "#3F9FD0", rad=0.08), r(0, -0.5, 0.6, 3.0, Y, rad=0.02), *[Ellipse(width=1.5, height=0.8, stroke_color=Y, stroke_width=12).rotate(-s * 0.45).move_to([s * 0.75, 1.35, 0]) for s in (-1, 1)])
+
+
+def plug():
+    """A mains plug."""
+    return VGroup(*[r(x, 1.65, 0.36, 1.2, L, rad=0.06) for x in (-0.65, 0.65)], r(0, 0.6, 2.7, 1.0, W, rad=0.12), p([(-1.35, 0.3), (1.35, 0.3), (0.55, -1.0), (-0.55, -1.0)], W, 0, W), ln((0, -1.0), (0, -2.4), L, 15))
+
+
+def lighthouse():
+    return VGroup(p([(0.3, 1.75), (3.1, 2.6), (3.1, 0.9)], Y, 0, Y, o=0.55), p([(-1.0, -2.0), (1.0, -2.0), (0.6, 1.2), (-0.6, 1.2)], W, 0, W), *[p([(-w1, y1), (w1, y1), (w2, y2), (-w2, y2)], R, 0, R) for w1, y1, w2, y2 in ((0.93, -1.4), (0.82, -0.6)) and ((0.93, -1.4, 0.82, -0.6), (0.73, 0.15, 0.63, 0.95))],
+                  r(0, 1.3, 1.7, 0.2, D), r(0, 1.75, 0.8, 0.75, Y, rad=0.05), p([(-0.6, 2.1), (0.6, 2.1), (0, 2.7)], R, 0, R), ln((-2.4, -2.05), (2.4, -2.05), L, 11))
+
+
+def anchor():
+    return VGroup(ring_(0, 1.85, 0.45, L, 13), ln((0, 1.4), (0, -1.9), L, 17), ln((-1.0, 0.8), (1.0, 0.8), L, 15), Arc(radius=1.9, start_angle=PI + 0.25, angle=PI - 0.5, stroke_color=L, stroke_width=17), *[p([(s * 2.35, -0.75), (s * 1.75, 0.15), (s * 1.3, -0.85)], L, 0, L) for s in (-1, 1)])
+
+
+def deal():
+    """Two people and what they agree on, half way between them."""
+    from .industry.draw import person
+
+    return VGroup(person(2.9, color=B).move_to([-2.0, 0, 0]), person(2.9, color=O).move_to([2.0, 0, 0]), ln((-1.2, -0.1), (1.2, -0.1), L, 9), c(0, -0.1, 0.55, Y))
+
+
+def swap():
+    """An exchange: one arrow each way."""
+    return VGroup(ar((-2.2, 0.75), (2.2, 0.75), G, 17, 0.8), ar((2.2, -0.75), (-2.2, -0.75), B, 17, 0.8))
+
+
+def wedge():
+    """Supply and demand with the lost triangle shaded: the waste of a wrong price."""
+    return VGroup(p([(-0.7, 0.62), (-0.7, -0.62), (0, 0)], R, 0, R), ax(), p([(-1.9, 1.7), (1.9, -1.7)], B, 13), p([(-1.9, -1.7), (1.9, 1.7)], O, 13), ln((-0.7, 0.62), (-0.7, -0.62), W, 7))
+
+
+def baseball():
+    return VGroup(c(0.3, 0.5, 1.75, W), *[Arc(radius=1.6, start_angle=a - 0.85, angle=1.7, arc_center=[0.3 + d, 0.5, 0], stroke_color=R, stroke_width=8) for a, d in ((0, -2.2), (PI, 2.2))], ln((-2.6, -2.1), (0.4, -1.75), O, 34))
+
+
+def boxplot():
+    """A box-and-whisker plot with one point out on its own."""
+    return VGroup(ln((-2.6, 0), (-1.2, 0), W, 11), ln((1.0, 0), (1.9, 0), W, 11), *[ln((x, -0.5), (x, 0.5), W, 11) for x in (-2.6, 1.9)], r(-0.1, 0, 2.2, 1.7, B, rad=0.04), ln((0.2, -0.85), (0.2, 0.85), BG, 13), c(2.7, 0, 0.2, Y))
+
+
+def crab():
+    k = "#E0653A"
+    return VGroup(*[ln((s * 1.2, -0.3), (s * x, y), k, 13) for s in (-1, 1) for x, y in ((2.6, -0.1), (2.5, -0.9), (2.0, -1.5))], *[p([(s * 1.0, 0.4), (s * 1.9, 1.0), (s * 1.7, 1.6)], k, 13) for s in (-1, 1)], *[Sector(radius=0.65, start_angle=PI / 2 + 0.45, angle=TAU - 0.9, fill_color=k, fill_opacity=1, stroke_width=0).shift([s * 1.7, 1.9, 0]) for s in (-1, 1)],
+                  Ellipse(width=3.2, height=2.0, stroke_width=0, fill_color=k, fill_opacity=1).shift(DOWN * 0.2), *[VGroup(ln((s * 0.4, 0.6), (s * 0.45, 1.2), k, 9), c(s * 0.45, 1.25, 0.2, W), c(s * 0.45, 1.25, 0.09, BG)) for s in (-1, 1)])
 
 
 def coins_up():

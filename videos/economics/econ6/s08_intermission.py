@@ -158,12 +158,12 @@ class Intermission(SoundScene):
             self.play(*[FadeOut(m) for m in (ax, trails, dots, names, year, legend, fit, verdict, intro, tag, stag)],
                       run_time=1.0)
             story = point_cards([
-                (r"a price falls", r"two effects: \ cheaper relative to, \\ and richer", SUB),
-                (r"Slutsky", r"$\varepsilon = \varepsilon^h - w\,\eta$; \\ compensated demand slopes down", INC),
-                (r"Giffen", r"inferior, \ a big budget share, \\ no room to substitute: \ Hunan's rice", GIFF),
-                (r"duality", r"four functions; \ Roy and Shephard; \\ $e$ concave in prices", HICKS),
-                (r"integrability", r"a symmetric Slutsky matrix, \\ or a loop that pumps money", E.ACCENT),
-                (r"next", r"Engel curves, \ welfare in dollars, \\ the cost of living", IC),
+                (r"a price falls", r"two effects: \ cheaper relative to, \\ and richer", SUB, "price_tag"),
+                (r"Slutsky", r"$\varepsilon = \varepsilon^h - w\,\eta$; \\ compensated demand slopes down", INC, "speech"),
+                (r"Giffen", r"inferior, \ a big budget share, \\ no room to substitute: \ Hunan's rice", GIFF, "loaf"),
+                (r"duality", r"four functions; \ Roy and Shephard; \\ $e$ concave in prices", HICKS, "$4$"),
+                (r"integrability", r"a symmetric Slutsky matrix, \\ or a loop that pumps money", E.ACCENT, "pumps"),
+                (r"next", r"Engel curves, \ welfare in dollars, \\ the cost of living", IC, "ticket"),
             ], width=12.6, cols=3, font_size=22).move_to(DOWN * 0.3)
             head = label(r"The story so far", font_size=40).to_edge(UP, buff=0.5)
             self.play(FadeIn(head), LaggedStart(*[FadeIn(c, shift=UP * 0.1) for c in story.cards], lag_ratio=0.6),

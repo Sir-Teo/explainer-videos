@@ -73,16 +73,16 @@ class Intermission(SoundScene):
             self.play(*[FadeOut(m) for m in (ax, grow, year, marks, src, stag)], run_time=1.0)
             O = H["open"]
             story = point_cards([
-                (r"the napkin", r"the curve is right; \\ its top depends on \\ the elasticity", REVENUE),
+                (r"the napkin", r"the curve is right; \\ its top depends on \\ the elasticity", REVENUE, "napkin"),
                 (r"incidence", rf"capital mobile: \\ workers lose {100 * O['worker_per_revenue']:.0f}\% \\ of the "
-                               r"revenue", WORKER),
+                               r"revenue", WORKER, "factory"),
                 (r"the triangle", rf"loss at 40\%: \\ "
                                   rf"{100 * Tr['at']['0.4']['dwl'] / Tr['at']['0.4']['revenue']:.1f}\% of revenue",
-                 LOSS),
-                (r"the top rate", rf"$1/(1 + ae)$ = {100 * P['rates']['0.25']:.0f}\%", TOP),
-                (r"Ramsey", rf"{R['total_uniform'] / R['total_ramsey']:.1f} times \\ less loss", GOODS[0]),
+                 LOSS, "wedge"),
+                (r"the top rate", rf"$1/(1 + ae)$ = {100 * P['rates']['0.25']:.0f}\%", TOP, "rocket"),
+                (r"Ramsey", rf"{R['total_uniform'] / R['total_ramsey']:.1f} times \\ less loss", GOODS[0], "ruler"),
                 (r"the schedule", rf"a U: \\ {100 * M['bottom']:.0f}\%, \\ {100 * M['min']['Tp']:.0f}\%, \\ "
-                                  rf"{100 * M['top']:.0f}\%", RATE),
+                                  rf"{100 * M['top']:.0f}\%", RATE, "u_curve"),
             ], width=12.6, cols=3, font_size=22).move_to(DOWN * 0.3)
             head = label(r"The story so far", font_size=40).to_edge(UP, buff=0.5)
             self.play(FadeIn(head), LaggedStart(*[FadeIn(c, shift=UP * 0.1) for c in story.cards], lag_ratio=0.6),

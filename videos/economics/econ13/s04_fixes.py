@@ -66,12 +66,12 @@ class Fixes(VoiceoverScene):
 
     def others(self):
         rows = point_cards([
-            (r"reputation", r"a seller who will \\ sell again", GOOD),
-            (r"brand names", r"a name with \\ a lot to lose", SIGNAL),
-            (r"chains", r"the same meal \\ in every town", POOL),
-            (r"inspectors", r"a mechanic, \ a history \\ report, \ an auditor", LEMON),
-            (r"licences", r"doctors, \ lawyers, \\ electricians", USED),
-            (r"the law", r"disclosure, \ fraud, \\ lemon laws", LOSS),
+            (r"reputation", r"a seller who will \\ sell again", GOOD, "star"),
+            (r"brand names", r"a name with \\ a lot to lose", SIGNAL, "price_tag"),
+            (r"chains", r"the same meal \\ in every town", POOL, "restaurant"),
+            (r"inspectors", r"a mechanic, \ a history \\ report, \ an auditor", LEMON, "stethoscope"),
+            (r"licences", r"doctors, \ lawyers, \\ electricians", USED, "seal"),
+            (r"the law", r"disclosure, \ fraud, \\ lemon laws", LOSS, "gavel"),
         ], width=12.6, cols=3, font_size=22).move_to(DOWN * 0.2)
         head = label(r"the institutions that grow around not knowing", font_size=32, color=E.ACCENT
                      ).to_edge(UP, buff=0.5)

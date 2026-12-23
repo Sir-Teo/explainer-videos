@@ -103,12 +103,12 @@ class Intermission(SoundScene):
             self.play(*[FadeOut(m) for m in (frame, axis_name, tag, dots, world_line, world_lab, stag)],
                       year_t.animate.set_opacity(0.0), run_time=1.0)
             story = point_cards([
-                (r"prices", r"found by people who see only their own card", E.DEMAND),
-                (r"cost", r"what you give up; \ trade gains from comparative advantage", CRUSOE),
-                (r"specialization", r"multiplies output, \ if there is a market to sell to", E.FIRMS),
-                (r"messages", r"a price carries what nobody knows in full", TIN),
-                (r"incentives", r"they work through what people take them to mean", FINE),
-                (r"the escape", r"flat for millennia; \ about fifteen times richer since 1820", WHITE),
+                (r"prices", r"found by people who see only their own card", E.DEMAND, "price_tag"),
+                (r"cost", r"what you give up; \ trade gains from comparative advantage", CRUSOE, "scales"),
+                (r"specialization", r"multiplies output, \ if there is a market to sell to", E.FIRMS, "factory"),
+                (r"messages", r"a price carries what nobody knows in full", TIN, "?"),
+                (r"incentives", r"they work through what people take them to mean", FINE, "bell"),
+                (r"the escape", r"flat for millennia; \ about fifteen times richer since 1820", WHITE, "hockey"),
             ], width=12.6, cols=3, font_size=22).move_to(DOWN * 0.3)
             head = label(r"The story so far", font_size=40).to_edge(UP, buff=0.5)
             nxt = label(r"next: \ what a model is, \ when the order fails, \ and the economy as plumbing",

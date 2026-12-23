@@ -134,7 +134,7 @@ class Outro(VoiceoverScene):
     def next_part(self):
         hc = history_card(1973, r"Daniel McFadden and the Bay Area's new railway",
                           r"the official forecast: \ about 15\% of work trips; \ a model estimated from commuters' "
-                          r"own choices: \ 6.3\%; \ in 1975, \ 6.2\%", color=E.ACCENT, width=10.4, font_size=23)
+                          r"own choices: \ 6.3\%; \ in 1975, \ 6.2\%", color=E.ACCENT, width=10.4, font_size=23, pic="locomotive")
         nxt = VGroup(label(r"Next: \ Part 54 \ $\cdot$ \ Act X, \ The Graduate Core", font_size=30, color=GREY_B),
                      label(r"Estimating Models", font_size=46),
                      label(r"how is a model's hidden machinery measured from the choices it predicts?", font_size=24,

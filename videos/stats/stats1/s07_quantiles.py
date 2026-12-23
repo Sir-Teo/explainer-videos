@@ -155,7 +155,7 @@ class Quantiles(StatsScene):
                                  color=MODE)
         iql = label(rf"IQR $= {five['iqr']:.1f}$", font_size=24, color=MODE).next_to(iqr, UP, buff=0.05)
         hc = history_card(1970, r"John W. Tukey", r"the ``box-and-whisker plot'': \ five numbers, \ and a rule for "
-                          r"points worth a second look", color=S.MUSEUM, width=4.6, font_size=20).to_corner(UR, buff=0.3)
+                          r"points worth a second look", color=S.MUSEUM, width=4.6, font_size=20, pic="boxplot").to_corner(UR, buff=0.3)
         with self.voiceover(
             "Five quantiles make a summary that fits on a line. <bookmark mark='a'/> The minimum, the first "
             "quartile, the median, the third quartile and the maximum: a five-number summary. Here the quartiles "

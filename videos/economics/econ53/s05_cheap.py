@@ -26,7 +26,7 @@ class CheapTalk(VoiceoverScene):
         tag = published_tag(r"Crawford and Sobel, \ Econometrica 50(6) (1982)", corner=DR, font_size=12)
         hc = history_card(1982, r"Vincent Crawford and Joel Sobel", r"``Strategic information transmission'': \ an "
                           r"adviser who knows more, \ a listener who decides, \ and interests that differ",
-                          color=E.ACCENT, width=10.0, font_size=24).move_to(UP * 0.4)
+                          color=E.ACCENT, width=10.0, font_size=24, pic="speech").move_to(UP * 0.4)
         with self.voiceover(
             "The prosecutor's investigation was a commitment: once designed, it reported what it found. What if "
             "there is no commitment, only talk? Vincent Crawford and Joel Sobel posed it in 1982. <bookmark "

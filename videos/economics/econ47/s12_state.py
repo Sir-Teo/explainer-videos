@@ -19,10 +19,10 @@ class State(VoiceoverScene):
 
     def capacity(self):
         cards = point_cards([
-            (r"fiscal capacity", r"the power to \\ tax: \ registers, \\ withholding, \\ inspectors", AUDIT),
-            (r"legal capacity", r"courts and \\ property rights \\ that hold", DEM),
-            (r"investments", r"built in advance, \\ by governments \\ that expect to \\ benefit", ELITE),
-            (r"what helps", r"common threats, \\ stable politics, \\ inclusive \\ institutions", GAIN),
+            (r"fiscal capacity", r"the power to \\ tax: \ registers, \\ withholding, \\ inspectors", AUDIT, "coin"),
+            (r"legal capacity", r"courts and \\ property rights \\ that hold", DEM, "gavel"),
+            (r"investments", r"built in advance, \\ by governments \\ that expect to \\ benefit", ELITE, "city"),
+            (r"what helps", r"common threats, \\ stable politics, \\ inclusive \\ institutions", GAIN, "round_table"),
         ], width=12.8, cols=4, font_size=18).move_to(DOWN * 0.2)
         head = label(r"Besley and Persson: \ the state as an investment", font_size=30, color=E.ACCENT).to_edge(
             UP, buff=0.6)

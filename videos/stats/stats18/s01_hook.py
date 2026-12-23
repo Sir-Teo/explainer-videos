@@ -23,7 +23,7 @@ class Hook(StatsScene):
         hc = history_card(1936, r"the \emph{Literary Digest}, \ New York",
                           r"10 million ballots mailed to telephone subscribers, \ car owners and its own readers; \ about "
                           r"2.4 million returned: \ Landon 57\%, \ Roosevelt 43\%", color=RED, width=10.4, font_size=24
-                          ).move_to([0, 1.1, 0])
+                          , pic="envelope").move_to([0, 1.1, 0])
         rows = fit_rows(VGroup(
             label(r"the largest poll ever taken", font_size=24),
             label(r"it had called every election since 1916", font_size=24, color=GREY_A),

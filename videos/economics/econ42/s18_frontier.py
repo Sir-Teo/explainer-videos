@@ -13,11 +13,11 @@ class Frontier(VoiceoverScene):
     def open(self):
         cards = point_cards([
             (r"platform work", r"drivers and couriers \\ counted as contractors \\ fall outside \\ unemployment "
-                               r"insurance: \\ what should cover them?", UNEMP),
+                               r"insurance: \\ what should cover them?", UNEMP, "taxi"),
             (r"long-term care", r"years of care in old \\ age: \ few buy private \\ cover, \ and the state \\ pays "
-                                r"for much of it", HEALTH),
+                                r"for much of it", HEALTH, "bed"),
             (r"automation", r"insurance against a \\ skill losing its value: \\ wage insurance that \\ tops up a "
-                            r"lower-paid \\ new job", PENSION),
+                            r"lower-paid \\ new job", PENSION, "robot_arm"),
         ], width=12.6, cols=3, font_size=19).move_to(DOWN * 0.2)
         head = label(r"open questions", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         tag = published_tag(r"the frontier, \ stated in words", corner=DR, font_size=11)

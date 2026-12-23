@@ -62,14 +62,14 @@ class Intermission(SoundScene):
             self.wait(1.0)
             self.play(*[FadeOut(m) for m in (ax, grow, year, marks, src, stag)], run_time=1.0)
             story = point_cards([
-                (r"1992", rf"in the ERM band, \\ then out: \ $-{S['fall']:.0f}\%$ against the mark", GBP),
+                (r"1992", rf"in the ERM band, \\ then out: \ $-{S['fall']:.0f}\%$ against the mark", GBP, "coin_pound"),
                 (r"the Big Mac", rf"\${Q['pick']['Switzerland']['price']:.2f} in Switzerland, \\ "
-                                 rf"\${Q['pick']['India']['price']:.2f} in India", PRICE),
+                                 rf"\${Q['pick']['India']['price']:.2f} in India", PRICE, "burger"),
                 (r"parity's half-life", rf"{Q['full']['halflife']:.1f} years since 1870, \\ "
-                                        rf"{Q['floating']['halflife']:.1f} since 1973", DEM),
-                (r"Fama's slope", rf"below zero for \\ {U['negative']} of 7 currencies", CRISIS),
-                (r"the random walk", r"no model gains \\ at 1 to 12 months", WHITE),
-                (r"overshooting", rf"money +10\%: \\ the currency +{100 * D['jump']:.0f}\% at once", USD),
+                                        rf"{Q['floating']['halflife']:.1f} since 1973", DEM, "hourglass"),
+                (r"Fama's slope", rf"below zero for \\ {U['negative']} of 7 currencies", CRISIS, "!scatter"),
+                (r"the random walk", r"no model gains \\ at 1 to 12 months", WHITE, "random_walk"),
+                (r"overshooting", rf"money +10\%: \\ the currency +{100 * D['jump']:.0f}\% at once", USD, "explosion"),
             ], width=12.6, cols=3, font_size=22).move_to(DOWN * 0.3)
             head = label(r"The story so far", font_size=40).to_edge(UP, buff=0.5)
             self.play(FadeIn(head), LaggedStart(*[FadeIn(c, shift=UP * 0.1) for c in story.cards], lag_ratio=0.6),

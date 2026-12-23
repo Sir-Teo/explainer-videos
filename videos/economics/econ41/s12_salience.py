@@ -55,11 +55,11 @@ class Salience(VoiceoverScene):
 
     def meaning(self):
         cards = point_cards([
-            (r"incidence", r"a hidden tax falls \\ more on buyers, \\ who do not react", WORKER),
+            (r"incidence", r"a hidden tax falls \\ more on buyers, \\ who do not react", WORKER, "cart"),
             (r"efficiency", r"if people ignore it, \\ a hidden tax distorts \\ less, \ but they \\ misjudge budgets",
-             GAIN),
-            (r"elasticities", r"the response to a tax \\ is not the response \\ to the same price", RATE),
-            (r"design", r"visibility is \\ a policy choice", E.ACCENT),
+             GAIN, "eye_crossed"),
+            (r"elasticities", r"the response to a tax \\ is not the response \\ to the same price", RATE, "ruler"),
+            (r"design", r"visibility is \\ a policy choice", E.ACCENT, "eye"),
         ], width=12.8, cols=4, font_size=19).move_to(DOWN * 0.1)
         head = label(r"what salience changes", font_size=28, color=E.ACCENT).to_edge(UP, buff=0.6)
         with self.voiceover(

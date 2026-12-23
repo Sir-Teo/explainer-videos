@@ -27,7 +27,7 @@ class Hook(StatsScene):
                           r"eighteen major-league hitters after their first 45 at-bats of the 1970 season. \ Predict each "
                           r"player's average for the rest of the season. \ The obvious answer, \ each player's own average "
                           r"so far, \ loses badly to a rule that pulls every player towards the others",
-                          color=PATH, width=11.0, font_size=23).move_to([0, 1.0, 0])
+                          color=PATH, width=11.0, font_size=23, pic="baseball").move_to([0, 1.0, 0])
         rows = fit_rows(VGroup(
             label(r"Roberto Clemente: \ 18 hits in 45, \ .400", font_size=24),
             label(r"is he really a .400 hitter?", font_size=24, color=RES),

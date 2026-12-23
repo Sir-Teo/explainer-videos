@@ -27,7 +27,7 @@ class Hook(VoiceoverScene):
     def commune(self):
         hc = history_card(1978, r"Xiaogang, \ Anhui province", r"a poor village in a commune: \ the land worked together, "
                           r"\\ the harvest shared out by work points", color=CHINA, width=11.4, font_size=24
-                          ).to_edge(UP, buff=0.45)
+                          , pic="wheat").to_edge(UP, buff=0.45)
         rows = VGroup(
             label(r"eighteen households share whatever the fields produce", font_size=25),
             label(r"a family that works harder adds to the harvest \ but gets about one eighteenth of what it adds",
@@ -85,12 +85,12 @@ class Hook(VoiceoverScene):
 
     def today(self):
         rows = point_cards([
-            (r"a sales team", r"how hard did \\ each one sell?", PAY),
-            (r"a chief executive", r"skill, \ or a \\ rising market?", SIGNAL),
-            (r"a teacher", r"what was learnt, \\ beyond the test?", EFFORT),
-            (r"a tenant farmer", r"good land, \\ or hard work?", CHINA),
-            (r"a contractor", r"cut corners \\ you can't see?", RISK),
-            (r"a machine-learning model", r"the score, \ or \\ the goal?", TEAM),
+            (r"a sales team", r"how hard did \\ each one sell?", PAY, "briefcase"),
+            (r"a chief executive", r"skill, \ or a \\ rising market?", SIGNAL, "city"),
+            (r"a teacher", r"what was learnt, \\ beyond the test?", EFFORT, "schoolhouse"),
+            (r"a tenant farmer", r"good land, \\ or hard work?", CHINA, "wheat"),
+            (r"a contractor", r"cut corners \\ you can't see?", RISK, "hardhat"),
+            (r"a machine-learning model", r"the score, \ or \\ the goal?", TEAM, "robot_head"),
         ], width=12.6, cols=3, font_size=22).move_to(DOWN * 0.3)
         head = label(r"you see the result, \ not the effort", font_size=32, color=E.ACCENT).to_edge(UP, buff=0.5)
         with self.voiceover(

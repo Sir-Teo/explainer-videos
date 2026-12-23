@@ -52,14 +52,14 @@ class NewData(VoiceoverScene):
         cards = point_cards([
             (r"prices scraped online", r"Alberto Cavallo and Roberto Rigobon's Billion Prices Project: \ daily "
              r"prices from retailers' websites tracked official inflation in most countries, \ and showed "
-             r"Argentina's official index understating inflation", LATEST),
+             r"Argentina's official index understating inflation", LATEST, "cart"),
             (r"card payments", r"Raj Chetty and coauthors built a public tracker from card and payroll data in "
              r"2020: \ spending by the richest fell most, \ in the places they lived, \ and low-wage jobs there "
-             r"with it", SPF),
+             r"with it", SPF, "pay_card"),
             (r"night lights", r"Vernon Henderson, \ Adam Storeygard and David Weil used the brightness of lights "
-             r"seen from satellites to estimate growth where national accounts are weak", GB),
+             r"seen from satellites to estimate growth where national accounts are weak", GB, "moon"),
             (r"job postings", r"online vacancy ads, \ counted and read, \ give a daily view of labour demand by "
-             r"occupation and skill", NOW),
+             r"occupation and skill", NOW, "briefcase"),
         ], width=12.6, cols=2, font_size=19).move_to(DOWN * 0.15)
         head = label(r"four new windows", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         tag = published_tag(r"Cavallo and Rigobon, \ JEP 30(2) (2016); \ Chetty et al., \ QJE 139(2) (2024); \ "

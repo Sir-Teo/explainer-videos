@@ -50,10 +50,10 @@ class Debate(VoiceoverScene):
 
     def critique(self):
         cards = point_cards([
-            (r"an average", r"a trial measures \\ an average effect \\ in one place, \\ at one time", HOLD),
-            (r"elsewhere?", r"the next place \\ differs: \ external \\ validity", LOSS),
-            (r"at scale?", r"prices, \ wages \\ and governments \\ respond: \ chapter \\ six's multiplier", TOWN),
-            (r"why?", r"without a model, \\ a result does not \\ say why it worked", THEORY),
+            (r"an average", r"a trial measures \\ an average effect \\ in one place, \\ at one time", HOLD, "ruler"),
+            (r"elsewhere?", r"the next place \\ differs: \ external \\ validity", LOSS, "pin"),
+            (r"at scale?", r"prices, \ wages \\ and governments \\ respond: \ chapter \\ six's multiplier", TOWN, "expander"),
+            (r"why?", r"without a model, \\ a result does not \\ say why it worked", THEORY, "?"),
         ], width=12.8, cols=4, font_size=18).move_to(DOWN * 0.2)
         head = label(r"Deaton's objections, \ 2010", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.6)
         tag = published_tag(tables.DEBATE_46.tag, corner=DR, font_size=11)

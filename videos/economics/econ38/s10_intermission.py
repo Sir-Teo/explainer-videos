@@ -72,13 +72,13 @@ class Intermission(SoundScene):
             self.wait(1.0)
             self.play(*[FadeOut(m) for m in (ax, grow, year, marks, src, stag)], run_time=1.0)
             story = point_cards([
-                (r"New Jersey", rf"employment +{C['did']:.2f} \\ per restaurant, \ relative", NJ),
-                (r"labour supply", rf"bends back \\ above \${S['peak']:.0f} an hour", SUPPLY),
-                (r"the textbook", rf"a floor 19\% higher: \\ {100 * M['drop19']:.0f}\% employment", DEMAND),
-                (r"monopsony", rf"a minimum up to \${P['w_c']:.2f} \\ raises employment", MCL),
+                (r"New Jersey", rf"employment +{C['did']:.2f} \\ per restaurant, \ relative", NJ, "burger"),
+                (r"labour supply", rf"bends back \\ above \${S['peak']:.0f} an hour", SUPPLY, "laffer"),
+                (r"the textbook", rf"a floor 19\% higher: \\ {100 * M['drop19']:.0f}\% employment", DEMAND, "scissors"),
+                (r"monopsony", rf"a minimum up to \${P['w_c']:.2f} \\ raises employment", MCL, "lever"),
                 (r"the Island's test", rf"competition {B['competitive']['mean_did']:+.2f}, \\ monopsony "
-                                       rf"{B['monopsony']['mean_did']:+.2f}", E.ACCENT),
-                (r"the minimum", rf"\${film['peak']:.2f} in {film['peak_y']}, \\ \$7.25 now \ (2025 \$)", WAGE),
+                                       rf"{B['monopsony']['mean_did']:+.2f}", E.ACCENT, "scales"),
+                (r"the minimum", rf"\${film['peak']:.2f} in {film['peak_y']}, \\ \$7.25 now \ (2025 \$)", WAGE, "calendar"),
             ], width=12.6, cols=3, font_size=22).move_to(DOWN * 0.3)
             head = label(r"The story so far", font_size=40).to_edge(UP, buff=0.5)
             self.play(FadeIn(head), LaggedStart(*[FadeIn(c, shift=UP * 0.1) for c in story.cards], lag_ratio=0.6),

@@ -139,7 +139,7 @@ class Outro(VoiceoverScene):
     def next_part(self):
         hc = history_card(1970, r"George Akerlof, \ ``The Market for `Lemons'\,''", r"thirteen pages on used cars, \ "
                           r"turned down by three journals \\ before the Quarterly Journal of Economics printed them",
-                          color=E.ACCENT, width=10.4, font_size=24).move_to(UP * 1.2)
+                          color=E.ACCENT, width=10.4, font_size=24, pic="car").move_to(UP * 1.2)
         nxt = VGroup(label(r"Next: \ Part 13 \ $\cdot$ \ Act IV, \ Failure and Design", font_size=30, color=GREY_B),
                      label(r"Lemons and Signals", font_size=46),
                      label(r"what happens to a market when one side knows more than the other?", font_size=26,

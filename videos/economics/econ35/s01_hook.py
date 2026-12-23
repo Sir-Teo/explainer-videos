@@ -16,8 +16,8 @@ class Hook(VoiceoverScene):
 
     def challenge(self):
         who = point_cards([
-            (r"Stanis{\l}aw Ulam", r"mathematician: \\ probability, \\ the Monte Carlo method", FISH),
-            (r"Paul Samuelson", r"economist: \\ the first American \\ Nobel in economics", ARCH),
+            (r"Stanis{\l}aw Ulam", r"mathematician: \\ probability, \\ the Monte Carlo method", FISH, r"$\sum$"),
+            (r"Paul Samuelson", r"economist: \\ the first American \\ Nobel in economics", ARCH, "trophy"),
         ], width=10.4, cols=2, font_size=22).move_to(UP * 0.4)
         q = wrapped_label(r"``Name me one proposition in all of the social sciences which is both true and "
                           r"non-trivial.''", 11.0, 28, WHITE).next_to(who, DOWN, buff=0.6)

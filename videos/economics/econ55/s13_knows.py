@@ -78,22 +78,22 @@ class Knows(VoiceoverScene):
     def knows(self):
         cards = point_cards([
             (r"money is not neutral", r"a surprise tightening lowers output for a year or two, \ and prices more "
-             r"slowly; \ every method agrees on the sign and the delay", MONEY),
+             r"slowly; \ every method agrees on the sign and the delay", MONEY, "decay"),
             (r"but its size is contested", r"the estimates differ several times over, \ with the method and the "
-             r"decades used \ (the Dial)", ERR),
+             r"decades used \ (the Dial)", ERR, "?"),
             (r"regions are not the nation", r"relative multipliers above one; \ national ones near or below one",
-             DEMAND),
+             DEMAND, "map_dots"),
             (r"identified moments discipline models", r"a model must reproduce what the clean designs found, \ not "
-             r"just the averages", THEORY),
+             r"just the averages", THEORY, "ruler"),
         ], width=12.6, cols=2, font_size=20).move_to(DOWN * 0.15)
         head = label(r"what macroeconomics knows, \ and how", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         tag = published_tag(r"Ramey, \ Handbook of Macroeconomics 2 (2016); \ Nakamura and Steinsson, \ JEP 32(3) "
                             r"(2018)", corner=DR, font_size=12)
         books = VGroup(
             history_card(2016, r"Valerie Ramey", r"`Macroeconomic shocks and their propagation': \ what every "
-                         r"method says about monetary and fiscal shocks", color=MONEY, width=9.0, font_size=21),
+                         r"method says about monetary and fiscal shocks", color=MONEY, width=9.0, font_size=21, pic="magnifier"),
             history_card(2018, r"Emi Nakamura and J\'on Steinsson", r"`Identification in macroeconomics': \ "
-                         r"identified moments as the test of a model", color=THEORY, width=9.0, font_size=21),
+                         r"identified moments as the test of a model", color=THEORY, width=9.0, font_size=21, pic="target"),
         ).arrange(DOWN, buff=0.45).move_to(DOWN * 0.1)
         with self.voiceover(
             "So what does macroeconomics know, and how does it know it? Valerie Ramey's survey of the shocks and "

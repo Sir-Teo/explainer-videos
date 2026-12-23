@@ -92,7 +92,7 @@ class Hook(VoiceoverScene):
 
     def romer(self):
         hc = history_card(1990, r"Paul Romer", r"\emph{Endogenous Technological Change}, \ Journal of Political "
-                          r"Economy", color=IDEA, width=11.0, font_size=24).to_edge(UP, buff=0.5)
+                          r"Economy", color=IDEA, width=11.0, font_size=24, pic="light_bulb").to_edge(UP, buff=0.5)
         rows = VGroup(
             label(r"a lamp can light one room at a time", font_size=30, color=LIGHT),
             label(r"the idea of a lamp can be used by everyone at once", font_size=30, color=IDEA),

@@ -71,13 +71,13 @@ class Buyouts(VoiceoverScene):
     def debate(self):
         cards = point_cards([
             (r"the case for", r"owners who watch, \ managers with a large stake, \ debt that disciplines: \ "
-             r"chapter eight's remedies in one package", GAIN),
+             r"chapter eight's remedies in one package", GAIN, "eye"),
             (r"the case against", r"debt that leaves no room for a bad year, \ fees, \ and gains that come from "
-             r"workers and suppliers rather than from efficiency", COST),
+             r"workers and suppliers rather than from efficiency", COST, "storm"),
             (r"what the averages hide", r"results differ by era and by the firm bought: \ private firms bought out "
-             r"often grow, \ public firms taken private often shrink", MGR),
+             r"often grow, \ public firms taken private often shrink", MGR, "two_paths"),
             (r"the economist's habit", r"compare with matched firms, \ follow the jobs to new establishments, \ and "
-             r"never stop at the first number", OWN),
+             r"never stop at the first number", OWN, "magnifier"),
         ], width=12.6, cols=2, font_size=20).move_to(DOWN * 0.2)
         head = label(r"what to make of private equity", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         with self.voiceover(

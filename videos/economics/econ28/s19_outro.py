@@ -130,7 +130,7 @@ class Outro(VoiceoverScene):
     def next_part(self):
         hc = history_card(1982, r"Kydland and Prescott", r"they take the growth model, \ add random shocks to "
                           r"technology, \ and claim that the result looks like the American business cycle",
-                          color=E.ACCENT, width=10.4, font_size=24)
+                          color=E.ACCENT, width=10.4, font_size=24, pic="dice")
         nxt = VGroup(label(r"Next: \ Part 29 \ $\cdot$ \ Act VI, \ Money and the Cycle", font_size=30, color=GREY_B),
                      label(r"The Cycle as Equilibrium", font_size=46),
                      label(r"could booms and slumps be an economy's best response to shocks?", font_size=26,

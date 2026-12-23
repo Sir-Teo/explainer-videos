@@ -58,12 +58,12 @@ class Hook(VoiceoverScene):
 
     def experiment(self):
         cards = point_cards([
-            (r"a lottery", r"winners and losers \\ alike in every way \\ but one", LOTTO),
+            (r"a lottery", r"winners and losers \\ alike in every way \\ but one", LOTTO, "dice"),
             (r"a first", r"the first randomized \\ study of insuring \\ the uninsured in \\ the United States",
-             UNEMP),
+             UNEMP, "trophy"),
             (r"three questions", r"what does insurance \\ do to health, \ to \\ money, \ to peace \\ of mind?",
-             HEALTH),
-            (r"chapter 7", r"what it found, \\ and what it could \\ not find", GAIN),
+             HEALTH, "options"),
+            (r"chapter 7", r"what it found, \\ and what it could \\ not find", GAIN, "clipboard"),
         ], width=12.8, cols=4, font_size=19).move_to(DOWN * 0.1)
         head = label(r"a natural experiment, \ by design", font_size=28, color=E.ACCENT).to_edge(UP, buff=0.6)
         tag = published_tag(tables.OREGON_2008.tag, corner=DR, font_size=10)

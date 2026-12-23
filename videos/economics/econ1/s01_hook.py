@@ -138,13 +138,13 @@ class Hook(VoiceoverScene):
         a = tables.BRITISH_ACADEMY_2009.data
         visit = history_card(r"5 November 2008", r"Queen Elizabeth II visits the London School of Economics",
                              r"Professor Luis Garicano shows her a display about the credit crunch", color=E.MISS,
-                             width=7.2, font_size=26).to_edge(UP, buff=0.5).shift(LEFT * 2.6)
+                             width=7.2, font_size=26, pic="crown").to_edge(UP, buff=0.5).shift(LEFT * 2.6)
         ask = quote_card(r"Why had nobody noticed that the credit crunch was on its way?",
                          r"the Queen's question, as the British Academy's letter put it", width=7.0,
                          font_size=30, color=E.MISS).next_to(visit, DOWN, buff=0.35).align_to(visit, LEFT)
         letter = history_card(r"22 July 2009", r"Tim Besley and Peter Hennessy, for the British Academy",
                               r"a letter to the Queen, after a forum of economists, bankers, regulators and "
-                              r"officials on 17 June", color=E.SOURCE, width=5.6, font_size=24)
+                              r"officials on 17 June", color=E.SOURCE, width=5.6, font_size=24, pic="envelope")
         letter.to_edge(UP, buff=0.5).to_edge(RIGHT, buff=0.4)
         answer = quote_card(r"\dots principally a failure of the collective imagination of many bright people, "
                             r"both in this country and internationally, to understand the risks to the system as a "

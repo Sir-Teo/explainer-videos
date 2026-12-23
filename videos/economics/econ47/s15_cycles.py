@@ -60,11 +60,11 @@ class Cycles(VoiceoverScene):
     def delegation(self):
         cards = point_cards([
             (r"central banks", r"independent, \ with \\ a mandate: \ Rogoff's \\ conservative \\ banker, \ Part 28",
-             AUDIT),
+             AUDIT, "bank_building"),
             (r"fiscal councils", r"independent forecasts \\ of the budget, \ such \\ as Britain's OBR \\ since 2010",
-             VOTER),
-            (r"rules", r"debt brakes, \\ deficit limits, \\ written into law", ELITE),
-            (r"the cost", r"decisions taken \\ out of politics \\ answer less \\ to voters", HOLD),
+             VOTER, "clipboard"),
+            (r"rules", r"debt brakes, \\ deficit limits, \\ written into law", ELITE, "lock"),
+            (r"the cost", r"decisions taken \\ out of politics \\ answer less \\ to voters", HOLD, "scales"),
         ], width=12.8, cols=4, font_size=18).move_to(DOWN * 0.2)
         head = label(r"delegation as a remedy", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.6)
         tag = published_tag(tables.CYCLES_47.tag, corner=DR, font_size=11)

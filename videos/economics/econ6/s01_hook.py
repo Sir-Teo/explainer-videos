@@ -120,10 +120,10 @@ class Hook(VoiceoverScene):
         t = tables.SLUTSKY_1915.data
         c1 = history_card(r"1915", r"Eugen Slutsky, Kiev: \ ``On the theory of the budget of the consumer''",
                           r"in Italian, in the \emph{Giornale degli Economisti}, July 1915, in the middle of a war",
-                          color=SUB, width=5.6, font_size=22)
+                          color=SUB, width=5.6, font_size=22, pic="quill")
         c2 = history_card(r"1934--36", r"Hicks and Allen; \ then Schultz and Allen find Slutsky",
                           r"the same equation, reached again in London; Hicks later named it the fundamental "
-                          r"equation of value theory", color=INC, width=5.6, font_size=22)
+                          r"equation of value theory", color=INC, width=5.6, font_size=22, pic="book")
         VGroup(c1, c2).arrange(RIGHT, buff=0.5, aligned_edge=UP).move_to(UP * 0.5)
         eq = MathTex(r"\underbrace{\frac{\partial x}{\partial p}}_{\text{what you see}} \;=\; "
                      r"\underbrace{\frac{\partial h}{\partial p}}_{\text{cheaper relative to}} \;-\; "

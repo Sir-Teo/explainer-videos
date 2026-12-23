@@ -17,7 +17,7 @@ class Ramsey(VoiceoverScene):
         R = load("ramsey")
         hc = history_card(1927, r"Frank Ramsey", r"takes up Arthur Pigou's question, \ how to raise a given revenue by "
                           r"taxing goods at the least cost: \ cut the demand for every good by the same proportion",
-                          color=E.ACCENT, width=10.4, font_size=24).to_edge(UP, buff=0.5)
+                          color=E.ACCENT, width=10.4, font_size=24, pic="quill").to_edge(UP, buff=0.5)
         eq = MathTex(r"\frac{t_i}{1 + t_i} = \frac{k}{\varepsilon_i}", font_size=44).next_to(hc, DOWN, buff=0.5)
         rows = VGroup(*[label(rf"{g}: \ demand elasticity {e:g} \ $\Rightarrow$ \ tax {100 * t:.1f}\%", font_size=22,
                               color=c) for g, e, t, c in zip(R["goods"], R["eps"], R["ramsey"], GOODS)])
@@ -81,12 +81,12 @@ class Ramsey(VoiceoverScene):
 
     def limits(self):
         cards = point_cards([
-            (r"equity", r"inelastic goods \\ are often necessities: \\ the rule taxes \\ the poor hardest", LOSS),
+            (r"equity", r"inelastic goods \\ are often necessities: \\ the rule taxes \\ the poor hardest", LOSS, "loaf"),
             (r"Diamond and Mirrlees", r"do not tax the inputs \\ firms buy from \\ each other: \ keep \\ production "
-                                      r"efficient", THEORY),
+                                      r"efficient", THEORY, "factory"),
             (r"Atkinson and Stiglitz", r"with a good income tax \\ and separable tastes, \\ tax all goods \\ alike",
-             TOP),
-            (r"in practice", r"broad value-added \\ taxes with few \\ exemptions", GAIN),
+             TOP, "shop"),
+            (r"in practice", r"broad value-added \\ taxes with few \\ exemptions", GAIN, "cart"),
         ], width=12.8, cols=4, font_size=19).move_to(DOWN * 0.1)
         head = label(r"what Ramsey's rule leaves out", font_size=28, color=E.ACCENT).to_edge(UP, buff=0.6)
         tag = published_tag(tables.RAMSEY_1927.tag, corner=DR, font_size=11)

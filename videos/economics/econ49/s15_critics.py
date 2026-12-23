@@ -122,11 +122,11 @@ class Critics(VoiceoverScene):
     def verdict(self):
         cards = point_cards([
             (r"Swiss villages", r"support for a nuclear \\ waste site fell \\ when compensation \\ was offered",
-             HOLD),
-            (r"what breaks", r"prices that change \\ meaning: \ gifts, \\ duties, \ norms", LOSS),
-            (r"what survives", r"crime, \ schools, \\ children, \ smoking: \\ prices matter, \\ measurably", GAIN),
+             HOLD, "barrel"),
+            (r"what breaks", r"prices that change \\ meaning: \ gifts, \\ duties, \ norms", LOSS, "gift"),
+            (r"what survives", r"crime, \ schools, \\ children, \ smoking: \\ prices matter, \\ measurably", GAIN, "ruler"),
             (r"the reply", r"put the motives \\ in the model, \\ and test it: \ which \\ is what economists did",
-             E.ACCENT),
+             E.ACCENT, "brain"),
         ], width=12.8, cols=4, font_size=18).move_to(DOWN * 0.2)
         head = label(r"the verdict", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.6)
         tag = published_tag(r"Frey and Oberholzer-Gee, \ AER (1997); \ Bénabou and Tirole, \ AER (2006)",

@@ -127,12 +127,12 @@ class Intermission(SoundScene):
             self.play(*[FadeOut(m) for m in (ax, zero, dots, tags, ring, year, legend, fit, verdict, intro, src,
                                              stag)], run_time=1.0)
             story = point_cards([
-                (r"Fisher", r"the interest rate is a price; \\ the Euler equation", TODAY),
-                (r"discounting", r"only exponential \\ is time consistent", LATER),
-                (r"expected utility", r"independence: \\ straight, parallel lines", EUL),
-                (r"Allais", r"1A with 2B: \\ the lines can't be parallel", FAN),
-                (r"risk aversion", r"concavity; \ certainty equivalents; \\ $\tfrac12 A\sigma^2$", UTIL),
-                (r"insurance", r"full cover at fair odds; \\ deductibles that make no sense", RISKY),
+                (r"Fisher", r"the interest rate is a price; \\ the Euler equation", TODAY, "hourglass"),
+                (r"discounting", r"only exponential \\ is time consistent", LATER, "clock"),
+                (r"expected utility", r"independence: \\ straight, parallel lines", EUL, "straight"),
+                (r"Allais", r"1A with 2B: \\ the lines can't be parallel", FAN, "two_paths"),
+                (r"risk aversion", r"concavity; \ certainty equivalents; \\ $\tfrac12 A\sigma^2$", UTIL, "umbrella"),
+                (r"insurance", r"full cover at fair odds; \\ deductibles that make no sense", RISKY, "shield_check"),
             ], width=12.6, cols=3, font_size=22).move_to(DOWN * 0.3)
             head = label(r"The story so far", font_size=40).to_edge(UP, buff=0.5)
             self.play(FadeIn(head), LaggedStart(*[FadeIn(c, shift=UP * 0.1) for c in story.cards], lag_ratio=0.6),

@@ -89,7 +89,7 @@ class Expectancy(VoiceoverScene):
         head = heading(r"From the maze to the classroom")
         hc = history_card(1968, r"Rosenthal and Jacobson, \ \emph{Pygmalion in the Classroom}", r"teachers are told "
                           r"that certain pupils, picked at random, are about to bloom", color=P.ARCHIVE, width=6.4,
-                          font_size=26).move_to([-3.55, 1.75, 0])
+                          font_size=26, pic="schoolhouse").move_to([-3.55, 1.75, 0])
         claim = wrapped_label(r"reported: \ a year later, the named children had gained more in IQ, most of all "
                               r"in the first two grades", 6.2, 27, WHITE).next_to(hc, DOWN, buff=0.35)
         claim.align_to(hc, LEFT)
@@ -201,7 +201,7 @@ class Expectancy(VoiceoverScene):
         d = load("expectancy")["demand"]
         head = heading(r"And the subject is trying to help")
         hc = history_card(1962, r"Martin Orne", r"\emph{demand characteristics}: \ the cues that tell a subject what "
-                          r"the experiment is hoping for", color=P.ARCHIVE, width=8.2, font_size=30)
+                          r"the experiment is hoping for", color=P.ARCHIVE, width=8.2, font_size=30, pic="flask")
         hc.to_edge(UP, buff=1.2)
         fig = little_person(1.2, color=P.HUMAN).move_to([-6.2, -1.2, 0])
         thought = VGroup(*[label(t, font_size=28, color=GREY_A) for t in (

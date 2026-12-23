@@ -44,11 +44,11 @@ class Practice(VoiceoverScene):
 
     def jobs(self):
         cards = point_cards([
-            (r"statistical agencies", r"productivity statistics: \\ multifactor productivity, \\ by industry", OUTPUT),
-            (r"finance ministries", r"R\&D tax credits: \\ cost, \ take-up, \ evaluation", IDEA),
+            (r"statistical agencies", r"productivity statistics: \\ multifactor productivity, \\ by industry", OUTPUT, "table"),
+            (r"finance ministries", r"R\&D tax credits: \\ cost, \ take-up, \ evaluation", IDEA, "bank_building"),
             (r"competition authorities", r"misallocation, \ market power \\ and the spread of firms' productivity",
-             WEDGE),
-            (r"firms and consultancies", r"management practices, \\ technology adoption", INST),
+             WEDGE, "scales"),
+            (r"firms and consultancies", r"management practices, \\ technology adoption", INST, "factory"),
         ], width=12.6, cols=2, font_size=22).move_to(DOWN * 0.2)
         head = label(r"who uses this", font_size=34, color=E.ACCENT).to_edge(UP, buff=0.6)
         with self.voiceover(

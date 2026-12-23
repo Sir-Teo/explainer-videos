@@ -19,11 +19,11 @@ class Berlin(VoiceoverScene):
     def history(self):
         R = load("berlin")["arsw"]
         cards = point_cards([
-            (r"1936", r"one city; \\ its business centre \\ in Mitte", WHITE),
-            (r"1961", r"the Wall: \ West Berlin \\ cut off from \\ the old centre", RENT),
-            (r"1989", r"the Wall falls; \\ the city is \\ joined again", GAIN),
+            (r"1936", r"one city; \\ its business centre \\ in Mitte", WHITE, "pin"),
+            (r"1961", r"the Wall: \ West Berlin \\ cut off from \\ the old centre", RENT, "barrier"),
+            (r"1989", r"the Wall falls; \\ the city is \\ joined again", GAIN, "!barrier"),
             (r"the data", rf"land values for \\ thousands of blocks \\ in {R['years'][0]}, {R['years'][1]} \\ and "
-                          rf"{R['years'][2]}", CITY),
+                          rf"{R['years'][2]}", CITY, "table"),
         ], width=12.8, cols=4, font_size=20).move_to(DOWN * 0.1)
         head = label(r"a city cut in two, \ and rejoined", font_size=28, color=E.ACCENT).to_edge(UP, buff=0.6)
         tag = published_tag(tables.ARSW_2015.tag, corner=DR, font_size=12)

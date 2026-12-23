@@ -137,7 +137,7 @@ class Outro(VoiceoverScene):
     def next_part(self):
         hc = history_card(1998, r"Per Krusell and Anthony Smith", r"solve an economy with a whole distribution of "
                           r"households, \ and find that its average behaves almost as if there were one",
-                          color=E.ACCENT, width=10.4, font_size=24)
+                          color=E.ACCENT, width=10.4, font_size=24, pic="house")
         nxt = VGroup(label(r"Next: \ Part 52 \ $\cdot$ \ Act X, \ The Graduate Core", font_size=30, color=GREY_B),
                      label(r"Many Agents", font_size=46),
                      label(r"what does macroeconomics get wrong by treating a country as one household?",

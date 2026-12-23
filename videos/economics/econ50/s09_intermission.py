@@ -78,15 +78,15 @@ class Intermission(SoundScene):
             self.wait(1.0)
             self.play(*[FadeOut(m) for m in (ax, grow, year, marks, spm, spm_l, src, stag)], run_time=1.0)
             story = point_cards([
-                (r"the question", r"the 2021 design, \ permanent, \ against the old credit", NEW),
+                (r"the question", r"the 2021 design, \ permanent, \ against the old credit", NEW, "?"),
                 (r"one family", rf"\${S['at0_new']:,.0f} more at no earnings; \ a tenth less reward for work"
-                 .replace(",", "{,}"), CHILD),
-                (r"the dials", r"participation 0.25 \ (0 to 0.5); \ the cost of funds; \ the MVPF", WORK),
-                (r"take-up", r"the poorest file least: \ incomplete claims save money by missing them", HOLD),
+                 .replace(",", "{,}"), CHILD, "family"),
+                (r"the dials", r"participation 0.25 \ (0 to 0.5); \ the cost of funds; \ the MVPF", WORK, "gauge_face"),
+                (r"take-up", r"the poorest file least: \ incomplete claims save money by missing them", HOLD, "clipboard"),
                 (r"the budget", rf"\${I['per_child']:,.0f} a child; \ responses add {100 * B['fe_share']:.1f}\%"
-                 .replace(",", "{,}"), BUDGET),
+                 .replace(",", "{,}"), BUDGET, "coins_up"),
                 (r"the evidence", rf"no fall in work in 2021 or in Canada; \ a model says {A['exit_share']}\% leave",
-                 EVIDENCE),
+                 EVIDENCE, "briefcase"),
             ], width=12.6, cols=3, font_size=21).move_to(DOWN * 0.3)
             head = label(r"The story so far", font_size=40).to_edge(UP, buff=0.5)
             self.play(FadeIn(head), LaggedStart(*[FadeIn(c, shift=UP * 0.1) for c in story.cards], lag_ratio=0.6),

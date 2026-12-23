@@ -23,7 +23,7 @@ class Hook(StatsScene):
                           r"had to value whole blocks of ore around them. \ Averaging the nearby samples overvalued rich blocks and "
                           r"undervalued poor ones; \ the samples were correlated with each other and with the block, \ and the "
                           r"right weights had to account for both",
-                          color=FIELDC, width=11.2, font_size=22).move_to([0, 0.9, 0])
+                          color=FIELDC, width=11.2, font_size=22, pic="gold_bar").move_to([0, 0.9, 0])
         rows = fit_rows(VGroup(
             label(r"the question: \ the value of the ground where nobody drilled", font_size=24, color=TAUC),
             label(r"the answer: \ weights from how values covary with distance", font_size=24, color=FIELDC),

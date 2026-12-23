@@ -61,12 +61,12 @@ class Practice(VoiceoverScene):
 
     def ballots(self):
         cards = point_cards([
-            (r"Australia", r"the House by instant \\ runoff since 1918", VOTE["B"]),
-            (r"Maine", r"ranked ballots from 2018, \\ after a referendum", VOTE["B"]),
-            (r"Alaska", r"top four and ranked ballots \\ from 2022; \ kept in 2024 and 2026", VOTE["B"]),
-            (r"Fargo", r"approval voting from 2020: \\ tick every candidate you accept", VOTE["E"]),
-            (r"North Dakota", r"banned approval and \\ ranked voting in 2025", CYCLE),
-            (r"Florida, \ Tennessee", r"the first state bans on \\ ranked voting, \ 2022", CYCLE),
+            (r"Australia", r"the House by instant \\ runoff since 1918", VOTE["B"], "$1,2,3$"),
+            (r"Maine", r"ranked ballots from 2018, \\ after a referendum", VOTE["B"], "ballot"),
+            (r"Alaska", r"top four and ranked ballots \\ from 2022; \ kept in 2024 and 2026", VOTE["B"], "$4$"),
+            (r"Fargo", r"approval voting from 2020: \\ tick every candidate you accept", VOTE["E"], "exam"),
+            (r"North Dakota", r"banned approval and \\ ranked voting in 2025", CYCLE, "!ballot"),
+            (r"Florida, \ Tennessee", r"the first state bans on \\ ranked voting, \ 2022", CYCLE, "!ballot"),
         ], width=12.6, cols=3, font_size=21).move_to(DOWN * 0.3)
         head = label(r"voting rules are chosen, \ and fought over", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         foot = label(r"each rule picks a different winner from the same ballots: \ chapter one, \ in politics",

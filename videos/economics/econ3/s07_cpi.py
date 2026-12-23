@@ -65,7 +65,7 @@ class CPI(VoiceoverScene):
         comps = au["components"]
         who = history_card(r"1995--96", r"the Advisory Commission to Study the Consumer Price Index",
                            r"Michael Boskin, Ellen Dulberger, Robert Gordon, Zvi Griliches, Dale Jorgenson; "
-                           r"appointed by the Senate Finance Committee", color=FISHER, width=6.0, font_size=23)
+                           r"appointed by the Senate Finance Committee", color=FISHER, width=6.0, font_size=23, pic="cart")
         who.to_corner(UL, buff=0.45)
         k = 9.2
         x0 = -5.7

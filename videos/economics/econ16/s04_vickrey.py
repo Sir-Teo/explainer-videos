@@ -15,7 +15,7 @@ class Vickrey(VoiceoverScene):
 
     def history(self):
         hc = history_card(1961, r"William Vickrey, \ Columbia University", r"``Counterspeculation, Auctions, and "
-                          r"Competitive Sealed Tenders''", color=SECOND, width=11.4, font_size=24).to_edge(UP, buff=0.45)
+                          r"Competitive Sealed Tenders''", color=SECOND, width=11.4, font_size=24, pic="envelope").to_edge(UP, buff=0.45)
         rows = VGroup(
             label(r"his question: \ how can a seller get buyers to reveal what a thing is worth to them?",
                   font_size=24),
@@ -108,7 +108,7 @@ class Vickrey(VoiceoverScene):
 
     def rare(self):
         hc = history_card(1797, r"Goethe and his publisher", r"a sealed offer, \ judged against a price Goethe "
-                          r"had left, sealed, with a go-between", color=FIRST, width=11.0, font_size=23).to_edge(UP, buff=0.4)
+                          r"had left, sealed, with a go-between", color=FIRST, width=11.0, font_size=23, pic="envelope").to_edge(UP, buff=0.4)
         rows = VGroup(
             label(r"if the offer beat Goethe's price, \ the publisher would pay Goethe's price: \ a second-price "
                   r"rule", font_size=22),

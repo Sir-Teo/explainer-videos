@@ -78,13 +78,13 @@ class Promotions(VoiceoverScene):
     def fees(self):
         cards = VGroup(
             history_card(r"\$3.99", r"prices ending in nines", r"Part 45: \ buyers read the left digit first; \ "
-                         r"a price of \$3.99 feels nearer 3 than 4", color=GREY_A, width=11.4, font_size=20),
+                         r"a price of \$3.99 feels nearer 3 than 4", color=GREY_A, width=11.4, font_size=20, pic="price_tag"),
             history_card(2021, r"Blake, \ Moshary, \ Sweeney and Tadelis, \ StubHub", r"half of buyers saw ticket "
                          r"fees only at checkout: \ they spent about a fifth more, \ and bought pricier seats",
-                         color=COST, width=11.4, font_size=20),
+                         color=COST, width=11.4, font_size=20, pic="ticket"),
             history_card(2025, r"the Federal Trade Commission's fee rule", r"in force from May: \ live-event tickets "
                          r"and short-term lodging must show the total price, \ fees included, \ up front",
-                         color=AIR, width=11.4, font_size=20),
+                         color=AIR, width=11.4, font_size=20, pic="ticket"),
         ).arrange(DOWN, buff=0.3).move_to(UP * 0.2)
         tag = published_tag(r"Blake, \ Moshary, \ Sweeney and Tadelis, \ Marketing Science 40(4) (2021); \ FTC, \ "
                             r"Rule on Unfair or Deceptive Fees (2024)", corner=DL, font_size=12)

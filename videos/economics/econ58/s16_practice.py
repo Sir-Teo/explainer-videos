@@ -15,16 +15,16 @@ class Practice(VoiceoverScene):
     def jobs(self):
         cards = point_cards([
             (r"budget offices", r"CBO and the JCT, \ the OBR, \ the CPB: \ baselines, \ scores, \ the record "
-             r"published", CBO),
+             r"published", CBO, "calculator"),
             (r"finance ministries", r"appraisal guidance, \ the Green Book's checks, \ distribution tables at each "
-             r"budget", RATE),
-            (r"regulators", r"impact assessments for every significant rule, \ reviewed centrally", BEN),
+             r"budget", RATE, "capitol"),
+            (r"regulators", r"impact assessments for every significant rule, \ reviewed centrally", BEN, "clipboard"),
             (r"development banks", r"an economic rate of return for each loan, \ and evaluation offices that "
-             r"check it later", SAFE),
+             r"check it later", SAFE, "bank_building"),
             (r"think tanks", r"the IFS, \ the Tax Policy Center, \ the Penn Wharton Budget Model: \ scores that "
-             r"check the official ones", TRAV),
+             r"check the official ones", TRAV, "book"),
             (r"consultancies", r"traffic and demand forecasts, \ business cases: \ where optimism is paid for",
-             COST),
+             COST, "toll_road"),
         ], width=12.8, cols=3, font_size=20).move_to(DOWN * 0.2)
         head = label(r"where cost-benefit analysis and scoring are done", font_size=30, color=E.ACCENT).to_edge(
             UP, buff=0.5)

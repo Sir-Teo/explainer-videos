@@ -18,7 +18,7 @@ class Counting(VoiceoverScene):
         p = tables.PETTY_1665.data
         when = history_card(r"1665", r"William Petty, physician, surveyor, member of the Royal Society",
                             r"Verbum Sapienti (``a word to the wise''): how England might pay for its war with the "
-                            r"Dutch, and pay fairly", color=POUND, width=6.6, font_size=25)
+                            r"Dutch, and pay fairly", color=POUND, width=6.6, font_size=25, pic="ship")
         when.to_edge(UP, buff=0.5).to_edge(LEFT, buff=0.6)
         people = VGroup(*[person(0.42, color=GREY_A) for _ in range(12)]).arrange_in_grid(2, 6, buff=0.14)
         times = MathTex(r"\times", font_size=48)

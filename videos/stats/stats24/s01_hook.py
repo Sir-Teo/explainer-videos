@@ -29,7 +29,7 @@ class Hook(StatsScene):
                           r"``The calculation of the dosage-mortality curve'': \ flour beetles exposed for five hours to "
                           r"carbon disulphide gas at eight concentrations. \ How lethal is each dose, \ and what dose kills "
                           r"half the beetles? \ His answer, \ the probit, \ was an early binomial generalized linear model in all but name",
-                          color=PATH, width=11.0, font_size=23).move_to([0, 1.0, 0])
+                          color=PATH, width=11.0, font_size=23, pic="bug").move_to([0, 1.0, 0])
         rows = fit_rows(VGroup(
             label(r"each beetle: \ dead or alive, \ a yes-or-no outcome", font_size=24),
             label(r"a straight line cannot be a probability", font_size=24, color=RES),

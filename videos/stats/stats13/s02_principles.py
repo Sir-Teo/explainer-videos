@@ -192,7 +192,7 @@ class Principles(StatsScene):
         hc = history_card(1884, r"Charles Sanders Peirce \ and \ Joseph Jastrow, \ Johns Hopkins",
                           r"``On small differences of sensation'': \ can a person feel a tiny change in a weight pressing on a finger? \ "
                           r"Whether each change was up or down was decided by drawing cards from a shuffled pack, \ and the "
-                          r"subject could not see it", color=S.PRIOR, width=10.4, font_size=24).move_to([0, 1.1, 0])
+                          r"subject could not see it", color=S.PRIOR, width=10.4, font_size=24, pic="weights").move_to([0, 1.1, 0])
         rows = fit_rows(VGroup(
             label(r"one of the earliest documented experiments randomized by a deliberate chance device", font_size=24),
             label(r"blinding and randomization together: \ the subject's guesses could not follow a pattern", font_size=24, color=S.PRIOR),

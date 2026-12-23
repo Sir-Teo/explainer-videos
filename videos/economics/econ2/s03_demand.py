@@ -164,9 +164,9 @@ class Demand(VoiceoverScene):
     def law(self):
         head = heading(r"The law of demand")
         items = [
-            (r"more buyers come in", r"at a lower price, \ more people's values are above it", E.DEMAND),
-            (r"each buys more", r"at a lower price, \ another cup clears the bar for each of them", ANA),
-            (r"what moves the curve", r"income, \ tastes, \ the prices of other goods: \ Parts 5 and 6", GREY_B),
+            (r"more buyers come in", r"at a lower price, \ more people's values are above it", E.DEMAND, "p4"),
+            (r"each buys more", r"at a lower price, \ another cup clears the bar for each of them", ANA, "teacup"),
+            (r"what moves the curve", r"income, \ tastes, \ the prices of other goods: \ Parts 5 and 6", GREY_B, "bell_shift"),
         ]
         pc = point_cards(items, width=12.8, cols=3, font_size=23).move_to(UP * 0.5)
         foot = label(r"the exception, \ Giffen's goods: \ rice in Hunan, \ Part 6", font_size=22, color=GREY_B)

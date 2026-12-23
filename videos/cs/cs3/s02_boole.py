@@ -31,7 +31,7 @@ class Boole(WatchScene):
     # ------------------------------------------------------------------
     def laws_of_thought(self):
         hc = history_card(1854, r"George Boole, \ Cork", r"\textit{An Investigation of the Laws of Thought}: \ logic "
-                          r"written as algebra", width=6.4, font_size=24).to_edge(UP, buff=0.5)
+                          r"written as algebra", width=6.4, font_size=24, pic=r"$\wedge\ \vee$").to_edge(UP, buff=0.5)
         rows = VGroup(*[label(t, font_size=30, color=c) for t, c in (
             (r"a variable is a statement: \ its value is $1$ (true) or $0$ (false)", GREY_A),
             (r"$x\,y$: \ both \qquad $x + y$: \ either \qquad $\bar{x}$: \ not", CODE),

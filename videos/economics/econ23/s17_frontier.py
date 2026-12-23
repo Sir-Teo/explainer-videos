@@ -87,10 +87,10 @@ class Frontier(VoiceoverScene):
 
     def open(self):
         cards = point_cards([
-            (r"which repair?", r"habits, \ long-run risk \\ or disasters, \ or all three?", RISK),
-            (r"whose discount factor?", r"households, \ intermediaries, \\ or beliefs?", SDF),
-            (r"investment and $q$", r"why investment tracks \\ cash flow more than $q$", FIRM),
-            (r"low safe rates", r"$r < g$: \ bubbles, \\ debt and secular stagnation", BILL),
+            (r"which repair?", r"habits, \ long-run risk \\ or disasters, \ or all three?", RISK, "options"),
+            (r"whose discount factor?", r"households, \ intermediaries, \\ or beliefs?", SDF, "two_paths"),
+            (r"investment and $q$", r"why investment tracks \\ cash flow more than $q$", FIRM, "two_trends"),
+            (r"low safe rates", r"$r < g$: \ bubbles, \\ debt and secular stagnation", BILL, "decay"),
         ], width=12.4, cols=2, font_size=22).move_to(DOWN * 0.2)
         head = label(r"open questions", font_size=34, color=E.ACCENT).to_edge(UP, buff=0.6)
         with self.voiceover(

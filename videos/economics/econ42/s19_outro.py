@@ -137,7 +137,7 @@ class Outro(VoiceoverScene):
     def next_part(self):
         hc = history_card(1995, r"Berry, \ Levinsohn and Pakes", r"publish a way to estimate demand for hundreds of "
                           r"differentiated products, \ and with it market power, \ without seeing anyone's costs",
-                          color=E.ACCENT, width=10.4, font_size=24)
+                          color=E.ACCENT, width=10.4, font_size=24, pic="car")
         nxt = VGroup(label(r"Next: \ Part 43 \ $\cdot$ \ Act IX, \ The Fields", font_size=30, color=GREY_B),
                      label(r"Measuring Market Power", font_size=46),
                      label(r"how do you tell whether a market is competitive \ when you cannot see anyone's costs?",

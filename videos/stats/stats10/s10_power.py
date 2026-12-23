@@ -107,7 +107,7 @@ class Power(StatsScene):
     def cohen(self):
         hc = history_card(1962, r"Jacob Cohen, \ \emph{J.\ Abnormal and Social Psychology} 65", r"surveyed a year of a leading journal: \ "
                           r"the typical study had only about an even chance of detecting a medium-sized effect", color=GREY_B, width=9.0,
-                          font_size=24).move_to([0, 1.0, 0])
+                          font_size=24, pic="gauge_face").move_to([0, 1.0, 0])
         rows = fit_rows(VGroup(
             label(r"repeated surveys decades later \ (Sedlmeier \& Gigerenzer, 1989) \ found little change", font_size=24, color=GREY_A),
             label(r"low power does more than miss effects: \ it distorts the ones it finds", font_size=28, color=OBS),

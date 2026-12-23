@@ -18,7 +18,7 @@ class Lucas(VoiceoverScene):
     def tree(self):
         rows = VGroup(
             history_card(1978, r"Robert Lucas", r"\emph{Asset Prices in an Exchange Economy}, \ Econometrica",
-                         color=STOCK, width=10.6, font_size=22),
+                         color=STOCK, width=10.6, font_size=22, pic="loaf"),
             label(r"an economy of identical households and fruit trees; \ the fruit cannot be stored", font_size=24,
                   color=GREY_A),
             label(r"so in equilibrium everyone eats the fruit: \ consumption equals dividends", font_size=24,

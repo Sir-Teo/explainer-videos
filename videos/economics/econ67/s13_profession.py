@@ -59,13 +59,13 @@ class Profession(VoiceoverScene):
     def top_five(self):
         cards = point_cards([
             (r"the top five", r"the AER, \ Econometrica, \ the JPE, \ the QJE and the Review of Economic Studies: \ "
-             r"publication there drives hiring and tenure", PUB),
+             r"publication there drives hiring and tenure", PUB, "trophy"),
             (r"Heckman and Moktan", r"top-five papers raise the rate of tenure in leading departments, \ even "
-             r"holding other measures of a record's quality fixed", FAIL),
+             r"holding other measures of a record's quality fixed", FAIL, "steps"),
             (r"the cost", r"many of the most cited papers appear elsewhere; \ the screen rewards fitting five "
-             r"editors' tastes, \ and slows careers", STATE),
+             r"editors' tastes, \ and slows careers", STATE, "bookshelf"),
             (r"the selection", r"a filter on significance and on taste: \ chapters one to five, \ seen from the "
-             r"inside", FIRST),
+             r"inside", FIRST, "sieve"),
         ], width=12.6, cols=2, font_size=19).move_to(DOWN * 0.2)
         head = label(r"who decides what is published", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         tag = published_tag(r"Heckman and Moktan, \ \emph{JEL} 58(2) (2020)", corner=DL, font_size=12)

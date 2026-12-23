@@ -83,17 +83,17 @@ class Intermission(SoundScene):
             self.play(*[FadeOut(m) for m in (ax, lines, ends, yr, kline, klab, src, stag)], run_time=1.0)
             P = G["paths"]
             story = point_cards([
-                (r"Keynes", r"four to eight times richer: \ right; \ fifteen hours a week: \ not close", GDP),
+                (r"Keynes", r"four to eight times richer: \ right; \ fifteen hours a week: \ not close", GDP, "hourglass"),
                 (r"Play it", rf"automate 90\% of research: \ a boom to {100 * P['0.90']['peak']:.0f}\% growth, "
-                 r"\ then back; \ automate all: \ explosion", IDEA),
+                 r"\ then back; \ automate all: \ explosion", IDEA, "controller"),
                 (r"the task model", rf"automation: \ displacement against productivity; \ new tasks restore "
-                 rf"labour's share to {100 * T['new_tasks']['labour_share'][-1]:.0f}\%", WORK),
+                 rf"labour's share to {100 * T['new_tasks']['labour_share'][-1]:.0f}\%", WORK, "gear"),
                 (r"the J-curve", rf"measured productivity falls {100 * (1 - J['low']):.0f}\% before it rises: "
-                 r"\ the intangible investment is unseen", NEWT),
+                 r"\ the intangible investment is unseen", NEWT, "hockey"),
                 (r"the experiments", rf"+{100 * D['est']:.0f}\% on the support desk, \ +"
-                 rf"{100 * D['fifths'][0]['est']:.0f}\% for the least skilled", TEXT),
+                 rf"{100 * D['fifths'][0]['est']:.0f}\% for the least skilled", TEXT, "headset"),
                 (r"the aggregates", rf"Acemoglu's arithmetic: \ {100 * H['rows'][0]['tfp']:.2f}\% more TFP in "
-                 r"ten years", MACH),
+                 r"ten years", MACH, "calculator"),
             ], width=12.6, cols=3, font_size=19).move_to(DOWN * 0.3)
             head = label(r"The story so far", font_size=40).to_edge(UP, buff=0.5)
             self.play(FadeIn(head), LaggedStart(*[FadeIn(c, shift=UP * 0.1) for c in story.cards], lag_ratio=0.6),

@@ -24,7 +24,7 @@ class Hook(StatsScene):
                           r"evacuations of the sick, \ against the reigning theory of miasma, \ bad air. \ South of the "
                           r"Thames two companies supplied water: \ one drew it below the city's sewer outfalls, \ the other "
                           r"had moved its intake upstream two years before",
-                          color=Y1C, width=11.2, font_size=22).move_to([0, 0.9, 0])
+                          color=Y1C, width=11.2, font_size=22, pic="water_pump").move_to([0, 0.9, 0])
         rows = fit_rows(VGroup(
             label(r"Southwark \& Vauxhall: \ the Thames at Battersea, \ downstream of the sewers", font_size=24, color=Y1C),
             label(r"Lambeth: \ since 1852, \ the Thames at Thames Ditton, \ above the tide and the sewage", font_size=24, color=Y0C),

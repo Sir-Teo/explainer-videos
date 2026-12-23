@@ -38,7 +38,7 @@ class Online(StatsScene):
     def bing(self):
         hc = history_card(2012, r"Bing, \ Microsoft's search engine", r"an engineer's idea, \ shelved for months as low priority: \ "
                           r"show more of each ad's text in its headline. \ A two-week online experiment: \ revenue up 12\%, \ worth over "
-                          r"\$100 million a year in the United States", color=S.ALT, width=10.6, font_size=22).move_to([0, 1.4, 0])
+                          r"\$100 million a year in the United States", color=S.ALT, width=10.6, font_size=22, pic="search_page").move_to([0, 1.4, 0])
         rows = fit_rows(VGroup(
             label(r"told by Kohavi, \ Tang \& Xu, \ \emph{Trustworthy Online Controlled Experiments} (2020)", font_size=22, color=GREY_A),
             label(r"most ideas, \ tested, \ do nothing or harm: \ the experiment is the only judge", font_size=24),

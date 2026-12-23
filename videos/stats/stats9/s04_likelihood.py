@@ -42,10 +42,10 @@ class Likelihood(StatsScene):
     def fisher(self):
         h1 = history_card(1912, r"R. A. Fisher, \ a Cambridge undergraduate", r"``On an absolute criterion for fitting frequency "
                           r"curves'': \ choose the curve that makes the observed sample most probable", color=LIK, width=6.0,
-                          font_size=22).move_to([-3.3, 1.0, 0])
+                          font_size=22, pic="likelihood").move_to([-3.3, 1.0, 0])
         h2 = history_card(1922, r"R. A. Fisher, \ Rothamsted", r"``On the mathematical foundations of theoretical statistics'': \ "
                           r"names consistency, \ efficiency \ and sufficiency, \ and argues the method is the best possible",
-                          color=LIK, width=6.0, font_size=22).move_to([3.3, 1.0, 0])
+                          color=LIK, width=6.0, font_size=22, pic="field").move_to([3.3, 1.0, 0])
         rows = fit_rows(VGroup(
             label(r"forerunners: \ Daniel Bernoulli (1778), \ Lambert, \ and Gauss (1809), \ who derived the normal curve from it",
                   font_size=24, color=GREY_A),

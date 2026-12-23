@@ -19,13 +19,13 @@ class Fairness(VoiceoverScene):
         cards = VGroup(
             history_card(2016, r"Broward County, \ Florida", r"ProPublica studies a commercial risk score for more "
                          r"than 10,000 defendants: \ Black defendants who did not reoffend were labelled higher risk "
-                         r"45\% of the time, \ white defendants 23\%", color=GROUPB, width=11.2, font_size=21),
+                         r"45\% of the time, \ white defendants 23\%", color=GROUPB, width=11.2, font_size=21, pic="gavel"),
             history_card(r"the reply", r"the same score, \ read another way", r"at each score, \ Black and white "
                          r"defendants reoffended at about the same rate: \ the score was calibrated for both",
-                         color=GROUPA, width=11.2, font_size=21),
+                         color=GROUPA, width=11.2, font_size=21, pic="ruler"),
             history_card(r"both true", r"and both cannot be fixed at once", r"when two groups reoffend at different "
                          r"rates, \ a calibrated score must make different kinds of error for each", color=E.ACCENT,
-                         width=11.2, font_size=21),
+                         width=11.2, font_size=21, pic="scales"),
         ).arrange(DOWN, buff=0.35).move_to(UP * 0.2)
         tag = published_tag(r"Angwin, \ Larson, \ Mattu and Kirchner, \ ProPublica (2016)", corner=DL, font_size=12)
         with self.voiceover(

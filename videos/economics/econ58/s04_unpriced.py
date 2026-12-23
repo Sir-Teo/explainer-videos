@@ -68,7 +68,7 @@ class Unpriced(VoiceoverScene):
                          font_size=12)
         rosen = history_card(1974, r"Sherwin Rosen", r"`Hedonic prices and implicit markets': \ the price of a "
                              r"house is the sum of the prices of what comes with it", color=SAFE, width=6.0,
-                             font_size=19).move_to(ax.get_center())
+                             font_size=19, pic="house").move_to(ax.get_center())
         with self.voiceover(
             "Quiet has no market, but houses do, and a house comes with its noise. Sherwin Rosen's hedonic method, "
             "from 1974, reads the price of a characteristic from the prices of the things that carry it. <bookmark "
@@ -121,7 +121,7 @@ class Unpriced(VoiceoverScene):
         tag = island_tag(r"the Island: \ visits to its beach", corner=DR, font_size=12)
         hot = history_card(1947, r"Harold Hotelling, \ to the National Park Service", r"the cost of the journey "
                            r"can stand in for the price of a park", color=BEN, width=6.0,
-                           font_size=19).move_to(ax.get_center())
+                           font_size=19, pic="car").move_to(ax.get_center())
         with self.voiceover(
             "A beach has no entry price either, but getting there does. In 1947 Harold Hotelling suggested to the "
             "National Park Service that the cost of the journey could stand in for a price, and Marion Clawson made "
@@ -163,13 +163,13 @@ class Unpriced(VoiceoverScene):
                             color=GREY_B)).next_to(ax, UP, buff=0.15)
         hc = history_card(1989, r"the \emph{Exxon Valdez}", r"a national survey for Alaska put Americans' willingness "
                           r"to pay to prevent another such spill at about \$3 billion; \ Exxon's experts "
-                          r"attacked the method", color=NOISE, width=6.0, font_size=19)
+                          r"attacked the method", color=NOISE, width=6.0, font_size=19, pic="barrel")
         noaa = history_card(1993, r"the NOAA panel \ (Arrow, \ Solow and others)", r"careful surveys can be a "
                             r"starting point, \ with a referendum format \ and a test that more is worth more",
-                            color=BEN, width=6.0, font_size=19)
+                            color=BEN, width=6.0, font_size=19, pic="speech")
         dh = history_card(1994, r"Diamond and Hausman", r"`is some number better than no number?' \ No: \ answers "
                           r"that ignore scope measure a warm glow, \ not a value", color=COST, width=6.0,
-                          font_size=19)
+                          font_size=19, pic="!clipboard")
         VGroup(hc, noaa, dh).arrange(DOWN, buff=0.25).to_edge(RIGHT, buff=0.35)
         tag = published_tag(tables.STATED_58.tag, corner=DL, font_size=12)
         with self.voiceover(

@@ -29,7 +29,7 @@ class VAR(VoiceoverScene):
         tag = published_tag(r"Sims, \ Econometrica 48(1) (1980)", corner=DR, font_size=12)
         hc = history_card(1980, r"Christopher Sims", r"``Macroeconomics and reality'': \ let every variable depend "
                           r"on the past of all, \ and impose only what you must", color=DATA, width=10.0,
-                          font_size=24).move_to(UP * 0.4)
+                          font_size=24, pic="wave").move_to(UP * 0.4)
         with self.voiceover(
             "In 1980 Christopher Sims proposed that macroeconomists stop imposing restrictions they could not "
             "defend. <bookmark mark='a'/> Let each variable, here output growth, inflation and the policy rate, "

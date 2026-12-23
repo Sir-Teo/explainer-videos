@@ -76,17 +76,17 @@ class Intermission(SoundScene):
             r3 = [r for r in D["rows"] if r["sigma"] == 3.0][0]
             story = point_cards([
                 (r"dispersion", rf"survivors' 90/10 productivity ratio {r3['ratio_90_10']:.2f}; \ less where buyers "
-                 r"switch easily", PLANT),
+                 r"switch easily", PLANT, "bars_two"),
                 (r"Play it", rf"recording defects returns {Pr['rows']['record and act on defects']['per_dollar']:.1f} "
-                 r"per dollar; \ the loom loses money", MGR),
+                 r"per dollar; \ the loom loses money", MGR, "controller"),
                 (r"the experiment", rf"+{100 * X['first_est']:.0f}\% on the Island, \ +17\% in Mumbai: \ the owners "
-                 r"did not know", TREAT),
+                 r"did not know", TREAT, "tshirt"),
                 (r"piece rates", rf"+{100 * Pc['gain_total']:.0f}\% output per worker, \ about half from who "
-                 r"joins", WORK),
+                 r"joins", WORK, "gear"),
                 (r"executive pay", rf"pay $\propto$ size$^{{1/3}}$ across firms; \ all firms six times larger, \ pay "
-                 rf"{C['ratio_after_sixfold']:.0f} times", CEO),
+                 rf"{C['ratio_after_sixfold']:.0f} times", CEO, "city"),
                 (r"capital structure", rf"the trade-off's best about {100 * T['best']:.0f}\% debt; \ firms borrow "
-                 r"less, \ the pecking order", FIN),
+                 r"less, \ the pecking order", FIN, "scales"),
             ], width=12.6, cols=3, font_size=19).move_to(DOWN * 0.3)
             head = label(r"The story so far", font_size=40).to_edge(UP, buff=0.5)
             self.play(FadeIn(head), LaggedStart(*[FadeIn(c, shift=UP * 0.1) for c in story.cards], lag_ratio=0.6),

@@ -31,7 +31,7 @@ class Scales(VoiceoverScene):
     def rule(self):
         d = archive.STEVENS_1946.data
         hc = history_card(1946, r"S. S. Stevens, Harvard", r"measurement is ``the assignment of numerals to objects "
-                          r"or events according to rules''", color=P.ARCHIVE, width=8.6, font_size=26)
+                          r"or events according to rules''", color=P.ARCHIVE, width=8.6, font_size=26, pic="ruler")
         hc.to_edge(UP, buff=0.35)
         cols = [-6.7, -4.85, -1.75, 1.45, 4.45]
         heads = VGroup(*[label(t, font_size=24, color=GREY_B).move_to([x, 1.25, 0], aligned_edge=LEFT) for x, t in zip(

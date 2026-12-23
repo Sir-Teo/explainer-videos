@@ -48,7 +48,7 @@ class Hook(VoiceoverScene):
     def bridge(self):
         hc = history_card(1844, r"Jules Dupuit, \ an engineer of the Ponts et Chauss\'ees", r"``On the measurement of "
                           r"the utility of public works'': \ what a bridge is worth to those who cross it is more than "
-                          r"what they pay to cross", color=E.ACCENT, width=11.4, font_size=24).to_edge(UP, buff=0.5)
+                          r"what they pay to cross", color=E.ACCENT, width=11.4, font_size=24, pic="bridge").to_edge(UP, buff=0.5)
         deck = Line(LEFT * 4.5, RIGHT * 4.5, color=GREY_B, stroke_width=6).shift(DOWN * 1.2)
         arches = VGroup(*[ArcBetweenPoints(LEFT * 4.5 + RIGHT * 3 * k + DOWN * 1.2, LEFT * 1.5 + RIGHT * 3 * k +
                                            DOWN * 1.2, angle=-PI * 0.6, color=GREY_B, stroke_width=4) for k in range(3)])
@@ -93,7 +93,7 @@ class Hook(VoiceoverScene):
         hc = history_card(1849, r"Dupuit, \ on tolls and railway fares", r"the railway companies leave third-class "
                           r"carriages open and the benches bare, \ he argued, \ not to save the cost of a roof, \ but to "
                           r"keep passengers who could pay for second class from travelling third", color=HOLD, width=11.6,
-                          font_size=23).to_edge(DOWN, buff=0.5)
+                          font_size=23, pic="railcar").to_edge(DOWN, buff=0.5)
         note_ = label(r"Dupuit's argument, \ paraphrased", font_size=16, color=GREY_B).next_to(hc, UP, buff=0.1
                                                                                               ).align_to(hc, RIGHT)
         with self.voiceover(
@@ -116,12 +116,12 @@ class Hook(VoiceoverScene):
 
     def today(self):
         rows = point_cards([
-            (r"fare classes", r"the cheapest seat with no bag \\ and no choice of seat", DEM),
-            (r"software tiers", r"the same program, \\ features switched off", MR),
-            (r"discounts", r"students, \ pensioners, \\ coupons, \ early birds", CS),
-            (r"subscriptions", r"a fee to join, \\ a price per use", PROFIT),
-            (r"bundles", r"channels, \ albums, \\ suites of programs", STUD),
-            (r"personal prices", r"a price for you, \\ from your data", DWL),
+            (r"fare classes", r"the cheapest seat with no bag \\ and no choice of seat", DEM, "plane"),
+            (r"software tiers", r"the same program, \\ features switched off", MR, "laptop"),
+            (r"discounts", r"students, \ pensioners, \\ coupons, \ early birds", CS, "mortarboard"),
+            (r"subscriptions", r"a fee to join, \\ a price per use", PROFIT, "calendar"),
+            (r"bundles", r"channels, \ albums, \\ suites of programs", STUD, "tv"),
+            (r"personal prices", r"a price for you, \\ from your data", DWL, "phone"),
         ], width=12.6, cols=3, font_size=22).move_to(DOWN * 0.3)
         head = label(r"Dupuit's carriages, \ everywhere", font_size=34, color=E.ACCENT).to_edge(UP, buff=0.5)
         with self.voiceover(

@@ -18,7 +18,7 @@ class Law(VoiceoverScene):
                             r"\ldots\ the stock or \ldots\ the assets of another \ldots\ where in any line of "
                             r"commerce \ldots\ in any section of the country, \ the effect of such acquisition "
                             r"\textbf{may be substantially to lessen competition, \ or to tend to create a "
-                            r"monopoly}", color=GOV, width=11.8, font_size=23).to_edge(UP, buff=0.5)
+                            r"monopoly}", color=GOV, width=11.8, font_size=23, pic="gavel").to_edge(UP, buff=0.5)
         words = VGroup(
             label(r"`may be': \ a prediction, \ made before the harm", font_size=23, color=SIM),
             label(r"`line of commerce': \ a product market", font_size=23, color=ALDER),
@@ -81,16 +81,16 @@ class Law(VoiceoverScene):
     def burden(self):
         cards = point_cards([
             (r"1. \ the plaintiff's case", r"a market, \ shares in it, \ and a big enough rise in concentration: "
-             r"\ harm is presumed", GOV),
+             r"\ harm is presumed", GOV, "briefcase"),
             (r"2. \ the defence's rebuttal", r"entry is easy, \ the shares mislead, \ the savings are real, \ the "
-             r"target was failing", DEF),
+             r"target was failing", DEF, "shield_check"),
             (r"3. \ the ultimate burden", r"stays with the plaintiff: \ will this merger, \ more likely than not, "
-             r"\ lessen competition substantially?", E.ACCENT),
+             r"\ lessen competition substantially?", E.ACCENT, "gavel"),
         ], width=12.6, cols=3, font_size=21).move_to(DOWN * 0.1)
         head = label(r"who must prove what", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         pnb = history_card(1963, r"United States v. Philadelphia National Bank", r"a merger giving one firm "
                            r"\textbf{30\%} of a market, \ with a significant rise in concentration, \ is presumed "
-                           r"unlawful", color=GOV, width=9.6, font_size=20).to_edge(DOWN, buff=0.45)
+                           r"unlawful", color=GOV, width=9.6, font_size=20, pic="bank_building").to_edge(DOWN, buff=0.45)
         tag = published_tag(r"374 U.S. 321 (1963); \ United States v. Baker Hughes, 908 F.2d 981 (D.C. Cir. 1990)",
                             corner=DL, font_size=12)
         with self.voiceover(

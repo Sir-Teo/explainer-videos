@@ -132,7 +132,7 @@ class Outro(VoiceoverScene):
     def next_part(self):
         hc = history_card(2004, r"Bils and Klenow", r"they open the price collectors' records behind the consumer "
                           r"price index and count how often each price changes", color=E.ACCENT, width=10.4,
-                          font_size=24)
+                          font_size=24, pic="cart")
         nxt = VGroup(label(r"Next: \ Part 30 \ $\cdot$ \ Act VI, \ Money and the Cycle", font_size=30, color=GREY_B),
                      label(r"Sticky Prices", font_size=46),
                      label(r"why does money move the real economy?", font_size=26, color=E.ACCENT)).arrange(

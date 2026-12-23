@@ -36,7 +36,7 @@ class Hook(StatsScene):
                           r"measures 1,000 shore crabs from the Bay of Naples: \ among other things, \ the breadth of the "
                           r"``forehead'' as a fraction of body length. \ The histogram is lopsided. \ Two races of crab, \ "
                           r"perhaps, \ one evolving away from the other?",
-                          color=CRAB2, width=11.0, font_size=23).move_to([0, 1.0, 0])
+                          color=CRAB2, width=11.0, font_size=23, pic="crab").move_to([0, 1.0, 0])
         rows = fit_rows(VGroup(
             label(r"he asks Karl Pearson: \ is this two normal curves added together?", font_size=24),
             label(r"five unknowns: \ the mix, \ two means, \ two spreads", font_size=24, color=GREY_A),
@@ -96,7 +96,7 @@ class Hook(StatsScene):
         hc = history_card(1894, r"Karl Pearson, \ \emph{Phil. Trans.}",
                           r"match the mixture's first five moments to the data's: \ five equations, \ five unknowns. \ "
                           r"Eliminating four of them leaves a polynomial of degree nine \ (a ``nonic''), \ solved by hand",
-                          color=PATH, width=11.0, font_size=23).move_to([0, 1.2, 0])
+                          color=PATH, width=11.0, font_size=23, pic="two_humps").move_to([0, 1.2, 0])
         rows = fit_rows(VGroup(
             label(r"the method of moments, \ at its most heroic", font_size=24),
             label(r"the nonic had more than one usable root", font_size=24, color=RES),

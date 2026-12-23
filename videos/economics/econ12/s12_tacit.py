@@ -74,7 +74,7 @@ class Tacit(VoiceoverScene):
     def airlines(self):
         hc = history_card(1992, r"United States v.\ Airline Tariff Publishing Company", r"eight airlines and the fare "
                           r"database they owned: \ fares posted to start weeks ahead, \\ withdrawn or matched before "
-                          r"anyone could buy them", color=LEADER, width=11.6, font_size=24).to_edge(UP, buff=0.45)
+                          r"anyone could buy them", color=LEADER, width=11.6, font_size=24, pic="plane").to_edge(UP, buff=0.45)
         rows = VGroup(
             label(r"the Justice Department: \ the airlines used first and last ticket dates and fare footnotes \\ "
                   r"to negotiate the end of each other's discounts", font_size=23),

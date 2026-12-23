@@ -92,12 +92,12 @@ class Reproduce(VoiceoverScene):
 
     def package(self):
         cards = point_cards([
-            (r"the data", r"raw files, \ where each came from, \ its licence, \ the date it was taken", DATA),
-            (r"the code", r"one command from the raw data to every table and figure", EGM),
-            (r"the environment", r"the versions of the language and its libraries", VFI),
-            (r"the numbers", r"seeds, \ tolerances, \ grids, \ and their reports", POLICY),
-            (r"the tests", r"known answers the code must reproduce", PROJ),
-            (r"the README", r"what to run, \ in what order, \ and how long it takes", WHITE),
+            (r"the data", r"raw files, \ where each came from, \ its licence, \ the date it was taken", DATA, "folder"),
+            (r"the code", r"one command from the raw data to every table and figure", EGM, "code_page"),
+            (r"the environment", r"the versions of the language and its libraries", VFI, "laptop"),
+            (r"the numbers", r"seeds, \ tolerances, \ grids, \ and their reports", POLICY, "dice"),
+            (r"the tests", r"known answers the code must reproduce", PROJ, "clipboard"),
+            (r"the README", r"what to run, \ in what order, \ and how long it takes", WHITE, "book"),
         ], width=12.6, cols=3, font_size=20).move_to(DOWN * 0.2)
         head = label(r"a replication package", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.6)
         with self.voiceover(

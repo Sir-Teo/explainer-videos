@@ -216,7 +216,7 @@ class Friday(VoiceoverScene):
         r = load("ricardo")["ricardo"]
         eng, por = r["england"], r["portugal"]
         hc = history_card(1817, r"David Ricardo, \emph{On the Principles of Political Economy and Taxation}",
-                          r"chapter 7, \ ``On Foreign Trade''", color=E.ACCENT, width=7.4, font_size=26)
+                          r"chapter 7, \ ``On Foreign Trade''", color=E.ACCENT, width=7.4, font_size=26, pic="ship")
         hc.to_edge(UP, buff=0.4)
         tab = grid_table([r"", r"cloth", r"wine"],
                          [[r"England", rf"{eng['cloth']}", rf"{eng['wine']}"],

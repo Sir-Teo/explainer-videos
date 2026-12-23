@@ -42,7 +42,7 @@ class Prosecutor(StatsScene):
         d = load("clark")
         hc = history_card(1999, r"\emph{R v Clark}, \ Chester Crown Court", r"Sally Clark, a solicitor, was tried "
                           r"for the murder of her two baby sons, \ who had died suddenly in 1996 and 1998. \ She was "
-                          r"convicted in November 1999.", color=S.MUSEUM, width=6.6, font_size=24).move_to([-3.2, 1.3, 0])
+                          r"convicted in November 1999.", color=S.MUSEUM, width=6.6, font_size=24, pic="gavel").move_to([-3.2, 1.3, 0])
         testimony = VGroup(
             label(r"expert testimony for the prosecution:", font_size=26, color=GREY_A),
             MathTex(r"P(\text{one cot death}) \approx \dfrac{1}{8{,}543}", font_size=34),

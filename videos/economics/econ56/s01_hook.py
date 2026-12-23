@@ -78,14 +78,14 @@ class Hook(VoiceoverScene):
         cards = VGroup(
             history_card(1947, r"Paul Samuelson", r"\emph{Foundations of Economic Analysis}: \ economics as "
                          r"maximization and equilibrium, \ worked in mathematics", color=MICRO, width=6.1,
-                         font_size=20),
+                         font_size=20, pic="book"),
             history_card(1995, r"Mas-Colell, \ Whinston and Green", r"\emph{Microeconomic Theory}: \ the core's "
-                         r"micro book for a generation", color=MICRO, width=6.1, font_size=20),
+                         r"micro book for a generation", color=MICRO, width=6.1, font_size=20, pic="book"),
             history_card(2000, r"Ljungqvist and Sargent; \ Hayashi", r"\emph{Recursive Macroeconomic Theory} and "
                          r"\emph{Econometrics}: \ dynamic programming and GMM as the common language", color=MACRO,
-                         width=6.1, font_size=20),
+                         width=6.1, font_size=20, pic="book"),
             history_card(2008, r"Jordi Gal\'i", r"\emph{Monetary Policy, Inflation, and the Business Cycle}: \ the "
-                         r"three-equation model as a core topic", color=MACRO, width=6.1, font_size=20),
+                         r"three-equation model as a core topic", color=MACRO, width=6.1, font_size=20, pic="book"),
         )
         cards.arrange_in_grid(2, 2, buff=(0.4, 0.4)).move_to(DOWN * 0.2)
         head = label(r"where the core came from", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)

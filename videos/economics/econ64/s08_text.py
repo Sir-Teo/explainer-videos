@@ -24,9 +24,9 @@ class Text(VoiceoverScene):
             steps.width = 13.0
         cards = point_cards([
             (r"text", r"policy uncertainty from newspapers \ (Part 57), \ central banks' tone, \ firms' risks from "
-             r"their filings, \ slant from politicians' words", TEXT),
+             r"their filings, \ slant from politicians' words", TEXT, "newspaper"),
             (r"images", r"satellite pictures of roofs, \ roads and fields predict village consumption in five African "
-             r"countries, \ explaining up to three quarters of its variation \ (Jean et al.)", ALGO),
+             r"countries, \ explaining up to three quarters of its variation \ (Jean et al.)", ALGO, "satellite"),
         ], cols=2, width=12.8, font_size=20).next_to(steps, DOWN, buff=0.7)
         tag = published_tag(r"Gentzkow, \ Kelly and Taddy, \ JEL 57(3) (2019); \ Jean et al., \ Science 353(6301) "
                             r"(2016)", corner=DL, font_size=12)

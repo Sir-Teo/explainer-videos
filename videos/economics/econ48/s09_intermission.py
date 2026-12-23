@@ -86,16 +86,16 @@ class Intermission(SoundScene):
             O = D["opt"]
             story = point_cards([
                 (r"the bet", rf"Simon won 1980--90: \ {100 * M['bundle_8090']:+.0f}\%; \ Ehrlich wins \ "
-                             rf"{100 * B['ehrlich_share']:.0f}\% of decades".replace("-", "{-}"), METAL),
-                (r"Hotelling", r"the scarcity rent \ rises at the rate \ of interest; \ prices need not", METAL),
+                             rf"{100 * B['ehrlich_share']:.0f}\% of decades".replace("-", "{-}"), METAL, "deal"),
+                (r"Hotelling", r"the scarcity rent \ rises at the rate \ of interest; \ prices need not", METAL, "hourglass"),
                 (r"the fishery", rf"open access: \ stock {Fi['open_end']:.1f}; \ a quota: \ {Fi['quota_end']:.1f}",
-                 FISH),
+                 FISH, "sailboat"),
                 (r"the climate", rf"four equations \ fitted: \ {C['decade_model']:.2f}\textdegree \ against "
-                                 rf"{C['decade_obs']:.2f}\textdegree", HEAT),
+                                 rf"{C['decade_obs']:.2f}\textdegree", HEAT, "thermometer"),
                 (r"the model", rf"optimal: \ {O['T2100']:.1f}\textdegree \ in 2100; \ \${O['price2050']:.0f} \ "
-                               r"a tonne in 2050", OPT),
+                               r"a tonne in 2050", OPT, "gauge_face"),
                 (r"the discount rate", rf"\${S['by_rate'][2]:.0f} \ at 2\%, \ \${S['by_rate'][8]:.0f} \ at 5\%",
-                 STERN),
+                 STERN, "clock"),
             ], width=12.6, cols=3, font_size=21).move_to(DOWN * 0.3)
             head = label(r"The story so far", font_size=40).to_edge(UP, buff=0.5)
             self.play(FadeIn(head), LaggedStart(*[FadeIn(c, shift=UP * 0.1) for c in story.cards], lag_ratio=0.6),

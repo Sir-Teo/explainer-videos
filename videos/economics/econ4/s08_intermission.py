@@ -110,12 +110,12 @@ class Intermission(SoundScene):
             self.play(*[FadeOut(m) for m in (frame, bframe, dots, bars, tag, stag, verdict, cap)],
                       counter.animate.set_opacity(0.0), run_time=1.0)
             story = point_cards([
-                (r"one cloud, two curves", r"prices and quantities trace \\ whichever curve moved less", OLSC),
-                (r"the instrument", r"something that moves one curve \\ and not the other", IVC),
-                (r"identification", r"what the data could reveal \\ even with infinite data", E.ACCENT),
-                (r"omitted variables", r"ability raises school and pay: \\ the line overstates", "#F2B84B"),
-                (r"selection", r"trainees differ before \\ the training starts", NONEXP),
-                (r"LaLonde's test", r"the methods missed the experiment, \\ and could not tell", EXP),
+                (r"one cloud, two curves", r"prices and quantities trace \\ whichever curve moved less", OLSC, "scatter"),
+                (r"the instrument", r"something that moves one curve \\ and not the other", IVC, "lever"),
+                (r"identification", r"what the data could reveal \\ even with infinite data", E.ACCENT, "?"),
+                (r"omitted variables", r"ability raises school and pay: \\ the line overstates", "#F2B84B", "eye_crossed"),
+                (r"selection", r"trainees differ before \\ the training starts", NONEXP, "separator"),
+                (r"LaLonde's test", r"the methods missed the experiment, \\ and could not tell", EXP, "exam"),
             ], width=12.6, cols=3, font_size=22).move_to(DOWN * 0.3)
             head = label(r"The story so far", font_size=40).to_edge(UP, buff=0.5)
             nxt = label(r"next: \ the lotteries the world runs anyway, \ experiments, \ and Lucas", font_size=22,

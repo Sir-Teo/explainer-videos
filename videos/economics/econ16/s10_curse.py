@@ -21,7 +21,7 @@ class Curse(VoiceoverScene):
     def oil(self):
         hc = history_card(1971, r"three engineers at Atlantic Richfield", r"``Competitive Bidding in High-Risk "
                           r"Situations'', \ on the Gulf of Mexico's oil leases", color=CURSE, width=11.6,
-                          font_size=24).to_edge(UP, buff=0.45)
+                          font_size=24, pic="barrel").to_edge(UP, buff=0.45)
         rows = VGroup(
             label(r"the oil under a tract is worth much the same to every company: \ a common value", font_size=24),
             label(r"each company's geologists estimate it, \ with error, \ but without bias", font_size=24),

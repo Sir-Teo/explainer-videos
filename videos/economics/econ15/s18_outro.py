@@ -131,7 +131,7 @@ class Outro(VoiceoverScene):
     def next_part(self):
         hc = history_card(2000, r"London, \ March and April", r"five licences for the airwaves, \ sold in an auction "
                           r"designed by game theorists: \\ 150 rounds, \ \pounds22.5 billion", color=E.ACCENT, width=10.4,
-                          font_size=24)
+                          font_size=24, pic="cell_tower")
         nxt = VGroup(label(r"Next: \ Part 16 \ $\cdot$ \ Act IV, \ Failure and Design", font_size=30, color=GREY_B),
                      label(r"Auctions", font_size=46),
                      label(r"how should something be sold \ when nobody knows what it is worth to the buyers?",

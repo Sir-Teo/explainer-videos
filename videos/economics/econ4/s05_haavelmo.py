@@ -16,12 +16,12 @@ class Haavelmo(VoiceoverScene):
     def probability(self):
         who = history_card(r"1944", r"Trygve Haavelmo, \emph{The Probability Approach in Econometrics}",
                            r"economic data come from a system of equations with random shocks; ask first which of "
-                           r"its parameters the data could ever reveal", color=E.ACCENT, width=7.6, font_size=25)
+                           r"its parameters the data could ever reveal", color=E.ACCENT, width=7.6, font_size=25, pic="dice")
         who.to_corner(UL, buff=0.5)
         cowles = history_card(r"1940s--50s", r"the Cowles Commission, Chicago",
                               r"Koopmans, Marschak, Klein and others: \ systems of equations, \ the rules of "
                               r"identification, \ early models of whole economies", color=E.WORLD, width=7.0,
-                              font_size=23)
+                              font_size=23, pic="scissors")
         cowles.to_corner(DR, buff=0.5).shift(UP * 0.4)
         nobel = label(r"Nobel prize: \ Haavelmo, 1989", font_size=26, color=E.ACCENT).to_corner(DL, buff=0.6)
         chain = flow_chain([(r"a system of equations with random shocks", E.ACCENT), (r"the data we see", GREY_A),

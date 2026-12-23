@@ -76,7 +76,7 @@ class Simultaneous(StatsScene):
 
     def scheffe(self):
         hc = history_card(1953, r"Henry Scheff\'e, \ \emph{Biometrika} 40", r"intervals for \emph{every} contrast among $k$ means at once, \ "
-                          r"including ones chosen after looking at the data; \ independent normal errors, common variance", color=OBS, width=8.4, font_size=24).move_to([0, 1.6, 0])
+                          r"including ones chosen after looking at the data; \ independent normal errors, common variance", color=OBS, width=8.4, font_size=24, pic="intervals").move_to([0, 1.6, 0])
         rows = fit_rows(VGroup(
             MathTex(r"\sum_j c_j\bar x_j \pm \sqrt{(k - 1)\,F_{k-1,\,\nu,\,0.95}}\ \ \widehat{\mathrm{SE}}\Big(\sum_j c_j\bar x_j\Big),\qquad \sum_j c_j = 0",
                     font_size=30),

@@ -124,7 +124,7 @@ class Outro(VoiceoverScene):
 
     def next_part(self):
         hc = history_card(2008, r"Oregon", r"has money to add about 10,000 adults to Medicaid, \ and 90,000 people who "
-                          r"want in: \ it holds a lottery", color=E.ACCENT, width=10.4, font_size=24)
+                          r"want in: \ it holds a lottery", color=E.ACCENT, width=10.4, font_size=24, pic="dice")
         nxt = VGroup(label(r"Next: \ Part 42 \ $\cdot$ \ Act VIII, \ Work and the State", font_size=30, color=GREY_B),
                      label(r"Social Insurance", font_size=46),
                      label(r"what should the state insure, \ and how generously?", font_size=24,

@@ -15,7 +15,7 @@ class Hook(StatsScene):
         hc = history_card(1900, r"David Hilbert, \ \emph{Mathematical Problems}, \ Paris",
                           r"twenty-three problems for the new century, \ ten of them read aloud to the International "
                           r"Congress of Mathematicians; \ the sixth asks for axioms for physics",
-                          color=LAWC, width=11.0, font_size=23).move_to([0, 0.9, 0])
+                          color=LAWC, width=11.0, font_size=23, pic="?").move_to([0, 0.9, 0])
         q = VGroup(
             label(r"``To treat in the same manner, \ by means of axioms, \ those physical sciences", font_size=26),
             label(r"in which already today mathematics plays an important part;", font_size=26),
@@ -45,7 +45,7 @@ class Hook(StatsScene):
         hc = history_card(1933, r"A. N. Kolmogorov, \ \emph{Grundbegriffe der Wahrscheinlichkeitsrechnung}",
                           r"sixty-two pages in a German monograph series; \ built on Lebesgue's measure (1902) and on "
                           r"Borel's and Fr\'echet's work: \ probability becomes a branch of measure theory",
-                          color=LAWC, width=11.0, font_size=23).move_to([0, 1.7, 0])
+                          color=LAWC, width=11.0, font_size=23, pic="book").move_to([0, 1.7, 0])
         rows = fit_rows(VGroup(
             label(r"a probability space: \ $(\Omega, \mathcal F, P)$, \ $P$ a measure with $P(\Omega) = 1$", font_size=26),
             label(r"an event: \ a set in the $\sigma$-algebra $\mathcal F$", font_size=26, color=GREY_A),

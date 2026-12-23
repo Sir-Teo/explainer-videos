@@ -130,13 +130,13 @@ class Priced(VoiceoverScene):
         base = B["by_rate"]["0.035"]["npv"]
         cards = point_cards([
             (r"shadow prices", r"when a market price misstates a resource's cost to society, \ use what it really "
-             r"gives up: \ a builder who would otherwise be idle costs less than the wage", TRAV),
+             r"gives up: \ a builder who would otherwise be idle costs less than the wage", TRAV, "price_tag"),
             (r"the shadow wage", rf"if half the bridge's labour would be idle, \ paid at half its wage in the "
              rf"appraisal: \ the cost falls by {B['shadow_saving']:.0f} million, \ the NPV rises from {base:.0f} to "
-             rf"{B['npv_shadow']:.0f}", BEN),
+             rf"{B['npv_shadow']:.0f}", BEN, "hardhat"),
             (r"the cost of public funds", rf"taxes distort, \ so a public dollar costs society more than a dollar: "
              rf"\ Norway's guidance adds 20\%; \ applied to the bridge, \ the NPV falls from {base:.0f} to "
-             rf"{B['npv_mcpf']:.0f}", COST),
+             rf"{B['npv_mcpf']:.0f}", COST, "coin"),
         ], width=12.8, cols=3, font_size=21).move_to(DOWN * 0.2)
         head = label(r"prices that lie, \ and the price of a public dollar", font_size=30, color=E.ACCENT).to_edge(
             UP, buff=0.6)

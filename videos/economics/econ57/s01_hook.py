@@ -14,7 +14,7 @@ class Hook(VoiceoverScene):
 
     def two_scorecards(self):
         sam = history_card(1966, r"Paul Samuelson, \ in \emph{Newsweek}", r"`Wall Street indexes predicted nine out "
-                           r"of the last five recessions'", color=NOW, width=6.0, font_size=21)
+                           r"of the last five recessions'", color=NOW, width=6.0, font_size=21, pic="newspaper")
         sam.to_edge(UP, buff=0.5).to_edge(LEFT, buff=0.5)
         alarms = VGroup(*[Circle(radius=0.18, stroke_color=NOW, stroke_width=2.5, fill_color=NOW,
                                  fill_opacity=0.25 if k >= 5 else 0.9) for k in range(9)]).arrange(RIGHT, buff=0.12)
@@ -25,7 +25,7 @@ class Hook(VoiceoverScene):
                                 fill_opacity=0.25) for _ in range(153)]).arrange_in_grid(9, 17, buff=0.06)
         cells.to_edge(RIGHT, buff=0.6).shift(DOWN * 0.6)
         ajl = history_card(2018, r"An, \ Jalles and Loungani", r"153 recessions in 63 countries, \ 1992--2014: \ how "
-                           r"many did forecasters see coming?", color=SPF, width=6.0, font_size=21)
+                           r"many did forecasters see coming?", color=SPF, width=6.0, font_size=21, pic="world")
         ajl.to_edge(UP, buff=0.5).to_edge(RIGHT, buff=0.5)
         cells.next_to(ajl, DOWN, buff=0.45)
         lab_a = label(r"by April of the year before: \ 5", font_size=20, color=EST).next_to(cells, DOWN, buff=0.25)

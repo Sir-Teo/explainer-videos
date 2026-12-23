@@ -14,9 +14,9 @@ class Prediction(VoiceoverScene):
 
     def umbrella(self):
         left = point_cards([(r"the rain dance", r"does dancing cause rain? \ only a causal effect answers this: \ "
-                             r"$\hat\beta$", CAUSE)], width=5.8, font_size=21)
+                             r"$\hat\beta$", CAUSE, "rain")], width=5.8, font_size=21)
         right = point_cards([(r"the umbrella", r"will it rain? \ if so, \ take one: \ the umbrella does not change "
-                              r"the weather, \ so a forecast is enough: \ $\hat y$", ALGO)], width=5.8, font_size=21)
+                              r"the weather, \ so a forecast is enough: \ $\hat y$", ALGO, "umbrella")], width=5.8, font_size=21)
         pair = VGroup(left, right).arrange(RIGHT, buff=0.6).to_edge(UP, buff=0.9)
         ex = VGroup(
             label(r"bail: \ will this person come back to court?", font_size=22, color=WHITE),

@@ -20,13 +20,13 @@ class Data(VoiceoverScene):
     def sources(self):
         cards = point_cards([
             (r"crossings, \ 2019--", r"vehicles on the authority's ten bridges and tunnels, \ every hour, \ by "
-             r"direction: \ two tunnels lead into the zone", CTRL),
+             r"direction: \ two tunnels lead into the zone", CTRL, "bridge"),
             (r"entries, \ 2025--", r"vehicles entering the zone, \ every ten minutes, \ by class and entry point: \ "
-             r"only after the charge began", TOLL),
+             r"only after the charge began", TOLL, "car"),
             (r"miles driven, \ 2024--", r"daily vehicle-miles inside the zone and on its two free highways, \ by "
-             r"month", DATA),
+             r"month", DATA, "toll_road"),
             (r"bus speeds, \ 2023--", r"miles and hours of every route inside and outside the business district, \ "
-             r"by month and hour", BUS),
+             r"by month and hour", BUS, "bus"),
         ], width=12.6, cols=2, font_size=19).move_to(DOWN * 0.2)
         head = label(r"four public datasets", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         tag = data_tag(r"MTA open data on data.ny.gov: \ ebfx-2m7v, \ t6yz-b64h, \ jbxx-kxff, \ r6db-kkzj \ (retrieved "

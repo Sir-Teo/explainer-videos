@@ -64,13 +64,13 @@ class Intermission(SoundScene):
             self.play(*[FadeOut(m) for m in (ax, grow, year, marks, src, stag)], run_time=1.0)
             story = point_cards([
                 (r"four numbers", rf"the weaker island gains \\ {100 * P['island']['gain']:.0f}\%, \ the stronger "
-                                  rf"{100 * P['arch']['gain']:.0f}\%", ISLAND),
-                (r"Ricardo", rf"wine for cloth at {R['p']:.0f}: \\ both save labour", WINE),
-                (r"Japan, \ 1868--75", rf"the test passes \\ in {J['negative']} of 8 years", CLOTH),
-                (r"factor proportions", r"each exports \\ its abundant factor", CAPITAL),
+                                  rf"{100 * P['arch']['gain']:.0f}\%", ISLAND, "container"),
+                (r"Ricardo", rf"wine for cloth at {R['p']:.0f}: \\ both save labour", WINE, "barrel"),
+                (r"Japan, \ 1868--75", rf"the test passes \\ in {J['negative']} of 8 years", CLOTH, "seal"),
+                (r"factor proportions", r"each exports \\ its abundant factor", CAPITAL, "scales"),
                 (r"Stolper-Samuelson", rf"cloth +10\%: \\ wage {100 * S['dw']:+.0f}\%, \ rent {100 * S['dr']:+.0f}\%",
-                 LABOUR),
-                (r"the missing trade", rf"right sign {100 * L['sign_test']:.0f}\% \\ of the time", TARIFF),
+                 LABOUR, "tshirt"),
+                (r"the missing trade", rf"right sign {100 * L['sign_test']:.0f}\% \\ of the time", TARIFF, "radar"),
             ], width=12.6, cols=3, font_size=22).move_to(DOWN * 0.3)
             head = label(r"The story so far", font_size=40).to_edge(UP, buff=0.5)
             self.play(FadeIn(head), LaggedStart(*[FadeIn(c, shift=UP * 0.1) for c in story.cards], lag_ratio=0.6),

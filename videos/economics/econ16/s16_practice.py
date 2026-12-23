@@ -18,13 +18,13 @@ class Practice(VoiceoverScene):
 
     def where(self):
         rows = point_cards([
-            (r"regulators", r"spectrum teams: \ lots, \ caps, \\ reserves, \ activity rules", SECOND),
-            (r"bidders' advisers", r"game theorists hired \\ to plan the bidding", FIRST),
+            (r"regulators", r"spectrum teams: \ lots, \ caps, \\ reserves, \ activity rules", SECOND, "capitol"),
+            (r"bidders' advisers", r"game theorists hired \\ to plan the bidding", FIRST, "p2"),
             (r"treasuries, \ central banks", r"bond sales; \ the Bank of \\ England's product-mix auction",
-             PRICE),
-            (r"the platforms", r"reserves, \ quality scores, \\ machines that bid", ALLPAY),
-            (r"procurement", r"reverse auctions: \ roads, \\ wind and solar contracts", RESERVE),
-            (r"marketplaces", r"auction houses, \ online \\ sales, \ the fish market", VALUE),
+             PRICE, "bank_building"),
+            (r"the platforms", r"reserves, \ quality scores, \\ machines that bid", ALLPAY, "web_page"),
+            (r"procurement", r"reverse auctions: \ roads, \\ wind and solar contracts", RESERVE, "hardhat"),
+            (r"marketplaces", r"auction houses, \ online \\ sales, \ the fish market", VALUE, "fish"),
         ], width=12.6, cols=3, font_size=22).move_to(DOWN * 0.2)
         head = label(r"where auction economists work", font_size=32, color=E.ACCENT).to_edge(UP, buff=0.5)
         with self.voiceover(

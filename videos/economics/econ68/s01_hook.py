@@ -17,7 +17,7 @@ class Hook(VoiceoverScene):
         B = tables.BASTIAT_1845.data
         hc = history_card(r"1845", r"who feeds Paris?", r"Fr\'ed\'eric Bastiat, \ \emph{Economic Sophisms}: \ a "
                           r"million people, \ fed every day, \ and nobody planning it", color=E.ACCENT, width=11.6,
-                          font_size=22).to_edge(UP, buff=0.5)
+                          font_size=22, pic="loaf").to_edge(UP, buff=0.5)
         q = VGroup(
             label(r"`How does each succeeding day manage to bring to this gigantic market \\ just what is "
                   r"necessary, \ neither too much nor too little?'", font_size=24, color=WHITE),
@@ -45,7 +45,7 @@ class Hook(VoiceoverScene):
         En = load("entries")
         hc = history_card(r"5 January 2025", r"a price on a street", r"New York begins charging \$9 to drive into "
                           r"Manhattan below 60th Street from 5 am to 9 pm on weekdays, \ \$2.25 at night", color=TOLL,
-                          width=11.6, font_size=22).to_edge(UP, buff=0.5)
+                          width=11.6, font_size=22, pic="toll_road").to_edge(UP, buff=0.5)
         rows = VGroup(
             label(r"the first charge for entering a downtown in the United States", font_size=22, color=GREY_A),
             label(rf"about {En['weekday_all'] / 1000:.0f},000 vehicles still enter on an average weekday",

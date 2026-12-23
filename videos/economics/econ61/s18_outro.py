@@ -126,7 +126,7 @@ class Outro(VoiceoverScene):
     def next_part(self):
         hc = history_card(2008, r"Mumbai's textile mills", r"free management consulting, \ offered to a randomly "
                           r"chosen group of plants: \ clean floors, \ recorded defects, \ counted stock",
-                          color=E.ACCENT, width=10.4, font_size=23)
+                          color=E.ACCENT, width=10.4, font_size=23, pic="tshirt")
         nxt = VGroup(label(r"Next: \ Part 62 \ $\cdot$ \ Act XI, \ Economics at Work", font_size=30, color=GREY_B),
                      label(r"Inside the Firm", font_size=46),
                      label(r"why are some firms so much better run than others, \ and can it be taught?",

@@ -20,7 +20,7 @@ class Beyond(VoiceoverScene):
         nt = load("beyond")["nt"]
         who = history_card(r"1972", r"William Nordhaus and James Tobin, ``Is Growth Obsolete?''",
                            r"a measure of economic welfare built from the national accounts", color=WELFARE,
-                           width=6.6, font_size=24).to_corner(UL, buff=0.45)
+                           width=6.6, font_size=24, pic="scales").to_corner(UL, buff=0.45)
         plus = VGroup(label(r"add", font_size=26, color=E.GAIN),
                       label(r"the value of leisure", font_size=24),
                       label(r"work done at home", font_size=24),

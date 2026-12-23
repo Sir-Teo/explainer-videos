@@ -86,10 +86,10 @@ class Defaults(VoiceoverScene):
         eq = MathTex(r"\text{act now if}\quad k\,(1 - \beta\delta) \;\le\; \beta\, g", font_size=40,
                      color=THEORY).move_to(UP * 2.2)
         cards = point_cards([
-            (r"procrastination", r"the effort is now, \\ the gain later; \\ next month always \\ looks better", NAIF),
-            (r"endorsement", r"the default looks \\ like advice from \\ the employer", PLAN),
-            (r"reference point", r"leaving the default \\ feels like a loss", SELL),
-            (r"the designer's choice", r"there is always a \\ default: \ choosing it \\ is a policy", NUDGE),
+            (r"procrastination", r"the effort is now, \\ the gain later; \\ next month always \\ looks better", NAIF, "hourglass"),
+            (r"endorsement", r"the default looks \\ like advice from \\ the employer", PLAN, "tangent"),
+            (r"reference point", r"leaving the default \\ feels like a loss", SELL, "pin"),
+            (r"the designer's choice", r"there is always a \\ default: \ choosing it \\ is a policy", NUDGE, "options"),
         ], width=12.8, cols=4, font_size=18).move_to(DOWN * 0.7)
         tag = published_tag(tables.DEFAULTS_45.tag, corner=DR, font_size=11)
         with self.voiceover(

@@ -24,7 +24,7 @@ class Hook(StatsScene):
                           r"at Los Alamos, \ on the MANIAC computer, \ a team computed the equation of state of hard disks "
                           r"in a box. \ The integral over every arrangement of the disks was hopeless; \ instead they let the "
                           r"disks wander at random, \ rejecting any move that made two of them overlap",
-                          color=PATH, width=11.0, font_size=23).move_to([0, 1.0, 0])
+                          color=PATH, width=11.0, font_size=23, pic="random_walk").move_to([0, 1.0, 0])
         rows = fit_rows(VGroup(
             label(r"224 disks: \ an integral in 448 dimensions", font_size=24),
             label(r"no grid, \ no formula: \ a random walk that spends its time where the probability is", font_size=24, color=SAMPLER),

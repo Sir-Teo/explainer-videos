@@ -17,13 +17,13 @@ class Practice(VoiceoverScene):
     def jobs(self):
         cards = point_cards([
             (r"supply-chain risk", r"mapping suppliers beyond the first tier; \ a second source or a stock of the "
-             r"specific parts, \ chapter six's lesson", SEED),
+             r"specific parts, \ chapter six's lesson", SEED, "magnifier"),
             (r"systemic risk", r"central banks and supervisors: \ who owes whom, \ stress tests that let losses "
-             r"travel, \ the clearing houses of chapter eight", BANK),
+             r"travel, \ the clearing houses of chapter eight", BANK, "bank_building"),
             (r"seeding and targeting", r"public-health campaigns, \ marketing and microfinance: \ whom to tell "
-             r"first, \ chapter ten", PEOPLE),
+             r"first, \ chapter ten", PEOPLE, "syringe"),
             (r"planning and policy", r"input-output tables for disasters, \ sanctions and choke points: \ which "
-             r"input nobody can replace", LINK),
+             r"input nobody can replace", LINK, "table"),
         ], width=12.6, cols=2, font_size=20).move_to(DOWN * 0.2)
         head = label(r"where network economics is used", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         with self.voiceover(

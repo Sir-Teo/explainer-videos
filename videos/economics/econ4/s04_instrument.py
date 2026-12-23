@@ -99,11 +99,11 @@ class Instrument(VoiceoverScene):
     def wright(self):
         who = history_card(r"1928", r"Philip G.\ Wright, \emph{The Tariff on Animal and Vegetable Oils}",
                            r"Appendix B: the elasticities of demand and supply for butter and flaxseed, found with "
-                           r"factors that move one curve and not the other", color=IVC, width=7.4, font_size=25)
+                           r"factors that move one curve and not the other", color=IVC, width=7.4, font_size=25, pic="cow")
         who.to_corner(UL, buff=0.5)
         son = history_card(r"2003", r"James Stock and Francesco Trebbi",
                            r"who wrote Appendix B, Philip or his son Sewall, the geneticist? \ Word counts say: "
-                           r"Philip", color=GREY_B, width=5.4, font_size=23)
+                           r"Philip", color=GREY_B, width=5.4, font_size=23, pic="magnifier")
         son.to_corner(UR, buff=0.5)
         dag = VGroup()
         z = label(r"weather", font_size=28, color=STORM)

@@ -74,9 +74,9 @@ class Capital(VoiceoverScene):
                     r"Part 13)", font_size=19, color=WHITE).next_to(chain, DOWN, buff=0.4)
         cards = point_cards([
             (r"what CFOs say", r"392 chief financial officers: \ for debt, \ financial flexibility and a good credit "
-             r"rating matter most", FIN),
+             r"rating matter most", FIN, "clipboard"),
             (r"how they invest", r"large firms use net present value and the CAPM; \ small firms often use the "
-             r"payback period", OWN),
+             r"payback period", OWN, "calculator"),
         ], width=12.0, cols=2, font_size=19).next_to(why, DOWN, buff=0.45)
         tag = published_tag(r"Myers and Majluf, \ JFE 13 (1984); \ Graham and Harvey, \ JFE 60 (2001)", corner=DL,
                             font_size=12)

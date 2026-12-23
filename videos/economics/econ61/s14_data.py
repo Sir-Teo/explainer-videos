@@ -99,13 +99,13 @@ class Data(VoiceoverScene):
     def privacy(self):
         cards = point_cards([
             (r"the price is attention and data", r"free to the user, \ paid for by advertisers: \ Part 44's "
-             r"two-sided market, \ with the user's data as the input", PLAT),
+             r"two-sided market, \ with the user's data as the input", PLAT, "eye"),
             (r"the privacy paradox", r"Athey, \ Catalini and Tucker: \ students who said they valued privacy "
-             r"still gave away friends' email addresses for a free pizza", SURGE),
+             r"still gave away friends' email addresses for a free pizza", SURGE, "mask"),
             (r"what data is worth", r"to the platform, \ how much better it targets; \ to the user, \ the risk "
-             r"of what it reveals; \ the two are rarely measured together", DRIVER),
+             r"of what it reveals; \ the two are rarely measured together", DRIVER, "target"),
             (r"rules", r"consent, \ limits on tracking, \ the right to take your data elsewhere: \ each changes "
-             r"what the market can price", GREY_A),
+             r"what the market can price", GREY_A, "lock"),
         ], width=12.6, cols=2, font_size=20).move_to(DOWN * 0.2)
         head = label(r"paying with data", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         tag = published_tag(r"Athey, \ Catalini and Tucker, \ NBER Working Paper 23488 (2017); \ Part 44",

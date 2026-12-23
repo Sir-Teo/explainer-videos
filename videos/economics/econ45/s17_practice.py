@@ -69,10 +69,10 @@ class Practice(VoiceoverScene):
 
     def pensions(self):
         cards = point_cards([
-            (r"the law", r"SECURE 2.0 \ (2022): \\ new 401(k) and 403(b) \\ plans must enroll \\ automatically", NUDGE),
-            (r"the default rate", r"between 3\% and 10\%, \\ rising each year", GAIN),
-            (r"the evidence", r"chapter seven: \\ participation 37\% \\ to 86\%", PLAN),
-            (r"the trade-off", r"a low default \\ anchors some \\ who would have \\ saved more", HOLD),
+            (r"the law", r"SECURE 2.0 \ (2022): \\ new 401(k) and 403(b) \\ plans must enroll \\ automatically", NUDGE, "capitol"),
+            (r"the default rate", r"between 3\% and 10\%, \\ rising each year", GAIN, "gauge_face"),
+            (r"the evidence", r"chapter seven: \\ participation 37\% \\ to 86\%", PLAN, "p5"),
+            (r"the trade-off", r"a low default \\ anchors some \\ who would have \\ saved more", HOLD, "scales"),
         ], width=12.8, cols=4, font_size=18).move_to(DOWN * 0.2)
         head = label(r"pensions: \ the default becomes the law", font_size=28, color=E.ACCENT).to_edge(UP, buff=0.6)
         tag = published_tag(tables.PRACTICE_45.tag, corner=DR, font_size=11)

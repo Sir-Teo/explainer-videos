@@ -15,15 +15,15 @@ class Frontier(VoiceoverScene):
         S = load("scenarios")
         cards = point_cards([
             (r"fragmentation scenarios", r"split the world model into blocs that tax each other's goods, \ and "
-             r"measure the loss: \ larger for small, \ open economies than for continents", STATE),
+             r"measure the loss: \ larger for small, \ open economies than for continents", STATE, "world"),
             (r"what the losses depend on", rf"the trade elasticity \ (this part's model: \ US "
              rf"{100 * [r for r in S['rows'] if r['theta'] == 8.0 and r['retaliation']][0]['us']:+.2f}\% at "
              r"$\theta = 8$ with retaliation), \ supply chains, \ and technology's diffusion".replace("-", "{-}"),
-             US),
+             US, "?"),
             (r"the hard part", r"ideas cross borders too: \ splitting technology may cost more than splitting "
-             r"trade \ (Parts 21 and 65)", FREE),
+             r"trade \ (Parts 21 and 65)", FREE, "light_bulb"),
             (r"the measurement", r"firms' own data on where inputs come from, \ customs records, \ shipping: \ "
-             r"geoeconomics as it happens", PRICE),
+             r"geoeconomics as it happens", PRICE, "invoice"),
         ], width=12.6, cols=2, font_size=19).move_to(DOWN * 0.2)
         head = label(r"a world in blocs", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         with self.voiceover(
@@ -46,13 +46,13 @@ class Frontier(VoiceoverScene):
         cards = VGroup(
             history_card(r"2015", r"Nordhaus's climate club", r"countries that agree to cut emissions put a uniform "
                          r"tariff on the goods of those that do not: \ staying out costs more than joining",
-                         color=FREE, width=11.4, font_size=21),
+                         color=FREE, width=11.4, font_size=21, pic="thermometer"),
             history_card(r"2026", r"a border carbon adjustment", r"the European Union charges importers of steel, "
                          r"\ cement and other goods for the carbon in them, \ as its own producers pay",
-                         color=STATE, width=11.4, font_size=21),
+                         color=STATE, width=11.4, font_size=21, pic="factory"),
             history_card(r"the question", r"a weapon for a public good", r"trade policy used to solve a free-rider "
                          r"problem \ (Parts 15 and 48), \ with the risk that it becomes protection by another name",
-                         color=E.ACCENT, width=11.4, font_size=21),
+                         color=E.ACCENT, width=11.4, font_size=21, pic="shield_check"),
         ).arrange(DOWN, buff=0.3).move_to(UP * 0.2)
         tag = published_tag(r"Nordhaus, \ AER 105(4) (2015); \ Part 48", corner=DL, font_size=12)
         with self.voiceover(

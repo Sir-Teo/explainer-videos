@@ -121,13 +121,13 @@ class Frontier(VoiceoverScene):
             (r"tastes change with income",
              rf"Jaravel and Lashkari (2024): \ a chained index \\ assumes they don't; \ correcting for it, \\ real "
              rf"consumption in 1955 was understated \\ by {100 * j['lashkari_1955_understated']:.1f}\%, \ and growth "
-             rf"since \\ is {j['lashkari_growth_bp']} basis points a year lower", E.ACCENT),
+             rf"since \\ is {j['lashkari_growth_bp']} basis points a year lower", E.ACCENT, "shelf"),
             (r"prices you can't see",
              r"Atkin, Faber, Fally and Gonzalez-Navarro \\ (2024): \ where many prices are missing, \\ relative Engel "
-             r"curves still recover \\ welfare by income group: \ rural India, \\ 1987--2000", HICKS),
+             r"curves still recover \\ welfare by income group: \ rural India, \\ 1987--2000", HICKS, "eye_crossed"),
             (r"one number, \ many households",
              r"the cost of living depends on who you are: \\ what you buy, \ how you'd substitute, \\ and what's "
-             r"new on your shelves", GIFF),
+             r"new on your shelves", GIFF, "two_docs"),
         ], width=13.2, cols=3, font_size=22).move_to(DOWN * 0.2)
         head = label(r"The frontier: \ welfare that depends on who you are", font_size=34).to_edge(UP, buff=0.5)
         tag = published_tag(r"Jaravel and Lashkari, QJE 139(1); Atkin et al., QJE 139(1) (2024)", corner=DR,

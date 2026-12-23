@@ -93,7 +93,7 @@ class Contest(VoiceoverScene):
     def predation(self):
         hc = history_card(1958, r"John McGee, \ ``Predatory Price Cutting: \ The Standard Oil (N.J.) Case''",
                           r"in the trial record, \ he found little evidence that Standard Oil \\ priced below cost to "
-                          r"ruin rivals: \ it bought them", color=CARTEL, width=11.6, font_size=24).to_edge(UP, buff=0.45)
+                          r"ruin rivals: \ it bought them", color=CARTEL, width=11.6, font_size=24, pic="barrel").to_edge(UP, buff=0.45)
         rows = VGroup(
             label(r"his argument: \ predation costs the predator more than its prey, \ and buying a rival is "
                   r"cheaper", font_size=23),

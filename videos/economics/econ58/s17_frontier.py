@@ -70,13 +70,13 @@ class Frontier(VoiceoverScene):
     def open_(self):
         cards = point_cards([
             (r"open models", r"tax-benefit calculators published as open code, \ so that anyone can score a "
-             r"reform, \ and check a score", TRAV),
+             r"reform, \ and check a score", TRAV, "code_page"),
             (r"machine-learned demand", r"traffic and take-up predicted from data on many past projects: \ the "
-             r"outside view, \ automated, \ and still to be scored", SAFE),
+             r"outside view, \ automated, \ and still to be scored", SAFE, "car"),
             (r"appraisal and evaluation joined", r"projects evaluated after they open, \ against the forecasts "
-             r"that justified them, \ and published", BEN),
+             r"that justified them, \ and published", BEN, "repeat"),
             (r"what remains hard", r"values without markets, \ the rate for centuries, \ the behaviour of people "
-             r"who know they are being scored", COST),
+             r"who know they are being scored", COST, "?"),
         ], width=12.6, cols=2, font_size=21).move_to(DOWN * 0.2)
         head = label(r"what remains open", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         with self.voiceover(

@@ -16,12 +16,12 @@ class Frontier(VoiceoverScene):
     def intangibles(self):
         hc = history_card(2018, r"Haskel and Westlake, \ \emph{Capitalism without Capital}", r"firms now invest "
                           r"heavily in software, data, R\&D, design, brands and organization: \ capital you can't "
-                          r"touch", color=OUT, width=11.6, font_size=24).to_edge(UP, buff=0.5)
+                          r"touch", color=OUT, width=11.6, font_size=24, pic="laptop").to_edge(UP, buff=0.5)
         four = point_cards([
-            (r"scalable", r"a program can be used \\ a million times at once", OUT),
-            (r"sunk", r"hard to sell if the firm fails", CAP),
-            (r"spillovers", r"competitors learn from it", LAB),
-            (r"synergies", r"ideas pay most \\ in combination", FIRM),
+            (r"scalable", r"a program can be used \\ a million times at once", OUT, "multiply_tree"),
+            (r"sunk", r"hard to sell if the firm fails", CAP, "!price_tag"),
+            (r"spillovers", r"competitors learn from it", LAB, "speech"),
+            (r"synergies", r"ideas pay most \\ in combination", FIRM, "puzzle"),
         ], width=12.4, cols=4, font_size=21).next_to(hc, DOWN, buff=0.45)
         foot = label(r"for a production function: \ near-zero marginal cost, \ increasing returns, \ and capital that "
                      r"national accounts \\ long missed (Part 3)", font_size=23, color=E.ACCENT).next_to(four, DOWN,
@@ -75,7 +75,7 @@ class Frontier(VoiceoverScene):
     def coasean(self):
         hc = history_card(2025, r"``The Coasean Singularity?''", r"Shahidi, Rusak, Manning, Fradkin and Horton: \ AI "
                           r"agents that search, negotiate and contract on our behalf \ could cut the costs of using "
-                          r"markets sharply", color=MARKET, width=11.6, font_size=24).to_edge(UP, buff=0.5)
+                          r"markets sharply", color=MARKET, width=11.6, font_size=24, pic="robot_head").to_edge(UP, buff=0.5)
         rows = VGroup(
             label(r"Coase's logic, run forward:", font_size=27),
             label(r"if AI makes the market cheaper to use, \ more is bought outside: \ smaller firms", font_size=25,

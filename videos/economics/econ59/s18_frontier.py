@@ -16,13 +16,13 @@ class Frontier(VoiceoverScene):
         rows = VGroup(
             history_card(2012, r"Facebook buys Instagram", r"\$1 billion for an app with tens of millions of users, "
                          r"\ about a dozen employees, \ and no revenue", color=ALDER,
-                         width=11.6, font_size=20),
+                         width=11.6, font_size=20, pic="phone"),
             history_card(2020, r"the FTC sues", r"the purchases of Instagram and WhatsApp, \ it said, \ neutralized "
                          r"rivals to keep a monopoly in personal social networking", color=GOV, width=11.6,
-                         font_size=20),
+                         font_size=20, pic="phone"),
             history_card(2025, r"Judge James Boasberg, \ 18 November", r"TikTok and YouTube belong in the market; \ "
                          r"the FTC had not shown that Meta holds monopoly power now", color=E.ACCENT, width=11.6,
-                         font_size=20),
+                         font_size=20, pic="gavel"),
         ).arrange(DOWN, buff=0.35).move_to(UP * 0.3)
         lesson = label(r"the case turned on chapter three: \ where does the market end?", font_size=22,
                        color=CEDAR).next_to(rows, DOWN, buff=0.45)
@@ -51,13 +51,13 @@ class Frontier(VoiceoverScene):
     def open_(self):
         cards = point_cards([
             (r"zero prices", r"the test becomes a small but significant fall in quality: \ privacy, \ ads, \ "
-             r"features; \ hard to measure, \ harder to defend in court", CEDAR),
+             r"features; \ hard to measure, \ harder to defend in court", CEDAR, r"$\$0$"),
             (r"series of acquisitions", r"many small purchases, \ none reportable alone; \ the 2023 guidelines "
-             r"ask about the pattern", GOV),
+             r"ask about the pattern", GOV, "dominoes"),
             (r"data and ecosystems", r"a merger that joins data or locks users into a bundle; \ remedies of "
-             r"access and interoperability", BIRCH),
+             r"access and interoperability", BIRCH, "hub"),
             (r"better instruments", r"demand estimated from experiments and choice data; \ retrospective "
-             r"programmes that score the tools, \ as chapter twelve did", SIM),
+             r"programmes that score the tools, \ as chapter twelve did", SIM, "flask"),
         ], width=12.6, cols=2, font_size=20).move_to(UP * 0.2)
         hard = label(r"what remains hard: \ the counterfactual of a rival that never got the chance to grow",
                      font_size=21, color=CARTEL).next_to(cards, DOWN, buff=0.45)

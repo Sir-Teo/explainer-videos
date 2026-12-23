@@ -61,12 +61,12 @@ class Agents(VoiceoverScene):
     def sellers(self):
         cards = point_cards([
             (r"learning price setters", r"Part 44's Q-learners, \ playing each other, \ settle well above the "
-             r"competitive price, \ with no agreement to break \ (Calvano et al., \ 2020)", NAIVE),
+             r"competitive price, \ with no agreement to break \ (Calvano et al., \ 2020)", NAIVE, "repeat"),
             (r"language-model price setters", r"pricing agents built on language models reach prices above "
              r"competition quickly, \ and harmless-seeming changes to their instructions move how far \ (Fish, \ "
-             r"Gonczarowski and Shorrer, \ 2024)", IDEA),
+             r"Gonczarowski and Shorrer, \ 2024)", IDEA, "robot_head"),
             (r"the law", r"cartel law punishes agreement; \ software that learns to avoid price wars agrees on "
-             r"nothing \ (Part 44)", GDP),
+             r"nothing \ (Part 44)", GDP, "gavel"),
         ], width=12.6, cols=1, font_size=19).move_to(DOWN * 0.1)
         head = label(r"and when the sellers are software", font_size=28, color=E.ACCENT).to_edge(UP, buff=0.5)
         tag = published_tag(r"Calvano, \ Calzolari, \ Denicol\`o and Pastorello, \ AER 110(10) (2020); \ Fish, \ "
@@ -90,13 +90,13 @@ class Agents(VoiceoverScene):
     def design(self):
         cards = point_cards([
             (r"signals lose their cost", r"when a polished application costs nothing, \ it stops showing "
-             r"effort: \ Part 13's signals need new costs", WORK),
+             r"effort: \ Part 13's signals need new costs", WORK, "envelope"),
             (r"congestion", r"agents can apply, \ bid and message at no cost: \ Part 17's markets need "
-             r"limits on how many", MACH),
+             r"limits on how many", MACH, "container"),
             (r"identity and liability", r"who is bound by a contract an agent signs, \ and who pays when it "
-             r"errs?", GDP),
+             r"errs?", GDP, "two_docs"),
             (r"speed", r"markets that clear in milliseconds, \ as in finance: \ an arms race of speed, \ "
-             r"everywhere", NAIVE),
+             r"everywhere", NAIVE, "bolt"),
         ], width=12.6, cols=2, font_size=19).move_to(DOWN * 0.2)
         head = label(r"new questions for market design", font_size=28, color=E.ACCENT).to_edge(UP, buff=0.5)
         with self.voiceover(

@@ -203,7 +203,7 @@ class Revolution(VoiceoverScene):
 
     def name(self):
         book = history_card(1967, r"Ulric Neisser", r"\emph{Cognitive Psychology}: \ the field gets its textbook, "
-                            r"and its name", color=P.ARCHIVE, width=7.6, font_size=30).to_edge(UP, buff=0.5)
+                            r"and its name", color=P.ARCHIVE, width=7.6, font_size=30, pic="book").to_edge(UP, buff=0.5)
         ops = VGroup(*[op_box(t, c, 32) for t, c in zip(OPS, OP_COLOR)]).arrange(RIGHT, buff=0.6)
         flows = VGroup(*[Arrow(a.get_right(), b.get_left(), buff=0.06, color=GREY_B, stroke_width=3,
                                max_tip_length_to_length_ratio=0.35) for a, b in zip(ops, ops[1:])])

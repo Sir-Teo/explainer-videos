@@ -62,11 +62,11 @@ class Why(VoiceoverScene):
     def failures(self):
         cards = point_cards([
             (r"adverse selection", r"those who know they \\ are risky buy most; \\ prices rise, \ the safe \\ leave "
-                                   r"(Part 13)", RISK),
-            (r"moral hazard", r"the insured take \\ less care, \ or stay \\ unemployed longer", HAZARD),
-            (r"common shocks", r"recessions and \\ pandemics hit \\ everyone at once", LOSS),
+                                   r"(Part 13)", RISK, "decay"),
+            (r"moral hazard", r"the insured take \\ less care, \ or stay \\ unemployed longer", HAZARD, "umbrella"),
+            (r"common shocks", r"recessions and \\ pandemics hit \\ everyone at once", LOSS, "storm"),
             (r"risks before birth", r"no one can buy \\ insurance against \\ the family or health \\ they are born "
-                                    r"with", HEALTH),
+                                    r"with", HEALTH, "cradle"),
         ], width=12.8, cols=4, font_size=19).move_to(UP * 0.3)
         tools = label(r"the state's tools: \ make everyone join \ $\cdot$ \ borrow across the cycle \ $\cdot$ \ "
                       r"insure behind the veil, \ through taxes", font_size=21, color=GAIN).to_edge(DOWN, buff=0.7)

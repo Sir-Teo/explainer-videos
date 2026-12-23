@@ -76,6 +76,6 @@ class Fraud(VoiceoverScene):
                 B.Panel(B.pair(B.pic("hist"), B.say_(r"$\neq$", "#FF7A7A"), B.pic("bell"), h=2.2, w=3.0, buff=0.6), r"too smooth, or cut off too sharply"),
                 B.Panel(B.pair(B.say_(r"3714", "#5AC8FA"), B.pic("dice"), h=2.6, w=3.6, buff=0.7), r"last digits that aren't random"),
                 B.Panel(B.pair(B.pic("target"), B.pic("target"), B.pic("target"), h=2.2, w=3.0, buff=0.6), r"results too good, again and again"),
-                B.Panel(B.pair(D.spreadsheet(2.6), D.magnifier(), h=2.6, w=3.6, buff=0.7), r"and the file's own history"),
+                B.Panel(B.pair(D.spreadsheet(w=2.6), D.magnifier(), h=2.6, w=3.6, buff=0.7), r"and the file's own history"),
             ])
         self.clear_scene()

@@ -33,7 +33,7 @@ class Bayes(StatsScene):
         hc = history_card(1763, r"Thomas Bayes, \ a Presbyterian minister (d.\ 1761)", r"``An essay towards solving "
                           r"a problem in the doctrine of chances'', \ sent to the Royal Society by Richard Price; \ "
                           r"Laplace found the theorem independently (1774) and made it a method", color=S.MUSEUM,
-                          width=6.0, font_size=22).to_corner(UL, buff=0.35)
+                          width=6.0, font_size=22, pic="envelope").to_corner(UL, buff=0.35)
         rows = [
             cmath(r"P(A \cap B)", r"=", r"P(B)\, P(A \mid B)", r"=", r"P(A)\, P(B \mid A)", font_size=36),
             cmath(r"P(A \mid B)", r"=", r"\frac{P(B \mid A)\, P(A)}{P(B)}", font_size=40),

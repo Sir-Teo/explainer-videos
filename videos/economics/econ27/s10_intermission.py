@@ -77,12 +77,12 @@ class Intermission(SoundScene):
             self.play(*[FadeOut(m) for m in (ax, grow, year, marks, ends, src, stag)], run_time=1.0)
             story = point_cards([
                 (r"the co-op", rf"too few coupons: \\ {co['before']:.2f} evenings, \ not {co['potential']:.2f}",
-                 COUPON),
-                (r"the Depression", r"output down a quarter, \\ prices down a quarter", PRICE),
-                (r"effective demand", rf"a multiplier of \\ $1/(1-b) = {cr['base']['multiplier']:.1f}$", SPEND),
-                (r"thrift", r"saving more \\ can mean saving less", SAVE),
-                (r"IS--LM", r"goods and money \\ settle together", RATE),
-                (r"the trap", r"at zero, \ money does little; \\ spending does a lot", GOV),
+                 COUPON, "cradle"),
+                (r"the Depression", r"output down a quarter, \\ prices down a quarter", PRICE, "decay"),
+                (r"effective demand", rf"a multiplier of \\ $1/(1-b) = {cr['base']['multiplier']:.1f}$", SPEND, "multiply_tree"),
+                (r"thrift", r"saving more \\ can mean saving less", SAVE, "piggy"),
+                (r"IS--LM", r"goods and money \\ settle together", RATE, "scissors"),
+                (r"the trap", r"at zero, \ money does little; \\ spending does a lot", GOV, "plateau"),
             ], width=12.6, cols=3, font_size=22).move_to(DOWN * 0.3)
             head = label(r"The story so far", font_size=40).to_edge(UP, buff=0.5)
             self.play(FadeIn(head), LaggedStart(*[FadeIn(c, shift=UP * 0.1) for c in story.cards], lag_ratio=0.6),

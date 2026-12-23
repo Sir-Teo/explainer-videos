@@ -15,10 +15,10 @@ class Macropru(VoiceoverScene):
     def tools(self):
         cards = point_cards([
             (r"countercyclical capital buffer", r"banks hold up to 2.5\% more capital \\ when credit runs ahead; \\ "
-                                                r"released in a bust", BANK),
-            (r"limits on borrowers", r"loan-to-value and \\ debt-to-income caps \\ on mortgages", HOUSE),
+                                                r"released in a bust", BANK, "umbrella"),
+            (r"limits on borrowers", r"loan-to-value and \\ debt-to-income caps \\ on mortgages", HOUSE, "house"),
             (r"the evidence", r"119 countries, \ 2000--13: \\ less credit growth, \\ but weaker in open and \\ "
-                              r"advanced economies, \ and leaks \\ to lenders outside the rules", CREDIT),
+                              r"advanced economies, \ and leaks \\ to lenders outside the rules", CREDIT, "world"),
         ], width=12.8, cols=3, font_size=21).move_to(DOWN * 0.2)
         head = label(r"leaning against the boom: \ rules for the system, \ not one bank", font_size=28,
                      color=E.ACCENT).to_edge(UP, buff=0.5)

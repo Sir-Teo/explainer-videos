@@ -138,7 +138,7 @@ class Outro(VoiceoverScene):
     def next_part(self):
         hc = history_card(1910, r"the island of Yap", r"the money is limestone wheels; \ one lies on the seabed, \ "
                           r"lost from a raft, \ and its owners are still counted rich", color=E.ACCENT, width=10.4,
-                          font_size=24)
+                          font_size=24, pic="coin")
         nxt = VGroup(label(r"Next: \ Part 25 \ $\cdot$ \ Act VI, \ Money and the Cycle", font_size=30, color=GREY_B),
                      label(r"Money", font_size=46),
                      label(r"what is money, \ and what happens when there is too much of it?", font_size=26,

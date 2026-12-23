@@ -76,7 +76,7 @@ class Optimal(StatsScene):
         hc = history_card(1918, r"Kirstine Smith, \ \emph{Biometrika}", r"``On the standard deviations of adjusted and interpolated values "
                           r"of an observed polynomial function \ldots \ and the guidance they give towards a proper choice of the "
                           r"distribution of observations'': \ the first optimal designs, \ for polynomials up to degree six",
-                          color=S.PRIOR, width=10.6, font_size=22).move_to([0, 1.3, 0])
+                          color=S.PRIOR, width=10.6, font_size=22, pic="scatter").move_to([0, 1.3, 0])
         rows = fit_rows(VGroup(
             label(r"a Danish statistician working in Karl Pearson's laboratory in London", font_size=24),
             label(r"her criterion: \ make the worst prediction variance over the range as small as possible", font_size=24, color=S.PRIOR),

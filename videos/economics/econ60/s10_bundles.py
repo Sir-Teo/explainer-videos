@@ -76,13 +76,13 @@ class Bundles(VoiceoverScene):
     def free(self):
         cards = point_cards([
             (r"subscriptions", r"a bundle over time as well as across goods: \ a monthly fee for everything, \ and "
-             r"a buyer who forgets to cancel", AIR),
+             r"a buyer who forgets to cancel", AIR, "calendar"),
             (r"free to one side", r"Part 44's platforms: \ the side whose presence attracts the other is "
-             r"subsidized, \ sometimes to zero", LEIS),
+             r"subsidized, \ sometimes to zero", LEIS, "two_crowds"),
             (r"freemium", r"a damaged free version, \ chapter seven's menu with a price of nothing at the bottom",
-             BUS),
+             BUS, "laptop"),
             (r"zero is special", r"buyers treat a price of nothing differently from a small price; \ Part 45's "
-             r"behaviour, \ priced", COST),
+             r"behaviour, \ priced", COST, "gift"),
         ], width=12.6, cols=2, font_size=20).move_to(DOWN * 0.2)
         head = label(r"subscriptions and the economics of free", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         with self.voiceover(

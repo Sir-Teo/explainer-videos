@@ -26,7 +26,7 @@ class Focal(VoiceoverScene):
     def focal(self):
         hc = history_card(1960, r"Thomas Schelling, \ \emph{The Strategy of Conflict}", r"questions with many "
                           r"right answers, \ as long as two people give the same one", color=COOP, width=11.4,
-                          font_size=24).to_edge(UP, buff=0.5)
+                          font_size=24, pic="clock").to_edge(UP, buff=0.5)
         rows = VGroup(
             label(r"you must meet a stranger in New York tomorrow, \ with no way to arrange it: \ where, \ and when?",
                   font_size=24),

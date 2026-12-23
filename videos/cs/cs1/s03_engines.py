@@ -139,7 +139,7 @@ class Engines(WatchScene):
         head = label(r"The Analytical Engine \ (designed 1834--1871, \ never built)", font_size=34).to_edge(UP,
                                                                                                          buff=0.35)
         jac = history_card(1804, r"Joseph-Marie Jacquard", r"a loom whose patterns are punched into a chain of cards",
-                           width=5.2, font_size=22).to_corner(DL, buff=0.35)
+                           width=5.2, font_size=22, pic="field_plots").to_corner(DL, buff=0.35)
         modern = VGroup(*[label(t, font_size=26, color=c) for t, c in
                           ((r"memory", DATA), (r"processor", CTRL), (r"program", CODE), (r"output", GREY_A))])
         for m, b in zip(modern, (store, mill, cards, printer)):
@@ -173,7 +173,7 @@ class Engines(WatchScene):
         B = load("bernoulli")["B"]
         hc = history_card(1843, r"Ada Lovelace",
                           r"translates an article on the Analytical Engine and adds seven notes, three times its length",
-                          width=6.0, font_size=22).to_corner(UL, buff=0.4)
+                          width=6.0, font_size=22, pic="gear").to_corner(UL, buff=0.4)
         defn = cmath(r"\frac{x}{e^x - 1}", r"=", r"\sum_{n \ge 0}", r"B_n", r"\frac{x^n}{n!}", font_size=38,
                      colors={r"B_n": FUNC}).move_to([2.7, 2.6, 0])
         rec = cmath(r"\sum_{k=0}^{m}", r"\binom{m+1}{k}", r"B_k", r"=", r"0", font_size=38,

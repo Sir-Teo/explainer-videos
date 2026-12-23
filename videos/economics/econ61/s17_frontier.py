@@ -66,13 +66,13 @@ class Frontier(VoiceoverScene):
         cards = point_cards([
             (r"recommendation and welfare", r"a feed tuned for engagement is not a feed tuned for well-being: \ "
              r"Allcott, \ Braghieri, \ Eichmeyer and Gentzkow paid users to leave Facebook for four weeks, \ and "
-             r"measured what changed", RIDER),
+             r"measured what changed", RIDER, "feed_phone"),
             (r"platforms for agents", r"who pays the commission, \ and what a ranking means, \ when the buyer is a "
-             r"program?", PLAT),
+             r"program?", PLAT, "robot_head"),
             (r"experiments among agents", r"when every user's agent reacts to every test, \ chapter nine's "
-             r"interference is everywhere", TEST),
+             r"interference is everywhere", TEST, "repeat"),
             (r"what remains hard", r"welfare: \ platforms measure what users do, \ not whether they are better "
-             r"off", SURGE),
+             r"off", SURGE, "heart"),
         ], width=12.6, cols=2, font_size=20).move_to(DOWN * 0.2)
         head = label(r"what remains open", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         tag = published_tag(r"Allcott, \ Braghieri, \ Eichmeyer and Gentzkow, \ American Economic Review 110(3) "

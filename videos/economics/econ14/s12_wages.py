@@ -20,7 +20,7 @@ class Wages(VoiceoverScene):
     def ford(self):
         ic = tables.INCENTIVE_CASES.data
         hc = history_card(1914, r"the Ford Motor Company, \ Highland Park, \ Michigan", r"five dollars for an "
-                          r"eight-hour day", color=PAY, width=11.0, font_size=25).to_edge(UP, buff=0.45)
+                          r"eight-hour day", color=PAY, width=11.0, font_size=25, pic="note_bill").to_edge(UP, buff=0.45)
         rows = VGroup(
             label(r"roughly double what most of its workers had been earning", font_size=24, color=PAY),
             label(r"the assembly line: \ dull, \ fast work, \ and workers who quit or stayed away", font_size=23),

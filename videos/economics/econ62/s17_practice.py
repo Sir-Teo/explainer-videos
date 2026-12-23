@@ -17,13 +17,13 @@ class Practice(VoiceoverScene):
     def jobs(self):
         cards = point_cards([
             (r"strategy and operations", r"consultants and in-house teams who find chapter four's practices, \ "
-             r"benchmark plants and run the turnaround", MGR),
+             r"benchmark plants and run the turnaround", MGR, "clipboard"),
             (r"corporate finance", r"valuing projects and acquisitions, \ choosing debt, \ chapter seven and "
-             r"chapter thirteen's work", FIN),
+             r"chapter thirteen's work", FIN, "calculator"),
             (r"people analytics", r"hiring, \ pay and promotion measured with the firm's own data, \ and tested "
-             r"where possible", WORK),
+             r"where possible", WORK, "p5"),
             (r"boards and investors", r"setting executive pay, \ watching managers, \ private equity's operating "
-             r"partners", OWN),
+             r"partners", OWN, "round_table"),
         ], width=12.6, cols=2, font_size=20).move_to(DOWN * 0.2)
         head = label(r"where the economics of the firm is used", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         with self.voiceover(

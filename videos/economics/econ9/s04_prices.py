@@ -130,7 +130,7 @@ class Prices(VoiceoverScene):
         ).arrange(DOWN, buff=0.4)
         hc = history_card(1874, r"L\'eon Walras, \ Lausanne", r"\emph{\'El\'ements d'\'economie politique pure}: \ "
                           r"all markets at once, \ cleared by an auctioneer who calls out prices", color=E.ACCENT,
-                          width=10.6, font_size=23)
+                          width=10.6, font_size=23, pic="swap")
         VGroup(hc, rows).arrange(DOWN, buff=0.45)
         with self.voiceover(
             "Leon Walras, in Lausanne in 1874, was the first to write down a whole economy of markets clearing at "

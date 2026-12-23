@@ -75,14 +75,14 @@ class Intermission(SoundScene):
             x, y = G["x"], G["y"]
             story = point_cards([
                 (r"structure", rf"concentration and \\ margins correlate \\ ({S['corr']:.2f}) with no \\ collusion "
-                               r"at all", LOSS),
+                               r"at all", LOSS, "!scatter"),
                 (r"the merger game", rf"the small twins: \\ +{100 * x['merged']:.0f}\%; \ the two \\ largest: "
-                                     rf"+{100 * y['merged']:.0f}\%", NEST[2]),
-                (r"conduct", r"a rotation of \\ demand reveals it", THEORY),
-                (r"logit", r"one parameter of \\ substitution; \ the \\ red bus problem", IV_C),
+                                     rf"+{100 * y['merged']:.0f}\%", NEST[2], "rings"),
+                (r"conduct", r"a rotation of \\ demand reveals it", THEORY, "gauge_face"),
+                (r"logit", r"one parameter of \\ substitution; \ the \\ red bus problem", IV_C, "two_paths"),
                 (r"BLP", rf"centred on the \\ truth: \ $\alpha$ = {C['mean']['blp_alpha']:.2f} \\ against "
-                         rf"{C['alpha']}", BLP_C),
-                (r"real cars", rf"plain logit: \\ {B['iv']['inelastic']} impossible \\ answers, \ even by IV", PRICE),
+                         rf"{C['alpha']}", BLP_C, "target"),
+                (r"real cars", rf"plain logit: \\ {B['iv']['inelastic']} impossible \\ answers, \ even by IV", PRICE, "car"),
             ], width=12.6, cols=3, font_size=21).move_to(DOWN * 0.3)
             head = label(r"The story so far", font_size=40).to_edge(UP, buff=0.5)
             self.play(FadeIn(head), LaggedStart(*[FadeIn(c, shift=UP * 0.1) for c in story.cards], lag_ratio=0.6),

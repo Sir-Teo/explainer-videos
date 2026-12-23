@@ -117,11 +117,11 @@ class Tails(VoiceoverScene):
         T = tables.WEITZMAN_2009.data
         cards = point_cards([
             (r"tipping points", r"ice sheets, \ the \\ Amazon, \ permafrost, \\ ocean currents: \\ changes that "
-                                r"feed \\ on themselves", HEAT),
+                                r"feed \\ on themselves", HEAT, "thermometer"),
             (r"Dietz et al., \ 2021", rf"eight together raise \\ the social cost of \\ carbon by about \\ "
-                                      rf"{T['tipping']}\%", LOSS),
-            (r"the tail", rf"about a {T['double']}\% chance \\ they more than \\ double it", LOSS),
-            (r"the lesson", r"uncertainty raises \\ the price of carbon, \\ it does not lower it", E.ACCENT),
+                                      rf"{T['tipping']}\%", LOSS, "coins_up"),
+            (r"the tail", rf"about a {T['double']}\% chance \\ they more than \\ double it", LOSS, "dice"),
+            (r"the lesson", r"uncertainty raises \\ the price of carbon, \\ it does not lower it", E.ACCENT, "price_tag"),
         ], width=12.8, cols=4, font_size=18).move_to(DOWN * 0.2)
         head = label(r"from fat tails to tipping points", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.6)
         tag = published_tag(tables.WEITZMAN_2009.tag, corner=DR, font_size=11)

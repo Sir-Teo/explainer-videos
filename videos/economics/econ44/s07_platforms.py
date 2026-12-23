@@ -110,10 +110,10 @@ class Platforms(VoiceoverScene):
     def antitrust(self):
         cards = point_cards([
             (r"market definition", r"one market or two? \\ in 2018 the Supreme \\ Court treated a card \\ "
-                                   r"network as one \\ (\emph{Ohio v. Amex})", FIRM1),
-            (r"pricing tests", r"a price below cost \\ on one side can \\ be efficient", FIRM2),
-            (r"evidence", r"Rysman: \ Yellow Pages \\ readers value ads, \\ advertisers value \\ readers", PATIENT),
-            (r"competition", r"rival platforms fight \\ for the side that \\ others follow", BUS),
+                                   r"network as one \\ (\emph{Ohio v. Amex})", FIRM1, "two_squares"),
+            (r"pricing tests", r"a price below cost \\ on one side can \\ be efficient", FIRM2, "price_tag"),
+            (r"evidence", r"Rysman: \ Yellow Pages \\ readers value ads, \\ advertisers value \\ readers", PATIENT, "book"),
+            (r"competition", r"rival platforms fight \\ for the side that \\ others follow", BUS, "scales"),
         ], width=12.8, cols=4, font_size=18).move_to(DOWN * 0.1)
         head = label(r"what changes for antitrust", font_size=28, color=E.ACCENT).to_edge(UP, buff=0.6)
         tag = published_tag(tables.PLATFORMS.tag, corner=DR, font_size=11)

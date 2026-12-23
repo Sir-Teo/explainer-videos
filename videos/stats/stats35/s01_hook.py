@@ -23,7 +23,7 @@ class Hook(StatsScene):
                           r"Jonas Salk's killed-virus vaccine is tested on nearly two million American schoolchildren, "
                           r"the `polio pioneers': \ the largest public-health experiment ever run. \ Two designs are used "
                           r"side by side, \ in different parts of the country", color=Y1C, width=11.0,
-                          font_size=23).move_to([0, 0.9, 0])
+                          font_size=23, pic="syringe").move_to([0, 0.9, 0])
         rows = fit_rows(VGroup(
             label(r"polio struck tens of thousands of children a year; \ 1952: \ over 57,000 cases in the US", font_size=24),
             label(r"a rare disease with huge swings from year to year: \ a before-and-after comparison would be confounded by calendar time", font_size=24, color=MISSC),

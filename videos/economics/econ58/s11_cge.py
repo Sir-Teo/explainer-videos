@@ -146,11 +146,11 @@ class CGE(VoiceoverScene):
         F = tables.FRONTIER58
         hc = history_card(1993, r"the NAFTA debate", r"three of the most prominent applied general equilibrium "
                           r"models predicted how trade between Mexico, Canada and the United States would change, "
-                          r"industry by industry", color=TRAV, width=11.0, font_size=22)
+                          r"industry by industry", color=TRAV, width=11.0, font_size=22, pic="container")
         kc = history_card(2005, r"Timothy Kehoe's audit", r"they drastically underestimated the growth of trade; "
                           r"\ their predictions for each industry were roughly uncorrelated with what happened; \ "
                           r"the biggest growth came in goods hardly traded before", color=COST, width=11.0,
-                          font_size=22)
+                          font_size=22, pic="ruler")
         lesson = label(r"a model's structure is a forecast too: \ check it afterwards", font_size=28,
                        color=E.ACCENT)
         VGroup(hc, kc, lesson).arrange(DOWN, buff=0.45).move_to(DOWN * 0.1)

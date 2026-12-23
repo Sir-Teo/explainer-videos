@@ -142,12 +142,12 @@ class HO(VoiceoverScene):
         R = H["rybczynski"]["dQ"]
         S = load("stolper")
         cards = point_cards([
-            (r"Heckscher-Ohlin", r"a country exports \\ the good that uses \\ its abundant factor", ISLAND),
-            (r"factor price equalization", r"free trade in goods \\ equalizes wages \\ and rents", CAPITAL),
+            (r"Heckscher-Ohlin", r"a country exports \\ the good that uses \\ its abundant factor", ISLAND, "container"),
+            (r"factor price equalization", r"free trade in goods \\ equalizes wages \\ and rents", CAPITAL, "$=$"),
             (r"Stolper-Samuelson", rf"cloth +10\%: \\ wage {100 * S['dw']:+.0f}\%, \\ rent {100 * S['dr']:+.0f}\%",
-             CLOTH),
+             CLOTH, "steps"),
             (r"Rybczynski", rf"the Archipelago's capital +10\%: \\ machines {100 * R[1]:+.0f}\%, \\ cloth "
-                            rf"{100 * R[0]:+.0f}\%", MACH),
+                            rf"{100 * R[0]:+.0f}\%", MACH, "factory"),
         ], width=12.8, cols=4, font_size=20).move_to(DOWN * 0.1)
         head = label(r"four theorems from one picture", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.6)
         tag = island_tag(corner=DR, font_size=14)

@@ -126,7 +126,7 @@ class Outro(VoiceoverScene):
     def next_part(self):
         hc = history_card(2001, r"Marianne Bertrand and Sendhil Mullainathan", r"answer help-wanted advertisements in "
                           r"Boston and Chicago with invented r\'esum\'es, \ identical but for the name at the top: \ "
-                          r"White-sounding names get 50\% more call-backs", color=E.ACCENT, width=10.4, font_size=24)
+                          r"White-sounding names get 50\% more call-backs", color=E.ACCENT, width=10.4, font_size=24, pic="envelope")
         nxt = VGroup(label(r"Next: \ Part 39 \ $\cdot$ \ Act VIII, \ Work and the State", font_size=30, color=GREY_B),
                      label(r"The Wage Structure", font_size=46),
                      label(r"why are some people paid so much more than others, \ and how much of the gap is unfair?",

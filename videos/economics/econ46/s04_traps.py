@@ -155,12 +155,12 @@ class Traps(VoiceoverScene):
         Tk = tables.TRAPS_46.data
         cards = point_cards([
             (r"the sceptics", r"Kraay and McKenzie, \\ 2014: \ little evidence \\ for most traps; \ the \\ strongest "
-                              r"are \\ geographic", HOLD),
-            (r"the test", r"give a large asset \\ at random, \ and \\ watch who climbs", TRIAL),
+                              r"are \\ geographic", HOLD, "?"),
+            (r"the test", r"give a large asset \\ at random, \ and \\ watch who climbs", TRIAL, "cow"),
             (r"Bangladesh", rf"{Tk['households']:,} households, \\ {Tk['years']} years: \ a cow \\ from BRAC, \ given "
-                            r"\\ at random", POOR),
+                            r"\\ at random", POOR, "house"),
             (r"the finding", rf"a threshold in assets; \\ the trap costs {Tk['misallocation']} \\ times what it "
-                             r"would \\ cost to push across", ESCAPE),
+                             r"would \\ cost to push across", ESCAPE, "floor_line"),
         ], width=12.8, cols=4, font_size=18).move_to(DOWN * 0.2)
         head = label(r"do traps exist?", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.6)
         tag = published_tag(tables.TRAPS_46.tag, corner=DR, font_size=11)

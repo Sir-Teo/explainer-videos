@@ -47,10 +47,10 @@ class Models(VoiceoverScene):
     def pit_model(self):
         kept = point_cards([
             (r"kept", r"each person trades one unit; \ each knows only their own card; \ deals are called out to "
-             r"everyone; \ the same cards each period", E.ACCENT),
-            (r"left out", r"names and faces; \ haggling, trust, fatigue; \ what the thing is; \ the weather", GREY_B),
+             r"everyone; \ the same cards each period", E.ACCENT, "p4"),
+            (r"left out", r"names and faces; \ haggling, trust, fatigue; \ what the thing is; \ the weather", GREY_B, "!speech"),
             (r"which mattered?", r"the rules: \ calling out to everyone made prices converge (Chamberlin and Smith); "
-             r"\ intelligence: \ random traders still captured most of the gains (Gode and Sunder)", E.AGORA),
+             r"\ intelligence: \ random traders still captured most of the gains (Gode and Sunder)", E.AGORA, "?"),
         ], width=12.6, cols=3, font_size=23).move_to(UP * 0.2)
         head = heading(r"The pit, as a model")
         bottom = label(r"you find out which assumptions matter \ by changing them, \ one at a time", font_size=28,
@@ -77,10 +77,10 @@ class Models(VoiceoverScene):
         fr = history_card(1953, r"Milton Friedman, \ ``The Methodology of Positive Economics''",
                           r"judge a model by its predictions: \ an expert billiard player shoots as if he knew the "
                           r"equations of mechanics, \ though he has never seen them", color=E.DEMAND, width=6.1,
-                          font_size=23)
+                          font_size=23, pic="billiard")
         ro = history_card(2015, r"Dani Rodrik, \ \emph{Economics Rules}",
                           r"economics is a collection of models, \ each true of some situations and false of others; "
-                          r"\ the skill is knowing which one applies", color=E.SUPPLY, width=6.1, font_size=23)
+                          r"\ the skill is knowing which one applies", color=E.SUPPLY, width=6.1, font_size=23, pic="book")
         VGroup(fr, ro).arrange(RIGHT, buff=0.5, aligned_edge=UP).to_edge(UP, buff=0.6)
         mid = label(r"and a model that predicts well can still mislead \ when the world it describes changes "
                     r"(Part 4)", font_size=26, color=GREY_A).next_to(VGroup(fr, ro), DOWN, buff=0.7)
@@ -104,7 +104,7 @@ class Models(VoiceoverScene):
 
     def is_ought(self):
         hume = history_card(1740, r"David Hume, \ \emph{A Treatise of Human Nature}, Book III",
-                            r"no ``ought'' follows from ``is'' alone", color=E.OUGHT, width=7.2, font_size=24)
+                            r"no ``ought'' follows from ``is'' alone", color=E.OUGHT, width=7.2, font_size=24, pic="scales")
         hume.to_edge(UP, buff=0.4)
         io = is_ought_card(r"in the standard model, a ceiling on rents below the market price lowers rents for "
                            r"those who keep their homes, \ and fewer homes are offered to rent (checked against "

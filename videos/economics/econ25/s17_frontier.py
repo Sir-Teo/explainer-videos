@@ -81,10 +81,10 @@ class Frontier(VoiceoverScene):
 
     def open_(self):
         cards = point_cards([
-            (r"at par?", r"will private digital dollars \\ always be worth a dollar?", MONEY),
-            (r"banks", r"if deposits move to tokens, \\ who makes the loans?", BANK),
-            (r"privacy", r"cash is anonymous; \\ should digital money be?", CB),
-            (r"many moneys", r"Kiyotaki and Wright again: \\ which will people accept?", PRICE),
+            (r"at par?", r"will private digital dollars \\ always be worth a dollar?", MONEY, "pay_card"),
+            (r"banks", r"if deposits move to tokens, \\ who makes the loans?", BANK, "bank_building"),
+            (r"privacy", r"cash is anonymous; \\ should digital money be?", CB, "eye_crossed"),
+            (r"many moneys", r"Kiyotaki and Wright again: \\ which will people accept?", PRICE, "phone"),
         ], width=12.0, cols=2, font_size=22).move_to(DOWN * 0.2)
         head = label(r"open questions", font_size=34, color=E.ACCENT).to_edge(UP, buff=0.6)
         with self.voiceover(

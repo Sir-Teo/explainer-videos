@@ -17,7 +17,7 @@ class Piece(VoiceoverScene):
     def switch(self):
         lz = tables.LAZEAR_2000.data
         hc = history_card(1994, r"Safelite Glass, \ Columbus, Ohio", r"the largest installer of car windscreens in the "
-                          r"United States", color=PAY, width=11.0, font_size=24).to_edge(UP, buff=0.45)
+                          r"United States", color=PAY, width=11.0, font_size=24, pic="car").to_edge(UP, buff=0.45)
         rows = VGroup(
             label(r"before: \ installers paid by the hour, \ with a minimum standard to meet", font_size=24),
             label(r"a new computer system records who installed each windscreen", font_size=24, color=SIGNAL),

@@ -75,16 +75,16 @@ class Intermission(SoundScene):
             b = Dd["designs"]
             story = point_cards([
                 (r"the camel", rf"published results: \ {C['caliper']['ratio']:.1f} just above 1.96 per one just "
-                 rf"below; \ first tries: \ {C['caliper_first']['ratio']:.1f}", PUB),
-                (r"Play it", r"results just past the line replicate about half the time", TRUE),
+                 rf"below; \ first tries: \ {C['caliper_first']['ratio']:.1f}", PUB, "two_humps"),
+                (r"Play it", r"results just past the line replicate about half the time", TRUE, "controller"),
                 (r"the laboratories", rf"11 of 18 replicated, \ effects two thirds as large; \ the simulated field: "
-                 rf"{100 * R['rate']:.0f}\%", FIRST),
+                 rf"{100 * R['rate']:.0f}\%", FIRST, "flask"),
                 (r"reproduction", r"from the files alone, \ fewer than half of papers in 2015; \ now checked before "
-                 r"publication", STATE),
+                 r"publication", STATE, "folder"),
                 (r"designs", rf"missing insignificant results: \ trials {100 * (1 - b['RCT']['beta']):.0f}\%, \ "
-                 rf"instruments {100 * (1 - b['IV']['beta']):.0f}\%", FAIL),
+                 rf"instruments {100 * (1 - b['IV']['beta']):.0f}\%", FAIL, "options"),
                 (r"correction", rf"the selection model recovers {M['ak']['theta']:.3f} against a truth of "
-                 rf"{M['theta']:.3f}".replace("-", "{-}"), ROW),
+                 rf"{M['theta']:.3f}".replace("-", "{-}"), ROW, "snip"),
             ], width=12.6, cols=3, font_size=19).move_to(DOWN * 0.3)
             head = label(r"The story so far", font_size=40).to_edge(UP, buff=0.5)
             self.play(FadeIn(head), LaggedStart(*[FadeIn(c, shift=UP * 0.1) for c in story.cards], lag_ratio=0.6),

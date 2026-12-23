@@ -104,12 +104,12 @@ class UBI(VoiceoverScene):
         T = tables.UBI_TRIALS.data
         cards = point_cards([
             (r"Finland, \ 2017--18", rf"{T['fi_n']:,} unemployed \\ people, \ {T['fi_eur']} euros \\ a month: \ "
-                                     r"slightly \\ more work, \ better \\ reported wellbeing", UNEMP),
+                                     r"slightly \\ more work, \ better \\ reported wellbeing", UNEMP, "note_bill"),
             (r"United States, \ 2020s", rf"{T['or_n']:,} people, \ \${T['or_usd']:,} \\ a month for three \\ years: "
-                                        rf"\ about \\ {T['or_hours']} hours less \\ work a week", PENSION),
+                                        rf"\ about \\ {T['or_hours']} hours less \\ work a week", PENSION, "wallet"),
             (r"Kenya, \ 2020s", rf"lump sums of about \\ \${T['ke_lump']} beat the same \\ money paid monthly; \\ no "
-                                r"sign of less work", GAIN),
-            (r"what trials miss", r"who pays, \ and what \\ happens when \\ everyone gets it", HOLD),
+                                r"sign of less work", GAIN, "coins_up"),
+            (r"what trials miss", r"who pays, \ and what \\ happens when \\ everyone gets it", HOLD, "?"),
         ], width=12.8, cols=4, font_size=19).move_to(DOWN * 0.1)
         head = label(r"what the trials found", font_size=28, color=E.ACCENT).to_edge(UP, buff=0.6)
         tag = published_tag(tables.UBI_TRIALS.tag, corner=DR, font_size=11)

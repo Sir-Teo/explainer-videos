@@ -132,7 +132,7 @@ class Outro(VoiceoverScene):
 
     def next_part(self):
         hc = history_card(1957, r"Milton Friedman", r"people spend out of the income they expect, \ not the income "
-                          r"they have this year", color=E.ACCENT, width=10.4, font_size=24)
+                          r"they have this year", color=E.ACCENT, width=10.4, font_size=24, pic="wallet")
         nxt = VGroup(label(r"Next: \ Part 22 \ $\cdot$ \ Act V, \ The Long Run", font_size=30, color=GREY_B),
                      label(r"Consumption and Saving", font_size=46),
                      label(r"how do households decide how much to spend today?", font_size=26,

@@ -122,12 +122,12 @@ class Value(VoiceoverScene):
         v = next(r["mvpf"] for r in B["rows"] if r["child_return"] == 0.0 and abs(r["mcpf"] - B["mcpfs"][1]) < 1e-9)
         cards = point_cards([
             (r"the judgment", rf"is a dollar to a family below the line worth at least {1 / v:.2f} dollars to a "
-                              r"top earner?", NEW),
+                              r"top earner?", NEW, "scales"),
             (r"Hendren's comparison", r"the allowance's value per dollar against the surtax's: \ with equal "
-                                      r"weights, \ spend if the first is larger", BUDGET),
-            (r"what the economist adds", r"the numbers on each side of the judgment, \ and how sure they are", WORK),
+                                      r"weights, \ spend if the first is larger", BUDGET, "two_docs"),
+            (r"what the economist adds", r"the numbers on each side of the judgment, \ and how sure they are", WORK, "calculator"),
             (r"what the economist cannot add", r"the weights themselves: \ that is the minister's, \ and the "
-                                               r"voters'", HOLD),
+                                               r"voters'", HOLD, "!scales"),
         ], width=12.4, cols=2, font_size=21).move_to(DOWN * 0.2)
         head = label(r"where the numbers stop", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.6)
         with self.voiceover(

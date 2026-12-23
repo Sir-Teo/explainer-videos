@@ -14,13 +14,13 @@ class Question(VoiceoverScene):
     def tests(self):
         cards = point_cards([
             (r"important", r"congestion wastes time and fuel, \ and the toll moves money from drivers to transit: \ "
-             r"who gains and who pays matters to millions", TOLL),
+             r"who gains and who pays matters to millions", TOLL, "clock"),
             (r"answerable", r"public data on crossings, \ entries, \ miles and bus speeds, \ before and after a "
-             r"date set by law", DATA),
+             r"date set by law", DATA, "table"),
             (r"not yet answered", r"the charge is new, \ and the official figure compares entries with a "
-             r"projection: \ other comparisons are open", TRUE),
+             r"projection: \ other comparisons are open", TRUE, "?"),
             (r"yours to answer", r"a design you can defend, \ a model small enough to check, \ a counterfactual "
-             r"someone needs", MODEL),
+             r"someone needs", MODEL, "key"),
         ], width=12.6, cols=2, font_size=19).move_to(DOWN * 0.2)
         head = label(r"three tests for a question, \ and a fourth", font_size=30, color=E.ACCENT).to_edge(UP,
                                                                                                     buff=0.5)

@@ -118,12 +118,12 @@ class Survived(VoiceoverScene):
     def others(self):
         cards = point_cards([
             (r"news shocks", r"Beaudry and Portier, \ 2006: \ stock prices \\ jump on news of future \\ "
-                             r"technology, \ and spending \\ moves before it arrives", INVEST),
+                             r"technology, \ and spending \\ moves before it arrives", INVEST, "newspaper"),
             (r"uncertainty shocks", r"Bloom, \ 2009: \ when uncertainty \\ jumps, \ firms pause hiring \\ and "
-                                    r"investing, \ then rebound", TECH),
+                                    r"investing, \ then rebound", TECH, "dice"),
             (r"investment shocks", r"shocks to how cheaply \\ saving becomes capital: \\ in estimated models, "
-                                   r"\\ a large share of the cycle", OUTPUT),
-            (r"the lesson", r"many shocks, \ many frictions, \\ one framework to \\ put them in", E.ACCENT),
+                                   r"\\ a large share of the cycle", OUTPUT, "factory"),
+            (r"the lesson", r"many shocks, \ many frictions, \\ one framework to \\ put them in", E.ACCENT, "puzzle"),
         ], width=12.8, cols=2, font_size=21).move_to(DOWN * 0.1)
         tag = published_tag(r"Beaudry and Portier, \ \emph{AER} 96(4) (2006); \ Bloom, \ \emph{Econometrica} 77(3) "
                             r"(2009); \ Justiniano, \ Primiceri and Tambalotti, \ \emph{JME} 57(2) (2010)", corner=DR,

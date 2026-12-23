@@ -63,13 +63,13 @@ class Culture(VoiceoverScene):
     def copying(self):
         cards = point_cards([
             (r"the puzzle", r"Toyota's methods were studied and written up for decades, \ yet rivals who copied the "
-             r"visible parts rarely matched the results", COST),
+             r"visible parts rarely matched the results", COST, "car"),
             (r"NUMMI, \ 1984", r"General Motors and Toyota run a California plant together; \ it reaches Toyota's "
-             r"quality with GM's former workers, \ but GM struggles to spread the system", MGR),
+             r"quality with GM's former workers, \ but GM struggles to spread the system", MGR, "factory"),
             (r"the explanation", r"the practices rest on relational contracts: \ shared understanding of what is "
-             r"expected and what will be rewarded, \ built over years", OWN),
+             r"expected and what will be rewarded, \ built over years", OWN, "deal"),
             (r"why it does not transfer", r"a new rule can be copied in a day; \ the trust that makes people "
-             r"follow it cannot", GAIN),
+             r"follow it cannot", GAIN, "two_docs"),
         ], width=12.6, cols=2, font_size=20).move_to(DOWN * 0.2)
         head = label(r"why practices do not travel", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         tag = published_tag(r"Gibbons and Henderson, \ Organization Science 23(5) (2012)", corner=DL, font_size=12)

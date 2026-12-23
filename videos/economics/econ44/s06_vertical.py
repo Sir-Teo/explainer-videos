@@ -60,11 +60,11 @@ class Vertical(VoiceoverScene):
 
     def fixes(self):
         cards = point_cards([
-            (r"merge", r"one firm, \\ one markup", GAIN),
-            (r"two-part tariff", r"sell at cost, \\ charge a fixed fee \\ for the right", PATIENT),
+            (r"merge", r"one firm, \\ one markup", GAIN, "rings"),
+            (r"two-part tariff", r"sell at cost, \\ charge a fixed fee \\ for the right", PATIENT, "ticket"),
             (r"resale price \\ maintenance", r"the maker sets \\ the retail price; \\ judged case by case \\ since "
-                                              r"\emph{Leegin} (2007)", FIRM1),
-            (r"but", r"the same contracts \\ can soften \\ competition among \\ retailers or makers", LOSS),
+                                              r"\emph{Leegin} (2007)", FIRM1, "price_tag"),
+            (r"but", r"the same contracts \\ can soften \\ competition among \\ retailers or makers", LOSS, "two_paths"),
         ], width=12.8, cols=4, font_size=18).move_to(DOWN * 0.1)
         head = label(r"three fixes, \ and a warning", font_size=28, color=E.ACCENT).to_edge(UP, buff=0.6)
         tag = published_tag(tables.VERTICAL.tag, corner=DR, font_size=11)

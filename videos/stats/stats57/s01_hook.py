@@ -26,7 +26,7 @@ class Hook(StatsScene):
         hc = history_card(1956, r"R. R. Bahadur \& L. J. Savage, \ \emph{The nonexistence of certain statistical procedures}",
                           r"in the \emph{Annals}: \ over the family of all distributions with a finite mean, \ no confidence interval "
                           r"of bounded length covers the mean with probability bounded away from zero, \ and no test of a mean has "
-                          r"power above its size", color=MISSC, width=11.4, font_size=23).move_to([0, 1.0, 0])
+                          r"power above its size", color=MISSC, width=11.4, font_size=23, pic="!target").move_to([0, 1.0, 0])
         rows = fit_rows(VGroup(
             label(r"a finite mean is not enough: \ a tiny chance of a huge value can move it anywhere", font_size=26, color=GREY_A),
             label(r"and a sample of any fixed size will usually not see that value", font_size=26, color=MISSC),

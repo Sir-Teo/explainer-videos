@@ -127,7 +127,7 @@ class Outro(VoiceoverScene):
     def next_part(self):
         hc = history_card(1980, r"Simon and Ehrlich", r"bet on the prices of five metals over ten years; \ in 1990 "
                           r"Ehrlich mails Simon a cheque for \$576.07, \ though over many other decades he would have "
-                          r"won", color=E.ACCENT, width=10.4, font_size=24)
+                          r"won", color=E.ACCENT, width=10.4, font_size=24, pic="weights")
         nxt = VGroup(label(r"Next: \ Part 48 \ $\cdot$ \ Act IX, \ The Fields", font_size=30, color=GREY_B),
                      label(r"Environment and Climate", font_size=46),
                      label(r"what is a tonne of carbon dioxide worth, \ and what does the answer turn on?",

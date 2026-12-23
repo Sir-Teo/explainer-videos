@@ -33,7 +33,7 @@ class Axioms(StatsScene):
         hc = history_card(1933, r"Andrey Kolmogorov, aged 30: \ \emph{Grundbegriffe der "
                           r"Wahrscheinlichkeitsrechnung}", r"Hilbert's sixth problem (1900) had asked for axioms of "
                           r"probability; \ Kolmogorov built them on measure theory", color=S.MUSEUM, width=6.0,
-                          font_size=22).to_corner(UL, buff=0.35)
+                          font_size=22, pic="book").to_corner(UL, buff=0.35)
         sq = Square(side_length=3.6, stroke_color=GREY_A, stroke_width=2.5, fill_color=CELL, fill_opacity=1)
         sq.move_to([-3.4, -1.2, 0])
         om = MathTex(r"\Omega", font_size=40, color=GREY_A).next_to(sq, UP, buff=0.12).align_to(sq, LEFT)
@@ -220,7 +220,7 @@ class Axioms(StatsScene):
         head = VGroup(own_l, owners).arrange(RIGHT, buff=0.2).next_to(tiles, UP, buff=0.4)
         hc = history_card(1708, r"Pierre R\'emond de Montmort, \ \emph{le probl\`eme des rencontres}",
                           r"hats returned at random: \ what is the chance that nobody gets their own?",
-                          color=S.MUSEUM, width=5.6, font_size=22).move_to([3.5, 2.0, 0])
+                          color=S.MUSEUM, width=5.6, font_size=22, pic="shuffle").move_to([3.5, 2.0, 0])
         cnt = MathTex(rf"{d['d4']} \text{{ of }} {d['n4']}", r"=", r"\tfrac{3}{8}", font_size=38).move_to([3.5, 0.0, 0])
         cnt[2].set_color(EXACT)
         rows = [

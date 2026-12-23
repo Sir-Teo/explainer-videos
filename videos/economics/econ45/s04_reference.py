@@ -165,10 +165,10 @@ class Reference(VoiceoverScene):
 
     def where(self):
         cards = point_cards([
-            (r"what you hold", r"the mug in \\ your hands", SELL),
-            (r"the status quo", r"your current plan, \\ job, \ or price", PLAN),
-            (r"a goal", r"four hours, \ par, \\ the price you paid", GYM),
-            (r"what you expected", r"Koszegi and Rabin: \\ recent expectations \\ set the point", SOPH),
+            (r"what you hold", r"the mug in \\ your hands", SELL, "teacup"),
+            (r"the status quo", r"your current plan, \\ job, \ or price", PLAN, "shield_check"),
+            (r"a goal", r"four hours, \ par, \\ the price you paid", GYM, "target"),
+            (r"what you expected", r"Koszegi and Rabin: \\ recent expectations \\ set the point", SOPH, "crystal"),
         ], width=12.8, cols=4, font_size=18).move_to(DOWN * 0.2)
         head = label(r"where is the reference point?", font_size=28, color=E.ACCENT).to_edge(UP, buff=0.6)
         foot = label(r"the theory is only as useful as its answer to this question", font_size=21,

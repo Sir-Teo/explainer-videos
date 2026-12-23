@@ -127,7 +127,7 @@ class Inequalities(StatsScene):
                      font_size=22).move_to([4.4, -1.6, 0])
         hc = history_card(1867, r"Bienaym\'e (1853), \ Chebyshev (1867)", r"the first general bound on how far a variable "
                           r"strays from its mean, \ with nothing assumed but a variance", color=S.MUSEUM, width=4.6,
-                          font_size=20).move_to([4.4, -0.15, 0])
+                          font_size=20, pic="bell_shift").move_to([4.4, -0.15, 0])
         intro = label('From a variance to a probability bound', font_size=36)
         with self.voiceover(
             "Feed it the variance. <bookmark mark='a'/> The event that X is k standard deviations or more from its "

@@ -96,12 +96,12 @@ class Intermission(SoundScene):
             self.play(*[FadeOut(m) for m in (fill, ax, *grown.values(), year, legend, intro, src, stag,
                                              *[m for m, _, _ in notes_])], run_time=1.0)
             story = point_cards([
-                (r"Play it", r"the Boston rule punished \\ the truth; \ DA did not", YOU),
-                (r"mechanisms", r"look only at rules \\ where truth is safe", MECH),
-                (r"Clarke's rule", r"pay for the harm you do; \\ the budget won't balance", MONEY),
-                (r"no perfect bargain", r"private values waste \\ some good trades", HELD),
-                (r"Gale and Shapley", r"a stable matching \\ always exists", STABLE),
-                (r"who asks", r"the asking side gets \\ its best stable match", PROPOSE),
+                (r"Play it", r"the Boston rule punished \\ the truth; \ DA did not", YOU, "controller"),
+                (r"mechanisms", r"look only at rules \\ where truth is safe", MECH, "shield_check"),
+                (r"Clarke's rule", r"pay for the harm you do; \\ the budget won't balance", MONEY, "price_tag"),
+                (r"no perfect bargain", r"private values waste \\ some good trades", HELD, "!deal"),
+                (r"Gale and Shapley", r"a stable matching \\ always exists", STABLE, "rings"),
+                (r"who asks", r"the asking side gets \\ its best stable match", PROPOSE, "hand"),
             ], width=12.6, cols=3, font_size=22).move_to(DOWN * 0.3)
             head = label(r"The story so far", font_size=40).to_edge(UP, buff=0.5)
             self.play(FadeIn(head), LaggedStart(*[FadeIn(c, shift=UP * 0.1) for c in story.cards], lag_ratio=0.6),

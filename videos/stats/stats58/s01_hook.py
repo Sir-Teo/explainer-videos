@@ -22,7 +22,7 @@ class Hook(LectureMixin, StatsScene):
                           r"a Navy officer complains that a test of two alternative methods ran on long after a seasoned "
                           r"observer could see the answer; \ W. Allen Wallis and Milton Friedman ask whether a test can "
                           r"stop as soon as the evidence suffices, \ and take the question to Abraham Wald", color=SPRTC,
-                          width=11.4, font_size=23).move_to([0, 1.0, 0])
+                          width=11.4, font_size=23, pic="hourglass").move_to([0, 1.0, 0])
         rows = fit_rows(VGroup(
             label(r"Wald's answer: \ the sequential probability ratio test", font_size=26, color=SPRTC),
             label(r"classified until 1945; \ published in the \emph{Annals} that year, \ and as a book in 1947", font_size=24, color=GREY_A),

@@ -21,7 +21,7 @@ class Hook(StatsScene):
                           r"``An appraisal of least squares programs for the electronic computer from the point of view of "
                           r"the user'': \ sixteen years of employment data, \ seven coefficients, \ run through the "
                           r"regression programs of the day. \ Many printed answers with hardly a digit right",
-                          color=PATH, width=11.0, font_size=23).move_to([0, 1.0, 0])
+                          color=PATH, width=11.0, font_size=23, pic="calculator").move_to([0, 1.0, 0])
         rows = fit_rows(VGroup(
             label(r"the programs did nothing wrong in algebra", font_size=24),
             label(r"they solved the right equations the wrong way", font_size=24, color=RES),

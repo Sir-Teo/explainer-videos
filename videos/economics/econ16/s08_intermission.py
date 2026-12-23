@@ -78,12 +78,12 @@ class Intermission(SoundScene):
             self.play(*[FadeOut(m) for m in (fill, ax, grown, year, intro, src, stag, *[m for m, _, _ in notes_])],
                       run_time=1.0)
             story = point_cards([
-                (r"Play it", r"52.5 in sale A, \ 70 in sale B: \\ six shells either way", YOU),
-                (r"four formats", r"two games: \ Dutch is sealed; \\ English is Vickrey's, \ nearly", SECOND),
-                (r"Vickrey", r"pay the next bid, \\ and truth is dominant", SECOND),
-                (r"shading", r"bid $\tfrac{n-1}{n}$ of your value: \\ more rivals, \ less shading", FIRST),
-                (r"equivalence", r"who wins fixes \\ what is paid", PRICE),
-                (r"failures", r"risk, \ links, \ asymmetry, \\ collusion, \ entry", HOLD),
+                (r"Play it", r"52.5 in sale A, \ 70 in sale B: \\ six shells either way", YOU, "container"),
+                (r"four formats", r"two games: \ Dutch is sealed; \\ English is Vickrey's, \ nearly", SECOND, "two_paths"),
+                (r"Vickrey", r"pay the next bid, \\ and truth is dominant", SECOND, "trophy"),
+                (r"shading", r"bid $\tfrac{n-1}{n}$ of your value: \\ more rivals, \ less shading", FIRST, "eye_crossed"),
+                (r"equivalence", r"who wins fixes \\ what is paid", PRICE, "$=$"),
+                (r"failures", r"risk, \ links, \ asymmetry, \\ collusion, \ entry", HOLD, "!shield_check"),
             ], width=12.6, cols=3, font_size=22).move_to(DOWN * 0.3)
             head = label(r"The story so far", font_size=40).to_edge(UP, buff=0.5)
             self.play(FadeIn(head), LaggedStart(*[FadeIn(c, shift=UP * 0.1) for c in story.cards], lag_ratio=0.6),

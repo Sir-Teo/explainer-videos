@@ -125,7 +125,7 @@ class Outro(VoiceoverScene):
         hc = history_card(2006, r"Robert Jensen and Nolan Miller, \ Hunan province, China",
                           r"they subsidize rice for poor households, \ and many buy less rice, \ not more: \ a "
                           r"Giffen good, \ explained by an equation Slutsky wrote in 1915", color=E.ACCENT, width=9.0,
-                          font_size=26).move_to(UP * 0.6)
+                          font_size=26, pic="sack").move_to(UP * 0.6)
         lead = label(r"from one choice \ to a change of price", font_size=40, color=GREY_A)
         nxt = VGroup(label(r"Next: \ Part 6", font_size=30, color=GREY_B),
                      label(r"Demand", font_size=56, color=WHITE),

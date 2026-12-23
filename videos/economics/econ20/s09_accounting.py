@@ -41,7 +41,7 @@ class Accounting(VoiceoverScene):
     def solow57(self):
         a = load("accounting")["solow57"]
         hc = history_card(1957, r"Robert Solow", r"\emph{Technical Change and the Aggregate Production Function}, "
-                          r"\ Review of Economics and Statistics", color=TFP, width=11.4, font_size=23).to_edge(
+                          r"\ Review of Economics and Statistics", color=TFP, width=11.4, font_size=23, pic="gear").to_edge(
             UP, buff=0.45)
         bar_w = 10.0
         base = hc.get_bottom() + DOWN * 1.6
@@ -212,10 +212,10 @@ class Accounting(VoiceoverScene):
 
     def inside(self):
         cards = point_cards([
-            (r"technology", r"new ideas, \\ new machines", TFP),
-            (r"organization", r"management, \\ better use of the same inputs", OUTPUT),
-            (r"reallocation", r"workers moving \\ from farms to factories", LABOUR),
-            (r"mismeasurement", r"better machines \\ counted as more machines?", HOLD),
+            (r"technology", r"new ideas, \\ new machines", TFP, "light_bulb"),
+            (r"organization", r"management, \\ better use of the same inputs", OUTPUT, "org_chart"),
+            (r"reallocation", r"workers moving \\ from farms to factories", LABOUR, "field"),
+            (r"mismeasurement", r"better machines \\ counted as more machines?", HOLD, "ruler"),
         ], width=12.6, cols=2, font_size=23).move_to(DOWN * 0.2)
         head = label(r"what is in the residual?", font_size=36, color=E.ACCENT).to_edge(UP, buff=0.5)
         tag = published_tag(r"Jorgenson and Griliches, REStud 34(3) (1967)", corner=DR, font_size=12)

@@ -22,7 +22,7 @@ class Signals(VoiceoverScene):
     def fishers(self):
         hc = history_card(1973, r"Michael Spence, \ ``Job Market Signaling''", r"a doctoral thesis at Harvard: \ the "
                           r"informed side moves first, \ and spends money to be believed", color=SIGNAL, width=11.4,
-                          font_size=24).to_edge(UP, buff=0.45)
+                          font_size=24, pic="mortarboard").to_edge(UP, buff=0.45)
         s = load("spence")
         rows = VGroup(
             label(rf"two kinds of fisher: \ weak ones land {s['theta_low']:.0f} basket a day, \ strong ones "

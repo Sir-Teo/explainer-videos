@@ -21,7 +21,7 @@ class Hook(LectureMixin, StatsScene):
         hc = history_card(2019, r"B. Recht, \ R. Roelofs, \ L. Schmidt \& V. Shankar, \ \emph{Do ImageNet classifiers generalize to ImageNet?}",
                           r"at ICML: \ they rebuilt ImageNet's test set from new images, \ following the original collection "
                           r"process as closely as they could; \ MatchedFrequency collection: \ evaluated models lost 11--14 percentage points "
-                          r"of top-1 accuracy", color=NAIVEC, width=11.4, font_size=23).move_to([0, 1.0, 0])
+                          r"of top-1 accuracy", color=NAIVEC, width=11.4, font_size=23, pic="photo").move_to([0, 1.0, 0])
         rows = fit_rows(VGroup(
             label(r"benchmark improvements generally transferred; \ rankings alone do not exclude overfitting", font_size=26, color=GREY_A),
             label(r"similar collection procedures can produce consequential distribution shifts", font_size=26, color=TGTC),

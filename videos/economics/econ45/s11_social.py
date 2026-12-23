@@ -113,10 +113,10 @@ class Social(VoiceoverScene):
 
     def dictator(self):
         cards = point_cards([
-            (r"the dictator game", r"one player splits \\ money with another \\ who has no say", PLAN),
-            (r"most give something", r"in the standard \\ game, \ even \\ to a stranger", GAIN),
-            (r"List, \ 2007", r"let dictators also \\ take, \ and giving \\ falls sharply", LOSS),
-            (r"what it measures", r"preferences, \\ and also the menu \\ and being watched", HOLD),
+            (r"the dictator game", r"one player splits \\ money with another \\ who has no say", PLAN, "two_chairs"),
+            (r"most give something", r"in the standard \\ game, \ even \\ to a stranger", GAIN, "coin"),
+            (r"List, \ 2007", r"let dictators also \\ take, \ and giving \\ falls sharply", LOSS, "hand"),
+            (r"what it measures", r"preferences, \\ and also the menu \\ and being watched", HOLD, "eye"),
         ], width=12.8, cols=4, font_size=18).move_to(UP * 0.4)
         fine = label(r"a fine is a price: \ Part 1's day-care fine raised late pickups at six centres; \ a later "
                      r"survey-based \\ study did not find the same effect in its setting. \ Incentives can crowd out "

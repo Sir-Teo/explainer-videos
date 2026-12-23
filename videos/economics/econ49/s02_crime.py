@@ -125,12 +125,12 @@ class Crime(VoiceoverScene):
     def planner(self):
         cards = point_cards([
             (r"no one can pay \\ that much", r"fines are capped by \\ wealth; \ beyond it, \\ prison, \ which is \\ "
-                                               r"costly to impose", FINE),
+                                               r"costly to impose", FINE, "wallet"),
             (r"marginal \\ deterrence", r"if theft and murder \\ cost the same, \\ why leave a \\ witness? "
-                                        r"\ (Stigler)", LOSS),
+                                        r"\ (Stigler)", LOSS, "steps"),
             (r"mistakes", r"the innocent are \\ sometimes convicted: \\ huge, \ rare \\ penalties punish \\ them "
-                          r"too", CHANCE),
-            (r"who offends?", r"risk, \ impatience, \\ the next chapter's \\ question", E.ACCENT),
+                          r"too", CHANCE, "!gavel"),
+            (r"who offends?", r"risk, \ impatience, \\ the next chapter's \\ question", E.ACCENT, "dice"),
         ], width=12.8, cols=4, font_size=18).move_to(DOWN * 0.2)
         head = label(r"why real penalties are not like that", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.6)
         tag = published_tag(tables.BECKER_1968.tag + r"; \ Stigler, \ JPE (1970)", corner=DR, font_size=11)

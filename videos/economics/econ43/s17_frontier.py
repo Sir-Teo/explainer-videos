@@ -15,13 +15,13 @@ class Frontier(VoiceoverScene):
     def open(self):
         cards = point_cards([
             (r"who buys what", r"surveys of buyers, \\ loyalty cards and \\ second choices pin \\ down how tastes \\ "
-                               r"differ", DEMAND),
+                               r"differ", DEMAND, "clipboard"),
             (r"learned characteristics", r"product traits learned \\ from text, \ images \\ and baskets, \\ not "
-                                         r"listed by \\ the economist", BLP_C),
+                                         r"listed by \\ the economist", BLP_C, "photo"),
             (r"instruments", r"weak instruments \\ give confident, \\ wrong answers; \\ crowding measures \\ help",
-             IV_C),
+             IV_C, "weights"),
             (r"identification", r"what can be learned \\ from market data \\ alone, \ and what \\ only from "
-                                r"assumptions", HOLD),
+                                r"assumptions", HOLD, "?"),
         ], width=12.8, cols=4, font_size=18).move_to(DOWN * 0.2)
         head = label(r"open questions", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         tag = published_tag(tables.FRONTIER43.tag, corner=DR, font_size=11)

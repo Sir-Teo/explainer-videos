@@ -51,11 +51,11 @@ class Frontier(VoiceoverScene):
     def algorithms(self):
         hc = history_card(2018, r"Amazon's experimental r\'esum\'e screen", r"trained on ten years of r\'esum\'es, "
                           r"mostly from men, \ it learned to mark down applications containing the word `women's', "
-                          r"\ and was dropped", color=LOSS, width=11.0, font_size=24).move_to(UP * 1.6)
+                          r"\ and was dropped", color=LOSS, width=11.0, font_size=24, pic="robot_head").move_to(UP * 1.6)
         pts = point_cards([
-            (r"a model learns \\ the past", r"if past hiring \\ discriminated, \\ so will the model", LOSS),
-            (r"but it can \\ be audited", r"send it r\'esum\'es \\ that differ only \\ in the name", GAIN),
-            (r"the same method", r"Bertrand and \\ Mullainathan's \\ design, run on \\ a machine", E.ACCENT),
+            (r"a model learns \\ the past", r"if past hiring \\ discriminated, \\ so will the model", LOSS, "clipboard"),
+            (r"but it can \\ be audited", r"send it r\'esum\'es \\ that differ only \\ in the name", GAIN, "magnifier"),
+            (r"the same method", r"Bertrand and \\ Mullainathan's \\ design, run on \\ a machine", E.ACCENT, "envelope"),
         ], width=11.4, cols=3, font_size=19).move_to(DOWN * 1.3)
         tag = published_tag(r"Reuters, \ 10 October 2018", corner=DR, font_size=12)
         with self.voiceover(

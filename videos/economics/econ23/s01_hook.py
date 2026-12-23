@@ -17,7 +17,7 @@ class Hook(VoiceoverScene):
     def numbers(self):
         mp = load("moments")["published"]
         hc = history_card(1985, r"Rajnish Mehra and Edward Prescott", r"\emph{The Equity Premium: A Puzzle}, \ "
-                          r"Journal of Monetary Economics", color=STOCK, width=11.0, font_size=23).to_edge(UP, buff=0.5)
+                          r"Journal of Monetary Economics", color=STOCK, width=11.0, font_size=23, pic="coins_up").to_edge(UP, buff=0.5)
         left = VGroup(label(r"the model", font_size=26, color=SDF),
                       label(rf"at most {100 * mp['model_max_premium']:.2f}\%", font_size=44, color=SDF),
                       label(r"a year more for stocks than for bills, \\ with sensible patience and risk aversion",

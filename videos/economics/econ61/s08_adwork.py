@@ -130,13 +130,13 @@ class AdWork(VoiceoverScene):
     def ebay(self):
         cards = point_cards([
             (r"brand keywords", r"eBay stops buying ads on searches for `eBay': \ 99.5\% of the clicks arrive "
-             r"anyway, \ through the free link", DRIVER),
+             r"anyway, \ through the free link", DRIVER, "search_page"),
             (r"non-brand keywords", r"ads switched off for 60 days in regions with 30\% of American traffic: \ "
-             r"a return of {-}63\%, \ 95\% interval {-}124\% to {-}3\%", TEST),
+             r"a return of {-}63\%, \ 95\% interval {-}124\% to {-}3\%", TEST, "map_dots"),
             (r"the same data, \ without the experiment", r"a regression of sales on spending gives returns over "
-             r"1,400\%".replace(",", "{,}"), AD),
+             r"1,400\%".replace(",", "{,}"), AD, "scatter"),
             (r"who the ads moved", r"new and occasional buyers; \ the frequent buyers who made most of the "
-             r"ad-attributed sales were not moved at all", RIDER),
+             r"ad-attributed sales were not moved at all", RIDER, "person"),
         ], width=12.6, cols=2, font_size=20).move_to(DOWN * 0.2)
         head = label(r"eBay's experiment", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         tag = published_tag(r"Blake, \ Nosko and Tadelis, \ NBER Working Paper 20171 (2014), \ table 4; \ "

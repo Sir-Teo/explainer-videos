@@ -46,7 +46,7 @@ class Models(WatchScene):
     # ------------------------------------------------------------------
     def church(self):
         hc = history_card(r"1932--36", r"Alonzo Church, \ Princeton", r"a calculus with nothing but functions: \ the "
-                          r"$\lambda$-calculus", width=5.6, font_size=22).to_corner(UL, buff=0.35)
+                          r"$\lambda$-calculus", width=5.6, font_size=22, pic=r"$\lambda$").to_corner(UL, buff=0.35)
         syn = VGroup(
             label(r"three kinds of term:", font_size=28, color=GREY_A),
             cmath(r"x", r"\qquad", r"\lambda x.\, M", r"\qquad", r"M\, N", font_size=42,
@@ -131,7 +131,7 @@ class Models(WatchScene):
         hist = d["history3"]
         prog = d["prog3"]
         hc = history_card(1961, r"Marvin Minsky", r"counter machines: \ a few counters that hold whole numbers, \ and a "
-                          r"numbered list of instructions", width=5.6, font_size=22).to_corner(UL, buff=0.35)
+                          r"numbered list of instructions", width=5.6, font_size=22, pic="calculator").to_corner(UL, buff=0.35)
         xs = [-3.6, 0.0, 3.6]
         bowls = VGroup(*[bowl(2.6, 1.0).move_to([x, -2.3, 0]) for x in xs])
         names = VGroup(*[label(rf"$r_{i}$", font_size=32, color=DATA).next_to(b, DOWN, buff=0.15)

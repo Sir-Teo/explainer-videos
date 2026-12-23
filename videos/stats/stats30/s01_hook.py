@@ -26,7 +26,7 @@ class Hook(StatsScene):
                           r"which estimates the spread of a sample better, \ the standard deviation or the mean "
                           r"absolute deviation? \ For normal data the standard deviation, \ by 12\%. \ Now let one "
                           r"observation in a few hundred come from a wider normal",
-                          color=PATH, width=11.0, font_size=23).move_to([0, 1.0, 0])
+                          color=PATH, width=11.0, font_size=23, pic="outlier").move_to([0, 1.0, 0])
         rows = fit_rows(VGroup(
             label(r"Fisher (1920) had settled it for normal data: \ $s$ wins", font_size=24),
             label(r"Tukey asked what happens when the data are \emph{almost} normal", font_size=24, color=PATH),

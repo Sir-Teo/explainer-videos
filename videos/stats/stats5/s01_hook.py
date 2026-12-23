@@ -17,7 +17,7 @@ class Hook(StatsScene):
         tl = timeline(lit=(1886,)).to_edge(UP, buff=0.35)
         hc = history_card(1886, r"Francis Galton, \ ``Regression towards mediocrity in hereditary stature''",
                           r"\emph{Journal of the Anthropological Institute}: \ the heights of 928 adult children and their "
-                          r"parents, \ 205 families", color=S.MUSEUM, width=6.8, font_size=24).move_to([-2.8, 0.6, 0])
+                          r"parents, \ 205 families", color=S.MUSEUM, width=6.8, font_size=24, pic="family").move_to([-2.8, 0.6, 0])
         note_ = label(r"Galton also founded eugenics; \ the methods outlived the aims, \ which this series does not share",
                       font_size=22, color=GREY_B).to_edge(DOWN, buff=0.6)
         rec = label(r"to compare sexes he multiplied women's heights by $1.08$; \ the mid-parent is $(\text{father} + 1.08 "

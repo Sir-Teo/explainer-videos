@@ -74,12 +74,12 @@ class Intermission(SoundScene):
             self.wait(1.5)
             self.play(*[FadeOut(m) for m in (ax, gs, gb, year, marks, ends, src, stag)], run_time=1.0)
             story = point_cards([
-                (r"present value", r"one point on $r$: \\ a fifth off the price", STOCK),
-                (r"user cost and $q$", r"build toward a target, \\ slowly", FIRM),
-                (r"the option to wait", r"build at twice the cost \\ when value is volatile", FIRM),
-                (r"Modigliani--Miller", r"the pie, \ not the slices; \\ and what breaks it", BILL),
-                (r"the discount factor", r"one formula \\ prices everything", SDF),
-                (r"the puzzle", r"0.35\% in the model, \\ 6\% in the record", RISK),
+                (r"present value", r"one point on $r$: \\ a fifth off the price", STOCK, "decay"),
+                (r"user cost and $q$", r"build toward a target, \\ slowly", FIRM, "gauge_face"),
+                (r"the option to wait", r"build at twice the cost \\ when value is volatile", FIRM, "hourglass"),
+                (r"Modigliani--Miller", r"the pie, \ not the slices; \\ and what breaks it", BILL, "pie"),
+                (r"the discount factor", r"one formula \\ prices everything", SDF, "$f(x)$"),
+                (r"the puzzle", r"0.35\% in the model, \\ 6\% in the record", RISK, "puzzle"),
             ], width=12.6, cols=3, font_size=22).move_to(DOWN * 0.3)
             head = label(r"The story so far", font_size=40).to_edge(UP, buff=0.5)
             self.play(FadeIn(head), LaggedStart(*[FadeIn(c, shift=UP * 0.1) for c in story.cards], lag_ratio=0.6),

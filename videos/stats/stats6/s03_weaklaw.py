@@ -134,7 +134,7 @@ class WeakLaw(StatsScene):
         tl = timeline(lit=(1713,)).to_edge(UP, buff=0.35)
         hc = history_card(1713, r"Jacob Bernoulli, \ \emph{Ars Conjectandi} \ (published posthumously)",
                           r"Part IV: \ the ``golden theorem'': \ with enough draws from an urn, the observed share is "
-                          r"\emph{morally certain} to be near the true one", color=S.MUSEUM, width=7.6, font_size=24)
+                          r"\emph{morally certain} to be near the true one", color=S.MUSEUM, width=7.6, font_size=24, pic="urn_balls")
         hc.move_to([0, 1.1, 0])
         urn = VGroup(RoundedRectangle(width=1.8, height=2.0, corner_radius=0.3, stroke_color=GREY_B, stroke_width=2))
         for k in range(5):

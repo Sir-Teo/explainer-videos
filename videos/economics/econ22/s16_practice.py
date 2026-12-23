@@ -98,10 +98,10 @@ class Practice(VoiceoverScene):
 
     def who(self):
         cards = point_cards([
-            (r"treasuries and finance ministries", r"stimulus design; \\ scoring tax changes", SAVE),
-            (r"central banks", r"how spending responds \\ to rates and income", INCOME),
-            (r"pension funds and regulators", r"defaults, \ contribution \\ rates, \ annuities", PENSION),
-            (r"banks and fintech", r"account data: \ spending \\ seen day by day", CASH),
+            (r"treasuries and finance ministries", r"stimulus design; \\ scoring tax changes", SAVE, "capitol"),
+            (r"central banks", r"how spending responds \\ to rates and income", INCOME, "bank_building"),
+            (r"pension funds and regulators", r"defaults, \ contribution \\ rates, \ annuities", PENSION, "piggy"),
+            (r"banks and fintech", r"account data: \ spending \\ seen day by day", CASH, "pay_card"),
         ], width=12.4, cols=2, font_size=22).move_to(DOWN * 0.2)
         head = label(r"who uses this", font_size=34, color=E.ACCENT).to_edge(UP, buff=0.6)
         with self.voiceover(

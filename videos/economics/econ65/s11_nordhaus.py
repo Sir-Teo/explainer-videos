@@ -14,11 +14,11 @@ class Nordhaus(VoiceoverScene):
     def logic(self):
         cards = point_cards([
             (r"the condition", r"a singularity needs information capital to substitute for people well enough: "
-             r"\ an elasticity of substitution above one, \ in production or in what we buy", IDEA),
+             r"\ an elasticity of substitution above one, \ in production or in what we buy", IDEA, "gear"),
             (r"the signatures", r"then, \ as computing gets cheap: \ productivity growth accelerates, \ capital's "
-             r"share of income rises, \ information capital's share of capital rises", GDP),
+             r"share of income rises, \ information capital's share of capital rises", GDP, "growth_line"),
             (r"the method", r"look for the signatures in the data, \ and project how long they would take to get "
-             r"there", MACH),
+             r"there", MACH, "magnifier"),
         ], width=12.6, cols=1, font_size=21).move_to(DOWN * 0.1)
         tag = published_tag(r"Nordhaus, \ \emph{Are We Approaching an Economic Singularity?}, \ AEJ: Macro 13(1) "
                             r"(2021)", corner=DL, font_size=12)

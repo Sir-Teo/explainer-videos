@@ -73,15 +73,15 @@ class Intermission(SoundScene):
             self.wait(1.0)
             self.play(*[FadeOut(m) for m in (ax, grow, year, marks, src, stag)], run_time=1.0)
             story = point_cards([
-                (r"the nets", rf"demand down {100 * N['drop']:.0f}\% \\ at 60 cents; \\ use unchanged", HEALTH),
-                (r"the count", rf"{film['first']:.0f}\% to {film['last']:.0f}\% \\ below \$3.00 a day", POOR),
-                (r"the budget", rf"all on nets: {A['all_first']:.1f}; \\ best split: {A['best']:.1f}", GAIN),
+                (r"the nets", rf"demand down {100 * N['drop']:.0f}\% \\ at 60 cents; \\ use unchanged", HEALTH, "bed"),
+                (r"the count", rf"{film['first']:.0f}\% to {film['last']:.0f}\% \\ below \$3.00 a day", POOR, "p9"),
+                (r"the budget", rf"all on nets: {A['all_first']:.1f}; \\ best split: {A['best']:.1f}", GAIN, "pie"),
                 (r"the trap", rf"a threshold at {T['threshold']:.0f}; \\ a transfer of 10 lifts \\ "
-                              rf"{100 * T['runs']['10']['share_above_end']:.0f}\%", TRAP),
+                              rf"{100 * T['runs']['10']['share_above_end']:.0f}\%", TRAP, "floor_line"),
                 (r"farm and town", rf"output per worker \\ {G['median_poorest']:.1f}$\times$ higher \\ off the farm",
-                 FARM),
+                 FARM, "tractor"),
                 (r"credit and cash", rf"credit: \ +{C['itt']:.0f} on {C['mean_control']:.0f}; \\ cash: \ a "
-                                     rf"multiplier \\ of {M['multiplier']:.1f}", CASH),
+                                     rf"multiplier \\ of {M['multiplier']:.1f}", CASH, "coins_up"),
             ], width=12.6, cols=3, font_size=21).move_to(DOWN * 0.3)
             head = label(r"The story so far", font_size=40).to_edge(UP, buff=0.5)
             self.play(FadeIn(head), LaggedStart(*[FadeIn(c, shift=UP * 0.1) for c in story.cards], lag_ratio=0.6),

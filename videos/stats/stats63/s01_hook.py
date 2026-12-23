@@ -22,7 +22,7 @@ class Hook(LectureMixin, StatsScene):
         hc = history_card(1997, r"L. Sweeney, \ then a graduate student at MIT",
                           r"Massachusetts's Group Insurance Commission had released the hospital records of state employees "
                           r"for research, \ with names and addresses removed. \ The governor, \ William Weld, \ assured "
-                          r"them their privacy was protected", color=BADC, width=11.4, font_size=23).move_to([0, 1.0, 0])
+                          r"them their privacy was protected", color=BADC, width=11.4, font_size=23, pic="lock").move_to([0, 1.0, 0])
         rows = fit_rows(VGroup(
             label(r"left in: \ ZIP code, \ birth date, \ sex, \ and the diagnoses", font_size=26, color=GREY_A),
             label(r"for twenty dollars: \ Cambridge's voter roll, \ with names, \ ZIP codes, \ birth dates and sex", font_size=26, color=PRIVC),

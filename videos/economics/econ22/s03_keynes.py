@@ -136,7 +136,7 @@ class Keynes(VoiceoverScene):
                   rf"$C/Y$ stays at {f['apc_time'][0]:.2f}--{f['apc_time'][-1]:.2f}", font_size=22, color=SPEND),
         ).arrange(DOWN, buff=0.32)
         hc = history_card(1957, r"Milton Friedman", r"\emph{A Theory of the Consumption Function}", color=INCOME,
-                          width=6.6, font_size=21)
+                          width=6.6, font_size=21, pic="wallet")
         VGroup(hc, rows).arrange(DOWN, buff=0.4).move_to(DOWN * 0.1)
         tag = island_tag(corner=DR, font_size=14)
         with self.voiceover(

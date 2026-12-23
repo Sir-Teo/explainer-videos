@@ -44,7 +44,7 @@ class Meaning(StatsScene):
         cv = curve(ax, idx + 1, run[idx], FREQ, 2.5)
         half = DashedLine(ax.c2p(0, 0.5), ax.c2p(5000, 0.5), color=EXACT, stroke_width=2)
         hc = history_card(1928, r"Richard von Mises; \ John Venn (1866)", r"probability is the limiting relative "
-                          r"frequency in an endless sequence of trials", color=FREQ, width=5.4, font_size=22)
+                          r"frequency in an endless sequence of trials", color=FREQ, width=5.4, font_size=22, pic="repeat")
         hc.move_to([4.0, 1.9, 0])
         probs = VGroup(label(r"but: \ the long run is never observed", font_size=24, color=GREY_A),
                        label(r"and: \ what is the frequency of \emph{rain tomorrow}?", font_size=24, color=GREY_A),
@@ -74,10 +74,10 @@ class Meaning(StatsScene):
     def logic_belief(self):
         c1 = history_card(1921, r"John Maynard Keynes, \ \emph{A Treatise on Probability}", r"probability is a "
                           r"logical relation: \ how far evidence supports a conclusion; \ later Jeffreys, Carnap",
-                          color=LOGIC, width=6.0, font_size=22)
+                          color=LOGIC, width=6.0, font_size=22, pic="scales")
         c2 = history_card(1926, r"Frank Ramsey; \ Bruno de Finetti (1931, 1937)", r"probability is a degree of "
                           r"belief, \ measured by the bets you would accept: \ ``probability does not exist'' "
-                          r"(de Finetti), \ outside our minds", color=BELIEF, width=6.0, font_size=22)
+                          r"(de Finetti), \ outside our minds", color=BELIEF, width=6.0, font_size=22, pic="coin")
         VGroup(c1, c2).arrange(RIGHT, buff=0.5, aligned_edge=UP).move_to([0, 1.3, 0])
         price = definition_card(r"A probability as a price", r"your probability for $A$ is the price $p$ at which you "
                                 r"would buy \emph{or} sell a ticket paying $1$ if $A$ happens", color=BELIEF,

@@ -18,7 +18,7 @@ class Bertrand(VoiceoverScene):
     def review(self):
         hc = history_card(1883, r"Joseph Bertrand, \ in the \emph{Journal des Savants}", r"a review of Cournot's book, "
                           r"\ 45 years on: \\ the owners would not choose quantities; \ they would name prices",
-                          color=CRUSOE, width=11.6, font_size=24).to_edge(UP, buff=0.5)
+                          color=CRUSOE, width=11.6, font_size=24, pic="price_tag").to_edge(UP, buff=0.5)
         rows = VGroup(
             label(r"whatever price the two share, \ either can cut it slightly \ and take every buyer", font_size=24),
             label(r"the other replies in kind, \ and there is no stopping point above cost", font_size=24,

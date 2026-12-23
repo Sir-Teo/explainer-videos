@@ -161,13 +161,13 @@ class Question(VoiceoverScene):
 
     def criteria(self):
         cards = point_cards([
-            (r"the comparison", r"the allowance against the old credit, \ not against nothing", GREY_A),
+            (r"the comparison", r"the allowance against the old credit, \ not against nothing", GREY_A, "two_docs"),
             (r"child poverty", r"children below the Island's line: \ 24,000 for two adults and two children, \ "
-                               r"scaled by the square root of family size".replace("24,000", "24{,}000"), POOR),
-            (r"work", r"how many parents stop or start working", WORK),
-            (r"cost", r"the credits paid, \ net of changes in taxes", BUDGET),
-            (r"value", r"what families gain per dollar the government spends", NEW),
-            (r"who gains", r"the change in income by decile; \ who pays", CHILD),
+                               r"scaled by the square root of family size".replace("24,000", "24{,}000"), POOR, "decay"),
+            (r"work", r"how many parents stop or start working", WORK, "briefcase"),
+            (r"cost", r"the credits paid, \ net of changes in taxes", BUDGET, "invoice"),
+            (r"value", r"what families gain per dollar the government spends", NEW, "heart"),
+            (r"who gains", r"the change in income by decile; \ who pays", CHILD, "bars_two"),
         ], width=12.6, cols=3, font_size=20).move_to(DOWN * 0.3)
         head = label(r"what counts as an answer", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.6)
         rule = label(r"answerable: \ the policy, \ the people, \ the outcomes, \ the comparison, \ the horizon",

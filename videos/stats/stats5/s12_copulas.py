@@ -106,7 +106,7 @@ class Copulas(StatsScene):
     def crisis(self):
         hc = history_card(2000, r"David X. Li, \ ``On default correlation: \ a copula function approach''",
                           r"\emph{Journal of Fixed Income}: \ the Gaussian copula becomes the standard way to price bundles of "
-                          r"mortgages and corporate debt", color=S.MUSEUM, width=8.4, font_size=24).move_to([0, 1.4, 0])
+                          r"mortgages and corporate debt", color=S.MUSEUM, width=8.4, font_size=24, pic="house").move_to([0, 1.4, 0])
         rows = VGroup(label(r"one correlation number for every pair of borrowers", font_size=26),
                       label(r"zero asymptotic tail dependence; finite-threshold joint risk still depends on correlations and margins",
                             font_size=26, color=S.RESID),

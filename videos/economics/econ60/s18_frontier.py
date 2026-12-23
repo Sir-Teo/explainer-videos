@@ -66,13 +66,13 @@ class Frontier(VoiceoverScene):
     def open_(self):
         cards = point_cards([
             (r"pricing AI services", r"usage priced per token or request, \ subscriptions in tiers by model: \ "
-             r"versions, \ bundles and two-part tariffs again", AIR),
+             r"versions, \ bundles and two-part tariffs again", AIR, "robot_head"),
             (r"learning with many products", r"cross-price effects: \ a discount on one item moves another's "
-             r"sales, \ so items cannot be learned one at a time", LEIS),
+             r"sales, \ so items cannot be learned one at a time", LEIS, "map_dots"),
             (r"fairness constraints", r"personalized prices with limits on how far they may differ, \ by law or "
-             r"by choice", BUS),
+             r"by choice", BUS, "scales"),
             (r"algorithms that meet", r"learning sellers facing learning sellers: \ when does the outcome look "
-             r"like collusion?", COST),
+             r"like collusion?", COST, "repeat"),
         ], width=12.6, cols=2, font_size=20).move_to(UP * 0.1)
         head = label(r"what remains open", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.45)
         hard = label(r"what remains hard: \ a demand curve that changes because you are learning it", font_size=21,

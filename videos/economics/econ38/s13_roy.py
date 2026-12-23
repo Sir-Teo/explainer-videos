@@ -33,7 +33,7 @@ class Roy(VoiceoverScene):
         tag = island_tag(corner=DR, font_size=14)
         hc = history_card(1951, r"Andrew Roy", r"an economy of fishers and hunters: \ each person good at each to a "
                           r"different degree, \ each choosing the trade that pays them more", color=E.ACCENT,
-                          width=5.0, font_size=20).move_to(ax.ax.c2p(2.6, 2.6))
+                          width=5.0, font_size=20, pic="fish").move_to(ax.ax.c2p(2.6, 2.6))
         with self.voiceover(
             "Every wage we observe was chosen. In 1951 Andrew Roy imagined an economy of fishers and hunters, each "
             "person good at each to a different degree, each choosing the trade that paid them more. "

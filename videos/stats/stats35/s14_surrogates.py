@@ -50,7 +50,7 @@ class Surrogates(StatsScene):
                           r"After a heart attack, \ irregular heartbeats predict sudden death. \ Encainide and flecainide "
                           r"suppress the irregular beats, \ the surrogate, \ superbly, \ and were widely prescribed. \ CAST "
                           r"randomized patients whose arrhythmias the drugs had suppressed to drug or placebo",
-                          color=MISSC, width=11.0, font_size=22).move_to([0, 0.8, 0])
+                          color=MISSC, width=11.0, font_size=22, pic="heart").move_to([0, 0.8, 0])
         rows = fit_rows(VGroup(
             label(rf"deaths: \ {c['deaths_drug']} on the drugs \ vs \ {c['deaths_placebo']} on placebo \ ({c['n']:,} patients, \ 10 months)", font_size=24, color=MISSC),
             label(r"the surrogate improved; \ the patients died", font_size=24, color=TAUC),

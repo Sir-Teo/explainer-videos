@@ -16,7 +16,7 @@ class Hook(VoiceoverScene):
     def name(self):
         hc = history_card(1950, r"Richard Bellman, \ at RAND", r"needs a name for his mathematics of decisions made "
                           r"in stages, \ one that will not alarm the Air Force's masters", color=E.ACCENT, width=10.6,
-                          font_size=24).move_to(UP * 1.6)
+                          font_size=24, pic="steps").move_to(UP * 1.6)
         words = VGroup(
             VGroup(label(r"``programming''", font_size=34, color=POLICY),
                    label(r"planning, \ as in a military schedule", font_size=20, color=GREY_A)).arrange(

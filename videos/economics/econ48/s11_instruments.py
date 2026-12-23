@@ -152,13 +152,13 @@ class Instruments(VoiceoverScene):
 
     def others(self):
         cards = point_cards([
-            (r"a carbon price", r"one price everywhere: \\ cuts happen where \\ they are cheapest", CO2),
+            (r"a carbon price", r"one price everywhere: \\ cuts happen where \\ they are cheapest", CO2, "price_tag"),
             (r"standards", r"fuel economy, \\ appliances: \ visible, \\ popular, \ but the \\ cost of a tonne "
-                           r"\\ differs by rule", POLICY),
+                           r"\\ differs by rule", POLICY, "car"),
             (r"subsidies", r"for clean power \\ and cars: \ paid \\ for by taxpayers, \\ partly for what \\ would "
-                           r"happen anyway", POLICY),
+                           r"happen anyway", POLICY, "wind_turbine"),
             (r"why use them", r"politics; \ and where \\ prices work badly: \\ new technology, \\ inattentive "
-                              r"buyers", E.ACCENT),
+                              r"buyers", E.ACCENT, "puzzle"),
         ], width=12.8, cols=4, font_size=18).move_to(DOWN * 0.2)
         head = label(r"the other instruments", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.6)
         with self.voiceover(

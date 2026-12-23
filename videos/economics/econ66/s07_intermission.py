@@ -71,17 +71,17 @@ class Intermission(SoundScene):
             n4 = [x for x in S["rows"] if x["theta"] == 4.0]
             story = point_cards([
                 (r"the formula", rf"Vietnam: \ {100 * F['raw']:.0f}\% halved to {100 * F['rate']:.0f}\%; \ with "
-                 rf"realistic pass-through, \ {100 * F['rate_945']:.0f}\%", TARIFF),
+                 rf"realistic pass-through, \ {100 * F['rate_945']:.0f}\%", TARIFF, "calculator"),
                 (r"who paid", rf"importers and buyers at home, \ in 2018 and in 2025; \ the effective rate peaked "
-                 rf"at {100 * E_['peak']:.1f}\%", PRICE),
+                 rf"at {100 * E_['peak']:.1f}\%", PRICE, "invoice"),
                 (r"Play it", r"a tariff pays only against a partner who never answers; \ free trade wins on "
-                 r"average", US),
+                 r"average", US, "controller"),
                 (r"the war", rf"optimal tariff {100 * B['optimal']:.0f}\%; \ at the Nash tariffs both lose: \ US "
-                 rf"{100 * B['nash_us']:.2f}\%".replace("-", "{-}"), STATE),
+                 rf"{100 * B['nash_us']:.2f}\%".replace("-", "{-}"), STATE, "two_paths"),
                 (r"the model", rf"15\% for everyone: \ US {100 * n4[0]['us']:+.2f}\% alone, \ "
-                 rf"{100 * n4[1]['us']:+.2f}\% with retaliation".replace("-", "{-}"), ROW),
+                 rf"{100 * n4[1]['us']:+.2f}\% with retaliation".replace("-", "{-}"), ROW, "world"),
                 (r"deficits", r"saving minus investment; \ bilateral balances measure nothing a tariff should fix",
-                 FREE),
+                 FREE, "piggy"),
             ], width=12.6, cols=3, font_size=19).move_to(DOWN * 0.3)
             head = label(r"The story so far", font_size=40).to_edge(UP, buff=0.5)
             self.play(FadeIn(head), LaggedStart(*[FadeIn(c, shift=UP * 0.1) for c in story.cards], lag_ratio=0.6),

@@ -64,12 +64,12 @@ class Remedies(VoiceoverScene):
         D = tables.REMEDIES_67.data
         cards = point_cards([
             (r"pre-analysis plans", r"outcomes, \ samples and specifications written down and registered before the "
-             r"data are seen \ (the AEA's registry for trials since 2013)", TRUE),
+             r"data are seen \ (the AEA's registry for trials since 2013)", TRUE, "clipboard"),
             (r"their limits", r"Olken (2015): \ plans cannot anticipate everything, \ suit trials better than "
-             r"observational work, \ and can crowd out discovery", PUB),
+             r"observational work, \ and can crowd out discovery", PUB, "lock"),
             (r"registered reports", rf"the design is reviewed and accepted before results exist: \ the JDE piloted it "
-             rf"in {D['jde_start']} and kept it in {D['jde_permanent']}", FIRST),
-            (r"what they buy", r"the result can no longer decide publication: \ null results enter the record", STATE),
+             rf"in {D['jde_start']} and kept it in {D['jde_permanent']}", FIRST, "seal"),
+            (r"what they buy", r"the result can no longer decide publication: \ null results enter the record", STATE, "scales"),
         ], width=12.6, cols=2, font_size=19).move_to(DOWN * 0.2)
         head = label(r"tying the hands in advance", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         tag = published_tag(r"Olken, \ \emph{JEP} 29(3) (2015); \ the JDE and BITSS, \ pre-results review "

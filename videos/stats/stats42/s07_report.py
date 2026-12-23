@@ -108,7 +108,7 @@ class SurveyReport(StatsScene):
                           r"in the \emph{New England Journal of Medicine}: \ 20,995 adults with a past stroke, \ or over 60 with high "
                           r"pressure, \ in 600 villages of rural China; \ villages randomized to a salt substitute (75\% sodium "
                           r"chloride, \ 25\% potassium chloride) \ or ordinary salt, \ followed for about five years",
-                          color=CASE2, width=11.6, font_size=22).move_to([0, 1.3, 0])
+                          color=CASE2, width=11.6, font_size=22, pic="salt").move_to([0, 1.3, 0])
         rows = fit_rows(VGroup(
             label(r"systolic pressure: \ 3.3 mm Hg lower in the substitute villages", font_size=26, color=GOODC),
             label(r"strokes: \ rate ratio 0.86 \ (95\% CI 0.77 to 0.96); \ deaths also fewer", font_size=26, color=GOODC),

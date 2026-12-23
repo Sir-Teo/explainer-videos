@@ -17,7 +17,7 @@ class Engel(VoiceoverScene):
         t = tables.ENGEL_1857.data
         h = history_card(r"1857", r"Ernst Engel, director of the Saxon statistical bureau",
                          r"from the budgets of Belgian working families collected by Ducpétiaux, and Saxony's own",
-                         color=E.ACCENT, width=9.6, font_size=24).to_edge(UP, buff=0.5)
+                         color=E.ACCENT, width=9.6, font_size=24, pic="house").to_edge(UP, buff=0.5)
         q = quote_card(t["engel"], r"Engel (1857), in C.\ C.\ Zimmerman's translation (1932)", width=11.0,
                        font_size=27, color=E.ACCENT).next_to(h, DOWN, buff=0.45)
         hk = label(r"``Engel's law, formulated in 1857, is confirmed by all surveys.'' \ --- Houthakker (1957)",

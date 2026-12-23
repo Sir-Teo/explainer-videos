@@ -17,12 +17,12 @@ class Practice(VoiceoverScene):
 
     def toolkit(self):
         rows = point_cards([
-            (r"Pigou's prices", r"carbon taxes: \ Sweden 1991, \\ British Columbia 2008", GOOD),
-            (r"Dales's permits", r"sulphur 1995; \ the EU's \\ carbon market 2005", SOCIAL),
-            (r"Coase's rights", r"fishing quotas you can sell; \\ spectrum licences", DEMAND),
-            (r"Vickrey's tolls", r"Singapore, \ London, \\ Stockholm, \ New York", ROAD),
-            (r"Ostrom's rules", r"water boards, \ forest \\ and grazing councils", FISH),
-            (r"plain rules", r"standards for engines, \\ fuels and chimneys", GREY_A),
+            (r"Pigou's prices", r"carbon taxes: \ Sweden 1991, \\ British Columbia 2008", GOOD, "cloud"),
+            (r"Dales's permits", r"sulphur 1995; \ the EU's \\ carbon market 2005", SOCIAL, "ticket"),
+            (r"Coase's rights", r"fishing quotas you can sell; \\ spectrum licences", DEMAND, "fish"),
+            (r"Vickrey's tolls", r"Singapore, \ London, \\ Stockholm, \ New York", ROAD, "toll_road"),
+            (r"Ostrom's rules", r"water boards, \ forest \\ and grazing councils", FISH, "p5"),
+            (r"plain rules", r"standards for engines, \\ fuels and chimneys", GREY_A, "clipboard"),
         ], width=12.6, cols=3, font_size=22).move_to(DOWN * 0.2)
         head = label(r"the toolkit, \ in use", font_size=32, color=E.ACCENT).to_edge(UP, buff=0.5)
         with self.voiceover(

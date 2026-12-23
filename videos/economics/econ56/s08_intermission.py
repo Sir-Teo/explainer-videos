@@ -67,17 +67,17 @@ class Intermission(SoundScene):
             self.play(*[FadeOut(m) for m in (ax, rec, grow, year, key, src, stag)], run_time=1.0)
             story = point_cards([
                 (r"1. \ a kinked budget", rf"demand {M1['x']:.0f} on the second segment; \ the income effect on "
-                 rf"$x - \bar x$ only: \ ${M1['total']:.0f}$".replace("-", "{-}"), MICRO),
+                 rf"$x - \bar x$ only: \ ${M1['total']:.0f}$".replace("-", "{-}"), MICRO, "gauge_face"),
                 (r"2. \ an externality", rf"equilibrium at the endowment; \ efficient $x_A = {M2['xa_po']:.2f}$; \ "
-                 rf"Pigou's tax {M2['tax']:.1f}", MICRO),
+                 rf"Pigou's tax {M2['tax']:.1f}", MICRO, "coal_plant"),
                 (r"3. \ a reserve price", rf"$\beta(v) = (v^2 + r^2)/2v$; \ revenue {M3['rev']:.3f} against "
-                 rf"{M3['rev0']:.3f}", MICRO),
+                 rf"{M3['rev0']:.3f}", MICRO, "gavel"),
                 (r"4. \ screening", rf"no distortion at the top; \ $q_L = {M4['q_l']:.1f}$; \ $q(\theta) = 2\theta "
-                 r"- 2$", MICRO),
+                 r"- 2$", MICRO, "options"),
                 (r"5. \ a tax on capital", rf"$k^*$ {A1['k_old']:.2f} to {A1['k_new']:.2f}; \ $c$ jumps up, \ then "
-                 r"falls below where it began", MACRO),
+                 r"falls below where it began", MACRO, "factory"),
                 (r"6. \ benefits that expire", rf"reservation wage {A2['res'][-1]:.3f} falling to "
-                 rf"{A2['res'][0]:.3f} at exhaustion", MACRO),
+                 rf"{A2['res'][0]:.3f} at exhaustion", MACRO, "hourglass"),
             ], width=12.6, cols=3, font_size=20).move_to(DOWN * 0.3)
             head = label(r"The story so far", font_size=40).to_edge(UP, buff=0.5)
             self.play(FadeIn(head), LaggedStart(*[FadeIn(c, shift=UP * 0.1) for c in story.cards], lag_ratio=0.6),

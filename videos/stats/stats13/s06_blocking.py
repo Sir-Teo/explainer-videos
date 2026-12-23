@@ -189,7 +189,7 @@ class Blocking(StatsScene):
         z = np.asarray(d["zea"])
         hc = history_card(1876, r"Charles Darwin, \ \emph{The Effects of Cross and Self Fertilisation in the Vegetable Kingdom}",
                           r"\emph{Zea mays}: \ 15 pairs of seedlings, \ one cross- and one self-fertilized, \ planted side by side in "
-                          r"four pots; \ Francis Galton helped with the analysis", color=DATA, width=10.6, font_size=22).move_to([0, 2.2, 0])
+                          r"four pots; \ Francis Galton helped with the analysis", color=DATA, width=10.6, font_size=22, pic="corn_plant").move_to([0, 2.2, 0])
         A = axes([-80, 90], [0, 1], x_length=10.0, y_length=1.4, xlabel=r"crossed minus selfed, \ eighths of an inch", ylabel=r"",
                  xticks=[-60, -30, 0, 30, 60], yticks=[], center=[0, -0.2, 0])
         ax = A.ax

@@ -45,10 +45,10 @@ class Formats(VoiceoverScene):
 
     def four(self):
         rows = point_cards([
-            (r"English", r"open; \ the price rises \\ until one bidder is left", SECOND),
-            (r"Dutch", r"open; \ the price falls \\ until someone takes it", FIRST),
-            (r"first-price sealed", r"one bid each; \ the highest \\ wins, \ and pays its bid", FIRST),
-            (r"second-price sealed", r"one bid each; \ the highest \\ wins, \ and pays the next bid", SECOND),
+            (r"English", r"open; \ the price rises \\ until one bidder is left", SECOND, "steps"),
+            (r"Dutch", r"open; \ the price falls \\ until someone takes it", FIRST, "decay"),
+            (r"first-price sealed", r"one bid each; \ the highest \\ wins, \ and pays its bid", FIRST, "envelope"),
+            (r"second-price sealed", r"one bid each; \ the highest \\ wins, \ and pays the next bid", SECOND, "envelope"),
         ], width=12.0, cols=2, font_size=23).move_to(DOWN * 0.2)
         head = label(r"the four standard auctions", font_size=32, color=E.ACCENT).to_edge(UP, buff=0.5)
         foot = label(r"art rooms; \ the flower clocks of Aalsmeer; \ government tenders; \ Vickrey's 1961 paper",

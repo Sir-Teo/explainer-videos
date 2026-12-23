@@ -57,13 +57,13 @@ class Subsidies(VoiceoverScene):
     def today(self):
         cards = point_cards([
             (r"chips", r"America's CHIPS and Science Act (2022): \ \$52.7 billion, \ most of it for factories; "
-             r"\ Europe, \ Japan, \ Korea and China with their own", STATE),
+             r"\ Europe, \ Japan, \ Korea and China with their own", STATE, "chip"),
             (r"clean energy", r"tax credits for batteries, \ solar and electric cars \ (the Inflation Reduction "
-             r"Act, \ 2022), \ answered by subsidies elsewhere", FREE),
+             r"Act, \ 2022), \ answered by subsidies elsewhere", FREE, "battery_pack"),
             (r"the case", r"security of supply, \ learning that spills over, \ and climate: \ an externality "
-             r"(Part 48) a subsidy can address", US),
+             r"(Part 48) a subsidy can address", US, "shield_check"),
             (r"the risk", r"Brander and Spencer's race: \ each country pays to win business the others also pay "
-             r"for; \ buyers elsewhere gain", TARIFF),
+             r"for; \ buyers elsewhere gain", TARIFF, "race_car"),
         ], width=12.6, cols=2, font_size=19).move_to(DOWN * 0.2)
         head = label(r"the subsidy race of the 2020s", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         with self.voiceover(
@@ -85,13 +85,13 @@ class Subsidies(VoiceoverScene):
     def china(self):
         cards = point_cards([
             (r"the model", r"state banks, \ local governments and targets: \ capital steered to chosen "
-             r"industries, \ on a continental scale", STATE),
+             r"industries, \ on a continental scale", STATE, "bank_building"),
             (r"the result", r"more than 80\% of the world's capacity at every stage of making solar panels; \ "
-             r"leadership in batteries and electric cars", ROW),
+             r"leadership in batteries and electric cars", ROW, "solar_panel"),
             (r"overcapacity?", r"to its trading partners, \ capacity built by subsidy and sold abroad below cost; "
-             r"\ to China, \ scale and learning", PRICE),
+             r"\ to China, \ scale and learning", PRICE, "warehouse"),
             (r"the second China shock", r"Part 36's shock, \ now in industries rich countries chose to "
-             r"subsidize themselves: \ the subsidy race, \ at full speed", TARIFF),
+             r"subsidize themselves: \ the subsidy race, \ at full speed", TARIFF, "dominoes"),
         ], width=12.6, cols=2, font_size=19).move_to(DOWN * 0.2)
         head = label(r"China's model, \ and the debate over it", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         tag = published_tag(r"International Energy Agency, \ \emph{Solar PV Global Supply Chains} (2022); \ Part 36",

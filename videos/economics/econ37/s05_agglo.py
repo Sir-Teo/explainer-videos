@@ -18,9 +18,9 @@ class Agglo(VoiceoverScene):
                        r"Alfred Marshall, \ \emph{Principles of Economics} (1890), \ Book IV, \ ch.\ 10", width=11.0,
                        font_size=24).to_edge(UP, buff=0.4)
         cards = point_cards([
-            (r"sharing", r"one big airport, \\ suppliers and \\ specialists \\ for many firms", CITY),
-            (r"matching", r"a larger market \\ pairs workers \\ and jobs better, \\ and faster", WAGE),
-            (r"learning", r"ideas spread \\ face to face; \\ young workers \\ learn by watching", AMENITY),
+            (r"sharing", r"one big airport, \\ suppliers and \\ specialists \\ for many firms", CITY, "plane"),
+            (r"matching", r"a larger market \\ pairs workers \\ and jobs better, \\ and faster", WAGE, "puzzle"),
+            (r"learning", r"ideas spread \\ face to face; \\ young workers \\ learn by watching", AMENITY, "speech"),
         ], width=12.0, cols=3, font_size=20).next_to(q, DOWN, buff=0.45)
         foot = label(r"against them: \ rents, \ commutes and congestion", font_size=20, color=RENT).to_edge(
             DOWN, buff=0.45)

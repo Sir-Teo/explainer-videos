@@ -41,11 +41,11 @@ class Evidence(VoiceoverScene):
             history_card(r"1806--13", r"Napoleon's blockade", r"cut France off from British goods, \ but more in "
                          r"some regions than others, \ by the routes smugglers could use; \ the more shielded regions "
                          r"took up mechanized cotton spinning, \ and kept it after the war \ (Juh\'asz)",
-                         color=STATE, width=11.6, font_size=20),
+                         color=STATE, width=11.6, font_size=20, pic="!ship"),
             history_card(r"1973--79", r"South Korea's heavy and chemical industry drive", r"steel, \ ships, \ "
                          r"chemicals, \ machinery: \ the targeted industries grew faster in output, \ productivity "
                          r"and exports, \ and stayed ahead after the drive ended \ (Lane)", color=US, width=11.6,
-                         font_size=20),
+                         font_size=20, pic="factory"),
         ).arrange(DOWN, buff=0.4).move_to(UP * 0.4)
         caveat = label(r"temporary, \ disciplined by export markets, \ and aimed at industries with learning to do",
                        font_size=20, color=E.ACCENT).to_edge(DOWN, buff=0.6)
@@ -74,12 +74,12 @@ class Evidence(VoiceoverScene):
     def ships(self):
         cards = point_cards([
             (r"the policy", r"from 2006, \ China made shipbuilding a strategic industry: \ subsidies for "
-             r"production, \ investment and entry", STATE),
-            (r"the size", r"production subsidies worth about 13--20\% of a ship's price", TARIFF),
+             r"production, \ investment and entry", STATE, "ship"),
+            (r"the size", r"production subsidies worth about 13--20\% of a ship's price", TARIFF, "coins_up"),
             (r"the result", r"China's share of world shipbuilding soared; \ ship prices fell, \ so much of the "
-             r"benefit went to the world's shipowners", ROW),
+             r"benefit went to the world's shipowners", ROW, "world"),
             (r"the waste", r"entry subsidies created yards with little to do; \ combined, \ the subsidies "
-             r"returned far less than each alone", PRICE),
+             r"returned far less than each alone", PRICE, "anchor"),
         ], width=12.6, cols=2, font_size=19).move_to(DOWN * 0.2)
         head = label(r"Chinese shipbuilding: \ a subsidy measured", font_size=30, color=E.ACCENT).to_edge(UP,
                                                                                                          buff=0.5)

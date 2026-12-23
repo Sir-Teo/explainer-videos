@@ -56,11 +56,11 @@ class Cabs(VoiceoverScene):
         Cb = tables.CABS.data
         cards = point_cards([
             (r"1997: \ Camerer et al.", r"New York cab drivers' \\ trip sheets: \ hours fall \\ on high-earning days",
-             LOSS),
+             LOSS, "taxi"),
             (r"2015: \ Farber", rf"every New York taxi trip, \\ {Cb['farber_years'][0]}--{Cb['farber_years'][1]}: "
-                               r"\\ drivers work more \\ when it pays more", WAGE),
+                               r"\\ drivers work more \\ when it pays more", WAGE, "clock"),
             (r"2021: \ Uber in Boston", rf"drivers offered random \\ fee cuts: \ a Frisch \\ elasticity near "
-                                         rf"{Cb['uber_frisch']:.1f}", E.ACCENT),
+                                         rf"{Cb['uber_frisch']:.1f}", E.ACCENT, "phone"),
         ], width=12.4, cols=3, font_size=20).move_to(DOWN * 0.1)
         head = label(r"what drivers actually do", font_size=28, color=E.ACCENT).to_edge(UP, buff=0.6)
         foot = label(r"with flexible hours, \ people respond to pay much as the standard model says", font_size=20,

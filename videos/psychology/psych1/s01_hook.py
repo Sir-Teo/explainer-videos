@@ -144,9 +144,9 @@ class Hook(VoiceoverScene):
         strip = timeline(lit=(1786, 1850)).to_edge(DOWN, buff=0.8)
         bed = history_card(r"22 October 1850", r"Gustav Fechner, Leipzig",
                            r"measure the smallest change a person can notice, and count sensation in those steps",
-                           color=P.ACCENT, width=6.3, font_size=26)
+                           color=P.ACCENT, width=6.3, font_size=26, pic="weights")
         frog = history_card(r"January 1850", r"Hermann Helmholtz, K\"onigsberg",
-                            r"times a signal travelling down a frog's nerve", color=NERVE, width=6.3, font_size=26)
+                            r"times a signal travelling down a frog's nerve", color=NERVE, width=6.3, font_size=26, pic="neuron")
         cards = VGroup(bed, frog).arrange(RIGHT, buff=0.4, aligned_edge=UP).move_to([0, -0.95, 0])
         with self.voiceover(
             "These weren't foolish objections. Kant was describing the psychology of his day accurately, and each "

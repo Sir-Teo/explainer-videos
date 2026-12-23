@@ -137,7 +137,7 @@ class Outro(VoiceoverScene):
     def next_part(self):
         hc = history_card(2026, r"the night before the first-year examinations",
                           r"twelve problems of the kind every PhD programme sets: \ four in micro, \ four in macro, \ "
-                          r"four in econometrics", color=E.ACCENT, width=10.4, font_size=23)
+                          r"four in econometrics", color=E.ACCENT, width=10.4, font_size=23, pic="moon")
         nxt = VGroup(label(r"Next: \ Part 56 \ $\cdot$ \ Act X, \ The Graduate Core", font_size=30, color=GREY_B),
                      label(r"The Core Exam", font_size=46),
                      label(r"can you do it with the book closed?", font_size=24, color=E.ACCENT)).arrange(DOWN,

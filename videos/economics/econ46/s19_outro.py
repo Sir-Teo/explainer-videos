@@ -132,7 +132,7 @@ class Outro(VoiceoverScene):
     def next_part(self):
         hc = history_card(2007, r"Olken", r"has engineers take core samples from over 600 new village roads in "
                           r"Indonesia to measure how much of the money went missing, \ then randomizes audits and "
-                          r"village meetings", color=E.ACCENT, width=10.4, font_size=24)
+                          r"village meetings", color=E.ACCENT, width=10.4, font_size=24, pic="toll_road")
         nxt = VGroup(label(r"Next: \ Part 47 \ $\cdot$ \ Act IX, \ The Fields", font_size=30, color=GREY_B),
                      label(r"Political Economy", font_size=46),
                      label(r"why do governments choose policies that economists can show are wasteful?",

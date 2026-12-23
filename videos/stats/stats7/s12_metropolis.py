@@ -34,7 +34,7 @@ class Metropolis(StatsScene):
     def history(self):
         hc = history_card(1953, r"N. Metropolis, A. Rosenbluth, M. Rosenbluth, A. Teller \& E. Teller",
                           r"``Equation of state calculations by fast computing machines'': \ sampling the arrangements of "
-                          r"molecules on the MANIAC computer at Los Alamos", color=S.MUSEUM, width=8.6, font_size=24).move_to([0, 1.2, 0])
+                          r"molecules on the MANIAC computer at Los Alamos", color=S.MUSEUM, width=8.6, font_size=24, pic="random_walk").move_to([0, 1.2, 0])
         rows = fit_rows(VGroup(
             label(r"Arianna Rosenbluth wrote the program", font_size=24, color=GREY_A),
             label(r"W. K. Hastings (1970) generalized it to any proposal", font_size=24, color=GREY_A),

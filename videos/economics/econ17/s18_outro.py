@@ -132,7 +132,7 @@ class Outro(VoiceoverScene):
 
     def next_part(self):
         hc = history_card(1785, r"the Marquis de Condorcet", r"a majority can prefer A to B, \ B to C, \ and C to A",
-                          color=E.ACCENT, width=10.4, font_size=24)
+                          color=E.ACCENT, width=10.4, font_size=24, pic="cycle3")
         nxt = VGroup(label(r"Next: \ Part 18 \ $\cdot$ \ Act IV, \ Failure and Design", font_size=30, color=GREY_B),
                      label(r"Social Choice and Welfare", font_size=46),
                      label(r"can the wants of many people be added up into what society wants?", font_size=26,

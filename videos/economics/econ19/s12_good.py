@@ -62,10 +62,10 @@ class Good(VoiceoverScene):
 
     def debate(self):
         cards = point_cards([
-            (r"the optimists", r"more goods, \ cheaper cloth; \\ wages rise after 1840", GDP),
-            (r"the pessimists", r"crowded towns, \ child labour, \\ shorter, \ sicker lives", DEATH),
-            (r"longer hours", r"fewer holidays, \ longer years \\ (Voth; \ de Vries)", WAGE),
-            (r"in the long run", r"life expectancy from 30 \\ to over 70, \ worldwide", LIFE),
+            (r"the optimists", r"more goods, \ cheaper cloth; \\ wages rise after 1840", GDP, "growth_line"),
+            (r"the pessimists", r"crowded towns, \ child labour, \\ shorter, \ sicker lives", DEATH, "factory"),
+            (r"longer hours", r"fewer holidays, \ longer years \\ (Voth; \ de Vries)", WAGE, "clock"),
+            (r"in the long run", r"life expectancy from 30 \\ to over 70, \ worldwide", LIFE, "heart"),
         ], width=12.6, cols=2, font_size=22).move_to(DOWN * 0.2)
         head = label(r"the standard-of-living debate", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         foot = label(r"for the first generations, \ a hard bargain; \ for their great-grandchildren, \ the escape",

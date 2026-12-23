@@ -56,13 +56,13 @@ class Dollar(VoiceoverScene):
     def why(self):
         cards = point_cards([
             (r"why it persists", r"network effects: \ a currency is useful because others use it \ (Part 25); "
-             r"\ deep markets for safe assets; \ prices invoiced in dollars \ (Part 34)", US),
+             r"\ deep markets for safe assets; \ prices invoiced in dollars \ (Part 34)", US, "map_dots"),
             (r"what threatens it", r"the 2022 freeze made dollar reserves a political risk; \ central banks have "
-             r"bought gold at a record pace; \ new payment systems bypass the hub", TARIFF),
+             r"bought gold at a record pace; \ new payment systems bypass the hub", TARIFF, "lock"),
             (r"what replacing it needs", r"another currency with deep, \ open markets, \ convertible capital and "
-             r"courts foreign creditors trust", ROW),
+             r"courts foreign creditors trust", ROW, "door"),
             (r"the likely path", r"not a new hub but fewer hubs: \ a more fragmented, \ more expensive system of "
-             r"payments", GREY_B),
+             r"payments", GREY_B, "pie"),
         ], width=12.6, cols=2, font_size=19).move_to(DOWN * 0.2)
         head = label(r"can the dollar be replaced?", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         tag = published_tag(r"Gourinchas and Rey (2007); \ Gopinath et al., \ AER 110(3) (2020); \ Parts 25 and "

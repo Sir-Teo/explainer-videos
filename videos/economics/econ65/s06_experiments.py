@@ -120,13 +120,13 @@ class Experiments(VoiceoverScene):
     def frontier(self):
         cards = point_cards([
             (r"inside the frontier", r"tasks the model does well: \ consultants with GPT-4 faster, \ more "
-             r"productive, \ and rated much higher in quality", NEWT),
+             r"productive, \ and rated much higher in quality", NEWT, "shield_check"),
             (r"outside the frontier", r"a task chosen to look easy but trip the model: \ consultants with it 19 "
-             r"points less likely to get the right answer", NAIVE),
+             r"points less likely to get the right answer", NAIVE, "!shield_check"),
             (r"the jagged frontier", r"which side a task falls on is hard to see in advance, \ and it moves with "
-             r"every new model", IDEA),
+             r"every new model", IDEA, "random_walk"),
             (r"what is measured", r"time on a set task, \ not the value of the work, \ not learning, \ not what "
-             r"happens to the jobs", GREY_B),
+             r"happens to the jobs", GREY_B, "hourglass"),
         ], width=12.6, cols=2, font_size=19).move_to(DOWN * 0.2)
         head = label(r"Dell'Acqua et al.: \ the jagged technological frontier", font_size=28,
                      color=E.ACCENT).to_edge(UP, buff=0.5)

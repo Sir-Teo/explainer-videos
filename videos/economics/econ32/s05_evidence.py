@@ -17,13 +17,13 @@ class Evidence(VoiceoverScene):
     def designs(self):
         cards = point_cards([
             (r"timing", r"spending is set months ahead, \\ so its surprise this quarter \\ is a shock \ (Blanchard "
-                        r"\\ and Perotti, \ 2002)", SPEND),
+                        r"\\ and Perotti, \ 2002)", SPEND, "calendar"),
             (r"military news", r"wars and buildups announced \\ in the press, \ valued in \\ dollars \ (Ramey, "
-                               r"\ 2011)", INFL),
+                               r"\ 2011)", INFL, "army_tank"),
             (r"regions", r"defence contracts across \\ states with one monetary \\ policy \ (Nakamura and "
-                         r"\\ Steinsson, \ 2014)", OUTPUT),
+                         r"\\ Steinsson, \ 2014)", OUTPUT, "world"),
             (r"forecast errors", r"growth that fell short where \\ austerity was planned \\ (Blanchard and Leigh, "
-                                 r"\ 2013)", TAX),
+                                 r"\ 2013)", TAX, "crystal"),
         ], width=12.8, cols=2, font_size=21).move_to(DOWN * 0.2)
         head = label(r"spending also responds to the economy: \ four ways around that", font_size=26,
                      color=E.ACCENT).to_edge(UP, buff=0.5)

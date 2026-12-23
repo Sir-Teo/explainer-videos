@@ -23,7 +23,7 @@ class Hook(StatsScene):
         hc = history_card(2008, r"John Ioannidis, \ \emph{Why most discovered true associations are inflated}",
                           r"in \emph{Epidemiology}: \ the effect a study reports for the association it found is, \ on "
                           r"average, \ larger than the truth, \ because it was found by being large",
-                          color=SELC, width=11.4, font_size=23).move_to([0, 1.1, 0])
+                          color=SELC, width=11.4, font_size=23, pic="magnifier").move_to([0, 1.1, 0])
         rows = fit_rows(VGroup(
             label(r"a field tests many associations; \ the ones that cross a threshold are reported", font_size=26, color=GREY_A),
             label(r"crossing the threshold selects the lucky draws, \ the ones with noise pushing up", font_size=26, color=NAIVEC),

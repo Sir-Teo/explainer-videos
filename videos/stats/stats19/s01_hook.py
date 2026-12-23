@@ -21,7 +21,7 @@ class Hook(StatsScene):
         tl = timeline(lit=(1964,)).to_edge(UP, buff=0.35)
         hc = history_card(1788, r"\emph{The Federalist}, \ New York",
                           r"85 essays urging ratification of the Constitution, \ all signed ``Publius'': \ by Alexander Hamilton, "
-                          r"James Madison and John Jay", color=HAM, width=10.4, font_size=24).move_to([0, 1.1, 0])
+                          r"James Madison and John Jay", color=HAM, width=10.4, font_size=24, pic="quill").move_to([0, 1.1, 0])
         rows = fit_rows(VGroup(
             label(r"who wrote which?", font_size=26),
             label(r"both Hamilton and Madison later left lists, \ and the lists disagreed", font_size=24, color=RES),

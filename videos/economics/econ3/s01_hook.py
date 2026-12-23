@@ -20,10 +20,10 @@ class Hook(VoiceoverScene):
     def report(self):
         when = history_card(r"1932", r"Robert La Follette, senator for Wisconsin",
                             r"Senate Resolution 220 asks the Department of Commerce for the national income of "
-                            r"1929, 1930 and 1931", color=KUZ, width=6.4, font_size=25)
+                            r"1929, 1930 and 1931", color=KUZ, width=6.4, font_size=25, pic="capitol")
         who = history_card(r"1933", r"Simon Kuznets, of the National Bureau of Economic Research",
                            r"leads a small team at the Bureau of Foreign and Domestic Commerce", color=E.ACCENT,
-                           width=6.4, font_size=25)
+                           width=6.4, font_size=25, pic="calculator")
         VGroup(when, who).arrange(DOWN, buff=0.4, aligned_edge=LEFT).to_edge(LEFT, buff=0.6).shift(UP * 0.2)
         cover = report_cover(3.3).to_edge(RIGHT, buff=1.2).shift(UP * 0.1)
         # what there was: the Federal Reserve's index of industrial production, month by month

@@ -22,7 +22,7 @@ class Hook(StatsScene):
                           r"The National Supported Work Demonstration had randomized disadvantaged workers into a job-training "
                           r"programme. \ LaLonde threw away the experiment's control group, \ replaced it with men from national "
                           r"surveys, \ and asked the econometric methods of the day to recover the experimental answer",
-                          color=Y1C, width=11.2, font_size=22).move_to([0, 0.9, 0])
+                          color=Y1C, width=11.2, font_size=22, pic="briefcase").move_to([0, 0.9, 0])
         rows = fit_rows(VGroup(
             label(r"if the methods work, \ they should agree with the experiment", font_size=24),
             label(r"they did not: \ estimates scattered widely, \ some far from the experimental estimate, \ some of the wrong sign", font_size=24, color=MISSC),

@@ -49,11 +49,11 @@ class Matters(VoiceoverScene):
     def identify(self):
         cards = point_cards([
             (r"growth", r"regressions across \\ countries find positive, \\ negative and no effects, \\ by sample and "
-                        r"method", TOP),
+                        r"method", TOP, "growth_line"),
             (r"health", r"own income matters; \\ others' income is \\ hard to separate from \\ everything else",
-             CHILD),
-            (r"politics", r"the rich vote, \ give \\ and lobby more; \\ whether policy follows \\ is debated", WEALTH),
-            (r"what can be learned", r"natural experiments: \\ lotteries, \ reforms, \\ local shocks, \ moves", GAIN),
+             CHILD, "heart"),
+            (r"politics", r"the rich vote, \ give \\ and lobby more; \\ whether policy follows \\ is debated", WEALTH, "ballot"),
+            (r"what can be learned", r"natural experiments: \\ lotteries, \ reforms, \\ local shocks, \ moves", GAIN, "flask"),
         ], width=12.8, cols=4, font_size=18).move_to(DOWN * 0.1)
         head = label(r"what can be identified", font_size=28, color=E.ACCENT).to_edge(UP, buff=0.6)
         sub = label(r"the same difficulty everywhere: \ a correlation across places \ or countries is not an effect",

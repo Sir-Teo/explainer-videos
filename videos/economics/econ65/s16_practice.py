@@ -17,13 +17,13 @@ class Practice(VoiceoverScene):
     def jobs(self):
         cards = point_cards([
             (r"workforce strategy", r"break each job into tasks, \ ask which an assistant speeds up and which it "
-             r"cannot do, \ and redesign the job around the second kind", WORK),
+             r"cannot do, \ and redesign the job around the second kind", WORK, "briefcase"),
             (r"test before rolling out", r"give the tool to a random half, \ measure output, \ quality and "
-             r"learning: \ Part 61's experiments, \ on a firm's own staff", TEXT),
+             r"learning: \ Part 61's experiments, \ on a firm's own staff", TEXT, "ab"),
             (r"AI policy", r"rules for risky uses, \ competition in the chain of chapter ten, \ insurance for "
-             r"displaced workers", MACH),
+             r"displaced workers", MACH, "scales"),
             (r"productivity measurement", r"free and cheap services GDP undercounts \ (Part 3), \ intangible "
-             r"investment it misses \ (the J-curve), \ adoption surveys that lag", GDP),
+             r"investment it misses \ (the J-curve), \ adoption surveys that lag", GDP, "ruler"),
         ], width=12.6, cols=2, font_size=19).move_to(DOWN * 0.2)
         head = label(r"where the economics of AI is used", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         with self.voiceover(

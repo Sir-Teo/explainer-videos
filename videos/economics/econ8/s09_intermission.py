@@ -96,13 +96,13 @@ class Intermission(SoundScene):
             self.play(*[FadeOut(m) for m in (ax, *grown.values(), heads, year, legend, verdict, intro, src, stag)],
                       run_time=1.0)
             story = point_cards([
-                (r"technology", r"isoquants; \ marginal products; \\ the rate of substitution", ISO),
-                (r"Cobb--Douglas", r"$1.01\,L^{3/4}C^{1/4}$: \ shares as \\ exponents; \ fragile", OUT),
-                (r"CES", r"$\sigma$, \ the elasticity of \\ substitution", LAB),
-                (r"returns to scale", r"geometry, \ the six-tenths rule; \\ why not one firm?", CAP),
-                (r"cost", r"tangency; \ the cost function; \\ Shephard", COST),
+                (r"technology", r"isoquants; \ marginal products; \\ the rate of substitution", ISO, "factory"),
+                (r"Cobb--Douglas", r"$1.01\,L^{3/4}C^{1/4}$: \ shares as \\ exponents; \ fragile", OUT, "calculator"),
+                (r"CES", r"$\sigma$, \ the elasticity of \\ substitution", LAB, "gauge_face"),
+                (r"returns to scale", r"geometry, \ the six-tenths rule; \\ why not one firm?", CAP, "expander"),
+                (r"cost", r"tangency; \ the cost function; \\ Shephard", COST, "note_bill"),
                 (r"the margin", r"$p \cdot MP_L = w$; \ price = marginal \\ cost; \ shut-down and break-even",
-                 PRICE),
+                 PRICE, "gear"),
             ], width=12.6, cols=3, font_size=22).move_to(DOWN * 0.3)
             head = label(r"The story so far", font_size=40).to_edge(UP, buff=0.5)
             self.play(FadeIn(head), LaggedStart(*[FadeIn(c, shift=UP * 0.1) for c in story.cards], lag_ratio=0.6),

@@ -84,9 +84,9 @@ class Baily(VoiceoverScene):
             MathTex(r"\gamma\,\frac{\Delta c}{c} \;\approx\; \varepsilon", font_size=52, color=E.ACCENT),
         ).arrange(DOWN, buff=0.6).move_to(UP * 0.9)
         cards = point_cards([
-            (r"$\gamma$", r"risk aversion: \\ how much a fall \\ in consumption hurts", RISK),
-            (r"$\Delta c / c$", r"the fall in consumption \\ on losing a job: \\ measured in surveys", SMOOTH),
-            (r"$\varepsilon$", r"how much benefits \\ lengthen unemployment: \\ measured from reforms", COST),
+            (r"$\gamma$", r"risk aversion: \\ how much a fall \\ in consumption hurts", RISK, "dice"),
+            (r"$\Delta c / c$", r"the fall in consumption \\ on losing a job: \\ measured in surveys", SMOOTH, "decay"),
+            (r"$\varepsilon$", r"how much benefits \\ lengthen unemployment: \\ measured from reforms", COST, "clock"),
         ], width=11.6, cols=3, font_size=20).to_edge(DOWN, buff=0.6)
         with self.voiceover(
             "To use the formula on real data, one more step. <bookmark mark='a'/> For moderate falls in "

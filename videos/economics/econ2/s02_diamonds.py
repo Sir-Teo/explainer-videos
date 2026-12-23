@@ -46,9 +46,9 @@ class Diamonds(VoiceoverScene):
     def cost(self):
         ric = history_card(1817, r"David Ricardo, \ \emph{Principles of Political Economy}",
                            r"the exchange value of most goods is set by the labour it takes to make them",
-                           color=E.SUPPLY, width=6.2, font_size=24)
+                           color=E.SUPPLY, width=6.2, font_size=24, pic="clock")
         marx = history_card(1867, r"Karl Marx, \ \emph{Capital}", r"value as the labour time socially necessary "
-                            r"to produce a thing", color=E.MISS, width=6.2, font_size=24)
+                            r"to produce a thing", color=E.MISS, width=6.2, font_size=24, pic="clock")
         VGroup(ric, marx).arrange(RIGHT, buff=0.4, aligned_edge=UP).to_edge(UP, buff=0.5)
         pearl = quote_card(r"It is not that pearls fetch a high price because men have dived for them; but on the "
                            r"contrary, men dive for them because they fetch a high price.",
@@ -95,11 +95,11 @@ class Diamonds(VoiceoverScene):
                       max_tip_length_to_length_ratio=0.15)
         names = VGroup(
             history_card(1871, r"William Stanley Jevons", r"\emph{The Theory of Political Economy}", color=E.DEMAND,
-                         width=4.1, font_size=19),
+                         width=4.1, font_size=19, pic="teacup"),
             history_card(1871, r"Carl Menger", r"\emph{Principles of Economics}", color=E.DEMAND, width=4.1,
-                         font_size=19),
+                         font_size=19, pic="teacup"),
             history_card(1874, r"L\'eon Walras", r"\emph{Elements of Pure Economics}", color=E.DEMAND, width=4.1,
-                         font_size=19),
+                         font_size=19, pic="scissors"),
         ).arrange(RIGHT, buff=0.25).to_edge(UP, buff=0.4)
         tag = illustrative_tag(r"illustrative: a falling value for each further litre", corner=DL, font_size=17)
         with self.voiceover(

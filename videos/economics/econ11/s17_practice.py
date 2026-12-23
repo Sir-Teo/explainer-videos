@@ -60,7 +60,7 @@ class Practice(VoiceoverScene):
     def standards(self):
         hc = history_card(1967, r"Sweden, \ 3 September", r"the whole country switched from driving on the left to "
                           r"driving on the right, \ at five in the morning", color=RIGHTC, width=11.4,
-                          font_size=24).to_edge(UP, buff=0.5)
+                          font_size=24, pic="car").to_edge(UP, buff=0.5)
         rows = VGroup(
             label(r"a coordination game with two equilibria: \ everyone left, \ or everyone right", font_size=24),
             label(r"no driver gains by switching alone: \ the old equilibrium was stable", font_size=24,

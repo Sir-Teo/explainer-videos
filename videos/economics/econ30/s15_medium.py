@@ -56,12 +56,12 @@ class Medium(VoiceoverScene):
 
     def frictions(self):
         cards = point_cards([
-            (r"habits", r"consumption adjusts slowly: \\ the hump in spending", OUTPUT),
-            (r"sticky wages", r"labour costs adjust slowly: \\ inflation stays persistent", INFL),
-            (r"indexation", r"unchanged prices rise with \\ past inflation: \ persistence", PRICE),
-            (r"investment costs", r"capital adjusts slowly: \\ the hump in investment", CB),
-            (r"variable utilization", r"output can rise before \\ capital does", COST),
-            (r"many shocks", r"Smets and Wouters: \ seven, \\ estimated on US data", E.ACCENT),
+            (r"habits", r"consumption adjusts slowly: \\ the hump in spending", OUTPUT, "repeat"),
+            (r"sticky wages", r"labour costs adjust slowly: \\ inflation stays persistent", INFL, "briefcase"),
+            (r"indexation", r"unchanged prices rise with \\ past inflation: \ persistence", PRICE, "price_tag"),
+            (r"investment costs", r"capital adjusts slowly: \\ the hump in investment", CB, "factory"),
+            (r"variable utilization", r"output can rise before \\ capital does", COST, "gear"),
+            (r"many shocks", r"Smets and Wouters: \ seven, \\ estimated on US data", E.ACCENT, "bolt"),
         ], width=12.8, cols=3, font_size=20).move_to(DOWN * 0.2)
         top = label(r"how central banks' models were built", font_size=26, color=WHITE).to_edge(UP, buff=0.4)
         head = label(r"Christiano, \ Eichenbaum and Evans, \ 2005; \ Smets and Wouters, \ 2007", font_size=22,

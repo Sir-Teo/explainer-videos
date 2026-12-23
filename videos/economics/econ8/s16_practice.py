@@ -48,7 +48,7 @@ class Practice(VoiceoverScene):
         side = VGroup(
             history_card(1936, r"T.\ P.\ Wright, \ Curtiss-Wright, \ Buffalo", r"``Factors Affecting the "
                          r"Cost of Airplanes'': \ labour per plane falls by a steady fraction \\ each time "
-                                 r"cumulative output doubles", color=LAB, width=5.6, font_size=19),
+                                 r"cumulative output doubles", color=LAB, width=5.6, font_size=19, pic="plane"),
             label(r"drawn here with a 20\% fall per doubling, \\ a common rule of thumb (illustrative)", font_size=21,
                   color=GREY_A),
             label(r"costs depend on \emph{experience}, \ not only on \\ this month's output: \ a reason to produce \\ "

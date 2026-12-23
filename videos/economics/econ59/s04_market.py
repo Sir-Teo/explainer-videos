@@ -68,9 +68,9 @@ class Market(VoiceoverScene):
         ).arrange(DOWN, buff=0.45).to_edge(UP, buff=0.7)
         trap = point_cards([
             (r"the defence's argument", r"margins are high, \ so the critical loss is small: \ losing a few "
-             r"customers would sink the rise, \ so the market must be broad", DEF),
+             r"customers would sink the rise, \ so the market must be broad", DEF, "briefcase"),
             (r"the reply", r"a high margin also says each firm's own customers are hard to lose: \ high margins "
-             r"mean small actual losses too, \ unless the lost sales escape the candidate set", GOV),
+             r"mean small actual losses too, \ unless the lost sales escape the candidate set", GOV, "speech"),
         ], width=12.4, cols=2, font_size=20).next_to(rows, DOWN, buff=0.55)
         tag = published_tag(r"Harris and Simons (1989); \ Katz and Shapiro (2003); \ O'Brien and Wickelgren (2003)",
                             corner=DL, font_size=12)
@@ -122,7 +122,7 @@ class Market(VoiceoverScene):
                   color=E.ACCENT),
             history_card(1956, r"United States v. du Pont", r"cellophane competes with every flexible wrapping, "
                          r"\ the Supreme Court found; \ at du Pont's prices, \ perhaps it did", color=DEF, width=5.8,
-                         font_size=17),
+                         font_size=17, pic="cereal_box"),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.35)
         tag = island_tag(r"the Island: \ the three superstores priced as one, \ then tested", corner=DL,
                          font_size=12)

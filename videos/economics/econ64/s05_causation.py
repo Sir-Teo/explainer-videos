@@ -96,11 +96,11 @@ class Causation(VoiceoverScene):
     def proxy(self):
         hc = VGroup(
             history_card(2019, r"a health system's algorithm", r"trained to predict each patient's future medical "
-                         r"costs, \ and used to pick who gets extra care", color=ALGO, width=11.2, font_size=21),
+                         r"costs, \ and used to pick who gets extra care", color=ALGO, width=11.2, font_size=21, pic="robot_head"),
             history_card(r"the catch", r"costs are not needs", r"less is spent on Black patients with the same "
-                         r"illness, \ so at the same score they were sicker", color=NAIVE, width=11.2, font_size=21),
+                         r"illness, \ so at the same score they were sicker", color=NAIVE, width=11.2, font_size=21, pic="stethoscope"),
             history_card(r"17.7\% $\to$ 46.5\%", r"Black patients among those flagged", r"after the label was "
-                         r"changed from costs to a measure of health", color=GAIN, width=11.2, font_size=21),
+                         r"changed from costs to a measure of health", color=GAIN, width=11.2, font_size=21, pic="shield_check"),
         ).arrange(DOWN, buff=0.35).move_to(UP * 0.2)
         tag = published_tag(r"Obermeyer, \ Powers, \ Vogeli and Mullainathan, \ Science 366(6464) (2019)", corner=DL,
                             font_size=12)

@@ -23,12 +23,12 @@ class Planning(VoiceoverScene):
     def debate(self):
         cards = VGroup(
             history_card(1920, r"Ludwig von Mises", r"without markets for machines and land there are no prices "
-                         r"for them, \ so a socialist economy cannot calculate", color=HOLD, width=11.6, font_size=22),
+                         r"for them, \ so a socialist economy cannot calculate", color=HOLD, width=11.6, font_size=22, pic="price_tag"),
             history_card(1936, r"Oskar Lange", r"a planning board could find the prices by trial and error, \ "
                          r"like Walras's auctioneer: \ raise them where there's a shortage", color=PLAN, width=11.6,
-                         font_size=22),
+                         font_size=22, pic="capitol"),
             history_card(1945, r"Friedrich Hayek", r"the knowledge the board would need is scattered among "
-                         r"millions of people; \ prices are how it travels", color=CC, width=11.6, font_size=22),
+                         r"millions of people; \ prices are how it travels", color=CC, width=11.6, font_size=22, pic="price_tag"),
         ).arrange(DOWN, buff=0.22).to_edge(UP, buff=0.25)
         q = quote_card(tex_safe(H["dials"]), r"Hayek, \emph{American Economic Review} (1945)", width=11.6,
                        font_size=23, color=CC).next_to(cards, DOWN, buff=0.25)
@@ -76,7 +76,7 @@ class Planning(VoiceoverScene):
         plan_col = VGroup(*[r[3] for r in rows[1:]])
         hc = history_card(1939, r"Leonid Kantorovich, \ Leningrad", r"asked by a plywood trust how to share work "
                           r"among its machines, \ he invents linear programming", color=PLAN, width=5.0,
-                          font_size=21).to_edge(RIGHT, buff=0.35).shift(UP * 1.8)
+                          font_size=21, pic="factory").to_edge(RIGHT, buff=0.35).shift(UP * 1.8)
         side = VGroup(
             label(rf"a boat's set: \ {k['kit'][0]:g} planks and {k['kit'][1]:g} mast", font_size=22),
             label(rf"each machine making whole sets alone: \ {k['alone']:.2f} sets a day", font_size=21,

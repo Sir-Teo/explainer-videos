@@ -40,12 +40,12 @@ class Killer(VoiceoverScene):
 
     def evidence(self):
         cards = point_cards([
-            (r"the data", r"thousands of drug \\ projects, \ before and \\ after acquisitions", BUS),
+            (r"the data", r"thousands of drug \\ projects, \ before and \\ after acquisitions", BUS, "pill_bottle"),
             (r"the finding", r"projects bought by an \\ incumbent with an \\ overlapping drug are \\ markedly less "
-                             r"likely \\ to be developed", LOSS),
+                             r"likely \\ to be developed", LOSS, "decay"),
             (r"the signs", r"many such deals fall \\ just below the size \\ that must be reported \\ to the "
-                           r"agencies", FIRM1),
-            (r"for policy", r"review of small deals, \\ and of what the \\ target was working on", GAIN),
+                           r"agencies", FIRM1, "ruler"),
+            (r"for policy", r"review of small deals, \\ and of what the \\ target was working on", GAIN, "clipboard"),
         ], width=12.8, cols=4, font_size=17).move_to(DOWN * 0.1)
         head = label(r"Cunningham, \ Ederer and Ma \ (2021)", font_size=28, color=E.ACCENT).to_edge(UP, buff=0.6)
         tag = published_tag(tables.INNOVATION.tag, corner=DR, font_size=11)

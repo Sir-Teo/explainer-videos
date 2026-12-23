@@ -35,7 +35,7 @@ class Hook(StatsScene):
                           r"the Educational Testing Service ran eight randomized experiments, \ one in each of eight high "
                           r"schools, \ on short coaching courses for the verbal SAT. \ Each school's experiment gave an "
                           r"estimated effect and a standard error. \ What did coaching do, \ school by school?",
-                          color=PATH, width=11.0, font_size=23).move_to([0, 1.0, 0])
+                          color=PATH, width=11.0, font_size=23, pic="schoolhouse").move_to([0, 1.0, 0])
         rows = fit_rows(VGroup(
             label(r"a test designed so that coaching should not help", font_size=24),
             label(r"eight small experiments: \ every estimate is noisy", font_size=24, color=RES),

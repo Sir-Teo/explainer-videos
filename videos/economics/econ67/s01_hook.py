@@ -28,7 +28,7 @@ class Hook(VoiceoverScene):
     def camel(self):
         hc = history_card(r"2016", r"Star Wars: \ the empirics strike back", r"Brodeur, \ L\'e, \ Sangnier and "
                           r"Zylberberg collect 50,000 test statistics from the AER, \ the JPE and the QJE, \ "
-                          r"2005--2011", color=E.ACCENT, width=11.6, font_size=22).to_edge(UP, buff=0.4)
+                          r"2005--2011", color=E.ACCENT, width=11.6, font_size=22, pic="star").to_edge(UP, buff=0.4)
         rows = VGroup(
             label(r"a valley: \ $p$ between 0.25 and 0.10 \ ($|z|$ from 1.15 to 1.65)", font_size=22, color=FIRST),
             label(r"a bump: \ $p$ just below 0.05 \ ($|z|$ just above 1.96)", font_size=22, color=PUB),

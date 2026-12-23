@@ -14,13 +14,13 @@ class Market(VoiceoverScene):
     def costs(self):
         cards = point_cards([
             (r"a fixed cost", r"training a frontier model: \ months on tens of thousands of chips; \ the compute "
-             r"used to train frontier models has grown four to five times a year since 2010", NAIVE),
+             r"used to train frontier models has grown four to five times a year since 2010", NAIVE, "data_hall"),
             (r"a small marginal cost", r"serving one more answer costs little, \ and the price of a given level "
-             r"of capability has fallen fast", NEWT),
+             r"of capability has fallen fast", NEWT, "coin"),
             (r"economies of scale", r"a cost that is mostly fixed favours a few large producers: \ Part 10's "
-             r"natural monopoly, \ Part 44's platforms", MACH),
+             r"natural monopoly, \ Part 44's platforms", MACH, "city"),
             (r"and against them", r"followers learn from leaders' outputs, \ open-weight models are free to run, "
-             r"\ and users switch easily between models", GDP),
+             r"\ and users switch easily between models", GDP, "p5"),
         ], width=12.6, cols=2, font_size=19).move_to(DOWN * 0.2)
         head = label(r"the cost structure of a model", font_size=28, color=E.ACCENT).to_edge(UP, buff=0.5)
         tag = published_tag(r"Epoch AI, \ training compute of notable models (2024); \ Korinek and Vipra, \ "

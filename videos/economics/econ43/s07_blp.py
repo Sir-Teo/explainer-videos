@@ -187,11 +187,11 @@ class BLP(VoiceoverScene):
     def instruments(self):
         cards = point_cards([
             (r"rivals' characteristics", r"a car with many close \\ rivals must be priced \\ low; \ their features "
-                                         r"\\ are set years ahead", DEMAND),
+                                         r"\\ are set years ahead", DEMAND, "car"),
             (r"the firm's other cars", r"a firm prices each car \\ knowing it competes \\ with its own others",
-             PRICE),
-            (r"cost shifters", r"input prices that move \\ cost but not quality", GAIN),
-            (r"differentiation", r"how crowded a \\ product's neighbourhood \\ is \ (Gandhi and Houde)", BLP_C),
+             PRICE, "shelf"),
+            (r"cost shifters", r"input prices that move \\ cost but not quality", GAIN, "factory"),
+            (r"differentiation", r"how crowded a \\ product's neighbourhood \\ is \ (Gandhi and Houde)", BLP_C, "map_dots"),
         ], width=12.8, cols=4, font_size=18).move_to(DOWN * 0.1)
         head = label(r"instruments: \ what moves price but not unseen quality?", font_size=27,
                      color=E.ACCENT).to_edge(UP, buff=0.6)

@@ -58,10 +58,10 @@ class World(VoiceoverScene):
     def elephant(self):
         G = tables.GLOBAL.data
         cards = point_cards([
-            (r"around the global median", r"the largest gains: \\ mostly the new \\ middle classes of Asia", GAIN),
+            (r"around the global median", r"the largest gains: \\ mostly the new \\ middle classes of Asia", GAIN, "world"),
             (rf"the {G['stagnant_lo']}th to {G['stagnant_hi']}th percentiles", r"essentially no gain: \\ largely the "
-             r"lower middle \\ classes of rich countries", LOSS),
-            (r"the top 1\%", r"large gains: \\ the global rich", TOP),
+             r"lower middle \\ classes of rich countries", LOSS, "straight"),
+            (r"the top 1\%", r"large gains: \\ the global rich", TOP, "rocket"),
         ], width=12.6, cols=3, font_size=20).move_to(DOWN * 0.3)
         head = label(rf"real income growth by global percentile, \ {G['first']}--{G['last']}: \ the elephant curve",
                      font_size=26, color=E.ACCENT).to_edge(UP, buff=0.5)

@@ -11,13 +11,13 @@ class Practice(VoiceoverScene):
         head = heading(r"In practice")
         items = [
             (r"commodity desks", r"traders and analysts who forecast supply shocks, \ like the next frost, \ and hedge "
-             r"them with futures", COFFEE),
+             r"them with futures", COFFEE, "wheat"),
             (r"pricing teams", r"firms estimate their own customers' elasticities, \ often by experiment, \ and set "
-             r"prices on the elastic side", E.DEMAND),
+             r"prices on the elastic side", E.DEMAND, "price_tag"),
             (r"tax analysts", r"treasuries and their scorekeepers decide who bears a proposed tax, \ using this "
-             r"chapter's incidence", TAX),
+             r"chapter's incidence", TAX, "capitol"),
             (r"competition authorities", r"to define a market, \ they ask whether a small price rise would send "
-             r"buyers elsewhere", E.SUPPLY),
+             r"buyers elsewhere", E.SUPPLY, "ruler"),
         ]
         pc = point_cards(items, width=12.8, cols=2, font_size=22).move_to(DOWN * 0.25)
         with self.voiceover(

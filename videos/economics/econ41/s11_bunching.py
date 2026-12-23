@@ -111,11 +111,11 @@ class Bunching(VoiceoverScene):
 
     def findings(self):
         cards = point_cards([
-            (r"the EITC's first kink", r"clear bunching, \\ but only among \\ the self-employed", TOP),
-            (r"why them", r"their income is \\ self-reported: \\ easy to adjust \\ on paper", RATE),
-            (r"wage earners", r"almost no bunching: \\ hours are hard \\ to fine-tune", WORKER),
+            (r"the EITC's first kink", r"clear bunching, \\ but only among \\ the self-employed", TOP, "spike"),
+            (r"why them", r"their income is \\ self-reported: \\ easy to adjust \\ on paper", RATE, "p1"),
+            (r"wage earners", r"almost no bunching: \\ hours are hard \\ to fine-tune", WORKER, "straight"),
             (r"notches", r"where the average rate \\ jumps, \ a hole above: \\ how many fail \\ to respond (Pakistan)",
-             GAIN),
+             GAIN, "two_humps"),
         ], width=12.8, cols=4, font_size=19).move_to(DOWN * 0.1)
         head = label(r"what the bunching studies found", font_size=28, color=E.ACCENT).to_edge(UP, buff=0.6)
         tag = published_tag(tables.BUNCHING.tag, corner=DR, font_size=10)

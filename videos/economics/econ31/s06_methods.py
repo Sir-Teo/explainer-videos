@@ -17,14 +17,14 @@ class Methods(VoiceoverScene):
     def four(self):
         cards = point_cards([
             (r"recursive VARs", r"the shock: \ what recent data \\ cannot explain \ (Sims; \ Christiano, \\ "
-                                r"Eichenbaum and Evans, \ 1999)", METHOD["var"]),
+                                r"Eichenbaum and Evans, \ 1999)", METHOD["var"], "two_paths"),
             (r"narrative shocks", r"read the bank's own forecasts; \\ the shock: \ what they cannot \\ explain "
-                                  r"\ (Romer and Romer, \ 1989, \ 2004)", METHOD["narrative"]),
+                                  r"\ (Romer and Romer, \ 1989, \ 2004)", METHOD["narrative"], "code_page"),
             (r"high-frequency surprises", r"the move in futures prices \\ in a narrow window around \\ an "
                                           r"announcement \ (Kuttner, \ 2001; \\ Gertler and Karadi, \ 2015)",
-             METHOD["hf_clean"]),
+             METHOD["hf_clean"], "two_trends"),
             (r"the information effect", r"an announcement also reveals \\ what the bank knows \\ (Nakamura and "
-                                        r"Steinsson, \ 2018)", METHOD["hf_info"]),
+                                        r"Steinsson, \ 2018)", METHOD["hf_info"], "envelope"),
         ], width=12.8, cols=2, font_size=21).move_to(DOWN * 0.2)
         head = label(r"four ways to find the part of a rate move that is the bank's own", font_size=26,
                      color=E.ACCENT).to_edge(UP, buff=0.5)

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
-from explainer.industry import draw as D
 from explainer import storyboard as B
+from explainer.psychology.viz import card_picture, shrink_to
 
 from videos.economics.econ40.common import *  # noqa: F403
 
@@ -15,26 +15,18 @@ class PlayIt(VoiceoverScene):
         self.reveal()
 
     def _cards(self):
-        G = load("guess")
         qs = [(r"the richest 1\% of Americans: \\ what share of all income \\ did they receive in 2022?", TOP),
               (r"the richest 1\% of households: \\ what share of all wealth \\ do they hold?", WEALTH),
               (r"a child whose parents are in \\ the bottom fifth: \ the chance \\ of reaching the top fifth?",
                CHILD),
               (r"children born in 1984: \ what share \\ earn more at 30 than their \\ parents did, \ in real "
                r"terms?", MIDDLE)]
-        ans = [(rf"{G['top1_income']:.1f}\%", r"of pre-tax income, \ tax records \\ (with capital gains: "
-                rf"{G['top1_income_kg']:.1f}\%)"),
-               (rf"{G['top1_wealth']:.1f}\%", r"of household net worth, \\ the Federal Reserve, \ 2026"),
-               (rf"{100 * G['q5q1']:.1f}\%", r"children born 1980--82; \\ if birth did not matter: \ 20\%"),
-               (rf"{100 * G['absmob1984']:.0f}\%", rf"born in 1940: \ {100 * G['absmob1940']:.0f}\%")]
         cards = VGroup()
-        for (q, col), (a, sub) in zip(qs, ans):
+        for (q, col), name in zip(qs, ("coins_up", "safe", "steps", "family")):
             box = RoundedRectangle(width=6.1, height=2.9, corner_radius=0.12, stroke_color=col, stroke_width=2.2,
                                    fill_color="#141821", fill_opacity=1)
             qt = label(q, font_size=21, color=WHITE).move_to(box.get_top() + DOWN * 0.75)
-            at = label(a, font_size=40, color=col).move_to(box.get_center() + DOWN * 0.55 + LEFT * 1.6)
-            st = label(sub, font_size=16, color=GREY_A).next_to(at, RIGHT, buff=0.35)
-            cards.add(VGroup(box, qt, at, st))
+            cards.add(VGroup(box, qt, shrink_to(card_picture(name), 2.4, 1.15).move_to(box.get_bottom() + UP * 0.78)))
         cards.arrange_in_grid(rows=2, cols=2, buff=(0.35, 0.3)).move_to(DOWN * 0.2)
         return cards
 
@@ -54,7 +46,7 @@ class PlayIt(VoiceoverScene):
             self.play(FadeIn(head))
             for mk, c in zip("abcd", cards):
                 vo.wait_until(mk)
-                self.play(FadeIn(c[0]), FadeIn(c[1]))
+                self.play(FadeIn(c))
             self.play(FadeIn(ring))
         self.add(ring[1])
         self.play(ring.t.animate.set_value(0.0), run_time=8.0, rate_func=linear)
@@ -75,6 +67,7 @@ class PlayIt(VoiceoverScene):
             f"{100 * G['absmob1984']:.0f} percent out-earn their parents, against {100 * G['absmob1940']:.0f} percent "
             "of those born in 1940. Keep your guesses: each of these numbers has a chapter."
         ) as vo:
+            self.play(FadeOut(self.cards), FadeOut(self.head), run_time=0.6)
             B.storyboard(self, vo, "abcd", [
                 B.Panel(B.row(B.pic("exam", 2.4), label("?", font_size=190, color=E.ACCENT), buff=1.0), r"here are the answers", E.ACCENT),
                 B.Panel(B.row(B.people(5, TOP, 1.2, 5, lit=(0,), other=GREY_D), B.donut(G["top1_income"] / 100, TOP, r=1.2, says=rf"{G['top1_income']:.1f}\%"), buff=1.0), r"of all income, to the richest one percent, in 2022", TOP),

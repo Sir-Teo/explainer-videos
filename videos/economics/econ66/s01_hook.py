@@ -18,7 +18,7 @@ class Hook(VoiceoverScene):
         hc = history_card(r"2 April 2025", r"a tariff on almost every country", r"the United States announces a "
                           r"tariff of at least ten percent on imports from almost every country, \ higher for those "
                           r"it runs a deficit with, \ each set by one formula", color=TARIFF, width=11.6,
-                          font_size=22).to_edge(UP, buff=0.5)
+                          font_size=22, pic="container").to_edge(UP, buff=0.5)
         eq = MathTex(r"\Delta\tau_i", r"=", r"\frac{m_i - x_i}{\varepsilon\,\varphi\, m_i}", font_size=52)
         eq.next_to(hc, DOWN, buff=0.7)
         notes = VGroup(
@@ -79,9 +79,9 @@ class Hook(VoiceoverScene):
     def best_case(self):
         cards = point_cards([
             (r"the best case for", r"security: \ supplies a rival can cut off; \ leverage in bargaining; \ revenue; "
-             r"\ and places Part 36's China shock left behind", STATE),
+             r"\ and places Part 36's China shock left behind", STATE, "shield_check"),
             (r"the best case against", r"buyers at home pay the tariff; \ partners retaliate; \ resources move to "
-             r"what the country does worse; \ and the deficit is a matter of saving, \ not of tariffs", FREE),
+             r"what the country does worse; \ and the deficit is a matter of saving, \ not of tariffs", FREE, "invoice"),
         ], width=12.6, cols=2, font_size=21).move_to(DOWN * 0.1)
         head = label(r"each side's best case", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         with self.voiceover(

@@ -107,12 +107,12 @@ class Defaults(VoiceoverScene):
         T = tables.THALER_BENARTZI_2004.data
         cards = point_cards([
             (rf"{K['passive']}\% passive", r"Danes who do not \\ respond to subsidies, \\ but keep what is \\ saved "
-                                           r"for them", GAIN),
+                                           r"for them", GAIN, "bed"),
             (rf"{K['active']}\% active", r"respond to subsidies \\ mostly by moving \\ money between \\ accounts",
-             HOLD),
-            (rf"{K['cents']} cent", r"extra saving per \\ dollar of subsidy", LOSS),
+             HOLD, "cursor"),
+            (rf"{K['cents']} cent", r"extra saving per \\ dollar of subsidy", LOSS, "coin"),
             (r"Save More Tomorrow", rf"commit now to save \\ from future raises: \\ {100 * T['before']:.1f}\% to "
-                                    rf"{100 * T['after']:.1f}\% \\ in {T['months']} months", UNEMP),
+                                    rf"{100 * T['after']:.1f}\% \\ in {T['months']} months", UNEMP, "growth_line"),
         ], width=12.8, cols=4, font_size=19).move_to(DOWN * 0.1)
         head = label(r"defaults against subsidies", font_size=28, color=E.ACCENT).to_edge(UP, buff=0.6)
         tag = published_tag(tables.CHETTY_DK_2014.tag + r"; \ " + tables.THALER_BENARTZI_2004.tag, corner=DR,

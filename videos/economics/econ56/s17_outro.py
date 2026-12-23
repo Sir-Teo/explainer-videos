@@ -125,7 +125,7 @@ class Outro(VoiceoverScene):
     def next_part(self):
         hc = history_card(1966, r"Paul Samuelson, \ in \emph{Newsweek}",
                           r"`Wall Street indexes predicted nine out of the last five recessions'", color=E.ACCENT,
-                          width=10.4, font_size=23)
+                          width=10.4, font_size=23, pic="newspaper")
         nxt = VGroup(label(r"Next: \ Part 57 \ $\cdot$ \ Act XI, \ Economics at Work", font_size=30, color=GREY_B),
                      label(r"Reading the Economy in Real Time", font_size=46),
                      label(r"what is the economy doing right now?", font_size=24, color=E.ACCENT)).arrange(DOWN,

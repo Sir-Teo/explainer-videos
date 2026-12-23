@@ -65,11 +65,11 @@ class Gainers(VoiceoverScene):
         I = load("island")
         cards = point_cards([
             (r"families with less income", rf"{100 * D['losers']:.1f}\%: \ the parents who stop working; \ "
-                                           r"by their own lights not worse off, \ since they chose it", WORK),
-            (r"their children", r"did not choose: \ some fall below half the line \ (chapter eight)", POOR),
+                                           r"by their own lights not worse off, \ since they chose it", WORK, "briefcase"),
+            (r"their children", r"did not choose: \ some fall below half the line \ (chapter eight)", POOR, "cradle"),
             (r"the taxpayers", r"whoever pays: \ top earners under a surtax, \ later taxpayers if it is "
-                               r"borrowed", BUDGET),
-            (r"families without children", r"nothing directly; \ they pay their share of the tax", GREY_A),
+                               r"borrowed", BUDGET, "note_bill"),
+            (r"families without children", r"nothing directly; \ they pay their share of the tax", GREY_A, "person"),
         ], width=12.4, cols=2, font_size=21).move_to(DOWN * 0.2)
         head = label(r"and who loses", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.6)
         with self.voiceover(

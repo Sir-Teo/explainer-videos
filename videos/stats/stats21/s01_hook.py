@@ -19,7 +19,7 @@ class Hook(StatsScene):
         a = history_card(1939, r"George Dantzig, \ a graduate student at Berkeley",
                          r"arrives late to Jerzy Neyman's class, \ copies two problems from the board as homework, \ and hands in "
                          r"the solutions days later, \ apologizing that they were harder than usual. \ They were open problems.",
-                         color=PATH, width=11.0, font_size=23).move_to([0, 1.2, 0])
+                         color=PATH, width=11.0, font_size=23, pic="chalkboard").move_to([0, 1.2, 0])
         rows = fit_rows(VGroup(
             label(r"one solution published in 1940; \ both contributed to his 1946 thesis", font_size=24),
             label(r"the other, \ with Abraham Wald (1951): \ the Neyman--Pearson lemma, \ generalized", font_size=24, color=NEWT),
@@ -149,7 +149,7 @@ class Hook(StatsScene):
         hc = history_card(1945, r"George Stigler: \ the cost of subsistence",
                           r"the cheapest diet meeting nine nutritional needs, \ from 77 foods at 1939 prices: \ by clever "
                           r"guessing, \ \$39.93 a year",
-                          color=PATH, width=11.0, font_size=23).move_to([0, 1.6, 0])
+                          color=PATH, width=11.0, font_size=23, pic="loaf").move_to([0, 1.6, 0])
         rows = fit_rows(VGroup(
             label(r"1947: \ Jack Laderman solves it exactly by the simplex method", font_size=24),
             label(r"9 constraints, \ 77 unknowns: \ about 120 person-days on desk calculators", font_size=24, color=GREY_A),

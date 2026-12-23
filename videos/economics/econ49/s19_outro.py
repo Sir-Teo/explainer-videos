@@ -140,7 +140,7 @@ class Outro(VoiceoverScene):
     def next_part(self):
         hc = history_card(2021, r"the expanded Child Tax Credit", r"for six months, \ most American families receive "
                           r"a monthly payment for each child; \ then Congress lets it lapse", color=E.ACCENT,
-                          width=10.4, font_size=24)
+                          width=10.4, font_size=24, pic="family")
         nxt = VGroup(label(r"Next: \ Part 50 \ $\cdot$ \ Act IX, \ The Fields", font_size=30, color=GREY_B),
                      label(r"The Policy Memo", font_size=46),
                      label(r"a minister asks whether to do it: \ what do you write?", font_size=24,

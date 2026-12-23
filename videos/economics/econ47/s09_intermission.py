@@ -73,15 +73,15 @@ class Intermission(SoundScene):
             self.play(*[FadeOut(m) for m in (ax, grow, year, marks, src, stag)], run_time=1.0)
             story = point_cards([
                 (r"the roads", rf"audits: \ {100 * R['audit']:+.0f} points missing; \ meetings: \ about none"
-                 .replace("-", "{-}"), AUDIT),
+                 .replace("-", "{-}"), AUDIT, "toll_road"),
                 (r"sugar", rf"twice the world price: \ \${S['per_farm'] / 1000:,.0f},000 a farm \ against "
-                           rf"\${S['per_person']:.0f} a head".replace(",", "{,}"), FEW),
+                           rf"\${S['per_person']:.0f} a head".replace(",", "{,}"), FEW, "sack"),
                 (r"build or lobby", rf"everyone lobbies: \ {K['nash_payoff']:.0f} each; \ everyone builds: \ "
-                                    rf"{K['best_payoff']:.0f}", LOBBY),
-                (r"rent seeking", rf"ten players spend \ {100 * Tl['dissipated'][8]:.0f}\% of the prize", LOSS),
+                                    rf"{K['best_payoff']:.0f}", LOBBY, "factory"),
+                (r"rent seeking", rf"ten players spend \ {100 * Tl['dissipated'][8]:.0f}\% of the prize", LOSS, "coins_up"),
                 (r"close elections", rf"the Senate: \ winning is worth \ {Se['jump']:.1f} points next time",
-                 VOTER),
-                (r"lame ducks", rf"take more: \ first-term mayors \ {100 * M['fewer']:.0f}\% less", POL),
+                 VOTER, "ballot"),
+                (r"lame ducks", rf"take more: \ first-term mayors \ {100 * M['fewer']:.0f}\% less", POL, "clock"),
             ], width=12.6, cols=3, font_size=21).move_to(DOWN * 0.3)
             head = label(r"The story so far", font_size=40).to_edge(UP, buff=0.5)
             self.play(FadeIn(head), LaggedStart(*[FadeIn(c, shift=UP * 0.1) for c in story.cards], lag_ratio=0.6),

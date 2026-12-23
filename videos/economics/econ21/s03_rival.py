@@ -17,10 +17,10 @@ class Rival(VoiceoverScene):
 
     def grid(self):
         cells = [
-            (r"rival, \ excludable", r"a fish, \ a lamp, \ a hammer", LIGHT),
-            (r"rival, \ hard to exclude", r"fish in the open sea", "#F29E8E"),
-            (r"non-rival, \ excludable", r"a patented design, \ software, \ a recipe kept secret", IDEA),
-            (r"non-rival, \ hard to exclude", r"calculus, \ the germ theory of disease, \ a published idea", INST),
+            (r"rival, \ excludable", r"a fish, \ a lamp, \ a hammer", LIGHT, "fish"),
+            (r"rival, \ hard to exclude", r"fish in the open sea", "#F29E8E", "sailboat"),
+            (r"non-rival, \ excludable", r"a patented design, \ software, \ a recipe kept secret", IDEA, "lock"),
+            (r"non-rival, \ hard to exclude", r"calculus, \ the germ theory of disease, \ a published idea", INST, "book"),
         ]
         cards = point_cards(cells, width=12.4, cols=2, font_size=23).move_to(DOWN * 0.2)
         head = VGroup(label(r"rival: \ my use leaves less for you", font_size=24, color=GREY_A),

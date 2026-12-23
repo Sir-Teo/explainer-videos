@@ -14,13 +14,13 @@ class Critics(VoiceoverScene):
     def critics(self):
         cards = point_cards([
             (r"Hayek (1931)", r"the slump repairs a boom built \\ on cheap credit; \ stimulus \\ only delays it",
-             INVEST),
+             INVEST, "blow_up"),
             (r"the monetarists", r"Friedman and Schwartz (1963): \\ the Fed let money fall a third; \\ a monetary "
-                                 r"failure", COUPON),
+                                 r"failure", COUPON, "note_bill"),
             (r"the new classicals", r"Lucas and Sargent (1979): \\ models without expectations \\ failed in the "
-                                    r"1970s", RATE),
+                                    r"1970s", RATE, "robot_head"),
             (r"what each kept", r"Hayek: \ booms matter; \\ Friedman: \ money matters; \\ Lucas: \ expectations "
-                                r"matter", OUTPUT),
+                                r"matter", OUTPUT, "clipboard"),
         ], width=12.6, cols=2, font_size=22).move_to(DOWN * 0.1)
         head = label(r"the critics", font_size=34, color=E.ACCENT).to_edge(UP, buff=0.5)
         tag = published_tag(r"Hayek, \emph{Prices and Production} (1931); \ Friedman and Schwartz, \emph{A Monetary "

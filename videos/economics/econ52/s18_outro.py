@@ -136,7 +136,7 @@ class Outro(VoiceoverScene):
     def next_part(self):
         hc = history_card(2011, r"Emir Kamenica and Matthew Gentzkow", r"a prosecutor who cannot lie, \ but chooses "
                           r"which investigation to run, \ and a judge who follows the evidence", color=E.ACCENT,
-                          width=10.4, font_size=24)
+                          width=10.4, font_size=24, pic="gavel")
         nxt = VGroup(label(r"Next: \ Part 53 \ $\cdot$ \ Act X, \ The Graduate Core", font_size=30, color=GREY_B),
                      label(r"Information and Persuasion", font_size=46),
                      label(r"how does someone who controls only what others learn get them to do what she wants?",

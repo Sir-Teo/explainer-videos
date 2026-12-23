@@ -65,10 +65,10 @@ class Frontier(VoiceoverScene):
         cards = VGroup(
             history_card(2015, r"Bowling, \ Burch, \ Johanson and Tammelin", r"heads-up limit Texas hold'em, \ "
                          r"essentially solved: \ a variant of regret minimization, \ CFR+", color=EQ, width=5.8,
-                         font_size=21),
+                         font_size=21, pic="options"),
             history_card(2017, r"Brown and Sandholm's Libratus", r"heads-up no-limit hold'em: \ beat four top "
                          r"professionals over 120{,}000 hands, \ in Pittsburgh in January", color=LEVEL, width=5.8,
-                         font_size=21),
+                         font_size=21, pic="robot_head"),
         ).arrange(RIGHT, buff=0.35).to_edge(UP, buff=0.5)
         rows = VGroup(
             label(r"poker is a game of incomplete information, \ like chapter 13: \ each player hides their cards",

@@ -72,11 +72,11 @@ class AnythingGoes(VoiceoverScene):
     def theorem(self):
         cards = VGroup(
             history_card(1973, r"Hugo Sonnenschein", r"which functions can be an economy's excess demand?", color=Z,
-                         width=4.0, font_size=21),
+                         width=4.0, font_size=21, pic="?"),
             history_card(1974, r"Rolf Mantel", r"any of them, \ with enough traders", color=Z, width=4.0,
-                         font_size=21),
+                         font_size=21, pic="p5"),
             history_card(1974, r"G\'erard Debreu", r"as many traders as goods suffice", color=Z, width=4.0,
-                         font_size=21),
+                         font_size=21, pic="cart"),
         ).arrange(RIGHT, buff=0.3).to_edge(UP, buff=0.5)
         rows = VGroup(
             label(r"what adding up rational traders guarantees:", font_size=27),

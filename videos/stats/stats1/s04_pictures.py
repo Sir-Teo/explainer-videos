@@ -45,7 +45,7 @@ class Pictures(StatsScene):
         ) as vo:
             tukey = history_card(1977, r"John W. Tukey, \emph{Exploratory Data Analysis}",
                                  r"``The greatest value of a picture is when it forces us to notice what we never "
-                                 r"expected to see.''", color=S.MUSEUM, width=6.4, font_size=24).move_to([0, 1.5, 0])
+                                 r"expected to see.''", color=S.MUSEUM, width=6.4, font_size=24, pic="magnifier").move_to([0, 1.5, 0])
             self.play(FadeIn(A), FadeIn(tag), FadeIn(tukey, shift=UP * 0.2))
             vo.wait_until("a")
             self.play(FadeOut(tukey), FadeIn(title))

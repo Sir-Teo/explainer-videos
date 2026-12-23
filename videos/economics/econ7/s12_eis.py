@@ -125,14 +125,14 @@ class EIS(VoiceoverScene):
         c1 = history_card(1985, r"Mehra and Prescott: \ the equity premium", rf"American stocks beat short-term "
                           rf"bills by about {100 * mp['premium']:.0f} points a year, {mp['period'][0]}--"
                           rf"{mp['period'][1]}; \ with consumption as smooth as it is, risk aversion of 10 or less "
-                          r"cannot produce it", color=RISKY, width=11.6, font_size=23)
+                          r"cannot produce it", color=RISKY, width=11.6, font_size=23, pic="coins_up")
         c2 = history_card(1989, r"Weil: \ the risk-free rate puzzle", r"raise $\gamma$ to fit the premium, and with "
                           r"expected utility the EIS falls to $1/\gamma$: \ people would then want to borrow against "
                           r"their growing incomes, \ and interest rates would be far higher than they are",
-                          color=LATER, width=11.6, font_size=23)
+                          color=LATER, width=11.6, font_size=23, pic="puzzle")
         c3 = history_card(r"since", r"Epstein--Zin preferences in asset pricing", r"high risk aversion for the "
                           r"premium, \ a high EIS for the low safe rate: \ long-run risks (Bansal and Yaron), \ "
-                          r"habits, \ disasters; \ Part 23", color=E.ACCENT, width=11.6, font_size=23)
+                          r"habits, \ disasters; \ Part 23", color=E.ACCENT, width=11.6, font_size=23, pic="gauge_face")
         head = label(r"why finance cares", font_size=34, color=E.ACCENT).to_edge(UP, buff=0.3)
         g = VGroup(c1, c2, c3).arrange(DOWN, buff=0.3, aligned_edge=LEFT).next_to(head, DOWN, buff=0.35)
         tag = published_tag(r"Mehra and Prescott, JME (1985); Weil, JME (1989)", corner=DR, font_size=14)

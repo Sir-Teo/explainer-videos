@@ -14,11 +14,11 @@ class Graduation(VoiceoverScene):
 
     def package(self):
         cards = point_cards([
-            (r"an asset", r"goats, \ cows, \\ a small shop: \\ a way to earn", POOR),
-            (r"training", r"how to keep it \\ alive and earning", SCHOOL),
-            (r"support", r"cash or food \\ for the first \\ months", CASH),
-            (r"savings", r"an account, \\ and the habit", CREDIT),
-            (r"coaching", r"weekly visits \\ for a year \\ or two", HEALTH),
+            (r"an asset", r"goats, \ cows, \\ a small shop: \\ a way to earn", POOR, "cow"),
+            (r"training", r"how to keep it \\ alive and earning", SCHOOL, "chalkboard"),
+            (r"support", r"cash or food \\ for the first \\ months", CASH, "loaf"),
+            (r"savings", r"an account, \\ and the habit", CREDIT, "piggy"),
+            (r"coaching", r"weekly visits \\ for a year \\ or two", HEALTH, "speech"),
         ], width=13.0, cols=5, font_size=18).move_to(DOWN * 0.2)
         head = label(r"BRAC's package for the ultra-poor", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.6)
         foot = label(r"designed in Bangladesh for people too poor to borrow: \ a big push, \ once",

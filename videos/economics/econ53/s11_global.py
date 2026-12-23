@@ -31,9 +31,9 @@ class Global(VoiceoverScene):
         tag = published_tag(r"Carlsson and van Damme (1993); \ Morris and Shin, \ AER (1998), \ (2003)",
                             corner=DR, font_size=12)
         past = point_cards([(r"Part 26: \ bank runs", r"if everyone runs, running is right; \ if nobody runs, "
-                             r"staying is", ERR),
+                             r"staying is", ERR, "bank_building"),
                             (r"Part 34: \ currency attacks", r"if everyone attacks the peg, it falls; \ if nobody "
-                             r"does, it holds", SENDER)], width=10.0, font_size=21).move_to(UP * 0.2)
+                             r"does, it holds", SENDER, "coin")], width=10.0, font_size=21).move_to(UP * 0.2)
         with self.voiceover(
             "Bank runs in Part twenty-six and currency attacks in Part thirty-four both had two equilibria: if "
             "everyone runs, running is right; if nobody does, staying is. Which happens seemed a matter of "

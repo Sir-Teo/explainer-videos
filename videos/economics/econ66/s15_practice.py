@@ -50,13 +50,13 @@ class Practice(VoiceoverScene):
     def jobs(self):
         cards = point_cards([
             (r"trade ministries", r"quantitative trade models like chapter four's to score a tariff or an "
-             r"agreement: \ revenue, \ prices, \ who gains and loses", US),
+             r"agreement: \ revenue, \ prices, \ who gains and loses", US, "ship"),
             (r"budget offices", r"a tariff's revenue, \ net of the imports it stops and the income it lowers \ "
-             r"(Part 58's scoring)", PRICE),
+             r"(Part 58's scoring)", PRICE, "calculator"),
             (r"supply-chain strategy", r"a second supplier, \ inventories, \ where to build: \ chapter seven's "
-             r"trade-off, \ priced by each firm", ROW),
+             r"trade-off, \ priced by each firm", ROW, "warehouse"),
             (r"sanctions compliance", r"banks and firms screening every payment and shipment against lists: \ the "
-             r"hub's power, \ run by its users", TARIFF),
+             r"hub's power, \ run by its users", TARIFF, "magnifier"),
         ], width=12.6, cols=2, font_size=19).move_to(DOWN * 0.2)
         head = label(r"where geoeconomics is a job", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         with self.voiceover(

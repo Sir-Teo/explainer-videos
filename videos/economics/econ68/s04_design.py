@@ -17,13 +17,13 @@ class Design(VoiceoverScene):
     def three(self):
         cards = point_cards([
             (r"crossings: \ difference in differences", r"the two tunnels into the zone against eight crossings "
-             r"elsewhere, \ each month of 2025 against the same month of 2024 \ (Part 4)", TOLL),
+             r"elsewhere, \ each month of 2025 against the same month of 2024 \ (Part 4)", TOLL, "two_trends"),
             (r"buses: \ difference in differences", r"routes inside the business district against routes outside, "
-             r"\ year on year", BUS),
+             r"\ year on year", BUS, "bus"),
             (r"the clock: \ a discontinuity in time", r"the toll falls at 9 pm and rises at 5 am: \ entries just "
-             r"before and just after each \ (Parts 47 and 49)", DATA),
+             r"before and just after each \ (Parts 47 and 49)", DATA, "clock"),
             (r"the placebos", r"the same comparisons in 2023 and 2024, \ before any charge, \ should show "
-             r"nothing", MODEL),
+             r"nothing", MODEL, "shield_check"),
         ], width=12.6, cols=2, font_size=19).move_to(DOWN * 0.2)
         head = label(r"three designs, \ and their placebos", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         with self.voiceover(

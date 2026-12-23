@@ -15,10 +15,10 @@ class Frontier(VoiceoverScene):
 
     def scaling(self):
         cards = point_cards([
-            (r"the unit", r"randomize what \\ governments decide: \\ whole districts, \\ not villages", TRIAL),
-            (r"the market", r"measure prices \\ and wages too: \\ chapter six's \\ multiplier", TOWN),
-            (r"the implementer", r"the civil service, \\ not a charity's \\ best staff", HOLD),
-            (r"the politics", r"who keeps a \\ programme going \\ when the \\ researchers leave", HIST),
+            (r"the unit", r"randomize what \\ governments decide: \\ whole districts, \\ not villages", TRIAL, "map_dots"),
+            (r"the market", r"measure prices \\ and wages too: \\ chapter six's \\ multiplier", TOWN, "price_tag"),
+            (r"the implementer", r"the civil service, \\ not a charity's \\ best staff", HOLD, "clipboard"),
+            (r"the politics", r"who keeps a \\ programme going \\ when the \\ researchers leave", HIST, "ballot"),
         ], width=12.8, cols=4, font_size=18).move_to(DOWN * 0.2)
         head = label(r"experiments at scale", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.6)
         tag = published_tag(tables.FRONTIER46.tag, corner=DR, font_size=11)

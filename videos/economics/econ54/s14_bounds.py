@@ -24,7 +24,7 @@ class Bounds(VoiceoverScene):
         tag = published_tag(r"Manski, \ AER P\&P 80(2) (1990); \ Partial Identification of Probability "
                             r"Distributions (2003)", corner=DR, font_size=12)
         hc = history_card(1990, r"Charles Manski", r"bounds on treatment effects with no assumptions: \ what the "
-                          r"data alone can say", color=THEORY, width=10.0, font_size=24).move_to(UP * 0.4)
+                          r"data alone can say", color=THEORY, width=10.0, font_size=24, pic="ruler").move_to(UP * 0.4)
         with self.voiceover(
             "Every method so far ended with a point and a standard error. Charles Manski asked what we know before "
             "we assume anything. <bookmark mark='a'/> Every point estimate rests on assumptions the data cannot "

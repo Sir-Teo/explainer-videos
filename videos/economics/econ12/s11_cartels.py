@@ -21,7 +21,7 @@ class Cartels(VoiceoverScene):
 
     def railroad(self):
         hc = history_card(1880, r"the Joint Executive Committee", r"a cartel of the railroads carrying grain from "
-                          r"Chicago to the Atlantic coast: \\ legal at the time, \ and it set its rates in the open", color=CARTEL, width=11.6, font_size=24).to_edge(UP, buff=0.45)
+                          r"Chicago to the Atlantic coast: \\ legal at the time, \ and it set its rates in the open", color=CARTEL, width=11.6, font_size=24, pic="railcar").to_edge(UP, buff=0.45)
         rows = VGroup(
             label(r"Robert Porter (1983): \ the weekly rates from 1880 to 1886 \ switch between two regimes",
                   font_size=24),

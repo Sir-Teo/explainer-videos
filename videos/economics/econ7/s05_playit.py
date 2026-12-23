@@ -152,7 +152,7 @@ class PlayIt(VoiceoverScene):
         a = tables.ALLAIS_1953.data
         hc = history_card(r"May 1952", r"Paris: \ a colloquium on risk", r"Maurice Allais puts his two pairs to "
                           r"Leonard Savage over lunch; \ Savage, the axiom's champion, \ answers against it",
-                          color=FAN, width=9.6, font_size=25).move_to(UP * 1.3)
+                          color=FAN, width=9.6, font_size=25, pic="loaf").move_to(UP * 1.3)
         later = VGroup(
             label(r"Savage, \ \emph{The Foundations of Statistics} (1954): \ on reflection, \ he changed his answer",
                   font_size=25, color=GREY_A),

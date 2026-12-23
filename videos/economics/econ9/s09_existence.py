@@ -93,7 +93,7 @@ class Existence(VoiceoverScene):
         ).arrange(DOWN, buff=0.38)
         hc = history_card(1954, r"Arrow and Debreu; \ Lionel McKenzie", r"existence proved with fixed-point theorems, "
                           r"for economies with production, \ many goods and many traders", color=E.ACCENT, width=10.8,
-                          font_size=22)
+                          font_size=22, pic="target")
         VGroup(rows, hc).arrange(DOWN, buff=0.45)
         with self.voiceover(
             "The proof turns the question into a fixed point. <bookmark mark='a'/> Define a rule: take a price "

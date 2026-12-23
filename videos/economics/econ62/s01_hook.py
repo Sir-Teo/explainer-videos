@@ -47,13 +47,13 @@ class Hook(VoiceoverScene):
         cards = VGroup(
             history_card(2008, r"textile plants near Mumbai", r"large, \ family-run firms making cotton fabric; \ "
                          r"economists offer free management consulting to a randomly chosen group of them",
-                         color=PLANT, width=11.2, font_size=21),
+                         color=PLANT, width=11.2, font_size=21, pic="tshirt"),
             history_card(r"+17\%", r"productivity in the first year", r"in the treated plants, \ from better quality, "
                          r"\ more efficient production and less inventory; \ within three years the treated firms "
-                         r"open more plants", color=GAIN, width=11.2, font_size=21),
+                         r"open more plants", color=GAIN, width=11.2, font_size=21, pic="straight"),
             history_card(r"free", r"the practices had been free to adopt all along", r"recording defects, \ counting "
                          r"stock, \ keeping the floor clear; \ why had the owners not done it?", color=MGR, width=11.2,
-                         font_size=21),
+                         font_size=21, pic="clipboard"),
         ).arrange(DOWN, buff=0.35).move_to(UP * 0.3)
         tag = published_tag(r"Bloom, \ Eifert, \ Mahajan, \ McKenzie and Roberts, \ Quarterly Journal of Economics "
                             r"128(1) (2013)", corner=DL, font_size=12)

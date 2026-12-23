@@ -45,7 +45,7 @@ class Asking(VoiceoverScene):
 
     def thesis(self):
         hc = history_card(1977, r"Richard Nisbett and Timothy Wilson", r"``Telling more than we can know: \ verbal "
-                          r"reports on mental processes''", color=P.ARCHIVE, width=7.6, font_size=26)
+                          r"reports on mental processes''", color=P.ARCHIVE, width=7.6, font_size=26, pic="speech")
         hc.to_edge(UP, buff=0.4)
 
         def box(text, color, w=3.0):

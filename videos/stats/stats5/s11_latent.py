@@ -69,7 +69,7 @@ class Latent(StatsScene):
         whys = [why(r"marginalize the latent class $Z$"), why(r"a two-component normal mixture")]
         hist = history_card(1894, r"Karl Pearson, \ Naples crabs", r"Weldon's forehead measurements of 1,000 crabs: \ fitted as a "
                             r"mixture of two normals by the method of moments, \ suspecting two subspecies", color=S.MUSEUM,
-                            width=7.0, font_size=22).to_edge(DOWN, buff=0.4)
+                            width=7.0, font_size=22, pic="two_humps").to_edge(DOWN, buff=0.4)
         intro = label('Average over the latent class', font_size=36)
         with self.voiceover(
             "In symbols, a latent class Z with probabilities pi k, and given the class a density for x. "

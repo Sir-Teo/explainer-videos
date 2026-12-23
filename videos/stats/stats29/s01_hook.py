@@ -24,7 +24,7 @@ class Hook(StatsScene):
                           r"`Using kernel density estimates to investigate multimodality.' \ How many humps does a "
                           r"distribution have? \ Smooth the data less and less until a new hump appears, \ and ask "
                           r"whether noise alone could have made it appear that soon",
-                          color=PATH, width=11.0, font_size=23).move_to([0, 1.0, 0])
+                          color=PATH, width=11.0, font_size=23, pic="two_humps").move_to([0, 1.0, 0])
         rows = fit_rows(VGroup(
             label(r"Old Faithful, \ Yellowstone: \ 272 eruptions, \ R\texttt{ datasets::faithful}", font_size=24),
             label(r"how long does an eruption last?", font_size=24, color=PATH),

@@ -69,12 +69,12 @@ class Simulation(VoiceoverScene):
 
     def attacks(self):
         cards = point_cards([
-            (r"the curve", r"why logit and not linear? \ the prediction moves with the shape", CARTEL),
-            (r"the elasticities", r"estimated on which prices, \ which instruments, \ which years?", ALDER),
-            (r"the conduct", r"Bertrand pricing assumed: \ were the firms already coordinating?", BIRCH),
-            (r"the outside good", r"how many buyers would stop buying at all? \ it sets the market's size", SHOPS),
-            (r"the savings", r"left out, \ or taken on trust?", SAVE),
-            (r"what it adds", r"it forces every assumption into the open, \ where it can be tested", E.ACCENT),
+            (r"the curve", r"why logit and not linear? \ the prediction moves with the shape", CARTEL, "laffer"),
+            (r"the elasticities", r"estimated on which prices, \ which instruments, \ which years?", ALDER, "price_tag"),
+            (r"the conduct", r"Bertrand pricing assumed: \ were the firms already coordinating?", BIRCH, "two_chairs"),
+            (r"the outside good", r"how many buyers would stop buying at all? \ it sets the market's size", SHOPS, "door"),
+            (r"the savings", r"left out, \ or taken on trust?", SAVE, "piggy"),
+            (r"what it adds", r"it forces every assumption into the open, \ where it can be tested", E.ACCENT, "eye"),
         ], width=12.8, cols=3, font_size=20).move_to(DOWN * 0.2)
         head = label(r"how a simulation is cross-examined", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         with self.voiceover(

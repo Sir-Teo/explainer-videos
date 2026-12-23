@@ -45,7 +45,7 @@ class Microsim(VoiceoverScene):
                   r"million", font_size=23, color=GREY_A),
         ).arrange(DOWN, buff=0.25).next_to(chain, DOWN, buff=0.9)
         hc = history_card(1957, r"Guy Orcutt", r"simulate the economy one household at a time, \ then add them "
-                          r"up", color=E.ACCENT, width=6.0, font_size=19).move_to(UP * 0.2)
+                          r"up", color=E.ACCENT, width=6.0, font_size=19, pic="house").move_to(UP * 0.2)
         tag = island_tag(r"the Island: \ a household survey", corner=DR, font_size=12)
         with self.voiceover(
             "A tax law changes thousands of households in thousands of ways, and the only way to know who gains is "

@@ -100,7 +100,7 @@ class Wrong(VoiceoverScene):
         e = load("spectrum")["euro"]
         nl = e["netherlands"]
         hc = history_card(2000, r"The Hague, \ July", r"five licences, \ five incumbents, \ and the British design",
-                          color=HOLD, width=10.8, font_size=24).to_edge(UP, buff=0.45)
+                          color=HOLD, width=10.8, font_size=24, pic="cell_tower").to_edge(UP, buff=0.45)
         rows = VGroup(
             label(r"an ascending auction lets the strong outbid any newcomer: \ why enter?", font_size=24),
             label(r"the strongest would-be entrants joined incumbents instead", font_size=24, color=HOLD),
@@ -159,7 +159,7 @@ class Wrong(VoiceoverScene):
     def lesson(self):
         hc = history_card(2002, r"Paul Klemperer, \ ``What Really Matters in Auction Design''", r"entry and "
                           r"collusion, \ far more than the fine points of theory", color=E.ACCENT, width=11.4,
-                          font_size=24).to_edge(UP, buff=0.45)
+                          font_size=24, pic="door").to_edge(UP, buff=0.45)
         stages = VGroup(
             VGroup(label(r"stage 1: \ English", font_size=24, color=SECOND),
                    label(r"prices rise until only one bidder \\ more than the licences remains", font_size=20,

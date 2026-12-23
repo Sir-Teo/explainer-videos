@@ -17,7 +17,7 @@ class Hook(StatsScene):
         tl = timeline(lit=(1986,)).to_edge(UP, buff=0.35)
         hc = history_card(1986, r"27 January, \ the evening before the launch of \emph{Challenger}",
                           r"a teleconference between NASA and Morton Thiokol, \ the maker of the solid rocket boosters. \ The "
-                          r"forecast for the morning was far colder than any previous launch", color=EVENT, width=10.4, font_size=24).move_to([0, 1.1, 0])
+                          r"forecast for the morning was far colder than any previous launch", color=EVENT, width=10.4, font_size=24, pic="rocket").move_to([0, 1.1, 0])
         rows = fit_rows(VGroup(
             label(r"each booster's joints are sealed by rubber O-rings, \ which stiffen in the cold", font_size=24),
             label(r"Thiokol's engineers recommended against launching below 53$^\circ$F, \ the coldest launch so far", font_size=24, color=EVENT),
@@ -122,7 +122,7 @@ class Hook(StatsScene):
     def aftermath(self):
         hc = history_card(1986, r"28 January, \ 11:38 a.m.", r"\emph{Challenger} launched at about 36$^\circ$F. \ A field joint on the "
                           r"right booster failed; \ 73 seconds into the flight the vehicle broke apart, \ and the seven crew were "
-                          r"killed", color=EVENT, width=10.4, font_size=24).move_to([0, 1.5, 0])
+                          r"killed", color=EVENT, width=10.4, font_size=24, pic="rocket").move_to([0, 1.5, 0])
         rows = fit_rows(VGroup(
             label(r"the Rogers Commission: \ the cause was the O-ring seal, \ made worse by the cold", font_size=24),
             label(r"Richard Feynman, \ at a hearing, \ dropped O-ring rubber in iced water: \ it stayed compressed", font_size=24, color=S.CTRL),

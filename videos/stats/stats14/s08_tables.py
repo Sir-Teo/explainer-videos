@@ -36,7 +36,7 @@ class Tables(StatsScene):
                          font_size=30, col_buff=0.9, row_buff=0.35, colors=[GREY_B, MEN, WOMEN]).move_to([0, 1.2, 0])
         hc = history_card(1973, r"the University of California, \ Berkeley", r"graduate applications for the autumn: \ the six largest "
                           r"departments, \ 4,526 applicants. \ An associate dean, \ Eugene Hammel, \ worried about a lawsuit",
-                          color=S.MUSEUM, width=10.0, font_size=22).move_to([0, -1.6, 0])
+                          color=S.MUSEUM, width=10.0, font_size=22, pic="mortarboard").move_to([0, -1.6, 0])
         tag = historical_tag(r"Bickel, \ Hammel \& O'Connell (1975)", corner=DR)
         with self.voiceover(
             "<bookmark mark='a'/> In the autumn of 1973, the graduate division of the University of California at Berkeley "

@@ -62,7 +62,7 @@ class Tree(StatsScene):
     def reference(self):
         hc = history_card(2008, r"L. Leemis \& J. McQueston, \ ``Univariate distribution relationships''",
                           r"\emph{The American Statistician}: \ 76 distributions and their arrows on one chart", color=S.MUSEUM,
-                          width=7.0, font_size=24).move_to([0, 1.4, 0])
+                          width=7.0, font_size=24, pic="map_dots").move_to([0, 1.4, 0])
         more = label(r"ours has 18 of them: \ the ones this degree uses every day", font_size=28, color=GREY_A)
         more.next_to(hc, DOWN, buff=0.5)
         nxt = label(r"still missing: \ several variables at once \ (Parts 4--5)", font_size=28, color=S.ACCENT)

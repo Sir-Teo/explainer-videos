@@ -137,7 +137,7 @@ class Outro(VoiceoverScene):
     def next_part(self):
         hc = history_card(1992, r"Archer Daniels Midland, \ and an informant", r"for three years the FBI secretly "
                           r"films executives from America, \ Japan and Korea \\ agreeing on the world price of lysine, \ "
-                          r"an animal-feed additive", color=E.ACCENT, width=10.4, font_size=24).move_to(UP * 1.2)
+                          r"an animal-feed additive", color=E.ACCENT, width=10.4, font_size=24, pic="microphone").move_to(UP * 1.2)
         nxt = VGroup(label(r"Next: \ Part 12 \ $\cdot$ \ Act III, Markets", font_size=30, color=GREY_B),
                      label(r"Competition among the Few", font_size=46),
                      label(r"how do a handful of firms compete, \ and when do they stop?", font_size=26,

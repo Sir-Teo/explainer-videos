@@ -16,12 +16,12 @@ class Witness(VoiceoverScene):
     def daubert(self):
         hc = history_card(1993, r"Daubert v. Merrell Dow Pharmaceuticals", r"the trial judge is a gatekeeper: \ "
                           r"expert testimony must rest on a reliable method, \ reliably applied", color=E.ACCENT,
-                          width=11.4, font_size=22).to_edge(UP, buff=0.5)
+                          width=11.4, font_size=22, pic="gavel").to_edge(UP, buff=0.5)
         cards = point_cards([
-            (r"tested", r"can the method be checked, \ and has it been?", GOV),
-            (r"reviewed", r"has it been published and criticized?", ALDER),
-            (r"error rate", r"how often is it wrong, \ and by how much?", CARTEL),
-            (r"accepted", r"do others in the field use it?", BIRCH),
+            (r"tested", r"can the method be checked, \ and has it been?", GOV, "flask"),
+            (r"reviewed", r"has it been published and criticized?", ALDER, "book"),
+            (r"error rate", r"how often is it wrong, \ and by how much?", CARTEL, "ruler"),
+            (r"accepted", r"do others in the field use it?", BIRCH, "p5"),
         ], width=12.4, cols=4, font_size=19).next_to(hc, DOWN, buff=0.5)
         later = VGroup(
             label(r"1999, \ Kumho Tire: \ the same for every expert, \ economists included", font_size=20,

@@ -77,12 +77,12 @@ class Intermission(SoundScene):
             self.play(*[FadeOut(m) for m in (*fills, ax, *grown.values(), year, legend, intro, src, stag)],
                       run_time=1.0)
             story = point_cards([
-                (r"the ferry", r"a toll on a free crossing: \\ revenue against waste", BO),
-                (r"marginal revenue", r"$MR = MC$; \ the Lerner index \\ $(p - c)/p = -1/\varepsilon$", MR),
-                (r"the cost", r"Harberger's triangles, \\ Posner's rectangles", DWL),
-                (r"first degree", r"a price for every buyer: \\ efficient, \ all to the seller", PROFIT),
-                (r"third degree", r"groups; \ Varian's test: \\ output must rise", STUD),
-                (r"second degree", r"menus that sort; \\ the bottom made worse", DEM),
+                (r"the ferry", r"a toll on a free crossing: \\ revenue against waste", BO, "sailboat"),
+                (r"marginal revenue", r"$MR = MC$; \ the Lerner index \\ $(p - c)/p = -1/\varepsilon$", MR, "tangent"),
+                (r"the cost", r"Harberger's triangles, \\ Posner's rectangles", DWL, "wedge"),
+                (r"first degree", r"a price for every buyer: \\ efficient, \ all to the seller", PROFIT, "person"),
+                (r"third degree", r"groups; \ Varian's test: \\ output must rise", STUD, "two_crowds"),
+                (r"second degree", r"menus that sort; \\ the bottom made worse", DEM, "options"),
             ], width=12.6, cols=3, font_size=22).move_to(DOWN * 0.3)
             head = label(r"The story so far", font_size=40).to_edge(UP, buff=0.5)
             self.play(FadeIn(head), LaggedStart(*[FadeIn(c, shift=UP * 0.1) for c in story.cards], lag_ratio=0.6),

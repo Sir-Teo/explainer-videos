@@ -57,11 +57,11 @@ class Ladder(VoiceoverScene):
 
     def wedges(self):
         cards = point_cards([
-            (r"appropriability", r"the innovator keeps only a markup: \\ too little research", CONS),
+            (r"appropriability", r"the innovator keeps only a markup: \\ too little research", CONS, "pie"),
             (r"intertemporal spillover", r"the next innovator builds on yours, \\ free: \ too little research",
-             CONS),
+             CONS, "speech"),
             (r"business stealing", r"part of your prize is the incumbent's \\ lost profit: \ too much research",
-             WEDGE),
+             WEDGE, "mask"),
         ], width=12.6, cols=3, font_size=22).move_to(UP * 0.2)
         eq = MathTex(r"\alpha\,(\rho + \lambda n) = \lambda\gamma(1-\alpha)(L-n) \quad\text{against}\quad "
                      r"n^\ast = L - \frac{\alpha\rho}{\lambda\ln\gamma}", font_size=34).to_edge(DOWN, buff=0.8)

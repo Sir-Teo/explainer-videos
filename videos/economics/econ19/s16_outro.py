@@ -132,7 +132,7 @@ class Outro(VoiceoverScene):
 
     def next_part(self):
         hc = history_card(1956, r"Robert Solow", r"one equation for what capital can do, \ and what it cannot",
-                          color=E.ACCENT, width=10.4, font_size=24)
+                          color=E.ACCENT, width=10.4, font_size=24, pic="growth_line")
         nxt = VGroup(label(r"Next: \ Part 20 \ $\cdot$ \ Act V, \ The Long Run", font_size=30, color=GREY_B),
                      label(r"Growth I: \ Capital", font_size=46),
                      label(r"can a country save its way to being rich?", font_size=26, color=E.ACCENT)).arrange(

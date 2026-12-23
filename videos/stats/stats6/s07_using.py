@@ -33,7 +33,7 @@ class Using(StatsScene):
         tl = timeline(lit=(1733,)).to_edge(UP, buff=0.35)
         hc = history_card(1733, r"Abraham de Moivre, \ \emph{Approximatio ad summam terminorum binomii $(a+b)^n$}",
                           r"a seven-page Latin pamphlet, \ printed privately on 12 November 1733: \ the binomial's terms, for "
-                          r"large $n$, \ follow the curve $e^{-2x^2/n}$", color=S.MUSEUM, width=8.4, font_size=24).move_to([0, 0.9, 0])
+                          r"large $n$, \ follow the curve $e^{-2x^2/n}$", color=S.MUSEUM, width=8.4, font_size=24, pic="bell").move_to([0, 0.9, 0])
         rows = VGroup(label(r"a Huguenot refugee in London, \ who made his living tutoring mathematics and advising gamblers",
                             font_size=24, color=GREY_A),
                       label(r"with James Stirling's $\sqrt{2\pi}$, \ the first appearance of the normal curve", font_size=24,

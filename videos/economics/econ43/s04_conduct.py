@@ -108,9 +108,9 @@ class Conduct(VoiceoverScene):
                     color=E.ACCENT),
         ).arrange(DOWN, buff=0.5).move_to(UP * 1.3)
         cards = point_cards([
-            (r"the idea", r"conduct as one \\ number, \ estimated \\ like any other", THEORY),
-            (r"what it needs", r"a demand rotator \\ and a model of \\ marginal cost", DEMAND),
-            (r"the trouble", r"one industry, \ one \\ product, \ and much \\ resting on \\ functional form", HOLD),
+            (r"the idea", r"conduct as one \\ number, \ estimated \\ like any other", THEORY, "ruler"),
+            (r"what it needs", r"a demand rotator \\ and a model of \\ marginal cost", DEMAND, "scissors"),
+            (r"the trouble", r"one industry, \ one \\ product, \ and much \\ resting on \\ functional form", HOLD, "?"),
         ], width=11.4, cols=3, font_size=19).move_to(DOWN * 1.5)
         tag = published_tag(tables.BRESNAHAN_1982.tag, corner=DR, font_size=11)
         with self.voiceover(

@@ -75,11 +75,11 @@ class Text(VoiceoverScene):
         cards = point_cards([
             (r"the Federal Reserve's own words", r"Stephen Hansen, \ Michael McMahon and Andrea Prat read the "
              r"transcripts of FOMC meetings with topic models: \ after 1993, \ when members knew the transcripts "
-             r"would be published, \ newer members came better prepared, \ and also conformed more", GB),
+             r"would be published, \ newer members came better prepared, \ and also conformed more", GB, "microphone"),
             (r"from counts to meanings", r"text as data: \ word counts, \ then dictionaries, \ then topic models, "
-             r"\ and now embeddings from language models, \ which place documents in a space of meanings", SPF),
+             r"\ and now embeddings from language models, \ which place documents in a space of meanings", SPF, "code_page"),
             (r"the same rules", r"a measure built from text is still a measure: \ check it against the slow, \ "
-             r"careful numbers, \ and beware of fitting the past", BENCH),
+             r"careful numbers, \ and beware of fitting the past", BENCH, "ruler"),
         ], width=12.6, cols=3, font_size=19).move_to(DOWN * 0.15)
         tag = published_tag(r"Baker, \ Bloom and Davis, \ QJE 131(4) (2016); \ Hansen, \ McMahon and Prat, \ QJE "
                             r"133(2) (2018); \ Gentzkow, \ Kelly and Taddy, \ JEL 57(3) (2019)", corner=DR,

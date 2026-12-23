@@ -552,26 +552,62 @@ def _accent_card(w: float, h: float, color, fill_opacity: float = 0.96) -> VGrou
     return VGroup(box, bar)
 
 
+def card_picture(name: str) -> Mobject:
+    """The drawing a card names: one of ``explainer/thumbs.py``, else of ``explainer/industry/draw.py`` ("house"), else
+    a number or a few letters, set large ("$3{,}000$"); a leading "!" crosses it out."""
+    from explainer import storyboard, thumbs
+    from explainer.industry import draw
+
+    if name[0] == "!":
+        return storyboard.crossed(card_picture(name[1:]))
+    if name in thumbs.PICTURES:
+        return storyboard.pic(name)
+    if name in ("city", "table"):  # the drawing library's are as dark as the films' background
+        return {"city": storyboard.city, "table": storyboard.table_}[name]()
+    if name.isidentifier() and callable(getattr(draw, name, None)):
+        return getattr(draw, name)()
+    if name[:1] == "p" and name[1:].isdigit():
+        return storyboard.people(int(name[1:]))
+    return label(name, font_size=90, color=P.ACCENT)
+
+
+def shrink_to(m: Mobject, w: float, h: float) -> Mobject:
+    """Fit a drawing into a box, its lines thinner with it (manim keeps a line as thick as it was)."""
+    from explainer.storyboard import resize
+
+    return resize(m, min(w / max(m.width, 1e-6), h / max(m.height, 1e-6)))
+
+
 def point_cards(items, width: float = 12.6, cols: int | None = None, font_size=24, buff: float = 0.3,
                 max_height: float = 5.9, pad: float = 0.5, body_color=WHITE) -> VGroup:
     """Key points as a grid of cards: ``items`` is a list of ``(title, body, color)`` (``body`` may be "" or a
     mobject).  Each card has a coloured bar, its title in the colour and its body in white; cards in a row share a
     height.  A ``title`` of "" gives a card with its body only (``body_color``); ``pad`` is the room above and
     below the text.  ``cols`` defaults to 1 for one item, 2 for two or four, else 3.  Returns a VGroup whose ``.cards[i]``
-    has ``.box``, ``.title`` and ``.body``, centred at the origin; reveal the cards one at a time."""
+    has ``.box``, ``.title`` and ``.body``, centred at the origin; reveal the cards one at a time.
+    A fourth element of an item is its picture: a name :func:`card_picture` knows, or a mobject.  Cards in one row
+    carry it on top of the box; cards in a grid carry it in the corner, beside the title (``card.picture``)."""
     n = len(items)
     cols = cols or (1 if n == 1 else 2 if n in (2, 4) else 3)
     cw = (width - buff * (cols - 1)) / cols
     inners = []
-    for title, body, color in items:
-        t = wrapped_label(title, cw - 0.75, font_size + 2, color) if title else None
+    items = [(*x, None)[:4] for x in items]
+    drawn = [None if p is None else card_picture(p) if isinstance(p, str) else p for *_, p in items]
+    above, side = cols > 1 and n <= cols, 0.95 if cols > 2 else 1.15
+    for p in drawn:
+        if p is not None:
+            wmax, hmax = (min(2.6, cw * 0.8), 1.3) if above else (side, 0.8 if cols > 2 else 0.95)
+            shrink_to(p, wmax, hmax)
+    for (title, body, color, _), p in zip(items, drawn):
+        beside = side + 0.15 if p is not None and not above else 0
+        t = wrapped_label(title, cw - 0.75 - beside, font_size + 2, color) if title else None
         parts = [t] if t is not None else []
         if isinstance(body, Mobject):
-            if body.width > cw - 0.75:
-                body.width = cw - 0.75
+            if body.width > cw - 0.75 - beside:
+                body.width = cw - 0.75 - beside
             parts.append(body)
         elif body:
-            parts.append(wrapped_label(body, cw - 0.75, font_size, body_color))
+            parts.append(wrapped_label(body, cw - 0.75 - beside, font_size, body_color))
         inner = VGroup(*parts).arrange(DOWN, aligned_edge=LEFT, buff=0.16)
         inner.title = t
         inner.body = parts[-1] if (t is None or len(parts) > 1) else None
@@ -582,12 +618,21 @@ def point_cards(items, width: float = 12.6, cols: int | None = None, font_size=2
     y = 0.0
     for row in rows:
         h = max(x.height for x in row) + pad
+        if not above and any(p is not None for p in drawn):
+            h = max(h, 1.15 if cols > 2 else 1.3)
         for j, inner in enumerate(row):
             frame = _accent_card(cw, h, inner.accent)
             frame.move_to([j * (cw + buff) + cw / 2, y - h / 2, 0])
             inner.move_to(frame).align_to(frame[0], LEFT).shift(RIGHT * 0.36)
             c = VGroup(frame, inner)
             c.box, c.title, c.body = frame, inner.title, inner.body
+            c.picture = drawn[len(cards)]
+            if c.picture is not None:
+                if above:
+                    c.picture.next_to(frame, UP, buff=0.18)
+                else:
+                    c.picture.move_to([frame.get_right()[0] - 0.14 - side / 2, frame.get_y(), 0])
+                c.add(c.picture)
             cards.add(c)
         y -= h + buff
     if len(rows) > 1 and len(rows[-1]) < cols:  # centre a short last row

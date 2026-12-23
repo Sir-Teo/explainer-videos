@@ -82,7 +82,7 @@ class Donders(VoiceoverScene):
 
     def setup_experiment(self):
         hc = history_card(1868, r"Franciscus Donders, Utrecht", r"physiologist and eye doctor: \ \emph{On the speed "
-                          r"of mental processes}", color=P.ARCHIVE, width=7.4, font_size=30)
+                          r"of mental processes}", color=P.ARCHIVE, width=7.4, font_size=30, pic="clock")
         idea = label(r"Make the brain do a little more, \ and see how much longer it takes.", font_size=38)
         top = VGroup(hc, idea).arrange(DOWN, buff=0.7).move_to(ORIGIN)
         drum = self.drum().scale(1.15).move_to([0, -1.25, 0])

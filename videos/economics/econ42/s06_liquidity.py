@@ -35,8 +35,8 @@ class Liquidity(VoiceoverScene):
                     rf"{100 * S['share']:.0f}\% of the response", font_size=21, color=E.ACCENT).to_edge(DOWN,
                                                                                                   buff=0.45)
         two = point_cards([
-            (r"liquidity", r"cash in hand: \\ no need to take \\ the first job; \\ insurance doing \\ its job", LIQ),
-            (r"moral hazard", r"a reward for \\ staying unemployed: \\ a distortion", HAZARD),
+            (r"liquidity", r"cash in hand: \\ no need to take \\ the first job; \\ insurance doing \\ its job", LIQ, "wallet"),
+            (r"moral hazard", r"a reward for \\ staying unemployed: \\ a distortion", HAZARD, "bed"),
         ], width=7.6, cols=2, font_size=19).move_to(DOWN * 1.3)
         tag = island_tag(corner=DR, font_size=14)
         with self.voiceover(
@@ -103,10 +103,10 @@ class Liquidity(VoiceoverScene):
     def chetty(self):
         F = load("formula")
         cards = point_cards([
-            (r"L = 60\%", rf"the gain side: \\ $L/(1 - L)$ = {F['chetty_gain']:.1f}", LIQ),
-            (r"the formula", r"far above the cost \\ of longer spells: \\ benefits should rise", GAIN),
-            (r"Chetty's verdict", r"an optimal benefit \\ above half \\ of the wage", E.ACCENT),
-            (r"two routes", r"the consumption drop \\ says enough; \\ liquidity says more", HOLD),
+            (r"L = 60\%", rf"the gain side: \\ $L/(1 - L)$ = {F['chetty_gain']:.1f}", LIQ, "pie"),
+            (r"the formula", r"far above the cost \\ of longer spells: \\ benefits should rise", GAIN, "laffer"),
+            (r"Chetty's verdict", r"an optimal benefit \\ above half \\ of the wage", E.ACCENT, "trophy"),
+            (r"two routes", r"the consumption drop \\ says enough; \\ liquidity says more", HOLD, "two_paths"),
         ], width=12.8, cols=4, font_size=19).move_to(DOWN * 0.1)
         head = label(r"what sixty percent implies", font_size=28, color=E.ACCENT).to_edge(UP, buff=0.6)
         tag = published_tag(tables.UI_THEORY.tag, corner=DR, font_size=11)

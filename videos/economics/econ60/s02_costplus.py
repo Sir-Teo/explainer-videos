@@ -15,10 +15,10 @@ class CostPlus(VoiceoverScene):
         cards = VGroup(
             history_card(1939, r"Robert Hall and Charles Hitch, \ Oxford", r"businessmen interviewed said they priced "
                          r"at `full cost': \ average cost plus a conventional margin, \ and rarely changed it",
-                         color=FIRM, width=11.4, font_size=21),
+                         color=FIRM, width=11.4, font_size=21, pic="price_tag"),
             history_card(1998, r"Alan Blinder and coauthors, \ Asking About Prices", r"two hundred American firms "
                          r"interviewed: \ the typical one changes its price only about once a year", color=FIRM,
-                         width=11.4, font_size=21),
+                         width=11.4, font_size=21, pic="price_tag"),
         ).arrange(DOWN, buff=0.4).move_to(UP * 0.8)
         rule = MathTex(r"\text{the theory: } \ \frac{p - c}{p} = \frac{1}{\varepsilon} \iff p = c\,"
                        r"\frac{\varepsilon}{\varepsilon - 1}", font_size=34, color=WHITE).next_to(cards, DOWN,

@@ -78,11 +78,11 @@ class Frontier(VoiceoverScene):
     def open_questions(self):
         cards = point_cards([
             (r"certifying accuracy", r"a bound on the error in a hundred dimensions, \ not just a sample of it",
-             ERR),
+             ERR, "seal"),
             (r"many households, \ fast", r"linearizing in sequence space, \ around a solved household \ (Part 52)",
-             EGM),
-            (r"global and local", r"when a perturbation is safe, \ and when only a global method will do", PERT),
-            (r"reproducible training", r"networks trained with randomness: \ seeds, \ hardware, \ reports", VALUE),
+             EGM, "p5"),
+            (r"global and local", r"when a perturbation is safe, \ and when only a global method will do", PERT, "compass"),
+            (r"reproducible training", r"networks trained with randomness: \ seeds, \ hardware, \ reports", VALUE, "repeat"),
         ], width=12.4, cols=2, font_size=21).move_to(DOWN * 0.2)
         head = label(r"what remains open", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.6)
         with self.voiceover(

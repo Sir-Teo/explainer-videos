@@ -135,7 +135,7 @@ class Outro(VoiceoverScene):
 
     def next_part(self):
         hc = history_card(1990, r"Paul Romer", r"an idea, \ unlike a lamp, \ can be used by everyone at once",
-                          color=E.ACCENT, width=10.4, font_size=24)
+                          color=E.ACCENT, width=10.4, font_size=24, pic="light_bulb")
         nxt = VGroup(label(r"Next: \ Part 21 \ $\cdot$ \ Act V, \ The Long Run", font_size=30, color=GREY_B),
                      label(r"Growth II: \ Ideas and Institutions", font_size=46),
                      label(r"where does the growth that capital cannot explain come from?", font_size=26,

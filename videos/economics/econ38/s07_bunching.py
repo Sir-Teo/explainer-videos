@@ -75,12 +75,12 @@ class Bunching(VoiceoverScene):
         J = tables.JARDIM_2022.data
         cards = point_cards([
             (rf"{D['events']} state increases", rf"{D['first']}--{D['last']}: \\ low-wage jobs \\ essentially "
-                                                 r"unchanged \\ over five years", WAGE),
+                                                 r"unchanged \\ over five years", WAGE, "straight"),
             (r"the elasticity", rf"of employment to \\ low-wage pay: \\ {D['owe']:.2f} \ (s.e.\ {D['owe_se']:.2f})",
-             E.ACCENT),
+             E.ACCENT, "ruler"),
             (r"Seattle, \ 2015--16", rf"to \${J['m2015']}, \ then \${J['m2016']}: \\ hours at low wages \\ fell, "
-                                     r"\ most for \\ the inexperienced", LOSS),
-            (r"Seattle's elasticities", rf"{J['lo']:.1f} to {J['hi']:.1f}, \\ mostly in hours, \\ not jobs", LOSS),
+                                     r"\ most for \\ the inexperienced", LOSS, "clock"),
+            (r"Seattle's elasticities", rf"{J['lo']:.1f} to {J['hi']:.1f}, \\ mostly in hours, \\ not jobs", LOSS, "decay"),
         ], width=12.8, cols=4, font_size=19).move_to(DOWN * 0.1)
         head = label(r"what the counts found", font_size=28, color=E.ACCENT).to_edge(UP, buff=0.6)
         foot = label(r"moderate minimums: \ little job loss; \ high ones relative to local pay: \ hours can fall",

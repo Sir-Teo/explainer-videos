@@ -72,14 +72,14 @@ class Intermission(SoundScene):
             self.wait(1.0)
             self.play(*[FadeOut(m) for m in (ax, grow, year, marks, src, stag)], run_time=1.0)
             story = point_cards([
-                (r"the r\'esum\'es", rf"White names: \\ {100 * (R['ratio'] - 1):.0f}\% more call-backs", WHITE_N),
-                (r"the premium", rf"{film['first']:.2f} in 1979, \\ {film['last']:.2f} in 2025", COLLEGE),
+                (r"the r\'esum\'es", rf"White names: \\ {100 * (R['ratio'] - 1):.0f}\% more call-backs", WHITE_N, "envelope"),
+                (r"the premium", rf"{film['first']:.2f} in 1979, \\ {film['last']:.2f} in 2025", COLLEGE, "growth_line"),
                 (r"the race", rf"demand for skill: \\ {100 * Rc['d141_rates']['1992-2000']:.1f}\% a year in the 1990s, "
-                              rf"\\ {100 * Rc['d141_rates']['2010-2025']:.1f}\% since 2010", DEMAND),
-                (r"polarization", r"jobs grew at both ends, \\ shrank in the middle", EMP),
+                              rf"\\ {100 * Rc['d141_rates']['2010-2025']:.1f}\% since 2010", DEMAND, "mortarboard"),
+                (r"polarization", r"jobs grew at both ends, \\ shrank in the middle", EMP, "bars_two"),
                 (r"firms", rf"on the Island: \ {100 * Fm['est']['share_psi']:.0f}\% of the \\ variance; \ "
-                           rf"sorting {100 * Fm['est']['share_cov']:.0f}\%", FIRM),
-                (r"the labour share", rf"down {100 * (1 - S['ls2025'] / S['ls1980']):.0f}\% since 1980", WAGE),
+                           rf"sorting {100 * Fm['est']['share_cov']:.0f}\%", FIRM, "city"),
+                (r"the labour share", rf"down {100 * (1 - S['ls2025'] / S['ls1980']):.0f}\% since 1980", WAGE, "pie"),
             ], width=12.6, cols=3, font_size=22).move_to(DOWN * 0.3)
             head = label(r"The story so far", font_size=40).to_edge(UP, buff=0.5)
             self.play(FadeIn(head), LaggedStart(*[FadeIn(c, shift=UP * 0.1) for c in story.cards], lag_ratio=0.6),

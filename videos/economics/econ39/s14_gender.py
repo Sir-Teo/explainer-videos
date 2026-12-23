@@ -49,7 +49,7 @@ class Gender(VoiceoverScene):
     def hours(self):
         hc = history_card(2014, r"Claudia Goldin", r"`A Grand Gender Convergence: \ Its Last Chapter': \ the gap "
                           r"would shrink, \ and might vanish, \ if firms did not reward long hours and particular "
-                          r"hours disproportionately", color=E.ACCENT, width=11.0, font_size=24).move_to(UP * 1.6)
+                          r"hours disproportionately", color=E.ACCENT, width=11.0, font_size=24, pic="clock").move_to(UP * 1.6)
         ax = plane([30, 70], [0, 1.6], center=DOWN * 1.2, x_length=7.0, y_length=2.4, xticks=[40, 50, 60, 70],
                    yticks=[0, 0.5, 1.0, 1.5], xlabel=r"hours a week", ylabel=r"pay", xfmt=lambda v: f"{v:.0f}",
                    yfmt=lambda v: f"{v:.1f}", font_size=13)
@@ -104,7 +104,7 @@ class Gender(VoiceoverScene):
         tag = island_tag(corner=DR, font_size=14)
         kc = history_card(2019, r"Kleven, \ Landais and S\o{}gaard", r"follow Danish parents year by year around "
                           r"the birth of their first child, \ in the government's records, \ against people of the "
-                          r"same age who had a child at another time", color=WOMEN, width=10.4, font_size=24)
+                          r"same age who had a child at another time", color=WOMEN, width=10.4, font_size=24, pic="cradle")
         with self.voiceover(
             "When does the gap open? In 2019 Henrik Kleven, Camille Landais and Jakob Egholt Søgaard followed "
             "Danish parents through the government's records, year by year around the birth of their first child, "

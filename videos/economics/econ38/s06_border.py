@@ -62,11 +62,11 @@ class Border(VoiceoverScene):
         N = tables.NW_2000.data
         cards = point_cards([
             (r"prices", rf"entr\'ees: \ New Jersey \\ {100 * C['price_nj']:+.1f}\%, \ Pennsylvania \\ "
-                        rf"{100 * C['price_pa']:+.1f}\%", NJ),
+                        rf"{100 * C['price_pa']:+.1f}\%", NJ, "burger"),
             (r"2000: \ payroll records", rf"Neumark and Wascher, \\ {N['stores']} restaurants: \\ employment "
-                                        rf"{N['effect']:+.1f}\% \\ in New Jersey", LOSS),
-            (r"2000: \ the reply", r"Card and Krueger, \\ government payroll-tax \\ records: \ no loss", WAGE),
-            (r"since", r"border counties, \\ panels of states, \\ synthetic controls, \\ bunching", E.ACCENT),
+                                        rf"{N['effect']:+.1f}\% \\ in New Jersey", LOSS, "table"),
+            (r"2000: \ the reply", r"Card and Krueger, \\ government payroll-tax \\ records: \ no loss", WAGE, "two_docs"),
+            (r"since", r"border counties, \\ panels of states, \\ synthetic controls, \\ bunching", E.ACCENT, "map_dots"),
         ], width=12.8, cols=4, font_size=19).move_to(DOWN * 0.1)
         head = label(r"the costs went somewhere, \ and the debate began", font_size=26, color=E.ACCENT).to_edge(
             UP, buff=0.6)

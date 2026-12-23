@@ -162,13 +162,13 @@ class Market(VoiceoverScene):
     def effects(self):
         cards = point_cards([
             (r"the income effect", r"6,600 more whether or not the parent works: \ with more money, \ some will "
-                                   r"choose to work less".replace("6,600", "6{,}600"), NEW),
+                                   r"choose to work less".replace("6,600", "6{,}600"), NEW, "bed"),
             (r"the end of the phase-in", r"the old credit paid 15 cents per dollar earned at the bottom; \ now "
-                                         r"nothing: \ a smaller reward for starting work", LOSS),
+                                         r"nothing: \ a smaller reward for starting work", LOSS, "plateau"),
             (r"in the middle", r"no change at the margin: \ 2,600 more, \ the same reward for an extra hour"
-             .replace("2,600", "2{,}600"), GREY_A),
+             .replace("2,600", "2{,}600"), GREY_A, "straight"),
             (r"above 75,000".replace("75,000", "75{,}000"), r"the phase-out takes 5 cents a dollar: \ a small new "
-                                                            r"tax on extra earnings", BUDGET),
+                                                            r"tax on extra earnings", BUDGET, "decay"),
         ], width=12.4, cols=2, font_size=21).move_to(DOWN * 0.1)
         head = label(r"two effects on work, \ and where they bite", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.6)
         foot = label(r"both point the same way at the bottom: \ the size of the response is an empirical question",

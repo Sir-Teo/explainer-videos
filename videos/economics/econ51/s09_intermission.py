@@ -80,13 +80,13 @@ class Intermission(SoundScene):
             self.play(*[FadeOut(m) for m in (ax, trend, grow, year, marks, tl, src, stag)], run_time=1.0)
             g30 = Gr["rows"][0]
             story = point_cards([
-                (r"a contraction", rf"the change shrinks by $\beta$ each round: \ {G['vfi_iters']} rounds", VALUE),
-                (r"policy iteration", rf"{G['howard_iters']} rounds, \ the same answer", HOWARD),
-                (r"grids", rf"30 points put the steady state {100 * (1 - g30['steady']):.0f}\% too low", ERR),
+                (r"a contraction", rf"the change shrinks by $\beta$ each round: \ {G['vfi_iters']} rounds", VALUE, "shrink"),
+                (r"policy iteration", rf"{G['howard_iters']} rounds, \ the same answer", HOWARD, "steps"),
+                (r"grids", rf"30 points put the steady state {100 * (1 - g30['steady']):.0f}\% too low", ERR, "mesh"),
                 (r"interpolation", rf"a spline: \ one dollar in "
-                                   rf"{10 ** (-It['cubic']['ee']['max']) / 1e6:.1f} million", POLICY),
-                (r"endogenous grids", rf"no root finding: \ {1000 * Hh['egm_seconds']:.0f} ms", EGM),
-                (r"projection", r"each degree about four times more accurate", PROJ),
+                                   rf"{10 ** (-It['cubic']['ee']['max']) / 1e6:.1f} million", POLICY, "laffer"),
+                (r"endogenous grids", rf"no root finding: \ {1000 * Hh['egm_seconds']:.0f} ms", EGM, "clock"),
+                (r"projection", r"each degree about four times more accurate", PROJ, "ruler"),
             ], width=12.6, cols=3, font_size=21).move_to(DOWN * 0.3)
             head = label(r"The story so far", font_size=40).to_edge(UP, buff=0.5)
             self.play(FadeIn(head), LaggedStart(*[FadeIn(c, shift=UP * 0.1) for c in story.cards], lag_ratio=0.6),

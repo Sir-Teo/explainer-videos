@@ -15,10 +15,10 @@ class Hook(VoiceoverScene):
 
     def day(self):
         acts = point_cards([
-            (r"morning", r"the Bank of England \\ raises its rate \\ from 10\% to 12\%", RATE),
-            (r"afternoon", r"it announces 15\%, \\ to take effect \\ the next day", CRISIS),
-            (r"all day", r"it buys pounds \\ with its reserves, \\ by the billion", RES),
-            (r"evening", r"the Chancellor \\ suspends sterling's \\ membership of the ERM", GBP),
+            (r"morning", r"the Bank of England \\ raises its rate \\ from 10\% to 12\%", RATE, "clock"),
+            (r"afternoon", r"it announces 15\%, \\ to take effect \\ the next day", CRISIS, "newspaper"),
+            (r"all day", r"it buys pounds \\ with its reserves, \\ by the billion", RES, "coin"),
+            (r"evening", r"the Chancellor \\ suspends sterling's \\ membership of the ERM", GBP, "moon"),
         ], width=12.8, cols=4, font_size=21).move_to(DOWN * 0.3)
         head = label(r"Wednesday 16 September 1992", font_size=34, color=E.ACCENT).to_edge(UP, buff=0.6)
         sub = label(r"one day in four acts", font_size=22, color=GREY_A).next_to(head, DOWN, buff=0.15)

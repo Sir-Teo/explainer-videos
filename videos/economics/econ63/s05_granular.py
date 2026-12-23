@@ -91,7 +91,7 @@ class Granular(VoiceoverScene):
         key.arrange(RIGHT, buff=0.5).next_to(ax, UP, buff=0.15).align_to(ax, RIGHT)
         hc = history_card(2011, r"Xavier Gabaix: \ the granular hypothesis", r"the year-to-year surprises of the 100 "
                           r"largest American firms account for about a third of the swings in output and in "
-                          r"productivity", color=GDP, width=11.0, font_size=21).next_to(ax, DOWN, buff=0.6)
+                          r"productivity", color=GDP, width=11.0, font_size=21, pic="factory").next_to(ax, DOWN, buff=0.6)
         tag = published_tag(r"Gabaix, \ Econometrica 79(3) (2011); \ Lucas (1977)", corner=DL, font_size=12)
         with self.voiceover(
             "Here are forty simulated years of the Island's GDP growth, from nothing but firms' own shocks: no "

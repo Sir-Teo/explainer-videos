@@ -91,13 +91,13 @@ class Early(VoiceoverScene):
     def replicate(self):
         T = tables.EARLY_49.data
         cards = point_cards([
-            (r"Perry, \ 1962", r"small, \ intensive, \\ followed for 40 \\ years: \ large \\ adult gains", GAIN),
+            (r"Perry, \ 1962", r"small, \ intensive, \\ followed for 40 \\ years: \ large \\ adult gains", GAIN, "schoolhouse"),
             (r"Head Start's trial", r"national, \ random: \\ gains largely gone \\ by first grade, \\ few by third",
-             HOLD),
+             HOLD, "dice"),
             (r"Tennessee's pre-K", rf"{T['tn_n']:,} children, \\ random: \ lower \\ scores in grades \\ 3 to 6"
-             .replace(",", "{,}"), LOSS),
+             .replace(",", "{,}"), LOSS, "decay"),
             (r"the lesson", r"a programme is not \\ a category: \ what \\ works at small scale \\ may not at large",
-             E.ACCENT),
+             E.ACCENT, "clipboard"),
         ], width=12.8, cols=4, font_size=18).move_to(DOWN * 0.2)
         head = label(r"what replicates?", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.6)
         tag = published_tag(tables.EARLY_49.tag, corner=DR, font_size=11)

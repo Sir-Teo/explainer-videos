@@ -95,7 +95,7 @@ class Nash(VoiceoverScene):
     def existence(self):
         hc = history_card(1950, r"John Nash, \ \emph{Proceedings of the National Academy of Sciences}", r"one page: \ "
                           r"every game with finitely many players and strategies \\ has at least one equilibrium, \ "
-                          r"if mixed strategies are allowed", color=EQ, width=11.4, font_size=24).to_edge(UP, buff=0.5)
+                          r"if mixed strategies are allowed", color=EQ, width=11.4, font_size=24, pic="$x^*$").to_edge(UP, buff=0.5)
         rows = VGroup(
             label(r"the proof: \ the map from strategies to best responses has a fixed point \\ (Kakutani's "
                   r"theorem; \ the next year, \ Brouwer's)", font_size=23),

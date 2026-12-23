@@ -54,7 +54,7 @@ class Helmholtz(VoiceoverScene):
                              r"Johannes M\"uller, the leading physiologist of the 1840s (paraphrase)", width=9.4,
                              font_size=36, color=GREY_B).move_to([0, 1.5, 0])
         hc = history_card(1850, r"Hermann Helmholtz, aged 28", r"M\"uller's student; \ professor of physiology in "
-                          r"K\"onigsberg", color=NERVE, width=7.0, font_size=30).move_to([0, -1.5, 0])
+                          r"K\"onigsberg", color=NERVE, width=7.0, font_size=30, pic="clock").move_to([0, -1.5, 0])
         dist = Line([prep.x_far, y - 0.3, 0], [prep.x_near, y - 0.3, 0])
         br = brace_note(dist, rf"{h['length_mm'][0]:.0f} to {h['length_mm'][1]:.0f} mm more nerve", DOWN, NERVE,
                         font_size=26)

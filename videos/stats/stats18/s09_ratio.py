@@ -30,7 +30,7 @@ class Ratio(StatsScene):
         d = load("ratio")["laplace"]
         hc = history_card(1802, r"P.-S. Laplace, \ for Napoleon's government",
                           r"the population of France, \ without a census: \ count people and births in a sample of communes, \ "
-                          r"then scale up by the births registered everywhere", color=OBS, width=10.4, font_size=24).move_to([0, 1.6, 0])
+                          r"then scale up by the births registered everywhere", color=OBS, width=10.4, font_size=24, pic="cradle").move_to([0, 1.6, 0])
         rows = fit_rows(VGroup(
             MathTex(rf"\text{{sampled communes}}: {d['pop_sample']:,}\ \text{{people}},\ {d['births_sample']:,}\ \text{{births a year}}", font_size=28),
             MathTex(rf"\text{{ratio}}: {d['ratio']:.2f}\ \text{{people per birth}}", font_size=28, color=OBS),

@@ -15,7 +15,7 @@ class Counterfactual(VoiceoverScene):
         O = load("official")
         hc = history_card(r"June 2024", r"a toll paused", r"a \$15 charge due on 30 June is paused weeks before it "
                           r"starts; \ in November a \$9 charge is approved, \ rising to \$12 in 2028 and \$15 in "
-                          r"2031", color=TOLL, width=11.6, font_size=22).to_edge(UP, buff=0.6)
+                          r"2031", color=TOLL, width=11.6, font_size=22, pic="stop_sign").to_edge(UP, buff=0.6)
         rows = VGroup(
             label(r"the counterfactual has a date: \ the plan that was nearly adopted, \ and the one scheduled",
                   font_size=21, color=GREY_A),

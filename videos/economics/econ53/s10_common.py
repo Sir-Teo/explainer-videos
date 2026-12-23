@@ -25,7 +25,7 @@ class Common(VoiceoverScene):
         tag = published_tag(r"Aumann, \ Annals of Statistics 4(6) (1976)", corner=DR, font_size=12)
         hc = history_card(1976, r"Robert Aumann", r"``Agreeing to disagree'': \ two people with a common prior "
                           r"cannot, once their beliefs are common knowledge", color=BELIEF, width=10.0,
-                          font_size=24).move_to(UP * 0.4)
+                          font_size=24, pic="two_chairs").move_to(UP * 0.4)
         with self.voiceover(
             "Everything so far assumed people share a prior and update by Bayes's rule. Robert Aumann drew a "
             "startling consequence in 1976. <bookmark mark='a'/> Take two people with the same prior who have seen "
@@ -79,7 +79,7 @@ class Common(VoiceoverScene):
         tag = published_tag(r"Geanakoplos and Polemarchakis, \ JET 28(1) (1982)", corner=DR, font_size=12)
         hc = history_card(1982, r"John Geanakoplos and Heraklis Polemarchakis", r"``We can't disagree forever'': "
                           r"\ announce beliefs back and forth, and they converge", color=THEORY, width=10.0,
-                          font_size=24).move_to(UP * 0.4)
+                          font_size=24, pic="speech").move_to(UP * 0.4)
         with self.voiceover(
             "John Geanakoplos and Heraklis Polemarchakis showed how agreement arrives. <bookmark mark='a'/> Nine "
             "equally likely states. The question is whether the state is 3 or 4; the truth is 1. <bookmark "

@@ -15,11 +15,11 @@ class Fighting(VoiceoverScene):
     def toolkit(self):
         F = load("fight")
         cards = point_cards([
-            (r"lend freely", r"against good collateral, \\ at a penalty rate: \\ Bagehot's rule (Part 26)", CB),
-            (r"guarantee", r"deposits, \ money funds, \\ banks' new debt: \\ stop the run itself", CALM),
-            (r"recapitalize", r"put capital into banks \\ so they can lend again: \\ TARP, \ October 2008", HOUSE),
+            (r"lend freely", r"against good collateral, \\ at a penalty rate: \\ Bagehot's rule (Part 26)", CB, "lifebuoy"),
+            (r"guarantee", r"deposits, \ money funds, \\ banks' new debt: \\ stop the run itself", CALM, "shield_check"),
+            (r"recapitalize", r"put capital into banks \\ so they can lend again: \\ TARP, \ October 2008", HOUSE, "safe"),
             (r"test, \ and show", rf"May 2009: \ {F['scap_banks']} banks, \\ {F['scap_short']} short by \\ "
-                                  rf"\${F['scap_gap']} billion; \ results public", RATE),
+                                  rf"\${F['scap_gap']} billion; \ results public", RATE, "clipboard"),
         ], width=12.6, cols=2, font_size=22).move_to(DOWN * 0.2)
         head = label(r"the toolkit", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.45)
         foot = label(r"every rescue teaches lenders to expect the next one: \ the case for preventing booms",

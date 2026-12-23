@@ -81,12 +81,12 @@ class Intermission(SoundScene):
             snd.wait_until("film_end")
             self.play(*[FadeOut(m) for m in (top, bot, gy, gc, gs, year, leg, marks, src, stag)], run_time=1.0)
             story = point_cards([
-                (r"Keynes and Kuznets", r"the rich save more; \\ nations do not", SPEND),
-                (r"permanent income", r"spend the annuity \\ of a windfall", INCOME),
-                (r"Hall's random walk", r"rejected: \ past income \\ predicts spending", HOLD),
-                (r"too sensitive, \ too smooth", r"rule-of-thumb \\ households", SAVE),
-                (r"the buffer stock", r"prudence bends \\ the consumption function", CASH),
-                (r"the rebates", r"20--40\% in a quarter, \\ most for the cash-poor", HOUSE),
+                (r"Keynes and Kuznets", r"the rich save more; \\ nations do not", SPEND, "two_crowds"),
+                (r"permanent income", r"spend the annuity \\ of a windfall", INCOME, "coins_up"),
+                (r"Hall's random walk", r"rejected: \ past income \\ predicts spending", HOLD, "random_walk"),
+                (r"too sensitive, \ too smooth", r"rule-of-thumb \\ households", SAVE, "lever"),
+                (r"the buffer stock", r"prudence bends \\ the consumption function", CASH, "piggy"),
+                (r"the rebates", r"20--40\% in a quarter, \\ most for the cash-poor", HOUSE, "note_bill"),
             ], width=12.6, cols=3, font_size=22).move_to(DOWN * 0.3)
             head = label(r"The story so far", font_size=40).to_edge(UP, buff=0.5)
             self.play(FadeIn(head), LaggedStart(*[FadeIn(c, shift=UP * 0.1) for c in story.cards], lag_ratio=0.6),

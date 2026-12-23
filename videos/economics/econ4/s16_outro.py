@@ -131,7 +131,7 @@ class Outro(VoiceoverScene):
     def next_part(self):
         hc = history_card(1938, r"Paul Samuelson, \ ``A Note on the Pure Theory of Consumer's Behaviour''",
                           r"keep only what can be observed, \ the choices people make, \ and see how much of the "
-                          r"theory of wants survives", color=E.ACCENT, width=9.0, font_size=26).move_to(UP * 0.6)
+                          r"theory of wants survives", color=E.ACCENT, width=9.0, font_size=26, pic="options").move_to(UP * 0.6)
         nxt = VGroup(label(r"Next: \ Part 5", font_size=30, color=GREY_B),
                      label(r"What People Want", font_size=56, color=WHITE),
                      label(r"can you tell what someone wants from what they buy?", font_size=26, color=GREY_A)

@@ -14,11 +14,11 @@ class Krugman(VoiceoverScene):
     def variety(self):
         K = load("krugman")
         cards = point_cards([
-            (r"love of variety", r"people value \\ many kinds of a good, \\ not just more of one", CLOTH),
-            (r"economies of scale", r"each variety has \\ a fixed cost: \\ one firm makes it", ARCH),
-            (r"the limit", rf"a market of {K['L']:.0f} workers \\ supports {K['n']:.0f} varieties", WHITE),
+            (r"love of variety", r"people value \\ many kinds of a good, \\ not just more of one", CLOTH, "shelf"),
+            (r"economies of scale", r"each variety has \\ a fixed cost: \\ one firm makes it", ARCH, "factory"),
+            (r"the limit", rf"a market of {K['L']:.0f} workers \\ supports {K['n']:.0f} varieties", WHITE, "cart"),
             (r"trade", rf"two such countries: \\ {2 * K['n']:.0f} varieties, \\ real wages "
-                       rf"+{100 * K['gain2']:.0f}\%", GAIN),
+                       rf"+{100 * K['gain2']:.0f}\%", GAIN, "ship"),
         ], width=12.8, cols=4, font_size=19).move_to(DOWN * 0.1)
         head = label(r"Krugman (1979, 1980): \ trade between identical countries", font_size=28,
                      color=E.ACCENT).to_edge(UP, buff=0.5)

@@ -147,7 +147,7 @@ class Outro(VoiceoverScene):
         hc = history_card(r"the 1950s", r"Richard Bellman at RAND", r"names his method for multistage decisions "
                           r"`dynamic programming': \ a name, \ he later wrote, \ not even a Congressman could "
                           r"object to",
-                          color=E.ACCENT, width=10.4, font_size=24)
+                          color=E.ACCENT, width=10.4, font_size=24, pic="steps")
         nxt = VGroup(label(r"Next: \ Part 51 \ $\cdot$ \ Act X, \ The Graduate Core", font_size=30, color=GREY_B),
                      label(r"Computing Economies", font_size=46),
                      label(r"how is an economy with no formula solved, \ and how do you know the answer is right?",

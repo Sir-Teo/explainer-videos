@@ -179,9 +179,9 @@ class Logic(StatsScene):
 
     def bernoulli(self):
         h1 = history_card(1712, r"Willem 's Gravesande", r"repeats the argument with a finer statistic, \ the number of boys each year, \ "
-                          r"and again finds chance wanting", color=DATA, width=6.0, font_size=22).move_to([-3.3, 0.9, 0])
+                          r"and again finds chance wanting", color=DATA, width=6.0, font_size=22, pic="cradle").move_to([-3.3, 0.9, 0])
         h2 = history_card(1713, r"Nicolaus Bernoulli", r"replies that a die with 35 faces, \ 18 marked ``boy'', \ fits the yearly "
-                          r"counts well: \ chance, \ with the right model", color=DATA, width=6.0, font_size=22).move_to([3.3, 0.9, 0])
+                          r"counts well: \ chance, \ with the right model", color=DATA, width=6.0, font_size=22, pic="dice").move_to([3.3, 0.9, 0])
         foot = label(r"the first argument over which null hypothesis to test", font_size=26, color=OBS).to_edge(DOWN, buff=1.0)
         intro = label('Which probability model should explain the births?', font_size=36)
         with self.voiceover(

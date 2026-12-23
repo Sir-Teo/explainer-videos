@@ -77,13 +77,13 @@ class Estimates(VoiceoverScene):
         cards = point_cards([
             (r"buses in the district", rf"weekday peak speed {Bu['cbd_2024']:.2f} mph in 2024, \ "
              rf"{Bu['cbd_2025']:.2f} in 2025: \ {100 * Bu['cbd_change']:.1f}\% faster",
-             BUS),
+             BUS, "bus"),
             (r"against buses outside", rf"{100 * Bu['effect']:+.1f}\% \ (placebo year 2024: "
-             rf"{100 * Bu['placebo']:+.1f}\%)".replace("-", "{-}"), CTRL),
+             rf"{100 * Bu['placebo']:+.1f}\%)".replace("-", "{-}"), CTRL, "two_trends"),
             (r"miles driven in the zone", rf"{100 * V['crz_change']:+.1f}\% in 2025, \ on its free highways "
-             rf"{100 * V['er_change']:+.1f}\%".replace("-", "{-}"), TOLL),
+             rf"{100 * V['er_change']:+.1f}\%".replace("-", "{-}"), TOLL, "toll_road"),
             (r"what it adds up to", r"fewer miles, \ slightly faster buses, \ a small effect on the tolled tunnels: "
-             r"\ a modest, \ measurable change", DATA),
+             r"\ a modest, \ measurable change", DATA, "scales"),
         ], width=12.6, cols=2, font_size=19).move_to(DOWN * 0.2)
         head = label(r"buses and miles", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         tag = data_tag(r"MTA bus speeds and vehicle-miles in the business district", corner=DL, font_size=12)
@@ -106,13 +106,13 @@ class Estimates(VoiceoverScene):
         O, V = load("official"), load("vmt")
         cards = point_cards([
             (r"the state's figure", rf"{O['fewer_share'] * 100:.0f}\% fewer vehicles entering, \ against a "
-             r"projection of what entries would have been", TOLL),
+             r"projection of what entries would have been", TOLL, "capitol"),
             (r"this study's", rf"{100 * V['crz_change']:.1f}\% fewer miles in the zone than a year before; \ "
-             r"small effects against comparison crossings and routes".replace("-", "{-}"), CTRL),
+             r"small effects against comparison crossings and routes".replace("-", "{-}"), CTRL, "magnifier"),
             (r"why they differ", r"entries are not miles; \ a projection is not a comparison group; \ the free "
-             r"bridges are not in the data", DATA),
+             r"bridges are not in the data", DATA, "two_paths"),
             (r"what the design cannot say", r"how many trips were given up rather than moved, \ who paid, \ or "
-             r"what happens when the toll rises", MODEL),
+             r"what happens when the toll rises", MODEL, "?"),
         ], width=12.6, cols=2, font_size=19).move_to(DOWN * 0.2)
         head = label(r"two answers, \ and why", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         tag = published_tag(r"Office of the Governor (5 January 2026); \ this film", corner=DL, font_size=12)

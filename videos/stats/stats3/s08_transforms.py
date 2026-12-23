@@ -136,7 +136,7 @@ class Transforms(StatsScene, TreeMixin):
         dots = VGroup(*[Dot(p, radius=0.025, color=SIM) for p in sq_pts])
         frame = Square(side_length=4.4, stroke_color=GREY_C, stroke_width=1.5).move_to(c0)
         hc = history_card(1958, r"George Box \& Mervin Muller", r"two independent uniforms $\to$ two independent "
-                          r"normals", color=S.MUSEUM, width=5.0, font_size=22).move_to([4.3, 2.6, 0])
+                          r"normals", color=S.MUSEUM, width=5.0, font_size=22, pic="dice").move_to([4.3, 2.6, 0])
         f = VGroup(MathTex(r"R = \sqrt{-2 \log U_1}", font_size=32), MathTex(r"\Theta = 2\pi U_2", font_size=32),
                    MathTex(r"(Z_1, Z_2) = (R\cos\Theta,\ R\sin\Theta)", font_size=30, color=EXACT))
         f.arrange(DOWN, aligned_edge=LEFT, buff=0.22).move_to([4.2, 0.4, 0])

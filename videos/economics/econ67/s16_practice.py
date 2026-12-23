@@ -18,12 +18,12 @@ class Practice(VoiceoverScene):
     def paper(self):
         cards = point_cards([
             (r"the design", r"what variation identifies the effect, \ and could it have been chosen after seeing "
-             r"results?", TRUE),
+             r"results?", TRUE, "lever"),
             (r"the evidence", r"how far past 1.96? \ how many outcomes and specifications? \ was there a plan?",
-             PUB),
+             PUB, "ruler"),
             (r"the size", r"is the effect plausible, \ or the size only a lucky estimate could have? \ what do "
-             r"other studies find?", FAIL),
-            (r"the record", r"are the data and code public, \ and has anyone reproduced or replicated it?", FIRST),
+             r"other studies find?", FAIL, "weights"),
+            (r"the record", r"are the data and code public, \ and has anyone reproduced or replicated it?", FIRST, "code_page"),
         ], width=12.6, cols=2, font_size=19).move_to(DOWN * 0.2)
         head = label(r"reading a paper", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         with self.voiceover(
@@ -67,13 +67,13 @@ class Practice(VoiceoverScene):
     def forecast_oped(self):
         cards = point_cards([
             (r"a forecast", r"a number with an interval, \ a date and a record: \ how did this forecaster do "
-             r"before? \ (Part 57)", FIRST),
+             r"before? \ (Part 57)", FIRST, "crystal"),
             (r"a model's claim", r"what is assumed, \ what is estimated, \ and would the claim survive a "
-             r"different, \ reasonable assumption?", STATE),
+             r"different, \ reasonable assumption?", STATE, "$f(x)$"),
             (r"an op-ed", r"separate the is from the ought: \ which sentences are evidence, \ which are values?",
-             PUB),
+             PUB, "scales"),
             (r"a consensus", r"read the Dial, \ not the loudest estimate: \ is it settled, \ does it depend on the "
-             r"setting, \ or is it contested?", TRUE),
+             r"setting, \ or is it contested?", TRUE, "megaphone"),
         ], width=12.6, cols=2, font_size=19).move_to(DOWN * 0.2)
         head = label(r"reading a forecast, \ a model, \ an op-ed", font_size=30, color=E.ACCENT).to_edge(UP,
                                                                                                          buff=0.5)

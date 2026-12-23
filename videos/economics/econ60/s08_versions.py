@@ -73,11 +73,11 @@ class Versions(VoiceoverScene):
     def damaged(self):
         cards = VGroup(
             history_card(1990, r"IBM's LaserPrinter E", r"the same printer as the LaserPrinter, \ with a chip added "
-                         r"to slow it down, \ sold for less", color=AIR, width=11.4, font_size=21),
+                         r"to slow it down, \ sold for less", color=AIR, width=11.4, font_size=21, pic="invoice"),
             history_card(1996, r"Raymond Deneckere and Preston McAfee, \ `Damaged Goods'", r"a firm may spend money to "
                          r"make a worse version: \ it lets the firm sell to low-value buyers \ without lowering the "
                          r"price to everyone else; \ when the alternative is not serving them at all, \ even they can "
-                         r"gain", color=OPT, width=11.4, font_size=21),
+                         r"gain", color=OPT, width=11.4, font_size=21, pic="laptop"),
         ).arrange(DOWN, buff=0.4).move_to(UP * 0.4)
         ex = label(r"also: \ economy fares that forbid changes, \ software with features switched off, \ the "
                    r"slower delivery option", font_size=20, color=GREY_A).next_to(cards, DOWN, buff=0.45)

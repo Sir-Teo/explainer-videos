@@ -78,12 +78,12 @@ class Intermission(SoundScene):
             self.play(*[FadeOut(m) for m in (ax, grow, head, year, marks, src, stag)], run_time=1.0)
             story = point_cards([
                 (r"stocks and flows", rf"{j['mean_hires'] / 1000:.0f} million hires a month, \\ a net change of "
-                                      rf"{j['mean_net']:.0f} thousand", WORKER),
-                (r"the reservation wage", r"stop when looking on \\ costs what it gains", BENEFIT),
-                (r"the Beveridge curve", r"along it in booms and slumps, \\ out when matching worsens", TIGHT),
-                (r"the matching function", r"constant returns, \\ $\eta$ about a half or more", MATCH),
-                (r"DMP", r"free entry and bargaining \\ fix tightness", JOB),
-                (r"Hosios", r"efficient only if \\ $\beta = \eta$", WAGE),
+                                      rf"{j['mean_net']:.0f} thousand", WORKER, "water_pump"),
+                (r"the reservation wage", r"stop when looking on \\ costs what it gains", BENEFIT, "hourglass"),
+                (r"the Beveridge curve", r"along it in booms and slumps, \\ out when matching worsens", TIGHT, "laffer"),
+                (r"the matching function", r"constant returns, \\ $\eta$ about a half or more", MATCH, "puzzle"),
+                (r"DMP", r"free entry and bargaining \\ fix tightness", JOB, "deal"),
+                (r"Hosios", r"efficient only if \\ $\beta = \eta$", WAGE, "scales"),
             ], width=12.6, cols=3, font_size=22).move_to(DOWN * 0.3)
             ttl = label(r"The story so far", font_size=40).to_edge(UP, buff=0.5)
             self.play(FadeIn(ttl), LaggedStart(*[FadeIn(c, shift=UP * 0.1) for c in story.cards], lag_ratio=0.6),

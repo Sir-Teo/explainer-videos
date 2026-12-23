@@ -158,13 +158,13 @@ class Hook(VoiceoverScene):
         rows = VGroup(
             history_card(r"1944", r"August: \ parcels and cigarettes halved", r"prices fall; \ a paper money backed "
                          r"by food, \ the Bully Mark, \ slides to four-fifths of a cigarette; \ fixed prices give way "
-                         r"to a black market", color=HOLD, width=11.6, font_size=23),
+                         r"to a black market", color=HOLD, width=11.6, font_size=23, pic="cigarette_pack"),
             history_card(r"1945", r"February: \ the food parcels run out", r"``the depression became a blizzard''",
-                         color=HOLD, width=11.6, font_size=23),
+                         color=HOLD, width=11.6, font_size=23, pic="storm"),
             history_card(r"1945", r"12 April: \ the 30th U.S.\ Infantry Division arrives",
                          r"``the ushering in of an age of plenty demonstrated the hypothesis that with infinite "
                          r"means economic organisation and activity would be redundant''", color=E.TRUTH, width=11.6,
-                         font_size=23),
+                         font_size=23, pic="container"),
         ).arrange(DOWN, buff=0.35)
         head = label(r"booms and slumps, \ set off by the deliveries of cigarettes", font_size=28,
                      color=E.ACCENT).to_edge(UP, buff=0.4)
@@ -192,7 +192,7 @@ class Hook(VoiceoverScene):
         hc = history_card(1954, r"Kenneth Arrow and G\'erard Debreu", r"``Existence of an Equilibrium for a "
                           r"Competitive Economy'', \emph{Econometrica}: \ in any economy that meets their conditions, "
                           r"there are prices at which every market clears at once", color=E.ACCENT, width=11.4,
-                          font_size=25).move_to(UP * 1.6)
+                          font_size=25, pic="scissors").move_to(UP * 1.6)
         rows = VGroup(
             label(r"Radford saw it happen: \ order that nobody designed", font_size=27),
             label(r"Arrow and Debreu proved it can exist, \ in any economy of that kind", font_size=27,

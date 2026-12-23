@@ -16,12 +16,12 @@ class Rules(VoiceoverScene):
         cards = VGroup(
             history_card(1981, r"Executive Order 12291", r"agencies must analyse every major rule's costs and "
                          r"benefits, \ and not proceed unless the benefits outweigh the costs; \ a review office in "
-                         r"the budget office checks", color=CBO, width=11.4, font_size=22),
+                         r"the budget office checks", color=CBO, width=11.4, font_size=22, pic="scales"),
             history_card(1993, r"Executive Order 12866", r"replaces it: \ choose the approach that maximizes net "
                          r"benefits, \ for significant rules, \ counting what cannot be quantified too",
-                         color=BEN, width=11.4, font_size=22),
+                         color=BEN, width=11.4, font_size=22, pic="scales"),
             history_card(2003, r"Circular A-4", r"how to do it: \ the baseline, \ the alternatives, \ the rates, \ "
-                         r"the uncertainty", color=RATE, width=11.4, font_size=22),
+                         r"the uncertainty", color=RATE, width=11.4, font_size=22, pic="clipboard"),
         ).arrange(DOWN, buff=0.35).move_to(DOWN * 0.1)
         with self.voiceover(
             "Laws are scored; regulations are appraised. <bookmark mark='a'/> In February 1981 Ronald Reagan's "

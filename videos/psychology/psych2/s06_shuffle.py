@@ -26,7 +26,7 @@ class Shuffle(VoiceoverScene):
         pj = archive.PEIRCE_JASTROW_1884.data
         hc = history_card(1884, r"Charles Peirce and Joseph Jastrow, Johns Hopkins", r"can a person feel a "
                           r"difference in pressure too small to be sure of?", color=P.ARCHIVE, width=10.6,
-                          font_size=28).to_edge(UP, buff=0.35)
+                          font_size=28, pic="weights").to_edge(UP, buff=0.35)
         # the apparatus, in outline: a finger under a balance beam, a screen, an operator with a deck
         beam = Line([-5.6, -0.6, 0], [-2.4, -0.6, 0], color=GREY_A, stroke_width=5)
         fulcrum = Triangle(stroke_width=0, fill_color=GREY_B, fill_opacity=1).scale(0.22).move_to([-4.0, -0.82, 0])

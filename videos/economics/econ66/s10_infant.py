@@ -21,12 +21,12 @@ class Infant(VoiceoverScene):
         cards = VGroup(
             history_card(r"1791", r"Hamilton's \emph{Report on Manufactures}", r"a young country's industries "
                          r"cannot compete with Britain's established ones at first; \ protect and encourage them "
-                         r"until they can", color=US, width=11.4, font_size=21),
+                         r"until they can", color=US, width=11.4, font_size=21, pic="factory"),
             history_card(r"1841", r"List's \emph{National System}", r"Britain climbed the ladder behind tariffs, "
                          r"\ then preached free trade: \ it kicked away the ladder", color=ROW, width=11.4,
-                         font_size=21),
+                         font_size=21, pic="steps"),
             history_card(r"the economics", r"learning by doing", r"costs fall with cumulative output: \ a firm "
-                         r"that produces today is cheaper tomorrow", color=STATE, width=11.4, font_size=21),
+                         r"that produces today is cheaper tomorrow", color=STATE, width=11.4, font_size=21, pic="straight"),
         ).arrange(DOWN, buff=0.3).move_to(UP * 0.2)
         with self.voiceover(
             "Industrial policy is older than free trade theory's victory. <bookmark mark='a'/> In 1791 Alexander "

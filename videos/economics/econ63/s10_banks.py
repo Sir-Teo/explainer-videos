@@ -142,12 +142,12 @@ class Banks(VoiceoverScene):
         head = label(r"what regulators took from it", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.4)
         cards = point_cards([
             (r"15 September 2008", r"Lehman Brothers is allowed to fail; \ the next day the government rescues AIG, "
-             r"\ which owed too many others too much", SHOCK),
+             r"\ which owed too many others too much", SHOCK, "bank_building"),
             (r"clearing houses", r"since 2009, \ standard derivatives must pass through central counterparties: \ "
-             r"a star network, \ built on purpose", BANK),
+             r"a star network, \ built on purpose", BANK, "hub"),
             (r"who owes whom", r"supervisors collect the exposures between large banks, \ to see the network "
-             r"before the shock", LINK),
-            (r"the catch", r"a star is only as safe as its centre; \ the clearing house must never fail", GDP),
+             r"before the shock", LINK, "map_dots"),
+            (r"the catch", r"a star is only as safe as its centre; \ the clearing house must never fail", GDP, "lock"),
         ], cols=2, width=12.8, font_size=20).next_to(head, DOWN, buff=0.45)
         tag = published_tag(r"Elliott, \ Golub and Jackson, \ AER 104(10) (2014); \ G20 Pittsburgh statement (2009)",
                             corner=DL, font_size=12)

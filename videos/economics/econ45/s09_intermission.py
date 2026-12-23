@@ -71,14 +71,14 @@ class Intermission(SoundScene):
             self.play(*[FadeOut(m) for m in (ax, grow, year, marks, src, stag)], run_time=1.0)
             story = point_cards([
                 (r"the gym", rf"forecast {G['forecast']:.0f} visits, \\ made {G['visits']:.1f}: \\ "
-                             rf"\${G['price_per_visit']:.0f} a visit", GYM),
+                             rf"\${G['price_per_visit']:.0f} a visit", GYM, "dumbbell"),
                 (r"the mug", rf"asks {M['loss']['ratio']:.0f}$\times$ bids; \\ {100 * M['loss']['share_traded']:.0f}\% "
-                             r"traded, \\ not 50\%", SELL),
-                (r"prospect theory", r"$\lambda$ = 2.25: \\ losses loom larger", LOSS),
-                (r"the kink", r"runners bunch \\ under round times", PLAN),
-                (r"commitment", rf"{100 * S['take_up']:.0f}\% take a lock; \\ mostly sophisticates", SOPH),
+                             r"traded, \\ not 50\%", SELL, "teacup"),
+                (r"prospect theory", r"$\lambda$ = 2.25: \\ losses loom larger", LOSS, "weights"),
+                (r"the kink", r"runners bunch \\ under round times", PLAN, "spike"),
+                (r"commitment", rf"{100 * S['take_up']:.0f}\% take a lock; \\ mostly sophisticates", SOPH, "lock"),
                 (r"defaults", rf"{100 * N['opt_in_naif']['participation'][11]:.0f}\% against "
-                              rf"{100 * N['auto_naif']['participation'][11]:.0f}\% \\ for naifs", NUDGE),
+                              rf"{100 * N['auto_naif']['participation'][11]:.0f}\% \\ for naifs", NUDGE, "piggy"),
             ], width=12.6, cols=3, font_size=22).move_to(DOWN * 0.3)
             head = label(r"The story so far", font_size=40).to_edge(UP, buff=0.5)
             self.play(FadeIn(head), LaggedStart(*[FadeIn(c, shift=UP * 0.1) for c in story.cards], lag_ratio=0.6),

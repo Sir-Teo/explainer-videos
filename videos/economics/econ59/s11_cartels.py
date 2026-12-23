@@ -14,10 +14,10 @@ class Cartels(VoiceoverScene):
 
     def coordinated(self):
         cards = point_cards([
-            (r"fewer firms", r"fewer parties to an understanding, \ and fewer to watch", GOV),
-            (r"prices that can be seen", r"cheating is noticed fast, \ so it does not pay", ALDER),
-            (r"small, frequent sales", r"no single order worth breaking ranks for", BIRCH),
-            (r"no maverick", r"the merger may remove the one firm that kept undercutting", CARTEL),
+            (r"fewer firms", r"fewer parties to an understanding, \ and fewer to watch", GOV, "p2"),
+            (r"prices that can be seen", r"cheating is noticed fast, \ so it does not pay", ALDER, "eye"),
+            (r"small, frequent sales", r"no single order worth breaking ranks for", BIRCH, "shoebox"),
+            (r"no maverick", r"the merger may remove the one firm that kept undercutting", CARTEL, "dog"),
         ], width=12.4, cols=2, font_size=21).move_to(DOWN * 0.2)
         head = label(r"coordinated effects: \ a merger that makes tacit collusion easier", font_size=28,
                      color=E.ACCENT).to_edge(UP, buff=0.5)

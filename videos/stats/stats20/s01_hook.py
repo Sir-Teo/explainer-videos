@@ -50,7 +50,7 @@ class Hook(StatsScene):
         hc = history_card(1971, r"NHANES, \ the National Health and Nutrition Examination Survey",
                           r"run by the CDC's National Center for Health Statistics; \ a national sample interviewed at home, \ then "
                           r"examined in mobile centres: \ blood pressure, \ height and weight, \ blood tests, \ and what they ate",
-                          color=NH, width=11.0, font_size=24).move_to([0, 1.5, 0])
+                          color=NH, width=11.0, font_size=24, pic="clipboard").move_to([0, 1.5, 0])
         rows = fit_rows(VGroup(
             label(r"2017--2018 cycle: \ 9,254 people interviewed, \ 8,704 examined", font_size=24),
             label(r"blood pressure: \ three readings, \ by a trained examiner", font_size=24, color=BP),

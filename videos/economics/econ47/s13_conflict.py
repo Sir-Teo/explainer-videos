@@ -91,11 +91,11 @@ class Conflict(VoiceoverScene):
 
     def resources(self):
         cards = point_cards([
-            (r"the finding", r"Sachs and Warner: \\ resource exporters \\ in 1971 grew more \\ slowly to 1989", LOSS),
-            (r"the politics", r"rents to fight over, \\ and states that \\ need no taxpayers", CORRUPT),
-            (r"the economics", r"a strong currency \\ crowds out other \\ exports: \ the \\ Dutch disease", FEW),
+            (r"the finding", r"Sachs and Warner: \\ resource exporters \\ in 1971 grew more \\ slowly to 1989", LOSS, "pumpjack"),
+            (r"the politics", r"rents to fight over, \\ and states that \\ need no taxpayers", CORRUPT, "crown"),
+            (r"the economics", r"a strong currency \\ crowds out other \\ exports: \ the \\ Dutch disease", FEW, "barrel"),
             (r"the caveat", r"measured by reserves, \\ not exports, \ the \\ curse weakens; \\ Norway, \ Botswana",
-             GAIN),
+             GAIN, "magnifier"),
         ], width=12.8, cols=4, font_size=18).move_to(DOWN * 0.2)
         head = label(r"the resource curse", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.6)
         tag = published_tag(tables.CONFLICT_47.tag, corner=DR, font_size=11)

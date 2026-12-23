@@ -85,12 +85,12 @@ class Intermission(SoundScene):
             self.play(*[FadeOut(m) for m in (*fills, ax, *grown.values(), year, legend, intro, src, stag,
                                              *[m for m, _, _ in notes_])], run_time=1.0)
             story = point_cards([
-                (r"Play it", r"keep your shells: \\ best for you, \ worst for all", POT),
-                (r"the wedge", r"45 pots, \ not 36: \\ the market can't see Ana's fish", SOCIAL),
-                (r"Pigou", r"tax the damage at the margin; \\ the right smoke isn't zero", GOOD),
-                (r"Coase", r"bargain, \ if bargaining is cheap; \\ rights matter when it isn't", DEMAND),
-                (r"the bees", r"a market for the spillover, \\ running for decades", FISH),
-                (r"public goods", r"add the values up; \\ the lighthouse's harbour", PRIVATE),
+                (r"Play it", r"keep your shells: \\ best for you, \ worst for all", POT, "fish"),
+                (r"the wedge", r"45 pots, \ not 36: \\ the market can't see Ana's fish", SOCIAL, "coal_plant"),
+                (r"Pigou", r"tax the damage at the margin; \\ the right smoke isn't zero", GOOD, "price_tag"),
+                (r"Coase", r"bargain, \ if bargaining is cheap; \\ rights matter when it isn't", DEMAND, "deal"),
+                (r"the bees", r"a market for the spillover, \\ running for decades", FISH, "bee"),
+                (r"public goods", r"add the values up; \\ the lighthouse's harbour", PRIVATE, "lighthouse"),
             ], width=12.6, cols=3, font_size=22).move_to(DOWN * 0.3)
             head = label(r"The story so far", font_size=40).to_edge(UP, buff=0.5)
             self.play(FadeIn(head), LaggedStart(*[FadeIn(c, shift=UP * 0.1) for c in story.cards], lag_ratio=0.6),

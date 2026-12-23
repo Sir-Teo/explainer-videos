@@ -58,13 +58,13 @@ class Frontier(VoiceoverScene):
         head = label(r"what remains open", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.4)
         cards = point_cards([
             (r"foundation models for economic data", r"models pretrained on millions of firms' accounts, \ prices or "
-             r"job histories, \ then tuned to a question, \ as language models are tuned to a task", NET),
+             r"job histories, \ then tuned to a question, \ as language models are tuned to a task", NET, "data_hall"),
             (r"automated structural estimation", r"networks that learn the map from data to a model's parameters "
-             r"by simulation \ (Part 54's amortized estimator), \ for models too slow to estimate otherwise", ALGO),
+             r"by simulation \ (Part 54's amortized estimator), \ for models too slow to estimate otherwise", ALGO, "neural_net"),
             (r"agents in markets", r"pricing, \ bidding and negotiating algorithms that learn from each other: \ "
-             r"what does competition policy owe them?", JUDGE),
+             r"what does competition policy owe them?", JUDGE, "deal"),
             (r"what remains hard", r"the old questions: \ what would have happened, \ and who decided what was "
-             r"measured", HOLD),
+             r"measured", HOLD, "?"),
         ], cols=2, width=12.8, font_size=20).next_to(head, DOWN, buff=0.45)
         with self.voiceover(
             "What remains open? <bookmark mark='a'/> Foundation models for economic data: networks pretrained on "

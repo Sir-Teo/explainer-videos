@@ -45,7 +45,7 @@ class Hook(StatsScene):
         env.move_to(paris.get_bottom() + DOWN * 0.7)
         hc = history_card(1654, r"letters between Paris and Toulouse, \ summer and autumn",
                           r"most of the letters survive; \ in them, probability is invented to settle a "
-                          r"gambler's question", color=S.MUSEUM, width=6.0, font_size=24).move_to([0, -1.9, 0])
+                          r"gambler's question", color=S.MUSEUM, width=6.0, font_size=24, pic="envelope").move_to([0, -1.9, 0])
         tl = timeline(lit=(1654,)).to_edge(UP, buff=0.35)
         with self.voiceover(
             "In the summer of 1654, two Frenchmen began exchanging letters about a gambling problem. "
@@ -109,14 +109,14 @@ class Hook(StatsScene):
     def pacioli(self):
         hc = history_card(1494, r"Luca Pacioli, \ \emph{Summa de arithmetica}",
                           r"divide in proportion to the points won: \ $2 : 1$", color=GREY_B, width=5.6,
-                          font_size=24).move_to([-3.7, -1.2, 0])
+                          font_size=24, pic="coins_up").move_to([-3.7, -1.2, 0])
         split = MathTex(r"64 \times \tfrac23 = 42\tfrac23", r"\qquad", r"64 \times \tfrac13 = 21\tfrac13",
                         font_size=34).move_to([0, 0.5, 0])
         split[0].set_color(PA)
         split[2].set_color(PB)
         tc = history_card(1556, r"Niccol\`o Tartaglia", r"at $1$ to $0$, \ Pacioli gives A \emph{everything}. "
                           r"\ Absurd: \ after one round the game has barely begun.", color=S.RESID, width=5.6,
-                          font_size=24).move_to([3.7, -1.2, 0])
+                          font_size=24, pic="dice").move_to([3.7, -1.2, 0])
         key = label(r"the split must depend on what \emph{could still happen}, \ not on what did", font_size=32,
                     color=S.ACCENT).move_to([0, -3.4, 0])
         with self.voiceover(

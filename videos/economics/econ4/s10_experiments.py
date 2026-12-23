@@ -210,12 +210,12 @@ class Experiments(VoiceoverScene):
     def field(self):
         kinds = point_cards([
             (r"the laboratory", r"markets and games with real money, \\ students as traders: \ Vernon Smith, "
-                                r"Nobel 2002 \ (Part 2)", "#9AA5B8"),
+                                r"Nobel 2002 \ (Part 2)", "#9AA5B8", "flask"),
             (r"field experiments", r"real markets, \ real traders: \\ John List at sports-card shows, \ Part 45",
-             "#F2B84B"),
+             "#F2B84B", "shop"),
             (r"policy trials", r"textbooks, deworming, microcredit: \\ Kremer, Banerjee and Duflo, \ Nobel 2019",
-             LOTTO),
-            (r"A/B tests", r"thousands a day, \ inside online firms: \\ chapter 12", E.ACCENT),
+             LOTTO, "schoolhouse"),
+            (r"A/B tests", r"thousands a day, \ inside online firms: \\ chapter 12", E.ACCENT, "ab"),
         ], width=12.6, cols=2, font_size=22).move_to(UP * 0.35)
         warn = label(r"an experiment answers the question it asked, \ where and when it asked it", font_size=27,
                      color=E.MISS).to_edge(DOWN, buff=0.55)

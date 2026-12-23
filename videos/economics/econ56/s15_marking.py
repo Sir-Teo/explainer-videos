@@ -106,14 +106,14 @@ class Marking(VoiceoverScene):
     def stuck(self):
         cards = point_cards([
             (r"write it down anyway", r"the objective, \ the constraints, \ the Bellman equation: \ they carry "
-             r"marks on their own", MICRO),
+             r"marks on their own", MICRO, "quill"),
             (r"solve a special case", r"two types before a continuum, \ no noise before noise, \ $n = 2$ before $n$",
-             MACRO),
+             MACRO, "puzzle"),
             (r"check units, \ signs, \ limits", r"does the answer have the right units? \ the right sign? \ the "
-             r"right limit as a parameter goes to 0?", METRICS),
+             r"right limit as a parameter goes to 0?", METRICS, "ruler"),
             (r"state what you would need", r"`if the instrument is excluded, \ then \dots': \ an assumption named "
-             r"is half an argument", GAIN),
-            (r"budget the time", r"a 25-mark question gets a quarter of the time; \ move on, \ and come back", EST),
+             r"is half an argument", GAIN, "key"),
+            (r"budget the time", r"a 25-mark question gets a quarter of the time; \ move on, \ and come back", EST, "clock"),
         ], width=12.6, cols=3, font_size=19).move_to(DOWN * 0.2)
         head = label(r"what to do when stuck", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         with self.voiceover(

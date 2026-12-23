@@ -64,10 +64,10 @@ class Frontier(VoiceoverScene):
 
     def open_(self):
         cards = point_cards([
-            (r"research productivity", r"why ideas get harder: \\ fishing out, \ or burden of knowledge?", IDEA),
-            (r"misallocation", r"real, \ or measurement error?", WEDGE),
-            (r"institutions", r"how they change, \\ and how to change them", INST),
-            (r"population and AI", r"who, \ or what, \\ will do the research?", RESEARCH),
+            (r"research productivity", r"why ideas get harder: \\ fishing out, \ or burden of knowledge?", IDEA, "hourglass"),
+            (r"misallocation", r"real, \ or measurement error?", WEDGE, "weights"),
+            (r"institutions", r"how they change, \\ and how to change them", INST, "capitol"),
+            (r"population and AI", r"who, \ or what, \\ will do the research?", RESEARCH, "robot_head"),
         ], width=12.6, cols=2, font_size=23).move_to(DOWN * 0.2)
         head = label(r"open questions", font_size=34, color=E.ACCENT).to_edge(UP, buff=0.6)
         with self.voiceover(

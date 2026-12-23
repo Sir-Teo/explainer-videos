@@ -131,7 +131,7 @@ class Outro(VoiceoverScene):
     def next_part(self):
         hc = history_card(1849, r"Jules Dupuit, \ a French engineer", r"why railway companies left third-class "
                           r"carriages without roofs: \ not to save money, \ but to keep richer passengers paying "
-                          r"for second class", color=E.ACCENT, width=10.4, font_size=24).move_to(UP * 1.2)
+                          r"for second class", color=E.ACCENT, width=10.4, font_size=24, pic="railcar").move_to(UP * 1.2)
         nxt = VGroup(label(r"Next: \ Part 10 \ $\cdot$ \ Act III, Markets", font_size=30, color=GREY_B),
                      label(r"The Price Maker", font_size=46),
                      label(r"what does a seller do when the price is hers to set?", font_size=26, color=E.ACCENT)

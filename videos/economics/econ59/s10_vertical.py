@@ -16,14 +16,14 @@ class Vertical(VoiceoverScene):
     def case(self):
         rows = VGroup(
             history_card(2016, r"AT\&T agrees to buy Time Warner", r"\$85.4 billion: \ the owner of DirecTV buys "
-                         r"CNN, \ TNT, \ HBO and Warner Bros.", color=DEF, width=11.0, font_size=21),
+                         r"CNN, \ TNT, \ HBO and Warner Bros.", color=DEF, width=11.0, font_size=21, pic="tv"),
             history_card(2017, r"the Justice Department sues", r"Time Warner's channels would cost AT\&T's rival "
-                         r"distributors more, \ and their customers would pay", color=GOV, width=11.0, font_size=21),
+                         r"distributors more, \ and their customers would pay", color=GOV, width=11.0, font_size=21, pic="tv"),
             history_card(2018, r"Judge Richard Leon, \ 12 June", r"the government's bargaining model `lacks both "
                          r"reliability and factual credibility': \ the merger may proceed", color=E.ACCENT,
-                         width=11.0, font_size=21),
+                         width=11.0, font_size=21, pic="gavel"),
             history_card(2019, r"the Court of Appeals affirms", r"the theory accepted as economics; \ its "
-                         r"prediction rejected on the evidence", color=GREY_A, width=11.0, font_size=21),
+                         r"prediction rejected on the evidence", color=GREY_A, width=11.0, font_size=21, pic="gavel"),
         ).arrange(DOWN, buff=0.3).move_to(DOWN * 0.1)
         tag = published_tag(r"United States v. AT\&T, 310 F. Supp. 3d 161 (D.D.C. 2018); \ 916 F.3d 1029 (D.C. "
                             r"Cir. 2019)", corner=DL, font_size=12)

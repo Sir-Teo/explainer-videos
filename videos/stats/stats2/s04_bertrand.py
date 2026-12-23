@@ -53,7 +53,7 @@ class Bertrand(StatsScene):
             demo.add(Line(p, q, color=col, stroke_width=2.5))
         hc = history_card(1889, r"Joseph Bertrand, \ \emph{Calcul des probabilit\'es}", r"a chord is drawn at random "
                           r"in a circle. \ What is the probability that it is longer than the side of the inscribed "
-                          r"equilateral triangle?", color=S.MUSEUM, width=5.8, font_size=23).move_to([3.6, 0.6, 0])
+                          r"equilateral triangle?", color=S.MUSEUM, width=5.8, font_size=23, pic=r"$\bigcirc$").move_to([3.6, 0.6, 0])
         with self.voiceover(
             "Galileo had to choose which cases were equally likely. In 1889 Joseph Bertrand showed that sometimes "
             "the choice decides the answer. <bookmark mark='a'/> Take a circle, and draw the equilateral triangle "
@@ -190,7 +190,7 @@ class Bertrand(StatsScene):
         hc = history_card(1973, r"E. T. Jaynes, \ ``The well-posed problem''",
                           r"stationary, isotropic line sampling, \ conditioned on hitting the circle, \ gives "
                           r"method 2: \ $\tfrac12$. \ This specifies an extra sampling model.",
-                          color=S.MUSEUM, width=5.8, font_size=22).move_to([3.5, 1.9, 0])
+                          color=S.MUSEUM, width=5.8, font_size=22, pic=r"$\bigcirc$").move_to([3.5, 1.9, 0])
         take = label(r"on a continuum, \ ``equally likely'' is a \emph{choice of measure}", font_size=32,
                      color=S.ACCENT).move_to([0, -0.15, 0])
         nxt = label(r"next: \ Kolmogorov makes the measure the foundation", font_size=24, color=GREY_B)

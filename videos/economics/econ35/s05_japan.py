@@ -19,7 +19,7 @@ class Japan(VoiceoverScene):
     def history(self):
         hc = history_card(1859, r"the treaty ports", r"after two centuries of near-total isolation, \ and six years "
                           r"after Commodore Perry's warships arrived, \ Japan opens its ports to foreign trade \ under "
-                          r"treaties that cap its tariffs at low rates", color=E.ACCENT, width=11.0, font_size=24)
+                          r"treaties that cap its tariffs at low rates", color=E.ACCENT, width=11.0, font_size=24, pic="ship")
         hc.move_to(UP * 0.6)
         rows = VGroup(
             label(r"why it is a test: \ prices from before trade, \ 1851--53, \ are known", font_size=22,
@@ -148,11 +148,11 @@ class Japan(VoiceoverScene):
         cards = point_cards([
             (r"Japan, \ 1859", rf"opening raised real income \\ by at most \\ "
                                rf"{J['gain_lo']:.0f} to {J['gain_hi']:.0f}\% "
-                               r"of GDP", SILK),
+                               r"of GDP", SILK, "quay_crane"),
             (r"America, \ 1807--09", rf"Jefferson's embargo, \\ closing trade, \\ cost about {J['embargo']:.0f}\% of "
-                                     r"GNP", USA),
+                                     r"GNP", USA, "ship"),
             (r"why so little?", r"the gains depend \\ on how much is traded, \\ and how different \\ the prices were",
-             WHITE),
+             WHITE, "wedge"),
         ], width=12.6, cols=3, font_size=21).move_to(DOWN * 0.1)
         head = label(r"how large are the gains?", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.6)
         tag = published_tag(r"Bernhofen and Brown, \ \emph{AER} 95(1) (2005); \ Irwin, \ \emph{RIE} 13(4) (2005)",

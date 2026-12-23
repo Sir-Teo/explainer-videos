@@ -14,7 +14,7 @@ class Structural(VoiceoverScene):
     def two_kinds(self):
         hc = history_card(1953, r"Jacob Marschak", r"``Economic measurements for policy and prediction'': \ to "
                           r"predict a policy never tried, \ measure what it will not change", color=MODEL,
-                          width=10.0, font_size=24).move_to(UP * 0.4)
+                          width=10.0, font_size=24, pic="compass").move_to(UP * 0.4)
         red = flow_chain(steps=[(r"a history", DATA), (r"a pattern in it", GRID),
                                 (r"a forecast, while the world stays as it was", GRID)],
                          box_w=3.2, box_h=1.0, font_size=19, buff=0.5)

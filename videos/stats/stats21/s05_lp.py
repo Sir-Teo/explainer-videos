@@ -33,7 +33,7 @@ class LinearProgramming(StatsScene):
         hc = history_card(1757, r"Roger Boscovich, \ Rome",
                           r"is the Earth flattened at the poles, \ as Newton said? \ Five measurements of the length of a degree "
                           r"of meridian, \ from Quito to Lapland, \ a historical absolute-error fit with zero-sum signed errors; \ below: modern unconstrained LAD",
-                          color=PATH, width=11.0, font_size=23).move_to([0, 1.0, 0])
+                          color=PATH, width=11.0, font_size=23, pic="world").move_to([0, 1.0, 0])
         rows = fit_rows(VGroup(
             label(r"half a century before least squares (Legendre 1805)", font_size=24),
             label(r"least absolute deviations: \ robust, \ but with no formula", font_size=24, color=RES),

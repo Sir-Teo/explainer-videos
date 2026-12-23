@@ -66,12 +66,12 @@ class Uniform(VoiceoverScene):
 
     def why(self):
         cards = point_cards([
-            (r"managing many prices costs", r"data, \ staff and errors; \ a little profit is lost per store", SHOP),
-            (r"fairness and reputation", r"one price in every town is easy to defend, \ and to advertise", AIR),
+            (r"managing many prices costs", r"data, \ staff and errors; \ a little profit is lost per store", SHOP, "table"),
+            (r"fairness and reputation", r"one price in every town is easy to defend, \ and to advertise", AIR, "star"),
             (r"who pays", r"poorer areas' shoppers are more sensitive to price; \ one price makes them pay more "
-             r"than store-by-store prices would", COST),
+             r"than store-by-store prices would", COST, "cart"),
             (r"a cushion in a crisis", r"prices that do not move with local demand \ do not rise after a local "
-             r"shock either", LEIS),
+             r"shock either", LEIS, "umbrella"),
         ], width=12.6, cols=2, font_size=20).move_to(DOWN * 0.2)
         head = label(r"why one price, \ and who pays for it", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         tag = published_tag(r"DellaVigna and Gentzkow, \ Quarterly Journal of Economics 134(4) (2019)", corner=DL,

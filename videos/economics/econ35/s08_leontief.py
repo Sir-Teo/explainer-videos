@@ -41,13 +41,13 @@ class Leontief(VoiceoverScene):
     def answers(self):
         cards = point_cards([
             (r"skills", r"American workers \\ were more skilled: \\ count human capital, \\ and exports look \\ "
-                        r"skill-intensive", LABOUR),
+                        r"skill-intensive", LABOUR, "mortarboard"),
             (r"land and resources", r"many imports \\ were minerals \\ and crops that need \\ what America lacked",
-             LAND),
+             LAND, "field"),
             (r"technology", r"Leontief's own answer: \\ American labour \\ was more productive, \\ so effectively "
-                            r"\\ abundant", ISLAND),
+                            r"\\ abundant", ISLAND, "gear"),
             (r"the wrong test", r"Leamer (1980): \\ with unbalanced trade, \\ compare production \\ with consumption; "
-                                r"\\ then America is \\ capital-abundant", CAPITAL),
+                                r"\\ then America is \\ capital-abundant", CAPITAL, "!ruler"),
         ], width=12.8, cols=4, font_size=19).move_to(DOWN * 0.1)
         head = label(r"a paradox with four answers", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.6)
         tag = published_tag(r"Leontief (1953, 1956); \ Leamer, \ \emph{JPE} 88(3) (1980)", corner=DR, font_size=12)

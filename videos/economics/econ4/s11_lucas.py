@@ -139,7 +139,7 @@ class Lucas(VoiceoverScene):
         t = tables.LUCAS_1976.data
         who = history_card(r"1976", r"Robert Lucas, ``Econometric Policy Evaluation: A Critique''",
                            r"the Carnegie-Rochester conference; Nobel prize, 1995", color=E.ACCENT, width=7.4,
-                           font_size=24)
+                           font_size=24, pic="trophy")
         who.to_edge(UP, buff=0.45)
         q = quote_card(t["quote"], r"Lucas (1976), p.\ 41", width=11.8, font_size=27, color=E.ACCENT)
         q.next_to(who, DOWN, buff=0.35)

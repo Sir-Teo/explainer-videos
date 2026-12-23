@@ -96,10 +96,10 @@ class Practice(VoiceoverScene):
 
     def who(self):
         cards = point_cards([
-            (r"central banks", r"flows, \ tightness, \\ the natural rate", TIGHT),
-            (r"employment services", r"benefits, \ job centres, \\ training", BENEFIT),
-            (r"platforms", r"ranking, \ recommending, \\ pricing labour", MATCH),
-            (r"employers and HR", r"vacancy costs, \\ retention, \ pay ladders", JOB),
+            (r"central banks", r"flows, \ tightness, \\ the natural rate", TIGHT, "bank_building"),
+            (r"employment services", r"benefits, \ job centres, \\ training", BENEFIT, "clipboard"),
+            (r"platforms", r"ranking, \ recommending, \\ pricing labour", MATCH, "web_page"),
+            (r"employers and HR", r"vacancy costs, \\ retention, \ pay ladders", JOB, "briefcase"),
         ], width=12.0, cols=2, font_size=22).move_to(DOWN * 0.2)
         head = label(r"who uses this", font_size=34, color=E.ACCENT).to_edge(UP, buff=0.6)
         with self.voiceover(

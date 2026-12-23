@@ -75,10 +75,10 @@ class Practice(VoiceoverScene):
 
     def today(self):
         cards = point_cards([
-            (r"the UN", r"world population to peak near \\ 10.3 billion in the mid-2080s", POP),
-            (r"already past peak", r"63 countries, \ including China, \\ Germany, \ Japan, \ Russia", DEATH),
-            (r"pensions and budgets", r"projections fifty years out \\ drive public finance", WAGE),
-            (r"climate models", r"population and income paths \\ are their inputs: \ part 48", TECH),
+            (r"the UN", r"world population to peak near \\ 10.3 billion in the mid-2080s", POP, "world"),
+            (r"already past peak", r"63 countries, \ including China, \\ Germany, \ Japan, \ Russia", DEATH, "decay"),
+            (r"pensions and budgets", r"projections fifty years out \\ drive public finance", WAGE, "calculator"),
+            (r"climate models", r"population and income paths \\ are their inputs: \ part 48", TECH, "thermometer"),
         ], width=12.6, cols=2, font_size=22).move_to(DOWN * 0.2)
         head = label(r"forecasting the long run today", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         foot = label(r"the transition, \ not the bomb, \ is now the central forecast", font_size=23,

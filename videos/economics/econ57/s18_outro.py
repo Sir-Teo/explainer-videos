@@ -129,7 +129,7 @@ class Outro(VoiceoverScene):
     def next_part(self):
         hc = history_card(1936, r"the Flood Control Act", r"projects worth building `if the benefits to whomsoever "
                           r"they may accrue are in excess of the estimated costs'", color=E.ACCENT, width=10.4,
-                          font_size=23)
+                          font_size=23, pic="dam")
         nxt = VGroup(label(r"Next: \ Part 58 \ $\cdot$ \ Act XI, \ Economics at Work", font_size=30, color=GREY_B),
                      label(r"Scoring the Bill", font_size=46),
                      label(r"is this project, \ or this law, \ worth it?", font_size=24, color=E.ACCENT)).arrange(

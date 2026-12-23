@@ -32,7 +32,7 @@ class Outro(StatsScene):
                           r"An intelligible model of the risk of death from pneumonia, \ built on 14,199 patients, \ learns "
                           r"that asthma \emph{lowers} the risk. \ It is right about the data: \ asthmatics with pneumonia went "
                           r"straight to intensive care, \ and their aggressive treatment saved them", color=MISSC, width=11.4,
-                          font_size=22).move_to([0, 0.8, 0])
+                          font_size=22, pic="stethoscope").move_to([0, 0.8, 0])
         rows = fit_rows(VGroup(
             label(r"used to decide who can go home, \ it would have sent the asthmatics home", font_size=24, color=MISSC),
             label(r"a perfect predictor of what happened \ $\neq$ \ a guide to what to do", font_size=24, color=CALC),

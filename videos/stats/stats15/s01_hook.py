@@ -20,7 +20,7 @@ class Hook(StatsScene):
         hc = history_card(1763, r"Thomas Bayes \ (d.~1761), \ communicated by Richard Price",
                           r"``An Essay towards solving a Problem in the Doctrine of Chances'', \ \emph{Philosophical Transactions}: \ "
                           r"given how often an event has happened and failed, \ the chance that its probability lies between any two "
-                          r"limits", color=PRIOR, width=10.4, font_size=24).move_to([0, 1.0, 0])
+                          r"limits", color=PRIOR, width=10.4, font_size=24, pic="envelope").move_to([0, 1.0, 0])
         rows = fit_rows(VGroup(
             label(r"a Presbyterian minister in Tunbridge Wells, \ and an amateur mathematician", font_size=24),
             label(r"the essay was found among his papers, \ and published two years after his death", font_size=24, color=GREY_A),
@@ -127,7 +127,7 @@ class Hook(StatsScene):
         d = load("laplace")
         pb = museum.PARIS_BIRTHS
         hc = history_card(1774, r"Pierre-Simon Laplace", r"discovers the same idea independently, \ and makes it a tool: \ "
-                          r"``the probability of causes from events''", color=S.ALT, width=9.6, font_size=22).move_to([0, 2.1, 0])
+                          r"``the probability of causes from events''", color=S.ALT, width=9.6, font_size=22, pic="sun").move_to([0, 2.1, 0])
         rows = [
             cmath(r"\text{Paris, 1745--1770}", r":", rf"{pb['boys']:,}\ \text{{boys}},\ \ {pb['girls']:,}\ \text{{girls}}", font_size=30),
             cmath(r"\pi(p \mid \text{data})", r"=", rf"\text{{Beta}}({d['a']:,},\ {d['b']:,})", font_size=30),

@@ -64,14 +64,36 @@ def theorem_card(name: str, statement, who: str = "", color=None, width: float =
     return _card(head, _body(statement, width - 0.8, font_size), color, width)
 
 
-def history_card(year, who: str, what: str, color=None, width: float = 5.2, font_size=22) -> VGroup:
-    """A moment in the field's history: the year large, who, and what happened."""
+def history_card(year, who: str, what: str, color=None, width: float = 5.2, font_size=22, pic=None) -> VGroup:
+    """A moment in the field's history: the year large, who, and what happened.  ``pic`` is a drawing of what it was
+    about (a name ``card_picture`` knows, or a mobject): at the right of a wide card, beside the year on a narrow one;
+    lines that would run under it are set narrower."""
     color = color or C.HUMAN
+    wide = width >= 8
+    art, room = None, width - 0.8
+    if pic is not None:
+        from explainer.psychology.viz import card_picture, shrink_to
+
+        art = shrink_to(card_picture(pic) if isinstance(pic, str) else pic, *((1.9, 1.3) if wide else (1.15, 0.8)))
+        room -= art.width + 0.25
+
+    def words(text, size, col, beside=True):
+        t = wrapped_label(text, width - 0.8, size, col)
+        return wrapped_label(text, room, size, col) if art is not None and beside and t.width > room else t
+
     yr = label(str(year), font_size=font_size + 18, color=color)
-    w = wrapped_label(who, width - 0.8, font_size, WHITE)
-    head = VGroup(yr, w).arrange(DOWN, aligned_edge=LEFT, buff=0.06)
-    body = _body(what, width - 0.8, font_size - 2, GREY_A) if what else VectorizedPoint()
-    return _card(head, body, color, width)
+    if art is not None and yr.width > room:
+        yr.width = room
+    head = VGroup(yr, words(who, font_size, WHITE)).arrange(DOWN, aligned_edge=LEFT, buff=0.06)
+    body = words(what, font_size - 2, GREY_A, wide) if isinstance(what, str) and what else _body(what, width - 0.8, font_size - 2, GREY_A) if what else VectorizedPoint()
+    g = _card(head, body, color, width)
+    if art is not None:
+        if art.height > g.box.height - 0.25:
+            shrink_to(art, 9, g.box.height - 0.25)
+        art.move_to([g.box.get_right()[0] - 0.22 - art.width / 2, g.box.get_y() if wide else max(g.box.get_top()[1] - 0.16 - art.height / 2, g.box.get_y()), 0])
+        g.add(art)
+        g.picture = art
+    return g
 
 
 def pause_card(question: str, color=None, width: float = 8.0, font_size=28) -> VGroup:

@@ -13,12 +13,12 @@ class Frontier(VoiceoverScene):
     def record(self):
         cards = point_cards([
             (r"living meta-analyses", r"each new estimate added as it is published, \ with its design and its "
-             r"standard error, \ corrected for selection", TRUE),
+             r"standard error, \ corrected for selection", TRUE, "repeat"),
             (r"replication as routine", r"institutes and journals that reproduce papers at scale, \ and publish "
-             r"what fails", FIRST),
+             r"what fails", FIRST, "folder"),
             (r"machine-readable results", r"estimates stored as data, \ not only as prose: \ ready to be "
-             r"pooled, \ checked and reused", PUB),
-            (r"forecasts on file", r"predictions written down before results, \ scored after them", STATE),
+             r"pooled, \ checked and reused", PUB, "table"),
+            (r"forecasts on file", r"predictions written down before results, \ scored after them", STATE, "crystal"),
         ], width=12.6, cols=2, font_size=19).move_to(DOWN * 0.2)
         head = label(r"a cumulative record", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         with self.voiceover(

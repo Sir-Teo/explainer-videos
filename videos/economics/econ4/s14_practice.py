@@ -18,17 +18,17 @@ class Practice(VoiceoverScene):
         head[1].next_to(head[0], DOWN, buff=0.2)
         items = [
             (r"evaluation firms", r"MDRC was founded in 1974 to run Supported Work; \ it and others still run "
-                                  r"the government's trials", EXP),
+                                  r"the government's trials", EXP, "briefcase"),
             (r"development labs", r"J-PAL and Innovations for Poverty Action: \ hundreds of field trials, \ in "
-                                  r"dozens of countries", "#7BD88F"),
+                                  r"dozens of countries", "#7BD88F", "flask"),
             (r"government units", r"evaluation offices and ``what works'' centres: \ is the programme worth "
-                                  r"its budget?", E.GOVERNMENT),
+                                  r"its budget?", E.GOVERNMENT, "capitol"),
             (r"experimentation teams", r"at online firms: \ thousands of A/B tests a year, \ with platforms "
-                                       r"that warn against peeking", E.ACCENT),
+                                       r"that warn against peeking", E.ACCENT, "ab"),
             (r"expert witnesses", r"in discrimination, antitrust and damages cases: \ a regression, \ "
-                                  r"cross-examined \ (Part 59)", E.OUGHT),
+                                  r"cross-examined \ (Part 59)", E.OUGHT, "gavel"),
             (r"central bank researchers", r"identifying the effect of an interest-rate change \ when every change "
-                                          r"is a choice \ (Part 55)", E.WORLD),
+                                          r"is a choice \ (Part 55)", E.WORLD, "bank_building"),
         ]
         pc = point_cards(items, width=12.8, cols=2, font_size=23).move_to(DOWN * 0.55)
         with self.voiceover(

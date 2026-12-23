@@ -30,7 +30,7 @@ class Design(VoiceoverScene):
                             corner=DR, font_size=12)
         hc = history_card(2016, r"Dirk Bergemann and Stephen Morris", r"``Bayes correlated equilibrium and the "
                           r"comparison of information structures in games''", color=SENDER, width=10.0,
-                          font_size=24).move_to(UP * 0.4)
+                          font_size=24, pic="envelope").move_to(UP * 0.4)
         with self.voiceover(
             "Now the audience is not one judge but several people whose choices affect each other: depositors in "
             "a bank, buyers of a new asset, investors in a project. Dirk Bergemann and Stephen Morris built the "

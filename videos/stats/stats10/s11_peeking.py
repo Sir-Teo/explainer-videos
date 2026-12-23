@@ -113,10 +113,10 @@ class Peeking(StatsScene):
 
     def history(self):
         h1 = history_card(1945, r"Abraham Wald, \ US wartime research", r"the sequential probability ratio test: \ look as often as you "
-                          r"like, \ with boundaries designed for it", color=ALTC, width=6.0, font_size=22).move_to([-3.3, 1.0, 0])
+                          r"like, \ with boundaries designed for it", color=ALTC, width=6.0, font_size=22, pic="hourglass").move_to([-3.3, 1.0, 0])
         h2 = history_card(1969, r"P. Armitage, \ C. McPherson \& B. Rowe, \ \emph{JRSS A}", r"``Repeated significance tests on "
                           r"accumulating data'': \ the false-positive rate of naive peeking, \ computed", color=ALTC, width=6.0,
-                          font_size=22).move_to([3.3, 1.0, 0])
+                          font_size=22, pic="repeat").move_to([3.3, 1.0, 0])
         rows = fit_rows(VGroup(
             label(r"group-sequential trials: \ Pocock (1977), \ O'Brien \& Fleming (1979): \ a few planned looks, \ stricter boundaries",
                   font_size=24, color=GREY_A),

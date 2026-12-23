@@ -61,12 +61,12 @@ class Judgment(VoiceoverScene):
     def scenarios(self):
         cards = point_cards([
             (r"judgment", r"forecasters adjust models by hand: \ for strikes, \ storms, \ a pandemic, \ or news the "
-             r"model has never seen; \ the adjustment should be written down and scored too", GB),
+             r"model has never seen; \ the adjustment should be written down and scored too", GB, "quill"),
             (r"scenarios", r"not one forecast but a few coherent stories: \ what if oil doubles, \ what if credit "
-             r"tightens; \ each with its policy", SPF),
+             r"tightens; \ each with its policy", SPF, "two_paths"),
             (r"the Bernanke review, \ 2024", r"asked to review the Bank of England's forecasting, \ Ben Bernanke "
              r"made twelve recommendations: \ modernize the models and data, \ publish alternative scenarios, \ and "
-             r"drop the fan chart", E.ACCENT),
+             r"drop the fan chart", E.ACCENT, "two_docs"),
         ], width=12.6, cols=3, font_size=19).move_to(DOWN * 0.1)
         tag = published_tag(r"Bernanke, \ `Forecasting for monetary policy making and communication at the Bank "
                             r"of England: \ a review' (April 2024)", corner=DR, font_size=11)

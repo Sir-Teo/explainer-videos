@@ -133,7 +133,7 @@ class Outro(VoiceoverScene):
     def next_part(self):
         hc = history_card(2012, r"Mario Draghi", r"in London, \ with the euro under attack, \ he adds a sentence: \ "
                           r"the ECB will do whatever it takes, \ ``and believe me, \ it will be enough''",
-                          color=E.ACCENT, width=10.4, font_size=24)
+                          color=E.ACCENT, width=10.4, font_size=24, pic="microphone")
         nxt = VGroup(label(r"Next: \ Part 31 \ $\cdot$ \ Act VI, \ Money and the Cycle", font_size=30, color=GREY_B),
                      label(r"The Central Bank", font_size=46),
                      label(r"what does a central bank actually do, \ and how do we know what it achieves?",

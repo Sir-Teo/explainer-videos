@@ -133,7 +133,7 @@ class Outro(VoiceoverScene):
     def next_part(self):
         hc = history_card(1978, r"Xiaogang, \ Anhui", r"eighteen farmers put their thumbprints on a secret contract: \\ "
                           r"divide the commune's land, \ and keep what each household grows above the quota",
-                          color=E.ACCENT, width=10.4, font_size=24).move_to(UP * 1.2)
+                          color=E.ACCENT, width=10.4, font_size=24, pic="wheat").move_to(UP * 1.2)
         nxt = VGroup(label(r"Next: \ Part 14 \ $\cdot$ \ Act IV, \ Failure and Design", font_size=30, color=GREY_B),
                      label(r"Incentives", font_size=46),
                      label(r"how do you get someone to work for you \ when you can't see what they do?", font_size=26,

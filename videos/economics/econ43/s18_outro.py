@@ -136,7 +136,7 @@ class Outro(VoiceoverScene):
     def next_part(self):
         hc = history_card(1987, r"John Rust", r"recovers, \ from a decade of a bus superintendent's decisions about "
                           r"when to rebuild engines, \ what the superintendent must have believed a breakdown costs",
-                          color=E.ACCENT, width=10.4, font_size=24)
+                          color=E.ACCENT, width=10.4, font_size=24, pic="bus")
         nxt = VGroup(label(r"Next: \ Part 44 \ $\cdot$ \ Act IX, \ The Fields", font_size=30, color=GREY_B),
                      label(r"Dynamics, \ Platforms and Antitrust", font_size=46),
                      label(r"how do firms compete over time, \ and what is different when the product is a network?",

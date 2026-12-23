@@ -75,17 +75,17 @@ class Intermission(SoundScene):
             O = C["options"]
             story = point_cards([
                 (r"twenty-six minutes", rf"surge off: \ about {100 * N['off']['rate_peak']:.0f}\% of requests "
-                 r"filled at the peak; \ surge on: \ all of them", SURGE),
+                 r"filled at the peak; \ surge on: \ all of them", SURGE, "clock"),
                 (r"Play it", rf"the platform's best commission: \ {100 * C['best_c']:.0f}\%, \ "
-                 rf"\${O['0.3']['platform']:.0f} an hour at 30\%; \ riders and drivers lose far more", PLAT),
+                 rf"\${O['0.3']['platform']:.0f} an hour at 30\%; \ riders and drivers lose far more", PLAT, "controller"),
                 (r"surge's surplus", rf"\${S['cs_per_dollar']:.2f} of consumer surplus per dollar on the Island; \ "
-                 r"about \$1.60 for UberX", RIDER),
+                 r"about \$1.60 for UberX", RIDER, "coins_up"),
                 (r"ranking", rf"position alone: \ the top slot gets {Rk['top_vs_fifth']:.1f} times the fifth's "
-                 r"attention; \ a sponsored top slot costs clicks", SELL),
+                 r"attention; \ a sponsored top slot costs clicks", SELL, "cursor"),
                 (r"reputation", rf"percent positive, \ median {100 * R['pp_median']:.0f}\%; \ counting silence "
-                 r"tracks quality better", DRIVER),
+                 r"tracks quality better", DRIVER, "star"),
                 (r"advertising", rf"the dashboard: \ +{100 * A['attributed_roi']:,.0f}\%; \ the truth: \ "
-                 rf"{100 * A['true_roi']:.0f}\%".replace(",", "{,}").replace("-", "{-}"), AD),
+                 rf"{100 * A['true_roi']:.0f}\%".replace(",", "{,}").replace("-", "{-}"), AD, "megaphone"),
             ], width=12.6, cols=3, font_size=19).move_to(DOWN * 0.3)
             head = label(r"The story so far", font_size=40).to_edge(UP, buff=0.5)
             self.play(FadeIn(head), LaggedStart(*[FadeIn(c, shift=UP * 0.1) for c in story.cards], lag_ratio=0.6),

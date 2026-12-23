@@ -56,7 +56,7 @@ class Deadweight(VoiceoverScene):
 
     def harberger(self):
         hc = history_card(1954, r"Arnold Harberger", r"``Monopoly and Resource Allocation'': \ add up the triangles "
-                          r"for American manufacturing", color=DWL, width=11.0, font_size=24).to_edge(UP, buff=0.6)
+                          r"for American manufacturing", color=DWL, width=11.0, font_size=24, pic="wedge").to_edge(UP, buff=0.6)
         rows = VGroup(
             label(r"profit rates by industry, \ above the average, \ as markups; \ an elasticity of demand of 1",
                   font_size=24),
@@ -88,7 +88,7 @@ class Deadweight(VoiceoverScene):
         m = load("monopoly")
         hc = history_card(1975, r"Richard Posner", r"``The Social Costs of Monopoly and Regulation'': \ the profit "
                           r"is a prize, \ and the competition to win it uses up resources", color=PROFIT, width=11.0,
-                          font_size=24).to_edge(UP, buff=0.6)
+                          font_size=24, pic="trophy").to_edge(UP, buff=0.6)
         rows = VGroup(
             label(r"licences, \ lobbying, \ lawyers, \ advertising to deter rivals: \ rent-seeking", font_size=25),
             label(r"if firms compete for the monopoly until the prize is spent, \\ the whole profit rectangle is "

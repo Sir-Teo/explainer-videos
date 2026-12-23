@@ -17,17 +17,17 @@ class Practice(VoiceoverScene):
         head[1].next_to(head[0], DOWN, buff=0.2)
         items = [
             (r"national accountants", r"at statistical agencies: \ they assemble GDP from surveys, tax records and "
-             r"the census of businesses, \ and revise it", E.ACCENT),
+             r"the census of businesses, \ and revise it", E.ACCENT, "table"),
             (r"price statisticians", r"they choose the basket, \ the shops and the quality adjustments, \ and "
-             r"defend them to Congress", FISHER),
+             r"defend them to Congress", FISHER, "cart"),
             (r"survey methodologists", r"they design the samples behind the unemployment rate, \ and repair them "
-             r"when people stop answering", E.HOUSEHOLDS),
+             r"when people stop answering", E.HOUSEHOLDS, "clipboard"),
             (r"nowcasters", r"at central banks and banks: \ they estimate this quarter's GDP before it is "
-             r"published, \ from whatever arrives first", E.PRED),
+             r"published, \ from whatever arrives first", E.PRED, "radar"),
             (r"country economists", r"at the IMF and the World Bank: \ they check whether a country's numbers add "
-             r"up \ before lending to it", E.WORLD),
+             r"up \ before lending to it", E.WORLD, "world"),
             (r"data scientists", r"at card networks, payroll firms and satellite companies: \ they sell faster, \ "
-             r"rougher readings of the same economy", E.AGORA),
+             r"rougher readings of the same economy", E.AGORA, "laptop"),
         ]
         pc = point_cards(items, width=12.8, cols=2, font_size=24).move_to(DOWN * 0.55)
         with self.voiceover(

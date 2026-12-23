@@ -84,7 +84,7 @@ class Hook(VoiceoverScene):
         legend.move_to(ax.ax.c2p(1902, np.log10(330)), aligned_edge=LEFT)
         hc = history_card(r"1927--28", r"Charles Cobb, \ mathematics, \ Amherst", r"Douglas asks his friend for a "
                           r"function that would measure the effect of each factor", color=E.ACCENT, width=5.2,
-                          font_size=21).to_edge(RIGHT, buff=0.4).to_edge(UP, buff=0.5)
+                          font_size=21, pic="$f(x)$").to_edge(RIGHT, buff=0.4).to_edge(UP, buff=0.5)
         eq = MathTex(rf"P' = {d['A']:.2f}\, L^{{3/4}}\, C^{{1/4}}", font_size=46, color=OUT).next_to(hc, DOWN,
                                                                                                  buff=0.45)
         notes = VGroup(
@@ -157,7 +157,7 @@ class Hook(VoiceoverScene):
     def coase(self):
         hc = history_card(1937, r"Ronald Coase, \ twenty-six, \ London", r"``The Nature of the Firm'', \ "
                           r"\emph{Economica}: \ if the price system coordinates so well, \ why is so much of the "
-                          r"economy run by command?", color=FIRM, width=10.4, font_size=25).move_to(UP * 1.6)
+                          r"economy run by command?", color=FIRM, width=10.4, font_size=25, pic="factory").move_to(UP * 1.6)
         q = quote_card(r"islands of conscious power in this ocean of unconscious co-operation like lumps of butter "
                        r"coagulating in a pail of buttermilk", r"D.\ H.\ Robertson, as quoted by Coase (1937), "
                        r"p.\ 388", width=10.4, font_size=24, color=FIRM).next_to(hc, DOWN, buff=0.45)

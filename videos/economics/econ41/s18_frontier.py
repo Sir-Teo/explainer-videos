@@ -15,10 +15,10 @@ class Frontier(VoiceoverScene):
         F = tables.FRONTIER41.data
         cards = point_cards([
             (r"migration", rf"footballers in 14 leagues: \\ foreign players' \\ elasticity about {F['foreign']:g}, \\ "
-                           rf"domestic {F['domestic']:g}", WORKER),
+                           rf"domestic {F['domestic']:g}", WORKER, "soccer_ball"),
             (r"bargaining", r"if top pay partly \\ reflects bargaining, \\ not output, \ the best \\ top rate is "
-                            r"higher", TOP),
-            (r"behaviour", r"salience, \ inattention, \\ tax morale: \ taxes \\ people misperceive", RATE),
+                            r"higher", TOP, "deal"),
+            (r"behaviour", r"salience, \ inattention, \\ tax morale: \ taxes \\ people misperceive", RATE, "eye_crossed"),
         ], width=12.6, cols=3, font_size=19).move_to(DOWN * 0.2)
         head = label(r"open questions", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         tag = published_tag(tables.FRONTIER41.tag + r"; \ " + tables.DIAMOND_SAEZ_2011.tag, corner=DR, font_size=10)

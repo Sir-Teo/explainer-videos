@@ -31,7 +31,7 @@ class LifeCycle(VoiceoverScene):
         tag = published_tag(r"Gourinchas and Parker, \ Econometrica 70(1) (2002)", corner=DR, font_size=12)
         hc = history_card(2002, r"Pierre-Olivier Gourinchas and Jonathan Parker", r"``Consumption over the life "
                           r"cycle'': \ patience and caution, \ estimated from the shape of spending by age",
-                          color=EST, width=10.0, font_size=24).move_to(UP * 0.4)
+                          color=EST, width=10.0, font_size=24, pic="hourglass").move_to(UP * 0.4)
         with self.voiceover(
             "Now a full example, done the way Pierre-Olivier Gourinchas and Jonathan Parker did it for American "
             "households in 2002, but on the Island, where we planted the answer. <bookmark mark='a'/> The household "

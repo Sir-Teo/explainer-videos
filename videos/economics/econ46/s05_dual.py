@@ -144,10 +144,10 @@ class Dual(VoiceoverScene):
     def why(self):
         Tg = tables.DUAL_46.data
         cards = point_cards([
-            (r"the raw gap", rf"about {Tg['raw']} in national \\ accounts, \ more \\ in poor countries", FARM),
-            (r"measurement", r"hours, \ schooling, \\ living costs, \\ farm output \\ missed by surveys", HOLD),
-            (r"what remains", rf"about {Tg['adjusted']} after all \\ adjustments", POOR),
-            (r"why?", r"who chooses to move, \\ or barriers to moving: \\ Part 37's cities", TOWN),
+            (r"the raw gap", rf"about {Tg['raw']} in national \\ accounts, \ more \\ in poor countries", FARM, "bars_two"),
+            (r"measurement", r"hours, \ schooling, \\ living costs, \\ farm output \\ missed by surveys", HOLD, "ruler"),
+            (r"what remains", rf"about {Tg['adjusted']} after all \\ adjustments", POOR, "wedge"),
+            (r"why?", r"who chooses to move, \\ or barriers to moving: \\ Part 37's cities", TOWN, "?"),
         ], width=12.8, cols=4, font_size=18).move_to(DOWN * 0.2)
         head = label(r"Gollin, \ Lagakos and Waugh, \ 2014", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.6)
         tag = published_tag(tables.DUAL_46.tag, corner=DR, font_size=11)

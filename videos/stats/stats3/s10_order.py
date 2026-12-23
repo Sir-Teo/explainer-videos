@@ -146,7 +146,7 @@ class Order(StatsScene, TreeMixin):
         hc = history_card(1943, r"Allied statisticians, \ the German tank problem", r"estimate production from the "
                           r"serial numbers on captured tanks; \ after the war, the estimates proved far closer to the "
                           r"German records than intelligence reports (Ruggles \& Brodie, 1947)", color=S.MUSEUM,
-                          width=6.4, font_size=22).move_to([-3.2, 2.2, 0])
+                          width=6.4, font_size=22, pic="army_tank").move_to([-3.2, 2.2, 0])
         line = NumberLine(x_range=[0, 320, 40], length=12, include_numbers=False, color=GREY_C).move_to([0, -0.2, 0])
         tk = VGroup(*[MathTex(str(v), font_size=20, color=GREY_B).next_to(line.n2p(v), DOWN, buff=0.12)
                       for v in range(0, 321, 80)])

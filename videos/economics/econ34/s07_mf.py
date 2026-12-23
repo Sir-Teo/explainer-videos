@@ -40,14 +40,14 @@ class MF(VoiceoverScene):
         cards = point_cards([
             (r"floating: \ spend more", rf"the rate would rise; \ capital flows in; \\ the currency rises "
                                          rf"({fl['fiscal']['e']:+.1f}); \\ net exports fall: \ output "
-                                         rf"{fl['fiscal']['y']:+.1f}", CRISIS),
+                                         rf"{fl['fiscal']['y']:+.1f}", CRISIS, "sailboat"),
             (r"floating: \ print more", rf"the rate would fall; \ capital flows out; \\ the currency falls "
                                          rf"({fl['money']['e']:+.1f}); \\ net exports rise: \ output "
-                                         rf"{fl['money']['y']:+.1f}", CALM),
+                                         rf"{fl['money']['y']:+.1f}", CALM, "note_bill"),
             (r"fixed: \ spend more", rf"the bank must supply money \\ to hold the rate: \\ output "
-                                      rf"{fx['fiscal']['y']:+.1f}, \ the full multiplier", CALM),
+                                      rf"{fx['fiscal']['y']:+.1f}, \ the full multiplier", CALM, "safe"),
             (r"fixed: \ print more", r"the new money buys foreign assets \\ from the bank's reserves \\ and leaves: \ "
-                                      r"output $+0.0$", CRISIS),
+                                      r"output $+0.0$", CRISIS, "swap"),
         ], width=12.4, cols=2, font_size=21).move_to(DOWN * 0.2)
         head = label(r"a unit of policy, \ in a small open economy \ (the Island's numbers)", font_size=24,
                      color=E.ACCENT).to_edge(UP, buff=0.4)

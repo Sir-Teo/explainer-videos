@@ -48,13 +48,13 @@ class Capital(VoiceoverScene):
     def debate(self):
         cards = point_cards([
             (r"Atkinson and Stiglitz", r"with a good income \\ tax and separable \\ tastes, \ do not tax \\ saving "
-                                       r"either", TOP),
+                                       r"either", TOP, "bank_building"),
             (r"Chamley and Judd", r"in an infinite-horizon \\ economy, \ the optimal \\ long-run tax on \\ capital is "
-                                  r"zero", RATE),
+                                  r"zero", RATE, "hourglass"),
             (r"Straub and Werning", r"in Judd's own model \\ the long-run tax is \\ positive when the \\ elasticity of "
-                                    r"\\ substitution is below one", GAIN),
+                                    r"\\ substitution is below one", GAIN, "two_docs"),
             (r"what remains", r"returns differ across \\ people; \ inheritances; \\ rents: \ reasons to \\ tax capital "
-                              r"after all", WORKER),
+                              r"after all", WORKER, "family"),
         ], width=12.8, cols=4, font_size=18).move_to(DOWN * 0.1)
         head = label(r"the case against taxing capital, \ and its unravelling", font_size=28,
                      color=E.ACCENT).to_edge(UP, buff=0.6)

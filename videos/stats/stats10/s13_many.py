@@ -137,7 +137,7 @@ class Many(StatsScene):
     def salmon(self):
         hc = history_card(2009, r"C. Bennett, \ A. Baird, \ M. Miller \& G. Wolford", r"a dead Atlantic salmon in an fMRI scanner, \ ``shown'' "
                           r"photographs of people in social situations: \ uncorrected, \ a cluster of voxels in its brain ``responds''",
-                          color=REJ, width=9.4, font_size=24).move_to([0, 1.0, 0])
+                          color=REJ, width=9.4, font_size=24, pic="dead_fish").move_to([0, 1.0, 0])
         rows = fit_rows(VGroup(
             label(r"a brain scan runs a test at each of over 100,000 voxels", font_size=24),
             label(r"with correction for multiple comparisons, \ the salmon's activity disappears", font_size=26, color=OBS),

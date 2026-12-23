@@ -77,14 +77,14 @@ class Gig(VoiceoverScene):
     def findings(self):
         cards = point_cards([
             (r"the value of flexibility", r"Chen, \ Chevalier, \ Rossi and Oehlsen: \ drivers' hour-by-hour "
-             r"choices imply they earn more than twice the surplus of less flexible arrangements", GAIN),
+             r"choices imply they earn more than twice the surplus of less flexible arrangements", GAIN, "clock"),
             (r"who drives", r"most drive part time, \ around other work and family; \ the hours move with the pay",
-             DRIVER),
+             DRIVER, "car"),
             (r"the pay gap without a pay formula", r"Cook, \ Diamond, \ Hall, \ List and Oyer: \ among over a "
              r"million drivers, \ men earned about 7\% more an hour, \ from experience, \ where they drove and "
-             r"how fast", RIDER),
+             r"how fast", RIDER, "clipboard"),
             (r"what flexibility costs", r"no minimum for waiting time, \ no sick pay, \ no pension: \ the risk "
-             r"sits with the driver", SURGE),
+             r"sits with the driver", SURGE, "!shield_check"),
         ], width=12.6, cols=2, font_size=20).move_to(DOWN * 0.2)
         head = label(r"what the drivers' data show", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         tag = published_tag(r"Chen, \ Chevalier, \ Rossi and Oehlsen, \ Journal of Political Economy 127(6) "
@@ -111,11 +111,11 @@ class Gig(VoiceoverScene):
     def law(self):
         rows = VGroup(
             history_card(2019, r"California's AB5", r"a test that treats most such workers as employees", color=SURGE,
-                         width=11.4, font_size=21),
+                         width=11.4, font_size=21, pic="clipboard"),
             history_card(2020, r"California's Proposition 22", r"voters exempt app-based drivers, \ with an earnings "
-                         r"floor and some benefits", color=DRIVER, width=11.4, font_size=21),
+                         r"floor and some benefits", color=DRIVER, width=11.4, font_size=21, pic="ballot"),
             history_card(2021, r"Uber v Aslam, \ UK Supreme Court", r"drivers are workers, \ entitled to the minimum "
-                         r"wage and holiday pay", color=RIDER, width=11.4, font_size=21),
+                         r"wage and holiday pay", color=RIDER, width=11.4, font_size=21, pic="gavel"),
         ).arrange(DOWN, buff=0.3).move_to(UP * 0.4)
         foot = label(r"the economist's question: \ what do employee status's protections cost in flexibility, \ and "
                      r"who pays?", font_size=21, color=E.ACCENT).next_to(rows, DOWN, buff=0.45)

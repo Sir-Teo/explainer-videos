@@ -15,11 +15,11 @@ class Instruments(VoiceoverScene):
     def sources(self):
         cards = point_cards([
             (r"narrative", r"read the central bank's own records; \ keep the part of each decision its forecasts "
-             r"cannot explain \ (Romer and Romer, \ Part 31)", EST),
+             r"cannot explain \ (Romer and Romer, \ Part 31)", EST, "book"),
             (r"high frequency", r"the move in futures prices in the minutes around an announcement: \ nothing "
-             r"else happened in that window \ (Kuttner; \ G\"urkaynak, \ Sack and Swanson)", GAIN),
+             r"else happened in that window \ (Kuttner; \ G\"urkaynak, \ Sack and Swanson)", GAIN, "two_trends"),
             (r"the catch", r"an announcement also reveals what the bank knows: \ the information effect "
-             r"\ (Nakamura and Steinsson)", MODEL),
+             r"\ (Nakamura and Steinsson)", MODEL, "envelope"),
         ], width=12.6, cols=3, font_size=20).move_to(UP * 1.0)
         foot = label(r"either can be the outside instrument of Chapter 3: \ Gertler and Karadi's proxy VAR",
                      font_size=21, color=E.ACCENT).to_edge(DOWN, buff=0.45)

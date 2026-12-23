@@ -105,11 +105,11 @@ class Agreements(VoiceoverScene):
     def rules(self):
         F = load("film")
         cards = point_cards([
-            (r"the GATT, \ 1947", r"23 countries agree \\ to bind tariffs \\ and cut them \\ in rounds", GAIN),
-            (r"reciprocity", r"I cut if you cut: \\ each gives up \\ its terms-of-trade gain \\ together", ISLAND),
-            (r"most favoured nation", r"one tariff for all \\ members: \\ no deals that \\ shift the burden", ARCH),
+            (r"the GATT, \ 1947", r"23 countries agree \\ to bind tariffs \\ and cut them \\ in rounds", GAIN, "deal"),
+            (r"reciprocity", r"I cut if you cut: \\ each gives up \\ its terms-of-trade gain \\ together", ISLAND, "repeat"),
+            (r"most favoured nation", r"one tariff for all \\ members: \\ no deals that \\ shift the burden", ARCH, "p5"),
             (r"the WTO, \ 1995", r"a court for disputes, \\ and permission \\ to retaliate \\ if it is ignored",
-             FISH),
+             FISH, "gavel"),
         ], width=12.8, cols=4, font_size=19).move_to(DOWN * 0.1)
         head = label(r"agreements that neutralize the externality", font_size=28, color=E.ACCENT).to_edge(UP,
                                                                                                          buff=0.6)

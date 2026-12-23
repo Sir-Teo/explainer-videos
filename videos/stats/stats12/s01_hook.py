@@ -16,7 +16,7 @@ class Hook(StatsScene):
         tl = timeline(lit=(1801,)).to_edge(UP, buff=0.35)
         hc = history_card(1801, r"Giuseppe Piazzi, \ Palermo, \ 1 January", r"a moving point of light between Mars and Jupiter: \ the "
                           r"first asteroid, \ Ceres. \ He tracks it for six weeks, \ a small arc of its orbit, \ until it is lost in "
-                          r"the Sun's glare", color=DATA, width=9.0, font_size=24).move_to([0, 0.9, 0])
+                          r"the Sun's glare", color=DATA, width=9.0, font_size=24, pic="sun").move_to([0, 0.9, 0])
         rows = fit_rows(VGroup(
             label(r"where will it be when it comes out from behind the Sun? \ The astronomers' predictions disagreed", font_size=24),
             label(r"Carl Friedrich Gauss, \ aged 24, \ fitted an orbit to the noisy positions", font_size=26, color=OBS),
@@ -83,9 +83,9 @@ class Hook(StatsScene):
     def priority(self):
         h1 = history_card(1805, r"Adrien-Marie Legendre, \ Paris", r"\emph{Nouvelles m\'ethodes pour la d\'etermination des orbites des "
                           r"com\`etes}: \ an appendix names and publishes ``la m\'ethode des moindres carr\'es''", color=FIT, width=6.0,
-                          font_size=22).move_to([-3.3, 0.8, 0])
+                          font_size=22, pic="compass").move_to([-3.3, 0.8, 0])
         h2 = history_card(1809, r"Carl Friedrich Gauss, \ G\"ottingen", r"\emph{Theoria motus}: \ least squares derived from the normal law of "
-                          r"errors, \ and the claim to have used it ``since 1795''", color=FIT, width=6.0, font_size=22).move_to([3.3, 0.8, 0])
+                          r"errors, \ and the claim to have used it ``since 1795''", color=FIT, width=6.0, font_size=22, pic="bell").move_to([3.3, 0.8, 0])
         foot = fit_rows(VGroup(
             label(r"Legendre was furious; \ the priority dispute was never settled", font_size=24, color=GREY_A),
             label(r"Stigler (1981): \ Gauss's claim is plausible, \ but Legendre's was the method the world learned", font_size=22, color=GREY_A),

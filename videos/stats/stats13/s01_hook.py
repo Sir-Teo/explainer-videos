@@ -20,7 +20,7 @@ class Hook(StatsScene):
         tl = timeline(lit=(1919,)).to_edge(UP, buff=0.35)
         hc = history_card(1843, r"John Bennet Lawes \ and \ Joseph Henry Gilbert, \ Rothamsted, \ Hertfordshire",
                           r"winter wheat sown on the Broadbalk field, \ in strips given different manures, \ and harvested "
-                          r"and weighed every year since", color=DATA, width=9.6, font_size=24).move_to([0, 1.0, 0])
+                          r"and weighed every year since", color=DATA, width=9.6, font_size=24, pic="wheat").move_to([0, 1.0, 0])
         # Broadbalk as strips: each strip one manure, painted by a made-up yield that drifts year to year
         g = np.random.Generator(np.random.PCG64(1843))
         strips = VGroup()
@@ -52,7 +52,7 @@ class Hook(StatsScene):
 
     def muck_heap(self):
         hc = history_card(1919, r"Ronald Aylmer Fisher, \ aged 29", r"hired by the station's director, \ John Russell, \ to see "
-                          r"what statistics could extract from the records", color=OBS, width=9.6, font_size=24).move_to([0, 1.6, 0])
+                          r"what statistics could extract from the records", color=OBS, width=9.6, font_size=24, pic="wheat").move_to([0, 1.6, 0])
         rows = fit_rows(VGroup(
             label(r"\emph{Studies in Crop Variation I} \ (1921): \ the Broadbalk yields, \ 1852--1918", font_size=24),
             label(r"the weather, \ the weeds, \ the drift of the soil, \ a change of variety: \ all tangled with the manures", font_size=24,

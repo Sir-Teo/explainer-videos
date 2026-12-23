@@ -123,7 +123,7 @@ class Outro(VoiceoverScene):
     def next_part(self):
         hc = history_card(r"2016", r"a two-humped camel", r"Brodeur and coauthors collect tens of thousands of test "
                           r"statistics from top economics journals: \ a valley just below the line of "
-                          r"significance, \ a hump just above it", color=E.ACCENT, width=10.4, font_size=23)
+                          r"significance, \ a hump just above it", color=E.ACCENT, width=10.4, font_size=23, pic="two_humps")
         nxt = VGroup(label(r"Next: \ Part 67 \ $\cdot$ \ Act XII, \ The Frontier", font_size=30, color=GREY_B),
                      label(r"The Next Economics", font_size=46),
                      label(r"how much of what economics says is true, \ and how is the field changing?", font_size=24,

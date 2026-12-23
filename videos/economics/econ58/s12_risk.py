@@ -167,7 +167,7 @@ class Risk(VoiceoverScene):
         T = tables.MVPF_2020.data
         hc = history_card(2020, r"Nathaniel Hendren and Ben Sprung-Keyser", rf"{T['policies']} American policies of "
                           r"the last half-century, \ each scored after the fact as willingness to pay over its net "
-                          r"cost to the government", color=BEN, width=11.0, font_size=22)
+                          r"cost to the government", color=BEN, width=11.0, font_size=22, pic="clipboard")
         rows = VGroup(
             label(r"children's health and education: \ the highest values; \ many paid for themselves", font_size=24,
                   color=BEN),

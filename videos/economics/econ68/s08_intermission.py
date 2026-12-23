@@ -62,16 +62,16 @@ class Intermission(SoundScene):
             self.play(*[FadeOut(m) for m in (ax, line, marks, src, stag)], run_time=1.0)
             n, f = C["nine"], C["five"]
             story = point_cards([
-                (r"the question", r"what did New York's charge do, \ and how would an economist find out?", TOLL),
+                (r"the question", r"what did New York's charge do, \ and how would an economist find out?", TOLL, "?"),
                 (r"the data", r"crossings since 2019, \ entries since 2025, \ miles since 2024, \ bus speeds since "
-                 r"2023", DATA),
-                (r"the design", r"year-on-year comparisons with placebo years; \ a discontinuity in time", TRUE),
+                 r"2023", DATA, "table"),
+                (r"the design", r"year-on-year comparisons with placebo years; \ a discontinuity in time", TRUE, "ruler"),
                 (r"the tunnels", rf"{100 * D['effect']:.1f}\%; \ net of their earlier drift "
-                 rf"{100 * D['adjusted']:.1f}\%".replace("-", "{-}"), CTRL),
+                 rf"{100 * D['adjusted']:.1f}\%".replace("-", "{-}"), CTRL, "toll_road"),
                 (r"buses and miles", rf"buses {100 * Bu['effect']:+.1f}\% against outside; \ miles in the zone "
-                 rf"{100 * V['crz_change']:+.1f}\%".replace("-", "{-}"), BUS),
+                 rf"{100 * V['crz_change']:+.1f}\%".replace("-", "{-}"), BUS, "bus"),
                 (r"the clock", rf"+{100 * (np.exp(n['jump']) - 1):.0f}\% at 9 pm, \ "
-                 rf"{100 * (np.exp(f['jump']) - 1):.0f}\% at 5 am".replace("-", "{-}"), MODEL),
+                 rf"{100 * (np.exp(f['jump']) - 1):.0f}\% at 5 am".replace("-", "{-}"), MODEL, "clock"),
             ], width=12.6, cols=3, font_size=19).move_to(DOWN * 0.3)
             head = label(r"The story so far", font_size=40).to_edge(UP, buff=0.5)
             self.play(FadeIn(head), LaggedStart(*[FadeIn(c, shift=UP * 0.1) for c in story.cards], lag_ratio=0.6),

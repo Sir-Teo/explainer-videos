@@ -50,12 +50,12 @@ class China(VoiceoverScene):
     def design(self):
         C = load("china")
         cards = point_cards([
-            (r"the units", r"722 commuting zones: \\ local labour markets", WHITE),
+            (r"the units", r"722 commuting zones: \\ local labour markets", WHITE, "pin"),
             (r"the exposure", r"each zone's industry mix \\ times the national \\ rise in imports per worker",
-             CHINA),
-            (r"the instrument", r"the same, \ using China's \\ exports to eight other \\ rich countries", ARCH),
+             CHINA, "factory"),
+            (r"the instrument", r"the same, \ using China's \\ exports to eight other \\ rich countries", ARCH, "ship"),
             (r"the answer", rf"\$1,000 per worker \\ $\to$ manufacturing \\ employment {C['adh_beta']:.3f} points",
-             GAIN),
+             GAIN, "decay"),
         ], width=12.8, cols=4, font_size=19).move_to(DOWN * 0.1)
         head = label(r"Autor, \ Dorn and Hanson (2013)", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         foot = label(rf"exposure rose \${C['adh_exposure_90s']:,} per worker in the 1990s and "

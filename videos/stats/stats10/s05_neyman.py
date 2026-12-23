@@ -28,10 +28,10 @@ class Neyman(StatsScene):
     def history(self):
         h1 = history_card(1928, r"Jerzy Neyman \& Egon Pearson", r"``On the use and interpretation of certain test criteria'': \ a test "
                           r"should be judged against the alternatives it is meant to detect", color=ALTC, width=6.0,
-                          font_size=22).move_to([-3.3, 0.8, 0])
+                          font_size=22, pic="scales").move_to([-3.3, 0.8, 0])
         h2 = history_card(1933, r"Neyman \& Pearson, \ \emph{Phil.\ Trans.\ A} 231", r"``On the problem of the most efficient tests of "
                           r"statistical hypotheses'': \ two errors, \ size and power, \ and the lemma of ch.~5", color=ALTC, width=6.0,
-                          font_size=22).move_to([3.3, 0.8, 0])
+                          font_size=22, pic="target").move_to([3.3, 0.8, 0])
         foot = label(r"Egon was Karl Pearson's son; \ Neyman, \ a Polish mathematician, \ came to his father's lab in 1925", font_size=22,
                      color=GREY_A).to_edge(DOWN, buff=0.7)
         intro = label('Two kinds of testing error', font_size=36)

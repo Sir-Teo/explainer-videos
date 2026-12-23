@@ -67,7 +67,7 @@ class Hook(StatsScene):
         d = load("sawtooth")
         hc = history_card(2001, r"L. Brown, \ T. Cai \& A. DasGupta, \ \emph{Statistical Science} 16", r"``Interval estimation for a binomial "
                           r"proportion'': \ the Wald interval's coverage is erratic and poor, \ even for large $n$, \ and the usual rules "
-                          r"of thumb ($np \ge 5$) do not save it", color=OBS, width=9.6, font_size=24).move_to([0, 1.5, 0])
+                          r"of thumb ($np \ge 5$) do not save it", color=OBS, width=9.6, font_size=24, pic="wave").move_to([0, 1.5, 0])
         rows = fit_rows(VGroup(
             MathTex(rf"p = 0.005:\quad n = 591:\ {100 * d['tiny']['591']:.1f}\%,\qquad n = 592:\ {100 * d['tiny']['592']:.1f}\%", font_size=34,
                     color=MISS),

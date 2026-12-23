@@ -62,12 +62,12 @@ class Schedule(VoiceoverScene):
     def bottom(self):
         cards = point_cards([
             (r"the intensive margin", r"people adjust hours: \\ high withdrawal rates \\ at the bottom \\ make sense",
-             RATE),
+             RATE, "clock"),
             (r"the extensive margin", r"people decide whether \\ to work at all: \\ the bottom's rate \\ matters "
-                                      r"most", WORKER),
+                                      r"most", WORKER, "door"),
             (r"Saez (2002)", r"if entry responds most, \\ pay more to those \\ who work than to \\ those who do not",
-             TOP),
-            (r"the EITC", r"a credit that rises \\ with earnings at first: \\ a negative marginal \\ rate", GAIN),
+             TOP, "coins_up"),
+            (r"the EITC", r"a credit that rises \\ with earnings at first: \\ a negative marginal \\ rate", GAIN, "steps"),
         ], width=12.8, cols=4, font_size=19).move_to(DOWN * 0.1)
         head = label(r"the bottom of the schedule: \ work or no work", font_size=28, color=E.ACCENT).to_edge(UP,
                                                                                                     buff=0.6)

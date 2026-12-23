@@ -133,7 +133,7 @@ class Outro(VoiceoverScene):
     def next_part(self):
         hc = history_card(1956, r"Malcom McLean", r"26 April 1956: \ a converted tanker, \ the \emph{Ideal X}, \ "
                           r"leaves Newark for Houston \ with fifty-eight truck trailers on its deck", color=E.ACCENT,
-                          width=10.4, font_size=24)
+                          width=10.4, font_size=24, pic="container")
         nxt = VGroup(label(r"Next: \ Part 36 \ $\cdot$ \ Act VII, \ The World Economy", font_size=30, color=GREY_B),
                      label(r"Trade II: \ Scale, \ Firms and Gravity", font_size=46),
                      label(r"why is most trade between similar countries, \ and what did a generation of imports "

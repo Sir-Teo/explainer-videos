@@ -130,7 +130,7 @@ class Outro(VoiceoverScene):
     def next_part(self):
         hc = history_card(2010, r"Cohen and Dupas", r"report a randomized price of insecticide-treated bed nets at 20 "
                           r"Kenyan prenatal clinics: \ small prices cut take-up sharply, \ and those who paid were no "
-                          r"more likely to use a net", color=E.ACCENT, width=10.4, font_size=24)
+                          r"more likely to use a net", color=E.ACCENT, width=10.4, font_size=24, pic="bed")
         nxt = VGroup(label(r"Next: \ Part 46 \ $\cdot$ \ Act IX, \ The Fields", font_size=30, color=GREY_B),
                      label(r"Development", font_size=46),
                      label(r"why do the poor stay poor, \ and what actually helps?", font_size=24,

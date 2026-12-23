@@ -125,13 +125,13 @@ class Experiments(VoiceoverScene):
     def habits(self):
         cards = point_cards([
             (r"check the split", r"if the arms are not the sizes the design promised, \ something broke: \ the "
-             r"sample ratio check", TEST),
+             r"sample ratio check", TEST, "scales"),
             (r"guardrails", r"every test also watches the metrics it must not hurt: \ speed, \ complaints, \ "
-             r"cancellations", SURGE),
+             r"cancellations", SURGE, "barrier"),
             (r"novelty and learning", r"a new design gets clicks because it is new; \ effects can fade, \ or "
-             r"grow, \ over weeks", RIDER),
+             r"grow, \ over weeks", RIDER, "bell_ring"),
             (r"too good to be true", r"a big surprising win is more often a bug than a breakthrough: \ check it "
-             r"before celebrating", GREY_A),
+             r"before celebrating", GREY_A, "bug"),
         ], width=12.6, cols=2, font_size=20).move_to(DOWN * 0.2)
         head = label(r"the habits of an experimentation platform", font_size=30, color=E.ACCENT).to_edge(UP,
                                                                                                     buff=0.5)

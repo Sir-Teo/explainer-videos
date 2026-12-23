@@ -69,12 +69,12 @@ class Mariel(VoiceoverScene):
         Mr = tables.MARIEL.data
         cards = point_cards([
             (r"1990: \ Card", r"Miami against four \\ similar cities: \\ no measurable effect \\ on less-skilled wages",
-             WAGE),
+             WAGE, "straight"),
             (r"2017: \ Borjas", rf"non-Hispanic men \\ without high school: \\ wages fell \\ {Mr['borjas_lo']} to "
-                                rf"{Mr['borjas_hi']}\%", LOSS),
+                                rf"{Mr['borjas_hi']}\%", LOSS, "decay"),
             (r"2019: \ Peri and Yasenov", r"synthetic controls, \\ non-Cuban dropouts: \\ no significant \\ difference",
-             WAGE),
-            (r"the lesson", r"small subsamples \\ of a survey \\ can swing \\ either way", E.ACCENT),
+             WAGE, "two_trends"),
+            (r"the lesson", r"small subsamples \\ of a survey \\ can swing \\ either way", E.ACCENT, "dice"),
         ], width=12.8, cols=4, font_size=19).move_to(DOWN * 0.1)
         head = label(r"one event, \ three readings", font_size=28, color=E.ACCENT).to_edge(UP, buff=0.6)
         foot = label(r"national studies compare skill groups instead; \ the answer turns on substitution \ (Part 39)",

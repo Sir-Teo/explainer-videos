@@ -67,11 +67,11 @@ class Bet(VoiceoverScene):
         cards = point_cards([
             (r"the long run", rf"Kiel, \ Matheson and \\ Golembiewski: \ Ehrlich's \\ five metals, \ "
                               rf"{T['kiel_from']}--{T['kiel_to']}: \\ he wins {T['kiel_share']:.0f}\% \\ of "
-                              rf"{T['kiel_n']} decades", METAL),
-            (r"Simon's point", r"real prices of metals \\ have not climbed \\ as Hotelling's \\ rent would", GAIN),
-            (r"Ehrlich's point", r"in many decades \\ they rose: \\ booms in demand \\ outrun supply", LOSS),
+                              rf"{T['kiel_n']} decades", METAL, "straight"),
+            (r"Simon's point", r"real prices of metals \\ have not climbed \\ as Hotelling's \\ rent would", GAIN, "price_tag"),
+            (r"Ehrlich's point", r"in many decades \\ they rose: \\ booms in demand \\ outrun supply", LOSS, "growth_line"),
             (r"the deeper point", r"prices work \\ where there are \\ owners and markets: \\ the next chapters "
-                                  r"\\ are where there \\ are none", E.ACCENT),
+                                  r"\\ are where there \\ are none", E.ACCENT, "barrier"),
         ], width=12.8, cols=4, font_size=17).move_to(DOWN * 0.2)
         head = label(r"right, \ or lucky?", font_size=32, color=E.ACCENT).to_edge(UP, buff=0.6)
         tag = published_tag(tables.BET_1980.tag, corner=DR, font_size=11)

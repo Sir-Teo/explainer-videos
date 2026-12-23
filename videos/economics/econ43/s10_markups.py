@@ -137,11 +137,11 @@ class Markups(VoiceoverScene):
 
     def caveats(self):
         cards = point_cards([
-            (r"demand must be right", r"the markups inherit \\ every error in the \\ elasticities", DEMAND),
-            (r"conduct is a hypothesis", r"Nash-Bertrand is \\ tested against \\ alternatives, \ not \\ proved", PRICE),
-            (r"the benchmark is rough", r"accounting margins \\ mix marginal and \\ average costs", HOLD),
+            (r"demand must be right", r"the markups inherit \\ every error in the \\ elasticities", DEMAND, "radar"),
+            (r"conduct is a hypothesis", r"Nash-Bertrand is \\ tested against \\ alternatives, \ not \\ proved", PRICE, "flask"),
+            (r"the benchmark is rough", r"accounting margins \\ mix marginal and \\ average costs", HOLD, "ruler"),
             (r"other evidence", r"documents, \ price \\ jumps, \ cases: \ the \\ MillerCoors story \\ (chapter 14)",
-             LOSS),
+             LOSS, "newspaper"),
         ], width=12.8, cols=4, font_size=18).move_to(DOWN * 0.1)
         head = label(r"what the method needs", font_size=28, color=E.ACCENT).to_edge(UP, buff=0.6)
         tag = published_tag(tables.NEVO_2001.tag, corner=DR, font_size=11)

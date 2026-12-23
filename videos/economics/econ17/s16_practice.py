@@ -17,12 +17,12 @@ class Practice(VoiceoverScene):
 
     def where(self):
         rows = point_cards([
-            (r"clearinghouses", r"doctors, \ psychologists, \\ dentists, \ pharmacists", STABLE),
-            (r"school districts", r"enrolment offices that \\ run a match each year", SCHOOL),
-            (r"kidney exchanges", r"national and regional \\ programmes", KIDNEY),
-            (r"platforms", r"rides, \ rooms, \ dates, \\ freelance work", MECH),
-            (r"resettlement agencies", r"placing refugee \\ families", HELD),
-            (r"governments", r"university entrance, \\ public housing", GREY_A),
+            (r"clearinghouses", r"doctors, \ psychologists, \\ dentists, \ pharmacists", STABLE, "stethoscope"),
+            (r"school districts", r"enrolment offices that \\ run a match each year", SCHOOL, "schoolhouse"),
+            (r"kidney exchanges", r"national and regional \\ programmes", KIDNEY, "kidney"),
+            (r"platforms", r"rides, \ rooms, \ dates, \\ freelance work", MECH, "taxi"),
+            (r"resettlement agencies", r"placing refugee \\ families", HELD, "house"),
+            (r"governments", r"university entrance, \\ public housing", GREY_A, "capitol"),
         ], width=12.6, cols=3, font_size=22).move_to(DOWN * 0.3)
         head = label(r"where matching markets are designed", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         with self.voiceover(

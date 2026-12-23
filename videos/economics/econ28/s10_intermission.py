@@ -76,12 +76,12 @@ class Intermission(SoundScene):
             self.wait(1.0)
             self.play(*[FadeOut(m) for m in (ax, zero, gi, gu, year, legend, marks, src, stag)], run_time=1.0)
             story = point_cards([
-                (r"the menu", rf"the 1960s: \ down to {u['u1969']:.1f}\% \\ unemployment, \ at a price", CB),
-                (r"you forecast", r"1973 and 1974: \\ looking back lags", EXPECT),
-                (r"the natural rate", rf"hold $u$ below it: \\ inflation climbs {A['fast']['step']} a year", OUTPUT),
-                (r"the Great Inflation", r"loops that start \\ higher each time", INFL),
-                (r"rational expectations", r"no errors \\ you could predict", SURPRISE),
-                (r"Lucas", rf"a fitted slope of {C['slope']:.1f} \\ that vanishes", WAGE),
+                (r"the menu", rf"the 1960s: \ down to {u['u1969']:.1f}\% \\ unemployment, \ at a price", CB, "options"),
+                (r"you forecast", r"1973 and 1974: \\ looking back lags", EXPECT, "crystal"),
+                (r"the natural rate", rf"hold $u$ below it: \\ inflation climbs {A['fast']['step']} a year", OUTPUT, "floor_line"),
+                (r"the Great Inflation", r"loops that start \\ higher each time", INFL, "repeat"),
+                (r"rational expectations", r"no errors \\ you could predict", SURPRISE, "target"),
+                (r"Lucas", rf"a fitted slope of {C['slope']:.1f} \\ that vanishes", WAGE, "straight"),
             ], width=12.6, cols=3, font_size=22).move_to(DOWN * 0.3)
             head = label(r"The story so far", font_size=40).to_edge(UP, buff=0.5)
             self.play(FadeIn(head), LaggedStart(*[FadeIn(c, shift=UP * 0.1) for c in story.cards], lag_ratio=0.6),

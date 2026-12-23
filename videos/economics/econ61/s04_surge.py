@@ -138,13 +138,13 @@ class Surge(VoiceoverScene):
     def limits(self):
         cards = point_cards([
             (r"who gains", r"riders who would pay more get a car; \ drivers earn more on the busiest nights; \ riders "
-             r"who would not are priced out instead of waiting", RIDER),
+             r"who would not are priced out instead of waiting", RIDER, "taxi"),
             (r"why it angers", r"a price that jumps when you most need it feels like exploitation \ (Part 45's "
-             r"fairness norms)", SURGE),
+             r"fairness norms)", SURGE, "price_tag"),
             (r"the emergency cap", r"2014: \ in emergencies, \ fares in New York capped at the range of the past 60 "
-                                   r"days, \ less the three highest days", HOLD),
+                                   r"days, \ less the three highest days", HOLD, "shield_check"),
             (r"what it does not fix", r"if drivers cannot get there in time, \ a higher fare only rations the cars "
-                                      r"that are already on the road", GREY_A),
+                                      r"that are already on the road", GREY_A, "car"),
         ], width=12.6, cols=2, font_size=20).move_to(DOWN * 0.2)
         head = label(r"what surge does, \ and why people hate it", font_size=30, color=E.ACCENT).to_edge(UP,
                                                                                                     buff=0.5)

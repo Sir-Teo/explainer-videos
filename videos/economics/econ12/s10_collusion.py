@@ -93,14 +93,14 @@ class Collusion(VoiceoverScene):
     def stigler(self):
         hc = history_card(1964, r"George Stigler, \ ``A Theory of Oligopoly''", r"collusion is a problem of policing: "
                           r"\ a cartel lasts only if it can detect the cheaters", color=CARTEL, width=11.4,
-                          font_size=24).to_edge(UP, buff=0.45)
+                          font_size=24, pic="magnifier").to_edge(UP, buff=0.45)
         rows = point_cards([
-            (r"few firms", r"each one's cheating \\ is noticed", CARTEL),
-            (r"prices in public", r"a secret discount \\ is hard to give", LEADER),
-            (r"frequent meetings", r"punishment comes \\ quickly", EQ),
-            (r"similar firms", r"one deal suits \\ everyone", COMPETE),
-            (r"steady demand", r"a drop in sales means \\ someone cheated", PUMP),
-            (r"many markets shared", r"cheat in one, \\ be punished in all", ENTRANT),
+            (r"few firms", r"each one's cheating \\ is noticed", CARTEL, "p4"),
+            (r"prices in public", r"a secret discount \\ is hard to give", LEADER, "price_tag"),
+            (r"frequent meetings", r"punishment comes \\ quickly", EQ, "calendar"),
+            (r"similar firms", r"one deal suits \\ everyone", COMPETE, "$=$"),
+            (r"steady demand", r"a drop in sales means \\ someone cheated", PUMP, "ruler"),
+            (r"many markets shared", r"cheat in one, \\ be punished in all", ENTRANT, "map_dots"),
         ], width=12.6, cols=3, font_size=21).next_to(hc, DOWN, buff=0.45)
         tag = published_tag(r"Stigler, JPE 72(1) (1964); \ Bernheim and Whinston, RAND J. 21(1) (1990)", corner=DR,
                             font_size=13)

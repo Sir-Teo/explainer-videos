@@ -14,13 +14,13 @@ class Frontier(VoiceoverScene):
     def open_(self):
         cards = point_cards([
             (r"heterogeneous agents, estimated", r"Part 52's HANK models fitted to aggregate series and to "
-             r"household data at once, \ so the spending of the poor and the rich both discipline them", EST),
+             r"household data at once, \ so the spending of the poor and the rich both discipline them", EST, "p5"),
             (r"micro moments in macro models", r"marginal propensities to spend from rebates and lotteries \ (Part "
-             r"22) \ as targets, \ not afterthoughts", DATA),
+             r"22) \ as targets, \ not afterthoughts", DATA, "wallet"),
             (r"expectations as data", r"surveys of households, \ firms and forecasters, \ so beliefs are measured "
-             r"rather than assumed rational", MODEL),
+             r"rather than assumed rational", MODEL, "clipboard"),
             (r"new instruments", r"surprises cleaned of the information effect; \ narrative series for other "
-             r"countries; \ shocks shared across regions", GAIN),
+             r"countries; \ shocks shared across regions", GAIN, "flask"),
         ], width=12.6, cols=2, font_size=20).move_to(DOWN * 0.15)
         head = label(r"what remains open", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         coda = label(r"each new source of variation is a new restriction, \ and a test of the old ones",

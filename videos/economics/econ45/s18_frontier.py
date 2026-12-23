@@ -15,11 +15,11 @@ class Frontier(VoiceoverScene):
     def open(self):
         cards = point_cards([
             (r"structural", r"estimate $\beta$, \ $\lambda$, \\ attention costs \\ from field data, \ then \\ "
-                            r"predict new policies", SOPH),
+                            r"predict new policies", SOPH, "calculator"),
             (r"behavioural macro", r"firms and households \\ that discount the \\ distant future: \ does \\ "
-                                   r"forward guidance fade?", PLAN),
-            (r"theories from data", r"how much of what \\ is predictable \\ do our theories \\ capture?", GYM),
-            (r"robustness", r"which findings \\ replicate, \ at \\ what size, \ for \\ whom?", HOLD),
+                                   r"forward guidance fade?", PLAN, "bank_building"),
+            (r"theories from data", r"how much of what \\ is predictable \\ do our theories \\ capture?", GYM, "brain"),
+            (r"robustness", r"which findings \\ replicate, \ at \\ what size, \ for \\ whom?", HOLD, "repeat"),
         ], width=12.8, cols=4, font_size=17).move_to(DOWN * 1.35)
         head = label(r"open questions", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         loops = [

@@ -20,15 +20,15 @@ class Hook(VoiceoverScene):
         cards = VGroup(
             history_card(r"1930", r"Keynes writes to his grandchildren", r"in the first year of the Depression, \ an "
                          r"essay: \ \emph{Economic Possibilities for our Grandchildren}", color=E.ACCENT, width=11.2,
-                         font_size=21),
+                         font_size=21, pic="quill"),
             history_card(r"forecast one", r"four to eight times richer", r"in a hundred years, \ the standard of life "
                          r"in progressive countries will be four to eight times as high", color=GAIN, width=11.2,
-                         font_size=21),
+                         font_size=21, pic="coins_up"),
             history_card(r"forecast two", r"a fifteen-hour week", r"three-hour shifts, \ the economic problem solved, "
-                         r"\ and the real problem: \ how to use the freedom", color=WORK, width=11.2, font_size=21),
+                         r"\ and the real problem: \ how to use the freedom", color=WORK, width=11.2, font_size=21, pic="clock"),
             history_card(r"on the way", r"technological unemployment", r"our discovery of means of economising the use "
                          r"of labour outrunning the pace at which we can find new uses for labour", color=MACH,
-                         width=11.2, font_size=21),
+                         width=11.2, font_size=21, pic="robot_arm"),
         ).arrange(DOWN, buff=0.28).move_to(UP * 0.1)
         tag = published_tag(r"Keynes, \ \emph{Economic Possibilities for our Grandchildren}, \ The Nation and "
                             r"Athenaeum (1930)", corner=DL, font_size=12)

@@ -20,10 +20,10 @@ class CCP(VoiceoverScene):
                     r"\hat P_1(j) - \ln \hat P_1(x+j)\big]", font_size=34, color=E.ACCENT),
         ).arrange(DOWN, buff=0.6).move_to(UP * 1.4)
         cards = point_cards([
-            (r"step 1", r"estimate the chance \\ of a rebuild at each \\ mileage, \ straight \\ from the data", CCP_C),
+            (r"step 1", r"estimate the chance \\ of a rebuild at each \\ mileage, \ straight \\ from the data", CCP_C, "dice"),
             (r"the trick", r"a rebuild resets every \\ bus to zero, \ so the \\ future cancels into \\ those chances",
-             PATIENT),
-            (r"step 2", r"one logit, \\ no fixed point \\ to solve", GAIN),
+             PATIENT, "repeat"),
+            (r"step 2", r"one logit, \\ no fixed point \\ to solve", GAIN, "code_page"),
         ], width=11.4, cols=3, font_size=19).move_to(DOWN * 1.6)
         tag = published_tag(tables.RUST_1987.tag, corner=DR, font_size=11)
         with self.voiceover(

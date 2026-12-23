@@ -17,10 +17,10 @@ class History(VoiceoverScene):
         cards = VGroup(
             history_card(r"1811--16", r"the Luddites", r"framework knitters in Nottinghamshire break the stocking "
                          r"frames that cut their piece rates; \ in 1812 Parliament makes frame-breaking a capital "
-                         r"crime", color=NAIVE, width=11.4, font_size=21),
+                         r"crime", color=NAIVE, width=11.4, font_size=21, pic="sewing_machine"),
             history_card(r"1821", r"Ricardo changes his mind", r"in the third edition of his \emph{Principles} he "
                          r"adds a chapter, \ ``On Machinery'': \ the labourers' fear that machinery hurts them is "
-                         r"not founded on prejudice", color=GDP, width=11.4, font_size=21),
+                         r"not founded on prejudice", color=GDP, width=11.4, font_size=21, pic="book"),
         ).arrange(DOWN, buff=0.35).move_to(UP * 0.4)
         tag = published_tag(r"Ricardo, \ \emph{On the Principles of Political Economy and Taxation}, \ 3rd ed. "
                             r"(1821), \ ch. 31", corner=DL, font_size=12)
@@ -77,13 +77,13 @@ class History(VoiceoverScene):
         cards = VGroup(
             history_card(r"1910s--1960", r"the horse", r"tractors arrive on American farms; \ the horses and mules "
                          r"that pulled the ploughs, \ tens of millions of them, \ are not retrained", color=GREY_B,
-                         width=11.4, font_size=21),
+                         width=11.4, font_size=21, pic="horse"),
             history_card(r"1983", r"Leontief's warning", r"Wassily Leontief: \ people might go the way of the "
                          r"horse, \ as machines take over the work for which humans were the cheapest source of "
-                         r"power and control", color=NAIVE, width=11.4, font_size=21),
+                         r"power and control", color=NAIVE, width=11.4, font_size=21, pic="horse"),
             history_card(r"why not yet", r"people are not horses", r"a horse could only pull; \ people moved to tasks "
                          r"the machines could not do, \ and new tasks kept being invented", color=NEWT, width=11.4,
-                         font_size=21),
+                         font_size=21, pic="p2"),
         ).arrange(DOWN, buff=0.3).move_to(UP * 0.2)
         tag = published_tag(r"Leontief, \ Population and Development Review 9(3) (1983)", corner=DL, font_size=12)
         with self.voiceover(

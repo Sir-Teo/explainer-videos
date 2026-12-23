@@ -28,11 +28,11 @@ class Scoring(VoiceoverScene):
                      font_size=24, color=E.ACCENT).to_edge(UP, buff=0.45)
         offices = VGroup(
             history_card(1975, r"the Congressional Budget Office", r"scores every bill reported by a committee of "
-                         r"Congress", color=CBO, width=4.1, font_size=18),
+                         r"Congress", color=CBO, width=4.1, font_size=18, pic="capitol"),
             history_card(2010, r"the Office for Budget Responsibility", r"Britain's forecasts and the costing of "
-                         r"each budget's measures", color=BEN, width=4.1, font_size=18),
+                         r"each budget's measures", color=BEN, width=4.1, font_size=18, pic="calculator"),
             history_card(1945, r"the Central Planning Bureau", r"the Netherlands' forecasts, \ and the costing of "
-                         r"parties' manifestos", color=SAFE, width=4.1, font_size=18),
+                         r"parties' manifestos", color=SAFE, width=4.1, font_size=18, pic="calculator"),
         ).arrange(RIGHT, buff=0.3).move_to(DOWN * 0.2)
         with self.voiceover(
             "A law is scored, not appraised. In America the Congressional Budget Office, since 1975, and the Joint "

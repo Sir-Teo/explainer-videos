@@ -112,10 +112,10 @@ class Dynamic(VoiceoverScene):
             history_card(2022, r"Kevin Williams, \ Econometrica", r"airline fares in monopoly markets: \ relative to "
                          r"one fare, \ dynamic pricing helps early-arriving leisure travellers \ at the expense of "
                          r"late-arriving business travellers, \ who are sure of a seat but pay more; \ summed over "
-                         r"markets, \ welfare is higher", color=AIR, width=11.6, font_size=20),
+                         r"markets, \ welfare is higher", color=AIR, width=11.6, font_size=20, pic="plane"),
             history_card(r"later", r"and with two airlines", r"Horta\c{c}su, \ \"Ory and Williams find more seats sold "
                          r"but lower welfare when rivals both price dynamically", color=GREY_A, width=11.6,
-                         font_size=20),
+                         font_size=20, pic="plane"),
         ).arrange(DOWN, buff=0.4).move_to(UP * 0.3)
         lesson = label(r"who gains depends on who arrives when, \ and on the competition", font_size=22,
                        color=E.ACCENT).next_to(cards, DOWN, buff=0.5)

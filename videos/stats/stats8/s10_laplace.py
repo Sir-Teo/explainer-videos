@@ -32,7 +32,7 @@ class Laplace(StatsScene):
         d = load("laplace")["laplace"]
         tl = timeline(lit=(1802,)).to_edge(UP, buff=0.35)
         hc = history_card(1802, r"Pierre-Simon Laplace, \ for Napoleon's government", r"no census of France had been taken; "
-                          r"\ but every parish registered its births", color=S.MUSEUM, width=7.4, font_size=24).move_to([0, 1.0, 0])
+                          r"\ but every parish registered its births", color=S.MUSEUM, width=7.4, font_size=24, pic="cradle").move_to([0, 1.0, 0])
         rows = fit_rows(VGroup(
             label(r"sampled communes in 30 d\'epartements, \ counted on 22 September 1802:", font_size=24),
             MathTex(r"2{,}037{,}615 \text{ people}, \quad 215{,}599 \text{ births in 3 years} = 71{,}866 \text{ a year}", font_size=28,

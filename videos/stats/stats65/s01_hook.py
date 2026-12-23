@@ -18,7 +18,7 @@ class Hook(LectureMixin, StatsScene):
         hc = history_card(1662, r"John Graunt, \ haberdasher of London",
                           r"\emph{Natural and Political Observations Made upon the Bills of Mortality}: \ decades of weekly lists "
                           r"of the dead, \ read for patterns that no single list showed", color=THESISC, width=11.4,
-                          font_size=23).move_to([0, 1.0, 0])
+                          font_size=23, pic="book").move_to([0, 1.0, 0])
         rows = fit_rows(VGroup(
             label(r"Part 1 began here: \ a ledger became knowledge", font_size=26, color=GREY_A),
             label(r"sixty-four parts later: \ the tools to say how much a ledger can know", font_size=26, color=HONC),

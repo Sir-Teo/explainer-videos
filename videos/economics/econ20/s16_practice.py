@@ -81,10 +81,10 @@ class Practice(VoiceoverScene):
 
     def jobs(self):
         cards = point_cards([
-            (r"budget offices", r"potential output, \\ long-term projections", OUTPUT),
-            (r"central banks", r"the output gap; \\ the neutral rate", RATE),
-            (r"the IMF and World Bank", r"medium-term growth \\ for every member", SAVE),
-            (r"investors", r"long-run growth \\ and returns", CAPITAL),
+            (r"budget offices", r"potential output, \\ long-term projections", OUTPUT, "calculator"),
+            (r"central banks", r"the output gap; \\ the neutral rate", RATE, "bank_building"),
+            (r"the IMF and World Bank", r"medium-term growth \\ for every member", SAVE, "world"),
+            (r"investors", r"long-run growth \\ and returns", CAPITAL, "two_trends"),
         ], width=12.6, cols=2, font_size=23).move_to(DOWN * 0.2)
         head = label(r"who uses this", font_size=34, color=E.ACCENT).to_edge(UP, buff=0.6)
         with self.voiceover(

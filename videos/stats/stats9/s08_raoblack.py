@@ -38,10 +38,10 @@ class RaoBlackwell(StatsScene):
     def history(self):
         h1 = history_card(1945, r"C. R. Rao, \ aged 24, \ Calcutta", r"``Information and the accuracy attainable in the estimation of "
                           r"statistical parameters'': \ in one paper, \ the improvement theorem and the variance bound of ch.~10",
-                          color=UMVUE, width=6.0, font_size=22).move_to([-3.3, 0.6, 0])
+                          color=UMVUE, width=6.0, font_size=22, pic="ruler").move_to([-3.3, 0.6, 0])
         h2 = history_card(1947, r"David Blackwell, \ Howard University", r"``Conditional expectation and unbiased sequential "
                           r"estimation'': \ the same theorem, \ found independently, \ and extended to sequential sampling",
-                          color=UMVUE, width=6.0, font_size=22).move_to([3.3, 0.6, 0])
+                          color=UMVUE, width=6.0, font_size=22, pic="bell_shift").move_to([3.3, 0.6, 0])
         foot = label(r"the move is now called ``Rao--Blackwellization''", font_size=22, color=GREY_A).to_edge(DOWN, buff=0.6)
         with self.voiceover(
             "<bookmark mark='a'/> In 1945 Calyampudi Radhakrishna Rao, twenty-four years old and working at the Indian "

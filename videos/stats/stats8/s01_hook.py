@@ -21,7 +21,7 @@ class Hook(StatsScene):
         hc = history_card(1908, r"``Student'' (William Sealy Gosset), \ ``The probable error of a mean''",
                           r"\emph{Biometrika} 6: \ a brewer at Arthur Guinness \& Son, Dublin, \ who could only afford small samples \ "
                           r"\textemdash{} and Guinness let him publish only under a pen name", color=S.MUSEUM, width=8.4,
-                          font_size=24).move_to([0, 0.7, 0])
+                          font_size=24, pic="bottle").move_to([0, 0.7, 0])
         rows = fit_rows(VGroup(
             label(r"the trouble: \ with 4 barley plots, \ $s$ is a poor stand-in for $\sigma$", font_size=26),
             MathTex(r"\bar x \pm 1.96\,\frac{s}{\sqrt n} \quad \text{is too narrow when } n \text{ is small}", font_size=30, color=RESID),

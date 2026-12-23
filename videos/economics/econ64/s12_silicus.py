@@ -24,9 +24,9 @@ class Silicus(VoiceoverScene):
             steps.width = 13.0
         cards = point_cards([
             (r"what Horton found", r"simulated subjects reproduced the direction of classic results: \ social "
-             r"preferences in simple games, \ fairness judgements about price rises, \ status-quo bias", NET),
+             r"preferences in simple games, \ fairness judgements about price rises, \ status-quo bias", NET, "robot_head"),
             (r"what it is for", r"a cheap pilot: \ which treatments are worth running, \ how a question reads, \ "
-             r"where the effects might be", ALGO),
+             r"where the effects might be", ALGO, "compass"),
         ], cols=2, width=12.8, font_size=20).next_to(steps, DOWN, buff=0.7)
         tag = published_tag(r"Horton, \ NBER Working Paper 31122 (2023)", corner=DL, font_size=12)
         title_ = VGroup(label(r"homo silicus", font_size=48, color=NET),

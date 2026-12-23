@@ -71,17 +71,17 @@ class Intermission(SoundScene):
             self.play(*[FadeOut(m) for m in (ax, line, dots_, trend, tl, yr, src, stag)], run_time=1.0)
             P = T["per100"]
             story = point_cards([
-                (r"prediction policy", r"bail is an umbrella problem; \ Meehl's formula usually wins", ALGO),
+                (r"prediction policy", r"bail is an umbrella problem; \ Meehl's formula usually wins", ALGO, "umbrella"),
                 (r"Play it", r"the algorithm detains the young with missed dates; \ the judge, \ the violent "
-                 r"charges", JUDGE),
+                 r"charges", JUDGE, "controller"),
                 (r"selective labels", rf"{100 * Cc['crime_cut']:.0f}\% fewer failures at the judges' rate; \ the "
-                 r"contraction design checks it", GAIN),
+                 r"contraction design checks it", GAIN, "eye_crossed"),
                 (r"not causation", rf"by risk {P['highest risk']:.0f}, \ by estimated effect "
-                 rf"{P['largest effect (estimated)']:.0f} per 100 places", NAIVE),
+                 rf"{P['largest effect (estimated)']:.0f} per 100 places", NAIVE, "two_paths"),
                 (r"double ML", rf"{D['double ML']['mean']:.2f} against a truth of 1; \ linear controls "
-                 rf"{D['linear controls']['mean']:.2f}", CAUSE),
+                 rf"{D['linear controls']['mean']:.2f}", CAUSE, "target"),
                 (r"predicted labels", rf"prediction-powered: \ a third narrower than {X['labelled']} hand labels, "
-                 r"\ and unbiased", TEXT),
+                 r"\ and unbiased", TEXT, "ruler"),
             ], width=12.6, cols=3, font_size=19).move_to(DOWN * 0.3)
             head = label(r"The story so far", font_size=40).to_edge(UP, buff=0.5)
             self.play(FadeIn(head), LaggedStart(*[FadeIn(c, shift=UP * 0.1) for c in story.cards], lag_ratio=0.6),

@@ -32,7 +32,7 @@ class Hook(StatsScene):
         hc = history_card(2009, r"Craig Bennett, \ Abigail Baird, \ Michael Miller \& George Wolford",
                           r"A mature Atlantic salmon, \ `not alive at the time of scanning', \ is shown photographs of "
                           r"people in social situations in an MRI scanner. \ The standard analysis finds a cluster of "
-                          r"`active' voxels in its brain", color=SIGC, width=11.0, font_size=23).move_to([0, 0.9, 0])
+                          r"`active' voxels in its brain", color=SIGC, width=11.0, font_size=23, pic="dead_fish").move_to([0, 0.9, 0])
         rows = fit_rows(VGroup(
             label(r"the salmon was dead; \ the analysis was standard", font_size=24),
             label(r"the point: \ test thousands of voxels and some will light up by chance", font_size=24, color=SIGC),

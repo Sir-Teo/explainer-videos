@@ -35,7 +35,7 @@ class Record(VoiceoverScene):
         better = sum(r["rmse_gb"] < r["rmse_spf"] for r in rows)
         romers = history_card(2000, r"Christina and David Romer", r"the Federal Reserve staff's Greenbook against "
                               r"commercial forecasters: \ the staff's inflation forecasts are better", color=GB,
-                              width=5.2, font_size=19).move_to(ax.get_center() + UP * 0.6)
+                              width=5.2, font_size=19, pic="crystal").move_to(ax.get_center() + UP * 0.6)
         h_sig = min([r["h"] for r in rows if r["dm_p"] < 0.05], default=None)
         with self.voiceover(
             "Who forecasts best? In 2000 Christina and David Romer compared the Federal Reserve staff's "
@@ -86,10 +86,10 @@ class Record(VoiceoverScene):
         recs = VGroup(
             history_card(2008, r"August: \ the professional forecasters", rf"2009's growth: \ "
                          rf"${R['g_forecast']:+.1f}\%$ forecast, \ ${R['g_actual']:+.1f}\%$ actual \ (Part 1)",
-                         color=SPF, width=5.6, font_size=19),
+                         color=SPF, width=5.6, font_size=19, pic="crystal"),
             history_card(2021, r"June: \ the Federal Reserve", rf"2022's inflation: \ {R['pi_forecast']:.1f}\% "
                          rf"projected, \ {R['pi_actual']:.1f}\% actual \ (Part 28)", color=GB, width=5.6,
-                         font_size=19),
+                         font_size=19, pic="crystal"),
         ).arrange(DOWN, buff=0.4).to_edge(RIGHT, buff=0.4).shift(DOWN * 0.3)
         with self.voiceover(
             "Did anyone see the recessions coming? <bookmark mark='a'/> Each quarter the professional forecasters "

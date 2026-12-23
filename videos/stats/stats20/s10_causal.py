@@ -140,11 +140,11 @@ class CausalOrNot(StatsScene):
         a = history_card(2001, r"DASH-Sodium: \ Sacks et al., \ \emph{NEJM}",
                          r"412 adults fed set diets with 50, \ 100 or 150 mmol of sodium a day, \ for 30 days each, in random order: "
                          r"high to low lowered systolic pressure by 6.7 mm Hg on a typical American diet",
-                         color=HIT, width=11.6, font_size=22).move_to([0, 1.6, 0])
+                         color=HIT, width=11.6, font_size=22, pic="salt").move_to([0, 1.6, 0])
         b = history_card(2013, r"He, \ Li \& MacGregor: \ a meta-analysis, \ \emph{BMJ}",
                          r"34 randomized trials of salt reduction for 4 weeks or more: \ 4.4 g a day less salt "
                          r"(1.75 g of sodium) lowered systolic pressure by 4.2 mm Hg",
-                         color=HIT, width=11.6, font_size=22).move_to([0, -0.9, 0])
+                         color=HIT, width=11.6, font_size=22, pic="salt").move_to([0, -0.9, 0])
         foot = label(r"about 2.4 to 2.9 mm Hg per g of sodium; \ randomization balances baseline confounders in expectation", font_size=24,
                      color=OBS).to_edge(DOWN, buff=0.5)
         with self.voiceover(

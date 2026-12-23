@@ -85,12 +85,12 @@ class Intermission(SoundScene):
             snd.wait_until("film_end")
             self.play(*[FadeOut(m) for m in (ax, grown, *dots, *labs, year, leg, src, stag)], run_time=1.0)
             story = point_cards([
-                (r"the price of light", r"45{,}000 times cheaper \\ since 1800", LIGHT),
-                (r"non-rival ideas", r"increasing returns; \\ room for monopoly", IDEA),
-                (r"AK and spillovers", r"growth without end, \\ on a knife edge", OUTPUT),
-                (r"Romer", r"research for profit; \\ too little of it", RESEARCH),
-                (r"creative destruction", r"too much or too little, \\ by step size", WEDGE),
-                (r"harder to find", r"researchers $\times$23, \\ growth flat", HOLD),
+                (r"the price of light", r"45{,}000 times cheaper \\ since 1800", LIGHT, "light_bulb"),
+                (r"non-rival ideas", r"increasing returns; \\ room for monopoly", IDEA, "disc"),
+                (r"AK and spillovers", r"growth without end, \\ on a knife edge", OUTPUT, "growth_line"),
+                (r"Romer", r"research for profit; \\ too little of it", RESEARCH, "flask"),
+                (r"creative destruction", r"too much or too little, \\ by step size", WEDGE, "explosion"),
+                (r"harder to find", r"researchers $\times$23, \\ growth flat", HOLD, "decay"),
             ], width=12.6, cols=3, font_size=22).move_to(DOWN * 0.3)
             head = label(r"The story so far", font_size=40).to_edge(UP, buff=0.5)
             self.play(FadeIn(head), LaggedStart(*[FadeIn(c, shift=UP * 0.1) for c in story.cards], lag_ratio=0.6),

@@ -122,12 +122,12 @@ class Health(VoiceoverScene):
     def doctors(self):
         T = tables.HEALTH_49.data
         cards = point_cards([
-            (r"the doctor decides", r"patients know little: \\ the doctor advises \\ and sells the care", HEALTH),
+            (r"the doctor decides", r"patients know little: \\ the doctor advises \\ and sells the care", HEALTH, "stethoscope"),
             (r"Gruber and Owings", rf"US births fell \\ {T['births_fall']}\% in 1970--82; \\ where they fell most, "
-                                   r"\\ caesareans rose most", CHILD),
-            (r"a small part", r"induced demand \\ explains little of \\ the rise in \\ caesareans", GREY_B),
+                                   r"\\ caesareans rose most", CHILD, "cradle"),
+            (r"a small part", r"induced demand \\ explains little of \\ the rise in \\ caesareans", GREY_B, "pie"),
             (r"hospital prices", rf"no rival nearby: \\ prices about \\ {T['monopoly']}\% higher than \\ with four "
-                                 r"or more", LOSS),
+                                 r"or more", LOSS, "hospital"),
         ], width=12.8, cols=4, font_size=18).move_to(DOWN * 0.2)
         head = label(r"where the market for care is not like other markets", font_size=30,
                      color=E.ACCENT).to_edge(UP, buff=0.6)

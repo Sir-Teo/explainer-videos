@@ -89,7 +89,7 @@ class Marr(VoiceoverScene):
         vs = label(r"Which one explains the mind?", font_size=40).to_edge(UP, buff=0.3)
         marr = history_card(1982, r"David Marr, \ \emph{Vision}", r"published two years after his death at "
                             r"thirty-five: \ both, \ and a third thing that matters more than either",
-                            color=P.ACCENT, width=10.0, font_size=28).to_edge(DOWN, buff=0.3)
+                            color=P.ACCENT, width=10.0, font_size=28, pic="eye").to_edge(DOWN, buff=0.3)
         with self.voiceover(
             "So now there are two sciences of one thing. One group opens the skull, and studies neurons. "
             "<bookmark mark='a'/> The other draws information flowing between boxes, and never touches a brain. "

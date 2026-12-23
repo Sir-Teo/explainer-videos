@@ -56,7 +56,7 @@ class OnYou(VoiceoverScene):
     def reveal(self):
         d = archive.FORER_1949.data
         hc = history_card(1949, r"Bertram Forer", rf"{d['n']} students take a personality test; a week "
-                          r"later each is handed ``their'' result", color=P.ARCHIVE, width=7.4, font_size=26)
+                          r"later each is handed ``their'' result", color=P.ARCHIVE, width=7.4, font_size=26, pic="clipboard")
         hc.move_to([-3.2, 2.35, 0])
         high = d["n"] - d["below_4"]
         crowd = people_row(d["n"], [P.ACCENT] * high + [GREY_C] * d["below_4"], height=0.56, buff=0.11, per_row=13)

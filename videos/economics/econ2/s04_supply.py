@@ -67,7 +67,7 @@ class Supply(VoiceoverScene):
     def scissors(self):
         hc = history_card(1890, r"Alfred Marshall, \ \emph{Principles of Economics}",
                           r"the book that taught demand and supply to the world for half a century", color=E.ACCENT,
-                          width=8.0, font_size=25).to_edge(UP, buff=0.45)
+                          width=8.0, font_size=25, pic="scissors").to_edge(UP, buff=0.45)
         q1 = quote_card(r"The `cost of production principle' and the `final utility' principle are undoubtedly "
                         r"component parts of the one all-ruling law of supply and demand; each may be compared to one "
                         r"blade of a pair of scissors.", r"Marshall, \emph{Principles} (1890)", width=11.6,

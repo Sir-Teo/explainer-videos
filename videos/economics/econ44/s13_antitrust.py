@@ -77,11 +77,11 @@ class Antitrust(VoiceoverScene):
 
     def cases(self):
         cards = point_cards([
-            (r"the conduct", r"Google paid to be \\ the default search \\ engine on phones \\ and browsers", BUS),
-            (r"the finding", r"August 2024: \\ an illegal monopoly \\ in general search", LOSS),
+            (r"the conduct", r"Google paid to be \\ the default search \\ engine on phones \\ and browsers", BUS, "search_page"),
+            (r"the finding", r"August 2024: \\ an illegal monopoly \\ in general search", LOSS, "gavel"),
             (r"the remedy", r"September 2025: \\ no sale of Chrome; \\ no exclusive deals; \\ some data shared",
-             PATIENT),
-            (r"the question", r"do defaults decide \\ markets? \ (Part 42's \\ lesson, \ for firms)", E.ACCENT),
+             PATIENT, "!web_page"),
+            (r"the question", r"do defaults decide \\ markets? \ (Part 42's \\ lesson, \ for firms)", E.ACCENT, "?"),
         ], width=12.8, cols=4, font_size=17).move_to(DOWN * 0.1)
         head = label(r"\emph{United States v. Google}", font_size=28, color=E.ACCENT).to_edge(UP, buff=0.6)
         tag = published_tag(tables.ANTITRUST.tag, corner=DR, font_size=11)

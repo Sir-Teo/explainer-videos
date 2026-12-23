@@ -131,7 +131,7 @@ class Outro(VoiceoverScene):
     def next_part(self):
         hc = history_card(2013, r"Thomas Herndon", r"a graduate student asked to replicate a famous result for a "
                           r"class: \ growth falls sharply once public debt passes 90\% of GDP. \ A spreadsheet formula "
-                          r"had left out five countries", color=E.ACCENT, width=10.4, font_size=24)
+                          r"had left out five countries", color=E.ACCENT, width=10.4, font_size=24, pic="table")
         nxt = VGroup(label(r"Next: \ Part 32 \ $\cdot$ \ Act VI, \ Money and the Cycle", font_size=30, color=GREY_B),
                      label(r"The Treasury", font_size=46),
                      label(r"what can a government's budget do for the economy, \ and how much debt is too much?",

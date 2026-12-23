@@ -19,9 +19,9 @@ class Neighbourhoods(VoiceoverScene):
                            notes=[rf"{C['cities']} cities, \ {C['start']}--{C['end']}", r"chance decides, \\ "
                                   r"not choice", r""], box_w=3.2, font_size=21, note_size=17).move_to(UP * 1.4)
         arms = point_cards([
-            (r"experimental", rf"a voucher usable only \\ where under {C['poverty']}\% \\ of people are poor", GAIN),
-            (r"Section 8", r"an ordinary \\ housing voucher", GOLD),
-            (r"control", r"no voucher", GREY_B),
+            (r"experimental", rf"a voucher usable only \\ where under {C['poverty']}\% \\ of people are poor", GAIN, "house_key"),
+            (r"Section 8", r"an ordinary \\ housing voucher", GOLD, "house"),
+            (r"control", r"no voucher", GREY_B, "!house_key"),
         ], width=11.4, cols=3, font_size=20).move_to(DOWN * 1.4)
         why = label(r"the cure for sorting, \ as in chapter 4: \ randomize who moves", font_size=20,
                     color=E.ACCENT).to_edge(DOWN, buff=0.35)

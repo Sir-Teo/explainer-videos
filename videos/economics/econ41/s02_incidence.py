@@ -96,10 +96,10 @@ class Incidence(VoiceoverScene):
         F = load("harberger")["fps"]
         cards = point_cards([
             (r"the design", rf"about {F['changes']:,} changes \\ in German towns' \\ business tax, \\ over twenty "
-                            r"years", WHITE),
-            (r"the finding", rf"workers bear \\ about {F['fps_workers']}\% \\ of the burden", WORKER),
-            (r"it varies", r"with labour market \\ institutions, \\ and with how easily \\ firms shift profits", RATE),
-            (r"what it means", r"a corporate tax \\ is partly a tax \\ on wages", E.ACCENT),
+                            r"years", WHITE, "map_dots"),
+            (r"the finding", rf"workers bear \\ about {F['fps_workers']}\% \\ of the burden", WORKER, "briefcase"),
+            (r"it varies", r"with labour market \\ institutions, \\ and with how easily \\ firms shift profits", RATE, "two_paths"),
+            (r"what it means", r"a corporate tax \\ is partly a tax \\ on wages", E.ACCENT, "note_bill"),
         ], width=12.8, cols=4, font_size=19).move_to(DOWN * 0.1)
         head = label(r"what the data say: \ Fuest, \ Peichl and Siegloch (2018)", font_size=26,
                      color=E.ACCENT).to_edge(UP, buff=0.6)

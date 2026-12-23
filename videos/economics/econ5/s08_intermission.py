@@ -122,12 +122,12 @@ class Intermission(SoundScene):
             self.play(*[FadeOut(m) for m in (segs, legend, year, sp, ax, tf, th, tl, tag, stag, verdict)],
                       run_time=1.0)
             story = point_cards([
-                (r"a ranking", r"complete, transitive, continuous: \\ the money pump punishes cycles", IC),
-                (r"utility as a label", r"only the order counts; \\ the MRS survives relabelling", E.ACCENT),
-                (r"shapes", r"substitutes, complements, \\ Cobb--Douglas, CES", "#C9A0FF"),
-                (r"the tangency", r"MRS = price ratio; \\ $\lambda$, the value of a dollar", BUDGET),
-                (r"corners and kinks", r"jumps at a bulk price; \\ bunching at a tax credit's kink", VIOL),
-                (r"your eleven choices", r"next: \ do they fit together?", PASS),
+                (r"a ranking", r"complete, transitive, continuous: \\ the money pump punishes cycles", IC, "steps"),
+                (r"utility as a label", r"only the order counts; \\ the MRS survives relabelling", E.ACCENT, "price_tag"),
+                (r"shapes", r"substitutes, complements, \\ Cobb--Douglas, CES", "#C9A0FF", "curves_race"),
+                (r"the tangency", r"MRS = price ratio; \\ $\lambda$, the value of a dollar", BUDGET, "tangent"),
+                (r"corners and kinks", r"jumps at a bulk price; \\ bunching at a tax credit's kink", VIOL, "spike"),
+                (r"your eleven choices", r"next: \ do they fit together?", PASS, "puzzle"),
             ], width=12.6, cols=3, font_size=22).move_to(DOWN * 0.3)
             head = label(r"The story so far", font_size=40).to_edge(UP, buff=0.5)
             self.play(FadeIn(head), LaggedStart(*[FadeIn(c, shift=UP * 0.1) for c in story.cards], lag_ratio=0.6),

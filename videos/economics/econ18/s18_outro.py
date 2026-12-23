@@ -129,7 +129,7 @@ class Outro(VoiceoverScene):
 
     def next_part(self):
         hc = history_card(1798, r"the Reverend Thomas Malthus", r"population, \ unchecked, \ outruns food: \ living "
-                          r"standards can never rise for long", color=E.ACCENT, width=10.4, font_size=24)
+                          r"standards can never rise for long", color=E.ACCENT, width=10.4, font_size=24, pic="wheat")
         nxt = VGroup(label(r"Next: \ Part 19 \ $\cdot$ \ Act V, \ The Long Run", font_size=30, color=GREY_B),
                      label(r"The Great Escape", font_size=46),
                      label(r"why was almost everyone poor for almost all of history, \ and what changed?",

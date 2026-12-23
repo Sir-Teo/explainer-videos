@@ -70,15 +70,15 @@ class Frontier(VoiceoverScene):
     def beliefs(self):
         c1 = history_card(2004, r"Manski: \ ``Measuring Expectations''", r"stop inferring beliefs from choices; \ "
                           r"ask people for probabilities, \ and test the answers", color=LATER, width=12.0,
-                          font_size=23)
+                          font_size=23, pic="speech")
         c2 = history_card(2002, r"Hurd and McGarry: \ the chance of living to 75", r"in the Health and Retirement "
                           r"Study, those still alive years later had reported survival chances about 50\% higher "
                           r"than those who died; \ people revised them after a new diagnosis", color=SAFE,
-                          width=12.0, font_size=23)
+                          width=12.0, font_size=23, pic="dice")
         c3 = history_card(2018, r"Falk and colleagues: \ the Global Preference Survey",
                           r"risk taking, patience, trust and more, \ for about 80{,}000 people in 76 countries; \ "
                           r"preferences differ across countries, \ and differ more within them", color=TODAY,
-                          width=12.0, font_size=23)
+                          width=12.0, font_size=23, pic="world")
         g = VGroup(c1, c2, c3).arrange(DOWN, buff=0.35, aligned_edge=LEFT).move_to(DOWN * 0.1)
         tag = published_tag(r"Manski, Econometrica (2004); Hurd and McGarry, EJ (2002); Falk et al., QJE (2018)",
                             corner=DR, font_size=13)

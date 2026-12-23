@@ -20,7 +20,7 @@ class Hook(StatsScene):
         hc = history_card(1926, r"G. Udny Yule, \ presidential address, \ Royal Statistical Society",
                           r"``Why do we sometimes get nonsense-correlations between time-series?'': \ two series that "
                           r"merely drift with time can correlate almost perfectly", color=SERIES, width=10.4, font_size=24
-                          ).move_to([0, 1.1, 0])
+                          , pic="two_trends").move_to([0, 1.1, 0])
         rows = fit_rows(VGroup(
             label(r"ordinary sampling methods need independence or exchangeability", font_size=24),
             label(r"a time series remembers: \ this year looks like last year", font_size=24, color=RES),

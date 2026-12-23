@@ -68,13 +68,13 @@ class Facts(VoiceoverScene):
         S = load("scorecard")
         cards = point_cards([
             (r"firm sizes follow Zipf", r"shown in Part 43; \ the random-growth mechanism was built for cities "
-             r"(Part 37), \ never run for firms", GREY_B),
+             r"(Part 37), \ never run for firms", GREY_B, "bars_two"),
             (r"long expansions, \ short recessions", r"shown in Part 27; \ the equilibrium cycle of Part 29 is "
-             r"symmetric, \ and a switching model only describes it", TOLL),
+             r"symmetric, \ and a switching model only describes it", TOLL, "hockey"),
             (r"the yield curve inverts before recessions", r"shown in Part 57's probit; \ no part built the "
-             r"expectations that would make it", DATA),
+             r"expectations that would make it", DATA, "laffer"),
             (r"what that means", r"three Facts the series could show but not yet explain: \ the next economics' "
-             r"work, \ listed in the open", MODEL),
+             r"work, \ listed in the open", MODEL, "?"),
         ], width=12.6, cols=2, font_size=19).move_to(DOWN * 0.2)
         head = label(rf"the {S['n'] - S['filled']} that stayed open", font_size=30, color=E.ACCENT).to_edge(UP,
                                                                                                        buff=0.5)

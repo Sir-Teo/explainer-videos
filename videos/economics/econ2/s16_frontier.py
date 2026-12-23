@@ -70,11 +70,11 @@ class Frontier(VoiceoverScene):
         head = heading(r"What is open")
         items = [
             (r"is it collusion?", r"programs that were never told to cooperate: \ who is responsible, \ and what "
-             r"would the law forbid? (Parts 12, 59)", E.MISS),
+             r"would the law forbid? (Parts 12, 59)", E.MISS, "robot_head"),
             (r"thin markets", r"where few trades happen, \ how is a price discovered at all: \ new commodities, "
-             r"carbon, \ rare assets (Parts 16, 44)", COFFEE),
+             r"carbon, \ rare assets (Parts 16, 44)", COFFEE, "map_dots"),
             (r"speed", r"when prices change in microseconds, \ the race to be first can waste resources: \ batch "
-             r"auctions as a fix (Part 23)", E.DEMAND),
+             r"auctions as a fix (Part 23)", E.DEMAND, "clock"),
         ]
         pc = point_cards(items, width=12.8, cols=3, font_size=22).move_to(UP * 0.3)
         star = label(r"$\star$ \ research problem: \ in Agora, replace the learning traders with two Q-learning "

@@ -120,11 +120,11 @@ class KeyPlayer(VoiceoverScene):
         cards = point_cards([
             (r"the reflection problem", r"friends behave alike because they influence each other, \ because they "
              r"chose each other, \ or because they share a school: \ the averages alone cannot tell (Manski, \ 1993)",
-             SHOCK),
+             SHOCK, "two_squares"),
             (r"a network helps", r"a friend's friend who is not your friend moves your friend but not you directly: \ "
-             r"an instrument built from the network itself (Bramoullé, \ Djebbari and Fortin, \ 2009)", LINK),
-            (r"or randomize", r"assign roommates or classmates at random, \ and the sorting goes away", GAIN),
-            (r"the lesson", r"the key-player policy is only as good as the evidence that effort is contagious", GDP),
+             r"an instrument built from the network itself (Bramoullé, \ Djebbari and Fortin, \ 2009)", LINK, "map_dots"),
+            (r"or randomize", r"assign roommates or classmates at random, \ and the sorting goes away", GAIN, "dice"),
+            (r"the lesson", r"the key-player policy is only as good as the evidence that effort is contagious", GDP, "clipboard"),
         ], cols=2, width=12.8, font_size=19).next_to(head, DOWN, buff=0.45)
         tag = published_tag(r"Manski, \ Review of Economic Studies 60(3) (1993); \ Bramoullé, \ Djebbari and Fortin, "
                             r"\ Journal of Econometrics 150(1) (2009)", corner=DL, font_size=12)

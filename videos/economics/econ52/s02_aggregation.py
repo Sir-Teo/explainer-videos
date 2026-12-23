@@ -84,7 +84,7 @@ class Aggregation(VoiceoverScene):
         ).arrange(DOWN, buff=0.3).next_to(eq, DOWN, buff=0.6)
         hc = history_card(1953, r"W. M. Gorman, \ \emph{Econometrica}",
                           r"``Community preference fields'': \ the condition under which a society's demand behaves "
-                          r"like one consumer's", color=E.ACCENT, width=10.4, font_size=21).to_edge(DOWN, buff=0.5)
+                          r"like one consumer's", color=E.ACCENT, width=10.4, font_size=21, pic="p5").to_edge(DOWN, buff=0.5)
         with self.voiceover(
             "William Gorman stated the condition in 1953. <bookmark mark='a'/> If every household's spending is a "
             "straight line in its income, <bookmark mark='b'/> and the lines have the same slope, the same "

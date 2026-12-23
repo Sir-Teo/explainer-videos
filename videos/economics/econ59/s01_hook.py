@@ -16,7 +16,7 @@ class Hook(VoiceoverScene):
     def story(self):
         deal = history_card(1996, r"Staples agrees to buy Office Depot", r"about \$4 billion: \ the two biggest of "
                             r"America's three office-supply superstore chains", color=GOV, width=11.0,
-                            font_size=24).to_edge(UP, buff=0.6)
+                            font_size=24, pic="shop").to_edge(UP, buff=0.6)
         sides = VGroup(
             VGroup(label(r"the companies", font_size=26, color=DEF),
                    wrapped_label(r"office supplies are sold by supermarkets, drugstores, warehouse clubs and mail "
@@ -27,7 +27,7 @@ class Hook(VoiceoverScene):
                                  5.0, 21, WHITE)).arrange(DOWN, aligned_edge=LEFT, buff=0.2),
         ).arrange(RIGHT, buff=1.0, aligned_edge=UP).next_to(deal, DOWN, buff=0.7)
         verdict = history_card(1997, r"Judge Thomas Hogan, \ 30 June", r"the merger is enjoined; \ the companies "
-                               r"abandon it", color=E.ACCENT, width=8.0, font_size=22).next_to(sides, DOWN,
+                               r"abandon it", color=E.ACCENT, width=8.0, font_size=22, pic="gavel").next_to(sides, DOWN,
                                                                                                buff=0.6)
         tag = published_tag(r"FTC v. Staples, 970 F. Supp. 1066 (D.D.C. 1997); \ FTC case summary", corner=DL,
                             font_size=12)

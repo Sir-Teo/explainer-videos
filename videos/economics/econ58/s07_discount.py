@@ -113,13 +113,13 @@ class Discount(VoiceoverScene):
         tl = VGroup(
             history_card(2003, r"HM Treasury, \ the Green Book", r"3.5\% for thirty years, \ declining after",
                          color=RATE,
-                         width=5.6, font_size=18),
+                         width=5.6, font_size=18, pic="hourglass"),
             history_card(2003, r"OMB Circular A-4", r"7\% (the return on private capital) \ and 3\% (consumers' "
-                         r"rate), \ both reported", color=COST, width=5.6, font_size=18),
+                         r"rate), \ both reported", color=COST, width=5.6, font_size=18, pic="hourglass"),
             history_card(2023, r"OMB's revision", rf"{T['omb_2023']:.1f}\%, \ from thirty years of real Treasury "
-                         r"yields; \ rescinded in February 2025", color=BEN, width=5.6, font_size=18),
+                         r"yields; \ rescinded in February 2025", color=BEN, width=5.6, font_size=18, pic="hourglass"),
             history_card(2026, r"the Treasury's review", r"Freeman and Groom: \ 3.00\% for years 1 to 30, \ "
-                         r"accepted in October", color=BEN, width=5.6, font_size=18),
+                         r"accepted in October", color=BEN, width=5.6, font_size=18, pic="hourglass"),
         ).arrange(DOWN, buff=0.16).to_edge(RIGHT, buff=0.3).shift(DOWN * 0.35)
         tag = published_tag(tables.DISCOUNT_58.tag, corner=DL, font_size=12)
         with self.voiceover(

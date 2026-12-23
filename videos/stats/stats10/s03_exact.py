@@ -159,7 +159,7 @@ class Exact(StatsScene):
             bars.add(Rectangle(width=0.32, height=max(abs(top[1] - bot[1]), 1e-3), stroke_width=0,
                                fill_color=DATA if v > 0 else REJ, fill_opacity=0.85).move_to((top + bot) / 2))
         hc = history_card(1876, r"Charles Darwin, \ \emph{Cross and Self Fertilisation}", r"15 pairs of maize plants, \ one cross- and "
-                          r"one self-fertilized, \ grown in the same pots", color=DATA, width=4.8, font_size=20).move_to([4.6, 1.6, 0])
+                          r"one self-fertilized, \ grown in the same pots", color=DATA, width=4.8, font_size=20, pic="corn_plant").move_to([4.6, 1.6, 0])
         rows = fit_rows(VGroup(
             MathTex(rf"\textstyle\sum d_i = {d['sum']:.0f}", font_size=32, color=OBS),
             label(r"13 of 15 favour crossing", font_size=24),

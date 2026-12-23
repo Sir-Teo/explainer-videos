@@ -19,16 +19,16 @@ class Practice(VoiceoverScene):
         head[1].next_to(head[0], DOWN, buff=0.2)
         items = [
             (r"market researchers", r"conjoint surveys: \ choose between product profiles, \ and the trade-offs "
-                                    r"price each feature, \ even a patented one in court", E.ACCENT),
+                                    r"price each feature, \ even a patented one in court", E.ACCENT, "options"),
             (r"recommender teams", r"clicks, plays and purchases as revealed preference; \ the Netflix Prize "
-                                   r"(2006--09) paid \$1 million for 10\%", "#C9A0FF"),
+                                   r"(2006--09) paid \$1 million for 10\%", "#C9A0FF", "tv"),
             (r"demand analysts", r"discrete-choice models of which car, which cereal, \ which airline: \ "
-                                 r"the engine of Part 43", IC),
+                                 r"the engine of Part 43", IC, "car"),
             (r"transport planners", r"the value of time from route and mode choices: \ McFadden's BART model, "
-                                    r"\ and every road appraisal since", PASS),
-            (r"pricing teams", r"price experiments: \ how many still buy when the price rises \ (Part 61)", BUDGET),
+                                    r"\ and every road appraisal since", PASS, "bus"),
+            (r"pricing teams", r"price experiments: \ how many still buy when the price rises \ (Part 61)", BUDGET, "price_tag"),
             (r"welfare economists", r"when choices conflict, \ which ones count? \ (Bernheim and Rangel, 2009; "
-                                    r"Part 45)", VIOL),
+                                    r"Part 45)", VIOL, "scales"),
         ]
         pc = point_cards(items, width=12.8, cols=2, font_size=22).move_to(DOWN * 0.55)
         with self.voiceover(

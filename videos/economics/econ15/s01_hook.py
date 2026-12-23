@@ -17,7 +17,7 @@ class Hook(VoiceoverScene):
     def fable(self):
         hc = history_card(1952, r"James Meade, \ the Economic Journal", r"an orchard and a beekeeper: \ the textbook "
                           r"example of a benefit no market can price", color=DEMAND, width=11.4, font_size=24
-                          ).to_edge(UP, buff=0.45)
+                          , pic="bee").to_edge(UP, buff=0.45)
         q = quote_card(r"``the apple-farmer cannot charge the bee-keeper for the bees' food''", r"James Meade, 1952",
                        width=10.4, font_size=26, color=DEMAND).next_to(hc, DOWN, buff=0.5)
         rows = VGroup(
@@ -45,7 +45,7 @@ class Hook(VoiceoverScene):
     def contracts(self):
         b = load("bees")
         hc = history_card(1972, r"Steven Cheung, \ Washington State", r"asking the beekeepers what they are paid",
-                          color=GOOD, width=11.0, font_size=24).to_edge(UP, buff=0.45)
+                          color=GOOD, width=11.0, font_size=24, pic="bee").to_edge(UP, buff=0.45)
         rows = VGroup(
             label(r"nine beekeepers, \ about 10,000 hives, \ trucked from farm to farm", font_size=24),
             label(r"orchards pay the beekeepers to bring their hives: \ a pollination fee", font_size=24,
@@ -76,12 +76,12 @@ class Hook(VoiceoverScene):
 
     def today(self):
         rows = point_cards([
-            (r"a kiln's smoke", r"over a neighbour's \\ drying fish", SMOKE),
-            (r"a car at rush hour", r"slows every \\ car behind it", ROAD),
-            (r"a power station", r"acid rain, \\ far downwind", SOCIAL),
-            (r"a vaccination", r"protects the \\ unvaccinated too", GOOD),
-            (r"a discovery", r"others build on it \\ for free", POT),
-            (r"a fishing boat", r"leaves fewer fish \\ for every other", FISH),
+            (r"a kiln's smoke", r"over a neighbour's \\ drying fish", SMOKE, "factory"),
+            (r"a car at rush hour", r"slows every \\ car behind it", ROAD, "car"),
+            (r"a power station", r"acid rain, \\ far downwind", SOCIAL, "coal_plant"),
+            (r"a vaccination", r"protects the \\ unvaccinated too", GOOD, "syringe"),
+            (r"a discovery", r"others build on it \\ for free", POT, "light_bulb"),
+            (r"a fishing boat", r"leaves fewer fish \\ for every other", FISH, "sailboat"),
         ], width=12.6, cols=3, font_size=22).move_to(DOWN * 0.3)
         head = label(r"my choice lands on you, \ and nobody pays", font_size=32, color=E.ACCENT).to_edge(UP,
                                                                                                     buff=0.5)

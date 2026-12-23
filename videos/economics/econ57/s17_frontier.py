@@ -15,13 +15,13 @@ class Frontier(VoiceoverScene):
         cards = point_cards([
             (r"language models as forecasters", r"asked questions about events after their training ended, \ "
              r"systems built on language models have come close to crowds of human forecasters \ (Halawi et al.\ "
-             r"2024); \ scoring them fairly needs the same rules: \ no peeking at the answer", SPF),
+             r"2024); \ scoring them fairly needs the same rules: \ no peeking at the answer", SPF, "robot_head"),
             (r"real-time distributions", r"not just how fast the economy grows but who gains: \ Thomas Blanchet, \ "
-             r"Emmanuel Saez and Gabriel Zucman's real-time inequality accounts, \ monthly", LATEST),
+             r"Emmanuel Saez and Gabriel Zucman's real-time inequality accounts, \ monthly", LATEST, "clock"),
             (r"official statistics, \ rebuilt", r"payrolls benchmarked to tax records, \ prices scraped by the "
-             r"agencies themselves, \ and response rates to surveys that keep falling", FIRST),
+             r"agencies themselves, \ and response rates to surveys that keep falling", FIRST, "table"),
             (r"forecasting the forecasters", r"what moves markets is the surprise: \ models of the consensus, \ and "
-             r"of when forecasters revise, \ are now part of the job", GB),
+             r"of when forecasters revise, \ are now part of the job", GB, "crystal"),
         ], width=12.6, cols=2, font_size=19).move_to(DOWN * 0.15)
         head = label(r"what remains open", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         tag = published_tag(r"Halawi, \ Zhang, \ Yueh-Han and Steinhardt, \ NeurIPS (2024); \ Blanchet, \ Saez and "

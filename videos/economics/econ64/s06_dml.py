@@ -84,13 +84,13 @@ class DML(VoiceoverScene):
         eq.to_edge(UP, buff=0.8)
         cards = point_cards([
             (r"orthogonality", r"partial the controls out of both $y$ and $d$, \ as Robinson did in 1988: \ errors in "
-             r"$\hat m$ and $\hat\ell$ then enter only as a product, \ so small errors stay small", CAUSE),
+             r"$\hat m$ and $\hat\ell$ then enter only as a product, \ so small errors stay small", CAUSE, "separator"),
             (r"cross-fitting", r"fit the learners on one part of the sample and use them on another, \ then swap: \ "
-             r"the learner never grades its own homework", ALGO),
+             r"the learner never grades its own homework", ALGO, "shuffle"),
             (r"what it buys", r"any learner fast enough \ (forests, \ boosting, \ the lasso, \ networks) \ for the "
-             r"nuisances, \ and an ordinary standard error for $\theta$", TRUTHC),
+             r"nuisances, \ and an ordinary standard error for $\theta$", TRUTHC, "robot_head"),
             (r"what it does not", r"no design: \ if a confounder is unmeasured, \ double ML is as biased as OLS",
-             HOLD),
+             HOLD, "!shield_check"),
         ], cols=2, width=12.8, font_size=19).next_to(eq, DOWN, buff=0.55)
         with self.voiceover(
             "Two ideas make it work. <bookmark mark='a'/> First, orthogonality. Partial the controls out of both "

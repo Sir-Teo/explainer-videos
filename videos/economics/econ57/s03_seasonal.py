@@ -73,7 +73,7 @@ class Seasonal(VoiceoverScene):
                     rf"{S['rms_robust_pre']:.0f} thousand \\ (root mean square)", font_size=17,
                     color=GREY_A).next_to(ax, RIGHT, buff=0.4)
         shiskin = history_card(1965, r"Julius Shiskin, \ the Census Bureau", r"X-11: \ a seasonal factor for each "
-                               r"month, \ re-estimated as the years pass", color=LATEST, width=6.0, font_size=18)
+                               r"month, \ re-estimated as the years pass", color=LATEST, width=6.0, font_size=18, pic="calendar")
         shiskin.move_to(UP * 0.4)
         with self.voiceover(
             "How is it done? Julius Shiskin's X-11 method, developed at the Census Bureau in the 1960s, still sits "

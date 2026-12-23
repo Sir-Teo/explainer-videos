@@ -113,13 +113,13 @@ class PlayIt(VoiceoverScene):
         T = tables.CERTAINTY_49.data
         cards = point_cards([
             (r"Nagin's review", r"the evidence that \\ being caught deters \\ is far more consistent \\ than "
-                                r"for longer \\ sentences", CHANCE),
+                                r"for longer \\ sentences", CHANCE, "bell_ring"),
             (r"Lee and McCrary", r"at 18, \ Florida's \\ penalties jump; \\ offending falls " + rf"{T['lm_drop']}\%"
-                                 r" \\ (no more than " + rf"{T['lm_bound']}\%)", FINE),
+                                 r" \\ (no more than " + rf"{T['lm_bound']}\%)", FINE, "decay"),
             (r"the young", r"an elasticity to \\ sentence length no \\ more negative than \\ " +
-                           f"{T['lm_elasticity']:.2f}".replace("-", "{-}"), FINE),
+                           f"{T['lm_elasticity']:.2f}".replace("-", "{-}"), FINE, "person"),
             (r"Becker's reading", r"if the chance deters \\ more, \ offenders act \\ as if they like risk, \\ or "
-                                  r"discount the future", E.ACCENT),
+                                  r"discount the future", E.ACCENT, "clock"),
         ], width=12.8, cols=4, font_size=18).move_to(DOWN * 0.2)
         head = label(r"what the data say: \ certainty over severity", font_size=30, color=E.ACCENT).to_edge(UP,
                                                                                                       buff=0.6)

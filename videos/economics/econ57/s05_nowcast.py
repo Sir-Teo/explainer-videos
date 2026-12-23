@@ -100,7 +100,7 @@ class Nowcast(VoiceoverScene):
         tag = island_tag(r"simulated: \ the Island's factor model", corner=DR, font_size=12)
         grs = history_card(2008, r"Giannone, \ Reichlin and Small", r"a dynamic factor model of some two hundred "
                            r"monthly series, \ run through the Kalman filter as each is released", color=NOW,
-                           width=6.4, font_size=19).move_to(UP * 0.2)
+                           width=6.4, font_size=19, pic="radar").move_to(UP * 0.2)
         with self.voiceover(
             "The method central banks use now is a dynamic factor model, after James Stock and Mark Watson, run "
             "through the Kalman filter, as Domenico Giannone, Lucrezia Reichlin and David Small showed in 2008. "

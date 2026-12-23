@@ -15,7 +15,7 @@ class Surplus(VoiceoverScene):
     def dupuit(self):
         hc = history_card(1844, r"Jules Dupuit, \ engineer of the Ponts et Chauss\'ees",
                           r"``On the measurement of the utility of public works'': \ what is a bridge worth?",
-                          color=E.CS, width=7.4, font_size=24).to_corner(UL, buff=0.45)
+                          color=E.CS, width=7.4, font_size=24, pic="bridge").to_corner(UL, buff=0.45)
         ax = price_axes(10, (0, 10), x_length=6.6, y_length=3.8, qticks=None, pticks=None,
                         qlabel=r"crossings a day", plabel=r"what a crossing is worth to each traveller",
                         center=LEFT * 2.6 + DOWN * 0.95)

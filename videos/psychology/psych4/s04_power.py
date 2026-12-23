@@ -46,7 +46,7 @@ class Power(VoiceoverScene):
         leg = legend([(SIZE["0.8"], r"large effect, $d = 0.8$"), (SIZE["0.5"], r"medium, $d = 0.5$"),
                       (SIZE["0.2"], r"small, $d = 0.2$")], font_size=24).move_to([4.5, 2.0, 0])
         hc = history_card(1962, r"Jacob Cohen", rf"works out the power of every study in a year of one journal",
-                          color=P.ARCHIVE, width=5.4, font_size=24).move_to([4.2, 0.35, 0])
+                          color=P.ARCHIVE, width=5.4, font_size=24, pic="gauge_face").move_to([4.2, 0.35, 0])
         cohen = VGroup(
             label(rf"for a medium effect: \ {r2(c['power_medium'])}", font_size=36, color=SIZE["0.5"]),
             label(r"a coin toss, for a real effect of ordinary size", font_size=24, color=GREY_A),

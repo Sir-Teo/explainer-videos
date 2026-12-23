@@ -63,13 +63,13 @@ class Intermission(SoundScene):
             self.wait(1.0)
             self.play(*[FadeOut(m) for m in (ax, zero, grow_f, grow_s, year, key, src, stag)], run_time=1.0)
             story = point_cards([
-                (r"how long a price lasts", r"4.3 months with sales; \\ 8--11 without", PRICE),
+                (r"how long a price lasts", r"4.3 months with sales; \\ 8--11 without", PRICE, "price_tag"),
                 (r"menu costs", rf"a 1\% error: \ profit {100 * M['rows'][0]['profit_loss']:.2f}\%, \\ "
-                                rf"output {100 * M['rows'][0]['output_loss']:.1f}\%", FLEX),
-                (r"Calvo", rf"$\pi = \beta \mathbb{{E}}\pi' + \kappa x$, \\ $\kappa = {C['base']['kappa']:.2f}$", INFL),
-                (r"the IS curve", r"the real rate \\ against the natural rate", OUTPUT),
-                (r"Taylor", rf"{T['fit']['pi']:.2f} on inflation, \\ {T['fit']['gap']:.2f} on the gap", CB),
-                (r"solved", r"the Taylor principle: \\ more than one for one", RATE),
+                                rf"output {100 * M['rows'][0]['output_loss']:.1f}\%", FLEX, "options"),
+                (r"Calvo", rf"$\pi = \beta \mathbb{{E}}\pi' + \kappa x$, \\ $\kappa = {C['base']['kappa']:.2f}$", INFL, "dice"),
+                (r"the IS curve", r"the real rate \\ against the natural rate", OUTPUT, "scissors"),
+                (r"Taylor", rf"{T['fit']['pi']:.2f} on inflation, \\ {T['fit']['gap']:.2f} on the gap", CB, "gauge_face"),
+                (r"solved", r"the Taylor principle: \\ more than one for one", RATE, "shield_check"),
             ], width=12.6, cols=3, font_size=22).move_to(DOWN * 0.3)
             head = label(r"The story so far", font_size=40).to_edge(UP, buff=0.5)
             self.play(FadeIn(head), LaggedStart(*[FadeIn(c, shift=UP * 0.1) for c in story.cards], lag_ratio=0.6),

@@ -25,7 +25,7 @@ class Hook(StatsScene):
         hc = history_card(1952, r"Warren Torgerson, \ \emph{Psychometrika}",
                           r"`Multidimensional scaling: \ I. Theory and method.' \ Given only the distances between "
                           r"things, \ recover where the things are: \ points in a space whose distances match",
-                          color=PATH, width=11.0, font_size=23).move_to([0, 1.0, 0])
+                          color=PATH, width=11.0, font_size=23, pic="pin").move_to([0, 1.0, 0])
         rows = fit_rows(VGroup(
             label(r"no coordinates, \ no map: \ only a table of distances", font_size=24),
             label(r"can the map be rebuilt from the table alone?", font_size=24, color=PATH),

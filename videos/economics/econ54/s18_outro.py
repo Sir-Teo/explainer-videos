@@ -137,7 +137,7 @@ class Outro(VoiceoverScene):
     def next_part(self):
         hc = history_card(1992, r"Christopher Sims and the price puzzle",
                           r"in his vector autoregressions for five countries, \ prices rose after the central bank "
-                          r"raised its rate", color=E.ACCENT, width=10.4, font_size=23)
+                          r"raised its rate", color=E.ACCENT, width=10.4, font_size=23, pic="price_tag")
         nxt = VGroup(label(r"Next: \ Part 55 \ $\cdot$ \ Act X, \ The Graduate Core", font_size=30, color=GREY_B),
                      label(r"Identifying Macro", font_size=46),
                      label(r"with one history and no control group, \ how can anyone say what a policy did?",

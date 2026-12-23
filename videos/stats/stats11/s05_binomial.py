@@ -37,11 +37,11 @@ class Binomial(StatsScene):
     def history(self):
         cards = VGroup(
             history_card(1927, r"E. B. Wilson, \ \emph{JASA} 22", r"invert the score test: \ ``probable inference, \ the law of succession''",
-                         color=METHOD_COL["wilson"], width=4.0, font_size=20),
+                         color=METHOD_COL["wilson"], width=4.0, font_size=20, pic="intervals"),
             history_card(1934, r"C. Clopper \& E. S. Pearson", r"invert exact tests: \ never below 95\%", color=METHOD_COL["clopper_pearson"],
-                         width=4.0, font_size=20),
+                         width=4.0, font_size=20, pic="intervals"),
             history_card(1998, r"A. Agresti \& B. Coull", r"``Approximate is better than `exact''': \ add two successes and two failures",
-                         color=METHOD_COL["agresti_coull"], width=4.0, font_size=20),
+                         color=METHOD_COL["agresti_coull"], width=4.0, font_size=20, pic="ruler"),
         ).arrange(RIGHT, buff=0.3).move_to([0, 0.9, 0])
         foot = label(r"and Jeffreys' Bayesian interval, \ which Brown, Cai \& DasGupta (2001) found behaves like a good confidence interval",
                      font_size=24, color=METHOD_COL["jeffreys"]).to_edge(DOWN, buff=1.0)

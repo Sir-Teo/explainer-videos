@@ -16,10 +16,10 @@ class Transport(VoiceoverScene):
         TR = load("transport")
         D = TR["donaldson"]
         cards = point_cards([
-            (r"trade costs fell", r"and so did the gaps \\ between prices \\ in different districts", ROAD),
-            (r"trade rose", r"between districts, \\ and with the world", CITY),
-            (r"real income rose", rf"about {D['income']}\% \\ in a district \\ the line reached", GAIN),
-            (r"as theory said", r"a trade model's \\ formula for the gains \\ matched the data", E.ACCENT),
+            (r"trade costs fell", r"and so did the gaps \\ between prices \\ in different districts", ROAD, "price_tag"),
+            (r"trade rose", r"between districts, \\ and with the world", CITY, "railcar"),
+            (r"real income rose", rf"about {D['income']}\% \\ in a district \\ the line reached", GAIN, "coins_up"),
+            (r"as theory said", r"a trade model's \\ formula for the gains \\ matched the data", E.ACCENT, "shield_check"),
         ], width=12.8, cols=4, font_size=20).move_to(DOWN * 0.1)
         head = label(r"the railways of colonial India", font_size=28, color=E.ACCENT).to_edge(UP, buff=0.6)
         foot = label(r"the same logic as chapter 2's railway, \ and Part 35's gains from trade", font_size=19,

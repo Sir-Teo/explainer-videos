@@ -14,10 +14,10 @@ class PlayIt(VoiceoverScene):
     def choose(self):
         cards = point_cards([
             (r"A: \ falls 10\%", r"New Jersey's restaurants \\ cut a tenth of jobs \\ relative to Pennsylvania",
-             CHIP[0]),
-            (r"B: \ falls 3\%", r"a small loss, \\ as the textbook's \\ modest elasticities say", CHIP[1]),
-            (r"C: \ no change", r"employers absorb it \\ in prices or profits", CHIP[2]),
-            (r"D: \ rises", r"New Jersey gains \\ jobs relative \\ to Pennsylvania", CHIP[3]),
+             CHIP[0], "decay"),
+            (r"B: \ falls 3\%", r"a small loss, \\ as the textbook's \\ modest elasticities say", CHIP[1], "decay"),
+            (r"C: \ no change", r"employers absorb it \\ in prices or profits", CHIP[2], "$=$"),
+            (r"D: \ rises", r"New Jersey gains \\ jobs relative \\ to Pennsylvania", CHIP[3], "steps"),
         ], width=12.6, cols=4, font_size=20).move_to(UP * 0.1)
         q = wrapped_label(r"New Jersey's minimum rises 19\%, \ Pennsylvania's does not: \ by November, \ how does "
                           r"employment in New Jersey's restaurants compare?", 12.0, 26, E.ACCENT).to_edge(UP, buff=0.6)

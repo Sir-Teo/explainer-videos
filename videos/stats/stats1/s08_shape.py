@@ -183,7 +183,7 @@ class Shape(StatsScene):
         res.arrange(DOWN, aligned_edge=LEFT, buff=0.2).move_to([4.5, 0.4, 0])
         hc = history_card(1896, r"Vilfredo Pareto, \emph{Cours d'\'economie politique}",
                           r"incomes in many countries fall on a straight line on these axes", color=S.MUSEUM,
-                          width=4.8, font_size=20).move_to([4.5, -2.0, 0])
+                          width=4.8, font_size=20, pic="straight").move_to([4.5, -2.0, 0])
         cavs = note(r"Clauset, Shalizi \& Newman (2009): \ a straight line on log--log axes is not proof").to_corner(
             DL, buff=0.3)
         with self.voiceover(

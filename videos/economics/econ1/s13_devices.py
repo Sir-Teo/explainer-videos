@@ -93,7 +93,9 @@ class Devices(VoiceoverScene):
     def facts_(self):
         groups = facts.GROUPS
         counts = {g: sum(1 for f in facts.FACTS if f.group == g) for g in groups}
-        items = [(g, rf"{counts[g]} facts", E.ACCENT if g in ("markets", "growth") else GREY_B) for g in groups]
+        drawn = {"households and firms": "family", "markets": "price_tag", "growth": "growth_line", "cycles": "wave",
+                 "money and finance": "bank_building", "the world": "world", "distribution": "pie"}
+        items = [(g, rf"{counts[g]} facts", E.ACCENT if g in ("markets", "growth") else GREY_B, drawn[g]) for g in groups]
         pc = point_cards(items, width=12.4, cols=4, font_size=22).move_to(DOWN * 0.2)
         head = VGroup(label(r"The Facts", font_size=48, color=E.ACCENT),
                       label(rf"{len(facts.FACTS)} regularities any account of an economy has to reproduce",

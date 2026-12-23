@@ -33,7 +33,7 @@ class Hook(VoiceoverScene):
         ak = load("lemons")["ak"]
         hc = history_card(1967, r"George Akerlof, \ a young assistant professor at Berkeley", r"a paper about used cars: \ why a market "
                           r"can shrink, \ or vanish, \\ when sellers know more than buyers", color=LEMON, width=11.4,
-                          font_size=24).to_edge(UP, buff=0.45)
+                          font_size=24, pic="car").to_edge(UP, buff=0.45)
         cards = VGroup(
             journal_card(r"American Economic Review", r"too trivial to publish", SIGNAL),
             journal_card(r"Review of Economic Studies", r"too trivial to publish", POOL),
@@ -68,7 +68,7 @@ class Hook(VoiceoverScene):
         ak = load("lemons")["ak"]
         hc = history_card(1970, r"``The Market for `Lemons': \ Quality Uncertainty and the Market Mechanism''",
                           rf"thirteen pages in the \emph{{Quarterly Journal of Economics}}, \ pp.\ {ak['pages'][0]}"
-                          rf"--{ak['pages'][1]}", color=LEMON, width=11.4, font_size=24).to_edge(UP, buff=0.5)
+                          rf"--{ak['pages'][1]}", color=LEMON, width=11.4, font_size=24, pic="car").to_edge(UP, buff=0.5)
         rows = VGroup(
             label(r"it was correct, \ and economics was different", font_size=27, color=EQ),
             label(r"the start of the economics of information: \ used cars, \ insurance, \ credit, \ jobs",
@@ -94,12 +94,12 @@ class Hook(VoiceoverScene):
 
     def today(self):
         rows = point_cards([
-            (r"used cars", r"the seller has \\ driven it", USED),
-            (r"health insurance", r"you know your \\ own health", GOOD),
-            (r"loans", r"the borrower knows \\ the project", SIGNAL),
-            (r"hiring", r"the applicant knows \\ how good they are", POOL),
-            (r"online sellers", r"a stranger, \\ a photo, \ a promise", LEMON),
-            (r"art and antiques", r"is it real?", LOSS),
+            (r"used cars", r"the seller has \\ driven it", USED, "car"),
+            (r"health insurance", r"you know your \\ own health", GOOD, "heart"),
+            (r"loans", r"the borrower knows \\ the project", SIGNAL, "bank_building"),
+            (r"hiring", r"the applicant knows \\ how good they are", POOL, "briefcase"),
+            (r"online sellers", r"a stranger, \\ a photo, \ a promise", LEMON, "laptop"),
+            (r"art and antiques", r"is it real?", LOSS, "photo"),
         ], width=12.6, cols=3, font_size=22).move_to(DOWN * 0.3)
         head = label(r"one side knows something the other can't see", font_size=32, color=E.ACCENT
                      ).to_edge(UP, buff=0.5)

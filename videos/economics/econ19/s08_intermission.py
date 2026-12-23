@@ -98,12 +98,12 @@ class Intermission(SoundScene):
             self.play(*[FadeOut(m) for m in (ax, *grown.values(), year, legend, src, stag,
                                              *[m for m, _, _ in notes_])], run_time=1.0)
             story = point_cards([
-                (r"Play it", r"the line leaves the floor \\ around 1800", GDP),
-                (r"the model", r"technology buys \\ people, \ not income", POP),
-                (r"England's curve", r"1\% more people, \\ 0.9\% lower wages", WAGE),
-                (r"the Black Death", r"the mechanism, \\ run backwards", DEATH),
-                (r"why Britain?", r"prices, \ ideas, \\ institutions", TECH),
-                (r"why not China?", r"a late accident, \\ or a long lead?", CN),
+                (r"Play it", r"the line leaves the floor \\ around 1800", GDP, "controller"),
+                (r"the model", r"technology buys \\ people, \ not income", POP, "curves_race"),
+                (r"England's curve", r"1\% more people, \\ 0.9\% lower wages", WAGE, "scatter"),
+                (r"the Black Death", r"the mechanism, \\ run backwards", DEATH, "rat"),
+                (r"why Britain?", r"prices, \ ideas, \\ institutions", TECH, "light_bulb"),
+                (r"why not China?", r"a late accident, \\ or a long lead?", CN, "world"),
             ], width=12.6, cols=3, font_size=22).move_to(DOWN * 0.3)
             head = label(r"The story so far", font_size=40).to_edge(UP, buff=0.5)
             self.play(FadeIn(head), LaggedStart(*[FadeIn(c, shift=UP * 0.1) for c in story.cards], lag_ratio=0.6),

@@ -99,11 +99,11 @@ class Robots(VoiceoverScene):
         A = tables.AR_2020.data
         cards = point_cards([
             (r"jobs", rf"one more robot per \\ thousand workers: \\ employment rate \\ $-${A['emp_pp']} points",
-             LOSS),
-            (r"wages", rf"and wages \\ $-${A['wage_pct']:.2f}\%", LOSS),
+             LOSS, "robot_arm"),
+            (r"wages", rf"and wages \\ $-${A['wage_pct']:.2f}\%", LOSS, "note_bill"),
             (r"not something else", r"distinct from imports \\ from China and Mexico, \\ offshoring, \ other IT, \\ "
-                                    r"routine decline", WHITE),
-            (r"no pre-trends", r"the most exposed zones \\ did not differ \\ before 1990", GAIN),
+                                    r"routine decline", WHITE, "container"),
+            (r"no pre-trends", r"the most exposed zones \\ did not differ \\ before 1990", GAIN, "straight"),
         ], width=12.8, cols=4, font_size=19).move_to(DOWN * 0.1)
         head = label(r"what Acemoglu and Restrepo found, \ 1990--2007", font_size=26, color=E.ACCENT).to_edge(
             UP, buff=0.6)

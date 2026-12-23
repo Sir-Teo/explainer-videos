@@ -134,7 +134,7 @@ class Outro(VoiceoverScene):
     def next_part(self):
         hc = history_card(2023, r"Silicon Valley Bank", r"on Thursday 9 March its customers ask to withdraw 42 billion "
                           r"dollars, \ mostly from their phones; \ by the next morning the bank is closed",
-                          color=E.ACCENT, width=10.4, font_size=24)
+                          color=E.ACCENT, width=10.4, font_size=24, pic="phone")
         nxt = VGroup(label(r"Next: \ Part 26 \ $\cdot$ \ Act VI, \ Money and the Cycle", font_size=30, color=GREY_B),
                      label(r"Banks and Runs", font_size=46),
                      label(r"why are banks fragile, \ and can they be made safe?", font_size=26,

@@ -55,10 +55,10 @@ class Audits(VoiceoverScene):
 
     def why(self):
         cards = point_cards([
-            (r"free riding", r"each villager gains \\ little from going \\ to a meeting: \\ chapter one", FEW),
-            (r"what is visible", r"wages paid to \\ neighbours, \ yes; \\ gravel in the \\ road, \ no", VOTER),
-            (r"elite capture", r"meetings can be \\ dominated by those \\ being watched", ELITE),
-            (r"credible threat", r"auditors can \\ prosecute; \\ neighbours can \\ only complain", AUDIT),
+            (r"free riding", r"each villager gains \\ little from going \\ to a meeting: \\ chapter one", FEW, "p1"),
+            (r"what is visible", r"wages paid to \\ neighbours, \ yes; \\ gravel in the \\ road, \ no", VOTER, "note_bill"),
+            (r"elite capture", r"meetings can be \\ dominated by those \\ being watched", ELITE, "crown"),
+            (r"credible threat", r"auditors can \\ prosecute; \\ neighbours can \\ only complain", AUDIT, "eye"),
         ], width=12.8, cols=4, font_size=18).move_to(DOWN * 0.2)
         head = label(r"why the cure from below did so little", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.6)
         tag = published_tag(tables.OLKEN_2007.tag, corner=DR, font_size=11)

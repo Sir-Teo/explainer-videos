@@ -43,10 +43,10 @@ class Change(WatchScene):
             "    t = subtotal(order) * discount(order.customer)",
             "    return round(t, 2)",
         ], size=16)
-        pair = VGroup(before, after).arrange(RIGHT, buff=0.8, aligned_edge=UP).next_to(head, DOWN, buff=0.5)
+        pair = VGroup(before, after).arrange(RIGHT, buff=2.2, aligned_edge=UP).next_to(head, DOWN, buff=0.5)
         arrow = Arrow(before.get_right(), after.get_left(), buff=0.1, color=YES, stroke_width=3)
         arrow.set_y(pair.get_y())
-        al = label(r"extract function, \ twice", font_size=17, color=YES).next_to(arrow, UP, buff=0.05)
+        al = label(r"extract function, \\ twice", font_size=17, color=YES).next_to(arrow, UP, buff=0.05)
         lines = VGroup(
             wrapped_label(r"\textbf{refactoring} \ (Opdyke, 1992; \ Fowler, 1999): \ a change of structure that "
                           r"provably preserves behaviour, \ in small named steps \ (extract function, \ rename, \ "

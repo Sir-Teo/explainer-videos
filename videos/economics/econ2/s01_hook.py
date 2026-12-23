@@ -15,7 +15,7 @@ class Hook(VoiceoverScene):
         call = calls.CALLS["smith_1956"]
         when = history_card(r"autumn 1955", r"Vernon Smith, 28, Purdue University",
                             r"teaching his first course in the principles of economics", color=E.DEMAND, width=6.6,
-                            font_size=26).to_edge(UP, buff=0.45).to_edge(LEFT, buff=0.6)
+                            font_size=26, pic="chalkboard").to_edge(UP, buff=0.45).to_edge(LEFT, buff=0.6)
         ask = quote_card(r"Why/how could any market approximate a competitive equilibrium?",
                          r"Vernon Smith, looking back (Nobel autobiography, 2002)", width=6.2, font_size=28,
                          color=E.DEMAND).next_to(when, DOWN, buff=0.4).align_to(when, LEFT)
@@ -43,7 +43,7 @@ class Hook(VoiceoverScene):
             self.play(FadeIn(plan, shift=LEFT * 0.2))
         self.wait(0.4)
         jan = history_card(r"January 1956", r"the first session", r"22 students, each with one private card",
-                           color=E.ACCENT, width=5.6, font_size=26)
+                           color=E.ACCENT, width=5.6, font_size=26, pic="p4")
         amazed = quote_card(r"To my amazement the experimental market converged `quickly' to near the predicted "
                             r"equilibrium price and exchange volume \dots", r"Smith (2002)", width=7.4,
                             font_size=28, color=E.ACCENT)

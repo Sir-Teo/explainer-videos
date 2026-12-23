@@ -101,9 +101,9 @@ class Tests(StatsScene):
 
     def behrens(self):
         h1 = history_card(1929, r"W.-U. Behrens; \ then Fisher (1935)", r"two normal means, \ unequal unknown variances: \ no exact "
-                          r"$t$ reference law free of the variance ratio, \ the Behrens--Fisher problem", color=ALTC, width=6.0, font_size=22).move_to([-3.3, 1.0, 0])
+                          r"$t$ reference law free of the variance ratio, \ the Behrens--Fisher problem", color=ALTC, width=6.0, font_size=22, pic="bell").move_to([-3.3, 1.0, 0])
         h2 = history_card(1947, r"B. L. Welch, \ \emph{Biometrika} 34", r"use each group's own variance, \ and approximate the null by $t$ "
-                          r"with fractional degrees of freedom", color=ALTC, width=6.0, font_size=22).move_to([3.3, 1.0, 0])
+                          r"with fractional degrees of freedom", color=ALTC, width=6.0, font_size=22, pic="bell_shift").move_to([3.3, 1.0, 0])
         df = MathTex(r"\nu = \frac{\big(s_1^2/n_1 + s_2^2/n_2\big)^2}{\frac{(s_1^2/n_1)^2}{n_1 - 1} + \frac{(s_2^2/n_2)^2}{n_2 - 1}}",
                      font_size=34, color=OBS).move_to([0, -1.5, 0])
         lab = label(r"the Welch--Satterthwaite degrees of freedom (Satterthwaite, 1946)", font_size=22, color=GREY_A).next_to(df, DOWN, buff=0.25)

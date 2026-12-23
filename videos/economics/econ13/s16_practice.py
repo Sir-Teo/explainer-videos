@@ -41,7 +41,7 @@ class Practice(VoiceoverScene):
     def limits(self):
         hc = history_card(2011, r"Test-Achats, \ the European Court of Justice", r"insurers in the European Union may "
                           r"not charge men and women different premiums: \\ from 21 December 2012, \ one price for "
-                          r"both", color=POOL, width=11.4, font_size=24).to_edge(UP, buff=0.5)
+                          r"both", color=POOL, width=11.4, font_size=24, pic="umbrella").to_edge(UP, buff=0.5)
         rows = VGroup(
             label(r"society sometimes forbids what is observable: \ sex, \ genes, \ in some places credit scores",
                   font_size=23),
@@ -70,12 +70,12 @@ class Practice(VoiceoverScene):
 
     def kit(self):
         rows = point_cards([
-            (r"the diagram", r"estimate demand and \\ cost from price variation", LOSS),
-            (r"the test", r"cover against claims, \\ given the price", SIGNAL),
-            (r"menus", r"deductibles that sort \\ the careful from the rest", GOOD),
-            (r"risk adjustment", r"formulas that pay \\ for sicker members", USED),
-            (r"credit scoring", r"screening without \\ raising the rate", POOL),
-            (r"platform trust", r"reviews, \ escrow, \\ guarantees", LEMON),
+            (r"the diagram", r"estimate demand and \\ cost from price variation", LOSS, "scissors"),
+            (r"the test", r"cover against claims, \\ given the price", SIGNAL, "scatter"),
+            (r"menus", r"deductibles that sort \\ the careful from the rest", GOOD, "options"),
+            (r"risk adjustment", r"formulas that pay \\ for sicker members", USED, "stethoscope"),
+            (r"credit scoring", r"screening without \\ raising the rate", POOL, "pay_card"),
+            (r"platform trust", r"reviews, \ escrow, \\ guarantees", LEMON, "star"),
         ], width=12.6, cols=3, font_size=22).move_to(DOWN * 0.1)
         head = label(r"the information economist's kit", font_size=34, color=E.ACCENT).to_edge(UP, buff=0.5)
         foot = label(r"social insurance: \ Part 42; \ platforms: \ Part 61; \ incentives inside the contract: \ Part 14",

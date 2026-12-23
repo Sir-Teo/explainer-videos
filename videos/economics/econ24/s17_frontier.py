@@ -110,10 +110,10 @@ class Frontier(VoiceoverScene):
 
     def open_(self):
         cards = point_cards([
-            (r"the fundamental surplus", r"how much of a job's output \\ is really left over?", HOLD),
-            (r"wages of new hires", r"how sticky, \ and \\ how measured?", WAGE),
-            (r"engineered matching", r"do platforms raise $A$, \\ or only move who gets hired?", MATCH),
-            (r"applications written by AI", r"when everyone's letter is good, \\ what does a letter signal?", JOB),
+            (r"the fundamental surplus", r"how much of a job's output \\ is really left over?", HOLD, "pie"),
+            (r"wages of new hires", r"how sticky, \ and \\ how measured?", WAGE, "thermometer"),
+            (r"engineered matching", r"do platforms raise $A$, \\ or only move who gets hired?", MATCH, "gear"),
+            (r"applications written by AI", r"when everyone's letter is good, \\ what does a letter signal?", JOB, "envelope"),
         ], width=12.0, cols=2, font_size=22).move_to(DOWN * 0.2)
         head = label(r"open questions", font_size=34, color=E.ACCENT).to_edge(UP, buff=0.6)
         with self.voiceover(

@@ -130,7 +130,7 @@ class Outro(VoiceoverScene):
     def next_part(self):
         hc = history_card(1930, r"Keynes writes to his grandchildren", r"in a hundred years, \ he says, \ the "
                           r"standard of living will be four to eight times higher and the working week fifteen "
-                          r"hours; \ the hundred years are up in 2030", color=E.ACCENT, width=10.4, font_size=23)
+                          r"hours; \ the hundred years are up in 2030", color=E.ACCENT, width=10.4, font_size=23, pic="quill")
         nxt = VGroup(label(r"Next: \ Part 65 \ $\cdot$ \ Act XII, \ The Frontier", font_size=30, color=GREY_B),
                      label(r"The Economics of AI", font_size=46),
                      label(r"what happens to work, \ growth and incomes if machines can do most tasks?", font_size=24,

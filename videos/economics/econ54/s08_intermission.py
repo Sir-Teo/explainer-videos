@@ -72,15 +72,15 @@ class Intermission(SoundScene):
             self.wait(1.0)
             self.play(*[FadeOut(m) for m in (ax, grow, year, marks, src, stag)], run_time=1.0)
             story = point_cards([
-                (r"the railway", r"a model of choices: \ 6.3\%; \ BART carried 6.2\%", EST),
+                (r"the railway", r"a model of choices: \ 6.3\%; \ BART carried 6.2\%", EST, "railcar"),
                 (r"structural", rf"a line through history: \ {100 * H['charge_line']:.0f}\% drive; \ the "
-                 rf"logit {100 * H['charge_logit']:.0f}\%".replace("-", "{-}"), MODEL),
+                 rf"logit {100 * H['charge_logit']:.0f}\%".replace("-", "{-}"), MODEL, "gear"),
                 (r"the logit", rf"a minute's worth: \ \${C['vot']:.2f} an hour \ (planted \${C['vot_truth']:.2f})",
-                 DATA),
-                (r"Play it", r"patience and caution move every fact the same way", CAUTION),
-                (r"GMM", rf"Euler conditions, \ no solving; \ a mispriced asset: \ $J = {Gm['bad_J']:.0f}$", THEORY),
+                 DATA, "clock"),
+                (r"Play it", r"patience and caution move every fact the same way", CAUTION, "controller"),
+                (r"GMM", rf"Euler conditions, \ no solving; \ a mispriced asset: \ $J = {Gm['bad_J']:.0f}$", THEORY, "$f(x)$"),
                 (r"simulation", rf"indirect inference: \ error {M['ii']['rmse']:.2f}, \ against "
-                 rf"{M['naive']['rmse']:.2f}", PATIENCE),
+                 rf"{M['naive']['rmse']:.2f}", PATIENCE, "laptop"),
             ], width=12.6, cols=3, font_size=21).move_to(DOWN * 0.3)
             head = label(r"The story so far", font_size=40).to_edge(UP, buff=0.5)
             self.play(FadeIn(head), LaggedStart(*[FadeIn(c, shift=UP * 0.1) for c in story.cards], lag_ratio=0.6),

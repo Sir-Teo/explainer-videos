@@ -20,7 +20,7 @@ class Cournot(VoiceoverScene):
         hc = history_card(1838, r"Antoine Augustin Cournot, \ \emph{Recherches sur les principes math\'ematiques de "
                           r"la th\'eorie des richesses}", r"two owners of mineral springs \ sell the same water; \ "
                           r"each decides how much to bring to market, \\ and the price is whatever sells it all",
-                          color=LEADER, width=11.8, font_size=24).to_edge(UP, buff=0.45)
+                          color=LEADER, width=11.8, font_size=24, pic="bottle").to_edge(UP, buff=0.45)
         rows = VGroup(
             label(r"each owner takes the other's quantity as given, \ and chooses the best reply to it", font_size=24),
             label(r"an equilibrium: \ each quantity is the best reply to the other \ (Nash's idea, \ 112 years early)",

@@ -54,7 +54,7 @@ class Integrity(StatsScene):
         r = wages / wheat
         hc = history_card(1786, r"William Playfair, \emph{The Commercial and Political Atlas}",
                           r"the line chart and the bar chart; \ the pie chart in 1801", color=S.MUSEUM, width=5.2,
-                          font_size=20).to_corner(UR, buff=0.3)
+                          font_size=20, pic="bars_two").to_corner(UR, buff=0.3)
         src = historical_tag(r"Playfair (1821), \emph{A Letter on our Agricultural Distresses}; via Friendly")
         with self.voiceover(
             "Most of the pictures in this part were invented by one man. <bookmark mark='a'/> William Playfair, a "
@@ -121,7 +121,7 @@ class Integrity(StatsScene):
             "picture to be true at a glance, and to be unarguable."
         ) as vo:
             hn = history_card(1858, r"Florence Nightingale", r"\emph{Notes on Matters Affecting the Health \dots\ of "
-                              r"the British Army}", color=S.MUSEUM, width=5.0, font_size=20).move_to([3.6, 0.6, 0])
+                              r"the British Army}", color=S.MUSEUM, width=5.0, font_size=20, pic="hospital").move_to([3.6, 0.6, 0])
             self.play(FadeIn(src), FadeIn(leg), FadeIn(hn, shift=UP * 0.2), FadeIn(t1))
             vo.wait_until("a")
             self.play(FadeOut(hn), LaggedStart(*[GrowFromPoint(w, np.array([-3.4, -0.4, 0]))

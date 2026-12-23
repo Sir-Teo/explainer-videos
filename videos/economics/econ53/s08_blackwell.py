@@ -37,7 +37,7 @@ class Blackwell(VoiceoverScene):
         tag = published_tag(r"Blackwell, \ Annals of Mathematical Statistics 24 (1953)", corner=DR, font_size=12)
         hc = history_card(1953, r"David Blackwell", r"``Equivalent comparisons of experiments'': \ when one source "
                           r"of information is better for every decision maker", color=RECEIVER, width=10.0,
-                          font_size=24).move_to(UP * 0.4)
+                          font_size=24, pic="flask").move_to(UP * 0.4)
         with self.voiceover(
             "Information is worth something because it changes decisions, and different decision makers want "
             "different things. Is there ever a sense in which one source of information is simply better? In 1953 "

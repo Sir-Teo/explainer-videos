@@ -117,7 +117,7 @@ class TrialUnit(StatsScene):
         hc = history_card(1978, r"Jerome Cornfield, \ \emph{Randomization by group: \ a formal analysis}",
                           r"in the \emph{American Journal of Epidemiology}, \ on community trials of heart disease prevention: "
                           r"towns, \ schools and workplaces randomized whole",
-                          color=CASE1, width=11.4, font_size=23).move_to([0, 1.4, 0])
+                          color=CASE1, width=11.4, font_size=23, pic="p9").move_to([0, 1.4, 0])
         q = VGroup(
             label(r"``Randomization by group accompanied by an analysis appropriate to", font_size=27),
             label(r"randomization by individual is an exercise in self-deception,", font_size=27),

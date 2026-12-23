@@ -133,7 +133,7 @@ class Outro(VoiceoverScene):
     def next_part(self):
         hc = history_card(2014, r"New Year's Eve, \ New York", r"a software fault switches off a ride-hailing "
                           r"app's surge pricing at the busiest moment of the year; \ requests pile up, \ drivers do "
-                          r"not come", color=E.ACCENT, width=10.4, font_size=23)
+                          r"not come", color=E.ACCENT, width=10.4, font_size=23, pic="taxi")
         nxt = VGroup(label(r"Next: \ Part 61 \ $\cdot$ \ Act XI, \ Economics at Work", font_size=30, color=GREY_B),
                      label(r"Economics at the Platforms", font_size=46),
                      label(r"what do the economists inside technology companies do?", font_size=24,

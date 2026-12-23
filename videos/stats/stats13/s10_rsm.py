@@ -30,7 +30,7 @@ class Surface(StatsScene):
         hc = history_card(1951, r"George Box \ and \ K. B. Wilson, \ Imperial Chemical Industries",
                           r"``On the experimental attainment of optimum conditions'': \ a chemical yield depends on temperature, \ "
                           r"pressure, \ time and concentrations; \ find the best settings in as few runs as possible", color=S.POST,
-                          width=10.6, font_size=22).move_to([0, 1.3, 0])
+                          width=10.6, font_size=22, pic="flask").move_to([0, 1.3, 0])
         rows = fit_rows(VGroup(
             label(r"in a factory, \ runs can be quicker than field trials: \ experiment sequentially", font_size=24),
             label(r"far from the top, \ the surface looks like a plane: \ fit one, \ and climb", font_size=24, color=S.POST),

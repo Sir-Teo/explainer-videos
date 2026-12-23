@@ -106,7 +106,7 @@ class Variance(StatsScene):
     def petersburg(self):
         d = load("variance")
         hc = history_card(1738, r"Daniel Bernoulli, \ St.\ Petersburg Academy", r"the problem: \ his cousin "
-                          r"Nicolaus Bernoulli, \ 1713", color=S.MUSEUM, width=5.2, font_size=22).to_corner(UL, buff=0.35)
+                          r"Nicolaus Bernoulli, \ 1713", color=S.MUSEUM, width=5.2, font_size=22, pic="coin").to_corner(UL, buff=0.35)
         coins = VGroup()
         for k in range(1, 6):
             seq = VGroup(*[Circle(radius=0.17, stroke_width=0, fill_color=GREY_B if j < k - 1 else S.ACCENT,

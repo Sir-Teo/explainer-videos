@@ -45,7 +45,7 @@ class Competition(StatsScene):
     def history(self):
         hc = history_card(1979, r"S. Makridakis \& M. Hibon, \ \emph{JRSS A}",
                           r"``Accuracy of forecasting: \ an empirical investigation'': \ 111 series, \ and the sophisticated "
-                          r"methods were not more accurate than simple ones", color=OBS, width=10.4, font_size=24).move_to([0, 1.6, 0])
+                          r"methods were not more accurate than simple ones", color=OBS, width=10.4, font_size=24, pic="crystal").move_to([0, 1.6, 0])
         rows = fit_rows(VGroup(
             label(r"the discussants objected: \ the methods must have been misapplied", font_size=22, color=GREY_A),
             label(r"so Makridakis invited the experts to run their own methods", font_size=22),

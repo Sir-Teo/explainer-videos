@@ -17,7 +17,7 @@ class Hook(StatsScene):
         hc = history_card(1900, r"David Hilbert, \ the International Congress of Mathematicians, \ Paris",
                           r"twenty-three problems to define the century's mathematics; \ the sixth asked for axioms for "
                           r"probability; \ Kolmogorov axiomatized probability in 1933 \ (Part 43)",
-                          color=PROBC, width=11.4, font_size=23).move_to([0, 1.1, 0])
+                          color=PROBC, width=11.4, font_size=23, pic="?").move_to([0, 1.1, 0])
         q = VGroup(
             label(r"``As long as a branch of science offers an abundance of problems,", font_size=27),
             label(r"so long is it alive.''", font_size=27, color=S.ACCENT),

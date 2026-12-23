@@ -105,7 +105,7 @@ class SecondDegree(VoiceoverScene):
     def damaged(self):
         hc = history_card(1996, r"Raymond Deneckere and Preston McAfee", r"``Damaged Goods'': \ firms that spend money "
                           r"to make a cheaper version of a product worse", color=HOLD, width=11.0,
-                          font_size=24).to_edge(UP, buff=0.6)
+                          font_size=24, pic="laptop").to_edge(UP, buff=0.6)
         rows = VGroup(
             label(r"a printer sold cheaper, \ slowed down by an extra part; \ a chip sold with a feature switched "
                   r"off", font_size=24),

@@ -34,7 +34,7 @@ class BeforeAxioms(StatsScene):
         cap.next_to(circ, DOWN, buff=0.7)
         hc = history_card(r"c.\,1564", r"Gerolamo Cardano: \ physician, \ mathematician, \ gambler",
                           r"\emph{Liber de ludo aleae}, \ the Book on Games of Chance; \ printed in 1663, a century "
-                          r"after he wrote it", color=S.MUSEUM, width=5.6, font_size=23).move_to([3.4, 1.6, 0])
+                          r"after he wrote it", color=S.MUSEUM, width=5.6, font_size=23, pic="dice").move_to([3.4, 1.6, 0])
         dfn = definition_card(r"Classical probability", r"if the outcomes are \emph{equally likely}, \ "
                               r"$P(A) = \dfrac{\text{outcomes in } A}{\text{all outcomes}} = \dfrac{|A|}{|\Omega|}$",
                               color=EXACT, width=5.6, font_size=24).move_to([3.4, -1.6, 0])
@@ -76,7 +76,7 @@ class BeforeAxioms(StatsScene):
             cols.add(VGroup(head, rows, tot))
         cols.arrange(RIGHT, buff=2.2, aligned_edge=UP).move_to([0.2, -0.3, 0])
         hc = history_card(r"c.\,1620", r"Galileo Galilei", r"\emph{On a discovery concerning dice}", color=S.MUSEUM,
-                          width=4.6, font_size=22).to_corner(UL, buff=0.35)
+                          width=4.6, font_size=22, pic="dice").to_corner(UL, buff=0.35)
         q = label(r"why does $10$ come up more often than $9$?", font_size=30).to_edge(UP, buff=0.5).shift(RIGHT * 1.8)
         key = label(r"the dice are \emph{distinguishable}: \ count \emph{ordered} triples", font_size=28,
                     color=S.ACCENT).to_edge(DOWN, buff=0.35)
@@ -161,7 +161,7 @@ class BeforeAxioms(StatsScene):
     def mere(self):
         d = load("galileo")
         hc = history_card(1654, r"the Chevalier de M\'er\'e's two bets", r"Pascal to Fermat, \ 29 July 1654",
-                          color=S.MUSEUM, width=5.2, font_size=22).to_corner(UL, buff=0.35)
+                          color=S.MUSEUM, width=5.2, font_size=22, pic="dice").to_corner(UL, buff=0.35)
         b1 = VGroup(label(r"Bet 1: \ at least one six in $4$ throws of one die", font_size=28),
                     MathTex(r"1 - \left(\tfrac56\right)^{4}", r"=", r"\tfrac{671}{1296}", rf"= {d['bet1_f']:.4f}",
                             font_size=34, color=EXACT)).arrange(DOWN, aligned_edge=LEFT, buff=0.2)
@@ -225,7 +225,7 @@ class BeforeAxioms(StatsScene):
     def huygens(self):
         hc = history_card(1657, r"Christiaan Huygens, \ \emph{De ratiociniis in ludo aleae}",
                           r"the first printed book on probability: \ fourteen propositions and five problems for "
-                          r"the reader", color=S.MUSEUM, width=6.4, font_size=23).move_to([-3.3, 1.5, 0])
+                          r"the reader", color=S.MUSEUM, width=6.4, font_size=23, pic="book").move_to([-3.3, 1.5, 0])
         th = theorem_card(r"the value of a chance", r"$p$ chances of winning $a$ and $q$ chances of winning $b$, "
                           r"all equally likely, \ are worth $\dfrac{p\,a + q\,b}{p + q}$", who=r"Huygens 1657, "
                           r"Proposition III", color=EXACT, width=6.4, font_size=24).move_to([3.4, -1.0, 0])

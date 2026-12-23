@@ -77,13 +77,13 @@ class Intermission(SoundScene):
             r05 = next(r for r in Ct["rows"] if abs(r["b"] - 0.05) < 1e-9)
             story = point_cards([
                 (r"the prosecutor", rf"flag 3 in 7 innocent: \ {100 * Pr['optimal']:.0f}\% convicted, \ nobody fooled",
-                 SENDER),
-                (r"Bayesian games", r"play each type's best response, \ on average over the others", RECEIVER),
-                (r"beliefs off the path", r"beer or quiche: \ the intuitive criterion keeps only beer", BELIEF),
-                (r"cheap talk", rf"a bias of 0.05: \ {r05['N']} messages; \ a quarter: \ babble", SIGNAL),
-                (r"persuasion", r"the concave closure of the sender's value, \ at the prior", SENDER),
+                 SENDER, "gavel"),
+                (r"Bayesian games", r"play each type's best response, \ on average over the others", RECEIVER, "options"),
+                (r"beliefs off the path", r"beer or quiche: \ the intuitive criterion keeps only beer", BELIEF, "eye_crossed"),
+                (r"cheap talk", rf"a bias of 0.05: \ {r05['N']} messages; \ a quarter: \ babble", SIGNAL, "speech"),
+                (r"persuasion", r"the concave closure of the sender's value, \ at the prior", SENDER, "laffer"),
                 (r"many receivers", rf"obedient recommendations: \ {D['best']:.1f} investors, \ not {D['full']:.1f}",
-                 THEORY),
+                 THEORY, "megaphone"),
             ], width=12.6, cols=3, font_size=21).move_to(DOWN * 0.3)
             head = label(r"The story so far", font_size=40).to_edge(UP, buff=0.5)
             self.play(FadeIn(head), LaggedStart(*[FadeIn(c, shift=UP * 0.1) for c in story.cards], lag_ratio=0.6),

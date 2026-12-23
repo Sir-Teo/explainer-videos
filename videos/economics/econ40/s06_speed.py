@@ -64,10 +64,10 @@ class Speed(VoiceoverScene):
         S = load("speed")
         cards = point_cards([
             (r"scale dependence", r"growth rates that rise \\ with income: \ stars \\ reach bigger markets \\ "
-                                  r"(Part 39's superstars)", TOP),
+                                  r"(Part 39's superstars)", TOP, "multiply_tree"),
             (r"type dependence", rf"high-growth types: \\ founders, \ managers; \\ their tail exponent \\ "
-                                 rf"{S['zeta_h'][0]:.1f} $\to$ {S['zeta_h'][1]:.1f}", TYPES),
-            (r"what to look for", r"top earners' income \\ growth, \ year to year, \\ in panel tax data", MIDDLE),
+                                 rf"{S['zeta_h'][0]:.1f} $\to$ {S['zeta_h'][1]:.1f}", TYPES, "rocket"),
+            (r"what to look for", r"top earners' income \\ growth, \ year to year, \\ in panel tax data", MIDDLE, "calendar"),
         ], width=12.6, cols=3, font_size=20).move_to(DOWN * 0.1)
         head = label(r"two ways to make the tail move fast", font_size=28, color=E.ACCENT).to_edge(UP, buff=0.6)
         tag = published_tag(tables.GLLM_2016.tag, corner=DR, font_size=11)

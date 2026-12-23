@@ -97,10 +97,10 @@ class Departures(VoiceoverScene):
 
     def agents(self):
         cards = point_cards([
-            (r"the naif", r"present-biased, \\ and sure tomorrow's \\ self will do better", NAIF),
-            (r"the sophisticate", r"present-biased, \\ and knows it", SOPH),
-            (r"the loss-averse trader", r"values what \\ it owns more than \\ what it could buy", SELL),
-            (r"the inattentive buyer", r"reads the first \\ digit, \ skips \\ the fine print", BUY),
+            (r"the naif", r"present-biased, \\ and sure tomorrow's \\ self will do better", NAIF, "clock"),
+            (r"the sophisticate", r"present-biased, \\ and knows it", SOPH, "brain"),
+            (r"the loss-averse trader", r"values what \\ it owns more than \\ what it could buy", SELL, "teacup"),
+            (r"the inattentive buyer", r"reads the first \\ digit, \ skips \\ the fine print", BUY, "eye_crossed"),
         ], width=12.8, cols=4, font_size=18).move_to(DOWN * 0.3)
         head = label(r"new residents of the Island", font_size=28, color=E.ACCENT).to_edge(UP, buff=0.6)
         foot = label(r"each is one equation away from Part 5's agent, \ and drops into the Island's markets",

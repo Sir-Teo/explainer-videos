@@ -106,7 +106,7 @@ class Robust(StatsScene):
     def box(self):
         hc = history_card(1953, r"George Box, \ ``Non-normality and tests on variances''", r"\emph{Biometrika} 40: \ to test variances "
                           r"before an analysis of variance is like ``putting to sea in a rowing boat to find out whether conditions are "
-                          r"sufficiently calm for an ocean liner to leave port''", color=S.MUSEUM, width=9.6, font_size=24).move_to([0, 1.3, 0])
+                          r"sufficiently calm for an ocean liner to leave port''", color=S.MUSEUM, width=9.6, font_size=24, pic="scales").move_to([0, 1.3, 0])
         rows = fit_rows(VGroup(
             label(r"he also coined the word \emph{robust} for statistics", font_size=24, color=GREY_A),
             label(r"lesson: \ check what a method assumes, \ and which assumptions it actually leans on", font_size=26, color=S.ACCENT),

@@ -78,16 +78,16 @@ class Intermission(SoundScene):
             pairs = P["pairs"]
             story = point_cards([
                 (r"the law", r"`may be substantially to lessen competition': \ a prediction, \ argued in court",
-                 GOV),
+                 GOV, "gavel"),
                 (r"the map", rf"Alder alone charges {T['lone_premium']:.0f}\% more \ than with both rivals; \ "
-                 r"but rents differ too", ALDER),
+                 r"but rents differ too", ALDER, "map_dots"),
                 (r"Play it", rf"diversion above $X/(X + M)$: \ Alder and Birch ({100 * pairs[0]['D']:.0f}\% $>$ "
-                 rf"{100 * pairs[0]['critical']:.0f}\%), \ and the kilns", BIRCH),
-                (r"the market", r"the smallest set a monopolist could raise prices in; \ beware cellophane", CEDAR),
+                 rf"{100 * pairs[0]['critical']:.0f}\%), \ and the kilns", BIRCH, "controller"),
+                (r"the market", r"the smallest set a monopolist could raise prices in; \ beware cellophane", CEDAR, "barrier"),
                 (r"pricing pressure", rf"Alder's GUPPI {100 * U['products']['Alder']['guppi']:.1f}\%; \ simulated "
-                 rf"+{100 * U['simulation']['dp'][0]:.1f}\%", SIM),
+                 rf"+{100 * U['simulation']['dp'][0]:.1f}\%", SIM, "gauge_face"),
                 (r"the curve decides", rf"the same data: \ +{Fm['rise'][0]:.1f}\% \ to \ +{Fm['rise'][3]:.1f}\%",
-                 CARTEL),
+                 CARTEL, "laffer"),
             ], width=12.6, cols=3, font_size=19).move_to(DOWN * 0.3)
             head = label(r"The story so far", font_size=40).to_edge(UP, buff=0.5)
             self.play(FadeIn(head), LaggedStart(*[FadeIn(c, shift=UP * 0.1) for c in story.cards], lag_ratio=0.6),

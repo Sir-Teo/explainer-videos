@@ -78,10 +78,10 @@ class ETI(VoiceoverScene):
 
     def choice(self):
         cards = point_cards([
-            (r"real responses", r"working, \ saving \\ and investing less: \\ a true cost", LOSS),
-            (r"relabelling", r"the same income \\ in another form, \\ or another year", RATE),
-            (r"avoidance and evasion", r"deductions, \\ shelters, \\ hiding", CAPITAL),
-            (r"a policy choice", r"a broad base with \\ few escape routes \\ makes $e$ small", GAIN),
+            (r"real responses", r"working, \ saving \\ and investing less: \\ a true cost", LOSS, "clock"),
+            (r"relabelling", r"the same income \\ in another form, \\ or another year", RATE, "price_tag"),
+            (r"avoidance and evasion", r"deductions, \\ shelters, \\ hiding", CAPITAL, "mask"),
+            (r"a policy choice", r"a broad base with \\ few escape routes \\ makes $e$ small", GAIN, "door"),
         ], width=12.8, cols=4, font_size=19).move_to(DOWN * 0.1)
         head = label(r"why the elasticity is not a law of nature", font_size=28, color=E.ACCENT).to_edge(UP,
                                                                                                 buff=0.6)

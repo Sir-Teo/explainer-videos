@@ -70,13 +70,13 @@ class Experiment(VoiceoverScene):
     def why(self):
         cards = point_cards([
             (r"they did not know", r"many owners had not heard of the practices, \ or did not believe they would "
-             r"help their plant: \ the study's main explanation", MGR),
+             r"help their plant: \ the study's main explanation", MGR, "?"),
             (r"they had no time", r"owners ran everything themselves and would not delegate beyond the family, \ so "
-             r"firms could not grow past what one person could watch", OWN),
+             r"firms could not grow past what one person could watch", OWN, "clock"),
             (r"nothing forced them", r"protected, \ fragmented markets let badly run firms survive: \ chapter one's "
-             r"weak competition", COST),
+             r"weak competition", COST, "barrier"),
             (r"elsewhere too", r"Mexico, \ 432 small firms: \ a year of consulting raised productivity, \ and "
-             r"employment about 50\% five years on \ (Bruhn, \ Karlan and Schoar)", PLANT),
+             r"employment about 50\% five years on \ (Bruhn, \ Karlan and Schoar)", PLANT, "world"),
         ], width=12.6, cols=2, font_size=20).move_to(DOWN * 0.2)
         head = label(r"why the money was left on the floor", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         tag = published_tag(r"Bloom et al., \ QJE 128(1) (2013); \ Bruhn, \ Karlan and Schoar, \ JPE 126(2) (2018)",

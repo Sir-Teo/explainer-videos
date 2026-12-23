@@ -46,13 +46,13 @@ class Reproduce(VoiceoverScene):
         D = tables.REPLICATION_67.data
         cards = point_cards([
             (r"Chang and Li, \ 2015", rf"67 papers in 13 journals: \ {D['cl_alone'][0]} reproduced from the files "
-             rf"alone; \ {D['cl_help'][0]} of {D['cl_help'][1]} with the authors' help \ (49\%)", FAIL),
+             rf"alone; \ {D['cl_help'][0]} of {D['cl_help'][1]} with the authors' help \ (49\%)", FAIL, "folder"),
             (r"the AEA Data Editor, \ since 2018", r"the code is run before publication: \ data, \ programs and a "
-             r"guide to rebuild every table", TRUE),
+             r"guide to rebuild every table", TRUE, "code_page"),
             (r"the Institute for Replication, \ 2024", rf"{D['i4r_papers']} papers: \ over "
-             rf"{100 * D['i4r_repro']:.0f}\% computationally reproducible, \ coding errors in about a quarter", PUB),
+             rf"{100 * D['i4r_repro']:.0f}\% computationally reproducible, \ coding errors in about a quarter", PUB, "magnifier"),
             (r"robustness", rf"5,511 re-analyses by other teams: \ about {100 * D['i4r_robust']:.0f}\% kept the "
-             r"original's significance", FIRST),
+             r"original's significance", FIRST, "shield_check"),
         ], width=12.6, cols=2, font_size=19).move_to(DOWN * 0.2)
         head = label(r"same data, \ same code?", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         tag = published_tag(r"Chang and Li, \ FEDS 2015-083 / \emph{CFR} (2022); \ Brodeur et al., \ IZA DP 16912 "
@@ -110,7 +110,7 @@ class Reproduce(VoiceoverScene):
         key.next_to(ax.ax, UP, buff=0.15).align_to(ax.ax, RIGHT)
         intro = history_card(r"2013", r"a graduate student's replication", r"Thomas Herndon finds a spreadsheet "
                              r"error in Reinhart and Rogoff's study of debt and growth \ (Part 32)", color=STATE,
-                             width=8.6, font_size=19).move_to(ax.ax.c2p(n / 2, -3.2))
+                             width=8.6, font_size=19, pic="table").move_to(ax.ax.c2p(n / 2, -3.2))
         side = label(rf"{n} analyses: \ {100 * M['share_neg']:.0f}\% find slower growth above the threshold; \ the "
                      rf"gap runs from {M['lo']:.1f} to {M['hi']:+.1f} points".replace("-", "{-}"), font_size=18,
                      color=E.ACCENT).to_edge(DOWN, buff=0.35)

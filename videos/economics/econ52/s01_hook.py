@@ -20,7 +20,7 @@ class Hook(VoiceoverScene):
         one_lab = label(r"the representative household", font_size=24, color=REP).next_to(one, DOWN, buff=0.3)
         hc = history_card(1992, r"Alan Kirman, \ in the \emph{Journal of Economic Perspectives}",
                           r"``Whom or what does the representative individual represent?''", color=E.ACCENT,
-                          width=10.8, font_size=24).to_edge(UP, buff=0.5)
+                          width=10.8, font_size=24, pic="p1").to_edge(UP, buff=0.5)
         verdict = label(r"it ``deserves a decent burial''", font_size=30, color=ERR).next_to(one_lab, DOWN, buff=0.35)
         tag = published_tag(r"Kirman, \ JEP 6(2) (1992)", corner=DR, font_size=12)
         with self.voiceover(
@@ -46,7 +46,7 @@ class Hook(VoiceoverScene):
         I = load("island")
         hc = history_card(1998, r"Per Krusell and Anthony Smith",
                           r"solve an economy with a whole distribution of households and aggregate shocks",
-                          color=MANY, width=10.8, font_size=24).to_edge(UP, buff=0.5)
+                          color=MANY, width=10.8, font_size=24, pic="house").to_edge(UP, buff=0.5)
         ax = plane([0, 60], [0, 0.08], center=DOWN * 1.1 + LEFT * 1.6, x_length=7.6, y_length=3.4,
                    xticks=[0, 20, 40, 60], yticks=[0, 0.04, 0.08], xlabel=r"wealth, \ in years of the average wage",
                    ylabel=r"share of households", xfmt=lambda v: f"{v:.0f}", yfmt=lambda v: f"{v:.2f}",
@@ -82,7 +82,7 @@ class Hook(VoiceoverScene):
         P = load("playit")
         hc = history_card(2018, r"Greg Kaplan, \ Benjamin Moll and Giovanni Violante",
                           r"\emph{Monetary Policy According to HANK}: \ households with little liquid wealth, \ and "
-                          r"a central bank that cuts its rate", color=INDIRECT, width=10.8, font_size=23).to_edge(
+                          r"a central bank that cuts its rate", color=INDIRECT, width=10.8, font_size=23, pic="wallet").to_edge(
             UP, buff=0.5)
         old = flow_chain([(r"the rate falls", DIRECT), (r"saving is less rewarded", DIRECT),
                           (r"spending rises", WHITE)], box_w=2.5, box_h=1.0, font_size=20, buff=0.5)

@@ -166,13 +166,13 @@ class Frontier(VoiceoverScene):
     def adaptation(self):
         H = tables.HEALTH_48.data
         cards = point_cards([
-            (r"adaptation works", rf"air conditioning cut \\ the toll of US \\ heat by about {H['ac']}\%", COOL),
+            (r"adaptation works", rf"air conditioning cut \\ the toll of US \\ heat by about {H['ac']}\%", COOL, "fan_face"),
             (r"but costs money", r"the hottest countries \\ are among the \\ poorest: \ the ones \\ least able to "
-                                 r"adapt", HEAT),
+                                 r"adapt", HEAT, "note_bill"),
             (r"and is a choice", r"where people live, \\ what farmers grow, \\ what cities build: \\ each priced, "
-                                 r"\ or not", POLICY),
+                                 r"\ or not", POLICY, "house"),
             (r"the question", r"how much of the \\ damage is left \\ once people adapt, \\ and who pays \\ for it",
-             E.ACCENT),
+             E.ACCENT, "?"),
         ], width=12.8, cols=4, font_size=18).move_to(DOWN * 0.2)
         head = label(r"who can adapt?", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.6)
         tag = published_tag(tables.HEALTH_48.tag, corner=DR, font_size=11)

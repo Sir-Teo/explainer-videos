@@ -73,16 +73,16 @@ class Intermission(SoundScene):
             self.play(*[FadeOut(m) for m in (ax, grow, year, marks, src, stag)], run_time=1.0)
             story = point_cards([
                 (r"the parade", rf"average height at minute {P['minute_mean']:.0f}; \\ the top 0.01\%: \ "
-                                rf"{P['h_top001']:.0f} m", TOP),
+                                rf"{P['h_top001']:.0f} m", TOP, "p9"),
                 (r"the measures", rf"the Island's Gini {M['m']['gini']['value']:.2f}; \\ crossing curves need "
-                                  r"\\ a value judgement", LORENZ),
+                                  r"\\ a value judgement", LORENZ, "bars_two"),
                 (r"a U", rf"the top 1\% share: \\ {film['y1928']:.0f}\% in 1928, \\ {film['low']:.0f}\% in "
-                        rf"{film['low_y']}, \ {film['last']:.0f}\% in 2022", LOSS),
-                (r"Pareto", rf"$\alpha$: \ {Pa['a1970']:.1f} in 1970, \\ {Pa['a2022']:.1f} in 2022", TOP),
+                        rf"{film['low_y']}, \ {film['last']:.0f}\% in 2022", LOSS, "u_curve"),
+                (r"Pareto", rf"$\alpha$: \ {Pa['a1970']:.1f} in 1970, \\ {Pa['a2022']:.1f} in 2022", TOP, "hockey"),
                 (r"the speed", rf"random growth: \ {S['hl_pure']:.0f} years; \\ fast types: \ "
-                               rf"{S['hl_types']:.0f}", TYPES),
+                               rf"{S['hl_types']:.0f}", TYPES, "clock"),
                 (r"wealth", rf"the top 1\%: \ {W['last']['top1']:.1f}\%; \\ the bottom half: \ "
-                            rf"{W['last']['bottom50']:.1f}\%", WEALTH),
+                            rf"{W['last']['bottom50']:.1f}\%", WEALTH, "pie"),
             ], width=12.6, cols=3, font_size=22).move_to(DOWN * 0.3)
             head = label(r"The story so far", font_size=40).to_edge(UP, buff=0.5)
             self.play(FadeIn(head), LaggedStart(*[FadeIn(c, shift=UP * 0.1) for c in story.cards], lag_ratio=0.6),

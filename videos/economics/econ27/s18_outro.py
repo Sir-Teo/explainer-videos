@@ -132,7 +132,7 @@ class Outro(VoiceoverScene):
     def next_part(self):
         hc = history_card(1967, r"Milton Friedman's address", r"he tells the American Economic Association that the "
                           r"trade-off between inflation and unemployment will vanish once people come to expect the "
-                          r"inflation", color=E.ACCENT, width=10.4, font_size=24)
+                          r"inflation", color=E.ACCENT, width=10.4, font_size=24, pic="microphone")
         nxt = VGroup(label(r"Next: \ Part 28 \ $\cdot$ \ Act VI, \ Money and the Cycle", font_size=30, color=GREY_B),
                      label(r"Inflation and Expectations", font_size=46),
                      label(r"can a country buy lower unemployment with higher inflation?", font_size=26,

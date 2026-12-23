@@ -30,7 +30,7 @@ class Moments(StatsScene):
                           r"W. F. R. Weldon's 1,000 crabs from Naples: \ the forehead-to-body ratio looked lopsided. \ "
                           r"Two races mixed? \ Pearson fitted a mixture of two normals, \ five unknowns, \ by matching the "
                           r"first five moments, \ and solved a polynomial of degree nine", color=S.MUSEUM, width=9.8,
-                          font_size=24).move_to([0, 0.9, 0])
+                          font_size=24, pic="two_humps").move_to([0, 0.9, 0])
         rows = fit_rows(VGroup(
             label(r"the method needs computable, finite identifying moments; \ no density required", font_size=24,
                   color=S.ACCENT),

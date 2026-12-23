@@ -56,12 +56,12 @@ class Assistant(VoiceoverScene):
     def uses(self):
         cards = point_cards([
             (r"measurement", r"coding open-ended answers, \ job ads, \ minutes and filings into categories, \ at the "
-             r"scale of chapter seven", TEXT),
-            (r"the craft", r"writing and checking code, \ cleaning data, \ reading a literature faster", ALGO),
+             r"scale of chapter seven", TEXT, "clipboard"),
+            (r"the craft", r"writing and checking code, \ cleaning data, \ reading a literature faster", ALGO, "code_page"),
             (r"the rule", r"validate on hand-labelled data, \ correct with prediction-powered inference, \ and report "
-             r"the model and the prompts", CAUSE),
+             r"the model and the prompts", CAUSE, "shield_check"),
             (r"the limit", r"a model trained on past text proposes the likely; \ the surprising still needs a "
-             r"design and data", HOLD),
+             r"design and data", HOLD, "?"),
         ], cols=2, width=12.8, font_size=20).move_to(DOWN * 0.2)
         head = label(r"language models in the research workflow", font_size=30, color=E.ACCENT).to_edge(UP,
                                                                                                     buff=0.5)

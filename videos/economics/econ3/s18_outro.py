@@ -125,7 +125,7 @@ class Outro(VoiceoverScene):
     def next_part(self):
         hc = history_card(1927, r"Elmer Working, ``What Do Statistical `Demand Curves' Show?''",
                           r"prices plotted against quantities: \ a cloud that is neither demand nor supply", color=E.ACCENT,
-                          width=9.0, font_size=26).move_to(UP * 0.6)
+                          width=9.0, font_size=26, pic="scatter").move_to(UP * 0.6)
         nxt = VGroup(label(r"Next: \ Part 4", font_size=30, color=GREY_B),
                      label(r"The Evidence", font_size=56, color=WHITE),
                      label(r"when can data answer an economic question?", font_size=26, color=GREY_A)).arrange(

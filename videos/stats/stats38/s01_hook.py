@@ -24,7 +24,7 @@ class Hook(StatsScene):
                           r"A British hydrologist who spent sixty years measuring the Nile for the Egyptian government. "
                           r"To size a dam that could carry Egypt through droughts, \ he needed the range of the river's "
                           r"cumulative surplus and deficit, \ and found that it grew faster than any textbook series allowed",
-                          color=LMC, width=11.2, font_size=22).move_to([0, 0.9, 0])
+                          color=LMC, width=11.2, font_size=22, pic="river").move_to([0, 0.9, 0])
         rows = fit_rows(VGroup(
             label(r"independent years: \ the range grows like $n^{1/2}$", font_size=24, color=GREY_A),
             label(r"the Nile, \ and hundreds of other records: \ like $n^{0.7}$ and more", font_size=24, color=LMC),

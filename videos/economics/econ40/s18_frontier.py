@@ -15,11 +15,11 @@ class Frontier(VoiceoverScene):
         cards = point_cards([
             (r"distributional national accounts", r"give every dollar of \\ national income \\ to a person, \\ so "
                                                    r"the shares add up \\ to GDP; \ the open \\ question: \ untaxed "
-                                                   r"income", TOP),
+                                                   r"income", TOP, "table"),
             (r"wealth taxes", r"Denmark's wealth tax: \\ clear effects on \\ wealth, \ largest at the \\ top; \ a "
-                              r"sizeable \\ long-run elasticity", WEALTH),
+                              r"sizeable \\ long-run elasticity", WEALTH, "coins_up"),
             (r"genes, \ family, \ luck", r"Swedish adoptees: \\ the adoptive parents' \\ wealth predicts theirs \\ "
-                                         r"far better than the \\ biological parents'", CHILD),
+                                         r"far better than the \\ biological parents'", CHILD, "helix"),
         ], width=12.6, cols=3, font_size=19).move_to(DOWN * 0.2)
         head = label(r"open questions", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         tag = published_tag(tables.FRONTIER40.tag, corner=DR, font_size=10)

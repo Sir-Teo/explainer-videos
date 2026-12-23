@@ -57,9 +57,9 @@ class VSL(VoiceoverScene):
         t = load("vsl")["table"]
         cards = point_cards([
             (r"wages and risks", r"compare jobs with different \\ fatality rates \ (Thaler and Rosen, \ 1976)",
-             MONEY),
-            (r"stated preference", r"ask what people would pay \\ for a safer car or route", RULE),
-            (r"behaviour", r"speed limits, \ smoke alarms, \\ bicycle helmets", WELF),
+             MONEY, "hardhat"),
+            (r"stated preference", r"ask what people would pay \\ for a safer car or route", RULE, "clipboard"),
+            (r"behaviour", r"speed limits, \ smoke alarms, \\ bicycle helmets", WELF, "car"),
         ], width=12.6, cols=3, font_size=21).move_to(UP * 1.6)
         rows = VGroup(
             label(r"Ashenfelter and Greenstone: \ from 1987, \ states could raise rural interstate limits to 65 mph",

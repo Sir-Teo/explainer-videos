@@ -46,13 +46,13 @@ class Hook(VoiceoverScene):
         cards = VGroup(
             history_card(r"every day", r"a judge's decision", r"for each person arrested, \ a judge decides whether "
                          r"they wait for trial at home or in jail, \ guessing who would not come back to court",
-                         color=JUDGE, width=11.2, font_size=21),
+                         color=JUDGE, width=11.2, font_size=21, pic="gavel"),
             history_card(r"2008--13", r"New York City, \ 758,027 cases", r"economists train boosted decision trees on "
                          r"the same records the judges saw, \ and predict who will fail to appear", color=ALGO,
-                         width=11.2, font_size=21),
+                         width=11.2, font_size=21, pic="robot_head"),
             history_card(r"a quarter", r"less crime, \ or two fifths fewer jailed", r"releasing in the algorithm's "
                          r"order: \ up to 25\% less crime with the same number jailed, \ or up to 42\% fewer jailed "
-                         r"with no more crime", color=GAIN, width=11.2, font_size=21),
+                         r"with no more crime", color=GAIN, width=11.2, font_size=21, pic="scales"),
         ).arrange(DOWN, buff=0.35).move_to(UP * 0.3)
         tag = published_tag(r"Kleinberg, \ Lakkaraju, \ Leskovec, \ Ludwig and Mullainathan, \ Quarterly Journal of "
                             r"Economics 133(1) (2018)", corner=DL, font_size=12)

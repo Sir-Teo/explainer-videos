@@ -18,7 +18,7 @@ class Hook(VoiceoverScene):
                              r"participate in the improvement of navigable waters \ldots\ for flood-control purposes "
                              r"\textbf{if the benefits to whomsoever they may accrue are in excess of the estimated "
                              r"costs}, \ and if the lives and social security of people are otherwise adversely "
-                             r"affected", color=E.ACCENT, width=11.6, font_size=24)
+                             r"affected", color=E.ACCENT, width=11.6, font_size=24, pic="dam")
         card_.to_edge(UP, buff=0.5)
         who = label(r"to whomsoever they may accrue", font_size=34, color=E.ACCENT).next_to(card_, DOWN, buff=0.55)
         sides = VGroup(label(r"benefits", font_size=30, color=BEN), label(r"$>$", font_size=34),
@@ -27,7 +27,7 @@ class Hook(VoiceoverScene):
         tag = published_tag(F.tag, corner=DL, font_size=12)
         dup = history_card(1844, r"Jules Dupuit, \ engineer of bridges and roads", r"`On the measurement of the "
                            r"utility of public works': \ a bridge is worth not the tolls it collects \ but what its "
-                           r"users would pay over and above them", color=TRAV, width=7.6, font_size=21)
+                           r"users would pay over and above them", color=TRAV, width=7.6, font_size=21, pic="bridge")
         dup.to_edge(UP, buff=0.5)
         st = strait(width=9.0, height=2.3).next_to(dup, DOWN, buff=0.5)
         with self.voiceover(

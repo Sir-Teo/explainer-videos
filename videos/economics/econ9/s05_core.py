@@ -176,10 +176,10 @@ class Core(VoiceoverScene):
         cards = VGroup(
             history_card(1963, r"G\'erard Debreu and Herbert Scarf", r"``A Limit Theorem on the Core of an "
                          r"Economy'': \ replicate the traders and the core shrinks to the competitive allocations",
-                         color=CORE, width=5.8, font_size=21),
+                         color=CORE, width=5.8, font_size=21, pic="p9"),
             history_card(1964, r"Robert Aumann", r"``Markets with a Continuum of Traders'': \ with no trader "
                          r"large, \ the core and the competitive allocations are the same", color=CORE, width=5.8,
-                         font_size=21),
+                         font_size=21, pic="p9"),
         ).arrange(RIGHT, buff=0.35).next_to(q, DOWN, buff=0.4)
         moral = label(r"why take prices as given? \ because in a large market, \ nobody can do better by not "
                       r"taking them", font_size=25, color=E.ACCENT).to_edge(DOWN, buff=0.5)

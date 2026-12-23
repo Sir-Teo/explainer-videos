@@ -61,7 +61,7 @@ class Maximal(StatsScene):
         hc = history_card(1939, r"Jean Ville, \ \emph{\'Etude critique de la notion de collectif}",
                           r"a thesis against Richard von Mises's definition of randomness; \ to state it, \ Ville named and "
                           r"studied the \emph{martingale}, \ the gambler's betting system, \ and proved its maximal inequality",
-                          color=MARTC, width=11.4, font_size=23).move_to([0, 1.3, 0])
+                          color=MARTC, width=11.4, font_size=23, pic="coin").move_to([0, 1.3, 0])
         rows = fit_rows(VGroup(
             label(r"a random sequence is one on which no betting system gets rich", font_size=26, color=GREY_A),
             label(r"the word comes from the doubling strategy of the casinos", font_size=24, color=GREY_B),

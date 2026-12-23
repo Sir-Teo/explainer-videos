@@ -25,7 +25,7 @@ class Attenuation(VoiceoverScene):
     def formula(self):
         d = load("attenuation")
         hc = history_card(1904, r"Charles Spearman", r"``The proof and measurement of association between two "
-                          r"things''", color=P.ARCHIVE, width=7.0, font_size=26).to_edge(UP, buff=0.35)
+                          r"things''", color=P.ARCHIVE, width=7.0, font_size=26, pic="scatter").to_edge(UP, buff=0.35)
 
         def node(text, color, pos, dashed=False):
             c = Circle(radius=0.5, color=color, stroke_width=3)

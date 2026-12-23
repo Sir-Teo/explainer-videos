@@ -154,11 +154,11 @@ class Integrability(VoiceoverScene):
     def meaning(self):
         cards = point_cards([
             (r"a test", r"symmetry and homogeneity are restrictions \\ on fitted demand equations: \\ chapter 10 "
-                        r"tests them", HICKS),
+                        r"tests them", HICKS, "flask"),
             (r"a licence", r"if they hold, \ a preference exists, \\ and its expenditure function \\ gives "
-                           r"welfare in dollars", E.ACCENT),
+                           r"welfare in dollars", E.ACCENT, "two_docs"),
             (r"Part 5, again", r"for a finite list of purchases, \\ the same question is GARP, \\ and Afriat's "
-                               r"theorem answers it", SUB),
+                               r"theorem answers it", SUB, "cart"),
         ], width=13.0, cols=3, font_size=29).move_to(DOWN * 0.2)
         head = label(r"Integrability, in practice", font_size=36).to_edge(UP, buff=0.6)
         with self.voiceover(

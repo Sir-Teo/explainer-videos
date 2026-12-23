@@ -136,7 +136,7 @@ class Outro(VoiceoverScene):
     def next_part(self):
         hc = history_card(1973, r"Washington State's orchards", r"Steven Cheung finds beekeepers renting their hives "
                           r"to fruit growers, \\ at prices that move with the nectar", color=E.ACCENT, width=10.4,
-                          font_size=24)
+                          font_size=24, pic="bee")
         nxt = VGroup(label(r"Next: \ Part 15 \ $\cdot$ \ Act IV, \ Failure and Design", font_size=30, color=GREY_B),
                      label(r"Spillovers", font_size=46),
                      label(r"what happens when my choice lands on you, \ and nobody pays?", font_size=26,

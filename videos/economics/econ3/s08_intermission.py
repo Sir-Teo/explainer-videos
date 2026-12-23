@@ -150,12 +150,12 @@ class Intermission(SoundScene):
                       year_t.animate.set_opacity(0.0), run_time=1.0)
             story = point_cards([
                 (r"three ways, one number", r"output, spending and income \\ must agree: \ it's bookkeeping",
-                 E.ACCENT),
-                (r"value added", r"count what each firm adds, \\ not what it sells", E.FIRMS),
-                (r"the boundary", r"housework, informal work and free \\ goods sit outside it", UNPAID),
-                (r"whose basket?", r"Laspeyres overstates, Paasche \\ understates; Fisher is close", FISHER),
-                (r"chain drift", r"chain often, \ with a superlative index", PAAS),
-                (r"quality", r"a longer boat is not inflation: \\ hedonics", E.FISH),
+                 E.ACCENT, "calculator"),
+                (r"value added", r"count what each firm adds, \\ not what it sells", E.FIRMS, "blocks_tower"),
+                (r"the boundary", r"housework, informal work and free \\ goods sit outside it", UNPAID, "barrier"),
+                (r"whose basket?", r"Laspeyres overstates, Paasche \\ understates; Fisher is close", FISHER, "cart"),
+                (r"chain drift", r"chain often, \ with a superlative index", PAAS, "links"),
+                (r"quality", r"a longer boat is not inflation: \\ hedonics", E.FISH, "sailboat"),
             ], width=12.6, cols=3, font_size=22).move_to(DOWN * 0.3)
             head = label(r"The story so far", font_size=40).to_edge(UP, buff=0.5)
             nxt = label(r"next: \ countries, \ jobs, \ who gets the income, \ and the revisions", font_size=22,

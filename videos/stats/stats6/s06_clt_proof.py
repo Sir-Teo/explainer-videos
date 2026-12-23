@@ -163,7 +163,7 @@ class CLTProof(StatsScene):
     def names(self):
         hc = history_card(1920, r"George P\'olya, \ ``\"Uber den zentralen Grenzwertsatz''", r"the theorem is \emph{central}: "
                           r"\ of central importance to probability, \ which is how it got its name", color=S.MUSEUM, width=7.6,
-                          font_size=24).move_to([0, 1.2, 0])
+                          font_size=24, pic="bell").move_to([0, 1.2, 0])
         rows = VGroup(label(r"de Moivre (1733): \ coin tosses", font_size=26, color=GREY_A),
                       label(r"Laplace (1810): \ sums of almost anything", font_size=26, color=GREY_A),
                       label(r"Lyapunov (1901), \ Lindeberg (1922), \ L\'evy, \ Feller: \ the conditions", font_size=26, color=GREY_A)

@@ -91,12 +91,12 @@ class Intermission(SoundScene):
             self.play(*[FadeOut(m) for m in (fill, ax, *grown.values(), year, legend, intro, src, stag,
                                              *[m for m, _, _ in notes_])], run_time=1.0)
             story = point_cards([
-                (r"Play it", r"five rules, \\ five winners", VOTE["A"]),
-                (r"Condorcet", r"majorities can \\ go in circles", CYCLE),
-                (r"the agenda", r"whoever sets the order \\ picks the winner", VOTE["B"]),
-                (r"Arrow", r"no rule meets four \\ modest conditions", RULE),
-                (r"single peaks", r"the median voter \\ wins; \ May's majority", WELF),
-                (r"strategy", r"every rule can be gamed; \\ Duverger's two parties", VOTE["D"]),
+                (r"Play it", r"five rules, \\ five winners", VOTE["A"], "controller"),
+                (r"Condorcet", r"majorities can \\ go in circles", CYCLE, "cycle3"),
+                (r"the agenda", r"whoever sets the order \\ picks the winner", VOTE["B"], "clipboard"),
+                (r"Arrow", r"no rule meets four \\ modest conditions", RULE, "!shield_check"),
+                (r"single peaks", r"the median voter \\ wins; \ May's majority", WELF, "bell"),
+                (r"strategy", r"every rule can be gamed; \\ Duverger's two parties", VOTE["D"], "mask"),
             ], width=12.6, cols=3, font_size=22).move_to(DOWN * 0.3)
             head = label(r"The story so far", font_size=40).to_edge(UP, buff=0.5)
             self.play(FadeIn(head), LaggedStart(*[FadeIn(c, shift=UP * 0.1) for c in story.cards], lag_ratio=0.6),

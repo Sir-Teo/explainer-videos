@@ -103,12 +103,12 @@ class Nonlinear(VoiceoverScene):
         cards = VGroup(
             history_card(1973, r"the oil embargo", r"the price of crude roughly quadruples in a few months; \ oil is a "
                          r"small share of rich countries' spending, \ yet recessions follow", color=SEED, width=11.2,
-                         font_size=21),
+                         font_size=21, pic="barrel"),
             history_card(2019, r"Baqaee and Farhi", r"the macroeconomic impact of microeconomic shocks: \ second-order "
                          r"terms, \ set by elasticities and by the network, \ can dominate for large shocks to "
-                         r"inputs that are hard to replace", color=SHOCK, width=11.2, font_size=21),
+                         r"inputs that are hard to replace", color=SHOCK, width=11.2, font_size=21, pic="dominoes"),
             history_card(r"the lesson", r"sales first, \ then substitution", r"a small sector can matter a great deal, "
-                         r"\ if it is essential and the shock is large", color=GDP, width=11.2, font_size=21),
+                         r"\ if it is essential and the shock is large", color=GDP, width=11.2, font_size=21, pic="scales"),
         ).arrange(DOWN, buff=0.35).move_to(UP * 0.2)
         tag = published_tag(r"Baqaee and Farhi, \ Econometrica 87(4) (2019)", corner=DL, font_size=12)
         with self.voiceover(

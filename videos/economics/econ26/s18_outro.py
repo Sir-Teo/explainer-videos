@@ -137,7 +137,7 @@ class Outro(VoiceoverScene):
     def next_part(self):
         hc = history_card(1977, r"the Capitol Hill babysitting co-op", r"young couples trade babysitting for coupons; "
                           r"\ everyone wants to save coupons, \ so nobody goes out, \ and nobody can earn them",
-                          color=E.ACCENT, width=10.4, font_size=24)
+                          color=E.ACCENT, width=10.4, font_size=24, pic="cradle")
         nxt = VGroup(label(r"Next: \ Part 27 \ $\cdot$ \ Act VI, \ Money and the Cycle", font_size=30, color=GREY_B),
                      label(r"The Keynesian Revolution", font_size=46),
                      label(r"how can a whole economy be short of buyers?", font_size=26,

@@ -69,12 +69,12 @@ class Intermission(SoundScene):
             self.play(*[FadeOut(m) for m in (ax, grow, year, marks, src, stag)], run_time=1.0)
             story = point_cards([
                 (r"Rust's model", rf"rebuild cost {R['nfxp']['RC']:.1f}, \\ upkeep {R['nfxp']['theta1']:.2f}: \\ "
-                                  rf"myopia rejected \\ (LR {R['lr']:.1f})", BUS),
-                (r"CCP", rf"no fixed point; \\ with 1,000 buses: \\ $RC$ = {C['sims']['1000']['ccp'][0]:.1f}", CCP_C),
-                (r"the duopoly", rf"a race: \\ {Dq['lead_changes']} changes of \\ leader", PATIENT),
-                (r"two markups", rf"price {V['p_sep']:.0f} instead \\ of {V['p_int']:.0f}", LOSS),
-                (r"platforms", rf"the valuable side \\ pays less, \\ even {Pl['p1'][-1]:.2f}", FIRM2),
-                (r"lock-in", rf"the worse technology \\ wins {100 * L['at02']:.0f}\% of runs", MYOPIC),
+                                  rf"myopia rejected \\ (LR {R['lr']:.1f})", BUS, "bus"),
+                (r"CCP", rf"no fixed point; \\ with 1,000 buses: \\ $RC$ = {C['sims']['1000']['ccp'][0]:.1f}", CCP_C, "laptop"),
+                (r"the duopoly", rf"a race: \\ {Dq['lead_changes']} changes of \\ leader", PATIENT, "race_car"),
+                (r"two markups", rf"price {V['p_sep']:.0f} instead \\ of {V['p_int']:.0f}", LOSS, "price_tag"),
+                (r"platforms", rf"the valuable side \\ pays less, \\ even {Pl['p1'][-1]:.2f}", FIRM2, "web_page"),
+                (r"lock-in", rf"the worse technology \\ wins {100 * L['at02']:.0f}\% of runs", MYOPIC, "lock"),
             ], width=12.6, cols=3, font_size=21).move_to(DOWN * 0.3)
             head = label(r"The story so far", font_size=40).to_edge(UP, buff=0.5)
             self.play(FadeIn(head), LaggedStart(*[FadeIn(c, shift=UP * 0.1) for c in story.cards], lag_ratio=0.6),

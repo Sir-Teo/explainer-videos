@@ -113,7 +113,7 @@ class Informative(VoiceoverScene):
 
     def ceos(self):
         hc = history_card(2001, r"Marianne Bertrand and Sendhil Mullainathan", r"are chief executives paid for luck?",
-                          color=SIGNAL, width=11.0, font_size=24).to_edge(UP, buff=0.45)
+                          color=SIGNAL, width=11.0, font_size=24, pic="briefcase").to_edge(UP, buff=0.45)
         rows = VGroup(
             label(r"an oil company's profits rise with the price of oil: \ luck, \ not the chief executive", font_size=23),
             label(r"the principle says: \ filter it out, \ pay on the profit beyond what the oil price explains",

@@ -127,12 +127,12 @@ class Intermission(SoundScene):
             self.play(*[FadeOut(m) for m in (ax, *dots.values(), *tags.values(), year, src, stag,
                                              *[m for m, _, _ in notes_])], run_time=1.0)
             story = point_cards([
-                (r"Kaldor's facts", r"steady growth, \\ steady ratios", OUTPUT),
-                (r"Harrod--Domar", r"a knife edge, \\ and a failed promise", SAVE),
-                (r"Solow", r"saving sets the level, \\ not the growth rate", CAPITAL),
-                (r"the golden rule", r"save capital's share, \\ about a third", CONS),
-                (r"the speed", r"5\% in theory, \\ 1--2\% in the data", BREAK),
-                (r"convergence", r"conditional, \ yes; \\ absolute, \ no", E.ACCENT),
+                (r"Kaldor's facts", r"steady growth, \\ steady ratios", OUTPUT, "straight"),
+                (r"Harrod--Domar", r"a knife edge, \\ and a failed promise", SAVE, "blow_up"),
+                (r"Solow", r"saving sets the level, \\ not the growth rate", CAPITAL, "piggy"),
+                (r"the golden rule", r"save capital's share, \\ about a third", CONS, "trophy"),
+                (r"the speed", r"5\% in theory, \\ 1--2\% in the data", BREAK, "clock"),
+                (r"convergence", r"conditional, \ yes; \\ absolute, \ no", E.ACCENT, "two_trends"),
             ], width=12.6, cols=3, font_size=22).move_to(DOWN * 0.3)
             head = label(r"The story so far", font_size=40).to_edge(UP, buff=0.5)
             self.play(FadeIn(head), LaggedStart(*[FadeIn(c, shift=UP * 0.1) for c in story.cards], lag_ratio=0.6),

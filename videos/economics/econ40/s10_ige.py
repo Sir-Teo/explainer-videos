@@ -119,7 +119,7 @@ class IGE(VoiceoverScene):
         tag = island_tag(corner=DR, font_size=14)
         hc = history_card(2013, r"Miles Corak", r"across 22 countries, \ the elasticity runs from below 0.2 in "
                           r"Denmark, \ Norway and Finland to almost 0.7 in Peru, \ and is higher where inequality is "
-                          r"higher: \ Alan Krueger's `Great Gatsby curve'", color=E.ACCENT, width=10.4, font_size=24)
+                          r"higher: \ Alan Krueger's `Great Gatsby curve'", color=E.ACCENT, width=10.4, font_size=24, pic="steps")
         with self.voiceover(
             "Across countries, the elasticity runs from below 0.2 in Denmark, Norway and Finland to almost 0.7 in "
             "Peru, and Miles Corak showed in 2013 that it is higher where inequality is higher. Alan Krueger named "

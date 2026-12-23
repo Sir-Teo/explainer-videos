@@ -70,11 +70,11 @@ class Drugs(VoiceoverScene):
     def despair(self):
         T = tables.DRUGS_49.data
         cards = point_cards([
-            (r"the reversal", r"white Americans \\ aged 45--54: \\ deaths rising, \\ 1999--2013", LOSS),
-            (r"the causes", r"suicide, \ drug and \\ alcohol poisoning, \\ liver disease", DRUG),
+            (r"the reversal", r"white Americans \\ aged 45--54: \\ deaths rising, \\ 1999--2013", LOSS, "reversal"),
+            (r"the causes", r"suicide, \ drug and \\ alcohol poisoning, \\ liver disease", DRUG, "pill_bottle"),
             (r"the cost", rf"at 1998's death \\ rate, \ about \\ {T['avoided']:,} fewer \\ deaths".replace(",", "{,}"),
-             LOSS),
-            (r"the question", r"despair, \ or \\ the supply of \\ the drugs?", E.ACCENT),
+             LOSS, "casket"),
+            (r"the question", r"despair, \ or \\ the supply of \\ the drugs?", E.ACCENT, "?"),
         ], width=12.8, cols=4, font_size=18).move_to(DOWN * 0.2)
         head = label(r"deaths of despair", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.6)
         tag = published_tag(r"Case and Deaton, \ PNAS (2015)", corner=DR, font_size=11)

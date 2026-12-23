@@ -53,7 +53,7 @@ class Practice(VoiceoverScene):
 
     def staples(self):
         hc = history_card(1997, r"FTC v.\ Staples", r"two of the three office-supply superstore chains \ proposed to merge; \\ the "
-                          r"court blocked it", color=LEADER, width=11.2, font_size=24).to_edge(UP, buff=0.5)
+                          r"court blocked it", color=LEADER, width=11.2, font_size=24, pic="clipboard").to_edge(UP, buff=0.5)
         rows = VGroup(
             label(r"the firms: \ the market is all office supplies, \ sold everywhere, \ and they hold a small share",
                   font_size=23),
@@ -80,12 +80,12 @@ class Practice(VoiceoverScene):
 
     def toolkit(self):
         rows = point_cards([
-            (r"market definition", r"the hypothetical \\ monopolist test", LEADER),
-            (r"diversion", r"where would a firm's \\ customers go?", CRUSOE),
-            (r"merger simulation", r"solve chapters 2 to 4 \\ with estimated demand", EQ),
-            (r"overcharges", r"damages for \\ cartel buyers", CARTEL),
-            (r"screens", r"prices that look \\ coordinated", PUMP),
-            (r"remedies", r"sell a plant, \\ license a patent", COMPETE),
+            (r"market definition", r"the hypothetical \\ monopolist test", LEADER, "magnifier"),
+            (r"diversion", r"where would a firm's \\ customers go?", CRUSOE, "swap"),
+            (r"merger simulation", r"solve chapters 2 to 4 \\ with estimated demand", EQ, "laptop"),
+            (r"overcharges", r"damages for \\ cartel buyers", CARTEL, "invoice"),
+            (r"screens", r"prices that look \\ coordinated", PUMP, "radar"),
+            (r"remedies", r"sell a plant, \\ license a patent", COMPETE, "factory"),
         ], width=12.6, cols=3, font_size=22).move_to(DOWN * 0.1)
         head = label(r"the antitrust economist's kit", font_size=34, color=E.ACCENT).to_edge(UP, buff=0.5)
         foot = label(r"measured markups: \ Part 43; \ platforms and dynamic competition: \ Part 44; \ the expert "

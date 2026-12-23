@@ -104,7 +104,7 @@ class Wealth(VoiceoverScene):
         tag = island_tag(corner=DR, font_size=14)
         hc = history_card(2014, r"Thomas Piketty", r"\emph{Capital in the Twenty-First Century}: \ when the "
                           r"return on wealth, \ $r$, \ exceeds the growth of the economy, \ $g$, \ inherited wealth "
-                          r"outgrows earned income", color=WEALTH, width=10.4, font_size=24)
+                          r"outgrows earned income", color=WEALTH, width=10.4, font_size=24, pic="book")
         with self.voiceover(
             "In 2014 Thomas Piketty's Capital in the Twenty-First Century put one inequality at the centre: r "
             "greater than g. When the return on wealth exceeds the growth rate of the economy, inherited wealth "
@@ -130,13 +130,13 @@ class Wealth(VoiceoverScene):
 
     def replies(self):
         cards = point_cards([
-            (r"housing", r"most of the rise in \\ the net capital share \\ is housing \ (Rognlie)", BOTTOM),
+            (r"housing", r"most of the rise in \\ the net capital share \\ is housing \ (Rognlie)", BOTTOM, "house"),
             (r"depreciation", r"with net, \ not gross, \\ saving, \ wealth does \\ not explode as growth \\ slows "
-                              r"(Krusell and Smith)", MIDDLE),
+                              r"(Krusell and Smith)", MIDDLE, "decay"),
             (r"substitution", r"a rising capital share \\ needs an elasticity of \\ substitution above one; \\ most "
-                              r"estimates are below", TOP),
+                              r"estimates are below", TOP, "$=$"),
             (r"what remains", r"returns differ by wealth, \\ and the very top \\ earns the most: \ the \\ tail "
-                              r"depends on $r$ there", WEALTH),
+                              r"depends on $r$ there", WEALTH, "steps"),
         ], width=12.8, cols=4, font_size=18).move_to(DOWN * 0.1)
         head = label(r"the replies to $r > g$", font_size=28, color=E.ACCENT).to_edge(UP, buff=0.6)
         tag = published_tag(tables.CAPITAL_2014.tag, corner=DR, font_size=11)

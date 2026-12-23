@@ -66,13 +66,13 @@ class Governance(VoiceoverScene):
     def watchers(self):
         cards = point_cards([
             (r"boards", r"directors chosen with the chief executive's help; \ stronger when independent and when a "
-             r"large owner sits among them", OWN),
+             r"large owner sits among them", OWN, "round_table"),
             (r"activists", r"investors who buy a stake to push for change: \ a board seat, \ a sale, \ a new "
-             r"strategy", FIN),
+             r"strategy", FIN, "megaphone"),
             (r"family firms", r"Denmark: \ when a family member succeeds the chief executive, \ operating "
-             r"profitability falls by at least four points \ (Bennedsen et al.)", COST),
+             r"profitability falls by at least four points \ (Bennedsen et al.)", COST, "family"),
             (r"the trick behind that number", r"the instrument: \ whether the departing CEO's first child was a "
-             r"son, \ which makes a family successor likelier", MGR),
+             r"son, \ which makes a family successor likelier", MGR, "cradle"),
         ], width=12.6, cols=2, font_size=20).move_to(DOWN * 0.2)
         head = label(r"who watches the manager", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         tag = published_tag(r"Bennedsen, \ Nielsen, \ P\'erez-Gonz\'alez and Wolfenzon, \ QJE 122(2) (2007)",

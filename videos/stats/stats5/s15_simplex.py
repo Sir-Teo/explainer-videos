@@ -142,7 +142,7 @@ class Simplex(StatsScene):
                  yticks=[0.5, 1, 1.5], center=[-3.6, -0.4, 0])
         pts = scatter(A.ax, x, y, color=SIM, radius=0.02, opacity=0.5)
         hc = history_card(1897, r"Karl Pearson, \ ``On a form of spurious correlation''", r"which may arise when indices are "
-                          r"used in the measurement of organs", color=S.MUSEUM, width=6.2, font_size=22).move_to([3.0, 2.0, 0])
+                          r"used in the measurement of organs", color=S.MUSEUM, width=6.2, font_size=22, pic="scatter").move_to([3.0, 2.0, 0])
         rows = VGroup(MathTex(rf"X, Y, Z \text{{ independent:}}\ \operatorname{{corr}}(X, Y) = {e['r_raw']:.3f}", font_size=28),
                       MathTex(rf"\operatorname{{corr}}(X/Z,\ Y/Z) = {e['r_ratio']:.3f}", font_size=30, color=S.RESID),
                       VGroup(label(r"shares of a whole and per-capita rates", font_size=24, color=GREY_A),

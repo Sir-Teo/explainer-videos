@@ -59,12 +59,12 @@ class Intermission(SoundScene):
             self.play(*[FadeOut(m) for m in (ax, grow, year, marks, src, stag)], run_time=1.0)
             story = point_cards([
                 (r"the 90\% threshold", rf"{H['steps'][0]['means'][3]:+.1f}\% published; \\ "
-                                         rf"{H['steps'][-1]['means'][3]:+.1f}\% corrected", INFL),
-                (r"r minus g", r"debt grows by itself \\ only when r exceeds g", DEBT),
-                (r"the minister", rf"a surplus of {100 * P['stabilizing']:.2f}\% \\ holds debt at 100\%", TAX),
-                (r"theory", r"below one with Taylor's rule; \\ above one at the zero bound", SPEND),
-                (r"evidence", rf"military news {R['news8']:.2f}; \\ regions about 1.5", OUTPUT),
-                (r"taxes", rf"{T['trough']:+.1f}\% after a tax rise \\ of 1\% of GDP", TAX),
+                                         rf"{H['steps'][-1]['means'][3]:+.1f}\% corrected", INFL, "floor_line"),
+                (r"r minus g", r"debt grows by itself \\ only when r exceeds g", DEBT, "growth_line"),
+                (r"the minister", rf"a surplus of {100 * P['stabilizing']:.2f}\% \\ holds debt at 100\%", TAX, "capitol"),
+                (r"theory", r"below one with Taylor's rule; \\ above one at the zero bound", SPEND, "gauge_face"),
+                (r"evidence", rf"military news {R['news8']:.2f}; \\ regions about 1.5", OUTPUT, "missile"),
+                (r"taxes", rf"{T['trough']:+.1f}\% after a tax rise \\ of 1\% of GDP", TAX, "decay"),
             ], width=12.6, cols=3, font_size=22).move_to(DOWN * 0.3)
             head = label(r"The story so far", font_size=40).to_edge(UP, buff=0.5)
             self.play(FadeIn(head), LaggedStart(*[FadeIn(c, shift=UP * 0.1) for c in story.cards], lag_ratio=0.6),

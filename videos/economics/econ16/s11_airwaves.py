@@ -45,14 +45,14 @@ class Airwaves(VoiceoverScene):
 
     def saa(self):
         hc = history_card(1994, r"the simultaneous ascending auction", r"Paul Milgrom, \ Robert Wilson and Preston "
-                          r"McAfee", color=SECOND, width=11.0, font_size=24).to_edge(UP, buff=0.45)
+                          r"McAfee", color=SECOND, width=11.0, font_size=24, pic="cell_tower").to_edge(UP, buff=0.45)
         rows = point_cards([
-            (r"all at once", r"every licence open \\ at the same time", SECOND),
-            (r"in rounds", r"bids rise round by round; \\ prices are posted", SECOND),
-            (r"switching", r"move to the licences \\ that are cheap for you", PRICE),
-            (r"an activity rule", r"bid now or lose the \\ right to bid later", FIRST),
-            (r"one ending", r"nothing closes until \\ nothing gets a new bid", E.ACCENT),
-            (r"a Nobel", r"Milgrom and Wilson, \\ 2020", GREY_A),
+            (r"all at once", r"every licence open \\ at the same time", SECOND, "disc"),
+            (r"in rounds", r"bids rise round by round; \\ prices are posted", SECOND, "repeat"),
+            (r"switching", r"move to the licences \\ that are cheap for you", PRICE, "swap"),
+            (r"an activity rule", r"bid now or lose the \\ right to bid later", FIRST, "hourglass"),
+            (r"one ending", r"nothing closes until \\ nothing gets a new bid", E.ACCENT, "bell_ring"),
+            (r"a Nobel", r"Milgrom and Wilson, \\ 2020", GREY_A, "trophy"),
         ], width=12.6, cols=3, font_size=22).next_to(hc, DOWN, buff=0.45)
         with self.voiceover(
             "The design that won was the simultaneous ascending auction, worked out by Paul Milgrom, Robert Wilson "

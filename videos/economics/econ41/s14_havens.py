@@ -56,13 +56,13 @@ class Havens(VoiceoverScene):
         H = tables.HAVENS.data
         cards = point_cards([
             (r"October 2021", rf"{H['countries']} of {H['members']} \\ jurisdictions agree a \\ global minimum tax",
-             GAIN),
+             GAIN, "world"),
             (rf"{H['minimum']}\%", r"on the profits of \\ multinationals with \\ revenue of 750 \\ million euros "
                                     r"or more",
-             TOP),
-            (r"how", r"if an affiliate pays \\ less, \ the home \\ country collects \\ the difference", RATE),
+             TOP, "pie"),
+            (r"how", r"if an affiliate pays \\ less, \ the home \\ country collects \\ the difference", RATE, "city"),
             (r"the race to the bottom", r"a floor under it, \\ though the rate is \\ low and the rules \\ have gaps",
-             WORKER),
+             WORKER, "floor_line"),
         ], width=12.8, cols=4, font_size=19).move_to(DOWN * 0.1)
         head = label(r"a floor under the race: \ the global minimum tax", font_size=28, color=E.ACCENT).to_edge(UP,
                                                                                                          buff=0.6)

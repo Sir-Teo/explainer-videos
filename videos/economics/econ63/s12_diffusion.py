@@ -97,13 +97,13 @@ class Diffusion(VoiceoverScene):
             history_card(r"43 villages", r"Karnataka, \ south India", r"a microfinance lender, \ entering 43 "
                          r"villages, \ "
                          r"first invites local leaders, \ teachers, \ shopkeepers, \ heads of savings groups, \ and "
-                         r"asks them to spread the word", color=PEOPLE, width=11.4, font_size=21),
+                         r"asks them to spread the word", color=PEOPLE, width=11.4, font_size=21, pic="house"),
             history_card(2013, r"Banerjee, \ Chandrasekhar, \ Duflo and Jackson", r"economists had mapped every "
                          r"village's network beforehand; \ take-up was higher where the leaders who were told first "
-                         r"were more central", color=SEED, width=11.4, font_size=21),
+                         r"were more central", color=SEED, width=11.4, font_size=21, pic="map_dots"),
             history_card(r"since", r"seeding by the network", r"later trials seed with the people villagers name as "
                          r"good at spreading news, \ a cheap way to find the centre without a map", color=GDP,
-                         width=11.4, font_size=21),
+                         width=11.4, font_size=21, pic="map_dots"),
         ).arrange(DOWN, buff=0.35).move_to(UP * 0.2)
         tag = published_tag(r"Banerjee, \ Chandrasekhar, \ Duflo and Jackson, \ Science 341(6144) (2013)",
                             corner=DL, font_size=12)

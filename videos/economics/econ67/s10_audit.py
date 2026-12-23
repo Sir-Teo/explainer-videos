@@ -29,11 +29,11 @@ class Audit(VoiceoverScene):
     def camps(self):
         left = point_cards([
             (r"design", r"find variation as good as random; \ estimate one effect cleanly; \ say little beyond the "
-             r"sample \ (Parts 4, 38, 46)", TRUE),
+             r"sample \ (Parts 4, 38, 46)", TRUE, "dice"),
         ], width=6.0, cols=1, font_size=19)
         right = point_cards([
             (r"structure", r"write down the choices that produce the data; \ estimate their parameters; \ predict "
-             r"policies never tried \ (Parts 44, 51, 54)", STATE),
+             r"policies never tried \ (Parts 44, 51, 54)", STATE, "gear"),
         ], width=6.0, cols=1, font_size=19)
         pair = VGroup(left, right).arrange(RIGHT, buff=0.5).move_to(UP * 0.9)
         rows = VGroup(

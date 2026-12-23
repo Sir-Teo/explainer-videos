@@ -58,11 +58,11 @@ class Frontier(VoiceoverScene):
         head = label(r"what remains open", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.6)
         cards = point_cards([
             (r"learning receivers", r"audiences who learn the designer's habits over time, \ or are algorithms",
-             RECEIVER),
-            (r"robustness", r"designs that work for audiences whose priors and standards are unknown", SENDER),
-            (r"attention", r"receivers who cannot or will not read everything they are shown", BELIEF),
+             RECEIVER, "repeat"),
+            (r"robustness", r"designs that work for audiences whose priors and standards are unknown", SENDER, "shield_check"),
+            (r"attention", r"receivers who cannot or will not read everything they are shown", BELIEF, "hourglass"),
             (r"measurement", r"how much real people update: \ persuasion rates, \ beliefs elicited in surveys",
-             SIGNAL),
+             SIGNAL, "ruler"),
         ], width=12.6, cols=2, font_size=20).move_to(DOWN * 0.3)
         with self.voiceover(
             "What remains open? <bookmark mark='a'/> Receivers who learn: an audience that watches a designer over "

@@ -62,14 +62,14 @@ class Intermission(SoundScene):
             self.wait(1.0)
             self.play(*[FadeOut(m) for m in (ax, grow, year, marks, src, stag)], run_time=1.0)
             story = point_cards([
-                (r"cars for cars", r"two-way trade \\ in the same goods", FISH),
-                (r"variety", rf"two islands: \\ real wages +{100 * K['gain2']:.0f}\%", ARCH),
+                (r"cars for cars", r"two-way trade \\ in the same goods", FISH, "car"),
+                (r"variety", rf"two islands: \\ real wages +{100 * K['gain2']:.0f}\%", ARCH, "shelf"),
                 (r"gravity", rf"Spain sells Portugal \\ \${P['PRT']['actual']:.0f}bn, \ Japan "
-                             rf"\${P['JPN']['actual']:.0f}bn", GAIN),
-                (r"distance", rf"elasticity {G['ppml'][0]:.2f} \\ (PPML)", WHITE),
+                             rf"\${P['JPN']['actual']:.0f}bn", GAIN, "ship"),
+                (r"distance", rf"elasticity {G['ppml'][0]:.2f} \\ (PPML)", WHITE, "world"),
                 (r"firms", rf"{100 * F['share_exporters']:.0f}\% export, \\ selling "
-                           rf"{100 * F['sales_share_exporters']:.0f}\%", FIRM),
-                (r"selection", rf"opening: \ productivity \\ +{100 * M['welfare_gain']:.1f}\%", TARIFF),
+                           rf"{100 * F['sales_share_exporters']:.0f}\%", FIRM, "factory"),
+                (r"selection", rf"opening: \ productivity \\ +{100 * M['welfare_gain']:.1f}\%", TARIFF, "shuffle"),
             ], width=12.6, cols=3, font_size=22).move_to(DOWN * 0.3)
             head = label(r"The story so far", font_size=40).to_edge(UP, buff=0.5)
             self.play(FadeIn(head), LaggedStart(*[FadeIn(c, shift=UP * 0.1) for c in story.cards], lag_ratio=0.6),

@@ -17,14 +17,14 @@ class Rationality(VoiceoverScene):
         cards = point_cards([
             (r"not selfishness", rf"Andreoni and Miller (2002): \ {am['subjects']} people \\ sharing money at "
                                  rf"different prices of giving: \\ over {100 * am['consistent']:.0f}\% consistent; \ "
-                                 rf"only a quarter selfish", PASS),
+                                 rf"only a quarter selfish", PASS, "heart"),
             (r"not calculation", r"children of seven \\ (Harbaugh et al., 2001); \ capuchin monkeys \\ trading tokens "
-                                 r"for food \ (Chen et al., 2006)", IC),
+                                 r"for food \ (Chen et al., 2006)", IC, "cradle"),
             (r"not even a human", rf"rats and pigeons working levers: \ {100 * h['animals']['rats']:.0f}\% and "
                                   rf"{100 * h['animals']['pigeons']:.0f}\% \\ cut back when a price rose \\ with "
-                                  r"income compensated \ (Kagel et al.)", E.ACCENT),
+                                  r"income compensated \ (Kagel et al.)", E.ACCENT, "rat"),
             (r"not fixed tastes for life", r"only that the choices compared \\ were made by the same tastes",
-             GREY_B),
+             GREY_B, "clock"),
         ], width=12.6, cols=2, font_size=21).move_to(DOWN * 0.2)
         head = label(r"Rational, \ in the economist's sense, \ means consistent", font_size=32).to_edge(UP,
                                                                                                     buff=0.45)

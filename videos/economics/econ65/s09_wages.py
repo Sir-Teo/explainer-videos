@@ -94,13 +94,13 @@ class Wages(VoiceoverScene):
         eq = MathTex(r"\frac{w}{A_L} \;\geq\; \frac{r}{A_K}", font_size=46).to_edge(UP, buff=0.6)
         cards = point_cards([
             (r"why one", r"once a machine can do any task, \ a person is worth what the machine doing the same "
-             r"work would cost: \ $w = A_L\,r/A_K$", MACH),
+             r"work would cost: \ $w = A_L\,r/A_K$", MACH, "robot_head"),
             (r"why not zero", r"people still produce what they did; \ but the wage stops growing with the "
-             r"economy, \ however rich it gets", WORK),
+             r"economy, \ however rich it gets", WORK, "person"),
             (r"why it can rise", r"if some tasks stay human, \ and they are essential, \ their scarcity raises their "
-             r"pay: \ Baumol again", NEWT),
+             r"pay: \ Baumol again", NEWT, "key"),
             (r"who gets the income", r"whoever owns the machines: \ the distribution of capital becomes the "
-             r"distribution of income \ (Part 40)", GDP),
+             r"distribution of income \ (Part 40)", GDP, "crown"),
         ], width=12.6, cols=2, font_size=19).next_to(eq, DOWN, buff=0.5)
         tag = published_tag(r"Korinek and Suh, \ \emph{Scenarios for the Transition to AGI}, \ NBER WP 32255 "
                             r"(2024)", corner=DL, font_size=12)

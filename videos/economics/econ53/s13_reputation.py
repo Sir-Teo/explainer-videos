@@ -26,7 +26,7 @@ class Reputation(VoiceoverScene):
         tag = published_tag(r"Selten, \ Theory and Decision 9 (1978)", corner=DR, font_size=12)
         hc = history_card(1978, r"Reinhard Selten", r"``The chain store paradox'': \ what backward induction "
                           r"says, \ and what nobody believes", color=SENDER, width=10.0,
-                          font_size=24).move_to(UP * 0.4)
+                          font_size=24, pic="shop").move_to(UP * 0.4)
         with self.voiceover(
             "Reputation is information about what someone will do. Reinhard Selten found a paradox in 1978. "
             f"<bookmark mark='a'/> A chain store has branches in {len(C['rows'])} towns. One by one, a local "

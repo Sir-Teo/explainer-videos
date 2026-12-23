@@ -136,7 +136,7 @@ class Outro(VoiceoverScene):
         hc = history_card(1950, r"Merrill Flood and Melvin Dresher, \ at RAND", r"a new game, \ played a hundred "
                           r"times by two colleagues, \ to test a young mathematician's idea: \ they cooperated far "
                           r"more often than the idea said they should", color=E.ACCENT, width=10.4,
-                          font_size=24).move_to(UP * 1.2)
+                          font_size=24, pic="two_chairs").move_to(UP * 1.2)
         nxt = VGroup(label(r"Next: \ Part 11 \ $\cdot$ \ Act III, Markets", font_size=30, color=GREY_B),
                      label(r"Games", font_size=46),
                      label(r"what happens when my best choice depends on yours, \ and yours on mine?", font_size=26,

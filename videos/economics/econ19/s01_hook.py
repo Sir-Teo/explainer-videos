@@ -17,7 +17,7 @@ class Hook(VoiceoverScene):
         t = tables.MALTHUS_1798.data
         hc = history_card(1798, r"the Reverend Thomas Malthus, \ a country curate", r"\emph{An Essay on the Principle "
                           r"of Population}, \ published anonymously", color=POP, width=11.0,
-                          font_size=24).to_edge(UP, buff=0.4)
+                          font_size=24, pic="wheat").to_edge(UP, buff=0.4)
         qc = quote_card(tex_safe(t["ratios"]), r"Malthus (1798), \ chapter 1", width=10.6, font_size=27,
                         color=POP).next_to(hc, DOWN, buff=0.5)
         rows = VGroup(

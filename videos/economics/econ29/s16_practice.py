@@ -80,13 +80,13 @@ class Practice(VoiceoverScene):
     def institutions(self):
         cards = point_cards([
             (r"central banks", r"the New York Fed's DSGE model \\ publishes forecasts; \ the ECB, \\ the Bank of "
-                               r"England and \\ the Riksbank run their own", OUTPUT),
+                               r"England and \\ the Riksbank run their own", OUTPUT, "bank_building"),
             (r"what they are", r"this part's model, \ plus sticky \\ prices and wages, \ money, \\ credit, \ and "
-                               r"many shocks", INVEST),
+                               r"many shocks", INVEST, "gear"),
             (r"what they are for", r"forecasts that add up; \\ stories for each forecast; \\ `what if' for each "
-                                   r"policy", TECH),
+                                   r"policy", TECH, "crystal"),
             (r"the software", r"Dynare, \ free and open: \\ write the conditions; \\ it linearizes, \ solves \\ "
-                              r"and simulates", VALUE),
+                              r"and simulates", VALUE, "laptop"),
         ], width=12.8, cols=2, font_size=21).move_to(DOWN * 0.1)
         tag = published_tag(r"Federal Reserve Bank of New York, \ \emph{Liberty Street Economics}; \ Dynare "
                             r"(dynare.org)", corner=DR, font_size=12)

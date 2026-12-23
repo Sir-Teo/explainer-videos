@@ -135,7 +135,7 @@ class Outro(VoiceoverScene):
     def next_part(self):
         hc = history_card(1968, r"Gary Becker", r"late for a student's oral exam, \ he weighs a car park against the "
                           r"chance of a ticket, \ parks in the street, \ and sees crime as a choice", color=E.ACCENT,
-                          width=10.4, font_size=24)
+                          width=10.4, font_size=24, pic="car")
         nxt = VGroup(label(r"Next: \ Part 49 \ $\cdot$ \ Act IX, \ The Fields", font_size=30, color=GREY_B),
                      label(r"The Economic Approach", font_size=46),
                      label(r"how far can the model of choice under constraint be pushed into the rest of life?",

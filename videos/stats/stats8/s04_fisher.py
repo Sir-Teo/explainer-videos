@@ -31,7 +31,7 @@ class Fisher(StatsScene):
         hc = history_card(1915, r"R. A. Fisher, \ ``Frequency distribution of the values of the correlation coefficient''",
                           r"\emph{Biometrika} 10: \ a sample of $n$ is a point in $n$ dimensions; \ distributions become "
                           r"volumes of regions. \ He proved Student's guess this way, \ and set it out fully in 1925",
-                          color=S.MUSEUM, width=8.4, font_size=24).move_to([0, 1.6, 0])
+                          color=S.MUSEUM, width=8.4, font_size=24, pic="bell").move_to([0, 1.6, 0])
         rows = [
             cmath(r"f(\mathbf z)", r"=", r"(2\pi)^{-n/2}\, e^{-\|\mathbf z\|^2/2}", font_size=34),
         ]
@@ -149,7 +149,7 @@ class Fisher(StatsScene):
     def letters(self):
         hc = history_card(1912, r"Fisher to Gosset", r"a Cambridge undergraduate sends Student a proof of his distribution, \ in "
                           r"$n$-dimensional geometry; \ Gosset forwards it to Karl Pearson, \ who doesn't print it", color=S.MUSEUM,
-                          width=8.6, font_size=24).move_to([0, 1.6, 0])
+                          width=8.6, font_size=24, pic="envelope").move_to([0, 1.6, 0])
         rows = fit_rows(VGroup(
             label(r"Gosset to Fisher (1922), \ sending tables of $t$: \ ``you are probably the only man who will ever use them''",
                   font_size=24, color=GREY_A),

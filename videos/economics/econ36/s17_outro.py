@@ -131,7 +131,7 @@ class Outro(VoiceoverScene):
     def next_part(self):
         hc = history_card(1971, r"Thomas Schelling", r"coins on a checkerboard: \ each moves when too few of its "
                           r"neighbours are like it; \ even when each is content as a minority, \ the board "
-                          r"segregates", color=E.ACCENT, width=10.4, font_size=24)
+                          r"segregates", color=E.ACCENT, width=10.4, font_size=24, pic="mosaic_cells")
         nxt = VGroup(label(r"Next: \ Part 37 \ $\cdot$ \ Act VII, \ The World Economy", font_size=30, color=GREY_B),
                      label(r"Cities and Regions", font_size=46),
                      label(r"why is economic activity piled up in a few places, \ and what does that do to the "

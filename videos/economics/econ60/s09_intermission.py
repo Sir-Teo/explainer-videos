@@ -83,16 +83,16 @@ class Intermission(SoundScene):
             Rr = P["rules"]
             story = point_cards([
                 (r"cost-plus", rf"the top of the profit curve is flat; \ a fixed markup earned "
-                 rf"{100 * C['fixed']:.1f}\% of the best", FIRM),
+                 rf"{100 * C['fixed']:.1f}\% of the best", FIRM, "price_tag"),
                 (r"willingness to pay", r"stated values run high; \ conjoint choices and BDM's lottery do better",
-                 TEST),
+                 TEST, "clipboard"),
                 (r"experiments", rf"scarce rooms doubled the A/B test: \ +{100 * X['naive']:.1f} points against "
-                 rf"+{100 * X['global']:.1f}", COST),
+                 rf"+{100 * X['global']:.1f}", COST, "bed"),
                 (r"Play it", rf"start low and raise: \ \${Rr['start low, raise']['mean']:,.0f} a flight; \ start high "
-                 rf"and cut: \ \${Rr['start high, cut']['mean']:,.0f}".replace(",", "{,}"), LEIS),
+                 rf"and cut: \ \${Rr['start high, cut']['mean']:,.0f}".replace(",", "{,}"), LEIS, "controller"),
                 (r"Littlewood", rf"protect a seat while P(it sells high) $>$ $p_L/p_H$: \ "
-                 rf"{L['littlewood']['y_star']} seats", BUS),
-                (r"the optimum", r"a fare for every day and every seat left, \ by dynamic programming", OPT),
+                 rf"{L['littlewood']['y_star']} seats", BUS, "plane"),
+                (r"the optimum", r"a fare for every day and every seat left, \ by dynamic programming", OPT, "calendar"),
             ], width=12.6, cols=3, font_size=19).move_to(DOWN * 0.3)
             head = label(r"The story so far", font_size=40).to_edge(UP, buff=0.5)
             self.play(FadeIn(head), LaggedStart(*[FadeIn(c, shift=UP * 0.1) for c in story.cards], lag_ratio=0.6),

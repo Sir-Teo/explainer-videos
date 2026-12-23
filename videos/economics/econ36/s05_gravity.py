@@ -146,11 +146,11 @@ class Gravity(VoiceoverScene):
         cards = point_cards([
             (r"McCallum (1995)", rf"Canadian provinces \\ traded about {G['mccallum']} times \\ more with each "
                                  r"other \\ "
-                                 r"than with US states \\ of the same size and distance", TARIFF),
+                                 r"than with US states \\ of the same size and distance", TARIFF, "pin"),
             (r"Anderson and van Wincoop (2003)", r"trade depends on \\ costs relative to \\ all other partners: \\ "
-                                                 r"`multilateral resistance'; \\ the border effect shrinks", GAIN),
+                                                 r"`multilateral resistance'; \\ the border effect shrinks", GAIN, "weights"),
             (r"what remains", r"the border still \\ cuts trade a lot, \\ with tariffs between \\ the US and Canada "
-                              r"\\ already low", WHITE),
+                              r"\\ already low", WHITE, "barrier"),
         ], width=12.6, cols=3, font_size=20).move_to(DOWN * 0.1)
         head = label(r"the border puzzle", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.6)
         tag = published_tag(tables.MCCALLUM_1995.tag, corner=DR, font_size=12)

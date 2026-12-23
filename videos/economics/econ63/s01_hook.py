@@ -49,13 +49,13 @@ class Hook(VoiceoverScene):
         cards = VGroup(
             history_card(2011, r"11 March, \ 2:46 in the afternoon", r"a magnitude 9 earthquake off north-east Japan, "
                          r"\ then a tsunami; \ about 18,000 people dead or missing", color=SHOCK, width=11.2,
-                         font_size=21),
+                         font_size=21, pic="wave"),
             history_card(r"far away", r"undamaged firms stop", r"a plant that makes chips for cars is hit; \ carmakers "
                          r"in other prefectures, \ and in America, \ cut production for want of parts", color=LINK,
-                         width=11.2, font_size=21),
+                         width=11.2, font_size=21, pic="chip"),
             history_card(r"0.47", r"points off Japan's growth", r"the loss travels along the links from supplier to "
                          r"customer and back, \ and adds up to about half a point of GDP growth in the year after",
-                         color=GDP, width=11.2, font_size=21),
+                         color=GDP, width=11.2, font_size=21, pic="links"),
         ).arrange(DOWN, buff=0.35).move_to(UP * 0.3)
         tag = published_tag(r"Carvalho, \ Nirei, \ Saito and Tahbaz-Salehi, \ Quarterly Journal of Economics 136(2) "
                             r"(2021)", corner=DL, font_size=12)

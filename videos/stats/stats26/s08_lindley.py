@@ -35,7 +35,7 @@ class Lindley(StatsScene):
         hc = history_card(1987, r"Princeton Engineering Anomalies Research",
                           r"operators sat before an electronic random event generator and tried, \ by intention alone, \ to "
                           r"push its output towards 1. \ Over years of sessions the machine produced 104,490,000 binary "
-                          r"events.", color=PATH, width=11.0, font_size=23).move_to([0, 1.4, 0])
+                          r"events.", color=PATH, width=11.0, font_size=23, pic="dice").move_to([0, 1.4, 0])
         rows = fit_rows(VGroup(
             label(rf"successes: \ {d['s']:,} \ of \ {d['n']:,}", font_size=26),
             label(rf"proportion: \ {d['phat']:.7f}", font_size=26, color=PATH),

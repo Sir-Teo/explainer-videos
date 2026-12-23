@@ -143,12 +143,12 @@ class DLW(VoiceoverScene):
     def critics(self):
         cards = point_cards([
             (r"which costs vary?", r"count selling and \\ overhead costs as \\ variable, \ and the \\ rise flattens "
-                                   r"\\ (Traina)", HOLD),
+                                   r"\\ (Traina)", HOLD, "calculator"),
             (r"revenue, \ not quantity", r"with revenue data the \\ estimated elasticity \\ is not the one \\ the "
-                                         r"formula needs \\ (Bond et al.)", LOSS),
-            (r"which firms?", r"public firms are \\ not the economy", DEMAND),
+                                         r"formula needs \\ (Bond et al.)", LOSS, "price_tag"),
+            (r"which firms?", r"public firms are \\ not the economy", DEMAND, "world"),
             (r"the open question", r"a rise in the \\ typical markup, \ or \\ a shift of sales \\ "
-                                   r"toward high-markup \\ firms?", GAIN),
+                                   r"toward high-markup \\ firms?", GAIN, "swap"),
         ], width=12.8, cols=4, font_size=17).move_to(DOWN * 0.1)
         head = label(r"how much has market power risen?", font_size=28, color=E.ACCENT).to_edge(UP, buff=0.6)
         tag = published_tag(tables.MARKUP_CRITIQUE.tag, corner=DR, font_size=11)

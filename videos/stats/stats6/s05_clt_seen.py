@@ -114,7 +114,7 @@ class CLTSeen(StatsScene):
         B = GaltonBoard(rows=rows_, center=[-2.4, -0.2, 0], dx=0.42, dy=0.27, bin_height=2.8, ball_color=SIM)
         hc = history_card(1873, r"Francis Galton's quincunx", r"built in 1873; \ described in "
                           r"\emph{Natural Inheritance} (1889): \ ``the Law of Frequency of Error \dots reigns with serenity''",
-                          color=S.MUSEUM, width=5.0, font_size=20).move_to([4.2, 2.2, 0])
+                          color=S.MUSEUM, width=5.0, font_size=20, pic="bell").move_to([4.2, 2.2, 0])
         bits = np.asarray(d["bits"])
         counts = np.asarray(d["counts"], float)
         rows = VGroup(

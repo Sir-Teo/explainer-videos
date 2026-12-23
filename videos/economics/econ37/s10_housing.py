@@ -147,11 +147,11 @@ class Housing(VoiceoverScene):
         R = T["relax"]
         cards = point_cards([
             (r"Hsieh and Moretti, \ 2019", rf"tight housing in the most \\ productive cities lowered \\ US growth "
-                                          rf"by {hm['growth_cut']}\% \\ from 1964 to 2009", RENT),
+                                          rf"by {hm['growth_cut']}\% \\ from 1964 to 2009", RENT, "house"),
             (r"Greaney, \ 2026", r"coding errors; \ in a \\ corrected model the gain \\ is two orders of \\ "
-                                 r"magnitude smaller", GOLD),
+                                 r"magnitude smaller", GOLD, "!calculator"),
             (r"the Island", rf"Harbour builds freely: \\ people +{100 * R['dlogN']:.0f}\%, \ rents "
-                            rf"{100 * R['dlogr']:.0f}\% \\ output +{100 * R['doutput']:.2f}\%", E.AGORA),
+                            rf"{100 * R['dlogr']:.0f}\% \\ output +{100 * R['doutput']:.2f}\%", E.AGORA, "tower_crane"),
         ], width=12.4, cols=3, font_size=20).move_to(DOWN * 0.1)
         head = label(r"what do tight cities cost the country?", font_size=26, color=E.ACCENT).to_edge(UP, buff=0.6)
         foot = label(r"rents are a transfer to landowners for sure; \ the national output lost is contested",

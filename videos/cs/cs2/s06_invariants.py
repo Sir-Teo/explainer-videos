@@ -247,7 +247,7 @@ class Invariants(WatchScene):
                        note(r"at exit: \ invariant $+$ the loop's condition failing $=$ the answer", font_size=24)
                        ).arrange(DOWN, aligned_edge=LEFT, buff=0.15).next_to(code, DOWN, buff=0.5).align_to(code, LEFT)
         hc = history_card(1969, r"Robert Floyd (1967), \ Tony Hoare (1969)", r"proofs about programs, \ built from loop "
-                          r"invariants: \ Part 54 checks them by machine", width=4.6, font_size=21).to_corner(DR, buff=0.35)
+                          r"invariants: \ Part 54 checks them by machine", width=4.6, font_size=21, pic="repeat").to_corner(DR, buff=0.35)
         with self.voiceover(
             "In programs, the same idea has a name you will see in code reviews: the loop invariant. "
             "<bookmark mark='a'/> This loop adds up the numbers below n. The comment states what is true at the top of "

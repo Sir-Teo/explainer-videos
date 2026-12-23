@@ -13,10 +13,10 @@ class Limits(VoiceoverScene):
     def assumes(self):
         head = heading(r"What the picture assumed")
         items = [
-            (r"many traders", r"nobody big enough to move the price alone", E.DEMAND),
-            (r"everyone knows what is sold", r"a fish is a fish; \ no hidden faults", E.SUPPLY),
-            (r"the trade affects only the traders", r"no smoke drifting onto the neighbours", E.TRUTH),
-            (r"values and costs come first", r"not from guesses about tomorrow's price", E.ACCENT),
+            (r"many traders", r"nobody big enough to move the price alone", E.DEMAND, "p5"),
+            (r"everyone knows what is sold", r"a fish is a fish; \ no hidden faults", E.SUPPLY, "fish"),
+            (r"the trade affects only the traders", r"no smoke drifting onto the neighbours", E.TRUTH, "eye"),
+            (r"values and costs come first", r"not from guesses about tomorrow's price", E.ACCENT, "price_tag"),
         ]
         pc = point_cards(items, width=12.8, cols=2, font_size=24).move_to(DOWN * 0.2)
         with self.voiceover(

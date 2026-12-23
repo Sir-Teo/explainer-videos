@@ -61,11 +61,11 @@ class Crises(VoiceoverScene):
     def later(self):
         cards = point_cards([
             (r"first generation", r"bad fundamentals: \\ a deficit paid in money \\ drains reserves until \\ a "
-                                  r"predictable attack \\ (Latin America, \ 1970s--80s)", RES),
+                                  r"predictable attack \\ (Latin America, \ 1970s--80s)", RES, "decay"),
             (r"second generation", r"a government that could \\ defend but may not: \\ self-fulfilling attacks \\ "
-                                   r"(the ERM, \ 1992--93; \\ chapter 2)", DEM),
+                                   r"(the ERM, \ 1992--93; \\ chapter 2)", DEM, "cycle3"),
             (r"third generation", r"balance sheets: \ dollar debts \\ and fragile banks turn \\ a devaluation into "
-                                  r"\\ a collapse (Asia, \ 1997; \\ Part 33)", CRISIS),
+                                  r"\\ a collapse (Asia, \ 1997; \\ Part 33)", CRISIS, "dominoes"),
         ], width=12.8, cols=3, font_size=20).move_to(DOWN * 0.1)
         head = label(r"three generations of models, \ each written after the crises it explains", font_size=24,
                      color=E.ACCENT).to_edge(UP, buff=0.45)

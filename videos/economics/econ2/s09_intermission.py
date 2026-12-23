@@ -115,12 +115,12 @@ class Intermission(SoundScene):
             self.play(*[FadeOut(m) for m in (frame, axis_name, tag, lines, tips, ev_mobs, ticks, stag, legend)],
                       year_t.animate.set_opacity(0.0), run_time=1.0)
             story = point_cards([
-                (r"the margin", r"a price is the value of the last unit, \ not of the whole", WATER),
-                (r"two blades", r"demand from buyers' values, \ supply from sellers' costs", E.ACCENT),
-                (r"the marginal pair", r"four cards fix the band; \ the rest could change", E.DEMAND),
-                (r"zero is not enough", r"the rules give the efficiency, \ learning gives the price", E.AGORA),
-                (r"elasticity", r"small at first, \ larger given time", E.SUPPLY),
-                (r"shifts", r"a frost moved supply, \ and coffee slid along demand", COFFEE),
+                (r"the margin", r"a price is the value of the last unit, \ not of the whole", WATER, "tangent"),
+                (r"two blades", r"demand from buyers' values, \ supply from sellers' costs", E.ACCENT, "scissors"),
+                (r"the marginal pair", r"four cards fix the band; \ the rest could change", E.DEMAND, "p4"),
+                (r"zero is not enough", r"the rules give the efficiency, \ learning gives the price", E.AGORA, "p1"),
+                (r"elasticity", r"small at first, \ larger given time", E.SUPPLY, "laffer"),
+                (r"shifts", r"a frost moved supply, \ and coffee slid along demand", COFFEE, "bell_shift"),
             ], width=12.6, cols=3, font_size=22).move_to(DOWN * 0.3)
             head = label(r"The story so far", font_size=40).to_edge(UP, buff=0.5)
             nxt = label(r"next: \ surplus, \ who pays a tax, \ and what a price control costs", font_size=22,

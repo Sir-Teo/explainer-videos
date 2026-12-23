@@ -30,7 +30,7 @@ class Axelrod(VoiceoverScene):
         ax_ = load("tournament")["axelrod"]
         hc = history_card(1980, r"Robert Axelrod", rf"a computer tournament: \ {ax_['first_entries']} programs, \ "
                           rf"each meeting every other for {ax_['first_rounds']} rounds of the prisoner's dilemma",
-                          color=COOP, width=11.4, font_size=24).to_edge(UP, buff=0.5)
+                          color=COOP, width=11.4, font_size=24, pic="laptop").to_edge(UP, buff=0.5)
         rows = VGroup(
             label(r"the winner was the shortest program entered: \ tit for tat, \ by Anatol Rapoport", font_size=24,
                   color=COOP),

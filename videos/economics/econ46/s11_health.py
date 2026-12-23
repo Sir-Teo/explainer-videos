@@ -97,10 +97,10 @@ class Health(VoiceoverScene):
 
     def wars(self):
         cards = point_cards([
-            (r"2004", r"Miguel and Kremer: \\ absence down \\ a quarter, \ with \\ spillovers", HEALTH),
-            (r"2015", r"two re-analyses in \\ an epidemiology \\ journal: \ the effects \\ are fragile", LOSS),
-            (r"the reply", r"the authors: \ the \\ main results \\ survive the \\ corrections", GAIN),
-            (r"the lesson", r"open data and \\ re-analysis are \\ how a result \\ earns trust", E.ACCENT),
+            (r"2004", r"Miguel and Kremer: \\ absence down \\ a quarter, \ with \\ spillovers", HEALTH, "schoolhouse"),
+            (r"2015", r"two re-analyses in \\ an epidemiology \\ journal: \ the effects \\ are fragile", LOSS, "two_docs"),
+            (r"the reply", r"the authors: \ the \\ main results \\ survive the \\ corrections", GAIN, "shield_check"),
+            (r"the lesson", r"open data and \\ re-analysis are \\ how a result \\ earns trust", E.ACCENT, "code_page"),
         ], width=12.8, cols=4, font_size=18).move_to(DOWN * 0.2)
         head = label(r"the worm wars", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.6)
         tag = published_tag(tables.HEALTH_46.tag, corner=DR, font_size=11)

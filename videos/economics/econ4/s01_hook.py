@@ -19,7 +19,7 @@ class Hook(VoiceoverScene):
         m = tables.MOORE_1914.data
         who = history_card(r"1914", r"Henry Ludwell Moore, Columbia University",
                            r"\emph{Economic Cycles: Their Law and Cause}: ``statistical laws of demand'' fitted to the "
-                           r"prices and quantities of crops, and of pig iron", color=E.DEMAND, width=6.6, font_size=25)
+                           r"prices and quantities of crops, and of pig iron", color=E.DEMAND, width=6.6, font_size=25, pic="wheat")
         who.to_corner(UL, buff=0.5)
         q = quote_card(m["moore"], r"Moore (1914), p.\ 126", width=11.6, font_size=30, color=E.DEMAND)
         q.to_edge(DOWN, buff=0.6)
@@ -55,7 +55,7 @@ class Hook(VoiceoverScene):
     def wright(self):
         who = history_card(r"1915", r"Philip Wright, reviewing Moore",
                            r"rainfall moves the supply of crops; but through business conditions it moves the "
-                           r"\emph{demand} for pig iron", color=E.SUPPLY, width=6.6, font_size=25)
+                           r"\emph{demand} for pig iron", color=E.SUPPLY, width=6.6, font_size=25, pic="rain")
         who.to_corner(UL, buff=0.5)
 
         def panel(title, move, color, center):

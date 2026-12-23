@@ -46,13 +46,13 @@ class Writing(VoiceoverScene):
     def referees(self):
         cards = point_cards([
             (r"Referee 1", r"`the tunnels' drift could be the pandemic's long tail: \ show it does not depend on the "
-             r"placebo years chosen'", TOLL),
+             r"placebo years chosen'", TOLL, "speech"),
             (r"the reply", r"the drift is estimated from 2023 and 2024, \ and again from 2024 alone; \ the net "
-             r"effect is reported both ways", TRUE),
+             r"effect is reported both ways", TRUE, "shield_check"),
             (r"Referee 2", r"`diversion to the free bridges is the first-order question: \ what bounds can you "
-             r"put on it?'", CTRL),
+             r"put on it?'", CTRL, "speech"),
             (r"the reply", r"none from this data; \ the Island in the next chapter shows the direction of the "
-             r"bias, \ and the paper says so", MODEL),
+             r"bias, \ and the paper says so", MODEL, "bridge"),
         ], width=12.6, cols=2, font_size=19).move_to(DOWN * 0.2)
         head = label(r"the referees, \ and the reply", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         with self.voiceover(

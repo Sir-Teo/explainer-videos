@@ -117,13 +117,13 @@ class Correct(VoiceoverScene):
         D = tables.SELECTION_67.data
         cards = point_cards([
             (r"laboratory experiments", rf"in Camerer and coauthors' replications, \ significant results were over "
-             rf"{D['ak_lab']} times as likely to be published", PUB),
+             rf"{D['ak_lab']} times as likely to be published", PUB, "flask"),
             (r"the minimum wage", rf"negative, \ significant estimates about {D['ak_minwage']} times as likely; \ "
-             r"corrected, \ the average effect is about half the naive one", FAIL),
+             r"corrected, \ the average effect is about half the naive one", FAIL, "burger"),
             (r"159 literatures", rf"{D['isd_estimates']:,} estimates: \ median power 18\% or less; \ nearly 80\% "
-             r"of effects exaggerated, \ typically twofold", FIRST),
+             r"of effects exaggerated, \ typically twofold", FIRST, "magnifier"),
             (r"what corrections cannot do", r"they assume a model of selection; \ different models give different "
-             r"answers; \ none restores the studies never run", STATE),
+             r"answers; \ none restores the studies never run", STATE, "!crystal"),
         ], width=12.6, cols=2, font_size=19).move_to(DOWN * 0.2)
         head = label(r"corrected literatures", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         tag = published_tag(r"Andrews and Kasy (2019); \ Ioannidis, \ Stanley and Doucouliagos, \ \emph{EJ} "

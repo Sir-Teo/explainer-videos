@@ -90,11 +90,11 @@ class Pensions(VoiceoverScene):
 
     def reforms(self):
         cards = point_cards([
-            (r"work longer", r"a later retirement \\ age adds workers \\ and removes \\ retirees", PENSION),
+            (r"work longer", r"a later retirement \\ age adds workers \\ and removes \\ retirees", PENSION, "clock"),
             (r"notional accounts", r"Sweden, \ late 1990s: \\ benefits follow your \\ contributions and \\ life "
-                                   r"expectancy", GAIN),
-            (r"pre-fund", r"build a reserve now, \\ so later workers \\ pay less", UNEMP),
-            (r"the 1983 fix", r"Called it? \\ in chapter 15", HOLD),
+                                   r"expectancy", GAIN, "book"),
+            (r"pre-fund", r"build a reserve now, \\ so later workers \\ pay less", UNEMP, "fund_jar"),
+            (r"the 1983 fix", r"Called it? \\ in chapter 15", HOLD, "repeat"),
         ], width=12.8, cols=4, font_size=19).move_to(DOWN * 0.1)
         head = label(r"what reforms can do", font_size=28, color=E.ACCENT).to_edge(UP, buff=0.6)
         tag = published_tag(tables.PENSIONS.tag, corner=DR, font_size=11)

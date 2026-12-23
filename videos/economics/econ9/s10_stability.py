@@ -104,7 +104,7 @@ class Stability(VoiceoverScene):
     def lab(self):
         hc = history_card(2004, r"Anderson, Plott, Shimomura and Granat", r"Scarf's economy in the laboratory, "
                           r"traded in a double auction: \ average prices each period followed the predicted cycle",
-                          color=HOLD, width=11.0, font_size=24).move_to(UP * 1.7)
+                          color=HOLD, width=11.0, font_size=24, pic="flask").move_to(UP * 1.7)
         rows = VGroup(
             label(r"existence: \ a theorem, \ for a wide class of economies", font_size=27, color=CC),
             label(r"stability: \ only for special classes, \ like gross substitutes", font_size=27, color=HOLD),

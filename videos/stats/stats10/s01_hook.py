@@ -27,7 +27,7 @@ class Hook(StatsScene):
         tl = timeline(lit=(1710,)).to_edge(UP, buff=0.35)
         hc = history_card(1710, r"John Arbuthnot, \ physician to Queen Anne", r"``An argument for divine providence, taken from the "
                           r"constant regularity observed in the births of both sexes'', \ \emph{Philosophical Transactions} 27",
-                          color=DATA, width=8.6, font_size=24).move_to([0, 0.9, 0])
+                          color=DATA, width=8.6, font_size=24, pic="cradle").move_to([0, 0.9, 0])
         rows = fit_rows(VGroup(
             label(r"London's christenings, \ 1629 to 1710: \ more boys than girls in every one of 82 years", font_size=26),
             label(r"if years were independent fair coins, \ the chance of 82 heads in a row:", font_size=26, color=GREY_A),
@@ -98,7 +98,7 @@ class Hook(StatsScene):
         milk = VGroup(*[cup(t) for t in truth]).arrange(RIGHT, buff=0.55).move_to([0, 2.0, 0])
         hc = history_card(1935, r"R. A. Fisher, \ \emph{The Design of Experiments}, \ ch.~2",
                           r"a lady (Muriel Bristol, \ an algologist at Rothamsted) \ claims she can tell whether the milk or the tea "
-                          r"was poured first", color=DATA, width=8.4, font_size=22).move_to([0, 0.2, 0])
+                          r"was poured first", color=DATA, width=8.4, font_size=22, pic="teacup").move_to([0, 0.2, 0])
         rows = fit_rows(VGroup(
             label(r"eight cups, \ four of each, \ in random order; \ she must pick the four milk-first cups", font_size=26),
             MathTex(r"\binom84 = 70 \text{ ways to choose; \ by guessing, \ all four right with probability } \tfrac{1}{70} \approx 1.4\%",

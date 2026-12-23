@@ -236,7 +236,7 @@ class Anova(StatsScene):
         line = Line(tab[0].get_corner(DL) + DOWN * 0.12 + LEFT * 0.2, tab[0].get_corner(DR) + DOWN * 0.12 + RIGHT * 0.2, color=GREY_D)
         hc = history_card(1923, r"R. A. Fisher \ and \ W. A. Mackenzie, \ \emph{Studies in Crop Variation II}",
                           r"the manuring of potato varieties: \ the first published analysis-of-variance table", color=OBS, width=9.0,
-                          font_size=22).move_to([0, -2.1, 0])
+                          font_size=22, pic="field").move_to([0, -2.1, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The whole calculation fits in a table, one row per source of variation: degrees of freedom, "
             "sums of squares, mean squares, and F. The total row is the sum of the rows above it, in both the degrees of "

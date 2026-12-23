@@ -49,7 +49,7 @@ class Hook(StatsScene):
                           r"the question was whether a drug, \ 6-mercaptopurine, \ would keep it there longer. \ Patients in remission were "
                           r"paired and, \ within each pair, \ one was given 6-MP and the other a placebo, \ by chance and without either "
                           r"knowing which. \ A sequential design let the trial stop as soon as the answer was clear",
-                          color=MPC, width=11.2, font_size=22).move_to([0, 0.8, 0])
+                          color=MPC, width=11.2, font_size=22, pic="pill_bottle").move_to([0, 0.8, 0])
         rows = fit_rows(VGroup(
             label(r"one of the first randomized, \ placebo-controlled trials in cancer", font_size=24, color=TAUC),
             label(r"and the data that Gehan, \ Cox and many others would analyse again", font_size=24, color=GREY_A),

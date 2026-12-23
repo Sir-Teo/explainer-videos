@@ -74,13 +74,13 @@ class Intermission(SoundScene):
             rn = O["play"]
             story = point_cards([
                 (r"crime as a choice", rf"offend if the gain beats \ $p \times S$: \ "
-                                       rf"{100 * rn['risk-neutral']['start']:.0f}\% do", CRIME),
-                (r"the chance or the sentence", r"for those who discount the \ future, \ the chance", CHANCE),
+                                       rf"{100 * rn['risk-neutral']['start']:.0f}\% do", CRIME, "dice"),
+                (r"the chance or the sentence", r"for those who discount the \ future, \ the chance", CHANCE, "hourglass"),
                 (r"police, \ measured", rf"naive \ {Pl['naive']:+.2f}; \ random \ {Pl['experiment']:+.2f}"
-                 .replace("-", "{-}"), POLICE),
-                (r"marriage", rf"like marries like: \ {M['sorting']:.1f} times chance", CHILD),
-                (r"a third child", rf"about {abs(A['wald']['wald']):.0f} weeks less work a year", WOMEN),
-                (r"whose purse", rf"a tenth to her: \ child spending \ {100 * B['rise']:+.0f}\%", GAIN),
+                 .replace("-", "{-}"), POLICE, "shield_check"),
+                (r"marriage", rf"like marries like: \ {M['sorting']:.1f} times chance", CHILD, "rings"),
+                (r"a third child", rf"about {abs(A['wald']['wald']):.0f} weeks less work a year", WOMEN, "cradle"),
+                (r"whose purse", rf"a tenth to her: \ child spending \ {100 * B['rise']:+.0f}\%", GAIN, "handbag"),
             ], width=12.6, cols=3, font_size=21).move_to(DOWN * 0.3)
             head = label(r"The story so far", font_size=40).to_edge(UP, buff=0.5)
             self.play(FadeIn(head), LaggedStart(*[FadeIn(c, shift=UP * 0.1) for c in story.cards], lag_ratio=0.6),

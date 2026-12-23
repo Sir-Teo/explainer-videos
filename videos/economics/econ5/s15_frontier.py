@@ -57,13 +57,13 @@ class Frontier(VoiceoverScene):
         cards = VGroup(
             history_card(r"2011", r"Echenique, Lee and Shum: \ the money pump index",
                          r"how much money could be pumped out of a household through its own cycles: a severity "
-                         r"measure for real shopping data", color=VIOL, width=4.15, font_size=20),
+                         r"measure for real shopping data", color=VIOL, width=4.15, font_size=20, pic="pumps"),
             history_card(r"2016", r"Dean and Martin: \ the minimum cost index",
                          r"the cheapest way to break every cycle: in scanner data, violations are common, but cheap",
-                         color=E.ACCENT, width=4.15, font_size=20),
+                         color=E.ACCENT, width=4.15, font_size=20, pic="cart"),
             history_card(r"2009", r"Bernheim and Rangel: \ welfare without consistency",
                          r"when choices conflict, keep only the comparisons every choice agrees on", color=PASS,
-                         width=4.15, font_size=20),
+                         width=4.15, font_size=20, pic="options"),
         ).arrange(RIGHT, buff=0.25, aligned_edge=UP).move_to(UP * 0.35)
         head = label(r"Revealed preference in real data", font_size=32).to_edge(UP, buff=0.45)
         foot = label(r"the question moved from \emph{is anyone rational?} \ to \ \emph{how much does it cost them "
@@ -147,14 +147,14 @@ class Frontier(VoiceoverScene):
         b = load("bronars")
         items = point_cards([
             (r"not known", r"how to tell a sincere change of mind \\ from a mistake, \ with few choices per person",
-             VIOL),
+             VIOL, "?"),
             (r"not known", r"whether consistency in a laboratory \\ causes better outcomes outside it, \ or only "
-                           r"\\ travels with them", VIOL),
+                           r"\\ travels with them", VIOL, "coin"),
             (r"the tools", r"Afriat's LP; \ power against random choice; \\ random-utility tests on surveys",
-             E.ACCENT),
+             E.ACCENT, "gear"),
             (r"$\bigstar$ \ research problem", rf"design the most powerful eleven budgets: \\ ours catch "
                                                rf"{100 * b['power']:.1f}\% of random choosers; \ can you beat it?",
-             PASS),
+             PASS, "quill"),
         ], width=12.6, cols=2, font_size=21).move_to(UP * 0.2)
         head = label(r"What is not known", font_size=34).to_edge(UP, buff=0.4)
         with self.voiceover(

@@ -160,11 +160,11 @@ class Hook(VoiceoverScene):
         s = load("stpete")
         b = tables.BERNOULLI_1738.data
         c1 = history_card(1713, r"Nicolaus Bernoulli \ poses it", r"in a letter to Montmort: \ what should a "
-                          r"player pay?", color=GREY_A, width=4.1, font_size=21)
+                          r"player pay?", color=GREY_A, width=4.1, font_size=21, pic="envelope")
         c2 = history_card(1728, r"Gabriel Cramer \ answers", r"value money by its square root: \ the game is worth "
-                          r"about 2.9", color=LATER, width=4.1, font_size=21)
+                          r"about 2.9", color=LATER, width=4.1, font_size=21, pic="coin")
         c3 = history_card(1738, r"Daniel Bernoulli \ publishes", r"in St Petersburg: \ value money by the "
-                          r"logarithm of your wealth", color=COINC, width=4.1, font_size=21)
+                          r"logarithm of your wealth", color=COINC, width=4.1, font_size=21, pic="coins_up")
         cards = VGroup(c1, c2, c3).arrange(RIGHT, buff=0.3, aligned_edge=UP).to_edge(UP, buff=0.45)
         idea = label(r"a gain of \$1 means less to the rich than to the poor: \ \emph{diminishing marginal utility}",
                      font_size=27, color=UTIL).next_to(cards, DOWN, buff=0.45)

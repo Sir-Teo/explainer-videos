@@ -87,14 +87,14 @@ class Intermission(SoundScene):
             self.wait(1.2)
             self.play(*[FadeOut(m) for m in (ax, gs, gl, year, legend, marks, ends, src, stag)], run_time=1.0)
             story = point_cards([
-                (r"the bank", r"liquid deposits, \\ illiquid loans", DEPOSIT),
+                (r"the bank", r"liquid deposits, \\ illiquid loans", DEPOSIT, "bank_building"),
                 (r"Diamond--Dybvig", rf"insurance against impatience: \\ {r['c1']:.2f} early, \ "
-                                     rf"{r['c2_guaranteed']:.2f} late", STAY),
-                (r"the run", rf"first come, \ first served: \\ {100 * r['share_served']:.0f}\% are paid", RUN),
-                (r"the cures", r"suspension, \ insurance: \\ 1934's 44 failures", CB),
+                                     rf"{r['c2_guaranteed']:.2f} late", STAY, "umbrella"),
+                (r"the run", rf"first come, \ first served: \\ {100 * r['share_served']:.0f}\% are paid", RUN, "p5"),
+                (r"the cures", r"suspension, \ insurance: \\ 1934's 44 failures", CB, "stop_sign"),
                 (r"Bagehot", rf"a fire sale, \ equity {L['equity_fire']:.1f}; \\ a lender, \ equity "
-                             rf"{L['equity_llr']:.0f}", CB),
-                (r"the price", r"moral hazard, \\ and capital", EQUITY),
+                             rf"{L['equity_llr']:.0f}", CB, "lifebuoy"),
+                (r"the price", r"moral hazard, \\ and capital", EQUITY, "price_tag"),
             ], width=12.6, cols=3, font_size=22).move_to(DOWN * 0.3)
             head = label(r"The story so far", font_size=40).to_edge(UP, buff=0.5)
             self.play(FadeIn(head), LaggedStart(*[FadeIn(c, shift=UP * 0.1) for c in story.cards], lag_ratio=0.6),

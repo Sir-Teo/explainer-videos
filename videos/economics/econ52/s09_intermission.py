@@ -75,14 +75,14 @@ class Intermission(SoundScene):
             self.wait(1.0)
             self.play(*[FadeOut(m) for m in (ax, grow_v, grow_b, year, marks, key, src, stag)], run_time=1.0)
             story = point_cards([
-                (r"Gorman", r"one household is exact only if everyone spends an extra dollar alike", REP),
-                (r"incomplete markets", r"uninsured risk pushes the interest rate below time preference", MANY),
+                (r"Gorman", r"one household is exact only if everyone spends an extra dollar alike", REP, "person"),
+                (r"incomplete markets", r"uninsured risk pushes the interest rate below time preference", MANY, "umbrella"),
                 (r"Aiyagari", rf"{100 * A['r']:.1f}\% instead of {100 * A['rho_time']:.1f}\%; "
-                              rf"{100 * (A['K'] / A['K_rep'] - 1):.0f}\% more capital", SUPPLY),
-                (r"rates fall", r"the poorest respond through incomes; \ the richest through the rate", INDIRECT),
+                              rf"{100 * (A['K'] / A['K_rep'] - 1):.0f}\% more capital", SUPPLY, "piggy"),
+                (r"rates fall", r"the poorest respond through incomes; \ the richest through the rate", INDIRECT, "decay"),
                 (r"the top", rf"{W['data']['top1']:.0f}\% in the data, \ {W['models'][0]['top1']:.0f}\% in the "
-                             r"model, \ unless returns differ", DIST),
-                (r"Krusell and Smith", rf"the mean is nearly enough: \ $R^2$ {K['r2'][1]:.5f}", RULE),
+                             r"model, \ unless returns differ", DIST, "pie"),
+                (r"Krusell and Smith", rf"the mean is nearly enough: \ $R^2$ {K['r2'][1]:.5f}", RULE, "target"),
             ], width=12.6, cols=3, font_size=21).move_to(DOWN * 0.3)
             head = label(r"The story so far", font_size=40).to_edge(UP, buff=0.5)
             self.play(FadeIn(head), LaggedStart(*[FadeIn(c, shift=UP * 0.1) for c in story.cards], lag_ratio=0.6),

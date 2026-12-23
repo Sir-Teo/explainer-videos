@@ -216,13 +216,13 @@ class Tasks(VoiceoverScene):
     def evidence(self):
         cards = point_cards([
             (r"robots and jobs", r"one more industrial robot per thousand workers: \ the employment-to-population "
-             r"ratio 0.2 points lower, \ wages 0.42\% lower \ (Acemoglu and Restrepo, \ JPE 2020)", MACH),
+             r"ratio 0.2 points lower, \ wages 0.42\% lower \ (Acemoglu and Restrepo, \ JPE 2020)", MACH, "robot_arm"),
             (r"tasks and inequality", r"50--70\% of the change in the US wage structure, \ 1980--2016, \ from "
-             r"groups whose routine tasks were automated \ (Acemoglu and Restrepo, \ Econometrica 2022)", WORK),
+             r"groups whose routine tasks were automated \ (Acemoglu and Restrepo, \ Econometrica 2022)", WORK, "bars_two"),
             (r"routine tasks", r"computers take routine tasks and help with abstract ones: \ jobs polarize, \ "
-             r"Part 39 \ (Autor, \ Levy and Murnane, \ 2003)", GDP),
+             r"Part 39 \ (Autor, \ Levy and Murnane, \ 2003)", GDP, "calculator"),
             (r"what is new about AI", r"it reaches non-routine, \ cognitive tasks: \ writing, \ coding, \ "
-             r"advising, \ the tasks the last wave left to people", IDEA),
+             r"advising, \ the tasks the last wave left to people", IDEA, "robot_head"),
         ], width=12.6, cols=2, font_size=19).move_to(DOWN * 0.2)
         head = label(r"what the evidence on earlier automation says", font_size=28, color=E.ACCENT).to_edge(
             UP, buff=0.5)

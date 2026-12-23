@@ -28,7 +28,7 @@ class Behaviour(VoiceoverScene):
                            r"John B. Watson, \emph{Psychological Review}, 1913", width=11.0, font_size=32)
         quote.move_to([0, -0.9, 0])
         hc = history_card(1913, r"John B. Watson, Johns Hopkins", r"``Psychology as the Behaviorist Views It''",
-                          color=P.ARCHIVE, width=7.6, font_size=30).to_edge(UP, buff=0.45)
+                          color=P.ARCHIVE, width=7.6, font_size=30, pic="rat").to_edge(UP, buff=0.45)
         bb = black_box().scale(1.35).move_to([0, 0.35, 0])
         lock = label(r"out of bounds", font_size=38, color=GREY_B).move_to(bb.box)
         loop = CurvedArrow(bb.out.get_end() + DOWN * 0.15, bb.inp.get_start() + DOWN * 0.15, angle=-PI / 2.4,

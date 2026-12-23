@@ -116,7 +116,7 @@ class Outro(VoiceoverScene):
     def next_part(self):
         hc = history_card(r"1845", r"who feeds Paris?", r"Bastiat asks how a city of a million is fed every day "
                           r"without anyone planning it: \ the question of Part 1", color=E.ACCENT, width=10.4,
-                          font_size=23)
+                          font_size=23, pic="loaf")
         nxt = VGroup(label(r"Next: \ Part 68 \ $\cdot$ \ Act XII, \ The Frontier \ (the last part)", font_size=30,
                            color=GREY_B),
                      label(r"The Dissertation", font_size=46),

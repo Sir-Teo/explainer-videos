@@ -67,13 +67,13 @@ class Turn(VoiceoverScene):
     def revolution(self):
         cards = point_cards([
             (r"the complaint", r"Leamer, \ 1983: \ results hung on assumptions nobody believed and specifications "
-             r"nobody reported", FAIL),
+             r"nobody reported", FAIL, "speech"),
             (r"the credibility revolution", r"Angrist and Pischke, \ 2010: \ better designs, \ experiments and "
-             r"natural experiments, \ took the con out", TRUE),
+             r"natural experiments, \ took the con out", TRUE, "dice"),
             (r"the data", r"administrative records, \ taxes, \ schools, \ hospitals, \ firms: \ millions of people, "
-             r"\ not thousands", FIRST),
+             r"\ not thousands", FIRST, "table"),
             (r"who can get them", r"access is negotiated, \ often by insiders; \ results that cannot be checked by "
-             r"others are harder to replicate", PUB),
+             r"others are harder to replicate", PUB, "lock"),
         ], width=12.6, cols=2, font_size=19).move_to(DOWN * 0.2)
         head = label(r"the credibility revolution", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         tag = published_tag(r"Leamer, \ \emph{AER} 73(1) (1983); \ Angrist and Pischke, \ \emph{JEP} 24(2) (2010)",

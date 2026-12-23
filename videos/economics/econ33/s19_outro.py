@@ -131,7 +131,7 @@ class Outro(VoiceoverScene):
     def next_part(self):
         hc = history_card(1992, r"the Bank of England", r"Wednesday 16 September 1992: \ the rate goes from 10\% to "
                           r"12\% in the morning, \ 15\% is announced in the afternoon, \ and by evening the pound has "
-                          r"left the Exchange Rate Mechanism", color=E.ACCENT, width=10.4, font_size=24)
+                          r"left the Exchange Rate Mechanism", color=E.ACCENT, width=10.4, font_size=24, pic="bank_building")
         nxt = VGroup(label(r"Next: \ Part 34 \ $\cdot$ \ Act VII, \ The World Economy", font_size=30, color=GREY_B),
                      label(r"The Open Economy", font_size=46),
                      label(r"what sets the price of one money in terms of another, \ and what can a country not "

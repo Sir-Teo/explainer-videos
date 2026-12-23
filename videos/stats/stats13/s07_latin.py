@@ -166,7 +166,7 @@ class Latin(StatsScene):
         hc = history_card(1782, r"Leonhard Euler, \ the thirty-six officers", r"six regiments, \ six ranks: \ can 36 officers stand in "
                           r"a $6\times6$ square with every regiment and every rank once in each row and column? \ Two orthogonal Latin "
                           r"squares of order 6. \ Euler conjectured there are none, \ for 6, 10, 14, \ldots", color=S.PRIOR, width=10.8,
-                          font_size=22).move_to([0, 1.5, 0])
+                          font_size=22, pic="field_plots").move_to([0, 1.5, 0])
         rows = fit_rows(VGroup(
             label(r"1900: \ Gaston Tarry checks every case: \ none of order 6, \ as Euler thought", font_size=24),
             label(r"1959: \ Bose, \ Shrikhande \& Parker build them for 10, 14, \ldots: \ Euler was wrong for every other case", font_size=24, color=OBS),

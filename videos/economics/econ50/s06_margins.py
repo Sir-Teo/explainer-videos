@@ -135,13 +135,13 @@ class Margins(VoiceoverScene):
     def labels(self):
         cards = point_cards([
             (r"money is fungible", r"a dollar for children frees a dollar for anything else: \ in the textbook, \ "
-                                   r"the label does nothing", GREY_A),
+                                   r"the label does nothing", GREY_A, "note_bill"),
             (r"whose purse", r"paid to the mother, \ spending on children rose: \ Britain in the late 1970s "
-                             r"(Part 49)", CHILD),
+                             r"(Part 49)", CHILD, "handbag"),
             (r"what it is called", r"a child benefit, \ a tax credit or welfare: \ the name changes who claims and "
-                                   r"how it is spent", NEW),
+                                   r"how it is spent", NEW, "price_tag"),
             (r"what it is tied to", r"a work requirement keeps the reward for work, \ and misses the children of "
-                                    r"parents who cannot work", WORK),
+                                    r"parents who cannot work", WORK, "briefcase"),
         ], width=12.4, cols=2, font_size=21).move_to(DOWN * 0.2)
         head = label(r"labels, \ recipients, \ conditions", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.6)
         with self.voiceover(

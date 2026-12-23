@@ -130,7 +130,7 @@ class Outro(VoiceoverScene):
         hc = history_card(1985, r"American Airlines against People Express", r"a no-frills airline undercuts "
                           r"everyone; \ American answers with software: \ sell the seats that would fly empty at the "
                           r"low fare, \ and protect the rest for late bookers", color=E.ACCENT, width=10.4,
-                          font_size=23)
+                          font_size=23, pic="plane")
         nxt = VGroup(label(r"Next: \ Part 60 \ $\cdot$ \ Act XI, \ Economics at Work", font_size=30, color=GREY_B),
                      label(r"The Price", font_size=46),
                      label(r"how do firms really set prices?", font_size=24, color=E.ACCENT)).arrange(DOWN,

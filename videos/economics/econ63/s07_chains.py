@@ -115,13 +115,13 @@ class Chains(VoiceoverScene):
         head = label(r"what the disasters showed", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.4)
         cards = point_cards([
             (r"Japan, \ 2011", r"losses travelled upstream and downstream, \ several links deep; \ about half a point "
-             r"of GDP growth in the year after (Carvalho et al.)", SHOCK),
+             r"of GDP growth in the year after (Carvalho et al.)", SHOCK, "dominoes"),
             (r"American disasters", r"when a supplier is hit, \ its customers' sales growth falls by about "
-             r"2 points, \ but only if its input is specific (Barrot and Sauvagnat)", SEED),
+             r"2 points, \ but only if its input is specific (Barrot and Sauvagnat)", SEED, "storm"),
             (r"Japanese plants in America", r"after the earthquake, \ output fell about one for one with imported "
-             r"parts: \ inputs nearly impossible to substitute (Boehm, \ Flaaen and Pandalai-Nayar)", LINK),
+             r"parts: \ inputs nearly impossible to substitute (Boehm, \ Flaaen and Pandalai-Nayar)", LINK, "factory"),
             (r"and since", r"floods in Thailand (2011), \ the pandemic's chip shortage (2021): \ the same mechanism, \ "
-             r"each time a surprise", GDP),
+             r"each time a surprise", GDP, "chip"),
         ], cols=2, width=12.8, font_size=19).next_to(head, DOWN, buff=0.45)
         tag = published_tag(r"Carvalho, \ Nirei, \ Saito and Tahbaz-Salehi, \ QJE 136(2) (2021); \ Barrot and "
                             r"Sauvagnat, \ QJE 131(3) (2016); \ Boehm et al., \ REStat 101(1) (2019)", corner=DL,

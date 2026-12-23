@@ -86,13 +86,13 @@ class Frontier(VoiceoverScene):
         head = label(r"what remains open", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.4)
         cards = point_cards([
             (r"networks that rewire", r"firms change suppliers after a shock: \ models where the network itself is "
-             r"chosen (Oberfield, \ 2018; \ Acemoglu and Azar, \ 2020)", LINK),
+             r"chosen (Oberfield, \ 2018; \ Acemoglu and Azar, \ 2020)", LINK, "swap"),
             (r"resilience against efficiency", r"a second source costs money every year; \ who pays for the "
-             r"insurance everyone shares? \ Part 66", SEED),
+             r"insurance everyone shares? \ Part 66", SEED, "warehouse"),
             (r"measuring the network", r"tax invoices and payment records now show who supplies whom, \ firm by "
-             r"firm, \ in a growing number of countries", GDP),
+             r"firm, \ in a growing number of countries", GDP, "invoice"),
             (r"what remains hard", r"telling contagion from common shocks and sorting, \ in data that were not "
-             r"built for it", SHOCK),
+             r"built for it", SHOCK, "?"),
         ], cols=2, width=12.8, font_size=20).next_to(head, DOWN, buff=0.45)
         tag = published_tag(r"Oberfield, \ Econometrica 86(2) (2018); \ Acemoglu and Azar, \ Econometrica 88(1) "
                             r"(2020)", corner=DL, font_size=12)

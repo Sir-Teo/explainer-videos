@@ -23,7 +23,7 @@ class Hook(StatsScene):
                           r"take 100 observations of a response and 50 predictors, \ all of them independent random noise. \ "
                           r"Regress, \ keep the predictors that look promising, \ and regress again. \ The second regression "
                           r"is `highly significant': \ a model found in nothing at all",
-                          color=PATH, width=11.0, font_size=23).move_to([0, 1.0, 0])
+                          color=PATH, width=11.0, font_size=23, pic="scatter").move_to([0, 1.0, 0])
         rows = fit_rows(VGroup(
             label(r"`A note on screening regression equations'", font_size=24),
             label(r"the standard practice of the day, \ run on pure noise", font_size=24, color=RES),

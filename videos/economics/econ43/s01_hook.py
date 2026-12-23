@@ -76,11 +76,11 @@ class Hook(VoiceoverScene):
         R = load("cereal")
         cards = point_cards([
             (r"high margins", rf"on the Island's aisle, \\ about {100 * R['true_avg']:.0f}\% of each price \\ is "
-                              r"margin over \\ marginal cost", PRICE),
-            (r"collusion?", r"firms agree, \\ openly or tacitly, \\ not to compete", LOSS),
+                              r"margin over \\ marginal cost", PRICE, "cereal_box"),
+            (r"collusion?", r"firms agree, \\ openly or tacitly, \\ not to compete", LOSS, "two_chairs"),
             (r"or differentiation?", r"each brand a little \\ monopoly: \ no box \\ is a perfect \\ substitute",
-             DEMAND),
-            (r"the catch", r"nobody outside \\ the firms sees \\ their costs", HOLD),
+             DEMAND, "shelf"),
+            (r"the catch", r"nobody outside \\ the firms sees \\ their costs", HOLD, "eye_crossed"),
         ], width=12.8, cols=4, font_size=19).move_to(DOWN * 0.1)
         head = label(r"a puzzle with no costs in sight", font_size=28, color=E.ACCENT).to_edge(UP, buff=0.6)
         tag = published_tag(tables.NEVO_2001.tag + r"; \ the Island", corner=DR, font_size=11)

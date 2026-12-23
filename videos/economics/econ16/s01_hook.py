@@ -18,7 +18,7 @@ class Hook(VoiceoverScene):
         uk = load("spectrum")["uk"]
         hc = history_card(2000, r"London, \ 6 March to 27 April", r"five licences for the airwaves of the third "
                           r"generation of mobile phones, \ sold by auction", color=E.ACCENT, width=11.6,
-                          font_size=24).to_edge(UP, buff=0.45)
+                          font_size=24, pic="cell_tower").to_edge(UP, buff=0.45)
         rows = VGroup(
             label(rf"{uk['bidders']} bidders, \ {uk['licences']} licences, \ one of them kept for a newcomer",
                   font_size=25),
@@ -94,12 +94,12 @@ class Hook(VoiceoverScene):
 
     def today(self):
         rows = point_cards([
-            (r"the airwaves", r"licences for phones, \\ sold by governments", SECOND),
-            (r"Treasury bills", r"sold by auction \\ since 1929", PRICE),
-            (r"every search ad", r"an auction run in a \\ fraction of a second", FIRST),
-            (r"electricity", r"generators' offers, \\ cleared through the day", VALUE),
-            (r"art, \ houses, \ fish", r"the oldest auctions \\ of all", ALLPAY),
-            (r"government contracts", r"auctions in reverse: \\ the lowest bid wins", RESERVE),
+            (r"the airwaves", r"licences for phones, \\ sold by governments", SECOND, "cell_tower"),
+            (r"Treasury bills", r"sold by auction \\ since 1929", PRICE, "bank_building"),
+            (r"every search ad", r"an auction run in a \\ fraction of a second", FIRST, "search_page"),
+            (r"electricity", r"generators' offers, \\ cleared through the day", VALUE, "pylon"),
+            (r"art, \ houses, \ fish", r"the oldest auctions \\ of all", ALLPAY, "photo"),
+            (r"government contracts", r"auctions in reverse: \\ the lowest bid wins", RESERVE, "capitol"),
         ], width=12.6, cols=3, font_size=22).move_to(DOWN * 0.3)
         head = label(r"whenever nobody knows what a thing is worth, \ it is auctioned", font_size=30,
                      color=E.ACCENT).to_edge(UP, buff=0.5)

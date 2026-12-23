@@ -35,7 +35,7 @@ class Chains(StatsScene):
     def markov(self):
         hc = history_card(1913, r"Andrey Markov, \ on Pushkin's \emph{Eugene Onegin}", r"20,000 letters, \ classified as vowel or "
                           r"consonant: \ the chance of a vowel depends on the letter before. \ The first Markov chain, \ "
-                          r"fitted to data", color=S.MUSEUM, width=7.6, font_size=24).move_to([0, 1.4, 0])
+                          r"fitted to data", color=S.MUSEUM, width=7.6, font_size=24, pic="book").move_to([0, 1.4, 0])
         dfn = definition_card(r"Time-homogeneous Markov chain", r"$P(X_{t+1} = j \mid X_t = i, X_{t-1}, \dots, X_0) = P_{ij}$: \ the future depends "
                               r"on the past only through the present", color=CHAIN, width=8.6, font_size=24).next_to(hc, DOWN, buff=0.5)
         intro = label('A process with one-step memory', font_size=36)

@@ -23,13 +23,13 @@ class Hook(VoiceoverScene):
         cards = VGroup(
             history_card(2014, r"New Year's Eve, \ New York", r"a ride-hailing app's busiest night; \ when "
                          r"requests outrun drivers, \ surge pricing raises the fare until they match",
-                         color=RIDER, width=11.2, font_size=21),
+                         color=RIDER, width=11.2, font_size=21, pic="taxi"),
             history_card(r"26 min", r"a fault switches surge pricing off", r"fares stay at the normal price; \ "
                          r"requests pile up, \ drivers do not come, \ and the app shows no cars", color=SURGE,
-                         width=11.2, font_size=21),
+                         width=11.2, font_size=21, pic="clock"),
             history_card(r"25\%", r"of requests completed during the outage", r"against nearly all of them "
                          r"after a sold-out concert at Madison Square Garden, \ with surge working", color=DRIVER,
-                         width=11.2, font_size=21),
+                         width=11.2, font_size=21, pic="taxi"),
         ).arrange(DOWN, buff=0.35).move_to(UP * 0.3)
         note_ = label(r"the case study was written by the company's own economists", font_size=19,
                       color=GREY_A).next_to(cards, DOWN, buff=0.4)

@@ -66,10 +66,10 @@ class Monty(StatsScene):
 
     def history(self):
         h1 = history_card(1975, r"Steve Selvin, \ letters to \emph{The American Statistician}", r"the problem, its "
-                          r"solution, \ and the name Monty Hall", color=S.MUSEUM, width=5.6, font_size=23)
+                          r"solution, \ and the name Monty Hall", color=S.MUSEUM, width=5.6, font_size=23, pic="door")
         h2 = history_card(1990, r"Marilyn vos Savant, \ ``Ask Marilyn'', \ \emph{Parade}", r"``Yes; you should "
                           r"switch.'' \ About ten thousand letters followed, \ nearly a thousand from PhDs, \ most "
-                          r"saying she was wrong", color=S.MUSEUM, width=5.6, font_size=23)
+                          r"saying she was wrong", color=S.MUSEUM, width=5.6, font_size=23, pic="door")
         VGroup(h1, h2).arrange(RIGHT, buff=0.6, aligned_edge=UP).move_to([0, 1.2, 0])
         intuit = label(r"intuition: \ ``two doors, \ so it's fifty--fifty''", font_size=32, color=GREY_A)
         intuit.move_to([0, -1.6, 0])

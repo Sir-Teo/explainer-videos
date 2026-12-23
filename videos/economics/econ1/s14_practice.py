@@ -13,17 +13,17 @@ class Practice(VoiceoverScene):
     def jobs(self):
         items = [
             (r"the central bank", r"set interest rates; \ watch the banks; \ forecast inflation. \ Parts 25 to 31, 55, "
-             r"57", E.BANKS),
+             r"57", E.BANKS, "bank_building"),
             (r"the treasury and the budget office", r"score a tax or a benefit; \ project the debt. \ Parts 32, 41, 42, "
-             r"58", E.GOVERNMENT),
+             r"58", E.GOVERNMENT, "calculator"),
             (r"the competition authority", r"decide whether a merger raises prices; \ catch cartels. \ Parts 10, 12, "
-             r"43, 44, 59", E.SUPPLY),
+             r"43, 44, 59", E.SUPPLY, "gavel"),
             (r"the technology platform", r"design auctions, rankings and prices; \ run experiments. \ Parts 16, 17, "
-             r"60, 61, 64", E.DEMAND),
+             r"60, 61, 64", E.DEMAND, "laptop"),
             (r"development and evaluation", r"test what helps the poor, \ and what it costs. \ Parts 4, 46, 58",
-             E.GAIN),
+             E.GAIN, "loaf"),
             (r"the firm", r"set prices; \ design pay; \ decide what to make and what to buy. \ Parts 8, 14, 60, 62",
-             E.FIRMS),
+             E.FIRMS, "shop"),
         ]
         pc = point_cards(items, width=12.8, cols=3, font_size=22).move_to(DOWN * 0.35)
         head = heading(r"Where economists work")

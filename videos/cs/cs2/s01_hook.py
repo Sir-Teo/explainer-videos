@@ -22,7 +22,7 @@ class Hook(WatchScene):
         loyd = list(range(1, 14)) + [15, 14, 0]
         board = tile_board(loyd, 4, cell=1.15, font_size=46, hot=(14, 15)).move_to(RIGHT * 3.0 + DOWN * 0.2)
         hc = history_card(1880, r"the ``15 puzzle'' craze", r"fifteen numbered tiles in a box of sixteen squares; \ "
-                          r"slide them, \ one at a time, \ into the empty square", width=5.4, font_size=24)
+                          r"slide them, \ one at a time, \ into the empty square", width=5.4, font_size=24, pic="fifteen")
         hc.to_corner(UL, buff=0.5)
         ask = label(r"from here, \ slide back to \\ 1, 2, 3, \dots, 14, 15 \ in order?", font_size=30, color=HEAD)
         ask.next_to(hc, DOWN, buff=0.6).align_to(hc, LEFT)
@@ -125,7 +125,7 @@ class Hook(WatchScene):
         word = definition_card(r"invariant", r"a quantity no allowed move can change", color=YES, width=5.6,
                                font_size=26).to_edge(DOWN, buff=0.35).to_edge(LEFT, buff=0.5)
         hc = history_card(1879, r"W. W. Johnson and W. E. Story", r"\textit{American Journal of Mathematics}: \ "
-                          r"exactly half the arrangements are reachable", width=5.0, font_size=21)
+                          r"exactly half the arrangements are reachable", width=5.0, font_size=21, pic="fifteen")
         hc.to_corner(UR, buff=0.35)
         with self.voiceover(
             "That is the whole proof. <bookmark mark='a'/> Every move swaps the blank with one tile, so the parity of "

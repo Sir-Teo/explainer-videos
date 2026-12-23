@@ -129,7 +129,7 @@ class Outro(VoiceoverScene):
     def next_part(self):
         hc = history_card(2008, r"Queen Elizabeth II", r"at the London School of Economics, \ 5 November 2008: \ why "
                           r"did nobody notice it? \ The British Academy's reply, \ July 2009: \ a failure of the "
-                          r"collective imagination of many bright people", color=E.ACCENT, width=10.4, font_size=24)
+                          r"collective imagination of many bright people", color=E.ACCENT, width=10.4, font_size=24, pic="crown")
         nxt = VGroup(label(r"Next: \ Part 33 \ $\cdot$ \ Act VI, \ Money and the Cycle", font_size=30, color=GREY_B),
                      label(r"Crises", font_size=46),
                      label(r"why do financial systems blow up, \ and why is it so hard to see it coming?",

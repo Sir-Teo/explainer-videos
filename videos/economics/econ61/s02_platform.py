@@ -58,10 +58,10 @@ class Platform(VoiceoverScene):
     def tools(self):
         cards = point_cards([
             (r"theory", r"a model of both sides, \ to say which way a fee or a rule should move \ (Parts 17 and 44)",
-             PLAT),
-            (r"measurement", r"demand and supply estimated from the platform's own data, \ as in Part 43", RIDER),
+             PLAT, "$f(x)$"),
+            (r"measurement", r"demand and supply estimated from the platform's own data, \ as in Part 43", RIDER, "table"),
             (r"experiments", r"thousands a year, \ randomized by user, \ by time or by city \ (chapters eight and "
-             r"nine)", TEST),
+             r"nine)", TEST, "ab"),
         ], width=12.6, cols=3, font_size=20).move_to(UP * 0.4)
         head = label(r"the economist's three tools inside a platform", font_size=30, color=E.ACCENT).to_edge(
             UP, buff=0.5)

@@ -120,7 +120,7 @@ class Hook(VoiceoverScene):
 
     def solow(self):
         hc = history_card(1956, r"Robert Solow, \ MIT", r"\emph{A Contribution to the Theory of Economic Growth}, \ "
-                          r"Quarterly Journal of Economics", color=CAPITAL, width=11.0, font_size=24).to_edge(
+                          r"Quarterly Journal of Economics", color=CAPITAL, width=11.0, font_size=24, pic="growth_line").to_edge(
             UP, buff=0.5)
         eq = MathTex(r"\dot k \;=\; s\,f(k)\;-\;(n+g+\delta)\,k", font_size=64).next_to(hc, DOWN, buff=0.8)
         rows = VGroup(

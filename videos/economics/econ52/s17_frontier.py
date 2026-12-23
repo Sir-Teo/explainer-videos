@@ -61,10 +61,10 @@ class Frontier(VoiceoverScene):
     def open_questions(self):
         head = label(r"what remains open", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.6)
         cards = point_cards([
-            (r"estimation", r"fitting the whole distribution to household and national data at once", MANY),
-            (r"beliefs", r"households disagree about inflation and their own futures; \ how to model it", DIST),
-            (r"big shocks", r"nonlinear aggregate risk with many households, \ beyond linearization", ERR),
-            (r"climate and inequality", r"who bears a carbon tax, \ and who adapts, \ in one model", INDIRECT),
+            (r"estimation", r"fitting the whole distribution to household and national data at once", MANY, "bars_two"),
+            (r"beliefs", r"households disagree about inflation and their own futures; \ how to model it", DIST, "crystal"),
+            (r"big shocks", r"nonlinear aggregate risk with many households, \ beyond linearization", ERR, "storm"),
+            (r"climate and inequality", r"who bears a carbon tax, \ and who adapts, \ in one model", INDIRECT, "cloud"),
         ], width=12.6, cols=2, font_size=20).move_to(DOWN * 0.3)
         with self.voiceover(
             "What remains open? <bookmark mark='a'/> Estimation: fitting a model's whole distribution to "

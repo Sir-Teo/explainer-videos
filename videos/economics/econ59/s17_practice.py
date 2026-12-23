@@ -16,12 +16,12 @@ class Practice(VoiceoverScene):
     def jobs(self):
         cards = point_cards([
             (r"the agencies", r"the FTC's Bureau of Economics, \ the Justice Department's economists, \ the "
-             r"European Commission's chief economist team, \ the CMA", GOV),
+             r"European Commission's chief economist team, \ the CMA", GOV, "capitol"),
             (r"consultancies", r"teams of economists and data scientists who work for the merging firms, \ or for "
-             r"their opponents", DEF),
-            (r"academic experts", r"professors who testify, \ and whose papers are cited against them", E.ACCENT),
+             r"their opponents", DEF, "briefcase"),
+            (r"academic experts", r"professors who testify, \ and whose papers are cited against them", E.ACCENT, "mortarboard"),
             (r"in-house teams", r"economists at large firms: \ pricing, \ competition risk, \ the documents they "
-             r"write", ALDER),
+             r"write", ALDER, "city"),
         ], width=12.4, cols=2, font_size=20).move_to(DOWN * 0.2)
         head = label(r"where merger economics is done", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         with self.voiceover(

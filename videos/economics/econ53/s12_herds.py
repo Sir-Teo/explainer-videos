@@ -35,7 +35,7 @@ class Herds(VoiceoverScene):
                             corner=DR, font_size=12)
         hc = history_card(1992, r"Abhijit Banerjee; \ Bikhchandani, \ Hirshleifer and Welch", r"herds and "
                           r"informational cascades: \ rational people who stop using what they know",
-                          color=ERR, width=10.0, font_size=24).move_to(DOWN * 0.4)
+                          color=ERR, width=10.0, font_size=24, pic="p9").move_to(DOWN * 0.4)
         with self.voiceover(
             "Now let people learn from each other's actions instead of from a designer. In 1992 Abhijit Banerjee, "
             "and separately Sushil Bikhchandani, David Hirshleifer and Ivo Welch, showed how a crowd can go wrong "

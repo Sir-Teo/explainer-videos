@@ -17,12 +17,12 @@ class Policy(VoiceoverScene):
 
     def tools(self):
         rows = point_cards([
-            (r"a mandate", r"everyone must buy: \\ the healthy stay in", GOOD),
-            (r"subsidies", r"a lower price \\ keeps more people in", SIGNAL),
-            (r"community rating", r"one price for all: \\ fair, \ but invites selection", POOL),
-            (r"guaranteed issue", r"insurers can't refuse: \\ cover for the sick", LEMON),
-            (r"risk adjustment", r"insurers paid more \\ for sicker members", USED),
-            (r"default plans", r"inertia keeps \\ people enrolled", LOSS),
+            (r"a mandate", r"everyone must buy: \\ the healthy stay in", GOOD, "gavel"),
+            (r"subsidies", r"a lower price \\ keeps more people in", SIGNAL, "note_bill"),
+            (r"community rating", r"one price for all: \\ fair, \ but invites selection", POOL, "two_crowds"),
+            (r"guaranteed issue", r"insurers can't refuse: \\ cover for the sick", LEMON, "door"),
+            (r"risk adjustment", r"insurers paid more \\ for sicker members", USED, "scales"),
+            (r"default plans", r"inertia keeps \\ people enrolled", LOSS, "repeat"),
         ], width=12.6, cols=3, font_size=22).move_to(DOWN * 0.2)
         head = label(r"the remedies, \ and what each one costs", font_size=32, color=E.ACCENT).to_edge(UP, buff=0.5)
         foot = label(r"a mandate makes people buy cover worth less to them than it costs; \ a subsidy costs taxes; \ "

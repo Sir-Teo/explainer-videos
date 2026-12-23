@@ -132,7 +132,7 @@ class Mixing(StatsScene):
         vals = VGroup(*[MathTex(f"{v:.3f}", font_size=18, color=GREY_A).next_to(bs[i], UP, buff=0.06) for i, v in enumerate(tv)])
         hc = history_card(1992, r"Bayer \& Diaconis, \ ``Trailing the dovetail shuffle to its lair''",
                           r"\emph{Annals of Applied Probability}: \ seven riffle shuffles, \ and the newspapers noticed",
-                          color=S.MUSEUM, width=4.6, font_size=20).move_to([4.6, 2.1, 0])
+                          color=S.MUSEUM, width=4.6, font_size=20, pic="shuffle").move_to([4.6, 2.1, 0])
         with self.voiceover(
             "Here's the answer for fifty-two cards. <bookmark mark='a'/> After one, two, three, even four shuffles the "
             "distance is essentially one: the deck is as far from random as it can be, and a clever gambler could "

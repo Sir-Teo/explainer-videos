@@ -149,10 +149,10 @@ class Frontier(VoiceoverScene):
 
     def open_(self):
         cards = point_cards([
-            (r"the residual", r"what drives it, \\ and why it slowed", TFP),
-            (r"convergence", r"to one steady state, \\ or to many?", OUTPUT),
-            (r"the labour share", r"why capital's share rose, \\ and what it does to growth", LABOUR),
-            (r"r and g", r"why interest rates fell \\ below growth, \ and for how long", RATE),
+            (r"the residual", r"what drives it, \\ and why it slowed", TFP, "?"),
+            (r"convergence", r"to one steady state, \\ or to many?", OUTPUT, "two_paths"),
+            (r"the labour share", r"why capital's share rose, \\ and what it does to growth", LABOUR, "pie"),
+            (r"r and g", r"why interest rates fell \\ below growth, \ and for how long", RATE, "two_trends"),
         ], width=12.6, cols=2, font_size=23).move_to(DOWN * 0.2)
         head = label(r"open questions", font_size=34, color=E.ACCENT).to_edge(UP, buff=0.6)
         with self.voiceover(

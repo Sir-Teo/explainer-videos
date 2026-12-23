@@ -29,11 +29,11 @@ class CramerRao(StatsScene):
 
     def history(self):
         h1 = history_card(1945, r"C. R. Rao, \ Calcutta", r"the bound, \ with information as its measure of accuracy", color=LIK,
-                          width=4.0, font_size=22).move_to([-4.3, 0.9, 0])
+                          width=4.0, font_size=22, pic="ruler").move_to([-4.3, 0.9, 0])
         h2 = history_card(1946, r"Harald Cram\'er, \ Stockholm", r"\emph{Mathematical Methods of Statistics}, \ written in wartime "
-                          r"Sweden: \ the bound, \ and the theory of ch.~5 made rigorous", color=LIK, width=4.0, font_size=22).move_to([0, 0.9, 0])
+                          r"Sweden: \ the bound, \ and the theory of ch.~5 made rigorous", color=LIK, width=4.0, font_size=22, pic="book").move_to([0, 0.9, 0])
         h3 = history_card(1943, r"Maurice Fr\'echet, \ Paris", r"the same inequality, \ earlier; \ and Aitken \& Silverstone (1942), \ "
-                          r"Darmois (1945)", color=GREY_B, width=4.0, font_size=22).move_to([4.3, 0.9, 0])
+                          r"Darmois (1945)", color=GREY_B, width=4.0, font_size=22, pic="ruler").move_to([4.3, 0.9, 0])
         foot = label(r"some call it the information inequality, \ to share the credit", font_size=24, color=GREY_A).to_edge(DOWN, buff=0.6)
         intro = label('The information inequality had several discoverers', font_size=36)
         with self.voiceover(

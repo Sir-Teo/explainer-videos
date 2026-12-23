@@ -36,7 +36,7 @@ class Normal(StatsScene, TreeMixin):
     def demoivre(self):
         d = load("normal")
         hc = history_card(1733, r"Abraham de Moivre", r"the binomial for large $n$, via Stirling's $n! \approx \sqrt{2\pi n}"
-                          r"\,(n/e)^n$", color=S.MUSEUM, width=5.4, font_size=22).to_corner(UL, buff=0.3)
+                          r"\,(n/e)^n$", color=S.MUSEUM, width=5.4, font_size=22, pic="bell").to_corner(UL, buff=0.3)
         A = axes([-4, 4], [0, 0.45], x_length=7.6, y_length=4.2, xlabel=r"$(k - n/2) / \sqrt{n/4}$",
                  xticks=[-3, -2, -1, 0, 1, 2, 3], yticks=[0, 0.2, 0.4], center=[-1.6, -0.9, 0])
         ax = A.ax
@@ -90,7 +90,7 @@ class Normal(StatsScene, TreeMixin):
     def gauss(self):
         hc = history_card(1809, r"Carl Friedrich Gauss, \ \emph{Theoria motus}", r"which error law makes the "
                           r"\emph{average} of the measurements the most probable value? \ Only one: the normal",
-                          color=S.MUSEUM, width=6.0, font_size=23).move_to([-3.4, 1.6, 0])
+                          color=S.MUSEUM, width=6.0, font_size=23, pic="bell").move_to([-3.4, 1.6, 0])
         rows = [
             cmath(r"\sum_i g'(x_i - \hat\mu) = 0", r"\ \text{ whenever }\ ", r"\sum_i (x_i - \hat\mu) = 0", font_size=32),
             cmath(r"g'(u)", r"=", r"-c\, u", font_size=36),
@@ -137,7 +137,7 @@ class Normal(StatsScene, TreeMixin):
         circle = Circle(radius=2.0 * sc, stroke_color=EXACT, stroke_width=2).move_to(c0)
         hc = history_card(1850, r"John Herschel (1850); \ James Clerk Maxwell (1860)", r"errors in two directions "
                           r"that are independent, \ with a law that does not depend on the direction", color=S.MUSEUM,
-                          width=5.8, font_size=22).move_to([3.7, 2.4, 0])
+                          width=5.8, font_size=22, pic="target").move_to([3.7, 2.4, 0])
         rows = VGroup(
             MathTex(r"f(x)\, f(y)", r"=", r"\phi(x^2 + y^2)", font_size=34),
             MathTex(r"\Rightarrow\ \ f(x)", r"\propto", r"e^{-c x^2}", font_size=36),

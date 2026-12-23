@@ -76,7 +76,7 @@ class Validity(VoiceoverScene):
         head = heading(r"A construct is known by its connections")
         hc = history_card(1955, r"Lee Cronbach and Paul Meehl", r"the ``nomological network'': \ a web of laws "
                           r"tying a construct to other constructs and to things you can observe", color=P.ARCHIVE,
-                          width=5.4, font_size=24).move_to([-4.2, 1.7, 0])
+                          width=5.4, font_size=24, pic="map_dots").move_to([-4.2, 1.7, 0])
 
         def construct(text, pos, color=TRUE):
             t = label(text, font_size=24, color=color)

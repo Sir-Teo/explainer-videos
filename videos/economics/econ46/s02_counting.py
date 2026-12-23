@@ -187,10 +187,10 @@ class Counting(VoiceoverScene):
 
     def prices(self):
         cards = point_cards([
-            (r"whose basket?", r"price surveys weigh \\ what everyone buys, \\ not what the \\ poor buy", POOR),
-            (r"which year?", r"each round of prices \\ re-draws the map; \\ the 2008 round \\ added 400 million", LOSS),
-            (r"which survey?", r"consumption in one \\ country, \ income \\ in another", DATA),
-            (r"so what?", r"the trend is robust; \\ the level, \ and the \\ ranking of regions, \\ less so", GAIN),
+            (r"whose basket?", r"price surveys weigh \\ what everyone buys, \\ not what the \\ poor buy", POOR, "cart"),
+            (r"which year?", r"each round of prices \\ re-draws the map; \\ the 2008 round \\ added 400 million", LOSS, "calendar"),
+            (r"which survey?", r"consumption in one \\ country, \ income \\ in another", DATA, "clipboard"),
+            (r"so what?", r"the trend is robust; \\ the level, \ and the \\ ranking of regions, \\ less so", GAIN, "straight"),
         ], width=12.8, cols=4, font_size=18).move_to(DOWN * 0.2)
         head = label(r"Deaton's warnings, \ 2010", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.6)
         tag = published_tag(tables.POVERTY_LINES.tag, corner=DR, font_size=11)

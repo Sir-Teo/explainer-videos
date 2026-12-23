@@ -68,15 +68,15 @@ class Intermission(SoundScene):
             mc = M["methods"]
             story = point_cards([
                 (r"the puzzle", rf"American prices rise for {P['months_above_zero']} months after a hike; \ commodity "
-                 r"prices undo it", INFL),
-                (r"a VAR alone", r"six numbers known, \ nine needed: \ three stories fit equally", DATA),
-                (r"Play it", r"you knew a tightening by its signs: \ an assumption", MONEY),
+                 r"prices undo it", INFL, "?"),
+                (r"a VAR alone", r"six numbers known, \ nine needed: \ three stories fit equally", DATA, "mesh"),
+                (r"Play it", r"you knew a tightening by its signs: \ an assumption", MONEY, "controller"),
                 (r"five schemes", rf"timing wrong; \ instrument and variance right \ "
                  rf"({mc['proxy']['pi']['mean'][0]:.2f} against "
-                 rf"{M['truth']['monetary']['pi'][0]:.2f})".replace("-", "{-}"), EST),
+                 rf"{M['truth']['monetary']['pi'][0]:.2f})".replace("-", "{-}"), EST, "options"),
                 (r"projections", rf"unbiased, \ noisier: \ {L['methods']['lp']['sd'][-1]:.2f} against "
-                 rf"{L['methods']['var1']['sd'][-1]:.2f}", GAIN),
-                (r"instruments", r"narrative and clean surprises cure the puzzle", MODEL),
+                 rf"{L['methods']['var1']['sd'][-1]:.2f}", GAIN, "laffer"),
+                (r"instruments", r"narrative and clean surprises cure the puzzle", MODEL, "lever"),
             ], width=12.6, cols=3, font_size=21).move_to(DOWN * 0.3)
             head = label(r"The story so far", font_size=40).to_edge(UP, buff=0.5)
             self.play(FadeIn(head), LaggedStart(*[FadeIn(c, shift=UP * 0.1) for c in story.cards], lag_ratio=0.6),

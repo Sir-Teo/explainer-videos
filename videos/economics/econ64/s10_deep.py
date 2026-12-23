@@ -97,13 +97,13 @@ class Deep(VoiceoverScene):
     def why(self):
         cards = point_cards([
             (r"why bother", r"a grid has a point for every combination of states: \ ten states with ten points each "
-             r"is ten billion points; \ a network's cost grows far more slowly", NET),
+             r"is ten billion points; \ a network's cost grows far more slowly", NET, "mesh"),
             (r"what it reaches", r"Part 52's economies with many households, \ portfolios, \ several shocks: \ "
-             r"deep equilibrium nets \ (Azinovic, \ Gaegauf and Scheidegger, \ 2022)", ALGO),
+             r"deep equilibrium nets \ (Azinovic, \ Gaegauf and Scheidegger, \ 2022)", ALGO, "p9"),
             (r"the checks", r"Euler errors off the training points, \ simulated paths, \ and a known case like this "
-             r"one", TRUTHC),
+             r"one", TRUTHC, "ruler"),
             (r"the risks", r"no guarantee of a global optimum, \ and errors can hide where the economy rarely goes",
-             HOLD),
+             HOLD, "?"),
         ], cols=2, width=12.8, font_size=20).move_to(DOWN * 0.2)
         head = label(r"why economists train networks", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         tag = published_tag(r"Azinovic, \ Gaegauf and Scheidegger, \ IER 63(4) (2022)", corner=DL, font_size=12)

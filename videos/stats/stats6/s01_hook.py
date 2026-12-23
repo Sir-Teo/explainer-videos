@@ -17,7 +17,7 @@ class Hook(StatsScene):
         hc = history_card(1907, r"Francis Galton, \ ``Vox populi'', \ \emph{Nature} 75",
                           r"the West of England Fat Stock and Poultry Exhibition, Plymouth: \ 800 tickets at sixpence each, "
                           r"\ guess the weight of an ox once slaughtered and dressed; \ 787 legible", color=S.MUSEUM,
-                          width=7.4, font_size=24).move_to([-2.4, 0.4, 0])
+                          width=7.4, font_size=24, pic="cow").move_to([-2.4, 0.4, 0])
         ask = label(r"Galton's question: \ how trustworthy is a democratic judgment?", font_size=26, color=GREY_A)
         ask.next_to(hc, DOWN, buff=0.6).align_to(hc, LEFT)
         ox = VGroup(RoundedRectangle(width=2.6, height=1.5, corner_radius=0.3, stroke_color=S.MUSEUM, stroke_width=2.5),

@@ -16,10 +16,10 @@ class Hook(VoiceoverScene):
     def box(self):
         I_ = tables.IDEAL_X.data
         cards = point_cards([
-            (r"26 April 1956", r"a converted tanker, \\ the \emph{Ideal X}, \\ leaves Newark for Houston", ARCH),
-            (rf"{I_['trailers']} boxes", r"truck trailers \\ lifted on deck \\ by crane", WHITE),
-            (r"loading by hand", rf"about \${I_['hand']:.2f} a ton, \\ by McLean's reckoning", TARIFF),
-            (r"loading boxes", rf"under {100 * I_['box']:.0f} cents a ton", GAIN),
+            (r"26 April 1956", r"a converted tanker, \\ the \emph{Ideal X}, \\ leaves Newark for Houston", ARCH, "ship"),
+            (rf"{I_['trailers']} boxes", r"truck trailers \\ lifted on deck \\ by crane", WHITE, "container"),
+            (r"loading by hand", rf"about \${I_['hand']:.2f} a ton, \\ by McLean's reckoning", TARIFF, "tower_crane"),
+            (r"loading boxes", rf"under {100 * I_['box']:.0f} cents a ton", GAIN, "quay_crane"),
         ], width=12.8, cols=4, font_size=20).move_to(DOWN * 0.2)
         head = label(r"Malcom McLean's box", font_size=32, color=E.ACCENT).to_edge(UP, buff=0.6)
         tag = published_tag(tables.IDEAL_X.tag, corner=DR, font_size=12)

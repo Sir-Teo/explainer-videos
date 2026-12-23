@@ -94,7 +94,7 @@ class Credible(StatsScene):
     def welch(self):
         hc = history_card(1939, r"B. L. Welch, \ \emph{Annals of Mathematical Statistics} 10", r"two draws from Uniform$(\theta - \tfrac12, \theta + \tfrac12)$: \ "
                           r"the interval between them is a 50\% confidence interval, \ yet sometimes we \emph{know} it contains $\theta$",
-                          color=OBS, width=9.6, font_size=24).move_to([0, 2.0, 0])
+                          color=OBS, width=9.6, font_size=24, pic="dice").move_to([0, 2.0, 0])
         nl1 = NumberLine(x_range=[-1, 1, 0.5], length=9.0, include_numbers=False, color=GREY_C).move_to([0, 0.1, 0])
         nl2 = NumberLine(x_range=[-1, 1, 0.5], length=9.0, include_numbers=False, color=GREY_C).move_to([0, -1.9, 0])
         th1 = Triangle(color=EXACT, fill_opacity=1).scale(0.1).rotate(PI).move_to(nl1.n2p(0) + UP * 0.25)

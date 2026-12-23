@@ -72,12 +72,12 @@ class Intermission(SoundScene):
             self.play(*[FadeOut(m) for m in (ax, grow, year, marks, src, stag)], run_time=1.0)
             story = point_cards([
                 (r"pooling", rf"recessions keep the \\ spread above {100 * P['floor']:.0f}\%: \\ the state can borrow",
-                 RISK),
-                (r"the best benefit", rf"{100 * B['bstar']:.0f}\% of the wage \\ on the Island", GAIN),
-                (r"the formula", r"$\gamma\,\Delta c/c \approx \varepsilon$", THEORY),
-                (r"durations", rf"elasticity {W['level']:.2f} \\ on the Island; \\ 0.4 to 0.8 measured", COST),
-                (r"health care", rf"the best plan: \\ pay {100 * H['cstar']:.0f}\% of each bill", HEALTH),
-                (r"Oregon", r"more care, \ less strain \\ and depression; \\ blood pressure unclear", LOTTO),
+                 RISK, "umbrella"),
+                (r"the best benefit", rf"{100 * B['bstar']:.0f}\% of the wage \\ on the Island", GAIN, "piggy"),
+                (r"the formula", r"$\gamma\,\Delta c/c \approx \varepsilon$", THEORY, "$f(x)$"),
+                (r"durations", rf"elasticity {W['level']:.2f} \\ on the Island; \\ 0.4 to 0.8 measured", COST, "hourglass"),
+                (r"health care", rf"the best plan: \\ pay {100 * H['cstar']:.0f}\% of each bill", HEALTH, "stethoscope"),
+                (r"Oregon", r"more care, \ less strain \\ and depression; \\ blood pressure unclear", LOTTO, "dice"),
             ], width=12.6, cols=3, font_size=22).move_to(DOWN * 0.3)
             head = label(r"The story so far", font_size=40).to_edge(UP, buff=0.5)
             self.play(FadeIn(head), LaggedStart(*[FadeIn(c, shift=UP * 0.1) for c in story.cards], lag_ratio=0.6),

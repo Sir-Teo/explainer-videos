@@ -94,10 +94,10 @@ class Frontier(VoiceoverScene):
 
     def open(self):
         cards = point_cards([
-            (r"why the gap?", r"cash shortage, \ inattention, \\ or the bother of planning?", HOLD),
-            (r"present bias", r"do people plan to save \\ and then not?", SAVE),
-            (r"who saves for whom", r"bequests, \ family, \\ and the state", HOUSE),
-            (r"the new data", r"accounts, \ cards \\ and payrolls, \ day by day", CASH),
+            (r"why the gap?", r"cash shortage, \ inattention, \\ or the bother of planning?", HOLD, "wallet"),
+            (r"present bias", r"do people plan to save \\ and then not?", SAVE, "hourglass"),
+            (r"who saves for whom", r"bequests, \ family, \\ and the state", HOUSE, "family"),
+            (r"the new data", r"accounts, \ cards \\ and payrolls, \ day by day", CASH, "phone"),
         ], width=12.4, cols=2, font_size=22).move_to(DOWN * 0.2)
         head = label(r"open questions", font_size=34, color=E.ACCENT).to_edge(UP, buff=0.6)
         with self.voiceover(

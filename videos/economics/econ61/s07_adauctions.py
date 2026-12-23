@@ -90,13 +90,13 @@ class AdAuctions(VoiceoverScene):
     def practice(self):
         cards = point_cards([
             (r"reserve prices, \ tested", r"Yahoo!, \ 2008: \ reserves set by Myerson's rule raised revenue on "
-             r"busy keywords and lowered it on rare ones; \ a few percent overall \ (the Dials)", SURGE),
+             r"busy keywords and lowered it on rare ones; \ a few percent overall \ (the Dials)", SURGE, "floor_line"),
             (r"the move to first price", r"2019: \ Google's display-ad exchange switches to first-price auctions, "
-             r"\ as bidders were already shading bids across many exchanges", AD),
+             r"\ as bidders were already shading bids across many exchanges", AD, "gavel"),
             (r"auto-bidding", r"most advertisers now tell the platform a budget and a target, \ and its algorithm "
-             r"bids for them: \ the auction's bidders are the platform's own software", PLAT),
+             r"bids for them: \ the auction's bidders are the platform's own software", PLAT, "robot_head"),
             (r"what the economist does", r"sets reserves, \ quality formulas and auction formats, \ and tests each "
-             r"change on a share of the traffic first", TEST),
+             r"change on a share of the traffic first", TEST, "gear"),
         ], width=12.6, cols=2, font_size=20).move_to(DOWN * 0.2)
         head = label(r"auction design is never finished", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         tag = published_tag(r"Ostrovsky and Schwarz (2009); \ Varian, \ International Journal of Industrial "

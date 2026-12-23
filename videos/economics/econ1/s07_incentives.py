@@ -17,9 +17,9 @@ class Incentives(VoiceoverScene):
     def principle(self):
         rows = point_cards([
             (r"in the pit", r"traders shaded their bids when deals happened below them, and raised them when they "
-             r"missed out", E.DEMAND),
-            (r"in the tin market", r"users with substitutes cut back most when the price rose", TIN),
-            (r"on the island", r"Crusoe moved an hour to fishing only while a fish was worth what it cost", CRUSOE),
+             r"missed out", E.DEMAND, "megaphone"),
+            (r"in the tin market", r"users with substitutes cut back most when the price rose", TIN, "can"),
+            (r"on the island", r"Crusoe moved an hour to fishing only while a fish was worth what it cost", CRUSOE, "fish"),
         ], width=12.6, cols=3, font_size=24).move_to(UP * 0.4)
         head = heading(r"People respond to incentives")
         q = label(r"So, to change what people do, \ put a price on it?", font_size=32, color=E.ACCENT)

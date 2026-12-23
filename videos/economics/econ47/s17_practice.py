@@ -39,10 +39,10 @@ class Practice(VoiceoverScene):
 
     def design(self):
         cards = point_cards([
-            (r"publish", r"what was paid, \\ to whom: \ Uganda's \\ newspapers", AUDIT),
-            (r"audit at random", r"so that everyone \\ expects it: \\ Olken, \ Brazil", AUDIT),
-            (r"cooling-off", r"limits on moving \\ from regulator \\ to industry", LOBBY),
-            (r"rules over \\ discretion", r"where discretion \\ is what gets \\ bought", ELITE),
+            (r"publish", r"what was paid, \\ to whom: \ Uganda's \\ newspapers", AUDIT, "newspaper"),
+            (r"audit at random", r"so that everyone \\ expects it: \\ Olken, \ Brazil", AUDIT, "dice"),
+            (r"cooling-off", r"limits on moving \\ from regulator \\ to industry", LOBBY, "hourglass"),
+            (r"rules over \\ discretion", r"where discretion \\ is what gets \\ bought", ELITE, "two_docs"),
         ], width=12.8, cols=4, font_size=18).move_to(DOWN * 0.2)
         head = label(r"designing against capture and theft", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.6)
         tag = published_tag(tables.PRACTICE_47.tag, corner=DR, font_size=11)

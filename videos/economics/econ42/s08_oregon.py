@@ -67,14 +67,14 @@ class Oregon(VoiceoverScene):
         O = tables.OREGON_2008.data
         cards = point_cards([
             (r"more care", rf"outpatient visits \\ $+${O['outpatient']}\%, \ prescriptions \\ $+${O['drugs']}\%; "
-                           rf"\\ emergency visits \\ $+${O['ed_pct']}\%", HEALTH),
+                           rf"\\ emergency visits \\ $+${O['ed_pct']}\%", HEALTH, "pill_bottle"),
             (r"less financial strain", r"catastrophic medical \\ bills, \ above 30\% \\ of income: \\ virtually "
-                                       r"eliminated", GAIN),
+                                       r"eliminated", GAIN, "umbrella"),
             (r"less depression", rf"{abs(O['depression']):.1f} points less, \\ from {O['depression_base']}\% \\ "
                                  rf"(95\%: \ {abs(O['depression_hi']):.1f} to \\ {abs(O['depression_lo']):.1f})",
-             UNEMP),
+             UNEMP, "heart"),
             (r"blood pressure", r"no statistically \\ significant change \\ in two years, \ nor \\ in cholesterol \\ "
-                                r"or blood sugar", HOLD),
+                                r"or blood sugar", HOLD, "heights"),
         ], width=12.8, cols=4, font_size=19).move_to(DOWN * 0.1)
         head = label(r"what Oregon found", font_size=28, color=E.ACCENT).to_edge(UP, buff=0.6)
         tag = published_tag(tables.OREGON_2008.tag, corner=DR, font_size=10)
@@ -148,12 +148,12 @@ class Oregon(VoiceoverScene):
         M = tables.MVPF_2020.data
         cards = point_cards([
             (r"what recipients value", rf"\${M['medicaid_lo']} to \${M['medicaid_hi']} \\ per dollar of the \\ "
-                                       r"cost of their care", UNEMP),
+                                       r"cost of their care", UNEMP, "price_tag"),
             (r"where the money goes", rf"about {100 * M['external']:.0f} cents of \\ each government dollar \\ "
                                       r"goes, \ in effect, \ to those \\ who paid for the \\ uninsured's care",
-             HOLD),
-            (r"who paid before", r"hospitals, \ other \\ patients and \\ taxpayers, \ through \\ unpaid bills", RISK),
-            (r"so Medicaid", r"is also insurance \\ for those who \\ would have paid", GAIN),
+             HOLD, "pie"),
+            (r"who paid before", r"hospitals, \ other \\ patients and \\ taxpayers, \ through \\ unpaid bills", RISK, "hospital"),
+            (r"so Medicaid", r"is also insurance \\ for those who \\ would have paid", GAIN, "umbrella"),
         ], width=12.8, cols=4, font_size=19).move_to(DOWN * 0.1)
         head = label(r"what is Medicaid worth to those it covers?", font_size=28, color=E.ACCENT).to_edge(UP,
                                                                                                     buff=0.6)

@@ -26,10 +26,10 @@ class Frontier(VoiceoverScene):
     def hard(self):
         cards = VGroup(
             history_card(1994, r"Christos Papadimitriou", r"PPAD: \ problems whose answer is guaranteed by a parity "
-                         r"argument, \ like the doors of Sperner's triangle", color=HOLD, width=5.8, font_size=21),
+                         r"argument, \ like the doors of Sperner's triangle", color=HOLD, width=5.8, font_size=21, pic="door"),
             history_card(2006, r"Daskalakis, Goldberg and Papadimitriou; \ Chen and Deng",
                          r"finding a Nash equilibrium is as hard as any problem in PPAD", color=HOLD, width=5.8,
-                         font_size=21),
+                         font_size=21, pic="maze"),
         ).arrange(RIGHT, buff=0.35).to_edge(UP, buff=0.5)
         rows = VGroup(
             label(r"Scarf's walk always ends, \ but it can be very long: \ exponential in the worst case",
@@ -147,7 +147,7 @@ class Frontier(VoiceoverScene):
         hc = history_card(2011, r"Eric Budish", r"``approximate competitive equilibrium from equal incomes'': \ give "
                           r"every student the same budget of fake money, \ let them buy seats in courses, \ find "
                           r"prices that nearly clear every class", color=E.ACCENT, width=11.6, font_size=23
-                          ).to_edge(UP, buff=0.5)
+                          , pic="mortarboard").to_edge(UP, buff=0.5)
         rows = VGroup(
             label(r"courses come in whole seats, \ and students want bundles of them: \ no exact equilibrium need "
                   r"exist", font_size=23),

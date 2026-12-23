@@ -85,16 +85,16 @@ class Policy(VoiceoverScene):
     def levers(self):
         cards = point_cards([
             (r"insure the losers", r"unemployment insurance, \ wage insurance, \ retraining: \ Part 42's tools, "
-             r"\ sized for displacement that may come faster", WORK),
+             r"\ sized for displacement that may come faster", WORK, "umbrella"),
             (r"share the capital", r"if income moves to capital, \ who owns it matters: \ pensions, \ broad "
-             r"ownership, \ the tax on capital \ (Parts 40 and 41)", GDP),
+             r"ownership, \ the tax on capital \ (Parts 40 and 41)", GDP, "pie"),
             (r"keep markets open", r"compute, \ data and customers as Part 44's bottlenecks: \ merger review, \ "
-             r"interoperability, \ open models", MACH),
+             r"interoperability, \ open models", MACH, "door"),
             (r"steer the technology", r"tax codes that favour machines over people, \ and research that could "
-             r"aim at helping workers rather than replacing them", NEWT),
+             r"aim at helping workers rather than replacing them", NEWT, "compass"),
             (r"educate", r"the race between education and technology \ (Part 39): \ skills that complement the "
-             r"machines", IDEA),
-            (r"measure", r"usage, \ adoption and displacement, \ in time to act: \ the statistics lag", TEXT),
+             r"machines", IDEA, "mortarboard"),
+            (r"measure", r"usage, \ adoption and displacement, \ in time to act: \ the statistics lag", TEXT, "ruler"),
         ], width=12.6, cols=3, font_size=18).move_to(DOWN * 0.2)
         head = label(r"the levers", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         tag = published_tag(r"Acemoglu, \ Manera and Restrepo, \ \emph{Does the US Tax Code Favor Automation?}, \ "

@@ -111,14 +111,14 @@ class Economy(VoiceoverScene):
         cards = point_cards([
             (r"prices", rf"spending rises by about {100 * Ec['share_pce']:.1f}\% of consumption, \ spread across "
                         r"the country: \ in Kenya, \ far larger transfers moved local prices little (Part 46)",
-             NEW),
+             NEW, "price_tag"),
             (r"wages", r"if some parents leave work, \ those who stay earn a little more: \ small, \ and in the "
-                       r"same direction as the policy", WORK),
+                       r"same direction as the policy", WORK, "briefcase"),
             (r"births", r"Quebec's allowance of up to 8,000 Canadian dollars a birth raised fertility by up to a "
                         r"quarter where the full amount was paid: \ a weaker incentive here, \ but not zero"
-             .replace("8,000", "8{,}000"), CHILD),
+             .replace("8,000", "8{,}000"), CHILD, "cradle"),
             (r"the long run", r"children's health, \ schooling and earnings: \ the budget's biggest unknown",
-             EVIDENCE),
+             EVIDENCE, "calendar"),
         ], width=12.4, cols=2, font_size=20).move_to(DOWN * 0.2)
         head = label(r"what else moves", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.6)
         tag = published_tag(r"Milligan, \ REStat (2005); \ Egger et al., \ Econometrica (2022)", corner=DR,

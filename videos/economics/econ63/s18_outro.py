@@ -136,7 +136,7 @@ class Outro(VoiceoverScene):
         hc = history_card(r"every day", r"a judge's desk", r"for each person arrested, \ a judge in the United States "
                           r"decides whether to hold them before trial, \ by guessing who will not come back; \ could "
                           r"an algorithm guess better, \ and how would we know?", color=E.ACCENT, width=10.4,
-                          font_size=23)
+                          font_size=23, pic="gavel")
         nxt = VGroup(label(r"Next: \ Part 64 \ $\cdot$ \ Act XII, \ The Frontier", font_size=30, color=GREY_B),
                      label(r"Machines that Learn", font_size=46),
                      label(r"what does machine learning change in how economics is done?", font_size=24,

@@ -15,11 +15,11 @@ class Goodhart(VoiceoverScene):
     def laws(self):
         g = history_card(1975, r"Charles Goodhart", r"`Any observed statistical regularity will tend to collapse "
                          r"once pressure is placed upon it for control purposes.'", color=CBO, width=11.4,
-                         font_size=23)
+                         font_size=23, pic="ruler")
         c = history_card(1979, r"Donald Campbell", r"`The more any quantitative social indicator is used for social "
                          r"decision-making, \ the more subject it will be to corruption pressures \ and the more apt "
                          r"it will be to distort and corrupt the social processes it was intended to monitor.'",
-                         color=COST, width=11.4, font_size=23)
+                         color=COST, width=11.4, font_size=23, pic="target")
         VGroup(g, c).arrange(DOWN, buff=0.5).move_to(DOWN * 0.4)
         top = label(r"once a decision depends on a number, \ people act on the number", font_size=28,
                     color=E.ACCENT).to_edge(UP, buff=0.5)
@@ -79,7 +79,7 @@ class Goodhart(VoiceoverScene):
         tag = island_tag(r"the Island: \ an emergency department, \ simulated", corner=DR, font_size=12)
         eng = history_card(2005, r"England's emergency departments", rf"{T['target']}\% of patients admitted, "
                            r"transferred or discharged within four hours", color=CBO, width=5.6,
-                           font_size=19).move_to(ax.get_center())
+                           font_size=19, pic="clock").move_to(ax.get_center())
         with self.voiceover(
             "England gave its hospitals a target: patients in emergency departments should be admitted, transferred "
             "or discharged within four hours, for ninety-eight percent of them from 2005. <bookmark mark='a'/> Here "

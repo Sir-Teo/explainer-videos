@@ -18,7 +18,7 @@ class Hook(StatsScene):
         tl = timeline(lit=(1898,)).to_edge(UP, buff=0.35)
         hc = history_card(1898, r"Ladislaus von Bortkiewicz, \ \emph{Das Gesetz der kleinen Zahlen}",
                           r"The Law of Small Numbers: \ rare events, counted, follow a law", color=S.MUSEUM, width=6.4,
-                          font_size=24).move_to([-3.2, 0.6, 0])
+                          font_size=24, pic="horse").move_to([-3.2, 0.6, 0])
         grid = VGroup()
         for c in range(10):
             row = VGroup(*[Square(side_length=0.24, stroke_color=GREY_D, stroke_width=1, fill_color="#121722",

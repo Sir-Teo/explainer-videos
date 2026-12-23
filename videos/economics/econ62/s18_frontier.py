@@ -58,13 +58,13 @@ class Frontier(VoiceoverScene):
     def open_questions(self):
         cards = point_cards([
             (r"flatter firms?", r"if workers can solve more, \ managers can supervise more: \ wider spans, \ fewer "
-             r"layers", MGR),
+             r"layers", MGR, "org_chart"),
             (r"management as software", r"targets, \ monitoring and scheduling done by systems: \ chapter two's "
-             r"practices, \ installed rather than taught", PLANT),
+             r"practices, \ installed rather than taught", PLANT, "laptop"),
             (r"who gains", r"the novices gain most at first; \ whether wages follow depends on who can capture the "
-             r"gain", WORK),
+             r"gain", WORK, "p2"),
             (r"what remains hard", r"measuring management's effect in firms that change faster than any experiment "
-             r"can run", COST),
+             r"can run", COST, "ruler"),
         ], width=12.6, cols=2, font_size=20).move_to(DOWN * 0.2)
         head = label(r"what remains open", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         with self.voiceover(

@@ -18,9 +18,9 @@ class Failures(VoiceoverScene):
 
     def three(self):
         rows = point_cards([
-            (r"thick", r"bring enough buyers and \\ sellers together at once", STABLE),
-            (r"uncongested", r"time to make offers \\ and consider them", HELD),
-            (r"safe and simple", r"no need to game it \\ to do well", PROPOSE),
+            (r"thick", r"bring enough buyers and \\ sellers together at once", STABLE, "p9"),
+            (r"uncongested", r"time to make offers \\ and consider them", HELD, "clock"),
+            (r"safe and simple", r"no need to game it \\ to do well", PROPOSE, "shield_check"),
         ], width=12.6, cols=3, font_size=23).move_to(UP * 0.6)
         fails = VGroup(
             label(r"unravelling: \ offers creep earlier until the market is thin \ (the interns, \ 1940)",

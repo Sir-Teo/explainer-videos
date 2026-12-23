@@ -152,7 +152,7 @@ class Present(VoiceoverScene):
         p = load("present")
         hc = history_card(r"commitment", r"Dara's locked store", r"Chidi puts the coconuts in a box that opens a week's "
                           r"share at a time: \ the plan of week 1, \ enforced", color=LATER, width=9.0,
-                          font_size=25).move_to(UP * 1.9)
+                          font_size=25, pic="lock").move_to(UP * 1.9)
         rows = VGroup(
             label(rf"week 1's Chidi would give up {100 * p['commit_worth']:.1f}\% of the whole store for the box",
                   font_size=27, color=E.ACCENT),

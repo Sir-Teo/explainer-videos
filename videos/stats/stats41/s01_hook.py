@@ -64,7 +64,7 @@ class Hook(StatsScene):
                           r"At Columbia University's Statistical Research Group, \ Wald was asked how to armour bombers. \ Armour is "
                           r"heavy, \ so it can go only where it does the most good. \ The data were the bullet holes in the planes that "
                           r"came back. \ The planes that did not come back, \ which carried the answer, \ could not be inspected",
-                          color=MNC, width=11.2, font_size=22).move_to([0, 0.8, 0])
+                          color=MNC, width=11.2, font_size=22, pic="bomber").move_to([0, 0.8, 0])
         rows = fit_rows(VGroup(
             label(r"the sample: \ only the survivors", font_size=24, color=MNC),
             label(r"the missing planes are missing \ because of \ what was done to them", font_size=24, color=GREY_A),

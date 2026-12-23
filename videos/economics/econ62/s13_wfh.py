@@ -69,10 +69,10 @@ class WFH(VoiceoverScene):
         rows = VGroup(
             history_card(2010, r"Ctrip's call centre, \ Shanghai", r"volunteers randomized to home for nine months: "
                          r"\ performance +13\%, \ 9 points from more minutes and 4 from more calls a minute; \ "
-                         r"promotions, \ for the same performance, \ fewer", color=GAIN, width=11.4, font_size=20),
+                         r"promotions, \ for the same performance, \ fewer", color=GAIN, width=11.4, font_size=20, pic="headset"),
             history_card(2021, r"Trip.com, \ hybrid", r"1,600 graduates in engineering, \ marketing and finance, "
                          r"\ two days a week at home: \ quits down by a third; \ no change in performance reviews or "
-                         r"promotions".replace("1,600", "1{,}600"), color=OWN, width=11.4, font_size=20),
+                         r"promotions".replace("1,600", "1{,}600"), color=OWN, width=11.4, font_size=20, pic="house"),
         ).arrange(DOWN, buff=0.35).move_to(UP * 0.6)
         foot = VGroup(
             label(r"both studies had the firm's co-founder, \ James Liang, \ as an author", font_size=19,

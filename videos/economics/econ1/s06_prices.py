@@ -25,7 +25,7 @@ class Prices(VoiceoverScene):
     def hayek(self):
         h = tables.HAYEK_1945.data
         hc = history_card(1945, r"Friedrich Hayek, \ ``The Use of Knowledge in Society''",
-                          r"\emph{American Economic Review}", color=TIN, width=7.0, font_size=26).to_edge(UP, buff=0.4)
+                          r"\emph{American Economic Review}", color=TIN, width=7.0, font_size=26, pic="newspaper").to_edge(UP, buff=0.4)
         q = quote_card(h["tin"], r"Hayek (1945)", width=12.4, font_size=28, color=TIN).next_to(hc, DOWN, buff=0.4)
         q2 = quote_card(h["economize"], r"Hayek (1945)", width=12.4, font_size=28, color=TIN).move_to(q)
         src = published_tag(tables.HAYEK_1945.tag, corner=DR, font_size=18)

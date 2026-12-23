@@ -51,7 +51,7 @@ class Frontier(VoiceoverScene):
     def coase(self):
         hc = history_card(1937, r"Ronald Coase, \ ``The Nature of the Firm''",
                           r"if the price system coordinates so well, \ why are there firms at all, \ inside which "
-                          r"nobody uses prices?", color=E.FIRMS, width=8.6, font_size=26).to_edge(UP, buff=0.5)
+                          r"nobody uses prices?", color=E.FIRMS, width=8.6, font_size=26, pic="factory").to_edge(UP, buff=0.5)
         ans = VGroup(label(r"his answer: \ using the market has costs", font_size=30, color=WHITE),
                      label(r"finding a supplier, \ bargaining, \ writing and enforcing contracts", font_size=24,
                            color=GREY_A),
@@ -115,11 +115,11 @@ class Frontier(VoiceoverScene):
     def open_(self):
         items = [
             (r"where the line falls", r"what decides which transactions happen inside firms and which between them, "
-             r"and why the line moves (Parts 8, 14, 62)", E.FIRMS),
+             r"and why the line moves (Parts 8, 14, 62)", E.FIRMS, "city"),
             (r"markets built on purpose", r"platforms, clearinghouses and auctions are designed: \ markets that are "
-             r"also organizations (Parts 17, 44, 61)", E.DEMAND),
+             r"also organizations (Parts 17, 44, 61)", E.DEMAND, "web_page"),
             (r"Hayek's problem, again", r"if a firm or a computer could gather what millions know, would prices still "
-             r"be needed? \ the old calculation debate, with new tools (Parts 9, 64, 65)", TIN),
+             r"be needed? \ the old calculation debate, with new tools (Parts 9, 64, 65)", TIN, "light_bulb"),
         ]
         pc = point_cards(items, width=12.8, cols=3, font_size=22).move_to(UP * 0.3)
         head = heading(r"What is open")

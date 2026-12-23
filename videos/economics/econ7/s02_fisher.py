@@ -57,7 +57,7 @@ class Fisher(VoiceoverScene):
         tag = island_tag(corner=DR, font_size=15)
         hc = history_card(1930, r"Irving Fisher, \ \emph{The Theory of Interest}", r"interest comes from two "
                           r"things: \ impatience, \ and the opportunity to invest", color=TODAY, width=5.6,
-                          font_size=22).to_edge(RIGHT, buff=0.5).shift(UP * 1.0)
+                          font_size=22, pic="hourglass").to_edge(RIGHT, buff=0.5).shift(UP * 1.0)
         with self.voiceover(
             "In 1930 Irving Fisher published The Theory of Interest, and in it a diagram that became the atom of "
             "macroeconomics. Put this season's consumption across and next season's up. <bookmark mark='a'/> Chidi's "

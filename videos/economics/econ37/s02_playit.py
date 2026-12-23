@@ -17,10 +17,10 @@ class PlayIt(VoiceoverScene):
     def choose(self):
         S = load("schelling")
         cards = point_cards([
-            (r"A: \ about half", r"the board \\ stays mixed", CHIP[0]),
-            (r"B: \ about 60\%", r"a little \\ clustering", CHIP[1]),
-            (r"C: \ about 75\%", r"large blocks \\ of one kind", CHIP[2]),
-            (r"D: \ over 90\%", r"almost complete \\ separation", CHIP[3]),
+            (r"A: \ about half", r"the board \\ stays mixed", CHIP[0], "mesh"),
+            (r"B: \ about 60\%", r"a little \\ clustering", CHIP[1], "mosaic_cells"),
+            (r"C: \ about 75\%", r"large blocks \\ of one kind", CHIP[2], "two_squares"),
+            (r"D: \ over 90\%", r"almost complete \\ separation", CHIP[3], "two_crowds"),
         ], width=12.6, cols=4, font_size=21).move_to(UP * 0.1)
         q = wrapped_label(r"every coin is content with a third of its neighbours like it: \ when the board settles, "
                           r"what share of a coin's neighbours are its own kind?", 12.0, 26, E.ACCENT).to_edge(

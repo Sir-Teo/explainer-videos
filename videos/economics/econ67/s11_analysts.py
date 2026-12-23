@@ -160,11 +160,11 @@ class Analysts(VoiceoverScene):
         D = tables.FORECASTS_67.data
         cards = point_cards([
             (r"the study", rf"{D['experts']} experts forecast the effects of {D['treatments']} ways to motivate "
-             r"effort, \ in an experiment with nearly 10,000 people", FIRST),
+             r"effort, \ in an experiment with nearly 10,000 people", FIRST, "crystal"),
             (r"the crowd", rf"the experts' average forecast beat {100 * D['beats']:.0f}\% of individual "
-             r"forecasts", TRUE),
-            (r"the credentials", r"citations, \ rank and field did not predict who forecast well", PUB),
-            (r"the use", r"collect forecasts before a study: \ a result is news by how far it moves the crowd", STATE),
+             r"forecasts", TRUE, "p9"),
+            (r"the credentials", r"citations, \ rank and field did not predict who forecast well", PUB, "trophy"),
+            (r"the use", r"collect forecasts before a study: \ a result is news by how far it moves the crowd", STATE, "target"),
         ], width=12.6, cols=2, font_size=19).move_to(DOWN * 0.2)
         head = label(r"could experts have told us?", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         tag = published_tag(r"DellaVigna and Pope, \ \emph{JPE} 126(6) (2018)", corner=DL, font_size=12)

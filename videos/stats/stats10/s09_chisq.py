@@ -29,7 +29,7 @@ class ChiSq(StatsScene):
     def pearson(self):
         hc = history_card(1900, r"Karl Pearson, \ \emph{Philosophical Magazine}", r"``On the criterion that a given system of deviations "
                           r"from the probable \dots\ can be reasonably supposed to have arisen from random sampling'': \ the first "
-                          r"general test of fit", color=DATA, width=9.2, font_size=24).move_to([0, 1.0, 0])
+                          r"general test of fit", color=DATA, width=9.2, font_size=24, pic="dice").move_to([0, 1.0, 0])
         rows = fit_rows(VGroup(
             label(r"his example: \ Weldon's 26,306 throws of twelve dice; \ earlier (1894), \ Monte Carlo's roulette", font_size=24, color=GREY_A),
             label(r"the degrees of freedom were corrected by Fisher (1922, 1924) when parameters are estimated", font_size=24,
@@ -153,7 +153,7 @@ class ChiSq(StatsScene):
     def too_good(self):
         hc = history_card(1936, r"R. A. Fisher, \ \emph{Annals of Science} 1", r"``Has Mendel's work been rediscovered?'': \ pooled over "
                           r"the experiments, \ the counts agree with the ratios so closely that a fit this good would arise by chance "
-                          r"less than once in ten thousand", color=DATA, width=9.4, font_size=24).move_to([0, 1.0, 0])
+                          r"less than once in ten thousand", color=DATA, width=9.4, font_size=24, pic="flask").move_to([0, 1.0, 0])
         rows = fit_rows(VGroup(
             label(r"a test in the \emph{lower} tail: \ data too close to the theory", font_size=26, color=OBS),
             label(r"Fisher suspected an assistant who knew what Mendel expected; \ the debate continues \ (Franklin et al., 2008)",

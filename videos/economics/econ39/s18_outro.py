@@ -129,7 +129,7 @@ class Outro(VoiceoverScene):
     def next_part(self):
         hc = history_card(1971, r"Jan Pen", r"imagines everyone in the country marching past in an hour, \ each as "
                           r"tall as their income: \ for most of the hour, \ people who barely reach your waist; \ "
-                          r"in the last minutes, \ giants", color=E.ACCENT, width=10.4, font_size=24)
+                          r"in the last minutes, \ giants", color=E.ACCENT, width=10.4, font_size=24, pic="heights")
         nxt = VGroup(label(r"Next: \ Part 40 \ $\cdot$ \ Act VIII, \ Work and the State", font_size=30, color=GREY_B),
                      label(r"Inequality and Mobility", font_size=46),
                      label(r"how unequal are incomes and wealth, \ and do children escape where they started?",

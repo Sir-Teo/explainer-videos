@@ -57,10 +57,10 @@ class Place(VoiceoverScene):
 
     def tva(self):
         cards = point_cards([
-            (r"1933", r"dams, \ electricity, \\ roads and canals \\ for a poor region", WHITE),
-            (r"farming", r"gains while the \\ money flowed, \\ reversed after", FARM),
-            (r"manufacturing", r"gains that kept \\ growing after \\ the money stopped", WAGE),
-            (r"the nation", r"local gains offset \\ elsewhere; \ the \\ infrastructure paid", E.ACCENT),
+            (r"1933", r"dams, \ electricity, \\ roads and canals \\ for a poor region", WHITE, "dam"),
+            (r"farming", r"gains while the \\ money flowed, \\ reversed after", FARM, "field"),
+            (r"manufacturing", r"gains that kept \\ growing after \\ the money stopped", WAGE, "factory"),
+            (r"the nation", r"local gains offset \\ elsewhere; \ the \\ infrastructure paid", E.ACCENT, "scales"),
         ], width=12.8, cols=4, font_size=20).move_to(DOWN * 0.1)
         head = label(r"the Tennessee Valley Authority", font_size=28, color=E.ACCENT).to_edge(UP, buff=0.6)
         tag = published_tag(tables.KLINE_MORETTI_2014.tag, corner=DR, font_size=12)

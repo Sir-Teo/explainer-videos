@@ -120,7 +120,7 @@ class History(WatchScene):
                         color=YES, stroke_width=2.5)
         tl = label(r"doubling every two years", font_size=26, color=YES).next_to(ax.c2p(2004, 7.0), DR, buff=0.1)
         hc = history_card(1965, r"Gordon Moore", r"``Cramming more components onto integrated circuits'': \ the count "
-                          r"doubles every year \ (revised in 1975 to every two)", width=3.9, font_size=22).move_to(
+                          r"doubles every year \ (revised in 1975 to every two)", width=3.9, font_size=22, pic="chip").move_to(
             RIGHT * 4.8 + UP * 1.0)
         end = note(r"B200: 208 billion across two dies; \ older points are single-die processors",
                    font_size=22).to_edge(DOWN, buff=0.3)

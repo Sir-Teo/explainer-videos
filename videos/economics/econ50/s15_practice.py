@@ -41,12 +41,12 @@ class Practice(VoiceoverScene):
     def misuse(self):
         cards = point_cards([
             (r"the window", r"a policy made temporary to look cheap: \ the 2021 credit was enacted for one year",
-             BUDGET),
-            (r"one number", r"a point estimate with no range, \ read as a fact", HOLD),
-            (r"the chosen dial", r"an elasticity picked for the answer it gives, \ high or low", LOSS),
-            (r"static or dynamic", r"ignoring behaviour, \ or assuming too much of it", WORK),
-            (r"the missing table", r"an average gain that hides who loses", CHILD),
-            (r"the hidden judgment", r"a value judgment presented as a finding", NEW),
+             BUDGET, "calendar"),
+            (r"one number", r"a point estimate with no range, \ read as a fact", HOLD, "ruler"),
+            (r"the chosen dial", r"an elasticity picked for the answer it gives, \ high or low", LOSS, "gauge_face"),
+            (r"static or dynamic", r"ignoring behaviour, \ or assuming too much of it", WORK, "robot_head"),
+            (r"the missing table", r"an average gain that hides who loses", CHILD, "eye_crossed"),
+            (r"the hidden judgment", r"a value judgment presented as a finding", NEW, "mask"),
         ], width=12.6, cols=3, font_size=20).move_to(DOWN * 0.2)
         head = label(r"six ways a memo goes wrong", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.6)
         with self.voiceover(

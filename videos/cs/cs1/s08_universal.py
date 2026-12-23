@@ -100,7 +100,7 @@ class Universal(WatchScene):
         eq = cmath(r"U(", r"\langle M \rangle", r",\ ", r"w", r")", r"=", r"M(", r"w", r")", font_size=48,
                    colors={r"\langle M \rangle": CODE, r"w": DATA}).next_to(defn, DOWN, buff=0.5)
         hc = history_card(1936, r"Turing, \ \S 6--7", r"constructs a universal machine, \ and uses it to prove his "
-                          r"impossibility results", width=5.6, font_size=22).to_corner(DL, buff=0.4)
+                          r"impossibility results", width=5.6, font_size=22, pic="gear").to_corner(DL, buff=0.4)
         ours = VGroup(*[label(t, font_size=26, color=c) for t, c in (
             (r"our $U$ (this series' own): \ three tapes", GREY_A),
             (rf"{d['u_states']} states, \ {d['u_rules']} rules", CTRL),

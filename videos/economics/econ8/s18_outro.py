@@ -128,7 +128,7 @@ class Outro(VoiceoverScene):
     def next_part(self):
         hc = history_card(1954, r"Kenneth Arrow \ and G\'erard Debreu", r"a proof that a competitive economy has a "
                           r"set of prices clearing every market at once, \ and the conditions it needs",
-                          color=E.ACCENT, width=9.0, font_size=26).move_to(UP * 0.6)
+                          color=E.ACCENT, width=9.0, font_size=26, pic="scissors").move_to(UP * 0.6)
         lead = label(r"from one firm and one market \ to all of them at once", font_size=40, color=GREY_A)
         nxt = VGroup(label(r"Next: \ Part 9 \ $\cdot$ \ Act III, Markets", font_size=30, color=GREY_B),
                      label(r"The Invisible Hand, Proved", font_size=56, color=WHITE),

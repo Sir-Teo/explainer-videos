@@ -132,7 +132,7 @@ class Outro(VoiceoverScene):
     def next_part(self):
         hc = history_card(r"2 April 2025", r"a tariff by formula", r"the United States announces tariffs on almost "
                           r"every country, \ set by a formula from each bilateral trade deficit, \ with a floor of "
-                          r"ten percent", color=E.ACCENT, width=10.4, font_size=23)
+                          r"ten percent", color=E.ACCENT, width=10.4, font_size=23, pic="$f(x)$")
         nxt = VGroup(label(r"Next: \ Part 66 \ $\cdot$ \ Act XII, \ The Frontier", font_size=30, color=GREY_B),
                      label(r"Geoeconomics and Industrial Policy", font_size=46),
                      label(r"what happens to the gains from trade when trade becomes a weapon?", font_size=24,

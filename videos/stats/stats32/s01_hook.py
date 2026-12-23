@@ -24,7 +24,7 @@ class Hook(StatsScene):
         hc = history_card(2004, r"Emmanuel Cand\`es, \ Caltech",
                           r"Reconstructing a test image from a small fraction of its Fourier coefficients, \ he found "
                           r"the error was zero: \ not small, \ zero. \ He assumed a bug. \ It was a theorem, \ proved with "
-                          r"Justin Romberg and Terence Tao (2006)", color=SPIKE, width=11.0, font_size=23).move_to([0, 0.9, 0])
+                          r"Justin Romberg and Terence Tao (2006)", color=SPIKE, width=11.0, font_size=23, pic="photo").move_to([0, 0.9, 0])
         rows = fit_rows(VGroup(
             label(r"16{,}384 unknown pixels; \ about 3{,}400 measurements", font_size=24),
             label(r"few sampled Fourier coefficients: this example recovers to numerical tolerance", font_size=24, color=SPIKE),

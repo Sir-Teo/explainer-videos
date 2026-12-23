@@ -128,7 +128,7 @@ class QQ(StatsScene):
         fit.arrange(DOWN, aligned_edge=LEFT, buff=0.18).move_to([4.2, 0.9, 0])
         hc = history_card(1846, r"Adolphe Quetelet, \emph{Lettres \dots\ sur la th\'eorie des probabilit\'es}",
                           rf"the chests of {fmt_int(d['chest_n'])} Scottish militiamen, \ and \emph{{l'homme moyen}}",
-                          color=S.MUSEUM, width=5.0, font_size=20).move_to([4.2, -1.8, 0])
+                          color=S.MUSEUM, width=5.0, font_size=20, pic="ruler").move_to([4.2, -1.8, 0])
         src = historical_tag(r"Edinburgh Medical and Surgical Journal (1817), corrected by Stigler (1986)")
         with self.voiceover(
             "In 1846 Adolphe Quetelet, the Belgian astronomer who became a statistician, published the chest "

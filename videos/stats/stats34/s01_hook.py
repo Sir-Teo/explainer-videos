@@ -37,7 +37,7 @@ class Hook(StatsScene):
                           r"A Berkeley probabilist who spent thirteen years as a consultant, \ predicting ozone levels "
                           r"and classifying chemical compounds, \ comes back to the university and tells statisticians "
                           r"that they have been solving the wrong problem", color=PREDC, width=11.0,
-                          font_size=23).move_to([0, 0.9, 0])
+                          font_size=23, pic="forest").move_to([0, 0.9, 0])
         rows = fit_rows(VGroup(
             label(r"`98\% of all statisticians' model the data; \ 2\% use algorithms", font_size=24),
             label(r"his verdict: \ the 98\% have led statistics into `irrelevant theory'", font_size=24, color=MISSC),
@@ -123,11 +123,11 @@ class Hook(StatsScene):
         cox = history_card(2001, r"D. R. Cox, \ in reply",
                            r"Predictive accuracy is not the only aim. \ Much of statistics is about understanding, \ about "
                            r"which data to collect, \ and about questions where the future does not resemble the past",
-                           color=TRUEC, width=6.2, font_size=21).move_to([-3.4, 0.6, 0])
+                           color=TRUEC, width=6.2, font_size=21, pic="speech").move_to([-3.4, 0.6, 0])
         efr = history_card(2001, r"Bradley Efron, \ in reply",
                            r"`At first glance Leo Breiman's stimulating paper looks like an argument against parsimony and "
                            r"scientific insight, \ and in favor of black boxes with lots of knobs to twiddle. \ At second "
-                           r"glance it still looks that way'", color=BOOSTC, width=6.2, font_size=21).move_to([3.4, 0.6, 0])
+                           r"glance it still looks that way'", color=BOOSTC, width=6.2, font_size=21, pic="speech").move_to([3.4, 0.6, 0])
         bottom = label(r"Breiman's rejoinder: \ `the best available solution to a data problem might be a data model; \ "
                        r"it might also be an algorithmic model'", font_size=22, color=GREY_A).to_edge(DOWN, buff=0.7)
         if bottom.width > 12.6:

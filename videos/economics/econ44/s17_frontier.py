@@ -13,12 +13,12 @@ class Frontier(VoiceoverScene):
     def open(self):
         cards = point_cards([
             (r"data as a barrier", r"more users give more \\ data, \ better products, \\ more users: \ a moat \\ or "
-                                   r"just a good \\ product?", BUS),
+                                   r"just a good \\ product?", BUS, "repeat"),
             (r"interoperability", r"if users could take \\ their data and contacts \\ elsewhere, \ would \\ network "
-                                  r"effects \\ lose their grip?", FIRM2),
+                                  r"effects \\ lose their grip?", FIRM2, "swap"),
             (r"foundation models", r"huge fixed costs \\ of training, \ cheap \\ use: \ few firms \\ or many?",
-             PATIENT),
-            (r"algorithms", r"how to tell learned \\ collusion from fast \\ competition in data", LOSS),
+             PATIENT, "data_hall"),
+            (r"algorithms", r"how to tell learned \\ collusion from fast \\ competition in data", LOSS, "robot_head"),
         ], width=12.8, cols=4, font_size=17).move_to(DOWN * 1.35)
         head = label(r"open questions", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         tag = published_tag(tables.FRONTIER44.tag, corner=DR, font_size=11)

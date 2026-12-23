@@ -43,11 +43,11 @@ class Game(VoiceoverScene):
         B = load("bg")
         g = B["game"]
         cards = point_cards([
-            (r"promise zero", rf"if believed, \ $\pi^e = 0$: \\ loss {g['loss_rule']:.1f}", OUTPUT),
-            (r"then cheat", rf"inflate {g['pi_cheat']:.0f}\%, \ output up: \\ loss {g['loss_cheat']:.1f}", INFL),
-            (r"but the public knows", r"it will not believe \\ the promise", EXPECT),
+            (r"promise zero", rf"if believed, \ $\pi^e = 0$: \\ loss {g['loss_rule']:.1f}", OUTPUT, "megaphone"),
+            (r"then cheat", rf"inflate {g['pi_cheat']:.0f}\%, \ output up: \\ loss {g['loss_cheat']:.1f}", INFL, "mask"),
+            (r"but the public knows", r"it will not believe \\ the promise", EXPECT, "p5"),
             (r"the equilibrium", rf"$\pi = \lambda b k = {g['pi_discretion']:.0f}\%$, \ output at $y^*$: \\ loss "
-                                  rf"{g['loss_discretion']:.1f}", HOLD),
+                                  rf"{g['loss_discretion']:.1f}", HOLD, "lock"),
         ], width=12.6, cols=2, font_size=22).move_to(DOWN * 0.1)
         head = label(r"discretion: \ the inflation bias", font_size=32, color=E.ACCENT).to_edge(UP, buff=0.5)
         tag = island_tag(corner=DR, font_size=14)

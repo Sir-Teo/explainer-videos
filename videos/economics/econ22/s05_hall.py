@@ -18,7 +18,7 @@ class Hall(VoiceoverScene):
     def walk(self):
         rows = VGroup(
             history_card(1978, r"Robert Hall", r"\emph{Stochastic Implications of the Life Cycle--Permanent Income "
-                         r"Hypothesis}, \ Journal of Political Economy", color=INCOME, width=11.4, font_size=22),
+                         r"Hypothesis}, \ Journal of Political Economy", color=INCOME, width=11.4, font_size=22, pic="random_walk"),
             MathTex(r"\mathbb{E}_t\, c_{t+1} = c_t \quad\Longrightarrow\quad c_{t+1} = c_t + "
                     r"\varepsilon_{t+1}, \qquad \mathbb{E}_t\,\varepsilon_{t+1} = 0", font_size=42, color=SPEND),
             label(r"consumption is a random walk: \ its change is news, \ and news cannot be forecast", font_size=24,

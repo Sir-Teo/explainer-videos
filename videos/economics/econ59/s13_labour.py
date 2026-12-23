@@ -72,14 +72,14 @@ class Labour(VoiceoverScene):
             history_card(2021, r"Elena Prager and Matt Schmitt", r"after the quarter of hospital mergers that raised "
                          r"employer concentration most, \ wage growth slowed by about 1.7 points a year for nurses "
                          r"and pharmacy workers, \ 1.1 for other skilled workers; \ not for the unskilled",
-                         color=WORK, width=11.6, font_size=19),
+                         color=WORK, width=11.6, font_size=19, pic="hospital"),
             history_card(2016, r"no-poach clauses", r"Alan Krueger and Orley Ashenfelter: \ 58\% of major "
                          r"franchisors' contracts barred one franchisee from hiring another's workers; \ after the "
                          r"paper, \ state attorneys general made many drop them", color=CARTEL, width=11.6,
-                         font_size=19),
+                         font_size=19, pic="burger"),
             history_card(2023, r"the Merger Guidelines, \ Guideline 10", r"mergers that may substantially lessen "
                          r"competition for workers are judged like those that harm buyers", color=GOV, width=11.6,
-                         font_size=19),
+                         font_size=19, pic="briefcase"),
         ).arrange(DOWN, buff=0.35).move_to(DOWN * 0.1)
         tag = published_tag(r"Prager and Schmitt, AER (2021), as summarized by Kellogg Insight; \ Krueger and "
                             r"Ashenfelter, JHR (2022); \ the 2023 Merger Guidelines", corner=DL, font_size=12)

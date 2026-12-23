@@ -110,7 +110,7 @@ class Congestion(VoiceoverScene):
     def stockholm(self):
         r = load("dial")["roads"]
         hc = history_card(2006, r"Stockholm, \ January to July", r"a congestion charge, \ tried for seven months, \ "
-                          r"then put to a vote", color=ROAD, width=11.0, font_size=24).to_edge(UP, buff=0.45)
+                          r"then put to a vote", color=ROAD, width=11.0, font_size=24, pic="toll_road").to_edge(UP, buff=0.45)
         rows = VGroup(
             label(r"traffic across the charging cordon fell by about a fifth", font_size=24, color=TOLLC),
             label(r"opinion, \ mostly against before the trial, \ turned slightly in favour during it", font_size=24),

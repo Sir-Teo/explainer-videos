@@ -75,13 +75,13 @@ class Hook(VoiceoverScene):
         cards = VGroup(
             history_card(r"1871", r"Jevons, \emph{The Theory of Political Economy}",
                          r"value comes from utility, and what matters is the last unit's: marginal utility",
-                         color=GREY_B, width=4.1, font_size=20),
+                         color=GREY_B, width=4.1, font_size=20, pic="tangent"),
             history_card(r"1881--1906", r"Edgeworth draws indifference curves; Pareto keeps only the ranking",
                          r"utility as a number you can measure gives way to an order: better, worse, the same",
-                         color=IC, width=4.1, font_size=20),
+                         color=IC, width=4.1, font_size=20, pic="steps"),
             history_card(r"1934", r"Hicks and Allen, ``A Reconsideration of the Theory of Value''",
                          r"demand theory rebuilt on the marginal rate of substitution alone, with no measurable "
-                         r"utility", color=BUDGET, width=4.1, font_size=20),
+                         r"utility", color=BUDGET, width=4.1, font_size=20, pic="options"),
         ).arrange(RIGHT, buff=0.25, aligned_edge=UP).move_to(UP * 0.5)
         foot = label(r"each step needed less from the inside of people's heads", font_size=27,
                      color=E.ACCENT).to_edge(DOWN, buff=0.7)
@@ -107,7 +107,7 @@ class Hook(VoiceoverScene):
         t = tables.SAMUELSON_1938.data
         who = history_card(r"1938", r"Paul Samuelson, 22, \ ``A Note on the Pure Theory of Consumer's Behaviour''",
                            r"\emph{Economica}: start from what can be observed, the choices people make at given "
-                           r"prices and incomes", color=E.ACCENT, width=8.6, font_size=24)
+                           r"prices and incomes", color=E.ACCENT, width=8.6, font_size=24, pic="options")
         who.to_edge(UP, buff=0.5)
         q = quote_card(t["vestiges"], r"Samuelson (1938)", width=9.0, font_size=32, color=E.ACCENT)
         q.next_to(who, DOWN, buff=0.45)

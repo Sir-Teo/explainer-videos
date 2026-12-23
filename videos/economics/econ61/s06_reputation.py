@@ -79,14 +79,14 @@ class Reputation(VoiceoverScene):
     def redesign(self):
         cards = point_cards([
             (r"why ratings inflate", r"silence instead of complaints; \ fear of a retaliating review; \ raters "
-             r"who feel sorry for the seller", SURGE),
+             r"who feel sorry for the seller", SURGE, "star"),
             (r"Airbnb, \ 2014", r"an experiment hides each review until both sides have written theirs; \ fewer "
              r"retaliating and reciprocating reviews, \ slightly lower ratings, \ more reviews; \ then adopted "
-             r"for everyone", RIDER),
+             r"for everyone", RIDER, "lock"),
             (r"count what is unsaid", r"effective percent positive; \ returns, \ complaints and repeat purchases "
-             r"as signals", DRIVER),
+             r"as signals", DRIVER, "$3$"),
             (r"the platform's stake", r"a rating system is a public good the platform must supply: \ each rater "
-             r"helps strangers, \ not themselves", PLAT),
+             r"helps strangers, \ not themselves", PLAT, "hub"),
         ], width=12.6, cols=2, font_size=20).move_to(DOWN * 0.2)
         head = label(r"redesigning a reputation system", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         tag = published_tag(r"Fradkin, \ Grewal and Holtz, \ Marketing Science 40(6) (2021); \ Tadelis, \ Annual "

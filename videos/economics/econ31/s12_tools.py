@@ -88,11 +88,11 @@ class Tools(VoiceoverScene):
     def ycc(self):
         cards = point_cards([
             (r"Japan, \ 2016--2024", r"the 10-year yield held \\ around zero by promising \\ to buy whatever it "
-                                     r"took", COUNTRY["JP"]),
+                                     r"took", COUNTRY["JP"], "pin"),
             (r"Australia, \ 2020--2021", r"the 3-year yield held at 0.1\%: \\ the bank bought most of the \\ "
-                                         r"target bond; \ dropped in \\ November 2021", PRICE),
+                                         r"target bond; \ dropped in \\ November 2021", PRICE, "sale_sign"),
             (r"the lesson", r"a yield target is a promise \\ that markets can test; \\ it holds until it is "
-                            r"doubted", HOLD),
+                            r"doubted", HOLD, "scales"),
         ], width=12.8, cols=3, font_size=21).move_to(DOWN * 0.1)
         head = label(r"yield-curve control: \ a price for a long-term bond", font_size=27, color=E.ACCENT).to_edge(
             UP, buff=0.6)

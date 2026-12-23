@@ -112,13 +112,13 @@ class Power(VoiceoverScene):
     def hegemon(self):
         cards = point_cards([
             (r"the hegemon", r"a country at the centre of many networks can tie them together: \ a threat in "
-             r"one, \ to win in another", US),
+             r"one, \ to win in another", US, "hub"),
             (r"the target", r"complies when the threatened loss exceeds what is asked, \ and hedges by "
-             r"diversifying, \ at a cost", ROW),
+             r"diversifying, \ at a cost", ROW, "hand"),
             (r"the price of power", r"hedging is waste from the world's point of view: \ the fear of "
-             r"cutoffs makes everyone poorer, \ even if no cutoff happens", TARIFF),
+             r"cutoffs makes everyone poorer, \ even if no cutoff happens", TARIFF, "coins_up"),
             (r"the counter-move", r"targets build their own hubs: \ payment systems, \ reserve assets, \ "
-             r"suppliers \ (chapter eleven)", STATE),
+             r"suppliers \ (chapter eleven)", STATE, "swap"),
         ], width=12.6, cols=2, font_size=19).move_to(DOWN * 0.2)
         head = label(r"a framework for geoeconomics", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         tag = published_tag(r"Clayton, \ Maggiori and Schreger, \ \emph{A Framework for Geoeconomics}, \ NBER "

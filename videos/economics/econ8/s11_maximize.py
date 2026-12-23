@@ -15,7 +15,7 @@ class Maximize(VoiceoverScene):
     def hall_hitch(self):
         hc = history_card(1939, r"Oxford: \ Robert Hall and Charles Hitch", r"they ask businessmen how they set "
                           r"prices: \ estimate average cost at a ``normal'' output, \ add a margin, \ and stick to "
-                          r"it", color=CAP, width=11.4, font_size=25).move_to(UP * 1.8)
+                          r"it", color=CAP, width=11.4, font_size=25, pic="price_tag").move_to(UP * 1.8)
         rows = VGroup(
             label(r"``full-cost pricing'': \ nobody mentioned marginal revenue or marginal cost", font_size=26),
             label(r"such a rule maximizes profit only by accident, \ they argued", font_size=26, color=CAP),
@@ -44,11 +44,11 @@ class Maximize(VoiceoverScene):
     def as_if(self):
         c1 = history_card(1950, r"Armen Alchian: \ ``Uncertainty, Evolution, and Economic Theory''",
                           r"whatever firms intend, \ the market keeps the ones that happen to make profits: \ "
-                          r"survival does the maximizing", color=COST, width=11.4, font_size=24)
+                          r"survival does the maximizing", color=COST, width=11.4, font_size=24, pic="factory")
         c2 = history_card(1953, r"Milton Friedman: \ ``The Methodology of Positive Economics''",
                           r"an expert billiard player doesn't solve the equations of mechanics, \ but his shots are "
                           r"predicted well by assuming he does: \ judge a theory by its predictions, \ not by its "
-                          r"assumptions", color=PRICE, width=11.4, font_size=24)
+                          r"assumptions", color=PRICE, width=11.4, font_size=24, pic="billiard")
         g = VGroup(c1, c2).arrange(DOWN, buff=0.4).move_to(UP * 0.3)
         head = label(r"the defence: \ does it matter what firms think they are doing?", font_size=30,
                      color=E.ACCENT).to_edge(UP, buff=0.45)

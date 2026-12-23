@@ -34,7 +34,7 @@ class CaseControl(StatsScene):
         hc = history_card(1950, r"Richard Doll \ and \ Austin Bradford Hill, \ \emph{British Medical Journal}",
                           r"``Smoking and carcinoma of the lung'': \ patients with lung cancer in twenty London hospitals, \ each "
                           r"matched to a patient of the same sex and age group without it, \ all asked about their smoking",
-                          color=S.MUSEUM, width=10.6, font_size=22).move_to([0, 2.0, 0])
+                          color=S.MUSEUM, width=10.6, font_size=22, pic="cigarette_pack").move_to([0, 2.0, 0])
         tab = table_rows([[r"men", r"smokers", r"non-smokers", r"total"],
                           [r"lung cancer (cases)", rf"{dh['cases_smokers']}", rf"{dh['cases'] - dh['cases_smokers']}", rf"{dh['cases']}"],
                           [r"other patients (controls)", rf"{dh['controls_smokers']}", rf"{dh['controls'] - dh['controls_smokers']}", rf"{dh['controls']}"]],

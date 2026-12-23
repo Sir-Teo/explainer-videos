@@ -74,15 +74,15 @@ class Intermission(SoundScene):
             self.play(*[FadeOut(m) for m in (ax, z, lines, grow, year, key, src, stag)], run_time=1.0)
             b35 = B["by_rate"]["0.035"]["npv"]
             story = point_cards([
-                (r"the sentence", r"benefits `to whomsoever they may accrue' \ must exceed the costs", E.ACCENT),
+                (r"the sentence", r"benefits `to whomsoever they may accrue' \ must exceed the costs", E.ACCENT, "quill"),
                 (r"surplus", rf"the bridge: \ time, \ new trips, \ lives; \ Bo's fares net out; \ NPV {b35:+.0f}"
-                 .replace("-", "{-}"), TRAV),
-                (r"no prices", r"noise from houses, \ a beach from trips, \ birds from surveys", NOISE),
+                 .replace("-", "{-}"), TRAV, "bridge"),
+                (r"no prices", r"noise from houses, \ a beach from trips, \ birds from surveys", NOISE, "pigeon"),
                 (r"a statistical life", rf"\$9 million on the Island; \ without ability held fixed, \ "
-                 rf"{V['naive']:.1f}", SAFE),
-                (r"Play it", rf"the higher rate raises {P['behavioural']:.0f}, \ not {P['static']:.0f}", BEHAV),
+                 rf"{V['naive']:.1f}", SAFE, "shield_check"),
+                (r"Play it", rf"the higher rate raises {P['behavioural']:.0f}, \ not {P['static']:.0f}", BEHAV, "controller"),
                 (r"the rate decides", rf"the bridge: \ {D['bridge']['0.030']:+.0f} at 3\%, \ "
-                 rf"{D['bridge']['0.070']:+.0f} at 7\%".replace("-", "{-}"), RATE),
+                 rf"{D['bridge']['0.070']:+.0f} at 7\%".replace("-", "{-}"), RATE, "gauge_face"),
             ], width=12.6, cols=3, font_size=20).move_to(DOWN * 0.3)
             head = label(r"The story so far", font_size=40).to_edge(UP, buff=0.5)
             self.play(FadeIn(head), LaggedStart(*[FadeIn(c, shift=UP * 0.1) for c in story.cards], lag_ratio=0.6),

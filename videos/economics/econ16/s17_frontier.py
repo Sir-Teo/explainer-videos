@@ -22,7 +22,7 @@ class Frontier(VoiceoverScene):
         f = load("spectrum")["fcc"]
         hc = history_card(2017, r"the FCC's broadcast incentive auction", r"buy the airwaves back from television "
                           r"stations, \ and sell them to phone companies, \ at once", color=SECOND, width=11.6,
-                          font_size=24).to_edge(UP, buff=0.4)
+                          font_size=24, pic="tv").to_edge(UP, buff=0.4)
         left = VGroup(
             label(r"the reverse auction", font_size=28, color=FIRST),
             label(r"a falling clock: \ each station \\ stays, \ or sells its channel", font_size=23, color=GREY_A),

@@ -96,12 +96,12 @@ class Intermission(SoundScene):
             self.play(*[FadeOut(m) for m in (top, bot, zero, *grown.values(), year, legend, src, stag,
                                              *[m for m, _, _ in notes])], run_time=1.0)
             story = point_cards([
-                (r"the box", r"every way to share; \\ the lens of gains", LENS),
-                (r"the contract curve", r"equal rates of substitution: \\ Pareto efficient", CC),
-                (r"prices", r"offer curves cross; \\ Walras's law", PRICE),
-                (r"the core", r"shrinks to the price outcome \\ as traders multiply", CORE),
-                (r"the first theorem", r"equilibrium is efficient, \\ if its assumptions hold", E.ACCENT),
-                (r"the second", r"any efficient point, \\ by a lump-sum transfer", ANA),
+                (r"the box", r"every way to share; \\ the lens of gains", LENS, "container"),
+                (r"the contract curve", r"equal rates of substitution: \\ Pareto efficient", CC, "deal"),
+                (r"prices", r"offer curves cross; \\ Walras's law", PRICE, "price_tag"),
+                (r"the core", r"shrinks to the price outcome \\ as traders multiply", CORE, "target"),
+                (r"the first theorem", r"equilibrium is efficient, \\ if its assumptions hold", E.ACCENT, "trophy"),
+                (r"the second", r"any efficient point, \\ by a lump-sum transfer", ANA, "note_bill"),
             ], width=12.6, cols=3, font_size=22).move_to(DOWN * 0.3)
             head = label(r"The story so far", font_size=40).to_edge(UP, buff=0.5)
             self.play(FadeIn(head), LaggedStart(*[FadeIn(c, shift=UP * 0.1) for c in story.cards], lag_ratio=0.6),

@@ -31,7 +31,7 @@ class GMM(VoiceoverScene):
         tag = published_tag(r"Hansen, \ Econometrica 50(4) (1982)", corner=DR, font_size=12)
         hc = history_card(1982, r"Lars Peter Hansen", r"``Large sample properties of generalized method of moments "
                           r"estimators'': \ estimate from what the model says should be zero on average",
-                          color=THEORY, width=10.0, font_size=24).move_to(UP * 0.4)
+                          color=THEORY, width=10.0, font_size=24, pic="bell").move_to(UP * 0.4)
         with self.voiceover(
             "Maximum likelihood needs the whole probability model. Often an economic model tells you less, but "
             "something sharp: some quantity should be zero on average. <bookmark mark='a'/> Write those as moment "
@@ -84,7 +84,7 @@ class GMM(VoiceoverScene):
         tag = island_tag(r"simulated: \ the Island's returns and consumption", corner=DR, font_size=13)
         hc = history_card(1982, r"Lars Peter Hansen and Kenneth Singleton", r"the consumer's Euler equation, \ "
                           r"estimated from consumption and returns without solving the model", color=EST, width=10.0,
-                          font_size=24).move_to(DOWN * 0.3)
+                          font_size=24, pic="cart").move_to(DOWN * 0.3)
         with self.voiceover(
             "The most famous use is Hansen and Kenneth Singleton's, from the same year. <bookmark mark='a'/> A "
             "household that can save in an asset gives up a unit of consumption today only if it expects the "

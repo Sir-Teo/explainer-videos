@@ -143,7 +143,7 @@ class MonteCarlo(StatsScene):
             needles.add(Line([cx - dx, y1, 0], [cx + dx, y2, 0], color=ACC if k1 != k2 else GREY_A, stroke_width=3))
         hc = history_card(1777, r"Georges-Louis Leclerc, \ Comte de Buffon", r"\emph{Essai d'arithm\'etique morale}: \ drop a "
                           r"needle on ruled floorboards; \ how often does it cross a line?", color=S.MUSEUM, width=5.2,
-                          font_size=20).move_to([4.4, 2.0, 0])
+                          font_size=20, pic="needles").move_to([4.4, 2.0, 0])
         rows = fit_rows(VGroup(
             MathTex(r"P(\text{cross}) = \frac{2\ell}{\pi t}", font_size=34, color=EXACT),
             label(r"needle $\ell$, \ lines $t$ apart \ ($\ell \le t$)", font_size=22, color=GREY_A),

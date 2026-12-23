@@ -128,7 +128,7 @@ class Outro(VoiceoverScene):
     def next_part(self):
         hc = history_card(1974, r"Arthur Laffer", r"draws a curve on a napkin for two aides to President Ford: \ at "
                           r"a tax rate of zero the government collects nothing, \ and at a hundred percent also "
-                          r"nothing", color=E.ACCENT, width=10.4, font_size=24)
+                          r"nothing", color=E.ACCENT, width=10.4, font_size=24, pic="napkin")
         nxt = VGroup(label(r"Next: \ Part 41 \ $\cdot$ \ Act VIII, \ Work and the State", font_size=30, color=GREY_B),
                      label(r"Taxes", font_size=46),
                      label(r"who really pays a tax, \ and how high should the top rate be?", font_size=24,

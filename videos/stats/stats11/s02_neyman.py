@@ -38,7 +38,7 @@ class Neyman(StatsScene):
     def history(self):
         hc = history_card(1937, r"Jerzy Neyman, \ \emph{Phil.\ Trans.\ A} 236", r"``Outline of a theory of statistical estimation based on the "
                           r"classical theory of probability'': \ intervals with a guaranteed long-run rate of success, \ whatever the "
-                          r"true parameter", color=OBS, width=9.4, font_size=24).move_to([0, 1.2, 0])
+                          r"true parameter", color=OBS, width=9.4, font_size=24, pic="intervals").move_to([0, 1.2, 0])
         rows = fit_rows(VGroup(
             label(r"Laplace and Gauss had used $\pm$ probable errors for a century, \ informally", font_size=24, color=GREY_A),
             label(r"Fisher's rival idea, \ the \emph{fiducial} interval (1930), \ has disputed interpretations and nonuniqueness", font_size=24, color=GREY_A),

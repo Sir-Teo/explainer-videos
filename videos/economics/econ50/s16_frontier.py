@@ -61,15 +61,15 @@ class Frontier(VoiceoverScene):
     def open_questions(self):
         cards = point_cards([
             (r"permanent behaviour", r"how parents respond when the allowance is expected to last: \ a staggered "
-                                     r"start would measure it", WORK),
+                                     r"start would measure it", WORK, "calendar"),
             (r"the long run", r"children's earnings and health as adults: \ the trials of today report in the 2040s",
-             EVIDENCE),
+             EVIDENCE, "mortarboard"),
             (r"births and families", r"whether a lasting allowance changes fertility, \ marriage or living "
-                                     r"arrangements", CHILD),
-            (r"delivery", r"paying the poorest automatically, \ from records, \ without a tax return", HOLD),
-            (r"at scale", r"rents and local prices where many families gain at once", NEW),
+                                     r"arrangements", CHILD, "cradle"),
+            (r"delivery", r"paying the poorest automatically, \ from records, \ without a tax return", HOLD, "envelope"),
+            (r"at scale", r"rents and local prices where many families gain at once", NEW, "house"),
             (r"the weights", r"how much societies value children's incomes: \ revealed in their budgets, \ "
-                             r"and argued about in their elections", GREY_A),
+                             r"and argued about in their elections", GREY_A, "weights"),
         ], width=12.6, cols=3, font_size=20).move_to(DOWN * 0.2)
         head = label(r"what would change the memo", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.6)
         with self.voiceover(

@@ -135,7 +135,7 @@ class Outro(VoiceoverScene):
         hc = history_card(1738, r"Daniel Bernoulli, \ St Petersburg",
                           r"a coin game whose expected prize is infinite, \ which nobody would pay much to play: \ "
                           r"his answer is the first utility function", color=E.ACCENT, width=9.0,
-                          font_size=26).move_to(UP * 0.6)
+                          font_size=26, pic="coin").move_to(UP * 0.6)
         lead = label(r"from prices today \ to time and risk", font_size=40, color=GREY_A)
         nxt = VGroup(label(r"Next: \ Part 7", font_size=30, color=GREY_B),
                      label(r"Time and Risk", font_size=56, color=WHITE),

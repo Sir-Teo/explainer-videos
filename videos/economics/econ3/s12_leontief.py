@@ -41,7 +41,7 @@ class Leontief(VoiceoverScene):
         Z = acc_["Z"]
         who = history_card(r"1936", r"Wassily Leontief, Harvard",
                            r"a table of the American economy of 1919: what every industry bought from every other",
-                           color=E.FIRMS, width=6.0, font_size=23).to_corner(UL, buff=0.45)
+                           color=E.FIRMS, width=6.0, font_size=23, pic="table").to_corner(UL, buff=0.45)
         zm = self._matrix(Z, lambda v: f"{v:.0f}").move_to(RIGHT * 2.6 + UP * 0.9)
         zl = label(r"Dara's table: \ row sells to column, \ dollars", font_size=22, color=GREY_A)
         zl.next_to(zm, UP, buff=0.3)

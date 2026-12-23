@@ -41,7 +41,7 @@ class Laboratory(VoiceoverScene):
     # ------------------------------------------------------------------
     def wundt(self):
         hc = history_card(1879, r"Wilhelm Wundt, Leipzig", r"the first laboratory of experimental psychology",
-                          color=P.ARCHIVE, width=7.2, font_size=30).to_edge(UP, buff=0.45)
+                          color=P.ARCHIVE, width=7.2, font_size=30, pic="flask").to_edge(UP, buff=0.45)
         clock = dial(1.25)
         c_cap = VGroup(label(r"reaction times", font_size=34, color=P.ACCENT),
                        label(r"a chronoscope, reading to $\tfrac{1}{1000}$ s", font_size=26, color=GREY_A))
@@ -91,7 +91,7 @@ class Laboratory(VoiceoverScene):
         d = load("ebbinghaus")
         mins, save, pe = (np.asarray(d[k]) for k in ("minutes", "saving", "pe"))
         hc = history_card(1885, r"Hermann Ebbinghaus", r"\emph{On Memory}: \ one subject, himself", color=P.ARCHIVE,
-                          width=5.4, font_size=26).to_corner(UL, buff=0.4)
+                          width=5.4, font_size=26, pic="face").to_corner(UL, buff=0.4)
         syl = VGroup(*[label(rf"\textsc{{{s}}}", font_size=36, color=WHITE) for s in
                        ("zat", "bok", "lif", "dup", "meg", "ruk", "waj", "nif")]).arrange_in_grid(2, 4, buff=(0.35, 0.22))
         syl_note = label(rf"about {fmt_int(d['syllables'])} syllables that mean nothing", font_size=26, color=GREY_A)
@@ -154,7 +154,7 @@ class Laboratory(VoiceoverScene):
 
     def stall(self):
         james = history_card(1890, r"William James", r"\emph{The Principles of Psychology}: \ the new science, in "
-                             r"almost fourteen hundred pages", color=P.ARCHIVE, width=8.0, font_size=28)
+                             r"almost fourteen hundred pages", color=P.ARCHIVE, width=8.0, font_size=28, pic="book")
         james.to_edge(UP, buff=0.45)
 
         def lab(name, where, says, x, color):

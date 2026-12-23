@@ -42,7 +42,7 @@ class Wilkinson(WatchScene):
             B.storyboard(self, vo, ["a", "b", "c", "For chapter eleven's", "But if the problem"], [
                 B.Panel(B.pair(B.say_(r"?", "#5AC8FA"), B.pic("seal"), B.say_(r"?", "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"two suspects"),
                 B.Panel(B.pair(B.pic("seal"), pix.math("a - b"), h=2.6, w=3.6, buff=0.7), r"one: the problem itself"),
-                B.Panel(B.pair(B.pic("two_docs"), pix.math("+\,u"), h=2.6, w=3.6, buff=0.7), r"two: the algorithm"),
+                B.Panel(B.pair(B.pic("two_docs"), pix.math(r"+\,u"), h=2.6, w=3.6, buff=0.7), r"two: the algorithm"),
                 B.Panel(pix.math(r"\text{error} \approx \kappa \, u"), r"together"),
                 B.Panel(B.pair(pix.math(r"\frac{1-\cos x}{x^2}"), B.pic("separator"), h=2.6, w=3.6, buff=0.7), r"chapter eleven: a good problem, a bad formula"),
                 B.Panel(B.pair(B.crossed(B.pic("shield_check")), pix.math(r"\kappa \gg 1"), h=2.6, w=3.6, buff=0.7), r"a bad problem: nothing can save it"),

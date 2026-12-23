@@ -74,13 +74,13 @@ class Intermission(SoundScene):
             self.wait(1.2)
             self.play(*[FadeOut(m) for m in (ax, zero, bands, grow, year, ends, src, stag)], run_time=1.0)
             story = point_cards([
-                (r"the cycle", r"a wobble around a trend; \\ the filter decides its size", OUTPUT),
-                (r"Play it", rf"housing turns first, \\ about {lead} quarters ahead", HOUSING),
-                (r"the cake", rf"eat {100 * (1 - K['beta']):.0f}\% of what is left; \\ found by iteration", POLICY),
-                (r"contraction", rf"each step shrinks the error \\ by $\beta$; \ {K['iterations']} steps", VALUE),
-                (r"shocks as chains", rf"Rouwenhorst exact; \\ Tauchen stuck at $\rho = {C['rhos'][1]}$", TECH),
+                (r"the cycle", r"a wobble around a trend; \\ the filter decides its size", OUTPUT, "wave"),
+                (r"Play it", rf"housing turns first, \\ about {lead} quarters ahead", HOUSING, "house"),
+                (r"the cake", rf"eat {100 * (1 - K['beta']):.0f}\% of what is left; \\ found by iteration", POLICY, "pie"),
+                (r"contraction", rf"each step shrinks the error \\ by $\beta$; \ {K['iterations']} steps", VALUE, "shrink"),
+                (r"shocks as chains", rf"Rouwenhorst exact; \\ Tauchen stuck at $\rho = {C['rhos'][1]}$", TECH, "links"),
                 (r"the saddle path", rf"roots {R['moduli'][0]:.2f}, {R['moduli'][1]:.2f}, {R['moduli'][2]:.2f}: "
-                                     r"\\ one path in", INVEST),
+                                     r"\\ one path in", INVEST, "compass"),
             ], width=12.6, cols=3, font_size=22).move_to(DOWN * 0.3)
             head = label(r"The story so far", font_size=40).to_edge(UP, buff=0.5)
             del F

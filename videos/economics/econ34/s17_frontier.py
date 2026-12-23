@@ -18,11 +18,11 @@ class Frontier(VoiceoverScene):
     def intermediaries(self):
         cards = point_cards([
             (r"financiers with limited balance sheets", r"Gabaix and Maggiori (2015): \\ currencies are priced by \\ "
-                                                        r"intermediaries who must be \\ paid to hold the risk", USD),
+                                                        r"intermediaries who must be \\ paid to hold the risk", USD, "bank_building"),
             (r"the disconnect", r"Itskhoki and Mukhin (2021): \\ a shock in financial markets, \\ not in goods, \\ "
-                                r"explains why rates are \\ volatile and disconnected", GBP),
+                                r"explains why rates are \\ volatile and disconnected", GBP, "bolt"),
             (r"convenience", r"dollar bonds pay less \\ because they are useful: \\ the convenience yield \\ that "
-                             r"moves the dollar", DEM),
+                             r"moves the dollar", DEM, "note_bill"),
         ], width=12.6, cols=3, font_size=20).move_to(DOWN * 0.1)
         head = label(r"the exchange-rate disconnect: \ rates move a lot, \ and not with output, \ prices or money",
                      font_size=24, color=E.ACCENT).to_edge(UP, buff=0.5)

@@ -96,7 +96,7 @@ class Commons(VoiceoverScene):
     def ostrom(self):
         hc = history_card(1990, r"Elinor Ostrom, \ Governing the Commons", r"commons that people have managed, \ some "
                           r"for centuries, \ without owners or a state", color=GOOD, width=11.4, font_size=24
-                          ).to_edge(UP, buff=0.4)
+                          , pic="fish").to_edge(UP, buff=0.4)
         rows = VGroup(
             label(r"Törbel, \ a Swiss village: \ an association to manage its alpine pastures since 1483", font_size=22),
             label(r"a rule: \ no one sends more cows up to the alp \ than they can feed through the winter",

@@ -92,13 +92,13 @@ class Intermission(SoundScene):
                       run_time=1.0)
             story = point_cards([
                 (r"Schelling", rf"content with a third alike: \\ {100 * S['start']:.0f}\% $\to$ "
-                               rf"{100 * S['final']:.0f}\% alike", TEAL),
+                               rf"{100 * S['final']:.0f}\% alike", TEAL, "two_squares"),
                 (r"the city", rf"the car: \ edge {M['base']['edge']:.0f} $\to$ \\ {M['car']['edge']:.0f} km",
-                 CITY),
-                (r"agglomeration", rf"across towns {A['naive']:.3f}, \\ movers {A['movers']:.3f}", WAGE),
-                (r"Zipf", rf"America's top 100: \\ exponent {Z['zeta_100']:.2f}", GOLD),
-                (r"the tomahawk", rf"the even spread \\ breaks at {C['break']:.2f}", RENT),
-                (r"half the world", rf"urban since {film['half']}", E.ACCENT),
+                 CITY, "car"),
+                (r"agglomeration", rf"across towns {A['naive']:.3f}, \\ movers {A['movers']:.3f}", WAGE, "p9"),
+                (r"Zipf", rf"America's top 100: \\ exponent {Z['zeta_100']:.2f}", GOLD, "bars_two"),
+                (r"the tomahawk", rf"the even spread \\ breaks at {C['break']:.2f}", RENT, "two_paths"),
+                (r"half the world", rf"urban since {film['half']}", E.ACCENT, "city"),
             ], width=12.6, cols=3, font_size=22).move_to(DOWN * 0.3)
             head = label(r"The story so far", font_size=40).to_edge(UP, buff=0.5)
             self.play(FadeIn(head), LaggedStart(*[FadeIn(c, shift=UP * 0.1) for c in story.cards], lag_ratio=0.6),

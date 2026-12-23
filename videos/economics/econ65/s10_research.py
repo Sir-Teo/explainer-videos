@@ -126,13 +126,13 @@ class Research(VoiceoverScene):
     def debate(self):
         cards = point_cards([
             (r"the case for an explosion", r"if AI can do every task in research, \ including its own improvement, "
-             r"\ ideas feed ideas: \ growth that accelerates", IDEA),
+             r"\ ideas feed ideas: \ growth that accelerates", IDEA, "rocket"),
             (r"the bottlenecks", r"experiments in the physical world, \ compute and energy, \ data, \ regulation, "
-             r"\ and the tasks still left to people", NAIVE),
+             r"\ and the tasks still left to people", NAIVE, "bottle"),
             (r"what to watch", r"whether the share of tasks automated, \ in research above all, \ approaches "
-             r"one, \ or stalls", GDP),
+             r"one, \ or stalls", GDP, "radar"),
             (r"the stakes", r"a century of Part 21's two percent, \ or a world economy that doubles in a few "
-             r"years: \ the models allow both", E.ACCENT),
+             r"years: \ the models allow both", E.ACCENT, "world"),
         ], width=12.6, cols=2, font_size=19).move_to(DOWN * 0.2)
         head = label(r"explosion or bottleneck?", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         with self.voiceover(

@@ -29,7 +29,7 @@ class Beavers(WatchScene):
     # ------------------------------------------------------------------
     def game(self):
         hc = history_card(1962, r"Tibor Rad\'o", r"``On non-computable functions'': \ a game for machines",
-                          width=5.6, font_size=22).to_corner(UL, buff=0.35)
+                          width=5.6, font_size=22, pic="controller").to_corner(UL, buff=0.35)
         rules = VGroup(*[label(t, font_size=30, color=c) for t, c in (
             (r"take every machine with $n$ states and the symbols $0, 1$", GREY_A),
             (r"start each one on a blank tape", GREY_A),
@@ -124,10 +124,10 @@ class Beavers(WatchScene):
         ax_t = label(r"time $\downarrow$", font_size=22, color=GREY_B).next_to(img, LEFT, buff=0.12)
         ax_x = label(rf"{fmt(info['cells'])} tape cells", font_size=22, color=GREY_B).next_to(img, DOWN, buff=0.12)
         hc = history_card(1990, r"Heiner Marxen and J\"urgen Buntrock", r"find this machine. \ It halts with "
-                          rf"{fmt(info['ones'])} ones.", width=4.6, font_size=22).move_to(RIGHT * 4.6 + UP * 1.8)
+                          rf"{fmt(info['ones'])} ones.", width=4.6, font_size=22, pic="stop_sign").move_to(RIGHT * 4.6 + UP * 1.8)
         proof = history_card(2024, r"the bbchallenge collaboration", r"proves that no five-state machine that halts "
                              r"runs longer: \ $S(5) = 47{,}176{,}870$. \ The proof is checked by the Coq proof "
-                             r"assistant.", width=4.6, font_size=22).next_to(hc, DOWN, buff=0.3)
+                             r"assistant.", width=4.6, font_size=22, pic="stop_sign").next_to(hc, DOWN, buff=0.3)
         early = np.asarray(b["early5"])
         eh = np.asarray(b["early_heads5"])
         arr = early.astype(np.int8)

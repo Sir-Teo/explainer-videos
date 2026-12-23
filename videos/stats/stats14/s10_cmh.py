@@ -149,7 +149,7 @@ class ThreeWay(StatsScene):
         hc = history_card(1959, r"Nathan Mantel \ and \ William Haenszel, \ National Cancer Institute",
                           r"``Statistical aspects of the analysis of data from retrospective studies of disease'': \ pooling "
                           r"stratified $2\times2$ tables of cases and controls, \ building on William Cochran (1954)",
-                          color=S.ALT, width=10.4, font_size=22).move_to([0, 1.3, 0])
+                          color=S.ALT, width=10.4, font_size=22, pic="hospital").move_to([0, 1.3, 0])
         rows = fit_rows(VGroup(
             label(r"their setting: \ patients with a disease, \ and controls without it, \ stratified by age", font_size=24),
             label(r"the odds ratio was the natural measure there: \ chapter ten shows why", font_size=24, color=OBS),

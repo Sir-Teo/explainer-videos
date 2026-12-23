@@ -16,7 +16,7 @@ class Hook(StatsScene):
         tl = timeline(lit=(1943,)).to_edge(UP, buff=0.35)
         hc = history_card(1943, r"the Economic Warfare Division, \ US Embassy, London", r"how many tanks is Germany building? \ "
                           r"spies and prisoners gave one answer; \ the serial numbers stamped on captured tanks gave another",
-                          color=S.MUSEUM, width=8.4, font_size=24).move_to([0, 0.8, 0])
+                          color=S.MUSEUM, width=8.4, font_size=24, pic="army_tank").move_to([0, 0.8, 0])
         rows = fit_rows(VGroup(
             label(r"gearboxes, \ chassis, \ engines, \ and the moulds of the road wheels carried numbers", font_size=24),
             label(r"numbered in sequence: \ the largest number seen says something about how many exist", font_size=24, color=S.ACCENT),

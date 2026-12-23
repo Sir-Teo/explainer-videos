@@ -130,7 +130,7 @@ class Outro(VoiceoverScene):
 
     def next_part(self):
         hc = history_card(1945, r"American hospitals", r"offering internships to medical students two years before "
-                          r"they graduate, \\ with hours to decide", color=E.ACCENT, width=10.6, font_size=24)
+                          r"they graduate, \\ with hours to decide", color=E.ACCENT, width=10.6, font_size=24, pic="hospital")
         nxt = VGroup(label(r"Next: \ Part 17 \ $\cdot$ \ Act IV, \ Failure and Design", font_size=30, color=GREY_B),
                      label(r"Markets by Design", font_size=46),
                      label(r"can a market be engineered, \ when prices cannot do the work?", font_size=26,

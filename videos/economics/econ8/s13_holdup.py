@@ -71,12 +71,12 @@ class HoldUp(VoiceoverScene):
     def fisher_body(self):
         c1 = history_card(1919, r"General Motors and Fisher Body", r"GM buys a large stake and signs a ten-year "
                           r"contract: \ Fisher will be GM's exclusive supplier of closed bodies, \ at a price set "
-                          r"by cost plus a margin", color=MARKET, width=11.6, font_size=24)
+                          r"by cost plus a margin", color=MARKET, width=11.6, font_size=24, pic="car")
         c2 = history_card(1926, r"GM buys the rest", r"the 40\% of Fisher Body it did not own", color=FIRM,
-                          width=11.6, font_size=24)
+                          width=11.6, font_size=24, pic="car")
         c3 = history_card(1978, r"Klein, Crawford and Alchian", r"the textbook story: \ Fisher held GM up, \ "
                           r"refusing to build plants near GM's and charging too much; \ integration ended it",
-                          color=HOLD, width=11.6, font_size=24)
+                          color=HOLD, width=11.6, font_size=24, pic="car")
         g = VGroup(c1, c2, c3).arrange(DOWN, buff=0.35, aligned_edge=LEFT).move_to(DOWN * 0.1)
         tag = published_tag(r"Klein, Crawford and Alchian, JLE 21(2) (1978); Coase, JLE 43(1) (2000)", corner=DR,
                             font_size=13)

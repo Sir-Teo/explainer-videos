@@ -139,11 +139,11 @@ class Dynamic(VoiceoverScene):
 
     def estimation(self):
         cards = point_cards([
-            (r"the burden", r"every state of every \\ firm: \ millions of \\ states, \ one solve \\ per guess", LOSS),
+            (r"the burden", r"every state of every \\ firm: \ millions of \\ states, \ one solve \\ per guess", LOSS, "mesh"),
             (r"two steps", r"estimate firms' policies \\ from the data, \\ then the costs that \\ rationalize them "
-                           r"\\ (Bajari, \ Benkard, \ Levin)", PATIENT),
+                           r"\\ (Bajari, \ Benkard, \ Levin)", PATIENT, "steps"),
             (r"cement", r"Ryan: \ the 1990 Clean \\ Air Act raised the cost \\ of building a plant, \\ a loss a static "
-                        r"\\ model would miss", BUS),
+                        r"\\ model would miss", BUS, "mixer_truck"),
         ], width=11.4, cols=3, font_size=18).move_to(DOWN * 0.1)
         head = label(r"estimating dynamic games", font_size=28, color=E.ACCENT).to_edge(UP, buff=0.6)
         tag = published_tag(tables.DYNAMIC_IO.tag, corner=DR, font_size=11)

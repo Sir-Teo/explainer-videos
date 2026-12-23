@@ -16,9 +16,9 @@ class Politics(VoiceoverScene):
     def history(self):
         cards = point_cards([
             (r"Britain, \ 1815--46", r"the Corn Laws \\ protect landowners; \\ repealed in 1846, \\ after a campaign "
-                                     r"\\ by manufacturers", LAND),
-            (r"America, \ 1930", r"Smoot-Hawley \\ raises tariffs on \\ thousands of goods, \\ as prices fall", TARIFF),
-            (r"the pattern", r"protection follows \\ organized interests, \\ not national gain", WHITE),
+                                     r"\\ by manufacturers", LAND, "wheat"),
+            (r"America, \ 1930", r"Smoot-Hawley \\ raises tariffs on \\ thousands of goods, \\ as prices fall", TARIFF, "capitol"),
+            (r"the pattern", r"protection follows \\ organized interests, \\ not national gain", WHITE, "p4"),
         ], width=12.6, cols=3, font_size=21).move_to(DOWN * 0.1)
         head = label(r"two famous tariffs", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.6)
         tag = published_tag(r"Irwin, \ \emph{Peddling Protectionism} (2011); \ Irwin, \ \emph{REStat} 80(2) (1998)",

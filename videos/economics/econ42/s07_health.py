@@ -116,11 +116,11 @@ class Health(VoiceoverScene):
         H = load("health")
         cards = point_cards([
             (r"the elasticity", rf"RAND's summary: \\ about $-$0.2; \\ the Island: \ $-${abs(H['arc']):.2f}",
-             HEALTH),
+             HEALTH, "ruler"),
             (r"a fragile number", r"deductibles and caps \\ mean no single price \\ applies \ (Aron-Dine, \\ Einav "
-                                  r"and Finkelstein)", HOLD),
-            (r"what was cut", r"care that helped \\ and care that did not, \\ alike", LOSS),
-            (r"the design", r"cheap care that \\ prevents, \ dear \\ care of low value", GAIN),
+                                  r"and Finkelstein)", HOLD, "maze"),
+            (r"what was cut", r"care that helped \\ and care that did not, \\ alike", LOSS, "snip"),
+            (r"the design", r"cheap care that \\ prevents, \ dear \\ care of low value", GAIN, "pill_bottle"),
         ], width=12.8, cols=4, font_size=19).move_to(DOWN * 0.1)
         head = label(r"what moral hazard in health care means", font_size=28, color=E.ACCENT).to_edge(UP, buff=0.6)
         tag = published_tag(tables.RAND_HIE.tag, corner=DR, font_size=10)

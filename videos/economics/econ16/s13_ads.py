@@ -121,10 +121,10 @@ class Ads(VoiceoverScene):
 
     def practice(self):
         rows = point_cards([
-            (r"quality", r"bids weighted by \\ the chance of a click", SECOND),
-            (r"reserves", r"a floor on every \\ keyword: \ chapter thirteen", RESERVE),
-            (r"billions a day", r"each search \\ its own auction", PRICE),
-            (r"display ads", r"moved to pay-your-bid \\ in 2019: \ chapter fifteen", FIRST),
+            (r"quality", r"bids weighted by \\ the chance of a click", SECOND, "cursor"),
+            (r"reserves", r"a floor on every \\ keyword: \ chapter thirteen", RESERVE, "floor_line"),
+            (r"billions a day", r"each search \\ its own auction", PRICE, "search_page"),
+            (r"display ads", r"moved to pay-your-bid \\ in 2019: \ chapter fifteen", FIRST, "web_page"),
         ], width=12.0, cols=2, font_size=23).move_to(DOWN * 0.2)
         head = label(r"the real thing", font_size=32, color=E.ACCENT).to_edge(UP, buff=0.5)
         with self.voiceover(

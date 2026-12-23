@@ -16,13 +16,13 @@ class Record(VoiceoverScene):
     def first_war(self):
         cards = point_cards([
             (r"who paid", r"import prices before the tariff did not fall: \ the whole tariff reached American "
-             r"buyers \ (Amiti, \ Redding and Weinstein; \ Fajgelbaum et al.)", PRICE),
+             r"buyers \ (Amiti, \ Redding and Weinstein; \ Fajgelbaum et al.)", PRICE, "container"),
             (r"what it cost", r"by the end of 2018, \ \$3.2 billion a month in tariffs paid and \$1.4 billion a "
-             r"month of real income lost", TARIFF),
+             r"month of real income lost", TARIFF, "invoice"),
             (r"the net bill", r"\$51 billion a year to buyers of imports; \ after tariff revenue and producers' "
-             r"gains, \ \$7.2 billion, \ 0.04\% of GDP \ (Fajgelbaum et al.)", US),
+             r"gains, \ \$7.2 billion, \ 0.04\% of GDP \ (Fajgelbaum et al.)", US, "cart"),
             (r"the factories", r"industries more exposed to the tariffs lost jobs: \ dearer inputs and "
-             r"retaliation outweighed the protection \ (Flaaen and Pierce)", ROW),
+             r"retaliation outweighed the protection \ (Flaaen and Pierce)", ROW, "factory"),
         ], width=12.6, cols=2, font_size=19).move_to(DOWN * 0.2)
         head = label(r"the first round: \ 2018--19", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         tag = published_tag(r"Amiti, \ Redding and Weinstein, \ JEP 33(4) (2019); \ Fajgelbaum, \ Goldberg, \ "

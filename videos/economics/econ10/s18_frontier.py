@@ -22,7 +22,7 @@ class Frontier(VoiceoverScene):
         dm = load("dial")["dube_misra"]
         hc = history_card(2023, r"Jean-Pierre Dub\'e and Sanjog Misra", r"personalized prices for a subscription "
                           r"to an online recruiting platform, \ learned from a field experiment", color=PERS,
-                          width=10.4, font_size=23).to_edge(UP, buff=0.5)
+                          width=10.4, font_size=23, pic="price_tag").to_edge(UP, buff=0.5)
         rows = VGroup(
             label(r"first, \ randomize: \ new customers are shown prices drawn at random", font_size=24),
             label(r"then learn: \ a model of who buys at which price, \ from everything known about each customer",
