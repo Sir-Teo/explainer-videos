@@ -210,6 +210,7 @@ class Regression(StatsScene):
         bands = VGroup(*[DashedLine(ax.c2p(0, v), ax.c2p(n + 1, v), color=GREY_B, stroke_width=1.5) for v in (-2.5, 2.5)])
         po = VGroup(*[Dot(ax.c2p(k + 1, v), radius=0.06, color=MEANC) for k, v in enumerate(so)])
         pl = VGroup(*[Dot(ax.c2p(k + 1, v), radius=0.06, color=HLC) for k, v in enumerate(sl)])
+        pl[0].wide_shot = True      # the stars that stand out run the length of the axis
         out = [int(k) + 1 for k in d["lts_outliers"]]
         rows = fit_rows(VGroup(
             label(r"red: \ least squares: \ none beyond $\pm 2.5$", font_size=22, color=MEANC),

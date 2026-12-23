@@ -215,6 +215,29 @@ def test_a_shot_of_a_table_keeps_the_heads_of_its_columns():
     assert s.close and s.top >= s.heads[3] and s.left <= s.heads[0]
 
 
+@pytest.mark.parametrize("words, found", [("price sold left", 1), ("10 20 30", 0)])
+def test_a_table_nobody_marked_is_known_by_its_columns(words, found):
+    """Words over aligned rows are column heads; numbers over numbers are the ticks of charts side by side."""
+    head = [Text(w, font_size=22).move_to([3 * j - 4, 2.6, 0]) for j, w in enumerate(words.split())]
+    rows = [Text(f"{10 * i + j}", font_size=22).move_to([3 * j - 4, 1.9 - 0.7 * i, 0]) for i in range(3) for j in range(3)]
+    got = d.built_by_hand([VGroup(*head), VGroup(*rows)])
+    assert len(got) == found
+    if found:
+        assert got[0][1] == d.union([d.box(m) for m in head])
+        assert d.built_by_hand([VGroup(*head), VGroup(*rows)], known=got) == []
+
+
+def test_a_close_up_in_a_panel_does_not_lose_one_side_of_it():
+    """Two short lines on a wide card: the card whole, or a close-up well inside it, never its left edge alone."""
+    words = (-2.4, 2.4, 0.0, 1.6)
+    for half in np.arange(4.6, 6.6, 0.2):
+        card = np.array([[-half, half, -1.2, 2.2]])
+        shot = d.best_shot(words, np.array([words]), card, cards=card)
+        if shot:
+            cx, cy, w = shot
+            assert (cx - w / 2 <= -half) == (cx + w / 2 >= half), (half, shot)
+
+
 def test_what_a_scene_takes_away_does_not_come_back():
     """Lines that fade out as the next is said large in their place are gone for good."""
     from explainer.analysis import label, wrapped_label

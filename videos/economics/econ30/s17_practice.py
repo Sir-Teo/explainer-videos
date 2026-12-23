@@ -71,7 +71,7 @@ class Practice(VoiceoverScene):
         K = load("called")
         cc = call_card(tex_safe(c.who), c.when, tex_safe(c.said), tex_safe(c.outcome), c.verdict, width=12.4,
                        font_size=17).to_edge(UP, buff=0.3)
-        ax = plane([2006, 2020], [-3, 6], center=DOWN * 1.75 + LEFT * 1.3, x_length=9.0, y_length=3.0,
+        ax = plane([2006, 2020], [-3, 6], center=DOWN * 1.55 + LEFT * 1.3, x_length=9.0, y_length=2.8,
                    xticks=[2008, 2012, 2016, 2020], yticks=[-2, 0, 2, 4], xlabel=r"",
                    ylabel=r"change over twelve months, \ \%", xfmt=lambda v: f"{v:.0f}",
                    yfmt=lambda v: f"{v:.0f}", font_size=14)

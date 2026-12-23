@@ -34,7 +34,7 @@ class Scale(StatsScene):
         d = load("scale")
         x = np.sort(np.asarray(d["x"]))
         A = axes([0, 30], [-0.5, 1.5], x_length=10.4, y_length=2.4, xlabel=r"copper in wholemeal flour (ppm)", ylabel=r"",
-                 xticks=[0, 5, 10, 15, 20, 25, 30], yticks=[], center=[-0.4, 1.4, 0])
+                 xticks=[0, 5, 10, 15, 20, 25, 30], yticks=[], center=[-0.4, 1.55, 0])
         ax = A.ax
         dots = VGroup(*[Dot(ax.c2p(v, 0.3 + 0.12 * (k % 4)), radius=0.07, color=WHITE) for k, v in enumerate(x)])
         rows = fit_rows(VGroup(
@@ -43,7 +43,7 @@ class Scale(StatsScene):
             label(rf"median {d['median']:.3f}, \ MAD {d['mad']:.3f}, \ $Q_n$ {d['qn']:.3f}", font_size=24, color=MEDC),
             label(rf"Huber {d['huber']:.3f}, \ Hodges--Lehmann {d['hl']:.3f}", font_size=24, color=HUBC),
             label(rf"without 28.95: \ mean {d['clean_mean']:.2f}, \ SD {d['clean_sd']:.2f}", font_size=24, color=GREY_A),
-        ), 12.0, 0.3, [0, -1.4, 0])
+        ), 12.0, 0.26, [0, -1.75, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The Analytical Methods Committee's copper data: twenty-four determinations of copper in "
             "wholemeal flour, one of which reads twenty-nine parts per million, nine times the rest. "
@@ -199,7 +199,7 @@ class Scale(StatsScene):
 
         def band(c, w, y, col, txt):
             return VGroup(Line(ax.c2p(max(c - 3 * w, -50), y), ax.c2p(c + 3 * w, y), color=col, stroke_width=5),
-                          label(txt, font_size=20, color=col).next_to(ax.c2p(45, y), RIGHT, buff=0.1))
+                          label(txt, font_size=20, color=col).next_to(ax.c2p(max(c - 3 * w, -50), y), LEFT, buff=0.15))
 
         b1 = band(m, s, 1.0, MEANC, r"mean $\pm$ 3 SD")
         b2 = band(m2, s2, 2.0, MEANC, r"after removing $-44$")

@@ -41,6 +41,7 @@ directed film costs little more to render than the undirected one.
 from __future__ import annotations
 
 import os
+import re
 import weakref
 from contextlib import contextmanager
 
@@ -154,7 +155,8 @@ def solids(mobjects):
 
 def headed(table, head):
     """Say that ``head`` (its cells) are the column heads of ``table``: a shot of a cell keeps them in the picture, and
-    a shot of anything else has the whole table in it or none of it.  Returns ``table``."""
+    a shot of anything else has the whole table in it or none of it.  Returns ``table``.  (A table of three columns or
+    more is recognized without this: :func:`built_by_hand`.)"""
     for m in head:
         m.heads = weakref.ref(table)
     return table
@@ -170,6 +172,56 @@ def tables(mobjects):
             if b:
                 found.setdefault(id(table), (table, []))[1].append(b)
     return [(b, union(heads)) for table, heads in found.values() if (b := box(table))]
+
+
+def built_by_hand(mobjects, known=()):
+    """The same as :func:`tables` for a table nobody marked: a row of three or more words or signs with two or more
+    rows close under it, at least three of whose items stand under one of them each.  A row of numbers heads nothing
+    (it is the ticks of charts side by side).  ``known`` are the tables already found."""
+    items = []
+
+    def walk(m):
+        if isinstance(m, ValueTracker) or hasattr(m, "heads") or getattr(m, "x_range", None) is not None:
+            return
+        if is_text(m):
+            leaves = m.family_members_with_points()
+            if leaves and _shown(leaves[0]):
+                said = str(getattr(m, "tex_string", None) or getattr(m, "text", None) or "")
+                items.append((box(m), any(c.isalpha() for c in re.sub(r"\\[A-Za-z]+", "", said))))
+            return
+        for s in m.submobjects:
+            walk(s)
+
+    for m in mobjects:
+        walk(m)
+    items = [i for i in items if i[0][3] - i[0][2] < 0.9 and not any(_touch(np.array([w]), i[0], 0.0)[0] for w, _ in known)]
+    items = sorted(items, key=lambda i: -(i[0][2] + i[0][3]))
+    rows = []
+    for b, word in items:
+        if rows and abs((rows[-1][0][0][2] + rows[-1][0][0][3]) - (b[2] + b[3])) / 2 < 0.12:
+            rows[-1].append((b, word))
+        else:
+            rows.append([(b, word)])
+    found, k = [], 0
+    while k < len(rows):
+        head, under, n = rows[k], [], 0
+        if len(head) >= 3 and sum(w for _, w in head) * 2 > len(head):
+            foot = min(b[2] for b, _ in head)
+            for row in rows[k + 1:]:
+                top = max(b[3] for b, _ in row)
+                met = {i for i, (h, _) in enumerate(head) for b, _ in row
+                       if min(abs(h[0] + h[1] - b[0] - b[1]) / 2, abs(h[0] - b[0]), abs(h[1] - b[1])) < 0.15}
+                if len(met) < 3 or foot - top > 0.8:
+                    break
+                under += [b for b, _ in row]
+                foot = min(b[2] for b, _ in row)
+                n += 1
+            k += n
+            if n >= 2:
+                heads = union([b for b, _ in head])
+                found.append((union([heads, *under]), heads))
+        k += 1
+    return found
 
 
 def is_tag(b) -> bool:
@@ -281,6 +333,10 @@ def best_shot(target, text, marks, pins=(), wordy=False, max_zoom=1.6, margin=0.
                     a = (np.minimum(holding[:, 1], r[1]) - np.maximum(holding[:, 0], r[0])) / w_
                     b = (np.minimum(holding[:, 3], r[3]) - np.maximum(holding[:, 2], r[2])) / h_
                     if np.any((np.minimum(a, b) < 0.999) & (np.minimum(a, b) > 0.8)):
+                        continue
+                    lop = (((holding[:, 0] >= r[0]) != (holding[:, 1] <= r[1])) & (a > 0.5)
+                           | ((holding[:, 2] >= r[2]) != (holding[:, 3] <= r[3])) & (b > 0.5))
+                    if np.any(lop):     # nor may a shot slide along it until one side shows and the other is lost
                         continue
                 if any(len(everything) and np.any(_touch(everything, (cx + p[0] * k, cx + p[1] * k, cy + p[2] * k,
                                                                       cy + p[3] * k), 0.06 * k)) for p in pins):
@@ -484,7 +540,8 @@ class Directed:
             whole = [b for b in whole if b and (b[1] - b[0]) * (b[3] - b[2]) > 2.0]
             if whole:
                 marks = np.concatenate([marks, np.array(whole, float)])
-        for whole, heads in tables(on):     # a number is nothing without the head of its column
+        known = tables(on)
+        for whole, heads in [*known, *built_by_hand(on, known)]:     # a number is nothing without the head of its column
             if np.any(_touch(np.array(boxes, float), whole, 0.0)):
                 boxes = [*boxes, heads]
             cards = np.concatenate([cards, np.array([whole], float)])

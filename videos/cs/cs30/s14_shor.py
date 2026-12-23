@@ -48,6 +48,7 @@ class Shor(WatchScene):
             label(r"the same algorithm takes discrete logarithms: \ RSA, \ Diffie--Hellman, \ and elliptic curves "
                   r"all fall", font_size=22, color=NO),
         ).arrange(DOWN, buff=0.22).next_to(bl, DOWN, buff=0.45)
+        lines[3].scale_to_fit_width(min(lines[3].width, 10.5))
         with self.voiceover(
             "Every public-key system so far rests on factoring or discrete logarithms. In 1994 Peter Shor showed that a "
             "quantum computer could do both. The key is that factoring reduces to finding a period. <bookmark "

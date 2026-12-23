@@ -51,10 +51,10 @@ class Optimal(VoiceoverScene):
     def paths(self):
         O = load("optimal")
         q = np.array(O["q"])
-        top = plane([0, 11], [-0.4, 0.9], center=LEFT * 1.9 + UP * 1.35, x_length=8.0, y_length=2.4,
+        top = plane([0, 11], [-0.4, 0.9], center=LEFT * 1.9 + UP * 1.6, x_length=8.0, y_length=2.2,
                     xticks=[0, 4, 8], yticks=[0, 0.4, 0.8], ylabel=r"inflation, \ annual rate", xfmt=lambda v: "",
                     yfmt=lambda v: f"{v:.1f}", font_size=14)
-        bot = plane([0, 11], [-2.0, 0.4], center=LEFT * 1.9 + DOWN * 1.85, x_length=8.0, y_length=2.4,
+        bot = plane([0, 11], [-2.0, 0.4], center=LEFT * 1.9 + DOWN * 1.85, x_length=8.0, y_length=2.2,
                     xticks=[0, 4, 8], yticks=[-2, -1, 0], ylabel=r"output gap, \ \%", xlabel=r"quarters",
                     xfmt=lambda v: f"{v:.0f}", yfmt=lambda v: f"{v:.0f}", font_size=14)
         z1, z2 = seg(top, 0, 0, 11, 0, GREY_D, 1.2), seg(bot, 0, 0, 11, 0, GREY_D, 1.2)
