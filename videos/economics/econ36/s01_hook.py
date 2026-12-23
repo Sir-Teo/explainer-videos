@@ -6,11 +6,6 @@ from explainer import storyboard as B
 from videos.economics.econ36.common import *  # noqa: F403
 
 
-def web_point(lat: float, lon: float) -> np.ndarray:
-    """A simple equirectangular map, scaled to the frame."""
-    return np.array([lon / 180 * 6.2, lat / 90 * 3.0 - 0.3, 0])
-
-
 class Hook(VoiceoverScene):
     def construct(self):
         self.box()
@@ -47,14 +42,14 @@ class Hook(VoiceoverScene):
 
     def web(self):
         W = load("web")
-        frame = Rectangle(width=12.6, height=6.0, stroke_color=GREY_D, stroke_width=1).move_to(DOWN * 0.3)
+        frame = D.world_map(13.0, lon=(-130.0, 170.0), lat=(-46.0, 72.0)).move_to(UP * 0.55)
         nodes = VGroup()
         pos = {}
         for c, (lat, lon) in W["nodes"].items():
-            pos[c] = web_point(lat, lon)
+            pos[c] = frame.p(lon, lat)
             node = VGroup(Dot(pos[c], radius=0.06, color=WHITE))
             if c not in ("GBR", "FRA", "ITA", "ESP", "NLD", "CHE"):
-                node.add(label(c, font_size=13, color=GREY_A).next_to(pos[c], UP, buff=0.05))
+                node.add(label(c, font_size=18, color=GREY_A).next_to(pos[c], UP, buff=0.05))
             nodes.add(node)
         vmax = max(v for _, _, v in W["links"])
         links = VGroup(*[Line(pos[a], pos[b], stroke_width=0.6 + 7 * v / vmax,
@@ -62,7 +57,7 @@ class Hook(VoiceoverScene):
                               stroke_opacity=0.75) for a, b, v in W["links"]])
         a, b, v = W["largest"]
         side = label(rf"the forty largest flows among twenty economies, \ 2019 \ (Europe's six unlabelled); \ the "
-                     rf"largest: \ {a}--{b}, \ \${v:.0f} billion", font_size=18, color=GREY_A).to_edge(DOWN, buff=0.3)
+                     rf"largest: \ {a}--{b}, \ \${v:.0f} billion", font_size=22, color=GREY_A).to_edge(DOWN, buff=0.65)
         tag = data_tag(r"CEPII Gravity database (BACI), \ 2019", corner=DR, font_size=12)
         with self.voiceover(
             "Here is the result in 2019: the forty largest trade flows among twenty large economies, each line as "

@@ -5,9 +5,9 @@ from explainer.music.sound import SoundScene
 
 from videos.economics.econ35.common import *  # noqa: F403
 
-EVENTS = ((1930.5, r"1930: \ Smoot-Hawley", RIGHT), (1934.5, r"1934: \ reciprocal agreements", RIGHT),
+EVENTS = ((1930.5, r"1930: \ Smoot-Hawley", UR * 5.5), (1934.5, r"1934: \ reciprocal agreements", UR),
           (1947.8, r"1947: \ the GATT", DOWN), (1967.5, r"1967: \ the Kennedy Round", UP),
-          (1995.0, r"1995: \ the WTO", UP), (2018.5, r"2018", UP), (2025.0, r"2025", LEFT))
+          (1995.0, r"1995: \ the WTO", UP * 2.4), (2018.5, r"2018", UP), (2025.0, r"2025", LEFT))
 
 
 class Intermission(SoundScene):
