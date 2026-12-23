@@ -129,7 +129,7 @@ class Prosecutor(StatsScene):
         ) as vo:
             B.storyboard(self, vo, "bcd", [
                 B.Panel(B.say_(r"1 in 73 million", "#5AC8FA"), r"the number the court heard"),
-                B.Panel(B.pair(B.say_(r"$P(\text{two deaths} \mid \text{innocent})$", "#FF7A7A"), B.say_(r"$\neq$", "#FF7A7A"), B.say_(r"$P(\text{innocent} \mid \text{two deaths})$", "#FF7A7A"), h=2.2, w=3.0, buff=0.6), r"same ingredients, another order"),
+                B.Panel(VGroup(MathTex(r"P(\text{two deaths} \mid \text{innocent})", font_size=84, color="#FF7A7A"), MathTex(r"\neq", font_size=100), MathTex(r"P(\text{innocent} \mid \text{two deaths})", font_size=84, color="#4CD98A")).arrange(DOWN, buff=0.35), r"same ingredients, another order"),
                 B.Panel(B.pair(D.gavel(), B.say_(r"!", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"the prosecutor's fallacy"),
                 B.Panel(B.row(B.named(B.pair(D.ticket()), r"1 in 14 million", size=40), D.trophy(), buff=0.9), r"someone wins most weeks; was it rigged?"),
             ])
