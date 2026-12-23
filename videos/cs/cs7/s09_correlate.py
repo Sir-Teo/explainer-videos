@@ -221,9 +221,21 @@ class Correlate(WatchScene):
             "and the weights alternate too."
         ) as vo:
             self.play(FadeIn(head))
-            self.play(FadeIn(rows[0]), FadeIn(axis), FadeIn(al))
+            # the first row alone, as large as the frame takes, until the second one is spoken of
+            one, under = rows[0].copy(), VGroup(axis.copy(), al.copy())
+            under.next_to(one[1], DOWN, buff=0.08)
+            under[0].align_to(one[1], LEFT).shift(RIGHT * 0.12)
+            large = VGroup(one, under)
+            large.scale(12.6 / large.width).move_to(UP * 0.5)
+            hint = key.copy().scale(1.6).move_to(DOWN * 1.9)
+            self.play(FadeIn(large))
+            vo.wait_until("a")
+            self.play(FadeIn(hint))
+            vo.wait_until("one bright weight")
+            box = SurroundingRectangle(one[1][4], color=HEAD, stroke_width=5, buff=0.06)
+            self.play(Create(box))
             vo.wait_until("b")
-            self.play(FadeIn(rows[1]))
+            self.play(FadeOut(VGroup(under, hint, box)), ReplacementTransform(one, rows[0]), FadeIn(axis), FadeIn(al), FadeIn(rows[1]))
             vo.wait_until("c")
             self.play(FadeIn(rows[2]), FadeIn(key))
         self.wait(0.3)

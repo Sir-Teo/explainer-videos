@@ -206,7 +206,10 @@ class Complete(WatchScene):
         ) as vo:
             self.play(FadeIn(head), FadeIn(hdr), LaggedStart(*[FadeIn(r) for r in tab[1:]], lag_ratio=0.2), run_time=2.4)
             vo.wait_until("a")
-            self.play(FadeIn(expl, lag_ratio=0.2))
+            for j, said in enumerate(("If every gate keeps", "The same for keeping", "gate is monotone", "gate is self-dual", "gate is affine")):
+                vo.wait_until(said)     # each trap by name: its column lights up, and what it means comes in
+                column = VGroup(hdr[j], *[r[1][j] for r in tab[1:]])
+                self.play(FadeIn(expl[j]), column.animate(rate_func=there_and_back_with_pause).scale(1.25), run_time=1.4)
             vo.wait_until("b")
             self.play(Circumscribe(tab[1 + show.index("AND")], color=HEAD))
             vo.wait_until("c")

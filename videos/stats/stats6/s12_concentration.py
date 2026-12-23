@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from videos.stats.stats6.common import *  # noqa: F403
 
 
@@ -194,11 +196,16 @@ class Concentration(StatsScene):
             "too optimistic below p, too pessimistic above. The central limit theorem describes typical deviations; "
             "large deviations need their own theory."
         ) as vo:
-            self.play(FadeIn(A))
-            vo.wait_until("a")
-            self.play(FadeIn(rows[0]), FadeIn(rows[2]))
+            fall = B.plot((lambda x: 0.95 * np.exp(-4 * x), S.LIK),
+                          names=((r"$P(\text{share} \ge a)$", 0.3, 0.7, S.LIK), (r"$n$", 1.0, 0.0, WHITE)))
+            B.storyboard(self, vo, ["Take a coin", "reaches a fixed level", "decays like"], [
+                B.Panel(picture("bell_shift ?"), r"how fast do tails fall?"),
+                B.Panel(picture("coin_pound pie:90"), r"a coin: \ heads nine times in ten"),
+                B.Panel(picture("$0.9$ > $a$"), r"a share of heads \ away from $p$"),
+                B.Panel(fall, r"the chance dies away like $e^{-n I(a)}$ \ (schematic)")])
             vo.wait_until("b")
-            self.play(Create(c1), FadeIn(leg[0]), FadeIn(rows[1]), FadeIn(rows[3]))
+            self.clear_scene(run_time=0.35)
+            self.play(FadeIn(A), FadeIn(rows[0]), FadeIn(rows[2]), Create(c1), FadeIn(leg[0]), FadeIn(rows[1]), FadeIn(rows[3]))
             vo.wait_until("c")
             self.play(Create(c2), Create(c3), FadeIn(leg[1:]))
         self.clear_scene()

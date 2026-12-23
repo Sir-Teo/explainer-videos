@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from statistics import NormalDist
+
 import numpy as np
 
 from videos.stats.stats6.common import *  # noqa: F403
@@ -171,8 +173,23 @@ class Thirty(StatsScene):
             self.play(FadeIn(intro))
             vo.wait_until("a")
             self.play(FadeOut(intro), run_time=0.25)
-            self.play(FadeIn(thm, shift=DOWN * 0.2))
+            home = thm.get_center()
+            self.play(FadeIn(thm.move_to([0, 2.5, 0]), shift=DOWN * 0.2))
+            xs = np.linspace(-3, 3, 240)
+            ph = np.array([NormalDist().cdf(v) for v in xs])
+            G = axes([-3, 3], [0, 1], x_length=7.0, y_length=3.2, xlabel=r"$x$", ylabel=r"", xticks=[-2, 0, 2], yticks=[0, 1],
+                     xfmt=lambda v: f"{v:g}", yfmt=lambda v: f"{v:g}", center=[-1.6, -1.4, 0])
+            stairs = np.floor(ph * 6 + 0.35) / 6
+            at = int(np.argmax(np.abs(stairs - ph)))
+            gap = Line(G.ax.c2p(xs[at], stairs[at]), G.ax.c2p(xs[at], ph[at]), color=BOUND, stroke_width=9)
+            two = VGroup(polyline(G.ax, xs, ph, S.LIK, 4), polyline(G.ax, xs, stairs, WORLD, 4))
+            words = VGroup(label(r"$\Phi$: \ the normal", font_size=30, color=S.LIK), label(r"$F_n$: \ the mean of $n$", font_size=30, color=WORLD),
+                           label(r"the widest gap (schematic)", font_size=30, color=BOUND)).arrange(DOWN, aligned_edge=LEFT, buff=0.3).move_to([4.6, -1.3, 0])
+            vo.wait_until("The gap between")
+            self.play(FadeIn(G), Create(two[0]), Create(two[1]), FadeIn(words[:2]), run_time=1.4)
+            self.play(Create(gap), FadeIn(words[2]))
             vo.wait_until("b")
+            self.play(FadeOut(VGroup(G, two, gap, words)), thm.animate.move_to(home), run_time=0.4)
             self.play(FadeIn(A), Create(be), FadeIn(leg[0]))
             vo.wait_until("c")
             self.play(Create(ln), FadeIn(leg[1]), FadeIn(rows[0]))
