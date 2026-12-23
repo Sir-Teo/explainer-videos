@@ -70,7 +70,7 @@ class Attention(VoiceoverScene):
         A = curves_axes([-2.6, 0.2, 0], x_length=6.6, y_length=3.8)
         b = d["blocks"]
         g = VGroup(*[curve(A.ax, b, d["observed"][k], TYPE_COL[k], 4) for k in range(6)])
-        key = legend([(TYPE_COL[k], rf"Type {ROMAN[k]}") for k in range(6)], font_size=20).move_to([2.3, 1.1, 0])
+        key = legend([(TYPE_COL[k], rf"Type {ROMAN[k]}") for k in range(6)], font_size=20).move_to([2.0, 1.75, 0])
         rows = rows_of([
             (r"Nosofsky, \ Gluck, \ Palmeri, \ McKinley and Glauthier, \ 1994: \ 40 learners per problem, \ "
              r"feedback on every trial", WHITE),

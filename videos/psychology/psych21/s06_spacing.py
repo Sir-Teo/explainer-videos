@@ -155,9 +155,9 @@ class Spacing(VoiceoverScene):
         key = legend([(RI_COL[i], rf"tested after {int(d['ri'][i])} days") for i in range(4)], font_size=18)
         key.arrange_in_grid(rows=2, cols=2, buff=(0.4, 0.1)).next_to(A, DOWN, buff=0.2)
         lri = np.log10(d["ri"])
-        B = axes([0.7, 2.7], [0.0, 1.6], x_length=4.2, y_length=3.2, xticks=list(lri), yticks=[0, 1],
+        B = axes([0.7, 2.7], [0.0, 1.6], x_length=4.2, y_length=2.7, xticks=list(lri), yticks=[0, 1],
                  xfmt=lambda v: f"{10 ** v:.0f}", yfmt=lambda v: {0: "1", 1: "10"}[int(round(v))],
-                 xlabel=r"retention interval \ (days)", ylabel=r"best gap \ (days)", center=[3.6, 0.6, 0],
+                 xlabel=r"retention interval \ (days)", ylabel=r"best gap \ (days)", center=[3.6, 0.4, 0],
                  font_size=18)
         data_pts = VGroup(*[Dot(B.ax.c2p(x, np.log10(g)), radius=0.09, color=DATA) for x, g in
                             zip(lri, c["optimal_gap_days"])])

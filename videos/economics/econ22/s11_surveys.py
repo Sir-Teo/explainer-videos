@@ -31,7 +31,7 @@ class Surveys(VoiceoverScene):
         m = load("mpc")
         marks = [
             (load("pih")["share_year"], r"permanent income: \\ 3\% a year", INCOME, 1),
-            (m["mean_mpc"], r"the Island's \\ buffer stock: \ 23\%", SPEND, -1),
+            (m["mean_mpc"], r"the Island's \\ buffer stock: \ 23\%", SPEND, 1),
             (j["jp"]["value"], r"Italians asked, \ 2010: \\ 48\% on average", SAVE, 1),
         ]
         objs = VGroup()

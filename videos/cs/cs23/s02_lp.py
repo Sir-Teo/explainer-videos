@@ -137,7 +137,7 @@ class LinearPrograms(WatchScene):
                  reveal="At a vertex: a linear objective improves until it hits a corner.")
         d = load("lp")
         head = label(r"The feasible region is a polytope", font_size=34).to_edge(UP, buff=0.3)
-        view = View3(origin=LEFT * 2.6 + DOWN * 0.9, scale=1.15, th=-0.75, ph=0.42, center=(1.2, 1.0, 1.0))
+        view = View3(origin=LEFT * 4.6 + DOWN * 0.9, scale=1.15, th=-0.75, ph=0.42, center=(1.2, 1.0, 1.0))
         V, F = d["vertices"], d["faces"]
         poly = always_redraw(lambda: view.polytope(V, F, color=DATA, opacity=0.22))
         ax = always_redraw(lambda: view.axes(3.2))
@@ -159,18 +159,18 @@ class LinearPrograms(WatchScene):
         opt = always_redraw(lambda: Dot(view.p(d["opt"]), radius=0.1, color=HEAD))
         vdots = always_redraw(lambda: VGroup(*[Dot(view.p(v), radius=0.05, color=WHITE) for v in V]))
         side = VGroup(
-            label('half-spaces form a convex polyhedron; \\\\ this bounded example is a polytope', font_size=22,
+            label('half-spaces form a convex polyhedron; \\\\ this bounded example is a polytope', font_size=28,
                   color=DATA),
-            label(rf"this one has {len(V)} vertices", font_size=22, color=WHITE),
-            label(r"the objective's level sets are parallel planes, \\ $5x_1 + 4x_2 + 3x_3 = v$", font_size=22,
+            label(rf"this one has {len(V)} vertices", font_size=28, color=WHITE),
+            label(r"the objective's level sets are parallel planes, \\ $5x_1 + 4x_2 + 3x_3 = v$", font_size=28,
                   color=HEAD),
             label(rf"push the plane until it last touches: \\ a \textbf{{vertex}}, \ $x = (2, 0, 1)$, \ value "
-                  rf"{d['opt_value']:.0f}", font_size=22, color=YES),
+                  rf"{d['opt_value']:.0f}", font_size=28, color=YES),
             label(r"a linear function on a polytope is maximized at a vertex: \\ finitely many places to look",
-                  font_size=21, color=GREY_A),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.4)
-        if side.width > 6.2:
-            side.width = 6.2
+                  font_size=28, color=GREY_A),
+        ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).to_edge(RIGHT, buff=0.4)
+        if side.width > 7.6:
+            side.width = 7.6
             side.to_edge(RIGHT, buff=0.4)
         with self.voiceover(
             (
@@ -185,8 +185,8 @@ class LinearPrograms(WatchScene):
             'dimension.'
         )
         ) as vo:
-            self.play(FadeIn(head))
-            self.add(ax, poly, vdots)
+            poly.wide_shot = True           # the solid turns: the camera stands back and lets it
+            self.play(FadeIn(head), FadeIn(ax), FadeIn(poly), FadeIn(vdots))
             vo.wait_until("a")
             self.play(FadeIn(side[0]), view.th.animate.set_value(-0.25), run_time=3.0)
             vo.wait_until("b")

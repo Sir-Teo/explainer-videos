@@ -33,8 +33,8 @@ class Savings(VoiceoverScene):
         d = load("forgetting")
         e = archive.EBBINGHAUS_1885.data
         head = heading(r"Ebbinghaus's retention table, \ with three laws fitted")
-        A = axes([1, 4.8], [0, 70], x_length=7.0, y_length=4.0, xticks=sorted(TICKS), yticks=[0, 20, 40, 60],
-                 xlabel=r"time since learning \ (log scale)", ylabel=r"savings", center=[-2.6, 0.2, 0], font_size=18,
+        A = axes([1, 4.8], [0, 70], x_length=7.0, y_length=3.5, xticks=sorted(TICKS), yticks=[0, 20, 40, 60],
+                 xlabel=r"time since learning \ (log scale)", ylabel=r"savings", center=[-2.6, 0.65, 0], font_size=18,
                  xfmt=_tick, yfmt=lambda v: f"{v:.0f}\\%")
         ax = A.ax
         lt, ltt = np.log10(d["t"]), np.log10(d["tt"])

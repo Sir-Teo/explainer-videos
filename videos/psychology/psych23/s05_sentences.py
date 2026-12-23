@@ -136,7 +136,7 @@ class Sentences(VoiceoverScene):
         strip1 = surprisal_strip(w1, s1, -1.4, MODEL, highlight=len(w1) - 1)
         assert abs(s0[-1] - s1[-1]) < 1e-6  # the narration says the two are the same
         eq = MathTex(r"\text{surprisal}(w_t) = -\log_2 P(w_t \mid w_{t-2}, w_{t-1})", font_size=32,
-                     color=STAT).move_to([3.6, 2.3, 0])
+                     color=STAT).move_to([4.0, 2.5, 0])
         rows = rows_of([
             (r"a trigram model trained on the thirty novels, \ surprisal in bits", WHITE),
             (rf"\emph{{fell}} costs {s0[-1]:.0f} bits in both sentences: \ the model sees only \emph{{the barn}}", LOST),

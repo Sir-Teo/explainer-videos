@@ -130,11 +130,11 @@ class Features(VoiceoverScene):
         s_ab = K.contrast_similarity(A, B, 1.0, 0.8, 0.2)
         s_ba = K.contrast_similarity(B, A, 1.0, 0.8, 0.2)
         calc = VGroup(
-            MathTex(rf"S(\text{{NK}}, \text{{China}}) = 3 - 0.8 \times 1 - 0.2 \times 5 = {s_ab:.1f}", font_size=30,
+            MathTex(rf"S(\text{{NK}}, \text{{China}}) = 3 - 0.8 \times 1 - 0.2 \times 5 = {s_ab:.1f}", font_size=27,
                     color=CAT_A),
-            MathTex(rf"S(\text{{China}}, \text{{NK}}) = 3 - 0.8 \times 5 - 0.2 \times 1 = {s_ba:.1f}", font_size=30,
+            MathTex(rf"S(\text{{China}}, \text{{NK}}) = 3 - 0.8 \times 5 - 0.2 \times 1 = {s_ba:.1f}", font_size=27,
                     color=CAT_B),
-        ).arrange(DOWN, buff=0.3, aligned_edge=LEFT).move_to([3.7, 0.7, 0])
+        ).arrange(DOWN, buff=0.3, aligned_edge=LEFT).move_to([3.85, 0.7, 0])
         rows = rows_of([
             (r"similarity grows with common features, \ and shrinks with each object's distinctive ones", WHITE),
             (r"$\alpha > \beta$: \ the subject's own features count more \ (\emph{focusing})", MODEL),

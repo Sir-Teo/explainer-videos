@@ -197,9 +197,10 @@ class Hetero(StatsScene):
         bars, labs = VGroup(), VGroup()
         for k, (name, v, col) in enumerate(items):
             y = 6 - k
-            bars.add(Line(ax.c2p(0.6, y), ax.c2p(v, y), color=col, stroke_width=14))
+            bars.add(Rectangle(width=ax.c2p(v, y)[0] - ax.c2p(0.6, y)[0], height=0.32, stroke_width=0, fill_color=col,
+                               fill_opacity=1).move_to(ax.c2p(0.6, y), aligned_edge=LEFT))
             labs.add(VGroup(label(name, font_size=22, color=col).next_to(ax.c2p(0.6, y), LEFT, buff=0.25),
-                            label(rf"{100 * v:.1f}\%", font_size=22, color=col).next_to(ax.c2p(v, y), RIGHT, buff=0.15)))
+                            label(rf"{100 * v:.1f}\%", font_size=22, color=BLACK).next_to(ax.c2p(v, y), LEFT, buff=0.12)))
         with self.voiceover(
             "<bookmark mark='a'/> Four thousand samples of thirty for the covariance formulas, and one thousand for "
             "the more expensive wild-bootstrap procedure. The classical interval covers the true slope seventy-six "

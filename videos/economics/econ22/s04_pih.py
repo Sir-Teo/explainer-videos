@@ -82,7 +82,7 @@ class PIH(VoiceoverScene):
             label(r"the young save, \ the old dissave", font_size=20, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.3)
         note_ = label(r"income and consumption drawn at ten times their scale", font_size=15,
-                      color=GREY_B).next_to(ax, DOWN, buff=0.45)
+                      color=GREY_B).next_to(ax, DOWN, buff=0.12)
         hc = history_card(1954, r"Franco Modigliani and Richard Brumberg", r"the life-cycle hypothesis",
                           color=SAVE, width=6.4, font_size=19).to_corner(UR, buff=0.25)
         tag = agora_tag(corner=DR, font_size=14)

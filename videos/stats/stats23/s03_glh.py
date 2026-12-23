@@ -262,16 +262,17 @@ class GLH(StatsScene):
                  ylabel=r"$\beta_{\mathrm{mother}}$", xticks=[0.2, 0.3, 0.4, 0.5], yticks=[0.2, 0.3, 0.4, 0.5], center=[-2.8, 0.0, 0])
         ax = A.ax
         el = Polygon(*[ax.c2p(a, b) for a, b in e.T], color=OLS_C, stroke_width=3, fill_color=OLS_C, fill_opacity=0.2)
+        el.wide_shot = True         # the region, the line and the points are read together
         diag = DashedLine(ax.c2p(0.1, 0.1), ax.c2p(0.6, 0.6), color=GREY_B, stroke_width=2)
         hat = Dot(ax.c2p(*d["coef"][1:]), radius=0.08, color=OLS_C)
         tru = Dot(ax.c2p(0.35, 0.35), radius=0.08, color=TRUE)
         rows = fit_rows(VGroup(
-            label(r"blue: \ the 95\% joint confidence ellipse", font_size=22, color=OLS_C),
-            label(r"$\{\beta: F(\beta) \le F_{2, n-p, 0.95}\}$", font_size=22),
-            label(r"dashed: \ $\beta_f = \beta_m$, \ which it crosses", font_size=22, color=GREY_B),
-            label(r"gold: \ the truth, \ inside", font_size=22, color=TRUE),
-            label(r"the origin: \ far outside", font_size=22, color=RES),
-        ), 4.6, 0.42, [3.9, 0.0, 0])
+            label(r"blue: \ the 95\% joint confidence ellipse", font_size=28, color=OLS_C),
+            label(r"$\{\beta: F(\beta) \le F_{2, n-p, 0.95}\}$", font_size=28),
+            label(r"dashed: \ $\beta_f = \beta_m$, \ which it crosses", font_size=28, color=GREY_B),
+            label(r"gold: \ the truth, \ inside", font_size=28, color=TRUE),
+            label(r"the origin: \ far outside", font_size=28, color=RES),
+        ), 5.8, 0.42, [3.75, 0.0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Inverting the joint test gives a confidence region: every pair of coefficients the F-test "
             "would not reject. <bookmark mark='b'/> It's an ellipse, its shape set by the covariance of the two estimates. "

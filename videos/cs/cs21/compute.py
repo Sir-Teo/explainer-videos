@@ -535,6 +535,9 @@ def compute_diff() -> dict:
     path = "videos/cs/SYLLABUS.md"
     history = history_snapshot(ROOT, path)
     revs = [row['commit'] for row in history]
+    if len(revs) < 2:
+        raise RuntimeError(f"the diff scene compares versions of {path}, and this clone has only one: "
+                           "run `git fetch --unshallow` first")
     contents = {row['commit']: row['raw'].decode() for row in history}
     rows = []
     prev = pph = None

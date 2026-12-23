@@ -39,7 +39,7 @@ class Simplex(WatchScene):
         d = load("lp")
         s = load("simplex")
         head = label(r"Walk along edges, \ uphill", font_size=34).to_edge(UP, buff=0.3)
-        view = View3(origin=LEFT * 2.6 + DOWN * 0.9, scale=1.15, th=-0.75, ph=0.42, center=(1.2, 1.0, 1.0))
+        view = View3(origin=LEFT * 4.6 + DOWN * 0.9, scale=1.15, th=-0.75, ph=0.42, center=(1.2, 1.0, 1.0))
         V, F = d["vertices"], d["faces"]
         poly = always_redraw(lambda: view.polytope(V, F, color=DATA, opacity=0.2))
         ax = always_redraw(lambda: view.axes(3.2))
@@ -57,15 +57,15 @@ class Simplex(WatchScene):
         trail = always_redraw(lambda: VGroup(*[Line(view.p(path[i]), view.p(path[i + 1]), color=HEAD, stroke_width=4)
                                                for i in range(min(int(here.get_value()), len(path) - 1))]))
         side = VGroup(
-            label(r"start at a vertex: \ the origin, \ make nothing", font_size=22, color=WHITE),
-            label(r"at each vertex, \ look along its edges: \\ is any of them uphill?", font_size=22, color=LAM),
+            label(r"start at a vertex: \ the origin, \ make nothing", font_size=28, color=WHITE),
+            label(r"at each vertex, \ look along its edges: \\ is any of them uphill?", font_size=28, color=LAM),
             label(rf"move along it to the next vertex: \\ profit {vals[0]:.0f} $\to$ {vals[1]:.1f} $\to$ {vals[2]:.0f}",
-                  font_size=22, color=HEAD),
-            label('nonnegative reduced costs certify optimality; \\\\ feasible incumbent alone is insufficient', font_size=22, color=YES),
-            label(rf"{s['dantzig']['pivots']} pivots, \ each a little Gaussian elimination", font_size=21, color=GREY_A),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.4)
-        if side.width > 6.0:
-            side.width = 6.0
+                  font_size=28, color=HEAD),
+            label('nonnegative reduced costs certify optimality; \\\\ feasible incumbent alone is insufficient', font_size=28, color=YES),
+            label(rf"{s['dantzig']['pivots']} pivots, \ each a little Gaussian elimination", font_size=28, color=GREY_A),
+        ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).to_edge(RIGHT, buff=0.4)
+        if side.width > 7.6:
+            side.width = 7.6
             side.to_edge(RIGHT, buff=0.4)
         with self.voiceover(
             (
@@ -80,8 +80,9 @@ class Simplex(WatchScene):
             'reaches an exact primal and dual certificate after two pivots.'
         )
         ) as vo:
-            self.play(FadeIn(head))
-            self.add(ax, poly, trail, w)
+            poly.wide_shot = True           # the solid turns: the camera stands back and lets it
+            self.play(FadeIn(head), FadeIn(ax), FadeIn(poly), FadeIn(w))
+            self.add(trail, w)
             vo.wait_until("a")
             self.play(FadeIn(side[0]))
             vo.wait_until("b")

@@ -114,8 +114,8 @@ class Duality(StatsScene):
     def np_bars(self):
         d = load("np")
         k = np.asarray(d["x"])
-        A = axes([-0.6, 20.6], [0, 0.2], x_length=9.0, y_length=3.6, xlabel=r"successes in 20 trials", ylabel=r"probability",
-                 xticks=[0, 5, 10, 14, 15, 20], yticks=[0, 0.1, 0.2], center=[-1.0, 0.8, 0])
+        A = axes([-0.6, 20.6], [0, 0.2], x_length=9.0, y_length=3.3, xlabel=r"successes in 20 trials", ylabel=r"probability",
+                 xticks=[0, 5, 10, 14, 15, 20], yticks=[0, 0.1, 0.2], center=[-1.0, 1.05, 0])
         ax = A.ax
         w = ax.c2p(0.38, 0)[0] - ax.c2p(0, 0)[0]
         b0 = VGroup(*[Rectangle(width=w, height=max(0.01, ax.c2p(0, v)[1] - ax.c2p(0, 0)[1]), stroke_width=0, fill_color=GREY_B,
@@ -132,7 +132,7 @@ class Duality(StatsScene):
             label(rf"the LP's solution: \ reject at 15 or more; \ at 14, \ with probability {phi[i14]:.2f}", font_size=22, color=PATH),
             label(rf"size {d['size']:.3f}, \ power {d['power']:.3f}", font_size=22, color=NEWT),
             label(rf"the multiplier: \ $k = {d['k']:.2f} = p_1(14) / p_0(14)$", font_size=24, color=TRUE),
-        ), 12.0, 0.25, [0, -2.4, 0])
+        ), 12.0, 0.22, [0, -2.55, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Here's the linear program solved numerically. Twenty trials; the null says the success rate is "
             "a half, in grey, the alternative point seven, in blue. Size five percent. <bookmark mark='b'/> The solver rejects "

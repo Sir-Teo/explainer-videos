@@ -65,10 +65,10 @@ class Surprisal(VoiceoverScene):
         A = axes([0, len(words)], [0, 22], x_length=11.0, y_length=1.9, xticks=[], yticks=[0, 10, 20],
                  yfmt=lambda v: f"{v:.0f}", ylabel=r"surprisal, \ bits", center=[0.3, 1.5, 0], font_size=15)
         B = axes([0, len(words)], [300, 420], x_length=11.0, y_length=1.9, xticks=[], yticks=[300, 350, 400],
-                 yfmt=lambda v: f"{v:.0f}", ylabel=r"reading time, \ ms", center=[0.3, -1.2, 0], font_size=15)
+                 yfmt=lambda v: f"{v:.0f}", ylabel=r"reading time, \ ms", center=[0.3, -1.4, 0], font_size=15)
         sb = VGroup(*[bars(A.ax, [k + 0.5], [s], STAT, 0.6) for k, s in enumerate(surp)])
         rb = VGroup(*[bars(B.ax, [k + 0.5], [r], WORD, 0.6) for k, r in enumerate(rt)])
-        wl = VGroup(*[label(rf"\emph{{{w}}}", font_size=24).move_to([B.ax.c2p(k + 0.5, 300)[0], 0.15, 0])
+        wl = VGroup(*[label(rf"\emph{{{w}}}", font_size=24).move_to([B.ax.c2p(k + 0.5, 300)[0], 0.3, 0])
                       for k, w in enumerate(words)])
         note = label(rf"Natural Stories, \ story 1; \ mean of about {d['readers_median']:.0f} readers per word; \ "
                      rf"surprisal from Psyche's trigram model of the novels", font_size=20, color=GREY_A

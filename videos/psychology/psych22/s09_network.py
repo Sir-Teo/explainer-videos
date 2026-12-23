@@ -136,7 +136,7 @@ class Network(VoiceoverScene):
         for nm in names:
             x, y = NET_POS[nm]
             dots.add(Dot([x, y, 0], radius=0.13, color=MODEL, fill_opacity=0.12))
-            tags.add(label(nm, font_size=17, color=GREY_A).next_to([x, y, 0], UP, buff=0.12))
+            tags.add(label(nm, font_size=17, color=GREY_A).next_to([x, y, 0], UP, buff=0.25))
         edges = VGroup(*[Line(NET_POS[a] + (0,), NET_POS[b] + (0,), color=GREY_D, stroke_width=2)
                          for a, b in d["edges"]])
         src = names.index("robin")
