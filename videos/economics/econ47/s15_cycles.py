@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from videos.economics.econ47.common import *  # noqa: F403
 
 
@@ -46,10 +48,9 @@ class Cycles(VoiceoverScene):
             "democracies is mixed, partly because so many of them did exactly this, and handed monetary policy to "
             "independent central banks."
         ) as vo:
-            self.play(FadeIn(a1), FadeIn(a2), FadeIn(tag), FadeIn(elect), FadeIn(el), run_time=1.0)
-            vo.wait_until("a")
-            self.play(FadeIn(side[0]))
-            vo.wait_until("b")
+            B.meanwhile(self, vo, "a", picture("capitol > ballot ?"), r"what does an election do to policy?", also=(FadeIn(tag),))
+            B.meanwhile(self, vo, "b", picture("calendar > ballot"), r"voters remember the last year best", VOTER)
+            self.play(FadeIn(a1), FadeIn(a2), FadeIn(elect), FadeIn(el), FadeIn(side[0]), run_time=0.8)
             self.play(Create(u), FadeIn(side[1]), run_time=2.5)
             vo.wait_until("c")
             self.play(Create(pi), FadeIn(side[2]), run_time=2.5)

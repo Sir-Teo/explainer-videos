@@ -60,6 +60,12 @@ Manim videos with local neural narration. See README.md for layout and build com
   the beat's own drawing starts at mark `a` (a film's first beat never opens on a title over black), and a heading or a
   first line that stands alone for 4.5 seconds or more is brought to the middle by the director over the picture its words name,
   or its chapter's (`explainer/headline.py`; the walk lists these as `headlines` in `renders/walk/<film>.json`).
+- A chart may put its axes up before its story is told: until the first curve, dot or bar, the director stands a picture of what is
+  being said in it (`explainer/waiting.py`: `THINGS` maps what a narrator names to a drawing, `FAINT` lists words that say too
+  little; the walk lists them as `guests`). It keeps out where another drawing is up, where words or guide lines leave no
+  room, and in `alive.GRAVE`; there, use `B.meanwhile`. The walk reports a chart that is empty for ten seconds as `bare`.
+- Card pages fill the frame: `point_cards(..., fill=5.5)` (a single row: 5.3) and Economics' `call_card`/`study_card(..., tall=4.4)` grow
+  their type to the height given; leave it out where a chart or a second block shares the page.
 - Cards carry a picture too: `point_cards` takes a fourth element per card, `history_card(..., pic=)` and
   `flow_chain(..., pics=[...])` a name from `explainer/thumbs.py` or a drawing. Names that draw something else than they
   say: `gate` is a logic gate (`barrier`), `funnel` a funnel plot (`sieve`), `scissors` supply and demand (`snip`),
