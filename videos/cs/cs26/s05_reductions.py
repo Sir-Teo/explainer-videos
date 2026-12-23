@@ -71,11 +71,11 @@ class Reductions(WatchScene):
         lines = VGroup(
             label('$B$ is NP-hard if every NP language many-one reduces to it; diagram assumes P $\\ne$ NP', font_size=22, color=WHITE),
             label(r"\textbf{NP-complete}: \ NP-hard and in NP", font_size=22, color=NO),
-            label(r"one NP-complete problem in P \ $\Rightarrow$ \\ every NP problem in P: \ P = NP", font_size=22,
+            flush(r"one NP-complete problem in P \ $\Rightarrow$ \\ every NP problem in P: \ P = NP", font_size=22,
                   color=YES),
             label(r"one NP-complete problem \textbf{not} in P \ $\Rightarrow$ \ none of them is", font_size=22,
                   color=NO),
-            label(r"but does any NP-complete problem exist? \\ That needs a reduction \textbf{from every} NP "
+            flush(r"but does any NP-complete problem exist? \\ That needs a reduction \textbf{from every} NP "
                   r"problem at once", font_size=22, color=HEAD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).next_to(np_, RIGHT, buff=0.4).shift(UP * 0.2)
         if lines.get_right()[0] > 6.9:
@@ -114,12 +114,12 @@ class Reductions(WatchScene):
                     + rf"; \ {d['calls']} calls to the decision procedure", font_size=21,
                     color=HEAD).next_to(rows, DOWN, buff=0.3).align_to(rows, LEFT)
         notes = VGroup(
-            label(r"fix one variable at a time; \\ ask the yes/no oracle \\ whether the rest is still satisfiable",
+            flush(r"fix one variable at a time; \\ ask the yes/no oracle \\ whether the rest is still satisfiable",
                   font_size=21, color=WHITE),
-            label('$n$ additional questions after an initial SAT test; \\\\ the prefix always extends to a solution', font_size=21, color=YES),
-            label(r"so P = NP would give fast \\ \textbf{finding}, \ not just fast \\ \textbf{deciding}",
+            flush('$n$ additional questions after an initial SAT test; \\\\ the prefix always extends to a solution', font_size=21, color=YES),
+            flush(r"so P = NP would give fast \\ \textbf{finding}, \ not just fast \\ \textbf{deciding}",
                   font_size=21, color=DATA),
-            label('generalizes to polynomially bounded, verifiable witnesses; \\\\ compositeness decision differs from factoring search', font_size=21, color=LAM),
+            flush('generalizes to polynomially bounded, verifiable witnesses; \\\\ compositeness decision differs from factoring search', font_size=21, color=LAM),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.6).shift(DOWN * 0.2)
         with self.voiceover(
             "Decision can also recover a witness. <bookmark mark='a'/> First ask whether this SAT formula is satisfiable. Then try setting each variable to true while retaining earlier choices. Keep true when the remaining formula is satisfiable; otherwise choose false. <bookmark mark='b'/> The retained four-variable trace uses five actual queries, including the initial test. Each query and answer is saved. <bookmark mark='c'/> The invariant is that every chosen prefix extends to a full satisfying assignment. <bookmark mark='d'/> If P equals NP, this method extends through SAT encodings to polynomially bounded, polynomial-time verifiable witness relations. It does not promise to invert any arbitrary many-one reduction. Compositeness decision is already in P; finding a nontrivial factor is a different search problem."

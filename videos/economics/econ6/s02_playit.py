@@ -59,8 +59,8 @@ class PlayIt(VoiceoverScene):
                      rf"{p['kcal_per_dollar']['fish']:.0f} calories a dollar", FISHC),
         ).arrange(RIGHT, buff=0.35).to_edge(RIGHT, buff=0.35).to_edge(UP, buff=0.5)
         rule = VGroup(label(r"a week's food: \ \$21", font_size=30, color=BUDGET),
-                      label(r"you must eat 14{,}000 calories, \\ 2{,}000 a day", font_size=28, color=CAL),
-                      label(r"you'd rather eat fish; \\ coconuts are the cheap way to be full", font_size=26,
+                      flush(r"you must eat 14{,}000 calories, \\ 2{,}000 a day", font_size=28, color=CAL),
+                      flush(r"you'd rather eat fish; \\ coconuts are the cheap way to be full", font_size=26,
                             color=GREY_A)).arrange(DOWN, aligned_edge=LEFT, buff=0.32).next_to(tags, DOWN, buff=0.45)
         rule.align_to(tags, LEFT)
         best_rule = label(r"so: as much fish as the calories allow", font_size=27, color=E.ACCENT).next_to(
@@ -142,7 +142,7 @@ class PlayIt(VoiceoverScene):
             label(rf"fish \ {f0:.1f} $\to$ {f1:.1f}", font_size=30, color=FISHC),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.25)
         steps = VGroup(
-            label(rf"last week's basket now costs \${old_cost:.2f}: \\ \${short:.2f} more than you have",
+            flush(rf"last week's basket now costs \${old_cost:.2f}: \\ \${short:.2f} more than you have",
                   font_size=25),
             label(rf"drop a fish: \ save \$2, \ lose 700 calories", font_size=25, color=FISHC),
             label(rf"win them back: \ half a coconut, \ \${0.5 * p['c1']:.2f}", font_size=25, color=COCO),

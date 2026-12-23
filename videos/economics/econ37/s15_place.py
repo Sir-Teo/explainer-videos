@@ -27,11 +27,11 @@ class Place(VoiceoverScene):
             nms.add(VGroup(label(n, font_size=17, color=col), label(f"{v:.2f}m", font_size=17, color=WHITE))
                     .arrange(DOWN, buff=0.05).next_to(ax.ax.c2p(k + 1, 0), DOWN, buff=0.1))
         side = VGroup(
-            label(rf"{S['sez']}: \ a special economic zone \\ beside Hong Kong", font_size=20, color=RENT),
-            label(r"different rules for foreign \\ firms, \ land and labour", font_size=19, color=WHITE),
-            label(rf"{S['pop2020'] / S['pop1979']:.0f} times as many people \\ four decades later", font_size=20,
+            flush(rf"{S['sez']}: \ a special economic zone \\ beside Hong Kong", font_size=20, color=RENT),
+            flush(r"different rules for foreign \\ firms, \ land and labour", font_size=19, color=WHITE),
+            flush(rf"{S['pop2020'] / S['pop1979']:.0f} times as many people \\ four decades later", font_size=20,
                   color=E.ACCENT),
-            label(r"but the zone was also \\ China's whole opening: \\ no control group", font_size=18,
+            flush(r"but the zone was also \\ China's whole opening: \\ no control group", font_size=18,
                   color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.5)
         tag = published_tag(tables.SHENZHEN.tag, corner=DR, font_size=12)

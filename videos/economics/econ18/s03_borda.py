@@ -66,7 +66,7 @@ class Borda(VoiceoverScene):
         rk = VGroup(
             label(r"Borda before: \ " + order(v["ranking_before"], v["points_before"]), font_size=23),
             label(r"after: \ " + order(v["ranking_after"], v["points_after"]), font_size=23, color=CYCLE),
-            label(rf"nobody changed how they rank {a} against {b}, \\ yet society's order of {a} and {b} flipped",
+            flush(rf"nobody changed how they rank {a} against {b}, \\ yet society's order of {a} and {b} flipped",
                   font_size=23, color=E.ACCENT),
             label(r"Borda fails independence of irrelevant alternatives", font_size=23, color=RULE),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.5)

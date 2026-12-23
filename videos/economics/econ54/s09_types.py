@@ -75,11 +75,11 @@ class Types(VoiceoverScene):
             bars.add(g)
         side = VGroup(
             label(rf"{T['people']} commuters, \ {T['T']} weeks", font_size=19, color=WHITE),
-            label(r"each week: \ bus or not, \\ depending on how the trip \\ looks that week", font_size=19,
+            flush(r"each week: \ bus or not, \\ depending on how the trip \\ looks that week", font_size=19,
                   color=GREY_A),
-            label(rf"hidden: \ {100 * T['truth']['share_low']:.0f}\% dislike the bus \\ (pink), \ the rest like it "
+            flush(rf"hidden: \ {100 * T['truth']['share_low']:.0f}\% dislike the bus \\ (pink), \ the rest like it "
                   r"\\ (green)", font_size=19, color=CAUTION),
-            label(r"no habit at all: \\ last week's choice \\ changes nothing", font_size=19, color=TRUTHC),
+            flush(r"no habit at all: \\ last week's choice \\ changes nothing", font_size=19, color=TRUTHC),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.4)
         tag = island_tag(r"simulated: \ the Island's commuters", corner=DR, font_size=13)
         with self.voiceover(

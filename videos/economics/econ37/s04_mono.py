@@ -41,10 +41,10 @@ class Mono(VoiceoverScene):
         edge = vline(ax, b["edge"], 0, 1.0, GREY_B)
         eq = MathTex(r"p'(x)\,h(x) = -t", font_size=40).to_edge(UP, buff=0.35).shift(RIGHT * 3.0)
         side = VGroup(
-            label(r"move one kilometre out: \\ commuting costs $t$ more, \\ so the rent on your $h$ \\ square metres "
+            flush(r"move one kilometre out: \\ commuting costs $t$ more, \\ so the rent on your $h$ \\ square metres "
                   r"must fall \\ by as much", font_size=18, color=WHITE),
-            label(rf"near the centre \\ rent falls \ {M['grad']:.1f}\% a km", font_size=19, color=RENT),
-            label(rf"the edge, \ {b['edge']:.0f} km: \\ where farming \\ outbids housing", font_size=18, color=FARM),
+            flush(rf"near the centre \\ rent falls \ {M['grad']:.1f}\% a km", font_size=19, color=RENT),
+            flush(rf"the edge, \ {b['edge']:.0f} km: \\ where farming \\ outbids housing", font_size=18, color=FARM),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.4)
         tag = island_tag(corner=DR, font_size=14)
         with self.voiceover(

@@ -77,12 +77,12 @@ class Hook(VoiceoverScene):
         strikes = VGroup(*[Line(r.get_left() + LEFT * 0.05, r.get_right() + RIGHT * 0.05, color=INFL, stroke_width=2)
                            for r, c in zip(rows, COUNTRIES) if c in LEFT_OUT])
         side = VGroup(
-            label(r"2013: \ Thomas Herndon, \ a graduate student \\ at the University of Massachusetts Amherst, \\ "
+            flush(r"2013: \ Thomas Herndon, \ a graduate student \\ at the University of Massachusetts Amherst, \\ "
                   r"is asked to replicate it for a class", font_size=19, color=E.ACCENT),
-            label(r"the formula: \ \texttt{=AVERAGE(L30:L44)} \\ it should have been \texttt{L30:L49}", font_size=19,
+            flush(r"the formula: \ \texttt{=AVERAGE(L30:L44)} \\ it should have been \texttt{L30:L49}", font_size=19,
                   color=INFL),
             label(r"five countries left out", font_size=19, color=INFL),
-            label(r"with Michael Ash and Robert Pollin: \\ two other choices mattered more", font_size=19,
+            flush(r"with Michael Ash and Robert Pollin: \\ two other choices mattered more", font_size=19,
                   color=GREY_A),
             label(rf"corrected: \ {say_num(pub, 1)}\% \ becomes \ {cor:+.1f}\%", font_size=24, color=OUTPUT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.36).to_edge(RIGHT, buff=0.4)

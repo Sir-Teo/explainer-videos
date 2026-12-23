@@ -93,14 +93,14 @@ class Measuring(VoiceoverScene):
                                                                            color=GREY_B)).arrange(RIGHT, buff=0.4).next_to(
             ax, UP, buff=0.1)
         side = VGroup(
-            label(r"most people are risk averse \\ even for a few dollars", font_size=24),
-            label(r"real risk aversion rises with the stakes: \\ at 90 times, \ prizes up to \$346.50", font_size=24,
+            flush(r"most people are risk averse \\ even for a few dollars", font_size=24),
+            flush(r"real risk aversion rises with the stakes: \\ at 90 times, \ prizes up to \$346.50", font_size=24,
                   color=SAFE),
-            label(r"hypothetical answers barely move: \\ asking is not the same as paying", font_size=24,
+            flush(r"hypothetical answers barely move: \\ asking is not the same as paying", font_size=24,
                   color=GREY_A),
-            label(r"constant relative aversion predicts \\ the same choices at every scale; \\ the data reject it",
+            flush(r"constant relative aversion predicts \\ the same choices at every scale; \\ the data reject it",
                   font_size=23, color=E.ACCENT),
-            label(rf"a 2004 rerun without order effects: \\ {t['real_unordered_2004']['1']}  $\to$ "
+            flush(rf"a 2004 rerun without order effects: \\ {t['real_unordered_2004']['1']}  $\to$ "
                   rf"{t['real_unordered_2004']['20']} at 20 times", font_size=21, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.35)
         tag = published_tag(r"Holt and Laury, AER (2005), table 1", corner=DR, font_size=14)
@@ -153,11 +153,11 @@ class Measuring(VoiceoverScene):
             a.c2p(10.4, 108), DL, buff=0.05)
         side = VGroup(
             label(rf"{m['people']} islanders take the menu", font_size=25),
-            label(r"planted: \ $\gamma$ normal, \ mean 0.35, \ s.d.\ 0.35; \\ each choice noisy (a logit, \ "
+            flush(r"planted: \ $\gamma$ normal, \ mean 0.35, \ s.d.\ 0.35; \\ each choice noisy (a logit, \ "
                   r"\$0.20 scale)", font_size=21, color=GREY_A),
-            label(rf"{100 * m['switch_back']:.0f}\% switch back to A after B: \\ no single $\gamma$ fits them",
+            flush(rf"{100 * m['switch_back']:.0f}\% switch back to A after B: \\ no single $\gamma$ fits them",
                   font_size=23, color=RISKY),
-            label(rf"scoring the rest by their brackets: \\ mean $\gamma$ {m['mean_scored']:.2f} \ (planted "
+            flush(rf"scoring the rest by their brackets: \\ mean $\gamma$ {m['mean_scored']:.2f} \ (planted "
                   rf"{m['mean_true']:.2f})", font_size=23, color=E.ACCENT),
             label(rf"correlation with the truth: \ {m['corr']:.2f}", font_size=23),
             label(r"good on average; \ noisy for any one person", font_size=22, color=GREY_A),

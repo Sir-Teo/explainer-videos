@@ -70,9 +70,9 @@ class Transition(VoiceoverScene):
             label(r"from a quarter of the steady state's capital", font_size=20, color=GREY_A),
             label(rf"$\alpha = 1/3$: \ half gone in {nar['half_life_simulated']} years", font_size=22,
                   color=OUTPUT),
-            label(r"(faster than 13: \ far from $k^\ast$ \\ the returns to capital are higher)", font_size=18,
+            flush(r"(faster than 13: \ far from $k^\ast$ \\ the returns to capital are higher)", font_size=18,
                   color=GREY_B),
-            label(rf"$\alpha = 3/4$: \ $\lambda = {pc(bro['lambda'], 0)}$, \\ half gone in "
+            flush(rf"$\alpha = 3/4$: \ $\lambda = {pc(bro['lambda'], 0)}$, \\ half gone in "
                   rf"{bro['half_life_simulated']} years \ (linear: {bro['half_life']:.0f})", font_size=22,
                   color=CAPITAL),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.35)

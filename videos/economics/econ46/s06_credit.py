@@ -133,10 +133,10 @@ class Credit(VoiceoverScene):
         bd = band(ax, qs, C["qte_lo"], C["qte_hi"], CREDIT, 0.25)
         ln = path(ax, qs, C["qte"], CREDIT, 3.2)
         side = VGroup(
-            label(r"quantile treatment \\ effects", font_size=19, color=WHITE),
-            label(r"shaded: \ 95\% bootstrap \\ band", font_size=18, color=CREDIT),
-            label(r"most of the distribution: \\ no change", font_size=18, color=GREY_A),
-            label(r"the top: \ large gains, \\ for the businesses \\ that could use capital", font_size=18,
+            flush(r"quantile treatment \\ effects", font_size=19, color=WHITE),
+            flush(r"shaded: \ 95\% bootstrap \\ band", font_size=18, color=CREDIT),
+            flush(r"most of the distribution: \\ no change", font_size=18, color=GREY_A),
+            flush(r"the top: \ large gains, \\ for the businesses \\ that could use capital", font_size=18,
                   color=ESCAPE),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.35)
         tag = island_tag(corner=DR, font_size=14)

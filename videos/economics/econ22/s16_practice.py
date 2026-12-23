@@ -59,14 +59,14 @@ class Practice(VoiceoverScene):
             bars.add(VGroup(b, nm, val))
         side = VGroup(
             label(r"saving for retirement", font_size=26, color=E.ACCENT),
-            label(r"pay-as-you-go: \ today's workers pay today's retirees \\ (chapter 11)", font_size=20,
+            flush(r"pay-as-you-go: \ today's workers pay today's retirees \\ (chapter 11)", font_size=20,
                   color=PENSION),
             label(r"funded: \ each generation saves for itself", font_size=20, color=SAVE),
-            label(r"a default works where theory says it should not: \\ Madrian and Shea, \ 1998's switch to "
+            flush(r"a default works where theory says it should not: \\ Madrian and Shea, \ 1998's switch to "
                   r"automatic \\ enrolment in a US firm's 401(k)", font_size=20, color=GREY_A),
-            label(rf"{100 * ms['at_default']:.0f}\% of those enrolled kept the default \\ contribution rate "
+            flush(rf"{100 * ms['at_default']:.0f}\% of those enrolled kept the default \\ contribution rate "
                   rf"({100 * ms['default_rate']:.0f}\%)", font_size=20, color=GREY_A),
-            label(r"the United Kingdom made it national \\ in 2012: \ Part 42", font_size=20, color=WHITE),
+            flush(r"the United Kingdom made it national \\ in 2012: \ Part 42", font_size=20, color=WHITE),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.4)
         tag = published_tag(tables.MADRIAN_SHEA_2001.tag, corner=DR, font_size=12)
         with self.voiceover(

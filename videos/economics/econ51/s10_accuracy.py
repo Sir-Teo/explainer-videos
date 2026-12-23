@@ -108,12 +108,12 @@ class Accuracy(VoiceoverScene):
         its = VGroup(*[label(str(r["iters"]), font_size=13, color=GREY_A).next_to(
             ax.ax.c2p(np.log10(r["tol"]), r["ee"]), DOWN, buff=0.15) for r in T])
         side = VGroup(
-            label(r"value iteration, \\ 1,000 points, \\ stopped earlier \\ or later".replace(",", "{,}"),
+            flush(r"value iteration, \\ 1,000 points, \\ stopped earlier \\ or later".replace(",", "{,}"),
                   font_size=18, color=VFI),
             label(r"grey: \ rounds taken", font_size=16, color=GREY_A),
-            label(r"the error does not move: \\ the grid limits it, \\ not the stopping rule", font_size=18,
+            flush(r"the error does not move: \\ the grid limits it, \\ not the stopping rule", font_size=18,
                   color=WHITE),
-            label(rf"(the policy settled \\ at round {G['policy_settled']} \\ on 300 points)", font_size=16,
+            flush(rf"(the policy settled \\ at round {G['policy_settled']} \\ on 300 points)", font_size=16,
                   color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.35)
         with self.voiceover(

@@ -54,10 +54,10 @@ class Hedonic(VoiceoverScene):
             tang.add(path(ax, xs, y0 + s * (xs - x0) + 0.0, WORKER, 3.4, smooth=False))
             tang.add(dot(ax, x0, y0, WORKER, 0.08))
         side = VGroup(
-            label(r"gold: \ the jobs; \\ each pairs a worker \\ with a firm", font_size=17, color=FIRM),
-            label(r"blue: \ a worker's \\ indifference line: \\ its slope is how much \\ that worker minds risk",
+            flush(r"gold: \ the jobs; \\ each pairs a worker \\ with a firm", font_size=17, color=FIRM),
+            flush(r"blue: \ a worker's \\ indifference line: \\ its slope is how much \\ that worker minds risk",
                   font_size=17, color=WORKER),
-            label(rf"slope of the wage \\ on risk: \ {H['slope_ols']:.2f}; \\ average distaste: \ {H['mean_d']:.2f}",
+            flush(rf"slope of the wage \\ on risk: \ {H['slope_ols']:.2f}; \\ average distaste: \ {H['mean_d']:.2f}",
                   font_size=17, color=WHITE),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.35)
         tag = island_tag(corner=DR, font_size=14)

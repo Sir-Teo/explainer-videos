@@ -70,7 +70,7 @@ class Tasks(VoiceoverScene):
         side = VGroup(
             label(r"pink: \ 1980--2005", font_size=17, color=EMP),
             label(r"grey: \ the 1980s alone", font_size=17, color=GREY_B),
-            label(r"pale red bars: \\ the share of each \\ percentile's jobs \\ that were routine \\ in 1980",
+            flush(r"pale red bars: \\ the share of each \\ percentile's jobs \\ that were routine \\ in 1980",
                   font_size=16, color=LOSS),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.35)
         tag = data_tag(r"Autor and Dorn (2013), \ replication data", corner=DR, font_size=12)

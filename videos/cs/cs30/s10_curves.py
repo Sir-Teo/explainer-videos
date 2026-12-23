@@ -50,12 +50,12 @@ class Curves(WatchScene):
         line = Line(ax.c2p(-2, 1), ax.c2p(3.2, 1), color=GREY_B, stroke_width=2)
         refl = DashedLine(ax.c2p(1, 1), ax.c2p(1, -1), color=YES, stroke_width=2)
         notes = VGroup(
-            label(r"the line through $P$ and $Q$ \\ meets the curve once more, \ at $R$", font_size=22, color=WHITE),
-            label(r"reflect in the $x$-axis: \\ that point is $P + Q$", font_size=22, color=YES),
+            flush(r"the line through $P$ and $Q$ \\ meets the curve once more, \ at $R$", font_size=22, color=WHITE),
+            flush(r"reflect in the $x$-axis: \\ that point is $P + Q$", font_size=22, color=YES),
             label(r"$(-1, 1) + (0, 1) = (1, -1)$", font_size=24, color=YES),
-            label(r"the rules form a \textbf{group}: \\ identity $\mathcal{O}$, \ the point at infinity \\ (vertical "
+            flush(r"the rules form a \textbf{group}: \\ identity $\mathcal{O}$, \ the point at infinity \\ (vertical "
                   r"lines), \ inverse $-(x, y) = (x, -y)$", font_size=22, color=HEAD),
-            label(r"associativity is true, \\ and surprisingly hard to prove", font_size=22, color=GREY_A),
+            flush(r"associativity is true, \\ and surprisingly hard to prove", font_size=22, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).next_to(ax, RIGHT, buff=0.7).align_to(ax, UP)
         fit_right(notes)
         with self.voiceover(
@@ -99,9 +99,9 @@ class Curves(WatchScene):
             label(r"$P + P$: \ use the tangent at $P$", font_size=22, color=WHITE),
             label(r"slope $\lambda = \dfrac{3x^2 + a}{2y} = 1$ \ at $(-1, 1)$", font_size=22, color=GREY_A),
             label(r"it meets the curve at $(3, 5)$; \ reflect: \ $2P = (3, -5)$", font_size=22, color=YES),
-            label(r"in coordinates: \\ $x_3 = \lambda^2 - x_1 - x_2$, \\ $y_3 = \lambda(x_1 - x_3) - y_1$", font_size=22,
+            flush(r"in coordinates: \\ $x_3 = \lambda^2 - x_1 - x_2$, \\ $y_3 = \lambda(x_1 - x_3) - y_1$", font_size=22,
                   color=HEAD),
-            label(r"only $+$, \ $-$, \ $\times$, \ $\div$: \ so the same \\ formulas work in any \textbf{field}",
+            flush(r"only $+$, \ $-$, \ $\times$, \ $\div$: \ so the same \\ formulas work in any \textbf{field}",
                   font_size=22, color=DATA),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).next_to(ax, RIGHT, buff=0.7).align_to(ax, UP)
         fit_right(notes)
@@ -143,8 +143,8 @@ class Curves(WatchScene):
             label(r"symmetric about $y = p/2$: \ the reflection $y \to -y$", font_size=20, color=GREY_A),
             label(rf"$G = ({c['G'][0]}, {c['G'][1]})$: \ $G, 2G, 3G, \ldots$ jump around: \ order {c['order']}",
                   font_size=22, color=HEAD),
-            label(r"the elliptic-curve discrete log: \\ given $Q = kG$, \ find $k$", font_size=22, color=NO),
-            label(rf"computing $kG$: \ double-and-add, \\ like chapter 2: \ P-256 in {c['p256_ms']:.0f} ms \\ in "
+            flush(r"the elliptic-curve discrete log: \\ given $Q = kG$, \ find $k$", font_size=22, color=NO),
+            flush(rf"computing $kG$: \ double-and-add, \\ like chapter 2: \ P-256 in {c['p256_ms']:.0f} ms \\ in "
                   r"Python", font_size=22, color=YES),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).next_to(ax, RIGHT, buff=0.6).align_to(ax, UP)
         fit_right(notes)

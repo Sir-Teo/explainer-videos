@@ -24,10 +24,10 @@ class PassThrough(VoiceoverScene):
         side = VGroup(
             MathTex(r"\Delta \ln p^{\text{shelf}}_t = a + \sum_{k=0}^{12} b_k\, \Delta \ln p^{\text{factory}}_{t-k} "
                     r"+ e_t", font_size=28, color=WHITE),
-            label(r"monthly, \ 2000--2019: \ food at home \ (CPI) \\ on processed food at the factory gate \ (PPI)",
+            flush(r"monthly, \ 2000--2019: \ food at home \ (CPI) \\ on processed food at the factory gate \ (PPI)",
                   font_size=19, color=GREY_A),
             label(rf"after a year: \ {cum[-1]:.2f} \ (s.e. {Pt['cum_se']:.2f})", font_size=22, color=PPI),
-            label(r"a 10\% rise at the factory gate \\ raises the grocer's prices about 6\% within a year",
+            flush(r"a 10\% rise at the factory gate \\ raises the grocer's prices about 6\% within a year",
                   font_size=19, color=WHITE),
             label(r"the rest: \ the grocer's own costs, \ labour, \ rent, \ which did not move", font_size=18,
                   color=GREY_B),
@@ -72,7 +72,7 @@ class PassThrough(VoiceoverScene):
         pr = DashedVMobject(path(ax, x, Pt["pred"], WHITE, 2.4, smooth=False), num_dashes=40)
         key = VGroup(label(r"orange: \ the factory gate", font_size=15, color=PPI),
                      label(r"green: \ the grocer's, \ actual", font_size=15, color=FOOD),
-                     label(r"white: \ the grocer's, \ predicted \\ by 2000--19's pass-through", font_size=15,
+                     flush(r"white: \ the grocer's, \ predicted \\ by 2000--19's pass-through", font_size=15,
                            color=WHITE)).arrange(DOWN, aligned_edge=LEFT, buff=0.06)
         key.move_to(ax.ax.c2p(n - 1, 0.8), aligned_edge=DR)
         side = VGroup(
@@ -80,9 +80,9 @@ class PassThrough(VoiceoverScene):
                   font_size=20, color=WHITE),
             label(rf"the old relation predicted +{Pt['pred_change']:.1f}\%", font_size=20, color=GREY_A),
             label(r"pass-through was higher when costs rose together:", font_size=20, color=E.ACCENT),
-            label(r"a cost every rival shares is passed on more \\ than one only you bear \ (Part 59's Staples)",
+            flush(r"a cost every rival shares is passed on more \\ than one only you bear \ (Part 59's Staples)",
                   font_size=18, color=PPI),
-            label(r"when everyone's prices rise, \ raising yours is less noticed, \\ and changing a price often "
+            flush(r"when everyone's prices rise, \ raising yours is less noticed, \\ and changing a price often "
                   r"costs little next to the cost change", font_size=18, color=GREY_A),
             label(r"how much was wider margins is still argued over", font_size=18, color=HOLD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.28).to_edge(RIGHT, buff=0.35)

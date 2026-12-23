@@ -28,10 +28,10 @@ class Market(VoiceoverScene):
         old = path(ax, e, S["ctc"], OLD, 3.2, smooth=False)
         new = path(ax, e, S["allowance"], NEW, 3.4, smooth=False)
         side = VGroup(
-            label(r"a single parent \\ of two: \ one child \\ under six, \ one older", font_size=18, color=WHITE),
-            label(r"blue: \ the EITC, \\ kept in both", font_size=18, color=EITC),
-            label(r"grey: \ the old credit, \\ phased in with \\ earnings", font_size=18, color=OLD),
-            label(r"gold: \ the allowance, \\ 6,600 from \\ the first dollar".replace("6,600", "6{,}600"),
+            flush(r"a single parent \\ of two: \ one child \\ under six, \ one older", font_size=18, color=WHITE),
+            flush(r"blue: \ the EITC, \\ kept in both", font_size=18, color=EITC),
+            flush(r"grey: \ the old credit, \\ phased in with \\ earnings", font_size=18, color=OLD),
+            flush(r"gold: \ the allowance, \\ 6,600 from \\ the first dollar".replace("6,600", "6{,}600"),
                   font_size=18, color=NEW),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.4)
         tag = published_tag(r"the rules of IRC ss. 24 and 32, \ 2021; \ drawn here", corner=DR, font_size=12)
@@ -128,9 +128,9 @@ class Market(VoiceoverScene):
             label(r"dashed: \ earnings alone", font_size=18, color=GREY_B),
             label(rf"not working: \ \${S['at0_old']:,.0f} \ against \ \${S['at0_new']:,.0f}".replace(",", "{,}"),
                   font_size=18, color=WHITE),
-            label(rf"what working at 20k adds: \\ old \${go:,.0f}, \ new \${gn:,.0f}".replace(",", "{,}"),
+            flush(rf"what working at 20k adds: \\ old \${go:,.0f}, \ new \${gn:,.0f}".replace(",", "{,}"),
                   font_size=18, color=WHITE),
-            label(rf"the reward for working \\ falls by {100 * (1 - gn / go):.0f}\%", font_size=20, color=LOSS),
+            flush(rf"the reward for working \\ falls by {100 * (1 - gn / go):.0f}\%", font_size=20, color=LOSS),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.35)
         with self.voiceover(
             "Put the credits into the family's budget line: income after taxes and credits, against earnings. "

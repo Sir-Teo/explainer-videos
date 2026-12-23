@@ -91,11 +91,11 @@ class Machine(VoiceoverScene):
         nums = VGroup(*[label(rf"{100 * y:.0f}\%", font_size=16, color=FAIL).next_to(d, UL, buff=0.05)
                         for d, y in zip(dots_, fp)])
         side = VGroup(
-            label(r"a person tries a few paths; \\ a machine can try them all", font_size=18, color=FAIL),
+            flush(r"a person tries a few paths; \\ a machine can try them all", font_size=18, color=FAIL),
             label(r"the defences scale too:", font_size=18, color=GREY_A),
             label(r"hold out data the search never sees", font_size=18, color=TRUE),
             label(r"report the whole specification curve", font_size=18, color=TRUE),
-            label(r"correct for the machine's errors \\ by prediction-powered inference \ (Part 64)",
+            flush(r"correct for the machine's errors \\ by prediction-powered inference \ (Part 64)",
                   font_size=18, color=TRUE),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.25).next_to(ax.ax, RIGHT, buff=0.6)
         if side.get_right()[0] > 6.9:

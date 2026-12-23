@@ -71,7 +71,7 @@ class Logit(VoiceoverScene):
         pts = VGroup(*[dot(ax, x, y, DATA, 0.09) for x, y in zip(C["mids"], C["obs"])])
         cur = path(ax, C["xs"], C["curve"], EST, 3.0, xr=(-3, 3.4))
         side = VGroup(
-            label(rf"blue: \ the {C['n']:,} commuters, \\ in twelve groups of \\ similar trips", font_size=19,
+            flush(rf"blue: \ the {C['n']:,} commuters, \\ in twelve groups of \\ similar trips", font_size=19,
                   color=DATA),
             label(r"gold: \ the fitted logit", font_size=19, color=EST),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).to_edge(RIGHT, buff=0.5)
@@ -106,11 +106,11 @@ class Logit(VoiceoverScene):
         truth = Cross(stroke_color=TRUTHC, stroke_width=3).scale(0.12).move_to(ax.ax.c2p(*C["truth"][:2]))
         est = dot(ax, C["b"][0], C["b"][1], EST, 0.1)
         side = VGroup(
-            label(r"bright: \ high likelihood \\ (the constant held \\ at its estimate)", font_size=18, color=EST),
-            label(rf"Newton's method: \\ from zero to the top \\ in {C['iters'] - 1} steps", font_size=18,
+            flush(r"bright: \ high likelihood \\ (the constant held \\ at its estimate)", font_size=18, color=EST),
+            flush(rf"Newton's method: \\ from zero to the top \\ in {C['iters'] - 1} steps", font_size=18,
                   color=WHITE),
-            label(r"white cross: \ the truth \\ gold: \ the estimate", font_size=18, color=TRUTHC),
-            label(r"the curvature at the top \\ gives the standard errors", font_size=18, color=THEORY),
+            flush(r"white cross: \ the truth \\ gold: \ the estimate", font_size=18, color=TRUTHC),
+            flush(r"the curvature at the top \\ gives the standard errors", font_size=18, color=THEORY),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).to_edge(RIGHT, buff=0.4)
         with self.voiceover(
             "Here is the log likelihood as a landscape over the two weights, with the constant held at its "
@@ -187,7 +187,7 @@ class Logit(VoiceoverScene):
         key = VGroup(
             label(r"faint: \ before the railway", font_size=17, color=GREY_A),
             label(r"solid: \ the logit's forecast", font_size=17, color=EST),
-            label(r"outlined: \ what happens \\ (a nested logit: \ bus and rail \\ are close substitutes)",
+            flush(r"outlined: \ what happens \\ (a nested logit: \ bus and rail \\ are close substitutes)",
                   font_size=17, color=TRUTHC),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.25).to_edge(RIGHT, buff=0.35).shift(UP * 1.2)
 
@@ -196,9 +196,9 @@ class Logit(VoiceoverScene):
 
         fb_l, fb_t = from_bus(R["before_hat"], al), from_bus(bt, at)
         side = VGroup(
-            label(rf"rail's riders from the bus: \\ logit {100 * fb_l:.0f}\%, \ truth {100 * fb_t:.0f}\%",
+            flush(rf"rail's riders from the bus: \\ logit {100 * fb_l:.0f}\%, \ truth {100 * fb_t:.0f}\%",
                   font_size=19, color=BUS),
-            label(rf"still driving: \\ logit {100 * al[0]:.0f}\%, \ truth {100 * at[0]:.0f}\%", font_size=19,
+            flush(rf"still driving: \\ logit {100 * al[0]:.0f}\%, \ truth {100 * at[0]:.0f}\%", font_size=19,
                   color=CAR),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).next_to(key, DOWN, buff=0.5, aligned_edge=LEFT)
         if side.get_right()[0] > 6.9:

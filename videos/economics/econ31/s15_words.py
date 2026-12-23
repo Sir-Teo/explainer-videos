@@ -48,13 +48,13 @@ class Words(VoiceoverScene):
         y = path(ax, T["t"], T["y"], BOND, 2.6, smooth=False)
         day = vline(ax, 2013 + 141 / 365, 1, 3.5, E.ACCENT, 2.5)
         side = VGroup(
-            label(r"22 May 2013: \ Bernanke tells Congress \\ the Fed could slow its purchases \\ in the next few "
+            flush(r"22 May 2013: \ Bernanke tells Congress \\ the Fed could slow its purchases \\ in the next few "
                   r"meetings", font_size=17, color=E.ACCENT),
             label(rf"the day before: \ {T['before']:.2f}\%", font_size=17, color=BOND),
-            label(rf"by the end of 2013: \ {T['peak']:.2f}\%, \\ up {T['rise_bp']:.0f} basis points", font_size=17,
+            flush(rf"by the end of 2013: \ {T['peak']:.2f}\%, \\ up {T['rise_bp']:.0f} basis points", font_size=17,
                   color=INFL),
-            label(r"the Fed did not decide to slow them \\ until December", font_size=17, color=GREY_A),
-            label(r"a sentence about the future \\ moved the price of money now", font_size=19, color=WHITE),
+            flush(r"the Fed did not decide to slow them \\ until December", font_size=17, color=GREY_A),
+            flush(r"a sentence about the future \\ moved the price of money now", font_size=19, color=WHITE),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.3)
         tag = data_tag(r"Bernanke, \ testimony to the Joint Economic Committee, \ 22 May 2013; \ DGS10 via FRED",
                        corner=DR, font_size=12)

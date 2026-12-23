@@ -148,8 +148,8 @@ class Amdahl(WatchScene):
                 pts[-1], RIGHT, buff=0.15).shift({"serial": DOWN * 0.17, "tree": UP * 0.17}.get(key, ORIGIN))
             lines.add(VGroup(ln, dots, lab))
         side = VGroup(
-            label(r"serial merge: \ worse than Amdahl, \\ the serial part grows with $p$", font_size=19, color=NO),
-            label(r"partitioned: \ above the ideal line, \\ because each shard's table shrinks", font_size=19,
+            flush(r"serial merge: \ worse than Amdahl, \\ the serial part grows with $p$", font_size=19, color=NO),
+            flush(r"partitioned: \ above the ideal line, \\ because each shard's table shrinks", font_size=19,
                   color=YES),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_corner(UR, buff=0.4).shift(DOWN * 1.2)
         with self.voiceover(

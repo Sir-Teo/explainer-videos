@@ -91,10 +91,10 @@ class Tlb(WatchScene):
         notes = VGroup(
             label(rf"up to 64 pages: \ {by[64][0]:.1f} ns, \ all in the first TLB", font_size=20, color=WHITE),
             label(rf"past 64: \ {by[128][0]:.1f} ns: \ the second-level TLB", font_size=20, color=GREY_A),
-            label(rf"65{{,}}536 pages: \ {by[65536][0]:.0f} ns with 4 KiB pages, \\ {by[65536][1]:.0f} with "
+            flush(rf"65{{,}}536 pages: \ {by[65536][0]:.0f} ns with 4 KiB pages, \\ {by[65536][1]:.0f} with "
                   r"2 MiB pages", font_size=20, color=NO),
-            label(r"the same cache lines both times: \\ the difference is the walks", font_size=20, color=YES),
-            label(r"databases and VMs ask for huge pages; \\ Linux makes them automatically \ (THP)", font_size=20,
+            flush(r"the same cache lines both times: \\ the difference is the walks", font_size=20, color=YES),
+            flush(r"databases and VMs ask for huge pages; \\ Linux makes them automatically \ (THP)", font_size=20,
                   color=HEAD),
         ).arrange(DOWN, buff=0.22, aligned_edge=LEFT).next_to(ax, RIGHT, buff=0.5).align_to(ax, UP)
         fit_right(notes)

@@ -86,12 +86,12 @@ class Coase(VoiceoverScene):
                                                                                     DOWN, buff=0.3).shift(LEFT * 0.8))
         side = VGroup(
             label(r"make or buy? \ Crusoe's sails", font_size=26),
-            label(r"standard canvas: \ buy it, \\ many sellers compete", font_size=23, color=MARKET),
-            label(r"sails cut for one hull design: \\ make them, \ or face a single seller", font_size=23,
+            flush(r"standard canvas: \ buy it, \\ many sellers compete", font_size=23, color=MARKET),
+            flush(r"sails cut for one hull design: \\ make them, \ or face a single seller", font_size=23,
                   color=FIRM),
-            label(r"Williamson (1975, 1985): \\ the more specific the asset, \\ the more it belongs inside", font_size=23,
+            flush(r"Williamson (1975, 1985): \\ the more specific the asset, \\ the more it belongs inside", font_size=23,
                   color=E.ACCENT),
-            label(r"illustrative costs; \ the next chapter \\ asks what goes wrong in the market", font_size=21,
+            flush(r"illustrative costs; \ the next chapter \\ asks what goes wrong in the market", font_size=21,
                   color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.4)
         tag = illustrative_tag(r"illustrative governance costs (Williamson's heuristic)", corner=DR, font_size=14)

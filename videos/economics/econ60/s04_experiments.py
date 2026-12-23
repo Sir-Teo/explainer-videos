@@ -56,7 +56,7 @@ class Experiments(VoiceoverScene):
             label(rf"{X['markets']} cities, \ {X['rooms']} rooms and {X['buyers']} buyers each", font_size=19,
                   color=GREY_A),
             label(r"pink buyers have the discount; \ blue do not", font_size=19, color=TEST),
-            label(r"when rooms run out, \ every room a pink buyer takes \\ is a room a blue buyer cannot", font_size=19,
+            flush(r"when rooms run out, \ every room a pink buyer takes \\ is a room a blue buyer cannot", font_size=19,
                   color=WHITE),
             label(rf"the A/B test: \ +{100 * X['naive']:.1f} points; \ the truth: \ +{100 * X['global']:.1f}",
                   font_size=21, color=COST),

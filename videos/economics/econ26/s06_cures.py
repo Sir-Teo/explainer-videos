@@ -70,7 +70,7 @@ class Cures(VoiceoverScene):
         side = VGroup(
             label(rf"1930--1933: \ {commas(s['sum_30_33'])} banks", font_size=21, color=RUN),
             label(rf"1933: \ {commas(s['y1933'])}", font_size=21, color=RUN),
-            label(r"1 January 1934: \\ federal deposit insurance begins", font_size=20, color=CB),
+            flush(r"1 January 1934: \\ federal deposit insurance begins", font_size=20, color=CB),
             label(rf"1934: \ {s['y1934']}", font_size=24, color=CB),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).to_edge(RIGHT, buff=0.35)
         tag = data_tag(r"Federal Reserve, \ \emph{Banking and Monetary Statistics}: \ suspensions of incorporated "

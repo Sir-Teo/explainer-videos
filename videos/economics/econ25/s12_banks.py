@@ -102,13 +102,13 @@ class Banks(VoiceoverScene):
         m2 = path(ax, t, ba["m2"], color=BANK, width=3, smooth=False)
         base = path(ax, t, ba["base"], color=CB, width=3, smooth=False)
         side = VGroup(
-            label(r"the textbook multiplier: \\ banks lend out reserves, \\ so M2 = (a multiple) $\times$ base",
+            flush(r"the textbook multiplier: \\ banks lend out reserves, \\ so M2 = (a multiple) $\times$ base",
                   font_size=19, color=GREY_A),
             label(rf"2007: \ M2 was {ba['mult_2007']:.1f} times the base", font_size=20, color=BANK),
-            label(rf"2008--2014: \ the base rose from \\ {commas(ba['base_2007'])} to {commas(ba['base_2014'])} "
+            flush(rf"2008--2014: \ the base rose from \\ {commas(ba['base_2007'])} to {commas(ba['base_2014'])} "
                   r"billion; \\ M2 rose by half", font_size=20, color=CB),
             label(rf"2014: \ {ba['mult_2014']:.1f} times", font_size=20, color=BANK),
-            label(r"banks lend when lending pays; \\ reserves follow, \\ not the other way round", font_size=20,
+            flush(r"banks lend when lending pays; \\ reserves follow, \\ not the other way round", font_size=20,
                   color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.3)
         tag = data_tag(r"Federal Reserve Board: \ M2 and the monetary base, \ via FRED", corner=DR, font_size=12)

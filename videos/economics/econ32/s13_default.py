@@ -106,8 +106,8 @@ class Default(VoiceoverScene):
                          for k, d in enumerate(S["default"]) if d])
         side = VGroup(
             label(r"green: \ output", font_size=18, color=OUTPUT),
-            label(r"red lines: \ defaults; \\ shaded: \ shut out of markets", font_size=18, color=INFL),
-            label(rf"defaults: \ {100 * S['default_rate_annual']:.1f}\% a year \\ (Arellano's target: \ 3\%)",
+            flush(r"red lines: \ defaults; \\ shaded: \ shut out of markets", font_size=18, color=INFL),
+            flush(rf"defaults: \ {100 * S['default_rate_annual']:.1f}\% a year \\ (Arellano's target: \ 3\%)",
                   font_size=18, color=E.ACCENT),
             label(rf"average spread: \ {100 * S['mean_spread']:.1f} points", font_size=18, color=DEBT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.36).to_edge(RIGHT, buff=0.3)
@@ -144,9 +144,9 @@ class Default(VoiceoverScene):
         side = VGroup(
             label(r"blue: \ Greece; \ grey: \ Germany", font_size=18, color=COUNTRY["GR"]),
             label(rf"peak: \ {D['gr_peak']:.1f}\%, \ {D['gr_peak_date'][:7]}", font_size=18, color=INFL),
-            label(r"March 2012: \ private bondholders \\ accept a 53.5\% cut in face value", font_size=18,
+            flush(r"March 2012: \ private bondholders \\ accept a 53.5\% cut in face value", font_size=18,
                   color=INFL),
-            label(r"a default in all but name, \\ inside a currency union", font_size=19, color=WHITE),
+            flush(r"a default in all but name, \\ inside a currency union", font_size=19, color=WHITE),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.36).to_edge(RIGHT, buff=0.3)
         tag = data_tag(r"OECD bond yields via FRED", corner=DR, font_size=12)
         with self.voiceover(

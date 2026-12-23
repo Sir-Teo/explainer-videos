@@ -34,12 +34,12 @@ class IslandBorder(VoiceoverScene):
         ck = vline(ax, B["ck_emp"], 0, 60, NJ)
         ckl = label(r"New Jersey, \ 1992", font_size=16, color=NJ).next_to(ax.ax.c2p(B["ck_emp"], 60), UP, buff=0.05)
         side = VGroup(
-            label(rf"competitive stores: \\ average {B['competitive']['mean_did']:+.3f}; \\ "
+            flush(rf"competitive stores: \\ average {B['competitive']['mean_did']:+.3f}; \\ "
                   rf"{100 * B['competitive']['share_negative']:.0f}\% of runs negative", font_size=17, color=DEMAND),
-            label(rf"stores that set wages: \\ average {B['monopsony']['mean_did']:+.3f}; \\ "
+            flush(rf"stores that set wages: \\ average {B['monopsony']['mean_did']:+.3f}; \\ "
                   rf"{100 * B['monopsony']['share_negative']:.0f}\% negative", font_size=17, color=SUPPLY),
             label(rf"Card and Krueger: \ {B['ck_emp']:+.3f}", font_size=17, color=NJ),
-            label(r"one run's standard error \\ is about 0.045: \\ a single study \\ can mislead", font_size=16,
+            flush(r"one run's standard error \\ is about 0.045: \\ a single study \\ can mislead", font_size=16,
                   color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.35)
         tag = island_tag(corner=DR, font_size=14)
@@ -88,10 +88,10 @@ class IslandBorder(VoiceoverScene):
         even = dot(ax, np.log10(P["n"]), P["even_sd"], GAIN, 0.1)
         side = VGroup(
             label(rf"{P['n']} stores: \ {sd1:.3f}", font_size=18, color=WHITE),
-            label(rf"the competitive effect: \ {P['effect']:+.3f}; \\ to find it 4 times in 5 \\ needs a "
+            flush(rf"the competitive effect: \ {P['effect']:+.3f}; \\ to find it 4 times in 5 \\ needs a "
                   rf"standard error \\ of {mde:.3f} (red)", font_size=17, color=LOSS),
             label(rf"about {round(P['need'], -2):,.0f} stores", font_size=19, color=LOSS),
-            label(rf"the same {P['n']}, \ split evenly: \\ {P['even_sd']:.3f}", font_size=18, color=GAIN),
+            flush(rf"the same {P['n']}, \ split evenly: \\ {P['even_sd']:.3f}", font_size=18, color=GAIN),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.3)
         tag = island_tag(corner=DR, font_size=14)
         with self.voiceover(

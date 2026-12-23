@@ -28,7 +28,7 @@ class Gender(VoiceoverScene):
             label(rf"1979: \ {100 * G['r1979']:.0f}\%", font_size=20, color=WOMEN),
             label(rf"2000: \ {100 * r[k00]:.0f}\%", font_size=20, color=WOMEN),
             label(rf"2025: \ {100 * G['r2025']:.0f}\%", font_size=20, color=WOMEN),
-            label(r"full-time workers; \\ not adjusted for \\ hours or occupation", font_size=15, color=GREY_A),
+            flush(r"full-time workers; \\ not adjusted for \\ hours or occupation", font_size=15, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.4)
         tag = data_tag(r"BLS, \ Current Population Survey, \ via FRED", corner=DR, font_size=12)
         with self.voiceover(
@@ -96,10 +96,10 @@ class Gender(VoiceoverScene):
         side = VGroup(
             label(r"blue: \ fathers", font_size=18, color=MEN),
             label(r"pink: \ mothers", font_size=18, color=WOMEN),
-            label(rf"the child penalty, \\ years 6 to 10: \ {100 * C['long_run']:.0f}\%", font_size=18,
+            flush(rf"the child penalty, \\ years 6 to 10: \ {100 * C['long_run']:.0f}\%", font_size=18,
                   color=E.ACCENT),
             label(r"grey: \ the planted truth", font_size=16, color=GREY_A),
-            label(rf"Denmark: \ about {K['penalty']}\% \\ in the long run", font_size=18, color=WHITE),
+            flush(rf"Denmark: \ about {K['penalty']}\% \\ in the long run", font_size=18, color=WHITE),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.35)
         tag = island_tag(corner=DR, font_size=14)
         kc = history_card(2019, r"Kleven, \ Landais and S\o{}gaard", r"follow Danish parents year by year around "

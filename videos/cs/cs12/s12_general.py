@@ -143,7 +143,7 @@ class General(WatchScene):
             label(rf"{last['n']} tokens:", font_size=20, color=GREY_B),
             label(rf"Earley, \ unambiguous: \ {last['earley_items']} items", font_size=20, color=YES),
             label(rf"Earley, \ ambiguous: \ {last['earley_ambiguous_items']:,} items", font_size=20, color=NO),
-            label(rf"CYK: \ {1000 * last['cyk']:.1f} ms \\ fixed-grammar cubic upper bound", font_size=20, color=CTRL),
+            flush(rf"CYK: \ {1000 * last['cyk']:.1f} ms \\ fixed-grammar cubic upper bound", font_size=20, color=CTRL),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.2).next_to(ax, RIGHT, buff=0.6)
         with self.voiceover(
             "These curves count stored Earley items, separately from elapsed time. <bookmark mark='a'/> On sums of identifiers in our layered expression grammar, the sampled item counts grow approximately linearly with token count. <bookmark mark='b'/> On the ambiguous grammar, the counts grow faster: the sixty-five-token sample stores two thousand three hundred and seventy-seven items. More parse trees need not mean that every tree is explicitly enumerated. <bookmark mark='c'/> The side panel also records a CYK duration from this host. Restricted predictive and LR grammars let the next chapters use simpler, linear-time parsing strategies."

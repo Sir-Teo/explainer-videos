@@ -37,7 +37,7 @@ class Compute(VoiceoverScene):
         side = VGroup(
             label(r"five goods, \ twelve islanders", font_size=24),
             label(rf"CES tastes, \ elasticities {min(i['sigmas']):.1f} to {max(i['sigmas']):.1f}", font_size=22),
-            label(r"four relative prices to find, \\ four markets to clear \ (Walras clears the fifth)", font_size=22,
+            flush(r"four relative prices to find, \\ four markets to clear \ (Walras clears the fifth)", font_size=22,
                   color=E.ACCENT),
             label(r"prices, \ fish = 1:", font_size=22, color=CC),
             label(r" \quad ".join(rf"{g} {p:.2f}" for g, p in zip(goods[1:], i["p"][1:])), font_size=21, color=CC),
@@ -78,14 +78,14 @@ class Compute(VoiceoverScene):
         side = VGroup(
             label(r"the auctioneer: \ small steps toward excess demand", font_size=22, color=AUCT),
             label(rf"{i['auctioneer_steps']} steps to within a millionth", font_size=22, color=AUCT),
-            label(r"Newton's method: \ use how excess demand \\ changes with every price, \ and jump", font_size=22,
+            flush(r"Newton's method: \ use how excess demand \\ changes with every price, \ and jump", font_size=22,
                   color=NEWTON),
-            label(rf"{i['newton_iterations']} steps to within $10^{{-13}}$: \\ near the answer the error squares "
+            flush(rf"{i['newton_iterations']} steps to within $10^{{-13}}$: \\ near the answer the error squares "
                   r"each step",
                   font_size=22, color=NEWTON),
-            label(r"fast, \ but it can fail from a bad start; \\ Scarf's walk always arrives", font_size=21,
+            flush(r"fast, \ but it can fail from a bad start; \\ Scarf's walk always arrives", font_size=21,
                   color=GREY_A),
-            label(r"models with thousands of markets \\ are solved by refined Newton methods", font_size=21,
+            flush(r"models with thousands of markets \\ are solved by refined Newton methods", font_size=21,
                   color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.4)
         tag = agora_tag(corner=DR, font_size=15)

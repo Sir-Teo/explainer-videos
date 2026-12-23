@@ -74,11 +74,11 @@ class Hook(VoiceoverScene):
                             label(rf"{100 * v:+.1f}".replace("-", "{-}") if i else rf"{100 * v:.1f}\%",
                                   font_size=17, color=WHITE).next_to(r, UP if v >= 0 else DOWN, buff=0.06)))
         side = VGroup(
-            label(rf"the Island: \ {TRUTH['roads']['n']} road projects, \\ audits and meetings \\ drawn at random",
+            flush(rf"the Island: \ {TRUTH['roads']['n']} road projects, \\ audits and meetings \\ drawn at random",
                   font_size=18, color=WHITE),
-            label(rf"audits: \ {100 * R['audit']:+.1f} points \\ (s.e. {100 * R['audit_se']:.1f})".replace("-", "{-}"),
+            flush(rf"audits: \ {100 * R['audit']:+.1f} points \\ (s.e. {100 * R['audit_se']:.1f})".replace("-", "{-}"),
                   font_size=18, color=AUDIT),
-            label(rf"meetings: \ {100 * R['meetings']:+.1f} \\ (s.e. {100 * R['meetings_se']:.1f})".replace("-", "{-}"),
+            flush(rf"meetings: \ {100 * R['meetings']:+.1f} \\ (s.e. {100 * R['meetings_se']:.1f})".replace("-", "{-}"),
                   font_size=18, color=VOTER),
             label(r"planted: \ $-$8 and $-$1", font_size=18, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.35)

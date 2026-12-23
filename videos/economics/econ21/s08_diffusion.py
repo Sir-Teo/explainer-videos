@@ -56,7 +56,7 @@ class Diffusion(VoiceoverScene):
             label(rf"{t['n']} countries \ (PWT's ctfp)", font_size=20, color=GREY_A),
             label(rf"10th percentile: \ {t['p10']:.2f}", font_size=21, color=WEDGE),
             label(rf"90th percentile: \ {t['p90']:.2f}", font_size=21, color=OUTPUT),
-            label(rf"a ratio of {t['ratio_90_10']:.1f}, \\ in the efficiency of use alone", font_size=21,
+            flush(rf"a ratio of {t['ratio_90_10']:.1f}, \\ in the efficiency of use alone", font_size=21,
                   color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.35)
         src = data_tag(r"Penn World Table 11.0 \ (ctfp, \ current PPPs); \ countries of a million people or more",

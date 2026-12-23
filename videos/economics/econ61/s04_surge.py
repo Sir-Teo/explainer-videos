@@ -42,7 +42,7 @@ class Surge(VoiceoverScene):
             label(rf"the fare that clears the market: \ {m_star:.1f} times normal", font_size=19, color=WHITE),
             label(rf"rides at that fare: \ {sup(m_star):.0f} a minute, \ against {sup(1.0):.0f}", font_size=19,
                   color=GAIN),
-            label(r"the app's multiplier runs higher at first: \\ drivers take minutes to arrive", font_size=18,
+            flush(r"the app's multiplier runs higher at first: \\ drivers take minutes to arrive", font_size=18,
                   color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.35)
         if side.width > 6.0:
@@ -96,9 +96,9 @@ class Surge(VoiceoverScene):
             label(r"green: \ consumer surplus at the normal fare, \ \$15", font_size=19, color=GAIN),
             label(rf"the Island: \ \${S['cs_per_dollar']:.2f} of surplus per dollar spent", font_size=21,
                   color=GAIN),
-            label(r"Cohen et al. \ (2016), \ UberX in four cities: \ about \$1.60 per dollar; \\ elasticities "
+            flush(r"Cohen et al. \ (2016), \ UberX in four cities: \ about \$1.60 per dollar; \\ elasticities "
                   r"mostly between {-}0.4 and {-}0.6", font_size=18, color=GREY_A),
-            label(r"identification: \ the surge's rounding thresholds, \ a regression discontinuity; \\ two of the "
+            flush(r"identification: \ the surge's rounding thresholds, \ a regression discontinuity; \\ two of the "
                   r"authors worked for the company", font_size=17, color=HOLD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.28).to_edge(RIGHT, buff=0.35)
         if side.width > 6.0:

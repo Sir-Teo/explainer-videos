@@ -68,11 +68,11 @@ class PlayIt(VoiceoverScene):
         m2 = VGroup(DashedLine(a.c2p(b2, 0), a.c2p(b2, p["profit_second"]), color=SECOND, stroke_width=2),
                     Dot(a.c2p(b2, p["profit_second"]), color=SECOND, radius=0.07))
         side = VGroup(
-            label(r"the rivals play the theory's equilibrium: \\ in A they bid three quarters of their values, \\ "
+            flush(r"the rivals play the theory's equilibrium: \\ in A they bid three quarters of their values, \\ "
                   r"in B their values", font_size=19, color=GREY_A),
             label(rf"sale A's best bid: \ {b1:.1f}", font_size=24, color=FIRST),
             label(rf"sale B's best bid: \ {b2:.0f}, \ your value", font_size=24, color=SECOND),
-            label(rf"either way you win {p['p_win'] * 100:.0f}\% of the time, \\ and expect "
+            flush(rf"either way you win {p['p_win'] * 100:.0f}\% of the time, \\ and expect "
                   rf"{p['profit_first']:.1f} shells of profit", font_size=21, color=E.ACCENT),
             label(r"the same number twice: \ chapter five", font_size=19, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.35)

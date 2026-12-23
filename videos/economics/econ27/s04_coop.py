@@ -52,9 +52,9 @@ class Coop(VoiceoverScene):
             label(r"want to go out", font_size=20, color=SPEND),
             label(r"willing to sit", font_size=20, color=SAVE),
             label(r"evenings: \ the shorter queue", font_size=21, color=OUTPUT),
-            label(r"left: \ too few coupons, \\ everyone hoards: \ a recession", font_size=20, color=PRICE),
-            label(r"right: \ too many, \\ nobody will sit: \ excess demand", font_size=20, color=HOLD),
-            label(rf"best near {c['best']:.0f} a couple: \\ {c['best_evenings']:.2f} evenings", font_size=20,
+            flush(r"left: \ too few coupons, \\ everyone hoards: \ a recession", font_size=20, color=PRICE),
+            flush(r"right: \ too many, \\ nobody will sit: \ excess demand", font_size=20, color=HOLD),
+            flush(rf"best near {c['best']:.0f} a couple: \\ {c['best_evenings']:.2f} evenings", font_size=20,
                   color=OUTPUT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.35)
         tag = island_tag(corner=DR, font_size=14)

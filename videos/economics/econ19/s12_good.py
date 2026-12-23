@@ -32,7 +32,7 @@ class Good(VoiceoverScene):
             label(rf"British men born in the 1760s: \ {uk['1760']:.1f} cm", font_size=20, color=UK),
             label(rf"born in the 1850s: \ {uk['1850']:.1f} cm", font_size=20, color=DEATH),
             label(rf"born in the 1960s: \ {uk['1960']:.1f} cm", font_size=20, color=GDP),
-            label(r"height records childhood \\ nutrition and disease: \\ a measure income misses", font_size=19,
+            flush(r"height records childhood \\ nutrition and disease: \\ a measure income misses", font_size=19,
                   color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3)
         for r in rows:

@@ -35,7 +35,7 @@ class RM(VoiceoverScene):
                   color=LEIS),
             label(rf"business fare \${L['p_hi']:.0f}: \ about {L['mean_hi']:.0f} buyers, \ late, \ uncertain",
                   font_size=19, color=BUS),
-            label(r"keep the $y$-th seat back if it would sell at the high fare \\ with probability above "
+            flush(r"keep the $y$-th seat back if it would sell at the high fare \\ with probability above "
                   r"$p_L/p_H$:", font_size=18, color=WHITE),
             MathTex(r"p_H \, P(D_H \ge y) \;\ge\; p_L \iff P(D_H \ge y) \ge \frac{p_L}{p_H}", font_size=28,
                     color=E.ACCENT),
@@ -138,7 +138,7 @@ class RM(VoiceoverScene):
         side = VGroup(
             label(r"each ticket-holder shows up with probability 0.9", font_size=20, color=GREY_A),
             label(r"a fare of \$200; \ bumping a passenger costs \$600", font_size=20, color=GREY_A),
-            label(r"sell one more ticket while \\ fare $\times$ 0.9 \ $>$ \ \$600 $\times$ P(it bumps someone)",
+            flush(r"sell one more ticket while \\ fare $\times$ 0.9 \ $>$ \ \$600 $\times$ P(it bumps someone)",
                   font_size=20, color=WHITE),
             label(rf"best: \ {O['best']} tickets, \ \${O['value_best']:,.0f} \ against \${O['value_no']:,.0f}"
                   .replace(",", "{,}"), font_size=21, color=OPT),

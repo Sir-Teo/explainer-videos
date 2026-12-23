@@ -44,11 +44,11 @@ class Adaptive(VoiceoverScene):
         l2 = path(ax, ys[1:], f2["forecast"], color=SURPRISE, width=2, smooth=False)
         side = VGroup(
             label(r"red: \ what happened", font_size=19, color=INFL),
-            label(rf"last year's rule: \\ typical error {f1['rmse']:.1f} points", font_size=19, color=EXPECT),
-            label(rf"a slow average ($\lambda = 0.2$): \\ {f2['rmse']:.1f} points", font_size=19, color=SURPRISE),
-            label(rf"1966--80: \ too low, \ by {A['mean_err_70s']:.1f} a year; \\ 1981--86: \ too high, \ by "
+            flush(rf"last year's rule: \\ typical error {f1['rmse']:.1f} points", font_size=19, color=EXPECT),
+            flush(rf"a slow average ($\lambda = 0.2$): \\ {f2['rmse']:.1f} points", font_size=19, color=SURPRISE),
+            flush(rf"1966--80: \ too low, \ by {A['mean_err_70s']:.1f} a year; \\ 1981--86: \ too high, \ by "
                   rf"{-A['mean_err_80s']:.1f}", font_size=19, color=HOLD),
-            label(r"errors that run in one direction \\ for years: \ a rule nobody \\ would keep using", font_size=19,
+            flush(r"errors that run in one direction \\ for years: \ a rule nobody \\ would keep using", font_size=19,
                   color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.3)
         tag = data_tag(r"BLS: \ the CPI, \ annual averages, \ via FRED", corner=DR, font_size=12)

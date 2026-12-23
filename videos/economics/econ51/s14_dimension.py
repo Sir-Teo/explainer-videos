@@ -55,9 +55,9 @@ class Dimension(VoiceoverScene):
         ten = path(ax, d, np.log10(D["tensor5"]), TENSOR, 2.8, smooth=False)
         smo = path(ax, d, np.log10(D["smolyak2"]), SMOL, 2.8, smooth=False)
         side = VGroup(
-            label(r"grey: \ every combination \\ of 5 points", font_size=18, color=TENSOR),
-            label(r"purple: \ Smolyak's \\ sparse grid, \ level 2", font_size=18, color=SMOL),
-            label(rf"20 parts: \\ {_big(D['tensor5'][-1])} \ against \ {_big(D['smolyak2'][-1])}", font_size=18,
+            flush(r"grey: \ every combination \\ of 5 points", font_size=18, color=TENSOR),
+            flush(r"purple: \ Smolyak's \\ sparse grid, \ level 2", font_size=18, color=SMOL),
+            flush(rf"20 parts: \\ {_big(D['tensor5'][-1])} \ against \ {_big(D['smolyak2'][-1])}", font_size=18,
                   color=WHITE),
             label(r"exponential \ against \ polynomial", font_size=18, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.35)
@@ -96,10 +96,10 @@ class Dimension(VoiceoverScene):
         ds = VGroup(*[dot(ax, np.log10(r["points"]), np.log10(r["rms"]), SMOL, 0.08) for r in sm])
         dt = VGroup(*[dot(ax, np.log10(r["points"]), np.log10(r["rms"]), TENSOR, 0.08) for r in tn])
         side = VGroup(
-            label(rf"a smooth function \\ of {D['d']} variables, \\ $e^{{-|x|^2/2}}$", font_size=18, color=WHITE),
-            label(r"purple: \ Smolyak, \\ levels 1 to 4", font_size=18, color=SMOL),
+            flush(rf"a smooth function \\ of {D['d']} variables, \\ $e^{{-|x|^2/2}}$", font_size=18, color=WHITE),
+            flush(r"purple: \ Smolyak, \\ levels 1 to 4", font_size=18, color=SMOL),
             label(r"grey: \ the full grid", font_size=18, color=TENSOR),
-            label(r"at equal accuracy, \\ Smolyak needs fewer \\ points; \ the saving grows \\ with the "
+            flush(r"at equal accuracy, \\ Smolyak needs fewer \\ points; \ the saving grows \\ with the "
                   r"dimension", font_size=18, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.35)
         foot = label(r"beyond a few dozen dimensions: \ neural networks as the approximation \ (Part 64)",

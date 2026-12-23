@@ -67,7 +67,7 @@ class Functions(WatchScene):
         keys = VGroup(tl, ml).arrange(DOWN, aligned_edge=LEFT, buff=0.25).move_to(RIGHT * 0.6 + UP * 1.6, aligned_edge=LEFT)
         notes = VGroup(
             label(r"Taylor is perfect at 0, \ and worst at the ends", font_size=24, color=GREY_A),
-            label(r"the minimax error \textit{equioscillates}: \\ it touches its maximum $\deg + 2$ times, \ "
+            flush(r"the minimax error \textit{equioscillates}: \\ it touches its maximum $\deg + 2$ times, \ "
                   r"alternating in sign", font_size=24, color=GREY_A),
             label(rf"{r['max_taylor'] / r['max_minimax']:.0f} times smaller, \ for the same five coefficients",
                   font_size=26, color=HEAD),

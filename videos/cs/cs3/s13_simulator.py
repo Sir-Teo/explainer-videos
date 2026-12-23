@@ -160,7 +160,7 @@ class Simulator(WatchScene):
                                                                                          buff=0.25)
         ex.move_to(RIGHT * 0.4 + UP * 0.9, aligned_edge=LEFT)
         txt = VGroup(label(r"each rule is chapter five's construction", font_size=24, color=HEAD),
-                     label(r"the rewritten circuit is simulated again, \\ and must still match the specification",
+                     flush(r"the rewritten circuit is simulated again, \\ and must still match the specification",
                            font_size=24, color=YES)).arrange(DOWN, aligned_edge=LEFT, buff=0.25).next_to(ex, DOWN,
                                                                                                     buff=0.5)
         txt.align_to(ex, LEFT)

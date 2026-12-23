@@ -115,7 +115,7 @@ class Practice(VoiceoverScene):
                   color="#7BD88F"),
             label(rf"1{{,}}600, \ the trial we ran: \ power {100 * pw['sim_power']['1600']:.0f}\%", font_size=22,
                   color=EXP),
-            label(r"four times the people \\ to see an effect half the size", font_size=23, color=E.ACCENT),
+            flush(r"four times the people \\ to see an effect half the size", font_size=23, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.28).to_edge(RIGHT, buff=0.4).shift(UP * 0.2)
         tag = island_tag(r"simulated: the apprenticeship trial, 400 draws at each size", corner=DR, font_size=13)
         with self.voiceover(

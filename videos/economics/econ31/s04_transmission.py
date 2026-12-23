@@ -83,12 +83,12 @@ class Transmission(VoiceoverScene):
         y10 = path(ax, t, T["y10"], BOND, 3, smooth=False)
         hike = vline(ax, 2022.21, 0, 6, RATE, 2)
         side = VGroup(
-            label(r"pink: \ the federal funds rate \\ (top of its range)", font_size=18, color=RATE),
+            flush(r"pink: \ the federal funds rate \\ (top of its range)", font_size=18, color=RATE),
             label(r"gold: \ the 2-year Treasury yield", font_size=18, color=PRICE),
             label(r"purple: \ the 10-year yield", font_size=18, color=BOND),
-            label(rf"before the first rise, \ March 2022, \\ the 2-year yield was already {T['y2_mar22']:.1f}\%",
+            flush(rf"before the first rise, \ March 2022, \\ the 2-year yield was already {T['y2_mar22']:.1f}\%",
                   font_size=18, color=E.ACCENT),
-            label(r"markets moved on the \\ expected path, \ not the rate", font_size=20, color=WHITE),
+            flush(r"markets moved on the \\ expected path, \ not the rate", font_size=20, color=WHITE),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.34).to_edge(RIGHT, buff=0.3)
         tag = data_tag(r"Federal Reserve Board: \ H.15, \ via FRED", corner=DR, font_size=12)
         with self.voiceover(

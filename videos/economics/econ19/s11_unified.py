@@ -54,7 +54,7 @@ class Unified(VoiceoverScene):
         side = VGroup(
             MathTex(r"\max_e \; \frac{h(e, g)}{\tau + e}, \qquad h = \frac{e + \rho\tau}{e + \rho\tau + g}",
                     font_size=30),
-            label(r"a child costs time $\tau$, \ plus $e$ for schooling;\\ change erodes skills, \ schooling "
+            flush(r"a child costs time $\tau$, \ plus $e$ for schooling;\\ change erodes skills, \ schooling "
                   r"protects them", font_size=18, color=GREY_A),
             MathTex(r"e > 0 \iff g > \hat g = \frac{\rho^2 \tau}{1-\rho}", font_size=32, color=E.ACCENT),
             label(rf"here $\tau = {tau}$, \ $\rho = {rho}$: \ $\hat g = {gh:.3f}$", font_size=20, color=EDU),

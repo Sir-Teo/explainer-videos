@@ -43,14 +43,14 @@ class Shannon(WatchScene):
         ml = label(r"rate $\tfrac12$ works up to $p \approx 0.11$", font_size=17, color=HEAD).next_to(mark, UR,
                                                                                                   buff=0.08)
         lines = VGroup(
-            label(r"\textbf{Shannon} \ (1948): \ for every rate $R < C$ there are codes \\ whose error probability "
+            flush(r"\textbf{Shannon} \ (1948): \ for every rate $R < C$ there are codes \\ whose error probability "
                   r"goes to \textbf{zero} as the length grows", font_size=21, color=YES),
             label(r"and for $R > C$, \ the error stays bounded away from zero", font_size=21, color=NO),
-            label(r"noise costs a \textbf{fixed fraction} of the rate, \ not all of it: \\ at $p = 0.1$, \ 53\% "
+            flush(r"noise costs a \textbf{fixed fraction} of the rate, \ not all of it: \\ at $p = 0.1$, \ 53\% "
                   r"of the channel still carries data, \ reliably", font_size=21, color=WHITE),
-            label(r"$H(p)$ is the entropy of the noise \ (Part 21, \ and \textit{AI, Built} 1): \\ the channel "
+            flush(r"$H(p)$ is the entropy of the noise \ (Part 21, \ and \textit{AI, Built} 1): \\ the channel "
                   r"spends that much on uncertainty", font_size=21, color=DATA),
-            label(r"repetition at $p = 0.1$ fell to rate 4\% for one error in six million; \\ Shannon promises 53\% "
+            flush(r"repetition at $p = 0.1$ fell to rate 4\% for one error in six million; \\ Shannon promises 53\% "
                   r"with error as small as you like", font_size=21, color=HEAD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).next_to(ax, RIGHT, buff=0.7).align_to(ax, UP)
         fit_right(lines)
@@ -98,14 +98,14 @@ class Shannon(WatchScene):
         keys.arrange(DOWN, aligned_edge=LEFT, buff=0.1).move_to(ax.c2p(12, 0.53))
         r0, r1 = s["rows"][0], s["rows"][-1]
         lines = VGroup(
-            label(r"random $[n, n/2]$ linear codes; \ maximum-likelihood \\ decoding by a table of coset leaders",
+            flush(r"random $[n, n/2]$ linear codes; \ maximum-likelihood \\ decoding by a table of coset leaders",
                   font_size=21, color=WHITE),
-            label(rf"below capacity: \ the error \textbf{{falls}} with length \\ ({r0['0.05'] * 100:.0f}\% at $n$ = 8, "
+            flush(rf"below capacity: \ the error \textbf{{falls}} with length \\ ({r0['0.05'] * 100:.0f}\% at $n$ = 8, "
                   rf"\ {r1['0.05'] * 100:.0f}\% at $n$ = 28)", font_size=21, color=YES),
-            label(rf"above capacity: \ it \textbf{{rises}} \\ ({r0['0.15'] * 100:.0f}\% to {r1['0.15'] * 100:.0f}\%)",
+            flush(rf"above capacity: \ it \textbf{{rises}} \\ ({r0['0.15'] * 100:.0f}\% to {r1['0.15'] * 100:.0f}\%)",
                   font_size=21, color=NO),
             label(r"at capacity: \ roughly flat", font_size=21, color=HEAD),
-            label(r"the catch: \ decoding a random code takes \\ a table of size $2^{n-k}$: \ hopeless for $n$ = 1000",
+            flush(r"the catch: \ decoding a random code takes \\ a table of size $2^{n-k}$: \ hopeless for $n$ = 1000",
                   font_size=21, color=LAM),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).next_to(ax, RIGHT, buff=0.7).align_to(ax, UP)
         fit_right(lines)

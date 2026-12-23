@@ -42,14 +42,14 @@ class Diagram(VoiceoverScene):
         mcl = label(r"marginal cost: \ the cost of the marginal buyer", font_size=15, color=MC).next_to(
             a.c2p(0.62, 230), DOWN, buff=0.2)
         side = VGroup(
-            label(r"Liran Einav and Amy Finkelstein: \\ selection is a cost curve that slopes", font_size=21),
-            label(r"the first to buy at a high price \\ are those who expect to need it most: \\ so average cost "
+            flush(r"Liran Einav and Amy Finkelstein: \\ selection is a cost curve that slopes", font_size=21),
+            flush(r"the first to buy at a high price \\ are those who expect to need it most: \\ so average cost "
                   r"falls as more buy", font_size=21, color=AC),
-            label(r"marginal cost: \ the cost of the last buyer \\ to join, \ below the average", font_size=21,
+            flush(r"marginal cost: \ the cost of the last buyer \\ to join, \ below the average", font_size=21,
                   color=MC),
-            label(r"competitive insurers price at average cost: \\ C, \ where demand meets average cost", font_size=21,
+            flush(r"competitive insurers price at average cost: \\ C, \ where demand meets average cost", font_size=21,
                   color=EQ),
-            label(r"efficiency needs price at marginal cost: \\ E; \ the shaded triangle is the waste", font_size=21,
+            flush(r"efficiency needs price at marginal cost: \\ E; \ the shaded triangle is the waste", font_size=21,
                   color=LOSS),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.28).to_edge(RIGHT, buff=0.3)
         Ds = np.linspace(e["D_eq"], e["D_eff"], 40)
@@ -95,13 +95,13 @@ class Diagram(VoiceoverScene):
         C = Dot(a.c2p(e["D_eq"], e["p_eq"]), radius=0.09, color=EQ)
         E_ = Dot(a.c2p(e["D_eff"], e["p_eff"]), radius=0.09, color=LOSS)
         side = VGroup(
-            label(rf"Alcoa: \ the extra premium for its generous plan \\ varied across the company's divisions, \\ "
+            flush(rf"Alcoa: \ the extra premium for its generous plan \\ varied across the company's divisions, \\ "
                   rf"from \${p['price_range'][0]} to \${p['price_range'][1]}", font_size=20),
-            label(rf"demand: \ ${p['demand'][0]:.3f} {p['demand'][1]:.5f}\,p$ \\ cost: \ ${p['cost'][0]:.1f} + "
+            flush(rf"demand: \ ${p['demand'][0]:.3f} {p['demand'][1]:.5f}\,p$ \\ cost: \ ${p['cost'][0]:.1f} + "
                   rf"{p['cost'][1]:.3f}\,p$ \ (they estimated both)", font_size=20, color=AC),
-            label(rf"C: \ \${e['p_eq']:.0f}; \ E: \ \${e['p_eff']:.0f}; \\ {100 * e['share_drop']:.0f} points fewer buy "
+            flush(rf"C: \ \${e['p_eq']:.0f}; \ E: \ \${e['p_eff']:.0f}; \\ {100 * e['share_drop']:.0f} points fewer buy "
                   r"than should", font_size=21, color=EQ),
-            label(rf"the triangle: \ \${e['loss']:.2f} a year per employee \\ (the paper: \${p['loss']:.2f}), \ about "
+            flush(rf"the triangle: \ \${e['loss']:.2f} a year per employee \\ (the paper: \${p['loss']:.2f}), \ about "
                   rf"{100 * p['loss_share_surplus']:.0f}\% of what's at stake", font_size=21, color=LOSS),
             label(r"adverse selection is real, \ and its cost is small", font_size=22, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.28).to_edge(RIGHT, buff=0.3)

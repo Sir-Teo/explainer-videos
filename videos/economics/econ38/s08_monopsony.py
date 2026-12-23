@@ -25,12 +25,12 @@ class Monopsony(VoiceoverScene):
         drop = DashedLine(ax.ax.c2p(P["L_m"], P["mrpl_m"]), ax.ax.c2p(P["L_m"], P["w_m"]), color=E.ACCENT,
                           stroke_width=2.5)
         side = VGroup(
-            label(r"teal: \ workers willing \\ to come at each wage", font_size=17, color=SUPPLY),
-            label(r"violet: \ the cost of one more, \\ who raises everyone's pay", font_size=17, color=MCL),
-            label(r"red: \ what one more \\ worker adds", font_size=17, color=DEMAND),
-            label(rf"the firm pays \${P['w_m']:.2f}, \ hires {P['L_m']:.0f}; \\ competition: \ \${P['w_c']:.2f}, "
+            flush(r"teal: \ workers willing \\ to come at each wage", font_size=17, color=SUPPLY),
+            flush(r"violet: \ the cost of one more, \\ who raises everyone's pay", font_size=17, color=MCL),
+            flush(r"red: \ what one more \\ worker adds", font_size=17, color=DEMAND),
+            flush(rf"the firm pays \${P['w_m']:.2f}, \ hires {P['L_m']:.0f}; \\ competition: \ \${P['w_c']:.2f}, "
                   rf"\ {P['L_c']:.0f}", font_size=17, color=E.ACCENT),
-            label(rf"markdown: \ {100 * P['markdown']:.0f}\% below \\ what the worker adds", font_size=17,
+            flush(rf"markdown: \ {100 * P['markdown']:.0f}\% below \\ what the worker adds", font_size=17,
                   color=WHITE),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.35)
         tag = island_tag(corner=DR, font_size=14)
@@ -68,10 +68,10 @@ class Monopsony(VoiceoverScene):
         vm, vc = vline(ax, P["w_m"], 80, 230, MCL), vline(ax, P["w_c"], 80, 230, WHITE)
         side = VGroup(
             label(rf"up to \${P['w_m']:.2f}: \ no effect", font_size=18, color=GREY_A),
-            label(rf"\${P['w_m']:.2f} to \${P['w_c']:.2f}: \\ a higher minimum \\ means more jobs", font_size=18,
+            flush(rf"\${P['w_m']:.2f} to \${P['w_c']:.2f}: \\ a higher minimum \\ means more jobs", font_size=18,
                   color=WAGE),
-            label(rf"above \${P['w_c']:.2f}: \\ the textbook's losses", font_size=18, color=LOSS),
-            label(r"how much power firms have: \\ about 800 estimates, \\ by method and country", font_size=17,
+            flush(rf"above \${P['w_c']:.2f}: \\ the textbook's losses", font_size=18, color=LOSS),
+            flush(r"how much power firms have: \\ about 800 estimates, \\ by method and country", font_size=17,
                   color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.4)
         tag = published_tag(tables.SS_2021.tag + r"; \ the Island", corner=DR, font_size=12)

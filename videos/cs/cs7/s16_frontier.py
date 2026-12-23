@@ -64,12 +64,12 @@ class Frontier(WatchScene):
         ppml = label(rf"growing context tables, max $h=64$ (PPM): \ {top:.1f}\%", font_size=20, color=HEAD).next_to(
             ax.c2p(3, top), UP, buff=0.1).align_to(ax.c2p(3, top), RIGHT)
         side = VGroup(
-            label('table payload estimates exclude history, \\\\ validity and implementation overhead',
+            flush('table payload estimates exclude history, \\\\ validity and implementation overhead',
                   font_size=20, color=GREY_A),
             label(rf"the Job: \ {100 * (1 - two):.1f}\% wrong $\to$ {100 * (1 - tage[2]['accuracy']):.1f}\% "
                   rf"$\to$ {100 - top:.1f}\%", font_size=20, color=COST),
-            label('this tested perceptron plateaus; \\\\ size alone does not establish its cause', font_size=20, color=FUNC),
-            label('one trace, online training; \\\\ compare algorithms, not an absolute ceiling', font_size=18, color=GREY_B),
+            flush('this tested perceptron plateaus; \\\\ size alone does not establish its cause', font_size=20, color=FUNC),
+            flush('one trace, online training; \\\\ compare algorithms, not an absolute ceiling', font_size=18, color=GREY_B),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.3).shift(DOWN * 0.2)
         with self.voiceover(
             "What do these experiments establish? This is an empirical comparison on one trace, not a prediction "
@@ -123,10 +123,10 @@ class Frontier(WatchScene):
             lines[0], UP, buff=0.05),
             label(rf"TAGE, \ nominal 9 KiB: \ {tage:.1f}\%", font_size=18, color=YES).next_to(lines[1], UP, buff=0.05))
         side = VGroup(
-            label(r"long histories see sharper patterns \\ but must learn each context from scratch", font_size=20,
+            flush(r"long histories see sharper patterns \\ but must learn each context from scratch", font_size=20,
                   color=GREY_A),
-            label('PPM-style backoff among configured lengths, \\\\ up to 64 outcomes; context tables may grow', font_size=20, color=HEAD),
-            label('probabilistic prediction relates to code length; \\\\ entropy is not directly an accuracy ceiling', font_size=20, color=YES),
+            flush('PPM-style backoff among configured lengths, \\\\ up to 64 outcomes; context tables may grow', font_size=20, color=HEAD),
+            flush('probabilistic prediction relates to code length; \\\\ entropy is not directly an accuracy ceiling', font_size=20, color=YES),
             label(rf"{fmt(d['ppm']['contexts'])} contexts stored, \ no aliasing", font_size=18, color=GREY_B),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.3).shift(DOWN * 0.1)
         with self.voiceover(

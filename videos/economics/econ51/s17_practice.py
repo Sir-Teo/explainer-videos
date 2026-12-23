@@ -86,9 +86,9 @@ class Practice(VoiceoverScene):
         line = path(ax, t, v, VALUE, 2.4, smooth=False)
         rate = path(ax, [t[0], t[-1]], [v[0], v[0] + (t[-1] - t[0]) * np.log10(2) / 2], GREY_B, 1.4)
         rate = DashedVMobject(rate, num_dashes=30)
-        cap = VGroup(label(r"the largest \\ microprocessor", font_size=16, color=VALUE),
-                     label(r"dashed: \ doubling \\ every two years", font_size=16, color=GREY_B),
-                     label(rf"fitted: \ every \\ {F['doubling_years']:.1f} years", font_size=16, color=WHITE)).arrange(
+        cap = VGroup(flush(r"the largest \\ microprocessor", font_size=16, color=VALUE),
+                     flush(r"dashed: \ doubling \\ every two years", font_size=16, color=GREY_B),
+                     flush(rf"fitted: \ every \\ {F['doubling_years']:.1f} years", font_size=16, color=WHITE)).arrange(
             DOWN, aligned_edge=LEFT, buff=0.22).next_to(ax, RIGHT, buff=0.45)
         tag = published_tag(r"Moore (1965, 1975); \ Rupp (2022), \ via Our World in Data", corner=DR, font_size=11)
         with self.voiceover(

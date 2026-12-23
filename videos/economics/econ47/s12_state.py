@@ -55,10 +55,10 @@ class State(VoiceoverScene):
         pts = VGroup(*[dot(ax, x, min(y, 45), AUDIT, 0.045) for x, y in zip(T["x"], T["y"]) if 2.8 <= x <= 5.3])
         fit = seg(ax, 2.9, T["intercept"] + T["slope"] * 2.9, 5.2, T["intercept"] + T["slope"] * 5.2, E.ACCENT, 2.6)
         side = VGroup(
-            label(rf"{T['n']} countries, \\ latest year", font_size=18, color=WHITE),
-            label(rf"poorest quarter: \\ median {T['median_poorest']:.0f}\% of GDP", font_size=18, color=AUDIT),
-            label(rf"richest quarter: \\ median {T['median_richest']:.0f}\%", font_size=18, color=GAIN),
-            label(r"central government only: \\ social contributions \\ and local taxes \\ are left out",
+            flush(rf"{T['n']} countries, \\ latest year", font_size=18, color=WHITE),
+            flush(rf"poorest quarter: \\ median {T['median_poorest']:.0f}\% of GDP", font_size=18, color=AUDIT),
+            flush(rf"richest quarter: \\ median {T['median_richest']:.0f}\%", font_size=18, color=GAIN),
+            flush(r"central government only: \\ social contributions \\ and local taxes \\ are left out",
                   font_size=17, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.3)
         tag = data_tag(r"World Bank, \ WDI: \ GC.TAX.TOTL.GD.ZS, \ NY.GDP.PCAP.PP.KD", corner=DL, font_size=12)
@@ -115,13 +115,13 @@ class State(VoiceoverScene):
     def growth(self):
         T = tables.FRANCHISE_47.data
         rows = VGroup(
-            label(r"Acemoglu, \ Naidu, \ Restrepo \\ and Robinson, \ 2019: \\ 175 countries, \ 1960--2010",
+            flush(r"Acemoglu, \ Naidu, \ Restrepo \\ and Robinson, \ 2019: \\ 175 countries, \ 1960--2010",
                   font_size=19, color=WHITE),
-            label(r"compare countries that \\ democratize with similar \\ ones that do not, \ allowing \\ for "
+            flush(r"compare countries that \\ democratize with similar \\ ones that do not, \ allowing \\ for "
                   r"the slump that \\ often comes first", font_size=19, color=GREY_A),
-            label(rf"GDP per head about \\ {T['growth']}\% higher {T['years']} years \\ after a democratization",
+            flush(rf"GDP per head about \\ {T['growth']}\% higher {T['years']} years \\ after a democratization",
                   font_size=21, color=DEM),
-            label(r"through investment, \\ schooling, \ public goods, \\ reforms \ and less unrest", font_size=19,
+            flush(r"through investment, \\ schooling, \ public goods, \\ reforms \ and less unrest", font_size=19,
                   color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.4)
         head = label(r"democracy does cause growth", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)

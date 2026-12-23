@@ -33,12 +33,12 @@ class Frontier(VoiceoverScene):
         head = label(r"inflation of the poorest fifth \ minus \ the richest fifth, \ 2004--2015", font_size=24,
                      color=E.ACCENT).next_to(ax, UP, buff=0.15)
         side = VGroup(
-            label(r"Jaravel (2019): \ scanner data, \\ barcode by barcode, \ priced \\ for each household's own "
+            flush(r"Jaravel (2019): \ scanner data, \\ barcode by barcode, \ priced \\ for each household's own "
                   r"basket", font_size=22),
-            label(rf"over twelve years, \ {j['retail_gap'][0]:.2f} a year \\ is about "
+            flush(rf"over twelve years, \ {j['retail_gap'][0]:.2f} a year \\ is about "
                   rf"{100 * ((1 + j['retail_gap'][0] / 100) ** 12 - 1):.0f}\% of purchasing power", font_size=22,
                   color=COCO),
-            label(r"why? \ new products are aimed \\ at the growing market of the \\ better-off, \ and competition "
+            flush(r"why? \ new products are aimed \\ at the growing market of the \\ better-off, \ and competition "
                   r"there \\ holds prices down", font_size=22, color=GIFF),
             label(rf"his calibration: \ over {100 * j['share_explained']:.0f}\% of the gap", font_size=21,
                   color=GREY_A),
@@ -86,12 +86,12 @@ class Frontier(VoiceoverScene):
         ex = f["example"]
         dot = Dot(a.c2p(0.95, ex), radius=0.09, color=WHITE)
         side = VGroup(
-            label(r"Feenstra (1994): \ with CES tastes, \\ new goods lower the true index by", font_size=23),
+            flush(r"Feenstra (1994): \ with CES tastes, \\ new goods lower the true index by", font_size=23),
             MathTex(r"\Big(\frac{\lambda_1}{\lambda_0}\Big)^{1/(\sigma - 1)}", font_size=40, color=E.ACCENT),
-            label(rf"5\% of spending on new goods, \ $\sigma = 4$: \\ the cost of living {100 * (1 - ex):.1f}\% lower",
+            flush(rf"5\% of spending on new goods, \ $\sigma = 4$: \\ the cost of living {100 * (1 - ex):.1f}\% lower",
                   font_size=22, color=WHITE),
-            label(r"the less a new good resembles the old, \\ the more it's worth", font_size=22, color=GREY_A),
-            label(r"Redding and Weinstein (2020): \ when tastes \\ for particular goods shift too, \ the usual \\ "
+            flush(r"the less a new good resembles the old, \\ the more it's worth", font_size=22, color=GREY_A),
+            flush(r"Redding and Weinstein (2020): \ when tastes \\ for particular goods shift too, \ the usual \\ "
                   r"index is biased up", font_size=22, color=HICKS),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.4)
         tag = agora_tag(r"computed: agora.demand.feenstra", corner=DR, font_size=13)

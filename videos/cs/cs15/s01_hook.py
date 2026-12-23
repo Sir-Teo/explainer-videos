@@ -23,8 +23,8 @@ class Hook(WatchScene):
                        "    if fst p = w", "    then (w, snd p + 1) :: rest", "    else p :: bump w rest", color=CODE, size=32)
         src.next_to(head, DOWN, buff=0.45).to_edge(LEFT, buff=0.6)
         notes = VGroup(
-            label(r"every \texttt{::} \\ a new cell", font_size=40, color=HEAD),
-            label(r"nothing \\ ever frees one", font_size=40, color=NO),
+            flush(r"every \texttt{::} \\ a new cell", font_size=40, color=HEAD),
+            flush(r"nothing \\ ever frees one", font_size=40, color=NO),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.7).next_to(src, RIGHT, buff=0.9)
         stats = VGroup(*[
             VGroup(label(n, font_size=84, color=c), label(w, font_size=34, color=GREY_A)).arrange(DOWN, buff=0.35)

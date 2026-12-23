@@ -79,13 +79,13 @@ class Dispersion(VoiceoverScene):
         curve = path(ax, sig, rat, PLANT, 3.0)
         dots_ = VGroup(*[dot(ax, s_, r_, PLANT, 0.07) for s_, r_ in zip(sig, rat)])
         side = VGroup(
-            label(r"when buyers can switch easily, \ sales go to the best plants, \\ and the worst cannot cover "
+            flush(r"when buyers can switch easily, \ sales go to the best plants, \\ and the worst cannot cover "
                   r"their costs", font_size=19, color=WHITE),
             label(rf"easy switching: \ survivors' 90/10 ratio {rat[-1]:.2f}", font_size=20, color=PLANT),
             label(rf"hard switching: \ {rat[0]:.2f}", font_size=20, color=COST),
-            label(r"why laggards survive: \ distance, \ loyalty, \ differentiated products, \\ protection, \ and "
+            flush(r"why laggards survive: \ distance, \ loyalty, \ differentiated products, \\ protection, \ and "
                   r"owners content with less", font_size=19, color=GREY_A),
-            label(r"Syverson's ready-mixed concrete: \ denser markets, \\ less dispersion and higher average "
+            flush(r"Syverson's ready-mixed concrete: \ denser markets, \\ less dispersion and higher average "
                   r"productivity", font_size=19, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.35)
         if side.width > 6.0:

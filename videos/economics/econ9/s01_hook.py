@@ -129,7 +129,7 @@ class Hook(VoiceoverScene):
             label(r"``cheese for seven'' \ (cigarettes)", font_size=25, color=E.ACCENT),
             label(r"``The cigarette became the standard of value.''", font_size=24),
             label(r"posted prices: \ one price, \ nearly, \ across the camp", font_size=23, color=GREY_A),
-            label(r"a transit camp, \ with no board: \\ a tin of salmon varied by two cigarettes in 20 \\ "
+            flush(r"a transit camp, \ with no board: \\ a tin of salmon varied by two cigarettes in 20 \\ "
                   r"from one end of a hut to the other", font_size=22, color=HOLD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.5)
         with self.voiceover(

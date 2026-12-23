@@ -33,11 +33,11 @@ class Prices(VoiceoverScene):
         buy = db[0] - B.e[0]
         side = VGroup(
             label(r"a price: \ 1.5 baskets for a fish", font_size=24),
-            label(r"the budget line through $\omega$, \ slope $-1.5$: \\ everything each can reach by trading at "
+            flush(r"the budget line through $\omega$, \ slope $-1.5$: \\ everything each can reach by trading at "
                   r"that price", font_size=22, color=GREY_A),
             label(rf"Ana's best point: \ she sells {sell:.2f} fish", font_size=23, color=ANA),
             label(rf"Bo's best point: \ he buys {buy:.2f} fish", font_size=23, color=BO),
-            label(rf"too many fish offered, \ too few wanted: \\ excess supply of {sell - buy:.2f} fish; \ "
+            flush(rf"too many fish offered, \ too few wanted: \\ excess supply of {sell - buy:.2f} fish; \ "
                   r"the price of fish is too high", font_size=22, color=HOLD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.45)
         tag = island_tag(corner=DR, font_size=15)
@@ -80,13 +80,13 @@ class Prices(VoiceoverScene):
         ib = box.curve(xs2, X[1] - ge.cd_indifference(b["aB"], ub, X[0] - xs2), color=BO, width=2.2
                        ).set_stroke(opacity=0.7)
         side = VGroup(
-            label(r"turn the price: \ each best point traces \\ an \emph{offer curve}", font_size=23),
+            flush(r"turn the price: \ each best point traces \\ an \emph{offer curve}", font_size=23),
             label(rf"they cross at {b['p']:.3f} baskets a fish:", font_size=24, color=CC),
-            label(rf"Ana sells {b['trade_fish']:.2f} fish \\ for {b['trade_coco']:.2f} baskets, \ "
+            flush(rf"Ana sells {b['trade_fish']:.2f} fish \\ for {b['trade_coco']:.2f} baskets, \ "
                   r"just what Bo wants", font_size=23, color=CC),
-            label(r"a competitive equilibrium: \\ prices at which every market clears", font_size=23,
+            flush(r"a competitive equilibrium: \\ prices at which every market clears", font_size=23,
                   color=E.ACCENT),
-            label(r"both curves touch the line, \ so they touch each other: \\ the equilibrium is on the contract "
+            flush(r"both curves touch the line, \ so they touch each other: \\ the equilibrium is on the contract "
                   r"curve", font_size=21, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.45)
         with self.voiceover(
@@ -161,15 +161,15 @@ class Prices(VoiceoverScene):
         v = f["villages"]
         guess = label(r"(yours)", font_size=26, color=E.ACCENT)
         data_col = VGroup(
-            label(rf"oil, 1987--2010: \ Brent $-$ WTI \\ averaged {signed(f['mean_before'])} \$ a barrel",
+            flush(rf"oil, 1987--2010: \ Brent $-$ WTI \\ averaged {signed(f['mean_before'])} \$ a barrel",
                   font_size=24),
-            label(rf"a basket of output costs \\ {f['level_poorest20']:.2f} of America's price \\ in the 20 "
+            flush(rf"a basket of output costs \\ {f['level_poorest20']:.2f} of America's price \\ in the 20 "
                   rf"poorest countries", font_size=24),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.18)
         ag = VGroup(
-            label(rf"fish, \ carried at \${v['cost']:.0f}: \\ \${v['fish'][0]:.2f} and \${v['fish'][1]:.2f}",
+            flush(rf"fish, \ carried at \${v['cost']:.0f}: \\ \${v['fish'][0]:.2f} and \${v['fish'][1]:.2f}",
                   font_size=24, color=E.AGORA),
-            label(rf"haircuts, \ not carried: \\ \${v['haircuts'][0]:.0f} and \${v['haircuts'][1]:.0f}",
+            flush(rf"haircuts, \ not carried: \\ \${v['haircuts'][0]:.0f} and \${v['haircuts'][1]:.0f}",
                   font_size=24, color=E.AGORA),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.18)
         fc = fact_card(fa.statement, columns=((r"your guess", guess), (r"the data", data_col), (r"Agora", ag)),

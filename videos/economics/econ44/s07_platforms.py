@@ -84,10 +84,10 @@ class Platforms(VoiceoverScene):
         l1 = path(ax, al, Pl["p1"], FIRM1, 3.2)
         l2 = path(ax, al, Pl["p2"], FIRM2, 3.2)
         side = VGroup(
-            label(rf"side 1 values side 2 \\ at $\alpha_1$ = {Pl['alpha1']}", font_size=18, color=GREY_A),
-            label(r"gold: \ side 1's price \\ falls as side 1 \\ becomes more valuable", font_size=18, color=FIRM1),
-            label(r"blue: \ side 2 pays \\ more", font_size=18, color=FIRM2),
-            label(r"beyond $\alpha_2$ = 1: \\ side 1 is paid \\ to join", font_size=19, color=E.ACCENT),
+            flush(rf"side 1 values side 2 \\ at $\alpha_1$ = {Pl['alpha1']}", font_size=18, color=GREY_A),
+            flush(r"gold: \ side 1's price \\ falls as side 1 \\ becomes more valuable", font_size=18, color=FIRM1),
+            flush(r"blue: \ side 2 pays \\ more", font_size=18, color=FIRM2),
+            flush(r"beyond $\alpha_2$ = 1: \\ side 1 is paid \\ to join", font_size=19, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.33).to_edge(RIGHT, buff=0.35)
         tag = island_tag(corner=DR, font_size=14)
         with self.voiceover(

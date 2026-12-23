@@ -29,10 +29,10 @@ class Agents(VoiceoverScene):
             for j, pr in enumerate(r["prices"]):
                 dots_.add(dot(ax, k + 1 + (j - 0.5) * 0.25, pr, ALGO if j == 0 else NET, 0.08))
         side = VGroup(
-            label(r"two Q-learning price setters, \\ Part 44's game, \ no communication", font_size=19, color=WHITE),
-            label(rf"profit gain: \ {A['mean_gain']:.2f} on average \\ (0 = competition, \ 1 = monopoly)",
+            flush(r"two Q-learning price setters, \\ Part 44's game, \ no communication", font_size=19, color=WHITE),
+            flush(rf"profit gain: \ {A['mean_gain']:.2f} on average \\ (0 = competition, \ 1 = monopoly)",
                   font_size=19, color=COST),
-            label(r"held up by punishment: \\ undercut, \ and the rival cuts back", font_size=19, color=E.ACCENT),
+            flush(r"held up by punishment: \\ undercut, \ and the rival cuts back", font_size=19, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).to_edge(RIGHT, buff=0.3)
         tag = published_tag(r"Calvano, \ Calzolari, \ Denicolò and Pastorello, \ AER 110(10) (2020); \ the Island: \ "
                             r"agora.learn.pricing\_agents", corner=DL, font_size=12)

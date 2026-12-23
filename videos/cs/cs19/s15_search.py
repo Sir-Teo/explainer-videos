@@ -50,7 +50,7 @@ class Search(WatchScene):
                           mono("Q", 14, BG)).move_to([c0[0] + (c - 3.5) * s, c0[1] + (3.5 - r) * s, 0])
         side = VGroup(
             label(r"place 8 queens so that none attacks another", font_size=22, color=GREY_A),
-            label(r"\textbf{backtracking}: \ one queen per row; \ try each safe column; \\ if none is safe, \ undo "
+            flush(r"\textbf{backtracking}: \ one queen per row; \ try each safe column; \\ if none is safe, \ undo "
                   r"the last choice and try its next column", font_size=21, color=HEAD),
             label(r"a whole subtree is skipped the moment a partial placement fails", font_size=21, color=YES),
             label(r"Nauck \ (1850): \ 92 solutions", font_size=22, color=LAM),
@@ -203,11 +203,11 @@ class Search(WatchScene):
                          widths=[2.6, 1.0, 1.7, 1.4, 1.1], row_h=0.5, font_size=18, mono_cols=(),
                          colors=[[GREY_A, WHITE, NO, YES, LAM]] * 3).to_edge(RIGHT, buff=0.3).shift(UP * 1.2)
         pts = VGroup(
-            label('naive: first solution; DLX: exhaustion or two solutions \\\\ node definitions and stopping rules differ',
+            flush('naive: first solution; DLX: exhaustion or two solutions \\\\ node definitions and stopping rules differ',
                   font_size=19, color=HEAD),
-            label(r"the same engine tiles pentominoes; \\ generalized Sudoku is NP-complete \ (Part 26)",
+            flush(r"the same engine tiles pentominoes; \\ generalized Sudoku is NP-complete \ (Part 26)",
                   font_size=19, color=GREY_A),
-            label(r"branch and bound adds an optimistic estimate, \\ and prunes what cannot win \ (Part 23)",
+            flush(r"branch and bound adds an optimistic estimate, \\ and prunes what cannot win \ (Part 23)",
                   font_size=19, color=LAM),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.22).next_to(tab, DOWN, buff=0.45).align_to(tab, LEFT)
         with self.voiceover(

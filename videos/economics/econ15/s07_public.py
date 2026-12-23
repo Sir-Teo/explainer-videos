@@ -88,13 +88,13 @@ class Public(VoiceoverScene):
         gstar = Dot(a.c2p(lh["g_star"], lh["mc"]), radius=0.09, color=E.ACCENT)
         gnash = Dot(a.c2p(lh["g_nash"], lh["mc"]), radius=0.09, color=OWNERS[0])
         side = VGroup(
-            label(r"four ship-owners, \ each valuing the light \\ (the coloured curves)", font_size=21),
-            label(r"everyone sees every hour: \\ add the values up, \ not across", font_size=21, color=WHITE),
-            label(rf"Samuelson's rule: \ the sum equals the cost \\ at {lh['g_star']:.0f} hours", font_size=21,
+            flush(r"four ship-owners, \ each valuing the light \\ (the coloured curves)", font_size=21),
+            flush(r"everyone sees every hour: \\ add the values up, \ not across", font_size=21, color=WHITE),
+            flush(rf"Samuelson's rule: \ the sum equals the cost \\ at {lh['g_star']:.0f} hours", font_size=21,
                   color=E.ACCENT),
-            label(rf"left to themselves, \ only the keenest pays: \\ {lh['g_nash']:.0f} hours, \ and the rest ride free",
+            flush(rf"left to themselves, \ only the keenest pays: \\ {lh['g_nash']:.0f} hours, \ and the rest ride free",
                   font_size=21, color=OWNERS[0]),
-            label(r"Lindahl's prices: \ charge each their own value's share \\ (40, 30, 20, 10\%), \ and all agree on 9",
+            flush(r"Lindahl's prices: \ charge each their own value's share \\ (40, 30, 20, 10\%), \ and all agree on 9",
                   font_size=21, color=GOOD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.28).to_edge(RIGHT, buff=0.3)
         tag = published_tag(r"Samuelson, REStat 36(4) (1954); \ Lindahl (1919); \ the curves: \ Agora", corner=DR,

@@ -25,14 +25,14 @@ class Schedule(VoiceoverScene):
         mn = M["min"]
         low = dot(ax, np.log10(mn["z_rel"]), mn["Tp"], WHITE, 0.09)
         side = VGroup(
-            label(rf"at the bottom: \ {100 * M['bottom']:.0f}\%: \\ taking back benefits \\ as income rises",
+            flush(rf"at the bottom: \ {100 * M['bottom']:.0f}\%: \\ taking back benefits \\ as income rises",
                   font_size=18, color=RATE),
-            label(rf"lowest, \ {100 * mn['Tp']:.0f}\%, \ near the \\ {100 * mn['F']:.0f}th percentile", font_size=18,
+            flush(rf"lowest, \ {100 * mn['Tp']:.0f}\%, \ near the \\ {100 * mn['F']:.0f}th percentile", font_size=18,
                   color=WHITE),
-            label(rf"rising towards \\ $1/(1 + a e)$ = {100 * M['top']:.0f}\% \\ at the top, \ incomes' \\ "
+            flush(rf"rising towards \\ $1/(1 + a e)$ = {100 * M['top']:.0f}\% \\ at the top, \ incomes' \\ "
                   rf"$a = \alpha/(1 + e)$ = {M['a_income']:.1f}", font_size=18,
                   color=GREY_B),
-            label(r"a U-shape \\ (Diamond 1998)", font_size=19, color=E.ACCENT),
+            flush(r"a U-shape \\ (Diamond 1998)", font_size=19, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.35)
         tag = island_tag(corner=DR, font_size=14)
         with self.voiceover(

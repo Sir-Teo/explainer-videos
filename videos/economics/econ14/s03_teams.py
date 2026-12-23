@@ -31,10 +31,10 @@ class Teams(VoiceoverScene):
                                                                                          buff=0.2)
         n18 = t["n18"]
         side = VGroup(
-            label(r"each household's effort adds to the harvest; \\ the harvest is shared equally", font_size=21),
-            label(r"so each keeps $1/n$ of what its effort adds, \\ and works until that matches the cost", font_size=21,
+            flush(r"each household's effort adds to the harvest; \\ the harvest is shared equally", font_size=21),
+            flush(r"so each keeps $1/n$ of what its effort adds, \\ and works until that matches the cost", font_size=21,
                   color=TEAM),
-            label(rf"18 households: \ each works {n18['e_eq']:.3f} as hard \\ as it would alone", font_size=22,
+            flush(rf"18 households: \ each works {n18['e_eq']:.3f} as hard \\ as it would alone", font_size=22,
                   color=E.ACCENT),
             label(rf"and the village loses {100 * n18['lost']:.0f}\% of what it could have", font_size=22, color=RISK),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.35)

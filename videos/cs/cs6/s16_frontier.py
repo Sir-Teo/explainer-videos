@@ -109,14 +109,14 @@ class Frontier(WatchScene):
         eq = MathTex(r"P(\text{caught in } N) = 1 - (1 - r)^{N}", font_size=27, color=GREY_A).to_edge(RIGHT, buff=0.5
                                                                                                     ).shift(UP * 1.4)
         side = VGroup(
-            label("assumption: \\ independent tests, \\ fixed true rate $r$ \\\\ observed rates are illustrative estimates", font_size=20,
+            flush("assumption: \\ independent tests, \\ fixed true rate $r$ \\\\ observed rates are illustrative estimates", font_size=20,
                   color=HIST),
-            label("uniform independent 32-bit pair: \\ $P=2^{-64}$ \\\\ divisor fixed at $-1$: \\ $P=2^{-32}$", font_size=20, color=NO),
+            flush("uniform independent 32-bit pair: \\ $P=2^{-64}$ \\\\ divisor fixed at $-1$: \\ $P=2^{-32}$", font_size=20, color=NO),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).next_to(eq, DOWN, buff=0.35).align_to(eq, LEFT)
         probe = VGroup(
             label(r"directed boundary test", font_size=21, color=HEAD),
             MathTex(r"(-2^{31})\div(-1)", font_size=28, color=HEAD),
-            label(r"correct wrapped quotient: $-2^{31}$ \\ planted mutant: $0$", font_size=20, color=GREY_A),
+            flush(r"correct wrapped quotient: $-2^{31}$ \\ planted mutant: $0$", font_size=20, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.18).next_to(side, DOWN, buff=0.35).align_to(side, LEFT)
         # Keep the right-hand notes inside the frame in both languages.
         VGroup(eq, side, probe).shift(LEFT * 0.45)
@@ -164,11 +164,11 @@ class Frontier(WatchScene):
                                 loop[(i + 1) % 4].get_right() if i == 2 else loop[(i + 1) % 4].get_bottom(),
                                 buff=0.1, color=GREY_B, stroke_width=3) for i in range(4)])
         facts = VGroup(
-            label(r"coverage: \ which states of the hardware's control logic \\ the tests have reached", font_size=20,
+            flush(r"coverage: \ which states of the hardware's control logic \\ the tests have reached", font_size=20,
                   color=GREY_A),
-            label(r"DifuzzRTL \ (Hur et al., \ 2021): \ register coverage, \\ new bugs in open RISC-V cores", font_size=20,
+            flush(r"DifuzzRTL \ (Hur et al., \ 2021): \ register coverage, \\ new bugs in open RISC-V cores", font_size=20,
                   color=GREY_A),
-            label(r"Cascade \ (Solt, Ceesay-Seitz and Razavi, \ 2024): \\ long programs with entangled control and data "
+            flush(r"Cascade \ (Solt, Ceesay-Seitz and Razavi, \ 2024): \\ long programs with entangled control and data "
                   r"flow; \\ 37 new bugs in 5 of 6 RISC-V CPUs tested", font_size=20, color=YES),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.3).shift(UP * 0.4)
         foot = label("boundary inputs and coverage goals can help; \\ no time-to-discovery guarantee", font_size=20, color=HEAD).to_edge(DOWN, buff=0.4)

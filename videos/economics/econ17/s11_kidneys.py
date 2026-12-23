@@ -138,7 +138,7 @@ class Kidneys(VoiceoverScene):
         side = VGroup(
             label(rf"swaps of two only: \ {kd['pairs_only']} transplants", font_size=23, color=HELD),
             label(rf"cycles of up to three: \ {kd['cycles']}", font_size=23, color=STABLE),
-            label(r"longer cycles need more \\ operating rooms at once", font_size=20, color=GREY_A),
+            flush(r"longer cycles need more \\ operating rooms at once", font_size=20, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.6).shift(UP * 0.6)
         tag = agora_tag(corner=DR, font_size=15)
         with self.voiceover(
@@ -173,12 +173,12 @@ class Kidneys(VoiceoverScene):
         for a, b in zip(chain, chain[1:]):
             links.add(Arrow(pos[a], pos[b], buff=0.36, color=STABLE, stroke_width=5))
         side = VGroup(
-            label(r"a chain: \ someone gives a kidney \\ to a stranger, \ asking nothing", font_size=21,
+            flush(r"a chain: \ someone gives a kidney \\ to a stranger, \ asking nothing", font_size=21,
                   color=STABLE),
             label(rf"with one chain: \ all {kd['with_chains']} patients", font_size=23, color=STABLE),
-            label(r"a chain needn't be simultaneous: \\ each pair receives before it gives", font_size=20,
+            flush(r"a chain needn't be simultaneous: \\ each pair receives before it gives", font_size=20,
                   color=GREY_A),
-            label(rf"2009: \ a chain of {k['first_chain_transplants']} transplants; \\ later one of "
+            flush(rf"2009: \ a chain of {k['first_chain_transplants']} transplants; \\ later one of "
                   rf"{k['large_chain_transplants']}", font_size=21, color=KIDNEY),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.45)
         tag = published_tag(r"Rees et al., NEJM 360 (2009); \ Roth, Nobel lecture (2012)", corner=DR, font_size=13)

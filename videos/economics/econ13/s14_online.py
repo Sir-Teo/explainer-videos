@@ -32,13 +32,13 @@ class Online(VoiceoverScene):
         k = r["bad_at"]
         bad = Dot(a.c2p(k, price[k]), radius=0.11, color=LOSS)
         side = VGroup(
-            label(r"a new seller: \ honest with chance 0.6; \\ an honest seller's sale goes well 95\% of the time, \\ a "
+            flush(r"a new seller: \ honest with chance 0.6; \\ an honest seller's sale goes well 95\% of the time, \\ a "
                   r"cheat's 60\%", font_size=20),
-            label(r"a boat from an honest seller is worth \$100, \\ from a cheat \$40: \ buyers pay the expected value",
+            flush(r"a boat from an honest seller is worth \$100, \\ from a cheat \$40: \ buyers pay the expected value",
                   font_size=20, color=GREY_A),
             label(rf"three good reviews: \ \${r['start']:.0f} rises to \${r['before_bad']:.2f}", font_size=21, color=REP),
             label(rf"one bad review: \ \${r['after_bad']:.2f}", font_size=22, color=LOSS),
-            label(rf"twelve more good ones to climb back, \\ to \${r['end']:.2f}: \ a reputation is slow to build, \\ "
+            flush(rf"twelve more good ones to climb back, \\ to \${r['end']:.2f}: \ a reputation is slow to build, \\ "
                   r"quick to lose", font_size=21, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.28).to_edge(RIGHT, buff=0.3)
         tag = agora_tag(corner=DR, font_size=15)

@@ -23,12 +23,12 @@ class Governance(VoiceoverScene):
         side = VGroup(
             MathTex(r"\max_P\; \alpha\,(V - P) + k\ln(1 + P) \;\Rightarrow\; P = \frac{k}{\alpha} - 1", font_size=28,
                     color=WHITE),
-            label(r"the manager owns a share $\alpha$ and enjoys perks $P$: \\ a jet, \ a grand office, \ a quiet "
+            flush(r"the manager owns a share $\alpha$ and enjoys perks $P$: \\ a jet, \ a grand office, \ a quiet "
                   r"life", font_size=19, color=GREY_A),
             label(r"red: \ perks; \ blue: \ what the firm is worth", font_size=19, color=COST),
             label(rf"own it all: \ perks {pk[-1]:.0f}; \ own 10\%: \ perks {np.interp(0.1, a, pk):.0f}", font_size=20,
                   color=WHITE),
-            label(r"every dollar of perks costs the manager only $\alpha$ dollars: \\ the agency cost of selling "
+            flush(r"every dollar of perks costs the manager only $\alpha$ dollars: \\ the agency cost of selling "
                   r"shares to outsiders", font_size=19, color=OWN),
             label(r"the remedies: \ boards, \ large shareholders, \ takeovers, \ debt, \ pay tied to the share price",
                   font_size=18, color=E.ACCENT),

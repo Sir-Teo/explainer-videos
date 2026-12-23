@@ -35,7 +35,8 @@ Manim videos with local neural narration. See README.md for layout and build com
   only words, `python tools/watch_audit.py <film> [--scenes ...] [--compare] [--small N]` measures legibility and motion as
   filmed (`--small N`: the N beats that hold too-small words longest). Words too small to read are the director's job, not each
   scene's: it goes in on them, says them large in the empty part of the frame, or dims the picture for a full sentence
-  (`explainer/spotlight.py`); it works on text that knows what it says, so set text with `label` or `wrapped_label`. Charts
+  (`explainer/spotlight.py`); it works on text that knows what it says, so set text with `label`, `wrapped_label` or, for the
+  notes of a left-aligned column, `flush` (`label` with its lines flush left). Charts
   take their axes from `readable_axes` (it is `axes` in Psychology and what Economics' `plane` draws).
 - After changing a film of those four series, walk it: `python tools/walk.py econ26 [--scenes A B]` runs every scene without
   sound or animation, saves each held frame (`renders/walk/<film>.jpg` is the sheet) and lists what is wrong: crashes, words

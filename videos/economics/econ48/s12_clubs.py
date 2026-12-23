@@ -67,13 +67,13 @@ class Clubs(VoiceoverScene):
             pts += [ax.ax.c2p(tr[i], C["members"][i]), ax.ax.c2p(x2, C["members"][i])]
         steps.set_points_as_corners(pts)
         side = VGroup(
-            label(rf"{Tc['n']} countries of different \\ sizes; \ cutting costs \\ about 1\% of output; \\ the "
+            flush(rf"{Tc['n']} countries of different \\ sizes; \ cutting costs \\ about 1\% of output; \\ the "
                   r"damage avoided is \\ about 3\% if all cut", font_size=17, color=WHITE),
-            label(r"no tariff: \ each country's \\ own share of the gain \\ is too small: \ nobody \\ stays",
+            flush(r"no tariff: \ each country's \\ own share of the gain \\ is too small: \ nobody \\ stays",
                   font_size=17, color=LOSS),
-            label(rf"a tariff of {100 * C['first']:.0f}\%: \ {C['members'][list(tr).index(C['first'])]} join; "
+            flush(rf"a tariff of {100 * C['first']:.0f}\%: \ {C['members'][list(tr).index(C['first'])]} join; "
                   rf"\\ {100 * C['full']:.0f}\%: \ all {Tc['n']}", font_size=18, color=GAIN),
-            label(r"Nordhaus, \ 2015: \ without \\ sanctions, \ only clubs \\ that do little are stable", font_size=17,
+            flush(r"Nordhaus, \ 2015: \ without \\ sanctions, \ only clubs \\ that do little are stable", font_size=17,
                   color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.3)
         full = climate.club(tariff=0.2, **Tc)

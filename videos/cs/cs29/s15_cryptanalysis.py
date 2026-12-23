@@ -148,11 +148,11 @@ class Cryptanalysis(WatchScene):
                    color=GREY_A).next_to(ax, DOWN, buff=0.2)
         second = s["top"][1][1]
         notes = VGroup(
-            label(r"for each guess: \ undo the last S-boxes \\ on both ciphertexts; \ count pairs \\ showing "
+            flush(r"for each guess: \ undo the last S-boxes \\ on both ciphertexts; \ count pairs \\ showing "
                   r"$\Delta$ = \texttt{0606}", font_size=19, color=WHITE),
-            label(rf"right key: \ {counts[ti]} \ (expected {s['expected_right']:.0f}) \\ best wrong guess: \ {second}",
+            flush(rf"right key: \ {counts[ti]} \ (expected {s['expected_right']:.0f}) \\ best wrong guess: \ {second}",
                   font_size=19, color=YES),
-            label(rf"{s['seconds']:.2f} seconds; \ then peel off \\ the rest of the key", font_size=19, color=HEAD),
+            flush(rf"{s['seconds']:.2f} seconds; \ then peel off \\ the rest of the key", font_size=19, color=HEAD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).next_to(ax, RIGHT, buff=0.5).align_to(ax, UP)
         fit_right(notes)
         lines = VGroup(

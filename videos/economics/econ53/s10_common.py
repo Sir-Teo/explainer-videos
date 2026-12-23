@@ -114,13 +114,13 @@ class Common(VoiceoverScene):
         z = path(ax, eps, A["z"], BELIEF, 3.0)
         half = DashedLine(ax.ax.c2p(0, 0.5), ax.ax.c2p(0.5, 0.5), color=GREY_B, stroke_width=1.4)
         steps = VGroup(
-            label(r"two generals should attack together, \\ only in a rare state", font_size=19, color=WHITE),
-            label(r"each email confirms the last; \\ each is lost with a small chance", font_size=19, color=SIGNAL),
-            label(r"after any number of emails, \\ each thinks it more likely than not \\ that the other saw one "
+            flush(r"two generals should attack together, \\ only in a rare state", font_size=19, color=WHITE),
+            flush(r"each email confirms the last; \\ each is lost with a small chance", font_size=19, color=SIGNAL),
+            flush(r"after any number of emails, \\ each thinks it more likely than not \\ that the other saw one "
                   r"fewer", font_size=19, color=BELIEF),
-            label(r"the one who saw none will not attack, \\ so neither will the one who saw one, \\ nor two, \ "
+            flush(r"the one who saw none will not attack, \\ so neither will the one who saw one, \\ nor two, \ "
                   r"\dots", font_size=19, color=ERR),
-            label(r"almost common knowledge \\ is not enough", font_size=22, color=E.ACCENT),
+            flush(r"almost common knowledge \\ is not enough", font_size=22, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(LEFT, buff=0.5)
         tag = published_tag(r"Rubinstein, \ AER 79(3) (1989)", corner=DR, font_size=12)
         with self.voiceover(

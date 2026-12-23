@@ -62,12 +62,12 @@ class Shadow(VoiceoverScene):
         d0 = dot(ax, R["haircut_from"], R["max_leverage_from"], color=STAY, r=0.09)
         d1 = dot(ax, R["haircut_to"], R["max_leverage_to"], color=RUN, r=0.09)
         side = VGroup(
-            label(r"with haircut $h$, \\ assets $\le$ equity $/\, h$", font_size=21, color=BOND),
+            flush(r"with haircut $h$, \\ assets $\le$ equity $/\, h$", font_size=21, color=BOND),
             label(rf"at {100 * R['haircut_from']:.0f}\%: \ up to {R['max_leverage_from']:.0f} times equity",
                   font_size=20, color=STAY),
             label(rf"at {100 * R['haircut_to']:.0f}\%: \ up to {R['max_leverage_to']:.0f} times", font_size=20,
                   color=RUN),
-            label(rf"the dealer can now carry {R['can_hold_after']:.0f}: \\ it must sell {R['must_sell']:.0f}, \\ "
+            flush(rf"the dealer can now carry {R['can_hold_after']:.0f}: \\ it must sell {R['must_sell']:.0f}, \\ "
                   r"into a market where everyone is selling", font_size=20, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).to_edge(RIGHT, buff=0.35)
         tag = island_tag(corner=DR, font_size=14)
@@ -102,11 +102,11 @@ class Shadow(VoiceoverScene):
         k08 = int(np.argmin(np.abs(np.array(m["t"]) - 2008.75)))
         mark = dot(ax, m["t"][k08], m["v"][k08], color=RUN, r=0.09)
         side = VGroup(
-            label(r"16 September 2008: \\ the Reserve Primary Fund \\ ``breaks the buck''", font_size=20, color=RUN),
-            label(r"\$785 million of Lehman's paper, \\ about 1\% of the fund: \\ its shares fall to 97 cents",
+            flush(r"16 September 2008: \\ the Reserve Primary Fund \\ ``breaks the buck''", font_size=20, color=RUN),
+            flush(r"\$785 million of Lehman's paper, \\ about 1\% of the fund: \\ its shares fall to 97 cents",
                   font_size=19, color=GREY_A),
-            label(r"19 September: \\ the Treasury guarantees \\ money funds' shares", font_size=19, color=CB),
-            label(rf"the total rose: \ {m['q2_2008']:.2f} to {m['q4_2008']:.2f} trillion; \\ money fled prime "
+            flush(r"19 September: \\ the Treasury guarantees \\ money funds' shares", font_size=19, color=CB),
+            flush(rf"the total rose: \ {m['q2_2008']:.2f} to {m['q4_2008']:.2f} trillion; \\ money fled prime "
                   r"funds \\ for government funds", font_size=19, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.3)
         tag = data_tag(r"Federal Reserve, \ Financial Accounts: \ money market funds' total financial assets, \ via "

@@ -50,17 +50,17 @@ class CookLevin(WatchScene):
         rl = VGroup(*[mono(f"t={r}", 16, GREY_B).next_to(cells[(r, 0)], LEFT, buff=0.12)
                       for r in range(len(d["tableau"]))])
         mach = VGroup(
-            label(r"an NTM: \ ``does $w$ contain a 1?'' \ state $q$ moves right; \\ on a 1 it may \textbf{guess} "
+            flush(r"an NTM: \ ``does $w$ contain a 1?'' \ state $q$ moves right; \\ on a 1 it may \textbf{guess} "
                   r"to accept \ ($a$)", font_size=20, color=WHITE),
             label(rf"input $w$ = {d['w']}: \ $T$ = 6 rows, \ 10 columns \ (borders \#)", font_size=20, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.2).next_to(g, DOWN, buff=0.4).align_to(g, LEFT)
         win = SurroundingRectangle(VGroup(cells[(1, 1)], cells[(2, 3)]), color=LAM, buff=0.02, stroke_width=4)
         notes = VGroup(
             label(r"a \textbf{window}: \ 2 rows $\times$ 3 columns", font_size=21, color=LAM),
-            label(r"the machine is local: \ a cell changes only \\ next to the head", font_size=21, color=WHITE),
-            label(rf"so a list of \textbf{{legal windows}} \ ({d['legal']} here) \\ describes every step", font_size=21,
+            flush(r"the machine is local: \ a cell changes only \\ next to the head", font_size=21, color=WHITE),
+            flush(rf"so a list of \textbf{{legal windows}} \ ({d['legal']} here) \\ describes every step", font_size=21,
                   color=DATA),
-            label(r"if every window is legal, \\ each row follows from the last", font_size=21, color=YES),
+            flush(r"if every window is legal, \\ each row follows from the last", font_size=21, color=YES),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).next_to(g, RIGHT, buff=0.6).align_to(g, UP)
         fit_right(notes)
         with self.voiceover(

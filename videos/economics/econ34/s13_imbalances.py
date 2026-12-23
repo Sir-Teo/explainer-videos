@@ -30,7 +30,7 @@ class Imbalances(VoiceoverScene):
             label(rf"China: \ {I['chn2007']:+.0f}\% in 2007", font_size=19, color=CNY),
             label(rf"America: \ {I['usa2006']:+.1f}\% in 2006", font_size=19, color=USD),
             label(rf"Germany: \ {I['deu2015']:+.0f}\% in 2015", font_size=19, color=DEM),
-            label(r"Bernanke, \ 2005: \\ a global saving glut, \\ not only American \\ profligacy", font_size=18,
+            flush(r"Bernanke, \ 2005: \\ a global saving glut, \\ not only American \\ profligacy", font_size=18,
                   color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.3)
         tag = data_tag(r"World Bank, \ WDI: \ BN.CAB.XOKA.GD.ZS", corner=DR, font_size=12)

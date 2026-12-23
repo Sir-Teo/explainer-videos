@@ -91,8 +91,8 @@ class Signals(VoiceoverScene):
         false = [tr["month"] for tr in trig if tr["recession"] is None]
         side = VGroup(
             MathTex(r"\bar u_t - \min_{t-12 \le s < t} \bar u_s \ \ge\ 0.5", font_size=26, color=SPF),
-            label(r"$\bar u$: \ the three-month average \\ unemployment rate", font_size=17, color=GREY_A),
-            label(rf"signals: \ {len(trig)}; \ green near a recession, \\ red without one: \ "
+            flush(r"$\bar u$: \ the three-month average \\ unemployment rate", font_size=17, color=GREY_A),
+            flush(rf"signals: \ {len(trig)}; \ green near a recession, \\ red without one: \ "
                   rf"{', '.join(f[:4] for f in false)}", font_size=17, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.25)
         tag = data_tag(r"FRED: \ SAHMREALTIME, \ USREC", corner=DR, font_size=12)

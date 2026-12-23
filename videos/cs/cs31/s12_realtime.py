@@ -119,11 +119,11 @@ class RealTime(WatchScene):
             label(r"Liu and Layland: \ RMS meets every deadline if", font_size=20, color=WHITE),
             MathTex(r"U \le n\,(2^{1/n} - 1) \;\to\; \ln 2 \approx 0.693", font_size=32, color=HEAD),
             label(rf"$n = 1, 2, 3, 4$: \ {bl}", font_size=19, color=GREY_A),
-            label(r"the worst case: \ all tasks released together, \\ periods within a factor of two, \ each just "
+            flush(r"the worst case: \ all tasks released together, \\ periods within a factor of two, \ each just "
                   r"filling the gap", font_size=19, color=GREY_A),
-            label(r"sufficient, \ not necessary: \ the exact test \\ (response-time analysis) \ accepts far more",
+            flush(r"sufficient, \ not necessary: \ the exact test \\ (response-time analysis) \ accepts far more",
                   font_size=19, color=DATA),
-            label(rf"harmonic periods 10, 20, 40 at $U = 0.875$: \ fine \\ (worst responses {h[0]}, {h[1]}, {h[2]})",
+            flush(rf"harmonic periods 10, 20, 40 at $U = 0.875$: \ fine \\ (worst responses {h[0]}, {h[1]}, {h[2]})",
                   font_size=19, color=YES),
         ).arrange(DOWN, buff=0.2, aligned_edge=LEFT).next_to(ax, RIGHT, buff=0.5).align_to(ax, UP).shift(UP * 0.4)
         fit_right(notes)

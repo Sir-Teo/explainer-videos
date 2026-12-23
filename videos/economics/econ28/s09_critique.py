@@ -25,14 +25,14 @@ class Critique(VoiceoverScene):
         pred = dot(ax, C["pibar_new"], C["predicted"], color=EXPECT, r=0.1)
         act = dot(ax, C["pibar_new"], C["actual"], color=INFL, r=0.1)
         side = VGroup(
-            label(rf"the old rule: \ inflation around {C['pibar_old']:.0f}\%; \\ people expect "
+            flush(rf"the old rule: \ inflation around {C['pibar_old']:.0f}\%; \\ people expect "
                   rf"{C['pibar_old']:.0f}\%", font_size=19, color=CB),
-            label(rf"fitted: \ output rises {C['slope']:.1f} \\ per point of inflation", font_size=19, color=EXPECT),
-            label(rf"the council moves to {C['pibar_new']:.0f}\%: \\ the fit predicts output {C['predicted']:.1f}",
+            flush(rf"fitted: \ output rises {C['slope']:.1f} \\ per point of inflation", font_size=19, color=EXPECT),
+            flush(rf"the council moves to {C['pibar_new']:.0f}\%: \\ the fit predicts output {C['predicted']:.1f}",
                   font_size=19, color=EXPECT),
-            label(rf"people now expect {C['pibar_new']:.0f}\%: \\ output averages {C['actual']:.1f}", font_size=19,
+            flush(rf"people now expect {C['pibar_new']:.0f}\%: \\ output averages {C['actual']:.1f}", font_size=19,
                   color=INFL),
-            label(r"the slope was a fact about \\ the old rule, \ not about the economy", font_size=20,
+            flush(r"the slope was a fact about \\ the old rule, \ not about the economy", font_size=20,
                   color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.3)
         tag = island_tag(corner=DR, font_size=14)

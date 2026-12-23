@@ -26,11 +26,11 @@ class Frontier(VoiceoverScene):
         ds = VGroup(*[dot(ax, x, y, ALGO if y >= 0 else JUDGE, 0.08) for x, y in zip(w, cut)])
         here = dot(ax, 0.45, cut[1], TRUTHC, 0.12)
         side = VGroup(
-            label(r"the Island's courts again, \ with the judges' \\ courtroom signal made weaker or stronger",
+            flush(r"the Island's courts again, \ with the judges' \\ courtroom signal made weaker or stronger",
                   font_size=19, color=WHITE),
             label(r"gold: \ the Island of this part", font_size=19, color=TRUTHC),
-            label(r"when the judge sees enough, \\ the algorithm makes things worse", font_size=19, color=JUDGE),
-            label(r"the frontier: \ combining the two, \\ and knowing when to defer", font_size=19, color=E.ACCENT),
+            flush(r"when the judge sees enough, \\ the algorithm makes things worse", font_size=19, color=JUDGE),
+            flush(r"the frontier: \ combining the two, \\ and knowing when to defer", font_size=19, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.38).to_edge(RIGHT, buff=0.35)
         tag = island_tag(r"the Island: \ agora.learn.signal\_sweep", corner=DL, font_size=12)
         with self.voiceover(

@@ -119,14 +119,14 @@ class Tacit(VoiceoverScene):
                                                                            color=DN_C)).arrange(DOWN, buff=0.08)
         leg.move_to(a.c2p(3.6, 0.45))
         side = VGroup(
-            label(r"``rockets and feathers'': \ pump prices said to rise \\ like rockets, \ and fall like feathers",
+            flush(r"``rockets and feathers'': \ pump prices said to rise \\ like rockets, \ and fall like feathers",
                   font_size=21),
-            label(r"Borenstein, \ Cameron and Gilbert (1997): \\ retail prices respond faster to crude's rises \\ "
+            flush(r"Borenstein, \ Cameron and Gilbert (1997): \\ retail prices respond faster to crude's rises \\ "
                   r"than to its falls", font_size=21, color=LEADER),
-            label(rf"the Data Room's monthly prices, \ {r['first'][:4]}--{r['last'][:4]}: \\ first month, \ "
+            flush(rf"the Data Room's monthly prices, \ {r['first'][:4]}--{r['last'][:4]}: \\ first month, \ "
                   rf"{r['up0']:.2f} after a rise, \ {r['down0']:.2f} after a fall \\ (difference "
                   rf"{r['diff0']:.2f}, \ standard error {r['se0']:.2f})", font_size=20, color=PUMP),
-            label(r"monthly averages blur what happens within weeks: \\ this data can't settle it either way",
+            flush(r"monthly averages blur what happens within weeks: \\ this data can't settle it either way",
                   font_size=21, color=HOLD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.35)
         tag = published_tag(r"Borenstein, Cameron and Gilbert, QJE 112(1) (1997); \ BLS and EIA via FRED; \ the fit: "

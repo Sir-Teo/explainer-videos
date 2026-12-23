@@ -32,10 +32,10 @@ class Core(VoiceoverScene):
         core = segment(box, A, B, *b["lens"])
         E_ = Dot(box.c2p(*b["xA"]), radius=0.09, color=WHITE)
         side = VGroup(
-            label(r"the \emph{core}: \ allocations that no group \\ can improve on by trading among themselves",
+            flush(r"the \emph{core}: \ allocations that no group \\ can improve on by trading among themselves",
                   font_size=23, color=CORE),
             label(r"two traders: \ the groups are Ana, \ Bo, \ and both", font_size=22),
-            label(r"Ana alone blocks anything worse than $\omega$ for her; \\ so does Bo; \ together they block "
+            flush(r"Ana alone blocks anything worse than $\omega$ for her; \\ so does Bo; \ together they block "
                   r"anything inefficient", font_size=21, color=GREY_A),
             label(r"what's left: \ the contract curve inside the lens", font_size=23, color=CORE),
             label(rf"Ana's fish: \ anywhere from {b['lens'][0]:.2f} to {b['lens'][1]:.2f}", font_size=23,
@@ -89,9 +89,9 @@ class Core(VoiceoverScene):
         side = VGroup(
             label(r"now two Anas and two Bos, \ each pair as before", font_size=22),
             label(r"the same deal offered to each pair", font_size=22, color=HOLD),
-            label(r"two Anas and one Bo pool what they own \\ and trade among themselves:", font_size=22,
+            flush(r"two Anas and one Bo pool what they own \\ and trade among themselves:", font_size=22,
                   color=CORE),
-            label(r"the Bo gets exactly what the deal gave him; \\ both Anas get more than the deal gave them",
+            flush(r"the Bo gets exactly what the deal gave him; \\ both Anas get more than the deal gave them",
                   font_size=22, color=CORE),
             label(r"the deal is blocked: \ it is no longer in the core", font_size=23, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.28).next_to(people, DOWN, buff=0.45).to_edge(RIGHT, buff=0.4)

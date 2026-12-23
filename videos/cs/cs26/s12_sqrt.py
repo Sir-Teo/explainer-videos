@@ -35,12 +35,12 @@ class Sqrt(WatchScene):
             DOWN, aligned_edge=LEFT, buff=0.08).next_to(grid, DOWN, buff=0.2).align_to(grid, LEFT)
         hl = VGroup(*[grid[i * nt + j].copy().set_fill(HEAD, 0.5) for i, j in ((3, 2), (2, 1), (2, 2), (2, 3))])
         lines = VGroup(
-            label(r"the contents of one block depend only on \\ the blocks just above it and beside it",
+            flush(r"the contents of one block depend only on \\ the blocks just above it and beside it",
                   font_size=21, color=WHITE),
-            label(r"Hopcroft, \ Paul and Valiant \ (1977): \\ $\mathrm{TIME}(t) \subseteq \mathrm{SPACE}(t / \log t)$, "
+            flush(r"Hopcroft, \ Paul and Valiant \ (1977): \\ $\mathrm{TIME}(t) \subseteq \mathrm{SPACE}(t / \log t)$, "
                   r"\ by pebbling this graph", font_size=21, color=DATA),
             label('the general deterministic multitape simulation resisted improvement for decades', font_size=21, color=GREY_A),
-            label('Williams (2025), deterministic multitape, $t\\ge n$:\\\\ TIME$(t)\\subseteq$ SPACE$(\\sqrt{t\\log t})$',
+            flush('Williams (2025), deterministic multitape, $t\\ge n$:\\\\ TIME$(t)\\subseteq$ SPACE$(\\sqrt{t\\log t})$',
                   font_size=24, color=YES),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).next_to(grid, RIGHT, buff=0.8).align_to(grid, UP)
         fit_right(lines)
@@ -71,15 +71,15 @@ class Sqrt(WatchScene):
         tl = label(r"leaves: \ values; \ each node: \ a function of its two children", font_size=18,
                    color=GREY_A).next_to(edges, DOWN, buff=0.3)
         lines = VGroup(
-            label(r"\textbf{tree evaluation}: \ compute the root \\ (Cook, \ McKenzie, \ Wehr, \ Braverman, \ Santhanam, "
+            flush(r"\textbf{tree evaluation}: \ compute the root \\ (Cook, \ McKenzie, \ Wehr, \ Braverman, \ Santhanam, "
                   r"\ 2012)", font_size=20, color=WHITE),
-            label(r"the obvious way keeps a value per level: \\ space $\approx$ height $\times$ value size", font_size=20,
+            flush(r"the obvious way keeps a value per level: \\ space $\approx$ height $\times$ value size", font_size=20,
                   color=GREY_A),
-            label('pebbling intuition suggests lower bounds; \\\\ tree evaluation in L or outside NL remains unresolved', font_size=20,
+            flush('pebbling intuition suggests lower bounds; \\\\ tree evaluation in L or outside NL remains unresolved', font_size=20,
                   color=NO),
-            label(r"Cook and Mertz \ (2024): \ $O(\log n \cdot \log\log n)$ space, \\ by \textbf{reusing} memory "
+            flush(r"Cook and Mertz \ (2024): \ $O(\log n \cdot \log\log n)$ space, \\ by \textbf{reusing} memory "
                   r"that already holds data, \\ and restoring it afterwards", font_size=20, color=YES),
-            label('Williams: implicit tree-evaluation instances \\\\ unfold dependencies and are accessed on demand', font_size=20,
+            flush('Williams: implicit tree-evaluation instances \\\\ unfold dependencies and are accessed on demand', font_size=20,
                   color=HEAD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).next_to(edges, RIGHT, buff=0.6).shift(UP * 0.3)
         fit_right(lines)

@@ -69,7 +69,7 @@ class Sensitivity(VoiceoverScene):
             label(rf"planted: \ $\lambda = {r['lam']}$", font_size=22, color=TRUTH_C),
             label(rf"OLS: \ average {r['ols_mean']:.2f}", font_size=22, color=GREY_B),
             label(rf"IV: \ median {r['iv_median']:.2f}", font_size=22, color=SPEND),
-            label(r"centred on the truth, \\ but wide: \ a short sample \\ and a modest first stage \\ (a few far "
+            flush(r"centred on the truth, \\ but wide: \ a short sample \\ and a modest first stage \\ (a few far "
                   r"below zero, \\ piled at the left edge)", font_size=19,
                   color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.4)
@@ -139,12 +139,12 @@ class Sensitivity(VoiceoverScene):
             bars.add(VGroup(bar, nm, val))
         side = VGroup(
             label(r"Angus Deaton's paradox", font_size=24, color=E.ACCENT),
-            label(rf"income growth is persistent: \\ a good year predicts another \\ (autocorrelation "
+            flush(rf"income growth is persistent: \\ a good year predicts another \\ (autocorrelation "
                   rf"{s['phi']:.2f})", font_size=19, color=GREY_A),
-            label(r"so a surprise raises permanent \\ income by more than this \\ year's income", font_size=19,
+            flush(r"so a surprise raises permanent \\ income by more than this \\ year's income", font_size=19,
                   color=GREY_A),
-            label(r"consumption should be \\ more volatile than income; \\ it is less", font_size=20, color=HOLD),
-            label(r"excess smoothness and \\ excess sensitivity: \ one \\ failure seen two ways", font_size=19,
+            flush(r"consumption should be \\ more volatile than income; \\ it is less", font_size=20, color=HOLD),
+            flush(r"excess smoothness and \\ excess sensitivity: \ one \\ failure seen two ways", font_size=19,
                   color=WHITE),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.35)
         tag = data_tag(r"BEA via FRED, \ annual averages, \ 1960--2019; \ Deaton, \emph{Understanding Consumption} "

@@ -26,13 +26,13 @@ class Buyouts(VoiceoverScene):
         side = VGroup(
             label(r"the Island: \ 300 buyouts against 1,200 matched firms".replace(",", "{,}"), font_size=19,
                   color=WHITE),
-            label(rf"red: \ jobs at the establishments the firm already had: \ {eo[2]:+.1f}\% after two years, \\ "
+            flush(rf"red: \ jobs at the establishments the firm already had: \ {eo[2]:+.1f}\% after two years, \\ "
                   rf"{eo[5]:+.1f}\% after five".replace("-", "{-}"), font_size=18, color=COST),
             label(rf"gold: \ jobs at the whole firm, \ new establishments included: \ {ef[5]:+.1f}\% after five",
                   font_size=18, color=WORK),
             label(rf"green: \ productivity, \ {pr[5]:+.1f} points: \ weak plants closed, \ better ones opened",
                   font_size=18, color=GAIN),
-            label(r"American buyouts: \ jobs at target establishments $-3$\% in two years, \ $-6$\% in five; \\ more "
+            flush(r"American buyouts: \ jobs at target establishments $-3$\% in two years, \ $-6$\% in five; \\ more "
                   r"new jobs at new establishments; \ faster reallocation \ (Davis et al.)", font_size=17,
                   color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.35)

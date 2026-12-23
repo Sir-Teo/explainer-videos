@@ -24,13 +24,13 @@ class World(VoiceoverScene):
         li = path(ax, ys, W["no_china_india"], GREY_B, 2.8, smooth=False)
         C, I_ = W["CHN"], W["IND"]
         side = VGroup(
-            label(rf"gold: \ {W['n']} countries, \\ {100 * W['pop_share']:.0f}\% of the people: \\ "
+            flush(rf"gold: \ {W['n']} countries, \\ {100 * W['pop_share']:.0f}\% of the people: \\ "
                   rf"{W['all'][0]:.2f} $\to$ {W['all'][-1]:.2f}", font_size=18, color=TOP),
-            label(rf"red: \ without China: \\ {W['no_china'][0]:.2f} $\to$ {W['no_china'][-1]:.2f}", font_size=18,
+            flush(rf"red: \ without China: \\ {W['no_china'][0]:.2f} $\to$ {W['no_china'][-1]:.2f}", font_size=18,
                   color=LOSS),
-            label(rf"grey: \ without China \\ and India: \ {W['no_china_india'][0]:.2f} $\to$ "
+            flush(rf"grey: \ without China \\ and India: \ {W['no_china_india'][0]:.2f} $\to$ "
                   rf"{W['no_china_india'][-1]:.2f}", font_size=18, color=GREY_B),
-            label(rf"China: \ GDP per person \\ $\times${C['y2023'] / C['y1980']:.0f} since 1980; \\ India "
+            flush(rf"China: \ GDP per person \\ $\times${C['y2023'] / C['y1980']:.0f} since 1980; \\ India "
                   rf"$\times${I_['y2023'] / I_['y1980']:.0f}", font_size=17, color=WHITE),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.3)
         tag = data_tag(r"Penn World Table 11.0; \ computed", corner=DR, font_size=12)
@@ -112,7 +112,7 @@ class World(VoiceoverScene):
             label(rf"1910: \ {val[1910]:.0f}\%", font_size=19, color=WHITE),
             label(rf"1970: \ {val[1970]:.0f}\%", font_size=19, color=WHITE),
             label(rf"{T['year'][-1]}: \ {T['value'][-1]:.0f}\%", font_size=19, color=WHITE),
-            label(r"between countries: \ falling; \\ within them: \ rising", font_size=18, color=E.ACCENT),
+            flush(r"between countries: \ falling; \\ within them: \ rising", font_size=18, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.4)
         tag = data_tag(r"World Inequality Database, \ via Our World in Data; \ sparse before 1980", corner=DR,
                        font_size=11)

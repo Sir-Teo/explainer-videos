@@ -22,7 +22,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-WORDS = {"label", "wrapped_label", "note", "Tex", "MathTex", "Text", "formula", "heading", "tag", "data_tag", "published_tag",
+WORDS = {"label", "flush", "wrapped_label", "note", "Tex", "MathTex", "Text", "formula", "heading", "tag", "data_tag", "published_tag",
          "island_tag", "agora_tag", "source_tag", "historical_tag", "simulated_tag", "schematic_tag", "bullets"}
 LAYOUT = {"VGroup", "Group", "arrange", "to_edge", "to_corner", "next_to", "move_to", "shift", "scale", "align_to", "copy",
           "set_color", "set_opacity", "set_max_width", "scale_to_fit_width", "scale_to_fit_height", "add", "set", "get_center",

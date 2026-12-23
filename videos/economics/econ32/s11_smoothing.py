@@ -70,9 +70,9 @@ class Smoothing(VoiceoverScene):
         side = VGroup(
             label(r"shaded: \ the United States at war", font_size=18, color=INFL),
             label(rf"1941: \ {W['d1941']:.0f}\%; \ 1946: \ {W['d1946']:.0f}\%", font_size=18, color=DEBT),
-            label(rf"1960: \ {W['d1960']:.0f}\%, \\ with modest surpluses and fast growth", font_size=18,
+            flush(rf"1960: \ {W['d1960']:.0f}\%, \\ with modest surpluses and fast growth", font_size=18,
                   color=OUTPUT),
-            label(r"Britain financed the Napoleonic wars \\ the same way", font_size=18, color=GREY_A),
+            flush(r"Britain financed the Napoleonic wars \\ the same way", font_size=18, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.36).to_edge(RIGHT, buff=0.3)
         tag = data_tag(r"Ramey and Zubairy, \ replication data", corner=DR, font_size=12)
         with self.voiceover(

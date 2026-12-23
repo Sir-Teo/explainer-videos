@@ -131,7 +131,7 @@ class Meta(WatchScene):
         terms = VGroup(
             label(r"$t_r$: \ the time allowed to resolve", font_size=22, color=GREY_A),
             label(r"$\tau$: \ the latch's time constant", font_size=22, color=GREY_A),
-            label(r"$T_0 f_{clk} f_{data}$: \ how often data lands \\ inside the dangerous window", font_size=22,
+            flush(r"$T_0 f_{clk} f_{data}$: \ how often data lands \\ inside the dangerous window", font_size=22,
                   color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.15).next_to(f, DOWN, buff=0.35)
         ex = VGroup(
@@ -243,10 +243,10 @@ class Meta(WatchScene):
         xl = note(r"when the input changed, \ relative to the clock edge", font_size=20).next_to(ax, DOWN, buff=0.35)
         yl = note(r"time to decide", font_size=20).next_to(ax, UP, buff=0.1).align_to(ax, LEFT)
         q = VGroup(
-            label("Buridan's principle \\\\ Lamport: 1984 manuscript; \\\\ published 2012", font_size=26, color=HEAD),
-            label('continuous-state model: \\\\ both stable decisions are required; \\\\ some inputs take arbitrarily long', font_size=26, color=GREY_A),
-            label('continuous input dependence + opposite stable outputs \\\\ $\\Rightarrow$ intermediate inputs remain undecided', font_size=22, color=GREY_B),
-            label(r"synchronizers, \ arbiters \ and every network card \\ live with it; \ they cannot remove it",
+            flush("Buridan's principle \\\\ Lamport: 1984 manuscript; \\\\ published 2012", font_size=26, color=HEAD),
+            flush('continuous-state model: \\\\ both stable decisions are required; \\\\ some inputs take arbitrarily long', font_size=26, color=GREY_A),
+            flush('continuous input dependence + opposite stable outputs \\\\ $\\Rightarrow$ intermediate inputs remain undecided', font_size=22, color=GREY_B),
+            flush(r"synchronizers, \ arbiters \ and every network card \\ live with it; \ they cannot remove it",
                   font_size=24, color=YES),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).move_to(RIGHT * 3.0 + DOWN * 0.2)
         with self.voiceover(

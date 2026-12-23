@@ -33,13 +33,13 @@ class Weights(WatchScene):
                          font_size=19, mono_cols=(), colors=[[WHITE, HEAD, GREY_A]] * len(rows))
         tab.next_to(cap, DOWN, buff=0.25).align_to(ax, LEFT)
         side = VGroup(
-            label('each round: \\ a distribution over experts; \\\\ compute expected loss, \\ no realized expert draw', font_size=21, color=WHITE),
+            flush('each round: \\ a distribution over experts; \\\\ compute expected loss, \\ no realized expert draw', font_size=21, color=WHITE),
             MathTex(r"w_i \leftarrow w_i \, e^{-\eta\, \ell_i}", font_size=34, color=LAM),
             label(r"multiply the weight of each expert who erred", font_size=21, color=LAM),
-            label('\\textbf{expected-loss regret}: \\ against the best fixed expert in hindsight', font_size=21,
+            flush('\\textbf{expected-loss regret}: \\ against the best fixed expert in hindsight', font_size=21,
                   color=HEAD),
             MathTex(r"\text{regret} \le \sqrt{\tfrac{T}{2} \ln n}", font_size=32, color=YES),
-            label('losses in $[0,1]$; \\ eta retuned for each displayed $T$; \\\\ realized sampled loss needs a separate deviation bound', font_size=21,
+            flush('losses in $[0,1]$; \\ eta retuned for each displayed $T$; \\\\ realized sampled loss needs a separate deviation bound', font_size=21,
                   color=YES),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.26).to_edge(RIGHT, buff=0.35)
         if side.width > 5.6:

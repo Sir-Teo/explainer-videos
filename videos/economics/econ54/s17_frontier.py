@@ -26,7 +26,7 @@ class Frontier(VoiceoverScene):
                            pics=["dice", "table", "clipboard", "light_bulb"]).to_edge(RIGHT, buff=0.6)
         steps.shift(UP * 0.6)
         notes = VGroup(
-            label(rf"{A['train']:,} simulated samples to learn from; \\ then {len(A['theta'])} new ones: \ error "
+            flush(rf"{A['train']:,} simulated samples to learn from; \\ then {len(A['theta'])} new ones: \ error "
                   rf"{A['rmse']:.3f}", font_size=18, color=EST),
             label(r"once learned, \ each new estimate is instant", font_size=18, color=GAIN),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).next_to(steps, DOWN, buff=0.45)

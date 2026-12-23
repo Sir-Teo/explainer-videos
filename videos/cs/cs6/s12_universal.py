@@ -50,9 +50,9 @@ class Universal(WatchScene):
                                                                                          buff=0.1)
         rules.to_edge(LEFT, buff=0.4).shift(DOWN * 1.5)
         res = VGroup(
-            label(rf"the 3-state busy beaver: \\ {b3['steps']} steps, \ {b3['ones']} ones \ (Part 1's numbers)",
+            flush(rf"the 3-state busy beaver: \\ {b3['steps']} steps, \ {b3['ones']} ones \ (Part 1's numbers)",
                   font_size=24, color=YES),
-            label(rf"{fmt(b3['pebble_steps'])} Pebble instructions, \\ most of them counting the ones at the end",
+            flush(rf"{fmt(b3['pebble_steps'])} Pebble instructions, \\ most of them counting the ones at the end",
                   font_size=20, color=GREY_A),
             label("3-state example also checked at gate level", font_size=20, color=GREY_A),
             label(rf"the 4-state champion: \ {d['4']['steps']} steps, \ {d['4']['ones']} ones", font_size=22,

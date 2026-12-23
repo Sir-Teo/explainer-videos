@@ -55,13 +55,13 @@ class Frontier(VoiceoverScene):
                           label(name, font_size=18, color=GREY_A).next_to(bars.ax.c2p(k, 0), DOWN, buff=0.12)))
         five = DashedLine(bars.ax.c2p(-0.6, 0.05), bars.ax.c2p(1.6, 0.05), color=E.ACCENT, stroke_width=2)
         rows = VGroup(
-            label(r"Morgan Kelly, \ 2019: \ many persistence studies regress \\ one map on another", font_size=21),
+            flush(r"Morgan Kelly, \ 2019: \ many persistence studies regress \\ one map on another", font_size=21),
             label(rf"Agora: \ {nz['n_sites']} places, \ two unrelated random maps, \ {nz['reps']} times", font_size=21,
                   color=GREY_A),
             label(rf"with no pattern, \ {100 * nz['independent']['reject']:.0f}\% look significant, \ as they should",
                   font_size=21, color=GREY_B),
             label(rf"with smooth patterns, \ {100 * nz['smooth']['reject']:.0f}\% do", font_size=22, color=DEATH),
-            label(r"nearby places are not independent evidence: \\ standard errors must allow for space", font_size=21,
+            flush(r"nearby places are not independent evidence: \\ standard errors must allow for space", font_size=21,
                   color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.35).shift(UP * 0.4)
         for r in rows:

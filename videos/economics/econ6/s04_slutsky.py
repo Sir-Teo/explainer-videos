@@ -43,10 +43,10 @@ class Slutsky(VoiceoverScene):
             label(r"fish \$10 $\to$ \$6; \ coconuts \$6; \ \$60", font_size=27, color=NEWB),
             label(rf"A $\to$ C: \ {b['A'][0]:.1f} $\to$ {b['C'][0]:.1f} fish, \ +{b['C'][0] - b['A'][0]:.1f}",
                   font_size=29),
-            label(rf"take away \${b['m'] - k:.2f}: \\ Bo is back on his old curve, at B", font_size=27, color=SUB),
-            label(rf"A $\to$ B: \ substitution, \ +{b['sub_hicks']:.2f} fish \\ cheaper relative to coconuts",
+            flush(rf"take away \${b['m'] - k:.2f}: \\ Bo is back on his old curve, at B", font_size=27, color=SUB),
+            flush(rf"A $\to$ B: \ substitution, \ +{b['sub_hicks']:.2f} fish \\ cheaper relative to coconuts",
                   font_size=27, color=SUB),
-            label(rf"B $\to$ C: \ income, \ +{b['inc_hicks']:.2f} fish \\ give the \${b['m'] - k:.2f} back",
+            flush(rf"B $\to$ C: \ income, \ +{b['inc_hicks']:.2f} fish \\ give the \${b['m'] - k:.2f} back",
                   font_size=27, color=INC),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.45)
         tag = label(r"Hicks's compensation", font_size=26, color=SUB).next_to(ax, UP, buff=0.12)
@@ -92,7 +92,7 @@ class Slutsky(VoiceoverScene):
             label(rf"substitution \ +{b['sub_slutsky']:.2f}, \ income \ +{b['inc_slutsky']:.2f}", font_size=28,
                   color=SUB),
             label(rf"Hicks: \ +{b['sub_hicks']:.2f} and +{b['inc_hicks']:.2f}", font_size=26, color=GREY_A),
-            label(r"Slutsky's needs only prices and the old bundle: \\ it can be computed from data; \ for small "
+            flush(r"Slutsky's needs only prices and the old bundle: \\ it can be computed from data; \ for small "
                   r"changes \\ the two agree", font_size=25, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.45)
         with self.voiceover(

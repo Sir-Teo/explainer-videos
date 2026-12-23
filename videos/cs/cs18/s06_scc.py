@@ -235,13 +235,13 @@ class Scc(WatchScene):
         for a_ in arrows:
             a_.set_z_index(-1)
         steps = VGroup(
-            label(r"each clause $a \lor b$ is two implications: \\ $\lnot a \to b$ \ and \ $\lnot b \to a$",
+            flush(r"each clause $a \lor b$ is two implications: \\ $\lnot a \to b$ \ and \ $\lnot b \to a$",
                   font_size=22, color=GREY_A),
-            label(r"unsatisfiable \ $\iff$ \ some $x$ and $\lnot x$ \\ lie in the same component", font_size=22,
+            flush(r"unsatisfiable \ $\iff$ \ some $x$ and $\lnot x$ \\ lie in the same component", font_size=22,
                   color=NO),
-            label(r"otherwise compare $x$ with $\neg x$: \ set $x$ true when its component \\ comes later than $\neg x$ in topological order: \\ here $x_1 = "
+            flush(r"otherwise compare $x$ with $\neg x$: \ set $x$ true when its component \\ comes later than $\neg x$ in topological order: \\ here $x_1 = "
                   r"x_3 = \text{true}, \ x_2 = \text{false}$", font_size=21, color=YES),
-            label(r"with three literals per clause \\ the problem is NP-complete \ (Part 26)", font_size=21,
+            flush(r"with three literals per clause \\ the problem is NP-complete \ (Part 26)", font_size=21,
                   color=HEAD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.5).shift(DOWN * 0.6)
         with self.voiceover(

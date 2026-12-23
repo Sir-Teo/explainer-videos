@@ -25,7 +25,7 @@ class Dominance(VoiceoverScene):
             label(r"if Bo cooperates, \ Ana does better defecting: \ 5 against 3", font_size=22, color=ANA),
             label(r"if Bo defects, \ again: \ 1 against 0", font_size=22, color=ANA),
             label(r"defect \emph{dominates} cooperate, \ for both of them", font_size=23, color=DEFECT),
-            label(r"so both defect and get 1, \\ though both cooperating would give each 3", font_size=23,
+            flush(r"so both defect and get 1, \\ though both cooperating would give each 3", font_size=23,
                   color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.28).to_edge(RIGHT, buff=0.4)
         f1 = frame_cell(mat, 1, 0, ANA)
@@ -74,7 +74,7 @@ class Dominance(VoiceoverScene):
             label(r"with right gone, \ up beats down for Ana: \ $1 > 0$, \ $1 > 0$", font_size=21, color=ROWC),
             label(r"with down gone, \ middle beats left for Bo: \ $2 > 0$", font_size=21, color=COLC),
             label(r"one cell is left: \ up, middle", font_size=24, color=EQ),
-            label(r"each step needs one more layer of \\ \emph{I know that you know that I am rational}",
+            flush(r"each step needs one more layer of \\ \emph{I know that you know that I am rational}",
                   font_size=22, color=LEVEL),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.28).to_edge(RIGHT, buff=0.4)
         fin = frame_cell(mat, 0, 1, EQ, 6)

@@ -23,12 +23,12 @@ class Schools(VoiceoverScene):
         pts = VGroup(*[Dot(ax.ax.c2p(a, b), radius=0.035, color=SCHOOL, fill_opacity=0.6) for a, b in zip(x, y)])
         fit = seg(ax, 14, C["naive_a"] + 14 * C["naive"], 26, C["naive_a"] + 26 * C["naive"], CHILD, 3.2)
         side = VGroup(
-            label(rf"{C['n']} California \\ districts, \ 1998--99", font_size=18, color=WHITE),
-            label(rf"one pupil more per \\ teacher: \ {C['naive']:.2f} points".replace("-", "{-}"), font_size=18,
+            flush(rf"{C['n']} California \\ districts, \ 1998--99", font_size=18, color=WHITE),
+            flush(rf"one pupil more per \\ teacher: \ {C['naive']:.2f} points".replace("-", "{-}"), font_size=18,
                   color=CHILD),
-            label(r"but small classes are \\ in richer districts, \\ with fewer pupils \\ learning English",
+            flush(r"but small classes are \\ in richer districts, \\ with fewer pupils \\ learning English",
                   font_size=17, color=HOLD),
-            label(rf"allow for those two: \\ {C['controls']:.2f} \ (s.e. {C['controls_se']:.2f})".replace("-", "{-}"),
+            flush(rf"allow for those two: \\ {C['controls']:.2f} \ (s.e. {C['controls_se']:.2f})".replace("-", "{-}"),
                   font_size=18, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.3)
         tag = data_tag(r"California Department of Education, \ via Stock and Watson and AER", corner=DL,
@@ -79,13 +79,13 @@ class Schools(VoiceoverScene):
         gl = path(axR, qs, gap, SMALL, 3.2)
         sub = S["sub"]
         side = VGroup(
-            label(rf"Tennessee, \ 1985: \ {S['n']:,} \\ kindergarteners in \\ {S['schools']} schools, \ assigned "
+            flush(rf"Tennessee, \ 1985: \ {S['n']:,} \\ kindergarteners in \\ {S['schools']} schools, \ assigned "
                   r"\\ at random".replace(",", "{,}"), font_size=16, color=WHITE),
-            label(r"small classes: \ 13--17; \\ regular: \ 22--25", font_size=16, color=SMALL),
-            label(rf"small, \ within schools: \\ {S['small']:+.1f} percentile points \\ (s.e. {S['small_se']:.1f})",
+            flush(r"small classes: \ 13--17; \\ regular: \ 22--25", font_size=16, color=SMALL),
+            flush(rf"small, \ within schools: \\ {S['small']:+.1f} percentile points \\ (s.e. {S['small_se']:.1f})",
                   font_size=16, color=SMALL),
             label(rf"an aide: \ {S['aide']:+.1f} \ (s.e. {S['aide_se']:.1f})", font_size=16, color=GREY_A),
-            label(rf"free lunch: \ {sub['free lunch']['small']:+.1f}; \\ black pupils: \ "
+            flush(rf"free lunch: \ {sub['free lunch']['small']:+.1f}; \\ black pupils: \ "
                   rf"{sub['black pupils']['small']:+.1f}; \\ white: \ {sub['white pupils']['small']:+.1f}",
                   font_size=16, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.25).to_edge(RIGHT, buff=0.25)
@@ -130,13 +130,13 @@ class Schools(VoiceoverScene):
                                                                                                         cs[k])])
         cuts = VGroup(*[vline(ax, c + 0.5, 0, 45, GREY_B, 1.4) for c in (40, 80, 120)])
         side = VGroup(
-            label(r"Maimonides: \ no more \\ than 40 to a class", font_size=17, color=CHILD),
-            label(r"41 pupils: \ two classes \\ of 20 or 21", font_size=17, color=WHITE),
-            label(rf"the Island: \ naive \\ {M['naive']:+.3f} per pupil".replace("-", "{-}"), font_size=17,
+            flush(r"Maimonides: \ no more \\ than 40 to a class", font_size=17, color=CHILD),
+            flush(r"41 pupils: \ two classes \\ of 20 or 21", font_size=17, color=WHITE),
+            flush(rf"the Island: \ naive \\ {M['naive']:+.3f} per pupil".replace("-", "{-}"), font_size=17,
                   color=HOLD),
-            label(rf"at the cutoffs: \\ {M['iv']:+.3f} \ (truth \ {M['effect']:+.3f})".replace("-", "{-}"),
+            flush(rf"at the cutoffs: \\ {M['iv']:+.3f} \ (truth \ {M['effect']:+.3f})".replace("-", "{-}"),
                   font_size=17, color=GAIN),
-            label(r"Israel, \ 1991: \ gains; \\ 2002--11: \ none, \ and \\ schools bunch just \\ above the cutoffs",
+            flush(r"Israel, \ 1991: \ gains; \\ 2002--11: \ none, \ and \\ schools bunch just \\ above the cutoffs",
                   font_size=17, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.3)
         tag = published_tag(r"Angrist and Lavy, \ QJE (1999); \ Angrist et al., \ AER: Insights (2019)", corner=DR,
@@ -191,13 +191,13 @@ class Schools(VoiceoverScene):
         p_mvs = VGroup(*[Dot(axR.ax.c2p(a, b), radius=0.03, color=LOSS) for a, b in zip(dvs, dss)
                          if abs(a) < 0.25 and abs(b) < 0.25])
         side = VGroup(
-            label(rf"raw: \ spread {Cl['sd_raw']:.2f} \\ against a true {Cl['sd_true']:.2f}", font_size=16,
+            flush(rf"raw: \ spread {Cl['sd_raw']:.2f} \\ against a true {Cl['sd_true']:.2f}", font_size=16,
                   color=HOLD),
-            label(rf"shrunk by reliability \\ {Cl['reliability']:.2f}: \ {Cl['sd_shrunk']:.2f}", font_size=16,
+            flush(rf"shrunk by reliability \\ {Cl['reliability']:.2f}: \ {Cl['sd_shrunk']:.2f}", font_size=16,
                   color=SCHOOL),
-            label(rf"teachers move: \ slope \\ {Cl['forecast_coef']:.2f} \ (s.e. {Cl['forecast_se']:.2f})",
+            flush(rf"teachers move: \ slope \\ {Cl['forecast_coef']:.2f} \ (s.e. {Cl['forecast_se']:.2f})",
                   font_size=16, color=SCHOOL),
-            label(rf"if schools' pupils differ \\ and the estimate ignores \\ it: \ {So['forecast_coef']:.2f}",
+            flush(rf"if schools' pupils differ \\ and the estimate ignores \\ it: \ {So['forecast_coef']:.2f}",
                   font_size=16, color=LOSS),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.2)
         Tt = tables.SCHOOLS_49.data

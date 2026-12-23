@@ -85,7 +85,7 @@ class Ranking(VoiceoverScene):
                   color=WHITE),
             label(rf"relevance of what is clicked: \ {R['quality']:.3f} $\to$ {R['quality_sponsored']:.3f}",
                   font_size=20, color=WHITE),
-            label(r"the platform earns the ad's price, \\ and pays for it in its shoppers' attention", font_size=19,
+            flush(r"the platform earns the ad's price, \\ and pays for it in its shoppers' attention", font_size=19,
                   color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.45)
         if side.width > 6.4:

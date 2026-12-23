@@ -30,9 +30,9 @@ class Zipf(VoiceoverScene):
                    E.ACCENT, 3.0)
         side = VGroup(
             label(r"rank $\times$ size $\approx$ constant", font_size=21, color=E.ACCENT),
-            label(rf"the largest 100: \\ exponent {z:.2f} \ ($\pm${Z['se_100']:.2f})", font_size=18, color=WHITE),
+            flush(rf"the largest 100: \\ exponent {z:.2f} \ ($\pm${Z['se_100']:.2f})", font_size=18, color=WHITE),
             label(rf"all {Z['n']}: \ {Z['zeta_all']:.2f}", font_size=18, color=GREY_A),
-            label(rf"New York {Z['ny'] / 1e6:.1f}m, \\ Los Angeles {Z['second'] / 1e6:.1f}m, \\ tenth: \ "
+            flush(rf"New York {Z['ny'] / 1e6:.1f}m, \\ Los Angeles {Z['second'] / 1e6:.1f}m, \\ tenth: \ "
                   rf"{Z['tenth'] / 1e6:.1f}m", font_size=17, color=CITY),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.4)
         tag = data_tag(r"US Census Bureau, \ Vintage 2024; \ Gabaix and Ibragimov's rank $-\frac{1}{2}$ fit",

@@ -31,10 +31,10 @@ class Frontier(VoiceoverScene):
                                                                                             buff=0.12)
         side = VGroup(
             keys,
-            label(rf"South Korea, \ {F['last_year']}: \\ {F['korea_last']:.2f} \ (a generation \\ shrinks by "
+            flush(rf"South Korea, \ {F['last_year']}: \\ {F['korea_last']:.2f} \ (a generation \\ shrinks by "
                   rf"{100 * (1 - F['korea_last'] / 2.1):.0f}\% \\ in each turn)", font_size=17,
                   color=LOW_COLS["South Korea"]),
-            label(r"subsidies for births \\ have moved it little", font_size=17, color=HOLD),
+            flush(r"subsidies for births \\ have moved it little", font_size=17, color=HOLD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.3)
         tag = data_tag(r"UN World Population Prospects, \ via Our World in Data", corner=DL, font_size=12)
         with self.voiceover(

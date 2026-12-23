@@ -53,10 +53,10 @@ class Existence(VoiceoverScene):
                              max_stroke_width_to_length_ratio=8))
         eq = Dot(S.p2p(s["exact"]), radius=0.09, color=E.ACCENT)
         side = VGroup(
-            label(r"three goods now: \ Ana owns the fish, \\ Bo the coconuts, \ Friday the timber", font_size=22),
-            label(r"only relative prices matter: \ scale them to add to 1, \\ and every price list is a point in "
+            flush(r"three goods now: \ Ana owns the fish, \\ Bo the coconuts, \ Friday the timber", font_size=22),
+            flush(r"only relative prices matter: \ scale them to add to 1, \\ and every price list is a point in "
                   r"this triangle", font_size=22),
-            label(r"the arrows: \ which prices are too low, \\ where demand exceeds supply", font_size=22,
+            flush(r"the arrows: \ which prices are too low, \\ where demand exceeds supply", font_size=22,
                   color=GREY_A),
             label(r"is there always a point where every market clears?", font_size=23, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.45)
@@ -133,12 +133,12 @@ class Existence(VoiceoverScene):
                                                                          font_size=19, color=GOODS3[k])).arrange(
             RIGHT, buff=0.12) for k in range(3)]).arrange(DOWN, aligned_edge=LEFT, buff=0.12)
         side = VGroup(
-            label(r"cut the triangle into small triangles; \\ colour each corner by a good \\ that is \emph{not} "
+            flush(r"cut the triangle into small triangles; \\ colour each corner by a good \\ that is \emph{not} "
                   r"in excess demand", font_size=22),
             legend,
-            label(r"on the bottom edge timber is free, \\ so everyone wants it: \ never timber's colour",
+            flush(r"on the bottom edge timber is free, \\ so everyone wants it: \ never timber's colour",
                   font_size=21, color=GREY_A),
-            label(r"Sperner (1928): \ some small triangle \\ has all three colours", font_size=23, color=CC),
+            flush(r"Sperner (1928): \ some small triangle \\ has all three colours", font_size=23, color=CC),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.45)
         with self.voiceover(
             "There's a way to see Brouwer's theorem with nothing but colouring. <bookmark mark='a'/> Cut the "
@@ -184,8 +184,8 @@ class Existence(VoiceoverScene):
         errs.arrange(DOWN, aligned_edge=LEFT, buff=0.15)
         side = VGroup(
             label(r"a door: \ an edge coloured fish and coconuts", font_size=22),
-            label(r"enter through a door on the bottom edge; \\ leave each room by its other door", font_size=22),
-            label(r"you can't go round in circles, \ and you can't leave: \\ you must reach a room with all "
+            flush(r"enter through a door on the bottom edge; \\ leave each room by its other door", font_size=22),
+            flush(r"you can't go round in circles, \ and you can't leave: \\ you must reach a room with all "
                   r"three colours", font_size=21, color=CC),
             errs,
             label(r"Scarf (1967): \ the first algorithm for equilibrium", font_size=22, color=E.ACCENT),

@@ -82,9 +82,9 @@ class HandToMouth(VoiceoverScene):
         side = VGroup(
             label(r"owners", font_size=21, color=HOUSE),
             label(r"renters", font_size=21, color=CASH),
-            label(rf"median net worth: \\ owners {h['net_owners']:.1f}, \ renters {h['net_renters']:.2f} \\ years of "
+            flush(rf"median net worth: \\ owners {h['net_owners']:.1f}, \ renters {h['net_renters']:.2f} \\ years of "
                   r"income", font_size=18, color=GREY_A),
-            label(rf"share spent: \\ owners {h['mpc_owners']:.2f}, \ renters {h['mpc_renters']:.2f}", font_size=19,
+            flush(rf"share spent: \\ owners {h['mpc_owners']:.2f}, \ renters {h['mpc_renters']:.2f}", font_size=19,
                   color=WHITE),
             label(rf"against net worth: \ correlation {h['corr_net']:+.2f}", font_size=18, color=GREY_A),
             label(rf"against liquid wealth: \ {h['corr_liquid']:+.2f}", font_size=18, color=SPEND),

@@ -90,9 +90,9 @@ class Counting(WatchScene):
             label(r"random 0/1 matrices, \ exact integer arithmetic", font_size=20, color=GREY_A),
             label('Ryser: subset inclusion--exclusion, $O(n2^n)$ integer arithmetic operations',
                   font_size=20, color=HEAD),
-            label(rf"$n = {last['n']}$: \ {words(last['perm'])} \\ perfect matchings, \ in {last['perm_s']:.1f} s",
+            flush(rf"$n = {last['n']}$: \ {words(last['perm'])} \\ perfect matchings, \ in {last['perm_s']:.1f} s",
                   font_size=20, color=HEAD),
-            label(rf"the determinant: \ {last['det_s'] * 1000:.2f} ms; \\ at $n = 200$, \ {big[200]:.2f} s",
+            flush(rf"the determinant: \ {last['det_s'] * 1000:.2f} ms; \\ at $n = 200$, \ {big[200]:.2f} s",
                   font_size=20, color=DATA),
             label('30 actual call intervals per matrix; medians on this host; arithmetic bit costs matter', font_size=20, color=NO),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).next_to(ax, RIGHT, buff=0.7).align_to(ax, UP)

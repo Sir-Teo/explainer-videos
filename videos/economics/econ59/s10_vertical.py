@@ -122,9 +122,9 @@ class Vertical(VoiceoverScene):
         side = VGroup(
             label(r"above the line, \ the merger raises costs on balance", font_size=20, color=CARTEL),
             label(r"below it, \ the saving wins", font_size=20, color=SAVE),
-            label(r"the departure rate in a blackout: \\ the input the trial turned on", font_size=20,
+            flush(r"the departure rate in a blackout: \\ the input the trial turned on", font_size=20,
                   color=E.ACCENT),
-            label(r"the government estimated it from surveys and models; \\ the defence said going dark would cost "
+            flush(r"the government estimated it from surveys and models; \\ the defence said going dark would cost "
                   r"too much \\ in fees and advertising, \\ and offered to arbitrate instead", font_size=17,
                   color=GREY_B),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.35)

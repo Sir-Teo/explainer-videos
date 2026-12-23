@@ -70,11 +70,11 @@ class Farms(VoiceoverScene):
                             label(rf"{100 * v:.0f}\%", font_size=17, color=WHITE).next_to(r, UP, buff=0.06)))
         Tf = TRUTH["fert"]
         side = VGroup(
-            label(rf"the Island's farmers: \\ $\beta$ from {Tf['beta_lo']} to 1, \\ {100 * Tf['naive']:.0f}\% naive",
+            flush(rf"the Island's farmers: \\ $\beta$ from {Tf['beta_lo']} to 1, \\ {100 * Tf['naive']:.0f}\% naive",
                   font_size=18, color=WHITE),
-            label(r"the harvest offer \\ removes the trip \\ while cash is there", font_size=18, color=GAIN),
-            label(r"later, \ the cash \\ is already gone", font_size=18, color=HOLD),
-            label(rf"if all were patient: \\ {100 * Pt['base']:.0f}\% would use it \\ with no offer", font_size=18,
+            flush(r"the harvest offer \\ removes the trip \\ while cash is there", font_size=18, color=GAIN),
+            flush(r"later, \ the cash \\ is already gone", font_size=18, color=HOLD),
+            flush(rf"if all were patient: \\ {100 * Pt['base']:.0f}\% would use it \\ with no offer", font_size=18,
                   color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.3)
         tag = island_tag(corner=DR, font_size=14)

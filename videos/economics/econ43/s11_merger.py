@@ -63,12 +63,12 @@ class Merger(VoiceoverScene):
             a, b = ax.ax.c2p(idx.min() + 0.08, -0.003), ax.ax.c2p(idx.max() + 0.92, -0.003)
             marks.add(Line(a, b, color=FIRM[f], stroke_width=6))
         side = VGroup(
-            label(rf"the two smaller firms merge: \\ {100 * M['share_merged']:.0f}\% of sales", font_size=18,
+            flush(rf"the two smaller firms merge: \\ {100 * M['share_merged']:.0f}\% of sales", font_size=18,
                   color=WHITE),
-            label(rf"Herfindahl: \ {M['hhi0']:,.0f} $\to$ \\ {M['hhi1']:,.0f} \ (+{M['dhhi']:,.0f})", font_size=18,
+            flush(rf"Herfindahl: \ {M['hhi0']:,.0f} $\to$ \\ {M['hhi1']:,.0f} \ (+{M['dhhi']:,.0f})", font_size=18,
                   color=GREY_A),
             label(rf"their prices: \ +{100 * M['dp_merged']:.1f}\%", font_size=19, color=LOSS),
-            label(rf"rivals: \ +{100 * M['dp_rivals']:.1f}\%: \\ they follow a little", font_size=19, color=DEMAND),
+            flush(rf"rivals: \ +{100 * M['dp_rivals']:.1f}\%: \\ they follow a little", font_size=19, color=DEMAND),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.33).to_edge(RIGHT, buff=0.35)
         tag = island_tag(corner=DR, font_size=14)
         with self.voiceover(
@@ -109,9 +109,9 @@ class Merger(VoiceoverScene):
             r.move_to(np.array([-3.0 + 1.3 * k, -2.4 + v * 9, 0]))
             bars.add(VGroup(r, label(rf"{100 * v:.0f}\%", font_size=19, color=WHITE).next_to(r, UP, buff=0.1)))
         side = VGroup(
-            label(rf"the merged brands' costs \\ must fall about {100 * M['cmcr_merged']:.0f}\% \\ for prices to "
+            flush(rf"the merged brands' costs \\ must fall about {100 * M['cmcr_merged']:.0f}\% \\ for prices to "
                   r"stay put", font_size=20, color=GAIN),
-            label(r"savings that large \\ are rare, \ and must be \\ verifiable and specific \\ to the merger",
+            flush(r"savings that large \\ are rare, \ and must be \\ verifiable and specific \\ to the merger",
                   font_size=19, color=HOLD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).move_to(RIGHT * 3.6 + DOWN * 0.9)
         tag = published_tag(r"Werden (1996); \ the Island", corner=DR, font_size=11)
@@ -144,12 +144,12 @@ class Merger(VoiceoverScene):
         lg = dot(ax, 0.0, N["logit"], LOSS, 0.1)
         gm = dot(ax, N["game_sigma"], N["at_game"], PRICE, 0.09)
         side = VGroup(
-            label(rf"plain logit \ ($\sigma$ = 0): \\ an identical copy \\ is worth \${N['logit']:.3f} \\ to every "
+            flush(rf"plain logit \ ($\sigma$ = 0): \\ an identical copy \\ is worth \${N['logit']:.3f} \\ to every "
                   r"shopper", font_size=18, color=LOSS),
-            label(rf"the game's nests \\ ($\sigma$ = {N['game_sigma']}): \ \${N['at_game']:.3f}", font_size=18,
+            flush(rf"the game's nests \\ ($\sigma$ = {N['game_sigma']}): \ \${N['at_game']:.3f}", font_size=18,
                   color=PRICE),
-            label(r"perfect substitutes: \\ nothing", font_size=18, color=BLP_C),
-            label(rf"Petrin: \ the minivan \\ ({N['minivan']}); \ who buys \\ tells what it is \\ worth",
+            flush(r"perfect substitutes: \\ nothing", font_size=18, color=BLP_C),
+            flush(rf"Petrin: \ the minivan \\ ({N['minivan']}); \ who buys \\ tells what it is \\ worth",
                   font_size=18, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.35)
         tag = published_tag(tables.PETRIN_2002.tag + r"; \ the Island", corner=DR, font_size=11)

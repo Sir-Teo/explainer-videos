@@ -37,10 +37,10 @@ class Utility(VoiceoverScene):
             MathTex(r"w = (x\,y)^3", font_size=36),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35)
         rows = VGroup(
-            label(r"Debreu (1954): \ a complete, transitive, \\ continuous ranking has a utility function",
+            flush(r"Debreu (1954): \ a complete, transitive, \\ continuous ranking has a utility function",
                   font_size=23, color=E.ACCENT),
             forms,
-            label(r"three functions, \ one map of curves: \\ the same tastes", font_size=24, color=IC),
+            flush(r"three functions, \ one map of curves: \\ the same tastes", font_size=24, color=IC),
             label(r"only the order of the numbers means anything", font_size=24, color=WHITE),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).to_edge(RIGHT, buff=0.5)
         tag = published_tag(r"G.\ Debreu, in Thrall, Coombs and Davis, eds., \emph{Decision Processes} (1954)",
@@ -79,10 +79,10 @@ class Utility(VoiceoverScene):
         arrows = VGroup(*[Arrow(a.c2p(x, 9.7), a.c2p(x + 2, 0.3), buff=0.1, color=GREY_C, stroke_width=1.5,
                                 max_tip_length_to_length_ratio=0.06) for x in (2, 4, 6)])
         rows = VGroup(
-            label(r"the dictionary order: \\ more fish is always better; \\ coconuts only break ties", font_size=24),
+            flush(r"the dictionary order: \\ more fish is always better; \\ coconuts only break ties", font_size=24),
             label(r"complete \ and \ transitive", font_size=24, color=PASS),
-            label(r"but no two bundles are equally good: \\ no indifference curves at all", font_size=24),
-            label(r"every number for $(4, y)$ must sit above \\ every number for $(2, y')$: \ there are not "
+            flush(r"but no two bundles are equally good: \\ no indifference curves at all", font_size=24),
+            flush(r"every number for $(4, y)$ must sit above \\ every number for $(2, y')$: \ there are not "
                   r"\\ enough numbers for every fish count", font_size=22, color=VIOL),
             label(r"continuity fails: \ no utility function exists", font_size=24, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.45)

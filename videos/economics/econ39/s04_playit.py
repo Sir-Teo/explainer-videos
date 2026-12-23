@@ -120,7 +120,7 @@ class PlayIt(VoiceoverScene):
                                                              color=GREY_A).next_to(ax.ax.c2p(w, v), side_,
                                                                                    buff=0.08)))
         side = VGroup(
-            label(r"colour: \ how routine \\ the work was in 1980", font_size=17, color=WHITE),
+            flush(r"colour: \ how routine \\ the work was in 1980", font_size=17, color=WHITE),
             label(r"red: \ the four most routine", font_size=17, color=LOSS),
             label(r"green: \ the four least routine", font_size=17, color=GAIN),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.35)

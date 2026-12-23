@@ -36,13 +36,13 @@ class Ugc(WatchScene):
         gl = label(r"labels in $\{0, \ldots, k-1\}$; \ each edge: \ $x_b = x_a + c \pmod k$", font_size=18,
                    color=GREY_A).next_to(VGroup(nodes, edges), DOWN, buff=0.3)
         lines = VGroup(
-            label(r"each constraint is a \textbf{permutation}: \\ a label on one end fixes the other", font_size=21,
+            flush(r"each constraint is a \textbf{permutation}: \\ a label on one end fixes the other", font_size=21,
                   color=WHITE),
-            label(r"if all constraints can be met, \\ propagation finds a solution: \ easy", font_size=21, color=YES),
-            label(r"\textbf{UGC} \ (Khot, 2002): \ for every $\varepsilon$, \ for large $k$, \\ telling ``$1 - "
+            flush(r"if all constraints can be met, \\ propagation finds a solution: \ easy", font_size=21, color=YES),
+            flush(r"\textbf{UGC} \ (Khot, 2002): \ for every $\varepsilon$, \ for large $k$, \\ telling ``$1 - "
                   r"\varepsilon$ satisfiable'' from ``$\varepsilon$ satisfiable'' \\ is NP-hard", font_size=21,
                   color=HEAD),
-            label(r"almost-satisfiable is where propagation breaks: \\ one bad edge sends labels astray", font_size=21,
+            flush(r"almost-satisfiable is where propagation breaks: \\ one bad edge sends labels astray", font_size=21,
                   color=NO),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).next_to(nodes, RIGHT, buff=1.4).align_to(nodes, UP)
         fit_right(lines)

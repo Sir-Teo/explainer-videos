@@ -25,11 +25,11 @@ class Calvo(VoiceoverScene):
                         for _ in range(n)]).arrange_in_grid(rows=6, cols=10, buff=0.14).move_to(LEFT * 3.4 + DOWN * 0.3)
         side = VGroup(
             label(r"Guillermo Calvo, \ 1983", font_size=22, color=E.ACCENT),
-            label(r"each quarter a fairy visits a random third of the firms; \\ only they may reset their price",
+            flush(r"each quarter a fairy visits a random third of the firms; \\ only they may reset their price",
                   font_size=19, color=PRICE),
-            label(rf"a price lasts {b['mean_months']:.0f} months on average \\ (the median: \ about "
+            flush(rf"a price lasts {b['mean_months']:.0f} months on average \\ (the median: \ about "
                   rf"{b['median_months']:.0f})", font_size=19, color=STICKY),
-            label(r"absurd as a story; \\ wonderfully tractable as mathematics", font_size=20, color=HOLD),
+            flush(r"absurd as a story; \\ wonderfully tractable as mathematics", font_size=20, color=HOLD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).to_edge(RIGHT, buff=0.4)
         tag = published_tag(r"Calvo, \ \emph{Journal of Monetary Economics} 12(3) (1983)", corner=DR, font_size=12)
         with self.voiceover(
@@ -129,9 +129,9 @@ class Calvo(VoiceoverScene):
                 d, UR, buff=0.08)
             pts.append((d, lab))
         side = VGroup(
-            label(r"stickier prices, \\ a flatter curve", font_size=21, color=INFL),
-            label(r"from 4 months to 10, \\ the slope falls more than fourfold", font_size=19, color=E.ACCENT),
-            label(r"a flat curve: \ slack moves \\ inflation only slowly", font_size=19, color=GREY_A),
+            flush(r"stickier prices, \\ a flatter curve", font_size=21, color=INFL),
+            flush(r"from 4 months to 10, \\ the slope falls more than fourfold", font_size=19, color=E.ACCENT),
+            flush(r"a flat curve: \ slack moves \\ inflation only slowly", font_size=19, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).to_edge(RIGHT, buff=0.35)
         tag = island_tag(corner=DR, font_size=14)
         with self.voiceover(

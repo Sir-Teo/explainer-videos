@@ -31,12 +31,12 @@ class Recover(VoiceoverScene):
         true_ic = curve(ax, xs, np.array(v["true_ic"]), color=E.TRUTH, width=3, top=13, dashed=True)
         rows = VGroup(
             label(r"one of Bo's choices: \ 3.8 fish, \ 2.2 coconuts", font_size=23, color=WHITE),
-            label(r"red: \ every bundle he could have had \\ on a budget where he chose something \\ revealed no "
+            flush(r"red: \ every bundle he could have had \\ on a budget where he chose something \\ revealed no "
                   r"better: \ \emph{revealed worse}", font_size=21, color=VIOL),
-            label(r"green: \ bundles at least as good as choices \\ revealed better, \ and their averages "
+            flush(r"green: \ bundles at least as good as choices \\ revealed better, \ and their averages "
                   r"\\ (convex tastes): \ \emph{revealed better}", font_size=21, color=PASS),
-            label(r"his true indifference curve must run \\ between the two", font_size=23, color=E.TRUTH),
-            label(r"Varian (1982); \ tighter with more data: \\ Blundell, Browning and Crawford (2008)", font_size=20,
+            flush(r"his true indifference curve must run \\ between the two", font_size=23, color=E.TRUTH),
+            flush(r"Varian (1982); \ tighter with more data: \\ Blundell, Browning and Crawford (2008)", font_size=20,
                   color=GREY_B),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.4)
         tag = island_tag(r"simulated: Bo's eleven choices; the dashed curve is the planted one", corner=DR,
@@ -87,10 +87,10 @@ class Recover(VoiceoverScene):
         truth = Dot(a.c2p(*pr["truth"]), radius=0.11, color=E.TRUTH)
         rows = VGroup(
             label(rf"a new trip: \ {A:g} fish or {B:g} coconuts", font_size=24, color=BUDGET),
-            label(rf"any choice outside {pr['lo']:.1f} to {pr['hi']:.1f} fish \\ would contradict his eleven",
+            flush(rf"any choice outside {pr['lo']:.1f} to {pr['hi']:.1f} fish \\ would contradict his eleven",
                   font_size=24, color=PASS),
             label(rf"what he buys: \ {pr['truth'][0]:.1f} fish \ (planted)", font_size=24, color=E.TRUTH),
-            label(r"a forecast with no model of tastes at all: \\ only consistency", font_size=24, color=E.ACCENT),
+            flush(r"a forecast with no model of tastes at all: \\ only consistency", font_size=24, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.5)
         with self.voiceover(
             "The same logic forecasts. <bookmark mark='a'/> Send Bo on a twelfth trip, where his money buys ten fish "

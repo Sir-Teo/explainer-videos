@@ -62,11 +62,11 @@ class Early(VoiceoverScene):
         heck = path(ax, a, h, CHILD, 3.4)
         flat = path(ax, a, 0.35 + 0.0 * a, HOLD, 3.0)
         side = VGroup(
-            label(r"Heckman's argument: \\ skills beget skills, \\ so early returns \\ are highest", font_size=17,
+            flush(r"Heckman's argument: \\ skills beget skills, \\ so early returns \\ are highest", font_size=17,
                   color=CHILD),
-            label(r"a shape argued from \\ theory and a few \\ programmes, \ not \\ a fitted curve", font_size=17,
+            flush(r"a shape argued from \\ theory and a few \\ programmes, \ not \\ a fitted curve", font_size=17,
                   color=GREY_A),
-            label(r"Rea and Burton, \\ hundreds of \\ programmes: \ no \\ fall with age", font_size=17, color=HOLD),
+            flush(r"Rea and Burton, \\ hundreds of \\ programmes: \ no \\ fall with age", font_size=17, color=HOLD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.3)
         tag = published_tag(r"Heckman, \ Science (2006); \ Rea and Burton, \ J. Econ. Surveys (2020)", corner=DR,
                             font_size=11)

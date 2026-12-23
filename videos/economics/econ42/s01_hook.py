@@ -24,11 +24,11 @@ class Hook(VoiceoverScene):
         enrolled = drawn[: n * O["places"] // O["signups"]]
         batches = np.array_split(drawn, 7)
         side = VGroup(
-            label(rf"Oregon, \ 2008: \\ about {O['signups']:,} people \\ on the list", font_size=20, color=WHITE),
+            flush(rf"Oregon, \ 2008: \\ about {O['signups']:,} people \\ on the list", font_size=20, color=WHITE),
             label(r"each dot: \ 100 people", font_size=17, color=GREY_A),
-            label(rf"about {O['drawn']:,} names \\ drawn by lottery, \\ March to September", font_size=20,
+            flush(rf"about {O['drawn']:,} names \\ drawn by lottery, \\ March to September", font_size=20,
                   color=LOTTO),
-            label(rf"about {O['places']:,} places \\ in Medicaid", font_size=20, color=GAIN),
+            flush(rf"about {O['places']:,} places \\ in Medicaid", font_size=20, color=GAIN),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.35)
         month = label(r"March", font_size=22, color=LOTTO).next_to(dots, UP, buff=0.2)
         tag = published_tag(r"NBER, \ the Oregon Health Insurance Experiment; \ Oregon's Medicaid Advisory "

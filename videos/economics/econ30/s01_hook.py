@@ -74,13 +74,13 @@ class Hook(VoiceoverScene):
         flex = path(ax, t, np.clip(S["flex"], -4, 20), FLEX, 2.2, smooth=False)
         stk = path(ax, t, np.clip(S["sticky"], -4, 20), STICKY, 3, smooth=False)
         side = VGroup(
-            label(r"orange: \ prices that change often \\ (petrol excluded: \ clothes, \\ cars, \ hotel rooms...)",
+            flush(r"orange: \ prices that change often \\ (petrol excluded: \ clothes, \\ cars, \ hotel rooms...)",
                   font_size=18, color=FLEX),
-            label(r"blue: \ prices that change rarely \\ (rents, \ haircuts, \\ insurance, \ fees...)", font_size=18,
+            flush(r"blue: \ prices that change rarely \\ (rents, \ haircuts, \\ insurance, \ fees...)", font_size=18,
                   color=STICKY),
-            label(rf"2022: \ the flexible ones rose {S['peak_flex_2022']:.0f}\%; \\ the sticky ones "
+            flush(rf"2022: \ the flexible ones rose {S['peak_flex_2022']:.0f}\%; \\ the sticky ones "
                   rf"{S['peak_sticky_2022']:.1f}\%", font_size=18, color=E.ACCENT),
-            label(r"two kinds of price, \\ two kinds of inflation", font_size=20, color=WHITE),
+            flush(r"two kinds of price, \\ two kinds of inflation", font_size=20, color=WHITE),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.38).to_edge(RIGHT, buff=0.3)
         tag = data_tag(r"Federal Reserve Bank of Atlanta: \ sticky- and flexible-price CPIs less food and energy, \ "
                        r"via FRED", corner=DR, font_size=12)

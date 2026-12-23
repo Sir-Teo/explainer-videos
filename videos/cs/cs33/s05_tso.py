@@ -88,11 +88,11 @@ class Tso(WatchScene):
             steps.add(mono(t, 18, c))
         steps.arrange(DOWN, aligned_edge=LEFT, buff=0.07).next_to(head, DOWN, buff=0.4).to_edge(LEFT, buff=1.2)
         notes = VGroup(
-            label(r"P0's stores sit in its buffer: \\ P1 reads \texttt{flag0 = 0} from memory", font_size=21,
+            flush(r"P0's stores sit in its buffer: \\ P1 reads \texttt{flag0 = 0} from memory", font_size=21,
                   color=NO),
-            label(r"P1's stores sit in its buffer too: \\ P0 had read \texttt{flag1 = 0}", font_size=21, color=NO),
+            flush(r"P1's stores sit in its buffer too: \\ P0 had read \texttt{flag1 = 0}", font_size=21, color=NO),
             label(r"both enter: \ \textbf{10 steps}", font_size=23, color=NO),
-            label(r"the fix: \ a \textbf{fence} after the two stores \\ (\texttt{mfence}: \ wait for the buffer to "
+            flush(r"the fix: \ a \textbf{fence} after the two stores \\ (\texttt{mfence}: \ wait for the buffer to "
                   r"drain)", font_size=21, color=YES),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).next_to(steps, RIGHT, buff=1.0).align_to(steps, UP)
         with self.voiceover(
@@ -134,12 +134,12 @@ class Tso(WatchScene):
             tab.cells[i + 1][3].set_color(YES if r[3] == "safe" else NO)
         mp = lt["models"]
         notes = VGroup(
-            label(r"\textbf{SC}: \ steps interleave \\ (Lamport 1979)", font_size=19, color=WHITE),
-            label(r"\textbf{TSO}: \ one FIFO buffer per core \\ (x86; \ Sewell et al. 2010)", font_size=19,
+            flush(r"\textbf{SC}: \ steps interleave \\ (Lamport 1979)", font_size=19, color=WHITE),
+            flush(r"\textbf{TSO}: \ one FIFO buffer per core \\ (x86; \ Sewell et al. 2010)", font_size=19,
                   color=HEAD),
-            label(r"\textbf{PSO}: \ stores to different \\ addresses drain in any order \\ (SPARC; \ Arm is weaker "
+            flush(r"\textbf{PSO}: \ stores to different \\ addresses drain in any order \\ (SPARC; \ Arm is weaker "
                   r"still)", font_size=19, color=LAM),
-            label(rf"message passing, \ \texttt{{data = 42; flag = 1}}: \\ under PSO the reader can see the flag "
+            flush(rf"message passing, \ \texttt{{data = 42; flag = 1}}: \\ under PSO the reader can see the flag "
                   rf"\\ and stale data: \ {mp['pso']['mp']}", font_size=19, color=NO),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).next_to(tab, RIGHT, buff=0.5).align_to(tab, UP)
         if notes.get_right()[0] > 6.9:

@@ -23,9 +23,9 @@ class Curve(VoiceoverScene):
         d1 = dot(ax, 2.5, p["w25"], color=INFL, r=0.09)
         side = VGroup(
             MathTex(r"\dot w + 0.900 = 9.638\,u^{-1.394}", font_size=32, color=WAGE),
-            label(r"fitted to Britain, \ 1861--1913, \\ and it fitted 1948--57 too", font_size=19, color=GREY_A),
-            label(r"wages stable at about \\ 5$\tfrac12$\% unemployment", font_size=20, color=OUTPUT),
-            label(rf"at 2$\tfrac12$\%: \ wages rise {p['w25']:.1f}\%, \\ about as fast as productivity, \\ so prices "
+            flush(r"fitted to Britain, \ 1861--1913, \\ and it fitted 1948--57 too", font_size=19, color=GREY_A),
+            flush(r"wages stable at about \\ 5$\tfrac12$\% unemployment", font_size=20, color=OUTPUT),
+            flush(rf"at 2$\tfrac12$\%: \ wages rise {p['w25']:.1f}\%, \\ about as fast as productivity, \\ so prices "
                   r"stay stable", font_size=19, color=INFL),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).to_edge(RIGHT, buff=0.35)
         tag = published_tag(r"Phillips, \ Economica 25(100) (1958): \ 283--299", corner=DR, font_size=12)
@@ -67,11 +67,11 @@ class Curve(VoiceoverScene):
                         for x, y, yy in zip(np.array(u["unemployment"])[k], np.array(u["inflation"])[k], ys[k])
                         if yy in (1961, 1965, 1969)])
         side = VGroup(
-            label(r"Samuelson and Solow, \ 1960: \\ the menu for America", font_size=20, color=CB),
-            label(r"stable prices: \\ 5--6\% unemployment", font_size=19, color=CB),
-            label(r"3\% unemployment: \\ prices rising 4--5\% a year", font_size=19, color=CB),
-            label(r"the 1960s marched up it: \\ 1961 to 1969", font_size=20, color=EXPECT),
-            label(r"they warned it might shift; \\ few listened", font_size=19, color=HOLD),
+            flush(r"Samuelson and Solow, \ 1960: \\ the menu for America", font_size=20, color=CB),
+            flush(r"stable prices: \\ 5--6\% unemployment", font_size=19, color=CB),
+            flush(r"3\% unemployment: \\ prices rising 4--5\% a year", font_size=19, color=CB),
+            flush(r"the 1960s marched up it: \\ 1961 to 1969", font_size=20, color=EXPECT),
+            flush(r"they warned it might shift; \\ few listened", font_size=19, color=HOLD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.35)
         tag = published_tag(r"Samuelson and Solow, \ AER 50(2) (1960): \ 177--194; \ BLS via FRED", corner=DR,
                             font_size=12)

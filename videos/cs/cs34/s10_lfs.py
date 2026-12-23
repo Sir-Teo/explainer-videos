@@ -80,7 +80,7 @@ class Lfs(WatchScene):
         cols = {"greedy, uniform": HEAD, "greedy, hot and cold": NO, "cost-benefit, hot and cold": YES}
         cs = VGroup(*[curve(ax, us, d["curves"][k], c, width=2.5) for k, c in cols.items()])
         keys = VGroup(
-            label(r"$2/(1-u)$: \ cleaning segments \\ as full as the disk", font_size=18, color=GREY_B),
+            flush(r"$2/(1-u)$: \ cleaning segments \\ as full as the disk", font_size=18, color=GREY_B),
             *[label(k, font_size=18, color=c) for k, c in cols.items()],
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.2).move_to([4.6, 1.0, 0])
         exp = VGroup(

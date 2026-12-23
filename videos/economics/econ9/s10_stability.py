@@ -26,11 +26,11 @@ class Stability(VoiceoverScene):
             paths.add(VMobject(stroke_color=c, stroke_width=3).set_points_smoothly(pts))
             starts.add(Dot(pts[0], radius=0.07, color=c))
         side = VGroup(
-            label(r"Walras's auctioneer calls out prices; \\ nobody trades until every market clears", font_size=22),
+            flush(r"Walras's auctioneer calls out prices; \\ nobody trades until every market clears", font_size=22),
             MathTex(r"\frac{dp_k}{dt} = z_k(p)", font_size=40, color=E.ACCENT),
             label(r"raise the price of whatever is in excess demand", font_size=21, color=GREY_A),
             label(r"from any start, \ the island's prices find it", font_size=22, color=CC),
-            label(r"Arrow, Block and Hurwicz (1959): \\ when all goods are gross substitutes, \\ the auctioneer "
+            flush(r"Arrow, Block and Hurwicz (1959): \\ when all goods are gross substitutes, \\ the auctioneer "
                   r"always succeeds", font_size=21, color=CC),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.45)
         tag = agora_tag(corner=DR, font_size=15)
@@ -65,7 +65,7 @@ class Stability(VoiceoverScene):
         mover = Dot(pts[0], radius=0.1, color=HOLD)
         side = VGroup(
             label(r"Scarf (1960): \ three traders, \ three goods", font_size=23, color=HOLD),
-            label(r"trader $i$ owns one unit of good $i$, \\ and wants goods $i$ and $i+1$ in equal amounts",
+            flush(r"trader $i$ owns one unit of good $i$, \\ and wants goods $i$ and $i+1$ in equal amounts",
                   font_size=21),
             label(r"the only equilibrium: \ equal prices", font_size=22, color=E.ACCENT),
             label(r"the auctioneer circles it for ever", font_size=23, color=HOLD),

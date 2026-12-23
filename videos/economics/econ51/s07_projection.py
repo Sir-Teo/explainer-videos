@@ -48,10 +48,10 @@ class Projection(VoiceoverScene):
         curve = path(ax, P["resid_k"], r / scale, PROJ, 3.0)
         nodes = VGroup(*[dot(ax, x, 0, WHITE, 0.09) for x in P["nodes"]])
         side = VGroup(
-            label(r"degree 3: \ four \\ coefficients", font_size=19, color=PROJ),
-            label(r"white: \ the four \\ Chebyshev nodes, \\ where the residual \\ is set to zero", font_size=18,
+            flush(r"degree 3: \ four \\ coefficients", font_size=19, color=PROJ),
+            flush(r"white: \ the four \\ Chebyshev nodes, \\ where the residual \\ is set to zero", font_size=18,
                   color=WHITE),
-            label(rf"largest residual: \\ ${scale / 10 ** np.floor(np.log10(scale)):.1f} \times "
+            flush(rf"largest residual: \\ ${scale / 10 ** np.floor(np.log10(scale)):.1f} \times "
                   rf"10^{{{int(np.floor(np.log10(scale)))}}}$", font_size=17, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.35)
         with self.voiceover(
@@ -85,10 +85,10 @@ class Projection(VoiceoverScene):
         gal = dot(ax, 4, P["galerkin5"], VALUE, 0.1)
         slope = (rows[-1]["ee"] - rows[0]["ee"]) / (rows[-1]["degree"] - rows[0]["degree"])
         side = VGroup(
-            label(rf"each extra degree: \\ about {10 ** (-slope):.0f} times \\ more accurate", font_size=19,
+            flush(rf"each extra degree: \\ about {10 ** (-slope):.0f} times \\ more accurate", font_size=19,
                   color=PROJ),
-            label(r"purple: \ Galerkin, \\ degree 4", font_size=18, color=VALUE),
-            label(rf"degree 8: \ one dollar \\ in {10 ** (-rows[7]['ee']) / 1e6:.0f} million, \\ in "
+            flush(r"purple: \ Galerkin, \\ degree 4", font_size=18, color=VALUE),
+            flush(rf"degree 8: \ one dollar \\ in {10 ** (-rows[7]['ee']) / 1e6:.0f} million, \\ in "
                   rf"{1000 * rows[7]['seconds']:.0f} milliseconds", font_size=18, color=WHITE),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).to_edge(RIGHT, buff=0.35)
         with self.voiceover(

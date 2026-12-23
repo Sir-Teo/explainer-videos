@@ -55,9 +55,9 @@ class PlayIt(VoiceoverScene):
                     .next_to(ax.ax.c2p(k + 1, 0), DOWN, buff=0.12))
         side = VGroup(
             label(r"A: \ Portugal, \ by far", font_size=22, color=CHIP[0]),
-            label(r"white bars: \\ what gravity predicts \\ from GDP, \ distance, \\ border and language", font_size=18,
+            flush(r"white bars: \\ what gravity predicts \\ from GDP, \ distance, \\ border and language", font_size=18,
                   color=WHITE),
-            label(r"trade $\propto$ \\ size $\times$ size $/$ distance", font_size=20, color=E.ACCENT),
+            flush(r"trade $\propto$ \\ size $\times$ size $/$ distance", font_size=20, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.4)
         tag = data_tag(r"CEPII Gravity database (BACI), \ 2019; \ this film's gravity fit", corner=DR, font_size=12)
         with self.voiceover(

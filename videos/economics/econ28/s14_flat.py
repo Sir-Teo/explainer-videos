@@ -35,7 +35,7 @@ class Flat(VoiceoverScene):
             label(rf"1960--1983: \ slope {e['slope']:.2f}", font_size=21, color=INFL),
             label(rf"1984--1999: \ {m['slope']:.2f}", font_size=21, color=EXPECT),
             label(rf"2000--2019: \ {l_['slope']:.2f}", font_size=21, color=CB),
-            label(r"a point of slack once moved \\ inflation half a point a year; \\ now a tenth or less",
+            flush(r"a point of slack once moved \\ inflation half a point a year; \\ now a tenth or less",
                   font_size=19, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.42).to_edge(RIGHT, buff=0.35)
         tag = data_tag(r"BLS: \ core CPI and unemployment; \ CBO: \ the natural rate; \ annual, \ via FRED", corner=DR,

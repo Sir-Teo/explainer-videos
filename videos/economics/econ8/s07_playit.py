@@ -38,7 +38,7 @@ class PlayIt(VoiceoverScene):
             label(r"4 slipways, \ already rented \ (\$1{,}600)", font_size=24, color=CAP),
             label(r"a boat sells for \$1{,}200", font_size=24, color=OUT),
             label(r"a shipwright costs \$1{,}000 a month", font_size=24, color=LAB),
-            label(r"each one hired adds fewer boats \\ than the one before", font_size=23, color=GREY_A),
+            flush(r"each one hired adds fewer boats \\ than the one before", font_size=23, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.6)
         tag = island_tag(corner=DR, font_size=15)
         with self.voiceover(
@@ -85,14 +85,14 @@ class PlayIt(VoiceoverScene):
                           stroke_width=2.5)
         prof = np.array(p["profit"])
         side = VGroup(
-            label(rf"hire while a shipwright's boats \\ are worth more than his wage: \ {hired}", font_size=26,
+            flush(rf"hire while a shipwright's boats \\ are worth more than his wage: \ {hired}", font_size=26,
                   color=E.ACCENT),
             label(r"the third adds \$1{,}079, \ the fourth only \$909", font_size=24),
             MathTex(r"p \cdot MP_L = w", font_size=40, color=E.ACCENT),
-            label(rf"profit with {hired}: \ \${prof[hired]:,.0f} a month; \\ with {hired + 1}: \ "
+            flush(rf"profit with {hired}: \ \${prof[hired]:,.0f} a month; \\ with {hired + 1}: \ "
                   rf"\${prof[hired + 1]:,.0f}; \ with {hired - 1}: \ \${prof[hired - 1]:,.0f}".replace(",", "{,}"),
                   font_size=23),
-            label(r"the slipways' \$1{,}600 changes the profit, \\ not the decision", font_size=22, color=GREY_A),
+            flush(r"the slipways' \$1{,}600 changes the profit, \\ not the decision", font_size=22, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.5)
         with self.voiceover(
             "The rule is to compare each shipwright's value with his wage. <bookmark mark='a'/> The first two are "

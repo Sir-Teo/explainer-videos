@@ -41,7 +41,7 @@ class AdWork(VoiceoverScene):
             label(rf"{100 * f:.0f}\% of searchers are regulars, \ who buy 30\% of the time, \ ad or no ad",
                   font_size=18, color=DRIVER),
             label(r"the rest buy 2\% of the time; \ seeing the ad adds 0.3 points", font_size=18, color=RIDER),
-            label(r"half of all searchers click the ad when it is there, \\ at 50 cents a click; \ otherwise they "
+            flush(r"half of all searchers click the ad when it is there, \\ at 50 cents a click; \ otherwise they "
                   r"click the free link", font_size=18, color=GREY_A),
             label(rf"the dashboard's return: \ +{100 * A['attributed_roi']:,.0f}\%".replace(",", "{,}"),
                   font_size=22, color=AD),

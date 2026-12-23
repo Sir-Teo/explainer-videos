@@ -31,14 +31,14 @@ class Measure(VoiceoverScene):
         exl = label(rf"benefits end: \ week {W['K']}", font_size=16, color=UNEMP).next_to(ax.ax.c2p(W["K"], 0.16),
                                                                                        RIGHT, buff=0.1)
         side = VGroup(
-            label(rf"the Island: \ half the wage \\ for {W['K']} weeks, \ then a fifth; \\ no savings", font_size=17,
+            flush(rf"the Island: \ half the wage \\ for {W['K']} weeks, \ then a fifth; \\ no savings", font_size=17,
                   color=GREY_A),
-            label(rf"week 1: \ {100 * W['h0']:.1f}\%; \\ the last week and after: \\ {100 * W['h_after']:.1f}\%",
+            flush(rf"week 1: \ {100 * W['h0']:.1f}\%; \\ the last week and after: \\ {100 * W['h_after']:.1f}\%",
                   font_size=18, color=HAZARD),
             label(rf"average spell: \ {W['duration']:.1f} weeks", font_size=18, color=WHITE),
-            label(rf"a 10\% higher benefit: \\ spells {100 * W['ten_pct']:.1f}\% longer \\ (elasticity "
+            flush(rf"a 10\% higher benefit: \\ spells {100 * W['ten_pct']:.1f}\% longer \\ (elasticity "
                   rf"{W['level']:.2f})", font_size=18, color=COST),
-            label(rf"30 weeks instead of 20: \\ {100 * -W['ccw']:.0f}\% fewer find work \\ in the first 20",
+            flush(rf"30 weeks instead of 20: \\ {100 * -W['ccw']:.0f}\% fewer find work \\ in the first 20",
                   font_size=18, color=COST),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.28).to_edge(RIGHT, buff=0.3)
         tag = island_tag(corner=DR, font_size=14)

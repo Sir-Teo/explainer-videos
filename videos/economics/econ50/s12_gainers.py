@@ -31,10 +31,10 @@ class Gainers(VoiceoverScene):
         xl = label(r"tenths of families, \ poorest to richest, \ under the old credit", font_size=15,
                    color=GREY_A).next_to(ax, DOWN, buff=0.5)
         side = VGroup(
-            label(rf"poorest tenth: \\ +\${g[0]:,.0f}, \ more than \\ their whole income \\ before".replace(",", "{,}"),
+            flush(rf"poorest tenth: \\ +\${g[0]:,.0f}, \ more than \\ their whole income \\ before".replace(",", "{,}"),
                   font_size=17, color=CHILD),
-            label(r"middle: \ about \\ \$1,400--1,800".replace(",", "{,}"), font_size=17, color=WHITE),
-            label(rf"richest tenth: \\ +\${g[-1]:,.0f}, \ phased out".replace(",", "{,}"), font_size=17, color=OLD),
+            flush(r"middle: \ about \\ \$1,400--1,800".replace(",", "{,}"), font_size=17, color=WHITE),
+            flush(rf"richest tenth: \\ +\${g[-1]:,.0f}, \ phased out".replace(",", "{,}"), font_size=17, color=OLD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).to_edge(RIGHT, buff=0.35)
         tag = island_tag(corner=DR, font_size=13)
         with self.voiceover(

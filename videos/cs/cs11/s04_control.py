@@ -63,7 +63,7 @@ class Control(WatchScene):
         notes = VGroup(
             label(r"1. \ is \texttt{c} between 0 and 7? \ if not, \ return", font_size=19, color=GREY_A),
             label(r"2. \ load entry \texttt{c} of the table \texttt{.L4}", font_size=19, color=DATA),
-            label("3. \\ in-range case: add base and offset, then one indirect jump", font_size=19,
+            flush("3. \\ in-range case: add base and offset, then one indirect jump", font_size=19,
                   color=CTRL),
             label(r"each case ends in \texttt{jmp}, \ not \texttt{call}: \ a tail call \ (chapter 5)", font_size=19,
                   color=FUNC),

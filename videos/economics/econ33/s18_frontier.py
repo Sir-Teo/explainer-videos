@@ -47,9 +47,9 @@ class Frontier(VoiceoverScene):
         side = VGroup(
             label(rf"2008: \ \${F['peak08']:.1f} trillion", font_size=20, color=CB),
             label(rf"{F['last_date'][:4]}: \ \${F['last']:.1f} trillion", font_size=20, color=CB),
-            label(r"runnable money \\ outside the banks: \\ rescued in 2008, \\ and again in March 2020", font_size=19,
+            flush(r"runnable money \\ outside the banks: \\ rescued in 2008, \\ and again in March 2020", font_size=19,
                   color=CRISIS),
-            label(r"the new questions: \\ funds, \ insurers, \ private credit, \\ stablecoins; \ climate and \\ "
+            flush(r"the new questions: \\ funds, \ insurers, \ private credit, \\ stablecoins; \ climate and \\ "
                   r"cyber risk", font_size=19, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.3)
         tag = data_tag(r"Board of Governors, \ Financial Accounts (Z.1), \ via FRED: \ MMMFFAQ027S", corner=DR,

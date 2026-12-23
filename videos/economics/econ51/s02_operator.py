@@ -52,9 +52,9 @@ class Operator(VoiceoverScene):
             steps.add(seg(ax, x, x, x, y, WHITE, 1.6), seg(ax, x, y, y, y, WHITE, 1.6))
             x = y
         side = VGroup(
-            label(r"a contraction: \\ it brings any two \\ guesses closer, \\ by a factor $\beta < 1$", font_size=20,
+            flush(r"a contraction: \\ it brings any two \\ guesses closer, \\ by a factor $\beta < 1$", font_size=20,
                   color=VALUE),
-            label(r"so the iterates \\ walk to the one \\ fixed point, \\ from anywhere", font_size=20,
+            flush(r"so the iterates \\ walk to the one \\ fixed point, \\ from anywhere", font_size=20,
                   color=POLICY),
             label(r"Banach's theorem \ (1922)", font_size=18, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.45).to_edge(RIGHT, buff=0.6)
@@ -91,9 +91,9 @@ class Operator(VoiceoverScene):
                     dashed=True)
         r_last = G["ratio"][-1]
         side = VGroup(
-            label(r"each round, \\ the change shrinks \\ by the factor $\beta$", font_size=20, color=WHITE),
+            flush(r"each round, \\ the change shrinks \\ by the factor $\beta$", font_size=20, color=WHITE),
             label(rf"measured: \ {r_last:.3f}", font_size=20, color=VFI),
-            label(rf"to shrink it a million \\ times: \ $\log 10^{{-6}} / \log 0.96$ \\ $\approx 338$ rounds; \ "
+            flush(rf"to shrink it a million \\ times: \ $\log 10^{{-6}} / \log 0.96$ \\ $\approx 338$ rounds; \ "
                   rf"it took {G['vfi_iters']}", font_size=18, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).to_edge(RIGHT, buff=0.35)
         tag = label(r"computed: \ 300 grid points", font_size=13, color=GREY_B).to_corner(DL, buff=0.3)

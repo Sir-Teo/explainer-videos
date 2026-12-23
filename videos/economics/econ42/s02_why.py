@@ -27,13 +27,13 @@ class Why(VoiceoverScene):
         floor = seg(ax, 1, P["floor"], 6, P["floor"], LOSS, 1.6, dashed=True)
         m = P["marks"]
         side = VGroup(
-            label(rf"each member loses their job \\ with chance {100 * P['p_low']:.0f}\% in a normal year, \\ "
+            flush(rf"each member loses their job \\ with chance {100 * P['p_low']:.0f}\% in a normal year, \\ "
                   rf"{100 * P['p_high']:.0f}\% in a recession \\ (one year in seven)", font_size=17, color=GREY_A),
-            label(rf"green: \ risks independent; \\ 10,000 members: \ {100 * m['10000']['independent']:.0f}\%",
+            flush(rf"green: \ risks independent; \\ 10,000 members: \ {100 * m['10000']['independent']:.0f}\%",
                   font_size=18, color=GAIN),
-            label(rf"red: \ a recession hits \\ everyone at once: \\ never below {100 * P['floor']:.0f}\%",
+            flush(rf"red: \ a recession hits \\ everyone at once: \\ never below {100 * P['floor']:.0f}\%",
                   font_size=18, color=LOSS),
-            label(r"pooling removes \\ the first kind of risk, \\ not the second", font_size=19, color=E.ACCENT),
+            flush(r"pooling removes \\ the first kind of risk, \\ not the second", font_size=19, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.35)
         tag = island_tag(corner=DR, font_size=14)
         with self.voiceover(
@@ -105,11 +105,11 @@ class Why(VoiceoverScene):
         avg = seg(ax, 1967, C["mean"], 2027, C["mean"], GREY_B, 1.6, dashed=True)
         pk = dot(ax, C["peak_y"], C["peak"], LOSS, 0.08)
         side = VGroup(
-            label(rf"average since 1967: \\ {100 * C['mean']:.0f}\%", font_size=19, color=GREY_A),
+            flush(rf"average since 1967: \\ {100 * C['mean']:.0f}\%", font_size=19, color=GREY_A),
             label(rf"2019: \ {100 * C['y2019']:.0f}\%", font_size=19, color=UNEMP),
-            label(rf"{C['peak_y']}: \ {100 * C['peak']:.0f}\%: \\ the pandemic", font_size=19, color=LOSS),
+            flush(rf"{C['peak_y']}: \ {100 * C['peak']:.0f}\%: \\ the pandemic", font_size=19, color=LOSS),
             label(rf"{C['last_y']}: \ {100 * C['last']:.0f}\%", font_size=19, color=UNEMP),
-            label(r"the rest: \ not eligible, \\ benefits run out, \\ or never claimed", font_size=18,
+            flush(r"the rest: \ not eligible, \\ benefits run out, \\ or never claimed", font_size=18,
                   color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.35)
         tag = data_tag(r"Employment and Training Administration (CCSA) \ and BLS (UNEMPLOY), \ via FRED; \ "

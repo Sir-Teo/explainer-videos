@@ -27,7 +27,7 @@ class Cake(VoiceoverScene):
             label(r"eat some today, \ save the rest for tomorrow, \ for ever", font_size=21, color=GREY_A),
             label(rf"patience $\beta = {K['beta']}$: \ tomorrow's slice is worth {K['beta']} of today's",
                   font_size=21, color=VALUE),
-            label(r"$\log$: \ the first bite of the day is worth the most, \\ and a day with nothing is a disaster",
+            flush(r"$\log$: \ the first bite of the day is worth the most, \\ and a day with nothing is a disaster",
                   font_size=21, color=GREY_A),
             label(r"infinitely many choices at once: \ too many to search", font_size=21, color=HOLD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).next_to(eq, DOWN, buff=0.6)
@@ -151,7 +151,7 @@ class Cake(VoiceoverScene):
             label(r"pale: \ cake at the start of the day", font_size=19, color=E.ACCENT),
             label(rf"bright: \ eaten that day, \ {100 * (1 - b):.0f}\% of it", font_size=19, color=POLICY),
             label(rf"after 20 days: \ {left[-1]:.2f} left", font_size=19, color=GREY_A),
-            label(r"never all gone: \\ the cake shrinks by a tenth \\ a day, \ for ever", font_size=19,
+            flush(r"never all gone: \\ the cake shrinks by a tenth \\ a day, \ for ever", font_size=19,
                   color=VALUE),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.38).to_edge(RIGHT, buff=0.35)
         tag = island_tag(corner=DR, font_size=14)

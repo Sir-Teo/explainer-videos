@@ -34,14 +34,14 @@ class Credit(VoiceoverScene):
         star = Dot(a.c2p(c["R_star"], c["return_star"]), radius=0.09, color=EQ)
         par = DashedLine(a.c2p(100, 100), a.c2p(280, 100), color=GREY_B, stroke_width=1.5)
         side = VGroup(
-            label(rf"safe borrowers: \ succeed {100 * c['s_safe']:.0f}\% of the time; \\ risky ones: \ "
+            flush(rf"safe borrowers: \ succeed {100 * c['s_safe']:.0f}\% of the time; \\ risky ones: \ "
                   rf"{100 * c['s_risky']:.0f}\%; \ half of each; \\ the bank can't tell them apart", font_size=20),
-            label(r"a failed borrower repays nothing, \\ and chasing them costs the bank \$60", font_size=20,
+            flush(r"a failed borrower repays nothing, \\ and chasing them costs the bank \$60", font_size=20,
                   color=GREY_A),
-            label(r"raising the rate earns more from each borrower \\ who stays", font_size=20, color=BANK),
-            label(rf"but above \${c['safe_leave']:.0f} the safe borrowers' projects \\ no longer pay: \ they leave, \\ "
+            flush(r"raising the rate earns more from each borrower \\ who stays", font_size=20, color=BANK),
+            flush(rf"but above \${c['safe_leave']:.0f} the safe borrowers' projects \\ no longer pay: \ they leave, \\ "
                   r"and the bank's expected return drops", font_size=20, color=LOSS),
-            label(rf"the bank does best at \${c['R_star']:.0f}: \\ \${c['return_star']:.2f} back for every \$100",
+            flush(rf"the bank does best at \${c['R_star']:.0f}: \\ \${c['return_star']:.2f} back for every \$100",
                   font_size=21, color=EQ),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.28).to_edge(RIGHT, buff=0.3)
         tag = published_tag(r"after Stiglitz and Weiss, AER 71(3) (1981); \ the numbers: \ Agora", corner=DR,

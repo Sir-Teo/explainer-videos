@@ -101,14 +101,14 @@ class SuffixTree(WatchScene):
         head = label("Ukkonen's idea \\ (our small tree uses SA + LCP)", font_size=34).to_edge(UP, buff=0.35)
         lines = VGroup(
             label(r"inserting the $n$ suffixes one by one: \ $O(n^2)$ characters walked", font_size=22, color=NO),
-            label(r"Ukkonen (1995): \ grow the tree for $t_1 \dots t_i$ \\ into the tree for $t_1 \dots t_{i+1}$, \ online",
+            flush(r"Ukkonen (1995): \ grow the tree for $t_1 \dots t_i$ \\ into the tree for $t_1 \dots t_{i+1}$, \ online",
                   font_size=22, color=WHITE),
-            label('\\textbf{suffix links}: \\ from $c\\alpha$ to $\\alpha$ \\\\ related suffix-shortening idea; \\ a different invariant', font_size=22, color=LAM),
-            label(r"\textbf{open leaves}: \ a leaf's edge ends at ``the current end'', \\ so every leaf grows for free",
+            flush('\\textbf{suffix links}: \\ from $c\\alpha$ to $\\alpha$ \\\\ related suffix-shortening idea; \\ a different invariant', font_size=22, color=LAM),
+            flush(r"\textbf{open leaves}: \ a leaf's edge ends at ``the current end'', \\ so every leaf grows for free",
                   font_size=22, color=YES),
-            label(r"active point + edge skipping + suffix links: \\ amortized $O(n)$ for fixed alphabet", font_size=22,
+            flush(r"active point + edge skipping + suffix links: \\ amortized $O(n)$ for fixed alphabet", font_size=22,
                   color=HEAD),
-            label('linear-time theory assumes constant-time child lookup; \\ the diagram is a conceptual illustration', font_size=20,
+            flush('linear-time theory assumes constant-time child lookup; \\ the diagram is a conceptual illustration', font_size=20,
                   color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3)
         lines.width = min(lines.width, 6.0)
@@ -147,16 +147,16 @@ class SuffixTree(WatchScene):
         head = label(r"What a suffix tree answers", font_size=34).to_edge(UP, buff=0.35)
         rows = VGroup(
             label(r"\textbf{longest repeated substring}: \ the deepest branching node", font_size=22, color=DATA),
-            label(rf"in \textit{{Moby-Dick}}: \ {s['md_repeat_len']} characters, \ a chapter title \\ that appears in the "
+            flush(rf"in \textit{{Moby-Dick}}: \ {s['md_repeat_len']} characters, \ a chapter title \\ that appears in the "
                   r"contents and again in the text", font_size=20, color=GREY_A),
-            label(r"\textbf{longest common substring} of two texts: \ \\ one tree for both \ (generalized), \ $O(n)$",
+            flush(r"\textbf{longest common substring} of two texts: \ \\ one tree for both \ (generalized), \ $O(n)$",
                   font_size=22, color=LAM),
-            label('original $n$ bytes: \\ distinct substrings \\\\ = edge-length sum minus $(n+1)$ terminal endings', font_size=22,
+            flush('original $n$ bytes: \\ distinct substrings \\\\ = edge-length sum minus $(n+1)$ terminal endings', font_size=22,
                   color=YES),
             label(rf"in \textit{{Moby-Dick}}: \ {big(s['md_distinct_substrings'])}", font_size=20, color=GREY_A),
-            label(r"building it: \ Weiner (1973), \ McCreight (1976), \\ Ukkonen (1995, \ online); \ Farach (1997) "
+            flush(r"building it: \ Weiner (1973), \ McCreight (1976), \\ Ukkonen (1995, \ online); \ Farach (1997) "
                   r"for large alphabets", font_size=20, color=WHITE),
-            label('pointer-rich trees can be large; \\\\ actual allocated bytes depend on the representation', font_size=22,
+            flush('pointer-rich trees can be large; \\\\ actual allocated bytes depend on the representation', font_size=22,
                   color=NO),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.26)
         rows.width = min(rows.width, 7.0)

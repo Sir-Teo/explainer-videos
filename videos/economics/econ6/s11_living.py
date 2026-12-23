@@ -49,9 +49,9 @@ class Living(VoiceoverScene):
                        RIGHT * 2.0 + DOWN * 0.9, lo=1.1, hi=1.35)
         t1 = label(r"fish \$10 $\to$ \$6", font_size=24, color=NEWB).next_to(b1, UP, buff=0.15)
         t2 = label(r"fish \$10 $\to$ \$15", font_size=24, color=NEWB).next_to(b2, UP, buff=0.15)
-        side = VGroup(label(r"Laspeyres: \\ the old basket \\ at new prices", font_size=21, color=LASC),
-                      label(r"never below \\ the truth", font_size=21, color=GREY_A),
-                      label(r"Paasche: \\ the new basket", font_size=21, color=PAAC),
+        side = VGroup(flush(r"Laspeyres: \\ the old basket \\ at new prices", font_size=21, color=LASC),
+                      flush(r"never below \\ the truth", font_size=21, color=GREY_A),
+                      flush(r"Paasche: \\ the new basket", font_size=21, color=PAAC),
                       label(r"never above it", font_size=21, color=GREY_A)).arrange(DOWN, aligned_edge=LEFT,
                                                                                   buff=0.2)
         side.to_edge(RIGHT, buff=0.3).shift(DOWN * 0.8)
@@ -113,13 +113,13 @@ class Living(VoiceoverScene):
         pp = label(rf"actual \${p:.2f}", font_size=21, color=GREY_A).next_to(a.c2p(q, p), RIGHT, buff=0.15)
         sch = label(r"schematic: \ a straight line", font_size=16, color=GREY_B).next_to(ax, DOWN, buff=0.1)
         side = VGroup(
-            label(r"Hicks (1940): \ before a good exists, \\ its price is the one at which \\ nobody would buy it",
+            flush(r"Hicks (1940): \ before a good exists, \\ its price is the one at which \\ nobody would buy it",
                   font_size=24),
             label(r"Apple-Cinnamon Cheerios, \ 1989", font_size=27, color=E.ACCENT),
-            label(rf"virtual price \${v:.2f}, \ about twice \\ the actual \${p:.2f}", font_size=24),
-            label(rf"consumers' gain: \ about \${ch['cs_year']:.1f} million a year \\ in the US, \ "
+            flush(rf"virtual price \${v:.2f}, \ about twice \\ the actual \${p:.2f}", font_size=24),
+            flush(rf"consumers' gain: \ about \${ch['cs_year']:.1f} million a year \\ in the US, \ "
                   rf"{100 * ch['per_person']:.0f} cents a person", font_size=24, color=HICKS),
-            label(rf"ignoring new brands, \ the CPI for cereal \\ may be overstated by about {100 * ch['cpi_over']:.0f}\%",
+            flush(rf"ignoring new brands, \ the CPI for cereal \\ may be overstated by about {100 * ch['cpi_over']:.0f}\%",
                   font_size=24, color=E.ACCENT),
             label(rf"{ch['brands']} new brands, 1980--92, \ among about {ch['existing']}", font_size=21,
                   color=GREY_A),
@@ -171,11 +171,11 @@ class Living(VoiceoverScene):
                             label(n, font_size=19, color=GREY_A).next_to(a.c2p(k + 0.5, 0), DOWN, buff=0.12)))
         side = VGroup(
             label(r"the Boskin Commission, 1996", font_size=27, color=E.ACCENT),
-            label(rf"the CPI overstated inflation \\ by about {b['total']:.1f} points a year \\ (range {b['lo']:.1f} to "
+            flush(rf"the CPI overstated inflation \\ by about {b['total']:.1f} points a year \\ (range {b['lo']:.1f} to "
                   rf"{b['hi']:.1f})", font_size=24),
-            label(r"substitution: \ the concave gap \\ of chapter five", font_size=23, color=LASC),
+            flush(r"substitution: \ the concave gap \\ of chapter five", font_size=23, color=LASC),
             label(r"new goods: \ virtual prices", font_size=23, color=HICKS),
-            label(r"the dial (Part 3): \ later estimates \\ 0.8 to 0.9 after the reforms", font_size=21,
+            flush(r"the dial (Part 3): \ later estimates \\ 0.8 to 0.9 after the reforms", font_size=21,
                   color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.5)
         tag = published_tag(r"Boskin et al.\ (1996), via Moulton (2018) and Gordon (2006)", corner=DR, font_size=13)

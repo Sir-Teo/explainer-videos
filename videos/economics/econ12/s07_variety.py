@@ -34,14 +34,14 @@ class Variety(VoiceoverScene):
         mcl = label(r"marginal cost", font_size=15, color=COMPETE).next_to(a.c2p(7.0, v["c"]), DOWN, buff=0.08)
         tan = Dot(a.c2p(v["x"], v["p"]), radius=0.09, color=EQ)
         side = VGroup(
-            label(r"Edward Chamberlin \ and Joan Robinson, \\ both in 1933", font_size=21),
-            label(r"many bakers, \ each loaf a little different: \\ each baker faces her own sloping demand",
+            flush(r"Edward Chamberlin \ and Joan Robinson, \\ both in 1933", font_size=21),
+            flush(r"many bakers, \ each loaf a little different: \\ each baker faces her own sloping demand",
                   font_size=21),
-            label(r"while profits last, \ new bakers open, \\ and each one's demand shrinks", font_size=21,
+            flush(r"while profits last, \ new bakers open, \\ and each one's demand shrinks", font_size=21,
                   color=GREY_A),
-            label(r"until demand just touches average cost: \\ price above marginal cost, \ yet zero profit",
+            flush(r"until demand just touches average cost: \\ price above marginal cost, \ yet zero profit",
                   font_size=21, color=EQ),
-            label(r"each bakery runs below its cheapest scale: \\ the price of variety", font_size=21,
+            flush(r"each bakery runs below its cheapest scale: \\ the price of variety", font_size=21,
                   color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.35)
         tag = published_tag(r"Chamberlin, \emph{The Theory of Monopolistic Competition} (1933); \ Robinson, "
@@ -124,13 +124,13 @@ class Variety(VoiceoverScene):
         curve = path(ax, Ls, w, color=VAR, width=3.5)
         dots = VGroup(*[Dot(a.c2p(L, y), radius=0.07, color=VAR) for L, y in zip(Ls, w)])
         side = VGroup(
-            label(r"wages, \ prices and firm size don't change \\ as the economy grows; \ only the number \\ of "
+            flush(r"wages, \ prices and firm size don't change \\ as the economy grows; \ only the number \\ of "
                   r"varieties does", font_size=21),
-            label(rf"{Ls[2]:.0f} workers: \ {ns[2]:.0f} varieties; \\ {Ls[3]:.0f} workers: \ {ns[3]:.0f}; \ "
+            flush(rf"{Ls[2]:.0f} workers: \ {ns[2]:.0f} varieties; \\ {Ls[3]:.0f} workers: \ {ns[3]:.0f}; \ "
                   rf"{Ls[5]:.0f} workers: \ {ns[5]:.0f}", font_size=21, color=VAR),
-            label(rf"each worker is better off by $2^{{1/(\sigma - 1)}}$, \\ {w[3]:.2f} times, \ each time the "
+            flush(rf"each worker is better off by $2^{{1/(\sigma - 1)}}$, \\ {w[3]:.2f} times, \ each time the "
                   r"economy doubles", font_size=21, color=EQ),
-            label(r"two islands that trade become one bigger island: \\ the gain from trade between similar "
+            flush(r"two islands that trade become one bigger island: \\ the gain from trade between similar "
                   r"countries \\ (Krugman, \ 1979; \ Part 36)", font_size=21, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.35)
         tag = agora_tag(corner=DR, font_size=15)

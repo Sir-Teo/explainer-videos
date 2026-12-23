@@ -60,7 +60,7 @@ class Unpriced(VoiceoverScene):
             label(r"gold: \ homes within 1.5 km of the harbour", font_size=19, color=SAFE),
             label(rf"noise and the harbour: \ correlation ${H['corr']:.2f}$".replace("-", "{-}"), font_size=19,
                   color=GREY_A),
-            label(rf"holding the harbour and rooms fixed: \\ ${H['full']:.2f}\%$ a decibel \ (s.e. {H['full_se']:.2f})"
+            flush(rf"holding the harbour and rooms fixed: \\ ${H['full']:.2f}\%$ a decibel \ (s.e. {H['full_se']:.2f})"
                   .replace("-", "{-}"), font_size=21, color=BEN),
             label(rf"planted: \ ${H['truth']:.1f}\%$".replace("-", "{-}"), font_size=19, color=ISL),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.28).to_edge(RIGHT, buff=0.3)
@@ -113,9 +113,9 @@ class Unpriced(VoiceoverScene):
         side = VGroup(
             label(r"ten villages; \ the bigger the dot, \ the more people", font_size=19, color=GREY_A),
             MathTex(rf"v = {T['a']:.2f} - {T['b']:.3f}\,c", font_size=30, color=WHITE),
-            label(rf"a resident {T['km'][k]:.0f} km away: \\ a surplus of {T['cs_per_person'][k]:.0f} a year",
+            flush(rf"a resident {T['km'][k]:.0f} km away: \\ a surplus of {T['cs_per_person'][k]:.0f} a year",
                   font_size=20, color=SAFE),
-            label(rf"the beach: \ {T['trips'] / 1e3:.0f} thousand visits, \\ worth {T['value'] / 1e3:.0f} thousand a "
+            flush(rf"the beach: \ {T['trips'] / 1e3:.0f} thousand visits, \\ worth {T['value'] / 1e3:.0f} thousand a "
                   r"year beyond their cost", font_size=20, color=BEN),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.35)
         tag = island_tag(r"the Island: \ visits to its beach", corner=DR, font_size=12)

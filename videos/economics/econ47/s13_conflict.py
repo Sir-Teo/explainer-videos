@@ -60,11 +60,11 @@ class Conflict(VoiceoverScene):
         err = Line(ax.ax.c2p(2.5, C["iv"] - 1.96 * C["iv_se"]), ax.ax.c2p(2.5, min(C["iv"] + 1.96 * C["iv_se"], 0)),
                    color=WHITE, stroke_width=2)
         side = VGroup(
-            label(rf"the Island: \ {Tc['countries']} countries, \\ {Tc['years']} years", font_size=18, color=WHITE),
-            label(rf"growth is measured \\ with error of \\ {100 * Tc['error_sd']:.0f} points", font_size=18,
+            flush(rf"the Island: \ {Tc['countries']} countries, \\ {Tc['years']} years", font_size=18, color=WHITE),
+            flush(rf"growth is measured \\ with error of \\ {100 * Tc['error_sd']:.0f} points", font_size=18,
                   color=HOLD),
-            label(r"the error drags \\ least squares \\ toward zero", font_size=18, color=LOSS),
-            label(rf"rain is unrelated to \\ the error: \ first-stage \\ F = {C['F']:.0f}", font_size=18, color=AUDIT),
+            flush(r"the error drags \\ least squares \\ toward zero", font_size=18, color=LOSS),
+            flush(rf"rain is unrelated to \\ the error: \ first-stage \\ F = {C['F']:.0f}", font_size=18, color=AUDIT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.35)
         tag = island_tag(corner=DR, font_size=14)
         with self.voiceover(

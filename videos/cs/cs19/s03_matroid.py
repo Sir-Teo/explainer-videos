@@ -113,12 +113,12 @@ class Matroid(WatchScene):
         bl = label(rf"best: \ both 2s, \ total {d['path_best']:.0f}", font_size=22, color=YES).next_to(gl, DOWN,
                                                                                                     buff=0.25)
         pts = VGroup(
-            label(r"matchings fail the exchange rule: \\ $\{bc\}$ cannot borrow from $\{ab, cd\}$", font_size=21,
+            flush(r"matchings fail the exchange rule: \\ $\{bc\}$ cannot borrow from $\{ab, cd\}$", font_size=21,
                   color=GREY_A),
-            label(rf"on {d['trials']} random graphs: \\ greedy matching optimal {d['match_ok']} times, \\ "
+            flush(rf"on {d['trials']} random graphs: \\ greedy matching optimal {d['match_ok']} times, \\ "
                   rf"worst {100 * d['match_worst']:.0f}\% of the best", font_size=21, color=HEAD),
-            label('nonnegative weights: at least half; \\\\ each chosen edge receives at most two charges', font_size=21, color=LAM),
-            label(r"exact matching needs more: \\ augmenting paths \ (Part 18; \ Edmonds, \ 1965)", font_size=21,
+            flush('nonnegative weights: at least half; \\\\ each chosen edge receives at most two charges', font_size=21, color=LAM),
+            flush(r"exact matching needs more: \\ augmenting paths \ (Part 18; \ Edmonds, \ 1965)", font_size=21,
                   color=GREY_B),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.5)
         with self.voiceover(

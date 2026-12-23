@@ -27,7 +27,7 @@ class Wages(VoiceoverScene):
         side = VGroup(
             label(rf"{C['year'][0]}: \ {ls[0]:.1f}\%", font_size=18, color=WORK),
             label(rf"{C['year'][-1]}: \ {ls[-1]:.1f}\%", font_size=18, color=WORK),
-            label(r"the fall since 2000: \ automation, \\ superstar firms, \ trade \ (Part 39)", font_size=16,
+            flush(r"the fall since 2000: \ automation, \\ superstar firms, \ trade \ (Part 39)", font_size=16,
                   color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.25).next_to(ax.ax, RIGHT, buff=0.35)
         tag = data_tag(r"Penn World Table 11.0: \ labsh, \ United States", corner=DL, font_size=12)

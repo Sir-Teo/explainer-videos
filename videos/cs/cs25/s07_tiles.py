@@ -33,7 +33,7 @@ class Tiles(WatchScene):
         tab.next_to(grid, RIGHT, buff=0.6).align_to(grid, UP)
         notes = VGroup(
             label(r"rules: \ no rotations; \ touching edges must match in colour", font_size=20, color=WHITE),
-            label('DFS: 62 completed refutations, 2 cutoffs; \\\\ independent row DAGs exclude ALL heights at widths 1--8', font_size=20, color=NO),
+            flush('DFS: 62 completed refutations, 2 cutoffs; \\\\ independent row DAGs exclude ALL heights at widths 1--8', font_size=20, color=NO),
             label('Jeandel--Rao: five-color set T; full-plane aperiodicity theorem; minimum among oriented Wang squares', font_size=20, color=HEAD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.2).next_to(tab, DOWN, buff=0.35).align_to(tab, LEFT)
         fit_right(notes)
@@ -69,7 +69,7 @@ class Tiles(WatchScene):
         gl = label(r"row $t$ = the tape at time $t$", font_size=19, color=GREY_A).next_to(grid, DOWN, buff=0.15)
         lines = VGroup(
             label(r"make one tile per (symbol, state) cell of a Turing machine's tableau:", font_size=21, color=WHITE),
-            label(r"the colours on each tile's top and bottom force the next row \\ to be the machine's next step",
+            flush(r"the colours on each tile's top and bottom force the next row \\ to be the machine's next step",
                   font_size=21, color=DATA),
             label('full-plane reduction ALSO needs hierarchical forcing of initialized computations at all scales', font_size=21, color=NO),
             label(r"Berger \ (1966): \ tiling is undecidable; \ his proof needed an \textbf{aperiodic} set: \ 20,426 "
@@ -96,15 +96,15 @@ class Tiles(WatchScene):
         poly = Polygon(*[np.array([x * sc, y * sc, 0]) for x, y in P], color=HEAD, stroke_width=3).set_fill(HEAD, 0.35)
         poly.move_to(LEFT * 4.2 + DOWN * 0.2)
         lines = VGroup(
-            label(r"Smith, \ Myers, \ Kaplan and Goodman-Strauss \ (2023): \\ a single shape that tiles the "
+            flush(r"Smith, \ Myers, \ Kaplan and Goodman-Strauss \ (2023): \\ a single shape that tiles the "
                   r"plane, \ and only aperiodically", font_size=21, color=HEAD),
-            label(rf"13 vertices, \ 8 kites of the hexagonal grid: \\ area {h['area']:.3f} \ $= 8\sqrt3$",
+            flush(rf"13 vertices, \ 8 kites of the hexagonal grid: \\ area {h['area']:.3f} \ $= 8\sqrt3$",
                   font_size=21, color=WHITE),
-            label(r"it needs its mirror image too; \\ the ``spectre'' \ (May 2023) \ does without", font_size=21,
+            flush(r"it needs its mirror image too; \\ the ``spectre'' \ (May 2023) \ does without", font_size=21,
                   color=LAM),
-            label(r"David Smith, \ a retired print technician, \\ found it by hand, \ playing with shapes",
+            flush(r"David Smith, \ a retired print technician, \\ found it by hand, \ playing with shapes",
                   font_size=21, color=GREY_A),
-            label(r"the einstein problem, \ open since Berger: \\ one stone, \ no period", font_size=21, color=YES),
+            flush(r"the einstein problem, \ open since Berger: \\ one stone, \ no period", font_size=21, color=YES),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).next_to(poly, RIGHT, buff=0.8)
         fit_right(lines)
         with self.voiceover(

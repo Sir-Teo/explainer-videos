@@ -27,10 +27,10 @@ class Depression(VoiceoverScene):
         gl = path(ax, yrs, g, color=OUTPUT, width=4, smooth=False)
         pl = path(ax, yrs, p, color=PRICE, width=4, smooth=False)
         side = VGroup(
-            label(rf"real GNP: \ $-${d['gnp_fall']:.0f}\% \\ from 1929 to 1933", font_size=21, color=OUTPUT),
-            label(rf"prices: \ $-${d['price_fall']:.0f}\% \\ over the same years", font_size=21, color=PRICE),
-            label(rf"output was back to 1929's \\ level only in {d['gnp_back']}", font_size=20, color=GREY_A),
-            label(r"and fell again \\ in 1937--38", font_size=20, color=HOLD),
+            flush(rf"real GNP: \ $-${d['gnp_fall']:.0f}\% \\ from 1929 to 1933", font_size=21, color=OUTPUT),
+            flush(rf"prices: \ $-${d['price_fall']:.0f}\% \\ over the same years", font_size=21, color=PRICE),
+            flush(rf"output was back to 1929's \\ level only in {d['gnp_back']}", font_size=20, color=GREY_A),
+            flush(r"and fell again \\ in 1937--38", font_size=20, color=HOLD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.42).to_edge(RIGHT, buff=0.35)
         tag = data_tag(r"BEA: \ real GNP and the GDP deflator, \ annual, \ via FRED", corner=DR, font_size=12)
         with self.voiceover(
@@ -67,9 +67,9 @@ class Depression(VoiceoverScene):
         side = VGroup(
             label(rf"1929: \ {d['u29']:.1f}\%", font_size=22, color=GREY_A),
             label(rf"1933: \ {d['u33']:.0f}\%", font_size=24, color=PRICE),
-            label(r"other estimates put 1933 \\ at about a quarter \\ of the labour force", font_size=19,
+            flush(r"other estimates put 1933 \\ at about a quarter \\ of the labour force", font_size=19,
                   color=GREY_B),
-            label(r"and it stayed in double digits \\ until the war", font_size=20, color=HOLD),
+            flush(r"and it stayed in double digits \\ until the war", font_size=20, color=HOLD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.42).to_edge(RIGHT, buff=0.35)
         tag = data_tag(r"NBER Macrohistory Database: \ unemployment rate, \ 1929--1942, \ monthly, \ averaged by "
                        r"year, \ via FRED", corner=DR, font_size=12)

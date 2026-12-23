@@ -73,13 +73,13 @@ class Signals(VoiceoverScene):
         rl = label(r"any requirement from 1 to 2 seasons separates", font_size=15, color=SIGNAL).next_to(rng, UP,
                                                                                                      buff=0.08)
         side = VGroup(
-            label(r"suppose owners pay 2 to anyone with a season of school, \\ and 1 to anyone without", font_size=20),
-            label(r"a weak fisher: \ school costs 1, \ gains 1: \\ not worth it, \ so stays out \ (orange: "
+            flush(r"suppose owners pay 2 to anyone with a season of school, \\ and 1 to anyone without", font_size=20),
+            flush(r"a weak fisher: \ school costs 1, \ gains 1: \\ not worth it, \ so stays out \ (orange: "
                   r"indifference)", font_size=20, color=WEAK),
-            label(r"a strong fisher: \ school costs 0.5, \ gains 1: \ goes \\ (green: indifference)", font_size=20,
+            flush(r"a strong fisher: \ school costs 0.5, \ gains 1: \ goes \\ (green: indifference)", font_size=20,
                   color=STRONG),
             label(r"the owners' beliefs come true: \ a separating equilibrium", font_size=21, color=EQ),
-            label(r"the strong pay half a basket a day for nothing \\ but being believed: \ a social waste", font_size=20,
+            flush(r"the strong pay half a basket a day for nothing \\ but being believed: \ a social waste", font_size=20,
                   color=LOSS),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.28).to_edge(RIGHT, buff=0.3)
         tag = agora_tag(corner=DR, font_size=15)

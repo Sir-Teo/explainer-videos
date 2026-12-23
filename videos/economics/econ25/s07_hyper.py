@@ -33,9 +33,9 @@ class Hyper(VoiceoverScene):
             vals.add(label(rf"prices double \\ every {when}", font_size=15, color=PRICE).next_to(bars[-1], UP,
                                                                                                buff=0.08))
         side = VGroup(
-            label(r"Cagan's definition: \\ over 50\% a month", font_size=20, color=GREY_A),
-            label(r"Germany, \ October 1923: \\ 29{,}500\% a month", font_size=20, color=PRICE),
-            label(r"Hungary, \ July 1946: \\ $4.19 \times 10^{16}$\% a month", font_size=20, color=PRICE),
+            flush(r"Cagan's definition: \\ over 50\% a month", font_size=20, color=GREY_A),
+            flush(r"Germany, \ October 1923: \\ 29{,}500\% a month", font_size=20, color=PRICE),
+            flush(r"Hungary, \ July 1946: \\ $4.19 \times 10^{16}$\% a month", font_size=20, color=PRICE),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.45).to_edge(RIGHT, buff=0.3)
         tag = published_tag(r"Hanke and Krus, \ ``World Hyperinflations'', \ Cato WP 8 (2012)", corner=DR, font_size=12)
         with self.voiceover(
@@ -89,11 +89,11 @@ class Hyper(VoiceoverScene):
         peak = dot(ax, L["best"], L["max"], color=E.ACCENT, r=0.1)
         drop = seg(ax, L["best"], 0, L["best"], L["max"], color=E.ACCENT, width=2, dashed=True)
         side = VGroup(
-            label(r"the inflation tax's \\ Laffer curve", font_size=22, color=PRICE),
-            label(rf"most revenue at \\ $\pi = 1/\alpha = {100 * L['best_exact']:.0f}\%$ a month", font_size=22,
+            flush(r"the inflation tax's \\ Laffer curve", font_size=22, color=PRICE),
+            flush(rf"most revenue at \\ $\pi = 1/\alpha = {100 * L['best_exact']:.0f}\%$ a month", font_size=22,
                   color=E.ACCENT),
-            label(rf"at most {100 * L['max_exact']:.1f}\% of real balances \\ a month", font_size=20, color=GREY_A),
-            label(r"beyond it, \ printing faster \\ raises \emph{less}", font_size=21, color=PRICE),
+            flush(rf"at most {100 * L['max_exact']:.1f}\% of real balances \\ a month", font_size=20, color=GREY_A),
+            flush(r"beyond it, \ printing faster \\ raises \emph{less}", font_size=21, color=PRICE),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).to_edge(RIGHT, buff=0.35)
         tag = agora_tag(corner=DR, font_size=14)
         with self.voiceover(

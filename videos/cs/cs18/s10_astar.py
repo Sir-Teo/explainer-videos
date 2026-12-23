@@ -198,11 +198,11 @@ class AStar(WatchScene):
         ch.scale_to_fit_width(7.4).to_edge(LEFT, buff=0.6).set_y(-0.7)
         yl = label(r"vertices settled per query, \ average", font_size=18, color=GREY_B).next_to(ch, UP, buff=0.2)
         side = VGroup(
-            label(rf"contraction: \ {d['ch_build_s']:.1f} s of preprocessing, \\ {words(d['shortcuts'])} shortcuts",
+            flush(rf"contraction: \ {d['ch_build_s']:.1f} s of preprocessing, \\ {words(d['shortcuts'])} shortcuts",
                   font_size=22, color=HEAD),
-            label(rf"{a['dijkstra'] / a['ch']:.0f}$\times$ fewer vertices than Dijkstra, \\ every answer identical",
+            flush(rf"{a['dijkstra'] / a['ch']:.0f}$\times$ fewer vertices than Dijkstra, \\ every answer identical",
                   font_size=22, color=YES),
-            label("one fixed synthetic city; \\\\ query latency and scaling \\\\ are unmeasured",
+            flush("one fixed synthetic city; \\\\ query latency and scaling \\\\ are unmeasured",
                   font_size=21, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.4)
         if side.width > 5.0:

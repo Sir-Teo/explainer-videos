@@ -53,12 +53,12 @@ class Paradoxes(VoiceoverScene):
                        label(r"2A, 2B", font_size=19, color=E.ACCENT).next_to(pts["2B"], UP, buff=0.15))
         side = VGroup(
             label(r"Machina (1982): \ indifference lines that \emph{fan out}", font_size=25, color=FAN),
-            label(r"steeper toward the better corner: \\ more risk averse when the lottery is good", font_size=23),
+            flush(r"steeper toward the better corner: \\ more risk averse when the lottery is good", font_size=23),
             label(rf"slope at 1A: \ {p['slope_1']:.0f} \ $>$ 10: \ 1A beats 1B", font_size=24, color=SAFE),
             label(rf"slope at 2A: \ {p['slope_2']:.2f} \ $<$ 10: \ 2B beats 2A", font_size=24, color=RISKY),
-            label(r"one model that does it: \ Chew's weighted utility, \\ $V = \sum p_i w_i u_i / \sum p_i w_i$ \ "
+            flush(r"one model that does it: \ Chew's weighted utility, \\ $V = \sum p_i w_i u_i / \sum p_i w_i$ \ "
                   r"(illustrative weights)", font_size=21, color=GREY_A),
-            label(r"independence is the casualty: \\ what the two options share \emph{does} matter", font_size=23,
+            flush(r"independence is the casualty: \\ what the two options share \emph{does} matter", font_size=23,
                   color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.28).to_edge(RIGHT, buff=0.35)
         tag = agora_tag(corner=DR, font_size=15)
@@ -195,10 +195,10 @@ class Paradoxes(VoiceoverScene):
         side = VGroup(
             label(r"prospect theory, \ in one card", font_size=28, color=FAN),
             label(r"Kahneman and Tversky (1979, 1992):", font_size=21, color=GREY_B),
-            label(r"value is of gains and losses \\ from a reference point, \\ not of wealth", font_size=21),
-            label(r"losses loom larger: \\ about 2.25 times gains", font_size=21),
-            label(r"small chances are overweighted, \\ large ones underweighted", font_size=21),
-            label(r"the full account: \ \emph{Psychology, Built} \\ Part 26, \ and Part 45", font_size=20,
+            flush(r"value is of gains and losses \\ from a reference point, \\ not of wealth", font_size=21),
+            flush(r"losses loom larger: \\ about 2.25 times gains", font_size=21),
+            flush(r"small chances are overweighted, \\ large ones underweighted", font_size=21),
+            flush(r"the full account: \ \emph{Psychology, Built} \\ Part 26, \ and Part 45", font_size=20,
                   color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.22).to_edge(RIGHT, buff=0.3)
         tag = published_tag(r"Tversky and Kahneman (1992): \ $\alpha = 0.88$, \ $\lambda = 2.25$, \ $\gamma = 0.61$",

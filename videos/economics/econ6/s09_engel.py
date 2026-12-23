@@ -70,9 +70,9 @@ class Engel(VoiceoverScene):
             label(rf"food at home: \ {food[0]:.0f}\% $\to$ {food[-1]:.1f}\% of spending", font_size=24),
             label(rf"real spending per head \ $\times${e['real_ratio']:.1f}", font_size=24, color=E.ACCENT),
             label(rf"food bought per head \ $\times${e['food_q_ratio']:.1f}", font_size=24, color=COCO),
-            label(rf"food's relative price \ $\times${e['food_rel_ratio']:.2f}: \\ almost unchanged", font_size=22,
+            flush(rf"food's relative price \ $\times${e['food_rel_ratio']:.2f}: \\ almost unchanged", font_size=22,
                   color=GREY_A),
-            label(rf"so the century's income elasticity \\ of food: \ about {e['century_el']:.2f}", font_size=25,
+            flush(rf"so the century's income elasticity \\ of food: \ about {e['century_el']:.2f}", font_size=25,
                   color=HICKS),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.4)
         foot = label(r"a necessity: \ more is bought as income grows, \ but less than in proportion", font_size=22,
@@ -126,7 +126,7 @@ class Engel(VoiceoverScene):
             label(r"food spending, \ 2024, \ by income fifth", font_size=26, color=COCO),
             label(rf"incomes about \${inc['lowest'] / 1000:.0f}k, \ \${inc['middle'] / 1000:.0f}k, "
                   rf"\${inc['highest'] / 1000:.0f}k", font_size=22, color=GREY_A),
-            label(rf"the richest spend {e['quintile_food']['highest'] / e['quintile_food']['lowest']:.1f} times as "
+            flush(rf"the richest spend {e['quintile_food']['highest'] / e['quintile_food']['lowest']:.1f} times as "
                   rf"much on food, \\ with {inc['highest'] / inc['lowest']:.0f} times the income", font_size=24),
             label(rf"elasticity, \ poorest to middle: \ {e['el_bottom_middle']:.2f}", font_size=24, color=HICKS),
             label(rf"elasticity, \ middle to richest: \ {e['el_middle_top']:.2f}", font_size=24, color=HICKS),
@@ -179,11 +179,11 @@ class Engel(VoiceoverScene):
             DOWN, aligned_edge=LEFT, buff=0.14)
         idea = VGroup(
             label(r"Hamilton's idea (2001)", font_size=27, color=HICKS),
-            label(r"if the price index rises too fast, \ measured \\ real income understates true income:",
+            flush(r"if the price index rises too fast, \ measured \\ real income understates true income:",
                   font_size=22),
-            label(r"later households at the same measured income \\ are really richer, \ and spend less on food",
+            flush(r"later households at the same measured income \\ are really richer, \ and spend less on food",
                   font_size=22, color=GREY_A),
-            label(r"the Engel curve drifts down; \ the drift \\ divided by its slope is the index's error", font_size=22,
+            flush(r"the Engel curve drifts down; \ the drift \\ divided by its slope is the index's error", font_size=22,
                   color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.22).to_edge(RIGHT, buff=0.35).to_edge(UP, buff=0.6)
         rows.next_to(idea, DOWN, buff=0.35).align_to(idea, LEFT)

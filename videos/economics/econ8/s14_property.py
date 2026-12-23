@@ -53,16 +53,16 @@ class Property(VoiceoverScene):
             bars.add(VGroup(r_, label(f"{v:.2f}", font_size=20, color=col).next_to(r_, UP, buff=0.06)))
             labs.add(label(name, font_size=17, color=col).next_to(a.c2p(k, 0), DOWN, buff=0.15))
         side = VGroup(
-            label(r"two parties: \ Crusoe's yard (A) \\ and a die maker (B)", font_size=23),
+            flush(r"two parties: \ Crusoe's yard (A) \\ and a die maker (B)", font_size=23),
             label(r"A's investment matters four times as much", font_size=22, color=OUT),
-            label(r"the owner keeps 80\% of its own investment's \\ value if the relationship breaks down",
+            flush(r"the owner keeps 80\% of its own investment's \\ value if the relationship breaks down",
                   font_size=21, color=GREY_A),
             label(rf"A owns: \ A invests {g['A owns']['eA']:.1f} (best {g['first best']['eA']:.0f}), \ B "
                   rf"{g['A owns']['eB']:.1f}", font_size=22, color=OUT),
             label(rf"B owns: \ A {g['B owns']['eA']:.1f}, \ B {g['B owns']['eB']:.1f}", font_size=22, color=LAB),
-            label(r"give the asset to the party whose investment \\ matters most: \ here, integrate under A",
+            flush(r"give the asset to the party whose investment \\ matters most: \ here, integrate under A",
                   font_size=23, color=E.ACCENT),
-            label(r"swap the importance, and B should own: \\ ownership follows incentives, \ not size",
+            flush(r"swap the importance, and B should own: \\ ownership follows incentives, \ not size",
                   font_size=21, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.25).to_edge(RIGHT, buff=0.35)
         tag = agora_tag(corner=DR, font_size=15)

@@ -38,12 +38,12 @@ class Uncertainty(VoiceoverScene):
         key = VGroup(label(r"calm", font_size=20, color=CALM), label(r"storm", font_size=20, color=STORM)
                      ).arrange(RIGHT, buff=0.6).next_to(bars, UP, buff=0.6)
         side = VGroup(
-            label(r"next year's harvest depends on the weather: \\ calm or storm, \ even odds", font_size=22),
-            label(r"Ana's fishing fails in a storm; \\ storms bring Chidi's coconuts down", font_size=22),
+            flush(r"next year's harvest depends on the weather: \\ calm or storm, \ even odds", font_size=22),
+            flush(r"Ana's fishing fails in a storm; \\ storms bring Chidi's coconuts down", font_size=22),
             label(r"each eats 50 today; \ both dislike risk \ ($\gamma = 2$)", font_size=22, color=GREY_A),
-            label(r"a good is what it is, \ when, \ and in which state of the world: \\ a coconut \emph{in a storm "
+            flush(r"a good is what it is, \ when, \ and in which state of the world: \\ a coconut \emph{in a storm "
                   r"next year} is a good of its own", font_size=21, color=E.ACCENT),
-            label(r"Arrow (1953), \ Debreu (1959): \ with markets for all of them, \\ every theorem so far still "
+            flush(r"Arrow (1953), \ Debreu (1959): \ with markets for all of them, \\ every theorem so far still "
                   r"holds", font_size=21, color=CC),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.45)
         tag = island_tag(corner=DR, font_size=15)
@@ -79,12 +79,12 @@ class Uncertainty(VoiceoverScene):
         q = ad["q"][0]
         sec = ad["securities"]
         side = VGroup(
-            label(r"an Arrow security: \ pays one basket \\ in one state, \ nothing in the other", font_size=22),
+            flush(r"an Arrow security: \ pays one basket \\ in one state, \ nothing in the other", font_size=22),
             label(rf"two securities, \ each priced {q:.3f} baskets today", font_size=22, color=E.ACCENT),
-            label(rf"Ana sells {abs(sec[0][0]):.0f} calm-weather claims \\ and buys {sec[0][1]:.0f} storm claims; "
+            flush(rf"Ana sells {abs(sec[0][0]):.0f} calm-weather claims \\ and buys {sec[0][1]:.0f} storm claims; "
                   r"\ Chidi the reverse", font_size=21),
             label(r"both eat 50 in either weather: \ the risk is shared away", font_size=22, color=CC),
-            label(rf"as good as {ad['ce'][0]:.0f} a year for sure, \\ against {ad['ce_autarky'][0]:.2f} "
+            flush(rf"as good as {ad['ce'][0]:.0f} a year for sure, \\ against {ad['ce_autarky'][0]:.2f} "
                   r"without trade", font_size=21, color=CC),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.45)
         tag = agora_tag(corner=DR, font_size=15)

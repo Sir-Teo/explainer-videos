@@ -27,10 +27,10 @@ class Wages(VoiceoverScene):
         marks = VGroup(dot(ax, ys[0], r[0], COLLEGE, 0.08), dot(ax, 1992, r[k92], COLLEGE, 0.08),
                        dot(ax, ys[-1], r[-1], COLLEGE, 0.08))
         side = VGroup(
-            label(r"college graduates \\ over high-school graduates", font_size=18, color=COLLEGE),
-            label(rf"1979: \ {r[0]:.2f}; \ 1992: \ {r[k92]:.2f}; \\ 2025: \ {r[-1]:.2f}", font_size=18,
+            flush(r"college graduates \\ over high-school graduates", font_size=18, color=COLLEGE),
+            flush(rf"1979: \ {r[0]:.2f}; \ 1992: \ {r[k92]:.2f}; \\ 2025: \ {r[-1]:.2f}", font_size=18,
                   color=WHITE),
-            label(r"high-school graduates \\ over dropouts", font_size=18, color=HSCHOOL),
+            flush(r"high-school graduates \\ over dropouts", font_size=18, color=HSCHOOL),
             label(r"full-time workers aged 25 and over", font_size=15, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.35)
         tag = data_tag(r"BLS, \ Current Population Survey, \ via FRED", corner=DR, font_size=12)
@@ -117,7 +117,7 @@ class Wages(VoiceoverScene):
             label(rf"the bottom: \ +{w[:10].mean():.2f}", font_size=19, color=WAGE),
             label(rf"the middle: \ +{w[40:60].mean():.2f}", font_size=19, color=MIDS),
             label(rf"the top: \ +{w[-10:].mean():.2f}", font_size=19, color=WAGE),
-            label(r"a U, \ not a ramp: \\ the hollow middle", font_size=19, color=E.ACCENT),
+            flush(r"a U, \ not a ramp: \\ the hollow middle", font_size=19, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.38).to_edge(RIGHT, buff=0.4)
         tag = data_tag(r"Autor and Dorn (2013), \ replication data", corner=DR, font_size=12)
         with self.voiceover(

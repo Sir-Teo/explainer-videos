@@ -110,10 +110,10 @@ class Metrics2(VoiceoverScene):
         est = dot(ax, th[0], th[1], WHITE, 0.08)
         truth = Cross(stroke_color=EST, stroke_width=3).scale(0.12).move_to(ax.ax.c2p(M["beta"], M["gamma"]))
         side = VGroup(
-            label(r"the $J$ objective over $(\beta, \gamma)$: \\ brighter is lower", font_size=19, color=METRICS),
-            label(r"green: \ $J - J_{\min} \le 5.99$, \\ a 95\% confidence region", font_size=19, color=GAIN),
-            label(r"white: \ the estimate; \\ gold cross: \ the truth", font_size=19, color=WHITE),
-            label(r"a ridge: \ a higher $\beta$ \\ trades against a higher $\gamma$", font_size=19, color=E.ACCENT),
+            flush(r"the $J$ objective over $(\beta, \gamma)$: \\ brighter is lower", font_size=19, color=METRICS),
+            flush(r"green: \ $J - J_{\min} \le 5.99$, \\ a 95\% confidence region", font_size=19, color=GAIN),
+            flush(r"white: \ the estimate; \\ gold cross: \ the truth", font_size=19, color=WHITE),
+            flush(r"a ridge: \ a higher $\beta$ \\ trades against a higher $\gamma$", font_size=19, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.35)
         tag = island_tag(r"simulated: \ 2{,}000 periods with $\beta = 0.97$, \ $\gamma = 3$", corner=DR,
                          font_size=13)

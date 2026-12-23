@@ -69,9 +69,9 @@ class Ladder(VoiceoverScene):
             stairs.append(p)
         career.set_points_as_corners(stairs)
         side = VGroup(
-            label(r"offers arrive while employed too \\ (here, \ one in ten months)", font_size=20, color=JOB),
-            label(r"take any offer above \\ your current wage", font_size=20, color=MATCH),
-            label(r"now and then the job ends: \\ back to the bottom", font_size=20, color=SEP),
+            flush(r"offers arrive while employed too \\ (here, \ one in ten months)", font_size=20, color=JOB),
+            flush(r"take any offer above \\ your current wage", font_size=20, color=MATCH),
+            flush(r"now and then the job ends: \\ back to the bottom", font_size=20, color=SEP),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.45).to_edge(RIGHT, buff=0.35)
         tag = island_tag(corner=DR, font_size=14)
         with self.voiceover(
@@ -100,11 +100,11 @@ class Ladder(VoiceoverScene):
         fo = path(ax, lad["w"], lad["f"], color=JOB, width=4, yr=(0, 32))
         ge = path(ax, lad["w"], lad["g"], color=MATCH, width=4, yr=(0, 32))
         side = VGroup(
-            label(r"identical workers, \\ identical firms", font_size=21, color=GREY_A),
-            label(rf"the wages firms offer: \\ from {lad['w_lo']:.2f} to {lad['w_hi']:.2f}, \ mean {lad['mean_offer']:.2f}",
+            flush(r"identical workers, \\ identical firms", font_size=21, color=GREY_A),
+            flush(rf"the wages firms offer: \\ from {lad['w_lo']:.2f} to {lad['w_hi']:.2f}, \ mean {lad['mean_offer']:.2f}",
                   font_size=20, color=JOB),
-            label(rf"the wages the employed earn: \\ mean {lad['mean_earned']:.2f}", font_size=20, color=MATCH),
-            label(r"high-wage firms are big: \\ they recruit more and lose fewer", font_size=20, color=E.ACCENT),
+            flush(rf"the wages the employed earn: \\ mean {lad['mean_earned']:.2f}", font_size=20, color=MATCH),
+            flush(r"high-wage firms are big: \\ they recruit more and lose fewer", font_size=20, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.42).to_edge(RIGHT, buff=0.35)
         tag = published_tag(r"Burdett and Mortensen, IER 39(2) (1998): \ 257--273", corner=DR, font_size=12)
         with self.voiceover(

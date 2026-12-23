@@ -148,7 +148,7 @@ class Frontier(WatchScene):
                   font_size=23, color=YES),
             label('dynamic PGM already exists: reproduce it, then scope a narrower update question', font_size=23,
                   color=LAM),
-            label('finite corpus slope versus the IID fixed-slope MET baseline: \\\\ different procedures and regimes; reproduce before comparing', font_size=23, color=HEAD),
+            flush('finite corpus slope versus the IID fixed-slope MET baseline: \\\\ different procedures and regimes; reproduce before comparing', font_size=23, color=HEAD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.5).next_to(head, DOWN, buff=0.8)
         star = label(r"$\bigstar$ \ the part's research problem takes the third", font_size=22, color=GREY_A
                      ).to_edge(DOWN, buff=0.8)

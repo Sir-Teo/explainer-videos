@@ -34,11 +34,11 @@ class Frontier(WatchScene):
         cl = label(r"leaves in the smallest AND/OR formula \ (literals as leaves)", font_size=18,
                    color=GREY_A).next_to(ch, DOWN, buff=0.15)
         notes = VGroup(
-            label(rf"all {f['functions']} Boolean functions of 3 inputs, \\ exactly, \ by dynamic programming",
+            flush(rf"all {f['functions']} Boolean functions of 3 inputs, \\ exactly, \ by dynamic programming",
                   font_size=20, color=WHITE),
-            label(rf"majority: {f['majority']} leaves; \\ parity and its complement: {f['parity']}, the maximum", font_size=20,
+            flush(rf"majority: {f['majority']} leaves; \\ parity and its complement: {f['parity']}, the maximum", font_size=20,
                   color=NO),
-            label(r"Khrapchenko \ (1971): \ parity of $n$ bits \\ needs $n^2$; \ here 9 $\le$ 10", font_size=20,
+            flush(r"Khrapchenko \ (1971): \ parity of $n$ bits \\ needs $n^2$; \ here 9 $\le$ 10", font_size=20,
                   color=HEAD),
             label('Shannon: almost all functions need circuit size $\\Omega(2^n/n)$; circuits allow fan-out', font_size=20, color=DATA),
             label('general B$_2$ circuits and literal-leaf formulas differ; dated lower-bound examples follow',

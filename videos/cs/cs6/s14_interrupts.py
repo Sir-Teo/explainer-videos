@@ -88,9 +88,9 @@ class Interrupts(WatchScene):
             label(r"two new registers: \ where to return, \ and why we came", font_size=22, color=GREY_A),
             label(r"Pebble reserves opcodes for \texttt{ecall}, \ \texttt{eret}, \ \texttt{csrr} and "
                   r"\texttt{csrw} \ (Part 31)", font_size=22, color=GREY_A),
-            label("precise: \\ earlier instructions committed; \\\\ no later architectural effects visible", font_size=24,
+            flush("precise: \\ earlier instructions committed; \\\\ no later architectural effects visible", font_size=24,
                   color=HEAD),
-            label("single cycle: \\ a simpler boundary, \\ still needs control; \\\\ overlap and speculation make recovery harder (Parts 7 and 8)",
+            flush("single cycle: \\ a simpler boundary, \\ still needs control; \\\\ overlap and speculation make recovery harder (Parts 7 and 8)",
                   font_size=22, color=NO),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).move_to(RIGHT * 3.0 + DOWN * 0.2)
         with self.voiceover(

@@ -121,7 +121,7 @@ class Normal(WatchScene):
         cmp = VGroup(label(rf"DNF: \ {d['dnf_terms']} terms of 4 literals", font_size=26, color=GREY_A),
                      label(rf"minimal: \ {len(d['cover'])} terms of 2", font_size=26, color=YES)).arrange(
             DOWN, aligned_edge=LEFT, buff=0.2).next_to(f, DOWN, buff=0.4)
-        qm = VGroup(label(r"Quine--McCluskey: \ merge terms that differ in one bit, \\ repeatedly, \ to find every "
+        qm = VGroup(flush(r"Quine--McCluskey: \ merge terms that differ in one bit, \\ repeatedly, \ to find every "
                           r"\textit{prime implicant}; \\ then choose the fewest that cover", font_size=24,
                           color=GREY_A),
                     note(rf"here: \ {len(d['primes'])} prime implicants, \ {len(d['cover'])} needed \ (computed)",

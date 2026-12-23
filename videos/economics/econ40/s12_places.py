@@ -38,10 +38,10 @@ class Places(VoiceoverScene):
             bars.add(Rectangle(width=p1[0] - p0[0], height=p1[1] - p0[1], stroke_width=0, fill_color=CHILD,
                                fill_opacity=0.85).move_to((p0 + p1) / 2))
         side = VGroup(
-            label(rf"{P['n']} commuting zones, \\ weighted by people", font_size=18, color=GREY_A),
-            label(rf"the 10th percentile \\ of places: \ {P['am_p10']:.0f}", font_size=19, color=WHITE),
+            flush(rf"{P['n']} commuting zones, \\ weighted by people", font_size=18, color=GREY_A),
+            flush(rf"the 10th percentile \\ of places: \ {P['am_p10']:.0f}", font_size=19, color=WHITE),
             label(rf"the 90th: \ {P['am_p90']:.0f}", font_size=19, color=WHITE),
-            label(rf"the same family, \\ a different place: \\ a gap like that between \\ parents "
+            flush(rf"the same family, \\ a different place: \\ a gap like that between \\ parents "
                   rf"{(P['am_p90'] - P['am_p10']) / load('chetty')['slope']:.0f} percentiles apart", font_size=17,
                   color=CHILD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.3)
@@ -149,11 +149,11 @@ class Places(VoiceoverScene):
         xs = np.linspace(0, 20, 41)
         ln = path(ax, xs, np.minimum(xs * L["exposure"] / 100, 1.0), MIDDLE, 3.4, smooth=False)
         side = VGroup(
-            label(rf"movers: \ children converge \\ to their new place \\ at about {L['exposure']}\% a year",
+            flush(rf"movers: \ children converge \\ to their new place \\ at about {L['exposure']}\% a year",
                   font_size=19, color=MIDDLE),
-            label(r"Moving to Opportunity, \ 1994--98: \\ housing vouchers by lottery, \\ five cities", font_size=19,
+            flush(r"Moving to Opportunity, \ 1994--98: \\ housing vouchers by lottery, \\ five cities", font_size=19,
                   color=WHITE),
-            label(rf"moved before 13: \\ +\${L['mto_dollars']:,} a year in their \\ mid-twenties \ "
+            flush(rf"moved before 13: \\ +\${L['mto_dollars']:,} a year in their \\ mid-twenties \ "
                   rf"(+{L['mto_pct']}\%)", font_size=19, color=GAIN),
             label(r"moved after 13: \ no gain", font_size=19, color=LOSS),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.4)

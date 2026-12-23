@@ -87,7 +87,7 @@ class Control(WatchScene):
         what = VGroup(
             label(r"compare in ID: \\ a 1-cycle penalty, \\ a longer stage", font_size=28, color=GREY_A),
             VGroup(mono("beq  a0, a1, L", 22), mono("add  a2, a2, 1", 22, HIST),
-                   label(r"the slot always runs \\ (MIPS, 1985)", font_size=26, color=GREY_A)).arrange(
+                   flush(r"the slot always runs \\ (MIPS, 1985)", font_size=26, color=GREY_A)).arrange(
                 DOWN, aligned_edge=LEFT, buff=0.1),
             label(r"fetch the likely path; \\ check in EX; \\ flush only when wrong", font_size=28, color=GREY_A),
         )

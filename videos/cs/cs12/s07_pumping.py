@@ -38,7 +38,7 @@ class Pumping(WatchScene):
                   r"repeats \ (pigeonhole)", font_size=20, color=GREY_A),
             label(r"the part read between the two visits, \ $y$, \ is a loop: \ go round it any number of times",
                   font_size=20, color=GREY_A),
-            label("if $L$ is regular: $\\exists p\\,\\forall s\\in L,\\ |s|\\ge p:\\ \\exists x,y,z,\\ s=xyz,\\ |xy|\\le p,\\ |y|>0,\\ \\forall i\\ge0:\\ xy^iz\\in L$", font_size=21, color=HEAD),
+            flush("if $L$ is regular: $\\exists p\\,\\forall s\\in L,\\ |s|\\ge p:\\ \\exists x,y,z,\\ s=xyz,\\ |xy|\\le p,\\ |y|>0,\\ \\forall i\\ge0:\\ xy^iz\\in L$", font_size=21, color=HEAD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.18).to_edge(DOWN, buff=0.35)
         with self.voiceover("Is every language regular? No, and the proof is a counting argument. <bookmark mark='a'/> Suppose a deterministic machine with p states reads a string of length p or more. After p symbols it has visited p plus one states, so by the pigeonhole principle it has been in some state twice. <bookmark mark='b'/> Call the part of the string read before the first visit x, the part between the two visits y, and the rest z. Reading y takes the machine round a loop, back to where it was. <bookmark mark='c'/> So it cannot tell the difference if we go round that loop twice, or ten times, or not at all: x y y z, and x z, end in the same state as x y z. <bookmark mark='d'/> That is the pumping lemma, from Yehoshua Bar-Hillel, Micha Perles and Eli Shamir in 1961: in a regular language, every long enough string has a short, non-empty piece near its start that can be pumped.") as vo:
             self.play(FadeIn(head), run_time=0.5)
@@ -98,7 +98,7 @@ class Pumping(WatchScene):
     def consequence(self):
         head = label("Unbounded nesting exceeds finite memory", font_size=36).to_edge(UP, buff=0.3)
         pts = VGroup(
-            label("balanced parentheses $\\cap\\ \\mathtt{(}^*\\mathtt{)}^* = \\{\\mathtt{(}^n\\mathtt{)}^n:n\\ge0\\}$", font_size=22,
+            flush("balanced parentheses $\\cap\\ \\mathtt{(}^*\\mathtt{)}^* = \\{\\mathtt{(}^n\\mathtt{)}^n:n\\ge0\\}$", font_size=22,
                   color=GREY_A),
             label("closure under intersection transfers the contradiction; bounded depth is a different language", font_size=22, color=GREY_A),
             label(r"the Myhill--Nerode view: \ $a$, $aa$, $aaa$, \dots \ are pairwise distinguishable \ "

@@ -26,9 +26,9 @@ class Problem(VoiceoverScene):
             label(r"thirty years of the Island", font_size=21, color=E.ACCENT),
             label(r"pink: \ the policy rate", font_size=19, color=RATE),
             label(r"green: \ the output gap", font_size=19, color=OUTPUT),
-            label(r"the bank sees news \\ about next quarter's demand and costs, \\ and acts on it", font_size=19,
+            flush(r"the bank sees news \\ about next quarter's demand and costs, \\ and acts on it", font_size=19,
                   color=CB),
-            label(r"and a small part of each move \\ is its own: \ the policy shock", font_size=19, color=PRICE),
+            flush(r"and a small part of each move \\ is its own: \ the policy shock", font_size=19, color=PRICE),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.34).to_edge(RIGHT, buff=0.3)
         tag = island_tag(corner=DR, font_size=14)
         with self.voiceover(
@@ -68,10 +68,10 @@ class Problem(VoiceoverScene):
         true = seg(ax, -1.5, -1.5 * tr, 1.5, 1.5 * tr, TRUTH_C, 3, dashed=True)
         side = VGroup(
             label(r"each dot: \ one quarter", font_size=19, color=GREY_B),
-            label(rf"the line: \ a one-point rise \\ goes with output {b:+.2f}\% next quarter", font_size=19,
+            flush(rf"the line: \ a one-point rise \\ goes with output {b:+.2f}\% next quarter", font_size=19,
                   color=GREY_A),
-            label(rf"the truth on the Island: \\ {tr:+.2f}\%", font_size=19, color=TRUTH_C),
-            label(r"the rate rises \emph{because} \\ the boom is coming", font_size=20, color=HOLD),
+            flush(rf"the truth on the Island: \\ {tr:+.2f}\%", font_size=19, color=TRUTH_C),
+            flush(r"the rate rises \emph{because} \\ the boom is coming", font_size=20, color=HOLD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.36).to_edge(RIGHT, buff=0.5)
         tag = island_tag(corner=DR, font_size=14)
         with self.voiceover(
@@ -109,12 +109,12 @@ class Problem(VoiceoverScene):
         l2 = path(ax, h, c["cpi"], PRICE, 3.5)
         b2 = band(ax, h, np.clip(c["cpi_lo"], -1.5, 1.0), np.clip(c["cpi_hi"], -1.5, 1.0), PRICE, 0.12)
         side = VGroup(
-            label(r"a recursive VAR: \ output, \ prices, \\ the funds rate ordered last", font_size=18, color=GREY_A),
-            label(rf"red: \ prices \emph{{rise}} \\ {p['cpi_24']:+.2f}\% after two years", font_size=18, color=INFL),
-            label(r"the price puzzle \\ (Sims; \ named by Eichenbaum, \ 1992)", font_size=18, color=HOLD),
-            label(rf"gold: \ add commodity prices: \\ {c['cpi_24']:+.2f}\% at two years, \\ {c['cpi_48']:+.2f}\% at "
+            flush(r"a recursive VAR: \ output, \ prices, \\ the funds rate ordered last", font_size=18, color=GREY_A),
+            flush(rf"red: \ prices \emph{{rise}} \\ {p['cpi_24']:+.2f}\% after two years", font_size=18, color=INFL),
+            flush(r"the price puzzle \\ (Sims; \ named by Eichenbaum, \ 1992)", font_size=18, color=HOLD),
+            flush(rf"gold: \ add commodity prices: \\ {c['cpi_24']:+.2f}\% at two years, \\ {c['cpi_48']:+.2f}\% at "
                   rf"four", font_size=18, color=PRICE),
-            label(r"the Fed knew inflation was coming; \\ the VAR did not", font_size=19, color=WHITE),
+            flush(r"the Fed knew inflation was coming; \\ the VAR did not", font_size=19, color=WHITE),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.3)
         tag = published_tag(r"Sims, \ \emph{EER} 36(5) (1992); \ Eichenbaum, \ ibid.; \ FRED: \ industrial "
                             r"production, \ CPI, \ PPI, \ the funds rate", corner=DR, font_size=12)

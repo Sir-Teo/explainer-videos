@@ -44,9 +44,9 @@ class Margins(VoiceoverScene):
                                                                                        buff=0.15))
                          for a in (ax, bx)])
         side = VGroup(
-            label(r"the poorest families \\ often file no tax \\ return at all", font_size=17, color=WHITE),
-            label(r"2021: \ a simplified \\ portal for them", font_size=17, color=GREY_A),
-            label(r"on the Island \\ the missing are drawn \\ at random: \ the real \\ loss is likely larger",
+            flush(r"the poorest families \\ often file no tax \\ return at all", font_size=17, color=WHITE),
+            flush(r"2021: \ a simplified \\ portal for them", font_size=17, color=GREY_A),
+            flush(r"on the Island \\ the missing are drawn \\ at random: \ the real \\ loss is likely larger",
                   font_size=17, color=HOLD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).to_edge(RIGHT, buff=0.3)
         tag = island_tag(corner=DR, font_size=13)

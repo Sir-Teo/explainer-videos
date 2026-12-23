@@ -43,7 +43,7 @@ class Duality(VoiceoverScene):
                     MathTex(r"\Rightarrow\; x(p, m),\;\; v(p, m)", font_size=34, color=WHITE)).arrange(
             DOWN, aligned_edge=LEFT, buff=0.15)
         p2 = VGroup(label(r"the shopkeeper's problem", font_size=28, color=HICKS),
-                    label(r"the least money that reaches \\ Bo's indifference curve", font_size=24),
+                    flush(r"the least money that reaches \\ Bo's indifference curve", font_size=24),
                     MathTex(r"\Rightarrow\; h(p, u),\;\; e(p, u)", font_size=34, color=HICKS)).arrange(
             DOWN, aligned_edge=LEFT, buff=0.15)
         same = label(r"the same bundle, \ the same \$60: \\ each problem's answer solves the other", font_size=25,
@@ -140,13 +140,13 @@ class Duality(VoiceoverScene):
                        for q in (2.0, gap_p, 18.0, 27.0)])
         side = VGroup(
             label(r"the curve: \ $e(p_x, u_0)$", font_size=25, color=HICKS),
-            label(rf"the line: \ the cost of Bo's old bundle, \\ ${b['A'][0]:.1f}\,p_x + 24$", font_size=24,
+            flush(rf"the line: \ the cost of Bo's old bundle, \\ ${b['A'][0]:.1f}\,p_x + 24$", font_size=24,
                   color=BUDGET),
-            label(rf"they touch at \$10; \ the slope there is \\ {d['x_fish']:.1f} fish: \ Shephard's lemma",
+            flush(rf"they touch at \$10; \ the slope there is \\ {d['x_fish']:.1f} fish: \ Shephard's lemma",
                   font_size=24),
-            label(rf"at \$6 the gap is \${3.6 * gap_p + 24 - e6:.2f}: \\ Slutsky's \${b['m_slutsky']:.2f} against "
+            flush(rf"at \$6 the gap is \${3.6 * gap_p + 24 - e6:.2f}: \\ Slutsky's \${b['m_slutsky']:.2f} against "
                   rf"Hicks's \${b['m_hicks']:.2f}", font_size=24, color=SUB),
-            label(r"the curve lies below every such line: \\ $e$ is concave in prices, \\ so compensated demand "
+            flush(r"the curve lies below every such line: \\ $e$ is concave in prices, \\ so compensated demand "
                   r"slopes down", font_size=24, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.35)
         tag = agora_tag(r"computed: Agora's demand systems", corner=DR, font_size=14)

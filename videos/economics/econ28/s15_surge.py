@@ -23,10 +23,10 @@ class Surge(VoiceoverScene):
         co = path(ax, S["t"], S["core"], color=WAGE, width=3, smooth=False)
         be = path(ax, S["be_t"], S["be"], color=EXPECT, width=3, smooth=False)
         side = VGroup(
-            label(rf"headline CPI: \ {S['peak_head']:.1f}\% \\ in mid-{S['peak_head_date'][:4]}", font_size=20,
+            flush(rf"headline CPI: \ {S['peak_head']:.1f}\% \\ in mid-{S['peak_head_date'][:4]}", font_size=20,
                   color=INFL),
             label(rf"core: \ {S['peak_core']:.1f}\% at its peak", font_size=20, color=WAGE),
-            label(rf"markets' 5-year expectation: \\ never above {S['be_max']:.1f}\%", font_size=20, color=EXPECT),
+            flush(rf"markets' 5-year expectation: \\ never above {S['be_max']:.1f}\%", font_size=20, color=EXPECT),
             label(r"the anchor held", font_size=22, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.42).to_edge(RIGHT, buff=0.35)
         tag = data_tag(r"BLS: \ CPI and core CPI, \ 12 months; \ the 5-year breakeven rate; \ via FRED", corner=DR,
@@ -62,9 +62,9 @@ class Surge(VoiceoverScene):
         one = seg(ax, 1, 0, 1, 7, color=GREY_B, width=2, dashed=True)
         side = VGroup(
             label(r"2001--2020: \ flat", font_size=21, color=CB),
-            label(rf"2021--: \ openings per unemployed \\ up to {S['vu_peak']:.1f} in {S['vu_peak_date'][:4]}, "
+            flush(rf"2021--: \ openings per unemployed \\ up to {S['vu_peak']:.1f} in {S['vu_peak_date'][:4]}, "
                   r"\\ and inflation with them", font_size=20, color=INFL),
-            label(r"Benigno and Eggertsson, \ 2023: \\ the curve bends \\ once openings exceed the unemployed",
+            flush(r"Benigno and Eggertsson, \ 2023: \\ the curve bends \\ once openings exceed the unemployed",
                   font_size=19, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.42).to_edge(RIGHT, buff=0.35)
         tag = data_tag(r"BLS: \ JOLTS openings, \ unemployment, \ core CPI; \ monthly, \ via FRED", corner=DR,

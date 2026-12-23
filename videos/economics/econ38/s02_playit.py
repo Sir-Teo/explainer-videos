@@ -57,11 +57,11 @@ class PlayIt(VoiceoverScene):
                       ).arrange(RIGHT, buff=0.6).next_to(ax, UP, buff=0.2)
         side = VGroup(
             label(r"D: \ it rose, \ relatively", font_size=24, color=CHIP[3]),
-            label(rf"New Jersey \ +{C['nj']['after'] - C['nj']['before']:.2f}; \\ Pennsylvania \ "
+            flush(rf"New Jersey \ +{C['nj']['after'] - C['nj']['before']:.2f}; \\ Pennsylvania \ "
                   rf"{C['pa']['after'] - C['pa']['before']:+.2f}", font_size=19, color=WHITE),
-            label(rf"difference in differences: \\ +{C['did']:.2f} employees \ (s.e. {C['se_balanced']:.2f})",
+            flush(rf"difference in differences: \\ +{C['did']:.2f} employees \ (s.e. {C['se_balanced']:.2f})",
                   font_size=19, color=E.ACCENT),
-            label(rf"about +{100 * C['emp_rel']:.0f}\% relative, \\ as the starting wage \\ rose "
+            flush(rf"about +{100 * C['emp_rel']:.0f}\% relative, \\ as the starting wage \\ rose "
                   rf"{100 * C['wage_rel']:.0f}\% "
                   r"relative", font_size=18, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.4)

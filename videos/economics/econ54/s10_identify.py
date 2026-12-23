@@ -67,8 +67,8 @@ class Identify(VoiceoverScene):
                      label(r"pink: \ wealth at each age", font_size=18, color=CAUTION)).arrange(
             RIGHT, buff=0.6).to_edge(UP, buff=0.5)
         side = VGroup(
-            label(r"each bar: \ if this one \\ fact in the data were \\ 1\% higher", font_size=18, color=WHITE),
-            label(rf"the standard error \\ of $\hat\gamma$: \ {L['se'][1]:.2f}", font_size=18, color=THEORY),
+            flush(r"each bar: \ if this one \\ fact in the data were \\ 1\% higher", font_size=18, color=WHITE),
+            flush(rf"the standard error \\ of $\hat\gamma$: \ {L['se'][1]:.2f}", font_size=18, color=THEORY),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).to_edge(RIGHT, buff=0.3)
         tag = island_tag(r"simulated: \ the Island's households", corner=DR, font_size=13)
         with self.voiceover(

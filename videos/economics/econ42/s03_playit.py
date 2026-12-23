@@ -93,10 +93,10 @@ class PlayIt(VoiceoverScene):
         e = path(ax, b, np.array(B["e"]), UNEMP, 2.4)
         dr = path(ax, b, 4 * np.array(B["drop"]), SMOOTH, 2.4)
         side = VGroup(
-            label(r"green: \ welfare, \ counting \\ the comfort and the \\ cost of searching", font_size=18,
+            flush(r"green: \ welfare, \ counting \\ the comfort and the \\ cost of searching", font_size=18,
                   color=GAIN),
-            label(r"blue: \ the chance of \\ finding work falls", font_size=18, color=UNEMP),
-            label(r"pale: \ the fall in \\ consumption on losing \\ the job shrinks \ (x4)", font_size=18,
+            flush(r"blue: \ the chance of \\ finding work falls", font_size=18, color=UNEMP),
+            flush(r"pale: \ the fall in \\ consumption on losing \\ the job shrinks \ (x4)", font_size=18,
                   color=GREY_A),
             label(rf"the top: \ {100 * B['bstar']:.0f}\%", font_size=20, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.35)

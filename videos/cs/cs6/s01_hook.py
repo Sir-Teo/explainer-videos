@@ -85,8 +85,8 @@ class Hook(WatchScene):
         pcl = MathTex(r"\text{pc}", font_size=28, color=YES)
         pc_g = VGroup(pcl, pc).arrange(RIGHT, buff=0.1)
         pc_g.next_to(rows[0][0], LEFT, buff=0.25)
-        notes = VGroup(label(r"the same memory \\ could hold data", font_size=24, color=GREY_A),
-                       label(r"the machine reads, \\ decodes and does \\ one word after another", font_size=24,
+        notes = VGroup(flush(r"the same memory \\ could hold data", font_size=24, color=GREY_A),
+                       flush(r"the machine reads, \\ decodes and does \\ one word after another", font_size=24,
                              color=YES)).arrange(DOWN, buff=0.6, aligned_edge=LEFT).to_edge(RIGHT, buff=0.5)
         with self.voiceover(
             "The answer is the stored-program idea, developed during the 1940s and explored in this part. <bookmark "

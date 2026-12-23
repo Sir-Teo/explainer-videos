@@ -42,12 +42,12 @@ class Polar(WatchScene):
                       for i in range(N)])
         zh = label(r"erasure prob.", font_size=15, color=GREY_A).next_to(zl, UP, buff=0.15)
         notes = VGroup(
-            label(r"three stages of ``XOR the lower wire into the upper'': \\ $x = u \, F^{\otimes 3}$, \ "
+            flush(r"three stages of ``XOR the lower wire into the upper'': \\ $x = u \, F^{\otimes 3}$, \ "
                   r"$F = \begin{pmatrix} 1 & 0 \\ 1 & 1 \end{pmatrix}$", font_size=20, color=WHITE),
             label(r"each $u_i$, \ decoded in order, \ sees its own synthetic channel", font_size=20, color=GREY_A),
-            label(r"for an erasure channel with $\epsilon = \tfrac12$, \ their erasure probabilities \\ spread "
+            flush(r"for an erasure channel with $\epsilon = \tfrac12$, \ their erasure probabilities \\ spread "
                   r"from 0.004 to 0.996", font_size=20, color=HEAD),
-            label(r"put the 4 data bits on the best channels \ (green); \\ \textbf{freeze} the rest to 0",
+            flush(r"put the 4 data bits on the best channels \ (green); \\ \textbf{freeze} the rest to 0",
                   font_size=20, color=YES),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).next_to(head, DOWN, buff=0.6)
         notes.next_to(xlab, RIGHT, buff=0.5).align_to(notes, UP)
@@ -101,12 +101,12 @@ class Polar(WatchScene):
                          colors=[[WHITE, YES, NO]] * 4)
         notes = VGroup(
             label(r"start: \ copies of an erasure channel, \ $\epsilon = \tfrac12$", font_size=20, color=WHITE),
-            label(r"combine two: \ send $u_1 \oplus u_2$ and $u_2$; \\ decode $u_1$ first: \ a \textbf{worse} channel, "
+            flush(r"combine two: \ send $u_1 \oplus u_2$ and $u_2$; \\ decode $u_1$ first: \ a \textbf{worse} channel, "
                   r"$2\epsilon - \epsilon^2$; \\ then $u_2$, \ knowing $u_1$: \ a \textbf{better} one, \ $\epsilon^2$",
                   font_size=20, color=HEAD),
             label(r"repeat $\log_2 N$ times: \ the channels \textbf{polarize}", font_size=20, color=YES),
             tab,
-            label(r"the average is conserved: \ the fraction that becomes \\ perfect tends to the capacity, \ "
+            flush(r"the average is conserved: \ the fraction that becomes \\ perfect tends to the capacity, \ "
                   r"$\tfrac12$", font_size=20, color=DATA),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.25).next_to(ax, RIGHT, buff=0.6).align_to(ax, UP)
         fit_right(notes)

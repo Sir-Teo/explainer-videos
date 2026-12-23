@@ -25,11 +25,11 @@ class Causation(VoiceoverScene):
                    yfmt=lambda v: f"{v:.1f}", font_size=14)
         b = bars(ax, x, e, [TRUTHC] * len(x), width=0.08)
         side = VGroup(
-            label(r"the Island's job programme: \ places for a fifth \\ of the unemployed", font_size=20,
+            flush(r"the Island's job programme: \ places for a fifth \\ of the unemployed", font_size=20,
                   color=WHITE),
-            label(r"those likely to find work anyway \\ gain little", font_size=20, color=GREY_A),
-            label(r"those far from any job \\ gain little too", font_size=20, color=GREY_A),
-            label(r"the most at risk are not \\ the most helped", font_size=20, color=E.ACCENT),
+            flush(r"those likely to find work anyway \\ gain little", font_size=20, color=GREY_A),
+            flush(r"those far from any job \\ gain little too", font_size=20, color=GREY_A),
+            flush(r"the most at risk are not \\ the most helped", font_size=20, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).to_edge(RIGHT, buff=0.5)
         tag = island_tag(r"the Island: \ effects planted; \ agora.learn.targeting", corner=DL, font_size=12)
         with self.voiceover(
@@ -67,10 +67,10 @@ class Causation(VoiceoverScene):
                       for v, (_, c), x in zip(vals, RULES, b)])
         side = VGroup(
             label(rf"by risk: \ {vals[1]:.0f} per 100, \ worse than at random", font_size=20, color=NAIVE),
-            label(rf"by an estimated effect: \ {vals[2]:.0f} \\ (a causal forest on a trial of "
+            flush(rf"by an estimated effect: \ {vals[2]:.0f} \\ (a causal forest on a trial of "
                   rf"{T['trial']:,} people)".replace(",", "{,}"), font_size=20, color=ALGO),
             label(rf"the best possible: \ {vals[3]:.0f}", font_size=20, color=TRUTHC),
-            label(r"targeting needs effects, \\ and effects need experiments", font_size=20, color=E.ACCENT),
+            flush(r"targeting needs effects, \\ and effects need experiments", font_size=20, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.38).to_edge(RIGHT, buff=0.4)
         tag = island_tag(r"the Island: \ 20,000 unemployed; \ agora.learn.targeting".replace(",", "{,}"), corner=DL,
                          font_size=12)

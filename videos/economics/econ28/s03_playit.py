@@ -69,7 +69,7 @@ class PlayIt(VoiceoverScene):
         side = VGroup(
             label(rf"1973: \ {P['answer']:.1f}\%: \ B was closest", font_size=22, color=INFL),
             label(rf"1974: \ {P['next5'][1]:.1f}\%", font_size=22, color=INFL),
-            label(r"forecasting from the past \\ always lagged behind", font_size=20, color=EXPECT),
+            flush(r"forecasting from the past \\ always lagged behind", font_size=20, color=EXPECT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.4).shift(UP * 0.6)
         tag = data_tag(r"BLS: \ the CPI, \ annual averages, \ via FRED", corner=DR, font_size=12)
         with self.voiceover(

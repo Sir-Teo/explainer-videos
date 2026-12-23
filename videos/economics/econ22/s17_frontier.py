@@ -42,9 +42,9 @@ class Frontier(VoiceoverScene):
                                                                                          RIGHT, buff=0.1)
         side = VGroup(
             label(r"Peter Ganong and Pascal Noel", font_size=21, color=E.ACCENT),
-            label(r"bank accounts of people who \\ lost jobs and drew benefits", font_size=19, color=GREY_A),
+            flush(r"bank accounts of people who \\ lost jobs and drew benefits", font_size=19, color=GREY_A),
             label(rf"at the job loss: \ $-{100 * g['onset']:.0f}\%$", font_size=21, color=RISK),
-            label(r"while benefits last: \\ under 1\% a month", font_size=19, color=GREY_A),
+            flush(r"while benefits last: \\ under 1\% a month", font_size=19, color=GREY_A),
             label(rf"when benefits run out: \ $-{100 * g['exhaustion']:.0f}\%$", font_size=21, color=HOLD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.35)
         tag = published_tag(r"Ganong and Noel, AER 109(7) (2019): \ 2383--2424; \ magnitudes from NBER WP 25417; \ "

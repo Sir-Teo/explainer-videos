@@ -43,11 +43,11 @@ class Hook(VoiceoverScene):
         boxes, rows = self.shelves((F["kellogg"], F["gm"], F["gf"]), FIRM[:3], rng)
         rows.scale(0.92).move_to(LEFT * 1.6 + DOWN * 0.2)
         side = VGroup(
-            label(r"America's cereal, \ 1980: \\ each box, \ about 1\% \\ of sales", font_size=19, color=WHITE),
+            flush(r"America's cereal, \ 1980: \\ each box, \ about 1\% \\ of sales", font_size=19, color=WHITE),
             label(rf"Kellogg: \ about {F['kellogg']}\%", font_size=20, color=FIRM[0]),
             label(rf"General Mills: \ about {F['gm']}\%", font_size=20, color=FIRM[1]),
-            label(rf"General Foods \ (Post): \\ about {F['gf']}\%", font_size=20, color=FIRM[2]),
-            label(r"1972: \ the FTC alleges \\ a `shared monopoly'; \\ 1981: \ dismissed", font_size=19,
+            flush(rf"General Foods \ (Post): \\ about {F['gf']}\%", font_size=20, color=FIRM[2]),
+            flush(r"1972: \ the FTC alleges \\ a `shared monopoly'; \\ 1981: \ dismissed", font_size=19,
                   color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.35)
         tag = published_tag(tables.CEREAL_FTC.tag + r"; \ shares as reported in 1980", corner=DR, font_size=11)

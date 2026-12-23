@@ -35,13 +35,13 @@ class Gig(VoiceoverScene):
                               fill_opacity=0).move_to((p0 + p1) / 2)
         side = VGroup(
             label(r"each hour, \ what it would take to get this driver on the road", font_size=19, color=GREY_A),
-            label(r"gold line: \ the pay, \ \$20 an hour; \ green: \ hours worth driving, \\ which a flexible "
+            flush(r"gold line: \ the pay, \ \$20 an hour; \ green: \ hours worth driving, \\ which a flexible "
                   r"driver drives, \ and no others", font_size=19, color=GAIN),
-            label(r"red box: \ the best fixed eight-hour shift, \\ taken whole or not at all", font_size=19,
+            flush(r"red box: \ the best fixed eight-hour shift, \\ taken whole or not at all", font_size=19,
                   color=SURGE),
             label(rf"5,000 Island drivers: \ surplus \${F['flex']:.0f} a day flexible, \ "
                   rf"\${F['fixed']:.0f} with shifts".replace(",", "{,}"), font_size=20, color=WHITE),
-            label(rf"flexibility worth {F['ratio']:.1f} times the shift's surplus; \\ only "
+            flush(rf"flexibility worth {F['ratio']:.1f} times the shift's surplus; \\ only "
                   rf"{100 * F['share_fixed_work']:.0f}\% would take a shift at all", font_size=20, color=GAIN),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.35)
         if side.width > 5.8:

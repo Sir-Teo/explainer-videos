@@ -91,7 +91,7 @@ class History(WatchScene):
         prob = VGroup(
             label(r"Tom Kilburn's first program:", font_size=26, color=HIST),
             MathTex(r"\text{the largest proper factor of } 2^{18} = 262{,}144", font_size=32, color=CODE),
-            label(r"try every number from $2^{18} - 1$ down; \ divide by repeated subtraction \\ (the Baby could only "
+            flush(r"try every number from $2^{18} - 1$ down; \ divide by repeated subtraction \\ (the Baby could only "
                   r"subtract)", font_size=24, color=GREY_A),
         ).arrange(DOWN, buff=0.25, aligned_edge=LEFT).move_to(RIGHT * 2.2 + UP * 1.2)
         trial = ValueTracker(262143)

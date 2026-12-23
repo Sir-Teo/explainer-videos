@@ -72,8 +72,8 @@ class Preferences(VoiceoverScene):
         rows = VGroup(
             label(r"more of both is better: \ the green corner", font_size=24, color=PASS),
             label(r"less of both is worse: \ the red corner", font_size=24, color=VIOL),
-            label(r"in between, \ more fish for fewer coconuts: \\ the person must say", font_size=24),
-            label(r"the bundles exactly as good as A: \\ an indifference curve", font_size=24, color=IC),
+            flush(r"in between, \ more fish for fewer coconuts: \\ the person must say", font_size=24),
+            flush(r"the bundles exactly as good as A: \\ an indifference curve", font_size=24, color=IC),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.38).to_edge(RIGHT, buff=0.5)
         with self.voiceover(
             "Put the ranking in the plane of fish and coconuts. <bookmark mark='a'/> Take bundle A, four of each. "

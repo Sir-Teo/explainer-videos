@@ -30,10 +30,10 @@ class IGE(VoiceoverScene):
         eq = MathTex(r"\ln y_{\mathrm{child}} = a + \beta\, \ln y_{\mathrm{parent}} + e", font_size=32).to_edge(
             UP, buff=0.35)
         side = VGroup(
-            label(r"$\beta$: \ the intergenerational \\ elasticity; \ $1 - \beta$: \\ how fast families \\ regress "
+            flush(r"$\beta$: \ the intergenerational \\ elasticity; \ $1 - \beta$: \\ how fast families \\ regress "
                   r"to the mean", font_size=18, color=WHITE),
-            label(rf"planted on the Island: \\ $\beta$ = {I['beta']:.2f}", font_size=19, color=GAIN),
-            label(rf"estimated from one year \\ of parents' income: \\ {b1:.2f} \ (s.e. {I['rows'][0]['se']:.3f})",
+            flush(rf"planted on the Island: \\ $\beta$ = {I['beta']:.2f}", font_size=19, color=GAIN),
+            flush(rf"estimated from one year \\ of parents' income: \\ {b1:.2f} \ (s.e. {I['rows'][0]['se']:.3f})",
                   font_size=19, color=LOSS),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.4)
         tag = island_tag(corner=DR, font_size=14)
@@ -73,9 +73,9 @@ class IGE(VoiceoverScene):
                      r"{\sigma_{\mathrm{perm}}^2 + \sigma_{\mathrm{trans}}^2 / T}", font_size=30).to_edge(UP, buff=0.3)
         S = I["studies"]
         side = VGroup(
-            label(r"red: \ estimates; \ teal: \\ the attenuation formula", font_size=17, color=WHITE),
-            label(rf"Solon (1992), \ several \\ years: \ {S['solon']:.1f} or higher", font_size=18, color=TOP),
-            label(rf"Mazumder (2005), \ long \\ Social Security spells: \\ about {S['mazumder']:.1f}", font_size=18,
+            flush(r"red: \ estimates; \ teal: \\ the attenuation formula", font_size=17, color=WHITE),
+            flush(rf"Solon (1992), \ several \\ years: \ {S['solon']:.1f} or higher", font_size=18, color=TOP),
+            flush(rf"Mazumder (2005), \ long \\ Social Security spells: \\ about {S['mazumder']:.1f}", font_size=18,
                   color=TOP),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.35)
         tag = island_tag(corner=DR, font_size=14)
@@ -107,13 +107,13 @@ class IGE(VoiceoverScene):
         pts = VGroup(*[dot(ax, g, b, TOP, 0.09) for g, b in zip(G["gini"], G["ige"])])
         ln = path(ax, G["gini"], G["ige_theory"], THEORY, 2.6)
         side = VGroup(
-            label(r"each dot: \ an economy \\ that differs only in \\ the return to skill", font_size=18,
+            flush(r"each dot: \ an economy \\ that differs only in \\ the return to skill", font_size=18,
                   color=WHITE),
-            label(rf"skill is inherited \\ (half of it, $\lambda$ = {G['lam']:.1f}); \\ luck is not", font_size=18,
+            flush(rf"skill is inherited \\ (half of it, $\lambda$ = {G['lam']:.1f}); \\ luck is not", font_size=18,
                   color=GREY_A),
-            label(r"a higher return \\ widens the distribution \\ and tightens the link", font_size=18,
+            flush(r"a higher return \\ widens the distribution \\ and tightens the link", font_size=18,
                   color=TOP),
-            label(r"Corak's 22 countries: \\ from below 0.2 \\ (the Nordic countries) \\ to almost 0.7 (Peru)",
+            flush(r"Corak's 22 countries: \\ from below 0.2 \\ (the Nordic countries) \\ to almost 0.7 (Peru)",
                   font_size=17, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.35)
         tag = island_tag(corner=DR, font_size=14)
@@ -157,9 +157,9 @@ class IGE(VoiceoverScene):
         b = G["fit"]
         fit = seg(ax, 0.06, b[1] + b[0] * 0.06, 0.44, b[1] + b[0] * 0.44, WHITE, 3)
         side = VGroup(
-            label(rf"{G['cz_n']} commuting zones; \\ larger dots: \ more people", font_size=17, color=GREY_A),
-            label(rf"correlation, \ weighted \\ by population: \ {G['corr_am']:.2f}", font_size=19, color=WHITE),
-            label(r"more unequal places: \\ less upward mobility", font_size=18, color=CHILD),
+            flush(rf"{G['cz_n']} commuting zones; \\ larger dots: \ more people", font_size=17, color=GREY_A),
+            flush(rf"correlation, \ weighted \\ by population: \ {G['corr_am']:.2f}", font_size=19, color=WHITE),
+            flush(r"more unequal places: \\ less upward mobility", font_size=18, color=CHILD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.35)
         tag = data_tag(r"Chetty, \ Hendren, \ Kline and Saez (2014), \ Online Data Tables V and VIII", corner=DR,
                        font_size=11)

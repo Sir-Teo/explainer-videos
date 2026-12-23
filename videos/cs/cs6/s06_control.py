@@ -58,12 +58,12 @@ class Control(WatchScene):
         expl = VGroup(
             label(r"input: \ the 6-bit opcode", font_size=24, color=GREY_A),
             label(rf"output: \ {len(d['signals'])} control signals", font_size=24, color=CTRL),
-            label(rf"{len(d['rows'])} rows, \ one per instruction; \\ the other {64 - len(d['rows'])} opcodes "
+            flush(rf"{len(d['rows'])} rows, \ one per instruction; \\ the other {64 - len(d['rows'])} opcodes "
                   r"are illegal", font_size=22, color=GREY_B),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.18).move_to(RIGHT * 4.0 + UP * 1.2)
         lw = VGroup(
             label(r"\texttt{lw} \ asks for:", font_size=24, color=YES),
-            label(r"write a register; \ the immediate into the ALU; \\ the ALU adds; \ read memory; \\ write back the "
+            flush(r"write a register; \ the immediate into the ALU; \\ the ALU adds; \ read memory; \\ write back the "
                   r"loaded word", font_size=22, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.12).move_to(RIGHT * 4.0 + DOWN * 0.9)
         with self.voiceover(
@@ -121,7 +121,7 @@ class Control(WatchScene):
             VGroup(label(r"as minimized logic", font_size=26, color=HEAD),
                    label(rf"Quine--McCluskey (Part 3), \ the illegal opcodes as don't-cares: \ {st['minimized']['gates']} "
                          r"gates", font_size=22, color=GREY_A),
-                   label("fewer gates here; \\ timing still needs its own analysis", font_size=22,
+                   flush("fewer gates here; \\ timing still needs its own analysis", font_size=22,
                          color=GREY_B)).arrange(DOWN, aligned_edge=LEFT, buff=0.1),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.5).move_to(RIGHT * 3.0 + UP * 0.4)
         same = label(r"both built, \ and both run the same 300 random programs \ with identical results", font_size=24,
@@ -171,13 +171,13 @@ class Control(WatchScene):
                    color=GREY_A).next_to(grid, DOWN, buff=0.3)
         ptr = Arrow(LEFT * 0.5, ORIGIN, buff=0, color=YES, stroke_width=4).next_to(grid[0], LEFT, buff=0.1)
         pts = VGroup(
-            label(r"Maurice Wilkes: \ control as a \textit{program} of microinstructions, \\ stored in a diode "
+            flush(r"Maurice Wilkes: \ control as a \textit{program} of microinstructions, \\ stored in a diode "
                   r"matrix", font_size=22, color=HIST),
-            label(r"a multi-step instruction \ (a multiply, \ a string copy) \\ walks through several rows", font_size=22,
+            flush(r"a multi-step instruction \ (a multiply, \ a string copy) \\ walks through several rows", font_size=22,
                   color=GREY_A),
-            label(r"IBM's System/360 (1964): \ one instruction set \\ on a family of machines, \ most microcoded",
+            flush(r"IBM's System/360 (1964): \ one instruction set \\ on a family of machines, \ most microcoded",
                   font_size=22, color=GREY_A),
-            label(r"today's x86 cores: \ simple instructions hard-wired, \\ complex ones microcoded, \ and the microcode "
+            flush(r"today's x86 cores: \ simple instructions hard-wired, \\ complex ones microcoded, \ and the microcode "
                   r"patchable \\ (the 2018 Spectre fixes shipped this way)", font_size=22, color=YES),
             label(rf"Pebble's whole table: \ {d['store_words']} words of {d['word_bits']} bits", font_size=22,
                   color=CTRL),

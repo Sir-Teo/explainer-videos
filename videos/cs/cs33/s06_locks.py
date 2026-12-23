@@ -127,13 +127,13 @@ class Locks(WatchScene):
                 ax.c2p(math.log2(rr[-1]["cores"]), math.log10(rr[-1]["bus_per_acq"])), RIGHT, buff=0.1))
         at32 = {r["kind"]: r for r in rows if r["cores"] == 32}
         notes = VGroup(
-            label(r"Part 10's MESI caches; \ one bus, \\ 8 cycles per transaction", font_size=19, color=WHITE),
-            label(rf"32 cores: \ TAS {at32['tas']['bus_per_acq']:.0f}, \ TTAS {at32['ttas']['bus_per_acq']:.0f}, \\ "
+            flush(r"Part 10's MESI caches; \ one bus, \\ 8 cycles per transaction", font_size=19, color=WHITE),
+            flush(rf"32 cores: \ TAS {at32['tas']['bus_per_acq']:.0f}, \ TTAS {at32['ttas']['bus_per_acq']:.0f}, \\ "
                   rf"ticket {at32['ticket']['bus_per_acq']:.0f}, \ MCS {at32['mcs']['bus_per_acq']:.0f} \ "
                   rf"transactions", font_size=19, color=HEAD),
-            label(rf"time per handoff: \ TAS {at32['tas']['cycles_per_acq']:.0f} cycles, \\ MCS "
+            flush(rf"time per handoff: \ TAS {at32['tas']['cycles_per_acq']:.0f} cycles, \\ MCS "
                   rf"{at32['mcs']['cycles_per_acq']:.0f}", font_size=19, color=YES),
-            label(rf"fairness \ (least / most served): \\ TAS {at32['tas']['fair']:.2f}, \ MCS "
+            flush(rf"fairness \ (least / most served): \\ TAS {at32['tas']['fair']:.2f}, \ MCS "
                   rf"{at32['mcs']['fair']:.2f}", font_size=19, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.28).next_to(ax, RIGHT, buff=0.8).align_to(ax, UP)
         fit_right(notes)

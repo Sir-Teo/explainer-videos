@@ -72,12 +72,12 @@ class Concentration(VoiceoverScene):
         tags = VGroup(*[label(n, font_size=14, color=GREY_A).next_to(d, RIGHT if k % 2 else LEFT, buff=0.08)
                         for k, (n, d) in enumerate(zip(names, dots))])
         side = VGroup(
-            label(r"Keith Cowling and Michael Waterson (1976): \\ in Cournot's model, \ exactly", font_size=21),
+            flush(r"Keith Cowling and Michael Waterson (1976): \\ in Cournot's model, \ exactly", font_size=21),
             MathTex(r"\sum_i s_i \frac{P - c_i}{P} = \frac{H}{\varepsilon}", font_size=38, color=HHI),
-            label(r"the share-weighted markup \ equals \\ concentration \ over the demand elasticity", font_size=21),
-            label(r"six Island markets, \ equal and unequal costs: \\ every point on the line", font_size=21,
+            flush(r"the share-weighted markup \ equals \\ concentration \ over the demand elasticity", font_size=21),
+            flush(r"six Island markets, \ equal and unequal costs: \\ every point on the line", font_size=21,
                   color=EQ),
-            label(r"but it holds only if firms play Cournot: \\ under Bertrand two firms give a markup of zero",
+            flush(r"but it holds only if firms play Cournot: \\ under Bertrand two firms give a markup of zero",
                   font_size=21, color=HOLD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.35)
         tag = published_tag(r"Cowling and Waterson, Economica 43(171) (1976); \ the markets: \ Agora", corner=DR,

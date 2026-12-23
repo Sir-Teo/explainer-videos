@@ -44,7 +44,7 @@ class Bwt(WatchScene):
             label(r"each character of $L$ \textbf{precedes} its row's rotation in the text", font_size=21, color=WHITE),
             label(r"rows that start alike sit together, \ so the characters before them cluster", font_size=21,
                   color=HEAD),
-            label(r"in \textit{Moby-Dick}, \ 72\% of the rows beginning \texttt{he} \\ end in \texttt{t}: \ long runs "
+            flush(r"in \textit{Moby-Dick}, \ 72\% of the rows beginning \texttt{he} \\ end in \texttt{t}: \ long runs "
                   r"of \texttt{t}", font_size=21, color=LAM),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.4)
         if side.width > 6.2:

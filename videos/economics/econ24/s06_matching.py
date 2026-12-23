@@ -101,11 +101,11 @@ class Matching(VoiceoverScene):
         fit = path(ax, xs, m["f_intercept"] + m["f_slope"] * xs, color=MATCH, width=4)
         side = VGroup(
             label(rf"{m['f_n']} quarters, \ 2001--2019", font_size=20, color=WORKER),
-            label(rf"slope $1 - \eta = {m['f_slope']:.2f}$, \\ so $\eta \approx {m['f_eta']:.2f}$", font_size=23,
+            flush(rf"slope $1 - \eta = {m['f_slope']:.2f}$, \\ so $\eta \approx {m['f_eta']:.2f}$", font_size=23,
                   color=MATCH),
-            label(rf"JOLTS hires against openings \\ give a slope of {m['slope']:.2f}, \ but those \\ hires include "
+            flush(rf"JOLTS hires against openings \\ give a slope of {m['slope']:.2f}, \ but those \\ hires include "
                   r"people \\ who already had jobs", font_size=19, color=GREY_A),
-            label(r"Petrongolo and Pissarides's \\ survey: \ constant returns, \\ $\eta$ between 0.5 and 0.7",
+            flush(r"Petrongolo and Pissarides's \\ survey: \ constant returns, \\ $\eta$ between 0.5 and 0.7",
                   font_size=20, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.35)
         tag = data_tag(r"job finding from the CPS by duration \ (chapter 10); \ JOLTS openings; \ via FRED",

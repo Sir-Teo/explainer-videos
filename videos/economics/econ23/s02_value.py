@@ -50,9 +50,9 @@ class Value(VoiceoverScene):
             label(rf"dividend next year: \ {g['D1']:g}; \ growth {pc(g['g'], 0)}", font_size=21, color=GREY_A),
             label(rf"at $r = {pc(g['r'], 0)}$: \ price {g['price']:.0f}", font_size=23, color=WHITE),
             label(rf"at $r = {pc(g['r'] + 0.01, 0)}$: \ price {g['price_up']:.0f}", font_size=23, color=RISK),
-            label(rf"one point on the discount rate: \\ $-{100 * g['fall_per_point']:.0f}\%$ on the price", font_size=22,
+            flush(rf"one point on the discount rate: \\ $-{100 * g['fall_per_point']:.0f}\%$ on the price", font_size=22,
                   color=HOLD),
-            label(rf"a long-lived asset's duration, \\ $1/(r-g)$: \ {g['duration']:.0f} years", font_size=21,
+            flush(rf"a long-lived asset's duration, \\ $1/(r-g)$: \ {g['duration']:.0f} years", font_size=21,
                   color=GREY_B),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.4)
         tag = agora_tag(corner=DR, font_size=14)
@@ -88,8 +88,8 @@ class Value(VoiceoverScene):
             label(rf"{int(g['pd_years'][0])}: \ {g['pd_first']:.0f} \ times dividends", font_size=20, color=STOCK),
             label(rf"average: \ {g['pd_mean']:.0f}", font_size=20, color=GREY_B),
             label(rf"{int(g['pd_years'][-1])}: \ {g['pd_last']:.0f}", font_size=20, color=STOCK),
-            label(rf"real dividends grew \\ {pc(g['div_growth'])} a year", font_size=20, color=GREY_A),
-            label(rf"{g['pd_max_year']}: \ {g['pd_max']:.0f}; \\ a price that wanders \\ this far is a puzzle "
+            flush(rf"real dividends grew \\ {pc(g['div_growth'])} a year", font_size=20, color=GREY_A),
+            flush(rf"{g['pd_max_year']}: \ {g['pd_max']:.0f}; \\ a price that wanders \\ this far is a puzzle "
                   r"\\ for chapter 10", font_size=20, color=HOLD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.35)
         tag = data_tag(r"Shiller, \emph{Market Volatility} (1989), \ ch.\ 26 data, \ updated", corner=DR, font_size=12)

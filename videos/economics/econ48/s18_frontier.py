@@ -107,9 +107,9 @@ class Frontier(VoiceoverScene):
         db = path(ax, y[k], 100 * np.array(D["base"]["damage"])[k], BASE, 3.2, smooth=False)
         i30, i50 = list(y).index(2030), list(y).index(2050)
         side = VGroup(
-            label(rf"purple: \ the optimal \\ path's cost of cutting: \\ {100 * O['abate'][i30]:.2f}\% of output \\ in "
+            flush(rf"purple: \ the optimal \\ path's cost of cutting: \\ {100 * O['abate'][i30]:.2f}\% of output \\ in "
                   rf"2030, \ {100 * O['abate'][i50]:.2f}\% in 2050", font_size=17, color=POLICY),
-            label(r"green and red: \\ damages with and \\ without the cuts", font_size=17, color=WHITE),
+            flush(r"green and red: \\ damages with and \\ without the cuts", font_size=17, color=WHITE),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.3)
         tag = island_tag(corner=DR, font_size=14)
         F = tables.FRONTIER48.data

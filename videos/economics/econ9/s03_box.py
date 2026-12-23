@@ -39,8 +39,8 @@ class EdgeworthBox(VoiceoverScene):
         side = VGroup(
             label(r"Ana's bundle: \ measured from the bottom left", font_size=23, color=ANA),
             label(r"Bo's: \ from the top right, \ upside down", font_size=23, color=BO),
-            label(r"each point: \ one way to share \\ 10 fish and 10 baskets", font_size=23),
-            label(r"the box in this form came later, \\ from Pareto and Bowley", font_size=20, color=GREY_B),
+            flush(r"each point: \ one way to share \\ 10 fish and 10 baskets", font_size=23),
+            flush(r"the box in this form came later, \\ from Pareto and Bowley", font_size=20, color=GREY_B),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.45)
         tag = island_tag(corner=DR, font_size=15)
         with self.voiceover(
@@ -78,9 +78,9 @@ class EdgeworthBox(VoiceoverScene):
         B = VGroup(*[bo_curve(box, b, ub0 + d, width=2.2, opacity=0.65) for d in (-0.4, 0.4, 0.8, 1.2)])
         A0, B0 = ana_curve(box, b, ua0, width=3.5), bo_curve(box, b, ub0, width=3.5)
         side = VGroup(
-            label(r"Ana's indifference curves: \\ bundles she likes equally; \\ she prefers curves further up and "
+            flush(r"Ana's indifference curves: \\ bundles she likes equally; \\ she prefers curves further up and "
                   r"right", font_size=22, color=ANA),
-            label(r"Bo's: \ the same, \ seen from his corner; \\ he prefers curves further down and left",
+            flush(r"Bo's: \ the same, \ seen from his corner; \\ he prefers curves further down and left",
                   font_size=22, color=BO),
             label(r"through $\omega$: \ what each has without trade", font_size=22),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.45)
@@ -115,10 +115,10 @@ class EdgeworthBox(VoiceoverScene):
             d = Dot(box.c2p(*v["xA"]), radius=0.08, color=col)
             pts.add(VGroup(d, label(k, font_size=20, color=col).next_to(d, UR, buff=0.05)))
         side = VGroup(
-            label(r"the lens: \ every point inside \\ makes both better off than $\omega$", font_size=23,
+            flush(r"the lens: \ every point inside \\ makes both better off than $\omega$", font_size=23,
                   color=LENS),
             label(r"trades A and B are inside", font_size=23, color=CC),
-            label(r"C is below Bo's curve: \ he refuses; \\ D is below Ana's: \ she refuses", font_size=22,
+            flush(r"C is below Bo's curve: \ he refuses; \\ D is below Ana's: \ she refuses", font_size=22,
                   color=HOLD),
             label(r"from A, \ a new lens: \ more to gain", font_size=22, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.45)
@@ -164,13 +164,13 @@ class EdgeworthBox(VoiceoverScene):
         tB = bo_curve(box, b, u_cd(b["aB"], np.subtract(b["X"], xt)), width=3)
         tp = Dot(box.c2p(*xt), radius=0.08, color=CC)
         side = VGroup(
-            label(r"where the curves just touch, \\ no swap helps one without hurting the other: \\ "
+            flush(r"where the curves just touch, \\ no swap helps one without hurting the other: \\ "
                   r"\emph{Pareto efficient}", font_size=22, color=CC),
             MathTex(r"MRS_{\text{Ana}} = MRS_{\text{Bo}}", font_size=34, color=CC),
-            label(r"all such points: \ the contract curve \\ (Edgeworth's name for it, 1881)", font_size=22,
+            flush(r"all such points: \ the contract curve \\ (Edgeworth's name for it, 1881)", font_size=22,
                   color=CC),
             label(r"inside the lens: \ where trade can end", font_size=23, color=CORE),
-            label(r"efficient is not fair: \\ Ana's corner and Bo's are efficient too", font_size=21,
+            flush(r"efficient is not fair: \\ Ana's corner and Bo's are efficient too", font_size=21,
                   color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.4)
         tag = published_tag(r"Edgeworth, Mathematical Psychics (1881), p.\ 21", corner=DR, font_size=14)

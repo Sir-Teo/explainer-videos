@@ -24,11 +24,11 @@ class Life(VoiceoverScene):
         lab = label(r"10,000 people \ (2,000 shown)".replace(",", "{,}"), font_size=18, color=GREY_A).next_to(
             grid, UP, buff=0.15)
         eq = VGroup(
-            label(r"each accepts \$900 a year \\ for a 1-in-10,000 risk of dying".replace(",", "{,}"), font_size=24,
+            flush(r"each accepts \$900 a year \\ for a 1-in-10,000 risk of dying".replace(",", "{,}"), font_size=24,
                   color=TRAV),
             MathTex(r"10{,}000 \times \$900 = \$9 \text{ million}", font_size=34, color=WHITE),
             label(r"= one statistical life, \ priced", font_size=26, color=SAFE),
-            label(r"a rate of exchange for small risks, \\ not the worth of a person", font_size=22,
+            flush(r"a rate of exchange for small risks, \\ not the worth of a person", font_size=22,
                   color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).to_edge(RIGHT, buff=0.6)
         hc = history_card(1968, r"Thomas Schelling", r"`The Life You Save May Be Your Own': \ value the risk, \ not "

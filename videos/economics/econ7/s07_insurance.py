@@ -35,9 +35,9 @@ class Insurance(VoiceoverScene):
             label(r"Ana: \ \$300, \ \$150 of it her boat", font_size=25),
             label(r"a storm wrecks it in one year in ten", font_size=24, color=RISKY),
             label(rf"fair cover: \ \${ins['fair_premium']:.0f} a year for the whole boat", font_size=24, color=SAFE),
-            label(r"at a fair price she insures it all \\ (Mossin, 1968)", font_size=24, color=SAFE),
-            label(r"load the price, \ and she keeps \\ part of the risk herself", font_size=24, color=RISKY),
-            label(rf"she would pay up to \${ins['max_premium']:.2f} for full cover: \\ the \${ins['max_premium'] - ins['fair_premium']:.2f} "
+            flush(r"at a fair price she insures it all \\ (Mossin, 1968)", font_size=24, color=SAFE),
+            flush(r"load the price, \ and she keeps \\ part of the risk herself", font_size=24, color=RISKY),
+            flush(rf"she would pay up to \${ins['max_premium']:.2f} for full cover: \\ the \${ins['max_premium'] - ins['fair_premium']:.2f} "
                   r"above fair is room \\ for an insurer's costs and profit", font_size=22, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.28).to_edge(RIGHT, buff=0.4)
         tag = island_tag(corner=DR, font_size=15)
@@ -142,9 +142,9 @@ class Insurance(VoiceoverScene):
             label(r"Merton (1969), \ Samuelson (1969)", font_size=21, color=GREY_B),
             label(rf"$\gamma$ = 1, 2, 4, 10: \ {100 * m['1']:.0f}\%, \ {100 * m['2']:.0f}\%, \ {100 * m['4']:.1f}\%, "
                   rf"\ {100 * m['10']:.0f}\%", font_size=24),
-            label(r"with constant relative aversion the share \\ doesn't depend on wealth", font_size=22,
+            flush(r"with constant relative aversion the share \\ doesn't depend on wealth", font_size=22,
                   color=GREY_A),
-            label(r"a premium of 6 points needs only modest aversion \\ to hold a lot of the risky asset: \ "
+            flush(r"a premium of 6 points needs only modest aversion \\ to hold a lot of the risky asset: \ "
                   r"Part 23's puzzle", font_size=22, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.24).to_edge(RIGHT, buff=0.35)
         tag = island_tag(corner=DR, font_size=15)

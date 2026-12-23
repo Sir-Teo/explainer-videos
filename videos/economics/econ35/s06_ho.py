@@ -54,10 +54,10 @@ class HO(VoiceoverScene):
         side = VGroup(
             label(r"pink: \ a dollar's worth of cloth", font_size=19, color=CLOTH),
             label(r"blue: \ a dollar's worth of machines", font_size=19, color=MACH),
-            label(r"white: \ the inputs a dollar buys \\ at wage $w$ and rent $r$", font_size=19, color=WHITE),
-            label(rf"tangent to both: \ $w$ = {H['w']:.2f}, \ $r$ = {H['r']:.2f} \\ the prices of goods fix \\ the "
+            flush(r"white: \ the inputs a dollar buys \\ at wage $w$ and rent $r$", font_size=19, color=WHITE),
+            flush(rf"tangent to both: \ $w$ = {H['w']:.2f}, \ $r$ = {H['r']:.2f} \\ the prices of goods fix \\ the "
                   r"prices of factors", font_size=19, color=GAIN),
-            label(r"the dashed rays: \ the cone \\ in which a country \\ makes both goods", font_size=18,
+            flush(r"the dashed rays: \ the cone \\ in which a country \\ makes both goods", font_size=18,
                   color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.5)
         tag = published_tag(r"Lerner (1952, written 1933); \ the Island's technologies", corner=DR, font_size=12)
@@ -109,8 +109,8 @@ class HO(VoiceoverScene):
                   font_size=20, color=WHITE),
             label(rf"with trade, \ the Island sells {I['X'][0]:.0f} cloth \ and buys {-I['X'][1]:.0f} machines",
                   font_size=20, color=ISLAND),
-            label(r"each exports the good that uses \\ its abundant factor intensively", font_size=21, color=GAIN),
-            label(rf"the wage and the rent end up the same in both: \\ $w$ = {H['w']:.2f}, \ $r$ = {H['r']:.2f}, "
+            flush(r"each exports the good that uses \\ its abundant factor intensively", font_size=21, color=GAIN),
+            flush(rf"the wage and the rent end up the same in both: \\ $w$ = {H['w']:.2f}, \ $r$ = {H['r']:.2f}, "
                   rf"\ against {I['aut_w']:.2f} and {I['aut_r']:.2f} \\ on the Island alone", font_size=19,
                   color=CAPITAL),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).to_edge(RIGHT, buff=0.4)

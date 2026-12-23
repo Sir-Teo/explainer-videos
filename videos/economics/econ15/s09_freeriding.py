@@ -56,14 +56,14 @@ class FreeRiding(VoiceoverScene):
         l2 = label(r"punishment allowed", font_size=15, color=GOOD).next_to(a.c2p(10, v["punish"][-1]), UP, buff=0.15,
                                                                              aligned_edge=RIGHT)
         side = VGroup(
-            label(rf"Agora's players: \ half conditional cooperators, \\ a third free riders, \ in groups of "
+            flush(rf"Agora's players: \ half conditional cooperators, \\ a third free riders, \ in groups of "
                   rf"{v['n']}", font_size=20),
-            label(r"the free riders give nothing; \\ the cooperators match a little less each round; \\ giving decays",
+            flush(r"the free riders give nothing; \\ the cooperators match a little less each round; \\ giving decays",
                   font_size=20, color=SOCIAL),
-            label(r"now let anyone pay a shell \\ to take three from someone else", font_size=20, color=GOOD),
-            label(r"cooperators punish the free riders, \\ who learn; \ giving rises, \\ and so, \ in time, do "
+            flush(r"now let anyone pay a shell \\ to take three from someone else", font_size=20, color=GOOD),
+            flush(r"cooperators punish the free riders, \\ who learn; \ giving rises, \\ and so, \ in time, do "
                   r"earnings", font_size=20, color=GOOD),
-            label(r"Ernst Fehr and Simon Gächter, \ 2000: \\ the same in the laboratory; \ in fixed groups, \\ close "
+            flush(r"Ernst Fehr and Simon Gächter, \ 2000: \\ the same in the laboratory; \ in fixed groups, \\ close "
                   r"to full cooperation", font_size=20, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.26).to_edge(RIGHT, buff=0.3)
         tag = published_tag(r"Fehr and Gächter, AER 90(4) (2000); \ the curves: \ Agora's typed players, \ simulated",

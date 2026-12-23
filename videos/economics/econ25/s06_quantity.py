@@ -57,11 +57,11 @@ class Quantity(VoiceoverScene):
                 names.add(label(short, font_size=14, color=WHITE).next_to(
                     ax.ax.c2p(lg(100 * np.expm1(p["money"])), lg(100 * np.expm1(p["inflation"]))), LEFT, buff=0.08))
         side = VGroup(
-            label(rf"{w['n']} countries, \\ averages over 1990--2024", font_size=20, color=GREY_A),
+            flush(rf"{w['n']} countries, \\ averages over 1990--2024", font_size=20, color=GREY_A),
             label(rf"correlation \ {w['corr']:.2f}", font_size=24, color=MONEY),
-            label(rf"slope \ {w['slope']:.2f}; \\ net of output growth \ {w['slope_net']:.2f}", font_size=21,
+            flush(rf"slope \ {w['slope']:.2f}; \\ net of output growth \ {w['slope_net']:.2f}", font_size=21,
                   color=E.ACCENT),
-            label(r"McCandless and Weber, \ 1995: \\ 110 countries, \ 30 years: \\ the same picture", font_size=18,
+            flush(r"McCandless and Weber, \ 1995: \\ 110 countries, \ 30 years: \\ the same picture", font_size=18,
                   color=GREY_B),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.38).to_edge(RIGHT, buff=0.3)
         tag = data_tag(r"World Bank, \ WDI: \ broad money growth and CPI inflation, \ annual averages of logs",
@@ -120,7 +120,7 @@ class Quantity(VoiceoverScene):
             label(rf"1959: \ {u['v_first']:.2f}", font_size=21, color=MONEY),
             label(rf"peak: \ {u['v_max']:.2f} \ in {u['v_max_when'][:4]}", font_size=21, color=MONEY),
             label(rf"now: \ {u['v_last']:.2f}", font_size=21, color=MONEY),
-            label(r"velocity is not a constant: \\ it moves with interest rates, \\ financial innovation and fear",
+            flush(r"velocity is not a constant: \\ it moves with interest rates, \\ financial innovation and fear",
                   font_size=19, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).to_edge(RIGHT, buff=0.35)
         tag = data_tag(r"Federal Reserve Bank of St.\ Louis, \ velocity of M2, \ via FRED", corner=DR, font_size=12)

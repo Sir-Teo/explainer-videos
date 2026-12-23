@@ -73,9 +73,9 @@ class PlayIt(VoiceoverScene):
         side = VGroup(
             label(rf"1800, \ tallow candle: \ {l_['tallow_1800']:.2f} hours", font_size=20, color=LIGHT),
             label(rf"1883, \ Edison's lamp: \ {l_['edison_1883']:.2f}", font_size=20, color="#7BD88F"),
-            label(rf"1992, \ compact fluorescent: \\ {l_['cfl_1992']:.6f} hours, \ {l_['seconds_1992']:.2f} seconds",
+            flush(rf"1992, \ compact fluorescent: \\ {l_['cfl_1992']:.6f} hours, \ {l_['seconds_1992']:.2f} seconds",
                   font_size=20, color="#7BD88F"),
-            label(rf"about {commas(round(l_['ratio_1800_1992'], -3))} times cheaper; \\ "
+            flush(rf"about {commas(round(l_['ratio_1800_1992'], -3))} times cheaper; \\ "
                   rf"{-100 * l_['rate_1800_1992']:.1f}\% a year for 192 years", font_size=22, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.3)
         tag = published_tag(tables.NORDHAUS_LIGHT.tag, corner=DR, font_size=12)

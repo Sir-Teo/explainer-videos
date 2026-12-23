@@ -116,12 +116,12 @@ class PolyTime(WatchScene):
         head2 = label(r"Polynomial, \ but slow", font_size=34).to_edge(UP, buff=0.35)
         tab.next_to(head2, DOWN, buff=0.4).to_edge(LEFT, buff=1.0)
         notes = VGroup(
-            label('these fixed 2D regions: \\ widths and actual cut counts; \\\\ no universal fitted iteration law', font_size=21,
+            flush('these fixed 2D regions: \\ widths and actual cut counts; \\\\ no universal fitted iteration law', font_size=21,
                   color=WHITE),
-            label('rational LP: \\ polynomial bit complexity; \\\\ coefficient encoding and radius assumptions matter',
+            flush('rational LP: \\ polynomial bit complexity; \\\\ coefficient encoding and radius assumptions matter',
                   font_size=21, color=HEAD),
-            label('primarily a theoretical LP tool; \\\\ a finite numerical budget is not an infeasibility proof', font_size=21, color=NO),
-            label('separation $\\equiv$ optimization: \\\\ suitable convex-set representation, \\ bounds and accuracy; \\\\ efficient separation oracle', font_size=21, color=YES),
+            flush('primarily a theoretical LP tool; \\\\ a finite numerical budget is not an infeasibility proof', font_size=21, color=NO),
+            flush('separation $\\equiv$ optimization: \\\\ suitable convex-set representation, \\ bounds and accuracy; \\\\ efficient separation oracle', font_size=21, color=YES),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).next_to(tab, RIGHT, buff=0.6).align_to(tab, UP)
         room = 7.0 - (tab.get_right()[0] + 0.5)
         if notes.width > room:
@@ -184,11 +184,11 @@ class PolyTime(WatchScene):
                     color=LAM),
             label(r"the log barrier keeps $x$ inside; \ as $t \to \infty$, \ $x^\star(t)$ slides to the optimum",
                   font_size=21, color=HEAD),
-            label(rf"each $t$: \ Newton steps ({d['total_newton']} total); \\ ideal central gap $m/t$; \ returned points use residual-corrected certificates", font_size=21,
+            flush(rf"each $t$: \ Newton steps ({d['total_newton']} total); \\ ideal central gap $m/t$; \ returned points use residual-corrected certificates", font_size=21,
                   color=WHITE),
-            label('short-step theory: \\ $O(\\sqrt m\\log(1/\\varepsilon))$ with centrality control; \\\\ this teaching schedule has its own finite Newton counts',
+            flush('short-step theory: \\ $O(\\sqrt m\\log(1/\\varepsilon))$ with centrality control; \\\\ this teaching schedule has its own finite Newton counts',
                   font_size=21, color=YES),
-            label('log barrier and Newton solves; \\\\ strict feasibility and convergence checks required',
+            flush('log barrier and Newton solves; \\\\ strict feasibility and convergence checks required',
                   font_size=20, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.28).to_edge(RIGHT, buff=0.35)
         if side.width > 6.4:

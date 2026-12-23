@@ -32,10 +32,10 @@ class Reference(VoiceoverScene):
                      font_size=34, color=THEORY)
         side = VGroup(
             eq,
-            label(r"$\alpha = \beta = 0.88$: \\ each extra dollar \\ matters a little less", font_size=18,
+            flush(r"$\alpha = \beta = 0.88$: \\ each extra dollar \\ matters a little less", font_size=18,
                   color=GREY_A),
-            label(r"$\lambda = 2.25$: \ losses \\ loom larger", font_size=19, color=LOSS),
-            label(r"and small chances \\ are overweighted \\ (Psychology, Built, \\ Part 26)", font_size=17,
+            flush(r"$\lambda = 2.25$: \ losses \\ loom larger", font_size=19, color=LOSS),
+            flush(r"and small chances \\ are overweighted \\ (Psychology, Built, \\ Part 26)", font_size=17,
                   color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.35)
         tag = published_tag(tables.KKT_1990.tag, corner=DR, font_size=11)
@@ -76,11 +76,11 @@ class Reference(VoiceoverScene):
         ln = path(ax, tr, sh, SELL, 3.2, smooth=True)
         pts = VGroup(*[dot(ax, a, b, SELL, 0.08) for a, b in zip(tr, sh)])
         side = VGroup(
-            label(r"the Island's assumption: \\ loss aversion over goods \\ meant for trade halves \\ every five "
+            flush(r"the Island's assumption: \\ loss aversion over goods \\ meant for trade halves \\ every five "
                   r"trades", font_size=18, color=SELL),
-            label(r"newcomers: \ a quarter \\ of the goods trade", font_size=18, color=LOSS),
-            label(r"veterans: \ about half, \\ as theory predicts", font_size=18, color=GAIN),
-            label(r"does it happen? \\ John List went \\ to a card show", font_size=18, color=E.ACCENT),
+            flush(r"newcomers: \ a quarter \\ of the goods trade", font_size=18, color=LOSS),
+            flush(r"veterans: \ about half, \\ as theory predicts", font_size=18, color=GAIN),
+            flush(r"does it happen? \\ John List went \\ to a card show", font_size=18, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.35)
         tag = published_tag(tables.LIST_2003.tag + r"; \ the Island", corner=DR, font_size=11)
         with self.voiceover(
@@ -120,11 +120,11 @@ class Reference(VoiceoverScene):
         cap = label(r"trades a month \ (traders in each group)", font_size=15, color=GREY_A).next_to(
             ax.ax.c2p(2.5, 0), DOWN, buff=0.55)
         side = VGroup(
-            label(rf"{L['n']} traders, \ Orlando, \ 1998: \\ each given one of two \\ collectibles, \ then "
+            flush(rf"{L['n']} traders, \ Orlando, \ 1998: \\ each given one of two \\ collectibles, \ then "
                   r"offered \\ a swap", font_size=18, color=WHITE),
             label(rf"only {100 * L['share']:.0f}\% swapped", font_size=19, color=LOSS),
-            label(r"and the more they \\ trade, \ the more they \\ swap", font_size=18, color=SELL),
-            label(rf"non-dealers: \ {100 * L['others_low']:.0f}\% \\ below six trades a month, \\ "
+            flush(r"and the more they \\ trade, \ the more they \\ swap", font_size=18, color=SELL),
+            flush(rf"non-dealers: \ {100 * L['others_low']:.0f}\% \\ below six trades a month, \\ "
                   rf"{100 * L['others_high']:.0f}\% at six or more", font_size=18, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.33).to_edge(RIGHT, buff=0.35)
         design = flow_chain([(r"148 traders \\ at a card show", SELL), (r"each given A or B \\ at random", PLAN),

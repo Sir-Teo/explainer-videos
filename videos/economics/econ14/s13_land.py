@@ -68,11 +68,11 @@ class Land(VoiceoverScene):
         )
         side = VGroup(
             label(r"a wage: \ no stake, \ no effort", font_size=21, color=GREY_A),
-            label(rf"a fixed rent: \ full effort, \\ but the tenant carries every bad year: \ {sc['surplus_rent']:.0f}",
+            flush(rf"a fixed rent: \ full effort, \\ but the tenant carries every bad year: \ {sc['surplus_rent']:.0f}",
                   font_size=21, color=PAY),
-            label(rf"a share of {sc['s_star']:.2f}: \ {sc['surplus_best']:.1f}, \\ more than either", font_size=21,
+            flush(rf"a share of {sc['s_star']:.2f}: \ {sc['surplus_best']:.1f}, \\ more than either", font_size=21,
                   color=E.ACCENT),
-            label(r"Marshall's loss is real, \\ but it buys the tenant insurance", font_size=21, color=SIGNAL),
+            flush(r"Marshall's loss is real, \\ but it buys the tenant insurance", font_size=21, color=SIGNAL),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.34).to_edge(RIGHT, buff=0.3)
         tag = published_tag(r"Stiglitz, RES 41(2) (1974); \ the curve: \ Agora", corner=DR, font_size=13)
         with self.voiceover(

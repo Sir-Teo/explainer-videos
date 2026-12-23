@@ -30,11 +30,11 @@ class Meese(VoiceoverScene):
         key = VGroup(*[label(m, font_size=16, color=c) for m, c in models]).arrange(RIGHT, buff=0.4).next_to(
             ax, UP, buff=0.15)
         side = VGroup(
-            label(r"forecasts made each month \\ from the data of the day, \\ 1990--2026, \\ pound, \ yen, \\ Canadian "
+            flush(r"forecasts made each month \\ from the data of the day, \\ 1990--2026, \\ pound, \ yen, \\ Canadian "
                   r"dollar, \ franc", font_size=17, color=GREY_A),
-            label(rf"random walk: \ {M['h1']['rmse']['random walk']:.1f}\% \\ error at a month, \\ "
+            flush(rf"random walk: \ {M['h1']['rmse']['random walk']:.1f}\% \\ error at a month, \\ "
                   rf"{M['h12']['rmse']['random walk']:.1f}\% at a year", font_size=17, color=WHITE),
-            label(r"no model gains \\ more than a fraction \\ of a percent", font_size=18, color=CRISIS),
+            flush(r"no model gains \\ more than a fraction \\ of a percent", font_size=18, color=CRISIS),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.3)
         head = label(r"Meese and Rogoff's horse race, \ rerun", font_size=24, color=E.ACCENT).to_edge(UP, buff=0.3)
         intro = VGroup(

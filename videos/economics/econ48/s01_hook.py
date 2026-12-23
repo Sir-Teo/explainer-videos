@@ -78,11 +78,11 @@ class Hook(VoiceoverScene):
         hundred = DashedLine(ax.ax.c2p(1970, 100), ax.ax.c2p(2000, 100), color=GREY_B, stroke_width=1.4)
         ch = M["change_8090"]
         side = VGroup(
-            label(r"three of the five metals \\ the World Bank prices", font_size=18, color=WHITE),
+            flush(r"three of the five metals \\ the World Bank prices", font_size=18, color=WHITE),
             label(rf"copper: \ {100 * ch['copper']:+.0f}\%".replace("-", "{-}"), font_size=19, color=COPPER),
             label(rf"nickel: \ {100 * ch['nickel']:+.0f}\%".replace("-", "{-}"), font_size=19, color=NICKEL),
             label(rf"tin: \ {100 * ch['tin']:+.0f}\%".replace("-", "{-}"), font_size=19, color=TIN),
-            label(rf"the bundle, \ 1980--90: \\ {100 * M['bundle_8090']:+.0f}\%".replace("-", "{-}"), font_size=21,
+            flush(rf"the bundle, \ 1980--90: \\ {100 * M['bundle_8090']:+.0f}\%".replace("-", "{-}"), font_size=21,
                   color=GAIN),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.35)
         tag = data_tag(r"World Bank, \ Commodity Price Data (the Pink Sheet); \ US CPI (BLS via FRED)", corner=DL,

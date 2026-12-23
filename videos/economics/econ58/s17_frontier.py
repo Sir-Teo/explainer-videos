@@ -32,7 +32,7 @@ class Frontier(VoiceoverScene):
                     font_size=30, color=WHITE),
             label(r"OMB's 2023 circular allowed such weights; \ rescinded in 2025", font_size=19, color=GREY_A),
             label(r"the Green Book permits them, \ as a sensitivity", font_size=19, color=GREY_A),
-            label(rf"a WELLBY \ (one point of life satisfaction for a year): \\ \pounds{V['wellby']:,} \ "
+            flush(rf"a WELLBY \ (one point of life satisfaction for a year): \\ \pounds{V['wellby']:,} \ "
                   rf"(\pounds{V['wellby_lo']:,} to \pounds{V['wellby_hi']:,}, \ 2019 prices)".replace(",", "{,}"),
                   font_size=19, color=BEN),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.3)

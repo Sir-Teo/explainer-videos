@@ -30,13 +30,13 @@ class Lemons(VoiceoverScene):
             a.c2p(76, 62), DOWN, buff=0.2)
         eq = Dot(a.c2p(L["add_p"], L["add_p"]), radius=0.1, color=EQ)
         side = VGroup(
-            label(r"many buyers, \ each valuing a boat \\ at its worth to Bo plus \$30", font_size=21),
-            label(r"at a price of $p$, \ every boat worth less than $p$ \\ is offered: \ on average worth $p/2$ to its "
+            flush(r"many buyers, \ each valuing a boat \\ at its worth to Bo plus \$30", font_size=21),
+            flush(r"at a price of $p$, \ every boat worth less than $p$ \\ is offered: \ on average worth $p/2$ to its "
                   r"owner, \\ $p/2 + 30$ to a buyer", font_size=21, color=GOOD),
-            label(r"competition among buyers bids the price \\ up to that value: \ $p = p/2 + 30$", font_size=21),
-            label(rf"so \${L['add_p']:.0f}: \ only boats worth less than \${L['add_p']:.0f} \\ trade, \ "
+            flush(r"competition among buyers bids the price \\ up to that value: \ $p = p/2 + 30$", font_size=21),
+            flush(rf"so \${L['add_p']:.0f}: \ only boats worth less than \${L['add_p']:.0f} \\ trade, \ "
                   rf"{100 * L['add_share']:.0f}\% of them", font_size=22, color=EQ),
-            label(rf"the best {100 * (1 - L['add_share']):.0f}\% never come to market: \\ \${L['add_lost']:.0f} "
+            flush(rf"the best {100 * (1 - L['add_share']):.0f}\% never come to market: \\ \${L['add_lost']:.0f} "
                   r"of gains lost per boat on the island", font_size=21, color=LOSS),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.28).to_edge(RIGHT, buff=0.35)
         tag = agora_tag(corner=DR, font_size=15)
@@ -73,13 +73,13 @@ class Lemons(VoiceoverScene):
         val = path(ax, ps, L["mult_value"], color=LEMON, width=3.5, smooth=False)
         vl = label(r"$\tfrac32 \times p/2$", font_size=20, color=LEMON).next_to(a.c2p(80, 60), DOWN, buff=0.1)
         side = VGroup(
-            label(r"Akerlof's own example: \ buyers value a car \\ at one and a half times its worth to the seller",
+            flush(r"Akerlof's own example: \ buyers value a car \\ at one and a half times its worth to the seller",
                   font_size=21),
-            label(r"the average car offered at price $p$ \\ is worth $\tfrac32 \cdot \tfrac p2 = \tfrac34 p$ to a buyer: "
+            flush(r"the average car offered at price $p$ \\ is worth $\tfrac32 \cdot \tfrac p2 = \tfrac34 p$ to a buyer: "
                   r"\\ less than $p$, \ whatever $p$ is", font_size=21, color=LEMON),
-            label(r"so no price works: \ the market vanishes, \\ though every car is worth more to a buyer", font_size=22,
+            flush(r"so no price works: \ the market vanishes, \\ though every car is worth more to a buyer", font_size=22,
                   color=LOSS),
-            label(r"unravelling: \ the best leave first, \\ then the next best, \ down to nothing", font_size=21,
+            flush(r"unravelling: \ the best leave first, \\ then the next best, \ down to nothing", font_size=21,
                   color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.35)
         tag = published_tag(r"Akerlof, QJE 84(3) (1970), section II; \ the curve: \ Agora", corner=DR, font_size=13)

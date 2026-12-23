@@ -52,12 +52,12 @@ class DMP(VoiceoverScene):
         wc = path(ax, cv["theta"], cv["wc"], color=WAGE, width=4, yr=(0.85, 1.05))
         eq = dot(ax, st["theta"], st["w"], color=E.ACCENT, r=0.1)
         side = VGroup(
-            label(r"job creation: \\ $w = p - (r+s)\,c / q(\theta)$", font_size=21, color=JOB),
-            label(r"the wage curve \ (chapter 7): \\ $w = (1-\beta)\,b + \beta\,(p + c\,\theta)$", font_size=21,
+            flush(r"job creation: \\ $w = p - (r+s)\,c / q(\theta)$", font_size=21, color=JOB),
+            flush(r"the wage curve \ (chapter 7): \\ $w = (1-\beta)\,b + \beta\,(p + c\,\theta)$", font_size=21,
                   color=WAGE),
-            label(rf"the Island: \ $\theta^* = {st['theta']:.2f}$, \\ $w^* = {st['w']:.3f}$", font_size=23,
+            flush(rf"the Island: \ $\theta^* = {st['theta']:.2f}$, \\ $w^* = {st['w']:.3f}$", font_size=23,
                   color=E.ACCENT),
-            label(rf"$p = 1$, \ $b = {d['b']:g}$, \ $\beta = \eta = {d['beta']:g}$, \\ $s = {d['s']:g}$ a month, \ "
+            flush(rf"$p = 1$, \ $b = {d['b']:g}$, \ $\beta = \eta = {d['beta']:g}$, \\ $s = {d['s']:g}$ a month, \ "
                   rf"$c = {d['c']:g}$", font_size=18, color=GREY_B),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).to_edge(RIGHT, buff=0.35)
         tag = island_tag(corner=DR, font_size=14)
@@ -95,11 +95,11 @@ class DMP(VoiceoverScene):
         ray = seg(ax, 0, 0, 12 / st["theta"], 12, color=JOB, width=3)
         eq = dot(ax, 100 * st["u"], 100 * st["v"], color=E.ACCENT, r=0.1)
         side = VGroup(
-            label(r"flows balance: \\ $u = \dfrac{s}{s + f(v/u)}$ \ \ the Beveridge curve", font_size=21,
+            flush(r"flows balance: \\ $u = \dfrac{s}{s + f(v/u)}$ \ \ the Beveridge curve", font_size=21,
                   color=TIGHT),
-            label(r"tightness from the last picture: \\ $v = \theta^* u$", font_size=21, color=JOB),
-            label(rf"unemployment {pc(st['u'])}, \\ vacancies {pc(st['v'])}", font_size=24, color=E.ACCENT),
-            label(rf"job finding {100 * st['f']:.0f}\% a month; \\ a vacancy filled at {100 * st['q']:.0f}\% a month",
+            flush(r"tightness from the last picture: \\ $v = \theta^* u$", font_size=21, color=JOB),
+            flush(rf"unemployment {pc(st['u'])}, \\ vacancies {pc(st['v'])}", font_size=24, color=E.ACCENT),
+            flush(rf"job finding {100 * st['f']:.0f}\% a month; \\ a vacancy filled at {100 * st['q']:.0f}\% a month",
                   font_size=20, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).to_edge(RIGHT, buff=0.35)
         tag = island_tag(corner=DR, font_size=14)
@@ -137,10 +137,10 @@ class DMP(VoiceoverScene):
         line_ = path(ax, months, 100 * np.array(pa["u"]), color=WORKER, width=4)
         new = seg(ax, 0, 100 * pa["u_new"], 36, 100 * pa["u_new"], color=GREY_B, width=2, dashed=True)
         side = VGroup(
-            label(rf"tightness jumps at once: \\ {pa['theta_old']:.2f} $\to$ {pa['theta_new']:.2f}", font_size=21,
+            flush(rf"tightness jumps at once: \\ {pa['theta_old']:.2f} $\to$ {pa['theta_new']:.2f}", font_size=21,
                   color=TIGHT),
-            label(rf"unemployment follows: \\ half-way in {pa['half_life']:.1f} months", font_size=21, color=WORKER),
-            label(rf"from {pc(pa['u_old'], 2)} to {pc(pa['u_new'], 2)}: \\ a 3\% fall in productivity \\ adds "
+            flush(rf"unemployment follows: \\ half-way in {pa['half_life']:.1f} months", font_size=21, color=WORKER),
+            flush(rf"from {pc(pa['u_old'], 2)} to {pc(pa['u_new'], 2)}: \\ a 3\% fall in productivity \\ adds "
                   rf"{100 * (pa['u_new'] - pa['u_old']):.2f} points", font_size=21, color=HOLD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.45).to_edge(RIGHT, buff=0.35)
         tag = island_tag(corner=DR, font_size=14)

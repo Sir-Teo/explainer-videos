@@ -33,11 +33,11 @@ class Frontier(VoiceoverScene):
         th = Dot(a.c2p(r["threshold"], r["first_best"]), radius=0.09, color=E.ACCENT)
         thl = label(r"patient enough", font_size=15, color=E.ACCENT).next_to(th, DR, buff=0.1)
         side = VGroup(
-            label(r"much of what a firm wants \\ can be seen, \ but not proved to a court", font_size=21),
-            label(r"so Crusoe promises a bonus, \\ and keeps the promise \\ because the relationship is worth more",
+            flush(r"much of what a firm wants \\ can be seen, \ but not proved to a court", font_size=21),
+            flush(r"so Crusoe promises a bonus, \\ and keeps the promise \\ because the relationship is worth more",
                   font_size=21, color=TEAM),
-            label(r"reneging saves one bonus \\ and loses every future season", font_size=21, color=RISK),
-            label(r"part eleven's folk theorem, \\ inside the firm", font_size=21, color=E.ACCENT),
+            flush(r"reneging saves one bonus \\ and loses every future season", font_size=21, color=RISK),
+            flush(r"part eleven's folk theorem, \\ inside the firm", font_size=21, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.3)
         tag = published_tag(r"Baker, Gibbons and Murphy, QJE 117(1) (2002); \ Levin, AER 93(3) (2003); \ the curve: "
                             r"\ Agora", corner=DR, font_size=12)
@@ -105,12 +105,12 @@ class Frontier(VoiceoverScene):
         pk = DashedLine(a.c2p(g["peak"], 0), a.c2p(g["peak"], gold[50]), color=E.ACCENT, stroke_width=2)
         side = VGroup(
             VGroup(label(r"Leo Gao, \ John Schulman and Jacob Hilton, \ 2023", font_size=20, color=GREY_A),
-                   label(r"a model tuned against a learnt measure \\ of what people prefer; \ a second, \ larger "
+                   flush(r"a model tuned against a learnt measure \\ of what people prefer; \ a second, \ larger "
                          r"model \\ stands in for the truth", font_size=19, color=GREY_B)
                    ).arrange(DOWN, aligned_edge=LEFT, buff=0.15),
-            label(r"push harder on the measure, \\ and it keeps rising", font_size=21, color=SIGNAL),
-            label(r"the real goal rises, \ peaks, \\ and then falls", font_size=21, color=EFFORT),
-            label(r"Goodhart's law, \ as Marilyn Strathern put it: \\ ``when a measure becomes a target, \\ it "
+            flush(r"push harder on the measure, \\ and it keeps rising", font_size=21, color=SIGNAL),
+            flush(r"the real goal rises, \ peaks, \\ and then falls", font_size=21, color=EFFORT),
+            flush(r"Goodhart's law, \ as Marilyn Strathern put it: \\ ``when a measure becomes a target, \\ it "
                   r"ceases to be a good measure''", font_size=20, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.3)
         tag = illustrative_tag(r"the shape Gao, Schulman and Hilton fitted (2023); \ the constants: \ illustrative",

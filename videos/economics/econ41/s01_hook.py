@@ -31,11 +31,11 @@ class Hook(VoiceoverScene):
         z0 = label(r"0", font_size=22, color=INK).next_to(o, DOWN + LEFT, buff=0.08)
         z1 = label(r"100\%", font_size=22, color=INK).next_to(o + RIGHT * W, DOWN, buff=0.1)
         side = VGroup(
-            label(r"1974, \ Washington: \\ Arthur Laffer, \ economist, \\ sketches for Dick Cheney, \\ then a "
+            flush(r"1974, \ Washington: \\ Arthur Laffer, \ economist, \\ sketches for Dick Cheney, \\ then a "
                   r"White House aide", font_size=19, color=WHITE),
-            label(r"a rate of zero raises nothing; \\ so does a rate of 100\%", font_size=19, color=REVENUE),
-            label(r"the journalist Jude Wanniski \\ names it the Laffer curve", font_size=18, color=GREY_A),
-            label(r"accounts differ on the date \\ and the guests; \ the napkin \\ in the Smithsonian may \\ be a "
+            flush(r"a rate of zero raises nothing; \\ so does a rate of 100\%", font_size=19, color=REVENUE),
+            flush(r"the journalist Jude Wanniski \\ names it the Laffer curve", font_size=18, color=GREY_A),
+            flush(r"accounts differ on the date \\ and the guests; \ the napkin \\ in the Smithsonian may \\ be a "
                   r"later copy", font_size=16, color=GREY_B),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.3)
         tag = published_tag(tables.LAFFER_1974.tag, corner=DR, font_size=11)
@@ -74,11 +74,11 @@ class Hook(VoiceoverScene):
         eq = MathTex(r"R(t) = t\,(1 - t)^{e} \quad\Rightarrow\quad t^{*} = \frac{1}{1 + e}", font_size=34).to_edge(
             UP, buff=0.35)
         side = VGroup(
-            label(rf"gold: \ the base shrinks \\ slowly, \ $e$ = {N['e'][0]:g}; \\ the top at "
+            flush(rf"gold: \ the base shrinks \\ slowly, \ $e$ = {N['e'][0]:g}; \\ the top at "
                   rf"{100 * N['peak'][0]:.0f}\%", font_size=19, color=REVENUE),
-            label(rf"red: \ it shrinks fast, \\ $e$ = {N['e'][1]:g}; \ the top \\ at {100 * N['peak'][1]:.0f}\%",
+            flush(rf"red: \ it shrinks fast, \\ $e$ = {N['e'][1]:g}; \ the top \\ at {100 * N['peak'][1]:.0f}\%",
                   font_size=19, color=LOSS),
-            label(r"the napkin cannot \\ say which", font_size=19, color=E.ACCENT),
+            flush(r"the napkin cannot \\ say which", font_size=19, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).to_edge(RIGHT, buff=0.35)
         tag = island_tag(corner=DR, font_size=14)
         with self.voiceover(

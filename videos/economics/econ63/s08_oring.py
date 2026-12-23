@@ -80,7 +80,7 @@ class ORing(VoiceoverScene):
             label(rf"teams drawn at random: \ output {O['mixed']:.1f}", font_size=20, color=GREY_B),
             label(rf"the best with the best: \ output {O['sorted']:.1f}, \ +{100 * O['gain']:.0f}\%", font_size=20,
                   color=GAIN),
-            label(r"skills are complements: \\ firms, \ cities and countries sort", font_size=20, color=E.ACCENT),
+            flush(r"skills are complements: \\ firms, \ cities and countries sort", font_size=20, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.38).to_edge(RIGHT, buff=0.5)
         tag = island_tag(r"the Island: \ agora.network.oring", corner=DL, font_size=12)
         with self.voiceover(
@@ -119,7 +119,7 @@ class ORing(VoiceoverScene):
             label(r"grey: \ pay in proportion to skill", font_size=20, color=GREY_B),
             label(rf"gold: \ Kremer's wages, \ $w \propto q^{O['team']}$", font_size=20, color=GDP),
             label(rf"a worker 10\% less careful earns {100 * (1 - r90):.0f}\% less", font_size=20, color=E.ACCENT),
-            label(r"small differences in skill, \\ large differences in pay", font_size=20, color=WHITE),
+            flush(r"small differences in skill, \\ large differences in pay", font_size=20, color=WHITE),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.38).to_edge(RIGHT, buff=0.5)
         tag = island_tag(r"computed: \ sorted teams of four", corner=DL, font_size=12)
         with self.voiceover(

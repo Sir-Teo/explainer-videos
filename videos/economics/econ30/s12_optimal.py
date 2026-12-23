@@ -63,11 +63,11 @@ class Optimal(VoiceoverScene):
         xd = path(bot, q, O["x_d"], INFL, 3, smooth=False)
         xc = path(bot, q, O["x_c"], CB, 3, smooth=False)
         side = VGroup(
-            label(r"a cost-push shock of one point, \\ fading by half each quarter", font_size=19, color=COST),
-            label(r"red: \ discretion: \ do what is \\ best each quarter", font_size=19, color=INFL),
-            label(r"green: \ commitment: \ promise \\ a slump that lasts", font_size=19, color=CB),
+            flush(r"a cost-push shock of one point, \\ fading by half each quarter", font_size=19, color=COST),
+            flush(r"red: \ discretion: \ do what is \\ best each quarter", font_size=19, color=INFL),
+            flush(r"green: \ commitment: \ promise \\ a slump that lasts", font_size=19, color=CB),
             label(rf"loss: \ {O['loss_d']:.3f} against {O['loss_c']:.3f}", font_size=19, color=E.ACCENT),
-            label(r"the promise does the work: \\ expected deflation later \\ lowers inflation now", font_size=19,
+            flush(r"the promise does the work: \\ expected deflation later \\ lowers inflation now", font_size=19,
                   color=WHITE),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.3)
         tag = published_tag(r"Clarida, \ Gal\'i and Gertler, \ \emph{JEL} 37(4) (1999); \ the Island", corner=DR,
@@ -107,12 +107,12 @@ class Optimal(VoiceoverScene):
         d = path(ax, q, O["price_d"], INFL, 3.5, smooth=False)
         c = path(ax, q, O["price_c"], CB, 3.5, smooth=False)
         side = VGroup(
-            label(rf"discretion: \ prices end {O['price_d'][-1]:.2f}\% higher, \\ for good", font_size=20,
+            flush(rf"discretion: \ prices end {O['price_d'][-1]:.2f}\% higher, \\ for good", font_size=20,
                   color=INFL),
-            label(r"commitment: \ the price level \\ comes back", font_size=20, color=CB),
-            label(r"optimal commitment \\ looks like price-level targeting: \\ bygones are not bygones",
+            flush(r"commitment: \ the price level \\ comes back", font_size=20, color=CB),
+            flush(r"optimal commitment \\ looks like price-level targeting: \\ bygones are not bygones",
                   font_size=20, color=E.ACCENT),
-            label(r"compare the Federal Reserve's \\ average inflation targeting, \\ 2020 \ (Part 31)",
+            flush(r"compare the Federal Reserve's \\ average inflation targeting, \\ 2020 \ (Part 31)",
                   font_size=19, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.38).to_edge(RIGHT, buff=0.35)
         tag = island_tag(corner=DR, font_size=14)

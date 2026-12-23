@@ -85,12 +85,12 @@ class PlayIt(VoiceoverScene):
                      label(r"the Island", font_size=18, color=WHITE).next_to(ax.ax.c2p(P["u_island"], 3.7), UP,
                                                                            buff=0.05))
         side = VGroup(
-            label(r"teal: \\ if no one expects \\ a devaluation", font_size=17, color=CALM),
-            label(r"red: \\ if everyone does", font_size=17, color=CRISIS),
-            label(r"gold: \\ the cost of giving up", font_size=17, color=DEM),
-            label(rf"below {lo:.1f}: \\ the peg holds \\ whatever traders think", font_size=17, color=CALM),
-            label(rf"above {hi:.1f}: \\ it falls \\ whatever they think", font_size=17, color=CRISIS),
-            label(r"between: \\ it falls if they \\ expect it to", font_size=17, color=DEM),
+            flush(r"teal: \\ if no one expects \\ a devaluation", font_size=17, color=CALM),
+            flush(r"red: \\ if everyone does", font_size=17, color=CRISIS),
+            flush(r"gold: \\ the cost of giving up", font_size=17, color=DEM),
+            flush(rf"below {lo:.1f}: \\ the peg holds \\ whatever traders think", font_size=17, color=CALM),
+            flush(rf"above {hi:.1f}: \\ it falls \\ whatever they think", font_size=17, color=CRISIS),
+            flush(r"between: \\ it falls if they \\ expect it to", font_size=17, color=DEM),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.18).to_edge(RIGHT, buff=0.3)
         foot = VGroup(
             label(r"A fails when traders expect it to; \ B is up to the Archipelago; \ C is what Britain did, \ "

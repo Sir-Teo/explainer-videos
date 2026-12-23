@@ -30,12 +30,12 @@ class Growth(VoiceoverScene):
         zl = path(ax, np.arange(T), np.clip(z, -20, 20), TECH, 2, smooth=False)
         yl = path(ax, np.arange(T), np.clip(y, -20, 20), OUTPUT, 3, smooth=False)
         side = VGroup(
-            label(r"Brock and Mirman, \ 1972: \\ log utility, \ capital used up \\ in a year: \ a closed form",
+            flush(r"Brock and Mirman, \ 1972: \\ log utility, \ capital used up \\ in a year: \ a closed form",
                   font_size=18, color=E.ACCENT),
-            label(rf"save $\alpha\beta = {B['saving_rate']:.2f}$ of output, \\ whatever happens", font_size=18,
+            flush(rf"save $\alpha\beta = {B['saving_rate']:.2f}$ of output, \\ whatever happens", font_size=18,
                   color=POLICY),
             label(r"red: \ technology $z$", font_size=18, color=TECH),
-            label(r"green: \ output, \ more persistent: \\ capital carries good years forward",
+            flush(r"green: \ output, \ more persistent: \\ capital carries good years forward",
                   font_size=18, color=OUTPUT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.3).shift(DOWN * 1.1)
         tag = published_tag(r"Brock and Mirman, \ \emph{Journal of Economic Theory} 4(3) (1972); \ the Island: \ "
@@ -89,14 +89,14 @@ class Growth(VoiceoverScene):
         mats.arrange_in_grid(rows=2, cols=2, buff=(0.7, 0.55)).to_edge(LEFT, buff=0.6).shift(DOWN * 0.3)
         t_lo, r_lo = lo["tauchen"], lo["rouwenhorst"]
         side = VGroup(
-            label(r"seven states for technology; \\ row: \ today; \ column: \ tomorrow", font_size=19,
+            flush(r"seven states for technology; \\ row: \ today; \ column: \ tomorrow", font_size=19,
                   color=GREY_A),
             label(rf"$\rho = {C['rhos'][0]}$: \ the truth: \ s.d.\ {100 * lo['sd_true']:.2f}\%, \ autocorrelation "
                   rf"{C['rhos'][0]}", font_size=19, color=WHITE),
             label(rf"Tauchen: \ {100 * t_lo['sd']:.2f}\% \ and \ {t_lo['rho']:.3f}", font_size=19, color=TECH),
             label(rf"Rouwenhorst: \ {100 * r_lo['sd']:.2f}\% \ and \ {r_lo['rho']:.3f}", font_size=19,
                   color=VALUE),
-            label(rf"$\rho = {C['rhos'][1]}$: \ Tauchen's chain never moves \\ (it stays put with probability "
+            flush(rf"$\rho = {C['rhos'][1]}$: \ Tauchen's chain never moves \\ (it stays put with probability "
                   rf"{np.min(np.diag(hi['tauchen']['P'])):.4f}); \\ Rouwenhorst's stays exact", font_size=19,
                   color=HOLD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.36).to_edge(RIGHT, buff=0.4)
@@ -140,16 +140,16 @@ class Growth(VoiceoverScene):
         lines = VGroup(*[path(ax, k, kp[j] - k, cols[j], 2.5, smooth=False, yr=(-0.45, 0.45)) for j in range(5)])
         cross = VGroup(*[dot(ax, float(k[np.argmin(np.abs(kp[j] - k))]), 0, cols[j], 0.07) for j in range(5)])
         side = VGroup(
-            label(rf"capital used up each year: \ the grid's policy \\ is within {100 * F['max_rel_err']:.2f}\% of "
+            flush(rf"capital used up each year: \ the grid's policy \\ is within {100 * F['max_rel_err']:.2f}\% of "
                   rf"Brock and Mirman's formula \\ (one grid step is {100 * F['step_rel']:.2f}\%)", font_size=18,
                   color=POLICY),
-            label(r"now let capital last: \ 10\% wears out a year; \\ no formula exists", font_size=18,
+            flush(r"now let capital last: \ 10\% wears out a year; \\ no formula exists", font_size=18,
                   color=GREY_A),
-            label(r"five lines: \ how much capital grows \\ in each of five technology states, \\ bad (red) to "
+            flush(r"five lines: \ how much capital grows \\ in each of five technology states, \\ bad (red) to "
                   r"good (green)", font_size=18, color=E.ACCENT),
-            label(r"dots: \ where capital would stay put; \\ good luck, \ a bigger target", font_size=18,
+            flush(r"dots: \ where capital would stay put; \\ good luck, \ a bigger target", font_size=18,
                   color=OUTPUT),
-            label(rf"{P['iterations']} iterations; \ the method \\ does not care that no formula exists",
+            flush(rf"{P['iterations']} iterations; \ the method \\ does not care that no formula exists",
                   font_size=18, color=VALUE),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.35)
         tag = island_tag(corner=DR, font_size=14)

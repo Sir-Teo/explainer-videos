@@ -51,16 +51,16 @@ class Crc(WatchScene):
         rem_l = label(rf"remainder after all {len(steps)} steps: \ \texttt{{{rem}}}", font_size=22,
                       color=YES).next_to(rows, DOWN, buff=0.3).align_to(rows, LEFT)
         lines = VGroup(
-            label(r"bits are coefficients of a polynomial over GF(2): \\ \texttt{1011} $= x^3 + x + 1$", font_size=21,
+            flush(r"bits are coefficients of a polynomial over GF(2): \\ \texttt{1011} $= x^3 + x + 1$", font_size=21,
                   color=WHITE),
-            label(r"append $r$ zeros, \ divide by the generator $g(x)$ \\ (subtraction is XOR: \ no borrows)",
+            flush(r"append $r$ zeros, \ divide by the generator $g(x)$ \\ (subtraction is XOR: \ no borrows)",
                   font_size=21, color=HEAD),
-            label(r"send the message with the remainder appended: \\ now the whole word is divisible by $g(x)$",
+            flush(r"send the message with the remainder appended: \\ now the whole word is divisible by $g(x)$",
                   font_size=21, color=YES),
-            label(r"the receiver divides again: \ remainder $\ne 0$ \\ means damage", font_size=21, color=NO),
-            label(r"in hardware: \ a shift register with XOR taps \\ at the 1s of $g$: \ Part 5's LFSR, \ one bit per "
+            flush(r"the receiver divides again: \ remainder $\ne 0$ \\ means damage", font_size=21, color=NO),
+            flush(r"in hardware: \ a shift register with XOR taps \\ at the 1s of $g$: \ Part 5's LFSR, \ one bit per "
                   r"clock", font_size=21, color=LAM),
-            label(r"CRC-32 \ (Ethernet, \ zip, \ PNG): \\ ours matches zlib's on every test string", font_size=21,
+            flush(r"CRC-32 \ (Ethernet, \ zip, \ PNG): \\ ours matches zlib's on every test string", font_size=21,
                   color=DATA),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).next_to(rows, RIGHT, buff=0.8).align_to(rows, UP)
         fit_right(lines)
@@ -167,14 +167,14 @@ class Crc(WatchScene):
         tl = label(rf"{c['trials']:,} trials per row".replace(",", "{,}"), font_size=18,
                    color=GREY_A).next_to(tab, DOWN, buff=0.12)
         lines = VGroup(
-            label(r"an error pattern $e(x)$ goes unnoticed \\ only if $g(x)$ divides it", font_size=21, color=WHITE),
-            label(r"a burst no longer than $r$ = 8 bits is $x^i$ times \\ a polynomial of degree $< 8$: \ "
+            flush(r"an error pattern $e(x)$ goes unnoticed \\ only if $g(x)$ divides it", font_size=21, color=WHITE),
+            flush(r"a burst no longer than $r$ = 8 bits is $x^i$ times \\ a polynomial of degree $< 8$: \ "
                   r"\textbf{never} divisible", font_size=21, color=YES),
-            label(r"length 9: \ missed about 1 time in 128 \ $= 2^{-7}$; \\ longer or random: \ 1 in 256 \ $= 2^{-8}$",
+            flush(r"length 9: \ missed about 1 time in 128 \ $= 2^{-7}$; \\ longer or random: \ 1 in 256 \ $= 2^{-8}$",
                   font_size=21, color=NO),
-            label(r"CRC-32 guarantees all bursts up to 32 bits, \\ and misses random damage once in 4 billion",
+            flush(r"CRC-32 guarantees all bursts up to 32 bits, \\ and misses random damage once in 4 billion",
                   font_size=21, color=DATA),
-            label(r"a CRC is \textbf{not} a cryptographic hash: \\ anyone can forge a match \ (Part 29)",
+            flush(r"a CRC is \textbf{not} a cryptographic hash: \\ anyone can forge a match \ (Part 29)",
                   font_size=21, color=HEAD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).next_to(tab, RIGHT, buff=0.7).align_to(tab, UP)
         fit_right(lines)

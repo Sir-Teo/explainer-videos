@@ -80,15 +80,15 @@ class Oracle(WatchScene):
         keys = VGroup(*[label(rf"{r['bits']}-bit key", font_size=18, color=cols[r['bits']]) for r in (r0, r1)]).arrange(
             DOWN, aligned_edge=LEFT, buff=0.1).move_to(ax.c2p(80000, 150))
         notes = VGroup(
-            label(rf"256-bit key: \\ {r0['queries']:,} queries, \ {r0['seconds']:.0f} s".replace(",", "{,}"),
+            flush(rf"256-bit key: \\ {r0['queries']:,} queries, \ {r0['seconds']:.0f} s".replace(",", "{,}"),
                   font_size=20, color=DATA),
-            label(rf"384-bit key: \\ {r1['queries']:,} queries, \ {r1['seconds']:.0f} s".replace(",", "{,}"),
+            flush(rf"384-bit key: \\ {r1['queries']:,} queries, \ {r1['seconds']:.0f} s".replace(",", "{,}"),
                   font_size=20, color=HEAD),
             label(rf"recovered: \ \texttt{{{r0['recovered']}}}", font_size=20, color=YES),
-            label(r"real keys: \ about a million \\ queries: \ ``the million-message \\ attack''", font_size=20,
+            flush(r"real keys: \ about a million \\ queries: \ ``the million-message \\ attack''", font_size=20,
                   color=WHITE),
-            label(r"ROBOT \ (2017): \ still alive \\ on major websites", font_size=20, color=NO),
-            label(r"TLS 1.3 dropped RSA key \\ transport entirely", font_size=20, color=YES),
+            flush(r"ROBOT \ (2017): \ still alive \\ on major websites", font_size=20, color=NO),
+            flush(r"TLS 1.3 dropped RSA key \\ transport entirely", font_size=20, color=YES),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.24).next_to(ax, RIGHT, buff=0.6).align_to(ax, UP)
         fit_right(notes)
         with self.voiceover(

@@ -27,7 +27,7 @@ class Integrability(VoiceoverScene):
         conds = VGroup(
             label(r"1. \ spending adds up to income", font_size=31),
             label(r"2. \ homogeneous of degree zero", font_size=31),
-            label(r"3. \ the Slutsky matrix is \\ \quad negative semidefinite", font_size=31),
+            flush(r"3. \ the Slutsky matrix is \\ \quad negative semidefinite", font_size=31),
             label(r"4. \ and it is \emph{symmetric}", font_size=31, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(LEFT, buff=0.6).shift(DOWN * 0.2)
         m1 = VGroup(label(r"tastes that come from a preference", font_size=24, color=IC),

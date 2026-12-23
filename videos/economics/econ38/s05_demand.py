@@ -30,11 +30,11 @@ class Demand(VoiceoverScene):
         ds = dot(ax, Ls_, m, SUPPLY, 0.09)
         gap = Line(ax.ax.c2p(Ld, m), ax.ax.c2p(Ls_, m), color=LOSS, stroke_width=8, stroke_opacity=0.6)
         side = VGroup(
-            label(r"red: \ demand, \ the value \\ of another worker", font_size=18, color=DEMAND),
+            flush(r"red: \ demand, \ the value \\ of another worker", font_size=18, color=DEMAND),
             label(r"teal: \ supply", font_size=18, color=SUPPLY),
-            label(rf"a floor 19\% above \\ the market wage: \\ employment {100 * M['drop19']:.1f}\%", font_size=18,
+            flush(rf"a floor 19\% above \\ the market wage: \\ employment {100 * M['drop19']:.1f}\%", font_size=18,
                   color=NJ),
-            label(r"more want work, \\ fewer are hired: \\ unemployment", font_size=18, color=LOSS),
+            flush(r"more want work, \\ fewer are hired: \\ unemployment", font_size=18, color=LOSS),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.4)
         tag = island_tag(corner=DR, font_size=14)
         with self.voiceover(

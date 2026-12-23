@@ -51,10 +51,10 @@ class Keynes(VoiceoverScene):
         line_ = path(ax, k["years"], k["ratio"], color=SPEND, width=4, smooth=False)
         side = VGroup(
             label(r"Simon Kuznets, \ 1946: \ American data back to 1869", font_size=20, color=GREY_A),
-            label(r"income rose many times over; \\ the share consumed hardly moved", font_size=20, color=WHITE),
-            label(rf"since 1959: \ real disposable income \\ $\times{k['income_growth']:.1f}$; \ the ratio stayed "
+            flush(r"income rose many times over; \\ the share consumed hardly moved", font_size=20, color=WHITE),
+            flush(rf"since 1959: \ real disposable income \\ $\times{k['income_growth']:.1f}$; \ the ratio stayed "
                   rf"between \\ {k['ratio_min']:.2f} and {k['ratio_max']:.2f}", font_size=20, color=SPEND),
-            label(r"Keynes's function predicts \\ a falling ratio", font_size=20, color=HOLD),
+            flush(r"Keynes's function predicts \\ a falling ratio", font_size=20, color=HOLD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.3)
         tag = data_tag(rf"BEA via FRED: \ PCE, \ PCEPI, \ DSPIC96 \ (retrieved {data.fred('PCE')['retrieved']})",
                        corner=DR, font_size=12)

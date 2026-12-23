@@ -63,11 +63,11 @@ class EIS(VoiceoverScene):
             by, LEFT, buff=0.12)
         side = VGroup(
             label(r"the estimates, each on its own axis:", font_size=24),
-            label(r"the EIS: \ about 0 in aggregate data, \\ 0.3--0.4 for stockholders, \ 0.8--1 for \\ bondholders, "
+            flush(r"the EIS: \ about 0 in aggregate data, \\ 0.3--0.4 for stockholders, \ 0.8--1 for \\ bondholders, "
                   r"\ about 2 from tax changes", font_size=21, color=LATER),
-            label(r"risk aversion: \ about 1 from consumption \\ and labour supply, \ 4 from survey gambles, \\ 2--7 "
+            flush(r"risk aversion: \ about 1 from consumption \\ and labour supply, \ 4 from survey gambles, \\ 2--7 "
                   r"in finance, \ 10 in calibrations", font_size=21, color=RISKY),
-            label(r"Barsky et al.\ (1997): \ across people, \\ risk tolerance and the EIS \\ are unrelated",
+            flush(r"Barsky et al.\ (1997): \ across people, \\ risk tolerance and the EIS \\ are unrelated",
                   font_size=21, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.35)
         tag = published_tag(r"the dials' rows (chapter 13)", corner=DR, font_size=14)

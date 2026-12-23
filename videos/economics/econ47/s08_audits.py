@@ -84,13 +84,13 @@ class Audits(VoiceoverScene):
         R = load("roads")
         T = tables.OLKEN_2007.data
         rows = VGroup(
-            label(rf"Olken, \ 2009: \ 10\% more money \\ missing \ $\rightarrow$ \ {T['perception']}\% more "
+            flush(rf"Olken, \ 2009: \ 10\% more money \\ missing \ $\rightarrow$ \ {T['perception']}\% more "
                   r"likely \\ that a villager thinks there \\ is any corruption", font_size=19, color=WHITE),
-            label(r"ethnically mixed villages: \\ more corruption perceived, \\ less found", font_size=19,
+            flush(r"ethnically mixed villages: \\ more corruption perceived, \\ less found", font_size=19,
                   color=HOLD),
-            label(rf"on the Island: \ perceived and \\ actual theft correlate \\ at {R['perception_corr']:.2f}",
+            flush(rf"on the Island: \ perceived and \\ actual theft correlate \\ at {R['perception_corr']:.2f}",
                   font_size=19, color=VOTER),
-            label(r"surveys of perceptions \\ measure something, \\ but not the theft itself", font_size=19,
+            flush(r"surveys of perceptions \\ measure something, \\ but not the theft itself", font_size=19,
                   color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.4)
         head = label(r"perception against reality", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)

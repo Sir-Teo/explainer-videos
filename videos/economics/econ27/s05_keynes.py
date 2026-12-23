@@ -52,7 +52,7 @@ class Keynes(VoiceoverScene):
         d1 = dot(ax, b1["Y"], b1["Y"], color=GOV, r=0.09)
         side = VGroup(
             label(r"$E = C + I + G$", font_size=26, color=SPEND),
-            label(r"dashed: \ $E = Y$, \ where what is spent \\ is what is produced", font_size=20, color=GREY_B),
+            flush(r"dashed: \ $E = Y$, \ where what is spent \\ is what is produced", font_size=20, color=GREY_B),
             label(rf"equilibrium: \ $Y = {b0['Y']:.0f}$", font_size=22, color=OUTPUT),
             label(r"$Y = \dfrac{a - bT + I + G}{1 - b}$", font_size=26, color=WHITE),
             label(rf"raise $G$ by {C['dG']:.0f}: \ $Y = {b1['Y']:.0f}$", font_size=22, color=GOV),

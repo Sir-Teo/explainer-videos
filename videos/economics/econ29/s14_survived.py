@@ -81,12 +81,12 @@ class Survived(VoiceoverScene):
         lw = path(ax, t, W["labour"], HOURS, 2.5, smooth=False, yr=(-6, 6))
         eq = MathTex(r"1 - \tau_t = \frac{A\, c_t}{(1-\alpha)\, y_t / n_t}", font_size=30).to_edge(UP, buff=0.3)
         side = VGroup(
-            label(r"the wage a worker would need \\ over what an hour produces", font_size=18, color=GREY_A),
+            flush(r"the wage a worker would need \\ over what an hour produces", font_size=18, color=GREY_A),
             label(r"pink: \ the labour wedge $\tau$", font_size=19, color=HOURS),
             label(r"green: \ output", font_size=19, color=OUTPUT),
-            label(rf"correlation {W['corr']:.2f}: \ in every \\ recession it is as if \\ a tax on work rose",
+            flush(rf"correlation {W['corr']:.2f}: \ in every \\ recession it is as if \\ a tax on work rose",
                   font_size=19, color=E.ACCENT),
-            label(r"the friction is in the \\ labour market: \ Parts 24 \\ and 30 build candidates", font_size=19,
+            flush(r"the friction is in the \\ labour market: \ Parts 24 \\ and 30 build candidates", font_size=19,
                   color=HOLD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.3)
         tag = published_tag(r"BEA and BLS via FRED, \ this film's wedge; \ Shimer, \ \emph{AEJ: Macro} 1(1) (2009)",

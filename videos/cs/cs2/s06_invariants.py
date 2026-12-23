@@ -54,7 +54,7 @@ class Invariants(WatchScene):
         bl = label(r"bad states", font_size=24, color=NO).next_to(bad, DOWN, buff=0.15)
         start = label(r"start", font_size=24, color=HEAD).next_to(good[0], LEFT, buff=0.15)
         rules = VGroup(label(r"1. \ it holds at the start", font_size=28, color=GREY_A),
-                       label(r"2. \ every move from a state where it holds \\ leads to a state where it holds",
+                       flush(r"2. \ every move from a state where it holds \\ leads to a state where it holds",
                              font_size=28, color=GREY_A),
                        label(r"$\Rightarrow$ \ it holds in every reachable state: \ no path out", font_size=28,
                              color=YES)).arrange(DOWN, aligned_edge=LEFT, buff=0.2).to_edge(DOWN, buff=0.3).to_edge(

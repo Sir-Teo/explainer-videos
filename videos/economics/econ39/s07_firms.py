@@ -31,9 +31,9 @@ class Firms(VoiceoverScene):
                          3))
         eq = MathTex(r"\ln w_{it} = \alpha_i + \psi_{J(i,t)} + \varepsilon_{it}", font_size=40).to_edge(UP, buff=0.5)
         side = VGroup(
-            label(r"$\alpha_i$: \ the worker, \ wherever \\ they work", font_size=19, color=WORKER),
-            label(r"$\psi_j$: \ the firm's premium, \\ for whoever works there", font_size=19, color=FIRM),
-            label(rf"this islander's firms: \\ premiums {Wk['psi'][0]:+.2f} and {Wk['psi'][-1]:+.2f}", font_size=18,
+            flush(r"$\alpha_i$: \ the worker, \ wherever \\ they work", font_size=19, color=WORKER),
+            flush(r"$\psi_j$: \ the firm's premium, \\ for whoever works there", font_size=19, color=FIRM),
+            flush(rf"this islander's firms: \\ premiums {Wk['psi'][0]:+.2f} and {Wk['psi'][-1]:+.2f}", font_size=18,
                   color=WHITE),
             label(r"movers identify the firms", font_size=18, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.4).shift(DOWN * 0.4)
@@ -89,7 +89,7 @@ class Firms(VoiceoverScene):
             label(rf"firm effects: \ {C['psi1']}\% $\to$ {C['psi4']}\% of the variance", font_size=17, color=FIRM),
             label(rf"sorting: \ {C['cov1']}\% $\to$ {C['cov4']}\%", font_size=17, color=SORT),
             label(r"1985--91 to 2002--09", font_size=15, color=GREY_A),
-            label(rf"of the rise in inequality: \\ workers {C['rise_alpha']}\%, \ firms {C['rise_psi']}\%, \\ "
+            flush(rf"of the rise in inequality: \\ workers {C['rise_alpha']}\%, \ firms {C['rise_psi']}\%, \\ "
                   rf"sorting {C['rise_cov']}\%", font_size=17, color=WHITE),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.22).to_edge(RIGHT, buff=0.35).shift(DOWN * 0.3)
         tag = published_tag(tables.CHK_2013.tag + r"; \ the Island", corner=DR, font_size=11)

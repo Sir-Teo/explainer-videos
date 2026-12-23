@@ -68,9 +68,9 @@ class Classes(WatchScene):
             label(r"each run errs with probability $\tfrac13$, \ independently", font_size=21, color=WHITE),
             label('the binomial tail, evaluated numerically; exact rational cross-check',
                   font_size=21, color=DATA),
-            label(r"Chernoff: \ error $\le e^{-k/18}$: \ exponentially small \\ (the tail bounds of "
+            flush(r"Chernoff: \ error $\le e^{-k/18}$: \ exponentially small \\ (the tail bounds of "
                   r"\textit{AI, Built} Part 5)", font_size=21, color=HEAD),
-            label(r"so ``$\tfrac13$'' is arbitrary: \ any constant below $\tfrac12$ \\ defines the same class",
+            flush(r"so ``$\tfrac13$'' is arbitrary: \ any constant below $\tfrac12$ \\ defines the same class",
                   font_size=21, color=YES),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).next_to(tab, RIGHT, buff=0.8).align_to(tab, UP)
         fit_right(notes)

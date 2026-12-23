@@ -37,13 +37,13 @@ class Interactive(WatchScene):
         l0 = label(r"$G_0$", font_size=22, color=DATA).next_to(G0, DOWN, buff=0.1)
         l1 = label(r"$G_1$", font_size=22, color=HEAD).next_to(G1, DOWN, buff=0.1)
         steps = VGroup(
-            label(r"1. \ the verifier secretly picks $b \in \{0, 1\}$ \\ and a random relabelling of $G_b$",
+            flush(r"1. \ the verifier secretly picks $b \in \{0, 1\}$ \\ and a random relabelling of $G_b$",
                   font_size=20, color=WHITE),
             label(r"2. \ the prover, \ all-powerful, \ says which graph it came from", font_size=20, color=WHITE),
             label(r"3. \ the verifier accepts if the answer is $b$", font_size=20, color=WHITE),
             label(rf"not isomorphic: \ the prover can always tell: \ {g['honest_rate'] * 100:.0f}\% right", font_size=20,
                   color=YES),
-            label(rf"isomorphic \ (a 5-cycle relabelled): \ the prover can only guess: \\ {g['bluff_rate'] * 100:.0f}\% "
+            flush(rf"isomorphic \ (a 5-cycle relabelled): \ the prover can only guess: \\ {g['bluff_rate'] * 100:.0f}\% "
                   r"right in 2,000 rounds", font_size=20, color=NO),
             label(r"after $k$ rounds a bluffer survives with probability $2^{-k}$: \ $10^{-6}$ after 20", font_size=20,
                   color=HEAD),

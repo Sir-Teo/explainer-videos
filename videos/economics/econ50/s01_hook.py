@@ -83,10 +83,10 @@ class Hook(VoiceoverScene):
             g.add(label(str(yr), font_size=18, color=WHITE).next_to(ax.ax.c2p(i, 0), DOWN, buff=0.15))
             bars.add(g)
         side = VGroup(
-            label(r"green: \ the Supplemental \\ Poverty Measure, \\ which counts taxes \\ and credits", font_size=17,
+            flush(r"green: \ the Supplemental \\ Poverty Measure, \\ which counts taxes \\ and credits", font_size=17,
                   color=SPM),
-            label(r"grey: \ the official \\ measure, \ which \\ ignores them", font_size=17, color=OPM),
-            label(rf"{T['spm_2020']} $\to$ {T['spm_2021']}: \\ the lowest on record", font_size=18, color=GAIN),
+            flush(r"grey: \ the official \\ measure, \ which \\ ignores them", font_size=17, color=OPM),
+            flush(rf"{T['spm_2020']} $\to$ {T['spm_2021']}: \\ the lowest on record", font_size=18, color=GAIN),
             label(rf"2022: \ {T['spm_2022']}", font_size=18, color=LOSS),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.3)
         tag = data_tag(r"US Census Bureau, \ September 2022 and 2023", corner=DL, font_size=12)
@@ -116,7 +116,7 @@ class Hook(VoiceoverScene):
         note = VGroup(
             label(r"From: \ the Island's Minister of Finance", font_size=22, color=GREY_A),
             label(r"To: \ you", font_size=22, color=GREY_A),
-            label(r"Should the Island pay every family a monthly allowance for each child, \\ on the 2021 design? \ "
+            flush(r"Should the Island pay every family a monthly allowance for each child, \\ on the 2021 design? \ "
                   r"What would it do, \ what would it cost, \ and how sure are you?", font_size=24, color=WHITE),
             label(r"Four pages. \ Two weeks.", font_size=24, color=NEW),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3)

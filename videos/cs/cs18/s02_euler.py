@@ -85,9 +85,9 @@ class Euler(WatchScene):
         gr.shift(LEFT * 2.2)
         circ = d["circuit"]
         steps = VGroup(
-            label(r"walk from a vertex with an edge, \ never reusing an edge, \\ until you are stuck: \\ with even degrees "
+            flush(r"walk from a vertex with an edge, \ never reusing an edge, \\ until you are stuck: \\ with even degrees "
                   r"you are stuck only at the start", font_size=22, color=GREY_A),
-            label(r"if edges remain, \ start a detour \\ from a vertex on the circuit, \ and splice it in",
+            flush(r"if edges remain, \ start a detour \\ from a vertex on the circuit, \ and splice it in",
                   font_size=22, color=GREY_A),
             label(r"paired edge identifiers; \ expected $O(V+E)$ including validation", font_size=24, color=YES),
             label(rf"here: \ {r' $\to$ '.join(str(c) for c in circ)}", font_size=22, color=HEAD),

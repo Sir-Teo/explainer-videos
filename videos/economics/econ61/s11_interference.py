@@ -99,9 +99,9 @@ class Interference(VoiceoverScene):
             label(rf"switchback: \ +{vals[1]:.1f}, \ give or take {2 * sds[1]:.1f}", font_size=20, color=TEST),
             label(rf"by city: \ +{vals[2]:.1f}, \ give or take {2 * sds[2]:.1f}", font_size=20, color=TEST),
             label(r"the price of a clean comparison: \ fewer, \ noisier units", font_size=19, color=WHITE),
-            label(r"switchbacks need hours long enough for drivers to settle, \\ or one hour's treatment leaks into "
+            flush(r"switchbacks need hours long enough for drivers to settle, \\ or one hour's treatment leaks into "
                   r"the next", font_size=18, color=GREY_A),
-            label(r"two-sided randomization: \ treat riders and drivers \\ separately, \ and compare the cells",
+            flush(r"two-sided randomization: \ treat riders and drivers \\ separately, \ and compare the cells",
                   font_size=18, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.28).to_edge(RIGHT, buff=0.35)
         if side.width > 6.0:

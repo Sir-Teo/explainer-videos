@@ -27,9 +27,9 @@ class Frontier(VoiceoverScene):
             label(rf"share on fish: \ {100 * r['mean_share']:.0f}\% on average, \ give or take {100 * r['sd']:.0f}",
                   font_size=22),
             label(r"strict GARP calls every wobble a contradiction", font_size=22, color=VIOL),
-            label(r"random utility: \ a probability for each choice, \\ from a population of rankings \\ (Block and "
+            flush(r"random utility: \ a probability for each choice, \\ from a population of rankings \\ (Block and "
                   r"Marschak, 1960; \ McFadden, 1974)", font_size=22, color=E.ACCENT),
-            label(r"its own revealed-preference test: \ McFadden and \\ Richter (1990); \ made usable on survey data "
+            flush(r"its own revealed-preference test: \ McFadden and \\ Richter (1990); \ made usable on survey data "
                   r"\\ by Kitamura and Stoye (2018)", font_size=21, color=PASS),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.4)
         tag = island_tag(r"simulated: Bo, 40 trips on the first Play-it line", corner=DR, font_size=13)
@@ -108,14 +108,14 @@ class Frontier(VoiceoverScene):
                      Square(0.2, stroke_width=0, fill_color=E.ACCENT, fill_opacity=0.9),
                      label(r"GPT", font_size=19, color=E.ACCENT)).arrange(RIGHT, buff=0.12).next_to(ax, UP, buff=0.1)
         rows = VGroup(
-            label(r"Chen, Liu, Shan and Zhong (2023): \\ budgets for risk, time, sharing and food", font_size=22),
+            flush(r"Chen, Liu, Shan and Zhong (2023): \\ budgets for risk, time, sharing and food", font_size=22),
             label(rf"GPT: \ {g['gpt']['risk']:.3f}, {g['gpt']['time']:.3f}, {g['gpt']['social']:.3f}, "
                   rf"{g['gpt']['food']:.3f}", font_size=22, color=E.ACCENT),
             label(rf"their human subjects: \ {min(g['humans'].values()):.3f} to {max(g['humans'].values()):.3f}",
                   font_size=22, color=IC),
-            label(r"but its scores shift with the wording: \\ how you ask changes how consistent it is",
+            flush(r"but its scores shift with the wording: \\ how you ask changes how consistent it is",
                   font_size=22, color=VIOL),
-            label(r"consistency is cheap for a machine; \\ whose wants it reveals is the open question", font_size=22,
+            flush(r"consistency is cheap for a machine; \\ whose wants it reveals is the open question", font_size=22,
                   color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.4)
         tag = published_tag(r"Chen, Liu, Shan and Zhong, PNAS 120(51) (2023); arXiv 2305.12763", corner=DR,

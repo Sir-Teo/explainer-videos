@@ -101,8 +101,8 @@ class Ilp(WatchScene):
         l2048 = label(r"known path, \ start distance 2048", font_size=20, color=YES).next_to(
             ax.c2p(6, d["perfect_branches"]["2048"][-1]), LEFT, buff=0.15).shift(DOWN * 0.3)
         side = VGroup(
-            label(r"start distance: index-separated starts; \\ not an active ROB capacity", font_size=22, color=GREY_A),
-            label(r"with modeled control barriers \\ these curves nearly coincide", font_size=22, color=NO),
+            flush(r"start distance: index-separated starts; \\ not an active ROB capacity", font_size=22, color=GREY_A),
+            flush(r"with modeled control barriers \\ these curves nearly coincide", font_size=22, color=NO),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.4).shift(UP * 0.5)
         with self.voiceover(
             "Now vary start width and the scheduler's window parameter. This parameter constrains an instruction's "

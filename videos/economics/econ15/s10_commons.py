@@ -33,15 +33,15 @@ class Commons(VoiceoverScene):
         mey = VGroup(seg(ax, e_mey, f["c"] * e_mey, e_mey, f["p"] * f["y_mey"], color=GOOD, width=4),
                      Dot(a.c2p(e_mey, f["p"] * f["y_mey"]), radius=0.08, color=GOOD))
         side = VGroup(
-            label(r"more boats catch more, \ up to a point: \\ then they deplete the stock, \ and catch less",
+            flush(r"more boats catch more, \ up to a point: \\ then they deplete the stock, \ and catch less",
                   font_size=20, color=FISH),
-            label(rf"open access: \ boats come \\ until the catch just pays their cost: \ {e_oa:.0f} boats", font_size=20,
+            flush(rf"open access: \ boats come \\ until the catch just pays their cost: \ {e_oa:.0f} boats", font_size=20,
                   color=SOCIAL),
-            label(r"the lagoon's rent, \ the gap between the curves, \\ is gone", font_size=20, color=SOCIAL),
-            label(rf"the best: \ {e_mey:.1f} boats, \ a rent of {f['rent_mey']:.1f} shells, \\ and fish left: \ "
+            flush(r"the lagoon's rent, \ the gap between the curves, \\ is gone", font_size=20, color=SOCIAL),
+            flush(rf"the best: \ {e_mey:.1f} boats, \ a rent of {f['rent_mey']:.1f} shells, \\ and fish left: \ "
                   rf"{100 * f['stock_mey']:.0f}\% of the stock against {100 * f['stock_oa']:.0f}\%", font_size=20,
                   color=GOOD),
-            label(rf"the most fish of all comes at {e_msy:.0f} boats: \\ not the best either", font_size=20,
+            flush(rf"the most fish of all comes at {e_msy:.0f} boats: \\ not the best either", font_size=20,
                   color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.26).to_edge(RIGHT, buff=0.3)
         tag = published_tag(r"Gordon, JPE 62(2) (1954); \ the curves: \ Agora (Schaefer's growth)", corner=DR,

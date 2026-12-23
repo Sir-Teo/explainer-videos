@@ -92,14 +92,14 @@ class Global(VoiceoverScene):
             rhs.add(DashedLine(ax.ax.c2p(0, cv["rhs"]), ax.ax.c2p(1, cv["rhs"]), color=col, stroke_width=1.4))
             roots.add(VGroup(*[dot(ax, r, cv["rhs"], col, 0.08) for r in row["thetas"] if -20 <= cv["rhs"] <= 20]))
         side = VGroup(
-            label(r"public information, \ such as an \\ announcement everyone hears, \\ of rising precision:",
+            flush(r"public information, \ such as an \\ announcement everyone hears, \\ of rising precision:",
                   font_size=18, color=WHITE),
             label(rf"blue: \ vague \ (s.d. {G['rows'][0]['prior_sd']:.1f}): \ one", font_size=18, color=RECEIVER),
             label(rf"gold: \ sharper \ ({G['rows'][1]['prior_sd']:.1f}): \ one", font_size=18, color=SENDER),
             label(rf"red: \ sharp \ ({G['rows'][2]['prior_sd']:.2f}): \ three", font_size=18, color=ERR),
-            label(r"each crossing of a curve with \\ its dashed line is an equilibrium", font_size=18,
+            flush(r"each crossing of a curve with \\ its dashed line is an equilibrium", font_size=18,
                   color=GREY_A),
-            label(r"precise public signals bring \\ the multiplicity back", font_size=20, color=E.ACCENT),
+            flush(r"precise public signals bring \\ the multiplicity back", font_size=20, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.28).to_edge(RIGHT, buff=0.3)
         with self.voiceover(
             "Uniqueness has a price: private information must be sharp relative to public information. Morris and "

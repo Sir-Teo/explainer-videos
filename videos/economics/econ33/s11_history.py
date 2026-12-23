@@ -34,9 +34,9 @@ class History(VoiceoverScene):
         k1 = label(r"the rise in bank loans to GDP over the past three years, \ by fifths", font_size=17,
                    color=CREDIT).next_to(ax, UP, buff=0.12)
         side = VGroup(
-            label(rf"{P['countries']} countries, \ {P['first']}--{P['last']}, \\ war years left out", font_size=18,
+            flush(rf"{P['countries']} countries, \ {P['first']}--{P['last']}, \\ war years left out", font_size=18,
                   color=GREY_A),
-            label(r"Greenwood, \ Hanson, \ Shleifer \\ and S\o rensen (2022), \\ 42 countries since 1950: \\ "
+            flush(r"Greenwood, \ Hanson, \ Shleifer \\ and S\o rensen (2022), \\ 42 countries since 1950: \\ "
                   r"about 40\% after booms \\ in credit and asset prices, \\ 7\% otherwise", font_size=18,
                   color=HOUSE),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.25)
@@ -77,14 +77,14 @@ class History(VoiceoverScene):
         r_oos = path(ax, RL["roc_oos"]["fpr"], RL["roc_oos"]["tpr"], CRISIS, 3.2, smooth=False)
         r_cg = path(ax, CG["roc_oos"]["fpr"], CG["roc_oos"]["tpr"], HOUSE, 3.2, smooth=False)
         side = VGroup(
-            label(r"a logit: \ the chance of a crisis next year \\ from bank-loan growth in each of the \\ five years "
+            flush(r"a logit: \ the chance of a crisis next year \\ from bank-loan growth in each of the \\ five years "
                   r"before, \ with country effects", font_size=19, color=WHITE),
             label(rf"purple: \ in sample, \ 1870--2020: \ AUC {RL['auc_in']:.2f}", font_size=19, color=CREDIT),
-            label(rf"red: \ out of sample, \ each year from 1950 \\ predicted by a model fitted on the years "
+            flush(rf"red: \ out of sample, \ each year from 1950 \\ predicted by a model fitted on the years "
                   rf"before: \\ AUC {RL['auc_oos']:.2f} \ ({RL['crises_oos']} crises)", font_size=19, color=CRISIS),
-            label(rf"gold: \ the five-year rise in loans to GDP, \\ out of sample: \ AUC {CG['auc_oos']:.2f}",
+            flush(rf"gold: \ the five-year rise in loans to GDP, \\ out of sample: \ AUC {CG['auc_oos']:.2f}",
                   font_size=19, color=HOUSE),
-            label(r"but I tried two measures and kept the better: \\ that choice flatters it", font_size=18,
+            flush(r"but I tried two measures and kept the better: \\ that choice flatters it", font_size=18,
                   color=HOLD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.3)
         tag = data_tag(r"Jord\`a, \ Schularick and Taylor, \ Macrohistory Database R6; \ after Schularick and Taylor, "
@@ -127,12 +127,12 @@ class History(VoiceoverScene):
             m, se = np.array(post[k]), np.array(post[f"se_{k}"])
             res[k] = (band(ax, h, m - 1.96 * se, m + 1.96 * se, c, 0.18), path(ax, h, m, c, 3.5, smooth=False))
         side = VGroup(
-            label(rf"teal: \ {post['n_normal']} normal recessions \\ since 1948", font_size=19, color=CALM),
-            label(rf"red: \ {post['n_financial']} with a banking crisis \\ within two years of the peak",
+            flush(rf"teal: \ {post['n_normal']} normal recessions \\ since 1948", font_size=19, color=CALM),
+            flush(rf"red: \ {post['n_financial']} with a banking crisis \\ within two years of the peak",
                   font_size=19, color=CRISIS),
-            label(rf"five years on: \ {post['normal'][5]:+.1f}\% \\ against {post['financial'][5]:+.1f}\%",
+            flush(rf"five years on: \ {post['normal'][5]:+.1f}\% \\ against {post['financial'][5]:+.1f}\%",
                   font_size=21, color=WHITE),
-            label(rf"since 1870 the gap is smaller: \\ {R['gap5_all']:.1f} points", font_size=18, color=GREY_A),
+            flush(rf"since 1870 the gap is smaller: \\ {R['gap5_all']:.1f} points", font_size=18, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.3)
         tag = data_tag(r"Jord\`a, \ Schularick and Taylor, \ Macrohistory Database R6; \ after Jord\`a, \ Schularick "
                        r"and Taylor, \ \emph{JMCB} 45(s2) (2013)", corner=DR, font_size=12)

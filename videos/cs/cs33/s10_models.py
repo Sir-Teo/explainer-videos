@@ -87,10 +87,10 @@ class Models(WatchScene):
         sl = label(r"synchronizes with", font_size=18, color=YES).next_to(sync, UP, buff=0.08)
         notes = VGroup(
             label(r"\textbf{program order} within a thread", font_size=20, color=GREY_A),
-            label(r"\textbf{synchronizes-with}: \\ an unlock and the next lock of it", font_size=20, color=YES),
-            label(r"\textbf{happens-before}: \\ the transitive closure of both \\ (Lamport 1978, \ Part 38)",
+            flush(r"\textbf{synchronizes-with}: \\ an unlock and the next lock of it", font_size=20, color=YES),
+            flush(r"\textbf{happens-before}: \\ the transitive closure of both \\ (Lamport 1978, \ Part 38)",
                   font_size=20, color=WHITE),
-            label(r"a \textbf{data race}: \ two accesses to one \\ variable, \ at least one a write, \\ not ordered by "
+            flush(r"a \textbf{data race}: \ two accesses to one \\ variable, \ at least one a write, \\ not ordered by "
                   r"happens-before", font_size=20, color=NO),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.5).shift(DOWN * 0.1)
         with self.voiceover(

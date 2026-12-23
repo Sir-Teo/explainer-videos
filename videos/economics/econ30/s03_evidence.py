@@ -52,11 +52,11 @@ class Evidence(VoiceoverScene):
         stk = path(ax, t[k], np.clip(np.array(S["sticky"])[k], -4, 8), STICKY, 3, smooth=False)
         side = VGroup(
             label(r"1985--2019", font_size=21, color=E.ACCENT),
-            label(rf"flexible prices: \\ s.d.\ {S['sd_flex']:.1f} points", font_size=20, color=FLEX),
-            label(rf"sticky prices: \\ s.d.\ {S['sd_sticky']:.1f} points", font_size=20, color=STICKY),
-            label(r"a sticky price must \\ look ahead: \ it will be \\ in force for months", font_size=20,
+            flush(rf"flexible prices: \\ s.d.\ {S['sd_flex']:.1f} points", font_size=20, color=FLEX),
+            flush(rf"sticky prices: \\ s.d.\ {S['sd_sticky']:.1f} points", font_size=20, color=STICKY),
+            flush(r"a sticky price must \\ look ahead: \ it will be \\ in force for months", font_size=20,
                   color=GREY_A),
-            label(r"so sticky inflation \\ carries expectations", font_size=20, color=E.ACCENT),
+            flush(r"so sticky inflation \\ carries expectations", font_size=20, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.35)
         tag = published_tag(r"Bryan and Meyer, \ Federal Reserve Bank of Atlanta (2010); \ data via FRED",
                             corner=DR, font_size=12)

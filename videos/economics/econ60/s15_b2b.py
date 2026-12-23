@@ -54,15 +54,15 @@ class B2B(VoiceoverScene):
         vals = VGroup(*[label(f"{v:.0f}", font_size=15, color=c).next_to(x, UP, buff=0.05)
                         for v, c, x in zip(own + one, [BUS, LEIS, FIRM, FIRM], list(b1) + list(b2))])
         side = VGroup(
-            label(r"a most-favoured-customer clause: \\ `you will get any lower price we give anyone'", font_size=19,
+            flush(r"a most-favoured-customer clause: \\ `you will get any lower price we give anyone'", font_size=19,
                   color=FIRM),
             label(rf"without it: \ {own[0]:.0f} and {own[1]:.0f}; \ with it, \ one price: \ {M['p_one']:.0f}",
                   font_size=20, color=WHITE),
-            label(r"the clause protects one buyer \\ by raising the price to others", font_size=19, color=COST),
-            label(r"across sellers it can soften competition: \\ a seller who cuts for one must cut for all",
+            flush(r"the clause protects one buyer \\ by raising the price to others", font_size=19, color=COST),
+            flush(r"across sellers it can soften competition: \\ a seller who cuts for one must cut for all",
                   font_size=19,
                   color=GREY_A),
-            label(r"2013: \ Apple's e-book contracts with publishers carried such clauses; \\ a court found Apple had "
+            flush(r"2013: \ Apple's e-book contracts with publishers carried such clauses; \\ a court found Apple had "
                   r"conspired with them to raise prices", font_size=17, color=HOLD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.28).to_edge(RIGHT, buff=0.35)
         if side.width > 6.6:

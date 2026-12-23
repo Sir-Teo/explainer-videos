@@ -61,9 +61,9 @@ class PlayIt(VoiceoverScene):
         half = dot(ax, 0.5, d["at_half"], color=STAY, r=0.09)
         side = VGroup(
             label(rf"withdraw: \ {d['c1']:.2f}, \ while the bank lasts", font_size=20, color=RUN),
-            label(r"stay: \ what is left, \\ shared among the stayers", font_size=20, color=STAY),
+            flush(r"stay: \ what is left, \\ shared among the stayers", font_size=20, color=STAY),
             label(rf"if half withdraw: \ stay and get {d['at_half']:.2f}", font_size=21, color=STAY),
-            label(rf"beyond {100 * d['threshold']:.0f}\%, \ staying pays less: \\ everyone should run", font_size=21,
+            flush(rf"beyond {100 * d['threshold']:.0f}\%, \ staying pays less: \\ everyone should run", font_size=21,
                   color=RUN),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.42).to_edge(RIGHT, buff=0.35)
         tag = island_tag(corner=DR, font_size=14)

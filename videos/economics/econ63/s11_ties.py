@@ -25,9 +25,9 @@ class Ties(VoiceoverScene):
         vl = VGroup(*[label(f"{v:.0f}", font_size=16, color=c).next_to(x, UP, buff=0.06)
                       for v, c, x in zip(vals, cols, b)])
         side = VGroup(
-            label(r"Newton, \ Massachusetts, \ late 1960s: \\ professional, \ technical and managerial \\ workers "
+            flush(r"Newton, \ Massachusetts, \ late 1960s: \\ professional, \ technical and managerial \\ workers "
                   r"who had just changed jobs", font_size=19, color=WHITE),
-            label(r"how often had they seen \\ the contact who told them?", font_size=19, color=GREY_A),
+            flush(r"how often had they seen \\ the contact who told them?", font_size=19, color=GREY_A),
             label(r"mostly: \ occasionally or rarely", font_size=20, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).to_edge(RIGHT, buff=0.5)
         tag = published_tag(r"Granovetter, \ American Journal of Sociology 78(6) (1973): \ 54 job-finders who used a "

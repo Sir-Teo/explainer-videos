@@ -69,10 +69,10 @@ class Island(VoiceoverScene):
                             label(n, font_size=16, color=c).next_to(ax.ax.c2p(i + 0.5, 0), DOWN, buff=0.15)))
         side = VGroup(
             label(rf"no response: \ {100 * I['static_fall']:.0f}\% fewer poor children", font_size=19, color=HOLD),
-            label(rf"{I['exits']:.0f} parents stop working: \\ {100 * I['exit_share']:.1f}\% of those who worked",
+            flush(rf"{I['exits']:.0f} parents stop working: \\ {100 * I['exit_share']:.1f}\% of those who worked",
                   font_size=19, color=WORK),
             label(rf"with responses: \ {100 * I['fall']:.0f}\% fewer", font_size=21, color=NEW),
-            label(r"your forecast: \ a tenth to a quarter \\ was right", font_size=21, color=GAIN),
+            flush(r"your forecast: \ a tenth to a quarter \\ was right", font_size=21, color=GAIN),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).to_edge(RIGHT, buff=0.35)
         tag = island_tag(corner=DR, font_size=13)
         with self.voiceover(
@@ -118,9 +118,9 @@ class Island(VoiceoverScene):
                             label(n, font_size=15, color=GREY_A).next_to(ax.ax.c2p(i + 0.5, 0), DOWN, buff=0.12)))
         xl = label(r"what the parent could earn in a year", font_size=15, color=GREY_A).next_to(ax, DOWN, buff=0.55)
         side = VGroup(
-            label(r"the whole old credit \\ needed earnings: \\ the reward falls by \\ about a tenth \\ up to 40k",
+            flush(r"the whole old credit \\ needed earnings: \\ the reward falls by \\ about a tenth \\ up to 40k",
                   font_size=17, color=WHITE),
-            label(rf"single parents: \\ {100 * I['quit_single_share']:.0f}\% of those \\ who stop", font_size=17,
+            flush(rf"single parents: \\ {100 * I['quit_single_share']:.0f}\% of those \\ who stop", font_size=17,
                   color=CHILD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).to_edge(RIGHT, buff=0.35)
         with self.voiceover(
@@ -155,10 +155,10 @@ class Island(VoiceoverScene):
         central = vline(ax, 0.25, 0, 16, GREY_B)
         side = VGroup(
             label(rf"grey: \ the old credit, \ {100 * Fn['old']:.1f}", font_size=18, color=OLD),
-            label(rf"gold: \ the allowance, \\ {100 * Fn['new'][0]:.1f} at zero \\ to {100 * Fn['new'][-1]:.1f} "
+            flush(rf"gold: \ the allowance, \\ {100 * Fn['new'][0]:.1f} at zero \\ to {100 * Fn['new'][-1]:.1f} "
                   r"at 0.5", font_size=18, color=NEW),
             label(rf"at 0.5: \ {Fn['exits'][-1]:,.0f} parents stop".replace(",", "{,}"), font_size=18, color=WORK),
-            label(r"the fall in poverty \\ survives the whole \\ range of the dial", font_size=19, color=GAIN),
+            flush(r"the fall in poverty \\ survives the whole \\ range of the dial", font_size=19, color=GAIN),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.35)
         with self.voiceover(
             "But the elasticity is uncertain, so the memo cannot rest on a quarter. Run it across the whole range "
@@ -194,11 +194,11 @@ class Island(VoiceoverScene):
         cross = dot(ax, xc, 100 * Fn["deep_old"], WHITE, 0.08)
         cl = label(rf"{xc:.2f}", font_size=16, color=WHITE).next_to(cross, UP, buff=0.15)
         side = VGroup(
-            label(r"deep poverty: \\ below half the line", font_size=19, color=WHITE),
+            flush(r"deep poverty: \\ below half the line", font_size=19, color=WHITE),
             label(rf"grey: \ the old credit, \ {100 * Fn['deep_old']:.1f}", font_size=18, color=OLD),
-            label(rf"red: \ the allowance, \\ {100 * Fn['deep_new'][0]:.1f} to {100 * Fn['deep_new'][-1]:.1f}",
+            flush(rf"red: \ the allowance, \\ {100 * Fn['deep_new'][0]:.1f} to {100 * Fn['deep_new'][-1]:.1f}",
                   font_size=18, color=POOR),
-            label(r"a parent who stops \\ loses earnings and \\ the EITC; \ the allowance \\ does not replace them",
+            flush(r"a parent who stops \\ loses earnings and \\ the EITC; \ the allowance \\ does not replace them",
                   font_size=17, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.35)
         with self.voiceover(

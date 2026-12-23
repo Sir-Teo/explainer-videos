@@ -101,7 +101,7 @@ class Metrics1(VoiceoverScene):
             label(r"grey: \ calm days; \ purple: \ storms", font_size=18, color=GREY_A),
             label(r"white: \ the true demand curve", font_size=18, color=WHITE),
             label(rf"red: \ least squares, \ ${say_tex(M['ols'])}$", font_size=18, color=ERR),
-            label(rf"gold: \ the two means, \ joined: \\ Wald, \ ${say_tex(M['wald'])}$", font_size=18, color=EST),
+            flush(rf"gold: \ the two means, \ joined: \\ Wald, \ ${say_tex(M['wald'])}$", font_size=18, color=EST),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.35)
         tag = island_tag(r"simulated: \ 2{,}000 days, \ 400 shown", corner=DR, font_size=13)
         with self.voiceover(

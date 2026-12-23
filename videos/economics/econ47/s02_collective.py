@@ -23,10 +23,10 @@ class Collective(VoiceoverScene):
         eq = MathTex(r"E(n) = \sqrt{B K / n} - K", font_size=34, color=THEORY)
         zero_n = int(O["B"] / O["K"])
         side = VGroup(
-            label(rf"a policy worth {O['B']:.0f} \\ to the whole group", font_size=19, color=WHITE),
+            flush(rf"a policy worth {O['B']:.0f} \\ to the whole group", font_size=19, color=WHITE),
             eq,
-            label(r"each member weighs \\ only their own share, \\ $B/n$", font_size=19, color=GREY_A),
-            label(rf"one member: \ {O['effort'][0]:.0f}; \\ ten: \ {O['effort'][9]:.1f}; \\ "
+            flush(r"each member weighs \\ only their own share, \\ $B/n$", font_size=19, color=GREY_A),
+            flush(rf"one member: \ {O['effort'][0]:.0f}; \\ ten: \ {O['effort'][9]:.1f}; \\ "
                   rf"{zero_n} or more: \ nothing", font_size=19, color=FEW),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.35)
         marks = VGroup()
@@ -70,9 +70,9 @@ class Collective(VoiceoverScene):
         side = VGroup(
             label(r"gold: \ the US price", font_size=19, color=FEW),
             label(r"blue: \ the world price", font_size=19, color=MANY),
-            label(rf"the US price, \\ as a multiple of the world's: \\ median {S['median_ratio']:.1f}, \\ "
+            flush(rf"the US price, \\ as a multiple of the world's: \\ median {S['median_ratio']:.1f}, \\ "
                   rf"{S['recent_ratio']:.1f} since 2015", font_size=19, color=WHITE),
-            label(r"import quotas \\ and price supports", font_size=19, color=GREY_A),
+            flush(r"import quotas \\ and price supports", font_size=19, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.3)
         tag = data_tag(r"World Bank, \ Commodity Price Data (the Pink Sheet): \ Sugar, US; \ Sugar, world", corner=DL,
                        font_size=12)

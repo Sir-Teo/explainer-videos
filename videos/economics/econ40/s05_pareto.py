@@ -34,12 +34,12 @@ class Pareto(VoiceoverScene):
         eq = MathTex(r"P(\text{income} > x) \propto x^{-\alpha} \ \Rightarrow \ "
                      r"\text{share of the top } p \propto p^{\,1 - 1/\alpha}", font_size=30).to_edge(UP, buff=0.35)
         side = VGroup(
-            label(r"each dot: \ the top 10\%, 5\%, 1\%, \\ 0.5\%, 0.1\% and 0.01\%", font_size=17, color=GREY_A),
-            label(rf"1970: \ slope {P['tails']['1970']['slope']:.2f}, \\ $\alpha$ = {P['tails']['1970']['alpha']:.2f}",
+            flush(r"each dot: \ the top 10\%, 5\%, 1\%, \\ 0.5\%, 0.1\% and 0.01\%", font_size=17, color=GREY_A),
+            flush(rf"1970: \ slope {P['tails']['1970']['slope']:.2f}, \\ $\alpha$ = {P['tails']['1970']['alpha']:.2f}",
                   font_size=19, color=BOTTOM),
-            label(rf"2022: \ slope {P['tails']['2022']['slope']:.2f}, \\ $\alpha$ = {P['tails']['2022']['alpha']:.2f}",
+            flush(rf"2022: \ slope {P['tails']['2022']['slope']:.2f}, \\ $\alpha$ = {P['tails']['2022']['alpha']:.2f}",
                   font_size=19, color=TOP),
-            label(r"a straight line: \\ the same shape at \\ every level of the top", font_size=17, color=WHITE),
+            flush(r"a straight line: \\ the same shape at \\ every level of the top", font_size=17, color=WHITE),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.35)
         tag = data_tag(tables.PIKETTY_SAEZ_2003.tag, corner=DR, font_size=11)
         with self.voiceover(
@@ -110,10 +110,10 @@ class Pareto(VoiceoverScene):
         best = max(at40)
         eq = MathTex(r"\ln x_{t+1} = \ln x_t + \nu + \sigma \varepsilon_{t+1}", font_size=32).to_edge(UP, buff=0.35)
         side = VGroup(
-            label(rf"each year: \ a random \\ percentage change, \\ $\sigma$ = {100 * G['sigma1']:.1f}\%", font_size=18,
+            flush(rf"each year: \ a random \\ percentage change, \\ $\sigma$ = {100 * G['sigma1']:.1f}\%", font_size=18,
                   color=WHITE),
-            label(r"a floor: \ a third of \\ the starting income", font_size=18, color=GREY_A),
-            label(rf"careers end at rate \\ $\delta$ = {G['delta']:.3f} \ (40 years \\ on average); \ newcomers \\ "
+            flush(r"a floor: \ a third of \\ the starting income", font_size=18, color=GREY_A),
+            flush(rf"careers end at rate \\ $\delta$ = {G['delta']:.3f} \ (40 years \\ on average); \ newcomers \\ "
                   r"start at 1", font_size=18, color=GREY_A),
             label(r"luck compounds", font_size=19, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.35)
@@ -161,8 +161,8 @@ class Pareto(VoiceoverScene):
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(UP, buff=0.3).to_edge(RIGHT, buff=0.3)
         side = VGroup(
             label(rf"theory: \ $\zeta$ = {G['zeta']:.2f}", font_size=20, color=THEORY),
-            label(rf"{G['n']:,} simulated careers: \\ Hill's estimate {G['hill']:.2f}", font_size=19, color=TOP),
-            label(rf"top 1\% share: \ {100 * G['top1_kfe']:.0f}\% \\ (simulated: {100 * G['top1_sim']:.0f}\%)",
+            flush(rf"{G['n']:,} simulated careers: \\ Hill's estimate {G['hill']:.2f}", font_size=19, color=TOP),
+            flush(rf"top 1\% share: \ {100 * G['top1_kfe']:.0f}\% \\ (simulated: {100 * G['top1_sim']:.0f}\%)",
                   font_size=19, color=WHITE),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.5).shift(DOWN * 1.5)
         tag = island_tag(corner=DR, font_size=14)

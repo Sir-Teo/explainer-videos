@@ -94,10 +94,10 @@ class Optimizer(WatchScene):
             bars.add(VGroup(b, t, n))
         lines = VGroup(
             label(r"same query, \ same answer", font_size=22, color=WHITE),
-            label(r"best: \ start from \textit{a}'s ten rows, \\ grow along the chain", font_size=22, color=YES),
-            label(r"worst: \ \textit{b} and \textit{d} share no condition, \\ so joining them first is a cross "
+            flush(r"best: \ start from \textit{a}'s ten rows, \\ grow along the chain", font_size=22, color=YES),
+            flush(r"worst: \ \textit{b} and \textit{d} share no condition, \\ so joining them first is a cross "
                   r"product \\ of 600 million pairs", font_size=22, color=NO),
-            label(rf"a factor of {od['worst']['cost'] / od['best']['cost']:,.0f} \\ between best and worst",
+            flush(rf"a factor of {od['worst']['cost'] / od['best']['cost']:,.0f} \\ between best and worst",
                   font_size=24, color=HEAD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).next_to(ax, RIGHT, buff=0.9)
         with self.voiceover(
@@ -137,13 +137,13 @@ class Optimizer(WatchScene):
                                                                                                     LEFT, buff=0.25)
                       for k in range(1, 6)])
         pts = VGroup(
-            label(r"for every connected subset, \ smallest first, \\ keep only its \textbf{cheapest} plan",
+            flush(r"for every connected subset, \ smallest first, \\ keep only its \textbf{cheapest} plan",
                   font_size=20, color=WHITE),
-            label(r"a plan for $S$ = the best plan for $S - \{t\}$, \ joined to $t$: \\ try each $t$ and each "
+            flush(r"a plan for $S$ = the best plan for $S - \{t\}$, \ joined to $t$: \\ try each $t$ and each "
                   r"algorithm", font_size=20, color=HEAD),
-            label(r"principle of optimality: \ a best plan is built \\ from best sub-plans \ (Part 19)",
+            flush(r"principle of optimality: \ a best plan is built \\ from best sub-plans \ (Part 19)",
                   font_size=20, color=YES),
-            label(r"also keep the best plan for each useful \textbf{order}: \\ a sorted result can make a later "
+            flush(r"also keep the best plan for each useful \textbf{order}: \\ a sorted result can make a later "
                   r"merge join \\ or ORDER BY free \ (Selinger's \textit{interesting orders})", font_size=20,
                   color=LAM),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.22).next_to(head, DOWN, buff=0.45).to_edge(RIGHT, buff=0.5)

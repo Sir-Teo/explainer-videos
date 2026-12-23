@@ -26,9 +26,9 @@ class ETI(VoiceoverScene):
         share = path(ax, ys, 4 * np.array(Et["top1"]), TOP, 3.2, smooth=False)
         side = VGroup(
             label(r"pink: \ the top statutory rate", font_size=18, color=RATE),
-            label(r"gold: \ the top 1\% share \\ of income, \ times 4", font_size=18, color=TOP),
-            label(r"when the top rate fell, \\ the top share rose", font_size=18, color=WHITE),
-            label(r"but rates are not \\ the only thing that \\ changed", font_size=18, color=GREY_A),
+            flush(r"gold: \ the top 1\% share \\ of income, \ times 4", font_size=18, color=TOP),
+            flush(r"when the top rate fell, \\ the top share rose", font_size=18, color=WHITE),
+            flush(r"but rates are not \\ the only thing that \\ changed", font_size=18, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.35)
         tag = data_tag(r"IRS via FRED; \ Piketty and Saez, \ updated to 2022", corner=DR, font_size=12)
         with self.voiceover(

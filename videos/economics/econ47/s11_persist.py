@@ -64,13 +64,13 @@ class Persist(VoiceoverScene):
         rev = DashedLine(ax.ax.c2p(0, lo["V_revolution"]), ax.ax.c2p(4, lo["V_revolution"]), color=LOSS,
                          stroke_width=1.6)
         side = VGroup(
-            label(rf"the richest {100 * F['elite']:.0f}\% earn \\ {100 * F['elite_income']:.0f}\% of income",
+            flush(rf"the richest {100 * F['elite']:.0f}\% earn \\ {100 * F['elite_income']:.0f}\% of income",
                   font_size=18,
                   color=WHITE),
-            label(r"a revolution costs \\ the poor 60\% of \\ the economy", font_size=18, color=LOSS),
-            label(r"rare crises: \\ promises fall short, \\ so the elite extends \\ the vote", font_size=18,
+            flush(r"a revolution costs \\ the poor 60\% of \\ the economy", font_size=18, color=LOSS),
+            flush(r"rare crises: \\ promises fall short, \\ so the elite extends \\ the vote", font_size=18,
                   color=DEM),
-            label(r"frequent crises: \\ promises recur, \\ and suffice", font_size=18, color=ELITE),
+            flush(r"frequent crises: \\ promises recur, \\ and suffice", font_size=18, color=ELITE),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.35)
         tag = island_tag(corner=DR, font_size=14)
         with self.voiceover(
@@ -113,9 +113,9 @@ class Persist(VoiceoverScene):
                                     fill_color=cols[int(grid[i][j])], fill_opacity=0.55).move_to((p0 + p1) / 2))
         side = VGroup(
             label(r"red: \ revolution", font_size=19, color=LOSS),
-            label(r"green: \ the elite \\ extends the vote", font_size=19, color=DEM),
-            label(r"purple: \ promises \\ are enough", font_size=19, color=ELITE),
-            label(r"Britain extended the \\ vote in steps: \\ 1832, \ 1867, \ 1884", font_size=18, color=GREY_A),
+            flush(r"green: \ the elite \\ extends the vote", font_size=19, color=DEM),
+            flush(r"purple: \ promises \\ are enough", font_size=19, color=ELITE),
+            flush(r"Britain extended the \\ vote in steps: \\ 1832, \ 1867, \ 1884", font_size=18, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.35)
         tag = island_tag(corner=DR, font_size=14)
         with self.voiceover(

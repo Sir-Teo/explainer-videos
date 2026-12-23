@@ -24,12 +24,12 @@ class Medium(VoiceoverScene):
         rich = path(ax, q, H["rich"]["x"], OUTPUT, 3.5, smooth=False)
         T = island.truths(30)["hybrid"]
         side = VGroup(
-            label(r"grey: \ the three equations: \\ the biggest effect at once", font_size=19, color=GREY_B),
-            label(r"in the data, \ output's response \\ builds for a year or more \\ (the hump)", font_size=19,
+            flush(r"grey: \ the three equations: \\ the biggest effect at once", font_size=19, color=GREY_B),
+            flush(r"in the data, \ output's response \\ builds for a year or more \\ (the hump)", font_size=19,
                   color=E.ACCENT),
-            label(rf"green: \ add habits ({T['habit']}), \\ indexation of prices ({T['index']}) \\ and a smoothed "
+            flush(rf"green: \ add habits ({T['habit']}), \\ indexation of prices ({T['index']}) \\ and a smoothed "
                   rf"rule ({T['smooth']})", font_size=19, color=OUTPUT),
-            label(rf"the trough moves to {H['rich']['peak_x']} quarters \\ after the shock", font_size=19,
+            flush(rf"the trough moves to {H['rich']['peak_x']} quarters \\ after the shock", font_size=19,
                   color=OUTPUT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.38).to_edge(RIGHT, buff=0.35)
         tag = island_tag(corner=DR, font_size=14)

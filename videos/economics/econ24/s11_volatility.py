@@ -28,10 +28,10 @@ class Volatility(VoiceoverScene):
         vu = path(ax, v["t"], v["c_vu"], color=TIGHT, width=3, smooth=False)
         pr = path(ax, v["t"], v["c_p"], color=MATCH, width=4, smooth=False)
         side = VGroup(
-            label(rf"openings per unemployed worker: \\ s.d.\ {v['sd_vu']:.2f}", font_size=21, color=TIGHT),
-            label(rf"output per hour: \\ s.d.\ {v['sd_p']:.3f}", font_size=21, color=MATCH),
+            flush(rf"openings per unemployed worker: \\ s.d.\ {v['sd_vu']:.2f}", font_size=21, color=TIGHT),
+            flush(rf"output per hour: \\ s.d.\ {v['sd_p']:.3f}", font_size=21, color=MATCH),
             label(rf"ratio: \ about {v['ratio']:.0f}", font_size=26, color=E.ACCENT),
-            label(rf"Shimer, \ 1951--2003: \\ {v['shimer_paper']['sd_vu']:.3f} against "
+            flush(rf"Shimer, \ 1951--2003: \\ {v['shimer_paper']['sd_vu']:.3f} against "
                   rf"{v['shimer_paper']['sd_p']:.3f}, \ almost 20", font_size=19, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.38).to_edge(RIGHT, buff=0.35)
         tag = data_tag(r"JOLTS and the CPS; \ BLS output per hour, \ nonfarm business; \ quarterly, \ logs, \ "
@@ -74,11 +74,11 @@ class Volatility(VoiceoverScene):
             tops.add(label(f"{val:.1f}", font_size=22, color=c).next_to(bars[-1], UP, buff=0.08))
             names.add(label(name, font_size=16, color=c).next_to(lo, DOWN, buff=0.15))
         side = VGroup(
-            label(rf"Shimer's calibration: \ $b = {sh['b']:g}$, \\ $\beta = \eta = {sh['beta']:g}$, \ quarterly",
+            flush(rf"Shimer's calibration: \ $b = {sh['b']:g}$, \\ $\beta = \eta = {sh['beta']:g}$, \ quarterly",
                   font_size=20, color=JOB),
-            label(r"a productivity rise goes \\ mostly into the wage, \\ so vacancies barely respond", font_size=20,
+            flush(r"a productivity rise goes \\ mostly into the wage, \\ so vacancies barely respond", font_size=20,
                   color=WAGE),
-            label(rf"Hagedorn and Manovskii: \\ $b = {hm['b']:g}$, \ $\beta = {hm['beta']:g}$", font_size=20,
+            flush(rf"Hagedorn and Manovskii: \\ $b = {hm['b']:g}$, \ $\beta = {hm['beta']:g}$", font_size=20,
                   color=HOLD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.42).to_edge(RIGHT, buff=0.35)
         tag = island_tag(corner=DR, font_size=14)

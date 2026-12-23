@@ -46,8 +46,8 @@ class KleeMinty(WatchScene):
         tr = always_redraw(trail)
         side = VGroup(
             label(r"Klee and Minty (1972): \ a cube, \ squashed", font_size=22, color=WHITE),
-            label('fixed power variant: \\\\ $0\\le x_j,\\quad x_j+\\sum_{i<j}2^{j-i+1}x_i\\le5^{j+1}$ \\\\ $\\max\\sum_j2^{n-1-j}x_j$; zero-based indices', font_size=22, color=LAM),
-            label(r"Dantzig's rule visits \textbf{every} vertex: \\ $2^n$ of them, \ always uphill", font_size=22,
+            flush('fixed power variant: \\\\ $0\\le x_j,\\quad x_j+\\sum_{i<j}2^{j-i+1}x_i\\le5^{j+1}$ \\\\ $\\max\\sum_j2^{n-1-j}x_j$; zero-based indices', font_size=22, color=LAM),
+            flush(r"Dantzig's rule visits \textbf{every} vertex: \\ $2^n$ of them, \ always uphill", font_size=22,
                   color=NO),
             label(rf"here $n = 3$: \ {len(path) - 1} pivots, \ all 8 corners", font_size=22, color=HEAD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.4)
@@ -97,10 +97,10 @@ class KleeMinty(WatchScene):
         tab.next_to(head, DOWN, buff=0.4).to_edge(LEFT, buff=0.6)
         side = VGroup(
             label(r"Dantzig: \ exactly $2^n - 1$, \ every time", font_size=22, color=NO),
-            label("Bland's observed counts on this variant; \\\\ separate variants give exponential lower bounds", font_size=22, color=LAM),
-            label(r"greatest improvement solves this cube in one pivot, \\ but Jeroslow (1973) built cubes that defeat it",
+            flush("Bland's observed counts on this variant; \\\\ separate variants give exponential lower bounds", font_size=22, color=LAM),
+            flush(r"greatest improvement solves this cube in one pivot, \\ but Jeroslow (1973) built cubes that defeat it",
                   font_size=22, color=YES),
-            label(r"almost every rule proposed has its own bad cube; \\ Zadeh's rule fell in 2011 \ (Friedmann)",
+            flush(r"almost every rule proposed has its own bad cube; \\ Zadeh's rule fell in 2011 \ (Friedmann)",
                   font_size=22, color=HEAD),
             label(r"no pivot rule is known to be polynomial", font_size=22, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.34).to_edge(RIGHT, buff=0.4).shift(DOWN * 0.2)

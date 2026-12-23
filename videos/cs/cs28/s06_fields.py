@@ -38,10 +38,10 @@ class Fields(WatchScene):
         lines = VGroup(
             label(r"a \textbf{field}: \ add, \ subtract, \ multiply, \ and divide by anything but 0", font_size=22,
                   color=WHITE),
-            label(r"the integers mod a prime $p$ form one, \ $\mathrm{GF}(p)$: \\ every row has exactly one 1, \ so "
+            flush(r"the integers mod a prime $p$ form one, \ $\mathrm{GF}(p)$: \\ every row has exactly one 1, \ so "
                   r"every nonzero number has an inverse", font_size=22, color=YES),
             label(r"mod 8 fails: \ $2 \times 4 = 0$, \ and 2 has no inverse", font_size=22, color=NO),
-            label(r"in a field, \ a nonzero polynomial of degree $d$ has at most $d$ roots: \\ the fact Reed--Solomon "
+            flush(r"in a field, \ a nonzero polynomial of degree $d$ has at most $d$ roots: \\ the fact Reed--Solomon "
                   r"codes rest on", font_size=22, color=HEAD),
             label(r"Galois \ (1830): \ there is a field of every prime-power size, \ and only those", font_size=22,
                   color=GREY_A),
@@ -82,18 +82,18 @@ class Fields(WatchScene):
         alab = MathTex(r"\alpha^0, \alpha^1, \alpha^2, \ldots, \alpha^{254}", font_size=26, color=DATA).move_to(o)
         seq = ", ".join(f"{v}" for v in f["powers"][:12])
         lines = VGroup(
-            label(r"a byte is a polynomial with bits as coefficients: \\ \texttt{10000011} $= x^7 + x + 1$",
+            flush(r"a byte is a polynomial with bits as coefficients: \\ \texttt{10000011} $= x^7 + x + 1$",
                   font_size=21, color=WHITE),
-            label(r"add = XOR; \ multiply polynomials, \ then reduce \\ modulo $x^8 + x^4 + x^3 + x^2 + 1$", font_size=21,
+            flush(r"add = XOR; \ multiply polynomials, \ then reduce \\ modulo $x^8 + x^4 + x^3 + x^2 + 1$", font_size=21,
                   color=GREY_A),
-            label(rf"powers of $\alpha = x$: \ {seq}, \ $\ldots$ \\ at $\alpha^8$ the reduction kicks in: \ {f['alpha8']}",
+            flush(rf"powers of $\alpha = x$: \ {seq}, \ $\ldots$ \\ at $\alpha^8$ the reduction kicks in: \ {f['alpha8']}",
                   font_size=21, color=HEAD),
-            label(rf"all {f['order']} nonzero bytes appear exactly once: \\ $\alpha$ \textbf{{generates}} the field",
+            flush(rf"all {f['order']} nonzero bytes appear exactly once: \\ $\alpha$ \textbf{{generates}} the field",
                   font_size=21, color=YES),
-            label(rf"so multiply by adding logarithms: \ \texttt{{0x{f['a']:02x}}} $\times$ \texttt{{0x{f['b']:02x}}} "
+            flush(rf"so multiply by adding logarithms: \ \texttt{{0x{f['a']:02x}}} $\times$ \texttt{{0x{f['b']:02x}}} "
                   rf"$= \alpha^{{{f['log_a']}}} \alpha^{{{f['log_b']}}}$ \\ $= \alpha^{{{(f['log_a'] + f['log_b']) % 255}}}$ "
                   rf"$=$ \texttt{{0x{f['product']:02x}}}: \ two table lookups", font_size=21, color=DATA),
-            label(r"multiplying by $\alpha$ is a shift and a conditional XOR: \\ Part 5's linear-feedback shift "
+            flush(r"multiplying by $\alpha$ is a shift and a conditional XOR: \\ Part 5's linear-feedback shift "
                   r"register", font_size=21, color=LAM),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).next_to(ring, RIGHT, buff=0.8).align_to(ring, UP).shift(UP * 0.4)
         fit_right(lines)

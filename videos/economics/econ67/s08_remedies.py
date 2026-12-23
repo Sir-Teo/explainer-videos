@@ -34,7 +34,7 @@ class Remedies(VoiceoverScene):
         side = VGroup(
             label(rf"five tries: \ {100 * c6[k5]:.0f}\%", font_size=18, color=PUB),
             label(rf"twenty tries: \ {100 * c6[k20]:.0f}\%", font_size=18, color=PUB),
-            label(r"the garden of forking paths: \\ no one needs to cheat", font_size=18, color=E.ACCENT),
+            flush(r"the garden of forking paths: \\ no one needs to cheat", font_size=18, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).next_to(key, DOWN, buff=0.5).align_to(key, LEFT)
         tag = island_tag(r"computed: \ agora.field.false\_positive \ (equicorrelated $z$-statistics)", corner=DL,
                          font_size=12)

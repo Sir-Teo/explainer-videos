@@ -38,13 +38,13 @@ class Euro(VoiceoverScene):
             stairs.add(Line(ax.ax.c2p(100 * a, 100 * a), ax.ax.c2p(100 * a, 100 * b), color=INFL, stroke_width=2.5),
                        Line(ax.ax.c2p(100 * a, 100 * b), ax.ax.c2p(100 * b, 100 * b), color=INFL, stroke_width=2.5))
         side = VGroup(
-            label(r"a government owing 120\% of GDP; \\ it defaults if the interest bill \\ exceeds what it can raise",
+            flush(r"a government owing 120\% of GDP; \\ it defaults if the interest bill \\ exceeds what it can raise",
                   font_size=17, color=GREY_A),
-            label(r"purple: \ the yield investors demand, \\ given the yield they expect \\ (higher yields, \ more "
+            flush(r"purple: \ the yield investors demand, \\ given the yield they expect \\ (higher yields, \ more "
                   r"default)", font_size=17, color=BOND),
             label(rf"green: \ an equilibrium at {100 * good:.1f}\%", font_size=17, color=OUTPUT),
-            label(rf"red: \ another at {100 * bad:.1f}\%; \\ beyond it, \ a spiral", font_size=17, color=INFL),
-            label(r"same country, \ same debts: \\ which one happens depends \\ on what investors expect",
+            flush(rf"red: \ another at {100 * bad:.1f}\%; \\ beyond it, \ a spiral", font_size=17, color=INFL),
+            flush(r"same country, \ same debts: \\ which one happens depends \\ on what investors expect",
                   font_size=18, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.3)
         tag = published_tag(r"Calvo, \ \emph{AER} 78(4) (1988); \ De Grauwe (2011); \ Agora (agora.cb.debt\_game)",
@@ -94,12 +94,12 @@ class Euro(VoiceoverScene):
             stairs.add(Line(ax.ax.c2p(100 * a, 100 * a), ax.ax.c2p(100 * a, 100 * b), color=CB, stroke_width=2.5),
                        Line(ax.ax.c2p(100 * a, 100 * b), ax.ax.c2p(100 * b, 100 * b), color=CB, stroke_width=2.5))
         side = VGroup(
-            label(rf"the backstop: \ the central bank \\ will buy at {100 * D['cap']:.1f}\%, \ without limit",
+            flush(rf"the backstop: \ the central bank \\ will buy at {100 * D['cap']:.1f}\%, \ without limit",
                   font_size=17, color=CB),
-            label(r"the default risk can no longer \\ climb with the yield", font_size=17, color=CB),
+            flush(r"the default risk can no longer \\ climb with the yield", font_size=17, color=CB),
             label(rf"one equilibrium left: \ {100 * good:.1f}\%", font_size=17, color=OUTPUT),
             label(r"a panic now runs back down", font_size=17, color=CB),
-            label(r"believed, \ the promise is never used: \\ no one sells at the bad price", font_size=18,
+            flush(r"believed, \ the promise is never used: \\ no one sells at the bad price", font_size=18,
                   color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.3)
         tag = island_tag(corner=DR, font_size=14)
@@ -140,13 +140,13 @@ class Euro(VoiceoverScene):
         gb = path(ax, t, S["GB_DE"], COUNTRY["GB"], 3.2, smooth=False)
         jul = vline(ax, 2012.54, -1, 6, E.ACCENT, 2.5)
         side = VGroup(
-            label(r"2011: \ public debt 85\% of GDP in Britain, \\ 69\% in Spain \ (Eurostat)", font_size=17,
+            flush(r"2011: \ public debt 85\% of GDP in Britain, \\ 69\% in Spain \ (Eurostat)", font_size=17,
                   color=GREY_A),
             label(r"blue: \ Britain's spread over Germany", font_size=17, color=COUNTRY["GB"]),
             label(rf"gold: \ Spain's, \ {S['es_spread_jul12']:.1f} points in July 2012", font_size=17,
                   color=COUNTRY["ES"]),
             label(rf"green: \ Italy's, \ {S['it_spread_jul12']:.1f}", font_size=17, color=COUNTRY["IT"]),
-            label(r"Britain's central bank could always \\ print the pounds it owed; \\ Spain's could not print "
+            flush(r"Britain's central bank could always \\ print the pounds it owed; \\ Spain's could not print "
                   r"euros", font_size=18, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.3)
         tag = data_tag(r"OECD bond yields via FRED; \ Eurostat government debt, \ 2011; \ De Grauwe, \ CEPS WD 346 "

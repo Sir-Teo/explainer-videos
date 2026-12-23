@@ -81,12 +81,12 @@ class Projections(VoiceoverScene):
                                                                                        2.6))
         v1, lp = L["methods"]["var1"], L["methods"]["lp"]
         side = VGroup(
-            label(rf"{L['reps']} histories of {L['T']} quarters; \\ the instrument in every method", font_size=18,
+            flush(rf"{L['reps']} histories of {L['T']} quarters; \\ the instrument in every method", font_size=18,
                   color=WHITE),
-            label(rf"grey: \ a VAR with one lag \\ (the truth has two): \\ off by {abs(v1['bias'][-1]):.2f} at four "
+            flush(rf"grey: \ a VAR with one lag \\ (the truth has two): \\ off by {abs(v1['bias'][-1]):.2f} at four "
                   r"years", font_size=18, color=METHOD["var1"]),
             label(r"blue: \ a VAR with four", font_size=18, color=METHOD["var4"]),
-            label(rf"gold: \ local projections: \\ unbiased, \ but the band \\ twice as wide \ "
+            flush(rf"gold: \ local projections: \\ unbiased, \ but the band \\ twice as wide \ "
                   rf"({lp['sd'][-1]:.2f} against {v1['sd'][-1]:.2f})", font_size=18, color=METHOD["lp"]),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.3)
         tag = island_tag(r"simulated: \ the Island", corner=DR, font_size=13)

@@ -112,9 +112,9 @@ class Dual(VoiceoverScene):
                    color=GREY_A)
         side = VGroup(
             VGroup(eq, el).arrange(DOWN, aligned_edge=LEFT, buff=0.12),
-            label(rf"{G['n']} countries, \\ latest year", font_size=18, color=WHITE),
-            label(rf"poorest quarter: \\ median gap {G['median_poorest']:.1f}", font_size=18, color=FARM),
-            label(rf"richest quarter: \\ median gap {G['median_richest']:.1f}", font_size=18, color=TOWN),
+            flush(rf"{G['n']} countries, \\ latest year", font_size=18, color=WHITE),
+            flush(rf"poorest quarter: \\ median gap {G['median_poorest']:.1f}", font_size=18, color=FARM),
+            flush(rf"richest quarter: \\ median gap {G['median_richest']:.1f}", font_size=18, color=TOWN),
             top,
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.3)
         tag = data_tag(r"World Bank, \ WDI: \ SL.AGR.EMPL.ZS, \ NV.AGR.TOTL.ZS, \ NY.GDP.PCAP.PP.KD", corner=DL,

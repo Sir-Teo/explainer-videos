@@ -72,9 +72,9 @@ class Herds(VoiceoverScene):
             label(r"green: \ a cascade on the better", font_size=19, color=GAIN),
             label(r"red: \ a cascade on the worse", font_size=19, color=LOSS),
             label(r"grey: \ still learning", font_size=19, color=GREY_B),
-            label(rf"in the end: \ {100 * Cs['limit_right']:.1f}\% right, \\ {100 * Cs['limit_wrong']:.1f}\% wrong "
+            flush(rf"in the end: \ {100 * Cs['limit_right']:.1f}\% right, \\ {100 * Cs['limit_wrong']:.1f}\% wrong "
                   rf"for ever", font_size=20, color=E.ACCENT),
-            label(rf"simulated, \ 20{{,}}000 queues: \\ {100 * Cs['share_right']:.1f}\% right", font_size=18,
+            flush(rf"simulated, \ 20{{,}}000 queues: \\ {100 * Cs['share_right']:.1f}\% right", font_size=18,
                   color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.35)
         with self.voiceover(
@@ -109,8 +109,8 @@ class Herds(VoiceoverScene):
         side = VGroup(
             label(r"gold: \ the queue, \ in the end", font_size=19, color=SENDER),
             label(r"dashed: \ one diner alone", font_size=19, color=GREY_B),
-            label(r"pooling every hint would \\ be right almost surely", font_size=19, color=GAIN),
-            label(r"the herd does a little better \\ than one person, \ and far \\ worse than the crowd's "
+            flush(r"pooling every hint would \\ be right almost surely", font_size=19, color=GAIN),
+            flush(r"the herd does a little better \\ than one person, \ and far \\ worse than the crowd's "
                   r"knowledge", font_size=19, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.35)
         with self.voiceover(

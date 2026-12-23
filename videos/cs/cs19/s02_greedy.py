@@ -36,7 +36,7 @@ class Greedy(WatchScene):
                          for t in range(0, 23, 4)])
         pts = VGroup(
             label(r"choose as many non-overlapping meetings as possible", font_size=21, color=GREY_A),
-            label(r"greedy rule: \\ take the one that \textbf{finishes first}, \\ drop everything it overlaps, \\ "
+            flush(r"greedy rule: \\ take the one that \textbf{finishes first}, \\ drop everything it overlaps, \\ "
                   r"repeat", font_size=21, color=YES),
             label(rf"here: \ {len(pick)} meetings, \ the most possible", font_size=22, color=HEAD),
             label(r"sort once, \ scan once: \ $O(n \log n)$", font_size=21, color=GREY_A),
@@ -174,13 +174,13 @@ class Greedy(WatchScene):
                          mono_cols=(), colors=[[WHITE, GREY_A, YES]] * len(rows)).next_to(head, DOWN, buff=0.4).to_edge(
             LEFT, buff=0.8)
         pts = VGroup(
-            label(r"repeatedly merge the two rarest symbols \\ into one; \ the merges build the code tree", font_size=21,
+            flush(r"repeatedly merge the two rarest symbols \\ into one; \ the merges build the code tree", font_size=21,
                   color=GREY_A),
-            label(r"exchange argument: \ some optimal tree has the two rarest \\ as deepest siblings", font_size=21,
+            flush(r"exchange argument: \ some optimal tree has the two rarest \\ as deepest siblings", font_size=21,
                   color=HEAD),
-            label(rf"on the thirty novels' {d['symbols']} symbols: \\ {d['avg_bits']:.2f} bits each, \ against "
+            flush(rf"on the thirty novels' {d['symbols']} symbols: \\ {d['avg_bits']:.2f} bits each, \ against "
                   rf"{d['fixed_bits']} for a fixed code", font_size=22, color=YES),
-            label(rf"Shannon's bound, \ the entropy: \ {d['entropy']:.2f} bits \\ (\textit{{AI, Built}}, \ Part 1)",
+            flush(rf"Shannon's bound, \ the entropy: \ {d['entropy']:.2f} bits \\ (\textit{{AI, Built}}, \ Part 1)",
                   font_size=21, color=LAM),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.5)
         with self.voiceover(

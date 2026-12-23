@@ -73,13 +73,13 @@ class Pcp(WatchScene):
         cl = label(r"$3\delta - 6\delta^2$", font_size=20, color=YES).next_to(ax.c2p(0.25, 0.375), DR, buff=0.1)
         notes = VGroup(
             label(r"is $f: \{0,1\}^8 \to \{0,1\}$ a parity of some subset of bits?", font_size=20, color=WHITE),
-            label(r"\textbf{BLR test} \ (Blum, \ Luby, \ Rubinfeld, 1990): \\ pick random $x, y$; \ check $f(x) + "
+            flush(r"\textbf{BLR test} \ (Blum, \ Luby, \ Rubinfeld, 1990): \\ pick random $x, y$; \ check $f(x) + "
                   r"f(y) = f(x \oplus y)$", font_size=20, color=DATA),
             label(r"three queries; \ linear functions always pass", font_size=20, color=YES),
-            label(r"we corrupted a linear function in $t$ places \\ and computed the exact rejection rate", font_size=20,
+            flush(r"we corrupted a linear function in $t$ places \\ and computed the exact rejection rate", font_size=20,
                   color=GREY_A),
             label('Bellare et al.: rejection $\\ge 3\\delta-6\\delta^2$; bound in the stated distance range', font_size=20, color=HEAD),
-            label(r"far from linear $\Rightarrow$ caught often: \\ the kind of robustness PCPs are built from",
+            flush(r"far from linear $\Rightarrow$ caught often: \\ the kind of robustness PCPs are built from",
                   font_size=20, color=NO),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.25).next_to(ax, RIGHT, buff=0.6).align_to(ax, UP)
         fit_right(notes)

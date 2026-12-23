@@ -127,7 +127,7 @@ class Witness(VoiceoverScene):
                   rf"{sub['towns without Cedar']['effect']:.1f}\%", font_size=20, color=BIRCH),
             label(r"the defence's best question: \ which towns does the average describe?", font_size=18,
                   color=DEF),
-            label(r"Staples, \ 1997: \ the FTC's model 8.6\%, \ the defence's 0.9\%: \\ two models, \ built "
+            flush(r"Staples, \ 1997: \ the FTC's model 8.6\%, \ the defence's 0.9\%: \\ two models, \ built "
                   r"differently", font_size=18, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.26).to_edge(RIGHT, buff=0.3)
         if side.width > 6.4:

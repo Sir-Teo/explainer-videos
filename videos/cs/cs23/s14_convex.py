@@ -51,15 +51,15 @@ class Convex(WatchScene):
         k_gd = next(i for i, e in enumerate(c["gd_err"]) if e < 1e-10)
         k_nt = next(i for i, e in enumerate(c["newton_err"]) if e < 1e-10)
         side = VGroup(
-            label('fixed 2D log-sum-exp; \\\\ analytic optimum $(-\\log2/2,0)$; \\ moderate local conditioning', font_size=20,
+            flush('fixed 2D log-sum-exp; \\\\ analytic optimum $(-\\log2/2,0)$; \\ moderate local conditioning', font_size=20,
                   color=GREY_A),
-            label(r"\textbf{gradient descent}: \ step downhill, \\ with a backtracking line search", font_size=21,
+            flush(r"\textbf{gradient descent}: \ step downhill, \\ with a backtracking line search", font_size=21,
                   color=NO),
             label(rf"this instance: \ {k_gd} steps to objective gap $<10^{{-10}}$; \ analytic reference", font_size=21, color=NO),
-            label(r"\textbf{Newton}: \ minimize the local quadratic model, \\ $x \leftarrow x - \nabla^2 f(x)^{-1} \nabla "
+            flush(r"\textbf{Newton}: \ minimize the local quadratic model, \\ $x \leftarrow x - \nabla^2 f(x)^{-1} \nabla "
                   r"f(x)$", font_size=21, color=YES),
             label(rf"this instance: \ {k_nt} steps; \ quadratic local convergence needs regularity", font_size=21, color=YES),
-            label(r"each Newton step costs a linear solve; \\ in high dimension, \ gradients win \ (\textit{AI, Built} 11)",
+            flush(r"each Newton step costs a linear solve; \\ in high dimension, \ gradients win \ (\textit{AI, Built} 11)",
                   font_size=20, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.26).to_edge(RIGHT, buff=0.35)
         if side.width > 5.6:

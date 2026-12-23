@@ -54,11 +54,11 @@ class Wild(WatchScene):
         aw = d["atomic_rw"]
         ai = d["atomic_inc"]
         notes = VGroup(
-            label(r"how: \ a \textbf{vector clock} per thread and per variable \\ tracks happens-before \ (Part 38); "
+            flush(r"how: \ a \textbf{vector clock} per thread and per variable \\ tracks happens-before \ (Part 38); "
                   r"\\ two accesses not ordered by it: \ a race", font_size=19, color=WHITE),
-            label(rf"make \texttt{{count}} atomic but keep \\ \texttt{{count = count + 1}}: \ no warning, \\ yet it "
+            flush(rf"make \texttt{{count}} atomic but keep \\ \texttt{{count = count + 1}}: \ no warning, \\ yet it "
                   rf"printed {num(int(aw['printed']))} of 2{{,}}000{{,}}000", font_size=19, color=NO),
-            label(rf"\texttt{{count += 1}} on the atomic: \\ {num(int(ai['printed']))}: \ correct", font_size=19,
+            flush(rf"\texttt{{count += 1}} on the atomic: \\ {num(int(ai['printed']))}: \ correct", font_size=19,
                   color=YES),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).next_to(rg, RIGHT, buff=0.5).align_to(rg, UP)
         lines = VGroup(

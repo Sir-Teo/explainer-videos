@@ -35,11 +35,11 @@ class Practice(VoiceoverScene):
         m = c["methods"]
         side = VGroup(
             label(r"how the official CPI allows for substitution", font_size=25, color=E.ACCENT),
-            label(rf"since {m['geometric_mean_since']}: \ geometric means \\ within each item stratum (apples with "
+            flush(rf"since {m['geometric_mean_since']}: \ geometric means \\ within each item stratum (apples with "
                   r"apples): \\ shares held fixed, \ as for Cobb--Douglas tastes", font_size=21),
-            label(rf"since {m['chained_published']}: \ the chained CPI, \ a T\"ornqvist index \\ with this month's "
+            flush(rf"since {m['chained_published']}: \ the chained CPI, \ a T\"ornqvist index \\ with this month's "
                   r"and last month's weights", font_size=21),
-            label(rf"on fifteen kinds of American spending, \\ 2000--2025: \ the fixed basket runs "
+            flush(rf"on fifteen kinds of American spending, \\ 2000--2025: \ the fixed basket runs "
                   rf"{100 * c['gap_per_year']:.2f} points \\ a year faster than the chained index", font_size=21,
                   color=HICKS),
             label(r"(substitution between broad groups only)", font_size=18, color=GREY_B),
@@ -92,11 +92,11 @@ class Practice(VoiceoverScene):
             bars.add(VGroup(r, t, nm))
         head2 = label(r"rice 10\% dearer:", font_size=24, color=COCO).next_to(ax, UP, buff=0.1)
         side = VGroup(
-            label(r"Deaton (1989), \ rice in Thailand: \\ who gains and who loses \\ from a price change, \ read "
+            flush(r"Deaton (1989), \ rice in Thailand: \\ who gains and who loses \\ from a price change, \ read "
                   r"from \\ budget shares alone", font_size=22),
-            label(r"Indonesia, 1997--98: \ the price of rice \\ rose almost 200\%, \ for households \\ spending "
+            flush(r"Indonesia, 1997--98: \ the price of rice \\ rose almost 200\%, \ for households \\ spending "
                   r"nearly 30\% of budgets on it", font_size=22, color=GIFF),
-            label(r"for changes that big, \\ substitution matters: \ chapter 8", font_size=20, color=GREY_A),
+            flush(r"for changes that big, \\ substitution matters: \ chapter 8", font_size=20, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.4).shift(DOWN * 0.9)
         tag = illustrative_tag(r"illustrative households; Indonesia: Friedman and Levinsohn (2002), via Jensen and "
                                r"Miller", corner=DR, font_size=12)

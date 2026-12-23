@@ -29,9 +29,9 @@ class Correct(VoiceoverScene):
                     color=PUB),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.4)
         rows = VGroup(
-            label(r"identified from replications: \\ the originals against their repeats", font_size=18,
+            flush(r"identified from replications: \\ the originals against their repeats", font_size=18,
                   color=TRUE),
-            label(r"or from a meta-study: \\ precise studies against imprecise ones", font_size=18, color=FIRST),
+            flush(r"or from a meta-study: \\ precise studies against imprecise ones", font_size=18, color=FIRST),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3)
         VGroup(eqs, rows).arrange(DOWN, aligned_edge=LEFT, buff=0.6).next_to(ax.ax, RIGHT, buff=0.6)
         if rows.get_right()[0] > 6.9 or eqs.get_right()[0] > 6.9:
@@ -80,7 +80,7 @@ class Correct(VoiceoverScene):
             legend_rows([(TRUE, f"the truth: {M['theta']:.3f}".replace("-", "{-}")),
                          (FAIL, f"the published average: {M['naive']:.3f}".replace("-", "{-}")),
                          (FIRST, f"Andrews and Kasy: {M['ak']['theta']:.3f}".replace("-", "{-}"))], font_size=15),
-            label(rf"insignificant results published \\ {100 * M['ak']['b_ns']:.0f}\% as often \ (truth "
+            flush(rf"insignificant results published \\ {100 * M['ak']['b_ns']:.0f}\% as often \ (truth "
                   rf"{100 * M['beta_ns']:.0f}\%)", font_size=15, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).next_to(ax.ax, RIGHT, buff=0.35)
         if key.get_right()[0] > 6.9:

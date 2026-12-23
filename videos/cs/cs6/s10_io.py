@@ -57,7 +57,7 @@ class Io(WatchScene):
         why = VGroup(
             label(r"no new instructions: \ \texttt{lw} and \texttt{sb} reach devices too", font_size=24, color=YES),
             label(r"the address decides who answers: \ memory, \ or a device", font_size=24, color=GREY_A),
-            label("DEC PDP-11 (1970): \\ memory-mapped device registers; \\\\ widely used in modern microcontrollers",
+            flush("DEC PDP-11 (1970): \\ memory-mapped device registers; \\\\ widely used in modern microcontrollers",
                   font_size=22, color=HIST),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.25).move_to(RIGHT * 2.3 + DOWN * 1.5)
         with self.voiceover(
@@ -122,11 +122,11 @@ class Io(WatchScene):
         code.move_to(UP * 1.2)
         pts = VGroup(
             label(r"the program asks the device, \ again and again: \ \textit{polling}", font_size=24, color=GREY_A),
-            label(r"fine for a tape that always has a byte ready; \\ wasteful for a keyboard that waits minutes for a "
+            flush(r"fine for a tape that always has a byte ready; \\ wasteful for a keyboard that waits minutes for a "
                   r"key", font_size=24, color=GREY_A),
             label(r"the alternative: \ the device interrupts the processor \ (chapter 13, \ Part 31)", font_size=24,
                   color=HEAD),
-            label("device accesses need the required visibility and ordering; \\ ordinary RAM caching is unsafe here", font_size=22,
+            flush("device accesses need the required visibility and ordering; \\ ordinary RAM caching is unsafe here", font_size=22,
                   color=GREY_B),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).move_to(DOWN * 1.2)
         with self.voiceover(

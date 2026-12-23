@@ -25,12 +25,12 @@ class Speed(VoiceoverScene):
         us = VGroup(*[dot(ax, y - 1975, v, DATA, 0.05) for y, v in zip(S["us_years"], S["us_top1"])
                       if y - 1975 <= 50])
         side = VGroup(
-            label(r"gold dots: \ America, \\ Piketty and Saez", font_size=18, color=DATA),
-            label(rf"grey: \ pure random growth, \\ volatility up; \ half the \\ change takes "
+            flush(r"gold dots: \ America, \\ Piketty and Saez", font_size=18, color=DATA),
+            flush(rf"grey: \ pure random growth, \\ volatility up; \ half the \\ change takes "
                   rf"{S['hl_pure']:.0f} years", font_size=18, color=PURE),
-            label(r"Gabaix, \ Lasry, \ Lions and \\ Moll (2016): \ the standard \\ model is far too slow",
+            flush(r"Gabaix, \ Lasry, \ Lions and \\ Moll (2016): \ the standard \\ model is far too slow",
                   font_size=17, color=GREY_A),
-            label(rf"red: \ a few high-growth \\ types grow faster; \\ half the change in "
+            flush(rf"red: \ a few high-growth \\ types grow faster; \\ half the change in "
                   rf"{S['hl_types']:.0f} years", font_size=18, color=TYPES),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).to_edge(RIGHT, buff=0.3)
         tag = island_tag(corner=DR, font_size=14)

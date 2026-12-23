@@ -67,9 +67,9 @@ class History(VoiceoverScene):
         fo = seg(ax, 0, np.polyval(M["fit_out"], 0), h, np.polyval(M["fit_out"], h), CONTROL, 3.2)
         side = VGroup(
             label(rf"the Island: \ {TRUTH['mita']['n']:,} districts".replace(",", "{,}"), font_size=18, color=WHITE),
-            label(r"dots: \ averages in \\ 10 km bins", font_size=18, color=GREY_A),
-            label(rf"lines: \ local linear fits \\ within {h:.0f} km", font_size=18, color=E.ACCENT),
-            label(rf"the jump: \ {M['jump']:+.3f} \\ (planted {M['effect']:+.2f})".replace("-", "{-}"), font_size=19,
+            flush(r"dots: \ averages in \\ 10 km bins", font_size=18, color=GREY_A),
+            flush(rf"lines: \ local linear fits \\ within {h:.0f} km", font_size=18, color=E.ACCENT),
+            flush(rf"the jump: \ {M['jump']:+.3f} \\ (planted {M['effect']:+.2f})".replace("-", "{-}"), font_size=19,
                   color=LOSS),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.3)
         tag = island_tag(corner=DR, font_size=14)

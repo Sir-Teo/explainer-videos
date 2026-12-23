@@ -29,14 +29,14 @@ class Revealed(VoiceoverScene):
                     label(r"week 3", font_size=19, color=cols[2]).next_to(dots[1], DR, buff=0.05))
         rows = VGroup(
             label(r"week 1: \ fish \$4, coconuts \$3: \ he chose 3 fish, 8 coconuts", font_size=22, color=cols[0]),
-            label(r"week 3's bundle (4, 6) cost only \$34 at week 1's prices: \\ affordable, \ and not chosen",
+            flush(r"week 3's bundle (4, 6) cost only \$34 at week 1's prices: \\ affordable, \ and not chosen",
                   font_size=21),
             label(r"week 3: \ fish \$6, coconuts \$2: \ he chose 4 fish, 6 coconuts", font_size=22, color=cols[2]),
-            label(r"week 1's bundle (3, 8) cost only \$34 at week 3's prices: \\ affordable, \ and not chosen",
+            flush(r"week 1's bundle (3, 8) cost only \$34 at week 3's prices: \\ affordable, \ and not chosen",
                   font_size=21),
-            label(r"each was chosen when the other was cheaper: \\ the weak axiom of revealed preference fails",
+            flush(r"each was chosen when the other was cheaper: \\ the weak axiom of revealed preference fails",
                   font_size=23, color=VIOL),
-            label(rf"shrink week 1's budget to {100 * r['ccei']:.1f}\% \ (\$34 of \$36) \ and the clash goes: \\ "
+            flush(rf"shrink week 1's budget to {100 * r['ccei']:.1f}\% \ (\$34 of \$36) \ and the clash goes: \\ "
                   rf"at worst, \ {100 * (1 - r['ccei']):.1f}\% of a week's money was wasted", font_size=21,
                   color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.26).to_edge(RIGHT, buff=0.35)
@@ -81,12 +81,12 @@ class Revealed(VoiceoverScene):
                      Arrow(pos[1], pos[2], buff=0.5, color=GREY_B, stroke_width=3),
                      Arrow(pos[2], pos[0], buff=0.5, color=VIOL, stroke_width=3))
         rows = VGroup(
-            label(r"Samuelson (1938), WARP: \ no two choices \\ that each reveal the other worse", font_size=23),
-            label(r"Houthakker (1950), SARP: \ no chains either: \\ $x_1$ over $x_2$, $x_2$ over $x_3$, \ then "
+            flush(r"Samuelson (1938), WARP: \ no two choices \\ that each reveal the other worse", font_size=23),
+            flush(r"Houthakker (1950), SARP: \ no chains either: \\ $x_1$ over $x_2$, $x_2$ over $x_3$, \ then "
                   r"$x_3$ over $x_1$", font_size=23, color=E.ACCENT),
-            label(r"GARP (Afriat 1967; named by Varian 1982): \\ the same, \ allowing ties, \ so flat stretches "
+            flush(r"GARP (Afriat 1967; named by Varian 1982): \\ the same, \ allowing ties, \ so flat stretches "
                   r"\\ of indifference are no crime", font_size=23, color=PASS),
-            label(r"one comparison is easy; \ the chains make it a graph \\ problem: \ Warshall's algorithm finds "
+            flush(r"one comparison is easy; \ the chains make it a graph \\ problem: \ Warshall's algorithm finds "
                   r"them all", font_size=21, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.45)
         tag = published_tag(r"Samuelson (1938); Houthakker, Economica 17 (1950); Afriat, IER 8 (1967); Varian, "
@@ -175,13 +175,13 @@ class Revealed(VoiceoverScene):
             [a.c2p(x, y) for x, y in zip(xs, np.array(ys)) if np.isfinite(y) and y <= 13])
             for ys in af["curves"].values()])
         eqs = VGroup(
-            label(r"Afriat (1967): \ the choices satisfy GARP \\ if and only if numbers $U_i$, $\lambda_i > 0$ "
+            flush(r"Afriat (1967): \ the choices satisfy GARP \\ if and only if numbers $U_i$, $\lambda_i > 0$ "
                   r"exist with", font_size=22, color=E.ACCENT),
             MathTex(r"U_j \le U_i + \lambda_i\, p_i\cdot(x_j - x_i)\quad \text{for all } i, j", font_size=32),
             label(r"a linear programme: \ $11 \times 10$ inequalities", font_size=21, color=GREY_A),
             MathTex(r"u(x) = \min_i \big[\,U_i + \lambda_i\, p_i\cdot(x - x_i)\,\big]", font_size=32, color=IC),
-            label(r"concave, increasing, and on every budget \\ it is maximized at the bundle chosen", font_size=21),
-            label(r"a test that runs on a receipt: \\ consistent choices are exactly utility maximization",
+            flush(r"concave, increasing, and on every budget \\ it is maximized at the bundle chosen", font_size=21),
+            flush(r"a test that runs on a receipt: \\ consistent choices are exactly utility maximization",
                   font_size=23, color=PASS),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.28).to_edge(RIGHT, buff=0.35)
         with self.voiceover(

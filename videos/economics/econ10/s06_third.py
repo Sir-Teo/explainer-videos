@@ -35,9 +35,9 @@ class ThirdDegree(VoiceoverScene):
             label(r"students: \ $Q = 60 - 10p$, \ none pay more than \$6", font_size=22, color=STUD),
             label(r"townsfolk: \ $Q = 100 - 5p$", font_size=22, color=TOWN),
             label(rf"one fare for all: \ \${u['p']:.2f}, \ and no student crosses", font_size=22, color=GREY_A),
-            label(rf"a student fare of \${d['p'][0]:.2f} \ (shown a card), \\ and \${d['p'][1]:.2f} for the town",
+            flush(rf"a student fare of \${d['p'][0]:.2f} \ (shown a card), \\ and \${d['p'][1]:.2f} for the town",
                   font_size=22, color=STUD),
-            label(r"the lower price goes to the more elastic group: \\ the inverse-elasticity rule, \ market by "
+            flush(r"the lower price goes to the more elastic group: \\ the inverse-elasticity rule, \ market by "
                   r"market", font_size=21, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.45)
         tag = island_tag(corner=DR, font_size=15)

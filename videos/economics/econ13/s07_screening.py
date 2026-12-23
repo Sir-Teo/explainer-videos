@@ -32,14 +32,14 @@ class Screening(VoiceoverScene):
         H = Dot(a.c2p(s["x_high"], s["prem_high"]), radius=0.1, color=CARELESS)
         Lc = Dot(a.c2p(s["x_low"], s["prem_low"]), radius=0.1, color=CAREFUL)
         side = VGroup(
-            label(rf"boat owners with \${s['W']:.0f}; \ a storm costs \${s['d']:.0f}; \\ careful ones lose with chance "
+            flush(rf"boat owners with \${s['W']:.0f}; \ a storm costs \${s['d']:.0f}; \\ careful ones lose with chance "
                   rf"{s['p_low']:.1f}, \ careless ones {s['p_high']:.1f}", font_size=20),
-            label(r"Michael Rothschild and Joseph Stiglitz (1976): \\ insurers compete by offering a menu", font_size=20),
-            label(rf"full cover at the careless price: \\ \${s['x_high']:.0f} of cover for \${s['prem_high']:.0f}",
+            flush(r"Michael Rothschild and Joseph Stiglitz (1976): \\ insurers compete by offering a menu", font_size=20),
+            flush(rf"full cover at the careless price: \\ \${s['x_high']:.0f} of cover for \${s['prem_high']:.0f}",
                   font_size=21, color=CARELESS),
-            label(rf"or a little cover at the careful price: \\ \${s['x_low']:.2f} for \${s['prem_low']:.2f}, \ no more, "
+            flush(rf"or a little cover at the careful price: \\ \${s['x_low']:.2f} for \${s['prem_low']:.2f}, \ no more, "
                   r"\\ or the careless would take it too", font_size=21, color=CAREFUL),
-            label(r"each picks its own: \ the menu sorts them, \\ and the careful pay by going nearly uninsured",
+            flush(r"each picks its own: \ the menu sorts them, \\ and the careful pay by going nearly uninsured",
                   font_size=21, color=EQ),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.26).to_edge(RIGHT, buff=0.3)
         tag = published_tag(r"Rothschild and Stiglitz, QJE 90(4) (1976); \ the numbers: \ Agora", corner=DR,

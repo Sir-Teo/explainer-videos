@@ -33,9 +33,9 @@ class Chains(VoiceoverScene):
             label(r"suppliers of hit firms \ (upstream)", font_size=16, color=BANK).next_to(ax.ax.c2p(5, 0), DOWN,
                                                                                             buff=0.55))
         side = VGroup(
-            label(rf"{100 * Q['hit_share']:.0f}\% of firms hit, \\ each losing {100 * (1 - Q['capacity']):.0f}\% "
+            flush(rf"{100 * Q['hit_share']:.0f}\% of firms hit, \\ each losing {100 * (1 - Q['capacity']):.0f}\% "
                   r"of output", font_size=19, color=SHOCK),
-            label(rf"losses from the hit firms alone: \\ {100 * Q['direct_only']:.1f}\% of all sales", font_size=19,
+            flush(rf"losses from the hit firms alone: \\ {100 * Q['direct_only']:.1f}\% of all sales", font_size=19,
                   color=GREY_A),
             label(rf"with the links: \ {100 * Q['total_loss']:.1f}\%", font_size=19, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.35)
@@ -80,12 +80,12 @@ class Chains(VoiceoverScene):
         vl = VGroup(*[label(f"{v:.1f}", font_size=15, color=c).next_to(x, UP, buff=0.06)
                       for v, c, x in zip(vals, cols, b)])
         side = VGroup(
-            label(r"specific: \ made to the buyer's design, \\ no other supplier for months", font_size=19,
+            flush(r"specific: \ made to the buyer's design, \\ no other supplier for months", font_size=19,
                   color=SHOCK),
             label(r"generic: \ bought elsewhere within weeks", font_size=19, color=LINK),
-            label(rf"the Island's total loss: \ {100 * Q['total_loss']:.1f}\% as it is, \\ "
+            flush(rf"the Island's total loss: \ {100 * Q['total_loss']:.1f}\% as it is, \\ "
                   rf"{100 * G['total_loss']:.1f}\% if every input could be replaced", font_size=19, color=E.ACCENT),
-            label(rf"easier substitution between inputs \\ (Cobb-Douglas): \ {100 * cd['total_loss']:.1f}\%",
+            flush(rf"easier substitution between inputs \\ (Cobb-Douglas): \ {100 * cd['total_loss']:.1f}\%",
                   font_size=19, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.4)
         tag = island_tag(r"the Island: \ 40\% of links specific \ (planted); \ agora.network.quake", corner=DL,

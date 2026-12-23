@@ -95,11 +95,11 @@ class Critics(VoiceoverScene):
                                      color=WHITE).next_to(r, UP, buff=0.05),
                             label(nm, font_size=15, color=col).next_to(ax.ax.c2p(i, 0), DOWN, buff=0.15)))
         side = VGroup(
-            label(r"Sweden: \ people \\ asked to give blood", font_size=17, color=WHITE),
-            label(r"a payment of about \\ \$7 cut women's \\ giving; \ men's \\ did not change", font_size=17,
+            flush(r"Sweden: \ people \\ asked to give blood", font_size=17, color=WHITE),
+            flush(r"a payment of about \\ \$7 cut women's \\ giving; \ men's \\ did not change", font_size=17,
                   color=LOSS),
-            label(r"allowing the money to \\ go to charity undid \\ the fall", font_size=17, color=GAIN),
-            label(r"Titmuss's fear, \\ in part confirmed", font_size=17, color=E.ACCENT),
+            flush(r"allowing the money to \\ go to charity undid \\ the fall", font_size=17, color=GAIN),
+            flush(r"Titmuss's fear, \\ in part confirmed", font_size=17, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.3)
         tag = published_tag(r"Mellström and Johannesson, \ JEEA (2008); \ Titmuss (1970)", corner=DR, font_size=11)
         with self.voiceover(

@@ -24,12 +24,12 @@ class Frontier(VoiceoverScene):
         ff = path(ax, F["ff_t"], F["ff"], RATE, 3.5, smooth=False)
         target = seg(ax, 2019, 2, 2027, 2, CB, 1.6, dashed=True)
         side = VGroup(
-            label(rf"red: \ consumer prices over 12 months, \\ peaking at {F['cpi_peak']:.1f}\% in "
+            flush(rf"red: \ consumer prices over 12 months, \\ peaking at {F['cpi_peak']:.1f}\% in "
                   rf"{F['cpi_peak_date'][:4]}", font_size=18, color=INFL),
-            label(rf"pink: \ the funds rate's ceiling, \\ zero to {F['ff_peak']:.1f}\% in sixteen months", font_size=18,
+            flush(rf"pink: \ the funds rate's ceiling, \\ zero to {F['ff_peak']:.1f}\% in sixteen months", font_size=18,
                   color=RATE),
-            label(r"late: \ the rate began to rise \\ a year after inflation did", font_size=18, color=HOLD),
-            label(r"inflation came down \\ without the recession \\ many forecast", font_size=18, color=OUTPUT),
+            flush(r"late: \ the rate began to rise \\ a year after inflation did", font_size=18, color=HOLD),
+            flush(r"inflation came down \\ without the recession \\ many forecast", font_size=18, color=OUTPUT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.34).to_edge(RIGHT, buff=0.3)
         tag = data_tag(r"BLS CPI and the Federal Reserve's target range, \ via FRED", corner=DR, font_size=12)
         with self.voiceover(

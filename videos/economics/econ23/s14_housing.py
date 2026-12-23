@@ -46,10 +46,10 @@ class Housing(VoiceoverScene):
         line_ = path(ax, h["t"], h["ratio"], color=HOUSE, width=4, smooth=False)
         one = seg(ax, 1987, 1.0, 2027, 1.0, color=GREY_B, width=2, dashed=True)
         side = VGroup(
-            label(rf"peak: \ {h['peak']:.2f} \\ ({h['peak_when'][:7]})", font_size=20, color=HOUSE),
-            label(rf"trough: \ {h['trough']:.2f} \\ ({h['trough_when'][:7]})", font_size=20, color=RISK),
-            label(rf"latest: \ {h['last']:.2f} \\ ({h['last_when'][:7]})", font_size=20, color=HOUSE),
-            label(r"the 2000s boom rode on \\ low rates and expected \\ gains; \ the bust took \\ banks with it "
+            flush(rf"peak: \ {h['peak']:.2f} \\ ({h['peak_when'][:7]})", font_size=20, color=HOUSE),
+            flush(rf"trough: \ {h['trough']:.2f} \\ ({h['trough_when'][:7]})", font_size=20, color=RISK),
+            flush(rf"latest: \ {h['last']:.2f} \\ ({h['last_when'][:7]})", font_size=20, color=HOUSE),
+            flush(r"the 2000s boom rode on \\ low rates and expected \\ gains; \ the bust took \\ banks with it "
                   r"\ (Part 33)", font_size=18, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.35)
         tag = data_tag(rf"S\&P CoreLogic Case-Shiller U.S. National Home Price Index; \ BLS, \ CPI rent of primary "

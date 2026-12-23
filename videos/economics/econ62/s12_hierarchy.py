@@ -77,13 +77,13 @@ class Hierarchy(VoiceoverScene):
         spans1 = (at[(hs[0], c0)]["span"], at[(hs[-1], c0)]["span"])
         spans2 = (at[(h0, cs[0])]["span"], at[(h0, cs[-1])]["span"])
         side = VGroup(
-            label(r"communication technology \\ (email, \ networks): \ asking is cheap, \\ so workers know less and "
+            flush(r"communication technology \\ (email, \ networks): \ asking is cheap, \\ so workers know less and "
                   r"pass more up: \\ decisions centralize", font_size=18, color=COST),
             label(rf"span: \ {spans1[0]:.0f} $\to$ {spans1[1]:.0f} workers per manager", font_size=17, color=COST),
-            label(r"information technology \\ (databases, \ design software): \\ knowing is cheap, \ so workers "
+            flush(r"information technology \\ (databases, \ design software): \\ knowing is cheap, \ so workers "
                   r"solve more: \\ decisions decentralize", font_size=18, color=GAIN),
             label(rf"span: \ {spans2[0]:.0f} $\to$ {spans2[1]:.0f}", font_size=17, color=GAIN),
-            label(r"found in American and European firms \\ (Bloom, \ Garicano, \ Sadun and Van Reenen)",
+            flush(r"found in American and European firms \\ (Bloom, \ Garicano, \ Sadun and Van Reenen)",
                   font_size=17, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.28).to_edge(RIGHT, buff=0.35)
         if side.width > 4.6:

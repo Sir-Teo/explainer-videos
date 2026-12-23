@@ -58,12 +58,12 @@ class Reputation(VoiceoverScene):
         thr = path(ax, ks, [r["threshold"] for r in rows], GREY_B, 2.0, smooth=False)
         enter = VGroup(*[dot(ax, x, r["enter"], ERR, 0.07) for x, r in zip(ks, rows)])
         side = VGroup(
-            label(rf"a {100 * C['delta']:.0f}\% chance the store is \\ the kind that always fights", font_size=19,
+            flush(rf"a {100 * C['delta']:.0f}\% chance the store is \\ the kind that always fights", font_size=19,
                   color=WHITE),
             label(r"purple: \ the store's reputation", font_size=19, color=BELIEF),
-            label(r"grey: \ the reputation that \\ deters entry", font_size=19, color=GREY_B),
+            flush(r"grey: \ the reputation that \\ deters entry", font_size=19, color=GREY_B),
             label(r"red: \ the chance of entry", font_size=19, color=ERR),
-            label(rf"entry only in the last {C['k_star']} towns; \\ before that, \ an ordinary store \\ fights to look "
+            flush(rf"entry only in the last {C['k_star']} towns; \\ before that, \ an ordinary store \\ fights to look "
                   r"tough", font_size=20, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.3)
         tag = published_tag(r"Kreps and Wilson; \ Milgrom and Roberts, \ JET 27(2) (1982)", corner=DR, font_size=12)

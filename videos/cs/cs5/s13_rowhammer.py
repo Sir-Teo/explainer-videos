@@ -51,10 +51,10 @@ class Rowhammer(WatchScene):
             ",", "{,}"), font_size=26, color=HEAD).next_to(g, DOWN, buff=0.45).align_to(g, LEFT))
         weak = rng.choice(ncols, 3, replace=False)
         side = VGroup(
-            label(r"open row A, \ open row B, \\ again and again", font_size=24, color=GREY_A),
-            label(r"each activation disturbs the neighbouring row \\ and drains a little of its charge", font_size=24,
+            flush(r"open row A, \ open row B, \\ again and again", font_size=24, color=GREY_A),
+            flush(r"each activation disturbs the neighbouring row \\ and drains a little of its charge", font_size=24,
                   color=GREY_A),
-            label(r"110 of 129 DDR3 modules tested \\ flipped bits; \ as few as \\ 139{,}000 activations sufficed",
+            flush(r"110 of 129 DDR3 modules tested \\ flipped bits; \ as few as \\ 139{,}000 activations sufficed",
                   font_size=24, color=NO),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35)
         side.next_to(tags, RIGHT, buff=0.45).align_to(g, UP)

@@ -49,11 +49,11 @@ class InsOuts(VoiceoverScene):
         fl = path(a1, f["t"], f["f"], color=MATCH, width=3, smooth=False)
         sl = path(a2, f["t"], f["s"], color=SEP, width=3, smooth=False)
         side = VGroup(
-            label(rf"job finding: \ average {100 * f['mean_f']:.0f}\% \\ a month; \ it collapses \\ in every "
+            flush(rf"job finding: \ average {100 * f['mean_f']:.0f}\% \\ a month; \ it collapses \\ in every "
                   r"recession", font_size=20, color=MATCH),
-            label(rf"separation: \ average {100 * f['mean_s']:.1f}\%; \\ it jumps at the start \\ of recessions, "
+            flush(rf"separation: \ average {100 * f['mean_s']:.1f}\%; \\ it jumps at the start \\ of recessions, "
                   r"\ briefly", font_size=20, color=SEP),
-            label(r"2020: \ a month of \\ separations like no other", font_size=19, color=HOLD),
+            flush(r"2020: \ a month of \\ separations like no other", font_size=19, color=HOLD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.55).to_edge(RIGHT, buff=0.35)
         tag = data_tag(r"BLS, \ CPS: \ unemployed, \ unemployed under 5 weeks, \ labour force, \ via FRED; \ "
                        r"quarterly averages", corner=DR, font_size=12)
@@ -86,9 +86,9 @@ class InsOuts(VoiceoverScene):
         only_s = path(ax, f["t"], f["only_s"], color=SEP, width=3, smooth=False, yr=(0, 0.2))
         side = VGroup(
             label(r"from both rates", font_size=21, color=WHITE),
-            label(r"only job finding moves \\ (separation at its average)", font_size=20, color=MATCH),
+            flush(r"only job finding moves \\ (separation at its average)", font_size=20, color=MATCH),
             label(r"only separation moves", font_size=20, color=SEP),
-            label(rf"job finding: \ {100 * f['share_f']:.0f}\% \ of the variance; \\ separation: \ "
+            flush(rf"job finding: \ {100 * f['share_f']:.0f}\% \ of the variance; \\ separation: \ "
                   rf"{100 * f['share_s']:.0f}\%", font_size=23, color=E.ACCENT),
             label(rf"since 1987: \ {100 * f['share_f_87']:.0f}\% \ and {100 * f['share_s_87']:.0f}\%", font_size=19,
                   color=GREY_A),

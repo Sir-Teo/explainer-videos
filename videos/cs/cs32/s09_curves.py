@@ -51,14 +51,14 @@ class Curves(WatchScene):
         o, lr, ff = d["job"]["opt"], d["job"]["lru"], d["job"]["fifo"]
         i8 = sz.index(8)
         notes = VGroup(
-            label(rf"the Job on {d['job_bytes']:,} bytes".replace(",", "{,}") + rf": \\ {refs} references to "
+            flush(rf"the Job on {d['job_bytes']:,} bytes".replace(",", "{,}") + rf": \\ {refs} references to "
                   rf"{d['job_pages']} pages", font_size=20, color=WHITE),
-            label(rf"with 8 frames: \ OPT {o[i8]:,}, \\ LRU {lr[i8]:,}, \ FIFO {ff[i8]:,}".replace(",", "{,}"),
+            flush(rf"with 8 frames: \ OPT {o[i8]:,}, \\ LRU {lr[i8]:,}, \ FIFO {ff[i8]:,}".replace(",", "{,}"),
                   font_size=20, color=GREY_A),
-            label(r"LRU sits between OPT and FIFO; \\ CLOCK close behind LRU", font_size=20, color=DATA),
-            label(r"LRU's whole curve from one pass: \\ stack distances \ (Mattson et al., 1970)", font_size=20,
+            flush(r"LRU sits between OPT and FIFO; \\ CLOCK close behind LRU", font_size=20, color=DATA),
+            flush(r"LRU's whole curve from one pass: \\ stack distances \ (Mattson et al., 1970)", font_size=20,
                   color=YES),
-            label(r"by 40 frames every page fits: \\ only the 39 first touches", font_size=20, color=GREY_A),
+            flush(r"by 40 frames every page fits: \\ only the 39 first touches", font_size=20, color=GREY_A),
         ).arrange(DOWN, buff=0.22, aligned_edge=LEFT).next_to(ax, RIGHT, buff=0.5).align_to(ax, UP)
         fit_right(notes)
         with self.voiceover(
@@ -168,12 +168,12 @@ class Curves(WatchScene):
         s = d["scan"]
         i32 = sz.index(32)
         notes = VGroup(
-            label(r"a trace like a database's: \\ 20 hot pages, \ and a 60-page scan, \ repeated", font_size=20,
+            flush(r"a trace like a database's: \\ 20 hot pages, \ and a 60-page scan, \ repeated", font_size=20,
                   color=WHITE),
-            label(rf"with 32 frames: \ LRU {s['lru'][i32]:,}, \ ARC {s['arc'][i32]:,}, \\ LIRS {s['lirs'][i32]:,}, "
+            flush(rf"with 32 frames: \ LRU {s['lru'][i32]:,}, \ ARC {s['arc'][i32]:,}, \\ LIRS {s['lirs'][i32]:,}, "
                   rf"\ OPT {s['opt'][i32]:,}".replace(",", "{,}"), font_size=20, color=GREY_A),
-            label(r"each scan pushes the hot pages out of LRU \\ before they are used again", font_size=20, color=NO),
-            label(r"ARC \ (Megiddo and Modha, 2003) \\ balances recency against frequency; \\ LIRS \ (Jiang and Zhang, "
+            flush(r"each scan pushes the hot pages out of LRU \\ before they are used again", font_size=20, color=NO),
+            flush(r"ARC \ (Megiddo and Modha, 2003) \\ balances recency against frequency; \\ LIRS \ (Jiang and Zhang, "
                   r"2002) \\ ranks pages by reuse distance", font_size=20, color=HEAD),
         ).arrange(DOWN, buff=0.22, aligned_edge=LEFT).next_to(ax, RIGHT, buff=0.5).align_to(ax, UP)
         fit_right(notes)
@@ -254,14 +254,14 @@ class Curves(WatchScene):
         cv = curve(ax, [r["n"] for r in th], [r["util"] for r in th], NO)
         best = max(th, key=lambda r: r["util"])
         notes = VGroup(
-            label(r"each process: \ a working set of 20 pages, \\ and some ordinary waits for I/O", font_size=20,
+            flush(r"each process: \ a working set of 20 pages, \\ and some ordinary waits for I/O", font_size=20,
                   color=WHITE),
-            label(rf"more processes overlap the waits: \\ {best['util'] * 100:.0f}\% busy at {best['n']}", font_size=20,
+            flush(rf"more processes overlap the waits: \\ {best['util'] * 100:.0f}\% busy at {best['n']}", font_size=20,
                   color=YES),
-            label(r"past 64 / 20, \ the working sets no longer fit: \\ every process faults, \ and waits for the disk",
+            flush(r"past 64 / 20, \ the working sets no longer fit: \\ every process faults, \ and waits for the disk",
                   font_size=20, color=NO),
-            label(r"at 8, \ the processor is idle: \\ the machine is all disk", font_size=20, color=NO),
-            label(r"the cure: \ swap whole processes out, \\ or kill one \ (Linux's out-of-memory killer)",
+            flush(r"at 8, \ the processor is idle: \\ the machine is all disk", font_size=20, color=NO),
+            flush(r"the cure: \ swap whole processes out, \\ or kill one \ (Linux's out-of-memory killer)",
                   font_size=20, color=HEAD),
         ).arrange(DOWN, buff=0.22, aligned_edge=LEFT).next_to(ax, RIGHT, buff=0.5).align_to(ax, UP)
         fit_right(notes)

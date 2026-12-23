@@ -31,15 +31,15 @@ class PassThrough(VoiceoverScene):
         cl = label(rf"constant elasticity, \ $\varepsilon = {p['eps']:.0f}$", font_size=17, color=CES).next_to(
             a.c2p(2.3, 3.5), LEFT, buff=0.05)
         side = VGroup(
-            label(r"pass-through: \ how much the price moves \\ per dollar of cost", font_size=22),
+            flush(r"pass-through: \ how much the price moves \\ per dollar of cost", font_size=22),
             MathTex(r"\rho = \frac{dp}{dc}", font_size=40, color=E.ACCENT),
-            label(rf"straight-line demand: \ $\rho = {p['rho_lin']:.1f}$, \\ the firm absorbs half", font_size=22,
+            flush(rf"straight-line demand: \ $\rho = {p['rho_lin']:.1f}$, \\ the firm absorbs half", font_size=22,
                   color=LIN),
-            label(rf"constant elasticity: \ $p = \frac{{\varepsilon}}{{\varepsilon - 1}}\,c$, \ $\rho = "
+            flush(rf"constant elasticity: \ $p = \frac{{\varepsilon}}{{\varepsilon - 1}}\,c$, \ $\rho = "
                   rf"{p['rho_ce']:.1f}$, \\ more than the cost rise", font_size=22, color=CES),
-            label(r"the shape of demand decides: \\ how fast elasticity changes along it", font_size=22,
+            flush(r"the shape of demand decides: \\ how fast elasticity changes along it", font_size=22,
                   color=E.ACCENT),
-            label(r"in a competitive market: \ the tax-incidence \\ rule of Part 2, \ by supply and demand",
+            flush(r"in a competitive market: \ the tax-incidence \\ rule of Part 2, \ by supply and demand",
                   font_size=20, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.26).to_edge(RIGHT, buff=0.4)
         tag = agora_tag(corner=DR, font_size=15)
@@ -137,13 +137,13 @@ class PassThrough(VoiceoverScene):
                                color=BEAN)).arrange(RIGHT, buff=0.12)
         sl.move_to(a.c2p(-0.4, 0.665), aligned_edge=LEFT)
         side = VGroup(
-            label(r"regress the quarterly change in the log shelf price \\ on this quarter's and six earlier "
+            flush(r"regress the quarterly change in the log shelf price \\ on this quarter's and six earlier "
                   r"quarters' changes \\ in the log bean price", font_size=20),
             label(rf"in the first quarter: \ {p['elasticity_first']:.2f}", font_size=22, color=SHELF),
             label(rf"after six quarters: \ {p['elasticity']:.2f}", font_size=22, color=SHELF),
-            label(r"a 10\% rise in beans: \ about 1.5\% on the shelf at once, \\ about 5.5\% after a year and a half",
+            flush(r"a 10\% rise in beans: \ about 1.5\% on the shelf at once, \\ about 5.5\% after a year and a half",
                   font_size=21, color=E.ACCENT),
-            label(rf"in dollars: \ \${p['dollars']:.2f} on the shelf per \$1 a pound of beans, \\ "
+            flush(rf"in dollars: \ \${p['dollars']:.2f} on the shelf per \$1 a pound of beans, \\ "
                   r"and a pound of roast coffee takes about 1.19 pounds of beans", font_size=20, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.28).to_edge(RIGHT, buff=0.4)
         tag = data_tag(r"FRED (BLS): APU0000717311; Pink Sheet; quarterly, 1980--2026 (computed)", corner=DR,
@@ -189,11 +189,11 @@ class PassThrough(VoiceoverScene):
             g[2].next_to(g[1], RIGHT, buff=0.15)
         steps.arrange(DOWN, aligned_edge=LEFT, buff=0.5).to_edge(LEFT, buff=0.8)
         side = VGroup(
-            label(r"Nakamura and Zerom (2010): \\ a model of the coffee industry, \\ brand by brand", font_size=22),
-            label(rf"local costs cut long-run pass-through \\ by {100 * lc:.0f}\%", font_size=22, color=GREY_B),
-            label(rf"markups adjusting cut it \\ by a further {100 * mk:.0f}\%", font_size=22, color=SHELF),
-            label(r"small menu costs \\ explain the delay, \ not the size", font_size=22, color=GREY_A),
-            label(r"incomplete in percent, \\ near complete in dollars: \\ say which you mean", font_size=22,
+            flush(r"Nakamura and Zerom (2010): \\ a model of the coffee industry, \\ brand by brand", font_size=22),
+            flush(rf"local costs cut long-run pass-through \\ by {100 * lc:.0f}\%", font_size=22, color=GREY_B),
+            flush(rf"markups adjusting cut it \\ by a further {100 * mk:.0f}\%", font_size=22, color=SHELF),
+            flush(r"small menu costs \\ explain the delay, \ not the size", font_size=22, color=GREY_A),
+            flush(r"incomplete in percent, \\ near complete in dollars: \\ say which you mean", font_size=22,
                   color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.5)
         tag = published_tag(r"Nakamura and Zerom, REStud 77(3) (2010), abstract", corner=DR, font_size=14)

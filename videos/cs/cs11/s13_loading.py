@@ -64,7 +64,7 @@ class Loading(WatchScene):
         side = VGroup(
             label(r"each region has its own permissions:", font_size=19, color=GREY_A),
             label(r"code can run but not be written", font_size=19, color=DATA),
-            label(r"data and stack can be written \\ but not run \ (chapter 14)", font_size=19, color=NO),
+            flush(r"data and stack can be written \\ but not run \ (chapter 14)", font_size=19, color=NO),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.2).to_edge(RIGHT, buff=0.4)
         with self.voiceover("This is a schematic built from one Linux process's proc self maps snapshot. <bookmark mark='a'/> It orders selected mappings by virtual address: executable segments, a brk heap region, libraries and stack. Large allocations can use other mappings, and the layout is neither universal nor drawn to scale. Mapping virtual space does not mean every byte occupies physical RAM. <bookmark mark='b'/> The actual snapshot records permissions per mapping. In this build the code is executable and not writable; ordinary data and stack are writable and not executable. The schematic groups library mappings for readability, although those mappings have different permissions. Part 32 connects virtual mappings to physical pages.") as vo:
             self.play(FadeIn(head), run_time=0.5)
@@ -135,10 +135,10 @@ class Loading(WatchScene):
         arrows = VGroup(CurvedArrow(stack[3].get_right(), stack[0].get_right(), angle=0.8, color=DATA),
                         CurvedArrow(stack[4].get_right(), stack[1].get_right(), angle=0.8, color=DATA))
         pts = VGroup(
-            label("simplified argument-only initial stack; \\\\ Linux also has environment pointers and an auxiliary vector", font_size=20, color=GREY_A),
-            label(r"\texttt{\_start} \ (not \texttt{main}) \ runs first: \\ it finds them and calls "
+            flush("simplified argument-only initial stack; \\\\ Linux also has environment pointers and an auxiliary vector", font_size=20, color=GREY_A),
+            flush(r"\texttt{\_start} \ (not \texttt{main}) \ runs first: \\ it finds them and calls "
                   r"\texttt{main(argc, argv)}", font_size=20, color=FUNC),
-            label("Pebble implements this argument-only layout: \\\\ \\texttt{a0} = argc, \\texttt{a1} = argv", font_size=20,
+            flush("Pebble implements this argument-only layout: \\\\ \\texttt{a0} = argc, \\texttt{a1} = argv", font_size=20,
                   color=YES),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.5)
         with self.voiceover(

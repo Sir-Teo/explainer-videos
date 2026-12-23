@@ -109,9 +109,9 @@ class Fit(VoiceoverScene):
             label(r"bars: \ the Solow residual's growth", font_size=19, color=PROD),
             label(r"line: \ output's growth", font_size=19, color=OUTPUT),
             label(rf"their cycles: \ correlation {S['corr']:.2f}", font_size=19, color=E.ACCENT),
-            label(rf"{S['negative_years']} years of \emph{{negative}} technology; \\ the worst: \ "
+            flush(rf"{S['negative_years']} years of \emph{{negative}} technology; \\ the worst: \ "
                   + r", \ ".join(str(w) for w in sorted(S["worst"])), font_size=19, color=TECH),
-            label(rf"1982: \ {S['y1982']:.1f}\%. \ Did America \\ forget how to make things?", font_size=19,
+            flush(rf"1982: \ {S['y1982']:.1f}\%. \ Did America \\ forget how to make things?", font_size=19,
                   color=HOLD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.3)
         tag = data_tag(r"Penn World Table 11.0, \ United States: \ GDP, \ capital, \ employment, \ hours, \ labour "

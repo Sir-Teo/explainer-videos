@@ -58,10 +58,10 @@ class CorePeriphery(VoiceoverScene):
         zero = seg(ax, 0, 0, 1, 0, GREY_B, 1.5)
         curves = {k: path(ax, lams, v, WCOL[k], 3.2, yr=(-0.08, 0.08), smooth=True) for k, v in C["wiggle"].items()}
         side = VGroup(
-            label(r"transport cost 2.1: \\ a worker who moves north \\ loses, \ and goes back: \\ the even "
+            flush(r"transport cost 2.1: \\ a worker who moves north \\ loses, \ and goes back: \\ the even "
                   r"spread is stable", font_size=17, color=WCOL["2.1"]),
-            label(r"1.7: \ both the even spread \\ and the core are stable", font_size=17, color=WCOL["1.7"]),
-            label(r"1.5: \ any move north \\ pays: \ everything \\ ends up in one region", font_size=17,
+            flush(r"1.7: \ both the even spread \\ and the core are stable", font_size=17, color=WCOL["1.7"]),
+            flush(r"1.5: \ any move north \\ pays: \ everything \\ ends up in one region", font_size=17,
                   color=WCOL["1.5"]),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.35)
         tag = published_tag(r"solved by Agora: \ $\mu$ = 0.4, \ $\sigma$ = 5", corner=DR, font_size=12)
@@ -108,9 +108,9 @@ class CorePeriphery(VoiceoverScene):
         vs = vline(ax, S, 0, 1, GAIN)
         side = VGroup(
             label(r"solid: \ stable; \ dashed: \ unstable", font_size=17, color=WHITE),
-            label(rf"break point \ {B:.2f}: \\ the even spread \\ collapses", font_size=18, color=RENT),
-            label(rf"sustain point \ {S:.2f}: \\ a core can \\ hold itself together", font_size=18, color=GAIN),
-            label(rf"history decides \\ between {B:.2f} and {S:.2f}", font_size=18, color=E.ACCENT),
+            flush(rf"break point \ {B:.2f}: \\ the even spread \\ collapses", font_size=18, color=RENT),
+            flush(rf"sustain point \ {S:.2f}: \\ a core can \\ hold itself together", font_size=18, color=GAIN),
+            flush(rf"history decides \\ between {B:.2f} and {S:.2f}", font_size=18, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.35)
         tag = published_tag(r"Fujita, \ Krugman and Venables (1999), \ ch.\ 5; \ solved by Agora", corner=DR,
                             font_size=12)

@@ -28,9 +28,9 @@ class Supply(VoiceoverScene):
         eq = MathTex(r"\max_{c,\,h}\ \frac{c^{1-\gamma}}{1-\gamma} - \psi\,\frac{h^{1+1/\varphi}}{1+1/\varphi}"
                      r"\quad \text{s.t.}\quad c = w h + y", font_size=30).to_edge(UP, buff=0.3)
         side = VGroup(
-            label(r"a higher wage: \\ work pays more \ (substitution) \\ but you are richer \ (income)", font_size=18,
+            flush(r"a higher wage: \\ work pays more \ (substitution) \\ but you are richer \ (income)", font_size=18,
                   color=WHITE),
-            label(rf"here the income effect \\ wins above \${S['peak']:.0f} an hour: \\ the curve bends back",
+            flush(rf"here the income effect \\ wins above \${S['peak']:.0f} an hour: \\ the curve bends back",
                   font_size=18, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).to_edge(RIGHT, buff=0.4)
         tag = island_tag(corner=DR, font_size=14)

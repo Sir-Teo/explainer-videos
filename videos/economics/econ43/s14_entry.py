@@ -77,10 +77,10 @@ class Entry(VoiceoverScene):
         steps = VGroup(*[vline(ax, np.log10(s), -0.5, K + 0.5, PRICE, 1.6) for s in S])
         side = VGroup(
             label(rf"{T['n']} Island towns", font_size=19, color=WHITE),
-            label(r"each firm pays a \\ fixed cost; \ towns \\ differ in theirs a little", font_size=18,
+            flush(r"each firm pays a \\ fixed cost; \ towns \\ differ in theirs a little", font_size=18,
                   color=GREY_A),
-            label(r"gold: \ the planted \\ thresholds $S_1, \ldots, S_5$", font_size=18, color=PRICE),
-            label(r"the margin per resident: \\ "
+            flush(r"gold: \ the planted \\ thresholds $S_1, \ldots, S_5$", font_size=18, color=PRICE),
+            flush(r"the margin per resident: \\ "
                   + r", \ ".join(f"{m:.2f}" for m in T["margins"]), font_size=17, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.33).to_edge(RIGHT, buff=0.35)
         tag = island_tag(corner=DR, font_size=14)
@@ -123,10 +123,10 @@ class Entry(VoiceoverScene):
         cl = VGroup(path(ax, xs, co, GREY_B, 2.0, smooth=False))
         side = VGroup(
             label(r"green: \ the truth", font_size=18, color=TRUTH_C),
-            label(rf"teal: \ estimated from the \\ towns alone \ ({', '.join(f'{v:.2f}' for v in es)})",
+            flush(rf"teal: \ estimated from the \\ towns alone \ ({', '.join(f'{v:.2f}' for v in es)})",
                   font_size=17, color=BLP_C),
-            label(r"grey: \ Cournot with \\ straight-line demand", font_size=17, color=GREY_B),
-            label(r"dashed: \ a cartel, \ or \\ competition already \\ complete", font_size=17, color=DEMAND),
+            flush(r"grey: \ Cournot with \\ straight-line demand", font_size=17, color=GREY_B),
+            flush(r"dashed: \ a cartel, \ or \\ competition already \\ complete", font_size=17, color=DEMAND),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.35)
         tag = published_tag(tables.BR_1991.tag + r"; \ the Island", corner=DR, font_size=11)
         with self.voiceover(

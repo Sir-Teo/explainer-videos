@@ -31,9 +31,9 @@ class Bargaining(VoiceoverScene):
             label(r"efficiency: \ nothing left on the table", font_size=19, color=WHITE),
             label(r"symmetry: \ equal players, \ equal shares", font_size=19, color=WHITE),
             label(r"scale: \ units of utility do not matter", font_size=19, color=WHITE),
-            label(r"irrelevant alternatives: \ removing unchosen \\ deals does not change the choice", font_size=19,
+            flush(r"irrelevant alternatives: \ removing unchosen \\ deals does not change the choice", font_size=19,
                   color=WHITE),
-            label(r"only one rule satisfies all four: \\ maximize the product of the gains", font_size=21,
+            flush(r"only one rule satisfies all four: \\ maximize the product of the gains", font_size=21,
                   color=SENDER),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.25).to_edge(RIGHT, buff=0.4)
         tag = published_tag(r"Nash, \ Econometrica 18(2) (1950)", corner=DR, font_size=12)

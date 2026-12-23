@@ -83,13 +83,13 @@ class RustModel(VoiceoverScene):
                        zip(R["mids"], R["freq"], R["counts"]) if f <= 0.06])
         p = R["p"]
         side = VGroup(
-            label(rf"{R['buses_used']} buses \ (Rust's groups 1--4), \\ {R['n_obs']:,} bus-months, \\ "
+            flush(rf"{R['buses_used']} buses \ (Rust's groups 1--4), \\ {R['n_obs']:,} bus-months, \\ "
                   rf"{R['n_repl']} rebuilds", font_size=18, color=WHITE),
-            label(rf"monthly steps: \ 0, \ 1, \ 2 \\ with chances {100 * p[0]:.0f}\%, \ {100 * p[1]:.0f}\%, \ "
+            flush(rf"monthly steps: \ 0, \ 1, \ 2 \\ with chances {100 * p[0]:.0f}\%, \ {100 * p[1]:.0f}\%, \ "
                   rf"{100 * p[2]:.0f}\%", font_size=17, color=KEEP),
-            label(rf"$RC$ = {nf['RC']:.2f} \ (se {nf['se'][0]:.2f}) \\ $\theta$ = {nf['theta1']:.2f} \ (se "
+            flush(rf"$RC$ = {nf['RC']:.2f} \ (se {nf['se'][0]:.2f}) \\ $\theta$ = {nf['theta1']:.2f} \ (se "
                   rf"{nf['se'][1]:.2f}), \ per 1,000", font_size=18, color=E.ACCENT),
-            label(rf"a rebuild costs as much as \\ {R['months_of_upkeep']:.0f} months of upkeep \\ at 150,000 miles",
+            flush(rf"a rebuild costs as much as \\ {R['months_of_upkeep']:.0f} months of upkeep \\ at 150,000 miles",
                   font_size=18, color=BUS),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.35)
         tag = data_tag(r"Rust's data; \ estimated here", corner=DR, font_size=11)
@@ -130,10 +130,10 @@ class RustModel(VoiceoverScene):
                        enumerate(zip(prof, lls))])
         ln = path(ax, list(range(len(prof))), lls, PATIENT, 2.4, smooth=False)
         side = VGroup(
-            label(r"$\beta$ = 0: \ a myopic \\ Zurcher, \ who ignores \\ the future", font_size=18, color=MYOPIC),
-            label(rf"likelihood ratio: \ {R['lr']:.1f} \\ (5\% critical value 3.84): \\ myopia rejected",
+            flush(r"$\beta$ = 0: \ a myopic \\ Zurcher, \ who ignores \\ the future", font_size=18, color=MYOPIC),
+            flush(rf"likelihood ratio: \ {R['lr']:.1f} \\ (5\% critical value 3.84): \\ myopia rejected",
                   font_size=18, color=GAIN),
-            label(r"but among patient \\ values the curve \\ is nearly flat", font_size=18, color=HOLD),
+            flush(r"but among patient \\ values the curve \\ is nearly flat", font_size=18, color=HOLD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.35)
         tag = data_tag(r"Rust's data; \ estimated here", corner=DR, font_size=11)
         with self.voiceover(

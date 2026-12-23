@@ -24,11 +24,11 @@ class Frontier(VoiceoverScene):
         side = VGroup(
             label(r"a customer-support firm gives its agents an AI assistant, \ in stages", font_size=19,
                   color=WHITE),
-            label(r"the least experienced gain most; \ the most skilled gain a little speed \\ and lose a little "
+            flush(r"the least experienced gain most; \ the most skilled gain a little speed \\ and lose a little "
                   r"quality", font_size=19, color=GAIN),
-            label(r"in Garicano's terms: \ knowledge became cheap \ (chapter ten), \\ so the bottom of the "
+            flush(r"in Garicano's terms: \ knowledge became cheap \ (chapter ten), \\ so the bottom of the "
                   r"hierarchy can solve more", font_size=19, color=MGR),
-            label(r"the assistant learned from the best agents' answers: \\ are they paid for teaching it?",
+            flush(r"the assistant learned from the best agents' answers: \\ are they paid for teaching it?",
                   font_size=19, color=HOLD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.35)
         if side.width > 6.2:

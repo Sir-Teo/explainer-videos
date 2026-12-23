@@ -72,10 +72,10 @@ class Search(VoiceoverScene):
         star = dot(ax, ws, ws - b, color=E.ACCENT, r=0.1)
         drop = seg(ax, ws, 0, ws, ws - b, color=E.ACCENT, width=2, dashed=True)
         side = VGroup(
-            label(r"cost of looking on: \\ $w^* - b$", font_size=21, color=BENEFIT),
-            label(r"expected gain from \\ one more offer", font_size=21, color=JOB),
-            label(rf"they cross at \\ $w^* = {ws:.1f}$", font_size=24, color=E.ACCENT),
-            label(rf"chance an offer clears it: \\ {100 * p['accept']:.0f}\%; \ expected search: \\ "
+            flush(r"cost of looking on: \\ $w^* - b$", font_size=21, color=BENEFIT),
+            flush(r"expected gain from \\ one more offer", font_size=21, color=JOB),
+            flush(rf"they cross at \\ $w^* = {ws:.1f}$", font_size=24, color=E.ACCENT),
+            flush(rf"chance an offer clears it: \\ {100 * p['accept']:.0f}\%; \ expected search: \\ "
                   rf"{p['duration']:.1f} months", font_size=20, color=WORKER),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.38).to_edge(RIGHT, buff=0.4)
         tag = island_tag(corner=DR, font_size=14)

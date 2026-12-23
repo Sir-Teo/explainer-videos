@@ -31,7 +31,7 @@ class Scale(VoiceoverScene):
         labs.arrange(DOWN, aligned_edge=LEFT, buff=0.15)
         rule = VGroup(
             MathTex(r"q(tK, tL) = t^{\,a+b}\, q(K, L)", font_size=38),
-            label(r"$a + b < 1$: \ decreasing; \ $= 1$: \ constant; \\ $a + b > 1$: \ increasing", font_size=22,
+            flush(r"$a + b < 1$: \ decreasing; \ $= 1$: \ constant; \\ $a + b > 1$: \ increasing", font_size=22,
                   color=GREY_A),
             label(r"the yard: \ $0.25 + 0.5 = 0.75$, \ decreasing", font_size=23, color=CAP),
             label(r"not diminishing returns: \ here \emph{everything} grows", font_size=22, color=E.ACCENT),
@@ -71,8 +71,8 @@ class Scale(VoiceoverScene):
         facts = VGroup(
             label(r"steel: \ the circumference, \ $\propto d$", font_size=25, color=CAP),
             label(r"capacity: \ the cross-section, \ $\propto d^{2}$", font_size=25, color=LAB),
-            label(r"double the diameter: \ twice the steel, \\ four times the capacity", font_size=25),
-            label(r"cost $\propto$ capacity$^{1/2}$: \ increasing returns, \\ from geometry", font_size=25,
+            flush(r"double the diameter: \ twice the steel, \\ four times the capacity", font_size=25),
+            flush(r"cost $\propto$ capacity$^{1/2}$: \ increasing returns, \\ from geometry", font_size=25,
                   color=OUT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.28).to_edge(RIGHT, buff=0.5).shift(UP * 1.0)
         ax = plane([0, 100], [0, 100], center=LEFT * 3.4 + DOWN * 2.1, x_length=4.6, y_length=2.4,
@@ -81,9 +81,9 @@ class Scale(VoiceoverScene):
         lin = path(ax, cap, cap, color=GREY_B, width=2)
         six = path(ax, cap, 100 * (cap / 100) ** 0.6, color=OUT, width=3)
         foot = VGroup(
-            label(r"chemical engineers' six-tenths rule: \\ plant cost $\propto$ capacity$^{0.6}$ (Williams, 1947)",
+            flush(r"chemical engineers' six-tenths rule: \\ plant cost $\propto$ capacity$^{0.6}$ (Williams, 1947)",
                   font_size=21, color=OUT),
-            label(r"Chenery (1949): \ production functions \\ built from engineering, \ gas pipelines first",
+            flush(r"Chenery (1949): \ production functions \\ built from engineering, \ gas pipelines first",
                   font_size=21, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.2).next_to(ax, RIGHT, buff=0.6).shift(UP * 0.1)
         tag = illustrative_tag(r"geometry; \ the rule as engineers state it", corner=DR, font_size=14)

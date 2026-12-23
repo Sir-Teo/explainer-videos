@@ -54,11 +54,11 @@ class Krugman(VoiceoverScene):
         hm = path(ax, K["s"], K["hm"], ARCH, 3.5, smooth=False)
         pt = dot(ax, 0.55, K["hm_55"], WHITE, 0.08)
         side = VGroup(
-            label(r"dashed: \ firms in proportion \\ to demand", font_size=18, color=GREY_B),
-            label(r"gold: \ with shipping costs, \\ the larger market \\ gets more than its share", font_size=18,
+            flush(r"dashed: \ firms in proportion \\ to demand", font_size=18, color=GREY_B),
+            flush(r"gold: \ with shipping costs, \\ the larger market \\ gets more than its share", font_size=18,
                   color=ARCH),
-            label(rf"55\% of demand: \\ {100 * K['hm_55']:.0f}\% of the firms", font_size=19, color=WHITE),
-            label(r"so the larger country \\ exports the good: \\ demand creates \\ comparative advantage",
+            flush(rf"55\% of demand: \\ {100 * K['hm_55']:.0f}\% of the firms", font_size=19, color=WHITE),
+            flush(r"so the larger country \\ exports the good: \\ demand creates \\ comparative advantage",
                   font_size=18, color=GAIN),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.5)
         tag = published_tag(r"Krugman, \ \emph{AER} 70(5) (1980); \ the Island", corner=DR, font_size=12)

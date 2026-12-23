@@ -27,9 +27,9 @@ class Practice(VoiceoverScene):
         side = VGroup(
             label(rf"2007: \ {ba['reserves_2007']:.0f} billion", font_size=21, color=CB),
             label(rf"2014: \ {commas(ba['reserves_2014'])} billion", font_size=21, color=CB),
-            label(r"since 2008 the Fed pays \\ interest on reserves, \\ and sets that rate", font_size=20,
+            flush(r"since 2008 the Fed pays \\ interest on reserves, \\ and sets that rate", font_size=20,
                   color=RATE),
-            label(r"an ample-reserves system: \\ the desk steers rates, \\ not the quantity", font_size=20,
+            flush(r"an ample-reserves system: \\ the desk steers rates, \\ not the quantity", font_size=20,
                   color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.42).to_edge(RIGHT, buff=0.35)
         tag = data_tag(r"Federal Reserve Board: \ total reserves of depository institutions, \ via FRED", corner=DR,

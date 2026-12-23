@@ -59,12 +59,12 @@ class Tradeoff(VoiceoverScene):
         hd = Dot(a.c2p(5, here["beta_star"]), radius=0.09, color=E.ACCENT)
         hl = label(r"the Play it", font_size=15, color=E.ACCENT).next_to(hd, UR, buff=0.06)
         side = VGroup(
-            label(r"no luck: \ give Friday everything, \\ the grove is as good as theirs", font_size=21),
-            label(r"more luck, \ or more dislike of it \\ (green: barely minds risk; \ red: minds it a lot): "
+            flush(r"no luck: \ give Friday everything, \\ the grove is as good as theirs", font_size=21),
+            flush(r"more luck, \ or more dislike of it \\ (green: barely minds risk; \ red: minds it a lot): "
                   r"\\ a smaller share, \ more insurance", font_size=21, color=GREY_A),
-            label(r"and effort that responds strongly \\ (a small $c$) \ calls for a larger share", font_size=21,
+            flush(r"and effort that responds strongly \\ (a small $c$) \ calls for a larger share", font_size=21,
                   color=PAY),
-            label(rf"what not seeing effort costs here: \\ {here['agency_cost']:.2f} of the "
+            flush(rf"what not seeing effort costs here: \\ {here['agency_cost']:.2f} of the "
                   rf"{here['first_best_surplus']:.0f} baskets a day", font_size=21, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.35)
         tag = agora_tag(corner=DR, font_size=15)

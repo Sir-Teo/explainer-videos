@@ -130,10 +130,10 @@ class Innovation(VoiceoverScene):
         nm = path(ax, I["delta"], np.array(I["nm"]) / 1.4, FIRM1, 2.0)
         pk = VGroup(vline(ax, I["peak"], 0, 1.1, GAIN), dot(ax, I["peak"], I["peak_value"], GAIN, 0.09))
         side = VGroup(
-            label(r"teal: \ level firms' \\ effort rises \\ (rescaled)", font_size=18, color=PATIENT),
-            label(r"gold: \ laggards' \\ effort falls \\ (rescaled)", font_size=18, color=FIRM1),
-            label(rf"green: \ the total \\ peaks at $\Delta$ = {I['peak']:.1f}", font_size=18, color=GAIN),
-            label(r"Aghion et al.: \ British \\ industries' patents \\ trace an inverted U", font_size=18,
+            flush(r"teal: \ level firms' \\ effort rises \\ (rescaled)", font_size=18, color=PATIENT),
+            flush(r"gold: \ laggards' \\ effort falls \\ (rescaled)", font_size=18, color=FIRM1),
+            flush(rf"green: \ the total \\ peaks at $\Delta$ = {I['peak']:.1f}", font_size=18, color=GAIN),
+            flush(r"Aghion et al.: \ British \\ industries' patents \\ trace an inverted U", font_size=18,
                   color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.33).to_edge(RIGHT, buff=0.35)
         tag = published_tag(tables.INNOVATION.tag + r"; \ the Island", corner=DR, font_size=11)

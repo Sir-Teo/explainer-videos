@@ -47,8 +47,8 @@ class Paths(VoiceoverScene):
         side = VGroup(
             label(r"rows: \ who buys", font_size=20, color=WHITE),
             label(r"columns: \ who sells", font_size=20, color=LINK),
-            label(r"each row: \ where a sector's \\ costs go; \ labour gets the rest", font_size=20, color=GDP),
-            label(r"retail spends 0.20 \\ of its costs on factories", font_size=20, color=GREY_A),
+            flush(r"each row: \ where a sector's \\ costs go; \ labour gets the rest", font_size=20, color=GDP),
+            flush(r"retail spends 0.20 \\ of its costs on factories", font_size=20, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.5)
         tag = island_tag(r"the Island's input-output table: \ agora.network.SHARES", corner=DL, font_size=12)
         with self.voiceover(
@@ -69,9 +69,9 @@ class Paths(VoiceoverScene):
         ring = sector_ring(radius=2.6, center=LEFT * 2.2 + DOWN * 0.3, font_size=18, node_r=0.5)
         arr = flow_arrows(ring, T["shares"], cut=0.08)
         side = VGroup(
-            label(r"an arrow for every input \\ worth 8\% or more of a buyer's costs", font_size=20, color=LINK),
+            flush(r"an arrow for every input \\ worth 8\% or more of a buyer's costs", font_size=20, color=LINK),
             label(r"energy sells to every sector", font_size=20, color=WHITE),
-            label(r"most households buy services and retail; \\ few buy metals at all", font_size=20, color=GREY_A),
+            flush(r"most households buy services and retail; \\ few buy metals at all", font_size=20, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).to_edge(RIGHT, buff=0.5)
         with self.voiceover(
             "Draw the same table as a network. <bookmark mark='a'/> Each sector is a node, and an arrow runs from "
@@ -166,9 +166,9 @@ class Paths(VoiceoverScene):
             nm.add(label(rf"{names[i]} \ \ {up[i]:.1f}", font_size=15, color=GREY_A).next_to(ax.ax.c2p(0, y), LEFT,
                                                                                          buff=0.1))
         side = VGroup(
-            label(r"metals: \ 3.4 steps before \\ anyone eats, \ drives or watches", font_size=20, color=NODE),
+            flush(r"metals: \ 3.4 steps before \\ anyone eats, \ drives or watches", font_size=20, color=NODE),
             label(r"retail: \ one step", font_size=20, color=GREY_A),
-            label(r"so: \ does a sector far upstream \\ matter more when it fails?", font_size=20, color=E.ACCENT),
+            flush(r"so: \ does a sector far upstream \\ matter more when it fails?", font_size=20, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).to_edge(RIGHT, buff=0.5)
         tag = island_tag(r"computed: \ agora.network.leontief \ (after Antr\`as, \ Chor, \ Fally and Hillberry)",
                          corner=DL, font_size=12)

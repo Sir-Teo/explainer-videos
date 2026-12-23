@@ -98,9 +98,9 @@ class CGE(VoiceoverScene):
             label(rf"labour moves to food: \ {b['L']['F']:.1f} $\to$ {t['L']['F']:.1f}", font_size=19,
                   color=GREY_A),
             label(rf"the wage rises {wr:.1f}\% against the return to capital", font_size=19, color=TRAV),
-            label(r"so capital bears more of the tax \\ than its owners' spending on manufactures", font_size=17,
+            flush(r"so capital bears more of the tax \\ than its owners' spending on manufactures", font_size=17,
                   color=GREY_B),
-            label(rf"deadweight loss: \ {C['dwl']:.2f} \ (Harberger's triangle: \ {C['harberger']:.2f}), \\ "
+            flush(rf"deadweight loss: \ {C['dwl']:.2f} \ (Harberger's triangle: \ {C['harberger']:.2f}), \\ "
                   rf"on revenue of {C['revenue']:.1f}", font_size=19, color=BEN),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.24).to_edge(RIGHT, buff=0.3)
         if rows.width > 6.0:

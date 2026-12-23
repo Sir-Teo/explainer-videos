@@ -90,10 +90,10 @@ class ProbMethod(WatchScene):
                          row_h=0.36, font_size=19, mono_cols=(), colors=[[GREY_A, HEAD, YES]] * len(rows))
         tab.next_to(lines, DOWN, buff=0.4).to_edge(LEFT, buff=1.0)
         side = VGroup(
-            label(r"explicit constructions matching the random \\ asymptotic scale remain open",
+            flush(r"explicit constructions matching the random \\ asymptotic scale remain open",
                   font_size=20, color=WHITE),
-            label(r"selected upper bounds: \ $(4-\varepsilon)^k$ (2023); \\ $3.8^{k+o(k)}$ (2024 preprint, revised 2026)", font_size=20, color=LAM),
-            label(r"dated source reports; \ no complete record survey; \\ upper and lower exponential scales still differ", font_size=20, color=HEAD),
+            flush(r"selected upper bounds: \ $(4-\varepsilon)^k$ (2023); \\ $3.8^{k+o(k)}$ (2024 preprint, revised 2026)", font_size=20, color=LAM),
+            flush(r"dated source reports; \ no complete record survey; \\ upper and lower exponential scales still differ", font_size=20, color=HEAD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).next_to(tab, RIGHT, buff=0.6)
         if side.get_right()[0] > 6.9:
             side.scale((6.9 - side.get_left()[0]) / side.width, about_edge=LEFT)

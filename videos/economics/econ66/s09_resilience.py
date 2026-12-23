@@ -35,7 +35,7 @@ class Resilience(VoiceoverScene):
             label(rf"society would choose {100 * R['x_social']:.0f}\%", font_size=18, color=TARIFF),
             label(rf"the difference: \ {R['social_at_private'] * 100 - R['social_at_social'] * 100:.2f} points "
                   r"of cost", font_size=18, color=GREY_A),
-            label(r"a case for paying for diversification, \\ not for autarky", font_size=18, color=E.ACCENT),
+            flush(r"a case for paying for diversification, \\ not for autarky", font_size=18, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.22).next_to(key, DOWN, buff=0.45).align_to(key, LEFT)
         tag = published_tag(r"Grossman, \ Helpman and Lhuillier, \ JPE 131(12) (2023); \ a model: \ "
                             r"agora.tradewar.resilience", corner=DL, font_size=12)
@@ -75,7 +75,7 @@ class Resilience(VoiceoverScene):
                         .next_to(bb, UP, buff=0.08) for k, (bb, v) in enumerate(zip(b, vals))])
         side = VGroup(
             label(r"who gained: \ Vietnam, \ Mexico, \ others", font_size=20, color=FREE),
-            label(r"the cost: \ goods from Vietnam about 10\% dearer, \\ from Mexico about 3\%", font_size=20,
+            flush(r"the cost: \ goods from Vietnam about 10\% dearer, \\ from Mexico about 3\%", font_size=20,
                   color=TARIFF),
             label(r"and much of it still made with Chinese parts", font_size=20, color=GREY_A),
             label(r"friend-shoring: \ less risk, \ higher prices", font_size=20, color=E.ACCENT),

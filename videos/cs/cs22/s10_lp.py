@@ -79,9 +79,9 @@ class Lp(WatchScene):
             label(r"maximize $c \cdot x$ \ subject to $a_i \cdot x \le b_i$", font_size=22, color=WHITE),
             label(r"keep the optimum of the constraints so far", font_size=22, color=HEAD),
             label(r"a new constraint it satisfies: \ nothing to do", font_size=22, color=YES),
-            label(r"one it violates: \ the new optimum lies \textbf{on} its line: \\ a 1D problem over the earlier "
+            flush(r"one it violates: \ the new optimum lies \textbf{on} its line: \\ a 1D problem over the earlier "
                   r"constraints, \ $O(i)$", font_size=22, color=NO),
-            label(r"(Part 23 builds the simplex method, \\ for many dimensions)", font_size=20, color=GREY_A),
+            flush(r"(Part 23 builds the simplex method, \\ for many dimensions)", font_size=20, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.4)
         if side.width > 5.4:
             side.width = 5.4
@@ -175,14 +175,14 @@ class Lp(WatchScene):
         tab = grid_table([r"points", r"rebuilt", r"$3 H_n$", r"time"], rows, widths=[1.7, 1.3, 1.3, 1.6],
                          row_h=0.42, font_size=19, mono_cols=(), colors=[[WHITE, NO, GREY_A, YES]] * len(rows))
         side = VGroup(
-            label(r"add the points in random order; \\ if a point is outside the circle, \\ the new circle passes "
+            flush(r"add the points in random order; \\ if a point is outside the circle, \\ the new circle passes "
                   r"\textbf{through} it", font_size=21, color=WHITE),
-            label(r"then the same question one level down, \\ with one point fixed, \ then two", font_size=21,
+            flush(r"then the same question one level down, \\ with one point fixed, \ then two", font_size=21,
                   color=LAM),
-            label(r"a circle is fixed by three points: \\ the $i$-th breaks it with probability $\le 3/i$", font_size=21,
+            flush(r"a circle is fixed by three points: \\ the $i$-th breaks it with probability $\le 3/i$", font_size=21,
                   color=YES),
             tab,
-            label(r"Welzl (1991): \ expected $O(n)$; \\ Megiddo (1983): \ deterministic $O(n)$", font_size=20,
+            flush(r"Welzl (1991): \ expected $O(n)$; \\ Megiddo (1983): \ deterministic $O(n)$", font_size=20,
                   color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.35)
         if side.width > 5.8:

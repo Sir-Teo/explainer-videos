@@ -25,13 +25,13 @@ class Fixes(VoiceoverScene):
         society = seg(ax, B["lam"], 3, B["lam"], 6, color=GREY_B, width=2, dashed=True)
         best = dot(ax, R["best"], R["best_loss"], color=OUTPUT, r=0.1)
         side = VGroup(
-            label(r"Rogoff, \ 1985: \ appoint a banker \\ who cares less about output \\ than society does",
+            flush(r"Rogoff, \ 1985: \ appoint a banker \\ who cares less about output \\ than society does",
                   font_size=19, color=CB),
-            label(rf"society's own weight ($w = {B['lam']:.0f}$): \\ loss {R['loss_at_lam']:.1f}", font_size=19,
+            flush(rf"society's own weight ($w = {B['lam']:.0f}$): \\ loss {R['loss_at_lam']:.1f}", font_size=19,
                   color=GREY_A),
-            label(rf"a pure inflation hawk ($w = 0$): \\ loss {R['loss_at_zero']:.1f}", font_size=19, color=INFL),
+            flush(rf"a pure inflation hawk ($w = 0$): \\ loss {R['loss_at_zero']:.1f}", font_size=19, color=INFL),
             label(rf"best: \ $w = {R['best']:.2f}$, \ loss {R['best_loss']:.2f}", font_size=21, color=OUTPUT),
-            label(r"less inflation bias, \\ at the price of steadying \\ output less after shocks", font_size=19,
+            flush(r"less inflation bias, \\ at the price of steadying \\ output less after shocks", font_size=19,
                   color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.3)
         tag = island_tag(corner=DR, font_size=14)

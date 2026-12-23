@@ -51,12 +51,12 @@ class Global(VoiceoverScene):
                        fill_color=RUN, fill_opacity=0.12)
         vline = seg(ax, ts, 0, ts, 1.05, color=STAY, width=3)
         side = VGroup(
-            label(r"dashed: \ share $= \theta$; \\ above it, \ the bank fails", font_size=20, color=GREY_B),
-            label(rf"withdraw $c = {g['c']:.0f}$; \\ stay: \ $R = {g['R']:.0f}$ if it survives, \ 0 if not",
+            flush(r"dashed: \ share $= \theta$; \\ above it, \ the bank fails", font_size=20, color=GREY_B),
+            flush(rf"withdraw $c = {g['c']:.0f}$; \\ stay: \ $R = {g['R']:.0f}$ if it survives, \ 0 if not",
                   font_size=20, color=GREY_A),
-            label(rf"red: \ the share withdrawing \\ in the unique equilibrium, \\ {g['n']:,} depositors, \ "
+            flush(rf"red: \ the share withdrawing \\ in the unique equilibrium, \\ {g['n']:,} depositors, \ "
                   rf"$\sigma = {g['sigma']}$", font_size=20, color=RUN),
-            label(rf"it fails exactly when \\ $\theta < \theta^* = c/R = {ts:.2f}$", font_size=22, color=STAY),
+            flush(rf"it fails exactly when \\ $\theta < \theta^* = c/R = {ts:.2f}$", font_size=22, color=STAY),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).to_edge(RIGHT, buff=0.35)
         tag = island_tag(corner=DR, font_size=14)
         with self.voiceover(
@@ -115,12 +115,12 @@ class Global(VoiceoverScene):
                        ax.ax.c2p(gen["theta_star"], 1.05), ax.ax.c2p(b["theta_star"], 1.05), stroke_width=0,
                        fill_color=STAY, fill_opacity=0.18)
         side = VGroup(
-            label(rf"a deposit paying {g['c']:.0f} on demand: \\ fails below {b['theta_star']:.1f}", font_size=20,
+            flush(rf"a deposit paying {g['c']:.0f} on demand: \\ fails below {b['theta_star']:.1f}", font_size=20,
                   color=RUN),
-            label(rf"a more generous deposit, \ {g['c_generous']:.1f}: \\ fails below {gen['theta_star']:.1f}",
+            flush(rf"a more generous deposit, \ {g['c_generous']:.1f}: \\ fails below {gen['theta_star']:.1f}",
                   font_size=20, color=STAY),
-            label(r"more insurance for the impatient \\ means more runs", font_size=21, color=E.ACCENT),
-            label(r"Goldstein and Pauzner, \ 2005: \\ the best contract weighs the two", font_size=20,
+            flush(r"more insurance for the impatient \\ means more runs", font_size=21, color=E.ACCENT),
+            flush(r"Goldstein and Pauzner, \ 2005: \\ the best contract weighs the two", font_size=20,
                   color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.42).to_edge(RIGHT, buff=0.35)
         tag = published_tag(r"Goldstein and Pauzner, \ J.\ Finance 60(3) (2005): \ 1293--1327", corner=DR,

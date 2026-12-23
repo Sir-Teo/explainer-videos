@@ -59,7 +59,7 @@ class Dornbusch(VoiceoverScene):
             label(r"pink: \ the price of foreign currency", font_size=18, color=GBP),
             label(r"gold: \ the price level", font_size=18, color=PRICE),
             label(rf"jump: \ +{100 * D['jump']:.0f}\%; \ long run: \ +10\%", font_size=19, color=WHITE),
-            label(r"then it appreciates \\ as prices catch up", font_size=18, color=GREY_A),
+            flush(r"then it appreciates \\ as prices catch up", font_size=18, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.3)
         tag = island_tag(corner=DR, font_size=13)
         with self.voiceover(

@@ -29,13 +29,13 @@ class Trap(VoiceoverScene):
         dm = dot(ax, sm["Y"], sm["i"], color=COUPON, r=0.09)
         df = dot(ax, sf["Y"], sf["i"], color=GOV, r=0.09)
         side = VGroup(
-            label(rf"investment collapses by {L['slump_size']:.0f}: \\ $Y = {s['Y']:.0f}$, \ "
+            flush(rf"investment collapses by {L['slump_size']:.0f}: \\ $Y = {s['Y']:.0f}$, \ "
                   rf"$i = {s['i']:.2f}\%$",
                   font_size=20, color=PRICE),
-            label(r"the interest rate cannot fall below zero: \\ LM is flat along the floor", font_size=20,
+            flush(r"the interest rate cannot fall below zero: \\ LM is flat along the floor", font_size=20,
                   color=RATE),
-            label(rf"double the extra money: \\ $Y = {sm['Y']:.0f}$, \ almost nothing", font_size=20, color=COUPON),
-            label(rf"spend {L['dG']:.0f} more: \ $Y = {sf['Y']:.0f}$, \\ the full multiplier of "
+            flush(rf"double the extra money: \\ $Y = {sm['Y']:.0f}$, \ almost nothing", font_size=20, color=COUPON),
+            flush(rf"spend {L['dG']:.0f} more: \ $Y = {sf['Y']:.0f}$, \\ the full multiplier of "
                   rf"{L['trap_fiscal_mult']:.1f}", font_size=20, color=GOV),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).to_edge(RIGHT, buff=0.4)
         tag = island_tag(corner=DR, font_size=14)
@@ -72,10 +72,10 @@ class Trap(VoiceoverScene):
         jp = path(ax, T["jp_t"], T["jp"], color=PRICE, width=3, smooth=False)
         us = path(ax, T["us_t"], T["us"], color=GOV, width=3, smooth=False)
         side = VGroup(
-            label(rf"Japan's overnight rate: \\ about {T['jp_1990']:.0f}\% in 1990", font_size=20, color=PRICE),
-            label(rf"below half a percent \\ from {T['jp_below_half']:.0f}, \ and near zero \\ for most of 25 years",
+            flush(rf"Japan's overnight rate: \\ about {T['jp_1990']:.0f}\% in 1990", font_size=20, color=PRICE),
+            flush(rf"below half a percent \\ from {T['jp_below_half']:.0f}, \ and near zero \\ for most of 25 years",
                   font_size=20, color=PRICE),
-            label(rf"the federal funds rate: \\ near zero for {T['us_zero_months']} months \\ after 2008 and in "
+            flush(rf"the federal funds rate: \\ near zero for {T['us_zero_months']} months \\ after 2008 and in "
                   r"2020", font_size=20, color=GOV),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.42).to_edge(RIGHT, buff=0.35)
         tag = data_tag(r"OECD Main Economic Indicators: \ Japan's call rate; \ Federal Reserve: \ the federal funds "

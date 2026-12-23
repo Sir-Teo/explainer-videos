@@ -75,12 +75,12 @@ class History(WatchScene):
         hx = xw[sel[0]].copy().set_stroke(HEAD, 4)
         hy = yw[sel[1]].copy().set_stroke(HEAD, 4)
         notes = VGroup(
-            label(r"each ring is magnetized one way or the other: \\ 0 or 1", font_size=24, color=GREY_A),
-            label(r"half the needed current on one row wire \\ and one column wire: \\ only the core at the crossing "
+            flush(r"each ring is magnetized one way or the other: \\ 0 or 1", font_size=24, color=GREY_A),
+            flush(r"half the needed current on one row wire \\ and one column wire: \\ only the core at the crossing "
                   r"gets enough to flip", font_size=24, color=HEAD),
-            label(r"reading flips it to 0 and senses the pulse: \\ destructive, \ like DRAM, \ so it is rewritten",
+            flush(r"reading flips it to 0 and senses the pulse: \\ destructive, \ like DRAM, \ so it is rewritten",
                   font_size=24, color=GREY_A),
-            label(r"non-volatile: \ the bits survive with the power off; \\ threaded by hand, \ often by women "
+            flush(r"non-volatile: \ the bits survive with the power off; \\ threaded by hand, \ often by women "
                   r"textile workers; \\ Apollo's software was woven into core rope", font_size=22, color=HIST),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32)
         notes.next_to(xw, RIGHT, buff=0.6).shift(DOWN * 0.1)

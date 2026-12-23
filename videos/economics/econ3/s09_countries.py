@@ -96,8 +96,8 @@ class Countries(VoiceoverScene):
             picks.add(VGroup(Dot(pt, radius=0.06, color=E.ACCENT),
                              label(rf"{nm} \ {p['price_level'][i]:.2f}", font_size=20, color=E.ACCENT).next_to(
                                  pt, side, buff=0.1)))
-        note_ = VGroup(label(r"the Penn effect: \\ richer countries \\ are dearer", font_size=26, color=E.ACCENT),
-                       label(r"(Balassa and Samuelson, 1964: \\ productivity rises faster in \\ traded goods than "
+        note_ = VGroup(flush(r"the Penn effect: \\ richer countries \\ are dearer", font_size=26, color=E.ACCENT),
+                       flush(r"(Balassa and Samuelson, 1964: \\ productivity rises faster in \\ traded goods than "
                              r"in haircuts)", font_size=20, color=GREY_A)).arrange(DOWN, aligned_edge=LEFT, buff=0.25)
         note_.to_edge(RIGHT, buff=0.4).shift(UP * 0.8)
         icp = label(r"PPP: \ the World Bank's \\ International Comparison \\ Program prices one list \\ of goods "
@@ -203,8 +203,8 @@ class Countries(VoiceoverScene):
                        design="survey", width=8.4, font_size=25),
         ).move_to(LEFT * 1.9 + UP * 0.3)
         lesson = VGroup(
-            label(r"same economies, \\ new prices", font_size=30, color=E.ACCENT),
-            label(r"a PPP comparison is only \\ as good as its prices", font_size=24, color=GREY_A),
+            flush(r"same economies, \\ new prices", font_size=30, color=E.ACCENT),
+            flush(r"a PPP comparison is only \\ as good as its prices", font_size=24, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).next_to(cards, RIGHT, buff=0.6)
         bigmac = label(r"The Economist's Big Mac index (since 1986): \ purchasing power parity with a basket of one",
                        font_size=22, color=GREY_B).to_edge(DOWN, buff=0.6)

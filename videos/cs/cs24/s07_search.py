@@ -123,13 +123,13 @@ class Searching(WatchScene):
                          colors=[[WHITE, YES, GREY_A]] * len(rows))
         tab.next_to(head, DOWN, buff=0.45).to_edge(LEFT, buff=0.5)
         notes = VGroup(
-            label(r"probe $1, 2, 4, 8, \ldots$ places ahead \\ until you pass the target, \\ then binary-search the "
+            flush(r"probe $1, 2, 4, 8, \ldots$ places ahead \\ until you pass the target, \\ then binary-search the "
                   r"last gap", font_size=21, color=WHITE),
-            label(r"$O(1+\log(d+1))$ reads for distance $d$: \\ Bentley and Yao (1976)", font_size=21, color=YES),
-            label(r"the measured crossover depends on \\ the exact loops and target", font_size=21, color=HEAD),
-            label(r"used where searches are local: \\ merging sorted runs \ (Timsort), \\ intersecting posting lists \ "
+            flush(r"$O(1+\log(d+1))$ reads for distance $d$: \\ Bentley and Yao (1976)", font_size=21, color=YES),
+            flush(r"the measured crossover depends on \\ the exact loops and target", font_size=21, color=HEAD),
+            flush(r"used where searches are local: \\ merging sorted runs \ (Timsort), \\ intersecting posting lists \ "
                   r"(Part 47)", font_size=21, color=LAM),
-            label(r"\textbf{ternary search}: \ for the peak of a \\ unimodal function, \ discard a third each step",
+            flush(r"\textbf{ternary search}: \ for the peak of a \\ unimodal function, \ discard a third each step",
                   font_size=21, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.26).next_to(tab, RIGHT, buff=0.5).align_to(tab, UP)
         room = 7.0 - notes.get_left()[0]

@@ -31,13 +31,13 @@ class Crime(VoiceoverScene):
                        color=FINE).next_to(ax.ax.c2p(cut, 0.145), RIGHT, buff=0.1)
         offend = VGroup(*[b for b, x0 in zip(bars, edges[:-1]) if x0 >= cut])
         side = VGroup(
-            label(rf"{20000:,} of the Island's \\ potential offenders".replace(",", "{,}"), font_size=18, color=WHITE),
-            label(rf"caught one time \\ in {1 / O['p']:.0f}; \ {O['sentence']:.0f} years if so", font_size=18,
+            flush(rf"{20000:,} of the Island's \\ potential offenders".replace(",", "{,}"), font_size=18, color=WHITE),
+            flush(rf"caught one time \\ in {1 / O['p']:.0f}; \ {O['sentence']:.0f} years if so", font_size=18,
                   color=CHANCE),
-            label(rf"offend if the gain \\ beats {cut:.1f} years: \\ "
+            flush(rf"offend if the gain \\ beats {cut:.1f} years: \\ "
                   rf"{100 * O['play']['risk-neutral']['start']:.0f}\% do",
                   font_size=18, color=CRIME),
-            label(r"raise $p$ or $S$: \\ the line moves right, \\ and fewer offend", font_size=18, color=E.ACCENT),
+            flush(r"raise $p$ or $S$: \\ the line moves right, \\ and fewer offend", font_size=18, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.3)
         tag = island_tag(corner=DR, font_size=14)
         with self.voiceover(
@@ -88,9 +88,9 @@ class Crime(VoiceoverScene):
                                            font_size=19, color=WHITE).to_edge(UP, buff=0.5))
         side = VGroup(
             k_l,
-            label(r"catching is costly: \\ police, \ courts", font_size=18, color=POLICE),
-            label(r"a fine is nearly free \\ to impose: \ money \\ moves, \ nothing is lost", font_size=18, color=FINE),
-            label(rf"Becker: \ the largest \\ fine, \ the smallest \\ chance; \ here \\ {P['f_star']:.0f} and "
+            flush(r"catching is costly: \\ police, \ courts", font_size=18, color=POLICE),
+            flush(r"a fine is nearly free \\ to impose: \ money \\ moves, \ nothing is lost", font_size=18, color=FINE),
+            flush(rf"Becker: \ the largest \\ fine, \ the smallest \\ chance; \ here \\ {P['f_star']:.0f} and "
                   rf"{100 * P['p_star']:.0f}\%, \\ and {100 * P['offences_star']:.1f}\% offend", font_size=18,
                   color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.3)

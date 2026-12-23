@@ -25,14 +25,14 @@ class Reputation(VoiceoverScene):
         b1 = bars(ax1, (e1[:-1] + e1[1:]) / 2, h1, [SELL] * 20, width=0.0042)
         b2 = bars(ax2, (e2[:-1] + e2[1:]) / 2, h2, [DRIVER] * 20, width=0.0105)
         side = VGroup(
-            label(r"2,000 Island sellers, \\ each good 80 to 99\% of the time".replace(",", "{,}"), font_size=18,
+            flush(r"2,000 Island sellers, \\ each good 80 to 99\% of the time".replace(",", "{,}"), font_size=18,
                   color=WHITE),
-            label(r"happy buyers rate 60\% of the time; \\ unhappy ones complain 5\% of the time", font_size=18,
+            flush(r"happy buyers rate 60\% of the time; \\ unhappy ones complain 5\% of the time", font_size=18,
                   color=GREY_A),
-            label(rf"percent positive: \\ median {100 * R['pp_median']:.1f}\%; \ {100 * R['share_above_98']:.0f}\% "
+            flush(rf"percent positive: \\ median {100 * R['pp_median']:.1f}\%; \ {100 * R['share_above_98']:.0f}\% "
                   r"of sellers at 98\% or more", font_size=18, color=SELL),
-            label(r"positives over all sales, \\ silence counted", font_size=18, color=DRIVER),
-            label(rf"correlation with true quality: \\ {R['corr_pp']:.2f} \ against \ {R['corr_epp']:.2f}",
+            flush(r"positives over all sales, \\ silence counted", font_size=18, color=DRIVER),
+            flush(rf"correlation with true quality: \\ {R['corr_pp']:.2f} \ against \ {R['corr_epp']:.2f}",
                   font_size=19, color=WHITE),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.35)
         if side.width > 4.2:

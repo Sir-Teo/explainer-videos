@@ -51,13 +51,13 @@ class Theory(VoiceoverScene):
         edge = vline(ax, N["edge"], 0, 3.0, HOLD, 2)
         P = N["points"]
         side = VGroup(
-            label(r"teal: \ a central bank following \\ Taylor's rule", font_size=18, color=SPEND),
-            label(rf"below one: \ {P['0.5']['normal']:.2f} for spending \\ that halves each quarter", font_size=18,
+            flush(r"teal: \ a central bank following \\ Taylor's rule", font_size=18, color=SPEND),
+            flush(rf"below one: \ {P['0.5']['normal']:.2f} for spending \\ that halves each quarter", font_size=18,
                   color=SPEND),
-            label(r"red: \ the rate stuck at zero \\ for as long as the spending", font_size=18, color=INFL),
-            label(rf"above one: \ {P['0.5']['zlb']:.2f}, \ and {P['0.7']['zlb']:.1f} \\ if it lasts longer",
+            flush(r"red: \ the rate stuck at zero \\ for as long as the spending", font_size=18, color=INFL),
+            flush(rf"above one: \ {P['0.5']['zlb']:.2f}, \ and {P['0.7']['zlb']:.1f} \\ if it lasts longer",
                   font_size=18, color=INFL),
-            label(r"the more persistent the trap, \\ the bigger the multiplier", font_size=19, color=WHITE),
+            flush(r"the more persistent the trap, \\ the bigger the multiplier", font_size=19, color=WHITE),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.34).to_edge(RIGHT, buff=0.3)
         tag = published_tag(r"Woodford, \ \emph{AEJ: Macro} 3(1) (2011); \ Christiano, \ Eichenbaum and Rebelo, \ "
                             r"\emph{JPE} 119(1) (2011); \ the Island", corner=DR, font_size=12)

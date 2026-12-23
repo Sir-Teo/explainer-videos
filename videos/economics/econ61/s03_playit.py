@@ -77,7 +77,7 @@ class PlayIt(VoiceoverScene):
         side = VGroup(
             rows,
             label(rf"the platform's best: \ {100 * C['best_c']:.0f}\%", font_size=22, color=PLAT),
-            label(r"below it, \ more trips but too little kept from each; \\ above it, \ too few drivers, \ too "
+            flush(r"below it, \ more trips but too little kept from each; \\ above it, \ too few drivers, \ too "
                   r"long a wait", font_size=18, color=WHITE),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.35)
         if side.width > 6.0:
@@ -124,11 +124,11 @@ class PlayIt(VoiceoverScene):
             label(r"blue: \ riders' surplus", font_size=20, color=RIDER),
             label(r"gold: \ drivers' surplus", font_size=20, color=DRIVER),
             label(r"purple: \ the platform's take", font_size=20, color=PLAT),
-            label(rf"from 10\% to 30\%: \ the platform gains \${gain:.0f}, \\ riders and drivers lose \${lost:,.0f}"
+            flush(rf"from 10\% to 30\%: \ the platform gains \${gain:.0f}, \\ riders and drivers lose \${lost:,.0f}"
                   .replace(",", "{,}"), font_size=19, color=WHITE),
-            label(r"each driver who leaves lengthens every rider's wait: \\ a cross-side effect the commission "
+            flush(r"each driver who leaves lengthens every rider's wait: \\ a cross-side effect the commission "
                   r"ignores", font_size=19, color=GREY_A),
-            label(r"competition between platforms, \ and drivers on several apps, \\ limit how far a commission "
+            flush(r"competition between platforms, \ and drivers on several apps, \\ limit how far a commission "
                   r"can rise", font_size=19, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.28).to_edge(RIGHT, buff=0.35)
         if side.width > 6.0:

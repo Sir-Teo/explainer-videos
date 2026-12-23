@@ -51,7 +51,7 @@ class Practice(VoiceoverScene):
                          for r in L["rows"] if r["code"] in ("GRC", "DEU", "IRL", "PRT", "ESP", "GBR")])
         key = VGroup(label(rf"slope: \ {L['b']:.2f} \ (s.e. {L['se']:.2f}), \ {L['n']} economies", font_size=15,
                            color=INFL),
-                     label(r"a correct forecast would show \\ no slope at all", font_size=15, color=GREY_A)).arrange(
+                     flush(r"a correct forecast would show \\ no slope at all", font_size=15, color=GREY_A)).arrange(
             DOWN, aligned_edge=LEFT, buff=0.15).next_to(ax, RIGHT, buff=0.4)
         tag = published_tag(r"Blanchard and Leigh, \ \emph{AER} 103(3) (2013), \ replication data", corner=DR,
                             font_size=12)

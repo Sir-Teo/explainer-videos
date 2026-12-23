@@ -78,13 +78,13 @@ class Hook(VoiceoverScene):
                      smooth=False)
         printed = seg(ax, c["print_at"], 0, c["print_at"], 0.3, color=COUPON, width=2, dashed=True)
         side = VGroup(
-            label(rf"the Island's co-op: \ {c['n']} couples, \\ each wanting {c['target']:.0f} coupons in reserve",
+            flush(rf"the Island's co-op: \ {c['n']} couples, \\ each wanting {c['target']:.0f} coupons in reserve",
                   font_size=19, color=GREY_A),
-            label(rf"with {c['start']:.0f} coupons a couple: \\ {c['before']:.2f} evenings a week", font_size=20,
+            flush(rf"with {c['start']:.0f} coupons a couple: \\ {c['before']:.2f} evenings a week", font_size=20,
                   color=PRICE),
-            label(rf"week {c['print_at']}: \ the board prints, \\ to {c['print_to']:.0f} a couple", font_size=20,
+            flush(rf"week {c['print_at']}: \ the board prints, \\ to {c['print_to']:.0f} a couple", font_size=20,
                   color=COUPON),
-            label(rf"then: \ {c['after']:.2f}, \\ close to the most it can do", font_size=20, color=OUTPUT),
+            flush(rf"then: \ {c['after']:.2f}, \\ close to the most it can do", font_size=20, color=OUTPUT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.42).to_edge(RIGHT, buff=0.35)
         tag = island_tag(corner=DR, font_size=14)
         with self.voiceover(

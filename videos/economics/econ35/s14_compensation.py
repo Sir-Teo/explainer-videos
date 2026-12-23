@@ -31,10 +31,10 @@ class Compensation(VoiceoverScene):
             labs.add(VGroup(label(g, font_size=17, color=col), label(f"{v:+.0f}\\%", font_size=18, color=WHITE))
                      .arrange(DOWN, buff=0.05).next_to(bars[-1], UP if v >= 0 else DOWN, buff=0.08))
         side = VGroup(
-            label(rf"the Island opens; \\ food falls {100 * C['food_fall']:.0f}\%", font_size=19, color=WHITE),
-            label(rf"winners gain {C['winners']:.1f}; \\ losers lose {C['losers']:.1f}", font_size=19, color=GAIN),
-            label(rf"the difference, \ {C['total']:.1f}, \\ is the gain from trade", font_size=19, color=E.ACCENT),
-            label(r"so the winners \\ could pay the losers \\ and still be ahead", font_size=19, color=WHITE),
+            flush(rf"the Island opens; \\ food falls {100 * C['food_fall']:.0f}\%", font_size=19, color=WHITE),
+            flush(rf"winners gain {C['winners']:.1f}; \\ losers lose {C['losers']:.1f}", font_size=19, color=GAIN),
+            flush(rf"the difference, \ {C['total']:.1f}, \\ is the gain from trade", font_size=19, color=E.ACCENT),
+            flush(r"so the winners \\ could pay the losers \\ and still be ahead", font_size=19, color=WHITE),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.4)
         tag = island_tag(corner=DR, font_size=14)
         with self.voiceover(

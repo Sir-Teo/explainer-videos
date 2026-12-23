@@ -49,9 +49,9 @@ class Practice(VoiceoverScene):
             history_card(1936, r"T.\ P.\ Wright, \ Curtiss-Wright, \ Buffalo", r"``Factors Affecting the "
                          r"Cost of Airplanes'': \ labour per plane falls by a steady fraction \\ each time "
                                  r"cumulative output doubles", color=LAB, width=5.6, font_size=19, pic="plane"),
-            label(r"drawn here with a 20\% fall per doubling, \\ a common rule of thumb (illustrative)", font_size=21,
+            flush(r"drawn here with a 20\% fall per doubling, \\ a common rule of thumb (illustrative)", font_size=21,
                   color=GREY_A),
-            label(r"costs depend on \emph{experience}, \ not only on \\ this month's output: \ a reason to produce \\ "
+            flush(r"costs depend on \emph{experience}, \ not only on \\ this month's output: \ a reason to produce \\ "
                   r"ahead of demand, \ and to price low early", font_size=22, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.35)
         tag = illustrative_tag(r"illustrative: an 80\% learning curve", corner=DR, font_size=14)
@@ -89,11 +89,11 @@ class Practice(VoiceoverScene):
         side = VGroup(
             label(r"how big a yard to build, \ when orders are uncertain?", font_size=24),
             label(r"orders: \ 100 a year on average, \ s.d.\ 20", font_size=22, color=LAB),
-            label(r"a slip's worth of capacity costs \$250 a boat a year; \\ a boat built earns a margin of \$1{,}000",
+            flush(r"a slip's worth of capacity costs \$250 a boat a year; \\ a boat built earns a margin of \$1{,}000",
                   font_size=22),
-            label(r"build until the chance of using the last unit \\ equals its cost over its margin:", font_size=22),
+            flush(r"build until the chance of using the last unit \\ equals its cost over its margin:", font_size=22),
             MathTex(r"P(\text{orders} > K) = \frac{c}{m} = 0.25", font_size=34, color=OUT),
-            label(rf"capacity {K:.0f}: \ more than the average, \\ because a lost sale costs more than an idle slip",
+            flush(rf"capacity {K:.0f}: \ more than the average, \\ because a lost sale costs more than an idle slip",
                   font_size=22, color=E.ACCENT),
             label(r"the newsvendor's rule, \ from operations research", font_size=20, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.25).to_edge(RIGHT, buff=0.35)

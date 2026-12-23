@@ -42,11 +42,11 @@ class ReedSolomon(WatchScene):
             label(rf"message \ ({a0}, {a1}, {a2}) \ $\to$ \ $f(x) = {a2}x^2 + {a1}x + {a0}$", font_size=22, color=WHITE),
             label(rf"codeword: \ $f(1), \ldots, f(9)$ \ = \ {', '.join(map(str, r['y']))}", font_size=20, color=HEAD),
             label(r"$k$ = 3 numbers in, \ $n$ = 9 out", font_size=22, color=GREY_A),
-            label(r"two different quadratics agree on at most 2 points, \\ so two codewords differ in at least 7 of "
+            flush(r"two different quadratics agree on at most 2 points, \\ so two codewords differ in at least 7 of "
                   r"the 9", font_size=22, color=YES),
-            label(r"in general: \ $d = n - k + 1$, \ the Singleton bound met with equality: \\ Reed--Solomon codes are "
+            flush(r"in general: \ $d = n - k + 1$, \ the Singleton bound met with equality: \\ Reed--Solomon codes are "
                   r"\textbf{MDS}", font_size=22, color=DATA),
-            label(rf"(the arithmetic is modulo the prime {r['p']}, \\ larger than every value here, \\ so the "
+            flush(rf"(the arithmetic is modulo the prime {r['p']}, \\ larger than every value here, \\ so the "
                   r"picture is honest)", font_size=18, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).next_to(ax, RIGHT, buff=0.6).align_to(ax, UP)
         fit_right(lines)
@@ -89,16 +89,16 @@ class ReedSolomon(WatchScene):
             else:
                 good.add(Dot(ax.c2p(x, yb), radius=0.08, color=HEAD))
         lines = VGroup(
-            label(rf"three values corrupted, \ at $x$ = {', '.join(map(str, r['bad']))}: \\ the receiver does not "
+            flush(rf"three values corrupted, \ at $x$ = {', '.join(map(str, r['bad']))}: \\ the receiver does not "
                   r"know which", font_size=20, color=NO),
-            label(r"\textbf{Berlekamp--Welch}: \ an unknown error locator $E$, \\ zero at the bad points; \ "
+            flush(r"\textbf{Berlekamp--Welch}: \ an unknown error locator $E$, \\ zero at the bad points; \ "
                   r"$y_i E(x_i) = Q(x_i)$ \\ at all nine: \ a linear system", font_size=20, color=WHITE),
-            label(rf"solved: \ $Q/E$ = ({a0}, {a1}, {a2}); \\ the roots of $E$: \ $x$ = "
+            flush(rf"solved: \ $Q/E$ = ({a0}, {a1}, {a2}); \\ the roots of $E$: \ $x$ = "
                   rf"{', '.join(map(str, r['found']))}", font_size=20, color=YES),
             label(r"up to $\lfloor (n-k)/2 \rfloor$ = 3 errors", font_size=20, color=HEAD),
-            label(rf"\textbf{{erasures}}: \ lose any 6; \ the other 3 \\ fix $f$ by Lagrange \ $\to$ "
+            flush(rf"\textbf{{erasures}}: \ lose any 6; \ the other 3 \\ fix $f$ by Lagrange \ $\to$ "
                   rf"({', '.join(map(str, r['lagrange']))})", font_size=20, color=DATA),
-            label(r"in practice: \ Berlekamp--Massey \ (1968--69), \\ then Chien's search and Forney's formula",
+            flush(r"in practice: \ Berlekamp--Massey \ (1968--69), \\ then Chien's search and Forney's formula",
                   font_size=20, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.24).next_to(ax, RIGHT, buff=0.6).align_to(ax, UP)
         fit_right(lines)
@@ -142,14 +142,14 @@ class ReedSolomon(WatchScene):
         back = VGroup(*[Dot(ax.c2p(r["xs"][i], r["y"][i]), radius=0.08, color=YES) for i in gone])
         xs_keep = [r["xs"][i] for i in keep]
         lines = VGroup(
-            label(rf"six values lost, \\ and the receiver \textbf{{knows}} which: \ only $x$ = "
+            flush(rf"six values lost, \\ and the receiver \textbf{{knows}} which: \ only $x$ = "
                   rf"{', '.join(map(str, xs_keep))} remain", font_size=21, color=NO),
-            label(r"a quadratic through three points is unique: \\ \textbf{Lagrange interpolation}", font_size=21,
+            flush(r"a quadratic through three points is unique: \\ \textbf{Lagrange interpolation}", font_size=21,
                   color=WHITE),
             label(r"$f(x) = \sum_i y_i \prod_{j \ne i} \frac{x - x_j}{x_i - x_j}$", font_size=24, color=HEAD),
-            label(rf"computed mod {r['p']}: \ ({', '.join(map(str, r['lagrange']))}): \\ the message, \ and "
+            flush(rf"computed mod {r['p']}: \ ({', '.join(map(str, r['lagrange']))}): \\ the message, \ and "
                   r"every lost value with it", font_size=21, color=YES),
-            label(r"$n - k$ erasures repaired, \ twice as many as errors: \\ the RAID and QR stories of "
+            flush(r"$n - k$ erasures repaired, \ twice as many as errors: \\ the RAID and QR stories of "
                   r"chapters 7 and 13", font_size=21, color=DATA),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).next_to(ax, RIGHT, buff=0.6).align_to(ax, UP)
         fit_right(lines)

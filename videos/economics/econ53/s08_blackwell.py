@@ -74,11 +74,11 @@ class Blackwell(VoiceoverScene):
         cQ = path(ax, th, B["values"]["Q"], BELIEF, 3.0, smooth=False)
         cR = path(ax, th, B["values"]["R"], SENDER, 3.0, smooth=False)
         side = VGroup(
-            label(r"each point: \ a decision maker \\ who acts only if the chance \\ of ``good'' passes a threshold",
+            flush(r"each point: \ a decision maker \\ who acts only if the chance \\ of ``good'' passes a threshold",
                   font_size=18, color=WHITE),
-            label(r"blue P \ is above purple Q \\ everywhere", font_size=19, color=RECEIVER),
-            label(r"gold R \ beats P for the \\ bold, \ loses for the cautious", font_size=19, color=SENDER),
-            label(r"no garbling, \ no ranking: \\ who is better informed \\ depends on who is asking", font_size=19,
+            flush(r"blue P \ is above purple Q \\ everywhere", font_size=19, color=RECEIVER),
+            flush(r"gold R \ beats P for the \\ bold, \ loses for the cautious", font_size=19, color=SENDER),
+            flush(r"no garbling, \ no ranking: \\ who is better informed \\ depends on who is asking", font_size=19,
                   color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.35)
         with self.voiceover(

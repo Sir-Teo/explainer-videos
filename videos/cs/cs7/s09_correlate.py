@@ -70,9 +70,9 @@ class Correlate(WatchScene):
         tab = box(1.6, 2.2, r"\text{2-bit}\\\text{counters}", YES, 20).move_to(RIGHT * 3.6 + UP * 1.4)
         arr = Arrow(x.get_right(), tab.get_left(), buff=0.2, color=HEAD)
         tour = VGroup(
-            label(r"gshare: \ one table of 2-bit counters, \ indexed by \texttt{pc} xor history: \\ one branch in "
+            flush(r"gshare: \ one table of 2-bit counters, \ indexed by \texttt{pc} xor history: \\ one branch in "
                   r"different contexts gets different counters", font_size=22, color=GREY_A),
-            label('our tournament: bimodal counters + gshare + chooser; \\\\ Alpha 21264 instead combined local-history and global-history predictors', font_size=22, color=GREY_A),
+            flush('our tournament: bimodal counters + gshare + chooser; \\\\ Alpha 21264 instead combined local-history and global-history predictors', font_size=22, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(DOWN, buff=0.5)
         with self.voiceover(
             "Global history records recent branch outcomes. <bookmark mark='a'/> McFarling's gshare hashes that "

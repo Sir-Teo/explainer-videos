@@ -35,13 +35,13 @@ class Ladner(WatchScene):
                       label(r"NPI", font_size=20, color=LAM).move_to(mid),
                       label(r"NP \ (if P $\ne$ NP)", font_size=20, color=HEAD).next_to(np_.get_top(), DOWN, buff=0.15))
         lines = VGroup(
-            label(r"if P $\ne$ NP, \ there are problems in NP \\ that are \textbf{neither} in P \textbf{nor} "
+            flush(r"if P $\ne$ NP, \ there are problems in NP \\ that are \textbf{neither} in P \textbf{nor} "
                   r"NP-complete", font_size=21, color=WHITE),
-            label('proof sketch: restrict or pad SAT \\\\ at carefully selected lengths; \\\\ ordinary padding is not trivialization', font_size=21, color=DATA),
-            label('choose lengths by slow diagonalization: \\\\ too many holes puts it in P; \\\\ too few can retain completeness', font_size=21, color=GREY_A),
-            label(r"the construction defeats every polynomial algorithm \\ and every polynomial reduction in turn",
+            flush('proof sketch: restrict or pad SAT \\\\ at carefully selected lengths; \\\\ ordinary padding is not trivialization', font_size=21, color=DATA),
+            flush('choose lengths by slow diagonalization: \\\\ too many holes puts it in P; \\\\ too few can retain completeness', font_size=21, color=GREY_A),
+            flush(r"the construction defeats every polynomial algorithm \\ and every polynomial reduction in turn",
                   font_size=21, color=YES),
-            label(r"the problem it builds is artificial: \\ the question is which \textbf{natural} problems sit there",
+            flush(r"the problem it builds is artificial: \\ the question is which \textbf{natural} problems sit there",
                   font_size=21, color=HEAD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).move_to(RIGHT * 3.5 + DOWN * 0.1)
         fit_right(lines)

@@ -48,7 +48,7 @@ class Hook(WatchScene):
         big = label(result_text, font_size=19, color=NO).next_to(gl, DOWN, buff=.35).align_to(gl, LEFT)
         cfl = VGroup(label(r"2 July 2019: \ Cloudflare", font_size=22, color=HEAD),
                      label(r"one new firewall rule containing \texttt{.*(?:.*=.*)}", font_size=18, color=GREY_A),
-                     label(r"every CPU serving its web traffic, \ worldwide, \\ at 100\% \ for 27 minutes",
+                     flush(r"every CPU serving its web traffic, \ worldwide, \\ at 100\% \ for 27 minutes",
                            font_size=18, color=GREY_A)).arrange(DOWN, aligned_edge=LEFT, buff=0.1).next_to(big, DOWN, buff=0.45)
         cfl.align_to(gl, LEFT)
         with self.voiceover(

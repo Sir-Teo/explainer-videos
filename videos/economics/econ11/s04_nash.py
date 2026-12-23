@@ -59,12 +59,12 @@ class Nash(VoiceoverScene):
         lab_a = label(r"Ana's best response", font_size=17, color=ANA).next_to(a.c2p(qs, 0.5), RIGHT, buff=0.1)
         lab_b = label(r"Bo's best response", font_size=17, color=BO).next_to(a.c2p(0.6, ps), UP, buff=0.08)
         side = VGroup(
-            label(r"Ana prefers the regatta, \ Bo the market, \\ but both would rather be together", font_size=21),
-            label(r"two equilibria in pure strategies: \\ both at the regatta, \ or both at the market", font_size=21,
+            flush(r"Ana prefers the regatta, \ Bo the market, \\ but both would rather be together", font_size=21),
+            flush(r"two equilibria in pure strategies: \\ both at the regatta, \ or both at the market", font_size=21,
                   color=EQ),
-            label(rf"and a third, mixed: \ Ana goes with chance {ps:.2f}, \\ Bo with chance {qs:.2f}", font_size=21,
+            flush(rf"and a third, mixed: \ Ana goes with chance {ps:.2f}, \\ Bo with chance {qs:.2f}", font_size=21,
                   color=EQ),
-            label(rf"in the mixed one, \ each expects only {mix['row']:.2f}: \\ less than the worse of the pure ones",
+            flush(rf"in the mixed one, \ each expects only {mix['row']:.2f}: \\ less than the worse of the pure ones",
                   font_size=21, color=HOLD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).next_to(mat, DOWN, buff=0.45).align_to(mat, LEFT)
         tag = island_tag(corner=DR, font_size=15)

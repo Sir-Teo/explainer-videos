@@ -25,11 +25,11 @@ class Chetty(VoiceoverScene):
         fit = seg(ax, 0, 100 * C["intercept"], 100, 100 * (C["intercept"] + C["slope"]), WHITE, 3)
         flat = seg(ax, 0, 50, 100, 50, GREY_D, 1.5, dashed=True)
         side = VGroup(
-            label(r"children born 1980--82, \\ ranked among their \\ own generation", font_size=17, color=GREY_A),
+            flush(r"children born 1980--82, \\ ranked among their \\ own generation", font_size=17, color=GREY_A),
             label(rf"slope: \ {C['slope']:.3f}", font_size=22, color=WHITE),
-            label(r"10 percentiles richer \\ parents: \ the child is \\ 3.4 percentiles higher", font_size=18,
+            flush(r"10 percentiles richer \\ parents: \ the child is \\ 3.4 percentiles higher", font_size=18,
                   color=CHILD),
-            label(r"grey: \ if parents \\ did not matter", font_size=17, color=GREY_B),
+            flush(r"grey: \ if parents \\ did not matter", font_size=17, color=GREY_B),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.35)
         tag = data_tag(tables.CHETTY_2014.tag + r"; \ Opportunity Insights", corner=DR, font_size=10)
         with self.voiceover(
@@ -80,7 +80,7 @@ class Chetty(VoiceoverScene):
             label(rf"bottom to top: \ {100 * C['q5q1']:.1f}\%", font_size=20, color=E.ACCENT),
             label(rf"stay at the bottom: \ {100 * C['q1q1']:.1f}\%", font_size=20, color=PARENT),
             label(rf"stay at the top: \ {100 * C['q5q5']:.1f}\%", font_size=20, color=CHILD),
-            label(r"with no link, \\ every cell would be 20", font_size=18, color=GREY_A),
+            flush(r"with no link, \\ every cell would be 20", font_size=18, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.5)
         tag = data_tag(r"Opportunity Insights: \ the 100 $\times$ 100 transition matrix, \ summed by fifths",
                        corner=DR, font_size=11)

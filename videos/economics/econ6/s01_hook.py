@@ -43,11 +43,11 @@ class Hook(VoiceoverScene):
             DOWN * 0.35)
         facts = VGroup(
             label(rf"{t['households']:,} of the poorest urban households".replace(",", "{,}"), font_size=32),
-            label(rf"in {t['counties']} county towns: \\ {t['per_province']} in Hunan (rice), \ {t['per_province']} "
+            flush(rf"in {t['counties']} county towns: \\ {t['per_province']} in Hunan (rice), \ {t['per_province']} "
                   r"in Gansu (wheat flour)", font_size=27, color=GREY_A),
-            label(rf"rice cost {t['rice_price_hunan']:.2f} yuan a jin (500 g): \\ the vouchers cut it by up to a "
+            flush(rf"rice cost {t['rice_price_hunan']:.2f} yuan a jin (500 g): \\ the vouchers cut it by up to a "
                   r"quarter", font_size=29, color=COCO),
-            label(r"a control group got none; \ each household's voucher \\ was drawn at random, \ June to October",
+            flush(r"a control group got none; \ each household's voucher \\ was drawn at random, \ June to October",
                   font_size=27, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.42).next_to(cards, RIGHT, buff=0.7)
         tag = published_tag(r"Jensen and Miller, AER (2008)", corner=DR, font_size=15)

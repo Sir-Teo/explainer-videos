@@ -31,10 +31,10 @@ class Mergers(VoiceoverScene):
                       label(r"before \ + \ after \\ diversifying", font_size=14, color=GREY_A).next_to(
                           ax.ax.c2p(1, 0), UP, buff=0.1))
         side = VGroup(
-            label(r"a diversified firm's value against the sum of its parts, \\ each valued like a firm that does "
+            flush(r"a diversified firm's value against the sum of its parts, \\ each valued like a firm that does "
                   r"only that", font_size=19, color=WHITE),
             label(rf"the Island: \ {total:.1f}\%", font_size=21, color=COST),
-            label(rf"grey: \ {before:.1f} points were there before the firms diversified; \\ red: \ "
+            flush(rf"grey: \ {before:.1f} points were there before the firms diversified; \\ red: \ "
                   rf"{after:.1f} came after".replace("-", "{-}"), font_size=19, color=GREY_A),
             label(r"America, \ 1986--91: \ diversified firms worth 13--15\% less \ (Berger and Ofek)",
                   font_size=19, color=E.ACCENT),

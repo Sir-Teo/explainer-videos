@@ -97,7 +97,7 @@ class PlayIt(VoiceoverScene):
         notes = VGroup(
             label(rf"best of the five: \ \${best['fare']:.0f}, \ \${best['revenue']:.0f}; \ the very best fare, "
                   rf"\${f['best_fare']:.2f}, \ earns \${f['best_revenue']:.0f}", font_size=22, color=PROFIT),
-            label(rf"at \${best['fare']:.0f}, \ {100 - best['cross']} islanders stay home, \\ though carrying them "
+            flush(rf"at \${best['fare']:.0f}, \ {100 - best['cross']} islanders stay home, \\ though carrying them "
                   rf"would cost nothing: \ \${best['lost']:.0f} of value lost", font_size=22, color=DWL),
             label(r"a fare low enough to fill the ferry earns less, \ and wastes almost nothing", font_size=21,
                   color=GREY_A),

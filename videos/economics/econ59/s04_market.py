@@ -118,7 +118,7 @@ class Market(VoiceoverScene):
         side = VGroup(
             label(rf"at competitive prices \ (Alder \${pc[0]:.2f}): \ the rise pays", font_size=20, color=WHITE),
             label(rf"at monopoly prices \ (Alder \${pm[0]:.2f}): \ it does not", font_size=20, color=CARTEL),
-            label(r"so a firm that already has market power \\ looks as if it has none", font_size=21,
+            flush(r"so a firm that already has market power \\ looks as if it has none", font_size=21,
                   color=E.ACCENT),
             history_card(1956, r"United States v. du Pont", r"cellophane competes with every flexible wrapping, "
                          r"\ the Supreme Court found; \ at du Pont's prices, \ perhaps it did", color=DEF, width=5.8,

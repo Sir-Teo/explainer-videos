@@ -53,11 +53,11 @@ class Regulation(VoiceoverScene):
         p_hi0 = dot(ax, G["q_hi_full"], R["c_hi"], GREY_B, 0.09)
         p_hi = dot(ax, G["q_hi"], G["p_hi"], LOSS, 0.1)
         side = VGroup(
-            label(rf"low cost: \ efficient output, \\ {G['q_lo']:.0f} units", font_size=18, color=GAIN),
-            label(rf"high cost: \ output cut from \\ {G['q_hi_full']:.0f} to {G['q_hi']:.1f}; \ price "
+            flush(rf"low cost: \ efficient output, \\ {G['q_lo']:.0f} units", font_size=18, color=GAIN),
+            flush(rf"high cost: \ output cut from \\ {G['q_hi_full']:.0f} to {G['q_hi']:.1f}; \ price "
                   rf"{G['p_hi']:.1f} \\ against a cost of {R['c_hi']:.0f}", font_size=18, color=LOSS),
-            label(rf"the rent falls from \\ {G['rent_full']:.0f} to {G['rent']:.1f}", font_size=18, color=FIRM1),
-            label(rf"profits weighted {R['weight']} \\ against consumers' 1", font_size=17, color=GREY_A),
+            flush(rf"the rent falls from \\ {G['rent_full']:.0f} to {G['rent']:.1f}", font_size=18, color=FIRM1),
+            flush(rf"profits weighted {R['weight']} \\ against consumers' 1", font_size=17, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.33).to_edge(RIGHT, buff=0.35)
         tag = published_tag(tables.REGULATION.tag + r"; \ the Island", corner=DR, font_size=11)
         with self.voiceover(
@@ -93,8 +93,8 @@ class Regulation(VoiceoverScene):
         side = VGroup(
             label(r"red: \ high-cost output", font_size=18, color=LOSS),
             label(r"gold: \ the rent", font_size=18, color=FIRM1),
-            label(r"weight 1: \ rents cost \\ nothing, \ no distortion", font_size=18, color=GAIN),
-            label(r"Laffont and Tirole: \\ the same logic for \\ procurement and \\ price caps", font_size=18,
+            flush(r"weight 1: \ rents cost \\ nothing, \ no distortion", font_size=18, color=GAIN),
+            flush(r"Laffont and Tirole: \\ the same logic for \\ procurement and \\ price caps", font_size=18,
                   color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.33).to_edge(RIGHT, buff=0.35)
         tag = published_tag(tables.REGULATION.tag + r"; \ the Island", corner=DR, font_size=11)

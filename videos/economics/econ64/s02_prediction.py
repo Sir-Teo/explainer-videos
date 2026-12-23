@@ -62,11 +62,11 @@ class Prediction(VoiceoverScene):
         side = VGroup(
             label(rf"{Cc['n']:,} defendants: \ half to train, \ half to test".replace(",", "{,}"), font_size=20,
                   color=WHITE),
-            label(r"trained only on the released \\ (their outcomes are the only ones seen)", font_size=20,
+            flush(r"trained only on the released \\ (their outcomes are the only ones seen)", font_size=20,
                   color=GAIN),
-            label(r"a random forest: \ age, \ prior arrests, \\ missed court dates, \ the charge, \ a job",
+            flush(r"a random forest: \ age, \ prior arrests, \\ missed court dates, \ the charge, \ a job",
                   font_size=20, color=ALGO),
-            label(r"gold: \ each tenth of predicted risk \\ against the truth the Island knows", font_size=20,
+            flush(r"gold: \ each tenth of predicted risk \\ against the truth the Island knows", font_size=20,
                   color=TRUTHC),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.4)
         tag = island_tag(r"the Island: \ risks planted; \ agora.learn.courts", corner=DL, font_size=12)

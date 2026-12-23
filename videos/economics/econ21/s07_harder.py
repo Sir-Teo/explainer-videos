@@ -92,11 +92,11 @@ class Harder(VoiceoverScene):
         p = s["params"]
         side = VGroup(
             MathTex(r"\dot A = \theta\, S^{\lambda} A^{\phi}, \quad \phi < 1", font_size=36),
-            label(r"each idea makes the next one harder \\ when $\phi < 1$", font_size=19, color=GREY_A),
+            flush(r"each idea makes the next one harder \\ when $\phi < 1$", font_size=19, color=GREY_A),
             MathTex(r"g_A \to \frac{\lambda n}{1-\phi}", font_size=40, color=CONS),
-            label(rf"researchers grow {pc(p['n'])} a year, \\ $1-\phi = {1 - p['phi']:g}$: \ "
+            flush(rf"researchers grow {pc(p['n'])} a year, \\ $1-\phi = {1 - p['phi']:g}$: \ "
                   rf"$g_A \to {pc(s['long_run'])}$", font_size=19, color=CONS),
-            label(r"growth now depends on the growth \\ of researchers, \ not their number", font_size=19,
+            flush(r"growth now depends on the growth \\ of researchers, \ not their number", font_size=19,
                   color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.3)
         tag = agora_tag(corner=DR, font_size=14)

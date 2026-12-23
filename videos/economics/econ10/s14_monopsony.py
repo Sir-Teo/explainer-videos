@@ -35,14 +35,14 @@ class Monopsony(VoiceoverScene):
                        label(r"what a shipwright adds", font_size=17, color=MRP).next_to(a.c2p(4, 25), UR,
                                                                                          buff=0.06))
         side = VGroup(
-            label(r"Crusoe's yard is the only employer: \\ to hire more he must raise everyone's wage", font_size=22),
+            flush(r"Crusoe's yard is the only employer: \\ to hire more he must raise everyone's wage", font_size=22),
             label(r"so an extra worker costs more than the wage", font_size=22, color=MCL),
             label(rf"he hires {mo['L']:.0f}, \ at \${mo['w']:.0f} a day, \ though each adds \${m['mrp']:.0f}", font_size=22,
                   color=SUP),
             label(rf"competition would hire {co['L']:.0f} at \${co['w']:.0f}", font_size=22, color=GREY_A),
             label(rf"a minimum wage of \${mn['w']:.0f}: \ {mn['L']:.0f} hired, \ at a higher wage", font_size=22,
                   color=E.ACCENT),
-            label(r"in monopsony, \ a minimum wage can raise employment: \\ whether it does is Part 38's question",
+            flush(r"in monopsony, \ a minimum wage can raise employment: \\ whether it does is Part 38's question",
                   font_size=21, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.28).to_edge(RIGHT, buff=0.4)
         tag = agora_tag(corner=DR, font_size=15)

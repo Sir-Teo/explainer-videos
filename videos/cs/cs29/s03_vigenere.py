@@ -107,13 +107,13 @@ class Vigenere(WatchScene):
         for t_ in (el, rl):
             t_.add_background_rectangle(color=BG, opacity=0.85, buff=0.04)
         notes = VGroup(
-            label(r"IC: \ the chance that two letters \\ picked at random are equal", font_size=20, color=WHITE),
-            label(r"$\mathrm{IC} = \sum_c p_c^2$: \ English is lumpy, \\ so it scores high", font_size=20,
+            flush(r"IC: \ the chance that two letters \\ picked at random are equal", font_size=20, color=WHITE),
+            flush(r"$\mathrm{IC} = \sum_c p_c^2$: \ English is lumpy, \\ so it scores high", font_size=20,
                   color=GREY_A),
-            label(rf"whole ciphertext: \ {v['ioc_cipher']:.3f}, \\ close to random", font_size=20, color=DATA),
-            label(r"split into $L$ columns: \ if $L$ is right, \\ each column is one Caesar shift \\ of English",
+            flush(rf"whole ciphertext: \ {v['ioc_cipher']:.3f}, \\ close to random", font_size=20, color=DATA),
+            flush(r"split into $L$ columns: \ if $L$ is right, \\ each column is one Caesar shift \\ of English",
                   font_size=20, color=HEAD),
-            label(rf"peaks at $L$ = 7 and 14: \\ the key has 7 letters", font_size=20, color=YES),
+            flush(rf"peaks at $L$ = 7 and 14: \\ the key has 7 letters", font_size=20, color=YES),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.26).next_to(ax, RIGHT, buff=0.5).align_to(ax, UP)
         fit_right(notes)
         with self.voiceover(

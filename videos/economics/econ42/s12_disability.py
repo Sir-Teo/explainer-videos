@@ -102,11 +102,11 @@ class Disability(VoiceoverScene):
                    yfmt=lambda v: f"{100 * v:.0f}", font_size=14)
         ln = path(ax, sev, eff, LOSS, 3.4)
         side = VGroup(
-            label(r"the Island: \ the less severe, \\ the more work benefits \\ displace", font_size=18,
+            flush(r"the Island: \ the less severe, \\ the more work benefits \\ displace", font_size=18,
                   color=LOSS),
-            label(rf"Maestas, \ Mullen and Strand: \\ from {D['lo']} for the most \\ severe to {D['hi']} points "
+            flush(rf"Maestas, \ Mullen and Strand: \\ from {D['lo']} for the most \\ severe to {D['hi']} points "
                   r"\\ for the least", font_size=18, color=E.ACCENT),
-            label(r"the hard part: \\ telling them apart", font_size=19, color=HOLD),
+            flush(r"the hard part: \\ telling them apart", font_size=19, color=HOLD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.35)
         tag = published_tag(tables.DISABILITY_2013.tag, corner=DR, font_size=11)
         with self.voiceover(

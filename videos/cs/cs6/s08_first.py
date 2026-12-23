@@ -145,11 +145,11 @@ class First(WatchScene):
                      Arrow(ex.get_right(), gl.get_left(), buff=0.2, color=GREY_B))
         eq = MathTex(r"=", font_size=60, color=YES).move_to(LEFT * 0.6 + UP * 0.1).rotate(PI / 2)
         res = VGroup(
-            label(rf"{st['table']['agree']} of {st['table']['programs']} programs: \\ final registers, \ every byte of "
+            flush(rf"{st['table']['agree']} of {st['table']['programs']} programs: \\ final registers, \ every byte of "
                   r"memory, \\ the step count", font_size=24, color=YES),
             label(rf"{fmt(st['table']['instructions'])} instructions; \ with both control units", font_size=24,
                   color=GREY_A),
-            label(r"the emulator: \ a page of \texttt{if}s; \\ the gate-level machine: \ the circuit", font_size=22,
+            flush(r"the emulator: \ a page of \texttt{if}s; \\ the gate-level machine: \ the circuit", font_size=22,
                   color=GREY_B),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).move_to(RIGHT * 3.9 + UP * 0.1)
         sp = label(r"the netlist is compiled to C, \ one line per gate: \ thousands of cycles a second", font_size=22,

@@ -47,9 +47,9 @@ class Deadlock(WatchScene):
             label(r"each: \ lock left fork, \ lock right fork, \ eat, \ put both down", font_size=20, color=WHITE),
             label(r"the checker's deadlock, \ 5 steps:", font_size=20, color=NO),
             steps,
-            label(rf"every philosopher holds one fork \\ and waits for the next: \ a \textbf{{cycle}}", font_size=20,
+            flush(rf"every philosopher holds one fork \\ and waits for the next: \ a \textbf{{cycle}}", font_size=20,
                   color=NO),
-            label(rf"one philosopher takes the right fork first: \\ no deadlock in {num(d['ordered']['states'])} "
+            flush(rf"one philosopher takes the right fork first: \\ no deadlock in {num(d['ordered']['states'])} "
                   rf"states", font_size=20, color=YES),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.22).to_edge(RIGHT, buff=0.6).shift(DOWN * 0.1)
         with self.voiceover(
@@ -121,14 +121,14 @@ class Deadlock(WatchScene):
         req = d["requests"]
         safe = " $\\rightarrow$ ".join(f"P{i}" for i in d["safe"])
         notes = VGroup(
-            label(rf"three resource types, \ {' '.join(map(str, d['total']))} in all; \\ free now: \ "
+            flush(rf"three resource types, \ {' '.join(map(str, d['total']))} in all; \\ free now: \ "
                   rf"{' '.join(map(str, d['avail']))}", font_size=20, color=WHITE),
-            label(rf"\textbf{{safe}}: \ some order lets everyone finish: \\ {safe}", font_size=20, color=YES),
+            flush(rf"\textbf{{safe}}: \ some order lets everyone finish: \\ {safe}", font_size=20, color=YES),
             label(rf"P{req[0]['p']} asks for {' '.join(map(str, req[0]['req']))}: \ still safe, \ granted",
                   font_size=20, color=YES),
-            label(rf"P{req[2]['p']} asks for {' '.join(map(str, req[2]['req']))}: \ available, \\ but no safe order "
+            flush(rf"P{req[2]['p']} asks for {' '.join(map(str, req[2]['req']))}: \ available, \\ but no safe order "
                   rf"would remain: \ \textbf{{refused}}", font_size=20, color=NO),
-            label(r"needs each thread's maximum in advance: \\ rare outside batch systems", font_size=20,
+            flush(r"needs each thread's maximum in advance: \\ rare outside batch systems", font_size=20,
                   color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.28).next_to(tab, RIGHT, buff=0.5).align_to(tab, UP)
         if notes.get_right()[0] > 6.9:

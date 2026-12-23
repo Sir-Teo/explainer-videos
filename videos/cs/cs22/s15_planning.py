@@ -54,10 +54,10 @@ class Planning(WatchScene):
         route = VMobject(color=YES, stroke_width=4).set_points_as_corners([f(p) for p in path])
         side = VGroup(
             label(r"a triangle that can only slide", font_size=21, color=HEAD),
-            label(r"grow each obstacle by the robot: \\ obstacle $\oplus\, (-$robot$)$, \ a Minkowski sum", font_size=21,
+            flush(r"grow each obstacle by the robot: \\ obstacle $\oplus\, (-$robot$)$, \ a Minkowski sum", font_size=21,
                   color=NO),
-            label(r"now the robot is a \textbf{point}: \\ its reference corner", font_size=21, color=WHITE),
-            label(rf"shortest paths bend only at corners: \\ the \textbf{{visibility graph}}, \ {d['edges']} edges",
+            flush(r"now the robot is a \textbf{point}: \\ its reference corner", font_size=21, color=WHITE),
+            flush(rf"shortest paths bend only at corners: \\ the \textbf{{visibility graph}}, \ {d['edges']} edges",
                   font_size=21, color=GREY_A),
             label(rf"Dijkstra \ (Part 18): \ length {d['length']:.2f}", font_size=21, color=YES),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.35)
@@ -103,13 +103,13 @@ class Planning(WatchScene):
         best = VMobject(color=YES, stroke_width=3).set_points_as_corners([f(tuple(p)) for p in d["path"]])
         rl = sum(np.hypot(b[0] - a[0], b[1] - a[1]) for a, b in zip(d["rrt_path"], d["rrt_path"][1:]))
         side = VGroup(
-            label(r"sample a random point; \\ step from the nearest tree node towards it; \\ keep the step if it "
+            flush(r"sample a random point; \\ step from the nearest tree node towards it; \\ keep the step if it "
                   r"is free", font_size=21, color=LAM),
-            label(rf"this tree: \\ {len(nodes)} nodes, \\ a path of {rl:.1f}", font_size=21, color=HEAD),
-            label(rf"the visibility graph's optimum: \\ {d['length']:.2f}", font_size=21, color=YES),
-            label(rf"over {len(d['rrt_runs'])} seeds: \\ all found a path, \\ {d['rrt_mean_ratio']:.2f}"
+            flush(rf"this tree: \\ {len(nodes)} nodes, \\ a path of {rl:.1f}", font_size=21, color=HEAD),
+            flush(rf"the visibility graph's optimum: \\ {d['length']:.2f}", font_size=21, color=YES),
+            flush(rf"over {len(d['rrt_runs'])} seeds: \\ all found a path, \\ {d['rrt_mean_ratio']:.2f}"
                   rf"$\times$ the optimum on average", font_size=21, color=WHITE),
-            label('general method: \\\\ sampling, distance metric and collision tests; \\\\ no explicit corner list', font_size=21,
+            flush('general method: \\\\ sampling, distance metric and collision tests; \\\\ no explicit corner list', font_size=21,
                   color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.35)
         if side.width > 4.4:

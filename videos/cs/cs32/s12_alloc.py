@@ -74,15 +74,15 @@ class Alloc(WatchScene):
         k1 = label(r"free pages", font_size=17, color=YES).next_to(ax.c2p(2600, 960), UP, buff=0.05)
         k2 = label(r"largest free block", font_size=17, color=HEAD).next_to(ax.c2p(900, 512), UP, buff=0.05)
         notes = VGroup(
-            label(rf"1{{,}}024 pages, \ 3{{,}}000 steps: \\ {d['splits']} splits, \ {d['merges']} merges", font_size=20,
+            flush(rf"1{{,}}024 pages, \ 3{{,}}000 steps: \\ {d['splits']} splits, \ {d['merges']} merges", font_size=20,
                   color=WHITE),
-            label(rf"requests refused: \ \textbf{{{d['fails']}}}; \\ a free block of {min(p['largest'] for p in ser)}+ pages "
+            flush(rf"requests refused: \ \textbf{{{d['fails']}}}; \\ a free block of {min(p['largest'] for p in ser)}+ pages "
                   r"at every step", font_size=20, color=YES),
-            label(rf"chapter 2's segments, \ same pool: \\ {s['fails']} refused, \ largest hole {s['largest']}",
+            flush(rf"chapter 2's segments, \ same pool: \\ {s['fails']} refused, \ largest hole {s['largest']}",
                   font_size=20, color=NO),
-            label(r"the price is \textbf{internal} fragmentation: \\ 5 pages take a block of 8", font_size=20,
+            flush(r"the price is \textbf{internal} fragmentation: \\ 5 pages take a block of 8", font_size=20,
                   color=HEAD),
-            label(r"Linux keeps orders 0--10: \\ \texttt{/proc/buddyinfo} lists them", font_size=20, color=GREY_A),
+            flush(r"Linux keeps orders 0--10: \\ \texttt{/proc/buddyinfo} lists them", font_size=20, color=GREY_A),
         ).arrange(DOWN, buff=0.22, aligned_edge=LEFT).next_to(ax, RIGHT, buff=0.5).align_to(ax, UP)
         fit_right(notes)
         with self.voiceover(
@@ -128,10 +128,10 @@ class Alloc(WatchScene):
         tot = sum(mib) / 1024
         notes = VGroup(
             label(rf"zone {d['zone']}: \ {tot:.1f} GiB free", font_size=21, color=WHITE),
-            label(rf"{mib[-1] / sum(mib):.0%} of it in 4 MiB blocks, \\ the largest order".replace("%", r"\%"),
+            flush(rf"{mib[-1] / sum(mib):.0%} of it in 4 MiB blocks, \\ the largest order".replace("%", r"\%"),
                   font_size=21, color=YES),
-            label(rf"only {counts[0]} single pages: \\ freed pages merge with their buddies", font_size=21, color=HEAD),
-            label(r"a busy machine runs low on high orders: \\ then huge pages need \textbf{compaction}, \\ moving pages "
+            flush(rf"only {counts[0]} single pages: \\ freed pages merge with their buddies", font_size=21, color=HEAD),
+            flush(r"a busy machine runs low on high orders: \\ then huge pages need \textbf{compaction}, \\ moving pages "
                   r"to rebuild free blocks", font_size=21, color=NO),
         ).arrange(DOWN, buff=0.3, aligned_edge=LEFT).next_to(bars, RIGHT, buff=0.8).align_to(bars, UP)
         fit_right(notes)

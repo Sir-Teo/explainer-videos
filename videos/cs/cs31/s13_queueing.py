@@ -173,9 +173,9 @@ class Queueing(WatchScene):
             label(r"$1/(1 - \rho)$, \ and the simulation \ (dots, \ a million jobs each)", font_size=20, color=WHITE),
             label(rf"50\% busy: \ {p50['sim']:.1f} service times", font_size=21, color=YES),
             label(rf"90\% busy: \ {p90['sim']:.1f}: \ five times worse", font_size=21, color=NO),
-            label(rf"and the tail: \ at 90\%, \ 1 in 100 takes {math.log(100) / 0.1:.0f} service times \\ "
+            flush(rf"and the tail: \ at 90\%, \ 1 in 100 takes {math.log(100) / 0.1:.0f} service times \\ "
                   rf"(exactly $\ln 100 / (1 - \rho)$; \ simulated {p90['p99']:.0f})", font_size=21, color=NO),
-            label(r"each step closer to 100\% costs more than the last: \\ capacity planners aim for 50--70\%",
+            flush(r"each step closer to 100\% costs more than the last: \\ capacity planners aim for 50--70\%",
                   font_size=20, color=HEAD),
         ).arrange(DOWN, buff=0.25, aligned_edge=LEFT).next_to(ax, RIGHT, buff=0.5).align_to(ax, UP)
         fit_right(notes)

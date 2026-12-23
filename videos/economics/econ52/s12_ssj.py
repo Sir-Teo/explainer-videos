@@ -89,8 +89,8 @@ class Jacobians(VoiceoverScene):
         curves = VGroup(*[path(ax, np.arange(20), np.array(J["col_fake"][str(s)])[:20], c, 2.6, smooth=False)
                           for s, c in zip(J["cols"][:2], cols)])
         side = VGroup(
-            label(r"gold: \ income today, \ spent \\ mostly at once, \ then less", font_size=17, color=INDIRECT),
-            label(r"green: \ income announced for \\ quarter 10: \ some spent before \\ it arrives", font_size=17,
+            flush(r"gold: \ income today, \ spent \\ mostly at once, \ then less", font_size=17, color=INDIRECT),
+            flush(r"green: \ income announced for \\ quarter 10: \ some spent before \\ it arrives", font_size=17,
                   color=MANY),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).next_to(ax, DOWN, buff=0.5).align_to(ax, LEFT)
         with self.voiceover(
@@ -156,9 +156,9 @@ class Jacobians(VoiceoverScene):
                                if t % 2 == 0]))
         side = VGroup(
             label(r"lines: \ the fake-news algorithm", font_size=19, color=WHITE),
-            label(r"dots: \ brute force, \ the economy \\ solved again for each column", font_size=19, color=GREY_A),
+            flush(r"dots: \ brute force, \ the economy \\ solved again for each column", font_size=19, color=GREY_A),
             label(r"largest difference: \ $" + _sci(J["max_error"]) + "$", font_size=18, color=WHITE),
-            label(rf"all {2 * J['T']} columns: \\ fake news {J['fake_seconds']:.2f} s \\ brute force about "
+            flush(rf"all {2 * J['T']} columns: \\ fake news {J['fake_seconds']:.2f} s \\ brute force about "
                   rf"{J['brute_seconds_all']:.0f} s \\ (estimated from three)", font_size=20, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.3)
         tag = published_tag(r"Auclert, \ Bardóczy, \ Rognlie and Straub, \ Econometrica 89(5) (2021)", corner=DR,

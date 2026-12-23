@@ -25,10 +25,10 @@ class Frontier(VoiceoverScene):
         line = path(ax, t, I["share"], RATE, 3.2, smooth=False)
         side = VGroup(
             label(rf"the 1980s and 1990s: \ up to {I['peak_80s']:.1f}\%", font_size=18, color=RATE),
-            label(rf"the 2010s: \ as low as {I['min']:.1f}\%, \\ with debt rising", font_size=18, color=OUTPUT),
-            label(rf"now: \ {I['last']:.1f}\%, \ \${I['level_last'] / 1000:.2f} trillion a year, \\ with debt at "
+            flush(rf"the 2010s: \ as low as {I['min']:.1f}\%, \\ with debt rising", font_size=18, color=OUTPUT),
+            flush(rf"now: \ {I['last']:.1f}\%, \ \${I['level_last'] / 1000:.2f} trillion a year, \\ with debt at "
                   rf"{D['last']:.0f}\% of GDP", font_size=18, color=INFL),
-            label(r"the same debt costs more \\ when r rises toward g", font_size=19, color=WHITE),
+            flush(r"the same debt costs more \\ when r rises toward g", font_size=19, color=WHITE),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.36).to_edge(RIGHT, buff=0.3)
         tag = data_tag(r"BEA via FRED; \ OMB via FRED", corner=DR, font_size=12)
         with self.voiceover(

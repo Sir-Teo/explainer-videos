@@ -55,12 +55,12 @@ class Bounds(WatchScene):
             d = Dot(ax.c2p(p["delta"], p["R"]), radius=0.07, color=DATA)
             pts.add(VGroup(d, label(p["name"], font_size=14, color=DATA).next_to(d, RIGHT, buff=0.08)))
         notes = VGroup(
-            label(r"curves: \ asymptotic binary code families \\ blue points: \ finite examples", font_size=20, color=WHITE),
-            label(r"upper bounds on limiting rate; \\ finite codes need finite-length bounds", font_size=20, color=NO),
-            label(r"Gilbert \ (1952), \ Varshamov \ (1957): \\ \textbf{random} codes reach $1 - H(\delta)$",
+            flush(r"curves: \ asymptotic binary code families \\ blue points: \ finite examples", font_size=20, color=WHITE),
+            flush(r"upper bounds on limiting rate; \\ finite codes need finite-length bounds", font_size=20, color=NO),
+            flush(r"Gilbert \ (1952), \ Varshamov \ (1957): \\ \textbf{random} codes reach $1 - H(\delta)$",
                   font_size=20, color=YES),
-            label(r"the shaded gap has been open \\ for almost 70 years", font_size=20, color=LAM),
-            label(r"binary codes beating GV \\ for long lengths: \ unknown", font_size=20, color=GREY_A),
+            flush(r"the shaded gap has been open \\ for almost 70 years", font_size=20, color=LAM),
+            flush(r"binary codes beating GV \\ for long lengths: \ unknown", font_size=20, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).next_to(ax, RIGHT, buff=0.7).align_to(ax, UP)
         fit_right(notes)
         with self.voiceover(
@@ -109,17 +109,17 @@ class Bounds(WatchScene):
                       for w, v in enumerate(vals) if v])
         bl = label(r"codewords of each weight", font_size=17, color=GREY_A).next_to(VGroup(bars, wl), DOWN, buff=0.2)
         lines = VGroup(
-            label(r"$g(x) = x^{11} + x^{10} + x^6 + x^5 + x^4 + x^2 + 1$: \\ 12 data bits, \ 23 bits sent", font_size=21,
+            flush(r"$g(x) = x^{11} + x^{10} + x^6 + x^5 + x^4 + x^2 + 1$: \\ 12 data bits, \ 23 bits sent", font_size=21,
                   color=WHITE),
-            label(rf"we enumerated all {words(g['count'])} codewords: \\ minimum weight {g['dmin']}, \ so it corrects 3 "
+            flush(rf"we enumerated all {words(g['count'])} codewords: \\ minimum weight {g['dmin']}, \ so it corrects 3 "
                   r"errors", font_size=21, color=DATA),
-            label(rf"each ball of radius 3 holds {words(g['ball'])} words; \\ $4{{,}}096 \times 2{{,}}048 = 2^{{23}}$: "
+            flush(rf"each ball of radius 3 holds {words(g['ball'])} words; \\ $4{{,}}096 \times 2{{,}}048 = 2^{{23}}$: "
                   r"the balls tile the space", font_size=21, color=YES),
-            label(r"nontrivial perfect binary code parameters: \\ repetition, \ Hamming, \ and Golay \ (Tiet\"av\"ainen, "
+            flush(r"nontrivial perfect binary code parameters: \\ repetition, \ Hamming, \ and Golay \ (Tiet\"av\"ainen, "
                   r"1973)", font_size=21, color=HEAD),
-            label(r"Voyager 1 and 2 sent colour images \\ from Jupiter and Saturn with its extended form", font_size=21,
+            flush(r"Voyager 1 and 2 sent colour images \\ from Jupiter and Saturn with its extended form", font_size=21,
                   color=LAM),
-            label(r"its 24-bit cousin builds the Leech lattice: \\ the densest packing in 24 dimensions \ (2017)",
+            flush(r"its 24-bit cousin builds the Leech lattice: \\ the densest packing in 24 dimensions \ (2017)",
                   font_size=21, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.28).next_to(head, DOWN, buff=0.5)
         lines.next_to(bars, RIGHT, buff=0.6).align_to(lines, UP)

@@ -31,7 +31,7 @@ class Value(VoiceoverScene):
         f = MathTex(r"\text{MVPF} = \frac{\text{what recipients would pay}}{\text{net cost to the government}}",
                     font_size=32, color=THEORY).to_edge(UP, buff=0.45)
         side = VGroup(
-            label(rf"no later return: \\ {wtp:.1f} / {cost:.1f} = {B['rows'][0]['mvpf']:.2f}", font_size=18,
+            flush(rf"no later return: \\ {wtp:.1f} / {cost:.1f} = {B['rows'][0]['mvpf']:.2f}", font_size=18,
                   color=WHITE),
             label(rf"a quarter repaid: \ {B['rows'][3]['mvpf']:.2f}", font_size=18, color=EVIDENCE),
             label(rf"a half repaid: \ {B['rows'][6]['mvpf']:.2f}", font_size=18, color=EVIDENCE),

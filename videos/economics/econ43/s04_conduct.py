@@ -28,12 +28,12 @@ class Conduct(VoiceoverScene):
         mrs = VGroup(*[seg(ax, 0, 10 + e["y"], (10 + e["y"]) / 2, 0, COST, 1.4, dashed=True) for e in A])
         dots = VGroup(*[dot(ax, e["Q"], e["P"], WHITE, 0.1) for e in A])
         side = VGroup(
-            label(r"blue: \ demand, \\ shifting out", font_size=18, color=DEMAND),
-            label(r"story A: \ competitive firms; \\ marginal cost rises \\ with output \ (gold)", font_size=18,
+            flush(r"blue: \ demand, \\ shifting out", font_size=18, color=DEMAND),
+            flush(r"story A: \ competitive firms; \\ marginal cost rises \\ with output \ (gold)", font_size=18,
                   color=SUPPLY),
-            label(r"story B: \ a monopolist; \\ flat marginal cost; \\ it sets marginal revenue \\ equal to it "
+            flush(r"story B: \ a monopolist; \\ flat marginal cost; \\ it sets marginal revenue \\ equal to it "
                   r"(red)", font_size=18, color=COST),
-            label(r"the same prices and \\ quantities, \ every time", font_size=19, color=E.ACCENT),
+            flush(r"the same prices and \\ quantities, \ every time", font_size=19, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.35)
         tag = published_tag(tables.BRESNAHAN_1982.tag + r"; \ the Island", corner=DR, font_size=11)
         with self.voiceover(
@@ -73,10 +73,10 @@ class Conduct(VoiceoverScene):
         pa = dot(ax, a["Q"], a["P"], SUPPLY, 0.11)
         pb = dot(ax, b["Q"], b["P"], COST, 0.11)
         side = VGroup(
-            label(r"now demand rotates: \\ buyers become more \\ sensitive to price", font_size=18, color=DEMAND),
-            label(rf"A: \ price {a['P']:.2f}, \\ quantity {a['Q']:.2f}", font_size=19, color=SUPPLY),
-            label(rf"B: \ price {b['P']:.2f}, \\ quantity {b['Q']:.2f}", font_size=19, color=COST),
-            label(r"a monopolist answers \\ the slope of demand; \\ a price-taker does not", font_size=19,
+            flush(r"now demand rotates: \\ buyers become more \\ sensitive to price", font_size=18, color=DEMAND),
+            flush(rf"A: \ price {a['P']:.2f}, \\ quantity {a['Q']:.2f}", font_size=19, color=SUPPLY),
+            flush(rf"B: \ price {b['P']:.2f}, \\ quantity {b['Q']:.2f}", font_size=19, color=COST),
+            flush(r"a monopolist answers \\ the slope of demand; \\ a price-taker does not", font_size=19,
                   color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.35)
         tag = published_tag(tables.BRESNAHAN_1982.tag + r"; \ the Island", corner=DR, font_size=11)

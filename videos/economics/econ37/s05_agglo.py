@@ -59,7 +59,7 @@ class Agglo(VoiceoverScene):
         side = VGroup(
             label(rf"the slope across towns: \ {A['naive']:.3f}", font_size=20, color=E.ACCENT),
             label(rf"planted: \ {A['gamma']:.2f}", font_size=20, color=GAIN),
-            label(r"abler workers choose \\ denser towns: \ the slope \\ mixes what a town does \\ with who lives "
+            flush(r"abler workers choose \\ denser towns: \ the slope \\ mixes what a town does \\ with who lives "
                   r"there", font_size=18, color=WHITE),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.4)
         tag = island_tag(corner=DR, font_size=14)
@@ -95,7 +95,7 @@ class Agglo(VoiceoverScene):
         fit = seg(ax, -4.3, -4.3 * A["movers"], 4.3, 4.3 * A["movers"], E.ACCENT, 3.2)
         res = VGroup(
             label(rf"movers: \ {A['movers']:.3f} \ (planted {A['gamma']:.2f})", font_size=21, color=E.ACCENT),
-            label(rf"{A['n_movers']:,} workers who moved: \\ the same person, \ two towns, \\ so ability cancels",
+            flush(rf"{A['n_movers']:,} workers who moved: \\ the same person, \ two towns, \\ so ability cancels",
                   font_size=17, color=WHITE),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.25).next_to(ax, UP, buff=0.3).align_to(ax, LEFT)
         bars = VGroup()

@@ -34,14 +34,14 @@ class Industry(VoiceoverScene):
         lrs = DashedLine(bx.ax.c2p(0, s["price"]), bx.ax.c2p(400, s["price"]), color=PRICE, stroke_width=3)
         Q = Dot(bx.ax.c2p(s["Q"], s["price"]), radius=0.08, color=PRICE)
         side = VGroup(
-            label(r"every yard has the same costs; \\ anyone may open one", font_size=23),
-            label(rf"profits draw entrants until the price \\ falls to the bottom of average cost: "
+            flush(r"every yard has the same costs; \\ anyone may open one", font_size=23),
+            flush(rf"profits draw entrants until the price \\ falls to the bottom of average cost: "
                   rf"\${s['price']:,.0f}".replace(",", "{,}"), font_size=23, color=PRICE),
-            label(rf"each yard builds {s['q']:.1f} boats; \\ the Island buys {s['Q']:.0f}: \\ about "
+            flush(rf"each yard builds {s['q']:.1f} boats; \\ the Island buys {s['Q']:.0f}: \\ about "
                   rf"{s['firms']:.0f} yards", font_size=23),
-            label(r"zero profit: \ owners earn what they \\ could earn elsewhere, \ no more", font_size=22,
+            flush(r"zero profit: \ owners earn what they \\ could earn elsewhere, \ no more", font_size=22,
                   color=GREY_A),
-            label(r"more demand brings more yards, \\ not a higher price: \ a flat long-run supply", font_size=22,
+            flush(r"more demand brings more yards, \\ not a higher price: \ a flat long-run supply", font_size=22,
                   color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.28).to_edge(RIGHT, buff=0.35)
         tag = island_tag(corner=DR, font_size=15)
@@ -82,16 +82,16 @@ class Industry(VoiceoverScene):
                                   fill_color=OUT, fill_opacity=0.85).move_to(a.c2p(k + 1, 0), aligned_edge=DOWN)
                         for k, v in enumerate(prof)])
         side = VGroup(
-            label(r"now the yards differ: \ fixed costs \\ from \$2{,}000 to \$8{,}000 a month", font_size=23),
-            label(r"they open cheapest first, \ until the next \\ would lose money", font_size=23),
+            flush(r"now the yards differ: \ fixed costs \\ from \$2{,}000 to \$8{,}000 a month", font_size=23),
+            flush(r"they open cheapest first, \ until the next \\ would lose money", font_size=23),
             label(rf"{h['firms']} yards; \ price \${h['price']:,.0f}".replace(",", "{,}"), font_size=24,
                   color=PRICE),
-            label(r"the last yard earns least, \\ and a 28th would lose money; \\ the cheapest earn rents",
+            flush(r"the last yard earns least, \\ and a 28th would lose money; \\ the cheapest earn rents",
                   font_size=23, color=OUT),
             label(rf"rents: \ \${h['rents']:,.0f} a month in all".replace(",", "{,}"), font_size=24, color=OUT),
-            label(r"returns to something scarce: \ a better site, \\ a better manager (Ricardo's rent on land)",
+            flush(r"returns to something scarce: \ a better site, \\ a better manager (Ricardo's rent on land)",
                   font_size=22, color=GREY_A),
-            label(r"long-run supply now slopes up: \\ more boats need costlier yards", font_size=22, color=E.ACCENT),
+            flush(r"long-run supply now slopes up: \\ more boats need costlier yards", font_size=22, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.26).to_edge(RIGHT, buff=0.35)
         tag = island_tag(corner=DR, font_size=15)
         with self.voiceover(

@@ -72,9 +72,9 @@ class Power(VoiceoverScene):
         key = VGroup(*[VGroup(Square(side_length=0.18, fill_color=PLANT_COLS[n], fill_opacity=0.85, stroke_width=0),
                               label(rf"{n}: \ \${c:.0f}", font_size=15, color=WHITE)).arrange(RIGHT, buff=0.12)
                        for n, c in zip(P["name"], P["cost"])]).arrange(DOWN, aligned_edge=LEFT, buff=0.14)
-        side = VGroup(key, label(r"the price is the cost \\ of the last plant \\ needed: \ every plant \\ is paid it",
+        side = VGroup(key, flush(r"the price is the cost \\ of the last plant \\ needed: \ every plant \\ is paid it",
                                  font_size=18, color=E.ACCENT),
-                      label(rf"a carbon price of \\ \${P['carbon']:.0f} a tonne: \ coal \\ moves behind gas",
+                      flush(rf"a carbon price of \\ \${P['carbon']:.0f} a tonne: \ coal \\ moves behind gas",
                             font_size=18, color=CO2)).arrange(DOWN, aligned_edge=LEFT, buff=0.3)
         side.to_edge(RIGHT, buff=0.3)
         d0 = 33.0
@@ -213,14 +213,14 @@ class Power(VoiceoverScene):
         prof = [self._rents(ax, nm, cu, co, d, s_["price"], owners=("gas A", "gas B"), held=s_["held"]) for s_ in st]
         prof = [p_.set_fill(GAIN, 0.35).set_stroke(GAIN, 1.6) for p_ in prof]
         side = VGroup(
-            label(rf"Dynamo owns both \\ gas plants, \ {P['dynamo_cap']:.0f} GW", font_size=18, color=WHITE),
-            label(rf"offer everything: \\ price \${st[0]['price']:.0f}, \ profit \\ {st[0]['profit']:.0f} thousand "
+            flush(rf"Dynamo owns both \\ gas plants, \ {P['dynamo_cap']:.0f} GW", font_size=18, color=WHITE),
+            flush(rf"offer everything: \\ price \${st[0]['price']:.0f}, \ profit \\ {st[0]['profit']:.0f} thousand "
                   r"an hour", font_size=18, color=GREY_A),
-            label(rf"hold back {st[1]['held']:.0f} GW: \\ the peakers set \\ \${st[1]['price']:.0f}; \ profit "
+            flush(rf"hold back {st[1]['held']:.0f} GW: \\ the peakers set \\ \${st[1]['price']:.0f}; \ profit "
                   rf"{st[1]['profit']:.0f}", font_size=18, color=LOSS),
-            label(rf"hold back {st[3]['held']:.0f} GW: \\ the cap, \ \${st[3]['price']:.0f}; \\ profit "
+            flush(rf"hold back {st[3]['held']:.0f} GW: \\ the cap, \ \${st[3]['price']:.0f}; \\ profit "
                   rf"{st[3]['profit']:.0f}", font_size=18, color=LOSS),
-            label(r"green: \ Dynamo's \\ margin on what \\ it still sells", font_size=16, color=GAIN),
+            flush(r"green: \ Dynamo's \\ margin on what \\ it still sells", font_size=16, color=GAIN),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.3)
         price = _price(st[0]["price"])
         held = None

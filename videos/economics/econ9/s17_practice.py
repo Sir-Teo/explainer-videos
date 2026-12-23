@@ -91,12 +91,12 @@ class Practice(VoiceoverScene):
             label(r"21 industries: \ forecast against outcome", font_size=22),
             label(rf"correlation, \ unweighted, \ from the table: \ {signed(n['corr_sobarzo'])}", font_size=22,
                   color=PRED),
-            label(r"what the models missed: \ trade grew most in goods \\ that had hardly been traded before",
+            flush(r"what the models missed: \ trade grew most in goods \\ that had hardly been traded before",
                   font_size=22, color=HOLD),
-            label(rf"Kehoe and coauthors' simple rule, \ from the share of such goods: \\ correlation "
+            flush(rf"Kehoe and coauthors' simple rule, \ from the share of such goods: \\ correlation "
                   rf"{signed(n['corr_ltp'])} unweighted, \ {signed(n['weighted']['ltp'])} weighted", font_size=21,
                   color=CC),
-            label(r"a model is only as good as the mechanisms in it: \\ the new-goods margin, \ Parts 35 and 36",
+            flush(r"a model is only as good as the mechanisms in it: \\ the new-goods margin, \ Parts 35 and 36",
                   font_size=21, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.45)
         tag = published_tag(r"Kehoe, NAFTA at 20 (Dallas Fed, 2014), table 1", corner=DR, font_size=13)

@@ -22,11 +22,11 @@ class FirstTheorem(VoiceoverScene):
         E_ = Dot(box.c2p(*b["xA"]), radius=0.1, color=WHITE)
         line = price_line(box, b["xA"], b["p"])
         side = VGroup(
-            label(r"in equilibrium each trader faces the same price \\ and sets her rate of substitution equal to it",
+            flush(r"in equilibrium each trader faces the same price \\ and sets her rate of substitution equal to it",
                   font_size=22),
             MathTex(rf"MRS_{{\text{{Ana}}}} = {w['mrsA']:.3f} = MRS_{{\text{{Bo}}}}", font_size=34, color=CC),
             label(r"equal rates: \ no swap left that helps both", font_size=23, color=CC),
-            label(r"the theorem: \ every competitive equilibrium \\ is Pareto efficient", font_size=26,
+            flush(r"the theorem: \ every competitive equilibrium \\ is Pareto efficient", font_size=26,
                   color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.45)
         with self.voiceover(

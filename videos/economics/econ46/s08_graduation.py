@@ -106,10 +106,10 @@ class Graduation(VoiceoverScene):
         med = VGroup(path(ax, G["mids"], G["gain"], E.ACCENT, 4.5),
                      *[dot(ax, x_, y_, E.ACCENT, 0.07) for x_, y_ in zip(G["mids"], G["gain"])])
         side = VGroup(
-            label(r"the Island's households, \\ each given 10", font_size=18, color=WHITE),
-            label(r"left of the line: \\ they lose ground", font_size=18, color=TRAP),
-            label(r"right of it: \\ they climb, \ slowly \\ at first", font_size=18, color=ESCAPE),
-            label(r"gold: \ the median \\ change, \ by capital", font_size=18, color=E.ACCENT),
+            flush(r"the Island's households, \\ each given 10", font_size=18, color=WHITE),
+            flush(r"left of the line: \\ they lose ground", font_size=18, color=TRAP),
+            flush(r"right of it: \\ they climb, \ slowly \\ at first", font_size=18, color=ESCAPE),
+            flush(r"gold: \ the median \\ change, \ by capital", font_size=18, color=E.ACCENT),
             label(rf"{100 * G['share_crossed']:.0f}\% pushed across", font_size=18, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.3)
         tag = island_tag(corner=DR, font_size=14)

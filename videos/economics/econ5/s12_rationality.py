@@ -73,12 +73,12 @@ class Rationality(VoiceoverScene):
             [a.c2p(0.5 * be["income"] / p, p) for p in ps if 0.5 * be["income"] / p <= 10])
         rows = VGroup(
             label(r"Becker (1962): \ ``impulsive'' households", font_size=24, color=E.ACCENT),
-            label(rf"each of {be['people']:,} islanders spends a share \\ of \${be['income']:.0f} on fish drawn at "
+            flush(rf"each of {be['people']:,} islanders spends a share \\ of \${be['income']:.0f} on fish drawn at "
                   r"random, \\ whatever the price".replace(",", "{,}"), font_size=22),
             label(r"one islander's ``demand'': \ a zigzag", font_size=22, color=GREY_B),
-            label(r"the average: \ half of \$12 on fish, \ $q = 6/p$: \\ a demand curve that slopes down",
+            flush(r"the average: \ half of \$12 on fish, \ $q = 6/p$: \\ a demand curve that slopes down",
                   font_size=22, color=E.ACCENT),
-            label(r"a falling demand curve is no evidence \\ of rationality: \ budgets alone produce it; \\ "
+            flush(r"a falling demand curve is no evidence \\ of rationality: \ budgets alone produce it; \\ "
                   r"consistency is what has to be tested", font_size=22, color=PASS),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.4)
         tag = island_tag(r"simulated: Becker's random choosers on the Island", corner=DR, font_size=13)

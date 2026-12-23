@@ -56,10 +56,10 @@ class Euro(VoiceoverScene):
         key = VGroup(*[label(n, font_size=16, color=col) for c, (col, n) in CC.items()]).arrange(RIGHT, buff=0.4)
         key.next_to(ax, UP, buff=0.12)
         side = VGroup(
-            label(r"1999: \ the euro: \\ yields converge, \\ capital flows south", font_size=18, color=WHITE),
-            label(r"2010--12: \ no exchange rate \\ to fall, \ no central bank \\ of one's own: \ spreads soar",
+            flush(r"1999: \ the euro: \\ yields converge, \\ capital flows south", font_size=18, color=WHITE),
+            flush(r"2010--12: \ no exchange rate \\ to fall, \ no central bank \\ of one's own: \ spreads soar",
                   font_size=18, color=CRISIS),
-            label(r"July 2012: \ `whatever it takes' \\ (Part 31): \ a backstop", font_size=18, color=USD),
+            flush(r"July 2012: \ `whatever it takes' \\ (Part 31): \ a backstop", font_size=18, color=USD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.3)
         tag = data_tag(r"OECD Main Economic Indicators, \ via FRED", corner=DR, font_size=12)
         with self.voiceover(

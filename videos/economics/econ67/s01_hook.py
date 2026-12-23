@@ -63,10 +63,10 @@ class Hook(VoiceoverScene):
         cal, cal0 = C["caliper"], C["caliper_first"]
         side = VGroup(
             legend_rows([(PUB, "published"), (FIRST, "every study's first try (rescaled)")], font_size=16),
-            label(rf"just above 1.96 against just below: \\ published \ {cal['ratio']:.1f} to 1", font_size=17,
+            flush(rf"just above 1.96 against just below: \\ published \ {cal['ratio']:.1f} to 1", font_size=17,
                   color=PUB),
             label(rf"first tries \ {cal0['ratio']:.1f} to 1", font_size=17, color=FIRST),
-            label(r"the valley and the bump are made \\ by search and by selection", font_size=17,
+            flush(r"the valley and the bump are made \\ by search and by selection", font_size=17,
                   color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).next_to(ax.ax, RIGHT, buff=0.3).shift(UP * 0.6)
         if side.get_right()[0] > 6.9:

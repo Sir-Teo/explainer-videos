@@ -49,10 +49,10 @@ class Hosios(VoiceoverScene):
         peak = dot(ax, h["beta"][k], h["net"][k], color=E.ACCENT, r=0.1)
         drop = seg(ax, d["eta"], 0.90, d["eta"], h["net"][k], color=E.ACCENT, width=2, dashed=True)
         side = VGroup(
-            label(r"net output: \\ $(1-u)\,p + u\,b - c\,v$", font_size=21, color=MATCH),
+            flush(r"net output: \\ $(1-u)\,p + u\,b - c\,v$", font_size=21, color=MATCH),
             label(rf"best at $\beta = {h['best']:.2f}$", font_size=24, color=E.ACCENT),
-            label(rf"the matching elasticity \\ $\eta = {d['eta']:g}$", font_size=21, color=TIGHT),
-            label(r"Hosios, \ 1990: \\ efficient if and only if $\beta = \eta$", font_size=22, color=WHITE),
+            flush(rf"the matching elasticity \\ $\eta = {d['eta']:g}$", font_size=21, color=TIGHT),
+            flush(r"Hosios, \ 1990: \\ efficient if and only if $\beta = \eta$", font_size=22, color=WHITE),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).to_edge(RIGHT, buff=0.35)
         tag = published_tag(r"Hosios, RES 57(2) (1990): \ 279--298", corner=DR, font_size=12)
         with self.voiceover(

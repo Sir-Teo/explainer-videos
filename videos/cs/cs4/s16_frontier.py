@@ -49,7 +49,7 @@ class Frontier(WatchScene):
                   color=NO),
             label(rf"\texttt{{decimal}}: \ a number-theoretic transform, \ time $\propto n^{{{d['slope_dec']:.2f}}}$",
                   font_size=20, color=YES),
-            label(rf"a million digits: \ {d['ratio_1m']:.1f} times faster \ (the FFT of Part 19, \\ done in modular "
+            flush(rf"a million digits: \ {d['ratio_1m']:.1f} times faster \ (the FFT of Part 19, \\ done in modular "
                   r"arithmetic, \ Part 2's clock)", font_size=20, color=HEAD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.3).shift(DOWN * 0.2)
         slope_i, slope_d, ratio = f"{d['slope_int']:.1f}", f"{d['slope_dec']:.1f}", f"{d['ratio_1m']:.0f}"
@@ -190,12 +190,12 @@ class Frontier(WatchScene):
         true = Dot(line.n2p(2.07), color=HEAD, radius=0.07)
         tl = label(r"$e^x$, \ just past halfway", font_size=20, color=HEAD).next_to(true, DOWN, buff=0.45)
         pts = VGroup(
-            label(r"to round correctly you must know which side of halfway $e^x$ lies: \\ when it lies very close, \ "
+            flush(r"to round correctly you must know which side of halfway $e^x$ lies: \\ when it lies very close, \ "
                   r"you need many more bits than the answer has", font_size=22, color=GREY_A),
-            label(r"how many? \ rigorous error bounds and worst-case searches; \ structured methods can prune huge ranges "
+            flush(r"how many? \ rigorous error bounds and worst-case searches; \ structured methods can prune huge ranges "
                   r"\\ some binary64 cases need over 106 bits to resolve the midpoint",
                   font_size=22, color=GREY_A),
-            label(r"CORE-MATH: \ binary32 and many binary64 routines already exist; \ proofs for several binary64 functions "
+            flush(r"CORE-MATH: \ binary32 and many binary64 routines already exist; \ proofs for several binary64 functions "
                   r"\\ project report, Nov. 2026: seven binary64 functions integrated into glibc 2.43",
                   font_size=22, color=YES),
             label(r"research continues: \ complete certified coverage, \ fast implementations and wider adoption", font_size=22, color=HEAD),

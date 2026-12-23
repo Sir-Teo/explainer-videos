@@ -34,9 +34,9 @@ class Health(VoiceoverScene):
         eq = MathTex(r"\frac{\text{healthy days}}{\text{health}} = \pi_H\,(r + \delta_{\text{age}})", font_size=32,
                      color=THEORY).to_edge(UP, buff=0.45)
         side = VGroup(
-            label(r"health is capital: \\ it yields healthy \\ days, \ and wears out", font_size=17, color=HEALTH),
-            label(r"wear rises with age: \\ keeping it up costs \\ more each year", font_size=17, color=WHITE),
-            label(rf"green: \ better at \\ making health \\ (schooling): \ lives \\ to {e['death_age']:.0f} "
+            flush(r"health is capital: \\ it yields healthy \\ days, \ and wears out", font_size=17, color=HEALTH),
+            flush(r"wear rises with age: \\ keeping it up costs \\ more each year", font_size=17, color=WHITE),
+            flush(rf"green: \ better at \\ making health \\ (schooling): \ lives \\ to {e['death_age']:.0f} "
                   rf"against {b['death_age']:.0f}", font_size=17, color=SCHOOL),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.3)
         tag = island_tag(corner=DR, font_size=14)
@@ -84,12 +84,12 @@ class Health(VoiceoverScene):
             bars.add(VGroup(r, lab, info))
         side = VGroup(
             label(rf"{D['n']:,} Australians, \ 1977--78".replace(",", "{,}"), font_size=17, color=WHITE),
-            label(r"the free-for-age group \\ is old and ill: \\ the raw gap is not \\ the effect of cover",
+            flush(r"the free-for-age group \\ is old and ill: \\ the raw gap is not \\ the effect of cover",
                   font_size=17, color=HOLD),
-            label(rf"with illness, \ age, \\ income held equal: \\ private cover, \ visits \\ $\times$ "
+            flush(rf"with illness, \ age, \\ income held equal: \\ private cover, \ visits \\ $\times$ "
                   rf"{D['rr']['private']:.2f} \ ({D['lo']['private']:.2f}--{D['hi']['private']:.2f})", font_size=17,
                   color=E.ACCENT),
-            label(r"and those expecting \\ to be ill buy cover: \\ only an experiment \\ settles it", font_size=17,
+            flush(r"and those expecting \\ to be ill buy cover: \\ only an experiment \\ settles it", font_size=17,
                   color=HOLD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.3)
         tag = data_tag(r"Australian Health Survey, \ 1977--78 \ (Cameron and Trivedi), \ via AER; \ estimated here",

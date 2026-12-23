@@ -110,9 +110,9 @@ class Curse(VoiceoverScene):
                                                                                          buff=0.08).shift(LEFT * 1.2))
         side = VGroup(
             MathTex(r"\mathbb{E}[\text{overestimate}] = 3\,\frac{n-1}{n+1}", font_size=32, color=CURSE),
-            label(r"bid your honest estimate, \\ and you lose that much \\ on average, \ when you win", font_size=21,
+            flush(r"bid your honest estimate, \\ and you lose that much \\ on average, \ when you win", font_size=21,
                   color=HOLD),
-            label(r"so with a common value, \\ more rivals mean \ bid less", font_size=22, color=E.ACCENT),
+            flush(r"so with a common value, \\ more rivals mean \ bid less", font_size=22, color=E.ACCENT),
             label(r"the opposite of chapter four", font_size=19, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.35)
         tag = agora_tag(corner=DR, font_size=15)
@@ -149,7 +149,7 @@ class Curse(VoiceoverScene):
             label(rf"the winner's average loss: \ \${j['mean_loss']:.2f}", font_size=21, color=HOLD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.1)
         ag = VGroup(
-            label(r"bid your estimate, \\ lose $3\,\tfrac{n-1}{n+1}$", font_size=21, color=CURSE),
+            flush(r"bid your estimate, \\ lose $3\,\tfrac{n-1}{n+1}$", font_size=21, color=CURSE),
             label(r"more bidders, \ bigger loss", font_size=20, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.12)
         fc = fact_card(fa.statement, columns=((r"your guess", guess), (r"the data", data_col), (r"Agora", ag)),

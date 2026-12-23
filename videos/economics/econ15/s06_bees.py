@@ -48,13 +48,13 @@ class Bees(VoiceoverScene):
                    ).arrange(RIGHT, buff=0.12),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.1).next_to(ax, UP, buff=0.1).align_to(ax, LEFT)
         side = VGroup(
-            label(r"a hive earns its keep two ways: \\ a fee in money, \ and the honey", font_size=21),
-            label(r"in spring the orchards pay: \\ fruit blossom gives little honey", font_size=21, color=MONEY),
-            label(r"in summer the honey pays, \\ and the money fee shrinks, \\ or turns into a rent the beekeeper pays",
+            flush(r"a hive earns its keep two ways: \\ a fee in money, \ and the honey", font_size=21),
+            flush(r"in spring the orchards pay: \\ fruit blossom gives little honey", font_size=21, color=MONEY),
+            flush(r"in summer the honey pays, \\ and the money fee shrinks, \\ or turns into a rent the beekeeper pays",
                   font_size=21, color=NECTAR),
-            label(rf"across the spring farms, \ money and nectar \\ move against each other: \ correlation {b['corr']:.2f}",
+            flush(rf"across the spring farms, \ money and nectar \\ move against each other: \ correlation {b['corr']:.2f}",
                   font_size=21, color=E.ACCENT),
-            label(r"the total stays near \$8 to \$10: \\ a hive earns about the same wherever it goes",
+            flush(r"the total stays near \$8 to \$10: \\ a hive earns about the same wherever it goes",
                   font_size=21, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.28).to_edge(RIGHT, buff=0.3)
         tag = published_tag(r"Cheung, JLE 16(1) (1973), pp.\ 25--27", corner=DR, font_size=13)

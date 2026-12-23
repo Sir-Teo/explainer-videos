@@ -27,12 +27,12 @@ class Health(VoiceoverScene):
             bars.add(VGroup(r, label(nm, font_size=18, color=WHITE).next_to(r, DOWN, buff=0.15),
                             label(f"{v}", font_size=24, color=col).next_to(r, UP, buff=0.12)))
         side = VGroup(
-            label(rf"{R['families']:,} families, \\ more than {R['people']:,} people, \\ {R['sites']} sites, "
+            flush(rf"{R['families']:,} families, \\ more than {R['people']:,} people, \\ {R['sites']} sites, "
                   r"\\ the 1970s to 1982", font_size=18, color=GREY_A),
-            label(r"assigned at random to \\ free care or to paying \\ 25\%, \ 50\% or 95\% \\ of the bill \ "
+            flush(r"assigned at random to \\ free care or to paying \\ 25\%, \ 50\% or 95\% \\ of the bill \ "
                   r"(capped)", font_size=18, color=WHITE),
             label(r"spending, \ free care = 100", font_size=18, color=HEALTH),
-            label(r"health, \ on average: \\ not measurably worse", font_size=19, color=GAIN),
+            flush(r"health, \ on average: \\ not measurably worse", font_size=19, color=GAIN),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.4)
         tag = published_tag(tables.RAND_HIE.tag, corner=DR, font_size=10)
         with self.voiceover(
@@ -77,12 +77,12 @@ class Health(VoiceoverScene):
         star = VGroup(vline(ax, H["cstar"], 0, 4.5, GAIN),
                       dot(ax, H["cstar"], 100 * (at["risk_premium"] + at["overuse"]), GAIN, 0.09))
         side = VGroup(
-            label(r"purple: \ the risk \\ the patient still bears", font_size=18, color=RISK),
-            label(r"gold: \ care worth less \\ than it costs, \ bought \\ because it is cheap", font_size=18,
+            flush(r"purple: \ the risk \\ the patient still bears", font_size=18, color=RISK),
+            flush(r"gold: \ care worth less \\ than it costs, \ bought \\ because it is cheap", font_size=18,
                   color=HAZARD),
             label(r"white: \ the sum", font_size=18, color=WHITE),
-            label(rf"the best plan: \\ the patient pays {100 * H['cstar']:.0f}\%", font_size=20, color=GAIN),
-            label(rf"the Island's patients: \\ the 95\% plan spends \\ {100 * H['less95']:.0f}\% less than free care",
+            flush(rf"the best plan: \\ the patient pays {100 * H['cstar']:.0f}\%", font_size=20, color=GAIN),
+            flush(rf"the Island's patients: \\ the 95\% plan spends \\ {100 * H['less95']:.0f}\% less than free care",
                   font_size=17, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.28).to_edge(RIGHT, buff=0.3)
         tag = island_tag(corner=DR, font_size=14)

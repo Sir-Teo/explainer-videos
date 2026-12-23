@@ -70,11 +70,11 @@ class FftTwo(WatchScene):
             stages.add(g)
         bitrev = VGroup(*[mono(f"{i:03b}", 14, GREY_B).next_to(inl[i], LEFT, buff=0.15) for i in range(n)])
         side = VGroup(
-            label(r"inputs in \textbf{bit-reversed} order: \\ 1 = 001 goes to 4 = 100", font_size=20, color=GREY_A),
-            label(r"each stage: \ $n/2$ butterflies, \\ one twiddle multiply and an add and subtract", font_size=20,
+            flush(r"inputs in \textbf{bit-reversed} order: \\ 1 = 001 goes to 4 = 100", font_size=20, color=GREY_A),
+            flush(r"each stage: \ $n/2$ butterflies, \\ one twiddle multiply and an add and subtract", font_size=20,
                   color=HEAD),
-            label('$\\lg n$ stages; $\\frac n2\\lg n$ butterflies \\\\ iterative form can be in-place; recursive code allocates', font_size=21, color=YES),
-            label(r"the same wiring as Part 10's sorting networks \\ and parallel prefix", font_size=19, color=LAM),
+            flush('$\\lg n$ stages; $\\frac n2\\lg n$ butterflies \\\\ iterative form can be in-place; recursive code allocates', font_size=21, color=YES),
+            flush(r"the same wiring as Part 10's sorting networks \\ and parallel prefix", font_size=19, color=LAM),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.4)
         butterfly=MathTex(r"u=3,\ wv=5\quad\longmapsto\quad(u+wv,u-wv)=(8,-2)",font_size=25,color=HEAD).to_edge(DOWN,buff=.35)
         with self.voiceover(

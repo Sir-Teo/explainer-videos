@@ -32,11 +32,11 @@ class TopRate(VoiceoverScene):
         lzm = label(rf"$z_m$ = {zm:.1f} $\bar z$", font_size=20, color=REVENUE).next_to(ax.ax.c2p(zm, 1.0), UP,
                                                                                         buff=0.05)
         side = VGroup(
-            label(r"raise the top rate \\ by a little, \ $d\tau$", font_size=19, color=WHITE),
-            label(r"mechanical gain: \\ $d\tau \, (z_m - \bar z)$ \\ per top earner", font_size=19, color=GAIN),
-            label(r"behavioural loss: \\ incomes fall by \\ $e\, z_m\, d\tau / (1 - \tau)$, \\ costing $\tau$ times "
+            flush(r"raise the top rate \\ by a little, \ $d\tau$", font_size=19, color=WHITE),
+            flush(r"mechanical gain: \\ $d\tau \, (z_m - \bar z)$ \\ per top earner", font_size=19, color=GAIN),
+            flush(r"behavioural loss: \\ incomes fall by \\ $e\, z_m\, d\tau / (1 - \tau)$, \\ costing $\tau$ times "
                   r"that", font_size=19, color=LOSS),
-            label(r"welfare cost: \\ $g$ times the gain", font_size=19, color=WORKER),
+            flush(r"welfare cost: \\ $g$ times the gain", font_size=19, color=WORKER),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.35)
         tag = data_tag(rf"the shape of the top: \ $a$ = {a:.2f}, \ Piketty and Saez's 2022 shares", corner=DR,
                        font_size=12)

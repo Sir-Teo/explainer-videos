@@ -101,7 +101,7 @@ class Simultaneity(VoiceoverScene):
             label(r"the average day of each kind", font_size=26),
             label(r"ordinary $\to$ storm: \ along demand", font_size=24, color=STORM),
             label(r"ordinary $\to$ feast: \ along supply", font_size=24, color=FEAST),
-            label(r"mix them all, \ and the cloud leans \\ whichever way moved more", font_size=24, color=OLSC),
+            flush(r"mix them all, \ and the cloud leans \\ whichever way moved more", font_size=24, color=OLSC),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.28).to_edge(RIGHT, buff=0.5).shift(UP * 0.4)
         tag = island_tag(r"simulated: the Island's season, days grouped by what happened", corner=DR, font_size=15)
         with self.voiceover(

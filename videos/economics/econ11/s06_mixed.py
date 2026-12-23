@@ -56,12 +56,12 @@ class Mixed(VoiceoverScene):
         note_ = label(r"percent: \ the kicker scores, \ the keeper saves", font_size=18, color=GREY_B).next_to(
             mat, DOWN, buff=0.25)
         side = VGroup(
-            label(r"kicking to the natural side is more accurate, \\ so a goal is likelier when the keeper "
+            flush(r"kicking to the natural side is more accurate, \\ so a goal is likelier when the keeper "
                   r"guesses wrong there", font_size=21),
             label(rf"in equilibrium the kicker aims left {100 * p['kick_left']:.0f}\% of the time", font_size=22,
                   color=KICK),
             label(rf"and the keeper dives left {100 * p['dive_left']:.0f}\% of the time", font_size=22, color=KEEP),
-            label(rf"then the kicker scores {100 * p['value']:.1f}\% whichever way the ball goes, \\ and "
+            flush(rf"then the kicker scores {100 * p['value']:.1f}\% whichever way the ball goes, \\ and "
                   r"whichever way the keeper dives", font_size=22, color=EQ),
             label(r"the testable prediction: \ equal success rates on both sides", font_size=23, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.4)

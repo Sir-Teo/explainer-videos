@@ -57,11 +57,11 @@ class Fighting(VoiceoverScene):
                    xfmt=lambda v: f"{v:.0f}", yfmt=lambda v: f"{v:.0f}", font_size=14)
         ln = path(ax, F["t"], F["swaps"], CB, 3.2, xr=(2007.5, 2022), smooth=False)
         side = VGroup(
-            label(rf"December 2008: \\ \${F['peak08']:.0f} billion", font_size=20, color=CB),
-            label(rf"May 2020: \\ \${F['peak20']:.0f} billion", font_size=20, color=CB),
-            label(rf"the Fed's assets in 2020: \\ \${F['wal20_before']:.1f} $\to$ \${F['wal20_after']:.1f} "
+            flush(rf"December 2008: \\ \${F['peak08']:.0f} billion", font_size=20, color=CB),
+            flush(rf"May 2020: \\ \${F['peak20']:.0f} billion", font_size=20, color=CB),
+            flush(rf"the Fed's assets in 2020: \\ \${F['wal20_before']:.1f} $\to$ \${F['wal20_after']:.1f} "
                   r"trillion \\ in fourteen weeks", font_size=19, color=WHITE),
-            label(r"the 2008 playbook, \\ run in weeks, \ not months", font_size=19, color=HOUSE),
+            flush(r"the 2008 playbook, \\ run in weeks, \ not months", font_size=19, color=HOUSE),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.3)
         tag = data_tag(r"Board of Governors (H.4.1), \ via FRED: \ SWPT, \ WALCL", corner=DR, font_size=12)
         with self.voiceover(

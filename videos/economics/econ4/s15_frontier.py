@@ -44,13 +44,13 @@ class Frontier(VoiceoverScene):
         ref = DashedLine(a.c2p(0, v["means"]["0"]["untreated"]), a.c2p(1, v["means"]["0"]["untreated"]),
                          color=GREY_C, stroke_width=1.5)
         rows = VGroup(
-            label(rf"{v['villages']} villages; \ the share offered a place \\ drawn from 0, 25, 50, 75 or 100\%",
+            flush(rf"{v['villages']} villages; \ the share offered a place \\ drawn from 0, 25, 50, 75 or 100\%",
                   font_size=23, color=GREY_A),
-            label(rf"within villages: \ ${v['within']:+.3f}$ \ (s.e.\ {v['within_se']:.3f}); \\ planted direct "
+            flush(rf"within villages: \ ${v['within']:+.3f}$ \ (s.e.\ {v['within_se']:.3f}); \\ planted direct "
                   rf"effect ${v['direct']:+.2f}$", font_size=23, color=E.ACCENT),
-            label(rf"the not-offered lose as the share rises: \\ slope ${v['spill_hat']:+.3f}$, \ planted "
+            flush(rf"the not-offered lose as the share rises: \\ slope ${v['spill_hat']:+.3f}$, \ planted "
                   rf"${v['spill']:+.2f}$", font_size=23, color=UNTREATED),
-            label(rf"everyone against no one: \ ${v['total']:+.3f}$; \\ planted ${v['truth_total']:+.2f}$",
+            flush(rf"everyone against no one: \ ${v['total']:+.3f}$; \\ planted ${v['truth_total']:+.2f}$",
                   font_size=23, color=E.MISS),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.4).shift(UP * 0.2)
         head = label(r"the assumption behind every design: \ one person's treatment does not change another's "

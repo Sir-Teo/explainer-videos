@@ -63,12 +63,12 @@ class Collusion(VoiceoverScene):
         bl = label(r"prices (Bertrand)", font_size=16, color=BERT).next_to(a.c2p(10, c["bertrand"][-1]), UP,
                                                                        buff=0.1).shift(LEFT * 0.6)
         side = VGroup(
-            label(r"with $N$ firms each gets a smaller share of the cartel's profit, \\ but a cheater still takes "
+            flush(r"with $N$ firms each gets a smaller share of the cartel's profit, \\ but a cheater still takes "
                   r"a big bite", font_size=20),
             MathTex(r"\text{prices: } \ \delta \ge 1 - \tfrac{1}{N}", font_size=34, color=BERT),
-            label(rf"quantities: \ {c['cournot'][0]:.3f} with two, \\ {c['cournot'][-1]:.3f} with ten", font_size=21,
+            flush(rf"quantities: \ {c['cournot'][0]:.3f} with two, \\ {c['cournot'][-1]:.3f} with ten", font_size=21,
                   color=LEADER),
-            label(r"more firms, \ more patience needed: \\ cartels of a few are easier to hold", font_size=21,
+            flush(r"more firms, \ more patience needed: \\ cartels of a few are easier to hold", font_size=21,
                   color=EQ),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.35)
         tag = agora_tag(corner=DR, font_size=15)

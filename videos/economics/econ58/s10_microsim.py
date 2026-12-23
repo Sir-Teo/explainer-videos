@@ -136,7 +136,7 @@ class Microsim(VoiceoverScene):
             label(rf"net cost: \ {P_['cost']:.0f} million a year \ (static)", font_size=21, color=COST),
             label(rf"the richest tenth: \ ${r[9]['pct']:.1f}\%$, \ {100 * r[9]['losers']:.0f}\% of them lose"
                   .replace("-", "{-}"), font_size=19, color=COST),
-            label(r"the tools: \ NBER's TAXSIM; \ EUROMOD for the European Union; \\ \ \ the IFS's TAXBEN; \ "
+            flush(r"the tools: \ NBER's TAXSIM; \ EUROMOD for the European Union; \\ \ \ the IFS's TAXBEN; \ "
                   r"the JCT's and the Tax Policy Center's tables", font_size=17, color=GREY_B),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.28).to_edge(RIGHT, buff=0.3).shift(UP * 0.3)
         if side.width > 6.0:

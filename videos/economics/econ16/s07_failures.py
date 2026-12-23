@@ -31,12 +31,12 @@ class Failures(VoiceoverScene):
         l2 = label(r"risk averse: \ $\tfrac67 v$", font_size=17, color=VALUE).next_to(a.c2p(1, 6 / 7), RIGHT,
                                                                                    buff=0.1)
         side = VGroup(
-            label(r"a bidder who dislikes risk \\ pays to lower the chance of losing", font_size=21, color=VALUE),
-            label(r"in a second-price auction \\ bidding your value stays best: \\ risk changes nothing", font_size=21,
+            flush(r"a bidder who dislikes risk \\ pays to lower the chance of losing", font_size=21, color=VALUE),
+            flush(r"in a second-price auction \\ bidding your value stays best: \\ risk changes nothing", font_size=21,
                   color=SECOND),
             label(rf"revenue, \ first-price: \ {r['first']:.3f}", font_size=22, color=VALUE),
             label(rf"revenue, \ second-price: \ {r['second']:.3f}", font_size=22, color=SECOND),
-            label(r"so with risk-averse bidders, \\ pay-your-bid raises more", font_size=22, color=E.ACCENT),
+            flush(r"so with risk-averse bidders, \\ pay-your-bid raises more", font_size=22, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.35)
         tag = agora_tag(corner=DR, font_size=15)
         with self.voiceover(

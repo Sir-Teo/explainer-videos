@@ -121,9 +121,9 @@ class Cmos(WatchScene):
         tt = truth_table([r"A", r"B", r"\text{out}"], [[bool(a), bool(b), not (a or b)] for a, b in
                                                        ((0, 0), (0, 1), (1, 0), (1, 1))],
                          font_size=32, col_w=1.15, colors={0: DATA, 1: DATA, 2: HEAD}).move_to(RIGHT * 4.6 + UP * 1.2)
-        txt = VGroup(label(r"series $\leftrightarrow$ parallel: \ the pull-up network \\ is the \textit{dual} of the "
+        txt = VGroup(flush(r"series $\leftrightarrow$ parallel: \ the pull-up network \\ is the \textit{dual} of the "
                            r"pull-down", font_size=26, color=YES),
-                     label(r"De Morgan, \ in silicon: \\ $\overline{A + B} = \bar A\,\bar B$", font_size=26,
+                     flush(r"De Morgan, \ in silicon: \\ $\overline{A + B} = \bar A\,\bar B$", font_size=26,
                            color=HEAD)).arrange(DOWN, aligned_edge=LEFT, buff=0.35).next_to(tt, DOWN, buff=0.5)
         with self.voiceover(
             "Swap the arrangement: n transistors in parallel below, p transistors in series above. "
@@ -192,7 +192,7 @@ class Cmos(WatchScene):
         xl = MathTex(r"V_{\text{in}} / V_{DD}", font_size=26, color=GREY_B).next_to(ax, DOWN, buff=0.15)
         yl = label(r"model current: both transistors conduct", font_size=22, color=GREY_B).next_to(ax, UP, buff=0.15)
         txt = VGroup(label(r"stable 0 or 1: \ no ideal DC path; \ real devices leak", font_size=26, color=YES),
-                     label(r"while switching: \ both briefly on, \\ and the next gate's input is charged", font_size=26,
+                     flush(r"while switching: \ both briefly on, \\ and the next gate's input is charged", font_size=26,
                            color=COST),
                      MathTex(r"P \approx \alpha\, C\, V_{DD}^2\, f", font_size=42, color=HEAD),
                      note(r"$\alpha$: how often a wire switches; \ $C$: what it must charge; \ $f$: the clock", font_size=22),

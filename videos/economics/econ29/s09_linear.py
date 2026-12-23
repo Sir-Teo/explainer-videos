@@ -111,13 +111,13 @@ class Linear(VoiceoverScene):
                        label(rf"{ms[2]:.3f}", font_size=16, color=TECH).next_to(dots[2], UR, buff=0.12))
         side = VGroup(
             label(r"the system's three roots", font_size=21, color=E.ACCENT),
-            label(rf"two inside the unit circle: \ {sorted(mods)[0]:.3f} and {sorted(mods)[1]:.3f} \\ (stable: "
+            flush(rf"two inside the unit circle: \ {sorted(mods)[0]:.3f} and {sorted(mods)[1]:.3f} \\ (stable: "
                   r"gaps that die out)", font_size=19, color=VALUE),
-            label(rf"one outside: \ {sorted(mods)[2]:.3f} \\ (unstable: \ a gap that grows 7\% a quarter)",
+            flush(rf"one outside: \ {sorted(mods)[2]:.3f} \\ (unstable: \ a gap that grows 7\% a quarter)",
                   font_size=19, color=TECH),
-            label(r"Blanchard and Kahn, \ 1980: \ a unique stable solution \\ when the unstable roots number "
+            flush(r"Blanchard and Kahn, \ 1980: \ a unique stable solution \\ when the unstable roots number "
                   r"the jump variables", font_size=19, color=E.ACCENT),
-            label(r"one unstable root, \ one jump variable \ (consumption): \\ exactly one path", font_size=20,
+            flush(r"one unstable root, \ one jump variable \ (consumption): \\ exactly one path", font_size=20,
                   color=OUTPUT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.3)
         tag = published_tag(r"Blanchard and Kahn, \ \emph{Econometrica} 48(5) (1980); \ Klein, \ \emph{JEDC} 24(10) "
@@ -161,11 +161,11 @@ class Linear(VoiceoverScene):
             paths_.append((p, m, good))
         starts = VGroup(*[dot(ax, p["k"][0], p["c"][0], WHITE, 0.05) for p, _, _ in paths_])
         side = VGroup(
-            label(r"capital starts 20\% below normal; \\ five choices of consumption", font_size=19,
+            flush(r"capital starts 20\% below normal; \\ five choices of consumption", font_size=19,
                   color=GREY_A),
-            label(r"too little: \ capital piles up \\ beyond any use", font_size=19, color=INVEST),
+            flush(r"too little: \ capital piles up \\ beyond any use", font_size=19, color=INVEST),
             label(r"too much: \ capital runs out", font_size=19, color=TECH),
-            label(r"just right: \ the saddle path, \\ into the steady state", font_size=19, color=OUTPUT),
+            flush(r"just right: \ the saddle path, \\ into the steady state", font_size=19, color=OUTPUT),
             MathTex(rf"\hat c_t = {F[0, 0]:.2f}\, \hat k_t + {F[0, 1]:.2f}\, \hat z_t", font_size=28,
                     color=POLICY),
             MathTex(rf"\hat k_{{t+1}} = {P[0, 0]:.3f}\, \hat k_t + {P[0, 1]:.3f}\, \hat z_t", font_size=28,

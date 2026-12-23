@@ -80,7 +80,7 @@ class Hook(WatchScene):
             VGroup(label(rf"$n = {words(r['n'])}$", font_size=30, color=GREY_A),
                    label(rf"${r['ratio']:.0f}\times$ apart", font_size=46, color=c)).arrange(DOWN, aligned_edge=LEFT, buff=0.1)
             for r, c in ((rows[0], WHITE), (r16, HEAD), (r24, NO))],
-            label(r"same big $O$, \ different walks \\ through memory (Part 9)", font_size=30, color=YES),
+            flush(r"same big $O$, \ different walks \\ through memory (Part 9)", font_size=30, color=YES),
             label(rf"{h['cpu']}, \ gcc \texttt{{-O2}}", font_size=16, color=GREY_B),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.36).to_edge(RIGHT, buff=0.4).shift(DOWN * 0.2)
         if side.width > 5.2:

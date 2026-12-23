@@ -34,13 +34,13 @@ class PebbleOS(WatchScene):
             (r"\texttt{read}", r"\texttt{write}", r"\texttt{read}", r"\texttt{write}"), arrs)])
         src = code(TOK.strip().splitlines(), size=14).to_edge(LEFT, buff=0.5).shift(DOWN * 1.2)
         notes = VGroup(
-            label(r"\texttt{tok}: \ the text in, \ one lower-case word \\ per line out \ (Pebble language, \ 18 lines)",
+            flush(r"\texttt{tok}: \ the text in, \ one lower-case word \\ per line out \ (Pebble language, \ 18 lines)",
                   font_size=21, color=DATA),
-            label(r"\texttt{job}: \ Part 17's hash table, \ unchanged: \\ it reads the words as if they were the "
+            flush(r"\texttt{job}: \ Part 17's hash table, \ unchanged: \\ it reads the words as if they were the "
                   r"novels", font_size=21, color=HEAD),
-            label(r"both compiled by Part 13's compiler for PebbleOS: \\ \texttt{getc} and \texttt{putc} become calls "
+            flush(r"both compiled by Part 13's compiler for PebbleOS: \\ \texttt{getc} and \texttt{putc} become calls "
                   r"into \\ the 4 KiB-buffered library", font_size=21, color=WHITE),
-            label(r"the kernel: \ moves bytes, \ blocks whichever end \\ must wait, \ preempts every 20{,}000 "
+            flush(r"the kernel: \ moves bytes, \ blocks whichever end \\ must wait, \ preempts every 20{,}000 "
                   r"instructions", font_size=21, color=KERN),
         ).arrange(DOWN, buff=0.2, aligned_edge=LEFT).next_to(src, RIGHT, buff=0.5).align_to(src, UP)
         fit_right(notes)

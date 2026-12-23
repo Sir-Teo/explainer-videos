@@ -48,11 +48,11 @@ class Hook(VoiceoverScene):
         curve = path(ax, d["e"], d["G"], color=JOB, width=4)
         eqs = VGroup(*[dot(ax, e, e, color=MATCH if k != 1 else HOLD, r=0.1) for k, e in enumerate(d["equilibria"])])
         side = VGroup(
-            label(r"if few climb, \ few find partners, \\ so climbing does not pay", font_size=20, color=SEP),
-            label(r"if most climb, \ partners are \\ easy to find, \ so it does", font_size=20, color=MATCH),
-            label(rf"three equilibria: \ nobody, \\ {100 * d['equilibria'][1]:.0f}\% \ (unstable), \ "
+            flush(r"if few climb, \ few find partners, \\ so climbing does not pay", font_size=20, color=SEP),
+            flush(r"if most climb, \ partners are \\ easy to find, \ so it does", font_size=20, color=MATCH),
+            flush(rf"three equilibria: \ nobody, \\ {100 * d['equilibria'][1]:.0f}\% \ (unstable), \ "
                   rf"almost everyone", font_size=20, color=WHITE),
-            label(r"the same island, \ the same people, \\ the same trees: \ a slump or a boom", font_size=21,
+            flush(r"the same island, \ the same people, \\ the same trees: \ a slump or a boom", font_size=21,
                   color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).to_edge(RIGHT, buff=0.4)
         tag = island_tag(corner=DR, font_size=14)

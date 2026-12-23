@@ -99,10 +99,10 @@ class CheapTalk(VoiceoverScene):
         loss = path(ax, bs, Ct["loss"], RECEIVER, 3.0, smooth=False)
         bab = seg(ax, 0, Ct["babbling"], 0.3, Ct["babbling"], ERR, 2.0, dashed=True)
         side = VGroup(
-            label(r"blue: \ the best equilibrium's \\ loss, \ by bias", font_size=19, color=RECEIVER),
+            flush(r"blue: \ the best equilibrium's \\ loss, \ by bias", font_size=19, color=RECEIVER),
             label(r"red: \ no information at all", font_size=19, color=ERR),
-            label(r"the more aligned the interests, \\ the more talk can carry", font_size=21, color=E.ACCENT),
-            label(r"the kinks: \ each time a message \\ is lost", font_size=19, color=GREY_A),
+            flush(r"the more aligned the interests, \\ the more talk can carry", font_size=21, color=E.ACCENT),
+            flush(r"the kinks: \ each time a message \\ is lost", font_size=19, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.4)
         with self.voiceover(
             "Here is the decision maker's expected loss in the most informative equilibrium, for every bias. "

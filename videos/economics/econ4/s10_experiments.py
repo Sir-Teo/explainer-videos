@@ -106,12 +106,12 @@ class Experiments(VoiceoverScene):
                                      color=E.ACCENT, stroke_width=2, stroke_opacity=0.5) for r in (0.3, 0.7)])
         rows = VGroup(
             label(r"the negative income tax: \ Milton Friedman, 1962", font_size=24, color=E.ACCENT),
-            label(r"New Jersey and Pennsylvania, 1968--72: \\ about 1,350 families, \ randomly assigned"
+            flush(r"New Jersey and Pennsylvania, 1968--72: \\ about 1,350 families, \ randomly assigned"
                   .replace("1,350", "1{,}350"), font_size=23),
-            label(r"guarantees of 50 to 125\% of the poverty line, \\ tax rates of 30, 50 or 70\%: \ eight plans",
+            flush(r"guarantees of 50 to 125\% of the poverty line, \\ tax rates of 30, 50 or 70\%: \ eight plans",
                   font_size=23),
-            label(r"then Gary, Seattle--Denver, \ rural areas, \\ and Manitoba's Mincome", font_size=23, color=GREY_A),
-            label(r"found: \ people worked somewhat less; \\ wives and single mothers more so than husbands",
+            flush(r"then Gary, Seattle--Denver, \ rural areas, \\ and Manitoba's Mincome", font_size=23, color=GREY_A),
+            flush(r"found: \ people worked somewhat less; \\ wives and single mothers more so than husbands",
                   font_size=23, color=EXP),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.28).to_edge(RIGHT, buff=0.45).shift(UP * 0.2)
         tag = published_tag(r"Friedman (1962); Kershaw and Fair (1976); Munnell, ed., \emph{Lessons from the Income "
@@ -169,13 +169,13 @@ class Experiments(VoiceoverScene):
         key.arrange_in_grid(rows=2, cols=2, buff=(0.15, 0.15), col_alignments="cl").next_to(grid, DOWN, buff=0.3)
         head = label(r"PROGRESA, \ rural Mexico, \ 1997", font_size=30, color=E.ACCENT).next_to(grid, UP, buff=0.35)
         rows = VGroup(
-            label(r"cash to mothers, \ if the children go to school \\ and the family keeps its clinic visits",
+            flush(r"cash to mothers, \ if the children go to school \\ and the family keeps its clinic visits",
                   font_size=24),
             label(r"designed by Santiago Levy, \ deputy finance minister", font_size=23, color=GREY_A),
             label(r"the order of the villages: \ a lottery", font_size=24, color=LOTTO),
-            label(r"enrolment rose, \ most at the step into \\ secondary school, \ and most for girls", font_size=24,
+            flush(r"enrolment rose, \ most at the step into \\ secondary school, \ and most for girls", font_size=24,
                   color=EXP),
-            label(r"the evidence helped it survive a change of government \\ (2002: Oportunidades)", font_size=22,
+            flush(r"the evidence helped it survive a change of government \\ (2002: Oportunidades)", font_size=22,
                   color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.45).shift(UP * 0.2)
         tag = published_tag(r"Skoufias (2005), IFPRI; Schultz, J.\ Dev.\ Econ.\ 74 (2004); Levy, \emph{Progress "

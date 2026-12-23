@@ -31,7 +31,7 @@ class TwoPart(VoiceoverScene):
                   font_size=21),
             label(rf"one price per ride: \ \${m['p']:.0f} a ride, \ {m['q']:.0f} rides, \ profit \${m['profit']:.0f}",
                   font_size=22, color=PROFIT),
-            label(r"two parts: \ rides at cost, \ \$2, \\ and an entry fee equal to the visitor's whole surplus",
+            flush(r"two parts: \ rides at cost, \ \$2, \\ and an entry fee equal to the visitor's whole surplus",
                   font_size=22, color=CS),
             label(rf"fee \${r['one']['fee']:.0f}: \ profit \${r['one']['profit']:.0f}, \ twice as much, \ and no "
                   rf"waste", font_size=22, color=CS),

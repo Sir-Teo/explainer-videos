@@ -50,14 +50,14 @@ class Selection(VoiceoverScene):
         ml = path(ax, np.concatenate([[0], months]), np.concatenate([[0], np.minimum(m, 1.05)]), PRICE, 3.5,
                   smooth=False)
         side = VGroup(
-            label(rf"{T['n']:,} firms; \ {100 * T['freq']:.0f}\% reprice \\ in a normal month, \ in both"
+            flush(rf"{T['n']:,} firms; \ {100 * T['freq']:.0f}\% reprice \\ in a normal month, \ in both"
                   .replace(",", "{,}"), font_size=19, color=GREY_A),
             label(rf"money rises {100 * T['shock']:.0f}\%", font_size=19, color=E.ACCENT),
-            label(rf"green: \ Calvo: \ half passed through \\ after {S['half_calvo']} months", font_size=19,
+            flush(rf"green: \ Calvo: \ half passed through \\ after {S['half_calvo']} months", font_size=19,
                   color=CB),
             label(rf"gold: \ menu costs: \ after {S['half_menu']} month{'s' if S['half_menu'] != 1 else ''}",
                   font_size=19, color=PRICE),
-            label(rf"output lost: \ {S['real_calvo']:.0f} against {S['real_menu']:.0f} \\ percent-months",
+            flush(rf"output lost: \ {S['real_calvo']:.0f} against {S['real_menu']:.0f} \\ percent-months",
                   font_size=19, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.36).to_edge(RIGHT, buff=0.35)
         tag = island_tag(corner=DR, font_size=14)

@@ -44,7 +44,7 @@ class Incremental(WatchScene):
                   font_size=22, color=NO),
             label(r"remove them, \ and join the new point to the hole's corners", font_size=22, color=LAM),
             label(rf"new triangles $=$ the new point's degree \ ({len(new)})", font_size=22, color=YES),
-            label(r"(flipping from the containing triangle does the same thing, \\ one edge at a time)", font_size=20,
+            flush(r"(flipping from the containing triangle does the same thing, \\ one edge at a time)", font_size=20,
                   color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.4)
         if side.width > 5.6:

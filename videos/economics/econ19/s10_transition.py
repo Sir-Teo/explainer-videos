@@ -118,7 +118,7 @@ class Transition(VoiceoverScene):
         rows = VGroup(
             label(r"Gary Becker and H.\ Gregg Lewis, \ 1973: \ quantity against quality", font_size=21),
             label(r"each child costs time; \ an educated child costs more", font_size=21, color=GREY_A),
-            label(r"when change makes schooling pay, \ parents buy more of it, \\ and so fewer children",
+            flush(r"when change makes schooling pay, \ parents buy more of it, \\ and so fewer children",
                   font_size=21, color=EDU),
             label(r"also: \ fewer child deaths, \ women's wages, \ pensions, \ contraception", font_size=20,
                   color=GREY_A),

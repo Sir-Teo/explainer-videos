@@ -107,13 +107,13 @@ class Fisher(VoiceoverScene):
                                   fill_color=CRISIS if tt >= 1930 else GREY_B, fill_opacity=0.85,
                                   stroke_width=0).move_to(ax.ax.c2p(tt, y / 2)) for tt, y in zip(t, v)])
         side = VGroup(
-            label(rf"commercial banks suspended, \\ 1930--33: \ {F['susp_30_33']:,.0f}".replace(",", "{,}"),
+            flush(rf"commercial banks suspended, \\ 1930--33: \ {F['susp_30_33']:,.0f}".replace(",", "{,}"),
                   font_size=20, color=CRISIS),
-            label(r"Bernanke (1983): \ each failure \\ destroyed what the bank \\ knew about its borrowers",
+            flush(r"Bernanke (1983): \ each failure \\ destroyed what the bank \\ knew about its borrowers",
                   font_size=19, color=BANK),
-            label(r"credit dearer and scarcer \\ for those without \\ a record elsewhere", font_size=19,
+            flush(r"credit dearer and scarcer \\ for those without \\ a record elsewhere", font_size=19,
                   color=GREY_A),
-            label(r"a nonmonetary channel, \\ beside the fall in money \\ (Part 25)", font_size=19, color=HOUSE),
+            flush(r"a nonmonetary channel, \\ beside the fall in money \\ (Part 25)", font_size=19, color=HOUSE),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.3)
         tag = data_tag(r"NBER Macrohistory and Board of Governors, \ via FRED; \ Bernanke, \ \emph{AER} 73(3) "
                        r"(1983)", corner=DR, font_size=12)

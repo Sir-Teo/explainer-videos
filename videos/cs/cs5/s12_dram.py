@@ -40,12 +40,12 @@ class Dram(WatchScene):
                           r"\frac{10\ \text{fF}}{110\ \text{fF}}", r"\approx 55\ \text{mV}", font_size=32,
                           color=HEAD).to_edge(DOWN, buff=0.45).shift(RIGHT * 1.2)
         notes = VGroup(
-            label(r"the bit is charge on a tiny capacitor \\ (about 10 femtofarads)", font_size=22, color=YES),
-            label(r"reading connects it to the much larger bit line: \\ the voltage moves by a small fraction of a "
+            flush(r"the bit is charge on a tiny capacitor \\ (about 10 femtofarads)", font_size=22, color=YES),
+            flush(r"reading connects it to the much larger bit line: \\ the voltage moves by a small fraction of a "
                   r"volt, \\ and the stored level is disturbed", font_size=22, color=NO),
-            label(r"so every read is destructive: \\ the sense amplifier writes the value back", font_size=22,
+            flush(r"so every read is destructive: \\ the sense amplifier writes the value back", font_size=22,
                   color=HEAD),
-            label(r"Dennard: 1T1C idea, 1966; \\ Intel 1103: early 3T cell, 1970", font_size=20,
+            flush(r"Dennard: 1T1C idea, 1966; \\ Intel 1103: early 3T cell, 1970", font_size=20,
                   color=GREY_B),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.25).move_to(RIGHT * 1.4 + UP * 0.4, aligned_edge=LEFT)
         with self.voiceover(
@@ -96,8 +96,8 @@ class Dram(WatchScene):
         nl = label(r"left alone", font_size=22, color=GREY_B).next_to(ax.c2p(200, float(np.exp(-0.2 / d['tau']))),
                                                                     DOWN, buff=0.1)
         rl = label(r"model: refreshed every 64 ms", font_size=24, color=YES).next_to(ax.c2p(150, 1.0), UP, buff=0.1)
-        side = VGroup(label('refresh: internal row sensing \\\\ and charge restoration', font_size=24, color=GREY_A),
-                      label('cost depends on device, \\\\ temperature and workload', font_size=24,
+        side = VGroup(flush('refresh: internal row sensing \\\\ and charge restoration', font_size=24, color=GREY_A),
+                      flush('cost depends on device, \\\\ temperature and workload', font_size=24,
                             color=GREY_A)).arrange(DOWN, aligned_edge=LEFT, buff=0.25).to_edge(RIGHT, buff=0.3).shift(DOWN * 1.5)
         with self.voiceover(
             "There is a second problem. <bookmark mark='a'/> A capacitor that small is not perfectly isolated, "

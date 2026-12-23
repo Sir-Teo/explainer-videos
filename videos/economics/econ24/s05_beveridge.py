@@ -68,11 +68,11 @@ class Beveridge(VoiceoverScene):
         cz = path(ax, 100 * np.array(z["u"]), 100 * np.array(z["v"]), color=HOLD, width=4)
         mover = dot(ax, 100 * a["u"][20], 100 * a["v"][20], color=WHITE, r=0.09)
         side = VGroup(
-            label(r"the Island's model \ (chapter 6), \\ productivity from $0.8$ to $1.2$", font_size=20, color=TIGHT),
-            label(r"booms and slumps in demand \\ for workers: \ \emph{along} the curve", font_size=21, color=TIGHT),
-            label(r"matching 20\% less efficient, \\ or more separations: \\ the curve \emph{shifts out}", font_size=21,
+            flush(r"the Island's model \ (chapter 6), \\ productivity from $0.8$ to $1.2$", font_size=20, color=TIGHT),
+            flush(r"booms and slumps in demand \\ for workers: \ \emph{along} the curve", font_size=21, color=TIGHT),
+            flush(r"matching 20\% less efficient, \\ or more separations: \\ the curve \emph{shifts out}", font_size=21,
                   color=HOLD),
-            label(r"2010--2019: \ mismatch? \ longer benefits? \\ firms recruiting less hard? \\ economists still "
+            flush(r"2010--2019: \ mismatch? \ longer benefits? \\ firms recruiting less hard? \\ economists still "
                   r"argue", font_size=19, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.35)
         tag = island_tag(corner=DR, font_size=14)
@@ -110,12 +110,12 @@ class Beveridge(VoiceoverScene):
         peak = dot(ax, last["u"][k], last["v"][k], color=E.ACCENT, r=0.08)
         end = dot(ax, b["last_u"], b["last_v"], color=WHITE, r=0.08)
         side = VGroup(
-            label(rf"{b['peak_when'][:7]}: \ openings per \\ unemployed worker {b['peak_vu']:.1f}", font_size=20,
+            flush(rf"{b['peak_when'][:7]}: \ openings per \\ unemployed worker {b['peak_vu']:.1f}", font_size=20,
                   color=E.ACCENT),
-            label(r"2022: \ to bring inflation down, \\ must unemployment rise a lot?", font_size=20, color=GREY_A),
-            label(r"Blanchard, \ Domash and Summers: \\ yes, \ the curve is flat", font_size=20, color=SEP),
-            label(r"Figura and Waller: \\ no, \ it is steep up there", font_size=20, color=MATCH),
-            label(rf"since: \ openings fell to {b['last_v']:.1f}\%, \\ unemployment rose to {b['last_u']:.1f}\%",
+            flush(r"2022: \ to bring inflation down, \\ must unemployment rise a lot?", font_size=20, color=GREY_A),
+            flush(r"Blanchard, \ Domash and Summers: \\ yes, \ the curve is flat", font_size=20, color=SEP),
+            flush(r"Figura and Waller: \\ no, \ it is steep up there", font_size=20, color=MATCH),
+            flush(rf"since: \ openings fell to {b['last_v']:.1f}\%, \\ unemployment rose to {b['last_u']:.1f}\%",
                   font_size=20, color=WHITE),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.3)
         tag = published_tag(r"Blanchard, Domash and Summers, PIIE PB 22-7 (2022); \ Figura and Waller, FEDS Notes "

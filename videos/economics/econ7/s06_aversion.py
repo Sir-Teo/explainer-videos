@@ -172,10 +172,10 @@ class Aversion(VoiceoverScene):
                                                                                            buff=0.12).shift(LEFT * 1.4)
         side = VGroup(
             label(r"both set to Ana's aversion at \$120", font_size=24, color=GREY_A),
-            label(r"constant absolute aversion: \\ the same premium at any wealth", font_size=24, color=FAN),
-            label(r"constant relative aversion: \\ the premium falls as wealth grows", font_size=24, color=UTIL),
-            label(r"the evidence favours falling absolute aversion: \\ the rich take more dollar risks", font_size=23),
-            label(r"CARA is convenient (normal risks: \\ mean minus a variance penalty); \\ CRRA is the "
+            flush(r"constant absolute aversion: \\ the same premium at any wealth", font_size=24, color=FAN),
+            flush(r"constant relative aversion: \\ the premium falls as wealth grows", font_size=24, color=UTIL),
+            flush(r"the evidence favours falling absolute aversion: \\ the rich take more dollar risks", font_size=23),
+            flush(r"CARA is convenient (normal risks: \\ mean minus a variance penalty); \\ CRRA is the "
                   r"workhorse of macro", font_size=22, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.4)
         with self.voiceover(

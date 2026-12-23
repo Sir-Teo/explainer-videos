@@ -14,10 +14,10 @@ class Cycles(VoiceoverScene):
     def cycle(self):
         C = load("cycle")
         yrs = list(range(1, len(C["u"]) + 1))
-        a1 = plane([0.5, 16.5], [3.9, 5.5], center=UP * 1.35 + LEFT * 1.6, x_length=8.4, y_length=2.4,
-                   xticks=[4, 8, 12, 16], yticks=[4.0, 4.5, 5.0, 5.5], ylabel=r"unemployment, \ \%",
+        a1 = plane([0.5, 16.5], [3.9, 5.5], center=UP * 1.6 + LEFT * 1.6, x_length=8.4, y_length=2.4,
+                   xticks=[], yticks=[4.0, 4.5, 5.0, 5.5], ylabel=r"unemployment, \ \%",
                    xfmt=lambda v: f"{v:.0f}", yfmt=lambda v: f"{v:.1f}", font_size=13)
-        a2 = plane([0.5, 16.5], [-0.4, 1.0], center=DOWN * 1.9 + LEFT * 1.6, x_length=8.4, y_length=2.4,
+        a2 = plane([0.5, 16.5], [-0.4, 1.0], center=DOWN * 2.0 + LEFT * 1.6, x_length=8.4, y_length=2.4,
                    xticks=[4, 8, 12, 16], yticks=[0, 0.5, 1.0], xlabel=r"year", ylabel=r"inflation, \ points",
                    xfmt=lambda v: f"{v:.0f}", yfmt=lambda v: f"{v:.1f}", font_size=13)
         u = path(a1, yrs, C["u"], POL, 3.0, smooth=False)
@@ -28,10 +28,10 @@ class Cycles(VoiceoverScene):
                          for e in C["elections"]])
         el = label(r"elections", font_size=14, color=GREY_B).next_to(a1.ax.c2p(4, 5.5), UP, buff=0.05)
         side = VGroup(
-            label(r"voters remember \\ the last year best", font_size=18, color=VOTER),
-            label(r"pink: \ unemployment \\ pushed down before \\ each election", font_size=18, color=POL),
-            label(r"red: \ inflation that \\ follows, \ and ratchets up", font_size=18, color=LOSS),
-            label(r"green, \ dashed: \\ delegated to a \\ central bank", font_size=18, color=AUDIT),
+            flush(r"voters remember \\ the last year best", font_size=18, color=VOTER),
+            flush(r"pink: \ unemployment \\ pushed down before \\ each election", font_size=18, color=POL),
+            flush(r"red: \ inflation that \\ follows, \ and ratchets up", font_size=18, color=LOSS),
+            flush(r"green, \ dashed: \\ delegated to a \\ central bank", font_size=18, color=AUDIT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.35)
         tag = island_tag(corner=DR, font_size=14)
         with self.voiceover(

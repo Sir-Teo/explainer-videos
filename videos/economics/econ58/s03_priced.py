@@ -103,7 +103,7 @@ class Priced(VoiceoverScene):
                   font_size=20, color=BO),
             label(rf"{p['ferry_unit_cost']:.1f} $\times$ {y['q0']:.2f} $+$ {p['ferry_fixed']:.1f} $=$ "
                   rf"{freed:.2f}", font_size=22, color=BEN),
-            label(r"a transfer is not a benefit: \\ count it on both sides, \ or not at all", font_size=21,
+            flush(r"a transfer is not a benefit: \\ count it on both sides, \ or not at all", font_size=21,
                   color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.5)
         with self.voiceover(

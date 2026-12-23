@@ -60,10 +60,10 @@ class Markups(VoiceoverScene):
             firm_marks.add(Line(a, b, color=FIRM[f], stroke_width=6))
         av = R["avg"]
         side = VGroup(
-            label(r"the Island's aisle: \\ 12 brands, \ 4 firms \\ (coloured underneath)", font_size=18, color=WHITE),
-            label(rf"blue: \ each brand \\ its own firm: \ {100 * av['single']:.0f}\%", font_size=18, color=DEMAND),
-            label(rf"gold: \ the real owners: \\ {100 * av['actual']:.0f}\%", font_size=18, color=PRICE),
-            label(rf"red: \ one owner, \\ a cartel: \ {100 * av['joint']:.0f}\%", font_size=18, color=LOSS),
+            flush(r"the Island's aisle: \\ 12 brands, \ 4 firms \\ (coloured underneath)", font_size=18, color=WHITE),
+            flush(rf"blue: \ each brand \\ its own firm: \ {100 * av['single']:.0f}\%", font_size=18, color=DEMAND),
+            flush(rf"gold: \ the real owners: \\ {100 * av['actual']:.0f}\%", font_size=18, color=PRICE),
+            flush(rf"red: \ one owner, \\ a cartel: \ {100 * av['joint']:.0f}\%", font_size=18, color=LOSS),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.33).to_edge(RIGHT, buff=0.35)
         tag = island_tag(corner=DR, font_size=14)
         with self.voiceover(

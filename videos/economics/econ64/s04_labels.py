@@ -35,7 +35,7 @@ class Labels(VoiceoverScene):
             label(r"pink: \ the judges, \ by leniency, \ fifth by fifth", font_size=19, color=JUDGE),
             label(rf"same detention: \ {100 * Cc['crime_cut']:.0f}\% fewer failures", font_size=19, color=GAIN),
             label(rf"same failures: \ {100 * Cc['detain_cut']:.0f}\% fewer detained", font_size=19, color=GAIN),
-            label(r"but this chart uses outcomes \\ only the simulation can see", font_size=19, color=HOLD),
+            flush(r"but this chart uses outcomes \\ only the simulation can see", font_size=19, color=HOLD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.35)
         tag = island_tag(r"the Island: \ test half, \ true outcomes; \ agora.learn.policy\_curves", corner=DL,
                          font_size=12)
@@ -123,14 +123,14 @@ class Labels(VoiceoverScene):
         vl = VGroup(*[label(f"{v:.1f}", font_size=15, color=c).next_to(x, UP, buff=0.06)
                       for v, c, x in zip(vals, (NAIVE, TRUTHC), b)])
         side = VGroup(
-            label(r"the tempting shortcut: \ fill in each detained \\ defendant's outcome with the model's own guess",
+            flush(r"the tempting shortcut: \ fill in each detained \\ defendant's outcome with the model's own guess",
                   font_size=19, color=NAIVE),
-            label(rf"the judges saw something in court: \\ the detained had a signal of "
+            flush(rf"the judges saw something in court: \\ the detained had a signal of "
                   rf"{K['s_detained']:+.2f}, \ the released {K['s_released']:+.2f}".replace("-", "{-}"),
                   font_size=19, color=JUDGE),
-            label(rf"so the detained were riskier than their records: \\ truly {100 * K['p_detained']:.0f}\%, \ "
+            flush(rf"so the detained were riskier than their records: \\ truly {100 * K['p_detained']:.0f}\%, \ "
                   rf"predicted {100 * K['risk_detained']:.0f}\%", font_size=19, color=WHITE),
-            label(r"the shortcut flatters the algorithm; \\ random assignment of judges is the check", font_size=19,
+            flush(r"the shortcut flatters the algorithm; \\ random assignment of judges is the check", font_size=19,
                   color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.4)
         tag = island_tag(r"the Island: \ the courtroom signal planted; \ agora.learn.contraction", corner=DL,

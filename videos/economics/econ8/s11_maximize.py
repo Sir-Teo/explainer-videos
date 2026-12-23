@@ -101,14 +101,14 @@ class Maximize(VoiceoverScene):
                                                                                               UP, buff=0.1)
         bl.add_background_rectangle(color=BACKGROUND, opacity=0.8, buff=0.05).set_z_index(4)
         side = VGroup(
-            label(r"200 yards, \ each pricing at cost \\ plus a habitual markup, \ 0--100\%", font_size=23),
+            flush(r"200 yards, \ each pricing at cost \\ plus a habitual markup, \ 0--100\%", font_size=23),
             label(r"none of them computes anything", font_size=22, color=GREY_A),
-            label(r"three losing months and a yard closes; \\ a newcomer copies a profitable one, \\ "
+            flush(r"three losing months and a yard closes; \\ a newcomer copies a profitable one, \\ "
                   r"with small variations", font_size=22),
             label(rf"{s['total_closed']} closures in ten years", font_size=23, color=HOLD),
-            label(rf"the middle half of markups: \\ {100 * pct[1][0]:.0f}--{100 * pct[3][0]:.0f}\% at first, \ "
+            flush(rf"the middle half of markups: \\ {100 * pct[1][0]:.0f}--{100 * pct[3][0]:.0f}\% at first, \ "
                   rf"{100 * pct[1][-1]:.0f}--{100 * pct[3][-1]:.0f}\% after ten years", font_size=22, color=COST),
-            label(r"the market converges on the maximizing \\ markup, \ slowly, \ with losses on the way",
+            flush(r"the market converges on the maximizing \\ markup, \ slowly, \ with losses on the way",
                   font_size=22, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.26).to_edge(RIGHT, buff=0.35)
         tag = island_tag(r"simulated: the Island (seeded)", corner=DR, font_size=15)

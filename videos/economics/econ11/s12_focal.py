@@ -70,7 +70,7 @@ class Focal(VoiceoverScene):
                     mat.cells[i][j], DOWN, buff=-0.28).shift(RIGHT * 0.55))
         light = traffic_light(1.6).next_to(mat, DOWN, buff=0.55).align_to(mat, LEFT)
         sig = VGroup(
-            label(r"the light tells each driver \\ privately: \ go or stop", font_size=17, color=GREY_A),
+            flush(r"the light tells each driver \\ privately: \ go or stop", font_size=17, color=GREY_A),
             label(rf"Ana go, \ Bo stop: \ {P[0, 1]:.2f}", font_size=17, color=AMBER),
             label(rf"Ana stop, \ Bo go: \ {P[1, 0]:.2f}", font_size=17, color=AMBER),
             label(rf"both stop: \ {P[1, 1]:.2f}; \ both go: \ never", font_size=17, color=AMBER),
@@ -78,10 +78,10 @@ class Focal(VoiceoverScene):
         side = VGroup(
             label(r"two drivers at a crossing: \ chicken again", font_size=21),
             label(r"pure equilibria: \ one goes, \ one stops: \ unfair, \ 7 and 2", font_size=21, color=GREY_A),
-            label(rf"the mixed one: \ each goes with chance {c['p_dare']:.2f}; \\ crashes happen, \ each expects "
+            flush(rf"the mixed one: \ each goes with chance {c['p_dare']:.2f}; \\ crashes happen, \ each expects "
                   rf"{c['mixed']:.2f}", font_size=21, color=DEFECT),
             label(r"a light that randomizes, \ and tells each only their own colour", font_size=21, color=AMBER),
-            label(r"told stop, \ the other goes a third of the time: \\ stopping is as good as going; \ told go, \ "
+            flush(r"told stop, \ the other goes a third of the time: \\ stopping is as good as going; \ told go, \ "
                   r"the other stops", font_size=19, color=GREY_A),
             label(rf"obeying is an equilibrium, \ and each expects {c['ce']:.2f}", font_size=22, color=EQ),
             label(r"Aumann (1974): \ a correlated equilibrium", font_size=21, color=E.ACCENT),

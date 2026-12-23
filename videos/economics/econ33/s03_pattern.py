@@ -61,10 +61,10 @@ class Pattern(VoiceoverScene):
         b_p = band(ax, yrs, h + s, h + s + p, CRISIS, 0.7)
         rate_line = path(ax, yrs, np.array(M["rate"]) * 10, RATE, 3.0, smooth=False)
         defs = VGroup(
-            label(r"hedge: \ cash flow pays \\ interest and principal", font_size=18, color=CALM),
-            label(r"speculative: \ pays the interest, \\ must roll over the principal", font_size=18, color=HOUSE),
-            label(r"Ponzi: \ cannot pay even the interest; \\ must borrow more or sell", font_size=18, color=CRISIS),
-            label(rf"dashed pink: \ the interest rate, \\ {100 * M['rate'][0]:.0f}\% rising to "
+            flush(r"hedge: \ cash flow pays \\ interest and principal", font_size=18, color=CALM),
+            flush(r"speculative: \ pays the interest, \\ must roll over the principal", font_size=18, color=HOUSE),
+            flush(r"Ponzi: \ cannot pay even the interest; \\ must borrow more or sell", font_size=18, color=CRISIS),
+            flush(rf"dashed pink: \ the interest rate, \\ {100 * M['rate'][0]:.0f}\% rising to "
                   rf"{100 * M['rate'][-1]:.0f}\% (scale: \ $\times 10$)", font_size=17, color=RATE),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.3)
         head = label(r"Hyman Minsky: \ stability is destabilizing", font_size=26, color=E.ACCENT).to_edge(UP,

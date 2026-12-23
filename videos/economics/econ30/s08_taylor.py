@@ -56,12 +56,12 @@ class Taylor(VoiceoverScene):
         F = T["fit"]
         side = VGroup(
             label(r"pink: \ the federal funds rate", font_size=19, color=RATE),
-            label(r"green: \ Taylor's rule, \\ with the GDP deflator and \\ the CBO's output gap", font_size=19,
+            flush(r"green: \ Taylor's rule, \\ with the GDP deflator and \\ the CBO's output gap", font_size=19,
                   color=CB),
             label(r"shaded: \ Greenspan, \ 1987--2006", font_size=19, color=GREY_A),
-            label(rf"fitted over those years: \\ {F['pi']:.2f} on inflation, \\ {F['gap']:.2f} on the gap",
+            flush(rf"fitted over those years: \\ {F['pi']:.2f} on inflation, \\ {F['gap']:.2f} on the gap",
                   font_size=19, color=E.ACCENT),
-            label(r"more than one for one \\ on inflation", font_size=20, color=INFL),
+            flush(r"more than one for one \\ on inflation", font_size=20, color=INFL),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.3)
         tag = data_tag(r"Federal Reserve; \ BEA: \ GDP deflator; \ CBO: \ potential GDP; \ via FRED", corner=DR,
                        font_size=12)
@@ -99,11 +99,11 @@ class Taylor(VoiceoverScene):
         ff = path(ax, t[k], np.array(T["ff"])[k], RATE, 3, smooth=False)
         rl = path(ax, t[k], np.clip(np.array(T["rule"])[k], -4, 12), CB, 3, smooth=False)
         side = VGroup(
-            label(rf"2009--2015: \ the rule fell to {T['rule_2009']:.1f}\%; \\ the funds rate stopped at "
+            flush(rf"2009--2015: \ the rule fell to {T['rule_2009']:.1f}\%; \\ the funds rate stopped at "
                   rf"{T['ff_2009']:.2f}\%", font_size=19, color=CB),
-            label(r"the zero lower bound: \\ chapter twelve", font_size=19, color=HOLD),
-            label(r"2021--22: \ the rule called for \\ far higher rates, \ sooner", font_size=19, color=INFL),
-            label(r"a rule describes a central bank; \\ it does not bind one", font_size=20, color=E.ACCENT),
+            flush(r"the zero lower bound: \\ chapter twelve", font_size=19, color=HOLD),
+            flush(r"2021--22: \ the rule called for \\ far higher rates, \ sooner", font_size=19, color=INFL),
+            flush(r"a rule describes a central bank; \\ it does not bind one", font_size=20, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.38).to_edge(RIGHT, buff=0.3)
         tag = data_tag(r"Federal Reserve; \ BEA; \ CBO; \ via FRED", corner=DR, font_size=12)
         with self.voiceover(

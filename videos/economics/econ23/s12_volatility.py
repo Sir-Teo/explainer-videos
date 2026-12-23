@@ -23,9 +23,9 @@ class Volatility(VoiceoverScene):
         ps = path(ax, v["years"], v["Pstar"], color=VALUE, width=4, smooth=False)
         side = VGroup(
             label(r"the price", font_size=21, color=STOCK),
-            label(r"$P^*$: \ the present value of the \\ dividends that actually \\ followed \ (constant rate)",
+            flush(r"$P^*$: \ the present value of the \\ dividends that actually \\ followed \ (constant rate)",
                   font_size=19, color=VALUE),
-            label(r"if $P = \mathbb{E}[P^*]$, \ the price \\ should vary \emph{less} than $P^*$", font_size=19,
+            flush(r"if $P = \mathbb{E}[P^*]$, \ the price \\ should vary \emph{less} than $P^*$", font_size=19,
                   color=WHITE),
             label(rf"s.d.: \ price {v['sd_P']:.0f}, \ $P^*$ {v['sd_Pstar']:.0f}", font_size=21, color=HOLD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.3)

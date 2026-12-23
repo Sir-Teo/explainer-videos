@@ -103,12 +103,12 @@ class Welfare(VoiceoverScene):
             bars.add(VGroup(r, label(nm, font_size=15, color=WHITE).next_to(r, DOWN, buff=0.12),
                             label(dollars(v), font_size=17, color=WHITE).next_to(r, UP, buff=0.08)))
         side = VGroup(
-            label(r"the rule: \ tell each member \\ how often members \\ like them actually go", font_size=19,
+            flush(r"the rule: \ tell each member \\ how often members \\ like them actually go", font_size=19,
                   color=WHITE),
-            label(rf"monthly contracts: \\ {100 * D['0.0']['monthly']:.0f}\% $\to$ {100 * D['1.0']['monthly']:.0f}\%",
+            flush(rf"monthly contracts: \\ {100 * D['0.0']['monthly']:.0f}\% $\to$ {100 * D['1.0']['monthly']:.0f}\%",
                   font_size=19, color=GYM),
-            label(r"nobody is forced; \\ the gain comes from \\ better forecasts", font_size=19, color=E.ACCENT),
-            label(r"but only if people \\ believe the number", font_size=19, color=HOLD),
+            flush(r"nobody is forced; \\ the gain comes from \\ better forecasts", font_size=19, color=E.ACCENT),
+            flush(r"but only if people \\ believe the number", font_size=19, color=HOLD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.35)
         tag = island_tag(corner=DR, font_size=14)
         with self.voiceover(

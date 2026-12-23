@@ -127,10 +127,10 @@ class Nerode(WatchScene):
         sd = mod6().scale(0.85).move_to(LEFT * 4.3 + DOWN * 0.3)
         steps = VGroup(
             label(r"round 0: \ accepting $\{0, 3\}$ \ vs \ rejecting $\{1, 2, 4, 5\}$", font_size=23, color=GREY_A),
-            label(r"round 1: \ from 1 and 4, \ reading 0 or 1 \\ leads to the same blocks; \\ from 2 and 5 too, "
+            flush(r"round 1: \ from 1 and 4, \ reading 0 or 1 \\ leads to the same blocks; \\ from 2 and 5 too, "
                   r"\ but differently: \ split", font_size=23, color=GREY_A),
-            label(r"round 2: \ nothing splits: \\ $\{0, 3\}, \ \{1, 4\}, \ \{2, 5\}$", font_size=25, color=YES),
-            label(r"merge each block into one state: \\ 3 states, \ the Myhill--Nerode minimum", font_size=25,
+            flush(r"round 2: \ nothing splits: \\ $\{0, 3\}, \ \{1, 4\}, \ \{2, 5\}$", font_size=25, color=YES),
+            flush(r"merge each block into one state: \\ 3 states, \ the Myhill--Nerode minimum", font_size=25,
                   color=HEAD),
             note(r"Moore's refinement: \ $O(n^2)$ in the worst case; \\ Hopcroft's (1971): \ $O(n \log n)$",
                  font_size=21),

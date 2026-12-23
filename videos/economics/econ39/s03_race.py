@@ -37,7 +37,7 @@ class Race(VoiceoverScene):
         side = VGroup(
             label(r"teal: \ supply, \ set by schooling", font_size=17, color=SUPPLY),
             label(r"red: \ demand, \ slope $-1/\sigma$", font_size=17, color=DEMAND),
-            label(rf"supply rose {R['supply'][-1] - R['supply'][0]:.2f} log points; \\ the premium still rose: \\ "
+            flush(rf"supply rose {R['supply'][-1] - R['supply'][0]:.2f} log points; \\ the premium still rose: \\ "
                   r"demand must have moved", font_size=17, color=WHITE),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).next_to(eq, DOWN, buff=0.45).to_edge(RIGHT, buff=0.4)
         tag = data_tag(r"BLS via FRED; \ the canonical model", corner=DR, font_size=12)
@@ -87,7 +87,7 @@ class Race(VoiceoverScene):
             MathTex(rf"\ln\frac{{w_H}}{{w_L}} = a + b\,t {K['coef']:+.3f}\,\ln\frac{{H}}{{L}}", font_size=28),
             label(rf"$\sigma$ = 1/{-K['coef']:.3f} = {K['sigma']:.2f}", font_size=21, color=WHITE),
             label(rf"the same regression, \ {ys[0]}--{ys[-1]}:", font_size=21, color=LOSS),
-            label(rf"time and supply correlate {N['corr_trend_supply']:.3f}; \\ the slope is {N['slope']:+.2f}, \ "
+            flush(rf"time and supply correlate {N['corr_trend_supply']:.3f}; \\ the slope is {N['slope']:+.2f}, \ "
                   rf"so $\sigma$ = {N['sigma']:.1f}: \\ impossible, \ and meaningless", font_size=18, color=LOSS),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).move_to(RIGHT * 3.4 + DOWN * 0.2)
         tag = published_tag(tables.KM_1992.tag + r"; \ refit on BLS data via FRED", corner=DR, font_size=11)
@@ -144,9 +144,9 @@ class Race(VoiceoverScene):
                                                                                                  buff=0.2)
         side = VGroup(
             keys, slab,
-            label(rf"other estimates: \\ Ciccone and Peri, \ states: \ {S['cp']:.1f}; \\ Card and Lemieux, \ "
+            flush(rf"other estimates: \\ Ciccone and Peri, \ states: \ {S['cp']:.1f}; \\ Card and Lemieux, \ "
                   rf"cohorts: \ {S['cl']:.1f}", font_size=16, color=GREY_A),
-            label(rf"education explains {S['agk_8000']}\% of the rise \\ in inequality, \ 1980--2000; \\ "
+            flush(rf"education explains {S['agk_8000']}\% of the rise \\ in inequality, \ 1980--2000; \\ "
                   rf"{S['agk_0017']}\% in 2000--17", font_size=16, color=WHITE),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).to_edge(RIGHT, buff=0.4).shift(DOWN * 0.2)
         tag = published_tag(r"BLS via FRED; \ " + tables.SIGMA_SKILL.tag, corner=DR, font_size=11)

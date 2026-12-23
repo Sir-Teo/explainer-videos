@@ -60,12 +60,12 @@ class Risk(VoiceoverScene):
         rd = VGroup(*[dot(ax, r_["pooled"], r_["raw"], LOSS, 0.06) for r_ in rows])
         M = R["main"]
         side = VGroup(
-            label(rf"the Island: \ three villages, \\ {TRUTH['risk']['households']} households, \ ten years",
+            flush(rf"the Island: \ three villages, \\ {TRUTH['risk']['households']} households, \ ten years",
                   font_size=18, color=WHITE),
-            label(r"gold: \ Townsend's slope, \\ village-years held fixed", font_size=18, color=RISK),
-            label(r"red: \ without them, \\ village shocks leak in", font_size=18, color=LOSS),
-            label(rf"at 85\% pooling: \\ {M['within']:.2f} against {M['raw']:.2f}", font_size=18, color=E.ACCENT),
-            label(r"India's villages: \\ near zero, \ but not zero", font_size=18, color=GREY_A),
+            flush(r"gold: \ Townsend's slope, \\ village-years held fixed", font_size=18, color=RISK),
+            flush(r"red: \ without them, \\ village shocks leak in", font_size=18, color=LOSS),
+            flush(rf"at 85\% pooling: \\ {M['within']:.2f} against {M['raw']:.2f}", font_size=18, color=E.ACCENT),
+            flush(r"India's villages: \\ near zero, \ but not zero", font_size=18, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.3)
         tag = island_tag(corner=DR, font_size=14)
         with self.voiceover(
@@ -102,13 +102,13 @@ class Risk(VoiceoverScene):
         cs = VGroup(path(ax, I["basis"], I["fair"], GAIN, 3.0), path(ax, I["basis"], I["full"], RISK, 3.0),
                     path(ax, I["basis"], I["trust"], LOSS, 3.2))
         side = VGroup(
-            label(rf"a drought one year \\ in {round(1 / Tr['p_drought'])}, \ half the harvest", font_size=18,
+            flush(rf"a drought one year \\ in {round(1 / Tr['p_drought'])}, \ half the harvest", font_size=18,
                   color=WHITE),
-            label(r"green: \ priced fairly, \\ fully trusted", font_size=18, color=GAIN),
-            label(rf"gold: \ a premium {100 * Tr['load']:.0f}\% \\ above the expected payout", font_size=18,
+            flush(r"green: \ priced fairly, \\ fully trusted", font_size=18, color=GAIN),
+            flush(rf"gold: \ a premium {100 * Tr['load']:.0f}\% \\ above the expected payout", font_size=18,
                   color=RISK),
-            label(rf"red: \ and the insurer \\ trusted to pay {100 * Tr['trust']:.0f}\%", font_size=18, color=LOSS),
-            label(rf"India: \ take-up {Tk['take_lo']}--{Tk['take_hi']}\% \\ at market prices", font_size=18,
+            flush(rf"red: \ and the insurer \\ trusted to pay {100 * Tr['trust']:.0f}\%", font_size=18, color=LOSS),
+            flush(rf"India: \ take-up {Tk['take_lo']}--{Tk['take_hi']}\% \\ at market prices", font_size=18,
                   color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.3)
         head = label(r"index insurance: \ a rain gauge pays when it records a drought \ (no claims to check, \ "
@@ -155,11 +155,11 @@ class Risk(VoiceoverScene):
             bars.add(VGroup(r, label(nm, font_size=15, color=WHITE).next_to(r, DOWN, buff=0.1),
                             label(rf"{100 * v:.0f}\%", font_size=17, color=WHITE).next_to(r, UP, buff=0.06)))
         side = VGroup(
-            label(rf"rice farmers in rural China: \\ {C['n']:,} households, \\ {C['villages']} villages"
+            flush(rf"rice farmers in rural China: \\ {C['n']:,} households, \\ {C['villages']} villages"
                   .replace(",", "{,}"), font_size=19, color=WHITE),
-            label(r"the default at the end \\ of the session, \ at random", font_size=19, color=TRIAL),
+            flush(r"the default at the end \\ of the session, \ at random", font_size=19, color=TRIAL),
             label(rf"+{100 * D['diff']:.0f} points \ (s.e. {100 * D['se']:.0f})", font_size=21, color=E.ACCENT),
-            label(rf"and one more friend trained \\ in insurance did as much as \\ a {Tk['friend_premium']}\% cut in "
+            flush(rf"and one more friend trained \\ in insurance did as much as \\ a {Tk['friend_premium']}\% cut in "
                   r"the premium", font_size=18, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.4)
         tag = data_tag(r"Cai, \ de Janvry and Sadoulet (2015), \ via the R package causaldata 0.1.4", corner=DL,

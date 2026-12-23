@@ -68,7 +68,7 @@ class Error(WatchScene):
         sl = label(r"rewritten", font_size=24, color=YES).next_to(ax.c2p(5.5, 0.5), UP, buff=0.1)
         why = VGroup(
             MathTex(r"\cos x \approx 1 - \tfrac{x^2}{2}", font_size=30, color=GREY_A),
-            label(r"$1 - \cos x$: \ two numbers agreeing in their first digits; \\ the difference keeps only their "
+            flush(r"$1 - \cos x$: \ two numbers agreeing in their first digits; \\ the difference keeps only their "
                   r"\textit{errors}", font_size=24, color=GREY_A),
             MathTex(r"\text{relative error} \approx \frac{u}{x^2/2}", font_size=30, color=NO),
             label(r"at $x = 10^{-8}$: \ $\cos x$ rounds to exactly 1, \ and $f = 0$", font_size=24, color=NO),

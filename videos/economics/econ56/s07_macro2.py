@@ -110,7 +110,7 @@ class Macro2(VoiceoverScene):
         side = VGroup(
             label(r"orange: \ benefits still paid", font_size=19, color=MACRO),
             label(r"red: \ benefits exhausted", font_size=19, color=ERR),
-            label(rf"leaving rises from \\ {h_by_time[0]:.2f} to {h_by_time[-1]:.2f} a period", font_size=19,
+            flush(rf"leaving rises from \\ {h_by_time[0]:.2f} to {h_by_time[-1]:.2f} a period", font_size=19,
                   color=GAIN),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.4)
         with self.voiceover(

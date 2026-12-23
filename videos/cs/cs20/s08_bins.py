@@ -102,7 +102,7 @@ class Bins(WatchScene):
         cap = label(r"$n = 10^6$: \ how many bins hold $0, 1, 2, \dots$ balls", font_size=18, color=GREY_A
                     ).next_to(bars, UP, buff=0.15).align_to(bars, LEFT)
         side = VGroup(
-            label('one choice: \\ Poisson(1) approximation, \\ fraction $\\approx e^{-1}/k!$ at load $k$', font_size=20, color=DATA),
+            flush('one choice: \\ Poisson(1) approximation, \\ fraction $\\approx e^{-1}/k!$ at load $k$', font_size=20, color=DATA),
             label(rf"{d['hist_one'][-1]} bins hold {len(d['hist_one']) - 1}", font_size=20, color=DATA),
             label(rf"two choices: \ none above {len(d['hist_two']) - 1}; \ only {d['hist_two'][-1]} reach it",
                   font_size=20, color=YES),

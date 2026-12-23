@@ -87,11 +87,11 @@ class Mlfq(WatchScene):
         best = min(sw, key=lambda s: s["response"])
         bd = Dot(ax.c2p(math.log10(best["q"]), best["response"]), color=HEAD, radius=0.08)
         notes = VGroup(
-            label(rf"quantum 1: \ half the processor goes on \\ switching \ ({sw[0]['overhead'] * 100:.0f}\%); \ the "
+            flush(rf"quantum 1: \ half the processor goes on \\ switching \ ({sw[0]['overhead'] * 100:.0f}\%); \ the "
                   r"queue explodes", font_size=21, color=NO),
             label(rf"quantum {best['q']}: \ the best here, \ {best['response']:.0f} ticks", font_size=21, color=HEAD),
             label(r"quantum 80: \ nearly FCFS again", font_size=21, color=GREY_A),
-            label(r"real kernels: \ quanta of milliseconds, \\ switches of microseconds: \\ under 1\% overhead",
+            flush(r"real kernels: \ quanta of milliseconds, \\ switches of microseconds: \\ under 1\% overhead",
                   font_size=21, color=WHITE),
         ).arrange(DOWN, buff=0.22, aligned_edge=LEFT).next_to(ax, RIGHT, buff=0.5).align_to(ax, UP)
         fit_right(notes)

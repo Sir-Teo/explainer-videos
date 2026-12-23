@@ -117,10 +117,10 @@ class Schools(VoiceoverScene):
         arc.shift(ring_out.get_center() - arc.get_arc_center())
         big = label(rf"{T['learning_poverty']}\%", font_size=54, color=LOSS).move_to(ring_out)
         side = VGroup(
-            label(r"of 10-year-olds in low- and \\ middle-income countries \\ could not read a simple text, \\ 2022",
+            flush(r"of 10-year-olds in low- and \\ middle-income countries \\ could not read a simple text, \\ 2022",
                   font_size=22, color=WHITE),
             label(rf"{T['pre_pandemic']}\% before the pandemic", font_size=22, color=GREY_A),
-            label(r"schooling is not learning: \\ children sit in classes \\ pitched above their level", font_size=22,
+            flush(r"schooling is not learning: \\ children sit in classes \\ pitched above their level", font_size=22,
                   color=HOLD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.45).move_to(RIGHT * 2.6 + DOWN * 0.2)
         tag = published_tag(tables.SCHOOLS_46.tag, corner=DR, font_size=11)

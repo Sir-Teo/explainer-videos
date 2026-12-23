@@ -24,7 +24,7 @@ class Credibility(VoiceoverScene):
         chain.move_to(UP * 1.0)
         res = VGroup(
             label(r"Joshua Angrist, 1990: \ Social Security earnings records", font_size=26, color=E.ACCENT),
-            label(r"white veterans earned about 15\% less than they would have, \\ in the early 1980s", font_size=26,
+            flush(r"white veterans earned about 15\% less than they would have, \\ in the early 1980s", font_size=26,
                   color=EXP),
             label(r"comparing veterans with non-veterans directly: \ who volunteered?", font_size=23, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).next_to(chain, DOWN, buff=0.9)
@@ -54,7 +54,7 @@ class Credibility(VoiceoverScene):
     def birthdays(self):
         dl = load("dial")
         rows = [r for r in dl["rows"] if r[0].startswith("Angrist and Krueger")]
-        head = VGroup(label(r"born early in the year: \ older when school starts, \\ so the law lets them leave with "
+        head = VGroup(flush(r"born early in the year: \ older when school starts, \\ so the law lets them leave with "
                             r"a little less schooling", font_size=26),
                       label(r"Angrist and Krueger, 1991: \ quarter of birth as the instrument", font_size=26,
                             color=E.ACCENT)).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(UP, buff=0.5)
@@ -109,7 +109,7 @@ class Credibility(VoiceoverScene):
         gap = Arrow(a.c2p(2.55, cf), a.c2p(2.55, c["NJ"][1]), buff=0, color=E.ACCENT, stroke_width=4,
                     max_tip_length_to_length_ratio=0.25)
         rows = VGroup(
-            label(r"1 April 1992: \ New Jersey's minimum wage \\ rises from \$4.25 to \$5.05; \ Pennsylvania's "
+            flush(r"1 April 1992: \ New Jersey's minimum wage \\ rises from \$4.25 to \$5.05; \ Pennsylvania's "
                   r"does not", font_size=24),
             label(rf"New Jersey: \ {c['NJ'][0]:.2f} $\to$ {c['NJ'][1]:.2f}", font_size=24, color=NJ),
             label(rf"Pennsylvania: \ {c['PA'][0]:.2f} $\to$ {c['PA'][1]:.2f}", font_size=24, color=PA),

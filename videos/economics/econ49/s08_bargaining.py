@@ -50,11 +50,11 @@ class Bargaining(VoiceoverScene):
         arrow = Arrow(ax.ax.c2p(0.3, bf["child"]), ax.ax.c2p(0.4, af["child"]), buff=0.0, color=GAIN,
                       stroke_width=4, max_tip_length_to_length_ratio=0.3)
         side = VGroup(
-            label(rf"the mother cares more \\ for the child good \\ ({B['child_taste'][1]:.2f} against "
+            flush(rf"the mother cares more \\ for the child good \\ ({B['child_taste'][1]:.2f} against "
                   rf"{B['child_taste'][0]:.2f})", font_size=17, color=WOMEN),
             label(r"grey: \ unitary, \ flat", font_size=17, color=GREY_B),
-            label(r"gold: \ collective, \\ rising with her share", font_size=17, color=E.ACCENT),
-            label(rf"move a tenth of income \\ to her purse: \ child \\ spending {100 * B['rise']:+.0f}\%",
+            flush(r"gold: \ collective, \\ rising with her share", font_size=17, color=E.ACCENT),
+            flush(rf"move a tenth of income \\ to her purse: \ child \\ spending {100 * B['rise']:+.0f}\%",
                   font_size=17, color=GAIN),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.3)
         tag = island_tag(corner=DR, font_size=14)

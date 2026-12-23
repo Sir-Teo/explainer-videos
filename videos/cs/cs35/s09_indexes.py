@@ -138,15 +138,15 @@ class Indexes(WatchScene):
         for r in range(1, len(lv) + 1):
             tab.cells[r][1].set_color(YES)
         lines = VGroup(
-            label(r"a real node is a page: \ 4 KiB holds about 400 keys \\ and pointers, \ so each level multiplies "
+            flush(r"a real node is a page: \ 4 KiB holds about 400 keys \\ and pointers, \ so each level multiplies "
                   r"the reach by 400", font_size=20, color=WHITE),
-            label(r"a trillion keys in five levels; \ the top levels stay in \\ memory, \ so a lookup costs about "
+            flush(r"a trillion keys in five levels; \ the top levels stay in \\ memory, \ so a lookup costs about "
                   r"one disk read", font_size=20, color=HEAD),
-            label(rf"our index on the Job's \texttt{{word}} column: \ {num(b['distinct'])} \\ distinct words, \ "
+            flush(rf"our index on the Job's \texttt{{word}} column: \ {num(b['distinct'])} \\ distinct words, \ "
                   rf"{num(b['rows'])} rows: \ height {b['height']}, \ {b['nodes']} nodes", font_size=20, color=YES),
-            label(r"a binary tree would need 16 levels for those words: \\ Part 17's balanced trees suit memory, \ "
+            flush(r"a binary tree would need 16 levels for those words: \\ Part 17's balanced trees suit memory, \ "
                   r"not disks", font_size=20, color=NO),
-            label(r"each insert may split a few nodes: \ $O(\log_{400} n)$ pages; \\ every index on a table slows "
+            flush(r"each insert may split a few nodes: \ $O(\log_{400} n)$ pages; \\ every index on a table slows "
                   r"its writes", font_size=20, color=KERN),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.26)
         lines.next_to(tab, RIGHT, buff=0.7)

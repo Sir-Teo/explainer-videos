@@ -108,10 +108,10 @@ class Cartels(VoiceoverScene):
                   rf"(s.e. {100 * C['se']:.1f}); \ planted: \ {100 * C['truth']:.0f}\%", font_size=20,
                   color=CARTEL),
             label(r"green: \ the but-for price, \ had there been no cartel", font_size=19, color=SAVE),
-            label(rf"damages: \ the overcharge on every tonne bought, \\ about \${C['damages'] / 1000:.0f} million; "
+            flush(rf"damages: \ the overcharge on every tonne bought, \\ about \${C['damages'] / 1000:.0f} million; "
                   rf"\ trebled in America: \ \${3 * C['damages'] / 1000:.0f} million", font_size=19,
                   color=E.ACCENT),
-            label(r"before--during--after: \ the years outside the cartel \\ say what prices would have been",
+            flush(r"before--during--after: \ the years outside the cartel \\ say what prices would have been",
                   font_size=17, color=GREY_B),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.35)
         if side.width > 6.4:

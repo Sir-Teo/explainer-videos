@@ -70,9 +70,9 @@ class SecondDegree(VoiceoverScene):
             label(rf"the menu: \ deck, \ comfort {s['qL']:.2f}, \ \${s['pL']:.2f}", font_size=23, color=DECK),
             label(rf"cabin, \ comfort {s['qH']:.0f}, \ \${s['pH']:.2f}", font_size=23, color=CABIN),
             label(r"no distortion at the top: \ the cabin is as good as it should be", font_size=21),
-            label(r"the deck is made worse on purpose: \\ so the cabin's buyers aren't tempted", font_size=21,
+            flush(r"the deck is made worse on purpose: \\ so the cabin's buyers aren't tempted", font_size=21,
                   color=HOLD),
-            label(rf"their information rent: \ \${s['rent']:.2f}; \ Bo's profit \${s['profit']:.2f} a passenger, \\ "
+            flush(rf"their information rent: \ \${s['rent']:.2f}; \ Bo's profit \${s['profit']:.2f} a passenger, \\ "
                   rf"against \${s['profit_full_info']:.2f} if he could see types", font_size=21, color=PROFIT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.28).to_edge(RIGHT, buff=0.4)
         tag = agora_tag(corner=DR, font_size=15)

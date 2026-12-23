@@ -25,12 +25,12 @@ class Intra(VoiceoverScene):
         eq = MathTex(r"GL = 1 - \frac{|X - M|}{X + M}", font_size=34).to_edge(UP, buff=0.25).shift(RIGHT * 3.6)
         cg, cars = I_["capital goods"], I_["cars and parts"]
         side = VGroup(
-            label(r"1 when exports \\ equal imports; \\ 0 when trade \\ runs one way", font_size=17, color=GREY_A),
-            label(rf"cars, \ 1967: \ {cars['gl1967']:.2f}: \\ the US-Canada Auto Pact \\ of 1965", font_size=17,
+            flush(r"1 when exports \\ equal imports; \\ 0 when trade \\ runs one way", font_size=17, color=GREY_A),
+            flush(rf"cars, \ 1967: \ {cars['gl1967']:.2f}: \\ the US-Canada Auto Pact \\ of 1965", font_size=17,
                   color=FISH),
-            label(rf"capital goods, \ 2025: \\ \${cg['x2025']:.0f}bn out, \\ \${cg['m2025']:.0f}bn in", font_size=17,
+            flush(rf"capital goods, \ 2025: \\ \${cg['x2025']:.0f}bn out, \\ \${cg['m2025']:.0f}bn in", font_size=17,
                   color=ARCH),
-            label(r"Grubel and Lloyd (1975): \\ much of rich countries' \\ trade is two-way", font_size=17,
+            flush(r"Grubel and Lloyd (1975): \\ much of rich countries' \\ trade is two-way", font_size=17,
                   color=WHITE),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.3)
         tag = data_tag(r"BEA, \ NIPA table 4.2.5, \ via FRED; \ Grubel and Lloyd (1975)", corner=DR, font_size=12)

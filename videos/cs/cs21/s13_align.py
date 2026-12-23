@@ -40,7 +40,7 @@ class Align(WatchScene):
                     r"\end{cases}", font_size=30, color=LAM),
             label(r"match $+1$, \ mismatch $-1$, \ gap $-1$", font_size=20, color=GREY_A),
             label(rf"\texttt{{{a}}} against \texttt{{{b}}}: \ score {d['nw_score']}", font_size=21, color=YES),
-            label(r"biology: \ substitution matrices \ (PAM, \ BLOSUM) \\ and \textbf{affine gaps}: \ "
+            flush(r"biology: \ substitution matrices \ (PAM, \ BLOSUM) \\ and \textbf{affine gaps}: \ "
                   r"opening a gap costs more \\ than extending it", font_size=20, color=HEAD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.4)
         if side.width > 6.6:

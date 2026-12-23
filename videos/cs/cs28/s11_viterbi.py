@@ -112,14 +112,14 @@ class Viterbi(WatchScene):
         z = next(r for r in v["rows"] if r["p"] == 0.005)
         notes = VGroup(
             label(r"20{,}000 random bits per point", font_size=20, color=GREY_A),
-            label(rf"at 2\% flips: \ {r2['coded'] * 1e4:.1f} errors per 10{{,}}000 \\ instead of 200", font_size=20,
+            flush(rf"at 2\% flips: \ {r2['coded'] * 1e4:.1f} errors per 10{{,}}000 \\ instead of 200", font_size=20,
                   color=YES),
             label(rf"at 0.5\%: \ {int(z['coded'] * 20000)} errors in 20{{,}}000", font_size=20, color=YES),
-            label(r"real systems use 64 states and \textbf{soft} decisions: \\ the receiver's confidence in each "
+            flush(r"real systems use 64 states and \textbf{soft} decisions: \\ the receiver's confidence in each "
                   r"bit", font_size=20, color=WHITE),
-            label(r"Forney \ (1966): \ \textbf{concatenate}: \ an inner \\ convolutional code, \ an outer "
+            flush(r"Forney \ (1966): \ \textbf{concatenate}: \ an inner \\ convolutional code, \ an outer "
                   r"Reed--Solomon code \\ to mop up its bursts of errors", font_size=20, color=HEAD),
-            label(r"Voyager, \ GSM, \ Wi-Fi until the 2000s, \ and \\ your phone's 4G control channel", font_size=20,
+            flush(r"Voyager, \ GSM, \ Wi-Fi until the 2000s, \ and \\ your phone's 4G control channel", font_size=20,
                   color=DATA),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.26).next_to(ax, RIGHT, buff=0.6).align_to(ax, UP)
         fit_right(notes)

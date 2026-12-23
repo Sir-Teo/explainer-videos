@@ -30,10 +30,10 @@ class BLP(VoiceoverScene):
         curve = path(ax, xs, dens, BLP_C, 3.0)
         mean = vline(ax, al, 0, 1.0, PRICE)
         side = VGroup(
-            label(r"each buyer $i$ has \\ their own price sensitivity: \\ $\alpha_i = \alpha - \sigma\nu_i$",
+            flush(r"each buyer $i$ has \\ their own price sensitivity: \\ $\alpha_i = \alpha - \sigma\nu_i$",
                   font_size=19, color=BLP_C),
-            label(rf"on the Island: \ mean {al}, \\ spread {sg}", font_size=19, color=PRICE),
-            label(r"in BLP's cars: \ random \\ tastes for size, \ power, \\ air conditioning \ldots", font_size=18,
+            flush(rf"on the Island: \ mean {al}, \\ spread {sg}", font_size=19, color=PRICE),
+            flush(r"in BLP's cars: \ random \\ tastes for size, \ power, \\ air conditioning \ldots", font_size=18,
                   color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.4).shift(DOWN * 0.8)
         tag = published_tag(tables.BLP_1995.tag, corner=DR, font_size=11)
@@ -121,9 +121,9 @@ class BLP(VoiceoverScene):
         eq = MathTex(r"\delta^{\,t+1} \;=\; \delta^{\,t} \;+\; \ln s^{\text{data}} \;-\; \ln s(\delta^{\,t}, \sigma)",
                      font_size=38, color=E.ACCENT).to_edge(UP, buff=0.45)
         side = VGroup(
-            label(r"start: \ the plain logit's \\ answer, \ $\ln s_j - \ln s_0$", font_size=18, color=GREY_A),
-            label(r"each step shrinks \\ the error by a \\ constant factor", font_size=18, color=BLP_C),
-            label(rf"error against the \\ planted $\delta$: \ {Cn['err_start']:.1f} \\ $\to$ "
+            flush(r"start: \ the plain logit's \\ answer, \ $\ln s_j - \ln s_0$", font_size=18, color=GREY_A),
+            flush(r"each step shrinks \\ the error by a \\ constant factor", font_size=18, color=BLP_C),
+            flush(rf"error against the \\ planted $\delta$: \ {Cn['err_start']:.1f} \\ $\to$ "
                   r"less than $10^{-14}$", font_size=18, color=TRUTH_C),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.35)
         tag = island_tag(corner=DR, font_size=14)

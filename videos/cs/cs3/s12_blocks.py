@@ -79,7 +79,7 @@ class Blocks(WatchScene):
         idx = VGroup(*[MathTex(str(7 - i), font_size=22, color=GREY_B).next_to(row[i], UP, buff=0.1) for i in range(8)])
         out = MathTex(r"y = 101_2 = 5, \quad \mathit{valid} = 1", font_size=36, color=YES).next_to(row, DOWN, buff=0.6)
         uses = VGroup(label(r"which interrupt to serve first \ (Part 31)", font_size=26, color=GREY_A),
-                      label(r"normalizing a floating-point number: \\ count the leading zeros \ (Part 52)", font_size=26,
+                      flush(r"normalizing a floating-point number: \\ count the leading zeros \ (Part 52)", font_size=26,
                             color=GREY_A),
                       label(r"one-hot of the highest 1, \ then OR into binary", font_size=26, color=CTRL)).arrange(
             DOWN, aligned_edge=LEFT, buff=0.3).move_to(RIGHT * 3.6 + DOWN * 0.6)

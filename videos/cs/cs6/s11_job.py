@@ -111,8 +111,8 @@ class Job(WatchScene):
         hot = VGroup(lines[2], lines[3], lines[4], lines[6], lines[7], lines[8])
         hb = VGroup(*[SurroundingRectangle(h, buff=0.04, color=NO, stroke_width=1.6) for h in hot])
         note = VGroup(
-            label(r"6 instructions \\ for every entry \\ of a different length", font_size=24, color=NO),
-            label(r"a few more \\ for each matching letter", font_size=22, color=GREY_A),
+            flush(r"6 instructions \\ for every entry \\ of a different length", font_size=24, color=NO),
+            flush(r"a few more \\ for each matching letter", font_size=22, color=GREY_A),
         ).arrange(DOWN, buff=0.4, aligned_edge=LEFT).to_edge(RIGHT, buff=0.5)
         foot = label(r"about a hundred lines in all: \ reading, \ the table, \ and printing numbers by repeated "
                      r"subtraction \ (Pebble cannot divide yet)", font_size=22, color=GREY_B).to_edge(DOWN, buff=0.4)
@@ -205,11 +205,11 @@ class Job(WatchScene):
         pts = VGroup(*[Dot(ax.c2p(np.log10(e), np.log10(f)), radius=0.06, color=YES) for _, e, f in checks])
         exact = int(np.sum(checks[:, 1] == checks[:, 2]))
         side = VGroup(
-            label(r"each path through the program costs a fixed number of instructions, \\ so the count is a sum of "
+            flush(r"each path through the program costs a fixed number of instructions, \\ so the count is a sum of "
                   r"events in the text", font_size=22, color=GREY_A),
             label(rf"checked on {len(checks)} random passages: \ {exact} of {len(checks)} exactly equal", font_size=24,
                   color=YES),
-            label("count text events directly; \\ avoid executing every Pebble instruction", font_size=22, color=GREY_A),
+            flush("count text events directly; \\ avoid executing every Pebble instruction", font_size=22, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).move_to(RIGHT * 3.4 + DOWN * 1.3)
         with self.voiceover(
             "Running thirty novels instruction by instruction on this Python emulator would be expensive. But we do "

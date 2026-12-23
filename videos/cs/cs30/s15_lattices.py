@@ -39,14 +39,14 @@ class Lattices(WatchScene):
         far = VGroup(Arrow(P((0, 0)), P((b1[0] / 6, b1[1] / 6)), buff=0, color=NO, stroke_width=3),
                      Arrow(P((0, 0)), P((b2[0] / 6, b2[1] / 6)), buff=0, color=NO, stroke_width=3))
         notes = VGroup(
-            label(r"a \textbf{lattice}: \ all integer combinations \\ of some basis vectors", font_size=21, color=WHITE),
-            label(rf"bad basis: \ $({b1[0]}, {b1[1]})$, \ $({b2[0]}, {b2[1]})$ \\ (red, \ drawn at a sixth of their length)",
+            flush(r"a \textbf{lattice}: \ all integer combinations \\ of some basis vectors", font_size=21, color=WHITE),
+            flush(rf"bad basis: \ $({b1[0]}, {b1[1]})$, \ $({b2[0]}, {b2[1]})$ \\ (red, \ drawn at a sixth of their length)",
                   font_size=21, color=NO),
-            label(rf"Gauss's reduction, \ {len(steps) - 1} steps: \\ $({r1[0]}, {r1[1]})$, \ $({r2[0]}, {r2[1]})$: \ "
+            flush(rf"Gauss's reduction, \ {len(steps) - 1} steps: \\ $({r1[0]}, {r1[1]})$, \ $({r2[0]}, {r2[1]})$: \ "
                   r"the same points", font_size=21, color=YES),
-            label(r"in 2 dimensions, easy; \ in 500, \\ finding a short vector is \textbf{hard}, \\ even for quantum "
+            flush(r"in 2 dimensions, easy; \ in 500, \\ finding a short vector is \textbf{hard}, \\ even for quantum "
                   r"computers, \ as far as known", font_size=21, color=HEAD),
-            label(r"LLL \ (1982): \ in polynomial time, \\ a vector within $2^{n/2}$ of the shortest", font_size=21,
+            flush(r"LLL \ (1982): \ in polynomial time, \\ a vector within $2^{n/2}$ of the shortest", font_size=21,
                   color=DATA),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).move_to([3.2, 0.2, 0])
         fit_right(notes)

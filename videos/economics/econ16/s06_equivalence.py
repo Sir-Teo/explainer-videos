@@ -37,10 +37,10 @@ class Equivalence(VoiceoverScene):
                         label(r"theory: \ $\tfrac{n-1}{n+1} = 0.6$", font_size=18, color=E.ACCENT).next_to(
                             a.c2p(4.5, f["theory"]), UP, buff=0.4).shift(LEFT * 0.6))
         side = VGroup(
-            label(rf"{f['draws']:,} auctions, \\ four bidders each, \\ values uniform on 0 to 1".replace(",", "{,}"),
+            flush(rf"{f['draws']:,} auctions, \\ four bidders each, \\ values uniform on 0 to 1".replace(",", "{,}"),
                   font_size=20, color=GREY_A),
-            label(r"the same draws of values \\ run through every format", font_size=20, color=GREY_A),
-            label(r"all-pay: \ every bidder pays its bid, \\ win or lose \ (a lobbying race)", font_size=20,
+            flush(r"the same draws of values \\ run through every format", font_size=20, color=GREY_A),
+            flush(r"all-pay: \ every bidder pays its bid, \\ win or lose \ (a lobbying race)", font_size=20,
                   color=ALLPAY),
             label(r"five rules, \ one revenue", font_size=26, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.35)

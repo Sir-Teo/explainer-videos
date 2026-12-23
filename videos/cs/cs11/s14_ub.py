@@ -169,7 +169,7 @@ class Undefined(WatchScene):
                             color=HEAD),
                       label(rf"nothing but \texttt{{malloc}} and \texttt{{free}}: \ {m:.0f}$\times$", font_size=20,
                             color=NO),
-                      label("ASan: testing-oriented runtime; \\\\ assess overhead and security limitations", font_size=20, color=YES)
+                      flush("ASan: testing-oriented runtime; \\\\ assess overhead and security limitations", font_size=20, color=YES)
                       ).arrange(DOWN, aligned_edge=LEFT, buff=0.15).to_edge(RIGHT, buff=0.6).to_edge(DOWN, buff=0.9)
         with self.voiceover(f"A typical AddressSanitizer implementation tracks addressability with shadow memory. <bookmark mark='a'/> It poisons allocation red zones and can quarantine freed blocks, delaying reuse. Detection still depends on instrumentation and what executes. <bookmark mark='b'/> In the usual one-to-eight mapping, zero means all eight bytes are addressable; positive values describe partially addressable groups, and negative poison codes describe inaccessible regions. <bookmark mark='c'/> The compiler instruments eligible accesses with checks of their shadow state and access size. <bookmark mark='d'/> Here the compiled word-count experiment takes {w:.1f} times the plain time, and the allocation-only loop {m:.0f} times. Those workload-specific launch-inclusive measurements are not universal slowdowns. Sanitizers are especially useful in testing and fuzzing. Clang describes the standard ASan runtime as a testing tool that is not hardened for production security. Other instrumentation choices have different tradeoffs. Passing a run does not prove memory safety.") as vo:
             self.play(FadeIn(head), run_time=0.5)

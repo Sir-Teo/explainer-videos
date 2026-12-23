@@ -116,7 +116,7 @@ class Backtrack(WatchScene):
             label(rf"backtracker, \ $n = {last['n']}$: \ {last['steps']:,} steps", font_size=19, color=NO),
             label(r"Python \texttt{re}, \ $n = 28$: \ " + f"{[r for r in b['python'] if r['n'] == 28][0]['s']:.1f}"
                   r" s", font_size=19, color=NO),
-            label(rf"Perl, $n={b['perl'][-1]['n']}$: {1e6*b['perl'][-1]['s']:.0f} microseconds"
+            flush(rf"Perl, $n={b['perl'][-1]['n']}$: {1e6*b['perl'][-1]['s']:.0f} microseconds"
                   r" \\ optimization on this case; not a universal bound", font_size=19, color=CTRL),
             label(rf"GNU grep adjusted, \ $n = 10^6$: \ {b['grep'][-1]['s'] * 1000:.1f} ms \ (a DFA)", font_size=19,
                   color=YES),

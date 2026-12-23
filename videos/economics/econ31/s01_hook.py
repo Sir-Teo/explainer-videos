@@ -74,10 +74,10 @@ class Hook(VoiceoverScene):
             label(r"grey: \ Germany", font_size=18, color=COUNTRY["DE"]),
             label(r"blue: \ Britain, \ outside the euro", font_size=18, color=COUNTRY["GB"]),
             label(r"green: \ Italy; \ gold: \ Spain", font_size=18, color=COUNTRY["IT"]),
-            label(rf"two years later: \ Spain {S['jul14']['ES']:.1f}\%, \\ Italy {S['jul14']['IT']:.1f}\%",
+            flush(rf"two years later: \ Spain {S['jul14']['ES']:.1f}\%, \\ Italy {S['jul14']['IT']:.1f}\%",
                   font_size=19,
                   color=E.ACCENT),
-            label(r"a sentence, \ and a promise \\ that was never tested", font_size=20, color=WHITE),
+            flush(r"a sentence, \ and a promise \\ that was never tested", font_size=20, color=WHITE),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.36).to_edge(RIGHT, buff=0.3)
         tag = data_tag(r"OECD, \ long-term government bond yields, \ monthly, \ via FRED", corner=DR, font_size=12)
         with self.voiceover(

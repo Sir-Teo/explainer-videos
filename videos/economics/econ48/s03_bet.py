@@ -30,10 +30,10 @@ class Bet(VoiceoverScene):
         ring = SurroundingRectangle(bars[k80], color=WHITE, buff=0.05)
         wins = int(np.sum(ch > 0))
         side = VGroup(
-            label(r"copper, \ nickel, \ tin: \\ equal shares, \\ after inflation", font_size=18, color=WHITE),
-            label(r"red: \ prices rose, \\ Ehrlich wins", font_size=18, color=LOSS),
-            label(r"green: \ prices fell, \\ Simon wins", font_size=18, color=GAIN),
-            label(rf"Ehrlich wins {wins} of \\ {B['n']} windows: \\ {100 * B['ehrlich_share']:.0f}\%", font_size=20,
+            flush(r"copper, \ nickel, \ tin: \\ equal shares, \\ after inflation", font_size=18, color=WHITE),
+            flush(r"red: \ prices rose, \\ Ehrlich wins", font_size=18, color=LOSS),
+            flush(r"green: \ prices fell, \\ Simon wins", font_size=18, color=GAIN),
+            flush(rf"Ehrlich wins {wins} of \\ {B['n']} windows: \\ {100 * B['ehrlich_share']:.0f}\%", font_size=20,
                   color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.3)
         tag = data_tag(r"World Bank, \ the Pink Sheet; \ US CPI (BLS via FRED); \ computed here", corner=DL,

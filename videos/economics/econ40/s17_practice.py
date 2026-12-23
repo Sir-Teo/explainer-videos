@@ -34,10 +34,10 @@ class Practice(VoiceoverScene):
                 r, UP if v > 0 else DOWN, buff=0.06)))
         cross = next(k for k, v in enumerate(rel) if v < 0) + 1
         side = VGroup(
-            label(rf"a flat tax of {100 * P['tax']:.0f}\% \\ on every income, \\ paid back as \\ "
+            flush(rf"a flat tax of {100 * P['tax']:.0f}\% \\ on every income, \\ paid back as \\ "
                   rf"\${P['transfer']:,.0f} "
                   r"each", font_size=18, color=WHITE),
-            label(rf"deciles 1--{cross - 1} gain; \\ {cross}--10 pay", font_size=19, color=GAIN),
+            flush(rf"deciles 1--{cross - 1} gain; \\ {cross}--10 pay", font_size=19, color=GAIN),
             label(rf"Gini: \ {P['gini_pre']:.3f} $\to$ {P['gini_post']:.3f}", font_size=19, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).to_edge(RIGHT, buff=0.35)
         tag = island_tag(corner=DR, font_size=14)

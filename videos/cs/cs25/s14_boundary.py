@@ -97,13 +97,13 @@ class Boundary(WatchScene):
                          mono_cols=(), colors=[[YES, DATA]] * len(rows))
         tab.next_to(rule, DOWN, buff=0.35).to_edge(LEFT, buff=1.0)
         notes = VGroup(
-            label('after POSITIVE steps, powers of 2 \\\\ have prime exponents, in order; initial $2^1$ excluded', font_size=21,
+            flush('after POSITIVE steps, powers of 2 \\\\ have prime exponents, in order; initial $2^1$ excluded', font_size=21,
                   color=YES),
-            label(rf"our run: \ every prime up to {f['primes'][-1]} \\ in {words(f['steps'][-1])} steps", font_size=21,
+            flush(rf"our run: \ every prime up to {f['primes'][-1]} \\ in {words(f['steps'][-1])} steps", font_size=21,
                   color=GREY_A),
-            label(r"\textbf{FRACTRAN} is universal: \\ exponents of primes are registers, \\ fractions are rules", font_size=21,
+            flush(r"\textbf{FRACTRAN} is universal: \\ exponents of primes are registers, \\ fractions are rules", font_size=21,
                   color=HEAD),
-            label(r"so ``does this list of fractions \\ ever stop?'' \ is undecidable", font_size=21, color=NO),
+            flush(r"so ``does this list of fractions \\ ever stop?'' \ is undecidable", font_size=21, color=NO),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.25).next_to(tab, RIGHT, buff=0.7).align_to(tab, UP)
         fit_right(notes)
         with self.voiceover(
@@ -137,13 +137,13 @@ class Boundary(WatchScene):
         rule = MathTex(r"n \mapsto \begin{cases} n/2 & n \text{ even} \\ 3n + 1 & n \text{ odd} \end{cases}",
                        font_size=32, color=WHITE)
         notes = VGroup(
-            label(rf"below a million, \ {c['longest_n']:,} takes longest: \\ {c['longest']} steps", font_size=20,
+            flush(rf"below a million, \ {c['longest_n']:,} takes longest: \\ {c['longest']} steps", font_size=20,
                   color=DATA),
-            label(rf"{c['peak_n']:,} climbs to \\ {c['peak']:,}", font_size=20, color=DATA),
-            label('this run: all positive starts below $10^6$ \\\\ complete lengths and peaks independently replayed', font_size=20, color=GREY_A),
-            label(r"Conway \ (1972): \ rules of the same shape, \\ ``$n \bmod m$ picks $a n + b$'', \\ can be "
+            flush(rf"{c['peak_n']:,} climbs to \\ {c['peak']:,}", font_size=20, color=DATA),
+            flush('this run: all positive starts below $10^6$ \\\\ complete lengths and peaks independently replayed', font_size=20, color=GREY_A),
+            flush(r"Conway \ (1972): \ rules of the same shape, \\ ``$n \bmod m$ picks $a n + b$'', \\ can be "
                   r"\textbf{undecidable}", font_size=20, color=NO),
-            label('ordinary Collatz: true and provable, independent, or false? \\\\ no independence result is proved here',
+            flush('ordinary Collatz: true and provable, independent, or false? \\\\ no independence result is proved here',
                   font_size=20, color=YES),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.22)
         right = VGroup(rule, notes).arrange(DOWN, aligned_edge=LEFT, buff=0.35).next_to(ax, RIGHT, buff=0.5).align_to(

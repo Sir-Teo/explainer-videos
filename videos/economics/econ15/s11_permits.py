@@ -59,15 +59,15 @@ class Permits(VoiceoverScene):
         gl = label(rf"the long-run cap, \ {ac['goal_mt']} million tons: \ met in {ac['goal_year']}", font_size=15,
                    color=GOOD).next_to(a.c2p(1988, ac["goal_mt"]), DOWN, buff=0.1, aligned_edge=LEFT)
         side = VGroup(
-            label(r"1990: \ the Clean Air Act Amendments \\ cap power stations' sulphur; \ trading from 1995",
+            flush(r"1990: \ the Clean Air Act Amendments \\ cap power stations' sulphur; \ trading from 1995",
                   font_size=20),
-            label(rf"emissions fell a third by 2004, \\ while coal-fired power rose "
+            flush(rf"emissions fell a third by 2004, \\ while coal-fired power rose "
                   rf"{100 * ac['coal_generation_rise_1990_2004']:.0f}\%", font_size=20, color=SOCIAL),
-            label(r"a \$2,000 fine a ton over, \ and monitors in every stack: \\ compliance close to 100\%",
+            flush(r"a \$2,000 fine a ton over, \ and monitors in every stack: \\ compliance close to 100\%",
                   font_size=20),
-            label(rf"cheaper than rules would have been: \\ by {100 * ac['savings_vs_command'][0]:.0f} to "
+            flush(rf"cheaper than rules would have been: \\ by {100 * ac['savings_vs_command'][0]:.0f} to "
                   rf"{100 * ac['savings_vs_command'][1]:.0f}\%, \ by the estimates", font_size=20, color=GOOD),
-            label(r"the surprise: \ railroad deregulation \\ had made low-sulphur coal from Wyoming cheap",
+            flush(r"the surprise: \ railroad deregulation \\ had made low-sulphur coal from Wyoming cheap",
                   font_size=20, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.28).to_edge(RIGHT, buff=0.3)
         tag = published_tag(r"Schmalensee and Stavins, JEP 27(1) (2013)", corner=DR, font_size=13)
@@ -113,11 +113,11 @@ class Permits(VoiceoverScene):
                     d, sd, buff=0.1))
         side = VGroup(
             label(r"for a decade the price was steady", font_size=21),
-            label(r"then expectations of a tighter cap \\ sent it past \$1,200 a ton", font_size=21, color=DEMAND),
-            label(r"a court struck down the new rule: \\ in a day, \ \$315 to \$115", font_size=21, color=SOCIAL),
-            label(r"the rules that replaced it \\ allowed little trading between states: \\ by 2012, \ 56 cents",
+            flush(r"then expectations of a tighter cap \\ sent it past \$1,200 a ton", font_size=21, color=DEMAND),
+            flush(r"a court struck down the new rule: \\ in a day, \ \$315 to \$115", font_size=21, color=SOCIAL),
+            flush(r"the rules that replaced it \\ allowed little trading between states: \\ by 2012, \ 56 cents",
                   font_size=21, color=SOCIAL),
-            label(r"a market the state creates, \\ the state can end", font_size=22, color=E.ACCENT),
+            flush(r"a market the state creates, \\ the state can end", font_size=22, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.28).to_edge(RIGHT, buff=0.3)
         tag = published_tag(r"Schmalensee and Stavins, JEP 27(1) (2013); \ EPA's auctions", corner=DR, font_size=13)
         with self.voiceover(

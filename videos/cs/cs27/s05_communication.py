@@ -40,12 +40,12 @@ class Communication(WatchScene):
                          row_h=0.42, font_size=20, mono_cols=(), colors=[[WHITE, NO, YES]] * len(rows))
         tab.next_to(VGroup(alice, bob), DOWN, buff=0.5).to_edge(LEFT, buff=0.9)
         notes = VGroup(
-            label(r"read each string as a polynomial; \\ send one random point and its value \\ (Part 20's "
+            flush(r"read each string as a polynomial; \\ send one random point and its value \\ (Part 20's "
                   r"fingerprints, \ as a protocol)", font_size=20, color=WHITE),
-            label(rf"strings of {words(e['n'])} bits differing in one place, \\ $q$ = {words(e['q'])}: \ "
+            flush(rf"strings of {words(e['n'])} bits differing in one place, \\ $q$ = {words(e['q'])}: \ "
                   rf"{e['wrong']} wrong in {words(e['trials'])} trials \\ (bound $n/q$ = 0.001)", font_size=20,
                   color=YES),
-            label(r"deterministically, \ $n$ bits are \textbf{necessary}: \\ next slide", font_size=20, color=NO),
+            flush(r"deterministically, \ $n$ bits are \textbf{necessary}: \\ next slide", font_size=20, color=NO),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).next_to(tab, RIGHT, buff=0.6).align_to(tab, UP)
         fit_right(notes)
         with self.voiceover(
@@ -75,14 +75,14 @@ class Communication(WatchScene):
         cl = label(r"the matrix $M_{xy} = [x = y]$ \ for $n = 3$", font_size=19, color=GREY_A).next_to(cells, DOWN,
                                                                                                     buff=0.15)
         lines = VGroup(
-            label(r"a protocol exchanging $c$ bits splits the matrix into $\le 2^c$ \textbf{rectangles}, \\ each "
+            flush(r"a protocol exchanging $c$ bits splits the matrix into $\le 2^c$ \textbf{rectangles}, \\ each "
                   r"all-0 or all-1", font_size=21, color=WHITE),
             label(r"no rectangle can hold two diagonal 1s: \ $(x, x)$ and $(y, y)$ would force $(x, y)$ to be 1 too",
                   font_size=21, color=DATA),
             label(r"so $2^n$ rectangles are needed: \ $c \ge n$ \ (a \textbf{fooling set})", font_size=21, color=NO),
             label(r"the same from linear algebra: \ $c \ge \log_2 \operatorname{rank} M$ \ (Mehlhorn and Schmidt, "
                   r"1982)", font_size=21, color=HEAD),
-            label(r"\textbf{disjointness}: \ do our sets intersect? \ $\Omega(n)$ bits even \textbf{with} "
+            flush(r"\textbf{disjointness}: \ do our sets intersect? \ $\Omega(n)$ bits even \textbf{with} "
                   r"randomness \\ (Kalyanasundaram and Schnitger; \ Razborov)", font_size=21, color=LAM),
             label(r"the \textbf{log-rank conjecture} \ (Lov\'asz and Saks, 1988): \ is $\log \operatorname{rank}$ "
                   r"always close to the truth? \ Open", font_size=21, color=GREY_A),

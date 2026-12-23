@@ -72,11 +72,11 @@ class GMM(VoiceoverScene):
         truth = Cross(stroke_color=TRUTHC, stroke_width=3).scale(0.11).move_to(ax.ax.c2p(*Gm["truth"]))
         est = dot(ax, Gm["theta"][0], Gm["theta"][1], EST, 0.09)
         side = VGroup(
-            label(r"$z_t$: \ anything known at $t$: \\ a constant, \ last period's \\ growth and returns",
+            flush(r"$z_t$: \ anything known at $t$: \\ a constant, \ last period's \\ growth and returns",
                   font_size=18, color=GREY_A),
-            label(rf"{Gm['T']:,} periods, \ two assets, \\ eight conditions, \ two parameters", font_size=18,
+            flush(rf"{Gm['T']:,} periods, \ two assets, \\ eight conditions, \ two parameters", font_size=18,
                   color=DATA),
-            label(rf"$\hat\beta = {Gm['theta'][0]:.3f}$ \ ({Gm['se'][0]:.3f}) \\ $\hat\gamma = "
+            flush(rf"$\hat\beta = {Gm['theta'][0]:.3f}$ \ ({Gm['se'][0]:.3f}) \\ $\hat\gamma = "
                   rf"{Gm['theta'][1]:.2f}$ \ ({Gm['se'][1]:.2f})", font_size=20, color=EST),
             label(rf"truth: \ {Gm['truth'][0]:.2f} \ and \ {Gm['truth'][1]:.0f}", font_size=19, color=TRUTHC),
             label(rf"the two estimates' correlation: \ {Gm['corr']:.2f}", font_size=18, color=GREY_A),
@@ -133,12 +133,12 @@ class GMM(VoiceoverScene):
         j2 = Triangle(fill_color=ERR, fill_opacity=1, stroke_width=0).scale(0.12).rotate(PI).move_to(
             ax.ax.c2p(min(Gm["bad_J"], 74), 0.0) + UP * 0.2)
         side = VGroup(
-            label(rf"two assets: \ $J = {Gm['J']:.1f}$, \\ {Gm['df']} degrees of freedom: \\ below the 5\% line, "
+            flush(rf"two assets: \ $J = {Gm['J']:.1f}$, \\ {Gm['df']} degrees of freedom: \\ below the 5\% line, "
                   rf"\\ not rejected (p = {Gm['p_J']:.2f})", font_size=18, color=GAIN),
-            label(rf"add an asset that pays \\ {100 * Gm['premium']:.0f} point a period more \\ than the model can "
+            flush(rf"add an asset that pays \\ {100 * Gm['premium']:.0f} point a period more \\ than the model can "
                   rf"price: \\ $J = {Gm['bad_J']:.0f}$, \ {Gm['bad_df']} degrees of freedom: \\ rejected", font_size=18,
                   color=ERR),
-            label(r"a rejection says the conditions \\ cannot all hold, \ not which one fails", font_size=18,
+            flush(r"a rejection says the conditions \\ cannot all hold, \ not which one fails", font_size=18,
                   color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).to_edge(RIGHT, buff=0.3)
         tag = island_tag(r"simulated: \ the Island's returns and consumption", corner=DR, font_size=13)

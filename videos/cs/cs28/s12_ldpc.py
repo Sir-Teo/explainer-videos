@@ -35,13 +35,13 @@ class Ldpc(WatchScene):
         up = [Dot(e.get_end(), radius=0.06, color=YES) for e in edges]
         down = [Dot(e.get_start(), radius=0.06, color=LAM) for e in edges]
         lines = VGroup(
-            label(r"\textbf{Gallager} \ (1962): \ a parity-check matrix that is almost all zeros: \\ each bit in 3 "
+            flush(r"\textbf{Gallager} \ (1962): \ a parity-check matrix that is almost all zeros: \\ each bit in 3 "
                   r"checks, \ each check on 6 bits", font_size=21, color=WHITE),
             label(r"the \textbf{Tanner graph} \ (1981): \ bits on one side, \ checks on the other", font_size=21,
                   color=GREY_A),
-            label(r"\textbf{belief propagation}: \ each bit tells its checks how sure it is; \\ each check replies "
+            flush(r"\textbf{belief propagation}: \ each bit tells its checks how sure it is; \\ each check replies "
                   r"what it believes the bit must be, \ from the others", font_size=21, color=YES),
-            label(r"repeat: \ local messages, \ like the inference of \textit{AI, Built} 7, \\ until every check is "
+            flush(r"repeat: \ local messages, \ like the inference of \textit{AI, Built} 7, \\ until every check is "
                   r"satisfied", font_size=21, color=LAM),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).next_to(VGroup(var, chk), RIGHT, buff=0.6).align_to(chk, UP)
         fit_right(lines)
@@ -102,11 +102,11 @@ class Ldpc(WatchScene):
         bl = label(rf"$p$ = {t['p_bad']}", font_size=18, color=NO).next_to(ax.c2p(20, t["bad"][20]), UP, buff=0.12)
         notes = VGroup(
             label(rf"one block of {t['n']:,} bits".replace(",", "{,}"), font_size=20, color=WHITE),
-            label(rf"$p$ = {t['p_good']}: \ {t['good'][0]} bits arrive flipped; \\ round by round the errors melt "
+            flush(rf"$p$ = {t['p_good']}: \ {t['good'][0]} bits arrive flipped; \\ round by round the errors melt "
                   rf"away: \ zero after {len(t['good']) - 1} rounds", font_size=20, color=YES),
-            label(rf"$p$ = {t['p_bad']}: \ {t['bad'][0]} flipped; \\ the decoder gets stuck near {t['bad'][-1]} "
+            flush(rf"$p$ = {t['p_bad']}: \ {t['bad'][0]} flipped; \\ the decoder gets stuck near {t['bad'][-1]} "
                   r"\\ and stops after 30 rounds", font_size=20, color=NO),
-            label(r"the decoder knows when it has failed: \\ some parity checks stay unsatisfied", font_size=20,
+            flush(r"the decoder knows when it has failed: \\ some parity checks stay unsatisfied", font_size=20,
                   color=HEAD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).next_to(ax, RIGHT, buff=0.6).align_to(ax, UP)
         fit_right(notes)
@@ -150,14 +150,14 @@ class Ldpc(WatchScene):
         shl = label(r"Shannon \\ 0.11", font_size=15, color=NO).next_to(sh, UP, buff=0.05)
         last_ok = max(r["p"] for r in d["rows"] if r["fer"] == 0)
         notes = VGroup(
-            label(rf"a (3,6) code of length {d['n']:,}: \ design rate $\tfrac12$, \\ 100 blocks per point, \ 50 rounds of "
+            flush(rf"a (3,6) code of length {d['n']:,}: \ design rate $\tfrac12$, \\ 100 blocks per point, \ 50 rounds of "
                   r"BP".replace(",", "{,}"), font_size=20, color=WHITE),
-            label(rf"0 failures in 100 trials up to $p$ = {last_ok:g}; \\ parity checks decide when BP stops", font_size=20, color=YES),
-            label(r"density evolution predicts the cliff \\ for long codes: \ 0.084 \ (Richardson and Urbanke)",
+            flush(rf"0 failures in 100 trials up to $p$ = {last_ok:g}; \\ parity checks decide when BP stops", font_size=20, color=YES),
+            flush(r"density evolution predicts the cliff \\ for long codes: \ 0.084 \ (Richardson and Urbanke)",
                   font_size=20, color=HEAD),
-            label(rf"BEC density evolution, \ numerical threshold: \\ {d['bec_threshold']:.4f}, \ against "
+            flush(rf"BEC density evolution, \ numerical threshold: \\ {d['bec_threshold']:.4f}, \ against "
                   r"capacity's 0.5", font_size=20, color=DATA),
-            label(r"irregular degrees close the gap: \\ within 0.0045 dB of capacity \ (Chung et al., 2001)",
+            flush(r"irregular degrees close the gap: \\ within 0.0045 dB of capacity \ (Chung et al., 2001)",
                   font_size=20, color=LAM),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).next_to(ax, RIGHT, buff=0.6).align_to(ax, UP)
         fit_right(notes)

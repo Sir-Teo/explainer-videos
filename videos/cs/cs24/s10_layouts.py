@@ -128,9 +128,9 @@ class Layouts(WatchScene):
         big_ = rows[-1]
         small = rows[0]
         side = VGroup(
-            label(rf"{words(small['bytes'] // 4)} keys: \\ branchy {small['branchy']:.0f} ns, \ B-tree "
+            flush(rf"{words(small['bytes'] // 4)} keys: \\ branchy {small['branchy']:.0f} ns, \ B-tree "
                   rf"{small['btree']:.0f} ns", font_size=20, color=WHITE),
-            label(rf"{words(big_['bytes'] // 4)} keys \ ({human_bytes(big_['bytes'])}): \\ {big_['branchy']:.0f} ns "
+            flush(rf"{words(big_['bytes'] // 4)} keys \ ({human_bytes(big_['bytes'])}): \\ {big_['branchy']:.0f} ns "
                   rf"against {big_['btree']:.0f} ns, \ {big_['branchy'] / big_['btree']:.1f}$\times$", font_size=20,
                   color=YES),
             label('latency alone does not identify cache or branch misses', font_size=20,

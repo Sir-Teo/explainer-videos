@@ -68,9 +68,9 @@ class Cars(VoiceoverScene):
         tr = VGroup(*[dot(ax, x, y, TRUTH_C, 0.045) for x, y in zip(p, C["true_own"]) if y > -8])
         iv = VGroup(*[dot(ax, x, y, IV_C, 0.04) for x, y in zip(p, C["iv_own"]) if y > -8])
         side = VGroup(
-            label(r"green: \ the truth, \\ one Island", font_size=18, color=TRUTH_C),
-            label(r"purple: \ the IV logit; \\ elasticity proportional \\ to price", font_size=18, color=IV_C),
-            label(rf"medians, \ 40 Islands: \\ truth {C['mean']['el_true']:.2f}, \\ OLS {C['mean']['el_ols']:.2f}, "
+            flush(r"green: \ the truth, \\ one Island", font_size=18, color=TRUTH_C),
+            flush(r"purple: \ the IV logit; \\ elasticity proportional \\ to price", font_size=18, color=IV_C),
+            flush(rf"medians, \ 40 Islands: \\ truth {C['mean']['el_true']:.2f}, \\ OLS {C['mean']['el_ols']:.2f}, "
                   rf"\\ IV {C['mean']['el_iv']:.2f}, \ BLP {C['mean']['el_blp']:.2f}", font_size=18, color=WHITE),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.35)
         tag = island_tag(corner=DR, font_size=14)
@@ -105,10 +105,10 @@ class Cars(VoiceoverScene):
         iv = VGroup(*[dot(ax, x, y, IV_C, 0.04) for x, y in zip(S["price"], S["el_iv"]) if x <= 50 and y > -9])
         o, v = B["ols"], B["iv"]
         side = VGroup(
-            label(rf"{B['n']:,} models, \\ {B['years'][0]}--{B['years'][1]}", font_size=19, color=WHITE),
-            label(rf"OLS: \ {o['inelastic']:,} with \\ inelastic demand", font_size=19, color=OLS_C),
-            label(rf"IV: \ {v['inelastic']:,} \ (first-stage \\ F = {v['F']:.0f})", font_size=19, color=IV_C),
-            label(r"above the dashed line: \\ no profit-maximizing \\ firm would price there", font_size=18,
+            flush(rf"{B['n']:,} models, \\ {B['years'][0]}--{B['years'][1]}", font_size=19, color=WHITE),
+            flush(rf"OLS: \ {o['inelastic']:,} with \\ inelastic demand", font_size=19, color=OLS_C),
+            flush(rf"IV: \ {v['inelastic']:,} \ (first-stage \\ F = {v['F']:.0f})", font_size=19, color=IV_C),
+            flush(r"above the dashed line: \\ no profit-maximizing \\ firm would price there", font_size=18,
                   color=LOSS),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.33).to_edge(RIGHT, buff=0.35)
         tag = data_tag(r"Berry, \ Levinsohn and Pakes's data \ (BLPestimatoR); \ computed", corner=DR,
@@ -146,10 +146,10 @@ class Cars(VoiceoverScene):
         eq = MathTex(r"p - c \;=\; \frac{1}{\alpha\,(1 - s)} \;\approx\; \frac{1}{\alpha}", font_size=38,
                      color=PRICE).to_corner(UR, buff=0.6)
         side = VGroup(
-            label(rf"the IV logit: \ about \\ \${1000 * v['single_dollars']:,.0f} on every car", font_size=19,
+            flush(rf"the IV logit: \ about \\ \${1000 * v['single_dollars']:,.0f} on every car", font_size=19,
                   color=IV_C),
-            label(r"the cheapest and the \\ dearest, \ alike", font_size=19, color=LOSS),
-            label(r"random coefficients: \\ the buyers of dear cars \\ care less about price, \\ so dear cars carry "
+            flush(r"the cheapest and the \\ dearest, \ alike", font_size=19, color=LOSS),
+            flush(r"random coefficients: \\ the buyers of dear cars \\ care less about price, \\ so dear cars carry "
                   r"\\ larger markups", font_size=18, color=BLP_C),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.33).next_to(eq, DOWN, buff=0.4).to_edge(RIGHT, buff=0.35)
         tag = data_tag(r"Berry, \ Levinsohn and Pakes's data; \ computed", corner=DR, font_size=11)

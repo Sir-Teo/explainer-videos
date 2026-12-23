@@ -24,7 +24,7 @@ class TheJob(WatchScene):
         head = label(r"Part 17's hash table, \ engineered for this machine", font_size=32).to_edge(UP, buff=0.3)
         changes = VGroup(
             label(r"\textbf{1.} \ words found 32 bytes at a time \ (chapter 10's AVX2 scan)", font_size=22, color=DATA),
-            label('\\textbf{2.} \\ hash letter blocks; retain exact key equality', font_size=22, color=LAM),
+            flush('\\textbf{2.} \\ hash letter blocks; retain exact key equality', font_size=22, color=LAM),
             label(r"\textbf{3.} \ a Swiss-style table: \ 16 control bytes per group, \ one SSE2 compare", font_size=22,
                   color=HEAD),
             label(r"\textbf{4.} \ the first 8 letters, \ the length and the count live \textbf{in the slot}: \ a short "

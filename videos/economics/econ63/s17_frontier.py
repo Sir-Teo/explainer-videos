@@ -50,8 +50,8 @@ class Frontier(VoiceoverScene):
             label(rf"each firm needs {F['inputs']} essential inputs", font_size=19, color=WHITE),
             label(r"blue: \ 2 possible suppliers of each", font_size=19, color=LINK),
             label(r"orange: \ 3; \ green: \ 5", font_size=19, color=SEED),
-            label(r"weaken every link a little: \\ production falls off a cliff", font_size=19, color=SHOCK),
-            label(r"more suppliers move the cliff, \\ they do not remove it", font_size=19, color=E.ACCENT),
+            flush(r"weaken every link a little: \\ production falls off a cliff", font_size=19, color=SHOCK),
+            flush(r"more suppliers move the cliff, \\ they do not remove it", font_size=19, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.4).shift(DOWN * 1.2)
         sch = schematic().scale(0.8).next_to(side, UP, buff=0.35).align_to(side, LEFT)
         c3 = F["n_3"]

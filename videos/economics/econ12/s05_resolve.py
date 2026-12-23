@@ -57,15 +57,15 @@ class Resolve(VoiceoverScene):
                      fill_color=DARA, fill_opacity=0.55)
         pl = DashedLine(a.c2p(0, r["P"]), a.c2p(2 * k, r["P"]), color=EQ, stroke_width=2)
         side = VGroup(
-            label(r"David Kreps and Jose Scheinkman (1983): \\ first each yard builds its slips, \\ then they "
+            flush(r"David Kreps and Jose Scheinkman (1983): \\ first each yard builds its slips, \\ then they "
                   r"compete in prices", font_size=21),
-            label(rf"in the subgame-perfect equilibrium: \\ {k:.0f} slips each, \ and a price of \${r['P']:.0f}",
+            flush(rf"in the subgame-perfect equilibrium: \\ {k:.0f} slips each, \ and a price of \${r['P']:.0f}",
                   font_size=22, color=EQ),
-            label(r"undercutting wins nothing: \ both are full; \\ raising the price loses more than it gains \\ "
+            flush(r"undercutting wins nothing: \ both are full; \\ raising the price loses more than it gains \\ "
                   r"(Agora checks every higher price)", font_size=21, color=GREY_A),
-            label(r"Bertrand pricing on top of Cournot capacities \\ gives Cournot's outcome", font_size=22,
+            flush(r"Bertrand pricing on top of Cournot capacities \\ gives Cournot's outcome", font_size=22,
                   color=LEADER),
-            label(r"Cournot fits industries that commit to capacity: \\ cement, \ steel, \ airlines' fleets",
+            flush(r"Cournot fits industries that commit to capacity: \\ cement, \ steel, \ airlines' fleets",
                   font_size=21, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.35)
         tag = published_tag(r"Kreps and Scheinkman, Bell Journal 14(2) (1983); \ the check: \ Agora", corner=DR,
@@ -109,14 +109,14 @@ class Resolve(VoiceoverScene):
         joint = Dot(a.c2p(r["joint_p"], r["joint_p"]), radius=0.1, color=CARTEL)
         jl = label(r"joint best", font_size=15, color=CARTEL).next_to(joint, UR, buff=0.05)
         side = VGroup(
-            label(r"Crusoe's boats are fast, \ Dara's are sturdy: \\ a cheaper rival takes some buyers, \ not all",
+            flush(r"Crusoe's boats are fast, \ Dara's are sturdy: \\ a cheaper rival takes some buyers, \ not all",
                   font_size=21),
             MathTex(r"q_C = 90 - 2 p_C + p_D", font_size=34, color=CRUSOE),
-            label(r"best replies slope up: \ if Dara raises her price, \\ so does Crusoe \ (strategic "
+            flush(r"best replies slope up: \ if Dara raises her price, \\ so does Crusoe \ (strategic "
                   r"complements)", font_size=21, color=GREY_A),
-            label(rf"equilibrium: \ \${r['diff_p']:.2f} each, \\ \${r['diff_profit']:,.0f} profit each".replace(
+            flush(rf"equilibrium: \ \${r['diff_p']:.2f} each, \\ \${r['diff_profit']:,.0f} profit each".replace(
                 ",", "{,}"), font_size=22, color=EQ),
-            label(rf"above cost, \ below the joint best of \${r['joint_p']:.0f}: \\ difference softens price "
+            flush(rf"above cost, \ below the joint best of \${r['joint_p']:.0f}: \\ difference softens price "
                   r"competition", font_size=21, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.4)
         tag = agora_tag(corner=DR, font_size=15)

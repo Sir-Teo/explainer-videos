@@ -76,9 +76,9 @@ class Frontier(VoiceoverScene):
                                                                                             buff=0.1).shift(DOWN * 0.2)
         u, p, f = r["uniform"], r["personal"], r["first_degree"]
         side = VGroup(
-            label(r"Agora: \ six things known about each buyer, \\ three that matter; \ 8{,}000 buyers shown random "
+            flush(r"Agora: \ six things known about each buyer, \\ three that matter; \ 8{,}000 buyers shown random "
                   r"prices", font_size=20),
-            label(r"a logit of buying on the features and the price, \\ then a price for each buyer", font_size=20,
+            flush(r"a logit of buying on the features and the price, \\ then a price for each buyer", font_size=20,
                   color=GREY_A),
             label(rf"profit: \ +{100 * r['profit_gain']:.0f}\% \ (to \${p['profit']:.2f} a buyer from "
                   rf"\${u['profit']:.2f})", font_size=21, color=PROFIT),
@@ -86,7 +86,7 @@ class Frontier(VoiceoverScene):
                   color=GREY_A),
             label(rf"{100 * r['share_pay_less']:.0f}\% pay less; \ consumer surplus {100 * r['cs_change']:.0f}\%",
                   font_size=21, color=CS),
-            label(rf"total surplus up: \ \${u['total']:.2f} $\to$ \${p['total']:.2f}, \\ of the \${f['total']:.2f} "
+            flush(rf"total surplus up: \ \${u['total']:.2f} $\to$ \${p['total']:.2f}, \\ of the \${f['total']:.2f} "
                   r"first-degree pricing would take", font_size=20, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.26).to_edge(RIGHT, buff=0.4)
         tag = agora_tag(corner=DR, font_size=15)

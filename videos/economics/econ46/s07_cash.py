@@ -68,13 +68,13 @@ class Cash(VoiceoverScene):
             bars.add(VGroup(r, label(nm, font_size=16, color=WHITE).next_to(r, DOWN, buff=0.1),
                             label(rf"\${v}", font_size=18, color=WHITE).next_to(r, UP, buff=0.06)))
         side = VGroup(
-            label(r"GiveDirectly, \ rural Kenya: \\ no conditions", font_size=20, color=WHITE),
-            label(rf"\${T['hs_small']} or \${T['hs_large']:,} \ (PPP), \\ by mobile money".replace(",", "{,}"),
+            flush(r"GiveDirectly, \ rural Kenya: \\ no conditions", font_size=20, color=WHITE),
+            flush(rf"\${T['hs_small']} or \${T['hs_large']:,} \ (PPP), \\ by mobile money".replace(",", "{,}"),
                   font_size=20, color=CASH),
-            label(rf"consumption up {100 * (T['hs_after'] / T['hs_before'] - 1):.0f}\%; \\ more assets, \ less stress",
+            flush(rf"consumption up {100 * (T['hs_after'] / T['hs_before'] - 1):.0f}\%; \\ more assets, \ less stress",
                   font_size=20, color=GAIN),
-            label(r"not more alcohol \\ or tobacco", font_size=20, color=GREY_A),
-            label(r"three years on, \\ the gains in consumption \\ were no longer evident", font_size=20, color=HOLD),
+            flush(r"not more alcohol \\ or tobacco", font_size=20, color=GREY_A),
+            flush(r"three years on, \\ the gains in consumption \\ were no longer evident", font_size=20, color=HOLD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.33).to_edge(RIGHT, buff=0.5)
         tag = published_tag(tables.CASH_46.tag, corner=DR, font_size=11)
         with self.voiceover(
@@ -128,9 +128,9 @@ class Cash(VoiceoverScene):
                      rf"\ {M['real_multiplier']:.2f} in real terms", font_size=18, color=GREY_A).next_to(el, DOWN,
                                                                                                          buff=0.3)
         egger = VGroup(
-            label(rf"Egger et al., \ 2022: \ about \$1,000 each \\ to over {T['egger_hh']:,} households \\ in "
+            flush(rf"Egger et al., \ 2022: \ about \$1,000 each \\ to over {T['egger_hh']:,} households \\ in "
                   rf"{T['egger_villages']} Kenyan villages".replace(",", "{,}"), font_size=18, color=WHITE),
-            label(rf"multiplier about {T['egger_m']}; \ prices up \\ about {T['egger_inflation']}\%; \ neighbours "
+            flush(rf"multiplier about {T['egger_m']}; \ prices up \\ about {T['egger_inflation']}\%; \ neighbours "
                   r"gained", font_size=18, color=GAIN),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.2).next_to(real, DOWN, buff=0.45)
         tag = island_tag(corner=DR, font_size=14)
@@ -181,13 +181,13 @@ class Cash(VoiceoverScene):
         for b, col, (x0, x1) in ((S["fit_in"], CASH, (-0.02, 0.0)), (S["fit_out"], CONTROL, (0.0, 0.02))):
             fits.add(seg(ax, x0, np.polyval(b, x0), x1, np.polyval(b, x1), col, 3.0))
         side = VGroup(
-            label(rf"Uruguay's PANES: \ {P['n']:,} \\ households near \\ the cutoff".replace(",", "{,}"), font_size=18,
+            flush(rf"Uruguay's PANES: \ {P['n']:,} \\ households near \\ the cutoff".replace(",", "{,}"), font_size=18,
                   color=WHITE),
-            label(r"left: \ eligible, \\ all took part", font_size=18, color=CASH),
+            flush(r"left: \ eligible, \\ all took part", font_size=18, color=CASH),
             label(r"right: \ not eligible", font_size=18, color=CONTROL),
-            label(rf"the jump: \ {100 * S['jump']:.0f} points \\ (s.e. {100 * S['se']:.0f})", font_size=19,
+            flush(rf"the jump: \ {100 * S['jump']:.0f} points \\ (s.e. {100 * S['se']:.0f})", font_size=19,
                   color=E.ACCENT),
-            label(rf"Manacorda, \ Miguel and \\ Vigorito: \ {T['panes_lo']} to {T['panes_hi']} points", font_size=17,
+            flush(rf"Manacorda, \ Miguel and \\ Vigorito: \ {T['panes_lo']} to {T['panes_hi']} points", font_size=17,
                   color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.3)
         tag = data_tag(r"Manacorda, \ Miguel and Vigorito (2011), \ via the R package causaldata 0.1.4", corner=DL,

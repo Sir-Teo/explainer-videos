@@ -84,14 +84,14 @@ class Wild(WatchScene):
                        *[Line([x * 0.5, y * 0.5, 0], [x * 0.5, (y + 1) * 0.5, 0], color=GREY_D, stroke_width=1.2)
                          for x in range(-4, 5) for y in range(-3, 3)]).shift(LEFT * 4.4 + DOWN * 0.3)
         lines = VGroup(
-            label(r"a material, \ modelled as particles on a grid, \\ each interacting with its neighbours",
+            flush(r"a material, \ modelled as particles on a grid, \\ each interacting with its neighbours",
                   font_size=21, color=WHITE),
-            label(r"the \textbf{spectral gap}: \ the energy needed to leave \\ the ground state, \ as the grid grows",
+            flush(r"the \textbf{spectral gap}: \ the energy needed to leave \\ the ground state, \ as the grid grows",
                   font_size=21, color=DATA),
-            label('gap structure influences phases; \\\\ this is not a general finite-material conductor test',
+            flush('gap structure influences phases; \\\\ this is not a general finite-material conductor test',
                   font_size=21, color=GREY_A),
-            label('2-D translation-invariant nearest-neighbor families; \\\\ fixed local dimension; robust thermodynamic promise', font_size=21, color=NO),
-            label(r"the ground state tiles the plane \ (Robinson's tiles, \ chapter 6) \\ and runs a Turing machine "
+            flush('2-D translation-invariant nearest-neighbor families; \\\\ fixed local dimension; robust thermodynamic promise', font_size=21, color=NO),
+            flush(r"the ground state tiles the plane \ (Robinson's tiles, \ chapter 6) \\ and runs a Turing machine "
                   r"in each tile", font_size=21, color=HEAD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).next_to(bonds, RIGHT, buff=0.6)
         fit_right(lines)

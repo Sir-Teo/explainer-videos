@@ -32,11 +32,11 @@ class Voters(VoiceoverScene):
                             label(rf"{t:+.2f}".replace("-", "{-}"), font_size=16, color=WHITE).next_to(
                                 r, UP if t >= 0 else DOWN, buff=0.05)))
         side = VGroup(
-            label(r"Part 18: \ with one issue, \\ both parties go to \\ the median voter", font_size=18, color=GREY_A),
-            label(r"here: \ voters also care \\ about other things, \\ so some are swing voters", font_size=18,
+            flush(r"Part 18: \ with one issue, \\ both parties go to \\ the median voter", font_size=18, color=GREY_A),
+            flush(r"here: \ voters also care \\ about other things, \\ so some are swing voters", font_size=18,
                   color=WHITE),
-            label(r"the middle group \\ has twice the \\ swing voters", font_size=18, color=VOTER),
-            label(r"both parties offer \\ it the most", font_size=18, color=E.ACCENT),
+            flush(r"the middle group \\ has twice the \\ swing voters", font_size=18, color=VOTER),
+            flush(r"both parties offer \\ it the most", font_size=18, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.35)
         xs = np.linspace(-5.2, 1.0, 21)
         line = Line([-5.5, 0.0, 0], [1.3, 0.0, 0], color=GREY_B, stroke_width=2)
@@ -123,11 +123,11 @@ class Voters(VoiceoverScene):
         win = Rectangle(width=(ax.ax.c2p(h, 0) - ax.ax.c2p(-h, 0))[0], height=(ax.ax.c2p(0, 80) - ax.ax.c2p(0, 20))[1],
                         stroke_width=0, fill_color=E.ACCENT, fill_opacity=0.08).move_to(ax.ax.c2p(0, 50))
         side = VGroup(
-            label(rf"U.S. Senate, \\ {S['first']}--{S['last']}: \ {S['n']:,} \\ elections".replace(",", "{,}"),
+            flush(rf"U.S. Senate, \\ {S['first']}--{S['last']}: \ {S['n']:,} \\ elections".replace(",", "{,}"),
                   font_size=18, color=WHITE),
-            label(r"dots: \ averages in \\ 2.5-point bins", font_size=18, color=GREY_A),
-            label(rf"lines: \ local linear, \\ within {h:.1f} points", font_size=18, color=E.ACCENT),
-            label(rf"the jump: \ {S['jump']:.2f} points \\ (s.e. {S['se']:.2f})", font_size=20, color=E.ACCENT),
+            flush(r"dots: \ averages in \\ 2.5-point bins", font_size=18, color=GREY_A),
+            flush(rf"lines: \ local linear, \\ within {h:.1f} points", font_size=18, color=E.ACCENT),
+            flush(rf"the jump: \ {S['jump']:.2f} points \\ (s.e. {S['se']:.2f})", font_size=20, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.3)
         tag = data_tag(r"Cattaneo, \ Frandsen and Titiunik (2015), \ via the R package rdrobust 4.1.2", corner=DL,
                        font_size=12)
@@ -170,10 +170,10 @@ class Voters(VoiceoverScene):
                                                                                      buff=0.12)))
         xl = label(r"bandwidth, \ points either side of zero", font_size=15, color=GREY_A).next_to(ax, DOWN, buff=0.45)
         side = VGroup(
-            label(r"narrow: \ few elections, \\ wide intervals", font_size=18, color=WHITE),
-            label(r"wide: \ more elections, \\ but less alike", font_size=18, color=WHITE),
-            label(r"seven or eight points \\ across sensible choices", font_size=18, color=E.ACCENT),
-            label(r"the House: \ Lee, \ 2008, \\ about 7.7; \ critics find \\ bare winners differ", font_size=18,
+            flush(r"narrow: \ few elections, \\ wide intervals", font_size=18, color=WHITE),
+            flush(r"wide: \ more elections, \\ but less alike", font_size=18, color=WHITE),
+            flush(r"seven or eight points \\ across sensible choices", font_size=18, color=E.ACCENT),
+            flush(r"the House: \ Lee, \ 2008, \\ about 7.7; \ critics find \\ bare winners differ", font_size=18,
                   color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.3)
         tag = data_tag(r"Cattaneo, \ Frandsen and Titiunik (2015), \ via rdrobust", corner=DL, font_size=12)

@@ -144,14 +144,14 @@ class Monotone(WatchScene):
         best = Rectangle(width=(hi - lo + 1) * bw, height=hh * sc, stroke_color=YES, stroke_width=3).set_fill(YES, 0.3)
         best.move_to([x0 + (lo + hi + 1) * bw / 2, y0 + hh * sc / 2, 0])
         side = VGroup(
-            label(r"\textbf{next greater element}: \ keep a stack of positions still waiting; \\ each new value "
+            flush(r"\textbf{next greater element}: \ keep a stack of positions still waiting; \\ each new value "
                   r"answers every smaller one on top", font_size=21, color=LAM),
-            label(r"the stack's values are monotone, \ hence the name; \\ each position is pushed and popped once",
+            flush(r"the stack's values are monotone, \ hence the name; \\ each position is pushed and popped once",
                   font_size=21, color=WHITE),
-            label('histogram: pop equal heights too; \\\\ equal-height pops are not strictly-lower right boundaries', font_size=21, color=HEAD),
-            label(rf"best here: \ height {hh}, \ bars {lo}--{hi}, \ area {area} \\ (brute force agrees: "
+            flush('histogram: pop equal heights too; \\\\ equal-height pops are not strictly-lower right boundaries', font_size=21, color=HEAD),
+            flush(rf"best here: \ height {hh}, \ bars {lo}--{hi}, \ area {area} \\ (brute force agrees: "
                   rf"{d['rect_brute']})", font_size=21, color=YES),
-            label(r"the same idea: \ stock spans, \ trapping rain water, \\ the skyline problem, \ maximal "
+            flush(r"the same idea: \ stock spans, \ trapping rain water, \\ the skyline problem, \ maximal "
                   r"rectangles of 1s", font_size=20, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.22).to_edge(RIGHT, buff=0.35).shift(DOWN * 0.2)
         if side.width > 6.2:

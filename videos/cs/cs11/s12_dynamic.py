@@ -27,11 +27,11 @@ class Dynamic(WatchScene):
             DOWN * 0.3)
         side = VGroup(
             label(r"static: \ the C library's code copied into the file", font_size=21, color=NO),
-            label(rf"dynamic: \ a note saying \texttt{{{dy['needed'][0]}}} is needed, \\ and one import: "
+            flush(rf"dynamic: \ a note saying \texttt{{{dy['needed'][0]}}} is needed, \\ and one import: "
                   rf"\texttt{{{dy['plt'][0].replace('_', chr(92) + '_')}}}", font_size=21, color=YES),
-            label(rf"batch launch: \ {st['start_ms']:.2f} ms static, \ {dy['start_ms']:.2f} ms dynamic \\ (process creation and execution included; "
+            flush(rf"batch launch: \ {st['start_ms']:.2f} ms static, \ {dy['start_ms']:.2f} ms dynamic \\ (process creation and execution included; "
                   r"not isolated linker time)", font_size=21, color=GREY_A),
-            label("read-only library pages can be shared; \\\\ updates require compatibility and process lifecycle handling", font_size=21, color=HEAD),
+            flush("read-only library pages can be shared; \\\\ updates require compatibility and process lifecycle handling", font_size=21, color=HEAD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.5).shift(DOWN * 0.2)
         ldd = code(d["ldd"], size=14, color=GREY_B).to_edge(DOWN, buff=0.25)
         with self.voiceover(f"We compiled the same hello program with static and dynamic glibc linking. <bookmark mark='a'/> The static executable is {st['bytes'] / 1024:.0f} kibibytes; the dynamic executable is {dy['bytes'] / 1024:.0f}. These are file sizes for this toolchain and build. <bookmark mark='b'/> The dynamic file records a dependency on libc and versioned imports, including puts. The library's code is stored separately. <bookmark mark='c'/> Our best batch-average launch measurements include process creation and execution, not just dynamic-linker work. Their difference is not an isolated measurement of relocation overhead. <bookmark mark='d'/> Read-only library pages can be shared among processes using the same library file. Replacing a compatible shared library can benefit subsequently started dynamic programs; static binaries, private copies, incompatible interfaces and already running processes need separate consideration. ldd reports the dependencies resolved in this environment.") as vo:

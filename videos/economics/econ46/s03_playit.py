@@ -42,9 +42,9 @@ class PlayIt(VoiceoverScene):
             names.add(label(NAMES[k], font_size=15, color=COLS[k]).move_to(
                 np.array([ax.ax.c2p(6, 0)[0] + 0.15, ypos[k], 0]), aligned_edge=LEFT))
         side = VGroup(
-            label(r"the Island's six \\ programmes, \ measured \\ in one unit", font_size=19, color=WHITE),
-            label(r"the slope at zero: \\ what the first \\ million buys", font_size=19, color=GREY_A),
-            label(r"each curve flattens: \\ the easiest cases \\ are reached first", font_size=19, color=HOLD),
+            flush(r"the Island's six \\ programmes, \ measured \\ in one unit", font_size=19, color=WHITE),
+            flush(r"the slope at zero: \\ what the first \\ million buys", font_size=19, color=GREY_A),
+            flush(r"each curve flattens: \\ the easiest cases \\ are reached first", font_size=19, color=HOLD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).to_edge(RIGHT, buff=0.3)
         tag = island_tag(corner=DR, font_size=14)
         with self.voiceover(

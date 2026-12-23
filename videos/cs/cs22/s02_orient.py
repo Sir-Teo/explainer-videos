@@ -32,7 +32,7 @@ class Orient(WatchScene):
             label(r"twice the signed area of the triangle $pqr$", font_size=22, color=WHITE),
             label(r"$> 0$: \ $r$ is left of $p \to q$ \ (counter-clockwise)", font_size=22, color=DATA),
             label(r"$< 0$: \ right \ (clockwise); \ \ $= 0$: \ collinear", font_size=22, color=YES),
-            label(r"hulls, \ sweeps, \ triangulations and polygon tests \\ are all built from this one sign", font_size=22,
+            flush(r"hulls, \ sweeps, \ triangulations and polygon tests \\ are all built from this one sign", font_size=22,
                   color=HEAD),
             label(r"its cousin, \ \textbf{in-circle}, \ is a $3 \times 3$ determinant \ (chapter 6)", font_size=21,
                   color=GREY_A),
@@ -108,7 +108,7 @@ class Orient(WatchScene):
         head = label(r"Adaptive exact predicates", font_size=34).to_edge(UP, buff=0.35)
         steps = VGroup(
             label(r"1. \ compute $a - b$ in floating point", font_size=23, color=WHITE),
-            label('2. \\ normal finite arithmetic and $|a-b|>$ bound: \\ accept the sign', font_size=23, color=YES),
+            flush('2. \\ normal finite arithmetic and $|a-b|>$ bound: \\ accept the sign', font_size=23, color=YES),
             label(r"3. \ otherwise: \ redo it exactly \ (Shewchuk: \ expansions of doubles; \ here, \ rationals)",
                   font_size=23, color=HEAD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.25).next_to(head, DOWN, buff=0.45)

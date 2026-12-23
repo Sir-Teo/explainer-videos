@@ -25,7 +25,7 @@ class Deadweight(VoiceoverScene):
         side = VGroup(
             label(rf"at a fare of \${p:.0f}: \ Bo's takings \${m['profit']:.0f} a day", font_size=23, color=PROFIT),
             label(rf"the passengers' surplus: \ \${m['cs']:.0f}", font_size=23, color=CS),
-            label(rf"the deadweight loss: \ \${m['dwl']:.0f}, \\ crossings worth more than they cost, \ not made",
+            flush(rf"the deadweight loss: \ \${m['dwl']:.0f}, \\ crossings worth more than they cost, \ not made",
                   font_size=23, color=DWL),
             label(rf"at a fare equal to cost, \ every \${m['cs_competitive']:.0f} would go to passengers", font_size=22,
                   color=GREY_A),

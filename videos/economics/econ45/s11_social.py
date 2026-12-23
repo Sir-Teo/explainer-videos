@@ -36,9 +36,9 @@ class Social(VoiceoverScene):
                      color=THEORY).to_edge(UP, buff=0.4)
         side = VGroup(
             label(r"$\alpha$: \ envy; \ $\beta$: \ guilt", font_size=19, color=WHITE),
-            label(r"a responder rejects \\ any offer below \\ $\alpha / (1 + 2\alpha)$", font_size=18, color=PLAN),
+            flush(r"a responder rejects \\ any offer below \\ $\alpha / (1 + 2\alpha)$", font_size=18, color=PLAN),
             label(rf"{100 * U['reject_20']:.0f}\% would reject 20\%", font_size=18, color=LOSS),
-            label(rf"gold: \ proposers' offers; \\ mean {100 * U['mean_offer']:.0f}\%, \ "
+            flush(rf"gold: \ proposers' offers; \\ mean {100 * U['mean_offer']:.0f}\%, \ "
                   rf"{100 * U['share_half']:.0f}\% \\ offer half", font_size=18, color=GYM),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.35)
         game = flow_chain([(r"the proposer \\ offers a share", GYM), (r"the responder \\ accepts", GAIN),
@@ -85,10 +85,10 @@ class Social(VoiceoverScene):
         gift = path(ax, hrs, G["gift"], GAIN, 3.2)
         side = VGroup(
             label(r"grey: \ paid as advertised", font_size=18, color=GREY_B),
-            label(r"green: \ told on arrival \\ they will be paid more", font_size=18, color=GAIN),
-            label(r"the extra effort fades \\ within hours \ (the \\ Island's assumption)", font_size=18,
+            flush(r"green: \ told on arrival \\ they will be paid more", font_size=18, color=GAIN),
+            flush(r"the extra effort fades \\ within hours \ (the \\ Island's assumption)", font_size=18,
                   color=HOLD),
-            label(r"Gneezy and List: \\ in two field jobs, \\ the same pattern", font_size=18, color=E.ACCENT),
+            flush(r"Gneezy and List: \\ in two field jobs, \\ the same pattern", font_size=18, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.33).to_edge(RIGHT, buff=0.35)
         tag = published_tag(tables.SOCIAL_45.tag + r"; \ the Island", corner=DR, font_size=11)
         with self.voiceover(

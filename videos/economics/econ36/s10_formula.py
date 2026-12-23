@@ -36,11 +36,11 @@ class Formula(VoiceoverScene):
         keys = label(r"$\lambda$: \ the share of spending on home goods; \ $\theta$: \ the trade elasticity",
                      font_size=22, color=GREY_A).next_to(work, DOWN, buff=0.5)
         side = VGroup(
-            label(rf"$\theta$ = {H['theta']:.0f}; \\ $\lambda$: \ spending \\ on home goods", font_size=18,
+            flush(rf"$\theta$ = {H['theta']:.0f}; \\ $\lambda$: \ spending \\ on home goods", font_size=18,
                   color=GREY_A),
-            label(r"large, \ closed \\ economies gain least; \\ small, \ open ones most", font_size=18,
+            flush(r"large, \ closed \\ economies gain least; \\ small, \ open ones most", font_size=18,
                   color=WHITE),
-            label(r"Krugman, \ Melitz \\ and Eaton-Kortum \\ all give this formula", font_size=18, color=ARCH),
+            flush(r"Krugman, \ Melitz \\ and Eaton-Kortum \\ all give this formula", font_size=18, color=ARCH),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.3)
         tag = data_tag(r"CEPII Gravity (BACI), \ 2019; \ Arkolakis, \ Costinot and Rodr\'iguez-Clare (2012)",
                        corner=DR, font_size=12)
@@ -85,12 +85,12 @@ class Formula(VoiceoverScene):
                     .arrange(DOWN, buff=0.04).next_to(ax.ax.c2p(k + 1, -0.4), DOWN, buff=0.1))
         u, c = H["regions"].index("USA"), H["regions"].index("CHN")
         side = VGroup(
-            label(rf"trade costs between \\ America and China \\ +{100 * (H['rise'] - 1):.0f}\%", font_size=18,
+            flush(rf"trade costs between \\ America and China \\ +{100 * (H['rise'] - 1):.0f}\%", font_size=18,
                   color=TARIFF),
-            label(rf"America's spending \\ on Chinese goods: \\ {100 * H['us_china_share_before']:.1f}\% $\to$ "
+            flush(rf"America's spending \\ on Chinese goods: \\ {100 * H['us_china_share_before']:.1f}\% $\to$ "
                   rf"{100 * H['us_china_share_after']:.1f}\%", font_size=18, color=WHITE),
-            label(r"both lose; \\ Mexico and Canada gain \\ from diversion", font_size=18, color=GAIN),
-            label(r"exact hat algebra: \\ only today's shares \\ and $\theta$ are needed", font_size=17,
+            flush(r"both lose; \\ Mexico and Canada gain \\ from diversion", font_size=18, color=GAIN),
+            flush(r"exact hat algebra: \\ only today's shares \\ and $\theta$ are needed", font_size=17,
                   color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.3)
         tag = data_tag(r"CEPII Gravity (BACI), \ 2019; \ Dekle, \ Eaton and Kortum (2008); \ this film", corner=DR,

@@ -25,11 +25,11 @@ class Capital(VoiceoverScene):
         k = int(np.argmax(V))
         best = dot(ax, L[k], V[k], WHITE, 0.08)
         side = VGroup(
-            label(r"grey: \ Modigliani and Miller, \ no taxes and no bankruptcy: \\ the mix of debt and equity does "
+            flush(r"grey: \ Modigliani and Miller, \ no taxes and no bankruptcy: \\ the mix of debt and equity does "
                   r"not matter \ (Part 23)", font_size=18, color=GREY_B),
-            label(r"green: \ interest is deducted from taxable profit, \\ so debt saves 21 cents of tax a dollar",
+            flush(r"green: \ interest is deducted from taxable profit, \\ so debt saves 21 cents of tax a dollar",
                   font_size=18, color=GAIN),
-            label(r"pink: \ but debt raises the chance of distress, \\ which destroys value: \ lost customers, \ "
+            flush(r"pink: \ but debt raises the chance of distress, \\ which destroys value: \ lost customers, \ "
                   r"forced sales, \ lawyers", font_size=18, color=FIN),
             label(rf"the trade-off's best: \ about {100 * T['best']:.0f}\% debt, \ value +{T['gain']:.1f}\%",
                   font_size=20, color=WHITE),

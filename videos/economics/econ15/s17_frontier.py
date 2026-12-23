@@ -57,13 +57,13 @@ class Frontier(VoiceoverScene):
                             label(nm, font_size=16, color=GREY_A).next_to(a.c2p(x0, 0), DOWN, buff=0.2)))
         side = VGroup(
             label(r"Janet Currie and Reed Walker, \ 2011", font_size=21, color=GREY_A),
-            label(r"electronic tolls, \ E-ZPass, \ came to New Jersey and Pennsylvania: \\ cars stopped queueing at "
+            flush(r"electronic tolls, \ E-ZPass, \ came to New Jersey and Pennsylvania: \\ cars stopped queueing at "
                   r"the toll plazas", font_size=20),
-            label(rf"mothers living within {cw['near_km']} km of a plaza, \\ against those {cw['control_km'][0]} to "
+            flush(rf"mothers living within {cw['near_km']} km of a plaza, \\ against those {cw['control_km'][0]} to "
                   rf"{cw['control_km'][1]} km away", font_size=20, color=ROAD),
-            label(r"after the switch, \ fewer premature \\ and underweight babies near the plazas", font_size=20,
+            flush(r"after the switch, \ fewer premature \\ and underweight babies near the plazas", font_size=20,
                   color=GOOD),
-            label(r"congestion's damage, \ measured: \\ part of what a toll would also buy", font_size=21,
+            flush(r"congestion's damage, \ measured: \\ part of what a toll would also buy", font_size=21,
                   color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.28).to_edge(RIGHT, buff=0.3)
         tag = published_tag(r"Currie and Walker, AEJ: Applied 3(1) (2011)", corner=DR, font_size=13)

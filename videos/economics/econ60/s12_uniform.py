@@ -25,11 +25,11 @@ class Uniform(VoiceoverScene):
             ax.ax.c2p(3.3, Cc["uniform"]), UP, buff=0.06).shift(LEFT * 1.2)
         side = VGroup(
             label(r"each dot: \ one of 200 stores, \ at its own best price", font_size=19, color=GREY_A),
-            label(rf"stores at the 10th and 90th percentiles of elasticity \\ ({Cc['e10']:.2f} and {Cc['e90']:.2f}): "
+            flush(rf"stores at the 10th and 90th percentiles of elasticity \\ ({Cc['e10']:.2f} and {Cc['e90']:.2f}): "
                   rf"best prices {100 * Cc['gap_10_90']:.0f}\% apart", font_size=19, color=WHITE),
             label(r"red: \ stores whose buyers pay more under one price", font_size=19, color=COST),
             label(rf"profit given up by one price: \ {100 * Cc['loss']:.1f}\%", font_size=20, color=OPT),
-            label(r"DellaVigna and Gentzkow: \ the same 17\% gap in theory, \\ far less in practice; \ the median "
+            flush(r"DellaVigna and Gentzkow: \ the same 17\% gap in theory, \\ far less in practice; \ the median "
                   r"chain gives up \$16 million a year", font_size=18, color=SHOP),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.35)
         if side.width > 6.4:

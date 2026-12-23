@@ -24,9 +24,9 @@ class PlayIt(VoiceoverScene):
         dr = 100 * np.array(H_["dr"])
         cut = path(ax, np.arange(13), dr[:13], DIRECT, 3.0, smooth=False)
         econ = VGroup(
-            label(rf"the Island's economy: \ households with \\ about {P['liquid']:.0f} quarters of income in "
+            flush(rf"the Island's economy: \ households with \\ about {P['liquid']:.0f} quarters of income in "
                   r"savings, \\ and output set by spending", font_size=18, color=WHITE),
-            label(rf"on average they spend {100 * P['mpc']:.0f}\% of a windfall \\ within the quarter", font_size=18,
+            flush(rf"on average they spend {100 * P['mpc']:.0f}\% of a windfall \\ within the quarter", font_size=18,
                   color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.25).next_to(ax, DOWN, buff=0.55).align_to(ax, LEFT)
         q = label(r"Which fifth of households, \ by wealth, \\ raises its spending the most \\ in the first quarter, "
@@ -79,8 +79,8 @@ class PlayIt(VoiceoverScene):
                         for r, b in zip(rows, bars)])
         win = max(range(5), key=lambda i: rows[i]["total"])
         side = VGroup(
-            label(rf"{FIFTH[win]}: \\ {rows[win]['total']:.2f}\%", font_size=21, color=FIFTHS[win]),
-            label(rf"all households: \\ {P['total_pct']:.2f}\%", font_size=19, color=WHITE),
+            flush(rf"{FIFTH[win]}: \\ {rows[win]['total']:.2f}\%", font_size=21, color=FIFTHS[win]),
+            flush(rf"all households: \\ {P['total_pct']:.2f}\%", font_size=19, color=WHITE),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).to_edge(RIGHT, buff=0.4).shift(UP * 1.0)
         tag = island_tag(r"the Island's HANK economy \ (computed)", corner=DR, font_size=12)
         del top
@@ -123,11 +123,11 @@ class PlayIt(VoiceoverScene):
             names[i], DOWN, buff=0.1) for i, r in enumerate(rows)])
         slab = label(r"share of wealth", font_size=14, color=GREY_A).next_to(share, LEFT, buff=0.25)
         side = VGroup(
-            label(r"blue: \ the rate itself \\ (incomes held fixed)", font_size=19, color=DIRECT),
-            label(r"gold: \ through incomes, \\ as others spend", font_size=19, color=INDIRECT),
-            label(r"the poorest cannot borrow: \\ a cheaper loan they \\ cannot take means little; \\ a fatter "
+            flush(r"blue: \ the rate itself \\ (incomes held fixed)", font_size=19, color=DIRECT),
+            flush(r"gold: \ through incomes, \\ as others spend", font_size=19, color=INDIRECT),
+            flush(r"the poorest cannot borrow: \\ a cheaper loan they \\ cannot take means little; \\ a fatter "
                   r"paycheque \\ is spent", font_size=18, color=POOR),
-            label(r"the richest respond to \\ the rate, \ and little \\ to their pay", font_size=18, color=RICH),
+            flush(r"the richest respond to \\ the rate, \ and little \\ to their pay", font_size=18, color=RICH),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.35)
         with self.voiceover(
             "Split each bar in two. <bookmark mark='a'/> The blue part is the direct effect: how each fifth would "

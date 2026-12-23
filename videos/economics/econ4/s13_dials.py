@@ -114,13 +114,13 @@ class Dials(VoiceoverScene):
         truth = vline(w["truth"], E.TRUTH, rf"planted {w['truth']:.2f}", LEFT)
         ols = vline(w["ols"], OLSC, rf"least squares {w['ols']:.3f}", RIGHT)
         rows = VGroup(
-            label(rf"{w['K']} instruments of pure noise, \\ drawn {w['reps']} times", font_size=24, color=GREY_A),
+            flush(rf"{w['K']} instruments of pure noise, \\ drawn {w['reps']} times", font_size=24, color=GREY_A),
             label(rf"median first-stage $F$: \ {w['F_median']:.1f}", font_size=24, color=GREY_A),
-            label(rf"median estimate: \ {w['median']:.3f}, \\ just where least squares was", font_size=24,
+            flush(rf"median estimate: \ {w['median']:.3f}, \\ just where least squares was", font_size=24,
                   color=OLSC),
-            label(rf"the real instrument, \ the new school: \\ {w['real']['estimate']:.3f}, \ first-stage $F$ = "
+            flush(rf"the real instrument, \ the new school: \\ {w['real']['estimate']:.3f}, \ first-stage $F$ = "
                   rf"{w['real']['F']:.0f}", font_size=24, color=IVC),
-            label(r"Staiger and Stock (1997): \\ worry when $F$ is below about 10", font_size=23, color=E.ACCENT),
+            flush(r"Staiger and Stock (1997): \\ worry when $F$ is below about 10", font_size=23, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.4).shift(UP * 0.2)
         head = VGroup(label(r"Bound, Jaeger and Baker (1995): \ instruments that know nothing", font_size=27,
                             color=E.MISS),

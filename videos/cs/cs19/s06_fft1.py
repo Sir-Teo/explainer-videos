@@ -174,9 +174,9 @@ class FftOne(WatchScene):
         ], size=20).scale_to_fit_width(7.4).to_edge(LEFT, buff=0.6).shift(DOWN * 0.2)
         pts = VGroup(
             label(r"ten lines, \ $n \log n$ time", font_size=24, color=YES),
-            label(r"the inverse is the same transform \\ with $\omega^{-1}$, \ divided by $n$", font_size=22,
+            flush(r"the inverse is the same transform \\ with $\omega^{-1}$, \ divided by $n$", font_size=22,
                   color=GREY_A),
-            label('evaluate, multiply, invert: polynomial convolution \\\\ $O(n\\log n)$ arithmetic; bit work is a different metric', font_size=22,
+            flush('evaluate, multiply, invert: polynomial convolution \\\\ $O(n\\log n)$ arithmetic; bit work is a different metric', font_size=22,
                   color=HEAD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).to_edge(RIGHT, buff=0.5)
         if pts.width > 4.9: pts.scale_to_fit_width(4.9)

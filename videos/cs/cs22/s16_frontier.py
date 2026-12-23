@@ -66,13 +66,13 @@ class Frontier(WatchScene):
                     r"straight", font_size=18, color=GREY_A).next_to(axes, DOWN, buff=0.15)
         trip = r"; \ ".join(rf"${a_} + {b_} + {c_} = 0$".replace("+ -", "- ") for a_, b_, c_ in d["triples"])
         lines = VGroup(
-            label(r"3SUM: \ do three of $n$ numbers sum to zero? \\ $O(n^2)$ is easy", font_size=22, color=WHITE),
+            flush(r"3SUM: \ do three of $n$ numbers sum to zero? \\ $O(n^2)$ is easy", font_size=22, color=WHITE),
             MathTex('\\begin{gathered}(a-b)(b-c)(c-a)\\ne0:\\\\a+b+c=0\\iff(a,a^3),(b,b^3),(c,c^3)\\text{ collinear}\\end{gathered}', font_size=28, color=LAM),
-            label(rf"our 14 numbers: \ {trip}; \\ and exactly {len(d['collinear'])} collinear triples", font_size=21,
+            flush(rf"our 14 numbers: \ {trip}; \\ and exactly {len(d['collinear'])} collinear triples", font_size=21,
                   color=YES),
-            label(r"Gajentaan and Overmars (1995): \ collinearity, \\ covering by strips, \ motion planning among "
+            flush(r"Gajentaan and Overmars (1995): \ collinearity, \\ covering by strips, \ motion planning among "
                   r"segments, \\ \dots\ are all \textbf{3SUM-hard}", font_size=21, color=HEAD),
-            label('selected real-RAM results: Gr\\o nlund--Pettie (2014), Chan (2018); \\\\ truly subquadratic 3SUM is a model-dependent conjecture', font_size=21, color=NO),
+            flush('selected real-RAM results: Gr\\o nlund--Pettie (2014), Chan (2018); \\\\ truly subquadratic 3SUM is a model-dependent conjecture', font_size=21, color=NO),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.35)
         if lines.width > 6.6:
             lines.width = 6.6

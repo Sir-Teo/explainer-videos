@@ -48,7 +48,7 @@ class Sram(WatchScene):
             label(r"two cross-coupled inverters \ (4 transistors): \ the latch of chapter 2", font_size=24, color=YES),
             label(r"two access transistors connect it to the bit lines \ when the word line is high", font_size=24,
                   color=HEAD),
-            label(r"read: \ the cell tilts the two precharged bit lines apart; \\ a \textit{sense amplifier}, \ itself a "
+            flush(r"read: \ the cell tilts the two precharged bit lines apart; \\ a \textit{sense amplifier}, \ itself a "
                   r"latch, \ amplifies the difference", font_size=24, color=GREY_A),
             label(r"write: \ strong drivers on the bit lines overpower the little inverters", font_size=24,
                   color=GREY_A),
@@ -106,12 +106,12 @@ class Sram(WatchScene):
         tr = VGroup(path(0.02), path(-0.02), path(0.002))
         st = VGroup(*[Dot(ax.c2p(*p), radius=0.1, color=YES) for p in d["stable"]])
         steps = VGroup(
-            label(r"1. \ precharge: \ normalized model: balanced \\ near the unstable operating point", font_size=24,
+            flush(r"1. \ precharge: \ normalized model: balanced \\ near the unstable operating point", font_size=24,
                   color=GREY_A),
-            label(r"2. \ the cell nudges the bit lines \\ a few percent apart", font_size=24, color=GREY_A),
-            label(r"3. \ release: \ the latch falls toward the side \\ it was nudged to, \ amplifying the "
+            flush(r"2. \ the cell nudges the bit lines \\ a few percent apart", font_size=24, color=GREY_A),
+            flush(r"3. \ release: \ the latch falls toward the side \\ it was nudged to, \ amplifying the "
                   r"difference \\ exponentially: \ $\delta(t) = \delta_0\, e^{\lambda t}$", font_size=24, color=HEAD),
-            label(r"chapter 2's danger, \ used as an amplifier: \\ a smaller nudge just takes longer, \\ "
+            flush(r"chapter 2's danger, \ used as an amplifier: \\ a smaller nudge just takes longer, \\ "
                   r"$t = \tfrac{1}{\lambda}\ln(1/\delta_0)$", font_size=24, color=YES),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).move_to(RIGHT * 2.9 + DOWN * 0.3)
         with self.voiceover(
@@ -161,11 +161,11 @@ class Sram(WatchScene):
                        r"\underbrace{\texttt{01}}_{\text{column}}", font_size=26, color=DATA).next_to(dec, UP, buff=0.3)
         addr.align_to(dec, LEFT)
         side = VGroup(
-            label(r"the address picks one row: \ every cell in it \\ drives its bit lines at once", font_size=24,
+            flush(r"the address picks one row: \ every cell in it \\ drives its bit lines at once", font_size=24,
                   color=GREY_A),
             label(r"a column multiplexer \ picks the bits wanted", font_size=24, color=GREY_A),
             label(r"a cache of a megabyte \ is millions of these cells \ (Part 9)", font_size=24, color=YES),
-            label(r"about 120 to 150 $F^2$ of silicon per bit \\ ($F$: the smallest feature size)", font_size=22,
+            flush(r"about 120 to 150 $F^2$ of silicon per bit \\ ($F$: the smallest feature size)", font_size=22,
                   color=GREY_B),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).next_to(grid, RIGHT, buff=0.7).shift(DOWN * 0.2)
         with self.voiceover(

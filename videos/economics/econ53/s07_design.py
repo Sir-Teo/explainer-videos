@@ -64,10 +64,10 @@ class Design(VoiceoverScene):
             nl = label(nm, font_size=17, color=c).next_to(ax.ax.c2p(i, 0), DOWN, buff=0.2)
             bars.add(VGroup(b, vl, nl))
         side = VGroup(
-            label(rf"nothing: \ a project that \\ pays {say_num(D['pool_payoff'], 1)} on average, \\ even if both "
+            flush(rf"nothing: \ a project that \\ pays {say_num(D['pool_payoff'], 1)} on average, \\ even if both "
                   r"invest: \ no one does".replace("minus ", "{-}"), font_size=18, color=GRID),
-            label(r"everything: \ both invest \\ only when it is good", font_size=18, color=RECEIVER),
-            label(rf"best: \ recommend investing \\ always when good, \ and \\ {100 * D['recommend_bad']:.0f}\% of the "
+            flush(r"everything: \ both invest \\ only when it is good", font_size=18, color=RECEIVER),
+            flush(rf"best: \ recommend investing \\ always when good, \ and \\ {100 * D['recommend_bad']:.0f}\% of the "
                   r"time \\ when bad", font_size=18, color=SENDER),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.35)
         with self.voiceover(

@@ -38,12 +38,12 @@ class Firms(VoiceoverScene):
         tl = label(r"exit below here", font_size=16, color=ERR).next_to(ax.ax.c2p(r["threshold"], 0.24), RIGHT,
                                                                          buff=0.1)
         steps = VGroup(
-            label(r"pay to enter, \ then learn \\ your productivity", font_size=18, color=WHITE),
-            label(r"each year: \ hire, \ produce, \\ pay a fixed cost", font_size=18, color=WHITE),
-            label(r"productivity wanders; \\ exit if the future \\ is not worth the cost", font_size=18, color=ERR),
-            label(r"free entry sets the price: \\ entering is worth exactly \\ its cost", font_size=18,
+            flush(r"pay to enter, \ then learn \\ your productivity", font_size=18, color=WHITE),
+            flush(r"each year: \ hire, \ produce, \\ pay a fixed cost", font_size=18, color=WHITE),
+            flush(r"productivity wanders; \\ exit if the future \\ is not worth the cost", font_size=18, color=ERR),
+            flush(r"free entry sets the price: \\ entering is worth exactly \\ its cost", font_size=18,
                   color=E.ACCENT),
-            label(rf"each year {100 * r['entry_rate']:.1f}\% enter \\ and {100 * r['exit_rate']:.1f}\% leave",
+            flush(rf"each year {100 * r['entry_rate']:.1f}\% enter \\ and {100 * r['exit_rate']:.1f}\% leave",
                   font_size=19, color=FIRM),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.3)
         tag = published_tag(r"Hopenhayn, \ Econometrica 60(5) (1992)", corner=DR, font_size=12)
@@ -154,12 +154,12 @@ class Firms(VoiceoverScene):
         smooth = path(ax2, np.arange(T), np.clip(agg, 0, 0.2), WHITE, 2.8, smooth=False)
         shock = vline(ax2, F["shock_at"], 0, 0.2, E.ACCENT, 2.0)
         side = VGroup(
-            label(rf"a plant invests only when \\ it is far from its target: \\ {100 * F['zero_share']:.0f}\% of "
+            flush(rf"a plant invests only when \\ it is far from its target: \\ {100 * F['zero_share']:.0f}\% of "
                   r"plant-years, \\ nothing", font_size=18, color=FIRM),
             label(r"the sum is smooth", font_size=19, color=WHITE),
-            label(r"a common shock: \ more plants \\ cross their thresholds \\ at once", font_size=18,
+            flush(r"a common shock: \ more plants \\ cross their thresholds \\ at once", font_size=18,
                   color=E.ACCENT),
-            label(r"in general equilibrium, \\ prices smooth it further \\ (Khan and Thomas)", font_size=18,
+            flush(r"in general equilibrium, \\ prices smooth it further \\ (Khan and Thomas)", font_size=18,
                   color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.3)
         tag = island_tag(r"a sketch of (S,s) plants, \ not Khan and Thomas's model", corner=DL, font_size=12)

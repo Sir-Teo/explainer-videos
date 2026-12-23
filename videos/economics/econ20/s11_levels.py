@@ -88,7 +88,7 @@ class Levels(VoiceoverScene):
             label(rf"output per worker: \ {d['ratio_y']:.1f}", font_size=22, color=OUTPUT),
             label(rf"capital intensity $\times$ schooling: \ {d['ratio_kh']:.1f}", font_size=22, color=CAPITAL),
             label(rf"productivity: \ {d['ratio_A']:.1f}", font_size=22, color=TFP),
-            label(r"share of the variance of log income \\ explained by the factors:", font_size=20, color=GREY_A),
+            flush(r"share of the variance of log income \\ explained by the factors:", font_size=20, color=GREY_A),
             label(rf"Hall--Jones form {d['share_factors']:.2f}, \ Caselli's {d['success']:.2f}", font_size=22,
                   color=E.ACCENT),
             label(rf"(Caselli, 1996 data: \ {lit['hj_form']:.2f} and {lit['success1']:.2f})", font_size=18,

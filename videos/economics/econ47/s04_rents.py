@@ -25,10 +25,10 @@ class Rents(VoiceoverScene):
         labs = VGroup(label(r"demand", font_size=15, color=MANY).next_to(ax.ax.c2p(9, 1), UR, buff=0.05),
                       label(r"cost", font_size=15, color=GREY_B).next_to(ax.ax.c2p(10, 2), UP, buff=0.05))
         side = VGroup(
-            label(r"a licence, \ a quota \\ or a monopoly raises \\ the price", font_size=19, color=WHITE),
-            label(r"red: \ Harberger's triangle, \\ output lost", font_size=19, color=LOSS),
-            label(r"gold: \ the rent, \\ a transfer to the holder", font_size=19, color=FEW),
-            label(r"Tullock: \ if people compete \\ to get the rent, \ they \\ spend up to the rectangle", font_size=19,
+            flush(r"a licence, \ a quota \\ or a monopoly raises \\ the price", font_size=19, color=WHITE),
+            flush(r"red: \ Harberger's triangle, \\ output lost", font_size=19, color=LOSS),
+            flush(r"gold: \ the rent, \\ a transfer to the holder", font_size=19, color=FEW),
+            flush(r"Tullock: \ if people compete \\ to get the rent, \ they \\ spend up to the rectangle", font_size=19,
                   color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.45)
         wasted = label(r"spent \\ chasing it", font_size=17, color=WHITE).move_to(rect)
@@ -66,10 +66,10 @@ class Rents(VoiceoverScene):
         one = DashedLine(ax.ax.c2p(2, 1), ax.ax.c2p(20, 1), color=GREY_B, stroke_width=1.6)
         eq = MathTex(r"x^* = R\,\frac{n-1}{n^2}, \qquad n\,x^* = R\,\frac{n-1}{n}", font_size=30, color=THEORY)
         side = VGroup(
-            label(r"$n$ players spend $x_i$; \\ each wins the prize $R$ \\ with probability \\ $x_i / \sum_j x_j$",
+            flush(r"$n$ players spend $x_i$; \\ each wins the prize $R$ \\ with probability \\ $x_i / \sum_j x_j$",
                   font_size=19, color=WHITE),
             eq,
-            label(r"two players: \ half \\ the prize spent; \\ ten: \ 90\%", font_size=19, color=LOBBY),
+            flush(r"two players: \ half \\ the prize spent; \\ ten: \ 90\%", font_size=19, color=LOBBY),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.3)
         tag = island_tag(corner=DR, font_size=14)
         with self.voiceover(

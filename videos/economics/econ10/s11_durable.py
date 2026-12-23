@@ -58,14 +58,14 @@ class Durable(VoiceoverScene):
                                                                                                     buff=0.06)
                         for b, r in zip(bars, rows)])
         side = VGroup(
-            label(r"Agora: \ buyers who can wait, \ a seller who can't commit, \\ 10\% a year discounting, \ thirty "
+            flush(r"Agora: \ buyers who can wait, \ a seller who can't commit, \\ 10\% a year discounting, \ thirty "
                   r"years of selling", font_size=21),
             label(rf"one price change a year: \ the first price is \${1000 * rows[0]['first_price']:.0f}", font_size=22,
                   color=CRUSOE),
             label(rf"daily: \ \${1000 * rows[-1]['first_price']:.0f}", font_size=22, color=CRUSOE),
-            label(r"as price changes come faster, \ the price falls toward cost: \\ the Coase conjecture", font_size=22,
+            flush(r"as price changes come faster, \ the price falls toward cost: \\ the Coase conjecture", font_size=22,
                   color=E.ACCENT),
-            label(r"proved in versions by Stokey (1981), \ Bulow (1982), \\ and Gul, Sonnenschein and Wilson (1986)",
+            flush(r"proved in versions by Stokey (1981), \ Bulow (1982), \\ and Gul, Sonnenschein and Wilson (1986)",
                   font_size=19, color=GREY_B),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.4)
         tag = agora_tag(corner=DR, font_size=15)

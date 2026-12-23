@@ -28,13 +28,13 @@ class Planar(WatchScene):
         g, nodes, es = draw_graph(cube, edges, r=0.16, font=12)
         f = MathTex(r"V - E + F = 2", font_size=44, color=YES).to_edge(RIGHT, buff=1.2).shift(UP * 1.4)
         steps = VGroup(
-            label(r"a cube drawn flat: \ $8 - 12 + 6 = 2$ \\ (the outside is a face)", font_size=21, color=GREY_A),
+            flush(r"a cube drawn flat: \ $8 - 12 + 6 = 2$ \\ (the outside is a face)", font_size=21, color=GREY_A),
             label(rf"our triangulated map: \ {d['V']} $-$ {d['E']} $+$ {d['F']} $=$ {d['euler']}", font_size=21,
                   color=GREY_A),
-            label("simple planar graph, \\ $V\\ge3$: \\ every face boundary has at least 3 incidences, \\\\ every edge borders 2 faces: \\ $E \\le 3V - 6$", font_size=21,
+            flush("simple planar graph, \\ $V\\ge3$: \\ every face boundary has at least 3 incidences, \\\\ every edge borders 2 faces: \\ $E \\le 3V - 6$", font_size=21,
                   color=HEAD),
-            label(r"so a planar graph is sparse, \\ and has a vertex of degree at most 5", font_size=21, color=YES),
-            label(r"$K_5$ has $10 > 3 \cdot 5 - 6$ edges: \\ it cannot be drawn without crossings", font_size=21,
+            flush(r"so a planar graph is sparse, \\ and has a vertex of degree at most 5", font_size=21, color=YES),
+            flush(r"$K_5$ has $10 > 3 \cdot 5 - 6$ edges: \\ it cannot be drawn without crossings", font_size=21,
                   color=NO),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).next_to(f, DOWN, buff=0.45).to_edge(RIGHT, buff=0.4)
         if steps.width > 6.6:
@@ -127,15 +127,15 @@ class Planar(WatchScene):
         chain = VGroup(*[Line(a, b, color=WHITE, stroke_width=4) for a, b in zip(path, path[1:])])
         loop = Polygon(c0, *path, color=YES, stroke_width=0, fill_color=YES, fill_opacity=0.12)
         steps = VGroup(
-            label(r"every planar graph has a vertex $v$ of degree $\le 5$: \\ remove it, \ colour the rest by "
+            flush(r"every planar graph has a vertex $v$ of degree $\le 5$: \\ remove it, \ colour the rest by "
                   r"induction", font_size=20, color=GREY_A),
-            label(r"if $v$'s neighbours use at most 4 colours, \\ $v$ takes the fifth", font_size=20, color=GREY_A),
-            label(r"otherwise look at a \textbf{Kempe chain}: \\ the vertices of colours 1 and 3 reachable from $n_1$; "
+            flush(r"if $v$'s neighbours use at most 4 colours, \\ $v$ takes the fifth", font_size=20, color=GREY_A),
+            flush(r"otherwise look at a \textbf{Kempe chain}: \\ the vertices of colours 1 and 3 reachable from $n_1$; "
                   r"\\ if it misses $n_3$, \ swap 1 and 3 in it", font_size=20, color=GREY_A),
-            label(r"if it reaches $n_3$, \ it closes a loop through $v$ \\ that separates $n_2$ from $n_4$: \\ so the "
+            flush(r"if it reaches $n_3$, \ it closes a loop through $v$ \\ that separates $n_2$ from $n_4$: \\ so the "
                   r"2--4 chain from $n_2$ misses $n_4$, \ and we swap that one", font_size=20, color=HEAD),
             label(r"either way a colour is freed for $v$", font_size=21, color=YES),
-            label(r"Kempe \ (1879) \ claimed this proves four; \\ Heawood \ (1890) \ found the gap, \ and it stayed "
+            flush(r"Kempe \ (1879) \ claimed this proves four; \\ Heawood \ (1890) \ found the gap, \ and it stayed "
                   r"open for 86 years", font_size=19, color=NO),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.35)
         if steps.width > 6.6:
@@ -195,12 +195,12 @@ class Planar(WatchScene):
         wheel = VGroup(*[Line(P(a), P(b), color=WHITE, stroke_width=4) for a in adj[hub] for b in adj[hub] & adj[a]
                          if a < b], *[Line(P(hub), P(a), color=WHITE, stroke_width=2.5) for a in adj[hub]])
         side = VGroup(
-            label(r"greedy colouring, \ vertex by vertex, \\ smallest free colour:", font_size=21, color=GREY_A),
-            label(rf"{d['greedy']} colours \\ (the circled vertex needed the fifth)", font_size=22, color=NO),
-            label(r"backtracking, \ most constrained vertex first: \\ 4 colours", font_size=22, color=YES),
-            label(r"and the same search proves 3 impossible: \\ a vertex ringed by an odd cycle needs a fourth", font_size=21,
+            flush(r"greedy colouring, \ vertex by vertex, \\ smallest free colour:", font_size=21, color=GREY_A),
+            flush(rf"{d['greedy']} colours \\ (the circled vertex needed the fifth)", font_size=22, color=NO),
+            flush(r"backtracking, \ most constrained vertex first: \\ 4 colours", font_size=22, color=YES),
+            flush(r"and the same search proves 3 impossible: \\ a vertex ringed by an odd cycle needs a fourth", font_size=21,
                   color=HEAD),
-            label(r"deciding 3-colourability is NP-complete, \\ even for planar graphs \ (Part 26)", font_size=20,
+            flush(r"deciding 3-colourability is NP-complete, \\ even for planar graphs \ (Part 26)", font_size=20,
                   color=GREY_B),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.34).to_edge(RIGHT, buff=0.4)
         if side.width > 5.6:

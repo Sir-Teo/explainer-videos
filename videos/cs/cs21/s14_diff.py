@@ -101,17 +101,17 @@ class Diff(WatchScene):
             g.add(mono(f"D={D}", 15, cols[D]).next_to(P(*pts[-1][2]), DR, buff=0.05))
             layers.append(g)
         lines = VGroup(
-            label(r"number the diagonals $k = x - y$; \\ a path with $D$ edits ends on a diagonal in $[-D, D]$",
+            flush(r"number the diagonals $k = x - y$; \\ a path with $D$ edits ends on a diagonal in $[-D, D]$",
                   font_size=21, color=WHITE),
-            label(r"for $D = 0, 1, 2, \dots$: \ on each diagonal, \\ keep only the \textbf{furthest-reaching} path",
+            flush(r"for $D = 0, 1, 2, \dots$: \ on each diagonal, \\ keep only the \textbf{furthest-reaching} path",
                   font_size=21, color=LAM),
-            label(r"extend it from the best neighbour by one edit, \\ then slide down free diagonals \ "
+            flush(r"extend it from the best neighbour by one edit, \\ then slide down free diagonals \ "
                   r"(a \textbf{snake})", font_size=21, color=YES),
-            label('$N=n+m$, \\ $D$ counts insertions/deletions: \\\\ $O(N(D+1))$ time; \\ stored trace $O(D^2)$',
+            flush('$N=n+m$, \\ $D$ counts insertions/deletions: \\\\ $O(N(D+1))$ time; \\ stored trace $O(D^2)$',
                   font_size=21, color=HEAD),
-            label(r"patience diff \ (Bram Cohen): \\ anchor first on lines that appear once in each file",
+            flush(r"patience diff \ (Bram Cohen): \\ anchor first on lines that appear once in each file",
                   font_size=20, color=GREY_A),
-            label(r"three-way merge: \ diff each side against the ancestor; \\ conflicts where both changed",
+            flush(r"three-way merge: \ diff each side against the ancestor; \\ conflicts where both changed",
                   font_size=20, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.26)
         lines.width = min(lines.width, 6.4)
@@ -161,10 +161,10 @@ class Diff(WatchScene):
         first = rows[0]
         diffs = sum(1 for r in rows if r["git"] != r["D"])
         side = VGroup(
-            label(rf"the first rewrite: \ {words(first['D'])} edits \\ between {words(first['n'])} and "
+            flush(rf"the first rewrite: \ {words(first['D'])} edits \\ between {words(first['n'])} and "
                   rf"{words(first['m'])} lines, \ {first['seconds']:.2f} s", font_size=20, color=WHITE),
             label(r"checked edit distance $D$; \ timing is a host observation", font_size=20, color=YES),
-            label(r"each $D$ checked against $n + m - 2\,\mathrm{LCS}$ \\ (quadratic DP): \ minimal", font_size=20,
+            flush(r"each $D$ checked against $n + m - 2\,\mathrm{LCS}$ \\ (quadratic DP): \ minimal", font_size=20,
                   color=LAM),
             label(rf"\texttt{{git diff --minimal}}: \ {diffs} different distances among {len(rows)} pairs", font_size=20, color=HEAD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.4)

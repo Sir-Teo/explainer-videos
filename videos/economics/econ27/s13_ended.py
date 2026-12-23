@@ -49,12 +49,12 @@ class Ended(VoiceoverScene):
         ipl = path(ax, g["ip_t"], [v * scale_ip for v in g["ip"]], color=OUTPUT, width=3, smooth=False)
         side = VGroup(
             label(rf"gold: \ \${g['gold_1933']:.1f} billion in March 1933", font_size=20, color=COUPON),
-            label(rf"1934: \ revalued from \$20.67 to \$35 an ounce: \\ \${g['gold_1934']:.1f} billion", font_size=19,
+            flush(rf"1934: \ revalued from \$20.67 to \$35 an ounce: \\ \${g['gold_1934']:.1f} billion", font_size=19,
                   color=COUPON),
-            label(rf"then gold flowed in from Europe: \\ \${g['gold_1941']:.1f} billion by 1941", font_size=20,
+            flush(rf"then gold flowed in from Europe: \\ \${g['gold_1941']:.1f} billion by 1941", font_size=20,
                   color=COUPON),
-            label(r"green: \ industrial production \\ (scaled)", font_size=19, color=OUTPUT),
-            label(r"Romer, \ 1992: \ nearly all the recovery \\ before 1942 came from money", font_size=20,
+            flush(r"green: \ industrial production \\ (scaled)", font_size=19, color=OUTPUT),
+            flush(r"Romer, \ 1992: \ nearly all the recovery \\ before 1942 came from money", font_size=20,
                   color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.3)
         tag = data_tag(r"NBER Macrohistory Database: \ monetary gold stock; \ Federal Reserve: \ industrial "

@@ -40,12 +40,12 @@ class Promotions(VoiceoverScene):
         side = VGroup(
             MathTex(r"u = v - p + \eta\,\max(r - p, 0)", font_size=30, color=WHITE),
             label(r"$r$: \ the reference price, \ here the posted regular price", font_size=18, color=GREY_A),
-            label(rf"with $\eta = {H['eta']}$: \ high-low earns \${H['revenue_hilo'] / 1e3:,.0f} thousand a year, \\ "
+            flush(rf"with $\eta = {H['eta']}$: \ high-low earns \${H['revenue_hilo'] / 1e3:,.0f} thousand a year, \\ "
                   rf"everyday low prices \${H['revenue_edlp'] / 1e3:,.0f} thousand".replace(",", "{,}"),
                   font_size=19, color=OPT),
-            label(r"a sale that is felt as a deal sells more than \\ the same price every day", font_size=19,
+            flush(r"a sale that is felt as a deal sells more than \\ the same price every day", font_size=19,
                   color=BUS),
-            label(r"2012: \ J.C. Penney replaced its sales and coupons \\ with `fair and square' everyday prices "
+            flush(r"2012: \ J.C. Penney replaced its sales and coupons \\ with `fair and square' everyday prices "
                   r"\ (chapter fifteen)", font_size=18, color=COST),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.35)
         if side.width > 6.4:

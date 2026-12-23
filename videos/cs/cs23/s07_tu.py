@@ -91,13 +91,13 @@ class Unimodular(WatchScene):
                         for u, v in E])
         notes = VGroup(
             label(r"a triangle: \ the incidence matrix has determinant $2$", font_size=22, color=NO),
-            label(rf"the LP puts $\tfrac12$ on every edge: \\ value {d['tri_lp_value']:.1f}, \ but any matching has 1 edge",
+            flush(rf"the LP puts $\tfrac12$ on every edge: \\ value {d['tri_lp_value']:.1f}, \ but any matching has 1 edge",
                   font_size=22, color=HEAD),
-            label(rf"on {d['trials']} random weighted general graphs: \\ {d['frac_general']} fractional optima", font_size=22,
+            flush(rf"on {d['trials']} random weighted general graphs: \\ {d['frac_general']} fractional optima", font_size=22,
                   color=NO),
-            label(r"Edmonds (1965): \ add the \textbf{odd-set} constraints \\ $\sum_{e \subseteq S} x_e \le \lfloor |S|/2 "
+            flush(r"Edmonds (1965): \ add the \textbf{odd-set} constraints \\ $\sum_{e \subseteq S} x_e \le \lfloor |S|/2 "
                   r"\rfloor$ \ and the polytope is integral again", font_size=22, color=YES),
-            label(r"exponentially many constraints, \ but separable: \\ chapter 5's ellipsoid theorem applies",
+            flush(r"exponentially many constraints, \ but separable: \\ chapter 5's ellipsoid theorem applies",
                   font_size=21, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.4)
         if notes.width > 7.6:

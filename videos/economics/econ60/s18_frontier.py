@@ -27,9 +27,9 @@ class Frontier(VoiceoverScene):
                   rf"\${B['best_price']:.0f}, \ but the firm does not know it", font_size=19, color=GREY_A),
             label(rf"red: \ test each price on {B['test']:,} customers, \ then commit".replace(",", "{,}"),
                   font_size=19, color=COST),
-            label(r"green: \ Thompson sampling: \ keep a posterior on each price's sales, \\ draw from it, \ charge "
+            flush(r"green: \ Thompson sampling: \ keep a posterior on each price's sales, \\ draw from it, \ charge "
                   r"the price that looks best in the draw", font_size=19, color=LEIS),
-            label(r"the test wastes customers on bad prices, \ then stops learning; \\ sampling shifts to good prices "
+            flush(r"the test wastes customers on bad prices, \ then stops learning; \\ sampling shifts to good prices "
                   r"as the evidence comes in", font_size=18, color=WHITE),
             label(r"the A/B test and the price are one activity", font_size=20, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.28).to_edge(RIGHT, buff=0.35)

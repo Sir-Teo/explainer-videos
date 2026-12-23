@@ -30,13 +30,13 @@ class HoldUp(VoiceoverScene):
                            a.c2p(124, b["theta"] * 2 * b["V"] * np.sqrt(124)), DOWN, buff=0.3),
                        label(r"its cost", font_size=19, color=GREY_B).next_to(a.c2p(130, 130), RIGHT, buff=0.05))
         side = VGroup(
-            label(r"a body maker can invest in dies \\ that fit only one car maker's model", font_size=23),
+            flush(r"a body maker can invest in dies \\ that fit only one car maker's model", font_size=23),
             label(r"value $2V\sqrt{i}$, \ cost $i$; \ $V = 10$", font_size=23, color=OUT),
             label(rf"together: \ invest {h['first_best']:.0f}, \ surplus {h['surplus_first']:.0f}", font_size=24,
                   color=OUT),
-            label(r"apart: \ once the dies exist, the buyer can \\ bargain the price down to half the surplus", font_size=22,
+            flush(r"apart: \ once the dies exist, the buyer can \\ bargain the price down to half the surplus", font_size=22,
                   color=HOLD),
-            label(rf"knowing that, the body maker invests {h['held_up']:.0f}: \\ surplus {h['surplus_held']:.0f}, \ "
+            flush(rf"knowing that, the body maker invests {h['held_up']:.0f}: \\ surplus {h['surplus_held']:.0f}, \ "
                   rf"{h['loss']:.0f} lost", font_size=24, color=HOLD),
             label(r"the fix: \ a long contract, \ or one owner for both", font_size=22, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.28).to_edge(RIGHT, buff=0.35)

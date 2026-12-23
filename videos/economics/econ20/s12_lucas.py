@@ -98,12 +98,12 @@ class Lucas(VoiceoverScene):
             rect.add(VGroup(r, label(name, font_size=16, color=c).next_to(r, DOWN, buff=0.12),
                             label(f"{v:.1f}", font_size=20, color=WHITE).next_to(r, UP, buff=0.08)))
         side = VGroup(
-            label(rf"{l_['year']}: \ US output per worker \\ {l_['ratio_y']:.1f} times India's", font_size=20,
+            flush(rf"{l_['year']}: \ US output per worker \\ {l_['ratio_y']:.1f} times India's", font_size=20,
                   color=GREY_A),
             label(rf"schooling: \ {l_['ratio_h']:.2f} times", font_size=20, color=HUMAN),
-            label(rf"PWT's internal return: \\ India {pc(l_['irr_poor'])}, \ US {pc(l_['irr_rich'])}", font_size=20,
+            flush(rf"PWT's internal return: \\ India {pc(l_['irr_poor'])}, \ US {pc(l_['irr_rich'])}", font_size=20,
                   color=E.ACCENT),
-            label(r"a gap, \ but nothing like \\ the model's", font_size=21, color=HOLD),
+            flush(r"a gap, \ but nothing like \\ the model's", font_size=21, color=HOLD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.4)
         src = data_tag(r"Penn World Table 11.0 \ (rgdpo, emp, hc, irr)", corner=DR, font_size=12)
         with self.voiceover(

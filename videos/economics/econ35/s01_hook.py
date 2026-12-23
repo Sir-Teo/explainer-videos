@@ -77,7 +77,7 @@ class Hook(VoiceoverScene):
             label(rf"1913: \ {O['m1913']:.0f}\%", font_size=20, color=WHITE),
             label(rf"{O['m1932_y']}: \ {O['m1932']:.0f}\%", font_size=20, color=TARIFF),
             label(rf"2019: \ {O['m2019']:.0f}\%", font_size=20, color=GAIN),
-            label(rf"America: \ {O['us1932']:.0f}\% in 1932, \\ {O['us2019']:.0f}\% in 2019", font_size=18,
+            flush(rf"America: \ {O['us1932']:.0f}\% in 1932, \\ {O['us2019']:.0f}\% in 2019", font_size=18,
                   color=USA),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.3)
         tag = data_tag(r"Jord\`a, \ Schularick and Taylor, \ Macrohistory Database R6", corner=DR, font_size=12)

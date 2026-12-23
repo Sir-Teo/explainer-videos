@@ -98,8 +98,8 @@ class Data(VoiceoverScene):
         if key.get_right()[0] > 6.9:
             key.scale_to_fit_width(6.9 - key.get_left()[0])
         side = VGroup(
-            label(r"the pandemic's hole, \\ and a recovery", font_size=17, color=GREY_A),
-            label(r"the tunnels recover more, \\ then slip back from 2023: \\ before the charge", font_size=17,
+            flush(r"the pandemic's hole, \\ and a recovery", font_size=17, color=GREY_A),
+            flush(r"the tunnels recover more, \\ then slip back from 2023: \\ before the charge", font_size=17,
                   color=TOLL),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).next_to(key, DOWN, buff=0.5).align_to(key, LEFT)
         tag = data_tag(r"MTA, \ Bridges and Tunnels hourly crossings, \ weekday averages by month", corner=DL,

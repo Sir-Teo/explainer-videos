@@ -39,9 +39,9 @@ class Nowcast(VoiceoverScene):
         vl = VGroup(*[label(f"{v:.2f}", font_size=18, color=WHITE).next_to(b_, UP, buff=0.08)
                       for v, b_ in zip(vals, bb)])
         side = VGroup(
-            label(rf"American GDP, \ {B['quarters'][0][:4]}--{B['quarters'][-1][:4]}: \\ {B['n']} quarters, \ "
+            flush(rf"American GDP, \ {B['quarters'][0][:4]}--{B['quarters'][-1][:4]}: \\ {B['n']} quarters, \ "
                   r"the two \\ pandemic quarters left out", font_size=17, color=GREY_A),
-            label(r"pseudo real time: \ today's data, \\ the release calendar imposed", font_size=17,
+            flush(r"pseudo real time: \ today's data, \\ the release calendar imposed", font_size=17,
                   color=E.SOURCE),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.35).shift(DOWN * 0.9)
         tag = data_tag(r"FRED: \ GDPC1, \ PAYEMS, \ INDPRO", corner=DR, font_size=12)
@@ -91,10 +91,10 @@ class Nowcast(VoiceoverScene):
         vl = VGroup(*[label(f"{v:.2f}", font_size=16, color=WHITE).next_to(b_, UP, buff=0.06) for v, b_ in
                       zip(rm, bb)])
         side = VGroup(
-            label(rf"{Isl['n']} Island quarters, \\ growth's s.d. \ {Isl['sd_y']:.1f}", font_size=17, color=GREY_A),
-            label(rf"one-s.d. bands cover \\ {100 * np.mean(Isl['coverage']):.0f}\% \ (should be 68\%)", font_size=17,
+            flush(rf"{Isl['n']} Island quarters, \\ growth's s.d. \ {Isl['sd_y']:.1f}", font_size=17, color=GREY_A),
+            flush(rf"one-s.d. bands cover \\ {100 * np.mean(Isl['coverage']):.0f}\% \ (should be 68\%)", font_size=17,
                   color=LATEST),
-            label(r"news: \ each revision is \\ weights $\times$ (released $-$ expected)", font_size=17,
+            flush(r"news: \ each revision is \\ weights $\times$ (released $-$ expected)", font_size=17,
                   color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.35).shift(DOWN * 1.4)
         tag = island_tag(r"simulated: \ the Island's factor model", corner=DR, font_size=12)

@@ -35,11 +35,11 @@ class Natural(VoiceoverScene):
         A = Dot(a.c2p(q_ac, p_ac), radius=0.09, color=MR)
         M = Dot(a.c2p(q_mc, c), radius=0.09, color=MC)
         side = VGroup(
-            label(r"the Island's waterworks: \ one set of pipes, \ \$200 a day, \\ plus \$1 a unit of water",
+            flush(r"the Island's waterworks: \ one set of pipes, \ \$200 a day, \\ plus \$1 a unit of water",
                   font_size=22),
             label(r"average cost falls with volume: \ one firm is cheapest", font_size=22, color=MR),
             label(r"price at marginal cost, \ \$1: \ efficient, \ but the pipes go unpaid", font_size=22, color=MC),
-            label(rf"price at average cost: \ \${p_ac:.2f}, \ the firm breaks even, \\ but some water worth more "
+            flush(rf"price at average cost: \ \${p_ac:.2f}, \ the firm breaks even, \\ but some water worth more "
                   r"than \$1 is not used", font_size=22, color=MR),
             label(r"who pays for the pipes, \ and how?", font_size=24, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.45)
@@ -85,11 +85,11 @@ class Natural(VoiceoverScene):
             g[4].next_to(g[3], RIGHT, buff=0.2)
         bars.arrange(DOWN, aligned_edge=LEFT, buff=0.5).to_edge(LEFT, buff=0.7).shift(UP * 0.6)
         side = VGroup(
-            label(rf"two groups, \ marginal cost \${r['c'][0]:.0f}, \\ and a fixed cost of \${r['F']:.0f} a day to "
+            flush(rf"two groups, \ marginal cost \${r['c'][0]:.0f}, \\ and a fixed cost of \${r['F']:.0f} a day to "
                   r"cover", font_size=22),
             MathTex(r"\frac{p_i - c_i}{p_i} = \frac{k}{\varepsilon_i}", font_size=42, color=E.ACCENT),
-            label(r"markups in inverse proportion to elasticity, \\ just high enough to cover the pipes", font_size=22),
-            label(rf"surplus lost: \ \${r['loss_ramsey']:.1f} a day with Ramsey prices, \\ \${r['loss_uniform']:.1f} with "
+            flush(r"markups in inverse proportion to elasticity, \\ just high enough to cover the pipes", font_size=22),
+            flush(rf"surplus lost: \ \${r['loss_ramsey']:.1f} a day with Ramsey prices, \\ \${r['loss_uniform']:.1f} with "
                   r"one uniform markup", font_size=22, color=CS),
             label(r"Ramsey (1927) for taxes; \ Boiteux (1956) for \'Electricit\'e de France", font_size=20,
                   color=GREY_B),

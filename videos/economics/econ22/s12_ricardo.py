@@ -37,8 +37,8 @@ class Ricardo(VoiceoverScene):
             label(r"present value of the later tax:", font_size=20, color=GREY_A),
             MathTex(r"\frac{" + f"{rc['later']:.3f}" + r"}{1.03^{20}} = \frac{1}{12}", font_size=36, color=WHITE),
             label(r"the household is no richer", font_size=22, color=E.ACCENT),
-            label(r"so it saves the whole cut, \\ to pay the tax", font_size=20, color=SAVE),
-            label(r"private saving rises \\ one for one with the deficit", font_size=20, color=SAVE),
+            flush(r"so it saves the whole cut, \\ to pay the tax", font_size=20, color=SAVE),
+            flush(r"private saving rises \\ one for one with the deficit", font_size=20, color=SAVE),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.4)
         hc = history_card(1974, r"Robert Barro", r"\emph{Are Government Bonds Net Wealth?}", color=SAVE, width=6.2,
                           font_size=19, pic="capitol").to_corner(UR, buff=0.25)
@@ -104,9 +104,9 @@ class Ricardo(VoiceoverScene):
             val = label(f"{v:.2f}", font_size=20, color=col).next_to(b, UP, buff=0.08)
             bars.add(VGroup(b, nm, val))
         side = VGroup(
-            label(r"the same cut, \\ four kinds of household", font_size=21, color=GREY_A),
-            label(r"national saving falls \\ by what is spent", font_size=20, color=WHITE),
-            label(r"so whether deficits \\ crowd out saving \\ depends on who \\ gets the cut", font_size=20,
+            flush(r"the same cut, \\ four kinds of household", font_size=21, color=GREY_A),
+            flush(r"national saving falls \\ by what is spent", font_size=20, color=WHITE),
+            flush(r"so whether deficits \\ crowd out saving \\ depends on who \\ gets the cut", font_size=20,
                   color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.35)
         tag = island_tag(corner=DR, font_size=14)

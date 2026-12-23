@@ -25,12 +25,12 @@ class Flows(VoiceoverScene):
         seps = path(ax, j["t"], j["seps"], color=SEP, width=3, smooth=False)
         net = path(ax, j["t"], np.clip(j["net"], 0, None), color=WHITE, width=2, smooth=False)
         side = VGroup(
-            label(rf"hires: \ {j['mean_hires'] / 1000:.2f} million \\ a month \ (2001--2019)", font_size=20,
+            flush(rf"hires: \ {j['mean_hires'] / 1000:.2f} million \\ a month \ (2001--2019)", font_size=20,
                   color=MATCH),
             label(rf"separations: \ {j['mean_seps'] / 1000:.2f} million", font_size=20, color=SEP),
             label(rf"of which quits: \ {j['mean_quits'] / 1000:.2f} million", font_size=19, color=SEP),
             label(rf"net change: \ {j['mean_net']:.0f} thousand", font_size=21, color=WHITE),
-            label(rf"April 2020: \\ {j['apr2020_seps'] / 1000:.1f} million separations", font_size=19, color=HOLD),
+            flush(rf"April 2020: \\ {j['apr2020_seps'] / 1000:.1f} million separations", font_size=19, color=HOLD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.35)
         tag = data_tag(r"BLS, \ Job Openings and Labor Turnover Survey, \ via FRED", corner=DR, font_size=12)
         with self.voiceover(

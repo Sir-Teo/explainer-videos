@@ -51,11 +51,11 @@ class Demand(VoiceoverScene):
         k = int(np.argmin(np.abs(np.array(b["i"]) - 0.01)))
         here = dot(ax, b["i"][k], b["money"][k], color=E.ACCENT, r=0.09)
         side = VGroup(
-            label(rf"the Island: \ income {commas(b['Y'])} a month, \\ a trip costs {b['b']:g}", font_size=20,
+            flush(rf"the Island: \ income {commas(b['Y'])} a month, \\ a trip costs {b['b']:g}", font_size=20,
                   color=GREY_A),
-            label(rf"at 1\% a month: \ {b['trips'][k]:.1f} trips, \\ {b['money'][k]:.0f} held on average", font_size=21,
+            flush(rf"at 1\% a month: \ {b['trips'][k]:.1f} trips, \\ {b['money'][k]:.0f} held on average", font_size=21,
                   color=E.ACCENT),
-            label(r"higher rates: \ more trips, \\ less money: \ velocity rises", font_size=21, color=PRICE),
+            flush(r"higher rates: \ more trips, \\ less money: \ velocity rises", font_size=21, color=PRICE),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.45).to_edge(RIGHT, buff=0.35)
         tag = island_tag(corner=DR, font_size=14)
         with self.voiceover(
@@ -86,11 +86,11 @@ class Demand(VoiceoverScene):
         side = VGroup(*[label(name, font_size=20, color=c) for _, _, name, c in PERIODS]).arrange(
             DOWN, aligned_edge=LEFT, buff=0.25)
         notes = VGroup(
-            label(rf"slope before 1981: \ {b['semi_pre']:.3f} \\ a point; \ after 1994: \ {b['semi_post']:.3f}",
+            flush(rf"slope before 1981: \ {b['semi_pre']:.3f} \\ a point; \ after 1994: \ {b['semi_post']:.3f}",
                   font_size=19, color=GREY_A),
-            label(r"in between, \ new accounts \\ that paid interest blurred \\ what counted as money", font_size=19,
+            flush(r"in between, \ new accounts \\ that paid interest blurred \\ what counted as money", font_size=19,
                   color=PRICE),
-            label(r"by the late 1980s the Fed \\ had stopped targeting M1", font_size=19, color=HOLD),
+            flush(r"by the late 1980s the Fed \\ had stopped targeting M1", font_size=19, color=HOLD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35)
         VGroup(side, notes).arrange(DOWN, aligned_edge=LEFT, buff=0.45).to_edge(RIGHT, buff=0.3)
         tag = data_tag(r"M1, \ GDP and the bill rate, \ quarterly, \ 1959--2019 \ (M1 was redefined in 2020), \ via "

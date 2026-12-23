@@ -23,12 +23,12 @@ class Bits(WatchScene):
                          colors=[[WHITE, DATA, YES, LAM, HEAD]] * len(rows))
         tab.next_to(head, DOWN, buff=0.35).to_edge(LEFT, buff=0.5)
         notes = VGroup(
-            label('\\textbf{popcount}: hardware support depends on the target ISA; \\\\ $x\\mathbin{\\&}(x-1)$ clears the lowest set bit', font_size=21, color=YES),
+            flush('\\textbf{popcount}: hardware support depends on the target ISA; \\\\ $x\\mathbin{\\&}(x-1)$ clears the lowest set bit', font_size=21, color=YES),
             label(r"\textbf{lowest set bit}: \ $x \mathbin{\&} -x$ \ (chapter 2's Fenwick tree)", font_size=21,
                   color=LAM),
-            label(r"\textbf{Gray code}: \ $i \oplus (i \gg 1)$; \\ neighbours differ in one bit \ (rotary encoders, \ Karnaugh maps)",
+            flush(r"\textbf{Gray code}: \ $i \oplus (i \gg 1)$; \\ neighbours differ in one bit \ (rotary encoders, \ Karnaugh maps)",
                   font_size=21, color=HEAD),
-            label(r"sets as words: \ union $|$, \ intersection $\&$, \\ membership by one shift", font_size=21,
+            flush(r"sets as words: \ union $|$, \ intersection $\&$, \\ membership by one shift", font_size=21,
                   color=DATA),
             label(r"Warren's \textit{Hacker's Delight}: \ the catalogue", font_size=20, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.26).next_to(tab, RIGHT, buff=0.5).align_to(tab, UP)

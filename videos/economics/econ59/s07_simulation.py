@@ -35,9 +35,9 @@ class Simulation(VoiceoverScene):
             label(r"two identical firms; \ the same data for every curve:", font_size=20, color=GREY_A),
             label(rf"price 1, \ margin {100 * F['m']:.0f}\%, \ diversion {100 * F['D']:.0f}\%, \ own elasticity "
                   rf"{F['elasticity']:.2f}", font_size=20, color=WHITE),
-            label(r"the curves agree at today's price \\ and differ only in how they bend away from it",
+            flush(r"the curves agree at today's price \\ and differ only in how they bend away from it",
                   font_size=20, color=E.ACCENT),
-            label(r"the more the demand curve flattens as price rises, \\ the less a merged firm wants to raise it",
+            flush(r"the more the demand curve flattens as price rises, \\ the less a merged firm wants to raise it",
                   font_size=18, color=GREY_B),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.35).shift(UP * 0.5)
         if side.width > 6.0:
@@ -106,12 +106,12 @@ class Simulation(VoiceoverScene):
         pts = VGroup(*[Dot(ax.ax.c2p(min(p, 24.6), min(t, 24.6)), radius=0.07, color=WHITE if c else BIRCH)
                        for p, t, c in zip(pred, truth, cedar)])
         side = VGroup(
-            label(r"the agency's model: \ a plain logit, \\ calibrated to each town's prices, \ shares \\ and "
+            flush(r"the agency's model: \ a plain logit, \\ calibrated to each town's prices, \ shares \\ and "
                   r"Alder's true elasticity", font_size=19, color=SIM),
             label(rf"its average prediction: \ +{A['mean_predicted']:.1f}\%", font_size=22, color=SIM),
             label(rf"the truth: \ +{A['mean_truth']:.1f}\%", font_size=22, color=WHITE),
             label(r"white: \ towns with Cedar; \ gold: \ without", font_size=17, color=GREY_A),
-            label(r"the plain logit sends lost sales to rivals \\ in proportion to their shares: \\ it cannot know "
+            flush(r"the plain logit sends lost sales to rivals \\ in proportion to their shares: \\ it cannot know "
                   r"the superstores are closer to each other \\ than to the corner shops", font_size=18,
                   color=GREY_B),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.28).to_edge(RIGHT, buff=0.4)

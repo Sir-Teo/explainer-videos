@@ -77,7 +77,7 @@ class PIH(VoiceoverScene):
         side = VGroup(
             label(r"income: \ rises, \ peaks, \ stops at 65", font_size=20, color=INCOME),
             label(r"consumption: \ flat for life", font_size=20, color=SPEND),
-            label(rf"wealth: \ a hump, \ peaking at {l_['peak_age']} \\ (scale on the left)", font_size=20,
+            flush(rf"wealth: \ a hump, \ peaking at {l_['peak_age']} \\ (scale on the left)", font_size=20,
                   color=SAVE),
             label(r"the young save, \ the old dissave", font_size=20, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.3)

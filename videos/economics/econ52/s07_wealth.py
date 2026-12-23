@@ -45,9 +45,9 @@ class Wealth(VoiceoverScene):
                      label(r"outlined: \ the top 10\%", font_size=18, color=GREY_A)).arrange(
             DOWN, aligned_edge=LEFT, buff=0.15).to_edge(RIGHT, buff=0.5).shift(UP * 2.2)
         side = VGroup(
-            label(rf"data: \ the top 1\% \\ hold {W['data']['top1']:.1f}\%", font_size=20, color=DATA),
+            flush(rf"data: \ the top 1\% \\ hold {W['data']['top1']:.1f}\%", font_size=20, color=DATA),
             label(rf"the model: \ {W['models'][0]['top1']:.1f}\%", font_size=20, color=MANY),
-            label(r"precautionary saving \\ makes a middle class \\ of savers, \ not a \\ class of the very rich",
+            flush(r"precautionary saving \\ makes a middle class \\ of savers, \ not a \\ class of the very rich",
                   font_size=19, color=WHITE),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).next_to(key, DOWN, buff=0.5).align_to(key, LEFT)
         tag = data_tag(rf"Federal Reserve, \ Distributional Financial Accounts, \ {W['date'][:4]} Q2, \ via FRED",
@@ -94,7 +94,7 @@ class Wealth(VoiceoverScene):
             label(r"orange: \ lowest wage", font_size=18, color=POOR),
             label(r"green: \ middle wage", font_size=18, color=MANY),
             label(r"blue: \ highest wage", font_size=18, color=RICH),
-            label(r"above some wealth, \\ even the luckiest \\ household runs \\ its wealth down", font_size=19,
+            flush(r"above some wealth, \\ even the luckiest \\ household runs \\ its wealth down", font_size=19,
                   color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.4)
         with self.voiceover(
@@ -120,10 +120,10 @@ class Wealth(VoiceoverScene):
         ax, groups = self._bars(W, 5)
         b = W["betas"]
         side = VGroup(
-            label(rf"patience: \ discount factors \\ {b[0]}, \ {b[1]} and {b[2]}", font_size=18, color=RICH),
-            label(rf"returns: \ {100 * W['business_share']:.0f}\% of households \\ at a time earn a few \\ points more "
+            flush(rf"patience: \ discount factors \\ {b[0]}, \ {b[1]} and {b[2]}", font_size=18, color=RICH),
+            flush(rf"returns: \ {100 * W['business_share']:.0f}\% of households \\ at a time earn a few \\ points more "
                   r"on wealth", font_size=18, color=DIST),
-            label(r"returns: \ same interest rate \\ and wages, \ not re-cleared", font_size=15, color=GREY_B),
+            flush(r"returns: \ same interest rate \\ and wages, \ not re-cleared", font_size=15, color=GREY_B),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.3).shift(UP * 0.4)
         tag = published_tag(r"Krusell and Smith (1998); \ Benhabib, \ Bisin and Zhu (2011, 2015)", corner=DR,
                             font_size=12)
@@ -167,7 +167,7 @@ class Wealth(VoiceoverScene):
         d_alpha = W["data"]["alpha"]
         r6, r8 = W["models"][2], W["models"][3]
         side = VGroup(
-            label(r"a Pareto tail is a straight line here; \\ its slope is minus the exponent", font_size=18,
+            flush(r"a Pareto tail is a straight line here; \\ its slope is minus the exponent", font_size=18,
                   color=WHITE),
             label(rf"green: \ Aiyagari, \ steep: \ exponent {W['models'][0]['alpha']:.1f}", font_size=18,
                   color=MANY),

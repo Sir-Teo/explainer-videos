@@ -35,9 +35,9 @@ class Lucas(VoiceoverScene):
                 d = {1961: DOWN, 1969: LEFT, 1975: RIGHT, 1979: UP}[y]
                 yl.add(label(str(y), font_size=18, color=SIXTIES if y < 1970 else SEVENTIES).next_to(p, d, buff=0.1))
         rows = VGroup(
-            label(r"the 1960s: \ less unemployment, \\ more inflation", font_size=25, color=SIXTIES),
+            flush(r"the 1960s: \ less unemployment, \\ more inflation", font_size=25, color=SIXTIES),
             label(r"Samuelson and Solow, 1960: \ a ``menu of choice''", font_size=24, color=GREY_A),
-            label(r"Friedman (1968), Phelps (1967): \\ once people expect the inflation, \\ it buys nothing",
+            flush(r"Friedman (1968), Phelps (1967): \\ once people expect the inflation, \\ it buys nothing",
                   font_size=24, color=E.ACCENT),
             label(r"the 1970s: \ both rose together", font_size=25, color=SEVENTIES),
             label(r"the whole story: \ Part 28", font_size=22, color=GREY_B),
@@ -100,7 +100,7 @@ class Lucas(VoiceoverScene):
         rows = VGroup(
             label(rf"first year of the push: \ output {L['y_push_first']:.1f}", font_size=22, color=PUSH),
             label(rf"its last ten years: \ {L['y_push_last']:.1f}", font_size=22, color=PUSH),
-            label(r"only a surprise moves output, \\ and a policy that repeats \\ stops being a surprise",
+            flush(r"only a surprise moves output, \\ and a policy that repeats \\ stops being a surprise",
                   font_size=23, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.22).next_to(tx, DOWN, buff=0.75).align_to(tx, LEFT)
         tag = island_tag(r"simulated: the Island; output responds only to inflation it did not expect "

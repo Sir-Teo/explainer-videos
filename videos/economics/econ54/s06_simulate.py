@@ -135,11 +135,11 @@ class Simulate(VoiceoverScene):
         hi = hist(M["ii"]["hist"], EST, 0.55)
         tl = vline(ax, M["theta"], 0, top * 1.05, TRUTHC, 2.0)
         side = VGroup(
-            label(rf"{M['reps']} samples of {M['n']} periods, \\ $\theta = {M['theta']:.1f}$", font_size=19,
+            flush(rf"{M['reps']} samples of {M['n']} periods, \\ $\theta = {M['theta']:.1f}$", font_size=19,
                   color=TRUTHC),
-            label(rf"grey: \ the first autocorrelation \\ error {M['naive']['rmse']:.3f}", font_size=19, color=GRID),
-            label(rf"gold: \ indirect inference \\ error {M['ii']['rmse']:.3f}", font_size=19, color=EST),
-            label(r"the lens used more of the \\ data's shape, \ so it learned more", font_size=19, color=E.ACCENT),
+            flush(rf"grey: \ the first autocorrelation \\ error {M['naive']['rmse']:.3f}", font_size=19, color=GRID),
+            flush(rf"gold: \ indirect inference \\ error {M['ii']['rmse']:.3f}", font_size=19, color=EST),
+            flush(r"the lens used more of the \\ data's shape, \ so it learned more", font_size=19, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.35)
         with self.voiceover(
             f"One sample proves nothing, so repeat it {M['reps']} times. <bookmark mark='a'/> Here is the spread "

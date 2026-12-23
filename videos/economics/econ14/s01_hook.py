@@ -54,13 +54,13 @@ class Hook(VoiceoverScene):
         prints = thumbprints().move_to(LEFT * 3.6 + DOWN * 0.2)
         side = VGroup(
             label(r"late in 1978, \ eighteen farmers meet in secret", font_size=23),
-            label(r"they divide the fields among the families: \\ each delivers its quota to the state, \\ and keeps "
+            flush(r"they divide the fields among the families: \\ each delivers its quota to the state, \\ and keeps "
                   r"the rest", font_size=23, color=EFFORT),
-            label(r"if the leaders are jailed for it, \\ the others will raise their children", font_size=23,
+            flush(r"if the leaders are jailed for it, \\ the others will raise their children", font_size=23,
                   color=RISK),
-            label(r"each family now keeps all of what it adds: \\ the next harvest is far larger", font_size=23,
+            flush(r"each family now keeps all of what it adds: \\ the next harvest is far larger", font_size=23,
                   color=PAY),
-            label(r"within a few years, \ the ``household responsibility system'' \\ spreads across rural China",
+            flush(r"within a few years, \ the ``household responsibility system'' \\ spreads across rural China",
                   font_size=23, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.4)
         note_ = label(r"accounts of the 1979 harvest differ in their numbers; \ all agree it was far larger", font_size=15,

@@ -87,8 +87,8 @@ class PlayIt(VoiceoverScene):
             dots.add(VGroup(d, lab))
         side = VGroup(
             label(r"green: \ within 1\%", font_size=18, color=GAIN),
-            label(r"the coarse grids \\ put the steady \\ state too low", font_size=18, color=WHITE),
-            label(r"only 1,000 points \\ will do".replace(",", "{,}"), font_size=20, color=EGM),
+            flush(r"the coarse grids \\ put the steady \\ state too low", font_size=18, color=WHITE),
+            flush(r"only 1,000 points \\ will do".replace(",", "{,}"), font_size=20, color=EGM),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).to_edge(RIGHT, buff=0.4)
         with self.voiceover(
             "Here are the steady states each grid implies, as a share of the true one. <bookmark mark='a'/> Thirty "

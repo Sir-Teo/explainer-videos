@@ -43,10 +43,10 @@ class Frontier(WatchScene):
         k2 = label(r"worst of 20 \ (capped)", font_size=16, color=NO).next_to(cap, UP, buff=0.05).align_to(cap, LEFT)
         k2.shift(RIGHT * 0.8)
         notes = VGroup(
-            label(r"Gibbons and Korach \ (1997): \\ \textbf{NP-complete} in general", font_size=20, color=NO),
-            label(r"tractable cases: \ a fixed number of \\ threads; \ queues and stacks with \\ distinct values "
+            flush(r"Gibbons and Korach \ (1997): \\ \textbf{NP-complete} in general", font_size=20, color=NO),
+            flush(r"tractable cases: \ a fixed number of \\ threads; \ queues and stacks with \\ distinct values "
                   r"\ (Bouajjani et al. 2015)", font_size=20, color=YES),
-            label(r"in practice: \ Knossos, \ Porcupine \\ (Jepsen's database testers) \ split \\ histories "
+            flush(r"in practice: \ Knossos, \ Porcupine \\ (Jepsen's database testers) \ split \\ histories "
                   r"by key and time", font_size=20, color=HEAD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).next_to(ax, RIGHT, buff=0.7).align_to(ax, UP)
         fit_right(notes)

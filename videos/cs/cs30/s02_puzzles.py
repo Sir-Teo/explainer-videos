@@ -34,11 +34,11 @@ class Puzzles(WatchScene):
         edges = VGroup(*[Line(pts[i], pts[j], stroke_width=1.6, color=HEAD) for i in range(n) for j in range(i + 1, n)])
         notes = VGroup(
             label(r"$n$ people: \ $\binom{n}{2} = n(n-1)/2$ keys", font_size=24, color=HEAD),
-            label(r"8 people: \ 28 keys; \ a million: \\ 500 billion", font_size=22, color=WHITE),
-            label(r"each delivered in person, \\ by courier, \ in advance", font_size=22, color=GREY_A),
-            label(r"a trusted centre helps \\ \ (Kerberos, \ Part 55), \\ but it can read everything", font_size=22,
+            flush(r"8 people: \ 28 keys; \ a million: \\ 500 billion", font_size=22, color=WHITE),
+            flush(r"each delivered in person, \\ by courier, \ in advance", font_size=22, color=GREY_A),
+            flush(r"a trusted centre helps \\ \ (Kerberos, \ Part 55), \\ but it can read everything", font_size=22,
                   color=NO),
-            label(r"the internet: \ billions of strangers \\ who need a key \textbf{now}", font_size=22, color=YES),
+            flush(r"the internet: \ billions of strangers \\ who need a key \textbf{now}", font_size=22, color=YES),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).move_to([3.0, 0.3, 0])
         with self.voiceover(
             "Everything in Part 29 assumed that the two sides already shared a key. Where does it come from? "
@@ -66,7 +66,7 @@ class Puzzles(WatchScene):
         d = load("puzzles")
         head = label(r"Merkle's puzzles: \ the first public key exchange", font_size=34).to_edge(UP, buff=0.3)
         steps = VGroup(
-            label(r"1. \ Alice makes $n$ independently salted puzzles; \\ each hides an ID and key under one of $n$ weak keys",
+            flush(r"1. \ Alice makes $n$ independently salted puzzles; \\ each hides an ID and key under one of $n$ weak keys",
                   font_size=21, color=WHITE),
             label(r"2. \ Bob picks one puzzle at random and solves it: \ about $n$ work; \ he announces its number",
                   font_size=21, color=HEAD),

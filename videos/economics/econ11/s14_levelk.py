@@ -29,11 +29,11 @@ class LevelK(VoiceoverScene):
         side = VGroup(
             label(r"level 0: \ chooses at random \ (average 50)", font_size=21),
             label(r"level 1: \ best reply to level 0: \ 33", font_size=21, color=LEVEL),
-            label(r"level 2, \ in the cognitive hierarchy: \\ best reply to a mix of levels 0 and 1", font_size=21,
+            flush(r"level 2, \ in the cognitive hierarchy: \\ best reply to a mix of levels 0 and 1", font_size=21,
                   color=LEVEL),
             label(r"how many at each level: \ Poisson, \ average $\tau$", font_size=21, color=GREY_A),
             label(rf"with $\tau = 1.5$: \ the population averages {ch['mean']:.1f}", font_size=22, color=EQ),
-            label(r"Stahl and Wilson (1994); \ Nagel (1995); \\ Camerer, \ Ho and Chong (2004)", font_size=19,
+            flush(r"Stahl and Wilson (1994); \ Nagel (1995); \\ Camerer, \ Ho and Chong (2004)", font_size=19,
                   color=GREY_B),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.28).to_edge(RIGHT, buff=0.4)
         tag = agora_tag(corner=DR, font_size=15)
@@ -84,9 +84,9 @@ class LevelK(VoiceoverScene):
             label(r"the more steps people take, \ the lower the average", font_size=21),
             label(rf"Nagel's students averaged {mn:.2f}: \ $\tau = {tn:.2f}$", font_size=22, color=ANA),
             label(rf"the Financial Times' readers {mf:.1f}: \ $\tau = {tf:.2f}$", font_size=22, color=FT),
-            label(r"Camerer, \ Ho and Chong: \ values from 1 to 2 \\ fit nearly 100 games; \ 1.5 is typical",
+            flush(r"Camerer, \ Ho and Chong: \ values from 1 to 2 \\ fit nearly 100 games; \ 1.5 is typical",
                   font_size=21, color=EQ),
-            label(r"readers who had days to think, \ and chose to enter, \\ went further than students in a "
+            flush(r"readers who had days to think, \ and chose to enter, \\ went further than students in a "
                   r"classroom", font_size=21, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.4)
         tag = published_tag(r"Camerer, Ho and Chong, QJE 119(3) (2004); \ fits to the means: \ Agora", corner=DR,

@@ -55,11 +55,11 @@ class Scoring(VoiceoverScene):
         n_sig = len(stars)
         r4 = rows[-1]
         side = VGroup(
-            label(rf"blue: \ the professional forecasters \\ ({rows[0]['n']} surveys, \ "
+            flush(rf"blue: \ the professional forecasters \\ ({rows[0]['n']} surveys, \ "
                   rf"{S['rows'][0]['target'][0][:4]}--{S['rows'][0]['target'][-1][:4]})", font_size=18, color=SPF),
-            label(r"grey: \ the average of the last \\ ten years' first estimates", font_size=18, color=BENCH),
+            flush(r"grey: \ the average of the last \\ ten years' first estimates", font_size=18, color=BENCH),
             label(r"orange: \ last quarter's first estimate", font_size=18, color=FIRST),
-            label(r"$\ast$: \ better than the average, \\ Diebold--Mariano, \ 5\%", font_size=18, color=SPF),
+            flush(r"$\ast$: \ better than the average, \\ Diebold--Mariano, \ 5\%", font_size=18, color=SPF),
             label(rf"bias a year ahead: \ ${r4['bias']:+.2f}$ points", font_size=18, color=ERR),
             label(rf"with 2020Q2--Q3 kept: \ {A['rows'][0]['rmse']:.1f} to {A['rows'][-1]['rmse']:.1f}",
                   font_size=16, color=GREY_B),

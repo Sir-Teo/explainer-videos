@@ -43,7 +43,7 @@ class Factoring(WatchScene):
         notes = VGroup(
             label(rf"$n = {w['n']:,}$; \ iterate $x \mapsto x^2 + 1 \bmod n$".replace(",", "{,}"), font_size=21,
                   color=WHITE),
-            label(rf"look at the values mod the unknown factor $p = {w['p']}$: \\ only $p$ possible values, \ so they "
+            flush(rf"look at the values mod the unknown factor $p = {w['p']}$: \\ only $p$ possible values, \ so they "
                   r"must repeat", font_size=21, color=DATA),
             label(rf"a tail of {tail}, \ then a cycle of {cyc}: \ the Greek letter $\rho$", font_size=21, color=HEAD),
             label(r"a repeat mod $p$ means $p \mid x_i - x_j$, \ so $\gcd(x_i - x_j, n)$ reveals $p$", font_size=21,
@@ -111,12 +111,12 @@ class Factoring(WatchScene):
             DOWN, aligned_edge=LEFT, buff=0.1).move_to(ax.c2p(14, 6.2))
         last = rows[-1]
         notes = VGroup(
-            label(r"rho: \ about $\sqrt{p} \approx n^{1/4}$ steps: \\ exponential in the digits", font_size=20,
+            flush(r"rho: \ about $\sqrt{p} \approx n^{1/4}$ steps: \\ exponential in the digits", font_size=20,
                   color=DATA),
-            label(r"the sieve: \ $e^{\sqrt{\ln n \ln \ln n}}$: \\ \textbf{sub}-exponential", font_size=20, color=HEAD),
-            label(rf"at {last['digits']} digits: \ rho {last['rho_s']:.0f} s, \\ sieve {last['qs_s']:.0f} s "
+            flush(r"the sieve: \ $e^{\sqrt{\ln n \ln \ln n}}$: \\ \textbf{sub}-exponential", font_size=20, color=HEAD),
+            flush(rf"at {last['digits']} digits: \ rho {last['rho_s']:.0f} s, \\ sieve {last['qs_s']:.0f} s "
                   r"\ (Python)", font_size=20, color=WHITE),
-            label(r"the sieve's lead appears past \\ about 40 digits, \ and grows \\ without limit", font_size=20,
+            flush(r"the sieve's lead appears past \\ about 40 digits, \ and grows \\ without limit", font_size=20,
                   color=YES),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).next_to(ax, RIGHT, buff=0.6).align_to(ax, UP)
         fit_right(notes)
@@ -197,11 +197,11 @@ class Factoring(WatchScene):
                       for x in (1990, 2000, 2010, 2020)])
         yl = label(r"digits factored", font_size=17, color=GREY_A).next_to(ax, UP, buff=0.1).align_to(ax, LEFT)
         notes = VGroup(
-            label(r"the \textbf{number field sieve} \ (1990s): \\ $\exp\bigl(1.92 (\ln n)^{1/3} "
+            flush(r"the \textbf{number field sieve} \ (1990s): \\ $\exp\bigl(1.92 (\ln n)^{1/3} "
                   r"(\ln\ln n)^{2/3}\bigr)$", font_size=20, color=WHITE),
-            label(r"RSA-250: \ about 2{,}700 \\ core-years \ (2020)", font_size=20, color=HEAD),
-            label(r"2048-bit RSA: \ far out of reach; \\ about 112 bits of security", font_size=20, color=YES),
-            label(r"keys must grow fast: \ 3072 bits \\ for 128-bit security, \ 15360 for 256", font_size=20,
+            flush(r"RSA-250: \ about 2{,}700 \\ core-years \ (2020)", font_size=20, color=HEAD),
+            flush(r"2048-bit RSA: \ far out of reach; \\ about 112 bits of security", font_size=20, color=YES),
+            flush(r"keys must grow fast: \ 3072 bits \\ for 128-bit security, \ 15360 for 256", font_size=20,
                   color=NO),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).next_to(ax, RIGHT, buff=0.6).align_to(ax, UP)
         fit_right(notes)

@@ -66,11 +66,11 @@ class EITC(VoiceoverScene):
                    xfmt=lambda v: f"{v:.0f}", yfmt=lambda v: f"{v:.0f}", font_size=14)
         ln = path(ax, z, cr, GAIN, 3.6, smooth=False)
         side = VGroup(
-            label(r"2025, \ three or more \\ children, \ single filer", font_size=17, color=GREY_A),
-            label(rf"phase-in: \ {100 * T['rate_in']:.0f}\% of earnings \\ up to \${T['top']:,}: \ a wage "
+            flush(r"2025, \ three or more \\ children, \ single filer", font_size=17, color=GREY_A),
+            flush(rf"phase-in: \ {100 * T['rate_in']:.0f}\% of earnings \\ up to \${T['top']:,}: \ a wage "
                   rf"subsidy", font_size=18, color=GAIN),
             label(rf"plateau: \ \${T['max']:,}", font_size=18, color=WHITE),
-            label(rf"phase-out: \ {100 * T['rate_out']:.2f}\% from \\ \${T['start_out']:,}, \ gone at \\ "
+            flush(rf"phase-out: \ {100 * T['rate_out']:.2f}\% from \\ \${T['start_out']:,}, \ gone at \\ "
                   rf"\${E_['check_end']:,.0f}", font_size=18, color=LOSS),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.35)
         tag = published_tag(tables.EITC_2025.tag, corner=DR, font_size=11)
@@ -132,10 +132,10 @@ class EITC(VoiceoverScene):
                              label(rf"{100 * v:.0f}\% reaches the needy", font_size=19, color=col).next_to(
                                  sq, DOWN, buff=0.2)))
         side = VGroup(
-            label(rf"the Island: \ {100 * G['universal']:.0f}\% \\ are needy", font_size=18, color=GREY_A),
-            label(r"a tag \ (a disability, \\ children, \ age) \ catches \\ 70\% of them, \\ 10\% of the rest",
+            flush(rf"the Island: \ {100 * G['universal']:.0f}\% \\ are needy", font_size=18, color=GREY_A),
+            flush(r"a tag \ (a disability, \\ children, \ age) \ catches \\ 70\% of them, \\ 10\% of the rest",
                   font_size=17, color=WHITE),
-            label(rf"but misses {100 * G['missed']:.0f}\% \\ of the needy", font_size=18, color=LOSS),
+            flush(rf"but misses {100 * G['missed']:.0f}\% \\ of the needy", font_size=18, color=LOSS),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.3)
         tag = published_tag(r"Akerlof, \ \emph{AER} (1978); \ the Island", corner=DR, font_size=11)
         with self.voiceover(

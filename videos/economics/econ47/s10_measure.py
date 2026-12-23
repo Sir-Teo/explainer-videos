@@ -97,10 +97,10 @@ class Measure(VoiceoverScene):
                 names.add(label(p["name"], font_size=12, color=WHITE).next_to(ax.ax.c2p(p["x"], p["y"]), UR,
                                                                              buff=0.03))
         side = VGroup(
-            label(rf"{W['n']} countries, \\ latest estimate", font_size=18, color=WHITE),
-            label(rf"correlation with \\ log income: \ {W['corr']:.2f}", font_size=18, color=E.ACCENT),
-            label(r"which causes which? \\ both, \ and \\ perceptions follow \\ income too", font_size=18, color=HOLD),
-            label(r"far above the line: \\ Rwanda, \ Botswana, \\ Denmark", font_size=18, color=GAIN),
+            flush(rf"{W['n']} countries, \\ latest estimate", font_size=18, color=WHITE),
+            flush(rf"correlation with \\ log income: \ {W['corr']:.2f}", font_size=18, color=E.ACCENT),
+            flush(r"which causes which? \\ both, \ and \\ perceptions follow \\ income too", font_size=18, color=HOLD),
+            flush(r"far above the line: \\ Rwanda, \ Botswana, \\ Denmark", font_size=18, color=GAIN),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.3)
         tag = data_tag(r"World Bank, \ Worldwide Governance Indicators \ (GOV\_WGI\_CC.EST) \ and WDI", corner=DL,
                        font_size=12)

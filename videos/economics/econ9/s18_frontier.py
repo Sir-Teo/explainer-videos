@@ -80,8 +80,8 @@ class Frontier(VoiceoverScene):
             huts.add(VGroup(hk, who, nm))
         side = VGroup(
             label(r"six islanders, \ each owning a hut; \ no money", font_size=22),
-            label(r"Shapley and Scarf (1974): \ is there an allocation \\ no group would undo?", font_size=22),
-            label(r"top trading cycles (David Gale): \ each points to the owner \\ of the hut they like best; \ "
+            flush(r"Shapley and Scarf (1974): \ is there an allocation \\ no group would undo?", font_size=22),
+            flush(r"top trading cycles (David Gale): \ each points to the owner \\ of the hut they like best; \ "
                   r"trade around every cycle; \ repeat", font_size=21, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.45).shift(UP * 1.2)
         results = VGroup()

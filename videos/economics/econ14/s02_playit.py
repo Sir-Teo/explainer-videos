@@ -123,10 +123,10 @@ class PlayIt(VoiceoverScene):
         best = Dot(a.c2p(p["beta_star"], p["best_profit"]), radius=0.09, color=E.ACCENT)
         side = VGroup(
             label(r"too small a share: \ Friday barely tries", font_size=21, color=EFFORT),
-            label(r"too large: \ Friday carries all the luck, \\ and must be paid to bear it", font_size=21,
+            flush(r"too large: \ Friday carries all the luck, \\ and must be paid to bear it", font_size=21,
                   color=RISK),
             label(rf"the best share, \ {p['beta_star']:.2f}, \ balances the two", font_size=22, color=E.ACCENT),
-            label(r"the gap to the dashed line \\ is the price of not seeing effort", font_size=21, color=GREY_A),
+            flush(r"the gap to the dashed line \\ is the price of not seeing effort", font_size=21, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.35)
         tag = agora_tag(corner=DR, font_size=15)
         with self.voiceover(

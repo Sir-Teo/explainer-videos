@@ -70,12 +70,12 @@ class Bayesian(VoiceoverScene):
         bl = dot(ax, B["q1"], B["q2"]["low"], STRONG, 0.12)
         q1line = DashedLine(ax.ax.c2p(B["q1"], 0), ax.ax.c2p(B["q1"], 5), color=SENDER, stroke_width=1.6)
         side = VGroup(
-            label(rf"firm 2's cost: \ {ch:.0f} or {cl:.0f}, \\ equally likely; \ firm 1's: \ {c1:.0f}", font_size=18,
+            flush(rf"firm 2's cost: \ {ch:.0f} or {cl:.0f}, \\ equally likely; \ firm 1's: \ {c1:.0f}", font_size=18,
                   color=WHITE),
-            label(r"orange, \ blue: \ firm 2's best \\ response if its cost is high, \ low", font_size=18,
+            flush(r"orange, \ blue: \ firm 2's best \\ response if its cost is high, \ low", font_size=18,
                   color=GREY_A),
-            label(r"gold: \ firm 1's best response \\ to what it knows", font_size=18, color=SENDER),
-            label(rf"firm 1 makes {B['q1']:.2f}: \\ between {B['full']['low']['q1']:.2f} and "
+            flush(r"gold: \ firm 1's best response \\ to what it knows", font_size=18, color=SENDER),
+            flush(rf"firm 1 makes {B['q1']:.2f}: \\ between {B['full']['low']['q1']:.2f} and "
                   rf"{B['full']['high']['q1']:.2f}, \\ what it would make if it knew", font_size=19, color=SENDER),
             label(rf"firm 2 makes {B['q2']['high']:.2f} or {B['q2']['low']:.2f}", font_size=19, color=WHITE),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.35)

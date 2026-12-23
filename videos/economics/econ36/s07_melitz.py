@@ -31,12 +31,12 @@ class Melitz(VoiceoverScene):
             label(r"export", font_size=15, color=ARCH).next_to(ax.ax.c2p(M["phi_export"], 0.5), RIGHT, buff=0.08),
         )
         side = VGroup(
-            label(r"a fixed cost to produce, \\ a larger one to export, \\ shipping on top", font_size=17,
+            flush(r"a fixed cost to produce, \\ a larger one to export, \\ shipping on top", font_size=17,
                   color=WHITE),
-            label(rf"trade raises the bar: \\ {100 * M['exit_share']:.0f}\% of survivors exit", font_size=17,
+            flush(rf"trade raises the bar: \\ {100 * M['exit_share']:.0f}\% of survivors exit", font_size=17,
                   color=TARIFF),
-            label(rf"the best {100 * M['export_share']:.0f}\% export \\ and grow", font_size=17, color=ARCH),
-            label(rf"average productivity, \\ and real wages, \\ +{100 * M['welfare_gain']:.1f}\%", font_size=18,
+            flush(rf"the best {100 * M['export_share']:.0f}\% export \\ and grow", font_size=17, color=ARCH),
+            flush(rf"average productivity, \\ and real wages, \\ +{100 * M['welfare_gain']:.1f}\%", font_size=18,
                   color=GAIN),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.3)
         tag = published_tag(r"Melitz, \ \emph{Econometrica} 71(6) (2003); \ the Island", corner=DR, font_size=12)
@@ -71,11 +71,11 @@ class Melitz(VoiceoverScene):
         g = path(ax, M["tau_grid"], M["gains"], GAIN, 3.2)
         e = path(ax, M["tau_grid"], M["export_shares"], ARCH, 3.2)
         side = VGroup(
-            label(r"green: \ the gain \\ from opening", font_size=18, color=GAIN),
-            label(r"gold: \ the share \\ of firms that export", font_size=18, color=ARCH),
-            label(r"cheaper shipping: \\ more exporters, \\ more selection, \\ larger gains", font_size=18,
+            flush(r"green: \ the gain \\ from opening", font_size=18, color=GAIN),
+            flush(r"gold: \ the share \\ of firms that export", font_size=18, color=ARCH),
+            flush(r"cheaper shipping: \\ more exporters, \\ more selection, \\ larger gains", font_size=18,
                   color=WHITE),
-            label(r"Pavcnik (2002), \ Trefler (2004): \\ plant productivity rose \\ after trade liberalizations",
+            flush(r"Pavcnik (2002), \ Trefler (2004): \\ plant productivity rose \\ after trade liberalizations",
                   font_size=17, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.3)
         tag = published_tag(r"Melitz (2003); \ Pavcnik, \ \emph{REStud} 69(1) (2002); \ Trefler, \ \emph{AER} "
@@ -114,11 +114,11 @@ class Melitz(VoiceoverScene):
         l_mid = path(ax, phi[mid], ch[mid], GREY_B, 4, smooth=False)
         l_top = path(ax, phi[top], ch[top], ARCH, 4, smooth=False, yr=(-1.1, 0.6))
         side = VGroup(
-            label(r"red: \ the weakest \\ close: \ $-$100\%", font_size=18, color=TARIFF),
-            label(rf"grey: \ survivors who sell \\ only at home shrink, \\ by about {100 * -R['shrink']:.0f}\%",
+            flush(r"red: \ the weakest \\ close: \ $-$100\%", font_size=18, color=TARIFF),
+            flush(rf"grey: \ survivors who sell \\ only at home shrink, \\ by about {100 * -R['shrink']:.0f}\%",
                   font_size=18, color=GREY_A),
-            label(rf"gold: \ exporters grow, \\ {100 * R['grow']:+.0f}\% and more", font_size=18, color=ARCH),
-            label(r"no firm changed; \\ the market moved \\ to the best", font_size=18, color=GAIN),
+            flush(rf"gold: \ exporters grow, \\ {100 * R['grow']:+.0f}\% and more", font_size=18, color=ARCH),
+            flush(r"no firm changed; \\ the market moved \\ to the best", font_size=18, color=GAIN),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.35)
         cuts = VGroup(vline(ax, R["phi_t"], -1.1, 0.6, GREY_D), vline(ax, R["phi_x"], -1.1, 0.6, GREY_D))
         zones = VGroup(*[label(t_, font_size=15, color=GREY_A).move_to(ax.ax.c2p((a_ + b_) / 2, 0.5))

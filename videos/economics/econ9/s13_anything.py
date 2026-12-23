@@ -39,11 +39,11 @@ class AnythingGoes(VoiceoverScene):
                 arrows.add(Arrow(start, end, buff=0, stroke_width=3, color=E.TRUTH if st else HOLD,
                                  max_tip_length_to_length_ratio=0.35).shift(DOWN * 0.25))
         side = VGroup(
-            label(r"two traders, \ two goods: \ each needs a little \\ of the other's good badly, \ and cares little "
+            flush(r"two traders, \ two goods: \ each needs a little \\ of the other's good badly, \ and cares little "
                   r"beyond", font_size=21),
             label(r"convex, \ more is better: \ nothing unusual", font_size=21, color=GREY_A),
             label(r"three equilibria: \ prices $\tfrac12$, \ 1 \ and \ 2", font_size=24, color=Z),
-            label(r"the auctioneer finds the outer two \\ and runs away from the middle one", font_size=21),
+            flush(r"the auctioneer finds the outer two \\ and runs away from the middle one", font_size=21),
             label(r"which one? \ the theory can't say", font_size=23, color=HOLD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.4)
         tag = agora_tag(corner=DR, font_size=15)

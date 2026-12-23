@@ -25,9 +25,9 @@ class Island(VoiceoverScene):
                          for k in range(P.shape[0])])
         mean = seg(ax, 0, I["K"], T, I["K"], WHITE, 2.0, dashed=True)
         side = VGroup(
-            label(r"five of the Island's \\ households, \ followed \\ for two centuries", font_size=19, color=WHITE),
-            label(r"dashed: \ the economy's \\ capital per household", font_size=19, color=GREY_A),
-            label(r"nobody stays rich \\ or poor for ever: \\ the distribution is \\ stationary, \ the people \\ are "
+            flush(r"five of the Island's \\ households, \ followed \\ for two centuries", font_size=19, color=WHITE),
+            flush(r"dashed: \ the economy's \\ capital per household", font_size=19, color=GREY_A),
+            flush(r"nobody stays rich \\ or poor for ever: \\ the distribution is \\ stationary, \ the people \\ are "
                   r"not", font_size=19, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).to_edge(RIGHT, buff=0.35)
         tag = island_tag(r"simulated: \ the Island, \ this part's equilibrium rules", corner=DL, font_size=12)

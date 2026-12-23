@@ -62,15 +62,15 @@ class Frontier(VoiceoverScene):
         d1 = Dot(a.c2p(cs, c["mhhi_one"]), radius=0.08, color=FUND)
         d2 = Dot(a.c2p(cs, c["mhhi_many"]), radius=0.08, color=CARTEL)
         side = VGroup(
-            label(r"O'Brien and Salop (2000): \\ the modified HHI adds what each firm's \\ owners gain from its rivals' "
+            flush(r"O'Brien and Salop (2000): \\ the modified HHI adds what each firm's \\ owners gain from its rivals' "
                   r"profits", font_size=21),
-            label(rf"two airlines, \ half the market each: \\ HHI {c['hhi']:,.0f}".replace(",", "{,}"), font_size=21,
+            flush(rf"two airlines, \ half the market each: \\ HHI {c['hhi']:,.0f}".replace(",", "{,}"), font_size=21,
                   color=GREY_A),
             label(rf"{c['funds']} funds own {100 * c['stake']:.0f}\% of each: \ {100 * cs:.0f}\% in common",
                   font_size=21, color=FUND),
-            label(rf"rest with one owner: \ MHHI {c['mhhi_one']:,.0f}; \\ rest dispersed: \ {c['mhhi_many']:,.0f}, \ "
+            flush(rf"rest with one owner: \ MHHI {c['mhhi_one']:,.0f}; \\ rest dispersed: \ {c['mhhi_many']:,.0f}, \ "
                   r"nearly a merger".replace(",", "{,}"), font_size=21, color=CARTEL),
-            label(r"the same holdings, \ two answers: \\ it depends on who actually controls the firm", font_size=21,
+            flush(r"the same holdings, \ two answers: \\ it depends on who actually controls the firm", font_size=21,
                   color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.35)
         tag = published_tag(r"O'Brien and Salop, Antitrust Law Journal 67 (2000); \ the numbers: \ Agora", corner=DR,

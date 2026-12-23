@@ -34,7 +34,7 @@ class Versions(VoiceoverScene):
         side = VGroup(
             label(r"types value quality at $\theta q$; \ quality costs $q^2/2$", font_size=19, color=GREY_A),
             label(r"the best version: \ the efficient quality, \ no distortion at the top", font_size=19, color=BUS),
-            label(r"the lower versions are made worse on purpose: \\ so that the top type is not tempted down",
+            flush(r"the lower versions are made worse on purpose: \\ so that the top type is not tempted down",
                   font_size=19, color=AIR),
             label(rf"profit: \ three versions {M['profit']:.3f}; \ one version {M['profit_one']:.3f}", font_size=20,
                   color=OPT),

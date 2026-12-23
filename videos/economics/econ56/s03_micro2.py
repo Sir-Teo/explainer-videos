@@ -111,12 +111,12 @@ class Micro2(VoiceoverScene):
         ob = label(r"$O_B$", font_size=20, color=RATE).next_to(ax.ax.c2p(X, Y), UR, buff=0.08)
         oa = label(r"$O_A$", font_size=20, color=MICRO).next_to(ax.ax.c2p(0, 0), DL, buff=0.08)
         side = VGroup(
-            label(r"white: \ the endowment, \\ also the equilibrium", font_size=19, color=WHITE),
-            label(r"blue and pink: \ A's and B's \\ indifference curves", font_size=19, color=GREY_A),
-            label(r"they cross: \ a lens of \\ better allocations", font_size=19, color=GREY_A),
-            label(rf"green: \ the Pareto set, \ $x_A = {M['xa_po']:.2f}$; \\ grey: \ where it would be \\ "
+            flush(r"white: \ the endowment, \\ also the equilibrium", font_size=19, color=WHITE),
+            flush(r"blue and pink: \ A's and B's \\ indifference curves", font_size=19, color=GREY_A),
+            flush(r"they cross: \ a lens of \\ better allocations", font_size=19, color=GREY_A),
+            flush(rf"green: \ the Pareto set, \ $x_A = {M['xa_po']:.2f}$; \\ grey: \ where it would be \\ "
                   r"without the smoke", font_size=19, color=GAIN),
-            label(rf"after the tax: \ $({M['xa_po']:.2f}, \ {M['ya_tax']:.2f})$, \\ tangent", font_size=19,
+            flush(rf"after the tax: \ $({M['xa_po']:.2f}, \ {M['ya_tax']:.2f})$, \\ tangent", font_size=19,
                   color=GAIN),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.35)
         with self.voiceover(

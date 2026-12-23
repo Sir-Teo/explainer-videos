@@ -124,11 +124,11 @@ class Spectre(WatchScene):
     def attack(self):
         head = label("The attack in the simulated core/cache", font_size=36).to_edge(UP, buff=0.3)
         steps = VGroup(
-            label("1. \\ flush probes, then train six in-bounds calls; \\ line 0 becomes warm", font_size=24, color=DATA),
-            label("2. \\ evict \\texttt{array1\\_size}, \\ then execute the model timer barrier", font_size=24,
+            flush("1. \\ flush probes, then train six in-bounds calls; \\ line 0 becomes warm", font_size=24, color=DATA),
+            flush("2. \\ evict \\texttt{array1\\_size}, \\ then execute the model timer barrier", font_size=24,
                   color=INF),
             label(r"3. \ call it with x = 16, \ 17, \ \dots: \ past the end", font_size=24, color=NO),
-            label("4. \\ time probe lines 1 to 255; \\ omit training-warmed line 0", font_size=24, color=HEAD),
+            flush("4. \\ time probe lines 1 to 255; \\ omit training-warmed line 0", font_size=24, color=HEAD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.22).to_corner(UL, buff=0.45).shift(DOWN * 0.5)
         # a schematic of step 3, from the core's behaviour
         x0, y0, cw = -2.2, -1.2, 0.075

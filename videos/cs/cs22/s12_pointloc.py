@@ -35,13 +35,13 @@ class PointLocation(WatchScene):
         q = (6.2, 3.3)
         qd = Dot(f(q), radius=0.09, color=NO)
         side = VGroup(
-            label('noncrossing segments, distinct endpoint $x$; \\\\ query a face inside a fixed box', font_size=21,
+            flush('noncrossing segments, distinct endpoint $x$; \\\\ query a face inside a fixed box', font_size=21,
                   color=WHITE),
-            label(r"draw a vertical line through every endpoint: \\ within a slab the segments don't cross, \\ so they "
+            flush(r"draw a vertical line through every endpoint: \\ within a slab the segments don't cross, \\ so they "
                   r"are sorted", font_size=21, color=GREY_A),
-            label(r"two binary searches: \ the slab, \ then the segment \\ below: \ $O(\log n)$", font_size=21,
+            flush(r"two binary searches: \ the slab, \ then the segment \\ below: \ $O(\log n)$", font_size=21,
                   color=YES),
-            label(r"but each slab may store every segment: \\ $O(n^2)$ space \ (Dobkin and Lipton, 1976)", font_size=21,
+            flush(r"but each slab may store every segment: \\ $O(n^2)$ space \ (Dobkin and Lipton, 1976)", font_size=21,
                   color=NO),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.4)
         if side.width > 5.2:
@@ -79,18 +79,18 @@ class PointLocation(WatchScene):
         W = VGroup(*[Line(f(a), f(b), color=LAM, stroke_width=1.6) for a, b in d["walls"]])
         n = len(segs)
         side = VGroup(
-            label(r"from each endpoint, \ a wall up and down \\ only to the \textbf{nearest} segment", font_size=21,
+            flush(r"from each endpoint, \ a wall up and down \\ only to the \textbf{nearest} segment", font_size=21,
                   color=LAM),
             label(rf"{n} segments: \ {d['trapezoids']} trapezoids $= 3n + 1$", font_size=21, color=YES),
-            label(r"each trapezoid's left side comes from one endpoint: \\ a left end gives two, \ a right end one: \\ "
+            flush(r"each trapezoid's left side comes from one endpoint: \\ a left end gives two, \ a right end one: \\ "
                   r"at most $2n + n + 1$", font_size=21, color=WHITE),
-            label(r"random maps of 5, \ 20 and 80 segments: \\ " + ", \\ ".join(words(r["max"]) for r in d["rows"])
+            flush(r"random maps of 5, \ 20 and 80 segments: \\ " + ", \\ ".join(words(r["max"]) for r in d["rows"])
                   + r" \ trapezoids, \ every time", font_size=21, color=GREY_A),
-            label('textbook method: random insertion + search DAG; \\\\ our drawing enumerates walls directly', font_size=21,
+            flush('textbook method: random insertion + search DAG; \\\\ our drawing enumerates walls directly', font_size=21,
                   color=HEAD),
-            label(r"expected $O(n)$ space, \ $O(\log n)$ query, \\ $O(n \log n)$ build \ (Mulmuley 1990; \ Seidel "
+            flush(r"expected $O(n)$ space, \ $O(\log n)$ query, \\ $O(n \log n)$ build \ (Mulmuley 1990; \ Seidel "
                   r"1991)", font_size=21, color=YES),
-            label(r"backwards analysis, \ a third time; \\ Kirkpatrick (1983): \ the same bounds, \ deterministically",
+            flush(r"backwards analysis, \ a third time; \\ Kirkpatrick (1983): \ the same bounds, \ deterministically",
                   font_size=20, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.26).to_edge(RIGHT, buff=0.4)
         if side.width > 5.4:

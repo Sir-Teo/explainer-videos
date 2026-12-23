@@ -32,9 +32,9 @@ class UBI(VoiceoverScene):
         xl = label(r"net gain by decile of income, \ thousands of dollars a year", font_size=19,
                    color=GREY_A).move_to(np.array([-0.9, 2.0, 0]))
         side = VGroup(
-            label(rf"the Island: \ a flat tax \\ of 30\% \ pays everyone \\ \${A['B']:,.0f}", font_size=18,
+            flush(rf"the Island: \ a flat tax \\ of 30\% \ pays everyone \\ \${A['B']:,.0f}", font_size=18,
                   color=WHITE),
-            label(rf"net gain below \\ the mean, \ \${A['break_even']:,.0f}: \\ {100 * A['recipients']:.0f}\% of "
+            flush(rf"net gain below \\ the mean, \ \${A['break_even']:,.0f}: \\ {100 * A['recipients']:.0f}\% of "
                   r"people", font_size=18, color=GAIN),
             label(rf"Gini: \ {A['gini_before']:.3f} $\to$ {A['gini_after']:.3f}", font_size=18, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.3)
@@ -72,11 +72,11 @@ class UBI(VoiceoverScene):
         l1 = path(ax, t, np.array(U["B1"]) / 1000, GAIN, 3.4)
         top = dot(ax, U["best_t"], U["best_B"] / 1000, GAIN, 0.09)
         side = VGroup(
-            label(r"grey: \ if no one \\ changes what they earn", font_size=18, color=GREY_B),
-            label(rf"green: \ incomes shrink \\ with the tax \ ($e$ = {U['e']:g}, \\ Part 41)", font_size=18,
+            flush(r"grey: \ if no one \\ changes what they earn", font_size=18, color=GREY_B),
+            flush(rf"green: \ incomes shrink \\ with the tax \ ($e$ = {U['e']:g}, \\ Part 41)", font_size=18,
                   color=GAIN),
             label(rf"at 30\%: \ \${U['at30e']['B']:,.0f}", font_size=18, color=WHITE),
-            label(rf"the most it can pay: \\ \${U['best_B']:,.0f} at {100 * U['best_t']:.0f}\%", font_size=18,
+            flush(rf"the most it can pay: \\ \${U['best_B']:,.0f} at {100 * U['best_t']:.0f}\%", font_size=18,
                   color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.35)
         tag = island_tag(corner=DR, font_size=14)

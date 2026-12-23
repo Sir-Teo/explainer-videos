@@ -80,14 +80,14 @@ class Instruments(VoiceoverScene):
                  for m in ("var", "var_news", "narrative", "hf_clean", "hf_info")}
         mx = max(I["methods"]["var"]["pi"]["mean"])
         side = VGroup(
-            label(r"Part 31's Island: \ the bank \\ sees news about costs \\ before it sets its rate", font_size=18,
+            flush(r"Part 31's Island: \ the bank \\ sees news about costs \\ before it sets its rate", font_size=18,
                   color=WHITE),
-            label(rf"grey: \ timing: \ the price \\ puzzle, \ up to $+{mx:.2f}$", font_size=18,
+            flush(rf"grey: \ timing: \ the price \\ puzzle, \ up to $+{mx:.2f}$", font_size=18,
                   color=METHOD["var"]),
-            label(r"blue: \ add a noisy signal \\ of the bank's news", font_size=18, color=METHOD["var_news"]),
-            label(r"gold: \ narrative shocks \\ green: \ clean market surprises", font_size=18,
+            flush(r"blue: \ add a noisy signal \\ of the bank's news", font_size=18, color=METHOD["var_news"]),
+            flush(r"gold: \ narrative shocks \\ green: \ clean market surprises", font_size=18,
                   color=METHOD["narrative"]),
-            label(r"purple: \ surprises with \\ an information effect", font_size=18, color=METHOD["hf_info"]),
+            flush(r"purple: \ surprises with \\ an information effect", font_size=18, color=METHOD["hf_info"]),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.3)
         tag = island_tag(rf"simulated: \ {I['reps']} histories", corner=DR, font_size=13)
         with self.voiceover(

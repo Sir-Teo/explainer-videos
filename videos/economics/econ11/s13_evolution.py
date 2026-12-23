@@ -32,11 +32,11 @@ class Evolution(VoiceoverScene):
         side = VGroup(
             label(rf"a prize worth {e['V']:.0f}; \ a fight costs {e['C']:.0f}", font_size=21),
             label(r"hawks fight; \ doves share, \ or back down", font_size=21, color=GREY_A),
-            label(r"no reasoning: \ strategies that earn more \\ simply become more common", font_size=21,
+            flush(r"no reasoning: \ strategies that earn more \\ simply become more common", font_size=21,
                   color=DOVE),
-            label(r"the replicator dynamic: \ from any start, \\ hawks settle at half the population", font_size=21,
+            flush(r"the replicator dynamic: \ from any start, \\ hawks settle at half the population", font_size=21,
                   color=HAWK),
-            label(r"an evolutionarily stable strategy: \\ no rare mutant can invade it", font_size=22, color=EQ),
+            flush(r"an evolutionarily stable strategy: \\ no rare mutant can invade it", font_size=22, color=EQ),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.28).next_to(mat, DOWN, buff=0.45).align_to(mat, LEFT)
         tag = published_tag(r"Maynard Smith and Price, Nature 246 (1973)", corner=DR, font_size=13)
         with self.voiceover(
@@ -81,13 +81,13 @@ class Evolution(VoiceoverScene):
         orbit = VMobject(stroke_color=EQ, stroke_width=3).set_points_smoothly([pt(x) for x in rps[::10]])
         mid = Dot(pt([1 / 3, 1 / 3, 1 / 3]), radius=0.08, color=WHITE)
         side = VGroup(
-            label(r"rock, \ paper, \ scissors: \ each strategy beats one \\ and loses to another", font_size=22),
+            flush(r"rock, \ paper, \ scissors: \ each strategy beats one \\ and loses to another", font_size=22),
             label(r"the only equilibrium: \ a third each", font_size=22, color=GREY_A),
-            label(r"under the replicator, \ the population never settles: \\ rock spreads, \ then paper, \ then "
+            flush(r"under the replicator, \ the population never settles: \\ rock spreads, \ then paper, \ then "
                   r"scissors, \ round and round", font_size=22, color=EQ),
-            label(r"side-blotched lizards cycle like this \\ through three mating strategies \\ (Sinervo and Lively, "
+            flush(r"side-blotched lizards cycle like this \\ through three mating strategies \\ (Sinervo and Lively, "
                   r"1996)", font_size=21, color=GREY_A),
-            label(r"evolution can find an equilibrium, \\ or circle it for ever", font_size=23, color=HOLD),
+            flush(r"evolution can find an equilibrium, \\ or circle it for ever", font_size=23, color=HOLD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.45)
         tag = published_tag(r"Sinervo and Lively, Nature 380 (1996)", corner=DR, font_size=13)
         with self.voiceover(
@@ -122,13 +122,13 @@ class Evolution(VoiceoverScene):
         curve = path(ax, np.log10(rounds), fp, color=ANA, width=3, smooth=False)
         half = DashedLine(ax.ax.c2p(0, 0.5), ax.ax.c2p(3.2, 0.5), color=EQ, stroke_width=2)
         side = VGroup(
-            label(r"fictitious play (Brown, 1951): \\ each round, \ best-respond to how often \\ the other has played "
+            flush(r"fictitious play (Brown, 1951): \\ each round, \ best-respond to how often \\ the other has played "
                   r"each move so far", font_size=21),
-            label(r"matching pennies: \ the frequencies swing, \\ and narrow onto a half", font_size=22, color=ANA),
-            label(r"Julia Robinson (1951): \ in two-player \\ zero-sum games, \ it always converges", font_size=21,
+            flush(r"matching pennies: \ the frequencies swing, \\ and narrow onto a half", font_size=22, color=ANA),
+            flush(r"Julia Robinson (1951): \ in two-player \\ zero-sum games, \ it always converges", font_size=21,
                   color=EQ),
-            label(r"Shapley (1964): \ a three-strategy game \\ where it cycles for ever", font_size=21, color=HOLD),
-            label(r"learning rules that do converge, \\ and how fast: \ chapter 16", font_size=22, color=E.ACCENT),
+            flush(r"Shapley (1964): \ a three-strategy game \\ where it cycles for ever", font_size=21, color=HOLD),
+            flush(r"learning rules that do converge, \\ and how fast: \ chapter 16", font_size=22, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.4)
         tag = agora_tag(corner=DR, font_size=15)
         with self.voiceover(

@@ -160,13 +160,13 @@ class Assembler(WatchScene):
             r[1].set_x(x)
             r[2].next_to(r[1], RIGHT, buff=0.35)
         side = VGroup(
-            label(r"\texttt{li}: \ any 32-bit constant, \\ the top 22 bits by \texttt{lui}, \ the low 10 by \texttt{ori}",
+            flush(r"\texttt{li}: \ any 32-bit constant, \\ the top 22 bits by \texttt{lui}, \ the low 10 by \texttt{ori}",
                   font_size=22, color=GREY_A),
-            label(r"\texttt{j}: \ \texttt{jal} writing the zero register, \\ so the link is thrown away", font_size=22,
+            flush(r"\texttt{j}: \ \texttt{jal} writing the zero register, \\ so the link is thrown away", font_size=22,
                   color=GREY_A),
-            label(r"\texttt{ret}: \ jump to the address \\ \texttt{call} left in \texttt{ra}", font_size=22,
+            flush(r"\texttt{ret}: \ jump to the address \\ \texttt{call} left in \texttt{ra}", font_size=22,
                   color=GREY_A),
-            label(r"the zero register makes \\ half of these possible", font_size=22, color=YES),
+            flush(r"the zero register makes \\ half of these possible", font_size=22, color=YES),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.4)
         with self.voiceover(
             "Assemblers also accept instructions the machine does not have. <bookmark mark='a'/> Load-immediate of a "

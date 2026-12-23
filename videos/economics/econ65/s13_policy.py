@@ -56,8 +56,8 @@ class Policy(VoiceoverScene):
             ax.ax.c2p(40, 0.85), RIGHT, buff=0.1)
         side = VGroup(
             label(r"why tax robots at all?", font_size=20, color=E.ACCENT),
-            label(r"not for revenue: \ automation raises output \\ and tax receipts", font_size=17, color=GREY_A),
-            label(r"to raise the wages of workers \\ who are too far into their careers \\ to retrain", font_size=17,
+            flush(r"not for revenue: \ automation raises output \\ and tax receipts", font_size=17, color=GREY_A),
+            flush(r"to raise the wages of workers \\ who are too far into their careers \\ to retrain", font_size=17,
                   color=WORK),
             label(r"a modest tax, \ falling to zero", font_size=17, color=MACH),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.25).next_to(ax.ax, RIGHT, buff=0.4)

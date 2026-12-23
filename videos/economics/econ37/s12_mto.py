@@ -65,9 +65,9 @@ class Neighbourhoods(VoiceoverScene):
                     .arrange(DOWN, buff=0.06).next_to(ax.ax.c2p(k + 1, 0), DOWN, buff=0.12))
         side = VGroup(
             label(rf"+\${C['gain']:,} a year: \ +{C['pct']}\%", font_size=24, color=GAIN),
-            label(r"more college, \\ less single parenthood", font_size=19, color=WHITE),
-            label(r"moved as teenagers: \\ no gain, \ slightly worse", font_size=19, color=RENT),
-            label(r"what matters is years \\ of childhood spent there: \\ exposure \ (Part 40)", font_size=19,
+            flush(r"more college, \\ less single parenthood", font_size=19, color=WHITE),
+            flush(r"moved as teenagers: \\ no gain, \ slightly worse", font_size=19, color=RENT),
+            flush(r"what matters is years \\ of childhood spent there: \\ exposure \ (Part 40)", font_size=19,
                   color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).to_edge(RIGHT, buff=0.6)
         tag = published_tag(tables.CHK_2016.tag + r"; \ treatment on the treated", corner=DR, font_size=12)

@@ -61,11 +61,11 @@ class PebbleThreads(WatchScene):
         box = SurroundingRectangle(lk, color=GREY_D, buff=0.15, corner_radius=0.08)
         cg = VGroup(box, lk).next_to(head, DOWN, buff=0.35).to_edge(LEFT, buff=0.5)
         items = VGroup(
-            label(r"\texttt{threads\_vm}: \ $n$ PCBs, \\ one root table, \\ a stack each, \ 16 KiB apart", font_size=20,
+            flush(r"\texttt{threads\_vm}: \ $n$ PCBs, \\ one root table, \\ a stack each, \ 16 KiB apart", font_size=20,
                   color=WHITE),
-            label(r"the kernel is unchanged: \\ a switch between threads \\ just reloads the same \texttt{ptbr}",
+            flush(r"the kernel is unchanged: \\ a switch between threads \\ just reloads the same \texttt{ptbr}",
                   font_size=20, color=KERN),
-            label(r"the lock: \ CAS 0 $\rightarrow$ 1; \\ on failure, \ count it and \\ \texttt{yield} instead of "
+            flush(r"the lock: \ CAS 0 $\rightarrow$ 1; \\ on failure, \ count it and \\ \texttt{yield} instead of "
                   r"spinning", font_size=20, color=YES),
             label(r"unlock: \ an ordinary store of 0", font_size=20, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).next_to(cg, RIGHT, buff=0.5).align_to(cg, UP)
@@ -164,12 +164,12 @@ class PebbleThreads(WatchScene):
         ll = label(r"97", font_size=15, color=YES).next_to(lucky, DOWN, buff=0.06)
         worst = min(sw, key=lambda r: r["count"])
         notes = VGroup(
-            label(rf"75 quanta from 40 to 3{{,}}000: \\ every one loses updates; \\ the count ends between "
+            flush(rf"75 quanta from 40 to 3{{,}}000: \\ every one loses updates; \\ the count ends between "
                   rf"{num(min(r['count'] for r in sw))} and {num(max(r['count'] for r in sw))}", font_size=20,
                   color=NO),
-            label(r"one bad preemption loses \\ everything the other thread did \\ until the store", font_size=20,
+            flush(r"one bad preemption loses \\ everything the other thread did \\ until the store", font_size=20,
                   color=WHITE),
-            label(r"the sawtooth: \ where the timer lands \\ in the 5-instruction loop \\ shifts with the quantum",
+            flush(r"the sawtooth: \ where the timer lands \\ in the 5-instruction loop \\ shifts with the quantum",
                   font_size=20, color=HEAD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).next_to(ax, RIGHT, buff=0.7).align_to(ax, UP)
         with self.voiceover(

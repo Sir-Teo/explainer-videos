@@ -55,11 +55,11 @@ class Frontier(VoiceoverScene):
             tops.add(label(f"{val:.2f}", font_size=22, color=c).next_to(bars[-1], UP, buff=0.08))
             names.add(label(name, font_size=17, color=c).next_to(lo, DOWN, buff=0.15))
         side = VGroup(
-            label(r"Marinescu and Rathelot, \ 2018: \\ applications on CareerBuilder", font_size=20, color=GREY_A),
-            label(r"35\% less likely to apply \\ to a job ten miles away", font_size=22, color=SEP),
-            label(r"yet moving searchers to \\ where the jobs are would cut \\ unemployment by only 5.3\%", font_size=21,
+            flush(r"Marinescu and Rathelot, \ 2018: \\ applications on CareerBuilder", font_size=20, color=GREY_A),
+            flush(r"35\% less likely to apply \\ to a job ten miles away", font_size=22, color=SEP),
+            flush(r"yet moving searchers to \\ where the jobs are would cut \\ unemployment by only 5.3\%", font_size=21,
                   color=E.ACCENT),
-            label(r"people live near enough \\ to the jobs: \ geographic \\ mismatch is a minor cause", font_size=19,
+            flush(r"people live near enough \\ to the jobs: \ geographic \\ mismatch is a minor cause", font_size=19,
                   color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).to_edge(RIGHT, buff=0.4)
         tag = published_tag(r"Marinescu and Rathelot, AEJ: Macro 10(3) (2018): \ 42--70, \ with its appendix",

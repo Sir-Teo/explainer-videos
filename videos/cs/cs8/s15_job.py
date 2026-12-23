@@ -102,10 +102,10 @@ class Job(WatchScene):
         gl = label(r"IPC 2", font_size=18, color=GREY_B).next_to(ax.c2p(4.4, 2.2), UP + LEFT, buff=0.05)
         cl = label(r"the check passage", font_size=18, color=YES).next_to(chk, LEFT, buff=0.15)
         side = VGroup(
-            label("24 slices of 400 to 4000 characters; \\\\ features count encoded bytes", font_size=22, color=DATA),
-            label(r"cycles fitted as a linear function \\ of the text's events \ (words, \ entries scanned, \ \dots)",
+            flush("24 slices of 400 to 4000 characters; \\\\ features count encoded bytes", font_size=22, color=DATA),
+            flush(r"cycles fitted as a linear function \\ of the text's events \ (words, \ entries scanned, \ \dots)",
                   font_size=22, color=GREY_A),
-            label(rf"heldout: 16000 chars / 16019 bytes \\ measured: {ck['cycles']:,} cycles \\ "
+            flush(rf"heldout: 16000 chars / 16019 bytes \\ measured: {ck['cycles']:,} cycles \\ "
                   rf"predicted: {ck['predicted']:,.0f} ({100 * ck['error']:+.2f}\%)", font_size=22, color=YES),
         ).arrange(DOWN, buff=0.35, aligned_edge=LEFT).to_edge(RIGHT, buff=0.4)
         with self.voiceover(

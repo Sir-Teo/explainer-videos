@@ -38,11 +38,11 @@ class Frontier(VoiceoverScene):
         t2 = label(r"multiplier \ (Hansen--Sargent)", font_size=21, color=LATER).next_to(bx, UP, buff=0.15)
         side = VGroup(
             label(r"Dara's venture again, \ $\gamma = 2$", font_size=23),
-            label(r"unsure of the odds, \ choose against \\ the worst case you can't rule out", font_size=21,
+            flush(r"unsure of the odds, \ choose against \\ the worst case you can't rule out", font_size=21,
                   color=AMBIG),
-            label(r"or: \ let nature tilt the odds \\ against you, \ at a cost $\theta$ \\ per unit of distance "
+            flush(r"or: \ let nature tilt the odds \\ against you, \ at a cost $\theta$ \\ per unit of distance "
                   r"from \\ your model", font_size=21, color=LATER),
-            label(r"more doubt, \ less risk taken: \\ ambiguity looks like \\ extra risk aversion", font_size=21,
+            flush(r"more doubt, \ less risk taken: \\ ambiguity looks like \\ extra risk aversion", font_size=21,
                   color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.3)
         tag = agora_tag(corner=DR, font_size=14)

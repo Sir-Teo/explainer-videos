@@ -37,7 +37,7 @@ class Discount(VoiceoverScene):
             label(r"\$100, \ 30 years from now, \ is worth today:", font_size=24),
             label(rf"at 3\% a year: \ \${d['pv']['0.03'][-1]:.2f}", font_size=27, color=LATER),
             label(rf"at 10\% a year: \ \${d['pv']['0.1'][-1]:.2f}", font_size=27, color=RISKY),
-            label(r"the rate decides what the future counts for: \\ a pension, \ a dam, \ the climate", font_size=23,
+            flush(r"the rate decides what the future counts for: \\ a pension, \ a dam, \ the climate", font_size=23,
                   color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.4)
         with self.voiceover(

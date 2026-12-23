@@ -41,10 +41,10 @@ class VCG(VoiceoverScene):
         vals = VGroup(*[label(rf"{v:+.0f}", font_size=18, color=color_of(WHO[i])).next_to(
             bars[i], UP if v >= 0 else DOWN, buff=0.08) for i, v in enumerate(net)])
         side = VGroup(
-            label(rf"a footbridge costs {b['share'] * 4:.0f} shells, \\ {b['share']:.0f} from each of four", font_size=21),
+            flush(rf"a footbridge costs {b['share'] * 4:.0f} shells, \\ {b['share']:.0f} from each of four", font_size=21),
             label(r"worth to them: \ " + r", \ ".join(f"{v:.0f}" for v in b["values"]), font_size=21, color=GREY_A),
-            label(rf"net values add up to {sum(net):+.0f}: \\ build it", font_size=22, color=STABLE),
-            label(r"but ask them, \ and each has a reason to lie: \\ shout if you want it, \ hide if you don't",
+            flush(rf"net values add up to {sum(net):+.0f}: \\ build it", font_size=22, color=STABLE),
+            flush(r"but ask them, \ and each has a reason to lie: \\ shout if you want it, \ hide if you don't",
                   font_size=20, color=REJECT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.4)
         tag = island_tag(corner=DR, font_size=15)

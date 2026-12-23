@@ -56,8 +56,8 @@ class ISLM(VoiceoverScene):
         side = VGroup(
             label(r"IS", font_size=26, color=SPEND),
             label(r"LM", font_size=26, color=RATE),
-            label(rf"they cross at \\ $Y = {b['Y']:.0f}$, \ $i = {b['i']:.1f}\%$", font_size=22, color=OUTPUT),
-            label(r"the one point where goods \\ and money both clear", font_size=20, color=GREY_A),
+            flush(rf"they cross at \\ $Y = {b['Y']:.0f}$, \ $i = {b['i']:.1f}\%$", font_size=22, color=OUTPUT),
+            flush(r"the one point where goods \\ and money both clear", font_size=20, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.42).to_edge(RIGHT, buff=0.5)
         tag = island_tag(corner=DR, font_size=14)
         with self.voiceover(
@@ -90,13 +90,13 @@ class ISLM(VoiceoverScene):
         df = dot(ax, f["Y"], f["i"], color=GOV, r=0.09)
         dm = dot(ax, m["Y"], m["i"], color=COUPON, r=0.09)
         side = VGroup(
-            label(rf"fiscal: \ $G$ up {L['dG']:.0f}: \\ $Y = {f['Y']:.0f}$, \ $i = {f['i']:.1f}\%$", font_size=21,
+            flush(rf"fiscal: \ $G$ up {L['dG']:.0f}: \\ $Y = {f['Y']:.0f}$, \ $i = {f['i']:.1f}\%$", font_size=21,
                   color=GOV),
-            label(rf"a multiplier of {L['fiscal_mult']:.2f}, \\ not {L['cross_mult']:.1f}: \ the higher rate "
+            flush(rf"a multiplier of {L['fiscal_mult']:.2f}, \\ not {L['cross_mult']:.1f}: \ the higher rate "
                   r"\\ crowds out investment", font_size=20, color=GREY_A),
-            label(rf"monetary: \ $M$ up {L['dM']:.0f}: \\ $Y = {m['Y']:.0f}$, \ $i = {m['i']:.1f}\%$",
+            flush(rf"monetary: \ $M$ up {L['dM']:.0f}: \\ $Y = {m['Y']:.0f}$, \ $i = {m['i']:.1f}\%$",
                   font_size=21, color=COUPON),
-            label(r"the same income, \\ a lower interest rate", font_size=20, color=GREY_A),
+            flush(r"the same income, \\ a lower interest rate", font_size=20, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.38).to_edge(RIGHT, buff=0.4)
         tag = island_tag(corner=DR, font_size=14)
         with self.voiceover(

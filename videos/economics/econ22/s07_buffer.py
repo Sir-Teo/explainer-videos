@@ -33,12 +33,12 @@ class Buffer(VoiceoverScene):
                      font_size=19, color=RISK).next_to(mean_pt, UR, buff=0.12)
         lab2 = label(r"$u'(1) = 1$", font_size=19, color=SPEND).next_to(sure_pt, DR, buff=0.12)
         side = VGroup(
-            label(r"risk raises the expected value \\ of a dollar tomorrow \\ when $u'$ is convex", font_size=21,
+            flush(r"risk raises the expected value \\ of a dollar tomorrow \\ when $u'$ is convex", font_size=21,
                   color=GREY_A),
-            label(r"$u''' > 0$: \ prudence \\ (Miles Kimball, \ 1990)", font_size=21, color=E.ACCENT),
-            label(r"so a prudent household \\ saves more when its income \\ is uncertain: \ precautionary \\ "
+            flush(r"$u''' > 0$: \ prudence \\ (Miles Kimball, \ 1990)", font_size=21, color=E.ACCENT),
+            flush(r"so a prudent household \\ saves more when its income \\ is uncertain: \ precautionary \\ "
                   r"saving", font_size=21, color=SAVE),
-            label(r"Hall's quadratic utility has \\ $u''' = 0$, \ and no such motive", font_size=19, color=GREY_B),
+            flush(r"Hall's quadratic utility has \\ $u''' = 0$, \ and no such motive", font_size=19, color=GREY_B),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.4)
         with self.voiceover(
             "Hall's households have no reason to fear risk in what they spend. To get his random walk exactly, he "
@@ -186,10 +186,10 @@ class Buffer(VoiceoverScene):
         mpc_w = (np.interp(mm + windfall, b["m_grid"], b["c_grid"]) - np.interp(mm, b["m_grid"], b["c_grid"])) / windfall
         curve = path(ax, mm, mpc_w, color=SPEND, width=4, xr=(0.05, 4), yr=(0, 1.0))
         side = VGroup(
-            label(r"where the Island's 20{,}000 \\ households sit \ (shaded)", font_size=19, color=CASH),
+            flush(r"where the Island's 20{,}000 \\ households sit \ (shaded)", font_size=19, color=CASH),
             label(r"the share each would spend", font_size=19, color=SPEND),
             label(rf"average: \ {m_['mean_mpc']:.2f}", font_size=26, color=SPEND),
-            label(rf"poorest tenth in cash: \ {m_['mpc_by_decile'][0]:.2f}; \\ richest: \ "
+            flush(rf"poorest tenth in cash: \ {m_['mpc_by_decile'][0]:.2f}; \\ richest: \ "
                   rf"{m_['mpc_by_decile'][-1]:.2f}", font_size=19, color=GREY_A),
             label(rf"permanent income: \ {m_['pih_year']:.3f}", font_size=20, color=INCOME),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.35)

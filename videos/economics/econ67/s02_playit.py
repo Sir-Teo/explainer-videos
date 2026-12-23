@@ -110,9 +110,9 @@ class PlayIt(VoiceoverScene):
                       for k, n_ in enumerate(names)])
         xt = label(r"the published $|z|$", font_size=15, color=GREY_A).next_to(xl, DOWN, buff=0.15)
         side = VGroup(
-            label(r"the weakest published results \\ replicate about half the time", font_size=18, color=PUB),
-            label(r"stronger evidence, \ better odds, \\ but never certainty", font_size=18, color=TRUE),
-            label(r"the field's own odds \\ are a prior for any new result", font_size=18, color=E.ACCENT),
+            flush(r"the weakest published results \\ replicate about half the time", font_size=18, color=PUB),
+            flush(r"stronger evidence, \ better odds, \\ but never certainty", font_size=18, color=TRUE),
+            flush(r"the field's own odds \\ are a prior for any new result", font_size=18, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).next_to(ax.ax, RIGHT, buff=0.6)
         if side.get_right()[0] > 6.9:
             side.scale_to_fit_width(6.9 - side.get_left()[0])

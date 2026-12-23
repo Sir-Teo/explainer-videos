@@ -23,7 +23,7 @@ class Stolper(VoiceoverScene):
         side = VGroup(
             label(r"teal: \ the wage", font_size=19, color=LABOUR),
             label(r"gold: \ the rent on capital", font_size=19, color=CAPITAL),
-            label(r"zero profits in both goods: \\ a dearer labour-intensive good \\ must pay labour more \\ and "
+            flush(r"zero profits in both goods: \\ a dearer labour-intensive good \\ must pay labour more \\ and "
                   r"capital less", font_size=18, color=WHITE),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.3)
         tag = published_tag(r"Stolper and Samuelson, \ \emph{RES} 9(1) (1941); \ the Island's technologies",
@@ -62,8 +62,8 @@ class Stolper(VoiceoverScene):
                             label(f"{v:+.1f}\\%", font_size=17, color=col)).arrange(DOWN, buff=0.05).next_to(
                 ax.ax.c2p(k + 1, -10), DOWN, buff=0.12))
         side = VGroup(
-            label(r"the magnification effect: \\ the wage rises more \\ than any price", font_size=18, color=LABOUR),
-            label(r"so workers are better off \\ in cloth and in machines; \\ capital owners worse off \\ in both",
+            flush(r"the magnification effect: \\ the wage rises more \\ than any price", font_size=18, color=LABOUR),
+            flush(r"so workers are better off \\ in cloth and in machines; \\ capital owners worse off \\ in both",
                   font_size=18, color=WHITE),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.3)
         tag = island_tag(corner=DR, font_size=14)
@@ -107,9 +107,9 @@ class Stolper(VoiceoverScene):
                                                                              color=WHITE)).arrange(DOWN, buff=0.05))
             labs[-1].next_to(bars[-1], UP if v > 0 else DOWN, buff=0.08)
         side = VGroup(
-            label(r"opening to trade: \\ each country's abundant factor \\ gains, \ its scarce factor \\ loses",
+            flush(r"opening to trade: \\ each country's abundant factor \\ gains, \ its scarce factor \\ loses",
                   font_size=18, color=WHITE),
-            label(r"the country gains; \\ not everyone in it", font_size=19, color=E.ACCENT),
+            flush(r"the country gains; \\ not everyone in it", font_size=19, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.3)
         tag = published_tag(r"the Island; \ Scheve and Slaughter, \ \emph{JIE} 54(2) (2001)", corner=DR,
                             font_size=12)

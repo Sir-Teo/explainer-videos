@@ -38,7 +38,7 @@ class Bundles(VoiceoverScene):
             label(r"sold alone: \ price \$0.50, \ half buy, \ revenue 0.25 per buyer", font_size=19, color=COST),
             label(rf"in a bundle of 100: \ revenue {rev[-1]:.3f} per good, \ {100 * buy[-1]:.0f}\% buy", font_size=19,
                   color=OPT),
-            label(r"the sum of many independent values is predictable: \\ the law of large numbers prices the "
+            flush(r"the sum of many independent values is predictable: \\ the law of large numbers prices the "
                   r"bundle", font_size=19, color=WHITE),
             label(r"grey: \ value lost because some buyers are priced out", font_size=17, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.35)

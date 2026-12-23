@@ -91,8 +91,8 @@ class Formation(VoiceoverScene):
         gap = shade(ax, [(0.6, 0.96)], y0 - 1.2, 6, SHOCK, 0.12)
         side = VGroup(
             label(r"cheap links: \ everyone links, \ efficiently", font_size=18, color=LINK),
-            label(r"dearer: \ the star is best \\ and stable while $c < \delta$", font_size=18, color=SEED),
-            label(r"$\delta < c < \delta + \delta^2$: \\ the star is best, \\ but the hub cuts its links", font_size=18,
+            flush(r"dearer: \ the star is best \\ and stable while $c < \delta$", font_size=18, color=SEED),
+            flush(r"$\delta < c < \delta + \delta^2$: \\ the star is best, \\ but the hub cuts its links", font_size=18,
                   color=SHOCK),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.3)
         tag = island_tag(r"computed: \ every network of four players; \ agora.network.formation", corner=DL,

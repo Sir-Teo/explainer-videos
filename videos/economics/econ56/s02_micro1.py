@@ -99,7 +99,7 @@ class Micro1(VoiceoverScene):
             label(r"white: \ the kinked budget", font_size=19, color=WHITE),
             label(r"dashed: \ segment 2 extended", font_size=19, color=GREY_B),
             label(rf"blue: \ $\alpha = 0.4$, \ at $({M['x']:.0f}, {M['y']:.0f})$", font_size=19, color=MICRO),
-            label(rf"gold: \ $\alpha = 0.3$, \ at the kink: \\ MRS {M['kink_case']['mrs']:.2f}, \ between 1 and 2",
+            flush(rf"gold: \ $\alpha = 0.3$, \ at the kink: \\ MRS {M['kink_case']['mrs']:.2f}, \ between 1 and 2",
                   font_size=19, color=EST),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.35)
         with self.voiceover(

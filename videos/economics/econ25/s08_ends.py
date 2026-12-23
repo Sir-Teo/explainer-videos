@@ -92,13 +92,13 @@ class Ends(VoiceoverScene):
         big = path(ax, list(range(len(d["big"]["path"]))), d["big"]["path"], color=BANK, width=4, yr=(0, 0.6),
                    smooth=False)
         side = VGroup(
-            label(rf"a deficit of {100 * d['deficit']:.0f}\% of real balances, \\ paid by printing", font_size=20,
+            flush(rf"a deficit of {100 * d['deficit']:.0f}\% of real balances, \\ paid by printing", font_size=20,
                   color=GREY_A),
-            label(rf"two steady states: \\ {100 * lo:.1f}\% \ and \ {100 * hi:.0f}\% a month", font_size=20,
+            flush(rf"two steady states: \\ {100 * lo:.1f}\% \ and \ {100 * hi:.0f}\% a month", font_size=20,
                   color=WHITE),
-            label(r"slow expectations: \\ settles at the low one", font_size=20, color=MONEY),
-            label(r"fast expectations: \\ it runs away", font_size=20, color=PRICE),
-            label(r"a deficit beyond the most \\ printing can ever raise: \\ no steady state", font_size=20,
+            flush(r"slow expectations: \\ settles at the low one", font_size=20, color=MONEY),
+            flush(r"fast expectations: \\ it runs away", font_size=20, color=PRICE),
+            flush(r"a deficit beyond the most \\ printing can ever raise: \\ no steady state", font_size=20,
                   color=BANK),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.3)
         tag = island_tag(corner=DR, font_size=14)

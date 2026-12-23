@@ -50,11 +50,11 @@ class Politics(VoiceoverScene):
         med = path(ax, O["years"], O["median"], WHITE, 3.2, xr=(1900, 1960), smooth=False)
         us = path(ax, O["usa_y"], O["usa"], USA, 2.4, xr=(1900, 1960), smooth=False)
         side = VGroup(
-            label(rf"America's tariff \\ on dutiable goods: \\ {Sm['1929']:.0f}\% (1929) $\to$ {Sm['1932']:.0f}\% "
+            flush(rf"America's tariff \\ on dutiable goods: \\ {Sm['1929']:.0f}\% (1929) $\to$ {Sm['1932']:.0f}\% "
                   rf"(1932)", font_size=18, color=TARIFF),
-            label(r"much of the rise \\ came from deflation: \\ duties in cents per unit \\ grew as prices fell",
+            flush(r"much of the rise \\ came from deflation: \\ duties in cents per unit \\ grew as prices fell",
                   font_size=17, color=GREY_A),
-            label(r"others retaliated; \\ trade fell further \\ than output", font_size=18, color=WHITE),
+            flush(r"others retaliated; \\ trade fell further \\ than output", font_size=18, color=WHITE),
             label(rf"by 1948: \ {Sm['1948']:.0f}\%", font_size=18, color=GAIN),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.3)
         tag = published_tag(r"Irwin (1998, 2011); \ Jord\`a, \ Schularick and Taylor, \ Macrohistory Database R6",
@@ -94,14 +94,14 @@ class Politics(VoiceoverScene):
         eq = MathTex(r"\frac{t_i}{1+t_i} = \frac{I_i - \alpha_L}{a + \alpha_L}\cdot\frac{z_i}{e_i}", font_size=40,
                      color=WHITE).to_edge(UP, buff=0.35)
         side = VGroup(
-            label(r"$I_i = 1$: \ the industry lobbies \\ $z_i$: \ output over imports \\ $e_i$: \ import elasticity",
+            flush(r"$I_i = 1$: \ the industry lobbies \\ $z_i$: \ output over imports \\ $e_i$: \ import elasticity",
                   font_size=17, color=GREY_A),
-            label(r"red: \ organized industries, \\ protected more where \\ output is large and \\ imports "
+            flush(r"red: \ organized industries, \\ protected more where \\ output is large and \\ imports "
                   r"unresponsive", font_size=17, color=TARIFF),
-            label(rf"$a$ = {P['a']:.0f}: \ welfare weighs \\ {P['a']:.0f} times contributions; \\ the highest tariff "
+            flush(rf"$a$ = {P['a']:.0f}: \ welfare weighs \\ {P['a']:.0f} times contributions; \\ the highest tariff "
                   rf"{100 * P['max_org']:.0f}\%", font_size=17, color=WHITE),
             label(rf"with $a$ = 5 \ it would be {100 * P['max_org5']:.0f}\%", font_size=17, color=TARIFF),
-            label(rf"Goldberg and Maggi, \\ US tariffs in 1983: \\ $a$ between {P['gm_lo']} and {P['gm_hi']}",
+            flush(rf"Goldberg and Maggi, \\ US tariffs in 1983: \\ $a$ between {P['gm_lo']} and {P['gm_hi']}",
                   font_size=17, color=GAIN),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.24).to_edge(RIGHT, buff=0.3)
         tag = published_tag(r"Grossman and Helpman, \ \emph{AER} 84(4) (1994); \ Goldberg and Maggi, \ "

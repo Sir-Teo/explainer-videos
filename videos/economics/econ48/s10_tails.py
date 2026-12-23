@@ -30,12 +30,12 @@ class Tails(VoiceoverScene):
         six = vline(ax, 6, 0, 0.6, GREY_B)
         tail = band(ax, xs[xs >= 6], np.zeros(np.sum(xs >= 6)), fat[xs >= 6], HEAT, 0.35)
         side = VGroup(
-            label(r"both centred \\ on 3\textdegree, \ the IPCC's \\ best estimate", font_size=18, color=WHITE),
-            label(rf"blue: \ thin tails; \\ above 6\textdegree: \ {100 * L['p_above6_thin']:.1f}\%", font_size=18,
+            flush(r"both centred \\ on 3\textdegree, \ the IPCC's \\ best estimate", font_size=18, color=WHITE),
+            flush(rf"blue: \ thin tails; \\ above 6\textdegree: \ {100 * L['p_above6_thin']:.1f}\%", font_size=18,
                   color=COOL),
-            label(rf"red: \ fat tails; \\ above 6\textdegree: \ {100 * L['p_above6_fat']:.1f}\%", font_size=18,
+            flush(rf"red: \ fat tails; \\ above 6\textdegree: \ {100 * L['p_above6_fat']:.1f}\%", font_size=18,
                   color=HEAT),
-            label(r"the data on the \\ tail are thin: \\ few past climates \\ are like this one", font_size=18,
+            flush(r"the data on the \\ tail are thin: \\ few past climates \\ are like this one", font_size=18,
                   color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.3)
         tag = island_tag(corner=DR, font_size=14)
@@ -71,13 +71,13 @@ class Tails(VoiceoverScene):
         dt = VGroup(*[dot(ax, x, y, COOL, 0.05) for x, y in zip(tr, L["thin"])])
         df = VGroup(*[dot(ax, x, y, HEAT, 0.05) for x, y in zip(tr, L["fat"])])
         side = VGroup(
-            label(r"damages: \ DICE's below \\ 4\textdegree, \ steepening \\ sharply above 6", font_size=18,
+            flush(r"damages: \ DICE's below \\ 4\textdegree, \ steepening \\ sharply above 6", font_size=18,
                   color=WHITE),
-            label(rf"thin tails: \ about \\ {100 * L['thin'][-1]:.0f}\%, \ whatever \\ the cut-off", font_size=18,
+            flush(rf"thin tails: \ about \\ {100 * L['thin'][-1]:.0f}\%, \ whatever \\ the cut-off", font_size=18,
                   color=COOL),
-            label(rf"fat tails: \ {100 * L['fat'][1]:.0f}\% at 6\textdegree, \\ "
+            flush(rf"fat tails: \ {100 * L['fat'][1]:.0f}\% at 6\textdegree, \\ "
                   rf"{100 * L['fat'][4]:.0f}\% at 10, \\ {100 * L['fat'][-1]:.0f}\% at 20", font_size=18, color=HEAT),
-            label(r"the answer is set \\ by an assumption \\ about the extreme", font_size=19, color=E.ACCENT),
+            flush(r"the answer is set \\ by an assumption \\ about the extreme", font_size=19, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.3)
         inset = plane([0, 20], [0, 1.0], center=LEFT * 1.6 + UP * 0.3, x_length=4.2, y_length=2.4,
                       xticks=[0, 5, 10, 15, 20], yticks=[0, 0.5, 1.0], xlabel=r"warming, \ \textdegree C",

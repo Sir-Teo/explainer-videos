@@ -48,9 +48,9 @@ class Barter(VoiceoverScene):
         mon = path(ax, ns, 1 / (ns - 1), color=MONEY, width=4)
         k = b["n"].index(10)
         side = VGroup(
-            label(r"barter: \ they must have what \\ you want \emph{and} want what \\ you have: \ $1/(n-1)^2$",
+            flush(r"barter: \ they must have what \\ you want \emph{and} want what \\ you have: \ $1/(n-1)^2$",
                   font_size=20, color=PRICE),
-            label(r"with money: \ only one side \\ has to match: \ $1/(n-1)$", font_size=20, color=MONEY),
+            flush(r"with money: \ only one side \\ has to match: \ $1/(n-1)$", font_size=20, color=MONEY),
             label(rf"ten goods: \ 1 in {1 / b['barter'][k]:.0f} \ against \ 1 in {1 / b['money'][k]:.0f}",
                   font_size=23, color=WHITE),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.45).to_edge(RIGHT, buff=0.35)

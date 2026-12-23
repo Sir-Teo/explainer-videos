@@ -47,14 +47,14 @@ class Optimum(VoiceoverScene):
         fr = dot(ax, c["friedman_mu"], 0, color=MONEY, r=0.1)
         ten = dot(ax, 0.10, c["at"]["10"], color=E.ACCENT, r=0.09)
         side = VGroup(
-            label(r"the Island with cash in advance: \\ consumption bought with money \\ carried from the day "
+            flush(r"the Island with cash in advance: \\ consumption bought with money \\ carried from the day "
                   r"before", font_size=19, color=GREY_A),
-            label(rf"the Friedman rule: \ ${100 * c['friedman_mu']:.0f}\%$ a year, \\ no cost", font_size=20,
+            flush(rf"the Friedman rule: \ ${100 * c['friedman_mu']:.0f}\%$ a year, \\ no cost", font_size=20,
                   color=MONEY),
-            label(rf"10\% inflation: \ {100 * c['at']['10']:.2f}\% \\ of consumption, \ for ever", font_size=21,
+            flush(rf"10\% inflation: \ {100 * c['at']['10']:.2f}\% \\ of consumption, \ for ever", font_size=21,
                   color=E.ACCENT),
             label(rf"50\%: \ {100 * c['at']['50']:.1f}\%", font_size=20, color=PRICE),
-            label(r"Lucas, \ 2000, \ on US data: \\ 10\% to zero is worth \\ slightly less than 1\% of income",
+            flush(r"Lucas, \ 2000, \ on US data: \\ 10\% to zero is worth \\ slightly less than 1\% of income",
                   font_size=19, color=GREY_B),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.3)
         tag = published_tag(r"Lucas, Econometrica 68(2) (2000): \ 247--274", corner=DR, font_size=12)

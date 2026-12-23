@@ -64,9 +64,9 @@ class Bundling(VoiceoverScene):
         VGroup(side[2], side[3]).arrange(DOWN, aligned_edge=LEFT, buff=0.12).next_to(right, DOWN, buff=0.35)
         notes = VGroup(
             label(r"400 visitors, \ Agora's best prices", font_size=21),
-            label(r"mixed bundling \\ (each alone, or both): \\ at least as good as either", font_size=20,
+            flush(r"mixed bundling \\ (each alone, or both): \\ at least as good as either", font_size=20,
                   color=GREY_A),
-            label(r"Adams and Yellen (1976): \\ bundling sorts buyers too", font_size=20, color=E.ACCENT),
+            flush(r"Adams and Yellen (1976): \\ bundling sorts buyers too", font_size=20, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.35)
         tag = agora_tag(corner=DR, font_size=15)
         with self.voiceover(

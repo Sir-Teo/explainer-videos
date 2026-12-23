@@ -46,9 +46,9 @@ class Fisher(VoiceoverScene):
         y1, y2 = f["y"]
         w = f["f0"]["wealth"]
         side = VGroup(
-            label(r"Chidi's coconuts: \ \$120 this season, \\ \$40 the next (the dry season)", font_size=25),
+            flush(r"Chidi's coconuts: \ \$120 this season, \\ \$40 the next (the dry season)", font_size=25),
             label(r"Dara lends and borrows at \ $r$ = 10\% a season", font_size=25, color=TODAY),
-            label(r"one dollar now trades for \$1.10 later: \\ the interest rate is a price, \ the price of now",
+            flush(r"one dollar now trades for \$1.10 later: \\ the interest rate is a price, \ the price of now",
                   font_size=24, color=TODAY),
             label(rf"what he can have: \ $c_1 + \dfrac{{c_2}}{{1+r}} = {y1:.0f} + \dfrac{{{y2:.0f}}}{{1.1}} = "
                   rf"{w:.2f}$", font_size=25),
@@ -91,12 +91,12 @@ class Fisher(VoiceoverScene):
         lend_l = label(rf"lends \${f0['saving']:.2f}", font_size=19, color=TODAY).next_to(lend, UP, buff=0.08)
         eq = VGroup(
             MathTex(r"u'(c_1) \;=\; \beta\,(1+r)\,u'(c_2)", font_size=44, color=WHITE),
-            label(r"the Euler equation: \ a dollar eaten now is worth \\ the same as \$1.10 eaten later", font_size=24,
+            flush(r"the Euler equation: \ a dollar eaten now is worth \\ the same as \$1.10 eaten later", font_size=24,
                   color=GREY_A),
             MathTex(r"u(c) = \frac{c^{1-\gamma}}{1-\gamma}: \qquad \frac{c_2}{c_1} = \bigl(\beta(1+r)\bigr)^{1/\gamma}",
                     font_size=34, color=LATER),
             label(rf"$\gamma = 2$: \ $c_1 = {f0['c1']:.1f}$, \ $c_2 = {f0['c2']:.1f}$", font_size=27),
-            label(r"$1/\gamma$: \ the elasticity of intertemporal substitution \\ (the EIS): \ how much the growth "
+            flush(r"$1/\gamma$: \ the elasticity of intertemporal substitution \\ (the EIS): \ how much the growth "
                   r"of consumption \\ answers the interest rate", font_size=24, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.35)
         with self.voiceover(
@@ -170,7 +170,7 @@ class Fisher(VoiceoverScene):
         ds = f["hicks_c1"] - f["f0"]["c1"]
         di = f1["c1"] - f["hicks_c1"]
         side = VGroup(
-            label(r"Dara raises the rate: \ 10\% $\to$ 30\%; \ the line pivots \\ through the harvest", font_size=23,
+            flush(r"Dara raises the rate: \ 10\% $\to$ 30\%; \ the line pivots \\ through the harvest", font_size=23,
                   color=RISKY),
             label(rf"substitution, A $\to$ B: \ now is dearer: \ $c_1$ {signed(ds, 1)}", font_size=22, color=UTIL),
             label(rf"income, B $\to$ C: \ a lender is richer: \ $c_1$ {signed(di, 1)}", font_size=22, color=RISKY),
@@ -221,10 +221,10 @@ class Fisher(VoiceoverScene):
             curves.add(path(ax, rates, ys, color=c, width=3.5))
             labs.add(label(names[k], font_size=20, color=c).next_to(ax.ax.c2p(0.5, ys[-1]), RIGHT, buff=0.12))
         side = VGroup(
-            label(r"the same harvest and patience, \\ three elasticities of substitution", font_size=25),
-            label(r"a high EIS: \ substitution wins, \\ saving rises with the rate", font_size=23, color=SAFE),
-            label(r"a low EIS: \ the income effect wins, \\ saving falls", font_size=23, color=RISKY),
-            label(r"how big is the EIS? \\ an empirical question: \ the intermission \\ and chapter 10 come back to "
+            flush(r"the same harvest and patience, \\ three elasticities of substitution", font_size=25),
+            flush(r"a high EIS: \ substitution wins, \\ saving rises with the rate", font_size=23, color=SAFE),
+            flush(r"a low EIS: \ the income effect wins, \\ saving falls", font_size=23, color=RISKY),
+            flush(r"how big is the EIS? \\ an empirical question: \ the intermission \\ and chapter 10 come back to "
                   r"it", font_size=23, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.45)
         tag = agora_tag(corner=DR, font_size=15)

@@ -35,12 +35,12 @@ class Fishery(VoiceoverScene):
                       label(r"rent", font_size=15, color=OPT).next_to(ax.ax.c2p(e_mey, 0.12 * e_mey + 0.5 * y(e_mey)),
                                                                      LEFT, buff=0.12))
         side = VGroup(
-            label(r"the stock grows \\ logistically; \ more boats \\ catch more, \ until \\ the stock shrinks",
+            flush(r"the stock grows \\ logistically; \ more boats \\ catch more, \ until \\ the stock shrinks",
                   font_size=18, color=WHITE),
-            label(r"red line: \ the cost \\ of the boats", font_size=18, color=LOSS),
-            label(rf"open access: \ boats \\ enter until the rent \\ is gone; \ stock {F['stock_open']:.1f}",
+            flush(r"red line: \ the cost \\ of the boats", font_size=18, color=LOSS),
+            flush(rf"open access: \ boats \\ enter until the rent \\ is gone; \ stock {F['stock_open']:.1f}",
                   font_size=18, color=LOSS),
-            label(rf"an owner or a quota: \\ half the boats; \\ stock {F['stock_mey']:.1f}, \ rent \\ "
+            flush(rf"an owner or a quota: \\ half the boats; \\ stock {F['stock_mey']:.1f}, \ rent \\ "
                   rf"{F['rent_mey']:.2f} a year", font_size=18, color=OPT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.3)
         tag = island_tag(corner=DR, font_size=14)
@@ -81,10 +81,10 @@ class Fishery(VoiceoverScene):
         low_l = label(rf"year {O['t'][k]:.0f}: \ {D['open_min']:.2f}", font_size=16, color=WHITE).next_to(
             low, UR, buff=0.1)
         side = VGroup(
-            label(r"red: \ open access, \\ boats enter while \\ fishing pays", font_size=18, color=LOSS),
-            label(rf"the fleet overshoots: \\ the stock falls to \\ {D['open_min']:.2f}, \ then settles \\ at "
+            flush(r"red: \ open access, \\ boats enter while \\ fishing pays", font_size=18, color=LOSS),
+            flush(rf"the fleet overshoots: \\ the stock falls to \\ {D['open_min']:.2f}, \ then settles \\ at "
                   rf"{D['open_end']:.1f}", font_size=18, color=LOSS),
-            label(rf"green: \ a quota of \\ {D['quota_level']} a year, \ traded: \\ the stock settles \\ at "
+            flush(rf"green: \ a quota of \\ {D['quota_level']} a year, \ traded: \\ the stock settles \\ at "
                   rf"{D['quota_end']:.2f}", font_size=18, color=OPT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.3)
         tag = island_tag(corner=DR, font_size=14)
@@ -119,9 +119,9 @@ class Fishery(VoiceoverScene):
         ln = path(ax, Fa["year"], Fa["overexploited"], LOSS, 3.2, smooth=False)
         dots = VGroup(*[dot(ax, y, v, LOSS, 0.045) for y, v in zip(Fa["year"], Fa["overexploited"])])
         side = VGroup(
-            label(rf"{Fa['first_year']}: \ {Fa['first']:.0f}\% \\ overexploited", font_size=19, color=LOSS),
+            flush(rf"{Fa['first_year']}: \ {Fa['first']:.0f}\% \\ overexploited", font_size=19, color=LOSS),
             label(rf"{Fa['last_year']}: \ {Fa['last']:.1f}\%", font_size=19, color=LOSS),
-            label(rf"Costello, \ Gaines and \\ Lynham, \ 2008: \ over \\ {T['fisheries']:,} fisheries; \\ catch "
+            flush(rf"Costello, \ Gaines and \\ Lynham, \ 2008: \ over \\ {T['fisheries']:,} fisheries; \\ catch "
                   r"shares halt, \\ even reverse, \\ the slide to collapse".replace(",", "{,}"), font_size=18,
                   color=OPT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.3)

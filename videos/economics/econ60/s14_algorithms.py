@@ -33,7 +33,7 @@ class Algorithms(VoiceoverScene):
             label(rf"price-sensitive buyers pay less and buy more: \ {M['q_one'][1]:.0f} $\to$ {M['q_sep'][1]:.0f}",
                   font_size=19, color=LEIS),
             label(r"the others pay more", font_size=19, color=BUS),
-            label(r"an algorithm trained on browsing and purchase data \\ can tell the groups apart: \ Part 10's "
+            flush(r"an algorithm trained on browsing and purchase data \\ can tell the groups apart: \ Part 10's "
                   r"experiment, \ at scale", font_size=18, color=GREY_A),
             label(r"limits: \ no prices by protected traits, \ and buyers who feel cheated", font_size=18,
                   color=COST),

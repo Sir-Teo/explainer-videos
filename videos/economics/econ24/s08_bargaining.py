@@ -88,10 +88,10 @@ class Bargaining(VoiceoverScene):
             vals.add(label(pc(u), font_size=20, color=c).next_to(bars[-1], UP, buff=0.08))
             names.add(label(name, font_size=15, color=c).next_to(lo, DOWN, buff=0.15))
         side = VGroup(
-            label(r"benefits raise the fallback \\ and the wage: \ fewer vacancies", font_size=19, color=BENEFIT),
-            label(r"productivity raises output \\ more than the wage", font_size=19, color=MATCH),
-            label(r"more separations: \\ a leakier tub", font_size=19, color=SEP),
-            label(r"a bigger worker share: \\ less left for firms", font_size=19, color=WAGE),
+            flush(r"benefits raise the fallback \\ and the wage: \ fewer vacancies", font_size=19, color=BENEFIT),
+            flush(r"productivity raises output \\ more than the wage", font_size=19, color=MATCH),
+            flush(r"more separations: \\ a leakier tub", font_size=19, color=SEP),
+            flush(r"a bigger worker share: \\ less left for firms", font_size=19, color=WAGE),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).to_edge(RIGHT, buff=0.3)
         tag = island_tag(corner=DR, font_size=14)
         with self.voiceover(
@@ -126,10 +126,10 @@ class Bargaining(VoiceoverScene):
         e0 = dot(ax, st["theta"], st["w"], color=E.ACCENT, r=0.09)
         e1 = dot(ax, bu["steady"]["theta"], bu["steady"]["w"], color=BENEFIT, r=0.09)
         side = VGroup(
-            label(r"a higher benefit \\ shifts the wage curve up", font_size=21, color=BENEFIT),
+            flush(r"a higher benefit \\ shifts the wage curve up", font_size=21, color=BENEFIT),
             label(rf"tightness: \ {st['theta']:.2f} $\to$ {bu['steady']['theta']:.2f}", font_size=21, color=TIGHT),
             label(rf"wage: \ {st['w']:.3f} $\to$ {bu['steady']['w']:.3f}", font_size=21, color=WAGE),
-            label(r"job creation is nearly flat: \\ a small change in the wage \\ moves tightness a lot", font_size=20,
+            flush(r"job creation is nearly flat: \\ a small change in the wage \\ moves tightness a lot", font_size=20,
                   color=HOLD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.38).to_edge(RIGHT, buff=0.35)
         tag = island_tag(corner=DR, font_size=14)

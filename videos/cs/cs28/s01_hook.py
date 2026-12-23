@@ -58,12 +58,12 @@ class Hook(WatchScene):
         paint = VGroup(*[g.cells[y][x].copy().set_fill("#e8e8e8", 1).set_stroke("#e8e8e8", width=1.2) for y in range(y0, y1 + 1)
                          for x in range(x0, x1 + 1)])
         lines = VGroup(
-            label(r"a QR code \ (version 2, \ 25 $\times$ 25 modules): \\ 22 bytes of message, \ 22 of checks",
+            flush(r"a QR code \ (version 2, \ 25 $\times$ 25 modules): \\ 22 bytes of message, \ 22 of checks",
                   font_size=23, color=WHITE),
-            label(rf"paint over {blot['modules']} modules: \\ {len(blot['wrong'])} of the 44 bytes are now wrong",
+            flush(rf"paint over {blot['modules']} modules: \\ {len(blot['wrong'])} of the 44 bytes are now wrong",
                   font_size=23, color=NO),
             label(rf"decoded: \ \texttt{{{q['text']}}}", font_size=26, color=YES),
-            label(r"by the end of this part \\ we will have built every step", font_size=23, color=HEAD),
+            flush(r"by the end of this part \\ we will have built every step", font_size=23, color=HEAD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.45).next_to(g, RIGHT, buff=0.9)
         fit_right(lines)
         with self.voiceover(

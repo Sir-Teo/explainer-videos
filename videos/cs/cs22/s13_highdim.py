@@ -101,15 +101,15 @@ class HighDim(WatchScene):
         arrows = VGroup(*[Arrow([a[0], a[1], 0], [b[0], b[1], 0], buff=0.06, color=NO, stroke_width=3,
                                 max_tip_length_to_length_ratio=0.15) for a, b in path if np.hypot(a[0] - b[0], a[1] - b[1]) > 0.05])
         side = VGroup(
-            label(r"build a graph: \ each point linked to a few \\ near neighbours, \ in diverse directions",
+            flush(r"build a graph: \ each point linked to a few \\ near neighbours, \ in diverse directions",
                   font_size=21, color=WHITE),
-            label(r"search greedily: \ step to whichever neighbour \\ is closer to the query", font_size=21,
+            flush(r"search greedily: \ step to whichever neighbour \\ is closer to the query", font_size=21,
                   color=LAM),
-            label(r"HNSW \ (Malkov and Yashunin, 2016): \\ sparser layers above, \ like a skip list \\ (Part 17)",
+            flush(r"HNSW \ (Malkov and Yashunin, 2016): \\ sparser layers above, \ like a skip list \\ (Part 17)",
                   font_size=21, color=HEAD),
-            label(rf"ours: \ {words(d['nsw_n'])} points, \ 16 dimensions; \\ layers of " +
+            flush(rf"ours: \ {words(d['nsw_n'])} points, \ 16 dimensions; \\ layers of " +
                   r", \ ".join(words(x) for x in d["levels"]), font_size=21, color=DATA),
-            label('teaching HNSW-style graph; \\\\ practical indexes use additional engineering', font_size=21, color=GREY_A),
+            flush('teaching HNSW-style graph; \\\\ practical indexes use additional engineering', font_size=21, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.35)
         if side.width > 5.4:
             side.width = 5.4

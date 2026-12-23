@@ -82,11 +82,11 @@ class Voronoi(WatchScene):
         verts = VGroup(*[Dot(S((v[0], v[1])), radius=0.045, color=LAM) for v in d["vertices"]
                          if BOX[0] < v[0] < BOX[2] and BOX[1] < v[1] < BOX[3]])
         side = VGroup(
-            label(r"$n$ sites; \ each region holds \\ the points nearest to its site", font_size=21, color=WHITE),
+            flush(r"$n$ sites; \ each region holds \\ the points nearest to its site", font_size=21, color=WHITE),
             label(r"edges: \ equidistant from two sites", font_size=21, color=DATA),
-            label(r"vertices: \ from three, \ the centre \\ of an empty circle", font_size=21, color=LAM),
-            label('general position, $n\\ge3$: \\\\ at most $2n-5$ vertices, $3n-6$ edges', font_size=21, color=YES),
-            label(r"Dirichlet (1850), \ Vorono\"i (1908); \\ Snow's cholera map (1854)", font_size=20, color=GREY_A),
+            flush(r"vertices: \ from three, \ the centre \\ of an empty circle", font_size=21, color=LAM),
+            flush('general position, $n\\ge3$: \\\\ at most $2n-5$ vertices, $3n-6$ edges', font_size=21, color=YES),
+            flush(r"Dirichlet (1850), \ Vorono\"i (1908); \\ Snow's cholera map (1854)", font_size=20, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.28).to_edge(RIGHT, buff=0.3)
         if side.width > 4.0:
             side.width = 4.0
@@ -176,12 +176,12 @@ class Voronoi(WatchScene):
         dv = always_redraw(done_verts)
         side = VGroup(
             label(r"the sweep line moves down", font_size=21, color=NO),
-            label(r"points equally far from a site \\ and the line: \ a \textbf{parabola}", font_size=21, color=WHITE),
-            label(r"the \textbf{beach line}: \ their lower envelope; \\ above it, \ the diagram is final", font_size=21,
+            flush(r"points equally far from a site \\ and the line: \ a \textbf{parabola}", font_size=21, color=WHITE),
+            flush(r"the \textbf{beach line}: \ their lower envelope; \\ above it, \ the diagram is final", font_size=21,
                   color=YES),
             label(r"breakpoints trace the edges", font_size=21, color=DATA),
             label(r"\textbf{site event}: \ a new arc appears", font_size=21, color=HEAD),
-            label(r"\textbf{circle event}: \ an arc shrinks to nothing: \\ a vertex, \ the centre of an empty circle",
+            flush(r"\textbf{circle event}: \ an arc shrinks to nothing: \\ a vertex, \ the centre of an empty circle",
                   font_size=21, color=LAM),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.26).to_edge(RIGHT, buff=0.3)
         if side.width > 4.2:

@@ -29,10 +29,10 @@ class Theory(VoiceoverScene):
                    color=BLACK_N).next_to(ax.ax.c2p(T["share_minority"], 0.6), RIGHT, buff=0.1)
         gp = dot(ax, T["share_minority"], ex["gap"], E.ACCENT, 0.09)
         side = VGroup(
-            label(r"an employer with taste $d$ \\ acts as if a minority \\ worker cost $w_m(1+d)$", font_size=18,
+            flush(r"an employer with taste $d$ \\ acts as if a minority \\ worker cost $w_m(1+d)$", font_size=18,
                   color=WHITE),
-            label(r"minority workers are hired \\ first by the least prejudiced", font_size=18, color=BLACK_N),
-            label(rf"the market gap is the taste \\ of the marginal employer: \\ {100 * ex['gap']:.1f}\%",
+            flush(r"minority workers are hired \\ first by the least prejudiced", font_size=18, color=BLACK_N),
+            flush(rf"the market gap is the taste \\ of the marginal employer: \\ {100 * ex['gap']:.1f}\%",
                   font_size=18, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.35)
         tag = island_tag(corner=DR, font_size=14)
@@ -67,10 +67,10 @@ class Theory(VoiceoverScene):
         ln = path(ax, sh, gp, E.ACCENT, 3.4, smooth=False)
         cut = vline(ax, T["share_minority"], 0, 0.025, BLACK_N)
         side = VGroup(
-            label(rf"once unprejudiced employers \\ can hire every minority \\ worker ({100 * T['share_minority']:.1f}"
+            flush(rf"once unprejudiced employers \\ can hire every minority \\ worker ({100 * T['share_minority']:.1f}"
                   r"\%), \ the gap is zero", font_size=18, color=WHITE),
-            label(r"and prejudice costs profit: \\ competition should \\ erode it", font_size=18, color=GAIN),
-            label(r"unless the taste is \\ customers' or co-workers', \\ or employers have \\ market power",
+            flush(r"and prejudice costs profit: \\ competition should \\ erode it", font_size=18, color=GAIN),
+            flush(r"unless the taste is \\ customers' or co-workers', \\ or employers have \\ market power",
                   font_size=18, color=LOSS),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.35)
         tag = island_tag(corner=DR, font_size=14)
@@ -110,8 +110,8 @@ class Theory(VoiceoverScene):
         side = VGroup(
             label(rf"group A: \ a precise score, \ $\lambda$ = {T['lam0']:.1f}", font_size=18, color=WHITE_N),
             label(rf"group B: \ a noisier score, \ $\lambda$ = {T['lam1']:.1f}", font_size=18, color=BLACK_N),
-            label(r"equal average ability; \\ at a high score, \\ B is paid less", font_size=18, color=WHITE),
-            label(r"Arrow: \ if B expects this, \\ it pays B less to invest \\ in skills: \ beliefs \\ "
+            flush(r"equal average ability; \\ at a high score, \\ B is paid less", font_size=18, color=WHITE),
+            flush(r"Arrow: \ if B expects this, \\ it pays B less to invest \\ in skills: \ beliefs \\ "
                   r"can fulfil themselves", font_size=17, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.35).shift(DOWN * 0.3)
         tag = island_tag(corner=DR, font_size=14)

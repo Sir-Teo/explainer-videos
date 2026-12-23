@@ -41,13 +41,13 @@ class Test(VoiceoverScene):
         axl = VGroup(label(r"line $i$ (row): \ was choice $j$ (column) affordable?", font_size=19, color=GREY_A)
                      .next_to(grid, UP, buff=0.45))
         steps = VGroup(
-            label(r"1. \ for every pair of lines: \\ \hphantom{1. \ }was your choice on one affordable on the other?",
+            flush(r"1. \ for every pair of lines: \\ \hphantom{1. \ }was your choice on one affordable on the other?",
                   font_size=22),
-            label(r"2. \ gold: \ yes, so you revealed you preferred \\ \hphantom{2. \ }what you chose", font_size=22,
+            flush(r"2. \ gold: \ yes, so you revealed you preferred \\ \hphantom{2. \ }what you chose", font_size=22,
                   color=BUDGET),
-            label(r"3. \ red: \ each of two choices revealed better \\ \hphantom{3. \ }than the other, \ directly or "
+            flush(r"3. \ red: \ each of two choices revealed better \\ \hphantom{3. \ }than the other, \ directly or "
                   r"through a chain", font_size=22, color=VIOL),
-            label(r"4. \ no red: \ consistent, \ score 1; \ otherwise \\ \hphantom{4. \ }shrink the budgets until the "
+            flush(r"4. \ no red: \ consistent, \ score 1; \ otherwise \\ \hphantom{4. \ }shrink the budgets until the "
                   r"red goes", font_size=22, color=PASS),
             label(r"the course site does all of this as you choose", font_size=20, color=GREY_B),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.4)
@@ -95,13 +95,13 @@ class Test(VoiceoverScene):
             r.move_to(a.c2p((e0 + e1) / 2, 0), aligned_edge=DOWN)
             bars.add(r)
         rows = VGroup(
-            label(rf"{b['reps']:,} random choosers: \\ a point at random on each line".replace(",", "{,}"),
+            flush(rf"{b['reps']:,} random choosers: \\ a point at random on each line".replace(",", "{,}"),
                   font_size=23),
             label(rf"{100 * b['power']:.1f}\% of them violate GARP", font_size=26, color=VIOL),
-            label(rf"their average index: \ {b['ccei_mean']:.2f}; \\ {100 * b['above_95']:.1f}\% score above 0.95",
+            flush(rf"their average index: \ {b['ccei_mean']:.2f}; \\ {100 * b['above_95']:.1f}\% score above 0.95",
                   font_size=23, color=GREY_A),
-            label(r"so a score near 1 on these lines \\ is evidence, \ not luck", font_size=24, color=PASS),
-            label(r"Bronars (1987): \ a test's power \\ against random choice", font_size=20, color=GREY_B),
+            flush(r"so a score near 1 on these lines \\ is evidence, \ not luck", font_size=24, color=PASS),
+            flush(r"Bronars (1987): \ a test's power \\ against random choice", font_size=20, color=GREY_B),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.45)
         tag = island_tag(r"simulated: 5,000 random choosers on the Play-it lines".replace(",", "{,}"), corner=DR,
                          font_size=13)
@@ -217,7 +217,7 @@ class Test(VoiceoverScene):
                   font_size=21, color=GREY_A),
             label(rf"one who copies another year's shares: \ {100 * am['power_shuffle']:.0f}\%", font_size=21,
                   color=GREY_A),
-            label(rf"but within 1929--40, 1970--85 or 2000--25, \ copying another year's \\ shares never fails "
+            flush(rf"but within 1929--40, 1970--85 or 2000--25, \ copying another year's \\ shares never fails "
                   rf"({100 * w['1929-1940']['shuffle']:.0f}\%): \ incomes grow, \ budgets rarely cross", font_size=21,
                   color=VIOL),
             label(r"passing is informative only where the test had power", font_size=23, color=E.ACCENT),

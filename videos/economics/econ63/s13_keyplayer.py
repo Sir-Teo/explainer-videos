@@ -40,11 +40,11 @@ class KeyPlayer(VoiceoverScene):
         eq = label(r"$x_i = a + \delta \sum_j g_{ij} x_j \;\Rightarrow\; x = (I - \delta G)^{-1} a$", font_size=26)
         side = VGroup(
             eq,
-            label(r"each player's effort rises \\ with the efforts of their links", font_size=19, color=WHITE),
+            flush(r"each player's effort rises \\ with the efforts of their links", font_size=19, color=WHITE),
             label(rf"hub: \ {int(K['degree'][0])} links, \ effort {x[0]:.1f}", font_size=19, color=SEED),
             label(rf"clique members: \ 4 or 5 links, \ effort {x[9]:.1f} to {x[8]:.1f}", font_size=19,
                   color=PEOPLE),
-            label(r"effort = Bonacich centrality: \\ links, \ and links of links", font_size=19, color=E.ACCENT),
+            flush(r"effort = Bonacich centrality: \\ links, \ and links of links", font_size=19, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.35)
         tag = published_tag(r"Ballester, \ Calvó-Armengol and Zenou, \ Econometrica 74(5) (2006); \ the Island: \ "
                             r"agora.network.key\_player", corner=DL, font_size=12)
@@ -89,9 +89,9 @@ class KeyPlayer(VoiceoverScene):
                       for v, (_, _, c), x in zip(vals, who, b)])
         side = VGroup(
             label(r"the key player: \ not the one with most links", font_size=20, color=SHOCK),
-            label(r"remove the bridge: \ the clique loses its \\ most connected member, \ and the hub its link",
+            flush(r"remove the bridge: \ the clique loses its \\ most connected member, \ and the hub its link",
                   font_size=19, color=WHITE),
-            label(r"policing, \ public health, \ marketing: \\ target the key player, \ not the most popular",
+            flush(r"policing, \ public health, \ marketing: \\ target the key player, \ not the most popular",
                   font_size=19, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).to_edge(RIGHT, buff=0.4)
         tag = island_tag(r"the Island: \ $\delta$ = 0.2; \ agora.network.key\_player", corner=DL, font_size=12)

@@ -41,12 +41,12 @@ class Agency(VoiceoverScene):
         side = VGroup(
             VGroup(pair(height=0.6), label(r"the principal, \ Crusoe, \ sees only the harvest; \\ the agent, \ "
                                           r"Friday, \ chooses the effort", font_size=20)).arrange(RIGHT, buff=0.3),
-            label(r"hard work makes a good harvest likelier, \\ but doesn't guarantee one", font_size=21,
+            flush(r"hard work makes a good harvest likelier, \\ but doesn't guarantee one", font_size=21,
                   color=EFFORT),
-            label(r"Friday values pay by its logarithm: \\ each doubling of pay is worth the same", font_size=21,
+            flush(r"Friday values pay by its logarithm: \\ each doubling of pay is worth the same", font_size=21,
                   color=PAY),
-            label(r"working hard costs Friday 0.3 of that scale; \\ other work is worth 2.0", font_size=21, color=RISK),
-            label(r"the principal pays $w_H$ after a good harvest, \\ $w_L$ after a poor one", font_size=22,
+            flush(r"working hard costs Friday 0.3 of that scale; \\ other work is worth 2.0", font_size=21, color=RISK),
+            flush(r"the principal pays $w_H$ after a good harvest, \\ $w_L$ after a poor one", font_size=22,
                   color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.35)
         tag = agora_tag(corner=DR, font_size=15)
@@ -108,8 +108,8 @@ class Agency(VoiceoverScene):
         sbl = label(r"the cheapest pay \\ that buys hard work", font_size=15, color=E.ACCENT).move_to(a.c2p(1.2, 3.0))
         sba = Arrow(sbl.get_bottom(), sb.get_center(), buff=0.1, color=E.ACCENT, stroke_width=2, tip_length=0.12)
         side = VGroup(
-            label(r"take the job: \\ $0.8\,\ln w_H + 0.2\,\ln w_L - 0.3 \ \ge\ 2$", font_size=21, color=PAY),
-            label(r"work hard rather than not: \\ $(0.8 - 0.4)(\ln w_H - \ln w_L)\ \ge\ 0.3$", font_size=21,
+            flush(r"take the job: \\ $0.8\,\ln w_H + 0.2\,\ln w_L - 0.3 \ \ge\ 2$", font_size=21, color=PAY),
+            flush(r"work hard rather than not: \\ $(0.8 - 0.4)(\ln w_H - \ln w_L)\ \ge\ 0.3$", font_size=21,
                   color=EFFORT),
             label(r"so $\ln w_H$ must beat $\ln w_L$ by at least $0.75$", font_size=21, color=EFFORT),
             label(r"the cheapest contract sits where both bind", font_size=22, color=E.ACCENT),

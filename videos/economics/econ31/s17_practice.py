@@ -61,7 +61,7 @@ class Practice(VoiceoverScene):
                             color=GREY_A).next_to(ax.ax.c2p(3.65, 0), DOWN, buff=0.12))
         key = VGroup(label(r"teal: \ the Fed's staff \ (Greenbook)", font_size=16, color=CB),
                      label(r"gold: \ professional forecasters \ (SPF)", font_size=16, color=PRICE),
-                     label(r"inflation over the next four quarters, \\ root mean squared error", font_size=15,
+                     flush(r"inflation over the next four quarters, \\ root mean squared error", font_size=15,
                            color=GREY_B)).arrange(DOWN, aligned_edge=LEFT, buff=0.18).next_to(ax, RIGHT, buff=0.4)
         tag = published_tag(r"Romer and Romer, \ \emph{AER} 90(3) (2000); \ Philadelphia Fed: \ Tealbook data set "
                             r"and SPF; \ GDP price index via FRED", corner=DR, font_size=12)

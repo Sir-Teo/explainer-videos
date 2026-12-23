@@ -98,10 +98,10 @@ class Aiyagari(VoiceoverScene):
         side = VGroup(
             label(r"pink: \ firms' demand", font_size=19, color=DEMAND),
             label(r"green: \ households' supply", font_size=19, color=SUPPLY),
-            label(rf"one household: \\ {rho:.2f}\%, \ capital {A['K_rep']:.2f}", font_size=19, color=WHITE),
-            label(rf"many households: \\ {100 * A['r']:.2f}\%, \ capital {A['K']:.2f}", font_size=19,
+            flush(rf"one household: \\ {rho:.2f}\%, \ capital {A['K_rep']:.2f}", font_size=19, color=WHITE),
+            flush(rf"many households: \\ {100 * A['r']:.2f}\%, \ capital {A['K']:.2f}", font_size=19,
                   color=E.ACCENT),
-            label(rf"{100 * (A['K'] / A['K_rep'] - 1):.0f}\% more capital: \\ precautionary saving", font_size=21,
+            flush(rf"{100 * (A['K'] / A['K_rep'] - 1):.0f}\% more capital: \\ precautionary saving", font_size=21,
                   color=GAIN),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.35)
         with self.voiceover(

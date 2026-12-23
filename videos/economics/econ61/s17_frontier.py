@@ -28,9 +28,9 @@ class Frontier(VoiceoverScene):
             label(r"prices across sellers spread from \$10 to \$20", font_size=19, color=WHITE),
             label(rf"a person checks two: \ pays \${paid[1]:.2f} on average", font_size=19, color=WHITE),
             label(rf"an agent checks twenty: \ \${paid[19]:.2f}", font_size=19, color=PLAT),
-            label(r"but sellers would not sit still: \ when search is free, \\ the spread of prices itself "
+            flush(r"but sellers would not sit still: \ when search is free, \\ the spread of prices itself "
                   r"shrinks", font_size=18, color=GREY_A),
-            label(r"and sellers' agents learn too: \ prices set by algorithms \\ that may learn not to compete "
+            flush(r"and sellers' agents learn too: \ prices set by algorithms \\ that may learn not to compete "
                   r"\ (Part 60)", font_size=18, color=SURGE),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.35)
         if side.width > 6.0:

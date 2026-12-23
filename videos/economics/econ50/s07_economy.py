@@ -74,9 +74,9 @@ class Economy(VoiceoverScene):
                         for p, m in zip(pts, Ec["mcpf"])])
         opts = VGroup(
             label(r"three ways to pay:", font_size=20, color=WHITE),
-            label(r"borrow: \\ the bill moves \\ to later taxpayers", font_size=18, color=GREY_A),
-            label(r"a top surtax: \\ the curve", font_size=18, color=BUDGET),
-            label(r"cut other spending: \\ the cost is what \\ that spending did", font_size=18, color=GREY_A),
+            flush(r"borrow: \\ the bill moves \\ to later taxpayers", font_size=18, color=GREY_A),
+            flush(r"a top surtax: \\ the curve", font_size=18, color=BUDGET),
+            flush(r"cut other spending: \\ the cost is what \\ that spending did", font_size=18, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.35)
         assume = label(rf"top rate {100 * Ec['tau']:.0f}\%, \ Pareto exponent {Ec['a']:.1f} \ (Part 41)",
                        font_size=14, color=GREY_B).next_to(ax, DOWN, buff=0.45)

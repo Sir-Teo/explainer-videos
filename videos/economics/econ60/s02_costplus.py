@@ -58,14 +58,14 @@ class CostPlus(VoiceoverScene):
         side = VGroup(
             label(rf"elasticity {C['eps']:.1f}: \ the best price is {C['p_opt']:.2f} times cost", font_size=20,
                   color=OPT),
-            label(r"the top is flat: \ prices from 1.45 to 1.9 times cost \\ all earn more than 95\% of the best",
+            flush(r"the top is flat: \ prices from 1.45 to 1.9 times cost \\ all earn more than 95\% of the best",
                   font_size=19, color=GREY_A),
             label(r"but the elasticity is only estimated:", font_size=20, color=WHITE),
             label(rf"the rule with a noisy estimate: \ {100 * C['rule_mean']:.0f}\% on average, \ "
                   rf"{100 * C['rule_p10']:.0f}\% in the worst tenth", font_size=20, color=TEST),
             label(rf"a fixed markup of {100 * C['markup']:.0f}\%: \ {100 * C['fixed']:.1f}\%", font_size=20,
                   color=FIRM),
-            label(r"a rule of thumb can be a sensible answer \\ to not knowing the demand curve", font_size=20,
+            flush(r"a rule of thumb can be a sensible answer \\ to not knowing the demand curve", font_size=20,
                   color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.28).to_edge(RIGHT, buff=0.35)
         if side.width > 6.4:

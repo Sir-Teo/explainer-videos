@@ -67,7 +67,7 @@ class Technology(VoiceoverScene):
             label(r"the extra boats from one more shipwright", font_size=23, color=LAB),
             label(rf"{inc[0]:.2f}, \ then {inc[1]:.2f}, \ {inc[2]:.2f}, \ {inc[3]:.2f}, \ \ldots", font_size=25,
                   color=LAB),
-            label(r"diminishing returns: \ with the slipways fixed, \\ each new hand has less to work with",
+            flush(r"diminishing returns: \ with the slipways fixed, \\ each new hand has less to work with",
                   font_size=23, color=GREY_A),
             MathTex(r"MP_L = \frac{\partial q}{\partial L} = \frac{b\,q}{L}", font_size=36, color=LAB),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.45)
@@ -111,12 +111,12 @@ class Technology(VoiceoverScene):
         trs = t["trs_at"]["trs"]
         tang = Line(a.c2p(4 - 1.6, 4 + 1.6 * trs), a.c2p(4 + 1.6, 4 - 1.6 * trs), color=E.ACCENT, stroke_width=3)
         side = VGroup(
-            label(r"an isoquant: \ every mix that makes \\ the same output", font_size=24, color=ISO),
+            flush(r"an isoquant: \ every mix that makes \\ the same output", font_size=24, color=ISO),
             label(r"further out, \ more boats", font_size=23, color=GREY_A),
-            label(rf"its slope: \ the technical rate of substitution, \\ $MP_L/MP_K$ = {trs:.0f} at 4 and 4", font_size=24,
+            flush(rf"its slope: \ the technical rate of substitution, \\ $MP_L/MP_K$ = {trs:.0f} at 4 and 4", font_size=24,
                   color=E.ACCENT),
-            label(r"one more shipwright can replace two slipways \\ and keep output the same", font_size=23),
-            label(r"the curves bow in: \ the more shipwrights, \\ the fewer slipways each one can replace",
+            flush(r"one more shipwright can replace two slipways \\ and keep output the same", font_size=23),
+            flush(r"the curves bow in: \ the more shipwrights, \\ the fewer slipways each one can replace",
                   font_size=22, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.4)
         with self.voiceover(

@@ -49,13 +49,13 @@ class Burden(VoiceoverScene):
         l1 = path(ax, yrs, G["rg1"], RATE, 3, yr=(-12, 8), smooth=False)
         l10 = DashedVMobject(path(ax, yrs, G["rg10"], DEBT, 2.4, yr=(-12, 8), smooth=False), num_dashes=70)
         side = VGroup(
-            label(r"r: \ the 1-year Treasury yield \ (pink) \\ or the 10-year \ (purple, \ dashed)", font_size=18,
+            flush(r"r: \ the 1-year Treasury yield \ (pink) \\ or the 10-year \ (purple, \ dashed)", font_size=18,
                   color=RATE),
             label(r"g: \ growth of nominal GDP", font_size=18, color=GREY_A),
-            label(rf"r below g in {100 * G['share1']:.0f}\% of years \\ (with the 10-year rate: \ "
+            flush(rf"r below g in {100 * G['share1']:.0f}\% of years \\ (with the 10-year rate: \ "
                   rf"{100 * G['share10']:.0f}\%)", font_size=18, color=OUTPUT),
-            label(r"above it through the 1980s, \\ and in slumps such as 2009 and 2020", font_size=18, color=INFL),
-            label(r"the exception, \ not the rule, \\ is r above g", font_size=19, color=WHITE),
+            flush(r"above it through the 1980s, \\ and in slumps such as 2009 and 2020", font_size=18, color=INFL),
+            flush(r"the exception, \ not the rule, \\ is r above g", font_size=19, color=WHITE),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.34).to_edge(RIGHT, buff=0.3)
         tag = data_tag(r"Federal Reserve Board and BEA, \ via FRED; \ after Blanchard, \ \emph{AER} 109(4) (2019)",
                        corner=DR, font_size=12)

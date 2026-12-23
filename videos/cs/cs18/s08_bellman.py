@@ -33,7 +33,7 @@ class Bellman(WatchScene):
             label(r"Dijkstra settles $a$ at distance 2, \ and never looks back", font_size=22, color=GREY_A),
             label(r"but $s \to b \to a$ costs $5 - 4 = 1$", font_size=22, color=NO),
             label(r"the invariant's step ``a path only gets longer'' is false", font_size=22, color=HEAD),
-            label(r"negative edges are real: \\ costs and rebates, \ potentials, \ exchange rates", font_size=21,
+            flush(r"negative edges are real: \\ costs and rebates, \ potentials, \ exchange rates", font_size=21,
                   color=GREY_B),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.25).to_edge(RIGHT, buff=0.6)
         with self.voiceover(

@@ -45,9 +45,9 @@ class Extensive(VoiceoverScene):
         side = VGroup(
             label(r"Crusoe's yard has the island's boat trade to itself", font_size=22),
             label(r"Dara could open a rival yard: \ enter, \ or stay out", font_size=22, color=DARA),
-            label(r"if she enters, \ Crusoe can fight a price war \\ or share the trade", font_size=22, color=CRUSOE),
+            flush(r"if she enters, \ Crusoe can fight a price war \\ or share the trade", font_size=22, color=CRUSOE),
             label(r"payoffs: \ (Dara, \ Crusoe)", font_size=20, color=GREY_A),
-            label(r"solve from the end: \ once Dara is in, \\ sharing gives Crusoe 1, \ fighting $-1$", font_size=22,
+            flush(r"solve from the end: \ once Dara is in, \\ sharing gives Crusoe 1, \ fighting $-1$", font_size=22,
                   color=CRUSOE),
             label(r"so Dara knows he will share, \ and enters: \ (1, 1)", font_size=23, color=EQ),
             label(r"backward induction", font_size=24, color=E.ACCENT),
@@ -89,14 +89,14 @@ class Extensive(VoiceoverScene):
         f1 = frame_cell(mat, 0, 0)
         f2 = frame_cell(mat, 1, 1)
         side = VGroup(
-            label(r"the same game in strategic form: \\ Crusoe's strategy is a plan, \ made in advance", font_size=21),
+            flush(r"the same game in strategic form: \\ Crusoe's strategy is a plan, \ made in advance", font_size=21),
             label(r"two Nash equilibria", font_size=23, color=EQ),
             label(r"Dara enters, \ Crusoe shares", font_size=22, color=EQ),
-            label(r"Crusoe threatens to fight, \ so Dara stays out: \\ the threat costs him nothing, \ because it "
+            flush(r"Crusoe threatens to fight, \ so Dara stays out: \\ the threat costs him nothing, \ because it "
                   r"is never tested", font_size=21, color=HOLD),
-            label(r"but if Dara did enter, \ he would not carry it out: \\ an empty threat", font_size=22,
+            flush(r"but if Dara did enter, \ he would not carry it out: \\ an empty threat", font_size=22,
                   color=DEFECT),
-            label(r"Selten (1965): \ a subgame-perfect equilibrium \\ must be an equilibrium in every subgame",
+            flush(r"Selten (1965): \ a subgame-perfect equilibrium \\ must be an equilibrium in every subgame",
                   font_size=22, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.26).to_edge(RIGHT, buff=0.4)
         tag = published_tag(r"Selten, Zeitschrift f\"ur die gesamte Staatswissenschaft 121 (1965)", corner=DR,

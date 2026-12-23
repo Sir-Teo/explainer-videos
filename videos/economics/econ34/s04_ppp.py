@@ -31,9 +31,9 @@ class PPP(VoiceoverScene):
             nms.add(wrapped_label(tex_safe(nm), 1.0, 13, GREY_A).next_to(ax.ax.c2p(k + 1, 0), DOWN, buff=0.1))
         us = seg(ax, 0.4, Q["us_price"], n + 0.6, Q["us_price"], USD, 1.5, dashed=True)
         side = VGroup(
-            label(r"the law of one price: \\ the same good, \\ the same price \\ in a common currency", font_size=18,
+            flush(r"the law of one price: \\ the same good, \\ the same price \\ in a common currency", font_size=18,
                   color=WHITE),
-            label(r"red: \ dearer than in America \\ (the currency `overvalued')", font_size=17, color=CRISIS),
+            flush(r"red: \ dearer than in America \\ (the currency `overvalued')", font_size=17, color=CRISIS),
             label(r"teal: \ cheaper \ (`undervalued')", font_size=17, color=CALM),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.25)
         head = label(rf"The Economist's Big Mac index, \ {Q['bigmac_date'][:7]}", font_size=24,
@@ -75,9 +75,9 @@ class PPP(VoiceoverScene):
         fit = seg(ax, min(xs), bs["intercept"] + bs["slope"] * min(xs), max(xs),
                   bs["intercept"] + bs["slope"] * max(xs), CRISIS, 3)
         side = VGroup(
-            label(r"in rich countries \\ the labour in a burger \\ is dear", font_size=19, color=WHITE),
-            label(r"tradables pin the wage \\ in manufacturing; \\ services follow it", font_size=18, color=GREY_A),
-            label(rf"here: \ slope {bs['slope']:.2f}, \\ correlation {bs['corr']:.2f}, \\ {bs['n']} countries",
+            flush(r"in rich countries \\ the labour in a burger \\ is dear", font_size=19, color=WHITE),
+            flush(r"tradables pin the wage \\ in manufacturing; \\ services follow it", font_size=18, color=GREY_A),
+            flush(rf"here: \ slope {bs['slope']:.2f}, \\ correlation {bs['corr']:.2f}, \\ {bs['n']} countries",
                   font_size=18, color=CRISIS),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.3)
         tag = data_tag(r"The Economist, \ big-mac-data; \ this film's fit", corner=DR, font_size=12)
@@ -109,11 +109,11 @@ class PPP(VoiceoverScene):
         zero = seg(ax, 1870, 0, 2021, 0, GREY_C, 1.2)
         ln = path(ax, Q["gb_t"], Q["gb_q"], GBP, 3.0, smooth=False)
         side = VGroup(
-            label(rf"18 countries, \ 1870--2020: \\ half-life {Q['full']['halflife']:.1f} years", font_size=19,
+            flush(rf"18 countries, \ 1870--2020: \\ half-life {Q['full']['halflife']:.1f} years", font_size=19,
                   color=WHITE),
-            label(rf"since 1973: \\ {Q['floating']['halflife']:.1f} years", font_size=19, color=GBP),
-            label(r"Rogoff (1996): \\ the consensus, \ 3 to 5 years", font_size=19, color=DEM),
-            label(r"the puzzle: \ too slow for \\ sticky prices, \ too volatile \\ for anything else", font_size=18,
+            flush(rf"since 1973: \\ {Q['floating']['halflife']:.1f} years", font_size=19, color=GBP),
+            flush(r"Rogoff (1996): \\ the consensus, \ 3 to 5 years", font_size=19, color=DEM),
+            flush(r"the puzzle: \ too slow for \\ sticky prices, \ too volatile \\ for anything else", font_size=18,
                   color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.3)
         tag = data_tag(r"Jord\`a, \ Schularick and Taylor, \ Macrohistory Database R6; \ this film's AR(1)", corner=DR,

@@ -74,10 +74,10 @@ class Balance(VoiceoverScene):
         new_i = float(cb.reserve_demand(C["corridor_R"] + 10, C["floor"], C["ceiling"], 50, 15))
         side = VGroup(
             label(r"blue: \ banks' demand for reserves", font_size=19, color=RES),
-            label(r"no bank lends below the floor: \\ it can earn that at the central bank", font_size=19, color=CB),
-            label(r"no bank pays above the ceiling: \\ it can borrow there", font_size=19, color=RATE),
-            label(r"gold: \ reserves supplied, \ scarce: \\ a corridor", font_size=19, color=PRICE),
-            label(rf"add 10 units: \ the rate falls \\ from {C['corridor_i']:.1f}\% to {new_i:.2f}\%", font_size=19,
+            flush(r"no bank lends below the floor: \\ it can earn that at the central bank", font_size=19, color=CB),
+            flush(r"no bank pays above the ceiling: \\ it can borrow there", font_size=19, color=RATE),
+            flush(r"gold: \ reserves supplied, \ scarce: \\ a corridor", font_size=19, color=PRICE),
+            flush(rf"add 10 units: \ the rate falls \\ from {C['corridor_i']:.1f}\% to {new_i:.2f}\%", font_size=19,
                   color=PRICE),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.34).to_edge(RIGHT, buff=0.3)
         tag = island_tag(corner=DR, font_size=14)
@@ -118,9 +118,9 @@ class Balance(VoiceoverScene):
         lifted = path(ax, C["R"], np.array(C["i"]) * 0 + np.maximum(np.array(C["i"]), C["floor"] + 0.75), RES, 2.2)
         side = VGroup(
             label(r"gold: \ reserves abundant: \ a floor", font_size=19, color=PRICE),
-            label(r"the rate sits at the rate on reserves, \\ whatever the quantity", font_size=19, color=CB),
-            label(r"to raise it: \ raise the rate paid \\ on reserves", font_size=19, color=CB),
-            label(r"quantity and price come apart: \\ the balance sheet becomes \\ a separate tool", font_size=19,
+            flush(r"the rate sits at the rate on reserves, \\ whatever the quantity", font_size=19, color=CB),
+            flush(r"to raise it: \ raise the rate paid \\ on reserves", font_size=19, color=CB),
+            flush(r"quantity and price come apart: \\ the balance sheet becomes \\ a separate tool", font_size=19,
                   color=WHITE),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.34).to_edge(RIGHT, buff=0.3)
         tag = island_tag(corner=DR, font_size=14)

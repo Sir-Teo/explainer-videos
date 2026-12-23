@@ -32,11 +32,11 @@ class Numbers(WatchScene):
         tl = label(rf"{k['n']} numbers; \ the DP marks every reachable sum up to $W$ \ (Part 19)", font_size=19,
                    color=GREY_A).next_to(tab, DOWN, buff=0.15).align_to(tab, LEFT)
         notes = VGroup(
-            label('scalar DP: $O(nW)$; \\\\ bitset keeps $0\\ldots W$; \\\\ bit/limb costs count', font_size=21, color=WHITE),
-            label('binary target: $O(\\log W)$ bits; \\\\ numeric range may grow exponentially',
+            flush('scalar DP: $O(nW)$; \\\\ bitset keeps $0\\ldots W$; \\\\ bit/limb costs count', font_size=21, color=WHITE),
+            flush('binary target: $O(\\log W)$ bits; \\\\ numeric range may grow exponentially',
                   font_size=21, color=NO),
-            label('pseudo-polynomial in numeric value; \\\\ not polynomial in binary input length', font_size=21, color=YES),
-            label(rf"{k['mitm_digits']}-digit weights: {k['mitm_s']*1000:.0f} ms; \\ meet-in-middle: $O(2^{{n/2}})$ subsets; \\ integer bit costs still count",
+            flush('pseudo-polynomial in numeric value; \\\\ not polynomial in binary input length', font_size=21, color=YES),
+            flush(rf"{k['mitm_digits']}-digit weights: {k['mitm_s']*1000:.0f} ms; \\ meet-in-middle: $O(2^{{n/2}})$ subsets; \\ integer bit costs still count",
                   font_size=21, color=HEAD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).next_to(tab, RIGHT, buff=0.7).align_to(tab, UP)
         if notes.get_right()[0] > 6.9:

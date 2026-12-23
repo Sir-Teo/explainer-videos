@@ -35,12 +35,12 @@ class Pigou(VoiceoverScene):
         rev = Rectangle(width=a.c2p(qs_, 0)[0] - a.c2p(0, 0)[0], height=a.c2p(0, k["tax"])[1] - a.c2p(0, 0)[1],
                         stroke_width=0, fill_color=GOOD, fill_opacity=0.18).move_to(a.c2p(0, 0), aligned_edge=DL)
         side = VGroup(
-            label(r"Arthur Pigou, \ 1920: \ charge the maker \\ the damage of one more unit", font_size=21),
-            label(rf"at the best output, \ {qs_:.0f} pots, \\ one more pot spoils {k['tax']:.0f} shells of fish",
+            flush(r"Arthur Pigou, \ 1920: \ charge the maker \\ the damage of one more unit", font_size=21),
+            flush(rf"at the best output, \ {qs_:.0f} pots, \\ one more pot spoils {k['tax']:.0f} shells of fish",
                   font_size=21, color=SOCIAL),
-            label(rf"tax each pot {k['tax']:.0f} shells, \\ and Bo stops at {k['q_with_tax']:.0f} by himself",
+            flush(rf"tax each pot {k['tax']:.0f} shells, \\ and Bo stops at {k['q_with_tax']:.0f} by himself",
                   font_size=21, color=GOOD),
-            label(rf"the tax raises {k['tax'] * qs_:.0f} shells a season: \\ the green rectangle", font_size=21,
+            flush(rf"the tax raises {k['tax'] * qs_:.0f} shells a season: \\ the green rectangle", font_size=21,
                   color=GOOD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.3)
         tag = published_tag(r"Pigou, The Economics of Welfare (1920); \ the numbers: \ Agora", corner=DR, font_size=13)

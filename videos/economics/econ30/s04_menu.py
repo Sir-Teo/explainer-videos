@@ -33,13 +33,13 @@ class Menu(VoiceoverScene):
         mark_q = dot(ax, g, float(np.interp(g, r, qty)), OUTPUT, 0.08)
         row = next(x for x in M["rows"] if abs(x["gap"] - 0.05) < 1e-9)
         side = VGroup(
-            label(rf"demand elasticity {eps:.0f}: \\ the best fare is {100 * (ps - 1):.0f}\% \\ above cost",
+            flush(rf"demand elasticity {eps:.0f}: \\ the best fare is {100 * (ps - 1):.0f}\% \\ above cost",
                   font_size=19, color=GREY_A),
             label(r"gold: \ Bo's profit", font_size=19, color=PRICE),
             label(r"green: \ passengers carried", font_size=19, color=OUTPUT),
-            label(rf"a fare 5\% too high: \\ profit {100 * row['profit_loss']:.1f}\% lower; \\ passengers "
+            flush(rf"a fare 5\% too high: \\ profit {100 * row['profit_loss']:.1f}\% lower; \\ passengers "
                   rf"{100 * row['output_loss']:.0f}\% fewer", font_size=19, color=E.ACCENT),
-            label(r"the top of the profit curve \\ is flat", font_size=20, color=HOLD),
+            flush(r"the top of the profit curve \\ is flat", font_size=20, color=HOLD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.36).to_edge(RIGHT, buff=0.35)
         tag = island_tag(corner=DR, font_size=14)
         with self.voiceover(

@@ -185,7 +185,7 @@ class Mux(WatchScene):
             cfg, DOWN, buff=0.4).align_to(cfg, LEFT)
         n2 = label(r"rewrite the bits: \ now it computes parity", font_size=24, color=GREY_A).next_to(
             n1, DOWN, buff=0.3).align_to(cfg, LEFT)
-        fp = VGroup(label(r"an FPGA: \ hundreds of thousands of 6-input LUTs \\ ($2^6 = 64$ bits each), \ and "
+        fp = VGroup(flush(r"an FPGA: \ hundreds of thousands of 6-input LUTs \\ ($2^6 = 64$ bits each), \ and "
                           r"programmable wires between them", font_size=23, color=HEAD),
                     note(r"hardware you can rewrite in seconds: \\ prototypes, \ networking, \ the cloud's accelerators",
                          font_size=21)).arrange(DOWN, aligned_edge=LEFT, buff=0.2).next_to(n2, DOWN, buff=0.5).align_to(

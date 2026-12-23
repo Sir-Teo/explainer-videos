@@ -67,12 +67,12 @@ class DLW(VoiceoverScene):
         th = D["theta"]
         md = D["median"]
         side = VGroup(
-            label(rf"green: \ the planted \\ markups, \ median {md['truth']:.2f}", font_size=18, color=TRUTH_C),
-            label(rf"outline: \ with ACF's \\ $\theta$ = {th['acf']:.2f}: \ median {md['acf']:.2f}", font_size=18,
+            flush(rf"green: \ the planted \\ markups, \ median {md['truth']:.2f}", font_size=18, color=TRUTH_C),
+            flush(rf"outline: \ with ACF's \\ $\theta$ = {th['acf']:.2f}: \ median {md['acf']:.2f}", font_size=18,
                   color=BLP_C),
-            label(rf"red: \ with OLS's \\ $\theta$ = {th['ols']:.2f}: \ median {md['ols']:.2f}", font_size=18,
+            flush(rf"red: \ with OLS's \\ $\theta$ = {th['ols']:.2f}: \ median {md['ols']:.2f}", font_size=18,
                   color=OLS_C),
-            label(r"the level rides on \\ the elasticity", font_size=19, color=E.ACCENT),
+            flush(r"the level rides on \\ the elasticity", font_size=19, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.33).to_edge(RIGHT, buff=0.35)
         tag = island_tag(corner=DR, font_size=14)
         with self.voiceover(
@@ -111,11 +111,11 @@ class DLW(VoiceoverScene):
         l0 = label(rf"1980: \ {d['m1980']:.2f}", font_size=18, color=PRICE).next_to(p0, DOWN, buff=0.15)
         l1 = label(rf"2016: \ {d['m2016']:.2f}", font_size=18, color=LOSS).next_to(p1, UP, buff=0.15)
         side = VGroup(
-            label(r"American public firms, \\ weighted by sales", font_size=18, color=WHITE),
-            label(r"the median firm's \\ markup: \ unchanged", font_size=18, color=GREY_A),
-            label(r"the rise: \ in the upper \\ tail and in the \\ reallocation of sales \\ toward it", font_size=18,
+            flush(r"American public firms, \\ weighted by sales", font_size=18, color=WHITE),
+            flush(r"the median firm's \\ markup: \ unchanged", font_size=18, color=GREY_A),
+            flush(r"the rise: \ in the upper \\ tail and in the \\ reallocation of sales \\ toward it", font_size=18,
                   color=LOSS),
-            label(rf"the intermission: \ profits \\ {F['m1980_2000']:.0f}\% of GDP in 1980--2000, \\ "
+            flush(rf"the intermission: \ profits \\ {F['m1980_2000']:.0f}\% of GDP in 1980--2000, \\ "
                   rf"{F['m2010_2026']:.0f}\% since 2010", font_size=18, color=PROFIT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.33).to_edge(RIGHT, buff=0.35)
         tag = published_tag(tables.DLW_2012.tag, corner=DR, font_size=11)

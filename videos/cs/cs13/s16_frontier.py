@@ -48,7 +48,7 @@ class Frontier(WatchScene):
         head = label("Superoptimization: search candidates, then prove them", font_size=32).to_edge(UP, buff=0.3)
         steps = VGroup(
             label(r"1. \ enumerate Pebble sequences of length 1, 2, 3, ...", font_size=20, color=GREY_A),
-            label("2. \\ filter on a fixed finite test set; observation pruning is incomplete", font_size=20,
+            flush("2. \\ filter on a fixed finite test set; observation pruning is incomplete", font_size=20,
                   color=GREY_A),
             label(r"3. \ prove the survivors with z3, \ for all $2^{32}$ inputs", font_size=20, color=GREY_A),
             label(r"Massalin, \ 1987: \ found tricks no human had", font_size=20, color=HEAD),

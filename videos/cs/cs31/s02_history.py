@@ -91,13 +91,13 @@ class History(WatchScene):
         kl = label(rf"$N^* = (S + Z)/S = {h['nstar']:.0f}$", font_size=22, color=HEAD).next_to(knee, UP + LEFT,
                                                                                                buff=0.15)
         notes = VGroup(
-            label(rf"each user: \ think $Z = {Z:.0f}$ s, \\ then ask for $S = {S}$ s of processor", font_size=20,
+            flush(rf"each user: \ think $Z = {Z:.0f}$ s, \\ then ask for $S = {S}$ s of processor", font_size=20,
                   color=WHITE),
-            label(r"simulated: \ the processor shared equally \\ among the waiting jobs", font_size=20, color=YES),
+            flush(r"simulated: \ the processor shared equally \\ among the waiting jobs", font_size=20, color=YES),
             label(r"few users: \ nobody waits; \ $R \approx S$", font_size=20, color=GREY_A),
-            label(r"past $N^*$: \ the processor is always busy; \\ each extra user adds $S$ for \textbf{everyone}: "
+            flush(r"past $N^*$: \ the processor is always busy; \\ each extra user adds $S$ for \textbf{everyone}: "
                   r"\ $R = NS - Z$", font_size=20, color=NO),
-            label(rf"the law $R = N/X - Z$ holds: \\ at $N = 40$, \ ${rows[8]['R']:.2f}$ against "
+            flush(rf"the law $R = N/X - Z$ holds: \\ at $N = 40$, \ ${rows[8]['R']:.2f}$ against "
                   rf"${rows[8]['law']:.2f}$", font_size=20, color=HEAD),
         ).arrange(DOWN, buff=0.2, aligned_edge=LEFT).next_to(ax, RIGHT, buff=0.55).align_to(ax, UP)
         for n_ in notes:

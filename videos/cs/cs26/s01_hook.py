@@ -87,12 +87,12 @@ class Hook(WatchScene):
         g0 = graph60(h, center=LEFT * 3.6 + DOWN * 0.4)
         g1 = graph60(h, center=LEFT * 3.6 + DOWN * 0.4, coloured=True)
         notes = VGroup(
-            label(rf"{h['n']} vertices, \ {h['edges']} edges: \\ colour them with 3 colours, \\ no edge joining two "
+            flush(rf"{h['n']} vertices, \ {h['edges']} edges: \\ colour them with 3 colours, \\ no edge joining two "
                   r"of the same colour", font_size=22, color=WHITE),
-            label(rf"\textbf{{checking}} a colouring: \\ look at {h['edges']} edges: \ "
+            flush(rf"\textbf{{checking}} a colouring: \\ look at {h['edges']} edges: \ "
                   rf"{h['check_s'] * 1e6:.1f} $\mu$s", font_size=22, color=YES),
-            label(rf"enumeration scenario: $3^{{{h['n']}}}$ full checks \\ $\approx {sci(h['brute_years'])}$ years; \\ not a measured search or lower bound", font_size=22, color=NO),
-            label(rf"this planted instance: {h['find_s']*1000:.1f} ms; \\ polynomial time for every graph remains open", font_size=22, color=HEAD),
+            flush(rf"enumeration scenario: $3^{{{h['n']}}}$ full checks \\ $\approx {sci(h['brute_years'])}$ years; \\ not a measured search or lower bound", font_size=22, color=NO),
+            flush(rf"this planted instance: {h['find_s']*1000:.1f} ms; \\ polynomial time for every graph remains open", font_size=22, color=HEAD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).to_edge(RIGHT, buff=0.6).shift(DOWN * 0.2)
         fit_right(notes)
         with self.voiceover(

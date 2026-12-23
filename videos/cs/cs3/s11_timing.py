@@ -105,9 +105,9 @@ class Timing(WatchScene):
         dip = next(t for t in range(1, len(b["f"])) if b["f"][t] == 0)
         box = Rectangle(width=0.62, height=0.8, stroke_color=NO, stroke_width=3).move_to(
             [x0 + (dip + 0.5) * 0.55, waves[4][0].get_center()[1], 0])
-        why = VGroup(label(r"$a$ falls: \ $ab$ drops after one delay, \\ but $\bar a$ rises one delay late", font_size=24,
+        why = VGroup(flush(r"$a$ falls: \ $ab$ drops after one delay, \\ but $\bar a$ rises one delay late", font_size=24,
                            color=GREY_A),
-                     label(r"for one delay, \ both terms are 0: \\ $f$ glitches to 0", font_size=24, color=NO)).arrange(
+                     flush(r"for one delay, \ both terms are 0: \\ $f$ glitches to 0", font_size=24, color=NO)).arrange(
             DOWN, aligned_edge=LEFT, buff=0.3).move_to(RIGHT * 4.6 + DOWN * 0.8)
         with self.voiceover(
             "Delays cause stranger things than slowness. <bookmark mark='a'/> Take f equals a b plus not a c, with b "
@@ -140,9 +140,9 @@ class Timing(WatchScene):
                 (a["f"], r"f", HEAD)]
         waves = VGroup(*[waveform(v, x0, 0.8 - 0.9 * i - 0.6, color=c, label_tex=t) for i, (v, t, c) in
                          enumerate(rows)])
-        lesson = VGroup(label(r"two-level SOP, one changing input: \\ cover adjacent 1s together to avoid static-1 hazards",
+        lesson = VGroup(flush(r"two-level SOP, one changing input: \\ cover adjacent 1s together to avoid static-1 hazards",
                               font_size=24, color=GREY_A),
-                        label(r"but the usual cure is the clock: \\ look at outputs only after everything settles "
+                        flush(r"but the usual cure is the clock: \\ look at outputs only after everything settles "
                               r"\ (Part 5)", font_size=24, color=CLOCK)).arrange(DOWN, aligned_edge=LEFT, buff=0.35)
         lesson.scale_to_fit_width(4.8).move_to(RIGHT * 4.5 + DOWN * 0.8)
         with self.voiceover(

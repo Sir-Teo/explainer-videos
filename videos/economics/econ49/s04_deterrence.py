@@ -28,9 +28,9 @@ class Deterrence(VoiceoverScene):
         fit = seg(ax, -0.8, a - 0.8 * P["naive"], 3.0, a + 3.0 * P["naive"], CRIME, 3.2)
         side = VGroup(
             label(rf"{len(lp):,} Island blocks".replace(",", "{,}"), font_size=18, color=WHITE),
-            label(r"the city sends police \\ where it expects crime", font_size=18, color=POLICE),
+            flush(r"the city sends police \\ where it expects crime", font_size=18, color=POLICE),
             label(rf"the slope: \ {say_num(P['naive'])}".replace("minus ", "{-}"), font_size=19, color=CRIME),
-            label(rf"the truth planted: \\ {P['elasticity']:.1f}".replace("-", "{-}") + r" \ (more police, \\ "
+            flush(rf"the truth planted: \\ {P['elasticity']:.1f}".replace("-", "{-}") + r" \ (more police, \\ "
                   r"less crime)", font_size=18, color=GAIN),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.3)
         tag = island_tag(corner=DR, font_size=14)
@@ -150,14 +150,14 @@ class Deterrence(VoiceoverScene):
         S1, S2 = M["simple"], M["controls"]
         side = VGroup(
             label(rf"{M['n']} states, \ 1950", font_size=18, color=WHITE),
-            label(rf"red: \ the South, \\ {M['mean_south']:.1f} murders \\ per 100{{,}}000; \\ blue: \ the rest, "
+            flush(rf"red: \ the South, \\ {M['mean_south']:.1f} murders \\ per 100{{,}}000; \\ blue: \ the rest, "
                   rf"{M['mean_north']:.1f}", font_size=17, color=LOSS),
-            label(rf"executions, \ alone: \\ {S1['exe']:+.0f} \ (s.e. {S1['exe_se']:.0f})".replace("-", "{-}"),
+            flush(rf"executions, \ alone: \\ {S1['exe']:+.0f} \ (s.e. {S1['exe_se']:.0f})".replace("-", "{-}"),
                   font_size=17, color=E.ACCENT),
-            label(rf"with region, \ income, \\ race: \ {S2['exe']:+.0f} \ (s.e. {S2['exe_se']:.0f})".replace("-",
+            flush(rf"with region, \ income, \\ race: \ {S2['exe']:+.0f} \ (s.e. {S2['exe_se']:.0f})".replace("-",
                                                                                                          "{-}"),
                   font_size=17, color=E.ACCENT),
-            label(r"the answer follows \\ the controls chosen \\ (Leamer, \ McManus)", font_size=18, color=HOLD),
+            flush(r"the answer follows \\ the controls chosen \\ (Leamer, \ McManus)", font_size=18, color=HOLD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.3)
         tag = data_tag(r"Maddala (2001), \ after McManus (1985), \ via AER", corner=DL, font_size=12)
         with self.voiceover(

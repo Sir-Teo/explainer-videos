@@ -75,10 +75,10 @@ class Replication(VoiceoverScene):
         xt = label(r"the published $|z|$", font_size=15, color=GREY_A).next_to(xl, DOWN, buff=0.15)
         full = seg(ax, 0, 1, 5, 1, GREY_B, 1.6, dashed=True)
         side = VGroup(
-            label(r"the winner's curse: \\ a result is published \\ because its estimate came out high", font_size=18,
+            flush(r"the winner's curse: \\ a result is published \\ because its estimate came out high", font_size=18,
                   color=FIRST),
-            label(r"so the next estimate \\ falls back towards the truth", font_size=18, color=PUB),
-            label(r"a failed replication \\ is not proof of no effect", font_size=18, color=E.ACCENT),
+            flush(r"so the next estimate \\ falls back towards the truth", font_size=18, color=PUB),
+            flush(r"a failed replication \\ is not proof of no effect", font_size=18, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).next_to(ax.ax, RIGHT, buff=0.6)
         if side.get_right()[0] > 6.9:
             side.scale_to_fit_width(6.9 - side.get_left()[0])

@@ -122,7 +122,7 @@ class Divide(WatchScene):
         txt = VGroup(
             label(rf"{say(d['cells'])} cells: \ remainder to $\tfrac18$, \ divisor to $\tfrac1{{16}}$", font_size=26,
                   color=GREY_A),
-            label(rf"every one checked: \ its digit keeps the remainder in range \\ for every point of the cell", font_size=24,
+            flush(rf"every one checked: \ its digit keeps the remainder in range \\ for every point of the cell", font_size=24,
                   color=GREY_A),
             label(rf"400{{,}}000 random divisions \ never visit {d['never']} of them", font_size=26, color=HEAD),
             label(rf"quotients correct to ${sci(d['good_max_rel_err'])}$ \ after {d['steps']} steps", font_size=26,
@@ -160,18 +160,18 @@ class Divide(WatchScene):
         bad = VGroup(*[SurroundingRectangle(cells[(pi, di)], buff=0.04, color=NO, stroke_width=3)
                        for pi, di in d["bad_cells"]])
         story = VGroup(
-            label(r"Thomas Nicely, \ summing reciprocals of twin primes, \\ finds wrong answers", font_size=22,
+            flush(r"Thomas Nicely, \ summing reciprocals of twin primes, \\ finds wrong answers", font_size=22,
                   color=GREY_A),
             MathTex(rf"\frac{{{p['x']}}}{{{p['d']}}} = {p['true']:.9f}", font_size=32, color=YES),
             MathTex(rf"\text{{Pentium: }} {p['pentium']:.9f}", font_size=32, color=NO),
-            label(r"5 of 1{,}066 table entries were 0 instead of 2, \\ at the upper edge, \ thought unreachable",
+            flush(r"5 of 1{,}066 table entries were 0 instead of 2, \\ at the upper edge, \ thought unreachable",
                   font_size=22, color=GREY_A),
-            label(r"about 1 random division in 9 billion; \\ the recall cost Intel \$475 million", font_size=22,
+            flush(r"about 1 random division in 9 billion; \\ the recall cost Intel \$475 million", font_size=22,
                   color=HEAD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.2).move_to(LEFT * 0.4 + UP * 0.8, aligned_edge=LEFT)
         ours = VGroup(
             label(rf"our toy: \ empty the highest visited cell in five columns", font_size=22, color=NO),
-            label(rf"{say(d['bad_wrong'])} of {say(d['bad_divisions'])} random divisions come out wrong, \\ by up to "
+            flush(rf"{say(d['bad_wrong'])} of {say(d['bad_divisions'])} random divisions come out wrong, \\ by up to "
                   rf"{100 * d['bad_max_rel']:.0f}\%", font_size=22, color=NO),
             note(r"a wrong digit pushes the remainder out of range, \\ and no later digit can bring it back", font_size=20),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.2).to_edge(DOWN, buff=0.35)

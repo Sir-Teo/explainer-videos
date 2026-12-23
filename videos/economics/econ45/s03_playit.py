@@ -75,10 +75,10 @@ class PlayIt(VoiceoverScene):
                                                                                    LEFT, buff=0.1))
         side = VGroup(
             label(rf"{M['n']} people: \ {k} given a mug", font_size=19, color=WHITE),
-            label(r"blue: \ buyers' bids, \\ highest first", font_size=18, color=BUY),
-            label(r"dashed: \ owners' asks if \\ they valued the mug \\ as buyers do", font_size=18, color=SELL),
-            label(rf"gold: \ owners' asks with \\ losses counted {M['lam']:.0f}$\times$", font_size=18, color=SELL),
-            label(r"trade happens \\ where bids beat asks", font_size=18, color=E.ACCENT),
+            flush(r"blue: \ buyers' bids, \\ highest first", font_size=18, color=BUY),
+            flush(r"dashed: \ owners' asks if \\ they valued the mug \\ as buyers do", font_size=18, color=SELL),
+            flush(rf"gold: \ owners' asks with \\ losses counted {M['lam']:.0f}$\times$", font_size=18, color=SELL),
+            flush(r"trade happens \\ where bids beat asks", font_size=18, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.35)
         tag = island_tag(corner=DR, font_size=14)
         with self.voiceover(

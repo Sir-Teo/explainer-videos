@@ -34,12 +34,12 @@ class Frontier(VoiceoverScene):
             val = label(txt, font_size=17, color=col).next_to(b, UP, buff=0.08)
             bars.add(VGroup(b, nm, val))
         side = VGroup(
-            label(r"Òscar Jordà, \ Katharina Knoll, \\ Dmitry Kuvshinov, \ Moritz \\ Schularick, \ Alan Taylor, \ "
+            flush(r"Òscar Jordà, \ Katharina Knoll, \\ Dmitry Kuvshinov, \ Moritz \\ Schularick, \ Alan Taylor, \ "
                   r"2019", font_size=18, color=E.ACCENT),
-            label(r"housing matches equities, \\ with far less volatility", font_size=19, color=HOUSE),
-            label(r"risky returns well above \\ growth for most of the \\ period: \ $r > g$", font_size=19,
+            flush(r"housing matches equities, \\ with far less volatility", font_size=19, color=HOUSE),
+            flush(r"risky returns well above \\ growth for most of the \\ period: \ $r > g$", font_size=19,
                   color=WHITE),
-            label(r"safe returns low, \ and \\ sometimes below growth", font_size=19, color=BILL),
+            flush(r"safe returns low, \ and \\ sometimes below growth", font_size=19, color=BILL),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.35)
         tag = published_tag(r"Jordà, Knoll, Kuvshinov, Schularick and Taylor, QJE 134(3) (2019); \ NBER WP 24112",
                             corner=DR, font_size=12)

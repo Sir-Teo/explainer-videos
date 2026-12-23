@@ -83,8 +83,8 @@ class Formats(VoiceoverScene):
             [x0 + 3 * dx + 0.5, Y(price.get_value()), 0], RIGHT, buff=0.15))
         head = label(r"the English clock: \ the price rises", font_size=28, color=SECOND).to_edge(UP, buff=0.35)
         side = VGroup(
-            label(r"each stays in \\ until the price \\ reaches their value", font_size=21, color=GREY_A),
-            label(rf"Bo wins, \\ and pays {c['english_price']:.0f}: \\ the second-highest value", font_size=23,
+            flush(r"each stays in \\ until the price \\ reaches their value", font_size=21, color=GREY_A),
+            flush(rf"Bo wins, \\ and pays {c['english_price']:.0f}: \\ the second-highest value", font_size=23,
                   color=SECOND),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.45).to_edge(RIGHT, buff=0.5)
         drops = c["english_drops"]
@@ -129,12 +129,12 @@ class Formats(VoiceoverScene):
             [x0 + 3 * dx + 0.5, Y(price.get_value()), 0], RIGHT, buff=0.15))
         head = label(r"the Dutch clock: \ the price falls", font_size=28, color=FIRST).to_edge(UP, buff=0.35)
         side = VGroup(
-            label(r"each plans a price \\ at which to stop it: \\ a little below their value", font_size=21,
+            flush(r"each plans a price \\ at which to stop it: \\ a little below their value", font_size=21,
                   color=GREY_A),
-            label(r"nothing is learned \\ while the clock falls: \\ the plan is a sealed bid", font_size=21,
+            flush(r"nothing is learned \\ while the clock falls: \\ the plan is a sealed bid", font_size=21,
                   color=GREY_A),
-            label(rf"Bo stops it at {c['dutch_price']:.0f}, \\ and pays that", font_size=23, color=FIRST),
-            label(rf"this time \ {c['dutch_price']:.0f} \ against \ {c['english_price']:.0f}: \\ on average, \ the "
+            flush(rf"Bo stops it at {c['dutch_price']:.0f}, \\ and pays that", font_size=23, color=FIRST),
+            flush(rf"this time \ {c['dutch_price']:.0f} \ against \ {c['english_price']:.0f}: \\ on average, \ the "
                   r"same", font_size=21, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.4)
         tag = island_tag(corner=DR, font_size=15)

@@ -54,7 +54,7 @@ class MVPF(VoiceoverScene):
         side = VGroup(
             label(rf"at 20\%: \ {P['ui_low']['mvpf']:.2f}", font_size=19, color=UNEMP),
             label(rf"at 50\%: \ {P['ui_high']['mvpf']:.2f}", font_size=19, color=UNEMP),
-            label(rf"at the best benefit, \\ {100 * P['ui_best']['b']:.0f}\%: \ exactly 1", font_size=19,
+            flush(rf"at the best benefit, \\ {100 * P['ui_best']['b']:.0f}\%: \ exactly 1", font_size=19,
                   color=GAIN),
             label(rf"the Island's EITC: \ {P['eitc']['mvpf']:.2f}", font_size=19, color=PENSION),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.35)

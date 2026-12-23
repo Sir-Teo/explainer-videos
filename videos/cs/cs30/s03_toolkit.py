@@ -33,10 +33,10 @@ class Toolkit(WatchScene):
                       buff=0, color=YES, stroke_width=4)
         notes = VGroup(
             label(r"$9 + 7 = 16 \equiv 4 \pmod{12}$", font_size=26, color=YES),
-            label(r"keep only the remainder: \\ numbers never grow past $n$", font_size=22, color=WHITE),
-            label(r"$+$, \ $-$, \ $\times$ all work; \ division by $a$ \\ needs an inverse: \ $a \cdot a^{-1} \equiv 1$",
+            flush(r"keep only the remainder: \\ numbers never grow past $n$", font_size=22, color=WHITE),
+            flush(r"$+$, \ $-$, \ $\times$ all work; \ division by $a$ \\ needs an inverse: \ $a \cdot a^{-1} \equiv 1$",
                   font_size=22, color=HEAD),
-            label(r"$a^{-1}$ exists exactly when $\gcd(a, n) = 1$: \\ $5 \cdot 5 = 25 \equiv 1$, \ but $4$ has none "
+            flush(r"$a^{-1}$ exists exactly when $\gcd(a, n) = 1$: \\ $5 \cdot 5 = 25 \equiv 1$, \ but $4$ has none "
                   r"mod 12", font_size=22, color=DATA),
             label(r"Gauss \ (1801), \ \textit{Disquisitiones Arithmeticae}", font_size=20, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).move_to([2.6, 0.2, 0])

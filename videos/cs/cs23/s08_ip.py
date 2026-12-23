@@ -84,7 +84,7 @@ class IntegerPrograms(WatchScene):
         side = VGroup(
             label(r"relax: \ allow fractions; \ the LP bound is greedy by value per weight", font_size=20,
                   color=WHITE),
-            label(rf"root bound {d['root']:.1f}; \ branch on the fractional item: \\ take it, \ or leave it",
+            flush(rf"root bound {d['root']:.1f}; \ branch on the fractional item: \\ take it, \ or leave it",
                   font_size=20, color=DATA),
             label(r"prune any node whose bound can't beat the best whole answer so far", font_size=20, color=NO),
             label(rf"best: \ {d['best']}, \ after {d['nodes']} nodes \ (of $2^8 = 256$ choices)", font_size=20,

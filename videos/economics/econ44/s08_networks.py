@@ -62,11 +62,11 @@ class Networks(VoiceoverScene):
         lines = VGroup(*[path(ax, np.arange(1, n + 1), p, (MYOPIC if p[-1] > 0.5 else PATIENT), 2.0, smooth=False)
                          for p in P])
         side = VGroup(
-            label(rf"B is better: \ adopters \\ prefer it by {L['quality']} \\ on average \ (tastes vary)",
+            flush(rf"B is better: \ adopters \\ prefer it by {L['quality']} \\ on average \ (tastes vary)",
                   font_size=18, color=PATIENT),
-            label(r"A came first, \ with \\ 20 users", font_size=18, color=MYOPIC),
-            label(r"each user adds 0.02 \\ to everyone on the \\ same technology", font_size=18, color=BUS),
-            label(rf"A wins {100 * L['at02']:.0f}\% of the \\ time", font_size=19, color=LOSS),
+            flush(r"A came first, \ with \\ 20 users", font_size=18, color=MYOPIC),
+            flush(r"each user adds 0.02 \\ to everyone on the \\ same technology", font_size=18, color=BUS),
+            flush(rf"A wins {100 * L['at02']:.0f}\% of the \\ time", font_size=19, color=LOSS),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.33).to_edge(RIGHT, buff=0.35)
         tag = island_tag(corner=DR, font_size=14)
         with self.voiceover(
@@ -94,9 +94,9 @@ class Networks(VoiceoverScene):
                    xfmt=lambda v: f"{v:.2f}", yfmt=lambda v: f"{100 * v:.0f}\\%", font_size=14)
         ln = path(ax, L["network"], L["share"], LOSS, 3.4)
         side = VGroup(
-            label(r"no network effect: \\ the better technology \\ always wins", font_size=18, color=PATIENT),
-            label(r"strong effects: \ the \\ first mover always \\ wins", font_size=18, color=LOSS),
-            label(r"in between, \ luck \\ and timing decide", font_size=18, color=E.ACCENT),
+            flush(r"no network effect: \\ the better technology \\ always wins", font_size=18, color=PATIENT),
+            flush(r"strong effects: \ the \\ first mover always \\ wins", font_size=18, color=LOSS),
+            flush(r"in between, \ luck \\ and timing decide", font_size=18, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.35)
         tag = island_tag(corner=DR, font_size=14)
         with self.voiceover(

@@ -31,10 +31,10 @@ class Triangle(VoiceoverScene):
                       stroke_width=0, fill_color=LOSS, fill_opacity=0.6)
         side = VGroup(
             label(rf"a tax of {100 * r['t']:.0f}\% of the price", font_size=19, color=WHITE),
-            label(rf"buyers pay {100 * (pb - 1):.0f}\% more, \\ sellers keep {100 * (1 - ps):.0f}\% less", font_size=18,
+            flush(rf"buyers pay {100 * (pb - 1):.0f}\% more, \\ sellers keep {100 * (1 - ps):.0f}\% less", font_size=18,
                   color=GREY_A),
             label(rf"gold: \ revenue, \ {r['revenue']:.3f}", font_size=19, color=REVENUE),
-            label(rf"red: \ deadweight loss, \ {r['dwl']:.4f}: \\ trades that no longer \\ happen", font_size=18,
+            flush(rf"red: \ deadweight loss, \ {r['dwl']:.4f}: \\ trades that no longer \\ happen", font_size=18,
                   color=LOSS),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.35)
         tag = island_tag(corner=DR, font_size=14)
@@ -73,10 +73,10 @@ class Triangle(VoiceoverScene):
         eq = MathTex(r"\mathrm{DWL} \approx \tfrac{1}{2}\, t^{2}\, \frac{\varepsilon_d\, \varepsilon_s}"
                      r"{\varepsilon_d + \varepsilon_s}\, p\, q", font_size=32).to_edge(UP, buff=0.3)
         side = VGroup(
-            label(r"red: \ the exact loss; \\ white: \ Harberger's formula", font_size=17, color=GREY_A),
+            flush(r"red: \ the exact loss; \\ white: \ Harberger's formula", font_size=17, color=GREY_A),
             *[label(rf"{100 * float(k):.0f}\%: \ loss {100 * v['dwl'] / v['revenue']:.1f}\% \\ of the revenue",
                     font_size=18, color=LOSS) for k, v in at.items()],
-            label(r"twice the rate, \\ four times the loss", font_size=19, color=E.ACCENT),
+            flush(r"twice the rate, \\ four times the loss", font_size=19, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.35)
         tag = island_tag(corner=DR, font_size=14)
         r1, r2, r4 = at["0.1"], at["0.2"], at["0.4"]
@@ -117,13 +117,13 @@ class Triangle(VoiceoverScene):
         eq = MathTex(r"\text{MCPF} \;=\; \frac{1 - t}{1 - t - t\,e}", font_size=34).to_edge(UP, buff=0.35)
         a_lo, a_hi = lo["at"], hi["at"]
         side = VGroup(
-            label(r"raise the rate a little: \\ taxpayers lose the tax \\ on all their income; \\ the government gets "
+            flush(r"raise the rate a little: \\ taxpayers lose the tax \\ on all their income; \\ the government gets "
                   r"less, \\ because income shrinks", font_size=17, color=GREY_A),
-            label(rf"$e$ = 0.25: \\ \${a_lo['0.2']:.2f} at 20\%, \ \${a_lo['0.4']:.2f} at 40\%, \\ "
+            flush(rf"$e$ = 0.25: \\ \${a_lo['0.2']:.2f} at 20\%, \ \${a_lo['0.4']:.2f} at 40\%, \\ "
                   rf"\${a_lo['0.6']:.2f} at 60\%", font_size=18, color=TOP),
-            label(rf"$e$ = 1: \\ \${a_hi['0.2']:.2f} at 20\%, \ \${a_hi['0.4']:.2f} at 40\%", font_size=18,
+            flush(rf"$e$ = 1: \\ \${a_hi['0.2']:.2f} at 20\%, \ \${a_hi['0.4']:.2f} at 40\%", font_size=18,
                   color=LOSS),
-            label(r"at the top of the \\ Laffer curve: \\ infinite", font_size=19, color=E.ACCENT),
+            flush(r"at the top of the \\ Laffer curve: \\ infinite", font_size=19, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.35)
         tag = island_tag(corner=DR, font_size=14)
         with self.voiceover(

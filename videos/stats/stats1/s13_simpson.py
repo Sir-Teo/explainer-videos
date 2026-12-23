@@ -189,7 +189,7 @@ class Simpson(StatsScene):
         txt = VGroup(label(r"within every group: \ $y$ falls as $x$ rises", font_size=26, color=GREY_A),
                      label(r"across the group averages: \ $y$ rises", font_size=26, color=WHITE),
                      label(r"Robinson (1950): \ the ecological fallacy", font_size=26, color=S.ACCENT),
-                     label(r"a correlation between groups is not \\ a correlation between people", font_size=24,
+                     flush(r"a correlation between groups is not \\ a correlation between people", font_size=24,
                            color=GREY_B)).arrange(DOWN, aligned_edge=LEFT, buff=0.3).move_to([3.4, 0, 0])
         tag = note(r"illustrative").to_corner(DR, buff=0.3)
         with self.voiceover(

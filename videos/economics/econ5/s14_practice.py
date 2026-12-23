@@ -78,12 +78,12 @@ class Practice(VoiceoverScene):
                               label(rf"saves {s} min", font_size=18, color=SAVE_COLOR[str(s)])).arrange(RIGHT, buff=0.1)
                        for s in f["saves"]]).arrange(RIGHT, buff=0.35).next_to(ax, UP, buff=0.05).shift(RIGHT * 0.6)
         rows = VGroup(
-            label(rf"{f['trips']:,} trips: \ a slow ferry, \ or a fast one \\ that saves 10, 20 or 30 minutes \\ for "
+            flush(rf"{f['trips']:,} trips: \ a slow ferry, \ or a fast one \\ that saves 10, 20 or 30 minutes \\ for "
                   r"an extra fare".replace(",", "{,}"), font_size=22),
             MathTex(r"P(\text{fast}) = \frac{1}{1 + e^{-(a\,\text{minutes} + b\,\text{fare})}}", font_size=32),
-            label(rf"the fare that splits travellers half and half: \\ the value of the time saved: \ "
+            flush(rf"the fare that splits travellers half and half: \\ the value of the time saved: \ "
                   rf"\${x20:.2f} for 20 minutes", font_size=22, color=IC),
-            label(rf"value of time $= -a/b$: \ \${f['vot']:.2f} an hour \ (s.e.\ {f['vot_se']:.2f}); \\ planted "
+            flush(rf"value of time $= -a/b$: \ \${f['vot']:.2f} an hour \ (s.e.\ {f['vot_se']:.2f}); \\ planted "
                   rf"\${f['truth']:.0f}", font_size=24, color=E.TRUTH),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.4)
         tag = island_tag(r"simulated: the Island's ferry survey, logistic taste shocks", corner=DR, font_size=13)

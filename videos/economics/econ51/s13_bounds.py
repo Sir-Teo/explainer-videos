@@ -34,9 +34,9 @@ class Bounds(VoiceoverScene):
         kp = dot(ax, k_at, float(np.interp(k_at, a, c)), WHITE, 0.09)
         kl = label(rf"the kink: \ assets {k_at:.2f}", font_size=16, color=WHITE).next_to(kp, UR, buff=0.12)
         side = VGroup(
-            label(r"left of the kink: \\ the limit binds, \\ spend everything", font_size=18, color=GREY_B),
-            label(r"right of it: \\ the Euler equation", font_size=18, color=EGM),
-            label(r"a polynomial smooths \\ the corner away; \\ the endogenous grid \\ finds it exactly", font_size=18,
+            flush(r"left of the kink: \\ the limit binds, \\ spend everything", font_size=18, color=GREY_B),
+            flush(r"right of it: \\ the Euler equation", font_size=18, color=EGM),
+            flush(r"a polynomial smooths \\ the corner away; \\ the endogenous grid \\ finds it exactly", font_size=18,
                   color=WHITE),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).to_edge(RIGHT, buff=0.35)
         with self.voiceover(

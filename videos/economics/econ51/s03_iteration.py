@@ -26,9 +26,9 @@ class Iteration(VoiceoverScene):
         ml = label(rf"round {ps}: \\ the policy \\ stops changing", font_size=16, color=POLICY).next_to(
             ax.ax.c2p(ps, 0.2), RIGHT, buff=0.15)
         side = VGroup(
-            label(rf"{G['vfi_iters']} rounds, \\ {1000 * G['vfi_seconds']:.0f} milliseconds", font_size=20,
+            flush(rf"{G['vfi_iters']} rounds, \\ {1000 * G['vfi_seconds']:.0f} milliseconds", font_size=20,
                   color=VFI),
-            label(r"the values crawl in \\ at the rate $\beta$; \\ the decisions \\ settle much sooner", font_size=19,
+            flush(r"the values crawl in \\ at the rate $\beta$; \\ the decisions \\ settle much sooner", font_size=19,
                   color=WHITE),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.45).to_edge(RIGHT, buff=0.35)
         with self.voiceover(
@@ -62,10 +62,10 @@ class Iteration(VoiceoverScene):
             bars.add(Rectangle(width=p1[0] - p0[0], height=p1[1] - p0[1], stroke_width=0, fill_color=HOWARD,
                                fill_opacity=0.85).move_to((p0 + p1) / 2))
         steps = VGroup(
-            label(r"1. \ evaluate: \ the value of \\ following this policy \\ forever, \ exactly", font_size=18,
+            flush(r"1. \ evaluate: \ the value of \\ following this policy \\ forever, \ exactly", font_size=18,
                   color=WHITE),
-            label(r"2. \ improve: \ one \\ Bellman step", font_size=18, color=WHITE),
-            label(r"3. \ stop when no \\ choice changes", font_size=18, color=WHITE),
+            flush(r"2. \ improve: \ one \\ Bellman step", font_size=18, color=WHITE),
+            flush(r"3. \ stop when no \\ choice changes", font_size=18, color=WHITE),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.35)
         res = VGroup(
             label(rf"{G['howard_iters']} rounds, \ {1000 * G['howard_seconds']:.0f} ms", font_size=22,
@@ -119,10 +119,10 @@ class Iteration(VoiceoverScene):
         cap = label(r"$I - \beta P_\sigma$: \ two entries a row", font_size=18, color=GREY_A).next_to(cells, DOWN,
                                                                                                     buff=0.25)
         side = VGroup(
-            label(r"$P_\sigma$: \ where the policy sends \\ each capital stock", font_size=20, color=HOWARD),
-            label(r"a sparse linear system: \\ solved in one step, \\ it replaces hundreds \\ of rounds of value "
+            flush(r"$P_\sigma$: \ where the policy sends \\ each capital stock", font_size=20, color=HOWARD),
+            flush(r"a sparse linear system: \\ solved in one step, \\ it replaces hundreds \\ of rounds of value "
                   r"iteration", font_size=20, color=WHITE),
-            label(r"Howard's method is \\ Newton's method \\ on the Bellman equation", font_size=20, color=POLICY),
+            flush(r"Howard's method is \\ Newton's method \\ on the Bellman equation", font_size=20, color=POLICY),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).move_to(RIGHT * 2.8 + DOWN * 0.8)
         with self.voiceover(
             "Why is it so much faster? <bookmark mark='a'/> Fix a policy sigma. Its value satisfies a linear "

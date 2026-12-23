@@ -22,7 +22,7 @@ class Stars(VoiceoverScene):
         q = np.linspace(0.75, 1.35, 80)
         curves = VGroup(*[path(ax, q, q ** k, c, 3.2, yr=(0, 6)) for k, c in zip(ks, cols)])
         side = VGroup(
-            label(rf"the top 1\% of talent \\ has {100 * S['talent_top1']:.1f}\% of all talent", font_size=18,
+            flush(rf"the top 1\% of talent \\ has {100 * S['talent_top1']:.1f}\% of all talent", font_size=18,
                   color=WHITE),
             *[label(rf"reach {k:g}: \ the top 1\% earn {100 * t:.1f}\% \\ of all earnings; \ the 99th \\ "
                     rf"percentile earns {r:.1f} times the median", font_size=16, color=c)
@@ -62,9 +62,9 @@ class Stars(VoiceoverScene):
         m = VGroup(dot(ax, 1980, v[k80], WAGE, 0.08), dot(ax, ys[-1], v[-1], WAGE, 0.08))
         side = VGroup(
             label(rf"1980: \ {v[k80]:.0f}; \ {ys[-1]}: \ {v[-1]:.0f}", font_size=19, color=WAGE),
-            label(r"most of the fall: \\ value added moving \\ to firms with \\ low labour shares", font_size=18,
+            flush(r"most of the fall: \\ value added moving \\ to firms with \\ low labour shares", font_size=18,
                   color=WHITE),
-            label(r"where concentration \\ rose most, \ the labour \\ share fell most", font_size=18,
+            flush(r"where concentration \\ rose most, \ the labour \\ share fell most", font_size=18,
                   color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).to_edge(RIGHT, buff=0.4)
         tag = data_tag(r"BLS via FRED; \ " + tables.ADKPV_2020.tag, corner=DR, font_size=11)

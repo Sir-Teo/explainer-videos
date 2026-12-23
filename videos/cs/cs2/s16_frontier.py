@@ -154,13 +154,13 @@ class Frontier(WatchScene):
         ls = label(r"$\sqrt{q}$: \ what can be proved", font_size=18, color=GREY_B).next_to(ax.c2p(290, np.sqrt(290)),
                                                                                          UP + LEFT, buff=0.1)
         side = VGroup(
-            label(r"the probabilistic method proves good colourings exist \\ without saying where any of them is",
+            flush(r"the probabilistic method proves good colourings exist \\ without saying where any of them is",
                   font_size=20, color=GREY_A),
-            label(r"an \textit{explicit} colouring, \ built by a rule, \\ as good as a random one: \ open since 1947",
+            flush(r"an \textit{explicit} colouring, \ built by a rule, \\ as good as a random one: \ open since 1947",
                   font_size=20, color=LIMIT),
-            label(r"Paley graphs look random: \ their cliques grow \\ like $\log q$ in every case computed, \ but the "
+            flush(r"Paley graphs look random: \ their cliques grow \\ like $\log q$ in every case computed, \ but the "
                   r"best \\ proved bound is about $\sqrt{q}$", font_size=20, color=HEAD),
-            label(r"the same question drives randomness extractors \\ and pseudorandomness \ (Parts 20, 27)",
+            flush(r"the same question drives randomness extractors \\ and pseudorandomness \ (Parts 20, 27)",
                   font_size=20, color=GREY_B),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.3)
         with self.voiceover(

@@ -129,11 +129,11 @@ class InOut(VoiceoverScene):
             y = label(str(yr), font_size=22, color=GREY_B).next_to(lo, DOWN, buff=0.15)
             bars.add(VGroup(r, t, y))
         why = VGroup(
-            label(r"in 1965 the average adult spent \\ 27 hours a week on home production; \\ in 2010, 22",
+            flush(r"in 1965 the average adult spent \\ 27 hours a week on home production; \\ in 2010, 22",
                   font_size=24, color=GREY_A),
-            label(r"as women moved into paid work, \\ part of measured growth was work \\ moving from home "
+            flush(r"as women moved into paid work, \\ part of measured growth was work \\ moving from home "
                   r"to market", font_size=24, color=E.ACCENT),
-            label(r"counted, nominal GDP growth \\ 1965--2010: \ 6.9\% $\to$ 6.7\% a year", font_size=24),
+            flush(r"counted, nominal GDP growth \\ 1965--2010: \ 6.9\% $\to$ 6.7\% a year", font_size=24),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.45).to_edge(RIGHT, buff=0.6).shift(UP * 0.2)
         tag = published_tag(r"Bridgman, Dugan, Lal, Osborne and Villones, Survey of Current Business, May 2012",
                             corner=DL, font_size=16)

@@ -126,7 +126,7 @@ class Alu(WatchScene):
         checks = VGroup(
             label(rf"8-bit ALU: \ all {fmt(d['exhaustive8'])} cases \ ($2^8 \times 2^8 \times 10$ ops) \ $\checkmark$",
                   font_size=28, color=YES),
-            label(r"32-bit ALU: \ 20{,}000 random and worst-case inputs, \\ against the semantics of Pebble's emulator "
+            flush(r"32-bit ALU: \ 20{,}000 random and worst-case inputs, \\ against the semantics of Pebble's emulator "
                   r"\ $\checkmark$", font_size=28, color=YES),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).move_to(UP * 1.6)
         hdr = VGroup(*[label(t, font_size=24, color=GREY_B) for t in (r"32-bit ALU with", r"gates", r"as NANDs",

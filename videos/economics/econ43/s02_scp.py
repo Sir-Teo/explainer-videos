@@ -67,11 +67,11 @@ class SCP(VoiceoverScene):
         fit = np.polyfit(hhi, pcm, 1)
         ln = seg(ax, 1700, np.polyval(fit, 1700), 6800, np.polyval(fit, 6800), LOSS, 3.0)
         side = VGroup(
-            label(rf"{T['n_ind']} industries: \\ the same demand, \\ {T['n_firms']} firms each, \\ all playing "
+            flush(rf"{T['n_ind']} industries: \\ the same demand, \\ {T['n_firms']} firms each, \\ all playing "
                   r"Cournot", font_size=18, color=WHITE),
-            label(r"they differ only in \\ how unequal their \\ firms' costs are", font_size=18, color=GREY_A),
+            flush(r"they differ only in \\ how unequal their \\ firms' costs are", font_size=18, color=GREY_A),
             label(rf"correlation: \ {S['corr']:.2f}", font_size=20, color=LOSS),
-            label(r"conduct is identical: \\ no industry colludes", font_size=19, color=E.ACCENT),
+            flush(r"conduct is identical: \\ no industry colludes", font_size=19, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.35)
         tag = island_tag(corner=DR, font_size=14)
         with self.voiceover(
@@ -106,10 +106,10 @@ class SCP(VoiceoverScene):
                    xfmt=lambda v: f"{100 * v:.0f}\\%", yfmt=lambda v: f"{100 * v:.0f}\\%", font_size=14)
         pts = VGroup(*[dot(ax, x, y, DEMAND, 0.04) for x, y in zip(sh, mg) if -0.1 <= y <= 0.8])
         side = VGroup(
-            label(r"inside each industry: \\ the larger firms are \\ the low-cost firms", font_size=18,
+            flush(r"inside each industry: \\ the larger firms are \\ the low-cost firms", font_size=18,
                   color=DEMAND),
             label(rf"correlation: \ {S['within_corr']:.2f}", font_size=20, color=WHITE),
-            label(r"Demsetz's test: \\ do the small firms \\ in concentrated \\ industries earn more \\ too?",
+            flush(r"Demsetz's test: \\ do the small firms \\ in concentrated \\ industries earn more \\ too?",
                   font_size=18, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.35)
         tag = island_tag(corner=DR, font_size=14)

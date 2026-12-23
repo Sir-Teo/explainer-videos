@@ -121,10 +121,10 @@ class Expectations(VoiceoverScene):
         gd = VGroup(*[dot(ax, x, y_, PROJ, 0.07) for x, y_ in zip(gx, gy)])
         md = VGroup(*[dot(ax, x, y_, VFI, 0.07) for x, y_ in zip(mx, my)])
         side = VGroup(
-            label(r"the average of $e^{\varepsilon/2}$, \\ $\varepsilon$ standard normal", font_size=18, color=WHITE),
-            label(r"blue: \ Monte Carlo, \\ error falls like $1/\sqrt{n}$", font_size=18, color=VFI),
-            label(r"pink: \ Gauss--Hermite \\ quadrature", font_size=18, color=PROJ),
-            label(rf"7 nodes: \ error $10^{{{np.log10(Q['gh'][4]):.0f}}}$; \\ 100,000 draws: \ "
+            flush(r"the average of $e^{\varepsilon/2}$, \\ $\varepsilon$ standard normal", font_size=18, color=WHITE),
+            flush(r"blue: \ Monte Carlo, \\ error falls like $1/\sqrt{n}$", font_size=18, color=VFI),
+            flush(r"pink: \ Gauss--Hermite \\ quadrature", font_size=18, color=PROJ),
+            flush(rf"7 nodes: \ error $10^{{{np.log10(Q['gh'][4]):.0f}}}$; \\ 100,000 draws: \ "
                   rf"$10^{{{np.log10(Q['mc'][-1]):.1f}}}$".replace("100,000", "100{,}000"), font_size=18,
                   color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.35)

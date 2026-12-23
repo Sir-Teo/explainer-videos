@@ -37,13 +37,13 @@ class Congestion(VoiceoverScene):
         star = seg(ax, b["t_star"], 0, b["t_star"], 42, color=GREY_B, width=1.5, dashed=True)
         sl = label(r"start of work", font_size=14, color=GREY_B).next_to(a.c2p(b["t_star"], 42), RIGHT, buff=0.08)
         side = VGroup(
-            label(rf"{b['N']:,.0f} commuters, \ one causeway \\ that carries {b['s']:,.0f} an hour", font_size=20),
-            label(r"each wants to arrive at 9:00; \\ early is costly, \ late costlier, \\ queueing costliest", font_size=20),
-            label(rf"in equilibrium the queue grows \\ to {b['max_wait_min']:.0f} minutes for the 9:00 arrival", font_size=20,
+            flush(rf"{b['N']:,.0f} commuters, \ one causeway \\ that carries {b['s']:,.0f} an hour", font_size=20),
+            flush(r"each wants to arrive at 9:00; \\ early is costly, \ late costlier, \\ queueing costliest", font_size=20),
+            flush(rf"in equilibrium the queue grows \\ to {b['max_wait_min']:.0f} minutes for the 9:00 arrival", font_size=20,
                   color=ROAD),
-            label(r"every commuter ends up equally badly off: \\ less queue means more time early or late",
+            flush(r"every commuter ends up equally badly off: \\ less queue means more time early or late",
                   font_size=20, color=GREY_A),
-            label(r"each driver who joins slows everyone behind: \\ a spillover nobody pays for", font_size=20,
+            flush(r"each driver who joins slows everyone behind: \\ a spillover nobody pays for", font_size=20,
                   color=SOCIAL),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.28).to_edge(RIGHT, buff=0.3)
         tag = published_tag(r"Vickrey, AER 59(2) (1969); \ Arnott, de Palma and Lindsey (1990); \ the curve: \ Agora",
@@ -78,12 +78,12 @@ class Congestion(VoiceoverScene):
                    yfmt=lambda v: f"{v:.0f}")
         c = path(ax, t, toll, color=TOLLC, width=3.5, smooth=False)
         side = VGroup(
-            label(r"Vickrey's answer: \ a toll that rises \\ and falls with the queue it replaces", font_size=20,
+            flush(r"Vickrey's answer: \ a toll that rises \\ and falls with the queue it replaces", font_size=20,
                   color=TOLLC),
-            label(r"the same people cross at the same times, \\ at the causeway's full capacity", font_size=20),
-            label(r"but nobody queues: \ the time wasted \\ becomes money paid to the town", font_size=20,
+            flush(r"the same people cross at the same times, \\ at the causeway's full capacity", font_size=20),
+            flush(r"but nobody queues: \ the time wasted \\ becomes money paid to the town", font_size=20,
                   color=TOLLC),
-            label(rf"the cost of the rush hour to the island \\ is cut in half: \ {b['total_cost']:,.0f} shells' worth "
+            flush(rf"the cost of the rush hour to the island \\ is cut in half: \ {b['total_cost']:,.0f} shells' worth "
                   rf"\\ to {b['schedule_cost']:,.0f}", font_size=20, color=E.ACCENT),
             label(r"and the toll's revenue can be handed back", font_size=20, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.28).to_edge(RIGHT, buff=0.3)

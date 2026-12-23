@@ -22,12 +22,12 @@ class Zero(VoiceoverScene):
         ea = path(ax, Z["ecb_t"], Z["ecb"], COUNTRY["EA"], 3, smooth=False)
         side = VGroup(
             label(r"red: \ Japan's overnight call rate", font_size=18, color=COUNTRY["JP"]),
-            label(rf"at or below 0.1\% for {Z['jp_low_months'] // 12} years \\ of the last {2026 - 1999}", font_size=18,
+            flush(rf"at or below 0.1\% for {Z['jp_low_months'] // 12} years \\ of the last {2026 - 1999}", font_size=18,
                   color=COUNTRY["JP"]),
-            label(r"pink: \ the Fed's target \\ (the top of its range from 2008)", font_size=18, color=COUNTRY["US"]),
-            label(rf"at zero for {Z['us_zero_months']} months: \\ 2008--15 and 2020--22", font_size=18,
+            flush(r"pink: \ the Fed's target \\ (the top of its range from 2008)", font_size=18, color=COUNTRY["US"]),
+            flush(rf"at zero for {Z['us_zero_months']} months: \\ 2008--15 and 2020--22", font_size=18,
                   color=COUNTRY["US"]),
-            label(rf"purple: \ the ECB's deposit rate, \\ below zero for {Z['ecb_negative_months']} months",
+            flush(rf"purple: \ the ECB's deposit rate, \\ below zero for {Z['ecb_negative_months']} months",
                   font_size=18,
                   color=COUNTRY["EA"]),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.3)

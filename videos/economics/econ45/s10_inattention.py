@@ -37,12 +37,12 @@ class Inattention(VoiceoverScene):
                     label(rf"the printer's cost, \${cost:.0f}", font_size=15, color=GREY_B).next_to(
                         ax.ax.c2p(3, cost), RIGHT, buff=0.1))
         side = VGroup(
-            label(rf"{100 * S['alpha']:.0f}\% of buyers do not \\ think about the ink", font_size=19, color=LOSS),
-            label(rf"competition prices \\ the printer at \${S['base_price']:.2f}, \\ below its cost", font_size=19,
+            flush(rf"{100 * S['alpha']:.0f}\% of buyers do not \\ think about the ink", font_size=19, color=LOSS),
+            flush(rf"competition prices \\ the printer at \${S['base_price']:.2f}, \\ below its cost", font_size=19,
                   color=PLAN),
-            label(rf"myopes pay \${S['myope_pays']:.2f} in all; \\ sophisticates \${S['soph_pays']:.2f}", font_size=19,
+            flush(rf"myopes pay \${S['myope_pays']:.2f} in all; \\ sophisticates \${S['soph_pays']:.2f}", font_size=19,
                   color=WHITE),
-            label(r"the myopes subsidize \\ the sophisticates", font_size=19, color=E.ACCENT),
+            flush(r"the myopes subsidize \\ the sophisticates", font_size=19, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.35)
         tag = published_tag(tables.INATTENTION_45.tag + r"; \ the Island", corner=DR, font_size=11)
         with self.voiceover(
@@ -115,10 +115,10 @@ class Inattention(VoiceoverScene):
         eq = MathTex(r"\hat m = L + (1-\theta)(m - L), \quad \hat\theta = \frac{\text{jump}}{\text{jump} + "
                      r"\text{slope}\times 10{,}000}", font_size=28, color=THEORY).to_edge(UP, buff=0.4)
         side = VGroup(
-            label(r"each dot: \ the average \\ price in a 500-mile bin", font_size=18, color=BUY),
-            label(rf"a jump of \${C['jump']:.0f} \\ at every 10,000", font_size=18, color=LOSS),
+            flush(r"each dot: \ the average \\ price in a 500-mile bin", font_size=18, color=BUY),
+            flush(rf"a jump of \${C['jump']:.0f} \\ at every 10,000", font_size=18, color=LOSS),
             label(rf"$\hat\theta$ = {C['theta_hat']:.2f} \ (planted {C['theta']:.1f})", font_size=19, color=E.ACCENT),
-            label(r"Lacetera, \ Pope and \\ Sydnor: \ steps of about \\ \$150--200 in 22 million \\ auction sales",
+            flush(r"Lacetera, \ Pope and \\ Sydnor: \ steps of about \\ \$150--200 in 22 million \\ auction sales",
                   font_size=17, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.33).to_edge(RIGHT, buff=0.35)
         tag = published_tag(tables.INATTENTION_45.tag + r"; \ the Island", corner=DR, font_size=11)

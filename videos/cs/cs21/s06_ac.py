@@ -31,11 +31,11 @@ class AhoCorasick(WatchScene):
         nodes, edges, fails, outs = _trie(d)
         side = VGroup(
             label(r"follow the trie while characters match", font_size=20, color=DATA),
-            label(r"on a mismatch, \ follow the \textbf{failure link}: \\ the longest proper suffix still in the "
+            flush(r"on a mismatch, \ follow the \textbf{failure link}: \\ the longest proper suffix still in the "
                   r"trie", font_size=20, color=HEAD),
-            label(r"each state lists every pattern ending there: \\ at \texttt{she}, \ \texttt{he} too", font_size=20,
+            flush(r"each state lists every pattern ending there: \\ at \texttt{she}, \ \texttt{he} too", font_size=20,
                   color=YES),
-            label(r"KMP's failure function, \\ generalized from a line to a tree", font_size=20, color=GREY_A),
+            flush(r"KMP's failure function, \\ generalized from a line to a tree", font_size=20, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3)
         side.move_to([4.4, -1.8, 0])
         if side.get_right()[0] > 6.9:
@@ -66,16 +66,16 @@ class AhoCorasick(WatchScene):
     def build(self):
         head = label(r"Building the failure links, \ level by level", font_size=34).to_edge(UP, buff=0.35)
         lines = VGroup(
-            label(r"breadth-first from the root: \\ each link points to a shallower state, \ already done",
+            flush(r"breadth-first from the root: \\ each link points to a shallower state, \ already done",
                   font_size=21, color=WHITE),
-            label(r"child $t$ of $s$ by character $c$: \\ follow $s$'s links until a state has a $c$-child",
+            flush(r"child $t$ of $s$ by character $c$: \\ follow $s$'s links until a state has a $c$-child",
                   font_size=21, color=HEAD),
             MathTex(r"\mathrm{fail}(t) = \mathrm{goto}\big(\mathrm{fail}^{(k)}(s),\ c\big)", font_size=34, color=LAM),
-            label(r"\texttt{she}: \ \texttt{sh} links to \texttt{h}, \ and \texttt{h} has an \texttt{e}-child: \\ "
+            flush(r"\texttt{she}: \ \texttt{sh} links to \texttt{h}, \ and \texttt{h} has an \texttt{e}-child: \\ "
                   r"$\mathrm{fail}(\texttt{she}) = \texttt{he}$", font_size=21, color=YES),
-            label(r"outputs are inherited along the link: \\ $\mathrm{out}(t) \mathrel{{+}{=}} \mathrm{out}(\mathrm{fail}(t))$",
+            flush(r"outputs are inherited along the link: \\ $\mathrm{out}(t) \mathrel{{+}{=}} \mathrm{out}(\mathrm{fail}(t))$",
                   font_size=21, color=WHITE),
-            label('teaching implementation: \\ sparse fallback walks \\\\ and copied output lists; \\ account for both', font_size=21,
+            flush('teaching implementation: \\ sparse fallback walks \\\\ and copied output lists; \\ account for both', font_size=21,
                   color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3)
         lines.width = min(lines.width, 6.4)

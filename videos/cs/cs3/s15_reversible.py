@@ -97,12 +97,12 @@ class Reversible(WatchScene):
         fred = symbol("fredkin", -1.4)
         tof_l = note(r"Toffoli (1980)", font_size=20).next_to(tof, UP, buff=0.1)
         fred_l = note(r"Fredkin: \ swap $b$ and $c$ when $a = 1$", font_size=20).next_to(fred, UP, buff=0.1)
-        txt = VGroup(label(r"a permutation of the 8 states: \\ nothing is lost, \ run it twice to undo it", font_size=26,
+        txt = VGroup(flush(r"a permutation of the 8 states: \\ nothing is lost, \ run it twice to undo it", font_size=26,
                            color=GREY_A),
                      label(r"set $c = 1$: \ the third output is $\overline{ab}$ \ $=$ \ NAND", font_size=26, color=YES),
-                     label(r"so reversible gates can compute anything, \\ if you keep the extra outputs \ (Bennett, 1973)",
+                     flush(r"so reversible gates can compute anything, \\ if you keep the extra outputs \ (Bennett, 1973)",
                            font_size=26, color=HEAD),
-                     label(r"Fredkin's gate conserves the number of 1s: \\ billiard balls in a maze \ "
+                     flush(r"Fredkin's gate conserves the number of 1s: \\ billiard balls in a maze \ "
                            r"(Fredkin and Toffoli, 1982)", font_size=24, color=GREY_B)).arrange(
             DOWN, aligned_edge=LEFT, buff=0.4).move_to(RIGHT * 0.1 + DOWN * 0.4, aligned_edge=LEFT)
         with self.voiceover(

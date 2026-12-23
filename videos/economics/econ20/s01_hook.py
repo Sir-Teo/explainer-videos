@@ -75,9 +75,9 @@ class Hook(VoiceoverScene):
         line = path(ax, h["inv_years"], h["inv"], color=SAVE, width=4, smooth=False)
         rows = VGroup(
             label(r"two halves, \ two systems", font_size=28, color=E.ACCENT),
-            label(r"the north: \ central planning \\ on the Soviet model", font_size=22, color=NORTH),
-            label(r"the south: \ markets, \ exports, \\ and a state that pushed saving", font_size=22, color=SOUTH),
-            label(rf"investment: \ {pc(h['inv_1960'], 0)} of GDP in 1960, \\ {pc(h['inv_1990'], 0)} by 1990",
+            flush(r"the north: \ central planning \\ on the Soviet model", font_size=22, color=NORTH),
+            flush(r"the south: \ markets, \ exports, \\ and a state that pushed saving", font_size=22, color=SOUTH),
+            flush(rf"investment: \ {pc(h['inv_1960'], 0)} of GDP in 1960, \\ {pc(h['inv_1990'], 0)} by 1990",
                   font_size=22, color=SAVE),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).to_edge(LEFT, buff=0.6).shift(DOWN * 0.2)
         src = data_tag(r"Penn World Table 11.0 \ (csh\_i, \ at current PPPs)", corner=DR, font_size=12)

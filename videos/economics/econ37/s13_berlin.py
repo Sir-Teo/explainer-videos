@@ -100,9 +100,9 @@ class Berlin(VoiceoverScene):
             label(rf"division: \ near the Wall {100 * div[k_near]:+.0f}\%", font_size=19, color=RENT),
             label(r"reunification: \ the reverse", font_size=19, color=GAIN),
             label(r"Ahlfeldt et al.:", font_size=19, color=E.ACCENT),
-            label(rf"productivity rises {R['lambda']:.2f} \\ per log point of nearby \\ employment, \ fading "
+            flush(rf"productivity rises {R['lambda']:.2f} \\ per log point of nearby \\ employment, \ fading "
                   rf"fast \\ with distance \ ($\delta$ = {R['delta']:.2f})", font_size=17, color=WHITE),
-            label(rf"residents value \\ nearby residents too \\ ({R['eta']:.2f})", font_size=17, color=WHITE),
+            flush(rf"residents value \\ nearby residents too \\ ({R['eta']:.2f})", font_size=17, color=WHITE),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.28).to_edge(RIGHT, buff=0.4)
         tag = published_tag(tables.ARSW_2015.tag + r"; \ the line city", corner=DR, font_size=12)
         with self.voiceover(

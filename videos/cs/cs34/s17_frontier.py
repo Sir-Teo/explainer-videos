@@ -36,12 +36,12 @@ class Frontier(WatchScene):
         r10 = rows[-1]
         notes = VGroup(
             label(r"the same bits per key at every level", font_size=19, color=NO),
-            label(r"Monkey \ (Dayan, Athanassoulis and Idreos, 2017): \\ more bits for the small levels, \ "
+            flush(r"Monkey \ (Dayan, Athanassoulis and Idreos, 2017): \\ more bits for the small levels, \ "
                   r"false-positive \\ rates proportional to level size", font_size=19, color=YES),
-            label(rf"at 10 bits a key: \ {r10['uniform']:.3f} against {r10['monkey']:.3f}, \\ "
+            flush(rf"at 10 bits a key: \ {r10['uniform']:.3f} against {r10['monkey']:.3f}, \\ "
                   rf"${r10['uniform'] / r10['monkey']:.1f}\times$ fewer, \ for no extra memory", font_size=19,
                   color=WHITE),
-            label(r"Dostoevsky \ (2018), \ lazy leveling, \ and tuning \\ for a changing workload: \ open", font_size=19,
+            flush(r"Dostoevsky \ (2018), \ lazy leveling, \ and tuning \\ for a changing workload: \ open", font_size=19,
                   color=HEAD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.25).move_to([4.2, 0.0, 0])
         foot = label(rf"a leveled tree of {d['levels']} levels, \ ratio {d['ratio']}: \ the analytic model of the paper",

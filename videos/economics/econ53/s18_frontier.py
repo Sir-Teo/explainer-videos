@@ -30,11 +30,11 @@ class Frontier(VoiceoverScene):
         p_safe = Pr["prior"] * (1 - 0.55) / (0.55 * (1 - Pr["prior"]))
         safe = Pr["prior"] + (1 - Pr["prior"]) * p_safe
         side = VGroup(
-            label(r"designed for a judge \\ who convicts at 0.5", font_size=19, color=SENDER),
-            label(r"a judge who needs 0.55 \\ ignores the flag: \ 0 convicted", font_size=19, color=ERR),
-            label(rf"aim at 0.55 instead: \\ {100 * safe:.0f}\% for sure, \ whichever \\ of the judges it is",
+            flush(r"designed for a judge \\ who convicts at 0.5", font_size=19, color=SENDER),
+            flush(r"a judge who needs 0.55 \\ ignores the flag: \ 0 convicted", font_size=19, color=ERR),
+            flush(rf"aim at 0.55 instead: \\ {100 * safe:.0f}\% for sure, \ whichever \\ of the judges it is",
                   font_size=19, color=GAIN),
-            label(r"robust design gives up a \\ little to lose nothing badly", font_size=20, color=E.ACCENT),
+            flush(r"robust design gives up a \\ little to lose nothing badly", font_size=20, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.35)
         tag = published_tag(r"Bergemann and Morris, \ Econometrica 73(6) (2005): \ robust mechanism design",
                             corner=DR, font_size=12)

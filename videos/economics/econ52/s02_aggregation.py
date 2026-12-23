@@ -114,9 +114,9 @@ class Aggregation(VoiceoverScene):
         side = VGroup(
             label(r"orange: \ the lowest wage", font_size=19, color=POOR),
             label(r"blue: \ the highest wage", font_size=19, color=RICH),
-            label(rf"on average: \ {100 * A['mean_mpc']:.0f}\% \\ a representative \\ household: \ about "
+            flush(rf"on average: \ {100 * A['mean_mpc']:.0f}\% \\ a representative \\ household: \ about "
                   rf"{100 * A['rho_time']:.0f}\%", font_size=19, color=WHITE),
-            label(r"the slopes differ, \\ so Gorman fails", font_size=21, color=ERR),
+            flush(r"the slopes differ, \\ so Gorman fails", font_size=21, color=ERR),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.4)
         tag = island_tag(r"this part's Aiyagari economy \ (computed)", corner=DR, font_size=12)
         with self.voiceover(

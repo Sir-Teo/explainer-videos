@@ -40,15 +40,15 @@ class Online(WatchScene):
                       label(r"buy on a random day \ (expected)", font_size=18, color=LAM)).arrange(
             DOWN, aligned_edge=LEFT, buff=0.1).next_to(ax, UP, buff=0.4).align_to(ax, LEFT)
         side = VGroup(
-            label(rf"renting costs 1 a day; \ buying costs $B = {B}$; \\ you don't know how long the snow lasts",
+            flush(rf"renting costs 1 a day; \ buying costs $B = {B}$; \\ you don't know how long the snow lasts",
                   font_size=21, color=WHITE),
-            label(r"\textbf{competitive ratio}: \ the worst case of \\ your cost $/$ the clairvoyant's cost", font_size=21,
+            flush(r"\textbf{competitive ratio}: \ the worst case of \\ your cost $/$ the clairvoyant's cost", font_size=21,
                   color=HEAD),
-            label(r"break-even: \ rent $B - 1$ days, \ then buy: \\ never more than $2 - 1/B$ times the best", font_size=21,
+            flush(r"break-even: \ rent $B - 1$ days, \ then buy: \\ never more than $2 - 1/B$ times the best", font_size=21,
                   color=NO),
-            label('no deterministic rule improves this ratio: \\\\ end the season on its purchase day',
+            flush('no deterministic rule improves this ratio: \\\\ end the season on its purchase day',
                   font_size=21, color=GREY_A),
-            label(rf"discrete $B=10$: \ ratio {o['discrete_ratio']:.3f}; \\ continuous/large-$B$ limit $e/(e-1)\approx{o['e_ratio']:.3f}$; \\ season fixed before the random draw",
+            flush(rf"discrete $B=10$: \ ratio {o['discrete_ratio']:.3f}; \\ continuous/large-$B$ limit $e/(e-1)\approx{o['e_ratio']:.3f}$; \\ season fixed before the random draw",
                   font_size=21, color=LAM),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.35)
         if side.width > 5.6:

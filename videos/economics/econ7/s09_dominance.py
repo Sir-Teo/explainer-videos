@@ -47,13 +47,13 @@ class Dominance(VoiceoverScene):
             DOWN, aligned_edge=LEFT, buff=0.1).move_to(ax.ax.c2p(13.0, 0.62), aligned_edge=UR)
         side = VGroup(
             label(r"first-order dominance:", font_size=27, color=SAFE),
-            label(r"the better net's CDF is nowhere above the old one's: \\ for every catch $c$, \ it is at least "
+            flush(r"the better net's CDF is nowhere above the old one's: \\ for every catch $c$, \ it is at least "
                   r"as likely \\ to bring more than $c$", font_size=23),
             MathTex(r"F_{\text{better}}(c) \;\le\; F_{\text{old}}(c) \quad \text{for all } c", font_size=34,
                     color=SAFE),
-            label(r"then everyone who prefers more fish to fewer \\ prefers the better net, \ whatever their "
+            flush(r"then everyone who prefers more fish to fewer \\ prefers the better net, \ whatever their "
                   r"utility", font_size=23, color=E.ACCENT),
-            label(r"not the same as a higher mean: \\ a higher mean is necessary, \ not enough", font_size=22,
+            flush(r"not the same as a higher mean: \\ a higher mean is necessary, \ not enough", font_size=22,
                   color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.4)
         tag = island_tag(corner=DR, font_size=15)
@@ -93,16 +93,16 @@ class Dominance(VoiceoverScene):
             DOWN, aligned_edge=LEFT, buff=0.1).move_to(ax.ax.c2p(13.0, 0.62), aligned_edge=UR)
         ce = d["ce"]
         side = VGroup(
-            label(r"the wide net: \ the same mean, 6 fish, \\ spread further: \ 0 or 12 on the edges", font_size=23,
+            flush(r"the wide net: \ the same mean, 6 fish, \\ spread further: \ 0 or 12 on the edges", font_size=23,
                   color=RISKY),
             label(r"a mean-preserving spread \ (Rothschild and Stiglitz, 1970)", font_size=23, color=GREY_A),
-            label(r"second-order dominance: \ the area under \\ the old net's CDF is nowhere larger", font_size=24,
+            flush(r"second-order dominance: \ the area under \\ the old net's CDF is nowhere larger", font_size=24,
                   color=LATER),
             label(r"then everyone who dislikes risk prefers the old net", font_size=23, color=E.ACCENT),
-            label(rf"certainty equivalents, \ $\gamma$ = 0.5, 2, 5: \\ old {ce['old']['0.5']:.2f}, "
+            flush(rf"certainty equivalents, \ $\gamma$ = 0.5, 2, 5: \\ old {ce['old']['0.5']:.2f}, "
                   rf"{ce['old']['2']:.2f}, {ce['old']['5']:.2f}; \ wide {ce['spread']['0.5']:.2f}, "
                   rf"{ce['spread']['2']:.2f}, {ce['spread']['5']:.2f}", font_size=21),
-            label(r"``riskier'' made precise: \ the same mean, \\ and every risk averter likes it less", font_size=22,
+            flush(r"``riskier'' made precise: \ the same mean, \\ and every risk averter likes it less", font_size=22,
                   color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.26).to_edge(RIGHT, buff=0.35)
         tag = island_tag(corner=DR, font_size=15)

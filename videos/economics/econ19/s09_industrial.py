@@ -28,7 +28,7 @@ class Industrial(VoiceoverScene):
                                 ax.ax.c2p(k, 0), DOWN, buff=0.12)))
         rows = VGroup(
             label(r"1700--1830: \ a fifth to a third of a percent a year", font_size=21, color=WAGE),
-            label(r"Crafts and Harley: \ a revolution in cotton and iron, \\ not yet in the whole economy",
+            flush(r"Crafts and Harley: \ a revolution in cotton and iron, \\ not yet in the whole economy",
                   font_size=21),
             label(r"farms and services, \ most of the jobs, \ changed slowly", font_size=21, color=GREY_A),
             label(r"steam added little to growth until after 1830 \ (Crafts)", font_size=21, color=TECH),
@@ -77,11 +77,11 @@ class Industrial(VoiceoverScene):
         lw = label(r"real wages", font_size=19, color=WAGE).next_to(ax.ax.c2p(1850, ind["wage_index"][-1]), RIGHT,
                                                                     buff=0.1)
         rows = VGroup(
-            label(rf"1780--1840: \\ output per head $+{ind['gdppc_1840'] - 100:.0f}\%$, \\ real wages "
+            flush(rf"1780--1840: \\ output per head $+{ind['gdppc_1840'] - 100:.0f}\%$, \\ real wages "
                   rf"$+{ind['wage_1840'] - 100:.0f}\%$", font_size=21, color=WHITE),
-            label(r"Friedrich Engels, \ 1845: \\ \emph{The Condition of the Working Class in England}", font_size=20,
+            flush(r"Friedrich Engels, \ 1845: \\ \emph{The Condition of the Working Class in England}", font_size=20,
                   color=GREY_A),
-            label(r"the gain went to profits, \\ reinvested in machines \\ (Allen: \ Engels's pause)", font_size=21,
+            flush(r"the gain went to profits, \\ reinvested in machines \\ (Allen: \ Engels's pause)", font_size=21,
                   color=TECH),
             label(r"after 1840, \ wages begin to catch up", font_size=21, color=WAGE),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35)

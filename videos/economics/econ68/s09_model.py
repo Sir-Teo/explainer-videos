@@ -58,8 +58,8 @@ class Model(VoiceoverScene):
         l15 = label(rf"\$15: \ {100 * (np.exp(M['at15']['lnV']) - 1):.1f}\%".replace("-", "{-}"), font_size=16,
                     color=TOLL).next_to(d15, UR, buff=0.08)
         side = VGroup(
-            label(r"the curve passes through the observed \\ point by construction", font_size=17, color=GREY_A),
-            label(r"beyond it, \ the model speaks, \\ not the data", font_size=17, color=TOLL),
+            flush(r"the curve passes through the observed \\ point by construction", font_size=17, color=GREY_A),
+            flush(r"beyond it, \ the model speaks, \\ not the data", font_size=17, color=TOLL),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).next_to(ax.ax, RIGHT, buff=0.5)
         if side.get_right()[0] > 6.9:
             side.scale_to_fit_width(6.9 - side.get_left()[0])

@@ -25,17 +25,17 @@ class Frontier(VoiceoverScene):
                           font_size=24, pic="tv").to_edge(UP, buff=0.4)
         left = VGroup(
             label(r"the reverse auction", font_size=28, color=FIRST),
-            label(r"a falling clock: \ each station \\ stays, \ or sells its channel", font_size=23, color=GREY_A),
-            label(r"a computer checks, \ at every step, \\ that the stations left can be \\ repacked into fewer "
+            flush(r"a falling clock: \ each station \\ stays, \ or sells its channel", font_size=23, color=GREY_A),
+            flush(r"a computer checks, \ at every step, \\ that the stations left can be \\ repacked into fewer "
                   r"channels", font_size=23, color=GREY_A),
-            label(rf"\${f['reverse_bn']:.2f} billion \\ to {f['stations']} stations", font_size=28, color=FIRST),
+            flush(rf"\${f['reverse_bn']:.2f} billion \\ to {f['stations']} stations", font_size=28, color=FIRST),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.18)
         right = VGroup(
             label(r"the forward auction", font_size=28, color=SECOND),
-            label(r"a rising clock: \\ phone companies bid \\ for the freed spectrum", font_size=23, color=GREY_A),
-            label(r"if the sale didn't cover the purchase, \\ try again, \ clearing less",
+            flush(r"a rising clock: \\ phone companies bid \\ for the freed spectrum", font_size=23, color=GREY_A),
+            flush(r"if the sale didn't cover the purchase, \\ try again, \ clearing less",
                   font_size=23, color=GREY_A),
-            label(rf"\${f['forward_bn']:.1f} billion; \\ {f['mhz']} MHz cleared", font_size=28, color=SECOND),
+            flush(rf"\${f['forward_bn']:.1f} billion; \\ {f['mhz']} MHz cleared", font_size=28, color=SECOND),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.18)
         VGroup(left, right).arrange(RIGHT, buff=1.4, aligned_edge=UP).next_to(hc, DOWN, buff=0.45)
         foot = label(r"Milgrom and Segal: \ a falling clock is ``obviously strategy-proof'': \ stay while the price "

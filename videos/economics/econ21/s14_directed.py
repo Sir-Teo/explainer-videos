@@ -77,9 +77,9 @@ class Directed(VoiceoverScene):
                   color=SKILL),
             label(rf"technology responds, \ $\sigma = 3$: \ slope ${hi['long_slope']:+.1f}$", font_size=19,
                   color=E.ACCENT),
-            label(r"estimates of $\sigma$ for college \\ and non-college work: \ about 1.4 \\ (Katz and Murphy)",
+            flush(r"estimates of $\sigma$ for college \\ and non-college work: \ about 1.4 \\ (Katz and Murphy)",
                   font_size=19, color=HOLD),
-            label(r"so the simple model needs help: \\ the bias builds on itself over time", font_size=19,
+            flush(r"so the simple model needs help: \\ the bias builds on itself over time", font_size=19,
                   color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.3)
         tag = agora_tag(corner=DR, font_size=14)

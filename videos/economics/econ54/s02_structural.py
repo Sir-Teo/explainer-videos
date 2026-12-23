@@ -68,11 +68,11 @@ class Structural(VoiceoverScene):
         ch = H["charge"]
         cl = vline(ax, ch, -0.4, 0.6, ERR, 1.6)
         side = VGroup(
-            label(r"blue: \ twelve years of fuel prices, \\ and the share who drove", font_size=18, color=DATA),
+            flush(r"blue: \ twelve years of fuel prices, \\ and the share who drove", font_size=18, color=DATA),
             label(r"grey: \ a straight line through them", font_size=18, color=GRID),
-            label(rf"an \${ch:.0f} charge per trip: \\ the line says "
+            flush(rf"an \${ch:.0f} charge per trip: \\ the line says "
                   rf"{100 * H['charge_line']:.0f}\%".replace("-", "{-}"), font_size=19, color=ERR),
-            label(rf"gold: \ the logit from Chapter 2: \ {100 * H['charge_logit']:.1f}\% \\ white: \ the truth: \ "
+            flush(rf"gold: \ the logit from Chapter 2: \ {100 * H['charge_logit']:.1f}\% \\ white: \ the truth: \ "
                   rf"{100 * H['charge_truth']:.1f}\%", font_size=19, color=EST),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.3)
         tag = island_tag(r"simulated: \ the Island's 3,000 commuters", corner=DR, font_size=13)

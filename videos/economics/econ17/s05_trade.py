@@ -29,14 +29,14 @@ class Trade(VoiceoverScene):
         diag = DashedLine(a.c2p(0, 0), a.c2p(1, 1), color=GREY_B, stroke_width=2)
         ex, sh = t["exact"], t["share"]
         side = VGroup(
-            label(r"values and costs: \ uniform from 0 to 1, \\ each known only to its owner", font_size=20,
+            flush(r"values and costs: \ uniform from 0 to 1, \\ each known only to its owner", font_size=20,
                   color=GREY_A),
             label(rf"every trade with $v > c$: \ gains {ex['efficient']:.3f} \ (1/6)", font_size=22, color=STABLE),
             label(rf"a posted price of $\tfrac12$: \ {ex['posted']:.3f} \ ({sh['posted'] * 100:.0f}\%)", font_size=22,
                   color=MONEY),
-            label(rf"the double auction: \ trade if $v \ge c + \tfrac14$: \\ {ex['double']:.4f} \ "
+            flush(rf"the double auction: \ trade if $v \ge c + \tfrac14$: \\ {ex['double']:.4f} \ "
                   rf"({sh['double'] * 100:.0f}\%)", font_size=22, color=HELD),
-            label(r"no voluntary rule that pays for itself, \\ with truthful reports, \ does better", font_size=22,
+            flush(r"no voluntary rule that pays for itself, \\ with truthful reports, \ does better", font_size=22,
                   color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.35)
         tag = agora_tag(corner=DR, font_size=15)

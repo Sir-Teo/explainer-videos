@@ -59,7 +59,7 @@ class Shading(VoiceoverScene):
             label(r"two bidders: \ bid half your value", font_size=22, color=ALLPAY),
             label(r"four: \ three quarters", font_size=22, color=PRICE),
             label(r"ten: \ nine tenths", font_size=22, color=SECOND),
-            label(r"more rivals, \ less shading: \\ competition does the seller's work", font_size=22,
+            flush(r"more rivals, \ less shading: \\ competition does the seller's work", font_size=22,
                   color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.5)
         tag = agora_tag(corner=DR, font_size=15)

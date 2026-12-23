@@ -76,12 +76,12 @@ class Validate(VoiceoverScene):
                        label(r"the label matters too", font_size=19, color=ERR).next_to(ax.ax.c2p(2, 0), DOWN,
                                                                                         buff=0.25))
         side = VGroup(
-            label(rf"{Sc['villages']} villages, \ {Sc['per']} children each; \\ half get a subsidy worth "
+            flush(rf"{Sc['villages']} villages, \ {Sc['per']} children each; \\ half get a subsidy worth "
                   rf"{Sc['subsidy']:.0f}", font_size=18, color=WHITE),
-            label(r"purple: \ the model's prediction, \\ from the control villages", font_size=18, color=MODEL),
-            label(r"the experiment: \ treated \\ minus control", font_size=18, color=GAIN),
-            label(r"a second world: \ parents also \\ respond to what the money is for", font_size=18, color=ERR),
-            label(r"the prediction fails, \\ and says which assumption did", font_size=18, color=E.ACCENT),
+            flush(r"purple: \ the model's prediction, \\ from the control villages", font_size=18, color=MODEL),
+            flush(r"the experiment: \ treated \\ minus control", font_size=18, color=GAIN),
+            flush(r"a second world: \ parents also \\ respond to what the money is for", font_size=18, color=ERR),
+            flush(r"the prediction fails, \\ and says which assumption did", font_size=18, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.3)
         tag = island_tag(r"simulated: \ the Island's villages", corner=DR, font_size=13)
         with self.voiceover(

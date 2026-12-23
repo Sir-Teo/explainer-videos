@@ -59,12 +59,12 @@ class Labour(VoiceoverScene):
                           fill_color=CONS, fill_opacity=0.12, stroke_width=0).move_to(
             ax.ax.c2p((np.log2(0.25) + np.log2(0.8)) / 2, 0.5))
         side = VGroup(
-            label(r"the Island's model, \\ solved again for each $\varphi$", font_size=19, color=HOURS),
-            label(r"blue band: \ what studies of \\ individual workers find, \\ about 0.25 to 0.8", font_size=19,
+            flush(r"the Island's model, \\ solved again for each $\varphi$", font_size=19, color=HOURS),
+            flush(r"blue band: \ what studies of \\ individual workers find, \\ about 0.25 to 0.8", font_size=19,
                   color=CONS),
-            label(rf"at $\varphi = 0.5$: \ hours move \\ {rows[1]['n_rel']:.2f} as much as output", font_size=19,
+            flush(rf"at $\varphi = 0.5$: \ hours move \\ {rows[1]['n_rel']:.2f} as much as output", font_size=19,
                   color=HOURS),
-            label(rf"to get halfway to the data \\ needs $\varphi \approx {F['half']:.1f}$", font_size=19,
+            flush(rf"to get halfway to the data \\ needs $\varphi \approx {F['half']:.1f}$", font_size=19,
                   color=HOLD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).to_edge(RIGHT, buff=0.3)
         tag = island_tag(corner=DR, font_size=14)
@@ -110,11 +110,11 @@ class Labour(VoiceoverScene):
 
         side = VGroup(
             label(r"Rogerson, \ 1988: \ most jobs are a full shift or nothing", font_size=20, color=E.ACCENT),
-            label(r"so the economy adjusts by \emph{how many} people work, \\ not how long each works",
+            flush(r"so the economy adjusts by \emph{how many} people work, \\ not how long each works",
                   font_size=20, color=HOURS),
-            label(r"with insurance against not being picked, \\ the economy behaves as if one household had \\ an "
+            flush(r"with insurance against not being picked, \\ the economy behaves as if one household had \\ an "
                   r"infinite Frisch elasticity", font_size=20, color=GREY_A),
-            label(rf"Hansen, \ 1985: \ hours now move {F['hansen']['n_rel']:.2f} as much as output \\ (data: "
+            flush(rf"Hansen, \ 1985: \ hours now move {F['hansen']['n_rel']:.2f} as much as output \\ (data: "
                   rf"{D['n']['rel']:.2f})", font_size=20, color=OUTPUT),
             label(r"each person's elasticity is zero; \ the economy's is infinite", font_size=20, color=HOLD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).to_edge(RIGHT, buff=0.3)

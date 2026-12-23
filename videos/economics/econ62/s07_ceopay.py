@@ -25,7 +25,7 @@ class CEOPay(VoiceoverScene):
         p1 = path(ax, lr, np.log10(pay / top), CEO, 3.0)
         p6 = path(ax, lr, np.log10(pay6 / top), GAIN, 3.0)
         side = VGroup(
-            label(r"talent differs only a little between CEOs; \\ but a little more talent at a huge firm is worth "
+            flush(r"talent differs only a little between CEOs; \\ but a little more talent at a huge firm is worth "
                   r"a lot", font_size=19, color=WHITE),
             label(rf"across firms: \ pay rises with the firm's size to the power {C['elasticity_own_size']:.2f}",
                   font_size=19, color=CEO),
@@ -33,7 +33,7 @@ class CEOPay(VoiceoverScene):
                   color=CEO),
             label(rf"make every firm six times larger: \ pay rises {C['ratio_after_sixfold']:.0f}-fold", font_size=20,
                   color=GAIN),
-            label(r"American CEO pay rose about six-fold from 1980 to 2003, \\ as large firms' market values did "
+            flush(r"American CEO pay rose about six-fold from 1980 to 2003, \\ as large firms' market values did "
                   r"\ (Gabaix and Landier)", font_size=18, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.35)
         if side.width > 6.0:
@@ -87,7 +87,7 @@ class CEOPay(VoiceoverScene):
             label(rf"a strong board pays for skill: \ {vals_l[0]:+.2f} for luck".replace("-", "{-}"), font_size=19,
                   color=OWN),
             label(rf"a weak board pays for luck as much as for skill: \ {vals_l[1]:+.2f}", font_size=19, color=COST),
-            label(r"American firms: \ pay rose with oil prices and exchange rates the CEO did not set, \\ least where "
+            flush(r"American firms: \ pay rose with oil prices and exchange rates the CEO did not set, \\ least where "
                   r"a large shareholder sat on the board \ (Bertrand and Mullainathan)", font_size=17,
                   color=E.ACCENT),
             label(r"how much does a CEO's wealth move with the firm's? \ the Dials", font_size=18, color=GREY_A),

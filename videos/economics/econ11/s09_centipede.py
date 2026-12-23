@@ -96,11 +96,11 @@ class Centipede(VoiceoverScene):
                   font_size=21, color=GREY_A),
         ).arrange(DOWN, buff=0.2).to_edge(UP, buff=0.5)
         side = VGroup(
-            label(r"Henrich et al. (2001): \\ the canonical selfish model \\ fits none of the fifteen", font_size=21,
+            flush(r"Henrich et al. (2001): \\ the canonical selfish model \\ fits none of the fifteen", font_size=21,
                   color=OFFER),
-            label(r"offers were higher where \\ daily life depends more \\ on markets, \ and on \\ "
+            flush(r"offers were higher where \\ daily life depends more \\ on markets, \ and on \\ "
                   r"cooperating to produce", font_size=20, color=GREY_A),
-            label(r"people bring fairness, \\ and anger, \ to games: \\ Part 45", font_size=21, color=LEVEL),
+            flush(r"people bring fairness, \\ and anger, \ to games: \\ Part 45", font_size=21, color=LEVEL),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.45).shift(DOWN * 0.4)
         tag = published_tag(r"G\"uth, Schmittberger and Schwarze, JEBO 3(4) (1982); \ Henrich et al., AER 91(2) "
                             r"(2001)", corner=DR, font_size=13)

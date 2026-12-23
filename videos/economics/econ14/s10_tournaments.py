@@ -29,10 +29,10 @@ class Tournaments(VoiceoverScene):
         arrow = Arrow(steps[1].get_left() + LEFT * 0.3, steps[0].get_left() + LEFT * 0.3, buff=0.05, color=E.ACCENT,
                       stroke_width=4).shift(LEFT * 0.4)
         side = VGroup(
-            label(r"pay jumps at each step up, \\ most at the top", font_size=22, color=PAY),
-            label(r"the chief executive's pay \\ is not a wage for a harder job", font_size=22),
-            label(r"it is a prize, \ and the vice presidents \\ are the contestants", font_size=22, color=E.ACCENT),
-            label(r"only the order is needed: \\ who did better, \ not by how much", font_size=22, color=SIGNAL),
+            flush(r"pay jumps at each step up, \\ most at the top", font_size=22, color=PAY),
+            flush(r"the chief executive's pay \\ is not a wage for a harder job", font_size=22),
+            flush(r"it is a prize, \ and the vice presidents \\ are the contestants", font_size=22, color=E.ACCENT),
+            flush(r"only the order is needed: \\ who did better, \ not by how much", font_size=22, color=SIGNAL),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.34).to_edge(RIGHT, buff=0.35)
         tag = illustrative_tag(r"illustrative pay ratios", corner=DR, font_size=13)
         with self.voiceover(
@@ -68,11 +68,11 @@ class Tournaments(VoiceoverScene):
                                                                                 buff=0.15).shift(UP * 0.2)
         l2 = label(r"twice as much luck", font_size=16, color=RISK).next_to(a.c2p(3.0, en[60]), DOWN, buff=0.3)
         side = VGroup(
-            label(r"two contestants, \ each with luck; \\ the better result wins", font_size=21),
-            label(r"effort rises with the gap between the prizes, \\ not with the pay level", font_size=21,
+            flush(r"two contestants, \ each with luck; \\ the better result wins", font_size=21),
+            flush(r"effort rises with the gap between the prizes, \\ not with the pay level", font_size=21,
                   color=PAY),
-            label(r"more luck: \ effort counts for less \\ in who wins, \ so less effort", font_size=21, color=RISK),
-            label(r"so the gap must be wider \\ where luck matters more", font_size=21, color=E.ACCENT),
+            flush(r"more luck: \ effort counts for less \\ in who wins, \ so less effort", font_size=21, color=RISK),
+            flush(r"so the gap must be wider \\ where luck matters more", font_size=21, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.34).to_edge(RIGHT, buff=0.35)
         tag = published_tag(r"Lazear and Rosen, JPE 89(5) (1981); \ Rosen, AER 76(4) (1986); \ the curves: \ Agora", corner=DR, font_size=13)
         with self.voiceover(

@@ -69,10 +69,10 @@ class PlayIt(VoiceoverScene):
         labs = VGroup(*[label(rf"you give {r['give']}", font_size=15, color=c).next_to(
             a.c2p(60, r["pay_curve"][-1]), RIGHT, buff=0.1) for r, c in zip(p["rows"], cols)])
         side = VGroup(
-            label(r"each shell you put in costs you 1 \\ and returns 0.4 to you", font_size=21, color=SOCIAL),
-            label(r"so whatever the others do, \\ giving less leaves you with more", font_size=21, color=YOU),
-            label(r"but each shell you give \\ is worth 1.6 to the four together", font_size=21, color=POT),
-            label(rf"if all give everything: \ {p['all_give']:.0f} each; \\ if none give: \ {p['none_give']:.0f} each",
+            flush(r"each shell you put in costs you 1 \\ and returns 0.4 to you", font_size=21, color=SOCIAL),
+            flush(r"so whatever the others do, \\ giving less leaves you with more", font_size=21, color=YOU),
+            flush(r"but each shell you give \\ is worth 1.6 to the four together", font_size=21, color=POT),
+            flush(rf"if all give everything: \ {p['all_give']:.0f} each; \\ if none give: \ {p['none_give']:.0f} each",
                   font_size=22, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.3)
         tag = agora_tag(corner=DR, font_size=15)

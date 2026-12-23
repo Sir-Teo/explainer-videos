@@ -55,8 +55,8 @@ class Power(WatchScene):
                        mono_cols=()).move_to(LEFT * 1.6 + DOWN * 0.3)
         k = label(r"$\kappa \approx 1.4$ \ a generation: \ twice the transistors, \ 40\% faster, \ the same power "
                   r"per area", font_size=24, color=YES).to_edge(DOWN, buff=0.45)
-        side = VGroup(label(r"Robert Dennard \\ and colleagues, \ IBM", font_size=22, color=GREY_B),
-                      label(r"the free lunch: \\ every new chip faster, \\ at the same watts", font_size=22,
+        side = VGroup(flush(r"Robert Dennard \\ and colleagues, \ IBM", font_size=22, color=GREY_B),
+                      flush(r"the free lunch: \\ every new chip faster, \\ at the same watts", font_size=22,
                             color=GREY_A)).arrange(DOWN, buff=0.3, aligned_edge=LEFT).next_to(t, RIGHT, buff=0.6)
         with self.voiceover(
             (

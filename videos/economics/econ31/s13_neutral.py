@@ -25,11 +25,11 @@ class Neutral(VoiceoverScene):
         b = band(ax, t[5:], (est - 1.645 * se)[5:], (est + 1.645 * se)[5:], CB, 0.2)
         line = path(ax, t, est, CB, 3, smooth=False)
         side = VGroup(
-            label(r"white: \ the Island's true natural rate, \\ drifting slowly", font_size=18, color=TRUTH_C),
-            label(r"teal: \ the bank's estimate \\ from output and the real rate \\ (the Kalman filter)", font_size=18,
+            flush(r"white: \ the Island's true natural rate, \\ drifting slowly", font_size=18, color=TRUTH_C),
+            flush(r"teal: \ the bank's estimate \\ from output and the real rate \\ (the Kalman filter)", font_size=18,
                   color=CB),
             label(rf"shaded: \ 90\% band, \ $\pm${1.645 * I['steady_se']:.1f} points", font_size=18, color=CB),
-            label(r"the estimate lags the truth, \\ and the band is wide", font_size=19, color=HOLD),
+            flush(r"the estimate lags the truth, \\ and the band is wide", font_size=19, color=HOLD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.34).to_edge(RIGHT, buff=0.3)
         tag = published_tag(r"Laubach and Williams, \ \emph{REStat} 85(4) (2003); \ the Island", corner=DR,
                             font_size=12)
@@ -71,11 +71,11 @@ class Neutral(VoiceoverScene):
         sep = VGroup(*[dot(ax, x, y, PRICE, 0.05) for x, y in zip(R["sep_t"], R["sep_real"])])
         side = VGroup(
             label(r"Holston, \ Laubach and Williams", font_size=18, color=E.ACCENT),
-            label(rf"pink: \ United States: \\ {R['us_2000']:.1f}\% in 2000, \ {R['us_2015']:.1f}\% in 2015, \\ "
+            flush(rf"pink: \ United States: \\ {R['us_2000']:.1f}\% in 2000, \ {R['us_2015']:.1f}\% in 2015, \\ "
                   rf"{R['last']['rstar_us']:.1f}\% now", font_size=17, color=COUNTRY["US"]),
             label(r"orange: \ Canada; \ purple: \ euro area", font_size=17, color=COUNTRY["CA"]),
-            label(r"gold dots: \ FOMC members' longer-run \\ rate, \ less 2\% inflation", font_size=17, color=PRICE),
-            label(r"lower everywhere: \ ageing, \\ slower growth, \ a world \\ that wants safe assets", font_size=18,
+            flush(r"gold dots: \ FOMC members' longer-run \\ rate, \ less 2\% inflation", font_size=17, color=PRICE),
+            flush(r"lower everywhere: \ ageing, \\ slower growth, \ a world \\ that wants safe assets", font_size=18,
                   color=WHITE),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.3)
         tag = data_tag(r"New York Fed, \ Holston--Laubach--Williams estimates; \ FOMC projections via FRED", corner=DR,

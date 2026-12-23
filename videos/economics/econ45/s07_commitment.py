@@ -91,7 +91,7 @@ class Commitment(VoiceoverScene):
             eq,
             label(rf"takers' $\beta$: \ {S['beta_takers']:.2f}; \ others' {S['beta_others']:.2f}", font_size=19,
                   color=NAIF),
-            label(rf"{100 * S['soph_takers']:.0f}\% of takers are sophisticates; \\ naifs see no use for it",
+            flush(rf"{100 * S['soph_takers']:.0f}\% of takers are sophisticates; \\ naifs see no use for it",
                   font_size=18, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.35)
         tag = island_tag(corner=DR, font_size=14)

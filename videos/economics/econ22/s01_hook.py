@@ -88,10 +88,10 @@ class Hook(VoiceoverScene):
         cl = path(ax, t, C, color=SPEND, width=4, smooth=False)
         side = VGroup(
             label(r"real disposable income", font_size=20, color=INCOME),
-            label(r"real spending on nondurables \\ and services", font_size=20, color=SPEND),
-            label(rf"saving rate: \ {r['saving_june']:.1f}\% in June, \\ {r['saving_sept']:.1f}\% in September, \ "
+            flush(r"real spending on nondurables \\ and services", font_size=20, color=SPEND),
+            flush(rf"saving rate: \ {r['saving_june']:.1f}\% in June, \\ {r['saving_sept']:.1f}\% in September, \ "
                   rf"{r['saving_oct']:.1f}\% in October", font_size=19, color=SAVE),
-            label(r"September also brought \\ the attacks of the eleventh", font_size=19, color=HOLD),
+            flush(r"September also brought \\ the attacks of the eleventh", font_size=19, color=HOLD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.35)
         tag = data_tag(rf"BEA via FRED: \ DSPIC96, \ PCEND, \ PCES and their price indexes; \ retrieved "
                        rf"{data.fred('PCE')['retrieved']}", corner=DR, font_size=12)

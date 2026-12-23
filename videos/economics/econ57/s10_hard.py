@@ -39,11 +39,11 @@ class Hard(VoiceoverScene):
         lp = path(axp, t, pr, GB, 2.2, smooth=False)
         side = VGroup(
             MathTex(r"y_t = \mu_{s_t} + \sigma \varepsilon_t", font_size=28, color=SPF),
-            label(rf"$\mu$: \ ${Rg['mu'][0]:+.0f}$ in expansion, \\ ${Rg['mu'][1]:+.0f}$ in recession", font_size=17,
+            flush(rf"$\mu$: \ ${Rg['mu'][0]:+.0f}$ in expansion, \\ ${Rg['mu'][1]:+.0f}$ in recession", font_size=17,
                   color=GREY_A),
-            label(rf"stay: \ {Rg['p_stay'][0]:.2f} and {Rg['p_stay'][1]:.2f} \\ a quarter", font_size=17,
+            flush(rf"stay: \ {Rg['p_stay'][0]:.2f} and {Rg['p_stay'][1]:.2f} \\ a quarter", font_size=17,
                   color=GREY_A),
-            label(rf"recessions found: \ {Rg['found']} of {Rg['starts']}, \\ "
+            flush(rf"recessions found: \ {Rg['found']} of {Rg['starts']}, \\ "
                   rf"{Rg['mean_lag']:.1f} quarters late \ on average", font_size=17, color=GB),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.28).to_edge(RIGHT, buff=0.3)
         tag = island_tag(r"simulated: \ Hamilton's two regimes", corner=DR, font_size=12)
@@ -96,9 +96,9 @@ class Hard(VoiceoverScene):
             label(r"red: \ from inside a recession", font_size=18, color=ERR),
             label(rf"quarters of falling growth: \ {100 * Rg['share_neg_growth']:.0f}\%", font_size=18,
                   color=GREY_A),
-            label(rf"best forecasts a year ahead \\ below zero: \ {100 * rows[-1]['share_neg']:.0f}\%", font_size=18,
+            flush(rf"best forecasts a year ahead \\ below zero: \ {100 * rows[-1]['share_neg']:.0f}\%", font_size=18,
                   color=E.ACCENT),
-            label(rf"the real forecasters, \ a year ahead: \\ below zero {100 * r4['share_neg_fc']:.0f}\% of the "
+            flush(rf"the real forecasters, \ a year ahead: \\ below zero {100 * r4['share_neg_fc']:.0f}\% of the "
                   rf"time; \\ growth fell in {100 * r4['share_neg_act']:.0f}\% of quarters", font_size=18,
                   color=FIRST),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.3)

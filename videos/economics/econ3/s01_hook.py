@@ -94,7 +94,7 @@ class Hook(VoiceoverScene):
             label(rf"paid out: \ {bn(k['paid_out'][0])} $\to$ {bn(k['paid_out'][-1])}", font_size=26,
                   color=E.HOUSEHOLDS),
             label(rf"down {pct(k['fall_paid'], 0)}", font_size=26, color=E.HOUSEHOLDS),
-            label(rf"the difference: \ businesses paid out \\ {bn(-k['business_savings'][-1])} more than they made "
+            flush(rf"the difference: \ businesses paid out \\ {bn(-k['business_savings'][-1])} more than they made "
                   r"in 1932", font_size=22, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.22).to_edge(RIGHT, buff=0.5).shift(UP * 0.3)
         tag = published_tag(r"National Income, 1929--32 (Senate Document 124, 1934), table 1", corner=DL, font_size=16)

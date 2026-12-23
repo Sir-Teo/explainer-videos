@@ -29,12 +29,12 @@ class Careers(VoiceoverScene):
         lm = label(r"from the market's learning", font_size=15, color=SIGNAL).next_to(a.c2p(5, m[4]), RIGHT, buff=0.15)
         le = label(r"the best explicit bonus", font_size=15, color=PAY).next_to(a.c2p(20, ex[19]), UL, buff=0.08)
         side = VGroup(
-            label(r"no one knows how able you are, \\ not even you", font_size=21),
-            label(r"employers learn it from your record, \\ and pay what they believe", font_size=21, color=SIGNAL),
-            label(r"so good work early raises \\ every later year's pay", font_size=21, color=SIGNAL),
-            label(r"as the record grows, \ and the years left shrink, \\ that incentive fades", font_size=21,
+            flush(r"no one knows how able you are, \\ not even you", font_size=21),
+            flush(r"employers learn it from your record, \\ and pay what they believe", font_size=21, color=SIGNAL),
+            flush(r"so good work early raises \\ every later year's pay", font_size=21, color=SIGNAL),
+            flush(r"as the record grows, \ and the years left shrink, \\ that incentive fades", font_size=21,
                   color=RISK),
-            label(r"so explicit pay should rise with age: \\ Gibbons and Murphy found it does, \\ for chief executives",
+            flush(r"so explicit pay should rise with age: \\ Gibbons and Murphy found it does, \\ for chief executives",
                   font_size=21, color=PAY),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.3)
         tag = published_tag(r"Holmström, RES 66(1) (1999; written 1982); \ Gibbons and Murphy, JPE 100(3) (1992); "
@@ -84,10 +84,10 @@ class Careers(VoiceoverScene):
                      ).arrange(RIGHT, buff=0.4).next_to(ax, UP, buff=0.05).align_to(ax, RIGHT)
         side = VGroup(
             label(r"a bonus for each unit above the target", font_size=21),
-            label(r"a good year: \ the planner learns what you can do, \\ and next year's target rises to it",
+            flush(r"a good year: \ the planner learns what you can do, \\ and next year's target rises to it",
                   font_size=21, color=RISK),
-            label(r"so each extra unit now \\ costs you a unit of bonus later", font_size=21, color=PAY),
-            label(rf"with a target that ratchets up one for one, \\ and next year worth {r['delta']:.1f} of this one: "
+            flush(r"so each extra unit now \\ costs you a unit of bonus later", font_size=21, color=PAY),
+            flush(rf"with a target that ratchets up one for one, \\ and next year worth {r['delta']:.1f} of this one: "
                   rf"\\ effort falls from {r['effort_fixed_target']:.1f} to {r['effort_ratchet']:.1f}", font_size=21,
                   color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.3)

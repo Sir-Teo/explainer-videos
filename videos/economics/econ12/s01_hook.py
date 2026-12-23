@@ -49,12 +49,12 @@ class Hook(VoiceoverScene):
         L = load("lysine")
         ax, cost, cl, pts, spans, marks = lysine_plot()
         side = VGroup(
-            label(r"lysine: \ an amino acid \\ added to animal feed", font_size=21),
-            label(r"1989: \ ADM commits \$150 million \\ to the world's largest lysine plant, \\ in Decatur, "
+            flush(r"lysine: \ an amino acid \\ added to animal feed", font_size=21),
+            flush(r"1989: \ ADM commits \$150 million \\ to the world's largest lysine plant, \\ in Decatur, "
                   r"Illinois", font_size=21, color=CRUSOE),
-            label(r"1991: \ the plant opens, \ and a price war: \\ \$1.30 a pound in 1990, \\ 64 cents by July 1992",
+            flush(r"1991: \ the plant opens, \ and a price war: \\ \$1.30 a pound in 1990, \\ 64 cents by July 1992",
                   font_size=21, color=PRICE),
-            label(r"below ADM's own cost: \\ everyone is losing money", font_size=21, color=HOLD),
+            flush(r"below ADM's own cost: \\ everyone is losing money", font_size=21, color=HOLD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.35)
         tag = published_tag(r"Connor, Choices 13(3) (1998): \ prices as stated in the text", corner=DR, font_size=13)
         with self.voiceover(
@@ -81,13 +81,13 @@ class Hook(VoiceoverScene):
         L = load("lysine")
         ax, cost, cl, pts, spans, marks = lysine_plot()
         side = VGroup(
-            label(r"June 1992, \ Mexico City: \\ the first meeting of a \\ ``lysine association''", font_size=21,
+            flush(r"June 1992, \ Mexico City: \\ the first meeting of a \\ ``lysine association''", font_size=21,
                   color=CARTEL),
-            label(r"November 1992: \ Mark Whitacre, \\ head of ADM's lysine division, \\ becomes an FBI informant",
+            flush(r"November 1992: \ Mark Whitacre, \\ head of ADM's lysine division, \\ becomes an FBI informant",
                   font_size=21, color=LEADER),
-            label(r"prices climb: \ 98 cents, \ then \\ \$1.08 to \$1.13, \ then about \$1.20", font_size=21,
+            flush(r"prices climb: \ 98 cents, \ then \\ \$1.08 to \$1.13, \ then about \$1.20", font_size=21,
                   color=PRICE),
-            label(r"June 1995: \ more than seventy FBI agents \\ raid ADM's headquarters", font_size=21,
+            flush(r"June 1995: \ more than seventy FBI agents \\ raid ADM's headquarters", font_size=21,
                   color=HOLD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.35)
         tag = published_tag(r"Connor, Choices 13(3) (1998)", corner=DR, font_size=13)

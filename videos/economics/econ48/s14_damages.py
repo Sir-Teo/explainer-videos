@@ -75,13 +75,13 @@ class Damages(VoiceoverScene):
                 named.add(VGroup(dot(ax, x, y, WHITE, 0.05), label(code, font_size=13, color=WHITE).next_to(
                     ax.ax.c2p(x, y), DR if x > P["optimum"] else DL, buff=0.05)))
         side = VGroup(
-            label(rf"{P['countries']} countries, \\ {P['years'][0]}--{P['years'][1]}: \ ERA5's \\ temperatures, \ the "
+            flush(rf"{P['countries']} countries, \\ {P['years'][0]}--{P['years'][1]}: \ ERA5's \\ temperatures, \ the "
                   r"World \\ Bank's growth", font_size=17, color=WHITE),
-            label(rf"best: \ about {P['optimum']:.1f}\textdegree C \\ (Burke et al.: \ {T['bhm_opt']})", font_size=18,
+            flush(rf"best: \ about {P['optimum']:.1f}\textdegree C \\ (Burke et al.: \ {T['bhm_opt']})", font_size=18,
                   color=OPT),
-            label(rf"a country at 25\textdegree: \\ a degree warmer, \\ growth "
+            flush(rf"a country at 25\textdegree: \\ a degree warmer, \\ growth "
                   rf"{100 * P['marg25']:+.1f} points".replace("-", "{-}"), font_size=18, color=HEAT),
-            label(rf"poorer half, \ linear: \\ {100 * P['djo_poor']:+.1f} \ (s.e. {100 * P['djo_poor_se']:.1f})"
+            flush(rf"poorer half, \ linear: \\ {100 * P['djo_poor']:+.1f} \ (s.e. {100 * P['djo_poor_se']:.1f})"
                   .replace("-", "{-}"), font_size=17, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.3)
         tag = data_tag(r"ERA5 (Copernicus) via Our World in Data; \ World Bank WDI; \ estimated here", corner=DL,

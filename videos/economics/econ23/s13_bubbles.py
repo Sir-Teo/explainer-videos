@@ -50,11 +50,11 @@ class Bubbles(VoiceoverScene):
         pdots = VGroup(*[dot(ax, x, y, color=STOCK, r=0.06) for x, y in zip(t, s["price"])])
         sc = VGroup(
             label(r"Smith, \ Suchanek and Williams, \ 1988", font_size=21, color=E.ACCENT),
-            label(r"an asset that pays a random \\ dividend after each of fifteen \\ periods, \ then nothing", font_size=18,
+            flush(r"an asset that pays a random \\ dividend after each of fifteen \\ periods, \ then nothing", font_size=18,
                   color=GREY_A),
-            label(r"its value falls in a straight \\ line: \ everyone can compute it", font_size=18, color=VALUE),
-            label(r"14 of their 22 markets \\ bubbled and crashed", font_size=20, color=RISK),
-            label(rf"the Island's version: \ {s['trend_followers']} of {s['n']} \\ traders follow the trend", font_size=18,
+            flush(r"its value falls in a straight \\ line: \ everyone can compute it", font_size=18, color=VALUE),
+            flush(r"14 of their 22 markets \\ bubbled and crashed", font_size=20, color=RISK),
+            flush(rf"the Island's version: \ {s['trend_followers']} of {s['n']} \\ traders follow the trend", font_size=18,
                   color=STOCK),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.35)
         tag = VGroup(published_tag(r"Smith, Suchanek and Williams, Econometrica 56(5) (1988): \ 1119--1151",

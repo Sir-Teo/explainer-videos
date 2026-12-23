@@ -28,10 +28,10 @@ class Gravity(VoiceoverScene):
         c = np.polyfit(lx[ok], ly[ok], 1)
         fit = seg(ax, np.log(400), c[1] + c[0] * np.log(400), np.log(18000), c[1] + c[0] * np.log(18000), WHITE, 3)
         side = VGroup(
-            label(r"each dot: \ one of \\ Germany's partners", font_size=18, color=ARCH),
-            label(rf"slope {G['de_slope']:.2f}: \\ twice as far, \\ about half the trade", font_size=19,
+            flush(r"each dot: \ one of \\ Germany's partners", font_size=18, color=ARCH),
+            flush(rf"slope {G['de_slope']:.2f}: \\ twice as far, \\ about half the trade", font_size=19,
                   color=WHITE),
-            label(r"Tinbergen (1962): \\ the same shape \\ for every country", font_size=18, color=GREY_A),
+            flush(r"Tinbergen (1962): \\ the same shape \\ for every country", font_size=18, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.3)
         tag = data_tag(r"CEPII Gravity database (BACI), \ 2019", corner=DR, font_size=12)
         with self.voiceover(
@@ -111,10 +111,10 @@ class Gravity(VoiceoverScene):
                 marks.add(VGroup(dot(ax, a, b, WHITE, 0.07), label(nm, font_size=14, color=WHITE).next_to(
                     ax.ax.c2p(a, b), where[0], buff=0.12).shift(where[1])))
         side = VGroup(
-            label(r"each dot: \ one pair of countries, \\ 2019 (1,500 of 28,107)", font_size=17, color=GREY_A),
-            label(r"predicted from distance, \ borders, \\ language, \ colonial ties, \\ agreements, \ and each "
+            flush(r"each dot: \ one pair of countries, \\ 2019 (1,500 of 28,107)", font_size=17, color=GREY_A),
+            flush(r"predicted from distance, \ borders, \\ language, \ colonial ties, \\ agreements, \ and each "
                   r"\\ country's fixed effect", font_size=17, color=WHITE),
-            label(rf"variance of log trade \\ explained: \ {100 * F['r2_logs']:.0f}\%", font_size=19, color=ARCH),
+            flush(rf"variance of log trade \\ explained: \ {100 * F['r2_logs']:.0f}\%", font_size=19, color=ARCH),
             label(rf"of trade in dollars: \ {100 * F['r2_levels']:.0f}\%", font_size=19, color=ARCH),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.4)
         tag = data_tag(r"CEPII Gravity database (BACI), \ 2019; \ PPML computed", corner=DR, font_size=12)

@@ -32,12 +32,12 @@ class Frontier(VoiceoverScene):
         names = VGroup(*[label(n, font_size=17, color=c) for n, c in zip((r"rock", r"paper", r"scissors"), RPS)]
                        ).arrange(RIGHT, buff=0.3).next_to(ax, UP, buff=0.1)
         side = VGroup(
-            label(r"regret: \ how much better you would have done \\ by always playing one move", font_size=21),
-            label(r"regret matching (Hart and Mas-Colell, 2000): \\ play each move in proportion \\ to its positive "
+            flush(r"regret: \ how much better you would have done \\ by always playing one move", font_size=21),
+            flush(r"regret matching (Hart and Mas-Colell, 2000): \\ play each move in proportion \\ to its positive "
                   r"regret so far", font_size=21, color=EQ),
-            label(rf"Agora, \ rock-paper-scissors against itself: \\ the average strategy tends to a third each; \\ "
+            flush(rf"Agora, \ rock-paper-scissors against itself: \\ the average strategy tends to a third each; \\ "
                   rf"regret per round after 20{{,}}000 rounds: \ {r['rps_regret']:.3f}", font_size=20, color=LEVEL),
-            label(r"in any game, \ average play approaches \\ the correlated equilibria; \\ in zero-sum games, \ Nash's",
+            flush(r"in any game, \ average play approaches \\ the correlated equilibria; \\ in zero-sum games, \ Nash's",
                   font_size=21, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.4)
         tag = agora_tag(corner=DR, font_size=15)

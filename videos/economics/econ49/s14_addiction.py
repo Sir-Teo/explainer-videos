@@ -52,11 +52,11 @@ class Addiction(VoiceoverScene):
         rise_l = label(rf"price \ {A['price0']:.1f} $\to$ {A['price1']:.1f}", font_size=15, color=LOSS).next_to(
             ax.ax.c2p(A["rise_at"], 2.9), RIGHT, buff=0.08)
         side = VGroup(
-            label(r"purple: \ myopic, \\ ignores the stock's \\ future effects", font_size=17, color=DRUG),
-            label(r"gold: \ rational, \\ counts them", font_size=17, color=E.ACCENT),
-            label(rf"before the rise: \\ myopic {100 * A['myopic_drop_before']:+.0f}\%, \\ rational "
+            flush(r"purple: \ myopic, \\ ignores the stock's \\ future effects", font_size=17, color=DRUG),
+            flush(r"gold: \ rational, \\ counts them", font_size=17, color=E.ACCENT),
+            flush(rf"before the rise: \\ myopic {100 * A['myopic_drop_before']:+.0f}\%, \\ rational "
                   rf"{100 * A['rational_drop_before']:+.0f}\%".replace("-", "{-}"), font_size=17, color=WHITE),
-            label(r"the rational addict \\ starts cutting back \\ when the news comes", font_size=17, color=GAIN),
+            flush(r"the rational addict \\ starts cutting back \\ when the news comes", font_size=17, color=GAIN),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.3)
         tag = island_tag(corner=DR, font_size=14)
         with self.voiceover(
@@ -96,11 +96,11 @@ class Addiction(VoiceoverScene):
         fit = seg(ax, 4.55, my + b * (4.55 - mx), 5.08, my + b * (5.08 - mx), E.ACCENT, 3.2)
         rows = VGroup(
             label(rf"least squares: \ {C['ols']:.2f}".replace("-", "{-}"), font_size=17, color=GREY_A),
-            label(rf"instrument, \ the sales tax: \\ {b:.2f} \ (s.e. {se:.2f}; \ $F$ {F:.0f})".replace("-", "{-}"),
+            flush(rf"instrument, \ the sales tax: \\ {b:.2f} \ (s.e. {se:.2f}; \ $F$ {F:.0f})".replace("-", "{-}"),
                   font_size=17, color=E.ACCENT),
-            label(rf"ten-year changes, \\ both taxes: \ {C['diff_both'][0]:.2f} \\ (s.e. {C['diff_both'][1]:.2f})"
+            flush(rf"ten-year changes, \\ both taxes: \ {C['diff_both'][0]:.2f} \\ (s.e. {C['diff_both'][1]:.2f})"
                   .replace("-", "{-}"), font_size=17, color=GAIN),
-            label(r"addicts respond to price: \\ about one for one", font_size=17, color=WHITE),
+            flush(r"addicts respond to price: \\ about one for one", font_size=17, color=WHITE),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.3)
         tag = data_tag(r"The Tax Burden on Tobacco, \ via Stock and Watson and AER; \ estimated here", corner=DL,
                        font_size=12)

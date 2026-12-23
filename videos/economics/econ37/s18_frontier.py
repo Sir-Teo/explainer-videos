@@ -29,7 +29,7 @@ class Frontier(VoiceoverScene):
         side = VGroup(
             label(rf"May 2020: \ {W['peak']:.0f}\%", font_size=20, color=RENT),
             label(rf"the last year: \ {W['last12']:.0f}\%", font_size=20, color=CITY),
-            label(r"nearly four times \\ the level of 2019, \\ and steady", font_size=18, color=WHITE),
+            flush(r"nearly four times \\ the level of 2019, \\ and steady", font_size=18, color=WHITE),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.5)
         tag = data_tag(r"Barrero, \ Bloom and Davis (SWAA), \ via FRED; \ 2019 from the ATUS", corner=DR,
                        font_size=12)

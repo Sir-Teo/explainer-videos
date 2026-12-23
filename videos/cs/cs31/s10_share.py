@@ -38,14 +38,14 @@ class Share(WatchScene):
                               width=1.8 if k else 2.5, dots=False) for k, run in enumerate(d["lottery"])])
         stride = curve(ax, list(range(k0 + 1, n + 1)), clip(d["stride"]), YES, width=3.0, dots=False)
         notes = VGroup(
-            label(r"\textbf{lottery} \ (Waldspurger and Weihl, 1994): \\ each quantum, \ draw a ticket at random",
+            flush(r"\textbf{lottery} \ (Waldspurger and Weihl, 1994): \\ each quantum, \ draw a ticket at random",
                   font_size=21, color=DATA),
-            label(rf"five runs: \ after {n} quanta, \ A's share \\ is anywhere from "
+            flush(rf"five runs: \ after {n} quanta, \ A's share \\ is anywhere from "
                   rf"{min(r[-1] for r in d['lottery']):.2f} to {max(r[-1] for r in d['lottery']):.2f}", font_size=21,
                   color=GREY_A),
-            label(r"\textbf{stride} \ (1995): \ each job has a stride \\ $L/\textrm{tickets}$ and a pass; \ run the "
+            flush(r"\textbf{stride} \ (1995): \ each job has a stride \\ $L/\textrm{tickets}$ and a pass; \ run the "
                   r"smallest \\ pass, \ add its stride", font_size=21, color=YES),
-            label(r"stride is exactly 3 to 1 at every moment, \\ give or take one quantum", font_size=21, color=YES),
+            flush(r"stride is exactly 3 to 1 at every moment, \\ give or take one quantum", font_size=21, color=YES),
         ).arrange(DOWN, buff=0.22, aligned_edge=LEFT).next_to(ax, RIGHT, buff=0.5).align_to(ax, UP)
         fit_right(notes)
         with self.voiceover(

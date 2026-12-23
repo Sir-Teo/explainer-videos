@@ -34,11 +34,11 @@ class Uncertainty(VoiceoverScene):
         b50 = band(ax, h, lo50, hi50, SPF, 0.45)
         cen = path(ax, h, f, WHITE, 3.0, smooth=False)
         side = VGroup(
-            label(rf"white: \ the professional forecasters, \\ {S['latest_survey']} survey", font_size=18,
+            flush(rf"white: \ the professional forecasters, \\ {S['latest_survey']} survey", font_size=18,
                   color=WHITE),
             label(r"dark band: \ half of past errors", font_size=18, color=SPF),
             label(r"light band: \ nine in ten", font_size=18, color=SPF),
-            label(r"the bands come from the record, \\ not from a model", font_size=18, color=E.ACCENT),
+            flush(r"the bands come from the record, \\ not from a model", font_size=18, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.35)
         p_neg = []
         for k in range(len(f)):

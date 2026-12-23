@@ -30,11 +30,11 @@ class Repairs(VoiceoverScene):
         p_line = path(a2, t, h["price_of_risk"], color=RISK, width=3, smooth=False)
         stocks = seg(a2, 0, 0.3, 100, 0.3, color=STOCK, width=2, dashed=True)
         side = VGroup(
-            label(r"John Campbell and \\ John Cochrane, \ 1999", font_size=21, color=E.ACCENT),
-            label(r"utility from consumption \\ above a habit $X$ that \\ follows past consumption", font_size=18,
+            flush(r"John Campbell and \\ John Cochrane, \ 1999", font_size=21, color=E.ACCENT),
+            flush(r"utility from consumption \\ above a habit $X$ that \\ follows past consumption", font_size=18,
                   color=GREY_A),
-            label(r"near the habit, \ a small \\ fall in consumption \\ hurts enormously", font_size=18, color=RISK),
-            label(rf"price of risk: \ {h['steady_price']:.2f} at the \\ average, \ up to "
+            flush(r"near the habit, \ a small \\ fall in consumption \\ hurts enormously", font_size=18, color=RISK),
+            flush(rf"price of risk: \ {h['steady_price']:.2f} at the \\ average, \ up to "
                   rf"{max(h['price_of_risk']):.2f} in bad times", font_size=18, color=RISK),
             label(r"stocks' Sharpe ratio: \ 0.3", font_size=18, color=STOCK),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.28).to_edge(RIGHT, buff=0.3)

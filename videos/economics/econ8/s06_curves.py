@@ -28,8 +28,8 @@ class Curves(VoiceoverScene):
         side = VGroup(
             label(r"the short run: \ four slipways, \ already rented", font_size=24),
             label(r"fixed cost: \ paid whatever is built", font_size=23, color=CAP),
-            label(r"variable cost: \ shipwrights, \ more of them \\ for each extra boat", font_size=23, color=LAB),
-            label(r"with capital fixed, diminishing returns \\ make each extra boat dearer", font_size=23,
+            flush(r"variable cost: \ shipwrights, \ more of them \\ for each extra boat", font_size=23, color=LAB),
+            flush(r"with capital fixed, diminishing returns \\ make each extra boat dearer", font_size=23,
                   color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.45)
         with self.voiceover(
@@ -67,11 +67,11 @@ class Curves(VoiceoverScene):
         side = VGroup(
             label(r"per boat: \ average total, \ average variable", font_size=24),
             label(r"marginal cost: \ the cost of one more boat", font_size=24, color=MC),
-            label(rf"marginal cost cuts average total cost \\ at its lowest point: \ {c['atc_min_q']:.1f} boats, "
+            flush(rf"marginal cost cuts average total cost \\ at its lowest point: \ {c['atc_min_q']:.1f} boats, "
                   rf"\\ \${c['atc_min']:,.0f} a boat".replace(",", "{,}"), font_size=24, color=E.ACCENT),
-            label(r"below the average, \ the next boat pulls it down; \\ above, \ it pushes it up", font_size=22,
+            flush(r"below the average, \ the next boat pulls it down; \\ above, \ it pushes it up", font_size=22,
                   color=GREY_A),
-            label(r"the U: \ fixed cost spread thin, \ then \\ diminishing returns", font_size=22, color=GREY_A),
+            flush(r"the U: \ fixed cost spread thin, \ then \\ diminishing returns", font_size=22, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.4)
         with self.voiceover(
             "Divide by output to get costs per boat. <bookmark mark='a'/> Average total cost falls at first, as the "
@@ -112,12 +112,12 @@ class Curves(VoiceoverScene):
             lb.next_to(ax.ax.c2p(qs[j], v[j]), RIGHT if j == len(v) - 1 else UP, buff=0.08)
         lr = path(ax, qs, c["lr_ac"], color=COST, width=4, yr=(0, 2500))
         side = VGroup(
-            label(r"one short-run curve for each \\ number of slipways", font_size=24, color=ATC),
-            label(r"the long run can choose the slipways: \\ its average cost is the lower envelope", font_size=24,
+            flush(r"one short-run curve for each \\ number of slipways", font_size=24, color=ATC),
+            flush(r"the long run can choose the slipways: \\ its average cost is the lower envelope", font_size=24,
                   color=COST),
-            label(r"with decreasing returns it rises; \\ with constant returns it would be flat", font_size=22,
+            flush(r"with decreasing returns it rises; \\ with constant returns it would be flat", font_size=22,
                   color=GREY_A),
-            label(r"short run: \ what you have; \\ long run: \ what you can choose", font_size=23, color=E.ACCENT),
+            flush(r"short run: \ what you have; \\ long run: \ what you can choose", font_size=23, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.4)
         with self.voiceover(
             "Now let the number of slipways change. <bookmark mark='a'/> Each choice gives its own short-run average "

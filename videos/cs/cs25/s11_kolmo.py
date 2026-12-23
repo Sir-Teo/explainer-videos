@@ -36,7 +36,7 @@ class Kolmogorov(WatchScene):
             label('this random-byte sample: all three retained compressed outputs are larger', font_size=20, color=NO),
             label('container bytes shown; every output is decompressed and compared in full', font_size=20,
                   color=DATA),
-            label('finite pi printer: length input, caller and interpreter also required; \\\\ all 100,000 digits independently certified', font_size=20, color=HEAD),
+            flush('finite pi printer: length input, caller and interpreter also required; \\\\ all 100,000 digits independently certified', font_size=20, color=HEAD),
             label('plain $C$: compressed bytes $\\times8$ PLUS fixed decoder, interpreter and framing costs', font_size=20, color=YES),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.22).next_to(ch, RIGHT, buff=0.6).align_to(ch, UP)
         fit_right(notes)

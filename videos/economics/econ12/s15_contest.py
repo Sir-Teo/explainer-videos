@@ -33,15 +33,15 @@ class Contest(VoiceoverScene):
         cont = Dot(a.c2p(c["Q"], c["P"]), radius=0.1, color=COMPETE)
         cl = label(rf"contestable: \ \${c['P']:.2f}", font_size=16, color=COMPETE).next_to(cont, UR, buff=0.05)
         side = VGroup(
-            label(r"William Baumol, \ John Panzar \ and Robert Willig (1982): \\ what if a rival could enter and "
+            flush(r"William Baumol, \ John Panzar \ and Robert Willig (1982): \\ what if a rival could enter and "
                   r"leave at no cost?", font_size=21),
-            label(rf"a ferry with a fixed cost of \${c['F']:.0f} a season: \\ room for only one", font_size=21,
+            flush(rf"a ferry with a fixed cost of \${c['F']:.0f} a season: \\ room for only one", font_size=21,
                   color=GREY_A),
-            label(r"if the ferry ever earns a profit, \ a rival \\ arrives, \ undercuts, \ and leaves before \\ it can "
+            flush(r"if the ferry ever earns a profit, \ a rival \\ arrives, \ undercuts, \ and leaves before \\ it can "
                   r"respond: \ hit and run", font_size=21, color=ENTRANT),
-            label(rf"so even a monopoly charges average cost: \\ \${c['P']:.2f}, \ not \${c['Pm']:.0f}", font_size=22,
+            flush(rf"so even a monopoly charges average cost: \\ \${c['P']:.2f}, \ not \${c['Pm']:.0f}", font_size=22,
                   color=COMPETE),
-            label(r"airlines were the hope: \ planes can fly any route; \\ but fares turned out to depend on who "
+            flush(r"airlines were the hope: \ planes can fly any route; \\ but fares turned out to depend on who "
                   r"\emph{does} fly it", font_size=21, color=HOLD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.28).to_edge(RIGHT, buff=0.35)
         tag = published_tag(r"Baumol, Panzar and Willig, \emph{Contestable Markets} (1982); \ the numbers: \ Agora",

@@ -31,8 +31,8 @@ class Marriage(VoiceoverScene):
             label(r"what a couple produces together", font_size=22, color=WHITE),
             label(r"sorted: \ high with high, \ low with low: \ $10 + 3 = 13$", font_size=22, color=GAIN),
             label(r"mixed: \ $6 + 6 = 12$", font_size=22, color=REGULAR),
-            label(r"when traits are complements, \\ like marries like", font_size=22, color=E.ACCENT),
-            label(r"when they substitute \\ (one earns, \ one keeps house), \\ opposites attract", font_size=20,
+            flush(r"when traits are complements, \\ like marries like", font_size=22, color=E.ACCENT),
+            flush(r"when they substitute \\ (one earns, \ one keeps house), \\ opposites attract", font_size=20,
                   color=HOLD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).move_to(RIGHT * 2.6)
         tag = published_tag(r"Becker, \ JPE (1973)", corner=DR, font_size=11)
@@ -90,11 +90,11 @@ class Marriage(VoiceoverScene):
         hs = VGroup(label(r"single", font_size=15, color=MEN).next_to(sm[0], UP, buff=0.2),
                     label(r"single", font_size=15, color=WOMEN).next_to(sw[0], LEFT, buff=0.25))
         side = VGroup(
-            label(rf"{sum(M['men']):,} men and {sum(M['women']):,} women \\ by schooling".replace(",", "{,}"),
+            flush(rf"{sum(M['men']):,} men and {sum(M['women']):,} women \\ by schooling".replace(",", "{,}"),
                   font_size=18, color=WHITE),
-            label(rf"the diagonal: \ {M['sorting']:.2f} times \\ what chance would give", font_size=18,
+            flush(rf"the diagonal: \ {M['sorting']:.2f} times \\ what chance would give", font_size=18,
                   color=CHILD),
-            label(r"Choo and Siow: \ the counts \\ alone reveal the gains", font_size=18, color=E.ACCENT),
+            flush(r"Choo and Siow: \ the counts \\ alone reveal the gains", font_size=18, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).move_to(RIGHT * 3.6 + UP * 0.6)
         eq = MathTex(r"\mu_{ij} = \sqrt{\mu_{i0}\,\mu_{0j}}\; e^{\Phi_{ij}/2}", font_size=36, color=THEORY).next_to(
             side, DOWN, buff=0.5)
@@ -188,8 +188,8 @@ class Marriage(VoiceoverScene):
             groups.add(VGroup(pair, label(nm, font_size=16, color=col).next_to(ax.ax.c2p(x, 0), DOWN, buff=0.2)))
         side = VGroup(
             label(r"faint: \ today's Island", font_size=17, color=GREY_A),
-            label(r"a fifth more men \\ (as where sons were \\ preferred): \ men lose", font_size=17, color=MEN),
-            label(r"more women than men \\ with degrees: \ more \\ of them stay single \\ or marry down", font_size=17,
+            flush(r"a fifth more men \\ (as where sons were \\ preferred): \ men lose", font_size=17, color=MEN),
+            flush(r"more women than men \\ with degrees: \ more \\ of them stay single \\ or marry down", font_size=17,
                   color=CHILD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.3)
         tag = island_tag(corner=DR, font_size=14)

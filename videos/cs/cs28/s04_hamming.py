@@ -46,13 +46,13 @@ class Hamming(WatchScene):
         bad = 5
         newv = mono(str(fl[bad - 1]), 30, NO).move_to(vals[bad - 1])
         lines = VGroup(
-            label(rf"four data bits \ ({''.join(map(str, h['data']))}) \ sit in the overlaps; \\ three check bits "
+            flush(rf"four data bits \ ({''.join(map(str, h['data']))}) \ sit in the overlaps; \\ three check bits "
                   r"make each circle's count of 1s \textbf{even}", font_size=22, color=WHITE),
             label(r"seven bits sent: \ rate $\tfrac47$", font_size=22, color=GREY_A),
             label(r"the channel flips $d_2$", font_size=22, color=NO),
-            label(r"circles A and C are now odd, \ B is even: \\ the bad bit is in A and C but not B: \ $d_2$",
+            flush(r"circles A and C are now odd, \ B is even: \\ the bad bit is in A and C but not B: \ $d_2$",
                   font_size=22, color=YES),
-            label(r"each of the 7 positions has a different pattern of circles, \\ so every single flip is "
+            flush(r"each of the 7 positions has a different pattern of circles, \\ so every single flip is "
                   r"located, \ and flipped back", font_size=22, color=HEAD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).next_to(circ, RIGHT, buff=0.9).align_to(circ, UP)
         fit_right(lines)
@@ -104,13 +104,13 @@ class Hamming(WatchScene):
                       color=NO).next_to(rgrp, DOWN, buff=0.45).align_to(grp, LEFT)
         lines = VGroup(
             label(r"column $j$ of $H$ is $j$ written in binary", font_size=22, color=WHITE),
-            label(r"a codeword satisfies $H c^{\mathsf T} = 0$: \\ each row is one of the three circles", font_size=22,
+            flush(r"a codeword satisfies $H c^{\mathsf T} = 0$: \\ each row is one of the three circles", font_size=22,
                   color=GREY_A),
-            label(r"one flip at position $j$ adds column $j$: \\ the \textbf{syndrome} $H r^{\mathsf T}$ \textbf{is} "
+            flush(r"one flip at position $j$ adds column $j$: \\ the \textbf{syndrome} $H r^{\mathsf T}$ \textbf{is} "
                   r"$j$ in binary", font_size=22, color=NO),
-            label(r"$2^r - 1$ positions, \ $r$ checks: \\ Hamming(15,11), \ (31,26), \ $\ldots$", font_size=22,
+            flush(r"$2^r - 1$ positions, \ $r$ checks: \\ Hamming(15,11), \ (31,26), \ $\ldots$", font_size=22,
                   color=DATA),
-            label(r"\textbf{perfect}: \ the balls of radius 1 around \\ the 16 codewords cover all $2^7 = 128$ words "
+            flush(r"\textbf{perfect}: \ the balls of radius 1 around \\ the 16 codewords cover all $2^7 = 128$ words "
                   r"exactly \ ($16 \times 8$)", font_size=22, color=YES),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).next_to(grp, RIGHT, buff=1.0).align_to(grp, UP)
         fit_right(lines)
@@ -202,12 +202,12 @@ class Hamming(WatchScene):
             DOWN, aligned_edge=LEFT, buff=0.12).move_to(ax.c2p(0.65, 5.1))
         s1 = next(s for s in h["sim"] if s["p"] == 0.01)
         notes = VGroup(
-            label(rf"at $p = 0.01$: \ Hamming leaves {s1['exact'] * 1e4:.1f} errors in 10{{,}}000 \\ instead of "
+            flush(rf"at $p = 0.01$: \ Hamming leaves {s1['exact'] * 1e4:.1f} errors in 10{{,}}000 \\ instead of "
                   r"100, \ spending only 3 bits per 4", font_size=21, color=YES),
-            label(r"simulated: \ 20{,}000 blocks per point \\ agree with the exact curve", font_size=21, color=GREY_A),
-            label(r"\textbf{ECC memory}: \ Hamming plus one parity bit \\ (SECDED) \ guards every 64-bit word \\ "
+            flush(r"simulated: \ 20{,}000 blocks per point \\ agree with the exact curve", font_size=21, color=GREY_A),
+            flush(r"\textbf{ECC memory}: \ Hamming plus one parity bit \\ (SECDED) \ guards every 64-bit word \\ "
                   r"with 8 check bits", font_size=21, color=HEAD),
-            label(r"it corrects one flip, \ detects two: \\ part of the defence against cosmic rays \\ and Rowhammer \ (Part 5)",
+            flush(r"it corrects one flip, \ detects two: \\ part of the defence against cosmic rays \\ and Rowhammer \ (Part 5)",
                   font_size=21, color=DATA),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).next_to(ax, RIGHT, buff=0.7).align_to(ax, UP)
         fit_right(notes)

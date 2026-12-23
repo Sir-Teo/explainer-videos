@@ -156,12 +156,12 @@ class Beach(VoiceoverScene):
         po = Dot(a.c2p(be["n_opt"], be["cost_opt"]), radius=0.09, color=COMPETE)
         pf = Dot(a.c2p(be["n_free"], be["cost_free"]), radius=0.09, color=ENTRANT)
         side = VGroup(
-            label(r"Steven Salop (1979): \\ the coast as a circle, \\ a cost to set up a stall", font_size=20),
+            flush(r"Steven Salop (1979): \\ the coast as a circle, \\ a cost to set up a stall", font_size=20),
             MathTex(r"n_{\text{free}} = \sqrt{t/F}, \quad n_{\text{best}} = \tfrac12 \sqrt{t/F}", font_size=30,
                     color=EQ),
-            label(rf"free entry: \ {n_free}; \\ the planner's best: \ {be['n_opt']:.0f}", font_size=21,
+            flush(rf"free entry: \ {n_free}; \\ the planner's best: \ {be['n_opt']:.0f}", font_size=21,
                   color=ENTRANT),
-            label(r"each newcomer mostly steals \\ customers, \ which is private gain, \\ not social gain: \ "
+            flush(r"each newcomer mostly steals \\ customers, \ which is private gain, \\ not social gain: \ "
                   r"too many sellers", font_size=20, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.3)
         tag = published_tag(r"Salop, Bell Journal 10(1) (1979); \ the numbers: \ Agora", corner=DR, font_size=13)

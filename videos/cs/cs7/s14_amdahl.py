@@ -77,9 +77,9 @@ class Amdahl(WatchScene):
                                                                              buff=0.1))
         notes = VGroup(
             label(r"corollary: \ make the common case fast", font_size=24, color=YES),
-            label(r"and look for the part you did not speed up: \\ it is now most of the time", font_size=22,
+            flush(r"and look for the part you did not speed up: \\ it is now most of the time", font_size=22,
                   color=GREY_A),
-            label(r"Gustafson (1988): \ bigger machines run bigger problems, \\ and the parallel part grows",
+            flush(r"Gustafson (1988): \ bigger machines run bigger problems, \\ and the parallel part grows",
                   font_size=20, color=GREY_B),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.3).shift(DOWN * 0.3)
         with self.voiceover(

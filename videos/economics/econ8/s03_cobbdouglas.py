@@ -39,8 +39,8 @@ class CobbDouglas(VoiceoverScene):
             MathTex(r"\log\frac{Y}{L} = \log A + \beta \log\frac{K}{L}", font_size=36),
             label(rf"slope $\beta$ = {b:.3f}: \ capital's exponent", font_size=24, color=CAP),
             label(rf"labour's: \ $1 - \beta$ = {1 - b:.3f}; \ $A$ = {d['A']:.3f}", font_size=24, color=LAB),
-            label(r"constant returns imposed: \ the exponents \\ must add up to one", font_size=22, color=GREY_A),
-            label(r"24 years, \ one regression, \ no standard errors \\ reported in 1928", font_size=22,
+            flush(r"constant returns imposed: \ the exponents \\ must add up to one", font_size=22, color=GREY_A),
+            flush(r"24 years, \ one regression, \ no standard errors \\ reported in 1928", font_size=22,
                   color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.28).to_edge(RIGHT, buff=0.4)
         tag = published_tag(r"data: Cobb and Douglas (1928) via Felipe and Adams (2005); fitted on screen",
@@ -136,7 +136,7 @@ class CobbDouglas(VoiceoverScene):
             MathTex(r"q = A\,\bigl[s K^{\rho} + (1-s) L^{\rho}\bigr]^{\nu/\rho}, \quad \sigma = \frac{1}{1-\rho}",
                     font_size=32),
             label(r"Arrow, Chenery, Minhas and Solow (1961): \ CES", font_size=21, color=GREY_B),
-            label(r"$\sigma$, \ the elasticity of substitution: \\ the percent change in $K/L$ \\ per percent change "
+            flush(r"$\sigma$, \ the elasticity of substitution: \\ the percent change in $K/L$ \\ per percent change "
                   r"in $w/r$", font_size=23, color=E.ACCENT),
             names,
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.35)

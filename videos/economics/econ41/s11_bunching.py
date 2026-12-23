@@ -33,10 +33,10 @@ class Bunching(VoiceoverScene):
         kl = label(rf"the rate rises from {100 * B['t0']:.0f}\% to {100 * B['t1']:.0f}\%", font_size=17,
                    color=RATE).next_to(ax.ax.c2p(B["z_star"], ymax), UP, buff=0.05)
         side = VGroup(
-            label(rf"{B['n']:,} taxpayers \\ on the Island", font_size=18, color=WHITE),
-            label(r"just above the kink, \\ each extra dollar \\ is taxed more: \\ some stop at it", font_size=18,
+            flush(rf"{B['n']:,} taxpayers \\ on the Island", font_size=18, color=WHITE),
+            flush(r"just above the kink, \\ each extra dollar \\ is taxed more: \\ some stop at it", font_size=18,
                   color=RATE),
-            label(rf"{100 * B['share_bunched']:.1f}\% of taxpayers \\ choose to sit at the kink", font_size=18,
+            flush(rf"{100 * B['share_bunched']:.1f}\% of taxpayers \\ choose to sit at the kink", font_size=18,
                   color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.35)
         tag = island_tag(corner=DR, font_size=14)
@@ -76,13 +76,13 @@ class Bunching(VoiceoverScene):
         eq = MathTex(r"\hat e = \frac{b}{z^{*} \, \ln\!\big(\frac{1 - t_0}{1 - t_1}\big)}", font_size=34).to_edge(
             UP, buff=0.3)
         side = VGroup(
-            label(r"grey: \ a window \\ around the kink", font_size=17, color=GREY_A),
-            label(r"gold: \ a polynomial \\ fitted outside it: \\ what the histogram \\ would be with no kink",
+            flush(r"grey: \ a window \\ around the kink", font_size=17, color=GREY_A),
+            flush(r"gold: \ a polynomial \\ fitted outside it: \\ what the histogram \\ would be with no kink",
                   font_size=17, color=TOP),
-            label(rf"excess mass $b$: \\ {B['b']:.2f} thousand of income \\ at the kink's density", font_size=17,
+            flush(rf"excess mass $b$: \\ {B['b']:.2f} thousand of income \\ at the kink's density", font_size=17,
                   color=WHITE),
-            label(rf"estimate: \ {B['e_hat']:.2f}; \\ planted: \ {B['e']:.2f}", font_size=20, color=E.ACCENT),
-            label(rf"with larger frictions: \\ {B['noisy_e_hat']:.2f}", font_size=17, color=LOSS),
+            flush(rf"estimate: \ {B['e_hat']:.2f}; \\ planted: \ {B['e']:.2f}", font_size=20, color=E.ACCENT),
+            flush(rf"with larger frictions: \\ {B['noisy_e_hat']:.2f}", font_size=17, color=LOSS),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.3)
         tag = island_tag(corner=DR, font_size=14)
         with self.voiceover(

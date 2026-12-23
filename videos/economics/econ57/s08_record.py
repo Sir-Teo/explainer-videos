@@ -25,9 +25,9 @@ class Record(VoiceoverScene):
                                                                            buff=0.08)
                          for r in rows if r["dm_p"] < 0.05])
         side = VGroup(
-            label(rf"gold: \ the Federal Reserve staff's \\ Greenbook, \ {G['first_year']}--{G['last_year']}",
+            flush(rf"gold: \ the Federal Reserve staff's \\ Greenbook, \ {G['first_year']}--{G['last_year']}",
                   font_size=18, color=GB),
-            label(r"blue: \ the professional forecasters, \\ the same quarters", font_size=18, color=SPF),
+            flush(r"blue: \ the professional forecasters, \\ the same quarters", font_size=18, color=SPF),
             label(r"$\ast$: \ the staff better, \ Diebold--Mariano, \ 5\%", font_size=18, color=GB),
             label(r"the GDP deflator, \ today's data", font_size=16, color=GREY_B),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.35)

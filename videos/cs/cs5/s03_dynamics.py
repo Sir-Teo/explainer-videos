@@ -99,7 +99,7 @@ class Dynamics(WatchScene):
         side = VGroup(
             label(r"two stable states: \ approximately $(0, 1)$ and $(1, 0)$", font_size=26, color=YES),
             label(r"one saddle: \ $v_1 = v_2 = \tfrac12$", font_size=26, color=NO),
-            label(r"the diagonal is the watershed: \\ start above it and you end at $(0, 1)$, \\ below it at $(1, 0)$",
+            flush(r"the diagonal is the watershed: \\ start above it and you end at $(0, 1)$, \\ below it at $(1, 0)$",
                   font_size=24, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).move_to(RIGHT * 3.6 + UP * 0.4)
         with self.voiceover(

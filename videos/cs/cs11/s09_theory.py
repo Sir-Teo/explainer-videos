@@ -117,10 +117,10 @@ class Theory(WatchScene):
                                                                                             buff=0.1)
         side = VGroup(
             label(r"the adversary, \ in phases:", font_size=20, color=GREY_A),
-            label(r"fill the heap with blocks of size $s$, \\ up to $M$ bytes live", font_size=19, color=GREY_A),
-            label(r"free half of them, \ choosing so \\ no hole of $2s$ remains", font_size=19, color=GREY_A),
-            label(r"double $s$: \ every new block \\ needs fresh memory", font_size=19, color=GREY_A),
-            label("first fit, simulated: \\\\ matches this reference trace", font_size=20, color=NO),
+            flush(r"fill the heap with blocks of size $s$, \\ up to $M$ bytes live", font_size=19, color=GREY_A),
+            flush(r"free half of them, \ choosing so \\ no hole of $2s$ remains", font_size=19, color=GREY_A),
+            flush(r"double $s$: \ every new block \\ needs fresh memory", font_size=19, color=GREY_A),
+            flush("first fit, simulated: \\\\ matches this reference trace", font_size=20, color=NO),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.2).next_to(ax, RIGHT, buff=0.7)
         punch = label("$n =$ largest / smallest block; \\\\ this replay is not a proof against all allocators",
                       font_size=21, color=YES).to_edge(DOWN, buff=0.3)

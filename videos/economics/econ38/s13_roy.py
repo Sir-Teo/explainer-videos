@@ -22,12 +22,12 @@ class Roy(VoiceoverScene):
                        for a, b, s in zip(w1, w2, sec) if 1.4 < a < 3.8 and 1.0 < b < 4.0])
         diag = seg(ax, 1.4, 1.4, 3.8, 3.8, WHITE, 2, dashed=True)
         side = VGroup(
-            label(r"each dot: \ one islander's \\ two possible wages", font_size=18, color=GREY_A),
-            label(r"blue: \ fishes; \ gold: \\ the boatyard \ (net of \\ the cost of switching)", font_size=18,
+            flush(r"each dot: \ one islander's \\ two possible wages", font_size=18, color=GREY_A),
+            flush(r"blue: \ fishes; \ gold: \\ the boatyard \ (net of \\ the cost of switching)", font_size=18,
                   color=WHITE),
-            label(rf"fishers seen: \ {R['mean1_obs']:.2f}; \\ everyone as a fisher: \ {R['mean1_all']:.2f}",
+            flush(rf"fishers seen: \ {R['mean1_obs']:.2f}; \\ everyone as a fisher: \ {R['mean1_all']:.2f}",
                   font_size=18, color=FISH),
-            label(rf"boatbuilders seen: \ {R['mean2_obs']:.2f}; \\ everyone at the boatyard: \ {R['mean2_all']:.2f}",
+            flush(rf"boatbuilders seen: \ {R['mean2_obs']:.2f}; \\ everyone at the boatyard: \ {R['mean2_all']:.2f}",
                   font_size=18, color=BOAT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.4)
         tag = island_tag(corner=DR, font_size=14)

@@ -34,13 +34,13 @@ class Commitment(VoiceoverScene):
         st = Dot(a.c2p(qL, qF), radius=0.1, color=LEADER)
         stl = label(r"Stackelberg", font_size=15, color=LEADER).next_to(st, UR, buff=0.05)
         side = VGroup(
-            label(r"Heinrich von Stackelberg (1934): \\ one firm moves first, \ and the other knows it", font_size=21),
-            label(r"Crusoe builds first, \ knowing Dara will reply: \\ he picks the best point on her reply curve",
+            flush(r"Heinrich von Stackelberg (1934): \\ one firm moves first, \ and the other knows it", font_size=21),
+            flush(r"Crusoe builds first, \ knowing Dara will reply: \\ he picks the best point on her reply curve",
                   font_size=21, color=LEADER),
-            label(rf"Crusoe: \ {qL:.0f} boats, \ \${piL:,.1f}; \\ Dara: \ {qF:.1f} boats, \ \${piF:,.2f}".replace(
+            flush(rf"Crusoe: \ {qL:.0f} boats, \ \${piL:,.1f}; \\ Dara: \ {qF:.1f} boats, \ \${piF:,.2f}".replace(
                 ",", "{,}"), font_size=22, color=EQ),
             label(rf"price \${P:.1f}: \ lower than Cournot's \$40", font_size=21, color=COMPETE),
-            label(r"moving first pays \ only if it can't be undone: \\ boats already built, \ not a promise",
+            flush(r"moving first pays \ only if it can't be undone: \\ boats already built, \ not a promise",
                   font_size=21, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.35)
         tag = published_tag(r"von Stackelberg, \emph{Marktform und Gleichgewicht} (1934); \ the numbers: \ Agora",
@@ -90,15 +90,15 @@ class Commitment(VoiceoverScene):
         dl = label(rf"{d['deter_k']:.0f}: \ Dara stays out", font_size=15, color=EQ).next_to(a.c2p(44, 0), UP,
                                                                                          buff=0.12)
         side = VGroup(
-            label(rf"Avinash Dixit (1980): \ a slip costs \${p['r']:.0f} to build, \\ \${p['c']:.0f} to use; \ "
+            flush(rf"Avinash Dixit (1980): \ a slip costs \${p['r']:.0f} to build, \\ \${p['c']:.0f} to use; \ "
                   rf"Dara would pay \${p['F']:.0f} to set up", font_size=21),
-            label(r"slips Crusoe has already built \\ cost him only \$10 a boat to use: \\ he will use them if Dara "
+            flush(r"slips Crusoe has already built \\ cost him only \$10 a boat to use: \\ he will use them if Dara "
                   r"enters", font_size=21, color=LEADER),
-            label(r"but only up to a point: \ capacity beyond 40 \\ he would leave idle, \ so it frightens nobody",
+            flush(r"but only up to a point: \ capacity beyond 40 \\ he would leave idle, \ so it frightens nobody",
                   font_size=21, color=GREY_A),
-            label(rf"at {d['deter_k']:.0f} slips Dara's profit is zero: \\ Crusoe earns \${d['pi_deter']:.0f}, \ "
+            flush(rf"at {d['deter_k']:.0f} slips Dara's profit is zero: \\ Crusoe earns \${d['pi_deter']:.0f}, \ "
                   rf"against \${d['pi_acc']:.0f} \\ if he lets her in", font_size=22, color=EQ),
-            label(rf"six more slips than a monopolist needs: \\ \${d['pi_mono'] - d['pi_deter']:.0f} a year, \ "
+            flush(rf"six more slips than a monopolist needs: \\ \${d['pi_mono'] - d['pi_deter']:.0f} a year, \ "
                   r"spent on keeping Dara out", font_size=21, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.28).to_edge(RIGHT, buff=0.35)
         tag = published_tag(r"Dixit, Economic Journal 90(357) (1980); \ the numbers: \ Agora", corner=DR, font_size=13)
@@ -140,13 +140,13 @@ class Commitment(VoiceoverScene):
         a = ax.ax
         dots = VGroup(*[Dot(a.c2p(F, p), radius=0.05, color=colors[r]) for F, p, r in zip(Fs, prof, reg)])
         side = VGroup(
-            label(r"low setup cost: \ no credible capacity keeps Dara out; \\ Crusoe lets her in and leads",
+            flush(r"low setup cost: \ no credible capacity keeps Dara out; \\ Crusoe lets her in and leads",
                   font_size=21, color=CARTEL),
-            label(r"middle: \ Crusoe builds extra slips to keep her out \\ (strategic deterrence)", font_size=21,
+            flush(r"middle: \ Crusoe builds extra slips to keep her out \\ (strategic deterrence)", font_size=21,
                   color=EQ),
-            label(r"high: \ the monopoly's own 30 slips \\ already keep her out \ (blockaded entry)", font_size=21,
+            flush(r"high: \ the monopoly's own 30 slips \\ already keep her out \ (blockaded entry)", font_size=21,
                   color=COMPETE),
-            label(r"Joe Bain had named all three in 1956; \\ Dixit showed which threats are believable",
+            flush(r"Joe Bain had named all three in 1956; \\ Dixit showed which threats are believable",
                   font_size=21, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.35)
         tag = agora_tag(corner=DR, font_size=15)

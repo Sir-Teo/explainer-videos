@@ -116,7 +116,7 @@ class Record(VoiceoverScene):
                   color=TEXT),
             label(rf"goods prices, \ 2025: \ {100 * P['goods_2025']:+.1f}\%", font_size=17, color=TEXT),
             label(rf"import prices, \ 2025: \ {100 * P['imports_2025']:+.1f}\%", font_size=17, color=ROW),
-            label(r"retail pass-through by September 2025: \\ about a fifth \ (Cavallo et al.)", font_size=17,
+            flush(r"retail pass-through by September 2025: \\ about a fifth \ (Cavallo et al.)", font_size=17,
                   color=TEXT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.22).next_to(key, DOWN, buff=0.4).align_to(key, LEFT)
         tag = published_tag(r"BLS via FRED: \ CUSR0000SACL1E, \ IREXFDFLS; \ Cavallo, \ Llamas and Vazquez, \ NBER "

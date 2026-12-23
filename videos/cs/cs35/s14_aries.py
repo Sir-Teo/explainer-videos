@@ -104,10 +104,10 @@ class Aries(WatchScene):
         for r in range(1, 5):
             tab.cells[r][3].set_color(YES)
         notes = VGroup(
-            label(r"$T_3$ committed and ended; \ $T_2$ committed; \\ $T_1$ was still running: \ a \textbf{loser}",
+            flush(r"$T_3$ committed and ended; \ $T_2$ committed; \\ $T_1$ was still running: \ a \textbf{loser}",
                   font_size=20, color=WHITE),
-            label(r"page 0 has lost $T_3$'s last two changes \\ (no-force)", font_size=20, color=HEAD),
-            label(r"page 3 holds $T_1$'s first change \\ (steal)", font_size=20, color=NO),
+            flush(r"page 0 has lost $T_3$'s last two changes \\ (no-force)", font_size=20, color=HEAD),
+            flush(r"page 3 holds $T_1$'s first change \\ (steal)", font_size=20, color=NO),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).next_to(tab, RIGHT, buff=0.6).align_to(tab, UP)
         with self.voiceover(
             "Here is a crash, from our implementation. <bookmark mark='a'/> Three transactions updated four pages. "
@@ -208,9 +208,9 @@ class Aries(WatchScene):
         lines = VGroup(
             label(rf"over all runs: \ {num(R['redone'])} updates redone, \ {num(R['skipped'])} skipped by page LSN, \ "
                   rf"{num(R['undone'])} undone", font_size=20, color=WHITE),
-            label(r"\textbf{checkpoints} bound the work: \ write the active-transaction and dirty-page tables \\ to "
+            flush(r"\textbf{checkpoints} bound the work: \ write the active-transaction and dirty-page tables \\ to "
                   r"the log, \ and analysis starts there", font_size=20, color=HEAD),
-            label(r"the same three ideas \ (WAL, \ repeating history, \ logged undo) \ are in DB2, \ SQL Server and "
+            flush(r"the same three ideas \ (WAL, \ repeating history, \ logged undo) \ are in DB2, \ SQL Server and "
                   r"many others; \\ PostgreSQL redoes and never undoes, \ because its old versions stay in the table",
                   font_size=20, color=LAM),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).next_to(tab, DOWN, buff=0.6).set_x(0)

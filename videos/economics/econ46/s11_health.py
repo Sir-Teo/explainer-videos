@@ -68,9 +68,9 @@ class Health(VoiceoverScene):
                             label(rf"{100 * v:+.1f}".replace("-", "{-}"), font_size=16, color=WHITE).next_to(r, DOWN,
                                                                                                       buff=0.06)))
         side = VGroup(
-            label(rf"control schools: \\ {100 * W['absence_control']:.0f}\% of days absent", font_size=18, color=WHITE),
-            label(r"the within-school \\ comparison misses \\ the spillover", font_size=18, color=HOLD),
-            label(rf"with no spillover: \\ within {100 * N0['within']:+.1f}, \\ "
+            flush(rf"control schools: \\ {100 * W['absence_control']:.0f}\% of days absent", font_size=18, color=WHITE),
+            flush(r"the within-school \\ comparison misses \\ the spillover", font_size=18, color=HOLD),
+            flush(rf"with no spillover: \\ within {100 * N0['within']:+.1f}, \\ "
                   rf"whole schools {100 * N0['between_schools']:+.1f}".replace("-", "{-}"), font_size=17,
                   color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.35)
@@ -142,12 +142,12 @@ class Health(VoiceoverScene):
                             label(rf"{100 * r:.0f}\%", font_size=15, color=WHITE).next_to(rect, UP, buff=0.05)))
         xl = label(r"the cash incentive, \ drawn at random", font_size=15, color=GREY_A).next_to(ax, DOWN, buff=0.45)
         side = VGroup(
-            label(rf"Thornton's Malawi, \ 2004: \\ {Th['n']:,} people tested \\ at home".replace(",", "{,}"),
+            flush(rf"Thornton's Malawi, \ 2004: \\ {Th['n']:,} people tested \\ at home".replace(",", "{,}"),
                   font_size=18, color=WHITE),
-            label(rf"no incentive: \ {100 * Th['none']:.0f}\% \\ went to get the result", font_size=18,
+            flush(rf"no incentive: \ {100 * Th['none']:.0f}\% \\ went to get the result", font_size=18,
                   color=CONTROL),
             label(rf"any incentive: \ {100 * Th['any']:.0f}\%", font_size=18, color=HEALTH),
-            label(r"the first cents do \\ most of the work", font_size=18, color=E.ACCENT),
+            flush(r"the first cents do \\ most of the work", font_size=18, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.3)
         tag = data_tag(r"Thornton (2008), \ via the R package causaldata 0.1.4", corner=DL, font_size=12)
         with self.voiceover(
@@ -188,10 +188,10 @@ class Health(VoiceoverScene):
             bars.add(VGroup(rect, label(nm, font_size=14, color=WHITE).next_to(ax.ax.c2p(i, 0.5), DOWN, buff=0.12),
                             label(rf"{100 * r:.0f}\%", font_size=15, color=WHITE).next_to(rect, UP, buff=0.05)))
         side = VGroup(
-            label(r"the clinics were \\ placed at random too", font_size=18, color=WHITE),
-            label(rf"{100 * Th['dist_rates'][0]:.0f}\% within a kilometre, \\ {100 * Th['dist_rates'][-1]:.0f}\% at "
+            flush(r"the clinics were \\ placed at random too", font_size=18, color=WHITE),
+            flush(rf"{100 * Th['dist_rates'][0]:.0f}\% within a kilometre, \\ {100 * Th['dist_rates'][-1]:.0f}\% at "
                   r"three to five", font_size=18, color=TOWN),
-            label(r"a walk costs time, \\ and time is money \\ the poor do not have", font_size=18, color=HOLD),
+            flush(r"a walk costs time, \\ and time is money \\ the poor do not have", font_size=18, color=HOLD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.3)
         tag = data_tag(r"Thornton (2008), \ via the R package causaldata 0.1.4", corner=DL, font_size=12)
         with self.voiceover(

@@ -44,10 +44,10 @@ class Practice(VoiceoverScene):
         g = path(ax, o["t"], o["gap"], color=OUTPUT, width=3, smooth=False)
         u = path(ax, o["t"], [-x for x in o["ugap"]], color=PRICE, width=3, smooth=False)
         side = VGroup(
-            label(r"output gap: \\ real GDP against the CBO's \\ potential, \ \%", font_size=19, color=OUTPUT),
-            label(r"unemployment gap, \ upside down: \\ the CBO's natural rate \\ minus the actual rate", font_size=19,
+            flush(r"output gap: \\ real GDP against the CBO's \\ potential, \ \%", font_size=19, color=OUTPUT),
+            flush(r"unemployment gap, \ upside down: \\ the CBO's natural rate \\ minus the actual rate", font_size=19,
                   color=PRICE),
-            label(r"they move together, \\ the unemployment gap \\ by about half as much", font_size=19,
+            flush(r"they move together, \\ the unemployment gap \\ by about half as much", font_size=19,
                   color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.45).to_edge(RIGHT, buff=0.3)
         tag = data_tag(r"BEA: \ real GDP; \ CBO: \ potential GDP and the natural rate; \ BLS: \ unemployment; \ "
@@ -118,7 +118,7 @@ class Practice(VoiceoverScene):
             label(rf"recessions: \ {s['rec_mean']:.0f} months", font_size=20, color=PRICE),
             label(rf"since 1945: \ {s['exp_mean_post']:.0f} against {s['rec_mean_post']:.0f}", font_size=21,
                   color=E.ACCENT),
-            label(rf"the longest: \ {s['longest_exp']} months, \\ from {s['longest_exp_start']}", font_size=19,
+            flush(rf"the longest: \ {s['longest_exp']} months, \\ from {s['longest_exp_start']}", font_size=19,
                   color=OUTPUT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.3)
         tag = data_tag(r"NBER's business cycle dates, \ via FRED's recession indicator", corner=DR, font_size=12)

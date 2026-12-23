@@ -30,9 +30,9 @@ class Innovation(VoiceoverScene):
                 ax.ax.c2p(py[-1], np.log10(pr[-1])), UL, buff=0.12)),
         )
         side = VGroup(
-            label(rf"a fall of \\ {100 * So['fall_total']:.1f}\%", font_size=22, color=SOLAR),
-            label(r"each step down \\ the log scale is \\ a tenfold fall", font_size=18, color=GREY_A),
-            label(r"the costs of wind \\ and batteries fell \\ steeply too", font_size=18, color=WHITE),
+            flush(rf"a fall of \\ {100 * So['fall_total']:.1f}\%", font_size=22, color=SOLAR),
+            flush(r"each step down \\ the log scale is \\ a tenfold fall", font_size=18, color=GREY_A),
+            flush(r"the costs of wind \\ and batteries fell \\ steeply too", font_size=18, color=WHITE),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.3)
         tag = data_tag(r"IRENA and other sources, \ via Our World in Data", corner=DL, font_size=12)
         with self.voiceover(
@@ -71,10 +71,10 @@ class Innovation(VoiceoverScene):
         eq = MathTex(r"\log p = a + b \log Q, \qquad 1 - 2^{\,b} = \text{the learning rate}", font_size=28,
                      color=THEORY).to_edge(UP, buff=0.45)
         side = VGroup(
-            label(rf"{fy[0]}--{fy[-1]}: \ capacity \\ doubled {So['doublings']:.0f} times", font_size=18,
+            flush(rf"{fy[0]}--{fy[-1]}: \ capacity \\ doubled {So['doublings']:.0f} times", font_size=18,
                   color=WHITE),
-            label(rf"each doubling: \\ price down \\ {100 * So['learning_rate']:.0f}\%", font_size=22, color=SOLAR),
-            label(r"learning by doing: \\ the more is built, \\ the cheaper it gets, \\ and the first buyers \\ pay "
+            flush(rf"each doubling: \\ price down \\ {100 * So['learning_rate']:.0f}\%", font_size=22, color=SOLAR),
+            flush(r"learning by doing: \\ the more is built, \\ the cheaper it gets, \\ and the first buyers \\ pay "
                   r"for everyone's \\ learning", font_size=17, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.3)
         tag = data_tag(r"IRENA, \ via Our World in Data; \ fitted here", corner=DL, font_size=12)
@@ -114,12 +114,12 @@ class Innovation(VoiceoverScene):
         lines = VGroup(*[path(ax, t, cases[k]["share"], cols[k], 3.0, smooth=False) for k in cols])
         policy = shade(ax, [(0, 40)], 0, 1.0, color=RECESS, opacity=0.5)
         side = VGroup(
-            label(r"grey: \ laissez-faire: \\ research follows \\ the bigger, dirty \\ market", font_size=17,
+            flush(r"grey: \ laissez-faire: \\ research follows \\ the bigger, dirty \\ market", font_size=17,
                   color=DIRTY),
-            label(r"red: \ a 20\% tax \\ for 40 years: \ not \\ enough to turn it", font_size=17, color=LOSS),
-            label(r"green: \ the same tax \\ with a research \\ subsidy: \ research \\ switches, \ and stays",
+            flush(r"red: \ a 20\% tax \\ for 40 years: \ not \\ enough to turn it", font_size=17, color=LOSS),
+            flush(r"green: \ the same tax \\ with a research \\ subsidy: \ research \\ switches, \ and stays",
                   font_size=17, color=CLEAN),
-            label(r"purple: \ a 40\% tax \\ alone does it too, \\ at a higher cost", font_size=17, color=POLICY),
+            flush(r"purple: \ a 40\% tax \\ alone does it too, \\ at a higher cost", font_size=17, color=POLICY),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.3)
         tag = island_tag(corner=DR, font_size=14)
         with self.voiceover(

@@ -72,10 +72,10 @@ class Cycle(VoiceoverScene):
                      font_size=26).to_edge(RIGHT, buff=0.25).shift(UP * 2.4)
         side = VGroup(
             label(r"fit the data closely...", font_size=19, color=OUTPUT),
-            label(r"...but keep the trend smooth: \\ penalize changes in its slope", font_size=19, color=E.ACCENT),
-            label(r"$\lambda = 1600$ for quarterly data: \\ a convention, \ not an estimate", font_size=19,
+            flush(r"...but keep the trend smooth: \\ penalize changes in its slope", font_size=19, color=E.ACCENT),
+            flush(r"$\lambda = 1600$ for quarterly data: \\ a convention, \ not an estimate", font_size=19,
                   color=HOLD),
-            label(rf"the cycle's standard deviation: \\ {C['sd_hp']:.1f}\% of output", font_size=19, color=OUTPUT),
+            flush(rf"the cycle's standard deviation: \\ {C['sd_hp']:.1f}\% of output", font_size=19, color=OUTPUT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).next_to(eq, DOWN, buff=0.4)
         if side.get_right()[0] > 7.0:
             side.shift(LEFT * (side.get_right()[0] - 6.95))
@@ -115,13 +115,13 @@ class Cycle(VoiceoverScene):
         hp = path(ax, C["t"], C["hp"], OUTPUT, 2.5, smooth=False, yr=(-12, 10))
         hm = path(ax, C["ham_t"], C["ham"], TECH, 2.5, smooth=False, yr=(-12, 10))
         side = VGroup(
-            label(r"Hamilton, \ 2018: \\ ``Why you should never \\ use the HP filter''", font_size=20,
+            flush(r"Hamilton, \ 2018: \\ ``Why you should never \\ use the HP filter''", font_size=20,
                   color=TECH),
-            label(r"it can invent cycles \\ the data do not have, \\ and it rewrites the end", font_size=19,
+            flush(r"it can invent cycles \\ the data do not have, \\ and it rewrites the end", font_size=19,
                   color=HOLD),
-            label(r"his cycle: \ the error in \\ forecasting output two years \\ ahead from its last four "
+            flush(r"his cycle: \ the error in \\ forecasting output two years \\ ahead from its last four "
                   r"quarters", font_size=19, color=TECH),
-            label(rf"the two agree on timing \\ (correlation {C['corr_hp_ham']:.2f}), \\ not on size: \ "
+            flush(rf"the two agree on timing \\ (correlation {C['corr_hp_ham']:.2f}), \\ not on size: \ "
                   rf"{C['sd_ham']:.1f}\% against {C['sd_hp']:.1f}\%", font_size=19, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.38).to_edge(RIGHT, buff=0.3)
         tag = published_tag(r"Hamilton, \ \emph{Review of Economics and Statistics} 100(5) (2018); \ BEA via FRED",
@@ -160,12 +160,12 @@ class Cycle(VoiceoverScene):
         late = path(ax, t[k], np.array(C["late"])[k], OUTPUT, 3, smooth=False)
         e_end, l_end = C["early"][-1], C["late"][-1]
         side = VGroup(
-            label(r"gold: \ the HP cycle as it looked \\ with data to the autumn of 2008", font_size=19,
+            flush(r"gold: \ the HP cycle as it looked \\ with data to the autumn of 2008", font_size=19,
                   color=E.ACCENT),
-            label(rf"2008, \ third quarter: \ {e_end:+.1f}\% \\ (below trend)", font_size=19, color=E.ACCENT),
-            label(r"green: \ the same quarters, \\ filtered with today's data", font_size=19, color=OUTPUT),
-            label(rf"the same quarter: \ {l_end:+.1f}\% \\ (above trend)", font_size=19, color=OUTPUT),
-            label(r"near the end the trend is a guess \\ about data that have not arrived", font_size=20,
+            flush(rf"2008, \ third quarter: \ {e_end:+.1f}\% \\ (below trend)", font_size=19, color=E.ACCENT),
+            flush(r"green: \ the same quarters, \\ filtered with today's data", font_size=19, color=OUTPUT),
+            flush(rf"the same quarter: \ {l_end:+.1f}\% \\ (above trend)", font_size=19, color=OUTPUT),
+            flush(r"near the end the trend is a guess \\ about data that have not arrived", font_size=20,
                   color=HOLD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.3)
         tag = data_tag(r"BEA: \ real GDP, \ via FRED; \ this film's filtering", corner=DR, font_size=12)

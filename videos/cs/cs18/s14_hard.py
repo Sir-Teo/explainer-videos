@@ -41,12 +41,12 @@ class Hard(WatchScene):
         tour = VGroup(*[Line(pos[cyc[i]], pos[cyc[(i + 1) % 20]], color=HEAD, stroke_width=6) for i in range(20)])
         start = Circle(radius=0.2, color=YES, stroke_width=3).move_to(pos[cyc[0]])
         side = VGroup(
-            label(r"the twenty corners of a dodecahedron, \\ drawn flat", font_size=21, color=GREY_A),
-            label(r"the puzzle: \ travel along the edges \\ through every corner exactly once, \\ and return",
+            flush(r"the twenty corners of a dodecahedron, \\ drawn flat", font_size=21, color=GREY_A),
+            flush(r"the puzzle: \ travel along the edges \\ through every corner exactly once, \\ and return",
                   font_size=21, color=GREY_A),
-            label(f"backtracking finds all {d['dodeca_cycles']} such cycles \\\\ with reverse orientations and starting positions identified", font_size=21,
+            flush(f"backtracking finds all {d['dodeca_cycles']} such cycles \\\\ with reverse orientations and starting positions identified", font_size=21,
                   color=HEAD),
-            label(r"twenty vertices are easy; \\ the trouble is how the search grows with $n$", font_size=21,
+            flush(r"twenty vertices are easy; \\ the trouble is how the search grows with $n$", font_size=21,
                   color=NO),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).to_edge(RIGHT, buff=0.4)
         if side.width > 5.6:

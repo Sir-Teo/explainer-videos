@@ -33,7 +33,7 @@ class Thrift(VoiceoverScene):
             label(rf"investment fixed at {T['I']:.0f}", font_size=20, color=INVEST),
             label(rf"equilibrium where $S = I$: \ $Y = {f['Y0']:.0f}$", font_size=21, color=OUTPUT),
             label(rf"everyone tries to save {T['da']:.0f} more", font_size=21, color=PRICE),
-            label(rf"income falls to {f['Y1']:.0f}; \\ saving is still {f['S1']:.0f}", font_size=21, color=PRICE),
+            flush(rf"income falls to {f['Y1']:.0f}; \\ saving is still {f['S1']:.0f}", font_size=21, color=PRICE),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.38).to_edge(RIGHT, buff=0.45)
         tag = island_tag(corner=DR, font_size=14)
         with self.voiceover(

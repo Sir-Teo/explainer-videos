@@ -55,10 +55,10 @@ class Perturbation(VoiceoverScene):
         c1 = path(ax, k, d1, ERR, 2.6)
         c2 = path(ax, k, d2, PERT, 2.6)
         side = VGroup(
-            label(r"white: \ the accurate rule \\ (collocation, \ degree 10)", font_size=17, color=WHITE),
+            flush(r"white: \ the accurate rule \\ (collocation, \ degree 10)", font_size=17, color=WHITE),
             label(r"red: \ first order", font_size=18, color=ERR),
             label(r"orange: \ second order", font_size=18, color=PERT),
-            label(rf"worst Euler error \\ on 0.6--1.4: \\ $10^{{{P['ee_first']['max']:.1f}}}$ and "
+            flush(rf"worst Euler error \\ on 0.6--1.4: \\ $10^{{{P['ee_first']['max']:.1f}}}$ and "
                   rf"$10^{{{P['ee_second']['max']:.1f}}}$", font_size=17, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.35)
         with self.voiceover(
@@ -95,11 +95,11 @@ class Perturbation(VoiceoverScene):
                           ax.ax.c2p(2, float(np.interp(2, a, P["safe"]))), color=WHITE, buff=0, stroke_width=2.4,
                           tip_length=0.15)
         side = VGroup(
-            label(r"grey: \ income known \\ for certain", font_size=18, color=GREY_B),
-            label(r"green: \ the same \\ average income, \\ but uncertain", font_size=18, color=EGM),
-            label(rf"at assets of 2: \\ {P['gap_at_2']:.2f} less consumed, \\ a fifth of a year's \\ income saved "
+            flush(r"grey: \ income known \\ for certain", font_size=18, color=GREY_B),
+            flush(r"green: \ the same \\ average income, \\ but uncertain", font_size=18, color=EGM),
+            flush(rf"at assets of 2: \\ {P['gap_at_2']:.2f} less consumed, \\ a fifth of a year's \\ income saved "
                   r"for safety", font_size=18, color=WHITE),
-            label(r"first-order perturbation \\ cannot see this gap: \\ certainty equivalence", font_size=18,
+            flush(r"first-order perturbation \\ cannot see this gap: \\ certainty equivalence", font_size=18,
                   color=ERR),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.35)
         with self.voiceover(

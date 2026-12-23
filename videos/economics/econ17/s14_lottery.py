@@ -61,9 +61,9 @@ class Lottery(VoiceoverScene):
             labs.add(label(nm, font_size=16, color=GREY_A).next_to(a.c2p(i, -0.1), DOWN, buff=0.12))
             nums.add(label(rf"{v:.2f}", font_size=20, color=c).next_to(r, UP, buff=0.08))
         side = VGroup(
-            label(rf"{lt['reps']} lotteries in a district \\ of {TRUTH_STUDENTS:,} pupils".replace(",", "{,}"),
+            flush(rf"{lt['reps']} lotteries in a district \\ of {TRUTH_STUDENTS:,} pupils".replace(",", "{,}"),
                   font_size=20, color=GREY_A),
-            label(r"stronger pupils apply more; \\ siblings, \ weaker on average, \\ get places first", font_size=20,
+            flush(r"stronger pupils apply more; \\ siblings, \ weaker on average, \\ get places first", font_size=20,
                   color=GREY_A),
             label(r"its pupils: \ twice the truth", font_size=21, color=REJECT),
             label(r"ignoring type: \ almost nothing", font_size=21, color=HELD),
@@ -116,9 +116,9 @@ class Lottery(VoiceoverScene):
         side = VGroup(
             label(r"ignoring type", font_size=21, color=HELD),
             label(r"within type", font_size=21, color=STABLE),
-            label(rf"within type: \ mean {lt['mean'][2]:.2f}, \\ spread {lt['sd'][2]:.2f}", font_size=20,
+            flush(rf"within type: \ mean {lt['mean'][2]:.2f}, \\ spread {lt['sd'][2]:.2f}", font_size=20,
                   color=STABLE),
-            label(r"one lottery can miss; \\ the method doesn't", font_size=21, color=E.ACCENT),
+            flush(r"one lottery can miss; \\ the method doesn't", font_size=21, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.4)
         tag = agora_tag(corner=DR, font_size=15)
         with self.voiceover(

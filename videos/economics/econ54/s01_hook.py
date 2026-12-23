@@ -30,8 +30,8 @@ class Hook(VoiceoverScene):
             vl = label(val, font_size=20, color=c).next_to(r, UP, buff=0.12)
             bars.add(VGroup(r, nm, vl))
         side = VGroup(
-            label(r"the official model: \\ trips between zones of the map", font_size=19, color=GRID),
-            label(r"McFadden's: \ each commuter's choice \\ among car, \ bus and train, \\ fitted to a survey "
+            flush(r"the official model: \\ trips between zones of the map", font_size=19, color=GRID),
+            flush(r"McFadden's: \ each commuter's choice \\ among car, \ bus and train, \\ fitted to a survey "
                   r"\\ taken before BART opened", font_size=19, color=EST),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.5).to_edge(RIGHT, buff=0.5)
         tag = published_tag(r"McFadden, \ Access 20 (2002); \ Nobel lecture, \ AER 91(3) (2001)", corner=DR,

@@ -74,8 +74,8 @@ class Hook(VoiceoverScene):
         line70 = VMobject(stroke_color=INFL, stroke_width=2).set_points_as_corners(
             [ax.ax.c2p(x, y) for x, y, yr in pts if yr >= 1969])
         side = VGroup(
-            label(r"1960s: \\ a tidy curve, \\ the menu", font_size=21, color=CB),
-            label(rf"1969: \ {u['u1969']:.1f}\% unemployed, \\ {u['pi1969']:.1f}\% inflation", font_size=20,
+            flush(r"1960s: \\ a tidy curve, \\ the menu", font_size=21, color=CB),
+            flush(rf"1969: \ {u['u1969']:.1f}\% unemployed, \\ {u['pi1969']:.1f}\% inflation", font_size=20,
                   color=CB),
             label(rf"1975: \ {u['u1975']:.1f}\% and {u['pi1975']:.1f}\%", font_size=20, color=INFL),
             label(rf"1980: \ {u['u1980']:.1f}\% and {u['pi1980']:.1f}\%", font_size=20, color=INFL),

@@ -25,13 +25,13 @@ class Practice(VoiceoverScene):
         head = label(r"the insurer's claims per boat \ (mean $\pm$ s.d.)", font_size=24, color=GREY_B).next_to(rows, UP,
                                                                                                          buff=0.3)
         side = VGroup(
-            label(r"why an insurer can be calm \\ about risks that frighten Ana:", font_size=25),
-            label(r"pooled independent risks average out: \\ the spread per policy falls like $1/\sqrt{n}$",
+            flush(r"why an insurer can be calm \\ about risks that frighten Ana:", font_size=25),
+            flush(r"pooled independent risks average out: \\ the spread per policy falls like $1/\sqrt{n}$",
                   font_size=24, color=SAFE),
-            label(r"so a premium of expected loss \\ plus a loading is enough", font_size=24),
-            label(r"but a storm hits every boat at once: \\ correlated risk doesn't pool; \\ that is what "
+            flush(r"so a premium of expected loss \\ plus a loading is enough", font_size=24),
+            flush(r"but a storm hits every boat at once: \\ correlated risk doesn't pool; \\ that is what "
                   r"reinsurance \\ and catastrophe bonds are for", font_size=23, color=RISKY),
-            label(r"and buyers know their own risks: \\ adverse selection, \ Part 13", font_size=22, color=GREY_A),
+            flush(r"and buyers know their own risks: \\ adverse selection, \ Part 13", font_size=22, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.5)
         tag = island_tag(r"computed: the Island's boats", corner=DR, font_size=15)
         with self.voiceover(
@@ -78,13 +78,13 @@ class Practice(VoiceoverScene):
         auto_ = 100 * ms["participation"]["auto-enrolled (3-15 months' tenure)"]
         before_ = 100 * ms["participation"]["hired the year before, same tenure"]
         side = VGroup(
-            label(r"Madrian and Shea (2001): \ a firm enrols new hires \\ automatically from April 1998, at 3\%, \\ in "
+            flush(r"Madrian and Shea (2001): \ a firm enrols new hires \\ automatically from April 1998, at 3\%, \\ in "
                   r"the money market fund", font_size=23),
-            label(rf"after 3--15 months: \ {auto_:.0f}\% in the plan, \\ against {before_:.0f}\% of those hired "
+            flush(rf"after 3--15 months: \ {auto_:.0f}\% in the plan, \\ against {before_:.0f}\% of those hired "
                   r"the year before", font_size=23, color=SAFE),
-            label(rf"but {100 * ms['at_default']:.0f}\% stayed at the 3\% default: \\ inertia cuts both ways",
+            flush(rf"but {100 * ms['at_default']:.0f}\% stayed at the 3\% default: \\ inertia cuts both ways",
                   font_size=23, color=RISKY),
-            label(rf"Save More Tomorrow (Thaler and Benartzi, 2004): \\ commit now to save from \emph{{future}} "
+            flush(rf"Save More Tomorrow (Thaler and Benartzi, 2004): \\ commit now to save from \emph{{future}} "
                   rf"raises; \\ saving rates {100 * tb['before']:.1f}\% $\to$ {100 * tb['after']:.1f}\% in "
                   rf"{tb['months']} months \\ (for those who chose to join)", font_size=22, color=LATER),
             label(r"present bias, \ used rather than fought", font_size=23, color=E.ACCENT),

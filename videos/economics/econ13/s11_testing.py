@@ -58,13 +58,13 @@ class Testing(VoiceoverScene):
         key = label(r"each pair: \ basic cover (faint), \ full cover (solid)", font_size=15, color=GREY_B).next_to(
             ax, UP, buff=0.05)
         side = VGroup(
-            label(rf"Agora's drivers: \ {t['n']:,} of them, \\ each with a private accident risk".replace(",", "{,}"),
+            flush(rf"Agora's drivers: \ {t['n']:,} of them, \\ each with a private accident risk".replace(",", "{,}"),
                   font_size=21),
-            label(rf"if the risky buy more, \ correlation {res['adverse']['corr']:.3f}: \\ the test sees it",
+            flush(rf"if the risky buy more, \ correlation {res['adverse']['corr']:.3f}: \\ the test sees it",
                   font_size=21, color=LOSS),
-            label(rf"if cover is unrelated to risk: \\ {res['none']['corr']:.3f}, \ indistinguishable from 0",
+            flush(rf"if cover is unrelated to risk: \\ {res['none']['corr']:.3f}, \ indistinguishable from 0",
                   font_size=21, color=GREY_A),
-            label(rf"if a hidden trait, \ caution, \ makes people \\ both safer and keener to insure: \\ "
+            flush(rf"if a hidden trait, \ caution, \ makes people \\ both safer and keener to insure: \\ "
                   rf"{res['advantageous']['corr']:.3f}, \ negative", font_size=21, color=GOOD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.35)
         tag = agora_tag(corner=DR, font_size=15)

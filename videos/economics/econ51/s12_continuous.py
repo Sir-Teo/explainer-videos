@@ -64,8 +64,8 @@ class Continuous(VoiceoverScene):
                 cells.add(sq)
         cells.move_to(LEFT * 3.2 + DOWN * 1.9)
         side = VGroup(
-            label(r"each step: \ one sparse \\ linear system", font_size=19, color=WHITE),
-            label(rf"{C['size']:,} unknowns: \\ {C['nnz']:,} non-zeros of \\ "
+            flush(r"each step: \ one sparse \\ linear system", font_size=19, color=WHITE),
+            flush(rf"{C['size']:,} unknowns: \\ {C['nnz']:,} non-zeros of \\ "
                   rf"{C['size'] ** 2 / 1e6:.0f} million entries".replace(",", "{,}"), font_size=19, color=HJB),
             label(rf"{C['iters']} steps, \ {1000 * C['seconds']:.0f} ms", font_size=21, color=EGM),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).move_to(RIGHT * 2.6 + DOWN * 1.9)

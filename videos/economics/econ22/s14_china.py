@@ -62,7 +62,7 @@ class China(VoiceoverScene):
             if labs[b].get_bottom()[1] < labs[a].get_top()[1] + 0.05:
                 labs[b].shift(UP * (labs[a].get_top()[1] + 0.05 - labs[b].get_bottom()[1]))
         side = VGroup(
-            label(rf"China: \ {c['chn_1990']:.2f} in 1990, \\ {c['chn_2010']:.2f} in 2010, \ {c['chn_2019']:.2f} "
+            flush(rf"China: \ {c['chn_1990']:.2f} in 1990, \\ {c['chn_2010']:.2f} in 2010, \ {c['chn_2019']:.2f} "
                   rf"in 2019", font_size=19, color=NAMES["CHN"][1]),
             label(rf"United States: \ {c['usa_2019']:.2f}", font_size=19, color=NAMES["USA"][1]),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_corner(UR, buff=0.4)

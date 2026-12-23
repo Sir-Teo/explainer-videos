@@ -23,8 +23,8 @@ class Capital(VoiceoverScene):
         side = VGroup(
             label(rf"{c['first_date'][:4]}: \ {c['first']:.1f}\%", font_size=21, color=EQUITY),
             label(rf"{c['last_date'][:4]}: \ {c['last']:.1f}\%", font_size=21, color=EQUITY),
-            label(r"equity absorbs losses \\ before depositors \\ or the insurer", font_size=20, color=GREY_A),
-            label(r"so about one dollar in ten \\ of a bank's assets \\ is its owners' money", font_size=20,
+            flush(r"equity absorbs losses \\ before depositors \\ or the insurer", font_size=20, color=GREY_A),
+            flush(r"so about one dollar in ten \\ of a bank's assets \\ is its owners' money", font_size=20,
                   color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.42).to_edge(RIGHT, buff=0.35)
         tag = data_tag(r"FFIEC: \ equity capital to total assets, \ all US banks, \ via FRED", corner=DR,

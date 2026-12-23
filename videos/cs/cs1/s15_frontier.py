@@ -249,11 +249,11 @@ class Frontier(WatchScene):
         tags = VGroup(*[label(rf"{fmt(s)} \ ({w})", font_size=18, color=GREY_A).next_to(p, d, buff=0.12)
                         for (y, s, w), p, d in zip(f["zfc"], pts, dirs)])
         side = VGroup(
-            label(r"a machine that halts \ iff \ ZFC is inconsistent: \\ ZFC cannot prove it runs forever \ (G\"odel, "
+            flush(r"a machine that halts \ iff \ ZFC is inconsistent: \\ ZFC cannot prove it runs forever \ (G\"odel, "
                   r"Part 25)", font_size=20, color=GREY_A),
-            label(r"so BB(432) can never be determined in ZFC, \\ if the 2025 construction checks out \ (it is not yet "
+            flush(r"so BB(432) can never be determined in ZFC, \\ if the 2025 construction checks out \ (it is not yet "
                   r"formally verified)", font_size=20, color=LIMIT),
-            label(r"BB(5) is known; \ somewhere between 6 and 432 \\ the values become unknowable: \ where?",
+            flush(r"BB(5) is known; \ somewhere between 6 and 432 \\ the values become unknowable: \ where?",
                   font_size=22, color=HEAD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.25).shift(UP * 0.2)
         with self.voiceover(

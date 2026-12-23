@@ -47,17 +47,17 @@ class Average(WatchScene):
         l2 = label(r"$\sqrt{n \ln n}$", font_size=17, color=NO).next_to(v2, UP, buff=0.08)
         r70 = next(r["rate"] for r in d["rows"] if r["k"] == 70)
         notes = VGroup(
-            label(rf"a random graph on {words(n)} vertices; \\ hide a clique on $k$ of them", font_size=20,
+            flush(rf"a random graph on {words(n)} vertices; \\ hide a clique on $k$ of them", font_size=20,
                   color=WHITE),
-            label(r"the largest clique occurring naturally: \\ about $2 \log_2 n \approx 20$", font_size=20,
+            flush(r"the largest clique occurring naturally: \\ about $2 \log_2 n \approx 20$", font_size=20,
                   color=HEAD),
             label('$2\\log_2n$ is an asymptotic reference, not a finite uniqueness certificate', font_size=20,
                   color=GREY_A),
-            label(rf"by degrees, \ in polynomial time: \\ none below 70, \ {r70 * 100:.0f}\% at 70, \ all from 80",
+            flush(rf"by degrees, \ in polynomial time: \\ none below 70, \ {r70 * 100:.0f}\% at 70, \ all from 80",
                   font_size=20, color=YES),
             label('spectral recovery: sufficiently large $c\\sqrt n$ in its stated random model',
                   font_size=20, color=NO),
-            label(r"the \textbf{planted clique conjecture}: \\ between the lines, \ no efficient algorithm", font_size=20,
+            flush(r"the \textbf{planted clique conjecture}: \\ between the lines, \ no efficient algorithm", font_size=20,
                   color=LAM),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.24).next_to(ax, RIGHT, buff=0.7).align_to(ax, UP).shift(UP * 0.3)
         fit_right(notes)
@@ -106,13 +106,13 @@ class Average(WatchScene):
             UP * 0.15)
         last = d["rows"][-1]
         notes = VGroup(
-            label(r"a \textbf{one-way function}: \ easy to compute, \\ hard to invert \textbf{on random inputs}",
+            flush(r"a \textbf{one-way function}: \ easy to compute, \\ hard to invert \textbf{on random inputs}",
                   font_size=20, color=WHITE),
-            label(rf"{min(last['actual_bits'])}--{max(last['actual_bits'])} actual bits: \ multiplying takes {last['mul_s'] * 1e9:.0f} ns; \\ factoring, \ "
+            flush(rf"{min(last['actual_bits'])}--{max(last['actual_bits'])} actual bits: \ multiplying takes {last['mul_s'] * 1e9:.0f} ns; \\ factoring, \ "
                   rf"{last['factor_s']:.1f} s", font_size=20, color=NO),
             label('rho: balanced-factor random-map heuristic $N^{1/4}$; bounded runs and full update counts', font_size=20, color=GREY_A),
             label('number field sieve: a stronger factoring method; RSA-250 (2020) is a dated example', font_size=20, color=HEAD),
-            label(r"nobody has \textbf{proved} any function one-way: \\ that would prove P $\ne$ NP", font_size=20,
+            flush(r"nobody has \textbf{proved} any function one-way: \\ that would prove P $\ne$ NP", font_size=20,
                   color=LAM),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.28).next_to(ax, RIGHT, buff=0.6).align_to(ax, UP)
         fit_right(notes)

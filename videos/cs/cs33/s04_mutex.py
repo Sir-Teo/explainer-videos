@@ -216,13 +216,13 @@ class Mutex(WatchScene):
         ax1 = label(r"thread 1", font_size=19, color=T1C).next_to(cl, UP, buff=0.1)
         bak = d["bakery"]
         notes = VGroup(
-            label(rf"{pet['states']} states for one round each; \\ {len(cells)} of the 25 combinations occur",
+            flush(rf"{pet['states']} states for one round each; \\ {len(cells)} of the 25 combinations occur",
                   font_size=20, color=WHITE),
             label(r"never \textbf{(inside, inside)}", font_size=20, color=NO),
-            label(rf"Lamport's bakery, \ any $n$ threads: \\ take a number; \ smallest goes. \\ checked: "
+            flush(rf"Lamport's bakery, \ any $n$ threads: \\ take a number; \ smallest goes. \\ checked: "
                   rf"{num(bak['2']['states'])} states for 2, \ {num(bak['3']['states'])} for 3", font_size=20,
                   color=LAM),
-            label(r"Burns and Lynch \ (1980): \ $n$ threads need \\ at least $n$ shared variables \\ if all they "
+            flush(r"Burns and Lynch \ (1980): \ $n$ threads need \\ at least $n$ shared variables \\ if all they "
                   r"have is reads and writes", font_size=20, color=HEAD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).next_to(grid, RIGHT, buff=0.9).align_to(grid, UP)
         with self.voiceover(

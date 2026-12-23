@@ -46,10 +46,10 @@ class Frontier(WatchScene):
             tags.add(label(rf"{fmt(t)}: \ {who}", font_size=18, color=GREY_A).next_to(p, RIGHT if k != 1 else LEFT,
                                                                                     buff=0.12))
         side = VGroup(
-            label(r"smaller cells hold less charge, \\ and sit closer to their neighbours", font_size=22, color=GREY_A),
-            label(rf"one bank can activate a row \\ ${fmt(d['window'])}$ times \ between refreshes \\ (64 ms $\div$ "
+            flush(r"smaller cells hold less charge, \\ and sit closer to their neighbours", font_size=22, color=GREY_A),
+            flush(rf"one bank can activate a row \\ ${fmt(d['window'])}$ times \ between refreshes \\ (64 ms $\div$ "
                   r"46 ns)", font_size=22, color=COST),
-            label(r"so an attacker has a hundred times \\ more activations than it needs", font_size=22, color=NO),
+            flush(r"so an attacker has a hundred times \\ more activations than it needs", font_size=22, color=NO),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.35)
         with self.voiceover(
             "Chapter twelve met Rowhammer: activate one row of memory often enough and bits flip in its "

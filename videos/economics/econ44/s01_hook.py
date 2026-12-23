@@ -28,10 +28,10 @@ class Hook(VoiceoverScene):
                 y = float(np.interp(t, b["t"], b["since"]))
                 marks.add(dot(ax, t, y, REBUILD, 0.07))
         side = VGroup(
-            label(r"Madison, \ Wisconsin: \\ ten of the city's 1975 \\ GMC buses", font_size=19, color=WHITE),
-            label(r"each line: \ one bus's \\ engine mileage", font_size=18, color=BUS),
-            label(r"red: \ Zurcher orders \\ the engine rebuilt", font_size=18, color=REBUILD),
-            label(rf"{R['buses_all']} buses, \ 1974--1985; \\ on average rebuilt at \\ about "
+            flush(r"Madison, \ Wisconsin: \\ ten of the city's 1975 \\ GMC buses", font_size=19, color=WHITE),
+            flush(r"each line: \ one bus's \\ engine mileage", font_size=18, color=BUS),
+            flush(r"red: \ Zurcher orders \\ the engine rebuilt", font_size=18, color=REBUILD),
+            flush(rf"{R['buses_all']} buses, \ 1974--1985; \\ on average rebuilt at \\ about "
                   rf"{round(R['mean_at'] / 1000, -1):.0f},000 miles", font_size=18, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.35)
         tag = data_tag(r"Rust's data \ (Madison Metropolitan bus company), \ group 4", corner=DR, font_size=11)

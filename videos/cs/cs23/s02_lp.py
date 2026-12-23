@@ -84,14 +84,14 @@ class LinearPrograms(WatchScene):
                           colors=[[DATA, GREY_A, GREY_A, GREY_A]] * 2)
         ctab.next_to(VGroup(plants, stores, slab, dlab), DOWN, buff=0.45).align_to(slab, LEFT)
         side = VGroup(
-            label(r"one variable per road: \\ $x_{ij}$ units from plant $i$ to store $j$", font_size=21, color=WHITE),
+            flush(r"one variable per road: \\ $x_{ij}$ units from plant $i$ to store $j$", font_size=21, color=WHITE),
             MathTex(r"\min \sum_{ij} c_{ij} x_{ij}", font_size=30, color=LAM),
             MathTex(r"\text{s.t.} \ \ \sum_j x_{ij} \le s_i,\ \ \sum_i x_{ij} = d_j,\ \ x \ge 0", font_size=28,
                     color=LAM),
-            label(rf"each store from its cheapest plant: \ \${t['naive']}, \\ but plant B can't make 50", font_size=21,
+            flush(rf"each store from its cheapest plant: \ \${t['naive']}, \\ but plant B can't make 50", font_size=21,
                   color=NO),
-            label(rf"the optimum: \ \${t['total']:.0f}, \\ store 3 split between both plants", font_size=21, color=YES),
-            label(r"the tricks: \ $=$ is two $\le$; \ a free $x$ is $x^+ - x^-$; \\ $\min \max_k \ell_k(x)$ becomes "
+            flush(rf"the optimum: \ \${t['total']:.0f}, \\ store 3 split between both plants", font_size=21, color=YES),
+            flush(r"the tricks: \ $=$ is two $\le$; \ a free $x$ is $x^+ - x^-$; \\ $\min \max_k \ell_k(x)$ becomes "
                   r"$\min t$ with $\ell_k(x) \le t$; \\ $|x| \le t$ is two inequalities", font_size=20, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.28).to_edge(RIGHT, buff=0.4).shift(DOWN * 0.2)
         room = 7.0 - (dlab.get_right()[0] + 0.4)
@@ -159,14 +159,14 @@ class LinearPrograms(WatchScene):
         opt = always_redraw(lambda: Dot(view.p(d["opt"]), radius=0.1, color=HEAD))
         vdots = always_redraw(lambda: VGroup(*[Dot(view.p(v), radius=0.05, color=WHITE) for v in V]))
         side = VGroup(
-            label('half-spaces form a convex polyhedron; \\\\ this bounded example is a polytope', font_size=28,
+            flush('half-spaces form a convex polyhedron; \\\\ this bounded example is a polytope', font_size=28,
                   color=DATA),
             label(rf"this one has {len(V)} vertices", font_size=28, color=WHITE),
-            label(r"the objective's level sets are parallel planes, \\ $5x_1 + 4x_2 + 3x_3 = v$", font_size=28,
+            flush(r"the objective's level sets are parallel planes, \\ $5x_1 + 4x_2 + 3x_3 = v$", font_size=28,
                   color=HEAD),
-            label(rf"push the plane until it last touches: \\ a \textbf{{vertex}}, \ $x = (2, 0, 1)$, \ value "
+            flush(rf"push the plane until it last touches: \\ a \textbf{{vertex}}, \ $x = (2, 0, 1)$, \ value "
                   rf"{d['opt_value']:.0f}", font_size=28, color=YES),
-            label(r"a linear function on a polytope is maximized at a vertex: \\ finitely many places to look",
+            flush(r"a linear function on a polytope is maximized at a vertex: \\ finitely many places to look",
                   font_size=28, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).to_edge(RIGHT, buff=0.4)
         if side.width > 7.6:

@@ -40,12 +40,12 @@ class Hashes(WatchScene):
         pred = ax.plot(lambda n: n / 2 + 0.5 * math.log2(math.pi / 2), x_range=[15, 33], color=YES, stroke_width=2.5)
         dots = VGroup(*[Dot(ax.c2p(r["bits"], math.log2(r["mean"])), radius=0.07, color=HEAD) for r in h["birthday"]])
         notes = VGroup(
-            label(r"\textbf{collision resistance}: \\ hard to find $x \ne y$ \\ with $H(x) = H(y)$", font_size=20,
+            flush(r"\textbf{collision resistance}: \\ hard to find $x \ne y$ \\ with $H(x) = H(y)$", font_size=20,
                   color=WHITE),
-            label(r"generic attack: \ hash random inputs \\ until two outputs match: \\ about "
+            flush(r"generic attack: \ hash random inputs \\ until two outputs match: \\ about "
                   r"$\sqrt{\pi/2}\cdot 2^{n/2}$ \ (Part 17)", font_size=20, color=YES),
-            label(r"our means \ (30 or 10 runs each) \\ sit on the prediction", font_size=20, color=HEAD),
-            label(r"so SHA-256 offers $2^{128}$, \\ not $2^{256}$, \ against collisions", font_size=20, color=NO),
+            flush(r"our means \ (30 or 10 runs each) \\ sit on the prediction", font_size=20, color=HEAD),
+            flush(r"so SHA-256 offers $2^{128}$, \\ not $2^{256}$, \ against collisions", font_size=20, color=NO),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).next_to(ax, RIGHT, buff=0.7).align_to(ax, UP)
         fit_right(notes)
         with self.voiceover(

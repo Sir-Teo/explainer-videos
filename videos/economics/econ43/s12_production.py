@@ -38,10 +38,10 @@ class Production(VoiceoverScene):
         true = seg(ax, xr[0], c0 + T["bl"] * xr[0], xr[1], c0 + T["bl"] * xr[1], TRUTH_C, 3.0)
         side = VGroup(
             label(r"$y = \beta_l\, l + \beta_k\, k + \omega + \varepsilon$", font_size=22, color=WHITE),
-            label(r"colour: \ productivity $\omega$, \\ which the plant sees \\ and we do not \\ (blue low, \ gold "
+            flush(r"colour: \ productivity $\omega$, \\ which the plant sees \\ and we do not \\ (blue low, \ gold "
                   r"high)", font_size=17, color=PRICE),
             label(rf"red: \ the OLS slope, \ {b_ols[0]:.2f}", font_size=19, color=OLS_C),
-            label(rf"green: \ the true \\ elasticity, \ {T['bl']}", font_size=19, color=TRUTH_C),
+            flush(rf"green: \ the true \\ elasticity, \ {T['bl']}", font_size=19, color=TRUTH_C),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.35)
         tag = island_tag(corner=DR, font_size=14)
         with self.voiceover(
@@ -124,9 +124,9 @@ class Production(VoiceoverScene):
         dts[2][1].next_to(dts[2][0], LEFT, buff=0.18)
         dts[3][1].next_to(dts[3][0], UR, buff=0.12)
         side = VGroup(
-            label(r"OLS: \ labour takes \\ productivity's credit, \\ capital too little", font_size=18, color=OLS_C),
-            label(r"within a plant: \ only \\ partly better, \ and \\ noisier", font_size=18, color=IV_C),
-            label(r"the proxy method \\ lands on the truth", font_size=18, color=BLP_C),
+            flush(r"OLS: \ labour takes \\ productivity's credit, \\ capital too little", font_size=18, color=OLS_C),
+            flush(r"within a plant: \ only \\ partly better, \ and \\ noisier", font_size=18, color=IV_C),
+            flush(r"the proxy method \\ lands on the truth", font_size=18, color=BLP_C),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.35)
         tag = island_tag(corner=DR, font_size=14)
         with self.voiceover(

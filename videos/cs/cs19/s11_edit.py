@@ -127,13 +127,13 @@ class Edit(WatchScene):
             head, DOWN, buff=0.8).to_edge(LEFT, buff=0.5)
         pts = VGroup(
             label('doubling both lengths quadruples interior updates; timings are observations', font_size=21, color=NO),
-            label(rf"LCS: matches and skips, a different objective; \\ "
+            flush(rf"LCS: matches and skips, a different objective; \\ "
                   rf"\texttt{{ABCBDAB}}, \ \texttt{{BDCABA}}: \ \texttt{{{d['lcs'][1]}}}, \ length {d['lcs'][0]}",
                   font_size=20, color=GREY_A),
-            label('insert/delete scripts connect LCS to file comparison \\\\ production diff also uses heuristics', font_size=20, color=HEAD),
-            label(r"biology: \ aligning DNA and proteins \\ (Needleman and Wunsch, \ 1970)", font_size=20,
+            flush('insert/delete scripts connect LCS to file comparison \\\\ production diff also uses heuristics', font_size=20, color=HEAD),
+            flush(r"biology: \ aligning DNA and proteins \\ (Needleman and Wunsch, \ 1970)", font_size=20,
                   color=YES),
-            label(r"spelling correction, \ speech recognition, \\ plagiarism detection", font_size=20, color=LAM),
+            flush(r"spelling correction, \ speech recognition, \\ plagiarism detection", font_size=20, color=LAM),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.4)
         if pts.width > 6.0:
             pts.scale_to_fit_width(6.0).to_edge(RIGHT, buff=0.4)

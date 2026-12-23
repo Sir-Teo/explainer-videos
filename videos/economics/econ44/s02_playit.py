@@ -91,11 +91,11 @@ class PlayIt(VoiceoverScene):
         reb = path(ax, th, np.minimum(P["RC"] / (th * 1000 / P["miles_month"]) + 150, 450), REBUILD, 2.2,
                    yr=(150, 450))
         side = VGroup(
-            label(r"green: \ the total, \\ rebuilds plus upkeep", font_size=18, color=GAIN),
-            label(r"left: \ rebuilds too \\ often", font_size=18, color=REBUILD),
-            label(r"right: \ upkeep on \\ old engines", font_size=18, color=BUS),
-            label(rf"the best rule: \\ {P['best'] // 1000} thousand miles", font_size=19, color=E.ACCENT),
-            label(r"Zurcher's problem had \\ one more thing: \\ surprises", font_size=18, color=HOLD),
+            flush(r"green: \ the total, \\ rebuilds plus upkeep", font_size=18, color=GAIN),
+            flush(r"left: \ rebuilds too \\ often", font_size=18, color=REBUILD),
+            flush(r"right: \ upkeep on \\ old engines", font_size=18, color=BUS),
+            flush(rf"the best rule: \\ {P['best'] // 1000} thousand miles", font_size=19, color=E.ACCENT),
+            flush(r"Zurcher's problem had \\ one more thing: \\ surprises", font_size=18, color=HOLD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.35)
         tag = island_tag(corner=DR, font_size=14)
         del reb

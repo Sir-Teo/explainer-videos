@@ -22,8 +22,8 @@ class Instrument(VoiceoverScene):
             (stormy if st else calm).add(Dot(a.c2p(q, p), radius=0.04, color=STORM if st else ORDINARY,
                                              fill_opacity=0.8))
         rows = VGroup(
-            label(r"what we need: \ something that moves \\ \emph{supply} and not demand", font_size=26),
-            label(r"the weather: \ a storm keeps boats in, \\ and does not change how much \\ anyone wants fish",
+            flush(r"what we need: \ something that moves \\ \emph{supply} and not demand", font_size=26),
+            flush(r"the weather: \ a storm keeps boats in, \\ and does not change how much \\ anyone wants fish",
                   font_size=24, color=STORM),
             label(rf"{s['n_storm']} stormy days, \ {s['days'] - s['n_storm']} calm", font_size=24, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.5).shift(UP * 0.4)
@@ -65,7 +65,7 @@ class Instrument(VoiceoverScene):
             label(rf"planted demand: \ ${-s['b']:.1f}$", font_size=24, color=E.TRUTH),
             label(rf"two-stage least squares: \ ${ins['iv_storm']['estimate']:.1f}$ \ (s.e.\ "
                   rf"{ins['iv_storm']['se']:.1f})", font_size=22, color=IVC),
-            label(rf"first stage: \ a storm raises the price \\ by {money_words(ins['first_stage_storm']['slope'])}",
+            flush(rf"first stage: \ a storm raises the price \\ by {money_words(ins['first_stage_storm']['slope'])}",
                   font_size=22, color=STORM),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.25).next_to(num, DOWN, buff=0.45).align_to(eq, LEFT)
         tag = island_tag(r"simulated: the Island; truth planted", corner=DR, font_size=15)

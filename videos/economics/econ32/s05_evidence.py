@@ -59,11 +59,11 @@ class Evidence(VoiceoverScene):
         ln = path(ax, h[1:], np.clip(R["news"][1:], 0, 1.4), INFL, 3.5)
         lb = path(ax, h, np.clip(R["bp"], 0, 1.4), SPEND, 3.5)
         side = VGroup(
-            label(r"US quarterly data, \ 1889--2015 \\ (Ramey and Zubairy)", font_size=18, color=GREY_A),
-            label(rf"red: \ military news: \\ {R['news8']:.2f} after two years, \ {R['news16']:.2f} after four",
+            flush(r"US quarterly data, \ 1889--2015 \\ (Ramey and Zubairy)", font_size=18, color=GREY_A),
+            flush(rf"red: \ military news: \\ {R['news8']:.2f} after two years, \ {R['news16']:.2f} after four",
                   font_size=18, color=INFL),
-            label(rf"teal: \ Blanchard--Perotti timing: \\ {R['bp8']:.2f} after two years", font_size=18, color=SPEND),
-            label(r"both below one: \\ private spending fell \\ as the government's rose", font_size=19,
+            flush(rf"teal: \ Blanchard--Perotti timing: \\ {R['bp8']:.2f} after two years", font_size=18, color=SPEND),
+            flush(r"both below one: \\ private spending fell \\ as the government's rose", font_size=19,
                   color=WHITE),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.36).to_edge(RIGHT, buff=0.3)
         tag = data_tag(r"Ramey and Zubairy, \ \emph{JPE} 126(2) (2018), \ replication data; \ this film's local "
@@ -113,11 +113,11 @@ class Evidence(VoiceoverScene):
                             label(n, font_size=16, color=GREY_A).next_to(ax.ax.c2p(0.675 + k * 1.05, 0), DOWN,
                                                                            buff=0.12)))
         side = VGroup(
-            label(rf"unemployment of 6.5\% or more: \\ {100 * R['share_slack']:.0f}\% of quarters", font_size=18,
+            flush(rf"unemployment of 6.5\% or more: \\ {100 * R['share_slack']:.0f}\% of quarters", font_size=18,
                   color=INFL),
             label(rf"near-zero rates: \ {100 * R['share_zlb']:.0f}\% of quarters", font_size=18, color=RATE),
-            label(r"no sign that slack \\ makes the multiplier large", font_size=19, color=WHITE),
-            label(r"other studies find it does; \\ the question is open", font_size=18, color=HOLD),
+            flush(r"no sign that slack \\ makes the multiplier large", font_size=19, color=WHITE),
+            flush(r"other studies find it does; \\ the question is open", font_size=18, color=HOLD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.36).to_edge(RIGHT, buff=0.4)
         tag = data_tag(r"Ramey and Zubairy, \ \emph{JPE} 126(2) (2018), \ replication data; \ this film", corner=DR,
                        font_size=12)
@@ -156,15 +156,15 @@ class Evidence(VoiceoverScene):
                        zip(gd.ravel()[idx], yd.ravel()[idx]) if -3 <= a <= 3 and -6 <= b <= 6])
         fit = seg(ax, -3, -3 * G["b_fe"], 3, 3 * G["b_fe"], OUTPUT, 3.5)
         side = VGroup(
-            label(rf"the Island: \ {G['R']} regions, \ {G['T']} years, \\ one central bank", font_size=18,
+            flush(rf"the Island: \ {G['R']} regions, \ {G['T']} years, \\ one central bank", font_size=18,
                   color=GREY_A),
-            label(rf"within each year: \ {G['b_fe']:.2f} \\ (planted: \ {G['m_local']:.1f})", font_size=18,
+            flush(rf"within each year: \ {G['b_fe']:.2f} \\ (planted: \ {G['m_local']:.1f})", font_size=18,
                   color=OUTPUT),
-            label(rf"the nation as a whole: \ {G['b_nat']:.2f} \\ (planted: \ {G['m_agg']:.1f})", font_size=18,
+            flush(rf"the nation as a whole: \ {G['b_nat']:.2f} \\ (planted: \ {G['m_agg']:.1f})", font_size=18,
                   color=SPEND),
-            label(r"the year effects hold the difference: \\ the central bank's response, \ national taxes \\ --- "
+            flush(r"the year effects hold the difference: \\ the central bank's response, \ national taxes \\ --- "
                   r"the missing intercept", font_size=18, color=HOLD),
-            label(r"published: \ Nakamura and Steinsson about 1.5; \\ Chodorow-Reich's survey, \ 1.8", font_size=18,
+            flush(r"published: \ Nakamura and Steinsson about 1.5; \\ Chodorow-Reich's survey, \ 1.8", font_size=18,
                   color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.3)
         tag = published_tag(r"Nakamura and Steinsson, \ \emph{AER} 104(3) (2014); \ Chodorow-Reich, \ \emph{AEJ: "

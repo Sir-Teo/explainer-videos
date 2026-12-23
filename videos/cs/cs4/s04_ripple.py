@@ -222,7 +222,7 @@ class Ripple(WatchScene):
         ln = axis_plot([r["n"] for r in rows], [r["settle"] for r in rows], ax, NO, 2.5)
         axl = note(r"bits $n$ \ against \ gate delays", font_size=20).next_to(ax, UP, buff=0.1)
         txt = VGroup(label(r"delay $\approx 2n + 1$ gates: \ $\Theta(n)$", font_size=28, color=NO),
-                     label(r"64 bits: \ 129 gate delays \\ (a 4 GHz cycle has about 25)", font_size=24, color=GREY_A)
+                     flush(r"64 bits: \ 129 gate delays \\ (a 4 GHz cycle has about 25)", font_size=24, color=GREY_A)
                      ).arrange(DOWN, aligned_edge=LEFT, buff=0.25).move_to(RIGHT * 3.4 + DOWN * 2.0)
         with self.voiceover(
             "There is a catch, and it is time. <bookmark mark='a'/> Add one to zero, one, one, one, one, one, one, one. "

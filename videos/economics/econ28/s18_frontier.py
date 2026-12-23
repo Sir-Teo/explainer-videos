@@ -24,11 +24,11 @@ class Frontier(VoiceoverScene):
         act = path(ax, X["t"], X["actual"], color=INFL, width=2, smooth=False)
         mi = path(ax, X["t"], X["mich"], color=EXPECT, width=3, smooth=False)
         side = VGroup(
-            label(r"gold: \ households' median expectation \\ for the next 12 months", font_size=19, color=EXPECT),
+            flush(r"gold: \ households' median expectation \\ for the next 12 months", font_size=19, color=EXPECT),
             label(r"red: \ inflation over the past 12", font_size=19, color=INFL),
-            label(rf"2010s: \ households expected {X['mich_mean_2010s']:.1f}\%; \\ inflation averaged "
+            flush(rf"2010s: \ households expected {X['mich_mean_2010s']:.1f}\%; \\ inflation averaged "
                   rf"{X['cpi_mean_2010s']:.1f}\%", font_size=19, color=HOLD),
-            label(r"expectations track recent prices, \\ especially of petrol and groceries", font_size=19,
+            flush(r"expectations track recent prices, \\ especially of petrol and groceries", font_size=19,
                   color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).to_edge(RIGHT, buff=0.3)
         tag = data_tag(r"University of Michigan Surveys of Consumers; \ BLS: \ CPI; \ via FRED", corner=DR,

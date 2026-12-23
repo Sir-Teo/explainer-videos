@@ -67,9 +67,9 @@ class Robots(VoiceoverScene):
         b0 = np.polyfit(ex, de, 1)
         fit = seg(ax, 0, b0[1], 5, b0[1] + 5 * b0[0], WHITE, 3)
         side = VGroup(
-            label(r"each dot: \ a commuting zone; \\ redder: \ more manufacturing", font_size=17, color=GREY_A),
+            flush(r"each dot: \ a commuting zone; \\ redder: \ more manufacturing", font_size=17, color=GREY_A),
             label(rf"simple slope: \ {say_num(R['naive'], 2).replace('minus ', '$-$')}", font_size=19, color=WHITE),
-            label(rf"holding the manufacturing \\ share fixed: \ {R['ctrl']:.2f} \ (s.e.\ {R['ctrl_se']:.2f})",
+            flush(rf"holding the manufacturing \\ share fixed: \ {R['ctrl']:.2f} \ (s.e.\ {R['ctrl_se']:.2f})",
                   font_size=19, color=E.ACCENT),
             label(rf"planted: \ {R['beta']:.2f}", font_size=19, color=GAIN),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.35)

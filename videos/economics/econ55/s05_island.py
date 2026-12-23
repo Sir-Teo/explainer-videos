@@ -43,7 +43,7 @@ class Island(VoiceoverScene):
         side = VGroup(
             label(r"white: \ the truth", font_size=18, color=TRUTHC),
             label(r"grey: \ timing", font_size=18, color=METHOD["recursive"]),
-            label(r"blue: \ signs \ (the middle \\ two thirds of the set)", font_size=18, color=METHOD["sign"]),
+            flush(r"blue: \ signs \ (the middle \\ two thirds of the set)", font_size=18, color=METHOD["sign"]),
             label(r"gold: \ the instrument", font_size=18, color=METHOD["proxy"]),
             label(r"purple: \ the variance", font_size=18, color=METHOD["hetero"]),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.25)
@@ -89,11 +89,11 @@ class Island(VoiceoverScene):
         rec, prx = M["methods"]["recursive"], M["methods"]["proxy"]
         lr = M["methods"]["long_run"]["y"]["mean"]
         side = VGroup(
-            label(rf"{M['reps']} histories: \\ the average, \ and 90\% \\ of the histories", font_size=18,
+            flush(rf"{M['reps']} histories: \\ the average, \ and 90\% \\ of the histories", font_size=18,
                   color=WHITE),
             label(r"timing: \ wrong on average", font_size=18, color=METHOD["recursive"]),
-            label(r"instrument and variance: \\ right on average", font_size=18, color=METHOD["proxy"]),
-            label(rf"the long run finds supply: \\ output $+{lr[-1]:.2f}$ for ever \\ (truth "
+            flush(r"instrument and variance: \\ right on average", font_size=18, color=METHOD["proxy"]),
+            flush(rf"the long run finds supply: \\ output $+{lr[-1]:.2f}$ for ever \\ (truth "
                   rf"$+{M['truth']['supply']['y'][-1]:.2f}$)", font_size=18, color=METHOD["long_run"]),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.25)
         tag = island_tag(rf"simulated: \ {M['reps']} histories", corner=DR, font_size=13)

@@ -65,11 +65,11 @@ class Wedge(VoiceoverScene):
         gap = VGroup(seg(ax, qs_, 0, qs_, k["p_social"], color=SOCIAL, width=1.5, dashed=True),
                      seg(ax, qm, 0, qm, k["p_market"], color=PRIVATE, width=1.5, dashed=True))
         side = VGroup(
-            label(rf"Bo fires pots until the price \\ meets his own cost: \ {qm:.0f} a season", font_size=21,
+            flush(rf"Bo fires pots until the price \\ meets his own cost: \ {qm:.0f} a season", font_size=21,
                   color=PRIVATE),
-            label(rf"counting Ana's fish, \\ the best number is {qs_:.0f}", font_size=21, color=SOCIAL),
-            label(r"the last pots are worth less to buyers \\ than they cost the island", font_size=21),
-            label(rf"the loss: \ the red triangle, \\ {k['dwl']:.0f} shells a season", font_size=22, color=E.ACCENT),
+            flush(rf"counting Ana's fish, \\ the best number is {qs_:.0f}", font_size=21, color=SOCIAL),
+            flush(r"the last pots are worth less to buyers \\ than they cost the island", font_size=21),
+            flush(rf"the loss: \ the red triangle, \\ {k['dwl']:.0f} shells a season", font_size=22, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.3)
         tag = agora_tag(corner=DR, font_size=15)
         with self.voiceover(

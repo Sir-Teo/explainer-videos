@@ -51,13 +51,13 @@ class Approximation(WatchScene):
             label(r"choose vertices touching every edge; \ fewest possible: \ NP-hard", font_size=21, color=WHITE),
             label(r"\textbf{matching}: \ take an uncovered edge, \ add \textbf{both} ends, \ repeat", font_size=21,
                   color=HEAD),
-            label(r"those edges share no vertex, \ and any cover needs one end of each: \\ so $|C| = 2|M| \le 2\,"
+            flush(r"those edges share no vertex, \ and any cover needs one end of each: \\ so $|C| = 2|M| \le 2\,"
                   r"\mathrm{OPT}$", font_size=21, color=HEAD),
             label(rf"here: \ {len(mt)} vertices, \ against the optimum {d['opt']} \ (green rings)", font_size=21,
                   color=YES),
             label(r"\textbf{LP rounding}: \ $\min \sum x_v$, \ $x_u + x_v \ge 1$; \ keep every $x_v \ge \tfrac12$",
                   font_size=21, color=LAM),
-            label(rf"the LP is half-integral: \ here all $\tfrac12$, \ value {d['lp']:.1f} $\le$ OPT; \\ rounding keeps "
+            flush(rf"the LP is half-integral: \ here all $\tfrac12$, \ value {d['lp']:.1f} $\le$ OPT; \\ rounding keeps "
                   rf"all {len(d['rounded'])}: \ $\le 2 \cdot \mathrm{{LP}} \le 2\,\mathrm{{OPT}}$", font_size=21,
                   color=LAM),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.26).to_edge(RIGHT, buff=0.35)

@@ -31,11 +31,11 @@ class Hulls(WatchScene):
         side = VGroup(
             label(r"start at the lowest point", font_size=22, color=HEAD),
             label(r"sort the others by angle around it", font_size=22, color=WHITE),
-            label(r"walk in that order, \ keeping a stack: \\ pop while the last two and the new point \\ turn "
+            flush(r"walk in that order, \ keeping a stack: \\ pop while the last two and the new point \\ turn "
                   r"\textbf{clockwise}", font_size=22, color=LAM),
-            label(r"each point is pushed once and popped at most once: \\ $O(n)$ after an $O(n \log n)$ sort",
+            flush(r"each point is pushed once and popped at most once: \\ $O(n)$ after an $O(n \log n)$ sort",
                   font_size=22, color=YES),
-            label(r"Graham (1972), \ at Bell Labs, \ for a plotter's \\ 10,000 points", font_size=20, color=GREY_A),
+            flush(r"Graham (1972), \ at Bell Labs, \ for a plotter's \\ 10,000 points", font_size=20, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.45)
         if side.width > 5.6:
             side.width = 5.6
@@ -143,11 +143,11 @@ class Hulls(WatchScene):
         order = VGroup(*[mono(str(k + 1), 15, YES).next_to(P(*p), UP + LEFT * 0.3, buff=0.08)
                          for k, p in enumerate(hull)])
         side = VGroup(
-            label(r"to sort $x_1, \dots, x_n$: \\ lift each to $(x_i, x_i^2)$", font_size=23, color=WHITE),
-            label(r"every lifted point is on the hull \\ (the parabola is convex)", font_size=23, color=HEAD),
-            label(r"reading the hull counter-clockwise \\ from the leftmost point lists them in order", font_size=23,
+            flush(r"to sort $x_1, \dots, x_n$: \\ lift each to $(x_i, x_i^2)$", font_size=23, color=WHITE),
+            flush(r"every lifted point is on the hull \\ (the parabola is convex)", font_size=23, color=HEAD),
+            flush(r"reading the hull counter-clockwise \\ from the leftmost point lists them in order", font_size=23,
                   color=YES),
-            label(r"so a hull faster than $n \log n$ \\ would sort faster than $n \log n$: \\ impossible for "
+            flush(r"so a hull faster than $n \log n$ \\ would sort faster than $n \log n$: \\ impossible for "
                   r"comparisons \ (Part 16), \\ and for algebraic decision trees \\ (Ben-Or, 1983)", font_size=22,
                   color=NO),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.4).shift(UP * 0.6)

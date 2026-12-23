@@ -106,9 +106,9 @@ class Romer(VoiceoverScene):
         line = path(ax, t, np.log10(A), color=IDEA, width=4, smooth=False)
         side = VGroup(
             label(r"too little research:", font_size=24, color=E.ACCENT),
-            label(r"an inventor keeps a markup, \\ not the whole value of the design", font_size=19, color=GREY_A),
-            label(r"and none of the help her idea \\ gives to the next inventor", font_size=19, color=GREY_A),
-            label(r"a planner would put more \\ people into research", font_size=19, color=RESEARCH),
+            flush(r"an inventor keeps a markup, \\ not the whole value of the design", font_size=19, color=GREY_A),
+            flush(r"and none of the help her idea \\ gives to the next inventor", font_size=19, color=GREY_A),
+            flush(r"a planner would put more \\ people into research", font_size=19, color=RESEARCH),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.35)
         with self.voiceover(
             f"Here is the island's stock of designs on that path: {100 * r['g']:.0f} percent a year, a straight line "
@@ -136,9 +136,9 @@ class Romer(VoiceoverScene):
         dots = VGroup(*[Dot(ax.ax.c2p(float(k), v["g"]), radius=0.08, color=WHITE) for k, v in r["sizes"].items()])
         side = VGroup(
             label(r"the scale effect", font_size=26, color=E.ACCENT),
-            label(r"twice the people, \\ more than twice the growth", font_size=20, color=GREY_A),
+            flush(r"twice the people, \\ more than twice the growth", font_size=20, color=GREY_A),
             label(rf"island $\times 2$: \ {pc(r['sizes']['2']['g'])} a year", font_size=20, color=IDEA),
-            label(r"a testable prediction: \\ chapter six tests it", font_size=20, color=HOLD),
+            flush(r"a testable prediction: \\ chapter six tests it", font_size=20, color=HOLD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.4)
         with self.voiceover(
             "The formula has a striking implication. <bookmark mark='a'/> Growth rises with L, the size of the "

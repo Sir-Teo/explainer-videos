@@ -40,17 +40,17 @@ class Qr(WatchScene):
         ov = [overlay(g, finder, HEAD), overlay(g, timing, LAM), overlay(g, align, CTRL), overlay(g, fmt, NO),
               overlay(g, data, DATA, 0.35)]
         lines = VGroup(
-            label(r"\textbf{finder patterns}: \ three squares that fix position, \\ scale and rotation", font_size=21,
+            flush(r"\textbf{finder patterns}: \ three squares that fix position, \\ scale and rotation", font_size=21,
                   color=HEAD),
-            label(r"\textbf{timing} and \textbf{alignment}: \ the module grid, \\ even when the paper is bent",
+            flush(r"\textbf{timing} and \textbf{alignment}: \ the module grid, \\ even when the paper is bent",
                   font_size=21, color=LAM),
-            label(r"\textbf{format}: \ error level and mask, \ 15 bits, \\ stored twice with their own BCH code",
+            flush(r"\textbf{format}: \ error level and mask, \ 15 bits, \\ stored twice with their own BCH code",
                   font_size=21, color=NO),
-            label(rf"\textbf{{data}}: \ 44 bytes, \ placed in two-column zigzags \\ and XOR-ed with mask "
+            flush(rf"\textbf{{data}}: \ 44 bytes, \ placed in two-column zigzags \\ and XOR-ed with mask "
                   rf"{q['mask']} \ (chosen to avoid confusing patterns)", font_size=21, color=DATA),
-            label(rf"level Q: \ 22 message bytes, \ 22 Reed--Solomon check bytes: \\ any 11 wrong bytes, \ or 22 "
+            flush(rf"level Q: \ 22 message bytes, \ 22 Reed--Solomon check bytes: \\ any 11 wrong bytes, \ or 22 "
                   r"known-missing ones, \ are repaired", font_size=21, color=YES),
-            label(r"our encoder matches a standard library \\ bit for bit, \ for every mask: \ scan it", font_size=21,
+            flush(r"our encoder matches a standard library \\ bit for bit, \ for every mask: \ scan it", font_size=21,
                   color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).next_to(g, RIGHT, buff=0.6).align_to(g, UP)
         fit_right(lines)
@@ -101,11 +101,11 @@ class Qr(WatchScene):
         d = q["data"]
         lines = VGroup(
             label(r"each byte owns a 2 $\times$ 4 patch, \ snaking up and down", font_size=21, color=WHITE),
-            label(rf"bytes 0--21: \ the message \\ \texttt{{0100}} (byte mode), \ length "
+            flush(rf"bytes 0--21: \ the message \\ \texttt{{0100}} (byte mode), \ length "
                   rf"{((d[0] & 15) << 4) | (d[1] >> 4)}, \ the text, \ padding", font_size=21, color=DATA),
-            label(r"bytes 22--43: \ the remainder of the message \\ polynomial times $x^{22}$, \ divided by "
+            flush(r"bytes 22--43: \ the remainder of the message \\ polynomial times $x^{22}$, \ divided by "
                   r"$\prod_{i<22} (x - \alpha^i)$", font_size=21, color=HEAD),
-            label(r"so the 44 bytes are the coefficients of a polynomial \\ that vanishes at $\alpha^0, \ldots, "
+            flush(r"so the 44 bytes are the coefficients of a polynomial \\ that vanishes at $\alpha^0, \ldots, "
                   r"\alpha^{21}$: \ the 22 \textbf{syndromes}", font_size=21, color=YES),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).next_to(g, RIGHT, buff=0.6).align_to(g, UP)
         fit_right(lines)

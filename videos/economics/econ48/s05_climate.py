@@ -26,11 +26,11 @@ class Climate(VoiceoverScene):
         lower = band(ax, yr, np.zeros_like(fos), fos, CO2, 0.55)
         upper = band(ax, yr, fos, fos + land, FISH, 0.45)
         side = VGroup(
-            label(r"gold: \ fossil fuels \\ and cement", font_size=18, color=CO2),
-            label(r"green: \ land use, \\ mostly forests cleared", font_size=18, color=FISH),
-            label(rf"{C['year'][-1]}: \ {C['fossil_2025']:.0f} billion \\ tonnes from fossil fuels", font_size=19,
+            flush(r"gold: \ fossil fuels \\ and cement", font_size=18, color=CO2),
+            flush(r"green: \ land use, \\ mostly forests cleared", font_size=18, color=FISH),
+            flush(rf"{C['year'][-1]}: \ {C['fossil_2025']:.0f} billion \\ tonnes from fossil fuels", font_size=19,
                   color=WHITE),
-            label(r"each tonne warms \\ everyone, \ for centuries, \\ and its emitter \\ pays nothing for it",
+            flush(r"each tonne warms \\ everyone, \ for centuries, \\ and its emitter \\ pays nothing for it",
                   font_size=18, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.3)
         tag = data_tag(r"Global Carbon Budget (2026), \ via Our World in Data", corner=DL, font_size=12)
@@ -85,9 +85,9 @@ class Climate(VoiceoverScene):
         model = path(ax, yr[keep], np.array(C["ppm"])[keep], MODEL, 3.2, smooth=False)
         obs = VGroup(*[dot(ax, y, v, OBS, 0.045) for y, v in zip(C["obs_year"], C["obs_ppm"])])
         side = VGroup(
-            label(r"dots: \ Mauna Loa, \\ every year since 1959", font_size=18, color=OBS),
-            label(r"line: \ the model, \ fed \\ only the emissions", font_size=18, color=MODEL),
-            label(rf"fitted: \ the sinks work \\ {1 / C['speed']:.1f} times faster than \\ the IPCC pulse; \ "
+            flush(r"dots: \ Mauna Loa, \\ every year since 1959", font_size=18, color=OBS),
+            flush(r"line: \ the model, \ fed \\ only the emissions", font_size=18, color=MODEL),
+            flush(rf"fitted: \ the sinks work \\ {1 / C['speed']:.1f} times faster than \\ the IPCC pulse; \ "
                   rf"{100 * C['land_weight']:.0f}\% \\ of land-use emissions count", font_size=17, color=GREY_A),
             label(rf"error: \ {C['ppm_rmse']:.1f} ppm", font_size=19, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.3)
@@ -123,11 +123,11 @@ class Climate(VoiceoverScene):
         obs = path(ax, C["obs_temp_year"], C["obs_temp"], OBS, 2.0, smooth=False)
         model = path(ax, yr, C["temp"], MODEL, 3.4, smooth=False)
         side = VGroup(
-            label(r"gold: \ HadCRUT5, \\ the thermometers", font_size=18, color=OBS),
+            flush(r"gold: \ HadCRUT5, \\ the thermometers", font_size=18, color=OBS),
             label(r"green: \ the model", font_size=18, color=MODEL),
-            label(rf"fitted: \ other gases add \\ {100 * (C['ghg_scale'] - 1):.0f}\% to CO$_2$'s forcing; \\ "
+            flush(rf"fitted: \ other gases add \\ {100 * (C['ghg_scale'] - 1):.0f}\% to CO$_2$'s forcing; \\ "
                   rf"sulphur cools {C['aerosol']:.2f} W/m$^2$ \\ per 100 Mt a year", font_size=17, color=GREY_A),
-            label(rf"2016--2025: \ model {C['decade_model']:.2f}\textdegree, \\ thermometers "
+            flush(rf"2016--2025: \ model {C['decade_model']:.2f}\textdegree, \\ thermometers "
                   rf"{C['decade_obs']:.2f}\textdegree", font_size=19, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.3)
         tag = data_tag(r"Met Office Hadley Centre and CRU, \ HadCRUT5; \ CEDS sulphur via Our World in Data",

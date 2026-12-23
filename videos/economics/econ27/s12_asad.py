@@ -27,12 +27,12 @@ class ASAD(VoiceoverScene):
         e = A["e0"]
         d = dot(ax, e["Y"], e["P"], color=WHITE, r=0.08)
         side = VGroup(
-            label(r"AD: \ IS--LM's output at each price level; \\ lower prices, \ more real money, \\ lower rates, "
+            flush(r"AD: \ IS--LM's output at each price level; \\ lower prices, \ more real money, \\ lower rates, "
                   r"\ more spending", font_size=19, color=SPEND),
-            label(r"below a price level of about 0.75 \\ it turns vertical: \ the trap, \\ where cheaper money "
+            flush(r"below a price level of about 0.75 \\ it turns vertical: \ the trap, \\ where cheaper money "
                   r"does nothing", font_size=19, color=PRICE),
-            label(r"AS: \ with wages sticky, \\ firms produce more when prices rise", font_size=19, color=OUTPUT),
-            label(rf"dashed: \ potential output, \ {A['Ystar']:.0f}, \\ where AS ends up once wages adjust",
+            flush(r"AS: \ with wages sticky, \\ firms produce more when prices rise", font_size=19, color=OUTPUT),
+            flush(rf"dashed: \ potential output, \ {A['Ystar']:.0f}, \\ where AS ends up once wages adjust",
                   font_size=19, color=GREY_B),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.38).to_edge(RIGHT, buff=0.35)
         tag = island_tag(corner=DR, font_size=14)
@@ -71,12 +71,12 @@ class ASAD(VoiceoverScene):
         d2 = dot(ax, sp["Y"], sp["P"], color=INVEST, r=0.09)
         side = VGroup(
             label(rf"a demand shock: \ money falls by {-A['dM']:.0f}", font_size=20, color=PRICE),
-            label(rf"output {e0['Y']:.0f} $\to$ {dm['Y']:.0f}; \\ prices {e0['P']:.2f} $\to$ {dm['P']:.2f}: "
+            flush(rf"output {e0['Y']:.0f} $\to$ {dm['Y']:.0f}; \\ prices {e0['P']:.2f} $\to$ {dm['P']:.2f}: "
                   r"\\ both fall", font_size=20, color=PRICE),
             label(rf"a supply shock: \ costs rise by {100 * A['cost']:.0f}\%", font_size=20, color=INVEST),
-            label(rf"output {e0['Y']:.0f} $\to$ {sp['Y']:.0f}; \\ prices {e0['P']:.2f} $\to$ {sp['P']:.2f}: "
+            flush(rf"output {e0['Y']:.0f} $\to$ {sp['Y']:.0f}; \\ prices {e0['P']:.2f} $\to$ {sp['P']:.2f}: "
                   r"\\ opposite ways", font_size=20, color=INVEST),
-            label(r"the sign of the price change \\ tells you which shock it was", font_size=20, color=E.ACCENT),
+            flush(r"the sign of the price change \\ tells you which shock it was", font_size=20, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.35)
         tag = island_tag(corner=DR, font_size=14)
         with self.voiceover(

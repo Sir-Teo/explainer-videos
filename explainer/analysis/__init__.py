@@ -58,6 +58,12 @@ def label(text: str, color=WHITE, font_size=32, **kw) -> Tex:
     return t
 
 
+def flush(text: str, color=WHITE, font_size=32, **kw) -> Tex:
+    """:func:`label` with its lines flush left: for the notes of a left-aligned column, where centred lines under one
+    another look ragged on both sides."""
+    return label(text, color=color, font_size=font_size, tex_environment="flushleft", **kw)
+
+
 def nz(x, digits):
     """x rounded for display, with -0 turned into 0 (so a readout never shows -0.000)."""
     return round(float(x), digits) + 0.0

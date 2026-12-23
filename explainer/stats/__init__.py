@@ -23,7 +23,7 @@ import numpy as np
 
 from explainer.ai import *  # noqa: F401,F403
 from explainer.ai import zh  # noqa: F401
-from explainer.analysis import label, note, centred_label, wrapped_label  # noqa: F401
+from explainer.analysis import flush, label, note, centred_label, wrapped_label  # noqa: F401
 from explainer.stats.style import S  # noqa: F401
 
 SERIES_EN = "Statistics, Built"
@@ -138,6 +138,7 @@ def transcript_card(done: int, current: int | None = None, width=12.6) -> VGroup
     g.add(title, body)
     title.next_to(body, UP, buff=0.35)
     g.cells, g.marks, g.title = cells, marks, title
+    g.wide_shot = True      # a strip as wide as the frame: no closer shot holds it
     return g.move_to(ORIGIN)
 
 

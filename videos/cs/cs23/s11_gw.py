@@ -55,15 +55,15 @@ class MaxCut(WatchScene):
             return gg
         w = always_redraw(world)
         side = VGroup(
-            label(r"MAX-CUT: \ split the vertices into two sides, \\ cutting as many edges as possible: \ NP-hard",
+            flush(r"MAX-CUT: \ split the vertices into two sides, \\ cutting as many edges as possible: \ NP-hard",
                   font_size=21, color=WHITE),
             label(r"sides as signs: \ $x_i = \pm 1$; \ an edge is cut when $x_i x_j = -1$", font_size=21, color=GREY_A),
             MathTex(r"\max \sum_{ij \in E} \frac{1 - v_i \cdot v_j}{2}, \quad \|v_i\| = 1", font_size=32, color=LAM),
-            label(r"relax: \ unit \textbf{vectors} instead of signs; \\ a semidefinite program, \ solvable", font_size=21,
+            flush(r"relax: \ unit \textbf{vectors} instead of signs; \\ a semidefinite program, \ solvable", font_size=21,
                   color=LAM),
-            label(rf"exact cut {g['exact']}; \ rank-3 local {g['sdp3_local']:.2f}; \\ separate certified dual upper {g['sdp']:.2f}", font_size=21,
+            flush(rf"exact cut {g['exact']}; \ rank-3 local {g['sdp3_local']:.2f}; \\ separate certified dual upper {g['sdp']:.2f}", font_size=21,
                   color=HEAD),
-            label(r"round: \ a \textbf{random hyperplane} through the centre; \\ each side of it is a side of the cut",
+            flush(r"round: \ a \textbf{random hyperplane} through the centre; \\ each side of it is a side of the cut",
                   font_size=21, color=YES),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.26).to_edge(RIGHT, buff=0.35)
         if side.width > 5.8:
@@ -124,13 +124,13 @@ class MaxCut(WatchScene):
         mp = Dot(ax.c2p(g["theta"], g["alpha"]), color=NO, radius=0.08)
         xl = label(r"angle $\theta$ between the two vectors", font_size=18, color=GREY_A).next_to(ax, DOWN, buff=0.15)
         side = VGroup(
-            label(r"two vectors at angle $\theta$ are separated \\ by a random hyperplane with probability $\theta/\pi$",
+            flush(r"two vectors at angle $\theta$ are separated \\ by a random hyperplane with probability $\theta/\pi$",
                   font_size=21, color=WHITE),
             MathTex(r"\alpha = \min_{0 < \theta \le \pi} \frac{\theta/\pi}{(1 - \cos\theta)/2} \approx " +
                     f"{g['alpha']:.4f}", font_size=30, color=HEAD),
             label(rf"attained at $\theta \approx {g['theta']:.2f}$ \ ({math.degrees(g['theta']):.0f}$^\circ$)",
                   font_size=21, color=NO),
-            label('for fixed vectors: \\ $\\mathbb E[\\mathrm{cut}]\\ge\\alpha F(V)$; \\\\ globally optimal SDP vectors give $\\alpha\\,\\mathrm{OPT}$ \\\\ (or explicitly subtract optimization error)', font_size=21, color=YES),
+            flush('for fixed vectors: \\ $\\mathbb E[\\mathrm{cut}]\\ge\\alpha F(V)$; \\\\ globally optimal SDP vectors give $\\alpha\\,\\mathrm{OPT}$ \\\\ (or explicitly subtract optimization error)', font_size=21, color=YES),
             label(r"random assignment gives $\tfrac12$; \ nothing beat it for 20 years before 1995", font_size=21,
                   color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.35)

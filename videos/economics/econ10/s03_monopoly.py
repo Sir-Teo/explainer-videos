@@ -33,10 +33,10 @@ class Monopoly(VoiceoverScene):
         side = VGroup(
             label(r"demand: \ $Q = 100 - 10p$, \ so $p = 10 - Q/10$", font_size=23, color=DEM),
             label(r"to sell one more crossing, \ Bo must cut the fare for everyone", font_size=22),
-            label(r"he gains the new passengers' fares (green) \\ and loses the cut on all the others (red)",
+            flush(r"he gains the new passengers' fares (green) \\ and loses the cut on all the others (red)",
                   font_size=22, color=GREY_A),
             label(r"(drawn for five more crossings, \ so that the strips show)", font_size=18, color=GREY_B),
-            label(r"marginal revenue: \ $MR = 10 - Q/5$, \\ below the demand curve, \ twice as steep", font_size=23,
+            flush(r"marginal revenue: \ $MR = 10 - Q/5$, \\ below the demand curve, \ twice as steep", font_size=23,
                   color=MR),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.45)
         tag = agora_tag(corner=DR, font_size=15)
@@ -78,7 +78,7 @@ class Monopoly(VoiceoverScene):
                   font_size=22, color=PROFIT),
             label(r"a competitive market would carry 100: \ price = marginal cost", font_size=22, color=GREY_A),
             label(rf"if a crossing cost \${m['c2']:.0f}: \ {w['q']:.0f} crossings at \${w['p']:.0f}", font_size=22),
-            label(r"no supply curve: \ the price depends on the shape of demand, \\ not only on cost", font_size=21,
+            flush(r"no supply curve: \ the price depends on the shape of demand, \\ not only on cost", font_size=21,
                   color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.45)
         with self.voiceover(

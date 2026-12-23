@@ -69,11 +69,11 @@ class Counting(VoiceoverScene):
                           seg(ax, yr, prev[1], yr, line, GREY_B, 2.0, dashed=True))
             prev = (yr, line)
         side = VGroup(
-            label(r"the line is re-set \\ when new prices arrive", font_size=19, color=WHITE),
-            label(rf"2008: \ {T['poor_2005_bn']} billion poor \\ in 2005, \ {T['revision_m']} million \\ more "
+            flush(r"the line is re-set \\ when new prices arrive", font_size=19, color=WHITE),
+            flush(rf"2008: \ {T['poor_2005_bn']} billion poor \\ in 2005, \ {T['revision_m']} million \\ more "
                   r"than thought", font_size=19, color=LOSS),
-            label(r"the people were the same; \\ the prices were new", font_size=19, color=GREY_A),
-            label(r"2025: \ \$3.00 at 2021 \\ prices; \ higher line, \\ not a poorer world", font_size=19,
+            flush(r"the people were the same; \\ the prices were new", font_size=19, color=GREY_A),
+            flush(r"2025: \ \$3.00 at 2021 \\ prices; \ higher line, \\ not a poorer world", font_size=19,
                   color=POOR),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.35)
         tag = published_tag(tables.POVERTY_LINES.tag, corner=DR, font_size=11)
@@ -115,11 +115,11 @@ class Counting(VoiceoverScene):
             names.add(nl)
         W, A, S, E_ = P["WLD"], P["SSF"], P["SAS"], P["EAS"]
         side = VGroup(
-            label(rf"the world: \\ {W['first']:.0f}\% in {W['first_year']} \\ to {W['last']:.0f}\% in "
+            flush(rf"the world: \\ {W['first']:.0f}\% in {W['first_year']} \\ to {W['last']:.0f}\% in "
                   rf"{W['last_year']}", font_size=19, color=REG[3][2]),
-            label(rf"East Asia: \\ {E_['first']:.0f}\% to {E_['last']:.0f}\%", font_size=19, color=REG[0][2]),
-            label(rf"South Asia: \\ {S['first']:.0f}\% to {S['last']:.1f}\%", font_size=19, color=REG[1][2]),
-            label(rf"sub-Saharan Africa: \\ {A['first']:.0f}\% in {A['first_year']}, \\ {A['last']:.0f}\% in "
+            flush(rf"East Asia: \\ {E_['first']:.0f}\% to {E_['last']:.0f}\%", font_size=19, color=REG[0][2]),
+            flush(rf"South Asia: \\ {S['first']:.0f}\% to {S['last']:.1f}\%", font_size=19, color=REG[1][2]),
+            flush(rf"sub-Saharan Africa: \\ {A['first']:.0f}\% in {A['first_year']}, \\ {A['last']:.0f}\% in "
                   rf"{A['last_year']}", font_size=19, color=REG[2][2]),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.3)
         tag = data_tag(r"World Bank, \ World Development Indicators \ (SI.POV.DDAY), \ Nov 2026", corner=DL,
@@ -154,13 +154,13 @@ class Counting(VoiceoverScene):
         ii = VGroup(path(ax, I["year"], I["value"], "#7EC8F5", 3.0, smooth=False),
                     *[dot(ax, x, y, "#7EC8F5", 0.06) for x, y in zip(I["year"], I["value"])])
         side = VGroup(
-            label(rf"China: \ {C['first']:.0f}\% in {C['first_year']}, \\ under 1\% by 2018", font_size=19,
+            flush(rf"China: \ {C['first']:.0f}\% in {C['first_year']}, \\ under 1\% by 2018", font_size=19,
                   color="#F25F5C"),
-            label(rf"India: \ {I['first']:.0f}\% in {I['first_year']}, \\ {I['last']:.1f}\% in {I['last_year']}",
+            flush(rf"India: \ {I['first']:.0f}\% in {I['first_year']}, \\ {I['last']:.1f}\% in {I['last_year']}",
                   font_size=19, color="#7EC8F5"),
-            label(r"dots: \ survey years; \\ India's are few, \\ and its survey changed \\ for 2022-23", font_size=17,
+            flush(r"dots: \ survey years; \\ India's are few, \\ and its survey changed \\ for 2022-23", font_size=17,
                   color=GREY_A),
-            label(r"no experiment \\ produced this", font_size=21, color=E.ACCENT),
+            flush(r"no experiment \\ produced this", font_size=21, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.3)
         tag = data_tag(r"World Bank, \ World Development Indicators \ (SI.POV.DDAY), \ Nov 2026", corner=DL,
                        font_size=12)

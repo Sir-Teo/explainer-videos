@@ -110,13 +110,13 @@ class PlayIt(VoiceoverScene):
         zero = DashedLine(a.c2p(0, 0), a.c2p(100, 0), color=GREY_B, stroke_width=1.5)
         best = Dot(a.c2p(o["best"], o["best_gain"]), radius=0.09, color=E.ACCENT)
         side = VGroup(
-            label(r"if you could inspect the boat, \\ you would buy every one, \\ and gain \$30 each time", font_size=21,
+            flush(r"if you could inspect the boat, \\ you would buy every one, \\ and gain \$30 each time", font_size=21,
                   color=GOOD),
-            label(rf"because you can't, \\ your best offer is \${o['best']:.0f}, \\ and most boats stay with Bo",
+            flush(rf"because you can't, \\ your best offer is \${o['best']:.0f}, \\ and most boats stay with Bo",
                   font_size=21, color=E.ACCENT),
-            label(r"every boat is worth more to you than to Bo: \\ each that stays unsold is a trade lost", font_size=21,
+            flush(r"every boat is worth more to you than to Bo: \\ each that stays unsold is a trade lost", font_size=21,
                   color=LOSS),
-            label(r"and with many buyers bidding, \\ where does the price settle? \\ the next chapter", font_size=21,
+            flush(r"and with many buyers bidding, \\ where does the price settle? \\ the next chapter", font_size=21,
                   color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.35)
         tag = agora_tag(corner=DR, font_size=15)

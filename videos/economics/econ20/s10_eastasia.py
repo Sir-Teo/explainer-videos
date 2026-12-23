@@ -160,10 +160,10 @@ class EastAsia(VoiceoverScene):
                             label(pc(v), font_size=16, color=WHITE).next_to(r, UP, buff=0.06)))
         side = VGroup(
             label(r"perspiration is not a slur:", font_size=22, color=E.ACCENT),
-            label(r"saving, \ schooling \ and work \\ are real achievements", font_size=20, color=GREY_A),
-            label(r"but growth from inputs \\ slows as the inputs \\ run into diminishing returns", font_size=20,
+            flush(r"saving, \ schooling \ and work \\ are real achievements", font_size=20, color=GREY_A),
+            flush(r"but growth from inputs \\ slows as the inputs \\ run into diminishing returns", font_size=20,
                   color=HOLD),
-            label(r"Korea caught up \\ and then slowed, \\ as Solow predicts", font_size=20,
+            flush(r"Korea caught up \\ and then slowed, \\ as Solow predicts", font_size=20,
                   color=COUNTRY["KOR"][1]),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.35)
         src = data_tag(r"Penn World Table 11.0", corner=DR, font_size=12)

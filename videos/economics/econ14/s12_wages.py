@@ -69,12 +69,12 @@ class Wages(VoiceoverScene):
                           tip_length=0.15)
         gl = label(rf"{100 * s['u_eq']:.0f} unemployed", font_size=15, color=E.ACCENT).next_to(gap, UP, buff=0.08)
         side = VGroup(
-            label(r"a worker who shirks may be caught, \\ and fired", font_size=21),
-            label(r"being fired hurts only if the job pays more \\ than what the worker would get without it",
+            flush(r"a worker who shirks may be caught, \\ and fired", font_size=21),
+            flush(r"being fired hurts only if the job pays more \\ than what the worker would get without it",
                   font_size=21, color=RISK),
-            label(r"the fewer the unemployed, \ the quicker a new job: \\ so the higher the wage must be", font_size=21,
+            flush(r"the fewer the unemployed, \ the quicker a new job: \\ so the higher the wage must be", font_size=21,
                   color=RISK),
-            label(r"in equilibrium some are left without work: \\ unemployment as a discipline device", font_size=21,
+            flush(r"in equilibrium some are left without work: \\ unemployment as a discipline device", font_size=21,
                   color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.3)
         tag = published_tag(r"Shapiro and Stiglitz, AER 74(3) (1984); \ the curves: \ Agora", corner=DR, font_size=13)

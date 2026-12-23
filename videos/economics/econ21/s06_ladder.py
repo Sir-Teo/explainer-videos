@@ -27,10 +27,10 @@ class Ladder(VoiceoverScene):
         mean = path(ax, t, L["mean"], color=WHITE, width=5, smooth=False)
         side = VGroup(
             label(r"each sector climbs by jumps:", font_size=21, color=GREY_A),
-            label(rf"an innovation arrives at rate $\lambda n$, \\ and multiplies productivity by $\gamma = {gam:g}$",
+            flush(rf"an innovation arrives at rate $\lambda n$, \\ and multiplies productivity by $\gamma = {gam:g}$",
                   font_size=19, color=IDEA),
-            label(r"the innovator takes the market; \\ the incumbent is destroyed", font_size=19, color=WEDGE),
-            label(rf"about {a['ladder']['jumps_per_sector']:.0f} jumps per sector; \\ the average grows smoothly at "
+            flush(r"the innovator takes the market; \\ the incumbent is destroyed", font_size=19, color=WEDGE),
+            flush(rf"about {a['ladder']['jumps_per_sector']:.0f} jumps per sector; \\ the average grows smoothly at "
                   rf"$\lambda n \ln\gamma = {pc(L['growth'])}$", font_size=19, color=WHITE),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.3)
         tag = published_tag(r"Aghion and Howitt, Econometrica 60(2) (1992): \ 323--351; \ Schumpeter (1942)",
@@ -111,7 +111,7 @@ class Ladder(VoiceoverScene):
             label(rf"$\gamma = 2.5$: \ market {b['n_dec']:.2f}, \ planner {b['n_star']:.2f}", font_size=19,
                   color=CONS),
             label(rf"they cross near $\gamma = {a['cross']:.2f}$", font_size=19, color=GREY_A),
-            label(r"which case holds is an \\ empirical question", font_size=20, color=HOLD),
+            flush(r"which case holds is an \\ empirical question", font_size=20, color=HOLD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.3)
         tag = agora_tag(corner=DR, font_size=14)
         with self.voiceover(

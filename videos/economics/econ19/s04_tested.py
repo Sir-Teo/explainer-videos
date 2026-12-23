@@ -97,10 +97,10 @@ class Tested(VoiceoverScene):
             lab[1].next_to(r, UP, buff=0.05)
             bars.add(VGroup(r, lab))
         side = VGroup(
-            label(rf"neighbouring years' errors: \\ correlation {e['rho1']:.2f}", font_size=20, color=WAGE),
+            flush(rf"neighbouring years' errors: \\ correlation {e['rho1']:.2f}", font_size=20, color=WAGE),
             MathTex(r"\hat S = \sum_{\ell=-L}^{L}\Big(1-\tfrac{|\ell|}{L+1}\Big)\hat\Gamma_\ell", font_size=30),
-            label(r"Newey and West, \ 1987: \\ add the covariances, \ down-weighted", font_size=18, color=GREY_A),
-            label(rf"even at 40 years: \\ the slope is {abs(e['slope']) / se[-1]:.0f} \\ standard errors from zero",
+            flush(r"Newey and West, \ 1987: \\ add the covariances, \ down-weighted", font_size=18, color=GREY_A),
+            flush(rf"even at 40 years: \\ the slope is {abs(e['slope']) / se[-1]:.0f} \\ standard errors from zero",
                   font_size=20, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.35)
         tag = published_tag(r"Newey and West, Econometrica 55(3) (1987)", corner=DR, font_size=12)

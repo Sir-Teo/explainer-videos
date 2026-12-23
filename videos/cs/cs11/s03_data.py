@@ -132,7 +132,7 @@ class Data(WatchScene):
                                                                                                   buff=0.15)
         eq = MathTex("\\operatorname{byteaddr}(a[i][j]) = \\mathrm{base} + 4\\,(4i + j)", font_size=36, color=HEAD).next_to(flat, DOWN, buff=0.45)
         pts = VGroup(
-            label("typed pointer arithmetic scales by element size; \\\\ object bounds and lifetime still apply", font_size=21,
+            flush("typed pointer arithmetic scales by element size; \\\\ object bounds and lifetime still apply", font_size=21,
                   color=GREY_A),
             label(r"\texttt{a[i]} is \texttt{*(a + i)}: \ indexing is pointer arithmetic", font_size=21, color=DATA),
             label("basic Pebble does not check logical array bounds: chapter 14", font_size=21, color=NO),

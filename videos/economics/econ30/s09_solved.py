@@ -35,11 +35,11 @@ class Solved(VoiceoverScene):
         tl = label(r"Taylor", font_size=18, color=E.ACCENT).next_to(taylor, UP, buff=0.1)
         side = VGroup(
             label(r"green: \ one equilibrium", font_size=20, color=CB),
-            label(r"red: \ many: \ self-fulfilling \\ inflations and deflations", font_size=20, color=INFL),
+            flush(r"red: \ many: \ self-fulfilling \\ inflations and deflations", font_size=20, color=INFL),
             MathTex(r"\kappa(\phi_\pi - 1) + (1-\beta)\,\phi_x > 0", font_size=28, color=WHITE),
-            label(r"the Taylor principle: \\ raise the rate more than \\ one for one with inflation", font_size=20,
+            flush(r"the Taylor principle: \\ raise the rate more than \\ one for one with inflation", font_size=20,
                   color=E.ACCENT),
-            label(r"1970s estimates: \ below one; \\ after 1979: \ above \\ (Clarida, \ Gal\'i and Gertler)",
+            flush(r"1970s estimates: \ below one; \\ after 1979: \ above \\ (Clarida, \ Gal\'i and Gertler)",
                   font_size=19, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.36).to_edge(RIGHT, buff=0.3)
         tag = published_tag(r"Clarida, \ Gal\'i and Gertler, \ \emph{QJE} 115(1) (2000); \ Bullard and Mitra "

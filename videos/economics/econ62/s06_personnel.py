@@ -29,7 +29,7 @@ class Personnel(VoiceoverScene):
                       for v, c, x in zip(vals, cols, b)])
         side = VGroup(
             label(r"an hourly wage pays for the standard, \ and no more", font_size=19, color=GREY_B),
-            label(r"a piece rate, \ with the old wage guaranteed: \\ able workers now choose to do more",
+            flush(r"a piece rate, \ with the old wage guaranteed: \\ able workers now choose to do more",
                   font_size=19, color=WORK),
             label(rf"effort: \ +{100 * P['gain_effort']:.0f}\% from the same people", font_size=20, color=WORK),
             label(rf"sorting: \ new hires are abler; \ +{100 * P['gain_total']:.0f}\% in all, \ "
@@ -93,7 +93,7 @@ class Personnel(VoiceoverScene):
             label(rf"team sales after: \ best seller {team['the best seller']:+.1f}\%, \ best manager "
                   rf"{team['the best manager']:+.1f}\% \ (against at random)".replace("-", "{-}"), font_size=19,
                   color=MGR),
-            label(r"but selling is what the firm can see: \\ promoting for it rewards the sales force, \ and costs "
+            flush(r"but selling is what the firm can see: \\ promoting for it rewards the sales force, \ and costs "
                   r"the teams", font_size=19, color=WORK),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.35)
         if side.width > 6.2:

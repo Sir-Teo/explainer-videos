@@ -59,16 +59,16 @@ class AllPairs(WatchScene):
         d = load("allpairs")
         head = label(r"Johnson's reweighting \ (1977)", font_size=34).to_edge(UP, buff=0.3)
         steps = VGroup(
-            label(r"sparse graphs, \ negative edges: \ $V$ runs of Dijkstra would be faster, \\ if only the weights "
+            flush(r"sparse graphs, \ negative edges: \ $V$ runs of Dijkstra would be faster, \\ if only the weights "
                   r"were non-negative", font_size=21, color=GREY_A),
-            label(r"add a vertex $q$ joined to every vertex by weight 0; \\ Bellman--Ford gives potentials $p(v) = "
+            flush(r"add a vertex $q$ joined to every vertex by weight 0; \\ Bellman--Ford gives potentials $p(v) = "
                   r"\mathrm{dist}(q, v)$", font_size=21, color=GREY_A),
             MathTex(r"w'(u, v) = w(u, v) + p(u) - p(v) \ \ge 0", font_size=34, color=YES),
-            label(r"non-negative by the triangle inequality: \\ $p(v) \le p(u) + w(u, v)$", font_size=21,
+            flush(r"non-negative by the triangle inequality: \\ $p(v) \le p(u) + w(u, v)$", font_size=21,
                   color=GREY_A),
-            label(r"every path from $s$ to $t$ changes by the same $p(s) - p(t)$: \\ shortest paths are unchanged",
+            flush(r"every path from $s$ to $t$ changes by the same $p(s) - p(t)$: \\ shortest paths are unchanged",
                   font_size=21, color=HEAD),
-            label(rf"measured: \ {words(d['n'])} vertices, \ {words(d['m'])} edges, \ {d['negative_edges']} of them "
+            flush(rf"measured: \ {words(d['n'])} vertices, \ {words(d['m'])} edges, \ {d['negative_edges']} of them "
                   rf"negative; \\ reweighted minimum {d['min_reweighted']:.0f}; \ answers equal Floyd--Warshall's",
                   font_size=20, color=LAM),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.26).to_edge(RIGHT, buff=0.4).shift(DOWN * 0.3)

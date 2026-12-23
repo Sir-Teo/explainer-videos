@@ -78,10 +78,10 @@ class Hook(VoiceoverScene):
             nms.add(label(Z["names"][k], font_size=13, color=GREY_A).rotate(PI / 5).next_to(
                 ax.ax.c2p(k + 1, 0), DOWN, buff=0.25))
         side = VGroup(
-            label(rf"{Z['n']} metropolitan areas \\ hold {pops.sum() / 1e6:.0f} million people", font_size=19,
+            flush(rf"{Z['n']} metropolitan areas \\ hold {pops.sum() / 1e6:.0f} million people", font_size=19,
                   color=WHITE),
-            label(rf"the ten largest: \\ {100 * top10:.0f}\% of them", font_size=19, color=CITY),
-            label(rf"New York alone: \\ {pops[0] / 1e6:.1f} million", font_size=19, color=E.ACCENT),
+            flush(rf"the ten largest: \\ {100 * top10:.0f}\% of them", font_size=19, color=CITY),
+            flush(rf"New York alone: \\ {pops[0] / 1e6:.1f} million", font_size=19, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).to_edge(RIGHT, buff=0.4)
         tag = data_tag(r"US Census Bureau, \ Vintage 2024 estimates", corner=DR, font_size=12)
         with self.voiceover(

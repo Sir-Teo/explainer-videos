@@ -28,15 +28,15 @@ class Repeated(VoiceoverScene):
         dl = label(r"defect once, \ punished for ever: \ $T + \frac{\delta P}{1-\delta}$", font_size=18,
                    color=DEFECT).next_to(ax.ax.c2p(0.55, T + 0.55 * P / 0.45), DOWN, buff=0.3).shift(RIGHT * 0.3)
         side = VGroup(
-            label(r"the prisoner's dilemma, \ played again and again; \\ next round's payoff counts $\delta$ as much "
+            flush(r"the prisoner's dilemma, \ played again and again; \\ next round's payoff counts $\delta$ as much "
                   r"as this one's", font_size=21),
-            label(r"grim trigger: \ cooperate, \ until the other defects; \\ then defect for ever", font_size=22,
+            flush(r"grim trigger: \ cooperate, \ until the other defects; \\ then defect for ever", font_size=22,
                   color=COOP),
-            label(rf"defecting gains {T - R:.0f} now \ (5 instead of 3), \\ and loses {R - P:.0f} in every later round "
+            flush(rf"defecting gains {T - R:.0f} now \ (5 instead of 3), \\ and loses {R - P:.0f} in every later round "
                   r"(1 instead of 3)", font_size=21, color=DEFECT),
             MathTex(r"\delta \;\ge\; \frac{T - R}{T - P} = \frac{5 - 3}{5 - 1} = " + f"{thr:.1f}", font_size=34,
                     color=EQ),
-            label(r"cooperation is an equilibrium \\ if the future matters enough", font_size=23, color=E.ACCENT),
+            flush(r"cooperation is an equilibrium \\ if the future matters enough", font_size=23, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.4)
         tag = island_tag(corner=DR, font_size=15)
         with self.voiceover(
@@ -78,13 +78,13 @@ class Repeated(VoiceoverScene):
         mm = VGroup(DashedLine(a.c2p(1, 1), a.c2p(1, 5.3), color=GREY_B, stroke_width=1.5),
                     DashedLine(a.c2p(1, 1), a.c2p(5.3, 1), color=GREY_B, stroke_width=1.5))
         side = VGroup(
-            label(r"every average payoff the players could get, \\ by taking turns or mixing outcomes", font_size=21,
+            flush(r"every average payoff the players could get, \\ by taking turns or mixing outcomes", font_size=21,
                   color=GREY_A),
-            label(r"each can always guarantee 1 by defecting: \\ the minmax", font_size=21),
-            label(r"the folk theorem: \ with patient players, \\ \emph{every} point in the gold region \\ is an "
+            flush(r"each can always guarantee 1 by defecting: \\ the minmax", font_size=21),
+            flush(r"the folk theorem: \ with patient players, \\ \emph{every} point in the gold region \\ is an "
                   r"equilibrium of the repeated game", font_size=22, color=EQ),
             label(r"Friedman (1971); \ Fudenberg and Maskin (1986)", font_size=19, color=GREY_B),
-            label(r"repetition makes cooperation possible, \\ not inevitable: \ it allows almost anything", font_size=22,
+            flush(r"repetition makes cooperation possible, \\ not inevitable: \ it allows almost anything", font_size=22,
                   color=HOLD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.45)
         tag = published_tag(r"Friedman, REStud 38(1) (1971); \ Fudenberg and Maskin, Econometrica 54(3) (1986)",

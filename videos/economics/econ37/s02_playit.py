@@ -84,11 +84,11 @@ class PlayIt(VoiceoverScene):
         pts = VGroup(*[dot(ax, x, y, E.ACCENT if s > 0.5 else LOSS, 0.07) for x, y, s in zip(th, lk, st)])
         churn = shade(ax, [(float(th[~ok].min()) - 0.025, 0.8)], 0.4, 1.0, color=RECESS, opacity=0.6)
         side = VGroup(
-            label(r"a small taste for \\ like neighbours \\ makes a lot of sorting", font_size=19, color=E.ACCENT),
-            label(r"grey: \ the board \\ never settles", font_size=19, color=LOSS),
-            label(r"a possibility, \\ not a diagnosis: \\ prices, \ policy and \\ discrimination sort too",
+            flush(r"a small taste for \\ like neighbours \\ makes a lot of sorting", font_size=19, color=E.ACCENT),
+            flush(r"grey: \ the board \\ never settles", font_size=19, color=LOSS),
+            flush(r"a possibility, \\ not a diagnosis: \\ prices, \ policy and \\ discrimination sort too",
                   font_size=19, color=WHITE),
-            label(r"James Sakoda had \\ a similar model \\ in 1949", font_size=17, color=GREY_A),
+            flush(r"James Sakoda had \\ a similar model \\ in 1949", font_size=17, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.35)
         tag = published_tag(tables.SCHELLING_1971.tag + r"; \ played by Agora", corner=DR, font_size=11)
         with self.voiceover(

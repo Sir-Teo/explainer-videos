@@ -76,12 +76,12 @@ class Cartels(VoiceoverScene):
         trig = DashedLine(a.c2p(0, g["trigger"]), a.c2p(T, g["trigger"]), color=WHITE, stroke_width=1.5)
         tl = label(r"trigger", font_size=15).next_to(a.c2p(T, g["trigger"]), RIGHT, buff=0.1)
         side = VGroup(
-            label(r"two firms see only the price, \\ which also moves with demand they can't see", font_size=21),
-            label(r"the deal: \ produce the cartel's quantity, \\ but if the price ever falls below the trigger, \\ "
+            flush(r"two firms see only the price, \\ which also moves with demand they can't see", font_size=21),
+            flush(r"the deal: \ produce the cartel's quantity, \\ but if the price ever falls below the trigger, \\ "
                   r"produce Cournot's for six seasons", font_size=21, color=CARTEL),
-            label(rf"nobody ever cheats; \ yet {g['n_wars']} wars in {T} seasons, \\ {100 * g['share_war']:.0f}\% of "
+            flush(rf"nobody ever cheats; \ yet {g['n_wars']} wars in {T} seasons, \\ {100 * g['share_war']:.0f}\% of "
                   r"the time at war", font_size=22, color=WAR),
-            label(r"every war began with a bad season for demand, \\ not with a cheat", font_size=21, color=GREY_A),
+            flush(r"every war began with a bad season for demand, \\ not with a cheat", font_size=21, color=GREY_A),
             label(r"the wars are the price of keeping everyone honest", font_size=22, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.35)
         tag = agora_tag(corner=DR, font_size=15)
@@ -149,13 +149,13 @@ class Cartels(VoiceoverScene):
         sl = label(r"stay silent", font_size=16, color=CARTEL).next_to(a.c2p(0.05, 20), UP, buff=0.08)
         cut = DashedLine(a.c2p(le["threshold"], 0), a.c2p(le["threshold"], 100), color=WHITE, stroke_width=1.5)
         side = VGroup(
-            label(rf"each member: \ stay silent \\ (the law finds the cartel with chance {le['caught']:.1f}), \\ or "
+            flush(rf"each member: \ stay silent \\ (the law finds the cartel with chance {le['caught']:.1f}), \\ or "
                   r"confess", font_size=21),
-            label(r"if a rival confesses first, \ you pay in full \\ whatever you do", font_size=21, color=GREY_A),
-            label(rf"forgive the first confessor more than \\ {100 * le['threshold']:.0f}\% of the fine, \ and "
+            flush(r"if a rival confesses first, \ you pay in full \\ whatever you do", font_size=21, color=GREY_A),
+            flush(rf"forgive the first confessor more than \\ {100 * le['threshold']:.0f}\% of the fine, \ and "
                   r"confessing \\ becomes the dominant choice", font_size=21, color=COMPETE),
             label(r"a prisoner's dilemma, \ built on purpose", font_size=23, color=E.ACCENT),
-            label(r"United States, \ August 1993: \ automatic amnesty \\ for the first to report \ (before, \ about "
+            flush(r"United States, \ August 1993: \ automatic amnesty \\ for the first to report \ (before, \ about "
                   r"one \\ application a year); \ Europe followed in 1996", font_size=20, color=LEADER),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.26).to_edge(RIGHT, buff=0.35)
         tag = published_tag(r"U.S. Department of Justice, Corporate Leniency Policy (1993); \ the game: \ Agora",

@@ -91,9 +91,9 @@ class Unions(VoiceoverScene):
         side = VGroup(
             label(rf"union: \ spread (s.d.) {c85['sd_union']:.2f}", font_size=19, color=UNION),
             label(rf"non-union: \ spread {c85['sd_non']:.2f}", font_size=19, color=GREY_B),
-            label(r"unions compress pay: \\ standard rates, \ seniority \\ scales, \ smaller gaps \\ by schooling",
+            flush(r"unions compress pay: \\ standard rates, \ seniority \\ scales, \ smaller gaps \\ by schooling",
                   font_size=17, color=WHITE),
-            label(r"as unions shrank, \\ that compression faded", font_size=17, color=E.ACCENT),
+            flush(r"as unions shrank, \\ that compression faded", font_size=17, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.4)
         tag = data_tag(r"Current Population Survey, \ 1978 and 1985, \ via Wooldridge's data", corner=DR,
                        font_size=12)

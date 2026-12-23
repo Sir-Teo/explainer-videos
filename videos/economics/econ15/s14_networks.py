@@ -56,12 +56,12 @@ class Networks(VoiceoverScene):
             ln.set_stroke(opacity=0.8)
         nA = sum(1 for w in L["winners"] if w == "A")
         side = VGroup(
-            label(r"two technologies, \ A and B; \\ half of adopters prefer each", font_size=21),
-            label(r"each also gains from every earlier adopter \\ who chose the same", font_size=21, color=GOOD),
-            label(r"once one leads by ten, \\ everyone after picks it: \ locked in", font_size=21, color=DEMAND),
-            label(rf"in {len(L['winners'])} runs of the same world, \\ A wins {nA}, \ B wins {len(L['winners']) - nA}: "
+            flush(r"two technologies, \ A and B; \\ half of adopters prefer each", font_size=21),
+            flush(r"each also gains from every earlier adopter \\ who chose the same", font_size=21, color=GOOD),
+            flush(r"once one leads by ten, \\ everyone after picks it: \ locked in", font_size=21, color=DEMAND),
+            flush(rf"in {len(L['winners'])} runs of the same world, \\ A wins {nA}, \ B wins {len(L['winners']) - nA}: "
                   r"\\ the winner is history's accident", font_size=21, color=E.ACCENT),
-            label(r"QWERTY? \ Paul David said yes, 1985; \\ Liebowitz and Margolis disputed it, 1990", font_size=20,
+            flush(r"QWERTY? \ Paul David said yes, 1985; \\ Liebowitz and Margolis disputed it, 1990", font_size=20,
                   color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.28).to_edge(RIGHT, buff=0.3)
         tag = published_tag(r"Arthur, EJ 99 (1989); \ David, AER 75(2) (1985); \ Liebowitz and Margolis, JLE 33(1) "

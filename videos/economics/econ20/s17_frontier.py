@@ -38,11 +38,11 @@ class Frontier(VoiceoverScene):
                         for t, c in ((r"output per hour", OUTPUT), (r"the residual", TFP))]).arrange(
             DOWN, aligned_edge=LEFT, buff=0.1).move_to(ax.ax.c2p(0.4, 0.027))
         side = VGroup(
-            label(r"the slowdown began before \\ the financial crisis \ (Fernald, \ 2015)", font_size=19,
+            flush(r"the slowdown began before \\ the financial crisis \ (Fernald, \ 2015)", font_size=19,
                   color=GREY_A),
-            label(r"is it mismeasurement? \\ free digital goods would need \\ to be worth trillions \\ (Syverson, "
+            flush(r"is it mismeasurement? \\ free digital goods would need \\ to be worth trillions \\ (Syverson, "
                   r"2017): \ probably not", font_size=19, color=HOLD),
-            label(r"ideas getting harder to find? \\ Part 21", font_size=19, color=TFP),
+            flush(r"ideas getting harder to find? \\ Part 21", font_size=19, color=TFP),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).to_edge(RIGHT, buff=0.35)
         tag = published_tag(r"Fernald, NBER Macroeconomics Annual 29 (2015); \ Syverson, JEP 31(2) (2017)",
                             corner=DR, font_size=11)
@@ -95,10 +95,10 @@ class Frontier(VoiceoverScene):
         a20 = s["absolute_2000_2019"]
         side = VGroup(
             label(r"Kremer, \ Willis and You, \ 2022:", font_size=20, color=E.ACCENT),
-            label(rf"divergence of about {pc(kwy['diverge_1985_1995'])} a year \\ in 1985--1995", font_size=19,
+            flush(rf"divergence of about {pc(kwy['diverge_1985_1995'])} a year \\ in 1985--1995", font_size=19,
                   color=LABOUR),
-            label(rf"convergence of about {pc(kwy['converge_2005_2015'])} \\ in 2005--2015", font_size=19, color=CONS),
-            label(rf"this film, \ 2000--2019: \\ slope ${100 * a20['slope']:.2f}$ points \ (s.e. "
+            flush(rf"convergence of about {pc(kwy['converge_2005_2015'])} \\ in 2005--2015", font_size=19, color=CONS),
+            flush(rf"this film, \ 2000--2019: \\ slope ${100 * a20['slope']:.2f}$ points \ (s.e. "
                   rf"{100 * a20['se']:.2f})".replace("-", "{-}"), font_size=19, color=OUTPUT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.35)
         tag = published_tag(r"Kremer, Willis and You, NBER Macroeconomics Annual 36 (2022): \ 337--412", corner=DR,

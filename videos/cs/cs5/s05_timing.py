@@ -134,7 +134,7 @@ class Timing(WatchScene):
             label(r"a setup violation: \ slow the clock down, \ and it goes away", font_size=26, color=YES),
             label(r"a hold violation: \ $T_{clk}$ is not in the inequality, \ so no clock is slow enough", font_size=26,
                   color=NO),
-            label(r"chip tools fix hold problems by \textit{adding} delay to short paths, \ and balance the clock tree "
+            flush(r"chip tools fix hold problems by \textit{adding} delay to short paths, \ and balance the clock tree "
                   r"\\ so that $\delta$ is a few picoseconds across a whole chip", font_size=24, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.24).to_edge(DOWN, buff=0.3)
         sk = 2

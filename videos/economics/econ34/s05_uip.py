@@ -59,10 +59,10 @@ class UIP(VoiceoverScene):
             nms.add(wrapped_label(tex_safe(U["names"][c]), 1.1, 13, GREY_A).next_to(ax.ax.c2p(k + 1, -3.2), DOWN,
                                                                                     buff=0.1))
         side = VGroup(
-            label(r"teal dashes: \ uncovered \\ parity says 1", font_size=18, color=CALM),
-            label(rf"{U['negative']} of {n} slopes \\ are below zero", font_size=19, color=CRISIS),
-            label(r"high-rate currencies \\ tended to rise, \ not fall", font_size=19, color=WHITE),
-            label(r"lines: \ $\pm$ 2 standard errors \\ (overlapping horizons)", font_size=16, color=GREY_B),
+            flush(r"teal dashes: \ uncovered \\ parity says 1", font_size=18, color=CALM),
+            flush(rf"{U['negative']} of {n} slopes \\ are below zero", font_size=19, color=CRISIS),
+            flush(r"high-rate currencies \\ tended to rise, \ not fall", font_size=19, color=WHITE),
+            flush(r"lines: \ $\pm$ 2 standard errors \\ (overlapping horizons)", font_size=16, color=GREY_B),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.3)
         tag = data_tag(r"FRED: \ H.10 rates, \ OECD 3-month rates, \ 1979--2026; \ this film's regressions", corner=DR,
                        font_size=12)
@@ -96,12 +96,12 @@ class UIP(VoiceoverScene):
         ln = path(ax, U["carry_t"], cum, DEM, 3.0, smooth=False)
         crash = vline(ax, 2008.75, -0.2, 1.8, CRISIS, 2.0)
         side = VGroup(
-            label(r"each month: \ hold the two \\ highest-yielding currencies, \\ borrow the two lowest", font_size=18,
+            flush(r"each month: \ hold the two \\ highest-yielding currencies, \\ borrow the two lowest", font_size=18,
                   color=WHITE),
-            label(rf"{100 * C['mean']:.1f}\% a year, \\ s.d.\ {100 * C['sd']:.1f}\%: \\ Sharpe ratio {C['sharpe']:.2f}",
+            flush(rf"{100 * C['mean']:.1f}\% a year, \\ s.d.\ {100 * C['sd']:.1f}\%: \\ Sharpe ratio {C['sharpe']:.2f}",
                   font_size=19, color=DEM),
-            label(rf"worst month: \ {C['worst'][0]}, \\ {100 * C['worst'][1]:.1f}\%", font_size=19, color=CRISIS),
-            label(r"up by the stairs, \\ down by the lift", font_size=19, color=GREY_A),
+            flush(rf"worst month: \ {C['worst'][0]}, \\ {100 * C['worst'][1]:.1f}\%", font_size=19, color=CRISIS),
+            flush(r"up by the stairs, \\ down by the lift", font_size=19, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.3)
         tag = data_tag(r"FRED: \ H.10 and OECD rates; \ the dollar and seven currencies; \ this film", corner=DR,
                        font_size=12)

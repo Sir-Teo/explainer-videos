@@ -48,12 +48,12 @@ class Monitors(VoiceoverScene):
         P = M["points"]
         dots = VGroup(*[dot(ax, np.log10(int(k)), v, color=STAY, r=0.08) for k, v in P.items()])
         side = VGroup(
-            label(rf"each loan repays {M['R']} \\ with probability {M['p']}, \ else nothing; \\ depositors are "
+            flush(rf"each loan repays {M['R']} \\ with probability {M['p']}, \ else nothing; \\ depositors are "
                   rf"promised {M['D']:.0f} a loan", font_size=19, color=GREY_A),
             label(rf"1 loan: \ {100 * P['1']:.0f}\%", font_size=20, color=STAY),
             label(rf"10 loans: \ {100 * P['10']:.0f}\%", font_size=20, color=STAY),
             label(rf"100 loans: \ {100 * P['100']:.3f}\%", font_size=20, color=STAY),
-            label(r"diversification makes the bank's \\ promise nearly safe: \\ the depositors need hardly watch",
+            flush(r"diversification makes the bank's \\ promise nearly safe: \\ the depositors need hardly watch",
                   font_size=19, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.3)
         tag = island_tag(corner=DR, font_size=14)

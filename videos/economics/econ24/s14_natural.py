@@ -26,10 +26,10 @@ class Natural(VoiceoverScene):
         nr = path(ax, n["t"], n["nrou"], color=E.ACCENT, width=4, smooth=False)
         side = VGroup(
             label(r"unemployment rate", font_size=20, color=WORKER),
-            label(r"CBO's estimate of the \\ natural rate", font_size=20, color=E.ACCENT),
+            flush(r"CBO's estimate of the \\ natural rate", font_size=20, color=E.ACCENT),
             label(rf"1979: \ {n['nrou_1979']:.1f}\%; \ 2025: \ {n['nrou_2025']:.1f}\%", font_size=21,
                   color=E.ACCENT),
-            label(r"an older, \ more educated workforce; \\ temporary-help agencies; \\ online search \ (Part 28 "
+            flush(r"an older, \ more educated workforce; \\ temporary-help agencies; \\ online search \ (Part 28 "
                   r"returns)", font_size=19, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.38).to_edge(RIGHT, buff=0.3)
         tag = data_tag(r"BLS unemployment rate; \ CBO noncyclical rate of unemployment; \ via FRED", corner=DR,
@@ -68,9 +68,9 @@ class Natural(VoiceoverScene):
         k = int(np.argmax(n["lt_share"]))
         peak = dot(ax, n["lt_t"][k], n["lt_share"][k], color=E.ACCENT, r=0.09)
         side = VGroup(
-            label(rf"peak: \ {n['lt_peak']:.0f}\% \\ in {int(n['lt_peak_when'])}", font_size=23, color=E.ACCENT),
-            label(r"the slow recovery: \\ job finding stayed low \\ for years", font_size=20, color=GREY_A),
-            label(r"do long spells cause \\ longer spells?", font_size=21, color=HOLD),
+            flush(rf"peak: \ {n['lt_peak']:.0f}\% \\ in {int(n['lt_peak_when'])}", font_size=23, color=E.ACCENT),
+            flush(r"the slow recovery: \\ job finding stayed low \\ for years", font_size=20, color=GREY_A),
+            flush(r"do long spells cause \\ longer spells?", font_size=21, color=HOLD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.45).to_edge(RIGHT, buff=0.35)
         tag = data_tag(r"BLS, \ CPS: \ unemployed 27 weeks and over, \ all unemployed; \ via FRED", corner=DR,
                        font_size=12)
@@ -129,10 +129,10 @@ class Natural(VoiceoverScene):
             tops.add(label(f"{val:.1f}", font_size=24, color=c).next_to(bars[-1], UP, buff=0.08))
             names.add(label(name, font_size=17, color=c).next_to(lo, DOWN, buff=0.15))
         side = VGroup(
-            label(r"Davis and von Wachter, \ 2011: \\ men with three or more years \\ in their job, \ in mass "
+            flush(r"Davis and von Wachter, \ 2011: \\ men with three or more years \\ in their job, \ in mass "
                   r"layoffs, \\ Social Security records \\ from 1974", font_size=19, color=GREY_A),
-            label(r"the loss doubles \\ in a recession", font_size=23, color=SEP),
-            label(r"the DMP model with search \\ on the job: \ about a quarter \\ of the loss", font_size=19,
+            flush(r"the loss doubles \\ in a recession", font_size=23, color=SEP),
+            flush(r"the DMP model with search \\ on the job: \ about a quarter \\ of the loss", font_size=19,
                   color=HOLD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.45).to_edge(RIGHT, buff=0.4)
         tag = published_tag(r"Davis and von Wachter, BPEA (Fall 2011)", corner=DR, font_size=12)

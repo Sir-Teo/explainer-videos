@@ -31,13 +31,13 @@ class Matching(WatchScene):
                           ((0, 1), (1, 0), (2, 2), (3, 3))])
         sl, tl = mono("s", 20, WHITE).next_to(s, LEFT, buff=0.1), mono("t", 20, WHITE).next_to(t, RIGHT, buff=0.1)
         pts = VGroup(
-            label(r"workers on the left, \ jobs on the right, \\ an edge when a worker can do a job", font_size=21,
+            flush(r"workers on the left, \ jobs on the right, \\ an edge when a worker can do a job", font_size=21,
                   color=GREY_A),
-            label(r"capacity 1 everywhere: \\ an integer max flow \textbf{is} a maximum matching", font_size=21,
+            flush(r"capacity 1 everywhere: \\ an integer max flow \textbf{is} a maximum matching", font_size=21,
                   color=YES),
-            label(r"\textbf{Hall} \ (1935): \ everyone can be matched \ $\iff$ \\ every group of $k$ workers can do at "
+            flush(r"\textbf{Hall} \ (1935): \ everyone can be matched \ $\iff$ \\ every group of $k$ workers can do at "
                   r"least $k$ jobs", font_size=20, color=HEAD),
-            label(r"K\H{o}nig \ (1931): \ max matching $=$ min vertex cover: \\ the min cut, \ in disguise", font_size=20,
+            flush(r"K\H{o}nig \ (1931): \ max matching $=$ min vertex cover: \\ the min cut, \ in disguise", font_size=20,
                   color=GREY_B),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.4)
         if pts.width > 6.2:
@@ -86,12 +86,12 @@ class Matching(WatchScene):
             lines.add(Line(Pl[int(p)].get_right() + RIGHT * 0.1, Rl[r][0].get_left() + LEFT * 0.1, color=YES,
                            stroke_width=3))
         steps = VGroup(
-            label(r"each free proposer proposes \\ to the best receiver not yet tried", font_size=20, color=GREY_A),
-            label(r"each receiver keeps the best offer so far, \\ and drops the rest", font_size=20, color=GREY_A),
-            label(rf"here: \ {d['proposals']} proposals, \\ and no pair would both rather be together: \ "
+            flush(r"each free proposer proposes \\ to the best receiver not yet tried", font_size=20, color=GREY_A),
+            flush(r"each receiver keeps the best offer so far, \\ and drops the rest", font_size=20, color=GREY_A),
+            flush(rf"here: \ {d['proposals']} proposals, \\ and no pair would both rather be together: \ "
                   r"\textbf{stable}", font_size=20, color=YES),
-            label(r"always stable, \\ and the best stable matching for every proposer", font_size=20, color=HEAD),
-            label(r"the US residency match \ (Roth and Peranson, \ 1999); \\ Nobel prize in economics, \ 2012",
+            flush(r"always stable, \\ and the best stable matching for every proposer", font_size=20, color=HEAD),
+            flush(r"the US residency match \ (Roth and Peranson, \ 1999); \\ Nobel prize in economics, \ 2012",
                   font_size=19, color=GREY_B),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.35)
         if steps.width > 5.4:

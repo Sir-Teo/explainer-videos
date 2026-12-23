@@ -64,11 +64,11 @@ class Persuasion(VoiceoverScene):
         pv = vline(ax, Pr["prior"], 0, 1.05, WHITE, 2.0)
         hit = dot(ax, Pr["prior"], C["at_prior"], BELIEF, 0.12)
         side = VGroup(
-            label(r"gold: \ what the prosecutor gets \\ at each belief", font_size=19, color=SENDER),
-            label(r"purple: \ the smallest concave \\ function above it", font_size=19, color=BELIEF),
-            label(rf"at the prior 0.3: \\ {C['at_prior']:.1f}, \ the best any \\ investigation can do", font_size=20,
+            flush(r"gold: \ what the prosecutor gets \\ at each belief", font_size=19, color=SENDER),
+            flush(r"purple: \ the smallest concave \\ function above it", font_size=19, color=BELIEF),
+            flush(rf"at the prior 0.3: \\ {C['at_prior']:.1f}, \ the best any \\ investigation can do", font_size=20,
                   color=BELIEF),
-            label(r"persuasion helps whenever \\ the purple lies above the gold", font_size=19, color=E.ACCENT),
+            flush(r"persuasion helps whenever \\ the purple lies above the gold", font_size=19, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.35)
         tag = published_tag(r"Kamenica and Gentzkow (2011): \ concavification, \ after Aumann and Maschler",
                             corner=DR, font_size=12)
@@ -112,12 +112,12 @@ class Persuasion(VoiceoverScene):
         cv = path(ax, mu, C["cv3"], BELIEF, 3.0, smooth=False)
         hit = dot(ax, Pr["prior"], C["at_prior3"], BELIEF, 0.12)
         side = VGroup(
-            label(r"three verdicts: \ acquit, \ a lesser \\ charge (worth a half), \ convict", font_size=19,
+            flush(r"three verdicts: \ acquit, \ a lesser \\ charge (worth a half), \ convict", font_size=19,
                   color=SENDER),
             label(rf"at 0.3: \ {C['at_prior3']:.2f}", font_size=20, color=BELIEF),
-            label(r"a best split: \ to nothing \\ or to one third \ (two thirds \\ does as well)", font_size=19,
+            flush(r"a best split: \ to nothing \\ or to one third \ (two thirds \\ does as well)", font_size=19,
                   color=E.ACCENT),
-            label(r"with many states the same \\ problem is a linear programme", font_size=19, color=GREY_A),
+            flush(r"with many states the same \\ problem is a linear programme", font_size=19, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.35)
         with self.voiceover(
             "The method works for any payoffs. <bookmark mark='a'/> Give the judge a middle verdict, a lesser "

@@ -77,14 +77,14 @@ class Columns(WatchScene):
                        fmt_=lambda v: rf"{v:.1f} ms", font_size=20)
         ch.move_to([-2.8, -0.2, 0])
         lines = VGroup(
-            label(r"tuple at a time: \ an interpreted loop, \\ one row per call, \ as Volcano's \texttt{next()} does",
+            flush(r"tuple at a time: \ an interpreted loop, \\ one row per call, \ as Volcano's \texttt{next()} does",
                   font_size=20, color=NO),
-            label(r"\textbf{vectorized}: \ each operator takes a column \\ of a thousand values at once \ "
+            flush(r"\textbf{vectorized}: \ each operator takes a column \\ of a thousand values at once \ "
                   r"(MonetDB/X100, \\ Boncz et al., 2005): \ tight loops, \ SIMD, \ few calls", font_size=20,
                   color=HEAD),
-            label(rf"the column store also reads \\ {c['bytes_col'] // 10**6} MB instead of {c['bytes_row'] // 10**6} MB",
+            flush(rf"the column store also reads \\ {c['bytes_col'] // 10**6} MB instead of {c['bytes_row'] // 10**6} MB",
                   font_size=20, color=YES),
-            label(r"or \textbf{compile} each query to machine code \\ (HyPer, \ Neumann, 2011): \ Part 13 at run time",
+            flush(r"or \textbf{compile} each query to machine code \\ (HyPer, \ Neumann, 2011): \ Part 13 at run time",
                   font_size=20, color=LAM),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).next_to(ch, RIGHT, buff=0.7)
         with self.voiceover(

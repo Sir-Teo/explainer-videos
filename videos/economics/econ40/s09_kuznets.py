@@ -26,10 +26,10 @@ class Kuznets(VoiceoverScene):
         eq = MathTex(r"\mathrm{var}(\ln x) = s\,\sigma_m^2 + (1-s)\,\sigma_a^2 + s(1-s)\,\Delta^2",
                      font_size=30).to_edge(UP, buff=0.35)
         side = VGroup(
-            label(rf"all on the land: \\ Gini {g[0]:.2f}", font_size=18, color=BOTTOM),
-            label(rf"half moved: \\ Gini {g[k]:.2f}, \ the peak", font_size=18, color=TOP),
-            label(rf"all in the cities: \\ Gini {g[-1]:.2f}", font_size=18, color=MIDDLE),
-            label(r"the last term: \\ the gap between \\ sectors, \ largest \\ when $s$ is a half", font_size=17,
+            flush(rf"all on the land: \\ Gini {g[0]:.2f}", font_size=18, color=BOTTOM),
+            flush(rf"half moved: \\ Gini {g[k]:.2f}, \ the peak", font_size=18, color=TOP),
+            flush(rf"all in the cities: \\ Gini {g[-1]:.2f}", font_size=18, color=MIDDLE),
+            flush(r"the last term: \\ the gap between \\ sectors, \ largest \\ when $s$ is a half", font_size=17,
                   color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.35)
         tag = island_tag(corner=DR, font_size=14)
@@ -68,7 +68,7 @@ class Kuznets(VoiceoverScene):
             label(rf"1928: \ {K['top10_1928']:.0f}\%", font_size=19, color=TOP),
             label(rf"1970: \ {K['top10_1970']:.0f}\%", font_size=19, color=GREY_B),
             label(rf"2022: \ {K['top10_2022']:.0f}\%", font_size=19, color=GREY_B),
-            label(r"he saw the downslope; \\ the upslope came \\ after industry, \ not before", font_size=17,
+            flush(r"he saw the downslope; \\ the upslope came \\ after industry, \ not before", font_size=17,
                   color=WHITE),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.35)
         qc = quote_card(r"The paper is perhaps 5 per cent empirical information and 95 per cent speculation, \ "

@@ -65,10 +65,10 @@ class Algorithms(VoiceoverScene):
                       label(rf"mean {Q['mean_gain']:.2f}", font_size=24, color=E.ACCENT).next_to(
                           ax.ax.c2p(Q["mean_gain"], 1.0), UP, buff=0.4))
         side = VGroup(
-            label(rf"{len(gains)} sessions, \\ about {Q['iterations'] / 1e6:.1f} million \\ periods each", font_size=18,
+            flush(rf"{len(gains)} sessions, \\ about {Q['iterations'] / 1e6:.1f} million \\ periods each", font_size=18,
                   color=WHITE),
-            label(rf"average price \\ {Q['mean_price']:.2f}", font_size=18, color=FIRM1),
-            label(r"every session \\ above competition", font_size=19, color=LOSS),
+            flush(rf"average price \\ {Q['mean_price']:.2f}", font_size=18, color=FIRM1),
+            flush(r"every session \\ above competition", font_size=19, color=LOSS),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.35)
         tag = island_tag(corner=DR, font_size=14)
         with self.voiceover(
@@ -104,10 +104,10 @@ class Algorithms(VoiceoverScene):
                                                                                     buff=0.15))
         side = VGroup(
             label(r"gold: \ firm 1; \ blue: \ firm 2", font_size=18, color=WHITE),
-            label(r"period 1: \ firm 1 cuts \\ its price once", font_size=18, color=FIRM1),
-            label(r"firm 2 answers \\ with a price war", font_size=18, color=FIRM2),
+            flush(r"period 1: \ firm 1 cuts \\ its price once", font_size=18, color=FIRM1),
+            flush(r"firm 2 answers \\ with a price war", font_size=18, color=FIRM2),
             label(r"then both drift back up", font_size=18, color=E.ACCENT),
-            label(rf"punished in {100 * Q['share_punished']:.0f}\% \\ of the sessions", font_size=18, color=LOSS),
+            flush(rf"punished in {100 * Q['share_punished']:.0f}\% \\ of the sessions", font_size=18, color=LOSS),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.35)
         tag = island_tag(corner=DR, font_size=14)
         with self.voiceover(

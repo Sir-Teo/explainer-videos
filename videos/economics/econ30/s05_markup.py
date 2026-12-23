@@ -56,9 +56,9 @@ class Markup(VoiceoverScene):
             label(r"grey: \ demand before; \ green: \ after it rises", font_size=19, color=OUTPUT),
             label(r"gold, \ dashed: \ the price, \ stuck", font_size=19, color=PRICE),
             label(r"purple: \ marginal cost, \ rising with output", font_size=19, color=COST),
-            label(r"the firm sells more at the old price; \\ its markup shrinks \ (grey to orange)", font_size=19,
+            flush(r"the firm sells more at the old price; \\ its markup shrinks \ (grey to orange)", font_size=19,
                   color=E.ACCENT),
-            label(r"output is set by demand, \\ not by the price", font_size=20, color=WHITE),
+            flush(r"output is set by demand, \\ not by the price", font_size=20, color=WHITE),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.36).to_edge(RIGHT, buff=0.35)
         tag = island_tag(corner=DR, font_size=14)
         with self.voiceover(

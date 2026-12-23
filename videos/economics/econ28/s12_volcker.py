@@ -19,13 +19,13 @@ class Volcker(VoiceoverScene):
         pi = path(ax, V["t"], V["inflation"], color=INFL, width=3, smooth=False)
         un = path(ax, V["t"], V["unemployment"], color=UNEMP, width=3, smooth=False)
         side = VGroup(
-            label(rf"inflation: \ {V['peak_inf']:.1f}\% \\ in {V['peak_inf_date'][:4]}", font_size=20, color=INFL),
-            label(r"6 October 1979: \\ the Fed targets money, \\ and lets rates go", font_size=19, color=CB),
-            label(rf"the federal funds rate: \\ {V['peak_ff']:.1f}\% in {V['peak_ff_date'][:4]}", font_size=20,
+            flush(rf"inflation: \ {V['peak_inf']:.1f}\% \\ in {V['peak_inf_date'][:4]}", font_size=20, color=INFL),
+            flush(r"6 October 1979: \\ the Fed targets money, \\ and lets rates go", font_size=19, color=CB),
+            flush(rf"the federal funds rate: \\ {V['peak_ff']:.1f}\% in {V['peak_ff_date'][:4]}", font_size=20,
                   color=CB),
-            label(rf"unemployment: \\ {V['peak_un']:.1f}\% in late {V['peak_un_date'][:4]}", font_size=20,
+            flush(rf"unemployment: \\ {V['peak_un']:.1f}\% in late {V['peak_un_date'][:4]}", font_size=20,
                   color=UNEMP),
-            label(r"inflation below 5\% \\ by 1983", font_size=20, color=OUTPUT),
+            flush(r"inflation below 5\% \\ by 1983", font_size=20, color=OUTPUT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.3)
         tag = data_tag(r"Federal Reserve and BLS: \ the federal funds rate, \ CPI inflation, \ unemployment, \ "
                        r"monthly, \ via FRED", corner=DR, font_size=12)
@@ -65,12 +65,12 @@ class Volcker(VoiceoverScene):
             bars.add(Rectangle(width=0.22, height=abs(hi[1] - lo[1]), fill_color=UNEMP if g < 0 else OUTPUT,
                                fill_opacity=0.8, stroke_width=0).move_to((lo + hi) / 2))
         side = VGroup(
-            label(rf"output lost, \ 1980--85: \\ {V['sac_lost']:.1f} point-years", font_size=20, color=UNEMP),
-            label(rf"core inflation: \\ {V['core_1980']:.1f}\% (1980) $\to$ {V['core_1985']:.1f}\% (1985)",
+            flush(rf"output lost, \ 1980--85: \\ {V['sac_lost']:.1f} point-years", font_size=20, color=UNEMP),
+            flush(rf"core inflation: \\ {V['core_1980']:.1f}\% (1980) $\to$ {V['core_1985']:.1f}\% (1985)",
                   font_size=20, color=INFL),
-            label(rf"sacrifice ratio: \ {V['sac_ratio']:.1f} \\ point-years per point", font_size=22,
+            flush(rf"sacrifice ratio: \ {V['sac_ratio']:.1f} \\ point-years per point", font_size=22,
                   color=E.ACCENT),
-            label(r"Ball (1994): \ faster disinflations \\ and flexible wages \ cost less", font_size=19,
+            flush(r"Ball (1994): \ faster disinflations \\ and flexible wages \ cost less", font_size=19,
                   color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).to_edge(RIGHT, buff=0.35)
         tag = data_tag(r"BEA and CBO: \ real GDP against potential; \ BLS: \ core CPI; \ via FRED", corner=DR,

@@ -29,11 +29,11 @@ class Defaults(VoiceoverScene):
             bars.add(VGroup(r, label(nm, font_size=17, color=WHITE).next_to(r, DOWN, buff=0.15),
                             label(rf"{100 * v:.0f}\%", font_size=26, color=col).next_to(r, UP, buff=0.12)))
         side = VGroup(
-            label(rf"one large American firm, \\ {M['date']}: \ new hires \\ enrolled automatically", font_size=18,
+            flush(rf"one large American firm, \\ {M['date']}: \ new hires \\ enrolled automatically", font_size=18,
                   color=GREY_A),
-            label(rf"at {100 * M['default_rate']:.0f}\% of pay, \\ in {M['default_fund']}", font_size=18,
+            flush(rf"at {100 * M['default_rate']:.0f}\% of pay, \\ in {M['default_fund']}", font_size=18,
                   color=WHITE),
-            label(rf"{100 * M['at_default']:.0f}\% of them stayed \\ at the default rate", font_size=18,
+            flush(rf"{100 * M['at_default']:.0f}\% of them stayed \\ at the default rate", font_size=18,
                   color=HOLD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.4)
         head = label(r"401(k) participation", font_size=24, color=E.ACCENT).next_to(bars, UP, buff=0.9)
@@ -72,12 +72,12 @@ class Defaults(VoiceoverScene):
         la = path(ax, t, D["auto"], GAIN, 3.2)
         ld = path(ax, t, D["at_default"], PENSION, 2.6)
         side = VGroup(
-            label(rf"each month, \ a {100 * D['attention']:.1f}\% chance \\ of acting on the choice; \\ "
+            flush(rf"each month, \ a {100 * D['attention']:.1f}\% chance \\ of acting on the choice; \\ "
                   rf"{100 * D['want']:.0f}\% would choose to save", font_size=17, color=GREY_A),
-            label(rf"grey: \ opt in: \\ {100 * D['m15_opt']:.0f}\% at 15 months", font_size=18, color=GREY_B),
-            label(rf"green: \ automatic: \\ {100 * D['m15_auto']:.0f}\% at 15 months", font_size=18, color=GAIN),
-            label(rf"gold: \ still at the default: \\ {100 * D['m15_default']:.0f}\%", font_size=18, color=PENSION),
-            label(r"the gap closes \\ only slowly", font_size=19, color=E.ACCENT),
+            flush(rf"grey: \ opt in: \\ {100 * D['m15_opt']:.0f}\% at 15 months", font_size=18, color=GREY_B),
+            flush(rf"green: \ automatic: \\ {100 * D['m15_auto']:.0f}\% at 15 months", font_size=18, color=GAIN),
+            flush(rf"gold: \ still at the default: \\ {100 * D['m15_default']:.0f}\%", font_size=18, color=PENSION),
+            flush(r"the gap closes \\ only slowly", font_size=19, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.35)
         tag = island_tag(corner=DR, font_size=14)
         with self.voiceover(

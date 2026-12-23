@@ -84,7 +84,7 @@ class Linking(WatchScene):
         legend = VGroup(
             label(r"all the code first, \ in file order", font_size=19, color=DATA),
             label(r"then all the data", font_size=19, color=CTRL),
-            label(r"then \texttt{.bss}: \ addresses only, \\ zeros at load time \ (the heap's 384 KB)", font_size=19,
+            flush(r"then \texttt{.bss}: \ addresses only, \\ zeros at load time \ (the heap's 384 KB)", font_size=19,
                   color=FUNC),
             label(rf"the file: \ {pl['image']} bytes; \ the program in memory: \ {pl['bss'][1]:,}", font_size=19,
                   color=HEAD),
@@ -125,7 +125,7 @@ class Linking(WatchScene):
             Text(f"ori  t0, t0, 0      ->  ori  t0, t0, {lo}", font="DejaVu Sans Mono", font_size=16, color=CODE),
             label(rf"${hi} \times 1024 + {lo} = {hl['target']}$: \ the address of \texttt{{{hl['symbol']}}}",
                   font_size=19, color=HEAD),
-            label(r"a call: \ the distance in instructions, \\ into the jump's 22-bit field", font_size=19, color=FUNC),
+            flush(r"a call: \ the distance in instructions, \\ into the jump's 22-bit field", font_size=19, color=FUNC),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.18).to_edge(RIGHT, buff=0.4).shift(UP * 0.3)
         done = label(r"then run it: \ the same twenty words as Part 6's program", font_size=21, color=YES).to_edge(
             DOWN, buff=0.3).to_edge(RIGHT, buff=0.5)

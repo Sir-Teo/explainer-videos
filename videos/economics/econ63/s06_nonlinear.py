@@ -76,8 +76,8 @@ class Nonlinear(VoiceoverScene):
         eq = label(r"$\dfrac{d^2 \log Y}{d \log A_i^2} = \dfrac{d \lambda_i}{d \log A_i}$", font_size=32)
         side = VGroup(
             eq,
-            label(r"Hulten holds at every point: \\ the slope is always the sales share", font_size=19, color=WHITE),
-            label(rf"but with complements the share moves: \\ energy grows dearer and its share rises, \\ "
+            flush(r"Hulten holds at every point: \\ the slope is always the sales share", font_size=19, color=WHITE),
+            flush(rf"but with complements the share moves: \\ energy grows dearer and its share rises, \\ "
                   rf"0.25 to {sl[0]:.2f}", font_size=19, color=SHOCK),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).to_edge(RIGHT, buff=0.35)
         tag = island_tag(r"the Island: \ slopes of the curves before", corner=DL, font_size=12)

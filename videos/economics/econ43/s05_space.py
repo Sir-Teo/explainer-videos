@@ -22,10 +22,10 @@ class Space(VoiceoverScene):
         cells.arrange_in_grid(rows=n, cols=n, buff=0.03).move_to(LEFT * 2.6 + DOWN * 0.3)
         diag = VGroup(*[cells[i * n + i] for i in range(n)])
         side = VGroup(
-            label(r"one row per product, \\ one column per price", font_size=19, color=GREY_A),
-            label(r"the diagonal: \ own-price \\ elasticities", font_size=19, color=PRICE),
-            label(r"everything else: \\ cross-price elasticities", font_size=19, color=DEMAND),
-            label(r"200 cereals: \ 40,000 numbers; \\ 2,217 car models: \\ far more than the data \\ can pin down",
+            flush(r"one row per product, \\ one column per price", font_size=19, color=GREY_A),
+            flush(r"the diagonal: \ own-price \\ elasticities", font_size=19, color=PRICE),
+            flush(r"everything else: \\ cross-price elasticities", font_size=19, color=DEMAND),
+            flush(r"200 cereals: \ 40,000 numbers; \\ 2,217 car models: \\ far more than the data \\ can pin down",
                   font_size=19, color=LOSS),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.6)
         with self.voiceover(
@@ -65,9 +65,9 @@ class Space(VoiceoverScene):
             pts.add(Dot(ax.ax.c2p(x, y), radius=0.04 + 6.0 * s, color=col, fill_opacity=0.8))
         side = VGroup(
             label(rf"1990: \ {B['n1990']} car models", font_size=19, color=WHITE),
-            label(r"each a point in the \\ space of what it offers", font_size=18, color=GREY_A),
-            label(r"blue cheap, \ gold dear; \\ bigger dots sell more", font_size=18, color=PRICE),
-            label(r"neighbours are \\ close substitutes", font_size=19, color=E.ACCENT),
+            flush(r"each a point in the \\ space of what it offers", font_size=18, color=GREY_A),
+            flush(r"blue cheap, \ gold dear; \\ bigger dots sell more", font_size=18, color=PRICE),
+            flush(r"neighbours are \\ close substitutes", font_size=19, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.33).to_edge(RIGHT, buff=0.35)
         tag = data_tag(r"Berry, \ Levinsohn and Pakes's data \ (BLPestimatoR); \ "
                        + tables.LANCASTER_1966.tag.split(";")[0], corner=DR, font_size=11)

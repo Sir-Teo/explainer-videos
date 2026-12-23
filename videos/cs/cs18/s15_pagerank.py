@@ -36,14 +36,14 @@ class PageRank(WatchScene):
                                font_size=18,color=HEAD).move_to([-3.7,-3.25,0])
         if dangling_caption.width>6.0:dangling_caption.scale_to_fit_width(6.0)
         steps = VGroup(
-            label(r"a surfer follows a random link with probability $d = 0.85$, \\ and jumps to a random page otherwise",
+            flush(r"a surfer follows a random link with probability $d = 0.85$, \\ and jumps to a random page otherwise",
                   font_size=21, color=GREY_A),
             MathTex("r(v) = \\frac{1-d+dD}{n} + d \\sum_{u \\to v} \\frac{r(u)}{\\mathrm{outdeg}(u)}", font_size=30,
                     color=YES),
-            label("$D$: rank on pages with no outgoing links; \\\\ redistributed uniformly to all $n$ pages", font_size=21, color=GREY_A),
-            label(r"important pages are those linked from important pages: \\ circular, \ but well defined", font_size=21,
+            flush("$D$: rank on pages with no outgoing links; \\\\ redistributed uniformly to all $n$ pages", font_size=21, color=GREY_A),
+            flush(r"important pages are those linked from important pages: \\ circular, \ but well defined", font_size=21,
                   color=HEAD),
-            label(r"the stationary distribution of a Markov chain \\ (\textit{AI, Built}, \ Part 5)", font_size=20,
+            flush(r"the stationary distribution of a Markov chain \\ (\textit{AI, Built}, \ Part 5)", font_size=20,
                   color=GREY_B),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.4)
         if steps.width > 6.0:
@@ -91,9 +91,9 @@ class PageRank(WatchScene):
         yl = label("$L_1$ iterate change, \\ log scale", font_size=17, color=GREY_B).next_to(ax, UP, buff=0.1
                                                                                              ).align_to(ax, LEFT)
         side = VGroup(
-            label(r"start uniform; \\ apply the equation to every page; \\ repeat", font_size=21, color=GREY_A),
-            label("$C_{k+1}\\le d C_k$ in $L_1$; \\ $0\\le d<1$ \\\\ dashed: first change $\\times d^{k-1}$", font_size=21, color=HEAD),
-            label(rf"{len(res)} rounds to $10^{{-12}}$, \\ each one pass over the {words(d['m'])} links", font_size=21,
+            flush(r"start uniform; \\ apply the equation to every page; \\ repeat", font_size=21, color=GREY_A),
+            flush("$C_{k+1}\\le d C_k$ in $L_1$; \\ $0\\le d<1$ \\\\ dashed: first change $\\times d^{k-1}$", font_size=21, color=HEAD),
+            flush(rf"{len(res)} rounds to $10^{{-12}}$, \\ each one pass over the {words(d['m'])} links", font_size=21,
                   color=YES),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).to_edge(RIGHT, buff=0.4)
         if side.width > 5.0:
@@ -137,11 +137,11 @@ class PageRank(WatchScene):
         side = VGroup(
             label(rf"{d['overlap_top10']} of the top ten by rank are in the top ten by links", font_size=21,
                   color=GREY_A),
-            label(r"on this synthetic web, \ where links grow by popularity, \\ rank mostly follows in-degree", font_size=21,
+            flush(r"on this synthetic web, \ where links grow by popularity, \\ rank mostly follows in-degree", font_size=21,
                   color=GREY_A),
-            label(r"on the real web it resisted cheap link counts: \\ a link from an important page is worth more",
+            flush(r"on the real web it resisted cheap link counts: \\ a link from an important page is worth more",
                   font_size=21, color=YES),
-            label(r"spam farms then learned to fake importance: \\ ranking became an adversarial game \ (Part 47)",
+            flush(r"spam farms then learned to fake importance: \\ ranking became an adversarial game \ (Part 47)",
                   font_size=20, color=HEAD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).to_edge(RIGHT, buff=0.4)
         if side.width > 6.0:

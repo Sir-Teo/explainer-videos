@@ -36,11 +36,11 @@ class Shapes(VoiceoverScene):
             dx = 1.1 / np.sqrt(1 + k * k)      # the same length on screen, however steep
             slopes.add(Line(a.c2p(x - dx, y + k * dx), a.c2p(x + dx, y - k * dx), color=E.ACCENT, stroke_width=3))
         rows = VGroup(
-            label(r"two bundles equally good: \ 1.8 fish and 8.9 coconuts, \\ or 8 fish and 2 coconuts",
+            flush(r"two bundles equally good: \ 1.8 fish and 8.9 coconuts, \\ or 8 fish and 2 coconuts",
                   font_size=23),
-            label(r"their average, \ 4.9 and 5.4, \ is better: \\ averages beat extremes", font_size=23, color=PASS),
+            flush(r"their average, \ 4.9 and 5.4, \ is better: \\ averages beat extremes", font_size=23, color=PASS),
             label(r"convex tastes: \ the curve bows toward the origin", font_size=23, color=IC),
-            label(r"so the MRS falls along it: \\ the more fish you have, \ the fewer coconuts \\ you'd give for "
+            flush(r"so the MRS falls along it: \\ the more fish you have, \ the fewer coconuts \\ you'd give for "
                   r"another", font_size=23, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.5)
         with self.voiceover(
@@ -109,11 +109,11 @@ class Shapes(VoiceoverScene):
                      r"\sigma = \frac{1}{1-\rho}", font_size=34)
         rows = VGroup(
             eq, slab,
-            label(r"$\sigma$, the elasticity of substitution: \\ the percent change in $y/x$ \\ for a one percent "
+            flush(r"$\sigma$, the elasticity of substitution: \\ the percent change in $y/x$ \\ for a one percent "
                   r"change in the MRS", font_size=22, color=GREY_A),
-            label(r"$\sigma \to 0$: \ complements; \ $\sigma = 1$: \ Cobb--Douglas; \\ $\sigma \to \infty$: \ "
+            flush(r"$\sigma \to 0$: \ complements; \ $\sigma = 1$: \ Cobb--Douglas; \\ $\sigma \to \infty$: \ "
                   r"substitutes", font_size=23, color=IC),
-            label(r"Arrow, Chenery, Minhas and Solow (1961), \\ for production; \ the same curves for tastes",
+            flush(r"Arrow, Chenery, Minhas and Solow (1961), \\ for production; \ the same curves for tastes",
                   font_size=20, color=GREY_B),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.4)
         with self.voiceover(

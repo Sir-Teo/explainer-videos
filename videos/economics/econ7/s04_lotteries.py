@@ -87,10 +87,10 @@ class Lotteries(VoiceoverScene):
         bl = label(r"better", font_size=18, color=GREY_A).next_to(better.get_end(), UP, buff=0.05)
         side = VGroup(
             label(r"three prizes: \ \$0, \ \$1 million, \ \$5 million", font_size=25),
-            label(r"a lottery is a point: \ its chance of \$0 across, \\ of \$5M up, \ \$1M gets the rest",
+            flush(r"a lottery is a point: \ its chance of \$0 across, \\ of \$5M up, \ \$1M gets the rest",
                   font_size=23, color=GREY_A),
             MathTex(r"EU = p_0\,u(0) + p_1\,u(1\text{M}) + p_5\,u(5\text{M})", font_size=30),
-            label(r"linear in the chances: \ its indifference curves \\ are \emph{straight} and \emph{parallel}",
+            flush(r"linear in the chances: \ its indifference curves \\ are \emph{straight} and \emph{parallel}",
                   font_size=24, color=EUL),
             label(r"slope $\dfrac{u(1\mathrm{M}) - u(0)}{u(5\mathrm{M}) - u(1\mathrm{M})}$: \ steeper for a more "
                   r"risk-averse chooser", font_size=23),

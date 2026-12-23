@@ -85,11 +85,11 @@ class Aggregates(VoiceoverScene):
                               color=c).next_to(bb, UP, buff=0.08) for bb, r, c in zip(b, R, cols)])
         side = VGroup(
             label(r"the large forecasts:", font_size=19, color=E.ACCENT),
-            label(r"Goldman Sachs (2023): \ +1.5 points a year of US \\ labour productivity growth, \ for ten "
+            flush(r"Goldman Sachs (2023): \ +1.5 points a year of US \\ labour productivity growth, \ for ten "
                   r"years", font_size=16, color=GREY_A),
-            label(r"Aghion and Bunel (2024): \ +0.8 to 1.3 points a year, \\ from past general-purpose "
+            flush(r"Aghion and Bunel (2024): \ +0.8 to 1.3 points a year, \\ from past general-purpose "
                   r"technologies", font_size=16, color=GREY_A),
-            label(r"what separates them: \ how much is adopted, \\ how big the savings, \ and whether AI also "
+            flush(r"what separates them: \ how much is adopted, \\ how big the savings, \ and whether AI also "
                   r"speeds \\ up the invention of new things", font_size=16, color=WORK),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).next_to(ax.ax, RIGHT, buff=0.6)
         tag = published_tag(r"Briggs and Kodnani, \ Goldman Sachs (2023); \ Aghion and Bunel, \ \emph{AI and "

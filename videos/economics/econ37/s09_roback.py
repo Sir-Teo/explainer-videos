@@ -72,8 +72,8 @@ class Roback(VoiceoverScene):
                        for k, (a, b) in enumerate(zip(q, rec))])
         side = VGroup(
             label(r"quality of life, \ read from prices:", font_size=21, color=AMENITY),
-            label(r"the rent people pay \\ beyond what the wage \\ makes up for", font_size=19, color=WHITE),
-            label(rf"Lagoon: \ the nicest \ ({q[5]:+.2f}); \\ Ridge: \ the least \ ({q[4]:+.2f})", font_size=18,
+            flush(r"the rent people pay \\ beyond what the wage \\ makes up for", font_size=19, color=WHITE),
+            flush(rf"Lagoon: \ the nicest \ ({q[5]:+.2f}); \\ Ridge: \ the least \ ({q[4]:+.2f})", font_size=18,
                   color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.6)
         tag = island_tag(corner=DR, font_size=14)

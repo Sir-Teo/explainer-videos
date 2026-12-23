@@ -25,11 +25,11 @@ class Tariffs(VoiceoverScene):
         pk = dot(ax, T["peak_y"], T["peak"], WHITE, 0.07)
         d25 = dot(ax, 2025, rate[2025], TARIFF, 0.09)
         side = VGroup(
-            label(rf"{T['peak_y']}: \ {T['peak']:.1f}\% \\ after Smoot-Hawley \\ (1930)", font_size=18,
+            flush(rf"{T['peak_y']}: \ {T['peak']:.1f}\% \\ after Smoot-Hawley \\ (1930)", font_size=18,
                   color=GREY_A),
-            label(r"1947 on: \ the GATT's \\ rounds of cuts", font_size=18, color=GAIN),
-            label(rf"2017: \ {T['rate2017']:.1f}\%; \\ 2019: \ {T['rate2019']:.1f}\%", font_size=18, color=TARIFF),
-            label(rf"2025: \ {T['rate2025']:.1f}\%, \\ the highest \\ since {T['since']}", font_size=18,
+            flush(r"1947 on: \ the GATT's \\ rounds of cuts", font_size=18, color=GAIN),
+            flush(rf"2017: \ {T['rate2017']:.1f}\%; \\ 2019: \ {T['rate2019']:.1f}\%", font_size=18, color=TARIFF),
+            flush(rf"2025: \ {T['rate2025']:.1f}\%, \\ the highest \\ since {T['since']}", font_size=18,
                   color=TARIFF),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.4)
         tag = data_tag(r"BEA, \ NIPA customs duties and goods imports, \ via FRED", corner=DR, font_size=12)

@@ -59,12 +59,12 @@ class Schools(VoiceoverScene):
         head = label(r"New York's high schools: \ students placed by the administration at schools they never chose",
                      font_size=24, color=E.ACCENT).to_edge(UP, buff=0.4)
         side = VGroup(
-            label(rf"about {n['entering']:,} students \\ start high school each year".replace(",", "{,}"),
+            flush(rf"about {n['entering']:,} students \\ start high school each year".replace(",", "{,}"),
                   font_size=21),
-            label(r"the old system: \ offers and waiting \\ lists by post, \ one round at a time", font_size=21,
+            flush(r"the old system: \ offers and waiting \\ lists by post, \ one round at a time", font_size=21,
                   color=REJECT),
-            label(r"a congested market: \\ the waiting lists couldn't move", font_size=21, color=GREY_A),
-            label(r"from 2003--04: \ one stable \\ clearinghouse, \ students asking", font_size=21, color=STABLE),
+            flush(r"a congested market: \\ the waiting lists couldn't move", font_size=21, color=GREY_A),
+            flush(r"from 2003--04: \ one stable \\ clearinghouse, \ students asking", font_size=21, color=STABLE),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.6)
         tag = published_tag(r"Abdulkadiroğlu, Pathak and Roth, AER 95(2) (2005); \ Roth, Nobel lecture (2012)",
                             corner=DR, font_size=12)

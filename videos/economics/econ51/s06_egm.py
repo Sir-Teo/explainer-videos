@@ -90,8 +90,8 @@ class Egm(VoiceoverScene):
             (rf"lowest income \ ({y[0]:.2f})", r"middle income \ (1.00)", rf"highest income \ ({y[-1]:.2f})"),
             cols)]).arrange(DOWN, aligned_edge=LEFT, buff=0.15).to_edge(RIGHT, buff=0.4).shift(UP * 1.4)
         side = VGroup(
-            label(r"dashed: \ eat everything \\ (the lowest income)", font_size=17, color=GREY_B),
-            label(r"near zero assets \\ the limit binds: \\ the rule follows \\ the dashed line, \\ then bends away",
+            flush(r"dashed: \ eat everything \\ (the lowest income)", font_size=17, color=GREY_B),
+            flush(r"near zero assets \\ the limit binds: \\ the rule follows \\ the dashed line, \\ then bends away",
                   font_size=17, color=WHITE),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).next_to(names, DOWN, buff=0.5).align_to(names, LEFT)
         with self.voiceover(
@@ -128,10 +128,10 @@ class Egm(VoiceoverScene):
         el = label(r"endogenous grid, \ 200 points", font_size=16, color=EGM).next_to(ed, RIGHT, buff=0.15)
         last = rows[-1]
         side = VGroup(
-            label(r"blue: \ value iteration \\ on grids of 100 to 800", font_size=18, color=VFI),
-            label(rf"{last['n']} points: \ {last['seconds'] / Hh['egm_seconds']:.0f} times as long, \\ and "
+            flush(r"blue: \ value iteration \\ on grids of 100 to 800", font_size=18, color=VFI),
+            flush(rf"{last['n']} points: \ {last['seconds'] / Hh['egm_seconds']:.0f} times as long, \\ and "
                   rf"{10 ** (last['ee'] - Hh['egm_ee']):.0f} times less accurate", font_size=18, color=WHITE),
-            label(r"lower and further left \\ is better", font_size=17, color=GREY_A),
+            flush(r"lower and further left \\ is better", font_size=17, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).to_edge(RIGHT, buff=0.35)
         with self.voiceover(
             "How much faster is it? Plot each method by the time it takes and the worst error it leaves, both on "

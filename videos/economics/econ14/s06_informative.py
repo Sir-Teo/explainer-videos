@@ -39,10 +39,10 @@ class Informative(VoiceoverScene):
                                                                                                  ).align_to(top, RIGHT)
         k1 = label(r"Friday's grove", font_size=15, color=FRIDAY).next_to(k2, LEFT, buff=0.4)
         side = VGroup(
-            label(r"each harvest: \\ effort $+$ the weather $+$ its own luck", font_size=20),
-            label(rf"the weather swings both: \\ sd {t['common']:.0f} baskets", font_size=20, color=NEIGHBOUR),
+            flush(r"each harvest: \\ effort $+$ the weather $+$ its own luck", font_size=20),
+            flush(rf"the weather swings both: \\ sd {t['common']:.0f} baskets", font_size=20, color=NEIGHBOUR),
             label(rf"its own luck: \ sd {t['own']:.0f}", font_size=20, color=FRIDAY),
-            label(r"pay on the difference, \\ and the weather drops out", font_size=21, color=E.ACCENT),
+            flush(r"pay on the difference, \\ and the weather drops out", font_size=21, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.35)
         tag = island_tag(r"simulated: \ the Island", corner=DR, font_size=13)
         with self.voiceover(

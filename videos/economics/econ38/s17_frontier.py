@@ -29,8 +29,8 @@ class Frontier(VoiceoverScene):
             ax.ax.c2p(2010, v[-1]), DOWN, buff=0.35)
         side = VGroup(
             label(rf"its real peak: \ \${F['peak']:.2f}, \ {F['peak_y']}", font_size=18, color=WAGE),
-            label(r"many states and cities \\ now set their own, \\ far above it", font_size=18, color=WHITE),
-            label(r"Seattle's lesson: \\ the effects grow \\ with the level", font_size=18, color=LOSS),
+            flush(r"many states and cities \\ now set their own, \\ far above it", font_size=18, color=WHITE),
+            flush(r"Seattle's lesson: \\ the effects grow \\ with the level", font_size=18, color=LOSS),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).to_edge(RIGHT, buff=0.4)
         tag = data_tag(r"Department of Labor and BLS, \ via FRED; \ California AB 1228", corner=DR, font_size=12)
         with self.voiceover(

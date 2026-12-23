@@ -52,12 +52,12 @@ class Baily(VoiceoverScene):
         at = B["at"]
         cross = VGroup(vline(ax, B["bstar"], 0, 1.2, GAIN), dot(ax, B["bstar"], at["gain"], GAIN, 0.09))
         side = VGroup(
-            label(r"blue: \ the gain from \\ smoothing consumption \\ falls as benefits rise", font_size=18,
+            flush(r"blue: \ the gain from \\ smoothing consumption \\ falls as benefits rise", font_size=18,
                   color=SMOOTH),
-            label(r"red: \ the cost of longer \\ unemployment rises", font_size=18, color=COST),
-            label(rf"they cross at {100 * B['bstar']:.0f}\%: \\ both equal {at['gain']:.2f}", font_size=19,
+            flush(r"red: \ the cost of longer \\ unemployment rises", font_size=18, color=COST),
+            flush(rf"they cross at {100 * B['bstar']:.0f}\%: \\ both equal {at['gain']:.2f}", font_size=19,
                   color=GAIN),
-            label(r"the same benefit \\ that maximized welfare \\ in chapter 2", font_size=18, color=E.ACCENT),
+            flush(r"the same benefit \\ that maximized welfare \\ in chapter 2", font_size=18, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.35)
         tag = island_tag(corner=DR, font_size=14)
         with self.voiceover(

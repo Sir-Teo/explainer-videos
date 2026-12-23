@@ -31,12 +31,12 @@ class Welfare(VoiceoverScene):
         side = VGroup(
             label(r"fish \$10 $\to$ \$6: \ what is it worth to Bo?", font_size=27),
             VGroup(label(rf"compensating variation: \ \${w['cv']:.2f}", font_size=27, color=CVC),
-                   label(r"\emph{after} the fall, \ the most you could take from him \\ and leave him as well off as "
+                   flush(r"\emph{after} the fall, \ the most you could take from him \\ and leave him as well off as "
                          r"before", font_size=21, color=GREY_A)).arrange(DOWN, aligned_edge=LEFT, buff=0.1),
             VGroup(label(rf"equivalent variation: \ \${w['ev']:.2f}", font_size=27, color=EVC),
-                   label(r"\emph{instead of} the fall, \ what you'd have to give him \\ to make him as well off as "
+                   flush(r"\emph{instead of} the fall, \ what you'd have to give him \\ to make him as well off as "
                          r"the fall would", font_size=21, color=GREY_A)).arrange(DOWN, aligned_edge=LEFT, buff=0.1),
-            label(r"two honest answers to one question: \\ they differ because the dollars are counted \\ at "
+            flush(r"two honest answers to one question: \\ they differ because the dollars are counted \\ at "
                   r"different prices", font_size=23, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.42).to_edge(RIGHT, buff=0.4)
         with self.voiceover(
@@ -96,14 +96,14 @@ class Welfare(VoiceoverScene):
                        label(r"Hicks, old curve", font_size=19, color=CVC).next_to(at(h0, 11.5), LEFT, buff=0.1),
                        label(r"Hicks, new curve", font_size=19, color=EVC).next_to(at(h1, 11.5), RIGHT, buff=0.1))
         side = VGroup(
-            label(r"the area to the left of a demand curve, \\ between the two prices \ (each adds a slice):",
+            flush(r"the area to the left of a demand curve, \\ between the two prices \ (each adds a slice):",
                   font_size=23),
             label(rf"Hicks at the old utility: \ CV \ \${w['cv']:.2f}", font_size=25, color=CVC),
             label(rf"Marshall: \ consumer's surplus \ \${w['cs']:.2f}", font_size=25, color=CSC),
             label(rf"Hicks at the new utility: \ EV \ \${w['ev']:.2f}", font_size=25, color=EVC),
-            label(r"Willig (1976): \ the gap is about \\ $\eta \cdot \mathrm{CS} / 2m$ \ of the surplus", font_size=24,
+            flush(r"Willig (1976): \ the gap is about \\ $\eta \cdot \mathrm{CS} / 2m$ \ of the surplus", font_size=24,
                   color=E.ACCENT),
-            label(rf"Bo: \ $\eta = 1$, \ CS $= \${w['cs']:.0f}$, \ $m = \${w['m']:.0f}$: \\ about "
+            flush(rf"Bo: \ $\eta = 1$, \ CS $= \${w['cs']:.0f}$, \ $m = \${w['m']:.0f}$: \\ about "
                   rf"{100 * w['willig_bo']:.0f}\% \ (exactly {100 * w['cv_gap_bo']:.0f}\%)", font_size=22,
                   color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.28).to_edge(RIGHT, buff=0.35)
@@ -171,9 +171,9 @@ class Welfare(VoiceoverScene):
                   font_size=24),
             label(rf"deadweight loss: \ Marshall \${mid['dwl_marshall']:.2f}, \ exact \${mid['dwl_exact']:.2f}",
                   font_size=24, color=E.ACCENT),
-            label(rf"{100 * mid['dwl_error']:.0f}\% too big: \ a small difference \\ between two big numbers",
+            flush(rf"{100 * mid['dwl_error']:.0f}\% too big: \ a small difference \\ between two big numbers",
                   font_size=24, color=E.ACCENT),
-            label(r"Hausman (1981): \ integrate Roy's identity \\ back to the expenditure function", font_size=23,
+            flush(r"Hausman (1981): \ integrate Roy's identity \\ back to the expenditure function", font_size=23,
                   color=CVC),
             MathTex(r"e(p, k) = k\,e^{\delta p} - \frac{1}{\delta}\Big(\alpha p + \frac{\alpha}{\delta} + c\Big)",
                     font_size=30, color=CVC),

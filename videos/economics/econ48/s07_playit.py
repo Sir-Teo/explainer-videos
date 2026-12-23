@@ -27,10 +27,10 @@ class PlayIt(VoiceoverScene):
             pins.add(VGroup(dot(ax, y, v, WHITE, 0.07), label(rf"{y}: \ \${v:.1f}", font_size=16, color=WHITE).next_to(
                 ax.ax.c2p(y, v), UL, buff=0.08)))
         side = VGroup(
-            label(r"one more tonne, \\ emitted in 2025", font_size=18, color=WHITE),
-            label(r"it stays in the air, \\ the world stays warmer, \\ and the world economy \\ it harms keeps "
+            flush(r"one more tonne, \\ emitted in 2025", font_size=18, color=WHITE),
+            flush(r"it stays in the air, \\ the world stays warmer, \\ and the world economy \\ it harms keeps "
                   r"growing", font_size=18, color=LOSS),
-            label(rf"added up, \ undiscounted, \\ to 2300: \ \${d.sum():,.0f}".replace(",", "{,}"), font_size=19,
+            flush(rf"added up, \ undiscounted, \\ to 2300: \ \${d.sum():,.0f}".replace(",", "{,}"), font_size=19,
                   color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.3)
         tag = island_tag(corner=DR, font_size=14)
@@ -97,11 +97,11 @@ class PlayIt(VoiceoverScene):
             labs.add(label(rf"\${v:,.0f}".replace(",", "{,}"), font_size=17, color=OPT).next_to(
                 ax.ax.c2p(r, np.log10(v)), UR, buff=0.08))
         side = VGroup(
-            label(r"green: \ the model \\ built here", font_size=18, color=OPT),
-            label(r"gold: \ DICE-2023 \\ at the same rates", font_size=18, color=METAL),
-            label(rf"at 3\%, \ {100 * S['share_after_2100_at3']:.0f}\% of the \\ cost comes from damage \\ after 2100",
+            flush(r"green: \ the model \\ built here", font_size=18, color=OPT),
+            flush(r"gold: \ DICE-2023 \\ at the same rates", font_size=18, color=METAL),
+            flush(rf"at 3\%, \ {100 * S['share_after_2100_at3']:.0f}\% of the \\ cost comes from damage \\ after 2100",
                   font_size=18, color=WHITE),
-            label(r"halve the rate, \\ and the cost \\ roughly doubles \\ or triples", font_size=19,
+            flush(r"halve the rate, \\ and the cost \\ roughly doubles \\ or triples", font_size=19,
                   color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.3)
         tag = island_tag(corner=DR, font_size=14)

@@ -28,11 +28,11 @@ class Great(VoiceoverScene):
         names = VGroup(*[label(f"{yy}", font_size=13, color=GREY_B).next_to(ax.ax.c2p(x, y), UR, buff=0.04)
                          for x, y, yy in zip(U, P, ys[k]) if yy in (1966, 1970, 1973, 1974, 1975, 1979, 1980, 1983)])
         side = VGroup(
-            label(r"each loop: \ a boom pushes inflation up; \\ a recession brings it partly down", font_size=19,
+            flush(r"each loop: \ a boom pushes inflation up; \\ a recession brings it partly down", font_size=19,
                   color=INFL),
-            label(r"but each loop starts higher: \\ expected inflation ratchets up", font_size=19, color=EXPECT),
-            label(r"1973 and 1979: \\ oil prices quadruple, \\ then more than double", font_size=19, color=WAGE),
-            label(r"the short-run curves \\ shift up and right", font_size=21, color=E.ACCENT),
+            flush(r"but each loop starts higher: \\ expected inflation ratchets up", font_size=19, color=EXPECT),
+            flush(r"1973 and 1979: \\ oil prices quadruple, \\ then more than double", font_size=19, color=WAGE),
+            flush(r"the short-run curves \\ shift up and right", font_size=21, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.42).to_edge(RIGHT, buff=0.35)
         tag = data_tag(r"BLS: \ the CPI and the unemployment rate, \ annual averages, \ via FRED", corner=DR,
                        font_size=12)

@@ -24,12 +24,12 @@ class Realtime(VoiceoverScene):
         td = path(ax, yr, [r["gap_today"] for r in rows], CB, 3.2, smooth=False)
         dots_rt = VGroup(*[dot(ax, x, r["gap_rt"], OUTPUT, 0.045) for x, r in zip(yr, rows)])
         side = VGroup(
-            label(r"green: \ the gap from the data of the day \\ (a trend fitted to each year's release)",
+            flush(r"green: \ the gap from the data of the day \\ (a trend fitted to each year's release)",
                   font_size=17, color=OUTPUT),
-            label(r"teal: \ today's estimate \\ (the CBO's potential, \ today's data)", font_size=17, color=CB),
-            label(rf"the 1970s: \ the green line {abs(R['mean_error_70s']):.1f} points \\ lower, \ on average",
+            flush(r"teal: \ today's estimate \\ (the CBO's potential, \ today's data)", font_size=17, color=CB),
+            flush(rf"the 1970s: \ the green line {abs(R['mean_error_70s']):.1f} points \\ lower, \ on average",
                   font_size=17, color=E.ACCENT),
-            label(r"the old trend kept promising \\ growth that had stopped", font_size=18, color=HOLD),
+            flush(r"the old trend kept promising \\ growth that had stopped", font_size=18, color=HOLD),
             label(r"and again in the 2000s", font_size=18, color=HOLD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.3)
         tag = data_tag(r"Philadelphia Fed, \ Real-Time Data Set (first-quarter vintages, \ 1966--2008); \ CBO's "
@@ -75,10 +75,10 @@ class Realtime(VoiceoverScene):
             label(r"pink: \ the federal funds rate", font_size=18, color=RATE),
             label(r"green: \ Taylor's rule, \ data of the day", font_size=18, color=OUTPUT),
             label(r"teal, \ dashed: \ the rule, \ today's gap", font_size=18, color=CB),
-            label(rf"the 1970s: \ the actual rate \\ {abs(R['ff_minus_rule_rt_70s']):.1f} points below the rule \\ "
+            flush(rf"the 1970s: \ the actual rate \\ {abs(R['ff_minus_rule_rt_70s']):.1f} points below the rule \\ "
                   rf"of the day; \ {abs(R['ff_minus_rule_today_70s']):.1f} below today's", font_size=18,
                   color=E.ACCENT),
-            label(r"respond to inflation; \\ be humble about the gap", font_size=19, color=WHITE),
+            flush(r"respond to inflation; \\ be humble about the gap", font_size=19, color=WHITE),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.34).to_edge(RIGHT, buff=0.3)
         tag = published_tag(r"Orphanides, \ \emph{AER} 91(4) (2001), \ \emph{JMCB} 36(2) (2004); \ Taylor, \ "
                             r"Carnegie-Rochester 39 (1993); \ "

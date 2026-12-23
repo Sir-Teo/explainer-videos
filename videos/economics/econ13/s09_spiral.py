@@ -37,15 +37,15 @@ class Spiral(VoiceoverScene):
         key = label(r"gold: \ the employee's extra charge for the PPO, \ a family, \ 1996 dollars", font_size=14,
                     color=LEMON).next_to(ax, UP, buff=0.05)
         side = VGroup(
-            label(rf"about {cz['employees']:,} employees; \\ from {cz['plans_from']}, \ a generous PPO \\ beside "
+            flush(rf"about {cz['employees']:,} employees; \\ from {cz['plans_from']}, \ a generous PPO \\ beside "
                   r"several HMOs".replace(",", "{,}"), font_size=20),
-            label(r"until 1994 Harvard paid most of the difference: \\ the PPO cost an employee \$400--500 more, \\ "
+            flush(r"until 1994 Harvard paid most of the difference: \\ the PPO cost an employee \$400--500 more, \\ "
                   r"and a fifth chose it", font_size=20, color=PPO),
-            label(r"1995: \ an equal contribution to every plan \\ (half the staff, \ the rest in 1996); \\ the extra "
+            flush(r"1995: \ an equal contribution to every plan \\ (half the staff, \ the rest in 1996); \\ the extra "
                   r"charge doubles, \ to about \$1{,}000", font_size=20, color=LEMON),
-            label(r"those who left were younger: \\ average age 46, \ against 51 for those who stayed", font_size=20,
+            flush(r"those who left were younger: \\ average age 46, \ against 51 for those who stayed", font_size=20,
                   color=GREY_A),
-            label(r"1996: \ the PPO raises its premium; \\ the charge passes \$2{,}000, \ enrollment 9\%; \\ the leavers "
+            flush(r"1996: \ the PPO raises its premium; \\ the charge passes \$2{,}000, \ enrollment 9\%; \\ the leavers "
                   r"were 20\% healthier", font_size=20, color=LOSS),
             label(r"1997: \ the plan is disbanded", font_size=22, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.24).to_edge(RIGHT, buff=0.3)
@@ -97,12 +97,12 @@ class Spiral(VoiceoverScene):
             bars.add(VGroup(b, t))
         r1 = rows[1]
         side = VGroup(
-            label(r"Agora's spiral: \ each employee's expected extra cost \\ in the generous plan differs a lot; \ "
+            flush(r"Agora's spiral: \ each employee's expected extra cost \\ in the generous plan differs a lot; \ "
                   r"risk aversion \\ makes cover worth 1.5 times that, \ plus a taste", font_size=20),
             label(r"year 0: \ the employer holds the charge at \$450", font_size=20, color=PPO),
-            label(r"from then on the plan charges \\ the average extra cost of last year's members", font_size=20,
+            flush(r"from then on the plan charges \\ the average extra cost of last year's members", font_size=20,
                   color=LEMON),
-            label(rf"those who leave cost \${r1['cost_leavers']:,.0f} on average; \\ those who stay "
+            flush(rf"those who leave cost \${r1['cost_leavers']:,.0f} on average; \\ those who stay "
                   rf"\${r1['cost_enrolled']:,.0f}".replace(",", "{,}"), font_size=20, color=GREY_A),
             label(r"charge up, \ healthy out, \ cost up, \ charge up", font_size=22, color=LOSS),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.26).to_edge(RIGHT, buff=0.3)

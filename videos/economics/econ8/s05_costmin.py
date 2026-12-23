@@ -30,12 +30,12 @@ class CostMin(VoiceoverScene):
                              buff=0.1))
         side = VGroup(
             label(r"eight boats a month: \ the isoquant", font_size=25, color=ISO),
-            label(r"isocost lines: \ $wL + rK$ = constant, \\ slope $-w/r = -1000/400 = -2.5$", font_size=24,
+            flush(r"isocost lines: \ $wL + rK$ = constant, \\ slope $-w/r = -1000/400 = -2.5$", font_size=24,
                   color=COST),
-            label(rf"the cheapest point touches the isoquant: \\ \${c['cost']:,.2f} a month".replace(",", "{,}"),
+            flush(rf"the cheapest point touches the isoquant: \\ \${c['cost']:,.2f} a month".replace(",", "{,}"),
                   font_size=24, color=COST),
             MathTex(r"\frac{MP_L}{MP_K} = \frac{w}{r}", font_size=40, color=E.ACCENT),
-            label(r"the last dollar on each input \\ buys the same extra output", font_size=23, color=GREY_A),
+            flush(r"the last dollar on each input \\ buys the same extra output", font_size=23, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.45)
         tag = island_tag(corner=DR, font_size=15)
         with self.voiceover(
@@ -76,10 +76,10 @@ class CostMin(VoiceoverScene):
         ll = label(r"shipwrights", font_size=20, color=LAB).next_to(ax.ax.c2p(5, c["L_of_ratio"][-1]), DOWN,
                                                                      buff=0.12)
         side = VGroup(
-            label(r"conditional factor demands: \\ the least-cost inputs for a given output", font_size=24),
+            flush(r"conditional factor demands: \\ the least-cost inputs for a given output", font_size=24),
             label(r"dearer labour: \ fewer shipwrights, \ more slipways", font_size=23, color=LAB),
             MathTex(r"\frac{K}{L} = \frac{a}{b}\cdot\frac{w}{r}", font_size=38, color=E.ACCENT),
-            label(r"the ratio moves one for one with $w/r$: \\ an elasticity of substitution of 1", font_size=22,
+            flush(r"the ratio moves one for one with $w/r$: \\ an elasticity of substitution of 1", font_size=22,
                   color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.45)
         with self.voiceover(
@@ -111,13 +111,13 @@ class CostMin(VoiceoverScene):
         P = Dot(ax.ax.c2p(8, c["cost"]), radius=0.09, color=WHITE)
         err = max(c["shephard"].values())
         side = VGroup(
-            label(r"the cost function: \ $c(w, r, q)$, \\ the least cost of each output", font_size=24, color=COST),
-            label(r"decreasing returns make it bend up: \\ $c \propto q^{4/3}$ for the yard", font_size=23),
+            flush(r"the cost function: \ $c(w, r, q)$, \\ the least cost of each output", font_size=24, color=COST),
+            flush(r"decreasing returns make it bend up: \\ $c \propto q^{4/3}$ for the yard", font_size=23),
             MathTex(r"\frac{\partial c}{\partial w} = L(w, r, q), \qquad \frac{\partial c}{\partial r} = K(w, r, q)",
                     font_size=32, color=E.ACCENT),
-            label(rf"Shephard's lemma again (Part 6): \\ checked numerically, \ largest error {err:.0e}",
+            flush(rf"Shephard's lemma again (Part 6): \\ checked numerically, \ largest error {err:.0e}",
                   font_size=22, color=GREY_A),
-            label(r"everything the firm's technology says about costs \\ is in this one function", font_size=22,
+            flush(r"everything the firm's technology says about costs \\ is in this one function", font_size=22,
                   color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.4)
         with self.voiceover(

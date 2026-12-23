@@ -61,11 +61,11 @@ class Family(VoiceoverScene):
         start_l = label(rf"she starts paid work \\ at {w2[k0]:.2f} of his wage", font_size=15, color=WOMEN).next_to(
             ax.ax.c2p(w2[k0], 0.55), RIGHT, buff=0.1)
         side = VGroup(
-            label(r"two adults: \ he is \\ better paid, \ she is \\ better at home", font_size=17, color=WHITE),
-            label(rf"home skills {H['h1']:.1f} and \\ {H['h2']:.1f}: \ she has the \\ comparative advantage",
+            flush(r"two adults: \ he is \\ better paid, \ she is \\ better at home", font_size=17, color=WHITE),
+            flush(rf"home skills {H['h1']:.1f} and \\ {H['h2']:.1f}: \ she has the \\ comparative advantage",
                   font_size=17, color=HOME),
-            label(r"blue: \ his paid time; \\ pink: \ hers", font_size=17, color=MEN),
-            label(r"specialization by \\ comparative advantage, \\ not by any rule \\ about who does what",
+            flush(r"blue: \ his paid time; \\ pink: \ hers", font_size=17, color=MEN),
+            flush(r"specialization by \\ comparative advantage, \\ not by any rule \\ about who does what",
                   font_size=17, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.3)
         wt = ValueTracker(float(w2[0]))
@@ -109,12 +109,12 @@ class Family(VoiceoverScene):
         m = path(ax, y, P["men"], MEN, 3.2, smooth=False)
         pk = dot(ax, P["w_peak_year"], P["w_peak"], WOMEN, 0.08)
         side = VGroup(
-            label(rf"women: \ {P['w_first']:.0f}\% in {P['first_year']}, \\ {P['w_peak']:.0f}\% at the peak \\ in "
+            flush(rf"women: \ {P['w_first']:.0f}\% in {P['first_year']}, \\ {P['w_peak']:.0f}\% at the peak \\ in "
                   rf"{P['w_peak_year']}, \ {P['w_last']:.0f}\% in {P['last_year']}", font_size=17, color=WOMEN),
             label(rf"men: \ {P['m_first']:.0f}\% to {P['m_last']:.0f}\%", font_size=17, color=MEN),
-            label(r"behind it: \ women's \\ wages, \ fewer children, \\ machines at home, \\ the pill", font_size=17,
+            flush(r"behind it: \ women's \\ wages, \ fewer children, \\ machines at home, \\ the pill", font_size=17,
                   color=E.ACCENT),
-            label(r"Goldin: \ also rules, \\ norms and the timing \\ of careers", font_size=17, color=HOLD),
+            flush(r"Goldin: \ also rules, \\ norms and the timing \\ of careers", font_size=17, color=HOLD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.3)
         tag = data_tag(r"BLS, \ Current Population Survey, \ via FRED \ (LNS11300002, \ LNS11300001)", corner=DL,
                        font_size=12)

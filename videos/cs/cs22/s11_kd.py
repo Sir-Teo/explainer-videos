@@ -43,13 +43,13 @@ class KdTree(WatchScene):
             S(((lx + hx) / 2, (ly + hy) / 2))).set_fill(NO, 0.1)
         inside = VGroup(*[Dot(S(P[i]), radius=0.08, color=NO) for i in d["inside"]])
         side = VGroup(
-            label(r"split the points at the median $x$; \\ split each half at its median $y$; \ repeat", font_size=21,
+            flush(r"split the points at the median $x$; \\ split each half at its median $y$; \ repeat", font_size=21,
                   color=WHITE),
-            label('median partition at each level: \\ $O(n\\log n)$ build model, $O(n)$ space', font_size=21, color=DATA),
-            label(r"a query descends only into cells \\ that meet the rectangle", font_size=21, color=NO),
+            flush('median partition at each level: \\ $O(n\\log n)$ build model, $O(n)$ space', font_size=21, color=DATA),
+            flush(r"a query descends only into cells \\ that meet the rectangle", font_size=21, color=NO),
             label(rf"here: \ {len(d['inside'])} points reported, \ {d['visited']} of "
                   rf"{2 * len(P) - 1} nodes visited", font_size=21, color=HEAD),
-            label(r"a vertical line crosses $O(\sqrt n)$ cells: \\ a query costs $O(\sqrt n + k)$", font_size=21,
+            flush(r"a vertical line crosses $O(\sqrt n)$ cells: \\ a query costs $O(\sqrt n + k)$", font_size=21,
                   color=YES),
             label(r"Bentley (1975), \ as a Stanford undergraduate", font_size=20, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.28).to_edge(RIGHT, buff=0.4)

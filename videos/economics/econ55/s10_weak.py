@@ -57,12 +57,12 @@ class Weak(VoiceoverScene):
         two = path(ax, g, P["two"], MODEL, 3.0)
         tv = vline(ax, P["truth"], -40, 3, TRUTHC, 1.6)
         side = VGroup(
-            label(r"for each $\sigma$, \ the other \\ four re-estimated", font_size=18, color=WHITE),
-            label(rf"gold: \ the rate observed: \\ a peak, \ {abs(P['full'][-1]):.0f} log points \\ deep by "
+            flush(r"for each $\sigma$, \ the other \\ four re-estimated", font_size=18, color=WHITE),
+            flush(rf"gold: \ the rate observed: \\ a peak, \ {abs(P['full'][-1]):.0f} log points \\ deep by "
                   r"$\sigma = 3$", font_size=18, color=EST),
-            label(rf"purple: \ without it: \\ {abs(min(P['two'])):.1f} log points \\ across the whole range",
+            flush(rf"purple: \ without it: \\ {abs(min(P['two'])):.1f} log points \\ across the whole range",
                   font_size=18, color=MODEL),
-            label(r"a flat likelihood: \\ the prior decides", font_size=19, color=E.ACCENT),
+            flush(r"a flat likelihood: \\ the prior decides", font_size=19, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.3)
         tag = island_tag(r"simulated: \ the Island's model", corner=DR, font_size=13)
         with self.voiceover(

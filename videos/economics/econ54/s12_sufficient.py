@@ -55,9 +55,9 @@ class Sufficient(VoiceoverScene):
         v1 = vline(axw, S["bstar"], -2.4, 0.2, E.ACCENT, 1.6)
         v2 = vline(axf, S["bstar"], -1.9, 0.9, E.ACCENT, 1.6)
         side = VGroup(
-            label(r"top: \ the whole model's \\ welfare", font_size=18, color=MODEL),
-            label(r"bottom: \ the formula, \\ from two numbers \\ at each benefit", font_size=18, color=THEORY),
-            label(rf"both say: \ {100 * S['bstar']:.0f}\% \\ of the wage", font_size=19, color=E.ACCENT),
+            flush(r"top: \ the whole model's \\ welfare", font_size=18, color=MODEL),
+            flush(r"bottom: \ the formula, \\ from two numbers \\ at each benefit", font_size=18, color=THEORY),
+            flush(rf"both say: \ {100 * S['bstar']:.0f}\% \\ of the wage", font_size=19, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).to_edge(RIGHT, buff=0.35)
         tag = island_tag(r"simulated: \ Part 42's model", corner=DR, font_size=13)
         with self.voiceover(
@@ -90,13 +90,13 @@ class Sufficient(VoiceoverScene):
         vs = vline(ax, S["bstar"], 0, 1.5, E.ACCENT, 1.6)
         vc = vline(ax, S["b_const"], 0, 1.5, ERR, 1.6)
         side = VGroup(
-            label(rf"one experiment at {100 * S['b0']:.0f}\%: \\ elasticity {S['eps0']:.2f}", font_size=19,
+            flush(rf"one experiment at {100 * S['b0']:.0f}\%: \\ elasticity {S['eps0']:.2f}", font_size=19,
                   color=DATA),
             label(r"red: \ assume it never changes", font_size=19, color=ERR),
-            label(rf"the formula then says {100 * S['b_const']:.0f}\% \\ the truth: \ {100 * S['bstar']:.0f}\%",
+            flush(rf"the formula then says {100 * S['b_const']:.0f}\% \\ the truth: \ {100 * S['bstar']:.0f}\%",
                   font_size=19, color=E.ACCENT),
-            label(r"purple: \ the elasticity rises \\ with the benefit", font_size=19, color=MODEL),
-            label(r"local answers: \ sufficient; \\ far from the data: \ a model", font_size=19, color=WHITE),
+            flush(r"purple: \ the elasticity rises \\ with the benefit", font_size=19, color=MODEL),
+            flush(r"local answers: \ sufficient; \\ far from the data: \ a model", font_size=19, color=WHITE),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.3)
         tag = island_tag(r"simulated: \ Part 42's model", corner=DR, font_size=13)
         with self.voiceover(

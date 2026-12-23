@@ -78,10 +78,10 @@ class PlayIt(VoiceoverScene):
         del conv
         side = VGroup(
             label(r"gold: \ convictions", font_size=19, color=SENDER),
-            label(r"purple: \ the judge's belief \\ in guilt after a flag", font_size=19, color=BELIEF),
-            label(rf"best: \ flag 3 in 7 innocent: \\ {100 * Pr['optimal']:.0f}\% convicted", font_size=20,
+            flush(r"purple: \ the judge's belief \\ in guilt after a flag", font_size=19, color=BELIEF),
+            flush(rf"best: \ flag 3 in 7 innocent: \\ {100 * Pr['optimal']:.0f}\% convicted", font_size=20,
                   color=SENDER),
-            label(r"one step further, \\ and the flag means nothing \\ to the judge", font_size=19, color=ERR),
+            flush(r"one step further, \\ and the flag means nothing \\ to the judge", font_size=19, color=ERR),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.35)
         with self.voiceover(
             "Here is every design. <bookmark mark='a'/> The more innocent defendants the investigation flags, the "

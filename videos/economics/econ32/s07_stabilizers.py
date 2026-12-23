@@ -24,13 +24,13 @@ class Stabilizers(VoiceoverScene):
         dline = path(ax, yrs, S["deficit"], DEBT, 3.2, smooth=False)
         uline = path(ax, yrs, S["unemp"], INFL, 3.2, smooth=False)
         side = VGroup(
-            label(r"purple: \ the federal surplus, \\ \% of GDP \ (below zero: \ deficit)", font_size=18,
+            flush(r"purple: \ the federal surplus, \\ \% of GDP \ (below zero: \ deficit)", font_size=18,
                   color=DEBT),
             label(r"red: \ unemployment, \ \%", font_size=18, color=INFL),
-            label(rf"each point of unemployment: \\ the balance worsens about {abs(S['slope']):.1f} points",
+            flush(rf"each point of unemployment: \\ the balance worsens about {abs(S['slope']):.1f} points",
                   font_size=18, color=E.ACCENT),
             label(rf"2009: \ {S['d2009']:.1f}\%; \ 2020: \ {S['d2020']:.1f}\%", font_size=18, color=DEBT),
-            label(r"taxes fall and benefits rise \\ on their own: \ the stabilizers", font_size=19, color=WHITE),
+            flush(r"taxes fall and benefits rise \\ on their own: \ the stabilizers", font_size=19, color=WHITE),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.34).to_edge(RIGHT, buff=0.3)
         tag = data_tag(r"OMB and BLS, \ via FRED", corner=DR, font_size=12)
         with self.voiceover(

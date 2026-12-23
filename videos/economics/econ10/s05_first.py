@@ -34,7 +34,7 @@ class FirstDegree(VoiceoverScene):
         paid = bars(PROFIT)
         side = VGroup(
             label(r"one fare of \$5: \ 52 cross, \ Bo takes \$260", font_size=23, color=GREY_A),
-            label(r"suppose Bo knew each islander's value, \\ and could stop them reselling tickets", font_size=22),
+            flush(r"suppose Bo knew each islander's value, \\ and could stop them reselling tickets", font_size=22),
             label(r"he charges each exactly what crossing is worth to them", font_size=22, color=PROFIT),
             label(rf"everyone crosses; \ Bo takes all \${f['total_value']:.0f}; \ the passengers keep nothing",
                   font_size=22, color=PROFIT),

@@ -33,11 +33,11 @@ class Channel(WatchScene):
         rl = label(r"received", font_size=20, color=GREY_A).next_to(r0, UP, buff=0.5)
         lines = VGroup(
             label(r"each bit flips independently with probability $p$", font_size=22, color=WHITE),
-            label(r"a crude but useful model: \\ memory cells, \ disks, \ radio, \ cosmic rays \ (Part 5)", font_size=22,
+            flush(r"a crude but useful model: \\ memory cells, \ disks, \ radio, \ cosmic rays \ (Part 5)", font_size=22,
                   color=GREY_A),
-            label(r"other channels: \ \textbf{erasures} \ (a bit is lost, \ and you know it), \\ "
+            flush(r"other channels: \ \textbf{erasures} \ (a bit is lost, \ and you know it), \\ "
                   r"bursts, \ and analogue noise", font_size=22, color=DATA),
-            label(r"a \textbf{code} adds redundancy so the receiver \\ can undo the damage", font_size=22, color=HEAD),
+            flush(r"a \textbf{code} adds redundancy so the receiver \\ can undo the damage", font_size=22, color=HEAD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).next_to(VGroup(r0, r1), RIGHT, buff=1.2)
         fit_right(lines)
         with self.voiceover(

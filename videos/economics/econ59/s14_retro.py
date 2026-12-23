@@ -34,7 +34,7 @@ class Retro(VoiceoverScene):
             label(rf"the truth: \ {R['predicted']:.1f}\%", font_size=20, color=GREY_A),
             label(rf"the GUPPI screen said {R['guppi']:.1f}\%", font_size=21, color=GOV),
             label(rf"the agency's plain logit said {R['agency']:.1f}\%", font_size=21, color=SIM),
-            label(r"a retrospective scores the tools, \\ not just the merger", font_size=21, color=E.ACCENT),
+            flush(r"a retrospective scores the tools, \\ not just the merger", font_size=21, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.28).to_edge(RIGHT, buff=0.4)
         tag = island_tag(r"the Island: \ the merger consummated, \ prices with common shocks and noise", corner=DL,
                          font_size=12)

@@ -54,8 +54,8 @@ class PlayIt(VoiceoverScene):
                        SurroundingRectangle(c2[1], color=WHITE, buff=0.08, stroke_width=3))
         side = VGroup(
             label(r"the most common answers:", font_size=27),
-            label(r"1A, \ the sure million; \\ and 2B, \ the five-million gamble", font_size=27, color=E.ACCENT),
-            label(rf"Kahneman and Tversky (1979), \\ the same pattern in smaller sums: \\ "
+            flush(r"1A, \ the sure million; \\ and 2B, \ the five-million gamble", font_size=27, color=E.ACCENT),
+            flush(rf"Kahneman and Tversky (1979), \\ the same pattern in smaller sums: \\ "
                   rf"{100 * t['kt']:.0f}\% took the sure thing in the first pair, \\ most took the gamble in the "
                   rf"second", font_size=22, color=GREY_A),
             label(r"sensible? \ most people think so", font_size=26),
@@ -119,10 +119,10 @@ class PlayIt(VoiceoverScene):
         lines2 = VGroup(*[tri_path(tr, p_, color=EUL, width=2.2, opacity=0.8) for p_ in _eu_lines(fam2["slope"], 9)])
         side = VGroup(
             label(r"the four lotteries in the triangle", font_size=25),
-            label(r"1A $\to$ 1B \ and \ 2A $\to$ 2B: \\ parallel moves, \ slope 10", font_size=25, color=E.ACCENT),
+            flush(r"1A $\to$ 1B \ and \ 2A $\to$ 2B: \\ parallel moves, \ slope 10", font_size=25, color=E.ACCENT),
             label(r"lines flatter than 10: \ B is better in both pairs", font_size=23, color=EUL),
             label(r"lines steeper than 10: \ A is better in both", font_size=23, color=EUL),
-            label(r"1A with 2B needs lines steep at the left \\ and shallow at the right: \\ not parallel, \ not "
+            flush(r"1A with 2B needs lines steep at the left \\ and shallow at the right: \\ not parallel, \ not "
                   r"expected utility", font_size=24, color=FAN),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.4)
         with self.voiceover(

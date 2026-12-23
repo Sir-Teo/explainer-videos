@@ -152,16 +152,16 @@ class Web(WatchScene):
         gl = label(r"OR gadget: \ $o$ can be True \\ only if $a$ or $b$ is", font_size=19, color=GREY_A).next_to(
             gad, DOWN, buff=0.2)
         notes = VGroup(
-            label(r"each variable: \ $x_i$ and $\bar x_i$ joined \\ to each other and to B: \\ one is True, \ one False",
+            flush(r"each variable: \ $x_i$ and $\bar x_i$ joined \\ to each other and to B: \\ one is True, \ one False",
                   font_size=20, color=WHITE),
-            label(r"each clause: \ two OR gadgets in a row; \\ the output is joined to F and B, \\ so it must be "
+            flush(r"each clause: \ two OR gadgets in a row; \\ the output is joined to F and B, \\ so it must be "
                   r"True: \ some literal is True", font_size=20, color=LAM),
-            label(rf"our formula: \ {w['vertices']} vertices, \ {w['edges']} edges; \\ as SAT for our solver: \ "
+            flush(rf"our formula: \ {w['vertices']} vertices, \ {w['edges']} edges; \\ as SAT for our solver: \ "
                   rf"{w['cnf_vars']} variables, \ {w['cnf_clauses']} clauses", font_size=20, color=DATA),
-            label(r"the colouring it found, \ read back \\ ($x_i$ true iff coloured like T): \ "
+            flush(r"the colouring it found, \ read back \\ ($x_i$ true iff coloured like T): \ "
                   + ", ".join("T" if b else "F" for b in w["mapped"]) + r" \\ (satisfies the formula)",
                   font_size=20, color=YES),
-            label(r"an unsatisfiable formula gives a graph \\ with \textbf{no} 3-colouring \ (checked)", font_size=20,
+            flush(r"an unsatisfiable formula gives a graph \\ with \textbf{no} 3-colouring \ (checked)", font_size=20,
                   color=NO),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.22).next_to(gad, RIGHT, buff=0.6).align_to(pal, UP)
         notes.shift(UP * 0.3)
@@ -209,15 +209,15 @@ class Web(WatchScene):
                          colors=cols_)
         tab.next_to(head, DOWN, buff=0.25).to_edge(LEFT, buff=0.8)
         notes = VGroup(
-            label(r"$y_i$: \ 1 in column $x_i$, \ and in each clause containing $x_i$; \\ $z_i$ the same for "
+            flush(r"$y_i$: \ 1 in column $x_i$, \ and in each clause containing $x_i$; \\ $z_i$ the same for "
                   r"$\bar x_i$", font_size=20, color=WHITE),
-            label(r"target: \ 1 in each variable column: \\ choose exactly one of $y_i$, $z_i$ \ (a truth value)",
+            flush(r"target: \ 1 in each variable column: \\ choose exactly one of $y_i$, $z_i$ \ (a truth value)",
                   font_size=20, color=DATA),
-            label(r"3 in each clause column: \ the chosen literals give 1 to 3; \\ the slack numbers $g_j, h_j$ add "
+            flush(r"3 in each clause column: \ the chosen literals give 1 to 3; \\ the slack numbers $g_j, h_j$ add "
                   r"the rest \\ only if at least one literal is true", font_size=20, color=LAM),
             label(r"at most 5 ones per column: \ no carries, \ so the columns never interfere", font_size=20,
                   color=GREY_A),
-            label(rf"green rows: \ the subset from our solver's assignment; \\ its sum is {ss['sum']} \ = the target",
+            flush(rf"green rows: \ the subset from our solver's assignment; \\ its sum is {ss['sum']} \ = the target",
                   font_size=20, color=YES),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.25).next_to(tab, RIGHT, buff=0.6).align_to(tab, UP)
         fit_right(notes)

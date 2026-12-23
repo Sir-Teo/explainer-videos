@@ -32,13 +32,13 @@ class SecondTheorem(VoiceoverScene):
         arrow = Arrow(box.c2p(*b["eA"]), box.c2p(*new_om), buff=0.05, color=E.ACCENT, stroke_width=4,
                       max_tip_length_to_length_ratio=0.2)
         side = VGroup(
-            label(rf"a target: \ the efficient point $T$, \\ {w['target'][0]:.0f} fish and {w['target'][1]:.2f} "
+            flush(rf"a target: \ the efficient point $T$, \\ {w['target'][0]:.0f} fish and {w['target'][1]:.2f} "
                   r"baskets for Ana", font_size=22, color=E.ACCENT),
-            label(rf"the price that supports it: \\ the common slope there, \ {w['price']:.3f} baskets a fish",
+            flush(rf"the price that supports it: \\ the common slope there, \ {w['price']:.3f} baskets a fish",
                   font_size=22),
-            label(rf"move {w['transfer']:.2f} baskets from Bo to Ana, \\ once, \ before trade", font_size=22,
+            flush(rf"move {w['transfer']:.2f} baskets from Bo to Ana, \\ once, \ before trade", font_size=22,
                   color=E.ACCENT),
-            label(r"then let them trade at that price: \\ each chooses exactly $T$", font_size=22, color=CC),
+            flush(r"then let them trade at that price: \\ each chooses exactly $T$", font_size=22, color=CC),
             label(r"any efficient point, \ by a transfer and a market", font_size=23, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.45)
         tag = agora_tag(corner=DR, font_size=15)
@@ -89,9 +89,9 @@ class SecondTheorem(VoiceoverScene):
         side = VGroup(
             label(r"what Ana prefers to $T$: \ a convex set", font_size=22, color=ANA),
             label(r"what Bo prefers to $T$: \ another", font_size=22, color=BO),
-            label(r"they touch only at $T$, \ so a straight line \\ separates them: \ a \emph{separating "
+            flush(r"they touch only at $T$, \ so a straight line \\ separates them: \ a \emph{separating "
                   r"hyperplane}", font_size=22),
-            label(r"its slope is the price; \ with many goods, \\ the same theorem of geometry, \ in many "
+            flush(r"its slope is the price; \ with many goods, \\ the same theorem of geometry, \ in many "
                   r"dimensions", font_size=21, color=GREY_A),
             label(r"needs convexity: \ curves that bow the right way", font_size=21, color=HOLD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.45)

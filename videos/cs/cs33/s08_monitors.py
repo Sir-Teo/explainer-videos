@@ -25,9 +25,9 @@ class Monitors(WatchScene):
                        label(r"\texttt{signal(c)}: \ wake one sleeper", font_size=20, color=WHITE)).arrange(
             DOWN, aligned_edge=LEFT, buff=0.18).move_to(box)
         side = VGroup(
-            label(r"Hoare \ (1974) \ and Brinch Hansen \ (1975): \\ the compiler puts the lock around every \\ "
+            flush(r"Hoare \ (1974) \ and Brinch Hansen \ (1975): \\ the compiler puts the lock around every \\ "
                   r"operation, \ so it cannot be forgotten", font_size=20, color=WHITE),
-            label(r"Java's \texttt{synchronized}, \\ \texttt{wait} and \texttt{notify}; \\ pthreads' "
+            flush(r"Java's \texttt{synchronized}, \\ \texttt{wait} and \texttt{notify}; \\ pthreads' "
                   r"\texttt{pthread\_cond\_t}", font_size=20, color=YES),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).next_to(box, RIGHT, buff=0.6).align_to(box, UP)
         with self.voiceover(

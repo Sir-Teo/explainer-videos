@@ -58,8 +58,8 @@ class Speculate(WatchScene):
         k_res = tl[2]["t"][3]
         line = ch.column_line(k_res + 1, NO)
         notes = VGroup(
-            label(r"predicted: \ same length, \\ compare the letters", font_size=21, color=NO),
-            label(r"resolved: \ different length; \\ 11 displayed entries squashed", font_size=21, color=NO),
+            flush(r"predicted: \ same length, \\ compare the letters", font_size=21, color=NO),
+            flush(r"resolved: \ different length; \\ 11 displayed entries squashed", font_size=21, color=NO),
             label(r"refetched from \texttt{next}", font_size=21, color=YES),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.25).to_corner(UR, buff=0.3).shift(DOWN * 1.4)
         pen = tl[13]["t"][1] - tl[2]["t"][1] if len(tl) > 13 else 0

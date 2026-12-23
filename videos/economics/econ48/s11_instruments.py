@@ -32,13 +32,13 @@ class Instruments(VoiceoverScene):
                       label(r"if dear", font_size=15, color=DIRTY).next_to(ax.ax.c2p(10, 9), RIGHT, buff=0.08),
                       label(r"a cap", font_size=15, color=POLICY).next_to(ax.ax.c2p(5, 10), UP, buff=0.05))
         side = VGroup(
-            label(r"a year's emissions \\ barely change the \\ stock in the air, \\ so the damage of a \\ tonne is "
+            flush(r"a year's emissions \\ barely change the \\ stock in the air, \\ so the damage of a \\ tonne is "
                   r"nearly flat", font_size=18, color=WHITE),
-            label(r"a tax at the damage: \\ firms cut just enough, \\ whatever their costs", font_size=18,
+            flush(r"a tax at the damage: \\ firms cut just enough, \\ whatever their costs", font_size=18,
                   color=LOSS),
-            label(r"a cap fixed in advance: \\ too much cutting if \\ costs are high, \ too \\ little if low "
+            flush(r"a cap fixed in advance: \\ too much cutting if \\ costs are high, \ too \\ little if low "
                   r"(purple)", font_size=18, color=POLICY),
-            label(r"Part 15's rule: \ when \\ damage is flat, \\ set the price", font_size=19, color=E.ACCENT),
+            flush(r"Part 15's rule: \ when \\ damage is flat, \\ set the price", font_size=19, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.3)
         tag = published_tag(r"Weitzman, \ Review of Economic Studies (1974), \ as in Part 15", corner=DR, font_size=11)
         with self.voiceover(
@@ -82,11 +82,11 @@ class Instruments(VoiceoverScene):
                        Line(ax.ax.c2p(2025.25, 0), ax.ax.c2p(2026.3, 0), color=LOSS, stroke_width=3.2))
         dots = VGroup(*[dot(ax, x, y, WHITE, 0.06) for x, y in known + [(2019.3, 40), (2024.3, 80)]])
         side = VGroup(
-            label(rf"July 2008: \ C\${T['bc_2008']}, \\ rising \$5 a year \\ to C\${T['bc_2012']} in 2012",
+            flush(rf"July 2008: \ C\${T['bc_2008']}, \\ rising \$5 a year \\ to C\${T['bc_2012']} in 2012",
                   font_size=18, color=POLICY),
-            label(r"revenue returned \\ by cutting income \\ taxes", font_size=18, color=WHITE),
-            label(rf"C\${T['bc_2019']} in 2019, \\ C\${T['bc_2024']} in 2024", font_size=18, color=POLICY),
-            label(r"April 2025: \\ the consumer tax \\ is abolished", font_size=19, color=LOSS),
+            flush(r"revenue returned \\ by cutting income \\ taxes", font_size=18, color=WHITE),
+            flush(rf"C\${T['bc_2019']} in 2019, \\ C\${T['bc_2024']} in 2024", font_size=18, color=POLICY),
+            flush(r"April 2025: \\ the consumer tax \\ is abolished", font_size=19, color=LOSS),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.3)
         foot = label(r"dashed: \ the steps between 2018, \ 2019 and 2024 are not shown", font_size=15,
                      color=GREY_A).next_to(ax, DOWN, buff=0.55)

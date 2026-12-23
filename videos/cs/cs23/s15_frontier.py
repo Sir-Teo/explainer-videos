@@ -85,13 +85,13 @@ class Frontier(WatchScene):
         tab.to_edge(RIGHT, buff=0.35).shift(UP * 1.35)
         tcap = label('20 certified bounded 3D samples per size; \\ rejected draws retained', font_size=17, color=GREY_A).next_to(tab, UP, buff=0.12)
         notes = VGroup(
-            label(r"Hirsch \ (1957): \ any two vertices of a $d$-polytope with $n$ facets \\ are at most $n - d$ edges "
+            flush(r"Hirsch \ (1957): \ any two vertices of a $d$-polytope with $n$ facets \\ are at most $n - d$ edges "
                   r"apart", font_size=20, color=WHITE),
-            label(r"\textbf{false}: \ Santos \ (2010), \ a 43-dimensional polytope with 86 facets \\ and diameter "
+            flush(r"\textbf{false}: \ Santos \ (2010), \ a 43-dimensional polytope with 86 facets \\ and diameter "
                   r"at least 44", font_size=20, color=NO),
-            label('historical: \\ Kalai--Kleitman (1992); \\\\ Todd (2014) refines to $(n-d)^{\\log_2 d}$',
+            flush('historical: \\ Kalai--Kleitman (1992); \\\\ Todd (2014) refines to $(n-d)^{\\log_2 d}$',
                   font_size=20, color=HEAD),
-            label(r"\textbf{polynomial Hirsch}: \ is the diameter at most a polynomial in $n$ and $d$? \\ No simplex "
+            flush(r"\textbf{polynomial Hirsch}: \ is the diameter at most a polynomial in $n$ and $d$? \\ No simplex "
                   r"rule can be polynomial unless it is", font_size=20, color=LAM),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.22).next_to(tab, DOWN, buff=0.35).align_to(tab, LEFT)
         room = 7.0 - notes.get_left()[0]

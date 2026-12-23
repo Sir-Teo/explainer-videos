@@ -32,13 +32,13 @@ class Production(VoiceoverScene):
         P = Dot(ax.ax.c2p(m["leisure"], m["c"]), radius=0.1, color=WHITE)
         side = VGroup(
             label(r"Crusoe alone: \ 12 hours a day", font_size=24, color=CRUSOE),
-            label(r"coconuts from work: \ $c = 2\sqrt{L}$, \\ each hour adds less than the last", font_size=22,
+            flush(r"coconuts from work: \ $c = 2\sqrt{L}$, \\ each hour adds less than the last", font_size=22,
                   color=PPF),
-            label(r"he likes coconuts and leisure: \\ $0.6 \log c + 0.4 \log(\text{leisure})$", font_size=22,
+            flush(r"he likes coconuts and leisure: \\ $0.6 \log c + 0.4 \log(\text{leisure})$", font_size=22,
                   color=CRUSOE),
-            label(rf"his best plan: \ work {c['plan']['L']:.2f} hours, \\ eat {c['plan']['c']:.2f} coconuts",
+            flush(rf"his best plan: \ work {c['plan']['L']:.2f} hours, \\ eat {c['plan']['c']:.2f} coconuts",
                   font_size=23),
-            label(r"where his indifference curve \\ touches the frontier", font_size=21, color=GREY_A),
+            flush(r"where his indifference curve \\ touches the frontier", font_size=21, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.45)
         tag = island_tag(corner=DR, font_size=15)
         with self.voiceover(
@@ -78,15 +78,15 @@ class Production(VoiceoverScene):
         pl = label(r"profit", font_size=18, color=E.ACCENT).next_to(prof, RIGHT, buff=0.1)
         side = VGroup(
             label(r"split him in two, \ and add a price: \ a wage", font_size=23),
-            label(rf"Crusoe the firm hires hours \\ until the last one adds the wage: \ $w = {w:.3f}$ coconuts",
+            flush(rf"Crusoe the firm hires hours \\ until the last one adds the wage: \ $w = {w:.3f}$ coconuts",
                   font_size=21, color=PPF),
             label(rf"and pays his profit, \ {m['profit']:.2f} coconuts, \ to Crusoe the owner", font_size=21,
                   color=E.ACCENT),
-            label(r"Crusoe the worker chooses his hours \\ on a budget line of slope $-w$", font_size=21,
+            flush(r"Crusoe the worker chooses his hours \\ on a budget line of slope $-w$", font_size=21,
                   color=CRUSOE),
-            label(rf"at this wage, \ hours offered = hours wanted = {m['L']:.2f}: \\ the planner's choice",
+            flush(rf"at this wage, \ hours offered = hours wanted = {m['L']:.2f}: \\ the planner's choice",
                   font_size=22, color=CC),
-            label(r"the wage line touches both curves: \\ a separating line again", font_size=21, color=GREY_A),
+            flush(r"the wage line touches both curves: \\ a separating line again", font_size=21, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.28).to_edge(RIGHT, buff=0.4)
         with self.voiceover(
             "Now split Crusoe in two, a firm and a household, and let them deal only through a price. "

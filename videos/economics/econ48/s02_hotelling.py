@@ -52,11 +52,11 @@ class Hotelling(VoiceoverScene):
         pb = path(ax, tb, B["price"][:len(tb)], COOL, 3.2, smooth=False)
         cb = path(ax, tb, B["cost"][:len(tb)], COOL, 1.8, smooth=False).set_stroke(opacity=0.5)
         side = VGroup(
-            label(r"the Island's mine: \ 200 tons, \\ demand falls to zero \\ at a price of 10", font_size=18,
+            flush(r"the Island's mine: \ 200 tons, \\ demand falls to zero \\ at a price of 10", font_size=18,
                   color=WHITE),
-            label(rf"gold: \ cost 2 a ton; \\ the rent starts at {A['rent0']:.2f} \\ and grows 5\% a year; \\ the "
+            flush(rf"gold: \ cost 2 a ton; \\ the rent starts at {A['rent0']:.2f} \\ and grows 5\% a year; \\ the "
                   rf"mine is empty \\ in year {A['exhausted']}", font_size=18, color=METAL),
-            label(rf"blue: \ cost starts at 6 \\ and falls 4\% a year: \\ the price falls for \\ "
+            flush(rf"blue: \ cost starts at 6 \\ and falls 4\% a year: \\ the price falls for \\ "
                   rf"{H['falling_min_t']} years, \ then rises", font_size=18, color=COOL),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.3)
         tag = island_tag(corner=DR, font_size=14)
@@ -96,12 +96,12 @@ class Hotelling(VoiceoverScene):
             lines.add(path(ax, yr, np.log10(np.array(M["index"][k]) / 100), col, 2.6, smooth=False))
         R = M["real_2024_vs_1960"]
         side = VGroup(
-            label(r"red: \ a rent growing 5\% \\ a year since 1960", font_size=18, color=HEAT),
+            flush(r"red: \ a rent growing 5\% \\ a year since 1960", font_size=18, color=HEAT),
             label(rf"copper: \ {R['copper']:.2f} times", font_size=18, color=COPPER),
             label(rf"nickel: \ {R['nickel']:.2f}", font_size=18, color=NICKEL),
             label(rf"tin: \ {R['tin']:.2f}", font_size=18, color=TIN),
             label(rf"oil: \ {R['oil']:.1f}", font_size=18, color=OIL),
-            label(r"costs fell, \ new deposits \\ were found, \ substitutes \\ arrived; \ the rent is a \\ small part "
+            flush(r"costs fell, \ new deposits \\ were found, \ substitutes \\ arrived; \ the rent is a \\ small part "
                   r"of the price", font_size=17, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.28).to_edge(RIGHT, buff=0.3)
         tag = data_tag(r"World Bank, \ the Pink Sheet; \ US CPI (BLS via FRED)", corner=DL, font_size=12)

@@ -27,11 +27,11 @@ class Forests(VoiceoverScene):
         est = path(ax, x, T["estimate_by_risk"], ALGO, 3.2)
         side = VGroup(
             label(rf"a randomized trial of {T['trial']:,} people".replace(",", "{,}"), font_size=20, color=WHITE),
-            label(r"a causal forest: \ trees that split \\ where the effect differs, \ not the outcome", font_size=20,
+            flush(r"a causal forest: \ trees that split \\ where the effect differs, \ not the outcome", font_size=20,
                   color=ALGO),
-            label(r"honesty: \ one half chooses the splits, \\ the other estimates the effects", font_size=20,
+            flush(r"honesty: \ one half chooses the splits, \\ the other estimates the effects", font_size=20,
                   color=ALGO),
-            label(r"gold: \ the truth; \ blue: \ the forest's estimate, \\ by risk", font_size=20, color=TRUTHC),
+            flush(r"gold: \ the truth; \ blue: \ the forest's estimate, \\ by risk", font_size=20, color=TRUTHC),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.38).to_edge(RIGHT, buff=0.4)
         tag = published_tag(r"Wager and Athey, \ JASA 113(523) (2018); \ the Island: \ agora.learn.targeting",
                             corner=DL, font_size=12)
@@ -67,7 +67,7 @@ class Forests(VoiceoverScene):
                    yfmt=lambda v: f"{v:.0f}", font_size=14)
         ls = VGroup(*[path(ax, sh, A[k], c, 3.2) for k, c in CURVES])
         side = VGroup(*[label(k, font_size=19, color=c) for k, c in CURVES],
-                      label(r"policy learning: \ choose the rule \\ that maximizes the estimated gain, \\ and bound "
+                      flush(r"policy learning: \ choose the rule \\ that maximizes the estimated gain, \\ and bound "
                             r"its regret", font_size=19, color=E.ACCENT)).arrange(DOWN, aligned_edge=LEFT, buff=0.3)
         side.to_edge(RIGHT, buff=0.4)
         tag = published_tag(r"Athey and Wager, \ Econometrica 89(1) (2021); \ Kitagawa and Tetenov, \ Econometrica "

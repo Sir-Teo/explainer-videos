@@ -28,11 +28,11 @@ class Vertical(VoiceoverScene):
                        label(rf"two markups: \ {V['p_sep']:.0f}", font_size=17, color=LOSS).next_to(
                            ax.ax.c2p(V["q_sep"], V["p_sep"]), RIGHT, buff=0.15))
         side = VGroup(
-            label(rf"demand: \ $P$ = {a:.0f} $-$ $Q$; \\ the maker's cost {c:.0f}", font_size=18, color=KEEP),
-            label(rf"the maker charges the \\ retailer {V['w']:.0f}, \ its own \\ monopoly price", font_size=18,
+            flush(rf"demand: \ $P$ = {a:.0f} $-$ $Q$; \\ the maker's cost {c:.0f}", font_size=18, color=KEEP),
+            flush(rf"the maker charges the \\ retailer {V['w']:.0f}, \ its own \\ monopoly price", font_size=18,
                   color=FIRM1),
-            label(rf"the retailer adds a \\ second markup: \ {V['p_sep']:.0f}", font_size=18, color=LOSS),
-            label(rf"profits: \ {V['profit_int']:.0f} integrated \\ against {V['profit_m'] + V['profit_r']:.0f} "
+            flush(rf"the retailer adds a \\ second markup: \ {V['p_sep']:.0f}", font_size=18, color=LOSS),
+            flush(rf"profits: \ {V['profit_int']:.0f} integrated \\ against {V['profit_m'] + V['profit_r']:.0f} "
                   rf"together; \\ buyers' surplus {V['cs_int']:.0f} against {V['cs_sep']:.0f}", font_size=18,
                   color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.35)

@@ -79,7 +79,7 @@ class Recursion(WatchScene):
     def limits(self):
         head = label(r"When the stack runs out", font_size=34).to_edge(UP, buff=0.35)
         pts = VGroup(
-            label("stack size is configurable; \\\\ 8 MiB Linux main-stack and 1 MiB Windows defaults are common examples",
+            flush("stack size is configurable; \\\\ 8 MiB Linux main-stack and 1 MiB Windows defaults are common examples",
                   font_size=22, color=GREY_A),
             label(r"below it, \ an unmapped \textit{guard page}: \ touching it is a segmentation fault", font_size=22,
                   color=NO),

@@ -28,12 +28,12 @@ class CoNp(WatchScene):
                     label(r"factoring", font_size=18, color=YES).move_to(p_.get_center() + UP * 0.85))
         VGroup(np_, co, p_, labs, ex).scale(0.8).move_to(LEFT * 3.7 + DOWN * 0.4)
         lines = VGroup(
-            label('general-formula tautology: \\\\ falsifying assignments certify no; \\\\ brute force is one upper bound', font_size=21,
+            flush('general-formula tautology: \\\\ falsifying assignments certify no; \\\\ brute force is one upper bound', font_size=21,
                   color=WHITE),
-            label(r"NP = coNP? \ Unknown; \ most believe not. \\ It would follow from P = NP", font_size=21,
+            flush(r"NP = coNP? \ Unknown; \ most believe not. \\ It would follow from P = NP", font_size=21,
                   color=NO),
-            label(r"NP $\cap$ coNP: \ both answers have proofs. \\ Factoring lives here", font_size=21, color=YES),
-            label('NP-complete in coNP would give \\\\ NP = coNP; factoring is probably \\\\ not NP-complete', font_size=21, color=HEAD),
+            flush(r"NP $\cap$ coNP: \ both answers have proofs. \\ Factoring lives here", font_size=21, color=YES),
+            flush('NP-complete in coNP would give \\\\ NP = coNP; factoring is probably \\\\ not NP-complete', font_size=21, color=HEAD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).move_to(RIGHT * 3.5 + DOWN * 0.2)
         fit_right(lines)
         with self.voiceover(
@@ -62,9 +62,9 @@ class CoNp(WatchScene):
         yes = VGroup(
             label('does $N\\ge2$ have a divisor $2\\le d\\le k<N$?', font_size=22, color=WHITE),
             label(rf"$N$ = {N}", font_size=22, color=DATA),
-            label(rf"certificate: \ the factorization {a} $\times$ {b}, \\ and proofs that both are prime",
+            flush(rf"certificate: \ the factorization {a} $\times$ {b}, \\ and proofs that both are prime",
                   font_size=21, color=YES),
-            label(r"that one certificate answers yes \textbf{and} no, \\ for every $k$", font_size=21, color=HEAD),
+            flush(r"that one certificate answers yes \textbf{and} no, \\ for every $k$", font_size=21, color=HEAD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.25).to_edge(LEFT, buff=0.7).shift(UP * 0.8)
         tree = d["tree"]
         rows = VGroup()

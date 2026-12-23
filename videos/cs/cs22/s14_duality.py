@@ -119,14 +119,14 @@ class Duality(WatchScene):
         b = (q[0] + 0.3 * dx, q[1] + 0.3 * dy)
         cut = Line(f(a), f(b), color=HEAD, stroke_width=3)
         side = VGroup(
-            label(r"two sets in the plane: \\ one line halves both at once", font_size=22, color=WHITE),
-            label(r"Stone and Tukey (1942): \ in $d$ dimensions, \\ one hyperplane halves any $d$ sets", font_size=22,
+            flush(r"two sets in the plane: \\ one line halves both at once", font_size=22, color=WHITE),
+            flush(r"Stone and Tukey (1942): \ in $d$ dimensions, \\ one hyperplane halves any $d$ sets", font_size=22,
                   color=HEAD),
-            label(rf"here {len(red)} red and {len(blue)} blue: \ 4 of each \\ on either side, \ one of each on the line",
+            flush(rf"here {len(red)} red and {len(blue)} blue: \ 4 of each \\ on either side, \ one of each on the line",
                   font_size=22, color=YES),
-            label(r"found by trying lines through a red and a blue \\ point; \ Lo, \ Matou\v{s}ek and Steiger (1994): "
+            flush(r"found by trying lines through a red and a blue \\ point; \ Lo, \ Matou\v{s}ek and Steiger (1994): "
                   r"\\ $O(n)$, \ by duality and prune-and-search", font_size=21, color=LAM),
-            label(r"used to split work evenly: \ partition trees, \\ fair division, \ balanced geometric "
+            flush(r"used to split work evenly: \ partition trees, \\ fair division, \ balanced geometric "
                   r"divide-and-conquer", font_size=21, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.4)
         if side.width > 5.6:

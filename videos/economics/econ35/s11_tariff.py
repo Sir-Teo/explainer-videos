@@ -116,12 +116,12 @@ class Tariff(VoiceoverScene):
         w = path(ax, T["grid"], T["welfare"], GAIN, 3.4, yr=(-8, 8))
         opt = dot(ax, T["opt_t"], T["opt_welfare"], WHITE, 0.09)
         side = VGroup(
-            label(r"if the Island is large, \\ its tariff lowers \\ the world price", font_size=18, color=WHITE),
-            label(rf"the Archipelago now gets \\ {T['opt_pw']:.2f} instead of {T['pw']:.0f}", font_size=18,
+            flush(r"if the Island is large, \\ its tariff lowers \\ the world price", font_size=18, color=WHITE),
+            flush(rf"the Archipelago now gets \\ {T['opt_pw']:.2f} instead of {T['pw']:.0f}", font_size=18,
                   color=ARCH),
-            label(rf"the best tariff: \ {T['opt_t']:.2f}, \\ {100 * T['opt_av']:.0f}\% of the world price \\ $= 1/$ "
+            flush(rf"the best tariff: \ {T['opt_t']:.2f}, \\ {100 * T['opt_av']:.0f}\% of the world price \\ $= 1/$ "
                   r"the foreign supply \\ elasticity", font_size=18, color=GAIN),
-            label(r"it gains by making \\ its neighbour poorer, \\ and only if the \\ neighbour does not \\ "
+            flush(r"it gains by making \\ its neighbour poorer, \\ and only if the \\ neighbour does not \\ "
                   r"retaliate", font_size=18, color=TARIFF),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.3)
         tag = published_tag(r"Bickerdike (1906); \ the Island, \ large", corner=DR, font_size=12)

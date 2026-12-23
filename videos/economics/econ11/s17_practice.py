@@ -25,12 +25,12 @@ class Practice(VoiceoverScene):
         half = DashedLine(a.c2p(0, 0.5), a.c2p(1, 0.5), color=GREY_B, stroke_width=1.5)
         pt = Dot(a.c2p(b["delta"], b["share"]), radius=0.09, color=EQ)
         side = VGroup(
-            label(r"two parties split a pie; \ they take turns proposing; \\ each round of delay shrinks it by "
+            flush(r"two parties split a pie; \ they take turns proposing; \\ each round of delay shrinks it by "
                   r"$\delta$", font_size=21),
             MathTex(r"\text{share} = \frac{1}{1 + \delta}", font_size=36, color=EQ),
-            label(rf"with $\delta = {b['delta']:.1f}$: \ {100 * b['share']:.1f}\% to whoever proposes first, \\ "
+            flush(rf"with $\delta = {b['delta']:.1f}$: \ {100 * b['share']:.1f}\% to whoever proposes first, \\ "
                   r"agreed at once", font_size=21, color=ANA),
-            label(r"patience is power; \ as delay costs vanish, \\ the split tends to half: \ Nash's bargaining "
+            flush(r"patience is power; \ as delay costs vanish, \\ the split tends to half: \ Nash's bargaining "
                   r"solution (1950)", font_size=21, color=GREY_A),
             label(r"used to think about wage talks, \ mergers, \ peace terms", font_size=21, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.4)
@@ -99,11 +99,11 @@ class Practice(VoiceoverScene):
         ld = Dot(ax.ax.c2p(years[-1], tot[-1]), radius=0.08, color=WHITE)
         ll = label(rf"{years[-1]}: \ {tot[-1]:,}".replace(",", "{,}"), font_size=17).next_to(ld, UP, buff=0.1)
         side = VGroup(
-            label(r"an arms race is a repeated prisoner's dilemma: \\ each side builds, \ whatever the other does",
+            flush(r"an arms race is a repeated prisoner's dilemma: \\ each side builds, \ whatever the other does",
                   font_size=21),
-            label(r"Schelling and Halperin (1961): \ arms control \\ as a deal between adversaries, \ kept by "
+            flush(r"Schelling and Halperin (1961): \ arms control \\ as a deal between adversaries, \ kept by "
                   r"self-interest", font_size=21, color=GREY_A),
-            label(r"what makes it hold: \ seeing what the other does \\ (satellites, \ inspections), \ and a future "
+            flush(r"what makes it hold: \ seeing what the other does \\ (satellites, \ inspections), \ and a future "
                   r"worth keeping", font_size=21, color=EQ),
             label(r"``trust, but verify'' \ (Reagan, \ signing the INF Treaty, \ 1987)", font_size=21, color=US),
             label(rf"the two stockpiles: \ {tot[k]:,} warheads in {years[k]}, \ {tot[-1]:,} in {years[-1]}".replace(

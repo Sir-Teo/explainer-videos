@@ -44,7 +44,7 @@ class Unilateral(VoiceoverScene):
             label(rf"Alder $\to$ Birch: \ {100 * D[0, 1]:.0f}\%; \ Birch $\to$ Alder: \ {100 * D[1, 0]:.0f}\%",
                   font_size=21, color=BIRCH),
             label(rf"Alder $\to$ the shops: \ only {100 * D[0, 3]:.0f}\%", font_size=21, color=SHOPS),
-            label(r"from a demand system, \ customer surveys, \\ or the firms' own win-loss records", font_size=19,
+            flush(r"from a demand system, \ customer surveys, \\ or the firms' own win-loss records", font_size=19,
                   color=GREY_B),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.28).to_edge(RIGHT, buff=0.5)
         tag = island_tag(r"the Island: \ a town with all three chains; \ diversion from the nested logit",
@@ -128,7 +128,7 @@ class Unilateral(VoiceoverScene):
             label(r"the rivals follow a little: \ their competitors are dearer", font_size=18, color=GREY_B),
             label(rf"savings of {100 * cm[0]:.0f}--{100 * cm[1]:.0f}\% of marginal cost would hold prices",
                   font_size=20, color=SAVE),
-            label(r"a screen, \ not a verdict: \ a GUPPI under about 5\% \\ is often treated as a weak case",
+            flush(r"a screen, \ not a verdict: \ a GUPPI under about 5\% \\ is often treated as a weak case",
                   font_size=18, color=GREY_B),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.28).to_edge(RIGHT, buff=0.35)
         if side.width > 6.4:

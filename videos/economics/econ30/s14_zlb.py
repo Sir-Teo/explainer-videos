@@ -31,12 +31,12 @@ class ZLB(VoiceoverScene):
         pi = path(ax, q, p["pi"], INFL, 3.5, smooth=False)
         i = path(ax, q, p["i"], RATE, 2.5, smooth=False)
         side = VGroup(
-            label(rf"the natural rate falls to {Z['rn_low']:.0f}\% \\ for {Z['T']} quarters \ (shaded)", font_size=19,
+            flush(rf"the natural rate falls to {Z['rn_low']:.0f}\% \\ for {Z['T']} quarters \ (shaded)", font_size=19,
                   color=COST),
             label(r"pink: \ the policy rate, \ stuck at zero", font_size=19, color=RATE),
             label(rf"green: \ output gap, \ {p['x'][0]:.1f}\%", font_size=19, color=OUTPUT),
             label(rf"red: \ inflation, \ {p['pi'][0]:.1f}\% a year", font_size=19, color=INFL),
-            label(r"falling prices raise the real rate, \\ which deepens the slump", font_size=19, color=HOLD),
+            flush(r"falling prices raise the real rate, \\ which deepens the slump", font_size=19, color=HOLD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.36).to_edge(RIGHT, buff=0.35)
         tag = published_tag(r"Eggertsson and Woodford, \ \emph{Brookings Papers} (2003:1); \ the Island", corner=DR,
                             font_size=12)
@@ -79,7 +79,7 @@ class ZLB(VoiceoverScene):
                       max_tip_length_to_length_ratio=0.2)
         promise = label(r"the promise: \\ zero for longer", font_size=16, color=CB).next_to(arrow, UP, buff=0.1)
         side = VGroup(
-            label(r"forward guidance: \\ promise to keep the rate \\ at zero \emph{after} the shock", font_size=19,
+            flush(r"forward guidance: \\ promise to keep the rate \\ at zero \emph{after} the shock", font_size=19,
                   color=CB),
             label(r"output gap on impact:", font_size=19, color=GREY_A),
             *[label(rf"{'no promise' if k == '0' else '+' + k + ' quarter' + ('s' if k != '1' else '')}: \ "
@@ -126,12 +126,12 @@ class ZLB(VoiceoverScene):
                                stroke_width=0).move_to((p0 + p1) / 2))
         last = rows[-1]
         side = VGroup(
-            label(r"promise a one-point cut \\ for one quarter, \ $h$ quarters ahead", font_size=19, color=CB),
+            flush(r"promise a one-point cut \\ for one quarter, \ $h$ quarters ahead", font_size=19, color=CB),
             label(rf"$h = 1$: \ output today \ {rows[0]['x0']:+.2f}\%", font_size=19, color=GREY_A),
-            label(rf"$h = {last['h']}$: \ {last['x0']:+.1f}\%, \\ with inflation {last['pi0']:+.0f} points",
+            flush(rf"$h = {last['h']}$: \ {last['x0']:+.1f}\%, \\ with inflation {last['pi0']:+.0f} points",
                   font_size=19, color=INFL),
-            label(r"the further away the promise, \\ the bigger its effect today", font_size=19, color=HOLD),
-            label(r"Del Negro, \ Giannoni and Patterson: \\ the forward guidance puzzle", font_size=19,
+            flush(r"the further away the promise, \\ the bigger its effect today", font_size=19, color=HOLD),
+            flush(r"Del Negro, \ Giannoni and Patterson: \\ the forward guidance puzzle", font_size=19,
                   color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.36).to_edge(RIGHT, buff=0.35)
         tag = published_tag(r"Del Negro, \ Giannoni and Patterson, \ FRBNY Staff Report 574 (2012); \ McKay, \ "

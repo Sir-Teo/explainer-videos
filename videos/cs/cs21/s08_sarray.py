@@ -122,15 +122,15 @@ class SuffixArray(WatchScene):
         colv = [VGroup(*[tab.cells[r_][c] for r_ in range(n + 1)]) for c in range(len(hdr))]
         lines = VGroup(
             label(r"rank every suffix by its first character", font_size=21, color=WHITE),
-            label(r"rank by the first $2k$ characters \ = \\ sort the pairs $(\text{rank}_k(i),\ \text{rank}_k(i + k))$",
+            flush(r"rank by the first $2k$ characters \ = \\ sort the pairs $(\text{rank}_k(i),\ \text{rank}_k(i + k))$",
                   font_size=21, color=LAM),
-            label(r"$k = 1, 2, 4, 8, \dots$ \ until every rank is different: \\ $O(n \log n)$ with radix sort",
+            flush(r"$k = 1, 2, 4, 8, \dots$ \ until every rank is different: \\ $O(n \log n)$ with radix sort",
                   font_size=21, color=WHITE),
-            label(r"SA-IS \ (Nong, \ Zhang and Chan, \ 2009): \ linear time, \\ by sorting a sample of suffixes "
+            flush(r"SA-IS \ (Nong, \ Zhang and Chan, \ 2009): \ linear time, \\ by sorting a sample of suffixes "
                   r"recursively", font_size=21, color=HEAD),
-            label(r"the \textbf{LCP array}: \ common prefix of each sorted \\ neighbour pair, \ in linear time \ "
+            flush(r"the \textbf{LCP array}: \ common prefix of each sorted \\ neighbour pair, \ in linear time \ "
                   r"(Kasai et al., 2001)", font_size=21, color=YES),
-            label('SA + LCP + auxiliary structures: \\\\ many suffix-tree queries; \\ representation-dependent space', font_size=20, color=GREY_A),
+            flush('SA + LCP + auxiliary structures: \\\\ many suffix-tree queries; \\ representation-dependent space', font_size=20, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3)
         lines.width = min(lines.width, 6.6)
         lines.to_edge(RIGHT, buff=0.35).shift(DOWN * 0.2)

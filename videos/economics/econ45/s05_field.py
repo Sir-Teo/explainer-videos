@@ -38,10 +38,10 @@ class Field(VoiceoverScene):
                                fill_opacity=0.8).move_to((p0 + p1) / 2))
         marks = VGroup(*[vline(ax, m, 0, top, LOSS, 1.4) for m in (180, 210, 240, 270, 300, 330, 360)])
         side = VGroup(
-            label(rf"{M['n'] // 1000:,},000 Island \\ runners", font_size=19, color=WHITE),
-            label(r"spikes just under \\ every half hour", font_size=19, color=GYM),
+            flush(rf"{M['n'] // 1000:,},000 Island \\ runners", font_size=19, color=WHITE),
+            flush(r"spikes just under \\ every half hour", font_size=19, color=GYM),
             label(r"and gaps just over", font_size=19, color=LOSS),
-            label(r"Allen, \ Dechow, \ Pope \\ and Wu: \ millions of \\ real finishes look \\ the same", font_size=18,
+            flush(r"Allen, \ Dechow, \ Pope \\ and Wu: \ millions of \\ real finishes look \\ the same", font_size=18,
                   color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.35)
         tag = published_tag(tables.REFERENCE_FIELD.tag + r"; \ the Island", corner=DR, font_size=11)
@@ -85,10 +85,10 @@ class Field(VoiceoverScene):
         eq = MathTex(r"\text{effort: } k\,(1 + \eta) \;\text{ below the goal},\quad k\,(1 + \eta\lambda) "
                      r"\;\text{ above it}", font_size=26, color=THEORY).to_edge(UP, buff=0.4)
         side = VGroup(
-            label(r"white: \ the smooth \\ counterfactual \\ (Part 41's method)", font_size=18, color=WHITE),
-            label(rf"gold: \ {M['excess']['240']:.1f} minutes' worth \\ of extra runners", font_size=18, color=GYM),
-            label(rf"red: \ {M['missing']['240']:.1f} minutes' worth \\ missing", font_size=18, color=LOSS),
-            label(rf"planted: \ the kink \\ moves {M['extra_minutes']:.1f} minutes \\ of runners onto \\ the goal",
+            flush(r"white: \ the smooth \\ counterfactual \\ (Part 41's method)", font_size=18, color=WHITE),
+            flush(rf"gold: \ {M['excess']['240']:.1f} minutes' worth \\ of extra runners", font_size=18, color=GYM),
+            flush(rf"red: \ {M['missing']['240']:.1f} minutes' worth \\ missing", font_size=18, color=LOSS),
+            flush(rf"planted: \ the kink \\ moves {M['extra_minutes']:.1f} minutes \\ of runners onto \\ the goal",
                   font_size=18, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.33).to_edge(RIGHT, buff=0.35)
         tag = island_tag(corner=DR, font_size=14)
@@ -133,10 +133,10 @@ class Field(VoiceoverScene):
                     label(rf"birdie putts: \ {G['mean_feet_birdie']:.0f} feet", font_size=15, color=PLAN).next_to(
                         ax.ax.c2p(G["mean_feet_birdie"], 0.95), RIGHT, buff=0.1))
         side = VGroup(
-            label(r"green: \ putts for par, \\ to avoid a loss", font_size=18, color=GAIN),
-            label(r"blue: \ putts for birdie, \\ for a gain", font_size=18, color=PLAN),
-            label(r"longer putts \\ go in less often", font_size=18, color=WHITE),
-            label(rf"raw gap: \ {100 * G['raw']:.0f} points, \\ mostly distance", font_size=18, color=HOLD),
+            flush(r"green: \ putts for par, \\ to avoid a loss", font_size=18, color=GAIN),
+            flush(r"blue: \ putts for birdie, \\ for a gain", font_size=18, color=PLAN),
+            flush(r"longer putts \\ go in less often", font_size=18, color=WHITE),
+            flush(rf"raw gap: \ {100 * G['raw']:.0f} points, \\ mostly distance", font_size=18, color=HOLD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.33).to_edge(RIGHT, buff=0.35)
         tag = published_tag(tables.REFERENCE_FIELD.tag + r"; \ the Island", corner=DR, font_size=11)
         with self.voiceover(
@@ -178,9 +178,9 @@ class Field(VoiceoverScene):
                          label(rf"planted: \ {100 * G['effect']:.1f} points", font_size=15, color=E.ACCENT).next_to(
                              ax.ax.c2p(40, G["effect"]), UP, buff=0.08).shift(LEFT * 0.8))
         side = VGroup(
-            label(r"each bar: \ putts of the \\ same length", font_size=18, color=GAIN),
+            flush(r"each bar: \ putts of the \\ same length", font_size=18, color=GAIN),
             label(rf"averaged: \ {100 * G['within']:.1f} points", font_size=19, color=E.ACCENT),
-            label(r"Pope and Schweitzer: \\ PGA Tour professionals \\ show the same gap", font_size=17,
+            flush(r"Pope and Schweitzer: \\ PGA Tour professionals \\ show the same gap", font_size=17,
                   color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.35)
         tag = published_tag(tables.REFERENCE_FIELD.tag + r"; \ the Island", corner=DR, font_size=11)
@@ -215,12 +215,12 @@ class Field(VoiceoverScene):
         up = seg(ax, 0, 0, 0.2, C["upper"] * 0.2, LOSS, 2.0)
         lo = seg(ax, 0, 0, 0.4, C["lower"] * 0.4, PLAN, 2.0)
         side = VGroup(
-            label(r"the Island after a \\ fall in flat prices", font_size=19, color=WHITE),
-            label(rf"planted: \ ask {C['m']:.1f} of \\ the loss above value", font_size=18, color=GAIN),
-            label(rf"estimate missing unseen \\ quality: \ {C['upper']:.2f} \ (too high)", font_size=18, color=LOSS),
-            label(rf"controlling for the \\ last sale's residual: \\ {C['lower']:.2f} \ (too low)", font_size=18,
+            flush(r"the Island after a \\ fall in flat prices", font_size=19, color=WHITE),
+            flush(rf"planted: \ ask {C['m']:.1f} of \\ the loss above value", font_size=18, color=GAIN),
+            flush(rf"estimate missing unseen \\ quality: \ {C['upper']:.2f} \ (too high)", font_size=18, color=LOSS),
+            flush(rf"controlling for the \\ last sale's residual: \\ {C['lower']:.2f} \ (too low)", font_size=18,
                   color=PLAN),
-            label(rf"losers wait {C['weeks_losers']:.0f} weeks \\ to sell; \ others {C['weeks_gainers']:.0f}",
+            flush(rf"losers wait {C['weeks_losers']:.0f} weeks \\ to sell; \ others {C['weeks_gainers']:.0f}",
                   font_size=18, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.35)
         tag = published_tag(tables.REFERENCE_FIELD.tag + r"; \ the Island", corner=DR, font_size=11)

@@ -67,16 +67,16 @@ class Giffen(VoiceoverScene):
         p_lo = float(ps[[i for i, z in enumerate(zones) if z == "subsistence"][0]])
         p_hi = float(ps[[i for i, z in enumerate(zones) if z == "subsistence"][-1]])
         names = VGroup(
-            label(r"standard: \ calories to spare; \\ demand slopes down", font_size=25, color=IC),
-            label(r"subsistence: \ the calorie line binds; \\ demand slopes \emph{up}", font_size=25, color=GIFF),
-            label(r"deprived: \ every dollar on coconuts; \\ demand slopes down again", font_size=25, color=GREY_B),
+            flush(r"standard: \ calories to spare; \\ demand slopes down", font_size=25, color=IC),
+            flush(r"subsistence: \ the calorie line binds; \\ demand slopes \emph{up}", font_size=25, color=GIFF),
+            flush(r"deprived: \ every dollar on coconuts; \\ demand slopes down again", font_size=25, color=GREY_B),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).to_edge(RIGHT, buff=0.5).shift(UP * 1.0)
         marks = VGroup(
             DashedLine(a.c2p(0, p_lo), a.c2p(12, p_lo), color=GREY_D, stroke_width=1.5),
             DashedLine(a.c2p(0, p_hi), a.c2p(12, p_hi), color=GREY_D, stroke_width=1.5))
         rule = VGroup(label(rf"middle zone: \ $\varepsilon = \dfrac{{r}}{{1-r}} = {d['giffen']:.2f}$ \ at \$1.20",
                             font_size=22, color=GIFF),
-                      label(r"$r$: \ fish calories per dollar \\ over coconut calories per dollar", font_size=22,
+                      flush(r"$r$: \ fish calories per dollar \\ over coconut calories per dollar", font_size=22,
                             color=GREY_A)).arrange(DOWN, aligned_edge=LEFT, buff=0.15)
         rule.next_to(names, DOWN, buff=0.45).align_to(names, LEFT)
         hh = label(r"the Play-it household, \$21 a week", font_size=22, color=GREY_A).next_to(dax, UP, buff=0.1)
@@ -173,10 +173,10 @@ class Giffen(VoiceoverScene):
                        color=GREY_B).move_to([X(0), top - step * 3 - 0.95, 0])
         head = label(r"Hunan: \ table 3 of Jensen and Miller", font_size=30, color=GIFF).to_edge(UP, buff=0.35)
         side = VGroup(
-            label(rf"meat-eaters: \ meat {h['meat_over_50g'][0]:+.2f} \\ per 1\% on rice", font_size=24, color=FISHC),
-            label(rf"a kernel-weighted curve: \\ positive from {loc['positive_from']:.2f} to {loc['positive_to']:.2f}"
+            flush(rf"meat-eaters: \ meat {h['meat_over_50g'][0]:+.2f} \\ per 1\% on rice", font_size=24, color=FISHC),
+            flush(rf"a kernel-weighted curve: \\ positive from {loc['positive_from']:.2f} to {loc['positive_to']:.2f}"
                   rf" \\ of calories, \ peak {loc['peak']:.2f} at {loc['peak_at']:.2f}", font_size=24, color=GIFF),
-            label(r"Gansu: \ weaker; \ little meat \\ to give up, \ and wheat \\ eaten in many forms", font_size=24,
+            flush(r"Gansu: \ weaker; \ little meat \\ to give up, \ and wheat \\ eaten in many forms", font_size=24,
                   color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).to_edge(RIGHT, buff=0.3).shift(DOWN * 0.1)
         tag = published_tag(r"Jensen and Miller, AER (2008), tables 3 and 6, figure 2", corner=DR, font_size=14)
@@ -229,7 +229,7 @@ class Giffen(VoiceoverScene):
         side = VGroup(
             label(rf"{v['households']:,} households, \ {v['villages']} villages".replace(",", "{,}"), font_size=22),
             label(r"vouchers: \ 10, 20 or 30 cents off a \$1.20 coconut", font_size=19, color=GREY_A),
-            label(rf"planted: \ +{ze['subsistence']:.2f} in the middle zone \\ ({zn['subsistence']} households), \ "
+            flush(rf"planted: \ +{ze['subsistence']:.2f} in the middle zone \\ ({zn['subsistence']} households), \ "
                   rf"{ze['standard']:.2f} and {ze['deprived']:.0f} \\ either side", font_size=20, color=WHITE),
             label(rf"all households: \ {signed(rows['full'][0])} \ ({rows['full'][1]:.2f})", font_size=21,
                   color=GREY_A),

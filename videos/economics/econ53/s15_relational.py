@@ -47,11 +47,11 @@ class Relational(VoiceoverScene):
         fb = seg(ax, 0, R["first_best"], 1, R["first_best"], GAIN, 1.8, dashed=True)
         ds = vline(ax, R["delta_star"], 0, 1.15, E.ACCENT, 2.0)
         side = VGroup(
-            label(r"gold: \ the most effort \\ a self-enforcing bonus buys", font_size=19, color=SENDER),
-            label(r"green: \ what a court-enforced \\ contract would buy", font_size=19, color=GAIN),
-            label(rf"from $\delta = {R['delta_star']:.2f}$, \\ the promise is as good as a contract", font_size=20,
+            flush(r"gold: \ the most effort \\ a self-enforcing bonus buys", font_size=19, color=SENDER),
+            flush(r"green: \ what a court-enforced \\ contract would buy", font_size=19, color=GAIN),
+            flush(rf"from $\delta = {R['delta_star']:.2f}$, \\ the promise is as good as a contract", font_size=20,
                   color=E.ACCENT),
-            label(r"impatient partners, \ uncertain futures, \\ and the promise shrinks", font_size=19, color=ERR),
+            flush(r"impatient partners, \ uncertain futures, \\ and the promise shrinks", font_size=19, color=ERR),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.35)
         tag = island_tag(r"effort $e$ worth $e$, \ costing $e^2/2$; \ computed", corner=DL, font_size=12)
         with self.voiceover(

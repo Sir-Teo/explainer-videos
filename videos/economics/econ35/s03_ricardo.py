@@ -49,11 +49,11 @@ class Ricardo(VoiceoverScene):
         rd = path(ax, [1 / p for p in R["ps"]], R["ps"], CLOTH, 3.0, xr=(0, 2.2), yr=(0.6, 1.6))
         eq = dot(ax, S["full"], R["p"], GAIN, 0.1)
         side = VGroup(
-            label(r"purple: \ world supply \\ flat at Portugal's cost, \\ then at England's", font_size=18,
+            flush(r"purple: \ world supply \\ flat at Portugal's cost, \\ then at England's", font_size=18,
                   color=WINE),
             label(r"pink: \ world demand", font_size=18, color=CLOTH),
-            label(rf"the price: \ {R['p']:.2f} cloth a wine, \\ between the two costs", font_size=19, color=GAIN),
-            label(rf"England saves {R['saving_E']:.0f} men \\ on each unit of wine; \\ Portugal {R['saving_P']:.0f} "
+            flush(rf"the price: \ {R['p']:.2f} cloth a wine, \\ between the two costs", font_size=19, color=GAIN),
+            flush(rf"England saves {R['saving_E']:.0f} men \\ on each unit of wine; \\ Portugal {R['saving_P']:.0f} "
                   r"\\ on each of cloth", font_size=18, color=WHITE),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.3)
         tag = published_tag(r"Ricardo (1817); \ England with a quarter more workers than Portugal", corner=DR,

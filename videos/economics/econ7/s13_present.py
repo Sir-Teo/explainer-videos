@@ -51,13 +51,13 @@ class Present(VoiceoverScene):
         pick1 = SurroundingRectangle(today[0], color=WHITE, buff=0.08)
         pick2 = SurroundingRectangle(later[2], color=WHITE, buff=0.08)
         side = VGroup(
-            label(r"many people choose A today, \\ and B$'$ a month ahead", font_size=26),
+            flush(r"many people choose A today, \\ and B$'$ a month ahead", font_size=26),
             label(r"the same one-day wait, \ two answers", font_size=25, color=BIAS),
-            label(r"in 30 days the B$'$-chooser becomes \\ an A-chooser: \ the plan is broken", font_size=24),
-            label(r"Strotz (1955--56): \ with any discounting \\ but exponential, \ today's self and \\ tomorrow's "
+            flush(r"in 30 days the B$'$-chooser becomes \\ an A-chooser: \ the plan is broken", font_size=24),
+            flush(r"Strotz (1955--56): \ with any discounting \\ but exponential, \ today's self and \\ tomorrow's "
                   r"disagree", font_size=23, color=GREY_A),
             MathTex(r"1,\;\; \beta\delta,\;\; \beta\delta^2,\;\; \beta\delta^3,\;\ldots", font_size=38, color=BIAS),
-            label(r"beta--delta (Laibson, 1997): \ $\beta < 1$ \\ is a one-off discount on everything \\ that isn't now",
+            flush(r"beta--delta (Laibson, 1997): \ $\beta < 1$ \\ is a one-off discount on everything \\ that isn't now",
                   font_size=23, color=BIAS),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.26).to_edge(RIGHT, buff=0.35)
         with self.voiceover(
@@ -112,13 +112,13 @@ class Present(VoiceoverScene):
             label(rf"Chidi's store: \ {p['store']:.0f} coconuts for {T} weeks", font_size=25),
             label(rf"beta--delta with $\beta = {p['beta']}$, \ $\delta = 1$, \ log utility", font_size=23,
                   color=GREY_A),
-            label(rf"week 1's plan: \ {p['plan'][0]:.1f} now, \\ then {p['plan'][1]:.1f} a week", font_size=24,
+            flush(rf"week 1's plan: \ {p['plan'][0]:.1f} now, \\ then {p['plan'][1]:.1f} a week", font_size=24,
                   color=LATER),
-            label(r"but each week's Chidi is a new ``now'': \\ he eats more than was planned for him", font_size=24,
+            flush(r"but each week's Chidi is a new ``now'': \\ he eats more than was planned for him", font_size=24,
                   color=BIAS),
             label(rf"the last week: \ {p['naive'][-1]:.1f} coconuts, \ not {p['plan'][-1]:.1f}", font_size=24,
                   color=BIAS),
-            label(r"with log utility, knowing it makes no difference \\ (Pollak, 1968)", font_size=21,
+            flush(r"with log utility, knowing it makes no difference \\ (Pollak, 1968)", font_size=21,
                   color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.28).to_edge(RIGHT, buff=0.35)
         tag = island_tag(corner=DR, font_size=15)

@@ -46,9 +46,9 @@ class Hook(VoiceoverScene):
                      Dot(a.c2p(1920, np.log10(d["Y"][i])), radius=0.07, color=OUT))
         side = VGroup(
             label(r"1927", font_size=30, color=E.ACCENT),
-            label(r"Paul Douglas plots three series \\ for 1899--1922, \ on a log scale", font_size=24),
-            label(r"capital more than quadruples; \\ labour grows by three fifths", font_size=23, color=GREY_A),
-            label(rf"output lies about a quarter of the way \\ from labour to capital: \\ on average "
+            flush(r"Paul Douglas plots three series \\ for 1899--1922, \ on a log scale", font_size=24),
+            flush(r"capital more than quadruples; \\ labour grows by three fifths", font_size=23, color=GREY_A),
+            flush(rf"output lies about a quarter of the way \\ from labour to capital: \\ on average "
                   rf"{d['where_mean']:.2f}", font_size=24, color=OUT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.4)
         tag = published_tag(r"Cobb and Douglas (1928), via Felipe and Adams, EEJ (2005), table 1", corner=DR,
@@ -90,7 +90,7 @@ class Hook(VoiceoverScene):
         notes = VGroup(
             label(rf"fitted to the data: \ labour {d['crs']['labour']:.3f}, \ capital {d['crs']['capital']:.3f}",
                   font_size=22),
-            label(r"the exponents matched labour's \\ and capital's shares of income", font_size=22,
+            flush(r"the exponents matched labour's \\ and capital's shares of income", font_size=22,
                   color=GREY_A),
             label(r"``A Theory of Production'', \ \emph{AER} (1928)", font_size=21, color=GREY_B),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.22).next_to(eq, DOWN, buff=0.35).align_to(hc, LEFT)
@@ -130,11 +130,11 @@ class Hook(VoiceoverScene):
                        fill_color=LAB, fill_opacity=0.12)
         side = VGroup(
             label(r"half a century later, \ for the whole economy:", font_size=24),
-            label(rf"1950--1999: \ between {100 * s['min_1950_1999']:.0f}\% and {100 * s['max_1950_1999']:.0f}\%, "
+            flush(rf"1950--1999: \ between {100 * s['min_1950_1999']:.0f}\% and {100 * s['max_1950_1999']:.0f}\%, "
                   rf"\\ on average {100 * s['mean_1950_1999']:.1f}\%", font_size=24, color=LAB),
             label(rf"since 2000: \ down, \ to {100 * s['last']:.1f}\% in {s['last_year']}", font_size=24,
                   color=CAP),
-            label(r"a stable share was a stylized fact; \\ now it is a puzzle", font_size=23, color=E.ACCENT),
+            flush(r"a stable share was a stylized fact; \\ now it is a puzzle", font_size=23, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.4)
         tag = data_tag(r"Penn World Table, via FRED (LABSHPUSA156NRUG)", corner=DR, font_size=13)
         with self.voiceover(

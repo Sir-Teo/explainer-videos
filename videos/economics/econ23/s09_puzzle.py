@@ -31,11 +31,11 @@ class Puzzle(VoiceoverScene):
         data_lab = label(r"the record, \ 1889--1978", font_size=19, color=STOCK).next_to(data_pt, RIGHT, buff=0.15)
         box = DashedLine(ax.ax.c2p(r["rf_max"], 0), ax.ax.c2p(r["rf_max"], 0.07), color=GREY_B, stroke_width=2)
         side = VGroup(
-            label(r"Mehra and Prescott's economy: \\ consumption grows 1.8\% a year, \\ $\pm 3.6$ points, \ "
+            flush(r"Mehra and Prescott's economy: \\ consumption grows 1.8\% a year, \\ $\pm 3.6$ points, \ "
                   r"persistence 0.43", font_size=18, color=GREY_A),
-            label(r"every dot: \ one patience $\beta < 1$ \\ and one risk aversion $\gamma \le 10$", font_size=18,
+            flush(r"every dot: \ one patience $\beta < 1$ \\ and one risk aversion $\gamma \le 10$", font_size=18,
                   color=SDF),
-            label(rf"with a safe rate below {pc(r['rf_max'], 0)}, \\ the largest premium: \ "
+            flush(rf"with a safe rate below {pc(r['rf_max'], 0)}, \\ the largest premium: \ "
                   rf"{100 * r['max_premium_rf4']:.2f}\%", font_size=20, color=HOLD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.35)
         tag = agora_tag(corner=DR, font_size=14)
@@ -77,7 +77,7 @@ class Puzzle(VoiceoverScene):
                     font_size=34, color=WHITE),
             label(r"Hansen and Jagannathan, \ 1991", font_size=19, color=GREY_B),
             label(rf"stocks' Sharpe ratio, \ 1889--2009: \ {h['sharpe']:.2f}", font_size=20, color=STOCK),
-            label(rf"power utility: \ $\sigma(m)/\mathbb{{E}}(m) \approx \gamma\,\sigma_c$, \\ "
+            flush(rf"power utility: \ $\sigma(m)/\mathbb{{E}}(m) \approx \gamma\,\sigma_c$, \\ "
                   rf"$\sigma_c = {100 * mo['sd_growth']:.1f}\%$", font_size=20, color=SDF),
             label(rf"needs $\gamma \ge {h['needed_gamma']:.1f}$", font_size=24, color=HOLD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.35)

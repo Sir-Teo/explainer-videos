@@ -34,12 +34,12 @@ class Dfs(WatchScene):
         tlab = {k: mono(f"{d['d'][k]}/{d['f'][k]}", 16, HEAD).next_to(nodes[k], side.get(k, UP), buff=0.08)
                 for k in nodes}
         pts = VGroup(
-            label(r"follow an unexplored edge as far as it goes; \\ when stuck, \ back up one step", font_size=21,
+            flush(r"follow an unexplored edge as far as it goes; \\ when stuck, \ back up one step", font_size=21,
                   color=GREY_A),
             label(r"a stack, \ or recursion, \ instead of BFS's queue", font_size=21, color=GREY_A),
-            label(r"stamp each vertex twice: \ \textbf{discovered} on arrival, \\ \textbf{finished} on leaving",
+            flush(r"stamp each vertex twice: \ \textbf{discovered} on arrival, \\ \textbf{finished} on leaving",
                   font_size=21, color=HEAD),
-            label(r"Tr\'emaux \ (1882): \ the thread through the labyrinth; \\ Hopcroft and Tarjan \ (1973): \ its "
+            flush(r"Tr\'emaux \ (1882): \ the thread through the labyrinth; \\ Hopcroft and Tarjan \ (1973): \ its "
                   r"uses", font_size=19, color=GREY_B),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.24).to_edge(RIGHT, buff=0.4)
         if pts.width > 6.2:
@@ -127,8 +127,8 @@ class Dfs(WatchScene):
             label(r"\textbf{back}: \ to an ancestor still open: \ \textbf{a cycle}", font_size=21, color=NO),
             label(r"\textbf{forward}: \ to a finished descendant", font_size=21, color=LAM),
             label(r"\textbf{cross}: \ to a finished vertex elsewhere", font_size=21, color=GREY_C),
-            label(r"a directed graph has a cycle \ $\iff$ \\ DFS finds a back edge", font_size=22, color=HEAD),
-            label(r"all in $O(V + E)$: \\ the next two chapters are built on these stamps", font_size=20,
+            flush(r"a directed graph has a cycle \ $\iff$ \\ DFS finds a back edge", font_size=22, color=HEAD),
+            flush(r"all in $O(V + E)$: \\ the next two chapters are built on these stamps", font_size=20,
                   color=GREY_B),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.22).to_edge(RIGHT, buff=0.5)
         with self.voiceover(

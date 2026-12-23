@@ -53,13 +53,13 @@ class Frontier(VoiceoverScene):
     def populism(self):
         T = tables.FRONTIER47.data
         rows = VGroup(
-            label(rf"Funke, \ Schularick and \\ Trebesch, \ 2023: \\ {T['leaders']} populist presidents \\ and prime "
+            flush(rf"Funke, \ Schularick and \\ Trebesch, \ 2023: \\ {T['leaders']} populist presidents \\ and prime "
                   r"ministers, \ 1900--2020", font_size=19, color=WHITE),
-            label(r"a populist: \ ``the people'' \\ against ``the elite'', \\ from the left or the right",
+            flush(r"a populist: \ ``the people'' \\ against ``the elite'', \\ from the left or the right",
                   font_size=19, color=GREY_A),
-            label(rf"after {T['years']} years, \ GDP per head \\ about {T['loss']}\% below a \\ plausible "
+            flush(rf"after {T['years']} years, \ GDP per head \\ about {T['loss']}\% below a \\ plausible "
                   r"non-populist path", font_size=21, color=LOSS),
-            label(r"with less trade, \\ less macroeconomic stability \\ and weaker institutions", font_size=19,
+            flush(r"with less trade, \\ less macroeconomic stability \\ and weaker institutions", font_size=19,
                   color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.4)
         head = label(r"the economics of populism", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)

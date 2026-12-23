@@ -37,10 +37,10 @@ class Regions(VoiceoverScene):
                       if abs(b) < 3])
         lr = seg(axr, -3, -3 * G["b_nat"], 3, 3 * G["b_nat"], MODEL, 2.8)
         side = VGroup(
-            label(rf"{G['R']} regions, \ {G['T']} years, \\ one central bank", font_size=18, color=WHITE),
-            label(rf"across regions: \\ {G['b_fe']:.2f} \ (planted {G['m_local']:.1f})", font_size=19, color=EST),
-            label(rf"the nation: \\ {G['b_nat']:.2f} \ (planted {G['m_agg']:.1f})", font_size=19, color=MODEL),
-            label(r"the difference sits in \\ the year effects: \\ the missing intercept", font_size=19,
+            flush(rf"{G['R']} regions, \ {G['T']} years, \\ one central bank", font_size=18, color=WHITE),
+            flush(rf"across regions: \\ {G['b_fe']:.2f} \ (planted {G['m_local']:.1f})", font_size=19, color=EST),
+            flush(rf"the nation: \\ {G['b_nat']:.2f} \ (planted {G['m_agg']:.1f})", font_size=19, color=MODEL),
+            flush(r"the difference sits in \\ the year effects: \\ the missing intercept", font_size=19,
                   color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.2)
         tag = island_tag(r"simulated: \ Part 32's currency union", corner=DR, font_size=13)

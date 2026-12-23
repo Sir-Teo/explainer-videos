@@ -68,7 +68,7 @@ class Analysts(VoiceoverScene):
             label(rf"spread of the estimates: \ {A['spread']:.3f}", font_size=17, color=GREY_A),
             label(rf"average reported standard error: \ {A['mean_se']:.3f}", font_size=17, color=GREY_A),
             label(rf"ratio: \ {A['ratio']:.1f}", font_size=20, color=FAIL),
-            label(r"every team defensible; \\ the choices are the uncertainty", font_size=17, color=E.ACCENT),
+            flush(r"every team defensible; \\ the choices are the uncertainty", font_size=17, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.25).next_to(key, DOWN, buff=0.5).align_to(key, LEFT)
         facts = VGroup(
             label(r"4,000 people, \ a training programme, \ earnings after", font_size=16, color=GREY_A),

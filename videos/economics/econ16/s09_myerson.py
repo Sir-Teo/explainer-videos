@@ -33,10 +33,10 @@ class Myerson(VoiceoverScene):
                                                                                     buff=0.1))
         side = VGroup(
             MathTex(r"\varphi(v) = v - \frac{1 - F(v)}{f(v)}", font_size=36, color=RESERVE),
-            label(r"a buyer's value, \ less what the seller must leave it \\ so that higher types don't pretend to "
+            flush(r"a buyer's value, \ less what the seller must leave it \\ so that higher types don't pretend to "
                   r"be it", font_size=19, color=GREY_A),
             MathTex(r"\text{revenue} = \mathbb{E}\big[\varphi(v_{\text{winner}})\big]", font_size=34),
-            label(r"so sell only when the winner's virtual value is positive: \\ never below $r^*$, \ where "
+            flush(r"so sell only when the winner's virtual value is positive: \\ never below $r^*$, \ where "
                   r"$\varphi(r^*) = 0$", font_size=20, color=E.ACCENT),
             label(r"for even values, \ $r^* = \tfrac12$, \ however many bid", font_size=21, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.35)
@@ -83,10 +83,10 @@ class Myerson(VoiceoverScene):
                       label(rf"a third bidder, \ no reserve: \ {m['rev_more']:.2f}", font_size=17,
                             color=SECOND).next_to(a.c2p(0.75, m["rev_more"]), UP, buff=0.1))
         side = VGroup(
-            label(rf"the best reserve raises revenue \\ by {m['gain'] * 100:.0f}\%: \ from a third to five twelfths",
+            flush(rf"the best reserve raises revenue \\ by {m['gain'] * 100:.0f}\%: \ from a third to five twelfths",
                   font_size=21, color=RESERVE),
-            label(r"but one more bidder, \ with no reserve, \\ raises it to a half", font_size=21, color=SECOND),
-            label(r"Bulow and Klemperer (1996): \\ an extra bidder beats \\ the best reserve", font_size=22,
+            flush(r"but one more bidder, \ with no reserve, \\ raises it to a half", font_size=21, color=SECOND),
+            flush(r"Bulow and Klemperer (1996): \\ an extra bidder beats \\ the best reserve", font_size=22,
                   color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.45).to_edge(RIGHT, buff=0.4)
         tag = agora_tag(corner=DR, font_size=15)

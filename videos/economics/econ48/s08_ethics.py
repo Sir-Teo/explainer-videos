@@ -54,13 +54,13 @@ class Ethics(VoiceoverScene):
         lo = path(ax, y[k], np.array(O["E"])[k], OPT, 3.2, smooth=False)
         ls = path(ax, y[k], np.array(St["E"])[k], STERN, 3.2, smooth=False)
         side = VGroup(
-            label(rf"green: \ $\rho$ = 1.5\%, \ $\eta$ = 1.45 \\ $r \approx$ {100 * S['r_ramsey_n']:.1f}\%: \ "
+            flush(rf"green: \ $\rho$ = 1.5\%, \ $\eta$ = 1.45 \\ $r \approx$ {100 * S['r_ramsey_n']:.1f}\%: \ "
                   rf"cost of a \\ tonne \${S['ramsey']:.0f}; \ warming \\ peaks at {O['peak_T']:.1f}\textdegree",
                   font_size=18, color=OPT),
-            label(rf"purple: \ the Stern Review's \\ $\rho$ = {T['rho']}\%, \ $\eta$ = 1 \\ $r \approx$ "
+            flush(rf"purple: \ the Stern Review's \\ $\rho$ = {T['rho']}\%, \ $\eta$ = 1 \\ $r \approx$ "
                   rf"{100 * S['r_ramsey_s']:.1f}\%: \ cost of a \\ tonne \${S['stern']:.0f}; \ net zero \\ by "
                   rf"{St['zero_year']}, \ peak {St['peak_T']:.1f}\textdegree", font_size=18, color=STERN),
-            label(r"same model, \ same damages, \\ same climate", font_size=19, color=E.ACCENT),
+            flush(r"same model, \ same damages, \\ same climate", font_size=19, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).to_edge(RIGHT, buff=0.3)
         tag = published_tag(tables.STERN_2006.tag, corner=DR, font_size=11)
         with self.voiceover(

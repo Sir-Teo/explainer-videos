@@ -39,7 +39,7 @@ class Backfire(VoiceoverScene):
             label(rf"before the fine: \ {d['before']:.1f} a week", font_size=21, color=GREY_A),
             label(rf"with it: \ {d['during']:.1f}", font_size=21, color=FINE),
             label(rf"after it was removed: \ {d['after']:.1f}", font_size=21, color=FINE),
-            label(r"the guilt was gone, \\ and did not come back", font_size=22, color=E.ACCENT),
+            flush(r"the guilt was gone, \\ and did not come back", font_size=22, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.34).to_edge(RIGHT, buff=0.4)
         tag = data_tag(r"Gneezy and Rustichini (2000), Table 1, transcribed", corner=DR, font_size=13)
         with self.voiceover(

@@ -59,11 +59,11 @@ class Practice(VoiceoverScene):
             label(rf"students book early at \${lo:.0f}, \ and there are always enough of them", font_size=21,
                   color=EARLY),
             label(rf"townsfolk come late at \${hi:.0f}: \ about {m}, \ give or take {s}", font_size=21, color=LATE),
-            label(r"keep back one more seat only if \\ the chance a late booker takes it, \ times \$10, \\ is at "
+            flush(r"keep back one more seat only if \\ the chance a late booker takes it, \ times \$10, \\ is at "
                   r"least the \$4 a student pays now", font_size=21),
             MathTex(rf"p_{{\text{{hi}}}}\,P(D_{{\text{{hi}}}} > y) = p_{{\text{{lo}}}} \;\Rightarrow\; y = "
                     rf"{y_star:.1f}", font_size=30, color=E.ACCENT),
-            label(r"Littlewood (1972), \ for BOAC: \ the start of revenue management; \\ Part 60 tells how it won "
+            flush(r"Littlewood (1972), \ for BOAC: \ the start of revenue management; \\ Part 60 tells how it won "
                   r"an airline war", font_size=19, color=GREY_B),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.26).to_edge(RIGHT, buff=0.4)
         tag = agora_tag(corner=DR, font_size=15)

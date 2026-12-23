@@ -69,9 +69,9 @@ class Hook(VoiceoverScene):
             curves.add(path(ax, g, G["kept"][k], col, 2.2))
         final = path(ax, g, G["V"], WHITE, 3.2)
         side = VGroup(
-            label(r"guess a value, \\ apply Bellman's \\ equation, \ repeat", font_size=19, color=WHITE),
-            label(rf"{G['vfi_iters']} rounds \\ to settle", font_size=19, color=VALUE),
-            label(rf"{1000 * G['vfi_seconds']:.0f} milliseconds \\ on this machine", font_size=17, color=GREY_A),
+            flush(r"guess a value, \\ apply Bellman's \\ equation, \ repeat", font_size=19, color=WHITE),
+            flush(rf"{G['vfi_iters']} rounds \\ to settle", font_size=19, color=VALUE),
+            flush(rf"{1000 * G['vfi_seconds']:.0f} milliseconds \\ on this machine", font_size=17, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).to_edge(RIGHT, buff=0.4)
         tag = label(r"the growth model of Part 29 \ (computed)", font_size=13, color=GREY_B).to_corner(DL, buff=0.3)
         with self.voiceover(

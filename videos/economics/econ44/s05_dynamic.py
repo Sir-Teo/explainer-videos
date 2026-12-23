@@ -67,10 +67,10 @@ class Dynamic(VoiceoverScene):
         diag = DashedLine(grid[0].get_corner(DL), grid[-1].get_corner(UR), color=WHITE, stroke_width=1.5)
         side = VGroup(
             label(r"brighter: \ more investment", font_size=18, color=PATIENT),
-            label(rf"neck and neck \ (the diagonal): \\ {Dq['x_even']:.2f} on average", font_size=18, color=WHITE),
-            label(rf"two steps ahead: \ {Dq['x_lead2']:.2f}; \\ two steps behind: \ {Dq['x_lag2']:.2f}",
+            flush(rf"neck and neck \ (the diagonal): \\ {Dq['x_even']:.2f} on average", font_size=18, color=WHITE),
+            flush(rf"two steps ahead: \ {Dq['x_lead2']:.2f}; \\ two steps behind: \ {Dq['x_lag2']:.2f}",
                   font_size=18, color=FIRM1),
-            label(r"at the top, \ nothing \\ left to climb", font_size=18, color=GREY_A),
+            flush(r"at the top, \ nothing \\ left to climb", font_size=18, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.5)
         tag = island_tag(corner=DR, font_size=14)
         with self.voiceover(
@@ -114,8 +114,8 @@ class Dynamic(VoiceoverScene):
         bl = label(r"the gap in quality, \ share of periods", font_size=17, color=PATIENT).next_to(bars, RIGHT,
                                                                                                  buff=0.4)
         side = VGroup(
-            label(r"gold and blue: \\ the two firms", font_size=18, color=WHITE),
-            label(rf"{Dq['lead_changes']} changes of \\ leader in {Dq['T']:,} \\ periods", font_size=18,
+            flush(r"gold and blue: \\ the two firms", font_size=18, color=WHITE),
+            flush(rf"{Dq['lead_changes']} changes of \\ leader in {Dq['T']:,} \\ periods", font_size=18,
                   color=FIRM1),
             label(rf"mean gap: \ {Dq['mean_gap']:.2f} steps", font_size=18, color=PATIENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.35).shift(UP * 0.6)

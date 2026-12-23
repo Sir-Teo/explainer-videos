@@ -40,13 +40,13 @@ class Mst(WatchScene):
         tree = [("a", "b"), ("a", "c"), ("d", "e"), ("d", "f"), ("b", "e")]
         cycle = [("c", "d"), ("d", "e"), ("b", "e"), ("a", "b"), ("a", "c")]
         steps = VGroup(
-            label(r"a \textbf{spanning tree}: \ $V - 1$ edges joining all $V$ vertices, \ no cycle; \\ find one of "
+            flush(r"a \textbf{spanning tree}: \ $V - 1$ edges joining all $V$ vertices, \ no cycle; \\ find one of "
                   r"least total weight", font_size=21, color=GREY_A),
-            label(r"\textbf{cut property}: \ split the vertices in two; \\ the lightest edge across the split \\ is "
+            flush(r"\textbf{cut property}: \ split the vertices in two; \\ the lightest edge across the split \\ is "
                   r"in some minimum tree", font_size=21, color=YES),
-            label(r"proof: \ take a minimum tree without it \ (blue); \\ adding it closes a cycle, \ which crosses "
+            flush(r"proof: \ take a minimum tree without it \ (blue); \\ adding it closes a cycle, \ which crosses "
                   r"the split again \\ on an edge at least as heavy \ (9): \ swap them", font_size=20, color=GREY_A),
-            label("\\textbf{cycle property}: \\ the uniquely heaviest edge on a cycle \\\\ belongs to no minimum tree; \\ ties require care", font_size=21, color=NO),
+            flush("\\textbf{cycle property}: \\ the uniquely heaviest edge on a cycle \\\\ belongs to no minimum tree; \\ ties require care", font_size=21, color=NO),
             label("these three classic algorithms schedule safe cut choices", font_size=21, color=HEAD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.4)
         if steps.width > 6.2:

@@ -82,7 +82,7 @@ class PlayIt(VoiceoverScene):
             opacity=0.6)
         d = dot(ax, P["e"], P["ratio"], BEHAV, 0.1)
         side = VGroup(
-            label(rf"incomes above 150,000 fall by {100 * (1 - ((1 - P['t1']) / (1 - P['t0'])) ** P['e']):.1f}\%, \\ "
+            flush(rf"incomes above 150,000 fall by {100 * (1 - ((1 - P['t1']) / (1 - P['t0'])) ** P['e']):.1f}\%, \\ "
                   r"\ \ and the 40\% on what is lost goes too".replace(",", "{,}"), font_size=20, color=GREY_A),
             label(rf"with behaviour: \ {P['behavioural']:.0f} million \ ({100 * P['ratio']:.0f}\% of static)",
                   font_size=24, color=BEHAV),

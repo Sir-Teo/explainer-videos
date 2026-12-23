@@ -33,13 +33,13 @@ class Space(WatchScene):
                          row_h=0.42, font_size=20, mono_cols=(), colors=[[WHITE, YES, GREY_A]] * len(rows))
         tab.next_to(ex, DOWN, buff=0.45).to_edge(LEFT, buff=0.7)
         notes = VGroup(
-            label(r"evaluate by recursion: \ try $x_1$ = 0 and 1, \\ the rest recursively", font_size=21,
+            flush(r"evaluate by recursion: \ try $x_1$ = 0 and 1, \\ the rest recursively", font_size=21,
                   color=WHITE),
-            label('space: depth $n$; polynomial \\\\ assignment storage; this code \\\\ copies partial assignments', font_size=21,
+            flush('space: depth $n$; polynomial \\\\ assignment storage; this code \\\\ copies partial assignments', font_size=21,
                   color=YES),
-            label(r"\textbf{time}: \ exponential in the worst case \\ (pruning cuts our random ones)", font_size=21,
+            flush(r"\textbf{time}: \ exponential in the worst case \\ (pruning cuts our random ones)", font_size=21,
                   color=NO),
-            label(r"Stockmeyer and Meyer \ (1973): \\ TQBF is \textbf{PSPACE-complete}", font_size=22, color=HEAD),
+            flush(r"Stockmeyer and Meyer \ (1973): \\ TQBF is \textbf{PSPACE-complete}", font_size=22, color=HEAD),
             label(r"SAT is the case with only $\exists$", font_size=21, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.25).next_to(tab, RIGHT, buff=0.7).align_to(tab, UP)
         fit_right(notes)
@@ -73,11 +73,11 @@ class Space(WatchScene):
         edges = VGroup(*[Arrow([*P[a], 0], [*P[b], 0], buff=0.28, stroke_width=2, color=GREY_B,
                                max_tip_length_to_length_ratio=0.15) for a, vs in adj.items() for b in vs])
         notes = VGroup(
-            label(r"\textbf{generalized geography}: \ move the token along an arrow \\ to a vertex not yet visited; \ "
+            flush(r"\textbf{generalized geography}: \ move the token along an arrow \\ to a vertex not yet visited; \ "
                   r"stuck loses", font_size=21, color=WHITE),
-            label(rf"here: \ the player who puts the token on 0 \\ {'wins' if g['first_wins'] else 'loses'}, \ "
+            flush(rf"here: \ the player who puts the token on 0 \\ {'wins' if g['first_wins'] else 'loses'}, \ "
                   rf"found by searching {g['positions']} positions", font_size=21, color=YES),
-            label(r"$\exists$ = my move, \ $\forall$ = every reply: \\ TQBF $\le_p$ geography, \ so it is "
+            flush(r"$\exists$ = my move, \ $\forall$ = every reply: \\ TQBF $\le_p$ geography, \ so it is "
                   r"PSPACE-complete \ (Schaefer, 1978)", font_size=21, color=HEAD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.5)
         fit_right(notes)

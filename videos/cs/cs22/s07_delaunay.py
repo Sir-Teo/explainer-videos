@@ -49,9 +49,9 @@ class Delaunay(WatchScene):
                      for a, b, _ in voronoi_edges(sites, tris)
                      if max(abs(a[0]), abs(b[0])) < 7 and max(abs(a[1]), abs(b[1])) < 4])
         side = VGroup(
-            label(r"Delaunay (1934): \ join three sites \\ when the circle through them \\ is \textbf{empty}",
+            flush(r"Delaunay (1934): \ join three sites \\ when the circle through them \\ is \textbf{empty}",
                   font_size=22, color=YES),
-            label(r"the triangles of the Voronoi vertices: \\ the two diagrams are \textbf{dual}", font_size=22,
+            flush(r"the triangles of the Voronoi vertices: \\ the two diagrams are \textbf{dual}", font_size=22,
                   color=DATA),
             label(r"the in-circle test decides it:", font_size=22, color=WHITE),
             MathTex(r"\det\begin{pmatrix} a_x - d_x & a_y - d_y & |a - d|^2 \\ b_x - d_x & b_y - d_y & |b - d|^2 \\ "
@@ -93,15 +93,15 @@ class Delaunay(WatchScene):
             a, b = sorted(e)
             lines[e] = Line(f(P[a]), f(P[b]), color=GREY_B, stroke_width=2)
         side = VGroup(
-            label(r"start from any triangulation: \\ here, \ a sweep from left to right", font_size=22, color=WHITE),
+            flush(r"start from any triangulation: \\ here, \ a sweep from left to right", font_size=22, color=WHITE),
             label(rf"smallest angle: \ {d['min0']:.2f}$^\circ$", font_size=22, color=NO),
-            label(r"an edge is \textbf{illegal} if the opposite corner \\ lies inside the triangle's circle: \ "
+            flush(r"an edge is \textbf{illegal} if the opposite corner \\ lies inside the triangle's circle: \ "
                   r"\textbf{flip} it", font_size=22, color=LAM),
-            label(rf"{d['flips']} flips later, \ none is illegal: \\ the Delaunay triangulation", font_size=22,
+            flush(rf"{d['flips']} flips later, \ none is illegal: \\ the Delaunay triangulation", font_size=22,
                   color=YES),
-            label(rf"smallest angle: \ {d['min1']:.2f}$^\circ$, \ the largest possible \\ (Sibson, 1978)", font_size=22,
+            flush(rf"smallest angle: \ {d['min1']:.2f}$^\circ$, \ the largest possible \\ (Sibson, 1978)", font_size=22,
                   color=YES),
-            label(r"why it stops: \ every flip lowers the surface \\ of chapter 7's lifted triangles", font_size=21,
+            flush(r"why it stops: \ every flip lowers the surface \\ of chapter 7's lifted triangles", font_size=21,
                   color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.28).to_edge(RIGHT, buff=0.4)
         if side.width > 5.6:
@@ -215,10 +215,10 @@ class Delaunay(WatchScene):
                          rows, widths=[1.2, 1.8, 1.9, 1.3, 1.6, 1.0], row_h=0.44, font_size=20, mono_cols=(),
                          colors=[[WHITE, YES, NO, YES, YES, GREY_A]] * len(rows))
         side = VGroup(
-            label(r"if an MST edge $ab$ were not Delaunay, \\ some point inside the circle on $ab$ \\ would give "
+            flush(r"if an MST edge $ab$ were not Delaunay, \\ some point inside the circle on $ab$ \\ would give "
                   r"a shorter swap", font_size=21, color=WHITE),
             tab,
-            label(r"Kruskal over $3n$ edges instead of $n^2/2$: \\ $O(n \log n)$ in all \ (Shamos and Hoey, 1975)",
+            flush(r"Kruskal over $3n$ edges instead of $n^2/2$: \\ $O(n \log n)$ in all \ (Shamos and Hoey, 1975)",
                   font_size=21, color=LAM),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.3)
         if side.width > 7.2:

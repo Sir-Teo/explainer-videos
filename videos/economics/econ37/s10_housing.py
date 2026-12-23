@@ -76,9 +76,9 @@ class Housing(VoiceoverScene):
                          color=E.ACCENT, stroke_width=2)
         side = VGroup(
             label(r"red: \ under one", font_size=18, color=RENT),
-            label(rf"dashed: \ the average, \\ weighted by population, \\ {S['weighted']:.2f}", font_size=18,
+            flush(rf"dashed: \ the average, \\ weighted by population, \\ {S['weighted']:.2f}", font_size=18,
                   color=E.ACCENT),
-            label(r"why so low? \\ the sea, \ steep hills \\ and regulation", font_size=18, color=WHITE),
+            flush(r"why so low? \\ the sea, \ steep hills \\ and regulation", font_size=18, color=WHITE),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).to_edge(RIGHT, buff=0.5)
         tag = published_tag(tables.SAIZ_2010.tag + r", \ Table VI", corner=DR, font_size=12)
         with self.voiceover(
@@ -118,8 +118,8 @@ class Housing(VoiceoverScene):
                    H["icpt"] + H["slope"] * np.log(3.3), E.ACCENT, 2.6)
         side = VGroup(
             label(rf"correlation {H['corr']:.2f}", font_size=20, color=E.ACCENT),
-            label(rf"consumer prices: \\ {H['cpi']:.2f}x", font_size=18, color=GREY_A),
-            label(r"Detroit, \ Cleveland: \\ elastic enough, \\ but little demand", font_size=17, color=WHITE),
+            flush(rf"consumer prices: \\ {H['cpi']:.2f}x", font_size=18, color=GREY_A),
+            flush(r"Detroit, \ Cleveland: \\ elastic enough, \\ but little demand", font_size=17, color=WHITE),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.4)
         tag = data_tag(r"S\&P CoreLogic Case-Shiller indices, \ via FRED; \ Saiz (2010)", corner=DR, font_size=12)
         with self.voiceover(

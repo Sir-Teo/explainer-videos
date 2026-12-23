@@ -134,7 +134,7 @@ class Hook(VoiceoverScene):
             label(rf"half of them pay \$1; \ {100 * s['share_le_4']:.1f}\% pay \$4 or less", font_size=23,
                   color=GREY_A),
             label(rf"the biggest prize: \ \${s['max_prize']:,.0f}".replace(",", "{,}"), font_size=23, color=COINC),
-            label(r"the average never settles: \\ it creeps up for ever, \\ in jumps", font_size=25,
+            flush(r"the average never settles: \\ it creeps up for ever, \\ in jumps", font_size=25,
                   color=COINC),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.4)
         tag = island_tag(r"simulated: a million games (seeded)", corner=DR, font_size=15)

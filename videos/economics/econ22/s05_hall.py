@@ -65,12 +65,12 @@ class Hall(VoiceoverScene):
                      r"\varepsilon_t", font_size=32).to_edge(UP, buff=0.45)
         side = VGroup(
             label(rf"US, \ {h['n']} quarters, \ {h['first']:.0f}--{int(h['last'])}", font_size=20, color=GREY_A),
-            label(r"$c$: \ real spending on nondurables \\ and services; \ $y$: \ real disposable \\ income; \ "
+            flush(r"$c$: \ real spending on nondurables \\ and services; \ $y$: \ real disposable \\ income; \ "
                   r"changes in logs", font_size=18, color=GREY_B),
             label(r"Hall says: \ every $b$ is zero", font_size=21, color=SPEND),
-            label(rf"joint test: \ $F = {h['F']:.1f}$ \\ (1\% critical value {h['F_crit_1pc']:.1f}; \ "
+            flush(rf"joint test: \ $F = {h['F']:.1f}$ \\ (1\% critical value {h['F_crit_1pc']:.1f}; \ "
                   rf"$p = {h['p']:.4f}$)", font_size=20, color=HOLD),
-            label(r"income from six months to a year ago \\ predicts spending today", font_size=20, color=E.ACCENT),
+            flush(r"income from six months to a year ago \\ predicts spending today", font_size=20, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.35)
         tag = data_tag(r"BEA via FRED, \ quarterly averages of monthly data; \ bars: \ $\pm 2$ s.e.", corner=DR,
                        font_size=12)

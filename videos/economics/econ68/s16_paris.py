@@ -45,9 +45,9 @@ class Paris(VoiceoverScene):
                           r"the financial crisis: \ why did nobody notice?", color=E.ACCENT, width=11.6,
                           font_size=22, pic="crown").to_edge(UP, buff=0.5)
         rows = VGroup(
-            label(r"the British Academy's answer (2009): \ a failure of the collective imagination of many bright "
+            flush(r"the British Academy's answer (2009): \ a failure of the collective imagination of many bright "
                   r"people \\ to understand the risks to the system as a whole", font_size=19, color=GREY_A),
-            label(r"the series' answer: \ some did notice \ (Part 33's credit booms); \ the profession lacked the "
+            flush(r"the series' answer: \ some did notice \ (Part 33's credit booms); \ the profession lacked the "
                   r"models, \\ the data on leverage, \ and the habit of keeping score", font_size=19, color=TOLL),
             label(r"what has changed: \ banks' balance sheets measured, \ stress tests, \ crises in the models \ "
                   r"(Parts 26, 33, 52)", font_size=19, color=TRUE),

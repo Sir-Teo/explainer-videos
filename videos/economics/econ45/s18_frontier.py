@@ -84,12 +84,12 @@ class Frontier(VoiceoverScene):
         l92 = path(ax, x, v92, GREY_B, 2.6)
         lfit = path(ax, x, vfit, GYM, 3.2)
         side = VGroup(
-            label(rf"choices13k: \ {C['n_problems']:,} described \\ problems, \ {C['n_choices']:,} choices",
+            flush(rf"choices13k: \ {C['n_problems']:,} described \\ problems, \ {C['n_choices']:,} choices",
                   font_size=18, color=WHITE),
-            label(r"grey: \ Tversky and \\ Kahneman, \ $\lambda$ = 2.25", font_size=18, color=GREY_B),
-            label(rf"gold: \ fitted here, \\ $\alpha$ = {P['alpha']:.2f}, \ $\lambda$ = {P['lam']:.2f}", font_size=18,
+            flush(r"grey: \ Tversky and \\ Kahneman, \ $\lambda$ = 2.25", font_size=18, color=GREY_B),
+            flush(rf"gold: \ fitted here, \\ $\alpha$ = {P['alpha']:.2f}, \ $\lambda$ = {P['lam']:.2f}", font_size=18,
                   color=GYM),
-            label(r"in risky choices \\ between gambles, \ the \\ kink is much smaller", font_size=18, color=HOLD),
+            flush(r"in risky choices \\ between gambles, \ the \\ kink is much smaller", font_size=18, color=HOLD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.33).to_edge(RIGHT, buff=0.35)
         tag = data_tag(r"Peterson et al.\ (2021), \ choices13k; \ fitted as in Psychology, Built, \ Part 26",
                        corner=DR, font_size=11)

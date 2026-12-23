@@ -67,11 +67,11 @@ class Hook(VoiceoverScene):
         pts = VGroup(*[dot(ax, f, v, NAIF, 0.05) for f, v in zip(G["sample_forecast"], G["sample_visits"])
                        if f <= 25 and v <= 15])
         side = VGroup(
-            label(rf"the Island's gym: \\ \${G['fee']:.0f} a month, \\ or \${G['per_visit']:.0f} a visit", font_size=19,
+            flush(rf"the Island's gym: \\ \${G['fee']:.0f} a month, \\ or \${G['per_visit']:.0f} a visit", font_size=19,
                   color=WHITE),
-            label(rf"monthly members \\ forecast {G['forecast']:.1f} visits", font_size=19, color=PLAN),
+            flush(rf"monthly members \\ forecast {G['forecast']:.1f} visits", font_size=19, color=PLAN),
             label(rf"and make {G['visits']:.1f}", font_size=19, color=DO),
-            label(rf"\${G['price_per_visit']:.2f} a visit; \\ {100 * G['regret_share']:.0f}\% would have paid \\ "
+            flush(rf"\${G['price_per_visit']:.2f} a visit; \\ {100 * G['regret_share']:.0f}\% would have paid \\ "
                   r"less with the pass", font_size=19, color=LOSS),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.4)
         tag = island_tag(corner=DR, font_size=14)

@@ -28,11 +28,11 @@ class Fertility(VoiceoverScene):
         eq = MathTex(r"\max\; \log c + a \log n + b \log q \quad \text{s.t.} \quad c + n\,(\pi + q) = Y",
                      font_size=30, color=THEORY).to_edge(UP, buff=0.5)
         side = VGroup(
-            label(r"each child costs time \\ (at the mother's wage) \\ and goods, \ $\pi$", font_size=17,
+            flush(r"each child costs time \\ (at the mother's wage) \\ and goods, \ $\pi$", font_size=17,
                   color=WHITE),
-            label(r"gold: \ the number \\ of children", font_size=17, color=CHILD),
-            label(r"green: \ spending on \\ each child \ (times 10)", font_size=17, color=SCHOOL),
-            label(r"quality makes quantity \\ dearer, \ and quantity \\ makes quality dearer", font_size=17,
+            flush(r"gold: \ the number \\ of children", font_size=17, color=CHILD),
+            flush(r"green: \ spending on \\ each child \ (times 10)", font_size=17, color=SCHOOL),
+            flush(r"quality makes quantity \\ dearer, \ and quantity \\ makes quality dearer", font_size=17,
                   color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.3)
         tag = island_tag(corner=DR, font_size=14)
@@ -79,9 +79,9 @@ class Fertility(VoiceoverScene):
                                                                                                 buff=0.12)
         side = VGroup(
             keys,
-            label(rf"China: \ {F['china_1970']:.1f} in 1970, \\ {F['china_1979']:.1f} in 1979, \\ before the "
+            flush(rf"China: \ {F['china_1970']:.1f} in 1970, \\ {F['china_1979']:.1f} in 1979, \\ before the "
                   rf"policy; \\ {F['china_last']:.1f} in {F['last_year']}", font_size=17, color=SERIES_COLS["China"]),
-            label(rf"South Korea, \ no such \\ policy: \ {F['korea_last']:.2f}", font_size=17,
+            flush(rf"South Korea, \ no such \\ policy: \ {F['korea_last']:.2f}", font_size=17,
                   color=SERIES_COLS["South Korea"]),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.3)
         tag = data_tag(r"UN World Population Prospects, \ via Our World in Data", corner=DL, font_size=12)
@@ -126,15 +126,15 @@ class Fertility(VoiceoverScene):
                                   color=col).next_to(ax.ax.c2p(i, 0), DOWN, buff=0.15)))
         steps = VGroup(
             label(rf"{A['n']:,} mothers, \ 1980 census".replace(",", "{,}"), font_size=19, color=WHITE),
-            label(rf"same sex: \ {100 * W['first_stage']:.1f} points more \\ likely to have a third", font_size=19,
+            flush(rf"same sex: \ {100 * W['first_stage']:.1f} points more \\ likely to have a third", font_size=19,
                   color=CHILD),
-            label(rf"and they worked {abs(W['reduced_form']):.2f} weeks \\ less in 1979", font_size=19,
+            flush(rf"and they worked {abs(W['reduced_form']):.2f} weeks \\ less in 1979", font_size=19,
                   color=WOMEN),
             MathTex(rf"\frac{{{W['reduced_form']:.2f}}}{{{W['first_stage']:.3f}}} = {W['wald']:.1f}"
                     r"\ \text{weeks}", font_size=34, color=E.ACCENT),
-            label(rf"a third child: \ about {abs(W['wald']):.0f} weeks less work a year \\ (s.e. {W['se']:.1f} in "
+            flush(rf"a third child: \ about {abs(W['wald']):.0f} weeks less work a year \\ (s.e. {W['se']:.1f} in "
                   r"this sample)", font_size=18, color=E.ACCENT),
-            label(r"Angrist and Evans, \ all 250{,}000: \ real, \\ but smaller than the naive comparison, "
+            flush(r"Angrist and Evans, \ all 250{,}000: \ real, \\ but smaller than the naive comparison, "
                   r"\\ and absent for more educated women", font_size=17, color=HOLD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.28).move_to(RIGHT * 2.8)
         tag = data_tag(r"Angrist and Evans (1998): \ 1980 US Census, \ AER's subsample", corner=DL, font_size=12)

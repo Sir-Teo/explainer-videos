@@ -124,11 +124,11 @@ class PlayIt(VoiceoverScene):
                       fill_opacity=0.15)
         truth = Cross(stroke_color=TRUTHC, stroke_width=3).scale(0.1).move_to(ax.ax.c2p(b0, g0))
         side = VGroup(
-            label(r"each line: \ the values that \\ leave one fact unchanged", font_size=18, color=WHITE),
-            label(r"gold: \ the 95\% region \\ from all four, \ weighted well", font_size=18, color=EST),
-            label(r"to separate them, \ use variation \\ that moves one and not the other:", font_size=18,
+            flush(r"each line: \ the values that \\ leave one fact unchanged", font_size=18, color=WHITE),
+            flush(r"gold: \ the 95\% region \\ from all four, \ weighted well", font_size=18, color=EST),
+            flush(r"to separate them, \ use variation \\ that moves one and not the other:", font_size=18,
                   color=E.ACCENT),
-            label(r"households facing more \\ or less income risk; \\ different interest rates", font_size=18,
+            flush(r"households facing more \\ or less income risk; \\ different interest rates", font_size=18,
                   color=GAIN),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.35)
         tag = island_tag(r"simulated: \ the Island's households", corner=DR, font_size=13)

@@ -67,7 +67,7 @@ class Measures(VoiceoverScene):
         side = VGroup(
             label(rf"{ys[0]}: \ {g[0]:.3f}", font_size=20, color=LORENZ),
             label(rf"{ys[-1]}: \ {g[-1]:.3f}", font_size=20, color=LORENZ),
-            label(r"surveys miss the very top \\ and count income \\ before taxes and \\ most transfers", font_size=17,
+            flush(r"surveys miss the very top \\ and count income \\ before taxes and \\ most transfers", font_size=17,
                   color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.4)
         tag = data_tag(r"U.S. Census Bureau, \ CPS, \ via FRED: \ GINIALLRH", corner=DR, font_size=12)
@@ -141,14 +141,14 @@ class Measures(VoiceoverScene):
         A2, B2 = C["atk"]["2.0"]
         A5, B5 = C["atk"]["0.5"]
         side = VGroup(
-            label(r"A: \ four people poor, \\ six alike", font_size=19, color=SOC_A),
-            label(r"B: \ one person rich, \\ nine alike", font_size=19, color=SOC_B),
+            flush(r"A: \ four people poor, \\ six alike", font_size=19, color=SOC_A),
+            flush(r"B: \ one person rich, \\ nine alike", font_size=19, color=SOC_B),
             label(rf"the same Gini: \ {C['gini']:.3f}", font_size=20, color=WHITE),
-            label(rf"top 10\% share: \ A {100 * C['top10'][0]:.0f}\%, \ B {100 * C['top10'][1]:.0f}\% \\ "
+            flush(rf"top 10\% share: \ A {100 * C['top10'][0]:.0f}\%, \ B {100 * C['top10'][1]:.0f}\% \\ "
                   r"$\Rightarrow$ B is more unequal", font_size=18, color=SOC_B),
-            label(rf"Atkinson, \ $\varepsilon$ = 0.5: \ A {A5:.3f}, \ B {B5:.3f} \\ $\Rightarrow$ B, \ just",
+            flush(rf"Atkinson, \ $\varepsilon$ = 0.5: \ A {A5:.3f}, \ B {B5:.3f} \\ $\Rightarrow$ B, \ just",
                   font_size=18, color=SOC_B),
-            label(rf"Atkinson, \ $\varepsilon$ = 2: \ A {A2:.2f}, \ B {B2:.2f} \\ $\Rightarrow$ A, \ by far",
+            flush(rf"Atkinson, \ $\varepsilon$ = 2: \ A {A2:.2f}, \ B {B2:.2f} \\ $\Rightarrow$ A, \ by far",
                   font_size=18, color=SOC_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.4)
         tag = label(r"two invented societies of ten", font_size=14, color=GREY_B).to_corner(DR, buff=0.3)

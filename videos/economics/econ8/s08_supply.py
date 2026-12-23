@@ -34,14 +34,14 @@ class Supply(VoiceoverScene):
         prof = Polygon(a.c2p(0, float(u.atc(q))), a.c2p(q, float(u.atc(q))), a.c2p(q, p), a.c2p(0, p),
                        stroke_width=0, fill_color=PRICE, fill_opacity=0.18)
         side = VGroup(
-            label(r"a larger yard: \ \$4{,}000 a month fixed, \\ variable cost $200q + 50q^2$", font_size=23,
+            flush(r"a larger yard: \ \$4{,}000 a month fixed, \\ variable cost $200q + 50q^2$", font_size=23,
                   color=GREY_A),
             label(r"a competitive yard takes the price as given", font_size=24),
-            label(rf"profit is greatest where price = marginal cost: \\ at \$1{{,}}500, \ {q:.0f} boats", font_size=24,
+            flush(rf"profit is greatest where price = marginal cost: \\ at \$1{{,}}500, \ {q:.0f} boats", font_size=24,
                   color=PRICE),
-            label(rf"profit: \ (price $-$ average cost) $\times$ boats \\ = \${(p - float(u.atc(q))) * q:,.0f} a "
+            flush(rf"profit: \ (price $-$ average cost) $\times$ boats \\ = \${(p - float(u.atc(q))) * q:,.0f} a "
                   rf"month".replace(",", "{,}"), font_size=23, color=PRICE),
-            label(r"one more boat would cost more than it sells for; \\ one fewer would lose a boat worth more \\ "
+            flush(r"one more boat would cost more than it sells for; \\ one fewer would lose a boat worth more \\ "
                   r"than it costs", font_size=21, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.4)
         tag = island_tag(corner=DR, font_size=15)
@@ -83,14 +83,14 @@ class Supply(VoiceoverScene):
         be = DashedLine(a.c2p(0, u.breakeven), a.c2p(20, u.breakeven), color=ATC, stroke_width=1.8)
         sd = DashedLine(a.c2p(0, u.shutdown), a.c2p(20, u.shutdown), color=AVC, stroke_width=1.8)
         side = VGroup(
-            label(rf"break-even: \ the bottom of average total cost, \\ \${u.breakeven:,.0f} at "
+            flush(rf"break-even: \ the bottom of average total cost, \\ \${u.breakeven:,.0f} at "
                   rf"{u.efficient_scale:.1f} boats".replace(",", "{,}"), font_size=23, color=ATC),
-            label(rf"shut-down: \ the bottom of average \\ variable cost, \ \${u.shutdown:.0f}", font_size=23,
+            flush(rf"shut-down: \ the bottom of average \\ variable cost, \ \${u.shutdown:.0f}", font_size=23,
                   color=AVC),
-            label(r"between them the yard loses money, \\ but less than its fixed cost: \ it keeps on", font_size=22),
-            label(r"the short-run supply curve: \\ marginal cost above the shut-down price", font_size=24,
+            flush(r"between them the yard loses money, \\ but less than its fixed cost: \ it keeps on", font_size=22),
+            flush(r"the short-run supply curve: \\ marginal cost above the shut-down price", font_size=24,
                   color=PRICE),
-            label(r"in the long run the fixed cost can be avoided: \\ below break-even the yard closes", font_size=22,
+            flush(r"in the long run the fixed cost can be avoided: \\ below break-even the yard closes", font_size=22,
                   color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.4)
         with self.voiceover(
@@ -133,7 +133,7 @@ class Supply(VoiceoverScene):
             label(r"Crusoe's first yard, \ $q = 2K^{0.25}L^{0.5}$", font_size=23, color=GREY_A),
             label(rf"short run (4 slipways): \ supply elasticity {lc['short']:.0f}", font_size=24, color=AVC),
             label(rf"long run (slipways too): \ {lc['long']:.0f}", font_size=24, color=COST),
-            label(r"Le Chatelier's principle (Samuelson): \\ more inputs free to adjust, \\ a bigger response",
+            flush(r"Le Chatelier's principle (Samuelson): \\ more inputs free to adjust, \\ a bigger response",
                   font_size=23, color=E.ACCENT),
             MathTex(r"\frac{\partial \pi}{\partial p} = q, \qquad \frac{\partial \pi}{\partial w} = -L", font_size=34),
             label(rf"Hotelling's lemma, \ checked: \ error {err:.0e}", font_size=21, color=GREY_A),

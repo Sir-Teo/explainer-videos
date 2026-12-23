@@ -35,10 +35,10 @@ class Regulated(VoiceoverScene):
         side = VGroup(
             label(rf"price $=$ requirement $\div$ volume $=$ {R['requirement']:.0f} $\div$ 100 $=$ "
                   rf"\${R['price']:.2f}", font_size=21, color=WHITE),
-            label(r"the fight is over the allowed return: \\ `commensurate with returns on investments in other "
+            flush(r"the fight is over the allowed return: \\ `commensurate with returns on investments in other "
                   r"enterprises \\ having corresponding risks' \ (Hope, 1944)", font_size=19, color=REG),
             label(r"and over the rate base: \ was each investment prudent?", font_size=19, color=REG),
-            label(r"the catch \ (Part 10): \ a return above the cost of capital \\ rewards too much capital, "
+            flush(r"the catch \ (Part 10): \ a return above the cost of capital \\ rewards too much capital, "
                   r"\ and every saving goes to customers", font_size=19, color=CARTEL),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.4)
         tag = island_tag(r"the Island: \ the water company, \ one rate case", corner=DL, font_size=12)
@@ -92,9 +92,9 @@ class Regulated(VoiceoverScene):
         side = VGroup(
             MathTex(r"P_t = P_{t-1}\,(1 + \text{RPI}_t - X)", font_size=34, color=REG),
             label(rf"inflation {100 * Cp['rpi']:.0f}\%, \ X $=$ {100 * Cp['X']:.0f}\%", font_size=20, color=GREY_A),
-            label(r"between resets the firm keeps what it saves: \\ the gap between blue and green", font_size=20,
+            flush(r"between resets the firm keeps what it saves: \\ the gap between blue and green", font_size=20,
                   color=SAVE),
-            label(r"at each reset the price drops to cost: \\ customers get the savings, \ later", font_size=20,
+            flush(r"at each reset the price drops to cost: \\ customers get the savings, \ later", font_size=20,
                   color=REG),
             label(rf"after 15 years, \ in real terms: \ {Cp['real_cap_end']:.2f} under the cap, \ "
                   rf"{Cp['real_cos_end']:.2f} under cost of service", font_size=19, color=E.ACCENT),

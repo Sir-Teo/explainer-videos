@@ -22,11 +22,11 @@ class China(VoiceoverScene):
                     xticks=[], yticks=[], font_size=14)
         man = path(ax2, C["man_y"], C["man"], WHITE, 2.4, xr=(1985, 2026), smooth=False)
         side = VGroup(
-            label(rf"red: \ imports from China, \\ \${C['imp1991']:.0f}bn (1991) $\to$ \${C['imp2007']:.0f}bn (2007)",
+            flush(rf"red: \ imports from China, \\ \${C['imp1991']:.0f}bn (1991) $\to$ \${C['imp2007']:.0f}bn (2007)",
                   font_size=17, color=CHINA),
-            label(rf"white: \ US manufacturing jobs \\ (scale 10 to 20 million): \\ {C['man2000']:.1f}m (2000) "
+            flush(rf"white: \ US manufacturing jobs \\ (scale 10 to 20 million): \\ {C['man2000']:.1f}m (2000) "
                   rf"$\to$ {C['man2010']:.1f}m (2010)", font_size=17, color=WHITE),
-            label(r"which caused which? \\ automation, \ the 2008 \\ recession, \ and trade \\ all hit at once",
+            flush(r"which caused which? \\ automation, \ the 2008 \\ recession, \ and trade \\ all hit at once",
                   font_size=17, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.3)
         tag = data_tag(r"US Census Bureau and BLS, \ via FRED: \ IMPCH, \ MANEMP", corner=DR, font_size=12)
@@ -90,11 +90,11 @@ class China(VoiceoverScene):
                    ylabel=r"change in its manufacturing share", font_size=14)
         pts = VGroup(*[Dot(ax.ax.c2p(a, b), radius=0.03, color=CHINA) for a, b in zip(x, y)])
         side = VGroup(
-            label(rf"the Island's 400 zones: \\ the planted effect {C['sim_beta']:.2f}", font_size=18, color=WHITE),
-            label(rf"least squares: \ {C['sim_ols']:.2f} \\ (demand shocks raise \\ imports and jobs together)",
+            flush(rf"the Island's 400 zones: \\ the planted effect {C['sim_beta']:.2f}", font_size=18, color=WHITE),
+            flush(rf"least squares: \ {C['sim_ols']:.2f} \\ (demand shocks raise \\ imports and jobs together)",
                   font_size=18, color=TARIFF),
             label(rf"with the instrument: \ {C['sim_iv']:.2f}", font_size=18, color=GAIN),
-            label(r"the modern reading: \\ shift-share designs \\ need many independent \\ industry shocks",
+            flush(r"the modern reading: \\ shift-share designs \\ need many independent \\ industry shocks",
                   font_size=17, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.3)
         tag = island_tag(corner=DR, font_size=14)

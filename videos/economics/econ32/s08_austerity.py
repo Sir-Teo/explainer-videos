@@ -95,10 +95,10 @@ class Austerity(VoiceoverScene):
         line90 = vline(ax, 90, -12, 16, INFL, 2)
         pts = VGroup(*[Dot(ax.ax.c2p(a, b), radius=0.025, color=DEBT) for a, b in sc if -12 <= b <= 16])
         side = VGroup(
-            label(rf"{len(sc)} country-years, \\ {H['n_countries']} countries, \ 1946--2009", font_size=18,
+            flush(rf"{len(sc)} country-years, \\ {H['n_countries']} countries, \ 1946--2009", font_size=18,
                   color=DEBT),
             label(r"no break at 90\%", font_size=19, color=INFL),
-            label(r"and the arrow can point \\ the other way: \ slow growth \\ raises the debt ratio", font_size=18,
+            flush(r"and the arrow can point \\ the other way: \ slow growth \\ raises the debt ratio", font_size=18,
                   color=HOLD),
             label(r"a correlation, \ not a threshold", font_size=20, color=WHITE),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.36).to_edge(RIGHT, buff=0.3)

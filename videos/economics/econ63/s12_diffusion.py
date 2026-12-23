@@ -73,7 +73,7 @@ class Diffusion(VoiceoverScene):
         ls = VGroup(*[path(ax, r, D[name], col, 3.4) for name, col in RULES])
         side = VGroup(*[label(rf"{name}: \ {100 * D[name][-1]:.0f}\%", font_size=20, color=col)
                         for name, col in RULES],
-                      label(r"same village, \ same five letters: \\ the seeds' position decides", font_size=20,
+                      flush(r"same village, \ same five letters: \\ the seeds' position decides", font_size=20,
                             color=E.ACCENT)).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.5)
         tag = island_tag(r"the Island: \ 300 runs of each rule; \ agora.network.diffusion", corner=DL, font_size=12)
         with self.voiceover(

@@ -25,13 +25,13 @@ class Policy(VoiceoverScene):
         dfc = path(ax, x, [r["mult_deficit"] for r in rows], INDIRECT, 3.0, smooth=False)
         dd = VGroup(*[dot(ax, xx, r["mult_deficit"], INDIRECT, 0.08) for xx, r in zip(x, rows)])
         side = VGroup(
-            label(r"the government buys 1\% of output \\ for a while; \ the real rate is fixed", font_size=18,
+            flush(r"the government buys 1\% of output \\ for a while; \ the real rate is fixed", font_size=18,
                   color=WHITE),
-            label(r"white: \ paid by taxes at once: \\ exactly 1, \ whatever the households", font_size=18,
+            flush(r"white: \ paid by taxes at once: \\ exactly 1, \ whatever the households", font_size=18,
                   color=WHITE),
-            label(r"gold: \ paid by borrowing, \\ taxes later", font_size=18, color=INDIRECT),
-            label(r"one representative household: \\ 1 either way \ (Ricardo)", font_size=18, color=REP),
-            label(rf"with 1 quarter of liquid wealth: \\ {rows[0]['mult_deficit']:.2f}", font_size=20,
+            flush(r"gold: \ paid by borrowing, \\ taxes later", font_size=18, color=INDIRECT),
+            flush(r"one representative household: \\ 1 either way \ (Ricardo)", font_size=18, color=REP),
+            flush(rf"with 1 quarter of liquid wealth: \\ {rows[0]['mult_deficit']:.2f}", font_size=20,
                   color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.3)
         tag = published_tag(r"Auclert, \ Rognlie and Straub, \ \emph{The Intertemporal Keynesian Cross}", corner=DR,
@@ -73,11 +73,11 @@ class Policy(VoiceoverScene):
         f1, l1 = 100 * rows[1.0]["fg"][0], 100 * rows[1.0]["fg"][-1]
         f16, l16 = 100 * rows[16.0]["fg"][0], 100 * rows[16.0]["fg"][-1]
         side = VGroup(
-            label(r"a quarter-point cut, \ for one quarter, \\ promised for later", font_size=18, color=WHITE),
-            label(r"white: \ one household: \\ the same, \ however far off", font_size=18, color=REP),
+            flush(r"a quarter-point cut, \ for one quarter, \\ promised for later", font_size=18, color=WHITE),
+            flush(r"white: \ one household: \\ the same, \ however far off", font_size=18, color=REP),
             label(r"orange: \ 1 quarter of liquid wealth", font_size=18, color=POOR),
             label(r"blue: \ 16 quarters", font_size=18, color=RICH),
-            label(rf"many households: \ five years out \\ does {100 * (1 - l1 / f1):.0f}\% less than "
+            flush(rf"many households: \ five years out \\ does {100 * (1 - l1 / f1):.0f}\% less than "
                   r"next quarter", font_size=19, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.3)
         tag = published_tag(r"McKay, \ Nakamura and Steinsson, \ AER 106(10) (2016)", corner=DR, font_size=12)

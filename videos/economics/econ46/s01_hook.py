@@ -75,13 +75,13 @@ class Hook(VoiceoverScene):
             sus.add(label(r"free" if p == 0 else rf"{100 * p:.0f} cents", font_size=15,
                           color=WHITE).next_to(ax.ax.c2p(i, 0), DOWN, buff=0.12))
         side = VGroup(
-            label(r"the Island's clinic: \\ the price drawn \\ at random", font_size=19, color=WHITE),
+            flush(r"the Island's clinic: \\ the price drawn \\ at random", font_size=19, color=WHITE),
             label(r"gold: \ took a net", font_size=19, color=POOR),
-            label(r"green: \ took one \\ and slept under it", font_size=19, color=HEALTH),
-            label(rf"of those who took one, \\ {100 * N['use_if_taken'][0]:.0f}\% use it \\ at every price",
+            flush(r"green: \ took one \\ and slept under it", font_size=19, color=HEALTH),
+            flush(rf"of those who took one, \\ {100 * N['use_if_taken'][0]:.0f}\% use it \\ at every price",
                   font_size=19,
                   color=GREY_A),
-            label(rf"if paying screened \\ for use: \ {100 * S['use_if_taken'][0]:.0f}\% free, \\ "
+            flush(rf"if paying screened \\ for use: \ {100 * S['use_if_taken'][0]:.0f}\% free, \\ "
                   rf"{100 * S['use_if_taken'][-1]:.0f}\% at 60 cents", font_size=18, color=HOLD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.35)
         tag = island_tag(corner=DR, font_size=14)

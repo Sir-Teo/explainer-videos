@@ -56,10 +56,10 @@ class Firms(VoiceoverScene):
                 (p0 + p1) / 2))
         side = VGroup(
             label(rf"{F['n_alive']} firms survive", font_size=19, color=WHITE),
-            label(rf"gold: \ the {100 * F['share_exporters']:.0f}\% \\ that export", font_size=19, color=ARCH),
-            label(rf"they sell {100 * F['sales_share_exporters']:.0f}\% \\ of all output", font_size=19,
+            flush(rf"gold: \ the {100 * F['share_exporters']:.0f}\% \\ that export", font_size=19, color=ARCH),
+            flush(rf"they sell {100 * F['sales_share_exporters']:.0f}\% \\ of all output", font_size=19,
                   color=ARCH),
-            label(rf"{F['size_ratio']:.0f} times larger, \\ {F['prod_ratio']:.2f} times \\ as productive",
+            flush(rf"{F['size_ratio']:.0f} times larger, \\ {F['prod_ratio']:.2f} times \\ as productive",
                   font_size=19, color=GAIN),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.3)
         tag = island_tag(corner=DR, font_size=14)
@@ -94,10 +94,10 @@ class Firms(VoiceoverScene):
         px = path(ax, x, A * tau ** (1 - sig) * x - fx, ARCH, 3.4, smooth=False, yr=(-2.0, 6.0))
         c1, c2 = vline(ax, xt, -2.0, 6.0, ISLAND), vline(ax, xx, -2.0, 6.0, ARCH)
         side = VGroup(
-            label(r"teal: \ profit at home: \\ sales, \ less a fixed cost", font_size=17, color=ISLAND),
-            label(r"gold: \ profit abroad: \\ shipping shrinks sales, \\ a larger fixed cost", font_size=17,
+            flush(r"teal: \ profit at home: \\ sales, \ less a fixed cost", font_size=17, color=ISLAND),
+            flush(r"gold: \ profit abroad: \\ shipping shrinks sales, \\ a larger fixed cost", font_size=17,
                   color=ARCH),
-            label(r"the two cut-offs sort firms: \\ exit, \ home only, \ export", font_size=17, color=WHITE),
+            flush(r"the two cut-offs sort firms: \\ exit, \ home only, \ export", font_size=17, color=WHITE),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.35)
         tag = island_tag(corner=DR, font_size=14)
         with self.voiceover(

@@ -33,10 +33,10 @@ class CausalML(VoiceoverScene):
         side = VGroup(
             label(rf"a coupon for {100 * U['budget']:.0f}\% of 50,000 customers".replace(",", "{,}"), font_size=20,
                   color=WHITE),
-            label(rf"it helps most customers a little; \ for {100 * U['share_negative']:.0f}\% it only costs \\ "
+            flush(rf"it helps most customers a little; \ for {100 * U['share_negative']:.0f}\% it only costs \\ "
                   r"(they would have bought anyway, \ and now pay less)", font_size=18, color=GREY_A),
             label(r"the usual targeting, \ the likeliest buyers: \ worse than random", font_size=19, color=SURGE),
-            label(r"target the effect, \ not the outcome: \\ uplift models, \ causal forests, \ meta-learners",
+            flush(r"target the effect, \ not the outcome: \\ uplift models, \ causal forests, \ meta-learners",
                   font_size=19, color=TEST),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.35)
         if side.width > 6.0:
@@ -85,9 +85,9 @@ class CausalML(VoiceoverScene):
         side = VGroup(
             label(r"pink: \ coupons to the highest estimated effects first", font_size=19, color=TEST),
             label(r"grey: \ the same number, \ at random", font_size=19, color=GREY_B),
-            label(r"the curve bends: \ each extra coupon does less, \\ and the last ones do harm", font_size=19,
+            flush(r"the curve bends: \ each extra coupon does less, \\ and the last ones do harm", font_size=19,
                   color=WHITE),
-            label(r"the area between the curves scores the model, \\ on customers it was not trained on",
+            flush(r"the area between the curves scores the model, \\ on customers it was not trained on",
                   font_size=18, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.35)
         tag = island_tag(r"the Island: \ the gains curve of the estimated effects", corner=DL, font_size=12)

@@ -29,13 +29,13 @@ class Labour(VoiceoverScene):
             vl.add(label(f"{v:.2f}", font_size=17, color=c).next_to(bars[-1], UP, buff=0.06))
         top = DashedLine(ax.ax.c2p(-0.6, mrp), ax.ax.c2p(2.6, mrp), color=GREY_B, stroke_width=1.4)
         side = VGroup(
-            label(r"nurses choose among two hospitals and other work, \\ by logit in the wage", font_size=19,
+            flush(r"nurses choose among two hospitals and other work, \\ by logit in the wage", font_size=19,
                   color=GREY_A),
             label(rf"the markdown: \ {L['markdown_before']:.0f}\% of the value of the work", font_size=21,
                   color=WORK),
             label(rf"after the merger: \ {L['markdown_after']:.0f}\%; \ wages {L['fall']:.1f}\%"
                   .replace("-", "{-}"), font_size=21, color=CARTEL),
-            label(r"a nurse who leaves one hospital for the other \\ no longer leaves the employer", font_size=19,
+            flush(r"a nurse who leaves one hospital for the other \\ no longer leaves the employer", font_size=19,
                   color=GREY_B),
             label(r"no patient's price need change: \ the harm is in the labour market", font_size=19,
                   color=E.ACCENT),

@@ -74,11 +74,11 @@ class Agreements(VoiceoverScene):
         nash = dot(ax, W["nash"], W["nash"], TARIFF, 0.1)
         free = dot(ax, 0, 0, GAIN, 0.1)
         side = VGroup(
-            label(r"teal: \ the Island's best tariff \\ for each Archipelago tariff", font_size=18, color=ISLAND),
+            flush(r"teal: \ the Island's best tariff \\ for each Archipelago tariff", font_size=18, color=ISLAND),
             label(r"gold: \ the Archipelago's", font_size=18, color=ARCH),
-            label(rf"they cross at {W['nash']:.2f} each: \\ the trade war's equilibrium", font_size=18,
+            flush(rf"they cross at {W['nash']:.2f} each: \\ the trade war's equilibrium", font_size=18,
                   color=TARIFF),
-            label(r"free trade, \ at the corner, \\ is better for both, \\ but neither will go there \\ alone",
+            flush(r"free trade, \ at the corner, \\ is better for both, \\ but neither will go there \\ alone",
                   font_size=18, color=GAIN),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.5)
         tag = island_tag(corner=DR, font_size=14)

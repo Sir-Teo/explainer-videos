@@ -75,7 +75,7 @@ class Dynamic(VoiceoverScene):
             label(r"late, \ when business buyers arrive: \ the fare jumps", font_size=19, color=COST),
             label(r"and on any day, \ fewer seats left means a higher fare", font_size=19, color=WHITE),
             label(r"white dots: \ one simulated flight's seats left", font_size=17, color=GREY_A),
-            label(rf"expected revenue: \ \${D['V0']:,.0f}, \\ against \${F['best']:,.0f} \ for the best single fare "
+            flush(rf"expected revenue: \ \${D['V0']:,.0f}, \\ against \${F['best']:,.0f} \ for the best single fare "
                   rf"(\${F['best_price']:.0f})".replace(",", "{,}"), font_size=19, color=OPT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.35)
         if side.width > 5.9:

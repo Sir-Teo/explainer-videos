@@ -23,10 +23,10 @@ class Dollar(VoiceoverScene):
         ln = path(ax, list(range(13)), cum, USD, 3.5, smooth=False)
         dots = VGroup(*[Dot(ax.ax.c2p(k, v), radius=0.05, color=USD) for k, v in enumerate(cum)])
         side = VGroup(
-            label(rf"on impact \ {abs(Dl['pt']['impact']):.2f}; \\ after a year \ {abs(Dl['pt']['long_run']):.2f}",
+            flush(rf"on impact \ {abs(Dl['pt']['impact']):.2f}; \\ after a year \ {abs(Dl['pt']['long_run']):.2f}",
                   font_size=19, color=USD),
-            label(r"most US imports \\ are priced in dollars", font_size=18, color=WHITE),
-            label(r"Gopinath, \ Itskhoki and \\ Rigobon (2010): \ 0.25 for \\ goods priced in dollars, \\ 0.95 for "
+            flush(r"most US imports \\ are priced in dollars", font_size=18, color=WHITE),
+            flush(r"Gopinath, \ Itskhoki and \\ Rigobon (2010): \ 0.25 for \\ goods priced in dollars, \\ 0.95 for "
                   r"the rest", font_size=17, color=DEM),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.3)
         tag = data_tag(rf"BLS import prices ex fuel; \ the Fed's broad dollar index; \ {Dl['pt_first'][:4]}--"
@@ -59,10 +59,10 @@ class Dollar(VoiceoverScene):
                    xfmt=lambda v: f"{v:.0f}", yfmt=lambda v: f"{v:.0f}", font_size=14)
         ln = path(ax, Dl["vix_t"], Dl["vix"], CRISIS, 3.0, smooth=False)
         side = VGroup(
-            label(r"one global financial cycle: \\ risk appetite, \ credit \\ and capital flows \\ move together",
+            flush(r"one global financial cycle: \\ risk appetite, \ credit \\ and capital flows \\ move together",
                   font_size=18, color=WHITE),
-            label(r"driven in part by \\ the Fed's policy", font_size=18, color=USD),
-            label(r"Rey (2013): \ a dilemma, \\ not a trilemma: \ floating \\ does not insulate you \\ from it",
+            flush(r"driven in part by \\ the Fed's policy", font_size=18, color=USD),
+            flush(r"Rey (2013): \ a dilemma, \\ not a trilemma: \ floating \\ does not insulate you \\ from it",
                   font_size=18, color=DEM),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.3)
         tag = data_tag(r"CBOE, \ via FRED: \ VIXCLS", corner=DR, font_size=12)
@@ -93,11 +93,11 @@ class Dollar(VoiceoverScene):
         ln = path(ax, Dl["cny_t"], Dl["cny"], CNY, 3.2, smooth=False)
         marks = VGroup(vline(ax, 2005.55, 5.5, 9, GREY_B, 1.5), vline(ax, 2015.6, 5.5, 9, GREY_B, 1.5))
         side = VGroup(
-            label(rf"a peg at {Dl['cny_2005']:.2f} \\ until July 2005", font_size=18, color=WHITE),
-            label(rf"a managed rise \\ to {Dl['cny_2008']:.2f}, \ held \\ through the crisis", font_size=18,
+            flush(rf"a peg at {Dl['cny_2005']:.2f} \\ until July 2005", font_size=18, color=WHITE),
+            flush(rf"a managed rise \\ to {Dl['cny_2008']:.2f}, \ held \\ through the crisis", font_size=18,
                   color=CNY),
-            label(r"August 2015: \ a small \\ devaluation, \ a large scare", font_size=18, color=GREY_A),
-            label(r"the trilemma's third corner: \\ a managed rate, \ its own \\ policy, \ capital controls",
+            flush(r"August 2015: \ a small \\ devaluation, \ a large scare", font_size=18, color=GREY_A),
+            flush(r"the trilemma's third corner: \\ a managed rate, \ its own \\ policy, \ capital controls",
                   font_size=18, color=DEM),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.3)
         tag = data_tag(r"Board of Governors (H.10), \ via FRED: \ DEXCHUS", corner=DR, font_size=12)

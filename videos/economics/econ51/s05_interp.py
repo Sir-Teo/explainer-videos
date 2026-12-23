@@ -34,10 +34,10 @@ class Interpolation(VoiceoverScene):
         best_grid = dot(ax, xs[np.argmax(f(xs))], f(xs).max(), VFI, 0.11)
         best = dot(ax, 6.2, 5.0, POLICY, 0.11)
         side = VGroup(
-            label(r"on the grid: \\ the best of seven", font_size=19, color=VFI),
-            label(r"between the points: \\ an interpolated value, \\ searched for its peak", font_size=19,
+            flush(r"on the grid: \\ the best of seven", font_size=19, color=VFI),
+            flush(r"between the points: \\ an interpolated value, \\ searched for its peak", font_size=19,
                   color=POLICY),
-            label(r"golden-section search: \\ each step keeps the \\ better 62\% of the interval", font_size=18,
+            flush(r"golden-section search: \\ each step keeps the \\ better 62\% of the interval", font_size=18,
                   color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).to_edge(RIGHT, buff=0.4)
         with self.voiceover(
@@ -103,10 +103,10 @@ class Interpolation(VoiceoverScene):
         pc = VGroup(*[dot(ax, x, 1 / (1 + 25 * x * x), PROJ, 0.06) for x in R["xc"]])
         side = VGroup(
             label(r"white: \ $1/(1 + 25x^2)$", font_size=19, color=WHITE),
-            label(rf"red: \ {R['n']} evenly spaced \\ points, \ one polynomial: \\ error {R['err_even']:.2f}",
+            flush(rf"red: \ {R['n']} evenly spaced \\ points, \ one polynomial: \\ error {R['err_even']:.2f}",
                   font_size=18, color=ERR),
-            label(rf"pink: \ {R['n']} Chebyshev \\ points: \ error {R['err_cheb']:.2f}", font_size=18, color=PROJ),
-            label(r"more even points \\ make it worse", font_size=18, color=GREY_A),
+            flush(rf"pink: \ {R['n']} Chebyshev \\ points: \ error {R['err_cheb']:.2f}", font_size=18, color=PROJ),
+            flush(r"more even points \\ make it worse", font_size=18, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.35)
         tag = published_tag(r"Runge (1901)", corner=DL, font_size=12)
         with self.voiceover(

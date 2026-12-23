@@ -26,11 +26,11 @@ class Crises(VoiceoverScene):
         att = vline(ax, K["T_attack"], 0, 130, CRISIS, 2.0)
         exh = vline(ax, K["T_exhaust"], 0, 130, GREY_B, 1.5)
         side = VGroup(
-            label(r"purple: \ reserves, \ draining \\ to pay for a deficit", font_size=18, color=RES),
-            label(r"grey: \ the shadow rate, \\ where the currency would float", font_size=18, color=GREY_B),
-            label(rf"the attack: \ year {K['T_attack']:.0f}, \\ when the shadow rate \\ reaches the peg", font_size=18,
+            flush(r"purple: \ reserves, \ draining \\ to pay for a deficit", font_size=18, color=RES),
+            flush(r"grey: \ the shadow rate, \\ where the currency would float", font_size=18, color=GREY_B),
+            flush(rf"the attack: \ year {K['T_attack']:.0f}, \\ when the shadow rate \\ reaches the peg", font_size=18,
                   color=CRISIS),
-            label(rf"not year {K['T_exhaust']:.0f}, \ when reserves \\ would have run out: \\ the last "
+            flush(rf"not year {K['T_exhaust']:.0f}, \ when reserves \\ would have run out: \\ the last "
                   rf"{K['jump_reserves']:.0f} go in a day", font_size=18, color=WHITE),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.3)
         tag = published_tag(r"Krugman, \ \emph{JMCB} 11(3) (1979); \ Flood and Garber, \ \emph{JIE} 17 (1984); \ "

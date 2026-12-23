@@ -33,7 +33,7 @@ class Experiments(VoiceoverScene):
             label(rf"read once, \ at the end: \ {100 * P['last']:.0f}\% `significant'", font_size=21, color=GAIN),
             label(rf"read every day, \ stop at the first star: \ {100 * P['ever']:.0f}\%", font_size=21,
                   color=SURGE),
-            label(r"the fix: \ fix the length in advance, \\ or use tests valid at every look \ (sequential tests, \ "
+            flush(r"the fix: \ fix the length in advance, \\ or use tests valid at every look \ (sequential tests, \ "
                   r"\emph{Statistics, Built})", font_size=18, color=TEST),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.35)
         if side.width > 5.8:

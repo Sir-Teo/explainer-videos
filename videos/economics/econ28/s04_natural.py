@@ -49,13 +49,13 @@ class Natural(VoiceoverScene):
         fexp = path(ax, yrs, f["expected"], color=EXPECT, width=2, smooth=False)
         slow = path(ax, yrs, s["pi"], color=SURPRISE, width=4, smooth=False)
         side = VGroup(
-            label(rf"the council holds unemployment at {A['u_target']:.0f}\%, \\ a point below the natural "
+            flush(rf"the council holds unemployment at {A['u_target']:.0f}\%, \\ a point below the natural "
                   rf"{A['ustar']:.0f}\%", font_size=19, color=CB),
             label(r"expectations: \ last year's inflation", font_size=19, color=EXPECT),
-            label(rf"inflation rises {A['fast']['step']:.1f} a point every year: \\ "
+            flush(rf"inflation rises {A['fast']['step']:.1f} a point every year: \\ "
                   rf"{f['pi'][0]:.1f}, \ {f['pi'][1]:.1f}, \ {f['pi'][2]:.1f}, \ ... \ {f['pi'][-1]:.1f}",
                   font_size=19, color=INFL),
-            label(rf"slower-learning expectations \\ ({100 * A['lam_slow']:.0f}\% of each surprise): \\ a slower "
+            flush(rf"slower-learning expectations \\ ({100 * A['lam_slow']:.0f}\% of each surprise): \\ a slower "
                   r"climb, \ that never stops", font_size=19, color=SURPRISE),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.3)
         tag = island_tag(corner=DR, font_size=14)

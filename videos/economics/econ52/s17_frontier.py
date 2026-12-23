@@ -29,9 +29,9 @@ class Frontier(VoiceoverScene):
             label(r"orange: \ 1 quarter of liquid wealth", font_size=18, color=POOR),
             label(r"green: \ 4 quarters", font_size=18, color=MANY),
             label(r"blue: \ 16 quarters", font_size=18, color=RICH),
-            label(r"Norway's lottery winners: \\ most spent in the year of \\ winning, \ back to normal \\ within "
+            flush(r"Norway's lottery winners: \\ most spent in the year of \\ winning, \ back to normal \\ within "
                   r"five years", font_size=18, color=DATA),
-            label(r"the whole curve is a target, \\ not one number", font_size=20, color=E.ACCENT),
+            flush(r"the whole curve is a target, \\ not one number", font_size=20, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.3)
         tag = published_tag(r"Fagereng, \ Holm and Natvik, \ AEJ: Macro (2021); \ Auclert, \ Rognlie and Straub "
                             r"(2020)", corner=DR, font_size=12)

@@ -70,7 +70,7 @@ class Hank(VoiceoverScene):
             label(r"white: \ the total", font_size=19, color=WHITE),
             label(r"blue: \ direct, \ the rate itself", font_size=19, color=DIRECT),
             label(r"gold: \ indirect, \ through incomes", font_size=19, color=INDIRECT),
-            label(rf"first quarter: \ {100 * row['share_impact']:.0f}\% direct \\ first year: \ "
+            flush(rf"first quarter: \ {100 * row['share_impact']:.0f}\% direct \\ first year: \ "
                   rf"{100 * row['share_year']:.0f}\% direct", font_size=19, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.35)
         tag = island_tag(rf"the Island's HANK: \ liquid wealth {Hk['island']:.0f} quarters of output \ (computed)",
@@ -123,8 +123,8 @@ class Hank(VoiceoverScene):
         side = VGroup(
             label(r"blue: \ direct, \ with its share", font_size=18, color=DIRECT),
             label(r"gold: \ indirect", font_size=18, color=INDIRECT),
-            label(r"the totals barely change; \\ what changes is why", font_size=20, color=E.ACCENT),
-            label(r"the less liquid wealth, \\ the more of it comes \\ through incomes", font_size=19, color=WHITE),
+            flush(r"the totals barely change; \\ what changes is why", font_size=20, color=E.ACCENT),
+            flush(r"the less liquid wealth, \\ the more of it comes \\ through incomes", font_size=19, color=WHITE),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.35)
         with self.voiceover(
             "Now compare economies. <bookmark mark='a'/> A representative household, with the same rate cut: "
@@ -166,12 +166,12 @@ class Hank(VoiceoverScene):
         blab = label(r"the evidence: \ 10 to 40\% \ (nondurables)", font_size=16, color=DATA).next_to(
             ax.ax.c2p(4, 0.4), DL, buff=0.08)
         side = VGroup(
-            label(r"US households hold a few years \\ of income in wealth, \\ but most of it in houses \\ and "
+            flush(r"US households hold a few years \\ of income in wealth, \\ but most of it in houses \\ and "
                   r"pensions", font_size=18, color=WHITE),
-            label(rf"with all of it liquid \ (16 quarters): \\ they spend {100 * rows[-1]['mpc']:.0f}\% of a "
+            flush(rf"with all of it liquid \ (16 quarters): \\ they spend {100 * rows[-1]['mpc']:.0f}\% of a "
                   r"windfall", font_size=18, color=RICH),
-            label(rf"with only the liquid part \ (1): \\ {100 * rows[0]['mpc']:.0f}\%", font_size=18, color=POOR),
-            label(r"one asset cannot match both: \\ two assets, \ one liquid and one \\ not: \ the wealthy "
+            flush(rf"with only the liquid part \ (1): \\ {100 * rows[0]['mpc']:.0f}\%", font_size=18, color=POOR),
+            flush(r"one asset cannot match both: \\ two assets, \ one liquid and one \\ not: \ the wealthy "
                   r"hand-to-mouth", font_size=19, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.3)
         tag = published_tag(r"Kaplan and Violante, \ Econometrica (2014); \ the mpc\_windfall dial", corner=DR,

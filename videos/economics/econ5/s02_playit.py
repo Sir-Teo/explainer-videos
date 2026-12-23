@@ -32,12 +32,12 @@ class PlayIt(VoiceoverScene):
         A, B = L[0]
         ln = budget_line(ax, A, B)
         dots = VGroup(*[Dot(a.c2p(x, B - B / A * x), radius=0.08, color=WHITE) for x in (1.0, 3.0, 5.0)])
-        lab = VGroup(label(rf"\${INCOME:.0f}: \ {A:g} fish, \ or {B:g} coconuts, \\ or any mix on the line",
+        lab = VGroup(flush(rf"\${INCOME:.0f}: \ {A:g} fish, \ or {B:g} coconuts, \\ or any mix on the line",
                            font_size=24, color=BUDGET),
                      label(rf"fish \${INCOME / A:.0f} each, \ coconuts \${INCOME / B:.0f} each", font_size=22,
                            color=GREY_A),
-                     label(r"you write down how many fish; \\ the rest of the money buys coconuts", font_size=24),
-                     label(r"there is no right answer: \\ only answers that fit together, or don't", font_size=24,
+                     flush(r"you write down how many fish; \\ the rest of the money buys coconuts", font_size=24),
+                     flush(r"there is no right answer: \\ only answers that fit together, or don't", font_size=24,
                            color=E.ACCENT)).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.6)
         lab.shift(DOWN * 0.4)
         tag = island_tag(r"the Island market: fish and coconuts", corner=DR, font_size=15)
@@ -72,9 +72,9 @@ class PlayIt(VoiceoverScene):
         cells.arrange_in_grid(rows=3, cols=4, buff=(0.45, 0.35))
         cells.move_to(stage.box.get_center() + LEFT * 2.0 + DOWN * 0.15)
         side = VGroup(label(r"eleven trips, \ \$60 each", font_size=26, color=E.ACCENT),
-                      label(r"the numbers at the ends: \\ the most fish (across), \\ or the most coconuts (up)",
+                      flush(r"the numbers at the ends: \\ the most fish (across), \\ or the most coconuts (up)",
                             font_size=20, color=GREY_A),
-                      label(r"how many fish \\ on each line?", font_size=28)).arrange(DOWN, aligned_edge=LEFT,
+                      flush(r"how many fish \\ on each line?", font_size=28)).arrange(DOWN, aligned_edge=LEFT,
                                                                                      buff=0.35)
         side.move_to(stage.box.get_center() + RIGHT * 4.6 + UP * 1.0)
         ring = countdown().next_to(side, DOWN, buff=0.45)

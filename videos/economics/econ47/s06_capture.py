@@ -65,10 +65,10 @@ class Capture(VoiceoverScene):
         names = VGroup(*[label(nm, font_size=15, color=WHITE).next_to(ax.ax.c2p(0.5 + i, -1.0), DOWN, buff=0.1)
                          for i, nm in enumerate(GROUPS)])
         side = VGroup(
-            label(r"grey: \ chapter four's \\ voters alone", font_size=18, color=GREY_B),
-            label(r"the rich organize: \\ their contributions \\ buy campaign ads, \\ and ads buy votes", font_size=18,
+            flush(r"grey: \ chapter four's \\ voters alone", font_size=18, color=GREY_B),
+            flush(r"the rich organize: \\ their contributions \\ buy campaign ads, \\ and ads buy votes", font_size=18,
                   color=LOBBY),
-            label(r"the rich pay far less; \\ the others get less", font_size=18, color=E.ACCENT),
+            flush(r"the rich pay far less; \\ the others get less", font_size=18, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.35)
         tag = island_tag(corner=DR, font_size=14)
         with self.voiceover(

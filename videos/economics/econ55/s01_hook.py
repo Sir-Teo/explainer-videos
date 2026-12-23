@@ -28,11 +28,11 @@ class Hook(VoiceoverScene):
         head = label(rf"American data, \ {P['first'][:4]}--{P['last'][:4]}: \ the Federal Reserve raises its rate one "
                      r"point", font_size=24, color=E.ACCENT).to_edge(UP, buff=0.45)
         side = VGroup(
-            label(r"a vector autoregression: \\ production, \ prices, \\ the funds rate, \ 12 months of lags",
+            flush(r"a vector autoregression: \\ production, \ prices, \\ the funds rate, \ 12 months of lags",
                   font_size=18, color=GREY_A),
-            label(rf"orange: \ prices rise, \\ for {P['months_above_zero']} months", font_size=19, color=INFL),
-            label(r"the bank raised rates \\ when it saw inflation coming", font_size=19, color=E.ACCENT),
-            label(r"green: \ add commodity prices, \\ a sign of what the bank saw", font_size=19, color=THEORY),
+            flush(rf"orange: \ prices rise, \\ for {P['months_above_zero']} months", font_size=19, color=INFL),
+            flush(r"the bank raised rates \\ when it saw inflation coming", font_size=19, color=E.ACCENT),
+            flush(r"green: \ add commodity prices, \\ a sign of what the bank saw", font_size=19, color=THEORY),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.35)
         tag = data_tag(r"FRED: \ industrial production, \ CPI, \ funds rate, \ PPI all commodities; \ this film's VARs",
                        corner=DR, font_size=12)

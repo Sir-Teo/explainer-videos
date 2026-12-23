@@ -60,10 +60,10 @@ class Agency(VoiceoverScene):
         side = VGroup(
             label(r"rents of up to 1 a term", font_size=18, color=WHITE),
             labs.arrange(DOWN, aligned_edge=LEFT, buff=0.15),
-            label(r"pay politicians more, \\ or make them value \\ the future, \ and the \\ tolerated rents fall",
+            flush(r"pay politicians more, \\ or make them value \\ the future, \ and the \\ tolerated rents fall",
                   font_size=18,
                   color=E.ACCENT),
-            label(r"Part 14's efficiency wage, \\ for the state", font_size=18, color=GREY_A),
+            flush(r"Part 14's efficiency wage, \\ for the state", font_size=18, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.35)
         tag = island_tag(corner=DR, font_size=14)
         with self.voiceover(
@@ -100,12 +100,12 @@ class Agency(VoiceoverScene):
             bars.add(VGroup(r, label(nm, font_size=15, color=WHITE).next_to(r, DOWN, buff=0.1),
                             label(rf"{100 * v:.1f}\%", font_size=17, color=WHITE).next_to(r, UP, buff=0.06)))
         side = VGroup(
-            label(rf"the Island: \ {TRUTH['mayors']['n']:,} towns, \\ mayors who differ \\ in what office is worth \\ "
+            flush(rf"the Island: \ {TRUTH['mayors']['n']:,} towns, \\ mayors who differ \\ in what office is worth \\ "
                   r"and in honesty".replace(",", "{,}"), font_size=18, color=WHITE),
-            label(rf"first-term mayors take \\ {100 * M['fewer']:.0f}\% less", font_size=19, color=AUDIT),
-            label(rf"Brazil's random audits: \\ mayors who could run \\ again took {T['fewer']}\% less", font_size=19,
+            flush(rf"first-term mayors take \\ {100 * M['fewer']:.0f}\% less", font_size=19, color=AUDIT),
+            flush(rf"Brazil's random audits: \\ mayors who could run \\ again took {T['fewer']}\% less", font_size=19,
                   color=E.ACCENT),
-            label(r"a 2025 replication: \\ smaller, \ and near zero \\ in later terms", font_size=17, color=HOLD),
+            flush(r"a 2025 replication: \\ smaller, \ and near zero \\ in later terms", font_size=17, color=HOLD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.45)
         tag = island_tag(corner=DR, font_size=14)
         with self.voiceover(

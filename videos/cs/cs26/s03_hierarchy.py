@@ -26,10 +26,10 @@ class Hierarchy(WatchScene):
         prog.next_to(thm, DOWN, buff=0.45).to_edge(LEFT, buff=0.7)
         frame = SurroundingRectangle(prog, color=LAM, buff=0.2, corner_radius=0.08)
         lines = VGroup(
-            label('constructible $f,g\\ge n$; \\\\ deterministic multitape model; \\\\ clock fits $g$ after overhead', font_size=21, color=WHITE),
-            label('suppose a decider uses $O(f(n))$ time \\\\ choose an arbitrarily long padded description', font_size=21, color=DATA),
-            label('past its constants and finite exceptions, \\\\ the simulation completes and reverses the answer', font_size=21, color=NO),
-            label('contradiction: the diagonal language \\\\ lies in TIME$(g)$ and outside TIME$(f)$', font_size=21, color=YES),
+            flush('constructible $f,g\\ge n$; \\\\ deterministic multitape model; \\\\ clock fits $g$ after overhead', font_size=21, color=WHITE),
+            flush('suppose a decider uses $O(f(n))$ time \\\\ choose an arbitrarily long padded description', font_size=21, color=DATA),
+            flush('past its constants and finite exceptions, \\\\ the simulation completes and reverses the answer', font_size=21, color=NO),
+            flush('contradiction: the diagonal language \\\\ lies in TIME$(g)$ and outside TIME$(f)$', font_size=21, color=YES),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.25).next_to(frame, RIGHT, buff=0.6)
         if lines.get_right()[0] > 6.9:
             lines.width = 6.9 - lines.get_left()[0]
@@ -69,9 +69,9 @@ class Hierarchy(WatchScene):
                   r"\mathrm{PSPACE} \subseteq \mathrm{EXP}$", font_size=24, color=WHITE),
             label(r"known to be \textbf{different}: \ P $\ne$ EXP, \ NL $\ne$ PSPACE, \ PSPACE $\ne$ EXPSPACE",
                   font_size=21, color=YES),
-            label(r"so at least one $\subseteq$ in each pair is strict, \\ but nobody knows \textbf{which}",
+            flush(r"so at least one $\subseteq$ in each pair is strict, \\ but nobody knows \textbf{which}",
                   font_size=21, color=NO),
-            label('with read-only input and $s\\ge\\log n$: \\\\ space $s$ gives $2^{O(s)}$ configurations', font_size=21, color=GREY_A),
+            flush('with read-only input and $s\\ge\\log n$: \\\\ space $s$ gives $2^{O(s)}$ configurations', font_size=21, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.4)
         if notes.width > 6.3:
             notes.width = 6.3
@@ -110,13 +110,13 @@ class Hierarchy(WatchScene):
         tab.next_to(frame, DOWN, buff=0.4).to_edge(LEFT, buff=0.9)
         notes = VGroup(
             label(r"\textbf{depth}: \ $t$ halves each level, \ so $\log_2 t$ levels", font_size=21, color=YES),
-            label('each theoretical frame: $O(s)$ bits; \\\\ displayed three-slot count excludes graph/Python storage', font_size=21, color=DATA),
-            label(r"a nondeterministic machine in space $s$ has $2^{O(s)}$ configurations: \\ $t = 2^{O(s)}$, \ so "
+            flush('each theoretical frame: $O(s)$ bits; \\\\ displayed three-slot count excludes graph/Python storage', font_size=21, color=DATA),
+            flush(r"a nondeterministic machine in space $s$ has $2^{O(s)}$ configurations: \\ $t = 2^{O(s)}$, \ so "
                   r"space $O(s) \cdot O(s) = O(s^2)$", font_size=21, color=HEAD),
-            label(rf"the time explodes \ ({words(s['rows'][-1]['calls'])} calls for {s['rows'][-1]['n']} nodes); \\ space "
+            flush(rf"the time explodes \ ({words(s['rows'][-1]['calls'])} calls for {s['rows'][-1]['n']} nodes); \\ space "
                   r"is what we saved", font_size=21,
                   color=NO),
-            label(r"so $\mathrm{PSPACE} = \mathrm{NPSPACE}$: \\ for space, \ guessing is free", font_size=23,
+            flush(r"so $\mathrm{PSPACE} = \mathrm{NPSPACE}$: \\ for space, \ guessing is free", font_size=23,
                   color=YES),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.25).next_to(tab, RIGHT, buff=0.7).align_to(tab, UP)
         if notes.get_right()[0] > 6.9:

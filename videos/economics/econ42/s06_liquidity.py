@@ -76,10 +76,10 @@ class Liquidity(VoiceoverScene):
         star = VGroup(vline(ax, B["bstar"], 0, 1.0, GAIN), dot(ax, B["bstar"], S["share"], GAIN, 0.09))
         ch = seg(ax, 0, 0.6, 0.6, 0.6, DATA, 2.0, dashed=True)
         side = VGroup(
-            label(r"low benefits: \ losing a job \\ means a deep fall, \\ so cash matters most", font_size=18,
+            flush(r"low benefits: \ losing a job \\ means a deep fall, \\ so cash matters most", font_size=18,
                   color=LIQ),
-            label(rf"at the Island's best \\ benefit: \ {100 * S['share']:.0f}\%", font_size=19, color=GAIN),
-            label(r"gold: \ Chetty's 60\% \\ for the United States", font_size=19, color=DATA),
+            flush(rf"at the Island's best \\ benefit: \ {100 * S['share']:.0f}\%", font_size=19, color=GAIN),
+            flush(r"gold: \ Chetty's 60\% \\ for the United States", font_size=19, color=DATA),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.35)
         tag = island_tag(corner=DR, font_size=14)
         with self.voiceover(

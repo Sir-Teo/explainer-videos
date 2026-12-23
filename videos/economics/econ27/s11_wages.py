@@ -78,13 +78,13 @@ class Wages(VoiceoverScene):
         want = bars(W["hist_want"], SPEND, 0.55)
         got = bars(W["hist_got"], RATE, 0.85)
         side = VGroup(
-            label(rf"the changes firms would make: \\ {100 * W['share_cut_wanted']:.0f}\% of workers due a cut",
+            flush(rf"the changes firms would make: \\ {100 * W['share_cut_wanted']:.0f}\% of workers due a cut",
                   font_size=20, color=SPEND),
-            label(rf"if four in five cuts are not made: \\ {100 * W['share_zero']:.0f}\% get exactly zero; \\ only "
+            flush(rf"if four in five cuts are not made: \\ {100 * W['share_zero']:.0f}\% get exactly zero; \\ only "
                   rf"{100 * W['share_cut']:.0f}\% are cut", font_size=20, color=RATE),
-            label(r"real pay data show the same spike at zero: \\ Card and Hyslop (1997); \\ Dickens et al.\ (2007)",
+            flush(r"real pay data show the same spike at zero: \\ Card and Hyslop (1997); \\ Dickens et al.\ (2007)",
                   font_size=19, color=GREY_A),
-            label(r"wages cannot fall to clear the market: \\ employment must", font_size=20, color=E.ACCENT),
+            flush(r"wages cannot fall to clear the market: \\ employment must", font_size=20, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.42).to_edge(RIGHT, buff=0.3)
         tag = island_tag(corner=DR, font_size=14)
         with self.voiceover(

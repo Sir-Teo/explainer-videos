@@ -170,15 +170,15 @@ class Replacement(WatchScene):
         tab.next_to(head, DOWN, buff=0.4).to_edge(LEFT, buff=1.0)
         tab.cells[4][1].set_color(NO)
         notes = VGroup(
-            label(r"\textbf{LRU}: \ evict the page used least recently: \\ the past as a guess at the future", font_size=21,
+            flush(r"\textbf{LRU}: \ evict the page used least recently: \\ the past as a guess at the future", font_size=21,
                   color=WHITE),
-            label(r"the \textbf{inclusion property}: \ the pages LRU holds \\ with $k$ frames are always among those "
+            flush(r"the \textbf{inclusion property}: \ the pages LRU holds \\ with $k$ frames are always among those "
                   r"it \\ holds with $k + 1$", font_size=21, color=YES),
-            label(r"proof: \ both hold the $k$ (or $k+1$) most recently \\ used pages, \ and the $k$ most recent are among "
+            flush(r"proof: \ both hold the $k$ (or $k+1$) most recently \\ used pages, \ and the $k$ most recent are among "
                   r"\\ the $k+1$ most recent", font_size=21, color=GREY_A),
-            label(r"so a hit with $k$ frames is a hit with $k+1$: \\ no anomaly, \ ever; \ OPT has the property too",
+            flush(r"so a hit with $k$ frames is a hit with $k+1$: \\ no anomaly, \ ever; \ OPT has the property too",
                   font_size=21, color=YES),
-            label(rf"checked: \ {d['lru_anomalies']} anomalies for LRU \\ in 5{{,}}000 random strings", font_size=21,
+            flush(rf"checked: \ {d['lru_anomalies']} anomalies for LRU \\ in 5{{,}}000 random strings", font_size=21,
                   color=GREY_A),
         ).arrange(DOWN, buff=0.22, aligned_edge=LEFT).next_to(tab, RIGHT, buff=0.6).align_to(tab, UP)
         with self.voiceover(
@@ -290,10 +290,10 @@ class Replacement(WatchScene):
             head, DOWN, buff=0.35).shift(RIGHT * 2.0)
         notes = VGroup(
             label(r"each frame has the hardware's \textbf{accessed} bit", font_size=20, color=WHITE),
-            label(r"on a fault, \ the hand sweeps: \ a set bit is cleared \\ (a second chance), \ the first clear "
+            flush(r"on a fault, \ the hand sweeps: \ a set bit is cleared \\ (a second chance), \ the first clear "
                   r"frame is evicted", font_size=20, color=HEAD),
             label(r"no list to reorder on every access: \ only on faults", font_size=20, color=YES),
-            label(r"Linux keeps active and inactive lists in this spirit; \\ \textbf{2Q}, \ \textbf{ARC} \ (2003) "
+            flush(r"Linux keeps active and inactive lists in this spirit; \\ \textbf{2Q}, \ \textbf{ARC} \ (2003) "
                   r"\ and \textbf{LIRS} \ (2002) \\ also resist scans, \ as the next chapter shows", font_size=20,
                   color=GREY_A),
         ).arrange(DOWN, buff=0.25, aligned_edge=LEFT).move_to([3.0, -0.6, 0])

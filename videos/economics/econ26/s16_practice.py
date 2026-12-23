@@ -26,12 +26,12 @@ class Practice(VoiceoverScene):
         ten = path(ax, r["ten"]["t"], r["ten"]["v"], color=BOND, width=3, smooth=False)
         ff = path(ax, r["ff"]["t"], r["ff"]["v"], color=RATE, width=3, smooth=False)
         side = VGroup(
-            label(r"the Fed's 2022 severely \\ adverse scenario: \\ the 10-year yield falls \\ to "
+            flush(r"the Fed's 2022 severely \\ adverse scenario: \\ the 10-year yield falls \\ to "
                   rf"{r['trough']:.2f}\%; \ short rates near zero; \\ unemployment {r['unemployment_peak']:.0f}\%",
                   font_size=18, color=GREY_B),
-            label(rf"what happened: \ the 10-year \\ {r['ten_2022_01']:.2f}\% to {r['ten_2022_10']:.2f}\% \\ by "
+            flush(rf"what happened: \ the 10-year \\ {r['ten_2022_01']:.2f}\% to {r['ten_2022_10']:.2f}\% \\ by "
                   r"October 2022", font_size=19, color=BOND),
-            label(rf"the federal funds rate: \\ {r['ff_2022_01']:.2f}\% to {r['ff_2022_12']:.1f}\% \\ in a year",
+            flush(rf"the federal funds rate: \\ {r['ff_2022_01']:.2f}\% to {r['ff_2022_12']:.1f}\% \\ in a year",
                   font_size=19, color=RATE),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.42).to_edge(RIGHT, buff=0.3)
         tag = data_tag(r"Federal Reserve, \ 2022 Stress Test Scenarios; \ FRED: \ the federal funds rate and the "
@@ -86,12 +86,12 @@ class Practice(VoiceoverScene):
         cd = path(ax, b["t"], b["cd"], color=BOND, width=3, smooth=False, xr=(2022, 2024.1))
         sv = path(ax, b["t"], b["sav"], color=DEPOSIT, width=4, smooth=False, xr=(2022, 2024.1))
         side = VGroup(
-            label(rf"federal funds: \\ {b['ff_from']:.2f}\% to {b['ff_to']:.2f}\%", font_size=19, color=RATE),
-            label(rf"12-month CDs: \\ {b['cd_from']:.2f}\% to {b['cd_to']:.2f}\%: \ beta {b['beta_cd']:.2f}",
+            flush(rf"federal funds: \\ {b['ff_from']:.2f}\% to {b['ff_to']:.2f}\%", font_size=19, color=RATE),
+            flush(rf"12-month CDs: \\ {b['cd_from']:.2f}\% to {b['cd_to']:.2f}\%: \ beta {b['beta_cd']:.2f}",
                   font_size=19, color=BOND),
-            label(rf"savings: \\ {b['sav_from']:.2f}\% to {b['sav_to']:.2f}\%: \ beta {b['beta_savings']:.2f}",
+            flush(rf"savings: \\ {b['sav_from']:.2f}\% to {b['sav_to']:.2f}\%: \ beta {b['beta_savings']:.2f}",
                   font_size=19, color=DEPOSIT),
-            label(r"the gap is the bank's income \\ from its depositors: \\ the deposit franchise", font_size=19,
+            flush(r"the gap is the bank's income \\ from its depositors: \\ the deposit franchise", font_size=19,
                   color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).to_edge(RIGHT, buff=0.3)
         tag = data_tag(r"FDIC national deposit rates; \ the federal funds rate; \ via FRED, \ monthly", corner=DR,

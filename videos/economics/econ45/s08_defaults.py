@@ -56,11 +56,11 @@ class Defaults(VoiceoverScene):
             lines[key] = DashedVMobject(ln, num_dashes=50) if dash else ln
         a12, o12 = N["auto_naif"]["participation"][11], N["opt_in_naif"]["participation"][11]
         side = VGroup(
-            label(r"solid: \ enrolled unless \\ they opt out; \\ dashed: \ sign up to join", font_size=18, color=WHITE),
-            label(r"grey: \ Part 5's workers: \\ the default does \\ not matter", font_size=18, color=TC),
-            label(rf"pink: \ present-biased \\ naifs: \ {100 * o12:.0f}\% against \\ {100 * a12:.0f}\% after a year",
+            flush(r"solid: \ enrolled unless \\ they opt out; \\ dashed: \ sign up to join", font_size=18, color=WHITE),
+            flush(r"grey: \ Part 5's workers: \\ the default does \\ not matter", font_size=18, color=TC),
+            flush(rf"pink: \ present-biased \\ naifs: \ {100 * o12:.0f}\% against \\ {100 * a12:.0f}\% after a year",
                   font_size=18, color=NAIF),
-            label(rf"{100 * N['auto_naif']['at_default'][-1]:.0f}\% still at the default \\ rate after three years",
+            flush(rf"{100 * N['auto_naif']['at_default'][-1]:.0f}\% still at the default \\ rate after three years",
                   font_size=18, color=HOLD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.33).to_edge(RIGHT, buff=0.35)
         tag = island_tag(corner=DR, font_size=14)
@@ -123,13 +123,13 @@ class Defaults(VoiceoverScene):
         ln = path(ax, range(len(path_)), path_, GAIN, 3.2, smooth=False)
         pts = VGroup(*[dot(ax, i, v, GAIN, 0.08) for i, v in enumerate(path_)])
         side = VGroup(
-            label(r"Save More Tomorrow: \\ commit now to save \\ part of each future rise", font_size=19,
+            flush(r"Save More Tomorrow: \\ commit now to save \\ part of each future rise", font_size=19,
                   color=WHITE),
-            label(r"the cost comes later \\ (present bias spares it) \\ and is never a cut in \\ take-home pay "
+            flush(r"the cost comes later \\ (present bias spares it) \\ and is never a cut in \\ take-home pay "
                   r"(no loss)", font_size=17, color=GREY_A),
-            label(rf"Island: \ {100 * S['join_now']:.0f}\% would save \\ more now; \ "
+            flush(rf"Island: \ {100 * S['join_now']:.0f}\% would save \\ more now; \ "
                   rf"{100 * S['join_later']:.0f}\% sign up \\ for later", font_size=18, color=NUDGE),
-            label(r"Thaler and Benartzi: \\ 3.5\% to 13.6\% \\ in 40 months", font_size=18, color=E.ACCENT),
+            flush(r"Thaler and Benartzi: \\ 3.5\% to 13.6\% \\ in 40 months", font_size=18, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.33).to_edge(RIGHT, buff=0.35)
         tag = published_tag(tables.DEFAULTS_45.tag + r"; \ the Island", corner=DR, font_size=11)
         with self.voiceover(

@@ -28,15 +28,15 @@ class Fixes(VoiceoverScene):
                  bar(1.5, w["cost_good"], SIGNAL, r"a guarantee's cost \\ to a good seller"),
                  bar(2.4, w["cost_bad"], LEMON, r"its cost to \\ a bad seller"))
         side = VGroup(
-            label(rf"good boats worth \${w['good']:.0f}, \ bad ones \${w['bad']:.0f}, \\ half of each: \ unseen, \ "
+            flush(rf"good boats worth \${w['good']:.0f}, \ bad ones \${w['bad']:.0f}, \\ half of each: \ unseen, \ "
                   rf"every boat sells for \${w['pooled_price']:.0f}", font_size=21),
-            label(rf"a guarantee: \ the seller pays the \${w['fix']:.0f} repair \\ if the boat breaks within a season",
+            flush(rf"a guarantee: \ the seller pays the \${w['fix']:.0f} repair \\ if the boat breaks within a season",
                   font_size=21, color=SIGNAL),
-            label(rf"a good boat breaks one time in {1 / w['break_good']:.0f}: \\ the promise costs its seller "
+            flush(rf"a good boat breaks one time in {1 / w['break_good']:.0f}: \\ the promise costs its seller "
                   rf"\${w['cost_good']:.0f}", font_size=21, color=GOOD),
-            label(rf"a bad boat breaks {100 * w['break_bad']:.0f}\% of the time: \\ \${w['cost_bad']:.0f}, \ more than "
+            flush(rf"a bad boat breaks {100 * w['break_bad']:.0f}\% of the time: \\ \${w['cost_bad']:.0f}, \ more than "
                   rf"the \${w['good'] - w['bad']:.0f} it would gain", font_size=21, color=LEMON),
-            label(r"only good sellers offer it, \ so buyers believe it: \\ a promise that is cheap only if it's true",
+            flush(r"only good sellers offer it, \ so buyers believe it: \\ a promise that is cheap only if it's true",
                   font_size=22, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.35)
         tag = agora_tag(corner=DR, font_size=15)

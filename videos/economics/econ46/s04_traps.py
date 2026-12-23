@@ -25,10 +25,10 @@ class Traps(VoiceoverScene):
         hi = path(ax, k[sel], np.array(T["f_high"])[sel], ESCAPE, 3.0, yr=(0, 25))
         sw = vline(ax, T["switch"], 0, 25, GREY_B)
         side = VGroup(
-            label(r"a hoe and a plot: \\ $f = \sqrt{k}$", font_size=19, color=FARM),
-            label(r"a cow, \ a cart, \ a shop: \\ $f = 4\sqrt{k} - 11$", font_size=19, color=ESCAPE),
-            label(r"the 11 is a fixed cost: \\ worth paying only \\ with enough capital", font_size=19, color=GREY_A),
-            label(rf"they cross at \\ $k$ = {T['switch']:.1f}", font_size=19, color=WHITE),
+            flush(r"a hoe and a plot: \\ $f = \sqrt{k}$", font_size=19, color=FARM),
+            flush(r"a cow, \ a cart, \ a shop: \\ $f = 4\sqrt{k} - 11$", font_size=19, color=ESCAPE),
+            flush(r"the 11 is a fixed cost: \\ worth paying only \\ with enough capital", font_size=19, color=GREY_A),
+            flush(rf"they cross at \\ $k$ = {T['switch']:.1f}", font_size=19, color=WHITE),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.35)
         tag = island_tag(corner=DR, font_size=14)
         with self.voiceover(

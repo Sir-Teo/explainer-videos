@@ -44,11 +44,11 @@ class Convergence(VoiceoverScene):
         line = fit_line(ax, d["ly0"], d["growth"])
         ab = d["absolute"]
         side = VGroup(
-            label(rf"{d['n']} countries \\ of a million people or more", font_size=20, color=GREY_A),
-            label(rf"slope: \ ${ab['slope']:+.4f}$ \\ (s.e. {ab['se']:.4f})".replace("+", "{+}"), font_size=21,
+            flush(rf"{d['n']} countries \\ of a million people or more", font_size=20, color=GREY_A),
+            flush(rf"slope: \ ${ab['slope']:+.4f}$ \\ (s.e. {ab['se']:.4f})".replace("+", "{+}"), font_size=21,
                   color=E.ACCENT),
-            label(r"poorer countries \\ did \emph{not} grow faster", font_size=22, color=HOLD),
-            label(r"Pritchett, \ 1997: \\ ``Divergence, big time''", font_size=20, color=GREY_A),
+            flush(r"poorer countries \\ did \emph{not} grow faster", font_size=22, color=HOLD),
+            flush(r"Pritchett, \ 1997: \\ ``Divergence, big time''", font_size=20, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.35)
         src = data_tag(r"Penn World Table 11.0 \ (rgdpna, pop)", corner=DR, font_size=12)
         with self.voiceover(

@@ -156,9 +156,9 @@ class Pigeonhole(WatchScene):
                                 max_tip_length_to_length_ratio=0.08) for k in range(7)])
         left_over = Arrow(L[7].get_right(), R[6].get_left(), buff=0.15, stroke_width=3, color=NO,
                           max_tip_length_to_length_ratio=0.08)
-        txt = VGroup(label(r"two inputs would share an output, \\ and could not both be recovered", font_size=26,
+        txt = VGroup(flush(r"two inputs would share an output, \\ and could not both be recovered", font_size=26,
                            color=NO),
-                     label(r"so a lossless compressor \\ that shrinks some inputs \\ must lengthen others", font_size=26,
+                     flush(r"so a lossless compressor \\ that shrinks some inputs \\ must lengthen others", font_size=26,
                            color=YES),
                      note(r"\textit{AI, Built}, Part 1: \ compression is prediction", font_size=22)).arrange(
             DOWN, aligned_edge=LEFT, buff=0.4).move_to(RIGHT * 4.6 + DOWN * 0.2)

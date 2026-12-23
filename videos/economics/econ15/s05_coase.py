@@ -45,9 +45,9 @@ class Coase(VoiceoverScene):
             label(r"the rancher's values are Agora's: \ Coase gives none", font_size=18, color=GREY_B),
         ).arrange(DOWN, buff=0.12).next_to(rows, DOWN, buff=0.4)
         side = VGroup(
-            label(r"left alone, \\ the rancher keeps 3", font_size=21, color=CATTLE),
-            label(r"the third steer is worth \$1.50 \\ and eats \$3 of corn", font_size=21, color=SOCIAL),
-            label(r"the best herd \\ for the two together: \ 2", font_size=22, color=E.ACCENT),
+            flush(r"left alone, \\ the rancher keeps 3", font_size=21, color=CATTLE),
+            flush(r"the third steer is worth \$1.50 \\ and eats \$3 of corn", font_size=21, color=SOCIAL),
+            flush(r"the best herd \\ for the two together: \ 2", font_size=22, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.3).shift(DOWN * 0.3)
         tag = published_tag(r"Coase, JLE 3 (1960), p.\ 3", corner=DR, font_size=13)
         with self.voiceover(

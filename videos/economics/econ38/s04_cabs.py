@@ -21,9 +21,9 @@ class Cabs(VoiceoverScene):
         target = path(ax, ws, 300 / ws, LOSS, 3.4, yr=(4, 14))
         opt = path(ax, ws, 6 + 0.12 * (ws - 10), WAGE, 3.4, yr=(4, 14))
         side = VGroup(
-            label(r"red: \ a daily target, \ \$300: \\ quit when you reach it, \\ so a busy day is short", font_size=18,
+            flush(r"red: \ a daily target, \ \$300: \\ quit when you reach it, \\ so a busy day is short", font_size=18,
                   color=LOSS),
-            label(r"green: \ the standard model: \\ work longer when \\ each hour pays more", font_size=18,
+            flush(r"green: \ the standard model: \\ work longer when \\ each hour pays more", font_size=18,
                   color=WAGE),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.45).to_edge(RIGHT, buff=0.4)
         tag = published_tag(r"Camerer et al.\ (1997); \ the standard model", corner=DR, font_size=12)

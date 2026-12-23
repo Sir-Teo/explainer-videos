@@ -79,13 +79,13 @@ class Leontief(VoiceoverScene):
                        if -3.5 <= x <= 5 and -3.5 <= y <= 5])
         side = VGroup(
             label(rf"{L['n_countries']} countries, \ {L['n_factors']} factors, \ 1983", font_size=19, color=WHITE),
-            label(r"the theory: \ every point \\ on the dashed line", font_size=19, color=GREY_B),
-            label(rf"right sign: \ {100 * L['sign_test']:.0f}\% \\ (a coin would get 50\%)", font_size=19,
+            flush(r"the theory: \ every point \\ on the dashed line", font_size=19, color=GREY_B),
+            flush(rf"right sign: \ {100 * L['sign_test']:.0f}\% \\ (a coin would get 50\%)", font_size=19,
                   color=TARIFF),
-            label(rf"measured variance: \\ {L['variance_ratio']:.3f} of predicted \\ "
+            flush(rf"measured variance: \\ {L['variance_ratio']:.3f} of predicted \\ "
                   rf"(Trefler: {L['paper_variance']:.3f})",
                   font_size=19, color=CAPITAL),
-            label(r"the missing trade: \\ fixed by productivity \\ differences and home bias", font_size=18,
+            flush(r"the missing trade: \\ fixed by productivity \\ differences and home bias", font_size=18,
                   color=GAIN),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.4)
         tag = data_tag(r"Trefler, \ \emph{AER} 85(5) (1995): \ his data, \ this film's computation", corner=DR,

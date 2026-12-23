@@ -74,8 +74,8 @@ class QE(VoiceoverScene):
                              label(name, font_size=15, color=PRICE).next_to(ax.ax.c2p(x, y), UL, buff=0.06)))
         side = VGroup(
             label(rf"August 2008: \ \${Q['pre']:.1f} trillion", font_size=18, color=CB),
-            label(r"three rounds of purchases, \\ 2008--14; \ a pause; \ runoff", font_size=18, color=PRICE),
-            label(rf"2020: \ the largest round; \\ peak \${Q['peak']:.1f} trillion, \ {Q['peak_date'][:4]}",
+            flush(r"three rounds of purchases, \\ 2008--14; \ a pause; \ runoff", font_size=18, color=PRICE),
+            flush(rf"2020: \ the largest round; \\ peak \${Q['peak']:.1f} trillion, \ {Q['peak_date'][:4]}",
                   font_size=18, color=PRICE),
             label(rf"now \${Q['last']:.1f} trillion", font_size=18, color=CB),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.34).to_edge(RIGHT, buff=0.3)
@@ -119,13 +119,13 @@ class QE(VoiceoverScene):
             names.add(label(rf"{int(d[8:])} {mon} \\ {d[:4]}", font_size=13, color=GREY_B).next_to(
                 ax.ax.c2p(k + 1, 0), UP if b < 0 else DOWN, buff=0.1))
         side = VGroup(
-            label(r"the eight days Gagnon, \ Raskin, \\ Remache and Sack chose: \\ news about purchases", font_size=17,
+            flush(r"the eight days Gagnon, \ Raskin, \\ Remache and Sack chose: \\ news about purchases", font_size=17,
                   color=GREY_A),
-            label(rf"together: \ {Q['total_bp']:+.0f} basis points \\ (their figure: \ $-91$)", font_size=18,
+            flush(rf"together: \ {Q['total_bp']:+.0f} basis points \\ (their figure: \ $-91$)", font_size=18,
                   color=BOND),
-            label(rf"every other day, \ November 2008 \\ to March 2010: \ {Q['nonevent_bp']:+.0f}", font_size=18,
+            flush(rf"every other day, \ November 2008 \\ to March 2010: \ {Q['nonevent_bp']:+.0f}", font_size=18,
                   color=INFL),
-            label(r"``QE works in practice, \\ but it doesn't work in theory'' \\ --- Bernanke, \ January 2014",
+            flush(r"``QE works in practice, \\ but it doesn't work in theory'' \\ --- Bernanke, \ January 2014",
                   font_size=18, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.3)
         tag = published_tag(r"Gagnon, \ Raskin, \ Remache and Sack, \ \emph{IJCB} 7(1) (2011); \ Bernanke at "

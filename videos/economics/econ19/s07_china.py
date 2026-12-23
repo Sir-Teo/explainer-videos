@@ -59,7 +59,7 @@ class China(VoiceoverScene):
                   .replace(",", "{,}"), font_size=19, color=GREY_A),
             label(rf"1850: \ China {a['CHN']['1850']['gdppc']:,.0f}, \ Britain {a['GBR']['1850']['gdppc']:,.0f}"
                   .replace(",", "{,}"), font_size=19, color=E.ACCENT),
-            label(r"the little divergence: \\ Holland and Britain pass Italy", font_size=19, color=NL),
+            flush(r"the little divergence: \\ Holland and Britain pass Italy", font_size=19, color=NL),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.2)
         rows.move_to(ax.ax.c2p(1010, np.log10(4500)), aligned_edge=UL)
         for r in rows:

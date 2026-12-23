@@ -114,7 +114,7 @@ class KW(VoiceoverScene):
         side = VGroup(
             label(r"only salt is money", font_size=20, color=SALT),
             label(r"salt and fish are money", font_size=20, color=FISH),
-            label(r"neither pattern holds: \\ Ana takes fish \\ only some of the time", font_size=20,
+            flush(r"neither pattern holds: \\ Ana takes fish \\ only some of the time", font_size=20,
                   color=GREY_B),
             label(r"the Island: \ fresh, \ then smoked", font_size=19, color=WHITE),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).to_edge(RIGHT, buff=0.35)

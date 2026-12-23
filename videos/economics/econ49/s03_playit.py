@@ -77,10 +77,10 @@ class PlayIt(VoiceoverScene):
                        for t, c in ((r"now", GREY_B), (r"chance doubled", CHANCE), (r"sentence doubled", FINE))])
         key.arrange(RIGHT, buff=0.5).next_to(ax, UP, buff=0.25)
         side = VGroup(
-            label(r"no mind for risk: \\ only $p \times S$ \\ matters", font_size=17, color=KIND_COLS["risk-neutral"]),
-            label(r"dislikes risk: \\ a long sentence is \\ the worse prospect", font_size=17,
+            flush(r"no mind for risk: \\ only $p \times S$ \\ matters", font_size=17, color=KIND_COLS["risk-neutral"]),
+            flush(r"dislikes risk: \\ a long sentence is \\ the worse prospect", font_size=17,
                   color=KIND_COLS["risk-averse"]),
-            label(r"counts later years \\ for less: \\ the extra years are \\ far away", font_size=17,
+            flush(r"counts later years \\ for less: \\ the extra years are \\ far away", font_size=17,
                   color=KIND_COLS["present-minded"]),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.3)
         pm = O["play"]["present-minded"]

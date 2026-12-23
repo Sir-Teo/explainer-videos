@@ -33,7 +33,7 @@ class Budget(VoiceoverScene):
             MathTex(rf"p_x x + p_y y \le m:\quad {t['px']:.0f}x + {t['py']:.0f}y \le {t['m']:.0f}", font_size=34),
             label(rf"Bo's \${t['m']:.0f}: \ fish \${t['px']:.0f}, \ coconuts \${t['py']:.0f}", font_size=24,
                   color=WHO["bo"]),
-            label(rf"the slope: \ $-p_x/p_y = -{t['px'] / t['py']:.2f}$: \\ the market's rate of exchange",
+            flush(rf"the slope: \ $-p_x/p_y = -{t['px'] / t['py']:.2f}$: \\ the market's rate of exchange",
                   font_size=24, color=BUDGET),
             label(r"cheaper fish: \ the line swings out along the fish axis", font_size=22, color=BUDGET),
             label(r"more money: \ it moves out, parallel", font_size=22, color=GREY_B),
@@ -76,9 +76,9 @@ class Budget(VoiceoverScene):
         rows = VGroup(
             label(rf"best: \ {t['x']:.0f} fish and {t['y']:.0f} coconuts", font_size=26, color=WHITE),
             MathTex(r"\text{MRS} = \frac{p_x}{p_y}", font_size=40, color=E.ACCENT),
-            label(rf"Bo's rate of trade, \ {t['mrs']:.2f} coconuts per fish, \\ equals the market's, \ "
+            flush(rf"Bo's rate of trade, \ {t['mrs']:.2f} coconuts per fish, \\ equals the market's, \ "
                   rf"\${t['px']:.0f}/\${t['py']:.0f}", font_size=23),
-            label(r"if they differed, \ trading along the line \\ would make him better off", font_size=23,
+            flush(r"if they differed, \ trading along the line \\ would make him better off", font_size=23,
                   color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).next_to(uval, DOWN, buff=0.5).align_to(uval, LEFT)
         rows.to_edge(RIGHT, buff=0.45)

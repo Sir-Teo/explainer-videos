@@ -30,10 +30,10 @@ class Present(VoiceoverScene):
         eq = MathTex(r"U_0 = u_0 + \beta \sum_{t \ge 1} \delta^{t} u_t", font_size=38, color=THEORY)
         side = VGroup(
             eq,
-            label(r"grey: \ exponential, \\ $\delta^t$ (Part 7)", font_size=18, color=TC),
-            label(rf"pink: \ $\beta\,\delta^t$, \ with \\ $\beta$ = {beta}: \ everything \\ after today is cut",
+            flush(r"grey: \ exponential, \\ $\delta^t$ (Part 7)", font_size=18, color=TC),
+            flush(rf"pink: \ $\beta\,\delta^t$, \ with \\ $\beta$ = {beta}: \ everything \\ after today is cut",
                   font_size=18, color=NAIF),
-            label(r"the drop is between \\ now and later, \ not \\ between later and later", font_size=18,
+            flush(r"the drop is between \\ now and later, \ not \\ between later and later", font_size=18,
                   color=LOSS),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.33).to_edge(RIGHT, buff=0.35)
         tag = published_tag(tables.PRESENT_BIAS.tag, corner=DR, font_size=11)

@@ -135,9 +135,9 @@ class Definitions(WatchScene):
         cout = Arrow(inner.get_right(), outer.get_right() + RIGHT * 0.9 + DOWN * 0.35, buff=0.05, color=GREY_B,
                      stroke_width=2.5)
         notes = VGroup(
-            label(r"$\mathcal{B}$ simulates the scheme \\ for $\mathcal{A}$, \ using the \\ primitive it is "
+            flush(r"$\mathcal{B}$ simulates the scheme \\ for $\mathcal{A}$, \ using the \\ primitive it is "
                   r"given", font_size=19, color=WHITE),
-            label(r"if $\mathcal{A}$ wins with \\ advantage $\varepsilon$, \ $\mathcal{B}$ wins \\ with "
+            flush(r"if $\mathcal{A}$ wins with \\ advantage $\varepsilon$, \ $\mathcal{B}$ wins \\ with "
                   r"advantage $\ge \varepsilon / q$", font_size=19, color=HEAD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).next_to(outer, RIGHT, buff=1.2)
         lines = VGroup(

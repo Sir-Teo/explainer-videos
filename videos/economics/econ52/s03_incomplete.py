@@ -94,10 +94,10 @@ class Incomplete(VoiceoverScene):
             ax.ax.c2p(0.5, 100 * Hg["rho"]), UL, buff=0.08)
         eq_dot = dot(ax, 0.0, 100 * Hg["r"], E.ACCENT, 0.12)
         side = VGroup(
-            label(r"bonds are lent among households: \\ in total they must sum to zero", font_size=19,
+            flush(r"bonds are lent among households: \\ in total they must sum to zero", font_size=19,
                   color=WHITE),
-            label(rf"the market clears at \\ {100 * Hg['r']:.2f}\%, \ not 5\%", font_size=21, color=E.ACCENT),
-            label(r"as the rate nears 5\%, \\ the demand for bonds explodes", font_size=19, color=MANY),
+            flush(rf"the market clears at \\ {100 * Hg['r']:.2f}\%, \ not 5\%", font_size=21, color=E.ACCENT),
+            flush(r"as the rate nears 5\%, \\ the demand for bonds explodes", font_size=19, color=MANY),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).to_edge(RIGHT, buff=0.4)
         tag = island_tag(r"Huggett's economy in continuous time \ (computed)", corner=DR, font_size=12)
         with self.voiceover(
@@ -133,9 +133,9 @@ class Incomplete(VoiceoverScene):
         side = VGroup(
             label(r"orange: \ low income", font_size=19, color=POOR),
             label(r"blue: \ high income", font_size=19, color=RICH),
-            label(r"red: \ a crowd at the limit, \\ low income, \ nothing left \\ to borrow", font_size=19,
+            flush(r"red: \ a crowd at the limit, \\ low income, \ nothing left \\ to borrow", font_size=19,
                   color=ERR),
-            label(r"the distribution is \\ part of the answer", font_size=21, color=E.ACCENT),
+            flush(r"the distribution is \\ part of the answer", font_size=21, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.4)
         with self.voiceover(
             "In equilibrium, the households spread out. <bookmark mark='a'/> Those with low incomes run down their "

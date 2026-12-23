@@ -62,12 +62,12 @@ class Incidence(VoiceoverScene):
                          for k, v in H["marks"].items() if float(k) > 0])
         O = H["open"]
         side = VGroup(
-            label(rf"the Island: \ a {100 * H['tau']:.0f}\% tax on \\ the return to capital; \\ capital's share of "
+            flush(rf"the Island: \ a {100 * H['tau']:.0f}\% tax on \\ the return to capital; \\ capital's share of "
                   rf"output {100 * H['alpha']:.0f}\%", font_size=17, color=GREY_A),
-            label(r"closed, \ capital fixed: \\ workers bear nothing", font_size=18, color=CAPITAL),
-            label(rf"open, \ capital mobile: \\ workers lose {100 * O['worker_per_revenue']:.0f}\% \\ of the revenue "
+            flush(r"closed, \ capital fixed: \\ workers bear nothing", font_size=18, color=CAPITAL),
+            flush(rf"open, \ capital mobile: \\ workers lose {100 * O['worker_per_revenue']:.0f}\% \\ of the revenue "
                   r"raised", font_size=18, color=WORKER),
-            label(rf"the excess, \ {100 * O['dwl'] / O['revenue']:.0f}\% of revenue: \\ the deadweight loss",
+            flush(rf"the excess, \ {100 * O['dwl'] / O['revenue']:.0f}\% of revenue: \\ the deadweight loss",
                   font_size=17, color=LOSS),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.3)
         tag = island_tag(corner=DR, font_size=14)

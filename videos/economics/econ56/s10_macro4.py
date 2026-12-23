@@ -100,9 +100,9 @@ class Macro4(VoiceoverScene):
         side = VGroup(
             label(r"orange: \ what households save", font_size=19, color=MACRO),
             label(r"blue: \ what firms demand", font_size=19, color=MICRO),
-            label(rf"green: \ equilibrium, \\ $r = {100 * M['r']:.2f}\%$, \ $K = {M['K']:.2f}$", font_size=19,
+            flush(rf"green: \ equilibrium, \\ $r = {100 * M['r']:.2f}\%$, \ $K = {M['K']:.2f}$", font_size=19,
                   color=GAIN),
-            label(rf"white: \ no risk, \\ $r = \rho$, \ $K = {M['K_rep']:.2f}$", font_size=19, color=WHITE),
+            flush(rf"white: \ no risk, \\ $r = \rho$, \ $K = {M['K_rep']:.2f}$", font_size=19, color=WHITE),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.35)
         tag = island_tag(r"computed: \ Part 52's Aiyagari economy", corner=DR, font_size=13)
         with self.voiceover(

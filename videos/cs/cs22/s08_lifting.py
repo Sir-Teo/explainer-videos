@@ -80,14 +80,14 @@ class Lifting(WatchScene):
         side = VGroup(
             label(r"the Delaunay triangulation, \ seen from above", font_size=21, color=YES),
             MathTex(r"(x, y) \;\mapsto\; (x,\ y,\ x^2 + y^2)", font_size=30, color=HEAD),
-            label(r"the lifted points are in convex position; \\ take the \textbf{lower} hull", font_size=21,
+            flush(r"the lifted points are in convex position; \\ take the \textbf{lower} hull", font_size=21,
                   color=WHITE),
-            label(r"a circle in the plane lifts to a curve \\ on a plane through the paraboloid", font_size=21,
+            flush(r"a circle in the plane lifts to a curve \\ on a plane through the paraboloid", font_size=21,
                   color=NO),
             label(r"inside the circle $\iff$ \ below that plane", font_size=21, color=LAM),
-            label(r"empty circle $\iff$ every other point above \\ $\iff$ a face of the lower hull", font_size=21,
+            flush(r"empty circle $\iff$ every other point above \\ $\iff$ a face of the lower hull", font_size=21,
                   color=YES),
-            label(r"so: \ Delaunay $=$ the lower hull's shadow \\ (Brown, 1979; \ in any dimension: \\ "
+            flush(r"so: \ Delaunay $=$ the lower hull's shadow \\ (Brown, 1979; \ in any dimension: \\ "
                   r"Edelsbrunner and Seidel, 1986)", font_size=21, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.26).to_edge(RIGHT, buff=0.35)
         if side.width > 5.3:

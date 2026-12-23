@@ -66,7 +66,7 @@ class Fairness(VoiceoverScene):
         side = VGroup(
             label(rf"group A: \ {100 * A['base']:.0f}\% would fail", font_size=18, color=GROUPA),
             label(rf"group B: \ {100 * B['base']:.0f}\% would fail", font_size=18, color=GROUPB),
-            label(rf"detain if the score \\ is above {F['threshold']:.1f}", font_size=18, color=WHITE),
+            flush(rf"detain if the score \\ is above {F['threshold']:.1f}", font_size=18, color=WHITE),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.35)
         tag = island_tag(r"the Island: \ the score is each person's true risk; \ agora.learn.fairness", corner=DL,
                          font_size=12)

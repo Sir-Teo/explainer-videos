@@ -30,18 +30,18 @@ class Specific(VoiceoverScene):
         e0 = dot(ax, S["LM0"], S["w0"], WHITE, 0.08)
         e1 = dot(ax, S["LM1"], S["w1"], GAIN, 0.09)
         side = VGroup(
-            label(r"gold: \ in factories, \\ working with capital", font_size=18, color=CAPITAL),
-            label(r"brown: \ on farms, \\ working with land", font_size=18, color=LAND),
-            label(r"the wage is where \\ they cross", font_size=18, color=WHITE),
-            label(rf"food +{100 * S['dpA']:.0f}\%: \\ wage {100 * S['dw']:+.1f}\%, \\ land {100 * S['drT']:+.0f}\%, \\ "
+            flush(r"gold: \ in factories, \\ working with capital", font_size=18, color=CAPITAL),
+            flush(r"brown: \ on farms, \\ working with land", font_size=18, color=LAND),
+            flush(r"the wage is where \\ they cross", font_size=18, color=WHITE),
+            flush(rf"food +{100 * S['dpA']:.0f}\%: \\ wage {100 * S['dw']:+.1f}\%, \\ land {100 * S['drT']:+.0f}\%, \\ "
                   rf"capital {100 * S['drK']:+.1f}\%", font_size=19, color=GAIN),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.3)
         tag = published_tag(r"Jones, \ in \emph{Trade, \ Balance of Payments and Growth} (1971); \ Samuelson (1971); \ "
                             r"the Island", corner=DR, font_size=12)
         setup = VGroup(
-            label(r"labour moves \\ between sectors", font_size=20, color=LABOUR),
-            label(r"capital is stuck \\ in manufacturing", font_size=20, color=CAPITAL),
-            label(r"land is stuck \\ in farming", font_size=20, color=LAND),
+            flush(r"labour moves \\ between sectors", font_size=20, color=LABOUR),
+            flush(r"capital is stuck \\ in manufacturing", font_size=20, color=CAPITAL),
+            flush(r"land is stuck \\ in farming", font_size=20, color=LAND),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.45).to_edge(RIGHT, buff=0.5)
         with self.voiceover(
             "Heckscher and Ohlin's world is a long run, in which capital moves freely between industries. "

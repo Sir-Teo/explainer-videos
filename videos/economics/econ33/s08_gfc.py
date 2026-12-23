@@ -151,9 +151,9 @@ class GFC(VoiceoverScene):
         side = VGroup(
             label(rf"10 Sep 2008: \ \${G['wal_before']:.2f} trillion", font_size=20, color=CB),
             label(rf"17 Dec 2008: \ \${G['wal_after']:.2f} trillion", font_size=20, color=CB),
-            label(r"lending to banks, \ dealers, \\ money funds, \ commercial paper \\ and foreign central banks",
+            flush(r"lending to banks, \ dealers, \\ money funds, \ commercial paper \\ and foreign central banks",
                   font_size=19, color=GREY_A),
-            label(r"the lender of last resort \\ for a system, \ not a bank \\ (chapter 11)", font_size=19,
+            flush(r"the lender of last resort \\ for a system, \ not a bank \\ (chapter 11)", font_size=19,
                   color=WHITE),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.3)
         tag = data_tag(r"Board of Governors (H.4.1), \ via FRED: \ WALCL", corner=DR, font_size=12)

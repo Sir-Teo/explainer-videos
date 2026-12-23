@@ -28,12 +28,12 @@ class Hazard(VoiceoverScene):
         hi = m["points"][-1]
         gap = Line(ax.ax.c2p(0.25, m["V"] - m["D"]), ax.ax.c2p(0.25, hi["equity"]), color=RATE, stroke_width=5)
         side = VGroup(
-            label(rf"assets {m['V']:.0f}, \ insured deposits {m['D']:.0f}: \\ the owners' own money is "
+            flush(rf"assets {m['V']:.0f}, \ insured deposits {m['D']:.0f}: \\ the owners' own money is "
                   rf"{m['V'] - m['D']:.0f}", font_size=20, color=GREY_A),
-            label(r"deposit insurance is a put: \\ the insurer pays any shortfall", font_size=20, color=RATE),
-            label(rf"at 25\% volatility: \ the put is worth {hi['put']:.1f}, \\ and the owners' stake "
+            flush(r"deposit insurance is a put: \\ the insurer pays any shortfall", font_size=20, color=RATE),
+            flush(rf"at 25\% volatility: \ the put is worth {hi['put']:.1f}, \\ and the owners' stake "
                   rf"{hi['equity']:.1f}", font_size=20, color=EQUITY),
-            label(r"with a flat premium, \\ the insurer's loss is the owners' gain: \\ insurance rewards "
+            flush(r"with a flat premium, \\ the insurer's loss is the owners' gain: \\ insurance rewards "
                   r"risk-taking", font_size=20, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.42).to_edge(RIGHT, buff=0.35)
         tag = published_tag(r"Merton, \ J.\ Banking \& Finance 1(1) (1977): \ 3--11", corner=DR, font_size=12)

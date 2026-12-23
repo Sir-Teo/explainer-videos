@@ -29,8 +29,8 @@ class Many(VoiceoverScene):
         lab = label(rf"the relative wage, \ {om:.2f}", font_size=17, color=WHITE).next_to(ax.ax.c2p(10.6, om), UP,
                                                                                          buff=0.08).shift(LEFT * 1.2)
         side = VGroup(
-            label(r"goods ranked by \\ the Island's edge", font_size=18, color=GREY_A),
-            label(r"teal: \ the Island makes them \\ (its edge beats its wage)", font_size=18, color=ISLAND),
+            flush(r"goods ranked by \\ the Island's edge", font_size=18, color=GREY_A),
+            flush(r"teal: \ the Island makes them \\ (its edge beats its wage)", font_size=18, color=ISLAND),
             label(r"gold: \ the Archipelago", font_size=18, color=ARCH),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.3)
         tag = island_tag(corner=DR, font_size=14)
@@ -66,10 +66,10 @@ class Many(VoiceoverScene):
         eq = dot(ax, zb, om, WHITE, 0.09)
         guides = VGroup(vline(ax, zb, 0, om, GREY_B, 1.5), seg(ax, 0, om, zb, om, GREY_B, 1.5, dashed=True))
         side = VGroup(
-            label(r"teal \ $A(z)$: \ the edge, \\ falling along the chain", font_size=18, color=ISLAND),
-            label(r"gold \ $B(z)$: \ the wage at which \\ trade balances if the Island \\ makes the goods up to $z$",
+            flush(r"teal \ $A(z)$: \ the edge, \\ falling along the chain", font_size=18, color=ISLAND),
+            flush(r"gold \ $B(z)$: \ the wage at which \\ trade balances if the Island \\ makes the goods up to $z$",
                   font_size=18, color=ARCH),
-            label(rf"they cross at $\omega$ = {om:.2f}: \\ the Island makes {100 * zb:.0f}\% \\ of the goods",
+            flush(rf"they cross at $\omega$ = {om:.2f}: \\ the Island makes {100 * zb:.0f}\% \\ of the goods",
                   font_size=19, color=WHITE),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.3)
         tag = published_tag(r"Dornbusch, \ Fischer and Samuelson, \ \emph{AER} 67(5) (1977); \ the Island",
@@ -110,10 +110,10 @@ class Many(VoiceoverScene):
         e1 = dot(ax, M["free"]["zbar"], M["free"]["omega"], WHITE, 0.08)
         e2 = dot(ax, M["grow"]["zbar"], M["grow"]["omega"], GAIN, 0.09)
         side = VGroup(
-            label(rf"the Archipelago grows by half: \\ the Island's wage {M['free']['omega']:.2f} $\to$ "
+            flush(rf"the Archipelago grows by half: \\ the Island's wage {M['free']['omega']:.2f} $\to$ "
                   rf"{M['grow']['omega']:.2f}; \\ its share of goods {100 * M['free']['zbar']:.0f}\% $\to$ "
                   rf"{100 * M['grow']['zbar']:.0f}\%", font_size=17, color=GAIN),
-            label(rf"shipping loses {100 * (1 - g):.0f}\%: \\ {100 * Sh['nontraded']:.0f}\% of goods \\ are not "
+            flush(rf"shipping loses {100 * (1 - g):.0f}\%: \\ {100 * Sh['nontraded']:.0f}\% of goods \\ are not "
                   r"traded at all", font_size=17, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).to_edge(RIGHT, buff=0.3)
         tag = published_tag(r"Dornbusch, \ Fischer and Samuelson (1977); \ the Island", corner=DR, font_size=12)

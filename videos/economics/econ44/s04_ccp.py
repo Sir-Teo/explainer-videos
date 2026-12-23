@@ -101,10 +101,10 @@ class CCP(VoiceoverScene):
             pts.add(VGroup(a, la, b, lb))
         s1, s2 = C["sims"]["104"], C["sims"]["1000"]
         side = VGroup(
-            label(r"Island fleets with \\ Zurcher's costs planted", font_size=18, color=WHITE),
+            flush(r"Island fleets with \\ Zurcher's costs planted", font_size=18, color=WHITE),
             label(rf"104 buses: \ {s1['replacements']} rebuilds", font_size=18, color=GREY_A),
             label(rf"1,000 buses: \ {s2['replacements']:,} rebuilds", font_size=18, color=GREY_A),
-            label(r"with enough data \\ the two agree", font_size=19, color=E.ACCENT),
+            flush(r"with enough data \\ the two agree", font_size=19, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.33).to_edge(RIGHT, buff=0.35)
         tag = island_tag(corner=DR, font_size=14)
         with self.voiceover(

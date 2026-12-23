@@ -25,11 +25,11 @@ class Taxes(VoiceoverScene):
         exo = VGroup(*[stick(t, v, GREY_B) for t, v in T["events"]])
         endo = VGroup(*[stick(t, v, GREY_B) for t, v in T["endog"]])
         side = VGroup(
-            label(r"every postwar federal tax law, \\ by the quarter it took effect", font_size=18, color=GREY_A),
-            label(r"Christina and David Romer read \\ every tax law's record", font_size=18, color=E.ACCENT),
-            label(r"kept: \ changes made for long-run \\ reasons, \ or to pay off a deficit \\ already there",
+            flush(r"every postwar federal tax law, \\ by the quarter it took effect", font_size=18, color=GREY_A),
+            flush(r"Christina and David Romer read \\ every tax law's record", font_size=18, color=E.ACCENT),
+            flush(r"kept: \ changes made for long-run \\ reasons, \ or to pay off a deficit \\ already there",
                   font_size=18, color=TAX),
-            label(r"dropped: \ changes made because \\ the economy was weak or strong", font_size=18, color=GREY_B),
+            flush(r"dropped: \ changes made because \\ the economy was weak or strong", font_size=18, color=GREY_B),
             label(rf"{T['n_changes']} quarters kept: \ gold up, \ green down", font_size=18, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.3)
         tag = data_tag(r"Romer and Romer, \ \emph{AER} 100(3) (2010), \ via Ramey's Handbook data", corner=DR,
@@ -67,12 +67,12 @@ class Taxes(VoiceoverScene):
         line = path(ax, h, T["resp"], TAX, 3.5)
         side = VGroup(
             label(r"a tax increase of 1\% of GDP", font_size=19, color=TAX),
-            label(rf"this film's local projections: \\ {T['trough']:+.1f}\% after {T['trough_h']} quarters",
+            flush(rf"this film's local projections: \\ {T['trough']:+.1f}\% after {T['trough_h']} quarters",
                   font_size=19, color=TAX),
-            label(r"the Romers: \ nearly $-3\%$ \\ over three years", font_size=19, color=E.ACCENT),
-            label(r"a tax multiplier of 2 to 3, \\ larger than most spending multipliers", font_size=19,
+            flush(r"the Romers: \ nearly $-3\%$ \\ over three years", font_size=19, color=E.ACCENT),
+            flush(r"a tax multiplier of 2 to 3, \\ larger than most spending multipliers", font_size=19,
                   color=WHITE),
-            label(r"why, \ when theory says the opposite, \\ is still argued", font_size=18, color=HOLD),
+            flush(r"why, \ when theory says the opposite, \\ is still argued", font_size=18, color=HOLD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.34).to_edge(RIGHT, buff=0.3)
         tag = published_tag(r"Romer and Romer, \ \emph{AER} 100(3) (2010); \ Ramey, \ \emph{Handbook of "
                             r"Macroeconomics} 2A (2016); \ this film", corner=DR, font_size=12)

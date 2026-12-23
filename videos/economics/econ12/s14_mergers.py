@@ -33,13 +33,13 @@ class Mergers(VoiceoverScene):
                                   fill_color=GAIN if v > 0 else LOSS, fill_opacity=0.85).move_to(
             a.c2p(n, 0), aligned_edge=DOWN if v > 0 else UP) for n, v in zip(ns, g)])
         side = VGroup(
-            label(rf"three yards; \ two merge: \\ before, \ \${m['before_profit']:.2f} each; \\ after, \ the merged "
+            flush(rf"three yards; \ two merge: \\ before, \ \${m['before_profit']:.2f} each; \\ after, \ the merged "
                   rf"yard earns \${m['after_profit']:.0f}", font_size=21),
-            label(rf"the two together lose \${-m['gain']:.1f}: \\ the yard left out gains the most", font_size=22,
+            flush(rf"the two together lose \${-m['gain']:.1f}: \\ the yard left out gains the most", font_size=22,
                   color=LOSS),
-            label(r"Salant, \ Switzer and Reynolds (1983): \\ with Cournot rivals, \ the merged firm cuts output \\ "
+            flush(r"Salant, \ Switzer and Reynolds (1983): \\ with Cournot rivals, \ the merged firm cuts output \\ "
                   r"and the outsiders expand", font_size=21, color=GREY_A),
-            label(rf"of five yards, \ a merger must take in four \\ just to break even", font_size=21, color=EQ),
+            flush(rf"of five yards, \ a merger must take in four \\ just to break even", font_size=21, color=EQ),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.35)
         tag = published_tag(r"Salant, Switzer and Reynolds, QJE 98(2) (1983); \ the numbers: \ Agora", corner=DR,
                             font_size=13)
@@ -108,12 +108,12 @@ class Mergers(VoiceoverScene):
             label(r"new price", font_size=14, color=LOSS).next_to(a.c2p(0, p1), LEFT, buff=0.1),
             label(r"new cost", font_size=14, color=SAVE).next_to(a.c2p(0, c1), LEFT, buff=0.1))
         side = VGroup(
-            label(r"Oliver Williamson (1968): \\ a merger raises the price, \ and lowers the cost", font_size=21),
-            label(r"the loss: \ a small triangle \\ of trades no longer made", font_size=21, color=LOSS),
-            label(r"the gain: \ a rectangle of cost saved \\ on every boat still made", font_size=21, color=SAVE),
-            label(rf"with demand elasticity {m['eps']:.0f}, \ a {100 * m['dp']:.0f}\% price rise \\ costs a triangle "
+            flush(r"Oliver Williamson (1968): \\ a merger raises the price, \ and lowers the cost", font_size=21),
+            flush(r"the loss: \ a small triangle \\ of trades no longer made", font_size=21, color=LOSS),
+            flush(r"the gain: \ a rectangle of cost saved \\ on every boat still made", font_size=21, color=SAVE),
+            flush(rf"with demand elasticity {m['eps']:.0f}, \ a {100 * m['dp']:.0f}\% price rise \\ costs a triangle "
                   rf"of about {100 * m['breakeven_dc']:.0f}\% of sales", font_size=21, color=EQ),
-            label(r"in total surplus small savings win; \\ but the rectangle goes to the firm: \\ buyers still pay "
+            flush(r"in total surplus small savings win; \\ but the rectangle goes to the firm: \\ buyers still pay "
                   r"more", font_size=21, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.28).to_edge(RIGHT, buff=0.35)
         tag = published_tag(r"Williamson, AER 58(1) (1968); \ the arithmetic: \ Agora", corner=DR, font_size=13)

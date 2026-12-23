@@ -95,11 +95,11 @@ class Debate(VoiceoverScene):
                           stroke_width=2.2)
         pred = band(ax, [-0.5, k - 0.5], [S["next_lo"]] * 2, [S["next_hi"]] * 2, E.ACCENT, 0.12)
         side = VGroup(
-            label(rf"{k} trials of one \\ programme, \ each \\ with s.e. {S['se']:.2f}", font_size=18, color=TRIAL),
+            flush(rf"{k} trials of one \\ programme, \ each \\ with s.e. {S['se']:.2f}", font_size=18, color=TRIAL),
             label(rf"the average: \ {S['mean']:.2f}", font_size=18, color=E.ACCENT),
-            label(rf"the spread of true \\ effects: \ {S['tau_hat']:.2f}", font_size=18, color=LOSS),
-            label(r"green: \ each pulled \\ toward the average", font_size=18, color=GAIN),
-            label(rf"the next site: \\ {S['next_lo']:+.2f} to {S['next_hi']:+.2f}".replace("-", "{-}"),
+            flush(rf"the spread of true \\ effects: \ {S['tau_hat']:.2f}", font_size=18, color=LOSS),
+            flush(r"green: \ each pulled \\ toward the average", font_size=18, color=GAIN),
+            flush(rf"the next site: \\ {S['next_lo']:+.2f} to {S['next_hi']:+.2f}".replace("-", "{-}"),
                   font_size=19, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.3)
         tag = island_tag(corner=DR, font_size=14)

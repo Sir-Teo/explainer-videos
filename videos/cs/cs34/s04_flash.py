@@ -174,7 +174,7 @@ class Flash(WatchScene):
         notes = VGroup(
             label(rf"7\% spare \ (a consumer drive): \ {c7['wa']:.1f}", font_size=19, color=NO),
             label(rf"28\% \ (an enterprise drive): \ {c28['wa']:.1f}", font_size=19, color=YES),
-            label(r"the collector's victim still holds live pages; \\ more spare, \ emptier victims", font_size=18,
+            flush(r"the collector's victim still holds live pages; \\ more spare, \ emptier victims", font_size=18,
                   color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.14).next_to(keys, DOWN, buff=0.45).align_to(keys, LEFT)
         foot = label(r"256 blocks of 64 pages; \ the drive filled, \ then six times its capacity in random writes",
@@ -226,7 +226,7 @@ class Flash(WatchScene):
         tr = d["trim"]
         tl = VGroup(*[label(rf"{int(r['trim'] * 100)}\% trimmed: \ {r['wa']:.1f}", font_size=19,
                             color=YES if r["trim"] else NO) for r in tr]).arrange(DOWN, aligned_edge=LEFT, buff=0.1)
-        tg = VGroup(label(r"\textbf{TRIM}: \ the file system says which pages are free; \\ 7\% spare, \ write "
+        tg = VGroup(flush(r"\textbf{TRIM}: \ the file system says which pages are free; \\ 7\% spare, \ write "
                           r"amplification:", font_size=19, color=WHITE), tl).arrange(DOWN, aligned_edge=LEFT,
                                                                                    buff=0.15)
         tg.move_to([3.6, 0.9, 0])

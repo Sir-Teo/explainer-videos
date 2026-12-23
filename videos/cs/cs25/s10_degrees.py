@@ -104,9 +104,9 @@ class Degrees(WatchScene):
                                                                                          buff=0.25)
         lines = VGroup(
             label('Post: must every c.e. degree below $K$ be decidable or complete?', font_size=21, color=WHITE),
-            label(r"Post \ (1944) \ asked; \\ Friedberg \ (1957) \ and Muchnik \ (1956) \ answered \textbf{no}",
+            flush(r"Post \ (1944) \ asked; \\ Friedberg \ (1957) \ and Muchnik \ (1956) \ answered \textbf{no}",
                   font_size=21, color=HEAD),
-            label(r"the \textbf{priority method}: \ build $A$ and $B$ in stages, \\ meeting infinitely many demands, "
+            flush(r"the \textbf{priority method}: \ build $A$ and $B$ in stages, \\ meeting infinitely many demands, "
                   r"\ each injured finitely often", font_size=21, color=DATA),
             label('Sacks density: between DISTINCT COMPARABLE c.e. degrees; not between incomparable $A,B$', font_size=21, color=LAM),
             label('natural intermediate examples: a research theme; naturalness is an informal criterion', font_size=21, color=GREY_A),

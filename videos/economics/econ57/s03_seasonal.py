@@ -120,8 +120,8 @@ class Seasonal(VoiceoverScene):
         side = VGroup(
             label(r"red: \ the filter as described", font_size=19, color=ERR),
             label(r"green: \ with extreme values left out", font_size=19, color=LATEST),
-            label(rf"April 2021, \ adjusted: \\ {extra:.1f} million jobs apart", font_size=19, color=E.ACCENT),
-            label(rf"after 2020, \ against the BLS: \\ {S['rms_raw_post']:.0f} thousand off, \ or "
+            flush(rf"April 2021, \ adjusted: \\ {extra:.1f} million jobs apart", font_size=19, color=E.ACCENT),
+            flush(rf"after 2020, \ against the BLS: \\ {S['rms_raw_post']:.0f} thousand off, \ or "
                   rf"{S['rms_robust_post']:.0f}", font_size=19, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.35)
         with self.voiceover(

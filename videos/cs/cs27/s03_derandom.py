@@ -46,9 +46,9 @@ class Derandom(WatchScene):
             label(r"apply a \textbf{hard} function $f$ to many overlapping subsets of the seed", font_size=21,
                   color=WHITE),
             label(r"the subsets share few bits \ (a combinatorial \textbf{design})", font_size=21, color=GREY_A),
-            label(r"if a small circuit could tell the output from coins, \\ it could be turned into a small circuit "
+            flush(r"if a small circuit could tell the output from coins, \\ it could be turned into a small circuit "
                   r"\textbf{computing} $f$", font_size=21, color=NO),
-            label(r"so: \ hard functions make good generators; \\ try all $\mathrm{poly}(n)$ seeds and take the "
+            flush(r"so: \ hard functions make good generators; \\ try all $\mathrm{poly}(n)$ seeds and take the "
                   r"majority", font_size=21, color=YES),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).next_to(seed, RIGHT, buff=1.6).align_to(seed, UP)
         fit_right(lines)

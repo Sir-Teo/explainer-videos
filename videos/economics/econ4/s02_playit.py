@@ -73,7 +73,7 @@ class PlayIt(VoiceoverScene):
             label(rf"demand: \ ${-s['b']:.1f}$ fish per dollar", font_size=24, color=E.TRUTH),
             label(rf"supply: \ $+{s['d']:.1f}$ fish per dollar", font_size=24, color=E.TRUTH),
             label(rf"the best fit A: \ $+{s['ols_slope']:.1f}$: \ neither", font_size=24, color=OLSC),
-            label(r"nothing in the cloud alone \\ could have told you", font_size=26, color=E.ACCENT),
+            flush(r"nothing in the cloud alone \\ could have told you", font_size=26, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.28).to_edge(RIGHT, buff=0.5).shift(UP * 0.3)
         tag = island_tag(r"simulated: the Island; truth planted in explainer.economics.island", corner=DR, font_size=15)
         with self.voiceover(

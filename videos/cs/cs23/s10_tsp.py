@@ -44,12 +44,12 @@ class Tsp(WatchScene):
         ch = tour_mob(d["christofides"], HEAD)
         opt = tour_mob(d["tour"], YES, 4)
         side = VGroup(
-            label('general nonmetric TSP: \\ no fixed-factor polynomial approximation unless $P=NP$', font_size=20,
+            flush('general nonmetric TSP: \\ no fixed-factor polynomial approximation unless $P=NP$', font_size=20,
                   color=NO),
-            label(r"so assume the \textbf{triangle inequality}: \\ shortcuts never hurt", font_size=20, color=WHITE),
-            label(rf"\textbf{{double tree}}: \ minimum spanning tree $\le$ OPT, \\ walk it twice, \ shortcut: \ "
+            flush(r"so assume the \textbf{triangle inequality}: \\ shortcuts never hurt", font_size=20, color=WHITE),
+            flush(rf"\textbf{{double tree}}: \ minimum spanning tree $\le$ OPT, \\ walk it twice, \ shortcut: \ "
                   rf"$\le 2\,$OPT \ ({L['double_tree'] / L['opt']:.2f})", font_size=20, color=NO),
-            label(r"\textbf{Christofides--Serdyukov} \ (1976): \\ pair up the tree's odd-degree vertices by a min matching "
+            flush(r"\textbf{Christofides--Serdyukov} \ (1976): \\ pair up the tree's odd-degree vertices by a min matching "
                   r"\\ ($\le$ OPT$/2$), \ Euler tour, \ shortcut", font_size=20, color=HEAD),
             label(rf"$\le \tfrac32\,$OPT: \ here {L['christofides'] / L['opt']:.3f}", font_size=20, color=HEAD),
             label(rf"the optimum, \ by Held--Karp's $O(2^n n^2)$ DP \ (Part 19): \ {L['opt']:.2f}", font_size=20,

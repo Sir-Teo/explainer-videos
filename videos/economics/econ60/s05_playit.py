@@ -31,9 +31,9 @@ class PlayIt(VoiceoverScene):
                                                                                             buff=0.1)
         opts = VGroup(
             label(rf"A \ \ one fare all along: \ \${P['fixed_price']:.0f}", font_size=22, color=WHITE),
-            label(r"B \ \ start high at \$320, \ cut 15\% after any week \\ \ \ \ \ \ that sells fewer than its share",
+            flush(r"B \ \ start high at \$320, \ cut 15\% after any week \\ \ \ \ \ \ that sells fewer than its share",
                   font_size=22, color=COST),
-            label(r"C \ \ start low at \$90, \ raise it every week \\ \ \ \ \ \ to \$300 in the last week",
+            flush(r"C \ \ start low at \$90, \ raise it every week \\ \ \ \ \ \ to \$300 in the last week",
                   font_size=22, color=LEIS),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.35).shift(UP * 0.5)
         if opts.width > 6.2:
@@ -92,10 +92,10 @@ class PlayIt(VoiceoverScene):
                               font_size=14, color=c).next_to(x, UP, buff=0.05) for k, c, x in zip(order, cols, b)])
         side = VGroup(
             label(r"C wins: \ raise the fare as departure nears", font_size=22, color=LEIS),
-            label(r"B is worst: \ cutting late gives business travellers \\ the discount meant for leisure",
+            flush(r"B is worst: \ cutting late gives business travellers \\ the discount meant for leisure",
                   font_size=19, color=COST),
             label(r"A fills more seats than C, \ and earns less", font_size=19, color=WHITE),
-            label(r"the optimum: \ low early, \ high late, \\ and every day it responds to the seats left",
+            flush(r"the optimum: \ low early, \ high late, \\ and every day it responds to the seats left",
                   font_size=19, color=OPT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.35)
         tag = island_tag(r"the Island: \ 2,000 simulated flights per rule".replace(",", "{,}"), corner=DL,

@@ -48,14 +48,14 @@ class Budget(VoiceoverScene):
         flat = {k: DashedVMobject(path(ax, yrs, np.minimum(B[k]["balanced"], 3.6), cols[k], 2.0, smooth=False),
                                   num_dashes=30) for k in cols}
         side = VGroup(
-            label(rf"the Island: \ debt {100 * B['b0']:.0f}\% of GDP, \\ a primary deficit of "
+            flush(rf"the Island: \ debt {100 * B['b0']:.0f}\% of GDP, \\ a primary deficit of "
                   rf"{100 * B['deficit']:.0f}\%, \ growth {100 * B['g']:.0f}\%", font_size=18, color=GREY_A),
-            label(rf"red: \ r is 2 points above g: \\ {100 * B['plus']['debt'][-1]:.0f}\% after 40 years", font_size=18,
+            flush(rf"red: \ r is 2 points above g: \\ {100 * B['plus']['debt'][-1]:.0f}\% after 40 years", font_size=18,
                   color=INFL),
             label(rf"gold: \ r equals g: \ {100 * B['zero']['debt'][-1]:.0f}\%", font_size=18, color=TAX),
-            label(rf"green: \ r is 2 points below g: \\ {100 * B['minus']['debt'][-1]:.0f}\%, \ with the deficit",
+            flush(rf"green: \ r is 2 points below g: \\ {100 * B['minus']['debt'][-1]:.0f}\%, \ with the deficit",
                   font_size=18, color=OUTPUT),
-            label(r"dashed: \ the same with a balanced \\ primary budget", font_size=18, color=GREY_B),
+            flush(r"dashed: \ the same with a balanced \\ primary budget", font_size=18, color=GREY_B),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.3)
         start = Dot(ax.ax.c2p(0, B['b0']), color=WHITE, radius=0.07)
         tag = island_tag(corner=DR, font_size=14)
@@ -91,7 +91,7 @@ class Budget(VoiceoverScene):
             label(rf"1916: \ {D['d1916']:.0f}\%; \ after the First World War, \ {D['d1919']:.0f}\%", font_size=18,
                   color=GREY_A),
             label(rf"1945--46: \ {D['peak']:.0f}\% \ at the peak", font_size=18, color=INFL),
-            label(rf"1974: \ {D['d1974']:.0f}\% \ (deficits were small; \\ growth and inflation did the rest)",
+            flush(rf"1974: \ {D['d1974']:.0f}\% \ (deficits were small; \\ growth and inflation did the rest)",
                   font_size=18, color=OUTPUT),
             label(rf"2007: \ {D['d2007']:.0f}\%; \ 2020: \ {D['d2020']:.0f}\%; \ now {D['last']:.0f}\%", font_size=18,
                   color=DEBT),

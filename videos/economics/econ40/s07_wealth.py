@@ -58,8 +58,8 @@ class Wealth(VoiceoverScene):
         side = VGroup(
             label(rf"{W['first']['date'][:4]}: \ {W['first']['alpha']:.2f}", font_size=19, color=WEALTH),
             label(rf"{W['last']['date'][:4]}: \ {W['last']['alpha']:.2f}", font_size=19, color=WEALTH),
-            label(rf"the Forbes 400, \\ 1988--2003: \ {W['forbes']:.2f}", font_size=19, color=TOP),
-            label(r"income's exponent \\ in 2022: \ about 1.6", font_size=17, color=GREY_A),
+            flush(rf"the Forbes 400, \\ 1988--2003: \ {W['forbes']:.2f}", font_size=19, color=TOP),
+            flush(r"income's exponent \\ in 2022: \ about 1.6", font_size=17, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.35)
         tag = data_tag(r"computed from the DFA shares; \ " + tables.FORBES_400.tag, corner=DR, font_size=11)
         with self.voiceover(
@@ -98,7 +98,7 @@ class Wealth(VoiceoverScene):
             label(rf"$r - g$ = 0: \ $\zeta$ = {mk['0.0']:.1f}", font_size=19, color=TOP),
             label(rf"$r - g$ = 2\%: \ $\zeta$ = {mk['0.02']:.1f}", font_size=19, color=TOP),
             label(rf"$r - g$ = 3\%: \ $\zeta$ = {mk['0.03']:.1f}", font_size=19, color=TOP),
-            label(r"below 1 (red): \\ no stationary mean; \\ wealth would keep \\ concentrating", font_size=17,
+            flush(r"below 1 (red): \\ no stationary mean; \\ wealth would keep \\ concentrating", font_size=17,
                   color=LOSS),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.3).shift(DOWN * 0.5)
         tag = island_tag(corner=DR, font_size=14)

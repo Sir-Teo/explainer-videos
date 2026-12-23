@@ -45,10 +45,10 @@ class Bunching(VoiceoverScene):
                                   fill_opacity=0.9).move_to((p0 + p1) / 2))
         line = vline(ax, m, 0, 160, NJ)
         side = VGroup(
-            label(r"red: \ jobs that vanish \\ below the new minimum", font_size=18, color=LOSS),
-            label(r"green: \ jobs that appear \\ at and just above it", font_size=18, color=WAGE),
-            label(r"the employment effect \\ = green $-$ red", font_size=20, color=E.ACCENT),
-            label(r"jobs far above \\ are the control", font_size=17, color=GREY_A),
+            flush(r"red: \ jobs that vanish \\ below the new minimum", font_size=18, color=LOSS),
+            flush(r"green: \ jobs that appear \\ at and just above it", font_size=18, color=WAGE),
+            flush(r"the employment effect \\ = green $-$ red", font_size=20, color=E.ACCENT),
+            flush(r"jobs far above \\ are the control", font_size=17, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.4)
         tag = label(r"an illustration", font_size=14, color=GREY_B).to_corner(DR, buff=0.2)
         with self.voiceover(

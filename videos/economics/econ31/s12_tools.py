@@ -52,11 +52,11 @@ class Tools(VoiceoverScene):
         jp = path(ax, Z["jp_t"], Z["jp"], COUNTRY["JP"], 3.2, xr=(2008, 2027), smooth=False)
         side = VGroup(
             label(r"purple: \ the ECB's deposit rate", font_size=18, color=COUNTRY["EA"]),
-            label(rf"June 2014 to July 2022: \\ below zero, \ down to {Z['ecb_min']:.1f}\%", font_size=18,
+            flush(rf"June 2014 to July 2022: \\ below zero, \ down to {Z['ecb_min']:.1f}\%", font_size=18,
                   color=COUNTRY["EA"]),
-            label(r"red: \ Japan's call rate, \\ below zero from 2016 to 2024", font_size=18, color=COUNTRY["JP"]),
-            label(r"the floor is not zero: \\ it is the cost of holding cash", font_size=19, color=E.ACCENT),
-            label(r"but banks rarely charged \\ households for deposits, \\ so their margins were squeezed",
+            flush(r"red: \ Japan's call rate, \\ below zero from 2016 to 2024", font_size=18, color=COUNTRY["JP"]),
+            flush(r"the floor is not zero: \\ it is the cost of holding cash", font_size=19, color=E.ACCENT),
+            flush(r"but banks rarely charged \\ households for deposits, \\ so their margins were squeezed",
                   font_size=18, color=HOLD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.3)
         tag = data_tag(r"ECB and OECD via FRED; \ Eggertsson, \ Juelsrud, \ Summers and Wold, \ NBER WP 25416 (2019)",

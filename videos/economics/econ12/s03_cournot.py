@@ -75,11 +75,11 @@ class Cournot(VoiceoverScene):
         eq = Dot(a.c2p(b["duo_q"], b["duo_q"]), radius=0.1, color=EQ)
         side = VGroup(
             MathTex(r"q_C = \frac{90 - q_D}{2}", font_size=36, color=CRUSOE),
-            label(r"each extra boat lowers the price on all of them: \\ Crusoe stops where that cost meets the "
+            flush(r"each extra boat lowers the price on all of them: \\ Crusoe stops where that cost meets the "
                   r"margin", font_size=21),
-            label(r"start with Crusoe alone at 45; \ Dara replies 22.5; \\ Crusoe cuts to 33.75; \ and so on",
+            flush(r"start with Crusoe alone at 45; \ Dara replies 22.5; \\ Crusoe cuts to 33.75; \ and so on",
                   font_size=21, color=GREY_A),
-            label(rf"they meet at {b['duo_q']:.0f} boats each: \\ price \${b['duo_P']:.0f}, \ \${b['duo_profit']:.0f} "
+            flush(rf"they meet at {b['duo_q']:.0f} boats each: \\ price \${b['duo_P']:.0f}, \ \${b['duo_profit']:.0f} "
                   r"profit each", font_size=22, color=EQ),
             label(r"Crusoe's \$40 in Play it \ was Cournot's price", font_size=21, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.4)
@@ -145,9 +145,9 @@ class Cournot(VoiceoverScene):
             MathTex(r"P = \frac{a + N c}{N + 1}", font_size=38, color=EQ),
             label(rf"one yard: \ \${P[0]:.0f}; \ two: \ \${P[1]:.0f}; \ three: \ \${P[2]:.1f}", font_size=21),
             label(rf"twenty yards: \ \${b['P20']:.2f}", font_size=22, color=EQ),
-            label(r"each new firm takes a smaller bite \\ of the margin it shares: \\ the price slides toward cost",
+            flush(r"each new firm takes a smaller bite \\ of the margin it shares: \\ the price slides toward cost",
                   font_size=21, color=GREY_A),
-            label(r"from monopoly to perfect competition, \\ in one formula", font_size=22, color=E.ACCENT),
+            flush(r"from monopoly to perfect competition, \\ in one formula", font_size=22, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.4)
         tag = agora_tag(corner=DR, font_size=15)
         with self.voiceover(

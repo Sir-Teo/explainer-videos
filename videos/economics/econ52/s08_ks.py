@@ -59,8 +59,8 @@ class KrusellSmith(VoiceoverScene):
                    font_size=13)
         conv = path(ax, np.arange(2, len(hist) + 1), slopes, RULE, 2.6, smooth=False)
         side = VGroup(
-            label(rf"{K['rounds']} rounds \\ {K['seconds']:.0f} seconds", font_size=20, color=WHITE),
-            label(rf"final rule, \ good times: \\ $\log K' = {K['b'][1][0]:.3f} + {K['b'][1][1]:.3f}\log K$",
+            flush(rf"{K['rounds']} rounds \\ {K['seconds']:.0f} seconds", font_size=20, color=WHITE),
+            flush(rf"final rule, \ good times: \\ $\log K' = {K['b'][1][0]:.3f} + {K['b'][1][1]:.3f}\log K$",
                   font_size=19, color=RULE),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).next_to(ax, RIGHT, buff=0.6)
         tag = published_tag(r"calibration: \ Den Haan, \ Judd and Juillard, \ JEDC (2010)", corner=DR, font_size=12)
@@ -109,10 +109,10 @@ class KrusellSmith(VoiceoverScene):
         rule = path(ax, np.arange(len(kr)), kr, RULE, 2.2, smooth=False)
         side = VGroup(
             label(r"grey bands: \ bad times", font_size=18, color=GREY_A),
-            label(r"white: \ the economy, \\ every household simulated", font_size=18, color=WHITE),
-            label(r"gold: \ the rule alone, \\ run on the same shocks", font_size=18, color=RULE),
+            flush(r"white: \ the economy, \\ every household simulated", font_size=18, color=WHITE),
+            flush(r"gold: \ the rule alone, \\ run on the same shocks", font_size=18, color=RULE),
             label(rf"$R^2$: \ {K['r2'][1]:.6f} and {K['r2'][0]:.6f}", font_size=18, color=WHITE),
-            label(rf"the rule's drift over \\ 1,000 quarters: \ at most {K['dh_max']:.2f}\%".replace(
+            flush(rf"the rule's drift over \\ 1,000 quarters: \ at most {K['dh_max']:.2f}\%".replace(
                 "1,000", "1{,}000"), font_size=18, color=RULE),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.3)
         with self.voiceover(
@@ -156,14 +156,14 @@ class KrusellSmith(VoiceoverScene):
                                fill_color=DIST, fill_opacity=0.5).move_to((p0 + p1) / 2))
         del cdf
         side = VGroup(
-            label(r"green: \ an employed household's \\ saving rule, \ in normal times", font_size=18, color=MANY),
+            flush(r"green: \ an employed household's \\ saving rule, \ in normal times", font_size=18, color=MANY),
             label(r"purple: \ where the households are", font_size=18, color=DIST),
-            label(r"above the poorest, \ the rule is \\ almost a straight line", font_size=19, color=WHITE),
-            label(rf"the richer half own {100 * K['rich_half_share']:.0f}\% \\ of the capital", font_size=19,
+            flush(r"above the poorest, \ the rule is \\ almost a straight line", font_size=19, color=WHITE),
+            flush(rf"the richer half own {100 * K['rich_half_share']:.0f}\% \\ of the capital", font_size=19,
                   color=RICH),
-            label(r"so moving wealth among them \\ barely changes total saving:\\ Gorman, \ almost", font_size=19,
+            flush(r"so moving wealth among them \\ barely changes total saving:\\ Gorman, \ almost", font_size=19,
                   color=E.ACCENT),
-            label(r"it fails where spending, \ not capital, \\ is what matters, \ and the poor \\ do the spending",
+            flush(r"it fails where spending, \ not capital, \\ is what matters, \ and the poor \\ do the spending",
                   font_size=18, color=ERR),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.28).to_edge(RIGHT, buff=0.3)
         with self.voiceover(

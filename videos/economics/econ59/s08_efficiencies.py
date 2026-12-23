@@ -33,11 +33,11 @@ class Efficiencies(VoiceoverScene):
             vl.add(label(f"{v:.0f}", font_size=18, color=c).next_to(bars[-1], UP, buff=0.06))
         side = VGroup(
             label(r"a 2\% cut in marginal cost", font_size=21, color=SAVE),
-            label(r"pass-through below 100\% \\ with logit demand: \ the margin absorbs some", font_size=19,
+            flush(r"pass-through below 100\% \\ with logit demand: \ the margin absorbs some", font_size=19,
                   color=GREY_A),
-            label(r"the merged firm passes on less: \\ a lower price now also steals sales \\ from its own other "
+            flush(r"the merged firm passes on less: \\ a lower price now also steals sales \\ from its own other "
                   r"chain", font_size=19, color=SIM),
-            label(r"the guidelines count savings that are \\ verifiable, \ specific to the merger, \ and passed "
+            flush(r"the guidelines count savings that are \\ verifiable, \ specific to the merger, \ and passed "
                   r"on", font_size=19, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.4)
         tag = island_tag(r"the Island: \ the town with all three chains", corner=DL, font_size=12)
@@ -103,7 +103,7 @@ class Efficiencies(VoiceoverScene):
                   color=WHITE),
             label(rf"where it is not \ ({E_['n_no_cedar']} towns): \ +{E_['effect_no_cedar']:.1f}\%", font_size=22,
                   color=BIRCH),
-            label(r"entry must be timely, \ likely and sufficient: \\ a rival that could come is not a rival that "
+            flush(r"entry must be timely, \ likely and sufficient: \\ a rival that could come is not a rival that "
                   r"is there", font_size=20, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.45)
         tag = island_tag(r"the Island: \ the towns where Alder and Birch meet, \ lit", corner=DL, font_size=12)

@@ -75,8 +75,8 @@ class Numbers(VoiceoverScene):
                   color=WHITE),
             label(rf"average revision: \ ${R['mean_rev']:+.2f}$ points", font_size=19, color=FIRST),
             label(rf"average size: \ {R['mae']:.2f} points", font_size=19, color=FIRST),
-            label(rf"red: \ {R['sign_flips']} quarters \\ that changed sign", font_size=19, color=ERR),
-            label(rf"largest: \ {bq['quarter'].replace(':', ' ')}, \\ {bq['first']:.1f} then {bq['latest']:.1f}",
+            flush(rf"red: \ {R['sign_flips']} quarters \\ that changed sign", font_size=19, color=ERR),
+            flush(rf"largest: \ {bq['quarter'].replace(':', ' ')}, \\ {bq['first']:.1f} then {bq['latest']:.1f}",
                   font_size=19, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.4)
         tag = data_tag(r"Philadelphia Fed, \ Real-Time Data Set for Macroeconomists", corner=DR, font_size=12)

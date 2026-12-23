@@ -60,11 +60,11 @@ class Continuous(VoiceoverScene):
             MathTex(r"\mathbf{A}^{\!\top} \mathbf{g} = 0", font_size=42, color=DIST),
         ).arrange(DOWN, buff=0.6).move_to(RIGHT * 3.0 + UP * 1.4)
         side = VGroup(
-            label(r"green: \ wealth drifts up or down \\ to a neighbouring grid point", font_size=18, color=THEORY),
+            flush(r"green: \ wealth drifts up or down \\ to a neighbouring grid point", font_size=18, color=THEORY),
             label(r"gold: \ income switches", font_size=18, color=INDIRECT),
-            label(rf"{C['unknowns']:,} unknowns: \ at most {C['nonzeros']:,} \\ nonzero entries out of "
+            flush(rf"{C['unknowns']:,} unknowns: \ at most {C['nonzeros']:,} \\ nonzero entries out of "
                   rf"{C['dense']:,}".replace(",", "{,}"), font_size=18, color=WHITE),
-            label(r"the forward equation is the \\ transpose of the backward one", font_size=20, color=E.ACCENT),
+            flush(r"the forward equation is the \\ transpose of the backward one", font_size=20, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).next_to(rhs, DOWN, buff=0.5).align_to(rhs, LEFT)
         with self.voiceover(
             "Put wealth on a grid. <bookmark mark='a'/> The Hamilton-Jacobi-Bellman equation becomes a matrix "
@@ -102,12 +102,12 @@ class Continuous(VoiceoverScene):
         hi = path(ax, a, np.clip(s[:, 1], -0.12, 0.08), RICH, 2.8, xr=(a[0], 1.5))
         zero = seg(ax, a[0], 0, 1.5, 0, GREY_B, 1.4, dashed=True)
         side = VGroup(
-            label(r"orange: \ low income \ dis-saves, \\ down to the limit, \ where it stops", font_size=18,
+            flush(r"orange: \ low income \ dis-saves, \\ down to the limit, \ where it stops", font_size=18,
                   color=POOR),
-            label(r"blue: \ high income saves, \\ less as wealth grows", font_size=18, color=RICH),
-            label(rf"one household problem: \\ {1000 * C['seconds_one']:.0f} milliseconds", font_size=19,
+            flush(r"blue: \ high income saves, \\ less as wealth grows", font_size=18, color=RICH),
+            flush(rf"one household problem: \\ {1000 * C['seconds_one']:.0f} milliseconds", font_size=19,
                   color=WHITE),
-            label(rf"the market, \ by bisection: \\ {C['seconds_eq']:.2f} seconds, \ $r = {100 * Hg['r']:.2f}\%$",
+            flush(rf"the market, \ by bisection: \\ {C['seconds_eq']:.2f} seconds, \ $r = {100 * Hg['r']:.2f}\%$",
                   font_size=19, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.35)
         tag = island_tag(r"Huggett's economy \ (computed)", corner=DL, font_size=12)

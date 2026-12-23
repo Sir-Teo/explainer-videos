@@ -103,7 +103,7 @@ class Heap(WatchScene):
                   font_size=21, color=GREY_A),
             label(r"\texttt{free(C)}: \ its neighbours are free too \ $\to$ \ merge them into one block", font_size=21,
                   color=GREY_A),
-            label(r"Knuth's \textit{boundary tags} \ (1968): \ a copy of the size at each block's end \\ lets free "
+            flush(r"Knuth's \textit{boundary tags} \ (1968): \ a copy of the size at each block's end \\ lets free "
                   r"find the block before it in one step", font_size=21, color=HEAD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.25).to_edge(DOWN, buff=0.35)
         merged = Rectangle(width=2.0 + 2.5, height=0.8, stroke_color=YES, stroke_width=2.5, fill_color=GREY_E,

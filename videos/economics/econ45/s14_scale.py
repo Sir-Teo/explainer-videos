@@ -72,11 +72,11 @@ class Scale(VoiceoverScene):
                                                                     color=WHITE).next_to(ax.ax.c2p(N["mu"], 3.5),
                                                                                          UP, buff=0.08))
         side = VGroup(
-            label(rf"gold: \ {J['n']} trials a journal \\ published, \ of {J['run']} run", font_size=18, color=GYM),
+            flush(rf"gold: \ {J['n']} trials a journal \\ published, \ of {J['run']} run", font_size=18, color=GYM),
             label(rf"their mean: \ {J['mean']:.1f}", font_size=18, color=GYM),
-            label(rf"blue: \ {U['n']} larger trials, \\ all reported; \ mean {U['mean']:.1f}", font_size=18,
+            flush(rf"blue: \ {U['n']} larger trials, \\ all reported; \ mean {U['mean']:.1f}", font_size=18,
                   color=NUDGE),
-            label(r"small trials get \\ published only when \\ they overshoot", font_size=18, color=HOLD),
+            flush(r"small trials get \\ published only when \\ they overshoot", font_size=18, color=HOLD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.33).to_edge(RIGHT, buff=0.35)
         tag = island_tag(corner=DR, font_size=14)
         with self.voiceover(

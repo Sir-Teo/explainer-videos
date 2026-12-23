@@ -66,13 +66,13 @@ class Omega(WatchScene):
         al = label(rf"{final:.4f}", font_size=18, color=YES).next_to(asym, UP, buff=0.05).align_to(asym, RIGHT)
         r16 = next(r for r in rows if r["t"] == 16)["fraction"]
         notes = VGroup(
-            label(rf"{words(o['N'])} random 3-state machines \\ (each rule: \ a random write, \ move, \\ and next "
+            flush(rf"{words(o['N'])} random 3-state machines \\ (each rule: \ a random write, \ move, \\ and next "
                   r"state or halt)", font_size=19, color=WHITE),
             label(rf"by 16 steps: \ {r16:.4f}; \ by 2,000: \ the same", font_size=19, color=HEAD),
-            label(rf"longest: {o['longest']} steps; iid Wilson 95\%: \\ {{}}[{o['wilson95'][0]:.3f}, {o['wilson95'][1]:.3f}]", font_size=19, color=GREY_A),
-            label('S(3)=21 classifies this SAMPLE; \\\\ 2251/5000 is not a population census',
+            flush(rf"longest: {o['longest']} steps; iid Wilson 95\%: \\ {{}}[{o['wilson95'][0]:.3f}, {o['wilson95'][1]:.3f}]", font_size=19, color=GREY_A),
+            flush('S(3)=21 classifies this SAMPLE; \\\\ 2251/5000 is not a population census',
                   font_size=19, color=YES),
-            label(r"for a universal machine there is \\ \textbf{no} such bound: \ that would be \\ the busy beaver of "
+            flush(r"for a universal machine there is \\ \textbf{no} such bound: \ that would be \\ the busy beaver of "
                   r"every size", font_size=19, color=NO),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.22).next_to(ax, RIGHT, buff=0.5).align_to(ax, UP)
         fit_right(notes)

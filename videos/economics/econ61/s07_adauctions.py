@@ -41,13 +41,13 @@ class AdAuctions(VoiceoverScene):
                    color=AD).next_to(t2, UP, buff=0.2)
         P, Q = G["plain"]["bid only"], G["plain"]["quality"]
         side = VGroup(
-            label(r"quality: \ how often searchers click this ad, \\ relative to an average ad", font_size=18,
+            flush(r"quality: \ how often searchers click this ad, \\ relative to an average ad", font_size=18,
                   color=GREY_A),
             label(rf"by bid: \ {P['total_clicks']:.2f} clicks and \${P['revenue']:.3f} a search", font_size=19,
                   color=GREY_B),
             label(rf"by score: \ {Q['total_clicks']:.2f} clicks and \${Q['revenue']:.3f} a search", font_size=19,
                   color=AD),
-            label(r"each pays the least bid that keeps its slot: \\ the next score over its own quality",
+            flush(r"each pays the least bid that keeps its slot: \\ the next score over its own quality",
                   font_size=18, color=WHITE),
             label(rf"a reserve of \$1.50: \ \${G['reserve']['quality']['revenue']:.3f} a search", font_size=19,
                   color=SURGE),

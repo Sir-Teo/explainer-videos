@@ -25,9 +25,9 @@ class Kinks(VoiceoverScene):
         pick = Dot(a.c2p(A, 0), radius=0.12, color=WHO["chidi"])
         rows = VGroup(
             label(r"Chidi: \ a coconut is worth 1.2 fish to him, \ always", font_size=24, color=WHO["chidi"]),
-            label(r"fish \$6, \ coconuts \$10: \\ a coconut costs 1.67 fish at the market", font_size=24),
+            flush(r"fish \$6, \ coconuts \$10: \\ a coconut costs 1.67 fish at the market", font_size=24),
             label(r"so he buys only fish: \ a corner", font_size=26, color=E.ACCENT),
-            label(r"at a corner the rates need not be equal: \\ $\text{MRS} \ne p_x/p_y$, \ and he'd trade further "
+            flush(r"at a corner the rates need not be equal: \\ $\text{MRS} \ne p_x/p_y$, \ and he'd trade further "
                   r"\\ if he could buy negative coconuts", font_size=22, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.45)
         with self.voiceover(
@@ -139,15 +139,15 @@ class Kinks(VoiceoverScene):
         kline = DashedLine(h.c2p(cr["kink"], 0), h.c2p(cr["kink"], hmax * 1.05), color=E.ACCENT, stroke_width=2)
         rows = VGroup(
             label(r"the earned income tax credit, \ one child, \ 2008", font_size=24, color=BUDGET),
-            label(r"below \$8{,}580 \ each dollar earned brings 34 cents more; \\ then nothing more", font_size=21),
-            label(rf"simulated: \ 4{{,}}000 earners; \ share at the kink: \\ elasticity 0: \ "
+            flush(r"below \$8{,}580 \ each dollar earned brings 34 cents more; \\ then nothing more", font_size=21),
+            flush(rf"simulated: \ 4{{,}}000 earners; \ share at the kink: \\ elasticity 0: \ "
                   rf"{100 * cr['by_e']['0']['at_kink']:.1f}\%; \ 0.25: \ {100 * cr['by_e']['0.25']['at_kink']:.1f}\%;"
                   rf" \ 1: \ {100 * cr['by_e']['1']['at_kink']:.1f}\%", font_size=21, color=IC),
-            label(r"Saez (2010), \ IRS tax returns: \ bunching at the first kink, \\ but only among the "
+            flush(r"Saez (2010), \ IRS tax returns: \ bunching at the first kink, \\ but only among the "
                   r"self-employed \ (elasticity near 1); \\ wage earners: \ none", font_size=21, color=E.ACCENT),
-            label(r"the model also piles people at the second kink; \\ Saez found no pile there: \ the first kink is "
+            flush(r"the model also piles people at the second kink; \\ Saez found no pile there: \ the first kink is "
                   r"\\ the lowest income with the whole credit", font_size=21, color=GREY_A),
-            label(r"a kink reveals how much people respond, \\ and what they can adjust: \ often the report, \\ not "
+            flush(r"a kink reveals how much people respond, \\ and what they can adjust: \ often the report, \\ not "
                   r"the work", font_size=21, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.22).to_edge(RIGHT, buff=0.35)
         tag = published_tag(r"Saez, AEJ: Policy 2(3) (2010), table 1; simulated earners", corner=DR, font_size=12)

@@ -57,11 +57,11 @@ class Borders(VoiceoverScene):
         bl = label(r"about $-25\%$", font_size=19, color=E.ACCENT).next_to(brace, RIGHT, buff=0.1)
         side = VGroup(
             label(r"Melissa Dell, \ 2010", font_size=24, color=E.ACCENT),
-            label(r"the mita, \ 1573--1812: \\ forced labour in the silver \\ and mercury mines", font_size=19,
+            flush(r"the mita, \ 1573--1812: \\ forced labour in the silver \\ and mercury mines", font_size=19,
                   color=GREY_A),
-            label(r"inside its boundary today: \\ household consumption about 25\% lower; \\ stunting about 6 points "
+            flush(r"inside its boundary today: \\ household consumption about 25\% lower; \\ stunting about 6 points "
                   r"higher", font_size=19, color=MORT),
-            label(r"through land tenure \\ and public goods \ (roads)", font_size=19, color=INST),
+            flush(r"through land tenure \\ and public goods \ (roads)", font_size=19, color=INST),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.3)
         tag = illustrative_tag(r"illustrative points; \ the jump is Dell's estimate", corner=DL, font_size=13)
         ptag = published_tag(r"Dell, Econometrica 78(6) (2010): \ 1863--1903, \ abstract", corner=DR, font_size=12)

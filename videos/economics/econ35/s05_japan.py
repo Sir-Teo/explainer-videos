@@ -112,9 +112,9 @@ class Japan(VoiceoverScene):
         exb, imb, tot = bars(J["exp_obs"], SILK, -0.28), bars(J["imp_obs"], WOOL, 0.0), bars(J["total"], WHITE,
                                                                                            0.28)
         side = VGroup(
-            label(r"pink: \ exports, \\ valued at old prices", font_size=17, color=SILK),
-            label(r"purple: \ imports, \\ valued at old prices", font_size=17, color=WOOL),
-            label(rf"white: \ the total, \\ negative in {J['negative']} \\ of {len(ys)} years", font_size=18,
+            flush(r"pink: \ exports, \\ valued at old prices", font_size=17, color=SILK),
+            flush(r"purple: \ imports, \\ valued at old prices", font_size=17, color=WOOL),
+            flush(rf"white: \ the total, \\ negative in {J['negative']} \\ of {len(ys)} years", font_size=18,
                   color=WHITE),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.3)
         eq = label(r"$p^{a} \cdot T < 0$", font_size=34, color=E.ACCENT).to_edge(UP, buff=0.35)

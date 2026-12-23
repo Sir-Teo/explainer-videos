@@ -33,13 +33,13 @@ class Groups(WatchScene):
             arrows.add(Arrow(pos[a], pos[b], buff=0.1, stroke_width=2, color=HEAD, max_tip_length_to_length_ratio=0.08))
         seq = mono(" ".join(str(x) for x in powers[:12]) + " ...", 20, HEAD)
         notes = VGroup(
-            label(rf"$Z_{{{p}}}^*$: \ the nonzero numbers mod {p}, \\ under multiplication: \ a \textbf{{group}}",
+            flush(rf"$Z_{{{p}}}^*$: \ the nonzero numbers mod {p}, \\ under multiplication: \ a \textbf{{group}}",
                   font_size=22, color=WHITE),
-            label(rf"${g}^0, {g}^1, {g}^2, \ldots$ \ visits all {p - 1} of them: \\ {g} is a \textbf{{generator}}",
+            flush(rf"${g}^0, {g}^1, {g}^2, \ldots$ \ visits all {p - 1} of them: \\ {g} is a \textbf{{generator}}",
                   font_size=22, color=HEAD),
-            label(r"for every prime $p$, \ $Z_p^*$ is \textbf{cyclic}: \\ some $g$ generates it \ (Gauss)", font_size=22,
+            flush(r"for every prime $p$, \ $Z_p^*$ is \textbf{cyclic}: \\ some $g$ generates it \ (Gauss)", font_size=22,
                   color=YES),
-            label(r"$g^x$ is easy \ (chapter 2); \\ getting $x$ back from $g^x$ \\ is the \textbf{discrete logarithm}",
+            flush(r"$g^x$ is easy \ (chapter 2); \\ getting $x$ back from $g^x$ \\ is the \textbf{discrete logarithm}",
                   font_size=22, color=NO),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).move_to([3.4, 0.0, 0])
         fit_right(notes)
@@ -131,11 +131,11 @@ class Groups(WatchScene):
         xl = label(r"exponent $x$", font_size=17, color=GREY_A).next_to(ax, DOWN, buff=0.15)
         yl = label(rf"${gq}^x \bmod {q}$", font_size=17, color=GREY_A).next_to(ax, UP, buff=0.1).align_to(ax, LEFT)
         notes = VGroup(
-            label(r"forward: \ smooth growth, \\ then the remainder scatters it", font_size=21, color=WHITE),
-            label(r"backward: \ given a height, \\ find its exponent", font_size=21, color=NO),
-            label(r"no pattern to follow: \ the best \\ general methods take about \\ $\sqrt{p}$ steps \ (chapter 8)",
+            flush(r"forward: \ smooth growth, \\ then the remainder scatters it", font_size=21, color=WHITE),
+            flush(r"backward: \ given a height, \\ find its exponent", font_size=21, color=NO),
+            flush(r"no pattern to follow: \ the best \\ general methods take about \\ $\sqrt{p}$ steps \ (chapter 8)",
                   font_size=21, color=HEAD),
-            label(r"a \textbf{one-way function}, \ as far as \\ anyone knows: \ easy forward, \\ hard to invert",
+            flush(r"a \textbf{one-way function}, \ as far as \\ anyone knows: \ easy forward, \\ hard to invert",
                   font_size=21, color=YES),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).next_to(ax, RIGHT, buff=0.7).align_to(ax, UP)
         fit_right(notes)

@@ -125,12 +125,12 @@ class FmIndex(WatchScene):
         edges = VGroup(Line(nodes[0].get_bottom(), nodes[1].get_top(), color=GREY_B),
                        Line(nodes[0].get_bottom(), nodes[2].get_top(), color=GREY_B))
         side = VGroup(
-            label(r"split the alphabet in half; \\ one bit per character says which half", font_size=22, color=WHITE),
-            label(r"recurse on each half: \\ $\log_2 \sigma$ levels of bit vectors", font_size=22, color=WHITE),
-            label(r"$\mathrm{rank}_n(L, i)$: \ a binary rank at each level, \\ following $n$ down", font_size=22,
+            flush(r"split the alphabet in half; \\ one bit per character says which half", font_size=22, color=WHITE),
+            flush(r"recurse on each half: \\ $\log_2 \sigma$ levels of bit vectors", font_size=22, color=WHITE),
+            flush(r"$\mathrm{rank}_n(L, i)$: \ a binary rank at each level, \\ following $n$ down", font_size=22,
                   color=LAM),
-            label(r"binary rank in $O(1)$ with $o(n)$ extra bits \\ (Jacobson, \ 1989)", font_size=22, color=HEAD),
-            label('compressed wavelet vectors: \\ zero-order entropy plus redundancy; \\\\ higher-order bounds need more machinery',
+            flush(r"binary rank in $O(1)$ with $o(n)$ extra bits \\ (Jacobson, \ 1989)", font_size=22, color=HEAD),
+            flush('compressed wavelet vectors: \\ zero-order entropy plus redundancy; \\\\ higher-order bounds need more machinery',
                   font_size=22, color=YES),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.28).to_edge(RIGHT, buff=0.4)
         if side.width > 6.2:

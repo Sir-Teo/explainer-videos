@@ -124,7 +124,7 @@ class Pebbles(WatchScene):
         head = label("Classical multiplication: \\ two-level movement proof sketch", font_size=36).to_edge(UP, buff=0.35)
         steps = VGroup(
             label(r"1. \ cut any schedule into segments of $M$ loads and stores", font_size=24, color=GREY_A),
-            label("2. \\ boundary values and transfers constrain supported index projections", font_size=24,
+            flush("2. \\ boundary values and transfers constrain supported index projections", font_size=24,
                   color=GREY_A),
             label(r"3. \ the Loomis--Whitney inequality: \ with $a$, \ $b$, \ $c$ elements of the three, \ at most "
                   r"$\sqrt{abc}$ multiplications", font_size=24, color=DATA),

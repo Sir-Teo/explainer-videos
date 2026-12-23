@@ -27,10 +27,10 @@ class Limits(VoiceoverScene):
                      font_size=32, color=THEORY)
         side = VGroup(
             eq,
-            label(r"$\lambda$: \ the cost of a unit \\ of information", font_size=18, color=WHITE),
-            label(r"green, \ teal, \ gold, \ red: \\ $\lambda$ = 0.02, \ 0.1, \ 0.3, \ 1", font_size=18,
+            flush(r"$\lambda$: \ the cost of a unit \\ of information", font_size=18, color=WHITE),
+            flush(r"green, \ teal, \ gold, \ red: \\ $\lambda$ = 0.02, \ 0.1, \ 0.3, \ 1", font_size=18,
                   color=GREY_A),
-            label(r"dear attention: \\ choices barely respond \\ to what is at stake", font_size=18, color=LOSS),
+            flush(r"dear attention: \\ choices barely respond \\ to what is at stake", font_size=18, color=LOSS),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.33).to_edge(RIGHT, buff=0.3)
         tag = published_tag(tables.LIMITS_45.tag + r"; \ the Island", corner=DR, font_size=11)
         with self.voiceover(

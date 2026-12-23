@@ -42,10 +42,10 @@ class VFI(VoiceoverScene):
                       color=VALUE).to_edge(UP, buff=0.3).shift(RIGHT * 2.2)
         side = VGroup(
             label(rf"a grid of {K['n']:,} cake sizes".replace(",", "{,}"), font_size=19, color=GREY_A),
-            label(r"$V_n$: \ the best you can do \\ if the world ends after $n$ days", font_size=19, color=VALUE),
+            flush(r"$V_n$: \ the best you can do \\ if the world ends after $n$ days", font_size=19, color=VALUE),
             label(r"$V_1$: \ eat it all today", font_size=19, color=GREY_B),
             label(r"by $V_{100}$, \ nothing moves", font_size=19, color=VALUE),
-            label(r"dashed: \ the exact answer \\ from chapter three", font_size=19, color=WHITE),
+            flush(r"dashed: \ the exact answer \\ from chapter three", font_size=19, color=WHITE),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.3).shift(DOWN * 0.4)
         tag = island_tag(corner=DR, font_size=14)
         with self.voiceover(
@@ -89,9 +89,9 @@ class VFI(VoiceoverScene):
         dots = VGroup(*[Dot(ax.ax.c2p(x, np.log10(y)), radius=0.03, color=VALUE) for x, y in zip(it, g) if y > 0])
         side = VGroup(
             MathTex(r"\| TV - TW \| \le \beta\, \| V - W \|", font_size=32, color=E.ACCENT),
-            label(rf"each step shrinks the gap by $\beta = {K['beta']}$: \\ a straight line on a log scale \\ "
+            flush(rf"each step shrinks the gap by $\beta = {K['beta']}$: \\ a straight line on a log scale \\ "
                   rf"(measured ratio {K['ratio']:.3f})", font_size=19, color=VALUE),
-            label(r"Blackwell, \ 1965: \ more tomorrow is never worse, \\ and the future is discounted, \\ so the "
+            flush(r"Blackwell, \ 1965: \ more tomorrow is never worse, \\ and the future is discounted, \\ so the "
                   r"recipe is a contraction", font_size=19, color=GREY_A),
             label(r"one fixed point, \ reached from any start", font_size=20, color=E.ACCENT),
             label(rf"here: \ {K['iterations']} steps to $10^{{-10}}$", font_size=19, color=GREY_A),
@@ -135,11 +135,11 @@ class VFI(VoiceoverScene):
                                                                                        np.array(K["c"])[keep])])
         exact = path(ax, [0, 1], [0, 1 - K["beta"]], WHITE, 2.5, smooth=False)
         side = VGroup(
-            label(r"dots: \ the computer's policy, \\ read off the grid", font_size=19, color=POLICY),
+            flush(r"dots: \ the computer's policy, \\ read off the grid", font_size=19, color=POLICY),
             label(r"line: \ $c = (1 - \beta) w$", font_size=19, color=WHITE),
-            label(rf"on average it eats {100 * K['share']:.1f}\% \\ instead of {100 * (1 - K['beta']):.0f}\%: "
+            flush(rf"on average it eats {100 * K['share']:.1f}\% \\ instead of {100 * (1 - K['beta']):.0f}\%: "
                   r"\\ the grid can only cut thousandths", font_size=19, color=HOLD),
-            label(r"finer grids, \ or smarter methods, \\ close the gap", font_size=19, color=GREY_A),
+            flush(r"finer grids, \ or smarter methods, \\ close the gap", font_size=19, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).to_edge(RIGHT, buff=0.3)
         tag = island_tag(corner=DR, font_size=14)
         with self.voiceover(

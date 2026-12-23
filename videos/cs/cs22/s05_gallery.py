@@ -35,10 +35,10 @@ class Gallery(WatchScene):
             tri = Polygon(f(g), f((t[0] - 2, 2)), f(t), f((t[0] + 2, 2)), stroke_width=0).set_fill(HEAD, 0.25)
             views.add(tri)
         side = VGroup(
-            label('Klee (1973): \\ a simple polygon without holes; \\\\ point guards see in every direction', font_size=23, color=WHITE),
-            label(r"Chv\'atal (1975): \ $\lfloor n/3 \rfloor$ always suffice, \\ and sometimes are needed", font_size=23,
+            flush('Klee (1973): \\ a simple polygon without holes; \\\\ point guards see in every direction', font_size=23, color=WHITE),
+            flush(r"Chv\'atal (1975): \ $\lfloor n/3 \rfloor$ always suffice, \\ and sometimes are needed", font_size=23,
                   color=YES),
-            label(rf"this comb has {len(P)} walls and {len(tips)} teeth: \\ no guard sees into two tips, \\ so it needs "
+            flush(rf"this comb has {len(P)} walls and {len(tips)} teeth: \\ no guard sees into two tips, \\ so it needs "
                   rf"{len(tips)} $= \lfloor {len(P)}/3 \rfloor$", font_size=23, color=HEAD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.45)
         if side.width > 5.4:
@@ -85,13 +85,13 @@ class Gallery(WatchScene):
         stars = VGroup(*[Star(n=5, outer_radius=0.2, inner_radius=0.09, color=THREE[best], fill_opacity=1).move_to(
             f(P[i])) for i in range(n) if col[i] == best])
         side = VGroup(
-            label(r"1. \ triangulate the polygon \\ (every polygon has an \textbf{ear}: \ Meisters, \ 1975)",
+            flush(r"1. \ triangulate the polygon \\ (every polygon has an \textbf{ear}: \ Meisters, \ 1975)",
                   font_size=21, color=WHITE),
-            label(r"2. \ the triangles form a tree, \ so walking it \\ colours the corners with three colours, \\ every "
+            flush(r"2. \ the triangles form a tree, \ so walking it \\ colours the corners with three colours, \\ every "
                   r"triangle getting all three", font_size=21, color=LAM),
-            label(rf"3. \ the colours split the {n} corners {counts[0]} + {counts[1]} + {counts[2]}: \\ the smallest "
+            flush(rf"3. \ the colours split the {n} corners {counts[0]} + {counts[1]} + {counts[2]}: \\ the smallest "
                   rf"class has at most $\lfloor n/3 \rfloor = {n // 3}$", font_size=21, color=YES),
-            label(rf"4. \ put a guard on each of its {counts[best]} corners: \\ every triangle has one, \ and a triangle \\ "
+            flush(rf"4. \ put a guard on each of its {counts[best]} corners: \\ every triangle has one, \ and a triangle \\ "
                   r"is seen entirely from any corner", font_size=21, color=HEAD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.4)
         if side.width > 6.4:

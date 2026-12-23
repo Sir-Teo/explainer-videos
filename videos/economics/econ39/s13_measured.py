@@ -111,9 +111,9 @@ class Measured(VoiceoverScene):
                                       rf"{g['unexplained']:.2f}", font_size=17, color=WHITE).next_to(np.array(
                                           [-2.0, y - 0.5, 0]), DOWN, buff=0.05, aligned_edge=LEFT)))
         side = VGroup(
-            label(r"controls: \ schooling, \ experience, \\ union, \ race, \ marriage, \ region", font_size=16,
+            flush(r"controls: \ schooling, \ experience, \\ union, \ race, \ marriage, \ region", font_size=16,
                   color=GREY_A),
-            label(r"`unexplained' is not \\ `discrimination': \\ omitted skills and hours \\ inflate it; \ "
+            flush(r"`unexplained' is not \\ `discrimination': \\ omitted skills and hours \\ inflate it; \ "
                   r"controls \\ shaped by discrimination \\ (occupation) shrink it", font_size=17, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).to_edge(RIGHT, buff=0.35).shift(DOWN * 0.4)
         tag = data_tag(r"Current Population Survey, \ 1978 and 1985, \ via Wooldridge's data", corner=DR,

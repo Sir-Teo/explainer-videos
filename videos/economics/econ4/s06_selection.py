@@ -43,10 +43,10 @@ class Selection(VoiceoverScene):
                    color=OLSC, stroke_width=4)
         rows = VGroup(
             label(rf"the Island's school records: \ {sc['n']:,} islanders".replace(",", "{,}"), font_size=25),
-            label(rf"least squares: \ each year of school, \\ ${100 * sc['ols']:.1f}\%$ higher earnings", font_size=25,
+            flush(rf"least squares: \ each year of school, \\ ${100 * sc['ols']:.1f}\%$ higher earnings", font_size=25,
                   color=OLSC),
             label(r"but who stays in school longer?", font_size=26, color=E.ACCENT),
-            label(r"the able: \ ability raises schooling \\ \emph{and} pay", font_size=25, color=ABILITY_HI),
+            flush(r"the able: \ ability raises schooling \\ \emph{and} pay", font_size=25, color=ABILITY_HI),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.5).shift(UP * 0.4)
         key = VGroup(Dot(radius=0.07, color=ABILITY_LO), label(r"less able", font_size=20, color=ABILITY_LO),
                      Dot(radius=0.07, color=ABILITY_HI), label(r"more able", font_size=20, color=ABILITY_HI)).arrange(
@@ -127,10 +127,10 @@ class Selection(VoiceoverScene):
 
         rows = VGroup(
             label(r"who signs up for a training programme?", font_size=30, color=E.ACCENT),
-            label(r"people whose earnings have just fallen \\ (Ashenfelter's dip, 1978)", font_size=25),
+            flush(r"people whose earnings have just fallen \\ (Ashenfelter's dip, 1978)", font_size=25),
             label(r"people who expect to gain the most", font_size=25),
-            label(r"people with less going for them \\ in the first place", font_size=25),
-            label(r"compare trainees with everyone else, \\ and you compare different people", font_size=26,
+            flush(r"people with less going for them \\ in the first place", font_size=25),
+            flush(r"compare trainees with everyone else, \\ and you compare different people", font_size=26,
                   color=NONEXP),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).to_edge(LEFT, buff=0.6).shift(UP * 0.2)
         # a schematic of the dip: the shape Ashenfelter found, not his numbers

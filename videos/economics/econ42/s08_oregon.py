@@ -32,9 +32,9 @@ class Oregon(VoiceoverScene):
                     r"{\bar d_{\text{drawn}} - \bar d_{\text{not}}}", font_size=34),
             label(rf"first stage: \ {100 * L['first_stage']:.0f} points \ (Oregon: \ about "
                   rf"{L['oregon']['first_stage']})", font_size=20, color=LOTTO),
-            label(r"everyone drawn is compared with \\ everyone not drawn, \ insured or not", font_size=19,
+            flush(r"everyone drawn is compared with \\ everyone not drawn, \ insured or not", font_size=19,
                   color=GREY_A),
-            label(r"so the comparison is fair, \\ and the gap is scaled up by \\ the first stage", font_size=19,
+            flush(r"so the comparison is fair, \\ and the gap is scaled up by \\ the first stage", font_size=19,
                   color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).move_to(RIGHT * 2.6 + UP * 0.2)
         tag = island_tag(corner=DR, font_size=14)
@@ -111,12 +111,12 @@ class Oregon(VoiceoverScene):
         tl = label(rf"the truth: \ {Sy['true']:g}", font_size=16, color=GAIN).next_to(ax.ax.c2p(Sy["true"], 1.0),
                                                                                     UP, buff=0.08)
         side = VGroup(
-            label(rf"{L['runs']} lotteries on \\ the Island, \ each \\ with 12,000 measured", font_size=17,
+            flush(rf"{L['runs']} lotteries on \\ the Island, \ each \\ with 12,000 measured", font_size=17,
                   color=GREY_A),
-            label(rf"red: \ significant: \\ only {100 * Sy['power']:.0f}\% of runs", font_size=18, color=LOSS),
-            label(rf"smallest effect \\ reliably found: \\ about {Sy['mde']:.1f} mmHg", font_size=18,
+            flush(rf"red: \ significant: \\ only {100 * Sy['power']:.0f}\% of runs", font_size=18, color=LOSS),
+            flush(rf"smallest effect \\ reliably found: \\ about {Sy['mde']:.1f} mmHg", font_size=18,
                   color=E.ACCENT),
-            label(rf"depression, \ same runs: \\ found {100 * Sd['power']:.0f}\% of the time", font_size=18,
+            flush(rf"depression, \ same runs: \\ found {100 * Sd['power']:.0f}\% of the time", font_size=18,
                   color=UNEMP),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.35)
         tag = island_tag(corner=DR, font_size=14)

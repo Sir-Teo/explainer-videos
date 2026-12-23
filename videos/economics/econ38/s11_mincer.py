@@ -26,11 +26,11 @@ class Mincer(VoiceoverScene):
         fit = seg(ax, 8, Mi["card_icpt"] + 8 * Mi["card_slope"], 18, Mi["card_icpt"] + 18 * Mi["card_slope"],
                   WHITE, 2.4, dashed=True)
         side = VGroup(
-            label(rf"{Mi['n_card']:,} young men \\ (Card's sample, \ 1976)", font_size=18, color=GREY_A),
+            flush(rf"{Mi['n_card']:,} young men \\ (Card's sample, \ 1976)", font_size=18, color=GREY_A),
             label(r"dot size: \ how many", font_size=16, color=GREY_A),
-            label(rf"roughly a straight line: \\ about {100 * Mi['card_slope']:.0f}\% a year \\ before any "
+            flush(rf"roughly a straight line: \\ about {100 * Mi['card_slope']:.0f}\% a year \\ before any "
                   r"controls", font_size=18, color=SCHOOL),
-            label(r"a bump at 12 and 16: \\ diplomas pay", font_size=17, color=WHITE),
+            flush(r"a bump at 12 and 16: \\ diplomas pay", font_size=17, color=WHITE),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.4)
         tag = data_tag(r"Card (1995), \ via Wooldridge's data", corner=DR, font_size=12)
         with self.voiceover(
@@ -67,11 +67,11 @@ class Mincer(VoiceoverScene):
         ln = path(ax, x, prof, WAGE, 3.4)
         pk = dot(ax, Mi["peak_exper"], b[2] * Mi["peak_exper"] + b[3] * Mi["peak_exper"] ** 2, E.ACCENT, 0.08)
         side = VGroup(
-            label(rf"$\rho$ = {b[1]:.3f} \ (s.e.\ {se[1]:.3f}): \\ {100 * b[1]:.1f}\% more per year of school",
+            flush(rf"$\rho$ = {b[1]:.3f} \ (s.e.\ {se[1]:.3f}): \\ {100 * b[1]:.1f}\% more per year of school",
                   font_size=20, color=SCHOOL),
-            label(rf"experience: \ +{100 * b[2]:.1f}\% a year at first, \\ flattening to a peak \\ after "
+            flush(rf"experience: \ +{100 * b[2]:.1f}\% a year at first, \\ flattening to a peak \\ after "
                   rf"{Mi['peak_exper']:.0f} years", font_size=18, color=WAGE),
-            label(rf"{Mi['n']} workers, \ the 1976 CPS; \\ $R^2$ = {Mi['r2']:.2f}", font_size=17, color=GREY_A),
+            flush(rf"{Mi['n']} workers, \ the 1976 CPS; \\ $R^2$ = {Mi['r2']:.2f}", font_size=17, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).move_to(RIGHT * 3.4 + DOWN * 0.9)
         tag = data_tag(r"the 1976 Current Population Survey, \ via Wooldridge's data", corner=DR, font_size=12)
         book = VGroup(label(r"1974", font_size=30, color=E.ACCENT),

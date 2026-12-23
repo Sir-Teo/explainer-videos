@@ -63,13 +63,13 @@ class Piece(VoiceoverScene):
         after_x = [max(2.5, 1.5 + 8.0 * x) for x in able]
         after = VGroup(*[Dot(a.c2p(x, 0.35), radius=0.055, color=EFFORT) for x in after_x])
         side = VGroup(
-            label(r"paid by the hour, \ everyone does the standard: \\ more earns nothing", font_size=21,
+            flush(r"paid by the hour, \ everyone does the standard: \\ more earns nothing", font_size=21,
                   color=GREY_B),
-            label(r"paid by the piece, \ each fits as many \\ as their skill makes worth it", font_size=21,
+            flush(r"paid by the piece, \ each fits as many \\ as their skill makes worth it", font_size=21,
                   color=EFFORT),
-            label(r"and who works there changes: \\ quick installers stay and apply; \\ slow ones are likelier to leave",
+            flush(r"and who works there changes: \\ quick installers stay and apply; \\ slow ones are likelier to leave",
                   font_size=21, color=PAY),
-            label(r"two effects: \ the same people work harder, \\ and different people take the job", font_size=22,
+            flush(r"two effects: \ the same people work harder, \\ and different people take the job", font_size=22,
                   color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.35)
         tag = illustrative_tag(r"illustrative: \ Lazear's model, \ not Lazear's data", corner=DR, font_size=13)

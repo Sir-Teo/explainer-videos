@@ -46,7 +46,7 @@ class ZeroKnowledge(WatchScene):
             label(r"if she knows the word, \ she always can; \ if not, \ she is caught half the time", font_size=21,
                   color=NO),
             label(r"20 rounds: \ a bluffer survives with probability $2^{-20}$", font_size=21, color=HEAD),
-            label(r"Victor learns \textbf{nothing} about the word: \ he could have filmed the same video with an "
+            flush(r"Victor learns \textbf{nothing} about the word: \ he could have filmed the same video with an "
                   r"actor \\ by editing out the failures", font_size=21, color=YES),
             label(r"Quisquater and others, \ ``How to explain zero-knowledge protocols to your children'' \ (1989)",
                   font_size=19, color=GREY_A),
@@ -114,10 +114,10 @@ class ZeroKnowledge(WatchScene):
                          row_h=0.42, font_size=20, mono_cols=(), colors=[[WHITE, NO, GREY_A]] * len(rows))
         tab.next_to(head, DOWN, buff=0.45).to_edge(LEFT, buff=1.0)
         notes = VGroup(
-            label(rf"a cheating prover with a colouring that has \\ {z['bad_edges']} bad edges out of {z['m']}",
+            flush(rf"a cheating prover with a colouring that has \\ {z['bad_edges']} bad edges out of {z['m']}",
                   font_size=21, color=WHITE),
             label(r"caught whenever the verifier picks a bad edge", font_size=21, color=NO),
-            label(r"with one bad edge, \ the worst case: \\ survival $(1 - 1/m)^k$", font_size=21, color=HEAD),
+            flush(r"with one bad edge, \ the worst case: \\ survival $(1 - 1/m)^k$", font_size=21, color=HEAD),
             label(rf"{z['rounds_for_1e9']} rounds make it $< 10^{{-9}}$", font_size=22, color=YES),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).next_to(tab, RIGHT, buff=0.7).align_to(tab, UP)
         fit_right(notes)
@@ -149,7 +149,7 @@ class ZeroKnowledge(WatchScene):
                      label(r"simulated, \ no colouring known", font_size=19, color=HEAD)).arrange(RIGHT, buff=0.5)
         leg.next_to(bars, DOWN, buff=0.4)
         lines = VGroup(
-            label(r"what the verifier sees each round: \\ two different colours, \ uniformly random", font_size=21,
+            flush(r"what the verifier sees each round: \\ two different colours, \ uniformly random", font_size=21,
                   color=WHITE),
             label('a simulator samples the same ordered-colour-pair marginal without a colouring', font_size=21, color=HEAD),
             label(r"6,000 rounds each: \ every pair near $\tfrac16$", font_size=21, color=YES),

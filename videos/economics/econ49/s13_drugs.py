@@ -29,10 +29,10 @@ class Drugs(VoiceoverScene):
         pmk = DashedLine(ax.ax.c2p(0, pm), ax.ax.c2p(qm, pm), color=DRUG, stroke_width=2.0)
         side = VGroup(
             label(rf"making a course: \ \${c:.0f}", font_size=17, color=GREY_B),
-            label(rf"under the patent: \\ \${pm:.0f}, \ {qm:.0f} thousand \\ courses", font_size=17, color=DRUG),
-            label(rf"green: \ \${D['profit'] / 1000:.2f} million \\ a year, \ which pays \\ for the discovery",
+            flush(rf"under the patent: \\ \${pm:.0f}, \ {qm:.0f} thousand \\ courses", font_size=17, color=DRUG),
+            flush(rf"green: \ \${D['profit'] / 1000:.2f} million \\ a year, \ which pays \\ for the discovery",
                   font_size=17, color=GAIN),
-            label(rf"red: \ \${D['dwl'] / 1000:.2f} million a year \\ of treatment not given, \\ until generics",
+            flush(rf"red: \ \${D['dwl'] / 1000:.2f} million a year \\ of treatment not given, \\ until generics",
                   font_size=17, color=LOSS),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.3)
         tag = island_tag(corner=DR, font_size=14)

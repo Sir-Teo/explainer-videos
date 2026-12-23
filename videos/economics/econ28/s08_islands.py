@@ -48,12 +48,12 @@ class Islands(VoiceoverScene):
         d1 = dot(ax, I["sigma_m_wild"], w["slope"], color=INFL, r=0.09)
         side = VGroup(
             MathTex(r"\theta = \frac{\sigma_z^2}{\sigma_z^2 + \sigma_m^2}", font_size=36, color=EXPECT),
-            label(r"the share of a price rise \\ a producer reads as real", font_size=19, color=GREY_A),
-            label(rf"calm money ($\sigma_m = {I['sigma_m_calm']}$): \\ output responds {c['slope']:.2f}", font_size=19,
+            flush(r"the share of a price rise \\ a producer reads as real", font_size=19, color=GREY_A),
+            flush(rf"calm money ($\sigma_m = {I['sigma_m_calm']}$): \\ output responds {c['slope']:.2f}", font_size=19,
                   color=OUTPUT),
-            label(rf"wild money ($\sigma_m = {I['sigma_m_wild']:.0f}$): \\ only {w['slope']:.2f}", font_size=19,
+            flush(rf"wild money ($\sigma_m = {I['sigma_m_wild']:.0f}$): \\ only {w['slope']:.2f}", font_size=19,
                   color=INFL),
-            label(r"the trade-off is steepest \\ where inflation is volatile: \\ Lucas, \ 1973, \ across countries",
+            flush(r"the trade-off is steepest \\ where inflation is volatile: \\ Lucas, \ 1973, \ across countries",
                   font_size=19, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.3)
         tag = island_tag(corner=DR, font_size=14)

@@ -72,10 +72,10 @@ class Bayesian(VoiceoverScene):
         T = Dot(a.c2p(thr, 0), radius=0.1, color=EQ)
         now = Dot(a.c2p(b["prior_tough"], b["prior_tough"] * -2 + (1 - b["prior_tough"]) * 2), radius=0.09, color=ANA)
         side = VGroup(
-            label(r"entering pays against a weak Ana \ (+2), \\ and costs against a tough one \ ($-2$)", font_size=21),
-            label(rf"Bo enters if the chance Ana is tough \\ is below {thr:.1f}", font_size=22, color=EQ),
-            label(r"so a weak Ana would like to look tough, \\ and a tough one to prove it", font_size=22, color=HOLD),
-            label(r"signalling and reputation: \ Part 13; \\ bidding without knowing others' values: \ Part 16; \\ "
+            flush(r"entering pays against a weak Ana \ (+2), \\ and costs against a tough one \ ($-2$)", font_size=21),
+            flush(rf"Bo enters if the chance Ana is tough \\ is below {thr:.1f}", font_size=22, color=EQ),
+            flush(r"so a weak Ana would like to look tough, \\ and a tough one to prove it", font_size=22, color=HOLD),
+            flush(r"signalling and reputation: \ Part 13; \\ bidding without knowing others' values: \ Part 16; \\ "
                   r"choosing what others get to know: \ Part 53", font_size=21, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.4)
         tag = island_tag(corner=DR, font_size=15)

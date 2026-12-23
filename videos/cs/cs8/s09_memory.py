@@ -79,7 +79,7 @@ class Memory(WatchScene):
                   color=GREY_A),
             label(r"\textit{speculative}: \ go anyway; \ check when the store's address arrives", font_size=22,
                   color=GREY_A),
-            label("load-PC wait table: \\ a simplified historical load-wait policy",
+            flush("load-PC wait table: \\ a simplified historical load-wait policy",
                   font_size=22, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.16).to_edge(DOWN, buff=0.35)
         with self.voiceover(

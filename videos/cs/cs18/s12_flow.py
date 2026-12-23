@@ -31,12 +31,12 @@ class Flow(WatchScene):
         g, nodes, es = self.network(d)
         flow_lab = mono("flow = 0", 26, YES).move_to([3.2, 2.2, 0])
         pts = VGroup(
-            label(r"each pipe has a \textbf{capacity}; \\ send as much as possible from $s$ to $t$", font_size=21,
+            flush(r"each pipe has a \textbf{capacity}; \\ send as much as possible from $s$ to $t$", font_size=21,
                   color=GREY_A),
-            label(r"find a path with room on every edge, \\ push its bottleneck, \ repeat", font_size=21,
+            flush(r"find a path with room on every edge, \\ push its bottleneck, \ repeat", font_size=21,
                   color=GREY_A),
-            label(r"the \textbf{residual graph} \\ lets later paths undo earlier pushes", font_size=21, color=HEAD),
-            label(r"Edmonds and Karp \ (1972): \\ always the \textbf{shortest} path: \ $O(VE^2)$", font_size=21,
+            flush(r"the \textbf{residual graph} \\ lets later paths undo earlier pushes", font_size=21, color=HEAD),
+            flush(r"Edmonds and Karp \ (1972): \\ always the \textbf{shortest} path: \ $O(VE^2)$", font_size=21,
                   color=YES),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.4).shift(DOWN * 0.7)
         if pts.width > 6.0:
@@ -96,14 +96,14 @@ class Flow(WatchScene):
             n[0].set_fill(YES if k in side else LAM, 0.35)
         cutset = [(u, v) for u, v, _ in d["cut"]]
         steps = VGroup(
-            label(r"a \textbf{cut} splits the vertices, \ $s$ on one side, \ $t$ on the other; \\ its capacity is "
+            flush(r"a \textbf{cut} splits the vertices, \ $s$ on one side, \ $t$ on the other; \\ its capacity is "
                   r"what crosses forward", font_size=20, color=GREY_A),
-            label(r"every flow must cross every cut: \\ flow $\le$ capacity of any cut", font_size=20, color=GREY_A),
-            label(r"when no augmenting path is left, \\ the vertices reachable from $s$ in the residual graph \\ form a "
+            flush(r"every flow must cross every cut: \\ flow $\le$ capacity of any cut", font_size=20, color=GREY_A),
+            flush(r"when no augmenting path is left, \\ the vertices reachable from $s$ in the residual graph \\ form a "
                   r"cut whose edges are all full", font_size=20, color=YES),
             label(rf"so that flow equals that cut: \ here {d['flow']} \ $=$ \ " + r" \ $+$ \ ".join(
                 f"{c}" for _, _, c in d["cut"]), font_size=22, color=HEAD),
-            label(r"the \textbf{max-flow min-cut theorem} \\ (Ford and Fulkerson; \ Elias, \ Feinstein and Shannon; "
+            flush(r"the \textbf{max-flow min-cut theorem} \\ (Ford and Fulkerson; \ Elias, \ Feinstein and Shannon; "
                   r"\ 1956)", font_size=20, color=GREY_B),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.4)
         if steps.width > 6.2:
@@ -141,13 +141,13 @@ class Flow(WatchScene):
         w = {("s", "a"): 1000, ("s", "b"): 1000, ("a", "b"): 1, ("a", "t"): 1000, ("b", "t"): 1000}
         g, nodes, es = draw_graph(pos, list(w), directed=True, weights=w)
         pts = VGroup(
-            label(r"unlucky paths zig-zag through the middle edge: \\ one unit at a time", font_size=21,
+            flush(r"unlucky paths zig-zag through the middle edge: \\ one unit at a time", font_size=21,
                   color=GREY_A),
             label(rf"an unlucky choice: \ {words(d['bad_ff'])} augmentations", font_size=23, color=NO),
             label(rf"shortest paths \ (Edmonds--Karp): \ {d['bad_ek']}", font_size=23, color=YES),
-            label(rf"a random network of {d['big_n']} vertices and {d['big_m']} pipes: \\ flow {d['big_flow']}, \ "
+            flush(rf"a random network of {d['big_n']} vertices and {d['big_m']} pipes: \\ flow {d['big_flow']}, \ "
                   rf"{d['big_aug']} augmentations", font_size=20, color=GREY_B),
-            label(r"push--relabel \ (Goldberg and Tarjan, \ 1988) \\ and, \ since 2022, \ almost-linear time \ "
+            flush(r"push--relabel \ (Goldberg and Tarjan, \ 1988) \\ and, \ since 2022, \ almost-linear time \ "
                   r"(chapter 16)", font_size=20, color=HEAD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.22).to_edge(RIGHT, buff=0.5)
         if pts.width > 6.4:

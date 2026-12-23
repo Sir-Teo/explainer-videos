@@ -80,7 +80,7 @@ class PlayIt(VoiceoverScene):
             label(rf"C, \ services: \ {loss[s_]:.0f}\%, \ by far the most", font_size=20, color=GDP),
             label(rf"energy: \ {loss[e]:.1f}\%, \ nearly a third more than its sales predict", font_size=20,
                   color=LINK),
-            label(r"sales decide the ranking; \\ hard-to-replace inputs add a premium upstream", font_size=20,
+            flush(r"sales decide the ranking; \\ hard-to-replace inputs add a premium upstream", font_size=20,
                   color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.35)
         if side.width > 6.0:

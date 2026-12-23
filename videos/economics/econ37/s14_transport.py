@@ -61,10 +61,10 @@ class Transport(VoiceoverScene):
             nms.add(VGroup(label(n, font_size=16, color=col), label(f"{v:+d}\\%", font_size=17, color=WHITE))
                     .arrange(DOWN, buff=0.05).next_to(ax.ax.c2p(k + 1, -25), DOWN, buff=0.1))
         side = VGroup(
-            label(rf"each new highway \\ through a central city: \\ {B['per_highway']}\% of its people", font_size=19,
+            flush(rf"each new highway \\ through a central city: \\ {B['per_highway']}\% of its people", font_size=19,
                   color=ROAD),
-            label(r"the Island's town, \\ commuting 30\% cheaper:", font_size=19, color=E.AGORA),
-            label(rf"living within 8 km: \\ {100 * TR['within8']:.0f}\% $\to$ {100 * TR['within8_hw']:.0f}\%; \\ "
+            flush(r"the Island's town, \\ commuting 30\% cheaper:", font_size=19, color=E.AGORA),
+            flush(rf"living within 8 km: \\ {100 * TR['within8']:.0f}\% $\to$ {100 * TR['within8_hw']:.0f}\%; \\ "
                   rf"edge {TR['edge']:.0f} $\to$ {TR['edge_hw']:.0f} km", font_size=19, color=WHITE),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).to_edge(RIGHT, buff=0.6)
         tag = published_tag(tables.BAUM_SNOW_2007.tag + r"; \ the Island", corner=DR, font_size=12)
@@ -104,7 +104,7 @@ class Transport(VoiceoverScene):
             label(r"China", font_size=21, color=RENT),
             label(r"the world", font_size=21, color=E.ACCENT),
             label(rf"1980: \ {c80:.0f}\%; \ 2025: \ {c25:.0f}\%", font_size=19, color=WHITE),
-            label(r"the hukou: \\ schooling and benefits \\ tied to where \\ you were registered", font_size=18,
+            flush(r"the hukou: \\ schooling and benefits \\ tied to where \\ you were registered", font_size=18,
                   color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.5)
         tag = data_tag(r"HYDE 3.5, \ via Our World in Data", corner=DR, font_size=12)

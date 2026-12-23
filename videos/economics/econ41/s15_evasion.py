@@ -22,11 +22,11 @@ class Evasion(VoiceoverScene):
         rl = label(r"real audit rates: \\ around 1\% or less", font_size=16, color=LOSS).next_to(
             ax.ax.c2p(0.01, 1.0), RIGHT, buff=0.12)
         side = VGroup(
-            label(rf"the Island: \ a {100 * Ev['t']:.0f}\% tax, \\ a fine equal to \\ the evaded tax, \\ risk aversion "
+            flush(rf"the Island: \ a {100 * Ev['t']:.0f}\% tax, \\ a fine equal to \\ the evaded tax, \\ risk aversion "
                   rf"{Ev['rho']:g}", font_size=17, color=GREY_A),
-            label(rf"below {100 * Ev['first']:.0f}\% audits: \\ declare nothing", font_size=19, color=LOSS),
-            label(rf"declare everything \\ only at {100 * Ev['full']:.0f}\%", font_size=19, color=WORKER),
-            label(r"yet most people \\ pay: \ why?", font_size=20, color=E.ACCENT),
+            flush(rf"below {100 * Ev['first']:.0f}\% audits: \\ declare nothing", font_size=19, color=LOSS),
+            flush(rf"declare everything \\ only at {100 * Ev['full']:.0f}\%", font_size=19, color=WORKER),
+            flush(r"yet most people \\ pay: \ why?", font_size=20, color=E.ACCENT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.35)
         tag = island_tag(corner=DR, font_size=14)
         with self.voiceover(
