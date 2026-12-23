@@ -70,7 +70,8 @@ class Labels(VoiceoverScene):
                             (r"among those they released, \ detain more, \ highest predicted risk first", ALGO),
                             (r"until as many are detained as by a stricter fifth", ALGO),
                             (r"count failures among those still released: \ all observed", GAIN)],
-                           box_w=2.9, box_h=1.3, font_size=18).to_edge(UP, buff=0.5)
+                           box_w=2.9, box_h=1.3, font_size=18,
+                           pics=["gavel", "lock", "scales", "clipboard"]).to_edge(UP, buff=0.5)
         if steps.width > 13.0:
             steps.width = 13.0
         ax = plane([-0.6, 3.6], [0, 10], center=DOWN * 1.65 + LEFT * 1.6, x_length=6.4, y_length=2.9, xticks=[],

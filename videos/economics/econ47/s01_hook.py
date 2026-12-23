@@ -20,7 +20,8 @@ class Hook(VoiceoverScene):
                            notes=[rf"over {T['projects']} \\ projects, \ Indonesia",
                                   r"how much sand, \\ rock, \ gravel",
                                   r"and the labour \\ it took", r"the gap is \\ missing money"],
-                           box_w=2.8, font_size=20, note_size=17)
+                           box_w=2.8, font_size=20, note_size=17,
+                           pics=["toll_road", "excavator", "price_tag", "book"])
         chain.move_to(UP * 1.2)
         cures = VGroup(
             VGroup(label(r"from above", font_size=22, color=AUDIT),

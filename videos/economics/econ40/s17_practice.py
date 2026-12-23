@@ -73,7 +73,8 @@ class Practice(VoiceoverScene):
                            notes=[r"person, \ household \\ or tax unit; \\ equivalence scales", r"market, \ pre-tax "
                                   r"\\ or disposable; \\ capital gains?", r"by income before \\ or after the "
                                   r"policy", r"several, \ each \\ with a standard \\ error"],
-                           box_w=2.6, font_size=20, note_size=15).move_to(UP * 0.6)
+                           box_w=2.6, font_size=20, note_size=15,
+                           pics=["family", "wallet", "heights", "ruler"]).move_to(UP * 0.6)
         warn = label(r"every top share and every Gini in this part rests on these four choices", font_size=20,
                      color=E.ACCENT).to_edge(DOWN, buff=0.9)
         with self.voiceover(

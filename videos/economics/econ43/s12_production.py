@@ -72,7 +72,8 @@ class Production(VoiceoverScene):
                                   r"$y$ on a flexible function \\ of $(l, k, m)$: \ strips \\ the noise $\varepsilon$",
                                   r"$\omega_t = g(\omega_{t-1}) + \xi_t$: \\ the surprise $\xi_t$ is \\ uncorrelated "
                                   r"with $k_t$, \ $l_{t-1}$"],
-                           box_w=3.2, font_size=22, note_size=16).move_to(UP * 0.7)
+                           box_w=3.2, font_size=22, note_size=16,
+                           pics=["factory", "straight", "steps"]).move_to(UP * 0.7)
         names = VGroup(
             label(r"Olley and Pakes \ (1996): \ investment; \ telecommunications equipment after AT\&T's break-up",
                   font_size=18, color=GREY_A),

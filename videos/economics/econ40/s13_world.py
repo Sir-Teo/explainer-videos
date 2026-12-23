@@ -74,7 +74,8 @@ class World(VoiceoverScene):
                             (r"growth at each \\ percentile", TOP)],
                            notes=[r"about 1988 \\ and 2008", r"everyone, \\ in dollars of \\ equal buying power",
                                   r"the growth \\ incidence curve"], box_w=2.8, font_size=20,
-                           note_size=15).move_to(DOWN * 0.3)
+                           note_size=15,
+                           pics=["clipboard", "heights", "growth_line"]).move_to(DOWN * 0.3)
         with self.voiceover(
             "Inside the world distribution, Christoph Lakner and Branko Milanovic ranked everyone on one scale and "
             f"asked how much real income grew at each percentile between {G['first']} and {G['last']}. Plotted, the "

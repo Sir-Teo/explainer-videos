@@ -21,7 +21,8 @@ class Cash(VoiceoverScene):
                            notes=[r"Mexico, \ 1997: \\ PROGRESA", r"larger grants \\ for older children",
                                   r"conditional \\ cash transfers", rf"{T['treated']} of {T['localities']} \\ "
                                   r"localities first"],
-                           box_w=2.8, font_size=19, note_size=16).move_to(UP * 0.9)
+                           box_w=2.8, font_size=19, note_size=16,
+                           pics=["envelope", "schoolhouse", "stethoscope", "dice"]).move_to(UP * 0.9)
         res = VGroup(
             label(r"primary enrolment was already high: \ about one point more", font_size=21, color=GREY_A),
             label(r"the gains came after primary school, \ where children had dropped out", font_size=21,

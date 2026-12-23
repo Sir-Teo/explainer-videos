@@ -84,7 +84,8 @@ class Market(VoiceoverScene):
     def chain(self):
         ch = flow_chain([(r"chips", NAIVE), (r"data centres and cloud", GDP), (r"model makers", MACH),
                          (r"applications", TEXT), (r"users and workers", WORK)], box_w=2.25, box_h=1.0,
-                        font_size=17).move_to(UP * 1.6)
+                        font_size=17,
+                        pics=["chip", "rack_row", "brain_grid", "phone", "p5"]).move_to(UP * 1.6)
         rows = VGroup(
             label(r"who captures the surplus? \ whoever is scarcest along the chain", font_size=21,
                   color=E.ACCENT),

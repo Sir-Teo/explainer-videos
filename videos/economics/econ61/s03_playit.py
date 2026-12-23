@@ -19,7 +19,8 @@ class PlayIt(VoiceoverScene):
         P = C["params"]
         chain = flow_chain([(r"a higher commission", PLAT), (r"lower pay per trip", DRIVER),
                             (r"fewer drivers", DRIVER), (r"longer waits", SURGE), (r"fewer riders", RIDER)],
-                           box_w=2.2, box_h=0.95, buff=0.42, font_size=19).scale(0.95).to_edge(UP, buff=0.55)
+                           box_w=2.2, box_h=0.95, buff=0.42, font_size=19,
+                           pics=["invoice", "wallet", "!taxi", "hourglass", "!p1"]).scale(0.95).to_edge(UP, buff=0.55)
         facts = VGroup(
             label(rf"the fare: \ \${P['fare']:.0f} a trip, \ set by the platform and fixed here", font_size=20,
                   color=WHITE),

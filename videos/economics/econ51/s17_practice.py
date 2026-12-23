@@ -44,7 +44,8 @@ class Practice(VoiceoverScene):
                             (r"a better \\ guess", POLICY)],
                            box_w=2.2, box_h=1.05, buff=0.42, font_size=19,
                            notes=[r"", rf"{1000 * G['howard_seconds']:.0f} ms here", r"", r"likelihood \\ or moments",
-                                  r"thousands of \\ times over"], note_size=15)
+                                  r"thousands of \\ times over"], note_size=15,
+                                  pics=["?", "puzzle", "dice", "scales", "repeat"])
         chain.move_to(UP * 0.8)
         foot = VGroup(
             label(r"Rust's nested fixed point \ (Part 44): \ the bus engine problem solved inside each step",

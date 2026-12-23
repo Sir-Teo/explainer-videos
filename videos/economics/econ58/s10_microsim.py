@@ -36,7 +36,8 @@ class Microsim(VoiceoverScene):
                                   r"15,000 free; \ 20\%, \ 35\%, \ 40\%".replace(",", "{,}"),
                                   rf"{b['child']:,.0f} a child".replace(",", "{,}"),
                                   rf"{b['credit']:,.0f}, \ less 30\% above 20,000".replace(",", "{,}"),
-                                  r"before and after the reform"], note_size=16)
+                                  r"before and after the reform"], note_size=16,
+                                  pics=["clipboard", "snip", "cradle", "gift", "wallet"])
         chain.move_to(UP * 0.9)
         gross = VGroup(
             label(rf"6,000 records \ $\times$ \ weights \ $=$ \ {M['households']:,.0f} households, \ "

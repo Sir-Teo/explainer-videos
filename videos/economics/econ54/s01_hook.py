@@ -62,7 +62,8 @@ class Hook(VoiceoverScene):
         steps = flow_chain(steps=[(r"choices people made", DATA), (r"a model with hidden parameters", MODEL),
                                   (r"estimates, with their uncertainty", EST),
                                   (r"a forecast of a world nobody has seen", GAIN)],
-                           box_w=2.9, box_h=1.2, font_size=20, buff=0.45).move_to(UP * 0.6)
+                           box_w=2.9, box_h=1.2, font_size=20, buff=0.45,
+                           pics=["cart", "gear", "target", "crystal"]).move_to(UP * 0.6)
         notes = VGroup(
             label(r"the parameters: \ what a minute, \ a dollar, \ the future, \ a risk is worth to people",
                   font_size=21, color=MODEL),

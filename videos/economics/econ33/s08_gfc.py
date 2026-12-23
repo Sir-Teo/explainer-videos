@@ -65,7 +65,8 @@ class GFC(VoiceoverScene):
                         box_w=2.35, box_h=1.35, buff=0.42, font_size=20,
                         notes=[r"originated \\ to be sold", r"cash flows \\ combined", r"losses hit \\ the bottom "
                                r"first", r"with thin capital", r"lenders could \\ leave any day"],
-                        note_size=16).move_to(DOWN * 0.1)
+                        note_size=16,
+                        pics=["house", "lineup", "pie", "bank_building", "moon"]).move_to(DOWN * 0.1)
         head = label(r"2. \ where the losses sat", font_size=26, color=E.ACCENT).to_edge(UP, buff=0.4)
         foot = label(r"long-term, \ hard-to-value assets, \ funded with money that could run: \ a bank without "
                      r"deposit insurance (Part 26)", font_size=21, color=WHITE).to_edge(DOWN, buff=0.45)

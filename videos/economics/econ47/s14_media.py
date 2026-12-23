@@ -23,7 +23,8 @@ class Media(VoiceoverScene):
                                   r"the timing had \\ little to do \\ with politics", rf"Republican share \\ "
                                                                                       rf"+{T['vote_lo']} to "
                                                                                       rf"{T['vote_hi']} points"],
-                           box_w=2.8, font_size=19, note_size=16).move_to(UP * 0.8)
+                           box_w=2.8, font_size=19, note_size=16,
+                           pics=["tv", "city", "scales", "ballot"]).move_to(UP * 0.8)
         tag = published_tag(tables.MEDIA_47.tag, corner=DR, font_size=11)
         with self.voiceover(
             "Do the media change minds, or only tell people what they already think? <bookmark mark='a'/> In 1996 "
@@ -74,7 +75,8 @@ class Media(VoiceoverScene):
                             (r"moderates voted out, \\ 2002 to 2010", POL), (r"more polarized \\ Congress", LOBBY)],
                            notes=[r"imports after 2001", r"manufacturing \\ towns", r"replaced from \\ both sides",
                                   r"and a larger \\ audience for Fox"],
-                           box_w=2.8, font_size=19, note_size=16).move_to(UP * 0.8)
+                           box_w=2.8, font_size=19, note_size=16,
+                           pics=["container", "!briefcase", "ballot", "capitol"]).move_to(UP * 0.8)
         foot = label(r"Autor, \ Dorn, \ Hanson and Majlesi, \ 2020: \ strong though not definitive evidence; \ "
                      r"polarization did not begin with China", font_size=19, color=GREY_A).to_edge(DOWN, buff=0.9)
         tag = published_tag(tables.MEDIA_47.tag, corner=DR, font_size=11)

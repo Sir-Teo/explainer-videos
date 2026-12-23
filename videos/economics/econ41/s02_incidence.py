@@ -19,7 +19,8 @@ class Incidence(VoiceoverScene):
                             (r"workers have \\ less to work with", WORKER)],
                            notes=[r"the statutory \\ incidence", r"if capital \\ cannot move", r"if it can: \\ abroad, "
                                   r"\\ or not saved", r"the wage \\ falls"], box_w=2.7, font_size=19,
-                           note_size=15).move_to(UP * 0.8)
+                           note_size=15,
+                           pics=["invoice", "decay", "ship", "briefcase"]).move_to(UP * 0.8)
         head = label(r"the corporate tax: \ who pays it, \ and who bears it?", font_size=28,
                      color=E.ACCENT).to_edge(UP, buff=0.6)
         foot = label(r"Part 2: \ a tax on a market falls on whichever side can least escape it", font_size=20,

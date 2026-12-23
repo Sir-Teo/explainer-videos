@@ -158,7 +158,7 @@ def headed(table, head):
     a shot of anything else has the whole table in it or none of it.  Returns ``table``.  (A table of three columns or
     more is recognized without this: :func:`built_by_hand`.)"""
     for m in head:
-        m.heads = weakref.ref(table)
+        m._headed = weakref.ref(table)
     return table
 
 
@@ -167,7 +167,7 @@ def tables(mobjects):
     found = {}
     for top in mobjects:
         for m in top.get_family():
-            table = m.heads() if hasattr(m, "heads") else None
+            table = m._headed() if hasattr(m, "_headed") else None
             b = box(m) if table is not None else None
             if b:
                 found.setdefault(id(table), (table, []))[1].append(b)
@@ -181,7 +181,7 @@ def built_by_hand(mobjects, known=()):
     items = []
 
     def walk(m):
-        if isinstance(m, ValueTracker) or hasattr(m, "heads") or getattr(m, "x_range", None) is not None:
+        if isinstance(m, ValueTracker) or hasattr(m, "_headed") or getattr(m, "x_range", None) is not None:
             return
         if is_text(m):
             leaves = m.family_members_with_points()

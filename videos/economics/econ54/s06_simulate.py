@@ -17,7 +17,8 @@ class Simulate(VoiceoverScene):
         loop = flow_chain(steps=[(r"a guess at the parameters", EST), (r"simulate S data sets with fixed draws",
                                                                        MODEL),
                                  (r"their moments", MODEL), (r"compare with the data's moments", DATA)],
-                          box_w=2.9, box_h=1.15, font_size=19, buff=0.4).move_to(UP * 1.2)
+                          box_w=2.9, box_h=1.15, font_size=19, buff=0.4,
+                          pics=["?", "dice", "ruler", "scales"]).move_to(UP * 1.2)
         back = CurvedArrow(loop.boxes[3].get_bottom() + DOWN * 0.1, loop.boxes[0].get_bottom() + DOWN * 0.1,
                            angle=-PI / 3, color=GREY_B, stroke_width=2.5)
         back_l = label(r"adjust, \ and repeat", font_size=18, color=GREY_A).next_to(back, DOWN, buff=0.1)

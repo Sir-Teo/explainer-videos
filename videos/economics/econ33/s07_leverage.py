@@ -132,7 +132,8 @@ class Leverage(VoiceoverScene):
         chain = flow_chain([(r"prices fall", HOUSE), (r"losses on positions bought on credit", CRISIS),
                             (r"lenders raise margins", RATE), (r"holders must sell", CREDIT),
                             (r"the natural buyers are short of cash too", HOLD)], box_w=2.35, box_h=1.3, buff=0.42,
-                           font_size=20).move_to(UP * 0.6)
+                           font_size=20,
+                           pics=["decay", "wallet", "scales", "price_tag", "!wallet"]).move_to(UP * 0.6)
         back = CurvedArrow(chain.boxes[-1].get_bottom() + DOWN * 0.1, chain.boxes[0].get_bottom() + DOWN * 0.1,
                            angle=-TAU / 6, color=CRISIS, stroke_width=3)
         notes = VGroup(

@@ -153,7 +153,8 @@ class BLP(VoiceoverScene):
                            notes=[r"how much \\ tastes differ", r"the contraction \\ gives $\delta(\sigma)$",
                                   r"$\delta = x\beta - \alpha p + \xi$ \\ gives $\xi(\sigma)$",
                                   r"$\frac{1}{N}\sum_j z_j\,\xi_j(\sigma) \approx 0$?"],
-                           box_w=2.7, font_size=20, note_size=16).move_to(UP * 0.8)
+                           box_w=2.7, font_size=20, note_size=16,
+                           pics=["?", "puzzle", "straight", "shield_check"]).move_to(UP * 0.8)
         loop = CurvedArrow(steps.boxes[3].get_bottom() + DOWN * 1.05, steps.boxes[0].get_bottom() + DOWN * 1.05,
                            angle=-TAU / 6, color=GREY_B, stroke_width=2.2)
         lab = label(r"not yet: \ a new $\sigma$, \ and again", font_size=18, color=GREY_B).next_to(loop, DOWN,

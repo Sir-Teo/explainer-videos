@@ -121,7 +121,8 @@ class Instruments(VoiceoverScene):
                                                                                           r"sells", r"cuts where "
                                                                                                     r"they \\ "
                                                                                                     r"cost least"],
-                           box_w=2.8, font_size=20, note_size=16).move_to(UP * 1.2)
+                           box_w=2.8, font_size=20, note_size=16,
+                           pics=["factory", "ticket", "swap", "price_tag"]).move_to(UP * 1.2)
         facts = VGroup(
             label(rf"the EU's market began in {T['eu_start']}", font_size=22, color=WHITE),
             label(r"too many permits, \ a recession: \ for years the price stayed low", font_size=21, color=GREY_A),

@@ -72,7 +72,8 @@ class Origins(VoiceoverScene):
             (r"more often subdued and anxious; \ few had become bold", COHORT),
         ], box_w=3.0, box_h=1.45, buff=0.42, font_size=20,
             notes=[r"4 months: \ high-reactive", r"1 to 2 years", r"7\textonehalf\ years", r"adolescence"],
-            note_size=19)
+            note_size=19,
+            pics=["cradle", "door", "p1", "clock"])
         chain.move_to([0, 1.25, 0])
         who = label(r"Jerome Kagan's children, \ followed from infancy", font_size=21, color=GREY_A)
         who.next_to(chain, UP, buff=0.22)

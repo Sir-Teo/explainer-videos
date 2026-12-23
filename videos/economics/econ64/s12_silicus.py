@@ -19,7 +19,8 @@ class Silicus(VoiceoverScene):
                             (r"put a classic question to it: \ a dictator game, \ a fair price", NET),
                             (r"vary the endowment, \ the price, \ the framing", ALGO),
                             (r"compare its choices with the human results", TRUTHC)],
-                           box_w=2.9, box_h=1.35, font_size=18).to_edge(UP, buff=0.8)
+                           box_w=2.9, box_h=1.35, font_size=18,
+                           pics=["robot_head", "coin", "price_tag", "scales"]).to_edge(UP, buff=0.8)
         if steps.width > 13.0:
             steps.width = 13.0
         cards = point_cards([

@@ -19,7 +19,8 @@ class Hank(VoiceoverScene):
                             (r"firms: \ output is whatever is bought", FIRM),
                             (r"the central bank sets the real rate", DIRECT),
                             (r"the government keeps its debt fixed", GREY_B)], box_w=2.9, box_h=1.25, font_size=19,
-                           buff=0.45).move_to(UP * 1.0)
+                           buff=0.45,
+                           pics=["family", "factory", "bank_building", "capitol"]).move_to(UP * 1.0)
         eqs = VGroup(
             MathTex(r"dC = \underbrace{\mathbf{M}_r\, dr}_{\text{direct}} + "
                     r"\underbrace{\mathbf{M}_Z\, dZ}_{\text{indirect}}", font_size=40),

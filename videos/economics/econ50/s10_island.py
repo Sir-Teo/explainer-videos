@@ -20,7 +20,8 @@ class Island(VoiceoverScene):
                             (r"incomes, \\ poverty, \ cost", POOR)],
                            box_w=2.2, box_h=1.05, buff=0.42, font_size=19,
                            notes=[r"simulated", r"85\% of single parents, \\ 95\% of couples' \\ main earners",
-                                  r"before and after", r"the elasticity", r"the same draws"], note_size=15)
+                                  r"before and after", r"the elasticity", r"the same draws"], note_size=15,
+                                  pics=["family", "briefcase", "coins_up", "envelope", "table"])
         chain.move_to(UP * 1.2)
         f = MathTex(r"P(\text{work}) = \frac{1}{1 + e^{-(a_i + b \,\log g_i)}}", font_size=40,
                     color=THEORY).next_to(chain, DOWN, buff=0.85)

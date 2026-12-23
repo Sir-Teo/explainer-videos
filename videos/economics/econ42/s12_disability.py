@@ -18,7 +18,8 @@ class Disability(VoiceoverScene):
                                                                               WORK)],
                            notes=[r"severity \\ partly hidden", r"some strict, \\ some lenient", r"if they could "
                                   r"\\ have worked, \\ a cost", r"if they could \\ not, \ a hardship"], box_w=2.6,
-                           font_size=19, note_size=15).move_to(UP * 0.9)
+                           font_size=19, note_size=15,
+                           pics=["p1", "magnifier", "bed", "briefcase"]).move_to(UP * 0.9)
         foot = label(r"the question: \ for those on the margin, \ how much would they work without benefits?",
                      font_size=21, color=E.ACCENT).to_edge(DOWN, buff=0.8)
         with self.voiceover(

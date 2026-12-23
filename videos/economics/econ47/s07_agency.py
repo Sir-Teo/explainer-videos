@@ -18,7 +18,8 @@ class Agency(VoiceoverScene):
                                                                                  E.ACCENT)],
                            notes=[r"they cannot \\ watch everything", r"up to $R$ \\ a term", r"a threshold $r^*$",
                                   r"the value of \\ the next terms"],
-                           box_w=2.8, font_size=19, note_size=16).move_to(UP * 1.1)
+                           box_w=2.8, font_size=19, note_size=16,
+                           pics=["ballot", "coins_up", "scales", "crown"]).move_to(UP * 1.1)
         eq = MathTex(r"\frac{W + r^*}{1-\delta} \;\ge\; W + R \quad\Longrightarrow\quad r^* = (1-\delta)(W+R) - W",
                      font_size=34, color=THEORY).to_edge(DOWN, buff=1.5)
         el = label(r"$W$: \ what a term in office is worth; \ $\delta$: \ how much the future counts; \ a lame duck "

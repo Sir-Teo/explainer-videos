@@ -49,7 +49,7 @@ class Mood(VoiceoverScene):
         fit = curve(A.ax, t, d["fit"], MODEL, stroke_width=3)
         blunt = curve(A.ax, t, d["blunted"], AUTH, stroke_width=2)
         eq = MathTex(r"H_t = w_0 + w_1 \sum \gamma^{t-j} CR_j + w_2 \sum \gamma^{t-j} EV_j + w_3 \sum \gamma^{t-j} RPE_j",
-                     font_size=26, color=MODEL).move_to([-2.9, -1.0, 0])
+                     font_size=26, color=MODEL).move_to([-2.9, -1.5, 0])
         rows = rows_of([
             (r"Rutledge and colleagues, \ 2014: \ in a gambling task, \ people rated their happiness every few "
              r"trials", WHITE),

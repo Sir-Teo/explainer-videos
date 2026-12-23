@@ -85,7 +85,8 @@ class Voters(VoiceoverScene):
                            notes=[r"U.S. House, \\ 1946--1995", r"a regression \\ discontinuity",
                                   r"a big win or \\ a narrow one: \\ the same votes", r"candidates cannot \\ commit to "
                                   r"\\ compromise"],
-                           box_w=2.8, box_h=1.05, font_size=18, note_size=16).move_to(UP * 0.6)
+                           box_w=2.8, box_h=1.05, font_size=18, note_size=16,
+                           pics=["coin", "scales", "capitol", "ballot"]).move_to(UP * 0.6)
         tag = published_tag(tables.VOTERS_47.tag, corner=DR, font_size=11)
         with self.voiceover(
             "Do voters change what politicians do, or only choose between politicians who will do what they "

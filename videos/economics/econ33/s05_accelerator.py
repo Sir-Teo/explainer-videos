@@ -98,7 +98,8 @@ class Accelerator(VoiceoverScene):
         chain = flow_chain([(r"a loss: \ output or asset prices fall", CRISIS), (r"net worth falls", CREDIT),
                             (r"the premium rises", RATE), (r"investment and spending fall", OUTPUT),
                             (r"asset prices and profits fall further", HOUSE)], box_w=2.4, box_h=1.3, buff=0.45,
-                           font_size=21).move_to(UP * 0.4)
+                           font_size=21,
+                           pics=["decay", "piggy", r"$\%\uparrow$", "factory", "house"]).move_to(UP * 0.4)
         back = CurvedArrow(chain.boxes[-1].get_bottom() + DOWN * 0.1, chain.boxes[1].get_bottom() + DOWN * 0.1,
                            angle=-TAU / 6, color=CRISIS, stroke_width=3)
         lab = label(r"the accelerator: \ the loop runs again", font_size=22, color=CRISIS).next_to(back, DOWN,

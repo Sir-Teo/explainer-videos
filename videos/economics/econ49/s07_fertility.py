@@ -172,7 +172,8 @@ class Fertility(VoiceoverScene):
                             (r"later marriage, \\ more law and \\ medical school", GAIN)],
                            notes=[r"reliable, \ and \\ in the woman's hands", r"to 18 or 21, \ state \\ by state",
                                   r"plans that take \\ years become safe", r"Goldin and Katz"], box_w=2.9,
-                           font_size=19, note_size=17).move_to(UP * 0.8)
+                           font_size=19, note_size=17,
+                           pics=["pill_bottle", "quill", "p1", "diploma"]).move_to(UP * 0.8)
         foot = label(r"a technology that lowered the cost of planning a career", font_size=24,
                      color=E.ACCENT).to_edge(DOWN, buff=1.2)
         tag = published_tag(r"Goldin and Katz, \ JPE (2002)", corner=DR, font_size=11)

@@ -132,7 +132,8 @@ class Reference(VoiceoverScene):
                             notes=[r"Orlando, \\ 1998", r"A: \ a ticket stub, \\ Ripken's record game; \\ B: \ a "
                                    r"souvenir of \\ Ryan's 300th win", r"of about the same \\ market value",
                                    r"no endowment effect: \\ about half swap"],
-                            box_w=2.8, font_size=19, note_size=15).move_to(UP * 0.3)
+                            box_w=2.8, font_size=19, note_size=15,
+                            pics=["p4", "dice", "gift", "swap"]).move_to(UP * 0.3)
         tag = data_tag(r"List (2003), \ via the R package AER; \ shares computed here", corner=DR, font_size=11)
         with self.voiceover(
             f"At a trading-card show in Orlando, Florida, in 1998, List gave each of {L['n']} traders one of two "

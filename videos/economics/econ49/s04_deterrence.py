@@ -105,7 +105,8 @@ class Deterrence(VoiceoverScene):
                             (r"police guard every \\ Jewish institution, \\ day and night", POLICE),
                             (r"car thefts on \\ those blocks", GAIN), (r"and a block \\ or two away", GREY_B)],
                            notes=[r"85 killed", r"placed by a threat, \\ not by crime", rf"down {T['ba_fall']}\%",
-                                  r"no change"], box_w=2.9, font_size=19, note_size=17).move_to(UP * 1.3)
+                                  r"no change"], box_w=2.9, font_size=19, note_size=17,
+                                  pics=["bolt", "shield_check", "!car", "map_dots"]).move_to(UP * 1.3)
         london = VGroup(
             label(rf"London, \ July {T['london_year']}: \ after the bombings, \ police flood central London",
                   font_size=21, color=POLICE),

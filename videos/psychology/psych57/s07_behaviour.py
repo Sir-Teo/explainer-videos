@@ -32,7 +32,8 @@ class Behaviour(VoiceoverScene):
         head = heading(r"Models of health behaviour, \ and their records")
         stages = flow_chain([(r"not thinking of it", GREY_B), (r"thinking of it", CROWD), (r"preparing", MODEL),
                              (r"acting", GOOD), (r"keeping it up", PERSON)], box_w=2.25, box_h=0.8, buff=0.42,
-                            font_size=19)
+                            font_size=19,
+                            pics=["!brain", "brain", "clipboard", "steps", "repeat"])
         stages.move_to([0, 2.1, 0])
         st_l = label(r"stages of change: \ Prochaska and DiClemente, \ 1983", font_size=18, color=GREY_A)
         st_l.next_to(stages, DOWN, buff=0.15)

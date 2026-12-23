@@ -21,7 +21,8 @@ class Types(VoiceoverScene):
                                   (r"solve the dynamic problem: values of each choice", MODEL),
                                   (r"choice probabilities, state by state", MODEL),
                                   (r"the likelihood of what people did", DATA)],
-                           box_w=2.9, box_h=1.2, font_size=19, buff=0.4).move_to(UP * 1.3)
+                           box_w=2.9, box_h=1.2, font_size=19, buff=0.4,
+                           pics=["?", "maze", "dice", "likelihood"]).move_to(UP * 1.3)
         notes = VGroup(
             label(r"Rust's buses (Part 44): \ the model solved inside every evaluation of the likelihood", font_size=20,
                   color=WHITE),

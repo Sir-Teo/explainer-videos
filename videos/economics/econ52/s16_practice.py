@@ -46,7 +46,8 @@ class Practice(VoiceoverScene):
         rows = P["rows"]
         chain = flow_chain([(r"a policy", DIRECT), (r"paths of rates, \ wages, \ taxes", INDIRECT),
                             (r"every household's rule", MANY), (r"the change in spending, \ by group", DIST)],
-                           box_w=2.6, box_h=1.1, font_size=19, buff=0.5).move_to(UP * 1.6)
+                           box_w=2.6, box_h=1.1, font_size=19, buff=0.5,
+                           pics=["capitol", "stream", "family", "bars_two"]).move_to(UP * 1.6)
         ax = plane([-0.5, 4.5], [0, 1.4], center=DOWN * 1.6 + LEFT * 1.2, x_length=7.6, y_length=2.6, xticks=[],
                    yticks=[0, 0.6, 1.2], ylabel=r"\%", yfmt=lambda v: f"{v:.1f}", font_size=13)
         bars = VGroup()

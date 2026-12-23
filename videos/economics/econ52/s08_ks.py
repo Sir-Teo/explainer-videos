@@ -46,7 +46,8 @@ class KrusellSmith(VoiceoverScene):
                             (r"solve every household's problem, \ given the rule", MANY),
                             (r"simulate the whole distribution", DIST),
                             (r"regress $\log K'$ on $\log K$: \ a new rule", RULE)], box_w=2.9, box_h=1.35,
-                           font_size=19, buff=0.45).move_to(UP * 1.6)
+                           font_size=19, buff=0.45,
+                           pics=["?", "puzzle", "p9", "straight"]).move_to(UP * 1.6)
         back = CurvedArrow(steps.boxes[-1].get_bottom() + DOWN * 0.1, steps.boxes[0].get_bottom() + DOWN * 0.1,
                            angle=-TAU / 6, color=GREY_B, stroke_width=3)
         hist = K["history"]

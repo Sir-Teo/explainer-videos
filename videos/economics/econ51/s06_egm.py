@@ -43,7 +43,8 @@ class Egm(VoiceoverScene):
                            box_w=2.25, box_h=1.1, buff=0.4, font_size=19,
                            notes=[r"the grid is for \\ next year's assets", r"from last \\ round's rule",
                                   r"invert $u'$: \\ no search", r"the budget says \\ where it came from",
-                                  r"below the first \\ point, \ eat it all"], note_size=15)
+                                  r"below the first \\ point, \ eat it all"], note_size=15,
+                                  pics=["options", "?", "$u'^{-1}$", "wallet", "repeat"])
         chain.move_to(UP * 0.6)
         foot = label(r"the grid of today's assets is found, \ not chosen: \ endogenous", font_size=23,
                      color=E.ACCENT).to_edge(DOWN, buff=0.7)

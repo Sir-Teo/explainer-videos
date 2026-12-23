@@ -22,7 +22,8 @@ class Health(VoiceoverScene):
                            notes=[r"common in \\ western Kenya", r"cents a dose",
                                   r"eggs spread \\ by contact with soil",
                                   r"a spillover"],
-                           box_w=2.8, font_size=19, note_size=16).move_to(UP * 0.9)
+                           box_w=2.8, font_size=19, note_size=16,
+                           pics=["bug", "pill_bottle", "!bug", "p4"]).move_to(UP * 0.9)
         design = label(rf"so randomize schools, \ not children: \ {T['schools']} schools in Busia, \ phased in at "
                        r"random", font_size=22, color=TRIAL).to_edge(DOWN, buff=1.4)
         res = label(rf"absence cut by {T['absence_cut']}; \ untreated pupils nearby gained too; \ no measurable "

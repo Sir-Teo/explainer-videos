@@ -21,7 +21,8 @@ class Damages(VoiceoverScene):
                                                                                 HEAT)],
                            notes=[r"as if by chance", r"country fixed effects \\ and its own trends",
                                   r"year fixed effects", r"the effect of heat"],
-                           box_w=2.8, font_size=20, note_size=16).move_to(UP * 1.3)
+                           box_w=2.8, font_size=20, note_size=16,
+                           pics=["thermometer", "calendar", "world", "decay"]).move_to(UP * 1.3)
         finds = VGroup(
             label(rf"Dell, \ Jones and Olken, \ 2012: \ a year 1\textdegree C warmer cut growth in poor countries by "
                   rf"about {T['djo']} points; \ in rich ones, \ no robust effect", font_size=20, color=WHITE),

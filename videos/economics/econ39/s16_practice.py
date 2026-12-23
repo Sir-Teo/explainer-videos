@@ -40,7 +40,8 @@ class Practice(VoiceoverScene):
                             (r"the gap that \\ remains", WOMEN), (r"explain it \\ or fix it", GAIN)],
                            notes=[r"pay, \ role, \ level, \\ tenure, \ location", r"a regression \\ within each "
                                   r"job family", r"Oaxaca-Blinder: \\ `unexplained'", r"and ask what the \\ controls "
-                                  r"hide"], box_w=2.7, font_size=20, note_size=15).move_to(UP * 0.9)
+                                  r"hide"], box_w=2.7, font_size=20, note_size=15,
+                                  pics=["note_bill", "scales", "ruler", "wrench"]).move_to(UP * 0.9)
         warn = label(r"the trap: \ controlling for level and role \ can hide discrimination in who gets promoted",
                      font_size=20, color=E.ACCENT).to_edge(DOWN, buff=1.2)
         ex = label(rf"in the 1985 CPS: \ a gap of {g['gap']:.2f}, \ almost none of it `explained'", font_size=18,

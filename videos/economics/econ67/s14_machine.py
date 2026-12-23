@@ -15,7 +15,8 @@ class Machine(VoiceoverScene):
     def uses(self):
         ch = flow_chain([(r"read the literature", FIRST), (r"build the data", PUB), (r"write the code", TRUE),
                          (r"propose hypotheses", STATE), (r"check the work", ROW)], box_w=2.25, box_h=1.0,
-                        font_size=17).move_to(UP * 1.3)
+                        font_size=17,
+                        pics=["book", "table", "code_page", "light_bulb", "shield_check"]).move_to(UP * 1.3)
         rows = VGroup(
             label(r"Korinek (2023): \ language models already help with ideas, \ writing, \ background research, \ "
                   r"coding, \ data and mathematics", font_size=20, color=GREY_A),

@@ -17,7 +17,8 @@ class Pattern(VoiceoverScene):
                            box_w=2.3, box_h=1.15, buff=0.42, font_size=21,
                            notes=[r"a new technology, \\ a new market, \\ a war's end", r"lending grows \\ faster "
                                   r"than income", r"prices for \\ their own sake", r"insiders sell; \\ a failure",
-                                  r"a rush \\ to cash"], note_size=16).move_to(DOWN * 0.2)
+                                  r"a rush \\ to cash"], note_size=16,
+                                  pics=["light_bulb", "coins_up", "star", "face", "crash"]).move_to(DOWN * 0.2)
         head = label(r"Charles Kindleberger, \ \emph{Manias, \ Panics, \ and Crashes} \ (1978)", font_size=26,
                      color=E.ACCENT).to_edge(UP, buff=0.5)
         foot = label(r"a script read from history, \ not a model: \ it does not say when, \ or how far",

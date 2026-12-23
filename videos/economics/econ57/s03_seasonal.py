@@ -57,7 +57,8 @@ class Seasonal(VoiceoverScene):
                             (r"level minus trend: \ season plus noise", FIRST),
                             (r"average each calendar month over neighbouring years", SPF),
                             (r"subtract: \ the adjusted series", NOW)], direction=RIGHT, box_w=2.3, box_h=1.2,
-                           buff=0.35, font_size=17)
+                           buff=0.35, font_size=17,
+                           pics=["growth_line", "straight", "wave", "calendar", "snip"])
         chain.to_edge(UP, buff=0.9)
         eff = np.array(S["month_effect"])
         ax = plane([-0.6, 11.6], [-1.8, 1.4], center=DOWN * 1.9 + LEFT * 2.3, x_length=7.0, y_length=2.6,

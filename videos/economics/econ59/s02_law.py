@@ -50,7 +50,8 @@ class Law(VoiceoverScene):
                             (r"a federal \\ judge decides", DEF)], box_w=2.1, box_h=1.1, buff=0.45, font_size=20,
                            notes=[r"most deals \\ are small", r"Hart-Scott-Rodino \\ (1976)",
                                   r"documents, \\ data, \\ months", r"settle: \\ sell stores \\ or plants",
-                                  r"an injunction, \\ or not"], note_size=16).scale(0.98).move_to(UP * 0.6)
+                                  r"an injunction, \\ or not"], note_size=16,
+                                  pics=["deal", "hourglass", "clipboard", "gavel", "gavel"]).scale(0.98).move_to(UP * 0.6)
         eu = label(r"in the European Union the Commission decides itself, \ subject to appeal; \ in Britain the "
                    r"Competition and Markets Authority", font_size=19, color=GREY_A).to_edge(DOWN, buff=1.0)
         head = label(r"how an American merger is reviewed", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.45)

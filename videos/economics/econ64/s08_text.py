@@ -18,7 +18,8 @@ class Text(VoiceoverScene):
         steps = flow_chain([(r"newspapers, \ minutes, \ filings, \ reviews", TEXT),
                             (r"words counted, \ or embedded as vectors", TEXT),
                             (r"a model trained on a few hand labels", ALGO),
-                            (r"a measure for every document", GDP)], box_w=2.9, box_h=1.2, font_size=19)
+                            (r"a measure for every document", GDP)], box_w=2.9, box_h=1.2, font_size=19,
+                            pics=["newspaper", "table", "neuron", "ruler"])
         steps.to_edge(UP, buff=0.8)
         if steps.width > 13.0:
             steps.width = 13.0

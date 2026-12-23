@@ -89,7 +89,8 @@ class Vertical(VoiceoverScene):
                            notes=[r"a firm that owns a \\ bottleneck shuts \\ rivals out of the \\ market downstream",
                                   r"there is only one \\ monopoly profit: \\ owning both stages \\ adds nothing",
                                   r"foreclosure can pay \\ when it raises rivals' \\ costs or commits \\ the firm"],
-                           box_w=3.1, font_size=21, note_size=17).move_to(UP * 0.5)
+                           box_w=3.1, font_size=21, note_size=17,
+                           pics=["!shop", "scales", "magnifier"]).move_to(UP * 0.5)
         foot = label(r"which story holds is a question about the facts of each market", font_size=21,
                      color=E.ACCENT).to_edge(DOWN, buff=0.9)
         tag = published_tag(tables.VERTICAL.tag, corner=DR, font_size=11)

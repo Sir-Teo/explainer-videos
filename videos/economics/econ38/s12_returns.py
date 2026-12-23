@@ -44,7 +44,8 @@ class Returns(VoiceoverScene):
                             (r"higher wages", WAGE)],
                            notes=[rf"{100 * R['share_near']:.0f}\% of the men", rf"{R['educ_near']:.1f} vs "
                                   rf"{R['educ_far']:.1f} years", rf"log wage {R['lwage_near']:.2f} vs "
-                                  rf"{R['lwage_far']:.2f}"], box_w=3.2, font_size=20, note_size=17).move_to(UP * 1.5)
+                                  rf"{R['lwage_far']:.2f}"], box_w=3.2, font_size=20, note_size=17,
+                                  pics=["mortarboard", "book", "coins_up"]).move_to(UP * 1.5)
         bars = VGroup()
         for k, (nm, v, s, col) in enumerate(((r"least squares", R["ols"], R["ols_se"], SCHOOL),
                                              (r"college nearby, \ as an instrument", R["iv"], R["iv_se"], E.ACCENT))):

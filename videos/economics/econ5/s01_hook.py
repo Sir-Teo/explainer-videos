@@ -112,7 +112,8 @@ class Hook(VoiceoverScene):
         q = quote_card(t["vestiges"], r"Samuelson (1938)", width=9.0, font_size=32, color=E.ACCENT)
         q.next_to(who, DOWN, buff=0.45)
         chain = flow_chain([(r"choices at prices and incomes", E.ACCENT), (r"consistency axioms", GREY_A),
-                            (r"tastes, recovered", PASS)], box_w=3.4, box_h=0.8, buff=0.8, font_size=23)
+                            (r"tastes, recovered", PASS)], box_w=3.4, box_h=0.8, buff=0.8, font_size=23,
+                            pics=["cart", "scales", "heart"])
         chain.next_to(q, DOWN, buff=0.5)
         tag = published_tag(r"Samuelson, Economica NS 5(17) (1938); Moscati (2019) on what he meant", corner=DR,
                             font_size=13)

@@ -45,7 +45,8 @@ class Critics(VoiceoverScene):
                             (r"lateness rises, \\ and stays up \\ when it is removed", LOSS)],
                            notes=[r"parents collect \\ at closing time", r"a teacher \\ has to wait",
                                   r"the other four: \\ no change", r"a fine is a price"],
-                           box_w=2.9, font_size=19, note_size=17).move_to(UP * 1.2)
+                           box_w=2.9, font_size=19, note_size=17,
+                           pics=["cradle", "clock", "note_bill", "clock"]).move_to(UP * 1.2)
         why = VGroup(
             label(r"before: \ being late was a favour asked of a teacher, \ with guilt attached", font_size=21,
                   color=WHITE),

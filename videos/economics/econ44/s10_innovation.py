@@ -18,7 +18,8 @@ class Innovation(VoiceoverScene):
         steps = flow_chain([(r"Schumpeter, \ 1942", LOSS), (r"Arrow, \ 1962", PATIENT)],
                            notes=[r"large firms with market \\ power can afford research \\ and keep its rewards",
                                   r"a monopolist gains less \\ from a new process: \\ it replaces its own profit"],
-                           box_w=3.4, font_size=22, note_size=18).move_to(UP * 0.6)
+                           box_w=3.4, font_size=22, note_size=18,
+                           pics=["bank_building", "light_bulb"]).move_to(UP * 0.6)
         foot = label(r"two forces, \ pulling in opposite directions", font_size=22,
                      color=E.ACCENT).to_edge(DOWN, buff=1.0)
         tag = published_tag(tables.INNOVATION.tag, corner=DR, font_size=11)

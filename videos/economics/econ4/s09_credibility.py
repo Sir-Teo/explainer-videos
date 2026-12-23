@@ -19,7 +19,8 @@ class Credibility(VoiceoverScene):
         chain = flow_chain([(r"lottery number", E.ACCENT), (r"served in Vietnam", GREY_A),
                             (r"earnings in the 1980s", EXP)], box_w=3.3, box_h=0.95, buff=1.0, font_size=28,
                            notes=[r"a birthday drawn at random", r"low numbers were more likely to be drafted",
-                                  r"the only route from the lottery"], note_size=21)
+                                  r"the only route from the lottery"], note_size=21,
+                                  pics=["ticket", "army_tank", "wallet"])
         chain.move_to(UP * 1.0)
         res = VGroup(
             label(r"Joshua Angrist, 1990: \ Social Security earnings records", font_size=26, color=E.ACCENT),

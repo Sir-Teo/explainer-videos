@@ -62,7 +62,8 @@ class Practice(VoiceoverScene):
                                   r"the outcome, the comparison, the controls: \ no forking paths",
                                   r"a table of everything measured before",
                                   r"attrition that differs by group breaks the lottery",
-                                  r"and every outcome, including the dull ones"], note_size=18)
+                                  r"and every outcome, including the dull ones"], note_size=18,
+                                  pics=["?", "p9", "envelope", "dice", "door", "clipboard"])
         steps.move_to(LEFT * 1.6)
         tag = published_tag(r"AEA RCT Registry (2013--); Olken, JEP 29(3) (2015); Duflo, Glennerster and Kremer, "
                             r"\emph{Handbook of Development Economics} 4 (2007)", corner=DR, font_size=12)

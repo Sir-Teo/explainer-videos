@@ -85,7 +85,8 @@ class Hulten(VoiceoverScene):
         steps = flow_chain([(r"energy's productivity rises 10\%", LINK),
                             (r"every unit of energy costs 10\% less", LINK),
                             (r"every buyer saves 10\% of its energy bill", NODE),
-                            (r"the saving: \ 10\% of energy's sales", GDP)], box_w=2.8, box_h=1.3, font_size=20)
+                            (r"the saving: \ 10\% of energy's sales", GDP)], box_w=2.8, box_h=1.3, font_size=20,
+                            pics=["bolt", "price_tag", "wallet", "bars_two"])
         steps.move_to(UP * 0.6)
         if steps.width > 13.0:
             steps.width = 13.0

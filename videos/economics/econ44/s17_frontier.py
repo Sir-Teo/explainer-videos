@@ -31,7 +31,10 @@ class Frontier(VoiceoverScene):
             [(r"software sets \ prices", LOSS), (r"prices high \ and in step", LOSS),
              (r"learned collusion, \ or fast competition?", LOSS)],
         ]
-        chains = [flow_chain(st, box_w=2.6, box_h=0.85, buff=0.45, font_size=17).move_to(UP * 2.05) for st in loops]
+        pics = [["p5", "table", "phone", "p9"], ["phone", "swap", "links"], ["coins_up", "speech", "decay"],
+                ["robot_head", "price_tag", "scales"]]
+        chains = [flow_chain(st, box_w=2.6, box_h=0.85, buff=0.45, font_size=17, pics=ps, pic_h=0.8).move_to(UP * 2.3)
+                  for st, ps in zip(loops, pics)]
         asks = [label(t, font_size=19, color=col).move_to(UP * 1.05) for t, col in (
             (r"a moat that keeps rivals out, \ or the reward for a good product?", BUS),
             (r"Europe's Digital Markets Act (2022) \ requires some portability and interoperability", FIRM2),

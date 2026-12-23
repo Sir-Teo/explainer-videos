@@ -17,7 +17,8 @@ class Assistant(VoiceoverScene):
                             (r"morph a face to move the prediction", NET),
                             (r"ask people what changed: \ well-groomed, \ heavy-faced", TEXT),
                             (r"a new hypothesis, \ tested on new data", TRUTHC)],
-                           box_w=2.35, box_h=1.5, font_size=17).to_edge(UP, buff=0.9)
+                           box_w=2.35, box_h=1.5, font_size=17,
+                           pics=["photo", "neuron", "face", "speech", "light_bulb"]).to_edge(UP, buff=0.9)
         if steps.width > 13.2:
             steps.width = 13.2
         rows = VGroup(

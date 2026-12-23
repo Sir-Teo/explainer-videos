@@ -23,7 +23,8 @@ class Practice(VoiceoverScene):
                                   r"markets move on the surprise, \ not on the number",
                                   r"the Atlanta Fed's GDPNow and the New York Fed's nowcast publish theirs",
                                   r"Chapter 12's rule",
-                                  r"Chapter 6's scoring, \ applied to yourself"], note_size=18)
+                                  r"Chapter 6's scoring, \ applied to yourself"], note_size=18,
+                                  pics=["calendar", "bolt", "gauge_face", "envelope", "trophy"])
         chain.move_to(DOWN * 0.3)
         head = label(r"a week on a forecasting desk", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
         who = label(r"central banks \ $\cdot$ \ finance ministries \ $\cdot$ \ banks and funds \ $\cdot$ \ firms",

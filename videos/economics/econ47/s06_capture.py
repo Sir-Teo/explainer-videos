@@ -25,7 +25,8 @@ class Capture(VoiceoverScene):
                             (r"rules that \\ protect the industry", LOSS)],
                            notes=[r"to protect \\ the public", r"Olson's \\ small group", r"and its \\ future jobs",
                                   r"entry barred, \\ prices kept up"],
-                           box_w=2.8, font_size=19, note_size=16).move_to(UP * 0.7)
+                           box_w=2.8, font_size=19, note_size=16,
+                           pics=["factory", "brain", "briefcase", "shield_check"]).move_to(UP * 0.7)
         foot = label(r"George Stigler, \ 1971: \ ``as a rule, \ regulation is acquired by the industry and is designed "
                      r"and operated primarily for its benefit''", font_size=19, color=GREY_A).to_edge(DOWN, buff=0.9)
         tag = published_tag(tables.CAPTURE_47.tag, corner=DR, font_size=11)
@@ -119,7 +120,8 @@ class Capture(VoiceoverScene):
                                                                                r"the connection", E.ACCENT)],
                            notes=[r"firms ranked by \\ ties to the \\ president's family", r"a natural \\ experiment",
                                   r"than unconnected \\ firms' shares", r"Fisman, \\ 2001"],
-                           box_w=2.8, font_size=19, note_size=16).move_to(UP * 0.5)
+                           box_w=2.8, font_size=19, note_size=16,
+                           pics=["map_dots", "newspaper", "decay", "deal"]).move_to(UP * 0.5)
         tag = published_tag(tables.CAPTURE_47.tag, corner=DR, font_size=11)
         with self.voiceover(
             "How much is a political connection worth? Raymond Fisman found a way to price it. <bookmark "

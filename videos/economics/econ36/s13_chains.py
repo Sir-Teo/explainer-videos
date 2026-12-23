@@ -15,7 +15,8 @@ class Chains(VoiceoverScene):
         flow = flow_chain([(r"design and software", USA), (r"parts", ARCH), (r"assembly", CHINA), (r"sale", GAIN)],
                           notes=[r"California", r"Japan, \ Korea, \ Germany, \ Taiwan, \ America",
                                  rf"China: \ \${C['china_va']:.2f} a phone", r"America and the world"],
-                          box_w=2.6, font_size=21, note_size=17).move_to(UP * 2.1)
+                          box_w=2.6, font_size=21, note_size=17,
+                          pics=["laptop", "gear", "robot_arm", "shop"]).move_to(UP * 2.1)
         W = 8.6
         x0 = -4.6
         bar1 = Rectangle(width=W, height=0.5, fill_color=CHINA, fill_opacity=0.85, stroke_width=0)

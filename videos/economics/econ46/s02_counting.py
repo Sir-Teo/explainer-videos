@@ -26,7 +26,8 @@ class Counting(VoiceoverScene):
                            notes=[r"of the poorest \\ countries", r"what a dollar \\ buys in each \\ country",
                                   r"a dollar a day, \\ at first", r"what each \\ household \\ consumes",
                                   r"people below \\ the line"],
-                           box_w=2.3, box_h=1.0, buff=0.42, font_size=19, note_size=15)
+                           box_w=2.3, box_h=1.0, buff=0.42, font_size=19, note_size=15,
+                           pics=["capitol", "swap", "world", "clipboard", "p9"])
         chain.move_to(UP * 0.5)
         foot = label(r"every step needs prices: \ what the poor buy, \ in each country, \ in each year",
                      font_size=21, color=GREY_A).to_edge(DOWN, buff=0.9)

@@ -20,7 +20,8 @@ class Defaults(VoiceoverScene):
                             (r"participation \\ jumps", GAIN), (r"and many stay \\ at the default", HOLD)],
                            notes=[r"the employer's \\ retirement plan", r"the same plan, \\ the same match",
                                   r"among new hires", r"its low rate \\ and safe fund"],
-                           box_w=2.8, font_size=20, note_size=16).move_to(UP * 0.3)
+                           box_w=2.8, font_size=20, note_size=16,
+                           pics=["quill", "door", "bars_two", "anchor"]).move_to(UP * 0.3)
         foot = label(r"Part 42 met defaults in pensions; \ this chapter asks why they stick", font_size=21,
                      color=GREY_A).to_edge(DOWN, buff=0.9)
         tag = published_tag(tables.DEFAULTS_45.tag, corner=DR, font_size=11)

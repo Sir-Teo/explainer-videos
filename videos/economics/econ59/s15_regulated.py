@@ -137,7 +137,8 @@ class Regulated(VoiceoverScene):
         chain = flow_chain([(r"the incumbent's \\ network", REG), (r"its retail \\ service", ALDER),
                             (r"customers", WHITE)], box_w=2.6, box_h=1.1, buff=0.9, font_size=20,
                            notes=[rf"cost \${A['network_cost']:.0f}", rf"cost \${A['retail_cost']:.0f}",
-                                  rf"pay \${A['retail_price']:.0f}"], note_size=17).move_to(UP * 1.8)
+                                  rf"pay \${A['retail_price']:.0f}"], note_size=17,
+                                  pics=["cell_tower", "phone", "p5"]).move_to(UP * 1.8)
         rows = VGroup(
             label(r"an entrant rents the network and sells its own retail service:", font_size=21, color=GREY_A),
             MathTex(rf"\text{{access}} = \underbrace{{{A['network_cost']:.0f}}}_{{\text{{the network's cost}}}} + "

@@ -41,7 +41,8 @@ class Practice(VoiceoverScene):
                            notes=[r"developers follow \\ users; \ advertisers \\ follow readers", r"free accounts, \\ "
                                   r"rewards, \ cheap \\ hardware", r"fees, \ commissions, \\ advertising",
                                   r"multihoming, \ switching \\ costs, \ quality"],
-                           box_w=2.8, font_size=19, note_size=16).move_to(UP * 0.5)
+                           box_w=2.8, font_size=19, note_size=16,
+                           pics=["magnet", "gift", "invoice", "links"]).move_to(UP * 0.5)
         foot = label(r"the same strategy, \ seen from the agency, \ is the question of chapter six", font_size=21,
                      color=E.ACCENT).to_edge(DOWN, buff=0.9)
         tag = published_tag(tables.PLATFORMS.tag, corner=DR, font_size=11)
@@ -70,7 +71,8 @@ class Practice(VoiceoverScene):
                        font_size=20)
         cc.move_to(UP * 1.25)
         loop = flow_chain([(r"buyers", FIRM2), (r"developers", PATIENT), (r"apps", PATIENT), (r"more buyers", FIRM2)],
-                          box_w=2.3, box_h=0.75, buff=0.5, font_size=19).move_to(DOWN * 1.9)
+                          box_w=2.3, box_h=0.75, buff=0.5, font_size=19,
+                          pics=["phone", "laptop", "mosaic_cells", "p5"]).move_to(DOWN * 1.9)
         why = label(r"the reasoning: \ an expensive phone, \ against software that ran \\ on many makers' "
                     r"handsets", font_size=20, color=E.PRED).move_to(DOWN * 1.9)
         tag = published_tag(tables.APPLE.tag, corner=DR, font_size=11)

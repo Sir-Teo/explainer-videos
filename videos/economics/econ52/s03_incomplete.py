@@ -20,7 +20,8 @@ class Incomplete(VoiceoverScene):
         steps = flow_chain([(r"income jumps between low and high", POOR),
                             (r"no insurance can be bought", ERR),
                             (r"one asset: \ a bond", MANY),
-                            (r"a limit on borrowing", ERR)], box_w=2.8, box_h=1.2, font_size=20, buff=0.45)
+                            (r"a limit on borrowing", ERR)], box_w=2.8, box_h=1.2, font_size=20, buff=0.45,
+                            pics=["bumps", "!umbrella", "coin", "barrier"])
         steps.move_to(UP * 0.8)
         cols = VGroup(
             label(r"complete markets: \ insure every risk, \ consumption flat, \ one household is exact",

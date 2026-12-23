@@ -68,7 +68,8 @@ class Markets(VoiceoverScene):
                             (r"the bias \\ remains", LOSS)],
                            notes=[r"present bias, \\ inattention, \\ loss aversion", r"fees, \ add-ons, \\ defaults, \ "
                                   r"renewals", r"lower base prices, \\ not better choices", r"a case for \\ policy?"],
-                           box_w=2.7, font_size=20, note_size=16).move_to(UP * 0.4)
+                           box_w=2.7, font_size=20, note_size=16,
+                           pics=["brain", "dumbbell", "pie", "brain"]).move_to(UP * 0.4)
         foot = label(r"the question of chapter eleven: \ if not markets, \ who, \ and by what standard?",
                      font_size=21, color=E.ACCENT).to_edge(DOWN, buff=0.9)
         tag = published_tag(tables.PRESENT_BIAS.tag, corner=DR, font_size=11)

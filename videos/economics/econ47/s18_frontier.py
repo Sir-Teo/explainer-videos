@@ -108,7 +108,8 @@ class Frontier(VoiceoverScene):
                                                                            rf"{T['subdistricts']} sub-districts, "
                                                                            rf"\\ {T['people_m']} million people",
                                   r"and preferred by \\ the people paid", r"and the time saved \\ paid for it"],
-                           box_w=2.8, font_size=19, note_size=16).move_to(UP * 0.8)
+                           box_w=2.8, font_size=19, note_size=16,
+                           pics=["envelope", "hand", "clock", "shield_check"]).move_to(UP * 0.8)
         foot = label(r"the digital state: \ identity, \ payments and records that are harder to steal from, \\ "
                      r"and new questions of privacy and exclusion", font_size=20, color=E.ACCENT).to_edge(DOWN,
                                                                                                   buff=0.8)

@@ -19,7 +19,8 @@ class History(VoiceoverScene):
                             (r"only inside \\ a boundary", HIST), (rf"abolished \\ {T['end']}", GREY_B)],
                            notes=[r"Spanish Peru \\ and Bolivia", r"silver at Potos\'i, \\ mercury at \\ Huancavelica",
                                   r"drawn by colonial \\ administrators", r"two centuries ago"],
-                           box_w=2.8, font_size=19, note_size=16).move_to(UP * 1.0)
+                           box_w=2.8, font_size=19, note_size=16,
+                           pics=["crown", "bucket", "map_dots", "calendar"]).move_to(UP * 1.0)
         res = VGroup(
             label(rf"inside the old boundary today: \ household consumption about {T['consumption']}\% lower",
                   font_size=21,
@@ -123,7 +124,8 @@ class History(VoiceoverScene):
                             (r"instrument: \\ sailing distance \\ to the markets", TRIAL), (r"trust today", HIST)],
                            notes=[r"from shipping \\ and census records", r"the most raided \\ are the poorest",
                                   r"Nunn, \ 2008", r"Nunn and \\ Wantchekon, \ 2011"],
-                           box_w=2.8, font_size=19, note_size=16).move_to(UP * 0.7)
+                           box_w=2.8, font_size=19, note_size=16,
+                           pics=["ship", "wallet", "compass", "clock"]).move_to(UP * 0.7)
         foot = label(r"people from the groups raided most report less trust in neighbours, \ relatives and "
                      r"government", font_size=20, color=GREY_A).to_edge(DOWN, buff=0.9)
         tag = published_tag(tables.HISTORY_46.tag, corner=DR, font_size=11)

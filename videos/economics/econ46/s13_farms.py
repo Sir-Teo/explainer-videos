@@ -20,7 +20,8 @@ class Farms(VoiceoverScene):
                             (r"planting: \\ the cash is gone", LOSS), (r"no fertilizer", LOSS)],
                            notes=[r"fertilizer would \\ pay well", r"a trip to town \\ can wait", r"school fees, \\ "
                                   r"food, \ a funeral", r"again this year"],
-                           box_w=2.8, font_size=19, note_size=16).move_to(UP * 1.0)
+                           box_w=2.8, font_size=19, note_size=16,
+                           pics=["wheat", "clock", "!wallet", "!corn_plant"]).move_to(UP * 1.0)
         offer = label(r"the offer: \ right after harvest, \ a voucher at the regular price, \ free delivery later",
                       font_size=21, color=GAIN).to_edge(DOWN, buff=1.5)
         res = label(rf"{T['farmers']:,} farmers in western Kenya: \ use rose {T['gain']} points from {T['base']}; \ "
@@ -106,7 +107,8 @@ class Farms(VoiceoverScene):
                             (r"help arrives \\ after a shock", RISK), (r"savings, \ and \\ new work", GAIN)],
                            notes=[r"M-PESA, \ Kenya, \\ from 2007", r"agents in every \\ village", r"from relatives \\ "
                                   r"far away", r"especially \\ for women"],
-                           box_w=2.8, font_size=19, note_size=16).move_to(UP * 1.0)
+                           box_w=2.8, font_size=19, note_size=16,
+                           pics=["phone", "note_bill", "lifebuoy", "piggy"]).move_to(UP * 1.0)
         res = VGroup(
             label(rf"about {T['households']:,} households, \ {T['share']}\% of Kenya's, \ out of extreme poverty"
                   .replace(",", "{,}"), font_size=21, color=GAIN),

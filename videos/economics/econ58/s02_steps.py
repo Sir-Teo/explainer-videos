@@ -25,7 +25,8 @@ class Steps(VoiceoverScene):
                                   r"crossings, \ minutes, \ fares, \ deaths, \ decibels, \ the build",
                                   r"surplus; \ the value of time; \ of a statistical life",
                                   r"a dollar in 2060 is not a dollar today",
-                                  r"what moves the answer, \ and by how much"], note_size=19)
+                                  r"what moves the answer, \ and by how much"], note_size=19,
+                                  pics=["options", "p5", "calendar", "coins_up", "hourglass", "shield_check"])
         chain.move_to(DOWN * 0.2)
         head = label(r"a cost-benefit analysis, \ in six steps", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.4)
         guides = VGroup(

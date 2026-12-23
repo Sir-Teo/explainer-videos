@@ -43,7 +43,8 @@ class Commitment(VoiceoverScene):
                            notes=[r"Mindanao, \\ the Philippines",
                                   r"no extra interest; \\ money locked until \\ a date or an amount",
                                   r"more often those whose \\ survey answers showed \\ a reversal",
-                                  r"compared with \\ those not offered"], box_w=2.8, font_size=19, note_size=16)
+                                  r"compared with \\ those not offered"], box_w=2.8, font_size=19, note_size=16,
+                                  pics=["bank_building", "dice", "lock", "piggy"])
         steps.move_to(UP * 0.4)
         foot = label(r"SEED: \ Save, \ Earn, \ Enjoy Deposits", font_size=22, color=E.ACCENT).to_edge(DOWN, buff=0.9)
         survey = label(r"first, \ a survey: \ patient about next year against the year after, \\ but impatient "

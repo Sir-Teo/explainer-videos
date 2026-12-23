@@ -45,7 +45,8 @@ class Practice(VoiceoverScene):
                            notes=[r"subscriptions that \\ renew automatically", r"the FTC's \\ ``click to cancel'' "
                                   r"rule", r"on procedure: \\ a required analysis \\ was not prepared",
                                   r"the 1973 rule, \\ state renewal laws"],
-                           box_w=2.8, font_size=19, note_size=16).move_to(UP * 0.4)
+                           box_w=2.8, font_size=19, note_size=16,
+                           pics=["door", "cursor", "gavel", "book"]).move_to(UP * 0.4)
         foot = label(r"sludge: \ frictions that keep people from what they want, \ and the gym's renewal of chapter "
                      r"five", font_size=20, color=GREY_A).to_edge(DOWN, buff=0.8)
         tag = published_tag(tables.PRACTICE_45.tag, corner=DR, font_size=11)

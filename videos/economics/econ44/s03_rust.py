@@ -44,7 +44,8 @@ class RustModel(VoiceoverScene):
                            notes=[r"the costs to try", r"the fixed point, \\ to the last digit",
                                   r"$P(\text{rebuild}\mid x)$ \\ at every mileage", r"how probable \\ Zurcher's "
                                                                                     r"choices are"],
-                           box_w=2.8, font_size=19, note_size=16).move_to(UP * 0.6)
+                           box_w=2.8, font_size=19, note_size=16,
+                           pics=["?", "calculator", "dice", "likelihood"]).move_to(UP * 0.6)
         loop = CurvedArrow(steps.boxes[3].get_bottom() + DOWN * 1.05, steps.boxes[0].get_bottom() + DOWN * 1.05,
                            angle=-TAU / 6, color=GREY_B, stroke_width=2.2)
         lab = label(r"try better costs, \ and solve again", font_size=18, color=GREY_B).next_to(loop, DOWN, buff=0.1)

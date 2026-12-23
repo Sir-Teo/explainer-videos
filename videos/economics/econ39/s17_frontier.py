@@ -24,7 +24,8 @@ class Frontier(VoiceoverScene):
                             (rf"average wages \\ {F['transparency']}\%", WAGE)],
                            notes=[r"US states, \\ various forms", r"gaps between \\ coworkers shrink",
                                   r"so the employer \\ refuses raises \\ more firmly", r"least where workers \\ had "
-                                  r"little power anyway"], box_w=2.8, font_size=19, note_size=15).move_to(UP * 0.6)
+                                  r"little power anyway"], box_w=2.8, font_size=19, note_size=15,
+                                  pics=["capitol", "magnifier", "speech", "growth_line"]).move_to(UP * 0.6)
         foot = label(r"equal pay, \ lower pay: \ transparency compresses wages \ partly by lowering the top",
                      font_size=20, color=E.ACCENT).to_edge(DOWN, buff=0.9)
         tag = published_tag(r"Cullen and Pakzad-Hurson, \ \emph{Econometrica} 91(3) (2023)", corner=DR, font_size=12)

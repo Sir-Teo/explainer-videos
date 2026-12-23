@@ -20,7 +20,8 @@ class Hook(VoiceoverScene):
                             (rf"{T['clinics']} clinics, \\ prices drawn \\ at random", TRIAL)],
                            notes=[r"a few dollars; \\ prevents malaria", r"who would take it? \\ who would use it?",
                                   rf"from free to {T['price_ksh']} \\ shillings, \ about \\ 60 cents"],
-                           box_w=3.2, font_size=23, note_size=18)
+                           box_w=3.2, font_size=23, note_size=18,
+                           pics=["bed", "gift", "hospital"])
         chain.move_to(UP * 1.25)
         sides = VGroup(
             VGroup(label(r"for a price", font_size=22, color=POOR),

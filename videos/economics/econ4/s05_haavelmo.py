@@ -26,7 +26,8 @@ class Haavelmo(VoiceoverScene):
         nobel = label(r"Nobel prize: \ Haavelmo, 1989", font_size=26, color=E.ACCENT).to_corner(DL, buff=0.6)
         chain = flow_chain([(r"a system of equations with random shocks", E.ACCENT), (r"the data we see", GREY_A),
                             (r"which parameters could the data reveal?", E.ACCENT)], box_w=3.4, box_h=1.2,
-                           buff=0.8, font_size=25)
+                           buff=0.8, font_size=25,
+                           pics=["dice", "table", "?"])
         chain.move_to(DOWN * 0.15)
         with self.voiceover(
             "In 1944 a Norwegian economist, Trygve Haavelmo, turned Working's and Wright's insight into a "

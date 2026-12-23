@@ -117,7 +117,8 @@ class Jacobians(VoiceoverScene):
                              DIST),
                             (r"the fake-news matrix", INDIRECT),
                             (r"a running sum down the diagonals: \ the Jacobian", THEORY)], box_w=2.9, box_h=1.5,
-                           font_size=18, buff=0.45).move_to(UP * 1.2)
+                           font_size=18, buff=0.45,
+                           pics=["impulse", "wave", "matrix", "growth_line"]).move_to(UP * 1.2)
         eq = MathTex(r"\mathbf{J}_{t,s} = \mathbf{F}_{t,s} + \mathbf{J}_{t-1,s-1}", font_size=42,
                      color=THEORY).next_to(steps, DOWN, buff=0.8)
         why = label(r"news about quarter $s$, \ heard at 0, \ acts like news about $s - 1$ heard at 1, \ shifted",

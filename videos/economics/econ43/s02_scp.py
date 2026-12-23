@@ -21,7 +21,8 @@ class SCP(VoiceoverScene):
         steps = flow_chain([(r"structure", LOSS), (r"conduct", PRICE), (r"performance", DEMAND)],
                            notes=[r"how many firms, \\ how concentrated", r"how they price \\ and compete",
                                   r"profits, \ margins, \\ efficiency"], box_w=3.0, font_size=24,
-                           note_size=17).move_to(UP * 1.7)
+                           note_size=17,
+                           pics=["factory", "deal", "coins_up"]).move_to(UP * 1.7)
         bars = VGroup()
         for k, (nm, v, col) in enumerate(((rf"the eight largest firms \\ make {B['cut']}\% or more", B["high"], LOSS),
                                           (r"the rest", B["low"], DEMAND))):

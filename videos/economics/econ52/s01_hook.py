@@ -85,10 +85,12 @@ class Hook(VoiceoverScene):
                           r"a central bank that cuts its rate", color=INDIRECT, width=10.8, font_size=23, pic="wallet").to_edge(
             UP, buff=0.5)
         old = flow_chain([(r"the rate falls", DIRECT), (r"saving is less rewarded", DIRECT),
-                          (r"spending rises", WHITE)], box_w=2.5, box_h=1.0, font_size=20, buff=0.5)
+                          (r"spending rises", WHITE)], box_w=2.5, box_h=1.0, font_size=20, buff=0.5,
+                          pics=["decay", "piggy", "cart"])
         new = flow_chain([(r"the rate falls", DIRECT), (r"some spend more", DIRECT),
                           (r"firms hire, \ incomes rise", INDIRECT), (r"the rest spend more", INDIRECT)], box_w=2.4,
-                         box_h=1.0, font_size=20, buff=0.45)
+                         box_h=1.0, font_size=20, buff=0.45,
+                         pics=["decay", "cart", "factory", "cart"])
         VGroup(old, new).arrange(DOWN, buff=0.9).next_to(hc, DOWN, buff=0.6)
         lo = label(r"the textbook: \ directly", font_size=19, color=DIRECT).next_to(old, UP, buff=0.12)
         ln = label(r"with many households: \ mostly through incomes", font_size=19, color=INDIRECT).next_to(

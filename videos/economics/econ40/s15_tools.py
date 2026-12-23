@@ -17,7 +17,8 @@ class Tools(VoiceoverScene):
                             (r"plus services \\ in kind", MIDDLE)],
                            notes=[r"wages, \ profits, \\ interest, \ rents", r"income, \ payroll, \\ sales "
                                   r"(Part 41)", r"pensions, \ credits, \\ benefits (Part 42)", r"health care, \\ "
-                                  r"schools"], box_w=2.6, font_size=20, note_size=15).move_to(UP * 1.2)
+                                  r"schools"], box_w=2.6, font_size=20, note_size=15,
+                                  pics=["wallet", "snip", "envelope", "hospital"]).move_to(UP * 1.2)
         isl = VGroup(
             label(rf"the Island: \ a flat tax of {100 * P['tax']:.0f}\%, \ paid back as an equal "
                   rf"transfer of \${P['transfer']:,.0f}", font_size=20, color=WHITE),

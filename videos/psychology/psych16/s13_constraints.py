@@ -177,7 +177,8 @@ class Constraints(VoiceoverScene):
                             (r"the ending: \ rewarded, \ punished, \ or nothing", US),
                             (r"alone with the doll", CS),
                             (r"then juice and stickers for each act shown", CR)],
-                           box_w=2.75, box_h=1.05, buff=0.5, font_size=21)
+                           box_w=2.75, box_h=1.05, buff=0.5, font_size=21,
+                           pics=["film_roll", "trophy", "balloon", "bottle"])
         chain.move_to([0, 2.05, 0])
         A = axes([-0.6, 2.6], [0, 1.0], x_length=6.4, y_length=2.6, xticks=[], yticks=[], xlabel=r"",
                  ylabel=r"the model's acts reproduced", center=[-2.6, -1.0, 0], font_size=19)

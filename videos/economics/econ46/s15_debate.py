@@ -23,7 +23,8 @@ class Debate(VoiceoverScene):
                             (r"randomize, \\ measure", TRIAL), (r"build up \\ from the answers", GAIN)],
                            notes=[r"too large to test", r"Kremer in Kenya, \\ from the 1990s",
                                   r"thousands of trials \\ since", r"\emph{Poor Economics}, \\ 2011"],
-                           box_w=2.8, font_size=19, note_size=16).move_to(UP * 0.8)
+                           box_w=2.8, font_size=19, note_size=16,
+                           pics=["?", "pill_bottle", "dice", "blocks_tower"]).move_to(UP * 0.8)
         foot = label(r"2019: \ the prize to Banerjee, \ Duflo and Kremer, \ ``for their experimental approach to "
                      r"alleviating global poverty''", font_size=20, color=E.ACCENT).to_edge(DOWN, buff=0.9)
         tag = published_tag(tables.DEBATE_46.tag, corner=DR, font_size=11)

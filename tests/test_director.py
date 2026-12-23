@@ -359,3 +359,11 @@ def test_no_scene_overrides_what_its_kit_calls():
                 if isinstance(c, ast.ClassDef) and any("Scene" in ast.unparse(b) for b in c.bases):
                     bad += [f"{f.relative_to(ROOT)}: {c.name}.{m}" for m in sorted(_methods(c) & kept)]
     assert not bad
+
+
+def test_a_mobject_with_its_own_heads_is_not_a_table():
+    """The MaskGrid of Statistics 41 keeps its column heads in ``.heads``: the director must not call them."""
+    from explainer.stats.viz import MaskGrid
+
+    g = MaskGrid(4, ["age", "income"])
+    assert isinstance(d.tables([g]), (dict, list))

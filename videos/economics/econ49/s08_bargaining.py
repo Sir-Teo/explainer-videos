@@ -83,7 +83,8 @@ class Bargaining(VoiceoverScene):
                                                                 GAIN)],
                            notes=[r"in the father's \\ pay packet", r"the same money, \\ roughly", r"a different purse",
                                   r"rose relative \\ to men's"], box_w=2.9, font_size=19,
-                           note_size=17).move_to(UP * 0.9)
+                           note_size=17,
+                           pics=["note_bill", "envelope", "family", "tshirt"]).move_to(UP * 0.9)
         foot = VGroup(
             label(r"income is not pooled", font_size=26, color=E.ACCENT),
             label(r"later: \ pensions to grandmothers, \ transfers to mothers: \ mostly similar patterns",

@@ -48,7 +48,8 @@ class Vertical(VoiceoverScene):
     def model(self):
         V = load("vertical")
         boxes = flow_chain([(r"the sports \\ channel", BIRCH), (r"Harbour Cable \\ (rival, 60\%)", ALDER)],
-                           box_w=2.6, box_h=1.1, buff=1.2, font_size=20).move_to(UP * 2.0 + LEFT * 2.6)
+                           box_w=2.6, box_h=1.1, buff=1.2, font_size=20,
+                           pics=["tv", "cable_cut"]).move_to(UP * 2.0 + LEFT * 2.6)
         own = RoundedRectangle(width=2.6, height=1.1, corner_radius=0.15, stroke_color=CEDAR, fill_color=CEDAR,
                                fill_opacity=0.15).move_to(DOWN * 0.1 + LEFT * 2.6)
         ownt = label(r"Northern Dish \\ (40\%)", font_size=20, color=CEDAR).move_to(own)

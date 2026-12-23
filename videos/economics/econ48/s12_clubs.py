@@ -18,7 +18,8 @@ class Clubs(VoiceoverScene):
                                                                                          GAIN)],
                            notes=[r"its emissions fall", r"against importers", r"leakage: \ emissions \\ just move",
                                   r"charge imports \\ for their carbon"],
-                           box_w=2.8, font_size=20, note_size=16).move_to(UP * 1.2)
+                           box_w=2.8, font_size=20, note_size=16,
+                           pics=["leaf", "price_tag", "ship", "barrier"]).move_to(UP * 1.2)
         cbam = VGroup(
             label(r"the EU's Carbon Border Adjustment Mechanism", font_size=23, color=GAIN),
             label(rf"importers report embedded emissions from October {T['cbam_report']}, \ and pay from "

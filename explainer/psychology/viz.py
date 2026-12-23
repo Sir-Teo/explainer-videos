@@ -647,10 +647,12 @@ def point_cards(items, width: float = 12.6, cols: int | None = None, font_size=2
 
 
 def flow_chain(steps, direction=RIGHT, box_w: float = 2.5, box_h: float = 1.1, buff: float = 0.55, font_size=22,
-               notes=None, note_size=18) -> VGroup:
+               notes=None, note_size=18, pics=None, pic_h: float = 0.95) -> VGroup:
     """A mechanism or a sequence: ``steps`` is a list of ``(text, color)`` drawn as boxes joined by arrows, left to
     right (or down, ``direction=DOWN``).  ``notes`` (optional, one string or "" per step) go under each box (beside
-    it when vertical).  Returns a VGroup with ``.boxes`` (each with ``.text``), ``.arrows`` and ``.notes``."""
+    it when vertical).  ``pics`` (one name for ``card_picture``, or a mobject, per step) stands a picture on each box
+    (to the left of it when vertical), part of the box, so it arrives with it.  Returns a VGroup with ``.boxes``
+    (each with ``.rect``, ``.text`` and maybe ``.picture``), ``.arrows`` and ``.notes``."""
     boxes = VGroup()
     for text, color in steps:
         t = wrapped_label(text, box_w - 0.3, font_size, WHITE)
@@ -665,6 +667,12 @@ def flow_chain(steps, direction=RIGHT, box_w: float = 2.5, box_h: float = 1.1, b
     arrows = VGroup(*[Arrow(a.get_edge_center(direction), b.get_edge_center(-direction), buff=0.06,
                             color=GREY_B, stroke_width=3, max_tip_length_to_length_ratio=0.35)
                       for a, b in zip(boxes, boxes[1:])])
+    down = np.allclose(direction, DOWN) or np.allclose(direction, UP)
+    for b, art in zip(boxes, pics or []):
+        art = card_picture(art) if isinstance(art, str) else art
+        shrink_to(art, 1.3, min(pic_h, box_h - 0.04)) if down else shrink_to(art, box_w - 0.3, pic_h)
+        b.add(art.next_to(b.rect, LEFT if down else UP, buff=0.18 if down else 0.14))
+        b.picture = art
     ns = VGroup()
     for b, nt in zip(boxes, notes or [""] * len(steps)):
         if nt:

@@ -17,7 +17,8 @@ class Conflict(VoiceoverScene):
                             (r"growth, \ and only \\ through growth, \\ conflict", E.ACCENT)],
                            notes=[r"$\rightarrow$ conflict?", r"$\rightarrow$ poor growth too", r"moves farm output \\ "
                                   r"in Africa", r"an instrument"],
-                           box_w=2.8, font_size=19, note_size=16).move_to(UP * 0.9)
+                           box_w=2.8, font_size=19, note_size=16,
+                           pics=["decay", "bolt", "rain", "wheat"]).move_to(UP * 0.9)
         res = label(r"41 African countries, \ 1981--99: \ a 5\% fall in growth raised the risk of civil conflict "
                     r"\\ the next year by up to 10 points, \ nearly half", font_size=21, color=E.ACCENT).to_edge(
             DOWN, buff=0.9)

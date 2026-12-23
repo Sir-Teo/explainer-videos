@@ -90,7 +90,8 @@ class Frontier(VoiceoverScene):
                                                                            GAIN)],
                            notes=[r"preference for sons, \\ one-child policy", r"chapter five's \\ more-men case",
                                   r"a house, \ wealth: \\ a better match", rf"about {T['saving_share']}\% of the \\ "
-                                  r"rise, 1990--2007"], box_w=2.9, font_size=19, note_size=17).move_to(UP * 1.2)
+                                  r"rise, 1990--2007"], box_w=2.9, font_size=19, note_size=17,
+                                  pics=["cradle", "rings", "piggy", "bank_building"]).move_to(UP * 1.2)
         isl = label(rf"the Island, \ a fifth more men: \ married men {100 * M['eq']['married_share_men']:.0f}\% "
                     rf"$\to$ {100 * M['more_men']['married_share_men']:.0f}\%", font_size=21,
                     color=MEN).move_to(DOWN * 1.4)

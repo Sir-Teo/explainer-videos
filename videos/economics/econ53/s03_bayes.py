@@ -19,7 +19,8 @@ class Bayesian(VoiceoverScene):
                             (r"each sees only their own type", SIGNAL),
                             (r"a strategy says what each type does", SENDER),
                             (r"each type best-responds, on average over the others' types", RECEIVER)],
-                           box_w=2.9, box_h=1.35, font_size=19, buff=0.45).move_to(UP * 1.0)
+                           box_w=2.9, box_h=1.35, font_size=19, buff=0.45,
+                           pics=["dice", "eye", "mask", "options"]).move_to(UP * 1.0)
         foot = VGroup(
             label(r"incomplete information becomes imperfect information about a move of nature", font_size=21,
                   color=WHITE),

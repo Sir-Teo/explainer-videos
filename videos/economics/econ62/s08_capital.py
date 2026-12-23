@@ -68,7 +68,8 @@ class Capital(VoiceoverScene):
 
     def practice(self):
         chain = flow_chain([(r"retained profits", GAIN), (r"debt", FIN), (r"new shares, \ last", COST)],
-                           box_w=3.0, box_h=1.0, buff=0.7, font_size=21).move_to(UP * 2.0)
+                           box_w=3.0, box_h=1.0, buff=0.7, font_size=21,
+                           pics=["piggy", "note_bill", "pie"]).move_to(UP * 2.0)
         why = label(r"the pecking order: \ managers know more than investors, \ so a firm that sells shares \\ "
                     r"signals that it thinks they are overpriced, \ and the price falls \ (Myers and Majluf, \ "
                     r"Part 13)", font_size=19, color=WHITE).next_to(chain, DOWN, buff=0.4)

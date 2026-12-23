@@ -20,7 +20,8 @@ class Dice(VoiceoverScene):
                                   r"$\sigma\,Y\,(1-\mu)$: \ intensity \\ falls 1.5\% a year",
                                   r"carbon, \ forcing, \\ temperature", r"3.1\% of output \\ at 3\textdegree C, \\ "
                                                                              r"rising with $T^2$"],
-                           box_w=2.8, font_size=20, note_size=16).move_to(UP * 1.3)
+                           box_w=2.8, font_size=20, note_size=16,
+                           pics=["growth_line", "factory", "thermometer", "storm"]).move_to(UP * 1.3)
         back = CurvedArrow(chain.boxes[3].get_bottom() + DOWN * 0.9, chain.boxes[0].get_bottom() + DOWN * 0.9,
                            angle=-0.35, color=LOSS, stroke_width=2.4)
         rows = VGroup(

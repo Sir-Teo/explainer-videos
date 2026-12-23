@@ -26,7 +26,8 @@ class Power(VoiceoverScene):
                            notes=[r"42 people; \ expansive posers: \ more testosterone, \ less cortisol, \ more "
                                   r"risk-taking", r"one of the most watched talks of its kind",
                                   r"200 people: \ felt more powerful; \ no effect on hormones or behaviour",
-                                  r"Dana Carney no longer believed the effects were real, \ and stopped studying them"], note_size=18)
+                                  r"Dana Carney no longer believed the effects were real, \ and stopped studying them"], note_size=18,
+                                  pics=["flask", "speech", "repeat", "envelope"])
         chain.move_to([0, 1.25, 0])
         checks = verdict_row([
             (r"hormones: \ more testosterone, \ less cortisol", "failed"),

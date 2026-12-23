@@ -22,7 +22,8 @@ class Frontier(VoiceoverScene):
         pts = VGroup(*[dot(ax, x, y, EST, 0.035) for x, y in zip(A["theta"], A["pred"])])
         steps = flow_chain(steps=[(r"draw a parameter", MODEL), (r"simulate a data set", MODEL),
                                   (r"summarize it", DATA), (r"learn the map from summaries back", EST)],
-                           direction=DOWN, box_w=3.4, box_h=0.75, font_size=17, buff=0.3).to_edge(RIGHT, buff=0.6)
+                           direction=DOWN, box_w=3.4, box_h=0.75, font_size=17, buff=0.3,
+                           pics=["dice", "table", "clipboard", "light_bulb"]).to_edge(RIGHT, buff=0.6)
         steps.shift(UP * 0.6)
         notes = VGroup(
             label(rf"{A['train']:,} simulated samples to learn from; \\ then {len(A['theta'])} new ones: \ error "

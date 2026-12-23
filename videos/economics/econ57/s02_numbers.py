@@ -15,10 +15,12 @@ class Numbers(VoiceoverScene):
     def pipeline(self):
         gdp = flow_chain([(r"advance estimate, \ a month after the quarter", FIRST), (r"second and third", FIRST),
                           (r"annual revisions", LATEST), (r"comprehensive revisions", LATEST)], direction=RIGHT,
-                         box_w=2.9, box_h=1.0, buff=0.45, font_size=19)
+                         box_w=2.9, box_h=1.0, buff=0.45, font_size=19,
+                         pics=["crystal", "book", "calendar", "clipboard"])
         jobs = flow_chain([(r"a survey of employers, \ a week after the month", FIRST),
                            (r"two monthly revisions", FIRST), (r"benchmark to tax records, \ once a year", LATEST)],
-                          direction=RIGHT, box_w=3.4, box_h=1.0, buff=0.5, font_size=19)
+                          direction=RIGHT, box_w=3.4, box_h=1.0, buff=0.5, font_size=19,
+                          pics=["clipboard", "repeat", "calculator"])
         gl = label(r"GDP \ (BEA)", font_size=24, color=WHITE)
         jl = label(r"payrolls \ (BLS)", font_size=24, color=WHITE)
         VGroup(VGroup(gl, gdp).arrange(DOWN, buff=0.25), VGroup(jl, jobs).arrange(DOWN, buff=0.25)).arrange(

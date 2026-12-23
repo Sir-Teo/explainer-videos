@@ -111,7 +111,8 @@ class Giffen(VoiceoverScene):
         flow = flow_chain([(r"April: \ survey 1, \ no vouchers", GREY_A),
                            (r"June--Oct: \ vouchers \\ (Sept: survey 2)", GIFF),
                            (r"December: \ survey 3, \ vouchers gone", GREY_A)], box_w=3.7, box_h=1.2, buff=0.55,
-                          font_size=22).to_edge(UP, buff=0.7)
+                          font_size=22,
+                          pics=["clipboard", "ticket", "!ticket"]).to_edge(UP, buff=0.7)
         reg = MathTex(r"\%\Delta\,\text{rice}_{it} = \beta\;\%\Delta\,\text{price}_{it} + "
                       r"\text{county}\times\text{round} + \cdots", font_size=36).next_to(flow, DOWN, buff=0.6)
         notes = VGroup(

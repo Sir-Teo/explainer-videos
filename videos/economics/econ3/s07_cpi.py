@@ -27,7 +27,8 @@ class CPI(VoiceoverScene):
                            notes=[r"what households spend on, from the Consumer Expenditure Survey",
                                   r"every month, in 75 urban areas: about 23,000 shops and 6,000 homes",
                                   r"prices weighted by the basket; weights updated every year since 2023"],
-                           note_size=23)
+                           note_size=23,
+                           pics=["cart", "price_tag", "growth_line"])
         steps.move_to(UP * 1.1)
         title = label(r"The consumer price index \ (CPI-U)", font_size=36).to_edge(UP, buff=0.45)
         uses = VGroup(

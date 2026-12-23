@@ -18,7 +18,8 @@ class Family(VoiceoverScene):
                             (r"what people \\ value", GAIN)],
                            notes=[r"paid for with \\ time at work", r"each hour priced \\ at the wage",
                                   r"made in the \\ household", r"the utility"], box_w=2.9, font_size=20,
-                           note_size=17).move_to(UP * 1.2)
+                           note_size=17,
+                           pics=["cart", "clock", "family", "heart"]).move_to(UP * 1.2)
         eq = MathTex(r"\text{full income} \;=\; w \times T", r"\qquad", r"\text{price of a commodity} \;=\; p "
                      r"\cdot x \;+\; w \cdot t", font_size=40).move_to(DOWN * 1.4)
         eq[0].set_color(MARKET)

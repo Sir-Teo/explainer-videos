@@ -18,7 +18,8 @@ class Merger(VoiceoverScene):
                             (r"solve again", LOSS)],
                            notes=[r"elasticities and \\ diversion ratios", r"price minus the \\ markup that \\ conduct "
                                   r"implies", r"merge two firms' \\ rows of $\Omega$", r"new equilibrium \\ prices"],
-                           box_w=2.7, font_size=20, note_size=16).move_to(UP * 0.5)
+                           box_w=2.7, font_size=20, note_size=16,
+                           pics=["cart", "price_tag", "swap", "repeat"]).move_to(UP * 0.5)
         foot = label(r"the same costs, \ the same demand, \ new incentives", font_size=22,
                      color=E.ACCENT).to_edge(DOWN, buff=0.9)
         tag = published_tag(tables.MERGER_2023.tag, corner=DR, font_size=11)

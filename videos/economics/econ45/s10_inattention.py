@@ -73,7 +73,8 @@ class Inattention(VoiceoverScene):
                             (r"they avoid it at \\ every firm", GYM), (r"the revealer \\ gains no one", LOSS)],
                            notes=[r"an advertisement: \\ ``our rivals \\ overcharge for ink''", r"they become \\ "
                                   r"sophisticates", r"and buy the cheap \\ printer anywhere", r"so no firm \\ "
-                                  r"unshrouds"], box_w=2.8, font_size=20, note_size=16).move_to(UP * 0.4)
+                                  r"unshrouds"], box_w=2.8, font_size=20, note_size=16,
+                                  pics=["magnifier", "brain", "!price_tag", "p1"]).move_to(UP * 0.4)
         foot = label(r"the curse of debiasing: \ the market can keep a bias alive", font_size=23,
                      color=E.ACCENT).to_edge(DOWN, buff=0.9)
         tag = published_tag(tables.INATTENTION_45.tag, corner=DR, font_size=11)

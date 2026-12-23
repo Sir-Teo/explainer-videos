@@ -44,7 +44,8 @@ class Social(VoiceoverScene):
         game = flow_chain([(r"the proposer \\ offers a share", GYM), (r"the responder \\ accepts", GAIN),
                            (r"or rejects: \\ both get nothing", LOSS)],
                           notes=[r"of a pie of, \\ say, \$10", r"the split stands", r"Part 5 says: \\ never "
-                                 r"reject \\ a positive offer"], box_w=3.0, font_size=21, note_size=17)
+                                 r"reject \\ a positive offer"], box_w=3.0, font_size=21, note_size=17,
+                                 pics=["gift", "scales", "!coin"])
         game.move_to(UP * 0.3)
         tag = published_tag(tables.SOCIAL_45.tag + r"; \ the Island", corner=DR, font_size=11)
         with self.voiceover(

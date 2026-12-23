@@ -23,7 +23,8 @@ class Havens(VoiceoverScene):
                             (r"owned by an affiliate \\ in a haven", CAPITAL),
                             (r"royalties and \\ interest paid to it", TOP)],
                            notes=[r"made where the \\ firm works", r"almost no tax", r"profits taxed \\ where "
-                                  r"rates are low"], box_w=2.6, font_size=18, note_size=14).scale(0.85)
+                                  r"rates are low"], box_w=2.6, font_size=18, note_size=14,
+                                  pics=["seal", "ship", "coins_up"]).scale(0.85)
         steps.move_to(RIGHT * 3.2 + UP * 0.6)
         side = label(rf"households, \ too: \ about {H['wealth']}\% of \\ their financial wealth \\ is held offshore",
                      font_size=19, color=WORKER).next_to(steps, DOWN, buff=0.5)

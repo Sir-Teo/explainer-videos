@@ -22,7 +22,8 @@ class Scoring(VoiceoverScene):
                            direction=DOWN, box_w=6.4, box_h=0.75, buff=0.3, font_size=21,
                            notes=[r"what would happen anyway", r"rarely published", r"the official score in the "
                                   r"United States, \ from the Play it", r"for big bills, \ alongside"],
-                           note_size=19)
+                           note_size=19,
+                           pics=["straight", "calculator", "p5", "growth_line"])
         chain.move_to(DOWN * 0.1)
         head = label(r"the scorekeepers: \ CBO and the Joint Committee on Taxation; \ the OBR; \ the CPB",
                      font_size=24, color=E.ACCENT).to_edge(UP, buff=0.45)

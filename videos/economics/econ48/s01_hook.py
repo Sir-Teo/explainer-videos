@@ -20,7 +20,8 @@ class Hook(VoiceoverScene):
                             (r"1990: \ all five \\ are cheaper", GAIN), (r"Ehrlich mails \\ a cheque", LOSS)],
                            notes=[r"chromium, \ copper, \\ nickel, \ tin, \ tungsten", rf"\${T['each']} of each, \\ "
                                   rf"\${T['stake']:,} in all".replace(",", "{,}"), r"after inflation",
-                                  rf"for \${T['cheque']:.2f}"], box_w=2.8, font_size=20, note_size=17)
+                                  rf"for \${T['cheque']:.2f}"], box_w=2.8, font_size=20, note_size=17,
+                                  pics=["mosaic_cells", "decay", "calendar", "envelope"])
         chain.move_to(UP * 1.2)
         sides = VGroup(
             VGroup(label(r"Paul Ehrlich, \ biologist", font_size=22, color=LOSS),

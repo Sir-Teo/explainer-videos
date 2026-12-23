@@ -20,7 +20,8 @@ class Reproduce(VoiceoverScene):
                                                                            PUB),
                          (r"replicate: \\ new data, \ same design", TRUE), (r"generalize: \\ new place, \ new time",
                                                                           STATE)],
-                        box_w=2.9, box_h=1.25, font_size=18).move_to(UP * 0.9)
+                        box_w=2.9, box_h=1.25, font_size=18,
+                        pics=["repeat", "shield_check", "flask", "world"]).move_to(UP * 0.9)
         rows = VGroup(
             label(r"each step can fail for a different reason", font_size=21, color=GREY_A),
             label(r"chapter two was the third step; \ this chapter is the first two", font_size=21,

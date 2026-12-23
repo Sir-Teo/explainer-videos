@@ -47,7 +47,8 @@ class Measure(VoiceoverScene):
                            notes=[r"grants for \\ each pupil", r"where most \\ of it stopped",
                                   r"about one-fifth \\ arrived, \ mid-1990s", r"the monthly \\ transfers to \\ "
                                                                                r"each district"],
-                           box_w=2.8, font_size=19, note_size=16).move_to(UP * 1.9)
+                           box_w=2.8, font_size=19, note_size=16,
+                           pics=["capitol", "briefcase", "schoolhouse", "newspaper"]).move_to(UP * 1.9)
         foot = label(r"a public expenditure tracking survey: \ follow the money, \ school by school", font_size=21,
                      color=E.ACCENT).to_edge(DOWN, buff=0.6)
         grid = VGroup(*[Square(side_length=0.21, stroke_width=0, fill_color=FEW, fill_opacity=0.9)

@@ -44,7 +44,8 @@ class Practice(VoiceoverScene):
                                                                     .replace(",", "{,}"), E.ACCENT)],
                            notes=[r"bought and \\ delivered", r"use, \ wear, \\ who sleeps under it",
                                   r"malaria's toll \\ where it goes", r"a rough estimate, \\ 2022--2024"],
-                           box_w=2.8, font_size=19, note_size=16).move_to(UP * 0.9)
+                           box_w=2.8, font_size=19, note_size=16,
+                           pics=["bed", "family", "shield_check", "coin"]).move_to(UP * 0.9)
         rows = VGroup(
             label(r"then compare: \ deworming, \ cash, \ vitamin A, \ vaccination incentives, \ on one scale",
                   font_size=21, color=GREY_A),

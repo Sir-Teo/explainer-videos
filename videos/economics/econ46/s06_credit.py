@@ -73,7 +73,8 @@ class Credit(VoiceoverScene):
                             (r"neighbours screen \\ and watch", GAIN), (r"repayment \\ without collateral", GAIN)],
                            notes=[r"mostly women, \\ meeting weekly", r"joint liability", r"they know who is \\ "
                                   r"reliable", r"rates below the \\ moneylender's"],
-                           box_w=2.8, font_size=19, note_size=16).move_to(UP * 0.5)
+                           box_w=2.8, font_size=19, note_size=16,
+                           pics=["p5", "links", "eye", "coins_up"]).move_to(UP * 0.5)
         foot = label(r"Muhammad Yunus began lending in 1976; \ he and the Grameen Bank shared the 2006 Nobel Peace "
                      r"Prize", font_size=20, color=GREY_A).to_edge(DOWN, buff=0.9)
         with self.voiceover(

@@ -17,7 +17,8 @@ class Neighbourhoods(VoiceoverScene):
         steps = flow_chain([(rf"{C['families']:,} families \\ in public housing", CITY),
                             (r"a lottery", E.ACCENT), (r"three groups", WHITE)],
                            notes=[rf"{C['cities']} cities, \ {C['start']}--{C['end']}", r"chance decides, \\ "
-                                  r"not choice", r""], box_w=3.2, font_size=21, note_size=17).move_to(UP * 1.4)
+                                  r"not choice", r""], box_w=3.2, font_size=21, note_size=17,
+                                  pics=["p5", "dice", "map_dots"]).move_to(UP * 1.4)
         arms = point_cards([
             (r"experimental", rf"a voucher usable only \\ where under {C['poverty']}\% \\ of people are poor", GAIN, "house_key"),
             (r"Section 8", r"an ordinary \\ housing voucher", GOLD, "house"),

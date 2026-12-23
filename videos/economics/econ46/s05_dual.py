@@ -21,7 +21,8 @@ class Dual(VoiceoverScene):
                            notes=[r"one worker fewer: \\ the harvest \\ barely changes",
                                   r"workers come \\ without a raise", r"capital grows", r"until the \\ surplus is gone",
                                   r"wages start \\ to rise"],
-                           box_w=2.3, box_h=1.05, buff=0.42, font_size=18, note_size=15)
+                           box_w=2.3, box_h=1.05, buff=0.42, font_size=18, note_size=15,
+                           pics=["field", "factory", "coins_up", "briefcase", "growth_line"])
         chain.move_to(UP * 0.5)
         tag = published_tag(tables.DUAL_46.tag, corner=DR, font_size=11)
         foot = label(r"W. Arthur Lewis, \ 1954: \ \emph{Economic Development with Unlimited Supplies of Labour}",

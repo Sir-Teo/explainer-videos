@@ -20,7 +20,8 @@ class CorePeriphery(VoiceoverScene):
                             (r"more varieties, \\ cheaper there", AMENITY)],
                            notes=[r"they spend locally", r"firms want to be \\ near customers",
                                   r"and save on shipping", r"real wages rise: \\ more workers come"],
-                           box_w=2.7, font_size=19, note_size=16).move_to(UP * 0.6)
+                           box_w=2.7, font_size=19, note_size=16,
+                           pics=["p9", "shop", "factory", "cart"]).move_to(UP * 0.6)
         back = CurvedArrow(steps.boxes[-1].get_bottom() + DOWN * 0.9, steps.boxes[0].get_bottom() + DOWN * 0.9,
                            angle=-TAU / 8, color=E.ACCENT, stroke_width=3)
         against = label(r"against it: \ farmers who cannot move, \ and the cost of shipping to them", font_size=20,

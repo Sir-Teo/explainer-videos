@@ -103,7 +103,8 @@ class Drugs(VoiceoverScene):
                             (rf"OxyContin there: \\ about {T['oxy_lower']}\% lower", GAIN)],
                            notes=[r"a strong opioid, \\ marketed hard", r"for prescriptions \\ of strong drugs",
                                   r"a paper trail \\ doctors avoided", r"overdose deaths \\ grow more slowly"],
-                           box_w=2.9, font_size=19, note_size=17).move_to(UP * 1.2)
+                           box_w=2.9, font_size=19, note_size=17,
+                           pics=["pill_bottle", "clipboard", "!pill_bottle", "shield_check"]).move_to(UP * 1.2)
         res = VGroup(
             label(rf"with the triplicate states' exposure, \ the other states would have had about "
                   rf"{T['drug']}\% fewer", font_size=21, color=WHITE),

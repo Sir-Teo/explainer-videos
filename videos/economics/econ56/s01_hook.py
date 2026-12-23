@@ -114,7 +114,8 @@ class Hook(VoiceoverScene):
                            notes=[r"agents, \ choice variables, \ constraints, \ what is taken as given",
                                   r"a first-order condition, \ a Bellman equation, \ market clearing, \ a moment",
                                   r"every step with its reason in the margin",
-                                  r"a special case, \ the units, \ the signs, \ a limit"], note_size=17)
+                                  r"a special case, \ the units, \ the signs, \ a limit"], note_size=17,
+                                  pics=["p5", "target", "puzzle", "shield_check"])
         chain.move_to(DOWN * 0.2)
         head = label(r"how to read a problem", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.6)
         with self.voiceover(

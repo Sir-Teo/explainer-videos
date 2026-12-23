@@ -131,7 +131,8 @@ class Question(VoiceoverScene):
                             (r"earnings \\ and taxes", BUDGET), (r"poverty \\ and the budget", POOR),
                             (r"children's \\ later lives", EVIDENCE)],
                            box_w=1.85, box_h=1.0, buff=0.32, font_size=18,
-                           notes=[r"the payment", r"now", r"months", r"a year", r"a year", r"decades"], note_size=15)
+                           notes=[r"the payment", r"now", r"months", r"a year", r"a year", r"decades"], note_size=15,
+                           pics=["envelope", "house", "briefcase", "wallet", "scales", "cradle"])
         chain.move_to(UP * 0.9)
         markets = label(r"markets: \ labour, \ what families buy, \ housing, \ the government's budget", font_size=21,
                         color=GREY_A).next_to(chain, DOWN, buff=0.8)

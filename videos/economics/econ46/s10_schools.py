@@ -149,7 +149,8 @@ class Schools(VoiceoverScene):
                             (r"teach what the \\ group can learn", GAIN), (r"re-test, \\ regroup", SCHOOL)],
                            notes=[r"can they read \\ a word? \ a story?", r"for an hour or two \\ a day",
                                   r"letters, \ words, \\ paragraphs", r"every few weeks"],
-                           box_w=2.8, font_size=19, note_size=16).move_to(UP * 0.9)
+                           box_w=2.8, font_size=19, note_size=16,
+                           pics=["clipboard", "p4", "chalkboard", "repeat"]).move_to(UP * 0.9)
         ax = plane([0, 2], [0, 0.8], center=DOWN * 2.0 + RIGHT * 2.6, x_length=4.0, y_length=2.0, xticks=[],
                    yticks=[0, 0.4, 0.8], yfmt=lambda v: f"{v:.1f}", font_size=12)
         bars = VGroup()

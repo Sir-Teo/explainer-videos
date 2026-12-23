@@ -19,7 +19,8 @@ class Persist(VoiceoverScene):
                                                                          HOLD)],
                            notes=[r"and could tax \\ the rich", r"a war, \ a slump, \\ a harvest failure",
                                   r"lower taxes on \\ the poor, \ schools", r"so the poor \\ do not believe them"],
-                           box_w=2.8, font_size=19, note_size=16).move_to(UP * 0.9)
+                           box_w=2.8, font_size=19, note_size=16,
+                           pics=["crown", "storm", "gift", "clock"]).move_to(UP * 0.9)
         foot = label(r"giving the poor the vote is a promise the elite cannot take back: \ it commits", font_size=22,
                      color=E.ACCENT).to_edge(DOWN, buff=1.0)
         tag = published_tag(tables.FRANCHISE_47.tag, corner=DR, font_size=11)

@@ -50,7 +50,8 @@ class Frontier(VoiceoverScene):
                             (r"conduct", PRICE), (r"the answer", GAIN)],
                            notes=[r"a merger, \ a new \\ product, \ a tax", r"prices, \ shares, \\ traits, \ micro "
                                   r"data", r"logit, \ nests, \\ random coefficients", r"how firms \\ compete",
-                                  r"with its \\ uncertainty"], box_w=2.2, font_size=19, note_size=15).move_to(UP * 0.5)
+                                  r"with its \\ uncertainty"], box_w=2.2, font_size=19, note_size=15,
+                                  pics=["?", "table", "cart", "price_tag", "light_bulb"]).move_to(UP * 0.5)
         foot = label(r"every arrow is an assumption that can be tested on an Island where the truth is known",
                      font_size=21, color=GREY_A).to_edge(DOWN, buff=0.9)
         with self.voiceover(

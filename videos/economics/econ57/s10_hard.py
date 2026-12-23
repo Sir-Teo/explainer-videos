@@ -129,7 +129,8 @@ class Hard(VoiceoverScene):
                                                                   r"hiring", GB),
                             (r"the recession is milder, \ or never comes", LATEST),
                             (r"the forecast looks wrong", BENCH)], direction=RIGHT, box_w=2.9, box_h=1.2, buff=0.45,
-                           font_size=19)
+                           font_size=19,
+                           pics=["storm", "bank_building", "sun", "!crystal"])
         chain.move_to(UP * 0.4)
         foot = label(r"a forecast that changes the outcome cannot be scored like a forecast of the weather",
                      font_size=22, color=E.ACCENT).next_to(chain, DOWN, buff=0.8)

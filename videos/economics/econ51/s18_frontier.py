@@ -43,7 +43,8 @@ class Frontier(VoiceoverScene):
                                                                                POLICY)],
                            box_w=2.7, box_h=1.1, buff=0.45, font_size=19,
                            notes=[r"no grid", r"thousands of \\ weights", r"chapter eight's \\ yardstick",
-                                  r"gradient descent"], note_size=15)
+                                  r"gradient descent"], note_size=15,
+                                  pics=["dice", "neuron", "ruler", "wrench"])
         chain.move_to(UP * 0.8)
         foot = VGroup(
             label(r"economies with hundreds of state variables: \ generations, \ firms, \ countries", font_size=21,

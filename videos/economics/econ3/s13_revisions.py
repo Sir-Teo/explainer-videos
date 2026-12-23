@@ -150,7 +150,8 @@ class Revisions(VoiceoverScene):
                                   r"the next two months: fuller surveys",
                                   r"tax records, annual surveys of businesses",
                                   r"every five years or so: new definitions, the economic census"],
-                           note_size=20)
+                           note_size=20,
+                           pics=["crystal", "book", "calendar", "clipboard"])
         steps.move_to(UP * 0.9)
         rd = label(r"2013: \ research and development counted as investment, \ back to 1929", font_size=24,
                    color=LATEST).to_edge(DOWN, buff=1.3)

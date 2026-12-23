@@ -19,7 +19,8 @@ class Robots(VoiceoverScene):
                             (r"its employment \\ and wages", WAGE)],
                            notes=[r"robots per thousand \\ workers, \ nationally", r"its employment \\ shares, \ "
                                   r"before", r"the shares times \\ the industries' rates", r"compared across \\ "
-                                  r"commuting zones"], box_w=2.7, font_size=19, note_size=15).move_to(UP * 1.4)
+                                  r"commuting zones"], box_w=2.7, font_size=19, note_size=15,
+                                  pics=["robot_arm", "factory", "city", "wallet"]).move_to(UP * 1.4)
         bars = VGroup()
         for k, (nm, v) in enumerate(zip(R["names"], R["robots"])):
             h = v / 8.0 * 2.0

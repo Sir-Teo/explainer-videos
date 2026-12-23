@@ -16,7 +16,8 @@ class Validate(VoiceoverScene):
                                   (r"children's wages differ from village to village", DATA),
                                   (r"a subsidy for school acts like a lower wage", MODEL),
                                   (r"predict the treated villages, then open the envelope", EST)],
-                           box_w=3.0, box_h=1.25, font_size=19, buff=0.4).move_to(UP * 1.2)
+                           box_w=3.0, box_h=1.25, font_size=19, buff=0.4,
+                           pics=["house", "wallet", "gift", "envelope"]).move_to(UP * 1.2)
         notes = VGroup(
             label(r"PROGRESA, \ Mexico, \ 1997: \ cash for mothers whose children attend school, \ villages chosen "
                   r"at random to start first", font_size=20, color=WHITE),

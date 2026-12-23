@@ -72,7 +72,8 @@ class Goals(VoiceoverScene):
         chain = flow_chain([(r"a specific, \ difficult goal", INTR),
                             (r"attention, \ effort, \ persistence, \ strategy", BODY),
                             (r"better performance than \emph{do your best}", WHITE)],
-                           box_w=3.5, box_h=1.25, buff=0.75, font_size=23)
+                           box_w=3.5, box_h=1.25, buff=0.75, font_size=23,
+                           pics=["target", "brain", "growth_line"])
         chain.move_to([0, 0.75, 0])
         vague = label(r"\emph{do your best} \ sets no standard", font_size=19, color=GREY_B)
         vague.next_to(chain.boxes[2], DOWN, buff=0.18)

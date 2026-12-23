@@ -86,7 +86,8 @@ class Deficits(VoiceoverScene):
     def chains(self):
         ch = flow_chain([(r"designed in California", US), (r"chips from Taiwan and Korea", STATE),
                          (r"assembled in China", ROW), (r"bought in America", PRICE)], box_w=2.7, box_h=1.0,
-                        font_size=18).move_to(UP * 1.4)
+                        font_size=18,
+                        pics=["phone", "chip", "factory", "shop"]).move_to(UP * 1.4)
         rows = VGroup(
             label(r"gross trade counts the whole phone as an import from the last country to touch it", font_size=20,
                   color=GREY_A),

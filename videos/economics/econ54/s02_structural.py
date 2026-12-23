@@ -17,10 +17,12 @@ class Structural(VoiceoverScene):
                           width=10.0, font_size=24, pic="compass").move_to(UP * 0.4)
         red = flow_chain(steps=[(r"a history", DATA), (r"a pattern in it", GRID),
                                 (r"a forecast, while the world stays as it was", GRID)],
-                         box_w=3.2, box_h=1.0, font_size=19, buff=0.5)
+                         box_w=3.2, box_h=1.0, font_size=19, buff=0.5,
+                         pics=["book", "wave", "crystal"])
         st = flow_chain(steps=[(r"choices", DATA), (r"preferences and constraints", MODEL),
                                (r"a forecast for any policy that leaves them alone", GAIN)],
-                        box_w=3.2, box_h=1.0, font_size=19, buff=0.5)
+                        box_w=3.2, box_h=1.0, font_size=19, buff=0.5,
+                        pics=["cart", "scales", "compass"])
         heads = VGroup(label(r"reduced form", font_size=24, color=GRID), label(r"structural", font_size=24,
                                                                                 color=MODEL))
         VGroup(VGroup(heads[0], red).arrange(DOWN, buff=0.25),

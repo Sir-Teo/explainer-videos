@@ -18,7 +18,8 @@ class Mirrlees(VoiceoverScene):
                            notes=[r"what society \\ would like \\ to tax", r"what people \\ choose",
                                   r"ability times \\ effort", r"can depend \\ only on income"], box_w=2.6,
                            font_size=20,
-                           note_size=15).move_to(UP * 1.0)
+                           note_size=15,
+                           pics=["brain", "dumbbell", "wallet", "note_bill"]).move_to(UP * 1.0)
         warn = label(r"tax income heavily, \ and the able earn less: \ every schedule trades equity against "
                      r"incentives", font_size=21, color=E.ACCENT).to_edge(DOWN, buff=1.0)
         hc = label(r"James Mirrlees, \ 1971", font_size=22, color=GREY_A).to_edge(UP, buff=0.4)

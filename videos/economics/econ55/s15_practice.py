@@ -22,7 +22,8 @@ class Practice(VoiceoverScene):
                                   r"bank's own decisions",
                                   r"for every new question, \ first of all: \ what did the last hike do?",
                                   r"this part's arguments about which assumption to trust: \ usually three answers "
-                                  r"on the table"], note_size=18)
+                                  r"on the table"], note_size=18,
+                                  pics=["gear", "puzzle", "bolt", "links", "clipboard"])
         chain.move_to(DOWN * 0.35)
         head = label(r"inside a central bank's research department", font_size=28, color=E.ACCENT).to_edge(
             UP, buff=0.6)

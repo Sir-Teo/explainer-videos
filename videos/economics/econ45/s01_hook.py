@@ -19,7 +19,8 @@ class Hook(VoiceoverScene):
                             (rf"{T['visits']} visits \\ a month", DO),
                             (rf"over \${T['per_visit']} \\ a visit", LOSS)],
                            notes=[r"unlimited visits, \\ paid in advance", r"on average, \\ members on it",
-                                  r"what each visit \\ really cost"], box_w=3.2, font_size=24, note_size=18)
+                                  r"what each visit \\ really cost"], box_w=3.2, font_size=24, note_size=18,
+                                  pics=["invoice", "calendar", "price_tag"])
         chain.move_to(UP * 1.2)
         alt = VGroup(
             RoundedRectangle(width=3.2, height=1.1, corner_radius=0.12, stroke_color=GAIN, stroke_width=2.2,

@@ -18,7 +18,8 @@ class Risk(VoiceoverScene):
                             (r"consumption \\ barely moves", GAIN), (r"as if insured", RISK)],
                            notes=[r"one household's \\ shock", r"repaid when \\ times are good", r"it follows the \\ "
                                   r"village, \ not \\ the household", r"with no contract"],
-                           box_w=2.8, font_size=19, note_size=16).move_to(UP * 0.9)
+                           box_w=2.8, font_size=19, note_size=16,
+                           pics=["!wheat", "gift", "loaf", "umbrella"]).move_to(UP * 0.9)
         eq = MathTex(r"\Delta \log c_{iv t} = \beta\, \Delta \log y_{ivt} + \text{village-year effect} + e_{ivt}",
                      font_size=34, color=THEORY).to_edge(DOWN, buff=1.5)
         el = label(r"full insurance: \ $\beta$ = 0; \ none: \ $\beta$ = 1", font_size=21, color=GREY_A).next_to(

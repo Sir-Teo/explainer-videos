@@ -21,7 +21,8 @@ class Early(VoiceoverScene):
                             (r"followed \\ to age 40", GAIN)],
                            notes=[r"poor, \ black families", r"chosen by lottery, \\ roughly", r"and home visits",
                                   r"earnings, \ crime, \\ welfare"], box_w=2.9, font_size=19,
-                           note_size=17).move_to(UP * 1.2)
+                           note_size=17,
+                           pics=["schoolhouse", "p5", "dice", "calendar"]).move_to(UP * 1.2)
         res = VGroup(
             label(r"the test-score gains faded within a few years", font_size=22, color=HOLD),
             label(r"but as adults: \ more earnings, \ less crime, \ less welfare", font_size=22, color=GAIN),

@@ -46,7 +46,8 @@ class Frontier(VoiceoverScene):
                             (r"predict wealth \\ everywhere else", POOR), (r"a map of poverty", E.ACCENT)],
                            notes=[r"consumption, \\ assets", r"night lights, \ roofs, \\ roads; \ calls, \\ top-ups",
                                   r"where no survey \\ has been", r"in weeks, \\ not years"],
-                           box_w=2.8, font_size=19, note_size=16).move_to(UP * 0.9)
+                           box_w=2.8, font_size=19, note_size=16,
+                           pics=["clipboard", "robot_head", "phone", "world"]).move_to(UP * 0.9)
         rows = VGroup(
             label(rf"satellites: \ up to {T['satellite']}\% of the variation in local wealth, \ five African countries",
                   font_size=20, color=POOR),
