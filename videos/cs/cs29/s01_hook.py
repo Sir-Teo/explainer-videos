@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from explainer.cs import *  # noqa: F403
+from explainer import storyboard as B
 from videos.cs.cs29.common import (block_image, CTRL, DATA, HEAD, LAM, NO, PART, YES, load, pixel_image)
 
 
@@ -96,10 +97,13 @@ class Hook(WatchScene):
             "It builds everything on that, from the Data Encryption Standard to AES, and then attacks its own "
             "constructions as hard as it can."
         ) as vo:
-            self.play(FadeIn(head), Create(axis))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(VGroup(d, y, w)) for d, y, w in zip(dots[:4], years[:4], what[:4])],
-                                  lag_ratio=0.5), FadeIn(lines[0]), run_time=3.0)
+            self.play(FadeIn(head))
+            B.beside(self, vo, (-5.75, 5.75, -2.8, 2.4), [None, "the breakers"], [
+                ("lock vs snip", r"the makers against the breakers"), ("snip > lock", r"and the breakers usually won")], until="a")
+            self.play(Create(axis), FadeIn(VGroup(dots[0], years[0], what[0])))
+            for i, words in ((1, "the ninth century"), (2, "Ciphers with many"), (3, "the Enigma machine")):
+                vo.wait_until(words)
+                self.play(FadeIn(VGroup(dots[i], years[i], what[i])), *([FadeIn(lines[0])] if i == 1 else []))
             vo.wait_until("b")
             self.play(FadeIn(VGroup(dots[4], years[4], what[4])), FadeIn(lines[1]))
             vo.wait_until("c")

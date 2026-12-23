@@ -3,6 +3,7 @@ from __future__ import annotations
 import numpy as np
 from scipy import stats
 
+from explainer import storyboard as B
 from videos.stats.stats22.common import *  # noqa: F403
 
 
@@ -111,11 +112,11 @@ class Normality(StatsScene):
             "observations lack a variance, but the regular location estimator has an approximately normal sampling "
             "distribution here and asymptotic efficiency."
         ) as vo:
-            self.play(FadeIn(A))
             vo.wait_until("a")
             self.play(FadeIn(rows[0]))
-            vo.wait_until("b")
-            self.play(LaggedStart(*[GrowFromEdge(b, DOWN) for b in bd], lag_ratio=0.02), FadeIn(rows[1]), run_time=1.5)
+            B.beside(self, vo, (-6.3, 3.0, -2.2, 2.6), [None, "Four thousand"], [
+                ("target > ?", r"no mean, no variance"), ("dice*8", r"4,000 samples of fifty")], until="b")
+            self.play(FadeIn(A), LaggedStart(*[GrowFromEdge(b, DOWN) for b in bd], lag_ratio=0.02), FadeIn(rows[1]), run_time=1.5)
             vo.wait_until("c")
             self.play(LaggedStart(*[GrowFromEdge(b, DOWN) for b in bm], lag_ratio=0.02), FadeIn(rows[2]), run_time=1.5)
             vo.wait_until("d")

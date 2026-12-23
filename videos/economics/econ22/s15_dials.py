@@ -35,8 +35,11 @@ class Dials(VoiceoverScene):
             "matters more than any average: households short of cash spend far more, whatever their net worth, and "
             "when many households already have cash, as in 2020, the share falls."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(frame), FadeIn(tag))
-            for mk, r in zip("abcdef", rows):
+            self.play(FadeIn(head), FadeIn(tag))
+            B.beside(self, vo, (-5.75, 5.75, -2.8, 2.2), [None, "the share of"], [
+                ("envelope > wallet", r"some money arrives, once"), ("wallet > cart", r"how much is soon spent?")], until="a")
+            self.play(FadeIn(frame), FadeIn(rows[0]))
+            for mk, r in zip("bcdef", rows[1:]):
                 vo.wait_until(mk)
                 self.play(FadeIn(r))
             vo.wait_until("g")

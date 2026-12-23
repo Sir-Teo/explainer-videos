@@ -2,7 +2,9 @@ from __future__ import annotations
 
 import math
 
+from explainer import storyboard as B
 from explainer.cs import *  # noqa: F403
+from explainer import storyboard as B
 from videos.cs.cs48.compute import load as load48
 from videos.cs.cs49.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, bar_chart, grid_table, load, mono
 
@@ -76,9 +78,10 @@ class Shortener(WatchScene):
             self.play(FadeIn(head))
             vo.wait_until("a")
             self.play(FadeIn(api[0]), FadeIn(api[1]))
-            self.play(FadeIn(tab.rule), FadeIn(VGroup(*tab.cells[0])), FadeIn(foot))
-            vo.wait_until("b")
-            self.play(FadeIn(VGroup(*tab.cells[1])))
+            B.beside(self, vo, (-5.75, 5.75, -2.9, 1.4), [None, "Links must last", "redirects must be"], [
+                ("links > key", r"a long address in, a short code out"), ("calendar*3", r"it must still work years from now"),
+                ("clock", r"and it must be quick")], until="b")
+            self.play(FadeIn(tab.rule), FadeIn(VGroup(*tab.cells[0])), FadeIn(foot), FadeIn(VGroup(*tab.cells[1])))
             vo.wait_until("c")
             self.play(FadeIn(VGroup(*tab.cells[2])), FadeIn(VGroup(*tab.cells[3])))
             vo.wait_until("d")
