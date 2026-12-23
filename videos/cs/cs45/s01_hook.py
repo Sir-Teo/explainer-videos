@@ -8,7 +8,7 @@ from videos.cs.cs45.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, load
 class Hook(WatchScene):
     def construct(self):
         self.utility()
-        self.zoom()
+        self.zoom_in()
         self.price()
         self.title(PART)
 
@@ -65,7 +65,7 @@ class Hook(WatchScene):
         self.wait(0.4)
         self.clear_scene()
 
-    def zoom(self):
+    def zoom_in(self):
         head = label(r"Under the abstraction", font_size=36).to_edge(UP, buff=0.3)
         levels = [(r"a region", r"several buildings, \ tens of kilometres apart", GREY_A, 6.4, 3.2),
                   (r"a building", r"tens of megawatts, \ tens of thousands of servers", DATA, 5.2, 2.6),

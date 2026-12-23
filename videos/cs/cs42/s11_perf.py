@@ -47,11 +47,11 @@ class Perf(WatchScene):
         rows = {n: bars(n, st[n]) for n in names}
         ends = {n: st[n] + res[n][0] + res[n][1] for n in names}
         rnames = {n: label(n, font_size=19, color=GREY_A).next_to([x0, ys[n], 0], LEFT, buff=0.3) for n in names}
-        fins = {n: label(rf"{ends[n]:.0f} ms", font_size=17, color=GREY_A).next_to(rows[n], RIGHT, buff=0.12)
+        # the times sit inside their bars, clear of the first-paint line
+        fins = {n: label(rf"{ends[n]:.0f} ms", font_size=17, color=WHITE).next_to(rows[n].get_right(), LEFT, buff=0.12).set_z_index(3)
                 for n in names}
-        for f in fins.values():                                 # the first-paint line passes behind them
-            f.add_background_rectangle(color=BACKGROUND, opacity=1, buff=0.04)
-        hero_note = label(r"not render-blocking", font_size=16, color=WHITE).move_to(rows["hero image"])
+        fins["hero image"].next_to(rows["hero image"], RIGHT, buff=0.12)      # the line at 345 ms runs through this bar
+        hero_note = label(r"not render-blocking", font_size=16, color=WHITE).next_to(rows["hero image"].get_left(), RIGHT, buff=0.15)
         ya = -1.15
         axis = Line([X(0), ya, 0], [X(400), ya, 0], color=GREY_C, stroke_width=1.5)
         ticks = VGroup(*[VGroup(Line([X(t), ya - 0.06, 0], [X(t), ya + 0.06, 0], color=GREY_C),
@@ -108,9 +108,8 @@ class Perf(WatchScene):
             vo.wait_until("c")
             js = names[3]
             new_js = label(r"JS (defer)", font_size=19, color=GREY_B).move_to(rnames[js], aligned_edge=RIGHT)
-            new_fin = label(rf"{pre['finish']['font']:.0f} ms", font_size=17, color=GREY_A)
-            new_fin.add_background_rectangle(color=BACKGROUND, opacity=1, buff=0.04)
-            new_fin.next_to(rows["font"].copy().shift(RIGHT * font_shift), RIGHT, buff=0.12)
+            new_fin = label(rf"{pre['finish']['font']:.0f} ms", font_size=17, color=WHITE).set_z_index(3)
+            new_fin.next_to(rows["font"].get_right() + RIGHT * font_shift, LEFT, buff=0.12)
             self.play(FadeOut(path1), rows[js].animate.set_opacity(0.2), fins[js].animate.set_opacity(0.3),
                       Transform(rnames[js], new_js))
             self.play(rows["font"].animate.shift(RIGHT * font_shift), Transform(fins["font"], new_fin))

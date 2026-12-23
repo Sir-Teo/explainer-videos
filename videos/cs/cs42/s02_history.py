@@ -48,7 +48,7 @@ class History(WatchScene):
         self.tl = VGroup(axis, ticks, self.bar, self.dots)
         self.lit = []
 
-    def mark(self, years, upto):
+    def years_to(self, years, upto):
         """Animations that fill the strip up to ``upto`` and light this section's years."""
         new = Rectangle(width=X(upto) - X(1989), height=0.09, stroke_width=0, fill_color=YES, fill_opacity=0.8)
         new.move_to([X(1989), YA, 0], aligned_edge=LEFT)
@@ -102,19 +102,19 @@ class History(WatchScene):
         ) as vo:
             self.play(FadeIn(head), Create(self.tl[0]), FadeIn(self.tl[1]), FadeIn(self.bar))
             self.add(self.dots)
-            self.play(*self.mark([1989], 1989.3), FadeIn(doc), FadeIn(doc_t))
+            self.play(*self.years_to([1989], 1989.3), FadeIn(doc), FadeIn(doc_t))
             self.play(FadeIn(boxes_), Create(links_))
             self.play(FadeIn(vague, scale=1.3))
             vo.wait_until("a")
             self.play(FadeOut(prop))
-            self.play(*self.mark([1990], 1990.9), LaggedStart(*[FadeIn(p, shift=UP * 0.15) for p in parts],
+            self.play(*self.years_to([1990], 1990.9), LaggedStart(*[FadeIn(p, shift=UP * 0.15) for p in parts],
                                                              lag_ratio=0.4), run_time=2.5)
             vo.wait_until("b")
             self.play(FadeIn(client), FadeIn(server))
             self.play(GrowArrow(req), FadeIn(req_t))
             self.play(GrowArrow(resp), FadeIn(resp_t))
             vo.wait_until("c")
-            self.play(*self.mark([1991], 1991.7), FadeIn(cap))
+            self.play(*self.years_to([1991], 1991.7), FadeIn(cap))
         self.wait(0.4)
         self.clear_scene(self.tl)
 
@@ -145,11 +145,11 @@ class History(WatchScene):
         code.move_to([3.3, 0.85, 0])
         notes = VGroup(
             wrapped_label(r"1993: \ \textbf{Mosaic} \ (Andreessen and Bina, NCSA): \ an image tag that puts "
-                          r"pictures among the words", 5.8, font_size=19, color=DATA),
-            wrapped_label(r"April 1993: \ CERN puts the web's software in the public domain", 5.8, font_size=19,
+                          r"pictures among the words", 5.3, font_size=19, color=DATA),
+            wrapped_label(r"April 1993: \ CERN puts the web's software in the public domain", 5.3, font_size=19,
                           color=YES),
             wrapped_label(r"1994: \ \textbf{Netscape} Navigator; \ Berners-Lee founds the \textbf{W3C} to write the "
-                          r"standards", 5.8, font_size=19, color=HEAD),
+                          r"standards", 5.3, font_size=19, color=HEAD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.25).next_to(code, DOWN, buff=0.45).align_to(code, LEFT)
         with self.voiceover(
             "The web spread when it became pleasant to look at. <bookmark mark='a'/> In 1993 Marc Andreessen and Eric"
@@ -159,14 +159,14 @@ class History(WatchScene):
             "Navigator soon dominated, and Berners-Lee founded the World Wide Web Consortium, the W3C, to write the "
             "standards."
         ) as vo:
-            self.play(FadeIn(head), *self.mark([], 1992.5))
+            self.play(FadeIn(head), *self.years_to([], 1992.5))
             vo.wait_until("a")
-            self.play(*self.mark([1993], 1993.5), FadeIn(win), FadeIn(bar), FadeIn(page), FadeIn(code))
+            self.play(*self.years_to([1993], 1993.5), FadeIn(win), FadeIn(bar), FadeIn(page), FadeIn(code))
             self.play(GrowFromCenter(img), FadeIn(img_t), FadeIn(after), FadeIn(illus), FadeIn(notes[0]))
             vo.wait_until("b")
             self.play(FadeIn(notes[1]))
             vo.wait_until("c")
-            self.play(*self.mark([1994], 1994.9), FadeIn(notes[2]))
+            self.play(*self.years_to([1994], 1994.9), FadeIn(notes[2]))
         self.wait(0.4)
         self.clear_scene(self.tl)
 
@@ -207,11 +207,11 @@ class History(WatchScene):
         ) as vo:
             self.play(FadeIn(head), FadeIn(g[0]))
             vo.wait_until("a")
-            self.play(*self.mark([1994], 1994.9), FadeIn(g[1], shift=UP * 0.15))
+            self.play(*self.years_to([1994], 1994.9), FadeIn(g[1], shift=UP * 0.15))
             vo.wait_until("b")
-            self.play(*self.mark([1995], 1995.5), FadeIn(g[2], shift=UP * 0.15))
+            self.play(*self.years_to([1995], 1995.5), FadeIn(g[2], shift=UP * 0.15))
             vo.wait_until("c")
-            self.play(*self.mark([1996, 1997], 2001), FadeIn(wars))
+            self.play(*self.years_to([1996, 1997], 2001), FadeIn(wars))
         self.wait(0.4)
         self.clear_scene(self.tl)
 
@@ -272,11 +272,11 @@ class History(WatchScene):
                 self.play(GrowArrow(c[0]), FadeIn(c[1]), run_time=0.5)
                 self.play(GrowArrow(c[2]), FadeIn(c[3]), run_time=0.6)
             vo.wait_until("b")
-            self.play(*self.mark([1999], 1999.5), FadeIn(page), FadeIn(page_t))
+            self.play(*self.years_to([1999], 1999.5), FadeIn(page), FadeIn(page_t))
             self.play(LaggedStart(*[AnimationGroup(GrowArrow(s[0]), GrowArrow(s[1])) for s in small],
                                   lag_ratio=0.5), FadeIn(small_t), run_time=3)
             vo.wait_until("c")
-            self.play(*self.mark([2004, 2005], 2005.3), FadeIn(cap))
+            self.play(*self.years_to([2004, 2005], 2005.3), FadeIn(cap))
         self.wait(0.4)
         self.clear_scene(self.tl)
 
