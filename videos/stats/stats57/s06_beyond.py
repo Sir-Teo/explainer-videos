@@ -35,7 +35,7 @@ class Beyond(StatsScene):
         ]
         rows[3][-1].set_color(COVC)
         whys = [why(r"Part 34's shift"), why(r"a likelihood ratio"), why(r"Tibshirani, \ Barber, \ Cand\`es \& Ramdas (2019)"), why(r"estimated $w$: \ approximately")]
-        head = label('Weighted', font_size=32, color=TESTPT).move_to([0, 3.3, 0])
+        head = label(r"Weight the past by how much it resembles the present", font_size=32, color=TESTPT).move_to([0, 3.3, 0])
         if head.width > 12.5: head.width = 12.5
         self.add(head)
         with self.voiceover(
@@ -62,7 +62,7 @@ class Beyond(StatsScene):
         rows[2][-1].set_color(WEIGHTC)
         rows[3][-1].set_color(COVC)
         whys = [why(r"the probabilistic-classification trick"), why(r"Lei \& Cand\`es (2021)"), why(r"treated outcomes as a shift; \ Part 62"), why(r"Yang, \ Kuchibhotla \& Tchetgen Tchetgen")]
-        head = label('Estimated', font_size=32, color=TESTPT).move_to([0, 3.3, 0])
+        head = label(r"When the weights are estimated", font_size=32, color=TESTPT).move_to([0, 3.3, 0])
         if head.width > 12.5: head.width = 12.5
         self.add(head)
         with self.voiceover(
@@ -104,7 +104,7 @@ class Beyond(StatsScene):
         ]
         rows[3][-1].set_color(TESTPT)
         whys = [why(r"the reverse shift"), why(r"Chernozhukov et al.; \ Xu \& Xie"), why(r"Mao, \ Martin \& Reich"), why(r"small loss still requires small swap distances")]
-        head = label('Label shift', font_size=32, color=TESTPT).move_to([0, 3.3, 0])
+        head = label(r"Other shifts, other weights", font_size=32, color=TESTPT).move_to([0, 3.3, 0])
         if head.width > 12.5: head.width = 12.5
         self.add(head)
         with self.voiceover(
@@ -165,7 +165,7 @@ class Beyond(StatsScene):
         rows[2][-1].set_color(MISSC)
         rows[3][-1].set_color(COVC)
         whys = [why(r"most of the window is stale"), why(r"SD 1 vs 2.5, \ as a pair"), why(r"coverage $\ge 47\%$"), why(r"coverage $\ge 60\%$")]
-        head = label('Tv worked', font_size=32, color=TESTPT).move_to([0, 3.3, 0])
+        head = label(r"The bound, in numbers", font_size=32, color=TESTPT).move_to([0, 3.3, 0])
         if head.width > 12.5: head.width = 12.5
         self.add(head)
         with self.voiceover(

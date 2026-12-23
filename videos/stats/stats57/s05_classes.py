@@ -37,7 +37,7 @@ class FunctionClasses(StatsScene):
         rows[2][-1].set_color(COVC)
         rows[3][-1].set_color(COVC)
         whys = [why(r"for every bounded $f$"), why(r"reweighting the test law"), why(r"Gibbs, \ Cherian \& Cand\`es"), why(r"the useful special case")]
-        head = label('Shift view', font_size=32, color=TESTPT).move_to([0, 3.3, 0])
+        head = label(r"Every subgroup is a shift of the data", font_size=32, color=TESTPT).move_to([0, 3.3, 0])
         if head.width > 12.5: head.width = 12.5
         self.add(head)
         with self.voiceover(
@@ -58,7 +58,7 @@ class FunctionClasses(StatsScene):
         ]
         rows[1][-1].set_color(COVC)
         whys = [why(r"quantile regression, \ with the test point added"), why(r"include $y$ if its score is below its own fit"), why(r"bisection on $S$"), why(r"the special case")]
-        head = label('Method', font_size=32, color=TESTPT).move_to([0, 3.3, 0])
+        head = label(r"A quantile regression that includes the test point", font_size=32, color=TESTPT).move_to([0, 3.3, 0])
         if head.width > 12.5: head.width = 12.5
         self.add(head)
         with self.voiceover(
@@ -79,7 +79,7 @@ class FunctionClasses(StatsScene):
         ]
         rows[2][-1].set_color(COVC)
         whys = [why(r"the pinball loss"), why(r"as in our NHANES run"), why(r"few patterns, \ cheap"), why(r"as with ties")]
-        head = label('Compute note', font_size=32, color=TESTPT).move_to([0, 3.3, 0])
+        head = label(r"How it is computed", font_size=32, color=TESTPT).move_to([0, 3.3, 0])
         if head.width > 12.5: head.width = 12.5
         self.add(head)
         with self.voiceover(
@@ -122,7 +122,7 @@ class FunctionClasses(StatsScene):
         rows[1][-1].set_color(COVC)
         rows[3][-1].set_color(WEIGHTC)
         whys = [why(r"Vovk et al."), why(r"Gibbs, \ Cherian \& Cand\`es"), why(r"the price of richness"), why(r"choose $\mathcal F$ accordingly")]
-        head = label('Compare', font_size=32, color=TESTPT).move_to([0, 3.3, 0])
+        head = label(r"Against separate groups: what is gained, and its price", font_size=32, color=TESTPT).move_to([0, 3.3, 0])
         if head.width > 12.5: head.width = 12.5
         self.add(head)
         with self.voiceover(

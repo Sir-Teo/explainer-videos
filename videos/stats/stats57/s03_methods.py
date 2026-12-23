@@ -37,7 +37,7 @@ class Methods(StatsScene):
         rows[2][-1].set_color(COVC)
         rows[3][-1].set_color(MISSC)
         whys = [why(r"Vovk, \ Gammerman \& Shafer (2005)"), why(r"exchangeable when $y = Y_{n+1}$"), why(r"the lemma, \ inverted"), why(r"why split conformal exists")]
-        head = label('Full', font_size=32, color=TESTPT).move_to([0, 3.3, 0])
+        head = label(r"Full conformal: try every possible answer", font_size=32, color=TESTPT).move_to([0, 3.3, 0])
         if head.width > 12.5: head.width = 12.5
         self.add(head)
         with self.voiceover(
@@ -82,7 +82,7 @@ class Methods(StatsScene):
         ]
         rows[1][-1].set_color(COVC)
         whys = [why(r"Lei (2019)"), why(r"a homotopy, \ as in LARS"), why(r"Burnaev \& Vovk"), why(r"Part 49's tool")]
-        head = label('Homotopy', font_size=32, color=TESTPT).move_to([0, 3.3, 0])
+        head = label(r"When trying every answer is cheap", font_size=32, color=TESTPT).move_to([0, 3.3, 0])
         if head.width > 12.5: head.width = 12.5
         self.add(head)
         with self.voiceover(
@@ -104,7 +104,7 @@ class Methods(StatsScene):
         rows[1][-1].set_color(MISSC)
         rows[3][-1].set_color(COVC)
         whys = [why(r"$n$ fits, \ not one per candidate"), why(r"Part 34: \ fails for unstable fits"), why(r"Barber, \ Cand\`es, \ Ramdas \& Tibshirani (2021)"), why(r"and $1 - \alpha$ for stable ones")]
-        head = label('Jackknife', font_size=32, color=TESTPT).move_to([0, 3.3, 0])
+        head = label(r"Leave one out, and repair the jackknife", font_size=32, color=TESTPT).move_to([0, 3.3, 0])
         if head.width > 12.5: head.width = 12.5
         self.add(head)
         with self.voiceover(
@@ -152,7 +152,7 @@ class Methods(StatsScene):
         rows[1][-1].set_color(COVC)
         rows[3][-1].set_color(MISSC)
         whys = [why(r"Part 54's stability"), why(r"Barber et al., \ Section 5"), why(r"the old method rescued"), why(r"interpolators")]
-        head = label('Stable', font_size=32, color=TESTPT).move_to([0, 3.3, 0])
+        head = label(r"If the fit is stable, almost nothing is lost", font_size=32, color=TESTPT).move_to([0, 3.3, 0])
         if head.width > 12.5: head.width = 12.5
         self.add(head)
         with self.voiceover(
@@ -174,7 +174,7 @@ class Methods(StatsScene):
         rows[0][-1].set_color(CALC)
         rows[3][-1].set_color(MISSC)
         whys = [why(r"cheap, \ noisier"), why(r"n = 1{,}000: \ 1{,}000 fits"), why(r"K = 10: \ ten fits"), why(r"unless a homotopy exists")]
-        head = label('Cost', font_size=32, color=TESTPT).move_to([0, 3.3, 0])
+        head = label(r"What each method costs", font_size=32, color=TESTPT).move_to([0, 3.3, 0])
         if head.width > 12.5: head.width = 12.5
         self.add(head)
         with self.voiceover(

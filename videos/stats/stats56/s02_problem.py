@@ -107,7 +107,7 @@ class Problem(StatsScene):
         ]
         rows[2][-1].set_color(HYBC)
         whys = [why(r"Dawid (1994)"), why(r"the catch"), why(r"Part 25"), why(r"borrowing strength")]
-        head = label('Shrink link', font_size=32, color=SELC).move_to([0, 3.3, 0])
+        head = label(r"Doesn't a Bayesian escape?", font_size=32, color=SELC).move_to([0, 3.3, 0])
         if head.width > 12.5: head.width = 12.5
         self.add(head)
         with self.voiceover(
@@ -131,7 +131,7 @@ class Problem(StatsScene):
         rows[2][-1].set_color(HYBC)
         rows[3][-1].set_color(SPLITC)
         whys = [why(r"PoSI, \ projection: \ chapter 2"), why(r"Fithian, \ Sun \& Taylor: \ chapters 3, \ 8, \ 9"), why(r"Benjamini \& Yekutieli (2005), \ Part 33"), why(r"splitting, \ fission: \ chapters 4, \ 5")]
-        head = label('Goals', font_size=32, color=SELC).move_to([0, 3.3, 0])
+        head = label(r"Three promises an interval can make", font_size=32, color=SELC).move_to([0, 3.3, 0])
         if head.width > 12.5: head.width = 12.5
         self.add(head)
         with self.voiceover(
@@ -153,7 +153,7 @@ class Problem(StatsScene):
         rows[0][-1].set_color(CONDC)
         rows[1][-1].set_color(HYBC)
         whys = [why(r"Fithian, \ Sun \& Taylor"), why(r"Andrews, \ Kitagawa \& McCloskey's hybrid"), why(r"the argument for conditioning"), why(r"the argument against")]
-        head = label('Debate', font_size=32, color=SELC).move_to([0, 3.3, 0])
+        head = label(r"Valid for this question, or on average?", font_size=32, color=SELC).move_to([0, 3.3, 0])
         if head.width > 12.5: head.width = 12.5
         self.add(head)
         with self.voiceover(

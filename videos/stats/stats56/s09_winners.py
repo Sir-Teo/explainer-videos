@@ -38,7 +38,7 @@ class Winners(StatsScene):
         ]
         rows[2][-1].set_color(CONDC)
         whys = [why(r"programs, \ neighbourhoods, \ treatments"), why(r"the polyhedral lemma, \ once more"), why(r"$Y_{(2)}$: \ the runner-up"), why(r"Andrews, \ Kitagawa \& McCloskey (2024)")]
-        head = label('Conditional', font_size=32, color=SELC).move_to([0, 3.3, 0])
+        head = label(r"Condition on having won", font_size=32, color=SELC).move_to([0, 3.3, 0])
         if head.width > 12.5: head.width = 12.5
         self.add(head)
         with self.voiceover(
@@ -97,7 +97,7 @@ class Winners(StatsScene):
         ]
         rows[2][-1].set_color(HYBC)
         whys = [why(r"Bonferroni-like, \ $\beta$ small"), why(r"Kivaranovic--Leeb again"), why(r"the best of both"), why(r"unconditional validity")]
-        head = label('Hybrid', font_size=32, color=SELC).move_to([0, 3.3, 0])
+        head = label(r"The hybrid: the best of both intervals", font_size=32, color=SELC).move_to([0, 3.3, 0])
         if head.width > 12.5: head.width = 12.5
         self.add(head)
         with self.voiceover(
@@ -167,7 +167,7 @@ class Winners(StatsScene):
         ]
         rows[3][-1].set_color(HYBC)
         whys = [why(r"chapter 3's lemma"), why(r"their extensions"), why(r"the paper's two examples"), why(r"a reporting standard")]
-        head = label('Practice', font_size=32, color=SELC).move_to([0, 3.3, 0])
+        head = label(r"Correlated estimates, and more than one winner", font_size=32, color=SELC).move_to([0, 3.3, 0])
         if head.width > 12.5: head.width = 12.5
         self.add(head)
         with self.voiceover(

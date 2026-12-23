@@ -39,7 +39,7 @@ class Groups(StatsScene):
         rows[1][-1].set_color(COVC)
         rows[3][-1].set_color(COVC)
         whys = [why(r"Vovk et al. (2005)"), why(r"the lemma within each group"), why(r"partitions only"), why(r"Gibbs, \ Cherian \& Cand\`es")]
-        head = label('Mondrian', font_size=32, color=TESTPT).move_to([0, 3.3, 0])
+        head = label(r"Calibrate each group on its own", font_size=32, color=TESTPT).move_to([0, 3.3, 0])
         if head.width > 12.5: head.width = 12.5
         self.add(head)
         with self.voiceover(
@@ -61,7 +61,7 @@ class Groups(StatsScene):
         rows[2][-1].set_color(COVC)
         rows[3][-1].set_color(MISSC)
         whys = [why(r"the lemma, \ per group"), why(r"the lemma, \ per group"), why(r"Mondrian's promise"), why(r"Beta spreads")]
-        head = label('Mondrian worked', font_size=32, color=TESTPT).move_to([0, 3.3, 0])
+        head = label(r"A small group and a large one", font_size=32, color=TESTPT).move_to([0, 3.3, 0])
         if head.width > 12.5: head.width = 12.5
         self.add(head)
         with self.voiceover(

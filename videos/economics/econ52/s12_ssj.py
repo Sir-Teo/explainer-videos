@@ -81,9 +81,9 @@ class Jacobians(VoiceoverScene):
         xl = label(r"income in quarter $s$ \ $\rightarrow$", font_size=17, color=GREY_A).next_to(mat, UP, buff=0.15)
         yl = label(r"spending in quarter $t$ \ $\rightarrow$", font_size=17, color=GREY_A).rotate(-PI / 2).next_to(
             mat, LEFT, buff=0.15)
-        ax = plane([0, 20], [0, 0.3], center=RIGHT * 3.4 + UP * 0.6, x_length=5.2, y_length=3.0,
-                   xticks=[0, 5, 10, 15, 20], yticks=[0, 0.1, 0.2, 0.3], xlabel=r"quarter $t$",
-                   ylabel=r"$\partial C_t / \partial Z_s$", xfmt=lambda v: f"{v:.0f}", yfmt=lambda v: f"{v:.1f}",
+        ax = plane([0, 20], [0, 0.16], center=RIGHT * 3.4 + UP * 0.6, x_length=5.2, y_length=3.0,
+                   xticks=[0, 5, 10, 15, 20], yticks=[0, 0.05, 0.1, 0.15], xlabel=r"quarter $t$",
+                   ylabel=r"$\partial C_t / \partial Z_s$", xfmt=lambda v: f"{v:.0f}", yfmt=lambda v: f"{v:g}",
                    font_size=13)
         cols = (INDIRECT, MANY, DIST)
         curves = VGroup(*[path(ax, np.arange(20), np.array(J["col_fake"][str(s)])[:20], c, 2.6, smooth=False)
@@ -144,9 +144,9 @@ class Jacobians(VoiceoverScene):
 
     def speed(self):
         J = load("jacobian")
-        ax = plane([0, 40], [0, 0.3], center=LEFT * 2.0 + DOWN * 0.3, x_length=7.0, y_length=4.4,
-                   xticks=[0, 10, 20, 30, 40], yticks=[0, 0.1, 0.2, 0.3], xlabel=r"quarter $t$",
-                   ylabel=r"$\partial C_t / \partial Z_s$", xfmt=lambda v: f"{v:.0f}", yfmt=lambda v: f"{v:.1f}",
+        ax = plane([0, 40], [0, 0.16], center=LEFT * 2.0 + DOWN * 0.3, x_length=7.0, y_length=4.4,
+                   xticks=[0, 10, 20, 30, 40], yticks=[0, 0.05, 0.1, 0.15], xlabel=r"quarter $t$",
+                   ylabel=r"$\partial C_t / \partial Z_s$", xfmt=lambda v: f"{v:.0f}", yfmt=lambda v: f"{v:g}",
                    font_size=13)
         fake = VGroup()
         brute = VGroup()

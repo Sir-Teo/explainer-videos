@@ -38,7 +38,7 @@ class Lemma(StatsScene):
         ]
         rows[3][-1].set_color(TESTPT)
         whys = [why(r"the definition"), why(r"weaker than independence"), why(r"Part 43"), why(r"nothing about $P$")]
-        head = label('Exchange', font_size=32, color=TESTPT).move_to([0, 3.3, 0])
+        head = label(r"Exchangeable: any order is equally likely", font_size=32, color=TESTPT).move_to([0, 3.3, 0])
         if head.width > 12.5: head.width = 12.5
         self.add(head)
         with self.voiceover(
@@ -133,7 +133,7 @@ class Lemma(StatsScene):
         rows[0][-1].set_color(COVC)
         rows[2][-1].set_color(MISSC)
         whys = [why(r"exact"), why(r"a little over"), why(r"too few to say"), why(r"the price of no model")]
-        head = label('Small n', font_size=32, color=TESTPT).move_to([0, 3.3, 0])
+        head = label(r"The threshold, for nineteen scores and for eight", font_size=32, color=TESTPT).move_to([0, 3.3, 0])
         if head.width > 12.5: head.width = 12.5
         self.add(head)
         with self.voiceover(
@@ -160,7 +160,7 @@ class Lemma(StatsScene):
         ]
         rows[3][-1].set_color(COVC)
         whys = [why(r"classification scores"), why(r"Part 46's randomized tests"), why(r"Part 34's function"), why(r"exact, \ any law")]
-        head = label('Ties', font_size=32, color=TESTPT).move_to([0, 3.3, 0])
+        head = label(r"What ties do, and how to break them", font_size=32, color=TESTPT).move_to([0, 3.3, 0])
         if head.width > 12.5: head.width = 12.5
         self.add(head)
         with self.voiceover(
@@ -225,7 +225,7 @@ class Lemma(StatsScene):
         rows[2][-1].set_color(COVC)
         rows[3][-1].set_color(CALC)
         whys = [why(r"IID continuous scores; \ fixed separately trained model"), why(r"the probability integral transform"), why(r"Wilks's fact"), why(r"training-conditional guarantees")]
-        head = label('Beta proof', font_size=32, color=TESTPT).move_to([0, 3.3, 0])
+        head = label(r"Why one calibration set's coverage is a Beta", font_size=32, color=TESTPT).move_to([0, 3.3, 0])
         if head.width > 12.5: head.width = 12.5
         self.add(head)
         with self.voiceover(
@@ -247,7 +247,7 @@ class Lemma(StatsScene):
         rows[1][-1].set_color(MISSC)
         rows[2][-1].set_color(COVC)
         whys = [why(r"chapter 1's numbers"), why(r"from the Beta law"), why(r"Vovk's calibration-conditional rule"), why(r"a stricter threshold")]
-        head = label('Pac', font_size=32, color=TESTPT).move_to([0, 3.3, 0])
+        head = label(r"One deployment in twenty does worse than 85\%", font_size=32, color=TESTPT).move_to([0, 3.3, 0])
         if head.width > 12.5: head.width = 12.5
         self.add(head)
         with self.voiceover(
@@ -274,7 +274,7 @@ class Lemma(StatsScene):
         ]
         rows[1][-1].set_color(COVC)
         whys = [why(r"Papadopoulos et al.; \ Lei et al. (2018)"), why(r"the lemma, \ applied"), why(r"validity is free"), why(r"efficiency is not")]
-        head = label('Split rows', font_size=32, color=TESTPT).move_to([0, 3.3, 0])
+        head = label(r"Split conformal: the lemma, applied", font_size=32, color=TESTPT).move_to([0, 3.3, 0])
         if head.width > 12.5: head.width = 12.5
         self.add(head)
         with self.voiceover(

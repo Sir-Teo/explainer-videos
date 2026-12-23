@@ -105,7 +105,7 @@ class Hook(StatsScene):
         rows[1][-1].set_color(NAIVEC)
         rows[3][-1].set_color(CONDC)
         whys = [why(r"the oldest fix"), why(r"an impossibility theorem"), why(r"simultaneity"), why(r"the polyhedral lemma")]
-        head = label('History', font_size=32, color=SELC).move_to([0, 3.3, 0])
+        head = label(r"Half a century of repairs", font_size=32, color=SELC).move_to([0, 3.3, 0])
         if head.width > 12.5: head.width = 12.5
         self.add(head)
         with self.voiceover(

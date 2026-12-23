@@ -47,7 +47,7 @@ class Impossible(StatsScene):
         rows[1][-1].set_color(TESTPT)
         rows[2][-1].set_color(MISSC)
         whys = [why(r"what the lemma gives"), why(r"what a patient wants"), why(r"the next chart"), why(r"the obvious goal")]
-        head = label('Conditional', font_size=32, color=TESTPT).move_to([0, 3.3, 0])
+        head = label(r"Coverage on average, or coverage for you?", font_size=32, color=TESTPT).move_to([0, 3.3, 0])
         if head.width > 12.5: head.width = 12.5
         self.add(head)
         with self.voiceover(
@@ -106,7 +106,7 @@ class Impossible(StatsScene):
         rows[1][-1].set_color(MISSC)
         rows[3][-1].set_color(MISSC)
         whys = [why(r"distribution-free"), why(r"Vovk (2012); \ Lei \& Wasserman (2014)"), why(r"Bahadur--Savage, \ locally"), why(r"the impossibility")]
-        head = label('Theorem', font_size=32, color=TESTPT).move_to([0, 3.3, 0])
+        head = label(r"The impossibility", font_size=32, color=TESTPT).move_to([0, 3.3, 0])
         if head.width > 12.5: head.width = 12.5
         self.add(head)
         with self.voiceover(
@@ -132,7 +132,7 @@ class Impossible(StatsScene):
         rows[1][-1].set_color(COVC)
         rows[2][-1].set_color(MISSC)
         whys = [why(r"Lei \& Wasserman (2014)"), why(r"Mondrian by bins"), why(r"the theorem, \ in practice"), why(r"bias against variance, \ again")]
-        head = label('Bins', font_size=32, color=TESTPT).move_to([0, 3.3, 0])
+        head = label(r"The practical answer: calibrate nearby", font_size=32, color=TESTPT).move_to([0, 3.3, 0])
         if head.width > 12.5: head.width = 12.5
         self.add(head)
         with self.voiceover(
@@ -154,7 +154,7 @@ class Impossible(StatsScene):
         rows[1][-1].set_color(WEIGHTC)
         rows[2][-1].set_color(MISSC)
         whys = [why(r"fine"), why(r"already the extreme"), why(r"infinite intervals"), why(r"about 133 bins here")]
-        head = label('Bins worked', font_size=32, color=TESTPT).move_to([0, 3.3, 0])
+        head = label(r"How fine can the bins be?", font_size=32, color=TESTPT).move_to([0, 3.3, 0])
         if head.width > 12.5: head.width = 12.5
         self.add(head)
         with self.voiceover(
@@ -175,7 +175,7 @@ class Impossible(StatsScene):
         ]
         rows[2][-1].set_color(COVC)
         whys = [why(r"a weaker target"), why(r"Foygel Barber, \ Cand\`es, \ Ramdas \& Tibshirani"), why(r"Mondrian, \ chapter 9"), why(r"chapter 4")]
-        head = label('Relaxed', font_size=32, color=TESTPT).move_to([0, 3.3, 0])
+        head = label(r"Asking for less: groups that are not too small", font_size=32, color=TESTPT).move_to([0, 3.3, 0])
         if head.width > 12.5: head.width = 12.5
         self.add(head)
         with self.voiceover(
@@ -201,7 +201,7 @@ class Impossible(StatsScene):
         rows[1][-1].set_color(MISSC)
         rows[3][-1].set_color(TESTPT)
         whys = [why(r"Barber (2020)"), why(r"another impossibility"), why(r"Bahadur--Savage's family"), why(r"the lesson of the part")]
-        head = label('Functionals', font_size=32, color=TESTPT).move_to([0, 3.3, 0])
+        head = label(r"Some quantities are worse still", font_size=32, color=TESTPT).move_to([0, 3.3, 0])
         if head.width > 12.5: head.width = 12.5
         self.add(head)
         with self.voiceover(

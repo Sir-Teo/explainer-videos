@@ -35,7 +35,7 @@ class Outliers(StatsScene):
         ]
         rows[3][-1].set_color(COVC)
         whys = [why(r"novelty detection"), why(r"one-class model, \ distance"), why(r"its rank among the inliers"), why(r"the quantile lemma again")]
-        head = label('Pvalues', font_size=32, color=TESTPT).move_to([0, 3.3, 0])
+        head = label(r"A $p$-value for ``is this one unusual?''", font_size=32, color=TESTPT).move_to([0, 3.3, 0])
         if head.width > 12.5: head.width = 12.5
         self.add(head)
         with self.voiceover(
@@ -86,7 +86,7 @@ class Outliers(StatsScene):
         ]
         rows[2][-1].set_color(COVC)
         whys = [why(r"Part 56's issue"), why(r"Bates, \ Cand\`es, \ Lei, \ Romano \& Sesia"), why(r"Benjamini \& Yekutieli (2001)"), why(r"given the reference set")]
-        head = label('Prds', font_size=32, color=TESTPT).move_to([0, 3.3, 0])
+        head = label(r"Many tests, one reference set", font_size=32, color=TESTPT).move_to([0, 3.3, 0])
         if head.width > 12.5: head.width = 12.5
         self.add(head)
         with self.voiceover(
@@ -113,7 +113,7 @@ class Outliers(StatsScene):
         rows[2][-1].set_color(WEIGHTC)
         rows[3][-1].set_color(MISSC)
         whys = [why(r"the resolution"), why(r"Part 33"), why(r"a design rule"), why(r"rare outliers, \ big screens")]
-        head = label('Bh worked', font_size=32, color=TESTPT).move_to([0, 3.3, 0])
+        head = label(r"How many reference points are enough?", font_size=32, color=TESTPT).move_to([0, 3.3, 0])
         if head.width > 12.5: head.width = 12.5
         self.add(head)
         with self.voiceover(
@@ -135,7 +135,7 @@ class Outliers(StatsScene):
         rows[1][-1].set_color(COVC)
         rows[3][-1].set_color(MISSC)
         whys = [why(r"any novelty detector"), why(r"exchangeability again"), why(r"the model's job"), why(r"it breaks the exchangeability")]
-        head = label('Scores', font_size=32, color=TESTPT).move_to([0, 3.3, 0])
+        head = label(r"Any score will do, if it is trained apart", font_size=32, color=TESTPT).move_to([0, 3.3, 0])
         if head.width > 12.5: head.width = 12.5
         self.add(head)
         with self.voiceover(

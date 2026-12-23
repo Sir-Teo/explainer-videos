@@ -50,7 +50,7 @@ class Adaptive(LectureMixin, StatsScene):
             colors=[(0, FIXEDC), (3, FIXEDC)])
 
     def why_bias(self):
-        heading = label('Why bias', font_size=30, color=WEALTHC).move_to([0, 3.35, 0])
+        heading = label(r"Why adaptive averages are biased", font_size=30, color=WEALTHC).move_to([0, 3.35, 0])
         if heading.width > 12.5:
             heading.width = 12.5
         self.add(heading)

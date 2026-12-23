@@ -38,7 +38,7 @@ class Carving(StatsScene):
         rows[1][-1].set_color(NAIVEC)
         rows[3][-1].set_color(SPLITC)
         whys = [why(r"chapter 3's truncation"), why(r"Kivaranovic \& Leeb"), why(r"Tian \& Taylor (2018)"), why(r"the point of randomizing")]
-        head = label('Idea', font_size=32, color=SELC).move_to([0, 3.3, 0])
+        head = label(r"Why intervals explode near the edge", font_size=32, color=SELC).move_to([0, 3.3, 0])
         if head.width > 12.5: head.width = 12.5
         self.add(head)
         with self.voiceover(
@@ -59,7 +59,7 @@ class Carving(StatsScene):
         ]
         rows[0][-1].set_color(SPLITC)
         whys = [why(r"the selective likelihood"), why(r"chapter 3"), why(r"selection by coin toss"), why(r"or by MCMC in many dimensions")]
-        head = label('Likelihood', font_size=32, color=SELC).move_to([0, 3.3, 0])
+        head = label(r"What a noisy selection does to the likelihood", font_size=32, color=SELC).move_to([0, 3.3, 0])
         if head.width > 12.5: head.width = 12.5
         self.add(head)
         with self.voiceover(
@@ -144,7 +144,7 @@ class Carving(StatsScene):
         rows[0][-1].set_color(SPLITC)
         rows[3][-1].set_color(HYBC)
         whys = [why(r"Tian \& Taylor (2018)"), why(r"randomization smooths it"), why(r"Panigrahi \& Taylor"), why(r"power regained")]
-        head = label('Multivariate', font_size=32, color=SELC).move_to([0, 3.3, 0])
+        head = label(r"The same trick for the lasso", font_size=32, color=SELC).move_to([0, 3.3, 0])
         if head.width > 12.5: head.width = 12.5
         self.add(head)
         with self.voiceover(

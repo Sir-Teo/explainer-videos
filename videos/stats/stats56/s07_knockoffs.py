@@ -40,7 +40,7 @@ class Knockoffs(StatsScene):
         rows[1][-1].set_color(SPLITC)
         rows[3][-1].set_color(HYBC)
         whys = [why(r"Barber \& Cand\`es (2015)"), why(r"same geometry, \ no signal"), why(r"a contest: \ original vs fake"), why(r"knockoff$+$")]
-        head = label('Fixed x', font_size=32, color=SELC).move_to([0, 3.3, 0])
+        head = label(r"A fake copy of every variable", font_size=32, color=SELC).move_to([0, 3.3, 0])
         if head.width > 12.5: head.width = 12.5
         self.add(head)
         with self.voiceover(
@@ -61,7 +61,7 @@ class Knockoffs(StatsScene):
         ]
         rows[0][-1].set_color(SPLITC)
         whys = [why(r"Cand\`es, \ Fan, \ Janson \& Lv (2018)"), why(r"the burden moves to $X$"), why(r"Part 33's construction"), why(r"the trade")]
-        head = label('Model x', font_size=32, color=SELC).move_to([0, 3.3, 0])
+        head = label(r"Know the covariates, assume nothing about the outcome", font_size=32, color=SELC).move_to([0, 3.3, 0])
         if head.width > 12.5: head.width = 12.5
         self.add(head)
         with self.voiceover(
@@ -82,7 +82,7 @@ class Knockoffs(StatsScene):
         ]
         rows[1][-1].set_color(SPLITC)
         whys = [why(r"the antisymmetry of $W$"), why(r"the sign-flip property"), why(r"negatives mirror false positives"), why(r"conservatively")]
-        head = label('Flip', font_size=32, color=SELC).move_to([0, 3.3, 0])
+        head = label(r"Swap a null variable, and only its sign flips", font_size=32, color=SELC).move_to([0, 3.3, 0])
         if head.width > 12.5: head.width = 12.5
         self.add(head)
         with self.voiceover(
@@ -103,7 +103,7 @@ class Knockoffs(StatsScene):
         ]
         rows[3][-1].set_color(SPLITC)
         whys = [why(r"Barber \& Cand\`es (2015)"), why(r"Cand\`es et al. (2018)"), why(r"the flexibility"), why(r"equicorrelated or SDP")]
-        head = label('Compare x', font_size=32, color=SELC).move_to([0, 3.3, 0])
+        head = label(r"Two kinds of knockoff, two assumptions", font_size=32, color=SELC).move_to([0, 3.3, 0])
         if head.width > 12.5: head.width = 12.5
         self.add(head)
         with self.voiceover(
@@ -125,7 +125,7 @@ class Knockoffs(StatsScene):
         rows[1][-1].set_color(SPLITC)
         rows[3][-1].set_color(PROOFC)
         whys = [why(r"false positives over (one plus) mirrors"), why(r"a hypergeometric calculation"), why(r"optional stopping, \ Part 44"), why(r"by the definition of $T$")]
-        head = label('Martingale', font_size=32, color=SELC).move_to([0, 3.3, 0])
+        head = label(r"Why the false discovery rate is at most $q$", font_size=32, color=SELC).move_to([0, 3.3, 0])
         if head.width > 12.5: head.width = 12.5
         self.add(head)
         with self.voiceover(
@@ -182,7 +182,7 @@ class Knockoffs(StatsScene):
         ]
         rows[1][-1].set_color(SPLITC)
         whys = [why(r"model-X's assumption"), why(r"Barber, \ Cand\`es \& Samworth (2020)"), why(r"a large reference panel"), why(r"Ren \& Barber (2024)")]
-        head = label('Robust', font_size=32, color=SELC).move_to([0, 3.3, 0])
+        head = label(r"What if the covariates' law is only roughly known?", font_size=32, color=SELC).move_to([0, 3.3, 0])
         if head.width > 12.5: head.width = 12.5
         self.add(head)
         with self.voiceover(

@@ -110,7 +110,7 @@ class Polyhedral(StatsScene):
         ]
         rows[2][-1].set_color(CONDC)
         whys = [why(r"the simplest selection"), why(r"one polyhedron per sign"), why(r"two pieces"), why(r"condition on less")]
-        head = label('Screening', font_size=32, color=SELC).move_to([0, 3.3, 0])
+        head = label(r"The simplest case: report what passes a threshold", font_size=32, color=SELC).move_to([0, 3.3, 0])
         if head.width > 12.5: head.width = 12.5
         self.add(head)
         with self.voiceover(
@@ -233,7 +233,7 @@ class Polyhedral(StatsScene):
         rows[1][-1].set_color(CONDC)
         rows[2][-1].set_color(NAIVEC)
         whys = [why(r"heavy tails, \ skewness"), why(r"Tibshirani, \ Rinaldo, \ Tibshirani \& Wasserman (2018)"), why(r"tails matter after truncation"), why(r"practical advice")]
-        head = label('Asymptotic', font_size=32, color=SELC).move_to([0, 3.3, 0])
+        head = label(r"What if the errors are not Gaussian?", font_size=32, color=SELC).move_to([0, 3.3, 0])
         if head.width > 12.5: head.width = 12.5
         self.add(head)
         with self.voiceover(
@@ -255,7 +255,7 @@ class Polyhedral(StatsScene):
         rows[0][-1].set_color(NAIVEC)
         rows[2][-1].set_color(CONDC)
         whys = [why(r"truncated normals' tails"), why(r"drop the signs"), why(r"Fithian, \ Sun \& Taylor (2014)"), why(r"the next chapter's fix")]
-        head = label('Costs', font_size=32, color=SELC).move_to([0, 3.3, 0])
+        head = label(r"Two costs: long intervals, and what you condition on", font_size=32, color=SELC).move_to([0, 3.3, 0])
         if head.width > 12.5: head.width = 12.5
         self.add(head)
         with self.voiceover(

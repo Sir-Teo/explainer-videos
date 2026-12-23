@@ -34,7 +34,7 @@ class Risk(StatsScene):
         ]
         rows[3][-1].set_color(COVC)
         whys = [why(r"Angelopoulos, \ Bates, \ Fisch, \ Lei \& Schuster"), why(r"the special case"), why(r"multilabel, \ segmentation"), why(r"conformal risk control (2024)")]
-        head = label('Idea', font_size=32, color=TESTPT).move_to([0, 3.3, 0])
+        head = label(r"From coverage to any loss", font_size=32, color=TESTPT).move_to([0, 3.3, 0])
         if head.width > 12.5: head.width = 12.5
         self.add(head)
         with self.voiceover(
@@ -76,7 +76,7 @@ class Risk(StatsScene):
         ]
         rows[1][-1].set_color(COVC)
         whys = [why(r"the rule"), why(r"9.1\%, \ not 10\%"), why(r"like the $+1$ in the lemma"), why(r"no waste in the limit")]
-        head = label('Crc worked', font_size=32, color=TESTPT).move_to([0, 3.3, 0])
+        head = label(r"The rule, in numbers", font_size=32, color=TESTPT).move_to([0, 3.3, 0])
         if head.width > 12.5: head.width = 12.5
         self.add(head)
         with self.voiceover(
@@ -97,7 +97,7 @@ class Risk(StatsScene):
         ]
         rows[2][-1].set_color(COVC)
         whys = [why(r"e.g. precision"), why(r"Angelopoulos et al. (2021)"), why(r"Part 33's tools"), why(r"more general, \ more conservative")]
-        head = label('Ltt', font_size=32, color=TESTPT).move_to([0, 3.3, 0])
+        head = label(r"When the loss is not monotone: learn, then test", font_size=32, color=TESTPT).move_to([0, 3.3, 0])
         if head.width > 12.5: head.width = 12.5
         self.add(head)
         with self.voiceover(

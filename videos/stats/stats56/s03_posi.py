@@ -38,7 +38,7 @@ class PoSI(StatsScene):
         rows[0][-1].set_color(SIMC)
         rows[3][-1].set_color(SELC)
         whys = [why(r"$\mu = E Y$: \ the projection"), why(r"meaning changes with $M$"), why(r"Berk, \ Brown, \ Buja, \ Zhang \& Zhao"), why(r"a moving target")]
-        head = label('Target', font_size=32, color=SELC).move_to([0, 3.3, 0])
+        head = label(r"What a coefficient means in the model you chose", font_size=32, color=SELC).move_to([0, 3.3, 0])
         if head.width > 12.5: head.width = 12.5
         self.add(head)
         with self.voiceover(
@@ -65,7 +65,7 @@ class PoSI(StatsScene):
         rows[1][-1].set_color(SIMC)
         rows[3][-1].set_color(HYBC)
         whys = [why(r"each a normal contrast of $Y$"), why(r"the PoSI constant"), why(r"$\hat M$ is one of the $M$'s"), why(r"its strength")]
-        head = label('Constant', font_size=32, color=SELC).move_to([0, 3.3, 0])
+        head = label(r"One constant for every model you might choose", font_size=32, color=SELC).move_to([0, 3.3, 0])
         if head.width > 12.5: head.width = 12.5
         self.add(head)
         with self.voiceover(
@@ -126,7 +126,7 @@ class PoSI(StatsScene):
         rows[1][-1].set_color(HYBC)
         rows[2][-1].set_color(NAIVEC)
         whys = [why(r"all contrasts in a $p$-space"), why(r"each $t_{j\cdot M}$ is the same for all $M$"), why(r"the gap is real"), why(r"affordable for small $p$")]
-        head = label('Bounds', font_size=32, color=SELC).move_to([0, 3.3, 0])
+        head = label(r"How large can the constant get?", font_size=32, color=SELC).move_to([0, 3.3, 0])
         if head.width > 12.5: head.width = 12.5
         self.add(head)
         with self.voiceover(
@@ -151,7 +151,7 @@ class PoSI(StatsScene):
         ]
         rows[1][-1].set_color(SIMC)
         whys = [why(r"Monte Carlo, \ as on the chart"), why(r"a smaller search space"), why(r"a $t$ maximum"), why(r"interpretation matters")]
-        head = label('Practice', font_size=32, color=SELC).move_to([0, 3.3, 0])
+        head = label(r"Finding the constant by simulation", font_size=32, color=SELC).move_to([0, 3.3, 0])
         if head.width > 12.5: head.width = 12.5
         self.add(head)
         with self.voiceover(

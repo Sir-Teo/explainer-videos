@@ -34,7 +34,7 @@ class Clustering(StatsScene):
         ]
         rows[2][-1].set_color(NAIVEC)
         whys = [why(r"$k$-means, \ hierarchical"), why(r"the obvious next step"), why(r"double dipping"), why(r"the motivating science")]
-        head = label('Double dip', font_size=32, color=SELC).move_to([0, 3.3, 0])
+        head = label(r"Double dipping", font_size=32, color=SELC).move_to([0, 3.3, 0])
         if head.width > 12.5: head.width = 12.5
         self.add(head)
         with self.voiceover(
@@ -60,7 +60,7 @@ class Clustering(StatsScene):
         rows[2][-1].set_color(SELC)
         rows[3][-1].set_color(CONDC)
         whys = [why(r"in $d$ dimensions, \ its norm"), why(r"keep everything else fixed"), why(r"analytic quadratic inequalities for global 1D two-means"), why(r"Gao, \ Bien \& Witten (2024)")]
-        head = label('Test', font_size=32, color=SELC).move_to([0, 3.3, 0])
+        head = label(r"Condition on the clustering", font_size=32, color=SELC).move_to([0, 3.3, 0])
         if head.width > 12.5: head.width = 12.5
         self.add(head)
         with self.voiceover(
@@ -157,7 +157,7 @@ class Clustering(StatsScene):
         ]
         rows[3][-1].set_color(PROOFC)
         whys = [why(r"the nuisance part"), why(r"one dimension"), why(r"Gaussian data, \ known $\sigma$"), why(r"chapter 3, \ again")]
-        head = label('Why works', font_size=32, color=SELC).move_to([0, 3.3, 0])
+        head = label(r"Why the test is exact", font_size=32, color=SELC).move_to([0, 3.3, 0])
         if head.width > 12.5: head.width = 12.5
         self.add(head)
         with self.voiceover(
@@ -183,7 +183,7 @@ class Clustering(StatsScene):
         ]
         rows[3][-1].set_color(SPLITC)
         whys = [why(r"sample SD is not a certified upper bound"), why(r"Part 33"), why(r"the same perturbation idea"), why(r"for count data")]
-        head = label('Extensions', font_size=32, color=SELC).move_to([0, 3.3, 0])
+        head = label(r"Unknown variance, and many clusters", font_size=32, color=SELC).move_to([0, 3.3, 0])
         if head.width > 12.5: head.width = 12.5
         self.add(head)
         with self.voiceover(

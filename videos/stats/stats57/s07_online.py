@@ -40,7 +40,7 @@ class Online(StatsScene):
         rows[2][-1].set_color(WEIGHTC)
         rows[3][-1].set_color(COVC)
         whys = [why(r"any base method"), why(r"a miss indicator"), why(r"Gibbs \& Cand\`es (2021)"), why(r"every finite-valued sequence; \ $\gamma>0$")]
-        head = label('Aci', font_size=32, color=TESTPT).move_to([0, 3.3, 0])
+        head = label(r"After a miss, widen; after a hit, narrow", font_size=32, color=TESTPT).move_to([0, 3.3, 0])
         if head.width > 12.5: head.width = 12.5
         self.add(head)
         with self.voiceover(
@@ -119,7 +119,7 @@ class Online(StatsScene):
         rows[1][-1].set_color(MISSC)
         rows[2][-1].set_color(COVC)
         whys = [why(r"the worst case"), why(r"the chart's run"), why(r"a long stream"), why(r"chapter 6's trade")]
-        head = label('Aci worked', font_size=32, color=TESTPT).move_to([0, 3.3, 0])
+        head = label(r"How long is the long run?", font_size=32, color=TESTPT).move_to([0, 3.3, 0])
         if head.width > 12.5: head.width = 12.5
         self.add(head)
         with self.voiceover(
@@ -145,7 +145,7 @@ class Online(StatsScene):
         ]
         rows[2][-1].set_color(WEIGHTC)
         whys = [why(r"under-reacts"), why(r"over-reacts"), why(r"Gibbs \& Cand\`es (2024)"), why(r"Part 54's Hedge")]
-        head = label('Dtaci', font_size=32, color=TESTPT).move_to([0, 3.3, 0])
+        head = label(r"How big a step? Run many at once", font_size=32, color=TESTPT).move_to([0, 3.3, 0])
         if head.width > 12.5: head.width = 12.5
         self.add(head)
         with self.voiceover(

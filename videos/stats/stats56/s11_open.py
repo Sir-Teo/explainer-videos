@@ -64,7 +64,7 @@ class OpenProblems(StatsScene):
         ]
         rows[3][-1].set_color(HYBC)
         whys = [why(r"the first question"), why(r"the forking paths"), why(r"conditional or average"), why(r"the cheapest fixes")]
-        head = label('Referee', font_size=32, color=SELC).move_to([0, 3.3, 0])
+        head = label(r"A referee's checklist", font_size=32, color=SELC).move_to([0, 3.3, 0])
         if head.width > 12.5: head.width = 12.5
         self.add(head)
         with self.voiceover(

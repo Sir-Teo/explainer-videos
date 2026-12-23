@@ -37,7 +37,7 @@ class Fission(StatsScene):
         rows[1][-1].set_color(HYBC)
         rows[2][-1].set_color(NAIVEC)
         whys = [why(r"Cox (1975)"), why(r"by independence"), why(r"one pixel, \ one count, \ one region"), why(r"Leiner, \ Duan, \ Wasserman \& Ramdas")]
-        head = label('Splitting', font_size=32, color=SELC).move_to([0, 3.3, 0])
+        head = label(r"The oldest fix: split the sample", font_size=32, color=SELC).move_to([0, 3.3, 0])
         if head.width > 12.5: head.width = 12.5
         self.add(head)
         with self.voiceover(
@@ -64,7 +64,7 @@ class Fission(StatsScene):
         rows[1][-1].set_color(PROOFC)
         rows[3][-1].set_color(SPLITC)
         whys = [why(r"add and subtract the same noise"), why(r"jointly Gaussian"), why(r"both carry $\mu$"), why(r"data fission (2025)")]
-        head = label('Fission', font_size=32, color=SELC).move_to([0, 3.3, 0])
+        head = label(r"Splitting one observation in two", font_size=32, color=SELC).move_to([0, 3.3, 0])
         if head.width > 12.5: head.width = 12.5
         self.add(head)
         with self.voiceover(
@@ -86,7 +86,7 @@ class Fission(StatsScene):
         ]
         rows[1][-1].set_color(PROOFC)
         whys = [why(r"thinning a Poisson process"), why(r"a classical fact"), why(r"Neufeld, \ Dharamshi, \ Gao \& Witten (2024)"), why(r"100,000 simulated counts")]
-        head = label('Thinning', font_size=32, color=SELC).move_to([0, 3.3, 0])
+        head = label(r"For counts: keep each event by a coin flip", font_size=32, color=SELC).move_to([0, 3.3, 0])
         if head.width > 12.5: head.width = 12.5
         self.add(head)
         with self.voiceover(
@@ -107,7 +107,7 @@ class Fission(StatsScene):
         ]
         rows[2][-1].set_color(HYBC)
         whys = [why(r"Leiner et al., \ Section 4"), why(r"any selection: \ lasso, \ stepwise, \ eyeballing"), why(r"PoSI's target, \ no constant needed"), why(r"the paper's examples")]
-        head = label('Regression', font_size=32, color=SELC).move_to([0, 3.3, 0])
+        head = label(r"Fission for a whole regression", font_size=32, color=SELC).move_to([0, 3.3, 0])
         if head.width > 12.5: head.width = 12.5
         self.add(head)
         with self.voiceover(
@@ -196,7 +196,7 @@ class Fission(StatsScene):
         rows[1][-1].set_color(SPLITC)
         rows[3][-1].set_color(HYBC)
         whys = [why(r"a common pipeline"), why(r"Neufeld et al. (2022)"), why(r"convolution-closed only"), why(r"a preview")]
-        head = label('Counts', font_size=32, color=SELC).move_to([0, 3.3, 0])
+        head = label(r"Where it is used: genes and cell types", font_size=32, color=SELC).move_to([0, 3.3, 0])
         if head.width > 12.5: head.width = 12.5
         self.add(head)
         with self.voiceover(

@@ -64,7 +64,7 @@ class OpenProblems(StatsScene):
         ]
         rows[3][-1].set_color(TESTPT)
         whys = [why(r"chapter 3's boundary"), why(r"chapters 4, \ 5, \ 9"), why(r"chapters 5, \ 6"), why(r"chapter 1's Beta law")]
-        head = label('Checklist', font_size=32, color=TESTPT).move_to([0, 3.3, 0])
+        head = label(r"A checklist for reading a claim", font_size=32, color=TESTPT).move_to([0, 3.3, 0])
         if head.width > 12.5: head.width = 12.5
         self.add(head)
         with self.voiceover(
@@ -90,7 +90,7 @@ class OpenProblems(StatsScene):
         rows[1][-1].set_color(COVC)
         rows[2][-1].set_color(MISSC)
         whys = [why(r"which groups?"), why(r"Gibbs, \ Cherian \& Cand\`es"), why(r"Part 56's problem, \ again"), why(r"a sample split wastes data")]
-        head = label('Op class', font_size=32, color=TESTPT).move_to([0, 3.3, 0])
+        head = label(r"Problem 1: choosing the groups from the data", font_size=32, color=TESTPT).move_to([0, 3.3, 0])
         if head.width > 12.5: head.width = 12.5
         self.add(head)
         with self.voiceover(
@@ -117,7 +117,7 @@ class OpenProblems(StatsScene):
         ]
         rows[1][-1].set_color(COVC)
         whys = [why(r"efficiency"), why(r"Lei, \ Robins \& Wasserman (2013)"), why(r"CQR vs residuals"), why(r"beyond asymptotics")]
-        head = label('Op eff', font_size=32, color=TESTPT).move_to([0, 3.3, 0])
+        head = label(r"Problem 2: the shortest valid set", font_size=32, color=TESTPT).move_to([0, 3.3, 0])
         if head.width > 12.5: head.width = 12.5
         self.add(head)
         with self.voiceover(
@@ -139,7 +139,7 @@ class OpenProblems(StatsScene):
         rows[1][-1].set_color(COVC)
         rows[2][-1].set_color(MISSC)
         whys = [why(r"no exchangeability"), why(r"chapter 5's theorem"), why(r"the bound is not a number"), why(r"Chernozhukov, \ W\"uthrich \& Zhu")]
-        head = label('Op dep', font_size=32, color=TESTPT).move_to([0, 3.3, 0])
+        head = label(r"Problem 3: data that depend on each other", font_size=32, color=TESTPT).move_to([0, 3.3, 0])
         if head.width > 12.5: head.width = 12.5
         self.add(head)
         with self.voiceover(
@@ -166,7 +166,7 @@ class OpenProblems(StatsScene):
         rows[1][-1].set_color(COVC)
         rows[2][-1].set_color(MISSC)
         whys = [why(r"the deployed model"), why(r"Vovk (2012)"), why(r"Bian \& Barber (2023)"), why(r"stability again")]
-        head = label('Op train', font_size=32, color=TESTPT).move_to([0, 3.3, 0])
+        head = label(r"Problem 4: the model you actually deployed", font_size=32, color=TESTPT).move_to([0, 3.3, 0])
         if head.width > 12.5: head.width = 12.5
         self.add(head)
         with self.voiceover(
@@ -193,7 +193,7 @@ class OpenProblems(StatsScene):
         rows[1][-1].set_color(COVC)
         rows[2][-1].set_color(WEIGHTC)
         whys = [why(r"structured outputs"), why(r"Mohri \& Hashimoto (2024)"), why(r"a set of a million texts"), why(r"chapter 5, \ again")]
-        head = label('Op struct', font_size=32, color=TESTPT).move_to([0, 3.3, 0])
+        head = label(r"Problem 5: sets of graphs, of paragraphs", font_size=32, color=TESTPT).move_to([0, 3.3, 0])
         if head.width > 12.5: head.width = 12.5
         self.add(head)
         with self.voiceover(
@@ -219,7 +219,7 @@ class OpenProblems(StatsScene):
         rows[1][-1].set_color(MISSC)
         rows[2][-1].set_color(COVC)
         whys = [why(r"the theme of the part"), why(r"chapter 0"), why(r"e.g. a lower bound on modes"), why(r"between the two")]
-        head = label('Op func', font_size=32, color=TESTPT).move_to([0, 3.3, 0])
+        head = label(r"Problem 6: what can be covered at all?", font_size=32, color=TESTPT).move_to([0, 3.3, 0])
         if head.width > 12.5: head.width = 12.5
         self.add(head)
         with self.voiceover(

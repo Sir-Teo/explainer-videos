@@ -16,7 +16,7 @@ class Hard(VoiceoverScene):
         Rg = load("regimes")
         y, s, pr = np.array(Rg["y"]), np.array(Rg["s"]), np.array(Rg["prob"])
         t = np.arange(len(y))
-        ax = plane([0, len(y)], [-9, 9], center=UP * 0.9 + LEFT * 1.4, x_length=10.2, y_length=3.2,
+        ax = plane([0, len(y)], [-9, 9], center=UP * 1.15 + LEFT * 1.4, x_length=10.2, y_length=3.0,
                    xticks=[], yticks=[-6, 0, 6], xlabel=r"", ylabel=r"growth, \ \% a year",
                    xfmt=lambda v: f"{v:.0f}", yfmt=lambda v: f"{v:+.0f}".replace("-", "{-}") if v else "0",
                    font_size=12)
@@ -31,7 +31,7 @@ class Hard(VoiceoverScene):
             spans.append((cur, len(s)))
         rec = shade(ax, spans, -9, 9, RECESS, 0.6)
         line = path(ax, t, y, SPF, 2.0, smooth=False)
-        axp = plane([0, len(y)], [0, 1], center=DOWN * 2.0 + LEFT * 1.4, x_length=10.2, y_length=1.6,
+        axp = plane([0, len(y)], [0, 1], center=DOWN * 2.3 + LEFT * 1.4, x_length=10.2, y_length=1.4,
                     xticks=[0, 40, 80, 120, 160], yticks=[0, 0.5, 1], xlabel=r"quarters",
                     ylabel=r"inferred chance of recession", xfmt=lambda v: f"{v:.0f}", yfmt=lambda v: f"{v:g}",
                     font_size=12)

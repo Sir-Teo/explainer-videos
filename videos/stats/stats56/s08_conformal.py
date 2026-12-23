@@ -35,7 +35,7 @@ class ConformalSelection(StatsScene):
         ]
         rows[1][-1].set_color(HYBC)
         whys = [why(r"Jin \& Cand\`es (2023)"), why(r"an FDR over units"), why(r"Part 34's conformal assumptions"), why(r"a screening decision")]
-        head = label('Problem', font_size=32, color=SELC).move_to([0, 3.3, 0])
+        head = label(r"Choosing units before their outcomes are known", font_size=32, color=SELC).move_to([0, 3.3, 0])
         if head.width > 12.5: head.width = 12.5
         self.add(head)
         with self.voiceover(
@@ -57,7 +57,7 @@ class ConformalSelection(StatsScene):
         rows[1][-1].set_color(CONDC)
         rows[3][-1].set_color(HYBC)
         whys = [why(r"any model, \ trained elsewhere"), why(r"rank among the calibration nulls"), why(r"exchangeability"), why(r"Part 33's procedure")]
-        head = label('Pvalues', font_size=32, color=SELC).move_to([0, 3.3, 0])
+        head = label(r"A $p$-value for each unit", font_size=32, color=SELC).move_to([0, 3.3, 0])
         if head.width > 12.5: head.width = 12.5
         self.add(head)
         with self.voiceover(
@@ -114,7 +114,7 @@ class ConformalSelection(StatsScene):
         ]
         rows[2][-1].set_color(SPLITC)
         whys = [why(r"Part 34"), why(r"many decisions at once"), why(r"Jin \& Cand\`es (2023b)"), why(r"Part 57's subject")]
-        head = label('Shift', font_size=32, color=SELC).move_to([0, 3.3, 0])
+        head = label(r"One interval, or many decisions?", font_size=32, color=SELC).move_to([0, 3.3, 0])
         if head.width > 12.5: head.width = 12.5
         self.add(head)
         with self.voiceover(

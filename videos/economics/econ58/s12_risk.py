@@ -70,7 +70,7 @@ class Risk(VoiceoverScene):
     def outside(self):
         R = load("risk")
         cost = np.sort(np.array(R["cost"]))
-        ax = plane([0.4, 2.6], [0, 1], center=LEFT * 3.3 + UP * 0.9, x_length=5.6, y_length=2.2,
+        ax = plane([0.4, 2.6], [0, 1], center=LEFT * 3.3 + UP * 1.2, x_length=5.6, y_length=2.1,
                    xticks=[0.5, 1.0, 1.5, 2.0, 2.5], yticks=[], xlabel=r"outturn cost $\div$ forecast, \ the Island's "
                    r"last 60 projects", xfmt=lambda v: f"{v:g}", font_size=13)
         rng = np.random.default_rng(3)
@@ -82,8 +82,8 @@ class Risk(VoiceoverScene):
         p80l = label(rf"80th percentile: \ $+{100 * R['uplift80']:.0f}\%$", font_size=16, color=SAFE).next_to(
             ax.ax.c2p(1 + R["uplift80"], 1), UP, buff=0.05)
         edges, hist = np.array(R["edges"]), np.array(R["hist"])
-        hx = plane([-400, 400], [0, float(hist.max()) * 1.15], center=LEFT * 3.3 + DOWN * 2.2, x_length=5.6,
-                   y_length=1.9, xticks=[-400, -200, 0, 200, 400], yticks=[], xlabel=r"the bridge's NPV, \ millions, "
+        hx = plane([-400, 400], [0, float(hist.max()) * 1.15], center=LEFT * 3.3 + DOWN * 1.95, x_length=5.6,
+                   y_length=1.8, xticks=[-400, -200, 0, 200, 400], yticks=[], xlabel=r"the bridge's NPV, \ millions, "
                    r"\ 4,000 draws".replace(",", "{,}"), xfmt=lambda v: f"{v:+.0f}".replace("-", "{-}") if v else "0",
                    font_size=13)
         hb = VGroup()

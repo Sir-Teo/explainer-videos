@@ -171,7 +171,7 @@ def look(scene, view) -> list[tuple]:
         for ot, _, g, b, said, glyphs in on:
             if o < ot and glyphs and glyphs[0].get_stroke_width(background=True) > 0:
                 continue        # it has a halo
-            if o > ot and m.get_num_curves() <= 2 and min(s[1], b[1]) - max(s[0], b[0]) > 0.7 * (b[1] - b[0]):
+            if o > ot and m.get_num_curves() <= 2 and min(s[1], b[1]) - max(s[0], b[0]) > 0.7 * (b[1] - b[0]) and s[1] - s[0] < 1.5 * (b[1] - b[0]):
                 continue        # crossed out, on purpose
             if s[1] <= b[0] or b[1] <= s[0] or s[3] <= b[2] or b[3] <= s[2] or b[1] - b[0] < 0.5:
                 continue
