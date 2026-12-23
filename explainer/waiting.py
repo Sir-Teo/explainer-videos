@@ -414,7 +414,7 @@ def show(scene, duration: float) -> float:
     room = _room(c, charts(scene)[2])
     if room is None:
         return 0.0
-    name = choose(scene, duration)
+    name = choose(scene, duration, never=JUDGES)
     return _stand(scene, name, room, False) if name else 0.0
 
 

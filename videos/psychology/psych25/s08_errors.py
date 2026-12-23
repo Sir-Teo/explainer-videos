@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from videos.psychology.psych25.common import *  # noqa: F403
 
 
@@ -55,12 +56,14 @@ class Errors(VoiceoverScene):
             f"accurate, {ns} made them slower. <bookmark mark='d'/> Same people, same words, and the pattern flips "
             "with the instruction. Four numbers can't do that."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag), FadeIn(A), Create(zero), FadeIn(names), FadeIn(tags))
-            vo.wait_until("a")
-            self.play(FadeIn(rows[0]))
+            self.play(FadeIn(head), FadeIn(tag))
+            B.beside(self, vo, (-5.75, 5.75, -2.8, 2.7), ["ended with a puzzle", "the model gives errors"], [
+                ("puzzle ?", r"chapter five's puzzle"),
+                ("reject clock = seal clock", r"errors and correct answers: \ the same time", LOST)], "a")
+            self.play(FadeIn(A), Create(zero), FadeIn(names), FadeIn(tags))
             vo.wait_until("b")
             with self.wide():                                  # both columns of dots, with their axis
-                self.play(FadeIn(sp), FadeIn(rows[1]))
+                self.play(FadeIn(sp), FadeIn(rows[:2]))
                 vo.wait_until("c")
                 self.play(FadeIn(ac), FadeIn(rows[2]))
                 vo.wait_until("d")
@@ -78,13 +81,9 @@ class Errors(VoiceoverScene):
         be = VGroup(*[bars(A.ax, [k + 0.68], [v], LOST, 0.3) for k, v in enumerate(d["mean_error"])])
         cl = VGroup(*[label(c, font_size=18, color=GREY_A).next_to(A.ax.c2p(k + 0.5, 0), DOWN, buff=0.12)
                       for k, c in enumerate(cases)])
-        key = legend([(MODEL, r"correct"), (LOST, r"errors")], font_size=17).move_to(A.ax.c2p(3.0, 0.365))
+        key = legend([(MODEL, r"correct"), (LOST, r"errors")], font_size=17).next_to(A, DOWN, buff=0.35)
         mc, me = d["mean_correct"], d["mean_error"]
         assert abs(mc[0] - me[0]) < 0.012 and me[1] > mc[1] + 0.02 and me[2] < mc[2] - 0.015
-        pics = VGroup()
-        for k, (txt, c) in enumerate(((r"some trials weak: \ they wander long, \ and err", DRIFT),
-                                      (r"some starts near the wrong bound: \ quick slips", EVIDENCE))):
-            pics.add(wrapped_label(txt, 1.8, 17, c).next_to(A.ax.c2p(k + 1.5, 0), DOWN, buff=0.55))
         rows = rows_of([
             (r"Ratcliff, \ 1978: \ the drift itself varies from trial to trial \ (attention, \ the item): "
              r"\ errors come mostly from weak trials, \ which are slow", DRIFT),
@@ -111,9 +110,9 @@ class Errors(VoiceoverScene):
         ) as vo:
             self.play(FadeIn(head), FadeIn(tag), FadeIn(A), FadeIn(cl), FadeIn(key), FadeIn(bc[0]), FadeIn(be[0]))
             vo.wait_until("a")
-            self.play(FadeIn(bc[1]), FadeIn(be[1]), FadeIn(pics[0]), FadeIn(rows[0]))
+            self.play(FadeIn(bc[1]), FadeIn(be[1]), FadeIn(rows[0]))
             vo.wait_until("b")
-            self.play(FadeIn(bc[2]), FadeIn(be[2]), FadeIn(pics[1]), FadeIn(rows[1]))
+            self.play(FadeIn(bc[2]), FadeIn(be[2]), FadeIn(rows[1]))
             vo.wait_until("c")
             self.play(FadeIn(rows[2]))
             vo.wait_until("d")
