@@ -2,12 +2,14 @@
 
 :data:`OWN` and :data:`ANY` map what a chapter's title names to a picture that shows that thing; the first line that matches wins,
 and a series can read a word its own way (a computer's memory is a chip, a person's a brain).  A chapter whose
-words name nothing that can be drawn gets the film's own picture, the one on its thumbnail (``videos/release/<series>.txt``),
-which is always to the point.  ``python -m explainer.chapter_art stats9`` lists a film's.
+title names nothing that can be drawn, or only what another chapter of the film already shows, gets a picture its question
+names, or the first one its own scene draws, or else the film's own, the one on its thumbnail
+(``videos/release/<series>.txt``): :func:`plan`.  ``python -m explainer.chapter_art stats9`` lists a film's.
 """
 
 from __future__ import annotations
 
+import inspect
 import re
 import sys
 from functools import lru_cache
@@ -212,21 +214,96 @@ def _plain(s: str) -> str:
     return " ".join(s.split())
 
 
+def _named(film: str, text: str) -> list:
+    """The pictures the words of ``text`` name, the best first."""
+    return [v for rx, v in _words(series_of(film)) if rx.search(_plain(text))]
+
+
+TOO_PLAIN = set("reject check check_mark question arrow_right pic person people face two_docs text dot".split())
+
+
+def _exists(name: str) -> bool:
+    from . import thumbs
+    from .industry import draw as D
+
+    if name in thumbs.PICTURES:
+        return True
+    f = getattr(D, name, None)
+    return callable(f) and all(p.default is not p.empty for p in inspect.signature(f).parameters.values())
+
+
+def _drawn(source: str) -> list:
+    """The pictures a chapter's own scene draws, in the order it draws them: they are about what it says."""
+    out = []
+    for m in re.finditer(r'B\.pic\("(\w+)"|\bD\.([a-z]\w*)\(|pics=\[([^\]]*)\]|pic="(\w+)"', source):
+        if m[3] is not None:
+            out += re.findall(r'"(\w+)"', m[3])
+        else:
+            out.append(m[1] or m[4] or "D." + m[2])
+    return [n for n in dict.fromkeys(out) if n.removeprefix("D.") not in TOO_PLAIN and _exists(n.removeprefix("D."))]
+
+
+@lru_cache(None)
+def chapters(film: str) -> list:
+    """``[(title, question, source of its scene), ...]`` of a film, read from its scenes."""
+    import ast
+    from pathlib import Path
+
+    from .paths import video_dir
+
+    out = []
+    for f in sorted(Path(video_dir(film)).glob("s[0-9]*.py")):
+        text = f.read_text()
+        for c in ast.walk(ast.parse(text)):
+            if isinstance(c, ast.Call) and getattr(c.func, "attr", getattr(c.func, "id", "")) in ("chapter", "chapter_card", "card"):
+                said = [a.value for a in c.args if isinstance(a, ast.Constant) and isinstance(a.value, str)]
+                if said:
+                    out.append((_plain(said[0]), " ".join(said[1:2]), text))
+                    break
+    return out
+
+
+@lru_cache(None)
+def plan(film: str) -> dict:
+    """A picture for every chapter of a film, no two alike as far as there is a choice: what the title names, else what
+    its question names, else the first thing its own scene draws, else the film's picture."""
+    out, taken = {}, set()
+    kinds = {t: (_named(film, t)[:1], _named(film, q)[:2], _drawn(src)) for t, q, src in chapters(film)}
+    for t, (title, _, _) in kinds.items():      # a title's own word comes first, whatever the order of the chapters
+        if title and title[0].removeprefix("D.") not in taken:
+            out[t] = title[0]
+            taken.add(title[0].removeprefix("D."))
+    for t, (title, question, drawn) in kinds.items():
+        if t not in out:
+            free = [n for n in (*question, *drawn, own_picture(film)) if n.removeprefix("D.") not in taken]
+            out[t] = (free or title or question or drawn or [own_picture(film)])[0]
+            taken.add(out[t].removeprefix("D."))
+    return out
+
+
 def picture_for(film: str, title: str) -> str:
     """The name of the picture for a chapter of ``film``."""
-    series = series_of(film)
-    text = _plain(title)
-    return next((v for rx, v in _words(series) if rx.search(text)), None) or own_picture(film)
+    return plan(film).get(_plain(title)) or next(iter(_named(film, title)), None) or own_picture(film)
+
+
+BRIGHT = {"D.skyline": "towers", "D.world_map": "world", "D.wheat": "field"}       # those are backdrops, too dark or thin
+DARK = {"server_rack", "desk_phone", "cell_tower"}                                  # drawn lighter on a card
 
 
 def draw(name: str, h: float = 2.0):
     """The picture, ``h`` tall and no wider than half as much again."""
+    from manim import WHITE, interpolate_color
+
     from . import thumbs
     from .industry import draw as D
     from .storyboard import resize
 
+    name = BRIGHT.get(name, name)
     bare = name.removeprefix("D.")
     m = thumbs.PICTURES[bare]() if bare == name and bare in thumbs.PICTURES else getattr(D, bare)()
+    if bare in DARK:
+        for x in m.family_members_with_points():
+            x.set_fill(interpolate_color(x.get_fill_color(), WHITE, 0.4)).set_stroke(interpolate_color(x.get_stroke_color(), WHITE, 0.4))
     m.what = bare
     return resize(m, min(h / m.height, 1.5 * h / m.width))
 
@@ -250,7 +327,9 @@ def crown(card_text, film: str, title: str, number=1, low: float | None = None, 
         return None
     h, col = min(room, 2.3), hue(number)
     card_text[0].set_color(col)
-    return medal(picture_for(film, title), h, col).next_to(card_text, UP, buff=0.25)
+    m = medal(picture_for(film, title), h, col).next_to(card_text, UP, buff=0.25)
+    m.wide_shot = True      # the card is one picture: going in on its small words would cut the disc in half
+    return m
 
 
 def medal(name: str, h: float, colour: str):
@@ -278,19 +357,10 @@ def title_art(film: str, words, buff: float = 0.25, h: float = 2.2):
 
 
 def main(films) -> None:
-    """List the pictures of ``films``: read from the scenes, as the cards ask for them."""
-    import ast
-    from pathlib import Path
-
-    from .paths import video_dir
-
+    """List the pictures of ``films``."""
     for film in films:
-        for f in sorted(Path(video_dir(film)).glob("s*.py")):
-            for c in ast.walk(ast.parse(f.read_text())):
-                if isinstance(c, ast.Call) and getattr(c.func, "attr", getattr(c.func, "id", "")) in ("chapter", "chapter_card", "card"):
-                    said = [a.value for a in c.args if isinstance(a, ast.Constant) and isinstance(a.value, str)]
-                    if said:
-                        print(f"{film}  {picture_for(film, said[0]):18} {_plain(said[0])}")
+        for title, name in plan(film).items():
+            print(f"{film}  {name:18} {title}")
 
 
 if __name__ == "__main__":

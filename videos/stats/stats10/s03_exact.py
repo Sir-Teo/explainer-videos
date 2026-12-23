@@ -82,7 +82,7 @@ class Exact(StatsScene):
                 B.Panel(B.pair(B.pic("teacup"), D.scales(), h=2.6, w=3.6, buff=0.7), r"the design sets how much evidence is possible"),
                 B.Panel(B.bars([(20, r"20", r"6 cups", "#FF7A7A"), (70, r"70", r"8 cups", "#4CD98A"), (252, r"252", r"10 cups", "#B79CFF")], width=1.5, buff=1.6, size=48), r"odds against a perfect guess: one in\dots"),
                 B.Panel(B.pair(B.pic("face"), B.pic("teacup"), B.say_("?", "#4CD98A"), h=2.2, w=3.0, buff=0.6), r"what if she has real, imperfect skill?"),
-                B.Panel(B.bars([(11, r"11\%", r"70% right", "#B79CFF"), (25, r"25\%", r"80% right", "#FF9F43"), (50, r"50\%", r"90% right", "#48D6C8")], width=1.5, buff=1.6, size=48), r"her chance of a perfect score, 8 cups"),
+                B.Panel(B.bars([(11, r"11\%", r"70\% right", "#B79CFF"), (25, r"25\%", r"80\% right", "#FF9F43"), (50, r"50\%", r"90\% right", "#48D6C8")], width=1.5, buff=1.6, size=48), r"her chance of a perfect score, 8 cups"),
                 B.Panel(B.pair(B.pic("shield_check"), B.crossed(D.magnifier()), h=2.6, w=3.6, buff=0.7), r"it won't be fooled, but it often misses real skill"),
             ], tag=tag)
         self.clear_scene()

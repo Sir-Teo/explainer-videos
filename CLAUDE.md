@@ -56,7 +56,7 @@ Manim videos with local neural narration. See README.md for layout and build com
   `trolley` a supermarket's (`tram`), `basket` a fund's (`cart`), `tape` Turing's (`cassette`), `slices` a CPU's (`pie`).
 - Storyboard and recap pictures move like what they are (`explainer/alive.py`: `MOVES` maps a drawing's name to a small motion;
   people drawn large get eyes; charts and formulas hold still), chapter and title cards carry a picture
-  (`explainer/chapter_art.py`: words of the title -> picture, else the film's own thumbnail picture;
+  (`explainer/chapter_art.py`: no two alike as far as the title, the question or the chapter's own drawings give a choice;
   `python -m explainer.chapter_art stats9` lists a film's), and `explainer/accents.py` adds quiet music under the opening story, a
   note as each storyboard picture lands and a tune through the recap, never music under teaching (`--no-accents` leaves it
   out). The films in `alive.GRAVE` (mental illness, care) have none of the three; add a film there when its subject asks for it.
