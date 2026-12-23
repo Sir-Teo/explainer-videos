@@ -98,7 +98,7 @@ def test_it_goes_with_the_frame():
 
 
 def test_what_is_said_is_named_in_order_and_surnames_are_not():
-    assert waiting.named("econ5", "Miss Baker asked each household what the fish cost it in dollars.") == ["D.house", "fish", "coins_up"]
+    assert waiting.named("econ5", "Miss Baker asked each household what the fish cost it in dollars.") == ["D.house", "fish", "wallet"]
     assert waiting.named("psych25", "Jan Drugowitsch showed that it falls.") == []
     assert waiting.named("econ60", "An airline books more seats than it has.") == ["D.plane"]
 
@@ -107,3 +107,13 @@ def test_every_picture_named_exists():
     lines = [ln.rsplit(" = ", 1)[1].strip() for ln in waiting.THINGS.strip().splitlines()]
     assert [v for v in lines if not chapter_art._exists(v.removeprefix("D."))] == []
     assert not [v for v in lines if v.startswith("D.") and not hasattr(__import__("explainer.industry.draw", fromlist=["x"]), v[2:])]
+
+
+def test_no_graph_stands_in_a_graph():
+    """Coins piling up year by year, between a chart's own axes, would be read as its data."""
+    from explainer import thumbs
+    from explainer.industry import draw
+
+    for name in waiting.PLOTTED:
+        assert name in thumbs.PICTURES or hasattr(draw, name.removeprefix("D.")), name
+    assert not {v for _, v in waiting._things()} & waiting.PLOTTED

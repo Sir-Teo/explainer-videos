@@ -31,7 +31,7 @@ BIGGEST = 2.6
 THINGS = r"""
     squid\w*|axon|axons|neurons? = neuron
     dice|die is|six-sided = dice
-    coins?\b(?! word)|heads and tails|coin toss\w* = coins_up
+    coins?\b(?! word)|heads and tails|coin toss\w* = coin_pound
     lotter\w+|raffle|tickets? = D.ticket
     letters? (?:to|from|home)|envelopes?|mail|e-?mails? = envelope
     telephones?|phoned|phone calls? = D.phone
@@ -80,8 +80,8 @@ THINGS = r"""
     factor(?:y|ies)|workshops? = D.factory
     shops?|stores?|supermarkets? = D.shop
     banks?|bankers? = D.bank_building
-    dollars?|pounds? a|wages?|salar\w+|income|pay = coins_up
-    prices?|expensive|cheap\w* = D.price_tag
+    dollars?|pounds? a|wages?|salar\w+|income|pay = wallet
+    prices?|expensive|cheap\w* = D.cart
     tax(?:es|ed)?|congress|parliament|governments? = D.capitol
     votes?|voters?|elections?|ballots? = ballot
     court|courts|judges?|trial by|jury|juries = D.gavel
@@ -104,7 +104,7 @@ THINGS = r"""
     robots? = robot_head
     disks?|ssds? = disc
     processors?|cpus?|cache|caches|registers? = D.chip
-    stock market|shares? of stock|investors? = hockey
+    stock market|shares? of stock|investors? = D.certificate
     basketball|free throws? = basketball
     baseball|batters?|batting = baseball
     football\w*|penalty kicks? = D.soccer_ball
@@ -132,6 +132,12 @@ search treated treatment treat treats state states nation nations country countr
 demand supply practice predictor predictors predicted predicts judge judged judges judging develop developed development chance probability future table tables model models step steps change changes program programs
 line regression impossible weight weights rate rates efficient pitch match matching file files team teams review core source fail fails home play
 """.split())
+# drawings that are graphs or carry a number themselves: between real axes a viewer would take them for the data
+PLOTTED = set("""bars_cell bars_two bell bell_shift boxplot bump_dent bumps coins_up contour crash curves_race cycle_wave decay diff_in_diff dip
+double_descent ecdf edgeworth ellipse_cloud field_plots floor_line funnel growth_line heights hist hockey hues impulse intervals item_curves km_steps
+laffer likelihood logistic lorenz outage outcomes outlier payoff phillips plateau prospect random_walk rejection reversal river scatter scissors
+separator shock shrink skew spectrum spike spikes steps tangent trojan two_humps two_trends u_curve wave waves_match fifteen
+D.price_tag D.gauge D.nod D.spreadsheet D.scoreboard D.price_board""".split())
 NAMES = {"Gaussian", "Bayes", "Bayesian", "Markov", "Brownian", "Pavlov", "Newton", "Internet", "Web"}
 
 
@@ -217,7 +223,7 @@ def empty(scene, coming=()):
     """The box of the largest chart with nothing in it, if nothing else is drawn on the frame; else None."""
     axes, marks, words = charts(scene, coming)
     axes = [c for c in axes if c[1] - c[0] > 2.4 and c[3] - c[2] > 1.5]
-    if not axes or len(axes) > 2:
+    if not axes or len(axes) > 4:
         return None
     if any(_inside(m, c) for m in marks for c in axes):
         return None
@@ -280,10 +286,10 @@ def choose(scene, duration: float) -> str | None:
     if film is None:
         return None
     had = scene.__dict__.setdefault("_guests", [])
-    names = named(film, _coming_words(scene, duration))
+    names = [n for n in named(film, _coming_words(scene, duration)) if n not in PLOTTED]
     if getattr(scene, "_guest", None) is not None:
         return next((n for n in names if n not in had), None) if scene._guest[0].name not in names else None
-    return next((n for n in [*names, _chapters(scene, film)] if n not in had), None)
+    return next((n for n in [*names, _chapters(scene, film)] if n not in had and n not in PLOTTED), None)
 
 
 def show(scene, duration: float) -> float:
