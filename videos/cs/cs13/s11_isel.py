@@ -140,7 +140,7 @@ class ISel(WatchScene):
         tab = grid_table([r"block", r"IR", r"Pebble, \ virtual registers"], rows, widths=[1.6, 4.6, 4.2],
                          row_h=0.3, font_size=15, mono_cols=(0, 1, 2)).next_to(head, DOWN, buff=0.35)
         fuse = [k for k, r in enumerate(rows) if r[0] == "while1"][0]
-        hl = SurroundingRectangle(VGroup(*tab.cells[fuse + 1], *tab.cells[fuse + 2]), color=HEAD, buff=0.04)
+        hl = SurroundingRectangle(VGroup(*tab.cells[fuse + 1], *tab.cells[fuse + 2]), color=HEAD, buff=0.04).stretch(1.03, 0)
         notes = VGroup(
             label(r"compare and branch fused: \ \texttt{<} then \texttt{if} \ becomes one \texttt{bge}, \ "
                   r"condition inverted to fall into the loop", font_size=19, color=HEAD),

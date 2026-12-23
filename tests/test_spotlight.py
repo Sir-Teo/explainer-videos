@@ -87,3 +87,18 @@ def test_steps_of_a_drawing_stay_with_their_arrows():
     free, held = spotlight.loose([*steps, label, line], [(1.08, 1.92, 0.4, 0.6)])
     assert [m for m, _ in free] == ["a line said"] and len(held) == 3
     assert spotlight.loose([*steps, line], [])[1] == []
+
+
+def test_the_lines_of_a_quotation_are_one_paragraph():
+    from explainer.spotlight import quoted
+
+    lines = [("``if it were", "c", 21, 0), ("half as fast.''", "c", 21, 0), ("--- John Backus", "g", 18, 0)]
+    assert [t for t, *_ in quoted(lines)] == ["``if it were half as fast.''", "--- John Backus"]
+    assert quoted(lines[:1] + lines[2:]) == lines[:1] + lines[2:]       # never closed: left as it was
+
+
+def test_an_axis_may_leave_a_tick_unnamed():
+    from explainer.ai.viz import readable_axes
+
+    readable_axes([0, 1], [0, 1], x_length=4, y_length=3, xticks=[0, 1], yticks=[0, 0.5, 1],
+                  yfmt=lambda v: "" if v == 1 else f"{v}")

@@ -32,8 +32,8 @@ class Practice(VoiceoverScene):
         line = VMobject(color=GREY_B, stroke_width=2).set_points_as_corners([ax.c2p(i + 1, v) for i, v in enumerate(lv)])
         dots = VGroup(*[Dot(ax.c2p(i + 1, v), radius=0.1, color=MODEL if x else BAD) for i, (v, x) in enumerate(zip(lv, h))])
         thr = DashedLine(ax.c2p(0, d["threshold"]), ax.c2p(len(lv) + 1, d["threshold"]), color=THRESH, stroke_width=3)
-        tl = label(rf"the threshold: \ {d['threshold']:.0f} dB", font_size=26, color=THRESH).next_to(ax.c2p(len(lv) + 1, d["threshold"]),
-                                                                                                    UP, buff=0.08).shift(LEFT * 1.4)
+        tl = label(rf"the threshold: \ {d['threshold']:.0f} dB", font_size=26, color=THRESH).next_to(
+            ax.c2p(3.2, d["threshold"]), UP, buff=0.12, aligned_edge=LEFT)
         rows = rows_of([
             (r"press the button when you hear the tone", WHITE),
             (r"heard: \ 10 dB softer; \ not heard: \ 5 dB louder (green: heard, \ red: not)", WHITE),

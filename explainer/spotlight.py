@@ -188,10 +188,23 @@ def place(items, obstacles, near):
     return best
 
 
+def quoted(items):
+    """``items`` with the lines of one quotation joined, so that it breaks where the large words need it to."""
+    out, open_ = [], False
+    for t, *rest in items:
+        if open_:
+            out[-1] = (f"{out[-1][0]} {t}", *out[-1][1:])
+        else:
+            out.append((t, *rest))
+        open_ = out[-1][0].count("``") > out[-1][0].count("''")
+    return out if not open_ else list(items)
+
+
 def set_large(items, fs, room, wrapped, fill="#101820"):
     """The words set at about ``fs`` in ``room``: a bar in their colour, and the lines."""
     W = min(room[1] - room[0], 12.4) - 0.9
     H = room[3] - room[2] - 0.5
+    items = quoted(items)
     accent = next((c for _, c, _, _ in items if not _grey(c)), ManimColor(WHITE))
     while True:         # a dark ink was for the chip it stood on
         words = VGroup(*[wrapped(t, W, fs, WHITE if max(ManimColor(c).to_rgb()) < 0.3 else c) for t, c, _, _ in items]).arrange(DOWN, aligned_edge=LEFT, buff=0.18)

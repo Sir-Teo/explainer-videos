@@ -67,7 +67,7 @@ class Principle(StatsScene):
             label(r"turn the line: \ the total area changes", font_size=24, color=GREY_A),
             MathTex(rf"\text{{least squares: }} \hat b = {d['coef'][1]:.3f}", font_size=30, color=FIT),
             label(r"30 of the World's families \ (Part 5's Galton)", font_size=22, color=GREY_A),
-        ), 5.0, 0.36, [4.3, -0.6, 0])
+        ), 4.0, 0.36, [4.95, -0.6, 0])
         tag = simulated_tag(r"the World: \ families", corner=DR)
         with self.voiceover(
             "Here's the principle in one picture. <bookmark mark='a'/> Thirty of the World's families: across, the "

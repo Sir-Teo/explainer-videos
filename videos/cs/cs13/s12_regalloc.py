@@ -33,11 +33,11 @@ class RegAlloc(WatchScene):
                    ["  " + l for l in d["func"]["blocks"][0]["ins"]] +
                    [x for b in d["func"]["blocks"][1:] for x in [b["label"] + ":"] + ["  " + l for l in b["ins"]]],
                    size=12, color=CODE).to_edge(RIGHT, buff=0.35).shift(DOWN * 0.3)
-        g = demo_graph()
+        g = demo_graph(radius=2.4, at=LEFT * 2.9 + DOWN * 0.15)
         rule = VGroup(
             label(r"two values \textbf{interfere} if both are live at the same point", font_size=21, color=GREY_A),
             label(r"interfering values need different registers", font_size=21, color=GREY_A),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.12).next_to(head, DOWN, buff=0.3).to_edge(LEFT, buff=0.5)
+        ).arrange(DOWN, aligned_edge=LEFT, buff=0.08).next_to(head, DOWN, buff=0.12).to_edge(LEFT, buff=0.5)
         stats = label(rf"\texttt{{total}}, \ optimized, \ in SSA: \ {len(d['nodes'])} values, \ "
                       rf"{len(d['edges'])} interferences", font_size=20, color=YES).to_edge(DOWN, buff=0.3).to_edge(
             LEFT, buff=0.5)

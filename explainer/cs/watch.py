@@ -424,7 +424,7 @@ class WatchScene(Directed, VoiceoverScene, MovingCameraScene):
         card.restore()
         card.parked = None
         card.scale(min(width / card.width, 0.86 * f.height / card.height)).move_to(f.get_center() + UP * 0.1 * s)
-        veil = Rectangle(width=f.width * 1.6, height=f.height * 1.6, stroke_width=0, fill_color=BLACK,
+        veil = Rectangle(width=60, height=34, stroke_width=0, fill_color=BLACK,
                          fill_opacity=0.72).move_to(f)
         veil.set_fill(opacity=0)
         card.veil = veil

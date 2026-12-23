@@ -621,6 +621,9 @@ def quote_card(text: str, who: str, width: float = 9.0, font_size=28, color=None
     inner.move_to(card).shift(RIGHT * 0.25)
     mark.move_to(card.box.get_corner(UL) + RIGHT * 0.55 + DOWN * 0.42)
     inner.shift(RIGHT * 0.25)
+    over = inner.get_right()[0] - (card.box.get_right()[0] - 0.3)
+    if over > 0:        # a long line stops short of the card's edge
+        inner.scale((inner.width - over) / inner.width, about_point=inner.get_left())
     g = VGroup(card, inner, mark)
     g.card, g.quote, g.who = card, q, w
     return g

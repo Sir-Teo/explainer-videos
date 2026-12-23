@@ -40,7 +40,7 @@ class FitRoc(VoiceoverScene):
         l1 = curve(Zx.ax, z1, z1 + 1.5, ROCC, stroke_width=4)
         l2 = curve(Zx.ax, z2, z2 / 1.25 + 1.5 / 1.25, SIGNALC, stroke_width=4)
         lg = legend([(ROCC, r"equal spreads: \ slope 1"), (SIGNALC, r"signal 1.25 times wider: \ slope 0.8")],
-                    font_size=22).next_to(Zx, DOWN, buff=0.35)
+                    font_size=22).next_to(Zx, DOWN, buff=0.15)
         rows = rows_of([
             (r"take $z$ of both rates", WHITE),
             (r"slope $= 1/\sigma_s$: \ the noise's spread over the signal's", SIGNALC),

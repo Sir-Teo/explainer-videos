@@ -645,6 +645,8 @@ def readable_axes(x_range, y_range, x_length=6.0, y_length=3.6, xlabel="", ylabe
 def grow_type(below, beside, xname, yname, x_length, tick_size, name_size):
     """Set a chart's numbers and names as near :data:`TICK` and :data:`NAME` as they fit, never smaller than they are:
     numbers keep clear of each other, a name is no longer than its axis (or than it was), nothing leaves the frame."""
+    # a tick may carry no name: an empty label has no place to measure
+    below, beside = [[m for m in side if m.family_members_with_points()] for side in (below, beside)]
     k = max(1.0, TICK / tick_size)
     if len(below) > 1:
         row = sorted(below, key=lambda m: m.get_x())

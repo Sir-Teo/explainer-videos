@@ -71,7 +71,22 @@ def save_rows(part: int, rows: list[Row]) -> None:
     tmp.replace(path)
 
 
+def _compute_missing(upto: int) -> None:
+    """The rows of every part up to ``upto`` that keeps some and has not been computed on this machine: without them
+    the board on screen would lack rows its narration reads out."""
+    from explainer.ai.cache import Cache
+
+    for part in range(1, upto + 1):
+        code = REPO_ROOT / "videos" / "stats" / f"stats{part}" / "compute.py"
+        if code.exists() and not (REPO_ROOT / ".cache" / f"stats{part}" / "board.json").exists():
+            if "save_rows(" in code.read_text():
+                Cache(f"stats{part}").load("board")
+
+
 def load_all(upto: int | None = None) -> list[Row]:
+    """Every part's rows, in order (up to part ``upto``, whose missing ones are computed first)."""
+    if upto is not None:
+        _compute_missing(upto)
     rows = []
     for p in sorted((REPO_ROOT / ".cache").glob("stats*/board.json"),
                     key=lambda q: int(q.parent.name.removeprefix("stats"))):

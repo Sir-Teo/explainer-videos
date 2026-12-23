@@ -606,7 +606,22 @@ class Directed:
             return None
         from explainer.analysis import wrapped_label
         big = spotlight.set_large(items, *found, wrapped_label)
-        return None if big is None else (big, homes, gone, rest)
+        if big is None:
+            return None
+        if homes:       # a frame drawn round the words waits with them: an empty box says nothing
+            frames = [a for a in rest if self._is_frame_of(a, b)]
+            rest = [a for a in rest if a not in frames]
+            homes += [a.mobject for a in frames]
+        return big, homes, gone, rest
+
+    @staticmethod
+    def _is_frame_of(anim, b) -> bool:
+        """Whether ``anim`` draws nothing but a box close round ``b``."""
+        m = anim.mobject
+        if type(anim).__name__ not in ("Create", "FadeIn", "DrawBorderThenFill") or m is None or m.submobjects:
+            return False
+        c = box(m)
+        return c is not None and all(-0.02 <= d <= 0.6 for d in (b[0] - c[0], c[1] - b[1], b[2] - c[2], c[3] - b[3]))
 
     def _say_over(self, small, shot, move, gap, plain, kw) -> bool:
         """The last resort: a whole sentence that no shot can enlarge, on a frame with no room.  The picture dims for
