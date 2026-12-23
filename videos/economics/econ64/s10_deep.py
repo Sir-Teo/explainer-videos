@@ -85,11 +85,11 @@ class Deep(VoiceoverScene):
             f"mark='c'/> The learned rule is flat at alpha times beta, within {E_['max_err']:.5f} everywhere on "
             "the grid. The network found the closed form without being told it."
         ) as vo:
-            self.play(FadeIn(axl), FadeIn(axr), FadeIn(ex), FadeIn(tag))
+            self.play(FadeIn(axl), FadeIn(tag))
             vo.wait_until("a")
             self.play(Create(lc), run_time=2.0)
             vo.wait_until("b")
-            self.play(LaggedStart(*[Create(s_) for s_ in snaps], lag_ratio=0.5), run_time=3.0)
+            self.play(FadeIn(axr), FadeIn(ex), LaggedStart(*[Create(s_) for s_ in snaps], lag_ratio=0.5), run_time=3.0)
             vo.wait_until("c")
             self.play(FadeIn(cap))
         self.clear_scene()

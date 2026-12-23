@@ -209,12 +209,12 @@ class Video(WatchScene):
             "bandwidth, try each bitrate held over the next five segments, choosing the one that maximizes quality minus penalties for stalls and switches, "
             "take the first step, and plan again."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(top), FadeIn(bot), FadeIn(cap))
+            self.play(FadeIn(head), FadeIn(top), FadeIn(cap))
             vo.wait_until("a")
             self.play(Create(bw), FadeIn(bwl), run_time=2)
             self.play(FadeIn(notes[0]))
             vo.wait_until("b")
-            self.play(Create(zones), FadeIn(zl), FadeIn(notes[1]))
+            self.play(FadeIn(bot), Create(zones), FadeIn(zl), FadeIn(notes[1]))
             self.play(Create(r_buf), Create(b_buf), run_time=3)
             vo.wait_until("c")
             self.play(FadeIn(notes[2]), r_buf.animate.set_stroke(opacity=0.3), b_buf.animate.set_stroke(opacity=0.3))

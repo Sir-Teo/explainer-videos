@@ -128,11 +128,11 @@ class Discount(VoiceoverScene):
             "consistent: the plan you make today is the plan you'll still want tomorrow. With the others, today's "
             "self and tomorrow's disagree. Chapter eleven is about that disagreement."
         ) as vo:
-            self.play(FadeIn(ax), FadeIn(bx))
+            self.play(FadeIn(ax))
             vo.wait_until("a")
             self.play(LaggedStart(*[Create(c) for c in cv], lag_ratio=0.5), FadeIn(names), run_time=3)
             vo.wait_until("b")
-            self.play(LaggedStart(*[Create(r) for r in rv], lag_ratio=0.5), run_time=3)
+            self.play(FadeIn(bx), LaggedStart(*[Create(r) for r in rv], lag_ratio=0.5), run_time=3)
             vo.wait_until("c")
             self.play(FadeIn(msg))
         self.clear_scene()

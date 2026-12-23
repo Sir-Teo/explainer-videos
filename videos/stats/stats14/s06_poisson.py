@@ -55,13 +55,13 @@ class Poisson(StatsScene):
             "band, as the population pyramid narrows. <bookmark mark='d'/> A count means nothing until you know the exposure "
             "it came from: the number of people, or the person-years, or the miles driven."
         ) as vo:
-            self.play(FadeIn(A), FadeIn(B), FadeIn(tag))
+            self.play(FadeIn(A), FadeIn(tag))
             vo.wait_until("a")
             self.play(LaggedStart(*[GrowFromEdge(b_, DOWN) for b_ in b1], lag_ratio=0.06), FadeIn(rows[0]))
             vo.wait_until("b")
             self.play(FadeIn(rows[1]))
             vo.wait_until("c")
-            self.play(LaggedStart(*[GrowFromEdge(b_, DOWN) for b_ in b2], lag_ratio=0.06), FadeIn(rows[2]))
+            self.play(FadeIn(B), LaggedStart(*[GrowFromEdge(b_, DOWN) for b_ in b2], lag_ratio=0.06), FadeIn(rows[2]))
             vo.wait_until("d")
             self.play(FadeIn(rows[3]))
         self.clear_scene()

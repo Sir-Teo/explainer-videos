@@ -100,12 +100,12 @@ class Hook(VoiceoverScene):
             "you will build in this part. They are not the same, but at a glance they are hard to tell apart, and "
             "that resemblance changed macroeconomics."
         ) as vo:
-            self.play(FadeIn(top), FadeIn(bot), FadeIn(z1), FadeIn(z2), FadeIn(la), FadeIn(lb), FadeIn(unit),
+            self.play(FadeIn(top), FadeIn(z1), FadeIn(la), FadeIn(unit),
                       FadeIn(tag), run_time=0.8)
             vo.wait_until("a")
             self.play(Create(a), run_time=2.5)
             vo.wait_until("b")
-            self.play(Create(b), run_time=2.5)
+            self.play(FadeIn(bot), FadeIn(z2), FadeIn(lb), Create(b), run_time=2.5)
             vo.wait_until("c")
             self.play(FadeIn(ka), FadeIn(kb))
         self.clear_scene()

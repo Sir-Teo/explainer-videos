@@ -70,11 +70,11 @@ class Mood(VoiceoverScene):
             "That's the kind of target the programme wants, if it can be measured reliably, which is chapter six's "
             "question."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag), FadeIn(A), FadeIn(B), FadeIn(key))
+            self.play(FadeIn(head), FadeIn(tag), FadeIn(B), FadeIn(key))
             vo.wait_until("a")
             self.play(FadeIn(rows[0]), LaggedStart(*[Create(l) for l in rp], lag_ratio=0.05), run_time=2)
             vo.wait_until("b")
-            self.play(FadeIn(rows[1]), Create(cf), Create(cs), run_time=2)
+            self.play(FadeIn(A), FadeIn(rows[1]), Create(cf), Create(cs), run_time=2)
             for m, r in zip("cd", rows[2:]):
                 vo.wait_until(m)
                 self.play(FadeIn(r, shift=RIGHT * 0.15))

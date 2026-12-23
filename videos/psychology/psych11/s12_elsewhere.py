@@ -100,11 +100,11 @@ class Elsewhere(VoiceoverScene):
             "timing literature calls the scalar property, after John Gibbon's theory of 1977. It holds "
             "over seconds to minutes and fails for very short intervals."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(src), FadeIn(tag), FadeIn(A), FadeIn(B))
+            self.play(FadeIn(head), FadeIn(src), FadeIn(tag), FadeIn(A))
             vo.wait_until("a")
             self.play(LaggedStart(*[Create(b) for b in bells], lag_ratio=0.5), FadeIn(rows[0]), run_time=3.0)
             vo.wait_until("b")
-            self.play(LaggedStart(*[Create(b) for b in scaled], lag_ratio=0.3), FadeIn(rows[1]), FadeIn(rows[2]), run_time=3.0)
+            self.play(FadeIn(B), LaggedStart(*[Create(b) for b in scaled], lag_ratio=0.3), FadeIn(rows[1]), FadeIn(rows[2]), run_time=3.0)
         self.clear_scene()
 
     def money(self):

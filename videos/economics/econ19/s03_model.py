@@ -137,11 +137,11 @@ class Model(VoiceoverScene):
             "nothing that happens to technology or to death can raise living standards for good. Only fewer births "
             "could, which is why, in later editions, Malthus urged what he called moral restraint: marrying later."
         ) as vo:
-            self.play(FadeIn(top), FadeIn(bot), FadeIn(tag))
+            self.play(FadeIn(top), FadeIn(tag))
             vo.wait_until("a")
             self.play(FadeIn(marks[0]), Create(lines[0]))
             vo.wait_until("b")
-            self.play(Create(cy), Create(cL), run_time=6, rate_func=linear)
+            self.play(FadeIn(bot), Create(cy), Create(cL), run_time=6, rate_func=linear)
             vo.wait_until("c")
             self.play(FadeIn(marks[1]), Create(lines[1]))
             vo.wait_until("d")

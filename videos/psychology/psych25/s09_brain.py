@@ -98,13 +98,13 @@ class Brain(VoiceoverScene):
             "answer instead, they all converge on the same level just before it. <bookmark mark='d'/> The neurons' "
             "averages look remarkably like this. But an average can hide what single trials do."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag), FadeIn(A), FadeIn(B))
+            self.play(FadeIn(head), FadeIn(tag), FadeIn(A))
             vo.wait_until("a")
             self.play(FadeIn(rows[0]))
             vo.wait_until("b")
             self.play(Create(sc), FadeIn(key), FadeIn(rows[1]), run_time=2)
             vo.wait_until("c")
-            self.play(Create(rc), Create(bound), FadeIn(bl), FadeIn(rows[2]), run_time=2)
+            self.play(FadeIn(B), Create(rc), Create(bound), FadeIn(bl), FadeIn(rows[2]), run_time=2)
             vo.wait_until("d")
             self.play(FadeIn(rows[3]))
         self.clear_scene()

@@ -139,13 +139,13 @@ class Martingales(StatsScene):
             "but not independent: given the limit, they are independent coins with that probability of red. That is "
             "de Finetti's theorem from Part five, whose reverse-martingale proof chapter five outlines."
         ) as vo:
-            self.play(FadeIn(A), FadeIn(B), FadeIn(exact_tag(r"24 long paths; 2,000 terminal urns, 600 draws")))
+            self.play(FadeIn(A), FadeIn(exact_tag(r"24 long paths; 2,000 terminal urns, 600 draws")))
             vo.wait_until("a")
             self.play(FadeIn(side[0]))
             vo.wait_until("b")
             self.play(Create(paths), FadeIn(side[1]), run_time=3.0)
             vo.wait_until("c")
-            self.play(FadeIn(hb), Create(flat), FadeIn(side[2]), FadeIn(side[3]))
+            self.play(FadeIn(B), FadeIn(hb), Create(flat), FadeIn(side[2]), FadeIn(side[3]))
             vo.wait_until("d")
             self.play(FadeIn(side[4]))
         self.clear_scene()

@@ -79,11 +79,11 @@ class Bundling(VoiceoverScene):
             "1976 that bundling is another way of sorting buyers: it works through the shape of the whole "
             "distribution of tastes."
         ) as vo:
-            self.play(FadeIn(left), FadeIn(right), FadeIn(tag), FadeIn(notes[0]))
+            self.play(FadeIn(left), FadeIn(tag), FadeIn(notes[0]))
             vo.wait_until("a")
             self.play(FadeIn(dn), FadeIn(tl), FadeIn(side[0]), FadeIn(side[1]))
             vo.wait_until("b")
-            self.play(FadeIn(dp), FadeIn(tr), FadeIn(side[2]), FadeIn(side[3]))
+            self.play(FadeIn(right), FadeIn(dp), FadeIn(tr), FadeIn(side[2]), FadeIn(side[3]))
             vo.wait_until("c")
             self.play(FadeIn(notes[1]), FadeIn(notes[2]))
         self.clear_scene()

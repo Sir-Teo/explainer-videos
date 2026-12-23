@@ -142,13 +142,13 @@ class Change(LectureMixin, StatsScene):
         with self.voiceover(
             f"<bookmark mark='a'/> A real change: the Nile's annual flow at Aswan, a hundred years from 1871. <bookmark mark='b'/> Around 1899 the mean fell, from about {d['pre_mean']:.0f} to about {d['post_mean']:.0f}, in this historical series. The plot alone does not identify a cause. <bookmark mark='c'/> A CUSUM, standardized by the first twenty-eight years and tuned to a drop of one standard deviation, stays near zero, then climbs. <bookmark mark='d'/> It crosses its threshold of four in {d['alarm_year']}, two years after the change, and then keeps climbing: the series remains lower over the observed period. This retrospective analysis estimates the baseline from the first twenty-eight years; it is not an exact prospective calibration."
         ) as vo:
-            self.play(FadeIn(A), FadeIn(B), FadeIn(museum_tag(r"Cobb (1978); \ Durbin \& Koopman")))
+            self.play(FadeIn(A), FadeIn(museum_tag(r"Cobb (1978); \ Durbin \& Koopman")))
             vo.wait_until("a")
             self.play(Create(series), FadeIn(foot[0]), run_time=2.0)
             vo.wait_until("b")
             self.play(Create(pre), Create(post))
             vo.wait_until("c")
-            self.play(Create(hline), Create(cus), run_time=2.0)
+            self.play(FadeIn(B), Create(hline), Create(cus), run_time=2.0)
             vo.wait_until("d")
             self.play(FadeIn(alarm, scale=0.5), FadeIn(foot[1]))
         self.clear_scene()

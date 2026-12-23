@@ -83,13 +83,13 @@ class Scorecard(VoiceoverScene):
             "tested on every other task, because a change made for one task can break another. That's the price of "
             "one model."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag), FadeIn(A1), FadeIn(A2))
+            self.play(FadeIn(head), FadeIn(tag), FadeIn(A1))
             vo.wait_until("a")
             self.play(FadeIn(rows[0]), FadeIn(lines[0]), FadeIn(tags[0]))
             vo.wait_until("b")
             self.play(FadeIn(rows[1]), FadeIn(lines[1]), FadeIn(lines[2]), FadeIn(tags[1]), FadeIn(tags[2]))
             vo.wait_until("c")
-            self.play(FadeIn(rows[2]), FadeIn(sp))
+            self.play(FadeIn(A2), FadeIn(rows[2]), FadeIn(sp))
             vo.wait_until("d")
             self.play(FadeIn(rows[3]))
         self.clear_scene()

@@ -54,13 +54,13 @@ class Lexicon(VoiceoverScene):
             "effect is much larger. Looking a word up is a large part of reading it, and frequent words are found "
             "faster, as if the lexicon were sorted by use."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(ptag), FadeIn(A), FadeIn(B))
+            self.play(FadeIn(head), FadeIn(ptag), FadeIn(A))
             vo.wait_until("a")
             self.play(FadeIn(rows[0]))
             vo.wait_until("b")
             self.play(Create(f), FadeIn(rows[1]))
             vo.wait_until("c")
-            self.play(Create(L), FadeIn(rows[2]))
+            self.play(FadeIn(B), Create(L), FadeIn(rows[2]))
             vo.wait_until("d")
             self.play(FadeIn(rows[3]))
         self.clear_scene()

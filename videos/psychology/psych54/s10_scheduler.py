@@ -62,11 +62,11 @@ class Scheduler(VoiceoverScene):
             "shrink towards the end. <bookmark mark='e'/> What matters most is spacing at all. The schedule's shape "
             "matters less, and depends on the test date."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag), FadeIn(A), FadeIn(names), FadeIn(T))
+            self.play(FadeIn(head), FadeIn(tag), FadeIn(T))
             vo.wait_until("a")
             self.play(FadeIn(rows[0]), FadeIn(marks))
             vo.wait_until("b")
-            self.play(FadeIn(rows[1]), FadeIn(b[0]))
+            self.play(FadeIn(A), FadeIn(names), FadeIn(rows[1]), FadeIn(b[0]))
             vo.wait_until("c")
             self.play(FadeIn(rows[2]), FadeIn(b[1]), FadeIn(b[2]))
             vo.wait_until("d")
@@ -148,11 +148,11 @@ class Scheduler(VoiceoverScene):
             "days. <bookmark mark='e'/> A learner who'll be tested once wants the last. A nurse or a pilot, who may "
             "need the fact on any day, wants the second. The goal sets the schedule."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag), FadeIn(A), FadeIn(half), FadeIn(B), FadeIn(bl))
+            self.play(FadeIn(head), FadeIn(tag), FadeIn(A), FadeIn(half))
             vo.wait_until("a")
             self.play(FadeIn(rows[0]), *[Create(c) for c in cs], run_time=2.5)
             vo.wait_until("b")
-            self.play(FadeIn(rows[1]), FadeIn(b[0]))
+            self.play(FadeIn(B), FadeIn(bl), FadeIn(rows[1]), FadeIn(b[0]))
             vo.wait_until("c")
             self.play(FadeIn(rows[2]), FadeIn(b[1]), FadeIn(b[2]))
             vo.wait_until("d")

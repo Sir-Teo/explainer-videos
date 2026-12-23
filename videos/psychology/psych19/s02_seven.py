@@ -100,11 +100,11 @@ class Seven(VoiceoverScene):
             "unit of the limit is not the bit. Miller called it a chunk: any unit you already know, however much it "
             "contains. A letter, a word, a familiar phrase or a date can each be one chunk."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag), FadeIn(A), FadeIn(B))
+            self.play(FadeIn(head), FadeIn(tag), FadeIn(A))
             vo.wait_until("a")
             self.play(*[GrowFromEdge(b, DOWN) for b in bits_b], FadeIn(labs_a), FadeIn(rows[0]))
             vo.wait_until("b")
-            self.play(*[GrowFromEdge(b, DOWN) for b in item_b], FadeIn(labs_b), FadeIn(rows[1]))
+            self.play(FadeIn(B), *[GrowFromEdge(b, DOWN) for b in item_b], FadeIn(labs_b), FadeIn(rows[1]))
             vo.wait_until("c")
             self.play(FadeIn(rows[2]))
         self.clear_scene()

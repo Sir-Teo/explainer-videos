@@ -82,7 +82,7 @@ class Collateral(VoiceoverScene):
             "there is no price at which the farmers can keep any land on credit: the model breaks, as balance "
             "sheets do in a crisis."
         ) as vo:
-            self.play(FadeIn(ax), FadeIn(ax2), FadeIn(zero), FadeIn(zero2), FadeIn(tag))
+            self.play(FadeIn(ax), FadeIn(zero), FadeIn(tag))
             vo.wait_until("a")
             self.play(Create(ks), FadeIn(k1[0]), run_time=1.4)
             vo.wait_until("b")
@@ -90,7 +90,7 @@ class Collateral(VoiceoverScene):
             vo.wait_until("c")
             self.play(Indicate(kd, color=WHITE, scale_factor=1.0))
             vo.wait_until("d")
-            self.play(Create(qd), FadeIn(k2[0]), run_time=1.5)
+            self.play(FadeIn(ax2), FadeIn(zero2), Create(qd), FadeIn(k2[0]), run_time=1.5)
             vo.wait_until("e")
             self.play(Create(yd), Create(direct), FadeIn(k2[1]), run_time=1.5)
             vo.wait_until("f")

@@ -86,11 +86,11 @@ class Macropru(VoiceoverScene):
             "loans: the boom was outside the measure, as it was outside the rules. <bookmark mark='d'/> The tools "
             "exist. Knowing when to use them, and reaching the credit that moves outside banks, is the hard part."
         ) as vo:
-            self.play(FadeIn(ax), FadeIn(ax2), FadeIn(zero), FadeIn(tag))
+            self.play(FadeIn(ax), FadeIn(zero), FadeIn(tag))
             vo.wait_until("a")
             self.play(FadeIn(band_), FadeIn(k1[1]))
             vo.wait_until("b")
-            self.play(Create(lines["ESP"][0]), Create(lines["ESP"][1]), FadeIn(k1[0]), FadeIn(crisis), FadeIn(k2),
+            self.play(FadeIn(ax2), Create(lines["ESP"][0]), Create(lines["ESP"][1]), FadeIn(k1[0]), FadeIn(crisis), FadeIn(k2),
                       FadeIn(foot[0]), run_time=2.0)
             vo.wait_until("c")
             self.play(Create(lines["USA"][0]), Create(lines["USA"][1]), FadeIn(foot[1]), run_time=2.0)

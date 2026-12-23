@@ -77,7 +77,7 @@ class Bargaining(VoiceoverScene):
                    yfmt=lambda v: f"{v:.0f}", font_size=16)
         base_line = seg(ax, -0.6, 100 * base, 4.6, 100 * base, color=WORKER, width=2, dashed=True)
         base_l = label(rf"the Island: \ {pc(base)}", font_size=18, color=WORKER).next_to(
-            ax.ax.c2p(-0.6, 100 * base), UP, buff=0.1).shift(RIGHT * 1.0)
+            ax.ax.c2p(4.6, 100 * base), RIGHT, buff=0.12)
         bars, names, vals = VGroup(), VGroup(), VGroup()
         for k, (key, name, c) in enumerate(CASES):
             u = d["statics"][key]["steady"]["u"]

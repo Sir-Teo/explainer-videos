@@ -355,11 +355,11 @@ class Precision(VoiceoverScene):
             "exactly like a guess. A parameter in a descriptive model is not a process in the head. Part 48 makes "
             "this a general method: simulate from each model, fit the others, and see what can be told apart."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(A), FadeIn(B), FadeIn(ptag))
+            self.play(FadeIn(head), FadeIn(A), FadeIn(ptag))
             vo.wait_until("a")
             self.play(FadeIn(rows[0]), FadeIn(h))
             vo.wait_until("b")
-            self.play(Create(gc), FadeIn(rows[1]))
+            self.play(FadeIn(B), Create(gc), FadeIn(rows[1]))
             vo.wait_until("c")
             self.play(FadeIn(rows[2]))
             vo.wait_until("d")

@@ -114,13 +114,13 @@ class StrongLaw(StatsScene):
             f"variances sum to infinity, and the series wanders off. <bookmark mark='d'/> Kolmogorov's zero–one law promised "
             f"that each series converges almost surely or diverges almost surely; the three series tell us which."
         ) as vo:
-            self.play(FadeIn(A), FadeIn(B))
+            self.play(FadeIn(A))
             vo.wait_until("a")
             self.play(Create(p1), FadeIn(side[0]), run_time=2.5)
             vo.wait_until("b")
             self.play(FadeIn(side[1]))
             vo.wait_until("c")
-            self.play(Create(p4), FadeIn(side[2]), run_time=2.5)
+            self.play(FadeIn(B), Create(p4), FadeIn(side[2]), run_time=2.5)
             vo.wait_until("d")
             self.play(FadeIn(side[3]))
         self.clear_scene()
@@ -182,11 +182,11 @@ class StrongLaw(StatsScene):
             "for the Cauchy law, whose mean does not exist. The average of n Cauchy variables is again standard Cauchy, for "
             "every n, so the running means keep jumping, as the converse of the strong law guarantees."
         ) as vo:
-            self.play(FadeIn(A), FadeIn(B), FadeIn(mu), FadeIn(exact_tag(r"simulated: six paths of 20,000 draws each")))
+            self.play(FadeIn(A), FadeIn(mu), FadeIn(exact_tag(r"simulated: six paths of 20,000 draws each")))
             vo.wait_until("a")
             self.play(Create(pe), FadeIn(side[0]), run_time=2.5)
             vo.wait_until("b")
             self.play(FadeIn(sd), FadeIn(side[1]))
             vo.wait_until("c")
-            self.play(Create(pc), FadeIn(side[2]), run_time=2.5)
+            self.play(FadeIn(B), Create(pc), FadeIn(side[2]), run_time=2.5)
         self.clear_scene()

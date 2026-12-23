@@ -93,11 +93,11 @@ class Failure(StatsScene):
             "<bookmark mark='d'/> The bootstrap distribution is a few spikes; the real one has no spike at all. The bootstrap "
             "world doesn't resemble the real one, so the ordinary uncorrected bootstrap intervals can fail."
         ) as vo:
-            self.play(FadeIn(A), FadeIn(B), FadeIn(tag))
+            self.play(FadeIn(A), FadeIn(tag))
             vo.wait_until("a")
             self.play(FadeIn(ta), LaggedStart(*[GrowFromEdge(b_, DOWN) for b_ in hr], lag_ratio=0.02), Create(th), run_time=1.6)
             vo.wait_until("b")
-            self.play(FadeIn(tb), Create(mx), LaggedStart(*[Create(s_) for s_ in sp], lag_ratio=0.1), run_time=1.6)
+            self.play(FadeIn(B), FadeIn(tb), Create(mx), LaggedStart(*[Create(s_) for s_ in sp], lag_ratio=0.1), run_time=1.6)
             vo.wait_until("c")
             self.play(FadeIn(rows[0]), Indicate(sp[-1], color=OBS))
             vo.wait_until("d")

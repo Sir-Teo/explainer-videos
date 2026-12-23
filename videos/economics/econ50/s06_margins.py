@@ -63,7 +63,7 @@ class Margins(VoiceoverScene):
             "policy is for. <bookmark mark='e'/> And the Island is generous here: it lets the families who miss "
             "out be chosen at random. In fact they are poorer than average, so the real loss would be larger."
         ) as vo:
-            self.play(FadeIn(ax), FadeIn(bx), FadeIn(old), FadeIn(old_l), FadeIn(tag), FadeIn(names))
+            self.play(FadeIn(ax), FadeIn(old), FadeIn(old_l), FadeIn(tag), FadeIn(names[0]))
             vo.wait_until("a")
             self.play(FadeIn(side[0]))
             vo.wait_until("a2")
@@ -73,7 +73,7 @@ class Margins(VoiceoverScene):
             vo.wait_until("c")
             self.play(GrowFromEdge(pb[1][0], DOWN), FadeIn(pb[1][1]))
             vo.wait_until("d")
-            self.play(GrowFromEdge(cb[0][0], DOWN), FadeIn(cb[0][1]), GrowFromEdge(cb[1][0], DOWN), FadeIn(cb[1][1]),
+            self.play(FadeIn(bx), FadeIn(names[1]), GrowFromEdge(cb[0][0], DOWN), FadeIn(cb[0][1]), GrowFromEdge(cb[1][0], DOWN), FadeIn(cb[1][1]),
                       run_time=1.5)
             vo.wait_until("e")
             self.play(FadeIn(side[2], shift=UP * 0.1))

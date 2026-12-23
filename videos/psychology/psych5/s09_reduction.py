@@ -154,12 +154,12 @@ class Reduction(VoiceoverScene):
             "zero can signal a weak input with a low rate: its rate is a measure. A cell that jumps is "
             "better thought of as a resonator, tuned to a rhythm. Both kinds are in your head."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag), FadeIn(A), FadeIn(B))
+            self.play(FadeIn(head), FadeIn(tag), FadeIn(A))
             vo.wait_until("a")
             self.play(FadeIn(t1), Create(hh[0]), run_time=1.5)
             self.play(Create(jump), Create(hh[1]), run_time=3.0)
             vo.wait_until("b")
-            self.play(FadeIn(t2), Create(lif), run_time=3.0)
+            self.play(FadeIn(B), FadeIn(t2), Create(lif), run_time=3.0)
             vo.wait_until("c")
             self.play(FadeIn(end, shift=UP * 0.1))
         self.clear_scene()

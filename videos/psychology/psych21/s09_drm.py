@@ -100,12 +100,12 @@ class Drm(VoiceoverScene):
             f"knew it had been, people said they remembered it for {spct(r['exp2_lure_remember'])} of the lures "
             "they called old. A vivid memory of an event that never happened, in a few minutes, in the lab."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag), FadeIn(A), FadeIn(B), FadeIn(names), FadeIn(rows[0]))
+            self.play(FadeIn(head), FadeIn(tag), FadeIn(A), FadeIn(names[:2]), FadeIn(rows[0]))
             vo.wait_until("b")
             self.play(GrowFromEdge(ra[0], DOWN), GrowFromEdge(ra[1], DOWN), FadeIn(vals[0]), FadeIn(vals[1]),
                       FadeIn(rows[1]))
             vo.wait_until("c")
-            self.play(GrowFromEdge(rb[0], DOWN), GrowFromEdge(rb[1], DOWN), FadeIn(vals[2]), FadeIn(vals[3]),
+            self.play(FadeIn(B), FadeIn(names[2:]), GrowFromEdge(rb[0], DOWN), GrowFromEdge(rb[1], DOWN), FadeIn(vals[2]), FadeIn(vals[3]),
                       FadeIn(rows[2]))
             vo.wait_until("d")
             self.play(FadeIn(rows[3]))

@@ -15,8 +15,8 @@ class RM(VoiceoverScene):
     def littlewood(self):
         L = load("rm")["littlewood"]
         ys, sf, rev = np.array(L["ys"]), np.array(L["sf"]), np.array(L["revenue"])
-        ax = plane([0, 60], [0, 1.0], center=LEFT * 3.4 + UP * 0.9, x_length=5.4, y_length=2.6,
-                   xticks=[0, 10, 20, 30, 40, 50, 60], yticks=[0, 0.5, 1.0], xlabel=r"seats protected, \ $y$",
+        ax = plane([0, 60], [0, 1.0], center=LEFT * 3.4 + UP * 1.6, x_length=5.4, y_length=2.5,
+                   xticks=[0, 10, 20, 30, 40, 50, 60], yticks=[0, 0.5, 1.0], xlabel=r"",
                    ylabel=r"P(high-fare demand $> y$)", xfmt=lambda v: f"{v:.0f}", yfmt=lambda v: f"{v:.1f}",
                    font_size=13)
         cv = path(ax, ys[:61], sf[:61], BUS, 2.8, smooth=False)
@@ -24,8 +24,8 @@ class RM(VoiceoverScene):
         rlab = label(rf"$p_L / p_H = {L['p_lo']:.0f}/{L['p_hi']:.0f} = {L['ratio']:.3f}$", font_size=15,
                      color=LEIS).next_to(ax.ax.c2p(60, L["ratio"]), UP, buff=0.05).shift(LEFT * 1.0)
         ys_l = vline(ax, L["y_star"], 0, 1.0, E.ACCENT, 1.8)
-        bx = plane([0, 100], [11000, 22500], center=LEFT * 3.4 + DOWN * 2.3, x_length=5.4, y_length=2.4,
-                   xticks=[0, 20, 40, 60, 80, 100], yticks=[12000, 16000, 20000], xlabel=r"seats protected",
+        bx = plane([0, 100], [11000, 22500], center=LEFT * 3.4 + DOWN * 1.75, x_length=5.4, y_length=2.3,
+                   xticks=[0, 20, 40, 60, 80, 100], yticks=[12000, 16000, 20000], xlabel=r"seats protected, \ $y$",
                    ylabel=r"expected revenue", xfmt=lambda v: f"{v:.0f}",
                    yfmt=lambda v: f"{v:,.0f}".replace(",", "{,}"), font_size=13)
         rc = path(bx, ys, rev, OPT, 2.8, smooth=False)
@@ -46,7 +46,7 @@ class RM(VoiceoverScene):
         if side.width > 6.6:
             side.width = 6.6
             side.to_edge(RIGHT, buff=0.35)
-        tag = island_tag(r"the Island: \ Poisson demand, \ computed exactly", corner=DL, font_size=12)
+        tag = island_tag(r"the Island: \ Poisson demand, \ computed exactly", corner=DR, font_size=12)
         with self.voiceover(
             "The simplest version of the airline's problem has two fares. <bookmark mark='a'/> Leisure travellers "
             f"pay {L['p_lo']:.0f} dollars, book first, and there are more than enough of them to fill the plane. "

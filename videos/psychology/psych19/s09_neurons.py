@@ -155,11 +155,11 @@ class Neurons(VoiceoverScene):
             "the delay. <bookmark mark='d'/> Load several items into one such network and their bumps compete and "
             "interfere, which is one way a circuit could produce precision that falls as more is held."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag), FadeIn(A), FadeIn(B), FadeIn(ptag))
+            self.play(FadeIn(head), FadeIn(tag), FadeIn(A), FadeIn(ptag))
             vo.wait_until("a")
             self.play(LaggedStart(*[Create(p_) for p_ in paths], lag_ratio=0.15), FadeIn(rows[0]), run_time=3.0)
             vo.wait_until("b")
-            self.play(Create(v), Create(fit), FadeIn(fl), FadeIn(rows[1]))
+            self.play(FadeIn(B), Create(v), Create(fit), FadeIn(fl), FadeIn(rows[1]))
             vo.wait_until("c")
             self.play(FadeIn(rows[2]))
             vo.wait_until("d")

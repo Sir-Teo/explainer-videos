@@ -45,7 +45,7 @@ class Responses(VoiceoverScene):
             f"exactly. <bookmark mark='e'/> Investment takes the windfall: up {R['i'][0]:.1f} percent on impact. "
             "Every series moves together, and in the right order of size."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(left), FadeIn(right), FadeIn(z0), FadeIn(z1), FadeIn(tag), run_time=0.8)
+            self.play(FadeIn(head), FadeIn(left), FadeIn(z0), FadeIn(tag), run_time=0.8)
             vo.wait_until("a")
             self.play(Create(curves["z"]), FadeIn(names["z"]))
             vo.wait_until("b")
@@ -55,7 +55,7 @@ class Responses(VoiceoverScene):
             vo.wait_until("d")
             self.play(Create(curves["c"]), FadeIn(names["c"]))
             vo.wait_until("e")
-            self.play(Create(inv), FadeIn(inv_n))
+            self.play(FadeIn(right), FadeIn(z1), Create(inv), FadeIn(inv_n))
         self.clear_scene()
 
     def why(self):

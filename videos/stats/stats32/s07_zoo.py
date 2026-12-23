@@ -85,13 +85,13 @@ class Zoo(StatsScene):
             "association. It does not identify separate causal effects of near-duplicate predictors."
         ) as vo:
             self.add(seeded_tag())
-            self.play(FadeIn(A1), FadeIn(A2))
+            self.play(FadeIn(A1))
             vo.wait_until("a")
             self.play(FadeIn(foot[0]))
             vo.wait_until("b")
             self.play(Create(l1), FadeIn(foot[1]), run_time=2.5)
             vo.wait_until("c")
-            self.play(Create(l2), FadeIn(foot[2]), run_time=2.5)
+            self.play(FadeIn(A2), Create(l2), FadeIn(foot[2]), run_time=2.5)
         self.clear_scene()
 
     def group(self):

@@ -254,11 +254,11 @@ class MannWhitney(StatsScene):
             "be off in either direction: the rank version of the Behrens–Fisher problem from "
             "Part 10. Ranks free us from normality, not from thinking about what the null hypothesis says."
         ) as vo:
-            self.play(FadeIn(A), FadeIn(B), FadeIn(a1), FadeIn(a2), FadeIn(b1), FadeIn(b2))
+            self.play(FadeIn(A), FadeIn(a1), FadeIn(a2))
             vo.wait_until("a")
             self.play(FadeIn(ta), FadeIn(rows[0]))
             vo.wait_until("b")
             self.play(FadeIn(rows[1]))
             vo.wait_until("c")
-            self.play(FadeIn(tb), FadeIn(rows[2]))
+            self.play(FadeIn(B), FadeIn(b1), FadeIn(b2), FadeIn(tb), FadeIn(rows[2]))
         self.clear_scene()

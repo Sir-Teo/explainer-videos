@@ -183,12 +183,12 @@ class Clamp(VoiceoverScene):
             "sodium turning off, and potassium turning on, late. Everything else in this part follows from "
             "those three curves."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag), FadeIn(A1), FadeIn(A2))
+            self.play(FadeIn(head), FadeIn(tag), FadeIn(A1))
             vo.wait_until("a")
             self.play(FadeIn(cmd))
             self.play(Create(na[i0]), FadeIn(cap1), run_time=4.0, rate_func=linear)
             vo.wait_until("b")
-            self.play(Create(kk[i0]), FadeIn(cap2), run_time=4.0, rate_func=linear)
+            self.play(FadeIn(A2), Create(kk[i0]), FadeIn(cap2), run_time=4.0, rate_func=linear)
             vo.wait_until("c")
             self.play(LaggedStart(*[Create(c_) for i, c_ in enumerate(na) if i != i0], lag_ratio=0.3),
                       LaggedStart(*[Create(c_) for i, c_ in enumerate(kk) if i != i0], lag_ratio=0.3), run_time=4.0)

@@ -80,11 +80,11 @@ class ExamBayes(ExamMixin, StatsScene):
         with self.voiceover(
             f"<bookmark mark='a'/> The full posterior of tau piles up near zero but has a long tail: its median is {say(d['tau_median'], 1)}, and ninety percent of it lies below {say(d['tau_q90'], 1)}. There is substantial density near zero, although the continuous prior assigns zero probability to an exactly common effect. <bookmark mark='b'/> Averaging the shrinkage over that posterior, school A's twenty-eight becomes {say(d['theta'][0], 1)}. <bookmark mark='c'/> Shrinkage is towards a tau-dependent precision-weighted mean, not one fixed pooled target. For comparison, complete pooling gives {say(d['pooled'], 1)}, the noisier ones further, and the order is almost unchanged. <bookmark mark='d'/> It is the compromise of Parts twenty-five and twenty-six, between treating the schools as unrelated and treating them as identical, with the data choosing where to stand."
         ) as vo:
-            self.play(FadeIn(A), FadeIn(B), FadeIn(heads), FadeIn(museum_tag(r"Rubin (1981): \ the eight schools")))
+            self.play(FadeIn(A), FadeIn(museum_tag(r"Rubin (1981): \ the eight schools")))
             vo.wait_until("a")
             self.play(FadeIn(dc), FadeIn(side[0]))
             vo.wait_until("b")
-            self.play(FadeIn(lines[0]), FadeIn(side[1]))
+            self.play(FadeIn(B), FadeIn(heads), FadeIn(lines[0]), FadeIn(side[1]))
             vo.wait_until("c")
             self.play(LaggedStart(*[FadeIn(l) for l in lines[1:]], lag_ratio=0.2), FadeIn(side[2]))
             vo.wait_until("d")
