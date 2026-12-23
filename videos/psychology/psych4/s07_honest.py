@@ -135,6 +135,24 @@ class Honest(VoiceoverScene):
             self.play(FadeIn(steps[0], shift=UP * 0.15))
             vo.wait_until("d")
             self.play(FadeIn(steps[1], shift=UP * 0.15))
+            # sixteen ways the analysis could have gone, and the one that was run
+            rows_ = [[np.array([-6.2 + 1.15 * k, -0.3 + 4.0 * ((i + 0.5) / 2 ** k - 0.5), 0]) for i in range(2 ** k)]
+                     for k in range(5)]
+            walked = [0, 1, 2, 5, 11]
+            tree = VGroup(*[Line(rows_[k][i // 2], rows_[k + 1][i], color=GREY_C, stroke_width=2.5)
+                            for k in range(4) for i in range(2 ** (k + 1))])
+            ends = VGroup(*[Dot(p, radius=0.07, color=GREY_B) for p in rows_[4]])
+            path = VGroup(*[Line(rows_[k][walked[k]], rows_[k + 1][walked[k + 1]], color=P.ACCENT, stroke_width=6)
+                            for k in range(4)], Dot(rows_[4][11], radius=0.12, color=P.ACCENT))
+            vo.wait_until("have to try sixteen")
+            self.play(FadeOut(VGroup(wall, holes, target)), run_time=0.4)
+            self.play(LaggedStart(*[Create(e) for e in tree], lag_ratio=0.05), run_time=2.0)
+            self.play(FadeIn(ends), run_time=0.4)
+            vo.wait_until("You may run only one")
+            self.play(LaggedStart(*[Create(e) for e in path], lag_ratio=0.6), run_time=1.5)
+            vo.wait_until("then the other fifteen")
+            self.play(LaggedStart(*[Indicate(e, color=BAD, scale_factor=1.9) for k, e in enumerate(ends) if k != 11],
+                                  lag_ratio=0.12), run_time=2.5)
             vo.wait_until("e")
             self.play(FadeIn(steps[2], shift=UP * 0.15))
         self.clear_scene()

@@ -64,6 +64,14 @@ Manim videos with local neural narration. See README.md for layout and build com
   being said in it (`explainer/waiting.py`: `THINGS` maps what a narrator names to a drawing, `FAINT` lists words that say too
   little; the walk lists them as `guests`). It keeps out where another drawing is up, where words or guide lines leave no
   room, and in `alive.GRAVE`; there, use `B.meanwhile`. The walk reports a chart that is empty for ten seconds as `bare`.
+  The same is done for a page that holds one card or a line or two for 5 seconds or more; mark a group that is a drawing with
+  `.drawing = True` and nothing joins it. Pictures of your own there: `B.under(self, vo, card, marks, items, until)` in the room
+  under a card, `B.beside(self, vo, (left, right, bottom, top), marks, items, until)` in any empty part of the frame, each item
+  `("fund_jar > house", r"a few words", COLOUR)`, all gone at the mark `until`. A word that means something else in one series
+  goes in `SENSES`, a surname that is also a thing in `SURNAMES`, a picture that looks like a graph in `PLOTTED`, one that
+  passes judgement (a tick, a cross) in `JUDGES`.
+- Bars start at zero or at a level that means something; where an axis has to be zoomed, the values are dots or level marks, not bars.
+  A chart comes up with its first curve (or its panel with it), not before.
 - Card pages fill the frame: `point_cards(..., fill=5.5)` (a single row: 5.3) and Economics' `call_card`/`study_card(..., tall=4.4)` grow
   their type to the height given; leave it out where a chart or a second block shares the page.
 - Cards carry a picture too: `point_cards` takes a fourth element per card, `history_card(..., pic=)` and

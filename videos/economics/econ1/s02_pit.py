@@ -86,7 +86,10 @@ class Pit(VoiceoverScene):
             self.play(Indicate(seller, color=E.SUPPLY))
             self.play(FadeTransform(seller, backs_s[0].copy()))
             vo.wait_until("d")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in rules], lag_ratio=0.6), run_time=4)
+            said = ["The rules", "If someone accepts", "You may never pay", "Each person trades"]
+            for mark, r in zip(said, rules):
+                vo.wait_until(mark)
+                self.play(FadeIn(r, shift=RIGHT * 0.15))
             vo.wait_until("e")
             self.play(FadeIn(earn, shift=UP * 0.1))
             vo.wait_until("f")

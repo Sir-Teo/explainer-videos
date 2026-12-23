@@ -208,8 +208,11 @@ class Sequential(StatsScene):
             "outcome-driven looks are not automatically licensed. For five equal looks the O'Brien–Fleming-type "
             "function gives boundaries of four point eight eight down to two point oh three, close to the original."
         ) as vo:
-            self.play(FadeIn(A))
-            vo.wait_until("b")
+            B.beside(self, vo, (-5.75, 5.75, -2.9, 2.9), ["a", "Gordon Lan", "how much of the five"], [
+                ("person*4 calendar ?", r"a committee can't always meet on time"),
+                ("invoice lock", r"Lan and DeMets, \ 1983: \ decide in advance"),
+                ("pie:5 > pie:1 pie:1 pie:3", r"when each part of the 5\% may be spent")], "b")
+            self.play(FadeIn(A), run_time=0.5)
             self.play(Create(o), FadeIn(g[0]))
             vo.wait_until("c")
             self.play(Create(p), FadeIn(g[1]))

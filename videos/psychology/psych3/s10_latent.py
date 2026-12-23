@@ -78,7 +78,12 @@ class Latent(VoiceoverScene):
             vo.wait_until("b")
             self.play(FadeIn(l_title), FadeIn(cause), LaggedStart(*[GrowArrow(a) for a in l_arrows], lag_ratio=0.1),
                       run_time=2.5)
-            self.play(FadeIn(l_cap))
+            vo.wait_until("it produces all six")
+            self.play(LaggedStart(*[AnimationGroup(ShowPassingFlash(
+                Line(a.get_start(), a.get_end(), color=WHITE, stroke_width=7), time_width=0.6),
+                Indicate(it, color=CAUSE, scale_factor=1.08)) for a, it in zip(l_arrows, l_items)], lag_ratio=0.35), run_time=4.0)
+            vo.wait_until("On this story")
+            self.play(FadeIn(l_cap), Indicate(cause, color=CAUSE, scale_factor=1.15), run_time=1.5)
             vo.wait_until("c")
             self.play(Create(divider), FadeIn(r_title), FadeIn(r_items))
             self.play(LaggedStart(*[GrowArrow(a) for a in r_arrows[:6]], lag_ratio=0.5), run_time=9.0)
