@@ -36,18 +36,6 @@ class Outro(VoiceoverScene):
 
     def your_numbers(self):
         d = load("divorce")
-        head = heading(r"Your four numbers, \ checked")
-        rows = VGroup()
-        for n, q, ans, c in (
-                (r"1", r"lowest average offer in fifteen societies", r"26\%", CROWD),
-                (r"2", r"desire for a particular partner predicted from 100+ traits", r"none of it", PERSON),
-                (r"3", r"odds of survival with stronger relationships", r"1.5 times", GOOD),
-                (r"4", r"a divorce model's accuracy on new couples, \ in Psyche", pct(d["mean_loo"]), AUTH)):
-            rows.add(VGroup(label(n, font_size=30, color=c), wrapped_label(q, 6.8, 23, WHITE),
-                            label(ans, font_size=28, color=c)).arrange(RIGHT, buff=0.4))
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([0, 0.4, 0])
-        foot = wrapped_label(r"bargains are predictable in the aggregate; \ particular bonds are not", 12.0, 22,
-                             YOU).to_edge(DOWN, buff=0.8)
         with self.voiceover(
             "First, your four numbers. <bookmark mark='a'/> The lowest average offer in fifteen societies: twenty-"
             "six percent. Desire for a particular partner, predicted from over a hundred traits: none of it. The "
@@ -55,11 +43,11 @@ class Outro(VoiceoverScene):
             f"new couples, in Psyche: {spct(d['mean_loo'])}, worse than guessing. <bookmark mark='b'/> Bargains "
             "are predictable in the aggregate. Particular bonds are not."
         ) as vo:
-            self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in rows], lag_ratio=0.8), run_time=8.0)
-            vo.wait_until("b")
-            self.play(FadeIn(foot))
+            B.storyboard(self, vo, "ab", [
+                B.Panel(B.pair(B.say_(r"4", "#5AC8FA"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"your four numbers, checked"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"$26\%$", "#FF7A7A")), r"lowest offer", size=40), B.named(B.pair(B.say_(r"$0\%$", "#FF7A7A")), r"desire, predicted", size=40), B.named(B.pair(B.say_(r"$1.5\times$", "#FF7A7A")), r"survival odds", size=40), B.named(B.pair(B.say_(rf"{spct(d['mean_loo'])}", "#FF7A7A")), r"divorce model", size=40), buff=0.9), r"the four answers"),
+                B.Panel(B.pair(B.pic("crowd_dots"), B.pic("shield_check"), B.crossed(B.pic("heart")), h=2.2, w=3.0, buff=0.6), r"bargains are predictable; bonds are not"),
+            ])
         self.clear_scene()
 
     def recap(self):

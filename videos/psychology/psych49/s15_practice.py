@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych49.common import *  # noqa: F403
 
 
@@ -51,17 +54,6 @@ class Practice(VoiceoverScene):
         self.clear_scene()
 
     def audit(self):
-        head = heading(r"Auditing a claim about the brain")
-        rows = rows_of([
-            (r"1. \ \ was the pipeline fixed before the data, \ and how many paths were tried?", WHITE),
-            (r"2. \ \ is the test at the level of people, \ with a threshold that fits the noise?", SYMP),
-            (r"3. \ \ for a decoder: \ was every choice made inside the cross-validation loop, \ and could a confound "
-             r"carry the label?", MODEL),
-            (r"4. \ \ for a brain-behaviour claim: \ how many people, \ how reliable the measures, \ and was it tested "
-             r"in a held-out sample?", PERSON),
-            (r"5. \ \ for a device: \ accuracy against chance, \ bits per minute, \ in whom, \ and for how long?", AUTH),
-            (r"6. \ \ is the claim about what the method can show, \ or about what the person thinks?", YOU),
-        ], 12.4, 22, 0.36).move_to([0, -0.3, 0])
         with self.voiceover(
             "And here's a checklist for auditing any claim about the brain. <bookmark mark='a'/> Was the pipeline "
             "fixed before the data, and how many paths were tried? <bookmark mark='b'/> Is the test at the level of "
@@ -72,8 +64,13 @@ class Practice(VoiceoverScene):
             "long? <bookmark mark='f'/> And is the claim about what the method can show, or about what a person "
             "thinks?"
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcdef", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.pair(B.pic("clipboard"), B.pic("brain"), h=2.6, w=3.6, buff=0.7), r"auditing a claim about the brain"),
+                B.Panel(B.pair(B.pic("lock"), D.gear(), B.pic("two_paths"), h=2.2, w=3.0, buff=0.6), r"was the pipeline fixed first?"),
+                B.Panel(B.pair(B.people(5, "#4CD98A"), B.pic("bell"), h=2.6, w=3.6, buff=0.7), r"tested across people, against real noise?"),
+                B.Panel(B.pair(B.pic("robot_head"), B.pic("repeat"), B.pic("hollow_mask"), h=2.2, w=3.0, buff=0.6), r"every choice inside the loop? any confound?"),
+                B.Panel(B.pair(B.people(5, "#FF9F43"), B.pic("ruler"), B.pic("two_docs"), h=2.2, w=3.0, buff=0.6), r"how many, how reliable, held out?"),
+                B.Panel(B.pair(B.pic("target"), B.pic("clock"), D.person(2.4), h=2.2, w=3.0, buff=0.6), r"for a device: how accurate, for whom, how long?"),
+                B.Panel(B.pair(B.pic("brain"), B.say_(r"$\neq$", "#FF7AC6"), B.pic("speech"), B.say_("?", "#FF7AC6"), h=1.9, w=2.4), r"the method's claim, or a mind's?"),
+            ])
         self.clear_scene()

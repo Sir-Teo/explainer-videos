@@ -139,7 +139,7 @@ class Lightness(VoiceoverScene):
             B.storyboard(self, vo, "abcde", [
                 B.Panel(B.pair(B.pic("outage"), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"a good first model, not the whole story"),
                 B.Panel(B.pair(B.pic("two_paths"), B.pic("eye"), h=2.6, w=3.6, buff=0.7), r"a shadow, a stain, or a fold?"),
-                B.Panel(B.then(B.pair(B.table_(2.4, 1.6)), B.pair(B.pic("light_bulb"))), r"1977: change its depth, and it changes shade"),
+                B.Panel(B.then(B.pair(D.folder(2.2)), B.pair(B.pic("light_bulb"))), r"1977: change its depth, and it changes shade"),
                 B.Panel(B.pair(D.cylinder(1.4), B.say_(r"$\neq$", "#B79CFF"), D.slide(2.4), h=2.2, w=3.0, buff=0.6), r"same shading, curved or flat"),
                 B.Panel(B.pair(D.house(1.6), D.sun(1.0), B.pic("brain"), h=2.2, w=3.0, buff=0.6), r"the whole scene at once"),
                 B.Panel(B.pair(D.tshirt(1.8), B.say_(r"$\neq$", "#48D6C8"), D.tshirt(1.8), h=2.2, w=3.0, buff=0.6), r"the dress was the same problem, in colour"),

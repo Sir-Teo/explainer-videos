@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych49.common import *  # noqa: F403
 from explainer.chapter_art import title_art
 
@@ -24,15 +27,6 @@ class Hook(VoiceoverScene):
         self.part()
 
     def teams(self):
-        head = heading(r"Seventy teams, \ one dataset")
-        rows = rows_of([
-            (r"2020: \ one brain-imaging dataset, \ a gambling task in over a hundred people, \ given to seventy "
-             r"teams", WHITE),
-            (r"the same nine yes-or-no questions: \ does this region respond to gains? \ to losses?", PERSON),
-            (r"no two teams chose the same analysis pipeline", AUTH),
-            (r"for several questions, \ some teams said yes and others no, \ from the same data", AUTH),
-            (r"the variation came from the analysis, \ not from the brains", YOU),
-        ], 12.4, 23, 0.44).move_to([0, -0.4, 0])
         tag = published_tag(r"Botvinik-Nezer et al.\ (2020)")
         with self.voiceover(
             "In 2020, one brain-imaging dataset, from over a hundred people doing a gambling task, was given to "
@@ -41,10 +35,13 @@ class Hook(VoiceoverScene):
             "<bookmark mark='c'/> And for several of the questions, some teams said yes and others said no, from the "
             "same data. <bookmark mark='d'/> The variation came from the analysis, not from the brains."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag), FadeIn(rows[0]))
-            for m, r in zip("abcd", rows[1:]):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.then(B.pair(B.pic("brain"), B.say_(r"$\times 100$", "#5AC8FA")), B.named(B.pair(B.people(5, "#5AC8FA")), r"70 teams", size=40)), r"seventy teams, one dataset"),
+                B.Panel(B.row(B.say_(r"9", "#FF7A7A"), B.named(B.pair(B.say_("?", "#FF7A7A")), r"yes or no", size=40), buff=0.9), r"the same nine questions"),
+                B.Panel(B.pair(B.pic("two_paths"), D.gear(), D.gear(), h=2.2, w=3.0, buff=0.6), r"no two used the same pipeline"),
+                B.Panel(B.row(B.named(B.pair(B.pic("shield_check")), r"yes", size=40), B.say_(r"or", "#B79CFF"), B.named(B.pair(B.crossed(B.pic("brain"))), r"no", size=40), B.say_("?", "#B79CFF"), buff=0.9), r"same data, opposite answers"),
+                B.Panel(B.pair(B.crossed(B.pic("brain")), D.gear(), h=2.6, w=3.6, buff=0.7), r"the difference was the analysis, not the brains"),
+            ], tag=tag)
         self.clear_scene()
 
     def multiverse(self):
@@ -85,23 +82,19 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def question(self):
-        head = heading(r"Today: \ what must be true for a brain map to be evidence?")
-        rows = rows_of([
-            (r"the pipeline: \ preprocessing, \ the model at two levels, \ and thresholds", SYMP),
-            (r"patterns: \ decoding, \ geometry and encoding models", MODEL),
-            (r"connections, \ waves and populations of neurons", PERSON),
-            (r"reading out, \ and how many people a claim needs", GOOD),
-        ], 12.4, 27, 0.48).move_to([0, -0.2, 0])
         with self.voiceover(
             "So this part asks what must be true for a brain map to be evidence. <bookmark mark='a'/> The pipeline: "
             "preprocessing, the model at two levels, and thresholds. <bookmark mark='b'/> Patterns: decoding, "
             "geometry, and encoding models. <bookmark mark='c'/> Connections, waves, and populations of neurons. "
             "<bookmark mark='d'/> And reading the brain out, and how many people a claim needs."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("brain"), B.pic("world"), B.say_("?", "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"when is a brain map evidence?"),
+                B.Panel(B.pair(D.gear(), B.pic("steps"), h=2.6, w=3.6, buff=0.7), r"the pipeline"),
+                B.Panel(B.pair(B.pic("map_dots"), B.pic("lock"), h=2.6, w=3.6, buff=0.7), r"patterns, decoded"),
+                B.Panel(B.pair(B.pic("links"), B.pic("wave"), B.pic("neuron"), h=2.2, w=3.0, buff=0.6), r"connections, waves and populations"),
+                B.Panel(B.then(B.pair(B.pic("brain")), B.pair(B.pic("speech"), B.people(5, "#FF9F43"))), r"reading it out, and how many people it takes"),
+            ])
         self.clear_scene()
 
     def part(self):

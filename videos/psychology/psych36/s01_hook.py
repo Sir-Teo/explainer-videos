@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych36.common import *  # noqa: F403
 from explainer.chapter_art import title_art
 
@@ -125,14 +128,6 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def question(self):
-        head = heading(r"Today: \ how little does it take to make a group?")
-        rows = rows_of([
-            (r"how groups turn into us and them: \ identity, \ competition and categories", CROWD),
-            (r"how prejudice is measured: \ by asking, \ by reaction time, \ and by sending out identical "
-             r"applications", PERSON),
-            (r"what a bias score means for one person, \ and for a crowd", MODEL),
-            (r"and what changes behaviour, \ as opposed to scores", GOOD),
-        ], 12.4, 27, 0.48).move_to([0, -0.2, 0])
         with self.voiceover(
             "So this part asks how little it takes to make a group. <bookmark mark='a'/> It follows how groups "
             "turn into us and them: identity, competition and categories. <bookmark mark='b'/> It asks how "
@@ -141,10 +136,13 @@ class Hook(VoiceoverScene):
             "person, and for a crowd. <bookmark mark='d'/> And it asks what changes behaviour, as opposed to "
             "scores."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("two_crowds"), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"how little does it take to make a group?"),
+                B.Panel(B.pair(D.jersey(2.0), D.trophy(2.0), h=2.6, w=3.6, buff=0.7), r"us and them"),
+                B.Panel(B.pair(B.pic("speech"), B.pic("clock"), B.pic("envelope"), h=2.2, w=3.0, buff=0.6), r"ask, time, or send two identical letters"),
+                B.Panel(B.pair(B.say_(r"0.4", "#B79CFF"), D.person(2.4), B.people(5, "#B79CFF"), B.say_("?", "#B79CFF"), h=1.9, w=2.4), r"what a score means, for one and for many"),
+                B.Panel(B.pair(B.pic("lever"), B.pic("hand"), h=2.6, w=3.6, buff=0.7), r"and what changes behaviour, not scores"),
+            ])
         self.clear_scene()
 
     def part(self):

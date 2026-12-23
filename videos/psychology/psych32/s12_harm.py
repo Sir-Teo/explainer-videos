@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych32.common import *  # noqa: F403
 
 
@@ -59,18 +62,6 @@ class Harm(VoiceoverScene):
         self.clear_scene()
 
     def buck(self):
-        head = heading(r"\emph{Buck v. Bell}, \ 1927")
-        quote = wrapped_label(r"``Three generations of imbeciles are enough.''", 10.0, 36, HARM).move_to([0, 1.6, 0])
-        who = label(r"Justice Oliver Wendell Holmes, \ for the majority", font_size=22, color=GREY_A)
-        who.next_to(quote, DOWN, buff=0.25)
-        rows = rows_of([
-            (r"Virginia's 1924 law allowed the sterilization of people in state institutions judged "
-             r"``feeble-minded''; \ Carrie Buck was the test case", WHITE),
-            (r"the Supreme Court upheld it, \ eight votes to one", HARM),
-            (r"tens of thousands of Americans were sterilized under such laws; \ the Court has never expressly "
-             r"overruled the decision, \ though \emph{Skinner v. Oklahoma}, \ 1942, \ undercut it", G),
-            (r"a mental test was part of the evidence: \ a number, \ treated as a fact about a person's worth", YOU),
-        ], 12.4, 23, 0.38).move_to([0, -1.3, 0])
         with self.voiceover(
             "The worst use came in court. <bookmark mark='a'/> Virginia's 1924 law allowed the sterilization of "
             "people in state institutions who were judged feeble-minded. Carrie Buck was the test case. "
@@ -80,28 +71,16 @@ class Harm(VoiceoverScene):
             "though in 1942 Skinner versus Oklahoma undercut it. <bookmark mark='d'/> A mental test was part of the "
             "evidence: a number, treated as a fact about a person's worth."
         ) as vo:
-            self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(FadeIn(rows[0]))
-            vo.wait_until("b")
-            self.play(FadeIn(quote), FadeIn(who), FadeIn(rows[1]))
-            for m, r in zip("cd", rows[2:]):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.gavel(), D.scales(), h=2.6, w=3.6, buff=0.7), r"the worst use came in court"),
+                B.Panel(B.pair(B.say_(r"1924", "#FF7A7A"), D.capitol(2.6), h=2.6, w=3.6, buff=0.7), r"a Virginia law, and Carrie Buck"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"8", "#4CD98A")), r"to uphold", size=40), B.named(B.pair(B.say_(r"1", "#4CD98A")), r"against", size=40), buff=0.9), r"1927: the Supreme Court upheld it"),
+                B.Panel(B.pair(B.people(5, "#B79CFF"), B.people(5, "#B79CFF"), B.say_(r"10,000s", "#B79CFF"), h=2.2, w=3.0, buff=0.6), r"and tens of thousands followed"),
+                B.Panel(B.pair(B.pic("clipboard"), B.say_(r"$\neq$", "#FF9F43"), B.pic("heart"), h=2.2, w=3.0, buff=0.6), r"a number, taken for a person's worth"),
+            ])
         self.clear_scene()
 
     def burt(self):
-        head = heading(r"Burt's twins")
-        rows = rows_of([
-            (r"Cyril Burt reported IQ correlations for identical twins raised apart, \ in samples that grew over the "
-             r"years", WHITE),
-            (r"the correlation stayed 0.771 to three decimals while the sample size changed: \ Leon Kamin pointed "
-             r"out, \ in 1974, \ how unlikely that was", G),
-            (r"Leslie Hearnshaw, \ his official biographer, \ concluded in 1979 that Burt had fabricated data; \ "
-             r"defenders still dispute parts of the case", HARM),
-            (r"later twin studies of their own found high heritability: \ the scandal was about fraud, \ not about "
-             r"the answer", VERB),
-        ], 12.4, 24, 0.42).move_to([0, -0.3, 0])
         tag = historical_tag(r"Kamin (1974); \ Hearnshaw (1979)")
         with self.voiceover(
             "There's harm inside science too. <bookmark mark='a'/> Cyril Burt reported IQ correlations for "
@@ -112,24 +91,16 @@ class Harm(VoiceoverScene):
             "<bookmark mark='d'/> Later, independent twin studies found high heritability on their own data. The "
             "scandal was about fraud, not about the answer."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.person(2.2), D.person(2.2), B.pic("helix"), h=2.2, w=3.0, buff=0.6), r"harm inside science, too"),
+                B.Panel(B.pair(D.person(2.2), D.person(2.2), B.pic("growth_line"), h=2.2, w=3.0, buff=0.6), r"Burt's twins, in growing samples"),
+                B.Panel(B.pair(B.say_(r"0.771", "#4CD98A"), B.say_(r"$=$", "#4CD98A"), B.say_(r"0.771", "#4CD98A"), B.say_("?", "#4CD98A"), h=1.9, w=2.4), r"the same correlation, to three decimals"),
+                B.Panel(B.pair(D.magnifier(), B.crossed(B.pic("two_docs")), h=2.6, w=3.6, buff=0.7), r"1979: his biographer concluded fraud"),
+                B.Panel(B.pair(D.person(2.2), D.person(2.2), B.pic("shield_check"), h=2.2, w=3.0, buff=0.6), r"others found heritability on honest data"),
+            ], tag=tag)
         self.clear_scene()
 
     def gould(self):
-        head = heading(r"The critic, \ checked")
-        rows = rows_of([
-            (r"Stephen Jay Gould, \ 1981, \ \emph{The Mismeasure of Man}: \ a history of biased measurement, \ "
-             r"including Samuel Morton's nineteenth-century skulls, \ which Gould said Morton had mismeasured to fit "
-             r"his prejudices", WHITE),
-            (r"Jason Lewis and colleagues, \ 2011: \ remeasured about 300 of Morton's skulls without knowing their "
-             r"origin: \ Morton's measurements were mostly accurate, \ and showed no systematic bias", G),
-            (r"Gould's own analysis contained errors; \ his history of how the tests were used stands", VERB),
-            (r"the lesson runs both ways: \ bias can enter the critic's work as easily as the scientist's, \ and "
-             r"both are checked the same way: \ by measuring again", YOU),
-        ], 12.4, 23, 0.4).move_to([0, -0.3, 0])
         tag = published_tag(r"Gould (1981); \ Lewis et al.\ (2011)")
         with self.voiceover(
             "And the critics need checking too. <bookmark mark='a'/> In 1981 Stephen Jay Gould's The Mismeasure of "
@@ -141,8 +112,11 @@ class Harm(VoiceoverScene):
             "used stands. <bookmark mark='d'/> The lesson runs both ways. Bias can enter the critic's work as easily "
             "as the scientist's, and both are checked the same way: by measuring again."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.magnifier(), B.pic("speech"), h=2.6, w=3.6, buff=0.7), r"the critics need checking too"),
+                B.Panel(B.pair(D.book(1.8), B.say_(r"1981", "#FF7A7A"), h=2.6, w=3.6, buff=0.7), r"Gould: the skulls were mismeasured"),
+                B.Panel(B.pair(B.pic("ruler"), B.say_(r"300", "#4CD98A"), B.pic("shield_check"), h=2.2, w=3.0, buff=0.6), r"2011: remeasured blind, mostly accurate"),
+                B.Panel(B.pair(B.crossed(D.book(1.8)), D.gavel(), h=2.6, w=3.6, buff=0.7), r"his analysis erred; his history stands"),
+                B.Panel(B.pair(B.pic("ruler"), B.pic("repeat"), h=2.6, w=3.6, buff=0.7), r"check both sides the same way: measure again"),
+            ], tag=tag)
         self.clear_scene()

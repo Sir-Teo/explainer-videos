@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych36.common import *  # noqa: F403
 
 
@@ -17,17 +20,6 @@ class Asking(VoiceoverScene):
         self.clear_scene()
 
     def desirability(self):
-        head = heading(r"What people will say")
-        rows = rows_of([
-            (r"the oldest measure of prejudice is a questionnaire: \ agree or disagree with statements about a group",
-             WHITE),
-            (r"over the second half of the twentieth century, \ the share of Americans endorsing openly prejudiced "
-             r"statements fell steeply", GOOD),
-            (r"but answers depend on what it is acceptable to say: \ social desirability, \ Part 3's problem for "
-             r"self-report", AUTH),
-            (r"so did prejudice fall, \ or only what people will admit? \ two routes around the problem: \ ask so "
-             r"that nobody's answer is revealed, \ or stop asking", YOU),
-        ], 12.4, 22, 0.42).move_to([0, -0.3, 0])
         with self.voiceover(
             "The oldest measure of prejudice is a questionnaire: agree or disagree with statements about a group. "
             "<bookmark mark='a'/> Over the second half of the twentieth century, the share of Americans endorsing "
@@ -36,10 +28,12 @@ class Asking(VoiceoverScene):
             "<bookmark mark='c'/> So did prejudice fall, or only what people will admit? There are two routes "
             "around the problem. Ask in a way that reveals nobody's answer, or stop asking."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(rows[0]))
-            for m, r in zip("abc", rows[1:]):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.pair(B.pic("clipboard"), B.pic("speech"), h=2.6, w=3.6, buff=0.7), r"the oldest measure: ask"),
+                B.Panel(B.pair(B.pic("decay"), B.pic("clock"), h=2.6, w=3.6, buff=0.7), r"open prejudice fell steeply"),
+                B.Panel(B.pair(B.pic("speech"), B.pic("mask"), h=2.6, w=3.6, buff=0.7), r"but answers bend to what's acceptable"),
+                B.Panel(B.pair(B.crossed(B.pic("speech")), B.say_(r"or", "#B79CFF"), B.pic("lock"), B.say_("?", "#B79CFF"), h=1.9, w=2.4), r"hide each answer, or stop asking"),
+            ])
         self.clear_scene()
 
     def listexp(self):

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych49.common import *  # noqa: F403
 
 
@@ -58,15 +61,6 @@ class Thresholds(VoiceoverScene):
         self.clear_scene()
 
     def permutation(self):
-        head = heading(r"Permutation: \ let the data make the null")
-        steps = rows_of([
-            (r"1. \ \ with no effect, \ each person's contrast map is as likely to be flipped in sign as not", SYMP),
-            (r"2. \ \ so flip the signs of a random subset of people, \ and recompute the whole $t$ map", MODEL),
-            (r"3. \ \ record the largest $t$, \ or the largest cluster, \ anywhere in the brain", PERSON),
-            (r"4. \ \ do it thousands of times; \ the 95th percentile of those maxima is the threshold", GOOD),
-        ], 12.4, 22, 0.42).move_to([0, 0.4, 0])
-        foot = wrapped_label(r"no assumption about the shape of the noise's spatial correlation: \ the brain's own "
-                             r"noise sets the bar (Nichols and Holmes, \ 2002)", 12.0, 20, YOU).to_edge(DOWN, buff=0.7)
         with self.voiceover(
             "Permutation lets the data make its own null. <bookmark mark='a'/> If there's no effect, each person's "
             "contrast map is as likely to point up as down. <bookmark mark='b'/> So flip the signs of a random "
@@ -75,11 +69,13 @@ class Thresholds(VoiceoverScene):
             "ninety-fifth percentile of those maxima is the threshold. No assumption about how the noise is "
             "correlated in space is needed. The brain's own noise sets the bar."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcd", steps):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
-            self.play(FadeIn(foot))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("brain"), B.pic("dice"), h=2.6, w=3.6, buff=0.7), r"let the data make its own null"),
+                B.Panel(B.pair(B.say_("$+$", "#4CD98A"), B.say_(r"or", "#FF7A7A"), B.say_("$-$", "#FF7A7A"), B.say_("?", "#FF7A7A"), h=1.9, w=2.4), r"with no effect, each map could point either way"),
+                B.Panel(B.then(B.pair(B.pic("shuffle")), B.pair(B.pic("brain"))), r"so flip some at random, and recompute"),
+                B.Panel(B.pair(D.magnifier(), B.say_(r"$\max t$", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"keep the largest value anywhere"),
+                B.Panel(B.pair(B.pic("hist"), B.say_(r"$95\%$", "#FF9F43"), h=2.6, w=3.6, buff=0.7), r"thousands of times: that's the bar"),
+            ])
         self.clear_scene()
 
     def clusters(self):

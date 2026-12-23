@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych34.common import *  # noqa: F403
 
 
@@ -62,18 +65,6 @@ class Groups(VoiceoverScene):
         self.clear_scene()
 
     def groupthink(self):
-        head = heading(r"Groupthink, \ and its evidence")
-        rows = rows_of([
-            (r"Janis, \ 1972: \ case studies of American foreign-policy fiascos: \ a cohesive "
-             r"group, \ insulated, \ under a strong leader, \ seeks agreement and stops testing its plan", WHITE),
-            (r"the idea spread through business schools and government, \ and into everyday speech", CROWD),
-            (r"experiments rarely found its predicted pattern: \ reviews in 1998 called it weakly supported, \ and "
-             r"one called it virtually devoid of support after a quarter of a century", AUTH),
-            (r"Baron, \ 2005: \ the symptoms appear in many groups without Janis's conditions, \ so they are not "
-             r"explained by them", MODEL),
-            (r"what survives: \ groups often suppress dissent and share too little; \ the next two studies show "
-             r"both", YOU),
-        ], 12.4, 22, 0.34).move_to([0, -0.3, 0])
         tag = historical_tag(r"Janis (1972); \ Fuller \& Aldag (1998); \ Baron (2005)")
         with self.voiceover(
             "The most famous idea about groups came from history, not experiments. <bookmark mark='a'/> In 1972 "
@@ -87,10 +78,14 @@ class Groups(VoiceoverScene):
             "is narrower: groups often suppress dissent, and share too little of what they know. The next two "
             "studies show both."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(D.book(1.8), B.people(5, "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"an idea from history, not experiments"),
+                B.Panel(B.pair(B.pic("lock"), B.people(5, "#FF7A7A"), B.pic("megaphone"), B.crossed(D.magnifier()), h=1.9, w=2.4), r"1972: close, insulated, led, and not checking"),
+                B.Panel(B.pair(D.schoolhouse(), D.capitol(2.6), B.pic("speech"), h=2.2, w=3.0, buff=0.6), r"it spread everywhere"),
+                B.Panel(B.pair(D.flask(), B.crossed(B.pic("shield_check")), h=2.6, w=3.6, buff=0.7), r"but experiments rarely found it"),
+                B.Panel(B.pair(B.people(5, "#FF9F43"), B.say_(r"$\neq$", "#FF9F43"), B.pic("lock"), h=2.2, w=3.0, buff=0.6), r"the symptoms appear without the causes"),
+                B.Panel(B.pair(B.crossed(B.pic("speech")), B.crossed(B.pic("envelope")), h=2.6, w=3.6, buff=0.7), r"what survives: dissent and facts go unsaid"),
+            ], tag=tag)
         self.clear_scene()
 
     def minority(self):

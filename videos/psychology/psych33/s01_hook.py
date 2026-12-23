@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych33.common import *  # noqa: F403
 from explainer.chapter_art import title_art
 
@@ -55,15 +58,6 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def three_turns(self):
-        head = heading(r"Three turns in one story")
-        rows = rows_of([
-            (r"fifty years of factor analysis reduced the dictionary's words to five broad dimensions", YOU),
-            (r"in between, \ in 1968, \ Walter Mischel nearly ended the field: \ traits predicted any single act only "
-             r"weakly", LOST),
-            (r"the answer was a lesson in measurement: \ one act is a noisy sample, \ and many acts are not", GOOD),
-            (r"and now a trail of clicks can estimate the five traits, \ which raises new questions about what "
-             r"they are for", MODEL),
-        ], 12.4, 26, 0.45).move_to([0, -0.2, 0])
         tag = historical_tag(r"Mischel (1968)")
         with self.voiceover(
             "The story of personality psychology has three turns. <bookmark mark='a'/> Fifty years of factor "
@@ -73,29 +67,28 @@ class Hook(VoiceoverScene):
             "and many acts are not. <bookmark mark='d'/> And now a trail of clicks can estimate the five traits, "
             "which raises new questions about what they're for."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.book(1.8), B.named(B.pair(B.say_(r"3", "#5AC8FA")), r"turns", size=40), buff=0.9), r"one story, three turns"),
+                B.Panel(B.then(B.pair(D.bookshelf(2.4)), B.pair(B.say_(r"5", "#FF7A7A"))), r"fifty years: a dictionary becomes five words"),
+                B.Panel(B.pair(B.crossed(B.pic("big_five")), B.say_(r"1968", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"then one book nearly ended the field"),
+                B.Panel(B.pair(Dot(radius=0.22, color="#FF7A7A"), B.say_(r"$\neq$", "#B79CFF"), B.pic("crowd_dots"), h=2.2, w=3.0, buff=0.6), r"one act is noise; many acts are not"),
+                B.Panel(B.then(B.pair(D.phone(2.2)), B.pair(B.pic("big_five"), B.say_("?", "#FF9F43"))), r"and now your clicks give you away"),
+            ], tag=tag)
         self.clear_scene()
 
     def question(self):
-        head = heading(r"Today: \ is there a ``you'' that stays the same?")
-        rows = rows_of([
-            (r"across situations: \ at a party and at a funeral, \ at work and at home", SITUATION),
-            (r"across years: \ at twenty and at sixty", AGE),
-            (r"and if there is, \ what is it made of, \ what does it predict, \ and who gets to measure it?", YOU),
-        ], 12.4, 28, 0.5).move_to([0, -0.2, 0])
         with self.voiceover(
             "So this part asks whether there's a you that stays the same. <bookmark mark='a'/> Across situations: at "
             "a party and at a funeral, at work and at home. <bookmark mark='b'/> Across years: at twenty and at "
             "sixty. <bookmark mark='c'/> And if there is, what it's made of, what it predicts, and who gets to "
             "measure it."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abc", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.pair(B.pic("mask"), B.pic("face"), B.say_("?", "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"is there a you that stays the same?"),
+                B.Panel(B.pair(B.pic("balloon"), D.headstone(), D.briefcase(), D.house(1.6), h=1.9, w=2.4), r"at a party, a funeral, at work, at home"),
+                B.Panel(B.then(B.pair(B.say_(r"20", "#4CD98A")), B.pair(B.say_(r"60", "#4CD98A"))), r"at twenty, and at sixty"),
+                B.Panel(B.pair(B.pic("puzzle"), B.pic("crystal"), D.magnifier(), h=2.2, w=3.0, buff=0.6), r"what it's made of, predicts, and who measures it"),
+            ])
         self.clear_scene()
 
     def part(self):

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych34.common import *  # noqa: F403
 
 
@@ -58,18 +61,6 @@ class Prison(VoiceoverScene):
         self.clear_scene()
 
     def record(self):
-        head = heading(r"The record")
-        rows = rows_of([
-            (r"Thibault Le Texier, \ 2019, \ \emph{American Psychologist}: \ the study's archives and interviews with "
-             r"15 of the participants", WHITE),
-            (r"the guards were given precise instructions about how to treat the prisoners, \ and were not told that "
-             r"they were subjects too", AUTH),
-            (r"recordings he and others describe show the ``warden'', \ a member of the research team, \ pressing a "
-             r"reluctant guard to be tougher", AUTH),
-            (r"so it was not an experiment on what a role does by itself: \ it was a demonstration, \ staged by "
-             r"people who knew the result they wanted", CROWD),
-            (r"Zimbardo replied that the critics ignored the data; \ textbooks have slowly begun to change", GREY_A),
-        ], 12.4, 22, 0.36).move_to([0, -0.3, 0])
         tag = published_tag(r"Le Texier (2019)")
         with self.voiceover(
             "That isn't what the record shows. <bookmark mark='a'/> In 2019 Thibault Le Texier "
@@ -81,10 +72,14 @@ class Prison(VoiceoverScene):
             "staged by people who knew the result they wanted. <bookmark mark='e'/> Zimbardo replied that his "
             "critics ignored the data, and textbooks have only slowly begun to change."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("lock"), B.crossed(B.pic("two_docs")), h=2.6, w=3.6, buff=0.7), r"not what the record shows"),
+                B.Panel(B.row(D.magnifier(), D.film_roll(), B.named(B.pair(B.say_(r"15", "#FF7A7A")), r"interviews", size=40), buff=0.9), r"2019: into the archive"),
+                B.Panel(B.then(B.pair(B.pic("megaphone")), B.pair(D.person(2.4))), r"the guards were told how to behave"),
+                B.Panel(B.pair(D.microphone(2.0), B.pic("speech"), h=2.6, w=3.6, buff=0.7), r"on tape: a reluctant guard, pressed to be tougher"),
+                B.Panel(B.pair(B.pic("mask"), B.pic("lock"), h=2.6, w=3.6, buff=0.7), r"not an experiment, but a demonstration"),
+                B.Panel(B.pair(B.pic("speech"), D.book(1.8), B.pic("clock"), h=2.2, w=3.0, buff=0.6), r"he disputed it; textbooks change slowly"),
+            ], tag=tag)
         self.clear_scene()
 
     def bbc(self):

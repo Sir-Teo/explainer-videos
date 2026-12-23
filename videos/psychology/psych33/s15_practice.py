@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych33.common import *  # noqa: F403
 
 
@@ -20,16 +23,6 @@ class Practice(VoiceoverScene):
         self.clear_scene()
 
     def hiring(self):
-        head = heading(r"Personality at work")
-        rows = rows_of([
-            (r"Murray Barrick and Michael Mount, \ 1991: \ a meta-analysis of the five traits and job performance in "
-             r"five occupational groups, \ from professionals to police to sales", WHITE),
-            (r"conscientiousness was the one trait related to every criterion in every group", C_),
-            (r"with good composite measures they later put its validity at about .31: \ in the range of Part 32's "
-             r"corrected estimate for cognitive ability", YOU),
-            (r"and the two barely overlap, \ so together they predict better than either: \ Part 53 builds the "
-             r"selection system", GOOD),
-        ], 12.4, 24, 0.42).move_to([0, -0.3, 0])
         tag = published_tag(r"Barrick \& Mount (1991)")
         with self.voiceover(
             "Employers use personality tests too. <bookmark mark='a'/> In 1991 Murray Barrick and Michael Mount "
@@ -40,10 +33,13 @@ class Practice(VoiceoverScene):
             "<bookmark mark='d'/> And because the two measure different things, together they predict better than "
             "either alone. Part 53 builds the selection system."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.briefcase(), B.pic("clipboard"), h=2.6, w=3.6, buff=0.7), r"personality at work"),
+                B.Panel(B.pair(B.say_(r"1991", "#FF7A7A"), B.pic("two_docs"), B.people(5, "#FF7A7A"), h=2.2, w=3.0, buff=0.6), r"five traits, five kinds of job"),
+                B.Panel(B.row(B.pic("target"), B.named(B.pair(B.pic("shield_check")), r"conscientiousness", size=40), buff=0.9), r"one trait mattered in every one"),
+                B.Panel(B.bars([(0.31, r"0.31", r"conscientiousness", "#B79CFF"), (0.31, r"0.31", r"ability", "#FF9F43")], width=1.5, buff=1.6, size=48), r"about as useful as ability (part 32's range)"),
+                B.Panel(B.pair(B.pic("puzzle"), B.say_(r"$+$", "#FF9F43"), B.pic("brain"), h=2.2, w=3.0, buff=0.6), r"they measure different things, so use both"),
+            ], tag=tag)
         self.clear_scene()
 
     def faking(self):

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych49.common import *  # noqa: F403
 
 
@@ -103,18 +106,6 @@ class Samples(VoiceoverScene):
 
     def reliability(self):
         d = load("bwas")
-        head = heading(r"A noisy ruler shrinks every correlation")
-        eq = MathTex(r"r_{\text{observed}} = r_{\text{true}}\sqrt{\rho_{\text{brain}}\,\rho_{\text{behaviour}}}",
-                     font_size=40, color=MODEL).move_to([0, 1.7, 0])
-        rows = rows_of([
-            (r"Spearman's attenuation, \ from Part 3: \ the reliabilities of both measures cap the correlation", WHITE),
-            (r"Elliott and colleagues, \ 2020: \ across many studies, \ the test-retest reliability of common "
-             r"task-fMRI measures averaged about 0.4", AUTH),
-            (rf"a true correlation of 0.2, \ with a brain measure of reliability 0.4 and a behaviour of 0.8: \ observed "
-             rf"about {d['attenuated']:.2f}", PERSON),
-            (r"the remedies: \ longer scans per person, \ measures chosen for reliability, \ and samples of thousands",
-             GOOD),
-        ], 12.4, 22, 0.42).move_to([0, -1.1, 0])
         tag = published_tag(r"Elliott et al.\ (2020)")
         with self.voiceover(
             "Small samples are half the problem. The other half is the ruler. <bookmark mark='a'/> Spearman's "
@@ -125,25 +116,16 @@ class Samples(VoiceoverScene):
             "is observed at about zero point one one. <bookmark mark='d'/> The remedies are longer scans per person, "
             "measures chosen for their reliability, and samples of thousands."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag), FadeIn(eq))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("ruler"), B.pic("wave"), h=2.6, w=3.6, buff=0.7), r"half the problem is the ruler"),
+                B.Panel(MathTex(r"r_{\text{seen}} = r_{\text{true}} \sqrt{\rho_x \rho_y}", font_size=120, color="#5AC8FA"), r"noisy measures shrink every correlation"),
+                B.Panel(B.pair(B.pic("brain"), B.say_(r"0.4", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"2020: task scans, tested and retested"),
+                B.Panel(B.bars([(0.2, r"0.20", r"true", "#B79CFF"), (0.11, r"0.11", r"observed", "#FF9F43")], width=1.5, buff=1.6, size=48), r"so a real link looks half its size"),
+                B.Panel(B.pair(B.pic("clock"), B.pic("ruler"), B.say_(r"1000s", "#FF9F43"), h=2.2, w=3.0, buff=0.6), r"longer scans, better measures, more people"),
+            ], tag=tag)
         self.clear_scene()
 
     def chip(self):
-        head = heading(r"Could neuroscience understand a microprocessor?")
-        rows = rows_of([
-            (r"2017: \ Eric Jonas and Konrad Kording took a chip whose workings are fully known, \ running three "
-             r"classic video games, \ and studied it as neuroscientists study brains", WHITE),
-            (r"lesions: \ removing some transistors stopped one game but not the others, \ suggesting "
-             r"``game-specific'' transistors", AUTH),
-            (r"tuning curves, \ correlations between parts, \ and dimensionality reduction all produced plausible "
-             r"findings", AUTH),
-            (r"none revealed how the chip actually computes", PERSON),
-            (r"the lesson: \ methods must be tested on systems where the answer is known, \ which is what this "
-             r"part's synthetic brain is for", YOU),
-        ], 12.4, 22, 0.4).move_to([0, -0.3, 0])
         tag = published_tag(r"Jonas \& Kording (2017)")
         with self.voiceover(
             "One more test of the methods themselves. <bookmark mark='a'/> In 2017 Eric Jonas and Konrad Kording took "
@@ -155,8 +137,12 @@ class Samples(VoiceoverScene):
             "methods have to be tested on systems where the answer is known. That's what this part's synthetic brain "
             "is for."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(D.pcb(2.6), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"could we understand a microprocessor?"),
+                B.Panel(B.pair(D.pcb(2.4), D.controller(2.2), B.pic("brain"), h=2.2, w=3.0, buff=0.6), r"2017: a chip, studied as if it were a brain"),
+                B.Panel(B.then(B.pair(B.crossed(D.pcb(2.4))), B.pair(B.crossed(D.controller(2.2)))), r"break a transistor, and one game stops"),
+                B.Panel(B.pair(B.pic("bell"), B.pic("links"), B.pic("scatter"), h=2.2, w=3.0, buff=0.6), r"every method gave plausible findings"),
+                B.Panel(B.pair(B.crossed(B.pic("light_bulb")), D.pcb(2.4), h=2.6, w=3.6, buff=0.7), r"none showed how it computes"),
+                B.Panel(B.pair(D.flask(), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"so test methods where the answer is known"),
+            ], tag=tag)
         self.clear_scene()

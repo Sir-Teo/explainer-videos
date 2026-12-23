@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych34.common import *  # noqa: F403
 
 
@@ -141,22 +144,6 @@ class Bystanders(VoiceoverScene):
         self.clear_scene()
 
     def street(self):
-        head = heading(r"What cameras show")
-        big = VGroup(label(r"9 in 10", font_size=72, color=GOOD),
-                     label(r"of 219 filmed public conflicts: \ at least one bystander stepped in", font_size=20,
-                           color=GREY_A))
-        big.arrange(DOWN, buff=0.2).move_to([-3.4, 0.6, 0])
-        flags = label(r"the Netherlands, \ the UK, \ South Africa", font_size=18, color=CROWD).next_to(big, DOWN,
-                                                                                                    buff=0.4)
-        rows = rows_of([
-            (r"Fischer and colleagues, \ 2011: \ 105 effects, \ more than 7{,}700 people: \ the bystander effect is "
-             r"real, \ $g = -0.35$, \ and weaker when the emergency is dangerous", WHITE),
-            (r"Philpot, \ Liebst, \ Levine, \ Bernasco and Lindegaard, \ 2020: \ city-centre camera footage of "
-             r"real disputes in the Netherlands, \ the UK and South Africa", CROWD),
-            (r"in about nine in ten, \ someone intervened, \ usually several people; \ the more bystanders, \ the "
-             r"more likely help was", GOOD),
-            (r"each bystander may feel less responsible; \ but a crowd still means more people who might act", YOU),
-        ], 6.2, 20, 0.34).move_to([3.2, -0.3, 0])
         tag = published_tag(r"Fischer et al.\ (2011); \ Philpot et al.\ (2020)")
         with self.voiceover(
             "What does the wider record show? <bookmark mark='a'/> In 2011 Fischer and colleagues pooled a "
@@ -169,13 +156,11 @@ class Bystanders(VoiceoverScene):
             "bystander may feel less responsible. But a crowd still means more people who might act, just as the "
             "algebra said."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            vo.wait_until("a")
-            self.play(FadeIn(rows[0]))
-            vo.wait_until("b")
-            self.play(FadeIn(rows[1]), FadeIn(flags))
-            vo.wait_until("c")
-            self.play(FadeIn(big, shift=UP * 0.2), FadeIn(rows[2]))
-            vo.wait_until("d")
-            self.play(FadeIn(rows[3]))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.tv(2.4), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"what does the wider record show?"),
+                B.Panel(B.row(B.pic("forest"), B.named(B.pair(B.say_(r"105", "#FF7A7A")), r"effects", size=40), buff=0.9), r"2011: the effect is real, and moderate"),
+                B.Panel(B.row(D.skyline(3.4), D.tv(2.0), B.named(B.pair(B.say_(r"219", "#4CD98A")), r"real disputes", size=40), buff=0.9), r"2020: then someone checked the cameras"),
+                B.Panel(B.people(10, "#4CD98A", 1.1, cols=5, lit=range(9)), r"in nine of ten, somebody stepped in"),
+                B.Panel(B.then(B.pair(B.people(5, "#FF9F43"), B.people(5, "#FF9F43")), B.pair(B.pic("hand"))), r"a bigger crowd: less duty each, more help in all"),
+            ], tag=tag)
         self.clear_scene()

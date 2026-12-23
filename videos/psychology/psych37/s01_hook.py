@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych37.common import *  # noqa: F403
 from explainer.chapter_art import title_art
 
@@ -87,14 +90,6 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def question(self):
-        head = heading(r"Today: \ why cooperate with strangers?")
-        rows = rows_of([
-            (r"the games economists use as experiments, \ and what ``rational'' predicts in each", CROWD),
-            (r"why cooperation evolves, \ why it decays, \ and what punishment does", PERSON),
-            (r"the same games in fifteen small societies", MODEL),
-            (r"and the closest bargains of all: \ attraction, \ relationships, \ and how little can be predicted "
-             r"about a particular couple", GOOD),
-        ], 12.4, 27, 0.48).move_to([0, -0.2, 0])
         with self.voiceover(
             "So this part asks why people cooperate with strangers. <bookmark mark='a'/> It sets out the games "
             "economists use as experiments, and what rational play predicts in each. <bookmark mark='b'/> It asks "
@@ -102,10 +97,13 @@ class Hook(VoiceoverScene):
             "same games to fifteen small societies. <bookmark mark='d'/> And it turns to the closest bargains of "
             "all: attraction, relationships, and how little can be predicted about a particular couple."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("hand"), B.people(5, "#5AC8FA"), B.say_("?", "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"why cooperate with strangers?"),
+                B.Panel(B.pair(D.coin(1.0), B.pic("dice"), B.people(5, "#FF7A7A"), h=2.2, w=3.0, buff=0.6), r"games, and what a rational player would do"),
+                B.Panel(B.pair(B.pic("growth_line"), B.pic("decay"), D.gavel(), h=2.2, w=3.0, buff=0.6), r"why it evolves, decays, and is enforced"),
+                B.Panel(B.pair(B.pic("world"), B.say_(r"15", "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"the same games in fifteen societies"),
+                B.Panel(B.pair(B.pic("heart"), D.person(2.2), D.person(2.2), h=2.2, w=3.0, buff=0.6), r"and the closest bargain of all"),
+            ])
         self.clear_scene()
 
     def part(self):

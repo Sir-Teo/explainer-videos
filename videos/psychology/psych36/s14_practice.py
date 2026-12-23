@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych36.common import *  # noqa: F403
 
 
@@ -76,16 +79,6 @@ class Practice(VoiceoverScene):
         self.clear_scene()
 
     def algorithms(self):
-        head = heading(r"Auditing an algorithm")
-        rows = rows_of([
-            (r"a model trained on past decisions learns their patterns, \ biased ones included: \ chapter eleven's "
-             r"ladder, \ automated", WHITE),
-            (r"an algorithm can be audited like an employer: \ send it matched inputs that differ only in group, \ "
-             r"and compare the outputs", CROWD),
-            (r"unlike a person, \ it can be tested on millions of matched cases, \ and changed by changing a rule", GOOD),
-            (r"which definition of fairness to hold it to is a choice, \ and they conflict: \ the statistics series "
-             r"takes that up", YOU),
-        ], 12.4, 22, 0.44).move_to([0, -0.3, 0])
         with self.voiceover(
             "And the newest employer is software. <bookmark mark='a'/> A model trained on past decisions learns "
             "their patterns, biased ones included. It's chapter eleven's ladder, automated. "
@@ -95,8 +88,11 @@ class Practice(VoiceoverScene):
             "of fairness to hold it to is a choice, and the definitions conflict. The statistics series takes that "
             "up."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("robot_head"), D.briefcase(), h=2.6, w=3.6, buff=0.7), r"the newest employer is software"),
+                B.Panel(B.then(B.pair(B.pic("two_docs")), B.pair(B.pic("robot_head"))), r"it learns our past, bias included"),
+                B.Panel(B.then(B.pair(B.pic("envelope"), B.pic("envelope")), B.pair(B.pic("robot_head"))), r"but you can send it matched pairs"),
+                B.Panel(B.pair(B.say_(r"$10^6$", "#B79CFF"), D.gear(), B.pic("shield_check"), h=2.2, w=3.0, buff=0.6), r"millions of tests, and one rule to change"),
+                B.Panel(B.pair(D.scales(), B.say_("?", "#FF9F43"), h=2.6, w=3.6, buff=0.7), r"which fairness? They conflict"),
+            ])
         self.clear_scene()

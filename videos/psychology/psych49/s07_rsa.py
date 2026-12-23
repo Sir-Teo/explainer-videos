@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych49.common import *  # noqa: F403
 
 
@@ -18,16 +21,6 @@ class Rsa(VoiceoverScene):
         self.clear_scene()
 
     def idea(self):
-        head = heading(r"Compare distances, \ not voxels")
-        rows = rows_of([
-            (r"2008: \ Nikolaus Kriegeskorte, \ Marieke Mur and Peter Bandettini proposed representational similarity "
-             r"analysis", WHITE),
-            (r"for every pair of stimuli, \ how different are the region's patterns? \ the table of those distances "
-             r"is the representational dissimilarity matrix", MODEL),
-            (r"the same table can be made from a model, \ from behaviour (Part 22's similarity judgments), \ from "
-             r"a monkey's neurons, \ or from a network's layer", PERSON),
-            (r"compare the tables, \ and very different measurements meet: \ no voxel needs to match a neuron", GOOD),
-        ], 12.4, 22, 0.42).move_to([0, -0.3, 0])
         tag = published_tag(r"Kriegeskorte et al.\ (2008)")
         with self.voiceover(
             "Geometry asks a different question: not where, but what shape. <bookmark mark='a'/> In 2008 Nikolaus "
@@ -38,10 +31,13 @@ class Rsa(VoiceoverScene):
             "a layer of a neural network. <bookmark mark='d'/> Compare the tables, and very different measurements "
             "meet. No voxel has to be matched to a neuron."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("ruler"), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"not where, but what shape?"),
+                B.Panel(B.pair(B.say_(r"2008", "#FF7A7A"), B.pic("map_dots"), B.pic("ruler"), h=2.2, w=3.0, buff=0.6), r"compare distances between patterns"),
+                B.Panel(VGroup(*[Square(0.5, stroke_width=0, fill_opacity=1, color="#0B1014" if i == j else ("#5AC8FA" if (i < 3) == (j < 3) else "#FF9F43")) for i in range(6) for j in range(6)]).arrange_in_grid(6, 6, buff=0.05), r"one table: how different is every pair?"),
+                B.Panel(B.pair(B.pic("brain"), B.pic("robot_head"), B.pic("bear"), B.pic("speech"), h=1.9, w=2.4), r"the same table, from any source"),
+                B.Panel(B.pair(B.pic("two_docs"), B.say_(r"$\approx$", "#FF9F43"), B.pic("links"), h=2.2, w=3.0, buff=0.6), r"compare the tables, and they meet"),
+            ], tag=tag)
         self.clear_scene()
 
     def matrices(self):

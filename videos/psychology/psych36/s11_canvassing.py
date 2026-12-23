@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych36.common import *  # noqa: F403
 
 
@@ -18,17 +21,6 @@ class Canvassing(VoiceoverScene):
         self.clear_scene()
 
     def fake(self):
-        head = heading(r"A study too good to be true")
-        rows = rows_of([
-            (r"LaCour and Green, \ 2014, \ \emph{Science}: \ a single conversation at the door with a canvasser "
-             r"was reported to change attitudes to same-sex marriage, \ lastingly", WHITE),
-            (r"David Broockman and Joshua Kalla, \ then graduate students, \ tried to extend it, \ and could not "
-             r"reproduce how the survey had been run", CROWD),
-            (r"with Peter Aronow they found irregularities in the data; \ the survey firm said it had done no such "
-             r"work", AUTH),
-            (r"the co-author, \ Donald Green, \ asked for a retraction, \ and \emph{Science} retracted the paper in "
-             r"2015", PERSON),
-        ], 12.4, 22, 0.44).move_to([0, -0.3, 0])
         tag = historical_tag(r"LaCour \& Green (2014), \ retracted")
         with self.voiceover(
             "The last chapter on reducing prejudice is a story of fraud, and of what came after. "
@@ -39,10 +31,13 @@ class Canvassing(VoiceoverScene):
             "irregularities in the data, and the survey firm said it had done no such work. "
             "<bookmark mark='d'/> Green asked for a retraction, and Science retracted the paper in 2015."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("mask"), B.pic("two_docs"), h=2.6, w=3.6, buff=0.7), r"a study too good to be true"),
+                B.Panel(B.then(B.pair(B.pic("door"), B.pic("speech")), B.pair(B.pic("heart"))), r"2014: one talk at the door, a lasting change"),
+                B.Panel(B.pair(D.magnifier(), B.say_("?", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"two students couldn't repeat it"),
+                B.Panel(B.pair(B.crossed(B.pic("clipboard")), B.pic("outage"), h=2.6, w=3.6, buff=0.7), r"the survey firm: we never did it"),
+                B.Panel(B.pair(B.crossed(B.pic("two_docs")), D.gavel(), h=2.6, w=3.6, buff=0.7), r"2015: retracted"),
+            ], tag=tag)
         self.clear_scene()
 
     def real(self):

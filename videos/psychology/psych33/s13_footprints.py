@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych33.common import *  # noqa: F403
 
 
@@ -102,21 +105,6 @@ class Footprints(VoiceoverScene):
         self.clear_scene()
 
     def targeting(self):
-        head = heading(r"From measuring to persuading")
-        rows = rows_of([
-            (r"2018: \ a researcher's personality-quiz app, \ taken by about 270{,}000 people, \ had also collected "
-             r"their Facebook friends' data: \ up to 87 million people, \ by Facebook's estimate, \ ended up with the "
-             r"political consultancy Cambridge Analytica", WHITE),
-            (r"the story said elections had been swung by personality profiling; \ how much the data were used, \ and "
-             r"to what effect, \ was never shown", LOST),
-            (r"Sandra Matz, \ Michal Kosinski, \ Gideon Nave and David Stillwell, \ 2017: \ field experiments reaching "
-             r"over 3.5 million people: \ ads matched to extraversion or openness drew up to 40\% more clicks and up "
-             r"to 50\% more purchases", O_),
-            (r"Dean Eckles and colleagues replied: \ people were not randomly assigned to ads, \ and the platform's "
-             r"ad delivery alone could produce differences that size", A_),
-            (r"so: \ traits can be read from footprints; \ how much they move behaviour when used to target is "
-             r"contested", YOU),
-        ], 12.4, 21, 0.32).move_to([0, -0.3, 0])
         tag = published_tag(r"Matz et al.\ (2017); \ Eckles et al.\ (2018)")
         with self.voiceover(
             "Measuring led quickly to persuading. <bookmark mark='a'/> In 2018 it emerged that a researcher's "
@@ -132,8 +120,12 @@ class Footprints(VoiceoverScene):
             "differences of that size. <bookmark mark='e'/> So traits can be read from footprints. How much they "
             "move behaviour when used to target people is contested."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.then(B.pair(B.pic("ruler")), B.pair(B.pic("megaphone"))), r"from measuring to persuading"),
+                B.Panel(B.then(B.pair(D.phone(2.2), h=1.7, w=2.2), B.pair(B.pic("links"), h=1.7, w=2.2), B.row(B.people(5, "#FF7A7A"), B.named(B.pair(B.say_(r"87", "#FF7A7A")), r"million, at most", size=40))), r"2018: a quiz app that took the friends' data too"),
+                B.Panel(B.pair(D.capitol(2.6), B.say_("?", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"swung elections? never shown"),
+                B.Panel(B.row(D.web_page(2.6), B.bars([(1, r"1.0", r"unmatched", "#B79CFF"), (1.4, r"1.4", r"clicks", "#FF9F43"), (1.5, r"1.5", r"purchases", "#48D6C8")], width=1.5, buff=1.6, size=48), buff=0.9), r"2017: matched ads did better, up to"),
+                B.Panel(B.pair(B.crossed(B.pic("dice")), B.pic("robot_head"), h=2.6, w=3.6, buff=0.7), r"but nobody was assigned at random"),
+                B.Panel(B.pair(D.phone(2.2), B.pic("big_five"), B.pic("shield_check"), B.pic("megaphone"), B.say_("?", "#48D6C8"), h=1.9, w=2.4), r"readable: yes; movable: contested"),
+            ], tag=tag)
         self.clear_scene()

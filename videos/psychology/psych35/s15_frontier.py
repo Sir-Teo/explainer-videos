@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych35.common import *  # noqa: F403
 
 
@@ -92,16 +95,6 @@ class Frontier(VoiceoverScene):
         self.clear_scene()
 
     def open_questions(self):
-        head = heading(r"Open questions")
-        rows = rows_of([
-            (r"what survives of social priming when every study is large, \ preregistered and timed by machine?",
-             AUTH),
-            (r"is the correspondence bias an error, \ or a reasonable bet in a world where situations are hard "
-             r"to see?", CROWD),
-            (r"how much of the Dunning-Kruger graph is insight, \ and how much is noise?", PERSON),
-            (r"can inverse planning scale from mazes to the plans of real people over days?", MODEL),
-            (r"what would count as evidence that a machine models minds, \ rather than text about minds?", YOU),
-        ], 12.4, 24, 0.46).move_to([0, -0.2, 0])
         with self.voiceover(
             "So, open questions. <bookmark mark='a'/> What survives of social priming when every study is large, "
             "preregistered, and timed by machine? <bookmark mark='b'/> Is the correspondence bias an error, or a "
@@ -110,8 +103,12 @@ class Frontier(VoiceoverScene):
             "from mazes to the plans of real people over days? <bookmark mark='e'/> And what would count as evidence "
             "that a machine models minds, rather than text about minds?"
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.say_(r"5", "#5AC8FA"), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"open questions"),
+                B.Panel(B.pair(B.pic("repeat"), B.pic("clock"), B.say_("?", "#FF7A7A"), h=2.2, w=3.0, buff=0.6), r"what survives of priming?"),
+                B.Panel(B.pair(B.pic("explosion"), B.say_(r"or", "#4CD98A"), B.pic("dice"), B.say_("?", "#4CD98A"), h=1.9, w=2.4), r"an error, or a fair bet?"),
+                B.Panel(B.pair(B.pic("growth_line"), B.say_(r"or", "#B79CFF"), B.pic("wave"), B.say_("?", "#B79CFF"), h=1.9, w=2.4), r"the famous graph: insight, or noise?"),
+                B.Panel(B.then(B.pair(B.pic("maze")), B.pair(B.pic("calendar"), B.say_("?", "#FF9F43"))), r"from mazes to real plans?"),
+                B.Panel(B.pair(B.pic("robot_head"), B.pic("brain"), B.say_("?", "#48D6C8"), h=2.2, w=3.0, buff=0.6), r"does a machine model minds, or text?"),
+            ])
         self.clear_scene()

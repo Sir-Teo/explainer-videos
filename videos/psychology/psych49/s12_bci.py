@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych49.common import *  # noqa: F403
 
 
@@ -18,19 +21,6 @@ class Bci(VoiceoverScene):
         self.clear_scene()
 
     def history(self):
-        head = heading(r"From a cursor to sentences")
-        rows = rows_of([
-            (r"a brain-computer interface is a decoder run live: \ record, \ decode, \ act, \ and let the person see "
-             r"the result and adapt", WHITE),
-            (r"scalp EEG: \ spellers that flash letters and detect the brain's response to the one attended; \ slow, \ "
-             r"but non-invasive", SYMP),
-            (r"arrays of electrodes in motor cortex: \ people with paralysis moving cursors and robotic arms by "
-             r"intended movement", MODEL),
-            (r"recent work decodes attempted speech from the cortex of a person who cannot speak, \ into text, \ with "
-             r"a language model's help", PERSON),
-            (r"each step is the population vector's idea, \ grown up: \ many noisy channels, \ one intended movement",
-             GOOD),
-        ], 12.4, 22, 0.4).move_to([0, -0.3, 0])
         tag = published_tag(r"Willett et al.\ (2023)")
         with self.voiceover(
             "Decoding becomes a device when it runs live. <bookmark mark='a'/> A brain-computer interface records, "
@@ -42,10 +32,14 @@ class Bci(VoiceoverScene):
             "<bookmark mark='e'/> Each step is the population vector's idea, grown up: many noisy channels, one "
             "intended movement."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.then(B.pair(B.pic("brain")), B.pair(D.gear())), r"when decoding runs live"),
+                B.Panel(B.then(B.pair(B.pic("brain"), h=1.7, w=2.2), B.pair(B.pic("robot_head"), h=1.7, w=2.2), B.pair(B.pic("hand"), B.pic("repeat"), h=1.7, w=2.2)), r"record, decode, act, adapt"),
+                B.Panel(B.pair(B.row(*[B.say_(k, c) for k, c in zip("ABC", ("#5B6472", "#FFD166", "#5B6472"))], buff=0.6), B.pic("brain"), h=2.6, w=3.6, buff=0.7), r"spellers: slow, but no surgery"),
+                B.Panel(B.then(B.pair(B.pic("brain")), B.pair(D.robot_arm(2.4))), r"paralysed people moved a robot arm"),
+                B.Panel(B.then(B.pair(B.pic("brain")), B.pair(B.pic("speech"))), r"and now, attempted speech into text"),
+                B.Panel(B.pair(B.row(*[Arrow([0, 0, 0], [1.3 * np.cos(a), 1.3 * np.sin(a), 0], buff=0, color="#5AC8FA") for a in (0.2, 0.7, 1.1, -0.3)], buff=0.15), B.say_(r"$=$", "#48D6C8"), Arrow([0, 0, 0], [2.2, 1.2, 0], buff=0, color="#FFD166", stroke_width=12), h=2.2, w=3.0, buff=0.6), r"many noisy channels, one movement"),
+            ], tag=tag)
         self.clear_scene()
 
     def bits(self):
@@ -85,20 +79,6 @@ class Bci(VoiceoverScene):
         self.clear_scene()
 
     def limits(self):
-        head = heading(r"What is decoded, \ and what is not")
-        left = rows_of([
-            (r"decoded", GOOD),
-            (r"intended movements, \ including the movements of speech", WHITE),
-            (r"what a person attends to, \ among options the system offers", WHITE),
-            (r"coarse categories of what is seen or imagined, \ from a model trained on that person, \ with their "
-             r"cooperation", WHITE),
-        ], 5.8, 21, 0.32).move_to([-3.3, 0.0, 0])
-        right = rows_of([
-            (r"not decoded", AUTH),
-            (r"thoughts at large, \ unbidden, \ from a stranger", WHITE),
-            (r"anything from a model trained on someone else, \ without long calibration", WHITE),
-            (r"anything a person declines to give: \ a resisting participant defeats the decoders tested so far", WHITE),
-        ], 5.8, 21, 0.32).move_to([3.3, 0.0, 0])
         with self.voiceover(
             "So what can be read out? <bookmark mark='a'/> Intended movements, including the movements of speech. "
             "What a person attends to, among options the system offers. And coarse categories of what's seen or "
@@ -107,10 +87,9 @@ class Bci(VoiceoverScene):
             "calibration. And not what a person declines to give: so far, a resisting participant defeats the "
             "decoders. Claims beyond that deserve the audit of chapter fourteen."
         ) as vo:
-            self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(FadeIn(left))
-            vo.wait_until("b")
-            self.play(FadeIn(right))
-        self.wait(1.0)
+            B.storyboard(self, vo, "ab", [
+                B.Panel(B.then(B.pair(B.pic("brain")), B.pair(B.say_("?", "#5AC8FA"))), r"so what can be read out?"),
+                B.Panel(B.pair(B.pic("hand"), B.pic("speech"), B.pic("eye"), B.pic("shield_check"), h=1.9, w=2.4), r"intended moves, attention: with consent and training"),
+                B.Panel(B.pair(B.crossed(B.pic("brain")), B.crossed(D.person(2.4)), B.pic("lock"), h=2.2, w=3.0, buff=0.6), r"not thoughts at large, nor from a stranger"),
+            ])
         self.clear_scene()

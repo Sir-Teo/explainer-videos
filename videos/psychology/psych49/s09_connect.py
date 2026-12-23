@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych49.common import *  # noqa: F403
 
 
@@ -18,17 +21,6 @@ class Connect(VoiceoverScene):
         self.clear_scene()
 
     def rest(self):
-        head = heading(r"The brain at rest")
-        rows = rows_of([
-            (r"2001: \ Marcus Raichle and colleagues noticed regions whose activity fell during almost any "
-             r"goal-directed task: \ medial prefrontal and posterior cingulate cortex among them", WHITE),
-            (r"they called it a default mode of brain function", MODEL),
-            (r"2003: \ Michael Greicius and colleagues found the same regions' slow fluctuations correlated at rest, "
-             r"\ with no task at all", PERSON),
-            (r"thousands of resting scans later, \ cortex divides into a handful of large networks, \ reproducibly; \ "
-             r"the default network is one", GOOD),
-            (r"what it does (memory, \ imagining, \ thinking about oneself and others) is still argued", YOU),
-        ], 12.4, 22, 0.4).move_to([0, -0.3, 0])
         tag = published_tag(r"Raichle et al.\ (2001); \ Greicius et al.\ (2003)")
         with self.voiceover(
             "Some of the most reproducible findings come from people doing nothing. <bookmark mark='a'/> In 2001 "
@@ -40,10 +32,14 @@ class Connect(VoiceoverScene):
             "default network is one of them. <bookmark mark='e'/> What it does, memory, imagining, or thinking about "
             "oneself and others, is still argued."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(D.bed(2.6), B.pic("brain"), h=2.6, w=3.6, buff=0.7), r"doing nothing, and still informative"),
+                B.Panel(B.pair(B.pic("brain"), B.crossed(B.pic("dumbbell")), h=2.6, w=3.6, buff=0.7), r"2001: regions that quieten for any task"),
+                B.Panel(B.pair(B.pic("brain"), B.pic("wave"), h=2.6, w=3.6, buff=0.7), r"they called it the default mode"),
+                B.Panel(B.pair(B.pic("wave"), B.pic("links"), B.pic("wave"), h=2.2, w=3.0, buff=0.6), r"2003: at rest, they drift together"),
+                B.Panel(B.pair(B.pic("brain"), B.pic("hues"), B.pic("shield_check"), h=2.2, w=3.0, buff=0.6), r"a handful of networks, found again and again"),
+                B.Panel(B.pair(D.book(1.8), B.pic("light_bulb"), B.people(5, "#48D6C8"), B.say_("?", "#48D6C8"), h=1.9, w=2.4), r"memory, imagining, or ourselves?"),
+            ], tag=tag)
         self.clear_scene()
 
     def gsr(self):

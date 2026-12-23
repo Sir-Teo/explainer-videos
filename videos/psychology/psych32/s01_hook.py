@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+
 from explainer.chapter_art import title_art
 from explainer.industry import draw as D
 from videos.psychology.psych32.common import *  # noqa: F403
@@ -69,14 +71,6 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def third_fact(self):
-        head = heading(r"Within twenty years")
-        rows = rows_of([
-            (r"the mathematics is beautiful: \ a correlation matrix explained by a single column of numbers", G),
-            (r"the test predicts: \ school results, \ jobs and health, \ better than most measures psychology has", GOOD),
-            (r"and within twenty years, \ in the United States, \ test scores were being used to justify sterilizing "
-             r"people: \ in 1927 the Supreme Court upheld it, \ eight votes to one", HARM),
-            (r"all three facts are in this part", YOU),
-        ], 12.4, 26, 0.45).move_to([0, -0.2, 0])
         tag = historical_tag(r"\emph{Buck v. Bell} (1927)")
         with self.voiceover(
             "Three facts belong together in this part. <bookmark mark='a'/> The mathematics is beautiful: a whole "
@@ -86,20 +80,16 @@ class Hook(VoiceoverScene):
             "In 1927 the Supreme Court upheld it, eight votes to one. <bookmark mark='d'/> All three facts are true, "
             "and all three are in this part."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.say_(r"3", "#5AC8FA"), B.pic("two_docs"), h=2.6, w=3.6, buff=0.7), r"three facts that belong together"),
+                B.Panel(B.pair(VGroup(*[Square(0.5, stroke_width=0, fill_opacity=1, color="#5AC8FA") for _ in range(16)]).arrange_in_grid(4, 4, buff=0.06), B.say_(r"$=$", "#FF7A7A"), VGroup(*[Square(0.5, stroke_width=0, fill_opacity=1, color="#FF9F43") for _ in range(4)]).arrange(DOWN, buff=0.06), h=2.2, w=3.0, buff=0.6), r"one: the mathematics is beautiful"),
+                B.Panel(B.then(B.pair(B.pic("clipboard"), h=1.7, w=2.2), B.pair(D.schoolhouse(), D.briefcase(), B.pic("heart"), h=1.7, w=2.2)), r"two: the test predicts"),
+                B.Panel(B.then(B.pair(B.pic("clipboard")), B.row(D.gavel(), B.named(B.pair(B.say_(r"8", "#B79CFF")), r"votes to 1", size=40))), r"three: it was used to justify sterilization"),
+                B.Panel(B.pair(D.scales(), B.pic("two_docs"), h=2.6, w=3.6, buff=0.7), r"all three are true"),
+            ], tag=tag)
         self.clear_scene()
 
     def question(self):
-        head = heading(r"Today: \ is there one thing that ``intelligence'' measures?")
-        rows = rows_of([
-            (r"the positive manifold, \ in Spearman's table and in a real test battery, \ recomputed", G),
-            (r"factor analysis derived, \ one factor or many, \ and three worlds that make the same correlations", MODEL),
-            (r"the IQ scale, \ what it predicts, \ what it rests on, \ and how scores change", VERB),
-            (r"group differences, \ the history of harm, \ and other ``intelligences''", HARM),
-        ], 12.4, 27, 0.42).move_to([0, -0.3, 0])
         with self.voiceover(
             "So this part asks whether there is one thing that the word intelligence measures. "
             "<bookmark mark='a'/> We'll start with the positive manifold, in Spearman's own table and in a real test "
@@ -109,10 +99,13 @@ class Hook(VoiceoverScene):
             "change. <bookmark mark='d'/> And then group differences, handled with care, the history of harm, and "
             "the other intelligences people have proposed."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("clipboard"), B.pic("brain"), B.say_("?", "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"is there one thing it measures?"),
+                B.Panel(B.pair(B.pic("links"), B.say_(r"$+$", "#FF7A7A"), h=2.6, w=3.6, buff=0.7), r"scores that all rise together"),
+                B.Panel(B.pair(B.say_(r"$g$", "#4CD98A"), B.say_(r"or", "#4CD98A"), B.pic("tiles"), B.say_("?", "#4CD98A"), h=1.9, w=2.4), r"one factor, or many, or neither?"),
+                B.Panel(B.pair(B.pic("bell"), B.pic("crystal"), h=2.6, w=3.6, buff=0.7), r"the scale, and what it predicts"),
+                B.Panel(B.pair(B.people(5, "#FF9F43"), D.gavel(), B.pic("light_bulb"), h=2.2, w=3.0, buff=0.6), r"groups, harm, and other intelligences"),
+            ])
         self.clear_scene()
 
     def part(self):

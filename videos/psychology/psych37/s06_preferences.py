@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych37.common import *  # noqa: F403
 
 
@@ -18,17 +21,6 @@ class Preferences(VoiceoverScene):
         self.clear_scene()
 
     def utility(self):
-        head = heading(r"Inequity aversion")
-        eq = MathTex(r"U_i = x_i - \alpha \max(x_j - x_i,\, 0) - \beta \max(x_i - x_j,\, 0)", font_size=40)
-        eq.move_to([0, 1.6, 0])
-        rows = rows_of([
-            (r"Fehr and Schmidt, \ 1999: \ people care about their own payoff $x_i$, \ and dislike inequality", WHITE),
-            (r"$\alpha$: \ how much a person minds earning less than the other", AUTH),
-            (r"$\beta$: \ how much they mind earning more", CROWD),
-            (r"a responder offered a share $s$ of a pie of 1 accepts when $s - \alpha(1 - 2s) \ge 0$: \ that is, \ "
-             r"when $s \ge \alpha / (1 + 2\alpha)$", MODEL),
-            (r"with $\alpha = 1$, \ any offer below a third is rejected, \ out of pure arithmetic", YOU),
-        ], 11.6, 22, 0.38).move_to([0, -1.0, 0])
         with self.voiceover(
             "Can fairness be written as a utility function? <bookmark mark='a'/> In 1999 Ernst Fehr and Klaus "
             "Schmidt proposed that people care about their own payoff and dislike inequality. "
@@ -38,10 +30,14 @@ class Preferences(VoiceoverScene):
             "least zero. That's when s is at least alpha over one plus two alpha. <bookmark mark='e'/> With alpha "
             "equal to one, any offer below a third is rejected, out of pure arithmetic."
         ) as vo:
-            self.play(FadeIn(head), Write(eq))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(D.scales(), B.say_(r"$u$", "#5AC8FA"), B.say_("?", "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"can fairness be a formula?"),
+                B.Panel(B.pair(D.coin_stack(4, 0.5), D.scales(), h=2.6, w=3.6, buff=0.7), r"1999: we mind our own share, and the gap"),
+                B.Panel(MathTex(r"-\,\alpha\,(\text{other} - \text{mine})", font_size=110, color="#FF7A7A"), r"alpha: minding having less"),
+                B.Panel(MathTex(r"-\,\beta\,(\text{mine} - \text{other})", font_size=110, color="#5AC8FA"), r"beta: minding having more"),
+                B.Panel(MathTex(r"s \ge \frac{\alpha}{1 + 2\alpha}", font_size=130, color="#4CD98A"), r"the smallest offer worth taking"),
+                B.Panel(B.pair(B.donut(0.33, "#48D6C8"), B.crossed(B.pic("hand")), h=2.6, w=3.6, buff=0.7), r"with alpha one: below a third, no deal"),
+            ])
         self.clear_scene()
 
     def population(self):
@@ -86,18 +82,6 @@ class Preferences(VoiceoverScene):
         self.clear_scene()
 
     def limits(self):
-        head = heading(r"Where the model strains")
-        rows = rows_of([
-            (r"inequity aversion explains rejections and much of the generosity in ultimatum and public-goods "
-             r"games", GOOD),
-            (r"but given the chance to exit a dictator game quietly, \ taking a little less and leaving the other "
-             r"none the wiser, \ about a third did (Dana, \ Cain and Dawes, \ 2006): \ part of fairness is wanting "
-             r"to look fair", AUTH),
-            (r"and intentions matter: \ the same unequal split is rejected less when a computer chose it than when "
-             r"a person did", CROWD),
-            (r"a utility function is a summary of choices, \ not a mechanism; \ reputation, \ intention and norms "
-             r"all feed into it", YOU),
-        ], 12.4, 22, 0.44).move_to([0, -0.3, 0])
         with self.voiceover(
             "The model explains a lot, and strains in places. <bookmark mark='a'/> Inequity aversion accounts for "
             "rejections, and for much of the generosity in ultimatum and public-goods games. "
@@ -108,8 +92,11 @@ class Preferences(VoiceoverScene):
             "<bookmark mark='d'/> A utility function summarizes choices. It isn't a mechanism, and reputation, "
             "intention and norms all feed into it."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.bridge(3.4), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"where the model strains"),
+                B.Panel(B.pair(D.scales(), B.pic("shield_check"), D.coin_stack(4, 0.5), h=2.2, w=3.0, buff=0.6), r"it explains rejections, and gifts"),
+                B.Panel(B.then(B.pair(D.coin_stack(3, 0.5)), B.pair(B.pic("door"), B.say_(r"$\frac{1}{3}$", "#4CD98A"))), r"but a third paid to slip away unseen"),
+                B.Panel(B.pair(B.pic("robot_head"), B.say_(r"$\neq$", "#B79CFF"), D.person(2.4), h=2.2, w=3.0, buff=0.6), r"the same split hurts less from a computer"),
+                B.Panel(B.pair(B.say_(r"$u$", "#FF9F43"), B.say_(r"$\neq$", "#FF9F43"), D.gear(), h=2.2, w=3.0, buff=0.6), r"a summary of choices, not a mechanism"),
+            ])
         self.clear_scene()

@@ -22,16 +22,6 @@ class Freud(VoiceoverScene):
         self.clear_scene()
 
     def tradition(self):
-        head = heading(r"The other theory of personality")
-        rows = rows_of([
-            (r"Sigmund Freud: \ personality as the outcome of conflict between wishes, \ conscience and reality, \ "
-             r"much of it outside awareness, \ shaped in early childhood", WHITE),
-            (r"its evidence was clinical: \ the analyst's interpretation of what patients said, \ case by case", GREY_A),
-            (r"its influence on literature, \ therapy and everyday language is enormous: \ repression, \ denial, \ "
-             r"the unconscious", O_),
-            (r"but a theory that can explain any outcome after the fact predicts none in advance: \ Part 1's test "
-             r"of a science", LOST),
-        ], 12.4, 24, 0.42).move_to([0, -0.3, 0])
         with self.voiceover(
             "There's another theory of personality, older and far better known. <bookmark mark='a'/> For Sigmund "
             "Freud, personality was the outcome of conflict between wishes, conscience and reality, much of it "
@@ -41,11 +31,13 @@ class Freud(VoiceoverScene):
             "<bookmark mark='d'/> But a theory that can explain any outcome after the fact predicts none in advance, "
             "and that's Part 1's test of a science."
         ) as vo:
-            for m, r in zip("abcd", rows):
-                if m == "a":
-                    self.play(FadeIn(head))
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.book(1.8), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"the older, better-known theory"),
+                B.Panel(B.pair(B.pic("heart"), B.pic("two_crowds"), B.pic("cradle"), h=2.2, w=3.0, buff=0.6), r"wishes, conscience and reality in conflict"),
+                B.Panel(B.pair(B.pic("speech"), D.bed(2.6), h=2.6, w=3.6, buff=0.7), r"its evidence: what patients said"),
+                B.Panel(B.pair(D.bookshelf(2.4), B.pic("speech"), h=2.6, w=3.6, buff=0.7), r"its influence is enormous"),
+                B.Panel(B.row(B.named(B.pair(B.pic("explosion")), r"after: anything", size=40), B.named(B.pair(B.crossed(B.pic("crystal"))), r"before: nothing", size=40), buff=0.9), r"explaining everything, predicting nothing"),
+            ])
         self.clear_scene()
 
     def legacy(self):

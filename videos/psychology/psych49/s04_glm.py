@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych49.common import *  # noqa: F403
 
 
@@ -18,22 +21,12 @@ class Glm(VoiceoverScene):
         self.clear_scene()
 
     def levels(self):
-        head = heading(r"Two levels, \ like Part 47's")
         first = MathTex(r"\text{level 1 (each person):}\quad y_v(t) = X(t)\,\beta_{v,p} + \varepsilon_v(t)",
                         font_size=34, color=SYMP)
         second = MathTex(r"\text{level 2 (the group):}\quad c^\top\hat\beta_{v,p} = \mu_v + u_{v,p} + e_{v,p}",
                          font_size=34, color=MODEL)
         test = MathTex(r"t_v = \frac{\bar{c}_v}{s_v/\sqrt{n}} \quad \text{($s_v$: the spread across people)}",
                        font_size=34, color=PERSON)
-        eqs = VGroup(first, second, test).arrange(DOWN, buff=0.45).move_to([0, 1.0, 0])
-        rows = rows_of([
-            (r"Part 8 fitted the first level: \ each voxel's time series against the task, \ convolved with the "
-             r"haemodynamic response", SYMP),
-            (r"each person gives one contrast per voxel, \ such as faces minus houses", MODEL),
-            (r"the second level treats people as a sample: \ the test's error is how much the contrast varies "
-             r"across people", PERSON),
-            (r"it is Part 47's multilevel model, \ with voxels in place of trials", YOU),
-        ], 12.4, 21, 0.3).move_to([0, -2.1, 0])
         with self.voiceover(
             "The model has two levels, like Part 47's. <bookmark mark='a'/> Part 8 fitted the first: each voxel's "
             "time series against the task, convolved with the haemodynamic response. <bookmark mark='b'/> Each "
@@ -41,15 +34,13 @@ class Glm(VoiceoverScene):
             "level treats people as a sample. The test's error is how much that contrast varies across people. "
             "<bookmark mark='d'/> It's Part 47's multilevel model, with voxels in place of trials."
         ) as vo:
-            self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(FadeIn(first), FadeIn(rows[0]))
-            vo.wait_until("b")
-            self.play(FadeIn(rows[1]))
-            vo.wait_until("c")
-            self.play(FadeIn(second), FadeIn(test), FadeIn(rows[2]))
-            vo.wait_until("d")
-            self.play(FadeIn(rows[3]))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("steps"), B.say_(r"2", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"a model with two levels"),
+                B.Panel(B.pair(B.pic("brain"), B.pic("wave"), B.pic("clock"), h=2.2, w=3.0, buff=0.6), r"one: each person's signal against the task"),
+                B.Panel(B.then(B.pair(D.person(2.4)), B.pair(B.say_(r"face - house", "#4CD98A"))), r"each person gives one difference"),
+                B.Panel(B.pair(B.people(5, "#B79CFF"), B.pic("bell"), h=2.6, w=3.6, buff=0.7), r"two: people are the sample"),
+                B.Panel(B.pair(B.pic("brain"), B.say_(r"$=$", "#FF9F43"), D.schoolhouse(), h=2.2, w=3.0, buff=0.6), r"Part 47's model, with voxels for trials"),
+            ])
         self.clear_scene()
 
     def maps(self):

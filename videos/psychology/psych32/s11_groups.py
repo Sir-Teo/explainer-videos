@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych32.common import *  # noqa: F403
 
 
@@ -150,15 +153,6 @@ class Groups(VoiceoverScene):
         self.clear_scene()
 
     def threat(self):
-        head = heading(r"Stereotype threat: \ the record")
-        rows = rows_of([
-            (r"the claim: \ reminding people of a negative stereotype about their group lowers their test scores", WHITE),
-            (r"Paulette Flore and Jelte Wicherts, \ 2015: \ a meta-analysis of studies with schoolgirls in "
-             r"mathematics and science: \ signs of publication bias", G),
-            (r"Flore, \ Mulder and Wicherts, \ 2018: \ a registered report with more than 2{,}000 Dutch "
-             r"secondary-school students: \ no stereotype-threat effect on mathematics", LOST),
-            (r"the full record, \ and what remains of the idea, \ is Part 36's", YOU),
-        ], 12.4, 24, 0.42).move_to([0, -0.3, 0])
         tag = published_tag(r"Flore \& Wicherts (2015); \ Flore et al.\ (2018)")
         with self.voiceover(
             "One proposed cause of group differences in test scores has its own replication record. "
@@ -169,8 +163,11 @@ class Groups(VoiceoverScene):
             "thousand Dutch secondary-school students, and found no stereotype-threat effect on mathematics. "
             "<bookmark mark='d'/> The full record, and what remains of the idea, is Part 36's."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("repeat"), B.pic("clipboard"), h=2.6, w=3.6, buff=0.7), r"one proposed cause, and its record"),
+                B.Panel(B.then(B.pair(B.pic("speech")), B.pair(B.crossed(B.pic("clipboard")))), r"does a reminder lower the score?"),
+                B.Panel(B.pair(B.pic("funnel"), B.pic("two_docs"), h=2.6, w=3.6, buff=0.7), r"2015: signs of publication bias"),
+                B.Panel(B.row(D.schoolhouse(), B.named(B.pair(B.say_(r"$2000+$", "#B79CFF")), r"students", size=40), B.named(B.pair(B.say_(r"0", "#B79CFF")), r"effect", size=40), buff=0.9), r"2018: a registered report found none"),
+                B.Panel(B.pair(B.say_(r"36", "#FF9F43"), D.book(1.8), h=2.6, w=3.6, buff=0.7), r"the full record is Part 36's"),
+            ], tag=tag)
         self.clear_scene()

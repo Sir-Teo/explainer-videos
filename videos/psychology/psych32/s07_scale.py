@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych32.common import *  # noqa: F403
 
 
@@ -20,18 +23,6 @@ class Scale(VoiceoverScene):
 
     def mental_age(self):
         d = load("scale")
-        head = heading(r"Mental age, \ and a quotient")
-        eq = label(r"$\mathrm{IQ} = 100 \times \dfrac{\text{mental age}}{\text{chronological age}}$", font_size=36)
-        eq.move_to([0, 1.5, 0])
-        rows = rows_of([
-            (r"Binet and Simon's scale, \ 1905, \ revised in 1908: \ tasks grouped by the age at which most children pass them; \ a child who "
-             r"passes the eight-year tasks has a mental age of eight", WHITE),
-            (r"William Stern, \ 1912: \ divide mental age by actual age; \ Lewis Terman's Stanford--Binet, \ 1916, "
-             r"\ multiplied by 100 and called it the IQ", VERB),
-            (rf"a child of 8 with a mental age of 10: \ {d['ratio_child']:.0f}", G),
-            (rf"but mental age stops growing in the late teens: \ a 40-year-old ``of mental age 16'' would score "
-             rf"{d['ratio_adult']:.0f}, \ which is absurd", LOST),
-        ], 12.4, 24, 0.38).move_to([0, -1.1, 0])
         tag = historical_tag(r"Binet \& Simon (1905); \ Stern (1912)")
         with self.voiceover(
             "Binet's scale, in its 1908 revision, gave a child a mental age. <bookmark mark='a'/> Tasks were grouped by the age at which "
@@ -42,10 +33,13 @@ class Scale(VoiceoverScene):
             "<bookmark mark='d'/> But mental age stops growing in the late teens, so the ratio fails for adults. A "
             f"forty-year-old of mental age sixteen would score {d['ratio_adult']:.0f}, which is absurd."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag), FadeIn(eq))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.say_(r"1908", "#5AC8FA"), B.pic("cradle"), h=2.6, w=3.6, buff=0.7), r"Binet: a mental age"),
+                B.Panel(B.then(B.pair(B.pic("two_docs")), B.pair(B.say_(r"8", "#FF7A7A"))), r"passes the eight-year tasks: mental age eight"),
+                B.Panel(MathTex(r"\frac{\text{mental age}}{\text{age}} \times 100", font_size=120, color="#4CD98A"), r"1916: the intelligence quotient"),
+                B.Panel(B.say_(rf"$\frac{{10}}{{8}} \times 100 = {d['ratio_child']:.0f}$", "#B79CFF"), r"a child of eight, ahead by two"),
+                B.Panel(B.say_(rf"$\frac{{16}}{{40}} \times 100 = {d['ratio_adult']:.0f}$", "#FF9F43"), r"but for an adult it's absurd"),
+            ], tag=tag)
         self.clear_scene()
 
     def deviation(self):

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych36.common import *  # noqa: F403
 
 
@@ -19,16 +22,6 @@ class Reducing(VoiceoverScene):
         self.clear_scene()
 
     def reviews(self):
-        head = heading(r"Hundreds of experiments, \ few answers")
-        rows = rows_of([
-            (r"Paluck, \ Porat, \ Clark and Green, \ 2021: \ 418 experiments on reducing prejudice, \ reported in "
-             r"309 papers from 2007 to 2019", WHITE),
-            (r"many were brief, \ light-touch studies that measured attitudes soon afterwards", AUTH),
-            (r"few measured behaviour, \ few followed people for long, \ few were run where prejudice does its "
-             r"damage", CROWD),
-            (r"their verdict: \ much of the research is ill-suited to give actionable, \ evidence-based "
-             r"recommendations", YOU),
-        ], 12.4, 22, 0.44).move_to([0, -0.3, 0])
         tag = published_tag(r"Paluck, \ Porat, \ Clark \& Green (2021)")
         with self.voiceover(
             "What has been shown to reduce prejudice? <bookmark mark='a'/> In 2021 Paluck and colleagues reviewed "
@@ -38,10 +31,13 @@ class Reducing(VoiceoverScene):
             "where prejudice does its damage. <bookmark mark='d'/> Their verdict was that much of the research is "
             "ill-suited to give actionable, evidence-based recommendations."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.flask(), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"what's been shown to work?"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"418", "#FF7A7A")), r"experiments", size=40), B.named(B.pair(B.say_(r"309", "#FF7A7A")), r"papers", size=40), buff=0.9), r"2021: all of them, reviewed"),
+                B.Panel(B.pair(B.pic("clock"), B.pic("clipboard"), h=2.6, w=3.6, buff=0.7), r"most: brief, and only attitudes"),
+                B.Panel(B.pair(B.crossed(B.pic("hand")), B.crossed(B.pic("calendar")), h=2.6, w=3.6, buff=0.7), r"few watched behaviour, or for long"),
+                B.Panel(B.pair(B.crossed(B.pic("light_bulb")), B.pic("two_docs"), h=2.6, w=3.6, buff=0.7), r"much of it can't tell you what to do"),
+            ], tag=tag)
         self.clear_scene()
 
     def radio(self):
@@ -92,16 +88,6 @@ class Reducing(VoiceoverScene):
         self.clear_scene()
 
     def training(self):
-        head = heading(r"Diversity training")
-        rows = rows_of([
-            (r"diversity training is a large industry; \ few programmes are evaluated with control groups", WHITE),
-            (r"Chang, \ Milkman and colleagues, \ 2019: \ an online diversity training randomized among 3{,}016 "
-             r"employees of a global company", CROWD),
-            (r"attitudes moved; \ behaviour changed little, \ and mainly among people who were already supportive",
-             AUTH),
-            (r"their conclusion: \ one-off trainings are not a remedy for bias at work; \ structure, \ such as the "
-             r"structured interviews of Part 53, \ is the usual alternative", YOU),
-        ], 12.4, 22, 0.44).move_to([0, -0.3, 0])
         tag = published_tag(r"Chang et al.\ (2019)")
         with self.voiceover(
             "And the most common intervention of all. <bookmark mark='a'/> Diversity training is a large industry, "
@@ -112,8 +98,11 @@ class Reducing(VoiceoverScene):
             "one-off trainings are not a remedy for bias at work. Changing the structure of decisions, like the "
             "structured interviews of Part 53, is the usual alternative."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.briefcase(), B.people(5, "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"the most common answer: a course"),
+                B.Panel(B.pair(D.coin_stack(6, 0.5), B.crossed(D.flask()), h=2.6, w=3.6, buff=0.7), r"a big industry, rarely tested"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"3000", "#4CD98A")), r"employees", size=40), B.pic("dice"), D.laptop(2.4), buff=0.9), r"2019: one that was tested, at random"),
+                B.Panel(B.row(B.named(B.pair(B.pic("heart")), r"attitudes: yes", size=40), B.named(B.pair(B.crossed(B.pic("hand"))), r"behaviour: little", size=40), buff=0.9), r"what moved, and what didn't"),
+                B.Panel(B.pair(B.crossed(D.laptop(2.4)), B.pic("steps"), h=2.6, w=3.6, buff=0.7), r"change how decisions are made instead"),
+            ], tag=tag)
         self.clear_scene()

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych49.common import *  # noqa: F403
 
 
@@ -48,14 +51,6 @@ class Frontier(VoiceoverScene):
         self.clear_scene()
 
     def open(self):
-        head = heading(r"Open questions")
-        rows = rows_of([
-            (r"which analysis choices matter most, \ and can a field agree on defaults without freezing its methods?",
-             WHITE),
-            (r"is a group map, \ or a person's own map, \ the right object for a theory of the mind?", PERSON),
-            (r"what would it take for a brain measure to predict an individual's behaviour well enough to use?", AUTH),
-            (r"when a network predicts brain activity, \ what has been explained?", MODEL),
-        ], 12.4, 24, 0.5).move_to([0, -0.3, 0])
         with self.voiceover(
             "Open questions. <bookmark mark='a'/> Which analysis choices matter most, and can a field agree on "
             "defaults without freezing its methods? <bookmark mark='b'/> Is a group map, or a person's own map, the "
@@ -63,8 +58,11 @@ class Frontier(VoiceoverScene):
             "predict one person's behaviour well enough to use? <bookmark mark='d'/> And when a network predicts "
             "brain activity, what has been explained?"
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.say_(r"4", "#5AC8FA"), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"open questions"),
+                B.Panel(B.pair(D.gear(), D.gear(), D.gear(), B.say_("?", "#FF7A7A"), h=1.9, w=2.4), r"which choices matter most?"),
+                B.Panel(B.pair(B.people(5, "#4CD98A"), B.say_(r"or", "#4CD98A"), D.person(2.4), B.say_("?", "#4CD98A"), h=1.9, w=2.4), r"a map of the group, or of one person?"),
+                B.Panel(B.then(B.pair(B.pic("brain")), B.pair(B.pic("crystal"))), r"when could it predict one person?"),
+                B.Panel(B.pair(B.pic("robot_head"), B.say_(r"$=$", "#FF9F43"), B.pic("brain"), B.say_("?", "#FF9F43"), h=1.9, w=2.4), r"a network predicts it: what's been explained?"),
+            ])
         self.clear_scene()

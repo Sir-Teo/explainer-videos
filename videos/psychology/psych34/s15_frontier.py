@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych34.common import *  # noqa: F403
 
 
@@ -64,17 +67,6 @@ class Frontier(VoiceoverScene):
         self.clear_scene()
 
     def amplification(self):
-        head = heading(r"When the network is an algorithm")
-        rows = rows_of([
-            (r"Husz\'ar and colleagues, \ 2022, \ \emph{PNAS}: \ Twitter had kept a randomized control group of "
-             r"nearly two million accounts on a reverse-chronological feed", WHITE),
-            (r"against it, \ the ranking algorithm amplified the mainstream political right more than the left in "
-             r"six of seven countries; \ Germany was the exception", AUTH),
-            (r"it did not amplify the far left or far right over moderates", CROWD),
-            (r"the same randomized logic as Salganik's music market, \ run by a platform on its own users", MODEL),
-            (r"who sees whose opinions is now partly set by a ranking system: \ chapter ten's ``who listens to "
-             r"whom'', \ chosen by code", YOU),
-        ], 12.4, 22, 0.34).move_to([0, -0.3, 0])
         tag = published_tag(r"Husz\'ar et al.\ (2022)")
         with self.voiceover(
             "The second problem is new. Much of who hears whom is now chosen by a ranking algorithm. "
@@ -86,22 +78,17 @@ class Frontier(VoiceoverScene):
             "as the music market, run by a platform on its own users. <bookmark mark='e'/> Who listens to whom, the "
             "parameter that decided chapter ten's camps, is now partly set by code."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(D.gear(), B.pic("megaphone"), h=2.6, w=3.6, buff=0.7), r"who hears whom, chosen by code"),
+                B.Panel(B.row(B.named(B.pair(D.phone(2.2)), r"ranked", size=40), B.say_(r"or", "#FF7A7A"), B.named(B.pair(B.pic("clock")), r"in order", size=40), buff=0.9), r"2022: two feeds, assigned at random"),
+                B.Panel(B.row(B.pic("megaphone"), B.named(B.pair(B.say_(r"6", "#4CD98A")), r"of 7 countries", size=40), buff=0.9), r"the mainstream right was amplified more"),
+                B.Panel(B.pair(B.crossed(B.pic("two_crowds")), h=3.2, w=6.0), r"but not the extremes over the middle"),
+                B.Panel(B.pair(D.note_glyph(1.4), B.pic("dice"), B.people(5, "#FF9F43"), h=2.2, w=3.0, buff=0.6), r"the music market's design, at scale"),
+                B.Panel(B.pair(D.gear(), B.pic("two_crowds"), B.say_("?", "#48D6C8"), h=2.2, w=3.0, buff=0.6), r"code now sets part of what splits us"),
+            ], tag=tag)
         self.clear_scene()
 
     def open_questions(self):
-        head = heading(r"Open questions")
-        rows = rows_of([
-            (r"how much of the famous obedience and conformity effects survives procedures that cannot be "
-             r"disbelieved?", AUTH),
-            (r"how can influence be separated from homophily outside experiments?", MODEL),
-            (r"what network structures keep crowds wise, \ and can platforms be designed for them?", CROWD),
-            (r"when does a norm message change behaviour, \ and where does it backfire?", GOOD),
-            (r"who should run experiments on millions of people, \ and with what consent?", YOU),
-        ], 12.4, 24, 0.46).move_to([0, -0.2, 0])
         with self.voiceover(
             "So, open questions. <bookmark mark='a'/> How much of the famous obedience and conformity effects "
             "survives procedures that can't be disbelieved? <bookmark mark='b'/> How can influence be separated from "
@@ -110,8 +97,12 @@ class Frontier(VoiceoverScene):
             "where does it backfire? <bookmark mark='e'/> And who should run experiments on millions of people, and "
             "with what consent?"
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.say_(r"5", "#5AC8FA"), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"open questions"),
+                B.Panel(B.pair(B.pic("shock"), B.pic("hollow_mask"), B.say_("?", "#FF7A7A"), h=2.2, w=3.0, buff=0.6), r"what survives when nobody is fooled?"),
+                B.Panel(B.pair(B.pic("links"), B.say_(r"or", "#4CD98A"), D.person(1.8), D.person(1.8), B.say_("?", "#4CD98A"), h=1.9, w=2.4), r"influence, or just like finding like?"),
+                B.Panel(B.pair(B.pic("crowd_dots"), B.pic("target"), B.say_("?", "#B79CFF"), h=2.2, w=3.0, buff=0.6), r"which networks keep crowds wise?"),
+                B.Panel(B.pair(B.pic("megaphone"), B.pic("repeat"), B.say_("?", "#FF9F43"), h=2.2, w=3.0, buff=0.6), r"when does a norm message backfire?"),
+                B.Panel(B.pair(B.people(5, "#48D6C8"), D.gavel(), B.say_("?", "#48D6C8"), h=2.2, w=3.0, buff=0.6), r"who may experiment on millions?"),
+            ])
         self.clear_scene()

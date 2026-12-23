@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych37.common import *  # noqa: F403
 
 
@@ -62,25 +65,6 @@ class Punishment(VoiceoverScene):
         self.clear_scene()
 
     def antisocial(self):
-        head = heading(r"Punishing the cooperators")
-        cities_hi = VGroup(*[label(t, font_size=17, color=AUTH) for t in (
-            r"Muscat", r"Athens", r"Riyadh", r"Samara", r"Minsk", r"Istanbul", r"Seoul")]).arrange(
-            DOWN, aligned_edge=LEFT, buff=0.12)
-        cities_lo = VGroup(*[label(t, font_size=17, color=GOOD) for t in (r"Boston", r"Bonn", r"Copenhagen")]).arrange(
-            DOWN, aligned_edge=LEFT, buff=0.12)
-        g = VGroup(VGroup(label(r"more antisocial punishment", font_size=16, color=AUTH), cities_hi).arrange(
-            DOWN, aligned_edge=LEFT, buff=0.2),
-            VGroup(label(r"less", font_size=16, color=GOOD), cities_lo).arrange(DOWN, aligned_edge=LEFT, buff=0.2)
-        ).arrange(RIGHT, buff=0.8, aligned_edge=UP).move_to([-3.6, 0.0, 0])
-        rows = rows_of([
-            (r"Herrmann, \ Th\"oni and G\"achter, \ 2008: \ the same game in 16 participant pools around the world",
-             WHITE),
-            (r"in some, \ people also punished those who contributed more than they did: \ antisocial punishment",
-             AUTH),
-            (r"where it was common, \ it removed punishment's benefit to cooperation", PERSON),
-            (r"it was predicted by weak norms of civic cooperation and a weak rule of law: \ punishment helps where "
-             r"it is trusted to target cheats", YOU),
-        ], 6.2, 20, 0.36).move_to([3.2, -0.2, 0])
         tag = published_tag(r"Herrmann, \ Th\"oni \& G\"achter (2008)")
         with self.voiceover(
             "But punishment isn't always aimed at cheats. <bookmark mark='a'/> In 2008 Herrmann, Thöni and "
@@ -90,12 +74,11 @@ class Punishment(VoiceoverScene):
             "benefit to cooperation. <bookmark mark='d'/> It was predicted by weak norms of civic cooperation and a "
             "weak rule of law. Punishment helps where it's trusted to target cheats."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            vo.wait_until("a")
-            self.play(FadeIn(rows[0]))
-            vo.wait_until("b")
-            self.play(FadeIn(g), FadeIn(rows[1]))
-            for m, r in zip("cd", rows[2:]):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.gavel(), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"punishment isn't always aimed at cheats"),
+                B.Panel(B.row(B.pic("world"), B.named(B.pair(B.say_(r"16", "#FF7A7A")), r"pools of players", size=40), buff=0.9), r"2008: the same game, around the world"),
+                B.Panel(B.then(B.pair(D.gavel()), B.pair(D.coin_stack(6, 0.5))), r"some punished the generous"),
+                B.Panel(B.pair(D.gavel(), B.crossed(B.pic("growth_line")), h=2.6, w=3.6, buff=0.7), r"and there, punishment stopped helping"),
+                B.Panel(B.pair(B.crossed(B.pic("shield_check")), D.capitol(2.6), h=2.6, w=3.6, buff=0.7), r"it went with weak rule of law"),
+            ], tag=tag)
         self.clear_scene()

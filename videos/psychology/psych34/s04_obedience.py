@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych34.common import *  # noqa: F403
 
 # Milgram's variations, as reported in Obedience to Authority (1974) and its summaries: share to 450 volts
@@ -72,19 +75,6 @@ class Obedience(VoiceoverScene):
         self.clear_scene()
 
     def meta(self):
-        head = heading(r"All the conditions at once")
-        big = VGroup(label(r"43.6\%", font_size=72, color=AUTH),
-                     label(r"of 740 men in 21 conditions went to 450 volts", font_size=22, color=GREY_A))
-        big.arrange(DOWN, buff=0.2).move_to([-3.4, 0.6, 0])
-        rng_ = label(r"range: \ 0\% to 92.5\%", font_size=24, color=CROWD).next_to(big, DOWN, buff=0.5)
-        rows = rows_of([
-            (r"Haslam, \ Loughnan and Perry, \ 2014: \ the whole programme was 23 conditions and 780 people; \ 21 "
-             r"conditions, \ 740 people, \ ended at the top switch or before it", WHITE),
-            (r"across them, \ 43.6\% obeyed to the end, \ from none in some conditions to 92.5\% in one", AUTH),
-            (r"the strongest predictors were features of the experimenter: \ how directive, \ how legitimate, \ how "
-             r"consistent; \ and of the teacher's closeness to the learner", CROWD),
-            (r"the majority of Milgram's participants, \ taken together, \ disobeyed", GOOD),
-        ], 6.2, 20, 0.34).move_to([3.2, -0.3, 0])
         tag = published_tag(r"Haslam, \ Loughnan \& Perry (2014)")
         with self.voiceover(
             "In 2014 Haslam, Loughnan and Perry coded every condition Milgram ran. "
@@ -96,15 +86,13 @@ class Obedience(VoiceoverScene):
             "close the teacher was to the learner. <bookmark mark='d'/> Taken together, most of the people in "
             "Milgram's studies disobeyed."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag), FadeIn(big))
-            vo.wait_until("a")
-            self.play(FadeIn(rows[0]))
-            vo.wait_until("b")
-            self.play(FadeIn(rng_), FadeIn(rows[1]))
-            vo.wait_until("c")
-            self.play(FadeIn(rows[2]))
-            vo.wait_until("d")
-            self.play(FadeIn(rows[3]))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("shock"), B.pic("two_docs"), h=2.6, w=3.6, buff=0.7), r"every condition at once"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"23", "#FF7A7A")), r"conditions", size=40), B.named(B.pair(B.say_(r"780", "#FF7A7A")), r"people", size=40), buff=0.9), r"the whole programme"),
+                B.Panel(B.row(B.donut(0.44, "#4CD98A"), B.named(B.pair(B.say_(r"$0\%$", "#4CD98A")), r"lowest", size=40), B.named(B.pair(B.say_(r"$93\%$", "#4CD98A")), r"highest", size=40), buff=0.9), r"how many obeyed to the end"),
+                B.Panel(B.pair(B.pic("megaphone"), B.people(5, "#B79CFF"), B.pic("shock"), h=2.2, w=3.0, buff=0.6), r"what mattered: the experimenter, and the distance"),
+                B.Panel(B.people(10, "#4CD98A", 1.1, cols=5, lit=range(6)), r"taken together, most disobeyed"),
+            ], tag=tag)
         self.clear_scene()
 
     def burger(self):

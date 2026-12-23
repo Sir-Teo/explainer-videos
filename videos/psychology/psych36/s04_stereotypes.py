@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych36.common import *  # noqa: F403
 
 
@@ -19,16 +22,6 @@ class Stereotypes(VoiceoverScene):
         self.clear_scene()
 
     def categories(self):
-        head = heading(r"A stereotype is a category")
-        rows = rows_of([
-            (r"Part 22: \ a category stores what its members tend to have, \ so a new member can be guessed from "
-             r"its label", WHITE),
-            (r"a stereotype is the same machinery pointed at people: \ a prior about a person from their group", CROWD),
-            (r"priors are not wrong in themselves; \ they go wrong when they are inaccurate, \ or when they are "
-             r"used instead of the evidence about the person in front of you", AUTH),
-            (r"and unlike a category of birds, \ a stereotype has consequences for the people in it: \ who is "
-             r"hired, \ stopped, \ believed", YOU),
-        ], 12.4, 22, 0.42).move_to([0, -0.3, 0])
         with self.voiceover(
             "Start with what a stereotype is. <bookmark mark='a'/> Part 22 showed that a category stores what its "
             "members tend to have, so a new member can be guessed from its label. <bookmark mark='b'/> A "
@@ -38,10 +31,13 @@ class Stereotypes(VoiceoverScene):
             "unlike a category of birds, a stereotype has consequences for the people in it: who is hired, who is "
             "stopped, who is believed."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("tiles"), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"what is a stereotype?"),
+                B.Panel(B.pair(B.pic("pigeon"), B.pic("owl"), B.pic("penguin"), h=2.2, w=3.0, buff=0.6), r"a category lets you guess from the label"),
+                B.Panel(B.then(B.pair(B.pic("bell")), B.pair(D.person(2.4))), r"the same machinery, pointed at people"),
+                B.Panel(B.pair(B.pic("bell"), B.say_(r"$\neq$", "#B79CFF"), D.person(2.4), h=2.2, w=3.0, buff=0.6), r"wrong when it replaces the evidence"),
+                B.Panel(B.pair(D.briefcase(), B.pic("hand"), B.crossed(B.pic("speech")), h=2.2, w=3.0, buff=0.6), r"who's hired, stopped, believed"),
+            ])
         self.clear_scene()
 
     def content(self):

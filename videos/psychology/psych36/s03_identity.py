@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych36.common import *  # noqa: F403
 
 
@@ -138,16 +141,6 @@ class Identity(VoiceoverScene):
         self.clear_scene()
 
     def lost_boys(self):
-        head = heading(r"As run, \ and as staged")
-        rows = rows_of([
-            (r"the year before, \ 1953, \ Sherif tried the same design at Middle Grove, \ New York; \ it was not "
-             r"part of the famous report", WHITE),
-            (r"Gina Perry's book \emph{The Lost Boys}, \ 2018, \ from Sherif's archives: \ at Middle Grove, \ the "
-             r"boys would not turn on each other, \ and the study was abandoned", AUTH),
-            (r"the boys did not know they were in a study; \ in Perry's account, \ staff provoked some of the conflict", CROWD),
-            (r"so the textbook result is one run of a design that had already failed once: \ a demonstration, \ "
-             r"with the conditions arranged, \ not an estimate of how often camps turn hostile", YOU),
-        ], 12.4, 22, 0.42).move_to([0, -0.3, 0])
         tag = historical_tag(r"Perry (2018)")
         with self.voiceover(
             "Like the prison study in Part 34, Robbers Cave has an archive. <bookmark mark='a'/> The year before, "
@@ -159,8 +152,11 @@ class Identity(VoiceoverScene):
             "failed once. It's a demonstration, with the conditions arranged, not an estimate of how often groups "
             "turn hostile."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.film_roll(), D.magnifier(), h=2.6, w=3.6, buff=0.7), r"this study has an archive, too"),
+                B.Panel(B.pair(B.say_(r"1953", "#FF7A7A"), B.pic("calendar"), h=2.6, w=3.6, buff=0.7), r"the year before, he had tried it once"),
+                B.Panel(B.pair(B.crossed(B.pic("two_crowds")), D.book(1.8), h=2.6, w=3.6, buff=0.7), r"those boys wouldn't turn on each other"),
+                B.Panel(B.pair(B.pic("mask"), B.pic("lever"), B.pic("two_crowds"), h=2.2, w=3.0, buff=0.6), r"and staff, she writes, stirred the conflict"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"1", "#FF9F43")), r"success", size=40), B.named(B.pair(B.say_(r"1", "#FF9F43")), r"failure", size=40), buff=0.9), r"a demonstration, not an estimate"),
+            ], tag=tag)
         self.clear_scene()

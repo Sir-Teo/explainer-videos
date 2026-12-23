@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych35.common import *  # noqa: F403
 
 
@@ -85,16 +88,6 @@ class Practice(VoiceoverScene):
         self.clear_scene()
 
     def machines(self):
-        head = heading(r"Machines that infer what you want")
-        rows = rows_of([
-            (r"Ng and Russell, \ 2000: \ inverse reinforcement learning: \ recover the reward an agent is pursuing "
-             r"from its behaviour, \ chapter ten's idea as an algorithm", WHITE),
-            (r"recommenders, \ assistants and robots that learn from demonstration all infer goals from actions", CROWD),
-            (r"they inherit the observer's problems: \ a click forced by the layout read as a preference is the "
-             r"correspondence bias, \ in software", AUTH),
-            (r"and a system that assumes people are rational will misread them exactly where Parts 24 and 26 "
-             r"showed they are not", YOU),
-        ], 12.0, 22, 0.42).move_to([0, -0.3, 0])
         tag = historical_tag(r"Ng \& Russell (2000)")
         with self.voiceover(
             "Machines read minds too. <bookmark mark='a'/> In 2000 Andrew Ng and Stuart Russell described inverse "
@@ -105,8 +98,11 @@ class Practice(VoiceoverScene):
             "<bookmark mark='d'/> A system that assumes people are rational will misread them exactly where Parts "
             "24 and 26 showed they aren't."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("robot_head"), B.pic("brain"), h=2.6, w=3.6, buff=0.7), r"machines read minds too"),
+                B.Panel(B.then(B.pair(B.pic("hand")), B.pair(B.pic("robot_head")), B.pair(B.pic("heart"))), r"2000: from behaviour, back to the goal"),
+                B.Panel(B.pair(D.phone(2.2), B.pic("robot_head"), D.robot_arm(2.4), h=2.2, w=3.0, buff=0.6), r"recommenders, assistants, robots"),
+                B.Panel(B.pair(B.pic("cursor"), B.say_(r"$\neq$", "#B79CFF"), B.pic("heart"), h=2.2, w=3.0, buff=0.6), r"a click isn't always a wish"),
+                B.Panel(B.then(B.pair(B.pic("robot_head")), B.pair(B.crossed(D.person(2.4)))), r"assume we're rational, and it misreads us"),
+            ], tag=tag)
         self.clear_scene()

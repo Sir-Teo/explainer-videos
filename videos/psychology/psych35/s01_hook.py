@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych35.common import *  # noqa: F403
 from explainer.chapter_art import title_art
 
@@ -122,14 +125,6 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def question(self):
-        head = heading(r"Today: \ how do you read a mind, \ including your own?")
-        rows = rows_of([
-            (r"people explain behaviour with theories about hidden causes: \ traits, \ situations, \ beliefs and "
-             r"wants", CROWD),
-            (r"they use the same theories on themselves, \ and their reports about themselves can be wrong", PERSON),
-            (r"in the middle is the area hit hardest by the replication crisis", AUTH),
-            (r"and at the end, \ reading a mind is written down as inference, \ by Bayes' rule", MODEL),
-        ], 12.4, 27, 0.48).move_to([0, -0.2, 0])
         with self.voiceover(
             "So this part asks how you read a mind, including your own. <bookmark mark='a'/> People explain "
             "behaviour with theories about hidden causes: traits, situations, beliefs and wants. "
@@ -138,10 +133,13 @@ class Hook(VoiceoverScene):
             "replication crisis. <bookmark mark='d'/> And at the end, reading a mind is written down as inference, "
             "by Bayes' rule."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("face"), B.pic("brain"), B.say_("?", "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"how do you read a mind?"),
+                B.Panel(B.pair(D.person(2.4), B.pic("two_paths"), B.pic("heart"), h=2.2, w=3.0, buff=0.6), r"with theories of traits, situations and wants"),
+                B.Panel(B.pair(D.person(2.4), B.crossed(B.pic("speech")), h=2.6, w=3.6, buff=0.7), r"and about ourselves, we can be wrong"),
+                B.Panel(B.pair(B.pic("outage"), B.pic("repeat"), h=2.6, w=3.6, buff=0.7), r"then the field the crisis hit hardest"),
+                B.Panel(B.then(B.pair(B.pic("face")), B.pair(B.say_(r"$\frac{P(b|g)P(g)}{P(b)}$", "#FF9F43"))), r"and mind reading, written as inference"),
+            ])
         self.clear_scene()
 
     def part(self):

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych32.common import *  # noqa: F403
 
 
@@ -154,14 +157,6 @@ class Frontier(VoiceoverScene):
         self.clear_scene()
 
     def open_(self):
-        head = heading(r"Open questions")
-        rows = rows_of([
-            (r"is $g$ a cause, \ a sampling summary, \ or a web of abilities that grew together?", G),
-            (r"what rose in the Flynn effect, \ and why is it reversing?", COHORT),
-            (r"how much of a genetic association runs through families, \ and how much through the child?", VERB),
-            (r"can a test be built that is invariant across cultures, \ and what would it measure?", MODEL),
-            (r"what is the right measure of intelligence in a machine?", YOU),
-        ], 12.4, 26, 0.42).move_to([0, -0.3, 0])
         with self.voiceover(
             "So the open questions. <bookmark mark='a'/> Is g a cause, a sampling summary, or a web of abilities "
             "that grew together? <bookmark mark='b'/> What rose in the Flynn effect, and why is it reversing? "
@@ -169,8 +164,12 @@ class Frontier(VoiceoverScene):
             "the child? <bookmark mark='d'/> Can a test be built that's invariant across cultures, and what would it "
             "measure? <bookmark mark='e'/> And what is the right measure of intelligence in a machine?"
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.say_(r"5", "#5AC8FA"), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"the open questions"),
+                B.Panel(B.pair(B.say_(r"$g$", "#FF7A7A"), B.pic("links"), B.say_("?", "#FF7A7A"), h=2.2, w=3.0, buff=0.6), r"a cause, a summary, or a web?"),
+                B.Panel(B.pair(B.pic("growth_line"), B.say_("?", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"what rose, and why is it turning?"),
+                B.Panel(B.pair(B.pic("helix"), B.people(5, "#B79CFF"), B.say_("?", "#B79CFF"), h=2.2, w=3.0, buff=0.6), r"through the family, or the child?"),
+                B.Panel(B.pair(B.pic("world"), B.pic("clipboard"), B.say_("?", "#FF9F43"), h=2.2, w=3.0, buff=0.6), r"a test that's fair everywhere?"),
+                B.Panel(B.pair(B.pic("robot_head"), B.pic("ruler"), B.say_("?", "#48D6C8"), h=2.2, w=3.0, buff=0.6), r"and how would you measure a machine?"),
+            ])
         self.clear_scene()

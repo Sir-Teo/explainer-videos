@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych35.common import *  # noqa: F403
 
 CELL = 0.52
@@ -120,18 +123,6 @@ class Inverse(VoiceoverScene):
         self.clear_scene()
 
     def people(self):
-        head = heading(r"The model against people")
-        rows = rows_of([
-            (r"Baker, \ Saxe and Tenenbaum: \ people watched agents move through mazes and rated, \ step by step, "
-             r"\ which goal each was heading for", WHITE),
-            (r"the inverse-planning model's goal inferences tracked people's closely: \ in the 2007 conference "
-             r"version, \ a correlation of .96 across 100 stimuli", MODEL),
-            (r"the fit held across three experiments", CROWD),
-            (r"Baker, \ Jara-Ettinger, \ Saxe and Tenenbaum, \ 2017: \ an agent looking for its favourite food "
-             r"truck: \ people infer what it wants, \ what it believes and what it can see, \ all at once, \ from "
-             r"its movement", PERSON),
-            (r"a computational account of mind reading: \ assume others are roughly rational, \ and invert", YOU),
-        ], 12.4, 21, 0.34).move_to([0, -0.3, 0])
         tag = published_tag(r"Baker, \ Saxe \& Tenenbaum (2009); \ Baker et al.\ (2017)")
         with self.voiceover(
             "Is it how people do it? <bookmark mark='a'/> Baker and colleagues had people watch agents move "
@@ -143,8 +134,12 @@ class Inverse(VoiceoverScene):
             "what it believed and what it could see, all at once, from its movement. <bookmark mark='e'/> It's a "
             "computational account of mind reading: assume others are roughly rational, and invert."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("brain"), B.pic("robot_head"), B.say_("?", "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"is this how people do it?"),
+                B.Panel(B.pair(B.pic("maze"), D.person(2.4), B.pic("target"), h=2.2, w=3.0, buff=0.6), r"2007: where is it heading?"),
+                B.Panel(B.pair(B.pic("scatter"), B.say_(r"$r = 0.96$", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"model and people, side by side"),
+                B.Panel(B.pair(B.say_(r"3", "#B79CFF"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"it held in three experiments"),
+                B.Panel(B.pair(D.truck(2.4), B.pic("eye"), B.pic("heart"), h=2.2, w=3.0, buff=0.6), r"a food truck: what it wants, believes, and sees"),
+                B.Panel(B.then(B.pair(D.person(2.4), B.say_(r"$\approx$", "#48D6C8"), D.scales(), h=1.7, w=2.2), B.pair(B.pic("brain"), h=1.7, w=2.2)), r"assume they're sensible, and work backwards"),
+            ], tag=tag)
         self.clear_scene()

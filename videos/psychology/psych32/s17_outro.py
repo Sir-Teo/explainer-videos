@@ -36,16 +36,6 @@ class Outro(VoiceoverScene):
 
     def your_matrices(self):
         d = load("matrices")
-        head = heading(r"Your three matrices, \ checked")
-        rows = rows_of([
-            (r"if one of them stopped you, \ it was probably the third: \ three rules to find, \ and to hold at once",
-             YOU),
-            (rf"Psyche's population got {pct(d['acc_pop'][1])} of one-rule items and {pct(d['acc_pop'][3])} of "
-             rf"three-rule items: \ chapter eight's solver ran out of room, \ not of logic", MODEL),
-            (r"and three items are a poor test: \ with so few, \ the error of chapter six would swamp any score", G),
-            (r"which is why a real test has dozens of items, \ is normed on thousands of people, \ and still "
-             r"reports a band, \ not a point", VERB),
-        ], 12.2, 25, 0.42).move_to([0, -0.2, 0])
         with self.voiceover(
             "First, your three matrices. <bookmark mark='a'/> If one of them stopped you, it was probably the third: "
             "three rules to find, and to hold at once. <bookmark mark='b'/> Psyche's population got "
@@ -54,10 +44,13 @@ class Outro(VoiceoverScene):
             "test. With so few, the error of chapter six would swamp any score. <bookmark mark='d'/> That's why a "
             "real test has dozens of items, is normed on thousands of people, and still reports a band, not a point."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("tiles"), B.pic("tiles"), B.pic("tiles"), h=2.2, w=3.0, buff=0.6), r"your three matrices, checked"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"3", "#FF7A7A")), r"rules at once", size=40), B.pic("tiles"), buff=0.9), r"the third is the hard one"),
+                B.Panel(B.row(B.named(B.pair(B.say_(rf"{spct(d['acc_pop'][1])}", "#4CD98A")), r"one rule", size=40), B.named(B.pair(B.say_(rf"{spct(d['acc_pop'][3])}", "#4CD98A")), r"three rules", size=40), buff=0.9), r"what Psyche's population got right"),
+                B.Panel(B.pair(B.say_(r"3", "#B79CFF"), B.pic("bell"), B.say_("?", "#B79CFF"), h=2.2, w=3.0, buff=0.6), r"three items make a poor test"),
+                B.Panel(B.pair(B.pic("clipboard"), B.people(5, "#FF9F43"), B.pic("bell"), h=2.2, w=3.0, buff=0.6), r"dozens of items, thousands of people, a band"),
+            ])
         self.clear_scene()
 
     def recap(self):

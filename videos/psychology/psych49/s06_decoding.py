@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych49.common import *  # noqa: F403
 
 
@@ -18,16 +21,6 @@ class Decoding(VoiceoverScene):
         self.clear_scene()
 
     def haxby(self):
-        head = heading(r"From blobs to patterns")
-        rows = rows_of([
-            (r"2001: \ James Haxby and colleagues showed people faces, \ houses, \ chairs, \ shoes and four other "
-             r"categories", WHITE),
-            (r"they split each person's data in half, \ and asked whether the pattern for a category in one half "
-             r"matched the same category in the other better than the rest", MODEL),
-            (r"it did, \ across ventral temporal cortex, \ and still did with the most selective voxels removed", GOOD),
-            (r"the information was spread out: \ a pattern, \ not only a blob", PERSON),
-            (r"modern decoders train a classifier on some trials and test it on others: \ cross-validation", YOU),
-        ], 12.4, 22, 0.4).move_to([0, -0.3, 0])
         tag = published_tag(r"Haxby et al.\ (2001)")
         with self.voiceover(
             "Mass-univariate maps test each voxel alone. Patterns ask what many voxels say together. "
@@ -39,10 +32,14 @@ class Decoding(VoiceoverScene):
             "<bookmark mark='e'/> Modern decoders train a classifier on some trials and test it on others. That's "
             "cross-validation, and it's where the trouble starts."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.crossed(B.pic("crowd_dots")), B.pic("map_dots"), h=2.6, w=3.6, buff=0.7), r"not each voxel alone, but the pattern"),
+                B.Panel(B.pair(B.pic("face"), D.house(1.6), D.sneaker(2.2), B.say_(r"$+\ 5$", "#FF7A7A"), h=1.9, w=2.4), r"2001: faces, houses, shoes, and five more"),
+                B.Panel(B.pair(B.pic("brain"), B.pic("snip"), B.say_("?", "#4CD98A"), h=2.2, w=3.0, buff=0.6), r"does one half's pattern match the other's?"),
+                B.Panel(B.pair(B.pic("shield_check"), B.crossed(B.pic("target")), h=2.6, w=3.6, buff=0.7), r"yes, even without the most selective voxels"),
+                B.Panel(B.pair(B.pic("map_dots"), B.say_(r"$\neq$", "#FF9F43"), Dot(radius=0.8, color="#FF9F43"), h=2.2, w=3.0, buff=0.6), r"a pattern, not a blob"),
+                B.Panel(B.pair(B.pic("robot_head"), B.pic("two_docs"), h=2.6, w=3.6, buff=0.7), r"train on some, test on others"),
+            ], tag=tag)
         self.clear_scene()
 
     def leak(self):
@@ -92,18 +89,6 @@ class Decoding(VoiceoverScene):
         self.clear_scene()
 
     def meaning(self):
-        head = heading(r"What decoding shows, \ and what it does not")
-        left = rows_of([
-            (r"shows", GOOD),
-            (r"the information is present in the region's activity, \ in a form a linear readout can use", WHITE),
-            (r"how it generalizes: \ across runs, \ people, \ or from seeing to imagining", WHITE),
-        ], 5.8, 21, 0.32).move_to([-3.3, 0.0, 0])
-        right = rows_of([
-            (r"does not show", AUTH),
-            (r"that the brain uses it: \ a confound such as eye movements or reaction time can carry the label", WHITE),
-            (r"that the region computes it: \ the information may be inherited from elsewhere", WHITE),
-            (r"what the representation is: \ that is the next chapter's question", WHITE),
-        ], 5.8, 21, 0.32).move_to([3.3, 0.0, 0])
         with self.voiceover(
             "So what does decoding show? <bookmark mark='a'/> That the information is present in the region's "
             "activity, in a form a linear readout can use, and how far it generalizes: across runs, across people, or "
@@ -112,10 +97,9 @@ class Decoding(VoiceoverScene):
             "computes it, since the information may be inherited from elsewhere. And it doesn't show what the "
             "representation is. That's the next chapter's question."
         ) as vo:
-            self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(FadeIn(left))
-            vo.wait_until("b")
-            self.play(FadeIn(right))
-        self.wait(1.0)
+            B.storyboard(self, vo, "ab", [
+                B.Panel(B.then(B.pair(B.pic("lock")), B.pair(B.pic("brain"), B.say_("?", "#5AC8FA"))), r"so what does decoding show?"),
+                B.Panel(B.row(B.pic("shield_check"), B.named(B.pair(B.pic("brain")), r"it's in there", size=40), buff=0.9), r"the information is present"),
+                B.Panel(B.row(B.named(B.pair(B.crossed(D.gear())), r"used?", size=40), B.named(B.pair(B.crossed(B.pic("quill"))), r"made here?", size=40), B.named(B.pair(B.say_("?", "#4CD98A")), r"what form?", size=40), buff=0.9), r"not that the brain uses it, or where it's made"),
+            ])
         self.clear_scene()

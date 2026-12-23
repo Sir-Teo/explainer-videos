@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych33.common import *  # noqa: F403
 
 
@@ -60,16 +63,6 @@ class Frontier(VoiceoverScene):
         self.clear_scene()
 
     def machines(self):
-        head = heading(r"Machines that read people")
-        rows = rows_of([
-            (r"Heinrich Peters and Sandra Matz, \ 2024: \ large language models, \ given people's Facebook status "
-             r"updates and no training for the task, \ estimated the five traits at about .29 agreement with "
-             r"self-reports", WHITE),
-            (r"about as well as models built for the purpose, \ and more accurately for some groups than others", O_),
-            (r"so the same aggregation that rescued personality psychology now runs on everyone's text", YOU),
-            (r"the open questions are not only scientific: \ consent, \ fairness across groups, \ and what an "
-             r"estimate may be used for", LOST),
-        ], 12.4, 24, 0.42).move_to([0, -0.3, 0])
         tag = published_tag(r"Peters \& Matz (2024)")
         with self.voiceover(
             "The second frontier is machines. <bookmark mark='a'/> In 2024 Heinrich Peters and Sandra Matz gave "
@@ -80,21 +73,16 @@ class Frontier(VoiceoverScene):
             "runs on everyone's text. <bookmark mark='d'/> And the open questions aren't only scientific: consent, "
             "fairness across groups, and what an estimate may be used for."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("robot_head"), B.pic("face"), h=2.6, w=3.6, buff=0.7), r"machines that read people"),
+                B.Panel(B.then(B.pair(D.phone(2.2), h=1.7, w=2.2), B.pair(B.pic("robot_head"), h=1.7, w=2.2), B.pair(B.pic("big_five"), B.say_(r"$r = 0.29$", "#FF7A7A"), h=1.7, w=2.2)), r"2024: status updates in, five traits out"),
+                B.Panel(B.pair(B.pic("robot_head"), B.say_(r"$\approx$", "#4CD98A"), D.gear(), h=2.2, w=3.0, buff=0.6), r"as good as models built for it"),
+                B.Panel(B.then(B.pair(B.pic("crowd_dots")), B.pair(B.pic("target"))), r"the same averaging, on everyone's text"),
+                B.Panel(B.pair(B.pic("lock"), D.scales(), B.say_("?", "#FF9F43"), h=2.2, w=3.0, buff=0.6), r"consent, fairness, and what it's used for"),
+            ], tag=tag)
         self.clear_scene()
 
     def open_(self):
-        head = heading(r"Open questions")
-        rows = rows_of([
-            (r"are the five latent causes, \ or summaries of networks of habits?", E_),
-            (r"are they universal, \ or partly products of literacy and questionnaires?", O_),
-            (r"how much can a person change on purpose, \ and do the changes last for years?", C_),
-            (r"what should a trait inferred from your data be allowed to decide?", LOST),
-            (r"how do traits connect to the circuits of Parts 17 and 29?", N_),
-        ], 12.4, 26, 0.42).move_to([0, -0.3, 0])
         with self.voiceover(
             "So the open questions. <bookmark mark='a'/> Are the five latent causes, or summaries of networks of "
             "habits? <bookmark mark='b'/> Are they universal, or partly products of literacy and questionnaires? "
@@ -102,8 +90,12 @@ class Frontier(VoiceoverScene):
             "<bookmark mark='d'/> What should a trait inferred from your data be allowed to decide? "
             "<bookmark mark='e'/> And how do traits connect to the reward and fear circuits of Parts 17 and 29?"
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.say_(r"5", "#5AC8FA"), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"the open questions"),
+                B.Panel(B.pair(B.pic("big_five"), B.say_(r"or", "#FF7A7A"), B.pic("links"), B.say_("?", "#FF7A7A"), h=1.9, w=2.4), r"causes, or webs of habits?"),
+                B.Panel(B.pair(B.pic("world"), D.book(1.8), B.say_("?", "#4CD98A"), h=2.2, w=3.0, buff=0.6), r"universal, or a product of questionnaires?"),
+                B.Panel(B.pair(B.pic("lever"), D.person(2.4), B.pic("clock"), B.say_("?", "#B79CFF"), h=1.9, w=2.4), r"can you change on purpose, and stay changed?"),
+                B.Panel(B.then(B.pair(D.phone(2.2)), B.pair(D.gavel(), B.say_("?", "#FF9F43"))), r"what may an inferred trait decide?"),
+                B.Panel(B.pair(D.person(2.4), B.pic("brain"), B.say_("?", "#48D6C8"), h=2.2, w=3.0, buff=0.6), r"how do traits meet the brain's circuits?"),
+            ])
         self.clear_scene()

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych36.common import *  # noqa: F403
 
 
@@ -58,15 +61,6 @@ class Frontier(VoiceoverScene):
         self.clear_scene()
 
     def open_questions(self):
-        head = heading(r"Open questions")
-        rows = rows_of([
-            (r"what do implicit measures measure: \ people, \ places, \ or both?", MODEL),
-            (r"which interventions change discriminatory behaviour, \ in the field, \ for longer than a week?", GOOD),
-            (r"why has hiring discrimination against Black applicants not declined while expressed prejudice has?",
-             AUTH),
-            (r"how do small biases at each step combine into large gaps, \ and where should they be measured?", PERSON),
-            (r"when does contact help, \ and when does it make things worse?", YOU),
-        ], 12.4, 24, 0.46).move_to([0, -0.2, 0])
         with self.voiceover(
             "So, open questions. <bookmark mark='a'/> What do implicit measures measure: people, places, or both? "
             "<bookmark mark='b'/> Which interventions change discriminatory behaviour, in the field, for longer "
@@ -75,8 +69,12 @@ class Frontier(VoiceoverScene):
             "large gaps, and where should they be measured? <bookmark mark='e'/> And when does contact help, and "
             "when does it make things worse?"
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.say_(r"5", "#5AC8FA"), B.say_("?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"open questions"),
+                B.Panel(B.pair(B.pic("clock"), D.person(2.4), B.say_(r"or", "#FF7A7A"), B.pic("world"), B.say_("?", "#FF7A7A"), h=1.9, w=2.4), r"what do timed tests measure?"),
+                B.Panel(B.pair(B.pic("lever"), B.pic("hand"), B.pic("calendar"), B.say_("?", "#4CD98A"), h=1.9, w=2.4), r"what lasts longer than a week?"),
+                B.Panel(B.pair(D.briefcase(), B.pic("straight"), B.say_("?", "#B79CFF"), h=2.2, w=3.0, buff=0.6), r"why hasn't hiring bias fallen?"),
+                B.Panel(B.pair(B.pic("steps"), B.pic("blow_up"), B.say_("?", "#FF9F43"), h=2.2, w=3.0, buff=0.6), r"how do small biases add up?"),
+                B.Panel(B.pair(B.pic("two_crowds"), B.pic("hand"), B.say_("?", "#48D6C8"), h=2.2, w=3.0, buff=0.6), r"when does contact help, and when not?"),
+            ])
         self.clear_scene()

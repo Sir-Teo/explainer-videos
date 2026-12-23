@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych33.common import *  # noqa: F403
 
 COMP_COL = [PERSON, SITUATION, O_, GREY_B]
@@ -54,17 +57,6 @@ class Mischel(VoiceoverScene):
         self.clear_scene()
 
     def coefficient(self):
-        head = heading(r"The ``personality coefficient''")
-        big = label(r"$r \approx .30$", font_size=72, color=LOST).move_to([-3.6, 0.6, 0])
-        sub = label(r"the ceiling Mischel saw", font_size=22, color=GREY_A).next_to(big, DOWN, buff=0.25)
-        rows = rows_of([
-            (r"Walter Mischel, \ \emph{Personality and Assessment}, \ 1968: \ correlations between a trait measure "
-             r"and behaviour in a particular situation, \ or between behaviour in two situations, \ rarely rose above "
-             r"about .30", WHITE),
-            (r"a correlation of .30 explains 9\% of the variance: \ was the rest the situation?", LOST),
-            (r"the book was read as saying that personality does not exist; \ Mischel later protested that reading", GREY_A),
-            (r"two decades of argument followed: \ the person-situation debate", YOU),
-        ], 6.6, 22, 0.38).move_to([3.0, -0.2, 0])
         tag = historical_tag(r"Mischel (1968)")
         with self.voiceover(
             "Forty years later the doubt became a crisis. <bookmark mark='a'/> In 1968, in Personality and "
@@ -75,10 +67,13 @@ class Mischel(VoiceoverScene):
             "<bookmark mark='c'/> The book was read as saying that personality doesn't exist, a reading Mischel "
             "later protested. <bookmark mark='d'/> Two decades of argument followed: the person-situation debate."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag), FadeIn(big), FadeIn(sub))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.say_(r"1968", "#5AC8FA"), B.pic("explosion"), h=2.6, w=3.6, buff=0.7), r"doubt became a crisis"),
+                B.Panel(B.pair(B.pic("scatter"), B.say_(r"$r \approx 0.3$", "#FF7A7A"), h=2.6, w=3.6, buff=0.7), r"a trait, against one act"),
+                B.Panel(B.pair(B.donut(0.09, "#4CD98A"), B.say_("?", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"nine percent explained: is the rest the situation?"),
+                B.Panel(B.pair(B.crossed(D.person(2.4)), D.book(1.8), h=2.6, w=3.6, buff=0.7), r"read as: personality doesn't exist"),
+                B.Panel(B.pair(B.pic("two_chairs"), B.pic("clock"), h=2.6, w=3.6, buff=0.7), r"two decades of argument"),
+            ], tag=tag)
         self.clear_scene()
 
     def world(self):

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych37.common import *  # noqa: F403
 
 
@@ -48,16 +51,6 @@ class Practice(VoiceoverScene):
         self.clear_scene()
 
     def dating(self):
-        head = heading(r"What a matching algorithm can know")
-        rows = rows_of([
-            (r"dating products often claim to find compatible partners from questionnaires", WHITE),
-            (r"chapter eight: \ questionnaires predict how choosy a person is and how desired, \ not the chemistry "
-             r"of a particular pair", AUTH),
-            (r"what such a service can do is put people in front of others likely to be interested at all, \ and "
-             r"let them meet: \ proximity and exposure, \ chapter seven", GOOD),
-            (r"and couple therapy, \ like any treatment, \ should be judged by randomized trials, \ not by how well a "
-             r"theory fits the couples it was built on", YOU),
-        ], 12.4, 22, 0.44).move_to([0, -0.3, 0])
         with self.voiceover(
             "And then there are the dating products. <bookmark mark='a'/> Many claim to find compatible partners "
             "from questionnaires. <bookmark mark='b'/> But chapter eight showed that questionnaires predict how "
@@ -67,8 +60,11 @@ class Practice(VoiceoverScene):
             "<bookmark mark='d'/> And couple therapy, like any treatment, should be judged by randomized trials, "
             "not by how well a theory fits the couples it was built on."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(D.phone(2.2), B.pic("heart"), h=2.6, w=3.6, buff=0.7), r"what a matching algorithm can know"),
+                B.Panel(B.then(B.pair(B.pic("clipboard")), B.pair(B.pic("heart"), B.say_("?", "#FF7A7A"))), r"many claim to find your match"),
+                B.Panel(B.then(B.pair(B.pic("clipboard")), B.pair(B.pic("crystal"), B.say_(r"0", "#4CD98A"))), r"they know how choosy you are, not the spark"),
+                B.Panel(B.pair(B.pic("door"), B.people(5, "#B79CFF"), h=2.6, w=3.6, buff=0.7), r"what they can do is make you meet"),
+                B.Panel(B.pair(B.pic("two_chairs"), B.pic("dice"), B.pic("shield_check"), h=2.2, w=3.0, buff=0.6), r"and therapy needs randomized trials"),
+            ])
         self.clear_scene()

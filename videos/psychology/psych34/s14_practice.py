@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych34.common import *  # noqa: F403
 
 
@@ -94,18 +97,6 @@ class Practice(VoiceoverScene):
         self.clear_scene()
 
     def spreading(self):
-        head = heading(r"Spreading a behaviour")
-        rows = rows_of([
-            (r"Bond and colleagues, \ 2012, \ \emph{Nature}: \ on the day of the 2010 US congressional elections, \ "
-             r"61 million Facebook users were randomly shown voting messages", WHITE),
-            (r"those shown which of their friends had voted were 0.39\% more likely to vote: \ small per person, \ "
-             r"about a third of a million votes in all", GOOD),
-            (r"close friends carried most of the effect, \ about four times the message's own", CROWD),
-            (r"for anything costly, \ seed clusters, \ not scattered celebrities: \ complex contagion needs "
-             r"reinforcement \ (chapter ten)", MODEL),
-            (r"and experiments like these on millions of people raise their own question: \ who agreed to take "
-             r"part?", AUTH),
-        ], 12.4, 22, 0.34).move_to([0, -0.3, 0])
         tag = published_tag(r"Bond et al.\ (2012)")
         with self.voiceover(
             "Last, spreading a behaviour. <bookmark mark='a'/> On the day of the 2010 United States congressional "
@@ -117,8 +108,12 @@ class Practice(VoiceoverScene):
             "scattered celebrities: complex contagion needs reinforcement. <bookmark mark='e'/> And experiments like "
             "this, on millions of people, raise their own question: who agreed to take part?"
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("megaphone"), B.pic("links"), h=2.6, w=3.6, buff=0.7), r"spreading a behaviour"),
+                B.Panel(B.row(D.phone(2.2), B.named(B.pair(B.say_(r"61", "#FF7A7A")), r"million people", size=40), B.pic("dice"), buff=0.9), r"election day, 2010"),
+                B.Panel(B.bars([(0, r"0", r"not shown", "#4CD98A"), (0.4, r"0.4", r"friends shown", "#B79CFF")], width=1.5, buff=1.6, size=48), r"percent more likely to vote, times millions"),
+                B.Panel(B.pair(D.person(2.2), B.pic("links"), D.person(2.2), h=2.2, w=3.0, buff=0.6), r"close friends carried most of it"),
+                B.Panel(B.pair(B.people(5, "#FF9F43"), B.say_(r"$+$", "#FF9F43"), B.people(5, "#FF9F43"), B.crossed(B.pic("megaphone")), h=1.9, w=2.4), r"for costly acts, clusters beat celebrities"),
+                B.Panel(B.pair(B.people(5, "#48D6C8"), B.pic("clipboard"), B.say_("?", "#48D6C8"), h=2.2, w=3.0, buff=0.6), r"and who agreed to take part?"),
+            ], tag=tag)
         self.clear_scene()

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych34.common import *  # noqa: F403
 from explainer.chapter_art import title_art
 
@@ -158,13 +161,6 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def question(self):
-        head = heading(r"Today: \ how much is decided by who is in the room?")
-        rows = rows_of([
-            (r"the famous studies: \ Asch's lines, \ Milgram's generator, \ Zimbardo's prison, \ the 38 witnesses",
-             AUTH),
-            (r"each as it was run, \ as it was retold, \ and as the record now shows it", CROWD),
-            (r"then the mathematics the famous studies never had: \ thresholds, \ networks and crowds", MODEL),
-        ], 12.4, 28, 0.5).move_to([0, -0.2, 0])
         with self.voiceover(
             "So this part asks how much of what you do is decided by who is in the room. <bookmark mark='a'/> It "
             "takes the famous studies: Asch's lines, Milgram's generator, Zimbardo's prison and the thirty-eight "
@@ -172,10 +168,12 @@ class Hook(VoiceoverScene):
             "it. <bookmark mark='c'/> Then it builds the mathematics those studies never had: thresholds, networks "
             "and crowds."
         ) as vo:
-            self.play(FadeIn(head))
-            for m, r in zip("abc", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.pair(B.people(5, "#5AC8FA"), B.pic("door"), B.say_("?", "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"who's in the room, and does it decide?"),
+                B.Panel(B.pair(B.pic("ruler"), B.pic("shock"), B.pic("lock"), B.say_(r"38", "#FF7A7A"), h=1.9, w=2.4), r"lines, a generator, a prison, 38 witnesses"),
+                B.Panel(B.pair(B.pic("two_docs"), D.film_roll(), D.magnifier(), h=2.2, w=3.0, buff=0.6), r"as run, as retold, as the record shows"),
+                B.Panel(B.pair(B.pic("dominoes"), B.pic("links"), B.people(5, "#B79CFF"), h=2.2, w=3.0, buff=0.6), r"then the mathematics they never had"),
+            ])
         self.clear_scene()
 
     def part(self):

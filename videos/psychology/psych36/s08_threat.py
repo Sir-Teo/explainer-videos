@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych36.common import *  # noqa: F403
 
 
@@ -19,16 +22,6 @@ class Threat(VoiceoverScene):
         self.clear_scene()
 
     def original(self):
-        head = heading(r"A test called diagnostic")
-        rows = rows_of([
-            (r"Steele and Aronson, \ 1995: \ Black and white Stanford students took a hard verbal test", WHITE),
-            (r"for some, \ it was described as diagnostic of intellectual ability; \ for others, \ as a laboratory "
-             r"problem-solving task", CROWD),
-            (r"Black students did worse when the test was called diagnostic", AUTH),
-            (r"the idea: \ the fear of confirming a stereotype about your group is itself a load on performance; \ "
-             r"it became one of the most cited findings in social psychology, \ and a basis for educational "
-             r"interventions", YOU),
-        ], 12.4, 22, 0.44).move_to([0, -0.3, 0])
         tag = historical_tag(r"Steele \& Aronson (1995)")
         with self.voiceover(
             "If stereotypes shape how others treat people, can they also shape how people perform? "
@@ -39,10 +32,13 @@ class Threat(VoiceoverScene):
             "stereotype about your group is itself a load on performance. It became one of the most cited findings "
             "in social psychology, and a basis for educational interventions."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pair(B.pic("exam"), B.people(5, "#5AC8FA"), B.say_("?", "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"can a stereotype change performance?"),
+                B.Panel(B.pair(B.say_(r"1995", "#FF7A7A"), B.pic("exam"), h=2.6, w=3.6, buff=0.7), r"a hard verbal test, at Stanford"),
+                B.Panel(B.row(B.named(B.pair(B.pic("clipboard")), r"measures ability", size=40), B.say_(r"or", "#4CD98A"), B.named(B.pair(B.pic("puzzle")), r"just a puzzle", size=40), buff=0.9), r"the same test, described two ways"),
+                B.Panel(B.pair(B.pic("clipboard"), B.crossed(B.pic("growth_line")), h=2.6, w=3.6, buff=0.7), r"called diagnostic, some did worse"),
+                B.Panel(B.pair(D.sack(1.8), B.pic("brain"), h=2.6, w=3.6, buff=0.7), r"the idea: fear is a load"),
+            ], tag=tag)
         self.clear_scene()
 
     def adjusted(self):

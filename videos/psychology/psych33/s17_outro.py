@@ -36,18 +36,6 @@ class Outro(VoiceoverScene):
     def your_numbers(self):
         a = load("acts")
         t = load("types")
-        head = heading(r"Your four numbers, \ checked")
-        rows = VGroup()
-        for n, q, ans, c in (
-            (r"1", r"one situation predicting another", rf"about {a['single']:.2f}", PERSON),
-            (r"2", r"sixteen situations predicting sixteen others", rf"about {a['observed'][-1]:.2f}", PERSON),
-            (r"3", r"the same four-letter type on retest", rf"about {pct(t['all4'][1])}", O_),
-            (r"4", r"the share of trait differences that come with genes", r"about 40\%", A_)):
-            rows.add(VGroup(label(n, font_size=30, color=c), wrapped_label(q, 7.0, 23, WHITE),
-                            label(ans, font_size=28, color=c)).arrange(RIGHT, buff=0.4))
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([0, 0.4, 0])
-        foot = wrapped_label(r"the gap between the first two numbers is the whole person-situation debate", 12.0, 22,
-                             YOU).to_edge(DOWN, buff=0.8)
         with self.voiceover(
             "First, your four numbers. <bookmark mark='a'/> One situation predicting another: about point three. "
             "Sixteen situations predicting sixteen others: close to point nine. The same four-letter type on "
@@ -55,11 +43,11 @@ class Outro(VoiceoverScene):
             "forty percent. <bookmark mark='b'/> The gap between the first two numbers is the whole person-situation "
             "debate."
         ) as vo:
-            self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in rows], lag_ratio=0.8), run_time=8.0)
-            vo.wait_until("b")
-            self.play(FadeIn(foot))
+            B.storyboard(self, vo, "ab", [
+                B.Panel(B.pair(B.say_(r"4", "#5AC8FA"), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"your four numbers, checked"),
+                B.Panel(B.row(B.named(B.pair(B.say_(rf"$0.3$", "#FF7A7A")), r"one situation", size=40), B.named(B.pair(B.say_(rf"$0.9$", "#FF7A7A")), r"sixteen", size=40), B.named(B.pair(B.say_(rf"{spct(t['all4'][1])}", "#FF7A7A")), r"same type again", size=40), B.named(B.pair(B.say_(r"$40\%$", "#FF7A7A")), r"with genes", size=40), buff=0.9), r"the four answers"),
+                B.Panel(B.then(B.pair(Dot(radius=0.22, color="#FF7A7A")), B.pair(B.pic("crowd_dots"))), r"that gap is the whole debate"),
+            ])
         self.clear_scene()
 
     def recap(self):

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.psychology.psych49.common import *  # noqa: F403
 
 
@@ -18,17 +21,6 @@ class Encoding(VoiceoverScene):
         self.clear_scene()
 
     def idea(self):
-        head = heading(r"Predict the brain from the stimulus")
-        eq = MathTex(r"y_v(\text{stimulus}) = \sum_k w_{vk}\, f_k(\text{stimulus}) + \varepsilon_v", font_size=38,
-                     color=MODEL).move_to([0, 1.6, 0])
-        rows = rows_of([
-            (r"decoding goes from brain to label; \ encoding goes the other way, \ from features of the stimulus to "
-             r"each voxel", WHITE),
-            (r"the features are a theory: \ edges and orientations, \ word meanings, \ a network's layer", MODEL),
-            (r"fit the weights with a penalty (ridge regression) on some stimuli; \ judge the model only on stimuli "
-             r"it has never seen", PERSON),
-            (r"Naselaris and colleagues set out the framework in 2011: \ a model earns its keep by prediction", GOOD),
-        ], 12.4, 21, 0.38).move_to([0, -1.0, 0])
         tag = published_tag(r"Naselaris et al.\ (2011)")
         with self.voiceover(
             "Encoding models turn the arrow around. <bookmark mark='a'/> Decoding goes from the brain to a label. "
@@ -38,10 +30,13 @@ class Encoding(VoiceoverScene):
             "model is judged only on stimuli it has never seen. <bookmark mark='d'/> Thomas Naselaris and colleagues "
             "set out the framework in 2011. A model earns its keep by prediction."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag), FadeIn(eq))
-            for m, r in zip("abcd", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.then(B.pair(D.phone(2.2)), B.pair(B.pic("brain"))), r"turn the arrow around"),
+                B.Panel(B.then(B.pair(B.pic("hues"), B.pic("speech"), B.pic("robot_head"), h=1.7, w=2.2), B.pair(B.pic("brain"), h=1.7, w=2.2)), r"from features, to each voxel"),
+                B.Panel(B.pair(B.pic("light_bulb"), B.say_(r"$=$", "#4CD98A"), B.pic("two_docs"), h=2.2, w=3.0, buff=0.6), r"the features are the theory"),
+                B.Panel(B.pair(B.say_(r"$\hat w$", "#B79CFF"), B.pic("lever"), B.pic("snip"), h=2.2, w=3.0, buff=0.6), r"fitted with a penalty, tested on the unseen"),
+                B.Panel(B.pair(B.pic("crystal"), D.trophy(2.0), h=2.6, w=3.6, buff=0.7), r"a model earns its keep by prediction"),
+            ], tag=tag)
         self.clear_scene()
 
     def ceiling(self):
@@ -87,17 +82,6 @@ class Encoding(VoiceoverScene):
         self.clear_scene()
 
     def maps(self):
-        head = heading(r"Maps of meaning")
-        rows = rows_of([
-            (r"2016: \ Alexander Huth and colleagues played hours of stories to a handful of people in the scanner", WHITE),
-            (r"each word was described by its meaning, \ as a list of numbers; \ each voxel got its own weights", MODEL),
-            (r"the fitted weights tiled much of cortex with patches tuned to meanings: \ people, \ places, \ numbers, "
-             r"\ and more, \ in both hemispheres", PERSON),
-            (r"maps from few people, \ each scanned for hours: \ precise for them, \ and a question for everyone else",
-             AUTH),
-            (r"the same method maps Part 23's language network, \ and is how today's language models are compared with "
-             r"brains", YOU),
-        ], 12.4, 22, 0.4).move_to([0, -0.3, 0])
         tag = published_tag(r"Huth et al.\ (2016)")
         with self.voiceover(
             "Encoding models made a striking map. <bookmark mark='a'/> In 2016 Alexander Huth and colleagues played "
@@ -108,8 +92,12 @@ class Encoding(VoiceoverScene):
             "them, and an open question for everyone else. <bookmark mark='e'/> The same method maps Part 23's "
             "language network, and it's how today's language models are compared with brains."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for m, r in zip("abcde", rows):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pair(B.pic("brain"), B.pic("world"), h=2.6, w=3.6, buff=0.7), r"a striking map"),
+                B.Panel(B.pair(D.headset(2.0), D.book(1.8), B.pic("clock"), h=2.2, w=3.0, buff=0.6), r"2016: hours of stories in the scanner"),
+                B.Panel(B.then(B.pair(B.say_("word", "#5AC8FA")), B.pair(B.say_(r"$0.3\ \ 1.2\ \ -0.7$", "#4CD98A"))), r"each word becomes a list of numbers"),
+                B.Panel(B.pair(B.pic("brain"), B.pic("hues"), h=2.6, w=3.6, buff=0.7), r"patches for people, places, numbers"),
+                B.Panel(B.pair(B.people(5, "#FF9F43"), B.say_("?", "#FF9F43"), h=2.6, w=3.6, buff=0.7), r"precise for a few; open for everyone else"),
+                B.Panel(B.pair(B.pic("robot_head"), B.say_(r"$\sim$", "#48D6C8"), B.pic("brain"), h=2.2, w=3.0, buff=0.6), r"and how language models meet brains"),
+            ], tag=tag)
         self.clear_scene()
