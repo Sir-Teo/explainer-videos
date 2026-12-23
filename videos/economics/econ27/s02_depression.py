@@ -20,8 +20,8 @@ class Depression(VoiceoverScene):
         yrs = np.array(d["years"])
         g = 100 * np.array(d["gnp"]) / d["gnp"][0]
         p = 100 * np.array(d["deflator"]) / d["deflator"][0]
-        ax = plane([1928.5, 1941.5], [60, 130], center=LEFT * 1.8 + DOWN * 0.3, x_length=8.4, y_length=4.8,
-                   xticks=[1929, 1931, 1933, 1935, 1937, 1939, 1941], yticks=[60, 80, 100, 120],
+        ax = plane([1928.5, 1941.5], [60, 145], center=LEFT * 1.8 + DOWN * 0.3, x_length=8.4, y_length=4.8,
+                   xticks=[1929, 1931, 1933, 1935, 1937, 1939, 1941], yticks=[60, 80, 100, 120, 140],
                    ylabel=r"1929 $= 100$", xfmt=lambda v: f"{v:.0f}", yfmt=lambda v: f"{v:.0f}", font_size=16)
         base = seg(ax, 1928.5, 100, 1941.5, 100, color=GREY_D, width=2)
         gl = path(ax, yrs, g, color=OUTPUT, width=4, smooth=False)

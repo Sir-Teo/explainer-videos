@@ -46,6 +46,7 @@ class Linking(VoiceoverScene):
                  ylabel=r"anchor, \ last year's", center=[-4.0, 0.2, 0], font_size=13)
         pts = VGroup(*[Dot(A.ax.c2p(x, y), radius=0.07, color=PERSON) for x, y in zip(d["anchor_y"], d["anchor_x"])])
         xx = np.linspace(-3.5, 3.5, 50)
+        xx = xx[np.abs(d["A"] * xx + d["B"]) <= 3.5]
         fit = curve(A.ax, xx, d["A"] * xx + d["B"], GOOD, stroke_width=3)
         ident = DashedLine(A.ax.c2p(-3.5, -3.5), A.ax.c2p(3.5, 3.5), color=GREY_B, stroke_width=1.5)
         eq = MathTex(r"A = \frac{\mathrm{SD}(b^{\text{old}})}{\mathrm{SD}(b^{\text{new}})}, \quad B = \bar b^{\text{old}}"

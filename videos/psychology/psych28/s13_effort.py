@@ -98,12 +98,12 @@ class Effort(VoiceoverScene):
     def evc_difficulty(self):
         d = load("effort")
         head = heading(r"Effort against difficulty")
-        A = axes([0, 2.6], [0, 2.2], x_length=5.8, y_length=3.6, xticks=[0, 0.5, 1.0, 1.5, 2.0, 2.5],
+        A = axes([0, 2.6], [0, 2.8], x_length=5.8, y_length=3.6, xticks=[0, 0.5, 1.0, 1.5, 2.0, 2.5],
                  yticks=[0, 1, 2], xfmt=lambda v: f"{v:g}", yfmt=lambda v: f"{v:g}", xlabel=r"difficulty",
                  ylabel=r"control chosen, \ $u^*$", center=[-3.3, -0.2, 0], font_size=16)
         cl = curve(A.ax, d["difficulty"], d["u_lo"], BODY, 4)
         ch = curve(A.ax, d["difficulty"], d["u_hi"], WANT, 4)
-        key = legend([(BODY, r"reward 4"), (WANT, r"reward 8")], font_size=17).move_to(A.ax.c2p(0.45, 1.9))
+        key = legend([(BODY, r"reward 4"), (WANT, r"reward 8")], font_size=17).move_to(A.ax.c2p(0.45, 2.4))
         rows = rows_of([
             (r"as the task gets harder, \ control rises to meet it", WHITE),
             (rf"until success costs more than it is worth: \ then effort drops to nothing, \ at difficulty "

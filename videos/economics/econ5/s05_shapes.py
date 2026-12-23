@@ -30,7 +30,7 @@ class Shapes(VoiceoverScene):
         chord = DashedLine(a.c2p(*p1), a.c2p(*p2), color=GREY_B, stroke_width=2.5)
         dm = Dot(a.c2p(*mid), radius=0.1, color=PASS)
         slopes = VGroup()
-        for x in (1.5, 4.0, 8.0):
+        for x in (1.8, 4.0, 8.0):
             y = 16 / x
             k = y / x                 # MRS = y / x
             dx = 1.1 / np.sqrt(1 + k * k)      # the same length on screen, however steep
