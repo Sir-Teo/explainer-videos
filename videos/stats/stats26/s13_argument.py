@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer.boards import board_section
 from explainer.industry import draw as D
 from explainer import storyboard as B
 
@@ -50,33 +51,19 @@ class Argument(StatsScene):
         self.clear_scene()
 
     def coherence(self):
-        rows = [
-            cmath(r"\text{Dutch book}", r":", r"\text{incoherent odds } \Rightarrow \text{ a sure loss}", font_size=30),
-            cmath(r"\text{Cox (1946)}", r":", r"\text{consistent plausibility } \Rightarrow \text{ the probability rules}", font_size=28),
-            cmath(r"\text{Savage (1954)}", r":", r"\text{coherent preferences } \Rightarrow \text{ utility} \times \text{probability}", font_size=28),
-            cmath(r"\text{conclusion}", r":", r"\text{conditioning uses Bayes; priors and models still need reasons}", font_size=30),
-        ]
-        rows[3][2].set_color(SHRUNK)
-        whys = [why(r"de Finetti (1937)"), why(r"plausible reasoning, \ axiomatized"), why(r"chapter nine"),
-                why(r"the Bayesian's strongest card")]
-        intro = label('Representation theorems require their full sets of assumptions', font_size=36).move_to([0, 3.3, 0])
-        if intro.width > 12.5:
-            intro.width = 12.5
-        with self.voiceover(
+        board_section(self, [
+            ("dice !wallet", r"bets that cannot be beaten for sure"),
+            ("links scales", r"rules any sensible belief must follow"),
+            ("heart scales", r"or any sensible choice"),
+            ("brain ?", r"but none of them picks your prior"),
+        ], narration=(
             "<bookmark mark='a'/> Dutch-book arguments connect probabilistic coherence to avoiding sure-loss bets "
             "under specified betting assumptions. <bookmark mark='b'/> Cox obtains probability rules under additional"
             " regularity and richness axioms for plausibility. Consistency alone is not the full theorem. <bookmark "
             "mark='c'/> Savage similarly requires his full preference axioms for an expected-utility representation. "
             "<bookmark mark='d'/> Conditioning a specified joint probability model on new data gives Bayes's rule. "
             "These arguments do not select a unique prior or likelihood, or establish that a model is empirically "
-            "correct."
-        ) as vo:
-            self.add(intro)
-            step = ladder(self, rows, whys, keep=4, top=2.6, x=-0.9, buff=0.85, edge=6.9)
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                step(k, transform=False)
-        self.clear_scene()
+            "correct."))
 
     def objections(self):
         with self.voiceover(
@@ -96,31 +83,17 @@ class Argument(StatsScene):
         self.clear_scene()
 
     def calibrated(self):
-        rows = [
-            cmath(r"\text{Rubin (1984)}", r":", r"\text{Bayesianly justifiable, \ frequency calculations}", font_size=28),
-            cmath(r"\text{Box (1980)}", r":", r"\text{Bayes to estimate, \ frequency to criticize}", font_size=28),
-            cmath(r"\text{Little (2006)}", r":", r"\text{calibrated Bayes}", font_size=30),
-            cmath(r"\text{the Board}", r":", r"\text{judges credible intervals by coverage too}", font_size=30),
-        ]
-        rows[2][2].set_color(SHRUNK)
-        whys = [why(r"models built Bayesianly, \ judged by repeated use"), why(r"posterior inside, \ checks outside"),
-                why(r"a working compromise"), why(r"chapter eleven's rows")]
-        intro = label('Repeated-use calculations complement model-based inference', font_size=36).move_to([0, 3.3, 0])
-        if intro.width > 12.5:
-            intro.width = 12.5
-        with self.voiceover(
+        board_section(self, [
+            ("brain repeat", r"Bayes, \ checked by repeated use"),
+            ("brain magnifier", r"Bayes to estimate, \ frequency to criticize"),
+            ("two_chairs", r"calibrated Bayes"),
+            ("mosaic_cells shield_check", r"just what our Board does"),
+        ], narration=(
             "<bookmark mark='a'/> A working compromise has grown up. Donald Rubin argued in 1984 for Bayesian answers whose "
             "behaviour in repeated use is checked by frequency calculations. <bookmark mark='b'/> George Box put it as "
             "Bayes for estimation within a model, frequentist reasoning for criticizing the model. <bookmark mark='c'/> "
             "Roderick Little calls it calibrated Bayes. <bookmark mark='d'/> It is what this series' Coverage Board does when "
-            "it holds credible intervals to the standard of coverage."
-        ) as vo:
-            self.add(intro)
-            step = ladder(self, rows, whys, keep=4, top=2.6, x=-0.9, buff=0.85, edge=6.9)
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                step(k, transform=False)
-        self.clear_scene()
+            "it holds credible intervals to the standard of coverage."))
 
     def schools_differ(self):
         hdr = [r"", r"\textbf{frequentist}", r"\textbf{Bayesian}"]

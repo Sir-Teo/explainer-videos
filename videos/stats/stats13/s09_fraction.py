@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer.boards import board_section
 from videos.stats.stats13.common import *  # noqa: F403
 
 
@@ -186,32 +187,19 @@ class Fraction(StatsScene):
         self.clear_scene()
 
     def resolution(self):
-        rows = [
-            cmath(r"\text{resolution III}", r":", r"\text{main effects aliased with 2-factor interactions}", font_size=30),
-            cmath(r"\text{resolution IV}", r":", r"\text{main effects clear; \ 2fi's aliased with each other}", font_size=30),
-            cmath(r"\text{resolution V}", r":", r"\text{main effects and 2fi's all clear}", font_size=30),
-            cmath(r"2^{4-1},\ I = ABCD", r":", r"\text{resolution IV: \ the shortest word has 4 letters}", font_size=30),
-        ]
-        rows[3][2].set_color(OBS)
-        whys = [why(r"screening only"), why(r"the common workhorse"), why(r"nearly as good as the full factorial"),
-                why(r"Box \& Hunter (1961)")]
-        intro = label('Resolution describes which effects share a column', font_size=36)
-        with self.voiceover(
+        board_section(self, [
+            ("results sieve", r"Box and Hunter ranked the fractions"),
+            ("sieve magnifier", r"three: \ good for a first screening"),
+            ("venn", r"four: \ main effects clear, \ pairs still mixed"),
+            ("two_squares shield_check", r"five: \ both are clear"),
+            ("$ABCD$", r"ours has four letters, \ so resolution four"),
+        ], narration=(
             "George Box and Stuart Hunter classified fractions by their resolution. <bookmark mark='a'/> In a resolution three "
             "design, main effects are aliased with two-factor interactions: good only for a first screening. "
             "<bookmark mark='b'/> In resolution four, main effects are clear of two-factor interactions, but those are "
             "aliased with each other. <bookmark mark='c'/> In resolution five, main effects and two-factor interactions are all "
             "clear of each other. <bookmark mark='d'/> The resolution is the length of the shortest word in the defining "
-            "relation. Ours, A B C D, has four letters: resolution four, which is exactly what the table showed."
-        ) as vo:
-            self.play(FadeIn(intro))
-            step = ladder(self, rows, whys, keep=4, top=2.6, x=-1.2, buff=0.7, edge=6.9)
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                step(k, transform=False)
-                if k == 0:
-                    self.play(FadeOut(intro), run_time=0.25)
-        self.clear_scene()
+            "relation. Ours, A B C D, has four letters: resolution four, which is exactly what the table showed."))
 
     def sign_grid(self, M, center, cell=0.42, names=None, font_size=20):
         M = np.asarray(M)

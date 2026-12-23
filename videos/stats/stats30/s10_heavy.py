@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer.boards import board_section
 from explainer.industry import draw as D
 from explainer import storyboard as B
 
@@ -209,30 +210,17 @@ class Heavy(StatsScene):
         self.clear_scene()
 
     def vectors(self):
-        rows = [
-            cmath(r"\text{vectors}", r":", r"\text{the coordinate-wise median of means is not enough}", font_size=28),
-            cmath(r"\text{tournaments}", r":", r"\text{directional comparisons of candidate centers using block statistics}", font_size=30),
-            cmath(r"\text{rate}", r":", r"\sqrt{\mathrm{tr}\,\Sigma / n} + \sqrt{\|\Sigma\| \log(1/\delta)/n}", font_size=30),
-            cmath(r"\text{computation}", r":", r"\text{polynomial time: \ Hopkins (2020)}", font_size=30),
-        ]
-        rows[2][2].set_color(MOMC)
-        whys = [why(r"its error grows with dimension"), why(r"Lugosi \& Mendelson (2019)"), why(r"as if the data were Gaussian"),
-                why(r"Cherapanamjeri, \ Flammarion \& Bartlett (2019)")]
-        with self.voiceover(
+        board_section(self, [
+            ("compass ? maze", r"one axis at a time loses in many dimensions"),
+            ("trophy lineup", r"a tournament of centres"),
+            ("target star", r"as good as a bell curve would give"),
+            ("clock laptop", r"fast enough only since 2019"),
+        ], narration=(
             "<bookmark mark='a'/> In many dimensions, applying median of means coordinate by coordinate loses a factor that "
             "grows with dimension. <bookmark mark='b'/> Gábor Lugosi and Shahar Mendelson's tournaments compare block means "
             "in every direction and pick the point that wins most contests. <bookmark mark='c'/> They achieve the error a "
             "Gaussian sample mean would have, with only a covariance assumed. <bookmark mark='d'/> Making that computable in "
-            "polynomial time took until 2019 and 2020, in work by Samuel Hopkins and others, and it is part of Part 60."
-        ) as vo:
-            intro=label('Directional methods can achieve covariance-dependent deviation rates',font_size=36).move_to([0,3.3,0])
-            if intro.width>12.5:intro.width=12.5
-            self.play(FadeIn(intro))
-            step = ladder(self, rows, whys, keep=4, top=2.6, x=-0.9, buff=0.85, edge=6.9)
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                step(k, transform=False)
-        self.clear_scene()
+            "polynomial time took until 2019 and 2020, in work by Samuel Hopkins and others, and it is part of Part 60."))
 
     def skew(self):
         rows = [

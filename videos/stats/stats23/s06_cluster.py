@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer.boards import board_section
 from explainer.stats.board import coverage_board, load_all
 from videos.stats.stats23.common import *  # noqa: F403
 
@@ -192,19 +193,12 @@ class Cluster(StatsScene):
         self.clear_scene()
 
     def level(self):
-        rows = [
-            cmath(r"\text{which level?}", r":", r"\text{pupils, \ schools, \ towns, \ regions}", font_size=30),
-            cmath(r"\text{design view}", r":", r"\text{cluster where the treatment was assigned}", font_size=30),
-            cmath(r"\text{two-way}", r":", r"V = V_{\text{school}} + V_{\text{year}} - V_{\text{school} \times \text{year}}", font_size=30),
-            cmath(r"\text{too coarse}", r":", r"\text{fewer clusters; not automatically conservative}", font_size=30),
-        ]
-        rows[1][2].set_color(CLUSTER)
-        whys = [why(r"each level nests the one before"), why(r"Abadie, \ Athey, \ Imbens \& Wooldridge (2023)"),
-                why(r"Cameron, \ Gelbach \& Miller (2011)"), why(r"the trade-off of the Board's two rows")]
-        intro = label('Choose clustering from treatment assignment and sampling design', font_size=36).move_to([0, 3.3, 0])
-        if intro.width > 12.5:
-            intro.width = 12.5
-        with self.voiceover(
+        board_section(self, [
+            ("mortarboard schoolhouse city ?", r"cluster by pupil, \ school or town?"),
+            ("dice > schoolhouse", r"where the treatment was handed out"),
+            ("schoolhouse + calendar", r"two ways at once: \ add both, \ take off the overlap"),
+            ("p5 dip", r"too few clusters, \ and the error bar wobbles"),
+        ], narration=(
             "<bookmark mark='a'/> At which level should you cluster: pupils, schools, towns, or regions? <bookmark "
             "mark='b'/> Alberto Abadie, Susan Athey, Guido Imbens and Jeffrey Wooldridge argue from the design: "
             "cluster at the level where the treatment was assigned, or where the sample was drawn. Here the programme"
@@ -212,14 +206,7 @@ class Cluster(StatsScene):
             "dimensions at once, say schools and years, two-way clustering adds the two one-way variances and "
             "subtracts their intersection. <bookmark mark='d'/> Coarser clustering can reduce the available "
             "independent units and make variance estimates unreliable; it is not automatically conservative. "
-            "Few-cluster two-way estimates can even be indefinite."
-        ) as vo:
-            self.add(intro)
-            step = ladder(self, rows, whys, keep=4, top=2.6, x=-0.9, buff=0.85, edge=6.9)
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                step(k, transform=False)
-        self.clear_scene()
+            "Few-cluster two-way estimates can even be indefinite."))
 
     def model_it(self):
         rows = [

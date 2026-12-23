@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer.boards import board_section
 from explainer.industry import draw as D
 from explainer import storyboard as B
 
@@ -29,26 +30,13 @@ class Semiparametric(StatsScene):
         self.chapter(5, r"Semiparametric BvM, \ and its failures", r"In infinite dimensions, \ credible is not confident", lit=(1999,), part=PART, said="Chapter five. Semiparametric Bernstein–von Mises, and its failures: in infinite dimensions, credible is not confident.")
 
     def failures(self):
-        rows = [
-            cmath(r"\text{Cox (1993)}", r":", r"\text{GP regression: \ bands can cover near } 0", font_size=32),
-            cmath(r"\text{Freedman (1999)}", r":", r"\text{no BvM for the whole function}", font_size=32),
-            cmath(r"\text{the reason}", r":", r"\text{spread and error differ in size}", font_size=32),
-            cmath(r"\text{in a ball}", r":", r"\text{right size, \ wrong centre}", font_size=32),
-        ]
-        rows[0][-1].set_color(BADC)
-        rows[1][-1].set_color(BADC)
-        whys = [why(r"``an analysis of Bayesian inference''"), why(r"``Wald lecture''"), why(r"bias $\gg$ spread"), why(r"chapter 9's question")]
-        heading = label('Strong-norm infinite-dimensional normal approximation can fail', font_size=34).move_to([0, 3.3, 0])
-        if heading.width > 12.5: heading.width = 12.5
-        self.add(heading)
-        with self.voiceover(
-            "<bookmark mark='a'/> In 1993, Dennis Cox showed that for Gaussian-process regression, a ninety-five percent credible band for the regression function can have frequentist coverage close to zero. <bookmark mark='b'/> In 1999, David Freedman showed in the Gaussian white-noise model that the Bernstein–von Mises theorem fails for the function as a whole: the classical strong-norm infinite-dimensional normal approximation can fail. This does not rule out finite-dimensional marginals or BvM in weaker multiscale spaces. <bookmark mark='c'/> The reason is that in infinitely many dimensions the posterior's spread and the posterior mean's error need not be of the same size. <bookmark mark='d'/> A credible ball can be the right size and still be centred in the wrong place, so that the truth falls outside nearly always."
-        ) as vo:
-            step = ladder(self, rows, whys, keep=4, top=2.6, x=-0.9, buff=0.85, edge=6.9)
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                step(k, transform=False)
-        self.clear_scene()
+        board_section(self, [
+            ("intervals !shield_check", r"promised 95\%, \ and covered almost never"),
+            ("!bell", r"the bell curve limit fails for whole curves"),
+            ("ruler ? ruler", r"spread and error part ways"),
+            ("target !pin", r"right size, \ wrong place"),
+        ], narration=(
+            "<bookmark mark='a'/> In 1993, Dennis Cox showed that for Gaussian-process regression, a ninety-five percent credible band for the regression function can have frequentist coverage close to zero. <bookmark mark='b'/> In 1999, David Freedman showed in the Gaussian white-noise model that the Bernstein–von Mises theorem fails for the function as a whole: the classical strong-norm infinite-dimensional normal approximation can fail. This does not rule out finite-dimensional marginals or BvM in weaker multiscale spaces. <bookmark mark='c'/> The reason is that in infinitely many dimensions the posterior's spread and the posterior mean's error need not be of the same size. <bookmark mark='d'/> A credible ball can be the right size and still be centred in the wrong place, so that the truth falls outside nearly always."))
 
     def chart(self):
         d = load("semipar")

@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer.boards import board_section
 from explainer.industry import draw as D
 from explainer import storyboard as B
 
@@ -95,26 +96,13 @@ class Hook(StatsScene):
         self.clear_scene()
 
     def history(self):
-        rows = [
-            cmath(r"\text{Cox (1975)}", r":", r"\text{split the sample: \ select on one half, \ test on the other}", font_size=34),
-            cmath(r"\text{Leeb \& P\"otscher (2006)}", r":", r"\text{limits on uniform post-selection distribution estimation}", font_size=32),
-            cmath(r"\text{Berk et al. (2013)}", r":", r"\text{cover every model: \ PoSI}", font_size=34),
-            cmath(r"\text{Lee et al. (2016)}", r":", r"\text{condition on selection, \ exactly}", font_size=34),
-        ]
-        rows[1][-1].set_color(NAIVEC)
-        rows[3][-1].set_color(CONDC)
-        whys = [why(r"the oldest fix"), why(r"an impossibility theorem"), why(r"simultaneity"), why(r"the polyhedral lemma")]
-        head = label(r"Half a century of repairs", font_size=32, color=SELC).move_to([0, 3.3, 0])
-        if head.width > 12.5: head.width = 12.5
-        self.add(head)
-        with self.voiceover(
-            "<bookmark mark='a'/> A short history. In 1975 David Cox analysed sample splitting: select on one half of the data and test on the other. <bookmark mark='b'/> In 2006 Hannes Leeb and Benedikt Pötscher proved a sobering impossibility: the distribution of an estimator after model selection depends on unknown parameters in a way that cannot be estimated uniformly, under the paper's model-selection conditions. This rules out a uniform distribution-estimation fix there, not every form of valid post-selection inference. <bookmark mark='c'/> The response came in two forms. Berk and colleagues in 2013 covered every model at once. <bookmark mark='d'/> Lee, Sun, Sun and Taylor in 2016 conditioned on the selection, exactly and computably, and the field of selective inference grew from there."
-        ) as vo:
-            step = ladder(self, rows, whys, keep=4, top=2.6, x=-0.9, buff=0.85, edge=6.9)
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                step(k, transform=False)
-        self.clear_scene()
+        board_section(self, [
+            ("snip two_docs", r"1975: \ choose on one half, \ test on the other"),
+            ("!wrench stop_sign", r"2006: \ no one-size repair"),
+            ("umbrella options", r"2013: \ cover every model"),
+            ("lock sieve", r"2016: \ allow for the choice made"),
+        ], narration=(
+            "<bookmark mark='a'/> A short history. In 1975 David Cox analysed sample splitting: select on one half of the data and test on the other. <bookmark mark='b'/> In 2006 Hannes Leeb and Benedikt Pötscher proved a sobering impossibility: the distribution of an estimator after model selection depends on unknown parameters in a way that cannot be estimated uniformly, under the paper's model-selection conditions. This rules out a uniform distribution-estimation fix there, not every form of valid post-selection inference. <bookmark mark='c'/> The response came in two forms. Berk and colleagues in 2013 covered every model at once. <bookmark mark='d'/> Lee, Sun, Sun and Taylor in 2016 conditioned on the selection, exactly and computably, and the field of selective inference grew from there."))
 
     def window(self):
         A = axes([-3, 5], [0, 2.6], x_length=8.4, y_length=4.0, xlabel=r"the statistic", ylabel=r"density",

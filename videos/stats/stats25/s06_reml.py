@@ -1,7 +1,7 @@
 from __future__ import annotations
 
-import numpy as np
 
+from explainer.boards import board_section
 from videos.stats.stats25.common import *  # noqa: F403
 
 
@@ -127,30 +127,16 @@ class REML(StatsScene):
         self.clear_scene()
 
     def compare(self):
-        rows = [
-            cmath(r"\text{REML}", r":", r"\text{variance components; \ the default}", font_size=30),
-            cmath(r"\text{ML}", r":", r"\text{LR tests of fixed effects; \ AIC across fixed parts}", font_size=30),
-            cmath(r"\text{both}", r":", r"\text{the same } \hat\beta \text{ given the variances}", font_size=30),
-            cmath(r"\text{Bayes}", r":", r"\text{integrate the fixed effects out, \ as REML does}", font_size=30),
-        ]
-        rows[0][2].set_color(SHRUNK)
-        whys = [why(r"lme4's default"), why(r"REML likelihoods differ in their contrasts"), why(r"GLS either way"),
-                why(r"REML is a flat-prior marginal likelihood: \ Part 26")]
-        intro = label('Restricted likelihood comparisons require the same fixed-effect space', font_size=36).move_to([0, 3.3, 0])
-        if intro.width > 12.5:
-            intro.width = 12.5
-        with self.voiceover(
+        board_section(self, [
+            ("wrench star", r"REML, \ for the spread"),
+            ("two_docs scales", r"full likelihood, \ to compare models"),
+            ("target = target", r"given the spread, \ the same answer"),
+            ("brain ruler", r"and it has a Bayesian reading"),
+        ], narration=(
             "<bookmark mark='a'/> So: REML for variance components, the default in most software. <bookmark "
             "mark='b'/> Maximum likelihood when comparing models with different fixed effects, by likelihood ratio or"
             " AIC, because restricted likelihoods with different fixed effects are built from different contrasts. "
             "<bookmark mark='c'/> Given the variances, both give the same GLS estimates. <bookmark mark='d'/> And "
             "REML has a Bayesian reading: it is proportional, for fixed X and a fixed normalization, to integrating "
             "beta against a flat prior. Its arbitrary improper-prior constant prevents comparing different "
-            "fixed-effect spaces."
-        ) as vo:
-            self.add(intro)
-            step = ladder(self, rows, whys, keep=4, top=2.6, x=-0.9, buff=0.85, edge=6.9)
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                step(k, transform=False)
-        self.clear_scene()
+            "fixed-effect spaces."))

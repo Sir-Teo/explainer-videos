@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer.boards import board_section
 from explainer.industry import draw as D
 from explainer import storyboard as B
 
@@ -48,30 +49,18 @@ class Immortal(StatsScene):
         self.clear_scene()
 
     def mechanism(self):
-        rows = [
-            cmath(r"\text{ever-treated}", r":", r"\text{classified by what happens later}", font_size=30),
-            cmath(r"\text{those treated}", r":", r"\text{survived at least until treatment}", font_size=30),
-            cmath(r"\text{fix}", r":", r"x(t) = 1\{\text{treated by } t\}: \ \text{a time-varying covariate}", font_size=30),
-            cmath(r"\text{or}", r":", r"\text{landmark: \ classify at a fixed time, \ follow from there}", font_size=30),
-        ]
-        rows[2][-1].set_color(SURVC)
-        whys = [why(r"looking into the future"), why(r"guaranteed survival"), why(r"start-stop rows"), why(r"Anderson et al.\ (1983)")]
-        with self.voiceover(
+        board_section(self, [
+            ("crystal clipboard", r"sorting people by what comes later"),
+            ("heart shield_check", r"the treated had to live that long"),
+            ("calendar pill_bottle", r"count them as untreated until it starts"),
+            ("pin clock", r"or sort everyone on one fixed day"),
+        ], narration=(
             "<bookmark mark='a'/> The general mistake: classifying people at the start of follow-up by something that"
             " happens to them later. <bookmark mark='b'/> Whoever ends up treated must have survived until treatment,"
             " so the treated group is guaranteed a stretch of survival. <bookmark mark='c'/> Correcting the time "
             "classification requires treatment to be a covariate that switches on when it starts: each person "
             "contributes untreated time until then, and treated time after, using chapter nine's start-stop rows. "
-            "<bookmark mark='d'/> Or classify everyone at a fixed landmark time and follow from there."
-        ) as vo:
-            heading = label('Treatment status must follow the actual treatment clock', font_size=36).move_to([0,3.3,0])
-            if heading.width > 12.5: heading.width = 12.5
-            self.play(FadeIn(heading))
-            step = ladder(self, rows, whys, keep=4, top=2.6, x=-0.6, buff=0.85, edge=6.9)
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                step(k, transform=False)
-        self.clear_scene()
+            "<bookmark mark='d'/> Or classify everyone at a fixed landmark time and follow from there."))
 
     def _stair(self, ax, k, col, end):
         t, s = np.asarray(k["t"], float), np.asarray(k["surv"], float)

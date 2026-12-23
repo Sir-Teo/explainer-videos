@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer.boards import board_section
 from videos.stats.stats56.common import *  # noqa: F403
 
 
@@ -175,22 +176,10 @@ class Clustering(StatsScene):
         self.clear_scene()
 
     def extensions(self):
-        rows = [
-            cmath(r"\sigma \text{ unknown}", r":", r"\text{a fixed known upper bound is conservative}", font_size=32),
-            cmath(r"\text{many clusters}", r":", r"\text{test each pair; \ multiplicity, \ again}", font_size=34),
-            cmath(r"\text{other problems}", r":", r"\text{changepoints, \ PCA, \ trees}", font_size=32),
-            cmath(r"\text{or}", r":", r"\text{thin first: \ cluster on one part, \ test on the other}", font_size=32),
-        ]
-        rows[3][-1].set_color(SPLITC)
-        whys = [why(r"sample SD is not a certified upper bound"), why(r"Part 33"), why(r"the same perturbation idea"), why(r"for count data")]
-        head = label(r"Unknown variance, and many clusters", font_size=32, color=SELC).move_to([0, 3.3, 0])
-        if head.width > 12.5: head.width = 12.5
-        self.add(head)
-        with self.voiceover(
-            "<bookmark mark='a'/> Some practicalities. A fixed known upper bound on sigma is conservative in this truncated chi model. The sample standard deviation is not such a bound. An estimated upper bound needs its own error budget or a justified conditional argument. <bookmark mark='b'/> With many clusters, every pair can be tested, and the multiplicity of Part thirty-three returns. <bookmark mark='c'/> The same perturbation idea gives selective tests after detecting changepoints, after principal components, and after fitting trees. <bookmark mark='d'/> And for count data such as gene expression, chapter five's thinning gives a simpler route: cluster on one thinned copy, test on the other."
-        ) as vo:
-            step = ladder(self, rows, whys, keep=4, top=2.6, x=-0.9, buff=0.85, edge=6.9)
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                step(k, transform=False)
-        self.clear_scene()
+        board_section(self, [
+            ("ruler ?", r"what if the noise level is unknown?"),
+            ("hubs*3", r"many clusters, \ many tests"),
+            ("steps btree", r"the same idea for change points and trees"),
+            ("helix two_docs", r"counts: \ cluster on one half, \ test on the other"),
+        ], narration=(
+            "<bookmark mark='a'/> Some practicalities. A fixed known upper bound on sigma is conservative in this truncated chi model. The sample standard deviation is not such a bound. An estimated upper bound needs its own error budget or a justified conditional argument. <bookmark mark='b'/> With many clusters, every pair can be tested, and the multiplicity of Part thirty-three returns. <bookmark mark='c'/> The same perturbation idea gives selective tests after detecting changepoints, after principal components, and after fitting trees. <bookmark mark='d'/> And for count data such as gene expression, chapter five's thinning gives a simpler route: cluster on one thinned copy, test on the other."))

@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer.boards import board_section
 from explainer.industry import draw as D
 from explainer import storyboard as B
 
@@ -52,7 +53,6 @@ class SparseBayes(StatsScene):
         self.clear_scene()
 
     def shrinkage(self):
-        from explainer.stats.kit import bnp as BN
 
         y = np.linspace(-7, 7, 141)
         tau = 0.1
@@ -140,26 +140,13 @@ class SparseBayes(StatsScene):
         self.clear_scene()
 
     def computation(self):
-        rows = [
-            cmath(r"\text{spike-and-slab}", r":", r"2^p \text{ models: \ Gibbs over inclusion indicators, \ slow mixing}", font_size=32),
-            cmath(r"\text{EMVS, \ the spike-and-slab lasso}", r":", r"\text{continuous spikes: \ fast EM to the posterior mode}", font_size=30),
-            cmath(r"\text{horseshoe}", r":", r"\text{Gibbs with auxiliary scales; \ NUTS in Stan}", font_size=34),
-            cmath(r"\text{variational Bayes}", r":", r"\text{fast, \ but intervals too narrow \ (Ray \& Szabó 2022)}", font_size=32),
-        ]
-        rows[1][-1].set_color(GOODC)
-        rows[3][-1].set_color(BADC)
-        whys = [why(r"George \& McCulloch (1993)"), why(r"Ročková \& George (2014, 2018)"), why(r"Makalic \& Schmidt (2016)"), why(r"a mean-field caveat")]
-        heading = label('A posterior mode and an approximate posterior need different interpretation', font_size=34).move_to([0, 3.3, 0])
-        if heading.width > 12.5: heading.width = 12.5
-        self.add(heading)
-        with self.voiceover(
-            "<bookmark mark='a'/> Computing these posteriors is its own problem. The spike-and-slab posterior lives on two to the p models, and Edward George and Robert McCulloch's Gibbs sampler over inclusion indicators can mix slowly. <bookmark mark='b'/> Veronika Ročková and George replaced the point mass with a narrow continuous spike, which allows a fast EM algorithm to the posterior mode, the spike-and-slab lasso. <bookmark mark='c'/> The horseshoe is sampled by Gibbs with auxiliary scale variables, or by the NUTS sampler of Part twenty-seven. <bookmark mark='d'/> And mean-field variational approximations are fast and estimate well, but Kolyan Ray and Botond Szabó showed that mean-field approximations can underestimate uncertainty; specific contraction theorems do not provide a universal calibration guarantee."
-        ) as vo:
-            step = ladder(self, rows, whys, keep=4, top=2.6, x=-0.9, buff=0.85, edge=6.9)
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                step(k, transform=False)
-        self.clear_scene()
+        board_section(self, [
+            ("hourglass matrix", r"two to the $p$ models"),
+            ("spike bell", r"a narrow bump instead of a spike"),
+            ("horse random_walk", r"the horseshoe, \ by sampling"),
+            ("billing_clock shrink", r"or fast, \ and a little too sure"),
+        ], narration=(
+            "<bookmark mark='a'/> Computing these posteriors is its own problem. The spike-and-slab posterior lives on two to the p models, and Edward George and Robert McCulloch's Gibbs sampler over inclusion indicators can mix slowly. <bookmark mark='b'/> Veronika Ročková and George replaced the point mass with a narrow continuous spike, which allows a fast EM algorithm to the posterior mode, the spike-and-slab lasso. <bookmark mark='c'/> The horseshoe is sampled by Gibbs with auxiliary scale variables, or by the NUTS sampler of Part twenty-seven. <bookmark mark='d'/> And mean-field variational approximations are fast and estimate well, but Kolyan Ray and Botond Szabó showed that mean-field approximations can underestimate uncertainty; specific contraction theorems do not provide a universal calibration guarantee."))
 
     def board(self):
         rows = board_rows("horseshoe")

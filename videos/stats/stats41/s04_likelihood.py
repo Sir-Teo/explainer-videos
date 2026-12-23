@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer.boards import board_section
 from explainer.industry import draw as D
 from explainer import storyboard as B
 
@@ -196,41 +197,26 @@ class Likelihood(StatsScene):
         self.clear_scene()
 
     def buck(self):
-        rows = [
-            cmath(r"\text{Buck (1960)}", r":", r"\text{regress each variable on the others, \ fill the holes}", font_size=30),
-            cmath(r"\text{then}", r":", r"\text{add the residual variance back to the covariance}", font_size=30),
-            cmath(r"\text{iterate}", r":", r"\text{conditional moments anticipate normal-model EM; not every regression cycle is EM}", font_size=30),
-            cmath(r"\text{lesson}", r":", r"\text{filling is fine if the uncertainty is put back}", font_size=30),
-        ]
-        rows[2][-1].set_color(TAUC)
-        whys = [why(r"an early method"), why(r"the correction"), why(r"seventeen years before EM"), why(r"the theme of the part")]
-        with self.voiceover(
+        board_section(self, [
+            ("quill table", r"1960: \ fill each hole from the others"),
+            ("table + wave", r"and add the lost noise back"),
+            ("cycle3 ?", r"close to EM, \ not the same"),
+            ("puzzle wave", r"fill, \ but keep the doubt"),
+        ], narration=(
             "<bookmark mark='a'/> The idea is older than EM. In 1960 S. F. Buck filled holes in a multivariate data "
             "set by regressing each variable on the others. <bookmark mark='b'/> Crucially, he added the residual "
             "variance back when computing the covariance matrix, so the filled values did not shrink it. <bookmark "
             "mark='c'/> The conditional-moment correction anticipates normal-model EM. A generic cycle of regression "
             "fills is not automatically EM or guaranteed to maximize the same likelihood. <bookmark mark='d'/> The "
-            "lesson runs through this part: filling holes is fine, as long as the uncertainty is put back."
-        ) as vo:
-            heading = label('Conditional-moment corrections anticipate normal-model EM', font_size=36).move_to([0,3.3,0])
-            if heading.width > 12.5: heading.width = 12.5
-            self.play(FadeIn(heading))
-            step = ladder(self, rows, whys, keep=4, top=2.6, x=-0.6, buff=0.85, edge=6.9)
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                step(k, transform=False)
-        self.clear_scene()
+            "lesson runs through this part: filling holes is fine, as long as the uncertainty is put back."))
 
     def louis(self):
-        rows = [
-            cmath(r"I_{\text{obs}}", r"=", r"I_{\text{complete}} - I_{\text{missing}}", font_size=32),
-            cmath(r"\text{EM's speed}", r":", r"\text{local convergence matrix: a matrix fraction of missing information}", font_size=30),
-            cmath(r"\text{so}", r":", r"\text{high relative missing information can slow local convergence}", font_size=30),
-            cmath(r"\text{SEs}", r":", r"\text{Louis (1982), \ SEM (Meng \& Rubin 1991), \ or the bootstrap}", font_size=28),
-        ]
-        rows[0][-1].set_color(TAUC)
-        whys = [why(r"the missing information principle"), why(r"Dempster et al."), why(r"one number, \ two meanings"), why(r"three routes")]
-        with self.voiceover(
+        board_section(self, [
+            ("table = puzzle", r"what we know, \ minus what the holes took"),
+            ("puzzle hourglass", r"more missing, \ slower steps"),
+            ("hourglass /= intervals", r"slow does not mean unsure"),
+            ("wrench*3", r"three ways to the error bar"),
+        ], narration=(
             "<bookmark mark='a'/> The information in the observed data is the information we would have had with "
             "complete data, minus the information the holes took away: Orchard and Woodbury's missing information "
             "principle. <bookmark mark='b'/> Locally, under regularity conditions, EM’s convergence matrix is a "
@@ -238,14 +224,5 @@ class Likelihood(StatsScene):
             "mark='c'/> so high relative missing information can slow convergence. That ratio alone does not "
             "determine absolute interval width, which also depends on sample information and parameter scale. "
             "<bookmark mark='d'/> Standard errors come from Louis's formula, from Meng and Rubin's supplemented EM, "
-            "or from the bootstrap."
-        ) as vo:
-            heading = label('Missing information affects uncertainty and local convergence', font_size=36).move_to([0,3.3,0])
-            if heading.width > 12.5: heading.width = 12.5
-            self.play(FadeIn(heading))
-            step = ladder(self, rows, whys, keep=4, top=2.6, x=-0.6, buff=0.85, edge=6.9)
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                step(k, transform=False)
-        self.clear_scene()
+            "or from the bootstrap."))
 

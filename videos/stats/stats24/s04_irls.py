@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import numpy as np
+from explainer.boards import board_section
 from scipy import special
 
 from videos.stats.stats24.common import *  # noqa: F403
@@ -159,32 +160,19 @@ class IRLS(StatsScene):
         self.clear_scene()
 
     def noncanonical(self):
-        rows = [
-            cmath(r"\text{canonical}", r":", r"W \text{ from the observed = expected curvature}", font_size=30),
-            cmath(r"\text{probit, \ cloglog}", r":", r"\text{IRLS uses the expected information}", font_size=30),
-            cmath(r"\text{Newton}", r":", r"\text{the observed: \ different steps, \ same answer}", font_size=30),
-            cmath(r"\text{SEs}", r":", r"\text{expected vs observed: \ Part 22, \ chapter four}", font_size=30),
-        ]
-        rows[2][-1].set_color(MODEL)
-        whys = [why(r"the logit, \ the log for counts"), why(r"Fisher scoring: \ always positive weights"), why(r"the same maximum, \ by another road"), why(r"they differ slightly away from canonical links")]
-        intro = label('Noncanonical IRLS uses expected information', font_size=36).move_to([0, 3.3, 0])
-        if intro.width > 12.5:
-            intro.width = 12.5
-        with self.voiceover(
+        board_section(self, [
+            ("bell = bell", r"the natural link: \ two curvatures agree"),
+            ("bell shield_check", r"another link: \ use the expected one"),
+            ("two_paths target", r"Newton's steps differ, \ the end can be the same"),
+            ("ruler vs ruler", r"and the error bars differ a little"),
+        ], narration=(
             "<bookmark mark='a'/> One subtlety. With a canonical link, the weights are both the observed and the "
             "expected curvature. <bookmark mark='b'/> With the probit or the complementary log-log, IRLS uses the "
             "expected information: Fisher scoring, whose weights are always positive. <bookmark mark='c'/> Newton's "
             "method would use the observed curvature, taking different steps, which can reach the same finite maximum"
             " when both methods converge appropriately. <bookmark mark='d'/> The two give slightly different standard"
             " errors, the observed against the expected information, Part 22's chapter four; software usually reports"
-            " the expected."
-        ) as vo:
-            self.add(intro)
-            step = ladder(self, rows, whys, keep=4, top=2.6, x=-0.9, buff=0.85, edge=6.9)
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                step(k, transform=False)
-        self.clear_scene()
+            " the expected."))
 
     def cost(self):
         rows = [

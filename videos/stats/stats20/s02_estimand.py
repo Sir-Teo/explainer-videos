@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer.boards import board_section
 from explainer.industry import draw as D
 from explainer import storyboard as B
 
@@ -41,23 +42,14 @@ class Estimand(StatsScene):
         self.chapter(1, r"From question to estimand", r"What, exactly, for whom?", part=PART, said="Chapter one. From a question to an estimand.")
 
     def five_parts(self):
-        d = load("design")
-        rows = [
-            cmath(r"\text{population}", r":", rf"\text{{US adults 20+, \ living at home, \ 2017--18: \ {d['pop'] / 1e6:.0f} million}}", font_size=26),
-            cmath(r"\text{outcome}", r":", r"\text{systolic pressure, \ mm Hg}", font_size=28),
-            cmath(r"\text{exposure}", r":", r"\text{usual sodium intake, \ g per day}", font_size=28),
-            cmath(r"\text{contrast}", r":", r"\text{mean pressure, \ per 1 g/day more}", font_size=28),
-            cmath(r"\text{holding fixed}", r":", r"\text{age, \ sex, \ BMI, \ energy intake}", font_size=28),
-        ]
-        rows[2][2].set_color(SALT)
-        rows[1][2].set_color(BP)
-        whys = [why(r"civilian, \ not in institutions: \ the sampling frame"), why(r"the average of readings 2 and 3"),
-                why(r"not yesterday's: \ chapter eight"), why(r"a slope, \ not a single person's response"),
-                why(r"so that like is compared with like")]
-        intro = label('Define the target before choosing the estimator', font_size=36)
-        if intro.width > 12.5:
-            intro.width = 12.5
-        with self.voiceover(
+        board_section(self, [
+            ("speech > clipboard", r"a question a computer can answer, \ in five parts"),
+            ("house family", r"who: \ adults living at home, \ 2017 and 2018"),
+            ("heart gauge_face", r"what: \ the higher blood pressure number"),
+            ("salt calendar", r"the cause: \ usual salt, \ day after day"),
+            ("heart growth_line", r"how much higher, \ per extra gram"),
+            ("lock scales", r"with age, \ sex, \ weight and food held equal"),
+        ], narration=(
             "A question in words isn't yet something a computer can estimate. An estimand pins it down, in five parts. "
             "<bookmark mark='a'/> The population: American adults aged twenty and over, living at home rather than in prisons, "
             "nursing homes or the military, in 2017 and 2018. That's about two hundred and thirty-six million people, and it's "
@@ -65,16 +57,7 @@ class Estimand(StatsScene):
             "<bookmark mark='c'/> The exposure: usual daily sodium intake, the long-run average, which is what could plausibly "
             "affect blood pressure. <bookmark mark='d'/> The contrast: how much higher mean pressure is per extra gram a day. "
             "<bookmark mark='e'/> And what is held fixed: age, sex, body mass index and total energy intake, so that people "
-            "are compared with others like them."
-        ) as vo:
-            self.play(FadeIn(intro))
-            step = ladder(self, rows, whys, keep=5, top=2.8, x=-0.8, buff=0.62, edge=6.9)
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                step(k, transform=False)
-                if k == 0:
-                    self.play(FadeOut(intro), run_time=0.25)
-        self.clear_scene()
+            "are compared with others like them."))
 
     def two_questions(self):
         left = VGroup(label(r"descriptive", font_size=30, color=DES),
@@ -112,20 +95,13 @@ class Estimand(StatsScene):
         self.clear_scene()
 
     def usual(self):
-        d = load("meas")
-        rows = [
-            cmath(r"\text{the estimand}", r":", r"\text{usual intake, \ a long-run average}", font_size=28),
-            cmath(r"\text{the data}", r":", r"\text{yesterday's intake, \ from memory}", font_size=28),
-            cmath(r"\text{two days, \ same people}", r":", rf"r = {d['reliability']:.2f}", font_size=30),
-            cmath(r"\text{so}", r":", r"\text{a noisy measurement of the exposure}", font_size=28),
-        ]
-        rows[3][2].set_color(RES)
-        whys = [why(r"what a body responds to"), why(r"a 24-hour recall interview"),
-                why(rf"{d['n2']:,} adults with two reliable recalls"), why(r"Part 12's errors in $x$: \ the slope shrinks")]
-        intro = label('Usual intake and a recalled day are different exposures', font_size=36)
-        if intro.width > 12.5:
-            intro.width = 12.5
-        with self.voiceover(
+        board_section(self, [
+            ("two_docs ?", r"a gap already"),
+            ("salt calendar", r"we ask about the usual day"),
+            ("clipboard clock", r"the data know one day, \ from memory"),
+            ("0.32", r"one day hardly predicts the next"),
+            ("cloud dip", r"noise like that flattens the slope"),
+        ], narration=(
             "Notice a gap already. <bookmark mark='a'/> The estimand is about usual intake, a long-run average. "
             "<bookmark mark='b'/> The data record one day, yesterday, reconstructed from memory in an interview. "
             "<bookmark mark='c'/> People eat very differently from day to day: for the two thousand six hundred and "
@@ -133,16 +109,7 @@ class Estimand(StatsScene):
             "point three two. <bookmark mark='d'/> So the exposure is measured with a great deal of noise, and Part "
             "12 taught us what noise in x does to a slope: under a classical additive-error model it attenuates the "
             "slope; correlated recall errors and noisy covariates can behave differently. Write that down now; "
-            "chapter eight measures how much."
-        ) as vo:
-            self.play(FadeIn(intro))
-            step = ladder(self, rows, whys, keep=4, top=2.6, x=-0.6, buff=0.72, edge=6.9)
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                step(k, transform=False)
-                if k == 0:
-                    self.play(FadeOut(intro), run_time=0.25)
-        self.clear_scene()
+            "chapter eight measures how much."))
 
     def plan(self):
         card = doc_card(r"Illustrative analysis plan, \ presented before the results", [

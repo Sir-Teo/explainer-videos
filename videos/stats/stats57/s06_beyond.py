@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer.boards import board_section
 from videos.stats.stats57.common import *  # noqa: F403
 
 
@@ -96,25 +97,13 @@ class Beyond(StatsScene):
         self.clear_scene()
 
     def label_shift(self):
-        rows = [
-            cmath(r"\text{label shift}", r":", r"P(Y) \text{ changes, \ } P(X \mid Y) \text{ fixed: \ weights in } y", font_size=34),
-            cmath(r"\text{time series}", r":", r"\text{blocks, \ mixing coefficients, \ decaying weights}", font_size=34),
-            cmath(r"\text{spatial data}", r":", r"\text{weights by distance}", font_size=36),
-            cmath(r"\text{the common idea}", r":", r"\text{say which past points resemble the future, \ and weight them}", font_size=32),
-        ]
-        rows[3][-1].set_color(TESTPT)
-        whys = [why(r"the reverse shift"), why(r"Chernozhukov et al.; \ Xu \& Xie"), why(r"Mao, \ Martin \& Reich"), why(r"small loss still requires small swap distances")]
-        head = label(r"Other shifts, other weights", font_size=32, color=TESTPT).move_to([0, 3.3, 0])
-        if head.width > 12.5: head.width = 12.5
-        self.add(head)
-        with self.voiceover(
-            "<bookmark mark='a'/> Other departures have their own weights. Under label shift the outcome's distribution changes while the features given the outcome do not, and the weights depend on y. <bookmark mark='b'/> For time series, methods use blocks of data, mixing conditions, or decaying weights. <bookmark mark='c'/> For spatial data, weights by distance to the prediction site. <bookmark mark='d'/> The common idea: say which past points resemble the future, and weight them. In the nonexchangeable framework that is a modelling choice that affects efficiency and the size of the coverage loss, not a promise of near-nominal coverage without controlling those distances."
-        ) as vo:
-            step = ladder(self, rows, whys, keep=4, top=2.6, x=-0.9, buff=0.85, edge=6.9)
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                step(k, transform=False)
-        self.clear_scene()
+        board_section(self, [
+            ("swap clipboard", r"when the outcomes shift, \ weigh by outcome"),
+            ("calendar decay", r"in time, \ trust the recent"),
+            ("map_dots pin", r"in space, \ trust the near"),
+            ("weights crystal", r"ask which past looks like the future"),
+        ], narration=(
+            "<bookmark mark='a'/> Other departures have their own weights. Under label shift the outcome's distribution changes while the features given the outcome do not, and the weights depend on y. <bookmark mark='b'/> For time series, methods use blocks of data, mixing conditions, or decaying weights. <bookmark mark='c'/> For spatial data, weights by distance to the prediction site. <bookmark mark='d'/> The common idea: say which past points resemble the future, and weight them. In the nonexchangeable framework that is a modelling choice that affects efficiency and the size of the coverage loss, not a promise of near-nominal coverage without controlling those distances."))
 
     def chart(self):
         d = load("drift")

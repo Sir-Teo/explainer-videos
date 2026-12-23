@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer.boards import board_section
 from explainer.industry import draw as D
 from explainer import storyboard as B
 
@@ -56,29 +57,17 @@ class OpenProblems(StatsScene):
         self.clear_scene()
 
     def checklist(self):
-        rows = [
-            cmath(r"\text{ask}", r":", r"\text{what is being covered: \ an observable, \ or a parameter?}", font_size=34),
-            cmath(r"\text{then}", r":", r"\text{marginal, \ group-conditional, \ or under shift?}", font_size=34),
-            cmath(r"\text{and}", r":", r"\text{is exchangeability plausible, \ or are weights needed?}", font_size=34),
-            cmath(r"\text{finally}", r":", r"\text{how large is the calibration set?}", font_size=36),
-        ]
-        rows[3][-1].set_color(TESTPT)
-        whys = [why(r"chapter 3's boundary"), why(r"chapters 4, \ 5, \ 9"), why(r"chapters 5, \ 6"), why(r"chapter 1's Beta law")]
-        head = label(r"A checklist for reading a claim", font_size=32, color=TESTPT).move_to([0, 3.3, 0])
-        if head.width > 12.5: head.width = 12.5
-        self.add(head)
-        with self.voiceover(
+        board_section(self, [
+            ("target ?", r"what is covered?"),
+            ("p10/1 ? p10/10", r"for whom?"),
+            ("shuffle ?", r"are the points alike?"),
+            ("crowd_dots ruler", r"how many were held back?"),
+        ], narration=(
             "<bookmark mark='a'/> A checklist for reading a distribution-free claim. What is being covered: an "
             "observable outcome, or a parameter of the distribution? <bookmark mark='b'/> Is the guarantee marginal, "
             "conditional on named groups, or under a shift? <bookmark mark='c'/> Is exchangeability plausible, or are "
             "weights needed? <bookmark mark='d'/> And how large is the calibration set, which decides how much the "
-            "realized coverage can vary from one deployment to another?"
-        ) as vo:
-            step = ladder(self, rows, whys, keep=4, top=2.6, x=-0.9, buff=0.85, edge=6.9)
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                step(k, transform=False)
-        self.clear_scene()
+            "realized coverage can vary from one deployment to another?"))
 
     def op_class(self):
         rows = [
@@ -109,127 +98,63 @@ class OpenProblems(StatsScene):
         self.clear_scene()
 
     def op_eff(self):
-        rows = [
-            cmath(r"\text{problem 2}", r":", r"\text{the shortest sets that keep the guarantee}", font_size=36),
-            cmath(r"\text{known}", r":", r"\text{consistent scores approach the oracle's sets}", font_size=36),
-            cmath(r"\text{but}", r":", r"\text{in finite samples, \ the score is the whole game}", font_size=34),
-            cmath(r"\text{open}", r":", r"\text{a finite-sample theory of optimal scores}", font_size=36),
-        ]
-        rows[1][-1].set_color(COVC)
-        whys = [why(r"efficiency"), why(r"Lei, \ Robins \& Wasserman (2013)"), why(r"CQR vs residuals"), why(r"beyond asymptotics")]
-        head = label(r"Problem 2: the shortest valid set", font_size=32, color=TESTPT).move_to([0, 3.3, 0])
-        if head.width > 12.5: head.width = 12.5
-        self.add(head)
-        with self.voiceover(
-            "<bookmark mark='a'/> Problem two: efficiency. Validity is free; length is not. Which sets are shortest among those that keep the guarantee? <bookmark mark='b'/> Asymptotically the answer is known: with appropriate consistency and regularity, density-level or quantile constructions can approach their corresponding oracle sets, as Lei, Robins and Wasserman showed for density level sets. <bookmark mark='c'/> In finite samples the choice of score is everything, as Part thirty-four's comparison of residuals and quantile regression showed. <bookmark mark='d'/> A finite-sample theory of optimal scores is open."
-        ) as vo:
-            step = ladder(self, rows, whys, keep=4, top=2.6, x=-0.9, buff=0.85, edge=6.9)
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                step(k, transform=False)
-        self.clear_scene()
+        board_section(self, [
+            ("ruler shrink ?", r"the shortest sets that still keep the promise"),
+            ("crowd_dots target", r"with endless data, \ we know"),
+            ("two_docs ruler", r"with little, \ the score decides"),
+            ("puzzle ?", r"the best score is open"),
+        ], narration=(
+            "<bookmark mark='a'/> Problem two: efficiency. Validity is free; length is not. Which sets are shortest among those that keep the guarantee? <bookmark mark='b'/> Asymptotically the answer is known: with appropriate consistency and regularity, density-level or quantile constructions can approach their corresponding oracle sets, as Lei, Robins and Wasserman showed for density level sets. <bookmark mark='c'/> In finite samples the choice of score is everything, as Part thirty-four's comparison of residuals and quantile regression showed. <bookmark mark='d'/> A finite-sample theory of optimal scores is open."))
 
     def op_dep(self):
-        rows = [
-            cmath(r"\text{problem 3}", r":", r"\text{dependent data: \ time series, \ space, \ networks}", font_size=34),
-            cmath(r"\text{known}", r":", r"\text{coverage} \ge 1 - \alpha - \textstyle\sum_i \tilde w_i\, d_{\mathrm{TV}}(Z, Z^i)", font_size=34),
-            cmath(r"\text{but}", r":", r"\text{the TV terms are unknown, \ and rarely estimable}", font_size=34),
-            cmath(r"\text{open}", r":", r"\text{sharp bounds under mixing; \ data-chosen weights}", font_size=36),
-        ]
-        rows[1][-1].set_color(COVC)
-        rows[2][-1].set_color(MISSC)
-        whys = [why(r"no exchangeability"), why(r"chapter 5's theorem"), why(r"the bound is not a number"), why(r"Chernozhukov, \ W\"uthrich \& Zhu")]
-        head = label(r"Problem 3: data that depend on each other", font_size=32, color=TESTPT).move_to([0, 3.3, 0])
-        if head.width > 12.5: head.width = 12.5
-        self.add(head)
-        with self.voiceover(
+        board_section(self, [
+            ("links calendar", r"when data depend on each other"),
+            ("scales barrier", r"the loss has a bound"),
+            ("ruler ?", r"but nobody can compute it"),
+            ("weights ?", r"weights learned from the data are open"),
+        ], narration=(
             "<bookmark mark='a'/> Problem three: dependence. Time series, spatial data and networks are not "
             "exchangeable. <bookmark mark='b'/> Chapter five's theorem bounds the loss by weighted total-variation "
             "terms, <bookmark mark='c'/> but those terms are unknown, and rarely estimable from the data, so the bound "
             "is not a number one can report. <bookmark mark='d'/> Sharp guarantees under mixing conditions, building "
             "on work such as Chernozhukov, Wüthrich and Zhu's on block structures, and weights that may be chosen from "
-            "the data without breaking the theorem, are open."
-        ) as vo:
-            step = ladder(self, rows, whys, keep=4, top=2.6, x=-0.9, buff=0.85, edge=6.9)
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                step(k, transform=False)
-        self.clear_scene()
+            "the data without breaking the theorem, are open."))
 
     def op_train(self):
-        rows = [
-            cmath(r"\text{problem 4}", r":", r"\text{coverage given the training and calibration data}", font_size=34),
-            cmath(r"\text{split}", r":", r"\text{chapter 1's Beta law: \ a PAC guarantee}", font_size=36),
-            cmath(r"\text{full, \ jackknife}+", r":", r"\text{no such guarantee in general}", font_size=36),
-            cmath(r"\text{open}", r":", r"\text{which algorithms, \ under what stability, \ get one}", font_size=34),
-        ]
-        rows[1][-1].set_color(COVC)
-        rows[2][-1].set_color(MISSC)
-        whys = [why(r"the deployed model"), why(r"Vovk (2012)"), why(r"Bian \& Barber (2023)"), why(r"stability again")]
-        head = label(r"Problem 4: the model you actually deployed", font_size=32, color=TESTPT).move_to([0, 3.3, 0])
-        if head.width > 12.5: head.width = 12.5
-        self.add(head)
-        with self.voiceover(
+        board_section(self, [
+            ("robot_head person", r"one model, \ one user, \ one promise"),
+            ("snip shield_check", r"split conformal has it"),
+            ("!shield_check", r"the others, \ not in general"),
+            ("key ?", r"which methods earn it?"),
+        ], narration=(
             "<bookmark mark='a'/> Problem four: the deployed model. A practitioner has one training set and one "
             "calibration set, and wants coverage given them, not on average over data they never saw. <bookmark "
             "mark='b'/> For split conformal, chapter one's Beta law gives that, a probably-approximately-correct "
             "guarantee. <bookmark mark='c'/> For full conformal and jackknife plus, Michael Bian and Barber showed "
             "there is no such guarantee in general. <bookmark mark='d'/> Which algorithms, under what stability, earn "
-            "one is open."
-        ) as vo:
-            step = ladder(self, rows, whys, keep=4, top=2.6, x=-0.9, buff=0.85, edge=6.9)
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                step(k, transform=False)
-        self.clear_scene()
+            "one is open."))
 
     def op_struct(self):
-        rows = [
-            cmath(r"\text{problem 5}", r":", r"\text{sets of graphs, \ texts, \ trajectories}", font_size=36),
-            cmath(r"\text{known}", r":", r"\text{conformal factuality: \ filter claims to control errors}", font_size=34),
-            cmath(r"\text{but}", r":", r"\text{the set must be usable, \ not just valid}", font_size=36),
-            cmath(r"\text{open}", r":", r"\text{guarantees when prompts drift, \ and useful set shapes}", font_size=34),
-        ]
-        rows[1][-1].set_color(COVC)
-        rows[2][-1].set_color(WEIGHTC)
-        whys = [why(r"structured outputs"), why(r"Mohri \& Hashimoto (2024)"), why(r"a set of a million texts"), why(r"chapter 5, \ again")]
-        head = label(r"Problem 5: sets of graphs, of paragraphs", font_size=32, color=TESTPT).move_to([0, 3.3, 0])
-        if head.width > 12.5: head.width = 12.5
-        self.add(head)
-        with self.voiceover(
+        board_section(self, [
+            ("graph two_docs ?", r"a set of graphs, \ or of paragraphs?"),
+            ("sieve speech", r"filter the claims"),
+            ("two_docs*4 hourglass", r"a million answers is no answer"),
+            ("hand puzzle ?", r"sets a person can use"),
+        ], narration=(
             "<bookmark mark='a'/> Problem five: structured outputs. What is a prediction set of graphs, of paragraphs, "
             "of trajectories? <bookmark mark='b'/> Chapter eight's conformal factuality, from Christopher Mohri and "
             "Tatsunori Hashimoto, controls errors by filtering claims. <bookmark mark='c'/> But a set must be usable, "
             "not just valid: a set of a million possible paragraphs is correct and useless. <bookmark mark='d'/> "
-            "Guarantees when the stream of prompts drifts, and set shapes a person can act on, are open."
-        ) as vo:
-            step = ladder(self, rows, whys, keep=4, top=2.6, x=-0.9, buff=0.85, edge=6.9)
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                step(k, transform=False)
-        self.clear_scene()
+            "Guarantees when the stream of prompts drifts, and set shapes a person can act on, are open."))
 
     def op_func(self):
-        rows = [
-            cmath(r"\text{problem 6}", r":", r"\text{which functionals have distribution-free intervals?}", font_size=34),
-            cmath(r"\text{Bahadur \& Savage}", r":", r"\text{unrestricted mean: \ no informative uniformly honest interval}", font_size=38),
-            cmath(r"\text{Donoho (1988)}", r":", r"\text{one-sided bounds exist for semicontinuous functionals}", font_size=32),
-            cmath(r"\text{open}", r":", r"\text{the weakest assumptions that make a functional estimable}", font_size=32),
-        ]
-        rows[1][-1].set_color(MISSC)
-        rows[2][-1].set_color(COVC)
-        whys = [why(r"the theme of the part"), why(r"chapter 0"), why(r"e.g. a lower bound on modes"), why(r"between the two")]
-        head = label(r"Problem 6: what can be covered at all?", font_size=32, color=TESTPT).move_to([0, 3.3, 0])
-        if head.width > 12.5: head.width = 12.5
-        self.add(head)
-        with self.voiceover(
-            "<bookmark mark='a'/> Problem six, the part's theme. Which functionals of a distribution admit intervals under IID sampling without a parametric family? <bookmark mark='b'/> Bahadur and Savage: not the mean. <bookmark mark='c'/> David Donoho showed in 1988 that one-sided bounds exist for functionals that are semicontinuous in the right sense, such as a lower bound on the number of modes of a density. <bookmark mark='d'/> Between these, the weakest assumptions that make a given functional estimable, and the price of each, remain to be mapped."
-        ) as vo:
-            step = ladder(self, rows, whys, keep=4, top=2.6, x=-0.9, buff=0.85, edge=6.9)
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                step(k, transform=False)
-        self.clear_scene()
+        board_section(self, [
+            ("options ?", r"which numbers can be pinned down at all?"),
+            ("!scales", r"not the mean"),
+            ("ruler two_humps", r"some have a bound on one side"),
+            ("map_dots ?", r"the rest is still to be mapped"),
+        ], narration=(
+            "<bookmark mark='a'/> Problem six, the part's theme. Which functionals of a distribution admit intervals under IID sampling without a parametric family? <bookmark mark='b'/> Bahadur and Savage: not the mean. <bookmark mark='c'/> David Donoho showed in 1988 that one-sided bounds exist for functionals that are semicontinuous in the right sense, such as a lower bound on the number of modes of a density. <bookmark mark='d'/> Between these, the weakest assumptions that make a given functional estimable, and the price of each, remain to be mapped."))
 
     def problems(self):
         with self.voiceover(

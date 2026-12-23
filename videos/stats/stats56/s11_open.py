@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer.boards import board_section
 from explainer.industry import draw as D
 from explainer import storyboard as B
 
@@ -56,30 +57,18 @@ class OpenProblems(StatsScene):
         self.clear_scene()
 
     def referee(self):
-        rows = [
-            cmath(r"\text{ask}", r":", r"\text{was the question fixed before the data were seen?}", font_size=34),
-            cmath(r"\text{if not}", r":", r"\text{what selected it, \ and was the selection reported?}", font_size=34),
-            cmath(r"\text{then}", r":", r"\text{which guarantee, \ and is it delivered?}", font_size=34),
-            cmath(r"\text{and}", r":", r"\text{a replication, \ holdout, \ or pre-registration?}", font_size=34),
-        ]
-        rows[3][-1].set_color(HYBC)
-        whys = [why(r"the first question"), why(r"the forking paths"), why(r"conditional or average"), why(r"the cheapest fixes")]
-        head = label(r"A referee's checklist", font_size=32, color=SELC).move_to([0, 3.3, 0])
-        if head.width > 12.5: head.width = 12.5
-        self.add(head)
-        with self.voiceover(
+        board_section(self, [
+            ("calendar ?", r"was the question fixed beforehand?"),
+            ("sieve ?", r"if not, \ what picked it?"),
+            ("scales ?", r"which promise, \ and does it hold?"),
+            ("repeat shield_check", r"and has anyone repeated it?"),
+        ], narration=(
             "<bookmark mark='a'/> The part also gives a referee's checklist. Was the question fixed before the data "
             "were seen? <bookmark mark='b'/> If not, what selected it, and was the selection reported, including the "
             "analyses that were tried and dropped? <bookmark mark='c'/> Which guarantee does the paper claim, "
             "conditional or on average, and does the method it used actually deliver that guarantee? <bookmark "
             "mark='d'/> And is there a replication, a held-out set, or a pre-registration? Those remain the cheapest "
-            "and most convincing fixes of all."
-        ) as vo:
-            step = ladder(self, rows, whys, keep=4, top=2.6, x=-0.9, buff=0.85, edge=6.9)
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                step(k, transform=False)
-        self.clear_scene()
+            "and most convincing fixes of all."))
 
     def problems(self):
         with self.voiceover(

@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer.boards import board_section
 from explainer.industry import draw as D
 from explainer import storyboard as B
 
@@ -151,32 +152,18 @@ class Hook(StatsScene):
         self.clear_scene()
 
     def why(self):
-        d = load("phantom")
-        rows = [
-            cmath(r"\text{pixels}", r":", r"\text{16,384 unknowns, \ many of them nonzero}", font_size=30),
-            cmath(r"\text{jumps}", r":", rf"\text{{only about {100 * d['nonzero_grad']:.0f}\% of horizontal neighbours differ}}", font_size=30),
-            cmath(r"\text{Fourier samples}", r":", r"\text{each one sees the whole image}", font_size=30),
-            cmath(r"\text{sparse} + \text{incoherent}", r"\Rightarrow", r"\text{few measurements suffice}", font_size=30),
-        ]
-        rows[3][-1].set_color(SPIKE)
-        whys = [why(r"far too many for 3,400 equations"), why(r"sparse in the right basis"),
-                why(r"spread out: \ no measurement is wasted"), why(r"chapter nine")]
-        with self.voiceover(
+        board_section(self, [
+            ("photo ?", r"far more unknowns than readings"),
+            ("photo snip", r"but few neighbours differ"),
+            ("wave photo", r"and each reading sees the whole image"),
+            ("sparse + wave > photo", r"so a few are enough"),
+        ], narration=(
             "<bookmark mark='a'/> Why can it work? The image has sixteen thousand pixels, many of them nonzero: far "
             "more unknowns than equations. <bookmark mark='b'/> But the image is simple in another sense. Only about "
             "five percent of horizontal neighbours differ: it is sparse in its jumps. <bookmark mark='c'/> And each "
             "Fourier coefficient is a weighted sum over the whole image, so every measurement carries information "
             "about every jump. <bookmark mark='d'/> Sparsity in one basis, measurements spread out in another: that "
-            "combination is what lets a few equations determine many unknowns. Chapter nine makes it precise."
-        ) as vo:
-            intro=label('Gradient sparsity can support accurate recovery from incomplete Fourier data',font_size=36).move_to([0,3.3,0])
-            if intro.width>12.5:intro.width=12.5
-            self.play(FadeIn(intro))
-            step = ladder(self, rows, whys, keep=4, top=2.6, x=-0.9, buff=0.85, edge=6.9)
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                step(k, transform=False)
-        self.clear_scene()
+            "combination is what lets a few equations determine many unknowns. Chapter nine makes it precise."))
 
     def count(self):
         with self.voiceover(

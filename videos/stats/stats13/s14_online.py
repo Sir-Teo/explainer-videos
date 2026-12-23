@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from explainer.industry import draw as D
+from explainer.boards import board_section
 from explainer import storyboard as B
 
 import numpy as np
@@ -62,32 +62,19 @@ class Online(StatsScene):
         self.clear_scene()
 
     def anatomy(self):
-        rows = [
-            cmath(r"\text{unit}", r":", r"\text{a user, \ assigned by an experiment-specific salted hash}", font_size=30),
-            cmath(r"\text{arms}", r":", r"\text{A (control) and B (the change), \ usually 50/50}", font_size=30),
-            cmath(r"\text{metric}", r":", r"\text{revenue, \ clicks, \ time, \ \ldots\ per user}", font_size=30),
-            cmath(r"\hat\tau", r"=", r"\bar y_B - \bar y_A,\qquad \mathrm{SE} = \sqrt{s_A^2/n_A + s_B^2/n_B}", font_size=30),
-        ]
-        rows[3][2].set_color(OBS)
-        whys = [why(r"the same user always sees the same arm"), why(r"Bernoulli assignment; realized counts can differ"),
-                why(r"decided before the experiment"), why(r"Welch's comparison, \ Part 10")]
-        intro = label('Specify the unit, assignment and metric before running', font_size=36)
-        with self.voiceover(
+        board_section(self, [
+            ("two_docs p10/5", r"inside an A/B test"),
+            ("person dice", r"one user, \ one lottery ticket, \ kept"),
+            ("two_docs scales", r"two versions, \ half each"),
+            ("wallet target", r"one measure, \ chosen before"),
+            ("ruler magnifier", r"a difference in means, \ and it is tiny"),
+        ], narration=(
             "The anatomy of an A/B test. <bookmark mark='a'/> The unit is a user, assigned by an experiment-specific randomized hash of their ID, so the same "
             "person always sees the same version. <bookmark mark='b'/> Two arms, the control and the change, usually split fifty "
             "fifty: a Bernoulli-randomized design with millions of plots. <bookmark mark='c'/> A metric chosen in advance, like "
             "revenue per user. <bookmark mark='d'/> And the estimate is the difference in means, with Welch's standard error "
             "from Part 10. Everything in this part applies. The one new problem is that the effects are tiny, a fraction of a "
-            "percent, and the metrics are noisy. Even with millions of users, precision is precious."
-        ) as vo:
-            self.play(FadeIn(intro))
-            step = ladder(self, rows, whys, keep=4, top=2.6, x=-1.6, buff=0.7, edge=6.9)
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                step(k, transform=False)
-                if k == 0:
-                    self.play(FadeOut(intro), run_time=0.25)
-        self.clear_scene()
+            "percent, and the metrics are noisy. Even with millions of users, precision is precious."))
 
     def cuped_scatter(self):
         d = load("online")

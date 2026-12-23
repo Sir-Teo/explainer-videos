@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer.boards import board_section
 from explainer.industry import draw as D
 from explainer import storyboard as B
 
@@ -94,16 +95,12 @@ class Adjust(StatsScene):
         self.clear_scene()
 
     def lin_(self):
-        rows = [
-            cmath(r"Y_i", r"\sim", r"\alpha + \tau Z_i + \beta'(x_i - \bar x) + \gamma' Z_i (x_i - \bar x)", font_size=30),
-            cmath(r"\text{equivalently}", r":", r"\text{separate regressions in each arm}", font_size=30),
-            cmath(r"\text{SE}", r":", r"\text{Huber--White, \ HC2}", font_size=32),
-            cmath(r"\text{result}", r":", r"\text{never less precise, \ asymptotically; \ SE valid or conservative}", font_size=28),
-        ]
-        rows[0][-1].set_color(BANDC)
-        whys = [why(r"interact $Z$ with centred covariates"), why(r"each arm its own slope"),
-                why(r"Part 23's sandwich"), why(r"Lin (2013)")]
-        with self.voiceover(
+        board_section(self, [
+            ("scatter swap", r"centre, \ and let the slopes differ"),
+            ("scatter scatter", r"one line for each group"),
+            ("burger ruler", r"with sandwich error bars"),
+            ("shield_check growth_line", r"in large trials, \ never worse"),
+        ], narration=(
             "<bookmark mark='a'/> Winston Lin, then a graduate student at Berkeley, answered in 2013. Centre the "
             "covariates, and interact them with the treatment indicator. <bookmark mark='b'/> That is the same as "
             "fitting a separate regression in each arm and comparing their predictions at the average covariate. "
@@ -112,16 +109,7 @@ class Adjust(StatsScene):
             "means, and that its sandwich standard error is consistent or conservative, all within Neyman's "
             "framework, with a fixed number of covariates, stable treatment fractions and regular finite-population "
             "moments. Interactions and robust errors address the efficiency and variance problems. Small "
-            "finite-sample bias can still remain."
-        ) as vo:
-            intro=label('Interactions and robust errors give an asymptotic precision guarantee',font_size=36).move_to([0,3.3,0])
-            if intro.width>12.5:intro.width=12.5
-            self.play(FadeIn(intro))
-            step = ladder(self, rows, whys, keep=4, top=2.6, x=-0.9, buff=0.85, edge=6.9)
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                step(k, transform=False)
-        self.clear_scene()
+            "finite-sample bias can still remain."))
 
     def design(self):
         d = load("adjust")

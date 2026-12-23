@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer.boards import board_section
 from videos.stats.stats57.common import *  # noqa: F403
 
 
@@ -30,30 +31,18 @@ class Lemma(StatsScene):
         self.chapter(1, r"Exchangeability and the quantile lemma", r"One fact, \ proved", lit=(2005,), part=PART, said="Chapter one. Exchangeability, and the quantile lemma that everything else rests on.")
 
     def exchange(self):
-        rows = [
-            cmath(r"(Z_1, \dots, Z_{n+1})", r"\overset{d}{=}", r"(Z_{\pi(1)}, \dots, Z_{\pi(n+1)}) \ \text{ for every permutation } \pi", font_size=32),
-            cmath(r"\text{i.i.d.}", r"\Rightarrow", r"\text{exchangeable; \ not conversely (sampling without replacement)}", font_size=32),
-            cmath(r"\text{de Finetti}", r":", r"\text{infinite exchangeable sequences are mixtures of i.i.d. ones}", font_size=32),
-            cmath(r"\text{all we assume}", r":", r"\text{the test point is exchangeable with the calibration points}", font_size=32),
-        ]
-        rows[3][-1].set_color(TESTPT)
-        whys = [why(r"the definition"), why(r"weaker than independence"), why(r"Part 43"), why(r"nothing about $P$")]
-        head = label(r"Exchangeable: any order is equally likely", font_size=32, color=TESTPT).move_to([0, 3.3, 0])
-        if head.width > 12.5: head.width = 12.5
-        self.add(head)
-        with self.voiceover(
+        board_section(self, [
+            ("shuffle", r"shuffle them, \ and nothing changes"),
+            ("urn_balls", r"draws from an urn count too"),
+            ("dice + dice", r"endless ones are mixtures of independent ones"),
+            ("calendar = target", r"the new point is like the old ones"),
+        ], narration=(
             "<bookmark mark='a'/> Exchangeability: the joint law of the n plus one data points is unchanged by any "
             "permutation. <bookmark mark='b'/> Independent and identically distributed data are exchangeable, but so is sampling "
             "without replacement from a finite population, which is not independent. <bookmark mark='c'/> De Finetti's theorem, "
             "from Part five, says infinite exchangeable sequences are exactly mixtures of i.i.d. ones. <bookmark "
             "mark='d'/> And that is all distribution-free prediction assumes: the test point is exchangeable with the "
-            "calibration points. Nothing about the distribution itself."
-        ) as vo:
-            step = ladder(self, rows, whys, keep=4, top=2.6, x=-0.9, buff=0.85, edge=6.9)
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                step(k, transform=False)
-        self.clear_scene()
+            "calibration points. Nothing about the distribution itself."))
 
     def strip(self):
         n, alpha = 19, 0.1

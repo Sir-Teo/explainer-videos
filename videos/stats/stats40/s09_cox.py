@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer.boards import board_section
 from videos.stats.stats40.common import *  # noqa: F403
 
 
@@ -85,32 +86,19 @@ class Cox(StatsScene):
         self.clear_scene()
 
     def ties(self):
-        rows = [
-            cmath(r"\text{tied events}", r":", r"\text{times are rounded \ (weeks, \ days)}", font_size=30),
-            cmath(r"\text{Breslow}", r":", r"\text{every tied failure faces the full risk set}", font_size=30),
-            cmath(r"\text{Efron}", r":", r"\text{the tied failures leave the risk set one share at a time}", font_size=30),
-            cmath(r"\text{exact}", r":", r"\text{all orderings, \ or a conditional logistic likelihood}", font_size=30),
-        ]
-        rows[2][-1].set_color(TAUC)
-        whys = [why(r"continuous time, \ discrete data"), why(r"Breslow (1974): simple tie approximation"),
-                why(r"Efron (1977): \ the usual default"), why(r"Kalbfleisch \& Prentice")]
-        with self.voiceover(
+        board_section(self, [
+            ("clock p5", r"several events at one time"),
+            ("crowd_dots clock", r"Breslow: \ all face the full crowd"),
+            ("crowd_dots decay", r"Efron: \ let them leave little by little"),
+            ("options calculator", r"or count every order"),
+        ], narration=(
             "<bookmark mark='a'/> The model is for continuous time, but real times are rounded, so several events "
             "share a time. <bookmark mark='b'/> Norman Breslow's approximation lets every tied failure face the full "
             "risk set; it is simple but can differ materially from other tie methods when ties are numerous; the "
             "direction is not universal. <bookmark mark='c'/> Efron's approximation of 1977 removes the tied failures"
             " from the risk set gradually, one average share at a time, and is the usual default. <bookmark "
             "mark='d'/> An exact continuous-time treatment sums over possible failure orderings; a discrete "
-            "conditional likelihood sums over failing subsets. These are distinct formulations."
-        ) as vo:
-            heading = label('Tied event times require an explicit likelihood approximation', font_size=36).move_to([0,3.3,0])
-            if heading.width > 12.5: heading.width = 12.5
-            self.play(FadeIn(heading))
-            step = ladder(self, rows, whys, keep=4, top=2.6, x=-0.6, buff=0.85, edge=6.9)
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                step(k, transform=False)
-        self.clear_scene()
+            "conditional likelihood sums over failing subsets. These are distinct formulations."))
 
     def gehan(self):
         d = load("gehan")

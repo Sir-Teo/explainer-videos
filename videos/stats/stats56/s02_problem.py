@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer.boards import board_section
 from explainer.industry import draw as D
 from explainer import storyboard as B
 
@@ -144,32 +145,19 @@ class Problem(StatsScene):
         self.clear_scene()
 
     def debate(self):
-        rows = [
-            cmath(r"\text{conditional}", r":", r"\text{valid for the question actually asked}", font_size=32),
-            cmath(r"\text{unconditional}", r":", r"\text{valid on average over selections}", font_size=32),
-            cmath(r"\text{a reader}", r":", r"\text{sees one finding: \ wants conditional}", font_size=34),
-            cmath(r"\text{but}", r":", r"\text{conditioning can be costly}", font_size=34),
-        ]
-        rows[0][-1].set_color(CONDC)
-        rows[1][-1].set_color(HYBC)
-        whys = [why(r"Fithian, \ Sun \& Taylor"), why(r"Andrews, \ Kitagawa \& McCloskey's hybrid"), why(r"the argument for conditioning"), why(r"the argument against")]
-        head = label(r"Valid for this question, or on average?", font_size=32, color=SELC).move_to([0, 3.3, 0])
-        if head.width > 12.5: head.width = 12.5
-        self.add(head)
-        with self.voiceover(
+        board_section(self, [
+            ("two_docs scales", r"two kinds of promise"),
+            ("crowd_dots shield_check", r"right on average"),
+            ("person book", r"but a reader sees one finding"),
+            ("hourglass intervals", r"and the price can be a very long interval"),
+        ], narration=(
             "<bookmark mark='a'/> The choice between conditional and unconditional guarantees is a real debate. A "
             "conditional guarantee is valid for the question actually asked, whatever else might have been selected. "
             "<bookmark mark='b'/> An unconditional one is valid on average over all the selections that might have "
             "happened. <bookmark mark='c'/> The case for conditioning is the reader's view: someone reading a paper "
             "sees one selected finding, and wants an interval that is honest for that finding. <bookmark mark='d'/> "
             "The case against is cost: conditioning on a narrow selection can make intervals very long, and for many "
-            "decisions an average guarantee is enough. Both answers appear in this part."
-        ) as vo:
-            step = ladder(self, rows, whys, keep=4, top=2.6, x=-0.9, buff=0.85, edge=6.9)
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                step(k, transform=False)
-        self.clear_scene()
+            "decisions an average guarantee is enough. Both answers appear in this part."))
 
     def snooping(self):
         with self.voiceover(

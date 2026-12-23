@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from explainer.industry import draw as D
+from explainer.boards import board_section
 from explainer import storyboard as B
 
 import numpy as np
@@ -179,32 +179,19 @@ class Hook(StatsScene):
         self.clear_scene()
 
     def testing(self):
-        rows = [
-            cmath(r"\text{tests of the mean}", r":", r"\text{every test of } H_0: \mu = \mu_0 \text{ has power} \le \text{size}", font_size=34),
-            cmath(r"\text{over the family}", r":", r"\text{all laws with a finite mean}", font_size=34),
-            cmath(r"\text{but}", r":", r"\text{tests of the median are fine: \ the sign test}", font_size=34),
-            cmath(r"\text{the lesson}", r":", r"\text{the functional decides, \ not the method}", font_size=34),
-        ]
-        rows[0][-1].set_color(MISSC)
-        rows[2][-1].set_color(COVC)
-        whys = [why(r"Bahadur \& Savage's second theorem"), why(r"too rich a family"), why(r"Part 16"), why(r"medians are robust")]
-        head = label('Mean tests require more than a finite-mean assumption', font_size=36, color=WHITE).move_to([0, 3.3, 0])
-        if head.width > 12.5: head.width = 12.5
-        self.add(head)
-        with self.voiceover(
+        board_section(self, [
+            ("dice ?", r"a test of the mean, \ no better than a coin"),
+            ("cloud ?", r"too many shapes are allowed"),
+            ("pin shield_check", r"but the median can be tested"),
+            ("outlier scales", r"one rare value moves the mean, \ not the median"),
+        ], narration=(
             "<bookmark mark='a'/> Bahadur and Savage's paper has a second theorem, about tests. Over the family of all "
             "distributions with a finite mean, every test of a hypothesis about the mean has power no larger than its "
             "size against every alternative: it cannot do better than a coin. <bookmark mark='b'/> The family is "
             "simply too rich. <bookmark mark='c'/> But tests of the median are fine: the sign test of Part sixteen is "
             "exact and powerful over every continuous distribution. <bookmark mark='d'/> The lesson is that the "
             "functional decides what is possible, not the cleverness of the method: the median cannot be moved by a "
-            "rare value, and the mean can."
-        ) as vo:
-            step = ladder(self, rows, whys, keep=4, top=2.6, x=-0.9, buff=0.85, edge=6.9)
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                step(k, transform=False)
-        self.clear_scene()
+            "rare value, and the mean can."))
 
     def upgrade(self):
         cards = [

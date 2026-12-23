@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer.boards import board_section
 from explainer.industry import draw as D
 from explainer import storyboard as B
 
@@ -33,31 +34,18 @@ class Shape(StatsScene):
         self.chapter(12, r"Shape constraints", r"Only monotone: \ no bandwidth at all", lit=(1956,), part=PART, said="Chapter twelve. Shape constraints.")
 
     def isotonic(self):
-        rows = [
-            cmath(r"\min_{m_1 \le \dots \le m_n}", r"\ ", r"\textstyle\sum_i (y_i - m_i)^2", font_size=32),
-            cmath(r"\text{PAVA}", r":", r"\text{pool adjacent blocks using count-weighted means}", font_size=30),
-            cmath(r"\text{no tuning}", r":", r"\text{the constraint does the smoothing}", font_size=30),
-            cmath(r"\text{solution}", r":", r"\text{the slopes of the greatest convex minorant of the cumulative sums}", font_size=26),
-        ]
-        rows[1][2].set_color(SPLC)
-        whys = [why(r"isotonic regression"), why(r"Ayer et al.\ (1955); \ Part 21's PAVA"), why(r"a step function, \ data-driven steps"),
-                why(r"Barlow, \ Bartholomew, \ Bremner \& Brunk (1972)")]
-        with self.voiceover(
+        board_section(self, [
+            ("steps growth_line", r"we only know that it rises"),
+            ("steps hand", r"where it dips, \ average the neighbours"),
+            ("!gauge_face", r"no dial to set"),
+            ("tangent steps", r"a stretched string gives the answer"),
+        ], narration=(
             "<bookmark mark='a'/> Sometimes all we know is the shape: a dose-response curve rises, a hazard falls. "
             "Then fit the best monotone sequence: isotonic regression. <bookmark mark='b'/> Part 21's "
             "pool-adjacent-violators algorithm solves it exactly: whenever adjacent fitted blocks violate the order, "
             "pool them using their sample-count weighted average. <bookmark mark='c'/> There is no bandwidth and no "
             "lambda: the constraint alone does the smoothing. <bookmark mark='d'/> Geometrically, the solution is the"
-            " slope of the greatest convex minorant of the cumulative sums, the picture behind its theory."
-        ) as vo:
-            intro=label('An order constraint pools adjacent incompatible fitted blocks',font_size=36).move_to([0,3.3,0])
-            if intro.width>12.5:intro.width=12.5
-            self.play(FadeIn(intro))
-            step = ladder(self, rows, whys, keep=4, top=2.6, x=-0.9, buff=0.85, edge=6.9)
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                step(k, transform=False)
-        self.clear_scene()
+            " slope of the greatest convex minorant of the cumulative sums, the picture behind its theory."))
 
     def pava_picture(self):
         d = load("shape")

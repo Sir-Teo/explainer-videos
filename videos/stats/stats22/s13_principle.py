@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer.boards import board_section
 from explainer.industry import draw as D
 from explainer import storyboard as B
 
@@ -157,19 +158,13 @@ class Principle(StatsScene):
         self.clear_scene()
 
     def birnbaum(self):
-        rows = [
-            cmath(r"\text{sufficiency}", r":", r"\text{same sufficient statistic} \Rightarrow \text{same evidence}", font_size=28),
-            cmath(r"\text{conditionality}", r":", r"\text{a coin chose the experiment} \Rightarrow \text{judge the one done}", font_size=28),
-            cmath(r"\text{together}", r"\Rightarrow", r"\text{proportional likelihoods, \ same evidence}", font_size=28),
-            cmath(r"\text{who obeys}", r":", r"\text{Bayes, \ pure likelihood; \ not p-values, \ CIs, \ unbiasedness}", font_size=28),
-        ]
-        rows[2][2].set_color(LIK)
-        whys = [why(r"Part 9: \ nobody objects"), why(r"Fisher; \ chapter four's ancillaries; \ Cox (1958)"),
-                why(r"Birnbaum (1962): \ the likelihood principle"), why(r"stopping rules stop mattering")]
-        intro = label('The likelihood principle depends on the interpretation of conditionality', font_size=36).move_to([0, 3.35, 0])
-        if intro.width > 12.5:
-            intro.width = 12.5
-        with self.voiceover(
+        board_section(self, [
+            ("book bolt", r"1962: \ a theorem that alarmed people"),
+            ("two_docs = scales", r"same summary, \ same evidence"),
+            ("coin > two_paths", r"judge the experiment you really ran"),
+            ("links likelihood", r"together: \ only the likelihood counts"),
+            ("!stop_sign brain", r"so for a Bayesian, \ when you stopped does not matter"),
+        ], narration=(
             "In 1962 Allan Birnbaum turned this into a theorem that alarmed his colleagues. <bookmark mark='a'/> "
             "Start from two principles almost everyone accepts. Sufficiency: two data sets with the same sufficient "
             "statistic carry the same evidence. <bookmark mark='b'/> Conditionality: if a coin flip chose which of "
@@ -179,14 +174,7 @@ class Principle(StatsScene):
             " the same evidence. <bookmark mark='d'/> Bayesian updating with the same fixed prior obeys it when the "
             "full sampling and stopping likelihoods are proportional. Conventional p-values and confidence procedures"
             " generally use sampling distributions beyond the observed likelihood. Their operating properties depend "
-            "on the plan. And for a Bayesian, a stopping rule doesn't matter."
-        ) as vo:
-            self.play(FadeIn(intro))
-            step = ladder(self, rows, whys, keep=4, top=2.6, x=-0.9, buff=0.82, edge=6.9)
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                step(k, transform=False)
-        self.clear_scene()
+            "on the plan. And for a Bayesian, a stopping rule doesn't matter."))
 
     def debate(self):
         with self.voiceover(

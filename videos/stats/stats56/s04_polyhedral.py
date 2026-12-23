@@ -1,7 +1,7 @@
 from __future__ import annotations
 
-import numpy as np
 
+from explainer.boards import board_section
 from videos.stats.stats56.common import *  # noqa: F403
 
 
@@ -224,26 +224,13 @@ class Polyhedral(StatsScene):
                    f"length {s['len_s'] / s['len_n']:.1f} times the naive one.", [("a", [0]), ("b", [1])])
 
     def asymptotic(self):
-        rows = [
-            cmath(r"\text{non-Gaussian errors}", r":", r"\text{the exact lemma needs joint Gaussian }Y", font_size=34),
-            cmath(r"\text{asymptotically}", r":", r"\text{valid uniformly, \ under conditions}", font_size=32),
-            cmath(r"\text{when it fails}", r":", r"\text{the edge amplifies departures}", font_size=34),
-            cmath(r"\text{so}", r":", r"\text{randomize (chapter 4), \ or check the edge distance}", font_size=34),
-        ]
-        rows[1][-1].set_color(CONDC)
-        rows[2][-1].set_color(NAIVEC)
-        whys = [why(r"heavy tails, \ skewness"), why(r"Tibshirani, \ Rinaldo, \ Tibshirani \& Wasserman (2018)"), why(r"tails matter after truncation"), why(r"practical advice")]
-        head = label(r"What if the errors are not Gaussian?", font_size=32, color=SELC).move_to([0, 3.3, 0])
-        if head.width > 12.5: head.width = 12.5
-        self.add(head)
-        with self.voiceover(
-            "<bookmark mark='a'/> What if the errors are not Gaussian? The exact lemma uses joint Gaussianity of the data vector, which gives independence of the contrast and its nuisance remainder. Normality of the contrast alone is not enough. <bookmark mark='b'/> Ryan Tibshirani, Alessandro Rinaldo, Robert Tibshirani and Larry Wasserman showed that selective intervals remain asymptotically valid, uniformly over a class of error distributions, under conditions on the selection. <bookmark mark='c'/> The weak point is the edge: when the statistic sits near a truncation point, the truncated law is determined by the far tail of the error distribution, where the normal approximation is worst. <bookmark mark='d'/> So randomize, as in the next chapter, or at least report how close each statistic is to the edge of its window."
-        ) as vo:
-            step = ladder(self, rows, whys, keep=4, top=2.6, x=-0.9, buff=0.85, edge=6.9)
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                step(k, transform=False)
-        self.clear_scene()
+        board_section(self, [
+            ("!bell ?", r"what if the noise is not a bell?"),
+            ("crowd_dots shield_check", r"in large samples it still holds"),
+            ("wedge pin", r"the weak spot is the edge"),
+            ("dice shield_check", r"so add a little chance"),
+        ], narration=(
+            "<bookmark mark='a'/> What if the errors are not Gaussian? The exact lemma uses joint Gaussianity of the data vector, which gives independence of the contrast and its nuisance remainder. Normality of the contrast alone is not enough. <bookmark mark='b'/> Ryan Tibshirani, Alessandro Rinaldo, Robert Tibshirani and Larry Wasserman showed that selective intervals remain asymptotically valid, uniformly over a class of error distributions, under conditions on the selection. <bookmark mark='c'/> The weak point is the edge: when the statistic sits near a truncation point, the truncated law is determined by the far tail of the error distribution, where the normal approximation is worst. <bookmark mark='d'/> So randomize, as in the next chapter, or at least report how close each statistic is to the edge of its window."))
 
     def costs(self):
         rows = [

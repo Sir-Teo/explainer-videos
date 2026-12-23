@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer.boards import board_section
 from explainer.industry import draw as D
 from explainer import storyboard as B
 
@@ -189,55 +190,29 @@ class Hook(StatsScene):
 
 
     def stigler(self):
-        rows = [
-            cmath(r"\text{Stigler (1977)}", r":", r"\text{24 historical data sets with known answers}", font_size=30),
-            cmath(r"\text{best}", r":", r"\text{light trimming was competitive}", font_size=30),
-            cmath(r"\text{the mean}", r":", r"\text{surprisingly close behind}", font_size=30),
-            cmath(r"\text{heavy robustness}", r":", r"\text{does not remove a common systematic error}", font_size=30),
-        ]
-        rows[2][2].set_color(PATH)
-        whys = [why(r"Cavendish, \ Michelson, \ Newcomb"), why(r"light trimming"), why(r"most real errors were modest"),
-                why(r"`Do robust estimators deal with real data?'")]
-        with self.voiceover(
+        board_section(self, [
+            ("clipboard world", r"24 old experiments with known answers"),
+            ("snip bell", r"trimming a little did well"),
+            ("bell trophy", r"the plain mean was close behind"),
+            ("bell_shift ?", r"if all are wrong together, \ nothing helps"),
+        ], narration=(
             "<bookmark mark='a'/> Stigler did this for twenty-four historical data sets with known answers: "
             "Cavendish's density of the earth, Michelson's and Newcomb's speeds of light. <bookmark mark='b'/> "
             "Lightly trimmed means were competitive in this historical comparison. <bookmark mark='c'/> The plain "
             "mean was surprisingly close behind. <bookmark mark='d'/> Aggressive resistance to isolated outliers does"
             " not remove a common systematic measurement error. Our Newcomb calculation illustrates that limitation; "
-            "it does not establish a universal ranking of estimators. Robustness is insurance, not a cure."
-        ) as vo:
-            intro=label('Resistance to isolated points does not remove a common systematic shift',font_size=36).move_to([0,3.3,0])
-            if intro.width>12.5:intro.width=12.5
-            self.play(FadeIn(intro))
-            step = ladder(self, rows, whys, keep=4, top=2.6, x=-0.9, buff=0.85, edge=6.9)
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                step(k, transform=False)
-        self.clear_scene()
+            "it does not establish a universal ranking of estimators. Robustness is insurance, not a cure."))
 
     def rejection(self):
-        rows = [
-            cmath(r"\text{Peirce (1852)}", r":", r"\text{a criterion for rejecting doubtful observations}", font_size=28),
-            cmath(r"\text{Chauvenet (1863)}", r":", r"\text{reject if } n\, P(|Z| > z_i) < \tfrac12", font_size=30),
-            cmath(r"\text{Newcomb (1886)}", r":", r"\text{model the errors as a mixture of normals}", font_size=30),
-            cmath(r"\text{the problem}", r":", r"\text{rules use the mean and SD the outliers distort}", font_size=30),
-        ]
-        rows[2][2].set_color(PATH)
-        whys = [why(r"astronomers first"), why(r"a rule of thumb, \ widely taught"), why(r"Tukey's model, \ 74 years early"),
-                why(r"masking: \ chapter six")]
-        with self.voiceover(
+        board_section(self, [
+            ("sun satellite_dish ?", r"astronomers and their odd readings"),
+            ("sieve outlier", r"Chauvenet's rule, \ 1863"),
+            ("bell + bell", r"Newcomb mixed two bells instead"),
+            ("outlier ruler", r"the rule leans on what the outlier spoiled"),
+        ], narration=(
             "<bookmark mark='a'/> The problem is old. Astronomers argued about discarding doubtful observations for a century: "
             "Benjamin Peirce proposed a criterion in 1852, <bookmark mark='b'/> and William Chauvenet's rule of 1863, reject "
             "a point if fewer than half an observation that extreme is expected, was taught for generations. "
             "<bookmark mark='c'/> Newcomb himself, in 1886, modelled measurement errors as a mixture of normals with "
             "different spreads, Tukey's model seventy-four years early. <bookmark mark='d'/> The rules' weakness is that they "
-            "judge points by the mean and standard deviation that the outliers themselves distort."
-        ) as vo:
-            intro=label('Classical rejection rules can be distorted by the points they judge',font_size=36).move_to([0,3.3,0])
-            if intro.width>12.5:intro.width=12.5
-            self.play(FadeIn(intro))
-            step = ladder(self, rows, whys, keep=4, top=2.6, x=-0.9, buff=0.85, edge=6.9)
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                step(k, transform=False)
-        self.clear_scene()
+            "judge points by the mean and standard deviation that the outliers themselves distort."))

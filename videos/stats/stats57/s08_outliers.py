@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from explainer.industry import draw as D
+from explainer.boards import board_section
 from explainer import storyboard as B
 
 from videos.stats.stats57.common import *  # noqa: F403
@@ -126,31 +126,18 @@ class Outliers(StatsScene):
         self.clear_scene()
 
     def scores(self):
-        rows = [
-            cmath(r"\text{scores}", r":", r"\text{distances, \ forests, \ autoencoders, \ SVMs}", font_size=36),
-            cmath(r"\text{validity}", r":", r"\text{any score, \ trained on separate inliers}", font_size=34),
-            cmath(r"\text{power}", r":", r"\text{depends on how well the score separates the outliers}", font_size=34),
-            cmath(r"\text{never}", r":", r"\text{train the score on the reference set itself}", font_size=34),
-        ]
-        rows[1][-1].set_color(COVC)
-        rows[3][-1].set_color(MISSC)
-        whys = [why(r"any novelty detector"), why(r"exchangeability again"), why(r"the model's job"), why(r"it breaks the exchangeability")]
-        head = label(r"Any score will do, if it is trained apart", font_size=32, color=TESTPT).move_to([0, 3.3, 0])
-        if head.width > 12.5: head.width = 12.5
-        self.add(head)
-        with self.voiceover(
+        board_section(self, [
+            ("radar sieve", r"any detector of oddness will do"),
+            ("lock two_docs", r"if it learned on other data"),
+            ("two_humps separator", r"a sharper score finds more"),
+            ("!clipboard", r"never train it on the reference set"),
+        ], narration=(
             "<bookmark mark='a'/> The score can be any novelty detector: a distance from the bulk, an isolation "
             "forest, the reconstruction error of an autoencoder, or a one-class support vector machine. <bookmark "
             "mark='b'/> Validity holds for any of them, as long as it is trained on inliers separate from the "
             "reference set. <bookmark mark='c'/> Power depends on how well the score separates the outliers. <bookmark "
             "mark='d'/> What must never happen is training the score on the reference set itself, because the "
-            "reference scores would then be systematically smaller than a new inlier's."
-        ) as vo:
-            step = ladder(self, rows, whys, keep=4, top=2.6, x=-0.9, buff=0.85, edge=6.9)
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                step(k, transform=False)
-        self.clear_scene()
+            "reference scores would then be systematically smaller than a new inlier's."))
 
     def example(self):
         d = load("outliers")

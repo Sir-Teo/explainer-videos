@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer.boards import board_section
 from videos.stats.stats40.common import *  # noqa: F403
 
 
@@ -56,28 +57,16 @@ class Parametric(StatsScene):
         self.clear_scene()
 
     def likelihood(self):
-        rows = [
-            cmath(r"\ell(\gamma, \sigma)", r"=", r"\textstyle\sum_i \delta_i \log f(x_i) + (1 - \delta_i) \log S(x_i)", font_size=30),
-            cmath(r"\text{events}", r":", r"\text{the density at the time}", font_size=30),
-            cmath(r"\text{censored}", r":", r"\text{the survival beyond it}", font_size=30),
-            cmath(r"\text{then}", r":", r"\text{Part 22's machinery: \ Newton, \ information, \ LR tests, \ AIC}", font_size=30),
-        ]
-        rows[0][-1].set_color(SURVC)
-        whys = [why(r"chapter 2's likelihood"), why(r"fully seen"), why(r"at least this long"), why(r"likelihood in depth")]
-        with self.voiceover(
+        board_section(self, [
+            ("likelihood", r"one likelihood"),
+            ("$f(t)$", r"seen: \ the density"),
+            ("$S(t)$", r"not yet: \ the chance to last"),
+            ("wrench*3", r"then all of Part 22 applies"),
+        ], narration=(
             "<bookmark mark='a'/> A parametric model is fitted by chapter two's likelihood: <bookmark mark='b'/> the "
             "density for each observed event, <bookmark mark='c'/> the survival function for each censored time. "
             "<bookmark mark='d'/> Then everything from Part twenty-two applies: Newton's method, the observed "
-            "information for standard errors, likelihood ratio tests and Akaike's criterion."
-        ) as vo:
-            heading = label('Events contribute density; censoring contributes survival', font_size=36).move_to([0,3.3,0])
-            if heading.width > 12.5: heading.width = 12.5
-            self.play(FadeIn(heading))
-            step = ladder(self, rows, whys, keep=4, top=2.6, x=-0.6, buff=0.85, edge=6.9)
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                step(k, transform=False)
-        self.clear_scene()
+            "information for standard errors, likelihood ratio tests and Akaike's criterion."))
 
     def weibull(self):
         rows = [

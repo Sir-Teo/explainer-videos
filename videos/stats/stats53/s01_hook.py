@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer.boards import board_section
 from explainer.industry import draw as D
 from explainer import storyboard as B
 
@@ -51,27 +52,13 @@ class Hook(StatsScene):
         self.clear_scene()
 
     def result(self):
-        rows = [
-            cmath(r"\text{Doob (1949)}", r":", r"\text{consistent for prior-almost every truth}", font_size=34),
-            cmath(r"\text{Freedman (1963)}", r":", r"\text{generic inconsistency in specified infinite-dimensional settings}", font_size=32),
-            cmath(r"\text{Diaconis \& Freedman (1986)}", r":", r"\text{and it happens for a natural prior, \ on a natural truth}", font_size=30),
-            cmath(r"\text{the moral}", r":", r"\text{in infinite dimensions, \ the prior does not wash out by itself}", font_size=32),
-        ]
-        rows[0][-1].set_color(GOODC)
-        rows[1][-1].set_color(BADC)
-        rows[3][-1].set_color(BALLC)
-        whys = [why(r"chapter 1"), why(r"a residual set"), why(r"the shock"), why(r"chapters 2--11")]
-        heading = label('Prior-almost-everywhere consistency does not cover every fixed truth', font_size=34).move_to([0, 3.3, 0])
-        if heading.width > 12.5: heading.width = 12.5
-        self.add(heading)
-        with self.voiceover(
-            "<bookmark mark='a'/> How could this happen? Joseph Doob had proved in 1949 that a Bayesian is consistent for almost every truth, almost every in the sense of the prior itself. <bookmark mark='b'/> David Freedman had shown in 1963 that the exceptional set, though of prior probability zero, can be large in another sense: in specific infinite-dimensional model and prior spaces, genericity results can make inconsistency topologically large. This is not a statement about every prior in every infinite-dimensional model. <bookmark mark='c'/> Diaconis and Freedman's example made it concrete, with a prior people actually used, on a truth nobody would call strange. <bookmark mark='d'/> The moral: with infinitely many parameters, the prior does not wash out on its own. Which priors do, at what rate, and whether their credible sets can be trusted, is the subject of this part."
-        ) as vo:
-            step = ladder(self, rows, whys, keep=4, top=2.6, x=-0.9, buff=0.85, edge=6.9)
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                step(k, transform=False)
-        self.clear_scene()
+        board_section(self, [
+            ("brain target", r"Doob: \ sure to learn, \ for almost every truth"),
+            ("maze ?", r"but the exceptions can be many"),
+            ("quill bolt", r"then one with an ordinary prior"),
+            ("brain crystal", r"with endless unknowns, \ the prior stays"),
+        ], narration=(
+            "<bookmark mark='a'/> How could this happen? Joseph Doob had proved in 1949 that a Bayesian is consistent for almost every truth, almost every in the sense of the prior itself. <bookmark mark='b'/> David Freedman had shown in 1963 that the exceptional set, though of prior probability zero, can be large in another sense: in specific infinite-dimensional model and prior spaces, genericity results can make inconsistency topologically large. This is not a statement about every prior in every infinite-dimensional model. <bookmark mark='c'/> Diaconis and Freedman's example made it concrete, with a prior people actually used, on a truth nobody would call strange. <bookmark mark='d'/> The moral: with infinitely many parameters, the prior does not wash out on its own. Which priors do, at what rate, and whether their credible sets can be trusted, is the subject of this part."))
 
     def lesson(self):
         with self.voiceover(

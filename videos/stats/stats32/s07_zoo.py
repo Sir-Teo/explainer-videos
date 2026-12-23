@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer.boards import board_section
 from videos.stats.stats32.common import *  # noqa: F403
 
 
@@ -122,32 +123,19 @@ class Zoo(StatsScene):
         self.clear_scene()
 
     def fused_def(self):
-        rows = [
-            cmath(r"\min_\theta", r"", r"\tfrac12\textstyle\sum_i (y_i - \theta_i)^2 + \lambda \sum_i |\theta_{i+1} - \theta_i|", font_size=30),
-            cmath(r"\text{sparse in}", r":", r"\text{the differences: \ a piecewise-constant fit}", font_size=30),
-            cmath(r"\text{in two dimensions}", r":", r"\text{total variation: \ the hook's phantom}", font_size=30),
-            cmath(r"\text{computed by}", r":", r"\text{ADMM \ (Part 21), \ or exactly by dynamic programming}", font_size=28),
-        ]
-        rows[0][-1].set_color(ENET)
-        whys = [why(r"Tibshirani et al. (2005): \ the fused lasso"), why(r"jumps are rare"),
-                why(r"Rudin, \ Osher \& Fatemi (1992)"), why(r"Johnson (2013)")]
-        with self.voiceover(
+        board_section(self, [
+            ("steps !spikes", r"penalize jumps, \ not values"),
+            ("steps", r"the answer is flat, \ with a few steps"),
+            ("photo", r"in an image it cleans the noise"),
+            ("laptop wrench", r"and it is quick to compute"),
+        ], narration=(
             "<bookmark mark='a'/> Third: sparsity need not be in the coefficients themselves. The fused lasso "
             "penalizes the absolute differences between neighbouring values. <bookmark mark='b'/> The solution is "
             "piecewise constant, with only a few jumps. <bookmark mark='c'/> Two-dimensional total variation is the "
             "analogous gradient penalty. The hook uses the isotropic sum of gradient magnitudes, rather than a "
             "separate absolute penalty for each directional difference, introduced for image denoising by Rudin, "
             "Osher and Fatemi in 1992. <bookmark mark='d'/> It is computed by Part 21's ADMM, or exactly, in one "
-            "dimension, by dynamic programming."
-        ) as vo:
-            intro=label('Difference penalties encourage piecewise-constant fitting',font_size=36).move_to([0,3.3,0])
-            if intro.width>12.5:intro.width=12.5
-            self.play(FadeIn(intro))
-            step = ladder(self, rows, whys, keep=4, top=2.6, x=-0.9, buff=0.85, edge=6.9)
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                step(k, transform=False)
-        self.clear_scene()
+            "dimension, by dynamic programming."))
 
     def fused_plot(self):
         d = load("zoo")["fused"]

@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer.boards import board_section
 from explainer.industry import draw as D
 from explainer import storyboard as B
 
@@ -169,35 +170,18 @@ class CausalOrNot(StatsScene):
         self.clear_scene()
 
     def hierarchy(self):
-        rows = [
-            cmath(r"\text{randomized trials}", r":", r"\text{the causal effect of a diet change, \ for a month}", font_size=26),
-            cmath(r"\text{the survey}", r":", r"\text{a descriptive slope, \ in the free-living population}", font_size=26),
-            cmath(r"\text{the trials' limits}", r":", r"\text{short, \ selected volunteers, \ blood pressure not strokes}", font_size=26),
-            cmath(r"\text{the survey's limits}", r":", r"\text{one day's diet, \ confounding, \ no time order}", font_size=26),
-        ]
-        rows[0][2].set_color(HIT)
-        rows[1][2].set_color(DES)
-        whys = [why(r"internal validity"), why(r"external validity: \ the population we care about"),
-                why(r"do they generalize?"), why(r"can it see an effect at all?")]
-        intro = label('Trials and surveys can answer different questions', font_size=36)
-        if intro.width > 12.5:
-            intro.width = 12.5
-        with self.voiceover(
+        board_section(self, [
+            ("flask calendar", r"a trial: \ what a changed diet does in a month"),
+            ("world clipboard", r"a survey: \ everyone, \ as they live"),
+            ("hourglass !heart", r"trials are short, \ and count no strokes"),
+            ("cloud calendar", r"the survey knows one day, \ and no order"),
+        ], narration=(
             "<bookmark mark='a'/> The two kinds of evidence answer different questions. A trial tells us the causal effect of "
             "changing the diet, for the people in it, over a month or so. <bookmark mark='b'/> The survey describes the whole "
             "population as it lives. <bookmark mark='c'/> Trials have limits: they're short, their volunteers aren't typical, "
             "and they measure blood pressure rather than strokes. <bookmark mark='d'/> And this survey has the limits we've "
             "found: a single day's diet, possible confounding, and no time order, since diet and pressure were measured "
-            "together. Each has to be read with the other's strengths in mind."
-        ) as vo:
-            self.play(FadeIn(intro))
-            step = ladder(self, rows, whys, keep=4, top=2.6, x=-0.6, buff=0.75, edge=6.9)
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                step(k, transform=False)
-                if k == 0:
-                    self.play(FadeOut(intro), run_time=0.25)
-        self.clear_scene()
+            "together. Each has to be read with the other's strengths in mind."))
 
     def can_say(self):
         with self.voiceover(

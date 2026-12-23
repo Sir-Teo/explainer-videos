@@ -70,10 +70,14 @@ def picture(spec: str):
 
 
 def board_section(scene, items, *, narration: str, tag=None, **pace):
-    """A beat as a storyboard: ``items`` are (picture, a few words, colour), one to a bookmark (a, b, c, ...); a picture is
+    """A beat as a storyboard: ``items`` are (picture, a few words, colour), one to a bookmark (a, b, c, ...),
+    with one more in front for a narration that speaks before its first bookmark; a picture is
     a drawing, or the text :func:`picture` reads, and with no colour a panel takes the storyboard's next one.  ``narration``
     is always given by name: it is how the tools that read a film's words from its source find them."""
     with scene.voiceover(narration, **pace) as vo:
-        B.storyboard(scene, vo, "abcdefghij"[:len(items)],
+        marks = "abcdefghij"[:len(items)]
+        if not re.search(rf"mark\s*=\s*['\"]{marks[-1]}['\"]", narration):
+            marks = marks[:-1]                                      # what is said before the first bookmark has a picture too
+        B.storyboard(scene, vo, marks,
                      [B.Panel(picture(p) if isinstance(p, str) else p, words, *c) for p, words, *c in items], tag=tag)
     scene.clear_scene()

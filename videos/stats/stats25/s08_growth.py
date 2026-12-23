@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer.boards import board_section
 from videos.stats.stats25.common import *  # noqa: F403
 
 
@@ -171,19 +172,12 @@ class Growth(StatsScene):
         self.clear_scene()
 
     def covariance(self):
-        rows = [
-            cmath(r"\text{compound symmetry}", r":", r"\text{one correlation for any two times}", font_size=30),
-            cmath(r"\text{AR(1)}", r":", r"\rho^{|t - s|}: \ \text{closer in time, \ more alike}", font_size=30),
-            cmath(r"\text{unstructured}", r":", r"\text{every variance and covariance free}", font_size=30),
-            cmath(r"\text{missing visits}", r":", r"\text{MAR + ignorable mechanism + correct joint outcome model}", font_size=30),
-        ]
-        rows[3][2].set_color(HIT)
-        whys = [why(r"the random intercept's implied pattern"), why(r"Part 17's autoregression, \ within a person"),
-                why(r"$T(T + 1)/2$ parameters"), why(r"Part 41; \ unlike complete-case analysis")]
-        intro = label('Repeated-measure likelihood relies on a joint outcome model', font_size=36).move_to([0, 3.3, 0])
-        if intro.width > 12.5:
-            intro.width = 12.5
-        with self.voiceover(
+        board_section(self, [
+            ("person links", r"one person's measures move together"),
+            ("decay clock", r"nearer in time, \ more alike"),
+            ("matrix", r"or let every pair be free"),
+            ("calendar !person", r"a missed visit loses only that visit"),
+        ], narration=(
             "<bookmark mark='a'/> Random effects are one way to model the covariance of repeated measures. A random "
             "intercept alone implies compound symmetry, one correlation between any two times. <bookmark mark='b'/> "
             "An autoregressive structure, Part 17's, makes nearby times more alike than distant ones. <bookmark "
@@ -191,11 +185,4 @@ class Growth(StatsScene):
             " there are few time points. <bookmark mark='d'/> And a great practical virtue: children who miss a visit"
             " still contribute everything they have, Under missing at random, distinct missingness parameters and a "
             "correctly specified joint outcome model, likelihood can ignore the missingness mechanism. Informative "
-            "visits can violate these conditions."
-        ) as vo:
-            self.add(intro)
-            step = ladder(self, rows, whys, keep=4, top=2.6, x=-0.9, buff=0.85, edge=6.9)
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                step(k, transform=False)
-        self.clear_scene()
+            "visits can violate these conditions."))

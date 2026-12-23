@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer.boards import board_section
 from explainer.industry import draw as D
 from explainer import storyboard as B
 
@@ -171,27 +172,15 @@ class Gibbs(StatsScene):
         self.clear_scene()
 
     def blocking(self):
-        rows = [
-            cmath(r"\text{block}", r":", r"\text{update correlated parameters together}", font_size=30),
-            cmath(r"\text{collapse}", r":", r"\text{integrate a parameter out analytically}", font_size=30),
-            cmath(r"\text{reparametrize}", r":", r"\text{make the coordinates nearly independent}", font_size=30),
-            cmath(r"\text{eight schools}", r":", r"\text{draw } \mu \text{ and } \theta \text{ jointly given } \tau", font_size=30),
-        ]
-        rows[3][-1].set_color(HIT)
-        whys = [why(r"the zigzag, \ straightened"), why(r"Liu (1994): \ fewer, \ freer parameters"), why(r"chapter seven's non-centring"), why(r"Part 26's conditional Gaussian factorization")]
-        with self.voiceover(
+        board_section(self, [
+            ("links hand", r"move linked parameters together"),
+            ("snip matrix", r"or remove one by algebra"),
+            ("swap ellipse_cloud", r"or change the coordinates"),
+            ("schoolhouse > 1", r"the eight schools, \ down to one dimension"),
+        ], narration=(
             "<bookmark mark='a'/> Three standard cures for slow Gibbs samplers. Block: update strongly correlated "
             "parameters together, drawing them jointly from their conditional. <bookmark mark='b'/> Collapse: "
             "integrate a parameter out analytically, so the remaining ones move more freely. <bookmark mark='c'/> "
             "Reparametrize, so that the coordinates are nearly independent, chapter seven's trick. <bookmark "
             "mark='d'/> Part 26's numerical-grid sampler for the eight schools used a useful factorization: given "
-            "tau, it drew mu and every effect jointly, collapsing the whole problem to one dimension."
-        ) as vo:
-            intro = label('Blocking and reparametrization can improve conditional mixing', font_size=36).move_to([0, 3.3, 0])
-            if intro.width > 12.5: intro.width = 12.5
-            self.play(FadeIn(intro))
-            step = ladder(self, rows, whys, keep=4, top=2.6, x=-0.9, buff=0.85, edge=6.9)
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                step(k, transform=False)
-        self.clear_scene()
+            "tau, it drew mu and every effect jointly, collapsing the whole problem to one dimension."))

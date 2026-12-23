@@ -1,9 +1,9 @@
 from __future__ import annotations
 
+from explainer.boards import board_section
 from explainer.industry import draw as D
 from explainer import storyboard as B
 
-import numpy as np
 
 from explainer.stats.board import coverage_board, load_all
 from videos.stats.stats30.common import *  # noqa: F403
@@ -189,26 +189,13 @@ class World(StatsScene):
         self.clear_scene()
 
     def unseen(self):
-        rows = [
-            cmath(r"\text{the Board measures}", r":", r"\text{coverage at a known truth}", font_size=30),
-            cmath(r"\text{it cannot see}", r":", r"\text{whether a real data set is contaminated}", font_size=30),
-            cmath(r"\text{so}", r":", r"\text{report both: \ classical and robust}", font_size=30),
-            cmath(r"\text{if they differ}", r":", r"\text{the difference is the finding}", font_size=30),
-        ]
-        rows[3][2].set_color(PATH)
-        whys = [why(r"a simulation's privilege"), why(r"with real data, \ only diagnostics"), why(r"Tukey's advice"),
-                why(r"investigate, \ don't average them")]
-        with self.voiceover(
+        board_section(self, [
+            ("mosaic_cells eye", r"here we know the truth"),
+            ("world ?", r"out there nobody does"),
+            ("two_docs", r"so report both analyses"),
+            ("two_docs ? magnifier", r"when they differ, \ look closer"),
+        ], narration=(
             "<bookmark mark='a'/> The Board can measure coverage because the World's truth is known. <bookmark mark='b'/> With "
             "real data nobody knows whether contamination is present, or of which kind. <bookmark mark='c'/> So report both "
             "the classical and the robust analysis, as Tukey urged. <bookmark mark='d'/> When they agree, little is lost; when "
-            "they differ, the difference is itself the finding, and the data deserve a closer look."
-        ) as vo:
-            intro=label('Simulation coverage and real-data error diagnosis answer different questions',font_size=36).move_to([0,3.3,0])
-            if intro.width>12.5:intro.width=12.5
-            self.play(FadeIn(intro))
-            step = ladder(self, rows, whys, keep=4, top=2.6, x=-0.9, buff=0.85, edge=6.9)
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                step(k, transform=False)
-        self.clear_scene()
+            "they differ, the difference is itself the finding, and the data deserve a closer look."))

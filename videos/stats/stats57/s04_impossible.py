@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer.boards import board_section
 from videos.stats.stats57.common import *  # noqa: F403
 
 
@@ -167,48 +168,23 @@ class Impossible(StatsScene):
         self.clear_scene()
 
     def relaxed(self):
-        rows = [
-            cmath(r"\text{approximately}", r":", r"\text{coverage over every set of probability} \ge \delta: \ \text{still hard}", font_size=34),
-            cmath(r"\text{Barber et al. (2021)}", r":", r"\text{length lower bounds for that relaxation}", font_size=34),
-            cmath(r"\text{what is possible}", r":", r"\text{coverage over a chosen finite family of groups or shifts}", font_size=34),
-            cmath(r"\text{next}", r":", r"\text{Gibbs, \ Cherian \& Cand\`es: \ conditional over a function class}", font_size=32),
-        ]
-        rows[2][-1].set_color(COVC)
-        whys = [why(r"a weaker target"), why(r"Foygel Barber, \ Cand\`es, \ Ramdas \& Tibshirani"), why(r"Mondrian, \ chapter 9"), why(r"chapter 4")]
-        head = label(r"Asking for less: groups that are not too small", font_size=32, color=TESTPT).move_to([0, 3.3, 0])
-        if head.width > 12.5: head.width = 12.5
-        self.add(head)
-        with self.voiceover(
+        board_section(self, [
+            ("venn ?", r"right for every large enough group?"),
+            ("ruler hourglass", r"still too much to ask"),
+            ("p5 shield_check", r"but a few named groups can be had"),
+            ("key venn", r"and a whole class of them"),
+        ], narration=(
             "<bookmark mark='a'/> A relaxation asks for coverage over every subset of feature space with probability at least "
             "delta. <bookmark mark='b'/> Barber, Candès, Ramdas and Tibshirani proved lower bounds on the length of any interval "
             "achieving that, too. <bookmark mark='c'/> What is possible is coverage over a chosen, finite family of groups or "
             "shifts: the Mondrian idea of chapter nine. <bookmark mark='d'/> And the next chapter's generalization, from Isaac "
-            "Gibbs, John Cherian and Candès, gives exact coverage over a whole function class."
-        ) as vo:
-            step = ladder(self, rows, whys, keep=4, top=2.6, x=-0.9, buff=0.85, edge=6.9)
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                step(k, transform=False)
-        self.clear_scene()
+            "Gibbs, John Cherian and Candès, gives exact coverage over a whole function class."))
 
     def functionals(self):
-        rows = [
-            cmath(r"\text{binary } Y", r":", r"\text{a confidence interval for } P(Y = 1 \mid X = x)", font_size=36),
-            cmath(r"\text{distribution-free}", r"\Rightarrow", r"\text{no uniform shrinking guarantee over all non-atomic models}", font_size=32),
-            cmath(r"\text{in general}", r":", r"\text{marginal medians and quantiles admit rank-based confidence intervals}", font_size=32),
-            cmath(r"\text{the boundary}", r":", r"\text{the functional and model class determine what is possible}", font_size=30),
-        ]
-        rows[1][-1].set_color(MISSC)
-        rows[3][-1].set_color(TESTPT)
-        whys = [why(r"Barber (2020)"), why(r"another impossibility"), why(r"Bahadur--Savage's family"), why(r"the lesson of the part")]
-        head = label(r"Some quantities are worse still", font_size=32, color=TESTPT).move_to([0, 3.3, 0])
-        if head.width > 12.5: head.width = 12.5
-        self.add(head)
-        with self.voiceover(
-            "<bookmark mark='a'/> Functionals of the distribution are worse. For a binary outcome, consider a confidence interval for the conditional probability that Y is one, given X equals x. <bookmark mark='b'/> Rina Foygel Barber proved distribution-free lower bounds for intervals on the conditional response probability at a random feature. There is no uniform shrinking-length guarantee across all non-atomic models; this is not a claim that every particular model has a positive lower bound. <bookmark mark='c'/> An unrestricted mean and a pointwise regression function face these obstacles. Marginal quantiles and medians do have distribution-free order-statistic confidence intervals under IID sampling. <bookmark mark='d'/> The boundary depends on the functional and the model class, not simply on prediction versus parameter estimation."
-        ) as vo:
-            step = ladder(self, rows, whys, keep=4, top=2.6, x=-0.9, buff=0.85, edge=6.9)
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                step(k, transform=False)
-        self.clear_scene()
+        board_section(self, [
+            ("person dice ?", r"how likely is a yes, \ for you?"),
+            ("ruler !shrink", r"those intervals need not shrink"),
+            ("pin shield_check", r"medians are fine, \ means are not"),
+            ("compass ?", r"it depends on what you ask for"),
+        ], narration=(
+            "<bookmark mark='a'/> Functionals of the distribution are worse. For a binary outcome, consider a confidence interval for the conditional probability that Y is one, given X equals x. <bookmark mark='b'/> Rina Foygel Barber proved distribution-free lower bounds for intervals on the conditional response probability at a random feature. There is no uniform shrinking-length guarantee across all non-atomic models; this is not a claim that every particular model has a positive lower bound. <bookmark mark='c'/> An unrestricted mean and a pointwise regression function face these obstacles. Marginal quantiles and medians do have distribution-free order-statistic confidence intervals under IID sampling. <bookmark mark='d'/> The boundary depends on the functional and the model class, not simply on prediction versus parameter estimation."))

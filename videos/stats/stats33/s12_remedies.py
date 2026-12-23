@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer.boards import board_section
 from explainer.industry import draw as D
 from explainer import storyboard as B
 
@@ -147,27 +148,15 @@ class Remedies(StatsScene):
         self.clear_scene()
 
     def bayes(self):
-        rows = [
-            cmath(r"\text{Bayes factor}", r":", r"\text{evidence, \ graded, \ for both hypotheses}", font_size=30),
-            cmath(r"\text{estimation}", r":", r"\text{effect sizes with intervals; \ plan for precision}", font_size=30),
-            cmath(r"\text{equivalence tests}", r":", r"\text{show an effect is negligibly small}", font_size=30),
-            cmath(r"\text{all need}", r":", r"\text{the same honesty about forking paths}", font_size=30),
-        ]
-        rows[1][-1].set_color(BHC)
-        whys = [why(r"Part 26"), why(r"Cumming (2014): \ the new statistics"), why(r"Schuirmann (1987); \ Lakens (2017)"), why(r"no method fixes selection")]
-        with self.voiceover(
+        board_section(self, [
+            ("scales two_docs", r"evidence for both sides"),
+            ("ruler intervals", r"how big, \ and how sure"),
+            ("ruler shield_check", r"or show it is too small to matter"),
+            ("two_paths ?", r"none of them cures picking"),
+        ], narration=(
             "<bookmark mark='a'/> Other proposals replace the p-value's role. Bayes factors grade the evidence for "
             "both hypotheses, as in Part 26. <bookmark mark='b'/> Estimation-based reporting, Geoff Cumming's new "
             "statistics, puts effect sizes and their intervals first, and plans studies for precision rather than "
             "significance. <bookmark mark='c'/> Equivalence tests can show that an effect is too small to matter, "
             "something a non-significant p-value cannot. <bookmark mark='d'/> But every one of these needs the same "
-            "honesty about the forking paths: no statistic is immune to selective reporting."
-        ) as vo:
-            intro=label('Alternative summaries still require transparent selection and reporting',font_size=36).move_to([0,3.3,0])
-            if intro.width>12.5:intro.width=12.5
-            self.play(FadeIn(intro))
-            step = ladder(self, rows, whys, keep=4, top=2.6, x=-0.9, buff=0.85, edge=6.9)
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                step(k, transform=False)
-        self.clear_scene()
+            "honesty about the forking paths: no statistic is immune to selective reporting."))

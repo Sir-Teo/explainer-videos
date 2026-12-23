@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer.boards import board_section
 from explainer.stats.board import coverage_board, load_all
 from videos.stats.stats19.common import *  # noqa: F403
 
@@ -128,17 +129,13 @@ class CrossValidation(StatsScene):
         self.clear_scene()
 
     def honest(self):
-        rows = [
-            cmath(r"\text{CV estimates}", r":", r"\text{the error of the procedure, \ averaged over training sets}", font_size=28),
-            cmath(r"\text{distinguish}", r":", r"\text{average procedure risk and a particular full-data fit}", font_size=28),
-            cmath(r"\text{the fold SE}", r":", r"\text{ignores that folds share data}", font_size=28),
-            cmath(r"\text{so}", r":", r"\text{CV} \pm 2\,\text{SE can be too narrow}", font_size=30),
-        ]
-        rows[3][2].set_color(RES)
-        whys = [why(r"Bates, \ Hastie \& Tibshirani (2023)"), why(r"a subtle but real difference"),
-                why(r"the $K$ fold errors are correlated"), why(r"the Board checks it")]
-        intro = label('Distinguish average procedure risk from a particular fit', font_size=36)
-        with self.voiceover(
+        board_section(self, [
+            ("options ?", r"what does cross-validation measure?"),
+            ("pie clipboard", r"rules trained on part of the data"),
+            ("clipboard /= book", r"not the rule you will really use"),
+            ("links pie", r"and the folds share their training data"),
+            ("intervals shrink", r"so its error bars can be too narrow"),
+        ], narration=(
             "What exactly does cross-validation estimate? <bookmark mark='a'/> Stephen Bates, Trevor Hastie and "
             "Robert Tibshirani studied the difference between average procedure risk and the conditional risk of a "
             "particular fit. Their exact independence result concerns homoskedastic Gaussian least squares, not every"
@@ -146,17 +143,7 @@ class CrossValidation(StatsScene):
             "so its target also differs from a rule trained on the entire observed sample. <bookmark mark='c'/> And "
             "the usual standard error, the spread of the fold errors, treats the folds as independent, though they "
             "share most of their training data. <bookmark mark='d'/> Ignoring that dependence can make CV intervals "
-            "too narrow, as the next simulation checks."
-        ) as vo:
-            intro.scale_to_fit_width(min(intro.width, 12.5))
-            self.play(FadeIn(intro))
-            step = ladder(self, rows, whys, keep=4, top=2.6, x=-0.4, buff=0.7, edge=6.9)
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                step(k, transform=False)
-                if k == 0:
-                    self.play(FadeOut(intro), run_time=0.25)
-        self.clear_scene()
+            "too narrow, as the next simulation checks."))
 
     def board(self):
         rows = [r for r in load_all(upto=19) if r.part == 19]

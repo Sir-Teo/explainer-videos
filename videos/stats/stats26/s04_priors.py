@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer.boards import board_section
 from videos.stats.stats26.common import *  # noqa: F403
 
 PCOL = {"uniform": S.EST, "halfcauchy": S.KEPT, "ig1": S.POST, "ig001": S.RESID}
@@ -92,19 +93,12 @@ class Priors(StatsScene):
         self.clear_scene()
 
     def reference(self):
-        rows = [
-            cmath(r"\text{reference prior}", r":", r"\text{asymptotic expected posterior-to-prior KL}", font_size=28),
-            cmath(r"\text{one parameter}", r":", r"\text{Jeffreys's prior}", font_size=30),
-            cmath(r"\text{nuisance parameters}", r":", r"\text{order them; \ avoids Jeffreys's multi-parameter failures}", font_size=28),
-            cmath(r"N(\mu, \sigma^2)", r":", r"\text{Jeffreys } \sigma^{-2}; \ \text{reference } \sigma^{-1}, \ \text{matching } t", font_size=28),
-        ]
-        rows[0][2].set_color(PRIOR)
-        whys = [why(r"Bernardo (1979): \ let the data say the most"), why(r"under regularity"),
-                why(r"Berger \& Bernardo (1992)"), why(r"the reference posterior gives Student's interval")]
-        intro = label('Reference priors use an ordered, asymptotic information criterion', font_size=36).move_to([0, 3.3, 0])
-        if intro.width > 12.5:
-            intro.width = 12.5
-        with self.voiceover(
+        board_section(self, [
+            ("book star", r"the prior from which data teach the most"),
+            ("bell = bell", r"for one unknown, \ it is Jeffreys's"),
+            ("results lock", r"with several, \ take them in order"),
+            ("intervals = intervals", r"and Student's $t$ comes back"),
+        ], narration=(
             "<bookmark mark='a'/> José Bernardo's reference priors of 1979 ask for the prior from which the data are "
             "expected to teach the most, measured by expected posterior-to-prior Kullback–Leibler information in a "
             "regular repeated-sampling limit. <bookmark mark='b'/> For one regular parameter, that is Jeffreys's "
@@ -112,14 +106,7 @@ class Priors(StatsScene):
             "order of interest, avoiding the cases where Jeffreys's rule misbehaves in many dimensions. <bookmark "
             "mark='d'/> For a normal mean and variance, Jeffreys's joint rule gives one over sigma squared; the "
             "reference prior gives one over sigma, and its posterior interval for the mean is exactly Student's t "
-            "interval, so the frequentist and Bayesian answers coincide."
-        ) as vo:
-            self.add(intro)
-            step = ladder(self, rows, whys, keep=4, top=2.6, x=-0.9, buff=0.85, edge=6.9)
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                step(k, transform=False)
-        self.clear_scene()
+            "interval, so the frequentist and Bayesian answers coincide."))
 
     def weak(self):
         rows = [

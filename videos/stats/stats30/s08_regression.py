@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer.boards import board_section
 from videos.stats.stats30.common import *  # noqa: F403
 
 
@@ -307,28 +308,15 @@ class Regression(StatsScene):
         self.clear_scene()
 
     def inference(self):
-        rows = [
-            cmath(r"\sqrt n(\hat\beta - \beta)", r"\Rightarrow", r"N\bigl(0, \ \sigma^2 \tfrac{E\psi^2}{(E\psi')^2} (X^\top X/n)^{-1}\bigr)", font_size=28),
-            cmath(r"\text{SEs}", r":", r"\text{the M-estimator's sandwich, \ Part 22}", font_size=30),
-            cmath(r"\text{tests}", r":", r"\text{robust Wald, \ and robust likelihood-ratio-type tests}", font_size=30),
-            cmath(r"\text{caution}", r":", r"\text{valid near the model, \ not under arbitrary contamination}", font_size=28),
-        ]
-        rows[3][2].set_color(PATH)
-        whys = [why(r"fixed $p$, homoscedastic independent errors and regular design"), why(r"heteroscedasticity-robust versions too"),
-                why(r"Ronchetti \& Hampel's tests"), why(r"robust inference is still local")]
-        with self.voiceover(
+        board_section(self, [
+            ("intervals ruler", r"robust fits have error bars too"),
+            ("burger wrench", r"the sandwich, \ for uneven noise"),
+            ("clipboard shield_check", r"and robust tests"),
+            ("shield_check pin", r"near the model, \ not everywhere"),
+        ], narration=(
             "<bookmark mark='a'/> MM estimates come with standard errors: at the model the estimator is asymptotically normal, "
             "with the familiar covariance inflated by E psi squared over E psi prime squared. <bookmark mark='b'/> In practice "
             "the M-estimator's sandwich of Part 22 is used, which also allows uneven noise. <bookmark mark='c'/> Robust Wald "
             "tests and robust analogues of likelihood-ratio tests follow. <bookmark mark='d'/> But these intervals are valid "
             "near the model, not under arbitrary contamination: robust inference, like robust estimation, buys protection "
-            "within a neighbourhood, not everywhere."
-        ) as vo:
-            intro=label('Model-based robust asymptotics require design and error conditions',font_size=36).move_to([0,3.3,0])
-            if intro.width>12.5:intro.width=12.5
-            self.play(FadeIn(intro))
-            step = ladder(self, rows, whys, keep=4, top=2.6, x=-0.9, buff=0.85, edge=6.9)
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                step(k, transform=False)
-        self.clear_scene()
+            "within a neighbourhood, not everywhere."))

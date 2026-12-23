@@ -1,9 +1,9 @@
 from __future__ import annotations
 
+from explainer.boards import board_section
 from explainer.industry import draw as D
 from explainer import storyboard as B
 
-import numpy as np
 
 from videos.stats.stats18.common import *  # noqa: F403
 
@@ -35,32 +35,19 @@ class Polls(StatsScene):
         self.chapter(10, r"Polls", r"1948, \ 2016, \ 2020", part=PART, said="Chapter ten. Polls.")
 
     def quota(self):
-        rows = [
-            cmath(r"\text{quota sampling}", r":", r"\text{fill quotas by sex, \ age, \ region, \ class}", font_size=30),
-            cmath(r"\text{who}", r":", r"\text{the interviewer chooses}", font_size=30),
-            cmath(r"\text{risk}", r":", r"\text{within each quota, \ the easy-to-find}", font_size=30),
-            cmath(r"\text{error}", r":", r"\text{no probability, \ so no formula}", font_size=30),
-        ]
-        rows[2][2].set_color(RES)
-        whys = [why(r"Gallup's method in 1936"), why(r"not a lottery"), why(r"purposive selection, \ chapter three"),
-                why(r"Neyman's objection, \ again")]
-        intro = label('Quota sampling leaves selection within each cell uncontrolled', font_size=36)
-        with self.voiceover(
+        board_section(self, [
+            ("clipboard trophy", r"Gallup's 1936 way"),
+            ("family clipboard", r"so many men, \ women, \ young and old"),
+            ("hand p10/3", r"but the interviewer chose whom"),
+            ("door speech", r"whoever was easy to find"),
+            ("!dice ?", r"no lottery, \ so no theory of the error"),
+        ], narration=(
             "Gallup's triumph of 1936 used quota sampling. <bookmark mark='a'/> Each interviewer had to fill quotas: "
             "so many men and women, so many young and old, so many from each region and class. <bookmark mark='b'/> "
             "But within the quotas, the interviewer chose whom to ask. <bookmark mark='c'/> And interviewers, "
             "reasonably, chose people who were easy to find and willing to talk, who differ from those who aren't. "
             "<bookmark mark='d'/> It's chapter three's purposive selection in a new form: no lottery, and so no "
-            "theory of the error."
-        ) as vo:
-            self.play(FadeIn(intro))
-            step = ladder(self, rows, whys, keep=4, top=2.6, x=-0.4, buff=0.7, edge=6.9)
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                step(k, transform=False)
-                if k == 0:
-                    self.play(FadeOut(intro), run_time=0.25)
-        self.clear_scene()
+            "theory of the error."))
 
     def dewey(self):
         bars = VGroup(share_bar(0.495 / (0.495 + 0.445), width=8.0, center=[0.6, 1.0, 0], left=RED, right=BLUE),

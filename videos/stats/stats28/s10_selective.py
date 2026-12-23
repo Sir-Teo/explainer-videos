@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from explainer.industry import draw as D
+from explainer.boards import board_section
 from explainer import storyboard as B
 
 import numpy as np
@@ -183,16 +183,12 @@ class Selective(StatsScene):
         self.clear_scene()
 
     def fixes(self):
-        rows = [
-            cmath(r"\text{PoSI}", r":", r"\text{widen to cover every model you might choose}", font_size=30),
-            cmath(r"\text{polyhedral}", r":", r"\text{condition on the selection event exactly}", font_size=30),
-            cmath(r"\text{data fission}", r":", r"\text{auxiliary randomness; \ model-specific information splitting}", font_size=30),
-            cmath(r"\text{Part 56}", r":", r"\text{all of them, \ on the Board}", font_size=30),
-        ]
-        rows[3][2].set_color(PATH)
-        whys = [why(r"Berk, Brown, Buja, Zhang \& Zhao (2013)"), why(r"Lee, Sun, Sun \& Taylor (2016)"),
-                why(r"Leiner, Duan, Wasserman \& Ramdas (2023)"), why(r"selective inference in depth")]
-        with self.voiceover(
+        board_section(self, [
+            ("intervals options", r"widen to cover every model you might pick"),
+            ("sieve scales", r"or allow for the choice you made"),
+            ("snip dice", r"or split each number in two"),
+            ("mosaic_cells book", r"Part 56 builds all three"),
+        ], narration=(
             "<bookmark mark='a'/> Three modern fixes use all the data. Richard Berk and colleagues' PoSI widens "
             "intervals enough to cover simultaneously over every model that could have been chosen. <bookmark "
             "mark='b'/> Jason Lee, Dennis Sun, Yuekai Sun and Jonathan Taylor showed that for suitable fixed-tuning "
@@ -201,13 +197,4 @@ class Selective(StatsScene):
             "mark='c'/> Data fission uses auxiliary randomness and an appropriate observation model to separate "
             "selection and inference information. Independent components require the corresponding construction and "
             "assumptions; they are not arbitrary deterministic pieces of an observation. <bookmark mark='d'/> Part 56"
-            " builds all three and puts them on the Board."
-        ) as vo:
-            intro=label('Post-selection corrections require their statistical assumptions',font_size=36).move_to([0,3.3,0])
-            if intro.width>12.5:intro.width=12.5
-            self.play(FadeIn(intro))
-            step = ladder(self, rows, whys, keep=4, top=2.6, x=-0.9, buff=0.85, edge=6.9)
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                step(k, transform=False)
-        self.clear_scene()
+            " builds all three and puts them on the Board."))

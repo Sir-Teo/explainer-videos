@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer.boards import board_section
 from explainer import storyboard as B
 
 import numpy as np
@@ -207,29 +208,16 @@ class Computing(StatsScene):
         self.clear_scene()
 
     def ols_end(self):
-        rows = [
-            cmath(r"\text{LARS}", r":", r"p \text{ steps, \ the cost of one least-squares fit}", font_size=30),
-            cmath(r"\text{lasso path}", r":", r"\text{a few more steps for drops}", font_size=30),
-            cmath(r"\text{forward stagewise}", r":", r"\text{tiny steps, \ also a LARS variant}", font_size=30),
-            cmath(r"\text{in practice}", r":", r"\text{coordinate descent on a grid: \ simpler, \ any GLM}", font_size=28),
-        ]
-        rows[3][-1].set_color(LASSO)
-        whys = [why(r"Efron et al. (2004)"), why(r"here: \ 12 steps for 10 variables"),
-                why(r"boosting's cousin, \ Part 34"), why(r"glmnet")]
-        with self.voiceover(
+        board_section(self, [
+            ("steps clock", r"LARS: \ one step for each variable"),
+            ("swap steps", r"the lasso may go back and forth"),
+            ("steps*3", r"or take tiny steps, \ like boosting"),
+            ("laptop star", r"in practice, \ one coefficient at a time"),
+        ], narration=(
             "<bookmark mark='a'/> LARS needs only p steps for its pure form, about the cost of one least-squares fit."
             " <bookmark mark='b'/> The lasso path can take additional drop and re-entry steps, twelve steps for these"
             " ten variables; in general it can be much longer. <bookmark mark='c'/> A third variant, forward "
             "stagewise regression, takes tiny steps along the most correlated variable and turns out to be closely "
             "related to boosting, which Part 34 explains. <bookmark mark='d'/> In practice, coordinate descent on a "
             "grid of lambdas is simpler and extends to logistic, Poisson and Cox models, which LARS does not. Both "
-            "give the same answer where both apply."
-        ) as vo:
-            intro=label('Path complexity depends on design and drop events',font_size=36).move_to([0,3.3,0])
-            if intro.width>12.5:intro.width=12.5
-            self.play(FadeIn(intro))
-            step = ladder(self, rows, whys, keep=4, top=2.6, x=-0.9, buff=0.85, edge=6.9)
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                step(k, transform=False)
-        self.clear_scene()
+            "give the same answer where both apply."))

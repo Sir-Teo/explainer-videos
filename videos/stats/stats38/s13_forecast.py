@@ -1,9 +1,9 @@
 from __future__ import annotations
 
+from explainer.boards import board_section
 from explainer.industry import draw as D
 from explainer import storyboard as B
 
-import numpy as np
 
 from videos.stats.stats38.common import *  # noqa: F403
 
@@ -68,32 +68,19 @@ class Forecast(StatsScene):
         self.clear_scene()
 
     def rolling(self):
-        rows = [
-            cmath(r"\text{rolling origin}", r":", r"\text{fit on } y_{1:o}, \text{ forecast } y_{o+1:o+h}, \text{ move } o, \text{ repeat}", font_size=28),
-            cmath(r"\text{scale-free}", r":", r"\text{MASE: \ error relative to the seasonal naive in-sample}", font_size=28),
-            cmath(r"\text{probabilistic}", r":", r"\text{CRPS or quantile loss, \ and interval coverage (Parts 24, 34)}", font_size=28),
-            cmath(r"\text{no leakage}", r":", r"\text{nothing from the test period touches training or tuning}", font_size=28),
-        ]
-        rows[3][-1].set_color(MISSC)
-        whys = [why(r"never one split"), why(r"Hyndman \& Koehler (2006)"), why(r"forecasts are distributions"),
-                why(r"pretraining corpora may contain the test series")]
-        with self.voiceover(
+        board_section(self, [
+            ("calendar > crystal", r"fit, \ forecast, \ move on, \ repeat"),
+            ("ruler calendar", r"against last season's value"),
+            ("bell target", r"score the whole forecast"),
+            ("lock crystal", r"and never let the future leak in"),
+        ], narration=(
             "<bookmark mark='a'/> Honest evaluation has four rules. Use a rolling origin: fit on the data up to some time, "
             "forecast the next stretch, move the origin forward, repeat, and average. <bookmark mark='b'/> Use a "
             "scale-free error such as Rob Hyndman and Anne Koehler's MASE, the error relative to the seasonal naive "
             "forecast. <bookmark mark='c'/> Score the whole forecast distribution, by the continuous ranked probability "
             "score of Part twenty-four, and check interval coverage. <bookmark mark='d'/> And allow no leakage: nothing from "
             "the test period may touch training or tuning. For pretrained models that is hard to guarantee, because their "
-            "training corpora may already contain the benchmark series."
-        ) as vo:
-            intro=label('Rolling-origin evaluation respects the time ordering',font_size=36).move_to([0,3.3,0])
-            if intro.width>12.5:intro.width=12.5
-            self.play(FadeIn(intro))
-            step = ladder(self, rows, whys, keep=4, top=2.6, x=-0.6, buff=0.85, edge=6.9)
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                step(k, transform=False)
-        self.clear_scene()
+            "training corpora may already contain the benchmark series."))
 
     def table(self):
         d = load("forecast")

@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer.boards import board_section
 from explainer import storyboard as B
 
 import numpy as np
@@ -114,25 +115,13 @@ class Dirichlet(StatsScene):
         self.clear_scene()
 
     def bootstrap(self):
-        rows = [
-            cmath(r"\alpha \to 0", r":", r"F \mid X \sim \mathrm{DP}(n, \mathbb F_n): \ \text{weights } (w_1, \dots, w_n) \sim \mathrm{Dir}(1, \dots, 1)", font_size=30),
-            cmath(r"\text{the Bayesian bootstrap}", r":", r"\text{reweight the data at random, \ recompute the statistic}", font_size=32),
-            cmath(r"\text{vs Efron's}", r":", r"\text{multinomial counts replaced by smooth Dirichlet weights}", font_size=32),
-            cmath(r"\text{BvM for it}", r":", r"\text{the same first-order behaviour as the bootstrap of Part 16}", font_size=32),
-        ]
-        rows[1][-1].set_color(GOODC)
-        whys = [why(r"the noninformative limit"), why(r"Rubin (1981)"), why(r"Part 16"), why(r"Lo (1987)")]
-        heading = label('The zero-concentration limit gives random Dirichlet data weights', font_size=34).move_to([0, 3.3, 0])
-        if heading.width > 12.5: heading.width = 12.5
-        self.add(heading)
-        with self.voiceover(
-            "<bookmark mark='a'/> In the limit alpha to zero the prior guess disappears, and the posterior is a Dirichlet process on the observed points alone: random weights on the data with a flat Dirichlet distribution. <bookmark mark='b'/> This is Donald Rubin's Bayesian bootstrap of 1981: reweight the observations at random and recompute the statistic. <bookmark mark='c'/> It differs from Efron's bootstrap of Part sixteen only in replacing the multinomial resampling counts with smooth Dirichlet weights. <bookmark mark='d'/> Albert Lo showed in 1987 that under the appropriate smooth-functional and empirical-process conditions the two agree to first order, a Bernstein–von Mises theorem for the bootstrap, and a reason the frequentist bootstrap has a Bayesian reading."
-        ) as vo:
-            step = ladder(self, rows, whys, keep=4, top=2.6, x=-0.9, buff=0.85, edge=6.9)
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                step(k, transform=False)
-        self.clear_scene()
+        board_section(self, [
+            ("!crystal scatter", r"let the prior guess fade away"),
+            ("weights scatter", r"random weights on the data"),
+            ("dice vs weights", r"counts, \ or smooth weights"),
+            ("repeat = brain", r"the bootstrap has a Bayesian side"),
+        ], narration=(
+            "<bookmark mark='a'/> In the limit alpha to zero the prior guess disappears, and the posterior is a Dirichlet process on the observed points alone: random weights on the data with a flat Dirichlet distribution. <bookmark mark='b'/> This is Donald Rubin's Bayesian bootstrap of 1981: reweight the observations at random and recompute the statistic. <bookmark mark='c'/> It differs from Efron's bootstrap of Part sixteen only in replacing the multinomial resampling counts with smooth Dirichlet weights. <bookmark mark='d'/> Albert Lo showed in 1987 that under the appropriate smooth-functional and empirical-process conditions the two agree to first order, a Bernstein–von Mises theorem for the bootstrap, and a reason the frequentist bootstrap has a Bayesian reading."))
 
     def mixture(self):
         rows = [

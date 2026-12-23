@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer.boards import board_section
 from explainer.industry import draw as D
 from explainer import storyboard as B
 
@@ -105,17 +106,12 @@ class DesignBased(StatsScene):
         self.clear_scene()
 
     def superpop(self):
-        rows = [
-            cmath(r"\text{finite population}", r":", r"\text{the 741,311 adults; \ a census would end all doubt}", font_size=28),
-            cmath(r"\text{superpopulation}", r":", r"\text{a process that could have produced other populations}", font_size=28),
-            cmath(r"\text{survey question}", r":", r"\text{what share of these people vote Blue?}", font_size=28),
-            cmath(r"\text{scientific question}", r":", r"\text{how is income associated with voting in the process?}", font_size=28),
-        ]
-        rows[2][2].set_color(HIT)
-        rows[3][2].set_color(OBS)
-        whys = [why(r"the World as it is"), why(r"the laws the World was drawn from"),
-                why(r"descriptive: \ design-based inference fits"), why(r"a model's parameter: \ Part 22 on; \ causes: \ Parts 35--37")]
-        with self.voiceover(
+        board_section(self, [
+            ("city ? family", r"who exactly is it about?"),
+            ("gear city", r"the city as it is, \ or whatever made it?"),
+            ("ballot shield_check", r"how will they vote? \ no model needed"),
+            ("wallet > ballot ?", r"why do they vote so? \ that needs one"),
+        ], narration=(
             "<bookmark mark='a'/> There's a subtlety about what is being estimated. A survey targets a finite "
             "population: these seven hundred and forty-one thousand adults, about whom a complete, accurately "
             "measured census would settle the finite-population descriptive quantities. <bookmark mark='b'/> Most of "
@@ -125,13 +121,7 @@ class DesignBased(StatsScene):
             "answers it with no model. <bookmark mark='d'/> How income is associated with voting in the underlying "
             "process needs a model. A causal effect needs additional identification assumptions, which is what Parts "
             "35 to 37 take up. Being clear about which question you're asking decides which uncertainty you should "
-            "report."
-        ) as vo:
-            step = ladder(self, rows, whys, keep=4, top=2.6, x=-0.4, buff=0.7, edge=6.9)
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                step(k, transform=False)
-        self.clear_scene()
+            "report."))
 
     def lottery(self):
         Wd = World()

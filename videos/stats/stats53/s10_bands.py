@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer.boards import board_section
 from explainer.industry import draw as D
 from explainer import storyboard as B
 
@@ -28,27 +29,13 @@ class Bands(StatsScene):
         self.chapter(9, r"Credible sets that cover", r"Polished tails and inconvenient truths", lit=(2015,), part=PART, said="Chapter nine. Credible sets that cover: polished tails and inconvenient truths.")
 
     def polished(self):
-        rows = [
-            cmath(r"\text{polished tail}", r":", r"\sum_{k \ge N} \theta_k^2 \le L \sum_{k = N}^{\rho N} \theta_k^2 \ \text{ for all sufficiently large }N", font_size=32),
-            cmath(r"\text{read}", r":", r"\text{the energy at every frequency is visible a little earlier}", font_size=32),
-            cmath(r"\text{Szabó, \ van der Vaart \& van Zanten (2015)}", r":", r"\text{EB balls, \ inflated by a constant, \ cover}", font_size=30),
-            cmath(r"\text{an inconvenient truth}", r":", r"\text{energy hidden in sparse, \ far-apart blocks}", font_size=32),
-        ]
-        rows[0][-1].set_color(GOODC)
-        rows[2][-1].set_color(GOODC)
-        rows[3][-1].set_color(BADC)
-        whys = [why(r"a tail-regularity condition, not identical to self-similarity"), why(r"no hidden roughness"), why(r"\emph{Annals}, \ with discussion"), why(r"fools $\hat\alpha$")]
-        heading = label('Tail regularity can support inflated adaptive credible balls', font_size=34).move_to([0, 3.3, 0])
-        if heading.width > 12.5: heading.width = 12.5
-        self.add(heading)
-        with self.voiceover(
-            "<bookmark mark='a'/> Botond Szabó, Aad van der Vaart and Harry van Zanten identified the condition in 2015. A truth has a polished tail if the energy beyond any frequency N is at most a constant times the energy in a fixed window just after N. <bookmark mark='b'/> In words: the roughness of the truth at high frequencies is foretold by what is visible a little earlier, so the data can see how smooth the function really is. <bookmark mark='c'/> For such truths, empirical Bayes credible balls, inflated by a fixed constant, have coverage under the theorem's specified tail constants, prior family, inflation and asymptotic regime. <bookmark mark='d'/> An inconvenient truth hides its energy in sparse, widely separated blocks of frequencies. At some sample sizes the data see only smooth parts, empirical Bayes oversmooths, and the ball misses."
-        ) as vo:
-            step = ladder(self, rows, whys, keep=4, top=2.6, x=-0.9, buff=0.85, edge=6.9)
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                step(k, transform=False)
-        self.clear_scene()
+        board_section(self, [
+            ("wave magnifier", r"when can the data see how smooth it is?"),
+            ("growth_line eye", r"the roughness shows a little earlier"),
+            ("target shield_check", r"then the ball covers"),
+            ("!eye spike", r"some truths hide their roughness"),
+        ], narration=(
+            "<bookmark mark='a'/> Botond Szabó, Aad van der Vaart and Harry van Zanten identified the condition in 2015. A truth has a polished tail if the energy beyond any frequency N is at most a constant times the energy in a fixed window just after N. <bookmark mark='b'/> In words: the roughness of the truth at high frequencies is foretold by what is visible a little earlier, so the data can see how smooth the function really is. <bookmark mark='c'/> For such truths, empirical Bayes credible balls, inflated by a fixed constant, have coverage under the theorem's specified tail constants, prior family, inflation and asymptotic regime. <bookmark mark='d'/> An inconvenient truth hides its energy in sparse, widely separated blocks of frequencies. At some sample sizes the data see only smooth parts, empirical Bayes oversmooths, and the ball misses."))
 
     def picture(self):
         from explainer.stats.kit import bnp as BN

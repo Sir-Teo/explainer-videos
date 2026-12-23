@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer.boards import board_section
 from videos.stats.stats27.common import *  # noqa: F403
 
 
@@ -186,27 +187,15 @@ class SMC(StatsScene):
         self.clear_scene()
 
     def degeneracy(self):
-        rows = [
-            cmath(r"\text{without resampling}", r":", r"\text{one particle gets all the weight}", font_size=30),
-            cmath(r"\text{with it}", r":", r"\text{paths coalesce: \ the distant past is one ancestor}", font_size=30),
-            cmath(r"\text{unknown parameters}", r":", r"\text{particle MCMC wraps the filter in Metropolis}", font_size=30),
-            cmath(r"\text{dimension}", r":", r"\text{particle counts grow fast with the state's size}", font_size=30),
-        ]
-        rows[3][-1].set_color(RES)
-        whys = [why(r"weight degeneracy"), why(r"path degeneracy"), why(r"Andrieu, Doucet \& Holenstein (2010)"), why(r"Bengtsson, Bickel \& Li (2008)")]
-        with self.voiceover(
+        board_section(self, [
+            ("p10/1 weights", r"one particle ends up with all the weight"),
+            ("family hourglass", r"resample, \ and all share one ancestor"),
+            ("cycle3 dots_motion", r"to learn the constants, \ wrap it in a chain"),
+            ("maze", r"many dimensions: \ too many particles"),
+        ], narration=(
             "<bookmark mark='a'/> Particle methods have their own pathologies. Without resampling, after a few steps one "
             "particle carries nearly all the weight. <bookmark mark='b'/> With resampling, the particles' histories "
             "coalesce, so the distant past is represented by a single ancestor. <bookmark mark='c'/> To learn the model's "
             "fixed parameters too, particle MCMC wraps the filter inside Metropolis–Hastings. <bookmark mark='d'/> And in high "
             "dimensions the number of particles needed grows very quickly: particle filters suit small hidden states, not "
-            "large ones."
-        ) as vo:
-            intro = label('Resampling reduces weight degeneracy but loses path diversity', font_size=36).move_to([0, 3.3, 0])
-            if intro.width > 12.5: intro.width = 12.5
-            self.play(FadeIn(intro))
-            step = ladder(self, rows, whys, keep=4, top=2.6, x=-0.9, buff=0.85, edge=6.9)
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                step(k, transform=False)
-        self.clear_scene()
+            "large ones."))

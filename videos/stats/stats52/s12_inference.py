@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer.boards import board_section
 from explainer.industry import draw as D
 from explainer import storyboard as B
 
@@ -33,26 +34,13 @@ class Inference(StatsScene):
         self.chapter(11, r"Inference: \ the debiased lasso", r"Confidence intervals when $p$ is large", lit=(2014,), part=PART, said="Chapter eleven. Inference: the debiased lasso, or confidence intervals when p is large.")
 
     def problem(self):
-        rows = [
-            cmath(r"\hat\beta_j^{\text{lasso}}", r":", r"\text{biased towards zero, \ often exactly zero}", font_size=34),
-            cmath(r"\text{its law}", r":", r"\text{a point mass at zero plus a shrunken bump: \ not normal}", font_size=32),
-            cmath(r"\text{refit OLS on the selected set}", r":", r"\text{ignores the selection; \ Part 32's Board: \ broken}", font_size=30),
-            cmath(r"\text{ordinary residual bootstrap near zero}", r":", r"\text{can fail; modified bootstraps need separate conditions}", font_size=34),
-        ]
-        rows[2][-1].set_color(BADC)
-        rows[3][-1].set_color(BADC)
-        whys = [why(r"shrinkage"), why(r"Knight \& Fu (2000)"), why(r"selection then inference"), why(r"Chatterjee \& Lahiri (2010)")]
-        heading = label('The estimator, loss, sampling law and target must be specified', font_size=34).move_to([0, 3.3, 0])
-        if heading.width > 12.5: heading.width = 12.5
-        self.add(heading)
-        with self.voiceover(
-            "<bookmark mark='a'/> Estimation is not inference. The lasso's coefficients are shrunk towards zero, and often set exactly to zero. <bookmark mark='b'/> Their distribution is a point mass at zero plus a shrunken bump, as Keith Knight and Wenjiang Fu showed in 2000: nothing like a normal. <bookmark mark='c'/> Refitting least squares on the selected variables and reporting the usual intervals ignores the selection, and Part thirty-two's Board found those intervals broken. <bookmark mark='d'/> The ordinary residual bootstrap can fail near zero coefficients because of the nonsmooth selection boundary. Modified bootstrap procedures need separate theory."
-        ) as vo:
-            step = ladder(self, rows, whys, keep=4, top=2.6, x=-0.9, buff=0.85, edge=6.9)
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                step(k, transform=False)
-        self.clear_scene()
+        board_section(self, [
+            ("shrink sparse", r"the lasso pulls towards zero"),
+            ("spike /= bell", r"not a bell: \ a spike and a bump"),
+            ("sieve !intervals", r"refit, \ and the intervals break"),
+            ("!repeat", r"and the bootstrap can fail too"),
+        ], narration=(
+            "<bookmark mark='a'/> Estimation is not inference. The lasso's coefficients are shrunk towards zero, and often set exactly to zero. <bookmark mark='b'/> Their distribution is a point mass at zero plus a shrunken bump, as Keith Knight and Wenjiang Fu showed in 2000: nothing like a normal. <bookmark mark='c'/> Refitting least squares on the selected variables and reporting the usual intervals ignores the selection, and Part thirty-two's Board found those intervals broken. <bookmark mark='d'/> The ordinary residual bootstrap can fail near zero coefficients because of the nonsmooth selection boundary. Modified bootstrap procedures need separate theory."))
 
     def debias(self):
         rows = [

@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer.boards import board_section
 from explainer.industry import draw as D
 from explainer import storyboard as B
 
@@ -167,15 +168,12 @@ class CFTP(StatsScene):
         self.clear_scene()
 
     def coupling_now(self):
-        rows = [
-            cmath(r"\text{couple two chains}", r":", r"\text{one lagged by } L \text{ steps}", font_size=30),
-            cmath(r"\text{when they meet}", r":", r"\text{an unbiased estimate, \ from finite runs}", font_size=30),
-            cmath(r"\text{meeting times}", r":", r"\text{bound the distance to stationarity}", font_size=30),
-            cmath(r"\text{works for}", r":", r"\text{MH, \ Gibbs, \ HMC: \ no monotonicity needed}", font_size=30),
-        ]
-        rows[1][-1].set_color(HIT)
-        whys = [why(r"Jacob, O'Leary \& Atchad\'e (2020)"), why(r"debiasing the burn-in"), why(r"under coupling and moment conditions"), why(r"coupling, \ revived")]
-        with self.voiceover(
+        board_section(self, [
+            ("two_paths person person", r"run two chains, \ one behind the other"),
+            ("two_chairs shield_check", r"when they meet, \ the bias can be removed"),
+            ("clock ruler", r"how long that takes shows how good the chain is"),
+            ("wrench*3", r"it works with the usual samplers"),
+        ], narration=(
             "<bookmark mark='a'/> The coupling idea has recently returned in a practical form. Pierre Jacob, John "
             "O'Leary and Yves Atchadé couple two copies of an ordinary Markov chain, one lagged behind the other. "
             "<bookmark mark='b'/> Once they meet, a simple correction turns finite runs into unbiased estimates of "
@@ -183,12 +181,4 @@ class CFTP(StatsScene):
             "object is an expectation estimator, not an exact posterior draw. <bookmark mark='c'/> The distribution "
             "of meeting times bounds how far the chain is from stationarity, under the relevant coupling and "
             "integrability assumptions. <bookmark mark='d'/> And it works for Metropolis–Hastings, Gibbs and HMC, "
-            "without needing monotonicity."       ) as vo:
-            intro = label('Coupled expectation estimators need meeting-time conditions', font_size=36).move_to([0, 3.3, 0])
-            if intro.width > 12.5: intro.width = 12.5
-            self.play(FadeIn(intro))
-            step = ladder(self, rows, whys, keep=4, top=2.6, x=-0.9, buff=0.85, edge=6.9)
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                step(k, transform=False)
-        self.clear_scene()
+            "without needing monotonicity."))

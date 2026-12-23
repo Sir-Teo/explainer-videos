@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer.boards import board_section
 from explainer.industry import draw as D
 from explainer import storyboard as B
 
@@ -47,31 +48,18 @@ class Forking(StatsScene):
         self.clear_scene()
 
     def garden(self):
-        rows = [
-            cmath(r"\text{choices}", r":", r"\text{outcome, \ covariates, \ exclusions, \ subgroups, \ when to stop}", font_size=28),
-            cmath(r"\text{each made}", r":", r"\text{after seeing the data, \ often in good faith}", font_size=30),
-            cmath(r"\text{effective tests}", r"\gg", r"\text{the one reported}", font_size=32),
-            cmath(r"\text{p-hacking}", r"\ne", r"\text{fraud: \ the garden of forking paths}", font_size=30),
-        ]
-        rows[2][-1].set_color(FALSEC)
-        whys = [why(r"researcher degrees of freedom"), why(r"each one reasonable"),
-                why(r"a multiple-comparisons problem in disguise"), why(r"Gelman \& Loken (2014)")]
-        with self.voiceover(
+        board_section(self, [
+            ("two_paths*4", r"every analysis is full of choices"),
+            ("person ?", r"each one fair on its own"),
+            ("!clipboard clipboard clipboard", r"but far more tests than the one reported"),
+            ("maze", r"the garden of forking paths"),
+        ], narration=(
             "<bookmark mark='a'/> Every analysis involves choices: which outcome to report, which covariates to adjust for, "
             "which observations to exclude, which subgroups to examine, when to stop collecting data. "
             "<bookmark mark='b'/> When those choices are made after seeing the data, each can be perfectly reasonable on "
             "its own. <bookmark mark='c'/> But the effective number of tests is far larger than the one reported. "
             "<bookmark mark='d'/> Andrew Gelman and Eric Loken called this the garden of forking paths, to stress that it "
-            "needs no deliberate fishing: a single analysis, chosen in light of the data, has the same problem."
-        ) as vo:
-            intro=label('Data-dependent analytical choices create hidden multiplicity',font_size=36).move_to([0,3.3,0])
-            if intro.width>12.5:intro.width=12.5
-            self.play(FadeIn(intro))
-            step = ladder(self, rows, whys, keep=4, top=2.6, x=-0.9, buff=0.85, edge=6.9)
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                step(k, transform=False)
-        self.clear_scene()
+            "needs no deliberate fishing: a single analysis, chosen in light of the data, has the same problem."))
 
     def stopping(self):
         d = load("stopping")
@@ -111,29 +99,17 @@ class Forking(StatsScene):
         self.clear_scene()
 
     def simulator(self):
-        rows = [
-            cmath(r"\text{A}", r":", r"\text{two correlated outcomes: \ report either, \ or their mean}", font_size=30),
-            cmath(r"\text{B}", r":", r"\text{20 per group; \ if } p > 0.05, \ \text{add 10 more}", font_size=30),
-            cmath(r"\text{C}", r":", r"\text{adjust for gender, \ or its interaction, \ or not}", font_size=30),
-            cmath(r"\text{D}", r":", r"\text{three conditions: \ report any two, \ or the trend}", font_size=30),
-        ]
-        rows[0][-1].set_color(SIGC)
-        whys = [why(r"$r = 0.5$"), why(r"optional stopping"), why(r"a covariate"), why(r"dropping a condition")]
-        with self.voiceover(
+        board_section(self, [
+            ("dice 2", r"two outcomes to choose from"),
+            ("p10/10 + p5", r"add ten more if it fails"),
+            ("person ? person", r"adjust, \ or don't"),
+            ("options", r"three groups, \ report any two"),
+        ], narration=(
             "<bookmark mark='a'/> This part's build is a simulator of Simmons, Nelson and Simonsohn's four flexibilities, "
             "with no true effect anywhere. A: two correlated outcome measures, reporting either one or their average. "
             "<bookmark mark='b'/> B: twenty subjects per group, and ten more if the first look fails. "
             "<bookmark mark='c'/> C: adjusting for gender, or its interaction with the condition, or not. "
-            "<bookmark mark='d'/> D: three conditions, reporting any two or the linear trend."
-        ) as vo:
-            intro=label('Four analysis freedoms are combined in the simulator',font_size=36).move_to([0,3.3,0])
-            if intro.width>12.5:intro.width=12.5
-            self.play(FadeIn(intro))
-            step = ladder(self, rows, whys, keep=4, top=2.6, x=-0.9, buff=0.85, edge=6.9)
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                step(k, transform=False)
-        self.clear_scene()
+            "<bookmark mark='d'/> D: three conditions, reporting any two or the linear trend."))
 
     def bars(self):
         d = load("phack")

@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer.boards import board_section
 from explainer.industry import draw as D
 from explainer import storyboard as B
 
@@ -102,25 +103,13 @@ class Misspecification(StatsScene):
         self.clear_scene()
 
     def mueller(self):
-        rows = [
-            cmath(r"\text{decision theory}", r":", r"\text{under misspecification, \ which posterior should one use?}", font_size=32),
-            cmath(r"\text{Müller (2013)}", r":", r"\text{use the sandwich variance: \ lower risk}", font_size=32),
-            cmath(r"\text{the sandwich posterior}", r":", r"N\big(\hat\theta, V^{-1}JV^{-1}/n\big): \ \text{centred like Bayes, \ sized like Huber}", font_size=30),
-            cmath(r"\text{or}", r":", r"\text{fix the model: \ a negative binomial}", font_size=32),
-        ]
-        rows[2][-1].set_color(GOODC)
-        whys = [why(r"asymptotic risk"), why(r"\emph{Econometrica}"), why(r"an artificial posterior"), why(r"the honest answer")]
-        heading = label('A sandwich covariance adjustment depends on the decision problem', font_size=34).move_to([0, 3.3, 0])
-        if heading.width > 12.5: heading.width = 12.5
-        self.add(heading)
-        with self.voiceover(
-            "<bookmark mark='a'/> Is tempering the right fix? Ulrich Müller asked the decision-theoretic question in 2013: if the model is wrong, which posterior minimizes the asymptotic risk of the decisions made from it? <bookmark mark='b'/> His answer: the one with the posterior's variance replaced by the sandwich. <bookmark mark='c'/> A sandwich posterior, centred like the Bayesian one and sized like Huber's. <bookmark mark='d'/> Or, often better, fix the model: a suitable negative-binomial model would address overdispersion, though its own prior and asymptotic calibration still need checking, and would have been the Bayesian's first choice once the overdispersion was noticed."
-        ) as vo:
-            step = ladder(self, rows, whys, keep=4, top=2.6, x=-0.9, buff=0.85, edge=6.9)
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                step(k, transform=False)
-        self.clear_scene()
+        board_section(self, [
+            ("wrench ?", r"is that the right repair?"),
+            ("bell burger", r"keep the centre, \ change the spread"),
+            ("brain + burger", r"Bayes's centre, \ Huber's width"),
+            ("!wrench wrench", r"or better, \ mend the model"),
+        ], narration=(
+            "<bookmark mark='a'/> Is tempering the right fix? Ulrich Müller asked the decision-theoretic question in 2013: if the model is wrong, which posterior minimizes the asymptotic risk of the decisions made from it? <bookmark mark='b'/> His answer: the one with the posterior's variance replaced by the sandwich. <bookmark mark='c'/> A sandwich posterior, centred like the Bayesian one and sized like Huber's. <bookmark mark='d'/> Or, often better, fix the model: a suitable negative-binomial model would address overdispersion, though its own prior and asymptotic calibration still need checking, and would have been the Bayesian's first choice once the overdispersion was noticed."))
 
     def gibbs(self):
         rows = [

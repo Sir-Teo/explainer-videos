@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import numpy as np
+from explainer.boards import board_section
 from scipy import stats
 
 from videos.stats.stats24.common import *  # noqa: F403
@@ -125,32 +126,18 @@ class Deviance(StatsScene):
         self.clear_scene()
 
     def order(self):
-        rows = [
-            cmath(r"\text{sequential}", r":", r"\text{each drop given the terms above it}", font_size=30),
-            cmath(r"\text{order matters}", r":", r"\text{correlated predictors share their deviance}", font_size=30),
-            cmath(r"\text{drop-one}", r":", r"\text{each term given all the others}", font_size=30),
-            cmath(r"\text{both}", r":", r"\text{nested LR tests, \ asking different questions}", font_size=30),
-        ]
-        rows[1][-1].set_color(RES)
-        whys = [why(r"type I, \ in SAS's terms"), why(r"age and BMI, \ told and age"), why(r"type II / III"),
-                why(r"say which you report")]
-        intro = label('Sequential and drop-one comparisons ask different questions', font_size=36).move_to([0, 3.3, 0])
-        if intro.width > 12.5:
-            intro.width = 12.5
-        with self.voiceover(
+        board_section(self, [
+            ("steps", r"each drop, \ given what came before"),
+            ("venn ?", r"when two overlap, \ the first takes the shared part"),
+            ("!puzzle puzzle", r"or drop each one from the full model"),
+            ("two_docs ?", r"two questions, \ so say which you asked"),
+        ], narration=(
             "<bookmark mark='a'/> That table was sequential: each drop is the contribution of a term given the ones "
             "above it. <bookmark mark='b'/> Order matters when predictors are correlated; age and a high blood "
             "pressure diagnosis overlap, so whichever enters first collects the shared part. <bookmark mark='c'/> "
             "Dropping each term from the full model instead asks what it adds given everything else. <bookmark "
             "mark='d'/> Under a correctly specified likelihood, both are nested-model comparisons with the "
-            "appropriate likelihood-ratio reference; they answer different questions, so say which one you report."
-        ) as vo:
-            self.add(intro)
-            step = ladder(self, rows, whys, keep=4, top=2.6, x=-0.9, buff=0.85, edge=6.9)
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                step(k, transform=False)
-        self.clear_scene()
+            "appropriate likelihood-ratio reference; they answer different questions, so say which one you report."))
 
     def residuals(self):
         rows = [

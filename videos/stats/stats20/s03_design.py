@@ -1,7 +1,7 @@
 from __future__ import annotations
 
-import numpy as np
 
+from explainer.boards import board_section
 from videos.stats.stats20.common import *  # noqa: F403
 
 
@@ -26,34 +26,19 @@ class Design(StatsScene):
         self.chapter(2, r"The design and its weights", r"Who was asked, \ and whom they stand for", part=PART, said="Chapter two. The design, and its weights.")
 
     def stages(self):
-        rows = [
-            cmath(r"\text{stage 1}", r":", r"\text{counties (PSUs), \ in strata, \ chosen PPS}", font_size=28),
-            cmath(r"\text{stage 2}", r":", r"\text{neighbourhoods within each county}", font_size=28),
-            cmath(r"\text{stage 3}", r":", r"\text{households within neighbourhoods}", font_size=28),
-            cmath(r"\text{stage 4}", r":", r"\text{people, \ some groups at higher rates}", font_size=28),
-        ]
-        rows[3][2].set_color(SALT)
-        whys = [why(r"Part 18: \ clusters, \ strata, \ Hansen \& Hurwitz"), why(r"segments of a few blocks"),
-                why(r"from address lists"), why(r"oversampling: \ the next picture")]
-        intro = label('NHANES uses a multistage probability design', font_size=36)
-        if intro.width > 12.5:
-            intro.width = 12.5
-        with self.voiceover(
+        board_section(self, [
+            ("world > truck", r"how five thousand people are found"),
+            ("map_dots truck", r"first counties, \ where the vans can park"),
+            ("city pin", r"then neighbourhoods"),
+            ("house*3", r"then households"),
+            ("p10/3 dice", r"then people, \ some groups more often"),
+        ], narration=(
             "Chapter one's population is two hundred and thirty-six million people; NHANES examines about five thousand "
             "adults every two years. How it picks them is Part 18 in action. <bookmark mark='a'/> First it chooses counties, "
             "the primary sampling units, grouped into strata and drawn with probability proportional to size, because a mobile "
             "examination centre must park somewhere. <bookmark mark='b'/> Within each county it chooses neighbourhoods, "
             "<bookmark mark='c'/> within them households, <bookmark mark='d'/> and within households people, with some groups "
-            "deliberately chosen at higher rates. None of this is a simple random sample, and the analysis has to know it."
-        ) as vo:
-            self.play(FadeIn(intro))
-            step = ladder(self, rows, whys, keep=4, top=2.6, x=-0.6, buff=0.72, edge=6.9)
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                step(k, transform=False)
-                if k == 0:
-                    self.play(FadeOut(intro), run_time=0.25)
-        self.clear_scene()
+            "deliberately chosen at higher rates. None of this is a simple random sample, and the analysis has to know it."))
 
     def psus(self):
         d = load("design")

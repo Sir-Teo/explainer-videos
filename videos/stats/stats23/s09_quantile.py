@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer.boards import board_section
 from videos.stats.stats23.common import *  # noqa: F403
 
 QCOL = [BLUE, TEAL, PATH, GLS_C, RED]
@@ -191,19 +192,12 @@ class Quantile(StatsScene):
         self.clear_scene()
 
     def engel(self):
-        rows = [
-            cmath(r"\text{Engel (1857)}", r":", r"\text{235 Belgian households: \ food against income}", font_size=28),
-            cmath(r"\text{slopes}", r":", r"0.40 \ (\tau = 0.1) \ \text{to} \ 0.69 \ (\tau = 0.9)", font_size=30),
-            cmath(r"\text{Engel's law}", r":", r"\text{the food share falls as income rises}", font_size=30),
-            cmath(r"\text{the fan}", r":", r"\text{a wider conditional range of food spending}", font_size=30),
-        ]
-        rows[2][2].set_color(PATH)
-        whys = [why(r"Part 21's linear programs"), why(r"positive fitted intercepts"), why(r"$a>0$: \ $a/x+b$ decreases with $x$"),
-                why(r"heteroskedasticity, \ read as substance")]
-        intro = label('Positive fitted intercepts imply declining food shares', font_size=36).move_to([0, 3.3, 0])
-        if intro.width > 12.5:
-            intro.width = 12.5
-        with self.voiceover(
+        board_section(self, [
+            ("loaf wallet", r"what 235 families spent on food, \ 1857"),
+            ("bar:0.40/0.69", r"the slope: \ light eaters and heavy eaters"),
+            ("wallet pie", r"richer, \ and a smaller share goes on food"),
+            ("fan loaf", r"and a wider spread"),
+        ], narration=(
             "<bookmark mark='a'/> Part 21 fitted quantile regressions to Ernst Engel's 1857 survey of two hundred and"
             " thirty-five Belgian households. <bookmark mark='b'/> The slopes of food spending on income ran from "
             "point four at the tenth percentile to point six nine at the ninetieth. <bookmark mark='c'/> The fitted "
@@ -211,29 +205,15 @@ class Quantile(StatsScene):
             "a over income plus b, which falls with income. A slope below one alone would not establish this. "
             "<bookmark mark='d'/> The fitted fan shows a wider conditional range of food spending at higher incomes, "
             "not which foods households eat. What chapter four treated as nuisance heteroskedasticity, quantile "
-            "regression reads as substance."
-        ) as vo:
-            self.add(intro)
-            step = ladder(self, rows, whys, keep=4, top=2.6, x=-0.9, buff=0.85, edge=6.9)
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                step(k, transform=False)
-        self.clear_scene()
+            "regression reads as substance."))
 
     def properties(self):
-        rows = [
-            cmath(r"\text{equivariance}", r":", r"Q_\tau(g(y) \mid x) = g(Q_\tau(y \mid x)), \ g \text{ increasing}", font_size=28),
-            cmath(r"\text{robust}", r":", r"\text{bounded residual score; leverage still matters}", font_size=30),
-            cmath(r"\text{crossing}", r":", r"\text{fitted quantiles can cross: \ rearrange}", font_size=30),
-            cmath(r"\text{uses}", r":", r"\text{growth charts, \ value at risk, \ inequality}", font_size=30),
-        ]
-        rows[0][2].set_color(PATH)
-        whys = [why(r"population equivariance; \ parametric refits can differ"), why(r"only the sign of a residual matters"),
-                why(r"Chernozhukov, \ Fern\'andez-Val \& Galichon (2010)"), why(r"the whole distribution, \ not one number")]
-        intro = label('Population quantile properties do not all transfer to parametric refits', font_size=36).move_to([0, 3.3, 0])
-        if intro.width > 12.5:
-            intro.width = 12.5
-        with self.voiceover(
+        board_section(self, [
+            ("logistic ruler", r"stretch the scale, \ and quantiles follow"),
+            ("outlier shield_check", r"one wild point need not move the line"),
+            ("!two_paths", r"true quantile lines never cross"),
+            ("growth_line family", r"how children's growth charts are made"),
+        ], narration=(
             "<bookmark mark='a'/> Population quantiles commute with strictly increasing transformations. "
             "Exponentiating a correctly specified log-quantile model gives an income quantile, but refitting a "
             "parametric linear model after a nonlinear transformation need not give the same fitted values. <bookmark"
@@ -242,11 +222,4 @@ class Quantile(StatsScene):
             "be influential. <bookmark mark='c'/> Lines fitted separately can cross where data are thin, which is "
             "impossible for true quantiles; sorting the fitted values fixes that. <bookmark mark='d'/> Quantile "
             "regression is how paediatric growth charts, financial value at risk and studies of inequality are built:"
-            " they all care about the whole distribution, not its centre."
-        ) as vo:
-            self.add(intro)
-            step = ladder(self, rows, whys, keep=4, top=2.6, x=-0.9, buff=0.85, edge=6.9)
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                step(k, transform=False)
-        self.clear_scene()
+            " they all care about the whole distribution, not its centre."))

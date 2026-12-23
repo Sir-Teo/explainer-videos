@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer.boards import board_section
 from explainer.industry import draw as D
 from explainer import storyboard as B
 
@@ -32,29 +33,17 @@ class FCR(StatsScene):
         self.chapter(12, r"The false coverage rate", r"Intervals for the effects you selected", lit=(2005,), part=PART, said="Chapter twelve. The false coverage rate.")
 
     def problem(self):
-        rows = [
-            cmath(r"\text{select}", r":", r"\text{the genes BH calls discoveries}", font_size=32),
-            cmath(r"\text{then}", r":", r"\text{report a } 90\% \text{ interval for each selected effect}", font_size=30),
-            cmath(r"\text{each interval}", r":", r"\text{correct for a gene chosen in advance}", font_size=30),
-            cmath(r"\text{selected}", r"\Rightarrow", r"\text{biased away from 0: \ coverage falls}", font_size=30),
-        ]
-        rows[3][-1].set_color(FALSEC)
-        whys = [why(r"$R$ of $m$"), why(r"what readers want"), why(r"marginally"), why(r"the winner's curse once more")]
-        with self.voiceover(
+        board_section(self, [
+            ("helix sieve", r"first the discoveries"),
+            ("helix intervals", r"then an interval for each"),
+            ("pin shield_check", r"right for a gene picked beforehand"),
+            ("bell_shift !intervals", r"picked for being large, \ it misses more"),
+        ], narration=(
             "<bookmark mark='a'/> After the discoveries come the estimates. Select the genes BH calls discoveries, "
             "<bookmark mark='b'/> and report a ninety percent interval for the effect of each. <bookmark mark='c'/> Each "
             "interval would be right for a gene chosen in advance. <bookmark mark='d'/> But these genes were chosen because "
             "their estimates were large, so they are biased away from zero and the intervals cover less often than "
-            "promised."
-        ) as vo:
-            intro=label('Selecting large estimates changes their interval coverage',font_size=36).move_to([0,3.3,0])
-            if intro.width>12.5:intro.width=12.5
-            self.play(FadeIn(intro))
-            step = ladder(self, rows, whys, keep=4, top=2.6, x=-0.9, buff=0.85, edge=6.9)
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                step(k, transform=False)
-        self.clear_scene()
+            "promised."))
 
     def definition(self):
         rows = [

@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer.boards import board_section
 from explainer.industry import draw as D
 from explainer import storyboard as B
 
@@ -41,26 +42,13 @@ class Interpolation(StatsScene):
         self.chapter(10, r"Interpolation", r"Double descent and benign overfitting", lit=(2020,), part=PART, said="Chapter ten. Interpolation: double descent and benign overfitting.")
 
     def puzzle(self):
-        rows = [
-            cmath(r"\text{Zhang et al. (2017)}", r":", r"\text{networks fit random labels perfectly}", font_size=34),
-            cmath(r"\text{so}", r":", r"\text{their Rademacher complexity is near its maximum}", font_size=34),
-            cmath(r"\text{yet}", r":", r"\text{trained on real labels, \ they generalize}", font_size=34),
-            cmath(r"\text{the classical story}", r":", r"\text{interpolation is zero training error; overfitting concerns risk}", font_size=32),
-        ]
-        rows[0][-1].set_color(BADC)
-        rows[2][-1].set_color(GOODC)
-        whys = [why(r"``rethinking generalization''"), why(r"chapter 3, \ vacuous"), why(r"the puzzle"), why(r"which seems false")]
-        heading = label('A loose capacity bound does not predict that test error must increase', font_size=34).move_to([0, 3.3, 0])
-        if heading.width > 12.5: heading.width = 12.5
-        self.add(heading)
-        with self.voiceover(
-            "<bookmark mark='a'/> Zhang and colleagues showed that some image networks can fit random training labels. <bookmark mark='b'/> For a class of binary predictions that realizes all sign patterns, the empirical Rademacher complexity is maximal. Random-label fitting alone says nothing universal about a norm-restricted score class. <bookmark mark='c'/> The same training procedure can generalize on real labels, showing that unrestricted capacity can be an uninformative upper bound. <bookmark mark='d'/> Fitting noisy observations exactly is interpolation. Overfitting concerns prediction risk; the two are not definitions of the same event."
-        ) as vo:
-            step = ladder(self, rows, whys, keep=4, top=2.6, x=-0.9, buff=0.85, edge=6.9)
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                step(k, transform=False)
-        self.clear_scene()
+        board_section(self, [
+            ("photo dice", r"a network can learn random labels"),
+            ("gauge_face growth_line", r"so its capacity looks endless"),
+            ("photo shield_check", r"yet on real labels it works"),
+            ("scatter /= !target", r"fitting it all is not the same as failing"),
+        ], narration=(
+            "<bookmark mark='a'/> Zhang and colleagues showed that some image networks can fit random training labels. <bookmark mark='b'/> For a class of binary predictions that realizes all sign patterns, the empirical Rademacher complexity is maximal. Random-label fitting alone says nothing universal about a norm-restricted score class. <bookmark mark='c'/> The same training procedure can generalize on real labels, showing that unrestricted capacity can be an uninformative upper bound. <bookmark mark='d'/> Fitting noisy observations exactly is interpolation. Overfitting concerns prediction risk; the two are not definitions of the same event."))
 
     def double(self):
         d = load("interp")
@@ -141,53 +129,28 @@ class Interpolation(StatsScene):
         self.clear_scene()
 
     def kernels(self):
-        rows = [
-            cmath(r"\text{ridgeless kernel regression}", r":", r"\text{interpolates, \ and can generalize in high dimension}", font_size=32),
-            cmath(r"\text{nearest-neighbour schemes}", r":", r"\text{singular weights interpolate, \ still consistent}", font_size=34),
-            cmath(r"\text{gradient descent}", r":", r"\text{from zero, \ converges to the min-norm interpolator}", font_size=34),
-            cmath(r"\text{implicit bias}", r":", r"\text{the algorithm chooses which interpolator}", font_size=34),
-        ]
-        rows[3][-1].set_color(GOODC)
-        whys = [why(r"Liang \& Rakhlin (2020)"), why(r"Belkin, \ Rakhlin \& Tsybakov (2019)"), why(r"for least squares"), why(r"the real regularizer")]
-        heading = label('Interpolation can generalize under distribution and algorithm conditions', font_size=34).move_to([0, 3.3, 0])
-        if heading.width > 12.5: heading.width = 12.5
-        self.add(heading)
-        with self.voiceover(
-            "<bookmark mark='a'/> The phenomenon is not special to linear models. Tengyuan Liang and Alexander Rakhlin showed in 2020 that kernel regression with no ridge penalty interpolates and can still generalize in high dimension. <bookmark mark='b'/> Mikhail Belkin, Rakhlin and Alexandre Tsybakov built interpolating nearest-neighbour-style rules, with singular weights, that are statistically consistent. <bookmark mark='c'/> And gradient descent on least squares, started from zero, converges to exactly the minimum-norm interpolator of the double-descent chart. <bookmark mark='d'/> The algorithm, not an explicit penalty, decides which interpolator is found: its implicit bias is the real regularizer."
-        ) as vo:
-            step = ladder(self, rows, whys, keep=4, top=2.6, x=-0.9, buff=0.85, edge=6.9)
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                step(k, transform=False)
-        self.clear_scene()
+        board_section(self, [
+            ("scatter shield_check", r"kernels do it too"),
+            ("spikes pin", r"rules that touch every point, \ and still learn"),
+            ("contour target", r"the walk from zero ends at the smallest fit"),
+            ("steps compass", r"the path is what tames it"),
+        ], narration=(
+            "<bookmark mark='a'/> The phenomenon is not special to linear models. Tengyuan Liang and Alexander Rakhlin showed in 2020 that kernel regression with no ridge penalty interpolates and can still generalize in high dimension. <bookmark mark='b'/> Mikhail Belkin, Rakhlin and Alexandre Tsybakov built interpolating nearest-neighbour-style rules, with singular weights, that are statistically consistent. <bookmark mark='c'/> And gradient descent on least squares, started from zero, converges to exactly the minimum-norm interpolator of the double-descent chart. <bookmark mark='d'/> The algorithm, not an explicit penalty, decides which interpolator is found: its implicit bias is the real regularizer."))
 
     def uniform(self):
-        rows = [
-            cmath(r"\text{Nagarajan \& Kolter (2019)}", r":", r"\text{uniform convergence may be unable to explain it}", font_size=32),
-            cmath(r"\text{the construction}", r":", r"\text{the gap over any class containing the learned rules is near 1}", font_size=30),
-            cmath(r"\text{even}", r":", r"\text{the tightest algorithm-dependent uniform bound is vacuous}", font_size=32),
-            cmath(r"\text{instead}", r":", r"\text{implicit bias of the algorithm, \ exact asymptotics, \ stability}", font_size=32),
-        ]
-        rows[0][-1].set_color(BADC)
-        rows[3][-1].set_color(GOODC)
-        whys = [why(r"NeurIPS outstanding paper"), why(r"overparameterized linear classifiers"), why(r"a limit of the method"), why(r"Part 59")]
-        heading = label('Some constructions make even algorithm-tailored uniform bounds vacuous', font_size=34).move_to([0, 3.3, 0])
-        if heading.width > 12.5: heading.width = 12.5
-        self.add(heading)
-        with self.voiceover(
+        board_section(self, [
+            ("book ?", r"2019: \ a deeper doubt"),
+            ("!barrier shield_check", r"the bound says nothing, \ the rule works"),
+            ("snip barrier", r"even the tightest bound"),
+            ("compass star", r"look at which fit the method picks"),
+        ], narration=(
             "<bookmark mark='a'/> Vaishnavh Nagarajan and Zico Kolter argued in 2019 that uniform convergence itself may be "
             "unable to explain these successes. <bookmark mark='b'/> They built settings, overparameterized linear "
             "classifiers trained by gradient descent, where the uniform deviation over any class containing the learned rules "
             "is close to one, though the learned rules generalize well. <bookmark mark='c'/> Even the tightest uniform bound, "
             "tailored to the algorithm, is then vacuous. <bookmark mark='d'/> What explains the successes instead is the "
             "implicit bias of the algorithm, which picks particular interpolators like the minimum-norm one, and exact "
-            "high-dimensional asymptotics, the subject of Part fifty-nine."
-        ) as vo:
-            step = ladder(self, rows, whys, keep=4, top=2.6, x=-0.9, buff=0.85, edge=6.9)
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                step(k, transform=False)
-        self.clear_scene()
+            "high-dimensional asymptotics, the subject of Part fifty-nine."))
 
     def lesson(self):
         with self.voiceover(

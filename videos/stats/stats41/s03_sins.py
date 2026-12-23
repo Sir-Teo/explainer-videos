@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer.boards import board_section
 from explainer.industry import draw as D
 from explainer import storyboard as B
 
@@ -40,31 +41,19 @@ class Sins(StatsScene):
         self.chapter(2, r"The easy methods' sins", r"Complete cases, \ the mean, \ the last value", lit=(1976,), part=PART, said="Chapter two. The easy methods' sins.")
 
     def complete_cases(self):
-        rows = [
-            cmath(r"\text{complete cases}", r":", r"\text{drop every row with a hole}", font_size=32),
-            cmath(r"\text{MCAR}", r":", r"\text{unbiased, \ but wasteful}", font_size=32),
-            cmath(r"\text{MAR}", r":", r"\text{the complete-case marginal mean can be biased under selection}", font_size=30),
-            cmath(r"\text{many variables}", r":", r"\text{independent holes: }10\text{ columns, }5\%\text{ each: }0.95^{10}\approx60\%", font_size=28),
-        ]
-        rows[2][-1].set_color(CCC)
-        whys = [why(r"the software default"), why(r"a smaller random sample"), why(r"a selected sample"), why(r"the holes compound")]
-        with self.voiceover(
+        board_section(self, [
+            ("!table snip", r"drop every row with a hole"),
+            ("dice table", r"holes at random: \ smaller, \ but fair"),
+            ("sieve scales", r"otherwise the rows left are a selected few"),
+            ("pie:60", r"ten columns, \ 5\% missing each: \ 60\% of rows left"),
+        ], narration=(
             "<bookmark mark='a'/> The default in most software is to drop every row with a hole. <bookmark mark='b'/>"
             " If the data are missing completely at random, what remains is a smaller random sample: unbiased, but "
             "wasteful. <bookmark mark='c'/> Under missing at random, the remaining rows are a selected sample, and "
             "the unadjusted marginal mean can be biased when the selection depends on something that predicts the "
             "outcome. <bookmark mark='d'/> And the waste compounds: if the missingness indicators across ten "
             "variables are independent and each variable is five percent missing, only sixty percent of the rows "
-            "survive."
-        ) as vo:
-            heading = label('Complete-case validity depends on the estimand and model', font_size=36).move_to([0,3.3,0])
-            if heading.width > 12.5: heading.width = 12.5
-            self.play(FadeIn(heading))
-            step = ladder(self, rows, whys, keep=4, top=2.6, x=-0.6, buff=0.85, edge=6.9)
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                step(k, transform=False)
-        self.clear_scene()
+            "survive."))
 
     def cc_numbers(self):
         d = load("mech")
@@ -263,31 +252,19 @@ class Sins(StatsScene):
 
 
     def available(self):
-        rows = [
-            cmath(r"\text{available cases}", r":", r"\text{each mean, \ variance, \ covariance from whatever pairs exist}", font_size=28),
-            cmath(r"\text{uses more data}", r":", r"\text{than complete cases}", font_size=30),
-            cmath(r"\text{but}", r":", r"\text{the covariance matrix need not be positive definite}", font_size=30),
-            cmath(r"\text{and}", r":", r"\text{each entry comes from a different subsample}", font_size=30),
-        ]
-        rows[2][-1].set_color(TAUC)
-        whys = [why(r"pairwise deletion"), why(r"more information"), why(r"impossible correlations"), why(r"possible covariance incoherence")]
-        with self.voiceover(
+        board_section(self, [
+            ("table puzzle", r"use whatever each number needs"),
+            ("table growth_line", r"more data than dropping rows"),
+            ("matrix ?", r"but the pieces may not fit together"),
+            ("pie ? pie", r"each number describes other people"),
+        ], narration=(
             "<bookmark mark='a'/> Available-case analysis computes each mean, variance and covariance from whatever "
             "rows have the variables it needs. <bookmark mark='b'/> It uses more of the data than complete cases. "
             "<bookmark mark='c'/> But the resulting covariance matrix need not be positive definite: its entries can "
             "form an indefinite matrix even though individually computed pairwise correlations stay between minus one"
             " and one; regressions built on it can be nonsense. <bookmark mark='d'/> Each entry describes a different"
             " subsample, so the assembled entries can be incoherent as one covariance matrix. Under MCAR they can "
-            "still be consistent, so incoherence is a finite-sample possibility rather than a universal failure."
-        ) as vo:
-            heading = label('Pairwise estimates can form an incoherent covariance matrix', font_size=36).move_to([0,3.3,0])
-            if heading.width > 12.5: heading.width = 12.5
-            self.play(FadeIn(heading))
-            step = ladder(self, rows, whys, keep=4, top=2.6, x=-0.6, buff=0.85, edge=6.9)
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                step(k, transform=False)
-        self.clear_scene()
+            "still be consistent, so incoherence is a finite-sample possibility rather than a universal failure."))
 
     def outcome_vs_covariate(self):
         with self.voiceover(

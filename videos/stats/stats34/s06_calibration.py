@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer.boards import board_section
 from explainer.industry import draw as D
 from explainer import storyboard as B
 
@@ -109,31 +110,18 @@ class Calibration(StatsScene):
         self.clear_scene()
 
     def why_nb(self):
-        rows = [
-            cmath(r"\log\frac{\hat p}{1 - \hat p}", r"=", r"\log\frac{\pi_1}{\pi_0} + \textstyle\sum_{j=1}^{30} \log\frac{f_{1j}(x_j)}{f_{0j}(x_j)}", font_size=30),
-            cmath(r"\text{radius, perimeter, area}", r":", r"\text{one fact, \ counted three times}", font_size=30),
-            cmath(r"\text{the log odds}", r":", r"\text{many times too large}", font_size=32),
-            cmath(r"\text{the ranking}", r":", r"\text{still good}", font_size=32),
-        ]
-        rows[2][-1].set_color(MISSC)
-        whys = [why(r"independence: \ the evidence adds"), why(r"correlated 0.94--0.998"),
-                why(r"overconfident"), why(r"so the accuracy survives")]
-        with self.voiceover(
+        board_section(self, [
+            ("clipboard + clipboard + clipboard", r"it adds up thirty clues"),
+            ("coin ruler", r"but size measured three ways is one clue"),
+            ("megaphone gauge_face", r"so it is far too sure"),
+            ("results compass", r"right order, \ wrong confidence"),
+        ], narration=(
             "<bookmark mark='a'/> The reason is in its formula. Naive Bayes adds up the log likelihood ratios of the "
             "thirty features, as independent pieces of evidence. <bookmark mark='b'/> But the radius, perimeter and "
             "area of a nucleus are one fact measured three ways, and similar families run through the data, so the "
             "same evidence is counted many times. <bookmark mark='c'/> The log odds come out many times too large. "
             "<bookmark mark='d'/> The ordering of the cases, which determines ranking measures such as A U C, is much"
-            " less damaged. This is the typical failure: right direction, wrong confidence."
-        ) as vo:
-            intro=label('Dependent features can multiply evidence in naive Bayes',font_size=36).move_to([0,3.3,0])
-            if intro.width>12.5:intro.width=12.5
-            self.play(FadeIn(intro))
-            step = ladder(self, rows, whys, keep=4, top=2.6, x=-0.9, buff=0.85, edge=6.9)
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                step(k, transform=False)
-        self.clear_scene()
+            " less damaged. This is the typical failure: right direction, wrong confidence."))
 
     def methods(self):
         d = load("calib")

@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer.boards import board_section
 from explainer.industry import draw as D
 from explainer import storyboard as B
 
@@ -154,18 +155,12 @@ class LogLinear(StatsScene):
         self.clear_scene()
 
     def graphical(self):
-        rows = [
-            cmath(r"\text{graph}", r":", r"\text{a node per variable; all maximal-clique interactions}", font_size=30),
-            cmath(r"\text{separation}", r":", r"A \text{ separates } S \text{ and } T \Rightarrow S \perp T \mid A", font_size=30),
-            cmath(r"\text{hierarchical}", r":", r"\text{keep a term } \Rightarrow \text{ keep every sub-term}", font_size=30),
-            cmath(r"\text{many variables}", r":", r"\text{a sparse graph \ = \ a few interactions}", font_size=30),
-        ]
-        rows[1][-1].set_color(PATH)
-        whys = [why(r"Darroch, \ Lauritzen \& Speed (1980)"), why(r"read independences off the picture"), why(r"the usual convention"), why(r"Part 31: \ Gaussian graphical models")]
-        intro = label('Graphical models include every maximal-clique interaction', font_size=36).move_to([0, 3.3, 0])
-        if intro.width > 12.5:
-            intro.width = 12.5
-        with self.voiceover(
+        board_section(self, [
+            ("graph", r"one dot for each variable"),
+            ("links", r"every path passes through age"),
+            ("cycle3 ?", r"three pairs are not yet a triple"),
+            ("graph snip", r"few links, \ a simple model"),
+        ], narration=(
             "<bookmark mark='a'/> Log-linear models have pictures. For a graphical log-linear model, draw one node "
             "per variable and include all interactions within each maximal clique. <bookmark mark='b'/> If every path"
             " between two variables passes through a third, they're conditionally independent given it: the model S "
@@ -174,14 +169,7 @@ class LogLinear(StatsScene):
             "graphical: its complete graph would also require the three-way interaction. <bookmark mark='d'/> For "
             "positive model cell probabilities, graph separation gives conditional independences. Sparse graphs "
             "restrict clique interactions, the starting point of graphical models, which Part 31 develops for "
-            "continuous data."
-        ) as vo:
-            self.add(intro)
-            step = ladder(self, rows, whys, keep=4, top=2.6, x=-0.9, buff=0.85, edge=6.9)
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                step(k, transform=False)
-        self.clear_scene()
+            "continuous data."))
 
     def logistic_link(self):
         with self.voiceover(

@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer.boards import board_section
 from explainer.industry import draw as D
 from explainer import storyboard as B
 
@@ -113,26 +114,13 @@ class FunctionClasses(StatsScene):
         self.clear_scene()
 
     def compare(self):
-        rows = [
-            cmath(r"\text{Mondrian}", r":", r"\text{disjoint groups; \ simple; \ exact}", font_size=36),
-            cmath(r"\text{conditional calibration}", r":", r"\text{overlapping groups, \ shifts, \ smooth functions}", font_size=34),
-            cmath(r"\text{slack}", r":", r"\text{group upper slack }\frac{\dim\mathcal F}{(n+1)P(X\in G)}", font_size=36),
-            cmath(r"\text{so}", r":", r"\text{a large class needs a large calibration set}", font_size=36),
-        ]
-        rows[1][-1].set_color(COVC)
-        rows[3][-1].set_color(WEIGHTC)
-        whys = [why(r"Vovk et al."), why(r"Gibbs, \ Cherian \& Cand\`es"), why(r"the price of richness"), why(r"choose $\mathcal F$ accordingly")]
-        head = label(r"Against separate groups: what is gained, and its price", font_size=32, color=TESTPT).move_to([0, 3.3, 0])
-        if head.width > 12.5: head.width = 12.5
-        self.add(head)
-        with self.voiceover(
-            "<bookmark mark='a'/> Against Mondrian: Mondrian handles disjoint groups, simply and exactly. <bookmark mark='b'/> Conditional calibration handles overlapping groups, covariate shifts, and smooth classes of functions. <bookmark mark='c'/> For marginal coverage, a continuity-based upper slack is dimension over n plus one. For a group of prevalence pi it is dimension divided by n plus one times pi, capped at one. Small groups can have much larger slack. <bookmark mark='d'/> So a large class needs a large calibration set, and the class should be chosen with that budget in mind."
-        ) as vo:
-            step = ladder(self, rows, whys, keep=4, top=2.6, x=-0.9, buff=0.85, edge=6.9)
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                step(k, transform=False)
-        self.clear_scene()
+        board_section(self, [
+            ("two_squares", r"separate groups: \ simple and exact"),
+            ("venn", r"overlapping groups: \ the new method"),
+            ("p10/1 plateau", r"small groups pay more slack"),
+            ("crowd_dots scales", r"more groups need more data"),
+        ], narration=(
+            "<bookmark mark='a'/> Against Mondrian: Mondrian handles disjoint groups, simply and exactly. <bookmark mark='b'/> Conditional calibration handles overlapping groups, covariate shifts, and smooth classes of functions. <bookmark mark='c'/> For marginal coverage, a continuity-based upper slack is dimension over n plus one. For a group of prevalence pi it is dimension divided by n plus one times pi, capped at one. Small groups can have much larger slack. <bookmark mark='d'/> So a large class needs a large calibration set, and the class should be chosen with that budget in mind."))
 
     def infinite(self):
         with self.voiceover(

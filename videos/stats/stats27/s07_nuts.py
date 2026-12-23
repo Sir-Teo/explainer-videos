@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer.boards import board_section
 from videos.stats.stats27.common import *  # noqa: F403
 
 
@@ -26,32 +27,19 @@ class NUTS(StatsScene):
         self.chapter(6, r"NUTS", r"Stop when the path turns back", lit=(2014,), part=PART, said="Chapter six. The No-U-Turn Sampler.")
 
     def uturn(self):
-        rows = [
-            cmath(r"\text{build}", r":", r"\text{a trajectory forwards and backwards in time, \ doubling}", font_size=28),
-            cmath(r"\text{stop when}", r":", r"(q^+-q^-)^\top M^{-1}p^-<0 \ \text{or } (q^+-q^-)^\top M^{-1}p^+<0", font_size=30),
-            cmath(r"\text{choose}", r":", r"\text{a point from the trajectory, \ preserving detailed balance}", font_size=28),
-            cmath(r"\text{cost}", r":", r"\text{adaptive path length, \ limited by maximum depth}", font_size=30),
-        ]
-        rows[1][2].set_color(SAMPLER)
-        whys = [why(r"1, 2, 4, 8, \ldots\ leapfrog steps"), why(r"an end starts moving back towards the other"),
-                why(r"Hoffman \& Gelman (2014)"), why(r"$L$ adapts, \ every iteration")]
-        with self.voiceover(
+        board_section(self, [
+            ("swap steps", r"grow the path both ways: \ 1, 2, 4, 8"),
+            ("swap stop_sign", r"stop when it starts to turn back"),
+            ("dice random_walk", r"then pick a point along it"),
+            ("compass contour", r"the ground decides how far"),
+        ], narration=(
             "<bookmark mark='a'/> Matthew Hoffman and Andrew Gelman's No-U-Turn Sampler removes the number of steps. "
             "From the current point it builds a trajectory both forwards and backwards in time, doubling its length "
             "each round: one step, two, four, eight. <bookmark mark='b'/> It stops when the path starts to turn back "
             "on itself, when either end's momentum points back towards the other end. <bookmark mark='c'/> The next "
             "point is then drawn from the trajectory in a way that keeps detailed balance, the subtle part of the "
             "algorithm. <bookmark mark='d'/> The path length responds to local geometry, with a maximum-depth "
-            "safeguard. A U-turn is a stopping rule, not proof that an iteration did all the exploration needed."
-        ) as vo:
-            intro = label('NUTS stops when endpoint velocities turn back', font_size=36).move_to([0, 3.3, 0])
-            if intro.width > 12.5: intro.width = 12.5
-            self.play(FadeIn(intro))
-            step = ladder(self, rows, whys, keep=4, top=2.6, x=-0.9, buff=0.85, edge=6.9)
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                step(k, transform=False)
-        self.clear_scene()
+            "safeguard. A U-turn is a stopping rule, not proof that an iteration did all the exploration needed."))
 
     def trajectory(self):
         d = load("nuts")
@@ -157,54 +145,29 @@ class NUTS(StatsScene):
         self.clear_scene()
 
     def divergences(self):
-        rows = [
-            cmath(r"\text{divergence}", r":", r"\text{large energy error; \ original slice NUTS uses a slice threshold}", font_size=30),
-            cmath(r"\text{cause}", r":", r"\text{curvature the step size cannot follow}", font_size=30),
-            cmath(r"\text{symptom}", r":", r"\text{possible under-exploration and biased finite-run estimates}", font_size=30),
-            cmath(r"\text{treat}", r":", r"\text{never ignore; \ reparametrize}", font_size=30),
-        ]
-        rows[2][2].set_color(DIV)
-        whys = [why(r"the energy blows up"), why(r"a funnel's neck, \ a sharp ridge"), why(r"a warning, \ with a location"),
-                why(r"chapter seven")]
-        with self.voiceover(
+        board_section(self, [
+            ("explosion gauge_face", r"it reports its own failures"),
+            ("contour spike", r"where the ground bends too sharply"),
+            ("!maze random_walk", r"places it cannot enter"),
+            ("swap compass", r"change the coordinates"),
+        ], narration=(
             "<bookmark mark='a'/> HMC has one more gift: it reports its own failures. If the energy along a "
             "trajectory suddenly explodes, the trajectory has diverged. <bookmark mark='b'/> That happens where the "
             "posterior's curvature changes faster than the step size can follow, in a narrow neck or a sharp ridge. "
             "<bookmark mark='c'/> The sampler then can't enter that region properly, and finite-run estimates may be "
             "biased, sometimes without another obvious warning. <bookmark mark='d'/> So a divergence is never to be "
-            "ignored. Usually the fix is to change the parametrization, as the next chapter shows."
-        ) as vo:
-            intro = label('Large integration errors warn of difficult geometry', font_size=36).move_to([0, 3.3, 0])
-            if intro.width > 12.5: intro.width = 12.5
-            self.play(FadeIn(intro))
-            step = ladder(self, rows, whys, keep=4, top=2.6, x=-0.9, buff=0.85, edge=6.9)
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                step(k, transform=False)
-        self.clear_scene()
+            "ignored. Usually the fix is to change the parametrization, as the next chapter shows."))
 
     def discrete(self):
-        rows = [
-            cmath(r"\text{HMC needs}", r":", r"\text{differentiable continuous coordinates; \ transform constraints}", font_size=30),
-            cmath(r"\text{discrete parameters}", r":", r"\text{a mixture's labels, \ a change point}", font_size=30),
-            cmath(r"\text{marginalize}", r":", r"p(y \mid \theta) = \textstyle\sum_k \pi_k\, p(y \mid \theta_k)", font_size=30),
-            cmath(r"\text{then}", r":", r"\text{recover the labels afterwards, \ draw by draw}", font_size=30),
-        ]
-        rows[2][-1].set_color(HIT)
-        whys = [why(r"gradients, \ everywhere"), why(r"no derivative to follow"), why(r"Part 31's mixtures, \ by the sum rule"), why(r"by Bayes's rule, \ per draw")]
-        with self.voiceover(
+        board_section(self, [
+            ("contour logistic", r"it needs slopes to follow"),
+            ("two_humps ?", r"which bump did it come from? \ no slope there"),
+            ("calculator two_humps", r"so add up every possibility"),
+            ("dice puzzle", r"and draw the labels afterwards"),
+        ], narration=(
             "<bookmark mark='a'/> One limitation of all gradient-based samplers: standard HMC needs differentiable "
             "continuous coordinates in the region it explores, often after transforming constrained parameters. "
             "<bookmark mark='b'/> Discrete unknowns, like which component of a mixture each observation came from, or"
             " the time of a change point, have no gradient. <bookmark mark='c'/> The standard remedy is to sum them "
             "out of the likelihood, which for a mixture gives the familiar weighted sum of densities. <bookmark "
-            "mark='d'/> Their posterior can then be recovered afterwards, one draw at a time."
-        ) as vo:
-            intro = label('Marginalization can remove discrete latent parameters', font_size=36).move_to([0, 3.3, 0])
-            if intro.width > 12.5: intro.width = 12.5
-            self.play(FadeIn(intro))
-            step = ladder(self, rows, whys, keep=4, top=2.6, x=-0.9, buff=0.85, edge=6.9)
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                step(k, transform=False)
-        self.clear_scene()
+            "mark='d'/> Their posterior can then be recovered afterwards, one draw at a time."))

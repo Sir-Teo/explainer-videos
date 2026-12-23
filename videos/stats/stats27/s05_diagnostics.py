@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer.boards import board_section
 from videos.stats.stats27.common import *  # noqa: F403
 
 
@@ -194,28 +195,16 @@ class Diagnostics(StatsScene):
         self.clear_scene()
 
     def warmup(self):
-        rows = [
-            cmath(r"\text{warmup}", r":", r"\text{discard the start: \ it remembers where it began}", font_size=28),
-            cmath(r"\text{thinning}", r":", r"\text{keeping every 10th draw loses information}", font_size=28),
-            cmath(r"\text{only reason to thin}", r":", r"\text{storage, \ or expensive post-processing}", font_size=28),
-            cmath(r"\text{MCSE}", r":", r"\text{report it: \ how many digits are real?}", font_size=30),
-        ]
-        rows[3][-1].set_color(HIT)
-        whys = [why(r"not the same as convergence"), why(r"Link \& Eaton (2012)"), why(r"not accuracy"), why(r"the error of the Monte Carlo itself")]
-        with self.voiceover(
+        board_section(self, [
+            ("!thermometer random_walk", r"throw away the warm-up"),
+            ("random_walk shield_check", r"but keep every draw after it"),
+            ("folder snip", r"thin only to save space"),
+            ("ruler gauge_face", r"and say how many digits are real"),
+        ], narration=(
             "<bookmark mark='a'/> Three more habits. Discard the warmup: early draws still remember where the chain "
             "began, and for NUTS they are also when the tuning happens. <bookmark mark='b'/> Don't thin to improve "
             "accuracy: keeping every tenth draw throws away information, and usually reduces precision per generated "
             "transition. This is a practical recommendation, not a theorem about every possible autocorrelation "
             "pattern or estimated ESS. <bookmark mark='c'/> Thin only to save storage or downstream computation. "
             "<bookmark mark='d'/> And report the Monte Carlo standard error, so readers know how many digits of a "
-            "posterior mean are real."
-        ) as vo:
-            intro = label('Warmup and storage choices serve different purposes', font_size=36).move_to([0, 3.3, 0])
-            if intro.width > 12.5: intro.width = 12.5
-            self.play(FadeIn(intro))
-            step = ladder(self, rows, whys, keep=4, top=2.6, x=-0.9, buff=0.85, edge=6.9)
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                step(k, transform=False)
-        self.clear_scene()
+            "posterior mean are real."))

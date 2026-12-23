@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer.boards import board_section
 from videos.stats.stats56.common import *  # noqa: F403
 
 
@@ -28,31 +29,18 @@ class Fission(StatsScene):
         self.chapter(5, r"Data fission and thinning", r"Splitting a single observation", lit=(2023,), part=PART, said="Chapter five. Data fission and data thinning: splitting a single observation in two.")
 
     def splitting(self):
-        rows = [
-            cmath(r"\text{sample splitting}", r":", r"\text{select on one half, \ infer on the other}", font_size=36),
-            cmath(r"\text{valid}", r":", r"\text{the second half is independent of the selection}", font_size=34),
-            cmath(r"\text{costs}", r":", r"\text{half the data each; \ needs replicates}", font_size=32),
-            cmath(r"\text{question}", r":", r"\text{can a single } X \text{ be split into two independent pieces?}", font_size=34),
-        ]
-        rows[1][-1].set_color(HYBC)
-        rows[2][-1].set_color(NAIVEC)
-        whys = [why(r"Cox (1975)"), why(r"by independence"), why(r"one pixel, \ one count, \ one region"), why(r"Leiner, \ Duan, \ Wasserman \& Ramdas")]
-        head = label(r"The oldest fix: split the sample", font_size=32, color=SELC).move_to([0, 3.3, 0])
-        if head.width > 12.5: head.width = 12.5
-        self.add(head)
-        with self.voiceover(
+        board_section(self, [
+            ("snip two_docs", r"the oldest fix"),
+            ("shield_check two_docs", r"the second half never saw the choice"),
+            ("helix 1 ?", r"but with one reading for each gene?"),
+            ("snip 1 ?", r"can one number be split?"),
+        ], narration=(
             "<bookmark mark='a'/> The oldest fix is sample splitting, studied by David Cox in 1975: select on one half of the "
             "data and infer on the other. <bookmark mark='b'/> It is valid for any selection rule, because the second half "
             "is independent of what was selected. <bookmark mark='c'/> But it halves the data for each job, and it is "
             "impossible when there is only one observation per unit: one count per region, one measurement per gene. "
             "<bookmark mark='d'/> James Leiner, Boyan Duan, Larry Wasserman and Aaditya Ramdas asked whether a single "
-            "observation could itself be split into two independent pieces."
-        ) as vo:
-            step = ladder(self, rows, whys, keep=4, top=2.6, x=-0.9, buff=0.85, edge=6.9)
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                step(k, transform=False)
-        self.clear_scene()
+            "observation could itself be split into two independent pieces."))
 
     def fission(self):
         rows = [

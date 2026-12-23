@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer.boards import board_section
 from explainer.industry import draw as D
 from explainer import storyboard as B
 
@@ -30,33 +31,17 @@ class Decided(StatsScene):
         self.chapter(9, r"The \emph{Federalist} decided", r"Twelve papers, \ one author", lit=(1964,), part=PART, said="Chapter nine. The Federalist decided.")
 
     def setup_check(self):
-        d = load("nbvslr")
-        rows = [
-            cmath(r"\text{train}", r":", r"\text{51 Hamilton, \ 14 Madison papers; \ 91 words}", font_size=30),
-            cmath(r"\text{check}", r":", rf"\text{{leave-one-out: }} {int(d['nb_err'] * d['m'])}\ \text{{errors in}}\ {d['m']}", font_size=30),
-            cmath(r"\text{apply}", r":", r"\text{the 12 disputed papers, \ never used in training}", font_size=30),
-            cmath(r"\text{report}", r":", r"\text{log odds, \ Madison vs Hamilton, \ base 10}", font_size=30),
-        ]
-        rows[2][2].set_color(DISP)
-        whys = [why(r"chapter five's Poisson naive Bayes"), why(r"honest error on papers like these"),
-                why(r"held out completely"), why(r"$+1$: \ 10 to 1 for Madison; \ $-1$: \ 10 to 1 for Hamilton")]
-        intro = label('Apply the fitted models to the disputed papers', font_size=36)
-        with self.voiceover(
+        board_section(self, [
+            ("quill book", r"train on papers whose author we know"),
+            ("0 clipboard", r"left out one by one: \ no mistakes"),
+            ("12 ?", r"then the twelve in dispute"),
+            ("scales gauge_face", r"plus one is ten to one for Madison"),
+        ], narration=(
             "<bookmark mark='a'/> Now the verdict. Train chapter five's Poisson naive Bayes on the sixty-five papers of known "
             "authorship, using ninety-one words. <bookmark mark='b'/> Its leave-one-out error on those papers is zero. "
             "<bookmark mark='c'/> Apply it to the twelve disputed papers, which played no part in training. "
             "<bookmark mark='d'/> We'll report the log odds in base ten: plus one means ten to one for Madison, minus one ten to "
-            "one for Hamilton, with equal prior odds."
-        ) as vo:
-            intro.scale_to_fit_width(min(intro.width, 12.5))
-            self.play(FadeIn(intro))
-            step = ladder(self, rows, whys, keep=4, top=2.6, x=-0.4, buff=0.7, edge=6.9)
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                step(k, transform=False)
-                if k == 0:
-                    self.play(FadeOut(intro), run_time=0.25)
-        self.clear_scene()
+            "one for Hamilton, with equal prior odds."))
 
     def verdicts(self):
         d = load("decided")

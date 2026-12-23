@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer.boards import board_section
 from explainer.industry import draw as D
 from explainer import storyboard as B
 
@@ -83,35 +84,18 @@ class Reproducibility(StatsScene):
         self.clear_scene()
 
     def provenance(self):
-        d = load("repro")
-        h = d["sha256"]
-        rows = [
-            cmath(r"\text{source}", r":", r"\text{NHANES 2017--2018, \ CDC / NCHS, \ public domain}", font_size=26),
-            cmath(r"\text{fingerprint}", r":", rf"\texttt{{sha256 {h[:16]}\dots}}", font_size=26),
-            cmath(r"\text{seeds}", r":", r"\text{the World 1662; \ bootstrap 1988; \ surveys 1--200}", font_size=26),
-            cmath(r"\text{versions}", r":", r"\text{the code, \ in git; \ the packages, \ pinned}", font_size=26),
-        ]
-        rows[1][2].set_color(OBS)
-        whys = [why(r"where the data came from"), why(r"any change to the file changes it"),
-                why(r"random, \ but repeatable"), why(r"which code produced which number")]
-        intro = label('Record data, seeds, code and software versions', font_size=36)
-        if intro.width > 12.5:
-            intro.width = 12.5
-        with self.voiceover(
+        board_section(self, [
+            ("clipboard repeat", r"four things to write down"),
+            ("folder pin", r"where the data came from"),
+            ("hash folder", r"a fingerprint of the file"),
+            ("dice lock", r"the random seeds"),
+            ("code_page wrench", r"and the versions of everything"),
+        ], narration=(
             "Reproducibility needs four things recorded. <bookmark mark='a'/> Where the data came from. <bookmark mark='b'/> "
             "A fingerprint of the exact file: a SHA-256 hash, which changes if a single digit changes, so a reader can confirm "
             "they have the same data. <bookmark mark='c'/> The random seeds, so that even the bootstrap and the simulations "
             "come out identically. <bookmark mark='d'/> And the versions of the code and the packages. Without these, a "
-            "result can't be checked, only believed."
-        ) as vo:
-            self.play(FadeIn(intro))
-            step = ladder(self, rows, whys, keep=4, top=2.6, x=-0.6, buff=0.78, edge=6.9)
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                step(k, transform=False)
-                if k == 0:
-                    self.play(FadeOut(intro), run_time=0.25)
-        self.clear_scene()
+            "result can't be checked, only believed."))
 
     def privacy(self):
         d = load("repro")

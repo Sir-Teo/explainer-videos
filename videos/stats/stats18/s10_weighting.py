@@ -1,14 +1,14 @@
 from __future__ import annotations
 
+from explainer.boards import board_section
 from explainer.industry import draw as D
 from explainer import storyboard as B
 
 import numpy as np
 
 from explainer.stats.board import coverage_board, load_all
-from explainer.stats.kit import survey as Sv
 from videos.stats.stats18.common import *  # noqa: F403
-from videos.stats.stats18.compute import adults, age_band, digest_returns, inc_band, raking_steps as margins_after
+from videos.stats.stats18.compute import adults, digest_returns, raking_steps as margins_after
 
 INC = [r"under 30k", r"30--100k", r"over 100k"]
 AGE = [r"18--29", r"30--49", r"50--66", r"67+"]
@@ -180,35 +180,20 @@ class Weighting(StatsScene):
         self.clear_scene()
 
     def why_not(self):
-        d = load("digest")
-        rows = [
-            cmath(r"\text{weighting assumes}", r":", r"\text{within a cell, \ responders resemble nonresponders}", font_size=28),
-            cmath(r"\text{missing at random}", r":", r"P(\text{respond}) \text{ depends only on the cells}", font_size=28),
-            cmath(r"\text{the World}", r":", rf"\text{{Blue response exceeds Red within income, age and region cells}}",
-                  font_size=26),
-            cmath(r"\text{so}", r":", r"\text{no weighting on income, \ age or region can fix it}", font_size=28),
-        ]
-        rows[3][2].set_color(RES)
-        whys = [why(r"the cell is all we can see"), why(r"Rubin's MAR (Part 41)"),
-                why(r"response depends on the answer itself"), why(r"missing not at random")]
-        intro = label('Weighting needs adequate information about response', font_size=36)
-        with self.voiceover(
+        board_section(self, [
+            ("weights ?", r"why can't weights finish the job?"),
+            ("person = person", r"weights assume those who answered are like the rest"),
+            ("lock clipboard", r"given what we weighed for"),
+            ("ballot ? p10/6", r"but the vote itself changed who replied"),
+            ("!weights", r"no weight on age or income can mend that"),
+        ], narration=(
             "Why can't weighting finish the job? <bookmark mark='a'/> It assumes that within each weighting cell, the"
             " people who responded resemble the people who didn't. <bookmark mark='b'/> That's Donald Rubin's "
             "condition of missing at random, which Part 41 makes precise: the chance of responding depends only on "
             "things we've weighted for. <bookmark mark='c'/> On the World it's false. Blue voters return their "
             "ballots more often than Red voters at every income, every age, in every region: the response depends on "
             "the answer itself. <bookmark mark='d'/> No reweighting on income, age or region can correct that. The "
-            "Digest's nonresponse was missing not at random, the hardest kind."
-        ) as vo:
-            self.play(FadeIn(intro))
-            step = ladder(self, rows, whys, keep=4, top=2.6, x=-0.4, buff=0.7, edge=6.9)
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                step(k, transform=False)
-                if k == 0:
-                    self.play(FadeOut(intro), run_time=0.25)
-        self.clear_scene()
+            "Digest's nonresponse was missing not at random, the hardest kind."))
 
     def board(self):
         rows = [r for r in load_all(upto=18) if r.part == 18 and "raked" in r.method]

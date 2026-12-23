@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer.boards import board_section
 from explainer.industry import draw as D
 from explainer import storyboard as B
 
@@ -103,16 +104,12 @@ class Frontdoor(StatsScene):
         self.clear_scene()
 
     def docalc(self):
-        rows = [
-            cmath(r"\text{rule 1}", r":", r"\text{delete an observation that is d-separated}", font_size=30),
-            cmath(r"\text{rule 2}", r":", r"\text{exchange } do(z) \text{ for conditioning on } z", font_size=30),
-            cmath(r"\text{rule 3}", r":", r"\text{delete an intervention that has no effect}", font_size=30),
-            cmath(r"\text{complete}", r":", r"\text{non-identification within the assumed nonparametric graph model}", font_size=30),
-        ]
-        rows[3][-1].set_color(TAUC)
-        whys = [why(r"in a graph with arrows into $do$-nodes removed"), why(r"when the back doors are blocked"),
-                why(r"when no path carries its effect"), why(r"Shpitser \& Pearl (2006); \ Huang \& Valtorta (2006)")]
-        with self.voiceover(
+        board_section(self, [
+            ("causal_graph !eye", r"rule one: \ drop what does not matter"),
+            ("hand swap eye", r"rule two: \ trade doing for seeing"),
+            ("!hand causal_graph", r"rule three: \ drop a push that cannot reach"),
+            ("seal causal_graph", r"and three rules are enough"),
+        ], narration=(
             "<bookmark mark='a'/> Both the back-door and front-door formulas are special cases of Pearl's "
             "do-calculus, three rules for rewriting expressions with interventions. The first deletes or adds an "
             "observation when the graph makes it irrelevant. <bookmark mark='b'/> The second exchanges an "
@@ -121,16 +118,7 @@ class Frontdoor(StatsScene):
             "independently Yimin Huang and Marco Valtorta, proved the rules complete for identifying causal "
             "intervention distributions from an observational distribution in the assumed nonparametric causal graph "
             "model. If that effect is not identifiable there, new assumptions or data are needed. This does not mean "
-            "every causal question is identified or that the graph itself is known."
-        ) as vo:
-            intro=label('The do-calculus identifies intervention distributions within a graph model',font_size=36).move_to([0,3.3,0])
-            if intro.width>12.5:intro.width=12.5
-            self.play(FadeIn(intro))
-            step = ladder(self, rows, whys, keep=4, top=2.6, x=-0.9, buff=0.85, edge=6.9)
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                step(k, transform=False)
-        self.clear_scene()
+            "every causal question is identified or that the graph itself is known."))
 
     def swig(self):
         with self.voiceover(
