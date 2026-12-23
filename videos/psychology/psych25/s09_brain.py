@@ -33,7 +33,7 @@ class Brain(VoiceoverScene):
         tin = Dot([-0.6, 0.2, 0], radius=0.14, color=MODEL)
         tout = Dot([-5.8, 0.2, 0], radius=0.14, color=GREY_B)
         rf = DashedVMobject(Circle(radius=0.55, color=MODEL).move_to(tin), num_dashes=20)
-        rfl = label(r"the neuron's response field", font_size=22, color=MODEL).next_to(rf, DOWN, buff=0.1).shift(LEFT * 0.75)
+        rfl = label(r"the neuron's \\ response field", font_size=22, color=MODEL).next_to(rf, DOWN, buff=0.1)
         sac = Arrow([-3.0, 0.2, 0], [-0.8, 0.2, 0], buff=0.1, color=YOU, stroke_width=3)
         sacl = label(r"the answer: \ an eye movement", font_size=18, color=YOU).move_to([-1.9, 1.55, 0])
         rows = rows_of([

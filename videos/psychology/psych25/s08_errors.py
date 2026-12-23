@@ -47,7 +47,7 @@ class Errors(VoiceoverScene):
             (r"the same people, \ the same words: \ a model with four numbers cannot do both", LOST),
         ], 5.4, 23, 0.36).move_to([3.7, 0.0, 0])
         tag = psyche_tag(r"open data: \ Wagenmakers et al. (2008); \ medians per person")
-        with self.wide(), self.voiceover(
+        with self.voiceover(
             "Chapter five ended with a puzzle. With the start halfway between the bounds, the model gives errors "
             "and correct answers exactly the same time. <bookmark mark='a'/> Here is the difference, error minus "
             "correct, for each of the seventeen people, in each kind of block. <bookmark mark='b'/> Told to be fast, "
@@ -59,11 +59,12 @@ class Errors(VoiceoverScene):
             vo.wait_until("a")
             self.play(FadeIn(rows[0]))
             vo.wait_until("b")
-            self.play(FadeIn(sp), FadeIn(rows[1]))
-            vo.wait_until("c")
-            self.play(FadeIn(ac), FadeIn(rows[2]))
-            vo.wait_until("d")
-            self.play(FadeIn(rows[3]))
+            with self.wide():                                  # both columns of dots, with their axis
+                self.play(FadeIn(sp), FadeIn(rows[1]))
+                vo.wait_until("c")
+                self.play(FadeIn(ac), FadeIn(rows[2]))
+                vo.wait_until("d")
+                self.play(FadeIn(rows[3]))
         self.clear_scene()
 
     def variability(self):
@@ -77,13 +78,13 @@ class Errors(VoiceoverScene):
         be = VGroup(*[bars(A.ax, [k + 0.68], [v], LOST, 0.3) for k, v in enumerate(d["mean_error"])])
         cl = VGroup(*[label(c, font_size=18, color=GREY_A).next_to(A.ax.c2p(k + 0.5, 0), DOWN, buff=0.12)
                       for k, c in enumerate(cases)])
-        key = legend([(MODEL, r"correct"), (LOST, r"errors")], font_size=17).move_to(A.ax.c2p(0.5, 0.365))
+        key = legend([(MODEL, r"correct"), (LOST, r"errors")], font_size=17).move_to(A.ax.c2p(3.0, 0.365))
         mc, me = d["mean_correct"], d["mean_error"]
         assert abs(mc[0] - me[0]) < 0.012 and me[1] > mc[1] + 0.02 and me[2] < mc[2] - 0.015
         pics = VGroup()
         for k, (txt, c) in enumerate(((r"some trials weak: \ they wander long, \ and err", DRIFT),
                                       (r"some starts near the wrong bound: \ quick slips", EVIDENCE))):
-            pics.add(wrapped_label(txt, 1.8, 17, c).next_to(A.ax.c2p(k + 1.5, 0.2), DOWN, buff=0.55))
+            pics.add(wrapped_label(txt, 1.8, 17, c).next_to(A.ax.c2p(k + 1.5, 0), DOWN, buff=0.55))
         rows = rows_of([
             (r"Ratcliff, \ 1978: \ the drift itself varies from trial to trial \ (attention, \ the item): "
              r"\ errors come mostly from weak trials, \ which are slow", DRIFT),
