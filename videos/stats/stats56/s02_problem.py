@@ -186,7 +186,7 @@ class Problem(StatsScene):
                 B.Panel(B.pair(B.pic("sieve"), D.calculator(1.8), h=2.6, w=3.6, buff=0.7), r"picked by the lasso, refitted, believed"),
                 B.Panel(B.pair(B.pic("two_crowds"), B.pic("snip"), h=2.6, w=3.6, buff=0.7), r"clusters found, then ``tested''"),
                 B.Panel(B.pair(D.trophy(2.0), B.pic("two_paths"), h=2.6, w=3.6, buff=0.7), r"the best of many tries"),
-                B.Panel(B.pair(D.gear(), D.gear(), h=2.6, w=3.6, buff=0.7), r"each needs its own repair"),
+                B.Panel(B.pair(D.wrench(), D.gear(), h=2.6, w=3.6, buff=0.7), r"each needs its own repair"),
             ])
         self.clear_scene()
 

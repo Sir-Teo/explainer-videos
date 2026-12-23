@@ -17,8 +17,8 @@ def plane(i_max=12, j_max=24, w=4.6, h=4.2):
     """Axes for the (i, j) plane of the two-counter loop, with a few tick labels."""
     ax = Axes(x_range=[0, i_max, 2], y_range=[0, j_max, 4], x_length=w, y_length=h,
               axis_config={"color": GREY_C, "include_ticks": True, "tip_length": 0.15})
-    lx = MathTex("i", font_size=26, color=GREY_A).next_to(ax.x_axis.get_end(), DOWN, buff=0.15)
-    ly = MathTex("j", font_size=26, color=GREY_A).next_to(ax.y_axis.get_end(), LEFT, buff=0.15)
+    lx = MathTex("i", font_size=26, color=GREY_A).next_to(ax.x_axis.get_end(), RIGHT, buff=0.12)
+    ly = MathTex("j", font_size=26, color=GREY_A).next_to(ax.y_axis.get_end(), UP, buff=0.1)
     ticks = VGroup(*[MathTex(str(v), font_size=18, color=GREY_B).next_to(ax.c2p(v, 0), DOWN, buff=0.1)
                      for v in range(0, i_max + 1, 4)],
                    *[MathTex(str(v), font_size=18, color=GREY_B).next_to(ax.c2p(0, v), LEFT, buff=0.1)

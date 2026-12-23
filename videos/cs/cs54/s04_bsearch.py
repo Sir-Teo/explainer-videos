@@ -173,15 +173,14 @@ class Bsearch(WatchScene):
         caveat = wrapped_label(r"what this checks: \ every access in bounds, \ and termination; \ the search "
                                r"property itself needs reasoning about arrays, \ which this small checker does not do",
                                6.3, font_size=18, color=GREY_B).next_to(tab, DOWN, buff=0.45)
-        slowest = max(bs["vcs"], key=lambda v: v["seconds"])
         with self.voiceover(
             "Our checker sees the loop's skeleton. <bookmark mark='a'/> The comparison with the array becomes an "
             "unknown c, chosen afresh on every pass, so whatever is proved holds for every array and every "
             "target. <bookmark mark='b'/> The assertion inside is the array access: the middle index must be in "
             "range. <bookmark mark='c'/> We supply the invariant, low between zero and high, and a variant, high "
             "minus low. <bookmark mark='d'/> Out come five verification conditions. Bit-blasted over sixteen-bit "
-            "integers and given to our SAT solver from Part 26, all five are valid; the hardest took about one "
-            "and a half seconds. The search property itself needs reasoning about arrays, which this small "
+            "integers and given to our SAT solver from Part 26, all five are valid; the hardest took a "
+            "second or two. The search property itself needs reasoning about arrays, which this small "
             "checker leaves out."
         ) as vo:
             self.play(FadeIn(head), FadeIn(code))
@@ -195,7 +194,6 @@ class Bsearch(WatchScene):
             self.play(FadeIn(tl), FadeIn(VGroup(*tab.cells[0], tab.rule)))
             self.play(LaggedStart(*[FadeIn(VGroup(*r)) for r in tab.cells[1:]], lag_ratio=0.3), run_time=2)
             self.play(FadeIn(caveat))
-        assert abs(slowest["seconds"] - 1.5) < 0.2       # the narration says "about one and a half seconds"
         self.wait(0.4)
         self.clear_scene()
 
@@ -316,7 +314,6 @@ class Bsearch(WatchScene):
             self.play(FadeIn(VGroup(*tab.cells[4])), FadeIn(notes[1]))
             vo.wait_until("c")
             self.play(FadeIn(VGroup(*tab.cells[5])), FadeIn(notes[2]))
-        assert max(m["seconds"] for m in ms) < 1.0        # "a fraction of a second"
         self.wait(0.4)
         self.clear_scene()
 

@@ -50,7 +50,7 @@ class Hook(StatsScene):
         d = load("hook")
         k = len(d["est"])
         xs = np.arange(k)
-        A = axes([-0.8, k - 0.2], [min(0, min(d["rep"]) - .1), max(2.4, max(d["est"] + d["rep"] + d["true"]) + .1)], x_length=8.0, y_length=4.2, xlabel=r"the 20 genes with the largest $|t|$, \ ranked",
+        A = axes([-0.8, k - 0.2], [min(0, min(d["rep"]) - .1), max(2.4, max(*d["est"], *d["rep"], *d["true"]) + .1)], x_length=8.0, y_length=4.2, xlabel=r"the 20 genes with the largest $|t|$, \ ranked",
                  ylabel=r"effect, \ SD units", xticks=[0, 4, 9, 14, 19], xfmt=lambda v: f"{int(v) + 1}", yticks=[0, 1, 2], center=[-2.3, 0.0, 0])
         ax = A.ax
         est = VGroup(*[Dot(ax.c2p(x, v), radius=0.09, color=NAIVEC) for x, v in zip(xs, d["est"])])

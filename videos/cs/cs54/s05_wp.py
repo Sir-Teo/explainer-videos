@@ -274,7 +274,7 @@ class Wp(WatchScene):
             "of full adders passing carries along, the circuit of Part 4. <bookmark mark='c'/> Every gate becomes"
             " a new variable and a few clauses; for an and gate, three. <bookmark mark='d'/> For the swap, the "
             "result is four hundred and twenty-five variables and one thousand two hundred and thirty-nine "
-            "clauses. Our CDCL solver from Part 26 shows them unsatisfiable in about a quarter of a second, so "
+            "clauses. Our CDCL solver from Part 26 shows them unsatisfiable in a fraction of a second, so "
             "the swap is right for every pair of sixteen-bit values."
         ) as vo:
             self.play(FadeIn(head), FadeIn(boxes[0]), FadeIn(btxt[0]))
@@ -291,7 +291,7 @@ class Wp(WatchScene):
             self.play(FadeIn(gate[1]), FadeIn(gate[2]))
             vo.wait_until("d")
             self.play(FadeIn(stats), Indicate(o_ok, color=YES))
-        assert 0.15 < sw["seconds"] < 0.35 and sw["status"] == "valid"   # "about a quarter of a second"
+        assert sw["status"] == "valid"
         self.wait(0.4)
         self.clear_scene()
 

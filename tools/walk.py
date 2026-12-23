@@ -18,6 +18,7 @@ and measured.  What is listed, with the seconds it stays on screen:
 * ``struck``: a line or curve drawn through a line of text;
 * ``off``: a line, a curve or some dots of a scatter that run out of the chart they are plotted on;
 * ``lost``: points of a scatter left out because the axes do not reach them;
+* ``low``: a chart whose curves never use half of its height: the axis is wrong for what it shows;
 * ``empty``: narration over an empty frame;
 * ``still``: nothing at all moves for twenty seconds or more.
 
@@ -206,6 +207,40 @@ def look(scene, view) -> list[tuple]:
     return out
 
 
+def filled(scene) -> dict:
+    """{chart: (lowest, highest)} for what is drawn in each chart, as shares of its height: a chart whose curves keep to
+    the bottom half has the wrong axis."""
+    from manim import Axes, VMobject
+
+    from explainer.director import box, is_text
+
+    charts, marks = {}, []
+
+    def walk(m):
+        if is_text(m):
+            return
+        if isinstance(m, Axes) and len(m.submobjects) >= 2:
+            a, b = box(m[0]), box(m[1])
+            c = tuple(round(float(v), 2) for v in (min(a[0], b[0]), max(a[1], b[1]), min(a[2], b[2]), max(a[3], b[3])))
+            if c[1] - c[0] > 2 and c[3] - c[2] > 1.2:
+                charts[c] = None
+            return
+        if isinstance(m, VMobject) and len(m.points) and (m.get_fill_opacity() > 0.15 or (m.get_stroke_opacity() > 0.3 and m.get_stroke_width() > 1)):
+            marks.append(box(m))
+        for x in m.submobjects:
+            walk(x)
+
+    for m in scene.mobjects:
+        if m is not getattr(scene.camera, "frame", None):
+            walk(m)
+    for c in charts:
+        a0, a1, b0, b1 = c
+        on = [s for s in marks if s[0] > a0 - 0.2 and s[1] < a1 + 0.2 and s[2] > b0 - 0.2 and s[3] < b1 + 0.2 and s[0] < a1 and s[2] < b1]
+        if on:
+            charts[c] = (min(s[2] for s in on) - b0) / (b1 - b0), (max(s[3] for s in on) - b0) / (b1 - b0)
+    return {c: v for c, v in charts.items() if v}
+
+
 # ------------------------------------------------------------------------------------------------------- one scene
 def scene_job(job):
     film, module, cls, limit = job
@@ -288,6 +323,7 @@ def _walk(film, module, cls, got):
     shots = OUT / "frames" / film
     shots.mkdir(parents=True, exist_ok=True)
     seen: dict = {}
+    charts: dict = {}
     state = {"still": 0.0, "last": None, "n": 0, "depth": 0, "beat": 0}
 
     def finger(scene):
@@ -360,6 +396,9 @@ def _walk(film, module, cls, got):
             if key == state["last"]:
                 return
             state["last"] = key
+            for c, (lo, hi) in filled(self).items():
+                old = charts.setdefault((state["beat"], c), [lo, hi, self._walk_where(), 0.0])
+                old[0], old[1], old[3] = min(old[0], lo), max(old[1], hi), old[3] + dt
             try:
                 faults = look(self, view)
             except Exception as e:      # the measure's fault, not the film's
@@ -412,6 +451,9 @@ def _walk(film, module, cls, got):
     s.setup()
     s.construct()
     got["seconds"] = round(renderer.time, 1)
+    for lo, hi, where, held_for in charts.values():
+        if hi < 0.5 or hi - max(lo, 0) < 0.3:       # half the chart or more is never used
+            got["faults"].append(["low", f"{100 * max(lo, 0):.0f}-{100 * hi:.0f}% of the height", round(float(hi - lo), 2), where, round(held_for, 1)])
 
 
 def _child(job, to) -> None:
@@ -484,7 +526,7 @@ def sheet(film: str, scenes: list[dict], cols: int = 10) -> None:
 
 
 def report(names, kinds=None, limit=40) -> None:
-    order = {"crash": 0, "measure": 0.5, "empty": 1, "clash": 2, "under": 2.5, "over": 2.6, "cut": 3, "faint": 4, "struck": 5, "off": 5.5, "lost": 5.6, "still": 6}
+    order = {"crash": 0, "measure": 0.5, "empty": 1, "clash": 2, "under": 2.5, "over": 2.6, "cut": 3, "faint": 4, "struck": 5, "off": 5.5, "lost": 5.6, "low": 5.7, "still": 6}
     rows, n = [], {}
     for film in films(names):
         p = OUT / f"{film}.json"

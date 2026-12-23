@@ -184,7 +184,8 @@ class Compiler(WatchScene):
         order += [i for i in range(len(src)) if i not in keep and not src[i].strip()]
 
         def counter(k):
-            return label(rf"lines: \ {hist[k]} \ \ (accepted removals: {k})", font_size=21, color=HEAD).move_to(
+            left = hist[k] if k < len(hist) - 1 else s["lines"]      # the history counts the blank lines left over
+            return label(rf"lines: \ {left} \ \ (accepted removals: {k})", font_size=21, color=HEAD).move_to(
                 [-3.0, -2.95, 0])
         cnt = counter(0)
         checkpoints = [0, 8, 16, 24, 32, 40, 48, len(hist) - 1]
@@ -198,7 +199,7 @@ class Compiler(WatchScene):
             code.shift(LEFT * (code.get_right()[0] - 6.85))
         hi = SurroundingRectangle(code[next(k for k, ln in enumerate(shown) if "(v / 256)" in ln)], color=NO,
                                   buff=0.06, stroke_width=2)
-        stat = label(rf"{s['tests']} tests, \ {s['accepted']} accepted removals, \ {s['seconds']:.1f} s: \ "
+        stat = label(rf"{s['tests']} tests, \ {s['accepted']} accepted removals: \ "
                      rf"{s['lines_before']} lines $\to$ {s['lines']}", font_size=20, color=YES).next_to(
             code, DOWN, buff=0.4)
         expl = VGroup(
@@ -219,7 +220,7 @@ class Compiler(WatchScene):
             "Delta debugging, from Andreas Zeller and Ralf Hildebrandt in 2002, shrinks a failing input while the "
             "failure persists. <bookmark mark='a'/> Ours tries removing each statement or block, from the bottom up, "
             "and keeps a removal if the program still shows the disagreement. <bookmark mark='b'/> Seventy-five "
-            "tests, fifty-four accepted removals, under five seconds. <bookmark mark='c'/> Nine lines are left. "
+            "tests, fifty-four accepted removals, in seconds. <bookmark mark='c'/> Nine lines are left. "
             "<bookmark mark='d'/> f1 of minus seven returns minus seven. The second byte printed is minus seven over "
             "two hundred and fifty-six: zero for Pebble, minus one for the broken folder, so the byte is F F instead "
             "of zero zero. The bug, in one line."

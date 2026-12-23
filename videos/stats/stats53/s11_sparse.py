@@ -179,7 +179,7 @@ class SparseBayes(StatsScene):
                 B.Panel(B.pic("repeat"), r"the same pattern"),
                 B.Panel(B.pair(B.pic("target"), B.pic("sparse"), B.pic("shield_check"), h=2.2, w=3.0, buff=0.6), r"guessing: nearly free"),
                 B.Panel(B.pair(B.say_(r"0", "#4CD98A"), B.say_(r"or", "#4CD98A"), B.tower(), h=2.2, w=3.0, buff=0.6), r"error bars: honest at zero, or far away"),
-                B.Panel(B.pair(B.say_("?", "#B79CFF"), Line([-2, -0.6, 0], [2, 0.6, 0], color="#5AC8FA", stroke_width=14), h=2.6, w=3.6, buff=0.7), r"but not in between, where it matters"),
+                B.Panel(B.pair(B.pic("two_paths"), D.scales(), h=2.6, w=3.6, buff=0.7), r"but not in between, where it matters"),
                 B.Panel(B.pair(B.pic("lever"), B.pic("ruler"), B.say_("?", "#FF9F43"), h=2.2, w=3.0, buff=0.6), r"a repair helps, with conditions"),
             ])
         self.clear_scene()
