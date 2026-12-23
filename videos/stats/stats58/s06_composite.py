@@ -125,10 +125,6 @@ class Composite(LectureMixin, StatsScene):
         self.clear_scene()
 
     def price(self):
-        heading = label('Validity and the efficiency of this split test', font_size=30, color=WEALTHC).move_to([0, 3.35, 0])
-        if heading.width > 12.5:
-            heading.width = 12.5
-        self.add(heading)
         board_section(self, [
             ("two_docs barrier", r"half the data, \ and a higher bar"),
             ("bars_two", r"where Wilks works, \ it has less power"),
@@ -168,10 +164,6 @@ class Composite(LectureMixin, StatsScene):
             colors=[(1, WEALTHC), (3, CSC)])
 
     def ripr(self):
-        heading = label('Projection conditions imply fairness', font_size=30, color=WEALTHC).move_to([0, 3.35, 0])
-        if heading.width > 12.5:
-            heading.width = 12.5
-        self.add(heading)
         board_section(self, [
             ("target drop", r"project $q$ onto the null family"),
             (r"$E_P[q/p]\leq1$", r"the slope at the closest point says this"),

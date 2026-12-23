@@ -3,6 +3,7 @@ from __future__ import annotations
 import math
 
 from explainer.ai.viz import grow_type
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs57.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, load
 
@@ -180,11 +181,13 @@ class Pac(WatchScene):
             " hundred and ninety-nine examples suffice, whichever consistent hypothesis is returned. The "
             "class size enters only through its logarithm."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(g), FadeIn(xl))
+            sift = picture("crowd_dots sieve")
+            sift.scale(min(1, 0.9 * g.width / sift.width)).move_to(g)
+            self.play(FadeIn(head), FadeIn(sift))
             vo.wait_until("a")
             self.play(Write(col[0][0]), FadeIn(col[0][1]))
             vo.wait_until("b")
-            self.play(TransformMatchingTex(rows[0].copy(), rows[1]), FadeIn(col[1][1]))
+            self.play(TransformMatchingTex(rows[0].copy(), rows[1]), FadeIn(col[1][1]), FadeOut(sift), FadeIn(g), FadeIn(xl))
             self.play(Create(curve), FadeIn(yl))
             vo.wait_until("c")
             self.play(TransformMatchingTex(rows[1].copy(), rows[2]), FadeIn(col[2][1]), Create(dl), FadeIn(dlab))

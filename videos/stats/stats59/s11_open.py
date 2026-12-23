@@ -62,10 +62,6 @@ class OpenProblems(LectureMixin, StatsScene):
         self.clear_scene()
 
     def op_hard(self):
-        heading = label('A specified statistical-computational gap', font_size=30, color=PROPC).move_to([0, 3.35, 0])
-        if heading.width > 12.5:
-            heading.width = 12.5
-        self.add(heading)
         board_section(self, [
             ("maze", r"the hard phase"),
             ("lock robot_head", r"the answer is in the data, \ and AMP fails"),
@@ -80,10 +76,6 @@ class OpenProblems(LectureMixin, StatsScene):
             'standard complexity assumption, is open.'))
 
     def op_design(self):
-        heading = label('Which design structure remains untreated?', font_size=30, color=PROPC).move_to([0, 3.35, 0])
-        if heading.width > 12.5:
-            heading.width = 12.5
-        self.add(heading)
         board_section(self, [
             ("matrix world", r"designs as they come in life"),
             ("seal bell", r"independent entries, \ correlated Gaussians: \ done"),
@@ -99,10 +91,6 @@ class OpenProblems(LectureMixin, StatsScene):
             'unsolved would ignore substantial theory.'))
 
     def op_features(self):
-        heading = label('Learning features beyond a frozen layer', font_size=30, color=PROPC).move_to([0, 3.35, 0])
-        if heading.width > 12.5:
-            heading.width = 12.5
-        self.add(heading)
         board_section(self, [
             ("neural_net magnifier", r"how do networks learn features?"),
             ("lock neural_net", r"known: \ the lazy case, \ where they never move"),
@@ -137,10 +125,6 @@ class OpenProblems(LectureMixin, StatsScene):
             colors=[(3, CLASSC)])
 
     def op_uncertainty(self):
-        heading = label('Inference targets and existing theory', font_size=30, color=PROPC).move_to([0, 3.35, 0])
-        if heading.width > 12.5:
-            heading.width = 12.5
-        self.add(heading)
         board_section(self, [
             ("intervals ?", r"how sure can we be?"),
             ("target /= intervals", r"an exact limit is not an error bar"),

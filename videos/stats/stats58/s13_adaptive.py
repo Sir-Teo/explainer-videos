@@ -27,10 +27,6 @@ class Adaptive(LectureMixin, StatsScene):
         self.answer()
 
     def bias(self):
-        heading = label('Selection bias in adaptive sampling', font_size=30, color=WEALTHC).move_to([0, 3.35, 0])
-        if heading.width > 12.5:
-            heading.width = 12.5
-        self.add(heading)
         board_section(self, [
             ("dip ruler", r"an arm's own average can sit too low"),
             ("rain hourglass", r"a bad start is sampled less, \ so it stays"),
@@ -106,10 +102,6 @@ class Adaptive(LectureMixin, StatsScene):
         self.clear_scene()
 
     def clt_fails(self):
-        heading = label('A counterexample for batched bandits', font_size=30, color=WEALTHC).move_to([0, 3.35, 0])
-        if heading.width > 12.5:
-            heading.width = 12.5
-        self.add(heading)
         board_section(self, [
             ("bell /= two_humps", r"with equal arms, \ the statistic need not be normal"),
             ("scales dice", r"the shares never settle"),

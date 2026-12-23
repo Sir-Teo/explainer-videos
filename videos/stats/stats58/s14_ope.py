@@ -67,10 +67,6 @@ class OffPolicy(LectureMixin, StatsScene):
             colors=[(0, WEALTHC)])
 
     def dr(self):
-        heading = label('Predictable outcome models and augmentation', font_size=30, color=WEALTHC).move_to([0, 3.35, 0])
-        if heading.width > 12.5:
-            heading.width = 12.5
-        self.add(heading)
         board_section(self, [
             ("crystal", r"predict each action's value"),
             ("crystal + weights", r"then correct with the weighted misses"),

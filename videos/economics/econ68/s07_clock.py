@@ -17,7 +17,9 @@ def rd_panel(R: dict, lo: float, hi: float, ymax: float, title: str, color) -> V
     lx = np.linspace(at - 2, at - 1e-3, 30)
     rx = np.linspace(at, at + 2, 30)
     fl = path(ax, lx, np.exp(np.polyval(R["left"], lx - at)), color, 3.0, smooth=False)
-    fr = path(ax, rx, np.exp(np.polyval(R["right"], rx - at)), color, 3.0, smooth=False)
+    ry = np.exp(np.polyval(R["right"], rx - at))
+    inside = ry <= ymax                     # the line is fitted by the cutoff; far from it, it leaves the chart
+    fr = path(ax, rx[inside], ry[inside], color, 3.0, smooth=False)
     cut = vline(ax, at, 0, ymax, TOLL, 2.0)
     head = label(title, font_size=17, color=color).next_to(ax.ax, UP, buff=0.12)
     g = VGroup(ax, pts, fl, fr, cut, head)

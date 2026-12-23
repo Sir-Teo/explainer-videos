@@ -50,10 +50,6 @@ class CGMT(LectureMixin, StatsScene):
             colors=[(1, AMPC)])
 
     def convex(self):
-        heading = label('Convexity, localization and a minimizer gap', font_size=30, color=PROPC).move_to([0, 3.35, 0])
-        if heading.width > 12.5:
-            heading.width = 12.5
-        self.add(heading)
         board_section(self, [
             ("barrier wave", r"Gordon gives one side: \ a lower bound"),
             ("contour", r"convexity gives the other side"),
@@ -151,10 +147,6 @@ class CGMT(LectureMixin, StatsScene):
             'rigorously covered cases.'))
 
     def ridge_cgmt(self):
-        heading = label('Normalize the ridge penalty consistently', font_size=30, color=PROPC).move_to([0, 3.35, 0])
-        if heading.width > 12.5:
-            heading.width = 12.5
-        self.add(heading)
         board_section(self, [
             ("weights matrix", r"ridge adds its penalty"),
             ("matrix > 2", r"the whole problem falls to two numbers"),

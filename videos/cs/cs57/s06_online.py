@@ -3,6 +3,7 @@ from __future__ import annotations
 import math
 
 from explainer.ai.viz import grow_type
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs57.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, grid_table, load, mono
 
@@ -431,7 +432,9 @@ class Online(WatchScene):
             "T. <bookmark mark='e'/> With N experts the same idea gives Hedge's own root of T log N over two: its "
             "constant cannot be improved."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(g), FadeIn(ill))
+            toss = picture("coin > person vs person")
+            toss.scale(min(1, 0.95 * g.width / toss.width)).move_to(g)
+            self.play(FadeIn(head), FadeIn(toss))
             vo.wait_until("a")
             self.play(Write(col[0][0]), FadeIn(col[0][1]))
             vo.wait_until("b")
@@ -439,6 +442,7 @@ class Online(WatchScene):
             vo.wait_until("c")
             self.play(Write(col[2][0]), FadeIn(col[2][1]))
             vo.wait_until("d")
+            self.play(FadeOut(toss), FadeIn(g), FadeIn(ill), run_time=0.7)
             self.play(LaggedStart(*[Create(wk) for wk in walks], lag_ratio=0.15), run_time=3)
             self.play(Create(env), FadeIn(envl))
             self.play(Write(col[3][0]), FadeIn(col[3][1]))

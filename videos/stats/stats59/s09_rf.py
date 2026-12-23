@@ -83,10 +83,6 @@ class RandomFeatures(LectureMixin, StatsScene):
         self.clear_scene()
 
     def theory(self):
-        heading = label('Gaussian equivalence for limiting risk', font_size=30, color=PROPC).move_to([0, 3.35, 0])
-        if heading.width > 12.5:
-            heading.width = 12.5
-        self.add(heading)
         board_section(self, [
             ("matrix_puzzle ruler", r"the exact test error, \ 2022"),
             ("logistic = bell", r"bent features act like straight ones plus noise"),

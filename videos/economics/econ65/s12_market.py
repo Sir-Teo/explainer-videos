@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+
 from videos.economics.econ65.common import *  # noqa: F403
 
 
@@ -72,12 +75,12 @@ class Market(VoiceoverScene):
             "layer of older and open models, priced near cost. These are invented numbers. The point is the race "
             "between two growth rates, which the industry's next few years will measure."
         ) as vo:
-            self.play(FadeIn(axl), FadeIn(axr), FadeIn(tag))
             vo.wait_until("a")
-            self.play(Write(eq))
-            vo.wait_until("b")
+            B.meanwhile(self, vo, "b", picture("factory*3 << wallet ?"), r"how many firms can one market pay for?", also=(Write(eq),))
+            self.play(FadeIn(axl), FadeIn(tag), run_time=0.7)
             self.play(Create(ml), Create(cl), FadeIn(key), run_time=1.8)
             vo.wait_until("c")
+            self.play(FadeIn(axr), run_time=0.6)
             self.play(LaggedStart(*[GrowFromEdge(b, DOWN) for b in nb], lag_ratio=0.12), run_time=2.0)
         self.clear_scene()
 

@@ -30,10 +30,6 @@ class Bandits(LectureMixin, StatsScene):
                         answers_narration="Any dependence. And below zero.")
 
     def thompson(self):
-        heading = label('Posterior probability matching', font_size=30, color=WEALTHC).move_to([0, 3.35, 0])
-        if heading.width > 12.5:
-            heading.width = 12.5
-        self.add(heading)
         board_section(self, [
             ("pill_bottle vs vial", r"two treatments, \ patients one at a time"),
             ("dice weights", r"treat by the chance that each is best"),
@@ -146,10 +142,6 @@ class Bandits(LectureMixin, StatsScene):
             colors=[(0, FIXEDC), (1, BANDITC)])
 
     def policy_choice(self):
-        heading = label('Allocation for final policy choice', font_size=30, color=WEALTHC).move_to([0, 3.35, 0])
-        if heading.width > 12.5:
-            heading.width = 12.5
-        self.add(heading)
         board_section(self, [
             ("two_paths target", r"choose a policy after the trial"),
             ("piggy ? target", r"earning now is not the same as choosing well"),

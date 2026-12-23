@@ -51,10 +51,6 @@ class AMP(LectureMixin, StatsScene):
             colors=[(3, AMPC)])
 
     def onsager(self):
-        heading = label('The reaction term cancels leading feedback', font_size=30, color=PROPC).move_to([0, 3.35, 0])
-        if heading.width > 12.5:
-            heading.width = 12.5
-        self.add(heading)
         board_section(self, [
             ("threads", r"without it, \ each step's errors tangle"),
             ("snip threads", r"the extra term cuts the link with the past"),
@@ -211,10 +207,6 @@ class AMP(LectureMixin, StatsScene):
         self.clear_scene()
 
     def proof(self):
-        heading = label('Empirical limits, not exact finite Gaussian errors', font_size=30, color=PROPC).move_to([0, 3.35, 0])
-        if heading.width > 12.5:
-            heading.width = 12.5
-        self.add(heading)
         board_section(self, [
             ("matrix magnifier", r"condition on what the steps have used"),
             ("threads snip", r"the correction removes the feedback"),

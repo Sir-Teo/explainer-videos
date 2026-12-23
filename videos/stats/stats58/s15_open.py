@@ -64,10 +64,6 @@ class OpenProblems(LectureMixin, StatsScene):
         self.clear_scene()
 
     def op_power(self):
-        heading = label('A specified efficiency question', font_size=30, color=WEALTHC).move_to([0, 3.35, 0])
-        if heading.width > 12.5:
-            heading.width = 12.5
-        self.add(heading)
         board_section(self, [
             ("cloud magnifier", r"power against broad, \ composite nulls"),
             ("seal shield_check", r"simple nulls: \ optimal growth is known"),
@@ -84,10 +80,6 @@ class OpenProblems(LectureMixin, StatsScene):
             'entire efficiency theory is missing.'))
 
     def op_asymptotic(self):
-        heading = label('Finite-sample accuracy of asymptotic inference', font_size=30, color=WEALTHC).move_to([0, 3.35, 0])
-        if heading.width > 12.5:
-            heading.width = 12.5
-        self.add(heading)
         board_section(self, [
             (r"$\infty$ > hourglass", r"how good are large-sample sequences early on?"),
             ("seal book", r"the definitions and the constructions exist"),
@@ -104,10 +96,6 @@ class OpenProblems(LectureMixin, StatsScene):
             'theory are not simply absent.'))
 
     def op_design(self):
-        heading = label('A stated mixture of design objectives', font_size=30, color=WEALTHC).move_to([0, 3.35, 0])
-        if heading.width > 12.5:
-            heading.width = 12.5
-        self.add(heading)
         board_section(self, [
             ("target*3", r"one design, \ several goals"),
             ("heart two_paths intervals", r"welfare, \ choice, \ inference"),
@@ -122,10 +110,6 @@ class OpenProblems(LectureMixin, StatsScene):
             'platforms, are open.'))
 
     def op_regulation(self):
-        heading = label('Reporting and regulatory standards', font_size=30, color=WEALTHC).move_to([0, 3.35, 0])
-        if heading.width > 12.5:
-            heading.width = 12.5
-        self.add(heading)
         board_section(self, [
             ("book > capitol", r"from theory to regulation"),
             ("calendar seal", r"group-sequential plans are filed in advance"),
@@ -140,10 +124,6 @@ class OpenProblems(LectureMixin, StatsScene):
             'for reporting e-values, are open and practical.'))
 
     def op_delays(self):
-        heading = label('Delays, interference and changing targets', font_size=30, color=WEALTHC).move_to([0, 3.35, 0])
-        if heading.width > 12.5:
-            heading.width = 12.5
-        self.add(heading)
         board_section(self, [
             ("clock hubs swap", r"delays, \ interference, \ drift"),
             ("parcel hourglass", r"a sale can arrive long after the ad"),

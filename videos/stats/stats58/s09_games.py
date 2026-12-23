@@ -141,10 +141,6 @@ class Games(LectureMixin, StatsScene):
             colors=[(2, WEALTHC), (3, CSC)])
 
     def evidence(self):
-        heading = label('Evidence depends on conditional fairness', font_size=30, color=WEALTHC).move_to([0, 3.35, 0])
-        if heading.width > 12.5:
-            heading.width = 12.5
-        self.add(heading)
         board_section(self, [
             ("coin scales", r"an $e$-value is what a test bet pays"),
             ("stop_sign ? calendar", r"no fixed sample size, \ but the null's assumptions stay"),

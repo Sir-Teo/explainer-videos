@@ -76,10 +76,10 @@ class Hook(VoiceoverScene):
             axr.ax.c2p(k, 0), DOWN, buff=0.25) for k, c in enumerate(order)])
         kline = seg(axr, -0.6, K["keynes_hours"], len(order) - 0.4, K["keynes_hours"], E.ACCENT, 2.4, dashed=True)
         klab = label(rf"Keynes: \ 15 hours a week $\approx$ {K['keynes_hours']} a year", font_size=15,
-                     color=E.ACCENT).next_to(axr.ax.c2p(2.5, K["keynes_hours"]), DOWN, buff=0.12)
+                     color=E.ACCENT).next_to(axr.ax.c2p(2.5, K["keynes_hours"]), UP, buff=0.1)
         klab.add_background_rectangle(color=BACKGROUND, opacity=0.85, buff=0.05)
         key = legend_rows([(GREY_C, f"{H['USA']['first_year']}"), (WORK, f"{H['USA']['last_year']}")],
-                          font_size=14).next_to(axr.ax.c2p(len(order) - 0.4, 2600), DL, buff=0.1)
+                          font_size=14).arrange(RIGHT, buff=0.35).next_to(axr.ax, UP, buff=0.1).align_to(axr.ax, RIGHT)
         tag = data_tag(r"Maddison Project Database 2023; \ Penn World Table 11.0 (avh)", corner=DL, font_size=12)
         lo, hi = K["ratio_min"], K["ratio_max"]
         low = H[K["lowest"]]

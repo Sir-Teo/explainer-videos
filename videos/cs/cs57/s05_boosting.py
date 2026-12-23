@@ -489,12 +489,13 @@ class Boosting(WatchScene):
             "memorizes the mistakes. <bookmark mark='d'/> The remedies are to stop early or shrink each "
             "vote; Jerome Friedman's gradient boosting of 2001 extended the idea to any loss. AdaBoost won "
             "Freund and Schapire the Gödel Prize in 2003."     ) as vo:
-            self.play(FadeIn(head), Create(ring.frame), Create(ring.circle), FadeIn(dots), FadeIn(g))
+            self.play(FadeIn(head), Create(ring.frame), Create(ring.circle), FadeIn(dots))
             vo.wait_until("a")
             self.play(Create(rings), FadeIn(rl))
             vo.wait_until("b")
             self.play(Transform(dots, heavy), FadeIn(side[0]), run_time=1.5)
             vo.wait_until("c")
+            self.play(FadeIn(g), run_time=0.6)
             self.play(Create(c_tr), FadeIn(ltr), Create(c_te), FadeIn(lte), run_time=2)
             self.play(FadeIn(side[1]))
             vo.wait_until("d")

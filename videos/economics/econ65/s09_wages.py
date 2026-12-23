@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+
 from videos.economics.econ65.common import *  # noqa: F403
 
 ORDER = ("business as usual", "every task in 20 years", "every task in 5 years")
@@ -82,11 +85,13 @@ class Wages(VoiceoverScene):
             f"{bau['Y'][-1] / bau['Y'][0]:.1f}-fold under business as usual. A far richer economy, in which work "
             "earns almost none of the income."
         ) as vo:
-            self.play(FadeIn(axl), FadeIn(axr), FadeIn(floor), FadeIn(flab), FadeIn(tag), FadeIn(key))
+            B.meanwhile(self, vo, "a", picture("robot_head > person ?"), r"machines take on more tasks: \ what happens to pay?")
+            self.play(FadeIn(axl), FadeIn(floor), FadeIn(flab), FadeIn(tag), FadeIn(key), run_time=0.7)
             for mk, k in zip("abc", ORDER):
                 vo.wait_until(mk)
                 self.play(Create(wl[k]), Indicate(key[ORDER.index(k)], scale_factor=1.05), run_time=1.8)
             vo.wait_until("d")
+            self.play(FadeIn(axr), run_time=0.6)
             self.play(*[Create(sl[k]) for k in ORDER], run_time=2.2)
         self.clear_scene()
 

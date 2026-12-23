@@ -138,10 +138,6 @@ class Replica(LectureMixin, StatsScene):
         self.clear_scene()
 
     def hard(self):
-        heading = label('An algorithmic fixed point can be suboptimal', font_size=30, color=PROPC).move_to([0, 3.35, 0])
-        if heading.width > 12.5:
-            heading.width = 12.5
-        self.add(heading)
         board_section(self, [
             ("trophy ruler", r"the best error of any method"),
             ("maze stop_sign", r"the answer is there, \ and AMP misses it"),
@@ -156,10 +152,6 @@ class Replica(LectureMixin, StatsScene):
             "and other restricted models of computation; a proof is open, and it is chapter ten's first problem."))
 
     def proofs(self):
-        heading = label('Rigorous replica formulas under model assumptions', font_size=30, color=PROPC).move_to([0, 3.35, 0])
-        if heading.width > 12.5:
-            heading.width = 12.5
-        self.add(heading)
         board_section(self, [
             ("crystal hourglass", r"predictions first, \ proofs decades later"),
             ("seal star", r"2019: \ the replica formula, \ proved"),

@@ -134,10 +134,6 @@ class GroupSequential(LectureMixin, StatsScene):
         self.clear_scene()
 
     def bias_why(self):
-        heading = label('Stopping selects estimates', font_size=30, color=WEALTHC).move_to([0, 3.35, 0])
-        if heading.width > 12.5:
-            heading.width = 12.5
-        self.add(heading)
         board_section(self, [
             ("stop_sign sieve", r"stopping selects on the estimates"),
             ("growth_line trophy", r"stopped early on a good run: \ selected high"),

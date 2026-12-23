@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from explainer.industry import draw as D
 from explainer import storyboard as B
+from explainer.boards import picture
 
 from videos.economics.econ64.common import *  # noqa: F403
 
@@ -46,51 +47,52 @@ class Fairness(VoiceoverScene):
 
     def island(self):
         F = load("fairness")
-        A, B = F["A"], F["B"]
+        A, Bg = F["A"], F["B"]
         mids = (np.arange(10) + 0.5) / 10
         axc = plane([0, 1], [0, 1], center=LEFT * 3.6 + DOWN * 0.3, x_length=4.4, y_length=4.4,
                     xticks=[0, 0.5, 1], yticks=[0, 0.5, 1], xlabel=r"score", ylabel=r"share who fail to appear",
                     xfmt=lambda v: f"{v:.1f}", yfmt=lambda v: f"{v:.1f}", font_size=13)
         diag = seg(axc, 0, 0, 1, 1, GREY_C, 1.5, dashed=True)
         ca = VGroup(*[dot(axc, m - 0.012, v, GROUPA, 0.06) for m, v in zip(mids, A["calibration"]) if v is not None])
-        cb = VGroup(*[dot(axc, m + 0.012, v, GROUPB, 0.06) for m, v in zip(mids, B["calibration"]) if v is not None])
+        cb = VGroup(*[dot(axc, m + 0.012, v, GROUPB, 0.06) for m, v in zip(mids, Bg["calibration"]) if v is not None])
         axe = plane([-0.6, 1.6], [0, 0.6], center=RIGHT * 1.2 + DOWN * 0.3, x_length=4.2, y_length=4.4, xticks=[],
                     yticks=[0, 0.2, 0.4, 0.6], ylabel=r"error rate", yfmt=lambda v: rf"{100 * v:.0f}\%",
                     font_size=13)
-        eb = VGroup(bars(axe, [-0.17, 0.17], [A["fpr"], B["fpr"]], [GROUPA, GROUPB], width=0.3),
-                    bars(axe, [0.83, 1.17], [A["fnr"], B["fnr"]], [GROUPA, GROUPB], width=0.3))
+        eb = VGroup(bars(axe, [-0.17, 0.17], [A["fpr"], Bg["fpr"]], [GROUPA, GROUPB], width=0.3),
+                    bars(axe, [0.83, 1.17], [A["fnr"], Bg["fnr"]], [GROUPA, GROUPB], width=0.3))
         el = VGroup(label(r"wrongly detained \\ (of those who \\ would come back)", font_size=13, color=GREY_A).next_to(
             axe.ax.c2p(0, 0), DOWN, buff=0.12),
             label(r"wrongly released \\ (of those who \\ would not)", font_size=13, color=GREY_A).next_to(
                 axe.ax.c2p(1, 0), DOWN, buff=0.12))
         side = VGroup(
             label(rf"group A: \ {100 * A['base']:.0f}\% would fail", font_size=18, color=GROUPA),
-            label(rf"group B: \ {100 * B['base']:.0f}\% would fail", font_size=18, color=GROUPB),
+            label(rf"group B: \ {100 * Bg['base']:.0f}\% would fail", font_size=18, color=GROUPB),
             flush(rf"detain if the score \\ is above {F['threshold']:.1f}", font_size=18, color=WHITE),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.35)
         tag = island_tag(r"the Island: \ the score is each person's true risk; \ agora.learn.fairness", corner=DL,
                          font_size=12)
         with self.voiceover(
             "The Island shows why with the best score possible: each defendant's true risk. <bookmark mark='a'/> "
-            f"Two groups: in A, {100 * A['base']:.0f} percent would fail to appear; in B, {100 * B['base']:.0f} "
+            f"Two groups: in A, {100 * A['base']:.0f} percent would fail to appear; in B, {100 * Bg['base']:.0f} "
             "percent, perhaps because B's neighbourhoods are policed more heavily, so its records are longer. "
             "Detain anyone whose score is above 0.3. <bookmark mark='b'/> The score is perfectly calibrated: at "
             "every level, the share who fail is the same in both groups. <bookmark mark='c'/> Now the errors. Of "
             f"those who would have come back, {100 * A['fpr']:.0f} percent of group A are detained, and "
-            f"{100 * B['fpr']:.0f} percent of group B. <bookmark mark='d'/> Of those who would not, "
-            f"{100 * A['fnr']:.0f} percent of A are released, and {100 * B['fnr']:.0f} percent of B. A perfectly "
+            f"{100 * Bg['fpr']:.0f} percent of group B. <bookmark mark='d'/> Of those who would not, "
+            f"{100 * A['fnr']:.0f} percent of A are released, and {100 * Bg['fnr']:.0f} percent of B. A perfectly "
             "accurate, perfectly calibrated score, and the errors still fall differently on the two groups."
         ) as vo:
-            self.play(FadeIn(axc), FadeIn(diag), FadeIn(axe), FadeIn(el), FadeIn(tag))
             vo.wait_until("a")
-            self.play(FadeIn(side))
-            vo.wait_until("b")
+            B.meanwhile(self, vo, "b", B.row(*[B.named(picture(f"p10/{round(10 * g_['base'])}"), t_, c_, 40) for g_, t_, c_ in (
+                (A, r"group A", GROUPA), (Bg, r"group B", GROUPB))], buff=1.2), r"who would fail to appear, \ out of ten")
+            self.play(FadeIn(axc), FadeIn(diag), FadeIn(side), FadeIn(tag), run_time=0.8)
             self.play(LaggedStart(*[FadeIn(d) for d in ca], lag_ratio=0.05),
                       LaggedStart(*[FadeIn(d) for d in cb], lag_ratio=0.05), run_time=1.5)
             vo.wait_until("c")
+            self.play(FadeIn(axe), FadeIn(el[0]), run_time=0.6)
             self.play(*[GrowFromEdge(b, DOWN) for b in eb[0]])
             vo.wait_until("d")
-            self.play(*[GrowFromEdge(b, DOWN) for b in eb[1]])
+            self.play(FadeIn(el[1]), *[GrowFromEdge(b, DOWN) for b in eb[1]])
         self.clear_scene()
 
     def identity(self):

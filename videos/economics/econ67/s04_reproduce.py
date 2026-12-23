@@ -81,7 +81,7 @@ class Reproduce(VoiceoverScene):
         rows = M["rows"]
         n = len(rows)
         ax = plane([0, n + 1], [-6.5, 1.0], center=UP * 0.75 + RIGHT * 0.5, x_length=9.8, y_length=3.6, xticks=[],
-                   yticks=[-6, -4, -2, 0], ylabel=r"growth above the threshold minus below, \ points",
+                   yticks=[-6, -4, -2, 0], ylabel=r"growth above minus below, \ points",
                    yfmt=lambda v: f"{v:.0f}".replace("-", "{-}"), font_size=14)
         zero = seg(ax, 0, 0, n + 1, 0, GREY_C, 1.5)
         pts = VGroup(*[Dot(ax.ax.c2p(k + 1, r_["gap"]), radius=0.06, color=THR_COL[r_["threshold"]])

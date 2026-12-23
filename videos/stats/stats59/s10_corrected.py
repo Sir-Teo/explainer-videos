@@ -62,10 +62,6 @@ class Corrected(LectureMixin, StatsScene):
             colors=[(0, PROPC), (2, PROPC)])
 
     def estimate_gamma(self):
-        heading = label('Feasible signal-strength estimation', font_size=30, color=PROPC).move_to([0, 3.35, 0])
-        if heading.width > 12.5:
-            heading.width = 12.5
-        self.add(heading)
         board_section(self, [
             ("key ?", r"the correction needs the signal's strength"),
             ("scatter separator", r"ProbeFrontier: \ when do subsamples separate?"),

@@ -165,12 +165,13 @@ class Tasks(VoiceoverScene):
             f"{100 * (w1 / w0 - 1):.0f} percent. Acemoglu and Restrepo's reading of American history is that, "
             "until the late nineteen-eighties, new tasks kept pace with automation; since then, they have not."
         ) as vo:
-            self.play(FadeIn(axl), FadeIn(axr), FadeIn(tag))
+            self.play(FadeIn(axl), FadeIn(tag))
             vo.wait_until("a")
             self.play(Create(ws), FadeIn(par), FadeIn(plab), FadeIn(kl[0]), run_time=2.0)
             vo.wait_until("b")
             self.play(Create(wl), FadeIn(kl[1]), run_time=1.6)
             vo.wait_until("c")
+            self.play(FadeIn(axr), run_time=0.6)
             self.play(Create(sa), FadeIn(la), run_time=1.6)
             vo.wait_until("d")
             self.play(Create(sb), FadeIn(lb), run_time=1.6)

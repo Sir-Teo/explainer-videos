@@ -90,10 +90,6 @@ class EBH(LectureMixin, StatsScene):
         self.clear_scene()
 
     def why_use(self):
-        heading = label('Stopped e-values and dependence', font_size=30, color=WEALTHC).move_to([0, 3.35, 0])
-        if heading.width > 12.5:
-            heading.width = 12.5
-        self.add(heading)
         board_section(self, [
             ("clock*3", r"each experiment stops on its own schedule"),
             ("wallet > sieve", r"stopped wealth is an $e$-value: \ feed it to e-BH"),
@@ -109,10 +105,6 @@ class EBH(LectureMixin, StatsScene):
             'derandomized knockoffs, built by averaging e-values from many knockoff draws.'))
 
     def closure(self):
-        heading = label('The e-closure principle', font_size=30, color=WEALTHC).move_to([0, 3.35, 0])
-        if heading.width > 12.5:
-            heading.width = 12.5
-        self.add(heading)
         board_section(self, [
             ("venn", r"an $e$-value for every intersection"),
             ("sieve results", r"reject the sets the intersections permit"),

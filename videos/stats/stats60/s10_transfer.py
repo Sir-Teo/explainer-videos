@@ -93,12 +93,13 @@ class Transfer(LectureMixin, StatsScene):
             f"hundred target points, worse than ignoring the source. <bookmark mark='d'/> Trans-Lasso's correction step "
             f"reduces the error in these repetitions: {say(b['transfer'][-1], 2)}, still better than the target alone at {say(b['target'][-1], 2)}."
         ) as vo:
-            self.play(FadeIn(A1), FadeIn(T1), FadeIn(A2), FadeIn(T2), FadeIn(simulated_tag(r"simulated, \ 40 repetitions; \ Monte Carlo errors recorded")))
+            self.play(FadeIn(A1), FadeIn(T1), FadeIn(simulated_tag(r"simulated, \ 40 repetitions; \ Monte Carlo errors recorded")))
             vo.wait_until("a")
             self.play(FadeIn(key[0]))
             vo.wait_until("b")
             self.play(*[Create(L1[k]) for k in ("target", "pooled", "transfer")], FadeIn(key[1]), run_time=2.0)
             vo.wait_until("c")
+            self.play(FadeIn(A2), FadeIn(T2), run_time=0.6)
             self.play(Create(L2["target"]), Create(L2["pooled"]), run_time=1.5)
             vo.wait_until("d")
             self.play(Create(L2["transfer"]), FadeIn(key[2]), run_time=1.5)

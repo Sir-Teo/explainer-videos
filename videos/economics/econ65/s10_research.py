@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from explainer.industry import draw as D
 from explainer import storyboard as B
+from explainer.boards import picture
 
 from videos.economics.econ65.common import *  # noqa: F403
 
@@ -115,11 +116,11 @@ class Research(VoiceoverScene):
             "shrinking shares of GDP. William Nordhaus found the pattern across American industries. Automation "
             "that leaves an essential task to people can make that task the economy's pace-setter."
         ) as vo:
-            self.play(FadeIn(axl), FadeIn(axr), FadeIn(head), FadeIn(tag))
-            vo.wait_until("a")
-            vo.wait_until("b")
+            B.meanwhile(self, vo, "b", picture("loaf + snip"), r"food and haircuts: \ only one gets automated")
+            self.play(FadeIn(axl), FadeIn(head), FadeIn(tag), run_time=0.7)
             self.play(Create(sl), run_time=2.0)
             vo.wait_until("c")
+            self.play(FadeIn(axr), run_time=0.6)
             self.play(Create(gl), FadeIn(slow), FadeIn(slab), run_time=2.0)
         self.clear_scene()
 
