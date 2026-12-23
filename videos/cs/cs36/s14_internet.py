@@ -36,11 +36,11 @@ class Internet(WatchScene):
                          widths=[3.6, 1.2, 1.2, 1.2, 1.2], row_h=0.36, font_size=17, mono_cols=())
         tab.to_edge(DOWN, buff=0.4).set_x(-2.4)
         lines = VGroup(
-            wrapped_label(r"routes by link state, \ costs by delay; \ forwarding by longest prefix; \ TTL, \ ICMP", 5.0, font_size=18,
+            wrapped_label(r"routes by link state, \ costs by delay; \ forwarding by longest prefix; \ TTL, \ ICMP", 4.5, font_size=18,
                   color=WHITE),
-            wrapped_label(r"Frankfurt to Tokyo goes east, \ via Singapore: \ 160 ms; \ London to Tokyo, \ 167", 5.0, font_size=18,
+            wrapped_label(r"Frankfurt to Tokyo goes east, \ via Singapore: \ 160 ms; \ London to Tokyo, \ 167", 4.5, font_size=18,
                   color=HEAD),
-            wrapped_label(r"every number is a sum of cable lengths over $2c/3$, \ plus microseconds of queueing", 5.0, font_size=18,
+            wrapped_label(r"every number is a sum of cable lengths over $2c/3$, \ plus microseconds of queueing", 4.5, font_size=18,
                   color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.14).next_to(tab, RIGHT, buff=0.5).align_to(tab, UP)
         with self.voiceover(

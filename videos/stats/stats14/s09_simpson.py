@@ -107,9 +107,9 @@ class Simpson(StatsScene):
         self.clear_scene()
 
     def mosaics(self):
-        B = museum.BERKELEY
-        men = [(v[0], v[1]) for v in B.values()]
-        wom = [(v[2], v[3]) for v in B.values()]
+        berkeley = museum.BERKELEY
+        men = [(v[0], v[1]) for v in berkeley.values()]
+        wom = [(v[2], v[3]) for v in berkeley.values()]
         m1 = mosaic(men, [-3.4, 0.3, 0], width=5.6, height=3.6, colors=(MEN, "#1B2733"), labels=list(DEPTS))
         m2 = mosaic(wom, [3.4, 0.3, 0], width=5.6, height=3.6, colors=(WOMEN, "#1B2733"), labels=list(DEPTS))
         h1 = label(r"men's applications", font_size=24, color=MEN).next_to(m1, UP, buff=0.2)

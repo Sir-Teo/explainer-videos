@@ -56,11 +56,11 @@ class Methods(VoiceoverScene):
     def _panels(self):
         M = load("mc")
         h = np.array(M["h"])
-        axy = plane([0, 16], [-0.6, 1.1], center=LEFT * 3.3 + DOWN * 0.5, x_length=5.6, y_length=4.4,
+        axy = plane([0, 16], [-0.6, 1.1], center=LEFT * 3.3 + DOWN * 0.3, x_length=5.6, y_length=4.4,
                     xticks=[0, 4, 8, 12, 16], yticks=[-0.5, 0, 0.5, 1.0], xlabel=r"quarters after the shock",
                     ylabel=r"output gap, \ \%", xfmt=lambda v: f"{v:.0f}", yfmt=lambda v: f"{v:+.1f}" if v else "0",
                     font_size=14)
-        axp = plane([0, 16], [-0.6, 1.1], center=RIGHT * 3.3 + DOWN * 0.5, x_length=5.6, y_length=4.4,
+        axp = plane([0, 16], [-0.6, 1.1], center=RIGHT * 3.3 + DOWN * 0.3, x_length=5.6, y_length=4.4,
                     xticks=[0, 4, 8, 12, 16], yticks=[-0.5, 0, 0.5, 1.0], xlabel=r"quarters after the shock",
                     ylabel=r"inflation, \ points", xfmt=lambda v: f"{v:.0f}",
                     yfmt=lambda v: f"{v:+.1f}" if v else "0", font_size=14)
@@ -161,7 +161,7 @@ class Methods(VoiceoverScene):
         P = M["peaks"]["hf_info"]
         foot = label(rf"output's trough: \ {P['y']['value']:+.2f}\% \ against the truth's "
                      rf"{M['peaks']['truth']['y']['value']:+.2f}\%; \ in the first quarter, \ "
-                     rf"{P['y_1']:+.2f}\%", font_size=20, color=METHOD["hf_info"]).to_edge(DOWN, buff=0.75)
+                     rf"{P['y_1']:+.2f}\%", font_size=20, color=METHOD["hf_info"]).to_edge(DOWN, buff=0.4)
         tag = published_tag(r"Nakamura and Steinsson, \ \emph{QJE} 133(3) (2018); \ the Island", corner=DR,
                             font_size=12)
         with self.voiceover(

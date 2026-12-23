@@ -11,7 +11,7 @@ def region_bar(parts, y, total=6.0, x0=-5.5, h=0.6):
         w = 11.0 * size / total
         r = Rectangle(width=w, height=h, stroke_color=BG, stroke_width=1.5, fill_color=color, fill_opacity=0.8)
         r.move_to([x + w / 2, y, 0])
-        g.add(VGroup(r, label(name, font_size=18, color=BG).move_to(r)))
+        g.add(VGroup(r, label(name, font_size=22, color=WHITE if color == GREY_D else BG).move_to(r)))
         x += w
     return g
 

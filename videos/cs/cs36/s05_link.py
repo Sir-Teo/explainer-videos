@@ -104,9 +104,9 @@ class Link(WatchScene):
                 ["4B/5B", "100 Mb/s Ethernet", "4 bits in 5", "80\\%"],
                 ["8b/10b", "1 Gb/s Ethernet, \\ USB 3", "8 bits in 10", "80\\%"],
                 ["64b/66b", "10--400 Gb/s Ethernet", "64 bits in 66", "97\\%"]]
-        tab = grid_table([r"line code", r"used in", r"rule", r"efficiency"], rows, widths=[1.8, 3.0, 2.4, 1.6], row_h=0.42,
-                         font_size=17, mono_cols=())
-        tab.move_to([3.4, 0.9, 0])
+        tab = grid_table([r"line code", r"used in", r"rule", r"efficiency"], rows, widths=[2.4, 4.4, 3.4, 2.2], row_h=0.62,
+                         font_size=26, mono_cols=())
+        tab.move_to([0, 0.7, 0])
         for r in range(1, 5):
             tab.cells[r][3].set_color(YES)
         lines = VGroup(
@@ -131,6 +131,7 @@ class Link(WatchScene):
             vo.wait_until("b")
             self.play(Create(man), FadeIn(ml))
             vo.wait_until("c")
+            self.play(FadeOut(bl), FadeOut(nrz), FadeOut(nl), FadeOut(man), FadeOut(ml), run_time=0.4)
             self.play(FadeIn(tab), FadeIn(lines[1]))
         self.wait(0.3)
         self.clear_scene()

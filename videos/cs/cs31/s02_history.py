@@ -88,8 +88,8 @@ class History(WatchScene):
         flat = DashedLine(ax.c2p(0, S), ax.c2p(60, S), color=GREY_B, stroke_width=1.5)
         slope = DashedLine(ax.c2p((S + Z) / S, S), ax.c2p(60, 60 * S - Z), color=NO, stroke_width=2)
         knee = Dot(ax.c2p(h["nstar"], S), color=HEAD, radius=0.07)
-        kl = label(rf"$N^* = (S + Z)/S = {h['nstar']:.0f}$", font_size=19, color=HEAD).next_to(knee, DOWN + RIGHT,
-                                                                                               buff=0.12)
+        kl = label(rf"$N^* = (S + Z)/S = {h['nstar']:.0f}$", font_size=22, color=HEAD).next_to(knee, UP + LEFT,
+                                                                                               buff=0.15)
         notes = VGroup(
             label(rf"each user: \ think $Z = {Z:.0f}$ s, \\ then ask for $S = {S}$ s of processor", font_size=20,
                   color=WHITE),

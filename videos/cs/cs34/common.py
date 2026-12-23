@@ -60,6 +60,8 @@ def layout_bar(parts, width: float = 12.0, h: float = 0.7, font: int = 17):
         r = Rectangle(width=w * s, height=h, stroke_color=c, stroke_width=1.5, fill_color=c, fill_opacity=0.25)
         r.move_to([x + w * s / 2, 0, 0])
         t = label(name, font_size=font, color=WHITE)
+        if t.width > 1.8 * (w * s - 0.08):       # too narrow to hold its name at a size anyone can read
+            t.set_opacity(0)
         if t.width > w * s - 0.08:
             t.width = max(0.2, w * s - 0.08)
         t.move_to(r)

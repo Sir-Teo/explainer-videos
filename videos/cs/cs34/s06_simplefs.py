@@ -24,7 +24,7 @@ class SimpleFS(WatchScene):
                  (r"inode table", sb["nitable"], META), (r"journal", sb["jlen"], JRN), (r"data", sb["ndata"], FILEC)]
         bar = layout_bar(parts, width=12.4, h=0.8, font=16).move_to(UP * 1.6)
         counts = VGroup(*[label(rf"{num(b)}", font_size=15, color=GREY_B).next_to(seg, DOWN, buff=0.08)
-                          for seg, (_, b, _) in zip(bar, parts)])
+                          for seg, (_, b, _) in zip(bar, parts) if seg.width > 0.4])
         rows = VGroup(
             label(rf"\textbf{{superblock}} \ (block 0): \ where everything else is; \ read first, \ at mount",
                   font_size=20, color=GREY_A),

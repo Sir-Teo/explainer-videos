@@ -132,7 +132,8 @@ class PebbleOS(WatchScene):
         bt = label(rf"{tot:.0f} instructions a byte", font_size=21, color=WHITE).next_to(bar, RIGHT, buff=0.25)
         r8 = Rectangle(width=p["row8_per_byte"] * sc, height=0.7, stroke_width=0, fill_color=GREY_B,
                        fill_opacity=0.7).move_to([-5.9 + p["row8_per_byte"] * sc / 2, 0.3, 0])
-        r8l = label(rf"row 8, \ bare metal: \ {p['row8_per_byte']:.1f}", font_size=18, color=BG).move_to(r8)
+        r8l = label(rf"row 8, \ bare metal: \ {p['row8_per_byte']:.1f}", font_size=22, color=WHITE).next_to(r8, RIGHT, buff=0.25)
+        r8.wide_shot = r8l.wide_shot = bar.wide_shot = True
         e = p["errors"]
         notes = VGroup(
             label(r"the kernel's 23 a byte: \ copying bytes one at a time, \ tape to tok, \ tok to pipe, \ pipe to "

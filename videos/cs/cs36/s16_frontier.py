@@ -100,11 +100,11 @@ class Frontier(WatchScene):
                  reveal="Yes. Three networks can chase each other indefinitely.")
         f = load("frontier")
         head = label(r"Policies that never settle", font_size=36).to_edge(UP, buff=0.3)
-        pos = {0: [-3.6, -1.5, 0], 1: [-3.6, 1.4, 0], 2: [-1.2, -0.2, 0], 3: [-6.0, -0.2, 0]}
+        pos = {0: [-3.6, -0.4, 0], 1: [-3.6, 2.2, 0], 2: [-1.2, 0.8, 0], 3: [-6.0, 0.8, 0]}
         g = graph(pos, [(0, 1), (0, 2), (0, 3), (1, 2), (2, 3), (3, 1)], node_color=HEAD, r=0.32)
         prefs = VGroup(*[label(t, font_size=18, color=GREY_A) for t in (
             r"1 prefers \ 1 2 0 \ over \ 1 0", r"2 prefers \ 2 3 0 \ over \ 2 0", r"3 prefers \ 3 1 0 \ over \ 3 0")])
-        prefs.arrange(DOWN, aligned_edge=LEFT, buff=0.1).next_to(g, DOWN, buff=0.4)
+        prefs.arrange(DOWN, aligned_edge=LEFT, buff=0.1).next_to(g, DOWN, buff=0.25)
         hist = f["bad"]
         rows = []
         for k, h in enumerate(hist[:7]):

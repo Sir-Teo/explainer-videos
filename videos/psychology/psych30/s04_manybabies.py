@@ -50,9 +50,9 @@ class ManyBabies(VoiceoverScene):
         d = load("manybabies")
         head = heading(r"Every laboratory and age group at once")
         k = int(d["k"])
-        A = axes([-1.6, 2.2], [0, k + 4], x_length=6.0, y_length=5.2, xticks=[-1, 0, 1, 2], yticks=None,
+        A = axes([-1.6, 2.2], [0, k + 4], x_length=6.0, y_length=4.9, xticks=[-1, 0, 1, 2], yticks=None,
                  xfmt=lambda v: f"{v:g}", xlabel=r"Cohen's $d$: \ infant-directed over adult-directed",
-                 center=[-3.0, -0.4, 0], font_size=15)
+                 center=[-3.0, -0.1, 0], font_size=15)
         zero = DashedLine(A.ax.c2p(0, 0), A.ax.c2p(0, k + 4), color=GREY_B, stroke_width=2)
         lines = VGroup()
         for i, (y, se, m) in enumerate(zip(d["y"], d["se"], d["method_sorted"])):

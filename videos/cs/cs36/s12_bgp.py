@@ -22,13 +22,13 @@ class Bgp(WatchScene):
         head = label(r"Paths, \ and business", font_size=36).to_edge(UP, buff=0.3)
         tiers = VGroup()
         rng = random.Random(2)
-        rows = [(5, YES, r"tier 1: \ a clique of peers"), (10, HEAD, r"tier 2: \ buy transit, \ peer"),
-                (18, DATA, r"stubs: \ customers")]
+        rows = [(5, YES, r"tier 1: \\ a clique of peers"), (10, HEAD, r"tier 2: \\ buy transit, \ peer"),
+                (18, DATA, r"stubs: \\ customers")]
         dots = []
         for k, (n, c, t) in enumerate(rows):
-            row = VGroup(*[Dot(radius=0.09, color=c) for _ in range(n)]).arrange(RIGHT, buff=0.35 - k * 0.08)
-            row.move_to([-2.8, 1.8 - k * 1.3, 0])
-            lab = label(t, font_size=17, color=c).next_to(row, LEFT, buff=0.3)
+            row = VGroup(*[Dot(radius=0.09, color=c) for _ in range(n)]).arrange(RIGHT, buff=(0.5, 0.2, 0.06)[k])
+            row.move_to([-1.95, 1.8 - k * 1.5, 0])
+            lab = label(t, font_size=21, color=c).move_to([-5.55, row.get_y(), 0])
             tiers.add(VGroup(row, lab))
             dots.append(row)
         links = VGroup()

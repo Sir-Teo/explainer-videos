@@ -55,7 +55,7 @@ class Dials(VoiceoverScene):
         ) as vo:
             B.storyboard(self, vo, "abc", [
                 B.Panel(B.pair(B.pic("gauge_face"), B.pic("repeat"), h=2.6, w=3.6, buff=0.7), r"some numbers kept coming back"),
-                B.Panel(B.row(*[VGroup(B.pic("gauge_face"), wrapped_label(tex_safe(m["name"]), 5.6, 44)).arrange(DOWN, buff=0.4) for m in most[:3]], buff=0.9), r"the most often reopened"),
+                B.Panel(VGroup(*[VGroup(B.pic("gauge_face"), wrapped_label(tex_safe(m["name"]), 5.6, 44)).arrange(DOWN, buff=0.4) for m in most[:3]]).arrange(RIGHT, buff=0.9, aligned_edge=UP), r"the most often reopened"),
                 B.Panel(B.pair(B.pic("gauge_face"), B.pic("funnel"), h=2.6, w=3.6, buff=0.7), r"the range narrows; the record stays open"),
             ], tag=tag)
         self.clear_scene()

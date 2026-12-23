@@ -34,7 +34,7 @@ class Intermission(SoundScene):
             frac = float(np.clip((tt - t0) / (t1 - t0), 1e-3, 1))
             m.pointwise_become_partial(full, 0, frac)
 
-        year = Integer(1954, font_size=52, color=E.ACCENT, group_with_commas=False).move_to(ax.ax.c2p(2008, 17))
+        year = Integer(1954, font_size=52, color=E.ACCENT, group_with_commas=False).move_to(ax.ax.c2p(1997.5, 17))
 
         def set_year(m, tt):
             yr = t[0] + (tt - t0) / (t1 - t0) * (t[-1] - t[0])
