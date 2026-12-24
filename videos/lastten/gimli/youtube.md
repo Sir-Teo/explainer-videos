@@ -20,7 +20,15 @@ reconstructions. All of the music and sound was computed, and the narration is a
 
 THE LAST TEN MINUTES: true stories about the last few minutes before something went wrong, or nearly did.
 
-{chapters_en}
+0:00 Saturday evening, Gimli
+0:41 Half an hour earlier
+2:07 1. A piece of yellow tape
+3:08 2. What the captain saw
+4:27 3. One point seven seven
+6:16 4. The second check
+7:04 5. Sixty-five miles
+8:33 6. One try
+9:52 7. What the inquiry found
 
 **Tags:** Gimli Glider, Air Canada Flight 143, Boeing 767, aviation, near miss, unit conversion, pounds and kilograms, 1983
 
