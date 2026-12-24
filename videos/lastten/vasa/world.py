@@ -48,9 +48,9 @@ def sky(hour: float = 17.0) -> Sky:
     low = 1 - min(1.0, max(0.0, (s[2] - 0.10) / 0.45))                                 # 0 at noon, 1 towards evening
     mix = lambda a, b: tuple(x + (y - x) * low for x, y in zip(a, b))
     red = float(1 - ease(0.05, 0.26, s[2]))                                           # and 1 at sunset
-    more = lambda a, b: tuple(x + (y - x) * red for x, y in zip(a, b))
+    more = lambda a, b: tuple((x + (y - x) * red) * (1.10 - 0.10 * red) for x, y in zip(a, b))
     return Sky(sun=tuple(s), zenith=more(mix((0.24, 0.45, 0.80), (0.26, 0.45, 0.78)), (0.16, 0.25, 0.46)), horizon=more(mix((0.98, 1.08, 1.16), (1.16, 1.12, 1.04)), (1.05, 0.68, 0.44)),
-               haze=more(mix((0.86, 0.96, 1.04), (0.96, 0.97, 0.97)), (0.66, 0.52, 0.46)), glow=more(mix((1.25, 1.18, 1.05), (1.35, 1.14, 0.82)), (1.25, 0.72, 0.36)),
+               haze=more(mix((0.92, 1.01, 1.09), (1.12, 1.09, 1.03)), (0.66, 0.52, 0.46)), glow=more(mix((1.25, 1.18, 1.05), (1.35, 1.14, 0.82)), (1.25, 0.72, 0.36)),
                light=more(mix((1.30, 1.23, 1.10), (1.45, 1.20, 0.88)), (1.10, 0.62, 0.36)) if s[2] > 0 else (0, 0, 0),
                shade=more(mix((0.84, 0.91, 1.02), (0.92, 0.96, 1.03)), (0.40, 0.43, 0.56)), see=11000, high=0.85, high_z=5200.0)
 
@@ -58,11 +58,11 @@ def sky(hour: float = 17.0) -> Sky:
 @lru_cache(maxsize=1)
 def winter_sky() -> Sky:
     """A pale day in February, for the shipyard in snow: a low sun behind thin cloud."""
-    return Sky(sun=tuple(np.array([-0.45, -0.80, 0.33]) / np.linalg.norm([-0.45, -0.80, 0.33])), zenith=(0.46, 0.55, 0.68), horizon=(1.02, 1.02, 1.00), haze=(0.92, 0.94, 0.97), glow=(1.15, 1.05, 0.92),
-               light=(0.62, 0.56, 0.47), shade=(0.74, 0.80, 0.92), see=4500, high=1.0, high_z=5200.0)
+    return Sky(sun=tuple(np.array([-0.45, -0.80, 0.33]) / np.linalg.norm([-0.45, -0.80, 0.33])), zenith=(0.46, 0.55, 0.68), horizon=(1.02, 1.02, 1.00), haze=(0.98, 0.99, 1.00), glow=(1.12, 1.07, 1.00),
+               light=(0.66, 0.62, 0.56), shade=(0.74, 0.80, 0.92), see=4500, high=0.8, high_z=5200.0)
 
 
-_WAY = np.array([(0, 0), (9, -60), (26, -180), (38, -330), (44, -470), (62, -580), (150, -664), (330, -704), (680, -752), (1000, -789), WRECK], float)
+_WAY = np.array([(0, 0), (12, -60), (36, -180), (50, -330), (50, -470), (64, -580), (150, -664), (330, -704), (680, -752), (1000, -789), WRECK], float)
 
 
 @lru_cache(maxsize=1)
@@ -85,8 +85,8 @@ def route(s: float) -> tuple:
 
 
 ROUTE = route
-WAY_LONG = 1995.0                   # metres in all: warped along the quays to SET_SAIL, then about 1,300 m under sail
-SET_SAIL = 0.345
+WAY_LONG = 1910.0                   # metres in all: warped along the quays to SET_SAIL, then about 1,300 m under sail
+SET_SAIL = 0.32
 
 
 # ------------------------------------------------------------------------------------------------------------------ building
@@ -193,8 +193,8 @@ def turned(rows, color, k=12, paint="plain", seed=0, shine=0.02, squash=1.0, own
 
 
 # ------------------------------------------------------------------------------------------------------------------- houses
-PLASTER = [(0.64, 0.59, 0.50), (0.63, 0.54, 0.41), (0.58, 0.47, 0.37), (0.67, 0.64, 0.57), (0.53, 0.39, 0.31), (0.60, 0.53, 0.44), (0.54, 0.50, 0.44)]
-TILE, COPPER, SHINGLE, LOGS, BRICK = (0.40, 0.215, 0.155), (0.27, 0.345, 0.30), (0.30, 0.28, 0.25), (0.33, 0.265, 0.205), (0.38, 0.225, 0.175)
+PLASTER = [(0.56, 0.515, 0.435), (0.54, 0.455, 0.335), (0.49, 0.39, 0.295), (0.60, 0.57, 0.50), (0.44, 0.32, 0.25), (0.51, 0.445, 0.36), (0.45, 0.415, 0.36)]
+TILE, COPPER, SHINGLE, LOGS, BRICK = (0.300, 0.170, 0.125), (0.235, 0.285, 0.245), (0.235, 0.22, 0.197), (0.235, 0.198, 0.158), (0.29, 0.170, 0.130)
 STONE, OAK, PINE, TAR = (0.47, 0.44, 0.40), (0.34, 0.265, 0.19), (0.60, 0.46, 0.29), (0.085, 0.07, 0.06)
 
 
@@ -205,7 +205,7 @@ def house(long, wide, high, seed=0, wall="wall", color=(0.7, 0.64, 0.53), roof="
     rng = np.random.default_rng(1000 + seed)
     L, W, rise = long / 2, wide / 2, PITCH * wide / 2
     rc = {"tiles": TILE, "copper": COPPER, "shingles": SHINGLE}[roof]
-    rc = tuple(np.array(rc) * rng.uniform(0.82, 1.18))
+    rc = tuple(np.array(rc) * rng.uniform(0.80, 1.20) * (1 + rng.uniform(-1, 1) * np.array([0.10, 0.0, -0.10])))
     n = max(1, math.ceil(long / 70))                                                  # long fronts in pieces
     for sg in (-1, 1):
         for q in range(n):
@@ -253,12 +253,23 @@ def house(long, wide, high, seed=0, wall="wall", color=(0.7, 0.64, 0.53), roof="
     slope = math.hypot(W + over, PITCH * (W + over))
     ridge = high + rise
     cut = 0.0 if gable != "hip" else W
+    m = n if gable == "hip" or long < 9 else max(n, min(4, round(long / 6)))              # old roofs sag between their gables
+    dip = rng.uniform(0.02, 0.09, m + 1) * min(1.6, long / 12) if m > n or m > 1 else np.zeros(m + 1)
+    dip[[0, -1]] = 0.0
+    low = 0.5 * rng.uniform(0, 1, (2, m + 1)) * dip
     for sg in (-1, 1):
         e = high - PITCH * over
-        for q in range(n):
-            a, b = -L - ov + (2 * L + 2 * ov) * q / n, -L - ov + (2 * L + 2 * ov) * (q + 1) / n
-            ra, rb = (a + cut if q == 0 else a), (b - cut if q == n - 1 else b)
-            k.quad([(a, sg * (W + over), e), (b, sg * (W + over), e), (rb, 0, ridge), (ra, 0, ridge)], rc, [(a, seed % 97, 0), (b, seed % 97, 0), (rb, seed % 97, slope), (ra, seed % 97, slope)], roof)
+        for q in range(m):
+            a, b = -L - ov + (2 * L + 2 * ov) * q / m, -L - ov + (2 * L + 2 * ov) * (q + 1) / m
+            ra, rb = (a + cut if q == 0 else a), (b - cut if q == m - 1 else b)
+            ea, eb = e - low[max(0, sg)][q], e - low[max(0, sg)][q + 1]
+            k.quad([(a, sg * (W + over), ea), (b, sg * (W + over), eb), (rb, 0, ridge - dip[q + 1]), (ra, 0, ridge - dip[q])], rc, [(a, seed % 97, 0), (b, seed % 97, 0), (rb, seed % 97, slope), (ra, seed % 97, slope)], roof)
+            k.quad([(a, sg * (W + over), ea), (b, sg * (W + over), eb), (b, sg * (W + over - 0.03), eb - 0.13), (a, sg * (W + over - 0.03), ea - 0.13)], (0.10, 0.082, 0.066))      # the edge of the eaves
+            if gable != "hip":                                                              # ridge tiles
+                k.quad([(ra, sg * 0.17, ridge - dip[q] - 0.09), (rb, sg * 0.17, ridge - dip[q + 1] - 0.09), (rb, 0, ridge - dip[q + 1] + 0.10), (ra, 0, ridge - dip[q] + 0.10)], tuple(0.84 * np.array(rc)))
+        if gable == "plain":                                                              # boards along the gable's edges
+            for x in (-L - ov, L + ov):
+                k.quad([(x, sg * (W + over), e), (x, 0, ridge), (x, 0, ridge - 0.24), (x, sg * (W + over), e - 0.24)], (0.17, 0.135, 0.10) if seed % 2 else (0.30, 0.27, 0.23))
         if gable == "hip":
             x = sg * (L + ov)
             k.quad([(x, -W - over, e), (x, W + over, e), (x - sg * cut, 0, ridge), (x - sg * cut, 0, ridge)], rc,
@@ -269,7 +280,8 @@ def house(long, wide, high, seed=0, wall="wall", color=(0.7, 0.64, 0.53), roof="
         z = ridge - PITCH * abs(y)
         for a, b, c, d in ((-w, -w, w, -w), (w, -w, w, w), (w, w, -w, w), (-w, w, -w, -w)):
             pts = [(x + a / 2, y + b / 2, z - 1.2), (x + c / 2, y + d / 2, z - 1.2), (x + c / 2, y + d / 2, z + 1.5), (x + a / 2, y + b / 2, z + 1.5)]
-            k.quad(pts, BRICK if seed % 3 else (0.62, 0.57, 0.50), [(0, 0, 0), (w, 0, 0), (w, 0, 2.7), (0, 0, 2.7)], "brick")
+            k.quad(pts, BRICK if seed % 3 else (0.42, 0.385, 0.33), [(0, 0, 0), (w, 0, 0), (w, 0, 2.7), (0, 0, 2.7)], "brick")
+            k.quad([(x + a * 0.62, y + b * 0.62, z + 1.22), (x + c * 0.62, y + d * 0.62, z + 1.22), (x + c * 0.62, y + d * 0.62, z + 1.42), (x + a * 0.62, y + b * 0.62, z + 1.42)], (0.20, 0.13, 0.105) if seed % 3 else (0.34, 0.31, 0.27))
         k.quad([(x - w / 2, y - w / 2, z + 1.5), (x + w / 2, y - w / 2, z + 1.5), (x + w / 2, y + w / 2, z + 1.5), (x - w / 2, y + w / 2, z + 1.5)], (0.05, 0.045, 0.04))
     for q in range(dormers):
         x = -L + long * (q + 0.5) / dormers
@@ -332,11 +344,11 @@ def castle() -> Mesh:
     """Tre Kronor with the keep's middle at (0, 0): long ranges round two courts, curved and stepped gables, round corner towers, the keep with its
     copper hood, lantern and spire carrying three crowns.  Its floor is z = 0."""
     k = Kit()
-    W1, W2, W3 = (0.72, 0.68, 0.60), (0.70, 0.64, 0.54), (0.66, 0.58, 0.48)
+    W1, W2, W3 = (0.60, 0.565, 0.49), (0.56, 0.505, 0.415), (0.52, 0.45, 0.36)
 
     def range_(long, wide, high, at, turn, seed, color=W1, gable="curved", roof="copper", dormers=0, chimneys=3, below=8.0):
         k.add(house(long, wide, high, seed, "wall", color, roof, gable, chimneys, dormers, 3.7, below).moved(rotation(turn), at))
-    for y, ln, h, c, q in ((-39, 46, 14.6, W1, 0), (4, 41, 17.9, (0.70, 0.66, 0.57), 1), (45, 42, 13.4, (0.68, 0.61, 0.51), 2)):      # the front to the water, of three ages
+    for y, ln, h, c, q in ((-39, 46, 14.6, W1, 0), (4, 41, 17.9, (0.57, 0.53, 0.45), 1), (45, 42, 13.4, (0.54, 0.475, 0.385), 2)):      # the front to the water, of three ages
         range_(ln, 15, h, (84 - 0.7 * q, y, 0), 90, 5090 + 100 * q, c, dormers=(3, 4, 3)[q], chimneys=2)
     for y, w, h in ((-45, 12.5, 15.2), (-24, 10.5, 15.2), (5, 15, 18.6), (47, 12, 15.0)):       # its tall gables, looking east
         range_(9, w, h, (88, y, 0), 0, 590 + int(w * h) % 3, W1, "curved" if w > 14 else "stepped", chimneys=0)
@@ -347,7 +359,7 @@ def castle() -> Mesh:
     range_(70, 12, 9.5, (-70, 58, 0), 0, 5690, W3, "stepped", "tiles", 4, 2)
     range_(70, 12, 9.0, (-70, -54, 0), 0, 5790, W3, "stepped", "shingles", 4, 2)
     range_(40, 13, 18.0, (52, 40, 0), 0, 5890, W1, "curved", "copper", 0, 0)                  # the church of John III and its ridge turret
-    k.add(_square(1.7, 27, 31, 13, 9, W1, "wall", False).moved(None, (52, 40, 0)))
+    k.add(_square(1.7, 22.5, 30, 13, 9, W1, "wall", False).moved(None, (52, 40, 0)))
     onion = [(6.9, 0), (7.1, 0.5), (6.6, 2.2), (5.0, 4.2), (3.0, 5.6), (2.2, 6.4), (2.2, 9.0), (2.7, 9.4), (2.2, 10.8), (1.0, 12.2), (0.35, 13.2), (0.10, 18.5)]
     for q, (x, y) in enumerate(((92, 66), (92, -62))):
         k.add(tower(6.3 - 0.5 * q, 17.5 + 4.0 * q, onion, 590 + q, W1, 6, 24, below=8).moved(None, (x, y, 0)))
@@ -355,75 +367,137 @@ def castle() -> Mesh:
     kr, kh = 8.6, 44.0                                                               # the keep
     code = wall_code(2 * np.pi * kr, 7, 60, 691)
     k.add(turned([(kr * 1.08, -8), (kr * 1.03, 12), (kr, 30), (kr, kh - 5)], W1, 32, "wall", code, own=[-8, 12, 30, kh - 5]))
-    k.add(turned([(kr, kh - 5), (kr + 1.1, kh - 3.6), (kr + 1.1, kh)], W1, 32, "wall", wall_code(60, 20, 70, 695), own=[0.2, 0.6, 2.95]))
+    k.add(turned([(kr, kh - 5), (kr + 1.1, kh - 3.6), (kr + 1.1, kh)], W1, 32, "wall", wall_code(61, 0, 70, 695), own=[43.2, 45.1, 48.8]))
+    for t in np.linspace(0, 2 * np.pi, 17)[:-1]:                                        # openings of the gallery
+        a, o = np.array([-math.sin(t), math.cos(t), 0]), np.array([math.cos(t), math.sin(t), 0]) * (kr + 1.13)
+        for w, z0, z1, x_, col in ((0.62, kh - 2.75, kh - 0.75, 0.0, (0.34, 0.32, 0.28)), (0.46, kh - 2.60, kh - 0.90, 0.03, (0.030, 0.030, 0.032))):
+            k.quad([tuple(o * (1 + x_ / 9) + a * u + [0, 0, z]) for u, z in ((-w, z0), (w, z0), (w, z1), (-w, z1))], col)
     for t in np.linspace(0, 2 * np.pi, 25)[:-1]:                                        # the stones that carry the gallery
         k.add(block((1.0, 0.45, 1.4), (0, 0, 0), STONE, "plain").moved(rotation(math.degrees(t)), ((kr + 0.45) * math.cos(t), (kr + 0.45) * math.sin(t), kh - 5.0)))
     k.add(turned([(kr + 1.7, kh), (kr + 1.7, kh + 0.35), (kr + 0.9, kh + 2.0), (kr - 1.2, kh + 4.4), (kr - 4.0, kh + 6.4), (kr - 5.0, kh + 7.8), (kr - 5.1, kh + 8.8)], COPPER, 32, "copper", 3, 0.06))
     z = kh + 8.8
     k.add(turned([(3.5, 0), (3.5, 0.9), (3.1, 0.95), (3.1, 5.6)], W1, 16, "wall", wall_code(20, 8, 60, 691), own=[0.1, 0.7, 0.8, 5.4]).moved(None, (0, 0, z)))
     k.add(turned([(3.9, 0), (3.9, 0.3), (3.4, 1.6), (2.0, 3.0), (1.0, 3.9), (0.9, 5.0), (1.25, 5.6), (0.9, 6.2), (0.42, 7.2), (0.28, 12), (0.12, 20)], COPPER, 16, "copper", 5, 0.06).moved(None, (0, 0, z + 5.6)))
+    for y, ln, h in ((-39, 46, 14.6), (4, 41, 17.9), (45, 42, 13.4)):                     # courses of stone along the front, and its cornice
+        for z_, o in ((5.9, 0.10), (h - 0.32, 0.22)):
+            k.add(block((ln, 0.5, 0.26), (91.35 + o, y, z_), STONE, "plain", 90))
     for h, r in ((9.0, 1.15), (14.0, 1.0), (19.4, 0.95)):
         k.add(_crown(r).moved(None, (0, 0, z + 5.6 + h)))
     return k.mesh()
 
 
 # ------------------------------------------------------------------------------------------------------------- trees and forest
-@lru_cache(maxsize=32)
-def _tree(kind: str, variant: int, fine: bool = True) -> Mesh:
-    """A tree one metre high.  Kinds: oak (a broad crown), birch, pine (a high crown on a red stem), spruce."""
-    rng = np.random.default_rng(hash_(kind) + variant)
-    ms, c = [], {"oak": (0.150, 0.215, 0.070), "birch": (0.205, 0.265, 0.095), "pine": (0.115, 0.170, 0.080), "spruce": (0.075, 0.120, 0.060)}[kind]
-    c = np.array(c) * rng.uniform(0.85, 1.15)
-    ring = lambda n, r, lo, hi, a, b: [(r * rng.uniform(0.75, 1.15) * np.cos(q), r * rng.uniform(0.75, 1.15) * np.sin(q), rng.uniform(lo, hi), rng.uniform(a, b)) for q in np.linspace(0, 6.28, n + 1)[:-1] + rng.uniform(0, 6)]
-    lumps = {"oak": lambda: [(0, 0, .58, .22)] + ring(6, .25, .36, .56, .12, .16) + ring(4, .17, .62, .74, .12, .16) + [(0.02, 0.03, .86, .13)],
-             "birch": lambda: [(0, 0, .52, .14)] + ring(4, .10, .28, .46, .08, .12) + ring(3, .07, .52, .70, .08, .11) + [(0.01, 0, .80, .085), (0.0, 0.02, .91, .055)],
-             "pine": lambda: [(0.02, 0, .82, .13)] + ring(4, .14, .62, .78, .075, .11) + ring(3, .07, .82, .93, .07, .10) + ring(2, .12, .48, .56, .05, .07),
-             "spruce": lambda: []}[kind]()
+GREEN = {"oak": (0.148, 0.172, 0.074), "birch": (0.200, 0.220, 0.100), "pine": (0.112, 0.136, 0.078), "spruce": (0.076, 0.100, 0.060), "bush": (0.155, 0.176, 0.082)}
+
+
+@lru_cache(maxsize=96)
+def _tree(kind: str, variant: int, fine: int = 2) -> Mesh:
+    """A tree one metre high: a stem, limbs, and at their ends clusters of leaves, each a small triangle.  Kinds: oak (a broad crown), birch,
+    pine (a high crown on a red stem), spruce, bush.  ``fine``: 2 for near, 1, or 0 for far away."""
+    rng = np.random.default_rng(hash_(kind) + 31 * variant)
+    c0 = np.array(GREEN[kind]) * rng.uniform(0.88, 1.14)
+    n = {"oak": (12, 18, 30), "birch": (10, 14, 22), "pine": (8, 10, 15), "spruce": (9, 13, 20), "bush": (4, 6, 9)}[kind][fine]
+    q = np.arange(n) + 0.5
+    ang = q * 2.39996 + rng.uniform(0, 6) + rng.normal(0, 0.25, n)
+    if kind in ("oak", "bush"):                                                        # clusters over an uneven dome
+        up = np.clip(1 - 1.50 * q / n, -0.5, 1)
+        r = np.sqrt(np.maximum(0, 1 - up ** 2)) * rng.uniform(0.72, 1.10, n)
+        lop = 1 + 0.22 * np.cos(ang - rng.uniform(0, 6))
+        at = np.stack([0.33 * r * lop * np.cos(ang), 0.33 * r * lop * np.sin(ang), 0.62 + 0.30 * up * rng.uniform(0.85, 1.05, n)], 1)
+        size, flat = rng.uniform(0.105, 0.155, n) * (1.25 if fine == 0 else 1.0), 0.80
+        if kind == "bush":
+            at, size = at * [1.5, 1.5, 1.0] - [0, 0, 0.24], size * 1.9
+    elif kind == "birch":                                                              # a narrow, loose crown that hangs
+        h = 0.26 + 0.68 * (q / n)
+        r = 0.150 * np.sin(np.pi * np.clip((h - 0.12) / 0.92, 0, 1)) ** 0.8 * rng.uniform(0.45, 1.25, n)
+        at = np.stack([r * np.cos(ang), r * np.sin(ang), h], 1)
+        size, flat = rng.uniform(0.060, 0.095, n) * (1.2 if fine == 0 else 1.0), 1.25
+    elif kind == "pine":                                                               # flat cushions high on a bare stem
+        h = 0.60 + 0.34 * np.sqrt(q / n)
+        r = (0.17 - 0.33 * (h - 0.60)) * rng.uniform(0.5, 1.25, n)
+        at = np.stack([r * np.cos(ang), r * np.sin(ang), h], 1)
+        size, flat = rng.uniform(0.070, 0.115, n) * (1.2 if fine == 0 else 1.0), 0.50
+    else:                                                                              # tiers of boughs that droop
+        h = 0.14 + 0.80 * q / n
+        r = 0.150 * (1 - h) * rng.uniform(0.6, 1.0, n)
+        at = np.stack([r * np.cos(ang), r * np.sin(ang), h], 1)
+        size, flat = (0.105 * (1.10 - h) + 0.018) * rng.uniform(0.9, 1.15, n), 0.70
+    mid = at.mean(0)
+    wide = np.linalg.norm((at - mid) * [1, 1, 0.8], axis=1).max() + 1e-6
+    ms = []
+    m = (9, 26, 78)[fine]                                                              # leaves to a cluster
+    leaf = {"oak": 0.034, "birch": 0.024, "pine": 0.026, "spruce": 0.025, "bush": 0.055}[kind] * (1.9, 1.15, 0.66)[fine]
+    d = rng.normal(size=(n, m, 3))
+    d /= np.linalg.norm(d, axis=2, keepdims=True)
+    far = rng.uniform(0.35, 1.0, (n, m, 1)) ** 0.5 * (1 + 0.28 * (rng.random((n, m, 1)) > 0.86))
+    p = at[:, None] + d * far * size[:, None, None] * [1, 1, flat]
     if kind == "spruce":
-        k = 9 if fine else 7
-        for z, r in ((.12, .17), (.28, .15), (.44, .12), (.60, .09), (.76, .06)):
-            th = np.linspace(0, 2 * np.pi, k + 1)
-            jag = 1 + 0.35 * rng.uniform(-1, 1, k + 1)
-            jag[-1] = jag[0]
-            p = np.array([np.stack([q * jag * np.cos(th), q * jag * np.sin(th), np.full(k + 1, h) - 0.05 * (jag - 1) * (q > 0.05)], 1) for q, h in ((r, z), (0.012, z + .26))])
-            ms.append(surface(p, c))
-    a, b = (7, 5) if fine else (6, 4)
-    for q, (x, y, z, r) in enumerate(lumps):
-        th, ph = np.linspace(0, 2 * np.pi, a + 1), np.linspace(0.05, np.pi - 0.25, b)
-        n = np.stack([np.sin(ph)[:, None] * np.cos(th), np.sin(ph)[:, None] * np.sin(th), np.repeat(np.cos(ph)[:, None], a + 1, 1)], 2)
-        wob = 1 + 0.42 * (noise(n[..., 0] * 2.3 + 9 * q + 50 * variant, n[..., 1] * 2.3 + n[..., 2] * 1.7, 81, 2.0) - 0.5) * 2
-        wob[:, -1] = wob[:, 0]
-        ms.append(surface(np.array([x, y, z]) + r * wob[..., None] * n * [1, 1, 0.86], c))
-        if True:                                                                      # sprays of leaves that break the outline
-            m = 34 if fine else 9
-            d = rng.normal(size=(m, 3))
-            d[:, 2] = np.abs(d[:, 2]) * 0.9 - 0.25
-            d /= np.linalg.norm(d, axis=1, keepdims=True)
-            p = np.array([x, y, z]) + r * rng.uniform(0.86, 1.14, (m, 1)) * d
-            u, w = rng.normal(size=(m, 3)), rng.normal(size=(m, 3))
-            s = 0.026 if fine else 0.045
-            v = np.stack([p - s * u, p + s * u, p + s * w], 1).reshape(-1, 3)
-            ms.append(Mesh(v, np.arange(3 * m).reshape(m, 3), np.repeat(d, 3, 0), np.tile(c, (3 * m, 1)), np.zeros(3 * m)))
+        p[..., 2] -= 0.55 * (np.hypot(p[..., 0], p[..., 1]) - 0.02)
+    if kind == "birch":
+        p[..., 2] -= 0.35 * np.maximum(0, np.linalg.norm(p[..., :2], axis=2) - 0.09)
+    a, b = rng.normal(size=(2, n, m, 3))
+    a, b = [w / np.linalg.norm(w, axis=2, keepdims=True) for w in (a, b)]
+    s = leaf * rng.uniform(0.6, 1.25, (n, m, 1))
+    v = np.stack([p - s * a, p + s * a * 0.8, p + s * 1.3 * b], 2).reshape(-1, 3)
+    out = (p - mid) / wide
+    nn = 0.70 * d + 0.95 * out + [0, 0, 0.30]
+    nn /= np.linalg.norm(nn, axis=2, keepdims=True)
+    lit = np.clip(0.50 + 0.46 * np.linalg.norm(out, axis=2) + 0.26 * d[..., 2] * far[..., 0] + 0.22 * out[..., 2], 0.25, 1.15) * rng.uniform(0.72, 1.28, (n, m))     # it is dark inside and underneath
+    c = c0 * lit[..., None] * (1 + rng.normal(0, 0.05, (n, m, 1)) * [2.0, 0.5, 0])
+    k = n * m
+    ms.append(Mesh(v, np.arange(3 * k).reshape(k, 3), np.repeat(nn.reshape(-1, 3), 3, 0), np.repeat(c.reshape(-1, 3), 3, 0), np.zeros(3 * k)))
+    th, ph = np.linspace(0, 2 * np.pi, 6), np.linspace(0.1, np.pi - 0.1, 4)
+    ball = np.stack([np.sin(ph)[:, None] * np.cos(th), np.sin(ph)[:, None] * np.sin(th), np.repeat(np.cos(ph)[:, None], 6, 1)], 2)
+    for (x, y, z), r in zip(at, size):                                                  # and one does not see through the middle of it
+        ms.append(surface(np.array([x, y, z]) * [0.86, 0.86, 1] + 0.60 * r * ball * [1, 1, flat] * rng.uniform(0.8, 1.2, (4, 1, 1)) - ([0, 0, 0.55 * math.hypot(x, y)] if kind == "spruce" else 0), c0 * 0.52, 0.0))
     crown = Mesh.join(*ms)
-    crown.s[:] = 0.0
-    crown.m[:] = _NUM["leaves"]
+    crown.s[:], crown.m[:] = 0.0, _NUM["leaves"]
     crown.o = crown.v * 11.0 + variant * 7.3
-    stem = {"oak": (0.028, (0.20, 0.17, 0.14)), "birch": (0.013, (0.62, 0.60, 0.55)), "pine": (0.016, (0.38, 0.22, 0.13)), "spruce": (0.014, (0.22, 0.16, 0.12))}[kind]
-    ms = [crown, beam((0, 0, -0.03), (0.01, 0, .60 if kind != "spruce" else 0.3), stem[0], stem[1], stem[0] * 0.55, 5)]
-    if kind in ("oak", "pine"):
-        for x, y, z, r in lumps[1:5]:
-            ms.append(beam((0.005, 0, z - (0.24 if kind == "oak" else 0.08)), (x, y, z), stem[0] * 0.5, stem[1], 0.004, 4))
-    return Mesh.join(*ms)
+    if kind == "bush":
+        return crown
+    r0, bark, top = {"oak": (0.030, (0.125, 0.108, 0.090), .60), "birch": (0.012, (0.42, 0.41, 0.38), .90), "pine": (0.0155, (0.25, 0.145, 0.088), .90), "spruce": (0.013, (0.13, 0.10, 0.078), .8)}[kind]
+    j = rng.normal(0, 0.012 if kind != "oak" else 0.03, (3, 2))
+    knee = [np.array([0, 0, -0.04]), np.array([*j[0] * 0.5, top * 0.35]), np.array([*j[1], top * 0.7]), np.array([*j[2], top])]
+    ks = 7 if fine == 2 else 5
+    limbs = [tube(knee, [r0 * 1.35, r0 * 0.92, r0 * 0.7, r0 * 0.25], bark, ks)]
+    if fine and kind in ("oak", "pine", "birch"):
+        for i in rng.permutation(n)[:(7 if fine == 2 else 4)]:
+            z = float(np.clip(at[i, 2] - (0.26 if kind == "oak" else 0.07), 0.2 * top, top * 0.95))
+            f = z / top
+            a = np.array([np.interp(f, (0, .35, .7, 1), [w[q_] for w in knee]) for q_ in (0, 1)] + [z])
+            limbs.append(tube([a, 0.5 * (a + at[i]) + [0, 0, -0.02], at[i]], [r0 * 0.45, r0 * 0.30, 0.004], bark, 4))
+    stem = Mesh.join(*limbs)
+    stem.o, stem.m[:] = np.stack([stem.v[:, 2] * 10, np.full(len(stem.v), 0.3), np.arctan2(stem.v[:, 1], stem.v[:, 0])], 1), _NUM["spar"]
+    if kind == "pine":                                                                 # grey below, red above
+        stem.c = np.where(stem.v[:, 2:] < 0.35, np.array([0.13, 0.115, 0.10]), stem.c)
+    return Mesh.join(crown, stem)
 
 
 def hash_(s: str) -> int:
     return sum(ord(c) * (k + 1) for k, c in enumerate(s))
 
 
-def tree(rng, at, high, kind="oak", fine=True) -> Mesh:
-    m = _tree(kind, int(rng.integers(5)), fine).moved(rotation(rng.uniform(0, 360)), at, high)
+def tree(rng, at, high, kind="oak", fine=2) -> Mesh:
+    m = _tree(kind, int(rng.integers(6)), int(fine)).moved(rotation(rng.uniform(0, 360), 0, float(rng.normal(0, 2.0))), at, high)
     m.o = m.o + rng.uniform(0, 60)
+    m.c = m.c * rng.uniform(0.86, 1.16)
     return m
+
+
+def boulder(rng, r) -> Mesh:
+    """A block that has come down, about ``r`` metres across half; its foot is under the ground."""
+    th, ph = np.linspace(0, 2 * np.pi, 8), np.linspace(0.05, np.pi - 0.3, 6)
+    d = np.stack([np.sin(ph)[:, None] * np.cos(th), np.sin(ph)[:, None] * np.sin(th), np.repeat(np.cos(ph)[:, None], 8, 1)], 2)
+    cut = rng.normal(size=(9, 3))
+    cut /= np.linalg.norm(cut, axis=1, keepdims=True)
+    reach = 1.0 / np.maximum((d @ cut.T / rng.uniform(0.62, 0.95, 9)).max(2), 0.8)         # a ball with flat faces cut on it
+    reach[:, -1] = reach[:, 0]
+    return surface(d * reach[..., None] * r * np.array([rng.uniform(0.9, 1.5), rng.uniform(0.7, 1.1), rng.uniform(0.6, 0.95)]), (0.0, rng.uniform(0.3, 0.8), -0.55), 0.02).moved(rotation(rng.uniform(0, 360)))
+
+
+def grounded(m: Mesh) -> Mesh:
+    """The same mesh as rock that knows where in the world it lies."""
+    return Mesh(m.v, m.f, m.n, m.c, m.s, m.v.copy(), np.full(len(m.v), _NUM["rock"]))
 
 
 def forest(line, deep, high, base, seed, step=9.0, rows=7) -> Mesh:
@@ -440,7 +514,7 @@ def forest(line, deep, high, base, seed, step=9.0, rows=7) -> Mesh:
     lump = rng.uniform(0.62, 1.12, z.shape) * high
     lump[:, 0] = -1.0
     top = np.dstack([q, z + lump])
-    m = surface(top, (0.105, 0.155, 0.070), 0.0)
+    m = surface(top, (0.078, 0.098, 0.050), 0.0)
     m.o, m.m[:] = m.v * [0.45, 0.45, 0.45], _NUM["leaves"]
     m.c = m.c * rng.uniform(0.75, 1.3, (len(m.c), 1)) * [1, 1, 0.9]
     return m
@@ -460,9 +534,9 @@ def _curve(p, step, closed=False):
 
 class Land:
     """A piece of country: a shore line and, for each of its points, a point inland; between them the ground, finest near the water.
-    ``high(d, x, y)``: the height ``d`` metres from the shore."""
+    ``high(d, x, y)``: the height ``d`` metres from the shore.  ``carve(grid, inland, d)`` may push the ground about once it is made."""
 
-    def __init__(self, shore, back, high, step=3.0, coarse=None, near=(), rows=10, closed=False, jag=3.0, seed=1, grass=None, bare=None):
+    def __init__(self, shore, back, high, step=3.0, coarse=None, near=(), rows=10, closed=False, jag=3.0, seed=1, grass=None, bare=None, carve=None):
         p = _curve(shore, step, closed)
         b = np.broadcast_to(np.asarray(back, float), p.shape).copy() if np.ndim(back) == 1 else _curve(back, 1.0)
         if len(b) != len(p):
@@ -479,16 +553,15 @@ class Land:
             w = np.minimum(np.arange(len(p)), len(p) - 1 - np.arange(len(p))) / 14
             j *= np.clip(w, 0, 1)
         p = p + u * (jag * j)[:, None]
-        near = np.asarray(near or (-5, -2, -0.8, 0, 0.7, 1.5, 2.5, 4, 6, 9, 13, 18, 25), float)
+        near = np.asarray(near if len(near) else (-5, -2, -0.8, 0, 0.7, 1.5, 2.5, 4, 6, 9, 13, 18, 25), float)
         g = np.linspace(0, 1, rows + 1)[1:] ** 1.35
         d = np.hstack([np.tile(near, (len(p), 1)), near[-1] + (far[:, None] - near[-1]) * g[None]])
         xy = p[:, None] + u[:, None] * d[..., None]
-        if closed is False:
-            pass
         z = high(d, xy[..., 0], xy[..., 1])
         self.grid = np.dstack([xy, z])
-        m = surface(self.grid, (0, 0, 0), 0.02)
-        m.n *= np.where(m.n[:, 2:] < 0, -1, 1)
+        shape = self.grid if carve is None else carve(self.grid, u, d)                 # what is seen; ``at`` keeps to the ground before it was carved
+        m = surface(shape, (0, 0, 0), 0.02)
+        m.n *= np.where((m.n * np.concatenate([-0.35 * np.repeat(u, d.shape[1], 0), np.ones((len(m.v), 1))], 1)).sum(1) < 0, -1, 1)[:, None]
         x, y, zz = m.v.T
         flat = ease(0.62, 0.93, m.n[:, 2]) * ease(0.5, 1.8, zz)
         gr = flat if grass is None else np.clip(grass(x, y, zz, flat, d.ravel()), 0, 1)
@@ -501,15 +574,35 @@ class Land:
     def z(self):
         if not hasattr(self, "_z"):
             from scipy.interpolate import LinearNDInterpolator
-            self._z = LinearNDInterpolator(self.mesh.v[:, :2], self.mesh.v[:, 2], 0.0)
+            g = self.grid.reshape(-1, 3)
+            self._z = LinearNDInterpolator(g[:, :2], g[:, 2], 0.0)
         return self._z
 
     def at(self, x, y) -> float:
         return float(self.z(x, y))
 
 
-def _parts(m: Mesh, key) -> dict:
-    """Cut a mesh into pieces by ``key(x, y)`` of each triangle's middle."""
+def _sliced(m: Mesh, lines) -> Mesh:
+    """The same surface with every triangle that crosses one of these lines cut in two or three there; ``lines``: (0 for x or 1 for y, where)."""
+    a = np.hstack([m.v, m.n, m.c, m.s[:, None], m.o, m.m[:, None]]).astype(float)[m.f]    # every triangle with its own corners
+    for ax, at in lines:
+        side = a[:, :, ax] > at
+        cut = side.any(1) & ~side.all(1)
+        t, sd = a[cut], side[cut]
+        one = np.where(sd.sum(1) == 1, sd.argmax(1), (~sd).argmax(1))                    # the corner that is alone on its side
+        i = np.arange(len(t))
+        p, q, r = t[i, one], t[i, (one + 1) % 3], t[i, (one + 2) % 3]
+        g = lambda u, w: u + ((at - u[:, ax]) / (w[:, ax] - u[:, ax]))[:, None] * (w - u)
+        pq, pr = g(p, q), g(p, r)
+        a = np.concatenate([a[~cut], np.stack([p, pq, pr], 1), np.stack([pq, q, r], 1), np.stack([pq, r, pr], 1)])
+    b = a.reshape(-1, a.shape[2])
+    return Mesh(b[:, :3], np.arange(len(b)).reshape(-1, 3), b[:, 3:6], b[:, 6:9], b[:, 9], b[:, 10:13], np.rint(b[:, 13]).astype(m.m.dtype))
+
+
+def _parts(m: Mesh, key, lines=()) -> dict:
+    """Cut a mesh into pieces by ``key(x, y)`` of each triangle's middle, sliced first along ``lines`` where the pieces meet."""
+    if lines:
+        m = _sliced(m, lines)
     mid = m.v[m.f].mean(1)
     k = np.array([key(a, b) for a, b in mid[:, :2]])
     out = {}
@@ -575,10 +668,11 @@ def crane(reach=7.0, turn=0.0) -> Mesh:
 
 
 def barrel(r=0.33, h=0.85, color=(0.42, 0.31, 0.20)) -> Mesh:
-    m = turned([(0.0, h * 0.97), (r * 0.80, h * 0.97), (r * 0.82, h), (r, h * 0.68), (r * 1.02, h * 0.5), (r, h * 0.32), (r * 0.84, 0)], color, 10, "spar")
+    m = turned([(0.0, h * 0.97), (r * 0.80, h * 0.97), (r * 0.82, h), (r, h * 0.68), (r * 1.02, h * 0.5), (r, h * 0.32), (r * 0.84, 0)], color, 14, "spar")
     m.o = np.stack([m.v[:, 2], np.arctan2(m.v[:, 1], m.v[:, 0]).round(1), 3 * np.arctan2(m.v[:, 1], m.v[:, 0])], 1)
-    hoop = turned([(r * 0.985, h * 0.25), (r * 1.01, h * 0.31), (r * 1.01, h * 0.69), (r * 0.985, h * 0.75)], (0.21, 0.17, 0.13), 10)
-    return Mesh.join(m, hoop.moved(None, (0, 0, 0)))
+    out = lambda z: r * float(np.interp(z, (0, 0.32, 0.5, 0.68, 1), (0.84, 1, 1.02, 1, 0.82))) + 0.008
+    hoops = [turned([(out(a), h * a), (out(b), h * b)], (0.25, 0.20, 0.145), 14) for a, b in ((0.02, 0.07), (0.10, 0.15), (0.27, 0.32), (0.68, 0.73), (0.85, 0.90), (0.93, 0.98))]
+    return Mesh.join(m, *hoops)
 
 
 def stack(long=7.0, wide=2.6, high=1.6, seed=0, logs=False) -> Mesh:
@@ -591,8 +685,8 @@ def stack(long=7.0, wide=2.6, high=1.6, seed=0, logs=False) -> Mesh:
                 if q >= 0:
                     y = -wide / 2 + 0.2 * row + 0.4 * q + r
                     e = rng.uniform(-0.3, 0.3)
-                    ms.append(beam((-long / 2 + e, y, r + 0.33 * row), (long / 2 + e, y, r + 0.33 * row), r, np.array((0.50, 0.37, 0.25)) * rng.uniform(0.7, 1.15), r * 0.85, 7, seed=rng.uniform(0, 9)))
-                    ms.append(beam((long / 2 + e, y, r + 0.33 * row), (long / 2 + e + 0.01, y, r + 0.33 * row), r * 0.8, (0.66, 0.52, 0.34), k=7, paint="plain"))
+                    ms.append(beam((-long / 2 + e, y, r + 0.33 * row), (long / 2 + e, y, r + 0.33 * row), r, np.array((0.50, 0.37, 0.25)) * rng.uniform(0.7, 1.15), r * 0.88, 10, seed=rng.uniform(0, 9)))
+                    ms.append(beam((long / 2 + e, y, r + 0.33 * row), (long / 2 + e + 0.01, y, r + 0.33 * row), r * 0.88, (0.60, 0.47, 0.31), k=10, paint="plain"))
         return Mesh.join(*ms)
     k, z = Kit(), 0.12
     while z < high:
@@ -635,7 +729,7 @@ def _city() -> dict:
     """The city island in pieces: ground, quay, castle, churches and some five hundred houses."""
     rng = np.random.default_rng(1628)
     land = city_land()
-    cells = {k: [m] for k, m in _parts(land.mesh, _city_key).items()}
+    cells = {k: [m] for k, m in _parts(land.mesh, _city_key, [(1, q) for q in (-14, -130, -250, -370, -490)] + [(0, q) for q in (-345, -290, -165, -58)]).items()}
 
     def put(m, x, y, z=None, turn=0.0):
         z = land.at(x, y) if z is None else z
@@ -700,7 +794,7 @@ def _city() -> dict:
                 k.quad(p, (0.70 if sx < 60 else 0.0, 0.5, 0.35 if sx < 60 else 1.0), p, "rock")
     cells[_city_key(cx, cy)].append(k.mesh())
     for _ in range(16):
-        put(tree(rng, (0, 0, 0), rng.uniform(4, 7), "oak"), rng.uniform(-86, -62), rng.uniform(16, 122), 4.6)
+        put(tree(rng, (0, 0, 0), rng.uniform(4, 7), "oak"), rng.uniform(-84, -64), rng.uniform(16, 122), 4.6)
     # houses: gables to the water, in rows that follow the quay
     for row in range(17):
         y = 0.0 if row < 15 else 150.0
@@ -756,39 +850,62 @@ def _grain(i, j):
     return noise(np.asarray(i) + 0.0, np.asarray(j) + 0.0, 51, 1.0)
 
 
+def _blocks(p, q, size, seed):
+    """Which block of a broken face a point belongs to: a number from 0 to 1 for each (cells of uneven size, a brick's bond)."""
+    j = np.floor(q / size + 0.7 * _grain(np.floor(p / (3.1 * size)), seed))
+    i = np.floor(p / (1.5 * size) + 0.5 * (j % 2) + 0.6 * _grain(j, seed + 3))
+    return _grain(3.7 * i + 0.31, 5.3 * j + seed)
+
+
 def _soder_high(d, x, y):
     top = _cliff_top(x) * (0.86 + 0.28 * noise(x / 75, 0.3, 52, 2.0))
     steep = ease(9, 20, top)
-    e = d + 11 * (noise(x / 26, y / 26, 41, 3.0) - 0.5) * steep * ease(0, 5, d) + 6 * (noise(x / 9, y / 9 + 0.03 * d, 42, 2.0) - 0.5) * steep * ease(1, 6, d)
-    a, b = x + 0.4 * y, 0.6 * d                                                       # blocks: the face stands out and back in steps
-    j = np.floor((b + 2.2 * noise(x / 15, 3.1, 48, 2.0)) / 2.4)
-    i = np.floor((a + 5 * noise(x / 21, j, 49, 2.0)) / 6.5 + 0.37 * j)
-    e = e + 5.0 * (_grain(i, j) - 0.5) * steep * ease(3, 7, d) * (1 - ease(20, 34, d)) - 7 * steep * ease(0.56, 0.75, noise(x / 38, 0.7, 50, 2.0)) * ease(1, 7, d)
-    foot = np.where(d < 0, 0.9 * d, 2.6 * ease(0, 7, d) * (0.6 + 0.8 * noise(x / 5, y / 5, 43, 2.0)))
-    face = 0.80 * ease(5, 21, e) + 0.20 * ease(16, 75, e)
+    e = d + 10 * (noise(x / 26, y / 26, 41, 3.0) - 0.5) * steep * ease(0, 5, d) + 4 * (noise(x / 9, y / 9 + 0.03 * d, 42, 2.0) - 0.5) * steep * ease(1, 6, d)
+    e = e - 7 * steep * ease(0.56, 0.75, noise(x / 38, 0.7, 50, 2.0)) * ease(1, 7, d)       # clefts that run back into it
+    foot = np.where(d < 0, 0.9 * d, 2.8 * ease(0, 6, d) * (0.6 + 0.8 * noise(x / 5, y / 5, 43, 2.0)))
+    face = 0.84 * ease(4.5, 17, e) + 0.16 * ease(14, 75, e)
     gentle = ease(0, 130, d)
-    z = foot + (top - 2.6) * (face * steep + gentle * (1 - steep))
-    z = z + steep * 0.9 * np.sin(z * 0.95 + 5 * noise(x / 30, y / 30, 44, 2.0)) * ease(3, 7, z)       # ledges
+    z = foot + (top - 2.8) * (face * steep + gentle * (1 - steep))
+    # ledges: the face climbs in steps of uneven height, each with its own reach
+    h = 5.2 + 2.6 * noise(x / 45, 1.7, 53, 2.0)
+    s = z / h + 1.3 * noise(x / 30, 0.2, 44, 2.0)
+    k = s - np.floor(s)
+    ledge = (np.floor(s) + ease(0.12, 0.88, k)) * h - 1.3 * noise(x / 30, 0.2, 44, 2.0) * h
+    z = z + 0.80 * (ledge - z) * steep * ease(3, 7, z) * (1 - ease(20, 40, d)) * ease(0.30, 0.60, noise(x / 22, z / 9, 54, 2.0))
     return z + (2.6 * (noise(x / 17, y / 17, 45, 3.0) - 0.5) + 9 * (noise(x / 130, y / 130, 46, 2.0) - 0.5)) * ease(12, 60, d)
+
+
+def _soder_carved(g, u, steep):
+    """Push the face out and in by blocks, so that it has edges and overhangs."""
+    x, y, z = g[..., 0], g[..., 1], g[..., 2]
+    a, h = x + 0.25 * z + 2.2 * noise(x / 9, z / 9, 55, 2.0), z - 0.16 * x + 2.2 * noise(x / 9, z / 9, 56, 2.0)
+    out = 3.0 * (_blocks(a, h, 5.2, 57) - 0.5) + 1.7 * (_blocks(a + 0.3 * h, h, 2.5, 61) - 0.5) + 1.6 * (noise(a / 4, h / 4, 58, 3.0) - 0.5)
+    return g + np.dstack([u[:, None, 0] * 0 - u[:, None, 0] * 1.0, -u[:, None, 1], 0 * u[:, None, 0]]) * (out * steep)[..., None]
 
 
 @lru_cache(maxsize=1)
 def soder_land() -> Land:
     shore = np.array(SODER, float)
     back = shore + [0, -420]
-    return Land(shore, back, _soder_high, 2.4, (-90, 1080, 5), (-5, -1.5, 0, 0.8, 1.8, 3, 4.5, 6, 7.2, 8.4, 9.6, 10.8, 12, 13.2, 14.4, 15.8, 17.4, 19, 21, 24, 29, 37, 50, 70), 5, False, 9.0, 31,
-                grass=lambda x, y, z, flat, d: flat * ease(2.0, 4.0, z) * (0.45 + 0.55 * ease(18, 45, d)) + 0.9 * ease(4, 9, z) * (noise(x / 9, z / 5, 47, 2.0) - 0.36) * (1 - ease(20, 40, d)))
+    rows = np.r_[-5, -1.5, 0, 0.8, 1.8, 3, 4.2, 5.2, np.arange(6, 18.6, 0.6), 19.4, 20.6, 22, 24, 27, 31, 38, 50, 70]
+    return Land(shore, back, _soder_high, 1.7, (-90, 1080, 7), rows, 5, False, 9.0, 31,
+                grass=lambda x, y, z, flat, d: flat * ease(2.0, 4.0, z) * (0.42 + 0.58 * ease(18, 45, d)) + 0.9 * ease(4, 9, z) * (noise(x / 9, z / 5, 47, 2.0) - 0.40) * (1 - ease(20, 40, d)),
+                bare=lambda x, y, z, d: -ease(9, 20, _cliff_top(x)) * ease(1.0, 3.5, z) * (1 - ease(17, 34, d)),
+                carve=lambda g, u, d: _soder_carved(g, u, ease(9, 20, _cliff_top(g[..., 0])) * ease(3.5, 7, d) * (1 - ease(16, 23, d)) * ease(2.0, 5.0, g[..., 2])))
+
+
+SODER_CUTS = (-560, -250, -60, 120, 300, 480, 660, 850, 1080, 1320, 1700, 2300, 3000)
 
 
 def _soder_key(x, y):
-    return int(np.searchsorted([-560, -250, -60, 120, 300, 480, 660, 850, 1080, 1320, 1700, 2300, 3000], x))
+    return int(np.searchsorted(SODER_CUTS, x))
 
 
 @lru_cache(maxsize=1)
 def _soder() -> dict:
     rng = np.random.default_rng(27)
     land = soder_land()
-    cells = {k: [m] for k, m in _parts(land.mesh, _soder_key).items()}
+    cells = {k: [m] for k, m in _parts(land.mesh, _soder_key, [(0, q) for q in SODER_CUTS]).items()}
 
     def put(m, x, y, z=None, turn=0.0):
         cells[_soder_key(x, y)].append(m.moved(rotation(turn), (x, y, land.at(x, y) if z is None else z)))
@@ -804,7 +921,7 @@ def _soder() -> dict:
                 continue
             px, py = off(x + rng.uniform(-5, 5), d if not low else 0.7 * d)
             red = rng.random() < 0.3
-            col = np.array((0.36, 0.145, 0.10) if red else LOGS) * rng.uniform(0.85, 1.35)
+            col = np.array((0.235, 0.092, 0.066) if red else LOGS) * rng.uniform(0.85, 1.35)
             put(house(rng.uniform(7, 12), rng.uniform(4.8, 6.4), rng.uniform(2.7, 4.4), int(rng.integers(999)), "logs", col, "shingles", chimneys=1, below=3.0), px, py, land.at(px, py) - 0.1, rng.uniform(-25, 25) + 90 * (rng.random() < 0.4))
     # the sheds at the shore where ships were loaded (Tranbodarna), with jetties
     for x in np.arange(-190, 60, 13.0):
@@ -821,10 +938,22 @@ def _soder() -> dict:
         put(house(20, 8, 3.6, x, "logs", LOGS, "tiles", chimneys=1), px, py, None, rng.uniform(-10, 30))
     for x in np.r_[rng.uniform(-500, 1100, 46), rng.uniform(1100, 1900, 26)]:
         px, py = off(x, rng.uniform(26, 130))
-        put(tree(rng, (0, 0, 0), rng.uniform(6, 12), rng.choice(["birch", "pine", "oak"], p=[.45, .35, .2]), px > -100), px, py)
-    for x in rng.uniform(60, 860, 26):                                                 # and what clings to the ledges
-        px, py = off(x, rng.uniform(9, 21))
-        put(tree(rng, (0, 0, -0.3), rng.uniform(2.0, 4.6), "birch"), px, py)
+        put(tree(rng, (0, 0, 0), rng.uniform(6, 12), rng.choice(["birch", "pine", "oak"], p=[.45, .35, .2]), 1 if 0 < px < 1000 else 0), px, py)
+    for x in rng.uniform(40, 880, 150):                                                # what clings to the ledges and hangs over the brow
+        for _ in range(12):
+            d = rng.uniform(7, 30)
+            px, py = off(x, d)
+            if land.at(*off(x, d + 1.2)) - land.at(*off(x, d - 0.4)) < 1.8 or d > 27:         # level enough to root
+                break
+        small = d < 19 or rng.random() < 0.6
+        put(tree(rng, (0, 0, -0.25), rng.uniform(0.9, 2.2) if small else rng.uniform(2.5, 5.5), "bush" if small else str(rng.choice(["birch", "pine"])), 1), px, py)
+    fallen = []
+    for x in np.r_[rng.uniform(40, 880, 230), rng.uniform(1120, 1650, 50)]:               # blocks that have come down, lying at the foot
+        px, py = off(x, rng.uniform(-0.8, 6.0))
+        r = min(1.9, 0.30 + rng.exponential(0.42))
+        fallen.append((x, boulder(rng, r).moved(None, (px, py, max(-0.2, land.at(px, py)) + 0.15 * r))))
+    for x, m in fallen:
+        cells[_soder_key(x, 0)].append(grounded(m))
     out = {k: Kit().add(*v).mesh() for k, v in cells.items()}
     h = lambda x, y: np.nan_to_num(land.z(x, y))
     for x0, x1 in ((-560, 100), (100, 900), (900, 1700), (1700, 2700), (2700, 4200)):            # the woods behind close the view
@@ -868,7 +997,7 @@ def blasieholmen() -> Land:
         flat = np.where(d < 0, 0.30 * d, 0.055 * np.minimum(d, 34) + 0.35 * ease(0, 2.0, d))
         return flat + 4.2 * ease(45, 140, d) * (0.2 + 1.2 * noise(x / 40, y / 40, 263, 2.0)) + 0.3 * (noise(x / 6, y / 6, 264, 2.0) - 0.5) * (d > 1)
     return Land(pts, (165, 470), h, 4.0, None, (-6, -2, 0, 1.5, 4, 8, 13, 19, 26, 34, 44), 6, True, 6.0, 261,
-                grass=lambda x, y, z, fl, d: 0.75 * ease(12, 40, d) + 0.2, bare=lambda x, y, z, d: ease(2, 5, d) * (1 - 0.8 * ease(30, 60, d)) * (x > 180))
+                grass=lambda x, y, z, fl, d: 0.75 * ease(12, 40, d) + 0.2, bare=lambda x, y, z, d: np.maximum(ease(2, 5, d) * (1 - 0.8 * ease(30, 60, d)) * (x > 180), 1.0 * (np.hypot(x - 280, y - 372) < 62) * (z > -0.5)))
 
 
 @lru_cache(maxsize=1)
@@ -886,11 +1015,11 @@ def _isles() -> dict:
     """Name -> (land, its pieces): the islands with their trees and few houses."""
     out = {}
 
-    def grown(name, land, trees, kinds, houses=0, seed=0, fine=True, key=None, tall=(7, 14), lo=8.0, avoid=None):
+    def grown(name, land, trees, kinds, houses=0, seed=0, fine=2, key=None, tall=(7, 14), lo=8.0, avoid=None, lines=()):
         rng = np.random.default_rng(seed)
         g = land.grid.reshape(-1, 3)
         dry = g[(g[:, 2] > 1.6)]
-        parts = _parts(land.mesh, key) if key else {0: land.mesh}
+        parts = _parts(land.mesh, key, lines) if key else {0: land.mesh}
         cells = {k: [m] for k, m in parts.items()}
         at = lambda x, y: key(x, y) if key else 0
         spots = []
@@ -909,16 +1038,27 @@ def _isles() -> dict:
                 continue
             spots.append((x, y, 1))
             if q < houses:
-                m = house(rng.uniform(7, 13), rng.uniform(5, 6.5), rng.uniform(2.7, 4.2), int(rng.integers(999)), "logs", np.array(LOGS if rng.random() < 0.7 else (0.36, 0.145, 0.10)) * rng.uniform(0.8, 1.3), "shingles", chimneys=1, below=2.0)
+                m = house(rng.uniform(7, 13), rng.uniform(5, 6.5), rng.uniform(2.7, 4.2), int(rng.integers(999)), "logs", np.array(LOGS if rng.random() < 0.7 else (0.235, 0.092, 0.066)) * rng.uniform(0.8, 1.3), "shingles", chimneys=1, below=2.0)
                 cells.setdefault(at(x, y), []).append(m.moved(rotation(rng.uniform(0, 180)), (x, y, z)))
             else:
                 cells.setdefault(at(x, y), []).append(tree(rng, (x, y, z - 0.15), rng.uniform(*tall), str(rng.choice(kinds)), fine))
+        n = {"beckholmen": 90, "kastellholmen": 70, "lustholmen": 150}.get(name, 0)
+        for q in range(2 * n):                                                          # juniper and sallow in the hollows; stones the ice left
+            i = int(rng.integers(len(land.p)))
+            d0 = rng.uniform(9, 60) if q < n else rng.exponential(5.0)
+            x, y = land.p[i] + land.u[i] * d0
+            z = land.at(x, y)
+            if q < n and z > 1.5:
+                cells.setdefault(at(x, y), []).append(tree(rng, (x, y, z - 0.15), rng.uniform(0.7, 2.4), "bush", 1))
+            elif q >= n and z > -0.3:
+                r = min(1.3, 0.18 + rng.exponential(0.25))
+                cells.setdefault(at(x, y), []).append(grounded(boulder(rng, r).moved(None, (x, y, z + 0.1 * r))))
         out[name] = {k: Kit().add(*v).mesh() for k, v in cells.items()}
-    grown("beckholmen", beckholmen(), 34, ["birch", "pine", "pine", "oak"], 3, 5, tall=(5, 11), lo=11)
+    grown("beckholmen", beckholmen(), 34, ["birch", "pine", "pine", "oak"], 3, 5, tall=(5, 11), lo=11, fine=2)
     grown("kastellholmen", kastellholmen(), 26, ["birch", "pine", "oak"], 1, 6, tall=(5, 11), lo=12)
-    grown("lustholmen", lustholmen(), 90, ["oak", "oak", "birch", "pine"], 5, 7, tall=(8, 15), key=lambda x, y: 0 if y > 60 else 1 if y > -120 else 2, lo=9)
-    grown("blasieholmen", blasieholmen(), 40, ["birch", "oak"], 44, 8, tall=(6, 11), lo=30, avoid=lambda x, y: x > 205 and 235 < y < 470 or x > 185 and 325 < y < 420, key=lambda x, y: 0 if y < 480 else 1)
-    grown("djurgarden", djurgarden(), 250, ["oak", "oak", "oak", "birch", "pine", "spruce"], 9, 9, False, lambda x, y: int(np.searchsorted([1150, 1500, 1950, 2500], x)), (10, 19), 14)
+    grown("lustholmen", lustholmen(), 90, ["oak", "oak", "birch", "pine"], 5, 7, 1, tall=(8, 15), key=lambda x, y: 0 if y > 60 else 1 if y > -120 else 2, lo=9, lines=[(1, 60), (1, -120)])
+    grown("blasieholmen", blasieholmen(), 40, ["birch", "oak"], 44, 8, 1, tall=(6, 11), lo=30, avoid=lambda x, y: x > 205 and 235 < y < 470 or x > 185 and 325 < y < 420, key=lambda x, y: 0 if y < 480 else 1, lines=[(1, 480)])
+    grown("djurgarden", djurgarden(), 250, ["oak", "oak", "oak", "birch", "pine", "spruce"], 9, 9, 0, lambda x, y: int(np.searchsorted([1150, 1500, 1950, 2500], x)), (10, 19), 14, lines=[(0, q) for q in (1150, 1500, 1950, 2500)])
     return out
 
 
@@ -938,7 +1078,7 @@ def _far() -> dict:
     shore = [(-1500, 420), (-900, 300), (-500, 330), (-200, 352), (-60, 380), (-30, 560), (60, 760), (330, 760), (420, 640), (560, 560), (800, 610), (1000, 690), (1500, 800), (2600, 1000)][::-1]
     h = lambda d, x, y: np.where(d < 0, 0.4 * d, 0) + 9 * (1 - np.exp(-np.maximum(d, 0) / 160)) + 26 * ease(200, 1500, d) * noise(x / 500, y / 500, 321, 2.0) + 0.5 * ease(0, 3, d)
     n = Land(shore, [(q[0], 2600) for q in shore], h, 14.0, None, (-6, 0, 2, 8, 20, 45, 90), 9, False, 14.0, 323, grass=lambda x, y, z, fl, d: 0.7 + 0 * x, bare=lambda x, y, z, d: 0.75 * (d < 260) * (x < 60))
-    parts = _parts(n.mesh, lambda x, y: 0 if x < -300 else 1 if x < 450 else 2)
+    parts = _parts(n.mesh, lambda x, y: 0 if x < -300 else 1 if x < 450 else 2, [(0, -300), (0, 450)])
     cells = {k: [m] for k, m in parts.items()}
     for q in range(330):
         x = rng.uniform(-1200, 700)
@@ -949,7 +1089,8 @@ def _far() -> dict:
         cells[0 if x < -300 else 1 if x < 450 else 2].append(m.moved(rotation(rng.choice([0, 90]) + rng.uniform(-8, 8)), (x, y, n.at(x, y))))
     for q, (y, a, b) in enumerate(((1050, -1400, 1500), (700, 700, 2100), (1700, -1400, 2300))):
         line = np.array([(x, y + 130 * math.sin(x / 260 + q)) for x in np.linspace(a, b, 16)])
-        out[("norrmalm wood", q)] = forest(line, 330, 12, lambda x, y: np.nan_to_num(n.z(x, y)), 700 + q, 17.0, 9)
+        for k, m in _parts(forest(line, 330, 12, lambda x, y: np.nan_to_num(n.z(x, y)), 700 + q, 17.0, 9), lambda x, y: 0 if x < -300 else 1 if x < 450 else 2).items():
+            cells[k].append(m)
     x, y = -520, 640                                                                  # Saint Clare's
     cells[0] += [house(44, 18, 12, 706, "brick", BRICK, "copper", "stepped", 0, 0, 5.0).moved(None, (x, y, n.at(x, y))), _square(4.6, 0, 30, 34, 27, BRICK).moved(None, (x - 24, y, n.at(x, y)))]
     for k, v in cells.items():
@@ -972,14 +1113,14 @@ def _hill(p, seed, i=0, j=None, high=30.0) -> Mesh:
     out = p - [600, 300]
     out = out / np.linalg.norm(out, axis=1, keepdims=True)
     s = np.arange(len(p)) * 24.0
-    prof = np.array([0, 6, 40, 110, 200, 320, 900, 2600, 9000])
+    prof = np.array([0, 6, 40, 110, 200, 320, 900, 2600, 60000])
     top = high * (0.45 + 1.1 * noise(s / 420, 0.5, seed, 3.0))
     rng = np.random.default_rng(seed)
     z = top[:, None] * np.array([0, 0.05, 0.4, 0.75, 1.0, 1.02, 1.0, 1.1, 1.2]) + np.array([0, 9, 11, 11, 12, 12, 12, 14, 14]) * rng.uniform(0.7, 1.15, (len(p), 9))
     z[:, 0] = -1.0
     k = ease(200, 1500, prof)[None, :, None]                                        # far out they spread like a fan, so that none cross
     g = np.dstack([p[:, None] + (nn[:, None] * (1 - k) + out[:, None] * k) * prof[None, :, None], z])[i:j]
-    m = surface(g, (0.10, 0.145, 0.072), 0.0)
+    m = surface(g, (0.072, 0.092, 0.056), 0.0)
     m.n *= np.where(m.n[:, 2:] < 0, -1, 1)
     m.o, m.m[:] = m.v * 0.22, _NUM["leaves"]
     m.c = m.c * rng.uniform(0.8, 1.25, (len(m.c), 1))
@@ -987,172 +1128,283 @@ def _hill(p, seed, i=0, j=None, high=30.0) -> Mesh:
 
 
 # --------------------------------------------------------------------------------------------------------------- people, 1620s
-WOOLS = [(0.095, 0.085, 0.080), (0.16, 0.12, 0.09), (0.28, 0.20, 0.13), (0.13, 0.15, 0.19), (0.34, 0.27, 0.18), (0.27, 0.115, 0.09), (0.17, 0.18, 0.13), (0.40, 0.34, 0.26), (0.22, 0.21, 0.20), (0.13, 0.16, 0.20), (0.33, 0.215, 0.12)]
-LINEN, SKIN, FELT = (0.80, 0.77, 0.70), (0.66, 0.47, 0.36), [(0.06, 0.055, 0.05), (0.16, 0.12, 0.09), (0.27, 0.24, 0.21), (0.12, 0.10, 0.09)]
+WOOLS = [(0.070, 0.062, 0.058), (0.13, 0.098, 0.075), (0.20, 0.145, 0.095), (0.095, 0.105, 0.130), (0.26, 0.205, 0.135), (0.20, 0.085, 0.065), (0.125, 0.130, 0.092), (0.30, 0.255, 0.195), (0.165, 0.155, 0.145), (0.085, 0.100, 0.130), (0.235, 0.155, 0.090)]
+LINEN, SKIN, FELT = (0.66, 0.63, 0.56), (0.56, 0.385, 0.295), [(0.05, 0.045, 0.042), (0.12, 0.092, 0.07), (0.20, 0.175, 0.15), (0.09, 0.075, 0.065)]
 
 
-def _cloth(m: Mesh, seed) -> Mesh:
-    m.o = np.stack([np.arctan2(m.v[:, 1], m.v[:, 0] + 1e-6) * 2.0 + 9, np.full(len(m.v), float(seed)), m.v[:, 2]], 1)
+def _cloth(m: Mesh, seed, deep=0.4, around=1.0) -> Mesh:
+    """Dress a mesh in wool: ``deep``, 0 to 1, how deep its folds are."""
+    m.o = np.stack([np.arctan2(m.v[:, 1], m.v[:, 0] + 1e-6) * around + 9, np.full(len(m.v), int(seed) + min(0.95, deep)), m.v[:, 2]], 1)
     m.m[:], m.s[:] = _NUM["cloth"], 0.0
     return m
 
 
-def person(rng, who=None, pose="stand", tall=None, stride=0.0) -> tuple:
+def loft(rings, color, k=12, part=None, wave=None) -> Mesh:
+    """A body from level rings (x, y, z, half its depth, half its width); ``part``: only these angles, (from, to); ``wave(angle, share of the way
+    down the rings)``: how much wider it is there."""
+    th = np.linspace(*(part or (0, 2 * np.pi)), k + 1)
+    q = np.asarray(rings, float)
+    r = 1.0 if wave is None else wave(th[None], np.linspace(0, 1, len(q))[:, None])
+    return surface(np.dstack([q[:, :1] + r * q[:, 3:4] * np.cos(th), q[:, 1:2] + r * q[:, 4:5] * np.sin(th), np.repeat(q[:, 2:3], k + 1, 1)]), color, 0.0)
+
+
+def tube(pts, radii, color, k=8, flat=1.0) -> Mesh:
+    """A limb or a sleeve through these points, closed at its far end."""
+    p, r = np.asarray(pts, float), np.asarray(radii, float)
+    d = np.gradient(p, axis=0)
+    d /= np.maximum(np.linalg.norm(d, axis=1, keepdims=True), 1e-9)
+    s = np.cross(d, [1.0, 0.13, 0.07] if abs(d[0, 0]) < 0.8 else [0.1, 0, 1.0])
+    s /= np.linalg.norm(s, axis=1, keepdims=True)
+    u = np.cross(d, s)
+    th = np.linspace(0, 2 * np.pi, k + 1)
+    g = p[:, None] + r[:, None, None] * (np.cos(th)[None, :, None] * s[:, None] * flat + np.sin(th)[None, :, None] * u[:, None])
+    m = surface(np.concatenate([g, np.repeat(p[-1:, None] + 0.35 * r[-1] * d[-1:, None], k + 1, 1)]), color, 0.0)
+    out = m.v - np.repeat(np.concatenate([p, p[-1:]]), k + 1, 0)
+    m.n = out / np.maximum(np.linalg.norm(out, axis=1, keepdims=True), 1e-9)
+    return m
+
+
+def _head(rng, who, woman, skin, fine) -> Mesh:
+    """A head with its hair and what is worn on it; the chin at z = 0, facing +x."""
+    n = 12 if fine else 7
+    pick = lambda a: np.array(a[rng.integers(len(a))]) * rng.uniform(0.85, 1.2)
+    rings = [(.040, 0, .000, .020, .020), (.034, 0, .010, .046, .040), (.022, 0, .045, .067, .057), (.012, 0, .090, .083, .067), (.007, 0, .130, .089, .072), (0, 0, .170, .087, .072), (-.005, 0, .205, .070, .059), (-.008, 0, .232, .022, .020)]
+    m = loft(rings if fine else rings[1::2] + rings[-1:], skin, n)
+    x, y, z = m.v.T
+    red = np.exp(-(((z - 0.075) / 0.028) ** 2 + ((np.abs(y) - 0.042) / 0.025) ** 2)) * (x > 0.02)                    # cheeks
+    eye = np.exp(-(((z - 0.127) / 0.015) ** 2 + ((np.abs(y) - 0.034) / 0.020) ** 2)) * (x > 0.03)                     # sockets
+    m.c = m.c * (1 + red[:, None] * [0.10, -0.14, -0.16]) * (1 - 0.40 * eye[:, None]) * (1 - 0.18 * (z < 0.02))[:, None]
+    ms = [m]
+    if fine:
+        v = np.array([[.094, 0, .138], [.092, .013, .092], [.092, -.013, .092], [.118, 0, .096]])                      # the nose
+        ms.append(Mesh(v[[0, 1, 3, 0, 3, 2, 1, 2, 3]], np.arange(9).reshape(3, 3), np.repeat([[.6, .75, .2], [.6, -.75, .2], [.4, 0, -.9]], 3, 0), np.tile(skin * 1.02, (9, 1)), np.zeros(9)))
+        for sy in (-1, 1):                                                             # eyes, and brows over them
+            for z0, z1, w, dark in ((.120, .129, .012, 0.13), (.142, .147, .017, 0.45)):
+                q = [(.0905 - .10 * abs(y0) + .003, y0, z_) for y0, z_ in ((sy * .034 - w, z0), (sy * .034 + w, z0), (sy * .034 + w, z1), (sy * .034 - w, z1))]
+                ms.append(Mesh(np.array(q), np.array([[0, 1, 2], [0, 2, 3]]), np.tile([1.0, 0, 0], (4, 1)), np.tile(skin * dark, (4, 1)), np.zeros(4)))
+        q = [(.0905, y0, z_) for y0, z_ in ((-.020, .057), (.020, .057), (.020, .062), (-.020, .062))]
+        ms.append(Mesh(np.array(q), np.array([[0, 1, 2], [0, 2, 3]]), np.tile([1.0, 0, 0], (4, 1)), np.tile(skin * [.62, .45, .45], (4, 1)), np.zeros(4)))
+    hair = pick([(0.13, 0.085, 0.052), (0.27, 0.19, 0.105), (0.33, 0.25, 0.15), (0.065, 0.05, 0.04), (0.36, 0.34, 0.31)])
+    sd, shag = int(rng.integers(90)), rng.uniform(0, 6)
+    rough = lambda a, u: 1 + 0.05 * u * np.sin(7 * a + shag) + 0.03 * u * np.sin(13 * a + 2 * shag)
+    if not woman:
+        long = rng.uniform(-0.035, 0.05) if who == "man" else rng.uniform(0.0, 0.07)
+        ms.append(_cloth(loft([(-.008, 0, .238, .020, .018), (-.008, 0, .205, .083, .070), (-.010, 0, .150, .100, .084), (-.014, 0, .080, .100, .086), (-.020, 0, long, .094, .086)], hair, 10 if fine else 6, (0.95, 2 * np.pi - 0.95), rough), sd, 0.8, 2.0))
+        ms.append(_cloth(loft([(-.008, 0, .243, .010, .010), (-.006, 0, .236, .045, .040), (-.004, 0, .212, .080, .068), (-.001, 0, .180, .0925, .076)], hair, n, None, rough), sd, 0.6, 2.0))
+        if who == "man" and rng.random() < 0.7:                                        # a pointed beard, moustaches
+            ms.append(_cloth(loft([(.022, 0, .070, .073, .060), (.028, 0, .035, .064, .052), (.040, 0, .000, .046, .038), (.056, 0, -.028, .020, .016)], hair * 0.9, 6, (-1.0, 1.0)), sd, 0.7, 2.0))
+    wear = rng.random()
+    if woman and wear < 0.80:                                                           # a coif of linen, tied or loose at the nape
+        fall = -.05 if rng.random() < 0.4 else .02
+        ms.append(_cloth(loft([(-.010, 0, .247, .020, .018), (-.010, 0, .222, .076, .066), (-.008, 0, .165, .108, .090), (-.012, 0, .095, .110, .092), (-.022, 0, fall, .092, .088 + (.03 if fall < 0 else 0))], np.array(LINEN) * rng.uniform(0.75, 1.0), 12 if fine else 7, (0.88, 2 * np.pi - 0.88)), sd, 0.5, 2.0))
+        ms.append(_cloth(loft([(-.008, 0, .248, .010, .010), (-.006, 0, .240, .050, .044), (-.003, 0, .214, .086, .074), (0.0, 0, .178, .0965, .080)], np.array(LINEN) * 0.9, n), sd, 0.3, 2.0))
+    elif woman:
+        ms.append(_cloth(loft([(-.010, 0, .240, .020, .018), (-.008, 0, .205, .084, .072), (-.010, 0, .140, .102, .086), (-.020, 0, .060, .092, .080), (-.040, 0, .020, .050, .050)], hair, 10 if fine else 6, (0.92, 2 * np.pi - 0.92), rough), sd, 0.6, 2.0))
+        ms.append(_cloth(loft([(-.008, 0, .245, .010, .010), (-.006, 0, .238, .045, .040), (-.004, 0, .212, .080, .068), (-.001, 0, .186, .0925, .076)], hair, n), sd, 0.6, 2.0))
+    if wear < 0.90 if not woman else wear < 0.28 or wear > 0.88:
+        b = {"man": rng.uniform(0.18, 0.225), "worker": rng.uniform(0.115, 0.17), "child": 0.15}.get(who, 0.185)      # brims were wide, crowns middling high
+        h = rng.uniform(0.105, 0.155) if who == "man" else rng.uniform(0.075, 0.11)
+        felt, ph = pick(FELT), rng.uniform(0, 6.28)
+        k = 14 if fine else 8
+        th = np.linspace(0, 2 * np.pi, k + 1)
+        rows = [(b, -0.004), (b * 0.985, 0.006), (0.118, 0.012), (0.106, 0.045), (0.098, 0.75 * h), (0.080, h), (0.004, h + 0.004)]
+        g = np.array([np.stack([r * 1.06 * np.cos(th), 0.94 * r * np.sin(th), z_ + (0.018 * np.sin(2 * th + ph) + 0.008 * np.sin(3 * th)) * max(0.0, (r - 0.10) / 0.1)], 1) for r, z_ in rows])
+        hat = surface(g, felt, 0.0)
+        hat.c[2 * (k + 1):3 * (k + 1)] *= 0.55                                          # the band
+        parts = [_cloth(hat, sd, 0.15)]
+        if who == "man" and rng.random() < 0.28:
+            f = tube([(-0.02, 0.105, 0.03), (-0.10, 0.13, 0.085), (-0.20, 0.13, 0.075), (-0.27, 0.11, 0.03)], [0.012, 0.030, 0.026, 0.008], pick([(0.62, 0.58, 0.50), (0.33, 0.07, 0.055), (0.52, 0.42, 0.18)]), 5, 0.4)
+            parts.append(f)
+        ms.append(Mesh.join(*parts).moved(rotation(0, float(rng.normal(-3, 4)), float(rng.normal(0, 5))), (-0.006, 0, 0.176)))
+    return Mesh.join(*ms)
+
+
+def person(rng, who=None, pose="stand", tall=None, stride=0.0, fine=True) -> tuple:
     """Somebody in the clothes of the 1620s, facing +x: (the body, the arm that waves or None, that arm's shoulder).  ``who``: man, woman, child,
-    worker, rower; ``pose``: stand, wave, point, sit, or work."""
+    worker, rower; ``pose``: stand, wave, point, sit, work, or armless (the arms are somebody else's business); ``fine``: for a camera within 40 m."""
     who = who or str(rng.choice(["man", "woman", "worker", "child"], p=[0.42, 0.33, 0.16, 0.09]))
     pick = lambda a: np.array(a[rng.integers(len(a))]) * rng.uniform(0.85, 1.2)
     coat, under, sd = pick(WOOLS), pick(WOOLS), int(rng.integers(90))
-    parts, k = [], 9
+    parts, k = [], 12 if fine else 7
     sit = pose == "sit"
     hip = 0.42 if sit else 0.90
-
-    def round_(rows, color, squash=1.0, at=(0, 0, 0), n=k):
-        parts.append(_cloth(turned(rows, color, n, squash=squash), sd).moved(None, at))
-
-    def limb(a, b, r, color, r2=None, to=parts):
-        m = beam(a, b, r, color, r2, 6)
-        m.o, m.m[:] = m.v * [3, 0, 1] + [0, sd, 0], _NUM["cloth"]
-        to.append(m)
-    woman = who == "woman" or (who == "child" and rng.random() < 0.5)
-    if woman and not sit:
-        w = rng.uniform(0.30, 0.38)
-        round_([(w * 1.08, 0.03), (w, 0.30), (w * 0.82, 0.62), (0.23, 0.93), (0.165, 1.03)], under, 1.12)
-        if rng.random() < 0.7:                                                        # an apron, on the front half
-            th = np.linspace(-0.9, 0.9, 6)
-            rows = ((w * 1.02 + 0.012, 0.16), (w * 0.84 + 0.012, 0.62), (0.242, 0.93), (0.18, 1.03))
-            parts.append(_cloth(surface(np.array([np.stack([r * np.cos(th), 1.12 * r * np.sin(th), np.full(6, z)], 1) for r, z in rows]), np.array(LINEN) * rng.uniform(0.7, 1.0)), sd))
-    else:
-        hose = pick([(0.36, 0.33, 0.28), (0.14, 0.13, 0.13), (0.30, 0.12, 0.09), (0.50, 0.46, 0.38)])
-        for side in (-1, 1):
-            y, s = 0.10 * side, 0.30 * stride * side
-            if sit:
-                limb((0, y, hip + 0.08), (0.44, 1.5 * y, hip + 0.06), 0.105, under, 0.085)
-                limb((0.44, 1.5 * y, hip + 0.06), (0.52, 1.5 * y, 0.08), 0.055, hose, 0.045)
-                foot = (0.58, 1.5 * y, 0.04)
-            else:                                                                     # full breeches gathered at the knee, stockings, shoes
-                limb((0, y, 0.95), (0.5 * s, 1.12 * y, 0.66), 0.115, under, 0.125)
-                limb((0.5 * s, 1.12 * y, 0.66), (0.62 * s, 1.1 * y, 0.45), 0.125, under, 0.068)
-                limb((0.62 * s, 1.1 * y, 0.46), (s, 1.1 * y, 0.06), 0.056, hose, 0.042)
-                foot = (s + 0.05, 1.15 * y, 0.04)
-            parts.append(turned([(0.10, -0.04), (0.10, 0.01), (0.045, 0.06)], (0.07, 0.055, 0.045), 6, squash=0.5).moved(None, foot))
     z = hip - 0.90
-    lean = 0.28 if pose == "work" else 0.0
-    skirt = 0.19 if not woman else 0.165                                               # the doublet or bodice
-    round_([(skirt + 0.02, z + 0.86), (0.158, z + 1.03), (0.172, z + 1.22), (0.168, z + 1.36), (0.105, z + 1.45), (0.052, z + 1.49)], coat, 1.28)
-    cape = who in ("man", "woman") and rng.random() < (0.45 if who == "man" else 0.30) and pose != "work"
+    woman = who == "woman" or (who == "child" and rng.random() < 0.5)
+    lean = 0.28 if pose == "work" else rng.normal(0.02, 0.025)
+    side_, turn = float(rng.choice([-1, 1])), 0.0 if sit or pose == "work" else rng.uniform(-14, 14)
+    sway = 0.0 if sit else 0.030 * side_ * rng.uniform(0.3, 1.2)                         # the weight on one leg, the shoulders the other way
+    put = lambda m, deep=0.3, around=1.0: parts.append(_cloth(m, sd, deep, around))
+    def limb(to, pts, r, c, deep=0.4):
+        if fine:                                                                        # bent, not broken
+            from scipy.interpolate import PchipInterpolator
+            u = np.r_[0, np.cumsum(np.linalg.norm(np.diff(np.asarray(pts, float), axis=0), axis=1))]
+            w = np.sort(np.r_[u, 0.5 * (u[1:] + u[:-1])])
+            bend = np.asarray(PchipInterpolator(u, np.asarray(pts, float))(w))
+            bend[1:-1] = 0.25 * bend[:-2] + 0.5 * bend[1:-1] + 0.25 * bend[2:]
+            pts, r = bend, PchipInterpolator(u, r)(w)
+        to.append(_cloth(tube(pts, r, c, 8 if fine else 5), sd, deep, 1.0))
+    if woman and not sit:
+        w, ph, folds = rng.uniform(0.86, 1.10), rng.uniform(0, 6.28), int(rng.integers(6, 9))
+        ruck = lambda a, u: 1 + u ** 0.8 * (0.060 * np.sin(folds * a + ph) + 0.030 * np.sin((folds + 4) * a + 2.1 * ph))
+        rows = [(0, sway * 0.6, 1.06, .112, .142), (0, sway, 0.99, .150, .190), (0, sway, 0.90, .185 * w, .225 * w), (0.01, 0.8 * sway, 0.55, .235 * w, .275 * w), (0.01, 0.4 * sway, 0.25, .275 * w, .315 * w), (0.01, 0, 0.02, .300 * w, .340 * w)]
+        put(loft(rows, under, 22 if fine else 11, None, ruck), 0.75, 1.0)
+        if rng.random() < 0.65:                                                        # an apron, on the front of it
+            low = int(rng.choice([4, 5]))
+            put(loft([(a + 0.004, b, c, d + 0.012, e + 0.012) for a, b, c, d, e in rows[:low]], np.array(LINEN) * rng.uniform(0.55, 0.95) * (1 if rng.random() < 0.7 else np.array([0.5, 0.6, 0.8])), 9 if fine else 5, (-0.95, 0.95), lambda a, u: ruck(a, u * (low - 1) / 5)), 0.6)
+    else:
+        hose = pick([(0.27, 0.245, 0.205), (0.10, 0.095, 0.095), (0.20, 0.085, 0.065), (0.36, 0.325, 0.265), (0.16, 0.15, 0.13)])
+        wide = rng.uniform(0.95, 1.15)
+        ahead = 0.0 if stride else rng.uniform(0.0, 0.11) * rng.choice([-1, 1])
+        for side in (-1, 1):
+            y, s = 0.088 * side, 0.30 * stride * side + ahead * side
+            if sit:
+                limb(parts, [(-0.02, y, hip + 0.05), (0.22, 1.35 * y, hip + 0.09), (0.44, 1.6 * y, hip + 0.06)], [0.105, 0.105, 0.080], under, 0.6)
+                limb(parts, [(0.44, 1.6 * y, hip + 0.06), (0.49, 1.6 * y, 0.26), (0.50, 1.6 * y, 0.08)], [0.062, 0.055, 0.038], hose, 0.15)
+                foot = (0.50, 1.6 * y, 0.0)
+            else:                                                                     # full breeches gathered at the knee, stockings, shoes
+                yy, yk = y + sway, 1.15 * y + 0.5 * sway
+                limb(parts, [(0, 0.7 * yy, 1.01), (0, yy, 0.94), (0.25 * s, 1.08 * yy, 0.82), (0.45 * s + 0.01, yk, 0.66), (0.55 * s + 0.015, yk, 0.54), (0.60 * s + 0.01, yk, 0.49)], [0.070, 0.100 * wide, 0.116 * wide, 0.122 * wide, 0.098 * wide, 0.062], under, 0.65)
+                limb(parts, [(0.60 * s + 0.01, yk, 0.52), (0.72 * s - 0.012, 1.15 * y, 0.34), (0.95 * s - 0.01, 1.15 * y, 0.08)], [0.056, 0.060, 0.036], hose, 0.15)
+                foot = (s, 1.18 * y, 0.0)
+            t_ = math.radians(16 * side)
+            d = np.array([math.cos(t_), math.sin(t_), 0])
+            shoe = tube([np.array(foot) + d * q + [0, 0, h] for q, h in ((-0.06, 0.045), (0.02, 0.055), (0.11, 0.035), (0.17, 0.028))], [0.038, 0.044, 0.040, 0.026], np.array((0.055, 0.045, 0.037)), 7 if fine else 5)
+            shoe.v[:, 2] = np.maximum(shoe.v[:, 2], foot[2] + 0.004)
+            parts.append(shoe)
+    # from here up everything is turned and leans together: ``upper``
+    legs, parts = parts, []
+    low = z + (0.86 if not woman else 0.97)
+    body = [(0, 0.9 * sway, low, .172, .212), (0, 0.85 * sway, z + 0.97, .142, .176), (0, 0.8 * sway, z + 1.05, .114, .148), (0.004, 0.4 * sway, z + 1.17, .128, .166), (0.006, 0, z + 1.29, .132, .184), (0.0, 0, z + 1.375, .112, .176), (-0.006, 0, z + 1.435, .078, .122), (-0.008, 0, z + 1.475, .054, .066)]
+    if woman:
+        body[0] = (0, 0.8 * sway, low, .124, .158)
+        del body[1]
+        body[3] = (0.018, 0, z + 1.28, .140, .170)
+    fat = rng.uniform(0.0, 0.22) if who in ("man", "woman") and rng.random() < 0.35 else 0.0
+    body = [(a + 0.05 * fat, b, c, d * (1 + fat), e * (1 + 0.7 * fat)) for a, b, c, d, e in body[:4]] + body[4:]
+    put(loft(body, coat, 14 if fine else 8), 0.22)
+    cape = who in ("man", "woman") and rng.random() < (0.42 if who == "man" else 0.30) and pose not in ("work", "armless", "sit")
+    skin = np.array(SKIN) * rng.uniform(0.82, 1.08)
+    parts.append(tube([(-0.008, 0, z + 1.44), (0.0, 0, z + 1.54)], [0.052, 0.047], skin * 0.85, 8 if fine else 5))
+    if who != "worker" or rng.random() < 0.3:                                             # a falling collar, or a kerchief over the shoulders
+        ln = np.array(LINEN) * rng.uniform(0.75, 1.0)
+        put(loft([(-0.004, 0, z + 1.505, .054, .056), (-0.004, 0, z + 1.475, .078, .090), (0.0, 0, z + (1.41 if not woman else 1.37), .128, .172 if not woman else .186)], ln, k), 0.35)
     if cape:
-        th = np.linspace(0.62, 2 * np.pi - 0.62, 9)
-        low = z + rng.uniform(0.52, 0.80)
-        rows = ((0.075, z + 1.48), (0.20, z + 1.40), (0.235, z + 1.15), (0.29, low))
-        parts.append(_cloth(surface(np.array([np.stack([r * np.cos(th) - 0.02, 1.25 * r * np.sin(th), np.full(9, h)], 1) for r, h in rows]), pick(WOOLS) * 0.9), sd))
-    if who != "worker" or rng.random() < 0.3:                                             # a falling collar
-        round_([(0.135, z + 1.425), (0.12, z + 1.462), (0.055, z + 1.50)], np.array(LINEN), 1.22, n=8)
-    skin = np.array(SKIN) * rng.uniform(0.88, 1.08)
-    parts.append(beam((0, 0, z + 1.45), (0.012, 0, z + 1.56), 0.048, skin, k=6, paint="plain"))
-    head = [(0.02, -0.125), (0.062, -0.10), (0.082, -0.04), (0.088, 0.02), (0.078, 0.08), (0.045, 0.118), (0.005, 0.128)]
-    parts.append(turned(head, skin, 9, squash=0.84).moved(None, (0.018, 0, z + 1.635)))
-    parts.append(beam((0.10, 0, z + 1.65), (0.118, 0, z + 1.615), 0.014, skin * 0.95, 0.017, 4, "plain"))
-    for sy in (-0.032, 0.032):                                                         # the shadow of the eyes
-        v = np.array([[0.099, sy - 0.015, z + 1.648], [0.099, sy + 0.015, z + 1.648], [0.099, sy + 0.015, z + 1.664], [0.099, sy - 0.015, z + 1.664]])
-        parts.append(Mesh(v, np.array([[0, 1, 2], [0, 2, 3]]), np.tile([1.0, 0, 0], (4, 1)), np.tile(skin * 0.35, (4, 1)), np.zeros(4)))
-    hair = pick([(0.20, 0.13, 0.08), (0.42, 0.30, 0.16), (0.50, 0.38, 0.22), (0.10, 0.075, 0.06), (0.55, 0.53, 0.50)])
-    if not woman:
-        round_([(0.098, -0.10), (0.103, 0.0), (0.095, 0.09), (0.03, 0.135)], hair, 0.92, (-0.022, 0, z + 1.63), 8)
-        if who == "man" and rng.random() < 0.6:
-            parts.append(turned([(0.008, -0.075), (0.036, -0.02), (0.046, 0.03)], hair * 0.9, 6).moved(None, (0.072, 0, z + 1.565)))
-    top = z + 1.70
-    if woman and rng.random() < 0.72:                                                   # a linen cap or kerchief
-        round_([(0.10, -0.13), (0.112, -0.03), (0.108, 0.06), (0.06, 0.118), (0.01, 0.13)], np.array(LINEN) * rng.uniform(0.85, 1.0), 0.92, (-0.020, 0, z + 1.645), 9)
-        if rng.random() < 0.3:
-            round_([(0.19, 0.0), (0.185, 0.02), (0.10, 0.025), (0.085, 0.10), (0.01, 0.115)], pick(FELT), 1.0, (0, 0, top), 10)
-    elif rng.random() < 0.9:
-        b = {"man": rng.uniform(0.19, 0.25), "worker": 0.125, "child": 0.15}.get(who, 0.18)        # brims were wide, crowns middling high
-        h = rng.uniform(0.12, 0.17) if who == "man" else 0.10
-        felt = pick(FELT)
-        round_([(b, 0.012), (b * 0.97, 0.022), (0.108, 0.018), (0.098, 0.06), (0.084, h), (0.05, h + 0.012), (0.004, h + 0.010)], felt, 0.96, (0, 0, top), 11)
-        if who == "man" and rng.random() < 0.35:
-            limb((-0.05, 0.10, top + 0.04), (-0.24, 0.12, top + 0.09), 0.03, pick([(0.80, 0.76, 0.68), (0.45, 0.10, 0.08), (0.75, 0.62, 0.25)]), 0.012)
+        ph, low = rng.uniform(0, 6.28), z + rng.uniform(0.40, 0.72)
+        ruck = lambda a, u: 1 + 0.085 * u * np.sin(6 * a + ph) + 0.04 * u * np.sin(11 * a + 2 * ph)
+        gap = rng.uniform(0.75, 1.25)
+        put(loft([(-0.014, 0, z + 1.475, .075, .080), (-0.016, 0, z + 1.425, .115, .165), (-0.014, 0, z + 1.30, .175, .232), (-0.02, 0, z + 1.02, .215, .262), (-0.03, 0, low, .250, .290)], pick(WOOLS) * 0.85, 16 if fine else 9, (gap, 2 * np.pi - gap), ruck), 0.7)
+        if who == "man":
+            put(loft([(-0.014, 0, z + 1.495, .062, .068), (-0.016, 0, z + 1.44, .130, .178), (-0.018, 0, z + 1.38, .158, .212)], pick(WOOLS) * 0.7, k, (gap - 0.1, 2 * np.pi - gap + 0.1)), 0.3)
+    look_ = float(np.clip(rng.normal(0, 17), -45, 45)) if pose != "work" else 0.0
+    parts.append(_head(rng, who, woman, skin, fine).moved(rotation(look_, float(rng.normal(-2, 4)), float(rng.normal(0, 4))), (0.012, 0, z + 1.512)))
     arm = None
+    sleeve = coat if rng.random() < 0.75 else np.array(LINEN) * 0.75
+    both = str(rng.choice(["hang", "clasp", "fold", "hip", "hang"]))
     for side in (-1, 1):
-        a = np.array([0.0, 0.205 * side, z + 1.385])
+        if pose == "armless":
+            break
+        a = np.array([0.0, 0.176 * side, z + 1.385])
         lift = side < 0 and pose in ("wave", "point")
         to = [] if lift else parts
-        if pose == "sit":
-            el, ha = a + [0.20, 0.05 * side, -0.20], a + [0.46, -0.02 * side, -0.24]
+        if sit:
+            el, ha = a + [0.16, 0.07 * side, -0.22], a + [0.44, -0.01 * side, -0.22]
         elif pose == "work":
-            el, ha = a + [0.18, 0.05 * side, -0.24], a + [0.42, -0.06 * side, -0.38]
+            el, ha = a + [0.18, 0.07 * side, -0.22], a + [0.42, -0.06 * side, -0.38]
         elif lift and pose == "point":
-            el, ha = a + [0.26, -0.03, 0.03], a + [0.53, 0.02, 0.10]
+            el, ha = a + [0.25, -0.06, 0.00], a + [0.51, -0.02, 0.09]
         elif lift:
-            el, ha = a + [0.05, -0.13, 0.22], a + [0.09, -0.16, 0.50]
+            up = rng.uniform(-0.05, 0.12)
+            el, ha = a + [0.06, -0.16, 0.16 + up], a + [0.10, -0.15, 0.42 + up]
         else:
-            fold = rng.random() < 0.35
-            el = a + [-0.04 - 0.15 * stride * side, 0.07 * side, -0.27]
-            ha = el + ([0.20, -0.10 * side, 0.02] if fold else [0.09 - 0.15 * stride * side, 0.0, -0.23])
-        limb(a, el, 0.062, coat, 0.052, to)
-        limb(el, ha, 0.050, coat, 0.040, to)
+            how = both if rng.random() < 0.8 else "hang"
+            j = rng.normal(0, 0.018, 3)
+            if how == "clasp":                                                          # hands together before the belly
+                el, ha = a + [0.04, 0.085 * side, -0.27] + j, np.array([0.20, 0.035 * side, z + 1.03])
+            elif how == "fold":                                                         # arms crossed
+                el, ha = a + [0.08, 0.075 * side, -0.25] + j, np.array([0.185, -0.075 * side, z + 1.165 + 0.02 * side])
+            elif how == "hip" and side == side_:
+                el, ha = a + [-0.08, 0.19 * side, -0.24] + j, np.array([0.05, 0.175 * side, z + 1.03])
+            else:
+                el = a + [-0.03 - 0.15 * stride * side, 0.060 * side, -0.27] + j
+                ha = el + [0.09 - 0.15 * stride * side, 0.010 * side, -0.215] + 0.5 * j
         d = (ha - el) / np.linalg.norm(ha - el)
-        to.append(beam(ha - 0.02 * d, ha + 0.035 * d, 0.045, LINEN, 0.046, 6, "plain"))
-        to.append(beam(ha + 0.02 * d, ha + 0.13 * d, 0.032, skin, 0.018, 5, "plain"))
+        limb(to, [a + [0, -0.075 * side, 0.030], a + [0, -0.025 * side, 0.016], a + 0.14 * (el - a), 0.5 * a + 0.5 * el, el, 0.5 * el + 0.5 * ha, ha], [0.030, 0.056, 0.067, 0.062, 0.055, 0.050, 0.037], sleeve, 0.5)
+        to.append(tube([ha - 0.035 * d, ha + 0.012 * d], [0.046, 0.041], np.array(LINEN) * (0.9 if who != "worker" else 0.6), 7 if fine else 5))
+        to.append(tube([ha, ha + 0.055 * d, ha + 0.115 * d, ha + 0.155 * d], [0.026, 0.040, 0.034, 0.016], skin * 0.95, 6 if fine else 4, 0.6))
         if lift:
             if pose == "wave" and rng.random() < 0.45:                                   # a hat or a kerchief in the hand
-                if rng.random() < 0.5:
-                    p = ha + 0.12 * d
-                    v = p + np.array([[0, 0, 0], [0.02, -0.26, 0.10], [0.04, -0.30, -0.10], [0.02, -0.08, -0.16]])
-                    to.append(Mesh(v, np.array([[0, 1, 2], [0, 2, 3]]), np.tile([1.0, 0, 0.2], (4, 1)), np.tile(LINEN, (4, 1)), np.zeros(4)))
+                if rng.random() < 0.4:
+                    p, u, w = ha + 0.11 * d, np.linspace(0, 1, 5)[:, None], np.linspace(-1, 1, 4)[None]
+                    g = np.dstack([p[0] + 0.05 * np.sin(5 * u + 2 * w), p[1] - 0.30 * u + 0.02 * w, p[2] + 0.10 * w * (0.25 + u) - 0.16 * u ** 2 + 0.03 * np.sin(6 * u)])
+                    to.append(_cloth(surface(g, np.array(LINEN) * 0.9, 0.0), sd, 0.5))
                 else:
-                    to.append(turned([(0.20, 0.0), (0.19, 0.012), (0.10, 0.012), (0.085, 0.13), (0.01, 0.14)], pick(FELT), 9).moved(rotation(0, 60, 0), ha + 0.16 * d))
+                    to.append(turned([(0.19, 0.0), (0.185, 0.010), (0.112, 0.014), (0.100, 0.07), (0.080, 0.12), (0.005, 0.125)], pick(FELT), 11).moved(rotation(0, float(rng.uniform(35, 80)), 0), ha + 0.15 * d))
             arm = (Mesh.join(*to), a)
-    s = tall or (rng.uniform(0.60, 0.78) if who == "child" else rng.uniform(0.93, 1.05) * (0.94 if woman else 1.0))
-    body = Mesh.join(*parts)
-    if lean:
-        body.v[:, 0] += lean * np.maximum(body.v[:, 2] - 0.85, 0)
+    s = tall or (rng.uniform(0.60, 0.78) if who == "child" else rng.uniform(0.94, 1.06) * (0.94 if woman else 1.0))
+    up = Mesh.join(*parts)
+    r, foot = rotation(turn), np.array([0, 0, z + 0.95])
+    slope = rotation(0, 0, float(-side_ * rng.uniform(0, 3)))
+
+    def pose_(m):
+        q = (m.v - foot) @ (r @ slope).T
+        q[:, 0] += lean * np.maximum(q[:, 2], 0)
+        return Mesh(q + foot, m.f, m.n @ (r @ slope).T, m.c, m.s, m.o, m.m)
+    up = pose_(up)
+    body = Mesh.join(*legs, up) if legs else up
     body.v = body.v * s
     if arm:
-        arm[0].v = arm[0].v * s
-        arm = (arm[0], arm[1] * s)
+        q = pose_(Mesh(np.tile(arm[1], (3, 1)), np.zeros((0, 3), int), np.zeros((3, 3)), np.zeros((3, 3)), np.zeros(3))).v[0]
+        a = pose_(arm[0])
+        a.v = a.v * s
+        arm = (a, q * s)
     return body, arm
 
 
 class People:
-    """Many people as one mesh, whose raised arms are turned for each moment."""
+    """Many people as one mesh, whose raised arms are turned for each moment, and who shift a little on their feet."""
 
     def __init__(self, rng, places, waving=0.3, who=None):
-        """``places``: (x, y, z, heading) of each."""
-        bodies, arms, piv, ax, ph, rate, base = [], [], [], [], [], [], 0
-        for x, y, z, turn in places:
+        """``places``: (x, y, z, heading) of each, and, if one likes, whether it will be seen from near."""
+        bodies, arms, piv, ax, ph, rate, foot, shift = [], [], [], [], [], [], [], []
+        for x, y, z, turn, *fine in places:
             u = rng.random()
-            body, arm = person(rng, who, "wave" if u < waving else "point" if u < waving + 0.08 else "stand")
+            body, arm = person(rng, who, "wave" if u < waving else "point" if u < waving + 0.08 else "stand", fine=fine[0] if fine else True)
             r = rotation(turn)
             bodies.append(body.moved(r, (x, y, z)))
+            own = (rng.uniform(0, 6.28), rng.uniform(0.35, 0.8), rng.uniform(0.004, 0.016), turn)
+            foot += [(z, *own)] * len(body.v)
             if arm:
                 m = arm[0].moved(r, (x, y, z))
                 arms.append(m)
                 n = len(m.v)
+                shift += [(z, *own)] * n
                 piv.append(np.tile(r @ arm[1] + (x, y, z), (n, 1)))
                 ax.append(np.tile(r @ [1.0, 0, 0], (n, 1)))
                 ph.append(np.full(n, rng.uniform(0, 6.28)))
-                rate.append(np.full(n, rng.uniform(4.5, 8.0) if u < waving else 0.6))
+                rate.append(np.full(n, rng.uniform(4.0, 7.0) if u < waving else 0.6))
         self.still = sum(len(b.v) for b in bodies)
         self.mesh = Mesh.join(*bodies, *arms)
+        q = np.array(foot + shift)
+        self.high, self.a, self.b, self.much = np.maximum(self.mesh.v[:, 2] - q[:, 0], 0), q[:, 1], q[:, 2], q[:, 3]
+        self.way = np.stack([-np.sin(np.radians(q[:, 4])), np.cos(np.radians(q[:, 4])), 0 * self.a], 1)
         if arms:
             self.piv, self.ax, self.ph, self.rate = np.concatenate(piv), np.concatenate(ax), np.concatenate(ph), np.concatenate(rate)
             self.rel, self.nor = self.mesh.v[self.still:] - self.piv, self.mesh.n[self.still:].copy()
 
     def at(self, t: float) -> Mesh:
         m = self.mesh
-        if self.still == len(m.v):
-            return m
-        a = np.where(self.rate > 1, 0.42, 0.05) * np.sin(self.rate * t + self.ph) + np.where(self.rate > 1, -0.10, 0)
-        rest = np.clip(np.sin(0.23 * t + 3 * self.ph) * 4 + 3.2, 0, 1)                    # they tire, and start again
-        a = a * rest
-        c, s = np.cos(a)[:, None], np.sin(a)[:, None]
+        v, n = m.v.copy(), m.n
+        if self.still < len(m.v):
+            a = np.where(self.rate > 1, 0.38, 0.05) * np.sin(self.rate * t + self.ph) + np.where(self.rate > 1, -0.10, 0)
+            rest = np.clip(np.sin(0.23 * t + 3 * self.ph) * 4 + 3.2, 0, 1)                    # they tire, and start again
+            a = a * rest
+            c, s = np.cos(a)[:, None], np.sin(a)[:, None]
 
-        def turn(q):
-            return q * c + np.cross(self.ax, q) * s + self.ax * (self.ax * q).sum(1, keepdims=True) * (1 - c)
-        v, n = m.v.copy(), m.n.copy()
-        v[self.still:], n[self.still:] = self.piv + turn(self.rel), turn(self.nor)
+            def turn(q):
+                return q * c + np.cross(self.ax, q) * s + self.ax * (self.ax * q).sum(1, keepdims=True) * (1 - c)
+            n = m.n.copy()
+            v[self.still:], n[self.still:] = self.piv + turn(self.rel), turn(self.nor)
+        v += (self.much * self.high * (np.sin(self.b * t + self.a) + 0.5 * np.sin(2.3 * self.b * t + 2 * self.a)))[:, None] * self.way
         return Mesh(v, m.f, n, m.c, m.s, m.o, m.m)
 
 
@@ -1163,7 +1415,7 @@ def _people(kind: str) -> dict:
     by = {}
 
     def stand(group, cell, x, y, z, turn):
-        by.setdefault((group, cell), []).append((x, y, z, turn + rng.normal(0, 22)))
+        by.setdefault((group, cell), []).append((x, y, z, turn + rng.normal(0, 22), group == "city" and -115 < y < 75))
     if kind == "quay":
         n = 0
         while n < 230:                                                               # in knots of a few, thickest near the ship
@@ -1206,131 +1458,296 @@ def crowd(kind: str = "quay", t: float = 0.0) -> Mesh:
 
 # ---------------------------------------------------------------------------------------------------------------- ships, boats
 ANCHORED = [(150.0, -190.0, 205.0, 34.0), (118.0, -395.0, 188.0, 28.0), (560.0, -540.0, 215.0, 38.0), (-6.0, 262.0, 170.0, 24.0), (690.0, 90.0, 220.0, 30.0)]   # x, y, heading, length
-MOORED = [(22.0, -262.0, 268.0, 26.0), (5.0, -478.0, 262.0, 22.0)]
+MOORED = [(11.5, -262.0, 269.0, 26.0), (-4.5, -478.0, 262.0, 22.0)]
 BOATS = [(75.0, -45.0, 240.0, "row"), (58.0, 40.0, 300.0, "row"), (105.0, -110.0, 200.0, "sail"), (300.0, -610.0, 10.0, "row"), (420.0, -760.0, 350.0, "sail"), (820.0, -640.0, 20.0, "row"),
          (1130.0, -700.0, 5.0, "sail"), (1240.0, -905.0, 40.0, "row"), (1435.0, -745.0, 200.0, "row"), (1480.0, -900.0, 170.0, "sail"), (180.0, -480.0, 120.0, "row"), (960.0, -880.0, 15.0, "row")]
 
 
 @lru_cache(maxsize=16)
 def ship(long: float = 34.0, seed: int = 0) -> Mesh:
-    """A trading ship of the time at rest, sails furled: bow at +x, the water at z = 0."""
+    """A trading ship of the time at anchor, sails furled and topsail yards lowered: bow at +x, the water at z = 0."""
     rng = np.random.default_rng(300 + seed)
     k = Kit()
-    L, B = long, long * 0.235
-    t = np.linspace(0, 1, 27)                                                            # stern to stem
-    v = np.linspace(0, 1, 10)
-    half = B / 2 * np.clip(np.minimum(0.70 + 1.5 * t, 1.0), 0, 1) * np.sqrt(np.clip(1 - (np.clip(t - 0.62, 0, 1) / 0.38) ** 2.3, 0, 1))
-    sheer = L * (0.075 + 0.115 * (2 * np.abs(t - 0.52)) ** 2.4) + L * 0.045 * (t < 0.24) + L * 0.028 * (t > 0.80)
-    x = -L / 2 + L * t
-    p = np.zeros((27, 10, 3))
-    for q, a in enumerate(v):
-        z = -1.0 + (sheer + 1.0) * a
-        w = np.where(a < 0.5, 0.80 + 0.40 * a, 1.0 - 0.26 * (a - 0.5) * 2 * np.where(t < 0.3, 1.25, 1.0))
-        p[:, q] = np.stack([x + 0.055 * L * a * (t - 0.5) * 2 * np.abs(t - 0.5) * 2, half * w, z], 1)
-    c = np.array((0.27, 0.19, 0.125)) * rng.uniform(0.8, 1.25)
+    L, B = long, long * 0.245
+    e = 1e-3
+    t = np.unique(np.r_[np.linspace(0, 0.70, 22), np.linspace(0.70, 0.94, 10), np.linspace(0.94, 1, 8), 0.17, 0.17 + e, 0.34, 0.34 + e, 0.80 - e, 0.80])
+    n = len(t)
+    half = B / 2 * (0.60 + 0.40 * ease(0, 0.36, t)) * np.maximum(0.004, 1 - np.clip((t - 0.62) / 0.38, 0, 1) ** 2.6) ** 0.62
+    wale = L * (0.052 + 0.066 * np.abs(2 * (t - 0.52)) ** 2.3 * np.where(t < 0.52, 1.25, 0.95))          # the sheer
+    rail = wale + L * 0.036 + L * 0.030 * (t < 0.34 + e / 2) + L * 0.026 * (t < 0.17 + e / 2) + L * 0.026 * (t > 0.80 - e / 2)
+    rake = lambda z: 0.105 * L * np.clip((t - 0.66) / 0.34, 0, 1) ** 2.2 * np.clip(z / (0.15 * L), -0.2, 1.2) - 0.060 * L * np.clip((0.26 - t) / 0.26, 0, 1) ** 1.6 * np.clip(z / (0.2 * L), -0.1, 1.2)
+    x0 = -L / 2 + 0.90 * L * t
+
+    def at(f):
+        """The side at the share ``f`` of its height: under 1 below the main wale, from 1 to 2 above it."""
+        z = np.where(f <= 1, -1.0 + (wale + 1.0) * f, wale + (rail - wale) * (f - 1))
+        round_ = 0.84 + 0.16 * np.sin(np.pi / 2 * np.clip((z + 1.0) / (wale + 1.0), 0, 1))
+        lean = 1 - (0.10 + 0.10 * (t < 0.34)) * np.clip((z - wale) / (0.07 * L), 0, 1.5)
+        tuck = 1 - 0.55 * ease(0.16, 0.0, t) * (1 - np.clip(z / np.maximum(wale, 0.1), 0, 1)) ** 1.3        # the run aft, narrow at the water
+        return np.stack([x0 + rake(z), half * round_ * lean * tuck, z], 1)
+    c = np.array((0.205, 0.148, 0.098)) * rng.uniform(0.85, 1.15)
+    gay = [np.array(q) for q in ((0.245, 0.180, 0.085), (0.095, 0.145, 0.125), (0.235, 0.085, 0.062))][seed % 3]
+    bands = ((np.linspace(-0.0, 0.42, 4), np.array((0.062, 0.052, 0.045)), 0.03), (np.linspace(0.42, 1.0, 6), c, 0.05), (np.linspace(1.0, 1.42, 3), c * 0.92, 0.05), (np.linspace(1.42, 1.66, 2), gay, 0.04), (np.linspace(1.66, 2.0, 3), c * 0.80, 0.04))
     for sg in (-1, 1):
-        m = surface(p * [1, sg, 1], c, 0.05)
-        m.o = np.stack([m.v[:, 0], np.zeros(len(m.v)), m.v[:, 2]], 1)
-        m.m[:] = _NUM["strakes"]
-        lo = m.v[:, 2] < 0.6
-        m.c[lo] = (0.10, 0.085, 0.07)
-        band = np.tile(v > 0.86, 27)
-        m.c[band] = [(0.40, 0.29, 0.10), (0.16, 0.24, 0.20), (0.36, 0.12, 0.09)][seed % 3]
-        k.add(m)
-        for h in (0.52, 0.70):                                                          # wales
-            q = np.array([p[i, :, :][int(h * 9)] for i in range(27)]) * [1, sg, 1] + [0, 0.06 * sg, 0]
-            for a, b in zip(q, q[1:]):
-                k.add(beam(a, b, 0.10, c * 0.55, k=4, paint="plain"))
-    deck = np.stack([p[:, 7] * [1, -1, 1], p[:, 7]], 1)
-    dm = surface(deck, (0.42, 0.35, 0.26))
-    dm.o, dm.m[:] = np.stack([dm.v[:, 0], dm.v[:, 1], np.zeros(len(dm.v))], 1), _NUM["planks"]
+        for fs, col, sh in bands:
+            m = surface(np.stack([at(f) * [1, sg, 1] for f in fs], 1), col, sh)
+            m.o = np.stack([m.v[:, 0], np.zeros(len(m.v)), np.tile(fs * 0.095 * L, n)], 1)       # planks that follow the sheer
+            m.m[:] = _NUM["strakes"]
+            k.add(m)
+        for f, r, col in ((0.72, 0.085, c * 0.42), (1.0, 0.11, c * 0.40), (1.42, 0.07, c * 0.5), (2.0, 0.085, c * 0.62)):          # wales, and the rail
+            q = at(f) * [1, sg, 1] + [0, 0.05 * sg, 0]
+            for a, b in zip(q[::2], np.r_[q[2::2], q[-1:]]) if f < 2 else zip(q, q[1:]):
+                k.add(beam(a, b, r, col, k=4, paint="plain"))
+        for x in np.linspace(-0.10, 0.20, 4 if L > 27 else 0):                                 # a few ports, shut
+            i = int(np.argmin(np.abs(t - (x + 0.5))))
+            p = at(1.16)[i] * [1, sg, 1] + [0, 0.03 * sg, 0]
+            k.add(block((0.72, 0.10, 0.66), p - [0, 0, 0.33], c * 0.70, "plain"))
+    deck_z = rail - 0.95 - 0.2 * (t > 0.34) * (t < 0.80)                                    # decks, and the bulkheads where they step
+    edge = at(1.6)[:, 1] * 0.97
+    dk = np.stack([np.stack([x0 + rake(deck_z), sy * edge, deck_z], 1) for sy in (-1, -0.33, 0.33, 1)], 1)
+    dm = surface(dk, (0.33, 0.275, 0.205), 0.02)
+    dm.o, dm.m[:] = np.stack([dm.v[:, 0] + dm.v[:, 2], dm.v[:, 1], np.zeros(len(dm.v))], 1), _NUM["planks"]
     k.add(dm)
-    st = p[0]
-    k.add(surface(np.stack([st * [1, -1, 1], st], 1), c * 0.8, 0.05))
-    zt = float(st[-1, 2])
-    for y in (-0.45, 0.45):
-        k.quad([(x[0] - 0.057 * L, y * B * 0.6 - 0.35, zt - 1.6), (x[0] - 0.057 * L, y * B * 0.6 + 0.35, zt - 1.6), (x[0] - 0.057 * L, y * B * 0.6 + 0.35, zt - 0.8), (x[0] - 0.057 * L, y * B * 0.6 - 0.35, zt - 0.8)], (0.05, 0.06, 0.07), None, "plain", 0.3)
-    wood, rope, sail = (0.46, 0.33, 0.20), (0.13, 0.11, 0.09), (0.72, 0.67, 0.55)
-    bow = np.array([L * 0.52, 0, sheer[-1]])
-    k.add(beam(bow - [3, 0, 0.3], bow + [L * 0.20, 0, L * 0.095], 0.22, wood, 0.12, 7))
-    tops = []
-    for mx, h, r in ((-0.33 * L, 0.62 * L, 0.17), (-0.02 * L, 1.0 * L, 0.27), (0.31 * L, 0.88 * L, 0.24)):
-        z0 = 1.0
-        k.add(beam((mx, 0, z0), (mx, 0, h * 0.58), r, wood, r * 0.8, 8), beam((mx + 0.25, 0, h * 0.54), (mx + 0.25, 0, h), r * 0.62, wood, r * 0.25, 7))
-        k.add(turned([(0.35, 0), (0.95, 0.45), (0.95, 0.8)], (0.24, 0.18, 0.13), 10).moved(None, (mx, 0, h * 0.56)))
-        tops.append((mx, h))
-        yards = ((h * 0.50, 0.26 * L * h / L + 0.6), (h * 0.84, 0.15 * L * h / L + 0.4)) if mx > -0.2 * L else ()
-        for z, w in yards:
-            k.add(beam((mx + 0.4, 0, z), (mx + 0.4, w, z), r * 0.55, wood, 0.06, 6), beam((mx + 0.4, 0, z), (mx + 0.4, -w, z), r * 0.55, wood, 0.06, 6))
-            y = np.linspace(-0.92 * w, 0.92 * w, 13)
-            rr = r * (1.0 + 0.45 * rng.uniform(-1, 1, 13)) * np.cos(0.8 * y / w)
-            for a, b, ra, rb in zip(y, y[1:], rr, rr[1:]):
-                k.add(beam((mx + 0.5, a, z + 0.05 - ra), (mx + 0.5, b, z + 0.05 - rb), ra, sail, rb, 6, "cloth", seed=2))
-        if not yards:                                                                  # the lateen on the mizzen
-            k.add(beam((mx - 0.17 * L, 0.35, h * 0.86), (mx + 0.16 * L, 0.35, h * 0.24), 0.13, wood, 0.08, 6), beam((mx - 0.13 * L, 0.42, h * 0.77), (mx + 0.12 * L, 0.42, h * 0.31), 0.20, sail, 0.12, 6, "cloth"))
-        i = int(np.clip((mx + L / 2) / L * 26, 0, 26))
+    # the flat stern: a counter, windows of the cabin, a painted board, a crowned taffrail, and the rudder
+    tail = np.array([at(f)[0] for f in np.linspace(0, 2, 12)])
+    m = surface(np.stack([tail * [1, -1, 1], tail * [1, 0, 1] - [0.12, 0, 0], tail], 1), c * 0.75, 0.04)
+    m.o, m.m[:] = np.stack([m.v[:, 1], np.zeros(len(m.v)), m.v[:, 2]], 1), _NUM["strakes"]
+    k.add(m)
+    zt, bt = float(tail[-1, 2]), float(tail[-1, 1])
+    back = lambda z: float(np.interp(z, tail[:, 2], tail[:, 0])) - 0.17
+    for z, r, col in ((zt - 0.10 * L * 0.95, 0.10, c * 0.45), (zt - 0.052 * L, 0.09, c * 0.45), (zt, 0.10, gay)):
+        w = float(np.interp(z, tail[:, 2], tail[:, 1]))
+        k.add(beam((back(z), -w, z), (back(z), w, z), r, col, k=5, paint="plain"))
+    crest = np.array([(back(zt), bt * math.cos(a), zt + 0.028 * L * math.sin(a)) for a in np.linspace(0, np.pi, 11)])
+    k.add(surface(np.stack([crest, crest * [1, 1, 0] + [0, 0, zt - 0.03]], 1), gay * 0.9, 0.03))
+    for a, b in zip(crest, crest[1:]):
+        k.add(beam(a, b, 0.07, c * 0.55, k=4, paint="plain"))
+    zw = zt - 0.040 * L
+    for y in np.linspace(-0.62, 0.62, 4):
+        w, h = 0.105 * bt, 0.32
+        for gx, gw, gh, col, sh in ((-0.02, w + 0.07, h + 0.07, np.array((0.36, 0.30, 0.20)), 0.02), (-0.05, w, h, np.array((0.05, 0.055, 0.06)), 0.35)):
+            k.quad([(back(zw + z_) + gx, y * bt + y_, zw + z_) for y_, z_ in ((-gw, -gh), (gw, -gh), (gw, gh), (-gw, gh))], tuple(col), None, "plain", sh)
+    k.add(tube([(back(zt) - 0.05, 0.0, zt + 0.016 * L), (back(zt) - 0.16, 0.0, zt + 0.0159 * L)], [0.012 * L, 0.006 * L], np.array((0.42, 0.30, 0.10)), 9))
+    zr = float(wale[0]) * 0.95
+    k.add(beam((back(-0.5) - 0.30, 0, -0.9), (back(zr) - 0.22, 0, zr), 0.26, c * 0.6, 0.20, 4))
+    wood, rope, sail = np.array((0.31, 0.225, 0.140)) * rng.uniform(0.9, 1.1), (0.085, 0.072, 0.058), np.array((0.50, 0.455, 0.365)) * rng.uniform(0.9, 1.1)
+    line = lambda a, b, r=0.022, col=rope: k.add(beam(a, b, r, col, k=3, paint="plain"))
+    stem = at(2.0)[-1] * [1, 0, 1]
+    low = at(0.1)[-1] * [1, 0, 1]
+    knee = [np.array([at(f)[-1][0] + 0.10, 0, at(f)[-1][2]]) for f in np.linspace(0, 1.7, 7)]
+    k.add(tube(knee, [0.20] * 7, c * 0.5, 5))
+    beak = stem + [0.050 * L, 0, -0.014 * L]                                                  # a small beakhead
+    for sy in (-0.5, 0.5):
+        lo_, hi_ = at(1.25)[-5] * [1, 2 * sy, 1], at(1.72)[-5] * [1, 2 * sy, 1]
+        k.quad([lo_, beak + [0, 0.12 * sy, -0.32], beak + [0, 0.12 * sy, 0.05], hi_], tuple(c * 0.75), ((0, 0, 0), (4, 0, 0), (4, 0, 0.4), (0, 0, 1.0)), "strakes")
+        k.add(beam(lo_, beak + [0, 0.12 * sy, -0.32], 0.09, c * 0.5, 0.06, 5), beam(hi_, beak + [0, 0.12 * sy, 0.05], 0.08, c * 0.55, 0.06, 5))
+    k.add(beam(knee[3], beak, 0.16, c * 0.55, 0.10, 5))
+    heel, tip = stem - [0.10 * L, -0.25, 0.2], stem + [0.185 * L, 0.25, 0.100 * L]
+    on = lambda f: heel + (tip - heel) * f
+    k.add(beam(heel, tip, 0.21, wood, 0.11, 8))
+    sy_ = on(0.70)
+    k.add(beam(sy_ + [0, 0, -0.35], sy_ + [0, 0.12 * L, -0.35], 0.10, wood, 0.05, 6), beam(sy_ + [0, 0, -0.35], sy_ + [0, -0.12 * L, -0.35], 0.10, wood, 0.05, 6))
+    k.add(_roll(sy_ + [0.05, 0, -0.25], 0.105 * L, 0.16, sail, rng))
+    masts = {}
+    for name, mx, h, r in (("mizzen", -0.355 * L, 0.60 * L, 0.15), ("main", -0.045 * L, 0.98 * L, 0.25), ("fore", 0.285 * L, 0.88 * L, 0.22)):
+        i = int(np.argmin(np.abs(x0 - mx)))
+        z0, zt_ = float(deck_z[i]), h * (0.56 if name != "mizzen" else 0.66)
+        back_ = -0.02 * zt_ if name != "fore" else 0.0                                     # they lean a little aft
+        top = np.array([mx + back_, 0, zt_])
+        k.add(beam((mx, 0, z0 - 0.5), top + [0, 0, 0.9], r, wood, r * 0.78, 9))
+        k.add(turned([(0.30, -0.35), (0.72, 0.0), (0.86, 0.34), (0.92, 0.36), (0.92, 0.42), (0.72, 0.42), (0.70, 0.05)], np.array((0.17, 0.125, 0.085)), 14).moved(None, top))
+        head = np.array([mx + 1.5 * back_ + 0.28, 0, h])
+        k.add(beam(top + [0.28, 0, -0.5], head, r * 0.55, wood, r * 0.22, 7), turned([(0.02, 0), (0.09, 0.04), (0.09, 0.09), (0.0, 0.12)], (0.40, 0.30, 0.11), 7).moved(None, head))
+        masts[name] = (mx, top, head, i)
+        s_ = 5 if name == "main" else 4 if name == "fore" else 3                             # shrouds to the channels, with ratlines
         for sg in (-1, 1):
-            for dx in (-1.6, -0.5, 0.6):
-                j = int(np.clip(i + dx * 26 / L, 0, 26))
-                k.add(beam((mx + 1.3 * dx, sg * half[j] * 0.80, sheer[j]), (mx, 0, h * 0.555), 0.035, rope, k=3, paint="plain"))
-    (ax, ah), (mx, mh), (fx, fh) = tops
-    for a, b in (((mx, 0, mh * 0.57), (fx, 0, sheer[21])), ((fx, 0, fh * 0.57), tuple(bow + [L * 0.13, 0, L * 0.06])), ((mx, 0, mh * 0.97), (fx, 0, fh * 0.58)), ((fx, 0, fh * 0.97), tuple(bow + [L * 0.19, 0, L * 0.09])), ((ax, 0, ah * 0.57), (mx, 0, 2.5))):
-        k.add(beam(a, b, 0.035, rope, k=3, paint="plain"))
-    flag = [(0.05, 0.16, 0.42), (0.55, 0.08, 0.07), (0.70, 0.66, 0.56)][seed % 3]
-    p0 = np.array([-L * 0.57, 0, zt])
-    k.add(beam(p0, p0 + [-0.8, 0, 5], 0.07, wood))
-    u = np.linspace(0, 1, 9)[:, None]
-    w = np.linspace(0, 1, 5)[None]
-    g = np.dstack([p0[0] - 0.8 + 3.6 * u + 0 * w, p0[1] + 0.9 * u + 0.35 * np.sin(5 * u + 1.5 * w), p0[2] + 5 - 1.9 * (1 - w) - 0.9 * u ** 1.5])
-    k.add(surface(g, lambda q: np.where(((np.abs(q[:, 0] - p0[0] - 0.5) < 0.35) | (np.abs(q[:, 2] - p0[2] - 3.9 + 0.3 * (q[:, 0] - p0[0])) < 0.22))[:, None], (0.85, 0.65, 0.14) if seed % 3 == 0 else flag, flag)))
+            foot_ = []
+            for q in range(s_):
+                dx = 0.25 - 0.62 * q
+                j = int(np.argmin(np.abs(x0 - (mx + dx))))
+                p = at(1.45)[j] * [1, sg, 1]
+                foot_.append(np.array([mx + dx, p[1] + 0.32 * sg, p[2] + 0.35]))
+                line(foot_[-1] - [0, 0.0, 0.05], top + [0, 0.10 * sg, -0.25], 0.028)
+                line(foot_[-1] - [0, 0.0, 0.05], foot_[-1] - [0, 0.27 * sg, 1.0], 0.035, c * 0.35)
+            a, b = foot_[0], foot_[-1]
+            k.add(block((0.62 * s_ + 0.2, 0.45, 0.09), (a + b) / 2 * [1, 1, 0] + [0, -0.12 * sg, a[2] - 0.12], c * 0.6, "plain"))
+            z = a[2] + 0.55
+            while z < top[2] - 1.0:
+                f = (z - a[2]) / (top[2] - 0.25 - a[2])
+                w = [p + (top + [0, 0.10 * sg, -0.25] - p) * f for p in (a, b)]
+                line(w[0], w[1], 0.012, (0.12, 0.10, 0.08))
+                z += 0.44
+            for q in range(2 if name != "mizzen" else 0):
+                line(top + [0.05 - 0.45 * q, 0.82 * sg, 0.35], head * [1, 1, 0] + [0, 0.05 * sg, 0.90 * h], 0.018)
+            line(np.array([mx - 2.6, 0, 0]) + foot_[-1] * [0, 1, 1] if name != "mizzen" else foot_[-1], head - [0, 0, 0.06 * h], 0.016)      # a backstay
+        if name != "mizzen":
+            w = 0.265 * h + 0.3
+            zy = zt_ - 0.075 * h                                                            # the lower yard, hoisted; the topsail's, lowered to the top
+            for z, ww, rr, bag in ((zy, w, r * 0.62, 0.30), (zt_ + 1.25, 0.60 * w, r * 0.45, 0.20)):
+                brace = rng.uniform(-6, 6)
+                y_ = np.array([math.sin(math.radians(brace)), math.cos(math.radians(brace)), rng.uniform(-0.02, 0.02)])
+                o = np.array([mx + back_ * z / zt_ + 0.42 + (0.2 if z > zt_ else 0), 0, z])
+                for sg in (-1, 1):
+                    k.add(beam(o, o + sg * ww * y_, rr, wood, rr * 0.42, 7))
+                    cap = top + [0.1, 0, 0.9] if z < zt_ else head - [0, 0, 0.22 * h]
+                    line(cap, o + sg * 0.96 * ww * y_, 0.015)                                   # a lift
+                    aft = masts["main"][1] + [0, 0, -0.5] if name == "fore" else masts["mizzen"][1] + [0, 0, -0.5]
+                    line(o + sg * 0.98 * ww * y_, aft * [1, 1, 1] + [0, 0.1 * sg, -1.0 if z < zt_ else 0.5], 0.014)     # a brace
+                k.add(_roll(o + [0.12, 0, -0.02], 0.90 * ww, bag, sail, rng, y_))
+        else:                                                                          # the lateen, its yard along the ship
+            a, b = np.array([mx + 0.18 * L, 0.35, 0.30 * h]), np.array([mx - 0.135 * L, 0.35, 0.93 * h])
+            k.add(beam(a, b, 0.12, wood, 0.06, 7))
+            k.add(_roll(a + (b - a) * 0.50 + [0, 0.12, -0.04], 0.43 * float(np.linalg.norm(b - a)), 0.17, sail, rng, (b - a) / np.linalg.norm(b - a)))
+            line(top + [0, 0.1, 0.3], a + (b - a) * 0.42, 0.02)
+    (_, mt, mh, _), (_, ft, fh, _), (_, zt2, zh, _) = masts["main"], masts["fore"], masts["mizzen"]
+    fm = np.array([masts["fore"][0], 0, float(deck_z[masts["fore"][3]]) + 0.4])
+    for a, b, r in ((mt, fm, 0.045), (ft, on(0.62), 0.045), (mh - [0, 0, 0.05 * L], ft + [0, 0, 0.6], 0.022), (fh - [0, 0, 0.05 * L], on(0.95), 0.022), (zt2, (masts["main"][0], 0, float(deck_z[masts["main"][3]]) + 1.8), 0.03), (zh, mt + [0, 0, 0.3], 0.016)):
+        line(a, b, r)
+    i = int(np.argmin(np.abs(x0 - 0.12 * L)))                                               # the hatch, the capstan, a boat on chocks, the anchor and its cable
+    k.add(block((0.10 * L, 0.09 * L, 0.45), (0.12 * L, 0, float(deck_z[i])), c * 1.2), turned([(0.42, 0), (0.26, 0.2), (0.24, 0.8), (0.36, 0.9), (0.36, 1.1), (0.02, 1.1)], c, 9).moved(None, (-0.19 * L, 0, float(deck_z[int(np.argmin(np.abs(x0 + 0.19 * L)))]))))
+    haw = at(1.05)[-5] * [1, 1, 1]
+    cab = np.array([haw + (np.array([haw[0] + 0.42 * L, haw[1] + 0.6, -0.3]) - haw) * u - [0, 0, 1.6 * u * (1 - u) * haw[2] * 0.8] for u in np.linspace(0, 1, 9)])
+    for a, b in zip(cab, cab[1:]):
+        line(a, b, 0.075, (0.20, 0.165, 0.115))
+    p = at(1.5)[-9] * [1, -1, 1] + [0, -0.28, -0.2]
+    k.add(beam(p + [0, 0, 0.4], p - [0, 0, 2.3], 0.09, (0.05, 0.05, 0.052), k=5, paint="plain"), beam(p + [-0.9, 0, 0.1], p + [0.9, 0, 0.1], 0.10, c * 0.8, k=4))
+    for sg in (-1, 1):
+        k.add(beam(p - [0, 0, 2.3], p + [0.85 * sg, 0, -1.55], 0.09, (0.05, 0.05, 0.052), 0.05, 5, "plain"))
+    for q in range(6 if L > 26 else 4):                                                     # an anchor watch
+        x = rng.choice([rng.uniform(-0.42, -0.20), rng.uniform(-0.12, 0.05), rng.uniform(0.2, 0.32)]) * L
+        j = int(np.argmin(np.abs(x0 - x)))
+        body, _ = person(rng, "worker" if q % 3 else "man", "stand", fine=False)
+        k.add(body.moved(rotation(rng.uniform(0, 360)), (x, rng.uniform(-0.5, 0.5) * edge[j], float(deck_z[j]))))
+    # the flag at the stern, a pennant at the main truck
+    stripes = [[(0.028, 0.075, 0.200), (0.55, 0.38, 0.065), (0.028, 0.075, 0.200)], [(0.36, 0.048, 0.040), (0.60, 0.57, 0.50), (0.035, 0.070, 0.190)], [(0.42, 0.30, 0.07), (0.40, 0.05, 0.04), (0.42, 0.30, 0.07)]][(0, 1, 1, 0, 2, 1, 1)[seed % 7]]
+    p0 = np.array([back(zt) - 0.05, 0, zt + 0.02 * L])
+    k.add(beam(p0 - [0, 0, 1.0], p0 + [-1.0, 0, 5.4], 0.07, wood, 0.045))
+    u = np.linspace(0, 1, 15)[:, None]
+    cuts = (0, 0.42, 0.58, 1) if len({*stripes}) == 2 and stripes[0][2] > 0.1 else (0, 1 / 3, 2 / 3, 1)
+
+    def fly(o, long_, high_, u, w):
+        """A flag's cloth at ``u`` along it and ``w`` up it, hanging in a light wind."""
+        sag = 0.42 * long_ * u ** 1.6
+        return np.dstack([o[0] - 0.86 * long_ * u + 0.15 * w * 0, o[1] + 0.30 * long_ * u + 0.10 * long_ * u ** 0.6 * np.sin(6.5 * u + 1.7 * w + seed), o[2] + high_ * w * (1 - 0.12 * u) - sag + 0.03 * long_ * np.sin(5 * u + seed)])
+    for a, b, col in zip(cuts, cuts[1:], stripes):
+        k.add(_flagcloth(fly(p0 + [-0.95, 0, 3.0], 3.7, 2.2, u, np.linspace(a, b, 3)[None]), col))
+    if stripes[0] == (0.028, 0.075, 0.200):                                                  # the cross's upright
+        uu = np.linspace(0.30, 0.42, 3)[:, None]
+        for o in (0.02, -0.02):
+            k.add(_flagcloth(fly(p0 + [-0.95, o, 3.0], 3.7, 2.2, uu, np.linspace(0, 1, 7)[None]), stripes[1]))
+    k.add(_flagcloth(fly(mh + [0, 0, -0.4], 4.6, 0.30, u, np.linspace(0, 1, 2)[None] * (1 - 0.7 * u)), stripes[0]))
     return k.mesh()
 
 
-@lru_cache(maxsize=16)
-def boat(kind: str = "row", seed: int = 0) -> Mesh:
-    """An open boat with people in it: "row", or "sail" with a spritsail set."""
+def _flagcloth(g, color) -> Mesh:
+    return _cloth(surface(g, color, 0.0), 1, 0.10)
+
+
+def _roll(mid, half, bag, color, rng, along=(0, 1, 0)) -> Mesh:
+    """A furled sail: canvas bunched on its yard, tied with gaskets; ``mid``: its middle, ``half`` its half length, ``bag`` its thickness there."""
+    along = np.asarray(along, float)
+    n = max(13, int(half * 5))
+    u = np.linspace(-1, 1, n)
+    tied = np.abs(np.sin(np.linspace(0, np.pi * max(4, round(half * 1.1)), n)))
+    r = bag * (0.32 + 0.68 * np.cos(0.5 * np.pi * u) ** 0.8) * (0.62 + 0.42 * tied) * rng.uniform(0.92, 1.08, n)
+    p = np.asarray(mid, float) + (u * half)[:, None] * along - np.array([0, 0, 1.0]) * (0.75 * r + 0.10 * tied * bag)[:, None]
+    m = tube(p, r, color, 7)
+    m.c = m.c * np.r_[np.repeat(0.62 + 0.40 * tied, 8), np.ones(8)][:, None]
+    m.o, m.m[:] = np.stack([m.v @ along * 1.3, np.full(len(m.v), 5.25), m.v[:, 2] * 2], 1), _NUM["cloth"]
+    return m
+
+
+@lru_cache(maxsize=256)
+def boat(kind: str = "row", seed: int = 0, stroke: float = 0.15) -> Mesh:
+    """An open, clinker-built boat with people in it: "row", or "sail" with a spritsail set.  ``stroke``: how far through a stroke her rowers are, 0 to 1."""
     rng = np.random.default_rng(400 + seed)
     k = Kit()
-    L, B = (6.2, 1.75) if kind == "row" else (8.4, 2.5)
-    t = np.linspace(-1, 1, 15)
-    half = B / 2 * (1 - np.abs(t) ** 2.6) ** 0.8
-    half[0], half[-1] = 0.02, 0.02
-    sheer = 0.48 + 0.30 * np.abs(t) ** 2.2
-    c = np.array((0.36, 0.27, 0.18)) * rng.uniform(0.7, 1.2)
-    a = np.linspace(0, 1, 6)
-    for s2, col, sink in ((1.0, c, 0.0), (0.93, c * 0.7, 0.02)):
-        for sg in (-1, 1):
-            p = np.dstack([L / 2 * t[:, None] * (1 - 0.10 * (1 - a[None])), sg * s2 * half[:, None] * np.sin(a * np.pi / 2)[None] ** 0.75, -0.25 + sink + (sheer[:, None] + 0.25) * a[None]])
-            m = surface(p, col, 0.04)
-            m.o = np.stack([m.v[:, 0], np.zeros(len(m.v)), m.v[:, 2]], 1)
+    L, B = (6.4, 1.90) if kind == "row" else (8.6, 2.7)
+    t = np.linspace(-1, 1, 23)
+    plan = np.maximum(0.0, 1 - np.abs(t) ** 2.3) ** 0.75
+    half, sheer = B / 2 * plan + 0.02, 0.46 + 0.40 * np.abs(t) ** 2.4
+    keel = -0.26 + 0.24 * np.abs(t) ** 3
+    c = np.array((0.215, 0.155, 0.100)) * rng.uniform(0.7, 1.25)
+    a = np.linspace(0, 1, 8)
+
+    def side(s, sink=0.0):
+        """Points from keel to gunwale; each strake lies a finger over the one below."""
+        w = np.sin(a * np.pi / 2)[None] ** (0.62 + 0.9 * np.abs(t[:, None]) ** 3)
+        x = L / 2 * t[:, None] * (0.86 + 0.14 * a[None] ** 0.7)
+        return np.dstack([x, (half[:, None] - sink) * w, keel[:, None] + sink + (sheer - keel)[:, None] * a[None] ** 1.25 * (1 - sink / 2)]) * [1, s, 1]
+    for sg in (-1, 1):
+        for sink, col in ((0.0, c), (0.05, c * 0.72)):
+            m = surface(side(sg, sink), col, 0.03)
+            m.o = np.stack([m.v[:, 0], np.zeros(len(m.v)), np.tile(a * 1.20, len(t))], 1)
             m.m[:] = _NUM["strakes"]
             k.add(m)
-    for sg in (-1, 1):
-        q = np.stack([L / 2 * t, sg * half * 0.97, sheer], 1)
+        q = side(sg)[:, -1]
         for u, w in zip(q, q[1:]):
-            k.add(beam(u, w, 0.045, c * 0.8, k=4))
-    k.add(block((L * 0.8, B * 0.6, 0.05), (0, 0, 0.02), c * 0.8))
-    for x in (-0.28, 0.0, 0.28):
-        k.add(block((0.28, B * 0.86, 0.05), (x * L, 0, 0.32), c * 1.2))
+            k.add(beam(u, w, 0.038, c * 1.15, k=4))
+        for i in range(3, 20, 2):                                                       # ribs inside
+            r = side(sg, 0.065)[i]
+            for u, w in zip(r[1::2], r[3::2]):
+                k.add(beam(u, w, 0.022, c * 0.6, k=3, paint="plain"))
+    for e in (0, -1):                                                                  # stem and stern post
+        q = side(1)[e] * [1, 0, 1]
+        sg = 1 if e else -1
+        k.add(tube(np.concatenate([q[::2] + [0.03 * sg, 0, 0], [q[-1] + [0.06 * sg, 0, 0.16]]]), [0.05] * (len(q[::2]) + 1), c * 0.7, 5))
+    inside = side(1, 0.07)
+    wide = lambda x, z: float(min(np.interp(z, inside[i, :, 2], inside[i, :, 1]) for i in range(1, len(t) - 1) if abs(inside[i, -1, 0] - x) < 0.35))
+    for x in np.linspace(-0.34, 0.34, 4):                                                 # thwarts and bottom boards, cut to her sides
+        k.add(block((0.24, 2 * wide(x * L, 0.3), 0.045), (x * L, 0, 0.27), c * 1.3))
+    b_ = np.array([(x, max(0.05, wide(x, -0.05))) for x in np.linspace(-0.36 * L, 0.36 * L, 7)])
+    k.add(surface(np.stack([np.stack([b_[:, 0], -b_[:, 1], 0 * b_[:, 0] - 0.05], 1), np.stack([b_[:, 0], b_[:, 1], 0 * b_[:, 0] - 0.05], 1)], 1), c * 0.8, 0.02))
+    wood = np.array((0.36, 0.28, 0.185))
+
+    def sits(x, y, who, turn, pose="sit", fine=True, base=-0.09):
+        body, _ = person(rng, who, pose, fine=fine)
+        k.add(body.moved(rotation(turn), (x, y, base)))
     if kind == "row":
-        for x in (0.0, 0.28):
-            body, _ = person(rng, "worker", "sit")
-            k.add(body.moved(rotation(180), (x * L, 0, -0.02)))
+        g = 2 * math.pi * stroke
+        swing, lift = math.cos(g), max(0.0, math.sin(g))                                      # the blade goes aft in the water and comes back over it
+        for x in (-0.113 * L, 0.113 * L):
+            body, _ = person(np.random.default_rng(int(rng.integers(1 << 30))), "worker", "armless", fine=True)
+            legs, _ = person(np.random.default_rng(int(rng.integers(1 << 30))), "worker", "sit", fine=True)
+            keep = legs.v[legs.f].mean(1)[:, 2] < 0.62                                          # seated legs under a body that leans into the stroke
+            legs = Mesh(legs.v, legs.f[keep], legs.n, legs.c, legs.s, legs.o, legs.m)
+            keep = body.v[body.f].mean(1)[:, 2] > 0.86
+            up = Mesh(body.v, body.f[keep], body.n, body.c, body.s, body.o, body.m).moved(None, (0, 0, -0.93))
+            lean = 14 * swing
+            at = np.array([x, 0, 0.35])
+            r = rotation(180) @ rotation(0, -lean)
+            coat = np.array(WOOLS[int(rng.integers(len(WOOLS)))])
+            k.add(legs.moved(rotation(180), (x, 0, -0.09)), up.moved(r, at))
             for sg in (-1, 1):
-                k.add(beam((x * L - 0.55, 0.25 * sg, 0.72), (x * L - 0.95, 2.6 * sg, 0.05), 0.03, (0.55, 0.43, 0.28), k=5), block((0.10, 0.7, 0.03), (x * L - 1.0, 2.75 * sg, 0.02), (0.55, 0.43, 0.28)))
-        for x, y in ((-0.30, 0.25), (-0.30, -0.28)):
-            body, _ = person(rng, str(rng.choice(["man", "woman"])), "stand" if rng.random() < 0.25 else "sit")
-            k.add(body.moved(rotation(rng.uniform(-40, 40)), (x * L, y, 0.0)))
+                pin = np.array([x - 0.42, sg * (wide(x - 0.42, 0.3) + 0.06), 0.62])
+                hand = np.array([x - 0.42 - 0.18 * swing - 0.05, 0.17 * sg, 0.66 - 0.10 * lift])
+                sh = at + r @ np.array([0.02, -0.175 * sg, 0.50])
+                out = np.array([pin[0] + 0.52 * swing, sg * (abs(pin[1]) + 1.95), 0.02 + 0.42 * lift])
+                d = (out - pin) / np.linalg.norm(out - pin)
+                hand = pin - d * (abs(pin[1]) - 0.16)
+                el = 0.5 * (sh + hand) + [0.05, 0.10 * sg, -0.10]
+                k.add(_cloth(tube([sh, 0.5 * (sh + el), el, 0.5 * (el + hand), hand], [0.066, 0.062, 0.054, 0.048, 0.036], coat, 7), 3, 0.5), tube([hand, hand - 0.07 * d], [0.040, 0.030], np.array(SKIN) * 0.9, 6))
+                k.add(beam(hand + 0.10 * d * -1, out, 0.026, wood, 0.021, 6))
+                tip, n_ = out + 0.72 * d, np.cross(d, [0, 0, 1.0])
+                up_ = np.cross(n_, d) if lift < 0.02 else n_ * 0.9 + np.cross(n_, d) * 0.3                 # feathered on its way back
+                for o in (0.010, -0.010):
+                    k.quad([out - 0.03 * up_ + o * n_, tip - 0.075 * up_ + o * n_, tip + 0.075 * up_ + o * n_, out + 0.03 * up_ + o * n_], tuple(wood * 1.05), ((0, 0, 1), (0.7, 0, 1), (0.7, 0.15, 1), (0, 0.1, 1)), "planks")
+        for x, y in ((-0.315, 0.27), (-0.315, -0.28)):
+            sits(x * L, y, str(rng.choice(["man", "woman"])), rng.uniform(-30, 30))
     else:
-        for x, y in ((-0.38, 0.0), (-0.12, 0.45), (0.16, -0.4)):
-            body, _ = person(rng, None, "sit")
-            k.add(body.moved(rotation(rng.uniform(-60, 60)), (x * L, y, 0.0)))
-        k.add(beam((1.3, 0, 0), (1.25, 0, 6.6), 0.085, (0.50, 0.37, 0.23), 0.05, 7), beam((1.2, 0.05, 1.0), (-2.6, 0.9, 7.0), 0.05, (0.50, 0.37, 0.23), 0.035, 6))
-        u, w = np.linspace(0, 1, 9)[:, None], np.linspace(0, 1, 8)[None]
-        q00, q10, q01, q11 = [np.array(q)[None, None] for q in ((1.15, 0, 1.0), (-2.9, 1.15, 0.95), (1.12, 0, 5.8), (-2.6, 0.9, 6.95))]
+        for x, y in ((-0.36, 0.1), (-0.15, 0.55), (0.10, -0.55)):
+            sits(x * L, y, None, rng.uniform(-60, 60))
+        up = np.array([1.25, 0, 6.6])
+        k.add(beam((1.35, 0, -0.1), up, 0.08, wood, 0.045, 7), beam((1.25, 0.06, 1.2), (-2.55, 0.92, 7.05), 0.045, wood, 0.03, 6))
+        u, w = np.linspace(0, 1, 13)[:, None], np.linspace(0, 1, 11)[None]
+        q00, q10, q01, q11 = [np.array(q)[None, None] for q in ((1.20, 0, 1.05), (-2.9, 1.15, 0.95), (1.12, 0, 5.9), (-2.6, 0.9, 6.95))]
         g = (1 - u)[..., None] * ((1 - w)[..., None] * q00 + w[..., None] * q01) + u[..., None] * ((1 - w)[..., None] * q10 + w[..., None] * q11)
-        g = g + (0.55 * np.sin(np.pi * u) * np.sin(np.pi * np.clip(w, 0.05, 1)))[..., None] * np.array([0.25, 1.0, 0])
-        k.add(_cloth(surface(g, (0.55, 0.30, 0.17) if seed % 2 else (0.76, 0.70, 0.57)), seed))
+        g = g + (0.62 * np.sin(np.pi * u ** 0.8) * np.sin(np.pi * np.clip(0.08 + 0.84 * w, 0, 1)))[..., None] * np.array([0.25, 1.0, 0])
+        g[..., 2] -= 0.16 * np.sin(np.pi * u) * w                                             # the head sags between mast and sprit
+        k.add(_cloth(surface(g, np.array((0.36, 0.20, 0.12) if seed % 2 else (0.55, 0.50, 0.40)), 0.0), seed, 0.16))
+        for a_, b_ in (((1.25, 0, 6.5), (3.9, 0, 0.8)), ((1.25, 0, 6.3), (0.6, 1.25, 0.55)), ((1.25, 0, 6.3), (0.6, -1.25, 0.55)), ((-2.9, 1.15, 0.95), (-3.0, 0.3, 0.6)), ((-2.55, 0.92, 7.0), (-3.6, 0.25, 0.7))):
+            k.add(beam(a_, b_, 0.012, (0.10, 0.085, 0.07), k=3, paint="plain"))
+        k.add(beam((-L / 2 * 0.99, 0, -0.3), (-L / 2 * 1.02, 0, 0.75), 0.10, c * 0.7, 0.06, 4), beam((-L / 2 * 1.0, 0, 0.78), (-L / 2 * 0.72, 0.1, 0.86), 0.03, wood, k=5))
     return k.mesh()
 
 
@@ -1343,6 +1760,17 @@ def _groups() -> dict:
     out["ships"] = {q: ship(ln, q).moved(rotation(a), (x, y, 0)) for q, (x, y, a, ln) in enumerate(ANCHORED + MOORED)}
     out["boats"] = {q: boat(kind, q).moved(rotation(a), (x, y, 0)) for q, (x, y, a, kind) in enumerate(BOATS)}
     return out
+
+
+def _afloat(q: int, t: float) -> Mesh:
+    """A small boat at the moment ``t``: rowed or sailed along its heading."""
+    x, y, a, kind = BOATS[q]
+    c, s = math.cos(math.radians(a)), math.sin(math.radians(a))
+    v = 0.9 if kind == "row" else 1.3
+    u = t / 2.7 + 0.37 * q                                                              # a stroke takes 2.7 seconds, and she runs on after each
+    way = v * (t - 2.7 / (2 * math.pi) * 0.25 * math.sin(2 * math.pi * u) * (kind == "row"))
+    m = boat(kind, q, round((u % 1.0) * 32) / 32 % 1.0) if kind == "row" else boat(kind, q)
+    return m.moved(rotation(a, 0.8 * math.sin(1.1 * t + q), 1.2 * math.sin(0.8 * t + 2 * q) - (5 if kind == "sail" else 0)), (x + way * c, y + way * s, 0.03 * math.sin(1.3 * t + q)))
 
 
 _FINE = {"city": 4000, "soder": 4000, "beckholmen": 1400, "kastellholmen": 1200, "lustholmen": 2000, "blasieholmen": 1600, "djurgarden": 2200}
@@ -1391,14 +1819,41 @@ def _names(near, far, ships):
         yield n, k
 
 
+def _far_to_near(eye, boxes, dist) -> list:
+    """The order in which to draw things standing in these boxes (seen from above).  Where a line east-west or north-south parts two of them, the one on
+    the camera's side is drawn later; the rest goes by distance."""
+    n, slack = len(boxes), 0.06
+    later = [[False] * n for _ in range(n)]                                           # later[a][b]: a has to be drawn after b
+    for a in range(n):
+        for b in range(n):
+            if a != b:
+                mine = yours = False                                                    # a line that has the camera on a's side, or on b's
+                for k in (0, 1):
+                    (la, ha), (lb, hb) = ((q[0][k], q[1][k]) for q in (boxes[a], boxes[b]))
+                    room = slack * min(ha - la, hb - lb)
+                    if ha <= lb + room or hb <= la + room:
+                        line, below = ((ha + lb) / 2, True) if ha <= lb + room else ((hb + la) / 2, False)        # below: a lies on the low side
+                        if (eye[k] < line) == below:
+                            mine = True
+                        else:
+                            yours = True
+                later[a][b] = mine and not yours
+    out, left = [], sorted(range(n), key=lambda q: -dist[q])
+    while left:
+        q = next((q for q in left if not any(later[q][r] for r in left if r != q)), left[0])
+        out.append(q)
+        left.remove(q)
+    return out
+
+
 def ordered(cam: Camera, t: float | None = 0.0, extra=(), near=None, far: bool = True, ships: bool = True, sky_: Sky | None = None, winter: bool = False) -> list:
     """(mesh, Shade) pairs for ``sea.scene``, far to near for this camera, without what it cannot see.  ``t``: the moment, for the people who stand
-    on the shores (None: nobody); ``winter``: everything under snow; ``extra``: more meshes or pairs (the ship) to be sorted in among them; ``sky_``: whose sun throws the shadows."""
+    on the shores and the boats that row about (None: nobody, and boats at rest); ``winter``: everything under snow; ``extra``: more meshes or pairs (the ship) to be sorted in among them; ``sky_``: whose sun throws the shadows."""
     s = _shades(tuple((sky_ or sky()).sun))
     eye, b = np.asarray(cam.eye, float), cam.basis()
     wide = math.tan(math.radians(cam.fov) / 2) * 1.06
     folk = {} if t is None else {q: p for kind in ("quay", "cliff", "island") for q, p in _people(kind).items()}
-    found = []
+    found, boxes = [], []
 
     def look(lo, hi):
         """How near a box is, or None when all of it is out of the picture."""
@@ -1407,8 +1862,15 @@ def ordered(cam: Camera, t: float | None = 0.0, extra=(), near=None, far: bool =
         if (q[:, 2] < 0.3).all() or (q[:, 0] > wide * q[:, 2]).all() or (q[:, 0] < -wide * q[:, 2]).all():
             return None
         near_ = np.maximum(np.maximum(lo[:2] - eye[:2], eye[:2] - hi[:2]), 0)
+        boxes.append((lo[:2], hi[:2]))
         return float(np.hypot(*near_)) + 1e-3 * float(np.hypot(*((lo + hi)[:2] / 2 - eye[:2])))
     for q in _names(near, far, ships):
+        if q[0] == "boats" and t is not None:
+            m = _afloat(q[1], t)
+            d = look(*_corners(m))
+            if d is not None:
+                found.append((d, m, Shade(m, (sky_ or sky()).sun, 500)))
+            continue
         d = look(*_boxes()[q])
         if d is not None:
             m = _snow_on(q) if winter else _groups()[q[0]][q[1]]
@@ -1420,7 +1882,7 @@ def ordered(cam: Camera, t: float | None = 0.0, extra=(), near=None, far: bool =
         d = look(*_corners(m))
         if d is not None:
             found.append((d, m, sh))
-    return [(front_first(m, eye), sh) for d, m, sh in sorted(found, key=lambda q: -q[0])]
+    return [(front_first(found[q][1], eye), found[q][2]) for q in _far_to_near(eye, boxes, [q[0] for q in found])]
 
 
 @lru_cache(maxsize=256)
@@ -1431,7 +1893,9 @@ def _snow_on(key) -> Mesh:
 def snowed(m: Mesh) -> Mesh:
     """The same mesh with snow on everything that lies flat enough to hold it."""
     n = np.cross(m.v[m.f[:, 1]] - m.v[m.f[:, 0]], m.v[m.f[:, 2]] - m.v[m.f[:, 0]])
-    lie = np.abs(n[:, 2]) > 0.50 * np.linalg.norm(n, axis=1)
+    area = np.linalg.norm(n, axis=1)
+    edge = np.max([np.linalg.norm(m.v[m.f[:, a]] - m.v[m.f[:, b]], axis=1) for a, b in ((0, 1), (1, 2), (2, 0))], axis=0)
+    lie = (np.abs(n[:, 2]) > 0.50 * area) & (area > 0.12 * edge)                       # none on ropes and chips
     lie &= ~np.isin(m.m[m.f[:, 0]], (_NUM["cloth"], _NUM["leaves"], _NUM["strakes"], _NUM["spar"]))
     f = np.concatenate([m.f[~lie], m.f[lie] + len(m.v)])
     use = np.unique(f)
@@ -1439,9 +1903,7 @@ def snowed(m: Mesh) -> Mesh:
     back[use] = np.arange(len(use))
     two = lambda a, b=None: np.concatenate([a, a if b is None else b])[use]
     up = m.n * np.where(m.n[:, 2:] < 0, -1, 1)
-    bare = np.where(m.m == _NUM["leaves"], 0.55, 1.0)[:, None]                          # and few leaves are left on the trees
-    c = m.c * bare * np.where(m.m == _NUM["leaves"], 1, 1)[:, None]
-    c = np.where((m.m == _NUM["leaves"])[:, None], np.array([0.17, 0.155, 0.14]), c)
+    c = np.where((m.m == _NUM["leaves"])[:, None], np.array([0.17, 0.155, 0.14]), m.c)      # the leaves have gone brown
     return Mesh(two(m.v), back[f], two(m.n, up), two(c, np.tile([0.86, 0.88, 0.92], (len(c), 1))), two(m.s), two(m.o, m.v), two(m.m, np.full(len(m.m), _NUM["snow"])))
 
 
@@ -1488,8 +1950,8 @@ def _clay(x, y, foot):
 def _murk(dz, up, out):
     """The water's own colour along a ray that rises by ``dz``: green-brown, paler towards the surface."""
     k = 0.5 + 0.5 * dz
-    k = up * (0.30 + 1.9 * k ** 3.0)
-    out[0], out[1], out[2] = 0.192 * k, 0.212 * k, 0.152 * k
+    k = up * (0.24 + 2.1 * k ** 2.8)
+    out[0], out[1], out[2] = 0.285 * k, 0.312 * k, 0.222 * k
 
 
 @njit(parallel=True, fastmath=True)
@@ -1543,7 +2005,7 @@ def _under(w, h, eye, basis, scale, floor, t, see, up, lp, ld, lit, solid, part,
                 ql = np.sqrt(qx * qx + qy * qy + qz * qz) + 1e-6
                 if lit > 0:
                     c = (qx * ld[0] + qy * ld[1] + qz * ld[2]) / ql
-                    lamp = lit * (smooth(0.900, 0.975, c) + 0.05 * smooth(0.2, 0.9, c)) * 80.0 / (4.0 + ql * ql) * np.exp(-ql / (1.3 * see))
+                    lamp = lit * (smooth(0.900, 0.975, c) + 0.05 * smooth(0.2, 0.9, c)) * 190.0 / (6.0 + ql * ql) * np.exp(-ql / (1.3 * see))
                 if hit == 1:
                     foot = d / scale
                     e = max(0.05, 1.5 * foot)
@@ -1560,9 +2022,9 @@ def _under(w, h, eye, basis, scale, floor, t, see, up, lp, ld, lit, solid, part,
                             rad = 0.012 + 0.030 * _hash(cx, cy, 826)
                             k *= 1 + (0.8 * _hash(cx, cy, 827) - 0.35) * smooth(rad + foot, rad - foot, np.sqrt((x - ax) ** 2 + ((y - ay) * 1.5) ** 2))
                     own[0], own[1], own[2] = 0.335 * k, 0.300 * k, 0.225 * k
-                    amb = up * (0.35 + 0.65 * m)
+                    amb = up * 1.55 * (0.25 + 0.75 * m ** 3)
                     shine = max(0.0, -(nx * m * qx + ny * m * qy + m * qz) / ql) * lamp
-                    r, g, b_ = own[0] * (1.05 * amb + shine * 1.15), own[1] * (1.10 * amb + shine * 1.10), own[2] * (0.88 * amb + shine * 0.95)
+                    r, g, b_ = own[0] * (1.22 * amb + shine * 1.15), own[1] * (1.06 * amb + shine * 1.08), own[2] * (0.88 * amb + shine * 0.95)
                 else:
                     r = part[j, i, 0] + direct[j, i, 0] * lamp * 1.25
                     g = part[j, i, 1] + direct[j, i, 1] * lamp * 1.18
@@ -1607,7 +2069,7 @@ def _under(w, h, eye, basis, scale, floor, t, see, up, lp, ld, lit, solid, part,
                     wide = size + blur
                     if e < 1.6 * wide:
                         k = (size / wide) ** 1.4 * (1 - smooth(0.5 * wide, 1.6 * wide, e))
-                        light = up * 0.22
+                        light = up * 0.34
                         if lit > 0:
                             ax, ay, az = ox + s * dx, oy + s * dy, oz + s * dz
                             al = np.sqrt(ax * ax + ay * ay + az * az) + 1e-6
@@ -1623,7 +2085,7 @@ def bed_sky(depth: float = DEPTH) -> Sky:
     """The light under water: from straight above, green and weak.  Good for ``draw_mesh`` on its own; :func:`bed` uses it for the wreck."""
     k = math.exp(-(depth - DEPTH) / 14)
     return Sky(sun=(0.12, -0.18, 0.97), zenith=(0.10 * k, 0.16 * k, 0.10 * k), horizon=(0.030 * k, 0.045 * k, 0.029 * k), haze=(0.026 * k, 0.038 * k, 0.025 * k), glow=(0.05 * k, 0.07 * k, 0.05 * k),
-               light=(0.45 * k, 0.49 * k, 0.36 * k), shade=(0.39 * k, 0.42 * k, 0.32 * k), see=9.0)
+               light=(0.66 * k, 0.71 * k, 0.52 * k), shade=(0.66 * k, 0.70 * k, 0.53 * k), see=9.0)
 
 
 def bed(cam: Camera, w: int, h: int, t: float = 0.0, meshes=(), depth: float = DEPTH, lamp=None, see: float = 10.0, light: float = 1.0) -> np.ndarray:
@@ -1679,7 +2141,7 @@ YARD = (262.0, 372.0, 1.2)           # the middle of the slip on Blasieholmen's 
 YARD_TURN = 172.0
 
 
-def _frame(x: float) -> tuple:
+def _frame(x: float) -> np.ndarray:
     """Half the hull's section at ``x`` metres from the middle, as (breadth, height) points from the keel up."""
     u = x / 23.5
     full = np.clip(1 - abs(u) ** (3.2 if u < 0 else 2.6), 0.03, 1)
@@ -1832,10 +2294,8 @@ _YARD_FOLK = [(-11, 8.4, 3.55, -90), (2.0, 8.7, 3.55, -80), (9.5, -8.3, 3.55, 10
 
 
 @lru_cache(maxsize=1)
-def _yard_ground() -> Land:
+def _yard_ground() -> Mesh:
     """The yard's own ground in its axes: trodden earth and chips, sloping to the water."""
-    def h(d, x, y):
-        return np.where(d < 0, 0.10 * d, 0.0) + 0.0 * x
     n = 60
     x, y = np.meshgrid(np.linspace(-46, 62, n), np.linspace(-42, 42, n), indexing="ij")
     z = np.where(x < -20, 0.11 * (x + 20), 0) + 0.12 * (noise(x / 5, y / 5, 901, 3.0) - 0.5) + 1.3 * ease(28, 42, np.abs(y)) * (noise(x / 20, y / 20, 902, 2.0)) - 0.6 * ease(50, 62, x)
@@ -1866,27 +2326,22 @@ def _smiths():
     steel = (0.45, 0.46, 0.48)
     for q, (x, y, z, tn, what) in enumerate([(19.9, -10.5, 2.63, 0, "saw"), (20.6, -10.5, 0.0, 0, "saw"), (-14.5, 12.4, 0, -20, "axe"), (30.5, 11.2, 0, 140, "axe"), (-2.0, 8.3, 3.55, -90, "mallet"), (6.0, -8.6, 6.55, 95, "mallet"), (24.4, 12.0, 0, 20, "axe")]):
         rng = np.random.default_rng(950 + q)
-        body, _ = person(rng, "worker", "stand", 1.0, 0.5)
-        keep = body.v[:, 2] > -1
+        body, _ = person(rng, "worker", "armless", 1.0, 0.5)
         arms = []
         coat, skin = np.array(WOOLS[q % 10]) * 1.2, np.array(SKIN)
         for sg in (-1, 1):
-            a, e, h = np.array([0, 0.2 * sg, 0]), np.array([0.24, 0.14 * sg, -0.13]), np.array([0.47, 0.03 * sg, -0.05])
-            arms += [beam(a, e, 0.062, coat, 0.052, 6, "cloth"), beam(e, h, 0.05, np.array(LINEN) * 0.8, 0.036, 6, "cloth"), beam(h, h + [0.07, 0, 0], 0.036, skin, 0.03, 5, "plain")]
+            a, e, h = np.array([0, 0.176 * sg, 0]), np.array([0.24, 0.14 * sg, -0.13]), np.array([0.47, 0.03 * sg, -0.05])
+            arms += [_cloth(tube([a - [0, 0.03 * sg, 0], a, 0.5 * (a + e), e], [0.066, 0.070, 0.062, 0.054], coat, 8), q, 0.5), _cloth(tube([e, 0.5 * (e + h), h], [0.052, 0.048, 0.036], np.array(LINEN) * 0.75, 8), q, 0.5), tube([h, h + [0.05, 0, 0], h + [0.10, 0, 0]], [0.03, 0.042, 0.03], skin, 6)]
         if what == "axe":
             arms += [beam((0.50, -0.05, -0.25), (0.62, 0.05, 0.55), 0.02, (0.5, 0.38, 0.24), k=5), block((0.24, 0.035, 0.16), (0.72, 0.05, 0.44), steel, "plain")]
         elif what == "mallet":
             arms += [beam((0.50, 0, -0.10), (0.56, 0, 0.32), 0.02, (0.5, 0.38, 0.24), k=5), beam((0.46, 0, 0.32), (0.70, 0, 0.32), 0.07, (0.42, 0.31, 0.20), k=7)]
-        # the bodies were made with hanging arms: those are cut away and the working ones put on
-        r = np.hypot(body.v[:, 0], 0) + np.abs(body.v[:, 1])
-        drop = (np.abs(body.v[:, 1]) > 0.225) & (body.v[:, 2] > 0.70) & (body.v[:, 2] < 1.32) & keep & (r > 0)
-        body.f = body.f[~drop[body.f].any(1)]
         out.append((body.moved(rotation(tn), (x, y, z)), Mesh.join(*arms), what, x, y, z, tn, rng.uniform(0, 6)))
     return out
 
 
 def yard(t: float = 0.0, winter: bool = False) -> list:
-    """The shipyard in 1627, in the harbour's own axes: [the ground, hull, stages and stores (still), the men at work and the timber in the tackle].
+    """The shipyard in 1627, in the harbour's own axes, as a list of one mesh: the ground, the hull, stages and stores, the men at work and the timber in the tackle.
     ``winter``: a year before that, in snow, with the keel, the posts and the first frames."""
     return [m for m, _ in _yard_pairs(t, winter_sky() if winter else sky(15.0), winter)]
 
@@ -1918,7 +2373,7 @@ def _yard_pairs(t: float, s: Sky, winter: bool = False):
     ms += [beam(head + [d, 0, 0], at + [d, 0, 1.0], 0.022, (0.30, 0.25, 0.17), k=4, paint="plain") for d in (-0.08, 0.08)]
     ms += [beam(at + [0, 0, 1.0], at + [0, -1.2, 0.1], 0.03, (0.30, 0.25, 0.17), k=4, paint="plain"), beam(at + [0, 0, 1.0], at + [0, 1.2, 0.1], 0.03, (0.30, 0.25, 0.17), k=4, paint="plain"),
            beam(at + [0, -2.2, -0.35], at + [0, 0.1, 0.1], 0.18, oak, k=6), beam(at + [0, 0, 0.1], at + [0, 2.1, -0.75], 0.18, oak, k=6), beam(at + [0, 0, 1.0], at + [0, 0, 1.35], 0.12, OAK, k=6)]
-    return [(whole, sh), (_to_yard(Mesh.join(*ms)), sh)]
+    return [(Mesh.join(whole, _to_yard(Mesh.join(*ms))), sh)]                            # one mesh, so that posts stand before the men behind them
 
 
 def yard_view(w: int = 1920, h: int = 1080, t: float = 0.0, cam: Camera | None = None, hour: float = 15.0, winter: bool = False) -> np.ndarray:
@@ -1953,17 +2408,18 @@ def stand_in(s: float | tuple = 0.0) -> Mesh:
 
 LOOKS = {"the quay and the castle from the water": ((150, -95, 7), (-60, -5, 21), 48, 0.0), "from the ship towards the castle": ((4, -26, 8), (-140, 62, 30), 58, None),
          "the cliffs of Sodermalm": ((330, -640, 5), (440, -880, 17), 58, 0.62), "off Beckholmen, back to the town": ((1470, -885, 5), (300, -590, 20), 42, 1.0),
-         "the whole harbour": ((1250, -1650, 430), (330, -330, 0), 50, 0.8), "the crowd at 25 m": ((13, -30, 3.4), (-16, -16, 3.2), 40, None)}
+         "the whole harbour": ((1420, -960, 170), (120, -230, 0), 46, 0.8), "the crowd at 25 m": ((13, -30, 3.4), (-16, -16, 3.2), 40, None)}
 
 
 def look(name: str, w: int = 1920, h: int = 1080, t: float = 0.7, hour: float = 17.0) -> np.ndarray:
     """One of the test pictures, as shown."""
-    from explainer.lastten.render3d import box, develop
+    from explainer.lastten.render3d import develop
     if name.startswith("bed"):
-        wreck = box((30, 11, 9), (0, 0, -29.0), (0.27, 0.215, 0.15))
-        wreck = Mesh.join(wreck, box((0.8, 0.8, 16), (-6, 0, -20), (0.27, 0.215, 0.15)))
-        lamp = ((-5.0, -11.5, -28.9), (0.45, 1.0, -0.10)) if "lamp" in name else None
-        return develop(bed(Camera((-13, -15.5, -29.3), (0, -3, -27.4), 66), w, h, t, [wreck], lamp=lamp, light=0.4 if lamp else 1.0), exposure=1.5)
+        hull = ship(46.0, 1)                                                          # bare masts, no canvas or flag, dulled by the water
+        bare = hull.m[hull.f[:, 0]] != _NUM["cloth"]
+        hull = Mesh(hull.v, hull.f[bare], hull.n, hull.c * 0.5 + 0.5 * np.array([0.30, 0.25, 0.17]), hull.s, hull.o, hull.m).moved(rotation(0, 0, 8), (0, 0, -28.2))
+        lamp = ((-9.5, -11.0, -29.2), (0.62, 1.0, 0.05)) if "lamp" in name else None
+        return develop(bed(Camera((-19, -13.5, -28.6), (-2, -1, -26.8), 66), w, h, t, [hull], lamp=lamp, light=0.4 if lamp else 1.0), exposure=1.5)
     if name.startswith("shipyard"):
         return develop(yard_view(w, h, t, winter="winter" in name), bloom=0.3)
     eye, at, fov, s = LOOKS[name]
