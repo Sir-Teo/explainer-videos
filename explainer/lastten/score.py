@@ -22,7 +22,7 @@ from scipy.signal import butter, fftconvolve, sosfilt
 from explainer.psychology.score import _lufs, _write
 
 SR = 48_000
-VERSION = "lastten_v2"
+VERSION = "lastten_v3"
 
 
 def _t(sec: float) -> np.ndarray:
@@ -224,8 +224,8 @@ def after(sec):
     return out
 
 
-PIECES = {"dusk": (dusk, -28), "cruise": (cruise, -30), "alarm": (alarm, -28), "night": (night, -30), "sums": (sums, -30), "glide": (glide, -28),
-          "approach": (approach, -26.5), "after": (after, -28)}
+PIECES = {"dusk": (dusk, -29.5), "cruise": (cruise, -31.5), "alarm": (alarm, -29.5), "night": (night, -31.5), "sums": (sums, -31.5), "glide": (glide, -29.5),
+          "approach": (approach, -28), "after": (after, -29.5)}
 
 
 # --------------------------------------------------------------------------------------------------------------- noises
@@ -303,7 +303,7 @@ def low():
     return _room(_fade(np.sin(2 * np.pi * hz(38) * t) * np.exp(-t * 0.9) + 0.5 * np.sin(2 * np.pi * hz(26) * t) * np.exp(-t * 0.7), 0.02, 1.0) + 0.25 * _piano(62, 4.0), 0.3)
 
 
-HITS = {"bong": (bong, -21), "chime": (chime, -28), "dark": (dark, -26), "click": (click, -24), "tyres": (tyres, -20), "nose": (nose, -23), "low": (low, -26)}
+HITS = {"bong": (bong, -21), "chime": (chime, -30), "dark": (dark, -33), "click": (click, -29), "tyres": (tyres, -20), "nose": (nose, -23), "low": (low, -26)}
 ENGINE_LUFS, WIND_LUFS = -34.0, -36.0
 
 
@@ -344,7 +344,7 @@ def cues(timeline, cache: Path) -> list[dict]:
                     lv = level - (3.0 if half else 0.0)
                     cue(f"{kind} {sec} {half}", lambda: _at(_fade(make(sec), 0.12 if half else 1.0, 0.12 if kind == "engine" else 1.5), lv), on)
                 if kind == "engine" and t < end:
-                    cue(f"spin {n[-3:]}", lambda: _at(spin_down(), level + 3.0), t - 0.1)
+                    cue(f"spin {n[-3:]}", lambda: _at(spin_down(), level + 1.0), t - 0.1)
                 on = t if n == "engine:one" else None
 
     for t, n in marks:
