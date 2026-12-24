@@ -9,7 +9,8 @@
                 ...
 
 * ``film(shot)`` plays a function ``shot(t, w, h) -> linear RGB`` behind the drawing, dissolving from whatever was there;
-  ``film(None)`` dissolves to the plain ground that drawn scenes stand on; ``dim(0.4)`` darkens it under text.
+  ``film(None)`` dissolves to the plain ground that drawn scenes stand on; ``dim(0.4)`` darkens it under text; ``hush()`` lets it go dark
+  and out of focus behind a drawn page; ``chapter("2", en, zh, shots.montreal)`` lays the chapter's name over its first shot.
 * Words on screen are written in both languages where they are used: ``T("Winnipeg", "温尼伯", 40)`` sets the one being filmed.
 * A drawn scene's camera moves in very slowly (``push``), so nothing on screen is ever quite still.
 """
@@ -22,15 +23,16 @@ from contextlib import contextmanager
 from pathlib import Path
 
 import numpy as np
-from manim import (BOLD, DL, DOWN, LEFT, NORMAL, ORIGIN, RIGHT, UP, FadeIn, FadeOut, Line, Mobject, MovingCameraScene, RoundedRectangle, Text, VGroup, Write,
+from manim import (BOLD, DL, DOWN, LEFT, NORMAL, ORIGIN, RIGHT, UP, FadeIn, FadeOut, Line, Mobject, MovingCameraScene, RoundedRectangle, Text, VGroup, Create,
                    config, linear, smooth)
 
 from PIL import Image
+from scipy.ndimage import gaussian_filter
 
 from explainer import lang, zh_text
 from explainer.voiceover import VoiceoverScene
 
-from .render3d import develop
+from .render3d import develop, develop_linear
 
 config.disable_caching = True       # a film's frames are not part of manim's cache key
 
@@ -115,53 +117,80 @@ class Film(Mobject):
     def __init__(self, scene):
         super().__init__()
         self.scene, self.now, self.was, self.mix, self.fade = scene, None, None, 1.0, self.FADE
-        self.bright, self.goal, self.pace = 1.0, 1.0, 1.0
-        self.frame_no, self.done = 0, False
-        self.plain = None
+        self.goal, self.pace, self.soft_goal = 1.0, 1.0, 0.0       # where the light and the focus of the shot now playing are going
+        self.clock, self.frame_no = 0.0, 0
+        self.grain = None
         self.add_updater(lambda m, dt: m.advance(dt))
 
     def __deepcopy__(self, memo):
         return self
 
-    def play_shot(self, shot, start, speed, fade, kw):
+    def play_shot(self, shot, start, speed, fade, kw, bright=1.0, soft=0.0):
+        """Each shot carries its own light and focus (0 sharp, 1 blurred), so the one going out keeps the look it had."""
         self.was = self.now if self.mix >= 1 or self.now else self.was
-        self.now = [shot, start, speed, kw] if shot else None
-        self.mix, self.fade, self.done = (0.0 if fade > 0 else 1.0), fade, False
+        self.now = [shot, start, speed, kw, bright, soft] if shot else None
+        self.mix, self.fade = (0.0 if fade > 0 else 1.0), fade
 
     def _paint(self, what, w, h):
         if what is None:
-            if self.plain is None or self.plain.shape[:2] != (h, w):
-                yy, xx = np.ogrid[-1:1:h * 1j, -1:1:w * 1j]
-                g = np.clip(1.0 - 0.45 * (xx * xx + (yy + 0.15) ** 2), 0.35, 1)[..., None]
-                self.plain = (g * np.array([0.088, 0.112, 0.165]) + 0.006).astype(np.float32)
-            return self.plain
-        shot, t, _, kw = what
-        return _frame(shot, t, w, h, kw) * self.bright
+            return _resize(self._plain(), w, h, Image.BICUBIC)
+        shot, t, _, kw, bright, soft = what
+        k = soft * soft * (3 - 2 * soft)
+        if k <= 0:
+            return _frame(shot, t, w, h, kw) * bright
+        few = _frame(shot, t, 480, 270, kw)             # out of focus, a small picture says as much as a large one
+        far = _resize(np.stack([gaussian_filter(few[..., c], 7.0 * max(k, 0.25)) for c in range(3)], -1).astype(np.float32), w, h, Image.BICUBIC)
+        return (far if k >= 1 else _frame(shot, t, w, h, kw) * (1 - k) + far * k) * bright
+
+    def _plain(self, w=64, h=36):
+        """The ground of a drawn page: dark blue, with two soft lights that wander over it."""
+        yy, xx = np.mgrid[-1:1:h * 1j, -1:1:w * 1j].astype(np.float32)
+        t = self.clock
+        g = np.clip(0.94 - 0.42 * (xx * xx + (yy + 0.15) ** 2), 0.32, 1)
+        a = np.exp(-(((xx - 0.75 * np.sin(0.11 * t)) / 0.75) ** 2 + ((yy + 0.55 - 0.25 * np.cos(0.17 * t)) / 0.65) ** 2))
+        b = np.exp(-(((xx + 0.80 * np.sin(0.083 * t + 1.1)) / 0.60) ** 2 + ((yy - 0.75 + 0.2 * np.sin(0.13 * t)) / 0.55) ** 2))
+        return (g[..., None] * np.array([0.080, 0.103, 0.155]) + a[..., None] * np.array([0.012, 0.024, 0.044]) + b[..., None] * np.array([0.030, 0.018, 0.010]) + 0.005).astype(np.float32)
 
     def advance(self, dt):
         r = self.scene.renderer
+        self.clock += dt
         for x in (self.now, self.was if self.mix < 1 else None):
             if x:
                 x[1] += dt * x[2]
         if self.mix < 1:
             self.mix = min(1.0, self.mix + dt / max(self.fade, 1e-3))
-        step = dt / max(self.pace, 1e-3)
-        self.bright += np.clip(self.goal - self.bright, -step, step)
+        if self.now:
+            step = dt / max(self.pace, 1e-3)
+            self.now[4] += np.clip(self.goal - self.now[4], -step, step)
+            self.now[5] += np.clip(self.soft_goal - self.now[5], -dt / 0.8, dt / 0.8)
         if not r.skip_animations:
             self.draw()
 
     def draw(self):
         cam = self.scene.camera
-        if self.now is None and self.mix >= 1 and self.done:
-            return
         h, w = cam.background.shape[:2]
+        self.frame_no += 1
+        if self.now is None and self.mix >= 1:
+            cam.background = self._page(w, h)
+            return
         img = self._paint(self.now, w, h)
         if self.mix < 1:
             k = self.mix * self.mix * (3 - 2 * self.mix)
             img = self._paint(self.was, w, h) * (1 - k) + img * k
-        self.frame_no += 1
-        cam.background = develop(img, vignette=0.16, grain=0.007, seed=self.frame_no)
-        self.done = self.now is None and self.mix >= 1
+        cam.background = develop(img, vignette=0.16, grain=0.007, seed=self.frame_no, bloom=0.5)
+
+    def _page(self, w, h):
+        """The plain ground developed small and enlarged, with one of a few sheets of grain laid over it: quick, and free of bands."""
+        if self.grain is None or self.grain.shape[1:3] != (h, w):
+            self.grain = np.random.default_rng(1).standard_normal((3, h, w), dtype=np.float32) * (0.007 * 255)
+        few = develop_linear(self._plain(160, 90), vignette=0.16) * 255.0
+        n = self.grain[self.frame_no % 3]
+        out = np.empty((h, w, 4), dtype=np.uint8)
+        for c in range(3):
+            up = np.asarray(Image.fromarray(few[..., c]).resize((w, h), Image.BICUBIC))
+            out[..., c] = np.clip(up + n, 0, 255)
+        out[..., 3] = 255
+        return out
 
 
 class StoryScene(VoiceoverScene, MovingCameraScene):
@@ -171,11 +200,14 @@ class StoryScene(VoiceoverScene, MovingCameraScene):
         super().setup()
         self._film = Film(self)
         self.add(self._film)
-        self._pushing = True
+        self._pushing, self._creep = True, 0.0
         fr = self.camera.frame
 
         def drift(m, dt):
-            if self._pushing and self._film.now is None and m.width > config.frame_width * 0.94:
+            page = self._film.now is None or self._film.soft_goal > 0
+            if self._creep:
+                m.scale(1 - self._creep * dt)
+            elif self._pushing and page and m.width > config.frame_width * 0.94:
                 m.scale(1 - self.PUSH * dt)
         fr.add_updater(drift)
         self.add(fr)
@@ -208,10 +240,10 @@ class StoryScene(VoiceoverScene, MovingCameraScene):
     # ------------------------------------------------------------------------------------------------- the picture
     def film(self, shot, start: float = 0.0, speed: float = 1.0, dissolve: float = 0.8, bright: float = 1.0, **kw):
         """Dissolve to a shot (or, with None, to the plain ground).  Returns at once: the change happens under what follows."""
-        self._film.play_shot(shot, start, speed, dissolve, kw)
-        self._film.goal = bright
-        if dissolve == 0:
-            self._film.bright = bright
+        f = self._film
+        f.play_shot(shot, start, speed, dissolve, kw, bright)
+        f.goal, f.pace, f.soft_goal = bright, 1.0, 0.0
+        self._creep = 0.0
         if shot is not None:
             self.level()
 
@@ -220,6 +252,20 @@ class StoryScene(VoiceoverScene, MovingCameraScene):
 
     def dim(self, bright: float = 0.4, over: float = 1.0):
         self._film.goal, self._film.pace = bright, over
+
+    def hush(self, bright: float = 0.30, speed: float = 0.35, shot=None, start: float = 0.0, **kw):
+        """Let the shot go out of focus, dark and slow, behind a drawn page (``film`` brings the next one back sharp).  With ``shot``,
+        dissolve straight to that one, already out of focus."""
+        f = self._film
+        if shot is not None:
+            f.play_shot(shot, start, speed, 0.8, kw, bright, 1.0)
+        elif f.now:
+            f.now[2] = speed
+        f.goal, f.pace, f.soft_goal = bright, 1.0, 1.0
+
+    def creep(self, rate: float = 0.004):
+        """Close in slowly, whatever is on the screen, until the next shot or :meth:`level`."""
+        self._creep = rate
 
     def level(self):
         self.camera.frame.set(width=config.frame_width).move_to(ORIGIN)
@@ -234,7 +280,7 @@ class StoryScene(VoiceoverScene, MovingCameraScene):
             m.clear_updaters()
         if gone or extra:
             self.play(*[FadeOut(m) for m in gone], *extra, run_time=run_time)
-        if self._film.now is None:
+        if self._film.now is None or self._film.soft_goal > 0:
             self.level()
 
     # --------------------------------------------------------------------------------------------------- the words
@@ -261,16 +307,20 @@ class StoryScene(VoiceoverScene, MovingCameraScene):
         self.add(g)
         return g
 
-    def chapter(self, n: str, en: str, zh: str):
-        """A quiet card between two parts of the story."""
-        num = T(n, None, 30, RED, bold=True)
-        ttl = T(en, zh, 66, bold=True)
+    def chapter(self, n: str, en: str, zh: str, shot=None, start: float = 0.0, bright: float = 1.0, **kw):
+        """A quiet card between two parts of the story, over the chapter's first shot, dark; when the words go, the light comes up."""
+        num = T(n, None, 34, RED, bold=True)
+        ttl = T(en, zh, 72, bold=True)
         g = VGroup(num, ttl).arrange(DOWN, buff=0.32)
-        rule = Line(LEFT * 0.9, RIGHT * 0.9, color=RED, stroke_width=3).next_to(g, DOWN, buff=0.42)
+        rule = Line(LEFT * 0.9, RIGHT * 0.9, color=RED, stroke_width=4).next_to(g, DOWN, buff=0.42)
+        if shot is not None:
+            self.film(shot, start=start, dissolve=1.2, bright=0.26, **kw)
         self.mark("card")
         self.play(FadeIn(num, shift=UP * 0.15), FadeIn(ttl, shift=UP * 0.2), run_time=0.8)
-        self.play(Write(rule), run_time=0.5)
-        self.wait(1.1)
+        self.play(Create(rule), run_time=0.5)
+        self.wait(1.3)
+        if shot is not None:
+            self.dim(bright, 0.9)
         self.play(FadeOut(VGroup(g, rule), shift=UP * 0.25), run_time=0.6)
 
     def source(self, en: str, zh: str):

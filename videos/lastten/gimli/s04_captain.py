@@ -3,14 +3,13 @@ from videos.lastten.gimli.common import *
 
 class Captain(StoryScene):
     def construct(self):
-        self.chapter("2", "What the captain saw", "机长看到了什么")
-        self.film(shots.montreal, dissolve=0.9)
+        self.chapter("2", "What the captain saw", "机长看到了什么", shots.montreal)
         self.slate("Montreal, Quebec", "魁北克省 蒙特利尔", "Saturday afternoon", "星期六下午", hold=4.5)
         self.wait(0.6)
         with self.voiceover("Montreal, on Saturday afternoon. Two captains meet near the car park: the one who has just flown the aircraft in, "
                             "and Pearson, who will take it out again."):
             pass
-        self.film(None, dissolve=0.7)
+        self.hush(0.26)
         weir = D.person("pilot", 2, 3.6, 1).move_to([-3.4, -1.7, 0])
         pearson = D.person("pilot", 0, 3.6, -1).move_to([3.4, -1.7, 0])
         said = D.bubble("", "", 5.2, -1, rows=[("There is a problem with", "燃油系统"), ("the fuel system.", "有点问题。")], size=30).move_to([-2.6, 1.75, 0])
@@ -48,6 +47,7 @@ class Captain(StoryScene):
             self.play(tech.animate.shift(LEFT * 3.6), name.animate.shift(LEFT * 3.6), run_time=2.2, rate_func=smooth)
         self.play(FadeOut(cry), run_time=0.3)
 
+        self.film(None, dissolve=0.8)
         self.sweep()
         gg = D.fuel_gauges(scale=0.40).move_to([-4.4, 1.15, 0])
         gg.digits.set_opacity(0)
@@ -55,6 +55,7 @@ class Captain(StoryScene):
         t2 = D.tape("INOPERATIVE", "不工作", 1.9, 0.36, 0.05, 18).next_to(b2.base, DOWN, buff=0.02)
         two = VGroup(b2, t2).move_to([0, 1.15, 0])
         page = VGroup(D.paper(2.5, 1.9), lines(("Fuel system:", "燃油系统："), ("channel 2 fault", "通道2 故障"), size=23, color=D.PENCIL)).move_to([4.4, 1.15, 0])
+        page[0][3].set_stroke(opacity=0)
         words = [T("blank gauges", "油量表不亮", 30), T("tape on a breaker", "断路器上有胶带", 30), T("a note in the log", "日志里有记录", 30)]
         cards, frames = VGroup(), VGroup()
         for pic, w, x in zip((gg, two, page), words, (-4.4, 0, 4.4)):

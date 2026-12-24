@@ -4,14 +4,13 @@ from videos.lastten.gimli.common import *
 class Tape(StoryScene):
     def construct(self):
         self.mark("music:night")
-        self.chapter("1", "A piece of yellow tape", "一条黄色胶带")
-        self.film(shots.edmonton, dissolve=0.9)
+        self.chapter("1", "A piece of yellow tape", "一条黄色胶带", shots.edmonton)
         self.slate("Edmonton, Alberta", "阿尔伯塔省 埃德蒙顿", "The night before", "前一天夜里", hold=5)
         self.wait(0.8)
         with self.voiceover("Edmonton, the night before. During a routine check, a technician called Conrad Yaremko finds all three fuel gauges blank."):
             pass
 
-        self.film(None, dissolve=0.7)
+        self.hush(0.42)
         g = D.fuel_gauges(scale=0.78).move_to([-3.0, 1.75, 0])
         g.digits.set_opacity(0)
         g.scale(1.45).move_to([0, 0.2, 0])
@@ -45,16 +44,18 @@ class Tape(StoryScene):
         with self.voiceover("Then he marks it, as he should. <bookmark mark='a'/>Yellow tape on the breaker. <bookmark mark='b'/>Yellow tape above the gauges. "
                             "And a note in the log book.") as vo:
             vo.wait_until("a")
-            self.play(FadeIn(t1, scale=1.35), run_time=0.35)
-            self.mark("hit:click")
+            self.mark("hit:tape")
+            self.play(FadeIn(t1, scale=1.35), run_time=0.45)
             vo.wait_until("b")
-            self.play(FadeIn(t2, scale=1.35), run_time=0.35)
-            self.mark("hit:click")
+            self.mark("hit:tape")
+            self.play(FadeIn(t2, scale=1.35), run_time=0.45)
+        self.film(None, dissolve=0.8)
         self.sweep()
 
-        ch = D.Chart(centre=(-94.0, 50.2), u=0.0073)
+        ch = D.Chart(centre=(-91.0, 50.2), u=0.0069)
         towns = {n: D.place(ch, at, en, zh, side=side, size=28) for n, at, en, zh, side in (
-            ("e", (53.31, -113.58), "Edmonton", "埃德蒙顿", UP), ("o", (45.32, -75.67), "Ottawa", "渥太华", UP), ("m", (45.47, -73.74), "Montreal", "蒙特利尔", DOWN))}
+            ("e", (53.31, -113.58), "Edmonton", "埃德蒙顿", UR), ("o", (45.32, -75.67), "Ottawa", "渥太华", DL), ("m", (45.47, -73.74), "Montreal", "蒙特利尔", UP))}
+        towns["m"].name.shift(UP * 0.30)
         lk = VGroup(D.land(ch), D.lake(ch), T("map: Natural Earth", "底图：Natural Earth", 17, FAINT).to_corner(DL, buff=0.45))
         legs = [ArcBetweenPoints(towns[a].dot.get_center(), towns[b].dot.get_center(), angle=-0.35 if a == "e" else -0.7, color=GREEN, stroke_width=5) for a, b in (("e", "o"), ("o", "m"))]
         craft = VGroup()

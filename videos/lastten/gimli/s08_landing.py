@@ -4,9 +4,8 @@ from videos.lastten.gimli.common import *
 class Landing(StoryScene):
     def construct(self):
         self.mark("music:none")
-        self.chapter("6", "One try", "只有一次机会")
+        self.chapter("6", "One try", "只有一次机会", shots.slip_chase, start=-23.0, wheels=False)
         self.mark("music:approach")
-        self.film(shots.slip_chase, start=-20.0, dissolve=0.8, wheels=False)
         with self.voiceover("Now the problem is the other way round. They are too high, and too fast, and without engines there are no flaps to slow them down. "
                             "<bookmark mark='a'/>And nobody goes round again in a glider. There is one try.") as vo:
             vo.wait_until("a")
@@ -22,8 +21,8 @@ class Landing(StoryScene):
             self.film(shots.slip_chase, start=self.film_time(), dissolve=0.6)
             self.play(FadeIn(gear), run_time=0.5)
             vo.wait_until("a")
+            self.mark("hit:clunk")
             self.play(gear[3].animate.set_opacity(1), gear[4].animate.set_opacity(1), run_time=0.3)
-            self.mark("hit:click")
             vo.wait_until("b")
             self.play(gear[2].animate.set_opacity(1), run_time=0.3)
             self.mark("hit:dark")
@@ -79,6 +78,7 @@ class Landing(StoryScene):
             pass
         self.wait(5.5)
         self.mark("wind:off")
+        self.mark("crickets:on")
         self.wait(2.2)
         with self.voiceover("It stops before it reaches them."):
             pass

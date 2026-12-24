@@ -73,7 +73,7 @@ def test_marks_are_known_to_the_score():
         for m in re.findall(r'self\.mark\("([^"]+)"\)', p.read_text()):
             kind, _, what = m.partition(":")
             assert (kind == "music" and what in {*score.PIECES, "none"}) or (kind == "hit" and what in score.HITS) or (kind, what) in {
-                ("engine", "on"), ("engine", "one"), ("engine", "off"), ("wind", "on"), ("wind", "off")}, m
+                ("engine", "on"), ("engine", "one"), ("engine", "off"), ("wind", "on"), ("wind", "off"), ("crickets", "on"), ("crickets", "off")}, m
 
 
 def test_score_covers_a_film(tmp_path):

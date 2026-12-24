@@ -4,7 +4,10 @@ from videos.lastten.gimli.common import *
 class Ottawa(StoryScene):
     def construct(self):
         self.mark("music:night")
-        self.chapter("4", "The second check", "第二次检查")
+        self.chapter("4", "The second check", "第二次检查", shots.ottawa)
+        self.slate("Ottawa, Ontario", "安大略省 渥太华", "The first stop", "第一站", hold=2.6)
+        self.wait(2.4)
+        self.hush(0.24)
         f = C.fuel()
         w = D.wing_tank(0.45, 5.6, 1.9).move_to([-3.6, 0.7, 0])
         ask = T("Ottawa, the first stop", "渥太华，第一站", 34, SOFT).move_to([-3.6, 2.6, 0])
@@ -20,11 +23,13 @@ class Ottawa(StoryScene):
                             "<bookmark mark='c'/>It is what they expect to see, so no fuel is added.") as vo:
             self.play(w.stick.animate.shift(DOWN * w.drop), run_time=1.4)
             vo.wait_until("a")
+            self.mark("hit:pencil")
             self.play(Write(a), run_time=0.9)
             vo.wait_until("b")
             self.play(Write(b), FadeIn(u), run_time=0.9)
             vo.wait_until("c")
             self.play(FadeIn(ok, scale=1.2), run_time=0.4)
+        self.film(None, dissolve=0.8)
         self.sweep()
 
         def check(en, zh, x, color=INK):

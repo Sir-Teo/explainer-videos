@@ -3,12 +3,11 @@ from videos.lastten.gimli.common import *
 
 class Factor(StoryScene):
     def construct(self):
-        self.chapter("3", "One point seven seven", "一点七七")
-        self.film(shots.under_wing, dissolve=0.9)
+        self.chapter("3", "One point seven seven", "一点七七", shots.under_wing)
         self.wait(0.4)
         with self.voiceover("With no gauges, there is an older way to find out how much fuel you have. You walk under the wing."):
             pass
-        self.film(None, dissolve=0.6)
+        self.hush(0.26)
         w = D.wing_tank(0.5, 9.0, 2.7).move_to([-0.6, 1.0, 0])
         fuel_note = T("fuel", "燃油", 28, "#1A1408", bold=True).move_to(w.fuel.get_center() + RIGHT * 1.6)
         self.play(FadeIn(w), FadeIn(fuel_note), run_time=0.7)
@@ -22,6 +21,7 @@ class Factor(StoryScene):
             self.play(FadeIn(read), FadeIn(tags), run_time=0.5)
             vo.wait_until("b")
             self.play(FadeIn(total, shift=UP * 0.2), run_time=0.5)
+        self.film(None, dissolve=0.8)
         self.sweep()
 
         self.mark("music:sums")
@@ -77,6 +77,7 @@ class Factor(StoryScene):
                             "<bookmark mark='e'/>They needed twenty thousand.") as vo:
             for m, row in zip("abc", made):
                 vo.wait_until(m)
+                self.mark("hit:pencil")
                 self.play(FadeIn(row[0]), Write(row[1]), run_time=0.8)
                 self.play(Write(row[2]), FadeIn(row[3]), run_time=0.8)
             vo.wait_until("d")

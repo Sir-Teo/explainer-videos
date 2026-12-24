@@ -7,6 +7,7 @@ A scene says what it wants with marks, and the score fills the time between them
 * ``engine:on`` … ``engine:off``: two turbofans as heard from the cabin; at ``off`` they wind down to nothing in six seconds.
   ``engine:one`` winds down the first of the two.
 * ``wind:on`` … ``wind:off``: air over a body with no engines.
+* ``crickets:on`` … ``crickets:off``: a warm evening on the grass.
 * ``hit:<name>``: a single sound of :data:`HITS` (the all-engines-out bong, a screen going dark, tyres, the nose on concrete).
 * ``card``: a low note under a chapter card.
 """
@@ -22,7 +23,7 @@ from scipy.signal import butter, fftconvolve, sosfilt
 from explainer.psychology.score import _lufs, _write
 
 SR = 48_000
-VERSION = "lastten_v3"
+VERSION = "lastten_v4"
 
 
 def _t(sec: float) -> np.ndarray:
@@ -260,6 +261,59 @@ def wind(sec: float) -> np.ndarray:
     return y * (0.75 + 0.10 * gust)[:, None]
 
 
+def crickets(sec: float) -> np.ndarray:
+    """A field at dusk: some crickets near, many far, no two keeping time."""
+    t, rng = _t(sec), np.random.default_rng(15)
+    out = 0.035 * _band(_noise(sec, 16), 3800, 6200) * (0.8 + 0.2 * np.sin(2 * np.pi * 0.21 * t))[:, None]
+    for k in range(9):
+        near = k < 3
+        f, rate = rng.uniform(4100, 5100), rng.uniform(1.5, 2.6)
+        chirp = np.mod(t * rate + rng.uniform(), 1.0) / rate                     # seconds since this chirp began
+        pulse = np.clip(np.sin(2 * np.pi * rng.uniform(27, 34) * chirp), 0, None) ** 2 * (chirp < rng.uniform(0.11, 0.17))
+        sings = np.clip(1.6 * np.sin(2 * np.pi * rng.uniform(0.03, 0.08) * t + rng.uniform(0, 6.28)) + 0.9, 0, 1)
+        y = np.sin(2 * np.pi * f * t) * pulse * sings * (1.0 if near else 0.35)
+        pan = rng.uniform(0.05, 0.95) * np.pi / 2
+        out += np.stack([y * np.cos(pan), y * np.sin(pan)], 1)
+    return out
+
+
+def tape():
+    """Tape pulled off a roll and torn: small sticky cracks, faster and faster, then the rip."""
+    t, rng = _t(0.62), np.random.default_rng(17)
+    grip = np.repeat(rng.uniform(0.2, 1.0, 240), len(t) // 240 + 1)[: len(t)]
+    pull = _band(rng.standard_normal(len(t)), 1400, 7000) * grip * np.clip(t / 0.30, 0, 1) ** 1.5 * (t < 0.42)
+    rip = _band(rng.standard_normal(len(t)), 700, 5200) * np.exp(-np.abs(t - 0.44) * 60) * 2.0
+    return _fade(pull + rip, 0.01, 0.08)
+
+
+def pencil():
+    """A few strokes on paper."""
+    t, rng = _t(1.5), np.random.default_rng(18)
+    env = np.zeros(len(t))
+    at = 0.03
+    while at < 1.3:
+        d = rng.uniform(0.07, 0.15)
+        u = (t - at) / d
+        env += np.where((u > 0) & (u < 1), np.sin(np.pi * np.clip(u, 0, 1)) ** 0.7, 0) * rng.uniform(0.5, 1.0)
+        at += d + rng.uniform(0.03, 0.11)
+    return _fade(_band(rng.standard_normal(len(t)), 1700, 6500) * env * (0.8 + 0.2 * np.sin(2 * np.pi * 71 * t)), 0.005, 0.1)
+
+
+def clunk():
+    """A main leg locking down, heard through the floor."""
+    t = _t(0.9)
+    y = _pulse(31, 0.9) + 0.5 * _band(np.random.default_rng(19).standard_normal(len(t)) * np.exp(-t * 45), 200, 1800)
+    y += 0.25 * np.sin(2 * np.pi * 330 * t) * np.exp(-t * 14)
+    return _room(_fade(y, 0.002, 0.3), 0.15)
+
+
+def hiss():
+    """Fire extinguishers, some way off."""
+    t = _t(4.2)
+    env = sum(np.clip((t - a) / 0.12, 0, 1) * np.clip((a + d - t) / 0.35, 0, 1) for a, d in ((0.0, 1.5), (1.1, 1.2), (2.5, 1.6)))
+    return _fade(_band(_noise(4.2, 20), 1200, 7500) * env[:, None], 0.02, 0.4)
+
+
 def bong():
     t = _t(3.0)
     return _room(_fade(sum(a * np.sin(2 * np.pi * f * t) * np.exp(-t * d) for f, a, d in ((415, 1, 1.5), (622, 0.5, 2.0), (831, 0.35, 2.6), (1245, 0.16, 4))), 0.004, 0.8), 0.25)
@@ -303,8 +357,8 @@ def low():
     return _room(_fade(np.sin(2 * np.pi * hz(38) * t) * np.exp(-t * 0.9) + 0.5 * np.sin(2 * np.pi * hz(26) * t) * np.exp(-t * 0.7), 0.02, 1.0) + 0.25 * _piano(62, 4.0), 0.3)
 
 
-HITS = {"bong": (bong, -21), "chime": (chime, -30), "dark": (dark, -33), "click": (click, -29), "tyres": (tyres, -20), "nose": (nose, -23), "low": (low, -26)}
-ENGINE_LUFS, WIND_LUFS = -34.0, -36.0
+HITS = {"bong": (bong, -21), "chime": (chime, -30), "dark": (dark, -33), "click": (click, -29), "tyres": (tyres, -20), "nose": (nose, -23), "low": (low, -26), "tape": (tape, -31), "pencil": (pencil, -35), "clunk": (clunk, -27), "hiss": (hiss, -37)}
+ENGINE_LUFS, WIND_LUFS, FIELD_LUFS = -34.0, -36.0, -40.0
 
 
 def cues(timeline, cache: Path) -> list[dict]:
@@ -332,7 +386,7 @@ def cues(timeline, cache: Path) -> list[dict]:
             sec = round(u - t, 1)
             cue(f"{n} {sec}", lambda: _at(_fade(_room(make(sec + 1.5)[: int((sec + 1.5) * SR)], 0.30)[: int((sec + 2.5) * SR)], 1.2, 3.0), level), t)
 
-    for kind, make, level in (("engine", engine, ENGINE_LUFS), ("wind", wind, WIND_LUFS)):
+    for kind, make, level in (("engine", engine, ENGINE_LUFS), ("wind", wind, WIND_LUFS), ("crickets", crickets, FIELD_LUFS)):
         on = None
         for t, n in marks + [(end, f"{kind}:off")]:
             if n == f"{kind}:on" and on is None:

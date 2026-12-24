@@ -9,7 +9,7 @@ import math
 import numpy as np
 
 from explainer.lastten.airliner import WHEELS, b767
-from explainer.lastten.render3d import Camera, Mesh, draw_mesh, puff, rotation, surface
+from explainer.lastten.render3d import Camera, Mesh, Shade, cast, draw_mesh, puff, rotation, surface
 
 from . import world as W
 from .compute import TOUCH_FT
@@ -30,10 +30,41 @@ def lerp(a, b, k):
     return tuple(x + (y - x) * k for x, y in zip(a, b))
 
 
+_SHADES: dict = {}
+
+
+def _still(img, cam, mesh, sky):
+    """A mesh that never moves, with the shadows it throws on itself (worked out once for each sun)."""
+    key = (id(mesh), tuple(np.round(sky.sun, 5)))
+    if key not in _SHADES:
+        _SHADES[key] = Shade(mesh, sky.sun, 3600)
+    draw_mesh(img, cam, mesh, sky, shade=_SHADES[key])
+
+
+def _moving(img, cam, mesh, sky, **kw):
+    draw_mesh(img, cam, mesh, sky, shade=Shade(mesh, sky.sun), **kw)
+
+
+def _lamps(img, cam, rot, at, t):
+    """The lights at the wing tips, a slow red beacon and the double flash of the strobes."""
+    for p, c in (((-6.9, 23.8, 1.4), (1.6, 0.25, 0.2)), ((-6.9, -23.8, 1.4), (0.2, 1.5, 0.5))):
+        puff(img, cam, rot @ np.array(p) + at, 1.1, c, 0.75)
+    b = max(0.0, math.sin(2 * math.pi * t / 1.25)) ** 6
+    if b > 0.02:
+        puff(img, cam, rot @ np.array([1.0, 0, 2.7]) + at, 2.2, (2.4, 0.35, 0.25), 0.9 * b)
+    k = t % 1.4
+    if k < 0.05 or 0.13 < k < 0.18:
+        for y in (23.8, -23.8):
+            puff(img, cam, rot @ np.array([-8.4, y, 1.4]) + at, 3.4, (2.6, 2.6, 2.8), 0.95)
+
+
 # --------------------------------------------------------------------------------------------------------- high up
-def _above(cam, sky, w, h, gear="up", lit=True, turbine=False, pitch=2.0, bank=0.0, z=12_500.0, heading=0.0):
+def _above(cam, sky, w, h, gear="up", lit=True, turbine=False, pitch=2.0, bank=0.0, z=12_500.0, heading=0.0, blink=None):
     img = W.backdrop(cam, w, h, sky)
-    draw_mesh(img, cam, b767(gear, lit, turbine).moved(rotation(heading, pitch, bank), (0, 0, z)), sky, fog=False)
+    rot = rotation(heading, pitch, bank)
+    _moving(img, cam, b767(gear, lit, turbine).moved(rot, (0, 0, z)), sky, fog=False)
+    if blink is not None:
+        _lamps(img, cam, rot, np.array([0, 0, z]), blink)
     return img
 
 
@@ -43,7 +74,7 @@ def cruise(t, w, h, engines=True):
     a = math.radians(62 - 1.5 * t)
     sky = W.cruise(drift=230.0 * t)
     cam = Camera((80 * math.cos(a), 80 * math.sin(a), z + 5 - 0.10 * t), (-2, 0, z + 4), 44)
-    return _above(cam, sky, w, h, bank=0.4 * math.sin(0.5 * t), z=z)
+    return _above(cam, sky, w, h, bank=0.4 * math.sin(0.5 * t), z=z, blink=t)
 
 
 def descending(t, w, h):
@@ -73,11 +104,13 @@ def turning(t, w, h):
 
 
 def through_cloud(t, w, h, bank=0.0):
-    """What the pilots see ahead: the top of the cloud and the low sun, for the cockpit window."""
+    """What the pilots see ahead: the top of the cloud and the low sun, for the cockpit window.  ``bank``: a turn to the left that far."""
     sky = W.cruise(20.4, drift=0.0)
-    head = math.radians(18 - bank * t * 0.12)
+    lean = bank * ease(0.5, 3.0, t - 12.0) if bank else 0.0
+    head = math.radians(18 + (0.55 * max(0.0, t - 13.0) if bank else 0.0))
     z = 9_500.0
-    cam = Camera((210.0 * t, 0, z), (210.0 * t + 100 * math.cos(head), 100 * math.sin(head), z - 7), 62, roll=bank)
+    dip = 0.9 * math.sin(0.41 * t + 1) + 0.25 * math.sin(1.3 * t)
+    cam = Camera((210.0 * t, 0, z), (210.0 * t + 100 * math.cos(head), 100 * math.sin(head), z - 7 + dip), 62, roll=lean + 1.1 * math.sin(0.62 * t) + 0.3 * math.sin(1.7 * t))
     return W.backdrop(cam, w, h, sky)
 
 
@@ -111,33 +144,38 @@ def _landing(t, cam, w, h, hour=20.63, field=True, more=(), wheels=True):
     at, rot, gear = state(t)
     plane = b767(gear if wheels else "up", False, t < 0).moved(rot, at)
     ahead = np.linalg.norm(np.array(at) - cam.eye)
+    things = W.things() if field else []
+    for m in things:
+        cast(img, cam, m, sky, 0.62, 14.0)
+    if at[2] + WHEELS < 60:
+        cast(img, cam, plane, sky, 0.62 * (1 - max(0.0, at[2] + WHEELS) / 60), 30.0)
+    _shadow(img, cam, at, rot)
     drawn = False
     # the ground's things are far or near of the aircraft according to where the camera stands
-    for m in W.things() if field else []:
+    for m in things:
         near = np.linalg.norm(m.v.mean(0)[:2] - np.array(cam.eye)[:2])
         if not drawn and near < ahead:
-            _shadow(img, cam, at, rot)
-            draw_mesh(img, cam, plane, sky)
+            _moving(img, cam, plane, sky)
             drawn = True
-        draw_mesh(img, cam, m, sky)
+        _still(img, cam, m, sky)
     if not drawn:
-        _shadow(img, cam, at, rot)
-        draw_mesh(img, cam, plane, sky)
+        _moving(img, cam, plane, sky)
     for m in more:
+        cast(img, cam, m, sky, 0.6, 10.0)
         draw_mesh(img, cam, m, sky)
     _smoke(img, cam, t)
     return img
 
 
 def _shadow(img, cam, at, rot):
-    """Darker concrete under the body when it is close to the ground."""
+    """The soft dark under the body when it is close to the ground, where little of the sky reaches."""
     high = at[2] + WHEELS
     if high > 14:
         return
     a = 0.55 * (1 - high / 14)
     for k in np.linspace(-20, 20, 9):
         p = rot @ np.array([k, 0, 0]) + np.array(at)
-        puff(img, cam, (p[0], p[1], 0.05), 4.2, (0.05, 0.05, 0.06), a * 0.4)
+        puff(img, cam, (p[0], p[1], 0.05), 4.2, (0.05, 0.05, 0.06), a * 0.25)
 
 
 def _smoke(img, cam, t):
@@ -220,8 +258,8 @@ def nose_down(t, w, h, start=1.2):
 def last_metres(t, w, h):
     """From among the tents, looking back down the runway."""
     s = ROLL - 11 + t
-    cam = Camera((1503, 13.5, 2.3), (1330, 1, 5.5), 40)
-    return _landing(s, cam, w, h)
+    cam = Camera((1503, 2.6, 2.1), (1330, 0.6, 7.0), 40)
+    return _landing(s, cam, w, h, more=[_away(t, [(1474, -1.6, -2.6), (1470, 0.4, 2.9), (1462, -2.8, -2.4), (1458, 2.2, 3.1), (1483, 4.6, 2.2)])])
 
 
 def at_rest(t, w, h, people=False):
@@ -232,27 +270,68 @@ def at_rest(t, w, h, people=False):
 
 
 def _slides():
-    """The rear slides: far too steep, their ends off the ground."""
+    """The rear slides: far too steep, hanging nearly straight down.  Each is a sheet between two air-filled tubes."""
     at, rot, _ = state(ROLL + 1)
     parts = []
+    th = np.linspace(0, 2 * np.pi, 13)
+    yellow, sheet = (0.72, 0.71, 0.67), (0.50, 0.49, 0.46)
     for side in (1, -1):
-        door = rot @ np.array([-17.5, side * 2.35, 0.2]) + np.array(at)
-        foot = np.array([door[0] - 1.0, side * 5.6, 0.8])
-        across = np.array([0.9, 0, 0])
-        p = np.array([[door - across, door + across], [foot - across, foot + across]])
-        parts.append(surface(p, (0.80, 0.62, 0.16), 0.1, flip=side < 0))
-        parts.append(surface(p, (0.80, 0.62, 0.16), 0.1, flip=side > 0))
+        door = rot @ np.array([-17.3, side * 2.25, -0.75]) + np.array(at)
+        foot = np.array([door[0] - 1.6, side * 4.0, 0.3])
+        t = np.linspace(0, 1, 25)[:, None]
+        mid = door * (1 - t) + foot * t + np.array([0, side * 1.0, 0]) * np.sin(np.pi * t) * -0.10
+        along = np.gradient(mid, axis=0)
+        along /= np.linalg.norm(along, axis=1, keepdims=True)
+        across = np.array([1.0, 0, 0])
+        out = np.cross(across, along) * side
+        for e in (-0.95, 0.95):
+            c = mid + e * across
+            tube = c[:, None] + 0.24 * (np.cos(th)[None, :, None] * across + np.sin(th)[None, :, None] * out[:, None])
+            parts.append(surface(tube, yellow, 0.15))
+        far = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(mid, axis=0), axis=1))])
+        row = np.linspace(-0.85, 0.85, 5)
+        m = surface(mid[:, None] + row[None, :, None] * across, sheet, 0.1)
+        parts.append(m.painted("slide", np.stack([np.repeat(far, 5), np.tile(row, 25), np.zeros(125)], 1)))
     return Mesh.join(*parts)
 
 
 def _runners(t):
     """People from the race track, coming to the nose with extinguishers."""
-    n = 7
-    k = np.arange(n)
-    gone = np.minimum(1.0, np.maximum(0.0, (t - 0.4 * k) * 4.6 / (62 + 3 * k)))
-    x = STOP + 26 + 1.1 * (k % 3) + (1 - gone) * (62 + 3 * k)
-    y = (k - 3) * 1.7 + (1 - gone) * (k - 3) * 1.5
-    return W._people(x, y, 23)
+    n, parts = 7, []
+    for k in range(n):
+        far = 62 + 3 * k
+        gone = min(1.0, max(0.0, (t - 0.4 * k) * 4.6 / far))
+        x = STOP + 26 + 1.1 * (k % 3) + (1 - gone) * far
+        y = (k - 3) * 1.7 + (1 - gone) * (k - 3) * 1.5
+        run = min(1.0, 6 * (1 - gone))
+        rng = np.random.default_rng(40 + k)
+        coat, hair = W.PAINTS[int(rng.integers(len(W.PAINTS)))], W.HAIR[int(rng.integers(4))]
+        m = W.person(coat, hair=hair, stride=run * math.sin(7.6 * t + 1.7 * k), reach=0.0 if run > 0 else 0.55, load=(0.74, 0.10, 0.09) if k % 2 == 0 else None)
+        parts.append(m.moved(rotation(180 + 8 * (k - 3) * (1 - run)), (x, y, 0)))
+    return Mesh.join(*parts)
+
+
+def _onlookers(t, spots, notice=0.0):
+    """Campers who see it: they turn, one after another, and point.  ``spots``: (x, y, which way they faced)."""
+    parts = []
+    for k, (x, y, turn) in enumerate(spots):
+        a = ease(notice + 0.5 * k, notice + 1.1 + 0.5 * k, t)
+        kid = k % 4 == 2
+        m = W.person(W.PAINTS[(3 * k + 1) % 7], [(0.13, 0.15, 0.24), (0.32, 0.28, 0.22)][k % 2], W.HAIR[k % 5], tall=0.70 if kid else 1.0,
+                     reach=ease(notice + 1.4 + 0.5 * k, notice + 2.2 + 0.5 * k, t) * (0.85 if k % 3 == 0 else 0.0), stride=0.0)
+        parts.append(m.moved(rotation(turn + (180 - turn) * a), (x, y, 0)))
+    return Mesh.join(*parts)
+
+
+def _away(t, spots):
+    """People getting off the runway: ``spots`` are (x, y, sideways speed)."""
+    parts = []
+    for k, (x, y, v) in enumerate(spots):
+        go = ease(0.4 * k, 0.4 * k + 1.0, t)
+        yy = y + v * max(0.0, t - 0.4 * k - 0.4)
+        m = W.person(W.PAINTS[(2 * k + 3) % 7], hair=W.HAIR[(k + 1) % 5], tall=0.72 if k % 3 == 1 else 1.0, stride=go * math.sin(8.2 * t + 2.1 * k))
+        parts.append(m.moved(rotation(180 + (90 * np.sign(v) - 180 if v < 0 else -90) * go), (x, yy, 0)))
+    return Mesh.join(*parts)
 
 
 def camp(t, w, h, plane=True):
@@ -260,11 +339,16 @@ def camp(t, w, h, plane=True):
     sky = W.evening()
     cam = Camera((1905 - 1.2 * t, 24 - 0.10 * t, 4.6), (1000, -2.5, 20), 8.6)
     img = W.backdrop(cam, w, h, sky)
+    for m in W.things():
+        cast(img, cam, m, sky, 0.62, 14.0)
+    live = _onlookers(t, [(1838, -3.2, 100), (1836.4, -2.0, 20), (1840, 3.8, -60), (1824, 2.4, 60), (1815, -4.4, 140), (1812, 4.6, -80)], 5.0)
+    cast(img, cam, live, sky, 0.62, 14.0)
     if plane:
         at, rot, gear = state(min(-25 + t, -1))
-        draw_mesh(img, cam, b767("main", False, True).moved(rot, at), sky)
+        _moving(img, cam, b767("main", False, True).moved(rot, at), sky)
     for m in W.things():
-        draw_mesh(img, cam, m, sky)
+        _still(img, cam, m, sky)
+    draw_mesh(img, cam, live, sky)
     return img
 
 
@@ -277,16 +361,20 @@ def overhead(t, w, h):
 
 
 # -------------------------------------------------------------------------------------------------------- on the ground
+_RAMP: dict = {}
+
+
 def _ramp(cam, sky, w, h, truck=True, lit=True):
     img = W.ramp(cam, w, h, sky)
-    plane = b767("down", lit).moved(None, (0, 0, -WHEELS))
-    things = W.ramp_things(truck)
-    draw_mesh(img, cam, things[0], sky)
+    if (truck, lit) not in _RAMP:               # one mesh, so that whatever is nearer hides what is behind it
+        back, *things = W.ramp_things(truck)
+        _RAMP[truck, lit] = back, Mesh.join(b767("down", lit).moved(None, (0, 0, -WHEELS)), *things)
+    back, whole = _RAMP[truck, lit]
+    _still(img, cam, back, sky)
     for k in np.linspace(-20, 20, 9):
-        puff(img, cam, (k, 0, 0.02), 5.0, (0.03, 0.03, 0.04), 0.22)
-    draw_mesh(img, cam, plane, sky)
-    for m in things[1:]:
-        draw_mesh(img, cam, m, sky)
+        puff(img, cam, (k, 0, 0.02), 5.0, (0.03, 0.03, 0.04), 0.16)
+    cast(img, cam, whole, sky, 0.60, 60.0)
+    _still(img, cam, whole, sky)
     return img
 
 
@@ -294,7 +382,11 @@ def edmonton(t, w, h):
     """The night before, under the lights."""
     a = math.radians(48 - 1.3 * t)
     cam = Camera((62 * math.cos(a), 62 * math.sin(a), 5.0 + 0.12 * t), (3, 0, 6.0), 48)
-    return _ramp(cam, W.night(), w, h, truck=False)
+    img = _ramp(cam, W.night(), w, h, truck=False)
+    for x, y in W.LAMPS:                    # the glare round each lamp on its mast
+        puff(img, cam, (x, y, 17.5), 7.5, (1.5, 1.25, 0.85), 0.16)
+        puff(img, cam, (x, y, 17.5), 2.4, (3.0, 2.6, 1.9), 0.80)
+    return img
 
 
 def montreal(t, w, h):
@@ -304,6 +396,13 @@ def montreal(t, w, h):
     return _ramp(cam, W.noon(), w, h, lit=False)
 
 
+def ottawa(t, w, h):
+    """The first stop, late in the afternoon: from ahead, the tail against the light."""
+    a = math.radians(-34 + 0.8 * t)
+    cam = Camera((58 * math.cos(a), 58 * math.sin(a), 3.2 + 0.05 * t), (2, 0, 6.2), 46)
+    return _ramp(cam, W.late(), w, h, lit=True)
+
+
 def under_wing(t, w, h):
     """Walking in under the wing."""
     cam = Camera((24 - 0.55 * t, 25 - 0.35 * t, 1.75), (0, 8, 3.9), 58)
@@ -311,7 +410,7 @@ def under_wing(t, w, h):
 
 
 ALL = {f.__name__: f for f in (camp, overhead, cruise, descending, gliding, turning, through_cloud, slip_from_front, slip_chase, cockpit_view,
-                               touchdown, nose_down, last_metres, at_rest, edmonton, montreal, under_wing)}
+                               touchdown, nose_down, last_metres, at_rest, edmonton, montreal, ottawa, under_wing)}
 
 
 def sheet(path, names=None, times=(1, 8, 16), w=640, h=360):

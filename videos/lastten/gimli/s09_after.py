@@ -6,6 +6,7 @@ class After(StoryScene):
         self.film(shots.at_rest, dissolve=0.6, people=True)
         self.mark("music:after")
         self.wait(1.2)
+        self.mark("hit:hiss")
         with self.voiceover("There is a little smoke at the nose, and people from the race track come running with fire extinguishers. The tail is so high in the air that the rear slides "
                             "hang almost straight down, and a few people are hurt a little on the way out. <bookmark mark='a'/>All sixty-nine walk away. So does everyone on the ground.") as vo:
             vo.wait_until("a")
@@ -13,13 +14,14 @@ class After(StoryScene):
             n = T("69 of 69", "69人，全部生还", 84 if not ZH else 64, bold=True).move_to([2.9, 2.8, 0])
             self.play(FadeIn(n, shift=UP * 0.2), run_time=0.7)
         self.wait(0.6)
-        self.film(None, dissolve=0.7)
+        self.mark("crickets:off")
+        self.hush(0.24)
         self.sweep()
         self.chapter("7", "What the inquiry found", "调查的结论")
 
         rows = [("The spare computer that was not there.", "不在手边的备用计算机。"), ("The breaker that was pushed back in.", "被推回去的断路器。"),
                 ("The talk that two people remember differently.", "两个人记忆不同的谈话。"), ("The number that did not say what it was.", "没有写明单位的数字。")]
-        pics = [D.processor(0.27), D.breaker("5", 0.26), D.bubble("...", "……", 1.0, size=22), D.figures("1.77", 30, AMBER)]
+        pics = [D.processor(0.27), D.breaker("5", 0.26), D.bubble("?", "？", 1.75, size=60).scale(0.55), D.figures("1.77", 30, AMBER)]
         tiles = VGroup()
         for k, (r, p) in enumerate(zip(rows, pics)):
             card = D.rrect(12.0, 1.16, 0.14).move_to([0, 2.35 - 1.36 * k, 0])
@@ -56,7 +58,7 @@ class After(StoryScene):
         with self.voiceover("The aircraft was repaired, and it flew for almost twenty-five more years. On its last flight, to a desert in California, there were two passengers "
                             "who knew it well: Robert Pearson and Maurice Quintal."):
             pass
-        self.film(None, dissolve=0.9)
+        self.hush(0.20, shot=shots.through_cloud, start=30.0)
         self.sweep()
         big = T("1.77", None, 190, AMBER, bold=True).move_to([0, 0.5, 0])
         what = T("pounds per litre", "磅／升", 50, INK).next_to(big, DOWN, buff=0.45)
@@ -68,6 +70,7 @@ class After(StoryScene):
         self.wait(0.7)
         self.play(FadeIn(what, shift=UP * 0.15), run_time=0.8)
         self.wait(1.8)
+        self.film(None, dissolve=1.0)
         self.sweep()
         name = T("THE LAST TEN MINUTES", "最后十分钟", 62 if not ZH else 76, bold=True)
         rule = Line(LEFT * 1.4, RIGHT * 1.4, color=RED, stroke_width=4)

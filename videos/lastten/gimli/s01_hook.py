@@ -6,6 +6,7 @@ class Hook(StoryScene):
         self.film(shots.camp, start=1.0, dissolve=0)
         self.mark("music:dusk")
         self.mark("wind:on")
+        self.mark("crickets:on")
         self.slate("Gimli, Manitoba", "马尼托巴省 吉姆利", "Saturday 23 July 1983, after 8:30 pm", "1983年7月23日，星期六，晚8点半过后", hold=5.5)
         self.wait(1.2)
         with self.voiceover("Saturday evening, the twenty-third of July, 1983. At the end of an old air force runway in Gimli, Manitoba, families who have come "
@@ -22,6 +23,7 @@ class Hook(StoryScene):
             vo.wait_until("a")
         self.dim(0.30, 1.2)
         self.wait(0.5)
+        self.mark("crickets:off")
         self.mark("hit:low")
         name = T("THE LAST TEN MINUTES", "最后十分钟", 34 if not ZH else 44, AMBER, bold=True)
         ttl = T("The Gimli Glider", "吉姆利滑翔机", 104, bold=True)

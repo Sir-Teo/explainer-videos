@@ -4,7 +4,7 @@ sums, a cockpit going dark, a map.  Each returns a VGroup with its moving parts 
 from __future__ import annotations
 
 import numpy as np
-from manim import (DOWN, LEFT, ORIGIN, PI, RIGHT, TAU, UP, Arc, ArcBetweenPoints, Circle, Difference, Dot, Ellipse, Intersection, Line, Polygon,
+from manim import (DOWN, ManimColor, LEFT, ORIGIN, PI, RIGHT, TAU, UP, Arc, ArcBetweenPoints, Circle, Difference, Dot, Ellipse, Intersection, Line, Polygon,
                    Rectangle, RoundedRectangle, Text, VGroup, VMobject, ValueTracker)
 
 from .kit import AMBER, BLUE, EDGE, FAINT, GREEN, INK, MONO, PANEL, RED, SOFT, THOUGHT, TRUE, T
@@ -249,39 +249,117 @@ def tank_pair(top: float = 24_000.0, h: float = 4.0, w: float = 1.9, gap: float 
 
 
 # ---------------------------------------------------------------------------------------------------------- the cockpit
+def _blend(m, colors, direction=DOWN):
+    """Fill a shape with a gradient running in ``direction``."""
+    m.set_fill(colors, 1.0)
+    m.sheen_direction = np.array(direction, float)
+    return m
+
+
 def cockpit() -> VGroup:
-    """The view forward from between the seats: window posts, the glare shield and the panel.  What is outside is the film behind.
-    ``g.screens`` are the television screens (each with ``.live``, what is on it), ``g.standby`` the four old instruments."""
-    frame = VGroup()
-    dark = "#0B0D12"
-    frame.add(solid(Polygon([-8, 4.6, 0], [8, 4.6, 0], [8, 3.55, 0], [3.6, 3.25, 0], [0, 3.15, 0], [-3.6, 3.25, 0], [-8, 3.55, 0]), dark))
-    frame.add(solid(Polygon([-0.17, 3.3, 0], [0.17, 3.3, 0], [0.30, -0.4, 0], [-0.30, -0.4, 0]), dark))
+    """The view forward from between the seats: window posts, the glare shield, the panel and the two control columns.  What is outside is
+    the film behind.  ``g.screens`` are the television screens (each with ``.live``, what is on it), ``g.eicas`` the middle one, with
+    ``needles[engine]``, ``figures[engine]`` and ``rows`` (where its messages stand); ``g.standby`` the four old instruments;
+    ``g.caution`` the amber lights under the pilots' eyes; ``g.lit`` the figures on the autopilot's panel.  Everything on the panel moves a little: nothing in an aircraft is still."""
+    frame, dark, sun = VGroup(), "#0A0B10", "#E9A25E"
+
+    def rim(*pts, w=2.5, o=0.55):
+        return VMobject(stroke_color=sun, stroke_width=w, stroke_opacity=o).set_points_as_corners([np.array([*q, 0.0]) for q in pts])
+    roof = Polygon([-8, 4.6, 0], [8, 4.6, 0], [8, 3.62, 0], [3.6, 3.30, 0], [0, 3.20, 0], [-3.6, 3.30, 0], [-8, 3.62, 0])
+    frame.add(_blend(solid(roof, dark), ["#1B1D26", dark], UP), rim((-8, 3.62), (-3.6, 3.30), (0, 3.20), (3.6, 3.30), (8, 3.62), o=0.35))
+    rng = np.random.default_rng(6)
+    for row, y in enumerate((3.86, 3.62)):                      # the lower edge of the overhead panel
+        for k in range(-11, 12):
+            lit = rng.random()
+            c = "#F3E3B4" if lit > 0.86 else "#8FC8E8" if lit > 0.80 else "#2A2E3A"
+            frame.add(RoundedRectangle(corner_radius=0.02, width=0.20, height=0.11, fill_color=c, fill_opacity=0.9 if lit > 0.80 else 1.0, stroke_width=0)
+                      .move_to([0.33 * k, y + 0.0009 * (0.33 * k) ** 2 * 10, 0]))
+    post = Polygon([-0.17, 3.35, 0], [0.17, 3.35, 0], [0.27, -0.3, 0], [-0.27, -0.3, 0])
+    frame.add(_blend(solid(post, dark), ["#191B23", "#08090D"], RIGHT), rim((-0.17, 3.2), (-0.262, -0.1), w=3))
     for s in (-1, 1):
-        frame.add(solid(Polygon([s * 5.35, 3.6, 0], [s * 5.75, 3.6, 0], [s * 6.9, -0.6, 0], [s * 6.35, -0.6, 0]), dark))
-    shield = smooth_path([(-8, -0.75), (-5.2, -0.18), (-2.2, 0.10), (0, 0.16), (2.2, 0.10), (5.2, -0.18), (8, -0.75)])
-    line_to(shield, [8, -4.6, 0], [-8, -4.6, 0], [-8, -0.75, 0])
-    solid(shield, "#10131A", 1, "#1D222D", 2)
-    face = solid(Polygon([-8, -1.05, 0], [-5.2, -0.55, 0], [5.2, -0.55, 0], [8, -1.05, 0], [8, -4.6, 0], [-8, -4.6, 0]), "#1A1F2A")
+        side = Polygon([s * 5.35, 3.6, 0], [s * 5.75, 3.6, 0], [s * 6.9, -0.6, 0], [s * 6.35, -0.6, 0])
+        frame.add(_blend(solid(side, dark), ["#191B23", "#08090D"], RIGHT), rim(*(((-5.75, 3.55), (-6.9, -0.6)) if s < 0 else ((5.35, 3.45), (6.35, -0.6))), w=3))
+
+    top = [(-8, -0.62), (-5.2, -0.10), (-2.2, 0.15), (0, 0.20), (2.2, 0.15), (5.2, -0.10), (8, -0.62)]
+    shield = smooth_path(top)
+    line_to(shield, [8, -4.6, 0], [-8, -4.6, 0], [-8, -0.62, 0])
+    solid(shield, "#0D0F15")
+    lip = smooth_path(top)
+    lip.set_stroke(sun, 3.5, 0.60)
+    face = Polygon([-8, -1.10, 0], [-5.2, -0.62, 0], [5.2, -0.62, 0], [8, -1.10, 0], [8, -4.6, 0], [-8, -4.6, 0])
+    _blend(solid(face, "#2C2F38"), ["#3B3D45", "#1D2028"], DOWN)
+    under = Polygon([-8, -1.10, 0], [-5.2, -0.62, 0], [5.2, -0.62, 0], [8, -1.10, 0], [8, -1.32, 0], [5.2, -0.84, 0], [-5.2, -0.84, 0], [-8, -1.32, 0],
+                    fill_color="#000000", fill_opacity=0.42, stroke_width=0)
+    seams = VGroup(*[Line([x, -0.66, 0], [x, -4.2, 0], color="#101218", stroke_width=3) for x in (-3.72, -1.42, 1.42, 3.72)],
+                   *[Dot([x + dx, y, 0], 0.028, color="#15171D") for x in (-3.72, -1.42, 1.42, 3.72) for dx in (-0.12, 0.12) for y in (-1.02, -2.2, -3.5)])
+
+    strip = rrect(5.9, 0.40, 0.05, "#23262F", "#3A3F4C", 1.5).move_to([0, -0.24, 0])      # the autopilot's panel on the glare shield
+    mode = VGroup(strip)
+    for x, t in ((-2.25, "274"), (-1.15, ".80"), (0.0, "270"), (1.15, "0000"), (2.25, "41000")):
+        box = rrect(0.62, 0.17, 0.02, "#050608", "#000000", 0).move_to([x, -0.17, 0])
+        mode.add(box, Text(t, font=MONO, font_size=11, color="#FFC46B", weight="BOLD").move_to(box),
+                 Circle(0.055, fill_color="#0C0D11", fill_opacity=1, stroke_color="#767D8C", stroke_width=1.5).move_to([x, -0.355, 0]))
+    for x in (-1.70, -0.58, 0.58, 1.70):
+        for dx in (-0.12, 0.12):
+            on = (x, dx) in ((-0.58, 0.12), (0.58, -0.12))
+            mode.add(rrect(0.17, 0.13, 0.02, "#E8F0D8" if on else "#14161C", "#555C6B", 1).move_to([x + dx, -0.24, 0]))
+    caution = VGroup(*[VGroup(rrect(0.46, 0.17, 0.02, "#2B0F0E", "#4A4F5C", 1.5).move_to([x, -0.20, 0]), rrect(0.46, 0.17, 0.02, "#33260C", "#4A4F5C", 1.5).move_to([x, -0.40, 0]))
+                       for x in (-3.62, 3.62)])
+
     screens = VGroup()
 
     def tube(x, y, w, h, live):
-        bezel = rrect(w + 0.2, h + 0.2, 0.1, "#0A0C11", "#2B3240", 2).move_to([x, y, 0])
+        bezel = rrect(w + 0.26, h + 0.24, 0.1, "#101217", "#4A505E", 2).move_to([x, y, 0])
         glass = rrect(w, h, 0.05, DEAD, "#000000", 0).move_to([x, y, 0])
         live.move_to([x, y, 0])
-        s = VGroup(bezel, glass, live)
+        sheen = Polygon([x - w / 2, y + h / 2, 0], [x - w * 0.05, y + h / 2, 0], [x - w * 0.36, y - h / 2, 0], [x - w / 2, y - h / 2, 0], fill_color="#FFD9B0", fill_opacity=0.045, stroke_width=0)
+        s = VGroup(bezel, glass, live, sheen)
         s.live, s.glass = live, glass
         return s
-    for x in (-4.75, 4.75):
-        screens.add(tube(x, -1.72, 1.75, 1.45, attitude(1.75, 1.45)))
-        screens.add(tube(x, -3.32, 1.75, 1.30, compass_rose(1.75, 1.30)))
-    screens.add(tube(-0.0, -1.55, 1.9, 1.25, engine_page(1.9, 1.25, 0)))
-    screens.add(tube(-0.0, -3.0, 1.9, 1.25, engine_page(1.9, 1.25, 1)))
-    standby = VGroup(standby_horizon(0.44).move_to([-1.72, -1.5, 0]), dial(0.44, 11, 0.62).move_to([-1.72, -2.6, 0]), dial(0.44, 10, 0.35, "ALT").move_to([1.72, -2.6, 0]),
+    for k, x in enumerate((-4.95, 4.95)):
+        screens.add(tube(x, -1.62, 2.0, 1.40, attitude(2.0, 1.40, k)))
+        screens.add(tube(x, -3.24, 2.0, 1.36, compass_rose(2.0, 1.36, k)))
+    screens.add(tube(0.0, -1.50, 2.45, 1.45, engine_page(2.45, 1.45, 0)))
+    screens.add(tube(0.0, -3.22, 2.45, 1.45, engine_page(2.45, 1.45, 1)))
+    standby = VGroup(standby_horizon(0.46).move_to([-2.55, -1.42, 0]), dial(0.46, 11, 0.62, "KTS").move_to([-2.55, -2.62, 0]), dial(0.46, 10, 0.35, "ALT").move_to([2.55, -2.62, 0]),
                      whiskey_compass().move_to([0, 2.62, 0]))
-    others = VGroup(*[dial(0.40, 8, 0.2 + 0.1 * k, dim=True).move_to([x, y, 0]) for k, (x, y) in enumerate(((-3.0, -1.6), (3.0, -1.6), (-3.0, -2.75), (3.0, -2.75), (1.72, -1.5)))])
-    g = VGroup(frame, shield, face, others, screens, standby)
-    g.screens, g.standby, g.frame = screens, standby, frame
+    others = VGroup(*[dial(r, 8, a, dim=True).move_to([x, y, 0]) for x, y, r, a in ((2.55, -1.42, 0.46, 0.2), (-2.55, -3.70, 0.36, 0.3), (2.55, -3.70, 0.36, 0.7))])
+    for k, d in enumerate((*others, standby[1])):
+        d.needle.add_updater(_tremble(d.hub, 0.020, 1.3 + 0.37 * k, k))
+    yokes = VGroup()
+    for x in (-4.95, 4.95):
+        wheel = smooth_path([(x - 1.02, -3.62), (x - 1.16, -3.78), (x - 1.12, -4.12), (x - 0.62, -4.30), (x, -4.22), (x + 0.62, -4.30), (x + 1.12, -4.12), (x + 1.16, -3.78), (x + 1.02, -3.62)])
+        wheel.set_stroke("#07080B", 26)
+        edge = smooth_path([(x - 1.02, -3.545), (x - 1.20, -3.70), (x - 1.225, -3.95)])
+        yokes.add(wheel, edge.set_stroke(sun, 2.5, 0.45), Dot([x - 1.02, -3.62, 0], 0.13, color="#07080B"), Dot([x + 1.02, -3.62, 0], 0.13, color="#07080B"),
+                  Dot([x - 1.0, -3.585, 0], 0.035, color=RED))
+    g = VGroup(frame, shield, lip, face, under, seams, mode, caution, others, screens, standby, yokes)
+    g.screens, g.standby, g.frame, g.eicas, g.caution = screens, standby, frame, screens[4].live, VGroup(*[c[1] for c in caution])
+    g.lit = VGroup(*[m for m in mode if isinstance(m, Text)], *[m for m in mode if m.get_fill_color() == ManimColor("#E8F0D8")])
     return g
+
+
+def _tremble(hub, size: float, rate: float, seed: int = 0):
+    """An updater for a needle that is never quite still: it wanders by about ``size`` radians."""
+    state = {"t": 3.7 * seed, "a": 0.0}
+
+    def upd(m, dt):
+        state["t"] += dt
+        t = state["t"] * rate
+        a = size * (np.sin(1.7 * t) + 0.6 * np.sin(4.3 * t + 1) + 0.4 * np.sin(9.1 * t + 2))
+        m.rotate(a - state["a"], about_point=hub.get_center())
+        state["a"] = a
+    return upd
+
+
+def flash(lights, color: str = AMBER, dark: str = "#33260C", rate: float = 1.6) -> None:
+    """Set warning lights blinking (``lights.clear_updaters()`` and a new colour stop them)."""
+    lights.t = 0.0
+
+    def upd(m, dt):
+        m.t += dt
+        m.set_fill(color if (m.t * rate) % 1 < 0.6 else dark)
+    lights.add_updater(upd)
 
 
 def unwind(pit: VGroup) -> None:
@@ -298,36 +376,87 @@ def unwind(pit: VGroup) -> None:
     ball.add_updater(sway)
 
 
-def attitude(w, h) -> VGroup:
-    sky = Rectangle(width=w, height=h * 0.56, fill_color=SKY_C, fill_opacity=1, stroke_width=0).shift(UP * h * 0.22)
-    earth = Rectangle(width=w, height=h * 0.44, fill_color=EARTH_C, fill_opacity=1, stroke_width=0).shift(DOWN * h * 0.28)
-    hor = Line([-w / 2, -0.06 * h, 0], [w / 2, -0.06 * h, 0], color=INK, stroke_width=2)
-    rungs = VGroup(*[Line([-0.1 - 0.08 * (k % 2 == 0), y, 0], [0.1 + 0.08 * (k % 2 == 0), y, 0], color=INK, stroke_width=1.5) for k, y in
-                     enumerate(np.linspace(0.08, 0.42, 4) * h)])
-    wings = VGroup(Line([-0.5, 0, 0], [-0.18, 0, 0], color=AMBER, stroke_width=5), Line([0.18, 0, 0], [0.5, 0, 0], color=AMBER, stroke_width=5), Dot(ORIGIN, 0.03, color=AMBER))
-    return VGroup(sky, earth, hor, rungs, wings)
+def attitude(w, h, seed: int = 0) -> VGroup:
+    """The artificial horizon on its screen, with the speed scale and the height at its sides; the horizon rides with the aircraft."""
+    sky = _blend(Rectangle(width=w, height=h, fill_opacity=1, stroke_width=0), ["#1F62A8", "#4A9AD8"], DOWN)
+    earth = Polygon([-w / 2, -h / 2, 0], [w / 2, -h / 2, 0], [w / 2, -0.05 * h, 0], [-w / 2, -0.05 * h, 0], fill_color="#84552A", fill_opacity=1, stroke_width=0)
+    hor = Line([-w / 2, -0.05 * h, 0], [w / 2, -0.05 * h, 0], color=INK, stroke_width=2)
+    rungs = VGroup(*[Line([-0.09 - 0.09 * (k % 2), y * h, 0], [0.09 + 0.09 * (k % 2), y * h, 0], color=INK, stroke_width=1.5) for k, y in enumerate((-0.28, -0.17, 0.06, 0.17, 0.28, 0.39))])
+    arc = Arc(radius=0.40 * h, start_angle=PI * 0.30, angle=PI * 0.40, color=INK, stroke_width=2).shift(UP * 0.02 * h)
+    tip = Polygon([0, 0.40 * h, 0], [-0.045, 0.345 * h, 0], [0.045, 0.345 * h, 0], fill_color=INK, fill_opacity=1, stroke_width=0)
+    wings = VGroup(Line([-0.52, 0, 0], [-0.20, 0, 0], color=AMBER, stroke_width=5), Line([-0.20, 0, 0], [-0.20, -0.07, 0], color=AMBER, stroke_width=5),
+                   Line([0.20, 0, 0], [0.52, 0, 0], color=AMBER, stroke_width=5), Line([0.20, 0, 0], [0.20, -0.07, 0], color=AMBER, stroke_width=5), Dot(ORIGIN, 0.03, color=AMBER))
+    tapes = VGroup(*[VGroup(Rectangle(width=0.30, height=h * 0.80, fill_color="#0A0E14", fill_opacity=0.60, stroke_width=0),
+                            *[Line([-0.13 * s, y, 0], [-0.03 * s, y, 0], color=INK, stroke_width=1.2) for y in np.linspace(-0.36, 0.36, 9) * h],
+                            Text(word, font=MONO, font_size=10, color="#7ED6A0", weight="BOLD")).move_to([s * (w / 2 - 0.19), 0, 0]) for s, word in ((-1, "272"), (1, "410"))])
+    ride = VGroup(earth, hor, rungs)
+    ride.t, ride.y = 5.0 * seed, 0.0
+
+    def sway(m, dt):
+        m.t += dt
+        c = sky.get_center()
+        lean, up = 0.045 * np.sin(0.62 * m.t) + 0.018 * np.sin(1.7 * m.t), h * (-0.05 + 0.020 * np.sin(0.41 * m.t + 1))
+        a, b = c + [-w / 2, up - lean * w / 2, 0], c + [w / 2, up + lean * w / 2, 0]
+        m[0].set_points_as_corners([c + [-w / 2, -h / 2, 0], c + [w / 2, -h / 2, 0], b, a, c + [-w / 2, -h / 2, 0]])
+        m[1].put_start_and_end_on(a, b)
+        m[2].shift(UP * (up - m.y))
+        m.y = up
+    ride.y = -0.05 * h
+    ride.add_updater(sway)
+    return VGroup(sky, ride, arc, tip, wings, tapes)
 
 
-def compass_rose(w, h) -> VGroup:
+def compass_rose(w, h, seed: int = 0) -> VGroup:
+    """The map screen: the compass arc, the route in magenta, the wind."""
     back = Rectangle(width=w, height=h, fill_color=SCREEN, fill_opacity=1, stroke_width=0)
-    arc = Arc(radius=0.78 * h, start_angle=PI * 0.22, angle=PI * 0.56, color=INK, stroke_width=2).shift(DOWN * h * 0.40)
-    ticks = VGroup(*[Line([0.78 * h * np.cos(a), 0.78 * h * np.sin(a) - 0.4 * h, 0], [0.70 * h * np.cos(a), 0.70 * h * np.sin(a) - 0.4 * h, 0], color=INK, stroke_width=1.5)
-                     for a in np.linspace(PI * 0.24, PI * 0.76, 11)])
-    route = Line([0, -0.36 * h, 0], [0.10, 0.36 * h, 0], color="#E67BE0", stroke_width=3)
+    r, base = 0.80 * h, DOWN * h * 0.40
+    arc = Arc(radius=r, start_angle=PI * 0.20, angle=PI * 0.60, color=INK, stroke_width=2).shift(base)
+    ticks = VGroup(*[Line([r * np.cos(a), r * np.sin(a), 0], [(r - 0.06 - 0.05 * (k % 2)) * np.cos(a), (r - 0.06 - 0.05 * (k % 2)) * np.sin(a), 0], color=INK, stroke_width=1.6).shift(base)
+                     for k, a in enumerate(np.linspace(PI * 0.24, PI * 0.76, 17))])
+    route = VGroup(Line([0, -0.36 * h, 0], [0.07, 0.10 * h, 0], color="#E67BE0", stroke_width=3), Line([0.07, 0.10 * h, 0], [-0.05, 0.33 * h, 0], color="#E67BE0", stroke_width=3),
+                   *[Polygon(*[[x + 0.05 * np.cos(q), y * h + 0.05 * np.sin(q), 0] for q in np.arange(4) * PI / 2], color="#E67BE0", stroke_width=2) for x, y in ((0.07, 0.10), (-0.05, 0.33))])
     craft = Polygon([0, -0.24 * h, 0], [-0.09, -0.40 * h, 0], [0.09, -0.40 * h, 0], color=INK, stroke_width=2, fill_opacity=0)
-    return VGroup(back, arc, ticks, route, craft)
+    head = VGroup(rrect(0.36, 0.17, 0.02, SCREEN, INK, 1.5), Text("274", font=MONO, font_size=11, color=INK)).move_to([0, 0.44 * h, 0])
+    turning = VGroup(ticks, route)
+    turning.t, turning.a = 4.0 * seed, 0.0
+
+    def sway(m, dt):
+        m.t += dt
+        a = 0.035 * np.sin(0.45 * m.t)
+        m.rotate(a - m.a, about_point=back.get_center() + base)
+        m.a = a
+    turning.add_updater(sway)
+    return VGroup(back, arc, turning, craft, head)
 
 
 def engine_page(w, h, kind) -> VGroup:
+    """The middle screens.  ``kind`` 0: messages on the left, two dials to each engine on the right; 1: the other engine figures."""
     back = Rectangle(width=w, height=h, fill_color=SCREEN, fill_opacity=1, stroke_width=0)
     g = VGroup(back)
     if kind == 0:
-        for x in (-0.42, 0.42):
-            g.add(Arc(radius=0.28, start_angle=PI * 0.9, angle=-PI * 1.25, color=INK, stroke_width=2.5).shift([x, 0.12, 0]),
-                  Line([x, 0.12, 0], [x + 0.2, 0.28, 0], color=GREEN, stroke_width=3), Text("88.4", font=MONO, font_size=13, color=INK).move_to([x, -0.32, 0]))
+        g.needles, g.figures = [VGroup(), VGroup()], [VGroup(), VGroup()]
+        for e, x in enumerate((0.42, 0.94)):
+            for k, (y, n) in enumerate(((0.38, "1.42"), (-0.26, "88.4"))):
+                rim = Arc(radius=0.21, start_angle=PI * 1.0, angle=-PI * 1.2, color=INK, stroke_width=2.5).shift([x, y, 0])
+                red = Arc(radius=0.21, start_angle=-PI * 0.10, angle=-PI * 0.10, color=RED, stroke_width=4).shift([x, y, 0])
+                hub = Dot([x, y, 0], 0.018, color=INK)
+                a = PI * (0.24 - 0.06 * k)
+                needle = Line([x, y, 0], [x + 0.19 * np.cos(a), y + 0.19 * np.sin(a), 0], color=GREEN, stroke_width=3.5)
+                needle.hub = hub
+                needle.add_updater(_tremble(hub, 0.030, 1.6 + 0.3 * e, 2 * e + k))
+                fig = Text(n, font=MONO, font_size=11, color=INK, weight="BOLD").move_to([x, y - 0.25, 0])
+                g.add(rim, red, needle, hub, fig)
+                g.needles[e].add(needle)
+                g.figures[e].add(fig)
+        g.add(Line([0.10, 0.62, 0], [0.10, -0.62, 0], color="#2C3A4C", stroke_width=1.5), *[Text(t, font=MONO, font_size=8, color="#74C0EA").move_to([0.68, y, 0]) for t, y in (("EPR", 0.24), ("N1", -0.40))])
+        g.rows = [np.array([-0.56, 0.52 - 0.28 * k, 0]) for k in range(4)]
     else:
-        for k in range(4):
-            g.add(*[Line([x - 0.2, 0.42 - 0.27 * k, 0], [x - 0.2 + 0.28 + 0.03 * ((k * 7) % 4), 0.42 - 0.27 * k, 0], color=GREEN, stroke_width=4) for x in (-0.45, 0.55)])
+        for e, x in enumerate((-0.62, 0.62)):
+            for k, (n, long) in enumerate((("92.1", 0.62), ("4.9", 0.45), ("48", 0.52), ("17", 0.38))):
+                y = 0.50 - 0.32 * k
+                bar = Rectangle(width=long, height=0.05, fill_color=GREEN, fill_opacity=0.9, stroke_width=0).move_to([x - 0.40 + long / 2, y - 0.09, 0])
+                g.add(Line([x - 0.40, y - 0.09, 0], [x + 0.40, y - 0.09, 0], color="#2C3A4C", stroke_width=2), bar, Text(n, font=MONO, font_size=10, color=INK).move_to([x - 0.22, y + 0.04, 0]))
+        g.add(*[Text(t, font=MONO, font_size=8, color="#74C0EA").move_to([0, 0.50 - 0.32 * k, 0]) for k, t in enumerate(("N2", "FF", "OIL P", "VIB"))])
     return g
 
 
@@ -340,7 +469,9 @@ def dial(r: float, n: int = 10, at: float = 0.4, word: str = "", dim: bool = Fal
     a = PI / 2 - at * TAU
     needle = Line(ORIGIN, [r * 0.62 * np.cos(a), r * 0.62 * np.sin(a), 0], color=ink, stroke_width=4)
     hub = Dot(ORIGIN, r * 0.09, color=ink)
-    g = VGroup(rim, marks, needle, hub)
+    ring = Circle(r * 1.10, fill_color="#121419", fill_opacity=1, stroke_color="#4A505E", stroke_width=2)
+    name = Text(word, font=MONO, font_size=24 * r, color=ink).move_to([0, 0.36 * r, 0]) if word else VGroup()
+    g = VGroup(ring, rim, marks, name, needle, hub)
     g.needle, g.hub, g.rim = needle, hub, rim
     return g
 

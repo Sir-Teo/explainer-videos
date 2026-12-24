@@ -14,10 +14,9 @@ def crossing(a, b, ra, rb):
 class Glide(StoryScene):
     def construct(self):
         self.mark("music:none")
-        self.chapter("5", "Sixty-five miles", "六十五海里")
+        self.chapter("5", "Sixty-five miles", "六十五海里", shots.descending)
         self.mark("music:glide")
         self.mark("wind:on")
-        self.film(shots.descending, dissolve=0.9)
         self.slate("35,000 feet", "高度10,700米", "No engines. 65 miles to Winnipeg.", "没有动力，离温尼伯65海里", hold=5)
         self.wait(1.0)
         with self.voiceover("Back in the air, with no engines. How far can it go? There is no page in the handbook about both engines stopping."):
@@ -52,9 +51,11 @@ class Glide(StoryScene):
         pit = D.cockpit()
         for s in pit.screens:
             s.live.set_opacity(0)
+        pit.lit.set_opacity(0.06)
         self.film(shots.through_cloud, start=6.0, dissolve=0.7)
         self.play(FadeIn(pit), run_time=0.6)
         D.unwind(pit)
+        self.creep(0.0035)
         speed = T("220 knots", "220节", 40, AMBER, bold=True)
         speed = VGroup(D.rrect(speed.width + 0.6, 0.85, 0.12, D.GROUND_, AMBER, 2.5, 0.9), speed.copy().move_to(ORIGIN)).move_to([3.3, 1.7, 0])
         with self.voiceover("Pearson has to choose a speed. <bookmark mark='a'/>There is no figure for that either, so he takes his best guess: two hundred and twenty knots. "
