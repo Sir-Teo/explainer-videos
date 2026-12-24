@@ -1,7 +1,7 @@
 # For YouTube
 
 Thumbnails: `python -m videos.lastten.gimli.thumbnail`. Captions: the `.srt` next to each film in `renders/`.
-Chapter times are filled in from the finished films.
+Chapter times are those of the finished films (`renders/gimli.chapters.txt` and `gimli_zh.chapters.txt`).
 
 ## English
 

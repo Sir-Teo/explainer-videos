@@ -49,6 +49,7 @@ class Glide(StoryScene):
         self.sweep()
 
         pit = D.cockpit()
+        pit.outside = lambda: horizon(self)
         for s in pit.screens:
             s.live.set_opacity(0)
         pit.lit.set_opacity(0.06)

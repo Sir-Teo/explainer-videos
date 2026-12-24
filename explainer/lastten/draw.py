@@ -260,7 +260,8 @@ def cockpit() -> VGroup:
     """The view forward from between the seats: window posts, the glare shield, the panel and the two control columns.  What is outside is
     the film behind.  ``g.screens`` are the television screens (each with ``.live``, what is on it), ``g.eicas`` the middle one, with
     ``needles[engine]``, ``figures[engine]`` and ``rows`` (where its messages stand); ``g.standby`` the four old instruments;
-    ``g.caution`` the amber lights under the pilots' eyes; ``g.lit`` the figures on the autopilot's panel.  Everything on the panel moves a little: nothing in an aircraft is still."""
+    ``g.caution`` the amber lights under the pilots' eyes; ``g.lit`` the figures on the autopilot's panel.
+    ``g.outside`` may be a function that says how far the horizon outside is tilted (degrees, right end up): the artificial horizons follow it.  Everything on the panel moves a little: nothing in an aircraft is still."""
     frame, dark, sun = VGroup(), "#0A0B10", "#E9A25E"
 
     def rim(*pts, w=2.5, o=0.55):
@@ -306,7 +307,7 @@ def cockpit() -> VGroup:
     caution = VGroup(*[VGroup(rrect(0.46, 0.17, 0.02, "#2B0F0E", "#4A4F5C", 1.5).move_to([x, -0.20, 0]), rrect(0.46, 0.17, 0.02, "#33260C", "#4A4F5C", 1.5).move_to([x, -0.40, 0]))
                        for x in (-3.62, 3.62)])
 
-    screens = VGroup()
+    screens, tilt = VGroup(), _Tilt()
 
     def tube(x, y, w, h, live):
         bezel = rrect(w + 0.26, h + 0.24, 0.1, "#101217", "#4A505E", 2).move_to([x, y, 0])
@@ -317,12 +318,19 @@ def cockpit() -> VGroup:
         s.live, s.glass = live, glass
         return s
     for k, x in enumerate((-4.95, 4.95)):
-        screens.add(tube(x, -1.62, 2.0, 1.40, attitude(2.0, 1.40, k)))
+        screens.add(tube(x, -1.62, 2.0, 1.40, attitude(2.0, 1.40, k, tilt)))
         screens.add(tube(x, -3.24, 2.0, 1.36, compass_rose(2.0, 1.36, k)))
     screens.add(tube(0.0, -1.50, 2.45, 1.45, engine_page(2.45, 1.45, 0)))
     screens.add(tube(0.0, -3.22, 2.45, 1.45, engine_page(2.45, 1.45, 1)))
     standby = VGroup(standby_horizon(0.46).move_to([-2.55, -1.42, 0]), dial(0.46, 11, 0.62, "KTS").move_to([-2.55, -2.62, 0]), dial(0.46, 10, 0.35, "ALT").move_to([2.55, -2.62, 0]),
                      whiskey_compass().move_to([0, 2.62, 0]))
+    ball = standby[0].ball
+    ball.a = 0.0
+
+    def level(m, dt):
+        m.rotate(tilt.now - m.a, about_point=standby[0][0].get_center())
+        m.a = tilt.now
+    ball.add_updater(level)
     others = VGroup(*[dial(r, 8, a, dim=True).move_to([x, y, 0]) for x, y, r, a in ((2.55, -1.42, 0.46, 0.2), (-2.55, -3.70, 0.36, 0.3), (2.55, -3.70, 0.36, 0.7))])
     for k, d in enumerate((*others, standby[1])):
         d.needle.add_updater(_tremble(d.hub, 0.020, 1.3 + 0.37 * k, k))
@@ -334,9 +342,24 @@ def cockpit() -> VGroup:
         yokes.add(wheel, edge.set_stroke(sun, 2.5, 0.45), Dot([x - 1.02, -3.62, 0], 0.13, color="#07080B"), Dot([x + 1.02, -3.62, 0], 0.13, color="#07080B"),
                   Dot([x - 1.0, -3.585, 0], 0.035, color=RED))
     g = VGroup(frame, shield, lip, face, under, seams, mode, caution, others, screens, standby, yokes)
+    frame.add_updater(lambda m, dt: tilt.step(dt, g.outside))
+    g.outside = None
     g.screens, g.standby, g.frame, g.eicas, g.caution = screens, standby, frame, screens[4].live, VGroup(*[c[1] for c in caution])
+    g.lower = screens[5].live                    # the other engine figures: ``bars[engine]``, ``figures[engine]``
     g.lit = VGroup(*[m for m in mode if isinstance(m, Text)], *[m for m in mode if m.get_fill_color() == ManimColor("#E8F0D8")])
     return g
+
+
+class _Tilt:
+    """How far the horizon stands tilted on the instruments, in radians."""
+
+    def __init__(self):
+        self.t, self.now = 0.0, 0.0
+
+    def step(self, dt, outside=None):
+        self.t += dt
+        goal = np.radians(outside()) if outside else 0.045 * np.sin(0.62 * self.t) + 0.018 * np.sin(1.7 * self.t)
+        self.now += float(np.clip(goal - self.now, -0.35 * dt, 0.35 * dt))
 
 
 def _tremble(hub, size: float, rate: float, seed: int = 0):
@@ -363,20 +386,12 @@ def flash(lights, color: str = AMBER, dark: str = "#33260C", rate: float = 1.6) 
 
 
 def unwind(pit: VGroup) -> None:
-    """The standby instruments of a glider: the altimeter winds down, the horizon is never quite still."""
-    alt, ball = pit.standby[2], pit.standby[0].ball
+    """The standby instruments of a glider: the altimeter winds down."""
+    alt = pit.standby[2]
     alt.needle.add_updater(lambda m, dt: m.rotate(0.22 * dt, about_point=alt.hub.get_center()))
-    ball.t = ball.a = 0.0
-
-    def sway(m, dt):
-        m.t += dt
-        a = 0.10 * np.sin(0.8 * m.t) + 0.04 * np.sin(1.9 * m.t)
-        m.rotate(a - m.a, about_point=pit.standby[0][0].get_center())
-        m.a = a
-    ball.add_updater(sway)
 
 
-def attitude(w, h, seed: int = 0) -> VGroup:
+def attitude(w, h, seed: int = 0, tilt: "_Tilt | None" = None) -> VGroup:
     """The artificial horizon on its screen, with the speed scale and the height at its sides; the horizon rides with the aircraft."""
     sky = _blend(Rectangle(width=w, height=h, fill_opacity=1, stroke_width=0), ["#1F62A8", "#4A9AD8"], DOWN)
     earth = Polygon([-w / 2, -h / 2, 0], [w / 2, -h / 2, 0], [w / 2, -0.05 * h, 0], [-w / 2, -0.05 * h, 0], fill_color="#84552A", fill_opacity=1, stroke_width=0)
@@ -395,13 +410,14 @@ def attitude(w, h, seed: int = 0) -> VGroup:
     def sway(m, dt):
         m.t += dt
         c = sky.get_center()
-        lean, up = 0.045 * np.sin(0.62 * m.t) + 0.018 * np.sin(1.7 * m.t), h * (-0.05 + 0.020 * np.sin(0.41 * m.t + 1))
+        lean, up = np.tan(tilt.now) if tilt else 0.045 * np.sin(0.62 * m.t), h * (-0.05 + 0.020 * np.sin(0.41 * m.t + 1))
         a, b = c + [-w / 2, up - lean * w / 2, 0], c + [w / 2, up + lean * w / 2, 0]
         m[0].set_points_as_corners([c + [-w / 2, -h / 2, 0], c + [w / 2, -h / 2, 0], b, a, c + [-w / 2, -h / 2, 0]])
         m[1].put_start_and_end_on(a, b)
-        m[2].shift(UP * (up - m.y))
-        m.y = up
-    ride.y = -0.05 * h
+        turn = np.arctan(lean)
+        m[2].rotate(turn - m.turn, about_point=c + [0, m.y, 0]).shift(UP * (up - m.y))
+        m.y, m.turn = up, turn
+    ride.y, ride.turn = -0.05 * h, 0.0
     ride.add_updater(sway)
     return VGroup(sky, ride, arc, tip, wings, tapes)
 
@@ -451,11 +467,14 @@ def engine_page(w, h, kind) -> VGroup:
         g.add(Line([0.10, 0.62, 0], [0.10, -0.62, 0], color="#2C3A4C", stroke_width=1.5), *[Text(t, font=MONO, font_size=8, color="#74C0EA").move_to([0.68, y, 0]) for t, y in (("EPR", 0.24), ("N1", -0.40))])
         g.rows = [np.array([-0.56, 0.52 - 0.28 * k, 0]) for k in range(4)]
     else:
+        g.bars, g.figures = [VGroup(), VGroup()], [VGroup(), VGroup()]
         for e, x in enumerate((-0.62, 0.62)):
             for k, (n, long) in enumerate((("92.1", 0.62), ("4.9", 0.45), ("48", 0.52), ("17", 0.38))):
                 y = 0.50 - 0.32 * k
                 bar = Rectangle(width=long, height=0.05, fill_color=GREEN, fill_opacity=0.9, stroke_width=0).move_to([x - 0.40 + long / 2, y - 0.09, 0])
                 g.add(Line([x - 0.40, y - 0.09, 0], [x + 0.40, y - 0.09, 0], color="#2C3A4C", stroke_width=2), bar, Text(n, font=MONO, font_size=10, color=INK).move_to([x - 0.22, y + 0.04, 0]))
+                g.bars[e].add(bar)
+                g.figures[e].add(g[-1])
         g.add(*[Text(t, font=MONO, font_size=8, color="#74C0EA").move_to([0, 0.50 - 0.32 * k, 0]) for k, t in enumerate(("N2", "FF", "OIL P", "VIB"))])
     return g
 

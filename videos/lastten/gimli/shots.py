@@ -104,14 +104,19 @@ def turning(t, w, h):
     return _above(cam, sky, w, h, lit=False, turbine=True, pitch=-3.0, bank=bank, heading=-3.0 * max(0, t - 1), z=z)
 
 
+def lean(t, bank=0.0):
+    """How far the horizon stands tilted in the cockpit window, in degrees, its right end up; the instruments read the same."""
+    return (bank * ease(0.5, 3.0, t - 12.0) if bank else 0.0) + 1.1 * math.sin(0.62 * t) + 0.3 * math.sin(1.7 * t)
+
+
 def through_cloud(t, w, h, bank=0.0):
-    """What the pilots see ahead: the top of the cloud and the low sun, for the cockpit window.  ``bank``: a turn to the left that far."""
+    """What the pilots see ahead: the top of the cloud and the low sun, for the cockpit window.  ``bank``: below zero, a turn to the
+    left that far, in which the left end of the horizon stands higher."""
     sky = W.cruise(20.4, drift=0.0)
-    lean = bank * ease(0.5, 3.0, t - 12.0) if bank else 0.0
     head = math.radians(18 + (0.55 * max(0.0, t - 13.0) if bank else 0.0))
     z = 9_500.0
     dip = 0.9 * math.sin(0.41 * t + 1) + 0.25 * math.sin(1.3 * t)
-    cam = Camera((210.0 * t, 0, z), (210.0 * t + 100 * math.cos(head), 100 * math.sin(head), z - 7 + dip), 62, roll=lean + 1.1 * math.sin(0.62 * t) + 0.3 * math.sin(1.7 * t))
+    cam = Camera((210.0 * t, 0, z), (210.0 * t + 100 * math.cos(head), 100 * math.sin(head), z - 7 + dip), 62, roll=lean(t, bank))
     return W.backdrop(cam, w, h, sky)
 
 

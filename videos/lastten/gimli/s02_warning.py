@@ -14,6 +14,7 @@ class Warning(StoryScene):
             pass
 
         pit = D.cockpit()
+        pit.outside = lambda: horizon(self)
         self.film(shots.through_cloud, dissolve=0.6)
         self.play(FadeIn(pit), run_time=0.7)
         self.wait(0.4)
@@ -40,7 +41,7 @@ class Warning(StoryScene):
             vo.wait_until("w")
             pit.caution.clear_updaters()
             pit.caution.set_fill("#33260C")
-            self.film(shots.through_cloud, start=self.film_time(), dissolve=1.5, bank=16.0)
+            self.film(shots.through_cloud, start=self.film_time(), dissolve=1.5, bank=-16.0)
             self.play(cam.animate.set(width=config.frame_width).move_to(ORIGIN), run_time=1.6)
             vo.wait_until("r")
             self.mark("hit:chime")
@@ -53,7 +54,8 @@ class Warning(StoryScene):
             for n in page.needles[k]:
                 n.clear_updaters()
             return [*[Rotate(n, PI * 0.72, about_point=n.hub.get_center(), run_time=2.4, rate_func=rate_functions.ease_out_cubic) for n in page.needles[k]],
-                    page.figures[k].animate(run_time=1.2).set_opacity(0.2)]
+                    page.figures[k].animate(run_time=1.2).set_opacity(0.2),
+                    *[b.animate(run_time=2.4).stretch_to_fit_width(0.03).align_to(b, LEFT) for b in pit.lower.bars[k]], pit.lower.figures[k].animate(run_time=1.2).set_opacity(0.2)]
         with self.voiceover("Within minutes, <bookmark mark='a'/>the left engine stops. They start to plan a landing on the other one. "
                             "<bookmark mark='b'/>Then the cockpit makes a sound that neither of them can remember hearing before.") as vo:
             vo.wait_until("a")
