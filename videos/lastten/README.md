@@ -36,9 +36,10 @@ The one-line descriptions of the planned films are from memory. Each is checked 
 
 - `gimli/shots.py`: the moving pictures. Each is a function of time that returns a frame, ray by ray, from
   `explainer/lastten/render3d.py` (sky, cloud, ground and meshes in numpy and numba; no 3D package).
-- `explainer/lastten/kit.py`: `StoryScene`, which plays a shot behind the drawing (`self.film(shots.camp)`), and `T(en, zh, size)`,
+- `explainer/lastten/kit.py`: `StoryScene`, which plays a shot behind the drawing (`self.film(shots.camp)`), lets it go
+  dark and out of focus behind a drawn page (`self.hush()`) and lays chapter names over it (`self.chapter`), and `T(en, zh, size)`,
   the words on screen in the language being filmed.
-- `explainer/lastten/draw.py`: gauges, breakers, tape, a cockpit, tanks, maps.
+- `explainer/lastten/draw.py`: gauges, breakers, tape, a cockpit whose needles never stand still, tanks, maps.
 - `explainer/lastten/score.py`: the music and every noise. A scene leaves marks (`self.mark("music:glide")`, `"engine:off"`,
   `"hit:bong"`), and the score fills the time between them, so it fits both languages.
 - `zh_lines.py` and `narration_zh.json` in each film: the Chinese narration, with the same bookmarks as the English.

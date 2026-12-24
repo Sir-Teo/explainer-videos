@@ -31,6 +31,7 @@ def lerp(a, b, k):
 
 
 _SHADES: dict = {}
+_MIDDLES: dict = {}
 
 
 def _still(img, cam, mesh, sky):
@@ -153,7 +154,9 @@ def _landing(t, cam, w, h, hour=20.63, field=True, more=(), wheels=True):
     drawn = False
     # the ground's things are far or near of the aircraft according to where the camera stands
     for m in things:
-        near = np.linalg.norm(m.v.mean(0)[:2] - np.array(cam.eye)[:2])
+        if id(m) not in _MIDDLES:
+            _MIDDLES[id(m)] = m.v.mean(0)[:2]
+        near = np.linalg.norm(_MIDDLES[id(m)] - np.array(cam.eye)[:2])
         if not drawn and near < ahead:
             _moving(img, cam, plane, sky)
             drawn = True
@@ -337,7 +340,7 @@ def _away(t, spots):
 def camp(t, w, h, plane=True):
     """The families' tents, the old runway, and something coming."""
     sky = W.evening()
-    cam = Camera((1905 - 1.2 * t, 24 - 0.10 * t, 4.6), (1000, -2.5, 20), 8.6)
+    cam = Camera((1902 - 0.5 * t, 14.5 - 0.20 * t, 9.2 - 0.12 * t), (900, 1.5 - 0.15 * t, 0.5 + 0.10 * t), 8.4)
     img = W.backdrop(cam, w, h, sky)
     for m in W.things():
         cast(img, cam, m, sky, 0.62, 14.0)

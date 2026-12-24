@@ -619,9 +619,24 @@ def cast(img: np.ndarray, cam: Camera, mesh: Mesh, sky: Sky, dark: float = 0.55,
         return
     m = np.zeros((y1 - y0, x1 - x0), dtype=np.float32)
     _mask(px, py, q[:, 2], dark / (1 + high / soft), mesh.f.astype(np.int64), x0, y0, x1 - x0, y1 - y0, m)
-    k = m.reshape((y1 - y0) // ss, ss, (x1 - x0) // ss, ss).mean(axis=(1, 3))[..., None]
-    part = img[y0 // ss:y1 // ss, x0 // ss:x1 // ss]
-    part *= 1 - k * np.array([1.0, 0.94, 0.80], dtype=np.float32)
+    _dim(img, m, x0 // ss, y0 // ss, ss)
+
+
+@njit(cache=True, fastmath=True)
+def _dim(img, m, x0, y0, ss):
+    """Darken a picture by a mask drawn ``ss`` times finer, the blue least: what is in the shade still sees the sky."""
+    for j in range(m.shape[0] // ss):
+        for i in range(m.shape[1] // ss):
+            k = 0.0
+            for q in range(ss):
+                for p in range(ss):
+                    k += m[j * ss + q, i * ss + p]
+            if k > 0:
+                k /= ss * ss
+                o = img[y0 + j, x0 + i]
+                o[0] *= 1 - k
+                o[1] *= 1 - 0.94 * k
+                o[2] *= 1 - 0.80 * k
 
 
 def puff(img: np.ndarray, cam: Camera, at, radius: float, color, alpha: float) -> None:

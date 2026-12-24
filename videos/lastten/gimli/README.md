@@ -44,11 +44,16 @@ January 2008 (press reports of the time).
 ## What is reconstructed
 
 - **The pictures.** They are computed, not filmed. The aircraft is to scale and carries no airline's marks; the airfield's layout, the tents
-  and the people are arranged, not surveyed. The sun is where it was that evening (`compute.py`).
+  and the people are arranged, not surveyed, and so are the ramps at Edmonton, Montreal and Ottawa. The sun over Gimli is where it was
+  that evening (`compute.py`).
+- **The cockpit** is simplified. The warnings, the dark screens and the four instruments that were left are the report's; the other
+  readings on the panel are only there to look like a panel.
 - **The map.** The report's distances (65 miles from Winnipeg, 45 from Gimli, then 12 from Gimli) do not lie on one straight line, so
   the track between them is a guess. The film labels it so.
 - **The landing.** The report gives where it touched down and that it stopped before the camp. The speeds and the stopping point are ours.
 - **Quintal's plot** and the slip diagram are schematic, and say so. Which way the nose was turned in the slip is not in the report.
 - **8,703 ÷ 1.77** is 4,917; the report rounds it to 4,916.
+
+`python -m videos.lastten.gimli.thumbnail` draws the two thumbnails; `youtube.md` has the titles and descriptions to paste.
 
 `compute.py` does the arithmetic; `tests/lastten/test_gimli.py` checks it against the report's figures.
