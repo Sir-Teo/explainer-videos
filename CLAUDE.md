@@ -197,10 +197,12 @@ Manim videos with local neural narration. See README.md for layout and build com
   Chinese; no labs, problems or course table, and it is not on the course site. The season and the standard are `videos/lastten/README.md`
   (every fact from the inquiry's report or listed with its source in the film's README; reconstructions labelled). Built: `gimli`. Shared code in
   `explainer/lastten/` (tested in `tests/lastten/`): `render3d.py` and `airliner.py` (numpy and numba 3D frames; a film's `shots.py` holds functions
-  `shot(t, w, h)`, its `world.py` the places), `kit.py` (`StoryScene`: `self.film(shot)` plays a shot behind the drawing, `T(en, zh, size)` sets
-  a line in the film's language, `slate`, `chapter`, `dim`, `sweep`), `draw.py` (gauges, breakers, a cockpit, tanks, maps) and `score.py` (music and
+  `shot(t, w, h)`, its `world.py` the places), `kit.py` (`StoryScene`: `self.film(shot)` plays a shot behind the drawing, `self.hush(shot=)`
+  lets it go dark and out of focus behind a drawn page, `self.chapter(n, en, zh, shot=)` lays a chapter's name over its first shot,
+  `self.creep()` moves the drawn camera slowly, `T(en, zh, size)` sets a line in the film's language, `slate`, `dim`, `sweep`), `draw.py` (gauges, breakers, a cockpit, tanks, maps) and `score.py` (music and
   noises placed by `self.mark("music:glide")`, `"engine:off"`, `"hit:bong"`). Rendered shots are cached in `.cache/lastten/` by the source of the
-  shots, so the two languages share them. Chinese narration is written in the film's `zh_lines.py` and kept in `narration_zh.json`.
+  shots, so the two languages share them; build one language after the other. `python -m videos.lastten.gimli.thumbnail` draws the
+  thumbnails, and `youtube.md` in the film's folder has the titles and descriptions. Chinese narration is written in the film's `zh_lines.py` and kept in `narration_zh.json`.
   `python tools/lastten_walk.py gimli [--lang zh]` saves a still at every spoken cue in under a minute; look at it before a build.
 - *Psychology, Built* (`videos/psychology/`): sixty-two parts in thirteen acts (`psych1` … `psych62`: a degree,
   the graduate methods sequence, industry practice and a research tier); all sixty-two are built (Acts I to XIII and the capstone). The folders are `psychN` while
