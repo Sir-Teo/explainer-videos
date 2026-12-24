@@ -18,47 +18,9 @@ from dataclasses import dataclass, field
 import numpy as np
 from numba import njit, prange
 
-# ------------------------------------------------------------------------------------------------------------ noise
-
-
-@njit(cache=True, inline="always")
-def _hash(i: int, j: int, k: int) -> float:
-    h = (i * 374761393 + j * 668265263 + k * 1442695041) & 0xFFFFFFFF
-    h = ((h ^ (h >> 13)) * 1274126177) & 0xFFFFFFFF
-    return ((h ^ (h >> 16)) & 0xFFFFFF) / 16777215.0
-
-
-@njit(cache=True)
-def value_noise(x: float, y: float, seed: int) -> float:
-    i, j = int(np.floor(x)), int(np.floor(y))
-    fx, fy = x - i, y - j
-    fx, fy = fx * fx * fx * (fx * (6 * fx - 15) + 10), fy * fy * fy * (fy * (6 * fy - 15) + 10)
-    a = _hash(i, j, seed) * (1 - fx) + _hash(i + 1, j, seed) * fx
-    b = _hash(i, j + 1, seed) * (1 - fx) + _hash(i + 1, j + 1, seed) * fx
-    return a * (1 - fy) + b * fy
-
-
-@njit(cache=True)
-def fbm(x: float, y: float, seed: int, octaves: float) -> float:
-    """Fractal noise in 0..1; a fractional number of ``octaves`` fades the last one in, so detail never pops."""
-    total, amp, norm = 0.0, 0.5, 0.0
-    k = 0
-    while octaves > 0 and k < 8:
-        w = min(1.0, octaves)
-        total += amp * (w * value_noise(x, y, seed + k) + (1 - w) * 0.5)
-        norm += amp
-        x, y = 1.93 * x + 0.61 * y + 7.1, 1.93 * y - 0.61 * x + 3.7
-        amp *= 0.5
-        octaves -= 1
-        k += 1
-    return total / norm if norm else 0.5
-
-
-@njit(cache=True, inline="always")
-def smooth(a: float, b: float, x: float) -> float:
-    t = min(1.0, max(0.0, (x - a) / (b - a)))
-    return t * t * (3 - 2 * t)
-
+from .brush import _hash, _line, _mix, fbm, smooth, value_noise  # noqa: F401
+from .paint_ship import SHIP_PAINT, paint_ship
+from .paint_town import TOWN_PAINT, paint_town
 
 # ----------------------------------------------------------------------------------------------------------- camera
 @dataclass
@@ -340,27 +302,18 @@ def rotation(heading: float = 0.0, pitch: float = 0.0, bank: float = 0.0) -> np.
     return rz @ ry @ rx
 
 
-PAINT = {"plain": 0, "body": 1, "body lit": 2, "wing": 3, "fan": 4, "canvas": 5, "slide": 6}
-
-
-@njit(cache=True, inline="always")
-def _line(e, half, foot):
-    """How much of a pixel ``foot`` wide a painted line of half-width ``half`` covers, ``e`` from its middle."""
-    f = max(foot, 1e-4)
-    return max(0.0, min(half, e + f / 2) - max(-half, e - f / 2)) / f
-
-
-@njit(cache=True, inline="always")
-def _mix(c, k, r, g, b):
-    c[0] += (r - c[0]) * k
-    c[1] += (g - c[1]) * k
-    c[2] += (b - c[2]) * k
+PAINT = {"plain": 0, "body": 1, "body lit": 2, "wing": 3, "fan": 4, "canvas": 5, "slide": 6,
+         **SHIP_PAINT, **TOWN_PAINT}      # 20 to 39: paint_ship.py; 40 to 59: paint_town.py
 
 
 @njit(cache=True)
 def _paint(what, x, y, up, foot, c):
     """The paint of one point.  ``x``, ``y``, ``up``: its own coordinates (see airliner.py); ``foot``: metres to a pixel there."""
-    if what <= 2:
+    if what >= 40:
+        paint_town(what, x, y, up, foot, c)
+    elif what >= 20:
+        paint_ship(what, x, y, up, foot, c)
+    elif what <= 2:
         _mix(c, _line(up + 3.55, 2.5, foot), 0.60, 0.63, 0.68)                      # a grey belly
         _mix(c, _line(up + 0.14, 0.17, foot), 0.74, 0.07, 0.09)                     # the red line, and a thin one under it
         _mix(c, _line(up + 0.44, 0.035, foot), 0.74, 0.07, 0.09)
@@ -452,7 +405,7 @@ class Shade:
 
 @njit(cache=True, fastmath=True)
 def _raster(px, py, pz, tri, nx, ny, nz, wx, wy, wz, cr, cg, cb, sh, eye, sun, light, shade, zen, hor, glow,
-            x0, y0, bw, bh, rgb, depth, own, mat, scale, smap, sbasis, slo, sres):
+            x0, y0, bw, bh, rgb, depth, own, mat, scale, smap, sbasis, slo, sres, floor):
     sk, cc = np.zeros(3), np.zeros(3)
     n = smap.shape[0]
     for t in range(tri.shape[0]):
@@ -476,6 +429,8 @@ def _raster(px, py, pz, tri, nx, ny, nz, wx, wy, wz, cr, cg, cb, sh, eye, sun, l
                     continue
                 inv = u * ia + v * ib + w * ic
                 if inv <= depth[y, x]:
+                    continue
+                if floor > -1e8 and (u * ia * wz[a] + v * ib * wz[b] + w * ic * wz[c]) / inv < floor:
                     continue
                 depth[y, x] = inv
                 u, v, w = u * ia / inv, v * ib / inv, w * ic / inv
@@ -527,9 +482,9 @@ def _raster(px, py, pz, tri, nx, ny, nz, wx, wy, wz, cr, cg, cb, sh, eye, sun, l
 
 
 def draw_mesh(img: np.ndarray, cam: Camera, mesh: Mesh, sky: Sky, ss: int = 2, fog: bool = True, alpha: float = 1.0,
-              shade: "Shade | None" = None) -> None:
+              shade: "Shade | None" = None, floor: float = -1e9) -> None:
     """Lay ``mesh`` (in world coordinates) over ``img`` in place; nearer parts of it hide farther ones.  Draw meshes from
-    far to near."""
+    far to near.  What lies lower than ``floor`` is left out: the part of a ship that is under water."""
     h, w = img.shape[:2]
     basis, eye = cam.basis(), np.asarray(cam.eye, float)
     q = (mesh.v - eye) @ basis.T
@@ -551,7 +506,8 @@ def draw_mesh(img: np.ndarray, cam: Camera, mesh: Mesh, sky: Sky, ss: int = 2, f
     dead = np.zeros((1, 1), dtype=np.float32)
     _raster(px, py, q[:, 2], mesh.f.astype(np.int64), *mesh.n.T.copy(), *mesh.v.T.copy(), *mesh.c.T.copy(), mesh.s, eye, sun,
             light, dark, zen, hor, glow, x0, y0, bw, bh, rgb, depth, mesh.o, mesh.m, s,
-            shade.map if shade else dead, shade.basis if shade else np.eye(3), shade.lo if shade else np.zeros(3), shade.res if shade else 1.0)
+            shade.map if shade else dead, shade.basis if shade else np.eye(3), shade.lo if shade else np.zeros(3), shade.res if shade else 1.0,
+            float(floor))
     _lay(img, rgb, depth, x0 // ss, y0 // ss, ss, float(sky.see) if fog else 1e12, haze, alpha)
 
 

@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import hashlib
 import os
+import sys
 from contextlib import contextmanager
 from pathlib import Path
 
@@ -75,8 +76,10 @@ def _frame(shot, t: float, w: int, h: int, kw: dict) -> np.ndarray:
     src = Path(shot.__code__.co_filename)
     seen = _HASH.get(src)
     if seen is None:
-        files = [*sorted(Path(__file__).parent.glob("render3d.py")), *sorted(Path(__file__).parent.glob("airliner.py")), *sorted(src.parent.glob("[!s_]*.py"))]
-        files = [f for f in files if f.name in ("render3d.py", "airliner.py", "world.py", "compute.py")]
+        here = Path(__file__).parent
+        files = [here / f"{m}.py" for m in ("render3d", "airliner")]
+        files += [here / f"{m}.py" for m in getattr(sys.modules[shot.__module__], "DRAWN_WITH", ())]       # the other modules a film's shots are made with
+        files += [src.parent / f"{m}.py" for m in ("compute", "world") if (src.parent / f"{m}.py").exists()]
         seen = _HASH[src] = hashlib.sha1(b"".join(f.read_bytes() for f in files) + src.read_bytes()).hexdigest()[:12]
     name = shot.__name__ + "".join(f"_{a}{b}" for a, b in sorted(kw.items()))
     path = Path(".cache/lastten") / f"{seen}_3" / f"{name}_{w}x{h}" / f"{k:05d}.jpg"
